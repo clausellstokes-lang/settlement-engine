@@ -28,7 +28,7 @@ import { pickRendezvous } from '../../kernel/proseHash.js';
 import { avgScore } from './defenseScoreBands.js';
 import { deriveMagicProfile } from '../magicProfile.js';
 import { deriveMagicReliance, magicDialAbsent, magicWorksAt, MAGIC_RELIANCE_WORD } from '../magicReliance.js';
-import { magicDependentsShown, magicHeadlineWord, relianceReadingShown } from './magicProvisionShown.js'; // BAR2-LABELS LB1: the magic words read what the page shows magic doing
+import { magicDependentsShown, relianceReadingShown } from './magicProvisionShown.js'; // BAR2-LABELS LB1: the magic words read what the page shows magic doing
 import { formatCount } from '../formatNumber.js';
 // The export-posture derivation lives in its own dependency-free leaf so the
 // EAGER deriveSystemState.js can reach it without dragging this whole display
@@ -587,15 +587,9 @@ export function deriveMagicPosture(settlement) {
     risk: m.risk,
     religiousAcceptance: m.religiousAcceptance,
     roles: { ...m.roles },
-    // ⭐ THE POSTURE WORD, NOT A SENTENCE OF FACETS (UX consolidation 2026-10-30, RULINGS-T2
-    // T2-26; RUBRIC R2). It used to read `Availability <a>: <legality>, <cost> services, <risk>
-    // risk`, one line above the envelope that prints those four facets (750 of 750 magic
-    // worlds). The envelope owns the facets; the headline keeps the one word. A dead-magic
-    // world keeps its sentence, because there the line IS the page.
-    display: m.magicExists === false
-      ? 'There is no magic in this world.'
-      // BAR2-LABELS LB1: the headline is the record's own level (the availability prints in the envelope below it)
-      : magicHeadlineWord(settlement, m.availability),
+    // A settlement without magic has this one sentence, and there the line IS the page. One with magic has no line of its
+    // own: its facets speak for it, and nothing says how much magic the world has (the owner's order of 2026-12-25).
+    display: m.magicExists === false ? 'There is no magic here.' : null,
     roleLines: Object.entries(m.roles).map(([role, band]) => `${MAGIC_ROLE_LABEL[role] || role}: ${band}`),
   };
 }

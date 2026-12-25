@@ -899,7 +899,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         {!addingKind && <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
           tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />}
         {/* Content — dimmed overlay during regenerate so the user sees "something is changing" */}
-        <div style={{ position: 'relative', minHeight: 300, background: 'var(--dossier-ground-paint, var(--sem-page-bg))' }}>
+        <div style={{ position: 'relative', background: 'var(--dossier-ground-paint, var(--sem-page-bg))' }}>
           {/* ── Banners above tab content ────────────────────────────────────────
               Banner targeting:
                 • Thesis (identity-level prose) lives only on Summary & Overview —
@@ -946,7 +946,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               // Lightweight skeleton matching a tab's rough shape (a heading bar
               // + a few content bars) so a slow first-paint of a heavy lazy tab
               // reads as structured content arriving, not a stall. (B2.)
-              <div aria-busy="true" aria-label={`Opening ${allTabs.find(t => t.id === selectedTab)?.label || ''}…`} style={{ padding: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+              <div aria-busy="true" aria-label={`Opening ${allTabs.find(t => t.id === selectedTab)?.label || ''}…`} style={{ minHeight: 300, boxSizing: 'border-box', padding: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
                 <div style={{ height: 18, width: '40%', background: swatch['#E8DCC8'] }} />
                 <div style={{ height: 10, width: '90%', background: swatch['#EDE3CC'] }} />
                 <div style={{ height: 10, width: '75%', background: swatch['#EDE3CC'] }} />

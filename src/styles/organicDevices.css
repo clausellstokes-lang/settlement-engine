@@ -36,6 +36,7 @@
   --_serif: 'Lora', 'Crimson Text', Georgia, serif;
   --_sans: 'Nunito', system-ui, sans-serif;
   --lk-key: 8.5rem;
+  --lk-label: 11rem; /* the label column of the field list, and of a roll that is one of its rows */
 }
 
 
@@ -162,15 +163,15 @@ a.lk-entry__name { text-decoration-thickness: 1px; text-underline-offset: 0.18em
 .lk-entry--crisis { border-top: 2px solid var(--_rubric); }
 .lk-rule-rubric { height: 0; border-top: 2px solid var(--_rubric); margin: 0; }
 
-/* ── 4 · The field list (label above value on a phone) ────────────────────── */
-.lk-fields { margin: 0; max-width: 52rem; }
+/* ── 4 · The field list (label above value on a phone). Its lines run as far as the page's others do. ── */
+.lk-fields { margin: 0; }
 .lk-fields__row { padding: 0.45rem 0; border-top: 1px solid var(--_hairline); }
 .lk-fields__row:first-child { border-top: 0; }
 .lk-fields__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); margin: 0 0 0.1rem; }
 .lk-fields__value { margin: 0; font-size: var(--lk-t3); color: var(--_ink-strong); }
 .lk-fields__note { display: block; font-size: var(--lk-t4); color: var(--_ink-body); font-style: italic; margin-top: 0.1rem; }
 @container lkpage (min-width: 44rem) {
-  .lk-fields__row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; }
+  .lk-fields__row, .lk-roll--beside { display: grid; grid-template-columns: var(--lk-label) minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; }
   .lk-fields__label { margin: 0; }
 }
 
@@ -218,6 +219,12 @@ a.lk-entry__name { text-decoration-thickness: 1px; text-underline-offset: 0.18em
 .lk-roll__item { break-inside: avoid; padding: 0.12rem 0; }
 @container lkpage (min-width: 36rem) { .lk-roll__list { columns: 2; } }
 @container lkpage (min-width: 56rem) { .lk-roll__list { columns: 3; } }
+/* A roll that is one more row of a field list (the owner's word of 2026-12-25 on Resources, "the spacing looks not uniform or
+   consistent"): the label in the label column, the names from where the values start, at the values' size, in even columns. */
+.lk-roll--beside { margin: 0; padding: 0.45rem 0; border-top: 1px solid var(--_hairline); }
+.lk-roll--beside:first-child { border-top: 0; }
+.lk-roll--beside .lk-roll__list { font-size: var(--lk-t3); color: var(--_ink-strong); }
+@container lkpage (min-width: 44rem) { .lk-roll--beside .lk-roll__label { margin: 0 !important; } }
 .lk-comma { font-size: var(--lk-t4); }
 .lk-comma__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); margin-right: 0.5em; }
 .lk-comma__item + .lk-comma__item::before { content: ', '; }

@@ -148,7 +148,7 @@ export const TIES_OF_PEOPLE = Object.freeze(/** @type {const} */ ([
 /** The one word for a magical settlement's reach, on its Overview (generators/priorityHelpers.js). @type {readonly [string, string]} */
 export const MAGICAL_CAPABILITY = Object.freeze(/** @type {const} */ ([
   'Magical capability',
-  'How much magic the settlement can call on. It follows from the magic in the world, its own institutions of magic, and what its land holds. A thorpe, hamlet or village without such an institution is Very weak.',
+  'How much magic the settlement can call on. It follows from the magic level, its own institutions of magic, and what its land holds. A thorpe, hamlet or village without such an institution is Very weak.',
 ]));
 export const WORKS_HEAD = 'What magic can make up for';
 export const WORKS_TEXT = 'Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and timber, temples some food and medicine, and mages a little food and timber. Under a siege a teleportation circle still brings food in, and an airship half as much.';

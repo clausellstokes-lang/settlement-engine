@@ -127,7 +127,7 @@ const PANTHEON_RANK_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const MAGIC_LEVEL_LEVELS = Object.freeze([
-  { name: 'None',   reading: 'There is no magic in the world.' },
+  { name: 'None',   reading: 'There is no magic.' },
   { name: 'Low',    reading: 'Magic priority up to 25. Magic is rare and limited.' },
   { name: 'Medium', reading: 'Magic priority up to 65. Magic is an everyday presence.' },
   { name: 'High',   reading: 'Magic priority above 65. Magic is everywhere.' },
@@ -273,7 +273,7 @@ const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
     blurb: 'How well off a settlement is. It is not set by hand: it follows from the trade route, the regional threat, what the settlement sells and what it lacks, food, crime, and most crises. The Economy, Magic and Military priorities count too.' },
   { id: 'priority', concept: 'Priorities', tab: 'power', anchor: 'class-priorities', levels: PRIORITY_LEVELS,
-    blurb: 'The five priorities (economy, military, magic, religion, and crime) run from 5 to 95. Each says how much that side of life shapes a settlement. Magic also sets how much magic there is in the world.' },
+    blurb: 'The five priorities (economy, military, magic, religion, and crime) run from 5 to 95. Each says how much that side of life shapes a settlement. Magic also sets how much magic there is.' },
   { id: 'chain-status', concept: 'Supply chains', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
     blurb: 'Most supply chains on a settlement’s Economics page carry one of these words. Where a crisis has stopped or curtailed one, or made its goods scarce, the page says that instead.' },
   { id: 'coherence', concept: 'Outlook', tab: 'economy', anchor: 'economy', levels: OUTLOOK_LEVELS,
@@ -305,7 +305,7 @@ const LADDER_META = Object.freeze([
   { id: 'pantheon-rank', concept: 'A god’s rank', tab: 'arcane', anchor: 'faith', levels: PANTHEON_RANK_LEVELS,
     blurb: 'It rises and falls with the number of settlements that have the god as their patron.' },
   { id: 'magic-level', concept: 'Magic level', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEVEL_LEVELS,
-    blurb: 'How much magic there is in the world. It follows from the Magic priority, and shapes how easy magic is to come by, what the law says of it, and its risk.' },
+    blurb: 'How much magic there is. It follows from the Magic priority, and shapes how easy magic is to come by, what the law says of it, and its risk.' },
   { id: 'magic-rows', concept: 'Magic in a settlement', tab: 'arcane', anchor: 'magic', levels: MAGIC_ROW_LEVELS,
     blurb: 'Four rows of a settlement’s Magic page.' },
   { id: 'magic-legality', concept: 'Magic legality', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEGALITY_LEVELS,

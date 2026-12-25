@@ -72,7 +72,8 @@
 
 /* 3. THE SHEET ON THE WASH: the head and foot room sits on the grammar's root; the sheet keeps its box. */
 .page-wash:not([data-sheet="dossier"]) .sg {
-  padding: calc(var(--wash-band) + var(--wash-dt)) var(--space-6) calc(var(--wash-db) + var(--wash-fband));
+  /* its foot: EVERY PAPER ENDS WITH ITS TEXT (at this sheet's foot) */
+  padding: calc(var(--wash-band) + var(--wash-dt)) var(--space-6) calc(var(--wash-db) - var(--foot-lap, 0px) + var(--wash-fband));
 }
 
 /* 4. THE PHONE: the core runs edge to edge (the side bands lie beyond the screen and are clipped); the painting
@@ -81,7 +82,7 @@
 @media (max-width: 600px) {
   .page-wash:not([data-sheet="dossier"]) main#main-content {
     --wash-band: 26px;
-    --wash-fband: 36px;
+    --wash-fband: 0px;
     --core-half: 50vw;
   }
   .page-wash:not([data-sheet="dossier"]) main#main-content::before { left: calc(0px - var(--wash-dl)); width: calc(100% + var(--wash-dl) + var(--wash-dr)); }
@@ -92,7 +93,7 @@
     background-attachment: scroll, scroll;
     background-repeat: no-repeat, no-repeat;
   }
-  .page-wash:not([data-sheet="dossier"]) .sg { padding-left: 0; padding-right: 0; }
+  .page-wash:not([data-sheet="dossier"]) .sg { padding-left: 0; padding-right: 0; padding-bottom: 40px; }
   /* the first line: the paper's own rise is room enough above the head (the chair, 2026-12-06) */
   .page-wash:not([data-sheet="dossier"]) .sg .sg-sheet { padding-top: var(--space-3); }
 }
@@ -122,16 +123,16 @@
      stands above the card (its room lies between them) */
   border-image-width: calc(var(--sheet-dark-h, calc(0px - var(--wash-dark-room))) + var(--wash-dark-below)) var(--wash-paper-sides);
 }
-/* The page's foot: room after the page's last line for the paper's foot band and the wash's own strip of painting
-   before the footer (2's --wash-fband), so that at the page's end the paper dissolves wholly into the picture (at the desk
-   it now runs on under the footer: A PAGE'S END, below). The page grows at its foot; nothing above it moves. */
+/* The page's foot: room after the card for what its torn foot reaches past it and for a strip of the painting before the footer
+   (EVERY PAPER ENDS WITH ITS TEXT, at this sheet's foot); at a phone, whose ground is the paper's own tone, for the footer's
+   torn head alone. */
 .page-wash[data-sheet="dossier"] main#main-content::after {
   content: '';
   display: block;
-  height: calc(var(--wash-db) + 44px);
+  height: calc(var(--wash-db) + 14px);
 }
 @media (max-width: 600px) {
-  .page-wash[data-sheet="dossier"] main#main-content::after { height: calc(var(--wash-db) + 36px); }
+  .page-wash[data-sheet="dossier"] main#main-content::after { height: 40px; }
 }
 /* ONE SHEET, ONE OUTLINE (the owner's words of 2026-12-15: "The black back and the paper should be considered one and the
    same ... rather consider it all the same paper (fade included) where the black bar is simply turned black continuous and
@@ -241,7 +242,7 @@
    the wash (a settlement's page apart, whose ground is the dossier's own), the paper is drawn on the page's grammar root
    instead, by the same rule and the same seeded mask: it ends the sheet's own foot room below the last line and dissolves
    there as at its top and sides; main keeps its floor, so on a short page the footer still stands at the window's foot and
-   the painting shows between. A page taller than the window ends exactly where it did. AT A PHONE (600 px and under) the
+   the painting shows between. A page taller than the window ends so too (this sheet's foot). AT A PHONE (600 px and under) the
    painting stands at the page's head alone and the ground below it is the paper's own tone, so the paper runs on to the
    footer as it did (4 above): ending it there would leave only a faint seam. */
 @media (min-width: 601px) {
@@ -627,26 +628,23 @@
 }
 @media print { .page-wash .wash-clear { display: none; } }
 
-/* ── A PAGE'S END (the same order: the bottom shows the picture no more) ───────────────────────────────────────────────────
-   At the desk a page taller than the window ended with a strip of the painting between its paper and the footer. Now the paper runs
-   on under the footer, whose own head dissolves over it (THE FOOTER'S STRIP, above); at the sides the veiled picture stands as along
-   the whole page. A page that does not fill the window keeps its paper ending under its last line (CURES LOOK B 3's (65)). WHICH OF
-   THE TWO, WITHOUT A SCRIPT: the box the paper is laid in is compared with main's own floor (index.css `.app-route-main`), and the
-   clamp turns the least excess into the whole reach. The reach is short of the footer's height, so it adds no scroll. No box moves. */
+/* ── EVERY PAPER ENDS WITH ITS TEXT (the owner's orders of 2026-12-25: "the bottom of the paper should only be as low as the text and
+   adjust for that", of a settlement's page, and then "make sure to correct this for every page on the site") ──────────────────
+   On every page, long or short, the paper's torn foot begins inside the sheet's own foot room (`--foot-lap` of it): it opens some 6 to
+   12 px under the last line and has gone about a hundred pixels lower. Under it stands the painting, a strip of it on a page taller
+   than the window (`--wash-fband`, the footer's own torn head over its lower part), then the footer. No page's paper runs on under the
+   footer any more. The last thing on a sheet brings no margin of its own (siteGrammar.css, 1), so the rule holds for each page.
+   A phone's ground is the paper's own tone: there the text ends, and 40 px lower the footer begins (4 and 6 above). */
 @media (min-width: 601px) {
-  .page-wash:not([data-sheet="dossier"]) main#main-content {
-    --page-floor: calc(100svh - var(--sf-header-h, 0px) + 1px);
-    --page-end: calc(var(--wash-fband) - clamp(0px, (100% - var(--page-floor)) * 1000, var(--wash-fband) + 96px));
+  .page-wash:not([data-sheet="dossier"]) main#main-content { --foot-lap: 52px; }
+  .page-wash[data-sheet="dossier"][data-paper] main#main-content { --foot-lap: 26px; }
+  .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after { bottom: calc(var(--foot-lap) - var(--wash-db)); }
+  /* while a notice stands at the head of a page (above) the paper is main's: it is held to the rows of what stands on the page, by
+     main's own grid, not to main's floor, so it ends with the text there too */
+  .page-wash:not([data-sheet="dossier"]) main#main-content:has([data-notices-home] > .sf-notices:not(:empty)) {
+    display: grid;
+    grid-template: repeat(8, auto) / minmax(0, 1fr);
+    align-content: start;
   }
-  .page-wash:not([data-sheet="dossier"]) main#main-content::before,
-  .page-wash:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before { bottom: var(--page-end); }
-  /* A SETTLEMENT'S PAGE: its paper stands in the card's place, 60 to 108 px of its own foot band's end above main's foot on the four
-     faces, so it reaches 120 px further; and its foot's tear (129 px, longer than the footer) goes past the paper's end with it. */
-  .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
-    --card-floor: calc(100svh - var(--sf-header-h, 0px) - var(--sf-page-room, 0px) - var(--wash-db) - 84px);
-    bottom: calc(0px - var(--wash-db) - clamp(0px, (100% - var(--card-floor)) * 1000, 120px));
-    mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
-      left calc(0px - var(--paper-ot)) top 0,
-      left calc(0px - var(--paper-ob)) top calc(100% + clamp(0px, (100% - var(--card-floor) - 72px) * 1000, var(--wash-db)));
-  }
+  .page-wash:not([data-sheet="dossier"]) main#main-content:has([data-notices-home] > .sf-notices:not(:empty))::before { grid-area: 1 / 1 / -1 / -1; }
 }

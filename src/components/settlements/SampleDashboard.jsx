@@ -15,7 +15,7 @@ export function SampleDashboard({ onFork, forkingId, tier }) {
   const isAnon = tier === 'anon';
   return (
     // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L10): the empty and the signed-out shelf stand on the same paper, no frame.
-    <div style={{ padding: '20px 0' }}>
+    <div style={{ paddingTop: 20 }}>
       {/* THE NOTE LEFT THE EMPTY LIBRARY (the chair's N-136 point 2 (f); COMMON point 15, the
           plain surface): the empty Library is its label, its one line and its samples, and
           prints no note in a keeper's voice (tests/components/emptyLibraryNoNote.test.jsx). */}
