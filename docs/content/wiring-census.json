@@ -5,7 +5,7 @@
       "src/domain/display/stateProse/generalStateProse.js": "fc863c979effc835e41612b698871611a0ddc7277c12ac1e05c1387ca5f48e77",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
       "src/domain/display/stateProse/economyStateProse.js": "811c1c114205843aa573eec0b30ff64a4fd52226ff6054103b31b841a0b6f125",
-      "src/domain/display/stateProse/defenseStateProse.js": "84e2208780288391ad118d3d84caf2a0040720b2542eb59326d1cb2df91b3d63",
+      "src/domain/display/stateProse/defenseStateProse.js": "c73bcee50ae334f388fcfa003b32df17014861967a69c8fbff3aeef76b9b5540",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
       "src/domain/display/stateProse/dossierMounts.js": "66dc430305a530d9ea275c83aec18acd3ba0a7512bc687363369144fbcbed1ad"
@@ -18,26 +18,26 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1891
+    "producerIndexFiles": 1898
   },
   "totals": {
-    "pools": 861,
+    "pools": 863,
     "blocks": 69,
-    "variants": 3212,
-    "resolved": 492,
+    "variants": 3216,
+    "resolved": 494,
     "unresolved": 369,
-    "resolvedWithPredicate": 321,
-    "resolvedWithCleanPredicate": 321,
+    "resolvedWithPredicate": 323,
+    "resolvedWithCleanPredicate": 323,
     "keyFunctions": 151,
     "keyFunctionsConsulted": 151,
     "keyTables": 40,
     "slotless": 69,
     "bagless": 129,
-    "predicatesOverUnreadFields": 112,
+    "predicatesOverUnreadFields": 116,
     "syntheticTableFields": 178,
     "tiers": {
       "MISSING": 35,
-      "THIN": 615,
+      "THIN": 617,
       "COVERED": 246,
       "MISSING-AT-TIER": 45
     },
@@ -46,19 +46,19 @@
     "narrowsRefused": 0,
     "narrowedRows": 0,
     "covertRows": 4,
-    "objectClassed": 112,
-    "mountedRows": 730,
+    "objectClassed": 113,
+    "mountedRows": 732,
     "absent": {
-      "measured": 606,
+      "measured": 610,
       "default": 3,
-      "not-produced": 49,
+      "not-produced": 55,
       "method-call": 18
     },
-    "zeroK": 86,
-    "kExecutable": 492,
+    "zeroK": 92,
+    "kExecutable": 494,
     "kNotExecutable": 369,
-    "branchGrainRows": 459,
-    "functionGrainRows": 402,
+    "branchGrainRows": 462,
+    "functionGrainRows": 401,
     "customReachableRows": 28,
     "relationRows": 169,
     "relationRowsJoinable": 0,
@@ -118,12 +118,12 @@
         4
       ]
     ],
-    "sourceLicensedRows": 131,
+    "sourceLicensedRows": 133,
     "sourceOfficeRows": 3,
     "sourceUnresolvedRows": 727,
     "sourceTwoSourceRows": 10,
     "modifierRows": 0,
-    "declaredColumnRows": 861,
+    "declaredColumnRows": 863,
     "tablePools": 64
   },
   "rows": [
@@ -278,7 +278,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 9,
+      "variants": 10,
       "grammars": 2,
       "predicate": [
         {
@@ -327,7 +327,7 @@
       },
       "declares": [],
       "lineDeclares": {
-        "crisis: any": 9,
+        "crisis: any": 10,
         "law: = collapsed": 1,
         "law: > collapsed": 1,
         "no crisis: threat, unrest": 7,
@@ -1224,7 +1224,8 @@
         "crisis: under_siege": 1,
         "garrison": 4,
         "no crisis: occupied": 3,
-        "no crisis: under_siege": 2
+        "no crisis: under_siege": 2,
+        "stores: < 6": 1
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -2072,7 +2073,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: calm": 1,
-        "guardPresence": 2,
+        "guardPresence": 3,
         "no crisis: occupied": 1,
         "no crisis: under_siege": 1,
         "no crisis: wartime": 1,
@@ -2821,7 +2822,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 8,
+      "variants": 9,
       "grammars": 1,
       "predicate": [],
       "branchReads": [],
@@ -2856,12 +2857,13 @@
       "declares": [],
       "lineDeclares": {
         "court or gaol": 3,
-        "crime wave": 2,
-        "crisis: any": 8,
+        "crime wave": 3,
+        "crisis: any": 9,
         "guardPresence": 3,
-        "no crime wave": 3,
+        "no crime wave": 4,
         "no crisis: threat, unrest": 5,
         "no guardPresence": 2,
+        "no organised crime": 1,
         "no prison": 1,
         "tier: ≤ village": 1
       },
@@ -5556,8 +5558,13 @@
       "variants": 3,
       "grammars": 3,
       "predicate": [],
-      "branchReads": [],
+      "branchReads": [
+        "companyStopped",
+        "forces",
+        "forces.mercenary.present"
+      ],
       "fieldsRead": [
+        "companyStopped",
         "forces",
         "forces.mercenary.present"
       ],
@@ -5566,12 +5573,14 @@
       "keyFunction": "contractedForcePoolKey",
       "rung": "literal",
       "reads": [
+        "companyStopped",
         "forces",
         "forces.mercenary.present"
       ],
-      "readsGrain": "function",
+      "readsGrain": "branch",
       "narrowed": false,
       "absent": {
+        "companyStopped": "not-produced",
         "forces": "measured",
         "forces.mercenary.present": "measured"
       },
@@ -5582,7 +5591,7 @@
         "defense.armedForces"
       ],
       "attach": [],
-      "k": 1,
+      "k": 0,
       "rateBp": 2083,
       "departure": null,
       "source": {
@@ -5591,6 +5600,7 @@
           "muster"
         ],
         "fields": {
+          "companyStopped": "",
           "forces": "",
           "forces.mercenary.present": "muster"
         },
@@ -5602,6 +5612,89 @@
       "declares": [],
       "lineDeclares": {
         "mercenary": 1
+      },
+      "undeclared": 0,
+      "crisisScoped": false
+    },
+    {
+      "block": "DS-DEF-5",
+      "pool": "contracted forces STOPPED by the occupiers",
+      "slotsFilled": [
+        "settlement"
+      ],
+      "slotsNamed": [
+        "settlement"
+      ],
+      "slotsWithoutProvider": [],
+      "hasBag": true,
+      "variants": 1,
+      "grammars": 1,
+      "predicate": [
+        {
+          "field": "forces.mercenary.present",
+          "op": "truthy",
+          "value": "(no literal)"
+        },
+        {
+          "field": "companyStopped",
+          "op": "===",
+          "value": "occupied"
+        }
+      ],
+      "branchReads": [
+        "companyStopped",
+        "forces",
+        "forces.mercenary.present"
+      ],
+      "fieldsRead": [
+        "companyStopped",
+        "forces",
+        "forces.mercenary.present"
+      ],
+      "status": "RESOLVED",
+      "reason": "",
+      "keyFunction": "contractedForcePoolKey",
+      "rung": "literal",
+      "reads": [
+        "companyStopped",
+        "forces",
+        "forces.mercenary.present"
+      ],
+      "readsGrain": "branch",
+      "narrowed": false,
+      "absent": {
+        "companyStopped": "not-produced",
+        "forces": "measured",
+        "forces.mercenary.present": "measured"
+      },
+      "covert": false,
+      "objectClasses": [],
+      "objectClass": null,
+      "sites": [
+        "defense.armedForces"
+      ],
+      "attach": [],
+      "k": 0,
+      "rateBp": null,
+      "departure": null,
+      "source": {
+        "kind": "muster",
+        "kinds": [
+          "muster"
+        ],
+        "fields": {
+          "companyStopped": "",
+          "forces": "",
+          "forces.mercenary.present": "muster"
+        },
+        "holder": null,
+        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
+        "standing": "LICENSED",
+        "twoSource": false
+      },
+      "declares": [],
+      "lineDeclares": {
+        "crisis: occupied": 1
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -5627,10 +5720,12 @@
         }
       ],
       "branchReads": [
+        "charterStopped",
         "forces",
         "forces.charter.present"
       ],
       "fieldsRead": [
+        "charterStopped",
         "config.monsterThreat",
         "forces",
         "forces.charter.present"
@@ -5640,12 +5735,14 @@
       "keyFunction": "charterPoolKey",
       "rung": "literal",
       "reads": [
+        "charterStopped",
         "forces",
         "forces.charter.present"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
+        "charterStopped": "not-produced",
         "forces": "measured",
         "forces.charter.present": "measured"
       },
@@ -5658,7 +5755,7 @@
         "defense.armedForces"
       ],
       "attach": [],
-      "k": 1,
+      "k": 0,
       "rateBp": 5169,
       "departure": null,
       "source": {
@@ -5667,6 +5764,7 @@
           "muster"
         ],
         "fields": {
+          "charterStopped": "",
           "forces": "",
           "forces.charter.present": "muster"
         },
@@ -5677,6 +5775,92 @@
       },
       "declares": [],
       "lineDeclares": {},
+      "undeclared": 0,
+      "crisisScoped": false
+    },
+    {
+      "block": "DS-DEF-5",
+      "pool": "charter hall STOPPED by the siege",
+      "slotsFilled": [
+        "settlement"
+      ],
+      "slotsNamed": [
+        "settlement"
+      ],
+      "slotsWithoutProvider": [],
+      "hasBag": true,
+      "variants": 1,
+      "grammars": 1,
+      "predicate": [
+        {
+          "field": "forces.charter.present",
+          "op": "truthy",
+          "value": "(no literal)"
+        },
+        {
+          "field": "charterStopped",
+          "op": "===",
+          "value": "under_siege"
+        }
+      ],
+      "branchReads": [
+        "charterStopped",
+        "forces",
+        "forces.charter.present"
+      ],
+      "fieldsRead": [
+        "charterStopped",
+        "config.monsterThreat",
+        "forces",
+        "forces.charter.present"
+      ],
+      "status": "RESOLVED",
+      "reason": "",
+      "keyFunction": "charterPoolKey",
+      "rung": "literal",
+      "reads": [
+        "charterStopped",
+        "forces",
+        "forces.charter.present"
+      ],
+      "readsGrain": "branch",
+      "narrowed": false,
+      "absent": {
+        "charterStopped": "not-produced",
+        "forces": "measured",
+        "forces.charter.present": "measured"
+      },
+      "covert": false,
+      "objectClasses": [
+        "hall"
+      ],
+      "objectClass": "hall",
+      "sites": [
+        "defense.armedForces"
+      ],
+      "attach": [],
+      "k": 0,
+      "rateBp": null,
+      "departure": null,
+      "source": {
+        "kind": "muster",
+        "kinds": [
+          "muster"
+        ],
+        "fields": {
+          "charterStopped": "",
+          "forces": "",
+          "forces.charter.present": "muster"
+        },
+        "holder": null,
+        "holderReason": "town-resolved: the register is not a town, so the holder is named by holdersOf(kind, settlement)",
+        "standing": "LICENSED",
+        "twoSource": false
+      },
+      "declares": [],
+      "lineDeclares": {
+        "crisis: under_siege": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -5695,10 +5879,12 @@
       "grammars": 2,
       "predicate": [],
       "branchReads": [
+        "charterStopped",
         "forces",
         "forces.charter.present"
       ],
       "fieldsRead": [
+        "charterStopped",
         "config.monsterThreat",
         "forces",
         "forces.charter.present"
@@ -5708,12 +5894,14 @@
       "keyFunction": "charterPoolKey",
       "rung": "literal",
       "reads": [
+        "charterStopped",
         "forces",
         "forces.charter.present"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
+        "charterStopped": "not-produced",
         "forces": "measured",
         "forces.charter.present": "measured"
       },
@@ -5726,7 +5914,7 @@
         "defense.armedForces"
       ],
       "attach": [],
-      "k": 1,
+      "k": 0,
       "rateBp": 2669,
       "departure": null,
       "source": {
@@ -5735,6 +5923,7 @@
           "muster"
         ],
         "fields": {
+          "charterStopped": "",
           "forces": "",
           "forces.charter.present": "muster"
         },
@@ -6049,10 +6238,12 @@
         }
       ],
       "branchReads": [
+        "companyStopped",
         "settlement.economicState.compound.inst",
         "settlement.economicState.compound.inst.hasFreeCompany"
       ],
       "fieldsRead": [
+        "companyStopped",
         "settlement.economicState.compound.inst",
         "settlement.economicState.compound.inst.hasFreeCompany"
       ],
@@ -6061,12 +6252,14 @@
       "keyFunction": "freeCompanyFixturePoolKey",
       "rung": "literal",
       "reads": [
+        "companyStopped",
         "settlement.economicState.compound.inst",
         "settlement.economicState.compound.inst.hasFreeCompany"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
+        "companyStopped": "not-produced",
         "settlement.economicState.compound.inst": "measured",
         "settlement.economicState.compound.inst.hasFreeCompany": "measured"
       },
@@ -6077,13 +6270,14 @@
         "defense.armedForces"
       ],
       "attach": [],
-      "k": 1,
+      "k": 0,
       "rateBp": null,
       "departure": null,
       "source": {
         "kind": "",
         "kinds": [],
         "fields": {
+          "companyStopped": "",
           "settlement.economicState.compound.inst": "",
           "settlement.economicState.compound.inst.hasFreeCompany": ""
         },
@@ -8651,7 +8845,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "no garrison": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -54980,7 +55176,7 @@
       "name": "CAST_REASONS",
       "drawKind": "T",
       "drawSite": "crisisCast.js:461-701 (src/domain/crisis/crisisCast.js)",
-      "lines": 52,
+      "lines": 54,
       "declares": [],
       "lineDeclares": {
         "crisis: hunger": 1,
@@ -54992,7 +55188,7 @@
         "no walls": 1,
         "walls": 1
       },
-      "undeclared": 44,
+      "undeclared": 46,
       "crisisScoped": false
     },
     {
@@ -55986,6 +56182,28 @@
       ]
     },
     {
+      "fact": "charterStopped",
+      "pools": [
+        "DS-DEF-5 :: charter hall STOPPED by the siege"
+      ],
+      "variants": 1,
+      "grammars": 1,
+      "blocks": [
+        "DS-DEF-5"
+      ]
+    },
+    {
+      "fact": "companyStopped",
+      "pools": [
+        "DS-DEF-5 :: contracted forces STOPPED by the occupiers"
+      ],
+      "variants": 1,
+      "grammars": 1,
+      "blocks": [
+        "DS-DEF-5"
+      ]
+    },
+    {
       "fact": "compoundConditionOf(safetyLabel) (via COMPOUND_POOL_BY_CONDITION in defenseStateProse.js)",
       "pools": [
         "DS-DEF-3 :: COMPOUND: occupation curfew",
@@ -56286,10 +56504,11 @@
     {
       "fact": "forces.charter.present",
       "pools": [
-        "DS-DEF-5 :: charter hall PRESENT (specialist monster response)"
+        "DS-DEF-5 :: charter hall PRESENT (specialist monster response)",
+        "DS-DEF-5 :: charter hall STOPPED by the siege"
       ],
-      "variants": 3,
-      "grammars": 1,
+      "variants": 4,
+      "grammars": 2,
       "blocks": [
         "DS-DEF-5"
       ]
@@ -56300,6 +56519,17 @@
         "DS-DEF-5 :: garrison PRESENT"
       ],
       "variants": 7,
+      "grammars": 1,
+      "blocks": [
+        "DS-DEF-5"
+      ]
+    },
+    {
+      "fact": "forces.mercenary.present",
+      "pools": [
+        "DS-DEF-5 :: contracted forces STOPPED by the occupiers"
+      ],
+      "variants": 1,
       "grammars": 1,
       "blocks": [
         "DS-DEF-5"
@@ -56533,7 +56763,7 @@
         "DS-DEF-1 :: readiness WEAK",
         "DS-DEF-1 :: readiness CRITICAL"
       ],
-      "variants": 25,
+      "variants": 26,
       "grammars": 7,
       "blocks": [
         "DS-DEF-1"
@@ -57259,6 +57489,24 @@
         "mountsModifier": 0,
         "spineTabs": [
           "power"
+        ],
+        "modifierMounts": []
+      },
+      {
+        "field": "charterStopped",
+        "mountsSpine": 1,
+        "mountsModifier": 0,
+        "spineTabs": [
+          "defense"
+        ],
+        "modifierMounts": []
+      },
+      {
+        "field": "companyStopped",
+        "mountsSpine": 1,
+        "mountsModifier": 0,
+        "spineTabs": [
+          "defense"
         ],
         "modifierMounts": []
       },
@@ -59950,10 +60198,10 @@
     },
     {
       "block": "DS-DEF-5",
-      "spines": 20,
-      "facts": 22,
+      "spines": 22,
+      "facts": 24,
       "spinesReachedBp": 10000,
-      "meanReachBp": 8227
+      "meanReachBp": 8333
     },
     {
       "block": "DS-DEF-6",
@@ -61233,11 +61481,59 @@
     },
     {
       "block": "DS-DEF-5",
-      "spines": 20,
-      "facts": 22,
+      "spines": 22,
+      "facts": 24,
       "spinesReachedBp": 10000,
-      "meanReachBp": 8227,
+      "meanReachBp": 8333,
       "byFact": [
+        {
+          "field": "charterStopped",
+          "attach": [
+            "walls PRESENT",
+            "walls ABSENT",
+            "garrison PRESENT",
+            "militia PRESENT (no garrison)",
+            "watch PRESENT",
+            "NO organized force at all",
+            "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
+            "arcane defense PRESENT",
+            "arcane defense ABSENT",
+            "FIXTURE: gates",
+            "FIXTURE: charter hall",
+            "FIXTURE: free company",
+            "ARCANE: wizard's tower",
+            "ARCANE: mages' guild",
+            "ARCANE: alchemists",
+            "ARCANE: divine",
+            "ARCANE: druidic",
+            "ARCANE: practitioners"
+          ]
+        },
+        {
+          "field": "companyStopped",
+          "attach": [
+            "walls PRESENT",
+            "walls ABSENT",
+            "garrison PRESENT",
+            "militia PRESENT (no garrison)",
+            "watch PRESENT",
+            "NO organized force at all",
+            "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
+            "charter hall ABSENT where the country warrants one",
+            "arcane defense PRESENT",
+            "arcane defense ABSENT",
+            "FIXTURE: gates",
+            "FIXTURE: charter hall",
+            "ARCANE: wizard's tower",
+            "ARCANE: mages' guild",
+            "ARCANE: alchemists",
+            "ARCANE: divine",
+            "ARCANE: druidic",
+            "ARCANE: practitioners"
+          ]
+        },
         {
           "field": "forces",
           "attach": [
@@ -61266,6 +61562,7 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
             "FIXTURE: gates",
@@ -61284,7 +61581,9 @@
             "walls PRESENT",
             "walls ABSENT",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61309,7 +61608,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61328,6 +61629,7 @@
             "watch PRESENT",
             "NO organized force at all",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61349,7 +61651,9 @@
             "walls ABSENT",
             "garrison PRESENT",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61372,7 +61676,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61394,7 +61700,9 @@
             "garrison PRESENT",
             "militia PRESENT (no garrison)",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61419,7 +61727,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "FIXTURE: gates",
             "FIXTURE: charter hall",
@@ -61442,7 +61752,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61462,7 +61774,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61483,7 +61797,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61507,7 +61823,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61527,7 +61845,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61549,7 +61869,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61572,7 +61894,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT"
@@ -61588,7 +61912,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61609,7 +61935,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61633,7 +61961,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61657,7 +61987,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61681,7 +62013,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -61701,7 +62035,9 @@
             "watch PRESENT",
             "NO organized force at all",
             "mercenary / contracted forces PRESENT",
+            "contracted forces STOPPED by the occupiers",
             "charter hall PRESENT (specialist monster response)",
+            "charter hall STOPPED by the siege",
             "charter hall ABSENT where the country warrants one",
             "arcane defense PRESENT",
             "arcane defense ABSENT",
@@ -64297,15 +64633,15 @@
     }
   ],
   "factBudget": {
-    "zeroK": 86,
-    "executable": 492,
+    "zeroK": 92,
+    "executable": 494,
     "notExecutable": 369,
     "byBlock": [
       [
         "DS-DEF-5",
         {
-          "zeroK": 11,
-          "spines": 20
+          "zeroK": 17,
+          "spines": 22
         }
       ],
       [
@@ -64718,11 +65054,11 @@
       ],
       [
         0,
-        44
+        50
       ],
       [
         1,
-        101
+        97
       ],
       [
         2,
@@ -64732,8 +65068,8 @@
   },
   "grains": {
     "branch": {
-      "zeroK": 86,
-      "executable": 492,
+      "zeroK": 92,
+      "executable": 494,
       "notExecutable": 369,
       "histogram": [
         [
@@ -64766,11 +65102,11 @@
         ],
         [
           0,
-          44
+          50
         ],
         [
           1,
-          101
+          97
         ],
         [
           2,
@@ -64798,7 +65134,7 @@
         "DS-SUP-2",
         "DS-WAR-3"
       ],
-      "readPaths": 854,
+      "readPaths": 864,
       "modifierEligibleFactsByTab": [
         [
           "economics",
@@ -64855,8 +65191,8 @@
       ]
     },
     "function": {
-      "zeroK": 170,
-      "executable": 492,
+      "zeroK": 174,
+      "executable": 494,
       "notExecutable": 369,
       "histogram": [
         [
@@ -64881,15 +65217,15 @@
         ],
         [
           -1,
-          39
+          42
         ],
         [
           0,
-          85
+          86
         ],
         [
           1,
-          101
+          99
         ],
         [
           2,
@@ -64920,7 +65256,7 @@
         "DS-SUP-2",
         "DS-WAR-3"
       ],
-      "readPaths": 1155,
+      "readPaths": 1166,
       "modifierEligibleFactsByTab": [
         [
           "economics",
@@ -65313,19 +65649,19 @@
     ],
     "summary": {
       "rows": {
-        "LICENSED": 131,
+        "LICENSED": 133,
         "OFFICE": 3,
         "SOURCE-UNRESOLVED": 727
       },
       "fields": {
-        "LICENSED": 233,
+        "LICENSED": 235,
         "OFFICE": 5,
-        "SOURCE-UNRESOLVED": 860
+        "SOURCE-UNRESOLVED": 868
       },
       "byKind": [
         [
           "muster",
-          66
+          68
         ],
         [
           "market",
@@ -65365,7 +65701,7 @@
         ]
       ],
       "unresolvedGrounds": {
-        "no-mapping": 860,
+        "no-mapping": 868,
         "no-institution-in-roster": 0
       },
       "twoSourceRows": 10,
@@ -66756,8 +67092,8 @@
       "leafBoth": 0,
       "leafEither": 3,
       "leafRows": [],
-      "deskRoots": 111,
-      "deskSegments": 278
+      "deskRoots": 113,
+      "deskSegments": 280
     }
   },
   "ratifiedAliases": {
@@ -66806,6 +67142,16 @@
       "book",
       "books",
       "toll"
+    ],
+    "charterStopped": [
+      "muster",
+      "roll",
+      "rolls"
+    ],
+    "companyStopped": [
+      "muster",
+      "roll",
+      "rolls"
     ],
     "covert": [
       "muster",
@@ -67665,7 +68011,7 @@
         "readinessBandOf(readinessScore).label (via POSTURE_POOL_OF_BADGE in defenseStateProse.js)"
       ],
       "readingFunction": "POSTURE_POOL_OF_BADGE",
-      "count": "9 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "10 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -68020,7 +68366,7 @@
       "subject": "Safe",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "8 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "9 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -68411,12 +68757,34 @@
     {
       "tier": "THIN",
       "block": "DS-DEF-5",
+      "subject": "contracted forces STOPPED by the occupiers",
+      "fields": [
+        "forces.mercenary.present",
+        "companyStopped"
+      ],
+      "readingFunction": "contractedForcePoolKey",
+      "count": "1 variant(s) · 1 grammar(s) · slots {settlement}"
+    },
+    {
+      "tier": "THIN",
+      "block": "DS-DEF-5",
       "subject": "charter hall PRESENT (specialist monster response)",
       "fields": [
         "forces.charter.present"
       ],
       "readingFunction": "charterPoolKey",
       "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+    },
+    {
+      "tier": "THIN",
+      "block": "DS-DEF-5",
+      "subject": "charter hall STOPPED by the siege",
+      "fields": [
+        "forces.charter.present",
+        "charterStopped"
+      ],
+      "readingFunction": "charterPoolKey",
+      "count": "1 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",

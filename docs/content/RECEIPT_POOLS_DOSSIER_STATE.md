@@ -3527,10 +3527,16 @@ may not say the contract is failing unless the economic arm supplies that.
 2. `[street · mercenary]` The town pays for some of its soldiers and knows which ones, and treats them accordingly.
 3. `[unfolding]` The hired companies at {settlement} are doing the job they were paid for, and their contracts will run out one day.
 
+**contracted forces STOPPED by the occupiers**
+1. `[ledger · crisis: occupied]` The hired companies are still in {settlement}, but the occupiers allow them no work.
+
 **charter hall PRESENT (specialist monster response)** {colour}
 1. `[ledger]` When ordinary arms are no use, {settlement} has people hired for the job under its charter for specialist work.
 2. `[street]` There is somewhere at {settlement} to take the problems that are no work for soldiers, and the town uses it more than it admits.
 3. `[visitor]` {settlement} keeps a chartered hall for trouble that ordinary arms cannot handle, and the hall is busy.
+
+**charter hall STOPPED by the siege**
+1. `[ledger · crisis: under_siege]` Adventurers at {settlement} take no contracts while the siege lasts.
 
 **charter hall ABSENT where the country warrants one** {colour}
 1. `[ledger]` {settlement} has no specialists. Whatever comes out of the country is met by whoever is there, right for it or not.
@@ -3883,7 +3889,7 @@ street, the unfolding).
 5. `[street · no guardPresence]` With nobody at {settlement} paid to keep order, the hunger is policed by neighbours watching each other's doors.
 
 **override: UNDER OCCUPATION** {colour}
-1. `[ledger]` The occupiers command {settlement}'s defence now. The arms in the town are theirs, and the people here could raise very little against them.
+1. `[ledger · no garrison]` The occupiers command {settlement}'s defence now. The arms in the town are theirs, and the people here could raise very little against them.
 2. `[street]` The occupiers' troops at {settlement} protect it from everyone except the people who sent them.
 3. `[unfolding]` As long as the occupation lasts, {settlement}'s defence is someone else's to order.
 

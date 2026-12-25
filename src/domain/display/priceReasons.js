@@ -12,6 +12,7 @@ import { crisisNamedOf } from './crisisStoppedRow.js';
 import { wareIsCounted, wareNameOf } from './wareNames.js';
 import { GOODS_TABLE } from '../../data/goodsTable.js';
 import { serviceKindOf } from '../../data/serviceKinds.js';
+import { crisisActOnKind } from '../../data/crisisServices.js';
 import { wareBroughtIn } from '../supply/broughtIn.js';
 import { waresSold } from '../supply/waresSold.js';
 
@@ -81,12 +82,15 @@ const NOT_MADE_OF = Object.freeze({ 'Beeswax candles': 'tallow', 'Tallow candles
  *    there is too little of it here. The same for an entry that is itself the ware, whose stored reason names none: boots that are bought in, or whose
  *    leather is;
  *  - beeswax candles are short of candles and never of tallow;
- *  - a room is dearer for the meals in its price: the food costs more, the room itself needs no bread.
+ *  - a room is dearer for the meals in its price: the food costs more, the room itself needs no bread;
+ *  - leave to build is not dearer because more people want it, in a crisis that has less built.
  * @param {unknown} why @param {unknown} settlement @param {{ name?: unknown, institution?: unknown }} [row] the entry @returns {unknown}
  */
 export function reasonOnPage(why, settlement, row = {}) {
   if (typeof why !== 'string') return why;
   const [cause, ware, ...rest] = why.split(':');
+  // R1 CRISIS, class 19: a crisis that has less built does not raise the demand for leave to build; the price stands, and gives no reason
+  if (cause === 'want' && ware && row.name === 'Building permits' && (crisisActOnKind(ware, 'building')?.want ?? 1) < 1) return null;
   if (why === 'outside') return ownWareFromOutside(settlement, row);
   if (!ware || rest.length || (cause !== 'outside' && cause !== 'short')) return why;
   if (NOT_MADE_OF[String(row.name ?? '')] === ware) return 'short';

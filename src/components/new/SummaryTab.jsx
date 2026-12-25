@@ -227,7 +227,7 @@ function SummaryTab({ settlement:r }) {
       {/* Pressure sentence if no arrivalScene */}
       {r.pressureSentence&&!r.arrivalScene&&<div style={{background:stresses.length?'#faf6ef':'#1b1408',...edged(stresses.length?'1px solid #e0d0b0':'1px solid #3a2a10',stresses.length?'3px solid #a0762a':undefined),padding:'10px 14px',marginBottom:14}}>
         <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:gold,textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:5}}>Current Situation</div>
-        <p style={{fontSize:FS.md,color:stresses.length?'#3a2a10':'#f0e8d8',lineHeight:1.55,margin:0,fontStyle:'italic'}}>{r.pressureSentence}</p>
+        <p style={{fontSize:FS.md,color:stresses.length?'#3a2a10':'#f0e8d8',lineHeight:1.55,margin:0,fontStyle:'italic'}}>{churchLineShown(r.pressureSentence, r)}</p>
       </div>}
 
       {/* ── SITUATION ROW (3 scannable tiles) ───────────────────────────── */}
@@ -374,7 +374,7 @@ function SummaryTab({ settlement:r }) {
             {reason.map((line,i)=><p key={i} style={{fontSize:FS.sm,color:swatch.inkMag2,lineHeight:1.5,paddingLeft:10,borderLeft:'2px solid #e0d0b0',margin:'0 0 4px'}}>{line}</p>)}
           </div>}
           {r.pressureSentence&&stresses.length>0&&<div style={{marginTop:10,background:swatch['#F7F0E4'],borderLeft:'3px solid #a0762a',padding:'7px 10px'}}>
-            <p style={{fontSize:FS.sm,color:swatch['#3A2A10'],fontStyle:'italic',margin:0}}>{r.pressureSentence}</p>
+            <p style={{fontSize:FS.sm,color:swatch['#3A2A10'],fontStyle:'italic',margin:0}}>{churchLineShown(r.pressureSentence, r)}</p>
           </div>}
         </div>}
       </div>}

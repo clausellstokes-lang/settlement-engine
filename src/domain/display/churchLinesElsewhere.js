@@ -23,7 +23,7 @@
 import { churchNameHeld, churchWordsHeld, inWorshipWords, worshipHouseWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; import { LINES_SAID_ANEW, lineSaidAnew } from './linesSaidAnew.js'; // QUILLS 1: a maker's own words as written
 import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
-import { factsOf } from '../facts/factsOf.js';
+import { factsOf } from '../facts/factsOf.js'; import { crisisLineHere } from './crisisLinesHere.js';
 import { INCOME_DISPLAY_NAMES } from './incomeDisplayName.js';
 import { HOUSE_LABEL_WORDS, earlierPrintedNames, institutionEarlierLabel, institutionHouseLabel } from './institutionDisplayName.js';
 // THE NAMES' SEAM (SOUTH ASIAN BUILD 3; the chair's N-17 point 8 (b)): the door's table, the lines a renamed house needs and
@@ -207,7 +207,7 @@ const namesCellOf = (set, key) => (key != null && Object.hasOwn(set, key) ? set[
  */
 export function churchLineShown(line, record) {
   if (typeof line !== 'string' || !line || isMakersWords(record, line)) return line;
-  const said = String(lineSaidAnew(line)); // a stored line another line of the same settlement denied (SLIPS POWER)
+  const said = String(crisisLineHere(lineSaidAnew(line), record)); // R1 CRISIS: a crisis's line by what stands here; a stored line another line of the same settlement denied (SLIPS POWER)
   const key = namesKeyOf(record);
   const placed = phrasesShownIn([...PLACE_LINES, ...(namesCellOf(HOUSES_BY_CULTURE, key) || [])], said, record, PLACE_POOL);
   const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, key);

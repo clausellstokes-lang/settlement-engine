@@ -442,7 +442,7 @@ function crisisPartiesOf(hook, cast, settlement) {
     if (power) out.push({ kind: 'power', name: power });
   };
   if (hook.bound === 'lever') {
-    const { lever, loser } = leverAndLoserOf(/** @type {never} */ (cast));
+    const { lever, loser } = leverAndLoserOf(/** @type {never} */ (cast), settlement);
     if (lever?.holderId) out.push({ kind: 'person', id: String(lever.holderId) });
     if (loser?.factionId) out.push({ kind: 'power', name: String(loser.factionId) });
     return out;
@@ -489,7 +489,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   /** @type {PlotHook[]} */
   const hooks = [];
   const facts = settlementHookFacts(settlement);
-  const drawConflictHook = createConflictHookDraw(() => factsOf(settlement));
+  const drawConflictHook = createConflictHookDraw(() => factsOf(settlement), foodHolderOf(settlement));
   const powerNames = hookPartyRosterOf(settlement).rosterPowerNames || new Set();
   const ownOf = typeof options.own === 'function' ? options.own : null;
   /** The maker's word on a line: the caller's, else the laid record's own (display/makersWords.js). @param {HookPlace} at @param {unknown} words */
@@ -704,3 +704,11 @@ export function countPlotHookCategories(hooks = []) {
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { isMakersWords } from '../display/makersWords.js'; // QUILLS 1: a maker's own hook, as written
+
+/** The power a famine raised that holds what is left of the food, by the name it was born with; '' where none stands openly. @param {PlotHookSettlement} settlement @returns {string} */
+function foodHolderOf(settlement) {
+  const powers = /** @type {{ powerStructure?: { factions?: unknown } | null }} */ (settlement).powerStructure?.factions;
+  const row = (Array.isArray(powers) ? powers : []).find((f) => f && f.hidden !== true && RAISED_VOICES.famine.powers.includes(String(bornNameOf(String(f.faction ?? f.name ?? '')))));
+  return row ? String(row.faction ?? row.name) : '';
+}
+import { RAISED_VOICES } from '../crisis/crisisCast.js'; import { bornNameOf } from '../../data/basePowerNames.js'; // R1 CRISIS, class 12

@@ -22,7 +22,7 @@ import { withPeopleShown } from '../../domain/people/linesThatFit.js';
 
 /** How each kind's page prints a field; a field not named here is printed as the record keeps it. @type {Readonly<Record<string, (words: string, part: any, record: any) => unknown>>} */
 const SAID = Object.freeze({
-  'arrival.arrivalScene': (words, _part, s) => churchLineShown(words, s),
+  'arrival.arrivalScene': (words, _part, s) => churchLineShown(words, s), 'pressure.pressureSentence': (words, _part, s) => churchLineShown(words, s),
   'tension.description': (_words, part, s) => tensionDescriptionShown(s, part),
   'tie.description': (words, _part, s) => churchLineShown(words, s),
   'tie.tension': (words, _part, s) => churchLineShown(words, s),

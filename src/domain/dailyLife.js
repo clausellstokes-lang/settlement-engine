@@ -601,6 +601,11 @@ function withGovernment(lines, s) {
   return lines.map((l) => ({ ...l, text: fillAgreement(l.text, { gov }, { gov: person }).replace(/\{gov\}/g, powerNameWithArticle(gov)) }));
 }
 
+/** R1 CRISIS, class 4: the lines of the grievance against the ruler that say people do as they are told. */
+const SAYS_OBEYED = new Set(['L5', 'L12']);
+/** The words for a ruler's standing under which people may be told to think ill of whoever rules. A record with no word keeps the old rule. @param {DailyLifeSettlement} s */
+const rightToRuleDoubted = (s) => ['', 'Contested', 'Legitimacy Crisis'].includes(String(/** @type {{ powerStructure?: { publicLegitimacy?: { label?: unknown } | null } | null }} */ (s).powerStructure?.publicLegitimacy?.label ?? ''));
+
 /**
  * @param {DailyLifeSettlement} s
  * @param {DailyLifeContext} ctx
@@ -612,7 +617,7 @@ function deriveCommonerResentments(s, ctx) {
   const facts = factsFor(s);
   /** @type {Array<keyof typeof COMMONER_RESENTMENTS>} */
   const branches = [];
-  if (GRIEVANCE_BANDS.includes(ctx.causal.bands.public_legitimacy)) branches.push('legitimacy');
+  if (GRIEVANCE_BANDS.includes(ctx.causal.bands.public_legitimacy) && rightToRuleDoubted(s)) branches.push('legitimacy');
   // R24-A2 (the chair's R24h, reversing R24a's price-only keep): the food grievance fires only where THE FARE BAND says
   // people go short. A page that prints its place as fed has NO food grievance: a metropolis fed by trade is the common
   // case, and a third of them would have printed one sentence about a price no record holds.
@@ -622,7 +627,7 @@ function deriveCommonerResentments(s, ctx) {
   const house = houseFinder(s);
   const parts = [];
   for (const branch of branches) {
-    const eligible = withGovernment(filterDeclared(COMMONER_RESENTMENTS[branch], { facts, poolId: `dailyLife.commoner_resentments.${branch}`, surface: 'dailyLife' }), s);
+    const eligible = withGovernment(filterDeclared(branch === 'legitimacy' && !obeyedHere(s) ? COMMONER_RESENTMENTS[branch].filter((l) => !SAYS_OBEYED.has(l.id)) : COMMONER_RESENTMENTS[branch], { facts, poolId: `dailyLife.commoner_resentments.${branch}`, surface: 'dailyLife' }), s);
     const said = sayDeclared(pickNameable(s, eligible, 'commoner_resentments', branch, house, ctx.stated), house, refs, s);
     if (!said) continue;
     const cited = GRIEVANCE_REFS[branch];
@@ -912,15 +917,20 @@ function beatSayable(s, name) {
 const recentBranch = (branch) => (Object.hasOwn(RECENT_CHANGES, branch) ? /** @type {keyof typeof RECENT_CHANGES} */ (branch) : null);
 
 /**
- * What a crisis leaves behind at the birth whose lines here speak of something else: a debt as taxes lost, a split between the powers
- * as an office nobody obeys, raids as a war. The crisis tells itself on its own pages, so these are not said.
- * @type {Readonly<Record<string, (crises: Set<string>) => boolean>>}
+ * R1 CRISIS, class 15: A TROUBLE OF THE PLACE'S OWN IS NEVER TOLD AS ONE FROM ELSEWHERE. A crisis is also kept as a condition, and which
+ * one has one home, `conditionPromotion.js :: archetypeForStressor`. The `regional_` conditions' lines here all speak of another place ("Religious
+ * trouble elsewhere is unsettling the faithful here."), so a condition that one of the settlement's own crises is kept as is not said: the
+ * crisis tells itself on its own pages. One is true of both: people who arrive were driven from their homes elsewhere. Raids are kept as
+ * a war, and are none.
+ * @param {DailyLifeSettlement} s @param {{ archetype?: unknown, triggeredAt?: { sourceEventType?: unknown } | null }} c @param {Set<string>} crises
+ * @returns {boolean}
  */
-const SPEAKS_OF_ANOTHER = Object.freeze({
-  regional_tax_revenue_disruption: (crises) => crises.has('indebted'),
-  regional_authority_instability: (crises) => crises.has('politically_fractured'),
-  war_pressure: (crises) => crises.has('monster_pressure') && !crises.has('wartime') && !crises.has('under_siege'),
-});
+function ownTroubleAsAnothers(s, c, crises) {
+  const kept = String(c.archetype ?? '');
+  if (kept === 'war_pressure') return c.triggeredAt?.sourceEventType === 'GENERATION' && crises.has('monster_pressure') && !crises.has('wartime') && !crises.has('under_siege');
+  if (!kept.startsWith('regional_')) return false;
+  return canonStressors(s).some((entry) => archetypeForStressor(entry) === kept && !(entry?.type === 'mass_migration' && migrationDirectionOf(entry) === 'influx'));
+}
 
 /**
  * @param {DailyLifeSettlement} s
@@ -958,7 +968,7 @@ function deriveRecentChanges(s, ctx) {
   const fresh = ctx.conditions.filter((c) => (c.duration?.elapsedTicks ?? 0) < 2);
   const { crises } = printedOf(s);
   for (const c of fresh.slice(0, 2)) {
-    if (c.triggeredAt?.sourceEventType === 'GENERATION' && SPEAKS_OF_ANOTHER[c.archetype]?.(crises)) continue;
+    if (ownTroubleAsAnothers(s, c, crises)) continue;
     const branch = recentBranch(`condition.${c.archetype}`);
     if (!branch || taken.includes(branch)) continue;
     const text = say(branch);
@@ -1202,3 +1212,5 @@ function withCrimeWaveOnTheFloor(facts, s) {
   return /** @type {FactsLike} */ (out);
 }
 import { crimeWaveOnTheFloor } from './display/verySafeLineShown.js'; // SURVEY JOIN ruling E: at the END, so no cited line moves
+import { archetypeForStressor } from './conditionPromotion.js'; import { canonStressors } from './canonicalAccessors.js'; import { migrationDirectionOf } from './crisis/migrationDirection.js'; // R1 CRISIS, class 15
+import { obeyedHere } from './seat/seatState.js'; // R1 CRISIS, class 4

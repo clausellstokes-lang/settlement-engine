@@ -116,7 +116,7 @@ import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { chainCrisisStateShown } from '../../facts/tradeAtWork.js';
 import { factsAnswered } from '../../facts/factsAnswered.js'; import { courtHoldersOf, defenceOf } from '../../facts/defence.js'; // BAR8-DESKS-2 (BR32 (4)): the Legal row's own court keys the internal row; FAULTS-WATCH item 5: and its live prison
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
-import { corpusAdmittingPostureLines } from './postureLineDisqualifiers.js'; import { eachSaidOfMany } from '../oneHouseOrMany.js';
+import { corpusAdmittingPostureLines } from './postureLineDisqualifiers.js'; import { eachSaidOfMany } from '../oneHouseOrMany.js'; import { hireStoppedBy } from '../hiredAtWork.js';
 import { printedRuleNameOf } from '../../seat/seatRead.js'; import { withPossessiveTurnedLine } from '../powerSentenceName.js';
 
 /**
@@ -1534,9 +1534,12 @@ export function forceCorePoolKey(forces) {
  * DS-DEF-5 lens 3 — CONTRACTED FORCE. Present only. The corpus wrote no "hires nobody"
  * pool, and inventing silence-as-absence prose here would be the desk improvising past its
  * own corpus.
- * @param {Readonly<Record<string, {present: boolean}>>} forces @returns {string|null}
+ *
+ * R1 CRISIS, class 1: `stopped` is the crisis that stopped their work (`hiredAtWork.js`, the reading Services prints its mark by).
+ * @param {Readonly<Record<string, {present: boolean}>>} forces @param {string|null} [stopped] @returns {string|null}
  */
-export function contractedForcePoolKey(forces) {
+export function contractedForcePoolKey(forces, stopped = null) {
+  if (forces.mercenary.present && stopped === 'occupied') return 'contracted forces STOPPED by the occupiers';
   return forces.mercenary.present ? 'mercenary / contracted forces PRESENT' : null;
 }
 
@@ -1545,9 +1548,11 @@ export function contractedForcePoolKey(forces) {
  * ONE. The second half is why this lens takes the threat tier: "retains no specialists" is
  * only a finding about a town the country actually presses.
  * @param {Readonly<Record<string, {present: boolean}>>} forces @param {unknown} monsterThreat
+ * @param {string|null} [stopped] the crisis that stopped the hall's work (`hiredAtWork.js`)
  * @returns {string|null}
  */
-export function charterPoolKey(forces, monsterThreat) {
+export function charterPoolKey(forces, monsterThreat, stopped = null) {
+  if (forces.charter.present && stopped === 'under_siege') return 'charter hall STOPPED by the siege';
   if (forces.charter.present) return 'charter hall PRESENT (specialist monster response)';
   return countryWarrantsCharter(monsterThreat)
     ? 'charter hall ABSENT where the country warrants one' : null;
@@ -1631,16 +1636,6 @@ export function defenseForcesProse(settlement, options = {}) {
   const slots = { settlement: properFill(text(settlement?.name)) };
   const config = settlement?.config || {};
 
-  /** @param {string|null} poolKey */
-  const rung = (poolKey) => (poolKey
-    ? legibilityRung('', composeStateProse(CORPUS, 'DS-DEF-5', {
-      ...options,
-      slots,
-      spineKey: poolKey,
-      candidates: defenseStateProseCandidates('DS-DEF-5', settlement),
-    }), [])
-    : null);
-
   // THE FIXTURES (W2 DEF construction C9; R-W3 for the free company): each said beside its
   // own group's line, never alone, and only when the roster carries the fixture.
   /** @param {string|null} poolKey @param {string|null} fixtureKey */
@@ -1658,15 +1653,16 @@ export function defenseForcesProse(settlement, options = {}) {
   // The free company's hall is not in the mercenary bucket (`defenseInstitutionBuckets.js`), so
   // its clause rides beside the contracted line where one speaks and beside the force line
   // otherwise — never twice.
-  const contractedKey = contractedForcePoolKey(forces);
-  const freeCompanyKey = freeCompanyFixturePoolKey(settlement?.economicState?.compound?.inst);
+  const companyStopped = hireStoppedBy(settlement, 'company'), charterStopped = hireStoppedBy(settlement, 'charter');
+  const contractedKey = contractedForcePoolKey(forces, companyStopped);
+  const freeCompanyKey = freeCompanyFixturePoolKey(settlement?.economicState?.compound?.inst, companyStopped);
 
   // one charter hall or a city's several guilds: said here, for the page, the print and the shared copy alike
   return eachSaidOfMany(Object.freeze({
     fortification: rungWith(fortificationPoolKey(forces.walls.present), gatesFixturePoolKey(settlement?.economicState?.compound?.inst, forces.walls.present)),
     force: rungWith(forceCorePoolKey(forces), contractedKey ? null : freeCompanyKey),
-    contracted: rungWith(contractedKey, freeCompanyKey),
-    charter: rungWith(charterPoolKey(forces, config.monsterThreat), charterFixturePoolKey(settlement?.economicState?.compound?.inst, forces.charter.present)),
+    contracted: rungWith(contractedKey, companyStopped ? null : freeCompanyKey),
+    charter: rungWith(charterPoolKey(forces, config.monsterThreat, charterStopped), charterStopped ? null : charterFixturePoolKey(settlement?.economicState?.compound?.inst, forces.charter.present)),
     arcane: rungWith(
       arcaneDefensePoolKey(forces, magicWorksAt({ settlement })),
       arcaneFixturePoolKey(settlement?.economicState?.compound?.inst, settlement?.defenseProfile?.traditions, forces.magicDef.present),
@@ -1718,9 +1714,10 @@ export function charterFixturePoolKey(inst, charter) {
   return null;
 }
 
-/** @param {{hasFreeCompany?: unknown}|null|undefined} inst @returns {string|null} */
-export function freeCompanyFixturePoolKey(inst) {
+/** @param {{hasFreeCompany?: unknown}|null|undefined} inst @param {string|null} [stopped] the crisis that stopped its work @returns {string|null} */
+export function freeCompanyFixturePoolKey(inst, stopped = null) {
   if (!inst || typeof inst !== 'object') return null;
+  if (inst.hasFreeCompany === true && stopped === 'occupied') return 'contracted forces STOPPED by the occupiers';
   if (inst.hasFreeCompany === true) return 'FIXTURE: free company';
   return null;
 }

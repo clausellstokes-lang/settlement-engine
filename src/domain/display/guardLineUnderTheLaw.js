@@ -194,7 +194,9 @@ export function safetyLineAsPrinted(text, record) {
   if (SIEGE_ORDER_FRAME.frame.test(out) && atomHolds(LAW_ANSWERS_ATOM, { lawBand: lawBandOf(record) }) === false) {
     out = out.replace(SIEGE_ORDER_FRAME.frame, (_, /** @type {string} */ subject) => SIEGE_ORDER_FRAME.twin(subject));
   }
-  return out;
+  // R1 CRISIS, class 1: a company whose work the crisis stopped protects nobody for pay; the table's next line stands in its place
+  if (out.includes(HIRED_FOR_PAY) && hireStoppedBy(record, 'company')) out = out.replace(HIRED_FOR_PAY, 'There is no guard worth the name.');
+  return crisisLineHere(out, record); // R1 CRISIS, class 3: no "new rules" where nobody made any
 }
 
 // ─── BAR7-ORDER (BRIEF-BAR7's BAR7-ORDER item 2, the audit's low.hook-party, and the chair's read of 4275a997d; vetoable by
@@ -308,6 +310,7 @@ export function guardLineUnderTheForce(text, record) {
       out = `The ${p[1]} ${many ? 'are' : 'is'} thinly kept${kit}${p[3] || ''}.${out.slice(p[0].length)}`;
     }
   }
+  out = hiredLineShown(out, record);
   if (orderForceOf(record).payCut) {
     for (const [re, to] of PAY_CUT_TWINS) {
       const g = /** @type {RegExp} */ (re).exec(out);
@@ -377,3 +380,22 @@ function peopleNamesOf(record) {
   const npcs = /** @type {{ npcs?: unknown } | null | undefined} */ (record)?.npcs;
   return (Array.isArray(npcs) ? npcs : []).map((n) => /** @type {{ name?: unknown } | null} */ (n)?.name).filter((n) => typeof n === 'string' && n !== '').map(String).sort((a, b) => b.length - a.length);
 }
+
+/**
+ * R1 CRISIS, class 1: THE HIRED SWORDS WHERE THE CRISIS STOPPED THEIR WORK. The safety writer names the hired company from the
+ * roster alone; Services says beside it that the company's hire is stopped (`hiredAtWork.js`, the one reading). There the line that
+ * has them back the garrison is not said, and the line that has them keep the peace says what the page's own Defence line says.
+ * Print only: the stored line stays as drawn.
+ */
+const HIRED_BACK = / Hired swords back the garrison(?: when the purse allows)?\./;
+const HIRED_KEEP = /^(?:There is no standing guard; a hired company is paid to keep the peace, and gives what it is paid for\.|A hired company is on the books and comes when it is called, but there is hardly the coin to keep it\.|A mercenary company provides enforcement: professional and effective, but loyal to the contract, not the community\.)(?: If the pay stops, the company goes\.)?/;
+/** @param {string} text @param {unknown} record @returns {string} */
+function hiredLineShown(text, record) {
+  if (!HIRED_BACK.test(text) && !HIRED_KEEP.test(text)) return text;
+  return hireStoppedBy(record, 'company') ? text.replace(HIRED_BACK, '').replace(HIRED_KEEP, HIRED_IDLE) : text;
+}
+/** The safety writer's line on a company that keeps the peace alone (`safetyProfile.js`, the Unsafe band). */
+const HIRED_FOR_PAY = 'The mercenary company protects those who pay it and nobody else.';
+/** VETOABLE wording. */
+export const HIRED_IDLE = 'There is no standing guard, and the occupiers allow the hired company no work.';
+import { hireStoppedBy } from './hiredAtWork.js'; import { crisisLineHere } from './crisisLinesHere.js';

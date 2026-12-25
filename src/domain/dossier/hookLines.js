@@ -229,6 +229,9 @@ function spoken(line, a, b, issue) {
   return typeof v === 'function' ? openOnCapital(v(a, b, issue)) : String(v);
 }
 
+/** The quarrel over the food of a famine, by its name now and before. */
+const FOOD_THAT_IS_LEFT = /^(?:The grain that is left|Control of the remaining grain stores)$/;
+
 /**
  * ONE DRAW PER DOSSIER, WITHOUT REPLACEMENT PER FAMILY.
  *
@@ -239,11 +242,13 @@ function spoken(line, a, b, issue) {
  *
  * @param {object|null|(() => object|null)} [facts] `factsOf(settlement)` (or a thunk), which
  *   answers a declared line; none = a declared line is refused (fail-closed)
+ * @param {string} [foodHolder] the power that holds the food, where a crisis raised one (R1 CRISIS, class 12): in a quarrel over the
+ *   food that is left, which it is no party to, the line names it as the side that has the food. The draw does not read it.
  * @returns {(conflict: { parties?: unknown, issue?: unknown }) => string[]} the lines for
  *   one conflict, in the order they should be read. One line per conflict: the chair's
  *   ruling 3 ("one hook per conflict, chosen").
  */
-export function createConflictHookDraw(facts = null) {
+export function createConflictHookDraw(facts = null, foodHolder = '') {
   /** @type {Map<string, { base: number, used: number }>} */
   const draws = new Map();
   return (conflict) => {
@@ -272,7 +277,8 @@ export function createConflictHookDraw(facts = null) {
       draw: (p) => p[offset % p.length], facts, key: `${a}>${b}::${rawIssue}::${family}`,
       poolId: `HOOK_LINE_POOLS.conflict.${family}`, surface: 'plot_hooks', drawKind: 'H',
     });
-    return drawn.line == null ? [] : [spoken(drawn.line, pa, pb, issue)];
+    const has = foodHolder && FOOD_THAT_IS_LEFT.test(rawIssue) && !parties.includes(foodHolder) ? hookPartyOf(foodHolder, 'One power') : pa;
+    return drawn.line == null ? [] : [spoken(drawn.line, has, pb, issue)];
   };
 }
 

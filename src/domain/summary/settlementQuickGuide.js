@@ -12,6 +12,7 @@
  * about who matters, what is urgent, or where play begins.
  */
 
+import { churchLineShown } from '../display/churchLinesElsewhere.js';
 import { crisisHookFor } from '../crisis/crisisHooks.js';
 import { resolveSibling } from '../facts/drawDeclared.js';
 import { bornNameOf } from '../../data/basePowerNames.js';
@@ -1114,7 +1115,7 @@ function foodSecurityClause(label, settlement) {
  * @returns {QuickGuideFact}
  */
 function composePressure(settlement) {
-  const direct = cleanText(settlement.pressureSentence);
+  const direct = cleanText(churchLineShown(settlement.pressureSentence, /** @type {never} */ (settlement))); // R1 CRISIS
   if (direct) {
     return fact(
       'immediate_pressure',
