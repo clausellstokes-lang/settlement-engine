@@ -771,26 +771,27 @@ export function strikeExcludedGood(list, key, val) {
 
 /** Whether a chain of the record is a ware on its way through: a trade the draw opened, on no ground of the settlement's own. @param {any} c */
 const passesOnly = (c) => c.entrepot === true && Boolean(PASSING_TRADE[c.chainId]) && !c.substituteActive && (!c.resourceKey || c.resourceCondition === 'absent');
+/** Whether none of the chain's own institutions stands on it: the trading institutions of the passing table opened it. @param {any} c */
+const openedByTradersAlone = (c) => !Object.values(SUPPLY_CHAIN_NEEDS).some((need) => need.chains.some((chain) => chain.id === c.chainId && chain.processingInstitutions.some((p) => c.processingInstitutions.includes(p))));
 /**
- * An export list with every ware that passes through on it, each by its own name with the transit mark, once, after the goods of the place.
- * None under a siege; taxed where the exports are; none the maker excluded before the forging or took off since.
- * @param {string[]} exports @param {ReadonlyArray<any>} activeChains
- * @param {{ stressTypes?: string[], goodsToggles?: Record<string, any>, customTradeGoods?: { removed?: unknown[] } | null }} [settings] @returns {string[]}
+ * THE WARES THAT PASS THROUGH, on the record's exports: each by its own name with the transit mark, once, after everything the place sells. Written
+ * last of all (`generateSettlementPipeline.js`), when the lists are filled and the income is weighed, so a passing ware takes no place from a good made
+ * here and moves nothing else; and written on the record, so the maker can take each off. None under a siege; taxed where the exports are; none the
+ * maker excluded before the forging or took off since.
+ * @param {any} economicState its exports are written @param {any} config the settlement's @param {Record<string, any>} [goodsToggles]
  */
-export function withPassingWares(exports, activeChains, { stressTypes = [], goodsToggles = {}, customTradeGoods = null } = {}) {
-  if (stressTypes.includes('under_siege')) return exports;
-  const bare = (/** @type {unknown} */ x) => String(x).replace(/(?:\s*\((?:transit|naval route only|taxed by occupation)\))+$/i, '').toLowerCase();
-  const held = new Set([...exports, ...(customTradeGoods?.removed ?? [])].map(bare));
-  let passing = (activeChains || []).filter(passesOnly).flatMap((c) => PASSING_TRADE[c.chainId].wares).filter((ware) => !held.has(bare(ware)) && held.add(bare(ware)))
-    .map((ware) => `${ware} (transit)${stressTypes.includes('occupied') ? ' (taxed by occupation)' : ''}`);
-  for (const [key, val] of Object.entries(goodsToggles || {})) passing = strikeExcludedGood(passing, key, val);
-  return [...exports, ...passing];
-}
-/** The record's exports with the same, once more after the lists were folded (`steps/economyReconcilePass.js`), so the maker can take each off. @param {any} economicState @param {any} config @param {any} goodsToggles */
 export function seatPassingWares(economicState, config, goodsToggles) {
-  if (!Array.isArray(economicState?.primaryExports)) return;
-  economicState.primaryExports = withPassingWares(economicState.primaryExports, economicState.activeChains,
-    { stressTypes: [...(config?.stressTypes || []), ...(config?.intendedStressTypes || [])], goodsToggles, customTradeGoods: config?.customTradeGoods });
+  const chains = (economicState?.activeChains || []).filter(passesOnly);
+  const stress = [...(config?.stressTypes || []), ...(config?.intendedStressTypes || [])];
+  if (chains.length === 0 || !Array.isArray(economicState.primaryExports) || stress.includes('under_siege')) return;
+  const bare = (/** @type {unknown} */ x) => String(x).replace(/(?:\s*\((?:transit|naval route only|taxed by occupation)\))+$/i, '').toLowerCase();
+  const wares = chains.flatMap((/** @type {any} */ c) => PASSING_TRADE[c.chainId].wares), lines = new Set([...wares, ...chains.flatMap((/** @type {any} */ c) => c.outputs)].map(bare));
+  const added = new Set((config?.customTradeGoods?.transit || []).map(bare));
+  const own = economicState.primaryExports.filter((/** @type {unknown} */ x) => !/\(transit\)/i.test(String(x)) || !lines.has(bare(x)) || added.has(bare(x)));
+  const held = new Set([...own, ...(config?.customTradeGoods?.removed ?? [])].map(bare));
+  let passing = wares.filter((ware) => !held.has(bare(ware)) && held.add(bare(ware))).map((ware) => `${ware} (transit)${stress.includes('occupied') ? ' (taxed by occupation)' : ''}`);
+  for (const [key, val] of Object.entries(goodsToggles || {})) passing = strikeExcludedGood(passing, key, val);
+  economicState.primaryExports = [...own, ...passing];
 }
 
 export function deriveExportsFromChains(
@@ -877,10 +878,10 @@ export function deriveExportsFromChains(
     }));
 
   // 3. Entrepôt transit goods — flagged distinctively (COHERENCE-AGREE-6, F2: a chain the leaf refuses sends none)
-  // A ware of no ground of the place is written after the cut below, by its own name: it takes no place from a good made here.
-  const passingChains = activeChains.filter(passesOnly);
+  // One line for each such chain, as it always was, so that nothing after this moves by it; a trade opened by trading institutions alone, none of
+  // the chain's own, writes none here. `seatPassingWares` puts every passing ware in these lines' place, by its own name, at the very end.
   activeChains
-    .filter(c => c.entrepot && !passingChains.includes(c) && !chainYieldRefused(c, isDepletedResource))
+    .filter(c => c.entrepot && !(passesOnly(c) && openedByTradersAlone(c)) && !chainYieldRefused(c, isDepletedResource))
     .forEach(chain => goodsHeldByFoodRecord(chain.outputs, foodRecord).slice(0, 1).forEach(o => {
       // C1-E: a transit good passes through untouched; a toll on it is earned, and only where a house takes it.
       if (/^toll /i.test(o) && !goodWorkedHere(o, housedHere)) return;
@@ -919,7 +920,7 @@ export function deriveExportsFromChains(
     return true;
   });
 
-  return withPassingWares(seatForcedExports(list.slice(0, 12), goodsToggles, tier), activeChains, { stressTypes, goodsToggles }); // row 321: the cut never takes a good the maker forced
+  return seatForcedExports(list.slice(0, 12), goodsToggles, tier); // row 321: the cut never takes a good the maker forced
 }
 
 /**

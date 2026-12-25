@@ -157,7 +157,7 @@ describe('a ware made here is never told as only passing', () => {
 
   it('metalworkers with precious metals brought in make their wares; without the metals the quarter only carries them', () => {
     const chains = [chain('luxury_goods')], houses = ['Luxury goods quarter', 'Specialized metalworkers'];
-    const made = place(houses, ['Precious metals'], chains), carried = place(houses, ['Wool'], chains);
+    const made = place(houses, ['Precious metals', 'Iron'], chains), carried = place(houses, ['Wool'], chains);
     expect(chainStandingOf(chains[0], made)).toBe('bought');
     expect(chainStandingOf(chains[0], carried)).toBe('passes');
     expect(tradeListsAsPrinted(made).exports).toContain('Fine metalwork and jewelry');
@@ -169,6 +169,18 @@ describe('a ware made here is never told as only passing', () => {
     const made = place(['Vintner', 'Merchant warehouses'], ['Grapes and must'], [wine]);
     expect(chainOutputsOnCard(chainsOnPage(made)[0], made)).toEqual(['Wine']);
     expect(tradeListsAsPrinted(made).exports).toEqual(['Wine']);
+  });
+
+  it('a ware that passes through is still brought in, and one put back under its plain name is put back', () => {
+    const salt = chain('salt', { processingInstitutions: ['Merchant warehouses'], outputs: ['Preserved foods'] });
+    const through = place(['Merchant warehouses'], ['Salt'], [salt]);
+    through.economicState.primaryExports = ['Salt (transit)'];
+    expect(tradeListsAsPrinted(through).imports).toContain('Salt');
+    expect(tradeListsAsPrinted(through).exports).toEqual(['Salt (transit)']);
+    const back = place(['Merchant warehouses'], [], [salt], ['Salt (transit)']);
+    back.config.customTradeGoods.exports = ['Salt'];
+    back.economicState.primaryExports = ['Salt'];
+    expect(tradeListsAsPrinted(back).exports.map((x) => x.replace(' (transit)', ''))).toEqual(['Salt']);
   });
 
   it('a ware taken off by the maker takes no other ware with it', () => {

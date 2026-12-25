@@ -74,7 +74,10 @@ export function makersGoodsOf(record) {
   const s = /** @type {{ tier?: unknown, config?: { customTradeGoods?: Record<string, unknown> | null, _goodsToggles?: Record<string, { allow?: unknown, force?: unknown } | null> | null } | null }} */ (record && typeof record === 'object' ? record : {});
   const own = s.config?.customTradeGoods ?? {}, toggles = s.config?._goodsToggles ?? {};
   const names = (/** @type {unknown} */ list) => (Array.isArray(list) ? list : []).map((x) => String(x).replace(/(?:\s*\([^)]*\))+$/, '').trim().toLowerCase());
-  const removed = names(own.removed), added = [...names(own.exports), ...names(own.transit)].filter((good) => !removed.includes(good));
+  // a good put back under its plain name, where what was taken off was its passage, is put back
+  const struck = (Array.isArray(own.removed) ? own.removed : []).map((x) => String(x).trim().toLowerCase());
+  const back = (Array.isArray(own.exports) ? own.exports : []).map((x) => String(x).trim().toLowerCase()).filter((label) => !struck.includes(label) && struck.includes(`${label} (transit)`));
+  const removed = names(own.removed).filter((good) => !back.includes(good)), added = [...names(own.exports), ...names(own.transit)].filter((good) => !removed.includes(good));
   const edited = new Set([...added, ...removed]); // an edit of the settlement comes after the choices it was forged with
   for (const name of new Set(Object.keys(toggles).map((key) => /_good_(.+)$/.exec(key)?.[1] ?? '').filter(Boolean))) {
     if (edited.has(name.toLowerCase())) continue;

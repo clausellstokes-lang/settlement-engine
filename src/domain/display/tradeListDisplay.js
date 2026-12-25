@@ -74,13 +74,13 @@ const NOT_A_GOOD_SET = new Set(NOT_A_GOOD.map(fold));
  * @param {ReadonlyArray<unknown> | null | undefined} list the record's list (raw strings)
  * @param {Parameters<typeof factsOf>[0]} settlement the record (its `factsOf` answers the declarations)
  * @param {{ side?: 'exports'|'imports', exports?: ReadonlyArray<unknown> | null }} [options]
- *   for the imports, the exports beside them (the export wins)
+ *   for the imports, the exports beside them (the export wins, but for what only passes through)
  * @returns {string[]} the raw items kept, in order
  */
 export function displayTradeList(list, settlement, options = {}) {
   const items = (Array.isArray(list) ? list : []).filter((x) => typeof x === 'string' && x.trim());
   const exported = options.side === 'imports'
-    ? new Set((Array.isArray(options.exports) ? options.exports : []).map((x) => fold(tradeMarkOf(x).label)))
+    ? new Set((Array.isArray(options.exports) ? options.exports : []).filter((x) => !tradeMarkOf(x).kinds.includes('transit')).map((x) => fold(tradeMarkOf(x).label))) // a ware that passes through is brought in as well
     : null;
   const kept = items.filter((raw) => {
     const label = fold(tradeMarkOf(raw).label);

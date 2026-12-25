@@ -3,7 +3,7 @@
  * appropriate market institutions"): one draw for each such chain, on the settlement's own seed, that no other draw feels.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { PASSING_CHANCE, computeActiveChains, passingTradeDrawn } from '../../src/generators/computeActiveChains.js';
+import { PASSING_CHANCE, computeActiveChains, passingTradeDrawn, seatPassingWares } from '../../src/generators/computeActiveChains.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { deriveLifecycleChains } from '../../src/domain/worldPulse/institutionLifecycle.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -89,6 +89,20 @@ describe('the forged settlement', () => {
       }
     }
     expect(drawn).toBeGreaterThan(10);
+  });
+
+  it('files the wares last, after everything the place sells, once each', () => {
+    let filed = 0;
+    for (const town of towns) {
+      const list = town.economicState.primaryExports, wares = new Set(Object.values(PASSING_TRADE).flatMap((row) => row.wares));
+      const passing = list.filter((x) => /\(transit\)/.test(x) && wares.has(x.replace(/ \(.*$/, '')));
+      expect(list.slice(list.length - passing.length), town._seed).toEqual(passing);
+      const again = { ...town.economicState };
+      seatPassingWares(again, town.config, {});
+      expect(again.primaryExports, 'seated twice is seated once').toEqual(list);
+      filed += passing.length;
+    }
+    expect(filed).toBeGreaterThan(10);
   });
 
   it('shows the maker\'s own choice in Trade goods whatever the draw said', () => {
