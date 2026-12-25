@@ -266,7 +266,7 @@ describe('a card speaks of what stands here', () => {
 describe('a crisis\'s sentence follows what stands', () => {
   test('the last of the clergy go and it goes with them; they come back and it is there again', () => {
     const s = forgeIn('village', 'mass_migration', 'crisis-clergy-3');
-    const CHARITY = /charitable work among new arrivals/;
+    const CHARITY = /Charity among the new arrivals/;
     expect(rowOf(s, 'Religion').desc).toMatch(CHARITY);
     const names = liveInstitutions(s).map((h) => h.name).filter((name) => /church|priest|monaster/i.test(name) && !/^access/i.test(name));
     const without = names.reduce((now, name) => change(now, { kind: 'remove-institution', name }).town.settlement, s);
@@ -277,7 +277,7 @@ describe('a crisis\'s sentence follows what stands', () => {
   }, 60000);
   test('the last armed people go and nobody is deployed; they come back and they are', () => {
     const s = forgeIn('town', 'slave_revolt', 'crisis-armed-0');
-    const DEPLOYED = /Fully deployed for containment\./;
+    const DEPLOYED = /It is fully taken up with containing the revolt\./;
     expect(rowOf(s, 'Military').desc).toMatch(DEPLOYED);
     const names = liveInstitutions(s).map((h) => h.name).filter((name) => /watch$|garrison|militia|mercenar|barracks/i.test(name));
     const without = names.reduce((now, name) => change(now, { kind: 'remove-institution', name }).town.settlement, s);
