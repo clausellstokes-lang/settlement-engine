@@ -18,6 +18,7 @@ import { foodStoresWords } from '../../src/domain/summary/tonightSheet.js';
 import { migrationDirectionOf } from '../../src/domain/crisis/migrationDirection.js';
 import { FAMINE_DRAWDOWN, famineStoresLeft } from '../../src/generators/foodGenerator.js';
 import { STOCKPILE_TUNING } from '../../src/domain/worldPulse/foodStockpile.js';
+import { variantByVid } from '../helpers/drawnProse.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** Every string the record stores, one per line (the prose the generators wrote). @param {unknown} v @returns {string} */
@@ -51,8 +52,10 @@ describe('the three checks, planted', () => {
     expect(migrationDirectionOf(influx.stress)).toBe('influx');
     expect(migrationDirectionFindings(influx, 'Three families left this week. Two more last week.')).toHaveLength(1);
     // the shrinking place's line, in its words of 2026-12-25 and in the ones a saved settlement may hold
-    expect(migrationDirectionFindings(influx, 'Numbers here keep falling, though there has been no exodus and no catastrophe.')).toHaveLength(1);
-    expect(migrationDirectionFindings(influx, 'Numbers here are falling quietly: no exodus, no catastrophe, only a settlement that is not holding what it has.')).toHaveLength(1);
+    const shrinking = variantByVid({ leaf: 'general', blockId: 'DS-POP-1', poolKey: 'CANDIDATE KIND: decline', vid: 3, slots: { settlement: 'Rundfeld' } });
+    expect(shrinking).toMatch(/^Numbers here/);
+    expect(migrationDirectionFindings(influx, shrinking)).toHaveLength(1);
+    expect(migrationDirectionFindings(influx, 'Numbers here are falling quietly.')).toHaveLength(1);
     expect(migrationDirectionFindings(influx, 'New arrivals come faster than housing can absorb them.')).toHaveLength(0);
     const exodus = { stress: { type: 'mass_migration', direction: 'exodus' } };
     expect(migrationDirectionFindings(exodus, 'New arrivals come faster than housing can absorb them.')).toHaveLength(1);
