@@ -168,7 +168,7 @@ function expected(rec, P) {
   const ev = String(beat?.references?.eventName ?? '');
   if (beat && ev && ev !== EVENT_TYPE_NAMES.crime_wave && ev !== EVENT_TYPE_NAMES.corruption_scandal) rc.push({ b: 'beat', t: say('recent_changes', P.RECENT_CHANGES, 'beat', (t) => fillEvent(t, ev)) });
   const fresh = deriveAllActiveConditions(rec).filter((c) => (c.duration?.elapsedTicks ?? 0) < 2);
-  // RE-AIMED 2026-12-25: old, every new condition with a pool; new, but those a crisis leaves at the birth whose lines speak of something else, by 7277e82277 (a debt is no lost tax, a split no
+  // RE-AIMED 2026-12-25: old, every new condition with a pool; new, but those a crisis leaves at the birth whose lines speak of something else, by 7277e8227d (a debt is no lost tax, a split no
   // office nobody obeys, raids no war)
   const crises = [rec.stress].flat().map((/** @type {any} */ x) => String(x?.type ?? ''));
   const ofAnother = (/** @type {any} */ c) => c.triggeredAt?.sourceEventType === 'GENERATION' && ((c.archetype === 'regional_tax_revenue_disruption' && crises.includes('indebted'))

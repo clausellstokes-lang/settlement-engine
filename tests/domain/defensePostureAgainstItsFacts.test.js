@@ -236,8 +236,8 @@ describe('no strong posture beside a guard that exists on paper', () => {
 // RE-KEYED 2026-12-23 (RUN 19; 3f08e515fe, the past): rr3-city-calm-rand-11 is no longer short; the lowest calm city whose Invasion row goes short under a badge that would
 // draw the strong pool is rr3-city-calm-rand-15
 // RE-KEYED 2026-12-25: the same shape as MADE records (as the walls arm above): the two first towns and rr3-city-wartime-rand-0 (rand-4 is Defensible now; the lowest wartime city on the strong pool), each
-// with ONLY its defence's supply set to the short sum r2s-under_siege-town-4 holds (-5), why: since ea2fd379bd (what a place sells and buys) the trades of all three are at work, and of 4400 births two
-// go short, neither under such a badge. RE-AIMED 2026-12-25: the pool's words of 5fd064a79d (was make do, the defenders go short, worse off, runs short)
+// with ONLY its defence's supply set to the short sum r2s-under_siege-town-4 holds (-5), why: since ea2fd379b6 (what a place sells and buys) the trades of all three are at work, and of 4400 births two
+// go short, neither under such a badge. RE-AIMED 2026-12-25: the pool's words of 5fd064a791 (was make do, the defenders go short, worse off, runs short)
 const SHORT = ['rr3-town-religious_conversion-rand-1', 'rr3-city-calm-rand-15', 'rr3-city-wartime-rand-0'];
 const goingShort = (s) => ({ ...s, defenseProfile: { ...s.defenseProfile, chainModifiers: { ...s.defenseProfile.chainModifiers, military: -5 } } });
 const GOES_SHORT = /trades that feed and equip .* are unsteady|are not secure, and its food and gear|cannot always be relied on|a little worse off/i;

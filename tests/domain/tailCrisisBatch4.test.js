@@ -54,7 +54,7 @@ const FALSE = [
   // RE-AIMED 2026-12-23 (how a place is ruled, set for the opening, 3d544685b9), each the lowest of its family that prints the same standing: r2s-famine-town-1 -> -5,
   // r2s-famine-city-0 -> -8 (its quarrel is with Religion), r2s-famine-metropolis-2 -> -61 (with the Arcane), r2s-mass_migration-city-1 -> -27,
   // r2s-religious_conversion-metropolis-1 -> -12
-  // RE-KEYED 2026-12-25 (three rows): town-5 -> town-1 and city-8 stays with another rival, why: quarrels are chosen from people at odds since 8dc9096ff4; metropolis-61 -> -34,
+  // RE-KEYED 2026-12-25 (three rows): town-5 -> town-1 and city-8 stays with another rival, why: quarrels are chosen from people at odds since 8dc9096ffd; metropolis-61 -> -34,
   // why: 61's bloc is The Old Houses since befb22eda6 and has no quarrel; each the lowest of its family where such a power is in a quarrel of its own
   ['r2s-famine-town-1', 'Merchants no stake yet', 'The Merchants are already at odds · in their own quarrel with the Military'], // B12521
   ['r2s-famine-city-8', 'Nobility no stake yet', 'The Nobility is already at odds · in its own quarrel with the Merchant oligarchy'], // B13860

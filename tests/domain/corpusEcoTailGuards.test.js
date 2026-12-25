@@ -84,7 +84,7 @@ const GONE = [
   { seed: 'r2s-slave_revolt-city-2', pool: 'DS-ECO-12::CRITICAL IMPORT: the land cannot give it', gone: /None of the \{good\} used/, prints: 7, why: 'gems mined and luxury made here: "None of the luxury goods ... comes from the country here" (14987)' },
   // RE-KEYED BY IDENTITY 2026-11-22 (point 89, e7096fe96: BUILD-1 13c57d9f6 with its cure 588967385, the pool's appended members): eligible 1,2,3 -> 1..7; the appended v4 takes the draw, the old words still gone (v4 beside a good the land lists is put to the chair): prints v3 -> v4.
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 4 -> 3, the cured words still not drawn
-  // RE-KEYED 2026-12-25: the same thorp, prints 3 -> 7, why: it buys flour and salt in since ea2fd379bd (what a place sells and buys), so v3 (no imports) is refused; the cured words are still not drawn
+  // RE-KEYED 2026-12-25: the same thorp, prints 3 -> 7, why: it buys flour and salt in since ea2fd379b6 (what a place sells and buys), so v3 (no imports) is refused; the cured words are still not drawn
   { seed: 'r2s-monster_pressure-thorp-3', pool: 'DS-ECO-12::CRITICAL IMPORT: the land cannot give it', gone: /produces no \{good\}/, prints: 7, why: 'sacred wood exported: "produces no timber" (20355)' },
   // RE-KEYED BY IDENTITY 2026-11-22 (point 89, e7096fe96: BUILD-1 13c57d9f6 with its cure 588967385, the pool's appended members): eligible 1,2 -> 1,2,5..9; the appended v7 takes the draw, the old words still gone: prints v1 -> v7.
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 7 -> 9, the cured words still not drawn
@@ -158,7 +158,7 @@ const GONE = [
   { seed: 'r2s-under_siege-city-1', pool: 'DS-ECO-11::STRATEGIC VALUE: the generator\'s assessment, framed', gone: /^The powers around \{settlement\} know what its ground is worth/, prints: 6, why: 'a siege: "A newcomer soon hears" (the words v4 opened with until 2026-12-25) where nobody arrives (B02776; v4 + `no crisis: under_siege`)' },
   { seed: 'r2r-village-2', pool: 'DS-ECO-8::WEALTHY', gone: /reserves deep enough/, prints: 3, why: 'two months of stores: "reserves deep enough to ride out most of what could happen" (B00791; v1 + `stores: ≥ 3`)' },
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2s-occupied-town-2; no occupied town of 400 reads the pool; the lowest occupied village, the next family of this table. The reason in the row is the old town's reading, kept
-  // RE-KEYED 2026-12-25: occupied-village-0 and -1 -> occupied-hamlet-0 and -1 (two rows), why: every occupied village sells something outward since ea2fd379bd (what a place sells and buys); the two lowest of the next size that sell nothing
+  // RE-KEYED 2026-12-25: occupied-village-0 and -1 -> occupied-hamlet-0 and -1 (two rows), why: every occupied village sells something outward since ea2fd379b6 (what a place sells and buys); the two lowest of the next size that sell nothing
   { seed: 'r2s-occupied-hamlet-0', pool: 'DS-ECO-10::POSTURE: none', gone: /the town uses/, prints: 2, why: 'an occupation, the occupier levying: "What the town makes, the town uses" (B27697; v1 + `no crisis: occupied`)' },
   { seed: 'r2s-occupied-hamlet-1', pool: 'DS-ECO-10::POSTURE: none', gone: /surplus there is stays/, prints: 2, why: 'an occupation: "Whatever surplus there is stays" (v3 + `no crisis: occupied`)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 1 -> 2, the cured words still not drawn
@@ -185,7 +185,7 @@ const GONE = [
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 2 -> 1, the cured words still not drawn
   { seed: 'r2r-thorp-21', pool: 'DS-ECO-12::CRITICAL IMPORT: the land cannot give it', gone: /brings in the rest/, prints: 1, why: 'isolated, the good on no import list: "the town brings in the rest" (C13 A; v2 now claims the lack alone)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 3 -> 1, the cured words still not drawn
-  // RE-KEYED 2026-12-25: thorp-11 -> thorp-1 here and -> thorp-22 below, hamlet-0 -> hamlet-17 under the plague, why: no goods pass through the old ones since ea2fd379bd (what a place sells and buys); the lowest thorp that reads the pool, the lowest whose farm rents lead beside another income, the lowest hamlet of its family
+  // RE-KEYED 2026-12-25: thorp-11 -> thorp-1 here and -> thorp-22 below, hamlet-0 -> hamlet-17 under the plague, why: no goods pass through the old ones since ea2fd379b6 (what a place sells and buys); the lowest thorp that reads the pool, the lowest whose farm rents lead beside another income, the lowest hamlet of its family
   { seed: 'r2r-thorp-1', pool: 'DS-ECO-10::POSTURE: entrepot', gone: /yards are as busy as its workshops/, prints: 1, why: 'a thorp whose one house is access to a mill elsewhere: "yards as busy as its workshops" (C13 B; v2 + `tier: ≥ village`)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 3 -> 1, the cured words still not drawn
   { seed: 'r2s-occupied-city-0', pool: 'DS-ECO-10::POSTURE: entrepot', gone: /yards are as busy as its workshops/, prints: 1, why: 'an occupation (C13 B; v2 + `no crisis: occupied`)' },
@@ -280,7 +280,7 @@ const KEEP = [
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v2 no longer draws at r2r-thorp-12; r2r-thorp-3 is the first town of its case where it does
   { seed: 'r2r-thorp-3', pool: 'DS-ECO-12::CRITICAL IMPORT: the land cannot give it', keep: 2, text: /^Not enough of the \{good\} .*comes from the country here/, why: 'the smallest it reaches' },
   // RE-KEYED BY IDENTITY 2026-11-22 (point 89, e7096fe96: BUILD-1 13c57d9f6 with its cure 588967385, the pool's appended members take the draw by their higher hash): v3 no longer draws at r2s-wartime-hamlet-3 (eligible 1,2,3 -> 1..7, v5 drawn); it draws in four towns of the 720, all thorps, one under a crisis (probed): moved to r2s-recently_betrayed-thorp-0.
-  // RE-KEYED 2026-12-25: r2s-recently_betrayed-thorp-0 -> r2s-famine-thorp-4, why: nearly every thorp buys something in since ea2fd379bd (what a place sells and buys); the one crisis thorp of nine families that buys nothing and draws v3
+  // RE-KEYED 2026-12-25: r2s-recently_betrayed-thorp-0 -> r2s-famine-thorp-4, why: nearly every thorp buys something in since ea2fd379b6 (what a place sells and buys); the one crisis thorp of nine families that buys nothing and draws v3
   { seed: 'r2s-famine-thorp-4', pool: 'DS-ECO-12::CRITICAL IMPORT: the land cannot give it', keep: 3, text: /so the town must look elsewhere/, why: 'a thorp under a crisis, no imports (re-keyed from r2s-wartime-hamlet-3, point 89)' },
   // RE-KEYED BY IDENTITY 2026-11-22 (point 89, e7096fe96: BUILD-1 13c57d9f6 with its cure 588967385, the pool's appended members take the draw by their higher hash): v1 no longer draws at r2s-occupied-town-0 (eligible 1,2 -> 1,2,5..9, v6 drawn): moved to r2s-occupied-city-0, the one occupied town of the 720 where v1 draws (probed).
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v1 no longer draws at r2s-occupied-city-0; r2s-occupied-city-9 is the first town of its case where it does
@@ -350,7 +350,7 @@ const KEEP = [
   { seed: 'r2r-hamlet-43', pool: 'DS-ECO-10::POSTURE: none', keep: 1, text: /the town uses/, why: 'no occupation' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v3 no longer draws at r2r-hamlet-43; r2r-hamlet-0 is the first town of its case where it does
   // re-keyed: r2r-hamlet-0 is besieged and draws the siege's own line; r2r-hamlet-4 sells nothing either, and no one holds it
-  // RE-KEYED 2026-12-25: hamlet-4 -> -24, why: 4 sells something outward since ea2fd379bd (what a place sells and buys); the lowest hamlet where v3 draws
+  // RE-KEYED 2026-12-25: hamlet-4 -> -24, why: 4 sells something outward since ea2fd379b6 (what a place sells and buys); the lowest hamlet where v3 draws
   { seed: 'r2r-hamlet-24', pool: 'DS-ECO-10::POSTURE: none', keep: 3, text: /surplus there is stays/, why: 'no occupation' },
   { seed: 'r2r-hamlet-49', pool: 'DS-ECO-9::PRESSURED', keep: 1, text: /every season the difference/, why: 'the stem' },
   { seed: 'r2s-slave_revolt-hamlet-3', pool: 'DS-ECO-9::IMPORT-DEPENDENT', keep: 1, text: /^A substantial part of what \{settlement\}/, why: 'the stem' },

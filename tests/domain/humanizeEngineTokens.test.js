@@ -200,7 +200,7 @@ describe('the authored display lexicon — typed buckets, closed and enumerable'
     // The terrain table, read from its own declaration, PLUS the route-production
     // block, which carries the inline fallbacks and the two else-branch pools that
     // no terrain key reaches.
-    // RE-AIMED 2026-12-25: old resolveConfig.js, new data/worldFactOptions.js, by ba0c6a7952 (PLACE 1: the table stands beside the lands, and resolveConfig.js imports it)
+    // RE-AIMED 2026-12-25: old resolveConfig.js, new data/worldFactOptions.js, by ba0c6a795f (PLACE 1: the table stands beside the lands, and resolveConfig.js imports it)
     expect(source, 'the step draws from that table').toContain('TERRAIN_ROUTE_POOLS[');
     const table = declarationBody(readFileSync(new URL('../../src/data/worldFactOptions.js', import.meta.url), 'utf8'), 'const TERRAIN_ROUTE_POOLS');
     const production = spanBetween(source, 'let routePool = null;', 'const rawRoute = routePool');

@@ -56,7 +56,7 @@ const LABEL = /Military\/Guard|Monster Hunters \/ Adventurers|\((?:Senior Line|R
 const TOWNS = {
   // RE-AIMED 2026-12-24 (RANKS: the quarrels and the goals follow the places): was r2r-town-39, whose quarrel no longer names the Guard; the lowest that shows all three
   'r2r-town-15': 'goal, quarrel, standing',
-  // RE-KEYED 2026-12-25 (four rows): the ranks and the quarrels were dealt again (befb22eda6, 8dc9096ff4), and no sentence names the power in the old towns: r2s-wartime-metropolis-2 -> -1,
+  // RE-KEYED 2026-12-25 (four rows): the ranks and the quarrels were dealt again (befb22eda6, 8dc9096ffd), and no sentence names the power in the old towns: r2s-wartime-metropolis-2 -> -1,
   // r2s-politically_fractured-metropolis-77 -> -4, r2r-hamlet-18 -> -136, r2r-city-22 -> -102; each the lowest of its family whose sentences do
   'r2s-wartime-metropolis-1': 'the people headline (a war)',
   // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening), each the lowest of its family whose sentences name the power: was

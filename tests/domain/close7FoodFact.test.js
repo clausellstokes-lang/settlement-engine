@@ -74,7 +74,7 @@ describe('(a) red first, by name: no shortage line where the page prints Secure'
     // 45 -> 46: Dawn Work's food branch has a line of its own for a siege, and it says that food is counted
     expect(SHORTAGE.length).toBe(46);
   });
-  // RE-KEYED 2026-12-25: C dp-town-27 -> -17, C dp-metropolis-3 -> -1, why: their harvest moved (ea2fd379bd, befb22eda6) and they print less than Secure now; the lowest of each family that prints Secure over a strained production
+  // RE-KEYED 2026-12-25: C dp-town-27 -> -17, C dp-metropolis-3 -> -1, why: their harvest moved (ea2fd379b6, befb22eda6) and they print less than Secure now; the lowest of each family that prints Secure over a strained production
   for (const [corpus, seed] of /** @type {const} */ ([['V', 'dp-city-83'], ['C', 'dp-town-17'], ['C', 'dp-city-12'], ['C', 'dp-metropolis-1'], ['V', 'dp-town-13']])) {
     it(`${corpus} ${seed}`, () => {
       const s = birth(seed, corpus);
@@ -91,7 +91,7 @@ describe('(b) the controls: a printed "Pressured" keeps its shortage line (R24a 
     expect(atomHolds('food: = pressured', factsOf(s))).toBe(true);
     expect(shortageSaid(s).some((w) => w.startsWith('food_culture.'))).toBe(true);
   }, 120000);
-  // RE-KEYED 2026-12-25: dm24-hamlet-1 -> V dp-hamlet-78 (the same config), why: its production reads adequate now (ea2fd379bd, befb22eda6), so its fare is not short, nor is one of dm24-hamlet-0 to -199;
+  // RE-KEYED 2026-12-25: dm24-hamlet-1 -> V dp-hamlet-78 (the same config), why: its production reads adequate now (ea2fd379b6, befb22eda6), so its fare is not short, nor is one of dm24-hamlet-0 to -199;
   // the lowest V hamlet of 400 that prints Pressured over a strained production
   it('a hamlet of the visitor\'s config, V dp-hamlet-78 (was the twin of dm24-hamlet-1), prints Pressured, and keeps it', () => {
     const s = birth('dp-hamlet-78', 'V');
@@ -110,7 +110,7 @@ describe('(c) the bound (R24d): the printed band bounds the fare, production pla
     ['dp-village-52', 'famine', 'strained', 'critical'],
     ['dp-village-5', 'pressured', 'surplus', 'adequate'],
     ['dp-metropolis-32', 'pressured', 'critical', 'strained'],
-    // RE-KEYED 2026-12-25: dp-thorp-2 -> dp-village-0, why: a place with much over reads the surplus fare since 7277e82277 (Daily life agrees with the pages beside it), and every thorp has; the lowest of C that does not
+    // RE-KEYED 2026-12-25: dp-thorp-2 -> dp-village-0, why: a place with much over reads the surplus fare since 7277e8227d (Daily life agrees with the pages beside it), and every thorp has; the lowest of C that does not
     ['dp-village-0', 'secure', 'adequate', 'adequate'], // inside its bound: unchanged
     ['dp-village-51', 'famine', 'adequate', 'critical'], // THE MIRROR (R24d): held at A2 ('adequate'), now inside its bound
   ]);

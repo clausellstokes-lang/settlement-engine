@@ -52,7 +52,7 @@ const fareBranchOf = (t) => Object.entries(FOOD_CULTURE).find(([, lines]) => lin
 
 /** THE CELL (R24d; A2's table at d447ee31e): printed Famine over production adequate (C 3, V 3) or surplus (C 1). */
 const CELL = /** @type {const} */ ([
-  // RE-KEYED 2026-12-25: C dp-hamlet-171 -> -224 and V dp-hamlet-100 -> -25, why: their harvest moved (ea2fd379bd, befb22eda6), so production reads surplus and strained there; the lowest of each
+  // RE-KEYED 2026-12-25: C dp-hamlet-171 -> -224 and V dp-hamlet-100 -> -25, why: their harvest moved (ea2fd379b6, befb22eda6), so production reads surplus and strained there; the lowest of each
   // family not yet here that is in the cell and draws K1
   ['C', 'dp-hamlet-117', 'adequate'], ['C', 'dp-hamlet-224', 'adequate'], ['C', 'dp-village-76', 'adequate'],
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was C dp-village-54, whose production reads adequate now; no village or hamlet of C or V, 0 to 399, prints Famine over

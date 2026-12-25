@@ -37,7 +37,7 @@ const CURED = [
   // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9): was -33, where no such note is drawn now; -74 is the lowest r2r-city that draws it
   ['r2r-city-74', 'but nobody rules them all', "Organized Crime answers to one head and holds routes and territories, but rival gangs contest its ground: nobody rules all the crime here."],
   // the siege's twin LEFT with SIEGE 1 (the owner's word of 02:36 UTC on 2026-12-22, a siege does not stop smuggling): the same town's line is held under KEPT
-  // RE-AIMED 2026-12-25 (three rows): old "Petty theft is the primary risk; organized crime ...", new the first half each town draws now, by ddf88cd57f (safety in small places, more ways to say it)
+  // RE-AIMED 2026-12-25 (three rows): old "Petty theft is the primary risk; organized crime ...", new the first half each town draws now, by ddf88cd57e (safety in small places, more ways to say it)
   ['r2r-thorp-2', 'organized crime has a limited foothold', 'A cut purse or an empty shelf is the usual complaint; organized crime has found no foothold.'], // RE-KEYED 2026-12-23 (d2c40b09df, safe or dangerous): was r2r-thorp-12, which is safer now
 ];
 // [seed, a true sibling that must still print]

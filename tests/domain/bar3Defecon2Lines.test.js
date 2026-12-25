@@ -82,7 +82,7 @@ const TIMBER_NOT = [
   // RE-AIMED 2026-12-23 (d4c98b156a: the cultures): was r2r-metropolis-2, no timber hook now; the next metropolis of the same case after -40
   // RE-AIMED 2026-12-23 (3f08e515fe: the past): the third was r2s-insurgency-city-3, which buys its shipbuilding timber now, so the rafts are true there; no insurgency city of 400 on water prints the twin, and r2r-metropolis-33, on a river, is the lowest metropolis that does
   { seed: 'r2r-metropolis-40', not: CARTS }, { seed: 'r2r-metropolis-115', not: CARTS }, { seed: 'r2r-metropolis-45', not: TIMBER_RAFT_HOOK },
-  // RE-KEYED 2026-12-25: metropolis-33 -> -45, why: 33 has timber enough and prints no timber hook now (ea2fd379bd (what a place sells and buys)); the lowest metropolis on a river that prints the twin
+  // RE-KEYED 2026-12-25: metropolis-33 -> -45, why: 33 has timber enough and prints no timber hook now (ea2fd379b6 (what a place sells and buys)); the lowest metropolis on a river that prints the twin
 ];
 // RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-city-4, no timber hook now; the lowest city that imports timber and prints the carts line
 const TIMBER_KEEP = 'r2r-city-18'; // imports Timber

@@ -81,7 +81,7 @@ function savedBeforeNorseM98(t) {
   // creditor's tie is held by the furrier, whose tie runs to the exchange master too; the sentence names that trade (was the quarry master)
   const named = { npc_international_trade_center: 'Hildigunn Illugason (the exchange master)', npc_mills_2_5: 'Hildigunn Illugason (the miller)', npc_furrier_s_district: 'Alfhild Svensson' };
   for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
-  // RE-KEYED BY IDENTITY 2026-12-25: the furrier's own tie runs to another card today (8dc9096ff4, the people of a conflict), so the saved tie's other end is written back too, as `savedBeforeD4V78` does
+  // RE-KEYED BY IDENTITY 2026-12-25: the furrier's own tie runs to another card today (8dc9096ffd, the people of a conflict), so the saved tie's other end is written back too, as `savedBeforeD4V78` does
   const tie = t.relationships.find((/** @type {any} */ r) => r.id === 'tie_npc_furrier_s_district' && r.from === 'npc_furrier_s_district');
   // RE-AIMED 2026-12-22: today's birth draws this tie as another kind; the saved tie's kind too
   Object.assign(tie, {
@@ -175,7 +175,7 @@ beforeAll(async () => {
   born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
   born.V575 = savedBeforeV575(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-575', customContent: {} })); // K12-S1, re-picked by NAMES WIRE 3 (the case says how)
   // RE-KEYED 2026-12-25: dp-thorp-644 (Manaliub Schäfer) -> dp-thorp-135 (Kolbrand Torfason), why: the pair's tie draws another line now; the lowest plan-C thorp whose later mention is a surname.
-  // RE-AIMED 2026-12-25: old "and <surname> wants ...'s reputation", new "and <surname> would like ...'s good name", by 2c1170d556 (people and ties, said plainly)
+  // RE-AIMED 2026-12-25: old "and <surname> wants ...'s reputation", new "and <surname> would like ...'s good name", by 2c1170d55a (people and ties, said plainly)
   born.T5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-135', customContent: {} }); // RE-AIMED 2026-12-23 (81215189b0, R126 re-dealt the ties): was dp-thorp-22, whose Ilse Thalmann is so named no more; before it dp-thorp-3042, Rognvald Fjallgeisson // K12-S3 (READER 124d's F2). RE-PICKED BY THE PREMISE 2026-12-21 by NAMES WIRE 3: under the grown pools dp-thorp-5200's pair prints another line; dp-thorp-3042 is the lowest plan-C thorp whose later mention is a second name (was dp-thorp-5200, Megingoz Clemens). RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): the name forms left no dp-thorp of 0 to 999 holding the shape; dp-thorp-5200 holds it under the forms as built (dp-thorp-1163 does too, in a culture whose row is not yet built, so it is passed over)
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 9): under the Norse-inspired row (N-132 point 1) dp-thorp-87 prints no
   // "a hold on <surname> too" (its pair's tie draws another line), nor does any plan-C thorp of 0 to 599 (two print the line, each

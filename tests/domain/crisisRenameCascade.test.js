@@ -38,7 +38,7 @@ import { applyInstitutionRemovalToSettlement } from '../../src/domain/institutio
 /** The first 48 soak records: every stress cell of the corpus's opening rotation, both container shapes. */
 const SAMPLE = 48;
 /** The first record past the sample where a criminal service names a roster house (81215189b0, R126: soak1k-5 no longer holds the two together). */
-// RE-KEYED 2026-12-25: soak1k-65 -> -101, why: its services moved (ea2fd379bd); the first past the sample again (of 600: 101 161 185 209 239 and five more)
+// RE-KEYED 2026-12-25: soak1k-65 -> -101, why: its services moved (ea2fd379b6); the first past the sample again (of 600: 101 161 185 209 239 and five more)
 const LABEL_WITNESS = 101;
 const NEW_FACTION = 'The Amber Concord';
 const NEW_PERSON = 'Ysolde Amberlane';

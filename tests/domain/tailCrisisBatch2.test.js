@@ -56,9 +56,9 @@ const OLDER_LAW = new Set(['r2s-under_siege-metropolis-6', 'r2r-thorp-27', 'r2s-
 const FALSE = [
   // estates: an elder's, a priest's or a council's rule, no lord and no landed power standing (09631 03978 09633 09630 09632 09626)
   // RE-AIMED 2026-12-25 (five rows below): old the frames "Ask about the place and you are told it is", "and it shows:", "people here live in a place" and "on hillside ground",
-  // new "The whole place is", "throughout,", "It is" and "on a hillside", by 6b022ba5f2 (powers, history and places, said plainly); the clause each bears is the same
+  // new "The whole place is", "throughout,", "It is" and "on a hillside", by 6b022ba5f5 (powers, history and places, said plainly); the clause each bears is the same
   ['r2s-plague_onset-hamlet-32', 'run by its estates', 'Germanic-inspired. The whole place is built in timber and stone.'],
-  ['r2r-village-27', 'run by its estates', 'built in timber and stone.'], // RE-KEYED 2026-12-25: village-21 -> village-27, why: a Lord of the Manor rules 21 since 63a3c7d1b0 (a power's figure follows its institutions), so its estates are true; the lowest of its family
+  ['r2r-village-27', 'run by its estates', 'built in timber and stone.'], // RE-KEYED 2026-12-25: village-21 -> village-27, why: a Lord of the Manor rules 21 since 63a3c7d1b1 (a power's figure follows its institutions), so its estates are true; the lowest of its family
   ['r2s-under_siege-metropolis-6', 'run by guild and estate', 'Germanic-inspired throughout, built in timber and stone.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-under_siege-metropolis-0, probed
   ['r2s-under_siege-city-3', 'run by guild and estate', 'built in timber and stone.'],
   ['r2r-thorp-45', 'run by its estates', 'built in timber and stone.'],
@@ -102,7 +102,7 @@ const FALSE = [
 /** [seed, a true sibling that must still print] */
 const KEEP = [
   ['r2r-thorp-14', 'built in timber and stone, and run by its estates.'], // a lord's or a landed power's town
-  ['r2r-town-82', 'and run by guild and estate.'], // RE-KEYED 2026-12-25: town-17 -> town-82, why: 17's Merchants fell behind its Arcane at 63a3c7d1b0 (a power's figure follows its institutions); the lowest r2r-town that prints it
+  ['r2r-town-82', 'and run by guild and estate.'], // RE-KEYED 2026-12-25: town-17 -> town-82, why: 17's Merchants fell behind its Arcane at 63a3c7d1b1 (a power's figure follows its institutions); the lowest r2r-town that prints it
   ['r2r-village-36', 'and run by patronage and law.'],
   ['r2r-town-15', 'and run by civic association.'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-8
   ['r2s-plague_onset-village-1', 'held by clan and caravan.'], // READ-ALL 03974, struck: the Elder Council governs, the crossroads trades

@@ -56,7 +56,7 @@ describe('V1: no line says the place pays its way or owes no one beside a debt t
   // RE-KEYED on 2026-12-23 (RUN 21; 3f08e515fe, the past): the six hold no such tension now. soak1k-361 to -326; C dp-thorp-17, -99, -106,
   // -113, -145 to -6, -23, -41, -203, -244: the lowest that hold the tension and no `indebted` stress, and whose line says the place pays its
   // way once the tension is taken off the record.
-  // RE-KEYED 2026-12-25: the six hold no such tension now (the past was dealt again with ea2fd379bd (what a place sells and buys)). Three births of some 3500 show the case: soak1k-842, C dp-metropolis-14 and V dp-village-94. The other
+  // RE-KEYED 2026-12-25: the six hold no such tension now (the past was dealt again with ea2fd379b6 (what a place sells and buys)). Three births of some 3500 show the case: soak1k-842, C dp-metropolis-14 and V dp-village-94. The other
   // three are the lowest C places that pay their way and owe no one, with dp-thorp-98's own tension LAID on the record: without it the line says so (the premise, asked below).
   const v = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: seed.split('-')[1], _randomizePriorities: true }), null, { seed, customContent: {} });
   /** @param {string} seed */

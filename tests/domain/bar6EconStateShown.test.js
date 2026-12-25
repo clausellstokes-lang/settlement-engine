@@ -70,11 +70,11 @@ describe('BAR6-ECON: the Economics tab and the economy desk read the page\'s own
     ['r2s-under_siege-city-0', '8e.svcOutput'],
     ['r2s-under_siege-town-0', '8d.income'],
     ['r2r-hamlet-0', '8e.open'],
-    // RE-KEYED 2026-12-25: thorp-0 -> thorp-11, why: thorp-0 is Moderate now (ea2fd379bd (what a place sells and buys)); the lowest r2r-thorp where the rule is found blind
+    // RE-KEYED 2026-12-25: thorp-0 -> thorp-11, why: thorp-0 is Moderate now (ea2fd379b6 (what a place sells and buys)); the lowest r2r-thorp where the rule is found blind
     ['r2r-thorp-11', '9b.subsistence'],
     // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-town-12, no timber line now; the lowest r2r-town where the rule is found blind
     ['r2r-town-54', '9c.carts'],
-    // RE-KEYED 2026-12-25: thorp-24 -> thorp-4 with no imports listed (`UNLISTED`), why: since ea2fd379bd (what a place sells and buys) a place whose food row brings food in lists the goods it buys
+    // RE-KEYED 2026-12-25: thorp-24 -> thorp-4 with no imports listed (`UNLISTED`), why: since ea2fd379b6 (what a place sells and buys) a place whose food row brings food in lists the goods it buys
     // (0 of 6600 births lacks them), so the case is a settlement of the record before; the lowest r2r-thorp that brings food in
     ['r2r-thorp-4 · unlisted', '9c.no-imports'],
   ];
@@ -88,7 +88,7 @@ describe('BAR6-ECON: the Economics tab and the economy desk read the page\'s own
 
   // 9d.no-exports prints in no town of the 720: its control was the wide read's own town (C211337), a famine village whose
   // failed herds' wool the printed export list leaves out while the record's list keeps it
-  // RE-KEYED 2026-12-25: bar0-village-famine-rand-28 -> r2s-famine-thorp-14, why: 28 sends out cheese and hides too now (ea2fd379bd (what a place sells and buys)); the one place of 6600 births that prints no export so
+  // RE-KEYED 2026-12-25: bar0-village-famine-rand-28 -> r2s-famine-thorp-14, why: 28 sends out cheese and hides too now (ea2fd379b6 (what a place sells and buys)); the one place of 6600 births that prints no export so
   test('(b) THE CONTROL of 9d.no-exports: r2s-famine-thorp-14, found blind and cured', () => {
     const t = town('r2s-famine-thorp-14');
     expect(econBar6Instances(t, { blind: true }).map((i) => i.rule)).toContain('9d.no-exports');

@@ -317,7 +317,7 @@ describe('(f) E5: the elder lines need the elders\' office, never a headman\'s',
   // RE-AIMED 2026-12-22 (the grid's law): was dp-hamlet-22 and dp-hamlet-66
   // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): a lord's manor rules dp-hamlet-23 and dp-village-22 now; the lowest hamlet and village of the corpus under a Headman's
   // Authority are dp-hamlet-5 and dp-village-0
-  // RE-KEYED 2026-12-25: dp-hamlet-5 -> dp-hamlet-6, why: a Chieftain rules 5 now (63a3c7d1b0); the lowest hamlet under a Headman's Authority not yet here
+  // RE-KEYED 2026-12-25: dp-hamlet-5 -> dp-hamlet-6, why: a Chieftain rules 5 now (63a3c7d1b1); the lowest hamlet under a Headman's Authority not yet here
   it('C dp-hamlet-6, dp-hamlet-25, dp-village-0 (a Headman\'s Authority): none of the three prints', () => {
     for (const seed of ['dp-hamlet-6', 'dp-hamlet-25', 'dp-village-0']) {
       const rec = generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });

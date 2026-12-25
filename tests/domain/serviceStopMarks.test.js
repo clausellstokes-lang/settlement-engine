@@ -170,7 +170,7 @@ describe('on the page', () => {
     expect(view.ordinaryLine).toContain('What the occupation touches is marked.');
     const entries = town.institutions.map((inst) => ({ inst, services: view.allServices.map((s) => s.svc).filter((svc) => svc.institution === inst.name) }));
     const marks = marksOf(town, entries);
-    // RE-AIMED 2026-12-25: old `serviceMarkWords`, new `marks.wordOf`, by cdd74740c4 (one set of words for what an institution lacks); the word is the same
+    // RE-AIMED 2026-12-25: old `serviceMarkWords`, new `marks.wordOf`, by cdd74740c5 (one set of words for what an institution lacks); the word is the same
     for (const svc of stopped) expect(marks.wordOf(svc)).toMatch(/^stopped/);
   });
 });

@@ -1,9 +1,12 @@
 # Old reds: the files directly in tests/domain
 
-Lane lane/old-reds-domain-2026-12-25, cut from lane/join-7-2026-12-25 at 073c3e9ae0; the join's dbfc178516 is merged in. The list is domain.md beside this file.
+Lane lane/old-reds-domain-2026-12-25, cut from lane/join-7-2026-12-25 at 073c3e9ae5; the join's dbfc17851b is merged in. The list is domain.md beside this file.
 No pull request, by the order. Tests alone are changed, but for the two real faults below.
 
 - The first run of the whole list on the lane (13:26 to 13:50 UTC): 127 red of 1023 in 56 files.
+- The last run, on 8941a6daea with the join's dbfc17851b in it: 12 red of 1023, all twelve under "For the close"; the other 52 files are green.
+  The spies' dormancy fence is green, 9 of 9, its number unmoved. Types, strict types and lint are green by the push hook on the same commit.
+- Finished. Next is the close's: the eight files below, and real fault 3.
 - How to run the proof again: npx vitest run --maxWorkers=4 $(grep '^## ' docs/chair/2026-12-25/old-reds/domain.md | sed 's/## //')
 - What is red on purpose and why: "For the close" below, and nothing else.
 
@@ -11,7 +14,7 @@ No pull request, by the order. Tests alone are changed, but for the two real fau
 
 Cured, each in a commit of its own, no new word in either:
 
-1. 4d706b1870. A wartime settlement in a legitimacy crisis was called loyal: r2s-wartime-town-0 (Medri Nebri), -city-14 and -city-34, 3 of 240 wartime births. The
+1. 4d706b187b. A wartime settlement in a legitimacy crisis was called loyal: r2s-wartime-town-0 (Medri Nebri), -city-14 and -city-34, 3 of 240 wartime births. The
    ruler's place cuts the legitimacy after the pressure line is written, and the line was not asked again. src/generators/narrativeGenerator.js ::
    settlePressureToLegitimacy, one call in generateSettlementPipeline.js. No draw; of 470 births compared whole, these three move, by that line alone.
    Found by bar6ScenesGoods.
@@ -19,7 +22,7 @@ Cured, each in a commit of its own, no new word in either:
    requisition order last week that it cannot afford and could not refuse. The settlement is loyal, but it is running thin."
    After, the pool's own next row: "What Medri Nebri sees of the war is demands, for men, for timber and for coin, and none of them can be refused. Medri Nebri is losing
    people and resources it will not get back, and most people here will never see the front."
-2. 9f19f10953. The head of a cathedral stayed in their twenties where the culture says "the senior priest" or "the senior priestess" for the dean: 15 of some 114000
+2. 9f19f10954. The head of a cathedral stayed in their twenties where the culture says "the senior priest" or "the senior priestess" for the dean: 15 of some 114000
    people (r2r-town-90, r2r-town-160). src/generators/people/yearsForOffice.js reads the title through the door (CULTURE-TRUE 127). Only physical.age of those people
    moves (mid-twenties to mid-forties), which no page prints. Found by titleKeyDoor127.
 
@@ -42,23 +45,23 @@ Two readings, left as the page is:
 - dz-village-7 (Furtbeck, besieged) prints "The village keeps people under arms for its defence." beside "It has no money to meet trouble, so each misfortune goes unmended
   ...". It pays a watch and has nothing left for new trouble, so both are true. The pair was on watch in oppositeSentencePairs and had met nowhere; it is named there now
   by its seed and its cause. Whoever reads it as opposite gives DS-DEF-2 Economic Survival: CRITICAL v2 the mark "no watch".
-- "CHAIN: food trades failing" (DS-DEF-2) is told by almost no birth any more: 2 of some 6600, both besieged cities, since ea2fd379bd. No fault seen; the pool is all but asleep.
+- "CHAIN: food trades failing" (DS-DEF-2) is told by almost no birth any more: 2 of some 6600, both besieged cities, since ea2fd379b6. No fault seen; the pool is all but asleep.
 
 ## Assertions whose shape changed, each by a decision
 
 - crisisRenameCascade: a renamed power leaves no stale name, but for the government's own name, which 518aa7d08d leaves be.
-- dailyLifeOutsiderUnspokenRecent: the conditions whose lines tell of another thing are not asked, the rule of 7277e82277.
-- nobodySpeaksLine: somebody FIRST on the page, by 7b38d8bb4c (nobody leads two powers).
+- dailyLifeOutsiderUnspokenRecent: the conditions whose lines tell of another thing are not asked, the rule of 7277e8227d.
+- nobodySpeaksLine: somebody FIRST on the page, by 7b38d8bb43 (nobody leads two powers).
 - oppositeSentencePairs: "no pair meets" is now "no pair meets but Furtbeck's", named by seed and cause, so any other pair is red, and so is Furtbeck's going.
 
 ## For the close
 
 | File | What records it | What moves, and why that is right |
 |---|---|---|
-| composeStateProse (2) | the two numbers in the file: variants 3192 to 3205; the cells of DECLARED_APART, 285 to 349 | +13 lines, all by c1fb5f3bfc (lines of its own for a siege: defence 5, economy 4, general 4), counted commit by commit |
+| composeStateProse (2) | the two numbers in the file: variants 3192 to 3205; the cells of DECLARED_APART, 285 to 349 | +13 lines, all by c1fb5f3bfa (lines of its own for a siege: defence 5, economy 4, general 4), counted commit by commit |
 | stateProseKernel (2) | the two lists of groups by n in the file | the same thirteen lines: pools of 5 are 50 (46), of 6 39 (40), of 7 34 (33), of 10 5 (6), of 11 4 (3) |
 | bar5SafetyLawBand (1) | two numbers in the file, the second hidden behind the first: 28 to 26 (own-crime cap) and 6 to 4 (quiet floor) | fewer of the 720 are Unsafe by their own crime, fewer quiet ones fall under strained; every place is read one by one before the counts, and holds. With both numbers set in a scratch copy the whole file is green |
-| mergeLadderHeldKeys (1) | the number in the file: 40 to 32 | the quarrels come from people at odds since 8dc9096ff4, so fewer trials rebuild a citation; the arms on the held keys are green. With 32 set in a scratch copy the whole file is green |
+| mergeLadderHeldKeys (1) | the number in the file: 40 to 32 | the quarrels come from people at odds since 8dc9096ffd, so fewer trials rebuild a citation; the arms on the held keys are green. With 32 set in a scratch copy the whole file is green |
 | editWorldFactResources (2) | the six digests in the file, by its own plant | the plant was made on the merged tree: the step without its EM-B2b2 block and the live step give the same nine digests, fresh and dormant alike |
 | worldFactRederive (1) | tests/fixtures/generator-golden-master.json, through its signed door | case A7: the golden is stale by the day's changes. With the golden replaced by the fresh birth in a scratch copy the case is green: a re-derivation without an edit is still the birth |
 | intentAtlasSoakDistiller (1) | node scripts/distill-intent-atlas.mjs | the new distillate has the same keys; only evidence.cellsKept (93 to 88) and the list of cells move |
@@ -67,7 +70,7 @@ Two readings, left as the page is:
 ## The table
 
 R real fault 2, S sample moved 106, W words or ground changed by a decision 9, N a recorded number 12, T time or load 0, G green already when the lane first ran it, by the join 6: 135. A case with two causes counts by its first.
-Most S moves come from ea2fd379bd (what a place sells and buys), 63a3c7d1b0 (a power's figure), befb22eda6 (ranks, harvest) and 8dc9096ff4 (quarrels from people at odds); each test says its own at the line.
+Most S moves come from ea2fd379b6 (what a place sells and buys), 63a3c7d1b1 (a power's figure), befb22eda6 (ranks, harvest) and 8dc9096ffd (quarrels from people at odds); each test says its own at the line.
 
 | File | Case | Kind | What was done |
 |---|---|---|---|
@@ -117,9 +120,9 @@ Most S moves come from ea2fd379bd (what a place sells and buys), 63a3c7d1b0 (a p
 | crisisRenameCascade | every power renamed | W | 518aa7d08d; the government's own name is held aside |
 | crisisRenameCascade | the service label | S | soak1k-65 -> -101 |
 | dailyLifeOffice | a Headman's Authority | S | dp-hamlet-5 -> -6 |
-| dailyLifeOutsiderUnspokenRecent | recent | W | 7277e82277; conditions a crisis leaves at the birth with lines of another thing are not asked |
+| dailyLifeOutsiderUnspokenRecent | recent | W | 7277e8227d; conditions a crisis leaves at the birth with lines of another thing are not asked |
 | defenseEveryBandHasItsLine | Economic Survival, named towns | S | famine-village-78 -> -103 |
-| defensePostureAgainstItsFacts | short of supply | S | made records of the same shape, no birth stands so now; the pool words of 5fd064a79d |
+| defensePostureAgainstItsFacts | short of supply | S | made records of the same shape, no birth stands so now; the pool words of 5fd064a791 |
 | defensePostureAgainstItsFacts | the strong pool at peace | S | rand-6 -> -28 |
 | defenseSupplyUnderACrisis | at peace | S | rand-15 -> -8 |
 | editWorldFactResources | A2 | N | see above |
@@ -129,14 +132,14 @@ Most S moves come from ea2fd379bd (what a place sells and buys), 63a3c7d1b0 (a p
 | faultsDesks | the three towns | S | the same two |
 | generalStateProseDesk | R7, the worked example | S | dp-thorp-28 -> -105 |
 | generalStateProseDesk | the notable connection | S | a thorp beside the four sizes (84e9ec1682: it stands wherever two are tied) |
-| humanizeEngineTokens | every route token | W | ba0c6a7952; the table is in data/worldFactOptions.js |
+| humanizeEngineTokens | every route token | W | ba0c6a795f; the table is in data/worldFactOptions.js |
 | intentAtlasSoakDistiller | byte for byte | N | see above |
 | lastVariety | each new line prints | S | hamlet rand-152 -> -340 |
 | lastVariety | three or more admitted | S | hamlet-20 -> -1, thorp-73 -> -8 |
 | mergeLadderHeldKeys | A3 | N | see above |
-| nobodySpeaksLine | somebody on the page | W | 7b38d8bb4c; nobody who is FIRST on the page |
+| nobodySpeaksLine | somebody on the page | W | 7b38d8bb43; nobody who is FIRST on the page |
 | oppositeSentencePairs | ARM 1 | S | the matcher read half an "If" clause as a sentence (cured in the helper); one watched pair met, named (two readings); the failing food trades planted |
-| personRenameReachesSentences | the file itself | S | the tie's other end restored; dp-thorp-644 -> -135, words of 2c1170d556; the bracketed possessive told |
+| personRenameReachesSentences | the file itself | S | the tie's other end restored; dp-thorp-644 -> -135, words of 2c1170d55a; the bracketed possessive told |
 | powerProseNameInSentences | r2r-city-22 | S | next town of the same rule |
 | powerProseNameInSentences | r2r-hamlet-18 | S | the same |
 | powerProseNameInSentences | fractured-metropolis-77 | S | the same |
@@ -144,17 +147,17 @@ Most S moves come from ea2fd379bd (what a place sells and buys), 63a3c7d1b0 (a p
 | r3c8ReaderLinesTrue | L01 | S | siege metropolis-3 -> -5 |
 | r3c9ReaderLinesTrue | n15 | S | rand-4 -> -31, city-16 -> -22 |
 | r3c9ReaderLinesTrue | n240 | S | metropolis-60 -> -6 |
-| religionLegitimacyFactionKey | the weak elected seat | S | 17 and 57 -> 18 and 56 (63a3c7d1b0) |
-| serviceStopMarks | the mark on the page | W | cdd74740c4; marks.wordOf, the same word |
+| religionLegitimacyFactionKey | the weak elected seat | S | 17 and 57 -> 18 and 56 (63a3c7d1b1) |
+| serviceStopMarks | the mark on the page | W | cdd74740c5; marks.wordOf, the same word |
 | stateProseKernel | append-safe by n | N | see above |
 | stateProseKernel | uniform by n | N | see above |
-| storedTitleHonorific127 | F3, the closed list | W | 625a1c4eb5; a plain row, seat/titleAsHeld.js |
+| storedTitleHonorific127 | F3, the closed list | W | 625a1c4eb4; a plain row, seat/titleAsHeld.js |
 | tailCorpusDefGuards | STRONG v8 | S | town-16 -> -2 |
 | tailCorpusDefGuards | Safe v2 | S | town-4 -> -16 |
 | tailCorpusDefGuards | Very Safe v3 | S | town-6 -> -9 |
-| tailCrisisBatch1 | each FALSE pair | W | 6b022ba5f2, two faith lines; monster thorp-1 -> -8 |
+| tailCrisisBatch1 | each FALSE pair | W | 6b022ba5f5, two faith lines; monster thorp-1 -> -8 |
 | tailCrisisBatch2 | KEEP | S | town-17 -> -82 |
-| tailCrisisBatch2 | FALSE | W | 6b022ba5f2, seven frames; village-21 -> -27 |
+| tailCrisisBatch2 | FALSE | W | 6b022ba5f5, seven frames; village-21 -> -27 |
 | tailCrisisBatch3 | FALSE | S | indebted thorp-1 -> -0, city-30 -> -2 |
 | tailCrisisBatch4 | FALSE | S | famine town-5 -> -1, metropolis-61 -> -34, city-8 with another rival |
 | tailCrisisBatch7 | rows 1-4 | G | no change |
@@ -169,11 +172,11 @@ Most S moves come from ea2fd379bd (what a place sells and buys), 63a3c7d1b0 (a p
 | tailDefeconDisplayLines | #00585 | S | thorp-27 -> -9 |
 | tailDisplayCivic2Batch1 | the threat rows | S | city-10 -> -11 |
 | tailDisplayCivic3V1 | CURED | S | city-44 -> -7 (and its words), town-145 -> hamlet-18, metropolis-39 -> fractured-metropolis-2 |
-| tailDisplayCivic4BatchB | KEPT | S | city-107 -> -184; words of ddf88cd57f |
-| tailDisplayCivic4BatchB | CURED | W | ddf88cd57f; the whole sentence as it prints now |
+| tailDisplayCivic4BatchB | KEPT | S | city-107 -> -184; words of ddf88cd57e |
+| tailDisplayCivic4BatchB | CURED | W | ddf88cd57e; the whole sentence as it prints now |
 | tailDisplayCivicBatch3 | the truce rows | S | metropolis-8 -> -10, city-72 -> -30 |
 | titleKeyDoor127 | THE GUARD | R | real fault 2; and three plain rows, each read at its line |
-| tonightConcreteFirst | an abstract goal | S | same town, the goal planted (98f7df3cdc: every seat of a crisis wants something plain) |
+| tonightConcreteFirst | an abstract goal | S | same town, the goal planted (98f7df3cd5: every seat of a crisis wants something plain) |
 | townCartographyCalibration | W2 | N | see above |
 | townCartographyCalibration | W8 | N | see above |
 | viabilityRenderedPage | thorp-203 | S | soak1k-842, C dp-metropolis-14, V dp-village-94, and three with the tension planted |

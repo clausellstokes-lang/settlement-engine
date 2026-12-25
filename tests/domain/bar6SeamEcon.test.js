@@ -114,7 +114,7 @@ describe('SEAM-ECON item 8 (L3.outputs): a running card lists no output every ma
 describe('SEAM-ECON item 4 (6c-arms): the Exports and the made list read the card\'s half-way iron', () => {
   test('r2r-town-63: ore worked half-way for want of a smelter: no tools or blades exported or made; its remedies stay; r2r-town-58 keeps its fine arms', () => {
     // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-town-57, whose record exports no fine arms now; the lowest r2r-town of the half-way iron that exports both and sells remedies
-    // RE-KEYED BY IDENTITY 2026-12-25: the same town as a settlement forged before ea2fd379bd (what a place sells and buys), with the two goods on its export list, why: the account of goods lists no such export
+    // RE-KEYED BY IDENTITY 2026-12-25: the same town as a settlement forged before ea2fd379b6 (what a place sells and buys), with the two goods on its export list, why: the account of goods lists no such export
     // over a half-way ore any longer (0 of 200 r2r-towns), while its made list still holds both
     const born63 = town('r2r-town-63');
     const s = { ...born63, economicState: { ...born63.economicState, primaryExports: [...born63.economicState.primaryExports, 'Quality tools and weapons', 'Advanced weapons and armor'] } };

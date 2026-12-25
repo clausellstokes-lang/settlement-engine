@@ -91,7 +91,7 @@ describe('E13a: the self-sufficient verdict draws among its true lines', () => {
 // lines admitted on a marked need (`needsImports`), so soak1k-132 (thorp) said "some of what it needs is bought in" while
 // the page printed nothing arriving (`tradeListsAsPrinted(s).imports` empty; a need not met printed apart).
 describe('CURE-118 (2): "bought in" only where something arrives', () => {
-  // RE-KEYED 2026-12-25: soak1k-132 -> -97, why: 132 buys flour and salt in since ea2fd379bd (what a place sells and buys); the lowest whose page prints nothing arriving and whose verdict is plainly viable
+  // RE-KEYED 2026-12-25: soak1k-132 -> -97, why: 132 buys flour and salt in since ea2fd379b6 (what a place sells and buys); the lowest whose page prints nothing arriving and whose verdict is plainly viable
   test('soak1k-97: nothing printed as arriving, and the verdict says nothing is bought in', async () => {
     await ensureLaws();
     const s = soakBirth(97).settlement;
@@ -127,7 +127,7 @@ describe('CURE-118 (2), amended: no line says a need is bought in', () => {
     expect(buys.length, 'line 4 is in the pool').toBe(1);
     expect(buys[0]).toMatch(/buys in some of what it cannot make/);
   });
-  // RE-KEYED 2026-12-25: dp-hamlet-82 -> -23, dp-hamlet-56 -> -29, why: food comes in at both since ea2fd379bd (what a place sells and buys), so neither feeds itself; the lowest of the same two states
+  // RE-KEYED 2026-12-25: dp-hamlet-82 -> -23, dp-hamlet-56 -> -29, why: food comes in at both since ea2fd379b6 (what a place sells and buys), so neither feeds itself; the lowest of the same two states
   for (const [seed, allowed] of /** @type {const} */ ([['dp-hamlet-23', ['feeds', 'owes', 'nothing', 'buysIn', 'earns']], ['dp-hamlet-13', ['feeds', 'buysIn', 'earns']], ['dp-hamlet-29', ['feeds', 'buysIn', 'earns']]])) {
     test(`${seed}: something arrives, and the line printed is true of the facts by the four states`, () => {
       const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'hamlet' }), null, { seed, customContent: {} });
