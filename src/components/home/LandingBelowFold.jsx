@@ -23,7 +23,7 @@ import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with 
 import '../../styles/wash/wash-home.css';
 import { edgeTurn } from '../../lib/edgeTurn.js';
 import { useTurnedEdges } from '../../lib/edgeSeeds.js';
-import { FOG_STEP, HOME_SALTS } from '../../design/edgeSalts.js';
+import { FOG_SHIFT, HOME_SALTS } from '../../design/edgeSalts.js';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
@@ -595,7 +595,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
           stops (zIndex 0). The stops + legs below sit at zIndex 1 over it. */}
       <WelcomeJourneyBackdrop rootRef={rootRef} />
       {/* `page-wash` and `data-wash` give the scenes' sheets Home's own outline (wash-home.css; no view's ground). */}
-      <div ref={rootRef} className="page-wash" data-wash="home" style={{ '--fog-x': `${turn * FOG_STEP}px`, position: 'relative', zIndex: 1 }}>
+      <div ref={rootRef} className="page-wash" data-wash="home" style={{ '--fog-x': `${FOG_SHIFT[turn]}px`, position: 'relative', zIndex: 1 }}>
         {/* leg 1 · desk → thorp */}
         <div className="sf-welcome-leg" data-welcome-leg="0" aria-hidden="true" />
         {/* ══ 01 · Forge + the sample draft. Translucent cream

@@ -27,7 +27,7 @@ import { RealmEntityContext } from './map/RealmEntityContext.jsx';
 import { useRealmEntityNav } from './map/useRealmEntityNav.js';
 import SettlementWorkbenchMount from './dossier/SettlementWorkbenchMount.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; import useIsMobile from '../hooks/useIsMobile.js'; // D-10a: the preview's title homes
-import { sheetTurn } from '../lib/edgeTurn.js'; import { layTurned } from '../lib/edgeSeeds.js'; import { DARK_SALTS } from '../design/edgeSalts.js'; import NotesLeaveGuard from './dossier/NotesLeaveGuard.jsx'; import { usePastPage, PageDrawn } from './dossier/pastPage.js'; import BarePage from './dossier/BarePage.jsx';
+import { sheetTurn } from '../lib/edgeTurn.js'; import { layTurned } from '../lib/edgeSeeds.js'; import { DARK_PHONE_SALTS, DARK_SALTS } from '../design/edgeSalts.js'; import NotesLeaveGuard from './dossier/NotesLeaveGuard.jsx'; import { usePastPage, PageDrawn } from './dossier/pastPage.js'; import BarePage from './dossier/BarePage.jsx';
 
 // P104 / X-4 — Welcome-credit gift card. Self-gates on signed-in +
 // first-saved + ledger-unspent state; renders nothing otherwise.
@@ -43,7 +43,7 @@ const handSheetDark = (card, turn) => {
   const inside = card?.querySelector(':scope > [data-dark-bar]');
   const above = inside ? null : card?.parentElement?.previousElementSibling;
   const bar = inside || (above?.hasAttribute('data-dark-bar') ? above : null);
-  if (!bar) return undefined; const plain = layTurned(bar, '--wash-dark', '--dark-turned', DARK_SALTS[turn]); /* EDGES 1: the dark band's own edge, before it is first painted */
+  if (!bar) return undefined; const plain = layTurned(bar, '--wash-dark', '--dark-turned', DARK_SALTS[turn], DARK_PHONE_SALTS[turn]); /* EDGES 1: the dark band's own edge, before it is first painted */
   const prop = inside ? '--sheet-dark-h' : '--sheet-bar-lift';
   const hand = () => card.style.setProperty(prop, `${Math.round(inside
     ? bar.getBoundingClientRect().bottom - card.getBoundingClientRect().top

@@ -2,7 +2,7 @@
 // paint, kept apart from the recipe itself (src/design/paperEdge.js) so that the entry carries only this: the hash that
 // seeds every paper, and the four offsets a page's address gives its strips of edge.
 
-import { SHALLOW, HEAD_SHALLOW, HEAD, FOOT } from './paperRooms.js';
+import { SHALLOW, HEAD_SHALLOW, HEAD, FOOT, BAND_LEFT, BAND_RIGHT } from './paperRooms.js';
 
 /** FNV-1a, as the wash's generator seeds its outlines. */
 export function fnv(s) { let h = 0x811c9dc5; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
@@ -19,14 +19,22 @@ export const STRIP_LENGTH = 2048;
 export const PAPER_DEALT_AGAIN = Object.freeze({ '/about/guide': Object.freeze({ t: 2 }) });
 
 /** A page's four strip offsets from its address: px along each strip. `turn` (EDGES 1, src/lib/edgeTurn.js): 0 is the page's first edge, as
- *  above; 1 to 11 are eleven more, each side dealt anew from the address and the turn, the head and the foot inside the room of their strip
- *  that reads nowhere straight at any depth and width a sheet has (src/design/paperRooms.js, generated and measured). */
-export function paperOffsets(address, turn = 0) {
+ *  above; every other number deals each side anew from the address and the number, inside the rooms of its strip that were measured
+ *  (src/design/paperRooms.js, generated): the head and the foot where the strip reads nowhere straight at any depth and width a sheet has, and
+ *  (`sheet`: a settlement's) the two sides where the paper is wider than its dark band's ends at every row of the band.
+ *  @param {string} address @param {number} [turn] @param {boolean} [sheet] */
+export function paperOffsets(address, turn = 0, sheet = false) {
   const r = rng(fnv(`${address}:paper${turn ? `:turn:${turn}` : ''}`)), L = STRIP_LENGTH;
   const o = { l: Math.floor(r() * L), r: Math.floor(r() * L), t: Math.floor(r() * L), b: Math.floor(r() * L) };
   if (turn) {
-    const room = (/** @type {readonly number[]} */ [from, to], /** @type {number} */ v) => from + Math.floor(v / L * (to - from));
-    o.t = room(SHALLOW.test(address) ? HEAD_SHALLOW : HEAD, o.t); o.b = room(FOOT, o.b);
+    o.t = inRoom(SHALLOW.test(address) ? HEAD_SHALLOW : HEAD, o.t); o.b = inRoom(FOOT, o.b);
+    if (sheet) { o.l = inRoom(BAND_LEFT, o.l); o.r = inRoom(BAND_RIGHT, o.r); }
   } else for (const [side, n] of Object.entries(PAPER_DEALT_AGAIN[address] || {})) o[side] = Math.floor(rng(fnv(`${address}:paper:${side}:${n}`))() * L);
   return o;
+}
+/** A number of the whole strip laid into its room: from, to, and where the room is in two pieces the second's from and to.
+ *  @param {readonly number[]} room @param {number} at */
+function inRoom([a, b, c = b, d = b], at) {
+  const px = a + Math.floor(at / STRIP_LENGTH * (b - a + d - c));
+  return px < b ? px : px + c - b;
 }

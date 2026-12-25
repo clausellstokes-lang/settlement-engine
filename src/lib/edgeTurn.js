@@ -58,8 +58,8 @@ function sheetAt(at) {
   return { address: draft || own || at.pathname, id: draft ? '' : own };
 }
 
-/** Four offsets as the wrapper's own properties. @param {string} name @param {string} address @param {number} turn */
-const offsets = (name, address, turn) => Object.fromEntries(Object.entries(paperOffsets(address, turn)).map(([side, px]) => [`--${name}-o${side}`, `${px}px`]));
+/** Four offsets as the wrapper's own properties. @param {string} name @param {string} address @param {number} turn @param {boolean} [sheet] */
+const offsets = (name, address, turn, sheet) => Object.fromEntries(Object.entries(paperOffsets(address, turn, sheet)).map(([side, px]) => [`--${name}-o${side}`, `${px}px`]));
 
 /** The edge of a paper that stands inside a page (a pop-up, the page of a shared settlement that is gone), by its own name. @param {string} name */
 export const paperEdge = (name) => offsets('paper', name, edgeTurn('page'));
@@ -72,7 +72,9 @@ export function edgeStyle(at, paper, dossier) {
   if (!paper) return ribbon;
   if (!dossier) return { ...ribbon, ...offsets('paper', at.pathname, edgeTurn('page')) };
   const { address, id } = sheetAt(at);
-  return { ...ribbon, ...offsets('paper', address, edgeTurn('dossier', id)), ...offsets('mark', address, edgeTurn('mark', id)) };
+  // a settlement's own first number deals its offsets too, inside the measured rooms: what an address gives by itself was never measured
+  const dealt = (/** @type {string} */ kind) => edgeTurn(kind, id) || (id && asked() === null ? 12 : 0);
+  return { ...ribbon, ...offsets('paper', address, dealt('dossier'), true), ...offsets('mark', address, dealt('mark')) };
 }
 /** The number of the settlement's sheet that stands at the window's address: its paper's and its dark band's, one and the same. */
 export const sheetTurn = () => (typeof window === 'undefined' ? 0 : edgeTurn('dossier', sheetAt(window.location).id));
