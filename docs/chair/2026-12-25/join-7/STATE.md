@@ -101,7 +101,6 @@ compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm ru
 
 ## For the chair
 
-- wide-dossier is in at dd12a60da0, before your word to wait; its later head is taken when it comes.
 - src/domain/townEdit/houseWorking.js asks generators/economy/goodsAtSeam.js (import-cut): a new edge from domain to generators, written into the list of
   tests/build/domainGeneratorsBoundary.test.js with its reason, as the lists before it were. That list is to shrink; strike it if you see another way.
 - The page /search lists the site's pages in two columns at a desk, as its lane built it.
