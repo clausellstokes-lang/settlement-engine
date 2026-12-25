@@ -12,13 +12,31 @@ The three files ship empty, and with empty files nothing anywhere is another. Ev
 - THE GUARD: tests/helpers/sampleWordsGuard.js, read by the script and by tests/data/sampleWords.test.js.
 - THE PAGES: src/components/dossier/useSampleWords.js (the words of an opening, the wait of 0.7 seconds at the most, the choice), SampleTextPair.jsx (the pair in the black bar, on the made draft and on the saved page).
 - THE HOME PAGE: scripts/generate-landing-fixture.mjs lays cnocby.words.json over the village's own sentences and writes `town.narrated: true` where one of them is a written one; the card then carries the word "Narrated". About prints the village's name and size and no sentence of it, so nothing was to do there.
+- THE GALLERY'S PAGE (H): src/components/gallery/GalleryDetail.jsx says `sample`, and a sample shared with its secrets shown stands with its written words and the pair, "Narrated" first. Nowhere else for a reader: not with the secrets hidden, not on a private link, not in "Preview as reader". It is display alone: what is stored, shared and sent keeps the forge's own text.
+- THE LISTS (H): in src/data/sampleSettlements.js SAMPLES_WITHOUT_CARD (empty) and EVERY_SAMPLE, which holds both lists. What draws cards reads SAMPLE_SETTLEMENTS. src/data/samples/names.js holds the names alone, for the home page; the script writes it.
+- THE HOME PAGE'S STRIP (H): a row of the Gallery with the name of a sample is neither counted nor drawn, and as many rows more are asked for as there are samples.
 
-## Four things to know
+## Five things to know
 
 1. THE PAGES KEEP THE FORGE'S OWN RECORD. The order asked that no rule be handed the narrated copy. Many do read the sentences (who rules is told by the founding's words, a past event by its sentence, and Edit mode finds a part by the mark of its own words), so the dossier is handed the record itself, letter for letter, with each written text hung beside the field it was written for (src/domain/display/writtenWords.js). The places that print a field ask for it. Nothing that writes a record out can see it. The narrated copy itself is made for the home page's fixture and the tests alone.
 2. "Available at launch" stands on the label line of the narrated passage ("Narrated Available at launch"), not beside the pair: at 390 px it pushed the settlement's name out of the bar. It is therefore seen on a page that has a thesis or a note, and not on Daily life or Guidance.
 3. An older settlement that grew from a sample's seed (before 2026-12-25 each visitor had a seed of their own) is another place under the same name: it gets no words and no pair. Only the very settlement "Visit" opens does.
 4. "Simulated" pressed on Guidance shows the Overview, for Guidance is written whole and has no simulated text; "Narrated" pressed again shows Guidance again.
+
+5. HOW A SHARED SAMPLE IS KNOWN (H). Not by its name and size, but by the `id` of the record together with its name: a settlement takes its `id` from its seed at birth, and the shared copy carries it. So another Cnocby, a village too, gets no thesis and no note either, which have no `was` to hold them back.
+
+## Adding a sample without a card (the film's village)
+
+1. One row in SAMPLES_WITHOUT_CARD (src/data/sampleSettlements.js): `id` ("sample-<name>"), `name`, `tier`, `terrain`, `config` with `settType`, `customName` and the rest as in the rows above it, and its `seed`. No teaser and no tags are needed.
+2. `node scripts/sample-words.mjs`: it makes the empty words file (<name>.words.json), writes names.js and written.js.
+3. Then as for the others: `--fields <name>`, write, run the script again.
+
+## What a page served in full does not say letter for letter
+
+Measured on all three samples, served through the page's own road (lib/gallery.js) with the secrets shown, against the saved record. Every sentence that is served is served letter for letter. What differs is only what is taken out by rule:
+- the people's ages, the powers' wants, the lines of tension of the ties, the ties of debt, leverage and secrets, the Overview's notable connection where it is such a tie;
+- in Black Crag the criminal houses with their services, their powers' descriptions, and the pressure line, which names one of them; in Mossgate the description of the one such power.
+So of 59, 86 and 91 places a file may fill, 58, 84 and 86 stand on the Gallery's page. A text that speaks of something taken out is left out by itself; the list of a row moves up where one above it was taken out, and the rows after it then show the forge's own text.
 
 ## What a writer of the files has to know
 
@@ -39,15 +57,17 @@ The three files ship empty, and with empty files nothing anywhere is another. Ev
 
 All of them are the site's own words, in new places. None is new.
 
-1. "Narrated": in the black bar of a sample settlement (draft and saved), left of 2; on the home page over the card's sentences.
+1. "Narrated": in the black bar of a sample settlement (draft, saved, and in the Gallery shared with its secrets shown), left of 2; on the home page over the card's sentences.
 2. "Simulated": in the black bar, right of 1.
 3. "Available at launch": beside "Narrated" over the passage on the Overview and over a page's note, while purchases are closed.
 4. "Text shown": the name of the pair, for a reader who hears the page.
 
 ## How to run the proof again
 
+- `npx vitest run tests/ui/sharedSampleWords.test.jsx tests/ui/sampleWithoutCard.test.jsx` (H: the Gallery's page, and a sample without a card)
+- `npx vitest run tests/ui/homeLanding.test.jsx -t "no part of the strip"` (H: the home page)
 - `npx vitest run tests/data/sampleWords.test.js` (the files, the guard, every reason to leave a text out)
-- `npx vitest run tests/ui/sampleWordsPages.test.jsx` (all three samples, every page: each written text is printed, and no other line, heading or entry moves)
+- `npx vitest run tests/ui/sampleWordsPages.test.jsx` (all three samples, every page, the maker's own and the Gallery's: each written text is printed, and no other line, heading or entry moves)
 - `npx vitest run tests/ui/sampleWordsShown.test.jsx` (what leaves the page, the pair, the maker's own words, Edit mode, the search, the wait)
 - `npx vitest run tests/build/landingFixtureWords.test.jsx` (the home page)
 - THE BROWSER, and how to look at it with my words or yours: `node scripts/build-edge-shared.mjs` first (the committed engine bundle is older than the function that reads it, so the tests' server does not start; do not commit what it writes), then
@@ -60,6 +80,7 @@ All of them are the site's own words, in new places. None is new.
 - The browser: e2e/sample-words.spec.js, 7 green, at 1440, 820 and 390. Of the neighbours (draft-bar-name-first, saved-bar-name-first, dossier-bar-one-row, draft-bar-name, saved-on-create) 18 cases were seen green; the last run of them was cut by its time limit, so not every case of them was seen on the last code.
 - The build and the boot check are green. Each words file is a chunk of its own, asked for only when its sample is in written.js. The first load is 200 bytes larger than on the start commit (1,144,757 against 1,144,557; 83 bytes packed).
 - tests/property/espionageRiderDormancyFence.test.js: 9 green, its number unmoved.
+- H (the Gallery, the sample without a card, the home page's strip): sharedSampleWords 10, sampleWithoutCard 3, sampleWordsPages 6 (each sample as its maker's page and as the Gallery's), homeLanding's own case, and in the browser the Gallery's page at 1440, 820 and 390 with a maker's name, the views and 128 comments in the bar. The build and the boot check are green. Of the named tests that touch H's files, 174 files were run (about 2,900 cases, 44 red); the red files were run again on the start commit, and one red was this lane's alone (dossierBarOneRow, cured in the code). Two slow files gave no result inside their time: servedVeilAddresses.pglite and sessionNoticesReadThePage.
 - The named tests that touch these files: 805 files on commit c54a85b570, about 9,689 cases, 268 red; the red files were run again on the start commit. Five files were red by this lane alone (factionNamePrecedenceScan, dossierBarLive, dossierBarOneRow, statusUnionTotality, editTabsOverview): four were cured in the code. In dossierBarLive the list of the bar's props now ends with `pair`, on purpose. After that only the files the later commits touch were run again (54 files, 803 cases, 20 red, all red on the start commit too), not all 805.
 
 ## What is next, for the chair
@@ -73,6 +94,11 @@ All of them are the site's own words, in new places. None is new.
 - tests/build/landingFixtureFreshness.test.js was red before this lane: the forge moved under the home page's fixture. The fixture written by this lane's script and by the start commit's are the same bytes.
 - Censuses that were red before and are red still: proseDrawnAnchors (three files, none of this lane), domainAnyCastBaseline (none of this lane), ledgerCitationIntegrity, editModeVerbsInTheBox (5), and sovereigntyLightingContract, which counts files and was far over before; this lane's new files add to its count.
 - The committed engine bundle is older than the function that reads it (old). It was built here to run the browser and put back; nothing of it is committed.
+
+## Two older faults cured on the way (H)
+
+1. What a page prints of a served record is often a copy of it, and the copy lost the marks that say what was withheld. The page's copies now keep them (src/components/OutputContainer.jsx; tests/ui/sharedSampleWords.test.jsx, "keeps the marks").
+2. In the bar of a Gallery page that names its maker, the count of comments ran out of the bar on a phone. It folds under the day now (src/components/organic/dossierBar.css).
 
 ## Slips of this session
 
