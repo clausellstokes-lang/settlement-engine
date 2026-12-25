@@ -56,11 +56,12 @@ afterEach(() => { cleanup(); });
 
 describe('MECHANISM — clearing the record takes the sentence off the page', () => {
   test('a surface showing a refusal goes quiet when the record is cleared', async () => {
-    const FoundingWorlds = (await import('../../src/components/generate/FoundingWorlds.jsx')).default;
+    // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): the surface is Create's title; the sample strip it was forges nothing and says no refusal any more.
+    const HomeHero = (await import('../../src/components/HomeHero.jsx')).default;
     act(() => {
       useStore.setState((s) => { s.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' }); });
     });
-    render(<FoundingWorlds onNavigate={() => {}} />);
+    render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
 
     // The reader arrives on a surface that did not raise this, and is accused anyway.
     expect(screen.getByRole('alert').textContent)

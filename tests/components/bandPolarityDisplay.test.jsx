@@ -169,7 +169,7 @@ describe('SubstrateTab — the Causes tab names the problem, not its opposite', 
 
 /**
  * AR-3 (the fifteenth chair's ruling of 2026-12-04, shape (b)): THE TWO ROWS PRINT ONLY WHERE THE PAGE'S RECORD CARRIES
- * THEIR INPUT. On a reader's page (`reader`) the Foundations print Criminal opportunity and Law & order only where the
+ * THEIR INPUT. On a reader's page (`reader`) the Foundations print Criminal opportunity and Law and order only where the
  * page's own record carries the input both read (`display/foundationInputShown.js :: foundationRowsWithheld`); every
  * other row prints as before, and the owner's page prints all of them.
  * The births: the Create page's dials, five towns (a city, a city, a city, a thorp, a metropolis), the party link's page
@@ -178,7 +178,7 @@ describe('SubstrateTab — the Causes tab names the problem, not its opposite', 
 describe('AR-3 · the two rows print only where the page\'s record carries their input', () => {
   const AR3 = Object.freeze([['pagecure-create-48', 'city'], ['pagecure-create-60', 'city'], ['pagecure-create-67', 'city'],
     ['pagecure-create-77', 'thorp'], ['pagecure-create-124', 'metropolis']]);
-  const TWO = ['Criminal opportunity', 'Law & order'];
+  const TWO = ['Criminal opportunity', 'Law and order'];
   /** @returns {Record<string, string>} each row's label -> its printed word */
   const rowsOf = (record, reader) => {
     const { container } = render(<SubstrateTab settlement={record} reader={reader} />);

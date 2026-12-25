@@ -15,17 +15,17 @@ import { SERVICE_LABELS } from '../../domain/display/servicesDisplay.js';
 // not 13. The hex value matches the existing ink-mid brown so the visual
 // is identical to what the per-file constants were already rendering.
 export const BODY = swatch['#6B5340'];
-export const PROSPERITY_COLORS = {Poverty:'#8b1a1a',Impoverished:'#8b1a1a',Struggling:'#8a4010',Poor:'#8a4010',Moderate:'#7a5010',Modest:'#7a5010',Comfortable:'#1b1408',Prosperous:'#1b1408',Wealthy:'#1b1408',Thriving:'#1b1408'};
-export const EVENT_COLORS = {disaster:{color:'#8b1a1a',bg:'#fdf4f4',border:'#e8c0c0',label:'Disaster'},political:{color:'#1a3a7a',bg:'#f4f6fd',border:'#c0cce8',label:'Political'},economic:{color:'#a0762a',bg:'#faf6ec',border:'#e0d0a0',label:'Economic'},religious:{color:'#5a2a8a',bg:'#f8f4fd',border:'#d0b8e8',label:'Religious'},magical:{color:'#2a5a8a',bg:'#f4f8fd',border:'#b8cce8',label:'Magical'}};
-export const SEV_COLORS = {minor:'#6b5340',major:'#a0762a',catastrophic:'#8b1a1a'};
+export const PROSPERITY_COLORS = {Poverty:'#8b2e2e',Impoverished:'#8b2e2e',Struggling:'#8a4010',Poor:'#8a4010',Moderate:'#7a5010',Modest:'#7a5010',Comfortable:'#1b1408',Prosperous:'#1b1408',Wealthy:'#1b1408',Thriving:'#1b1408'};
+export const EVENT_COLORS = {disaster:{color:'#8b2e2e',bg:'#fdf4f4',border:'#e8c0c0',label:'Disaster'},political:{color:'#1a3a7a',bg:'#f4f6fd',border:'#c0cce8',label:'Political'},economic:{color:'#a0762a',bg:'#faf6ec',border:'#e0d0a0',label:'Economic'},religious:{color:'#5a2a8a',bg:'#f8f4fd',border:'#d0b8e8',label:'Religious'},magical:{color:'#2a5a8a',bg:'#f4f8fd',border:'#b8cce8',label:'Magical'}};
+export const SEV_COLORS = {minor:'#6b5340',major:'#a0762a',catastrophic:'#8b2e2e'};
 // Canonical index-keyed faction palette for the dossier. Single source of truth
 // for the Power tab's stacked faction bar and the Summary tab's faction bar —
 // both import this instead of forking their own arrays. (Consolidated from four
 // drifted copies; this is the dossier-canonical sequence the Power tab rendered.)
-export const FACTION_COLORS = ['#a0762a','#8b1a1a','#1a4a2a','#2a3a7a','#5a2a8a','#3a1a6a','#6a3a1a'];
+export const FACTION_COLORS = ['#a0762a','#8b2e2e','#1a4a2a','#2a3a7a','#5a2a8a','#3a1a6a','#6a3a1a'];
 export const REL_STYLES = {
   ally:           {color:'#1b1408',bg:'#faf8f4',border:'#e0d0b0'},
-  rival:          {color:'#8b1a1a',bg:'#fdf4f4',border:'#e8c0c0'},
+  rival:          {color:'#8b2e2e',bg:'#fdf4f4',border:'#e8c0c0'},
   enemy:          {color:'#5a0a0a',bg:'#fdf0f0',border:'#e0a0a0'},
   patron_client:  {color:'#a0762a',bg:'#faf8e4',border:'#e0d090'},
   debtor_creditor:{color:'#5a2a8a',bg:'#f8f4fd',border:'#d0b8e8'},
@@ -46,7 +46,7 @@ export const relStyle = t => REL_STYLES[t] || {color:'#6b5340',bg:'#faf8f4',bord
 // where to look", R1: the descs already say so) are deleted.
 const SERVICE_ACCENTS = {
   lodging: '#2a3a7a', food: '#1b1408', equipment: '#a0762a', magic: '#5a2a8a',
-  information: '#1a5a6a', healing: '#8b1a1a', transport: '#2a4a7a', legal: '#3a3a3a',
+  information: '#1a5a6a', healing: '#8b2e2e', transport: '#2a4a7a', legal: '#3a3a3a',
   entertainment: '#7a3a1a', employment: '#1b1408', criminal: '#3a1a1a',
 };
 export const Ts = Object.fromEntries(

@@ -481,7 +481,7 @@ export const RULE_SWITCH_NAMES = Object.freeze({
   momentumEnabled: 'Momentum',
   navalEnabled: 'Sea lanes',
   interventionEnabled: 'Intervention',
-  settlementLifecycleEnabled: 'New & lost steadings',
+  settlementLifecycleEnabled: 'New and lost steadings',
   peaceEngineEnabled: 'Causes of war and peace',
   supplyWebWarfareEnabled: 'Supply-line war',
   upswingArcsEnabled: 'Recovery and boom',

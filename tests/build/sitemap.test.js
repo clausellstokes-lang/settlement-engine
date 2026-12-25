@@ -17,7 +17,7 @@ import { ROUTES } from '../../src/lib/routes.js';
 import { GALLERY_HUBS } from '../../src/lib/galleryHubs.js';
 import { COMPENDIUM_INDEX } from '../../src/domain/compendium/searchIndex.js';
 import { COMPENDIUM_SECTIONS } from '../../src/lib/compendiumSections.js';
-import { buildSitemap, staticUrls, galleryHubUrls, compendiumEntryUrls, NOINDEX_VIEWS, RETIRED_VIEWS } from '../../scripts/generate-sitemap.mjs';
+import { buildSitemap, staticUrls, galleryHubUrls, sampleUrls, compendiumEntryUrls, NOINDEX_VIEWS, RETIRED_VIEWS } from '../../scripts/generate-sitemap.mjs';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 // The per-slug gallery fan-out is ON by default (GALLERY-2 phase 2) but needs
@@ -133,11 +133,12 @@ describe('public/sitemap.xml', () => {
 
   it('the per-slug fan-out contributes nothing when suppressed or credential-less (deterministic committed file)', async () => {
     // The suite-level pin sets SITEMAP_INCLUDE_GALLERY='0'; a fresh build must
-    // therefore be exactly static + hubs + the per-entry compendium fan.
+    // therefore be exactly static + hubs + the per-entry compendium fan, and since 2026-12-25 the site's own samples, whose
+    // addresses open with or without a server (SAMPLE WORDS I).
     const fresh = await buildSitemap();
     const urlCount = fresh.match(/<url>/g)?.length ?? 0;
     expect(urlCount).toBe(
-      staticUrls().length + galleryHubUrls().length + compendiumEntryUrls().length,
+      staticUrls().length + galleryHubUrls().length + sampleUrls().length + compendiumEntryUrls().length,
     );
   });
 

@@ -80,7 +80,7 @@ export const RULES = [
   },
   {
     id: 'L2.law.collapsed', crisis: null,
-    reach: /^Law & order · Collapsed$/,
+    reach: /^Law and order · Collapsed$/,
     claim: /\b(thief is known by name|shun(s|ned)? them until|until they make it right|crime is (rare|unknown)|doors (are )?(left )?unlocked|nobody steals|no one steals|justice (is )?(swift|sure))\b/i,
     why: 'the page says law and order has collapsed; this unmarked line says theft is answered',
   },

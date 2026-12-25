@@ -25,7 +25,7 @@ describe('buildCloseoutSummary', () => {
     expect(factValue(s, 'Themes')).toBe('Grounded');
     expect(factValue(s, 'Trade route')).toBe('Random');
     expect(factValue(s, 'Regional threat')).toBe('Random');
-    expect(factValue(s, 'Magic in the world')).toBe('Yes');
+    expect(factValue(s, 'Magic')).toBe('Yes');
   });
 
   it('title-cases multi-word underscore values', () => {
@@ -34,8 +34,8 @@ describe('buildCloseoutSummary', () => {
   });
 
   it('reports Magic Off only when magicExists is explicitly false', () => {
-    expect(factValue(buildCloseoutSummary({ magicExists: false }, {}), 'Magic in the world')).toBe('No');
-    expect(factValue(buildCloseoutSummary({}, {}), 'Magic in the world')).toBe('Yes'); // default
+    expect(factValue(buildCloseoutSummary({ magicExists: false }, {}), 'Magic')).toBe('No');
+    expect(factValue(buildCloseoutSummary({}, {}), 'Magic')).toBe('Yes'); // default
   });
 
   it('emphasis lists sliders >= 65, sorted high-to-low; else null', () => {

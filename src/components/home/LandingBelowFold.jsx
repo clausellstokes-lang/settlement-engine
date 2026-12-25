@@ -58,6 +58,7 @@ const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'The Realm:' });
 import { ANON_MAX_SIZE_LABEL, FREE_SAVE_LIMIT, FOUNDER_SEATS, SIZE_LABEL } from '../../config/tierFacts.js';
 import { isInvitationOnly } from '../../config/pricing.js';
 import { fetchPublicGallery } from '../../lib/gallery.js';
+import { SAMPLE_NAMES } from '../../data/samples/names.js';
 // The one client-side truth about what the gallery can return. gallery.js already
 // pulls this module, so reading it here costs the chunk nothing.
 import { isConfigured as galleryBackendConfigured } from '../../lib/supabase.js';
@@ -70,8 +71,7 @@ import { isConfigured as galleryBackendConfigured } from '../../lib/supabase.js'
 // records a byte hazard it already paid for once (MG-3f leak L8: importing the
 // saves-panel helpers dragged a helper set toward the first-paint closure, cured by
 // moving the one rule it needed into a dependency-free leaf). A static edge from
-// here would have charged the LANDING chunk for that whole closure — useStore, the
-// anon counter, SAMPLE_SETTLEMENTS and the config-migration leaf — on every visit,
+// here would have charged the LANDING chunk for that whole closure — SAMPLE_SETTLEMENTS among it — on every visit,
 // to render a strip most visitors never reach and, once the gallery has three
 // published towns, nobody reaches. The dynamic import keeps the two surfaces
 // single-sourced without making the landing pay for the create page's closure.
@@ -229,7 +229,7 @@ const creamTail = (isMobile) => ({ '--sf-tail': `${sectionTail(isMobile)}px` });
 //   • THREE OR MORE real published rows → render the real rows, up to six;
 //   • fewer than three → render the Create page's three curated Founding Worlds
 //     (Mossgate / Black Crag / Cnocby), with its heading, its copy and its
-//     real "Visit" buttons. They are real generations from real seeds,
+//     "Visit" links. They are real generations from real seeds,
 //     so the fallback offers the visitor something true to do instead of
 //     something false to look at.
 // The threshold is three because a one- or two-card grid reads as a broken strip;
@@ -348,8 +348,9 @@ function GalleryCards({ onNavigate }) {
     // the reserve never flashes. It is NOT warmed when real rows are expected, which
     // is what keeps the chunk off the common path in the first place.
     if (EXPECT_THIN_GALLERY) import('../generate/FoundingWorlds.jsx').catch(() => {});
-    fetchPublicGallery({ pageSize: COMMONS_SLOTS, sort: 'top_voted', summaries: false })
-      .then((r) => { if (live) setTiles((r?.items || []).slice(0, COMMONS_SLOTS)); })
+    // the site's own samples stand in the Gallery too and are no part of this strip, by their addresses (a stranger's settlement may bear the same name): as many rows more are asked for as there are of them
+    fetchPublicGallery({ pageSize: COMMONS_SLOTS + SAMPLE_NAMES.length, sort: 'top_voted', summaries: false })
+      .then((r) => { if (live) setTiles((r?.items || []).filter((row) => !SAMPLE_NAMES.some(({ slug }) => slug === row?.slug)).slice(0, COMMONS_SLOTS)); })
       .catch(() => { if (live) setTiles([]); });
     return () => { live = false; };
   }, []);
@@ -381,14 +382,14 @@ function GalleryCards({ onNavigate }) {
   if (real.length < COMMONS_MIN_REAL) {
     return (
       <Suspense fallback={<FoundingWorldsReserve />}>
-        <FoundingWorlds onNavigate={onNavigate} face="landing" />
+        <FoundingWorlds face="landing" />
       </Suspense>
     );
   }
 
   // ⛔ THE COPY LINE PRINTS OVER THE PUBLISHED ROWS ALONE (X-3 4 (a) (i), 2026-12-15): copying into
-  // the Library is Cartographer's act on a published row; the curated strip's button forges a new
-  // draft for anyone, so over it no paragraph stands.
+  // the Library is Cartographer's act on a published row; the curated strip's cards lead to
+  // the samples' own pages, so over it no paragraph stands.
   return (
     <>
     {/* Importing opens with purchases, so its line waits for the same switch; the words stay in the registry. */}
@@ -627,7 +628,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
               Cnocby sample-draft card (MiniDossierCard), relocated from §02. The
               drawn-town map sub-block that used to sit below moved into §02, which
               is now "The visual". */}
-          <MiniDossierCard onNavigate={onNavigate} />
+          <MiniDossierCard />
         </div>
         <ScrollCue to="voice" />
         </div>
@@ -674,9 +675,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
                 bare `onNavigate('generate')` that moved the reader off the landing with
                 nothing forged and nothing said; VoiceNarrateButton keeps the navigation
                 for a reader who HAS a town and raises the registered reason where the
-                click happened for a reader who does not. It lives in LandingArtifacts
-                beside its sibling ForgeExactButton, which already carries this chunk's
-                store and notice imports, so this section gains no module of its own. */}
+                click happened for a reader who does not. It lives in LandingArtifacts. */}
             <VoiceNarrateButton onNavigate={onNavigate} />
           </div>}
           <ScrollCue to="realm" />

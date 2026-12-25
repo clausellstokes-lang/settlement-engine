@@ -60,7 +60,7 @@ describe('X-50: the Defense revolt line prints once', () => {
     expect(seen, 'no rendered Defense tab carried the revolt line').toBeGreaterThan(3);
     expect(offenders, offenders.join('\n')).toEqual([]);
   });
-  test('under "Crime & public order" the crisis\'s own sentence stands alone, with no second line on the same matter', () => {
+  test('under "Crime and public order" the crisis\'s own sentence stands alone, with no second line on the same matter', () => {
     expect(DEFENSE.length).toBe(REVOLT.length);
     for (const { seed, order } of DEFENSE) expect(order.length, `${seed}: ${order.join(' / ')}`).toBe(1);
   });

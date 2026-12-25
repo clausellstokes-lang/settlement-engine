@@ -1699,6 +1699,10 @@ export default defineConfig({
           // module folds in. @guarded-by tests/build/voicesLinesChunk.test.js
           if (id.includes('/src/data/voices/'))
             return 'voices-lines';
+          // WHAT THE POWERS SAY (2026-12-25): some 3,000 lines, read by the maker's page Power, its search and the print alone, through one
+          // dynamic import (lib/powerSays.js): a chunk of their own, as the quotes' lines. @guarded-by tests/build/powerSaysLazy.test.js
+          if (id.includes('/src/data/powerSays/'))
+            return 'power-says-lines';
           // THE GOVERNMENTS (2026-12-22): the lines that say why are read by the forge, the page and the print, never by first
           // paint; the derived seeds alone reached them. The grid itself (governmentGrid.js) is read by the first load, through the
           // seat's passage (seat/changeOfRuler.js, wayOfRuling.js, seatContest.js): pinned lazy, it was the engine-core -> data-lazy
@@ -1706,12 +1710,13 @@ export default defineConfig({
           if (id.includes('/src/data/governmentWhyLines.js'))
             return 'data-lazy';
           // SAMPLE WORDS (2026-12-25): what is written for a sample settlement is a chunk of its own, one per sample, fetched by a visit to that
-          // sample alone; the list of the written ones rides with its one reader (lib/sampleWordsLoad.js). By the rule below all four
+          // sample alone; the list of the written ones rides with its one reader (lib/sampleWordsLoad.js). By the rule below they
           // would ride data-lazy, and the home page's button would fetch it whole.
           // @guarded-by tests/build/sampleWordsChunk.test.js
-          const written = /\/src\/data\/samples\/([\w-]+)\.words\.json/.exec(id);
-          if (written) return `sample-words-${written[1]}`;
-          if (id.includes('/src/data/samples/written.js')) return undefined;
+          // Its record (SAMPLE WORDS I) likewise: `sample-record-<name>`, asked for by the page that is drawn from it (lib/sampleRecord.js).
+          const written = /\/src\/data\/samples\/([\w-]+)\.(words|record)\.json/.exec(id);
+          if (written) return `sample-${written[2]}-${written[1]}`;
+          if (/\/src\/data\/samples\/(?:written|names|listing)\.js/.test(id)) return undefined;
           if (id.includes('/src/data/'))
             return dataChunkOf(id);
         },

@@ -135,7 +135,7 @@ export function ResourceChainCard({ chain, stage, settlement = null, moved = fal
   // BAR3-CLOSE-SWEEP-B (2026-11-16, letter e): the siege's word takes no wash (the kill list's tinted callout): its danger INK
   // and the card's danger RULE (borderLeft) carry the signal, as ClerkNote's plain form asks.
   return (
-    <div data-testid={besieged ? 'resource-full-under-siege' : undefined} style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',borderLeft:besieged ? '3px solid #8b1a1a' : '3px solid #6b5340',padding:'8px 14px'}}>
+    <div data-testid={besieged ? 'resource-full-under-siege' : undefined} style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',borderLeft:besieged ? '3px solid #8b2e2e' : '3px solid #6b5340',padding:'8px 14px'}}>
       <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
         <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:besieged ? swatch.danger : swatch.inkMag,padding:'1px 6px',letterSpacing:'0.05em',textTransform:'uppercase'}}>{besieged ? besieged.charAt(0).toUpperCase() + besieged.slice(1) : '✓ Fully exploited'}</span>
         <span style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag}}>{plainGoodName(resourceDisplayName(chain.rawResource))}</span>
@@ -153,7 +153,7 @@ const GROUND_MOUNT = 'resources.groundAndWorkings';
 export const RESOURCES_HEADS = Object.freeze({
   'resources-exploitation': 'Resource Exploitation',
   'resources-nearby': 'Nearby Resources',
-  'resources-gaps': 'Gaps & Opportunities',
+  'resources-gaps': 'Gaps and Opportunities',
   'resources-exports': 'Export Potential',
   'resources-effects': 'Terrain Effects',
 });

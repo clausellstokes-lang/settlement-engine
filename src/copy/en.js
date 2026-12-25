@@ -124,7 +124,7 @@ export const en = Object.freeze({
       eyebrow:    'Welcome back',
       titleTpl:   'It’s been {days} days, {name}.',
       bodyTpl:    'How did your session in {settlementName} go?',
-      openCta:    'Open {settlementName}',
+      openCta:    'Visit {settlementName}',
       followUp:   'Forge a follow-up',
       streakTpl:  '{count} sessions in {weeks} weeks. Cartographer pays for itself in two.',
       streakLink: 'see what it unlocks →',
@@ -840,7 +840,7 @@ export const en = Object.freeze({
         body: 'Set how near the monsters are. In a safe heartland they are rumours; on an active frontier patrols are out; in an embattled region the militia matters most and doors are locked at dusk.',
       },
       magicLevel: {
-        title: 'Magic in the world',
+        title: 'Magic',
         body: 'Yes: magic shapes which institutions stand and who lives there. No: a historical settlement with no magic.',
       },
       tier: {
@@ -1037,11 +1037,11 @@ export const en = Object.freeze({
     headingStructural: 'This change will drift the narrative.',
     body:              'The narrative layer on this save reasons about the facts you’re changing. A mechanical substitution won’t keep the prose honest. The thesis, power blurbs, and institution descriptions were written against the old state.',
     pickOne:           'Pick one:',
-    regenerateTitle:   'Apply & Regenerate Narrative',
+    regenerateTitle:   'Apply and Regenerate Narrative',
     regenerateBody:    'Full re-run against the new state. Spends {cost} credits.',
-    progressTitle:     'Apply & Progress Narrative ({cost} credits)',
+    progressTitle:     'Apply and Progress Narrative ({cost} credits)',
     progressBody:      'Evolve the existing narrative. Preserves voice and named NPCs.',
-    revertTitle:       'Apply & Revert to Raw',
+    revertTitle:       'Apply and Revert to Raw',
     revertBody:        'Clear the narrative and show raw data. No credits. Chronicle history is preserved.',
     cancelLabel:       'Cancel without applying',
     ariaCancel:        'Cancel',
@@ -1226,7 +1226,7 @@ export const en = Object.freeze({
     // string, never a person, and the copy has to sound like that is true.
     civilityName:        'That name cannot be used. If this is wrong, write to Support.',
     civilityComment:     'That comment cannot be posted. If this is wrong, write to Support.',
-    civilityShareText:   'Some of that wording can’t be published. If this is wrong, write to Support.',
+    civilityShareText:   'Some of that wording cannot be published. If this is wrong, write to Support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
     // burn-down correction: the identity section shipped its own failures as raw
     // literals and reddened the error-copy ratchet. The WORDING here is the

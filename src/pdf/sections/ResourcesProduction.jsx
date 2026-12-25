@@ -183,7 +183,7 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
 
       {/* ── Gaps & opportunities ──────────────────────────────── */}
       {(r.priorityNotes?.length > 0 || r.structuralGaps?.length > 0) && (
-        <ChapterPart title="Gaps & opportunities">
+        <ChapterPart title="Gaps and opportunities">
           {r.priorityNotes?.length > 0 && r.priorityNotes.map((note, i) => (
             <View key={`pn-${i}`} wrap={false} style={ENTRY}>
               <EditableText

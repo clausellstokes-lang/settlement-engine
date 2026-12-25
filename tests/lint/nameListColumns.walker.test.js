@@ -101,6 +101,8 @@ const RULED = Object.freeze({
   'src/components/new/tabs/power/PowerStrata.jsx :: group.edges':
     'columns — THE ORDER\'S OWN LIST: the institutions behind a power, one name per row, '
     + 'under a basis caption said once for the whole group. Twenty-five of them on a real town.',
+  'src/components/new/tabs/power/PowerSays.jsx :: rows':
+    'prose - what a power says, a label and a sentence or two; one column to the paper\'s edge, by the owner\'s order of 2026-12-25.',
   'src/components/new/tabs/PowerTab.jsx :: g.edges':
     'card - the web\'s ties of one kind, each an entry; the same expression hands the institutions behind a power to the '
     + 'kit\'s Roll, which lays its own three, two or one columns by width under a basis caption said once (the switch, T-19).',

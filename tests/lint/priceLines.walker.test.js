@@ -48,10 +48,12 @@ const ALLOWED_PLACES = Object.freeze({
   'src/data/dossierCausalProse.generated.js': 'the Realm: one settlement\'s news in another',
   'src/data/dossierStateProse/warFaith.generated.js': 'the Realm\'s wars',
   'src/data/readyLines/': 'lines the maker chooses from, said of any settlement',
+  'src/domain/search/themes/': 'the word tables of the searches: what a typed word leads to, printed on no page',
 });
 
 /** Single sentences, by a piece of their text. */
 const ALLOWED_LINES = Object.freeze({
+  'what is made from it grows dearer or is no longer sold': 'the rule itself, told in the Compendium of every settlement',
   'Buy almost anything. Price is low.': 'what a fence pays, one house\'s own price',
   'fetch a high price': 'what the best furs are worth in any season',
   'its upkeep dear': 'what the house costs to keep, not a good',
@@ -70,6 +72,11 @@ const ALLOWED_LINES = Object.freeze({
   'or what it is made of is dear.': 'the Compendium says what "Dearer" means; no settlement\'s prices',
   'Smugglers become essential': 'the Realm: a power\'s answer to a blockade',
   'Flour prices rise.': 'the Realm: what a thing left alone comes to',
+  // what the powers say (src/data/powerSays/)
+  'everyone says yes, dear.': 'a word to a person, no price',
+  'Their prices go up and it': 'a merchant\'s remark on what the artisans charge, said in any season',
+  's always dearer.': 'a merchant\'s remark on one buyer\'s cousin',
+  'run out of the dear ones. Nobody wants the cheap ones.': 'a merchant\'s remark on their own cart where people have money',
 });
 
 /** The state prose no page draws: the market block (`dossierMounts.js` holds it dark) and the pools of a good's scarcity. */

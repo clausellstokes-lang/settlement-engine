@@ -1,5 +1,5 @@
 import { INK, SECOND, BORDER, sans, serif_, FS, BODY, swatch } from '../theme.js';
-import Button from '../primitives/Button.jsx';
+import VisitSample from '../primitives/VisitSample.jsx';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
 
 // ⛔ THE LIBRARY'S EMPTY STATE SHOWED THREE TEXT PLATES (owner order ODQ
@@ -12,10 +12,10 @@ const SAMPLE_CARD_IMAGE_H = 'clamp(96px, 6.7vw, 160px)'; // it grows with the pa
 
 // ── Sample dashboard ────────────────────────────────────────────────────────
 // Rendered in the saves empty state. Three teaser cards seed expectations
-// so new accounts never see "you have nothing — go figure it out." Forking
-// loads the sample's config into the wizard with a user-suffixed seed.
+// so new accounts never see "you have nothing — go figure it out." "Visit"
+// opens the sample's page in the Gallery (primitives/VisitSample.jsx).
 
-export function SampleCard({ sample, onFork, forking }) {
+export function SampleCard({ sample }) {
   return (
     <article style={{
       // Single-elevation surface: the 1px perimeter contains the card; the boxShadow is
@@ -67,15 +67,7 @@ export function SampleCard({ sample, onFork, forking }) {
       <p data-testid="sample-tags" style={{ margin: 0, fontSize: FS['14'], color: SECOND }}>
         {sample.tags.join(' · ')}
       </p>
-      <Button
-        variant="gold"
-        size="sm"
-        onClick={() => onFork(sample)}
-        busy={forking}
-        style={{ alignSelf: 'flex-start', marginTop: 4 }}
-      >
-        {forking ? 'Opening…' : `Visit ${sample.name}`}
-      </Button>
+      <VisitSample name={sample.name} variant="gold" size="sm" style={{ alignSelf: 'flex-start', marginTop: 4 }} />
     </article>
   );
 }

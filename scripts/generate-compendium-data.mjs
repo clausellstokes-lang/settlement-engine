@@ -84,11 +84,11 @@ export const DATA_PATH = join(
 // system with no default preset is honestly noted as off-by-default in its blurb.
 const ENDGAME_SYSTEMS = [
   { id: 'doctrine',           label: 'Supply-line war',   flag: 'supplyWebWarfareEnabled', needs: 'war',
-    blurb: 'A settlement at war can strike at the villages that feed its enemy, by raid, occupation, embargo or toll, and never meet its army. Hunger can force an early peace. Harm done to innocents costs the attacker its good name.' },
+    blurb: 'A settlement can strike at the villages that feed an enemy or a rival, by raid, occupation, embargo or toll, and never meet its army. Hunger can force an early peace. Harm done to innocents costs the attacker its good name. It needs the realm’s geography mapped.' },
   { id: 'momentum',           label: 'Momentum',                        flag: 'momentumEnabled', needs: 'news',
     blurb: 'The more openly a settlement commits to a course, by a siege or a blockade, the harder it is to turn back without losing face. It needs the realm’s geography mapped.' },
   { id: 'upswing',            label: 'Recovery and boom',                    flag: 'upswingArcsEnabled',
-    blurb: 'A settlement can rebuild after a siege or a calamity, boom and bust with its trade, and pass through a golden age that ends.' },
+    blurb: 'A settlement can rebuild after a siege or a calamity, and pass through a golden age that ends. In “Full simulation” and “Realistic regional” it can also boom and bust with its trade, once the realm’s geography is mapped.' },
   { id: 'resources',          label: 'Resource discovery',               flag: 'resourceDynamicsEnabled',
     blurb: 'Now and then a settlement finds a new resource that its land can hold, or loses for good one that was worked out long ago.' },
   { id: 'generosity',         label: 'Aid and generosity', flag: 'constructiveFlowsEnabled',
@@ -96,11 +96,11 @@ const ENDGAME_SYSTEMS = [
   { id: 'peace',              label: 'Causes of war and peace',                flag: 'peaceEngineEnabled', needs: 'war',
     blurb: 'Wars begin and end for stated reasons. When a war ends in a suit for peace, the victor sets the terms, such as tribute, a forced alliance or a limit on the loser’s army. Terms can be broken in secret, and a broken treaty can cause the next war.' },
   { id: 'navy',               label: 'Sea lanes',                 flag: 'navalEnabled',
-    blurb: 'Ships carry armies between ports, hostile fleets fight where they share a sea lane, and a blockade can put a port under siege. It needs the realm’s geography mapped.' },
+    blurb: 'In a war, ships carry armies between ports. Hostile fleets fight where they share a sea lane, and a blockade can put a port under siege. It needs the realm’s geography mapped.' },
   { id: 'convergence',        label: 'Intervention',            flag: 'interventionEnabled', needs: 'war',
     blurb: 'When a coup is brewing, a settlement with a reason and an army to spare may march in and tip it either way.' },
-  { id: 'lifecycle',          label: 'New & lost steadings',            flag: 'settlementLifecycleEnabled',
-    blurb: 'A crowded, prosperous town, city or metropolis can found a steading, a small settlement of its own. A settlement that fails for long enough dies, and leaves a ruin that can be settled again.' },
+  { id: 'lifecycle',          label: 'New and lost steadings',          flag: 'settlementLifecycleEnabled',
+    blurb: 'A crowded, prosperous town, city or metropolis can found a steading, a small settlement of its own, when its trade booms or it finds a new resource. A settlement that fails for long enough dies, and leaves a ruin that can be settled again.' },
   { id: 'distancePricedNews', label: 'News and distance',           flag: 'distancePricedNewsEnabled', needs: 'news',
     blurb: 'News from far away arrives late, and later still from a place under siege. It needs the realm’s geography mapped.' },
   { id: 'reframe',            label: 'Gifts and debts remembered',       flag: 'reframeEnabled',
@@ -108,7 +108,7 @@ const ENDGAME_SYSTEMS = [
   { id: 'spatialConsequence', label: 'Where harm falls',            flag: 'spatialConsequenceEnabled',
     blurb: 'Decides which quarters of a settlement bear a calamity, a breach in the walls or creeping corruption. The harm as a whole stays the same. It needs the realm’s geography mapped.' },
   { id: 'provenance',         label: 'Causes on record',           flag: 'provenanceLedgerEnabled',
-    blurb: 'Every lasting event keeps what caused it, so the chronicle can say what led to it.' },
+    blurb: 'When one event grows out of another, the realm keeps the link, so the chronicle can say what led to it.' },
   { id: 'urbanFabric',        label: 'Quarters with a past',                    flag: 'urbanFabricEnabled',
     blurb: 'A quarter that was rich or powerful stays so for years after its fortunes change, and the scars of a siege or a fire fade slowly.' },
   { id: 'npcGrowth',          label: 'People who change',                      flag: 'npcGrowthEnabled',
@@ -164,7 +164,7 @@ const MEASURE_NAMES = { labor_capacity: 'Labour capacity', defense_readiness: 'D
 const PRESSURE_GLOSSARY = {
   food:       { label: 'Food',       description: 'Too little is grown, stored or brought in for the people here. Famine and debt follow, and people leave.' },
   disease:    { label: 'Disease',    description: 'Sickness outruns the healers, the more so where homes are crowded. It leads to outbreaks.' },
-  conflict:   { label: 'Conflict',   description: 'War or raiders are near, and the settlement is too weakly held. It can be raided, besieged or occupied.' },
+  conflict:   { label: 'Conflict',   description: 'The settlement is too weakly held. War, raiders or a hostile neighbour make it worse. It can be raided, besieged or occupied.' },
   hostility:  { label: 'Hostility',  description: 'Fear and anger grow between the settlement and a rival or an enemy. It feeds conflict.' },
   trade:      { label: 'Trade',      description: 'A route, a partner or an export has failed. It leads to debt and to shocks in the market.' },
   economy:    { label: 'Economy',    description: 'Trade, work, roads and food fall short together, and institutions close.' },
@@ -200,10 +200,10 @@ const CULTURE_NOTE = 'It gives a settlement its names and titles, its food and c
 // intensity + autonomy are READ from SIMULATION_RULE_PRESETS. Keyed by preset id.
 const PRESET_SUMMARIES = {
   quiet_local:        'Time passes, but the wider region stays still.',
-  realistic_regional: 'The region changes at a measured pace.',
+  realistic_regional: 'The region changes at a measured pace. A new campaign starts under this name, but none of its systems run until you choose the preset.',
   dramatic_campaign:  'Events land hard, wars break out, and the realm acts on its own.',
-  static_campaign:    'Nothing moves unless you move it.',
-  narrative_campaign: 'The realm reacts and proposes, and you decide.',
+  static_campaign:    'Little moves unless you move it. Corruption can still come to light and cost an NPC their post, powers can rise or fall, and food stores change.',
+  narrative_campaign: 'The realm proposes its larger events, and you decide. Populations, institutions and corruption still change by themselves.',
   living_realm:       'Routine life runs itself. The major changes still ask you first.',
   full_simulation:    'War, faith, trade and politics all act on their own.',
 };
@@ -258,7 +258,7 @@ const LIFECYCLE_REMNANTS = [
   { label: 'Relic ruin',     reading: 'What is left of a settlement that was once a city or larger.' },
   { label: 'Abandoned site', reading: 'What is left of a settlement that never reached the size of a city.' },
 ];
-const LIFECYCLE_SATELLITES = 'A steading begins as a thorpe and can grow into a hamlet. One that starves sends its people back to the settlement that founded it, and two near each other can become one. When a settlement dies it leaves a ruin, which can be settled again after a year.';
+const LIFECYCLE_SATELLITES = 'A steading begins as a thorpe and can grow into a hamlet. When the settlement that founded it grows poor and its trade falters, a steading can fail, and its people go back. Two near each other can become one. When a settlement dies it leaves a ruin, which can be settled again after a year.';
 const NPC_GOALS = [
   { id: 'secure_office',         label: 'Secure office',           reading: 'Win a seat of power, or keep one.' },
   { id: 'protect_followers',     label: 'Protect followers',       reading: 'Keep their own people from harm.' },
@@ -271,7 +271,7 @@ const NPC_GOALS = [
   { id: 'bind_external_patron',  label: 'Find a foreign patron', reading: 'Win the backing of a power from outside.' },
   { id: 'survive_crisis',        label: 'Survive a crisis',        reading: 'Come through the danger of the moment.' },
 ];
-const NPC_GOAL_NOTE = 'Each NPC works towards two goals, one near and one distant. Reaching the distant one raises their standing.';
+const NPC_GOAL_NOTE = 'Each NPC works towards two goals, one near and one distant. Reaching the distant one raises their standing. These are the usual goals. A turn in the settlement’s fortunes can bring others.';
 
 // Power-structure completions (Wave M): the ruling-power transfer causes (from
 // RULING_POWER_CAUSES, authored readings; drift-pinned) and the corruption machinery

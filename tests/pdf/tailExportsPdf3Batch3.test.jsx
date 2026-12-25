@@ -92,7 +92,7 @@ const NOT = [
 ];
 // [seed, surface, now prints (printed nowhere at the base)]
 const NOW = [
-  ['r2r-city-0', 'economics', /^Furs & pelts\n · Running$/m], // RE-AIMED (row 1513): the mark over the lists is gone; its furs chain prints its own state
+  ['r2r-city-0', 'economics', /^Furs and pelts\n · Running$/m], // RE-AIMED (row 1513): the mark over the lists is gone; its furs chain prints its own state
 ];
 // [seed, surface, must still print]
 const KEEP = [

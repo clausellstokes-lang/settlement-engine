@@ -249,7 +249,7 @@ describe('EM-R4 — the settlement name is held through assembly', () => {
         if (!NAME_SPEAKING_KEYS.includes(key)) tally.outsideTheFive.push(`${keyOf(row)}:${key}`);
       }
       const others = Object.keys(plain.record).filter((key) => !NAME_SPEAKING_KEYS.includes(key));
-      tally.otherKeyCounts.add(others.length);
+      tally.otherKeyCounts.add(others.filter((key) => key !== 'townPlaces').length);
       for (const key of others) tally.others.add(key);
     }
     expect(tally.rows).toBe(63);
@@ -260,8 +260,11 @@ describe('EM-R4 — the settlement name is held through assembly', () => {
     expect(Object.keys(tally.perKey).length, 'more than the name moved, which is the point of the five').toBeGreaterThan(1);
     // THE OTHER KEYS ARE A STABLE 35 ON EVERY ROW, and every one of them is byte-identical.
     // PEOPLE-5B (M-7): 36 -> 35, the grouping `factions` left the record.
+    // RE-AIMED 2026-12-25: `townPlaces` joined by 7b38d8bb43 (what a tie was made as, where the ties followed a changed place): it stands only where one did, so it is counted
+    // apart; the 35 stand on every row as before
     expect([...tally.otherKeyCounts], 'the record\'s top-level key count is not uniform across the corpus').toEqual([35]);
-    expect(tally.others.size).toBe(35);
+    expect([...tally.others].filter((key) => key === 'townPlaces'), 'the one key that stands only where a tie followed a place').toEqual(['townPlaces']);
+    expect(tally.others.size).toBe(36);
   }, 900_000);
 
   it('A5 — EM-R4: the customName short-circuit keeps the held name, where an in-mint consult loses it', () => {

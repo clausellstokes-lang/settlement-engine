@@ -3,7 +3,7 @@
  * the audit's `low.hook-party` ("the old families") KEPT AS A GUARD, over fixed seeds.
  *   (a) 9a.order: in every siege town of the sixth read's thirty and the wide read's 150 (`bar0-hamlet-under_siege` and
  *       `bar0-city-under_siege+famine`, rand-27 to rand-44), the safety line AS PRINTED (`defenseDisplay.js ::
- *       deriveSafetyLine`) says no force keeps order where the page prints `Law & order · Collapsed` (the audit's own
+ *       deriveSafetyLine`) says no force keeps order where the page prints `Law and order · Collapsed` (the audit's own
  *       pattern, `tests/helpers/pageLaws/law9w.mjs :: rules9a`, verbatim), and holds no siege order clause there (its frame,
  *       `SIEGE_ORDER_FRAME`, which also reads the two subjects the audit's pattern does not);
  *   (b) THE CONTROL C5430 (bar0-city-under_siege+famine-rand-43): its STORED line keeps the drawn clause (the draw is not

@@ -76,13 +76,15 @@ const fullCard = (t, res) => exploitationGroupsShown(t).full.find((/** @type {an
 
 // item 0: [seed] the floodplain card prints neither surplus word where the record offers no surplus (the smallest size it
 // reaches, the largest, an occupation); KEEP: a town whose record offers a surplus
-const NO_SURPLUS = ['r2r-town-29', 'r2r-metropolis-50', 'r2s-occupied-town-1'];
+// RE-KEYED 2026-12-25: r2r-town-29 -> town-71; its record offers a surplus (3%) now, so its "Grain export" is true; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
+const NO_SURPLUS = ['r2r-town-71', 'r2r-metropolis-50', 'r2s-occupied-town-1'];
 // RE-KEYED 2026-12-23 (RUN 22): was r2s-recently_betrayed-town-1; it sends no grain out now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
 const SURPLUS_KEEP = ['r2r-village-27', 'r2s-recently_betrayed-town-66'];
 // L3b: [seed, resource] a Full card under a field-stopping siege whose every chain card prints Impaired
 // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-city-3; its herds are not worked to the full now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
 // RE-AIMED 2026-12-24 (one set of words for what an institution lacks): the card says what its chain cards say, the siege's mark; two grounds of births that moved are re-keyed
-const SIEGE_FULL = [['r2s-under_siege-hamlet-2', 'grain'], ['r2s-under_siege-city-2', 'livestock'], ['r2s-under_siege-metropolis-4', 'grain']];
+// RE-KEYED 2026-12-25: r2s-under_siege-city-2's livestock -> city-1's medicinal herbs; the first's chain card says what it is short of now, and its Full card with it; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
+const SIEGE_FULL = [['r2s-under_siege-hamlet-2', 'grain'], ['r2s-under_siege-city-1', 'medicinal herbs'], ['r2s-under_siege-metropolis-4', 'grain']];
 const SIEGE_WORD = 'Stopped by the siege';
 // KEEP: fish under an open sea (the sea chain runs), and a fish card with a vulnerable sea chain beside an impaired river one
 // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): r2s-under_siege-city-0's fish card now takes "impaired": its every live Via
@@ -90,7 +92,8 @@ const SIEGE_WORD = 'Stopped by the siege';
 // BAR7-ECON item 3 (C20287) reads as no working card. The page reads so (the Fishing & Seafood card prints Impaired). The same
 // claim in another besieged port whose sea grounds (fishing_grounds) keep a working card: r2s-under_siege-town-9.
 // RE-KEYED 2026-12-24: the first fishes no ground to the full now and the second's sea chain is stopped; two ports whose sea chain runs
-const SIEGE_FULL_KEEP = [['r2s-under_siege-hamlet-0', 'fish'], ['r2s-under_siege-village-7', 'fish']];
+// RE-KEYED 2026-12-25: r2s-under_siege-hamlet-0 (its one landing is curtailed now) -> hamlet-7, the lowest of the family that works its ground to the full on an open sea
+const SIEGE_FULL_KEEP = [['r2s-under_siege-hamlet-7', 'fish'], ['r2s-under_siege-village-40', 'fish']]; // and village-7 (curtailed too) -> village-40, by the same rule
 // CL2: [block::pool, vid] the lines that say the hall's people are not for sale, and those that speak of the criminals' pay
 const NOT_FOR_SALE = [['DS-DEF-4::capture equilibrium', 1], ['DS-DEF-4::capture none', 3]];
 const APPROACH_ONLY = [['DS-POW-6::capture pressure RECOVERING (strong security, prosperity)', 2], ['DS-DEF-4::capture none', 2]];

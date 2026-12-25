@@ -33,7 +33,8 @@ function appBirth(seed) {
 }
 // RE-KEYED 2026-12-22 (RUN 2): rr2s-city-famine-rand-1 holds no criminal power now; the first of the family whose criminal power stands at
 // Significant, named as itself, is rand-34 (23).
-const SEEDS = ['rr2s-city-famine-rand-34', 'rr2s-metropolis-calm-rand-1', 'rr2s-city-calm-rand-1'];
+// RE-KEYED 2026-12-25: rand-34 (its criminal power stands at Strong now, 28) -> rand-60 (20), the first of the family at Significant and named as itself
+const SEEDS = ['rr2s-city-famine-rand-60', 'rr2s-metropolis-calm-rand-1', 'rr2s-city-calm-rand-1'];
 
 const TABS = [];
 beforeAll(async () => {
@@ -51,8 +52,8 @@ afterEach(cleanup);
 
 describe('the Underworld line names the faction and leaves its strength to the Power tab', () => {
   test('the premise: a criminal faction with a stored figure and the band of that figure', () => {
-    const famine = TABS.find((t) => t.seed === 'rr2s-city-famine-rand-34');
-    expect(famine.crim?.power).toBe(23);
+    const famine = TABS.find((t) => t.seed === 'rr2s-city-famine-rand-60');
+    expect(famine.crim?.power).toBe(20);
     expect(famine.crim?.powerLabel).toBe('Significant'); // ENGINE-CURE 19: was 'Minor', the stale word
   });
   test('each line is the faction by name, with no band', () => {

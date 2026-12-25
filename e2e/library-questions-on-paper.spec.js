@@ -85,7 +85,7 @@ for (const [width, height] of CANONIZE_LINE_SHOWN ? [[390, 844]] : [[390, 844], 
   test(`${width}: the line offers no "Actions" and no "Record its destruction"`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await seat(page, [save({ id: 'canon-1', name: 'Ashford', extra: { campaignState: { phase: 'canon', eventLog: [], locks: {} } } })]);
-    for (const name of ['Open Ashford', 'Visit Ashford', 'Delete Ashford']) await expect(page.getByRole('button', { name }), 'positive control: the line stands').toBeVisible();
+    for (const [name, n] of [['Visit Ashford', 2], ['Delete Ashford', 1]]) await expect(page.getByRole('button', { name }), 'positive control: the line stands, its name and its button both spoken "Visit"').toHaveCount(n);
     await expect(page.getByRole('button', { name: /^Actions for / })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^Record its destruction/ })).toHaveCount(0);
   });

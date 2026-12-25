@@ -156,12 +156,12 @@ export { GUIDE_CONTROLS } from './guideControls.js';
 function QuickStart() {
   return (
     <>
-      <p>No account is needed until you save. If you create one then, the settlement waits, and is saved once you are signed in.</p>
+      <p>No account is needed until you save. If you create one then, keep the page open: the settlement waits there for half an hour, and is saved once you are signed in.</p>
       <ol className="guide-steps">
         <Step>Open <Q>Forge</Q> and press <Q>Forge a settlement</Q>. Signed in, choose a size first: the button then reads <Q>Forge a town</Q>, or whatever size you chose.</Step>
         <Step>When the settlement opens, press <Q>Save to Library</Q> under <Q>Actions</Q>: beside the page or, on a smaller screen, beside the search.</Step>
       </ol>
-      <p>Without an account you forge {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, its conditions left to chance, and it is kept only if you save it. The <Q>Sample settlements</Q> do not count.</p>
+      <p>Without an account you forge {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, its conditions left to chance, and it is kept only if you save it. The <Q>Sample settlements</Q> are forged already: visit them as often as you like.</p>
       <p>With an account you can forge one after another, but only what you save is kept: save a settlement before you leave its page.</p>
     </>
   );
@@ -174,9 +174,9 @@ function QuickStart() {
 export const DOSSIER_TAB_GROUPS = Object.freeze([
   { group: 'summary', label: 'Summary', tabs: [
     ['overview', 'Overview', 'Who governs and how the place fares, with a scene for the party’s arrival.'],
-    ['crisis', 'Crisis', 'If there is one: whom it touches, who could turn it, and what follows if nobody acts.'],
+    ['crisis', 'Crisis', 'If there is one: whom it touches, who could turn it, and what it does to the place.'],
     ['substrate', 'Foundations', 'What holds and what is strained, the weakest first.'],
-    ['plot_hooks', 'Plot hooks', 'Every hook, under the page it comes from.'],
+    ['plot_hooks', 'Plot hooks', 'The hooks, each under the page it comes from. A crisis has one more, on its own page.'],
     ['dm_compass', 'Guidance', 'Once an AI has narrated the settlement in prose: warning signs, and a way on when the session drags.'],
   ]},
   { group: 'systems', label: 'Systems', tabs: [
@@ -237,7 +237,7 @@ function ReadDossier() {
           ['Comments', 'What readers in the Gallery say of it.'],
         ]} />
         <p>On <Q>Services</Q>, each good and service that is paid for has its price beside it, from half the usual to triple. Where it isn’t the usual one, the reason stands with it, such as “Short of iron.”</p>
-        <p><Q>Versions</Q> and <Q>Community</Q> come with the first save. From then on you can change the settlement too.</p>
+        <p><Q>Chronicle</Q>, <Q>Versions</Q> and <Q>Community</Q> come with the first save. From then on you can change the settlement too.</p>
       </div>
     </>
   );
@@ -262,7 +262,7 @@ function ChangeSettlement() {
         <ol className="guide-steps">
           <Step>Press the quill beside it.</Step>
           <Step>Write your own words, or press one of the <Q>Suggestions</Q> for the field you are in. The die beside that heading brings others.</Step>
-          <Step>To name an NPC, an institution or a power, type # and its first letter, then press its name on the right. It becomes a link to its card.</Step>
+          <Step>To name an NPC, an institution or a power, type # and its first letter, then press its name under <Q>Names</Q>. It becomes a link to its card.</Step>
           <Step>Press <Q>Save</Q> under <Q>Actions</Q>.</Step>
         </ol>
         <p>Your words change nothing else: the economy and the powers stay as they were. To have the original back, press the quill, the round arrow, then <Q>Save</Q>.</p>
@@ -277,7 +277,7 @@ function ChangeSettlement() {
           <Step>Press <Q>Save</Q>.</Step>
         </ol>
         <p>To delete an NPC, go to <Q>Delete</Q> at the foot of their page, press <Q>Yes</Q>, then <Q>Save</Q>. When a ruler goes, <Q>What changes</Q> names who takes the seat.</p>
-        <p>To rename the settlement, press its name at the top of its page, type, and press Enter. A new name reaches every text that says the old one, your own words included.</p>
+        <p>To rename the settlement, press its name on the black band at the top, type, and press Enter. A new name reaches every text that says the old one, your own words included.</p>
       </div>
       <div className="guide-group">
         <SubHead id="add-an-npc">Add an NPC or a rumour</SubHead>
@@ -362,13 +362,13 @@ function DesignNext() {
         <SubHead id="force-or-exclude">Force or exclude an institution</SubHead>
         <ol className="guide-steps">
           <Step>In <Q>Advanced</Q>, type its name in <Q>Search this section</Q>, or go to <Q>Institutions</Q>.</Step>
-          <Step>Press its row until it reads <Q>Forced</Q> or <Q>Excluded</Q>. <Q>Allowed</Q> leaves it to chance.</Step>
+          <Step>Press its row until it reads <Q>Forced</Q> or <Q>Excluded</Q>. <Q>Allowed</Q> leaves it to chance. A row that reads <Q>Required</Q> stands at that size as a rule, and pressing it excludes it.</Step>
         </ol>
         <p>A forced institution is placed whatever the size, even beside one it usually rules out. In a settlement too small for it, the rest of the dossier may not mention it.</p>
-        <p>Two things overrule you. A shipyard needs the sea, and no magical institution is placed while <Q>Magic in the world</Q>, the last choice under <Q>Foundations</Q>, is at <Q>No</Q>.</p>
+        <p>Two things overrule you. A shipyard needs the sea, and no magical institution is placed while <Q>Magic</Q>, the last choice under <Q>Foundations</Q>, is at <Q>No</Q>.</p>
         <p>An excluded institution takes its services with it: without a tanner, no one sells tanned leather.</p>
         <p><Q>Services</Q> and <Q>Exports</Q> work the same way. For a service such as curse removal, force it and the institution it is listed under.</p>
-        <p>Your choices stay set, and shape every settlement you forge after this one. <Q>Clear all</Q> lifts what you have forced or excluded.</p>
+        <p>Your choices stay set, and shape the settlements you forge after this one. An institution you exclude with a <Q>Size</Q> chosen is left out at that size only. To leave it out at all sizes, set <Q>Size</Q> to <Q>Random</Q> first. <Q>Clear all</Q> lifts what you have forced or excluded.</p>
       </div>
       {/* PLAIN LAST 3, section 4: the custom content page runs through its door (lib/underDevelopment.js), so its paragraph is
           drawn only while that door is open, its words as they were. */}
@@ -416,7 +416,7 @@ function ShareSettlement() {
         <SubHead id="choose-what-readers-see">Choose what readers see</SubHead>
         <p>A shared page leaves out secrets, plot hooks, what people want, criminal institutions, debts and rumours. <Q>Notes</Q> and <Q>Crisis</Q> are never on it.</p>
         <p>To hide more, press the eye beside a thing. It acts at once, on a page you have already shared too. A hidden person, institution, power, past event or tension stays there by its name alone; anything else you hide is not shown.</p>
-        <p>On a public page you can show more: press the closed eye beside a secret, or beside a rumour where there is one. <Q>Hide all secrets</Q>, set to <Q>Off</Q>, shows every secret, every plot hook and what each person wants. A private link shows none of these.</p>
+        <p>On a public page you can show more: press the closed eye beside a secret, or beside a rumour where there is one. <Q>Hide all secrets</Q>, set to <Q>Off</Q>, shows every secret, every plot hook, what each person wants and what people say. A private link shows none of these.</p>
       </div>
       <div className="guide-group">
         <SubHead id="update-or-stop-sharing">Update a shared page, or stop sharing</SubHead>
@@ -526,7 +526,7 @@ function Account() {
         ['Messages', 'What other people and SettlementForge write to you, and the replies to your comments in the Gallery. No email tells you when a person has written: a number beside your name or picture does.', 'account-messages'],
         ['Send a private message', <>Under <Q>Messages</Q>, press <Q>Write a message</Q>, type the person’s public name or account ID and press <Q>Find</Q>. A person’s page in the Gallery has the same button, if they let anyone write to them. Someone you find by name gets one message from you until they answer.</>, 'send-a-private-message'],
         ['Who can write to you', <>At the foot of <Q>Messages</Q>, choose <Q>Anyone</Q>, <Q>People with my account ID</Q> or <Q>No one</Q>. To stop one person, open their message and press <Q>Block</Q>: they are not told. <Q>Report</Q> lets staff read the message.</>, 'who-can-write-to-you'],
-        ['Preferences', <>Which side the bookmark is on, and the one optional email: <Q>Product updates</Q>, about new features.</>, 'account-preferences'],
+        ['Preferences', <>The one optional email: <Q>Product updates</Q>, about new features. On a tablet or larger screen, also which side of a settlement’s page the bookmark is on.</>, 'account-preferences'],
         ['Security', <>Change your password, or link Google or Discord to sign in with. When you sign in, <Q>Email me a sign-in link</Q> lets you in without a password. Signing in on your phone signs your computer out; if you lose a device, press <Q>Sign out everywhere</Q>.</>, 'account-security'],
         ['Recovery questions', <>Set two now, under <Q>Security</Q>. If you forget your password, a right answer brings a reset link to your email; without them <Q>Reset password</Q> cannot help.</>, 'recovery-questions'],
         ['Subscription', <>Your plan, your credits and your receipts. On a paid plan, <Q>Manage subscription</Q> opens the billing page, where you change your card or cancel. <a href="/pricing">Pricing</a> answers the common questions.</>, 'account-subscription'],
@@ -561,7 +561,7 @@ export default function HowToUse() {
       </div>
       <SectionNav />
       <div className="sg-prose">
-        <p>On a phone you can forge, save, read and search. To design, change or share a settlement, use a tablet or larger screen. Where a line names <a href="/pricing">Cartographer</a>, it needs that paid plan; the rest is open to any account.</p>
+        <p>On a phone you can forge, save, read and search. To design, change or share a settlement, use a tablet or larger screen. Where a line names <a href="/pricing">Cartographer</a>, it needs that paid plan{purchasesOpen() ? '' : ', which opens at launch'}; the rest is open to any account.</p>
         <p>If you play this week, read the first section, then <a href="#at-the-table">Take a settlement to the table</a>.</p>
       </div>
       {/* The sections, in the manifest's order (lib/aboutMapping.js). */}

@@ -29,14 +29,13 @@ import { FactLine } from '../../src/pdf/sections/SupplyChainFlow.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { SUPPLY_WORDS, chainLineShown } from '../../src/domain/display/supplyShown.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
-import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainPrintName as catalogueName } from '../../src/domain/display/chainPrintName.js';
 import { printedName } from '../../src/domain/display/printedNames.js';
 /** The name a card PRINTS (sheet 6 row 592: the leaf's name, in the printed words). @param {any} c @param {any} t */
 const chainPrintName = (c, t) => { const own = catalogueName(c, t); return { ...own, label: printedName(own.label) }; };
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
 import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
-import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js'; import { chainCardUnderCrisis } from '../../src/domain/display/chainUnderCrisis.js'; // LEFT-PDF L2 (2026-11-17): the tab card's reading; PDF-2 (2026-11-17): the chain the tab's card renders
+import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2 (2026-11-17): the tab card's reading; PDF-2 (2026-11-17): the chain the tab's card renders
 import { goodNamePrinted } from '../../src/domain/display/goodNamesPrinted.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -45,7 +44,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 /** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
-const bornWith = birthConfigWith(['r2r-hamlet-0']);
+const bornWith = birthConfigWith([]); // RE-KEYED 2026-12-25: r2r-hamlet-0 left the list; the lack its case reads is stored by the new law alone, and it stands there
 
 /** @param {string} seed */
 const birth720 = (seed) => {
@@ -70,8 +69,9 @@ const leaves = (node, acc = []) => {
   if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
   return leaves(node.props?.children, acc);
 };
-/** The chain the tab's card renders (`EconomicsTab.jsx :: chains`: `chainCardUnderCrisis` over `chainAsShown`). @param {any} c @param {any} town */
-const tabCard = (c, town) => chainCardUnderCrisis(town, c, chainAsShown(c, town));
+/** The chain the tab's card renders. RE-AIMED 2026-12-25: `chainCardUnderCrisis` over `chainAsShown` -> the one reader the tab, the print and the journal ask since cdd74740ca (`economicsView.js`:
+ * `chainLineShown`), which also stops a chain whose institutions are stopped. @param {any} c @param {any} town */
+const tabCard = (c, town) => /** @type {any} */ (chainLineShown(town, c).chain);
 /** Every chain whose state a surface prints otherwise than the tab, as "<surface> <chain>: <printed> / <tab>". RE-KEYED BY
  * IDENTITY (PDF-2 item 6, BRIEF-BAR8, 2026-11-17; rule R8): "the tab" is the chain its card really renders (`tabCard`:
  * the card's word under a crisis that marks every house of the chain, EconomicsTab.jsx:119), not `chainAsShown` beneath it;
@@ -141,9 +141,9 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
   test('under a siege the card, the flow and the journal say what the line lacks where the tab does (r2r-hamlet-0, r2r-metropolis-14)', () => {
     const rows = ['r2r-hamlet-0', 'r2r-metropolis-14'].map((seed) => ({ seed, out: disagreements(birth720(seed)) }));
     const hamlet = birth720('r2r-hamlet-0');
-    const grain = hamlet.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, hamlet).label === 'Grain & bread');
+    const grain = hamlet.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, hamlet).label === 'Grain and bread');
     expect([grain?.status, grain?.supply], 'anchored: the record stores what the line lacks').toEqual(['impaired', { state: 'short', wares: ['grain'] }]);
-    expect(cardOf(hamlet, 'Grain & bread')?.statusLabel).toBe('Short of grain');
+    expect(cardOf(hamlet, 'Grain and bread')?.statusLabel).toBe('Short of grain');
     expect(rows).toEqual([{ seed: 'r2r-hamlet-0', out: [] }, { seed: 'r2r-metropolis-14', out: [] }]);
   }, 180000);
 
@@ -167,7 +167,7 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
     // "Quality tools and weapons"; r2r-thorp-38, a refused forage card); the five above held none.
     const seeds = ['r2r-thorp-0', 'r2r-hamlet-0', 'r2r-hamlet-16', 'r2r-metropolis-14', 'r2r-city-0', 'r2r-village-8', 'r2r-village-17', 'r2r-village-25', 'r2r-thorp-38'];
     const thorp = birth720('r2r-thorp-0');
-    const faith = thorp.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, thorp).label === 'Faith & worship');
+    const faith = thorp.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, thorp).label === 'Faith and worship');
     expect(faith?.outputs, 'anchored: the record stores the parish outputs').toContain('Religious services');
     expect(chainOutputsShown(faith, thorp), 'anchored: the tab prints none (no church here)').toEqual([]);
     expect(seeds.map((seed) => ({ seed, out: outputDisagreements(birth720(seed)) }))).toEqual(seeds.map((seed) => ({ seed, out: [] })));
@@ -178,7 +178,7 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
 
   test('a chain run only through a neighbour\'s house prints no state on the card (r2r-thorp-0); the guard town agrees whole (r2r-city-0)', () => {
     const thorp = birth720('r2r-thorp-0');
-    const faith = cardOf(thorp, 'Faith & worship');
+    const faith = cardOf(thorp, 'Faith and worship');
     expect(faith, 'anchored: the card prints').toBeTruthy();
     expect(faith?.statusLabel).toBe('');
     expect(disagreements(thorp)).toEqual([]);

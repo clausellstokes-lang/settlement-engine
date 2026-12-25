@@ -28,6 +28,7 @@ import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrai
 import { clampAliveness } from './galleryAliveness.js';
 import { listedMakerFrom } from './avatarUpload.js';
 import { fetchGalleryCommentPage } from './galleryCommentReplies.js';
+import { sampleAt } from './sampleAddress.js'; import { sampleDossier } from './sampleDossier.js';
 import { readerGovernmentOf } from '../domain/seat/readerFace.js'; // the government a reader is told, on every old and new shape of a record
 
 const LIST_PAGE_SIZE = 24;
@@ -492,6 +493,13 @@ export async function setPartyLiveUpdates(settlementId, on) {
 export async function fetchPublicDossier(slug, { answer = null, throwOnError = false } = {}) {
   // "Preview as reader" (EDIT PAGE 1, U2g): the preview's row, mapped here as this page maps its own; no votes, no view
   if (answer) return loadSettlementDoor().then(() => sanitizeDossier(answer));
+  // a sample of the site: the server's row, else its own record, and the page never fails (lib/sampleDossier.js)
+  const sample = sampleAt(slug); if (sample) return sampleDossier(sample, { served: isConfigured ? () => servedDossier(slug, { throwOnError: true, link: false }) : null, page: (row) => loadSettlementDoor().then(() => sanitizeDossier(row)) });
+  return servedDossier(slug, { throwOnError });
+}
+
+/** @param {string} slug @param {{ throwOnError?: boolean, link?: boolean }} options `link`: whether a miss is asked for as a private link */
+async function servedDossier(slug, { throwOnError = false, link = true }) {
   if (!isConfigured || !slug || typeof slug !== 'string') return null;
 
   const { data, error } = (await Promise.all([supabase.rpc('get_gallery_dossier', { dossier_slug: slug }), loadSettlementDoor()]))[0];
@@ -503,27 +511,15 @@ export async function fetchPublicDossier(slug, { answer = null, throwOnError = f
   }
   const row = Array.isArray(data) ? data[0] : data;
   // V-20: a public lookup miss may be an UNLISTED party link — resolve it by its unlisted slug.
-  if (!row) return fetchPartyLinkDossier(slug, { throwOnError });
+  if (!row) return link ? fetchPartyLinkDossier(slug, { throwOnError }) : null;
 
   // Fire-and-forget view bump. We don't want a slow counter write to
   // delay rendering; failure here just leaves the number stale.
   bumpPublicView(slug).catch(() => { /* swallow */ });
 
-  const [voteState, reactionState, moreByCreator] = await Promise.all([
-    fetchGalleryVoteState(row.id),
-    fetchGalleryReactionState(row.id),
-    fetchMoreByCreator(slug),
-  ]);
+  const [voteState, reactionState, moreByCreator] = await Promise.all([fetchGalleryVoteState(row.id), fetchGalleryReactionState(row.id), fetchMoreByCreator(slug)]);
 
-  return {
-    ...sanitizeDossier({
-      ...row,
-      net_votes: voteState.netVotes,
-      moreByCreator,
-    }),
-    voteState,
-    reactionState,
-  };
+  return { ...sanitizeDossier({ ...row, net_votes: voteState.netVotes, moreByCreator }), voteState, reactionState };
 }
 
 /**

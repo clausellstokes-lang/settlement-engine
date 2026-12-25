@@ -50,6 +50,10 @@
  * @enforced-by tests/lint/nameListColumns.walker.test.js
  */
 
+/** The room between two columns whose rows are a label and its value: 32 px, so a value is never read with the next column's label
+ *  ("Strained HEALING CAPACITY"). Handed as `style` by the lists of that form; a list of names alone keeps the narrow gap. */
+export const LABEL_VALUE_ROOM = Object.freeze({ columnGap: '2rem' });
+
 import { Children } from 'react';
 import { SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';

@@ -28,7 +28,8 @@ const BOUND_TIE = /^(.+?) has asked (.+?) for an introduction (.+?) would rather
 // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): no seed of the five prints the bound tie now;
 // dp-city-2 is the lowest dp-city that does (was dp-city-42). RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a),
 // change (iii)): dp-city-227 is now the lowest dp-city of 500 that prints it (was dp-city-2)
-const SEEDS = ['dp-metropolis-95', 'dp-metropolis-83', 'dp-city-227', 'dp-metropolis-111', 'dp-metropolis-118'];
+// RE-KEYED 2026-12-25: dp-city-227 -> dp-city-47, the lowest dp-city that prints the bound tie since the ties follow the final places (7b38d8bb4)
+const SEEDS = ['dp-metropolis-95', 'dp-metropolis-83', 'dp-city-47', 'dp-metropolis-111', 'dp-metropolis-118'];
 /** @param {string} seed */
 const born = (seed) => generateSettlementPipeline(birthConfig({ settType: /** @type {RegExpMatchArray} */ (seed.match(/^dp-(\w+)-\d+$/))[1] }), null, { seed, customContent: {} });
 

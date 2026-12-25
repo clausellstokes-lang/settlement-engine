@@ -94,6 +94,7 @@ describe('the player export\'s realm snapshot reads the feed as a file made for 
     const missing = [];
     const listed = [];
     let listedStrings = 0;
+    let pageStrings = 0;
     let campaigns = 0;
     let lines = 0;
     let powers = 0;
@@ -130,6 +131,7 @@ describe('the player export\'s realm snapshot reads the feed as a file made for 
       // else in the file any name of H is a fault.
       player.settlements.forEach((entry, i) => {
         const S = shownNames(saves[i].settlement);
+        for (const v of stringsOf(playersRecordAtRest(saves[i].settlement))) for (const n of H) if (v.includes(n) && S.has(n)) pageStrings += 1;
         for (const v of stringsOf(entry.dossier)) for (const n of H) if (v.includes(n)) {
           if (S.has(n)) { listedStrings += 1; if (!listed.includes(`${cid}: ${entry.id}: ${n}`)) listed.push(`${cid}: ${entry.id}: ${n}`); }
           else if (!found.includes(`${cid}: ${entry.id}: ${n}`)) found.push(`${cid}: ${entry.id}: ${n}`);
@@ -145,7 +147,9 @@ describe('the player export\'s realm snapshot reads the feed as a file made for 
     expect(missing).toEqual([]);
     // RE-AIMED (10), by the chair's word of 02:25 UTC on 2026-12-22: 14 -> 10, four of these strings stood in the crisis's parts, which are kept back now (233)
     // RE-RECORDED 2026-12-23 (3d544685b9, how a place is ruled): 10 -> 13, each a string of the member's own dossier that names a power of its own page (8 and 5, were 4 and 6)
-    expect({ listed, listedStrings, found }).toEqual({ listed: LISTED, listedStrings: 13, found: [] });
+    // RE-KEYED 2026-12-25: 13 -> the strings of those names on the member's own page at rest, counted there (17 today: 12 and 5, conflict-people's quarrels among
+    // them, 01b5382cea): the file names a power as often as the page does, and never once more
+    expect({ listed, listedStrings, found }).toEqual({ listed: LISTED, listedStrings: pageStrings, found: [] });
   }, 600000);
 
   test('real campaigns from births: the player export\'s realm snapshot names no hidden house and no hidden power; the owner\'s names each', async () => {

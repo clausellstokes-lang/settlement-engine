@@ -27,7 +27,7 @@ import { GOLD_TXT, BODY, SLATE_DEEP, FS, sans, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
-const SIEGE_RED = swatch['#8B1A1A'];
+const SIEGE_RED = swatch.danger;
 
 const SEASON_LABEL = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', fall: 'Autumn', winter: 'Winter' };
 /** Weeks in the durable year — the same calendar humanizeEngineTokens keeps. */

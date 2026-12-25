@@ -61,8 +61,8 @@
    [
     "war",
     "root",
-    "the war & faith glyphs",
-    "a6ec01d45b3125d9"
+    "the war and faith glyphs",
+    "9f8228e4862d731d"
    ]
   ],
   "src/components/CompendiumPanel.jsx": [
@@ -717,12 +717,6 @@
     "6f7ec1ea50c43f3e"
    ],
    [
-    "smith",
-    "words-6: pass",
-    "This button forges a small mountain village, the same one for everyone. You need no account.",
-    "5883328e19413fec"
-   ],
-   [
     "house: fishmonger",
     "words-6: before",
     "When I say exploration I mostly mean freedom. Can I go to this shop, does this place have that, what if we buy up all th",
@@ -783,8 +777,8 @@
    [
     "house: tavern",
     "words-6: before",
-    "Taverns & social life",
-    "6b50e23cc6dc4751"
+    "Taverns and social life",
+    "f42a2ef5084290e4"
    ]
   ],
   "src/components/instant/InstantWorldEntry.jsx": [
@@ -1381,8 +1375,8 @@
    [
     "temple",
     "root",
-    "Temples & orders",
-    "c8c36750acc80b9a"
+    "Temples and orders",
+    "3ccfbd946ed4325b"
    ],
    [
     "clergy",
@@ -8899,6 +8893,80 @@
     "family",
     "The Alchemists' Circle",
     "96b707237fe4d19d"
+   ]
+  ],
+  "src/data/powerPlaceNotes.js": [
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.",
+    "998e0b113396a418"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.",
+    "9a98dc37cf6c862e"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.",
+    "f94a63035004ee1a"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through counc",
+    "81182b9f6b565447"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than",
+    "a72187e3a3dc0d48"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.",
+    "0e4bbc701a50478d"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and",
+    "147cc86821907fc5"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is her",
+    "7cf125d697d770b6"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ",
+    "5062953470005b03"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation c",
+    "e8f5e2c5cf41d602"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.",
+    "3e0e998558f8c788"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; othe",
+    "d45122adafa6d45a"
    ]
   ],
   "src/data/powerSiblings.js": [
@@ -18763,8 +18831,8 @@
    [
     "temple",
     "after-base: culture-true-127",
-    "Temple tithes & rents",
-    "14276a2d5ff924f9"
+    "Temple tithes and rents",
+    "719f50ed23a082b7"
    ]
   ],
   "src/domain/display/incomeOrdinaryLines.js": [
@@ -20925,14 +20993,14 @@
    [
     "house: fishing",
     "after-base: whole-copy-2026-12",
-    "Fishing & seafood",
-    "b71f45e1c0e425ff"
+    "Fishing and seafood",
+    "ed50146d92b360ce"
    ],
    [
     "house: river transport",
     "after-base: whole-copy-2026-12",
-    "Boatbuilding & river transport",
-    "1bc70f9f108c4d4a"
+    "Boatbuilding and river transport",
+    "7b6c931c492359de"
    ],
    [
     "docks",
@@ -20973,32 +21041,32 @@
    [
     "house: tavern",
     "after-base: whole-copy-2026-12",
-    "Taverns & social life",
-    "6b50e23cc6dc4751"
+    "Taverns and social life",
+    "f42a2ef5084290e4"
    ],
    [
     "house: gambling",
     "after-base: whole-copy-2026-12",
-    "Gambling & arena",
-    "8b3606ee1369b56d"
+    "Gambling and arena",
+    "72a8ce0e3ac6d001"
    ],
    [
     "house: smuggling",
     "after-base: whole-copy-2026-12",
-    "Smuggling & contraband",
-    "b497b63970bd792f"
+    "Smuggling and contraband",
+    "cd1fc37babe2d4d1"
    ],
    [
     "house: theater",
     "family",
-    "Performance & theatre",
-    "c69c5a1c398cc985"
+    "Performance and theatre",
+    "d6010a0b95066a35"
    ],
    [
     "bank",
     "after-base: words-3-2026-12",
-    "Banking & finance",
-    "42803037579465ed"
+    "Banking and finance",
+    "147dc37404523d6d"
    ],
    [
     "mercenary",
@@ -25509,6 +25577,20 @@
     "0599d93cce8e3eb9"
    ]
   ],
+  "src/domain/summary/foodStoresWords.js": [
+   [
+    "granary",
+    "root",
+    "Stores: a granary of ",
+    "828920517fc736eb"
+   ],
+   [
+    "granary",
+    "root",
+    "Stores: a granary, ",
+    "5e42deadb696f612"
+   ]
+  ],
   "src/domain/summary/settlementQuickGuide.js": [
    [
     "docks",
@@ -25677,6 +25759,20 @@
     "after-base: whole-copy-2026-12",
     "built of round thatched houses on the hillside, around a weekly market and a court that travels",
     "9749afa9e71395a6"
+   ]
+  ],
+  "src/domain/summary/tonightPressing.js": [
+   [
+    "occupation",
+    "after-base: tonight-2026-12",
+    "Passes on the occupier's orders.",
+    "4e38ee8b531e7da6"
+   ],
+   [
+    "clergy",
+    "after-base: tonight-2026-12",
+    "Is the senior cleric.",
+    "b78770eaffe04cb4"
    ]
   ],
   "src/domain/supplyChainState.js": [
@@ -32108,108 +32204,6 @@
     "The metropolis has too few soldiers: it needs several garrisons, or one garrison and a professional city watch.",
     "ca61794093362b69"
    ]
-  ],
-  "src/data/powerPlaceNotes.js": [
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.",
-    "998e0b113396a418"
-   ],
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.",
-    "9a98dc37cf6c862e"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.",
-    "f94a63035004ee1a"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through counc",
-    "81182b9f6b565447"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than",
-    "a72187e3a3dc0d48"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.",
-    "0e4bbc701a50478d"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and",
-    "147cc86821907fc5"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is her",
-    "7cf125d697d770b6"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ",
-    "5062953470005b03"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation c",
-    "e8f5e2c5cf41d602"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.",
-    "3e0e998558f8c788"
-   ],
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; othe",
-    "d45122adafa6d45a"
-   ]
-  ],
-  "src/domain/summary/foodStoresWords.js": [
-   [
-    "granary",
-    "root",
-    "Stores: a granary of ",
-    "828920517fc736eb"
-   ],
-   [
-    "granary",
-    "root",
-    "Stores: a granary, ",
-    "5e42deadb696f612"
-   ]
-  ],
-  "src/domain/summary/tonightPressing.js": [
-   [
-    "occupation",
-    "after-base: tonight-2026-12",
-    "Passes on the occupier's orders.",
-    "4e38ee8b531e7da6"
-   ],
-   [
-    "clergy",
-    "after-base: tonight-2026-12",
-    "Is the senior cleric.",
-    "b78770eaffe04cb4"
-   ]
   ]
  },
  "strips": [
@@ -32334,6 +32328,11 @@
    "not-a-draw"
   ],
   [
+   "src/components/new/tabs/power/PowerSays.jsx",
+   "rows",
+   "not-a-draw"
+  ],
+  [
    "src/components/new/tabs/ViabilityTab.jsx",
    "staffRows",
    "not-a-draw"
@@ -32359,11 +32358,6 @@
    "not-a-draw"
   ],
   [
-   "src/components/TonightSheet.jsx",
-   "moreLinesOf(p)",
-   "not-a-draw"
-  ],
-  [
    "src/components/surveyor/CorpusFactoryPanel.jsx",
    "list",
    "not-a-draw"
@@ -32376,6 +32370,11 @@
   [
    "src/components/surveyor/SurveyorTextIntentShell.jsx",
    "messages",
+   "not-a-draw"
+  ],
+  [
+   "src/components/TonightSheet.jsx",
+   "moreLinesOf(p)",
    "not-a-draw"
   ],
   [
@@ -32434,6 +32433,11 @@
    "not-a-draw"
   ],
   [
+   "src/domain/display/powerSays.js",
+   "saidLines",
+   "not-a-draw"
+  ],
+  [
    "src/domain/display/serviceLinePrinted.js",
    "(set)",
    "not-a-draw"
@@ -32486,6 +32490,11 @@
   [
    "src/domain/dossier/chronicleFeed.js",
    "arr(worldPulse)",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/dossier/dossierSearch.js",
+   "says",
    "not-a-draw"
   ],
   [
@@ -32805,6 +32814,11 @@
    "not-a-draw"
   ],
   [
+   "src/lib/powerSays.js",
+   "rows",
+   "not-a-draw"
+  ],
+  [
    "src/lib/surveyorWrite.js",
    "(Array.isArray(data?.musings) ? data.musings : [])",
    "not-a-draw"
@@ -32822,6 +32836,11 @@
   [
    "src/pdf/primitives/Dense.jsx",
    "list",
+   "not-a-draw"
+  ],
+  [
+   "src/pdf/primitives/PowerSays.jsx",
+   "rows",
    "not-a-draw"
   ],
   [
@@ -32926,7 +32945,7 @@
   "src/components/howto/AboutManifesto.jsx\tmarket\ta8ac92db8589aae2": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
   "src/components/howto/AboutManifesto.jsx\tsmith\t5883328e19413fec": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
   "src/components/howto/HandbookVoiced.jsx\tsmith\t79f5fd2809b80b8b": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
-  "src/components/howto/aboutTown.js\thouse: tavern\t6b50e23cc6dc4751": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
+  "src/components/howto/aboutTown.js\thouse: tavern\tf42a2ef5084290e4": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
   "src/components/legal/PrivacyPage.jsx\tsmith\t216af814aa1abd7b": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
   "src/components/legal/PrivacyPage.jsx\tsmith\t4bc8cdfffb3a72a3": "the site's own page or control: the site's verb, its Library, or an example; it prints in no settlement's text",
   "src/data/dossierStateProse/stressors.generated.js\tgarrison\ta60d7556f067e374": "the line says no garrison is needed: it denies the thing; the old words (neither a crowd nor a garrison) did too",

@@ -25,6 +25,7 @@ import { scoreBand } from './defenseScoreBands.js';
 import { deriveMagicPosture, deriveMagicRelianceView, deriveMagicSupplyView, magicRowsGated } from './dossierViewModel.js';
 import { foodAmongMagicDependents, magicDependentChainsShown } from './magicProvisionShown.js';
 import { chainPrintName } from './chainPrintName.js';
+import { printedName } from './printedNames.js';
 import { magicFoodChannelWord } from './foodBalanceBar.js';
 import { foodRowShown } from './foodRowShown.js';
 import { magicOf } from '../facts/magic.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture
@@ -56,7 +57,7 @@ export function magicRelyNames(settlement) {
   const onPage = new Set(chainsOnPage(settlement).map((c) => /** @type {unknown} */ (c.chainId))); // E5: a chain left off the pages is named on none
   return orderByName([...new Set([
     ...magicDependentChainsShown(settlement).filter((c) => onPage.has(c.chainId)).map((c) => chainPrintName(/** @type {PrintedChain} */ (c), /** @type {PrintTown} */ (settlement)).label)
-      .filter((l) => typeof l === 'string' && l !== ''),
+      .filter((l) => typeof l === 'string' && l !== '').map(printedName),
     ...(foodAmongMagicDependents(settlement)
       ? [churchLineShown(`food (${magicFoodChannelWord(foodRowShown(/** @type {FoodTown} */ (settlement), false)?.fb.magicFoodNote)} provision)`, /** @type {never} */ (settlement))]
       : []),
@@ -102,7 +103,7 @@ function placeOf(settlement) {
  * THE ONE LINE: where the Overview prints both "Reliance on magic" and "Magical Capability" and they sit on opposite
  * sides, what each counts, read from the record; else null.
  *   - relied upon or integral beside Weak or Critical:
- *       "The village leans on magic for divine & magical healing, but its magical capability is very weak."
+ *       "The village leans on magic for divine and magical healing, but its magical capability is very weak."
  *   - none or present beside Adequate or Strong:
  *       "Nothing in the town depends on magic, though its magical capability is fair."
  * @param {unknown} settlement

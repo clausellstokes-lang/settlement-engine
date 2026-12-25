@@ -35,11 +35,11 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
-const LABEL = 'Temple tithes & rents';
+const LABEL = 'Temple tithes and rents';
 /** SOUTH ASIAN BUILD 2, U1b (E-157 point 3, signed): the town is Arabic-inspired, one of the five cultures that are not
  * European, so the tab prints the culture's words for the same label, as U1's table prints them there
  * (`churchLinesElsewhere.js`); the seam's label and the journal's stand as written. */
-const TAB_LABEL = 'Temple offerings & rents';
+const TAB_LABEL = 'Temple offerings and rents';
 const LABEL_MD = esc(LABEL); // the journal is Foundry markdown: its "&" is written "&amp;" (renders as "&")
 const RENTS = { source: 'Church Tithes & Rents', percentage: 14, desc: 'Mandatory tithes plus rent income dominating the local economy.' };
 const PLAIN = { source: 'Church Tithes', percentage: 11, desc: 'Tithes, offerings, and fees collected by resident clergy.' };
@@ -70,7 +70,7 @@ describe('127-6: "Temple Tithes & Rents" prints only where the income row stands
     expect(incomeDisplayName(RENTS)).toBe(LABEL);
     expect(incomeDisplayName(RENTS.source)).toBe(LABEL);
     expect(incomeDisplayName(PLAIN)).toBe('Temple tithes');
-    expect(incomeDisplayName('Temple tithes & rents')).toBe('Temple tithes & rents'); // a DM's own row of that name passes as it stands
+    expect(incomeDisplayName('Temple tithes and rents')).toBe('Temple tithes and rents'); // a DM's own row of that name passes as it stands
     expect(incomeDisplayName({ source: 'Market Taxes' })).toBe('Market taxes');
   });
 

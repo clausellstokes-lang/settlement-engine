@@ -208,11 +208,15 @@ describe('no other sentence sends a reader to the hidden link', () => {
   const files = (dir) => readdirSync(join(ROOT, dir), { withFileTypes: true })
     .flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : /\.(js|jsx)$/.test(e.name) ? [join(dir, e.name)] : []));
   const SAYS = /[“"'`>](?:Create a )?New campaign[”"'`<]|Create one in the Library|Create one with/;
+  // The Guide's table of the controls it names (which file draws each) prints nothing itself: the Guide's sentence reads the switch.
+  const TABLE = 'src/components/guideControls.js';
   test('every file that says so reads NEW_CAMPAIGN_SHOWN', () => {
-    const saying = files('src').filter((f) => SAYS.test(readFileSync(join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')));
+    expect(readFileSync(join(ROOT, TABLE), 'utf8'), 'anchored: the table names the link').toMatch(/'New campaign': 'src\/components\/settlements\/NewCampaign\.jsx'/);
+    const saying = files('src').filter((f) => f !== TABLE && SAYS.test(readFileSync(join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')));
     expect(saying.sort(), 'anchored: the census finds them').toEqual([
       'src/components/HowToUse.jsx', 'src/components/generate/PlaceInRegionCard.jsx', 'src/components/settlements/BulkActionBar.jsx',
-      'src/components/settlements/NewCampaign.jsx']);
+      'src/components/settlements/NewCampaign.jsx',
+      'src/lib/siteSearch/siteSections.generated.js' /* the search of the site: its line of the Guide waits for the switch too */]);
     expect(saying.filter((f) => !/\bNEW_CAMPAIGN_SHOWN\b/.test(readFileSync(join(ROOT, f), 'utf8')))).toEqual([]);
   });
 });

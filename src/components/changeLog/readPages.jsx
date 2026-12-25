@@ -1,6 +1,7 @@
 import { Component, startTransition } from 'react';
 import { createRoot } from 'react-dom/client';
 import { loadVoices } from '../primitives/CardVoice.jsx';
+import { loadPowerSays } from '../../lib/powerSays.js';
 import { blocksRead } from './pageRead.js';
 import { PAGE_ORDER } from './dossierPages.js';
 import { hookNamesFor } from './pagesReader.js';
@@ -84,7 +85,7 @@ function drawing(PastDossier, state) {
  */
 export async function readDossier(state, { take = (place) => blocksRead(place, { spots: true }) } = {}) {
   // the words that come with modules of their own stand before the first page is drawn
-  const [{ default: PastDossier }, , { townRumorsOf }] = await Promise.all([import('../dossier/PastDossier.jsx'), loadVoices(), import('../../domain/rumors/townRumors.js'), import('../../domain/rumors/rumorWords.js')]);
+  const [{ default: PastDossier }, , { townRumorsOf }] = await Promise.all([import('../dossier/PastDossier.jsx'), loadVoices(), import('../../domain/rumors/townRumors.js'), import('../../domain/rumors/rumorWords.js'), loadPowerSays().catch(() => null)]);
   // what the people say is held by the record once it is worked out: in a slot of its own, or it falls into the one of the first card that quotes someone
   await freeMoment();
   try { townRumorsOf(state.settlement); } catch { /* the page that prints them says so */ }

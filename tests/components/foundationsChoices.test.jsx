@@ -42,7 +42,7 @@ const LISTS = [
   ['Themes', 'contentProfile', ['heroic', 'grounded', 'grim', 'custom']],
   ['Age', 'settlementAgeMode', ['auto', 'new', 'custom']],
   ['Regional threat', 'monsterThreat', ['random_threat', 'heartland', 'frontier', 'plagued']],
-  ['Magic in the world', 'magicExists', [true, false]],
+  ['Magic', 'magicExists', [true, false]],
 ];
 
 afterEach(() => { cleanup(); useStore.setState(INITIAL, true); });

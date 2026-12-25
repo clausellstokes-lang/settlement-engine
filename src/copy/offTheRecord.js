@@ -7,6 +7,6 @@
 /** The short mark of what is so: a rumour's truth, what a speaker hides, where an army truly stands. */
 export const OFF_THE_RECORD = 'Off the record';
 /** The line over what the clerk has pieced together: who really runs the town, what it believes of its neighbours. */
-export const CLERKS_INFERENCE = 'The clerk’s own inference, kept out of the record.';
+export const CLERKS_INFERENCE = 'The clerk’s own inference, kept quiet.';
 /** What a neighbour's account is built from. */
 export const HOW_THE_CLERK_KNOWS = 'How the clerk knows';

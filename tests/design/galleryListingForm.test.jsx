@@ -61,7 +61,7 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
     const ring = container.querySelector('li.gx-card > figure.sg-plate > .sg-plate-ring');
     expect(ring).not.toBeNull();
     const press = ring.querySelector('button.gx-pic');
-    expect(press.getAttribute('aria-label')).toBe('Open Dunham');
+    expect(press.getAttribute('aria-label')).toBe('Visit Dunham');
     // its height is the sheet's, 120 px at 1440, and grows with the paper (the owner, 2026-12-25)
     expect(press.querySelector('img').style.height).toBe('var(--gx-pic-h, 120px)');
     expect(rules(PAGE, '.sg .gx-results')).toMatch(/--gx-pic-h: clamp\(120px, 8\.3vw, 200px\)/);

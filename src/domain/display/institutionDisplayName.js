@@ -114,6 +114,7 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   // page. The key stays the identifier every table joins on; a saved world renders the new label
   // at read, by this seam's own law (the chair's acceptance of the plan, 05:4x).
   'Multiple criminal factions': 'Rival gangs',
+  'Faction information':        'Gang information', // a SERVICE of the gangs' house, by the same word of 2026-11-09
   // SPELLING 2, group (A) (the owner's word of 2026-12-19, "British spelling everywhere"; the chair's ruling of 01:49 UTC
   // on 2026-12-20): the British spelling is printed; the key, every saved world and every matcher keep the stored one.
   'Theaters':                   'Theatres',
@@ -423,6 +424,8 @@ export const HOUSE_LABEL_WORDS = Object.freeze({
   'Small prison/stocks': 'Small prison and stocks',
   'Palace/government complex': 'Palace and government complex',
   'Access to external mill': 'Access to a mill',
+  'Bowyer & fletcher': 'Bowyer and fletcher',
+  'Bowyers & fletchers (guild)': 'Bowyers and fletchers (guild)',
 });
 const PLURAL_BY_LOWER = new Map(
   Object.entries(HOUSE_LABEL_PLURALS).map(([key, label]) => [key.toLowerCase(), label]),

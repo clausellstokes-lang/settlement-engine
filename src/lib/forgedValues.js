@@ -108,17 +108,15 @@ export function ageBand(years) {
 }
 
 /**
- * What generation_completed says beside the values: the values it did not say before, and which fields were chosen. A sample opened from
- * its card is not a forge: it says so, and nothing of it is counted among the settings.
+ * What generation_completed says beside the values: the values it did not say before, and which fields were chosen.
  * @param {any} settlement
  * @param {Record<string, any>|null|undefined} sent
- * @param {{ size?: unknown, rolledSliders?: boolean|null, free: boolean, sample: boolean, traits?: boolean }} asked free: whether the person
+ * @param {{ size?: unknown, rolledSliders?: boolean|null, free: boolean, traits?: boolean }} asked free: whether the person
  *   may set anything; a signed-out visitor's forge is all left to chance, its size included. traits: the size, the culture and the terrain
  *   are those rolled for a settlement named before it was forged
  * @returns {Record<string, any>}
  */
 export function saidOfChoices(settlement, sent, asked) {
-  if (asked.sample) return { sample: true };
   return {
     ...withKnownValues({
       age: ageBand(settlement?.history?.age), content: sent?.contentProfile || 'grounded',

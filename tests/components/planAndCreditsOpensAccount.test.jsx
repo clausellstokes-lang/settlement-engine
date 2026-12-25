@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 /**
- * planAndCreditsOpensAccount.test.jsx: the plate's menu in the app itself, not in a stub of it: "Plan & credits" opens the account's own
+ * planAndCreditsOpensAccount.test.jsx: the plate's menu in the app itself, not in a stub of it: "Plan and credits" opens the account's own
  * section Subscription, and "Upgrade" stays with Pricing. The real app shell over a stubbed store, as authReturnOpensSignIn.test.jsx renders it.
  */
 import { afterEach, expect, test, vi } from 'vitest';
@@ -47,10 +47,10 @@ const choose = async (/** @type {RegExp} */ row) => {
   fireEvent.click(screen.getByRole('menuitem', { name: row }));
 };
 
-test('"Plan & credits" opens Subscription in the account, and "Upgrade" opens Pricing', async () => {
+test('"Plan and credits" opens Subscription in the account, and "Upgrade" opens Pricing', async () => {
   vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
   await signedIn();
-  await choose(/^Plan & credits/);
+  await choose(/^Plan and credits/);
   expect(H.navigate.mock.lastCall).toEqual(['account', { search: '?section=subscription' }]);
   await choose(/^Upgrade/);
   expect(H.navigate.mock.lastCall?.[0]).toBe('pricing');

@@ -19,6 +19,7 @@ import { atRestDossier } from '../../src/lib/gallery.js';
 import { deriveRegenerationDelta } from '../../src/domain/regenerationDelta.js';
 import { useStore } from '../../src/store/index.js';
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
+import { loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import OutputContainer from '../../src/components/OutputContainer.jsx';
 
 window.matchMedia = window.matchMedia || /** @type {any} */ ((q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
@@ -78,6 +79,7 @@ describe('the session notices and the regeneration overlay draw from the record 
   /** @type {any} */ let page; /** @type {any} */ let viewer; /** @type {Array<[string, Record<string, unknown>]>} */ let STATES;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
+    await loadVoices(); // a settlement shared whole speaks since 2026-12-25 (SAMPLE WORDS I7), and its lines are fetched by the first page drawn: here before it
     page = born('C', 'dp-town-36'); viewer = born('V', 'dp-city-104');
     const delta = deriveRegenerationDelta(viewer, { ...viewer, npcs: viewer.npcs.slice(1) });
     STATES = [
