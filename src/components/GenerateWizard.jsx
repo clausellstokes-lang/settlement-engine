@@ -14,6 +14,7 @@
  */
 import '../styles/organicMotion.css';
 import { useCallback, useState, useRef, useEffect, useLayoutEffect, lazy, Suspense } from 'react';
+import { leaveGuardNow } from '../hooks/useRoute.js';
 import { useStore } from '../store/index.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { track, EVENTS } from '../lib/analytics.js';
@@ -48,9 +49,10 @@ import { readDraft, clearDraft } from '../lib/pendingSaveDraft.js';
 import { takeForgeAtOnce } from '../lib/forgeAtOnce.js';
 import { SIZE_LABEL } from '../config/tierFacts.js';
 import { heldDrawnName } from './generate/drawnName.js';
+import { useSavedOnCreate } from './generate/useSavedOnCreate.js';
 
 // Lazy-load OutputContainer — 457 kB chunk deferred until settlement is generated
-const OutputContainer = lazy(() => import('./OutputContainer'));
+import { OutputContainer } from './dossier/outputContainerLazy.js';
 // P100 — pipeline reveal overlay (tiny, but stays lazy so non-generating
 // surfaces don't pay for the playback animator).
 const PipelineReveal = lazy(() => import('./generate/PipelineReveal.jsx'));
@@ -148,6 +150,10 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // impure) so the dwell band in wizard_abandoned measures from first mount.
   const wizardMountAt = useRef(0);
   const lastViewedStep = useRef(null);
+
+  // SAVED, AND FROM THEN ON THE SAVED SETTLEMENT'S OWN PAGE (SAVED ON CREATE, 2026-12-25; generate/useSavedOnCreate.js says when)
+  const saved = useSavedOnCreate({ busy: generating || pipelineRevealActive });
+  const isSaved = activeSaveId != null || saved.id !== null;
 
   // Sync showOutput when a new settlement is generated.
   const prevSettlementRef = useRef(null);
@@ -309,9 +315,9 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
     // to keep), so a "you'll lose your draft" confirm is misleading friction —
     // and it stranded the "New returns to a fresh state" flow behind a dialog
     // the anon path never expects (the e2e regression, mobile-safari + chromium).
-    if (settlement && !activeSaveId && authTier !== 'anon') { setPendingExit(kind); return; }
+    if (settlement && !isSaved && authTier !== 'anon') { setPendingExit(kind); return; }
     doExit(kind);
-  }, [settlement, activeSaveId, authTier, doExit]);
+  }, [settlement, isSaved, authTier, doExit]);
 
   // THE UNSAVED-DRAFT QUESTION, IN PLACE (Q1): drawn while an exit is pending, its words letter for letter as the dialog's
   const leaveQuestion = settlement && pendingExit ? (
@@ -325,14 +331,17 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // THE SITE BAR'S FORGE ON A MADE TOWN (M-ACT (3)): Start over's road, its question first wherever an unsaved town would be
   // lost, signed in or out (the visitor's one forge a day is lost too); a saved town leaves at once. Elsewhere nothing changes.
   useEffect(() => {
-    const onBar = () => {
+    const onBar = (/** @type {Event} */ e) => {
       if (!settlement || !showOutput) return;
-      if (!activeSaveId) { setPendingExit('new'); return; }
+      if (!isSaved) { setPendingExit('new'); return; }
+      // on the saved settlement's own page, what is written there and not saved asks its own question first, as it does in the Library
+      const guard = leaveGuardNow();
+      if (guard && guard(() => doExit('new')) === false) { e.preventDefault(); return; }
       doExit('new');
     };
     window.addEventListener(FORGE_FROM_BAR, onBar);
     return () => window.removeEventListener(FORGE_FROM_BAR, onBar);
-  }, [settlement, showOutput, activeSaveId, doExit]);
+  }, [settlement, showOutput, isSaved, doExit]);
 
   /** Back — one step, to the config you generated from (choices intact). */
   const handleBack = useCallback(() => requestExit('back'), [requestExit]);
@@ -349,11 +358,13 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // on the document element (the real scroller) reserves the chrome's height so
   // those scrolls stop just below it. Scoped to the visible-dossier window and
   // fully reverted on teardown so other views keep the default behaviour. (B4b.)
-  const dossierVisible = !!settlement && showOutput && !pipelineRevealActive;
+  const townStands = !!settlement && showOutput && !pipelineRevealActive;
+  const dossierVisible = townStands && saved.stands === 'draft';
 
   // A TOWN OPENS AT THE VERY TOP OF ITS OVERVIEW (the owner, 2026-12-25), wherever the press that forged it, or opened a sample, stood on
   // the page: the address stays the same, so nothing else would bring the page up. The forging screen is seen from its top as well.
-  const stands = settlement && pipelineRevealActive ? 'forging' : dossierVisible ? 'town' : '';
+  // The same town saved, its own page in the draft's place, is no new town: nothing moves there.
+  const stands = settlement && pipelineRevealActive ? 'forging' : townStands ? 'town' : '';
   const stoodRef = useRef(stands);
   useLayoutEffect(() => {
     if (stands && stands !== stoodRef.current) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -389,6 +400,14 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // rendered nothing; the coach state machine was retired whole and the live
   // first-run teaching belongs to the guidance registry — see the header of
   // src/store/onboardingSlice.js.)
+
+  // THE SAVED SETTLEMENT'S OWN PAGE, in the draft's place: the component the Library opens, drawn bare as the Library draws it
+  if (saved.stands === 'page') return <saved.Page key={saved.id} row={saved.row} switched={saved.switched} />;
+  if (saved.stands !== 'draft') {
+    return saved.stands === 'failed'
+      ? <ClerkNote role="alert" rubric={t('generate.notes.errorRubric')}>{t('errors.libraryLoadFail')}</ClerkNote>
+      : <div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>Opening the settlement…</div>;
+  }
 
   // Empty state: no mode selected yet AND no settlement.
   //

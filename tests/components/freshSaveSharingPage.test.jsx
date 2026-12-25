@@ -91,6 +91,16 @@ describe('(31): a fresh save reaches its own page with its Sharing page, without
     expect(useStore.getState().savedSettlements).toEqual([]);
   });
 
+  test('two asks in one moment share one read, and a later ask reads afresh', async () => {
+    seat({ listOwner: READER });
+    const list = vi.spyOn(saves, 'list').mockResolvedValue([ROW]);
+    const { readListAfterFreshSave } = await import('../../src/store/freshSaveListRead.js');
+    expect(await Promise.all([readListAfterFreshSave(FRESH), readListAfterFreshSave(FRESH)])).toEqual([true, true]);
+    expect(list).toHaveBeenCalledTimes(1);
+    await readListAfterFreshSave(FRESH);
+    expect(list).toHaveBeenCalledTimes(2);
+  });
+
   // RE-AIMED 2026-12-25: the Library stamps none any more, a visit to a sample saves nothing (hooks/useSampleFork.js).
   test('each of the two places that stamp a fresh save calls the read right after the stamp', () => {
     const places = [

@@ -173,7 +173,7 @@ export function HistoryEventCard({evt, h}) {
 // RECENT EVENTS ARE THE CHRONICLE'S (chair ruling H5, 2026-10-30): the slice this tab
 // re-styled was the Chronicle feed's first eight rows, so it is cut and the Chronicle tab
 // is the feed's one home. The router may still pass `recentEvents`; nothing reads it.
-export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier = false, playerView = false}) {
+export function HistoryTab({settlement:r, narrativeNote, onReroll, rerollRests = false, publicDossier = false, playerView = false}) {
   const stands = useFieldStands();
   // DS-GEN-9 (who this town is, and the one event it is still explained by), DS-GEN-14
   // (founded once, grown since) and DS-GEN-16 (what the record still carries forward).
@@ -218,7 +218,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
         lines={historicalCharacter&&(stands(HISTORY_CHARACTER, ['historicalCharacter'])
           ? <p className="lk-head__line lk-i lk-history-character ek-part">{'\u201C'}<FieldWords part={HISTORY_CHARACTER} field={['historicalCharacter']}><HistoryMentions text={withStop(historicalCharacter)}/></FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
           : <TakenOut heading="Character" {...CHARACTER_MARKS} />)}
-        controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} />} />
+        controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} disabled={rerollRests} />} />
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}
       {currentTensions.length>0&&<SectionFold id="history-tensions" head={`Current Tensions (${currentTensions.length})`}>

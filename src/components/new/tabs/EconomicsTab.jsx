@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import React, { useMemo } from 'react'; import { useCarriedState } from '../../dossier/carriedOver.js'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; import { usedTool } from '../../../lib/usage.js';
 import FilterChoice from '../../organic/FilterChoice.jsx';
 import '../../../styles/organicDevices.css';
@@ -193,7 +193,7 @@ function LedgerTrade({ v, s, eco, posture }) {
 
 /** Economic Flows (EconomicsTab :: EconomicFlowsSection): the filter words, each card an entry, the service economy. */
 function LedgerFlows({ eco, town, offerAudience }) {
-  const [flowFilter, setFlowFilter] = useState('all');
+  const [flowFilter, setFlowFilter] = useCarriedState('economics.flow', 'all');
   const services = eco.institutionalServices || [];
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
   const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const fg = flowGroupsOf(f.filtered, f.services, (c) => printedName(chainPrintName(c, town).label), (c) => tokenCase(printedName(printedGroupingOf(c.needLabel))));

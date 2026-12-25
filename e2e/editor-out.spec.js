@@ -7,6 +7,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { AUTH } from './support/pageProof.js';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 /** What only the old editor drew: its switch's words, its stack's words, its pages. */
 const SWITCH_WORDS = [/^Stop editing$/, /^Full editor$/, /^Edit dossier$/i, /^Apply (your first|an) event$/];
@@ -21,7 +22,7 @@ async function savedPage(page, who, viewport) {
   const more = page.locator('.lk-dr-row__more');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).id);
   expect(id, 'positive control: the town was saved').toBeTruthy();
   await page.goto(`/settlements/${encodeURIComponent(String(id))}`);

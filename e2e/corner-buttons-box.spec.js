@@ -10,6 +10,7 @@
  * key for the saved page (as e2e/dossier-bookmarks.spec.js reaches it).
  */
 import { test, expect } from '@playwright/test';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 const FREE = {
   user: { id: 'mock-corner-buttons', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -36,7 +37,7 @@ async function savedPage(page, viewport) {
   const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
   await expect(save).toBeVisible({ timeout: 40_000 });
   await save.click();
-  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate((key) => String(JSON.parse(localStorage.getItem(key) || '[]')[0]?.id ?? ''), SAVES_KEY);
   expect(id).toBeTruthy();
   await page.setViewportSize(viewport);

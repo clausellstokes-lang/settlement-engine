@@ -39,7 +39,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import '../townPages/townPages.css';
 import '../../styles/editKit.css';
-import '../../styles/editKitPage.css'; import { nextEntry } from '../../hooks/useScreenSteps.js';
+import '../../styles/editKitPage.css'; import { nextEntry, walkingBack } from '../../hooks/useScreenSteps.js';
 
 /**
  * editKit/EditingPage.jsx: THE EDITING PAGE (EDIT KIT 2, unit K5), by `drawings/EDITING-PAGE.md` on the chair's record, Z-5 and
@@ -239,6 +239,7 @@ export default function EditingPage({ address, saveId = null }) {
     };
     const backToTheDossier = () => { if (window.history.state?.editKitPage) { if (depth) window.history.go(-(depth + 1)); else window.history.back(); } };
     const onPop = () => {
+      if (walkingBack()) return; // the way back to Forge's form, its question answered
       const place = window.history.state;
       if (place?.editKitPage && (depth || place.depth)) { depth = place.depth || 0; return; }
       if (!place?.editKitPage && aPartHere()) { depth += 1; window.history.replaceState({ ...place, editKitPage: true, depth }, ''); return; }
