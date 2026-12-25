@@ -75,11 +75,11 @@ function HistoryProse({ lines, settlementName, tier }) {
  * only its form is the kit's: indented italic words, the speaker beneath in plain type, no box.
  */
 function TensionVoice({ id }) {
-  const { audience, customTraditions, settlement } = useContext(VoicesAudienceContext);
+  const { audience, customTraditions, shared, settlement } = useContext(VoicesAudienceContext);
   const owner = audience === 'owner' && !!settlement && !!id;
   const mod = useVoicesModule(owner);
   if (!owner || !mod) return null;
-  const quote = mod.quoteFor(mod.voicePlanOf(settlement, { audience, customTraditions }), 'tension', id);
+  const quote = mod.quoteFor(mod.voicePlanOf(settlement, { audience, customTraditions, shared }), 'tension', id);
   if (!quote) return null;
   const { name, role } = quote.speaker;
   return (

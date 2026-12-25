@@ -442,13 +442,14 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // is stripped from the payload unless the owner opted into shareDm, so this can
   // never reveal more than is already shared.
   const publicDossier = readOnly && !saveId && !past; const session = !past && !publicDossier && !playerView; // a past page is the maker's own, and no session of today stands on it
-  // THE VOICES' AUDIENCE (S-G1, the chair's ruling E28 point 12): the owner's own page hears the townspeople's quotes;
-  // the shared page and the player view hear none. Given ONCE, here, with the record every card's slot reads.
+  // THE VOICES' AUDIENCE (S-G1, the chair's ruling E28 point 12, widened by the chair's order of 2026-12-25): the maker's own page hears the
+  // townspeople's quotes, and so does a page shared with its secrets shown (`PublicDossierView` hands `playerView` false there alone): from the record as it
+  // is served, and nothing of the visitor's own library. Secrets hidden, a private link and the player view hear none. Given ONCE, with the record every card's slot reads.
   const voicesCustomTraditions = useStore(shownCustomTraditions);
   const voicesAudience = React.useMemo(() => ({
-    audience: !playerView && !publicDossier ? 'owner' : 'reader',
+    audience: playerView ? 'reader' : 'owner',
     settlement: withHistoryShown(rawSettlement),
-    customTraditions: voicesCustomTraditions,
+    customTraditions: publicDossier ? undefined : voicesCustomTraditions, shared: publicDossier,
   }), [playerView, publicDossier, rawSettlement, voicesCustomTraditions]);
   // THE LAUNCH TONE (the owner, 2026-11-01, ODQ §934.103): the World tabs that are still
   // "Available at launch" teasers wear a purple hue in the strip (dossier/useLaunchTones.js).

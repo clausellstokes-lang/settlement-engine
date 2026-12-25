@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 /**
- * tests/components/voicesShareSilent.test.jsx — THE SHARED PAGE SHOWS NO QUOTE (S-G1; the chair's ruling E28 point 12:
+ * tests/components/voicesShareSilent.test.jsx — A PAGE SHARED WITH ITS SECRETS HIDDEN SHOWS NO QUOTE (S-G1; the chair's ruling E28 point 12:
  * "the plan is empty for a reader's audience on a share … A TEST HOLDS IT, with a plant").
  *
  * THE PLANT: a born village whose OWNER's page, rendered through the real OutputContainer and walked (every group,
@@ -8,6 +8,9 @@
  * `projectShareVeil`, rendered read-only as PublicDossierView renders it) prints none of them and no signature, under
  * every veil marker: a share before the veil (unmarked), a marked share with no delta, and a marked share hiding a
  * person's card. The PLAYER VIEW inside the owner's app prints none either.
+ *
+ * AND A SETTLEMENT SHARED WHOLE SPEAKS (the chair's order of 2026-12-25): where the maker shows the secrets the page prints the quotes
+ * of the record as it is served, whatever rites the visitor's own library holds (tests/security/voicesSharedWhole.test.js: whoever is hidden).
  *
  * R3-5 (c) (READER VOICES 4; the thirteenth chair's V-R3-5b): the owner's page plans with the DM's custom rites (V-4 (F)).
  * The plant's store holds none, so the provider dropping them (`voicesAudience.customTraditions` nulled) survived every
@@ -38,7 +41,9 @@ import OutputContainer from '../../src/components/OutputContainer.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { VEIL_OVERRIDE_KEY, projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { VEIL_OVERRIDE_KEY, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { fetchPublicDossier } from '../../src/lib/gallery.js';
+import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { loadVoices } from '../../src/components/primitives/CardVoice.jsx';
@@ -107,6 +112,36 @@ describe('the shared page and the player view print no quote; the owner\'s page 
     // anchored: the page holds the town's name (above), and THE PLANT holds the owner's page printing this signed form
     expect(signedOf(town).filter((q) => page.includes(q))).toEqual([]);
   }, 180_000);
+});
+
+describe('a settlement shared with its secrets shown speaks', () => {
+  it('its page prints the quotes of the record as it is served, with their bylines, and the visitor\'s own rites give it none', async () => {
+    const dossier = await fetchPublicDossier('', { answer: { id: 'row-1', public_slug: 'shared-1', name: town.name, tier: town.tier, data: town, gallery_share_dm: true, pressed: true, gallery_member_overrides: writeShareVeil({}, []) } });
+    const CUSTOM = [{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }];
+    const plan = voicesMod.voicePlanOf(dossier.settlement, { audience: 'owner', shared: true });
+    // a tradition's row on a shared page is the sentence its maker's save drew, with no card to speak on (TraditionsTab.jsx)
+    const own = [...plan.quotes.values()].filter((/** @type {any} */ q) => q.kind !== 'tradition').map((/** @type {any} */ q) => `“${q.text}”`);
+    expect(own.length).toBeGreaterThan(0);
+    /** @param {any} d */
+    const walked = async (d) => {
+      mocks.store = { ...storeFor(d.settlement, vi.fn), customContent: { traditions: CUSTOM } };
+      const { container, unmount } = render(<PublicDossierView dossier={d} />);
+      const page = Object.values(await walkDossier(container, { fireEvent, waitFor, expect })).flat().join('\n');
+      unmount();
+      return page;
+    };
+    const page = await walked(dossier);
+    const mine = await pageOf(<OutputContainer settlement={town} />, town);
+    // the same quotes stand in both pages where both plans hold them: the walk opens no card that the maker's page keeps shut
+    const both = own.filter((q) => quoteTexts.includes(q));
+    expect(both.length, 'positive control').toBeGreaterThan(0);
+    expect(both.filter((q) => page.includes(q))).toEqual(both.filter((q) => mine.includes(q)));
+    expect(own.filter((q) => page.includes(q)).length).toBeGreaterThan(0);
+    expect(page).not.toContain('Lantern Night'); // anchored: the page printed its quotes, on the line above
+    // and the same page with its secrets hidden prints none
+    const hidden = await walked({ ...dossier, shareDm: false });
+    expect(own.filter((q) => hidden.includes(q))).toEqual([]);
+  }, 240_000);
 });
 
 describe('R3-5 (c): the owner\'s page plans with the DM\'s rites in the store (the provider, V-4 (F))', () => {
