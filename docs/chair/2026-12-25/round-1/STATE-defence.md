@@ -92,6 +92,9 @@ Numbered on from ../slips/STATE-defence.md.
 ## What is left, and why
 
 - Criminal opportunity can read Elevated beside "there is little crime". A gang's house or a ring gives the chance; the line speaks of what is done.
+- OPEN, for the chair: a quarrel between two powers over "Exemption from the curfew" can stand beside "Visitors can walk anywhere at any hour" and "walk about at any hour without a second
+  thought, and so can you". It stood before both lists. The quarrel comes from src/generators/power/conflicts.js, which this lane leaves alone. A cure on this side would strike the two
+  sentences where a live quarrel names a curfew.
 - The marks, the stored food and the key of the loose structure stay as they are, by the order.
 - The loose structure's note of sentence 64 prints only where a criminal house stands and no power among criminals; elsewhere the power's own note prints. A test of its own holds it, for the sweep has no such place.
 
@@ -120,7 +123,7 @@ Closed registers, not edited. What this round moves in them, for the chair:
 
 ## What is next
 
-Nothing of the order is open on this lane. The last run was made on the joined tree at the join's d86fb4d2: the sweeps, tests/domain/coherence, every test file that names a touched
+Nothing of the nine classes, D1 to D3 or the two pools is open; the curfew above is. The last run was made on the joined tree at the join's d86fb4d2: the sweeps, tests/domain/coherence, every test file that names a touched
 file, the build and the boot smoke, and the three gates of the push. The sweep is red on the start commit and green here.
 
 ## How to run the proof again
