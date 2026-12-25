@@ -1,0 +1,281 @@
+/**
+ * data/powerSays/general.js: WHAT ANY POWER ITS MAKER WROTE, WHOSE KIND NOBODY KNOWS SAYS. The cells and who chooses among them: `data/powerSays/index.js` and
+ * `domain/display/powerSays.js`. `{place}` prints the word for the size: thorpe, hamlet, village, town or city.
+ */
+export default /** @type {import('../../domain/display/powerSays.js').SpeakerLines} */ (Object.freeze({
+  pairs: {
+    anyone: {
+      'they.more.friends': [
+        "When there was illness in our house they had the whole {place} going past on tiptoe.",
+        "They had to turn us down, and came round after supper to see if we were cross.",
+        "You don't often see people in charge running. This lot ran over to tell us yes.",
+      ],
+      'they.more.rivals': [
+        "Every new rule they make is about something only we do.",
+        "We're allowed visitors, if one of theirs can walk up and down outside.",
+        "We go to ask, and they're shaking their heads before the door's open.",
+      ],
+      'they.more.none': [
+        "We all went along to ask them for something, and they'd put out one chair.",
+        "They let us have something we'd never asked for, and they've been pleased with themselves ever since.",
+        "They'll get round to us when they've finished with the rest of the {place}.",
+      ],
+      'they.less.friends': [
+        "They give the order and we go round with it. There's more of us.",
+        "They thank us every time an order gets obeyed, and we wish they'd do it quietly.",
+        "When somebody turns up angry about an order of theirs, it's one of us who opens the door.",
+      ],
+      'they.less.rivals': [
+        "They told us to stop meeting, and we had it read out at the next one.",
+        "If they've got an order for us, whoever brings it stays close to the door.",
+        "What we're not allowed gets shouted at us through a window.",
+      ],
+      'they.less.none': [
+        "They'd got it all agreed, and then somebody asked what we'd think.",
+        "They've been round twice to ask if we mind them running things.",
+        "If we don't care to do a thing we say so, and they go and try the neighbours.",
+      ],
+      'we.more.friends': [
+        "They could take over tomorrow. Whenever we've had enough they talk us into another year.",
+        "Who'd do as we say if they weren't sitting next to us?",
+        "If we can't agree on something they come and sit with us until we do.",
+      ],
+      'we.more.rivals': [
+        "We told them to get out of the road, then went round them.",
+        "They'll do it right in front of us, and then ask us if there's a rule.",
+        "They ask how long we'll be in charge, as if they'd like to plan something.",
+      ],
+      'we.more.none': [
+        "Our orders to them come out more like questions.",
+        "We tell them what's been settled, and they wish us luck.",
+        "When we're handing out the nasty jobs we're careful not to catch their eye.",
+      ],
+      'we.less.friends': [
+        "They'd follow us into a ditch, and it makes you careful how you run things.",
+        "Ever since we've had a {place} to run they've been asking if we eat properly.",
+        "Be rude to them and you've been rude to everyone who runs this {place}.",
+        "When it's gone badly we go round to theirs, and they say nobody could run things better.",
+      ],
+      'we.less.rivals': [
+        "It rained on their washing, and they told everybody it was the way we run things.",
+        "They were so sure it'd be them in charge. They can't walk past us normally.",
+        "When they come to shout about what we've decided we've enough cups for all of them.",
+      ],
+      'we.less.none': [
+        "When we come in and they stand up, half of us look round to see who it's for.",
+        "They come and ask if they may, and it's always something we'd never thought to stop.",
+        "They brought us a complaint so politely that we'd said thank you and gone in before we noticed.",
+        "They've sent us a cake. We're trying to remember what we decided.",
+        "Once a year or so one of us remembers to ask how they're getting on.",
+        "They never argue with what we decide. They ask us to say it again, slower.",
+      ],
+      'none.more.friends': [
+        "The people who run things hear us a lot better with them in the room.",
+        "They gave us a key, and they get cross if we knock.",
+        "People ask them what they see in us, and get told to mind their own business.",
+      ],
+      'none.more.rivals': [
+        "They're always in there first, talking against what we've come to ask for. Who tells them?",
+        "One of ours went over to them, and nobody's liked to use his cup since.",
+        "There's a laugh whenever we come in, and it's always from where they're sitting.",
+      ],
+      'none.more.none': [
+        "Nobody tells them to come back tomorrow.",
+        "One of them waved at us. We talked about it all evening.",
+        "They came in late, so it all had to be said again.",
+        "When they've been up there asking for things we leave ours till next week.",
+        "We've been sweeping up every night since they said they might look in.",
+        "People say all sorts about them, and then go round there when they want something done.",
+        "The people in charge know them all by name. We get called you lot.",
+        "A lad of theirs wanted to join us, and his mother came round to say he didn't.",
+        "Whatever we're asking for, somebody wants to know what they'd say about it.",
+      ],
+      'none.less.friends': [
+        "Somebody was giving them trouble, so we all went and stood outside his house for a bit.",
+        "They don't always get sent for. One of us calls round after and tells them what was said.",
+        "After a bad week they turn up at ours and get made a fuss of.",
+      ],
+      'none.less.rivals': [
+        "It was spring before we noticed they'd stopped speaking to us.",
+        "They're always about to do something about us.",
+        "Everything we do they've started doing as well, and it gets on our nerves.",
+      ],
+      'none.less.none': [
+        "When it's their turn to talk the fire always wants seeing to.",
+        "We said we'd put in a word for them higher up. We forgot, and they keep thanking us.",
+        "They laugh at our jokes, even the ones that only make sense if you were there.",
+        "Whenever we're all told to do something they wait and see if we do.",
+        "They don't get heard much, but they turn up to everything and stay to the end.",
+        "They sent a present to the wedding we hadn't asked them to.",
+        "If they need a lot of hands they come and stand near us till somebody notices.",
+        "Afterwards they tell us they agreed with every word.",
+        "They always want to know how many of us are coming.",
+        "When they have people in, one of us goes and says how sorry the others were.",
+        "They get kept waiting longer than we do. We step over their feet on the way in.",
+        "We did ask what they're after, and it turned out to be something quite small.",
+        "None of us has a word to say against them. None of us could tell you their names, either.",
+        "We keep saying we'll have them round, and then there's never enough chairs for our own lot.",
+        "They sit where we used to sit before people listened to us.",
+        "They always wave first. We do wave back.",
+        "Somebody has to go after us when we've all had our say, and it's generally them.",
+      ],
+    },
+  },
+  rest: {
+    'self.dominant.rules.small': ["When we fall out among ourselves, nobody in this {place} gets an answer till we've made it up."],
+    'self.dominant.rules.large': ["There's a lot of people in this {place}, and not one asks why when we give an order."],
+    'self.dominant.not.small': ["If we all stayed in bed, whoever runs this {place} would have hardly anybody to give orders to."],
+    'self.dominant.not.large': ["We've got tired of telling half this {place} it isn't us in charge."],
+    'self.strong.rules.small': ["Everybody in this {place} shifts up on the bench for us now we run it, all but one or two."],
+    'self.strong.rules.large': ["By the time we've walked across this {place} with an order, most of it's been done."],
+    'self.strong.not.small': [
+      "We get asked what we want before we've got round to wanting it.",
+      "Anybody who falls out with one of us in a {place} this small has a long walk to find somebody to talk to.",
+    ],
+    'self.strong.not.large': ["When this {place} has to tell us no, it sends somebody with nice manners."],
+    'self.significant.rules.small': ["This {place} is ours to run, just about. If a couple of us go visiting it has to wait."],
+    'self.significant.rules.large': ["We run a whole {place}, and people still want to hear what somebody else thinks."],
+    'self.significant.not.small': [
+      "We get told the same evening what's been settled, and we've had it changed before now.",
+      "The neighbours don't settle much until one of us has had a say.",
+    ],
+    'self.significant.not.large': ["If one of us goes up to ask he's there till dark. If we all go, somebody comes down."],
+    'self.minor.rules.small': ["We run this {place}, and some evenings nobody comes but us."],
+    'self.minor.rules.large': ["We gave this {place} an order, and a voice at the back asked who we were."],
+    'self.minor.not.small': [
+      "When we tell the neighbours what we want they say that'd be nice for us.",
+      "If the room looks empty we get asked along.",
+    ],
+    'self.minor.not.large': ["We met a man across the {place} who'd heard of us. He nearly had the name right."],
+    'self.suppressed.rules.small': ["Even our own lot take no notice of our orders, never mind the neighbours."],
+    'self.suppressed.rules.large': ["We get the big table for running this {place}, and we can hear it all being settled in the next room."],
+    'self.suppressed.not.small': ["We've stopped whispering about what we want. Nobody was listening."],
+    'self.suppressed.not.large': ["If you asked about us in this {place} they'd think you'd got the wrong street."],
+    'seat.backed': [
+      "People keep asking how you get to be one of us.",
+      "Everybody wants to shake hands with all of us, so we've started setting out earlier.",
+    ],
+    'seat.tolerated': [
+      "Nobody asks to join us, and nobody asks us to stop.",
+      "Anybody who wants a thing settled comes to us, and keeps their coat on.",
+    ],
+    'seat.doubted': [
+      "We said we'd put it right, and nobody asked when.",
+      "Some who were always with us say now they only came for the supper.",
+    ],
+    'ruler.backed': [
+      "When they say no to us, half of ours say they've probably got a point.",
+      "When they're going to speak all of ours want to go, and somebody's got to stay with the soup.",
+    ],
+    'ruler.tolerated': [
+      "You can't start an argument about them. We've tried.",
+      "The most anybody says for them is well, somebody's got to do it.",
+    ],
+    'ruler.doubted': [
+      "We only said good morning, and out it all came about them.",
+      "You see them carrying their own things now, and nobody gets up to help.",
+      "If they said it was raining, people would go and look.",
+      "There's people standing next to us now who used to stand next to them.",
+    ],
+    'place.poor': [
+      "It doesn't take us long to share out what comes in.",
+      "A few of ours are away looking for work, and they're not sending much home.",
+    ],
+    'place.rich': [
+      "Nobody minds what we ask for just now. Is there anything we've forgotten to ask for?",
+      "The bowl we pass round for whoever's short comes back fuller than it went.",
+    ],
+    'place.uneasy': [
+      "Our door's kept shut now, and you have to knock a certain way to be let in.",
+      "We don't talk about it at supper, so nobody talks at supper.",
+    ],
+    'place.forced': [
+      "We used to sing of an evening, until somebody with a spear kept stopping to listen.",
+      "Stop for a chat and there's an armed man asking if you're all right.",
+    ],
+    'place.quiet': [
+      "Somebody's learning to whistle, and we can all hear it.",
+      "We've told each other all our stories and started again from the beginning.",
+    ],
+    'crisis.under_siege': ["They closed round us while one of ours was out on the road. We still put his bowl out."],
+    'crisis.famine': [
+      "We still all sit down together, whether there's anything or not.",
+      "People who've never liked us come round at supper time and ask how we are.",
+    ],
+    'crisis.occupied': [
+      "They asked who speaks for us. Nobody looked at anybody.",
+      "We've told our young ones not to look at them and not to run.",
+      "We used to meet after dark. Now we meet while we're doing the washing.",
+    ],
+    'crisis.politically_fractured': ["Who ought to run the {place}? It depends which end of our table you sit at."],
+    'crisis.politically_fractured.rules': [
+      "When we give an order somebody gives another one, to be on the safe side.",
+      "Some of them still say good morning as if we're in charge. The rest cross the road to say it to somebody else.",
+    ],
+    'crisis.indebted': ["Can anybody show us one thing in this {place} that all that money bought?"],
+    'crisis.recently_betrayed': ["It wasn't us who sold the {place}. We asked each other, and we wish we hadn't."],
+    'crisis.infiltrated': ["The newest one's ever so helpful. We've got him washing up till we're sure."],
+    'crisis.plague_onset': ["We've been told to keep apart. We've never been any good at it."],
+    'crisis.succession_void': ["We went up to ask for something and there was nobody left to tell us no."],
+    'crisis.succession_void.rules': [
+      "We only said we'd lock up at night till somebody was chosen.",
+      "Somebody asks us every morning if anyone's been picked yet, and we're the ones who'd know.",
+    ],
+    'crisis.monster_pressure': ["None of ours goes out alone now, and at dusk somebody stands at the door till the last one's in."],
+    'crisis.insurgency': ["One of ours didn't come home, and the big knife's gone."],
+    'crisis.religious_conversion': ["Two of us went to see what the new prayers were like. We've not had them back."],
+    'crisis.slave_revolt': ["We always said we looked after our own, and we never counted the people kept as slaves. They've had to look after themselves."],
+    'crisis.wartime': [
+      "One of us said he'd go, and then we all had to.",
+      "If ours have to go we want them kept together. We can't get anybody to promise.",
+    ],
+    'crisis.mass_migration': ["The new people mind each other's bundles. We like them already."],
+    'place.occupiers': [
+      "Nobody's sat down at a table with us since we came.",
+      "Everybody here does as they're told, an hour late.",
+      "We were told we'd be home by harvest. They didn't say which one.",
+      "They mend our boots ever so politely, and it takes them a month.",
+      "We've learnt their word for bread and their word for sorry. They look surprised at the second one.",
+    ],
+    'crisis.famine.own': [
+      "We count it every night, and it never comes out the way we'd hoped.",
+      "There's always somebody at our door, and it's never for themselves they're asking.",
+      "If we hand it all out now there's none next month. You try saying that to somebody's face.",
+    ],
+    'crisis.indebted.own': [
+      "We only come to watch. It's funny how they all look at us before they buy anything.",
+      "Everybody here tells us about their bad back. It isn't what we came about.",
+      "We always get the good chair, and never a second cup.",
+    ],
+    'crisis.insurgency.own': [
+      "We've asked nicely for years, and there's only so many ways to ask.",
+      "People who wouldn't be seen with us last year sit down next to us now without being asked.",
+      "Our mothers want to know when it'll be over. We keep telling them soon.",
+    ],
+    'crisis.mass_migration.own': [
+      "People here keep asking how long we're staying. We'd packed for good.",
+      "When one of us finds work he asks if they could use two.",
+      "We all go together now to ask about a room. On your own you get told it's gone.",
+    ],
+    'crisis.religious_conversion.breakaway': [
+      "They say our weddings don't count. We've told the couples to carry on.",
+      "We all learnt the words off the same people, and now we can't say them in one room.",
+      "We keep hearing that we left. We thought they did.",
+    ],
+    'crisis.religious_conversion.new': [
+      "We've had to move the beds out to fit everybody in for prayers.",
+      "People come in the back way and say they're only dropping something off.",
+      "Somebody's mother came to fetch him home, and she stayed for the singing.",
+    ],
+    'crisis.religious_conversion.old': [
+      "There's more of us at the new prayers than you'd think, all looking at our feet.",
+      "If somebody stops in the road and takes a long time over his shoe, he's one of ours.",
+      "We say the new words out loud, and our own ones on the way home.",
+    ],
+    'crisis.slave_revolt.own': [
+      "They ask what we want, as if we hadn't been telling them for years.",
+      "We used to be counted every night. Some of us still stand up when it gets dark.",
+      "Some of us still wake at the old hour, and lie there because we can.",
+    ],
+  },
+}));

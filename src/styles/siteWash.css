@@ -690,15 +690,18 @@
      --sheet-room is the room from the card's foot to the footer's box: the page's headroom, and 30 px for the three torn edges, by where
      each is half gone (the paper's foot 38 px under the card, the footer's head 13 px over its box, the bar's 21 px over its own).
      Main's own foot room (16 px, App.jsx) is part of it, and main is as tall as the window leaves it between the header and the footer's
-     part in view, so the footer lies where it is held and the room is the same at rest and at the page's end. */
+     part in view, so the footer lies where it is held and the room is the same at rest and at the page's end.
+     Where the site's own bar lies along the window's foot (--sf-bottom-nav-h, below 1024 px) that bar is the ribbon a reader sees, and the
+     footer waits behind it: the window left is shorter by the bar, less the 13 px of the footer's torn head, for the bar's head is straight. */
   .page-wash[data-sheet="dossier"][data-paper] main#main-content {
     --sheet-room: calc(var(--sf-page-room, 0px) + 30px);
-    --window-left: calc(100vh - var(--sf-header-h, 0px) - var(--sf-footer-inset, 0px));
+    --foot-bar: max(0px, var(--sf-bottom-nav-h, 0px) - 13px);
+    --window-left: calc(100vh - var(--sf-header-h, 0px) - var(--sf-footer-inset, 0px) - var(--foot-bar));
     --sheet-host-room: 0px; /* the players' link sets no room of its own over and under the sheet (PartyLinkView.jsx) */
     min-height: var(--window-left);
   }
   @supports (height: 100svh) {
-    .page-wash[data-sheet="dossier"][data-paper] main#main-content { --window-left: calc(100svh - var(--sf-header-h, 0px) - var(--sf-footer-inset, 0px)); }
+    .page-wash[data-sheet="dossier"][data-paper] main#main-content { --window-left: calc(100svh - var(--sf-header-h, 0px) - var(--sf-footer-inset, 0px) - var(--foot-bar)); }
   }
   .page-wash[data-sheet="dossier"][data-paper] main#main-content::after { height: calc(var(--sheet-room) - 16px); }
   .page-wash[data-sheet="dossier"][data-paper] .dossier-ground { min-height: calc(var(--window-left) - var(--sf-page-room, 0px) - var(--sheet-room)); }

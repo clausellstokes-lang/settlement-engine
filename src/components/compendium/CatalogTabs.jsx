@@ -34,6 +34,12 @@ import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES } from '../../copy/townF
 // NAMED + a one-line reading). A tab pulls only the ladders routed to it.
 const laddersFor = (tab) => (CD.bandLadders || []).filter((l) => l.tab === tab);
 
+// What a row prints beside its entry's text, handed to "Search this section": what each resource needs and gives, what each crisis makes dear and cheap.
+const factWords = (rows) => (rows || []).flat().filter((x) => typeof x === 'string');
+const resourceFacts = (r) => [['Land', r.land], ['Gives', r.gives]];
+const RESOURCES_PRINTED = new Map(RESOURCES.map((r) => [r.id, factWords(resourceFacts(r))]));
+const CRISES_PRINTED = new Map(CRISES.map((c) => [`stress-${slug(c.id)}`, factWords(CD.crisisPrices[c.id])]));
+
 // ── Tab content ─────────────────────────────────────────────────────────────
 
 // The Tiers & Routes page in the sample's `entry-new.html` (SITE-PAGE COMPENDIUM 5): each list a field list of the
@@ -80,13 +86,13 @@ export function TiersTab({ search='' }) {
 // sectionSearch) a scale is shown whole where it or one of its levels is found, a resource by itself, the best first; the index counts the
 // rows it shows; what only belongs to the words stands last (`RelatedRows`).
 export function EconomyTab({ search = '' }) {
-  const find = sectionSearch('economy', search);
+  const find = sectionSearch('economy', search, [], RESOURCES_PRINTED);
   const ladders = laddersFor('economy').filter(find.scale);
   const [eiHead, eiText] = EXPORTS_IMPORTS;
   const [gsHead, gsTexts] = GOODS_AND_SERVICES;
   // each resource by its own text, as an institution is kept; the head's line stays over them
   const resources = find.rows(RESOURCES, (r) => r.id)
-    .map((r) => ({ id: r.id, name: r.name, reading: <><p>{r.desc}</p><RollFacts rows={[['Land', r.land], ['Gives', r.gives]]} /></> }));
+    .map((r) => ({ id: r.id, name: r.name, reading: <><p>{r.desc}</p><RollFacts rows={resourceFacts(r)} /></> }));
   // The parts A to Z by heading, one list for the index and the page (LISTS 100). The states of a supply chain are kinds and no
   // scale: A to Z too (LISTS 101); every other ladder keeps its steps.
   const parts = orderByName([
@@ -141,7 +147,8 @@ const POWER_LISTS = () => [
 
 export function PowerTab_({ search='' }) {
   const all = useMemo(() => POWER_LISTS().map((g) => ({ ...g, entry: g.entry || `head-${slug(g.head)}` })), []);
-  const find = sectionSearch('power', search, all.filter((g) => g.entry.startsWith('head-')).map((g) => ({ id: g.entry, name: g.head, text: g.note })));
+  const find = sectionSearch('power', search, all.filter((g) => g.entry.startsWith('head-')).map((g) => ({ id: g.entry, name: g.head, text: g.note })),
+    new Map(all.flatMap((g) => g.rows).filter((x) => x.facts).map((x) => [x.id, x.facts.map(([way]) => way)]))); // a government's names are its entry's already
   const ladders = laddersFor('power').filter(find.scale);
   const lists = all.map((g) => ({ ...g, id: g.id || classAnchor(g.head), rows: find.rows(g.rows, (r) => r.id) }))
     .filter((g) => g.rows.length || find.has(g.entry));
@@ -273,7 +280,7 @@ export function ArcaneTab({ search='' }) {
 // sixteen things themselves (second pass, rows 1272 and 1354), read from the list the engine keeps. UNDER A SEARCH a crisis and a
 // measure are shown by their own text, a scale whole by its text.
 export function StressTab({ search='' }) {
-  const find = sectionSearch('stress', search);
+  const find = sectionSearch('stress', search, [], CRISES_PRINTED);
   const shown = find.rows(CRISES, (c) => `stress-${slug(c.id)}`);
   const showCrises = shown.length > 0 || find.has('stress-crises');
   const measures = find.rows(orderByName(CD.causal.variableEntries, (v) => v.label), (v) => `measure-${slug(v.id)}`);
@@ -431,7 +438,7 @@ export function InstitutionsTab({ _config, search }) {
   const related = useMemo(() => { const here = new Set(pool.map((i) => institutionAnchor(i.name))); return find.related.filter((e) => here.has(e.id)).map((e) => ({ ...e, text: institutionLine(e.id) })); }, [pool, find]);
   // A catalog-load failure (no data AND nothing was searched) is a real error,
   // not an empty result — surface it as such with a reload affordance (P10).
-  // The classes in the catalog's order, each with its rows (the sample's index and headings).
+  // The classes from A to Z, each with its rows (the sample's index and headings); under a search the best match's class first.
   const classes = useMemo(() => {
     const by = new Map();
     for (const inst of shown) {
@@ -439,8 +446,9 @@ export function InstitutionsTab({ _config, search }) {
       if (!by.has(word)) by.set(word, []);
       by.get(word).push(inst);
     }
-    return orderByName([...by.entries()], ([word]) => printedGroupingOf(word)).map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
-  }, [shown]);
+    const kept = [...by.entries()]; // under a search the class that holds the best match stands first, as its rows do (the owner's word of 2026-12-25: "sorted appropriately by relevance")
+    return (find.on ? kept : orderByName(kept, ([word]) => printedGroupingOf(word))).map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
+  }, [shown, find.on]);
   // The index's count beside each class is the number of rows the page prints under that heading now
   // (the chair's ruling, 2026-12-08): at rest the class's whole count; under a search the rows the
   // search keeps in that class, so the counts add up to the count line's figure.

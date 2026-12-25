@@ -10,6 +10,10 @@
  *   - (the tensions print in History since 2026-10-30, X-4; the conflicts in the Overview)
  */
 import CardVoice from '../primitives/CardVoice.jsx';
+import PowerSays, { powerSaysRowsOf } from '../primitives/PowerSays.jsx';
+import { withoutRivalNotes } from '../../domain/display/rivalNotes.js';
+import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
+import { isMakersWords } from '../../domain/display/makersWords.js';
 import { powerCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
@@ -28,7 +32,7 @@ import { WhoRunsThisTown } from './WhoRunsThisTown.jsx';
 import { governanceAccountOf } from '../../domain/display/governanceAccount.js';
 import { stabilityPrinted } from '../../domain/display/stabilityWords.js';
 
-export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, stateProse, primaryStress = null, voices = null }) {
+export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, stateProse, primaryStress = null, voices = null, says = null }) {
   const p = vm.power;
   const index = vm.entityIndex; // Phase-D id»card resolver
   const governing = p.factions.find(f => f.isGoverning);
@@ -94,7 +98,7 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
       {/* ── The powers (row 1505): a bloc stands under the power it leans on and is not counted beside it ── */}
       <PlainHead>{`The powers (${p.factions.filter((f) => !(p.head && f.of)).length})`}</PlainHead>
       {p.factions.map((f, i) => (
-        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} settlement={settlement} />
+        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} says={says} settlement={settlement} />
       ))}
 
       {/* The current tensions print in the History chapter (UX consolidation 2026-10-30, RULINGS-CROSS X-4), the active
@@ -177,8 +181,21 @@ function RuleAndSuccession({ lineage, occupied }) {
   );
 }
 
-function FactionCard({ faction, index, entityIndex, voices = null, settlement = null }) {
-  const f = faction;
+/** A power's card stands whole on one page; with more rows than these it would be taller than a page, and runs over. */
+const LONGEST_WHOLE = 24;
+
+/** What the description says beside the rows. @param {any} settlement @param {{ name: string, description: string | null }} faction @returns {string | null} */
+function descriptionBesideRows(settlement, faction) {
+  const row = (settlement?.powerStructure?.factions || []).find((f) => (f?.faction || f?.name) === faction.name);
+  if (!row || typeof row.desc !== 'string' || isMakersWords(settlement, row.desc)) return faction.description;
+  // the notes are found in the forge's own words, before a culture's words take their place
+  return powerDescShownOf(settlement, row, row.desc) === faction.description ? powerDescShownOf(settlement, { ...row, desc: withoutRivalNotes(row.desc) }, withoutRivalNotes(row.desc)) : withoutRivalNotes(faction.description);
+}
+
+function FactionCard({ faction, index, entityIndex, voices = null, says = null, settlement = null }) {
+  const rows = powerSaysRowsOf(says, faction.name);
+  // where the rows stand the description gives up its notes on one rival, as on the page; the maker's own words are never cut
+  const f = { ...faction, description: rows.length ? descriptionBesideRows(settlement, faction) : faction.description };
   const accent = factionColors[f.category] || (f.isGoverning ? palette.gold : palette.muted);
   // Phase-D: this card is the anchor TARGET for any faction id reference.
   const anchor = anchorTarget(entityIndex, f.id);
@@ -193,7 +210,7 @@ function FactionCard({ faction, index, entityIndex, voices = null, settlement = 
         borderRadius: 2,
         backgroundColor: palette.card,
       }}
-      wrap={false}
+      wrap={rows.length > LONGEST_WHOLE}
     >
       {/* row 1505: "Officials · Holds the seat · 47% · Strong"; the figures of a settlement add up to 100, so each is a share */}
       <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.muted, marginBottom: 3 }}>
@@ -223,6 +240,7 @@ function FactionCard({ faction, index, entityIndex, voices = null, settlement = 
       )}
       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's roster row carries it */}
       <CardVoice quotes={voices} kind="power" id={powerCardId(f.name, settlement)} />
+      <PowerSays rows={rows} />
       {f.modifiers?.length > 0 && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 3, marginTop: 3 }}>
           {f.modifiers.map((m, mi) => (
