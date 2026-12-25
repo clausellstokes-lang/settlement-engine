@@ -197,7 +197,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
       {e.tradeLinks?.length > 0 && (
         <ChapterPart title="Trade with neighbours">
           {orderByName(Object.entries(
-            e.tradeLinks.filter((l) => l.direction === 'import' || magicalGoodOfferedHere(l.good, settlement, { audience: 'owner' })).reduce((acc, l) => {
+            e.tradeLinks.filter((l) => magicalGoodOfferedHere(l.good, settlement, { audience: 'owner' }) || l.direction === 'import').reduce((acc, l) => {
               const b = acc[l.partner] = acc[l.partner] || { imports: [], exports: [] };
               (l.direction === 'import' ? b.imports : b.exports).push(l.good);
               return acc;

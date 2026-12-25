@@ -76,11 +76,15 @@ describe('127-17 (1): the door', () => {
 const EXEMPT = Object.freeze({
   // 2026-12-22, the program's builds since, each read at its line
   'src/components/townPages/TownPersonPage.jsx': { count: 1, reason: 'the maker\'s own choice: whether the card\'s role is one of the list\'s rows (the row prints in its words, a typed one as typed)' },
-  'src/domain/dossier/dossierSearch.js': { count: 2, reason: 'the search over the printed words: the words the page shows are what it must find' },
+  'src/domain/dossier/dossierSearch.js': { count: 1, reason: 'the search over the printed words: the words the page shows are what it must find' },
   'src/domain/seat/readerFace.js': { count: 3, reason: 'inert: TRADE_TITLE (guildmaster, kingpin, crime, thief) holds none of 127\'s words' },
   'src/domain/townEdit/personAttribute.js': { count: 1, reason: 'not a test: the title names the pool of lines the page offers (`titlePoolName`)' },
   'src/foundry/journalPages.js': { count: 1, reason: 'a title already inside the printed name is not printed twice; form and face alike' },
   'src/generators/people/nameMaker.js': { count: 1, reason: 'inert: elder, eldest, headman: "the elder priest" and "the elder priestess" alike' },
+  // 2026-12-25, three more, each read at its line
+  'src/domain/summary/tonightPressing.js': { count: 1, reason: 'inert: the officers of a force ("the watch captain", "of the garrison") hold none of 127\'s words' },
+  'src/domain/summary/tonightSheet.js': { count: 1, reason: 'CLERGY answers yes to every form of the bishop, the priest and the elder priest as to their faces; the dean\'s forms answer yes where "the dean" does not, and he is found by his category on the next line' },
+  'src/generators/power/ownLines.js': { count: 1, reason: 'asked last of all: a place with a bishop has a house of worship, which has answered before it; the priest\'s forms answer as the face does' },
   'src/components/new/npcComponents.jsx': { count: 1, reason: 'NPC_ROLE_ARCHETYPES holds role KEYS ("Mayor"), never a face or a form' },
   'src/components/new/tabs/peopleView.js': { count: 1, reason: 'the proving twin of npcComponents.jsx (the people\'s roll, JOIN CURES 4): NPC_ROLE_ARCHETYPES holds role KEYS ("Mayor"), never a face or a form' },
   'src/data/people/personMention.js': { count: 1, reason: 'inert: /^the\\s/ and role-to-role equality (every face and every form begins "the ")' },

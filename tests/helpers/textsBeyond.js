@@ -46,7 +46,8 @@ export function wholeConflicts(pieces) {
 
 /**
  * What of the pages' difference the entry does not hold, by page. A text that a new link only parts otherwise is the same text. A piece that is a list, two sides against each other, or a sentence built of parts, is held where each of its parts
- * that the other side does not print is held.
+ * that the other side does not print is held. Where the second side is a link the first ends in "against" ("Merchants against"), and the name in it is asked all the same.
+ * RE-AIMED 2026-12-25: a pair that only changed its order, A against B then B against A, is one conflict (compareReadings.js :: sidesOf, 40e1dbb21); its names are still asked.
  * @param {Map<string, string[]>} was @param {Map<string, string[]>} now @param {(side: 'was' | 'now') => string} toldOn every text the change tells on one side, `bare`
  */
 export function missingFrom(was, now, toldOn) {
@@ -61,7 +62,7 @@ export function missingFrom(was, now, toldOn) {
       const facing = beyond(others, pieces).map(bare).join(' \u0001 ');
       for (const piece of alone) {
         if (isCount(piece) || told.includes(bare(piece))) continue;
-        const parts = piece.split(/\s*[,;·]\s*|\s+(?:and|against)\s+/).map(bare).filter((p) => p && !isCount(p) && !facing.includes(p) && !told.includes(p));
+        const parts = piece.split(/\s*[,;·]\s*|\s+(?:and|against)(?:\s+|$)/).map(bare).filter((p) => p && !isCount(p) && !facing.includes(p) && !told.includes(p));
         if (parts.length) out.push(`${page} ${side}: ${piece}`);
       }
     }

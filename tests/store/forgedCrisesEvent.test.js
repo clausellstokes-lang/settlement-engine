@@ -1,7 +1,7 @@
 /**
  * forgedCrisesEvent.test.js: what generation_completed says of the crises of a new settlement. It names kinds of the site's own closed
  * list and nothing else; a settlement without one says an empty list; and no choice is said by a word outside
- * its list. Beside it one settlement_measured for each forge, and none for a sample. The real action and the real pipeline run on a real store.
+ * its list. Beside it one settlement_measured for each forge. The real action and the real pipeline run on a real store.
  */
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { create } from 'zustand';
@@ -80,16 +80,16 @@ describe('the crises of a new settlement in generation_completed', () => {
     expect(event).toMatchObject({ tier: 'town', chosen: [] });
   });
 
-  test('a sample opened from its card says that it is one and no choice', async () => {
-    const { event } = await forge({ ...DEFAULT_CONFIG }, {}, { intent: 'sampleFork', config: { settType: 'town', culture: 'norse' } });
-    expect(event).toMatchObject({ tier: 'town', sample: true });
-    expect(event.chosen).toBeUndefined(); // anchored: the event itself is found above
+  // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was "a sample opened from its card says that it is one and no choice", and none was measured. A sample is not forged
+  // any more, so the lane has one way to tell of a forge, and the options of an old visit are no part of it.
+  test('the options of an old visit are not read: the reader\'s own settings are forged and told', async () => {
+    const { event } = await forge({ ...DEFAULT_CONFIG, settType: 'town', culture: 'germanic' }, { randomSliderMode: null }, { intent: 'sampleFork', config: { settType: 'town', culture: 'norse' } });
+    expect(event).toMatchObject({ tier: 'town', culture: 'germanic', chosen: ['size', 'culture'] });
+    expect(event.sample).toBeUndefined(); // anchored: the event itself is found above
   });
 
-  test('how a new settlement stands is sent once for each forge, as it is handed back, and not for a sample', async () => {
+  test('how a new settlement stands is sent once for each forge, as it is handed back', async () => {
     const lawful = { [FORTUNE_LAW_CONFIG_KEY]: GOODS_ACCOUNT_LAW_VERSION };
-    await forge({ ...DEFAULT_CONFIG }, {}, { intent: 'sampleFork', config: { settType: 'town', culture: 'norse', ...lawful } });
-    H.sent.length = 0;
     const { settlement } = await forge({ ...DEFAULT_CONFIG, settType: 'town', selectedStressesRandom: false, selectedStresses: ['famine'], ...lawful });
     await vi.waitFor(() => expect(H.measured.length).toBeGreaterThan(0), { timeout: 20_000 });
     expect(H.measured).toEqual([expect.objectContaining({ moment: 'forged', size: 'town', crises: ['famine'], ...balanceOf(settlement) })]);

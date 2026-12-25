@@ -37,6 +37,7 @@ import { compendiumOperationsShown, compendiumCalamityShown } from '../src/lib/c
 import { compendiumEntryPath } from '../src/lib/seoCompendium.js';
 import { NOINDEX_VIEWS } from '../src/lib/seo.js';
 import { firstHundredShown } from '../src/lib/launchGate.js';
+import { SAMPLE_NAMES } from '../src/data/samples/names.js';
 
 const ORIGIN = 'https://settlementforge.com';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -136,6 +137,11 @@ export function galleryHubUrls() {
   }));
 }
 
+/** The site's own samples (src/data/samples/names.js): each has an address of its own in the Gallery, which opens whether or not the server has a row there. */
+export function sampleUrls() {
+  return SAMPLE_NAMES.map(({ slug }) => ({ loc: `${ORIGIN}/gallery/${slug}`, changefreq: 'weekly', priority: '0.7' }));
+}
+
 /**
  * The per-ENTRY Compendium URLs (V-19 the long tail) — static + deterministic,
  * derived from the committed compendium index (src/domain/compendium/
@@ -174,7 +180,8 @@ async function galleryUrls() {
       }
       if (data.length < pageSize) break;
     }
-    return slugs.map((loc) => ({ loc, changefreq: 'weekly', priority: '0.6' }));
+    const always = new Set(sampleUrls().map(({ loc }) => loc)); // already listed: an address stands once
+    return slugs.filter((loc) => !always.has(loc)).map((loc) => ({ loc, changefreq: 'weekly', priority: '0.6' }));
   } catch (e) {
     console.warn('[sitemap] gallery slug fetch skipped:', e?.message || e);
     return [];
@@ -185,6 +192,7 @@ export async function buildSitemap() {
   const urls = [
     ...staticUrls(),
     ...galleryHubUrls(),
+    ...sampleUrls(),
     ...compendiumEntryUrls(),
     ...(await galleryUrls()),
   ];
@@ -197,7 +205,7 @@ export async function buildSitemap() {
   noindex app/auth/transient routes, guarded routes, and retired redirect
   surfaces), the compendium sections, every per-entry Compendium route
   (src/domain/compendium/searchIndex.js — the V-19 long tail), the gallery facet
-  hubs (src/lib/galleryHubs.js), and — at deploy, where Supabase credentials exist
+  hubs (src/lib/galleryHubs.js), the site's own samples, and — at deploy, where Supabase credentials exist
   in the env (opt out with SITEMAP_INCLUDE_GALLERY=0) — every public
   /gallery/:slug. Vercel serves /public/* as static files. Regenerate with:
   node scripts/generate-sitemap.mjs

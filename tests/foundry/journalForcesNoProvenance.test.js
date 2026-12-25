@@ -34,7 +34,7 @@ const PROVENANCE = /\\?\((?:required|generated|coherence_repair|cascade|faction_
 /** @param {any} town */
 const forceBullets = (town) => {
   const md = buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Defence')?.markdown || '';
-  const sec = md.split('## Armed forces & fortifications')[1] || '';
+  const sec = md.split('## Armed forces and fortifications')[1] || '';
   return sec.split('\n## ')[0].split('\n').filter((l) => l.startsWith('- '));
 };
 /** @param {any} town */

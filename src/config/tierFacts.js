@@ -91,8 +91,8 @@ export const SIZE_LADDER = Object.freeze(['thorp', 'hamlet', 'village', 'town', 
  * ⛔ AND THE SET IS NOW ONE SIZE (the owner, 2026-10-30: "if you don't sign in the only
  * option, you have is a town"). TIER_GATE.anon carries `minTier: 'town'` beside its
  * `maxTier: 'town'`; every sentence that names what signing in adds follows by derivation.
- * A curated Founding Worlds fork passes the FLOOR, never the ceiling (chair ruling, same
- * day; store/settlementGenerateAction.js), so Cnocby still forks as a village.
+ * The sample settlements ask no size of anybody: since 2026-12-25 a sample is visited at its
+ * page in the Gallery (components/primitives/VisitSample.jsx), and nothing of it is forged.
  * @type {ReadonlyArray<string>}
  */
 export const ANON_SIZES = Object.freeze(['town']);
@@ -132,7 +132,7 @@ export function signInUnlocksSizes() {
  * ⛔ WHOSE FORGE IS BEING DESCRIBED, IN THE READER'S OWN TERMS (REVIEW-P F13).
  *
  * Two refusal sentences said "past what THIS ACCOUNT forges" to a visitor who has no
- * account — measured on the 2026-09-20 anonymous walk, on the Black Crag fork, one
+ * account — measured on the 2026-09-20 anonymous walk, at the Black Crag card, one
  * clause before the same sentence invites them to make one. The two phrasings live
  * HERE, in one home, for the reason every other fact on this module does: they are
  * derived from the tier, they are said on more than one surface, and a second copy

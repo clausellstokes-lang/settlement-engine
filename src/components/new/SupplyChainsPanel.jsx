@@ -23,8 +23,8 @@ export const STATUS = {
   running:     { color: '#1b1408', bg: '#faf8f4', border: '#d8c8a8', label: 'Running',     dot: '●' },
   operational: { color: '#1b1408', bg: '#faf8f4', border: '#d8c8a8', label: 'Running',     dot: '●' },
   vulnerable:  { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', dot: '◐' }, // W2: no word here (the panel prints colour and the dot); a line's word is domain/display/supplyShown.js's
-  impaired:    { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', dot: '○' },
-  broken:      { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Broken',      dot: '✕' },
+  impaired:    { color: '#8b2e2e', bg: '#fdf4f4', border: '#e8b0b0', dot: '○' },
+  broken:      { color: '#8b2e2e', bg: '#fdf4f4', border: '#e8b0b0', label: 'Broken',      dot: '✕' },
   // Ported master fix: computeActiveChains emits 'entrepot' (a healthy re-export
   // hub); without its own chip it fell through to Vulnerable.
   entrepot:            { color: '#a0762a', bg: '#faf6ec', border: '#d8c090', label: 'Transit',             dot: '●' },

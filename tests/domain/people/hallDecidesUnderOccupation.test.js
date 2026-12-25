@@ -40,10 +40,11 @@ const OUTSIDE = {
   // RE-AIMED 2026-12-22 (the grid's law): were the reader's r2s-occupied-town-1 and -city-1 (the guard r2r-city-0 below likewise)
   // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was town-0, whose hall stands at the adversarial rung (the guard
   // r2r-town-3 below likewise, a corrupted hall now); each is the lowest of its family at none beside a syndicate
-  'r2s-occupied-town-6': ['occupied', 'organized'], // the smallest size the second line reaches under an occupation
+  // RE-KEYED 2026-12-25: town-6 -> town-224, city-3 -> city-28, the guard r2r-town-16 -> -17: each the lowest of its family at none beside a syndicate; the forge was changed on purpose since and the towns moved
+  'r2s-occupied-town-224': ['occupied', 'organized'], // the smallest size the second line reaches under an occupation
   // RE-AIMED 2026-12-23 (81215189b0, R126: Organized Crime stands with a share wherever something supports it, so more halls read "adversarial"):
   // were city-0 and metropolis-0 (the guard r2r-town-44 below likewise); each is the first of its family whose hall stands at none beside a syndicate
-  'r2s-occupied-city-3': ['occupied', 'organized'],
+  'r2s-occupied-city-28': ['occupied', 'organized'],
   'r2s-occupied-metropolis-10': ['occupied', 'organized'], // the largest
   // TAIL-POWERS-B-5, RE-KEYED BY IDENTITY: a DECLARED MOVE of the defence display (82e8fab6e W2-C-LEAVES-3, 0044e4f84
   // W2-C-LEAVES-11: the roster's "Multiple criminal factions" with no criminal seat and no thieves' guild is rival rings,
@@ -57,7 +58,7 @@ const OUTSIDE = {
   // shows the case is metropolis-3
   'r2s-infiltrated-metropolis-3': ['Vulnerable (decisions shaped from outside)', 'semi-organized'],
 };
-const GUARD = ['r2r-city-1', 'r2r-town-16']; // calm syndicate towns: the line still clears the three
+const GUARD = ['r2r-city-1', 'r2r-town-17']; // calm syndicate towns: the line still clears the three
 
 /** @type {Record<string, any>} */
 const births = {};

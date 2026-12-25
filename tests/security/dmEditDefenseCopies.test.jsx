@@ -4,7 +4,9 @@
  * THE SAME HOUSE. A DM's edited description is printed as typed on EVERY surface, whichever object holds the text: the house
  * on `institutions[]` and its copy on `defenseProfile.institutions.<kind>[]` (one object at birth, two after a save).
  *
- * The reader's plant: C:dp-town-10 (Yuguan, no gates), the Town watch's description typed through `applyUserEdit` as the
+ * RE-KEYED 2026-12-25: C:dp-town-10 -> V:dp-town-107, for dp-town-10 stands within town walls today and its line of the gates is
+ * true there; of the fixture's towns with a Town watch, dp-town-107 alone has neither walls nor gates.
+ * The reader's plant: V:dp-town-107 (no gates; C:dp-town-10, Yuguan, at first), the Town watch's description typed through `applyUserEdit` as the
  * table line the final record refuses, "Part-time guards who walk the night and hold the gates." (`needs: gate`), whose
  * twin the final record prints, "…keep the peace.". Eight surfaces (the owner's Institutions and Defense tabs, the same two
  * tabs on a reader's shared page, the PDF's Institutions and Defense chapters, Foundry's Institutions and "Defense &
@@ -57,7 +59,7 @@ describe('S-A-5: a house\'s copy is the same house: the DM\'s words print as typ
   /** @type {Record<string, any>} */ const cases = {};
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    const row = TOWNS.find((t) => t.plan === 'C' && t.seed === 'dp-town-10');
+    const row = TOWNS.find((t) => t.plan === 'V' && t.seed === 'dp-town-107');
     const fresh = () => { const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }); return withPublicProse(b, composePublicProse(b)); };
     const born = fresh();
     applyUserEdit(born.institutions.find((i) => i.name === HOUSE), 'desc', TYPED, { editedAt: '2026-11-28T16:30:00Z' });

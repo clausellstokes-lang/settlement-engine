@@ -105,6 +105,12 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // PLACE (the owner's orders 98 and 99 of 2026-12-24): the rows themselves stand through a change of place, ruined ones too
   'src/domain/townEdit/placeChange.js': 'mutation: keeps the record\'s own rows, ruined ones too, and lays on each the description a birth in the new place gives it; the working itself is workTown\'s; counts nothing',
   'src/domain/townEdit/placeWords.js': 'mutation: tells the sentences of each row at the new size and writes the whole roster back, ruined ones too; counts nothing',
+  // THE ORDERS OF 2026-12-24 AND 2026-12-25, five files, each read opened
+  'src/domain/townEdit/houseKept.js': 'name-lookup: which institution left or came back, and which names the kept words may still say; a ruined one keeps its name and its place in the list too; counts nothing',
+  'src/domain/townEdit/houseLinesAnew.js': 'mutation: tells the description of each row again and writes the whole roster back, ruined ones too; counts nothing',
+  'src/domain/townEdit/makersNames.js': 'name-lookup: whether a name on the record is taken (a power, a person, an institution, ruined ones too); counts nothing',
+  'src/domain/townEdit/crisisCastsAnew.js': 'explains what the record already holds: compares the whole roster before and after a step to say whether a crisis\'s cast is worked out again; counts nothing',
+  'src/domain/display/chainsOnPage.js': 'name-lookup: which printed institution a chain\'s own list names, so that two chains share one only where the roster gives both the same; the income was booked at the birth, ruined since or not; counts nothing',
   // ── delegates: routes the roster through a helper that already filters ──────────
   'src/domain/worldPulse/navalStrength.js': 'delegates — navalLayer.isStanding filters _worldPulseInactive/status',
   'src/domain/worldPulse/tradeWar.js': 'delegates — institutionTolerance.institutionConscience skips !isStandingInstitution',
@@ -391,6 +397,18 @@ const RUIN_HANDS_ON = Object.freeze({
       { fn: 'removePersonKind', file: 'src/domain/townEdit/removePerson.js' },
     ],
     writes: 'writes the whole roster back (`settlement.institutions = list(...).map(...)`, each house as stored with the description the working gives) and counts nothing of it itself; its one loop over the roster (the per-house table of the powers a house backs) keeps one entry for EVERY house, ruined or standing, and counts none',
+  },
+  'src/domain/townEdit/choiceWeighed.js': {
+    to: [
+      { fn: 'workTown', file: 'src/domain/townEdit/houseWorking.js' },
+    ],
+    writes: 'hands the roster as stored to the working twice and lays the powers it answers; the roster itself is not written, the whole roster stands as it was, and it counts nothing of it itself',
+  },
+  'src/domain/townEdit/crisisWeighed.js': {
+    to: [
+      { fn: 'workTown', file: 'src/domain/townEdit/houseWorking.js' },
+    ],
+    writes: 'hands the roster as stored to the working and lays the powers it answers; the roster itself is not written, the whole roster stands as it was, and it counts nothing of it itself',
   },
   'src/domain/townEdit/houseGoods.js': {
     to: [
@@ -749,7 +767,9 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // THE ACCOUNT OF GOODS (2026-12-24): 152 -> 153, seat/pricedHousesHere.js (EXEMPT above). supply/goodsTownInputs.js, supply/settlePrices.js and
     // supply/supplyMarks.js read no raw roster: each asks liveInstitutions. Read from this arm's own failure.
     // RANKS (2026-12-24): 153 -> 154, townEdit/placesAnew.js (EXEMPT above).
-    expect(readers.length).toBe(154);
+    // THE ORDERS OF 2026-12-24 AND 2026-12-25: 154 -> 161, seven readers: chainsOnPage, houseKept, houseLinesAnew, makersNames and crisisCastsAnew (EXEMPT
+    // above), choiceWeighed and crisisWeighed (HANDS ON above). Read from this arm's own failure ("expected 161 to be 154").
+    expect(readers.length).toBe(161);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

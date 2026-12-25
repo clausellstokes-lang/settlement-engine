@@ -351,8 +351,7 @@ export const createSettlementSlice = (set, get) => ({
   // renders it through components/primitives/RefusalNotice.jsx where the reader clicked.
   // SESSION-ONLY by construction — persistProjection.js names its persisted keys one by
   // one and this is not among them — and cleared at the start of every attempt.
-  // `options` is additive; the documented contract is unchanged. `options.intent` names
-  // WHO is asking (lib/generationIntent.js).
+  // `options` is additive; the documented contract is unchanged.
   generateSettlement: (seedOverride, options) =>
     loadGenerateLane().then(lane => lane.generateSettlementAction(set, get, seedOverride, options)),
 

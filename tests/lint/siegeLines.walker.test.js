@@ -244,7 +244,7 @@ const ALLOWED = Object.freeze([
   Object.freeze({
     why: "walking out, going out to be ground, or a phrase that only shares a word with coming and going",
     lines: Object.freeze([
-      "data/dailyLife/dawnWork.js :: The granary is opened, and the first grain goes out to be ground.",
+      "data/dailyLife/dawnWork.js :: The stores are opened, and the first grain goes out to be ground.",
       "data/people/titleSecretsPresentations.js :: Black with soot to the elbows, eyes red from the smoke. Says little to people from outside the woods.",
       "data/people/titleSecretsPresentations.js :: The cast are close to walking out",
       "data/people/titleSecretsPresentations.js :: They could walk out in the middle of a performance",
@@ -313,7 +313,6 @@ const ALLOWED = Object.freeze([
   Object.freeze({
     why: "the stall is described with its own doubt, whenever fish can be had",
     lines: Object.freeze([
-      "data/institutionDescVariants.js :: A covered fish market under the market wardens. Salted, smoked and dried fish come in by cart whenever fish can be had, sold by weight and inspected for rot.",
     ]),
   }),
   Object.freeze({

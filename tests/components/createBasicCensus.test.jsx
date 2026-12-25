@@ -141,7 +141,7 @@ describe('Create, Basic: every group of choices is named by the label it prints 
       expect(sels.length).toBe(mobile ? 0 : 8);
       if (mobile) return;
       const rows = sels.map((s) => ({ label: printedLabel(s), name: nameOf(s) }));
-      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Themes', 'Age', 'Regional threat', 'Magic in the world']);
+      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Themes', 'Age', 'Regional threat', 'Magic']);
       for (const r of rows) expect(r.name, `the group under "${r.label}"`).toBe(r.label);
     });
   }
@@ -163,7 +163,7 @@ describe('Create, Basic: every "?" mark is spoken "Help: " + the label its field
       const labels = groups(container).map((s) => printedLabel(s));
       // RE-AIMED (POP-UPS 8, point (5); PHONE VIEW 1): on the phone no label of Basic's form prints (no select stands).
       if (mobile) { expect(labels).toEqual([]); return; }
-      for (const label of ['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Regional threat', 'Magic in the world']) expect(labels).toContain(label);
+      for (const label of ['Size', 'Trade route', 'Terrain', 'Cultural tradition', 'Regional threat', 'Magic']) expect(labels).toContain(label);
     });
   }
 });

@@ -2219,7 +2219,7 @@ byte-identical, verified field-by-field against the committed bytes, not by eye.
 
 `__birth_default__` is born with no preset id, so it resolves
 `NEW_CAMPAIGN_SIMULATION_PRESET_ID`, which is still `null`. Its row is unchanged, and the
-one plain campaign-birth call in the tree — `campaignImportedCreation.js:56`,
+one plain campaign-birth call in the tree — `campaignImportedCreation.js`,
 `createNewCampaignWorldState({ id, name })` with no preset id — therefore still receives
 the plain normalized default carrying NONE of the twenty-one keys.
 

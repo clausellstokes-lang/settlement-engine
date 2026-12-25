@@ -35,7 +35,7 @@ import { Check } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { supabase, isConfigured } from '../lib/supabase.js';
 import { deriveGenerationId } from '../lib/generationTelemetry.js';
-import { INK, BODY, BORDER, sans, SP, swatch } from './theme.js'; import { FS } from './account/accountTheme.js';
+import { INK, BODY, sans, SP, swatch } from './theme.js'; import { FS, LINE_FIELD } from './account/accountTheme.js';
 import Button from './primitives/Button.jsx';
 import PictureField from './support/PictureField.jsx';
 import { useSupportPictures } from '../hooks/useSupportPictures.js';
@@ -140,10 +140,8 @@ export default function FeedbackWidget() {
             onChange={e => setMessage(e.target.value)}
             rows={4}
             style={{
-              width: '100%', padding: `${SP.sm + 2}px ${SP.md}px`,
-              border: `1px solid ${BORDER}`,
-              fontSize: FS['14'], fontFamily: sans, outline: 'none',
-              resize: 'vertical', boxSizing: 'border-box',
+              // a field is a line, as every other of the site (docs/BRAND_AND_STYLE.md, 5)
+              ...LINE_FIELD, width: '100%', fontSize: FS['16'], lineHeight: 1.5, resize: 'vertical',
             }}
           />
           </label>

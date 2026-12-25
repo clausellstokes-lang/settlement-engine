@@ -275,8 +275,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
       if (!generated) return;
       if (isAnon) {
         // Counting the generation against the daily cap is owned by
-        // generateSettlement now (so wizard "Regenerate Draft" and the
-        // sample fork count too, not just this first-gen button). Here
+        // generateSettlement now (so wizard "Regenerate Draft" counts
+        // too, not just this first-gen button). Here
         // we only fire the anon-attribution analytics event.
         // Tier 8.8 — anon attribution. Permanent flag once set; drives
         // signup_after_anon and paid_after_anon reporting downstream.

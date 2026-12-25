@@ -45,7 +45,7 @@ import { House, housesPageOf, rollOf } from '../new/tabs/InstitutionsTab.jsx';
 import { Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
 import { PowerRow, SeatFound, rosterRowsOf, noShareOf, seatPowersOf } from '../new/tabs/PowerTab.jsx';
 import { seatListNamed } from '../new/tabs/powerView.js';
-import { useSaysOf } from '../new/tabs/power/PowerSays.jsx';
+import { saysPrinted, useSaysOf } from '../new/tabs/power/PowerSays.jsx';
 import { NeighbourEntry, TieEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
 import { ConflictEntry, conflictsHeldBy } from '../new/tabs/power/PowerConflicts.jsx';
 import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
@@ -328,7 +328,7 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
   const { laid } = useEditKit(); // QUILLS 1: the maker's own words are what their search reads; each result is still its page's own entry
   const { of: saysOf } = useSaysOf(); // what the powers say is searched where it is printed: the voices' audience decides (null for a reader)
   const enumeration = useMemo(
-    () => enumerateDossierObjects(publicDossier ? settlement : printRecordOf(laid || settlement, { audience: 'owner' }), { publicDossier, playerView }, { customTraditions, powerSays: saysOf?.(settlement) }), // SURVEY S-A-2: the owner's search reads the lines the tabs print
+    () => enumerateDossierObjects(publicDossier ? settlement : printRecordOf(laid || settlement, { audience: 'owner' }), { publicDossier, playerView }, { customTraditions, powerSays: saysPrinted(settlement, saysOf) }), // SURVEY S-A-2: the owner's search reads the lines the tabs print
     [settlement, laid, publicDossier, playerView, customTraditions, saysOf],
   );
   // The tabs array is rebuilt on every container render; the result keys on its id SET.

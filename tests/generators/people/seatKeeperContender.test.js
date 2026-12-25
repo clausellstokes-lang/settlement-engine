@@ -77,11 +77,13 @@ describe('COHERENCE-POWERS-6 item 2: the keeper of a vacant seat heads no conten
   // RE-AIMED 2026-12-22 (the grid of governments): no keeper of the family is a member of a contending noble power any more, so the
   // rule is read on r2s-succession_void-city-2, whose keeper is a member of the contending Merchants, and the noble power's lord on
   // rvf-succession_void-town-8, the lowest of its family whose Gentry contests the seat (was rvf-succession_void-town-63, both in one)
-  it('the contender keeps its people: the keeper of r2s-succession_void-city-2 stays a member of the Merchants and heads them no longer; a lord leads the Gentry that contests', () => {
-    const s = born('city', 'r2s-succession_void-city-2', true, true);
+  // RE-KEYED 2026-12-25: r2s-succession_void-city-2 -> 5, the lowest city of the family whose keeper is a member of a contending power: in city-2 the Merchants contest
+  // no seat today (the ranks follow what each institution gives, 7b38d8bb4)
+  it('the contender keeps its people: the keeper of r2s-succession_void-city-5 stays a member of the Merchants and heads them no longer; a lord leads the Gentry that contests', () => {
+    const s = born('city', 'r2s-succession_void-city-5', true, true);
     const contenders = (/** @type {any} */ town) => derivePowerStrata(town).powers.filter((x) => x.role === 'contender').map((x) => x.name);
     const keeper = seatKeeperOf(s);
-    expect(keeper?.title).toBe('the mine captain');
+    expect(keeper?.title).toBe('the senior guild master');
     expect(contenders(s)).toContain('Merchants');
     const held = (keeper?.memberships || []).find((m) => m.power === 'Merchants');
     expect(held, 'the keeper stays a member of the body his house backs').toBeTruthy();

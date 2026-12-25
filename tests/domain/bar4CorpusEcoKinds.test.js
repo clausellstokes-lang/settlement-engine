@@ -10,6 +10,7 @@
 //       MUST fire, so it cannot go blind (a reworded member is still watched: the detectors read each member's own text).
 //   And the spent-source atom (`src/domain/facts/leadingSourceSpent.js`, read off the config) agrees with the detector's
 //   reading of the page's land rows (`resourceAnalysis.resourceConditions`) in every guard town.
+import { foodwaysLineOf, sellsOwnGrain } from '../../src/domain/foodways.js';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { detectE1, detectE2, detectE3, leadingSourceSpent, memberSearch, LEADING_SOURCE_LINES, REASSURANCE, SIZING } from '../helpers/corpusEcoKinds.js';
@@ -128,7 +129,9 @@ describe('THE ZERO: in every census town where a kind was found at the base, the
     expectNoSeedFailures(collectSeedFailures(cases, ({ seed, res, atom }) => {
       const read = /** @type {{record: any, lines: string[]}} */ (READ.get(seed));
       expect(atom(read.record), `${seed} is still in its state`).toBe(true);
-      expect(read.lines.some((l) => res.some((re) => re.test(l))), `${seed} prints a twin of its state`).toBe(true);
+      // a place that sells grain of its own names its fields in the food line above, and the line of its sources is not said a second time (the slips list, 26: r2r-thorp-3)
+      const saidAbove = sellsOwnGrain(read.record) && /own fields give it grain/.test(foodwaysLineOf(read.record));
+      expect(read.lines.some((l) => res.some((re) => re.test(l))), `${seed} prints a twin of its state, or names its fields above it`).toBe(!saidAbove);
     }));
   });
 });
@@ -186,7 +189,7 @@ describe('THE POSITIVE CONTROL: on a record in the kind\'s state, a line of the 
       resourceAnalysis: { resourceConditions: [{ key: 'river_fish', condition: 'depleted' }] },
       config: { nearbyResources: ['river_fish'], nearbyResourcesDepleted: ['river_fish'] },
     });
-    const line = printed(/** @type {any} */ (LEADING_SOURCE_LINES.find((w) => /leans first/.test(w.text))));
+    const line = printed(/** @type {any} */ (LEADING_SOURCE_LINES.find((w) => /comes first/.test(w.text))));
     expect(detectE1(r, [line]).map((h) => h.kind)).toEqual(['E1']);
     expect(leadingSourceSpentOf(r)).toBe(true);
     // and the same line beside an available fishery is not one

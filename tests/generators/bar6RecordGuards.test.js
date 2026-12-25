@@ -22,7 +22,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { law6cRecord } from '../helpers/pageLaws/law6.mjs';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { minorRoutesReach } from '../../src/domain/facts/tradeReach.js';
 import { POOR_ROAD_SUPPLY_LINE } from '../../src/generators/economy/economicState.js';
@@ -30,9 +31,12 @@ import { halfWayGoodsDenied } from '../../src/domain/facts/halfWayGoods.js';
 // RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): bar0-village-calm-rand-27 -> 50 (the lowest that prints both lines, no stockpile line: 50 57 83), r2r-metropolis-19 -> 25 (the lowest that sells raw sand beside its glasshouse)
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
+/** RE-KEYED 2026-12-25: four settlements are born under the law before the goods account (1a13ff4fbe): with the account a small smith's tools and a glasshouse's raw sand are used at home (none leaves in 1,200 births), so nothing shows beside the ware that must not leave */
+const SMALL_SMITHS = ['bar0-hamlet-calm-rand-36', 'bar0-hamlet-calm-rand-30', 'bar0-village-calm-rand-37'];
+const bornWith = birthConfigWith([...SMALL_SMITHS, 'r2r-metropolis-25']);
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own configuration (CENSUS-3 seedcfg.mjs: its r2r- and bar0- arms). @param {string} seed */
-const cfgFor = (seed) => {
+const cfgFor = (seed, birthConfig = (/** @type {any} */ c) => bornWith(c, seed)) => {
   let m = seed.match(new RegExp(`^r2r-${SIZE}-\\d+$`));
   if (m) return birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] });
   m = /** @type {RegExpMatchArray} */ (seed.match(new RegExp(`^bar0-${SIZE}-([a-z_+]+)-([a-z_]+)-\\d+$`)));
@@ -80,12 +84,19 @@ describe('BAR6-RECORD (c): an isolated route with a minor route is a poor road (
 
 describe('BAR6-RECORD (a): what a house can make (6c-arms)', () => {
   it('a part-time smith or a lone village blacksmith makes no fine arms on any list; Blacksmiths (3-10) do', () => {
-    const failures = collectSeedFailures(['bar0-hamlet-calm-rand-36', 'bar0-hamlet-calm-rand-30', 'bar0-village-calm-rand-37'], (seed) => {
+    const failures = collectSeedFailures(SMALL_SMITHS, (seed) => {
       const s = born(seed);
       expect(armsOf(s)).toEqual([]);
       expect(s.economicState.primaryExports).toContain('Quality tools and weapons'); // the smith's own work still leaves
     });
     expectNoSeedFailures(failures, 'no fine arms beside a small smith');
+    // the same three as they are born today: their smith stands, and no fine arms are on any list
+    const today = collectSeedFailures(SMALL_SMITHS, (seed) => {
+      const s = generateSettlementPipeline(cfgFor(seed, newBirth), null, { seed, customContent: {} });
+      expect(s.institutions.some((/** @type {any} */ i) => /smith/i.test(i.name))).toBe(true);
+      expect(armsOf(s)).toEqual([]);
+    });
+    expectNoSeedFailures(today, 'no fine arms beside a small smith, as born today');
     expect(armsOf(born('r2r-town-58'))).toContain('Advanced weapons and armor');
   });
   it('THE POSITIVE CONTROL: the record detector fires on a hamlet exporting fine arms by a part-time smith', () => {

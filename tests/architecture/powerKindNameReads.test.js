@@ -55,6 +55,15 @@ const ASKED = (what) => `classifier, PUT TO THE CHAIR (R2, 20:14 UTC on 2026-11-
 /** @type {Readonly<Record<string, { count: number, reason: string }>>} */
 const EXEMPT = Object.freeze({
   'src/components/account/AccountMessagesSection.jsx': { count: 1, reason: 'not a power: the name of a screen of Messages in the browser\'s own entry (74), folder and conversation, since Back goes back one screen (330ed5677f with MESSAGES 2)' },
+  // LISTED 2026-12-25: eight files the scan found unlisted, each line read. None reads a kind off a power's name.
+  'src/components/townPages/AddingNames.jsx': { count: 1, reason: 'not a power: `nameOf` here draws one name to press on an adding page (58), and the set asked is the page\'s own keys' },
+  'src/domain/display/whoRunsShown.js': { count: 1, reason: 'not a power: a house that fronts for the criminals, left out by its id and put in the order of names (82)' },
+  'src/domain/townEdit/choiceWeighed.js': { count: 1, reason: `${IDENTITY} (a row dealt again joined to its own row by name, 33)` },
+  'src/domain/townEdit/houseKept.js': { count: 1, reason: `${IDENTITY} (a maker's rename: each former name to the name it goes by now, 342)` },
+  'src/domain/townEdit/houseWorking.js': { count: 2, reason: `${IDENTITY} (what a maker wrote on a power's row laid back on the power of that name, 484 and 486)` },
+  'src/domain/townEdit/makersNames.js': { count: 3, reason: `${IDENTITY} (the renamed powers that left the list, kept by the name the forge gave them, 80, 81, 83)` },
+  'src/generators/power/stabilityUnderLegitimacy.js': { count: 1, reason: `${IDENTITY} (a tie between the ruler and an armed power found by both names; which power is armed is its stored category's to say, 35)` },
+  'src/lib/balanceCodes.js': { count: 1, reason: 'the kind is handed in: derivePowerStrata\'s archetype with the row beside it; the name goes to kindOnPageOf as the page itself hands it (78)' },
   'src/domain/crimeSignal.js': { count: 1, reason: `${ROUTED4('a criminal seat named a thieves\' guild (/thie|criminal guild/): dmKind.thievesGuild, owner-only (K3-2 (6))')}` },
   'src/data/governmentGrid.js': { count: 2, reason: 'not a power: the grid\'s own rows: a box and a crisis\'s government told by the name the table itself gives them (521, 563), never a name a record holds' },
   'src/domain/crisis/crisisCast.js': { count: 3, reason: `a power a crisis raised, by its born name (R123, 2026-12-22); ${ROUTED4('an occupation by name, after its archetype (534): kind.occupier')}; ${IDENTITY} (699)` },
@@ -125,7 +134,7 @@ const EXEMPT = Object.freeze({
   'src/generators/power/factionStanding.js': { count: 5, reason: GENERATION },
   'src/generators/power/governanceNarrative.js': { count: 3, reason: GENERATION },
   'src/generators/power/rulerKin.js': { count: 4, reason: `${GENERATION}; 3 -> 4 at 81215189b0 (R126): a row that something here supports stays, by its name in the supported set (101)` },
-  'src/generators/power/seatedRoster.js': { count: 10, reason: `${GENERATION} (the crisis councils, Arcane, the grid's powers and the Occupation Authority, by the names the roster step has just written: 126, 151 to 153, 157, 165, 166; 4 -> 10 at 81215189b0, R128: what a crisis moves is laid by each grid power's kind, its row found by the same names, 101, 103, 109)` },
+  'src/generators/power/seatedRoster.js': { count: 12, reason: `${GENERATION} (the crisis councils, Arcane, the grid's powers and the Occupation Authority, by the names the roster step has just written: 126, 151 to 153, 157, 165, 166; 4 -> 10 at 81215189b0, R128: what a crisis moves is laid by each grid power's kind, its row found by the same names, 101, 103, 109; 10 -> 12 at 63a3c7d1b, a power's figure follows the houses behind it: each grid power's own figure laid by the same table, 171 and 210)` },
   'src/generators/power/stressFactions.js': { count: 24, reason: GENERATION },
 });
 

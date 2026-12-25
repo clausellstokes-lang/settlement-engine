@@ -82,10 +82,10 @@ const declaredHeld = (line) => [...Object.keys(GUARD_LAW_SIBLINGS).filter((k) =>
 
 /** THE AUDIT'S RULE, unchanged (`law2.mjs`). */
 const RULE = /** @type {{ reach: RegExp, claim: RegExp }} */ (RULES.find((r) => r.id === 'L2.law.collapsed'));
-/** The Foundations row as printed (SubstrateTab.jsx: `Law & order · <Band>`), read by the row's own reader. @param {any} t */
+/** The Foundations row as printed (SubstrateTab.jsx: `Law and order · <Band>`), read by the row's own reader. @param {any} t */
 const rowPrinted = (t) => {
   const band = foundationBandShown(t, 'law_order', /** @type {string} */ (bandForVariable(t, 'law_order')));
-  return `Law & order · ${band.charAt(0).toUpperCase()}${band.slice(1)}`;
+  return `Law and order · ${band.charAt(0).toUpperCase()}${band.slice(1)}`;
 };
 /** The rule's instances on one town: the printed guard line where the printed row is the rule's reach. @param {string} row @param {unknown} line */
 const instances = (row, line) => (RULE.reach.test(row) && typeof line === 'string' && RULE.claim.test(line) ? [line] : []);
@@ -99,7 +99,7 @@ describe('BAR5-SAFETY: a line that says how a wrong is answered reads the law ba
       const row = rowPrinted(t);
       const printed = deriveGuardAssessment(t, { audience: 'owner' }); // S-D-Y1-e: the owner's page states its audience (the default fails closed)
       expect(instances(row, printed), `${seed}`).toEqual([]);
-      if (row === 'Law & order · Collapsed') expect(declaredHeld(String(printed ?? '')), `${seed}: a declared original beside Collapsed`).toEqual([]);
+      if (row === 'Law and order · Collapsed') expect(declaredHeld(String(printed ?? '')), `${seed}: a declared original beside Collapsed`).toEqual([]);
     });
     expectNoSeedFailures(failures);
   }, 600_000);
@@ -135,7 +135,7 @@ describe('BAR5-SAFETY: a line that says how a wrong is answered reads the law ba
   test('(c) the positive control: C42116, its stored line fires beside its row; the printed line is its twin', () => {
     const t = town('bar0-village-famine-rand-0');
     const stored = t.economicState.safetyProfile.guardEffectivenessDesc;
-    expect(rowPrinted(t), 'C42116: the page prints the law collapsed').toBe('Law & order · Collapsed');
+    expect(rowPrinted(t), 'C42116: the page prints the law collapsed').toBe('Law and order · Collapsed');
     expect(stored, 'C42116: the draw is not moved').toBe(NO_WATCH_SMALL[3]);
     expect(instances(rowPrinted(t), stored).length, 'the detector fires on the stored line').toBe(1);
     const twin = GUARD_LAW_SIBLINGS[NO_WATCH_SMALL[3]][1].text;

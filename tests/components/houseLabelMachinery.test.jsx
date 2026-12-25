@@ -68,7 +68,7 @@ describe('the one home: institutionHouseLabel', () => {
       ['Dream parlors (high magic)', 'Dream parlours'], // MOVED (SPELLING 2, group (A); the owner's word of 2026-12-19, ruled at 01:49 UTC on 2026-12-20): the house prints British; its key stays.
       ['Cathedral (10,000+ only)', 'Great temple'], // CULTURE-TRUE 127 (B3): the condition stripped, and the one-faith word
       ['Parish churches (2-5)', 'Houses of worship'],
-      ['Bowyers & fletchers (guild)', 'Bowyers & fletchers (guild)'],
+      ['Bowyers & fletchers (guild)', 'Bowyers and fletchers (guild)'],
       ['Resident smith (part-time)', 'Resident smith (part-time)'],
       ['Stormwatch Keep', 'Stormwatch Keep'],
     ];

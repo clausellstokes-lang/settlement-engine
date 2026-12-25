@@ -40,7 +40,7 @@ vi.mock('../../src/lib/saves.js', () => ({
 // The reroll mints its seed through generateSeed() (the sanctioned wall-clock
 // seam, generateSettlementPipeline.js:416), which would turn the slot-moves
 // guard below into a coin flip per run. Pin the mint: under this fixed reroll
-// seed, paired with the FIXTURE seed below, the npcs[8] keeper provably moves
+// seed, paired with the FIXTURE seed below, the npcs[10] keeper provably moves
 // npc_monastery_or_friary → npc_small_hospital (it was npc_inn_multiple → npc_carriers_guild since PEOPLE-1 CAST, npc_6 → npc_8, re-probed 2026-08-01, and
 // npc_7 → npc_8 on the pre-I1 tree).
 vi.mock('../../src/kernel/prng.js', async (importOriginal) => ({
@@ -114,10 +114,11 @@ describe('REGEN — a pin follows its subject through the roster reroll', () => 
     // The keeper re-keyed BY IDENTITY npcs[9] -> npcs[3] on 2026-11-12 (COHERENCE-POWERS-4): the same seed and the same keeper, -50's innkeeper (npc_inn_multiple -> npc_carriers_guild, the first of -0..-60 under this mint still), moved in the roster's order by the COHERENCE-POWERS lane's deal (rule A, 23a2015d4: 9 -> 2; cure (i), 04334d6ef: 2 -> 3), measured at each commit.
     // RE-SEATED `-50`/npcs[3] to `-5`/npcs[11] on 2026-12-22 (the names by people and the powers of today re-deal the roster): under this mint -5's keeper of npc_monastery_or_friary moves to npc_almshouse, the first keeper of a house in -0..-8 that moves.
     // RE-SEATED `-5`/npcs[11] to `-0`/npcs[8] on 2026-12-23 (RUN 25; 3d53e4737e, other houses stand and the roster is dealt anew): under this mint -0's keeper of npc_monastery_or_friary moves to npc_small_hospital, the lowest of -0..-60.
+    // RE-KEYED 2026-12-25: npcs[8] -> npcs[10], the same seed and the same keeper by identity; the powers' ranks moved in the join, so the roster stands in another order.
     const town = reloaded(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-0', customContent: {} }));
-    expect(town.npcs[8].id, 'premise: the keeper, by identity').toBe('npc_monastery_or_friary');
-    town.npcs[8]._authored = true;
-    const target = town.npcs[8];
+    expect(town.npcs[10].id, 'premise: the keeper, by identity').toBe('npc_monastery_or_friary');
+    town.npcs[10]._authored = true;
+    const target = town.npcs[10];
     store.setState({
       settlement: town,
       config: town.config,

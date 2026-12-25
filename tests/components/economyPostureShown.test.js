@@ -35,7 +35,8 @@ describe('the export posture states a count only as the page prints the exports 
     // RE-KEYED 2026-12-23 (RUN 22): was ar-village-6, which sends out several goods now and prints one. Neither ar-village-0..399 nor
     // ar-thorp-0..399 holds a record of one export that the page leaves out, so the crisis is chosen in the form, the sample kept whole and
     // one row longer: ar-village-38 besieged is the lowest. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-    expect(rows.find((r) => r.seed === 'ar-village-38+under_siege')).toMatchObject({ recordStatus: 'limited', shown: 0 });
+    // RE-KEYED 2026-12-25: ar-village-38 besieged (an entrepot now) -> ar-village-25, of the sample itself; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it. The besieged row stays in the sample
+    expect(rows.find((r) => r.seed === 'ar-village-25')).toMatchObject({ recordStatus: 'limited', shown: 0 });
     expect(rows.find((r) => r.seed === 'ar-thorp-67')).toMatchObject({ recordStatus: 'established', shown: 1 });
   });
   it('a "limited" sentence prints only where the page prints exactly one export', () => {

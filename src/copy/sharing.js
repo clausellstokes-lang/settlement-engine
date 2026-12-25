@@ -44,8 +44,8 @@ export const SHARING = Object.freeze({
   allowImport: 'Let others import a copy',
   allowImportLine: 'Anyone with the Cartographer plan can add the version readers see to their Library. A copy once taken stays theirs, even after you stop sharing.',
   /** Off pressed, and Off standing only because an eye is open (rows 199 and 200). */
-  hideAllOffLine: 'Shows the secrets, the plot hooks and what each person wants. To hide one secret, close its eye.',
-  hideAllOffLinePhone: 'Shows the secrets, the plot hooks and what each person wants.',
+  hideAllOffLine: 'Shows the secrets, the plot hooks, what each person wants and what people say. To hide one secret, close its eye.',
+  hideAllOffLinePhone: 'Shows the secrets, the plot hooks, what each person wants and what people say.',
   hideAllEyesLine: 'Shows the secrets and rumours whose eyes are open, and no others.',
   /** The same line at a phone's width, where no eye is drawn (NEW WORDS 4, row 217). */
   hideAllLinePhone: 'Keeps every secret off the shared page.',

@@ -51,7 +51,8 @@ const FALSE = [
   // (its seat was the archmage's), r2r-thorp-22 -> -25 (its insurgency turns on another), r2r-hamlet-35 -> -4 (its bloc no longer outweighs the seat)
   // RE-AIMED 2026-12-22 (the grid's law): a council that governs is no power, so the holder is "of the Elders" or "of the Officials"; the seeds are the lowest of each family that take the clause
   // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same holder anew (was Eir Ragnarsson)
-  ['r2s-indebted-thorp-1', 'come to terms: holds the seat.', '\u00c1sbj\u00f6rg Fastad\u00f3ttir of the Elders, who holds the seat, is the one who would come to terms.'], // 11595; RE-AIMED 2026-12-22 (the grid's law): the council is the power Elders; the same holder, named by the grown pools
+  // RE-KEYED 2026-12-25: thorp-1 -> thorp-0, why: its shepherd is of the Merchants too since befb22eda6 (the ranks), and the hook says that of her; the lowest of its family that takes the clause
+  ['r2s-indebted-thorp-0', 'come to terms: holds the seat.', 'Aunaka of the Elders, who holds the seat, is the one who would come to terms.'], // 11595; RE-AIMED 2026-12-22 (the grid's law): the council is the power Elders; the same holder, named by the grown pools
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-recently_betrayed-thorp-2 lit aims the betrayal at its holder
   // with no dispute clause ("..., who holds the seat."); the lowest r2s-recently_betrayed-thorp whose hook takes the clause
   // is thorp-0 (0 7 8 9 10 12 of 200), the row's own line restored
@@ -59,7 +60,8 @@ const FALSE = [
   ['r2s-slave_revolt-thorp-4', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11671
   ['r2s-religious_conversion-thorp-0', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11569
   ['r2s-slave_revolt-thorp-2', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11668
-  ['r2s-indebted-city-30', 'come to terms: holds the seat.', 'of the Officials, who holds the seat, is the one who would come to terms.'], // B11049
+  // RE-KEYED 2026-12-25: city-30 -> city-2, why: the treater of 30 is of the Arcane since ad7bff3717 (the people of a conflict, the ranks); the lowest of its family whose holder is of the Officials
+  ['r2s-indebted-city-2', 'come to terms: holds the seat.', 'of the Officials, who holds the seat, is the one who would come to terms.'], // B11049
   ['r2r-thorp-25', 'Elders: holds the seat', 'it is aimed at Tlacoton of the Elders, who holds the seat, and the right to it is already in dispute.'], // B11090
   ['r2r-hamlet-4', 'of The Independent Bloc, who already carries more weight', 'of the Independent Bloc, whose power already carries more weight than whoever holds the seat, and gains as the seat weakens, is stirring it.'], // batch 3's inheritor read: the power's standing, not the person's
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-insurgency-town-0 lit turns its insurgency on the town hall

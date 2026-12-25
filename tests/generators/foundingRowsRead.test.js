@@ -57,8 +57,10 @@ describe('the founding rows read the record', () => {
       ['rr2s-town-under_siege-rand-1', /the soil here bears a crop that is hard to raise/, 'grew as an agricultural market centre'], // #488: no crop of its own
       ['rr2s-town-plague_onset-rand-1', /salt deposit/, 'was founded to work the rich mineral deposits here'], // #594: no salt near
       ['rr2s-village-famine-rand-29', /sacred grove/, 'grew from a logging camp'], // #845: no grove near (re-keyed by identity, R2-CODE-A-9: after the line's merge rr2s-city-famine-rand-1 holds an ancient grove, so the row is true there; this famine birth draws the row with none near)
-      ['rww-thorp-plague_onset-1', /mill rights/, 'started as a seasonal camp beside a dependable river fishery'], // ww-890: no mill of its own
-      ['rww-hamlet-mass_migration-1', /riverside mill settlement/, 'started as a seasonal camp beside a dependable river fishery'], // ww-915: no mill of its own
+      // RE-KEYED 2026-12-25: rww-thorp-plague_onset-1 -> 15 and rww-hamlet-mass_migration-1 -> 9: neither small place sells its fish now (1a13ff4fbe), so the fishery's row is not in the
+      // pool; the lowest of each family that draws the very row once the mill's test is taken out of a scratch copy, and prints the ford in its place
+      ['rww-thorp-plague_onset-15', /mill rights/, 'developed around an important river ford'], // ww-890: no mill of its own
+      ['rww-hamlet-mass_migration-9', /riverside mill settlement/, 'developed around an important river ford'], // ww-915: no mill of its own
     ], ([seed, gone, prints]) => {
       const s = born(seed);
       expect(s.history.founding.reason, `${seed}: the row in its place prints`).toContain(prints);

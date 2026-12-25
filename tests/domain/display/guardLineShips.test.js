@@ -26,7 +26,8 @@ describe('the guard line ships finished', () => {
   /** @type {string} */ let stored;
   beforeAll(async () => {
     await ensureLaws();
-    town = birth(10).settlement;
+    // RE-KEYED 2026-12-25: 10 -> 173, the lowest of the corpus whose well-paid force has its pay cut; the forge was changed on purpose since and the towns moved
+    town = birth(173).settlement;
     stored = String(town.economicState.safetyProfile.guardEffectivenessDesc).trim();
   }, 600000);
 

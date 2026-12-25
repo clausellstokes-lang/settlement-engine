@@ -58,7 +58,7 @@ function choicesOf(c) {
     ...(custom ? chose('Themes allowed', BOUNDARIES.filter(([key]) => (c.contentBoundaries ? c.contentBoundaries[key] === true : key === 'hard_drugs')).map(([, label]) => label)) : []),
     ...(chance(c.settlementAgeMode) ? [] : chose('Age', typedYears(c.settlementAgeMode === 'custom' ? c.settlementAgeYears : 0))),
     ...(chance(c.monsterThreat) ? [] : chose('Regional threat', THREAT_WORD[c.monsterThreat] || '')),
-    ...(c.magicExists === false ? chose('Magic in the world', 'No') : []),
+    ...(c.magicExists === false ? chose('Magic', 'No') : []),
     ...(slid && preset ? chose('Archetype', preset.name) : []),
     ...(slid ? SLIDERS.filter(([key]) => !(key === 'priorityMagic' && c.magicExists === false)).flatMap(([key, label]) => {
       const band = priorityBandLabel(c[key] ?? 50);

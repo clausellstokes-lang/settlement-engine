@@ -138,7 +138,7 @@ describe('settlementSignals — self-gating', () => {
 describe('faithPip — alignment color + rank', () => {
   it('reads alignmentAxis / rankAxis (never legacy tier/alignment)', () => {
     expect(faithPip({ config: { primaryDeitySnapshot: warlikeDeity } })).toMatchObject({
-      name: 'Karthok', rank: 'major', color: '#8b1a1a',
+      name: 'Karthok', rank: 'major', color: '#8b2e2e', // the site's one red (LAST LOOKS; '#8b1a1a' before)
     });
   });
   it('null for a deity-free settlement', () => {

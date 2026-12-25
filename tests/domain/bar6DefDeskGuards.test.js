@@ -101,10 +101,10 @@ function denials(t) {
     { rule: '9a.wave', claim: CRIME_KEPT_DOWN, state: wave ? 'a crime wave stands' : null },
     { rule: '9a.curfew', claim: THEFT_DROPPED, state: wave ? 'a crime wave stands' : null },
     { rule: '9a.contested', claim: NO_ORG, state: wave ? 'a crime wave stands: its hook says it is coordinated' : null },
-    { rule: '9a.balance', claim: LAW_PRESENT, state: lawBandOf(t) === 'collapsed' ? 'Law & order · Collapsed' : (!d.watch && !d.garrison) ? 'no watch, no garrison' : null },
+    { rule: '9a.balance', claim: LAW_PRESENT, state: lawBandOf(t) === 'collapsed' ? 'Law and order · Collapsed' : (!d.watch && !d.garrison) ? 'no watch, no garrison' : null },
     { rule: '9c.putby', claim: PUT_BY, state: typeof stores === 'number' && stores >= 12 ? `stores of ${stores} months` : null },
     { rule: '9c.nothing-over', claim: NOTHING_OVER, state: growsMoreThanEatsOf(t) ? 'the food record holds a surplus (growsMoreThanEats)' : null },
-    { rule: 'L2.law.collapsed', claim: COURT_HEARS, state: lawBandOf(t) === 'collapsed' ? 'Law & order · Collapsed' : null },
+    { rule: 'L2.law.collapsed', claim: COURT_HEARS, state: lawBandOf(t) === 'collapsed' ? 'Law and order · Collapsed' : null },
   ];
 }
 

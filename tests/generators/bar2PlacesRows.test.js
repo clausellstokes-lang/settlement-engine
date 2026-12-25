@@ -17,7 +17,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { ARRIVAL_TENSIONS } from '../../src/data/arrivalProse.js';
 import { textOf } from '../../src/domain/facts/textOf.js';
@@ -33,9 +34,12 @@ import { textOf } from '../../src/domain/facts/textOf.js';
 const slotOf = (pool, gone) => new RegExp(pool.map((l) => { const t = textOf(l); return String(typeof t === 'function' ? t('@@NAME@@') : t); })
   .filter((t) => !gone.test(t)).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('@@NAME@@').join('[^"]+?')).join('|'));
 
+/** RE-KEYED 2026-12-25: C3297's city is born under the law before the goods account: with the account a besieged city lives on its stores of iron, and none of 520 besieged births prints the cold forges */
+const bornWith = birthConfigWith(['bar0-city-under_siege+famine-rand-5']);
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own configuration for its two seed families (CENSUS-3 seedcfg.mjs, r2r- and r2s-). @param {string} seed */
 const cfgFor = (seed) => {
+  const birthConfig = (/** @type {any} */ c) => bornWith(c, seed);
   let m = seed.match(/^r2r-(thorp|hamlet|village|town|city|metropolis)-\d+$/);
   if (m) return birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] });
   // the bar's own read (REVIEW-BAR-0 render.bar0.jsx's cfgFor, its bar0- arm, as CENSUS-3 seedcfg.mjs copies it)
@@ -79,7 +83,8 @@ describe('BAR2-PLACES: the rows read the town', () => {
     // refused it below a village, and the small working quarry's twin prints there now, by design. The same claim (no ore claimed; the
     // slot says what the record bears) on the line that prints, and beside it a town of a village or more where the endless line prints
     ['C10029 no ore', 'r2r-hamlet-6', /Ore carts and stone carts/, /A laden cart or two comes down from the workings in a day, and no more\./],
-    ['C10029 no ore (a village or more)', 'r2r-city-84', /Ore carts and stone carts/, /Laden carts from the workings grind along the road/],
+    // RE-KEYED 2026-12-25: r2r-city-84 -> 96, the forge moved on 2026-12-24 and 2026-12-25; the lowest city that draws the line
+    ['C10029 no ore (a village or more)', 'r2r-city-96', /Ore carts and stone carts/, /Laden carts from the workings grind along the road/],
     ["C34242 no carpenter's bench", 'r2r-thorp-41', /a carpenter's bench/, /Curls of shavings and chips of bark blow across the lane\./],
     ['C15795 no ruling syndicate', 'r2r-metropolis-30', /The ruling criminal syndicate/, /The criminal syndicate the city has never rooted out/],
     ['C15795 class: no dominant power', 'r2r-metropolis-5', /A dominant underworld power/, /An underworld power the city has never rooted out/],
@@ -91,9 +96,11 @@ describe('BAR2-PLACES: the rows read the town', () => {
     ['C27929 no gate presumed', 'r2r-town-9', /buries beyond the gate/, /Each congregation keeps its own burial ground, and one that has filled its ground buries beyond the town's edge instead\./],
     ['C5767 no hollowed-out workforce', 'r2s-wartime-thorp-0', /Conscription has hollowed out/, /What .+ sees of the war is demands, for men, for .+ and for coin, and none of them can be refused/], // BAR6-SCENES (2026-11-16, LAW 9 rule 9f; re-keyed by identity): a town under a legitimacy crisis: the row that calls it loyal is refused and resolves to the next
     // batch 2 (the chair's grant VW2: the atoms `patrol` and `iron at hand`), on the towns the bar's readers met
-    ['C3297 no blades without iron', 'bar0-city-under_siege+famine-rand-5', /most of it is blades being made/, /The forges of \S+ are cold: there is no iron left to make blades from\./],
+    // RE-AIMED 2026-12-25: the city's name is two words (Kofar Zaki), so the slot of the name reads any but a full stop
+    ['C3297 no blades without iron', 'bar0-city-under_siege+famine-rand-5', /most of it is blades being made/, /The forges of [^.]+ are cold: there is no iron left to make blades from\./],
     ['C34238 no enforced order without a patrol', 'bar0-village-famine-rand-5', /The streets of \S+ are clear, and rationing markers/, /is quiet and hungry\. Rationing markers are painted on the doors, and people keep to their own thresholds\./],
-    ['C34241 no guard patrol with a militia alone', 'bar0-village-famine-rand-5', /A guard patrol passes/, /people keep to their own thresholds\. Members of some association walk by together, all wearing the same small badge\./],
+    // RE-AIMED 2026-12-25: the same village and the same twin; the scene tells of its one smithy between the two beats since 2026-12-24
+    ['C34241 no guard patrol with a militia alone', 'bar0-village-famine-rand-5', /A guard patrol passes/, /people keep to their own thresholds\. Triakte has one smithy, and its front is dark with soot\. Members of some association walk by together, all wearing the same small badge\./],
   ]);
   it('the flagged line no longer prints, and its slot says what the record bears (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([id, seed, gone, instead]) => {
@@ -106,7 +113,8 @@ describe('BAR2-PLACES: the rows read the town', () => {
   /** [row, seed, the true sibling that must still print] */
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
     ['the river: the water was the only road', 'r2r-thorp-0', /Sited at the water's edge, where the river was the only road worth having/],
-    ['VW2: blades where the iron is at hand (local)', 'r2r-town-126', /You hear the hammering echo throughout \S+, and most of it is blades being made\./],
+    // RE-AIMED 2026-12-25: the arrival speaks without "you" by 9419e8243a; RE-KEYED: r2r-town-126 -> r2r-city-88, the lowest that prints the line over its own iron and buys none (no town of 400)
+    ['VW2: blades where the iron is at hand (local)', 'r2r-city-88', /Hammering echoes throughout \S+, and most of it is blades being made\./],
     ['VW2: blades where the iron is at hand (imported, no siege)', 'r2r-metropolis-50', /most of it is blades being made\./],
     ['VW2: the patrol where a garrison stands', 'r2r-city-44', /A guard patrol passes and everyone steps aside\./],
   ]);

@@ -314,13 +314,13 @@
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the world",
+    "name": "Help: Magic",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Magic in the world",
+    "name": "Magic",
     "options": [
      "Yes",
      "No"
@@ -683,13 +683,13 @@
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the world",
+    "name": "Help: Magic",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "choices",
-    "name": "Magic in the world",
+    "name": "Magic",
     "options": [
      "Yes",
      "No"
@@ -3273,11 +3273,11 @@
     }
    },
    {
-    "act": "select Magic in the world = Yes",
+    "act": "select Magic = Yes",
     "request": {}
    },
    {
-    "act": "select Magic in the world = No",
+    "act": "select Magic = No",
     "request": {
      "priorityMagic": 0,
      "magicExists": false
@@ -27629,13 +27629,13 @@
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the world",
+    "name": "Help: Magic",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "select",
-    "name": "Magic in the world",
+    "name": "Magic",
     "options": [
      "Yes",
      "No"
@@ -28006,13 +28006,13 @@
    },
    {
     "kind": "button",
-    "name": "Help: Magic in the world",
+    "name": "Help: Magic",
     "text": "?",
     "expanded": "false"
    },
    {
     "kind": "choices",
-    "name": "Magic in the world",
+    "name": "Magic",
     "options": [
      "Yes",
      "No"
@@ -30604,11 +30604,11 @@
     }
    },
    {
-    "act": "select Magic in the world = Yes",
+    "act": "select Magic = Yes",
     "request": {}
    },
    {
-    "act": "select Magic in the world = No",
+    "act": "select Magic = No",
     "request": {
      "priorityMagic": 0,
      "magicExists": false

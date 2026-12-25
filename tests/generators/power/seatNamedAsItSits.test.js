@@ -48,7 +48,8 @@ const UNIT = /** @type {Array<[string, () => string, string, string]>} */ ([
   ['the landowners under a governorship', () => settled('Noble Governorship', 'Hereditary landowners whose land rights and military obligations are structurally embedded in governance here; the council works alongside them, not over them.'), 'the council works', 'the hall works alongside them'],
   ['council access under a mayor', () => settled('Town Mayor', 'The established merchants fund civic works and expect council access in return.'), 'council access', 'expect access to the hall in return.'],
   ['three level under a governorship', () => level('Noble Governorship'), 'every council vote', 'every decision has to be bargained for.'],
-  ['the thieves’ charity', () => thieves(), 'two charitable institutions', 'the guild gives openly to the poor'],
+  // RE-AIMED 2026-12-25: 'the guild gives openly' -> 'the criminals give openly', by 1eff59dd9 (a card names no guild where none stands)
+  ['the thieves’ charity', () => thieves(), 'two charitable institutions', 'the criminals give openly to the poor'],
   // KEEP (green before and after): under a council the council is named
   ['KEEP: the army under a council', () => settled('City Council', ARMY), 'the hall knows it', 'and the council knows it.'],
   ['KEEP: council access under a council', () => settled('Corrupt Council', 'The established merchants fund civic works and expect council access in return.'), 'access to the hall', 'expect council access in return.'],
@@ -70,7 +71,8 @@ const BIRTHS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-hamlet-146', 'fund the council', 'they set prices and fund the hall.'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): U6 closes the holder's claim at its own sentence, so the
   // merchants' claim ends at the civic works (was "expect access to the hall in return.")
-  ['r2r-town-117', 'council access', 'The established merchants fund civic works.'],
+  // RE-KEYED 2026-12-25: 'fund civic works.' -> the claim whole: the town's mayor holds the seat now and the merchants do not, so nothing closes it
+  ['r2r-town-117', 'council access', 'expect access to the hall in return.'],
   // RE-KEYED BY IDENTITY 2026-11-15 (TAIL-POWERS-B-4, P31 (4), a declared move): 18/16/15 cross a rung, so the third power takes
   // the band's own line in place of the level line. The lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the third
   // power is the seat's holder lit, so it takes U6's holder standing (was "They are always at the table, but cannot set their own terms.")

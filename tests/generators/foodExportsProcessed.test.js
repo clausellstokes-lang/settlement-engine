@@ -9,6 +9,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { FORTUNE_LAW_CONFIG_KEY, SIZE_RELATIVE_FORTUNE_LAW_VERSION } from '../../src/domain/fortune/fortuneLaw.js';
 import { ownFoodGoodsHeldByFoodRecord } from '../../src/domain/foodSurplus.js';
 
 const SHORT = { growsMoreThanEats: false, band: 'pressured' };
@@ -36,9 +37,13 @@ describe('exports on their seeds', () => {
     expect(exportsOf(12)).not.toContain('Mountain cheese'); // anchored: the line above proves the export list is read off the record, and the rule's executed twin above (SURPLUS keeps Mountain cheese) pins the member
   });
   it('soak1k-3: a town in famine exports no Baked goods, and keeps its salted fish', () => {
-    const list = exportsOf(3);
+    // RE-KEYED 2026-12-25: born under the law before the goods account (1a13ff4fbe): with the account a town in famine eats its catch (none of the seven such towns of the soak's
+    // first hundred sells salted fish), so the fish stands beside the refused bread only there; the town as born today sells no bread either
+    const list = birth(3, { [FORTUNE_LAW_CONFIG_KEY]: SIZE_RELATIVE_FORTUNE_LAW_VERSION }).settlement.economicState.primaryExports;
     expect(list).not.toContain('Baked goods'); // anchored: the next line pins the salted fish in this same list
     expect(list).toEqual(expect.arrayContaining(['Salted fish', 'Smoked seafood']));
+    expect(exportsOf(3).length).toBeGreaterThan(5);
+    expect(exportsOf(3)).not.toContain('Baked goods'); // anchored: the line above proves today's list is read
   });
   it('soak1k-5: an import-fed metropolis keeps its Preserved foods (the salt and wine trade)', () => {
     expect(exportsOf(5)).toContain('Preserved foods');

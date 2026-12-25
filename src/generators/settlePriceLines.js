@@ -8,7 +8,8 @@
  * It writes the record it is handed, and touches none that stores no prices. No randomness, no clock.
  * @enforced-by tests/domain/display/priceLines.test.js
  */
-import { pricedText, wantOnPrices } from '../domain/display/priceLines.js';
+import { pricedText } from '../domain/display/priceLines.js';
+import { wantOnPrices } from '../domain/display/wantOnPrices.js';
 import { pricesOf } from '../domain/facts/prices.js';
 
 /** @typedef {Record<string, any>} Rec */

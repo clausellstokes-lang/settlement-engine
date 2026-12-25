@@ -214,7 +214,7 @@ describe('osr-prominent-relationship — writer/reader key parity', () => {
     expect(prominentProse(NEVER_WRITTEN)).toBe('');
     // Negative control: the SAME accessors are live on the written shape, so the
     // three empties above measure exclusion, not a dead accessor.
-    expect(prominentPair(WRITTEN)).toBe('Halda Brenn & Wei Li');
+    expect(prominentPair(WRITTEN)).toBe('Halda Brenn and Wei Li');
     expect(prominentType(WRITTEN)).toBe('Quiet rivalry'); // RE-AIMED (row 711): the kind in sentence case where it is printed
     expect(prominentProse(WRITTEN)).toBe(WRITTEN.phrasing);
   });

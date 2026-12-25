@@ -2,9 +2,9 @@
   "schema": "wiring-census/1",
   "stamp": {
     "files": {
-      "src/domain/display/stateProse/generalStateProse.js": "606bc8d3b0e5113d38808ea36a5b76ee2efa5c281b1b8c91a0517189b7806418",
+      "src/domain/display/stateProse/generalStateProse.js": "fc863c979effc835e41612b698871611a0ddc7277c12ac1e05c1387ca5f48e77",
       "src/domain/display/stateProse/powerStateProse.js": "86b51b017085251aeb94778e4d5d23fc564c2bb5275971560d31007c1caa74b9",
-      "src/domain/display/stateProse/economyStateProse.js": "0e42cf0d36795c10b65e2491674737105cbe966d523b5ca2eb93248dc3f9f83d",
+      "src/domain/display/stateProse/economyStateProse.js": "811c1c114205843aa573eec0b30ff64a4fd52226ff6054103b31b841a0b6f125",
       "src/domain/display/stateProse/defenseStateProse.js": "df8b59035e8731050c432994d3c5776cecc4f0314ec386549d4e0893b7f26524",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1840
+    "producerIndexFiles": 1885
   },
   "totals": {
     "pools": 861,
@@ -49,12 +49,12 @@
     "objectClassed": 112,
     "mountedRows": 730,
     "absent": {
-      "measured": 602,
+      "measured": 606,
       "default": 3,
       "not-produced": 49,
       "method-call": 18
     },
-    "zeroK": 85,
+    "zeroK": 86,
     "kExecutable": 492,
     "kNotExecutable": 369,
     "branchGrainRows": 459,
@@ -12015,6 +12015,7 @@
       "lineDeclares": {
         "crisis: any": 4,
         "crisis: indebted": 1,
+        "food: ≥ secure": 1,
         "no crisis: hunger": 2,
         "no crisis: indebted": 2,
         "no crisis: threat": 2,
@@ -15459,6 +15460,7 @@
       "lineDeclares": {
         "hunger": 2,
         "no crisis": 1,
+        "no food surplus": 1,
         "no hunger": 8,
         "stores: < 12": 1,
         "stores: >= 12": 2
@@ -19853,7 +19855,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: under_siege": 1,
-        "critical import brought in": 3,
+        "critical import brought in": 5,
         "no crisis: under_siege": 8,
         "no critical import brought in": 1,
         "stores: < 6": 1
@@ -30682,14 +30684,16 @@
       ],
       "branchReads": [
         "readings.inst",
-        "readings.inst.hasBank"
+        "readings.inst.hasBank",
+        "settlement"
       ],
       "fieldsRead": [
         "readings.inst",
         "readings.inst.hasBank",
         "readings.inst.hasGuild",
         "readings.inst.hasMarket",
-        "readings.inst.hasMerchantGuild"
+        "readings.inst.hasMerchantGuild",
+        "settlement"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -30697,13 +30701,15 @@
       "rung": "literal",
       "reads": [
         "readings.inst",
-        "readings.inst.hasBank"
+        "readings.inst.hasBank",
+        "settlement"
       ],
       "readsGrain": "branch",
       "narrowed": false,
       "absent": {
         "readings.inst": "measured",
-        "readings.inst.hasBank": "measured"
+        "readings.inst.hasBank": "measured",
+        "settlement": "measured"
       },
       "covert": false,
       "objectClasses": [
@@ -30714,7 +30720,7 @@
         "overview.market"
       ],
       "attach": [],
-      "k": 1,
+      "k": 0,
       "rateBp": null,
       "departure": null,
       "source": {
@@ -30722,7 +30728,8 @@
         "kinds": [],
         "fields": {
           "readings.inst": "",
-          "readings.inst.hasBank": ""
+          "readings.inst.hasBank": "",
+          "settlement": ""
         },
         "holder": null,
         "holderReason": "no mapping row resolves any field this pool reads",
@@ -30766,14 +30773,16 @@
         "readings.inst",
         "readings.inst.hasBank",
         "readings.inst.hasGuild",
-        "readings.inst.hasMerchantGuild"
+        "readings.inst.hasMerchantGuild",
+        "settlement"
       ],
       "fieldsRead": [
         "readings.inst",
         "readings.inst.hasBank",
         "readings.inst.hasGuild",
         "readings.inst.hasMarket",
-        "readings.inst.hasMerchantGuild"
+        "readings.inst.hasMerchantGuild",
+        "settlement"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -30783,7 +30792,8 @@
         "readings.inst",
         "readings.inst.hasBank",
         "readings.inst.hasGuild",
-        "readings.inst.hasMerchantGuild"
+        "readings.inst.hasMerchantGuild",
+        "settlement"
       ],
       "readsGrain": "branch",
       "narrowed": false,
@@ -30791,7 +30801,8 @@
         "readings.inst": "measured",
         "readings.inst.hasBank": "measured",
         "readings.inst.hasGuild": "measured",
-        "readings.inst.hasMerchantGuild": "measured"
+        "readings.inst.hasMerchantGuild": "measured",
+        "settlement": "measured"
       },
       "covert": false,
       "objectClasses": [
@@ -30803,7 +30814,7 @@
         "overview.market"
       ],
       "attach": [],
-      "k": -1,
+      "k": -2,
       "rateBp": null,
       "departure": null,
       "source": {
@@ -30813,7 +30824,8 @@
           "readings.inst": "",
           "readings.inst.hasBank": "",
           "readings.inst.hasGuild": "",
-          "readings.inst.hasMerchantGuild": ""
+          "readings.inst.hasMerchantGuild": "",
+          "settlement": ""
         },
         "holder": null,
         "holderReason": "no mapping row resolves any field this pool reads",
@@ -30853,14 +30865,16 @@
         "readings.inst",
         "readings.inst.hasBank",
         "readings.inst.hasGuild",
-        "readings.inst.hasMerchantGuild"
+        "readings.inst.hasMerchantGuild",
+        "settlement"
       ],
       "fieldsRead": [
         "readings.inst",
         "readings.inst.hasBank",
         "readings.inst.hasGuild",
         "readings.inst.hasMarket",
-        "readings.inst.hasMerchantGuild"
+        "readings.inst.hasMerchantGuild",
+        "settlement"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -30870,7 +30884,8 @@
         "readings.inst",
         "readings.inst.hasBank",
         "readings.inst.hasGuild",
-        "readings.inst.hasMerchantGuild"
+        "readings.inst.hasMerchantGuild",
+        "settlement"
       ],
       "readsGrain": "branch",
       "narrowed": false,
@@ -30878,7 +30893,8 @@
         "readings.inst": "measured",
         "readings.inst.hasBank": "measured",
         "readings.inst.hasGuild": "measured",
-        "readings.inst.hasMerchantGuild": "measured"
+        "readings.inst.hasMerchantGuild": "measured",
+        "settlement": "measured"
       },
       "covert": false,
       "objectClasses": [
@@ -30890,7 +30906,7 @@
         "overview.market"
       ],
       "attach": [],
-      "k": -1,
+      "k": -2,
       "rateBp": null,
       "departure": null,
       "source": {
@@ -30900,7 +30916,8 @@
           "readings.inst": "",
           "readings.inst.hasBank": "",
           "readings.inst.hasGuild": "",
-          "readings.inst.hasMerchantGuild": ""
+          "readings.inst.hasMerchantGuild": "",
+          "settlement": ""
         },
         "holder": null,
         "holderReason": "no mapping row resolves any field this pool reads",
@@ -30940,14 +30957,16 @@
         "readings.inst.hasBank",
         "readings.inst.hasGuild",
         "readings.inst.hasMarket",
-        "readings.inst.hasMerchantGuild"
+        "readings.inst.hasMerchantGuild",
+        "settlement"
       ],
       "fieldsRead": [
         "readings.inst",
         "readings.inst.hasBank",
         "readings.inst.hasGuild",
         "readings.inst.hasMarket",
-        "readings.inst.hasMerchantGuild"
+        "readings.inst.hasMerchantGuild",
+        "settlement"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -30958,7 +30977,8 @@
         "readings.inst.hasBank",
         "readings.inst.hasGuild",
         "readings.inst.hasMarket",
-        "readings.inst.hasMerchantGuild"
+        "readings.inst.hasMerchantGuild",
+        "settlement"
       ],
       "readsGrain": "branch",
       "narrowed": false,
@@ -30967,7 +30987,8 @@
         "readings.inst.hasBank": "measured",
         "readings.inst.hasGuild": "measured",
         "readings.inst.hasMarket": "measured",
-        "readings.inst.hasMerchantGuild": "measured"
+        "readings.inst.hasMerchantGuild": "measured",
+        "settlement": "measured"
       },
       "covert": false,
       "objectClasses": [
@@ -30979,7 +31000,7 @@
         "overview.market"
       ],
       "attach": [],
-      "k": -2,
+      "k": -3,
       "rateBp": null,
       "departure": null,
       "source": {
@@ -30990,7 +31011,8 @@
           "readings.inst.hasBank": "",
           "readings.inst.hasGuild": "",
           "readings.inst.hasMarket": "",
-          "readings.inst.hasMerchantGuild": ""
+          "readings.inst.hasMerchantGuild": "",
+          "settlement": ""
         },
         "holder": null,
         "holderReason": "no mapping row resolves any field this pool reads",
@@ -31067,6 +31089,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: under_siege": 1,
+        "grain": 1,
         "no crisis: famine": 1,
         "no crisis: under_siege": 4
       },
@@ -55020,7 +55043,7 @@
       "name": "INSTITUTION_DESC_VARIANTS",
       "drawKind": "H",
       "drawSite": "assembleInstitutions.js:65 shipFreeDesc + :1004 kernel/proseHash.js pickVariant over [catalogDesc, ...variants]",
-      "lines": 1156,
+      "lines": 1162,
       "declares": [],
       "lineDeclares": {
         "church": 2,
@@ -55028,16 +55051,15 @@
         "colour": 714,
         "crisis: famine": 3,
         "crisis: occupied": 1,
-        "crisis: under_siege": 25,
+        "crisis: under_siege": 29,
         "garrison": 6,
         "gate": 4,
         "guild": 25,
         "institution: bank": 6,
         "institution: docks": 6,
-        "institution: mine": 6,
         "institution: smith": 6,
-        "institution: tavern": 6,
-        "magic": 4,
+        "institution: tavern": 14,
+        "magic": 6,
         "market": 23,
         "mercenary": 10,
         "navigable": 8,
@@ -55046,12 +55068,12 @@
         "no coast": 4,
         "no crisis: famine": 3,
         "no crisis: occupied": 1,
-        "no crisis: under_siege": 37,
+        "no crisis: under_siege": 41,
         "no garrison": 2,
         "no institution: bank": 6,
         "no institution: docks": 6,
         "no institution: tavern": 4,
-        "no magic": 4,
+        "no magic": 6,
         "no navigable": 6,
         "no need not brought in: silk": 4,
         "no need not brought in: spice": 4,
@@ -55074,7 +55096,7 @@
         "walls": 8,
         "watch": 7
       },
-      "undeclared": 126,
+      "undeclared": 120,
       "crisisScoped": false
     },
     {
@@ -59326,6 +59348,15 @@
         "modifierMounts": []
       },
       {
+        "field": "settlement",
+        "mountsSpine": 1,
+        "mountsModifier": 0,
+        "spineTabs": [
+          "overview"
+        ],
+        "modifierMounts": []
+      },
+      {
         "field": "settlement.config",
         "mountsSpine": 1,
         "mountsModifier": 17,
@@ -60053,9 +60084,9 @@
     {
       "block": "DS-GEN-13",
       "spines": 9,
-      "facts": 9,
+      "facts": 10,
       "spinesReachedBp": 10000,
-      "meanReachBp": 6420
+      "meanReachBp": 6333
     },
     {
       "block": "DS-GEN-14",
@@ -62767,9 +62798,9 @@
     {
       "block": "DS-GEN-13",
       "spines": 9,
-      "facts": 9,
+      "facts": 10,
       "spinesReachedBp": 10000,
-      "meanReachBp": 6420,
+      "meanReachBp": 6333,
       "byFact": [
         {
           "field": "readings",
@@ -62865,6 +62896,16 @@
             "COMMERCE: a merchant guild, no bank",
             "COMMERCE: craft guilds, no merchant guild",
             "COMMERCE: a market, no guild",
+            "WAREHOUSES"
+          ]
+        },
+        {
+          "field": "settlement",
+          "attach": [
+            "MARKET-OPEN",
+            "MARKET-NARROW",
+            "ENTREPOT",
+            "NO-MARKET",
             "WAREHOUSES"
           ]
         }
@@ -64256,7 +64297,7 @@
     }
   ],
   "factBudget": {
-    "zeroK": 85,
+    "zeroK": 86,
     "executable": 492,
     "notExecutable": 369,
     "byBlock": [
@@ -64275,17 +64316,17 @@
         }
       ],
       [
+        "DS-GEN-13",
+        {
+          "zeroK": 8,
+          "spines": 9
+        }
+      ],
+      [
         "DS-ECO-2",
         {
           "zeroK": 7,
           "spines": 7
-        }
-      ],
-      [
-        "DS-GEN-13",
-        {
-          "zeroK": 7,
-          "spines": 9
         }
       ],
       [
@@ -64665,23 +64706,23 @@
       ],
       [
         -3,
-        2
+        3
       ],
       [
         -2,
-        18
+        19
       ],
       [
         -1,
-        18
+        16
       ],
       [
         0,
-        43
+        44
       ],
       [
         1,
-        102
+        101
       ],
       [
         2,
@@ -64691,7 +64732,7 @@
   },
   "grains": {
     "branch": {
-      "zeroK": 85,
+      "zeroK": 86,
       "executable": 492,
       "notExecutable": 369,
       "histogram": [
@@ -64713,23 +64754,23 @@
         ],
         [
           -3,
-          2
+          3
         ],
         [
           -2,
-          18
+          19
         ],
         [
           -1,
-          18
+          16
         ],
         [
           0,
-          43
+          44
         ],
         [
           1,
-          102
+          101
         ],
         [
           2,
@@ -64757,7 +64798,7 @@
         "DS-SUP-2",
         "DS-WAR-3"
       ],
-      "readPaths": 850,
+      "readPaths": 854,
       "modifierEligibleFactsByTab": [
         [
           "economics",
@@ -64831,8 +64872,12 @@
           13
         ],
         [
+          -3,
+          4
+        ],
+        [
           -2,
-          22
+          18
         ],
         [
           -1,
@@ -64875,7 +64920,7 @@
         "DS-SUP-2",
         "DS-WAR-3"
       ],
-      "readPaths": 1151,
+      "readPaths": 1155,
       "modifierEligibleFactsByTab": [
         [
           "economics",
@@ -65275,7 +65320,7 @@
       "fields": {
         "LICENSED": 233,
         "OFFICE": 5,
-        "SOURCE-UNRESOLVED": 856
+        "SOURCE-UNRESOLVED": 860
       },
       "byKind": [
         [
@@ -65320,7 +65365,7 @@
         ]
       ],
       "unresolvedGrounds": {
-        "no-mapping": 856,
+        "no-mapping": 860,
         "no-institution-in-roster": 0
       },
       "twoSourceRows": 10,
@@ -66711,7 +66756,7 @@
       "leafBoth": 0,
       "leafEither": 3,
       "leafRows": [],
-      "deskRoots": 110,
+      "deskRoots": 111,
       "deskSegments": 278
     }
   },

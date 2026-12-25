@@ -130,14 +130,14 @@ describe('SettlementCard — AUDIT-2.2 frozen-card read-only export', () => {
     render(<SettlementCard s={frozenSave} {...baseProps} currentCampaignId={null} canReactivate={false} />);
     expect(screen.getByRole('button', { name: /export pdf/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /reactivate/i })).toBeTruthy();
-    // The frozen export is NOT the simulation-resuming Open action.
-    expect(screen.queryByRole('button', { name: /open ashfen/i })).toBeNull();
+    // The frozen export is NOT the simulation-resuming Visit action (the word was Open until LAST LOOKS; neither stands here).
+    expect(screen.queryByRole('button', { name: /(open|visit) ashfen/i })).toBeNull();
   });
 
-  it('an active card shows Open, never the frozen Export affordance', () => {
+  it('an active card shows Visit, never the frozen Export affordance', () => {
     const activeSave = { ...frozenSave, id: 's-active', accessState: 'active' };
     render(<SettlementCard s={activeSave} {...baseProps} currentCampaignId={null} />);
-    expect(screen.getByRole('button', { name: /open ashfen/i })).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /visit ashfen/i }).length).toBeGreaterThan(0);
     expect(screen.queryByRole('button', { name: /export pdf/i })).toBeNull();
   });
 });

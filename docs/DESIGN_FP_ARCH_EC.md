@@ -312,7 +312,7 @@ banded; no float reaches a surface; the AI is a bucketing clerk.
 - **The birth-door class:** `NEW_CAMPAIGN_SIMULATION_PRESET_ID = null` — a
   campaign born through "new campaign" carries NO virtual key; the commodity
   layer is dark there even though `presetId` infers `realistic_regional`
-  (`simulationRules.js:31`, `:1552-1558`; `campaignImportedCreation.js:57`).
+  (`simulationRules.js:31`, `:1552-1558`; `campaignImportedCreation.js :: createNewCampaignWorldState`).
   Every EC soak fixture states WHICH door it was born through. Lighting the door
   is OD-EC-5.
 - **The route-lifecycle latent cut:** lighting `routeLifecycleEnabled` with

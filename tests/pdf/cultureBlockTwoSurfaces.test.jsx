@@ -82,8 +82,14 @@ describe('the culture block of the PDF and the journal (EXPORTS-B24 · B2)', () 
     }), 'a small place prints no raw row and no generated notes, and its scope line is the tab\'s');
   }, 180000);
 
-  test('r2r-town-6, a town under an Arcane Council: the lordly-court row is not printed; its admitted rows are', () => {
-    const town = birth720('r2r-town-6');
+  test('r2r-town-6, a town no lord rules: the lordly-court row is not printed; its admitted rows are', () => {
+    // RE-CAST 2026-12-25: a birth deals that row only where a lord rules since 42af2fc9ea (none of r2r-town-0..149 holds it otherwise), so the case is a town
+    // saved before: today's birth of the same town, holding the row as its record did. The row is read off r2r-town-87, which a lord rules and which prints it.
+    const lordly = birth720('r2r-town-87');
+    expect(printed(lordly).rawRows, 'anchored: where a lord rules the row prints').toContain('civicPattern');
+    const born = birth720('r2r-town-6');
+    expect(born.culturalIdentity.civicPattern, 'a birth deals it no more').not.toMatch(/lord/); // anchored: the next line but one reads the same field
+    const town = { ...born, culturalIdentity: { ...born.culturalIdentity, civicPattern: lordly.culturalIdentity.civicPattern } };
     expect(town.culturalIdentity.civicPattern, 'anchored: the row that declares ruler: lord').toMatch(/^A lordly court/);
     const p = printed(town);
     expectAbsentWithAnchor(p.rawRows, 'civicPattern', 'builtForm');

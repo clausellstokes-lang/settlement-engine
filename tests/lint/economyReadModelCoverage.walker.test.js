@@ -187,8 +187,6 @@ const FROZEN_DEFERRED = {
     'Reads `economicState.safetyProfile.flags` ONLY, in `faithDeskReadings` (the FaithTab readings EXTRACTED so the tab and the public prose composer derive them once): the birth-time faith stress flags that choose DS-FTH-4\'s temple-ground pool. A flag is a fact of the faith, not an economy tally; the module prints no prosperity, chain, service or output figure, so it owns no freshness claim. RE-KEYED BY CAUSE: this is FaithTab.jsx\'s former entry (W4 PEOPLE, DS-FTH-4\'s mount at faith.templeGround, 86c893cc8); FaithTab no longer reads the record itself.',
   // SubstrateTab.jsx left (row 1501, 2026-12-22): its one read, the food record through offersFoodSurplus, moved with the
   // rows to domain/display/foundationRowsShown.js, outside the scanned roots; still a band word, never a tally.
-  'src/components/new/tabs/magicView.js':
-    'Reads `economicState.activeChains[].magicNote` ONLY (MagicTab.jsx\'s former entry: its reads moved unchanged into its view, LOOK SYSTEMS 1), to list the chain notes under the generation-frozen `magicDependency` record that moved here from ViabilityTab (UX consolidation 2026-10-30, RULINGS-T2 T2-15). Those notes are frozen with the record, the block they sit in is stamped "as judged at the first survey" on the page, and nothing in it is a tally, so it owns no freshness claim of its own.',
   'src/components/map/heraldRegister.js':
     'Gazetteer register rows: prosperity is banded into ONE word inside a glance sentence ("A prosperous town, at peace") — a register makes no freshness claim, and every row entity-links straight into the settlement dossier where the COVERED surfaces own the note. A second note per roster row would be noise, not honesty.',
   'src/components/map/HeraldGazetteer.jsx':
@@ -198,6 +196,8 @@ const FROZEN_DEFERRED = {
   // 2026-12-23 (RUN 13; ee73527b65): the developer page's words.
   'src/components/admin/usage/usageMath.js':
     'The label of one field in a table of names (`prosperity: \'Prosperity\'`): the staff\'s page counts how often each choice of the forge was taken, over all settlements; it opens no settlement and prints no settlement\'s economy, so nothing in it can have aged.',
+  'src/components/admin/usage/valueNames.js':
+    'The label of one field in a table of names (`prosperity: \'Prosperity\'`), as in usageMath.js above: plain names for the codes the staff\'s page counts, over all settlements; it opens no settlement, so nothing in it can have aged.',
   // 2026-12-22, FIVE FILES NEWER THAN THIS LIST, each read opened.
   'src/components/contentStudio/ContentSampleReceipt.jsx':
     'The label of one figure in a table of names (`prosperity: \'Prosperity\'`): the receipt prints the before and the after of a SAMPLE forged a moment ago to test custom content, never a saved settlement\'s economy, so nothing in it can have aged.',

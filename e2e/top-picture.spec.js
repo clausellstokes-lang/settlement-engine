@@ -79,7 +79,7 @@ test('the desk: a pull at the top takes the sheet out of the window and shows th
   await watch(page);
   await wheelUp(page);
   await expect.poll(async () => (await far(page)).clear).toBeGreaterThan(0.99);
-  // the picture is all but clear some pixels before the sheet has gone its whole way: that end is waited for too
+  // the furthest it goes, asked until it is there: a picture at 0.99 is still a few pixels short of its end
   await expect.poll(async () => (await far(page)).slide, 'the sheet\'s head at the window\'s foot').toBeGreaterThan(DESK.viewport.height - 5);
   await expect.poll(() => read(page), { timeout: 5000, intervals: [100] }).toEqual(before);
   const end = await far(page);
