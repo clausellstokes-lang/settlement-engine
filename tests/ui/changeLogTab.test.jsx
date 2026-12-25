@@ -75,7 +75,7 @@ afterEach(cleanup);
 describe('the page', () => {
   it('says what it is, holds its dates and its kinds, and lists by day, newest first, to the settlement\'s creation', async () => {
     await draw({ save: save() });
-    expect(screen.getByText('Every change to this settlement, newest first. Only you see it.')).toBeTruthy();
+    expect(screen.getByText('Every change to this settlement, newest first. Off the record.')).toBeTruthy(); // the clerk's words, as on every page of the dossier (copy/offTheRecord.js)
     const [from, to] = /** @type {HTMLInputElement[]} */ ([screen.getByLabelText('From'), screen.getByLabelText('To')]);
     const today = new Date();
     expect([from.type, from.value, to.type, to.value]).toEqual(['date', '2026-12-01', 'date', `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`]);
