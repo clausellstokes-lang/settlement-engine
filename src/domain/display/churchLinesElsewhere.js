@@ -23,7 +23,7 @@
 import { churchNameHeld, churchWordsHeld, inWorshipWords, worshipHouseWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; import { LINES_SAID_ANEW, lineSaidAnew } from './linesSaidAnew.js'; // QUILLS 1: a maker's own words as written
 import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
-import { factsOf } from '../facts/factsOf.js';
+import { factsOf } from '../facts/factsOf.js'; import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { INCOME_DISPLAY_NAMES } from './incomeDisplayName.js';
 import { HOUSE_LABEL_WORDS, earlierPrintedNames, institutionEarlierLabel, institutionHouseLabel } from './institutionDisplayName.js';
 // THE NAMES' SEAM (SOUTH ASIAN BUILD 3; the chair's N-17 point 8 (b)): the door's table, the lines a renamed house needs and
@@ -32,7 +32,6 @@ import { HOUSE_NAMES_BY_CULTURE } from '../../data/houseNamesByCulture.js';
 import { HOUSE_NAME_LINES_BY_CULTURE } from '../../data/houseNameLinesByCulture.js';
 import { HOUSE_ROLE_WORDS_BY_CULTURE } from '../../data/houseRoleWordsByCulture.js';
 import { RITE_LINES } from '../../data/riteLines.js';
-import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 export { HOUSE_NAMES_BY_CULTURE };
 
@@ -289,8 +288,7 @@ const VILLAGE_OFFICES = Object.freeze(['Citizen militia', 'Village headman']);
 function namedByItsMaker(instOrName, record) {
   const stored = storedNameOf(instOrName);
   if (!VILLAGE_OFFICES.includes(stored)) return true;
-  const roster = /** @type {{ institutions?: unknown } | null | undefined} */ (record)?.institutions;
-  const row = instOrName && typeof instOrName === 'object' ? instOrName : Array.isArray(roster) ? roster.find((h) => h?.name === stored) : null;
+  const row = instOrName && typeof instOrName === 'object' ? instOrName : liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).find((one) => /** @type {{ name?: unknown } | null} */ (one)?.name === stored);
   const h = /** @type {{ source?: unknown, isCustom?: unknown, custom?: unknown } | null | undefined} */ (row);
   return h?.source === 'custom' || h?.isCustom === true || h?.custom === true;
 }

@@ -102,6 +102,7 @@ export const CALM_FACTS_ADMIT_ALL = Object.freeze({
   // the prices (`prices.js`): every presence holds here, so each ware is on every side at once
   prices: Object.freeze({ dear: PRICE_WARE_WORDS, veryDear: PRICE_WARE_WORDS, cheap: PRICE_WARE_WORDS, dearFood: true, dearAny: true, steady: true }),
   growsMoreThanEats: true,
+  foodBroughtIn: true,
   legitimacyCrisis: true,
   orderForce: Object.freeze(Object.fromEntries(ORDER_FORCE_WORDS.map((k) => [k, true]))),
   tradeAtWork: () => true,

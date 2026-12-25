@@ -34,13 +34,15 @@ function censusBirth(seed) {
 // of 16, 13%, the writer's true gap), so it moves to KEEP.
 // RECORDED AGAIN 2026-12-23 (RUN 17; 3d53e4737e what stands where, 967fc90e9b what a place sells and buys): both homes still print one figure, and it
 // moved with the houses and the stores: succession_void-metropolis-3 old 2034, new 6330; wartime-metropolis-2 old 20281, new 20519
+// RECORDED AGAIN 2026-12-25: a year has one harvest luck (7277e8227d) and the harvest follows the grain land (83840ab7b7); both homes still print one figure:
+// succession_void-metropolis-3 6330 -> 2034, wartime-metropolis-2 20519 -> 29209, city-20 1033 -> 690, under_siege-town-3 3202 -> 3331
 const R3_GONE = [
-  ['r2s-succession_void-metropolis-3', 6330, 0],
-  ['r2s-wartime-metropolis-2', 20519, 19232],
+  ['r2s-succession_void-metropolis-3', 2034, 0],
+  ['r2s-wartime-metropolis-2', 29209, 19232],
   ['r2s-under_siege-hamlet-2', 65, 66],
 ];
 /** R3: [seed, the shortfall both homes already shared] */
-const R3_KEEP = [['r2r-city-20', 1033], ['r2s-under_siege-town-3', 3202], ['r2r-thorp-32', 2]];
+const R3_KEEP = [['r2r-city-20', 690], ['r2s-under_siege-town-3', 3331], ['r2r-thorp-32', 2]];
 
 /** R2: [seed, the capture the row must now read, the row's old share at the base] */
 const R2_GONE = [['r2s-slave_revolt-metropolis-3', 39, 16], ['r2s-under_siege-metropolis-3', 45, 18], ['r2r-city-17', 18, 9], ['r2r-city-19', 19, 11]];
