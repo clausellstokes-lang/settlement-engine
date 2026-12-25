@@ -2,7 +2,7 @@
   "schema": "wiring-census/1",
   "stamp": {
     "files": {
-      "src/domain/display/stateProse/generalStateProse.js": "fc863c979effc835e41612b698871611a0ddc7277c12ac1e05c1387ca5f48e77",
+      "src/domain/display/stateProse/generalStateProse.js": "778418cb7eb37987f3f14863fda8b43dffcef24b2e3c6e91b60b5a8fd4bc7f25",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
       "src/domain/display/stateProse/economyStateProse.js": "5dd84403e69b5a4bee79535ee63ab4f16d9148dc6270da03bed33ac2b0e2ab65",
       "src/domain/display/stateProse/defenseStateProse.js": "df8b59035e8731050c432994d3c5776cecc4f0314ec386549d4e0893b7f26524",
