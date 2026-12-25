@@ -47,7 +47,25 @@ No birth moves: thirty-eight births laid side by side with the start commit are 
 
 ## What is red and why
 
-{RED}
+Every test file that names a file of this lane, and the scans of tests/lint, tests/architecture and tests/build, were laid beside the start commit with the joined copy in it,
+test name by test name and message by message. What is not named here is red there with the same words.
+
+Tests set to the new truth, each with its reason on the line:
+
+- tests/domain/voices/voicePlan.test.js: a power's card quotes its own (four cases), nobody in a crisis watches it (two), a bath-keeper's witness moved to
+  another village, a chain of moved speakers is held by a mouth and the tab's cap, and the groups of families are two more.
+- tests/domain/voices/voicesLiarKind.test.js: the rookery is a house of secrets. tests/data/voicesLines.test.js: eleven lines and one pool more.
+- tests/domain/rumors/rumourEdits.test.js: its witness is a rumour of a tie, no dead wrong one.
+- tests/domain/display/powerSays.test.js, tests/property/powerSaysForge.test.js, tests/helpers/powerSaysStandIn.js: the cell `raised`, and a line said for the pyre.
+
+For the chair to close, the lane has not touched them:
+
+- tests/lint/stablePickIds.walker.test.js: the eleven new lines of saidLines.js are to be banked by its door (seat-doubted 6 to 8, seat-captured 6 to 8,
+  guild-ordinary 1 to 5).
+- tests/lint/observedShapeReaders.walker.test.js: one row more, `dmNotes` in src/domain/rumors/townRumors.js (whether the maker wrote on a rumour).
+- tests/lint/sovereigntyLightingContract.walker.test.js: the count of the files moves by the new ones.
+- supabase/functions/_shared/engineBundle.js is older than the source, as on the join lane.
+- No golden is moved by this lane: the births are the same. A recorded page model may hold the old words of a quote or of what a power says; words only.
 
 ## How to run the proof again
 

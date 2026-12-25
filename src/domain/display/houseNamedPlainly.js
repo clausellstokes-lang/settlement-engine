@@ -8,11 +8,10 @@ import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { institutionHouseLabelShownIn } from './institutionDisplayNameShown.js';
 
 /**
- * @param {unknown} instOrName the house, or its raw name @param {Parameters<typeof institutionHouseLabelShownIn>[1]} record the record the page is handed
+ * @param {string} name the house's stored name @param {Parameters<typeof institutionHouseLabelShownIn>[1]} record the record the page is handed
  * @returns {string}
  */
-export function houseNamedPlainly(instOrName, record) {
-  const label = institutionHouseLabelShownIn(instOrName, record);
-  const name = typeof instOrName === 'string' ? instOrName : String(/** @type {{ name?: unknown } | null} */ (instOrName)?.name ?? '');
+export function houseNamedPlainly(name, record) {
+  const label = institutionHouseLabelShownIn(name, record);
   return catalogIdForName(name) ? label.replace(/\s*\([^)]*\)\s*$/, '').trim() || label : label;
 }

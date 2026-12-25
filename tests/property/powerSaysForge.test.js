@@ -42,7 +42,8 @@ describe('300 forged settlements', () => {
       for (const [name, rows] of says) {
         expect(rows.slice(2).map((r) => r.of), `${name} speaks of every other, the ruler first`).toEqual(listed.filter((other) => other !== name));
         expect(rows.slice(0, 2).map((r) => r.about)).toEqual(['self', 'place']);
-        for (const r of rows) for (const { speaker, of, cell } of r.from) expect((of ? LINES[speaker].pairs[of] : LINES[speaker].rest)[cell].some((line) => r.text.includes(line.replaceAll('{place}', thorpePrinted(placeWordOf(s))))), `${name} of ${r.of}: its cell`).toBe(true);
+        for (const r of rows) for (const { speaker, of, cell } of r.from) expect((of ? LINES[speaker].pairs[of] : LINES[speaker].rest)[cell].flatMap((line) => [line, LINES[speaker].burned?.[line] ?? line]) // 2026-12-25 (round 1): a line of graves is said another way where the dead are burned
+          .some((line) => r.text.includes(line.replaceAll('{place}', thorpePrinted(placeWordOf(s))))), `${name} of ${r.of}: its cell`).toBe(true);
         for (const r of rows) expect(/\w/.test(r.text) && !/[{}]|undefined|null/.test(r.text), `${name} of ${r.of}: ${r.text}`).toBe(true);
         rowsRead += rows.length;
       }

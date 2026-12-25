@@ -768,7 +768,8 @@ describe('V-9 (11): the reader\'s four surviving mutants, each held by its own c
   });
   // (d) the liar's ways by the house's family, as data (a widening reds), and a beast trainers' front: the other-front line
   it('(d) FAMILY_GROUPS as data, and C dp-city-30\'s beast trainers tell an other-front lie, never a yard\'s', () => {
-    expect(FAMILY_GROUPS).toEqual({ office: ['hall', 'watch'], faith: ['temple', 'care', 'learning'], trade: ['market', 'inn', 'workshop', 'grain', 'pit', 'water'] });
+    // 2026-12-25 (round 1): two groups more, for the lines of a guild's head and for who speaks of the soldiers
+    expect(FAMILY_GROUPS).toEqual({ office: ['hall', 'watch'], handed: ['market', 'workshop'], arms: ['watch'], faith: ['temple', 'care', 'learning'], trade: ['market', 'inn', 'workshop', 'grain', 'pit', 'water'] });
     const q = liarQuote(voicePlanOf(generateBorn('dp-city-30', 'city'), { audience: OWNER_AUDIENCE }));
     expect(`${q?.kind}:${q?.id}`).toBe('institution:beast_trainers');
     expect(q?.lineId).toMatch(/^LIE\.front\.other\./);

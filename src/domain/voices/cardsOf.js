@@ -33,7 +33,7 @@
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/voices/voicePlan.test.js
  */
-import { SILENT_FAMILIES, houseFamilyOf } from './houseFamily.js';
+import { FAMILY_GROUPS, SILENT_FAMILIES, houseFamilyOf } from './houseFamily.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { coupContenders, coupRiskLabel } from '../rulingPowerCoup.js';
 import { isSeatVacant } from '../people/seatKeeper.js';
@@ -88,7 +88,7 @@ const LINES_OF_ANOTHER = Object.freeze(/** @type {ReadonlyArray<readonly [string
   ['guild', /merchant guilds?|craft guilds?|banking|international trade center|warehouse|auction house|\bmint\b|assay office|caravan masters' exchange/i],
 ]));
 /** @param {string} family @param {unknown} name the house's catalogue name @returns {string} the family whose lines its people speak */
-const linesFamilyOf = (family, name) => (family === 'market' || family === 'workshop' ? LINES_OF_ANOTHER.find(([, re]) => re.test(str(name)))?.[0] : null) ?? family;
+const linesFamilyOf = (family, name) => (FAMILY_GROUPS.handed.includes(family) ? LINES_OF_ANOTHER.find(([, re]) => re.test(str(name)))?.[0] : null) ?? family;
 
 /**
  * WHO IS IN A CRISIS IS NO BYSTANDER OF IT (round 1, class 15): the pools of these groups speak as one who watches ("I say good morning to all of
@@ -261,7 +261,7 @@ export function cardsOf(settlement, options = {}) {
   };
   // the people of a power that a crisis raised of its own are never its bystanders; in a war "the soldiers" are not named by one of them
   const ofRaised = inPower((f) => [f.faction, f.name, ...(Array.isArray(f.formerNames) ? f.formerNames : [])].some(raisedByCrisis));
-  const underArms = new Set([...inPower((f) => str(f.category) === 'military'), ...npcs.filter((n) => houseFamilyOf(instByName.get(cardHouseOf(n) || '') || null) === 'watch').map((n) => str(n.id))]);
+  const underArms = new Set([...inPower((f) => str(f.category) === 'military'), ...npcs.filter((n) => FAMILY_GROUPS.arms.includes(houseFamilyOf(instByName.get(cardHouseOf(n) || '') || null) || '')).map((n) => str(n.id))]);
   /** Everyone who is in some crisis here, by id. @type {Set<string>} */
   const inTheQuarrel = new Set(ofRaised);
   // who rules speaks for no other power: on the card of one that does not hold the seat they are no mouth (seat/rulerOfOnePower.js)

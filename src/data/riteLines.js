@@ -34,7 +34,7 @@ export const RITE_LINES = Object.freeze(/** @type {Array<[RegExp, string]>} */ (
   [/\bThe grave of one founder has been defaced\b/g, 'The memorial stone of one founder has been defaced'],
   [/\bA grave opened for a new burial was already occupied\. Somebody sold the plot twice\./g, 'Two families came to set a stone in the same place. Somebody sold it twice.'],
   // the way in
-  [/\bmarks where the plague dead were buried\b/g, 'marks where the plague dead were burned'],
+  [/\bdead were buried, and people walk around it\b/g, 'dead were burned, and people walk around it'],
   [/\bFresh earth marks a row of graves at the edge of (.+?), all dug in the same week\. The people who dug them still glance at the treeline while they work\./g, 'Fresh ash marks a row of pyres at the edge of $1, all built in the same week. The people who built them still glance at the treeline while they work.'],
   [/\bRecent graves lie along the road to (.+?) in neat rows, unmarked but tended\./g, 'New memorial stones stand along the road to $1 in neat rows, with no names on them but tended.'],
   [/\bThe dead of (.+?) are buried in two rows now, the old faith's and the new\. Whoever digs the graves digs both, and is careful not to say which they prefer\./g, 'The dead of $1 are burned on two grounds now, the old faith\'s and the new. Whoever builds the pyres builds both, and is careful not to say which they prefer.'],
@@ -47,7 +47,7 @@ export const RITE_LINES = Object.freeze(/** @type {Array<[RegExp, string]>} */ (
   [/\b([Mm])ore are buried here than born\b/g, '$1ore die here than are born'],
   [/\bmore of its people are buried than born\b/g, 'more of its people die than are born'],
   [/\bmedicine and graves cost\b/g, 'medicine and firewood for the pyres cost'],
-  [/\bthe town will bury many\b/g, 'the town will lose many'],
+  [/\bone bad sickness and the (\w+) will bury many\b/g, 'one bad sickness and the $1 will lose many'],
   [/\bin who is buried where\b/g, 'in whose stone stands where'],
   [/\bis counted in graves a season later\b/g, 'is counted in pyres a season later'],
   // a quote on a card

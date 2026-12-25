@@ -35,7 +35,10 @@ const LIKE = Object.freeze({
 /** Those whose card says they sell, and who hand nobody a measure of anything: `workOf.js` reads them as traders for the ties' sake. */
 const NO_COUNTER = /^the (?:circle-keeper|librarian|chronicler|dream-keeper|golem-master|necromancer-overseer|skydock master|planar factor|master of the hunt|dragon|camp (?:overseer|foreman)|ferry keeper|ferryman|boat-master|boat-headman|barge master|wharfinger|thatcher|nominal owner)\b/i;
 /** Those who keep a house and take in no goods there. */
-const NO_GOODS = /^the (?:circle-keeper|librarian|chronicler|dream-keeper|dragon|midwife|healer|sage|fortune teller|musician|college master|guild archmage|wizard|head shepherd|camp (?:overseer|foreman)|charter master|senior charter master|banker)\b/i;
+const NO_GOODS = /^the (?:circle-keeper|librarian|chronicler|dream-keeper|dragon|midwife|healer|sage|fortune teller|musician|college master|head shepherd|camp (?:overseer|foreman)|charter master|senior charter master|banker)\b/i;
+
+/** The same, of those who work magic at home: a row of its own, so no alternation mixes their words with the others'. */
+const NO_GOODS_EITHER = /^the (?:guild archmage|wizard)\b/i;
 
 /** Whether the trade of a person admits the tale at all. @param {Rec} npc @param {string} matter @returns {boolean} */
 function tradeAdmits(npc, matter) {
@@ -45,7 +48,7 @@ function tradeAdmits(npc, matter) {
   const house = /** @type {Rec | undefined} */ (npc.institution)?.kind === 'house';
   if (!house) return false;
   return matter === 'short-weight' ? !NO_COUNTER.test(title) && (sellsWares(npc) || isOfWork(npc, 'drink') || isOfWork(npc, 'baking'))
-    : !NO_GOODS.test(title) && hasCustomers(npc);
+    : !NO_GOODS.test(title) && !NO_GOODS_EITHER.test(title) && hasCustomers(npc);
 }
 
 /** A tie nobody is told of: one's handler, or a dealing with those outside the law. @param {Rec} t @returns {boolean} */

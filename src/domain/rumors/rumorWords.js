@@ -84,7 +84,7 @@ const ONE_GAINER = Object.freeze(['RUM.tell.trouble.2', 'RUM.tell.trouble.4']);
 /**
  * Whether what a telling says of a rumour can stand beside the rest of the record: "everyone is worse off except" is said of a trouble that
  * exactly one power gains by, whatever the rumour's kind, so that the words stay blind to it.
- * @param {Record<string, unknown>} s @param {Record<string, any>} r @returns {(line: { id: string }) => boolean}
+ * @param {Record<string, unknown>} s @param {{ trouble?: unknown }} r @returns {(line: { id: string }) => boolean}
  */
 const fitsTheStakes = (s, r) => ({ id }) => !ONE_GAINER.includes(id) || gainersOf(s, str(r.trouble)).size === 1;
 /** Whether a teller is met at the house where the rumour is heard. @param {string} place the house's own name, '' for nowhere @returns {(line: { id: string }) => boolean} */
@@ -238,7 +238,7 @@ function tell(s, r, said) {
   const { kind, so } = soOf(s, r, fill, toldLine);
   const card = /** @type {{ kind: string, id: string }} */ (r.card);
   const cardName = card.kind === 'person' ? person(card.id) : card.kind === 'power' ? str(card.id)
-    : card.kind === 'house' ? houseNamedPlainly(houseOf(card.id) || str(card.id), s) : capital(good);
+    : card.kind === 'house' ? houseNamedPlainly(str(rec(houseOf(card.id))?.name) || str(card.id), s) : capital(good);
   return { id: str(r.id), telling, heard, kind, so, card: { tab: label(`card.${card.kind}`), name: str(cardName) } };
 }
 
@@ -529,7 +529,10 @@ export function readyRumoursOf(s, id = '') {
   const ownPool = own ? RUMOR_LINES[rumorFrameOf(s, own)?.pool || ''] || [] : [];
   const ownTruth = (/** @type {number} */ line) => (own ? truthOf(own, fillOf(s, own).fill, ownPool[line]?.id) : '');
   /** @type {Array<{ words: string, truth: string, line?: number }>} */
-  const out = readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text)) && (!own || !ownPool[l.line] || fitsTheStakes(s, own)(ownPool[l.line]))).map((l) => ({ words: l.text, truth: ownTruth(l.line), line: l.line }));
+  const every = readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text))).map((l) => ({ words: l.text, truth: ownTruth(l.line), line: l.line }));
+  const fitsOwn = own ? fitsTheStakes(s, own) : () => true;
+  /** @type {Array<{ words: string, truth: string, line?: number }>} */
+  const out = every.filter(({ line }) => !ownPool[line] || fitsOwn(ownPool[line]));
   // a matter some rumour of the set tells: every fact of it stands in that rumour
   const tells = (/** @type {Record<string, any>} */ held) => set.some((r) => Object.entries(held).every(([k, v]) => sameJson(/** @type {Record<string, any>} */ (r)[k], v)));
   /** @param {Array<Record<string, any>>} bodies in the order they are to stand @returns {void} */

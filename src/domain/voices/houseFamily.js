@@ -28,6 +28,10 @@ export const SILENT_FAMILIES = Object.freeze(['criminal', 'works', 'exotic', 'ac
 export const FAMILY_GROUPS = Object.freeze({
   /** a house of office: the seat's own hall, the watch */
   office: Object.freeze(['hall', 'watch']),
+  /** a house of a stall or a bench, whose keeper sells or makes with their own hands */
+  handed: Object.freeze(['market', 'workshop']),
+  /** a house whose people go armed */
+  arms: Object.freeze(['watch']),
   /** a house of faith, care or learning */
   faith: Object.freeze(['temple', 'care', 'learning']),
   /** a house of trade: a front's honest face */

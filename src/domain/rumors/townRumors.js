@@ -448,7 +448,7 @@ function tagOf(facts, kind, body) {
 
 /** The marks of the rumours their maker changed or deleted (`rumourEdits.js` reads the same store; it imports this file). @param {Record<string, unknown>} s @returns {Set<string>} */
 function handledTagsOf(s) {
-  const stored = rec(rec(s.dmNotes)?.rumours);
+  const stored = rec(rec(rec(s)?.dmNotes)?.rumours);
   return new Set([...Object.keys(rec(stored?.edits) ?? {}), ...listOf(stored?.removed).map(str)].map((id) => /\.[0-9a-f]{8}$/.exec(id)?.[0] ?? '').filter(Boolean));
 }
 
