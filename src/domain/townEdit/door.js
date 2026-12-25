@@ -158,7 +158,9 @@ export function runTownChange(kinds, save, change) {
   const ruled = WORKING_KINDS.has(word) && !asItWas ? crimeRuleAt(/** @type {any} */ (result.settlement)) : result.settlement;
   const ended = /** @type {import('./backsFeed.js').Rec} */ (asItWas ? ruled : stepEnd(/** @type {import('./backsFeed.js').Rec} */ (bare), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed));
   // EVERYBODY IN THEIR PLACE (the owner's word of 2026-12-24): the ranks, the ties that lean on them and the unity of the powers, by one function
-  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (crisisCastsAnew(settlement, houseLinesAnew(stood, powerCardsAnew(stood, powerTiesAnew(stood, placesAnew(bareThen, ended, { own: wordedTiesOf(row), ownQuarrels: wordedQuarrelsOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word) }), wordedPowerTiesOf(row, renamed)))), word, renamed));
+  /** @type {LeftLine[]} what a conflict that ended in peace leaves for the maker (peaceEnds.js) */
+  const atPeace = [];
+  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (crisisCastsAnew(settlement, houseLinesAnew(stood, powerCardsAnew(stood, powerTiesAnew(stood, placesAnew(bareThen, ended, { own: wordedTiesOf(row), ownQuarrels: wordedQuarrelsOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word), left: atPeace }), wordedPowerTiesOf(row, renamed)))), word, renamed));
   // R119 (the owner, 17:01 UTC on 2026-12-22): a name that moved is followed by every word that links to it, the maker's own and the history's
   const followed = wordsFollowInRecord(settlement, settled);
   const goneLines = gonePowerLines(ruled, ended);
@@ -177,7 +179,7 @@ export function runTownChange(kinds, save, change) {
   // a power its new size calls otherwise is one power under two names (placeChange.js): the record's list holds the one no more and the other now
   const calledAnew = renamed && !asItWas ? result.delta.filter((l) => l.op !== 'change' && l.thing.kind === 'power' && renamed.some((/** @type {[string, string]} */ [from, to]) => l.thing.name === (l.op === 'add' ? to : from)) && !placed.some((x) => lineKey(x) === lineKey(l))) : [];
   const delta = [...placed, ...calledAnew];
-  return { ok: true, town: { ...row, settlement: whole }, delta, left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
+  return { ok: true, town: { ...row, settlement: whole }, delta, left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left, ...atPeace], settled) };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */

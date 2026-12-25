@@ -54,7 +54,9 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-30's quarrels (the Merchants and the
   // Artisans now at moderate); the lowest r2r-town of 200 but town-29 whose conflicts hold the Merchants and the Artisans at HIGH is
   // town-48 (was town-30, "The Merchant Guilds and the Craft Guilds ... control of the market licensing process")
-  ['r2r-town-21', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans fight over who keeps the profit of the trade, and they are at odds over the toll post on the trade route'],
+  // RE-PICKED 2026-12-25 (the chair's ruling on the gravity: enemies a step up, a tense tie a step down, nothing counted): town-21 holds the two at
+  // moderate now; the lowest r2r-town of 600 after town-17 whose conflicts hold the Merchants and the Artisans at HIGH is town-127
+  ['r2r-town-127', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over strangers trading without paying their dues'],
   // (4) not three level: a Significant power over Minor ones; or five level, said so
   ['r2r-city-7', 'Three powers stand almost level here', 'They are always at the table, but cannot set their own terms.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-metropolis-39's roster lit holds three level, all Minor (16, 15,

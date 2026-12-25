@@ -230,8 +230,8 @@ export function mirrorCorruptionOntoSettlement(settlement, npcStates, settlement
     if (npc.corrupt === corrupt && npc.corruptionVector === vector && !!npc.ousted === ousted && (npc.timesExposed || 0) === timesExposed && !leashChanged) return npc;
     changed = true;
     return {
-      ...npc, corrupt, corruptionVector: vector, timesExposed,
-      ...(ousted ? { ousted: true } : {}),
+      ...npc, corrupt, corruptionVector: vector, timesExposed, ...(ousted ? oustedMark(npc) : {}),
+      // whoever is ousted is marked, and holds no rank in any power (people/oustedPlace.js); the keys in the order they always had
       ...(leashChanged ? { corruptTies: { ...(npc.corruptTies || {}), leash } } : {}),
     };
   });
@@ -1228,3 +1228,4 @@ export function applyNpcPatch(worldState, outcome) {
   }
   return { ...worldState, npcStates };
 }
+import { oustedMark } from '../people/oustedPlace.js'; // whoever is ousted holds no rank; at the end, so no cited line moves
