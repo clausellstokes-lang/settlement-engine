@@ -33,7 +33,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 window.matchMedia = vi.fn((media) => ({ media, matches: false, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }));
 /** Every line of the ten files, as each size of settlement would print it. */
 const EVERY_LINE = [...new Set(Object.values(POWER_LINES).flatMap(({ pairs, rest }) => [...Object.values(pairs), rest]).flatMap((cells) => Object.values(cells).flat())
-  .flatMap((line) => ['village', 'town', 'city'].map((word) => line.replaceAll('{place}', word))))];
+  .flatMap((line) => ['thorp', 'thorpe', 'hamlet', 'village', 'town', 'city'].map((word) => line.replaceAll('{place}', word))))];
 const plain = (text) => text.replace(/[\u2018\u2019]/g, "'");
 const heldIn = (text) => { const said = plain(text); return EVERY_LINE.filter((line) => said.includes(line)); };
 

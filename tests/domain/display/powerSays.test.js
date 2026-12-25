@@ -5,6 +5,7 @@
 import { describe, expect, test } from 'vitest';
 import { CRISIS_KINDS } from '../../../src/domain/facts/crisisKind.js';
 import { SPEAKERS, cellsAbout, placeCellOf, placeWordOf, powerSaysOf, speakerOf, standingOf, tieBetween } from '../../../src/domain/display/powerSays.js';
+import { saysLabelOf } from '../../../src/lib/powerSays.js';
 import { PAIR_CELLS, restCellsOf, spokenOfBy, standInLines } from '../../helpers/powerSaysStandIn.js';
 
 const LINES = standInLines(4);
@@ -110,8 +111,18 @@ describe('its own place and the ruler', () => {
       expect(textOf(saysOf(s), 'Organized Crime', 'Artisans'), legitimacy).toContain(`crime ruler.${standing} `);
     }
   });
-  test('the three words for a place, and small and large', () => {
-    expect(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].map((tier) => placeWordOf({ tier }))).toEqual(['village', 'village', 'village', 'town', 'city', 'city']);
+  test('one place of each of the six sizes: its heading and its line say its own word, a thorp as the site prints it', () => {
+    const lines = { ...LINES, merchants: { ...LINES.merchants, rest: { ...LINES.merchants.rest, 'place.quiet': ['Half the {place} would come looking.'] } } };
+    const printed = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].map((tier) => {
+      const row = powerSaysOf(place({ tier, factions: THREE }), lines).get('Merchants').find((r) => r.about === 'place');
+      return [placeWordOf({ tier }), saysLabelOf(row, String), row.text];
+    });
+    expect(printed).toEqual([['thorp', 'The thorpe', 'Half the thorpe would come looking.'], ['hamlet', 'The hamlet', 'Half the hamlet would come looking.'],
+      ['village', 'The village', 'Half the village would come looking.'], ['town', 'The town', 'Half the town would come looking.'],
+      ['city', 'The city', 'Half the city would come looking.'], ['city', 'The city', 'Half the city would come looking.']]);
+    expect(placeWordOf({ tier: 'thorpe' })).toBe('thorp');
+  });
+  test('small and large: which lines may be drawn asks the size, not the word', () => {
     for (const tier of ['thorp', 'hamlet', 'village']) expect(selfOf(saysOf(place({ tier, factions: THREE })), 'Merchants')).toContain('.not.small');
     for (const tier of ['town', 'city', 'metropolis']) expect(selfOf(saysOf(place({ tier, factions: THREE })), 'Merchants')).toContain('.not.large');
   });

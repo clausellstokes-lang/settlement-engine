@@ -1,6 +1,6 @@
 /**
  * data/powerSays/elders.js: WHAT THE ELDERS OF A SMALL PLACE SAY. The cells and who chooses among them: `data/powerSays/index.js` and
- * `domain/display/powerSays.js`. `{place}` prints "village", "town" or "city".
+ * `domain/display/powerSays.js`. `{place}` prints the word for the size: thorpe, hamlet, village, town or city.
  */
 export default /** @type {import('../../domain/display/powerSays.js').SpeakerLines} */ (Object.freeze({
   pairs: {

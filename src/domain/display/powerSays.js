@@ -32,6 +32,7 @@ import { crisisOf } from '../facts/crisisKind.js';
 import { prosperityLabelOf } from '../prosperityRank.js';
 import { powerOfRow } from '../seat/majorPowers.js';
 import { stabilityBandOf } from './labelBands.js';
+import { thorpePrinted } from './thorpePrinted.js';
 
 /** @typedef {Readonly<Record<string, ReadonlyArray<string>>>} Cells */
 /** @typedef {Readonly<{ pairs: Readonly<Record<string, Cells>>, rest: Cells }>} SpeakerLines */
@@ -81,10 +82,16 @@ const str = (v) => (typeof v === 'string' ? v.trim() : '');
 /** @param {unknown} v @returns {unknown[]} */
 const list = (v) => (Array.isArray(v) ? v : []);
 
-/** Village, town or city: the word a line's `{place}` takes. @param {SaysRecord | null | undefined} settlement @returns {'village' | 'town' | 'city'} */
+/** @param {SaysRecord | null | undefined} settlement @returns {string} */
+const sizeOf = (settlement) => str(settlement?.tier).toLowerCase();
+/** Whether it is of the three small sizes, by which the small and the large lines are told apart. @param {SaysRecord | null | undefined} settlement @returns {boolean} */
+const isSmall = (settlement) => SMALL.includes(sizeOf(settlement));
+/** The word a line's `{place}` takes: the size's own, for the page states the size as a fact; a metropolis is a city in speech.
+ * @param {SaysRecord | null | undefined} settlement @returns {'thorp' | 'hamlet' | 'village' | 'town' | 'city'} */
 export function placeWordOf(settlement) {
-  const tier = str(settlement?.tier).toLowerCase();
-  return SMALL.includes(tier) ? 'village' : LARGE.includes(tier) ? 'city' : 'town';
+  const size = sizeOf(settlement);
+  if (size === 'thorpe') return 'thorp';
+  return size === 'thorp' || size === 'hamlet' || size === 'village' ? size : LARGE.includes(size) ? 'city' : 'town';
 }
 
 /** The category of a row -> the known power of it. @type {Readonly<Record<string, string>>} */
@@ -106,7 +113,7 @@ export function speakerOf(row, small) {
 
 /** The powers of the record, as this page reads them. @param {SaysRecord} settlement @returns {Power[]} */
 function powersOf(settlement) {
-  const small = placeWordOf(settlement) === 'village';
+  const small = isSmall(settlement);
   return derivePowerStrata(/** @type {Parameters<typeof derivePowerStrata>[0]} */ (settlement)).roster.filter((r) => r.name).map((r, at) => {
     const row = /** @type {RosterRow} */ (r.faction);
     const kind = speakerOf(row, small);
@@ -169,9 +176,9 @@ export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
   const out = new Map();
   if (!settlement?.powerStructure || !lines) return out;
   const powers = powersOf(settlement);
-  const word = placeWordOf(settlement);
+  const word = thorpePrinted(String(placeWordOf(settlement))); // as the site prints the smallest size
   const key = str(settlement.id) || str(settlement.name);
-  const size = word === 'village' ? 'small' : 'large';
+  const size = isSmall(settlement) ? 'small' : 'large';
   const standing = standingOf(settlement);
   const crises = crisisOf(settlement).kinds;
   const place = (/** @type {Power} */ p) => { const at = order.indexOf(p.name); return at < 0 ? powers.length + p.at : at; };

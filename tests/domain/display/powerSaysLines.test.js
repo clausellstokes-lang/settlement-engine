@@ -48,6 +48,10 @@ describe('the ten files', () => {
     expect(wrong((line) => /[{}]/.test(line.replaceAll('{place}', '')))).toEqual([]);
     expect(wrong((line) => /[!\d]|--/.test(line) || /[^\x20-\x7e]/.test(line))).toEqual([]);
   });
+  test('the slot takes a hamlet as well as a town: no "an" stands before it', () => {
+    expect(LINES.filter(({ line }) => line.includes('{place}')).length).toBeGreaterThan(100);
+    expect(wrong((line) => /\ban \{place\}/i.test(line))).toEqual([]);
+  });
   test('it names no power, house, god or office', () => {
     expect(NAMED.test('The council sits tonight.')).toBe(true);
     expect(wrong((line) => NAMED.test(line))).toEqual([]);
