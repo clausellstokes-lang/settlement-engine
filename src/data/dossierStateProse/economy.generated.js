@@ -1054,7 +1054,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "The stalls that live off the roads stand empty, so market days are quiet and short.",
+          "text": "The stalls that live off the roads stand empty, so market days end early.",
           "slots": [],
           "vid": 2
         },

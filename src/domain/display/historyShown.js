@@ -9,7 +9,9 @@
  *   3. a tension of today told as past (it took the sentence of its own event on the line of years), told in its kind's
  *      own words for the present (`byMemory.unanchored`), the names of the old sentence kept in their places;
  *   4. the British spelling of the few lines that hold another, and a small number of seasons in words;
- *   5. a line that another line of the same history denies, in the words both bear (`historyBesideItself.js`).
+ *   5. a line that another line of the same history denies, in the words both bear (`historyBesideItself.js`);
+ *   6. a lasting effect that claims an office, a court, a law or a second congregation of today, asked of the record (`standsToday.js`),
+ *      and an event whose sentence told another moment than its name and its years (`data/historySaidOfToday.js`).
  * A line the maker edited is never touched. The record handed back is the same object where nothing moves; memoised.
  * Pure: no randomness, no clock, no write.
  *
@@ -19,7 +21,7 @@ import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
-import { characterBeside, effectBeside, eventLineBeside, trialBeside } from './historyBesideItself.js';
+import { characterBeside, effectBeside, eventAtItsMoment, eventLineBeside, legacyNoteBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
 import { sidesBeside, tensionHookBeside } from './tensionOfToday.js';
 import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
@@ -185,8 +187,8 @@ function eventShown(event, h, s) {
   const row = turned(event, (line, key) => {
     if (isMakersWords(s, line)) return line;
     const said = spelled(line);
-    if (key === 'lastingEffects') return effectBeside(said, event);
-    return key === 'description' ? eventLineBeside(EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said, event, h) : said;
+    if (key === 'lastingEffects') return effectBeside(said, event, standsToday(s));
+    return key === 'description' ? eventAtItsMoment(eventLineBeside(EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said, event, h), event) : said;
   }, (key) => isEdited(/** @type {never} */ (event), key));
   return row.name === event.name ? row : { ...row, id: eventIdFor(/** @type {never} */ (event)) };
 }
@@ -214,16 +216,16 @@ export function withHistoryShown(settlement) {
   const held = MEMO.get(s);
   if (held) return /** @type {T} */ (held);
   const mine = (/** @type {string} */ path) => isEdited(/** @type {never} */ (s), `history.${path}`);
-  const own = turned(h, (line, key) => (key === 'historicalCharacter' && !isMakersWords(s, line) ? characterBeside(spelled(line), h) : spelled(line)), mine);
+  const own = turned(h, (line, key) => (key === 'historicalCharacter' && !isMakersWords(s, line) ? characterBeside(spelled(line), h, standsToday(s)) : spelled(line)), mine);
   const each = (/** @type {Row} */ event) => eventShown(event, h, s);
   const history = {
     ...own,
     ...('founding' in h ? { founding: turned(h.founding, (line, key) => (key === 'initialChallenge' ? trialBeside(spelled(line), /** @type {Row} */ (h.founding)) : spelled(line)), (key) => mine(`founding.${key}`)) } : {}),
     ...('historicalEvents' in h ? { historicalEvents: mapped(h.historicalEvents, each) } : {}),
     ...('eventsTimeline' in h ? { eventsTimeline: mapped(h.eventsTimeline, each) } : {}),
-    ...('legacyAnnotations' in h ? { legacyAnnotations: mapped(h.legacyAnnotations, (row) => turned(row, spelled, () => false)) } : {}),
+    ...('legacyAnnotations' in h ? { legacyAnnotations: mapped(h.legacyAnnotations, (row) => turned(row, (line, key) => (key === 'annotation' ? legacyNoteBeside(spelled(line), row, standsToday(s)) : spelled(line)), () => false)) } : {}),
     ...('currentTensions' in h ? { currentTensions: mapped(h.currentTensions, (row) => ofToday(turned(row, (line, key) => (
-      key === 'description' ? eventLineBeside(spelled(toldToday(row)), {}, h) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
+      key === 'description' ? eventLineBeside(spelled(toldToday(row)), {}, h) : key === 'lastingEffects' ? effectBeside(spelled(line), {}, standsToday(s)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
   };
   const moved = Object.keys(history).some((key) => /** @type {Row} */ (history)[key] !== h[key]);
   const out = moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, history })) : settlement;
