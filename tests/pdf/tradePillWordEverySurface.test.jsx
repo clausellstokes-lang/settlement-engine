@@ -89,7 +89,9 @@ describe('a trade pill prints one word on the tab, the PDF and the journal (SURF
         // the tab: every pill's first text is its word
         const { container } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
         const pillWords = [...container.querySelectorAll('span')].map((sp) => sp.firstChild?.nodeType === 3 ? String(sp.firstChild.nodeValue) : null);
-        for (const w of want.exports) expect(pillWords, `${seed}: the tab's export pill "${w}"`).toContain(w);
+        // 2026-12-25: by its printed name there and in the journal too, as in the PDF below ("Fine metalwork and jewellery", sold as made here since economics-true)
+        const printed = (/** @type {string} */ w) => String(goodNamePrinted(w));
+        for (const w of want.exports) expect(pillWords, `${seed}: the tab's export pill "${w}"`).toContain(printed(w));
         // the PDF
         const cols = find(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }), (n) => n.type === ThreeCol)[0]?.props;
         // row 1518: the PDF gives each pill's word its printed name
@@ -99,7 +101,7 @@ describe('a trade pill prints one word on the tab, the PDF and the journal (SURF
         // the journal
         const md = String(buildJournalPages(buildViewModel({ settlement: town }), { settlement: town }).find((p) => p.name === 'Economics')?.markdown || '');
         const row = (/** @type {string} */ k) => (md.split('\n').find((l) => l.startsWith(`- **${k}:** `)) || '').slice(`- **${k}:** `.length).replace(/\\(.)/g, '$1').replace(/&amp;/g, '&');
-        expect(row('Exports'), `${seed}: the journal's Exports`).toBe(want.exports.join(', '));
+        expect(row('Exports'), `${seed}: the journal's Exports`).toBe(aToZ(want.exports.map(printed)).join(', '));
       } finally {
         cleanup();
       }
