@@ -157,7 +157,7 @@ export const SEARCH_LIST_GROUPS = Object.freeze([
   row(['faction', 'factions', 'power', 'powers', 'influence', 'group', 'groups'], ['Powers and people', 'How strong a power is', 'Order among the powers', 'The seat and its contenders', 'Rivals for rank', 'Priorities']),
   row(['king', 'queen', 'prince', 'princess', 'royal', 'royalty', 'monarch', 'monarchy', 'emperor', 'palace', 'crown', 'noble', 'nobles', 'aristocracy', 'aristocrat', 'duke', 'baron', 'count'], ['Royal seat', 'Nobility', 'Palace and government complex', 'Manor', 'Noble governor']),
   row(['mayor'], ['Mayor and council', 'Town council', 'City hall', 'Town hall', 'Elders and Officials']),
-  row(['heir', 'heirs', 'inheritance', 'next ruler', 'no heir', 'dead king', 'ruler died', 'ruler dies', 'interregnum'], ['Succession void', 'Succession', 'The seat and its contenders', 'Mentor and successor']),
+  row(['heir', 'heirs', 'inheritance', 'next ruler', 'no heir', 'dead king', 'ruler died', 'ruler dies', 'interregnum'], ['Succession void', 'Succession', 'The seat and its contenders', 'Mentor and pupil']),
   row(['elections', 'vote', 'voting', 'democracy'], ['Election', 'Mayor and council', 'Town council', 'Public legitimacy']),
   row(['takeover', 'overthrow', 'usurper', 'putsch', 'seize power', 'coups'], ['Coup', 'Insurgency', 'Conquest', 'Succession void', 'The seat and its contenders']),
   row(['theocracy', 'priests rule', 'church rule', 'rule by priests'], ['Religion', 'Religious authority', 'Temple economy', 'Mage theocracy']),
@@ -236,7 +236,7 @@ export const SEARCH_LIST_GROUPS = Object.freeze([
   row(['blackmail', 'leverage', 'extortion'], ['A hold on each other', 'A secret between them', 'Protection money', 'Protection racket']),
   row(['secret', 'secrets', 'hidden secret'], ['A secret between them', 'Whisper market', 'Infiltrated', 'Forbidden patron']),
   row(['neighbour', 'neighbor', 'neighbours', 'neighbors', 'nearby town', 'other towns', 'diplomacy', 'neighbouring towns'], ['Neighbours', 'Allied', 'Trade partner', 'Rival', 'Hostile', 'Cold War', 'Patron', 'Client']),
-  row(['mentor', 'apprentice', 'teacher', 'master and apprentice'], ['Mentor and successor', 'Craft guilds']),
+  row(['mentor', 'apprentice', 'teacher', 'master and apprentice'], ['Mentor and pupil', 'Craft guilds']),
   // crime
   row(['crime', 'crimes', 'criminal', 'criminals', 'underworld', 'organised crime', 'illegal'], ['Organized Crime', 'Crime and the hall', 'Criminal haven', 'Criminal opportunity', 'Crime', 'Thieves\' guild', 'Street gang']),
   row(['lawless', 'anarchy', 'chaos', 'no law'], ['Lawless frontier', 'Law & order', 'Collapsed', 'Volatile', 'Criminal haven']),

@@ -113,7 +113,7 @@ export const THEMES = Object.freeze([
   row('broken old stones|buried old city|ancient walls people gone|old kings house', 'Ancient ruins|Relic ruin|Abandoned site|Historical research|Recovered artefacts|New & lost steadings', 'ruins|ancient|stones|scholars'),
   row('nobody lives anymore|all people left|silent streets', 'Abandoned site|Relic ruin|New & lost steadings|Mass migration|The Great Calamity', 'abandoned|empty|ruins|silent'),
   row('need work|poor man looks job|earn some coins|any job today', 'Hireling hall|Labour hire|Carriers\' hiring hall|Hiring day|Docks and wharves|Workhouse', 'labour|hire|wages|porters|work'),
-  row('learn good trade|son wants smith|boy needs master|teach craft daughter', 'Craft guilds|Apprenticeship programmes|Blacksmith|Carpenter|Mentor and successor|Metalworking training', 'apprentice|guild|master|craft'),
+  row('learn good trade|son wants smith|boy needs master|teach craft daughter', 'Craft guilds|Apprenticeship programmes|Blacksmith|Carpenter|Mentor and pupil|Metalworking training', 'apprentice|guild|master|craft'),
   row('teach children reading|learn letters|tutor for son', 'Monastic house|Education|Education (basic)|Priest (resident)|Village scribe|Monastic schools', 'slates|letters|monks|pupils|lessons'),
   row('old man poor|beggar at door|food without pay', 'Almshouse|Poor relief|House of worship|Monastic house|Workhouse|Struggling', 'almshouse|poor|alms|charity'),
   row('baby left door|child without parents|small girl alone|cares orphans', 'Foundling home|Child care|Adoption placement|Almshouse|Monastic house|Priest (resident)', 'orphans|foundlings|children|nursery'),

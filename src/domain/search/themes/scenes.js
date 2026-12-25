@@ -497,7 +497,7 @@ export const THEMES = Object.freeze([
   row('many cultures mixed|immigrant district|cosmopolitan melting pot|strangers languages', 'Foreign merchants\' exchange|Mixed|Metropolis|Port|Mass migration|Language translation', 'foreign|tongues|spices|quarter|customs'),
   row('immigrants blamed|newcomers resented|locals against refugees|no jobs left', 'Mass migration|Strained|Social trust|Labour capacity|Housing|Tense', 'newcomers|blame|jobs|crowded|resentment'),
   row('farms need workers|hiring harvest help', 'Hireling hall|Seasonal workers|Labour capacity|Agricultural labour|Annual fair|Hiring day', 'hands|workers|wages|unharvested|hiring'),
-  row('apprentice seeks master|learn trade|craftsman training|young talent recruited', 'Craft guilds|Apprenticeship programmes|Mentor and successor|Apprenticeship placement|Metalworking training|Artisans', 'apprentice|master|workshop|bench|tools'),
+  row('apprentice seeks master|learn trade|craftsman training|young talent recruited', 'Craft guilds|Apprenticeship programmes|Mentor and pupil|Apprenticeship placement|Metalworking training|Artisans', 'apprentice|master|workshop|bench|tools'),
   row('fur trappers|pelts traps|hunting lodge woods|northern fur trade', 'Hunter\'s lodge|Trapping services|Furs and pelts|Furrier\'s district|Hunting grounds|Quality furs|Forest', 'furs|traps|pelts|hunters|snow'),
   row('forest poachers|starving hunter caught|stolen deer', 'Warden\'s lodge|Hunting grounds|Lord\'s steward|Hunter\'s lodge|Game meat|Forest', 'poacher|deer|snares|warden|lord'),
   row('swamp dwellers|marsh living|stilts over mud|reeds fog|peat bog folk', 'Marshlands|Peat cutter|Wildfowler|Reeds and thatch|Peat fuel|Waterfowl', 'marsh|reeds|fog|peat|stilts'),
