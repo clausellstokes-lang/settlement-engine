@@ -15,7 +15,9 @@ const CRISES = ['famine', 'politically_fractured', 'succession_void', 'insurgenc
 /** Every quote: the settlement, the quote, its speaker, and the names of the powers they sit in. @type {Array<{ s: any, q: any, who: any, card: any, powers: string[], pool: string }>} */
 let quotes = [];
 beforeAll(async () => {
-  births = [...await birthsOfEverySize(10, 'q'), ...CRISES.flatMap((crisis) => SIZES.map((size) => bornUnder(size, `q-${crisis}-${size}`, crisis)))];
+  births = [...await birthsOfEverySize(10, 'q'), ...CRISES.flatMap((crisis) => SIZES.map((size) => bornUnder(size, `q-${crisis}-${size}`, crisis))),
+    // two where the old faith is the power that the crisis raised
+    ...['hamlet-2', 'city-1'].map((seed) => bornUnder(seed.split('-')[0], `c-religious_conversion-${seed}`, 'religious_conversion'))];
   const poolOf = new Map(Object.entries(SAID_LINES).flatMap(([pool, lines]) => lines.map((/** @type {any} */ l) => [l.id, pool])));
   quotes = births.flatMap((s) => {
     const plan = voicePlanOf(s, { audience: 'owner' });
@@ -29,7 +31,7 @@ const at = (/** @type {any} */ x) => `${x.s._seed} ${x.q.kind} ${x.q.id}: "${x.q
 const RAISED = /^The (?:Grain Holders|Creditors|Newcomers|Rebels|New Faith|Breakaway Faith|Old Faith)$/;
 
 describe('who speaks on a card', () => {
-  test('there is something to read', () => { expect(births.length).toBe(120); expect(quotes.filter((x) => x.q.kind === 'power').length).toBeGreaterThan(80); expect(quotes.filter((x) => x.q.kind === 'crisis').length).toBeGreaterThan(20); });
+  test('there is something to read', () => { expect(births.length).toBe(122); expect(quotes.filter((x) => x.q.kind === 'power').length).toBeGreaterThan(80); expect(quotes.filter((x) => x.q.kind === 'crisis').length).toBeGreaterThan(20); });
   test('a power\'s card quotes its own people; the seat\'s card the people of the seat', () => {
     expect(quotes.filter((x) => x.q.kind === 'power' && !x.powers.includes(x.card.power) && !x.card.state.startsWith('seat-')).map(at)).toEqual([]);
     const seat = (/** @type {any} */ s) => [s.powerStructure.governingName, ...s.powerStructure.factions.filter((/** @type {any} */ f) => f.isGoverning).map((/** @type {any} */ f) => f.faction)];
