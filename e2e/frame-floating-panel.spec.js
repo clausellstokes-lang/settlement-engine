@@ -79,7 +79,7 @@ test.describe('NOTHING TO SHOW, NO MARGIN; THE PANEL AT REST OVER NO LETTER, PIN
     // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): in the box, or under the docked row's
     // "Actions" where the box does not stand.
     await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
-    if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+    if (await page.locator('.lk-dr-row__more[data-part="actions"]').isVisible()) await page.locator('.lk-dr-row__more[data-part="actions"] > summary').click();
     const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
     await expect(save).toBeVisible({ timeout: 40_000 });
     await save.click();

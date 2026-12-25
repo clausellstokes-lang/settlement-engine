@@ -102,8 +102,8 @@ describe('where the bookmark is a row', () => {
     sheet.textContent = '.lk-dr { display: none; }';
     try {
       const { container } = draw('institution');
-      await waitFor(() => expect([...container.querySelectorAll('.lk-dr-row__menu button')].some((b) => b.textContent.trim() === 'Save')).toBe(true), { timeout: 60_000 });
-      expect(container.querySelector('.lk-dr-row__more summary').textContent).toBe('Actions');
+      await waitFor(() => expect([...container.querySelectorAll('.lk-dr-row__menu[aria-label="Actions"] button')].some((b) => b.textContent.trim() === 'Save')).toBe(true), { timeout: 60_000 });
+      expect(container.querySelector('.lk-dr-row__more[data-part="actions"] summary').textContent).toBe('Actions');
       expect(lines(container)).toEqual(['Press a name to add or remove it. When you\u2019re done, press Actions, then Save.']);
     } finally { sheet.remove(); }
   }, 120_000);

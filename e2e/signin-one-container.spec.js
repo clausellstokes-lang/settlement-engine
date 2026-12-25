@@ -736,10 +736,10 @@ async function afterGeneration(page) {
   await hero.getByRole('button', { name: /^Forge|^Begin|town/i }).last().click();
   // THE SAVE IS A LINE IN THE BOX'S ACTIONS since DRAFT ACTIONS 7's S3 (X-4 point 2 (c)): signed out it reads "Save to Library", as
   // the signed-in save reads; at a phone the box is the docked row's "Actions" menu
-  const more = page.locator('.lk-dr-row__more > summary');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"] > summary');
   await expect(more, 'the actions after a generation').toBeVisible({ timeout: 45000 });
   await more.click();
-  const save = page.locator('.lk-dr-row__menu').getByRole('button', { name: 'Save to Library', exact: true });
+  const save = page.locator('.lk-dr-row__menu[aria-label="Actions"]').getByRole('button', { name: 'Save to Library', exact: true });
   await expect(save, 'the save line after a generation').toBeVisible();
   return save;
 }

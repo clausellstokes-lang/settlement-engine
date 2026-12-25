@@ -35,9 +35,10 @@
 .lk-chrome-search .lk-chrome-clear { margin: 0; padding: 0; border: 0; appearance: none; background: none; cursor: pointer; font: inherit; color: var(--_ink-secondary); min-width: 2.75rem; min-height: 2.75rem; }
 .lk-chrome-search .lk-chrome-clear.sf-btn:hover:not(:disabled) { background-color: transparent; }
 .lk-chrome-search .lk-chrome-clear::before { content: "\00D7"; font-size: var(--lk-t3); }
-/* "ACTIONS" AT THE LINE'S RIGHT END (organic/sectionList.css, the lifted row; a window under 80rem): the field's one line runs beneath both
-   to the paper's end, the words typed stop before the word, and the clear mark stands left of it. */
-.lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-chrome-search { --_acts: 5rem; }
+/* "JUMP TO" AND "ACTIONS" AT THE LINE'S RIGHT END (organic/sectionList.css, the lifted row; a window under 80rem): the field's one line runs
+   beneath them to the paper's end, the words typed stop before them, and the clear mark stands left of them. Their room is as wide as they are
+   drawn (`--lk-row-acts`, organic/DossierRail.jsx). */
+.lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-chrome-search { --_acts: var(--lk-row-acts, 10rem); }
 .lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-chrome-search .lk-search { padding-right: var(--_acts); }
 .lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-chrome-search .lk-search:has(~ .lk-chrome-clear) { padding-right: calc(var(--_acts) + 2.75rem); }
 .lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-chrome-search .lk-chrome-clear { margin: 0 var(--_acts) 0 calc(0px - var(--_acts) - 3.15rem); }

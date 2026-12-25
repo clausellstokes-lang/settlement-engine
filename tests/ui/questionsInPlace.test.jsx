@@ -264,13 +264,13 @@ describe('the pins owed from the second reading (cures 1, 2 and 8)', () => {
     sheet.textContent = '.lk-dr { display: none; }'; // the box does not stand: the docked row is the page's actions (below 80rem)
     document.head.appendChild(sheet);
     const { field } = await openFlood();
-    const menu = document.querySelector('details.lk-dr-row__more');
+    const menu = document.querySelector('details.lk-dr-row__more[data-part="actions"]');
     expect(menu, 'the docked row\'s "Actions"').toBeTruthy();
     expect(menu.open, 'the menu shut').toBe(false);
     field('Description').focus();
     await back();
     expect(menu.open, 'the held move opened the menu').toBe(true);
-    const q = document.querySelector('.lk-dr-row__menu [data-question]');
+    const q = document.querySelector('.lk-dr-row__menu[aria-label="Actions"] [data-question]');
     expect(q, 'the question in the row\'s menu').toBeTruthy();
     expect(document.activeElement, 'the mark on its first answer').toBe(within(q).getByRole('button', { name: 'Keep editing' }));
   });
@@ -280,7 +280,7 @@ describe('the pins owed from the second reading (cures 1, 2 and 8)', () => {
     sheet.textContent = '.lk-dr { display: none; }'; // the box does not stand: the docked row is the page's actions (below 80rem)
     document.head.appendChild(sheet);
     const { field } = await openFlood();
-    const menu = document.querySelector('details.lk-dr-row__more');
+    const menu = document.querySelector('details.lk-dr-row__more[data-part="actions"]');
     field('Description').focus();
     await back();
     expect(menu.open, 'the held move opened the menu').toBe(true);

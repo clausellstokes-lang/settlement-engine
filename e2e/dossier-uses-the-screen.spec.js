@@ -5,8 +5,8 @@
  *
  * One saved village, its maker's own page, every page of it, at 390, 768, 1024, 1440, 1920 and 2560 px, and at 200 percent zoom on a laptop
  * (720 by 450 at a scale of 2): no page moves sideways, no text of two lines or more ends short of the paper with nothing beside it
- * (support/paperSpace.js), the bookmark's box stands beside the paper and never over it, and "Actions", where no box stands, takes no row of
- * its own: it is on the line of the search. Then the size: the same dossier seen nearer on a wide screen, by one number
+ * (support/paperSpace.js), the bookmark's box stands beside the paper and never over it, and "Jump to" and "Actions", where no box stands, take
+ * no row of their own: they are on the line of the search, "Jump to" on every page. Then the size: the same dossier seen nearer on a wide screen, by one number
  * (src/styles/dossierFrame.css): 18 px letters on a desk of 1440, 21 at 2560, and nothing wider than 1480 px at 3440.
  * And an editing page: its lines run on to the paper's end while no name is listed beside them, its right column stands inside the paper.
  *
@@ -42,7 +42,7 @@ async function drawn(page, name) {
   }, name, { timeout: 20_000 });
   await settle(page);
 }
-/** How the page lies in the window: its sideways room, the paper, the box, the row of "Actions" and the search's field. */
+/** How the page lies in the window: its sideways room, the paper, the box, the row's "Jump to" and "Actions" and the search's field. */
 const layOut = (page) => page.evaluate(() => {
   const box = (q) => {
     const el = [...document.querySelectorAll(q)].find((e) => e.getBoundingClientRect().height > 0);
@@ -53,7 +53,7 @@ const layOut = (page) => page.evaluate(() => {
   const text = document.querySelector('[role="tabpanel"] .lk-page');
   return {
     sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth, window: document.documentElement.clientWidth,
-    paper: box('.lk-dossier-card'), bookmark: box('.lk-dr'), actions: box('.lk-dr-row__ctl'), field: box('[role="search"] input'),
+    paper: box('.lk-dossier-card'), bookmark: box('.lk-dr'), jump: box('.lk-dr-row__more[data-part="sections"] > .lk-dr-row__ctl'), actions: box('.lk-dr-row__more[data-part="actions"] > .lk-dr-row__ctl'), field: box('[role="search"] input'),
     column: box('[role="tabpanel"] .lk-page'), letters: text ? parseFloat(getComputedStyle(text).fontSize) : 0,
   };
 });
@@ -62,7 +62,7 @@ const names = (page, q) => page.locator(q).evaluateAll((els) => els.map((e) => e
 for (const size of SIZES) {
   test.describe(`at ${size.name}`, () => {
     test.use({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: size.scale ?? 1 });
-    test('every page: no sideways scroll, no short line, the bookmark beside the paper, "Actions" on the search\'s line', async ({ page }) => {
+    test('every page: no sideways scroll, no short line, the bookmark beside the paper, "Jump to" and "Actions" on the search\'s line', async ({ page }) => {
       test.setTimeout(150_000);
       await open(page);
       let read = 0; let withActions = 0;
@@ -79,11 +79,20 @@ for (const size of SIZES) {
             expect.soft(at.bookmark, `${name}: the bookmark stands`).not.toBeNull();
             expect.soft(at.bookmark.right, `${name}: the bookmark over the paper`).toBeLessThanOrEqual(at.paper.left + 2);
             expect.soft(at.bookmark.left, `${name}: the bookmark past the window`).toBeGreaterThanOrEqual(0);
-          } else if (at.actions) { // a page that hands no action has no row
-            withActions += 1;
+          } else {
+            // RE-AIMED (the owner's words of 2026-12-25: "bring the jump to dropdown (on the same row as action) for each page in the dossier"): every
+            // page has the row; one that hands no action has "Jump to" alone. Was: such a page had no row
+            expect.soft(at.jump, `${name}: "Jump to" stands`).not.toBeNull();
             const middle = (b) => (b.top + b.bottom) / 2;
-            expect.soft(Math.abs(middle(at.actions) - middle(at.field)), `${name}: "Actions" off the search's line`).toBeLessThanOrEqual(3);
-            expect.soft(at.actions.right, `${name}: "Actions" past the field's end`).toBeLessThanOrEqual(at.field.right + 3);
+            for (const [what, at_] of [['Jump to', at.jump], ['Actions', at.actions]]) {
+              if (!at_) continue;
+              expect.soft(Math.abs(middle(at_) - middle(at.field)), `${name}: "${what}" off the search's line`).toBeLessThanOrEqual(3);
+              expect.soft(at_.right, `${name}: "${what}" past the field's end`).toBeLessThanOrEqual(at.field.right + 3);
+            }
+            if (at.actions) {
+              withActions += 1;
+              expect.soft(at.jump?.right, `${name}: "Jump to" stands before "Actions"`).toBeLessThanOrEqual(at.actions.left);
+            }
           }
           read += 1;
         }

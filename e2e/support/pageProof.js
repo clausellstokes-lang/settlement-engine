@@ -292,7 +292,7 @@ export const ACTIONS = {
   },
   async forgeTown(page) {
     await byRole(page, 'button', /^(Forge|Generate) a /).click({ timeout: 8000 });
-    await page.getByPlaceholder('Search this dossier').first().waitFor({ timeout: 60000 });
+    await page.getByRole('searchbox', { name: 'Search this dossier' }).first().waitFor({ timeout: 60000 }); // by its spoken name: its printed hint is shorter on a narrow phone
   },
   async forgeAndSave(page) {
     await ACTIONS.forgeTown(page);

@@ -20,7 +20,7 @@ const SIZES = [{ width: 1440, height: 900 }, { width: 820, height: 1180 }, { wid
 
 /** The words of every line the draft's actions draw, wherever they stand (the box, or the docked row's menu opened). */
 async function actionWords(page) {
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if (await more.isVisible() && !(await more.evaluate((d) => d.open))) await more.locator('summary').click();
   return page.locator('.lk-dr__verbs--draft').first().locator('.lk-act__words').allTextContents();
 }
@@ -61,7 +61,7 @@ test.describe('THE GALLERY VISITOR\'S PAGE (M-ACT (2))', () => {
       await stubGalleryBackend(page, await makeSettlement(process.cwd()));
       await page.goto('/gallery/dunham');
       await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
-      const more = page.locator('.lk-dr-row__more');
+      const more = page.locator('.lk-dr-row__more[data-part="actions"]');
       if (await more.isVisible()) await more.locator('summary').click();
       await expect(page.locator('.lk-act__press').filter({ hasText: /^Share$/ }).first(), 'positive control: the visitor\'s actions stand').toBeAttached();
       await expect(page.getByRole('button', { name: 'How it was made' })).toHaveCount(0);

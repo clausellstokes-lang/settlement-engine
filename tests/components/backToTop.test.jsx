@@ -2,10 +2,12 @@
  * @vitest-environment jsdom
  *
  * tests/components/backToTop.test.jsx: THE CORNER'S ONE BUTTON (components/nav/BackToTop.jsx; the owner, 2026-12-25).
- * Its rule of nearness at its edges, and that the mouse, and no finger, sets the mark the sheet reads. What a reader sees (the
+ * Its rule of nearness at its edges, its place on a phone and on a wider window, and that the mouse, and no finger, sets the mark the sheet reads. What a reader sees (the
  * fade, the keyboard, a touch screen, the dossier) is read in a browser: e2e/corner-buttons-box.spec.js.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import BackToTop, { NEAR, isNear } from '../../src/components/nav/BackToTop.jsx';
 
@@ -33,6 +35,38 @@ describe('isNear', () => {
     expect(at(1000 - 96, 700 - 128)).toBe(true);
     expect(at(1000 - 97, 700 - 128)).toBe(false);
     expect(at(1000 - NEAR, 700 - NEAR), 'near on each axis, far in truth').toBe(false);
+  });
+});
+
+describe('its place, by the window\'s width', () => {
+  /** The button's own place as it is drawn in a window of this width: the widths are read when the module is first asked, so it is loaded anew. */
+  async function placeAt(width) {
+    vi.resetModules();
+    vi.stubGlobal('matchMedia', (q) => ({ matches: width <= Number(/max-width: (\d+)px/.exec(q)?.[1] ?? -1), media: q, addEventListener() {}, removeEventListener() {} }));
+    const { default: Fresh } = await import('../../src/components/nav/BackToTop.jsx');
+    const { SP, aboveBottomNav, aboveFooter } = await import('../../src/components/theme.js');
+    const { style } = render(<Fresh shown />).container.querySelector('.sf-back-to-top');
+    const drawn = [style.position, style.bottom, style.right];
+    // the same words read as the browser's own style reads them
+    const asRead = (bottom) => { const el = document.createElement('div'); el.style.bottom = bottom; return el.style.bottom; };
+    const over = (px) => asRead(aboveFooter(aboveBottomNav(px)));
+    cleanup();
+    return { drawn, phones: ['fixed', over(SP.lg), `${SP.lg}px`], wider: ['fixed', over(SP.lg + 56), `${SP.lg}px`] };
+  }
+  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+  test('on a phone it stands in the corner close over the bottom bar; from 640 px on it stands 56 px higher', async () => {
+    for (const [width, which] of [[390, 'phones'], [639, 'phones'], [640, 'wider'], [1440, 'wider']]) {
+      const at = await placeAt(width);
+      expect(at.phones[1], 'control: the two rooms are two').not.toBe(at.wider[1]);
+      expect(at.drawn[1], 'over the bottom bar').toContain('var(--sf-bottom-nav-h, 0px)');
+      expect(at.drawn, `${width}`).toEqual(at[which]);
+    }
+  });
+  test('no seat of the bottom bar carries its name: the shell that draws the bar names it nowhere', () => {
+    // the bar as drawn, its five seats by their words: tests/components/arrowHeader.test.jsx, (g)
+    const code = readFileSync(join(process.cwd(), 'src/App.jsx'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(code.match(/<PhoneBarSeat\b/g), 'control: the shell draws the seats, in one place').toHaveLength(1);
+    expect(code).not.toMatch(/Back to top/i); // anchored: the same code is found to draw the bar on the line above
   });
 });
 

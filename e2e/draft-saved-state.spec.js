@@ -34,7 +34,7 @@ const readSaved = (loc) => loc.evaluate((b) => {
 for (const viewport of [{ width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }, { width: 390, height: 844 }]) {
   test(`at ${viewport.width} the saved state reads "Saved to Library" with no mark, on one line`, async ({ page }) => {
     await madeDraft(page, viewport);
-    const more = page.locator('.lk-dr-row__more');
+    const more = page.locator('.lk-dr-row__more[data-part="actions"]');
     if (await more.isVisible()) await more.locator('summary').click();
     const actions = page.locator('.lk-dr__verbs--draft').filter({ visible: true });
     const save = actions.getByRole('button', { name: /^Save to Library$/ });

@@ -384,13 +384,13 @@ test('on a phone, from the lines under "Actions": they fold, the words read stay
   await page.waitForTimeout(500);
   const before = await place(page);
   // pressed where it is docked: the runner's own press would scroll the page first
-  await page.locator('.lk-dr-row__ctl').filter({ visible: true }).evaluate((el) => /** @type {HTMLElement} */ (el).click());
+  await page.locator('.lk-dr-row__more[data-part="actions"] > .lk-dr-row__ctl').filter({ visible: true }).evaluate((el) => /** @type {HTMLElement} */ (el).click());
   await savedHere(page);
   await page.waitForTimeout(600);
   expect((await place(page)).page, 'the words read stand where they stood').toBe(before.page);
-  await expect(page.locator('.lk-dr-row__more'), 'the lines are folded').not.toHaveAttribute('open', '');
-  await page.locator('.lk-dr-row__ctl').filter({ visible: true }).click();
-  const lines = page.locator('.lk-dr-row__menu');
+  await expect(page.locator('.lk-dr-row__more[data-part="actions"]'), 'the lines are folded').not.toHaveAttribute('open', '');
+  await page.locator('.lk-dr-row__more[data-part="actions"] > .lk-dr-row__ctl').filter({ visible: true }).click();
+  const lines = page.locator('.lk-dr-row__menu[aria-label="Actions"]');
   await expect(lines).toBeVisible();
   await expect(lines.getByText(/^Change trade goods$/), 'a phone reads and does not change').toHaveCount(0);
   await expect(page.locator('.lk-db__name input, .lk-db__name button')).toHaveCount(0);

@@ -334,10 +334,10 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     await holdTheList(page); // SAVED ON CREATE: the saved draft's own lines stand where the Library's list could not be read again
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
-    const more = page.locator('.lk-dr-row__more');
+    const more = page.locator('.lk-dr-row__more[data-part="actions"]');
     await expect(more).toBeVisible({ timeout: 40_000 });
     await more.locator('summary').click();
-    const menu = page.locator('.lk-dr-row__menu');
+    const menu = page.locator('.lk-dr-row__menu[aria-label="Actions"]');
     const presses = menu.locator('.lk-act__press');
     await expect(presses.first()).toBeVisible();
     const forge = menu.locator('.lk-act__press', { hasText: /^Save to Library$/ }); // the acting line read

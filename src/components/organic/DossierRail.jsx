@@ -327,6 +327,9 @@ function liftRow(frame) {
     // the middle of the field, or of a heading's first row
     const first = !line.matches('.ek-page__heading') ? line.offsetHeight : Math.min(line.offsetHeight, parseFloat(getComputedStyle(line).lineHeight) || line.offsetHeight);
     frame.style.setProperty('--lk-row-up', `${placeOf(list) - (placeOf(line) + first / 2 - row.offsetHeight / 2)}px`);
+    // the room the field or the heading keeps for the row's presses, as wide as they are drawn
+    const wide = [...row.querySelectorAll(':scope > .lk-dr-row__more')].reduce((sum, /** @type {any} */ el) => sum + el.offsetWidth, 0);
+    if (wide) card?.style.setProperty('--lk-row-acts', `${wide}px`);
     row.setAttribute('data-lifted', '');
   } else {
     frame.style.removeProperty('--lk-row-up');
@@ -357,6 +360,25 @@ function Head({ part, words, open, onPress }) {
       <summary className="lk-secfold__summary" aria-label={words} onClick={onPress}><span className="lk-dr__label">{words}</span></summary>
     </details>
   );
+}
+
+/**
+ * ONE PRESS OF THE ROW (a phone, a tablet, a narrow window) and what it unfolds beneath the row (organic/useRowActions.js): the kit's section
+ * fold by its two classes. Opened or shut by another road than its press (a reader's device, a script), the lines follow it.
+ * @param {{ words: string, part: 'sections' | 'actions', its: ReturnType<typeof useRowActions>, show: () => void }} props
+ */
+function RowPress({ words, part, its, show }) {
+  const turn = () => (its.open ? its.fold : show)();
+  return (
+    <details className="lk-dr-row__more lk-secfold" data-part={part} ref={its.pressRef} open={its.open} onToggle={(e) => { if (e.currentTarget.open !== its.open) turn(); }}>
+      <summary className="lk-dr-row__ctl lk-secfold__summary" aria-controls={its.id}
+        onClick={(e) => { e.preventDefault(); usedTool('bookmark', its.open ? 'close' : 'open', { part }); turn(); }}>{words}</summary>
+    </details>
+  );
+}
+/** @param {{ words: string, its: ReturnType<typeof useRowActions>, children?: import('react').ReactNode }} props */
+function RowMenu({ words, its, children }) {
+  return <div className="lk-dr-row__menu" id={its.id} ref={its.listRef} role="group" aria-label={words} hidden={!its.open}>{children}</div>;
 }
 
 /** The export's line inside the live launch teaser: the teaser's state ("At launch") said on the line, its popup carried. */
@@ -586,7 +608,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     read.current = true;
     const word = (() => { try { return window.localStorage.getItem(KEY); } catch { return null; } })();
     if (word && Object.hasOwn(WORD_OF, word)) setFolds(WORD_OF[word]);
-  }, [remembers, measure]);
+  }, [remembers, measure, setFolds]);
   // WHETHER THE BOX STANDS, AND ITS TOP UNDER THE BAR: measured as the window and the bar change size, and taken away at the end.
   useLayoutEffect(() => {
     measure();
@@ -629,8 +651,16 @@ export default function DossierRail({ name, names = null, children, settlement, 
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', soon); window.removeEventListener('resize', soon); railEl.current?.style.removeProperty('--lk-dr-top'); };
   }, [right, box]);
   // THE DRAFT'S LEAD opens what holds its controls: the box's actions, or the lines under the row (organic/useRowActions.js).
-  const { id: rowId, open: rowOpen, pressRef, listRef, show: showRow, fold: foldRow, holds: rowHolds } = useRowActions();
-  const showBox = useCallback(() => setFolds((f) => (f.actions ? { ...f, actions: false } : f)), []);
+  // THE ROW'S TWO PRESSES (the owner's words of 2026-12-25: "bring the jump to dropdown (on the same row as action) for each page in the dossier"):
+  // "Jump to" unfolds the page's sections, "Actions" its lines, each beneath the row; the one that opens shuts the other.
+  const rowActs = useRowActions();
+  const jump = useRowActions();
+  const { fold: foldRow, holds: rowHolds, show: showActs } = rowActs;
+  const { fold: foldJump, drop: dropJump, show: showSections } = jump;
+  const pressActs = useCallback(() => { foldJump(); showActs(); }, [foldJump, showActs]);
+  const pressJump = useCallback(() => { foldRow(); showSections(); }, [foldRow, showSections]);
+  const showRow = useCallback(() => showActs(dropJump()), [dropJump, showActs]);
+  const showBox = useCallback(() => setFolds((f) => (f.actions ? { ...f, actions: false } : f)), [setFolds]);
   // A QUESTION ASKED (POP-UPS 1, unit (2)) is shown where it stands: the actions unfolded, in the box or under the row.
   // EACH HELD MOVE BY ITS OWN KEY (the chair's cure 1): a question asked again (another Back, another site move) opens them again.
   const asked = acts.find((a) => a.ask)?.ask;
@@ -674,26 +704,23 @@ export default function DossierRail({ name, names = null, children, settlement, 
     </aside>
     </div>
   );
-  // opened or shut by another road than its press (a reader's device, a script), the lines follow it
-  const follow = (/** @type {import('react').ToggleEvent<HTMLDetailsElement>} */ e) => { if (e.currentTarget.open !== rowOpen) (rowOpen ? foldRow : showRow)(); };
-  const more = has ? (
-    <details className="lk-dr-row__more lk-secfold" ref={pressRef} open={rowOpen} onToggle={follow}>
-      <summary className="lk-dr-row__ctl lk-secfold__summary" aria-controls={rowId}
-        onClick={(e) => { e.preventDefault(); usedTool('bookmark', rowOpen ? 'close' : 'open', { part: 'actions' }); (rowOpen ? foldRow : showRow)(); }}>{ACTIONS}</summary>
-    </details>
-  ) : null;
-  // WHAT THE ROW'S "ACTIONS" UNFOLDS stands beneath the row, in the page's flow; no box, no layer over the words
+  const more = has ? <RowPress words={ACTIONS} part="actions" its={rowActs} show={pressActs} /> : null;
+  // WHAT EACH OF THE ROW'S PRESSES UNFOLDS stands beneath the row, in the page's flow; no box, no layer over the words
   const below = has ? (
-    <div className="lk-dr-row__menu" id={rowId} ref={listRef} role="group" aria-label={ACTIONS} hidden={!rowOpen}>
+    <RowMenu words={ACTIONS} its={rowActs}>
       {drafted ? box === false && <DraftActions draft={draft} reveal={showRow} /> : <Verbs acts={acts} place="row" asks={box === false} onPressed={foldRow} />}
-    </div>
+    </RowMenu>
   ) : null;
+  const row = {
+    open: jump.open, fold: foldJump, press: <RowPress words={JUMP} part="sections" its={jump} show={pressJump} />,
+    menu: (/** @type {import('react').ReactNode} */ list) => <RowMenu words={JUMP} its={jump}>{list}</RowMenu>,
+  };
 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} data-page-acts={handed ? '' : undefined} ref={frameEl}>
       <HandRailActs.Provider value={setHanded}>
       <RailAsRow.Provider value={box === false}>
-      <SectionList name={name} names={names} rail={rail} more={said ? <>{more}{said}</> : more} below={below} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={said ? <>{more}{said}</> : more} below={below} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare} row={row}>{children}</SectionList>
       </RailAsRow.Provider>
       </HandRailActs.Provider>
     </div>
