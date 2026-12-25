@@ -26,8 +26,9 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | account | 2be9c2fbf7 | 32 files: the account's sections, the Guide, the Privacy page and its pins, the numbers of the migrations | account's presses and words with wide-forms' sizes and short fields; change 267's wave beside 268's; the Guide's rows keep their lasting ids, "Keep a copy" is gone |
 | wide-dossier | dd12a60da0 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column |
 | chair-cures | 8faf307069 | topPicture.js, draftActionsInTheBox, five Compendium tests | the wheel reads the page's place at each turn, and lets go when half of a flick is gone; its export rule in the bookmark tests |
-| chair-late | 3210715798 | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account |
+| chair-late | d3f9232ae3 | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account. Its last head: the paper ends with its last line beside a longer bookmark too, so the least height in siteWash.css is gone, as you said |
 | economics-true | e9df6d86eb | nothing | |
+| import-cures | fc1510df45 | nothing | the site's search made anew with its sentences |
 
 ## Cures that are the join's own
 
@@ -73,8 +74,11 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 
 ## What is next
 
-The lanes of point 15 as each ends: conflict-people, trait-choices, import-cures, then search-words last; cure j; then the wording pass.
-Also named by the chair: import-cures ("IMPORT CURES END:"); search-ideas and
+The lanes of point 15 as each ends: conflict-people, trait-choices, economics-true's second turn ("ECONOMICS ENDS AGAIN:"), wide-dossier's last head,
+then search-words last; cure j; then the wording pass. conflict-people, trait-choices, wide-dossier, sample-words and words-registers have been
+merged on trial beside this branch: their clashes are known, both type checks stand at their ceilings.
+conflict-people carries search-words in it, so its three security tests are asked before conflict-people goes in.
+Also named by the chair: search-ideas and
 sample-words after search-words; power-says after wide-dossier's last head; words-registers at "WORDS REGISTERS END AGAIN:"; at the very end compendium-true and guide. After words-registers AND
 compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm run gen:site-search` once more.
 
@@ -89,8 +93,9 @@ compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm ru
 - e2e/saved-on-create.spec.js, "saved: the page stands in the draft's place", moves 23 px on some settlements, over the start commit too. Written down, not chased.
 - The reds that stood before are in docs/chair/2026-12-25/guidelines/OLD_REDS.txt. Beside them, red at e604dbd5d4 too:
   tests/design/organicHousesTowns (2), organicPeopleTowns (2), organicSamples (1), the sample settlements the chair renews at the end.
-- A wider run, 688 files that name a file two lanes changed, in ten parts: seven are read. What it found is cured (the search in the table of doors) or was
-  chair-cures' to set; tests/domain/display/offerStepsServed is an old red whose case account renamed. The other three parts are running.
+- A wider run, 688 files that name a file two lanes changed, in ten parts: nine are read. What it found is cured (the search in the table of doors; the heading's size in the Library's
+  row test; the layer of "Back to top" and Tonight's page in their registers) or was chair-cures' to set; tests/domain/display/offerStepsServed is an old
+  red whose case account renamed. The last part is running.
 - Browser tests of the lanes that came after the first half are queued behind it.
 
 ## For the chair
