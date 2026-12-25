@@ -224,7 +224,14 @@ export const PHRASE_IDS = Object.freeze(PHRASES.map((p) => p.id));
  * "the record" (a refusal notice) stays counted until a lane rules it.
  */
 export const ALLOW = Object.freeze({
-  'src/domain/display/institutionDisplayName.js': Object.freeze({ faction: Object.freeze(['Multiple criminal factions']) }),
+  'src/domain/display/institutionDisplayName.js': Object.freeze({ faction: Object.freeze(['Multiple criminal factions', 'Faction information']) }),
+  // 2026-12-25: the stored name of one service of theirs, joined on by these tables; it prints as 'Gang information' (institutionDisplayName.js)
+  'src/data/crisisServices.js': Object.freeze({ faction: Object.freeze(['politically_fractured', 'succession_void', 'insurgency', 'slave_revolt', 'religious_conversion', 'recently_betrayed']
+    .map((crisis) => `${crisis}.secrets.except.Faction information`)) }),
+  'src/data/serviceKinds.js': Object.freeze({ faction: Object.freeze(['secrets.services.Faction information']) }),
+  'src/data/townOffers.js': Object.freeze({ faction: Object.freeze(['information_brokerage']) }),
+  // 2026-12-25 (50201f277a): the owner's own order, "unofficial anecdotes of the clerk or personal inferences" for what the dossier's readers do not see
+  'src/copy/offTheRecord.js': Object.freeze({ 'the-record': Object.freeze(['text:Off the record', 'text:The clerk’s own inference, kept out of the record.']) }),
   'src/copy/en.js': Object.freeze({
     'the-engine': Object.freeze([
       'guidance.notes.realm.empty.a',
@@ -340,9 +347,10 @@ export function phraseHits(text) {
   return out;
 }
 
-function allowedFor(rel, key, id) {
+/** A unit is allowed by its key path; one outside any object literal, which has none, by its whole text (`text:…`). */
+function allowedFor(rel, key, id, text) {
   const byPhrase = ALLOW[rel];
-  return Boolean(key && byPhrase && byPhrase[id] && byPhrase[id].includes(key));
+  return Boolean(byPhrase && byPhrase[id] && (key ? byPhrase[id].includes(key) : byPhrase[id].includes(`text:${text}`)));
 }
 
 /**
@@ -354,7 +362,7 @@ export function scanSource(rel, sourceText) {
   const hits = [];
   for (const u of extractUnits(sourceText, rel)) {
     for (const [id, n] of Object.entries(phraseHits(u.text))) {
-      const allowed = allowedFor(rel, u.key, id);
+      const allowed = allowedFor(rel, u.key, id, u.text);
       hits.push({ id, n, line: u.line, key: u.key, kind: u.kind, text: u.text, allowed });
       if (!allowed) counts[id] = (counts[id] || 0) + n;
     }

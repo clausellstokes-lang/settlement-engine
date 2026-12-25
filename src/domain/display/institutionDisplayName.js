@@ -133,6 +133,7 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   // the seam their rows already print through; no house bears any of the four names, the service tables keep their keys
   'Theater':                    'Theatre',
   'Dream Parlor':               'Dream Parlour',
+  'Faction information':        'Gang information', // what the rival gangs sell; "faction" is a retired word (the style law)
   'Gray market goods':          'Grey market goods',
   'Apprenticeship programs':    'Apprenticeship programmes',
   // Second pass, row 335: the other services' names, read by the one spelling's table.
