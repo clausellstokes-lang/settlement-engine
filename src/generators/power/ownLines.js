@@ -7,12 +7,16 @@
  *   - the ruler's own (seatedRoster.js :: HOLDER_LINES) on a power that does not rule;
  *   - a line of little say on a power whose word is Significant or more;
  *   - the lord's household "though other powers hold more practical influence", where none is stronger;
- *   - a line that speaks of what does not stand here (RESTS_ON): the watch, the church and its institutions, the clergy, the guilds of a
- *     craft; and "No watch or patrol stands here", where somebody armed does.
- * Under the grid's law alone. The sentences after the line stay. No draw: the same settlement gives the same power the same line.
+ *   - a line that speaks of what does not stand here (RESTS_ON): the watch, the garrison, the church and its institutions, the clergy, the
+ *     guilds of a craft; and "No watch or patrol stands here", where somebody armed does.
+ * A sentence a crisis added that speaks of armed people or of the clergy (CRISIS_RESTS_ON) goes where none stand; it comes back with them,
+ * for a change that brings them works the powers anew. Every other sentence after the line stays.
+ * `ownLinesToday` adds the word's own line and the seat's words, for a birth's end (tiesToday.js) and for a change (townEdit/powerCards.js) alike.
+ * Under the grid's law alone. No draw: the same settlement gives the same power the same line.
  * @enforced-by tests/generators/power/ownLines.test.js
  */
 import { POWER_DESCRIPTION_LINES } from '../../data/powerDescriptionLines.js';
+import { nativeSemanticNames } from '../../domain/content/customContentSemanticAuthority.js';
 import { activeCrisisTypes } from '../../domain/facts/crisisKind.js';
 import { defenceOf } from '../../domain/facts/defence.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
@@ -21,7 +25,7 @@ import { liveInstitutions } from '../../domain/institutions/institutionRoster.js
 import { powerOfRow, rowOfKind } from '../../domain/seat/majorPowers.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
-import { littleSayOf } from './claimStanding.js';
+import { inSeatWords, littleSayOf, settleClaimsToFinalLabel } from './claimStanding.js';
 import { HOLDER_LINES } from './seatedRoster.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -32,30 +36,45 @@ const READY = Object.freeze({
 });
 /** The words of strength beside which "little weight" is not so. */
 const OF_WEIGHT = new Set(['Significant', 'Strong', 'Dominant']);
+/** The words beside which "genuine political weight" is not. */
+const OF_LITTLE_WEIGHT = new Set(['Minor', 'Suppressed']);
 const LORDS_HOUSEHOLD = rowOfKind('noble', 'village').desc;
 /** "listened to when trouble comes and seldom before": while a crisis stands, trouble has come. */
 const WHEN_TROUBLE_COMES = rowOfKind('military', 'town').desc;
 
 const craftGuildStands = (/** @type {Rec} */ s) => liveInstitutions(s).some((i) => /\bguilds?\b/i.test(String(i?.name ?? '')) && /craft/i.test(String(i?.category ?? '')));
 
-/** @typedef {{ watch: boolean, armed: boolean, church: boolean, clergy: boolean, guilds: boolean }} Stands */
+/** @typedef {{ watch: boolean, garrison: boolean, armed: boolean, church: boolean, clergy: boolean, guilds: boolean }} Stands */
 /** What stands here of all that the lines below speak of, each asked of the one reader of its kind. @param {Rec} s @returns {Stands} */
 export function standsHere(s) {
   const { watch, garrison, militia, mercenary } = defenceOf(s);
   const { hasChurch, seniorCleric } = factsOf(s).faith;
   const clergy = hasChurch || seniorCleric !== null || liveInstitutionNames(s).some((name) => /^priest \(resident\)/i.test(name));
-  return { watch, armed: watch || garrison || militia || mercenary, church: hasChurch, clergy, guilds: craftGuildStands(s) };
+  return { watch, garrison, armed: watch || garrison || militia || mercenary, church: hasChurch, clergy, guilds: craftGuildStands(s) };
 }
 /**
- * The power step's lines that rest on what stands here (rulingStructure.js, militaryForceLine.js), each with what makes it so.
- * @type {ReadonlyArray<readonly [RegExp, (here: Stands) => boolean]>}
+ * The power step's lines that rest on what stands here (rulingStructure.js, militaryForceLine.js), each with what makes it so. An army of
+ * genuine weight needs a garrison and a word that bears it out; where a watch stands, the line of the lower word is the watch's (claimStanding.js).
+ * @type {ReadonlyArray<readonly [RegExp, (here: Stands, row: Rec) => boolean]>}
  */
 const RESTS_ON = Object.freeze([
   [/^(?:Town|City) watch; [^.]*\./, (/** @type {Stands} */ here) => here.watch],
+  [/^Standing army [^.]*\./, (/** @type {Stands} */ here, /** @type {Rec} */ row) => here.garrison && (here.watch || !OF_LITTLE_WEIGHT.has(String(row.powerLabel)))],
   [/^No watch or patrol stands here; [^.]*\./, (/** @type {Stands} */ here) => !here.armed],
   [/^(?:The \w+ priest is|The local clergy serve|Clergy are present|Clergy operate here) [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
   [/^(?:Church institutions|Church holds|Clergy and church institutions|Major church institutions [^.]*\.) [^.]*\./, (/** @type {Stands} */ here) => here.church],
   [/^(?:Well-organi[sz]ed craft guilds|Craft guilds|Artisan guilds) [^.]*\./, (/** @type {Stands} */ here) => here.guilds],
+]);
+
+/**
+ * The sentences a crisis adds (stressFactions.js) that say what armed people or the clergy do, each with who must stand for it.
+ * @type {ReadonlyArray<readonly [RegExp, (here: Stands) => boolean]>}
+ */
+const CRISIS_RESTS_ON = Object.freeze([
+  [/ Fully deployed for containment\. [^.]* are being asked to do things [^.]*\./, (/** @type {Stands} */ here) => here.armed],
+  [/ The institution's charitable work among new arrivals [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
+  [/ The pastoral burden of wartime [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
+  [/ Losing congregation to the new faith faster than leadership acknowledges publicly\./, (/** @type {Stands} */ here) => here.clergy],
 ]);
 
 /** The ready line this settlement gives a power, always the same one; null for a power of no kind. @param {Rec} s @param {Rec} row @returns {string | null} */
@@ -72,7 +91,7 @@ function untrueLineOf(row, rows, trouble, here) {
   return Object.values(HOLDER_LINES).find((line) => desc.startsWith(line))
     ?? (OF_WEIGHT.has(String(row.powerLabel)) && !(trouble && desc.startsWith(WHEN_TROUBLE_COMES)) ? littleSayOf(desc) : null)
     ?? (desc.startsWith(LORDS_HOUSEHOLD) && rows.every((r) => r === row || !(Number(r.power) > Number(row.power))) ? LORDS_HOUSEHOLD : null)
-    ?? RESTS_ON.map(([line, so]) => (so(here) ? null : line.exec(desc)?.[0])).find(Boolean) ?? null;
+    ?? RESTS_ON.map(([line, so]) => (so(here, row) ? null : line.exec(desc)?.[0])).find(Boolean) ?? null;
 }
 
 /**
@@ -86,6 +105,24 @@ export function withTrueOwnLines(s, rows) {
     if (!row || row.isGoverning === true || typeof row.desc !== 'string') return row;
     const untrue = untrueLineOf(row, rows, trouble, here);
     const ready = untrue ? readyLineOf(s, row) : null;
-    return untrue && ready ? { ...row, desc: ready + row.desc.slice(untrue.length) } : row;
+    const lined = untrue && ready ? ready + row.desc.slice(untrue.length) : row.desc;
+    const desc = CRISIS_RESTS_ON.reduce((said, [sentence, so]) => (so(here) ? said : said.replace(sentence, '')), lined);
+    return desc === row.desc ? row : { ...row, desc };
+  });
+}
+
+/**
+ * EVERY OWN LINE AS IT IS SO TODAY, on the finished figures and the seat as it stands: the line true where the power stands, the line of its
+ * word, and the council named only where one sits. A birth's end and every change ask it, so the two give one card.
+ * @param {Rec} s the settlement @param {Rec[]} rows its powers @returns {Rec[]} the powers with those lines, copies where one moves
+ */
+export function ownLinesToday(s, rows) {
+  if (!ruledByTheGrid(s)) return rows;
+  const council = ['council', 'assembly'].includes(s.powerStructure?.seat?.way);
+  const told = withTrueOwnLines(s, rows).map((row) => (typeof row?.desc === 'string' ? { ...row } : row));
+  settleClaimsToFinalLabel(told, new Set(told), String(s.tier || ''), nativeSemanticNames(liveInstitutions(s)).map((name) => String(name).toLowerCase()));
+  return told.map((row, i) => {
+    const desc = row?.isGoverning === true || typeof row?.desc !== 'string' ? row?.desc : inSeatWords(row.desc, council);
+    return desc === rows[i]?.desc ? rows[i] : { ...row, desc };
   });
 }

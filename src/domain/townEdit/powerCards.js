@@ -6,9 +6,9 @@
  * writes both on its finished figures; a change moves the figures, the list or the seat after them, so the card is laid again:
  *
  *   THE OWN LINE    the power that rules says what it is as the ruler (seatedRoster.js :: HOLDER_LINES); any other has a line that is so
- *                   beside the ruler (generators/power/ownLines.js); a claim that a weak power's word denies takes the line of that
- *                   word, and names a council only where one sits (claimStanding.js). None speaks of a watch, a church, a priest or a
- *                   guild that is gone.
+ *                   beside the ruler, as a birth's end has it (generators/power/ownLines.js :: ownLinesToday): a claim that a weak power's
+ *                   word denies takes the line of that word, a council is named only where one sits, and nothing speaks of a watch, a
+ *                   garrison, a church, a priest or a guild that is gone. A crisis's sentence on the line stands and goes by the same rule.
  *   THE SENTENCES   those true today (rosterText.js :: standingToday), in place of those it had.
  *
  * Under the grid's law alone, where the marked row is a power. A description its maker wrote stays, and so does every card where the step
@@ -16,12 +16,10 @@
  * @enforced-by tests/domain/townEdit/powerCards.test.js
  */
 import { gridPowerOf } from '../../data/governmentGrid.js';
-import { inSeatWords, settleClaimsToFinalLabel } from '../../generators/power/claimStanding.js';
 import { RANK_STANDINGS } from '../../generators/power/factionStanding.js';
-import { standsHere, withTrueOwnLines } from '../../generators/power/ownLines.js';
+import { ownLinesToday, standsHere } from '../../generators/power/ownLines.js';
 import { standingToday } from '../../generators/power/rosterText.js';
 import { HOLDER_LINES } from '../../generators/power/seatedRoster.js';
-import { nativeSemanticNames } from '../content/customContentSemanticAuthority.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nameOf } from '../rulingPower.js';
 import { ANY_WORDS, RIVAL_NOTES } from '../seat/readerFace.js';
@@ -57,14 +55,11 @@ export function powerCardsAnew(before, after) {
   const rows = rowsOf(after);
   if (!ruledByTheGrid(after) || !after.powerStructure?.seat || !rows.length || readsOf(before) === readsOf(after)) return after;
   const houses = liveInstitutions(after);
-  const council = ['council', 'assembly'].includes(after.powerStructure.seat.way);
   const kept = (/** @type {Rec} */ row) => typeof row.desc !== 'string' || isEdited(row, 'desc');
-  const bare = withTrueOwnLines(after, rows.map((row) => (kept(row) ? row : { ...row, desc: row.isGoverning === true ? rulersLine(after, ownLineOf(row.desc)) : inSeatWords(ownLineOf(row.desc), council) })));
-  settleClaimsToFinalLabel(bare, new Set(bare.filter((_row, i) => !kept(rows[i]))), String(after.tier || ''), nativeSemanticNames(houses).map((n) => String(n).toLowerCase()));
-  const own = bare.map((row) => (row.isGoverning === true ? row.desc : inSeatWords(String(row.desc), council))); // the line of a word names the seat by its way too
+  const own = ownLinesToday(after, rows.map((row) => (kept(row) ? row : { ...row, desc: row.isGoverning === true ? rulersLine(after, ownLineOf(row.desc)) : ownLineOf(row.desc) })));
   const told = rows.map((row, i) => {
     if (kept(row)) return row;
-    const desc = [own[i], standingToday(after.powerStructure, houses, nameOf(/** @type {any} */ (row)), after.npcs)].filter(Boolean).join(' ');
+    const desc = [own[i].desc, standingToday(after.powerStructure, houses, nameOf(/** @type {any} */ (row)), after.npcs)].filter(Boolean).join(' ');
     return desc === row.desc ? row : { ...row, desc };
   });
   return told.every((row, i) => row === rows[i]) ? after : { ...after, powerStructure: { ...after.powerStructure, factions: told } };
