@@ -25,7 +25,7 @@
 
 import { bornNameOf } from '../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { textOf } from '../domain/facts/textOf.js';
-import { defenseWordsFindings } from '../domain/coherence/defenseWordsFindings.js'; import { factsOf } from '../domain/facts/factsOf.js'; import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js'; // F11, CENSUS-1c, R2-CODE-A P1: one line
+import { defenseWordsFindings } from '../domain/coherence/defenseWordsFindings.js'; import { factsOf } from '../domain/facts/factsOf.js'; import { legitimacyCrisisOf } from '../domain/facts/legitimacyCrisis.js'; import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js'; // F11, CENSUS-1c, R2-CODE-A P1: one line
 import {
   clearActiveRng,
   getActiveRng,
@@ -863,7 +863,7 @@ export const generateSettlementReason = (tier, route, neighbor, _config = {}, fo
  * Generate a short, vivid one-liner describing the settlement's current
  * political/social pressure. Used in the Overview tab header.
  */
-export const generatePressureSentence = settlement => {
+export const generatePressureSentence = (settlement, pickRow = pickRandom2) => {
   if (!settlement) return null;
   const detail = genPressureDetail(settlement);
 
@@ -882,7 +882,7 @@ export const generatePressureSentence = settlement => {
       // roll moves and no town that printed a true row moves.
       const isTwinRow = (/** @type {unknown} */ t) => !!t && typeof t === 'object' && typeof (/** @type {{twinOf?: unknown}} */ (t)).twinOf === 'string';
       const twins = templates.filter(isTwinRow), drawable = twins.length ? templates.filter((t) => !isTwinRow(t)) : templates;
-      const licensed = drawable.filter((t) => typeof textOf(t) !== 'string' || defenseWordsFindings(settlement, textOf(t)).length === 0), pool = licensed.length ? licensed : drawable, drawn = pickRandom2(pool), facts = factsOf(settlement), admitted = (/** @type {unknown} */ t) => declarationAdmits(declarationOf(t), /** @type {any} */ (facts)).admitted, at = pool.indexOf(drawn);
+      const licensed = drawable.filter((t) => typeof textOf(t) !== 'string' || defenseWordsFindings(settlement, textOf(t)).length === 0), pool = licensed.length ? licensed : drawable, drawn = pickRow(pool), facts = factsOf(settlement), admitted = (/** @type {unknown} */ t) => declarationAdmits(declarationOf(t), /** @type {any} */ (facts)).admitted, at = pool.indexOf(drawn);
       const twinOfDrawn = twins.find((t) => /** @type {{twinOf: string}} */ (t).twinOf === textOf(drawn) && admitted(t));
       const template = textOf(admitted(drawn) ? drawn : ([...pool.slice(at + 1), ...pool.slice(0, at)].find(admitted) ?? twinOfDrawn ?? drawn)); // R2-CODE-A P1 (the chair's ruling (a)): a row's own `needs` are honoured after the one pick; a refused row resolves draw-free to the next admitted one
       const said = typeof template === 'function' ? template(detail) : template; return typeof said === 'string' ? withPowerVerb(said, detail.topFaction, 'controls', 'control') : said; // NAMES-2 (item 5): the leading power's verb takes its number ("the Merchant Guilds control one district"), after the draw
@@ -912,6 +912,20 @@ export const generatePressureSentence = settlement => {
   }
 
   return null;
+};
+
+/**
+ * The pressure line on the finished legitimacy (OLD REDS, 2026-12-25): the ruler's place cuts it after the line is written, so a row that says the people are loyal could
+ * stand beside a legitimacy crisis. The row that was drawn is found again, not drawn, and gives way as it would have at its pick; every other line stays as it is.
+ * @enforced-by tests/domain/bar6ScenesGoods.test.js
+ * @param {any} settlement
+ */
+export const settlePressureToLegitimacy = (settlement) => {
+  const said = settlement?.pressureSentence;
+  if (typeof said !== 'string' || legitimacyCrisisOf(settlement) !== true || genPressureDetail(settlement).stressType !== 'wartime') return; // the war's lines alone say "loyal", and they draw nothing
+  let refused = false;
+  const now = generatePressureSentence(settlement, (/** @type {any[]} */ pool) => { const row = pool.find((t) => sharesSentence(said, textOf(t))); refused = !!row && declarationOf(row).excludes.includes('legitimacy crisis'); return row ?? pool[0]; });
+  if (refused && now) settlement.pressureSentence = now;
 };
 
 // ─── generateArrivalScene ─────────────────────────────────────────────────────
