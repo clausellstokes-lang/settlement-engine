@@ -136,7 +136,8 @@ describe('GS-2: one faction set, the power factions', () => {
     let seen = 0;
     const ungrounded = [];
     // read here without the code under test: the side is the power a person leads, else the power their institution gives most to
-    const TENSE = ['gov_mil_friction', 'mutual_leverage', 'secret_between', 'econ_crim_exploitation', 'gov_econ_dependence', 'old_debt', 'money_on_account', 'family_complication'];
+    // set to the chair's ruling of 2026-12-25: an old debt and money on account are no strain
+    const TENSE = ['gov_mil_friction', 'mutual_leverage', 'secret_between', 'econ_crim_exploitation', 'gov_econ_dependence', 'family_complication'];
     const atOdds = (r) => r.covert !== true && (['rival', 'enemy'].includes(r.type) || TENSE.includes(r.archetypeKey));
     const sideOf = (n, a, b) => {
       const ms = (n?.memberships || []).filter((m) => m && typeof m.power === 'string');
@@ -213,21 +214,27 @@ describe('GS-2: generateConflicts pairs power factions across people at odds', (
     expect(both[1].desc).toContain('are in moderate conflict over');
   });
 
-  test('the gravity: the leaders high, the first three moderate, a minor figure low; one step up for enemies or a second pair', () => {
-    const pair = (ranks, standing, count = 1) => gravityOf({ ties: 1, count, best: { ranks, standing } });
+  // SET TO THE CHAIR'S RULING of 2026-12-25: the tie speaks both ways (enemies a step up, a tense tie a step down) and nothing is counted
+  test('the gravity: by the places of the two at odds, enemies one step up, a tense tie one step down, held between low and high', () => {
+    const pair = (ranks, standing) => gravityOf({ ties: 1, best: { ranks, standing } });
+    // two who lead their powers
+    expect(pair([1, 1], 'enemies')).toBe('high');
     expect(pair([1, 1], 'rivals')).toBe('high');
-    expect(pair([1, 1], 'enemies', 3)).toBe('high');
-    expect(pair([1, 3], 'rivals')).toBe('moderate');
-    expect(pair([2, 3], 'tense')).toBe('moderate');
+    expect(pair([1, 1], 'tense')).toBe('moderate');
+    // both among the first three
     expect(pair([2, 3], 'enemies')).toBe('high');
-    expect(pair([2, 3], 'tense', 2)).toBe('high');
+    expect(pair([1, 3], 'rivals')).toBe('moderate');
+    expect(pair([2, 3], 'tense')).toBe('low');
+    // a minor figure on a side
+    expect(pair([4, 2], 'enemies')).toBe('moderate');
     expect(pair([1, 4], 'rivals')).toBe('low');
     expect(pair([4, 4], 'tense')).toBe('low');
-    expect(pair([4, 2], 'enemies')).toBe('moderate');
-    expect(pair([4, 4], 'rivals', 2)).toBe('moderate');
+    // nothing is counted: a second pair at odds, or many ties, move no step
+    expect(gravityOf({ ties: 9, count: 5, best: { ranks: [2, 3], standing: 'tense' } })).toBe('low');
+    expect(gravityOf({ ties: 9, count: 5, best: { ranks: [4, 4], standing: 'rivals' } })).toBe('low');
     // a pair of powers that a rival or enemy tie crosses by its people's homes while nobody stands at odds by their places: as before
-    expect(gravityOf({ ties: 1, count: 0, best: null })).toBe('moderate');
-    expect(gravityOf({ ties: 2, count: 0, best: null })).toBe('high');
+    expect(gravityOf({ ties: 1, best: null })).toBe('moderate');
+    expect(gravityOf({ ties: 2, best: null })).toBe('high');
     // a minor figure in a made conflict: the sentence says low
     const low = ['gs2-low', 'gs2-low-1', 'gs2-low-2'].map((seed) => seeded(seed, () => generateConflicts(groups(), [{ from: 'n', to: 'a', type: 'rival' }], {}, [], cast)))[0];
     expect(low.map((c) => [c.parties.join(' / '), c.intensity])).toEqual([['Town Council / Military/Guard', 'low']]);

@@ -1,11 +1,12 @@
 /**
  * pointPeople.test.js: WHO STANDS FOR EACH POWER IN A CONFLICT (domain/people/pointPeople.js), on records made by hand, and the line
- * that names them (domain/display/pointPeopleLine.js). The generated settlements are read in tests/joins/conflictPeople.test.js.
+ * that names them (domain/display/pointPeopleLine.js). The generated settlements are read in tests/joins/conflictsSeam.test.js
+ * and, as a reader is served them, in tests/security/conflictPeopleServed.test.js.
  */
 import { describe, expect, test } from 'vitest';
 import { STRESS_ECONOMIC_EFFECTS } from '../../../src/data/npcData.js';
 import { homePlaceOf } from '../../../src/generators/people/standing.js';
-import { MINOR_PLACE, TENSE_KINDS, oddsOfTie, pairsAtOdds, pointPeopleOf, readerPointPeopleOf, sideOf } from '../../../src/domain/people/pointPeople.js';
+import { MINOR_PLACE, TENSE_KINDS, oddsOfTie, pairsAtOdds, peaceMadeIn, pointPeopleOf, readerPointPeopleOf, sideOf } from '../../../src/domain/people/pointPeople.js';
 import { pointLineOf, pointLineWords } from '../../../src/domain/display/pointPeopleLine.js';
 
 const M = 'Merchants', A = 'Artisans', G = 'Guild Council';
@@ -25,15 +26,25 @@ describe('the kinds of tie that set two people at odds', () => {
       expect(STRESS_ECONOMIC_EFFECTS[key]?.label, key).toBe(name);
       expect(['political', 'debtor_creditor', 'family'], key).toContain(STRESS_ECONOMIC_EFFECTS[key].type);
     }
-    // every political kind and every kind of debt of the store is taken, and the one family kind
-    const taken = Object.entries(STRESS_ECONOMIC_EFFECTS).filter(([, row]) => ['political', 'debtor_creditor', 'family'].includes(row.type)).map(([key]) => key).sort();
+    // set to the chair's ruling of 2026-12-25: the political kinds, the family kind and the kinds of debt, but for the two whose own lines tell of thanks and patience
+    const taken = Object.entries(STRESS_ECONOMIC_EFFECTS).filter(([, row]) => ['political', 'debtor_creditor', 'family'].includes(row.type)).map(([key]) => key)
+      .filter((key) => !['old_debt', 'money_on_account'].includes(key)).sort();
     expect(taken).toEqual(Object.keys(TENSE_KINDS).sort());
+    expect(Object.keys(TENSE_KINDS)).toContain('secret_between');
+  });
+  test('an old debt and money on account set nobody at odds, by key or by printed name', () => {
+    for (const key of ['old_debt', 'money_on_account']) {
+      expect(oddsOfTie({ type: 'debtor_creditor', archetypeKey: key }), key).toBe(null);
+      expect(oddsOfTie({ type: 'debtor_creditor', typeName: STRESS_ECONOMIC_EFFECTS[key].label }), key).toBe(null);
+    }
+    const record = { npcs: six(), relationships: [tie('m1', 'a1', 'debtor_creditor', { archetypeKey: 'old_debt' }), tie('m2', 'a2', 'debtor_creditor', { archetypeKey: 'money_on_account' })] };
+    expect(pointPeopleOf(record, conflict)).toEqual({ people: ['m1', 'a1'], standing: null, pairs: 0 });
   });
   test('an enemy, a rival, a tense kind by its key or by its printed name; never a covert tie, never a friendly kind', () => {
     expect(oddsOfTie({ type: 'enemy' })).toBe('enemies');
     expect(oddsOfTie({ type: 'rival' })).toBe('rivals');
     expect(oddsOfTie({ type: 'political', archetypeKey: 'mutual_leverage' })).toBe('tense');
-    expect(oddsOfTie({ type: 'debtor_creditor', typeName: 'Outstanding Debt' })).toBe('tense');
+    expect(oddsOfTie({ type: 'debtor_creditor', typeName: 'Financial Dependence' })).toBe('tense'); // set to the ruling: an old debt is no strain
     expect(oddsOfTie({ type: 'enemy', covert: true })).toBe(null);
     expect(oddsOfTie({ type: 'debtor_creditor', archetypeKey: 'handler_debt', covert: true })).toBe(null);
     expect(oddsOfTie({ type: 'ally', archetypeKey: 'wary_alliance' })).toBe(null);
@@ -106,6 +117,16 @@ describe('where no pair at odds stands', () => {
     expect(pointPeopleOf(guest, conflict).people).toEqual(['m1', 'g']);
     expect(pointPeopleOf({ npcs: [], relationships: [] }, conflict).people).toEqual([null, null]);
   });
+  test('whoever leads the other power never stands for this one, whichever of the two is named first', () => {
+    // the leader of the Artisans has a lesser place among the Merchants, who have nobody of their own
+    const people = [card('a1', [[A, 1, 0.4], [M, 2, 0.6]]), card('a2', [[A, 2, 1]])];
+    expect(pointPeopleOf({ npcs: people, relationships: [] }, conflict).people).toEqual([null, 'a1']);
+    expect(pointPeopleOf({ npcs: people, relationships: [] }, { parties: [A, M] }).people).toEqual(['a1', null]);
+    // one whose home is the other power stands for it, and never for this one
+    const homed = [card('h', [[A, 2, 0.7], [M, 2, 0.3]])];
+    expect(pointPeopleOf({ npcs: homed, relationships: [] }, conflict).people).toEqual([null, 'h']);
+    expect(pointPeopleOf({ npcs: homed, relationships: [] }, { parties: [A, M] }).people).toEqual(['h', null]);
+  });
   test('total over anything', () => {
     for (const record of [null, undefined, {}, { npcs: 'x', relationships: 3 }, { npcs: [null, 4, {}], relationships: [null, {}] }]) {
       expect(pointPeopleOf(record, conflict).people).toEqual([null, null]);
@@ -118,6 +139,25 @@ describe('where no pair at odds stands', () => {
     const before = JSON.stringify([record, conflict]);
     pointPeopleOf(record, conflict); readerPointPeopleOf(record, conflict); pointLineOf(record, conflict);
     expect(JSON.stringify([record, conflict])).toBe(before);
+  });
+});
+
+describe('peace made across a conflict\'s two powers', () => {
+  const before = () => ({ npcs: six(), relationships: [tie('m1', 'a1', 'rival'), tie('m2', 'a2', 'enemy')] });
+  test('two who stood at odds have no tie at odds left, and everybody who stood at odds is still there', () => {
+    expect(peaceMadeIn(before(), { npcs: six(), relationships: [tie('m2', 'a2', 'enemy')] }, conflict)).toBe(true);
+    expect(peaceMadeIn(before(), { npcs: six(), relationships: [tie('m1', 'a1', 'ally'), tie('m2', 'a2', 'enemy')] }, conflict)).toBe(true);
+    // though others stand at odds across the two powers by now
+    expect(peaceMadeIn(before(), { npcs: six(), relationships: [tie('m3', 'a3', 'enemy')] }, conflict)).toBe(true);
+  });
+  test('not where the ties stand, where nobody stood at odds, or where one who stood at odds is gone or ousted', () => {
+    expect(peaceMadeIn(before(), before(), conflict)).toBe(false);
+    expect(peaceMadeIn({ npcs: six(), relationships: [] }, { npcs: six(), relationships: [] }, conflict)).toBe(false);
+    expect(peaceMadeIn(before(), { npcs: six().slice(1), relationships: [tie('m2', 'a2', 'enemy')] }, conflict)).toBe(false);
+    const people = six(); people[0].ousted = true;
+    expect(peaceMadeIn(before(), { npcs: people, relationships: [tie('m2', 'a2', 'enemy')] }, conflict)).toBe(false);
+    expect(peaceMadeIn(before(), null, conflict)).toBe(false);
+    expect(peaceMadeIn(before(), before(), null)).toBe(false);
   });
 });
 

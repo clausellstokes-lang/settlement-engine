@@ -106,7 +106,7 @@ describe('each kind, on every size', () => {
   }, 60_000);
 
   test('a tie goes; neither line of the Overview repeats it, also where the other person\'s own tie back stands; no figure and no other tie moves', () => {
-    let retold = 0; let asNone = 0;
+    let retold = 0; let asNone = 0; let peace = 0;
     for (const s of settlements) {
       const said = JSON.stringify([s.prominentRelationship, s.pressureSentence]);
       const ties = s.relationships.filter((t, k) => k % 7 === 0 || said.includes(JSON.stringify(t.tension).slice(1, -1)));
@@ -130,23 +130,28 @@ describe('each kind, on every size', () => {
           }
         }
         // in a crisis the institutions weigh their people's ties (R129): what they hold back for them may follow, as the figures do, and whom it falls on (crisisCastsAnew.js)
-        const FOLLOW = ['npcs', 'relationships', 'prominentRelationship', 'pressureSentence', 'powerStructure', 'townPlaces', 'crisisHolds', 'stress', 'stressors'];
+        // SET TO THE NEW TRUTH 2026-12-25 (CONFLICT PEOPLE): a tie taken away between the last two at odds across two powers ends their conflict in peace, and the delta names it
+        const atPeace = done.delta.filter((l) => l.op === 'remove' && l.thing.kind === 'quarrel' && l.cause === 'peace_made').map((l) => l.thing.id);
+        if (atPeace.length) { peace += 1; expect(after.conflicts.length).toBe(s.conflicts.length - atPeace.length); }
+        const FOLLOW = ['npcs', 'relationships', 'prominentRelationship', 'pressureSentence', 'powerStructure', 'townPlaces', 'crisisHolds', 'stress', 'stressors', ...(atPeace.length ? ['conflicts'] : [])];
         expect(without(after, ...FOLLOW)).toBe(without(s, ...FOLLOW));
         expect(crises(after)).toBe(crises(s));
-        if (!s.stress) expect(butFigures(after)).toEqual(butFigures(s));
+        if (!s.stress && !atPeace.length) expect(butFigures(after)).toEqual(butFigures(s));
         // in a crisis the figures move by more than the unity: which powers stand, who rules and what is fought over do not
         const stand = (x) => [x.powerStructure.factions.map((f) => [f.faction, f.isGoverning === true]).sort(), x.powerStructure.seat.name, x.powerStructure.conflicts];
-        expect(stand(after)).toEqual(stand(s));
+        const ended = (c) => atPeace.includes(cardPartAddress('conflict', c).split(':').slice(2).join(':'));
+        expect(stand(after)).toEqual([...stand(s).slice(0, 2), stand(s)[2].filter((c) => !ended(c))]); // but the conflict that ended in peace
         // a goal that rested on the tie, of the two it held; of any other person, their place and what reads it
         for (const [k, p] of after.npcs.entries()) {
           if ([tie.from, tie.to].includes(p.id)) continue;
           const fields = Object.keys(p).filter((f) => JSON.stringify(p[f]) !== JSON.stringify(s.npcs[k][f]));
-          expect(fields.filter((f) => !['memberships', 'importance', 'structuralRank'].includes(f) && !(f === 'goal' && s.npcs[k].goal.intent && ['short', 'long'].some((v) => s.npcs[k].goal.intent[v]?.family === 'RANK'))), p.name).toEqual([]);
+          expect(fields.filter((f) => !['memberships', 'importance', 'structuralRank'].includes(f) && !(f === 'goal' && s.npcs[k].goal.intent && ['short', 'long'].some((v) => s.npcs[k].goal.intent[v]?.family === 'RANK')) && !(f === 'goal' && atPeace.length && ['short', 'long'].some((v) => s.npcs[k].goal?.intent?.[v]?.kind === 'conflict'))), p.name).toEqual([]); // a goal that spoke of a conflict that ended in peace is dealt again
         }
       }
     }
     expect(retold, 'NOT VACUOUS').toBeGreaterThan(0);
     expect(asNone, 'NOT VACUOUS: "None" too').toBeGreaterThan(0);
+    expect(peace, 'NOT VACUOUS: a conflict ended in peace').toBeGreaterThan(0);
   }, 120_000);
 
   test('a quarrel goes from both its homes and from the note of its two powers alone, which reads as it did before the quarrel', () => {

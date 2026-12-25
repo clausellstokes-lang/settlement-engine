@@ -18,7 +18,7 @@ import { instName } from './changeSummary.js';
 import {
   betweenMoved, conflictEndsLine, conflictLine, nowReads, heldInCrisisLine, newPersonLine, partInCrisisLine, peopleInLine, personPartLine, placeInPower, PROJECTION_WORDS, standsNowLine, tieLine, TOWN_PAGE_WORDS as W, unityLine,
 } from '../../copy/townPages.js';
-import { pointPeopleOf } from '../../domain/people/pointPeople.js';
+import { peaceMadeIn, pointPeopleOf } from '../../domain/people/pointPeople.js';
 
 /**
  * townPages/followsTold.js: WHAT A CHANGE OF THE PEOPLE BRINGS WITH IT (WHAT CHANGES; the owner's words of 2026-12-25: "every add or edit page should
@@ -144,8 +144,8 @@ function betweenTold(was, now, alike) {
 
 /**
  * WHO STANDS FOR A POWER IN A CONFLICT (domain/people/pointPeople.js, the reading the conflict's own entry prints): for a conflict that stands
- * before and after, a line for each side whose person is another now; and which of the conflicts that went ended in peace, nobody standing at odds
- * across its two powers any more, by the line that says a conflict went.
+ * before and after, a line for each side whose person is another now; and which of the conflicts that went ended in peace, the people who stood
+ * at odds across its two powers at odds no more (domain/people/pointPeople.js :: peaceMadeIn), by the line that says a conflict went.
  * A conflict with a power no page names is not told, as with the conflicts themselves.
  * @param {any} before @param {any} after @param {(id: unknown) => string} nameOf @param {ReadonlySet<string>} hidden the powers no page names
  * @returns {{ passed: string[], atPeace: Map<string, string> }}
@@ -166,7 +166,7 @@ function conflictPeopleTold(before, after, nameOf, hidden) {
   /** @type {Map<string, string>} */
   const atPeace = new Map();
   for (const c of stood.values()) {
-    if (stands.has(keyOf(c)) || !pointPeopleOf(before, c).standing || pointPeopleOf(after, c).standing) continue;
+    if (stands.has(keyOf(c)) || !peaceMadeIn(before, after, c)) continue; // whoever the places laid anew set at odds, it ended in peace
     atPeace.set(conflictLine(words(c.parties?.[0]), words(c.parties?.[1]), words(c.issue)), conflictEndsLine(powerNameWithArticle(c.parties[0]), powerNameWithArticle(c.parties[1])));
   }
   return { passed: orderByName(passed, (w) => w), atPeace };

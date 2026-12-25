@@ -194,6 +194,6 @@ describe('a reader\'s page', () => {
       expect(lines(overview).map((p) => squeeze(p.textContent)).sort()).toEqual(want);
       cleanup();
     }
-    expect(named).toBeGreaterThanOrEqual(0);
+    expect(named).toBeGreaterThan(0);
   });
 });

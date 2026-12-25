@@ -4,7 +4,7 @@
  *
  * HOW MANY: as ever, from the rival and enemy ties that cross two powers. WHICH PAIRS OF POWERS (the owner's word of 2026-12-25: a
  * conflict stems from people at odds, the higher ranked first): every pair of powers with people at odds, as
- * domain/people/pointPeople.js reads them, the best places at odds first. HOW GRAVE: by the places of the two at odds.
+ * domain/people/pointPeople.js reads them, the best places at odds first. HOW GRAVE: by the places of the two at odds and their tie.
  */
 import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { getInstFlags, getStressFlags, pick, randInt } from '../helpers.js';
@@ -204,17 +204,21 @@ const pairsToFill = (powers, relationships, placed, rivalPairs) => {
 const GRAVITY = Object.freeze(['low', 'moderate', 'high']);
 
 /**
- * HOW GRAVE A CONFLICT IS, laid when it is made: high where the two at odds lead their powers; moderate where both are among the first
- * three of theirs; low where a minor figure stands on a side; one step up where the two are enemies or more than one pair stands at
- * odds, never above high. A pair of powers that no two people stand at odds across by their places keeps the old reading (high for more
- * than one rival or enemy tie). It then stays as it was laid: whoever steps in inherits the quarrel as it stands.
- * @param {{ ties: number, best: import('../../domain/people/pointPeople.js').PairAtOdds | null, count: number }} pair @returns {string}
+ * HOW GRAVE A CONFLICT IS, laid when it is made (the chair's ruling of 2026-12-25): by the places of the two at odds, and the tie between
+ * them speaks both ways. The places: two who lead their powers, the highest step; both among the first three, the middle; a minor figure
+ * on a side, the lowest. The tie: enemies one step up, a tense tie one step down, rivals as the places say; held between the lowest and
+ * the highest. So leaders who are enemies or rivals are high, leaders with a tense tie moderate; among the first three enemies high,
+ * rivals moderate, a tense tie low; with a minor figure enemies moderate, else low. Nothing is counted. A pair of powers that no two
+ * people stand at odds across by their places keeps the old reading (high for more than one rival or enemy tie). It then stays as it was
+ * laid: whoever steps in inherits the quarrel as it stands.
+ * @param {{ ties: number, best: import('../../domain/people/pointPeople.js').PairAtOdds | null }} pair @returns {string}
  */
-export const gravityOf = ({ ties, best, count }) => {
+export const gravityOf = ({ ties, best }) => {
   if (!best) return ties > 1 ? 'high' : 'moderate';
   const worse = Math.max(...best.ranks);
   const step = worse === 1 ? 2 : worse < MINOR_PLACE ? 1 : 0;
-  return GRAVITY[Math.min(GRAVITY.length - 1, step + (best.standing === 'enemies' || count > 1 ? 1 : 0))];
+  const by = best.standing === 'enemies' ? 1 : best.standing === 'tense' ? -1 : 0;
+  return GRAVITY[Math.max(0, Math.min(GRAVITY.length - 1, step + by))];
 };
 
 // generateConflicts — the standing quarrels between POWERS (GS-2, ODQ §934.101).
