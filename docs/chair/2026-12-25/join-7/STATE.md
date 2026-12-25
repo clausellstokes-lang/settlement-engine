@@ -91,6 +91,9 @@ at the very end compendium-true ae3eaf089e (with the fixed ids under "When prior
 have been merged on trial beside this branch, so their clashes are known. After words-registers AND compendium-true: `npm run gen:compendium-data` once. After
 search-ideas: `npm run gen:site-search` once more.
 
+Left alone by the chair's word until it says so, but where a merge needs them (the conflicts move to Power): RelationshipsTab.jsx, PowerTab.jsx, powerView.js,
+DossierRail.jsx, SectionList.jsx, pdf/sections/WhoRunsThisTown.jsx, foundry/journalPages.js.
+
 ## What is red and why
 
 - The recorded settlements that economics-true's one draw moves, red over the start commit already, the chair's to record at the very end:
