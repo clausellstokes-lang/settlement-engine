@@ -8,14 +8,36 @@ file, T red only by time or load.
 
 ## Where it stands
 
-First pass done: every red case has its cause. The S and W cases are settled in the test files; the N cases stay red and wait for
-the close (below). Next: the whole list once more on the merged tree, the spies' fence, types, strict types, lint.
+Every red case has its cause. The S and W cases are settled in the test files; the N cases stay red and wait for the close (below).
+Two real faults are cured, each in a commit of its own.
 
 ## Real faults
 
-Cured: none so far.
+Neither stood in the list. Both were found on the way, by reading the settlements the list's cases were chosen again from.
 
-Left: none so far.
+Cured:
+
+1. A name that opens with "al-" did not head its sentence. bar0-city-under_siege+famine-rand-50, People, a tie:
+   before: "Muqallad al-Talli takes hard questions to al-Malika Samiha before taking them to anyone else. her answers plainly and charges
+   nothing."
+   after: "... before taking them to anyone else. al-Malika Samiha answers plainly and charges nothing."
+   (the names bear their long vowels on the page). src/data/people/personMention.js, SENTENCE_BREAK. In 410 births compared before and
+   after, only such sentences moved (this one, and two of r2r-metropolis-118). Held by bar7Lines.
+2. Two people of one settlement with one whole name. A Latin noblewoman is named by her family alone, and a claimant to an empty seat was
+   handed a family without asking whether a woman there bears it already. r2s-succession_void-village-48: the lady of the Manor and the
+   claimant against her were both "Valeria Ursa"; the claimant is "Postumia Corda" now. Likewise village-157, town-171 and
+   r2r-village-595: 4 of some 10,100 births read, all Latin. src/generators/people/nameMaker.js, romanName. The name is worked from the card's own key, so
+   no draw moves: in the four the people, institutions, goods and powers are the same in the same order but for that one name, and no
+   other Latin birth read has moved. Held by bar3People2Rows.
+
+No new sentence was written.
+
+Left, small:
+
+- A sentence that opens with a name in "al-" begins with a small letter: r2r-metropolis-118, "al-Ashraf Ammar would rather be repaid in
+  favours." The forge's own check counts it (narrative_realization, "Sentence begins with a lower-case word"). About one birth in a
+  thousand has such a name. The cure lies where the tie lines are put together, src/data/npcData.js, and wants a word from the chair:
+  "Al-Ashraf" at the head, or the small letter as it is.
 
 ## Looked at as a fault, and none
 
