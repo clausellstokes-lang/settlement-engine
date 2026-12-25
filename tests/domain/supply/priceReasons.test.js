@@ -64,7 +64,7 @@ describe('a service, its reason', () => {
   });
   it('its goods, by the reason of the ware that moves it most', () => {
     expect(reason(at([], {}, { bread: wareAt(3, 0.3, 'short:grain') }), 'Fresh bread', 'Bakery')).toBe('short:grain');
-    expect(reason(at([], {}, { bread: wareAt(3, 0.3, 'makers') }), 'Fresh bread', 'Bakery')).toBe('makers');
+    expect(reason(at([], {}, { bread: wareAt(3, 0.3, 'makers') }), 'Fresh bread', 'Bakery')).toBe('short'); // 2026-12-25: a bakery stands here
     expect(reason(at([], {}, { bread: wareAt(3, 0.3, 'short:grain'), meat: wareAt(2, 0.5) }), 'Lodging', 'Inn/Tavern')).toBe('short:grain');
     expect(reason(at([], {}, { bread: wareAt(1.2, 0.8), meat: wareAt(3, 0.3, 'makers') }), 'Lodging', 'Inn/Tavern')).toBe('short:meat');
     expect(reason(at(['wartime'], {}, { arms: { ...wareAt(1, 0.5), root: 'bar_iron' } }, { open: 0 }), 'Mercenary hire', 'Mercenary quarter')).toBe('short:bar_iron');

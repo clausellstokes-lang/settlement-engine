@@ -192,7 +192,7 @@ function LedgerTrade({ v, s, eco, posture }) {
 }
 
 /** Economic Flows (EconomicsTab :: EconomicFlowsSection): the filter words, each card an entry, the service economy. */
-function LedgerFlows({ eco, town, offerAudience }) {
+function LedgerFlows({ eco, town, offerAudience, exports }) {
   const [flowFilter, setFlowFilter] = useCarriedState('economics.flow', 'all');
   const services = eco.institutionalServices || [];
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
@@ -204,7 +204,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
           <FilterChoice key={x.key} chosen={flowFilter === x.key} onPick={() => { if (flowFilter !== x.key) usedTool('page_filter', 'trade'); setFlowFilter(x.key); }}>{x.label}</FilterChoice>
         ))}
       </p>
-      {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={`(${g.members.length})`}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} offerAudience={offerAudience} /> : (() => { const { chain, at: i } = m; const line = f.lineOf.get(chain);
+      {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={`(${g.members.length})`}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} offerAudience={offerAudience} exports={exports} /> : (() => { const { chain, at: i } = m; const line = f.lineOf.get(chain);
         const incomeEntries = sharesOf(chain);
         const shown = chainPrintName(chain, town); const printed = printedName(shown.label);
         const facts = chainFlowFacts(chain, instNames, shown, town);
@@ -245,11 +245,11 @@ const rosterName = (town, house) => (town?.institutions || []).find((i) => Strin
  * card does not; its "Export", or the tag that its export has stopped, runs in after the clerk's word as the entry's
  * particular, in today's words.
  */
-function LedgerService({ svc, town, offerAudience }) {
+function LedgerService({ svc, town, offerAudience, exports }) {
   const card = serviceCardShown(town, svc); const outs = serviceOutputsOnCard(svc, town, { audience: offerAudience }); // E2, E3: what the Services page sells, or the line goes
   return (
     <Entry className="lk-ledger-flow" name={printedName(svc.label)}
-      particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
+      particulars={svc.exportable && soldAbroad([svc.label, svc.output, ...outs], exports) ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
       word={card.word || null} wordInk={supplyInkOf(card.word)}
       lines={[{ label: 'Via', value: townPrinted(orderByName(serviceHousesOnCard(svc, town).map((h) => printedName(institutionHouseLabelShownIn(rosterName(town, h), /** @type {never} */ (town)))), (h) => h).join(', ')) },
         ...(outs.length > 0 ? [{ label: 'Outputs', value: orderByName(outs.slice(0, 3).map((o) => String(printedName(o))), (o) => o).join(', ') }] : [])]}>
@@ -343,7 +343,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
       {drawnFoodLine?.sentence && <p data-testid="economics-food-security-line" className="lk-ledger-desk">{thorpePrinted(drawnFoodLine.sentence)}</p>}
       <LedgerLines mount={FOOD_SECURITY_MOUNT} settlementName={name} tier={tier} rungs={[deskProse.famineSource, deskProse.foodMeans, deskProse.foodSources]} />
 
-      {(v.chains.length > 0) && <LedgerFlows eco={paged} town={s} offerAudience={offerAudience} />}
+      {(v.chains.length > 0) && <LedgerFlows eco={paged} town={s} offerAudience={offerAudience} exports={v.shownExports} />}
       <LedgerLines mount="economics.upstreamSupply" settlementName={name} tier={tier} rungs={[deskProse.upstreamWeak]} />
       {craftReasonLine && <p className="lk-ledger-desk">{thorpePrinted(craftReasonLine)}</p>}
 
@@ -430,5 +430,6 @@ import { curlyNode } from '../../organic/curlyNode.js'; import { goodNamePrinted
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { supplyInkOf, yieldLabelOf } from '../../../domain/display/supplyShown.js'; // the ink of a chain's word; at the end of the file, so no cited line moves
+import { soldAbroad } from '../../../domain/display/exportedShown.js';
 import { incomeSharesOnPage } from '../../../domain/display/chainsOnPage.js';
 import { neighbourLinksShown } from './economicsView.js';

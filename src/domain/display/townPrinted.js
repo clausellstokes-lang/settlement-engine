@@ -1,7 +1,7 @@
 /**
  * domain/display/townPrinted.js: THE ONE PRINTING HELPER OF A SETTLEMENT'S OWN WORDS (rows 468, 471, 472, 480 and 534): an older
  * line in today's words (`linesResaid.js`, and `linesSaidAnew.js` where another line denied it), the daily food in the place's own
- * grain (`stapleSaid.js`), the site's one spelling, then its curly mark. It is the last thing before the page: what a reader may not see was taken out, and every name and
+ * grain (`stapleSaid.js`), a trade at work on the way in (`sceneTradesShown.js`), the site's one spelling, then its curly mark. It is the last thing before the page: what a reader may not see was taken out, and every name and
  * link was found, by the stored words. WHAT THE MAKER TYPED IS PRINTED AS TYPED: the page hands its record here first
  * (`keepAsTyped`), and those words stand as they are wherever a sentence holds them.
  *
@@ -13,13 +13,14 @@ import { curly } from './townText.js';
 import { townVoiceBritish } from './townVoiceBritish.js';
 import { lineResaid } from './linesResaid.js';
 import { dailyFoodOf, stapleSaid } from './stapleSaid.js';
+import { sceneTradesOf, sceneTradesSaid } from './sceneTradesShown.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
 
-/** The record of the open page and what is eaten there, where that is not bread. @type {{ record: unknown, daily: import('./stapleSaid.js').Daily | null }} */
-const open = { record: null, daily: null };
+/** The record of the open page, what is eaten there, where that is not bread, and which trades rest. @type {{ record: unknown, daily: import('./stapleSaid.js').Daily | null, trades: ReturnType<typeof sceneTradesOf> }} */
+const open = { record: null, daily: null, trades: null };
 
 /** @param {string} text */
-const turned = (text) => curly(townVoiceBritish(stapleSaid(lineSaidAnew(lineResaid(text)), open.daily)));
+const turned = (text) => curly(townVoiceBritish(stapleSaid(sceneTradesSaid(lineSaidAnew(lineResaid(text)), open.trades), open.daily)));
 
 /** The maker's words on the open page that would turn, as one pattern, or null. @type {RegExp | null} */
 let typed = null;
@@ -55,9 +56,9 @@ function patternOf() {
 }
 
 /** The page's record, before anything of it is printed. @param {unknown} record */
-export function keepAsTyped(record) { open.record = record; open.daily = dailyFoodOf(record); held.page = [...typedIn(record)]; patternOf(); }
+export function keepAsTyped(record) { open.record = record; open.daily = dailyFoodOf(record); open.trades = sceneTradesOf(record); held.page = [...typedIn(record)]; patternOf(); }
 /** The page is closed: what is printed after it, the realm's news among it, is no longer said in its food. @param {unknown} record the one it was opened with */
-export function letPageGo(record) { if (open.record === record) { open.record = null; open.daily = null; } }
+export function letPageGo(record) { if (open.record === record) { open.record = null; open.daily = null; open.trades = null; } }
 /** The same for records read beside the open page, until they are let go: the page's own words stand as they stood. @param {ReadonlyArray<unknown>} records @returns {() => void} */
 export function alsoAsTyped(records) {
   const mine = records.flatMap((record) => [...typedIn(record)]);

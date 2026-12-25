@@ -15,6 +15,8 @@
  * The Economics tab calls this leaf, and the Resources tab its `fullCardWordUnderSiege` (BAR3-LABELS-3 L3b). Pure: no
  * randomness, no clock, no write.
  */
+import { CHAIN_INCOMES } from '../../data/chainIncomes.js';
+import { incomeLineHad } from './incomeLinesHad.js';
 import { isMakersWords } from './makersWords.js';
 import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, markedDescription, ordinaryTimesLine, STOPPED_WORD, crisisNounOf } from './crisisStoppedRow.js';
 import { chainCardUnderCrisis, folded, kindsOfNamed, mildestKind } from './chainUnderCrisis.js';
@@ -86,19 +88,17 @@ export function incomeKindShown(town, src, crises = stoppingCrisesOf(town)) {
 
 /**
  * THE INCOME SHARE A CHAIN CARD SAYS IT FEEDS ("Contributes to <share> - N% of income"; the Economics tab's own reading, moved
- * here by BAR7-ECON so the card's line and the share's mark read one rule): the first share whose title holds the first word
- * of the chain's label (lower case), or, for the entrepôt chain, the first share titled an entrepôt; else null.
+ * here by BAR7-ECON so the card's line and the share's mark read one rule): the first income of the chain's own row that the settlement
+ * has (`data/chainIncomes.js`), else null. It was the first word of the chain's name until 2026-12-25.
  * @template {{ source?: unknown }} S
- * @param {{ label?: unknown, needKey?: unknown } | null | undefined} chain @param {ReadonlyArray<S>} incomes `economicState.incomeSources`
+ * @param {{ chainId?: unknown } | null | undefined} chain @param {ReadonlyArray<S>} incomes `economicState.incomeSources`
  * @returns {S | null}
  */
 export function incomeShareOfChain(chain, incomes) {
-  const safe = incomes.filter((inc) => typeof inc?.source === 'string');
-  const keyword = String(chain?.label || '').split(' ')[0].toLowerCase();
-  const entrepot = chain?.needKey === 'trade_entrepot';
-  if (!keyword && !entrepot) return null;
-  const src = (/** @type {S} */ inc) => String(inc.source).toLowerCase();
-  return safe.find((inc) => src(inc).includes(keyword) || (entrepot && src(inc).includes('entrepôt'))) || null;
+  const feeds = CHAIN_INCOMES[String(chain?.chainId ?? '')];
+  if (!feeds) return null;
+  for (const title of feeds) { const share = incomes.find((inc) => inc?.source === title); if (share) return share; }
+  return null;
 }
 
 /**
@@ -131,7 +131,7 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : bySize(ordinary ?? src?.desc, town, /** @type {{ percentage?: unknown }} */ (src))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : bySize(incomeLineHad(ordinary ?? src?.desc, town), town, /** @type {{ percentage?: unknown }} */ (src))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */

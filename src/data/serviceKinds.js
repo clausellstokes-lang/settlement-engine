@@ -502,7 +502,7 @@ export const SERVICE_KINDS = frozen({
     'Smoked fish': { ware: 'salted_fish' },
     'Shoes (standard)': { ware: 'boots' },
     'Working clothes': { ware: 'clothing' },
-    'Carved goods': { ware: 'manufactured_goods' },
+    'Carved goods': { ware: 'furniture' }, // spoons, bowls, handles and toys: wood, as tables and chairs are
     'Religious carvings': { ware: 'religious_supplies' },
     'Basic provisions': { ware: 'provisions' },
     'Herbal remedies': { ware: 'herbal_remedies' },
@@ -1033,7 +1033,7 @@ export const SERVICE_KINDS = frozen({
     'Silent retreat': {},
     'Reliquary access': {},
   } },
-  childcare: { priced: true, uses: ['bread', 'clothing'], services: {
+  childcare: { priced: false, uses: ['bread', 'clothing'], services: { // a charity: nobody pays for the care of a foundling, and what its institution lacks is its own mark
     'Child care': {},
     'Adoption placement': {},
   } },

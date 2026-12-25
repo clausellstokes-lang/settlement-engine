@@ -7124,7 +7124,7 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 2. `[ledger · crisis: any · no crisis: under_siege · no crisis: plague_onset · no crisis: wartime]` {settlement}'s market sells as much to people passing through as it does to the town.
 3. `[visitor · market · crisis: any · no crisis: under_siege · no crisis: plague_onset]` Visitors find {settlement}'s market without asking; the main road leads straight to it.
 4. `[elder · crisis: any · no crisis: under_siege]` The market stands where carts always stopped; stalls followed the carts, and {settlement} grew around them.
-5. `[ledger · market · crisis: under_siege]` With the siege closing the road, {settlement}'s market has only the town's own people left to sell to.
+5. `[ledger · market · crisis: under_siege]` With the siege closing the road, {settlement}'s market has nobody to sell to but the town's own people, when it is held at all.
 6. `[street · market · crisis: plague_onset]` The sickness has thinned {settlement}'s market; the stalls open, but fewer people come.
 
 **`MARKET-NARROW`** {colour · market}

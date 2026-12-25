@@ -34,7 +34,7 @@ export const KIND_WORDS = Object.freeze({
   thieves: 'thieves', secrets: 'secrets', rackets: 'protection', monsters: 'monster hunters', secret_messages: 'secret messages',
   pawn: 'pawnbrokers', slave_trade: 'slavers', auctions: 'auctions', guides: 'guides', minds: 'dream magic', animals: 'animal handlers',
   smuggling: 'smugglers', guards: 'guards', mending: 'mending', birth: 'midwives', burial: 'burials', horses: 'animals for hire',
-  safe_houses: 'safe houses', company: 'companionship', building: 'builders', pilgrimage: 'pilgrimage', childcare: 'child care',
+  safe_houses: 'safe houses', company: 'companionship', building: 'builders', pilgrimage: 'pilgrimage',
   scribes: 'scribes', skilled_hire: 'specialists', baths: 'baths', forged_papers: 'forged papers', interpreters: 'interpreters',
 });
 

@@ -9629,7 +9629,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "market",
             "crisis: under_siege"
           ],
-          "text": "With the siege closing the road, {settlement}'s market has only the town's own people left to sell to.",
+          "text": "With the siege closing the road, {settlement}'s market has nobody to sell to but the town's own people, when it is held at all.",
           "slots": [
             "settlement"
           ],

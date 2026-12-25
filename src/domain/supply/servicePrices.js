@@ -20,7 +20,7 @@ import { housePaysFor, nobodyPaysFor, SERVICE_KINDS, serviceKindOf } from '../..
 import { detPow } from '../../kernel/detPow.js';
 import { NO_PRICE } from '../display/priceWords.js';
 import { FUELS, serving, WARE_OF_GOOD } from './goodsTownInputs.js';
-import { stepOfPrice, whyOfWare } from './goodsAccount.js';
+import { lackedInput, stepOfPrice, whyOfWare } from './goodsAccount.js';
 import { pushesOf, reasonOf, toldOf } from './priceReasons.js';
 import { waresSold } from './waresSold.js';
 
@@ -209,7 +209,9 @@ export function pricedService(account, name, house, lacks = []) {
     if (!wares.length) return { price: 1, why: null };
     const price = wares.reduce((sum, w) => sum + goods[w].price, 0) / wares.length;
     const moves = farthest(account, wares, price > 1);
-    return { price, why: asMarked(account, whyOfWare(goods[moves]), moves, lacks), ware: moves };
+    const said = whyOfWare(goods[moves]);
+    // an institution stands here that sells it: it is never told that nobody makes it
+    return { price, why: asMarked(account, said === 'makers' && house && !house.startsWith('(') ? lackedInput(goods, moves) : said, moves, lacks), ware: moves };
   }
   const act = crisesActOn(plan.crises, name, house, plan.direction);
   if (act.stops) return null;
