@@ -105,7 +105,7 @@ describe('the source page of a hook (chair ruling X-2: Plot Hooks groups its car
   test('each category maps to its page; traditions are told apart by their source label', () => {
     const page = (hook) => plotHookSourcePage(hook).id;
     expect(page({ category: 'npc' })).toBe('npcs');
-    expect(page({ category: 'faction' })).toBe('relationships');
+    expect(page({ category: 'faction' })).toBe('power'); // RE-AIMED: a conflict between two powers stands on the Power page alone (2026-12-25)
     // RE-KEYED (PEOPLE-3 HOOKS, 2026-11-07): the `relationship` category, unemitted since X-2, is
     // deleted from the vocabulary; a stored hook still carrying the token falls to the default page.
     expect(page({ category: 'relationship' })).toBe('history');

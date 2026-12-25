@@ -85,7 +85,7 @@ function TensionVoice({ id }) {
   return (
     <blockquote className="lk-quote lk-history-voice" data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind="tension">
       <p>{'“'}<HistoryMentions text={quote.text} />{'”'}</p>
-      <p data-testid="card-voice-by" className="lk-history-voice-by"><HistoryMentions text={name} structural />{role ? `, ${role}` : ''}</p>
+      <p data-testid="card-voice-by" className="lk-history-voice-by"><HistoryMentions text={name} structural />{role ? townPrinted(`, ${role}`) : ''}</p>
       {quote.liar && (
         <p data-testid="card-voice-dm" data-layer="dm" className="lk-history-voice-dm">
           {`${OFF_THE_RECORD}, `}<HistoryMentions text={quote.liar.inTruth} />{'.'}

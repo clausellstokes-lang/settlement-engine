@@ -4,7 +4,8 @@
  *   G-T1: with the kit inert the tab carries no trace of the kit, and its markup equals the tab with the kit's parts taken away.
  *   G-T2: in Edit mode every power of the roster carries its eye by the veil's own address, on its lead line, first in it; no
  *     quill anywhere and no kind of a power (its name stands everywhere, its description holds the catalogue's sentence and the
- *     town's own in one field, its share is worked out); nothing else carries a mark.
+ *     town's own in one field, its share is worked out); every conflict between two powers carries its eye and its quill on its lead
+ *     line (from the Relationships tab, 2026-12-25); nothing else carries a mark.
  *   G-T3: every press goes through the kit's one door; nothing else is written; no fold moves.
  *   G-T4: nothing of how a person looks, talks or fidgets is printed.
  *   (G-T5 and G-T7 hold by having no field: no words of a power can be edited, so none can be deleted or read two ways.)
@@ -29,6 +30,8 @@ const town = editTabsTown();
 const POWERS = town.powerStructure.factions.map((f) => `card:faction:${CARD_KINDS.faction.idOf(f)}`);
 /** The powers whose description a quill opens (QUILLS 1, row 9 of the one table). */
 const DESCRIBED = town.powerStructure.factions.flatMap((f, i) => (typeof f.desc === 'string' && f.desc.trim() ? [POWERS[i]] : []));
+/** The conflicts between the powers, each with its eye and its quill (QUILLS 1). */
+const CONFLICTS = town.conflicts.map((c) => `card:conflict:${CARD_KINDS.conflict.idOf(c)}`);
 const kitOf = (over = {}) => ({ ...INERT_KIT, owner: true, hasPart: (a) => partAt(town, a) !== null, toggleHide: vi.fn(),
   openPart: vi.fn(), ...over });
 const tab = (T, props = {}) => <T powerStructure={town.powerStructure} settlement={town} narrativeNote={null} {...props} />;
@@ -82,20 +85,24 @@ describe('G-T1: nothing of the kit unless the maker\'s own page turned it on', (
   });
 });
 
-describe('G-T2: every power carries its eye, first in its lead line, a described one its quill, and nothing else carries a mark', () => {
+describe('G-T2: every power carries its eye, first in its lead line, a described one its quill, every conflict both, and nothing else carries a mark', () => {
   it('a census over the tab\'s parts', () => {
     const { container } = draw(kitOf({ editing: true }));
     const parts = [...container.querySelectorAll('[data-edit-kit-part]')].map((el) => el.getAttribute('data-edit-kit-part'));
-    expect(parts.sort()).toEqual([...POWERS].sort());
-    expect(container.querySelectorAll('[data-mark="open-eye"]').length).toBe(POWERS.length);
+    expect(parts.sort()).toEqual([...POWERS, ...CONFLICTS].sort());
+    expect(container.querySelectorAll('[data-mark="open-eye"]').length).toBe(POWERS.length + CONFLICTS.length);
     expect(DESCRIBED.length).toBeGreaterThan(0);
-    expect([...container.querySelectorAll('[data-mark="quill"]')].map((el) => el.closest('[data-edit-kit-part]').getAttribute('data-edit-kit-part')).sort()).toEqual([...DESCRIBED].sort());
+    expect(CONFLICTS.length).toBeGreaterThan(0);
+    expect([...container.querySelectorAll('[data-mark="quill"]')].map((el) => el.closest('[data-edit-kit-part]').getAttribute('data-edit-kit-part')).sort()).toEqual([...DESCRIBED, ...CONFLICTS].sort());
     for (const a of POWERS) {
       const el = container.querySelector(`[data-edit-kit-part="${a}"]`);
       expect(el.closest('.lk-entry__lead')).not.toBeNull();
       expect(el.closest('.lk-entry__name').firstElementChild).toBe(el);
     }
     expect(container.querySelector('[aria-label="Hide Guild"]')).not.toBeNull();
+    for (const a of CONFLICTS) expect(container.querySelector(`[data-edit-kit-part="${a}"]`).closest('.lk-entry__lead')).not.toBeNull();
+    // the conflict named by its own head as the page prints it (the chair's word of 21:16 UTC, point 5)
+    expect(container.querySelector('[aria-label="Hide Moderate tension Council against Guild · Who sets the ford toll"]')).not.toBeNull();
   });
   it('out of Edit mode a hidden power\'s closed lid follows its line', () => {
     const { container } = draw(kitOf({ isHidden: (a) => a === POWERS[1] }));
@@ -106,6 +113,8 @@ describe('G-T2: every power carries its eye, first in its lead line, a described
   it('a power\'s kind: its description can be edited and nothing else of it', () => {
     expect(Object.values(PART_KINDS).filter((k) => k.card === 'faction').map((k) => k.fields)).toEqual([[['desc', null]]]);
     expect(partAt(town, POWERS[0])?.kind).toBe('power');
+    expect(Object.values(PART_KINDS).filter((k) => k.card === 'conflict').map((k) => k.fields.map(([f]) => f))).toEqual([['issue', 'stakes', 'plotHooks']]);
+    expect(partAt(town, CONFLICTS[0])?.kind).toBe('quarrel');
   });
 });
 
@@ -117,8 +126,8 @@ describe('G-T3: every press through the kit\'s one door, and no other write', ()
     const { container } = draw(kit);
     const folds = [...container.querySelectorAll('details')].map((d) => d.open);
     for (const b of container.querySelectorAll('.ek-mark')) fireEvent.click(b);
-    expect(kit.toggleHide.mock.calls.map((c) => c[0]).sort()).toEqual([...POWERS].sort());
-    expect(kit.openPart.mock.calls.map((c) => c[0]).sort()).toEqual([...DESCRIBED].sort());
+    expect(kit.toggleHide.mock.calls.map((c) => c[0]).sort()).toEqual([...POWERS, ...CONFLICTS].sort());
+    expect(kit.openPart.mock.calls.map((c) => c[0]).sort()).toEqual([...DESCRIBED, ...CONFLICTS].sort());
     for (const s of spies) expect(s).not.toHaveBeenCalled();
     const after = useStore.getState();
     for (const [k, v] of Object.entries(before)) expect(after[k]).toBe(v);

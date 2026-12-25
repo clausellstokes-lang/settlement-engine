@@ -460,7 +460,7 @@ describe('dossierSearch (X-19b): the one-stop shop of the dossier\'s own objects
     // An exact name: the person's own card leads its group. The tie names her exactly too, so the two groups run in the strip's
     // own tab order; the hook stands under the person it is about (S5 of 2026-12-25: a plot hook never before who it is about).
     const exact = searchDossier(searchTown(), 'Mara Voss');
-    expect(exact.groups.map(g => g.tab)).toEqual(['npcs', 'relationships', 'plot_hooks', 'rumors']); // and a rumour that names her (S4)
+    expect(exact.groups.map(g => g.tab)).toEqual(['npcs', 'relationships', 'plot_hooks', 'power', 'rumors']); // the conflict that names her, and a rumour (S4)
     const people = exact.groups.find(g => g.tab === 'npcs');
     expect(people.objects[0].raw).toBe(exact.settlement.npcs[0]);
     expect(people.objects[0].score).toBe(MATCH.EXACT);
@@ -476,7 +476,7 @@ describe('dossierSearch (X-19b): the one-stop shop of the dossier\'s own objects
     expect(byType('hook').map(o => o.raw.text)).toEqual(['Mara Voss needs the ledger found before the audit.']);
     // Every object is the raw record its tab renders and carries the tab that owns it.
     expect(byType('tie')[0].tab).toBe('relationships');
-    expect(byType('conflict')[0].tab).toBe('relationships');
+    expect(byType('conflict')[0].tab).toBe('power'); // the conflicts stand on the Power page alone (2026-12-25)
     expect(byType('hook')[0].tab).toBe('plot_hooks');
     expect(byType('npc')[0].id).toBe('npc_1');
   });
@@ -505,7 +505,7 @@ describe('dossierSearch (X-19b): the one-stop shop of the dossier\'s own objects
     expect(card.name).toBe('Mara Voss');
     // anchored: the line above proves the card is the live, found record, so its missing secret cannot be vacuous
     expect(card).not.toHaveProperty('secret');
-    expect(player.groups.map(g => g.tab)).toEqual(['npcs', 'relationships']);
+    expect(player.groups.map(g => g.tab)).toEqual(['npcs', 'relationships', 'power']);
     expect(searchDossier(searchTown(), secretWords, { playerView: true }).total).toBe(0);
 
     // PUBLIC DOSSIER: the card is still found by name, but never by its secret.

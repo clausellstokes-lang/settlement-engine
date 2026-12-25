@@ -184,14 +184,14 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['services', 'Services', 'What can be had here, from whom and at what price, and what is missing.'],
     ['economics', 'Economics', 'What the settlement lives on, buys and sells, and the supply chains behind it.'],
     ['resources', 'Resources', 'What the land gives, abundant or depleted.'],
-    ['power', 'Power', 'Who governs, who wants to, and which institutions back them. For you alone, who really runs the place.'],
+    ['power', 'Power', 'Who governs, who wants to, and which institutions back them. Who is in conflict, and over what. For you alone, who really runs the place.'],
     ['defense', printedGroupingOf('Defense'), 'The guard and the walls against each threat, and how long the food would last.'],
     ['magic', 'Magic', 'How far magic reaches here, and what leans on it.'],
     ['viability', 'Outlook', 'Whether the settlement can hold together, and what would mend it where it cannot.'],
   ]},
   { group: 'world', label: 'World', tabs: [
     ['npcs', 'NPCs', 'Everyone of note, with their place in a power, what they want and what they hide.'],
-    ['relationships', 'Relationships', 'Who is tied to whom, and what is at stake in each conflict.'],
+    ['relationships', 'Relationships', 'Who is tied to whom, and how. If the settlement has neighbours, they are here too.'],
     ['daily_life', 'Daily life', 'An ordinary day here, and what people will not talk about.'],
     ['traditions', 'Traditions', 'Festivals and rites: when each is kept, and why.'],
     ['history', 'History', 'The founding and what has happened since, down to the tensions of today.'],
@@ -221,7 +221,7 @@ function ReadDossier() {
   return (
     <>
       <p>Saved or not, a settlement opens as its dossier: pages in groups, beginning at <Q>Overview</Q>. Underlined names open the person, institution or power. Your browser’s Back takes you to the page you came from.</p>
-      <p>A bookmark hangs beside every page. <Q>Jump to</Q> lists the parts of a long page, and its first line, <Q>Pages</Q>, takes you back to the list of pages. <Q>Actions</Q> holds what you can do there. On a smaller screen only <Q>Actions</Q> is shown, beside the search.</p>
+      <p>A bookmark hangs beside every page. <Q>Jump to</Q> lists the parts of a long page, and its first line, <Q>Pages</Q>, takes you back to the list of pages. <Q>Actions</Q> holds what you can do there. On a smaller screen, both stand beside the search.</p>
       <p><Q>Search this dossier</Q> finds a person, an institution or a service. It knows everyday words too: type “pub” and it finds the alehouse.</p>
       <div className="guide-group">
         <SubHead id="choose-a-page">Choose a page to read</SubHead>

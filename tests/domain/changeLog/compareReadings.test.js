@@ -199,8 +199,8 @@ describe('a list the page draws as items', () => {
 describe('a card, once more', () => {
   it('of a quarrel whose sides changed places is the same card', () => {
     const quarrel = (/** @type {string} */ name) => ({ head: 'Active conflicts', name, lines: [L('Who takes the tolls', 'Issue')] });
-    expect(moved({ relationships: [quarrel('Officials against Merchants')] }, { relationships: [quarrel('Merchants against Officials')] })).toEqual([]);
-    expect(moved({ relationships: [quarrel('Officials and Merchants')] }, { relationships: [quarrel('Merchants and Officials')] })).toEqual([]);
+    expect(moved({ power: [quarrel('Officials against Merchants')] }, { power: [quarrel('Merchants against Officials')] })).toEqual([]);
+    expect(moved({ power: [quarrel('Officials and Merchants')] }, { power: [quarrel('Merchants and Officials')] })).toEqual([]);
   });
   it('under another heading says so', () => {
     expect(moved({ npcs: [card('Ada', [L('Smith')]), card('Bo', [])] }, { npcs: [card('Bo', []), card('Ada', [L('Smith')], { head: 'Artisans' })] }).map((t) => [t.name, t.lines])).toEqual([['Ada', [{ was: 'NPCs', now: 'Artisans' }]]]);

@@ -27,7 +27,7 @@ import { pointPeopleOf } from '../../domain/people/pointPeople.js';
  *
  * EVERY LINE IS A DIFFERENCE OF TWO READINGS of the record: the settlement as it stands and the settlement as the change leaves it, which the
  * page has from the one door (domain/townEdit/door.js). Each is read by what the settlement's own pages read it by: a card's parts as the NPCs page
- * prints them, the ties and the conflicts by the words the Relationships page prints, who stands for a power in a conflict by the reading that page
+ * prints them, the ties and the conflicts by the words their pages print, who stands for a power in a conflict by the reading the Power page
  * prints (domain/people/pointPeople.js), the places in the powers as a card prints them, the powers by the
  * projection of "Backs" (backsProjection.js), their unity by the forge's own measure (generators/people/unity.js), who has a part in a crisis as the
  * Crisis page prints it. Nothing is reckoned here, and what does not move is not told. It writes nothing.
@@ -117,7 +117,7 @@ const tiesOf = (town, nameOf) => list(town?.relationships).map((t) => {
   const kind = tieKindShown(t.typeName || t.type);
   return { ends: [String(t.from ?? t.npc1Name), String(t.to ?? t.npc2Name)], part: kind, line: tieLine(nameOf(t.from, t.npc1Name), nameOf(t.to, t.npc2Name), kind), own: [t.description, t.tension].map(words).join('\n') };
 });
-/** The conflicts between the powers, each by its two and what it is about, as the Relationships page heads it. @param {any} town @param {Set<string>} hidden @returns {Between[]} */
+/** The conflicts between the powers, each by its two and what it is about, as the Power page heads it. @param {any} town @param {Set<string>} hidden @returns {Between[]} */
 const conflictsOf = (town, hidden) => list(town?.conflicts).filter((c) => !(Array.isArray(c.parties) ? c.parties : []).some((/** @type {unknown} */ name) => hidden.has(String(name)))).map((c) => {
   const [one, other, part] = [words(c.parties?.[0]), words(c.parties?.[1]), words(c.issue)];
   return { ends: [one, other], part, line: conflictLine(one, other, part) };

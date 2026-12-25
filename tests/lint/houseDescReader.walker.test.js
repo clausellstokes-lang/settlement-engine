@@ -144,8 +144,8 @@ const audienceOf = (span) => {
     'src/components/new/tabs/EconomicsTab.jsx': { r: [1, 'a revenue row'], src: [1, 'an income line: whether it has words to change; they print through incomeDescShown'] },
     // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the live tab's classification for the same read).
     'src/components/organic/proving/EconomicsLedger.jsx': { r: [1, 'a revenue row (EconomicsTab.jsx\'s read, in its proving twin)'] },
-    // THE REBUILT RELATIONSHIPS TAB (LOOK WORLD A 3, 2026-12-15) draws ConflictCard's reads from the kit: npcComponents.jsx's classification for the same read.
-    'src/components/new/tabs/RelationshipsTab.jsx': { c: [2, 'a conflict (ConflictCard\'s read, in the tab that draws it from the kit)'] },
+    // THE POWER PAGE'S CONFLICTS (from RelationshipsTab.jsx, 2026-12-25) draw ConflictCard's reads from the kit: npcComponents.jsx's classification for the same read.
+    'src/components/new/tabs/power/PowerConflicts.jsx': { c: [2, 'a conflict (ConflictCard\'s read, in the tab that draws it from the kit)'] },
     'src/components/new/tabs/InstitutionsTab.jsx': { inst: [3, 'the reader\'s own fallback (no record) and the card\'s presence tests; the line prints through institutionDescShown'] },
     'src/components/new/tabs/ServicesTab.jsx': { svc: [2, 'a service row'] },
     'src/components/new/tabs/power/PowerStrata.jsx': { f: [3, 'a power'] },

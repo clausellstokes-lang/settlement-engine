@@ -39,7 +39,7 @@ const KINDS = [
     query: (t) => (t.neighbourNetwork || []).map((n) => n?.neighbourName || n?.name).find(Boolean) },
   { kind: 'tie', tab: 'Relationships', page: '.lk-relationships-tie', body: '.lk-relationships-roles',
     query: (t) => (t.relationships || []).map((r) => r?.npc1Name).find(Boolean) },
-  { kind: 'conflict', tab: 'Relationships', page: '.lk-relationships-conflict', body: '.lk-entry__desc',
+  { kind: 'conflict', tab: 'Power', page: '.lk-power-conflict', body: '.lk-entry__desc',
     query: (t) => (t.conflicts || []).map((c) => c?.parties?.[0]).find((p) => typeof p === 'string' && p) },
   { kind: 'faction', tab: 'Power', page: '.lk-power-roster .lk-power-at', body: '.lk-power-members',
     query: (t) => (t.powerStructure?.factions || []).map((p) => p?.faction || p?.name).find((n) => typeof n === 'string' && n) },

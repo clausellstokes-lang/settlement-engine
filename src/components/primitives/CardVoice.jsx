@@ -22,6 +22,7 @@
  */
 import { MentionText } from '../ProseParagraph.jsx';
 import { OFF_THE_RECORD } from '../../copy/offTheRecord.js';
+import { townPrinted } from '../../domain/display/townPrinted.js';
 import { createContext, useContext, useEffect, useState } from 'react';
 
 /** @typedef {{ audience: string, settlement?: unknown, customTraditions?: unknown }} VoicesAudienceValue */
@@ -89,7 +90,7 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
       <span style={{ fontStyle: 'italic' }}>{'“'}<MentionText text={quote.text} />{'”'}</span>
       {/* R3-8 (the chair's ruling at 2d243dac6): the attribution is a BYLINE on its own line, `Name, role`, no dash; the
           print twin says the same words (`pdf/primitives/CardVoice.jsx`) */}
-      {byline && <div data-testid="card-voice-by" style={UPRIGHT}><MentionText text={name} structural />{role ? `, ${role}` : ''}</div>}
+      {byline && <div data-testid="card-voice-by" style={UPRIGHT}><MentionText text={name} structural />{role ? townPrinted(`, ${role}`) : ''}</div>}
       {quote.liar && (
         <div data-testid="card-voice-dm" data-layer="dm" style={DM_LINE}>
           {`${OFF_THE_RECORD}, `}<MentionText text={quote.liar.inTruth} />{'.'}

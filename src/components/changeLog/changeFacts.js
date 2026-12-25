@@ -28,7 +28,7 @@ import { PLACE_PARTS } from '../../domain/changeLog/changeLog.js';
 import { likeness, linesMoved, plainWords } from '../../domain/changeLog/compareReadings.js';
 import { addressAt } from '../../store/lastChangeReads.js';
 import { printedFields } from '../editKit/printedWords.js';
-import { conflictWordOf } from '../new/tabs/relationshipsView.js';
+import { conflictWordOf } from '../new/tabs/power/conflictsView.js';
 import { eventOf, tensionOf } from '../new/tabs/historyView.js';
 import { upperFirst } from '../new/tabs/economicsView.js';
 import { headIn } from '../../design/organic/deviceChoices.js';

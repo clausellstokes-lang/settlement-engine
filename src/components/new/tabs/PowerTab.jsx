@@ -26,16 +26,15 @@ import { WHO_RUNS_HEADS, agentWords, whoRunsShownOf } from '../../../domain/disp
 import { CLERKS_INFERENCE } from '../../../copy/offTheRecord.js';
 import { powerNameWithArticle } from '../../../data/people/powerSentenceName.js';
 import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js';
-import { linkMentions } from '../../../domain/dossier/linkMentions.js';
 import { drawnAtMount } from '../../../domain/display/stateProse/dossierMounts.js';
 import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weaveBlock.js';
 import { powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf, governanceAccountRead, beyondTheHead } from '../powerDeskRead.js';
-import { readerChipOf, rulerRiskOf } from './power/PowerStrata.jsx';
+import { readerChipOf, rulerRiskOf } from './power/PowerStrata.jsx'; import RegisterMentions from './power/RegisterMentions.jsx'; import PowerConflicts from './power/PowerConflicts.jsx';
 import { NarrativeNote } from '../NarrativeNote';
 import InstitutionLink from '../../primitives/InstitutionLink.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import CardVoice from '../../primitives/CardVoice.jsx';
-import { DossierSelf, useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import { DossierSelf } from '../../dossier/DossierEntityContext.jsx';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { stabilityPrinted } from '../../../domain/display/stabilityWords.js';
 import { tieLineShown } from '../../../domain/display/tieLineShown.js';
@@ -70,16 +69,6 @@ const STRUCTURE_MOUNT = 'power.rulingStructure';
 const BLOCS_MOUNT = 'power.blocs';
 
 const cardAnchorOf = (name) => `power-card-${factionIdFromName(name) || 'x'}`;
-
-/** ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6), as the Services bill mirrors it. */
-function RegisterMentions({ text: said, selfId = null, structural = false }) {
-  const { index, scope } = useDossierEntities();
-  if (typeof said !== 'string' || !said) return said ?? null;
-  const text = thorpePrinted(said);
-  const segments = linkMentions(text, index, scope, { selfId, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text); // the mark turns as it is printed, after the names are found
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
-}
 
 /** ProseBlock.jsx, in the kit's type: one position's lines woven into one paragraph. */
 function RegisterLines({ lines, settlementName, tier }) {
@@ -551,6 +540,8 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       </div>
       <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} />
       <TheFactions settlement={s} roster={roster} reader={reader} rowRefs={rowRefs} noShare={noShare} seatHead={seatListNamed(seatPowers)} />
+      {/* what is alive today stands before the long list of ties */}
+      <PowerConflicts settlement={s} reader={reader} />
       <TheWeb groups={groups} />
       <DeskBlock id="power-shape" head="How it is governed" lines={structureLines} settlement={s} />
       <DeskBlock id="power-succession" head="Rule and succession" lines={successionLines} settlement={s} />

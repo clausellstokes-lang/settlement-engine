@@ -85,7 +85,7 @@ export function plotHookClassOf(hook) {
  */
 export const PLOT_HOOK_SOURCE_PAGES = Object.freeze([
   Object.freeze({ id: 'npcs', label: 'NPCs' }),
-  Object.freeze({ id: 'relationships', label: 'Relationships' }),
+  Object.freeze({ id: 'power', label: 'Power' }),
   Object.freeze({ id: 'history', label: 'History' }),
   Object.freeze({ id: 'traditions', label: 'Traditions' }),
   Object.freeze({ id: 'viability', label: 'Outlook' }),
@@ -96,7 +96,7 @@ export const PLOT_HOOK_SOURCE_PAGES = Object.freeze([
 /** @type {Readonly<Record<string, string>>} */
 const SOURCE_PAGE_OF_CATEGORY = Object.freeze({
   npc: 'npcs',
-  faction: 'relationships',
+  faction: 'power', // a conflict between two powers
   tension: 'history',
   history: 'history',
   economics: 'viability',
