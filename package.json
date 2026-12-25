@@ -27,6 +27,7 @@
     "build:edge-shared": "node scripts/build-edge-shared.mjs",
     "gen:analytics-dictionary": "node scripts/generate-analytics-dictionary.mjs",
     "gen:glossary": "node scripts/generate-glossary.mjs",
+    "gen:site-search": "node scripts/generate-site-search.mjs",
     "gen:compendium-data": "node scripts/generate-compendium-data.mjs",
     "gen:dossier-prose": "node scripts/generate-dossier-state-prose.mjs",
     "tuning:weekly": "node scripts/tuning-weekly.mjs",

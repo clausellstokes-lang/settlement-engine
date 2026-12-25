@@ -161,7 +161,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
           When a payment is refunded, or your bank takes it back, the credits that came with it go back too. If
           you have already spent them, they come out of the next credits you get.
         </LegalP>
-        <h3>Cancelling your plan</h3>
+        <h3 id="terms-cancel">Cancelling your plan</h3>
         <LegalP>
           The Cartographer plan is billed monthly, and you can cancel it at any time from your account, under
           “Subscription”. Your access then continues to the end of the billing period you have already paid for,
@@ -172,7 +172,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
           The <LegalLink href="/privacy#privacy-lapse">Privacy policy</LegalLink> says what becomes of your
           saved work after that.
         </LegalP>
-        <h3>Narration</h3>
+        <h3 id="terms-narration">Narration</h3>
         <LegalP>
           Your first narration is free, unless you have chosen a fast model under “AI model” in your account.
           Every other narration spends credits, and you are only charged for narrations you actually receive.
@@ -184,7 +184,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
           some of the text has arrived, or if the narration reached its end with at least half of it written. If
           credits that should come back do not, write to Support and we will correct the charge.
         </LegalP>
-        <h3>Dossier PDF</h3>
+        <h3 id="terms-pdf">Dossier PDF</h3>
         <LegalP>
           One settlement’s dossier as a PDF is a one-time purchase. After payment you download it from the page
           you return to. If you are charged and the PDF never arrives, write to Support and we will make it

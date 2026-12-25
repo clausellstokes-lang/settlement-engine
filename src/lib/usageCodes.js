@@ -161,7 +161,7 @@ export const USAGE_CODES = Object.freeze({
   pages: {
     generate: 'Forge', home: 'Home', settlements: 'Library', realm: 'Realm', map: 'Map', compendium: 'Compendium', about: 'About', about_what_this_is: 'What this is', about_guide: 'Guide',
     howto: 'How to use', workshop: 'Workshop', account: 'Account', admin: 'Admin panel', pricing: 'Pricing', gallery: 'Gallery', founders: 'The Founders’ Hall', first_hundred: 'The First Hundred',
-    roadmap: 'Roadmap', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refunds', feedback: 'Support', covenant: 'Covenant', bounty: 'Bounty', screen: 'DM Screen',
+    roadmap: 'Roadmap', terms: 'Terms of service', privacy: 'Privacy policy', refunds: 'Refunds', feedback: 'Support', search: 'Search', covenant: 'Covenant', bounty: 'Bounty', screen: 'DM Screen',
     compare: 'Compare', compare_chatgpt: 'Compare: ChatGPT', compare_worldographer: 'Compare: Worldographer', compare_kanka: 'Compare: Kanka', signin: 'Sign in', register: 'Create account',
     reset_password: 'Reset password', set_new_password: 'Set a new password', verify_email: 'Verify your email', confirm_email: 'Confirm your email', dossier_success: 'After buying a dossier',
     not_found: 'Page not found', other: 'Another page',

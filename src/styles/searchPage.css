@@ -1,0 +1,30 @@
+/* searchPage.css: the page "Search" on the wide paper, in the site grammar's devices. The field is the Compendium's own
+   (compendiumPage.css). A result is one link over its whole row: its name and where it stands at the left, its line at the right,
+   so the wide paper is filled side to side; on a phone the three stand one under the other with room for a finger. Before a word is
+   typed the pages stand in two columns. Imported by components/search/SearchPage.jsx alone. */
+.sg .sp .sg-head { margin-bottom: var(--space-5); }
+.sg .sp-group { margin: 0 0 var(--space-7); }
+.sg .sp-group > h2 { margin-bottom: var(--space-2); }
+.sg .sp-roll { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--oc-ink-hairline); }
+.sg .sp-roll > li { border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg .sp-roll--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
+
+.sg a.sp-place:not(.sg-btn), .sg a.sp-place:not(.sg-btn):visited { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  column-gap: var(--space-6); align-items: baseline; min-height: 44px; padding: var(--space-3) 0; color: var(--oc-ink-body); text-decoration: none; }
+.sg .sp-roll--two a.sp-place:not(.sg-btn) { grid-template-columns: minmax(0, 1fr); align-content: start; height: 100%; }
+.sg .sp-head { display: block; }
+.sg .sp-name { font-size: 16px; font-weight: 700; color: var(--oc-ink-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.sg a.sp-place:hover .sp-name { color: var(--oc-ink-deepest); text-decoration-thickness: 2px; }
+.sg .sp-where { display: block; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: var(--oc-ink-secondary); }
+.sg .sp-line { font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.sg .sp mark { background: var(--parchment-step-card); color: var(--oc-ink-deepest); font-weight: 700; }
+
+.sg .sp-all { margin: var(--space-2) 0 0; }
+.sg .sp-none { margin: 0 0 var(--space-5); font-size: 16px; }
+.sg .sp-gallery { margin: 0; }
+.sg a.sp-more { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .sg .sp-roll--two { grid-template-columns: minmax(0, 1fr); }
+  .sg a.sp-place:not(.sg-btn), .sg a.sp-place:not(.sg-btn):visited { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
+}

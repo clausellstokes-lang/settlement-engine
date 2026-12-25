@@ -163,7 +163,7 @@ describe('footer links restored', () => {
   // renders, `guide` and `roadmap` included: those two routes had no inbound link
   // at all before the same sweep, which is why the row grew as the registry shrank.
   it('exposes every label the legal footer row renders', () => {
-    for (const key of ['about', 'guide', 'roadmap', 'pricing', 'contact', 'privacy', 'terms']) {
+    for (const key of ['about', 'guide', 'roadmap', 'pricing', 'contact', 'privacy', 'search', 'terms']) {
       expect(typeof en.footer[key], `footer.${key} is missing`).toBe('string');
       expect(en.footer[key].length).toBeGreaterThan(0);
     }

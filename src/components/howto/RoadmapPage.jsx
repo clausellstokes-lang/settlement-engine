@@ -31,7 +31,7 @@ import { orderedRoadmap, ROADMAP_STATUS_LABELS } from '../../data/roadmapLedger.
 function RoadmapRow({ entry }) {
   return (
     <div className="sg-block">
-      <h3>{entry.title}</h3>
+      <h3 id={entry.id} style={{ scrollMarginTop: ANCHOR_OFFSET }}>{entry.title}</h3>
       <p>{entry.summary}</p>
     </div>
   );
@@ -49,7 +49,8 @@ function byState(list) {
 }
 
 export default function RoadmapPage({ onNavigate }) {
-  // An address with a state's name (/roadmap#exploring) opens at that state.
+  // An address with a state's name (/roadmap#exploring) opens at that state, one with an entry's (/roadmap#world-map) at that entry; its id is the
+  // ledger's own.
   useAboutHashScroll();
   const groups = byState(orderedRoadmap());
 

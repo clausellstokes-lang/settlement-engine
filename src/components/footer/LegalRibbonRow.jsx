@@ -1,7 +1,7 @@
 /**
  * LegalRibbonRow.jsx — the app's one legal/commercial footer row (LD-3).
  *
- * Pricing · Feedback & support · Terms · Privacy · About · Guide · Roadmap, above the
+ * Pricing · Feedback & support · Terms · Privacy · About · Guide · Roadmap · Search, above the
  * copyright and the "Simulated from constraints." line. Lifted VERBATIM out of App.jsx's global
  * footer when LD-3 (2026-08-01) ordered the landing page to end on its painting:
  * the landing stopped rendering the global footer, so this row became something
@@ -82,6 +82,7 @@ const LINKS = Object.freeze([
   // operational half, and the roadmap is the one page that says what is coming.
   Object.freeze({ key: 'footer.guide', view: 'about-guide' }),
   Object.freeze({ key: 'footer.roadmap', view: 'roadmap' }),
+  Object.freeze({ key: 'footer.search', view: 'search' }),
 ]);
 
 /**

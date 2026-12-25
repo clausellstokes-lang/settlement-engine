@@ -32,7 +32,7 @@ const ENTRIES = paths(compendiumEntryUrls());
 /** On the local site: the site map's pages, then what it leaves out. */
 const PAGES = [
   ...paths(staticUrls()).filter((p) => !p.startsWith('/gallery')),
-  '/create?mode=basic', '/create?mode=advanced', '/refunds', '/feedback', '/verify-email', '/confirm-email', '/set-new-password', '/checkout/success', '/screen', '/no-such-page-here',
+  '/create?mode=basic', '/create?mode=advanced', '/refunds', '/feedback', '/verify-email', '/confirm-email', '/set-new-password', '/checkout/success', '/screen', '/search', '/no-such-page-here',
   '/settlements', '/first-hundred', '/founders',
 ].filter((p, i, all) => all.indexOf(p) === i);
 /** On the site with a backend, its Gallery answered from fixed data. */
@@ -43,7 +43,7 @@ const SIGNED_IN = [['/settlements', []], ['/settlements', ['Ashford', 'Brindle',
 /** The pages of running text and of the Compendium whose words fill the paper at 1440, as the worked pages' do. */
 const READ = ['/terms', '/privacy', '/refunds', '/about/what-this-is', '/about/guide', '/roadmap', '/compendium/institutions', '/compendium/economy', '/compendium/tier-thorp'];
 /** The worked pages whose words fill the paper at 1440 (the measure of the rule before), and the pages that are read. */
-const FILLED = [...READ.map((path) => [path]), ['/create'], ['/create?mode=basic'], ['/create?mode=advanced'], ['/settlements', AUTH.paid], ['/pricing'], ['/account', AUTH.paid], ['/compendium']];
+const FILLED = [...READ.map((path) => [path]), ['/create'], ['/create?mode=basic'], ['/create?mode=advanced'], ['/settlements', AUTH.paid], ['/pricing'], ['/account', AUTH.paid], ['/compendium'], ['/search']];
 const FILLED_GALLERY = ['/gallery', '/gallery/tier/village'];
 
 const paperWidth = (w) => (w <= 600 ? w : Math.min(Math.max(1040, Math.min(0.64 * w, 1480)), w - 48));

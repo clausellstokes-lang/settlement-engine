@@ -217,10 +217,10 @@ describe('the row itself: one copy truth', () => {
   // links outside lib/routes.js — no nav block, no page pointing at either — so
   // the only ways in were the sitemap and typing the URL. The ribbon is now the
   // door routes.js already credited it with, and these arms are what keeps it one.
-  test('the Guide and the Roadmap are in the row, and each routes to its own view', () => {
+  test('the Guide, the Roadmap and the Search (the owner, 2026-12-25) are in the row, and each routes to its own view', () => {
     const onNavigate = vi.fn();
     render(<LegalRibbonRow isMobile={false} onNavigate={onNavigate} />);
-    for (const [key, view] of [['footer.guide', 'about-guide'], ['footer.roadmap', 'roadmap']]) {
+    for (const [key, view] of [['footer.guide', 'about-guide'], ['footer.roadmap', 'roadmap'], ['footer.search', 'search']]) {
       const label = t(key);
       expect(label, `${key} must resolve to real copy, never the key string`).not.toBe(key);
       // A link since site defects B, P13 (it was a button with no address).
@@ -262,7 +262,7 @@ describe('the row itself: one copy truth', () => {
       // Nothing the nav shows survives…
       expect(rows.filter((r) => r.view && shown.has(r.view)), `a nav destination is drawn twice at ${isMobile ? 375 : 1440}`).toEqual([]);
       // …and nothing the nav does NOT show was dropped.
-      const dropped = ['footer.pricing', 'footer.contact', 'footer.terms', 'footer.privacy', 'footer.guide', 'footer.roadmap']
+      const dropped = ['footer.pricing', 'footer.contact', 'footer.terms', 'footer.privacy', 'footer.guide', 'footer.roadmap', 'footer.search']
         .filter((key) => !rows.some((r) => r.key === key));
       expect(dropped, 'the predicate dropped a link the nav never shows').toEqual([]);
       // It really is filtering — an identity function would satisfy both arms above.
@@ -299,7 +299,7 @@ describe('the row itself: one copy truth', () => {
 describe('the footer row: real links, and no separator at a line\'s end (P13)', () => {
   const PAGES = [
     ['footer.pricing', 'pricing'], ['footer.terms', 'terms'], ['footer.privacy', 'privacy'],
-    ['footer.guide', 'about-guide'], ['footer.roadmap', 'roadmap'],
+    ['footer.guide', 'about-guide'], ['footer.roadmap', 'roadmap'], ['footer.search', 'search'],
   ];
 
   test('every item that opens a page is a link with that page\'s address, at both widths', () => {
