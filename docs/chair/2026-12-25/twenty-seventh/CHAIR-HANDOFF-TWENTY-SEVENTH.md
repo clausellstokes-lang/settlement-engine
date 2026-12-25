@@ -60,3 +60,26 @@
      Compendium's data is generated once at the join, and no table of old sentence to new is built for settlements saved before the pass (nothing has shipped).
 
 6. NEXT: PICK-UP-HERE.md, "In this order".
+
+## AD-3 (08:05 UTC, 2026-12-25). Twenty-three lanes in one copy; what the powers say of each other; the room under a short page
+
+1. THE JOIN: twenty-three lanes stand in it at 30028e4d53 (import-cures and chair-late among them). Ended since AD-2, read by the chair and told to the join: `what-changes`
+   and `wide-dossier` at the heads that carry their cures, `words-registers`, `guide`, `trait-choices`, `compendium-true`; `search-words` waits for its tests' ground. Of
+   thirty-four pieces twenty-eight are ended; six run, and `economics-true` cures eight points of its second reading.
+
+2. THE OWNER'S WISHES since AD-2:
+   - What the powers of a settlement say of each other: every power has something to say of every other, by who rules, who counts for more, and whether they are friends or
+     rivals, and of its own place, the seat and the settlement (`power-says`). The page, the print and the search stand; the lines are being written and come on a lane of
+     their own. "Could contend" is said of a power that stands behind the ruler, with the ruler's name beside it.
+   - On a short page of a settlement the paper runs down until the painting shows as tall under it as over it; a longer page still ends with its last line (`chair-late`).
+
+3. FOUND AND LEFT AS IT IS: births by the list of contrary words (no person born with two words that contradict) were built and measured on `trait-choices`, and taken back,
+   because the spies' story of twenty years would have moved (`tests/property/statecraftExposureBand.test.js`). The page that edits a person suggests nothing contrary either way.
+
+4. RULED BY THE CHAIR, to be struck by the owner at will:
+   - The powers' lines are the maker's own: a reader's page, the players' link and a shared copy do not carry them.
+   - Economics names a ware as passing through only where one passes, and "Entrepot Trade" only there; it draws no lots for a record that keeps no seed.
+   - The seven addresses of "When priorities combine" keep their old names under the new words (a fixed id beside each).
+
+5. NEXT: PICK-UP-HERE.md, "In this order".
+
