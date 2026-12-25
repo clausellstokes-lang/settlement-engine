@@ -1,12 +1,14 @@
 # Slips, defence, order, law and magic: STATE
 
-Lane lane/slips-defence-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1, with the join's e27ef4f7 merged in. The list is defence.md beside this file.
+Lane lane/slips-defence-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1, with the join's 3d721b8a merged in. The list is defence.md beside this file.
 
 ## What stands
 
 The cures below, each in the function that every surface reads. The sweep tests/domain/coherence/slipsDefence.test.js (thirty births of every size, four picks each)
 and tests/domain/coherence/slipsDefenceLines.test.js (the rarer pairs, and an older save): both red on the start commit, green here.
-No draw moved: over 223 births of the start commit and of the lane before the join was merged in, the stored records differ in sentences alone.
+No draw moved: over 240 births of every size and 180 births in a crisis, forged on the join's tip and on this lane with the join merged in, the stored records differ in
+the reworded sentences alone, and no leaf that is not a sentence moved. The build is clean and its boot smoke passes.
+The list's twelve settlements, Mossgate and Black Crag were forged and printed again on the merged tree, and the place of every number was read.
 
 ## The numbers of the list
 
@@ -97,11 +99,32 @@ save keeps the older words there.
 
 ## What is next
 
-The named tests of the touched files against the start commit, the births once more on the merged tree, and the list's settlements read place by place.
+Nothing is open on this lane. For the chair: the recorded surfaces and the closed registers below.
 
 ## What is red and why
 
-Not read yet. Type gates: 167 of 167, strict 1113 of 1113.
+Every test file that names a touched file was run here and on the join's tip in a second worktree, and the failing names were laid side by side. No name is red
+here that is not red there.
+
+Recorded surfaces that move by the cured words. They were red before this lane and are not recorded again:
+- tests/property/generatorGoldenMaster.test.js and tests/generators/generationForkCensus.test.js: the reworded lines of the guard, the crews, the commanders, the
+  Military and the disputed spell.
+- tests/property/dossierProseManifest.test.js, tests/property/editCorpusRatchet.test.js and the counts of tests/domain/stateProseKernel.test.js: two lines more in the
+  corpus of Defence (sentences 1 and 2), three lines under new words, five marks more.
+- tests/property/espionageDormancyFence.test.js: its recorded hash, by the same words. The spies' own fence, tests/property/espionageRiderDormancyFence.test.js, is
+  green, and its number did not move.
+- tests/ui/safetyReaderBytes.test.jsx: every row of it was already moved at the join's tip.
+- tests/domain/bar4CorpusDefKinds.test.js: old; the village it reads has no threat on its record any more, there or here.
+That only words moved is shown by the births above: the records were laid side by side leaf by leaf.
+
+Closed lists, with the rows this lane moves. None of them was edited:
+- tests/lint/presumptionClasses.register.json. New: guardLineUnderTheLaw.js, two; threatAssessment.js, the line of walls and garrison; safetyProfile.js, "standard patrol
+  coverage." Gone: threatAssessment.js 7bcc6d39567f47a5, rulingStructure.js 731b471d1bd7ff40, safetyProfile.js 36936a32d9edaa35 and d2b31a6555c66f82. The number of hits is
+  the same.
+- tests/lint/presumedThings.widened.register.json. New: defense.generated.js e261706944af3eb1; threatAssessment.js 747aafe0310d10d7, b7119df95ba5cc8d and 0c7f4b743b9149ae.
+  Gone: defense.generated.js 935839f362f46004; threatAssessment.js dc54f7f6ff4b89ac, d1c6345ee96957b5, ad459fd80aef19c8 and 7bcc6d39567f47a5.
+- tests/lint/samenessHideable.houseReadings.json is no closed list: it must equal the reading, so this lane's own rows were set (one new, four under new words). Its
+  other differences were there before.
 
 ## How to run the proof again
 
