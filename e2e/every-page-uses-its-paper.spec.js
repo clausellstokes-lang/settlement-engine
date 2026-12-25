@@ -124,6 +124,13 @@ test.describe('every page uses its paper', () => {
       expect(await faults(page, path)).toEqual([]);
     });
   }
+  test('/create, the first screen after the day\'s free town', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.addInitScript(() => localStorage.setItem('sf.anon.gens', JSON.stringify({ date: new Date().toISOString().slice(0, 10), full: 1, reroll: 2 })));
+    await open(page, '/create');
+    await expect(page.getByRole('heading', { name: 'Plans' }).or(page.getByText('Plans', { exact: true })).first(), 'presence control: the two plans stand there').toBeVisible();
+    expect(await faults(page, '/create at the day\'s cap')).toEqual([]);
+  });
   // the Compendium's entries, one after another inside the open site, a part of the list to a case
   const PART = 40;
   const entries = ENTRIES.filter((p) => !beingFitted(p));
