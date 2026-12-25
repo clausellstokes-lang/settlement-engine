@@ -10,13 +10,10 @@ import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { cardPartAddress } from '../../domain/editKit/partFields.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
-import { personOf } from '../new/tabs/peopleView.js';
-import { cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
-import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; import { dealingShown } from '../../domain/display/dealingShown.js';
-import { curly, withStop } from '../../domain/display/townText.js'; import { townPrinted } from '../../domain/display/townPrinted.js';
-import { TOWN_PAGE_WORDS as W, kindLines, namesEnd, refusalLine, personPartLine, newPersonLine, deleteQuestion, deletedOnSaveLine } from '../../copy/townPages.js';
+import { curly, withStop } from '../../domain/display/townText.js';
+import { TOWN_PAGE_WORDS as W, refusalLine, deleteQuestion, deletedOnSaveLine } from '../../copy/townPages.js';
 import { housesAndFabricOf } from '../new/tabs/institutionsView.js';
 import { isLiveInstitution } from '../../domain/institutions/institutionRoster.js';
 import { faceOfInstitution, FACE_SEAT } from '../../data/institutionalCatalog.js';
@@ -29,7 +26,12 @@ import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally 
 import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
 import { otherHand, handNow, keepHand } from './readyHand.js';
 import { olderConstraintOf, saveOverOlderWords } from './olderWords.js';
-import WhatChanges, { toldOf } from './WhatChanges.jsx';
+import WhatChanges, { anyDrawn, toldOf } from './WhatChanges.jsx';
+import { followsTold, saidOnce } from './followsTold.js';
+import { nameTold, personLine, personSaid } from './nameTold.js';
+import { Told } from './AddingNames.jsx';
+import { useTeller } from './useTeller.js';
+import { useForetold } from './useForetold.js';
 import { tellTogether } from './useChosenSteps.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -118,8 +120,6 @@ const LINES = Object.freeze([
   ['name', 'name', W.name], ['temperament', 'temperament', W.temperament], ['flaw', 'flaw', null], ['goal-short', 'goal', W.wants], ['goal-long', 'goal-long', null],
   ['secret', 'secret', W.secretHead], ['presentation', 'presentation', W.dealing], ['hook', 'hook', W.hook], ['constraint', 'constraint', W.constraint], ['tie', 'tie', W.tie],
 ]);
-/** What comes or goes, a line each: every name, then every kind of thing once. @param {string[]} words */
-const eachLine = (words) => [...words.slice(0, namesEnd(words)), ...kindLines(words.slice(namesEnd(words)))];
 /** A part's name, as its line and "What changes" say it. @param {string} key */
 const headOf = (key) => { const [, attribute, part] = /** @type {any} */ (PARTS.find(([k]) => k === key)); return String(PART_HEAD[part ? `${attribute}:${part}` : attribute] || ''); };
 
@@ -134,7 +134,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const [personKey, setPersonKey] = useState(/** @type {string | null} */ (fresh ? null : String(kind).slice('person:'.length)));
   const [domain, setDomain] = useState(/** @type {null | { options: Function, roles: string[], nameMax: number, bound: (line: string, options?: unknown[]) => number, drawNew: (town: any, card: any, press: number, free: (name: string) => boolean) => string | null, drawName: (town: any, id: unknown, ask: number, shown: Set<string>) => string | null }} */ (null));
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
-  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
+  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown, of?: string }} */ (null)); // `of`: the lines of a new NPC that were refused
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
   const [working, setWorking] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -232,7 +232,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     Promise.resolve().then(() => setPart(at));
   }, [partsStand]);
 
-  const hash = useHashNames(shownTown);
+  const teller = useTeller();
+  const hash = useHashNames(shownTown, teller);
+  const explain = useCallback((/** @type {string} */ key) => nameTold(shownTown, key), [shownTown]);
   const close = useCallback(() => { closedRef.current = true; cancelTownEdit(get, set); onClose(); }, [onClose]);
   /** What stands in a part's line now, as the record holds it: the goal through the one door, the secret on the maker's page alone, the rest as
    * the lister reads it. @param {string} key @returns {string} */
@@ -261,12 +263,12 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   /** @template T @param {() => Promise<T>} act @returns {Promise<T>} */
   const inTurn = (act) => { const run = turn.current.then(act); turn.current = run.catch(() => null); return run; };
   /** ONE STEP through the working copy; every step stands until Save or Cancel. */
-  const step = (change) => inTurn(async () => {
+  const step = (change, how = {}) => inTurn(async () => {
     setWorking(true);
     setRefused(null);
-    const result = await applyTownEditChange(get, set, change);
+    const result = await applyTownEditChange(get, set, change, how);
     setWorking(false);
-    if (!result.ok) { setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined }); return null; }
+    if (!result.ok) { setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined, of: JSON.stringify(change) }); return null; }
     return result;
   });
   /** "DELETE" CHOSEN OR LET GO: the page's steps give way to the one removal, and are laid again as they were. In its turn: a press on "Yes" straight
@@ -313,7 +315,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const take = async (key) => {
     const words = written.current[key];
     if (words === undefined) return true;
-    if (plain(words) === plain(standingOf(key))) { drop(key); return true; }
+    if (plain(words) === plain(standingOf(key))) { drop(key); setRefused(null); return true; } // what was refused is written no more
     const result = await write(key, words);
     if (result && written.current[key] === words) drop(key);
     return !!result;
@@ -327,6 +329,16 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     drop('name');
     step({ kind: 'set-person-attribute', id: card.id, attribute: 'name', value: name }); usedTool('town_page', 'name_rolled');
   };
+  // a house stands once though the fabric of the place holds it too, by the name its own page prints; the seat's own building names no trade, so every role is open there
+  const houses = useMemo(() => {
+    if (!base) return [];
+    const { houses: own, fabric } = housesAndFabricOf(base, 'owner');
+    const names = [...own, ...fabric].filter((entry) => entry?.inst?.name && isLiveInstitution(entry.inst))
+      .map((entry) => ({ key: String(entry.inst.name), name: String(entry.label || institutionDisplayNameShownIn(String(entry.inst.name), base)), group: 'Institutions', face: titleOf(entry.inst) }));
+    return names.filter((n, i) => names.findIndex((m) => m.name === n.name) === i);
+  }, [base]);
+  // THE ROLE, FILTERED TO THE HOUSE PICKED: the house's own face where the catalogue gives it one; unaffiliated, every role
+  const houseFace = houses.find((h) => h.key === institution)?.face ?? null;
   /** The role's line as the change carries it: a role of the simulator's (or the house's own face) by its words, else the maker's own words. */
   const roleChange = () => {
     const plain = role.trim().replace(/ {2,}/g, ' ');
@@ -339,15 +351,21 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const carried = new Set((Array.isArray(town.npcs) ? town.npcs : []).map((p) => p && p.name).filter(Boolean));
     const name = domain.drawNew(town, {}, nameAsks, (n) => !carried.has(n) && !shownNames.current.has(n));
     setNameAsks(nameAsks + 1);
-    if (!name) { setRefused({ code: 'no_option' }); return; }
+    if (!name) { setRefused({ code: 'no_option', of: wish }); return; }
     setRefused(null);
     shownNames.current.add(name);
     setTyped(name); usedTool('town_page', 'name_rolled');
   };
+  /** The add as the page's lines have it now. */
+  const newcomer = () => { const name = typed.trim(); return { kind: 'add-person', ...roleChange(), institution: institution || null, ...(name ? { name } : {}) }; };
+  // WHAT "ADD" WOULD CHANGE, TOLD BEFORE IT IS PRESSED: once the lines have rested, the one door is asked (useForetold.js), and "Add" takes the very answer that was
+  // told. A line still being written asks nothing
+  const { answer: foretold, waits: foretelling, refused: foretoldNo, asked: wish } = useForetold(get, held?.base ?? null, fresh && !card && !count && domain && role.trim() ? newcomer() : null, working);
   const add = async () => {
     if (hash.unfinished()) return;
-    const name = typed.trim();
-    const result = await step({ kind: 'add-person', ...roleChange(), institution: institution || null, ...(name ? { name } : {}) });
+    const change = newcomer();
+    const same = foretold && JSON.stringify(change) === wish ? foretold : null;
+    const result = await step(change, same ? { door: () => ({ ok: true, ...same }) } : {});
     if (!result) return;
     const added = result.delta.find((line) => line.op === 'add' && line.thing?.kind === 'person');
     const now = get()[TOWN_EDIT_KEY];
@@ -393,37 +411,25 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   ], [asking, saving, saveOff, count, held, blocked, dirty, lists]);
   const inRail = useHandRailActions(acts);
 
-  // "WHAT CHANGES" (the twenty-third chair, 12:11 UTC, (4)): a new person by name and role, each step by the person's name and the
-  // part's heading, never a part's words; the rest of the change (ties, what is left as it was) as every adding page prints it
-  const shown = useMemo(() => {
-    if (!count || aside) return null;
-    const all = summarize({ delta: steps.flatMap((s) => s.delta || []), left: steps.flatMap((s) => s.left || []) }, base, town);
-    const people = Array.isArray(town?.npcs) ? town.npcs : [];
-    const named = (id) => people.find((p) => p && String(p.id) === String(id))?.name || '';
-    const added = [];
-    const changed = [];
-    const newNames = new Set();
-    for (const s of steps) {
-      const c = s.change || {};
-      if (c.kind === 'add-person') {
-        const line = (s.delta || []).find((d) => d.op === 'add' && d.thing?.kind === 'person');
-        const name = line ? named(line.thing.id) : '';
-        if (name) { newNames.add(name); added.push(newPersonLine(name, c.roleTyped ? String(c.role || '').trim() : roleWords(String(c.role || '')))); }
-      } else if (c.kind === 'set-person-attribute') {
-        const head = PART_HEAD[c.part ? `${c.attribute}:${c.part}` : c.attribute] || PART_HEAD[c.attribute];
-        const line = head ? personPartLine(named(c.id), head) : null;
-        if (line && !changed.includes(line)) changed.push(line);
-      }
-    }
-    const machinery = new Set(['NPCs', ...people.map((p) => p?.name).filter(Boolean)]);
-    // each part A to Z as printed, the page's own lines among the rest (LISTS 1, row 8)
-    const at = namesEnd(all.added);
-    const [others, kinds] = [all.added.slice(0, at), all.added.slice(at)];
-    return { ...all, added: [...orderByName([...added, ...others.filter((w) => !newNames.has(w) && !machinery.has(w))], (w) => w), ...kinds],
-      changed: orderByName(changed, (w) => w) };
-  }, [count, steps, base, town, summarize, aside]);
-  const deleted = useMemo(() => (aside && count ? toldOf(tellTogether(/** @type {any} */ (steps)), (l) => l.op === 'remove' && l.thing?.kind === 'person' && String(l.thing.id) === String(card?.id), base, town, summarize) : null),
-    [aside, count, steps, base, town, summarize, card]);
+  // "WHAT CHANGES" (the owner's words of 2026-12-25): the saved settlement held against the one the page's steps leave, or the one "Add" would leave: what moves on
+  // the cards, by the person's name and the part's heading and never a part's words, and what follows from it (followsTold.js)
+  const told = useMemo(() => {
+    const [laid, before, after] = count ? [steps, base, town] : foretold ? [[foretold], base, foretold.town.settlement] : [];
+    if (!laid || !before || !after) return null;
+    // who comes and who is deleted here is told by the page itself
+    const itself = (/** @type {any} */ l) => l.thing?.kind === 'person' && (l.op === 'add' || (l.op === 'remove' && String(l.thing.id) === String(card?.id)));
+    // a constraint written anew takes the place of the older words that stand over it (olderWords.js), which are what the card prints today
+    const over = rewritten && !aside ? olderConstraintOf(row, address) : null;
+    const stood = over === null ? before : { ...before, npcs: before.npcs.map((/** @type {any} */ p) => (p === savedCard ? { ...p, activeConstraint: over } : p)) };
+    const follows = followsTold(stood, after, { called: aside && card ? new Map([[String(card.id), String(card.name)]]) : undefined });
+    const all = { ...toldOf(saidOnce(tellTogether(/** @type {any} */ (laid)), follows), itself, before, after, summarize), follows };
+    // who is deleted goes by the name the page has them by
+    const [old, called] = [String(savedCard?.name ?? ''), String(card?.name ?? '')];
+    if (aside && old && old !== called) all.rulers = all.rulers.map(([label, line]) => [label, label === W.rulerLabel && line.startsWith(old) ? `${called}${line.slice(old.length)}` : line]);
+    return anyDrawn(all) ? all : null; // a change put back is no change
+  }, [count, steps, base, town, foretold, summarize, card, aside, rewritten, row, address, savedCard]);
+  // a refusal of a new NPC stands while the lines are those that were refused
+  const no = (refused && (card || refused.of === wish) ? refused : null) ?? foretoldNo;
   const heading = fresh ? W.addPerson : (card?.name || '');
   const nameOf = (id) => (Array.isArray(shownTown?.npcs) ? shownTown.npcs : []).find((p) => p && String(p.id) === String(id))?.name || '';
   const instName = (name) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
@@ -431,10 +437,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   // title, anyone else by their role; each begins with a capital
   const engine = useMemo(() => {
     if (!card || !shownTown) return null;
-    const own = personOf(card, { page: shownTown, town: shownTown, reader: false, placeNames: null, canAuthorNpc: false, editMode: false });
-    const standing = orderByName(cardFirstOfWeights(card, shownTown), (p) => p.power)
-      .map((p) => cap(`first of ${powerNameWithArticle(p.power)}${p.weightHere ? `, ${p.weightHere}` : ''}`)).join('; ');
-    return { standing, title: cap(own.titled || own.nativeRole || (typeof card.title === 'string' ? card.title : '')) };
+    return personLine(personSaid(card, shownTown));
   }, [card, shownTown]);
   const off = !!aside; // while "Delete" stands at "Yes" the rest of the page rests
 
@@ -443,16 +446,6 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const may = new Set([...(lists.tie?.options ?? []), ...(lists.tie?.current ? [lists.tie.current] : [])].map(String));
     return (Array.isArray(shownTown?.npcs) ? shownTown.npcs : []).filter((p) => p && may.has(String(p.id))).map((p) => ({ key: String(p.id), name: String(p.name), group: W.rumourPeople }));
   }, [lists, shownTown]);
-  // a house stands once though the fabric of the place holds it too, by the name its own page prints; the seat's own building names no trade, so every role is open there
-  const houses = useMemo(() => {
-    if (!base) return [];
-    const { houses: own, fabric } = housesAndFabricOf(base, 'owner');
-    const names = [...own, ...fabric].filter((entry) => entry?.inst?.name && isLiveInstitution(entry.inst))
-      .map((entry) => ({ key: String(entry.inst.name), name: String(entry.label || institutionDisplayNameShownIn(String(entry.inst.name), base)), group: 'Institutions', face: titleOf(entry.inst) }));
-    return names.filter((n, i) => names.findIndex((m) => m.name === n.name) === i);
-  }, [base]);
-  // THE ROLE, FILTERED TO THE HOUSE PICKED: the house's own face where the catalogue gives it one; unaffiliated, every role
-  const houseFace = houses.find((h) => h.key === institution)?.face ?? null;
   const roles = houseFace ? [houseFace] : orderByName(domain?.roles || [], roleWords);
   const roleNames = roles.map((r) => ({ key: r, name: roleWords(r), group: W.role }));
   const singles = useMemo(() => Object.fromEntries([...SINGLE_WORDS].map((key) => [key, (lists[key]?.options ?? []).map((/** @type {string} */ o) => ({ key: o, name: o, group: headOf(key) }))])), [lists]);
@@ -539,14 +532,14 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       <div className="ek-page__top">
         {!fresh && !blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
         <h2 className="ek-page__heading">{heading}</h2>
-        {!fresh && !blocked && engine && (engine.title || engine.standing) && <p className="tp-lead" data-town-standing="">{[engine.title, engine.standing].filter(Boolean).map(withStop).join(' ')}</p>}
+        {!fresh && !blocked && engine && <p className="tp-lead" data-town-standing="">{engine}</p>}
         <SaveLine inRail={inRail} acts={acts} lead={fresh && !card ? W.savePlaceAdd : null} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? (
         <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p>
       ) : (
-        <div className="tp-body">
+        <div className="tp-body tp-body--names">
           <div className="tp-list">
             <div className="tp-sheet">
               {/* A NEW PERSON IN THE OWNER'S ORDER (TOWN SECOND 2, STEP 3): the name with its die, the affiliation, the role, then Add */}
@@ -590,21 +583,13 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
           </div>
           <aside className="tp-pick">
             {hash.list}
-            <div aria-live="polite">
-              {refused && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
-              {deleted && <><p className="tp-changes__head">{W.changes}</p><WhatChanges told={deleted} /></>}
-              {shown && (
-                <div className="tp-changes">
-                  {shown.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{shown.warn.map((w) => <p key={w} className="tp-warning">{w}</p>)}</div>}
-                  <p className="tp-changes__head">{W.changes}</p>
-                  {[[W.added, eachLine(shown.added)], [W.changed, shown.changed], [W.removed, eachLine(shown.removed)], [W.leftAsItWas, shown.left]].filter(([, list]) => list.length).map(([label, list]) => (
-                    <div key={label} className="tp-changes__part">
-                      <p className="tp-changes__label">{label}</p>
-                      <ul className="tp-changes__list">{list.map((w) => <li key={w}>{townPrinted(w)}</li>)}</ul>
-                    </div>
-                  ))}
-                </div>
-              )}
+            <Told teller={teller} explain={explain} />
+            <div className="tp-follows" aria-live="polite">
+              <p className="tp-changes__head">{W.changes}</p>
+              {no && <p className="tp-line" role="status" data-town-refusal={no.code}>{refusalLine(no.code, townName, no.detail)}</p>}
+              {(working || foretelling) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+              {!told && !no && !working && !foretelling && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
+              {told && <WhatChanges told={told} alone={!working} />}
             </div>
           </aside>
         </div>

@@ -45,8 +45,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1180
     await sliders.nth(at).fill(values[at] === 0 ? '100' : '0');
     const shown = backs.locator('[data-town-projection]');
     await expect(shown).toBeVisible();
-    await expect(shown.locator('.tp-changes__head')).toHaveText('What changes');
-    const lines = await shown.locator('li').allTextContents();
+    await expect(backs.locator('.tp-pick .tp-changes__head')).toHaveText('What changes'); // it stands from the start (WHAT CHANGES, 2026-12-25)
+    const lines = await shown.locator('.tp-changes__run').allTextContents();
     expect(lines.length).toBeGreaterThan(0);
     expect(lines.some((l) => /leads/i.test(l))).toBe(false);
     expect(await saved(), 'nothing is saved by a move').toBe(before);

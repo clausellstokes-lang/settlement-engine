@@ -87,6 +87,8 @@ function drawPage(settlement, kind, kit) {
   return { ...view, onClose };
 }
 const rail = (container, words) => [...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === words);
+/** The lines under "What changes" (RE-AIMED, 2026-12-25: drawn as on the "Change" pages, a line a paragraph). */
+const linesOf = (/** @type {Element} */ at) => [...at.querySelectorAll('.tp-changes__run')].map((p) => p.textContent);
 const sectionsOf = (container) => [...container.querySelectorAll('[data-town-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'));
 
 describe('a person\'s one page: several steps through the door, one Save', () => {
@@ -133,8 +135,10 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     const goal = valueOf(2);
     expect(curly(goal)).toBe(goalSaid);
     const changes = container.querySelector('.tp-changes');
-    const items = [...changes.querySelectorAll('li')].map((li) => li.textContent);
-    expect(items).toEqual(expect.arrayContaining([`${person.name}: Hook`, `${person.name}: Flaw`, `${person.name}: Wants in life`]));
+    // RE-AIMED (WHAT CHANGES, 2026-12-25): a person's parts are one line, in the order of their page, and it tells what a choice moved beside them (a flaw, how they deal)
+    const items = linesOf(changes);
+    const mine = items.filter((line) => line.startsWith(`${person.name}: `)).join(', ');
+    for (const part of ['Hook', 'Flaw', 'Wants in life']) expect(mine).toContain(part);
     expect(items).not.toContain('NPCs'); // anchored: the same list is found to hold the three parts on the line above
     for (const words of [hook, flaw, goal]) expect(changes.textContent).not.toContain(words); // anchored: the same list is found to hold the three parts above
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
@@ -199,7 +203,7 @@ describe('a new person is the same page', () => {
     const hook = watch.calls[1].change.value;
     expect(curly(hook)).toBe(hookSaid);
     expect(watch.calls[1].change).toMatchObject({ kind: 'set-person-attribute', attribute: 'hook' });
-    const items = [...container.querySelectorAll('.tp-changes li')].map((li) => li.textContent);
+    const items = linesOf(container);
     expect(items).toEqual(expect.arrayContaining(['Wenna Hartley, Innkeeper', 'Wenna Hartley: Hook']));
     expect(items).not.toContain('NPCs'); // anchored: the same list is found to hold the person and the hook line above
     expect(items).not.toContain('Wenna Hartley'); // anchored: the same list is found to hold the person and the hook line above
@@ -247,7 +251,7 @@ describe('(PT) one line per part, on paper: a pool option is written into it, an
     await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(2), { timeout: 60_000 });
     expect(watch.calls.at(-1).change).toEqual({ kind: 'set-person-attribute', id: person.id, attribute: 'hook', typed: `${pickWords} And the toll keeper knows.` });
     expect(line('hook').value).toBe(`${pickWords} And the toll keeper knows.`);
-    expect([...container.querySelectorAll('.tp-changes li')].map((li) => li.textContent)).toContain(`${person.name}: Hook`);
+    expect(linesOf(container)).toContain(`${person.name}: Hook`);
     expect(container.querySelector('.tp-changes').textContent).not.toContain('toll keeper'); // anchored: the same list is found to hold the hook line on the line above
     // words past the bound are held at the line (its limit the larger of the bound and the longest option)
     expect(line('flaw').maxLength).toBe(30);
@@ -276,7 +280,7 @@ describe('(PT) one line per part, on paper: a pool option is written into it, an
       fireEvent.focus(lineOf(container, part));
       expect(container.querySelector('.ek-ready'), part).toBeNull();
     }
-    expect([...container.querySelectorAll('.tp-changes li')].map((li) => li.textContent)).toContain('Wenna Hartley, Keeper of the eel weir');
+    expect(linesOf(container)).toContain('Wenna Hartley, Keeper of the eel weir');
   }, 180_000);
 });
 

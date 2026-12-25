@@ -58,9 +58,9 @@
 /* THE COLUMN OF AN ADDING PAGE (LISTS 1): the one explanation, of the name the mouse or the keyboard is on, while it is
    there; under a hairline what follows from the choice, each kind one run of names */
 .tp-changes__run { font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.5; margin: 0; color: var(--_ink-body); }
-.tp-body--names .tp-told:not(:empty) { padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--_hairline); }
-.tp-body--names :is(.tp-follows, .tp-changes) > * + * { margin-top: 0.75rem; }
-.tp-body--names .tp-follows > .tp-changes__head + * { margin-top: 0.5rem; }
+:is(.tp-body--names, .ek-page__side) .tp-told:not(:empty) { padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--_hairline); }
+:is(.tp-body--names, .ek-page__side) :is(.tp-follows, .tp-changes) > * + * { margin-top: 0.75rem; }
+:is(.tp-body--names, .ek-page__side) .tp-follows > .tp-changes__head + * { margin-top: 0.5rem; }
 /* one measure under every label and under "What changes", on every page that has them (REMOVING 1) */
 .tp-pick .tp-changes__label { margin: 0 0 0.25rem; }
 .tp-pick .tp-changes__head { margin-bottom: 0.5rem; }
@@ -68,8 +68,8 @@
 /* the longest explanation still stands whole within reach: a column taller than the window scrolls on its own */
 .tp-body--names > .tp-pick { max-height: calc(100vh - var(--_tp-stay) - 6rem); overflow-y: auto; }
 .tp-told { color: var(--_ink-body); }
-.tp-body--names .tp-told > p { font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.5; margin: 0 0 0.5rem; }
-.tp-body--names .tp-told > p.tp-warning { font-family: var(--_sans); }
+:is(.tp-body--names, .ek-page__side) .tp-told > p { font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.5; margin: 0 0 0.5rem; }
+:is(.tp-body--names, .ek-page__side) .tp-told > p.tp-warning { font-family: var(--_sans); }
 /* each fact runs on after its label, so that the whole of one explanation stands in view beside the names */
 .tp-told .tp-facts { display: block; margin: 0; font-size: var(--lk-t4); line-height: 1.4; }
 .tp-told .tp-facts > div { display: block; padding: 0.1rem 0; }
@@ -146,15 +146,11 @@
 .tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 
-/* THE COLUMN AT THE RIGHT KEEPS ITS PLACE FROM THE START on the sliders' page, so nothing moves at the first move (row 445) */
-@container lkpage (min-width: 40.0625rem) {
-  .tp-page[data-town-page='backs'] .tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
-  .tp-page[data-town-page='backs'] .tp-body > .tp-pick:empty { display: block; }
-  /* and where names are found at the right while one writes: an NPC's page and a rumour's, with the columns of the "Change" pages */
-  .tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-body,
-  .tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); gap: 2rem; }
-  .tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-body > .tp-pick:empty { display: block; }
-}
+/* each line of what follows is a sentence that may take two rows: a little room parts one from the next */
+:is([data-town-cards], [data-town-follows]) > .tp-changes__run + .tp-changes__run { margin-top: 0.375rem; }
+/* THE NAMES FOUND WHILE ONE WRITES STAND OVER WHAT CHANGES (an NPC's page and a rumour's): room about them, so that no blot is cut where the column scrolls */
+.tp-pick > .ek-found > [role="listbox"] { padding-inline: 0.625rem; }
+
 @container lkpage (max-width: 40rem) {
   .tp-page .tp-sheet > .tp-class { grid-template-columns: minmax(0, 1fr); padding: 0.5rem 0; }
 }
