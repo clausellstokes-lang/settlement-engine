@@ -237,7 +237,7 @@ export function SystemsHub({ search = '' }) {
   return <>
     <div id="living-world" className="cx-anchor" />
     <div className="sg-prose cx-note">
-      <p>The living world is what happens in a campaign’s realm as time passes. The campaign’s simulation rules decide which of these systems run, and a preset sets them all at once. A settlement outside a campaign never changes by itself.</p>
+      <p>The living world is what happens in a campaign’s realm as time passes. The campaign’s simulation rules decide which of these systems run. Choosing a preset turns its systems on, but turns none off. A settlement outside a campaign never changes by itself.</p>
       {/* The living world runs on the closed Realm (lib/underDevelopment.js): the mark on a line of its own. */}
       <UnderDevelopmentMark doors={DOOR.REALM} block />
     </div>
