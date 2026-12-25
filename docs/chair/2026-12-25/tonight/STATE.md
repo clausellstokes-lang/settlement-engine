@@ -24,19 +24,28 @@ against). The chair's order stands in place of a packet. No pull request, ever.
 - node docs/chair/2026-12-25/tonight/proof.mjs sheets a:town b:village:famine c:city:famine,under_siege (whole sheets to read)
 - node docs/chair/2026-12-25/tonight/pages.mjs OUTDIR a:town b:city:famine (the PDF chapter, one file a settlement)
 
-On 119 settlements of all six sizes at 00831485: tensions with their sides 209 of 209, safety as the Overview says it 119 of 119, reasons
-true by the record 670 of 670 people, nobody twice, no empty label. About thirty sheets were read whole by eye in this second half.
+On 329 settlements of all six sizes, a third under one or two forced crises, at the final code: crises on the page 237 of 237, tensions
+with their sides 583 of 583, safety as the Overview says it 329 of 329, reasons true by the record 1889 of 1889 people, nobody twice, no
+empty label, 2578 hooks and none twice. About thirty sheets were read whole by eye in this second half. The PDF chapters of five places
+were turned into pictures and looked at: no person cut, no column running over, the notes there.
 
 ## 3. The gates and the walkers, here and over the base
 
-- tests/lint, all 250 files but the one the order forbids, here and at e604dbd5: 103 tests red here, 109 there. What was red only here
-  was cured or registered:
+Every comparison is by the names of the failing tests, this lane against e604dbd5 in a second checkout.
+- tests/lint, all 250 files but the one the order forbids. What was red only here was cured or registered:
   - cured in the source: goalPrintSites, economyReadModelCoverage, factLayers.
   - registered, each with its reason: noLegacyFactionReaders (a tension's sides), samenessHideable (the page reads the sides table's keys
     and prints none of its words; any other importer still reds), presumedThings (two reasons, two moved lines, ten list reads).
   - left red, and red on the base too, for the next refreeze, which is the chair's: tuningRegister (PRESSING_COUNT beside HOOK_COUNT, its
     growth row now cites 29fbb001; WANT_MAX_WORDS lost one importer) and sovereigntyLightingContract (two more test files).
-- NOT YET READ at this commit: tests/pdf, tests/copy, tests/architecture and about 80 named tests, running here and over the base.
+  - at the final code (fa013810), every file again: 108 tests red here, 109 there, and none red only here.
+- tests/pdf, tests/copy, tests/architecture, 186 files (at e77cfb8d, before the second look's cures): 19 tests red on the base, the same 19 here. One more was red only here and is set to
+  the new truth in 78b2bc8e: restoredSubsections said a tension prints once in an export; the order puts it on Tonight as well.
+- 78 named files that read the sheet, the crisis page, the stores or the journal (at 00831485): 20 tests red on the base, the same 20 here (historyTab 1,
+  crisisStoppedRows 3, tollNamePrintedEverywhere 5, crisisRenameCascade 2, famineStoresOneRounding 1, settlementQuickGuide 1,
+  storedTitleHonorific127 1, tailCrisisBatch2 2, tonightConcreteFirst 1, seatChainHolder 3).
+- At fa013810 again, all green: the lane's own tests, the sheet's nearest neighbours, restoredSubsections and layerBoundaries (9 files, 97 tests).
+- The type gates, as the push hook runs them: full config 167 errors, ceiling 167; domain-strict 1113, ceiling 1113. eslint: no error.
 
 ## 4. The breaker
 
@@ -46,7 +55,7 @@ script run again:
 1. On a copy brought in from the Gallery this page says no more of a person than the copy itself does.
 2. A power the maker renamed keeps its people on the page (58 of 60 lost them before the cure, 0 since).
 3. Nobody dead, exiled, jailed or removed is voiced on the maker's page (554 of 554 before, 0 since).
-4. Three crises print in three columns: 52 of 53 such chapters on two pages (one city of the largest size has three).
+4. Three crises print in three columns: 52 of 53 such chapters on two pages (one metropolis runs to three).
 5. The senior cleric of a small place, whose card has no category, is found by the power of the faith.
 6. A place kept for the seat or the cleric is given back once they stand.
 7. A crisis's hook that says only a person's part and their power is not said again.
@@ -82,13 +91,13 @@ FOR THE CHAIR TO RULE ON:
 6. A want in life that ties a person is printed beside the nearer want, under the People page's own label.
 7. A power is named in the reason as the person's own words name it ("the Noble Governorship").
 8. The reader's page is unchanged: every audience but the maker's own is given the page as it was.
-9. Two crises: the notes field has four lines in place of six.
+9. Two crises: the notes field has four lines in place of six; three or more: two lines, and the crises stand in three columns.
 10. Whoever the pressure sentence names stands on the page, after the people of the sides: the sentence is part of what is urgent, and
    it named people the page never introduced. Nobody is tied to them for it.
 11. A tie's own sentence, where it names the other person, is the reason, and is not announced first ("Has a tie to X. X and Y ...").
 12. A house whose name only says the office again is not printed ("the brewer", found at "Brewer").
 13. The holder of the seat and the senior cleric say their tie where they have one, and their place in the line under the name.
-14. A person is named for the criminal network only by a card held whole: an office or a house, and a secret of its own.
+14. A person is named for the criminal network only by a card that is held whole.
 15. The dead: the page's first line and the hooks are the old readers' own and can still speak of someone killed. Left as they were.
 
 ## 6. Every new sentence or label a reader sees
@@ -268,5 +277,4 @@ proof.mjs sheets v3-78:metropolis:religious_conversion
 
 ## 8. What is next
 
-1. Read the comparison of tests/pdf, tests/copy, tests/architecture and the named tests; cure what is only here.
-2. The last commit, "TONIGHT ENDS:". Then only the rulings of section 4 and the chair's reading of section 6 stay open.
+Nothing is open in this lane but the rulings of section 4, the refreeze named in section 3 and the chair's reading of section 6.
