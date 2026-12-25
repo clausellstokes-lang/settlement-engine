@@ -35,6 +35,10 @@ The head for the chair's own lane on the dossier: eebbefedfb (hook green; confli
 | conflict-people | edbf1beca9 | nothing (its own last merges had settled followsTold.js) | a conflict of a power its maker hid is told by nobody, as what-changes has it. The search guard's planted good stands now where an institution trades it (economics-true) |
 | search-words | b364d04b05 | nothing | it came inside conflict-people, whose lane held it; its three security tests were green on the trial copy before |
 | sample-words | ab2f8759b6 | OutputContainer, three tabs, economicsView, dossierSearch, tonightSheet, useSampleFork | both wants; a text written for the pressure, a want, a secret stands on the maker's page Tonight too, which another lane had built since. Its second head comes late |
+| words-registers | 9419e8243a | CompendiumRoll, dossierSearch, landingProseGrounding, two registers | the two registers merged row by row (what one side took away goes, what one side added comes); no row written by hand |
+| words-forge | 61fdd98d2a | ownLines.js, titleSecretsPresentations.js, conflictTouched, powersReadTheRosterP31, oneEventOneTelling | both conditions of the powers' lines; two towns of a test say their quarrel in the words of the pass |
+| words-pages | b11768f300 | nothing left | |
+| compendium-true | a4a0700407 | CatalogTabs, CompendiumRoll, sectionLists, searchIndex, institutionSearchEntries, the site map's and the search's tests | wide-compendium's four parts of Size and region with its heads and lines; an institution's own line asked where the list and the search both read it; the data generated once from all |
 
 ## Cures that are the join's own
 
@@ -94,13 +98,13 @@ The head for the chair's own lane on the dossier: eebbefedfb (hook green; confli
 
 ## What is next
 
-economics-true's second turn ("ECONOMICS ENDS AGAIN:") and power-says as they end; the second turn of import-cures ("IMPORT CURES END AGAIN:"); the chair's own
-commits on chair-late. search-ideas 2381e58165 waits for the chair's word (a second reader has it); it is merged and proved on trial beside this branch, and after it the page
-/search is set in one column. After sample-words the joined tree is proved whole. Then the words lanes: words-registers 9419e8243a, words-forge 61fdd98d2a, words-pages
-("WORDS PAGES TESTS END AGAIN:"); at the very end compendium-true ("COMPENDIUM TRUE ENDS AGAIN:", with the fixed ids under "When priorities combine") and guide
-d894a2c292; late, sample-words' second head ("SAMPLE WORDS END AGAIN:"). All of them have been merged on trial too, so their clashes are known. After words-registers
-AND compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm run gen:site-search` once more. Where import-cures' second turn meets economics-true:
-no chain whose own import was taken off is made here or passes (Fine metalwork and jewelry, Wine). Cure j stands open.
+By the chair's word, as each is cleared: economics-true's second turn ("ECONOMICS ENDS AGAIN:"), import-cures' second turn ("IMPORT CURES END AGAIN:"), power-says,
+conflict-people's cures ("CONFLICT PEOPLE END AGAIN:"), search-ideas' second end ("SEARCH IDEAS END AGAIN:"), the chair's own commits on chair-late, late sample-words'
+second head ("SAMPLE WORDS END AGAIN:"), and guide d894a2c292. search-ideas and guide have been merged on trial beside this branch, so their clashes are known. After
+search-ideas: `npm run gen:site-search` once more, the names of its tables follow the wording pass, and the page /search is set in one column. Where import-cures'
+second turn meets economics-true: no chain whose own import was taken off is made here or passes (Fine metalwork and jewelry, Wine). Where chair-late meets the words:
+its third line of "equilibrium" and its keeperPlace in dmPowerLines.js stand, and WhoRunsThisTownPanel.jsx stays deleted. Cure j stands open.
+`npm run gen:compendium-data` is done: words-registers and compendium-true are both in.
 
 Left alone by the chair's word until it says so, but where a merge needs them (the conflicts move to Power): RelationshipsTab.jsx, PowerTab.jsx, powerView.js,
 DossierRail.jsx, SectionList.jsx, pdf/sections/WhoRunsThisTown.jsx, foundry/journalPages.js, PointPeopleLine.jsx, dossierSearch.js's kind "conflict",
@@ -121,6 +125,11 @@ editKit/kinds/relationships.js.
   row test; the layer of "Back to top" and Tonight's page in their registers) or was chair-cures' to set; tests/domain/display/offerStepsServed is an old
   red whose case account renamed.
 
+- The two registers of what a line presumes, after the words lanes; no row was added by hand, they are for the chair's one run of the doors.
+  presumption-classes: 2124 hits, 2123 banked, 9 fresh, 8 stale, ceiling 2123. presumed-things: 25 fresh, 5 stale, 3 strip sites fresh. The fresh ones lie in
+  townOffers.js, passingTrade.js, powerPlaceNotes.js, threatAssessment.js, postureLineDisqualifiers.js, PrivacySettings.jsx, PrivacyPage.jsx, TermsPage.jsx, HowToUse.jsx,
+  SavedOnCreate.jsx, and the strip sites in SearchPage.jsx, siteIndex.js, siteMatch.js: lines of the lanes, moved or written since the last bank.
+
 ## For the chair
 
 - Settled by the chair: the edge from src/domain/townEdit/houseWorking.js to generators/economy/goodsAtSeam.js stays in its list
@@ -131,6 +140,18 @@ editKit/kinds/relationships.js.
 1. The button of the Privacy page's row "Jump to" for the part account renamed "A copy of your data, and deleting it". wide-text: "Exporting and deleting";
    it reads "Copying and deleting", the chair's words.
 2. The Guide, "Data and privacy" (account) and its lasting id (site-search): account's words stand.
+
+3. The line under "Institutions" in the Compendium. Before: "Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others."
+   The wording pass: "Every institution a settlement can hold, with the powers it backs, its services, and what it needs and makes." compendium-true: "Every institution a
+   settlement can hold, with the powers it backs, the services it can offer, and what it needs and makes." It reads as compendium-true has it.
+4. The Compendium, Economy, "Exports and imports", its first words. import-cures: "Exports are what a settlement makes beyond its own needs; imports are what it lacks and
+   brings in." compendium-true: "Exports are what a settlement sells: what it makes beyond its own needs, and goods that only pass through. Imports are what it lacks and must
+   bring in." It reads as compendium-true has it, since goods do pass through; import-cures had taken "must" out.
+5. The same page says one thing twice. "Exports and imports" (compendium-true): "An import you take off no longer comes in. Unless the settlement has enough of its own, what is
+   made from it grows dearer or is no longer sold." "Goods and services" (import-cures): "An import you take off no longer comes, and an export you take off is no longer sold."
+   Both stand; the first half of the second could go.
+6. The trafficker's way with people (titleSecretsPresentations.js). words-registers: "Will not be seen talking to strangers." words-forge, later:
+   "Will not be seen talking to anyone new." The later one stands.
 
 ## Sentences proposed to the chair
 
