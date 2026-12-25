@@ -133,7 +133,7 @@ describe('every good a town holds has its source', () => {
       for (const g of goods.exports) expect(g.sources.every((s) => EXPORT_SOURCES.includes(s))).toBe(true);
       for (const g of goods.imports) expect(g.sources.every((s) => IMPORT_SOURCES.includes(s))).toBe(true);
     }
-    expect(held).toBe(216);
+    expect(held).toBe(240); // RE-KEYED (the economics-true order, E7 d): was 216; every ware that passes through stands on the exports by its own name
     expect(unknown).toEqual([]);
   });
   it('a good the maker forced is the maker\'s; a good with no source is returned as unknown, never dropped', () => {

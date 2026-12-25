@@ -14,7 +14,8 @@
  * @enforced-by tests/domain/display/chainsOnPage.test.js
  */
 import { chainStandingOf, passingWaresShown } from './tradeListDisplay.js';
-import { chainCarrierOf, passingTradeOf } from '../facts/chainCarrier.js';
+import { chainCarrierOf } from '../facts/chainCarrier.js';
+import { passingTradeOf } from '../facts/passingHere.js';
 import { PASSING_TRADE } from '../../data/passingTrade.js';
 
 /** @typedef {Record<string, unknown> & { status?: string, label?: string, needKey?: string, chainId?: string }} ChainRow */

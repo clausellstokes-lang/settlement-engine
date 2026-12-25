@@ -863,7 +863,8 @@ function halfWayDeniedHere(settlement, good) {
   return chains.length > 0 && chains.every((c) => [...halfWayGoodsDenied(settlement, c)].some((d) => fold(d) === good));
 }
 import { halfWayGoodsDenied } from '../facts/halfWayGoods.js';
-import { chainCarrierOf, makersGoodsOf, passingTradeOf } from '../facts/chainCarrier.js';
+import { chainCarrierOf } from '../facts/chainCarrier.js';
+import { makersGoodsOf, passingTradeOf } from '../facts/passingHere.js';
 
 /**
  * THE HOUSES WHOSE TRADE IS NO ONE CHAIN'S (W2-C-LEAVES-6 item 6; the chair's ruling of 2026-11-13 23:40 UTC on the first
@@ -1260,7 +1261,7 @@ import { CHAIN_NAMES_BY_ACCESS } from '../../data/chainAccessNames.js';
  * only on one of these grounds; one that stands on none of them is left out of every page (`chainsOnPage.js`), the record untouched:
  *   'house'   it lives on nothing of the land: its institutions are all it needs;
  *   'own'     the settlement has the ground, used up or not, a stand-in for it, or the route it is a toll on;
- *   'passes'  its ware passes through (`facts/chainCarrier.js :: passingTradeOf`);
+ *   'passes'  its ware passes through (`facts/passingHere.js :: passingTradeOf`);
  *   'bought'  the page's own imports name what it works (a ware of the passing table: and one of its makers stands). Asked before
  *             the passage where a maker here works what is brought in into the ware: that ware is made here;
  *   'off'     none of these.
@@ -1334,5 +1335,5 @@ function withPassingWares(list, settlement) {
   return [...list, ...[...made, ...passing].map((ware) => `${ware}${taxed}`)];
 }
 
-/** A good the maker put on the exports (`facts/chainCarrier.js :: makersGoodsOf`): their own choice, printed as they made it. @param {unknown} settlement @param {string} good folded @returns {boolean} */
+/** A good the maker put on the exports (`facts/passingHere.js :: makersGoodsOf`): their own choice, printed as they made it. @param {unknown} settlement @param {string} good folded @returns {boolean} */
 const addedByMaker = (settlement, good) => makersGoodsOf(settlement).added.some((name) => fold(name).replace(/_/g, ' ') === good);

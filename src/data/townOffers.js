@@ -21,10 +21,13 @@
  * (`tests/domain/display/townOffers.test.js`) holds every menu row, chain output and export label that names
  * a magical good either in a family or in `NOT_A_GOOD`, so a new row cannot arrive unread.
  *
- * PURE DATA: no imports, no draw. Changing this table moves no birth.
+ * PURE DATA: no draw, and one import, the goods' own table (`data/supplyGoods.js`), whose carried goods are wares by their names there.
+ * Changing this table moves no birth.
  *
  * @enforced-by tests/domain/display/townOffers.test.js
  */
+
+import { CARRIED_KINDS, SUPPLY_GOODS, supplyGoodsOfName } from './supplyGoods.js';
 
 /**
  * @typedef {{ label: string, services: ReadonlyArray<string>, labels: ReadonlyArray<string>, at?: Readonly<Record<string, ReadonlyArray<string>>> }} OfferFamily
@@ -365,7 +368,7 @@ export const NOT_A_GOOD = Object.freeze([
 
 /**
  * EVERY WARE THE CATALOGUE'S OUTPUTS, TRADE GOODS AND EXPORT NAMES HOLD, by its exact name (E1 of the economics-true order):
- * a thing made here and carried off or sold. Every other such name is a SERVICE (done, taught, let or lent for somebody, or a
+ * a thing made here and carried off or sold; the goods catalogue's own names (`data/supplyGoods.js`) are wares without standing here. Every other such name is a SERVICE (done, taught, let or lent for somebody, or a
  * sum taken for one) and stands as a label of a family above. A name in neither is in no list, and
  * tests/domain/display/outputKinds.test.js names it. Four magical wares stand in a family as well, since a page names them
  * only where the settlement sells them.
@@ -401,20 +404,7 @@ export const WARES = Object.freeze([
   'Potions and elixirs', 'Alchemical products', 'Alchemical reagents', 'Arcane reagents', 'Extraplanar goods',
   'Timber', 'Honey', 'Finished cloth', 'Raw hides', 'Cloth', 'Animal feed', 'Clothing', 'Salt', 'Silk', 'Wine',
   'Magic items',
-  // the goods catalogue's own names (`data/supplyGoods.js`), and the goods the maker may choose before the forging
-  'Amber', 'Ash wood', 'Camels', 'Copper ore', 'Eggs', 'Feathers', 'Firewood', 'Flax', 'Food', 'Fruit', 'Fuel',
-  'Game', 'Gemstones', 'Glass sand', 'Grapes', 'Herbs', 'Hops', 'Meat', 'Mineral water', 'Monster components',
-  'Pack animals', 'Palm products', 'Precious ore', 'Farm produce', 'Rags', 'Rare materials', 'Raw materials',
-  'Reeds', 'Sand', 'Ship timber', 'Silk cocoons', 'Sinew', 'Tallow', 'Yew wood', 'Arrow shafts', 'Beeswax',
-  'Boat components', 'Bow staves', 'Canvas', 'Coin blanks', 'Copper', 'Cut stone', 'Dressed hides', 'Dyes', 'Felt',
-  'Fired clay', 'Leather', 'Linen', 'Linen thread', 'Luxury materials', 'Palm oil', 'Paper', 'Paper materials',
-  'Reagents', 'Rope', 'Sawn timber', 'Wire', 'Wort', 'Ale', 'Arms', 'Arrows', 'Barrels', 'Baskets', 'Bedding',
-  'Beer', 'Belts', 'Bond papers', 'Books', 'Boots', 'Bows', 'Bread', 'Bricks', 'Candles', 'Cheese', 'Coin',
-  'Contraband', 'Cookware', 'Cut gems', 'Decorative glass', 'Decorative items', 'Enslaved people', 'Fine arms',
-  'Fine cloth', 'Furniture', 'Healing waters', 'Incense', 'Livery', 'Manufactured goods', 'Maps', 'Medicines',
-  'Metal goods', 'Mirrors', 'Nails', 'Potions', 'Preserved meat', 'Provisions', 'Religious supplies', 'Saddles',
-  'Sails', 'Sculpture', 'Ships', 'Soap', 'Spices', 'Tapestries', 'Tools', 'Trade goods', 'Trained horses', 'Vinegar',
-  'Way-bills', 'Woven palm goods',
+  // the goods the maker may choose before the forging
   'Small game', 'Malted barley', 'Fresh fish', 'Raw wool and hides', 'Eggs and dairy', 'Tanned leather',
   'Fresh milk and dairy', 'Enslaved persons', 'Rope and cordage', 'Ale (wholesale)', 'Quality boots and shoes',
   'Finished garments', 'Candles and soap', 'Specialized guild crafts', 'Rare spices and dyes',
@@ -436,5 +426,6 @@ const SERVICE_NAMES = new Set(OFFER_FAMILY_KEYS.flatMap((key) => OFFER_FAMILIES[
 export function outputKindOf(name) {
   const key = String(name ?? '').trim().toLowerCase();
   if (WARE_NAMES.has(key)) return 'ware';
-  return SERVICE_NAMES.has(key) ? 'service' : null;
+  if (SERVICE_NAMES.has(key)) return 'service';
+  return (supplyGoodsOfName(key) ?? []).some((good) => CARRIED_KINDS.includes(SUPPLY_GOODS[good].kind) && SUPPLY_GOODS[good].name.toLowerCase() === key) ? 'ware' : null;
 }

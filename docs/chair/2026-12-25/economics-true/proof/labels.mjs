@@ -1,5 +1,6 @@
 /**
  * LABELS WITH NOTHING BEHIND THEM (E6), over whole dossiers: `node docs/chair/2026-12-25/economics-true/proof/labels.mjs [--each 34]`.
+ * `--seed friday-game` reads one settlement: at e604dbd5d4 it finds the empty "Needed, and not brought in", which shows that the search sees.
  * `--each` is the settlements of each of the six sizes, a third calm, a third in a famine, a third under a siege.
  */
 import { spawn } from 'node:child_process';
@@ -10,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = resolve(fileURLToPath(new URL('.', import.meta.url))), ROOT = resolve(HERE, '../../../../..');
 const at = process.argv.indexOf('--each'), each = at > 0 ? Number(process.argv[at + 1]) : 34, BATCH = 9, lanesAt = process.argv.indexOf('--lanes'), LANES = lanesAt > 0 ? Number(process.argv[lanesAt + 1]) : 2; // a batch is one process, so its memory goes back when it ends
-const plan = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].flatMap((size) => Array.from({ length: each }, (_, i) => ({ seed: `labels-${size}-${i}`, size, crisis: [null, 'famine', 'under_siege'][i % 3] })));
+const one = process.argv.indexOf('--seed'); // one settlement by name, a town, calm
+const plan = one > 0 ? [{ seed: process.argv[one + 1], size: 'town', crisis: null, plain: true }] : ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].flatMap((size) => Array.from({ length: each }, (_, i) => ({ seed: `labels-${size}-${i}`, size, crisis: [null, 'famine', 'under_siege'][i % 3] })));
 const dir = mkdtempSync(join(tmpdir(), 'labels-'));
 const config = join(dir, 'vitest.config.mjs');
 writeFileSync(config, `import react from '${ROOT}/node_modules/@vitejs/plugin-react/dist/index.js';
