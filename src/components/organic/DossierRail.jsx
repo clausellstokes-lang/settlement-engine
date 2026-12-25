@@ -20,6 +20,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { getAiCostForModel } from '../../config/pricing.js';
 import { useUndoLine } from '../lastChange/useUndoLine.js';
 import useRowActions from './useRowActions.js';
+import { useStandsOnCreate } from '../settlementDetail/savedPlace.js';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
@@ -397,6 +398,10 @@ export default function DossierRail({ name, names = null, children, settlement, 
   );
   const purchasesAreOpen = purchasesOpen();
   const phone = useIsMobile(601);
+  // THE SAVE'S SENTENCE (SAVED ON CREATE): on Create the saved page stands where the save's line stood, and prints what the store says of that save
+  const onCreate = useStandsOnCreate();
+  const slip = useStore(s => (onCreate && save && handlers ? s.onboardingNudge : null));
+  const said = slip ? <p className="lk-dr__slip">{slip}</p> : null;
   const exportsOpen = exportsOpenFor({ staff: useStore(selectExportStaff) });
   const saveId = save?.id ?? null;
   const authTier = useStore(s => s.auth?.tier);
@@ -603,9 +608,11 @@ export default function DossierRail({ name, names = null, children, settlement, 
         {has && (
           <div className="lk-dr__actions" role="group" aria-label={ACTIONS}>
             <Head part="actions" words={ACTIONS} open={!folds.actions} onPress={pressOf('actions')} />
+            {said}
             {drafted ? box === true && <DraftActions draft={draft} reveal={showBox} /> : <Verbs acts={acts} place="rail" asks={box !== false} />}
           </div>
         )}
+        {!has && said}
       </div>
     </aside>
     </div>
@@ -629,7 +636,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} data-page-acts={handed ? '' : undefined} ref={frameEl}>
       <HandRailActs.Provider value={setHanded}>
       <RailAsRow.Provider value={box === false}>
-      <SectionList name={name} names={names} rail={rail} more={more} below={below} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
+      <SectionList name={name} names={names} rail={rail} more={said ? <>{more}{said}</> : more} below={below} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
       </RailAsRow.Provider>
       </HandRailActs.Provider>
     </div>

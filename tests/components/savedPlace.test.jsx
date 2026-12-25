@@ -6,7 +6,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { OnCreateProvider, useOpenPreview, usePreviewPlace } from '../../src/components/settlementDetail/savedPlace.js';
-import { backToFirstScreen, nextEntry, screenHere } from '../../src/hooks/useScreenSteps.js';
+import { backToFirstScreen, nextEntry, screenHere, walkingBack } from '../../src/hooks/useScreenSteps.js';
 import { setLeaveGuard } from '../../src/hooks/useRoute.js';
 import { usePreviewPage } from '../../src/components/settlementDetail/usePreviewPage.js';
 import { useVersionPage } from '../../src/components/settlementDetail/useVersionPage.js';
@@ -96,6 +96,22 @@ describe('on Create', () => {
       expect(steps, 'the preview, two tabs of the page, one mode of the form').toEqual([-4]);
     } finally { window.history.go = go; }
   });
+});
+
+test.each([[{ editKitPage: true }, -5], [{ editKitPage: true, depth: 2 }, -7]])('from an editing page the way back to the form counts its own entries too: %o', (page, want) => {
+  const steps = [];
+  const go = window.history.go.bind(window.history);
+  /** @type {boolean | null} */ let during = null;
+  const hear = () => { during = walkingBack(); };
+  window.addEventListener('popstate', hear);
+  window.history.go = (n) => { steps.push(n); window.dispatchEvent(new PopStateEvent('popstate')); };
+  try {
+    window.history.replaceState({ screens: { create: { of: '', at: '', n: 1 }, dossier: { ...DRAFT, n: 3 } }, ...page }, '');
+    backToFirstScreen(['dossier', 'create'], () => {});
+    expect(steps).toEqual([want]);
+    expect(during, 'the page that keeps the entry asks nothing on the way').toBe(true);
+    expect(walkingBack()).toBe(false);
+  } finally { window.history.go = go; window.removeEventListener('popstate', hear); }
 });
 
 describe('the two previews of the settlement\'s own page, on Create', () => {

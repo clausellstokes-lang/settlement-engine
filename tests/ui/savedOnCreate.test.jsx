@@ -129,6 +129,85 @@ describe('the save on Create', () => {
   });
 });
 
+describe('a slow save: its answer comes to what stands there then', () => {
+  const B = { id: 'town-2', name: 'Briar', tier: 'town', population: 400, mapEdits: {} };
+  const forged = (town, at) => act(() => { useStore.setState({ settlement: town, activeSaveId: null, generatedAt: at }); });
+  /** Presses the save and holds its answer. */
+  async function pressed() {
+    seat({ generatedAt: '2026-12-25T01:00:00Z' });
+    /** @type {(id: string) => void} */ let answer = () => {};
+    vi.spyOn(saves, 'save').mockReturnValue(new Promise((r) => { answer = r; }));
+    vi.spyOn(saves, 'list').mockResolvedValue([ROW]);
+    create();
+    await screen.findByTestId('draft');
+    save();
+    await waitFor(() => expect(saves.save).toHaveBeenCalledTimes(1));
+    return () => act(async () => { answer('save-1'); await new Promise((r) => setTimeout(r, 30)); });
+  }
+
+  test('the answer first: its page, as ever', async () => {
+    const answers = await pressed();
+    await answers();
+    expect((await screen.findByTestId('page')).dataset.row).toBe('save-1');
+  });
+
+  test('after a discard: the form stays, and the settlement is in the Library', async () => {
+    const answers = await pressed();
+    act(() => { useStore.getState().clearSettlement(); });
+    await answers();
+    await turn();
+    expect(useStore.getState().activeSaveId).toBeNull();
+    expect(useStore.getState().settlement).toBeNull();
+    expect(screen.queryByTestId('page')).toBeNull();
+    expect(screen.getByRole('button', { name: /^Forge a/ })).toBeTruthy();
+    await waitFor(() => expect(useStore.getState().savedSettlements).toEqual([ROW]));
+  });
+
+  test('after a new forge: the new settlement stands, unsaved, and offers its own save', async () => {
+    const answers = await pressed();
+    act(() => { useStore.getState().clearSettlement(); });
+    forged(B, '2026-12-25T01:01:00Z');
+    await answers();
+    await turn();
+    expect(useStore.getState().settlement.name).toBe('Briar');
+    expect(useStore.getState().activeSaveId).toBeNull();
+    expect((await screen.findByTestId('draft')).textContent).toContain('Briar');
+    expect(screen.queryByTestId('page')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Save to Library' }).disabled).toBe(false);
+  });
+
+  test('while another is being forged: the forge lands on the page, not the old settlement', async () => {
+    const answers = await pressed();
+    act(() => { useStore.getState().clearSettlement(); });
+    await answers();
+    expect(useStore.getState().activeSaveId, 'the answer binds nothing').toBeNull();
+    forged(B, '2026-12-25T01:01:00Z');
+    await turn();
+    expect((await screen.findByTestId('draft')).textContent).toContain('Briar');
+    expect(useStore.getState().activeSaveId).toBeNull();
+    expect(screen.queryByTestId('page')).toBeNull();
+  });
+
+  test('the same sample visited again is another settlement', async () => {
+    const answers = await pressed();
+    forged({ ...TOWN }, '2026-12-25T01:01:00Z');
+    await answers();
+    await turn();
+    expect(useStore.getState().activeSaveId).toBeNull();
+    expect(screen.queryByTestId('page')).toBeNull();
+  });
+
+  test('an id that stands for another settlement than the one in the editor opens nothing over it', async () => {
+    seat({ settlement: B, activeSaveId: 'save-1', savedSettlements: [ROW] });
+    vi.spyOn(saves, 'list').mockResolvedValue([ROW]);
+    create();
+    await screen.findByTestId('draft');
+    await turn();
+    expect(screen.queryByTestId('page')).toBeNull();
+    expect(useStore.getState().settlement.name).toBe('Briar');
+  });
+});
+
 describe('leaving Create and coming back', () => {
   async function savedAndLeft() {
     seat({ activeSaveId: 'save-1', savedSettlements: [ROW] });

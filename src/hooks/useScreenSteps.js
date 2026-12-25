@@ -39,6 +39,8 @@ function write(how, slot, screen) {
 
 /** While the page itself walks back over its screens, no screen follows. */
 let walking = false;
+/** Whether it does so now: a page that keeps an entry of its own asks nothing and closes nothing of it. */
+export const walkingBack = () => walking;
 
 /**
  * Go back over the screens of these slots to the entry the first of them stands on, then do `then` (at once where none was added).
@@ -46,8 +48,11 @@ let walking = false;
  */
 export function backToFirstScreen(slots, then) {
   // a preview of a saved settlement that stands on Create (settlementDetail/savedPlace.js) lies over the dossier's own screens
-  const over = slots.includes('dossier') ? stateNow()?.savedPreview : null;
-  const steps = slots.reduce((sum, slot) => sum + (screenHere(slot)?.n || 0), over ? (over.screen?.n || 0) + 1 : 0);
+  const now = slots.includes('dossier') ? stateNow() : null;
+  const over = now?.savedPreview;
+  // the editing page has an entry of its own over the tab, and one more for each part of it gone to (editKit/EditingPage.jsx)
+  const editing = now?.editKitPage ? 1 + (now.depth || 0) : 0;
+  const steps = slots.reduce((sum, slot) => sum + (screenHere(slot)?.n || 0), (over ? (over.screen?.n || 0) + 1 : 0) + editing);
   if (!steps) { then(); return; }
   walking = true;
   window.addEventListener('popstate', () => { walking = false; then(); }, { once: true });

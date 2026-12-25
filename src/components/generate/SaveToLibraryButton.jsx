@@ -7,12 +7,13 @@
  * save intent and opens the auth flow.
  */
 
-import { useRef, useState } from 'react'; import { sendReason } from '../../lib/usageReasons.js'; import { endedAction, tookTime } from '../../lib/usage.js';
+import { useRef, useState, useSyncExternalStore } from 'react'; import { sendReason } from '../../lib/usageReasons.js'; import { endedAction, tookTime } from '../../lib/usage.js';
 import { saves as savesService } from '../../lib/saves.js';
 import { t } from '../../copy/index.js';
 import { writeDraft, clearDraft } from '../../lib/pendingSaveDraft.js';
 import { useStore } from '../../store';
 import { createdAfter } from '../../store/lineAfter.js';
+import { isOut, onOut, outWhile, sameSettlement, standingMark } from '../../store/saveUnderWay.js';
 import { activeSaveCount } from '../../lib/saveAccess.js';
 import { SIGNIN_ADDRESS_MODE } from '../../lib/routes.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
@@ -29,6 +30,8 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   const [saved, setSaved] = useState(false);
   const [pressError, setPressError] = useState(null);
   const savingRef = useRef(false);
+  // a roll of the people or the history under way: what it brings would not be in the save (store/saveUnderWay.js)
+  const rolling = useSyncExternalStore(onOut, () => isOut('roll'), () => false);
   // Stamp the active save id after a successful save so the exit dialog stops
   // calling a saved draft unsaved and the durable-purchase rung advances (finding
   // components-shell-commerce-2). The freshly-saved row itself surfaces on the
@@ -59,11 +62,13 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   ) : null;
 
   const handleSave = async () => {
-    if (!settlement || savingRef.current) return;
+    if (!settlement || savingRef.current || isOut('roll')) return;
     savingRef.current = true;
     setSaveError(null);
     setSaving(true);
-    try {
+    // WHAT THE PRESS SAVES, MARKED: the answer may come when it stands here no more (store/saveUnderWay.js)
+    const pressed = standingMark(useStore.getState?.());
+    await outWhile('save', (async () => { try {
       // V2 DEFAULT-MINT (create chokepoint 1/3): a newly-saved settlement mints
       // layout v2 onto its fresh blob. The lazy import belongs inside this
       // try/finally so a chunk-load failure cannot strand the button as Saving.
@@ -81,15 +86,25 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       const began = Date.now(); const saveId = await savesService.save(payload); endedAction('save', 'done', { ms: Date.now() - began }); tookTime('save', Date.now() - began);
       // Bind the returned id into the store BEFORE the success chrome so a
       // re-render sees the draft as saved (activeSaveId set).
-      if (typeof setActiveSaveId === 'function') setActiveSaveId(saveId);
+      const stands = standingMark(useStore.getState?.()) === pressed;
+      if (stands && typeof setActiveSaveId === 'function') setActiveSaveId(saveId);
       // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
       import('../../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(saveId)).catch(() => {});
       // The campaign chosen on the Forge page (MEND 1, unit (E)): at the first save alone, and never waited on.
       if (activeSaveId == null) createdAfter(useStore.getState, saveId, 'forged', minted);
       if (activeSaveId == null) import('../../store/joinChosenCampaign.js').then(({ joinChosenCampaign }) => joinChosenCampaign({ saveId, config: payload.config, store: useStore, name: payload.name })).catch(() => {});
-      setSaved(true);
-      clearDraft();
-      setTimeout(() => setSaved(false), 3000);
+      if (stands) {
+        setSaved(true);
+        clearDraft();
+        setTimeout(() => setSaved(false), 3000);
+      } else {
+        // discarded, or another stands: it is in the Library all the same, with the notes typed on it, and the page stays as it is
+        import('../../lib/pendingSaveDraft.js').then(({ readDraft }) => { if (sameSettlement(readDraft()?.settlement, minted)) clearDraft(); }).catch(() => {});
+        import('../../store/notesDraft.js').then(({ useNotesDraft, draftKeyOf, identityOf, claimNotes }) => {
+          const words = useNotesDraft.getState().drafts[draftKeyOf(settlement)];
+          if (words) claimNotes(saveId, words, identityOf(settlement));
+        }).catch(() => {});
+      }
       // F34 — this is a REAL save chokepoint. Fire the first_save/third_save
       // pricing moment + 'saved' research capture here (the dead store
       // saveSettlement action used to host them). Fire-and-forget.
@@ -106,7 +121,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
     } finally {
       savingRef.current = false;
       setSaving(false);
-    }
+    } })());
   };
 
   // P101 / X-3 — Save-as-signup. When the user can't save (anonymous,
@@ -196,7 +211,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         variant="success"
         size="lg"
         onClick={handleSave}
-        disabled={saving || saved || (activeSaveId != null && Control !== Button)}
+        disabled={saving || saved || rolling || (activeSaveId != null && Control !== Button)}
         quiet={Control !== Button && !saving && (saved || activeSaveId != null) ? true : undefined}
       >
         {saved || (activeSaveId != null && Control !== Button && !saving) ? 'Saved to Library' : saving ? 'Saving…' : 'Save to Library'}

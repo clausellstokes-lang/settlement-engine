@@ -215,9 +215,11 @@ const session = () => { const now = Math.floor(Date.now() / 1000); return { acce
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*' };
 
 /** The table `settlements` as the client writes and reads it. @param {import('@playwright/test').Page} page */
-async function serverWith(page, { full = false } = {}) {
+async function serverWith(page, { full = false, tier = 'free', hold = false } = {}) {
   /** @type {any[]} */ const rows = [];
-  const seen = { rows, inserts: 0, lists: 0 };
+  /** @type {() => void} */ let letGo = () => {};
+  const held = hold ? new Promise((r) => { letGo = () => r(undefined); }) : null;
+  const seen = { rows, inserts: 0, lists: 0, answer: () => letGo() };
   await page.route('https://mock.supabase.co/**', async (route) => {
     const req = route.request();
     const url = new URL(req.url());
@@ -225,10 +227,11 @@ async function serverWith(page, { full = false } = {}) {
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
     if (url.pathname === '/auth/v1/token') return said(session());
     if (url.pathname.startsWith('/auth/v1/user')) return said(USER);
-    if (url.pathname === '/rest/v1/profiles') return said({ id: OWNER, tier: 'free', role: 'user', display_name: 'Maker', is_founder: false, email: EMAIL, avatar_url: null, email_notifications: true, model_preference: null, external_name: 'Maker' });
+    if (url.pathname === '/rest/v1/profiles') return said({ id: OWNER, tier, role: 'user', display_name: 'Maker', is_founder: false, email: EMAIL, avatar_url: null, email_notifications: true, model_preference: null, external_name: 'Maker' });
     if (url.pathname === '/rest/v1/settlements' && req.method() === 'POST') {
       seen.inserts += 1;
       if (full) return said({ code: 'P0001', message: 'save limit reached', details: null, hint: null }, 400);
+      if (held) await held; // a slow save: its answer waits for the case
       const day = new Date().toISOString();
       const row = { ...req.postDataJSON(), id: '00000000-0000-4000-8000-0000000000b1', access_state: 'active', is_public: false, visibility: 'public', gallery_tags: [], dossier_edits: [], created_at: day, updated_at: day };
       rows.push(row);
@@ -281,6 +284,93 @@ test('signed out, then saved by the sign-in: the draft stays till then, and the 
   await expect(page.getByRole('tab', { name: 'Community', exact: true })).toBeVisible();
   await expect(act(page, 'Change settlement')).toBeVisible();
   expect(server.inserts, 'saved once').toBe(1);
+});
+
+test('a slow save: while it is out the dice rest; answered after a discard and a new forge, it changes nothing on the page', async ({ page }) => {
+  await page.setViewportSize(DESK);
+  const server = await serverWith(page, { hold: true, tier: 'premium' });
+  await page.addInitScript((s) => { try { localStorage.setItem('sb-mock-auth-token', JSON.stringify(s)); } catch { /* private mode */ } }, session());
+  await page.goto(`${CONFIGURED_URL}/forge`);
+  const forge = async () => {
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await expect(page.locator('.lk-dr__verbs--draft').first()).toBeAttached({ timeout: 40_000 });
+  };
+  const name = () => page.locator('[data-dark-bar]').first().innerText();
+  await forge();
+  await page.getByRole('tab', { name: 'World', exact: true }).first().click();
+  const die = page.getByRole('button', { name: 'Regenerate NPCs' });
+  await expect(die, 'positive control: the die is there to be pressed').toBeEnabled({ timeout: 15_000 });
+  await draftSave(page).click();
+  await expect(box(page).getByRole('button', { name: 'Saving…' })).toBeVisible();
+  await expect(die, 'while the save is out the die rests').toBeDisabled();
+  // away from it before the answer: the form, then another settlement
+  await site(page, 'Forge').click();
+  await page.getByRole('button', { name: 'Discard draft' }).click();
+  await forge();
+  const second = await name();
+  server.answer();
+  await expect.poll(() => server.lists, { message: 'positive control: the answer came, and the Library was read' }).toBeGreaterThan(0);
+  await page.waitForTimeout(1500);
+  await expect(saved(page)).toHaveCount(0);
+  expect(await name(), 'the new settlement stands').toBe(second);
+  await expect(draftSave(page), 'and is not saved').toBeEnabled();
+  // the first is in the Library
+  expect(server.rows).toHaveLength(1);
+  await site(page, 'Library').click();
+  await expect(page.getByText(server.rows[0].name).first()).toBeVisible({ timeout: 15_000 });
+});
+
+test('the sentence a save leaves stands in sight on the saved page, also when it comes later, at a desk and on a phone, as long as it lasts', async ({ page }) => {
+  await signedIn(page, 'mock-soc-slip');
+  await madeDraft(page);
+  await savedHere(page);
+  const WORDS = 'Amberfold was saved, but did not join The Marches. Add it from the Library.';
+  const say = (words) => page.evaluate(async (w) => { const m = await import(/* @vite-ignore */ '/src/store/index.js'); m.useStore.getState().setOnboardingNudge(w); }, words);
+  const line = page.locator('.lk-dr__slip').filter({ visible: true });
+  for (const [viewport, tab, y] of [[DESK, 'overview', 0], [DESK, 'substrate', 0], [PHONE, 'overview', 900], [PHONE, 'substrate', 0]]) {
+    await page.setViewportSize(viewport);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await openTab(page, 'Summary', tab);
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+    await expect(line, 'positive control: nothing is said before').toHaveCount(0);
+    await say(WORDS);
+    await expect(line).toHaveText([WORDS]);
+    await expect(line, `in sight at ${viewport.width} on ${tab}`).toBeInViewport({ ratio: 1 });
+    // on a phone the docked row is as tall as its words, so that they lie over none of the page's
+    if (viewport === PHONE) expect(await line.evaluate((el) => { const row = el.closest('.lk-sl-jump').getBoundingClientRect(); const own = el.getBoundingClientRect(); return own.bottom <= row.bottom + 0.5 && own.top >= row.top; }), 'inside the row').toBe(true);
+    await expect(saved(page).getByRole('status').first(), 'and heard').toHaveText(WORDS);
+    await say(null);
+    await expect(line).toHaveCount(0);
+  }
+});
+
+test('from a part being edited, Forge leads back to the form and Back then leaves Forge at once', async ({ page }) => {
+  await signedIn(page, 'mock-soc-edit');
+  await page.goto('/about/guide');
+  await madeDraft(page);
+  await savedHere(page);
+  const editing = page.locator('.ek-page').filter({ has: page.locator('.ek-field__words') });
+  const openPart = async () => { await page.locator('#sf-panel-overview .ek-mark--quill').filter({ visible: true }).first().click(); await expect(editing).toBeVisible({ timeout: 15_000 }); };
+  await openPart();
+  await editing.locator('.ek-field__words').first().click();
+  await page.keyboard.type('Now ');
+  await site(page, 'Forge').click();
+  await expect(page.getByText('Leave this page?')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Discard changes' }).first().click();
+  await expect(page.getByRole('button', { name: /^Forge a town/ })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText('Leave this page?')).toHaveCount(0);
+  await page.goBack();
+  await expect(page, 'no dead press').toHaveURL(/\/about\/guide$/);
+  // the notes' question, the same road
+  await madeDraft(page);
+  await savedHere(page);
+  await openTab(page, 'Notes', 'dm_notes');
+  await page.locator('#sf-panel-dm_notes textarea').first().fill('Half a thought');
+  await site(page, 'Forge').click();
+  await page.getByRole('button', { name: /^Discard/ }).filter({ visible: true }).first().click();
+  await expect(page.getByRole('button', { name: /^Forge a town/ })).toBeVisible({ timeout: 15_000 });
+  await page.goBack();
+  await expect(page, 'no dead press after the notes').toHaveURL(/\/about\/guide$/);
 });
 
 test('on a phone, from the lines under "Actions": they fold, the words read stay, and what a phone does not change is not offered', async ({ page }) => {
