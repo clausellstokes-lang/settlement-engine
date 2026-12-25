@@ -56,6 +56,7 @@ The same holds over the corpus of the golden master: every row that moves is one
 `src/data/houseNameLinesByCulture.js` (the council's notables and the ward heads), `src/data/dailyLife/dawnWork.js` (one line), `src/domain/display/tradeListDisplay.js` and
 `src/domain/facts/needNotBroughtIn.js` (the camels, the reader of the grounds, the toll chain), `src/domain/display/chainNeedShown.js` (one service's name). Merged in: lane/join-7 at be706a27f1 (r1-ties, slips-place and slips-economy with it) and lane/r1-wealth at 1bb1b79ff2.
 Where r1-ties and slips-people met in `src/domain/people/linesThatFit.js`, both are kept: the looks in turn first, then the wants beside the ties.
+The truce's list in `wantsThatFit.js` held one want in the words it had before slips-people; it holds the words of today now, and its test with it.
 
 ## Seen beside, and left for the lanes that hold it
 - What a person's own title says of their work still names the old land: the keeper of a caravanserai with camels in the courtyard, a collier's woods
@@ -194,7 +195,8 @@ Read against a copy of the start commit with r1-wealth (1bb1b79ff2) and join-7 (
 `tests/domain/townEdit`, the spies' fence, types, strict types, lint, build and boot smoke were run again; the long list of older tests was not. Every test below is red there too.
 - The recorded goldens: `generator-golden-master.json` and those that read it (`generatorGoldenMaster`, `pipelinePinnedMode`, `pipelinePinnedChoosers`, `dmLayerGoldenIsolation`,
   `powerEconomyFreshness`, `rosterFinalUnderHeldRoster`, `nameHeldThroughAssembly`, `institutionBudgetPromise`, `x46NpcBand`), `generator-golden-master-lit.json`, the `goldenViewModel` snapshot, the pins of `safetyReaderBytes`, the committed engine bundle
-  (`engineBundleReplay`; its rebuild, `npm run build:edge-shared`, belongs to the close), and `dossier-prose-manifest-golden.json`. Not recorded anew.
+  (`engineBundleReplay`, `engineGenerateBodyCap`, `engineServiceCore`, `engineServiceStoreParity`), the town of the landing page (`landingFixtureFreshness`,
+  `landingChronicleTagCategory`; the bundle's rebuild, `npm run build:edge-shared`, belongs to the close), and `dossier-prose-manifest-golden.json`. Not recorded anew.
   This lane moves a row of the first in class 6 alone: a toll chain closes where nobody takes a toll (a town by a river or at a port, whose income rows stay
   figure for figure), or the toll row opens over a pass (the shares are laid anew). It moves words alone in the second.
 - The registers that only shrink. Not edited. This lane adds to what they read: `presumptionClasses` (the keys of `institutionDescNeeds.js` repeat the tables' lines, the plain
@@ -206,4 +208,7 @@ Read against a copy of the start commit with r1-wealth (1bb1b79ff2) and join-7 (
   `settlementMapSurfaceAllowlist`, `pageClashCensus` (the pages print less than its register), `poolDominance`, `builderModeName`, `styleLaw`, `usageCodes`, `seedNeverRendered`, `labelJoins`, `titleKeyDoor127`, `generationForkRegistry`, `generationForkCensus`, `mergeLadderHeldKeys`,
   `powerKindNameReads`, `pdfCureIncomeMixServed`, `editWorldFactResources`, `worldFactRederive`, `faultsNeed`, `bar4HousesPresumptions` (d), `finalRecordCensus`,
   `institutionsInverted`, `searchResultsAsPage` (one tie on a shared page), `styleShorthandLonghand`.
-Two tests with a time limit of their own (`powerCards`, `ordering`) can pass it on a crowded machine; run alone they are green.
+- `npm run verify:dist` runs to its end and is red. The two built sites start, the ordinary one and the one of production (`VITE_ENGINE_REMOTE=true`). Red are the tests of the engine's
+  service, since the committed bundle is older than `applyTownChange`; the landing page's town; and three sizes, all over their ceiling on join-7 alone too: the worker, the engine
+  chunk and `data-lazy`. This branch adds a little to each beside join-7, a part of it the table of needs.
+Some tests with a time limit (`powerCards`, `ordering`, `crisisCastsAnew`, `crisisPutBackStands`) can go over it on a crowded machine; run alone they are green.
