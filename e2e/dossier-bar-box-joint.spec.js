@@ -60,7 +60,9 @@ async function open(page, face, side, vp) {
     await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 15_000 });
   }
   await page.mouse.move(vp.width - 2, vp.height - 2);
-  await page.waitForTimeout(900);
+  // the page's late sheets move the search line, and the box is placed on it anew: both stand still for a second before they are read
+  let last = ''; let still = 0;
+  await expect.poll(async () => { const g = JSON.stringify(await geometry(page)); still = g === last && g !== 'null' ? still + 1 : 0; last = g; return still; }, { timeout: 20_000, intervals: [250] }).toBeGreaterThanOrEqual(4);
 }
 
 const geometry = (page) => page.evaluate(() => {
