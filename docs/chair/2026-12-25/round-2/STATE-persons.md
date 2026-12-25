@@ -18,7 +18,8 @@ Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to
 - 3 cured: src/domain/crisis/speakerOfTheSplit.js. FOR R2-AFTER, the one question: `blocOfTheSplitStands(settlement, card)`.
   The pages ask it at every print, so the record need not be written for them to be right. Under the law of the governments no split raises a
   bloc, so a birth makes the dissenters' speaker; in an older settlement the bloc's own first keeps the title while the bloc is listed.
-- 6 cured: twelve secrets and one way of dealing have their needs (TITLE_LINE_DECLARATIONS), with one new kind of house to ask for, `institution: brewery`.
+- 6 cured: eleven secrets and one way of dealing have their needs (TITLE_LINE_DECLARATIONS), with one new kind of house to ask for, `institution: brewery`.
+  The miller's secret had its twin already (TITLE_LINE_TWINS); the twin is asked at every print now as well (linesThatFit.js :: secretsThatFit).
   FOR R2-AFTER: the needs are asked at every print of the secrets listed in linesSaidBefore.js :: newlyDeclared; the record's own secret is yours.
 - 8 cured: src/domain/people/tieToldAlone.js, with a mark for every row (src/data/people/tensionsThatStandAlone.js); at the birth, after a change and at the print.
 - 9 cured: one line in src/generators/people/goals.js (R1-TIES holds the file): the wants of one who hopes to enter are marked refused, as the charters are.
@@ -28,9 +29,43 @@ Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to
 - 13 cured: what a way of dealing shows is marked in the words of the one table of contraries (src/data/people/dealingsShow.js), and linesThatFit.js asks it.
   A title's row gives way whole, its first look with it, as a birth takes it; of the other pools the way alone. No pair was added to the table.
 
+- The built site did not start on the commit this lane began on: a ring of chunks, through src/domain/display/standsToday.js. It starts now
+  (vite.config.js, three leaves pinned beside linesThatFit.js; one of the three, tieToldAlone.js, is this lane's own and had joined the ring).
+  R2-FORCE and R2-ROAD pin the first two in the same list: where the lanes meet, keep one line of each.
+
+## More than words, or than asking a fact again: for the owner to strike
+
+A. A title's row of first look, temper and way of dealing gives way whole (13). Where the way of dealing denies the flaw, the person gets the next row of the same title.
+B. One who hopes to enter a power and leads another gets another want at a birth (9). A want that is stored already stays as it is.
+C. A new kind of house that a line may ask for: the brewery (6). No house is new, only the question.
+D. A lender in a tie needs a bank, and the landlord's steward needs the lord's steward's house, before a line says so (2, 5, 10).
+E. Where no line of a kind of tie fits with the same trust, a line that says nothing of trust is taken (2, 5, 10).
+F. The three pins in vite.config.js (above).
+
 ## What is next
 
-The named tests of every file touched against the start commit, the merge of the joined copy, the build and the boot.
+The named tests of every file touched, against the start commit.
+
+## What is red, and why
+
+Every red below is red on the start commit too, by the same name; the texts of the list gates were laid side by side as well.
+
+- The recorded settlements (generatorGoldenMaster, dmLayerGoldenIsolation, espionageDormancyFence's driven golden, worldFactRederive's A7, heraldKnowledgeDeskGolden)
+  were red before and are not recorded again. What this lane moves in them, laid beside the start commit seed for seed: words, the number of the chosen
+  wording of a tie, and the kind of the one want of 9. No person, house, tie, kind of tie, power or figure. In a rare birth the receipt of coherence asks for a
+  look where it did not, since the brickmaker's next secret names the walls.
+- The lists that only shrink, for the chair to close. This lane adds: to factLayers one file, src/domain/people/tieBesideTheRest.js (two lines that read a card's kind),
+  and src/generators/historyTemplate.js reads by its two new functions what it read in four places; to presumedThings the copies that are compared and never printed
+  (src/data/people/dealingsShow.js, secretsOfMoney.js, linesSaidBefore.js) and four rows of titleSecretsPresentations.js whose lines now declare what they need;
+  to presumptionClasses one line of dealingsShow.js, and it takes one line out of each of two files.
+- Not moved by this lane at all: domainAnyCast, tuningRegister, seedLoopTotality, samenessCensus, proseComposed, proseEntryContradiction, proseWiringCensus,
+  defenceFactReaders, pageClashCensus.
+- Green here and red on the start commit: vendorPdfLazy, dailyLifeOffice (the eager graph), the boot smoke.
+
+## Where other lanes meet this one
+
+Trial merges with slips-people, r1-voices, r1-ties, r1-crisis and r1-magic conflict in powerSays.js, crisisHooks.js, linesThatFit.js and historyShown.js.
+Those looked at are lines that stand side by side: keep both. The census of the wired prose is made anew by its own script.
 
 ## How to run the proof again
 
