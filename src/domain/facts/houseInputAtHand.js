@@ -44,9 +44,10 @@ import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { resourceShortageImport } from '../resourceSemantics.js';
 import { SPENT_GROUND_YIELD, SPENT_GROUND_WORKERS, GROUNDS_WORKED_OFF_CHAIN, INPUT_GAP_HELD_EVERYWHERE, HOUSE_TRADE_INPUT, HOUSE_NEED_INPUT } from '../../data/crisisDependence.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
+import { groundHeldByMagic } from '../magicReliance.js';
 import { accountMarksOf } from './accountMarks.js';
 import { warHoldsIron } from './warIronHook.js'; // BIRTH-3 (BR9): the iron hook's own predicate (EG1: import-free)
-import { BUYER_IMPORT_WORDS, BUYS_AND_WORKS, MATERIAL_OF, RUNS_ON_BOUGHT, TAKERS, isSourceHouse } from './houseKinds.js'; // BIRTH-1: an import-free leaf (EG1)
+import { BUYER_IMPORT_WORDS, BUYS_AND_WORKS, MATERIAL_OF, RUNS_ON_BOUGHT, SOURCE_GROUNDS, TAKERS, isSourceHouse } from './houseKinds.js'; // BIRTH-1: an import-free leaf (EG1)
 import { groundGives, groundOfFamily, groundsKeptOf, impliedGroundsOf, impliedGroundsShown, sourceStoryOf, ventureOnPage, idOfHouse } from './supplyStory.js'; // BIRTH-2: the one reading of the grounds and the stories (EG1); BIRTH-3 (BR8): of the stored record alone
 
 /**
@@ -335,6 +336,35 @@ export function housesOnSpentGround(settlement) {
  */
 export const worksTheGround = (id) => TAKERS.has(id) || (SPENT_GROUND_WORKERS.includes(id) && !BUYS_AND_WORKS.has(id) && !Object.prototype.hasOwnProperty.call(RUNS_ON_BOUGHT, id));
 
+/** The institutions that only dig, and what a peat cutter digs (its ground's own yield, the reeds, is another's). */
+const DIGGINGS = new Set(['mine', 'mine_open_cast', 'stone_quarry', 'peat_cutter']);
+const DUG_BY = Object.freeze(/** @type {Record<string, string>} */ ({ peat_cutter: 'peat' }));
+
+/**
+ * How much of its worked-out grounds magic gives back to an institution that works the ground (`magicReliance.js :: groundHeldByMagic`): all of one, a
+ * part, or nothing. @param {unknown} record @param {{ name?: unknown, catalogId?: unknown } | null | undefined} inst @returns {'whole' | 'part' | null}
+ */
+export function ownGroundHeld(record, inst) {
+  const s = /** @type {{ config?: { nearbyResourcesDepleted?: unknown } | null, economicState?: { activeChains?: unknown } | null } | null | undefined} */ (record);
+  const id = idOfHouse(inst), own = Object.prototype.hasOwnProperty.call(SOURCE_GROUNDS, id) ? SOURCE_GROUNDS[id] : [];
+  const held = arr(s?.config?.nearbyResourcesDepleted).filter((key) => own.includes(String(key))).map((key) => groundHeldByMagic(s?.economicState?.activeChains, String(key)));
+  return held.includes('whole') ? 'whole' : held.includes('part') ? 'part' : null;
+}
+
+/**
+ * WHAT A MINE, A QUARRY OR A PEAT CUTTER LACKS WHOSE EVERY GROUND IS WORKED OUT, ONE READER for its mark, the scene and the chains it works: it has
+ * nothing to dig and is stopped, whatever the settlement has from elsewhere; where magic makes up part of the ground it is short; where magic holds the
+ * ground whole it lacks nothing. Null for any other institution, and in a settlement that keeps no account of goods, whose own readings stand.
+ * @param {unknown} record @param {{ name?: unknown, catalogId?: unknown } | null | undefined} inst @returns {{ state: 'stopped' | 'short', noun: string } | null}
+ */
+export function diggingLackOf(record, inst) {
+  if (!record || typeof record !== 'object' || !hasGoodsAccount(record) || isCustom(/** @type {Parameters<typeof isCustom>[0]} */ (inst)) || !DIGGINGS.has(idOfHouse(inst))) return null;
+  const yields = housesOnSpentGround(record).get(String(inst?.name ?? ''));
+  const held = yields ? ownGroundHeld(record, inst) : null;
+  if (!yields || held === 'whole') return null;
+  return { state: held ? 'short' : 'stopped', noun: DUG_BY[idOfHouse(inst)] ?? (Object.values(SPENT_GROUND_YIELD).includes(yields) ? yields : 'ore') };
+}
+
 /** The spent-ground reading before the failed venture is set apart. @param {object} settlement @returns {ReadonlyMap<string, string>} */
 function spentGroundCore(settlement) {
   if (settlement && typeof settlement === 'object') { const hit = SPENT_OF.get(settlement); if (hit) return hit; }
@@ -519,6 +549,8 @@ export function housesShortOf(record) {
 /** @param {object} record @param {ReadonlyArray<import('./accountMarks.js').AccountMark>} marks @returns {Map<string, string>} */
 function shortByAccount(record, marks) {
   const out = new Map(marks.filter(({ state }) => state !== 'bought').map(({ house, nouns }) => [house, nouns.join(' and ') || 'its materials']));
+  // a mine or a quarry with nothing left to dig is short of it, as its own card says (`display/supplyLack.js :: lackOfHouse`)
+  for (const inst of liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))) { const name = String(inst?.name ?? ''), dug = out.has(name) ? null : diggingLackOf(record, inst); if (dug) out.set(name, dug.noun); }
   const venture = ventureHouseOf(record);
   const want = venture && gapNounsOf(record, arr(/** @type {InputRecord & { resourceAnalysis?: { gaps?: unknown } | null }} */ (record).resourceAnalysis?.gaps)
     .filter((g) => /** @type {{ institution?: unknown } | null} */ (g)?.institution === venture.name));

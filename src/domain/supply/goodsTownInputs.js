@@ -41,7 +41,7 @@ import { effectiveStatus, STATUS_ACTIVE } from '../entities/status.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { migrationDirectionOfConfig } from '../migrationDirection.js';
 import { offersFoodSurplus } from '../foodSurplus.js';
-import { chainMagicallySustained } from '../magicReliance.js';
+import { groundHeldByMagic } from '../magicReliance.js';
 import { SUPPLY_FACTION_WANTS } from '../../data/supplyGoods.js';
 import { goodsOfListName } from './listNameGoods.js';
 
@@ -259,10 +259,9 @@ function townGrounds(record, config) {
   const grounds = {};
   for (const { key } of nativeResourceConditionRecords(config)) {
     const state = resourceStateOf(config, key);
-    const lifted = state === 'depleted' ? lines.filter((l) => l?.resourceKey === key && l.magicNote) : [];
-    if (state !== 'depleted') grounds[key] = state === 'abundant' ? 'rich' : 'sound';
-    else if (lifted.length) grounds[key] = lifted.some(chainMagicallySustained) ? 'sound' : 'half';
-    else grounds[key] = 'spent';
+    if (state !== 'depleted') { grounds[key] = state === 'abundant' ? 'rich' : 'sound'; continue; }
+    const held = groundHeldByMagic(lines, key);
+    grounds[key] = held === 'whole' ? 'sound' : held ? 'half' : 'spent';
   }
   return grounds;
 }

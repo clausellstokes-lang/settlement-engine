@@ -15,13 +15,14 @@
  */
 import { crisesActOn, crisisActOn } from '../../data/crisisServices.js';
 import { GOODS_NUMBERS as NUM, GOODS_TABLE, SERVICE_MIDDLES } from '../../data/goodsTable.js';
-import { GOOD_SHARE_ELSE, MEAL_OF_ONE, PRICED_AS, SERVICE_GOODS, SERVICE_NEEDS, SERVICE_NEEDS_STRUCK, SERVICE_SHARES } from '../../data/serviceInputs.js';
+import { GOOD_SHARE_ELSE, MEAL_OF_ONE, SERVICE_GOODS, SERVICE_NEEDS, SERVICE_NEEDS_STRUCK, SERVICE_SHARES } from '../../data/serviceInputs.js';
 import { housePaysFor, nobodyPaysFor, SERVICE_KINDS, serviceKindOf } from '../../data/serviceKinds.js';
 import { detPow } from '../../kernel/detPow.js';
 import { NO_PRICE } from '../display/priceWords.js';
 import { FUELS, serving, WARE_OF_GOOD } from './goodsTownInputs.js';
 import { stepOfPrice, whyOfWare } from './goodsAccount.js';
 import { pushesOf, reasonOf, toldOf } from './priceReasons.js';
+import { waresSold } from './waresSold.js';
 
 /** @typedef {import('./goodsAccount.js').GoodsAccount} GoodsAccount */
 
@@ -171,12 +172,6 @@ function crisisThatMoves({ crises, direction }, name, house, what, more) {
     if (more ? by > most : by < most) { most = by; moves = crisis; }
   }
   return moves;
-}
-
-/** The wares an entry that is itself a good is priced as. @param {import('../../data/serviceKinds.js').ServiceEntry} entry @returns {ReadonlyArray<string>} */
-function waresSold({ ware }) {
-  const own = ware ? WARE_OF_GOOD.get(ware) : undefined;
-  return (ware && PRICED_AS[ware]) || (own ? [own] : []);
 }
 
 /**
