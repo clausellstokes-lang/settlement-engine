@@ -123,7 +123,7 @@ const NO_CHURCH = Object.freeze({
 const NO_CHURCH_IN = Object.freeze(['latin', 'celtic', 'norse', 'greek']);
 /** The Celtic-inspired say the enclosure and the sanctuary, as their houses do. @type {Readonly<Record<string, string>>} */
 const CELTIC_WORDS = Object.freeze({
-  "There is not enough coin for both the church's roof and the poor box.": "There is not enough coin for both the sacred enclosure's roof and the poor box.",
+  "There is not enough coin for both the church's roof and the poor box.": "There is not enough coin for both the sacred enclosure's upkeep and the poor box.",
   "The great cathedral's spire is the tallest thing for miles.": "The great sanctuary's spire is the tallest thing for miles.",
   'A cathedral stands over the settlement, larger than anything else in it.': 'A great sanctuary stands over the settlement, larger than anything else in it.',
 });

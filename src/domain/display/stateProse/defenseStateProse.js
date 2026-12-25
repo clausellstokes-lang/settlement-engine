@@ -116,7 +116,7 @@ import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { chainCrisisStateShown } from '../../facts/tradeAtWork.js';
 import { factsAnswered } from '../../facts/factsAnswered.js'; import { courtHoldersOf, defenceOf } from '../../facts/defence.js'; // BAR8-DESKS-2 (BR32 (4)): the Legal row's own court keys the internal row; FAULTS-WATCH item 5: and its live prison
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
-import { corpusAdmittingPostureLines } from './postureLineDisqualifiers.js';
+import { corpusAdmittingPostureLines } from './postureLineDisqualifiers.js'; import { eachSaidOfMany } from '../oneHouseOrMany.js';
 import { printedRuleNameOf } from '../../seat/seatRead.js'; import { withPossessiveTurnedLine } from '../powerSentenceName.js';
 
 /**
@@ -1661,7 +1661,8 @@ export function defenseForcesProse(settlement, options = {}) {
   const contractedKey = contractedForcePoolKey(forces);
   const freeCompanyKey = freeCompanyFixturePoolKey(settlement?.economicState?.compound?.inst);
 
-  return Object.freeze({
+  // one charter hall or a city's several guilds: said here, for the page, the print and the shared copy alike
+  return eachSaidOfMany(Object.freeze({
     fortification: rungWith(fortificationPoolKey(forces.walls.present), gatesFixturePoolKey(settlement?.economicState?.compound?.inst, forces.walls.present)),
     force: rungWith(forceCorePoolKey(forces), contractedKey ? null : freeCompanyKey),
     contracted: rungWith(contractedKey, freeCompanyKey),
@@ -1670,7 +1671,7 @@ export function defenseForcesProse(settlement, options = {}) {
       arcaneDefensePoolKey(forces, magicWorksAt({ settlement })),
       arcaneFixturePoolKey(settlement?.economicState?.compound?.inst, settlement?.defenseProfile?.traditions, forces.magicDef.present),
     ),
-  });
+  }), settlement);
 }
 
 /**

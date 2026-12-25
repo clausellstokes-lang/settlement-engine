@@ -1,6 +1,6 @@
 import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
-import { personCardId } from '../../domain/voices/cardIds.js'; import { churchLineShown, houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { personCardId } from '../../domain/voices/cardIds.js'; import { churchLineShown, constraintShown, houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { Fragment, useState, useMemo } from 'react';
 import { FS, MUTED, swatch } from '../theme.js';
 import { edged } from '../../design/edgedBox.js';
@@ -522,7 +522,7 @@ export function NPCInlineCard({
           )}
           {npc.activeConstraint && (
             <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.danger,margin:'4px 0',lineHeight:1.4}}>
-              <ConstraintWords npc={npc} stand={!!onImports.activeConstraint} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={churchLineShown(npc.activeConstraint, placeSettlement || settlement)} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
+              <ConstraintWords npc={npc} stand={!!onImports.activeConstraint} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={constraintShown(npc.activeConstraint, placeSettlement || settlement)} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
             </p>
           )}
           {(wants.length > 0 || disposition.length > 0 || standingWord || dealing) && (
