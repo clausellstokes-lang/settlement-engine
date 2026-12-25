@@ -10,13 +10,15 @@
  * A record that names its seat (`powerStructure.seat`) is read by `seat/governmentRecord.js`. A record that does not (it came in by
  * no door that folds) is read as before: the governing row's name is its government, and the power is named only where it is known apart.
  *
- * ON A READER'S PAGE a seat held by a veiled power is told by its plain face (`seat.folk`), with no power, no line and no reason.
+ * ON A READER'S PAGE a seat held by a veiled power is told by its plain face, read off the reader's face of the whole record
+ * (seat/readerFace.js) as a shared copy of it is, with no power, no line and no reason.
  * Pure: no roll, no clock, no write.
  * @enforced-by tests/domain/dossier/seatHead.test.js
  */
 import { governingFactionOf } from '../rulingPower.js';
 import { isVeiledPower } from '../people/cardVeil.js';
 import { governmentNameOf, seatPowerOf } from '../seat/governmentRecord.js';
+import { readerFaceOf } from '../seat/readerFace.js';
 import { rulerNameBeside, rulerWordsOf } from '../seat/rulerTitleShown.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { curbLineOf } from '../seat/crisisCurb.js';
@@ -47,7 +49,11 @@ export function seatHeadOf(settlement, { reader = false } = {}) {
   if (!chain.power && !chain.faction) return null;
   const seat = settlement?.powerStructure?.seat && typeof settlement.powerStructure.seat === 'object' ? settlement.powerStructure.seat : null;
   const row = /** @type {any} */ (governingFactionOf(settlement));
-  const veiled = reader && !!row && isVeiledPower(row);
+  if (reader && !!row && isVeiledPower(row)) {
+    const face = readerFaceOf(settlement);
+    const head = face === settlement ? null : seatHeadOf(face, { reader });
+    return head && { ...head, modifier: '', line: '', seat: null, why: '' };
+  }
   const person = chain.npc ? { name: chain.npc.name, title: chain.npc.role || '', shown: rulerNameBeside(settlement, chain.npc.name) } : null;
   const absence = person ? '' : text(chain.absence?.line);
   const raw = governmentNameOf(settlement);
@@ -55,14 +61,8 @@ export function seatHeadOf(settlement, { reader = false } = {}) {
     // the power apart from the form: the holder read beside it, or the row itself where the government goes by another name
     const apart = chain.faction && chain.faction.name !== raw ? chain.faction : null;
     return {
-      government: text(printedGovernmentName(raw)), modifier: veiled ? '' : governingModifierWordsOf(settlement), line: '',
+      government: text(printedGovernmentName(raw)), modifier: governingModifierWordsOf(settlement), line: '',
       seat: apart ? { name: apart.name, strength: apart.powerLabel || '' } : null, ruler: person ? { name: person.name, title: person.title } : null, absence, why: '',
-    };
-  }
-  if (veiled) {
-    return {
-      government: text(printedGovernmentName(seat.folk?.name)), modifier: '', line: '', seat: null,
-      ruler: person ? { name: person.shown, title: text(seat.folk?.title) } : null, absence, why: '',
     };
   }
   return {

@@ -297,6 +297,20 @@ describe('254: the server\'s face is the browser\'s', () => {
     expect([data.pressureSentence, data.relationships[0].description, data.prominentRelationship.phrasing]).toEqual(["Face Ford's Mayor says nothing, and the Mayor who first saw it has gone quiet.", 'Ada and Bea have fallen out, and the mayor lies awake over it.', 'Ada wants more. The Mayor says so.']);
   });
 
+  it('the ruler\'s ties that speak of the trade leave, with the tie the page leads with, as the browser has it; a name is no word of the trade', async () => {
+    const tie = (more) => ({ id: 't1', from: 'npc_den_1', to: 'npc_well_1', type: 'debtor_creditor', typeName: 'Money on Account', archetypeKey: 'money_on_account', npc1Name: 'Ada', npc2Name: 'Zang Gang', ...more });
+    const debt = tie({ description: 'Ada pays Zang Gang a little every month.', tension: 'Zang Gang has said nothing.' });
+    const bribe = tie({ typeName: 'Corrupt Arrangement', description: 'Ada takes a bribe from Zang Gang.', tension: 'Zang Gang wants more for it.' });
+    const led = (t) => ({ npc1: t.npc1Name, npc2: t.npc2Name, type: t.typeName, phrasing: t.tension, full: t.description, tension: t.tension });
+    const told = [];
+    for (const [ties, lead] of [[[debt], debt], [[bribe], bribe], [[bribe, debt], debt], [[debt, bribe], bribe], [[{ ...bribe, from: 'npc_well_1', to: 'npc_mill_1' }], bribe]]) {
+      const [server, browser] = await facedBoth(hidden('Nobility', 'noble', { way: 'crown' }, { relationships: ties, prominentRelationship: led(lead) }));
+      expect(server).toEqual(browser);
+      told.push([server.relationships.map((t) => t.typeName), 'prominentRelationship' in server]);
+    }
+    expect(told).toEqual([[['Money on Account'], true], [[], false], [['Money on Account'], true], [['Money on Account'], false], [['Corrupt Arrangement'], true]]);
+  });
+
   it('the words, the lists of keys and the closed seats are the browser\'s', async () => {
     const names = [...Object.keys(BASE_POWER_WORDS), 'Council of Notables', 'Council of Syndics', 'Senate', "Thieves' Guild", 'Merchant Guilds', 'Religious Authorities', 'Military/Guard', 'Third Bloc (Neutrals)', 'Noble Claimant (Senior Line)', 'The Peerage', 'Town Council', 'Monster Hunters / Adventurers'];
     for (const n of names) expect((await q('select public._reader_face_many($1) as m', [n]))[0].m, n).toBe(pluralPowerName(n));
