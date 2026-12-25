@@ -194,9 +194,9 @@ function setWrong(text) {
 }
 
 /** The parts of a words file, in their order. */
-export const PARTS = Object.freeze(['words', 'thesis', 'notes', 'dailyLife', 'identityMarkers', 'frictionPoints', 'connectionsMap', 'dmCompass', 'needs']);
+export const PARTS = Object.freeze(['words', 'thesis', 'notes', 'dailyLife', 'identityMarkers', 'frictionPoints', 'connectionsMap', 'dmCompass', 'powers', 'needs']);
 /** An empty file. */
-export const emptyFile = () => ({ words: [], thesis: '', notes: {}, dailyLife: {}, identityMarkers: [], frictionPoints: [], connectionsMap: [], dmCompass: {}, needs: {} });
+export const emptyFile = () => ({ words: [], thesis: '', notes: {}, dailyLife: {}, identityMarkers: [], frictionPoints: [], connectionsMap: [], dmCompass: {}, powers: {}, needs: {} });
 /** The parts whose shape the service's own pass answers for, each with the short lines it is made of. */
 const BY_PASS = Object.freeze(['identityMarkers', 'frictionPoints', 'connectionsMap', 'dmCompass']);
 const SHORT_PARTS = new Set(BY_PASS);
@@ -225,6 +225,8 @@ export function faultsOf(record, file) {
   for (const key of Object.keys(file)) if (!PARTS.includes(key)) faults.push(`${key}: no such part of a words file`);
   for (const key of PARTS) if (!Object.hasOwn(file, key)) faults.push(`${key}: the part is missing`);
   if (!Array.isArray(file.words)) return [...faults, 'words: not a list'];
+  // room for what one power says of another; until a page reads it, what stood there would be read by nobody
+  if (JSON.stringify(file.powers) !== '{}') faults.push('powers: no page reads this part yet, so it stays empty');
   for (const entry of file.words) {
     const { path, was, text, ...rest } = entry;
     const say = (/** @type {string} */ fault) => faults.push(`${path}: ${fault}`);
