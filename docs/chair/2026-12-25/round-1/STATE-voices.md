@@ -7,7 +7,7 @@ No birth moves: thirty-eight births laid side by side with the start commit are 
 
 - 1, 10, 11, cured. A half right verdict speaks of the tale and clears nobody (src/data/rumors/rumorLines.js, made from its table). A verdict the maker
   took from the ready ones before is said anew where it is read, its record unchanged; one word changed and it is the maker's own
-  (src/domain/rumors/rumourEdits.js, VERDICTS_BEFORE). The two that a half right tale of bad blood names are never at odds by the record; the draw passes
+  (see The second reading: this was taken back). The two that a half right tale of bad blood names are never at odds by the record; the draw passes
   on to the next (src/domain/rumors/townRumors.js). By the chair's word a half right secret may still be told of one who has a secret of their own.
 - 2, cured. The two tellings that name one alone are said only where exactly one power gains, in the set and among the ready ones
   (src/domain/rumors/rumorWords.js, fitsTheStakes). A line the maker chose stands.
@@ -17,7 +17,7 @@ No birth moves: thirty-eight births laid side by side with the start commit are 
 - 5, cured. A power's card quotes its own people only; on a seat's card those of the seat (src/domain/voices/cardsOf.js). A doubted and a captured seat had no line
   its own could say and have three each now. The outsiders' lines stay in their pools, unsaid.
 - 6, cured. A power that a crisis raised is spoken of as that, by all ten speakers (the cell `raised`, src/domain/display/powerSays.js). Ten lines of
-  strangers are passed over where somebody openly sits in both powers or their heads are married. Boots, pots, carving, chairs and hammers ask a house
+  strangers are passed over where somebody openly sits in both powers. Boots, pots, carving, chairs and hammers ask a house
   of that craft (src/domain/display/powerSaysNeeds.js).
 - 7, cured. The house's name on the page decides (burnsItsDead, src/domain/display/churchLinesElsewhere.js). What speaks of graves is said for the pyre there:
   the houses' lines, hooks, secrets, wants, the way in, the crisis's hook, public order, quotes, who tells a rumour (src/data/riteLines.js), and what
@@ -59,13 +59,35 @@ city said of its burning ground who lies there (src/data/riteLines.js, two rows)
   stored name stays the key. "(part-time)", "(open cast)", "(district)" and the quarter of a brothel tell the reader something and stay; so does a name its maker wrote.
   One step in a file of lane slips-place, the door alone.
 
+## The second reading (the chair's word on the first end of this lane)
+
+- A, what the maker chose or typed stands. The page of one person offers no hook and no secret that a page would say otherwise on that card (linesOffered in
+  src/domain/people/linesThatFit.js, read by src/domain/townEdit/personAttribute.js). What it writes is marked in the card's own ledger of edits at the line's own path
+  (src/domain/people/chosenLines.js: secret.what, secret.stakes, goal.short, goal.long, the three of presentation, plotHooks.0, activeConstraint), and the passes that say a
+  line anew ask the mark: hooks, secrets, ties the maker chose (townPlaces.made), the want, the dealings, the look, the post's limit, the rite, the page of hooks and the
+  print. A line dealt again below another choice loses its mark. A secret and its stakes go back together at a revert. The page Rumours prints a verdict as it is stored.
+  A place's new name is not written into a line so marked, as the site's rule for a maker's own words has it; a person's and a power's new name is.
+- A 3. Every row of src/data/riteLines.js is a phrase of a list, letter for letter; no row is a word alone, and a short line is a row from its first letter to its last.
+- B. The set of rumours is drawn from the record as it is stored, whatever copy a page is handed (src/domain/display/storedRecord.js): the tab, the page of a rumour, the share's eyes,
+  the print, the export, the narrated copy and its stamp. A tale written on, taken off or shown to readers keeps its id and its place, half right ones too (src/domain/rumors/rumoursKept.js
+  for the lifted ones, whose ids stand beside the record). "True." is said of a small tale only of one who is courting; the word lists pass a tale over and prove none.
+- C. The reader's face says the same tie (withTiesLaid). Two powers are no strangers where somebody openly sits in both; a marriage of their heads is not asked any more, so a line
+  of strangers can stand beside one again on the maker's page.
+- D. A made card with two tiers of speakers holds the temper link (tests/domain/voices/voicePlan.test.js); a line for the pyre is accepted only where the dead are burned
+  (tests/property/powerSaysForge.test.js).
+- E. The Old Faith is never spoken of as new; nor the noble rebels by the nobility, the Journeymen's League by the artisans, or The Creditors by the officials (KNOWN_TO in
+  src/domain/display/powerSays.js).
+- F, G. The words stand as given, below. The population line, the great house's line and the conflicts' lines of the general desk pass the rite's door; so do the issue, the stakes, the account and
+  the hooks of the active conflicts, on Power, Overview, Plot hooks, in the search, the print and the export; the record keeps the issue, which is its key. A ready line that
+  still speaks of a grave after the door is not offered where the dead are burned (src/domain/editKit/ready/handful.js); the sweep reads all twenty lists.
+- G 29, left. A telling chosen by its number for a rookery's rumour was chosen from the lines of a house of thieves; the record does not say under which frame a number was chosen, so
+  no rule could tell an old one from a new one. Its other words, its id and its place stand.
+
 ## Left, and why
 
-- The issues and hooks of the active conflicts that speak of a grave ("A burial ground that is nearly full", "The grave of one founder has been
-  defaced") belong to another builder. The rows for the hooks stand ready in riteLines.js; that page does not read the door yet.
-- The composed lines of the population and the sickness register (src/data/dossierStateProse, general and defense) that count burials speak once a
-  settlement has lived on, and no birth read here printed one. The composer is handed no houses, so the rite cannot be asked there.
-- The ready lines a maker may choose from (src/data/readyLines) say "funeral" for "burial" there; a few that dig a grave are still offered.
+- A share that is served live, and the players' link, are cut by the server from the stored row: a tie that the maker's page says anew stands there as it is stored. The frozen
+  copy of a share, the files for players and the players' record are cut after the ties are laid. The server's side is a migration, which is the owner's hand.
+- What stays buried where the dead are burned is no funeral: a keepsake, a box, an affair, and a body hidden from everybody.
 
 ## What is red and why
 
@@ -121,7 +143,7 @@ src/data/voices/saidLines.js, a doubted seat, said by its own people (power.seat
 16. We've heard it all before.
 
 the same file, a captured seat, said by its own people (power.seat-captured 6 to 8):
-17. I took this work to help people. I still try.
+17. I wanted to help people here. I still try.
 18. Some things are decided before we sit down.
 19. I don't ask who came to see us last night.
 20. I sign what I'm given.
@@ -139,7 +161,7 @@ the same file, those who keep a guild, a bank, a mint or a great trading house (
 30. Everything that comes through here gets written down.
 31. I check the figures myself, and then I check them again.
 32. It's all in the book.
-33. I know who's had a bad year, and I go easy on them.
+33. I know who's waited longest, and I see them first.
 34. Everybody wants to be seen first, and nobody wants to pay for it.
 35. They lower their voices when I walk past. I notice.
 36. They can wait their turn.
@@ -153,7 +175,7 @@ the same file, those who keep a guild, a bank, a mint or a great trading house (
 44. No. Read the terms.
 45. I like it best early, before the shouting starts.
 46. They all want it done by tonight.
-47. One bad year and they'd all be at the door at once.
+47. I count it all again at night. I sleep better.
 48. We close at dark.
 
 src/data/powerSays/merchants.js, of a power that a crisis raised (raised):
@@ -163,7 +185,7 @@ src/data/powerSays/merchants.js, of a power that a crisis raised (raised):
 
 src/data/powerSays/artisans.js, of a power that a crisis raised (raised):
 52. Nobody in here talked about them before this started. Now it's all you hear at the bench.
-53. They came up with the trouble. You get that with damp wood too.
+53. They turned up when the trouble did, and we can't see them leaving before it.
 54. We'd like to know what they'll want when this is over. Somebody'll have to make it.
 
 src/data/powerSays/religion.js, of a power that a crisis raised (raised):
@@ -173,12 +195,12 @@ src/data/powerSays/religion.js, of a power that a crisis raised (raised):
 
 src/data/powerSays/military.js, of a power that a crisis raised (raised):
 58. We used to know who to watch. Then all this started, and now it's them as well.
-59. When they meet we're told to stand nearby. Nobody's told us what for.
+59. We get asked about them every morning now, and we say what we've seen.
 60. They weren't on any list of ours before this.
 
 src/data/powerSays/nobility.js, of a power that a crisis raised (raised):
 61. We've had to find out how one addresses them. Nobody could tell us.
-62. Nobody asked them to supper before the trouble. We're wondering whether we ought to now.
+62. We never gave them a thought before. Now someone brings them up before the soup's cold.
 63. Grandmother says they'll be forgotten by the time her roses are out. She's been wrong about roses.
 
 src/data/powerSays/mages.js, of a power that a crisis raised (raised):
@@ -203,7 +225,7 @@ src/data/powerSays/officials.js, of a power that a crisis raised (raised):
 
 src/data/powerSays/general.js, of a power that a crisis raised (raised):
 76. Nobody had heard much of them before this trouble, and nobody talks of anything else now.
-77. They've had to pick it all up as they went along, the same as us.
+77. They've enough to do without us getting in the way, so we don't.
 78. We nod to them now. We weren't sure if we should.
 
 src/data/powerSays/artisans.js, where the dead are burned (burned):
@@ -211,7 +233,7 @@ src/data/powerSays/artisans.js, where the dead are burned (burned):
 80. The funerals are left to them, and they do it right.
 
 src/data/powerSays/crime.js, where the dead are burned (burned):
-81. They're in charge, as we tell everybody. We see that nobody troubles them, and they see off our dead without asking how.
+81. They're in charge, as we tell everybody. We see that nobody troubles them, and they burn our dead without asking how they died.
 82. We get the same last words from them as anybody.
 
 src/data/powerSays/elders.js, where the dead are burned (burned):
@@ -232,14 +254,14 @@ src/data/powerSays/merchants.js, where the dead are burned (burned):
 93. You can't go to a funeral without hearing from them about our prices.
 
 src/data/powerSays/military.js, where the dead are burned (burned):
-94. They see our dead off properly, so when they give an order, we go.
+94. They do right by our dead, so when they give an order, we go.
 95. At funerals we stand at the back and try not to clank.
 96. There's few of them, so when there's a pyre to build we carry the wood.
 97. We have to keep the two sides apart at funerals now. What sort of job is that?
 
 src/data/powerSays/nobility.js, where the dead are burned (burned):
 98. When they come about the pyre ground we say yes before they've finished.
-99. They've seen off all our dead and never got a name wrong.
+99. They've said the words for all our dead and never got a name wrong.
 100. There's a few of us, and a great many stones with our name on.
 
 src/data/powerSays/officials.js, where the dead are burned (burned):
@@ -253,7 +275,7 @@ src/data/powerSays/religion.js, where the dead are burned (burned):
 106. Everybody stops work for a funeral because they say so. They come themselves, with clean hands.
 107. They decide how much ground the pyres get, and pace it out themselves.
 108. They never send a bill for a bier. If we mention it they find something to sweep.
-109. When we see off one of theirs they stand very close, so we'll mind what we say.
+109. When we say the words for one of theirs they stand very close, so we'll mind what we say.
 110. They're not paid much, and they still carry for us at every funeral, all in step.
 111. We run the {place}, and they still walk home with us from funerals nobody else came to.
 112. They want space kept round their stones. We've explained that people keep dying.
@@ -276,7 +298,7 @@ src/data/powerSays/religion.js, where the dead are burned (burned):
 129. A funeral and somebody's fence. That's been our week.
 130. We've weeded round the old stones, and had a look at who some of them were.
 131. They come to a funeral hoping there'll be something to eat.
-132. We see off their dead as well as ours, and some of our own won't speak to us for it.
+132. We say the last words for their dead as well as ours, and some of our own won't speak to us for it.
 133. We can't always get them back. We've said the words over a coat.
 134. Which words do we say for her, they ask, the old ones or the new?
 135. They tell families our funerals don't count, and the families still send for us.
@@ -284,25 +306,25 @@ src/data/powerSays/religion.js, where the dead are burned (burned):
 src/data/riteLines.js, lines that speak of graves, where the dead are burned ($1 is what the line held there):
 136. if they will give the last rites to someone the faith refuses them
 137. Someone lifted a memorial stone in their keeping and set it back with great care. Nothing seems to be missing.
-138. Someone keeps leaving names at the stone of a nameless person they burned, a different one each time.
+138. Someone keeps leaving names at the stone of a nameless person whose funeral they held, a different one each time.
 139. every week at a memorial stone they tend
 140. something that was laid on the pyre with a member of their family
-141. Someone was burned here last season whom people call only
+141. There was a funeral here last season for someone people call only 'the traveller'.
 142. Someone has moved a memorial stone a few paces and dug where it stood.
 143. wants to burn their dead in the grove
-144. see them off with dignity
+144. feed them, marry them, give their dead a decent funeral
 145. Robs the dead of what was to be burned with them
 146. The last one had more kin than they thought
 147. Raised something from its ashes, once, and could not put it back
 148. Raises the dead before they reach the pyre, without asking the families
 149. The father visits the stone every week
-150. Made a bier too short for a man and folded his legs to fit, and told no one
-151. The man's family has begun to ask who saw him laid out
+150. Sold a man's family green wood for his pyre at the price of dry, and told no one
+151. The man's family has begun to ask why the pyre was so slow to catch
 152. The memorial stone of one founder has been defaced
 153. Two families came to set a stone in the same place. Somebody sold it twice.
 154. marks where the plague dead were burned
 155. Fresh ash marks a row of pyres at the edge of $1, all built in the same week. The people who built them still glance at the treeline while they work.
-156. New memorial stones stand along the road to $1 in neat rows, with no names on them but tended.
+156. New memorial stones stand along the road to $1 in neat rows. They have no names on them, but somebody tends them.
 157. The dead of $1 are burned on two grounds now, the old faith's and the new. Whoever builds the pyres builds both, and is careful not to say which they prefer.
 158. The pyres at $1 burned day after day in the hungry months
 159. More died here in $1 than were born
@@ -312,7 +334,7 @@ src/data/riteLines.js, lines that speak of graves, where the dead are burned ($1
 163. $1ore die here than are born
 164. more of its people die than are born
 165. medicine and firewood for the pyres cost
-166. the town will lose many
+166. the town will lose many (the word is the place's own size: a hamlet's line says the hamlet)
 167. in whose stone stands where
 168. is counted in pyres a season later
 169. I stand at the pyre myself
@@ -322,8 +344,8 @@ src/data/riteLines.js, lines that speak of graves, where the dead are burned ($1
 173. Each congregation keeps its own burning ground, and one that has outgrown its ground burns beyond
 174. The keeper of the grounds holds the register of who was burned and when
 175. and pyres out beyond the houses where a ground has filled. The grounds keeper's register of who was burned and when
-176. Each congregation burns its own, and the keeper of the grounds keeps the roll of the dead.
-177. Each congregation burns its own, and the keeper of the grounds keeps
+176. Each congregation burns its own dead, and the keeper of the grounds keeps the roll.
+177. Each congregation burns its own dead, and the keeper of the grounds keeps
 178. Guilds buy memorial places together so their members are remembered among their trade.
 179. Hallowed burning ground at the edge of the houses.
 180. Consecrated earth about the pyre-place.
@@ -343,3 +365,59 @@ src/data/houseNameLinesByCulture.js, the wells and tanks:
 src/data/riteLines.js, where the dead are burned and the place has another size than the line was written for:
 191. The keeper of the ground holds the register of who was burned and when
 192. and pyres out beyond the houses where a ground has filled. The keeper's register of who was burned and when
+
+src/data/riteLines.js, the rows that took the place of the single words:
+193. Go on holding weddings and funerals, and comforting their flock, seat or no seat.
+194. See to every naming, wedding and funeral, and stay out of the seat's quarrels.
+195. dead were burned, and people walk around it
+196. one bad sickness and the $1 will lose many
+197. My grandmother's grandmother has her stone here.
+198. A lot of families can't pay for a funeral.
+199. Another funeral this week.
+200. I've been to enough funerals.
+201. I went to work the day after the funeral.
+202. the register of the dead gives
+203. follows the empty granary: the funerals rise
+204. The register of the dead at
+205. irths and funerals run about even
+206. irths and funerals run level here
+207. the feasts, the funerals and the hours of work
+208. the oath and the funeral rite
+209. Funerals do not wait for a priest
+210. the funeral itself does not wait for one
+211. the masons who work the burning ground
+212. They have been asked to speak at a funeral for someone
+213. the feast days and the funerals
+214. weddings, feast days and funerals
+215. the births, the marriages and the funerals
+216. Few people keep the rites beyond weddings and funerals
+217. seldom, beyond weddings and funerals
+218. those awaiting rites and funerals
+219. fees for funerals and sacraments
+220. which endowments, funeral rights and festival days
+221. medicine and funerals cost whatever
+222. medicines, protective herbs and funerals
+223. whose word settles a funeral, an oath
+224. demands extra hands for care and funerals
+225. blessings have prices now, funerals come cheap
+226. paid for a wedding or a funeral while the tithe box
+227. Funerals are held in secret, so that the dead
+228. Trouble is likeliest at the funerals
+229. The burning ground will have to be made larger
+230. pay for singing at a funeral do it themselves
+231. Births, weddings and funerals each have their price
+232. begun to hold weddings and funerals, though nobody
+233. was brought up at a funeral, loudly
+234. A funeral was stopped halfway while two sets of mourners
+235. whose words are to be said at a funeral, and try
+236. paid for a funeral when
+237. who may use the burning ground
+238. Even a funeral needs a truce here now, and the last truce was broken before the pyre had burned down.
+239. Who may use the burning ground
+240. $1$2burning ground$3
+
+src/data/powerSays/artisans.js, a sickness, said for the pyre:
+241. People want biers made. We've stopped asking how many.
+
+src/data/people/goalFamilies.js, a want:
+242. Collect the tribute a distant dragon demands before the dragon comes to fetch it.
