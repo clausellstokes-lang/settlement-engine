@@ -658,7 +658,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     // dominant band rather than another peer in an even stack.
     <RowError.Provider value={rowError}>
     <div className="sg lib-sheet">
-     <div className="sg-sheet" style={{ display:'flex', flexDirection:'column', gap:SP.sm }}>
+     {/* at a settlement's address (while the list comes, or where it holds no such settlement) the ground is a settlement's: the paper is this sheet's own */}
+     <div className={routeId ? 'sg-sheet lib-sheet__paper dossier-ground' : 'sg-sheet'} style={{ display:'flex', flexDirection:'column', gap:SP.sm }}>
       {[persistence, reactivationError].filter(error => error && !rowShown(error)).map(error => <div key={error.text} role="alert" style={alertStyle}>{error.text}</div>)}
 
       {/* Page header — the GM's own content owns the top of their own page; the
@@ -669,7 +670,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           own creation task. */}
       <PageHeader
         title="Library"
-        titleStyle={{ fontFamily: "'Lora', Georgia, serif", fontSize: mobile ? FS['28'] : FS['32'], lineHeight: 1.2 }}
+        titleStyle={{ fontFamily: "'Lora', Georgia, serif", fontSize: `calc(${mobile ? 1.75 : 2} * var(--sg-text))`, lineHeight: 1.2 }}
       />
       <p aria-live="polite" style={SR_ONLY}>{said}</p>
       <AddressNotHeld routeId={routeId} signedIn={!!authUser} saves={shelfSaves} loading={savesLoading} />

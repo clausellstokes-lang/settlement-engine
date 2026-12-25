@@ -46,9 +46,9 @@ const SAMPLE_PLATE_IMAGE_H = 120;
 
 // `face`: 'create' (the default, /create to the pixel) or 'landing'. On the landing each "Visit"
 // button takes the plain face, so its screen holds one gold action (site-page landing step 4, 2026-12-08).
-// The landing's heading as a label (CURES LOOK 4, (h1)(f)): spaced capitals, 12 px, weight 700, the secondary ink.
+// The landing's heading as a label (CURES LOOK 4, (h1)(f)): spaced capitals, 14 px, weight 700, the secondary ink.
 const LANDING_LABEL = {
-  margin: 0, color: 'var(--oc-ink-secondary)', fontFamily: sans, fontSize: FS.sm, fontWeight: 700,
+  margin: 0, color: 'var(--oc-ink-secondary)', fontFamily: sans, fontSize: FS['14'], fontWeight: 700,
   letterSpacing: '0.1em', textTransform: 'uppercase',
 };
 
@@ -72,7 +72,7 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
 
   return (
     <section aria-label={onLanding ? stripName : 'Founding worlds'}
-      style={{ maxWidth: 960, margin: '0 auto', width: '100%', padding: `${SP.lg}px ${SP.md}px` }}>
+      style={{ width: '100%', padding: onLanding ? `${SP.lg}px 0` : `${SP.lg}px ${SP.md}px` }}>
       {/* ⛔ THE HEADING AND ITS LEAD STAND ON A PLATE (the owner, 2026-11-10: the Create
           page's headers "are hard to read"). They sat bare on the painted page, 8–11:1 for
           the title and 5.1–7.3:1 for the lead over a busy texture. The card-header surface
@@ -113,7 +113,7 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
               <h3 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: desk14(FS.md), fontWeight: 900 }}>{sample.name}</h3>
               <span style={{ color: noteInk, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), textTransform: 'capitalize', ...deskType }}>{sample.tier} · {sample.terrain}</span>
             </div>
-            <p style={{ margin: 0, color: BODY, fontFamily: serif_, fontStyle: 'italic', fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5, ...deskType }}>{sample.teaser}</p>
+            <p style={{ margin: 0, color: BODY, fontFamily: serif_, fontStyle: 'italic', fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5, ...(onLanding ? { fontSize: 'calc(0.9 * var(--sg-text))' } : null) }}>{sample.teaser}</p>
             <ul style={{
               margin: 0, padding: `0 0 0 ${SP.md}px`, color: noteInk, fontFamily: sans,
               // phone-floor: the tags are two- and three-word CHIPS glanced at beside the teaser, not a passage — chrome, though the 1.5 line-height reads as prose to the census's shape heuristic.

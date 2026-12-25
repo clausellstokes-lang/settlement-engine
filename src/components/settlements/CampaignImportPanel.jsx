@@ -214,7 +214,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
   return (
     <section ref={regionRef} aria-label="Import notes" data-import-notes=""
       tabIndex={-1}
-      style={{ maxWidth: 760, outline: 'none' }}>
+      style={{ outline: 'none' }}>
         <header style={{ display: 'flex', alignItems: 'flex-start', gap: SP.md, padding: `${SP.md}px 0` }}>
           <ScrollText size={18} color={GOLD} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
           <div style={{ flex: 1, minWidth: 0 }}>

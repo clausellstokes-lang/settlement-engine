@@ -111,6 +111,8 @@ const dotColor = { danger: RED, success: GREEN, gold: GOLD, warning: AMBER };
 // `.sf-home-sheet`), so none draws a card, a frame, a fill or a shadow of its own; a list's rows stand between hairlines.
 const HAIRLINE = `1px solid ${BORDER}`;
 /** A row of a list on the sheet: a hairline above it, and below the last. */
+/** The sentences of a specimen, which stands beside or under the paper's own text: a tenth smaller, and growing with it (15 px at 1440). */
+export const CARD_TEXT = 'calc(0.9 * var(--sg-text))';
 const hairRow = (last) => ({ borderTop: HAIRLINE, ...(last ? { borderBottom: HAIRLINE } : null), padding: '10px 0' });
 const eyebrow = { fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--oc-ink-secondary)' };
 // The pale notes on the cards' paper: the house's secondary ink (#6B5340), not MUTED (step 5).
@@ -122,10 +124,10 @@ const monoTag = { fontFamily: MONO, fontSize: FS['14'], color: NOTE_INK };
 export const SAMPLE_SIZE_WORD = String(SIZE_LABEL[fixture.town.tier] || fixture.town.tier).toLowerCase();
 
 // A band label as WORDS (CURES LOOK 4, (h1)(d); every element drawn with it carries `data-label-words`, the mark the landing's
-// floor test reads: 12 px for a label, 14 for every other line, the chair's floor of X-8): spaced capitals at 12 px, weight 700, in the secondary ink (#6B5340), with no
+// floor test reads): spaced capitals at 14 px, as every label of a wide window (the owner, 2026-12-25), weight 700, in the secondary ink (#6B5340), with no
 // fill and no frame. The border incident alone keeps the rubric's oxblood (#8B2E2E), its words only (`rubric`).
 export const LABEL_WORDS = {
-  fontFamily: sans, fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+  fontFamily: sans, fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
   color: 'var(--oc-ink-secondary)', whiteSpace: 'nowrap',
 };
 export function Chip({ rubric = false, children, style }) {
@@ -223,12 +225,12 @@ export function MiniDossierCard({ onNavigate }) {
         ))}
       </div>
       <div style={{ paddingTop: 16 }}>
-        <p style={{ margin: '0 0 6px', fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.6, color: BODY }}>
+        <p style={{ margin: '0 0 6px', fontFamily: serif_, fontSize: CARD_TEXT, lineHeight: 1.6, color: BODY }}>
           {town.prose}
         </p>
         {/* The brief's final line fades out (deliberate incompleteness — the
             rest lives in the dossier the visitor forges). */}
-        <p className="sf-landing-prose-fade" style={{ margin: '0 0 14px', fontFamily: serif_, fontStyle: 'italic', fontSize: FS.lg, lineHeight: 1.6, color: SECOND }}>
+        <p className="sf-landing-prose-fade" style={{ margin: '0 0 14px', fontFamily: serif_, fontStyle: 'italic', fontSize: CARD_TEXT, lineHeight: 1.6, color: SECOND }}>
           {curly(town.pressure)}
         </p>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -241,7 +243,7 @@ export function MiniDossierCard({ onNavigate }) {
                   color: hook.tone === 'success' ? INK : AMBER_DEEP,
                 }}>{hook.kind}</span>
               </div>
-              <span style={{ fontFamily: serif_, fontSize: FS['14'], lineHeight: 1.5, color: BODY }}>
+              <span style={{ fontFamily: serif_, fontSize: CARD_TEXT, lineHeight: 1.5, color: BODY }}>
                 {hook.lead && <strong style={{ color: SECOND }}>{hook.lead}</strong>}
                 {hook.rest || hook.text}
               </span>
@@ -314,9 +316,9 @@ export function VoiceCards() {
   const facts = tl('voice.asForged') || [];
   return (
     // THE TWO TEXTS SIDE BY SIDE ON THE PAPER, A HAIRLINE BETWEEN THEM (CURES LOOK 4, (h1)(e)): `.sf-home-voice`, siteLate.css.
-    <div className="sf-home-voice" style={{ maxWidth: 960, margin: `${SP.xl}px auto 0` }}>
+    <div className="sf-home-voice" style={{ margin: `${SP.xl}px 0 0` }}>
       {/* AS FORGED: the fixture's own facts, in plain words. One label ("As forged"), ruled line 18. */}
-      <div style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
           <span data-label-words="" style={LABEL_WORDS}>{tl('voice.rawTag')}</span>
         </div>
@@ -326,14 +328,14 @@ export function VoiceCards() {
       </div>
       {/* NARRATED: stock prose, owner-sanctioned, grounded exclusively in the receipts at left. On the sheet, no frame
           (its violet border left with the cards, CURES LOOK 4 (h1)(a)). */}
-      <div style={{ padding: '18px 20px' }}>
+      <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
           <StateLabel kind="narrated" />
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: MONO, fontSize: FS['14'], color: SLATE_DEEP }}>
             {tl('voice.credit')}
           </span>
         </div>
-        <p style={{ margin: 0, fontFamily: serif_, fontStyle: 'italic', fontSize: FS.lg, lineHeight: 1.7, color: BODY }}>
+        <p style={{ margin: 0, fontFamily: serif_, fontStyle: 'italic', fontSize: CARD_TEXT, lineHeight: 1.7, color: BODY }}>
           {fixture.voice.narrated}
         </p>
       </div>
@@ -393,7 +395,7 @@ export function AdvanceTimeCard() {
                   <Chip>{entry.week}</Chip>
                   <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>{entry.headline}</span>
                 </div>
-                <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>
+                <span style={{ fontFamily: serif_, fontSize: CARD_TEXT, lineHeight: 1.5, color: BODY }}>
                   {curly(entry.text)}
                 </span>
               </div>
@@ -426,7 +428,7 @@ export function RealmMapCard() {
   const fallbackPos = [{ top: '52%', left: '38%' }, { top: '22%', left: '60%' }, { top: '70%', left: '64%' }];
   return (
     <div style={{
-      maxWidth: 1080, margin: `${SP.xl + SP.md}px auto 0`, overflow: 'hidden',
+      margin: `${SP.xl + SP.md}px 0 0`, overflow: 'hidden',
       display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
     }}>
       {/* Map half */}
@@ -482,7 +484,7 @@ export function RealmMapCard() {
         </div>
       </div>
       {/* Chronicle half */}
-      <div style={{ padding: '20px 22px', borderLeft: `1px solid ${BORDER}` }}>
+      <div className="sf-home-chronicle">
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.sm, marginBottom: SP.md }}>
           <span style={{ fontFamily: serif_, fontSize: FS['18'], fontWeight: 600, color: INK }}>{tl('realm.chronicleTitle')}</span>
         </div>
@@ -502,7 +504,7 @@ export function RealmMapCard() {
                 <Chip>{entry.kind}</Chip>
                 <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>{entry.week}</span>
               </div>
-              <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>{curly(entry.text)}</span>
+              <span style={{ fontFamily: serif_, fontSize: CARD_TEXT, lineHeight: 1.5, color: BODY }}>{curly(entry.text)}</span>
             </div>
           ))}
         </div>

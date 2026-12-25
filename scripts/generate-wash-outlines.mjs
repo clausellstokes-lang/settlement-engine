@@ -157,13 +157,17 @@ export const SETTINGS = Object.freeze({
     // A SHEET DEALT AGAIN (PAPER 8, (5); the twenty-third chair's Z-34 point 8): the first and the fourth sheets' feet read
     // 224 and 257 px straight by the paper lane's measure; each takes the n-th deal of its outline's number, the first that
     // reads under 200 (123 and 173 px). Its inward reach keeps its own number; the other two sheets keep theirs.
-    dealt: Object.freeze({ forge: 3, commons: 2 }),
+    // Dealt once more at the one paper's widths (the owner, 2026-12-25: 1040, 1229 and 1480 px where the sheet was 1152): read at 1440,
+    // 1920 and 2560, the first's longest run is 176, 155 and 207 px, the fourth's 135, 158 and 154.
+    dealt: Object.freeze({ forge: 6, commons: 3 }),
     // A FOOT OF ITS OWN (LAST CHECKS 1): the outline's noise lies from the sheet's head, so the sheet's height, which its words
     // make, picks the stretch its foot falls on: the fourth sheet's foot read 160 to 276 px by the height alone, and no deal of
     // eight stayed under 200 at every height. Its foot is measured up from the paper's own foot by the n-th deal of a number of
     // its own (src/design/paperEdge.js, `foot`), the 6th, which reads 117 px at the most, at every height; its head and sides
     // keep their number.
-    footOf: Object.freeze({ commons: 6 }),
+    // Joined with the one paper's widths, the first sheet's foot still read 207 px and the second's 261 px at 2560: each takes a foot of
+    // its own too, the 3rd and the 2nd deal, which read 148 and 182 px at the most at 1440, 1920 and 2560.
+    footOf: Object.freeze({ forge: 3, voice: 2, commons: 6 }),
   }),
   // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2): the four strips of edge, one a side, written into every page's file
   // (`every`) as `--paper-strip-l`, `-r`, `-t` and `-b`, from the one recipe. A page shifts each along its side by its own

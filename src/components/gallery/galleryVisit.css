@@ -180,10 +180,13 @@
 @media (max-width: 600px) {
   .gv-gone__wash { --gone-dx: calc((100vw - 100%) / 2); }
   /* the page's own box (which clips the paper's side bands, siteGrammar.css `.sg.gv-gone`) stood inside main's side padding, so it clipped
-     the paper at 12 px in from each side: it spans the window now, its padding holding every word where it stood (both derived from the
-     width main's content leaves, copying no number) */
-  .sg.gv-gone { margin-inline: calc((100% - 100vw) / 2); padding-inline: calc((100vw - 100%) / 2); }
+     the paper at 12 px in from each side: it spans the window now (derived from the width main's content leaves, copying no number), and
+     its words start as far from the window's edge as every other page's (the owner, 2026-12-25) */
+  .sg.gv-gone { margin-inline: calc((100% - 100vw) / 2); padding-inline: 0; }
 }
+/* THE ONE PAPER'S WIDTH in a window narrower than the paper (the owner, 2026-12-25): this box stood inside main's side room and the
+   grammar's own, so the paper was twice as far from the window's edge as every other page's. It takes main's room (24 px, App.jsx) for its own. */
+@media (min-width: 640px) { .sg.gv-gone { margin-inline: calc(0px - var(--space-6)); padding-inline: var(--space-6); } }
 .gv-gone__wash::before {
   left: calc(0px - var(--gone-dl) - var(--gone-dx, 0px)); right: calc(0px - var(--gone-dr) - var(--gone-dx, 0px));
   -webkit-mask: none;
@@ -198,7 +201,7 @@
 }
 .sg.gv-gone .gv-gone__sheet { max-width: none; background: transparent; }
 .gv-gone__ground::after { background: color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 35%, transparent); }
-.sg .gv-gone__title, .gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 32px; line-height: 1.2; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
-@media (max-width: 600px) { .sg .gv-gone__title, .gv-gone__title { font-size: 28px; } } /* the size of every page's heading (the second pass, row 1048) */
-.sg .gv-gone__line, .gv-gone__line { margin: calc(0px - var(--space-3)) 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; color: var(--oc-ink-body, #4A3B22); }
+.sg .gv-gone__title, .gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: calc(2 * var(--sg-text)); line-height: 1.2; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+@media (max-width: 600px) { .sg .gv-gone__title, .gv-gone__title { font-size: calc(1.75 * var(--sg-text)); } } /* the size of every page's heading (the second pass, row 1048) */
+.sg .gv-gone__line, .gv-gone__line { margin: calc(0px - var(--space-3)) 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: var(--sg-text); line-height: 1.55; color: var(--oc-ink-body, #4A3B22); }
 .gv-gone__acts { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }

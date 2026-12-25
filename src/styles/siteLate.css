@@ -288,13 +288,17 @@
    (the forge, the voice, the Realm, the commons) lays its content on ONE sheet of the page's paper (`--sem-page-bg`),
    dissolving into the scene's veil along Home's own outline (`home`, generated: src/styles/wash/wash-home.css, read on
    the lower part's root as a wash page reads its own). The scene's veil stays around the sheet; inside a sheet no card,
-   frame, fill or shadow. The sheet narrows so that its bands stay inside the scene at every width. */
+   frame, fill or shadow.
+   THE LAW OF SPACE (the owner, 2026-12-25): the sheet is the one paper of every page and its words grow with it, by the same two
+   lengths as siteWash.css `--frame-max` and siteGrammar.css `--sg-text`, written here because this page loads neither sheet; in a
+   window narrower than the paper its torn sides run past the window and are cut there, as every page's are. */
+.page-wash[data-wash="home"] { --frame-max: clamp(1040px, 64vw, 1480px); --sg-text: clamp(1rem, 0.741rem + 0.357vw, 1.3125rem); overflow-x: clip; }
 .sf-home-sheet {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
   width: 100%;
-  max-width: min(1152px, calc(100% + 48px - var(--wash-dl) - var(--wash-dr)));
+  max-width: var(--frame-max);
   margin: 20px auto 0;
   padding: 32px 36px;
 }
@@ -352,15 +356,20 @@
 /* (h1)(e) THE VOICE: the two texts side by side on the paper, a hairline between them; one under the other, the hairline between
    them, where the sheet is too narrow for two. */
 .sf-home-sheet { container-type: inline-size; }
-.sf-home-voice { display: grid; grid-template-columns: 1fr 1fr; }
-.sf-home-voice > * + * { border-left: 1px solid var(--oc-ink-hairline); }
+.sf-home-voice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sf-home-voice > * { padding: 18px 20px 18px 0; }
+.sf-home-voice > * + * { padding: 18px 0 18px 20px; border-left: 1px solid var(--oc-ink-hairline); }
 @container (max-width: 700px) {
   .sf-home-voice { grid-template-columns: 1fr; }
+  .sf-home-voice > *, .sf-home-voice > * + * { padding: 18px 0; }
   .sf-home-voice > * + * { border-left: 0; border-top: 1px solid var(--oc-ink-hairline); }
 }
+/* THE REALM'S CHRONICLE beside its map, a hairline between them; under the map, from the paper's own edge, where two columns of 340 px do not fit. */
+.sf-home-chronicle { padding: 20px 0; }
+@container (min-width: 680px) { .sf-home-chronicle { padding: 20px 0 20px 22px; border-left: 1px solid var(--oc-ink-hairline); } }
 /* (h1)(f) THE SAMPLE SETTLEMENTS ON THE LANDING (FoundingWorlds' landing face alone; /create untouched): the three listings on the
    paper, a hairline between the columns; one under the other, the hairline across, where the sheet is too narrow for three. */
-.sf-home-listings { display: grid; grid-template-columns: repeat(3, 1fr); }
+.sf-home-listings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sf-home-listings > * { padding: 0 var(--space-5); }
 .sf-home-listings > :first-child { padding-left: 0; }
 .sf-home-listings > :last-child { padding-right: 0; }

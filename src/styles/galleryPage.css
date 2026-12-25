@@ -49,7 +49,7 @@
 .sg .gx-cap { text-transform: capitalize; }
 .sg .gx-count { margin: 0 0 var(--space-4); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
 .sg .gx-count:focus { outline: 2px solid var(--sf-focus); outline-offset: 2px; }
-.sg .gx-results { min-width: 0; }
+.sg .gx-results { min-width: 0; --gx-pic-h: clamp(120px, 8.3vw, 200px); } /* a listing's picture grows with the paper, so it keeps its form (120 px high at 1440) */
 .sg .gx-results .sg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-7); } /* no box parts the listings: rows 48 px, columns 32 px (GALLERY 12) */
 .sg .gx-results .sg-notice { max-width: none; }
 .sg .gx-notice-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
@@ -71,10 +71,10 @@
 .sg .gx-card h3 { margin: 0; overflow-wrap: anywhere; }
 .sg .gx-card p { margin: 0; }
 .sg .gx-card .sg-card-meta { margin: 0; }
-.sg .gx-card .gx-nopic { display: flex; align-items: center; justify-content: center; height: 120px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
+.sg .gx-card .gx-nopic { display: flex; align-items: center; justify-content: center; height: var(--gx-pic-h); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
 .sg .gx-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
-.sg .gx-summary { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); overflow-wrap: anywhere; }
-.sg .gx-desc { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body);
+.sg .gx-summary { font-family: 'Lora', Georgia, serif; font-size: max(16px, calc(0.9 * var(--sg-text))); line-height: 1.5; color: var(--oc-ink-body); overflow-wrap: anywhere; }
+.sg .gx-desc { font-family: 'Lora', Georgia, serif; font-size: max(16px, calc(0.9 * var(--sg-text))); line-height: 1.5; color: var(--oc-ink-body);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .sg .gx-desc > * { margin: 0; }
 /* the foot holds one row at every width: the vote and 'Copy link' keep their width, 'Copy link' at the right end */
@@ -86,7 +86,7 @@
 .sg .gx-card .gx-foot .lk-act { flex: none; }
 .sg .gx-card .gx-foot .lk-act__words { color: var(--oc-ink-body); text-decoration: underline 1px; text-underline-offset: 0.15em; } /* a shared map's View and Import, in the form of a settlement's Share */
 /* the placeholder while the list loads: the same form, the plate's ring standing empty at the picture's height */
-.sg .gx-ph .gx-ph-pic { height: 120px; }
+.sg .gx-ph .gx-ph-pic { height: var(--gx-pic-h); }
 .sg .gx-nocase { text-transform: none; }
 .sg .gx-vote .gx-vote-n { font-weight: 400; }
 .sg .gx-vote[aria-pressed="true"] .gx-vote-n { text-decoration: underline 2px; text-underline-offset: 3px; }
@@ -97,6 +97,7 @@
   .sg .gx-phonefilters > summary { list-style: none; display: inline-flex; }
   .sg .gx-phonefilters > summary::-webkit-details-marker { display: none; }
   .sg .gx-phonefilters[open] > summary { margin-bottom: var(--space-4); }
+  .sg .gx-results { --gx-pic-h: clamp(120px, 26vw, 220px); }
   .sg .gx-results .sg-cards { grid-template-columns: 1fr; gap: var(--space-7); } /* one column: listings 32 px apart (the chair, 22:49 UTC) */
 }
 @media (max-width: 600px) {

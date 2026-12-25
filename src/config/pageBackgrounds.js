@@ -188,8 +188,8 @@ export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hu
 /** The widths of a sheet: `working`, the one paper of every page (its width is styles/siteWash.css `--frame-max`), and `dossier`, a
  *  settlement's page, whose paper is the dossier's own and whose box is its host's (styles/siteWash.css, section 6).
  *  THE OWNER, 2026-12-25: "I want every page to have that wider paper view (with the exception of the dossier which is appropriate for its
- *  tasks)". It ends the rule of 2026-12-19 for narrow and wide pages: a page that is read sets its text in columns instead
- *  (styles/siteGrammar.css, THE LAW OF SPACE). Held on the site by e2e/page-widths-rule.spec.js. */
+ *  tasks)". It ends the rule of 2026-12-19 for narrow and wide pages: on every page a line runs the paper's full length
+ *  (styles/siteGrammar.css, THE LAW OF SPACE). Held on the site by e2e/every-page-uses-its-paper.spec.js. */
 export const WASH_WIDTHS = Object.freeze(['working', 'dossier']);
 
 /**

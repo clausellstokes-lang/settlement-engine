@@ -35,7 +35,8 @@ export default function PageHeader({
       display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between',
       gap: SP.lg, flexWrap: 'wrap', marginBottom: SP.xl,
     }}>
-      <div style={{ maxWidth: 660, minWidth: 0 }}>
+      {/* the title and its line run to the paper's end, or to the controls beside them */}
+      <div style={{ flex: '1 1 340px', minWidth: 0 }}>
         {eyebrow && (
           <div style={{
             fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800,

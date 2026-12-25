@@ -23,7 +23,8 @@ export function shortLines(paperSel) {
     const texts = [];
     for (const el of paper.querySelectorAll('*')) {
       const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-      const pic = /^(IMG|SVG|svg|CANVAS|VIDEO|INPUT|SELECT|TEXTAREA|BUTTON)$/.test(el.tagName);
+      // a table's cell stands beside its neighbour whatever it holds: a drawn tick is no text
+      const pic = /^(IMG|SVG|svg|CANVAS|VIDEO|INPUT|SELECT|TEXTAREA|BUTTON|TD|TH)$/.test(el.tagName);
       if (!own && !pic) continue;
       const r = el.getBoundingClientRect();
       if (r.width < 2 || r.height < 2 || !vis(el)) continue;
