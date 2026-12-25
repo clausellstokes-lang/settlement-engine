@@ -14,10 +14,10 @@
  *
  * @enforced-by tests/domain/display/houseNamesSeam.test.js
  */
-/** A phrase as its writer stores it, and its one line in a town of the culture. @param {RegExp} re @param {string} text */
-const twin = (re, text) => Object.freeze({ re, lines: Object.freeze([Object.freeze({ text })]) });
-/** A fragment, the word of a place that has wards, and the one of a smaller place (round 2 of 2026-12-25, road.md class 3). @param {RegExp} re @param {string} text @param {string} small */
-const atSize = (re, text, small) => Object.freeze({ re, lines: Object.freeze([Object.freeze({ text, needs: Object.freeze(['tier: ≥ town']) }), Object.freeze({ text: small, twinOf: text })]) });
+/** A phrase as its writer stores it, and its one line in a town of the culture; where the line is the word of a place that has wards, `small` is the one of a
+ * smaller place (round 2 of 2026-12-25, road.md class 3). @param {RegExp} re @param {string} text @param {string} [small] */
+const twin = (re, text, small) => Object.freeze({ re, lines: Object.freeze(small
+  ? [Object.freeze({ text, needs: Object.freeze(['tier: ≥ town']) }), Object.freeze({ text: small, twinOf: text })] : [Object.freeze({ text })]) });
 
 /** @type {Readonly<Record<string, ReadonlyArray<import('../domain/display/churchLinesElsewhere.js').PhraseTwin>>>} */
 export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
@@ -272,9 +272,9 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bbound village\b/g, 'village bound in tribute'),
     twin(/\bBound village\b/g, 'Village bound in tribute'),
     // Town council
-    atSize(/\bA council of prominent citizens\b/g, 'A council of the ward heads', 'A council of the elders'),
-    atSize(/\bA loose council of leading citizens\b/g, 'A loose council of the ward heads', 'A loose council of the elders'),
-    atSize(/\bThe town's notables gather\b/g, 'The ward heads gather', 'The elders gather'),
+    twin(/\bA council of prominent citizens\b/g, 'A council of the ward heads', 'A council of the elders'),
+    twin(/\bA loose council of leading citizens\b/g, 'A loose council of the ward heads', 'A loose council of the elders'),
+    twin(/\bThe town's notables gather\b/g, 'The ward heads gather', 'The elders gather'),
     twin(/\bMarket charter\b/g, 'Market stalls'),
     twin(/\bthe charter, rolls, and civic archive\b/g, 'the painted rolls and the town\'s records'),
     twin(/\bThe charter, rolls, and civic archive\b/g, 'The painted rolls and the town\'s records'),

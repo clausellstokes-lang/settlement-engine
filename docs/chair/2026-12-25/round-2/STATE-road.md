@@ -39,7 +39,7 @@ The question stands in `institutionDescShown.js`, through `src/domain/display/de
    arrival is said by them at the print (`placeLines.js`). Births stand to the letter: at every one the two agree. The mills' plural is cured at the print alone.
    Left: the bells over one church, since one church can have several.
 5. Cured by the one reader (above). The pages read it, a stored toll chain and "Central trade hub" leave the page with the road (`chainStandingOf`,
-   `strengthsShown.js`), and a landing proves the river's fish on a river and none where the water is gone (`houseInputAtHand.js`).
+   `strengthsShown.js`), and a landing proves the river's fish on any river, the sea's fishing grounds at the sea, and none where the water is gone (`houseInputAtHand.js`).
    Narrower than the list in one point: river fish and sea fishing stay by a road, since the forge itself gives them there; they go where no road reaches.
 6. Cured (`tollTaken.js`, asked by the income, by the chain and by the page). A hub where nobody takes a toll runs no toll chain. The row opens on a river, at a port
    and over a pass wherever a toll is taken, with the figure the toll row had. Rows at docks stand as they were.
@@ -49,6 +49,7 @@ The question stands in `institutionDescShown.js`, through `src/domain/display/de
 ## What moved in a birth
 Laid beside the start commit with r1-wealth merged: the records are the same letter for letter but where a toll row opens or a toll chain closes (class 6).
 There the shares are laid by the one reckoner, and a want that aimed at the toll chain aims at another thing. No draw is added or taken.
+The same holds over the corpus of the golden master: every row that moves is one of those two, and nothing else in it moves.
 
 ## Lines changed in files of other lanes
 `src/data/houseNameLinesByCulture.js` (the council's notables and the ward heads), `src/data/dailyLife/dawnWork.js` (one line), `src/domain/display/tradeListDisplay.js` and
@@ -169,5 +170,29 @@ In `src/generators/economy/economicState.js`:
 - A toll row that opens weighs what the toll row of a crossroads weighs.
 - Camels leave the list of what is needed where the land is no desert.
 
+## Tests set to a new truth (each with its reason beside it)
+- `tests/domain/display/institutionDescShown.test.js`: one customs line, since the pair asks for goods by water.
+- `tests/copy/houseDescBritish.test.js`: the walk reads each house in a town as it lies, by a river and by the sea too.
+- `tests/domain/faultsBirth.test.js`: a landing on a river proves the river's fish, not the sea's fishing grounds.
+- `tests/domain/coherence/pageCensusFindings.test.js`, `tests/domain/coherence/slipsEconomyWords.test.js`: fishing grounds count at the sea alone, so the made towns lie there.
+- `tests/domain/resourceSites.test.js`: the planted crossroads lies where roads cross; on hills the ship timber shows the tie to the sea, since the fishing grounds have no site there.
+- `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`: one line number in a citation.
+
+## The built site
+`vite.config.js :: FIRSTPAINT2_LAZY_DOMAIN` pins `facts/tollTaken.js`, `display/standsToday.js` and `display/moodOfPlace.js` beside the facts they ask.
+Without the three pins two chunks import each other and the built site does not start; no unit test sees it, `node scripts/boot-smoke.mjs --dist dist` does.
+
 ## What is red, and why
-(to be filled after the run)
+Read against a copy of the start commit with r1-wealth and join-7 merged in and nothing of this lane. Every test below is red there too.
+- The recorded goldens: `generator-golden-master.json` and those that read it (`generatorGoldenMaster`, `pipelinePinnedMode`, `pipelinePinnedChoosers`, `dmLayerGoldenIsolation`,
+  `powerEconomyFreshness`, `rosterFinalUnderHeldRoster`, `nameHeldThroughAssembly`, `institutionBudgetPromise`, `x46NpcBand`) and `dossier-prose-manifest-golden.json`. Not recorded anew.
+  This lane moves a row of the first in class 6 alone: a toll chain closes where nobody takes a toll (a town by a river or at a port, whose income rows stay
+  figure for figure), or the toll row opens over a pass (the shares are laid anew). It moves words alone in the second.
+- The registers that only shrink. Not edited. This lane adds to what they read: `presumptionClasses` (the keys of `institutionDescNeeds.js` repeat the tables' lines, the plain
+  lines beside them, the lines of `placeLines.js`, `institutionDescPlain.js`), `stablePickIds` (dawn_work, craft C1), `factLayers` (two lines: the port on a river in
+  `groundsStanding.js`, held equal to the forge by its test; the toll row in `economicState.js`).
+- Red for other lanes' lines alone: `proseWiringCensus`, `proseComposed`, `proseNumerics`, `proseEntryContradiction`, `proseMoveGrammar`, `proseWaveGate`, `proseCorpusBytes`,
+  `proseDrawnAnchors`, `samenessCensus`, `samenessHideable`, `observedShapeReaders`, `presumedThings`, `ruinFilterRoster`, `sovereigntyLightingContract`, `tuningRegister`,
+  `sourceCitationIntegrity` (arm 2), `domainAnyCastBaseline`, `contractTestAntiVacuity`, `seedLoopTotality`, `siteCoherenceRatchet`, `spBandFamilies`, `appVoice`,
+  `settlementMapSurfaceAllowlist`, `pageClashCensus` (the pages print less than its register), `titleKeyDoor127`, `generationForkRegistry`, `generationForkCensus`, `mergeLadderHeldKeys`,
+  `powerKindNameReads`, `pdfCureIncomeMixServed`, `editWorldFactResources`, `worldFactRederive`, `faultsNeed`, `bar4HousesPresumptions` (d), `finalRecordCensus`, `institutionsInverted`.
