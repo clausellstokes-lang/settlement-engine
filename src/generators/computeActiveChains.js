@@ -24,7 +24,7 @@ import {customDeps} from '../lib/dependencyEngine.js';
 import '../lib/prebuiltResourceChains.js';
 import { compareCodepoint } from '../domain/deterministicSort.js';
 import { PASSING_TRADE } from '../data/passingTrade.js';
-import { passingHousesOf } from '../domain/facts/chainCarrier.js';
+import { passingHousesOf } from '../domain/facts/passingHere.js';
 import { getActiveRng } from '../kernel/rngContext.js';
 import { createPRNG } from '../kernel/prng.js';
 // The food-surplus gate is read from its home, not through economy/foodBalance.js's re-export: that
@@ -137,7 +137,7 @@ const _INCOME_TO_CHAINS = {
 /**
  * THE DRAW OF A PASSING TRADE (the owner's word 194: goods that pass through "are randomly rolled and only happen if there
  * are the appropriate market institutions"). The chance by how many institutions that trade or carry the ware stand here
- * (`domain/facts/chainCarrier.js :: passingHousesOf`): none never, one a half, two three quarters, three or more nine in ten.
+ * (`domain/facts/passingHere.js :: passingHousesOf`): none never, one a half, two three quarters, three or more nine in ten.
  */
 export const PASSING_CHANCE = Object.freeze([0, 0.5, 0.75, 0.9]);
 /**

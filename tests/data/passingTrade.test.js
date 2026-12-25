@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { SUPPLY_CHAIN_NEEDS } from '../../src/data/supplyChainData.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { NOT_WARES, PASSING_TRADE } from '../../src/data/passingTrade.js';
-import { passingHousesOf, passingTradeOf } from '../../src/domain/facts/chainCarrier.js';
+import { passingHousesOf, passingTradeOf } from '../../src/domain/facts/passingHere.js';
 import { institutionMatchesProcessor } from '../../src/domain/institutions/processorMatch.js';
 
 const flagged = Object.values(SUPPLY_CHAIN_NEEDS).flatMap((need) => need.chains).filter((c) => c.entrepot === true);

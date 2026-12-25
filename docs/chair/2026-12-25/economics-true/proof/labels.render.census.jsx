@@ -53,7 +53,7 @@ const found = [];
 for (const row of PLAN) {
   test(row.seed, async () => {
     if (!ready) { await loadGenerationLawPayloads(); ready = true; }
-    let town = generateSettlementPipeline(configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed: row.seed, customContent: {} });
+    let town = generateSettlementPipeline(row.plain ? birthConfig({ ...DEFAULT_CONFIG, settType: row.size }) : configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed: row.seed, customContent: {} });
     town = withPublicProse(town, composePublicProse(town));
     mocks.store = storeFor(town, vi.fn);
     const { container } = render(<OutputContainer settlement={town} />);

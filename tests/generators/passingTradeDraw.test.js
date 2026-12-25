@@ -10,7 +10,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { tradeListsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
-import { passingHousesOf } from '../../src/domain/facts/chainCarrier.js';
+import { passingHousesOf } from '../../src/domain/facts/passingHere.js';
 import { PASSING_TRADE } from '../../src/data/passingTrade.js';
 
 const houses = (...names) => names.map((name) => ({ name }));

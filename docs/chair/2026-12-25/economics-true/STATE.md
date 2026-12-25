@@ -1,138 +1,187 @@
 # ECONOMICS NAMES ONLY WHAT THE SETTLEMENT REALLY HAS: STATE
 
-Lane: `lane/economics-true-2026-12-25`, from `lane/coherence-2026-12-24` at 70f48e47.
-The base is now `lane/coherence-2026-12-24` at e604dbd5d4, merged in. Step 1 (E1 to E6, E7 a to c) is written and wired; step 2 (E7 d, the draw)
-is written, see "The draw". Still open: the comparison of the reds with the base, the proof at full size, the breaker agent.
+Lane: `lane/economics-true-2026-12-25`. Base: `lane/coherence-2026-12-24` at e604dbd5d4, merged in. Two builders worked on it, one after the other.
+E1 to E7 stand. A second reader broke the work twice; what it found is cured or listed under "For the chair".
 
-## What stands, and which checks ran
-- `npm run typecheck:ratchet` (167, ceiling 167) and `npm run typecheck:domain:strict` (1113, ceiling 1113) passed on the wired
-  code. One later edit (`magicMeasuresApart.js`, three lines) was not in that run; the push hook runs both again, and the lint.
-- eslint over the changed files: no error (the `.census.jsx` file is not covered by the configuration, like those in `scripts/census`).
-- `tests/data/passingTrade.test.js`, `tests/domain/display/outputKinds.test.js`, `tests/domain/display/chainsOnPage.test.js`: new, all pass.
-- The wide sweep (the 505 test files that name a touched module) was STOPPED part way. See "Red".
+## What stands, rule by rule
+- E1: `src/data/townOffers.js`: about 95 families (`services`, `labels`, and `at`: a row that sells more at one institution than its name says, "Lodging" at a
+  coaching inn is beds, meals and stabling) and `WARES`. `outputKindOf(name)` -> ware, service or null. The census holds the chains, the resources, the goods
+  catalogue, the maker's panel and the exports the forge files.
+- E2: a service stands on a card, a service card, the exports, the goods traded with neighbours, the PDF and the journal only where Services sells it to that page's
+  readers (`tradeListDisplay.js :: withMagicRule / magicalGoodOfferedHere`, `economicsCrisisMarks.js :: serviceOutputsOnCard`). It carries the name Services gives it here.
+- E3: `economicsCrisisMarks.js :: chainOutputsOnCard` falls back to `soldByInstitutions`; nothing sold, no line. A card at work on used-up ground names what it still
+  yields; "Normally yields" names nothing that is still on offer.
+- E5: `src/domain/display/chainsOnPage.js :: chainsOnPage(record)`, the one list of chains, on `tradeListDisplay.js :: chainStandingOf` (house, own, bought, passes, off). Read by
+  the page (cards, count, filters), the PDF, the journal, daily life, the magic notes, the desks and `aiGrounding.js`. A chain left off hands its income share to the first
+  chain that stays with one of its institutions (`incomeSharesOnPage`), else the Income Sources tell it.
+- E6: the needs line asks the printed names, on the page and in the PDF.
+- E7 a to c: `src/data/passingTrade.js` (trades, makes, neither, wares, bought, from, arcane) and `src/domain/facts/passingHere.js ::
+  passingHousesOf, passingTradeOf, makersGoodsOf` (a leaf of its own: `chainCarrier.js` is on the first page and stays as it was).
+  A ware a maker here works from what is brought in (`from`: metalworkers with precious metals, a vintner with grapes, a furrier with raw furs), or that another chain at work
+  here makes, is made here and never told as passing. Contraband is never told as made here.
+- E7 d: `computeActiveChains.js :: passingTradeDrawn(seed, chain id, institutions)`: `createPRNG(seed).fork('passingTrade.<chain id>')` against 0, 1/2, 3/4, 9/10 for 0, 1, 2, 3 or more
+  right institutions. The roll is fixed for the settlement, so one more right institution can open a trade and never close one. The right institutions open the trade by themselves
+  (before, one of the chain's own had to stand as well: furs needed a hunter). Where it does not pass the record says `entrepot: false` and only makers keep the chain.
+  `seatPassingWares`, last of all in `generateSettlementPipeline.js`, files each ware by its own name on the record's exports, so the maker can take it off, it takes no place from
+  a good made here, and no income moves. `src/domain/worldPulse/{institutionLifecycle,resourceDynamicsKernel}.js` hand in the settlement's `_seed`, so the world's later turns answer the same.
+- The maker's choice wins: `makersGoodsOf` reads the edits of a settlement and the choices made before the forging.
 
-### By rule
-- E1: `src/data/townOffers.js`: `OFFER_FAMILIES` grown by about 80 service families, a `WARES` list, `outputKindOf(name)` -> ware, service or null.
-- E2: `tradeListDisplay.js :: magicalGoodOfferedHere / withMagicRule / chainOutputsShown` ask the families for every service. A good
-  the maker added to the exports is never struck (`addedByMaker`). Service cards: `economicsCrisisMarks.js :: serviceOutputsOnCard`.
-  Goods traded with neighbours: `economicsView.js :: neighbourLinksShown`, and the same rule in the PDF's `EconomicsTrade.jsx`.
-- E3: `economicsCrisisMarks.js :: chainOutputsOnCard` falls back to `soldByInstitutions` (the Services rows of the card's own houses); empty means no line.
-  The old guard "the magic rule never empties a card" is gone.
-- E5: new `src/domain/display/chainsOnPage.js :: chainsOnPage(record)`, the one list of chains. It rests on
-  `tradeListDisplay.js :: chainStandingOf` (house, own, passes, bought, off). Read by the Economics page (cards, count, filters), the PDF
-  (view model, `EconomicsTrade.jsx`), the journal, daily life, the magic notes, the general desk, `magicMeasuresApart.js`.
-  A left-out chain's income share is told by `incomeSharesOnPage` on the first staying chain with one of the same houses, else by Income Sources.
-- E6: the page's and the PDF's needs line and section conditions ask `neededNamesOf`. The search over whole dossiers is written, not yet run at size.
-- E7 a to c: new `src/data/passingTrade.js` (the table: trades, makes, neither, wares, bought, arcane) and
-  `src/domain/facts/chainCarrier.js :: passingHousesOf, passingTradeOf`. Passing wares are added to the Exports with "(transit)" at the printing.
+Files touched outside the order's list, each for one rule: `aiGrounding.js` (E5), the two `worldPulse` callers and `generateSettlementPipeline.js` (E7 d),
+`vite.config.js` (one name in the list of what stays off the first page; the built first page is 1142673 bytes before and after), `domain/display/magicMeasuresApart.js`,
+`dailyLifeLogic.js`, `generalDeskRead.js`, `magicView.js` (E5). `dossierSearch.js` lists no supply chain of Economics, so it needed nothing.
 
-### Measured
-- Stored records before the work, 504 settlements x calm, famine, siege (1512): entrepot chains read as off: magical_goods 123, furs_north 24,
-  wine_spirits 15, smuggling 6. Passing: camel_caravan 143, furs_north 153, luxury_goods 327, magical_goods 159, silk 333, smuggling 262, spices 420, wine 315.
-  Every other chain on absent ground works on a substitute.
-- A small run of `proof/measure.mjs --each 8` (48 settlements x 3): passing goods with no right house 0, chains standing on nothing 0, left off the page 12
-  (all magical_goods). It also gave 31 service names not on Services: those were the judge's own fault (it did not know the rows of `DERIVED_OFFERS`).
-  The judge is mended but NOT run again. The new test asserts 0 over 12 settlements for both audiences.
-- `friday-game` (`proof/cards.mjs`), before -> after:
-  - scroll scribe (Magical Items & Enchanting, Transit): Armour warding, Magical item market, Weapon enchantment -> the card is gone
-  - street gang: Contract killing, Guild protection, Information brokerage -> Petty crime
-  - taverns: Lodging, Meals and drink, Stabling -> Lodging, Meals and drink
-  - caravaneer's post: Escorted caravan, Overland cargo transport, Pack animal hire -> Escorted caravan, Overland cargo transport, Route intelligence;
-    storage: Cargo handling, Goods storage -> Goods storage; camels (Transit): Overland freight revenue -> Camel leather, Camel wool, Draft camels
-  - temples: Education (basic), Poor relief, Religious services -> Religious services; barracks: Defence services, Weapons training -> Defence services
-  - Needed: nothing printed (one unnamed need in the raw list)
+## The proof
+504 settlements of six sizes, each calm, in a famine and under a siege: 1512 records. Before = e604dbd5d4.
+| | before | now |
+|---|---|---|
+| services on Economics that Services does not list (each audience) | 11083 | 0 |
+| records with such a service | 1066 | 0 |
+| chains on nothing the place has, buys or carries through | 168 | 0 |
+| passing goods without a right market institution | 168 | 0 |
+| "Needed, and not brought in" with nothing behind it | 14 | 0 |
+| export names in neither kind | not counted | 0 |
 
-## Half done, and in which files
-- `docs/chair/2026-12-25/economics-true/proof/`: `measure.mjs` (numbers), `cards.mjs` (one settlement's cards), `labels.mjs` with
-  `labels.render.census.jsx` (E6). All three run; the full counts are not taken. `labels.mjs --each 1` found no bare label but that run predates
-  the last edit of its "label at the end" rule.
-- Not wired to `chainsOnPage`: `src/domain/aiGrounding.js :: groundingChains`, `economyStateProse.js :: weakUpstreamNoun` (no off or passing chain
-  has a weak feeder in the 1512, so it prints nothing wrong today), `src/pdf/lib/viewModelBodySlices.js` near line 307 (`activeChains` of the services slice).
-- `src/domain/dossier/dossierSearch*.js` (not this lane's) is to be read, to say here whether it lists chains by itself.
-- Pinned tests whose ground changed on purpose are not yet set to the new truth. Known by reading: `tests/domain/display/townOffers.test.js`
-  ("holds the ten families"). `tests/architecture/printedTradeListsRoute.test.js` (source strings: an audience is passed now) and the tests of the
-  old ruling 4 guard (`pdfCureMagicRule`) are to be looked at.
+How often each ware passes, of the 1512 (chains marked Transit). "Every" = each open trade runs, before the draw:
+| | before | every | drawn |
+|---|---|---|---|
+| spices | 216 | 420 | 352 |
+| silk | 333 | 333 | 267 |
+| luxury goods | 131 | 327 | 21 (elsewhere made here of goods brought in) |
+| wine | 330 | 315 | 168 (the same) |
+| contraband | 268 | 262 | 224 |
+| magic items | 282 | 159 | 123 |
+| furs | 124 | 153 | 168 (trading institutions alone now open it) |
+| camels | 143 | 143 | 68 |
+| salt | 0 | 0 | 297 (the same) |
 
-## Red
-The sweep was stopped; these files were red in it, on this tree. Checked on the untouched start tree and red there too:
-`generatorGoldenMaster` (1), `generalStateProseDesk` (2). NOT YET compared with the start tree:
-build/vendorPdfLazy (1), lint/observedShapeReaders.walker (8), components/dossierPhoneFloorAllViews (2), lint/writerReach.walker (10),
-lint/samenessHideable.walker (5), lint/proseNumerics (3), lint/sourceCitationIntegrity.walker (2), property/dossierProseManifest (4),
-generators/coherenceAgreeCures (3), property/editCorpusRatchet (6), lint/economyReadModelCoverage.walker (1), domain/corpusEcoTailGuards (13),
-domain/viabilityTruePage (20). Likely this lane's own: economyReadModelCoverage ("every economy reader is classified": the new reader is not in its list).
-The files after these in the sweep did not run.
+The chance. Of the trades open to a settlement (60 of each size): a town 2.1, of which 1.4 pass; a city 4.5, 3.4 pass; a metropolis 6.2, 5.2 pass; a village 0.15, 0.1 pass. By count of right
+institutions 115 of 217 passed with one, 176 of 213 with two, 318 of 353 with three or more. The start values do what the order asks; the builder would leave them. If a metropolis should feel less sure,
+eight in ten for three or more is the one to move.
 
-## Added by the second builder
-- `aiGrounding.js` reads the chains a page prints. `viewModelBodySlices.js` near line 307 hands on a list nobody reads: left as it is.
-  `economyStateProse.js :: weakUpstreamNoun` gets the page's chains through the desks. `src/domain/dossier/dossierSearch.js` lists no supply chain of
-  Economics (it lists the resource chains of the Resources page), so there is nothing to leave out there.
-- A service is named on a card as Services names it in this place: "Armed combat" where a culture has no gladiators (`chainOutputsOnCard`).
-- The maker's own choice of goods is read in one place, `chainCarrier.js :: makersGoodsOf`: the edits of a settlement and the choices made before the
-  forging. What they add is printed whatever the draw or Services says; what they take off does not pass.
-- "Brought in" keeps a card only where a maker of the ware stands (a trader with nothing passing makes nothing).
+Cards that lost their line, 41 more than before: a street gang, a veteran's lodge or a mercenary quarter whose institutions sell nothing on Services (22); a card a siege has stopped, whose institutions
+still sell all they sell, so "Normally yields" would name what is on offer (19: healing 12, alchemy 4, magic items 3).
 
-## The draw (E7 d)
-- `computeActiveChains.js :: passingTradeDrawn(seed, chainId, houses)`: `createPRNG(seed).fork('passingTrade.<chain id>')`, chance 0, 1/2, 3/4, 9/10 for
-  0, 1, 2, 3 or more right institutions (`PASSING_CHANCE`). The roll is fixed for the settlement, so one more right institution can only open a trade.
-- Asked only of a ware whose ground the settlement lacks, with no stand-in. The trading institutions now open the trade by themselves (furs pass through a
-  river town of merchant guilds with no hunter); before, one of the chain's own institutions had to stand as well.
-- Where the ware does not pass, its record says `entrepot: false` and only its makers keep the chain; a page prints it where what they work is brought in.
-- The forge's own seed is read from the active stream (a step runs on `<seed>::<step>`), since `economicState.js` is off limits; the two callers in
-  `src/domain/worldPulse` hand in the settlement's `_seed`. The new test holds the two to the same answer.
-- `tests/property/espionageRiderDormancyFence.test.js`: 9 of 9 on the base and 9 of 9 with the draw; its number did not move.
-- Test: `tests/generators/passingTradeDraw.test.js`.
+Labels with nothing behind them: `proof/labels.mjs`: 0 found over 204 whole settlements (every page of the
+dossier as its owner opens it, the PDF's text and the journal; a third calm, a third in a famine, a third under a siege). The search sees: `--seed friday-game` finds the empty
+needs line at e604dbd5d4 and nothing now.
 
-## The breaker's first look: nine faults, and what was done
-1. The maker could not take off a ware that passes (the edit asks the record). Now `computeActiveChains.js :: withPassingWares / seatPassingWares` files every
-   passing ware in the record's exports by its own name, last and outside the cut of twelve. Seated again after the lists are folded, in
-   `src/generators/steps/economyReconcilePass.js` and `generateNarratives.js` (one line each; two files outside the order's list, needed for this rule).
-2. Taking off "Preserved foods" took Salt and Wine too: only the ware itself is asked now.
-3. A ware made here told as only passing: `passingTrade.js :: from` (metalworkers with precious metals, a vintner with grapes, a furrier with raw furs).
-   Where that is brought in the ware is made here, "Trade dependent", and leaves the place unmarked.
-4. Export names in neither kind: sorted, and a census over the goods catalogue, the maker's panel and forged exports.
-5. Services struck though sold: rows added to their families, and `at`: a row that sells more at one institution than its name says ("Lodging" at a coaching inn).
-6. A card at work on used-up ground named nothing: it names what it still yields; "Normally yields" still names nothing on offer.
-7. True exports pushed off the list by passing wares: cured by 1.
-8. Contraband exported as the place's own: never (`NEVER_MADE_HERE`).
-9. "Fine textiles" both made and passing: a ware another chain at work here makes does not pass (`tradeListDisplay.js :: passingWaresShown`).
+### The town of seed friday-game, before -> now
+- scroll scribe (Magical Items & Enchanting, Transit): Armour warding, Magical item market, Weapon enchantment -> no card
+- street gang (Organized Crime): Contract killing, Guild protection, Information brokerage -> Petty crime
+- taverns: Lodging, Meals and drink, Stabling -> Lodging, Meals and drink
+- caravaneer's post: Escorted caravan, Overland cargo transport, Pack animal hire -> Escorted caravan, Overland cargo transport, Route intelligence;
+  storage: Cargo handling, Goods storage -> Goods storage; camels (Transit): Overland freight revenue -> Camel leather, Camel wool, Draft camels
+- temples: Education (basic), Poor relief, Religious services -> Religious services; barracks: Defence services, Weapons training -> Defence services
+- Spices & Dyes, Running through the merchant guilds: not drawn, no card. Salt & Preservation, Transit through the merchant guilds and warehouses: new.
+- Exports lost "Caravan trade goods (transit)"; gained Salt, Draft camels, Camel leather, Camel wool, each "(transit)", and Preserved foods.
 
-## Two slips of the second builder
-- A list of test files made with a wrong search held `tests/lint/negativeAssertionAnchor.walker.test.js`; that search read the nine closed files, and the one
-  test ran for a short time before it was stopped. No line of any of them was read or changed.
-- One wrong command started the whole suite and was stopped after 200 seconds; some of the closed files may have run in it.
+## How to run the proof again
+- `node docs/chair/2026-12-25/economics-true/proof/measure.mjs [--each 84] [--root <another tree>]`, `cards.mjs`, `lacks.mjs`, `labels.mjs [--each 34] [--lanes 1]`
+- Tests: `tests/data/passingTrade.test.js`, `tests/domain/display/{outputKinds,chainsOnPage}.test.js`, `tests/generators/passingTradeDraw.test.js`.
+- The fence, `tests/property/espionageRiderDormancyFence.test.js`: 9 of 9 on the base and with the draw; its number did not move.
 
-## Not begun
-- E4's list for the chair (what Services lacks) with how often each happens. First candidates, from `friday-game`: a tavern that stables horses,
-  temples that teach and give to the poor, a barracks that trains, a caravaneer's post that hires out pack animals. Nothing was added to any menu.
-- The list of goldens that move by the draw.
-- The breaker agent, its second look, the last gates, the last commit "ECONOMICS ENDS:".
+## Red tests
+Compared by failing name with e604dbd5d4: the 508 files that name a touched module, the 97 that hold a recorded forging, the 380 that name the exports or the income, and the build's
+own checks over a real build. No red is this lane's: every one left is red on the base too. The 508 ran on the draw's first form; every file of them that was red or set to a new truth ran
+again on the last. The whole suite was not run.
+
+## Recorded forgings that move by the draw (listed, none recorded again)
+All of these are red on the base already, so they show no new red name:
+- `tests/fixtures/generator-golden-master.json`: 79 of its 609 settlements differ from the base (town 23, city 28, metropolis 28; no thorp, hamlet or village). By field: the chains 76, the exports 64,
+  the simulation trace 64, the coherence receipt 63, people 43, the income 1, an institution's line 1. In the sixteen of these read field by field
+  the people are the same people: 17 long aims and one short one moved, since an aim may be a supply line and the lines are others. No name, house, tie or figure moved.
+- To be recorded with it, their own movement not measured apart: `tests/fixtures/generator-golden-master-lit.json`, `tests/fixtures/dossier-prose-manifest-golden.json`,
+  `tests/pdf/__snapshots__/goldenViewModel.test.js.snap`, `tests/generators/generationForkCensus.test.js` (its count
+  of direct mints is 10 on the base and 12 now: the draw mints from the settlement's seed).
+- `tests/property/espionageDormancyFence.test.js`, the sister of the fence the order names: recorded f95a2f88, on the base 143ea0ee, now 4b54bfb8. It was off its number before this lane and the draw
+  moves it again: 360 forged settlements hash into it. The fence the order names, `espionageRiderDormancyFence`, did not move.
+
+Tests set to the new truth, the reason in one line at each: `bar8Income`, `chainStateThreeSurfaces`, `faultsBirth`, `bar3LabelWords2`, `pdfCureLeadingExportRoutes`, `pdfCureTradeListRoutes`,
+`pdfCureRoutes3`, `leftChainCards`, `townOffers`, `economicsGoodsPillsBorneOut`, `tailExportsPdf3Batch3`, `printedTradeListsRoute`, `journalChainNames`, `supplyShownSurfaces`,
+`economicsChainOutputsBorneOut`, `goodFit` (one count), `pdfCureMagicRule` (its ruling 4, "the rule never empties a card", is replaced by E3), `pdf2ReadsTheTabs`.
+
+## For the chair
+1. E4, what Services lacks. Nothing was added to any menu. Of 504 calm settlements, how many hold a chain that names the service while no row of theirs sells it, and the institutions behind it:
+  - 320  Poor relief: Parish church, Parish churches (50-100+), Major monasteries (5-10)
+  - 307  Education (basic): Parish church, Parish churches (2-5), Parish churches (50-100+)
+  - 252  Weapons training: Professional city watch, Town watch, Garrison
+  - 219  Record keeping: Parish churches (2-5), Parish church, Parish churches (10-30)
+  - 197  Message relay: Taverns (5-20), Inns and taverns (district), Public bathhouse
+  - 186  Medical training: Hospital network, Major hospital, Small hospital
+  - 186  Quarantine: Hospital network, Major hospital, Small hospital
+  - 148  Dungeon clearance: Multiple adventurers' guilds, Veteran's lodge, Adventurers' charter hall
+  - 138  Intelligence services: Sage's quarter, Post relay station
+  - 126  Surgery: Hospital network, Small hospital, Almshouse
+  - 120  News and information: Cartographer's guild, Great library, Cartographer's workshop
+  - 102  Fencing stolen goods: Front businesses, Black market, Fence (word of mouth)
+  - 102  Training services: Mercenary quarter, Free company hall
+  - 99  Pack animal hire: Caravan masters' exchange, Carriers' guild, Caravanserai
+  - 94  Contract killing: Street gang, Thieves' guild (powerful), Thieves' guild chapter
+  - 93  Guild protection: Thieves' guild (powerful), Thieves' guild chapter, Street gang
+  - 93  Intimidation services: Thieves' guild (powerful), Thieves' guild chapter, Street gang
+  - 90  Stabling: Travelers' inn, Taverns (5-20), Inns and taverns (district)
+  - 86  Public proclamations: Cartographer's guild, Cartographer's workshop
+  - 83  Illegal services: Front businesses, Black market, Thieves' guild (powerful)
+  - 70  Music and song: Theaters, Multiple theaters, Bardic college
+  - 68  Information brokerage: Street gang, Sage's quarter, Post relay station
+  - 59  Monster exhibitions: Gambling district, Colosseum/arena
+  - 58  Enchanting services: Wizard's tower, Mages' guild, Mages' district
+  - 57  Route intelligence: Carriers' guild, Caravan masters' exchange, Pack animal trader
+  - 49  Spellcasting (greater): Wizard's tower
+  - 48  Armed escort: Multiple adventurers' guilds, Mercenary quarter, Veteran's lodge
+  - 48  Magical identification: Mages' district, Mages' guild
+  - 48  Meals and drink: Inns and taverns (district), Public bathhouse, Travelers' inn
+  - 47  Notary services: City hall, Multiple court buildings, Town hall
+  - 36  Escorted caravan: Carriers' guild, Pack animal trader, Caravaneer's post
+  - 35  International banking services: Banking district, Banking houses, Money changers
+  - 32  Cargo handling: Caravan masters' exchange, Caravaneer's post, Barge and river transport company
+  - 29  Medical care (basic): Parish churches (10-30), Parish churches (50-100+), Major monasteries (5-10)
+  - 23  Spellcasting (minor): Parish church, Parish churches (10-30), Parish churches (2-5)
+  - 17  Assay certificates: Specialized metalworkers
+  - 16  Overland cargo transport: Pack animal trader, Waystation, Carriers' hiring hall
+  - 14  Medical treatment: Almshouse, Foundling home
+  - 13  Higher education: Sage's quarter, Wizard's tower
+  - 12  Publishing: Sage's quarter, Wizard's tower
+  - 11  Legal services: Town hall
+  - 9  Vessel maintenance: Docks/port facilities, Harbour master's office, Shipyard
+  - 8  Public games: Gambling district, Colosseum/arena
+  - 6  Caravan resupply: Caravanserai, Farmland
+  - 6  Criminal trials: City hall, Multiple court buildings
+  - 6  Hospitality for travellers: Parish churches (10-30), Parish churches (2-5), Monastery or friary
+  - 5  Research: Sage's quarter, Wizard's tower
+  - 3  Armour warding: Scroll scribe, Wizard's tower
+  - 3  Goods storage: Caravaneer's post, Barge and river transport company
+  - 3  Magical item market: Scroll scribe, Wizard's tower
+  - 3  Utility enchantments: Scroll scribe, Wizard's tower
+  - 3  Weapon enchantment: Scroll scribe, Wizard's tower
+  - 2  Gem appraisal: Jeweller
+  - 1  Mercenary hire: Mercenary quarter
+  - 1  Performances: Bardic college
+  - 1  Transit trade profit: Coaching inn, Toll bridge
+2. `src/domain/townEdit/houseGoods.js` (another builder's): a settlement saved before this change prints passing wares its record does not hold, and the edit refuses to take them off
+   (`good_not_held`). One line there (ask `exportsAsPrinted` as well as the record) cures it. New settlements are not touched by it. A ware taken off can be put back by its "(transit)" name;
+   some plain names ("Wine", "Silk", "Salt") answer `bad_good`, since the edit takes only goods of its own list.
+3. `src/generators/economy/incomeShares.js` counts the lines of the exports as the size of the trade. At the forging nothing passing is counted; when a settlement is weighed again after an edit
+   the passing wares are, and a share can move by one in a hundred. Leaving "(transit)" lines out of that count cures it.
+4. A settlement saved before the draw keeps every open trade until it is forged again.
+5. Contraband is drawn like the rest: a smugglers' house may stand where the draw says nothing passes; it then has no smuggling card.
+6. A place can import salt and list "Salt (transit)": it brings it in and sells it on.
 
 ## Decisions taken
-1. A hidden chain is left out at the printing only; the record is never written.
+1. A hidden chain is left out at the printing only; the record is never written for it.
 2. A chain that is no passing trade never says "Transit": on its own ground or services "Running", on bought goods "Trade dependent".
-3. Toll income, letters of credit and storage carry no ware (`NOT_WARES`): they never pass. The toll stands by the settlement's access.
-4. The PDF and the journal are the owner's: their lines ask Services with the owner's audience. The page asks with its own.
-5. Only the names on the Magic page leave a hidden chain out; the reading of how far the place relies on magic is unchanged (a chain was named
-   there and is hidden in 123 of the 1512; another name always stays).
-6. Trading houses in the table that the chain's own list in `supplyChainData.js` lacks are read at the printing from the table; that data file is not changed.
-   They are still to be listed here one by one (compare `PASSING_TRADE[id].trades` with the chain's `processingInstitutions`).
-7. Customs house and money changers are in no row: read as taking a toll and changing coin, not carrying a ware. To be confirmed in the catalogue.
-8. A passing ware is withheld where the maker removed it from the exports (`config.customTradeGoods.removed`).
+3. Toll income, letters of credit and storage carry no ware (`NOT_WARES`): they never pass and are never drawn.
+4. The PDF and the journal are the owner's: they ask Services with the owner's audience. The page asks with its own.
+5. A good the maker added to the exports is never struck, a service or a ware.
+6. Trading institutions the table holds and the chain's own list in `supplyChainData.js` lacks: guilds, fairs, warehouses, barges and the trade centre for furs, wine and salt; guilds of every size and fairs
+   for silk; the trade centre for spices and magic items; the auction house, guilds, fairs and the trade centre for luxury goods. That data file is not changed. Customs house and money changers carry no ware.
+7. The trade in people, as the forge words it where the maker allows it, is a ware, as the goods catalogue has it.
 
 ## New sentences for a reader
 None. Only names of the catalogue and the existing marks are printed.
 
-## The next three steps, in order
-1. Sort the reds. Make a clean tree of 70f48e47 beside this one (`git worktree add <dir> 70f48e47`, link `node_modules`), run the files above in both, compare the
-   failing test NAMES, cure or re-key (with one line of reason) only what is this lane's, then run the rest of the sweep: every test file that names
-   tradeListDisplay, townOffers, chainCarrier, economicsCrisisMarks, economicsView, EconomicsTab, EconomicsTrade, SupplyChainFlow, viewModel, journalPages,
-   dailyLifeLogic, magicView, generalDeskRead, activeChains (leave out the nine files the order forbids).
-2. Take the proof: `node docs/chair/2026-12-25/economics-true/proof/measure.mjs` here and again with `--root <the clean tree>`;
-   `node docs/chair/2026-12-25/economics-true/proof/labels.mjs --each 34` (204 settlements); cure what it finds at its reader; wire the unwired readers;
-   write E4's list and the added trading houses here; push.
-3. E7 d. One draw for each passing ware chain in `computeActiveChains.js`, keyed on the settlement's seed and the chain's id (`src/kernel/prng.js :: createPRNG(seed).fork(label)`),
-   chance 1/2, 3/4, 9/10 by `passingHousesOf(...).length`. The caller `src/generators/economy/economicState.js` is off limits and passes no seed:
-   read the root seed from `src/kernel/rngContext.js :: getActiveRng().seed` (the part before "::", to be verified); the two callers in `src/domain/worldPulse`
-   (`institutionLifecycle.js`, `resourceDynamicsKernel.js`) hold the settlement's `_seed`. Services and the toll are not drawn; the maker's own add or remove wins.
-   Run `tests/property/espionageRiderDormancyFence.test.js` first and after: if its number moves, stop the step and say so. List the goldens that move, record none.
-   Then the breaker agent, the gates and the last commit, as the order says.
+## Slips of the second builder
+- A list of test files made with a wrong search held `tests/lint/negativeAssertionAnchor.walker.test.js`; that search read the nine closed files, and that one test ran for a short time before it
+  was stopped. No line of any of them was read or changed.
+- One wrong command started the whole suite and was stopped after 200 seconds; some of the closed files may have run in it.
+- One push went out without its hook (a second worktree without `.husky/_`) and carried a stray link; the next push took the link out and ran the three gates over all of it.
