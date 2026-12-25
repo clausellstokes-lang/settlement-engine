@@ -247,7 +247,7 @@ function ReadDossier() {
 function ChangeSettlement() {
   return (
     <>
-      <p>On a tablet or larger screen, press <Q>Visit</Q> beside the settlement in the Library. A text you can change has a quill beside it; one you can <a href="#share-a-settlement">hide from readers</a> has an eye.</p>
+      <p>On a tablet or larger screen, save a new settlement, or press <Q>Visit</Q> beside a saved one in the Library. A text you can change has a quill beside it; one you can <a href="#share-a-settlement">hide from readers</a> has an eye.</p>
       <p>To read the pages without them, press <Q>Hide marks</Q> under <Q>Actions</Q>. <Q>Show marks</Q> brings them back.</p>
       <div className="guide-group">
         <SubHead>Take back a change</SubHead>

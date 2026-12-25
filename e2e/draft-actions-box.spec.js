@@ -14,6 +14,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { BUY_THIS_DOSSIER_ON } from '../src/config/buyThisDossier.js';
+import { holdTheList, standsOnCreate } from './support/savedOnCreate.js';
 
 const AUTH = (o) => ({
   user: { id: 'mock-draft-actions', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -78,7 +79,8 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     expect(drawn.map((d) => d.words)).not.toContain('Save this settlement first');
     expect(await topmost(save), 'the save is topmost at its centre').toBe(true);
     await save.click();
-    await expect(actions.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+    // SAVED ON CREATE: old, the line read "Saved to Library"; new, the saved settlement's own page takes the draft's place
+    await expect(standsOnCreate(page)).toBeVisible({ timeout: 10_000 });
   });
 
   test('(2) at 1,440 a visitor\'s save reads "Save to Library" and its press opens the sign-in', async ({ page }) => {
@@ -103,7 +105,7 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     await expect(first).toBeVisible();
     await expect(first).toHaveText('Save to Library');
     await first.click();
-    await expect(menu.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+    await expect(standsOnCreate(page), 'SAVED ON CREATE: the saved page in the draft\'s place').toBeVisible({ timeout: 10_000 });
   });
 
   // (4) at 1,440, the card of next steps' save and export steps leading to the box: RETIRED BY NAME (NEXT STEPS 2).
@@ -193,6 +195,7 @@ test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () 
   });
   for (const viewport of [{ width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }, PHONE]) {
     test(`at ${viewport.width}, unsaved then saved: each line inside the column of what holds it, nothing cut`, async ({ page }) => {
+      await holdTheList(page); // SAVED ON CREATE: the saved draft's own lines stand where the Library's list could not be read again
       await madeDraft(page, viewport, FREE);
       const more = page.locator('.lk-dr-row__more');
       const docked = viewport.width < 1280;

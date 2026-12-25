@@ -22,6 +22,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { purchasesOpen } from '../src/lib/launchGate.js';
+import { holdTheList } from './support/savedOnCreate.js';
 
 // RE-AIMED TO THE SWITCH (CURES BROWSER 1): on a maker's page what cannot be used yet is hidden, not shown with a hint (CURES LOOK
 // 4, unit (k), the owner's word of 2026-12-16: "Edit dossier" and "Export dossier" while they would say "At launch", and "Narrate
@@ -95,6 +96,7 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       await page.addInitScript((auth) => {
         try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
       }, MOCK_FREE_AUTH);
+      await holdTheList(page); // SAVED ON CREATE: the saved draft's own lines stand where the Library's list could not be read again
       await page.goto('/create');
       await page.getByRole('button', { name: /^Forge a town/ }).click();
       await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
@@ -145,6 +147,7 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
   test('(R2) the box takes up to 13.5rem where the margin beside the sheet holds it, covering nothing of the sheet; each named line on one line where the box holds it, else in its designed second form', async ({ page }) => {
     await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
     await page.setViewportSize({ width: 1440, height: 900 });
+    await holdTheList(page); // SAVED ON CREATE: the saved draft's own lines stand where the Library's list could not be read again
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
     await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
@@ -231,6 +234,7 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
   test('(R3) where a line still does not fit, only its quiet word takes a second line under the words, at the links\' pitch; the words whole on the first, no "?"', async ({ page }) => {
     await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
     await page.setViewportSize({ width: 1440, height: 900 });
+    await holdTheList(page); // SAVED ON CREATE: the saved draft's own lines stand where the Library's list could not be read again
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
     await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
@@ -273,6 +277,7 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
   test('(R5) an action line is drawn as a section link is: no underline at rest; the links\' own underline under the pointer and on the keyboard\'s focus; a quiet line and a disabled one never underlined', async ({ page }) => {
     await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
     await page.setViewportSize({ width: 1440, height: 900 });
+    await holdTheList(page); // SAVED ON CREATE: the saved draft's own lines stand where the Library's list could not be read again
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
     await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
@@ -326,6 +331,7 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
   test('(R5) at a phone of 390 by 844, the lines under the docked row\'s "Actions" are drawn as the box\'s: no underline at rest, a finger\'s height, weight normal', async ({ page }) => {
     await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
     await page.setViewportSize({ width: 390, height: 844 });
+    await holdTheList(page); // SAVED ON CREATE: the saved draft's own lines stand where the Library's list could not be read again
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
     const more = page.locator('.lk-dr-row__more');

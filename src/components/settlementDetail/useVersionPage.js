@@ -6,14 +6,12 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDossierPage } from '../../hooks/usePageCount.js';
-import { useRoute, replacePath } from '../../hooks/useRoute.js';
-import { viewToPath } from '../../lib/routes.js';
+import { usePreviewPlace } from './savedPlace.js';
 import { forgetChosen, leaveVersion, useVersionShown } from '../settlement/versionPreview.js';
 
 /** @param {string | null} saveId */
 export function useVersionPage(saveId) {
-  const route = useRoute();
-  const asked = route?.view === 'settlements' && /** @type {any} */ (route)?.params?.version === true;
+  const { asked, leave } = usePreviewPlace(saveId, 'version'); // the Library's address, or Create's own (savedPlace.js)
   const shown = useVersionShown(saveId);
   const stands = !!shown && asked;
   useDossierPage(stands ? 'versions' : '', false); // the whole preview counts as the page "Versions"; its own pages count nothing (OutputContainer.jsx)
@@ -23,8 +21,8 @@ export function useVersionPage(saveId) {
   const seen = useRef(false);
   useEffect(() => { if (stands) seen.current = true; }, [stands]);
   useEffect(() => {
-    if (saveId && asked && !shown) replacePath(viewToPath('settlements', { id: saveId }));
-  }, [saveId, asked, shown]);
+    if (saveId && asked && !shown) leave();
+  }, [saveId, asked, shown, leave]);
   // the address left the preview (Back): the preview goes
   useEffect(() => { if (shown && !asked && seen.current) { seen.current = false; leaveVersion(); } }, [shown, asked]);
   // the page is left, or another settlement's stands: nothing of this one is kept
@@ -32,7 +30,7 @@ export function useVersionPage(saveId) {
   const exit = useCallback(() => {
     seen.current = false;
     leaveVersion();
-    if (saveId) replacePath(viewToPath('settlements', { id: saveId }));
-  }, [saveId]);
+    leave();
+  }, [leave]);
   return { shown: stands ? shown : null, toVersions, exit };
 }

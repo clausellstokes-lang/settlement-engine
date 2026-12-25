@@ -8,6 +8,7 @@
  */
 import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MOCK_FREE_AUTH = {
   user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
@@ -43,7 +44,7 @@ async function open(page, face) {
     // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): re-aimed by its place alone.
     if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
     await page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ }).click();
-    await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+    await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
     const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
     await page.goto(`/settlements/${encodeURIComponent(id)}`);
     await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });

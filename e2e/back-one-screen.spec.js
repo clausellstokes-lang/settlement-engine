@@ -5,6 +5,7 @@
  * opens, the page that adds an institution, a made draft, and the form's two modes. Another reader: tests/ui/dossierBackOneScreen.test.jsx.
  */
 import { test, expect } from '@playwright/test';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MAKER = {
   user: { id: 'mock-back', email: 'cartographer@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -33,7 +34,7 @@ async function savedTown(page) {
   const more = page.locator('.lk-dr-row__more');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 30_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 30_000 });
   const id = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).id);
   await page.goto('/compendium');
   await page.goto(`/settlements/${encodeURIComponent(String(id))}`);
