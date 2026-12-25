@@ -4,7 +4,7 @@
  * under the mapmakers, leather goods under the stables, coin under the metalworkers; and a chain that lives on what is brought in is still filed under
  * a ground of the settlement that is worked out. This leaf reads each such chain once more, for every page that prints one (`chainsOnPage.js`):
  *
- *   - `Via` names the institutions here that make or sell what the card says comes of it;
+ *   - `Via` names the institutions here that make or sell what the card says comes of it, and no mine or quarry that is worked out;
  *   - `From` names no ground that is worked out, unless magic keeps it up or the chain is short for want of it, and no ground its institutions don't work;
  *     a ground that stands in for it is named in its place;
  *   - what a card names is made here: no freshwater fish from the sea, no coal where only charcoal is burnt;
@@ -16,6 +16,7 @@
 import { chainWorksResource } from '../facts/chainWorking.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
+import { isDugOut } from './supplyLack.js';
 import { chainOutputsShown, houseMakesGoodNamed } from './tradeListDisplay.js';
 import { offerFamiliesOfLabel, townOffersOf } from './townOffers.js';
 
@@ -79,6 +80,14 @@ function underItsWorkers(chain, town) {
   return houses.length === 0 || (houses.length === filed.length && houses.every((h, i) => h === filed[i])) ? chain : { ...chain, processingInstitutions: houses };
 }
 
+/** A mine or a quarry that is worked out feeds no chain, where somebody else works it. @param {ChainRow} chain @param {unknown} town @returns {ChainRow} */
+function withoutTheDugOut(chain, town) {
+  const patterns = strings(chain.processingInstitutions);
+  const filed = housesOf(town).filter((h) => patterns.some((p) => institutionMatchesProcessor(h, p))).map((h) => h.name);
+  const kept = filed.filter((name) => !isDugOut(town, name));
+  return kept.length === 0 || kept.length === filed.length ? chain : { ...chain, processingInstitutions: kept };
+}
+
 /** @param {ChainRow} chain @param {unknown} town @returns {ChainRow} the chain with what it can yield here, and from where */
 function onItsGround(chain, town) {
   const id = String(chain.chainId ?? ''), outputs = strings(chain.outputs), roster = housesOf(town).map((h) => h.name);
@@ -110,6 +119,7 @@ export function chainAsWorkedHere(chain, town) {
   const stoodIn = chain.resourceDepleted === true && chain.substituteActive === true && chain.resourceInputCondition === 'available';
   let out = underItsWorkers(onItsGround(stoodIn ? { ...chain, resourceCondition: 'absent', resourceDepleted: false } : chain, town), town);
   if (!out) return null;
+  out = withoutTheDugOut(out, town);
   if (spent && !short && AT_WORK.has(String(chain.status))) out = { ...out, resource: null };
   if (Object.hasOwn(WORKERS, id) && WORKERS[id].cardless && chainOutputsShown(/** @type {Parameters<typeof chainOutputsShown>[0]} */ (out), /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town)).length === 0) return null;
   return /** @type {C} */ (out);

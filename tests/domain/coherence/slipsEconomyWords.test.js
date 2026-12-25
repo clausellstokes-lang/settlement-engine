@@ -115,6 +115,8 @@ describe('who makes what, and of what', () => {
   test('a mine that is worked out sells no ore', () => {
     const town = townOf({ houses: ['Mine'], near: ['iron_deposits'], spent: ['iron_deposits'], imports: ['Iron ore (local iron mines exhausted)'], marks: [{ house: 'Mine', state: 'bought', wares: ['iron_ore'] }] });
     expect(supplyOfHouse(town, 'Mine')?.words).toBe('Stopped for lack of iron ore');
+    const iron = chainOf({ chainId: 'iron', processingInstitutions: ['Mine', 'Blacksmiths'], outputs: ['Quality tools and weapons'] });
+    expect(card(townOf({ houses: ['Mine', 'Blacksmiths (3-10)'], near: ['iron_deposits'], spent: ['iron_deposits'], chains: [iron] }), 'iron').processingInstitutions).toEqual(['Blacksmiths (3-10)']);
   });
   test('a material finished here is not noted as half-finished', () => {
     const leather = chainOf({ needKey: 'manufacturing', chainId: 'leather_goods', processingInstitutions: ['Tannery', 'Cobbler'], outputs: ['Boots and shoes'] });

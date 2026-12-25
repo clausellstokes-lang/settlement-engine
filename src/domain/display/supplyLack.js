@@ -243,6 +243,12 @@ function diggingsSpent(s, house) {
   return /** @type {Record<string, string>} */ (SPENT_GROUND_YIELD)[ground] ?? 'ore';
 }
 
+/** Whether this institution only digs, and there is nothing left to dig. @param {unknown} town @param {string} name @returns {boolean} */
+export function isDugOut(town, name) {
+  const house = liveInstitutions(/** @type {any} */ (town)).find((h) => h?.name === name);
+  return !!house && diggingsSpent(/** @type {Rec} */ (town), house) !== null;
+}
+
 /** @param {Rec} s @param {string} name @returns {Supply | null} what it lacks, before a crisis is asked */
 export function lackOfHouse(s, name) {
   const house = liveInstitutions(/** @type {any} */ (s)).find((h) => h?.name === name);
