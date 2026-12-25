@@ -111,6 +111,29 @@ describe('one answer for a birth and a change', () => {
   });
 });
 
+describe('a power its maker renamed', () => {
+  const NEW = 'The Quill Table';
+  const cards = (r) => r.powerStructure.factions.map((f) => [f.faction, f.desc]);
+  const rename = (s, from, to) => change(s, { kind: 'rename-powers', renames: [[from, to]] }).town.settlement;
+  test('is of its kind still at the next change: each card is the one it would have under the forge\'s name, but for the name', () => {
+    for (const s of [TOWN, CITY]) {
+      const step = { kind: 'add-crisis', type: ['famine', 'occupied'].find((c) => ![s.stress].flat().some((e) => e?.type === c)) };
+      const plain = change(s, step).town.settlement;
+      for (const name of [rulerOf(s).faction, 'Military', 'Merchants', 'Organized Crime'].filter((n, i, all) => rowOf(s, n) && all.indexOf(n) === i)) {
+        // a word of a guard in the name makes nobody a guard
+        for (const to of [NEW, 'The Rose Guard']) expect(cards(change(rename(s, name, to), step).town.settlement), `${name} as ${to}`).toEqual(cards(rename(plain, name, to)));
+      }
+    }
+  }, 120000);
+  test('and named back after a change and its way back, every card is as it was', () => {
+    const s = CITY; const house = liveInstitutions(s).map((h) => h.name).find((name) => /watch$/i.test(name));
+    for (const name of ['Artisans', 'Merchants', 'Military']) {
+      const there = [{ kind: 'remove-institution', name: house }, { kind: 'add-institution', name: house }].reduce((now, step) => change(now, step).town.settlement, rename(s, name, 'The Rose Guard'));
+      expect(cards(rename(there, 'The Rose Guard', name)), name).toEqual(cards(s));
+    }
+  }, 60000);
+});
+
 describe('a card speaks of what stands here', () => {
   const named = (s, kind) => liveInstitutions(s).map((h) => h.name).filter((name) => kind.test(name) && !/^access|tower/i.test(name));
   const through = (s, kind, names) => names.reduce((now, name) => change(now, { kind, name }).town.settlement, s);

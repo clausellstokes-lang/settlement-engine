@@ -357,6 +357,11 @@ function settleUnderworldToSeat(f, seatRank) {
   }
 }
 
+/** The way back of the shadows' rung: a network whose word is no longer Suppressed controls its trade again. In place. @param {ReadonlyArray<Record<string, any>>} factions */
+export function settleShadowsToWord(factions) {
+  for (const f of factions) if (f?.powerLabel !== 'Suppressed' && typeof f?.desc === 'string' && f.desc.startsWith(CRIMINAL_KEEPS_OUT_OF_SIGHT)) f.desc = CRIMINAL_IN_SHADOWS + f.desc.slice(CRIMINAL_KEEPS_OUT_OF_SIGHT.length);
+}
+
 /**
  * A CLAIM AS THE POWER STEP LEAVES IT (ENGINE-CURE 20; the nineteenth chair's N-107 point 7 (a)): the rungs read a claim before
  * `settleClaimsToLabel`'s later lines give it its seat's word ("the hall" under a seat that is no council), cut the warehouse

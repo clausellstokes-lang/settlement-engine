@@ -87,7 +87,7 @@ function formsOf(oldName, newName) {
  * gentry, whatever the power is named). A power's description keeps such an opening through a rename, and the rename's door does not
  * read a name in it, so the way back gives the line letter for letter. One entry a line of `generators/power/` and `data/blocNames.js`.
  */
-const ORDINARY_OPENING = /^(?:Gentry families with|Merchants with local reach|Merchants who act together|Merchants trade here in number|Merchants, clergy|Arcane institutions hold|Elders guide|Military officers|Military commanders)(?![\p{L}\p{N}\p{M}_])/u;
+const ORDINARY_OPENING = /^(?:Gentry families with|Merchants with local reach|Merchants who act together|Merchants trade here in number|Merchants, clergy, and common voices|Arcane institutions hold|Elders guide|Military officers|Military commanders)(?![\p{L}\p{N}\p{M}_])/u;
 /** Those words, where a power's description opens with them; '' where it does not. @param {unknown} desc @returns {string} */
 export const ordinaryOpeningOf = (desc) => (typeof desc === 'string' ? ORDINARY_OPENING.exec(desc)?.[0] ?? '' : '');
 

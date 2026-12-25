@@ -54,6 +54,8 @@ const pushPoolNamed = (factions, category, power, desc, extra = {}) => {
   if (faction !== null) factions.push({ faction, power, desc, category, ...extra });
 };
 
+/** Are these the criminals, by the crime home's reader (TAIL-CLOSE-SRC-4) or by their kind on the grid? @param {{ faction: string }} row */
+const areCriminals = (row) => isCriminalOrThievesPower(row) || powerOfRow({ faction: basePowerNameAtBirth(row.faction) }) === 'crime';
 /** The trade a power speaks for, by its kind and never by a "guild" in its name: the merchants', the artisans', or none. @param {{ faction: string }} row @returns {'merchants' | 'artisans' | null} */
 const tradeOf = (row) => { const power = powerOfRow({ faction: basePowerNameAtBirth(row.faction) }); return power === 'merchants' || power === 'artisans' ? power : null; };
 
@@ -327,7 +329,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             (bornNameOf(he.faction).toLowerCase().includes('merchant') || bornNameOf(he.faction).toLowerCase().includes('guild')) &&
               (ye
                 ? ((he.power = Math.round(he.power * 1.2)),
-                  (he.desc =
+                  !areCriminals(he) && (he.desc = // a trade's trouble, and theirs is none
                     (he.desc || '') +
                     ' War contracts have made the well-connected wealthy. The power is divided between those profiting and those whose trade routes are severed.'))
                 : ((he.power = Math.round(he.power * 0.8)),
@@ -335,7 +337,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                     (he.desc || '') +
                     // TAIL-POWERS-B-4 (the chair's P31 (6), vetoable by the owner): 'guild' matches the Thieves' Guild, whose crisis
                     // stake is a gain; a criminal power is not said to lobby for compensation: it takes its twin, true of it
-                    (isCriminalOrThievesPower(he) // the crime home's reader (TAIL-CLOSE-SRC-4)
+                    (areCriminals(he)
                       ? ' Shortage and requisition have pushed trade into the black market, where they take their cut.'
                       : ' Trade disruption and requisition are hurting the bottom line. The power is lobbying for compensation and receiving promises.')))),
             (bornNameOf(he.faction).toLowerCase().includes('religious') || governmentMatchName(he.faction).toLowerCase().includes('church')) &&

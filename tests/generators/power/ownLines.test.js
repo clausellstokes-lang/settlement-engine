@@ -18,6 +18,9 @@ import { GRID_POWER_OF_ROW, rowOfKind } from '../../../src/domain/seat/majorPowe
 import { liveInstitutions } from '../../../src/domain/institutions/institutionRoster.js';
 import { defenceOf } from '../../../src/domain/facts/defence.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
+import { ARCANE_WITHOUT_PRACTITIONERS } from '../../../src/generators/power/claimStanding.js';
+import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT } from '../../../src/domain/factions/clergyLines.js';
+import { BLOC_LINES } from '../../../src/data/blocNames.js';
 import { POWER_DESCRIPTION_LINES } from '../../../src/data/powerDescriptionLines.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -118,6 +121,55 @@ describe('a crisis\'s sentence', () => {
     }
     const both = 'Under pressure from both sides to publicly declare the revolt either just or sacrilegious. Has so far avoided a direct statement.';
     expect(at('Religion', both, [])).toBe(`Its own line. ${both} Behind the Merchants.`);
+  });
+});
+
+describe('what goes with who stands here, or with the word, comes back with it', () => {
+  const PLACE = ' Behind the Merchants.';
+  const at = (row, { houses = [], people = [], tier = 'town', seat = 40 } = {}) => {
+    const rows = [{ faction: 'Merchants', power: seat, powerLabel: 'Strong', isGoverning: true, desc: '' }, { power: 12, powerLabel: 'Minor', ...row, desc: row.desc + PLACE }];
+    const desc = ownLinesToday({ tier, _seed: 'own', config: { _seatLawVersion: 3 }, institutions: houses.map((name) => ({ name, category: 'Any' })), npcs: people.map((role) => ({ name: 'Ana', role })), powerStructure: { seat: { way: 'office' }, factions: rows } }, rows)[1].desc;
+    expect(desc.endsWith(PLACE)).toBe(true);
+    return desc.slice(0, -PLACE.length);
+  };
+  test('the armed lines of the Military need somebody armed, and a word below Significant has no commander of weight', () => {
+    for (const desc of ['Small for a place of this size; it cannot enforce the law everywhere at once, and it knows it.', 'Undermanned and underfunded; unable to enforce law consistently and aware of it.',
+      'Kept small before the war, and the war has put more on it than it was built to carry.', 'Part-time armed volunteers with limited organization; authority is moral rather than institutional.']) {
+      expect(at({ faction: 'Military', desc }, { houses: ['Town watch'] })).toBe(desc);
+      expect(POWER_DESCRIPTION_LINES.Military, desc).toContain(at({ faction: 'Military', desc }));
+    }
+    const desc = "Significant military force for this scale; the commander's opinion on civic matters carries institutional weight.";
+    expect(at({ faction: 'Military', desc, powerLabel: 'Significant' }, { houses: ['Citizen militia'], tier: 'village' })).toBe(desc);
+    expect(POWER_DESCRIPTION_LINES.Military).toContain(at({ faction: 'Military', desc }, { houses: ['Citizen militia'], tier: 'village' }));
+    expect(at({ faction: 'Military', desc }, { houses: ['Town watch'] })).toMatch(/^Town watch; [^.]* reports to the hall\.$/);
+  });
+  test('a second armed company is one only while somebody armed stands', () => {
+    const bloc = { faction: "The Soldiers' Bloc", of: 'military', contestsNiche: 'Military' };
+    const without = at({ ...bloc, desc: BLOC_LINES.military });
+    expect(POWER_DESCRIPTION_LINES.Military).toContain(without);
+    expect(at({ ...bloc, desc: BLOC_LINES.military }, { houses: ['Garrison'] })).toBe(BLOC_LINES.military);
+    expect(at({ ...bloc, desc: without }, { houses: ['Garrison'] })).toBe(BLOC_LINES.military);
+  });
+  test('the clergy\'s weight, the practitioners and the shadows go both ways', () => {
+    const chapel = { houses: ['Parish church'] };
+    expect(at({ faction: 'Religion', desc: CLERGY_WITH_WEIGHT }, chapel)).toBe(CLERGY_AT_MARGINS);
+    expect(at({ faction: 'Religion', desc: CLERGY_AT_MARGINS }, { ...chapel, seat: 12 })).toBe(CLERGY_WITH_WEIGHT);
+    const [said, twin] = ARCANE_WITHOUT_PRACTITIONERS[0];
+    for (const desc of [said, twin]) { expect(at({ faction: 'Arcane', desc })).toBe(twin); expect(at({ faction: 'Arcane', desc }, { houses: ["Wizard's tower"] })).toBe(said); }
+    const shadows = (powerLabel) => at({ faction: 'Organized Crime', powerLabel, desc: "Criminal network operating in shadows; it keeps out of the law's sight and takes what it can from illicit trade." });
+    expect(shadows('Suppressed')).toMatch(/keeps out of the law's sight/);
+    expect(shadows('Minor')).toMatch(/controls illicit trade and profits/);
+  });
+  test('one of the clergy who has no house stands here, by the title they bear', () => {
+    for (const role of ['the priest', 'Priest', 'the senior abbot', 'the bishop']) expect(standsHere({ institutions: [], npcs: [{ name: 'Ana', role }] }).clergy, role).toBe(true);
+    for (const role of ['the baker', "the priest's cousin"]) expect(standsHere({ institutions: [], npcs: [{ name: 'Ana', role }] }).clergy, role).toBe(false);
+  });
+  test('a war that pays is told of the trades alone', () => {
+    const rows = ['Merchants', 'Thieves\' Guild', 'Organized Crime'].map((faction) => ({ faction, power: 20, desc: 'Its own line.' }));
+    applyStressEventFactions(rows, (t) => t === 'wartime', {}, {}, { settType: 'city' }, [], [{ type: 'wartime', pays: true }]);
+    expect(rows[0].desc, 'the war pays').toMatch(/War contracts/);
+    for (const f of rows.slice(1, 3)) expect(f.desc, f.faction).toBe('Its own line.');
+    expect(rows[1].power, 'the share moves as before').toBe(rows[0].power);
   });
 });
 
