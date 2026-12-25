@@ -192,7 +192,8 @@ export default function GalleryDetail({
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views stands beside the day it was shared, in its letters:
     // the count the lower sheet printed, from the same field, in the same words.
     // (53): and the count of comments, which opens the Community tab at its comments
-    end: [dossier.publishedAt ? `Shared ${formatDate(dossier.publishedAt)}` : null, Number(dossier.viewCount) === 1 ? '1 view' : `${formatNumber(dossier.viewCount)} views`,
+    // A SAMPLE DRAWN FROM ITS OWN RECORD (SAMPLE WORDS I; lib/gallery.js `fromRecord`): the server has no row there, so nothing that only a row has is drawn
+    end: dossier.fromRecord ? [] : [dossier.publishedAt ? `Shared ${formatDate(dossier.publishedAt)}` : null, Number(dossier.viewCount) === 1 ? '1 view' : `${formatNumber(dossier.viewCount)} views`,
       { key: 'comments', words: commentCount === 1 ? '1 comment' : `${formatNumber(commentCount)} comments`, tab: 'community_comments' }].filter(Boolean),
     // (53) THE MAKER: "by", the public name and the picture, where the listed read serves a name the maker chose to show (lib/gallery.js,
     // by publicIdentityOf alone); else nothing, and the day, the views and the comments stand alone
@@ -240,14 +241,14 @@ export default function GalleryDetail({
     acts: [
       ...(first ? [first] : []),
       ...saidUnder('import'),
-      { id: 'gv-vote', answersHere: true, words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
-        disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
+      ...(dossier.fromRecord ? [] : [{ id: 'gv-vote', answersHere: true, words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
+        disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn }]),
       ...saidUnder('like'),
       { id: 'gv-copy', answersHere: true, words: 'Share', state: shared === 'copy' ? 'Link copied' : shared === 'share' ? 'Shared' : null,
         reason: shared === 'no' ? <span role="alert">The link was not copied. Copy it from the address bar.</span> : null, onAction: onShare },
       // EDIT PAGE 1 (U2b) and row 257: on the maker's own settlement, one press leads to its own page with Sharing open, a line like
       // every other, no card; no one is offered to report their own.
-      ...(ownedSave ? [{ id: 'gv-sharing', node: <SharingPress saveId={ownedSave.id} /> }] : [{ id: 'gv-report', apart: true, node: signedIn ? (
+      ...(dossier.fromRecord ? [] : ownedSave ? [{ id: 'gv-sharing', node: <SharingPress saveId={ownedSave.id} /> }] : [{ id: 'gv-report', apart: true, node: signedIn ? (
         <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport} onSignIn={signIn}
           trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />
       ) : <ActionLine words="Report" onClick={signIn} /> }]),
@@ -290,7 +291,7 @@ export default function GalleryDetail({
   ) : null;
   visit.community = [
     description && { id: 'community_description', label: 'Description', node: description },
-    { id: 'community_comments', label: 'Comments', node: comments },
+    !dossier.fromRecord && { id: 'community_comments', label: 'Comments', node: comments },
     fromMaker && { id: 'community_maker', label: 'By this maker', node: fromMaker },
   ].filter(Boolean);
 
@@ -305,7 +306,7 @@ export default function GalleryDetail({
           </React.Suspense>
         </section>
         {/* Where the dossier cannot draw (no settlement), the Community tab's pages stand under it, so the comments are never lost. */}
-        {!dossier.settlement && <>{description}{comments}{fromMaker}</>}
+        {!dossier.settlement && !dossier.fromRecord && <>{description}{comments}{fromMaker}</>}
       </div>
     </div>
   );
