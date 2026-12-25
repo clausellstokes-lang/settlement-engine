@@ -67,21 +67,23 @@ export const hasSampleWords = (words) => textsOf(words).length > 0;
 
 /** Whether a person is there to be spoken of: alive, not sent away or locked up, and nobody's hostage. @param {any} p */
 const isHere = (p) => !!p && !NPC_UNAVAILABLE_STATUSES.includes(/** @type {any} */ (String(p.status ?? '').toLowerCase())) && p.whereabouts?.state !== 'hostage';
-const nameOf = (/** @type {any} */ x) => (typeof x === 'string' ? x : x?.name ?? x?.faction ?? x?.good ?? '');
+const nameOf = (/** @type {any} */ x) => (typeof x === 'string' ? x : x?.name ?? x?.good ?? '');
+/** A power's row names it by `faction`. @param {any} x */
+const powerOf = (x) => x?.faction ?? x?.name ?? '';
 
 /** The rows whose place a path counts by number: the row that stands there is named, so a text is never laid on its neighbour's. */
 const ROWS = /** @type {const} */ ([
-  ['institutions', (/** @type {any} */ s) => s.institutions],
-  ['npcs', (/** @type {any} */ s) => s.npcs],
-  ['powerStructure.factions', (/** @type {any} */ s) => s.powerStructure?.factions],
-  ['history.historicalEvents', (/** @type {any} */ s) => s.history?.historicalEvents],
+  ['institutions', (/** @type {any} */ s) => s.institutions, nameOf],
+  ['npcs', (/** @type {any} */ s) => s.npcs, nameOf],
+  ['powerStructure.factions', (/** @type {any} */ s) => s.powerStructure?.factions, powerOf],
+  ['history.historicalEvents', (/** @type {any} */ s) => s.history?.historicalEvents, nameOf],
 ]);
 
 /** The row a path stands in, as a thing, or null where it stands in none. @param {any} record @param {string} path @returns {string | null} */
 export function rowOf(record, path) {
-  for (const [at, rows] of ROWS) {
+  for (const [at, rows, called] of ROWS) {
     const [, i] = path.startsWith(`${at}.`) ? path.slice(at.length).split('.') : [];
-    if (i !== undefined && list(rows(record))[Number(i)]) return `row:${at}.${i}:${nameOf(list(rows(record))[Number(i)])}`;
+    if (i !== undefined && list(rows(record))[Number(i)]) return `row:${at}.${i}:${called(list(rows(record))[Number(i)])}`;
   }
   return null;
 }
@@ -101,7 +103,7 @@ export function thingsOf(record) {
   add('population', record.population);
   for (const x of list(record.institutions)) if (isLiveInstitution(x)) add('institution', nameOf(x));
   for (const x of list(record.npcs)) if (isHere(x)) { add('person', nameOf(x)); if (isText(x.role)) add('role', `${nameOf(x)}, ${x.role}`); }
-  for (const x of list(record.powerStructure?.factions)) add('power', x?.faction ?? x?.name);
+  for (const x of list(record.powerStructure?.factions)) add('power', powerOf(x));
   for (const x of list(record.resourceAnalysis?.resourceConditions)) add('resource', `${x?.key}, ${x?.condition}`);
   const economy = record.economicState || {};
   for (const x of list(economy.primaryExports)) add('export', nameOf(x));
@@ -111,7 +113,7 @@ export function thingsOf(record) {
   for (const x of list(record.relationships)) if (x?.npc1Name && x?.npc2Name) add('tie', `${x.npc1Name} and ${x.npc2Name}, ${x.typeName ?? x.type}`);
   for (const x of [record.neighborRelationship, ...list(record.neighbourNetwork)]) add('neighbour', x?.name ?? x?.neighbourName);
   for (const x of [record.stress].flat()) add('crisis', x?.label ?? x?.type);
-  for (const [at, rows] of ROWS) list(rows(record)).forEach((x, i) => add('row', `${at}.${i}:${nameOf(x)}`));
+  for (const [at, rows, called] of ROWS) list(rows(record)).forEach((x, i) => add('row', `${at}.${i}:${called(x)}`));
   return out;
 }
 

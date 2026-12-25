@@ -49,7 +49,7 @@ export function forgeSample(sample) {
 }
 
 const list = (/** @type {any} */ v) => (Array.isArray(v) ? v : []);
-const nameOf = (/** @type {any} */ x) => (typeof x === 'string' ? x : x?.name ?? x?.faction ?? x?.good ?? '');
+const nameOf = (/** @type {any} */ x) => (typeof x === 'string' ? x : x?.name ?? x?.good ?? '');
 /** Words that tell of no one institution. */
 const PLAIN = new Set(['multiple', 'common', 'major', 'annual', 'weekly', 'daily', 'resident', 'local', 'small', 'large', 'established', 'official', 'professional', 'commercial', 'specialized',
   'workers', 'district', 'districts', 'quarter', 'house', 'houses', 'households', 'facilities', 'office', 'craft', 'parish', 'citizen', 'sources']);
