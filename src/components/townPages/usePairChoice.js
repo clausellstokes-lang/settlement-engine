@@ -7,6 +7,7 @@ import { savePairChoice } from './pairSave.js';
 import { pairOf } from './pairs.js';
 import { summary } from './changeSummary.js';
 import { toldOf } from './WhatChanges.jsx';
+import { followsTold } from './followsTold.js';
 
 /**
  * townPages/usePairChoice.js: WHO A TIE IS BETWEEN, AND ITS KIND, ON THE TIE'S OWN PAGE (R115; the owner's words of about 16:01 UTC on 2026-12-22:
@@ -75,7 +76,7 @@ export function usePairChoice({ saveId, address, record }) {
       const itself = (/** @type {any} */ l) => pair.isIt(l, [String(id), now]);
       const saved = list(base, String(id));
       const of = saved && [pair.key, 'from', 'to'].every((key) => pick[key] === saved[key]) ? '' : `${pick.from}>${pick.to}::${pick[pair.key]}`;
-      lay({ pick, base, town, address: `card:${pair.card}:${now}`, of, told: toldOf(done, itself, base, town, summary), working: false, refused: held.current.refused });
+      lay({ pick, base, town, address: `card:${pair.card}:${now}`, of, told: { ...toldOf(done, itself, base, town, summary), follows: followsTold(base, town) }, working: false, refused: held.current.refused });
     }).catch(() => { drop(); lay({ ...NONE, refused: { code: 'refused' } }); });
     return line.current;
   }, [drop, get, set, saveId, id, lay, pair, list]);

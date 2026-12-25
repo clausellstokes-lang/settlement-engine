@@ -60,15 +60,17 @@ describe('the projection on the page', () => {
   const values = (page) => [...page.querySelectorAll('input[type="range"]')].map((s) => Number(s.value));
   const readings = (page) => [...page.querySelectorAll('[data-town-choice] .cr-val')].map((s) => s.textContent);
 
-  const lines = (page) => [...page.querySelectorAll('[data-town-projection] li')].map((li) => li.textContent);
+  const lines = (page) => [...page.querySelectorAll('[data-town-follows="powers"] .tp-changes__run')].map((p) => p.textContent);
 
   test('nothing is drawn before a change; a move draws the module\'s lines for the held split; nothing is written', () => {
     const { container } = render(<Page />);
     const page = container.querySelector('[data-town-page="backs"]');
     expect(page.querySelector('[data-town-projection]')).toBeNull();
+    expect(page.querySelector('.tp-pick').textContent).toBe('What changesNothing changes yet.');
     fireEvent.change(within(page).getByRole('slider', { name: 'Town Council' }), { target: { value: '0' } });
-    const head = page.querySelector('[data-town-projection] .tp-changes__head');
-    expect(head?.textContent).toBe('What changes');
+    // RE-AIMED (WHAT CHANGES, 2026-12-25): the heading stands from the start, as on every page, with "Nothing changes yet." under it before a move
+    expect(page.querySelector('.tp-pick .tp-changes__head')?.textContent).toBe('What changes');
+    expect(page.querySelector('[data-town-nothing-chosen]')).toBeNull();
     const town = useStore.getState().savedSettlements[0].settlement;
     const answer = applyTownChange({ id: 's1', name: town.name, settlement: town }, { kind: 'set-backs', house: 'Salt works', split: [['Merchant Council', 100], ['Temple of Dawn', 0], ['Town Council', 0]] });
     expect(answer.ok).toBe(true);
