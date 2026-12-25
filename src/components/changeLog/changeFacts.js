@@ -98,6 +98,7 @@ const whole = (op, rows, name) => rows.filter(([, words]) => words).map(([label,
 
 /** The rumours a maker added, changed and took out between two records. @param {any} before @param {any} after @returns {{ acts: Act[], own: Line[] }} */
 function rumoursMoved(before, after) {
+  [before, after] = [withPeopleShown(before), withPeopleShown(after)]; // what is so of a rumour is read off the lines the pages print
   const [was, now] = [rumourEditsOf(before), rumourEditsOf(after)];
   const made = new Set([...townRumorsOf(before), ...townRumorsOf(after)].map((r) => String(r.id)));
   const [gone, stillGone] = [new Set(was.removed || []), new Set(now.removed || [])];

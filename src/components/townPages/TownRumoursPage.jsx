@@ -29,6 +29,7 @@ import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
+import { withPeopleShown } from '../../domain/people/linesThatFit.js'; // as every page prints the people and their ties
 
 /**
  * townPages/TownRumoursPage.jsx: ONE RUMOUR, OR A NEW ONE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21, "so DMs
@@ -97,7 +98,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
   const closedRef = useRef(false);
 
-  const base = row && rec(row.settlement) ? row.settlement : null;
+  const base = row && rec(row.settlement) ? withPeopleShown(row.settlement) : null;
   const stored = useMemo(() => rumourEditsOf(base), [base]);
   const made = useMemo(() => new Map((base ? townRumorsOf(base) : []).map((r) => [r.id, r])), [base]);
   const fresh = !kind.startsWith(ONE);

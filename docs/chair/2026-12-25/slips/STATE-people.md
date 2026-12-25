@@ -55,6 +55,8 @@ Tests set to the new truth, each with its reason on the line:
 - tests/domain/bar4PeopleKinds.test.js: a teacher's line is written the elder first, so one row says it the other way round and one witness moved.
 - tests/generators/bar3People2Rows.test.js: good-humoured and wrathful are contrary on the one table, so another pair of the same town stands as the witness.
 - tests/generators/tailTies2Batch1.test.js: the line on the single vote as it is now said.
+- tests/domain/townEdit/personAttributeConstraint.test.js and tests/helpers/townEditProof.js: beside a chosen line the card says that it is the
+  maker's; the mark is told with the line and has no line of its own.
 - tests/data/contraryTraits.test.js: births ask the one table, and no temper stands beside a flaw it denies.
 - tests/domain/rumors/rumourEdits.test.js: two rivals are rivals, not enemies, so the verdict on their bad blood is "Half right".
 - tests/generators/people/reflexiveSlot.test.js: the want of one who would serve the leaders of a power, as it is now said.
@@ -117,6 +119,25 @@ The sweep is tests/domain/coherence/slipsPeople.test.js; the detectors are `clas
    already. The pages of Institutions and Resources repeat no sentence, only marks such as a price or what a siege has stopped.
 
 What was said before these six is looked up in src/data/people/linesSaidBefore.js, so a saved settlement prints the new words.
+
+## The second readers
+
+CURES OF THE SECOND READERS: HEAD_PLACE
+
+1. A line the maker chose is the line that is printed. The person's page offers only what fits (`whatFitsIn` in linesThatFit.js, asked by the
+   listers of src/domain/townEdit/personAttribute.js), and a line chosen, dealt by the die or typed there is marked on the card as the maker's
+   (`handLines`, the keys of the lines). No page says a marked line otherwise. A line that the engine deals again is its own once more. Whoever
+   writes a person's line after a change asks `handLines` first and takes the mark off with the words. The mark is served to no reader.
+2. A reader's copy names nobody's sex and not all of a person's places, so no tie gives way there and none is made anew that would need a sex: the
+   served sentence stands. Births read the same for maker and reader. In a settlement saved before this lane a reader may still meet the
+   stored sentence of a tie where the maker's page says the new one.
+3. A served record says which of its lines are the maker's (openOwnWords in src/domain/editKit/ownWords.js), so the page and the search leave them.
+4. The page of a rumour, the rows of the sharing choice, "What changes" and a person's page read the people as every other page prints them.
+5. A secret written in the card's own editor is known by the keys that editor writes.
+6. Three second sayings of those who share a calling have words of their own: sentences 155 to 157.
+7. The last branch of a rumour's debt reads what the tie holds, and the reason beside the count of goalSecretRefusals.js is right.
+
+The test is tests/domain/townEdit/chosenLinesStand.test.js, with the last cases of tests/domain/people/linesThatFit.test.js.
 
 ## For the chair to weigh
 
@@ -360,3 +381,9 @@ src/domain/voices/roots.js, where a person comes from; {how} is by road, by the 
 152. Had trouble in another place, and came here {how} {when}.
 153. Came {how} {when}, to get away from trouble elsewhere.
 154. Left somewhere else in a hurry {when}, and came here {how}.
+
+src/data/people/widenedTieLines.js, a shared calling where the two do not do the same work:
+
+155. {A} and {B} answer for each other when people find fault with either.
+156. {A} and {B} lend each other a hand with whatever one of them cannot do alone.
+157. People who ask {A} for help are often sent on to {B}, who sends as many back.

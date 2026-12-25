@@ -11,8 +11,9 @@ export default function useLiftableRumorRows(settlement, on) {
   useEffect(() => {
     let live = true;
     if (!on || !settlement) return undefined;
-    import('../domain/rumors/rumorWords.js').then(({ townRumorWordsOf, rumorLiftable }) => {
-      if (live) setRows(townRumorWordsOf(settlement).filter((w) => rumorLiftable(settlement, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard })));
+    Promise.all([import('../domain/rumors/rumorWords.js'), import('../domain/people/linesThatFit.js')]).then(([{ townRumorWordsOf, rumorLiftable }, { withPeopleShown }]) => {
+      const shown = withPeopleShown(settlement); // as the Rumours tab reads it
+      if (live) setRows(townRumorWordsOf(shown).filter((w) => rumorLiftable(shown, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard })));
     }).catch(() => { if (live) setRows([]); });
     return () => { live = false; };
   }, [on, settlement]);

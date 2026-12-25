@@ -66,6 +66,7 @@ import { resolveGenerationWorldLaw } from '../../generators/generationContext.js
 import { DRAWN_FAMILIES, familyCandidates, goalContextOf, intentKeyOf, isLawFace, pursuitTargetsOf, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
 import { GOAL_SECRET_REFUSED_CLUSTERS } from '../../data/people/goalSecretRefusals.js';
 import { boundReflexives, heldCardLine, reflexiveOf } from '../../data/people/personMention.js';
+import { whatFitsIn } from '../people/linesThatFit.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -125,7 +126,8 @@ function hookOptions(settlement, card) {
   const out = [];
   // the walk is handed an accept that collects each admitted, unheld line and refuses it, so the walk reads every row
   spareHookLine([titlePoolName(text(card.title)), pool], held, '', { worldLaw, institutions, tier: String(settlement.tier || 'town'), stress }, (line) => { if (!out.includes(line)) out.push(line); return false; });
-  return out;
+  const fits = whatFitsIn(settlement); // none that the page would then say otherwise
+  return out.filter((line) => fits.hook(line, card));
 }
 
 /** A goal's two parts, in the order a card holds them. */
@@ -186,7 +188,7 @@ function goalCandidates(settlement, card, part, shortFamily) {
 }
 
 /** @param {Rec} settlement @param {Rec} card @param {Rec} [opts] */
-const goalOptions = (settlement, card, opts = {}) => goalCandidates(settlement, card, /** @type {'short' | 'long'} */ (opts.part)).map((c) => c.text);
+const goalOptions = (settlement, card, opts = {}) => { const fits = whatFitsIn(settlement); return goalCandidates(settlement, card, /** @type {'short' | 'long'} */ (opts.part)).map((c) => c.text).filter((line) => fits.want(line, card)); };
 
 /** @typedef {{ impression: string, disposition: string, behaviour: string }} PresentationRow */
 
@@ -210,8 +212,11 @@ function presentationRows(settlement, card) {
   const own = text(rec(card.presentation).impression);
   const face = text(rec(card.institution).title) || text(faceOfRole(card));
   const lines = titleLinesFor(face);
+  /** those nobody else has the look of; all of them where every one is somebody's @param {PresentationRow[]} all */
+  const onesOwn = (all) => { const own = all.filter((r) => fits.look(r.impression, card)); return own.length ? own : all; };
   /** @type {PresentationRow[]} */
   const rows = [];
+  const fits = whatFitsIn(settlement);
   // each row as the person prints it: a line that binds "themselves" to its holder in the person's own form
   // (`personMention.js :: boundReflexives`, run after the last draw as the forge runs it)
   const push = (/** @type {PresentationRow} */ r) => {
@@ -231,7 +236,7 @@ function presentationRows(settlement, card) {
     }
     const free = admitted.filter((r) => !held.has(heldCardLine(r.behaviour)));
     (free.length ? free : admitted).forEach(push);
-    return { pool: 'title', rows };
+    return { pool: 'title', rows: onesOwn(rows) };
   }
   const pool = /** @type {Record<string, ReadonlyArray<Rec>>} */ (/** @type {unknown} */ (NPC_PLOT_HOOKS));
   const kept = filterDeclared(pool[text(card.category)] || pool.other, { facts, poolId: 'npcData:NPC_PLOT_HOOKS', surface: 'npcs', drawKind: 'R' });
@@ -244,7 +249,17 @@ function presentationRows(settlement, card) {
     const dealt = rec(dealingLinesOfTown(trial, String(seed), { keep }).find((p) => p.id === card.id));
     push({ ...row, behaviour: text(rec(dealt.presentation).behaviour) || row.behaviour });
   }
-  return { pool: 'category', rows };
+  return { pool: 'category', rows: onesOwn(rows) };
+}
+
+/**
+ * THE MAKER'S OWN CHOICE: which lines of a card were chosen or typed on its page, kept on the card by the key of the line (`lineOf`), so that no
+ * page says such a line otherwise (`people/linesThatFit.js`). A line the engine deals again is the engine's once more.
+ * @param {Rec} card @param {string} line @param {boolean} byHand
+ */
+function markLine(card, line, byHand) {
+  const rest = (Array.isArray(card.handLines) ? card.handLines : []).filter((x) => x !== line);
+  if (byHand) card.handLines = [...rest, line].sort(); else if (rest.length) card.handLines = rest; else delete card.handLines;
 }
 
 /** The value that takes a person's own tie out (REMOVING 1, (n)): never a person's id, and never what a die gives. */
@@ -297,6 +312,7 @@ export function dealGoalPart(settlement, card, part, stream) {
   if (!options.length) return false;
   const took = options[Math.floor(stream.random() * options.length)];
   card.goal = { ...goal, [part]: took.text, intent: { ...rec(goal.intent), [part]: took.intent } };
+  markLine(card, `goal-${part}`, false);
   if (part === 'short') {
     const note = took.intent.family === 'CRISIS' ? took.crisisNote : null;
     if (note) card.stressNote = note; else delete card.stressNote;
@@ -336,7 +352,8 @@ export function secretRows(settlement, card) {
   const lines = titleLinesFor(face);
   /** @type {SecretRow[]} */
   const rows = [];
-  const push = (/** @type {SecretRow} */ r) => { if (r.what && r.what !== own && !held.has(heldCardLine(r.what)) && !rows.some((x) => x.what === r.what)) rows.push(r); };
+  const fits = whatFitsIn(settlement);
+  const push = (/** @type {SecretRow} */ r) => { if (r.what && fits.secret(r.what, card) && r.what !== own && !held.has(heldCardLine(r.what)) && !rows.some((x) => x.what === r.what)) rows.push(r); };
   if (lines && lines.secrets.length) {
     const town = { facts: birthFactsOf({ institutions, config, tier }, worldLaw), boundaries: resolveGenerationContentProfile(config).boundaries, held: null };
     for (const r of lines.secrets) {
@@ -344,7 +361,7 @@ export function secretRows(settlement, card) {
       settleTitleLines(scratch, face, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (town)));
       if (scratch.secret.what === r.secret) push({ what: r.secret, stakes: text(scratch.secret.stakes) });
     }
-    if (lines.secrets.some((r) => !held.has(heldCardLine(r.secret)))) return { pool: 'title', holderClass: null, rows };
+    if (rows.length && lines.secrets.some((r) => !held.has(heldCardLine(r.secret)))) return { pool: 'title', holderClass: null, rows };
     rows.length = 0;
   }
   const house = rec(card.institution).kind === 'house' ? institutions.find((i) => String(i.name || '') === text(rec(card.institution).key)) : null;
@@ -544,7 +561,7 @@ function renameByTheSitesWriter(settlement, card, newName) {
  * THE CONSTRAINT'S OPTIONS: the lines the birth chooses the post's limit among, in the town as it stands, the person's own left out; none
  * for a person who has no post. @param {Rec} settlement @param {Rec} card @returns {string[]}
  */
-const constraintOptions = (settlement, card) => (text(card.structuralPosition) ? constraintLinesOf(card, settlement).filter((line) => line !== text(card.activeConstraint)) : []);
+const constraintOptions = (settlement, card) => (text(card.structuralPosition) ? constraintLinesOf(card, settlement).filter((line) => line !== text(card.activeConstraint) && whatFitsIn(settlement).limit(line)) : []);
 
 /** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
 const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, secret: (settlement, card) => secretRows(settlement, card).rows.map((r) => r.what), presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression), temperament: temperamentOptions, name: () => [], constraint: constraintOptions };
@@ -651,6 +668,7 @@ function writeTraits(settlement, change, id, raw, base) {
   card.personality = personality;
   if (again && again !== stands) {
     card.presentation = { ...rec(card.presentation), behaviour: again };
+    markLine(card, 'presentation', false);
     delta.push({ op: 'change', thing, field: 'presentation', cause: 'temperament_dealing_redealt' });
   }
   // the short first, then a long that came to share the short's family by it
@@ -734,6 +752,7 @@ function apply(settlement, change) {
   const left = [];
   // a very rare secret is read beside the hook and the wants (rareSecrets.js): asked again after the change
   const rare = rareRowOf(card.secret);
+  if (['hook', 'constraint', 'presentation', 'goal', 'secret'].includes(attribute)) markLine(card, lineOf(attribute, change.part), true);
   if (attribute === 'hook') {
     // the hook the line shows (the first) replaced, the others kept (the twenty-third chair, 18:13 UTC on 2026-12-19)
     card.plotHooks = [value, ...(Array.isArray(card.plotHooks) ? card.plotHooks.slice(1) : [])];
@@ -773,6 +792,7 @@ function apply(settlement, change) {
           const took = longs[Math.floor(stream.random() * longs.length)];
           goal.long = took.text;
           intent.long = took.intent;
+          markLine(card, 'goal-long', false);
           delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_long_redealt' });
         } else left.push({ thing: { kind: 'person', id }, cause: 'goal_unfit' });
       }
@@ -798,6 +818,7 @@ function apply(settlement, change) {
       }
       if (Object.keys(next).length) {
         card.presentation = { ...rec(card.presentation), ...next };
+        markLine(card, 'presentation', false);
         delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'presentation', cause: 'secret_presentation_redealt' });
       } else left.push({ thing: { kind: 'person', id }, cause: 'presentation_unfit' });
     }
@@ -806,6 +827,7 @@ function apply(settlement, change) {
     const refused = rec(refuseWantsBesideSecrets(settlement, people, list(settlement.relationships), { keep }).find((p) => p.id === card.id));
     if (refused !== card && refused.goal) {
       const note = card.stressNote;
+      for (const part of GOAL_PARTS) if (rec(card.goal)[part] !== rec(refused.goal)[part]) markLine(card, `goal-${part}`, false);
       card.goal = refused.goal;
       if ('stressNote' in refused) card.stressNote = refused.stressNote;
       delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_refused_beside_secret' });
@@ -923,6 +945,7 @@ function writeTyped(settlement, change, attribute, id, bound, raw) {
   const card = /** @type {Rec} */ (list(settlement.npcs).find((p) => String(p.id) === id));
   /** @type {string} */
   let field = attribute;
+  markLine(card, lineOf(attribute, change.part), words !== '');
   if (attribute === 'goal') {
     const part = change.part === 'long' ? 'long' : 'short';
     const intent = { ...rec(rec(card.goal).intent) };

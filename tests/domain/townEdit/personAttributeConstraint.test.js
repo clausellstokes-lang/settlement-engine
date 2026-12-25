@@ -53,7 +53,9 @@ describe('a person\'s constraint', () => {
         if (words === null) expect(options).toContain(now); else expect(now).toBe(words);
         expect(done.delta.map((l) => [l.op, l.thing.kind, l.field])).toEqual([['change', 'person', 'activeConstraint']]);
         expect(unlistedDifferences(s, done.town.settlement, done.delta)).toEqual([]);
-        expect(without({ ...done.town.settlement, npcs: done.town.settlement.npcs.map((q) => (q.id === p.id ? { ...p, ...q } : q)) }, p.id)).toBe(without(s, p.id));
+        // beside the line, the card says that it is the maker's, so that no page says it otherwise (the second readers' 1, 2026-12-25)
+        expect(cardOf(done.town.settlement, p.id).handLines).toEqual(words === undefined ? undefined : ['constraint']);
+        expect(without({ ...done.town.settlement, npcs: done.town.settlement.npcs.map((q) => (q.id === p.id ? { ...p, ...q, handLines: undefined } : q)) }, p.id)).toBe(without(s, p.id));
       }
       expect(applyTownChange(save, change(p.id, { value: 'Not a line of the post.' }))).toMatchObject({ ok: false, code: 'not_an_option' });
       expect(applyTownChange(save, change(p.id, { typed: 'a\nb' }))).toMatchObject({ ok: false, code: 'bad_words' });

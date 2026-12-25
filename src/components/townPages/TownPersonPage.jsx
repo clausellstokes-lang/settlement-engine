@@ -38,6 +38,7 @@ import { traitLine } from '../../data/people/traitWords.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
+import { withPeopleShown } from '../../domain/people/linesThatFit.js'; // as every page prints the people and their ties
 
 /**
  * townPages/TownPersonPage.jsx: A PERSON'S ONE PAGE (TOWN PAGES 4; the twenty-third chair's rulings of 10:56 and 11:03 UTC on
@@ -170,7 +171,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const [aside, setAside] = useState(/** @type {null | { changes: Record<string, unknown>[], town: any }} */ (null));
   const laidAside = useRef(aside); // the same, for a press that waits its turn
   const putAside = (/** @type {typeof aside} */ now) => { laidAside.current = now; setAside(now); };
-  const shownTown = useTelling(aside ? aside.town : town); // SAMPLE WORDS: the words that stand on their entry
+  const shownTown = useTelling(withPeopleShown(aside ? aside.town : town)); // SAMPLE WORDS: the words that stand on their entry
   const townName = town?.name || '';
   const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
   const card = useMemo(() => (personKey == null ? null

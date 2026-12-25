@@ -237,6 +237,6 @@ export function debtTruthOf(ties, a, b, line = '') {
     if (line === NAMES_NO_SIDE) return { kind: 'true', so: `so.debt.between${favour}`, names };
     return { kind: 'half', so: favour ? 'so.debt.back-favour' : 'so.half.debt', names };
   }
-  if (own.length) return { kind: 'false', so: 'so.true.debt', names: { person: a, other: str(own[0].to) } };
+  if (own.length) { const held = heldByTie(own[0]); return { kind: 'false', so: held === 'money' ? 'so.true.debt' : `so.debt.${held}`, names: { person: a, other: str(own[0].to) } }; }
   return { kind: 'false', so: 'so.false.debt', names: { target: a } };
 }
