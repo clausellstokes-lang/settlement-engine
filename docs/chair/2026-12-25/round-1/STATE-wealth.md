@@ -54,6 +54,10 @@ No pull request, by the order.
 14. "Cannot pay for all the repairs and relief that people are asking for." [npcStructure.js, a constraint of the seat; an older save through linesResaid.js]
 15. "{settlement} pays for food before anything else." [the annex, DS-ECO-8, POOR, while people go hungry: there the pool was down to one line]
 
+## Where it stands
+All seventeen classes are cured; the lane is at its end. On the joined tree the sweeps, tests/domain/coherence, the spies' fence, the types, the strict
+types, the linter, the build and the boot smoke pass.
+
 ## What moves in the record, and the proof
 - The pages of settlements born from the same seeds, start commit with the join lane against this lane, over births of every size, calm and under each
   crisis: prosperity, its ordinary standing, the breadth of the economy, the powers and their figures stand still; the income shares sum to a hundred, the
@@ -87,7 +91,7 @@ Every red among the near tests stands on the start commit with the join lane mer
   tailCrisisBatch2, titleKeyDoor127, worldFactRederive.
 - generators: economicStructure, generationCertificationCorpus, generationForkCensus, institutionBudgetPromise, powerEconomyFreshness,
   safetyDescSpread, tailTies3Batch1, troubleHooksPools, x46NpcBand.
-- lint: defenceFactReaders, factLayers, pageClashCensus, presumedThings, presumptionClasses, proseComposed, proseCorpusBytes, proseDrawnAnchors,
+- lint: defenceFactReaders, factLayers, generationForkRegistry.contract, pageClashCensus, presumedThings, presumptionClasses, proseComposed, proseCorpusBytes, proseDrawnAnchors,
   proseEntryContradiction, proseFamilyContract, proseMoveGrammar, proseNumerics, proseWaveGate, proseWiringCensus, samenessCensus, samenessHideable,
   stablePickIds, tuningRegister, writerReach.
 - pdf: goldenViewModel, tailExportsPdf2Batch2.
