@@ -1,6 +1,6 @@
 # SLIPS PLACE: STATE
 
-Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e43b (the lists on top: ccb8a3b1) and joined with it again at dbfc1785. The list is place.md beside this file.
+Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e43b (the lists on top: ccb8a3b1) and joined with it again at dbfc1785, and for the second round at d64e82af. The list is place.md beside this file.
 Numbers 16, 29, 31, 40 and 43 are lines of "What they say" and belong to another builder.
 
 ## What stands
@@ -304,6 +304,10 @@ Fifteen points of the chair, each cured with a test that is red on the first rou
 14. Done: the three tests hold the expected words written out.
 15. Done: the sweep reads the Defence desk's force lines, the PDF's prose and a shared page's lines of its institutions.
 Not touched: the feast names of genesis.js, and the two names one institution can have on one page.
+
+Proof of the second round, on the joined copy at d64e82af: the named tests hold no red that is not red there too. `presumedThings.walker` and `presumptionClasses.walker` are
+red there and carry a few rows of this round (the reworded lines of points 3 and 7, the two offices' names); their registers are closed by the chair. Types 167, strict types 1113, lint, build and
+smoke are green; the dormancy fence is green and its number unmoved. The settlements of the list were forged and printed again, and every number still reads as its row says.
 
 ## What is next
 Nothing is open on this lane.

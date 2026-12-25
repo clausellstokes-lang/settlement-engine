@@ -21,6 +21,8 @@ import { chainHousesOf } from './chainHouses.js';
 import { passingTradeOf } from '../facts/passingHere.js';
 import { PASSING_TRADE } from '../../data/passingTrade.js';
 import { chainAsWorkedHere } from './chainWorkers.js';
+import { importsTakenOff } from './crisisStoppedRow.js';
+import { waresBroughtBy } from '../supply/goodsTownInputs.js';
 
 /** @typedef {Record<string, unknown> & { status?: string, label?: string, needKey?: string, chainId?: string }} ChainRow */
 /** The states that say a chain is at work, though it may be short of something. */
@@ -31,6 +33,13 @@ const recorded = (town) => {
   const chains = /** @type {{ economicState?: { activeChains?: unknown } | null } | null | undefined} */ (town)?.economicState?.activeChains;
   return /** @type {ChainRow[]} */ ((Array.isArray(chains) ? chains : []).filter((c) => c && typeof c === 'object'));
 };
+
+/** What a chain of the passing table buys, or its makers work, that the maker of the settlement took off the imports. @param {ChainRow} chain @param {unknown} town @returns {string[]} */
+function takenOffFrom(chain, town) {
+  const { bought, from } = PASSING_TRADE[String(chain.chainId)] ?? { bought: [], from: null };
+  const wants = [...bought, ...(from?.goods ?? []).flatMap(waresBroughtBy)];
+  return importsTakenOff(town).filter((ware) => wants.includes(ware));
+}
 
 /** @param {ChainRow} chain @param {unknown} town @returns {ChainRow | null} the chain as a page draws it, or null where it stands on nothing */
 function onPage(chain, town) {
@@ -45,7 +54,10 @@ function onPage(chain, town) {
   if (!chain) return null;
   const ware = Object.prototype.hasOwnProperty.call(PASSING_TRADE, String(chain.chainId)); // a ware the forge drew as not passing says entrepot: false
   if ((chain.entrepot !== true && !ware) || !AT_WORK.has(String(chain.status)) || ['own', 'substitute'].includes(chainCarrierOf(chain, town).kind)) return chain;
-  if (standing === 'bought') return { ...chain, status: 'vulnerable', supply: { state: 'bought', wares: [] } };
+  if (standing === 'bought') {
+    const gone = takenOffFrom(chain, town);
+    return gone.length > 0 ? { ...chain, status: 'impaired', supply: { state: 'short', wares: gone } } : { ...chain, status: 'vulnerable', supply: { state: 'bought', wares: [] } };
+  }
   return chain.status === 'entrepot' ? { ...chain, status: 'operational' } : chain;
 }
 

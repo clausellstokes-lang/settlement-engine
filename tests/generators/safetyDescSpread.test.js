@@ -136,9 +136,12 @@ describe('(b) every pool row the line prints is admitted by the FINAL record', (
 const FURTHER = Object.freeze([
   { seed: 'hxd-village-194', toggles: {} },
   { seed: 'hxd-village-41', toggles: { 'village::Defense::Citizen militia': { require: true }, 'village::Defense::Palisade or earthworks': { require: true } } },
+  // 2026-12-25 (safety counts the houses of order, 1943778443): no hxd town or city of 430 is Unsafe behind walls with a garrison any more; hxd-city-0 is so with
+  // the form's two dials for order and crime at 5 and 95
+  { seed: 'hxd-city-0', size: 'city', toggles: {}, dials: { priorityMilitary: 5, priorityCriminal: 95 } },
 ]);
-const furtherBorn = () => FURTHER.map(({ seed, toggles }) => ({ seed, t: /** @type {any} */ (generateSettlementPipeline(
-  birthConfig({ ...DEFAULT_CONFIG, settType: 'village', ...(Object.keys(toggles).length ? { _institutionToggles: toggles } : {}) }), null, { seed, customContent: {} })) }));
+const furtherBorn = () => FURTHER.map(({ seed, toggles, size = 'village', dials = {} }) => ({ seed, t: /** @type {any} */ (generateSettlementPipeline(
+  birthConfig({ ...DEFAULT_CONFIG, settType: size, ...dials, ...(Object.keys(toggles).length ? { _institutionToggles: toggles } : {}) }), null, { seed, customContent: {} })) }));
 
 /** Today's line, spelled as the writer spelled it before the cure, for the branches the cure composes. */
 const TODAY = Object.freeze({

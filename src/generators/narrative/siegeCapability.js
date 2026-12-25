@@ -3,6 +3,8 @@
  * into the history-informed tension sentence used by the coherence pass.
  */
 
+import { isOrAre } from '../../domain/facts/shapingEvent.js';
+
 /**
  * Return a string describing the current state of tensions when recent history
  * supports one. Historical pass-through behavior is preserved for callers
@@ -62,7 +64,7 @@ export const generateSiegeCapability = (
     : `${tensionClause}.`;
 
   return (
-    `The ${eventName} is still present in living memory. ` +
+    `The ${eventName} ${isOrAre(eventName)} still present in living memory. ` +
     punctuatedTension
   );
 };
