@@ -155,6 +155,8 @@ function ConstraintFolds() {
     services: useServicesMatchCount(query, filterOf('services')),
     trade: useGoodsMatchCount(query, filterOf('trade')),
   };
+  // What only belongs to the text (SEARCH IDEAS): it opens a fold as a match does, whatever the fold's filter then hides (`belongs`).
+  const belongs = { institutions: useInstitutionsRelatedCount(query), services: useServicesRelatedCount(query), trade: useGoodsRelatedCount(query) };
   const related = {
     institutions: useInstitutionsRelatedCount(query, filterOf('institutions')),
     services: useServicesRelatedCount(query, filterOf('services')),
@@ -199,7 +201,7 @@ function ConstraintFolds() {
     if (!first || !wrap || !folds || wrap.getBoundingClientRect().height === 0 || matchInWindow(wrap, folds)) return;
     folds.querySelector(`[data-section-id="${first.id}"] .sheet-fold-head`)?.scrollIntoView({ block: 'start', behavior: 'instant' });
   });
-  const openOf = (id) => (query ? (queryOpen[id] ?? matched[id] + related[id] > 0) : !!restOpen[id]);
+  const openOf = (id) => (query ? (queryOpen[id] ?? matched[id] + belongs[id] > 0) : !!restOpen[id]);
   const setOpenOf = (id) => (next) => (query
     ? setQueryOpen((m) => ({ ...m, [id]: next }))
     : setRestOpen((m) => ({ ...m, [id]: next })));

@@ -1,0 +1,123 @@
+/**
+ * searchList.test.js: ONE LIST ASKED ONE QUESTION, as every search of the site but the dossier's own asks it (domain/search/searchList.js):
+ * the order of relevance, what is only related, the slips, the held rows, and what odd typing does.
+ */
+import { beforeAll, describe, expect, test } from 'vitest';
+import { LED, RELATED_SHOWN, askSearchList, isListAsked, makeSearchList, relatedShown, tellingWords } from '../../../src/domain/search/searchList.js';
+import { loadThemes } from '../../../src/domain/search/searchIdeas.js';
+import { SEARCH_LIST_GROUPS } from '../../../src/domain/search/searchListWords.js';
+import { goodThing, institutionThing } from '../../../src/domain/search/searchThings.js';
+import { institutionalCatalog, catalogIdForName } from '../../../src/data/institutionalCatalog.js';
+import { SEARCH_HELD_ROWS, SEARCH_WORD_GROUPS } from '../../../src/domain/dossier/dossierSearchWords.js';
+import { SEARCH_THEMES } from '../../../src/domain/search/searchThemes.js';
+
+beforeAll(loadThemes);
+
+const thing = (name, more = {}) => ({ names: [name], text: [], ...more });
+const ask = (things, q) => { const { direct, related } = askSearchList(makeSearchList(things), q); return { direct: direct.map((h) => h.thing.names[0]), related: related.map((h) => h.thing.names[0]) }; };
+
+const HOUSES = [...new Map(Object.values(institutionalCatalog).flatMap((size) => Object.entries(size).flatMap(([kind, rows]) => Object.entries(rows).map(([name, def]) => [name, { kind, def }])))).entries()]
+  .map(([name, { kind, def }]) => institutionThing(name, { kinds: [kind], text: [def.desc || ''] }));
+const houses = makeSearchList(HOUSES);
+const names = (hits) => hits.map((h) => h.thing.raw);
+
+describe('THE ORDER', () => {
+  test('the very name, a whole word of the name, another word for it, a word of the text, and an idea last and apart', () => {
+    const got = ask([
+      thing('Counting house', { text: ['It lends to a tavern now and then.'] }), thing('Alehouse'), thing('The tavern row'), thing('Tavern'), thing('Annual fair'), thing('Quarry'),
+    ], 'tavern');
+    expect(got.direct).toEqual(['Tavern', 'The tavern row', 'Alehouse', 'Counting house']);
+    expect(got.direct).not.toContain('Annual fair');
+    expect(got.related).not.toContain('Tavern');
+  });
+  test('a thing found directly never stands among the related, and what is related never among the direct', () => {
+    for (const q of ['heist', 'tavern', 'a hard winter', 'bank', 'pilgrimage', 'murder', 'ship']) {
+      const { direct, related } = askSearchList(houses, q);
+      const seen = new Set(direct.map((h) => h.thing));
+      expect(related.filter((h) => seen.has(h.thing)), q).toEqual([]);
+      expect(Math.max(0, ...related.map((h) => h.score)), q).toBeLessThan(Math.min(Infinity, ...direct.map((h) => h.score)));
+    }
+  });
+  test('a hand-written answer of the site is one more name of the thing, under the very name', () => {
+    const led = thing('Subscription', { led: [{ words: ['cancel'], at: 0 }] });
+    expect(ask([thing('Cancel a plan'), led], 'cancel').direct[0]).toBe('Subscription');
+    expect(ask([thing('Cancel'), led], 'cancel').direct[0]).toBe('Cancel');
+    expect(LED.PHRASE).toBeLessThan(5000);
+  });
+  test('the beginning of a word answers while it is typed; a word that is one already is no beginning of another in a question', () => {
+    expect(ask([thing('Blacksmith')], 'blacksm').direct).toEqual(['Blacksmith']);
+    expect(ask([thing('Peat cutter'), thing('Mountain pass')], 'winter cut them off').direct).not.toContain('Peat cutter');
+    expect(ask([thing('Public bathhouse')], 'pub').direct).toEqual([]);
+  });
+});
+
+describe('RELATED', () => {
+  test('an idea leads to what belongs to it: a heist to the thieves and the bank, a pilgrimage to the holy places', () => {
+    const heist = names(relatedShown(askSearchList(houses, 'heist').related));
+    expect(heist.some((n) => /thieves/i.test(n))).toBe(true);
+    expect(heist.some((n) => /bank/i.test(n))).toBe(true);
+    expect(heist.length).toBeLessThanOrEqual(RELATED_SHOWN);
+  });
+  test('what a house makes and needs stands near it', () => {
+    const goods = makeSearchList(['Ale', 'Beer', 'Hops', 'Salt', 'Furs'].map((g) => goodThing(g)));
+    const { direct, related } = askSearchList(goods, 'brewery');
+    expect([...direct, ...related].map((h) => h.thing.raw)).toEqual(expect.arrayContaining(['Ale', 'Beer', 'Hops']));
+    expect([...direct, ...related].map((h) => h.thing.raw)).not.toContain('Furs');
+  });
+});
+
+describe('A SLIP, A PLURAL, A SMALL WORD', () => {
+  test.each([['blaksmith', 'Blacksmith'], ['blacksmiths', 'Blacksmith'], ['assasins', "Assassins' guild"], ['saltworks', 'Salt works'], ['where can I find a blacksmith?', 'Blacksmith'], ['BLACKSMITH', 'Blacksmith'], ['bl\u00e0cksmith', 'Blacksmith']])('"%s" finds %s', (q, name) => {
+    expect(names(askSearchList(houses, q).direct)).toContain(name);
+  });
+  test('the small words and the word "town" say nothing beside another', () => {
+    expect(tellingWords(['a', 'town', 'with', 'a', 'castle'])).toEqual(['castle']);
+    expect(tellingWords(['town'])).toEqual(['town']);
+    expect(tellingWords(['are', 'you'])).toEqual(['are', 'you']);
+  });
+});
+
+describe('THE HELD ROWS are found by their own name and by nothing else', () => {
+  const isHeld = (n) => SEARCH_HELD_ROWS.houseNames.includes(n) || SEARCH_HELD_ROWS.ids.includes(String(catalogIdForName(n) || ''));
+  const held = HOUSES.map((h) => h.raw).filter(isHeld);
+  test('there are such rows, and each is found by its name', () => {
+    expect(held.length).toBeGreaterThanOrEqual(4);
+    for (const n of held) expect(names(askSearchList(houses, n).direct), n).toContain(n);
+  });
+  test('no common word of either table, no theme and no word of their texts reaches one, unless its name holds the word', () => {
+    const typed = new Set([...SEARCH_WORD_GROUPS, ...SEARCH_LIST_GROUPS].flatMap((g) => g.common).concat(SEARCH_THEMES.filter((_, i) => i % 9 === 0).flatMap((r) => r.said.slice(0, 1)), ['auction', 'forged papers', 'missing children', 'safe house', 'captives']));
+    const wrong = [];
+    for (const q of typed) {
+      const { direct, related } = askSearchList(houses, q);
+      for (const h of [...direct, ...related]) if (isHeld(h.thing.raw) && !q.split(' ').some((w) => w.length > 2 && h.thing.raw.toLowerCase().includes(w.slice(0, 5)))) wrong.push(`${q}: ${h.thing.raw}`);
+    }
+    expect(wrong).toEqual([]);
+  }, 120_000);
+});
+
+describe('ODD TYPING', () => {
+  test('nothing under two letters, nothing for signs alone', () => {
+    for (const q of ['', ' ', 'a', '?', '!!!', '....', '\u2019', "'", '\u0000', null, undefined, 7, {}, '-- --']) {
+      expect(isListAsked(q), String(q)).toBe(false);
+      expect(() => askSearchList(houses, q)).not.toThrow();
+    }
+  });
+  test('two letters, a very long text, every sign of a pattern', () => {
+    expect(names(askSearchList(houses, 'in').direct).length).toBeGreaterThan(0);
+    const long = 'where in the world is there a blacksmith who '.repeat(400);
+    const at = performance.now();
+    const { direct, related } = askSearchList(houses, long);
+    expect(names([...direct, ...related])).toContain('Blacksmith');
+    expect(names(askSearchList(houses, 'blacksmith '.repeat(9000)).direct)).toContain('Blacksmith');
+    expect(performance.now() - at).toBeLessThan(5000);
+    for (const q of ['(', '[a-z', 'a{2}', '\\d+', '*', 'inn (', '$^', '.*', 'smith|inn']) expect(() => askSearchList(houses, q), q).not.toThrow();
+  });
+});
+
+describe('THE WORDS FOR WHAT ONLY THE LISTS HOLD', () => {
+  test('are small plain letters, and no word is told twice', () => {
+    const common = SEARCH_LIST_GROUPS.flatMap((g) => g.common);
+    expect(common.filter((w) => !/^[a-z0-9]+(?: [a-z0-9]+)*$/.test(w))).toEqual([]);
+    expect(common.filter((w, i) => common.indexOf(w) !== i)).toEqual([]);
+  });
+});

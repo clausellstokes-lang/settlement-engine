@@ -217,9 +217,8 @@ describe('CompendiumPanel — decomposition smoke', () => {
   // COMPENDIUM-INSTITUTIONS-2 (the chair's catch at the look-first, 2026-11-10): the in-place
   // filter narrows inside any element of five or more children, and H7's fact lines put every
   // institution card past five, so "inn" split cards apart (titles without lines, lines without
-  // titles). The owner's rule stands: "The search bar acts as a search bar that filters based
-  // on string matching". An ENTRY is shown whole or hidden whole; the string is matched against
-  // the entry's whole text, as before.
+  // titles). An ENTRY is shown whole or hidden whole. Since 2026-12-25 (SEARCH IDEAS, the owner's newer word over the rule of string
+  // matching) other words for an inn find a card too, so what is held is: every card that prints the word stands, whole.
   const isHidden = (el) => !!el.closest('[data-filter-hidden]');
   test('the Institutions filter shows each card WHOLE or hides it WHOLE ("inn"), and clearing restores all 282', async () => {
     const CompendiumPanel = (await import('../../src/components/CompendiumPanel.jsx')).default;
@@ -227,18 +226,21 @@ describe('CompendiumPanel — decomposition smoke', () => {
     const cards = () => [...container.querySelectorAll('[data-compendium-filter-root] [id^="inst-"]')];
     expect(cards()).toHaveLength(282);
     fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: 'inn' } });
+    const word = /(?:^|[^a-z])inns?(?![a-z])/i;
     const all = cards();
     const shown = all.filter((c) => !isHidden(c));
     expect(shown.length).toBeGreaterThan(0);
     for (const c of shown) {
-      expect(c.textContent.toLowerCase(), c.id).toContain('inn');
       // whole: no part of a shown card is hidden — its title, description and every fact line
       expect(c.querySelectorAll('[data-filter-hidden]').length, c.id).toBe(0);
     }
-    for (const c of all.filter(isHidden)) expect(c.textContent.toLowerCase().includes('inn'), c.id).toBe(false);
+    expect(shown[0] && word.test(shown[0].textContent)).toBe(true);
+    expect(shown.length).toBeLessThan(282);
+    const kept = new Set(shown.map((c) => c.id));
     fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: '' } });
     expect(cards().filter(isHidden)).toHaveLength(0);
     expect(cards()).toHaveLength(282);
+    expect(cards().filter((c) => word.test(c.querySelector('.cx-name').textContent) && !kept.has(c.id)).map((c) => c.id), 'every inn by its name was among them').toEqual([]);
   });
 
   // The same rule on a second page measured past five children before the fix: Economy's band

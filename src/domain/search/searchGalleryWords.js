@@ -40,7 +40,9 @@ function sameAs(w) {
     rowsBy = new Map();
     for (const g of [...SEARCH_WORD_GROUPS, ...SEARCH_LIST_GROUPS]) {
       // single words first: other people wrote plain words, not the site's full names
-      const all = [...g.common, ...g.own.slice(0, 6)].map(plain);
+      const one = (/** @type {string} */ w) => (w.includes(' ') ? w : singularOf(w));
+      const [own, common] = [g.own.slice(0, 6), g.common].map((ws) => ws.map((w) => one(plain(w))));
+      const all = [...own.filter((w) => !w.includes(' ')).slice(0, 2), ...common, ...own];
       const of = [...all.filter((w) => !w.includes(' ')), ...all.filter((w) => w.includes(' '))];
       for (const c of g.common) { const key = singularOf(plain(c)); rowsBy.set(key, [...(rowsBy.get(key) || []), of]); }
     }

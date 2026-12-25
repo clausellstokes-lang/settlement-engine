@@ -50,6 +50,12 @@ function ShowKeysToggle({ on, onChange }) {
   );
 }
 
+// What an operation's row prints that its entry does not hold: its class, whether it can be undone and, when they are shown, its keys.
+const opLines = (o, keys) => [
+  klassWord(o.klass), o.undoToken ? 'Can be undone' : 'Cannot be undone',
+  ...(keys ? [o.opType, `scope: ${o.targetScope}`, o.receiptRef ? `receipt: ${o.receiptRef}` : 'no receipt'] : []),
+];
+
 // The Operations page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 13; `CompendiumRoll.jsx`): the page's
 // two lines as notes; the count line as the lead; the class buttons, the legend and the keys' toggle kept; an index of
 // its classes (each class word with its count, which the count line's tally carried); each class (canon, macro,
@@ -69,7 +75,7 @@ export function OperationsHub({ search = '' }) {
   const filters = ['all', 'canon', 'macro', 'mechanical'];
   const ideas = useSearchIdeas(!!search);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `ideas`: asked anew once the table of themes is there
-  const find = useMemo(() => sectionSearch('operations', search), [search, ideas]);
+  const find = useMemo(() => sectionSearch('operations', search, [], new Map(ops.entries.map((o) => [`op-${slug(o.opType)}`, opLines(o, showKeys)])), showKeys ? ' keys' : ''), [search, ideas, ops.entries, showKeys]);
   const shown = useMemo(
     () => find.rows(ops.entries.filter((o) => klass === 'all' || o.klass === klass), (o) => `op-${slug(o.opType)}`),
     [ops.entries, klass, find],
@@ -152,10 +158,11 @@ const presetLines = (p) => [`How eventful the realm is: ${p.intensityLabel}`, `W
 const presetLabel = (k) => (CD.presets.find((p) => p.id === k) || {}).label || k;
 export function SystemsHub({ search = '' }) {
   const { pressures, systems, presets } = CD;
+  const printed = new Map([...systems.map((x) => [`system-${slug(x.id)}`, [litLine(x)]]), ...presets.map((p) => [`preset-${slug(p.id)}`, [presetName(p), ...presetLines(p)]])]);
   const find = sectionSearch('living', search, [
     { id: 'head-pressures', name: PRESSURE_HEAD, text: PRESSURE_BODY }, { id: 'head-systems', name: SYSTEMS_HEAD }, { id: 'head-presets', name: PRESETS_HEAD },
     { id: 'head-lifecycle', name: LIFECYCLE_HEAD, text: CD.lifecycle.satellites }, { id: 'head-goals', name: GOALS_HEAD, text: CD.npcGoals.note },
-  ]);
+  ], printed);
   const open = find.on;
   // Every list A to Z by the name printed (LISTS 123 to 125).
   const press = find.rows(orderByName(pressures.entries, (p) => p.label), (p) => `pressure-${slug(p.id)}`);

@@ -55,9 +55,15 @@ describe('the finding', () => {
     expect(find('r')).toEqual([]);
     expect(find('re').length).toBeGreaterThan(0);
   });
-  test('answers in the page’s order of groups, up to five of each before "Show all"', () => {
+  // 2026-12-25 (SEARCH IDEAS): the group of the best answer stands first, the others by their own best; before, they kept one order
+  test('answers with the group of the best answer first, up to five of each before "Show all"', () => {
     const groups = find('settlement', { signedIn: true, saves: [{ id: 'x', name: 'Settlement Rock' }] });
-    expect(groups.map((g) => g.id)).toEqual([...SITE_GROUPS]);
+    expect(groups.map((g) => g.id).sort()).toEqual([...SITE_GROUPS].sort());
+    const best = groups.map((g) => g.hits[0]?.score || 0);
+    expect(best).toEqual([...best].sort((a, b) => b - a));
+    expect(best[0]).toBe(Math.max(...groups.flatMap((g) => g.hits.map((h) => h.score))));
+    expect(find('blacksmith')[0].hits[0].place.name).toBe('Blacksmith');
+    expect(find('refund')[0].hits[0].place.href).toBe('/terms#terms-refunds');
     for (const g of groups) {
       expect(g.first).toBeGreaterThan(0);
       expect(g.first).toBeLessThanOrEqual(Math.min(FIRST_SHOWN, g.hits.length));

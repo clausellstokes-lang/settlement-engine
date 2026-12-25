@@ -17,7 +17,7 @@ let printedOf = null;
 function printedById() {
   printedOf ??= new Map(distinctInstitutions().map((/** @type {any} */ i) => {
     const f = institutionFacts(i);
-    return [institutionAnchor(i.name), /** @type {string[]} */ ([institutionText(i), ...(f.services || []).map((n) => institutionDisplayName(n)), f.needs, f.makes, i.category].filter(Boolean))];
+    return [institutionAnchor(i.name), /** @type {string[]} */ ([institutionText(i), ...(f.services || []).map((n) => institutionDisplayName(n)), f.needs, f.makes, ...(f.flowsInto || []).map((t) => t.printed), i.category].filter(Boolean))];
   }));
   return printedOf;
 }
@@ -31,19 +31,21 @@ const KINDS = new Set(['Size', 'Trade route', 'Regional threat', 'Resource', 'Ar
 export function compendiumThing(e) {
   const house = e.tab === 'institutions';
   return {
-    names: [e.term, ...(e.also || [])], kinds: KINDS.has(e.category) ? [e.category] : [], text: (house && printedById().get(e.id)) || [e.text, e.category], key: e.id,
+    // a house's other names are its names; the names a way of ruling goes by are said of it
+    names: [e.term, ...(house ? e.also || [] : [])], kinds: KINDS.has(e.category) ? [e.category] : [],
+    text: (house && printedById().get(e.id)) || [e.text, ...(e.also || []), e.category], key: e.id,
     ...(house ? { type: 'institution' } : {}), ...(/^(?:level|governance)-/.test(e.id) ? { scale: true } : {}), raw: e,
   };
 }
 
 /** @type {Map<string, { of: number, list: ReturnType<typeof makeSearchList> }>} each list, its words read once */
 const lists = new Map();
-/** @param {string} name @param {ReadonlyArray<any>} entries @param {ReadonlyArray<{ id: string, name: string, text?: string }>} [heads] */
-function listOf(name, entries, heads = []) {
+/** @param {string} name @param {ReadonlyArray<any>} entries @param {ReadonlyArray<{ id: string, name: string, text?: string }>} [heads] @param {Map<string, string[]>} [printed] */
+function listOf(name, entries, heads = [], printed = new Map()) {
   const had = lists.get(name);
   const of = entries.length; // a door that opens brings its entries, and the list is made again
   if (had && had.of === of) return had.list;
-  const list = makeSearchList([...entries.map(compendiumThing), ...heads.map((h) => ({ names: [h.name], text: [h.text || ''], raw: { id: h.id, head: true } }))]);
+  const list = makeSearchList([...entries.map(compendiumThing).map((t) => (printed.has(t.raw.id) ? { ...t, text: [...(t.text || []), .../** @type {string[]} */ (printed.get(t.raw.id))] } : t)), ...heads.map((h) => ({ names: [h.name], text: [h.text || ''], raw: { id: h.id, head: true } }))]);
   lists.set(name, { of, list });
   return list;
 }
@@ -54,14 +56,18 @@ export function askCompendium(query) {
   return { direct: direct.map((h) => h.thing.raw), related: relatedShown(related).map((h) => h.thing.raw) };
 }
 
+/** The entries of a list that a text finds, the best first (none that is only related). @param {unknown} query @param {ReadonlyArray<any>} [index] */
+export const matchCompendium = (query, index = compendiumGlobalSearchIndex()) => askSearchList(listOf(`list ${index.length} ${index[0]?.id || index[0]?.term || ''}`, index), query).direct.map((h) => h.thing.raw);
+
 /**
  * "SEARCH THIS SECTION": what the typed words find on one section's page, asked by the entry's id. With nothing typed every row stands in
  * its own order. A part's heading, which is no entry, is handed in `heads` and asked by its id too.
- * @param {string} tab @param {unknown} search @param {ReadonlyArray<{ id: string, name: string, text?: string }>} [heads]
+ * What a row prints there and its entry does not hold is handed in `printed`, by the entry's id; `as` names the list where that changes.
+ * @param {string} tab @param {unknown} search @param {ReadonlyArray<{ id: string, name: string, text?: string }>} [heads] @param {Map<string, string[]>} [printed] @param {string} [as]
  */
-export function sectionSearch(tab, search, heads) {
+export function sectionSearch(tab, search, heads, printed, as = '') {
   const on = isListAsked(search);
-  const found = on ? askSearchList(listOf(tab, compendiumGlobalSearchIndex().filter((/** @type {any} */ e) => e.tab === tab), heads), search) : { direct: [], related: [] };
+  const found = on ? askSearchList(listOf(`${tab}${as}`, compendiumGlobalSearchIndex().filter((/** @type {any} */ e) => e.tab === tab), heads, printed), search) : { direct: [], related: [] };
   const at = new Map(found.direct.map((h, i) => /** @type {[string, number]} */ ([h.thing.raw.id, i])));
   const has = (/** @type {string} */ id) => !on || at.has(id);
   return {

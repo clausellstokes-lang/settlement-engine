@@ -142,7 +142,7 @@ export function patternOf(q) {
   const held = patterns.get(q);
   if (held) return held;
   if (patterns.size > 6000) patterns.clear();
-  const words = q.split(' ');
+  const words = q.split(' ').slice(0, 40); // no question is longer, and a pattern of thousands of words is none
   const whole = words.map(wordPattern).join('[ -]');
   const typed = [...words.slice(0, -1).map(wordPattern), escapeRegExp(words[words.length - 1])].join('[ -]');
   const single = words.length === 1 && /^[a-z]{4,}$/.test(q) && !/^[a-z]{1,4}ings?$/.test(q) && !NO_COMPOUND.has(q) && !NO_COMPOUND.has(singularOf(q));

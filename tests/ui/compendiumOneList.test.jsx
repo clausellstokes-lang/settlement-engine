@@ -10,7 +10,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent, act } from '@testing-library/react';
 import CompendiumPanel from '../../src/components/CompendiumPanel.jsx';
-import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
+import { matchCompendium } from '../../src/components/compendium/compendiumSearchList.js';
 import { compendiumGlobalSearchIndex } from '../../src/components/compendium/institutionSearchEntries.js';
 import { landingOf } from '../../src/components/compendium/CompendiumRoll.jsx';
 import { COMPENDIUM_INDEX } from '../../src/domain/compendium/searchIndex.js';

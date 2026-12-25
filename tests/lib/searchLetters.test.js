@@ -6,8 +6,8 @@ import { powerNameHits, substitutePowerName } from '../../src/domain/powerNameMa
 import { compareNames, orderByName } from '../../src/design/organic/lookOrder.js';
 import { foldSearchText } from '../../src/domain/dossier/dossierSearch.js';
 import { rankAddingRows } from '../../src/components/townPages/addingSearch.js';
-import { everyWord, wordsOf } from '../../src/components/generate/searchWords.js';
-import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
+import { housesFound } from '../../src/components/generate/searchWords.js';
+import { matchCompendium } from '../../src/components/compendium/compendiumSearchList.js';
 import { matchesQuery, sortGroupsAlphabetical } from '../../src/components/map/heraldFilter.js';
 import { humanize } from '../../src/pdf/lib/format.js';
 import { shareCardFilename } from '../../src/lib/shareImage.js';
@@ -24,7 +24,7 @@ describe('a name is found by its plain letters', () => {
       expect(searchLetters(name)).toBe(typed);
       expect(foldSearchText(name)).toBe(typed);
       expect(foldSearchText(typed)).toBe(typed);
-      expect(everyWord(wordsOf(typed), [name])).toBe(true);
+      expect(housesFound({ Economy: { [name]: { desc: '' }, Other: { desc: '' } } }, typed).matches.size).toBe(1);
       expect(rankAddingRows([{ name: 'Other' }, { name }], typed, (r) => [r.name])?.map((r) => r.name)).toEqual([name]);
       expect(matchCompendium(typed, [{ term: name, category: '' }])).toHaveLength(1);
       expect(matchesQuery({ headline: `${name} spoke.` }, typed)).toBe(true);

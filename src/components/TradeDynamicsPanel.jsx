@@ -291,8 +291,8 @@ function GoodsPanel({ query = '' } = {}) {
             : [...orderByGroup(sorted, { nameOf: g => goodNamePrinted(g.name), groupOf: g => catLabel(g.category) })
               // under a text a kind's goods stand best first, in the order the search found them
               .map(({ label, members }) => ({ label, members: search ? sorted.filter((g) => members.includes(g)) : members })),
-              ...(related.length ? [{ label: RELATED_WORD, members: related }] : [])].map(({ label, members }) => (
-              <div key={label} className="cr-fine-group" style={label ? undefined : { marginTop: 'var(--space-4)' }}>
+              ...(related.length ? [{ label: RELATED_WORD, members: related, only: true }] : [])].map(({ label, members, only }) => (
+              <div key={label} data-related={only ? '' : undefined} className="cr-fine-group" style={label ? undefined : { marginTop: 'var(--space-4)' }}>
                 {label && <p className="sg-label">{label}</p>}
                 {members.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)}
               </div>

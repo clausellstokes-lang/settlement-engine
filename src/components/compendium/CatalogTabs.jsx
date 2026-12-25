@@ -51,35 +51,35 @@ export function TiersTab({ search='' }) {
   const lands = kept('head-terrain', orderByName(CD.terrain, landName), (t) => `terrain-${slug(t.id)}`);
   return <>
     <div id="tiers" className="sg-prose cx-note"><p>A settlement’s size sets its population and which institutions it can have.</p></div>
-    {sizes.length > 0 && <section data-filter-keep="">
-      <h2 id="sizes">Sizes</h2>
-      <dl className="sg-fields cx-side">
+    {sizes.length > 0 && <>
+      <h2 data-filter-keep="" id="sizes">Sizes</h2>
+      <dl className="sg-fields cx-side" data-filter-keep="">
         {/* P19 (2026-12-06): each tier row is its own landing, as each institution row is,
             so /compendium/tier-village opens on the Village row (searchIndex.js anchors here). */}
         {sizes.map((t) => (
           <div key={t.id} id={`tier-${t.id}`} data-filter-entry=""><dt>{sizeName(t)}<span className="cx-pop">population {sizePeople(t)}</span></dt><dd>{SIZE_READING[t.id] || ''}</dd></div>))}
       </dl>
-    </section>}
-    {routes.length > 0 && <section data-filter-keep="">
-      <h2 id="trade-routes">Trade routes</h2>
-      <dl className="sg-fields cx-side">
+    </>}
+    {routes.length > 0 && <>
+      <h2 data-filter-keep="" id="trade-routes">Trade routes</h2>
+      <dl className="sg-fields cx-side" data-filter-keep="">
         {routes.map(([name,desc])=>(<div key={name} data-filter-entry=""><dt>{name}</dt><dd>{desc}</dd></div>))}
       </dl>
-    </section>}
-    {threats.length > 0 && <section data-filter-keep="">
-      <h2 id="threat">Regional threat</h2>
-      <div className="sg-prose cx-note"><p>How dangerous the country around a settlement is. More danger makes walls, a militia and a siege more likely.</p></div>
-      <dl className="sg-fields cx-side">
+    </>}
+    {threats.length > 0 && <>
+      <h2 data-filter-keep="" id="threat">Regional threat</h2>
+      <div className="sg-prose cx-note" data-filter-keep=""><p>How dangerous the country around a settlement is. More danger makes walls, a militia and a siege more likely.</p></div>
+      <dl className="sg-fields cx-side" data-filter-keep="">
         {threats.map(([name,desc])=>(<div key={name} data-filter-entry="" className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
       </dl>
-    </section>}
-    {lands.length > 0 && <section data-filter-keep="">
-      <h2 id="terrain">Terrain</h2>
-      <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, which institutions are likely, and how much food must be brought in.</p></div>
-      <dl className="sg-fields cx-side">
+    </>}
+    {lands.length > 0 && <>
+      <h2 data-filter-keep="" id="terrain">Terrain</h2>
+      <div className="sg-prose cx-note" data-filter-keep=""><p>Terrain shapes which resources lie near, which institutions are likely, and how much food must be brought in.</p></div>
+      <dl className="sg-fields cx-side" data-filter-keep="">
         {lands.map((t)=>(<div key={t.id} data-filter-entry=""><dt>{landName(t)}</dt><dd>{t.reading}</dd></div>))}
       </dl>
-    </section>}
+    </>}
     <RelatedRows entries={find.related} />
   </>;
 }

@@ -45,6 +45,9 @@ export const SEARCH_LIST_GROUPS = Object.freeze([
   row(['divided', 'split', 'factional', 'infighting', 'polarized', 'polarised'], ['Politically fractured', 'Fractured', 'Order among the powers', 'Politically']),
   row(['crisis', 'crises', 'disaster', 'trouble', 'emergency', 'problems', 'bad times', 'hard times'], ['Crises and safety', 'Famine', 'Disease outbreak', 'Under siege', 'The Great Calamity']),
   row(['recovery', 'boom', 'rebuilding', 'rebuild', 'bounce back', 'prosper again'], ['Recovery and boom', 'Aid and generosity', 'Restore order']),
+  row(['earthquake', 'quake', 'tremor', 'landslide'], ['Great Quake', 'The Great Calamity']),
+  row(['great flood', 'flooding', 'flooded', 'deluge'], ['Great Flood', 'The Great Calamity']),
+  row(['doctor', 'physician', 'medic', 'surgeon'], ['Healer (divine, 1st level)', 'Healer', 'Small hospital', 'Apothecary', 'Major hospital']),
   // money, food and trade
   row(['rich', 'richest', 'riches', 'wealth', 'affluent', 'money', 'well off'], ['Wealthy', 'Prosperous', 'Prosperity', 'Comfortable', 'Merchants\' haven']),
   row(['poverty', 'destitute', 'poorest', 'struggling', 'slum', 'slums', 'needy'], ['Poor', 'Struggling', 'Prosperity', 'Almshouse']),

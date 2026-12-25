@@ -318,9 +318,11 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
 
       {!isCollapsed && (
         <div>
-          {rowsInOrder(Object.entries(institutions), places).map(([name, def, first]) => (<Fragment key={name}>
-            {first && <p className="sg-label" data-related="">{RELATED_WORD}</p>}
+          {rowsInOrder(Object.entries(institutions), places).map((run, only) => run.length > 0 && <div key={only ? 'related' : 'found'} data-related={only ? '' : undefined}>
+          {only === 1 && <p className="sg-label">{RELATED_WORD}</p>}
+          {run.map(([name, def]) => (
             <InstitutionCard
+              key={name}
               name={name}
               def={def}
               tier={tier}
@@ -328,8 +330,9 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
               state={getToggleState(toggles, tier, category, name, !!(def._outOfTier))}
               isOutOfTier={!!(def._outOfTier)}
               onToggle={onToggle}
-            /></Fragment>
+            />
           ))}
+          </div>)}
         </div>
       )}
 
@@ -561,14 +564,13 @@ import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 3
 import { standingChoice, standingCounts, forcesElsewhere } from './generate/institutionStanding.js'; // second pass, row 323: at the foot so no line above moves (proseNumerics' exact identity)
 import { houseNamePrinted, linePrinted } from './generate/formNames.js'; // second pass, rows 320 and 335: the names and lines as the town prints them; at the foot for the same reason
 import { orderByName } from '../design/organic/lookOrder.js'; // LISTS 2, Part 3: at the foot so no line above moves
-import { Fragment } from 'react';
-// A category's rows: A to Z by the printed name; under a text the best match first, then those that are only related, the first of
-// them told (`first`) so that the word "Related" stands over it.
+// A category's rows in two runs: the matches (at rest every row, A to Z by the printed name; under a text the best first), then those that
+// are only related, over which the word "Related" stands.
 function rowsInOrder(entries, places) {
   const az = orderByName(entries, ([n]) => houseNamePrinted(n));
-  if (!places) return az;
+  if (!places) return [az, []];
   const matches = bestFirst(az.filter(([n]) => places.matches.has(n)), places.matches, ([n]) => n);
   const related = bestFirst(az.filter(([n]) => !places.matches.has(n)), places.related, ([n]) => n);
-  return [...matches, ...related.map(([n, def], i) => [n, def, i === 0])];
+  return [matches, related];
 }
 import { useSearchIdeas } from '../hooks/useSearchIdeas.js';

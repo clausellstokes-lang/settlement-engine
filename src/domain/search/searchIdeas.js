@@ -29,9 +29,9 @@ export function loadThemes() {
 /** A word as the themes compare it: in the singular, and a verb by what all its forms begin with ("mourn", "mourning"; "hide", "hiding"). @param {string} w @returns {string} */
 export function rootOf(w) {
   const s = singularOf(w);
-  const m = /^([a-z]{4,}?)(?:ing|ed)$/.exec(s);
-  const base = m && !/(?:ee|[^aeiouy]{4})$/.test(m[1]) ? m[1].replace(/([b-df-hj-km-np-rtv-z])\1$/, '$1') : s;
-  return base.length > 4 ? base.replace(/e$/, '') : base;
+  const m = /^([a-z]*[aeiouy][a-z]*[^aeiou])(?:ing|ed)$/.exec(s);
+  const base = m && m[1].length > 2 ? m[1].replace(/([b-df-hj-km-np-rtv-z])\1$/, '$1') : s;
+  return base.length > 3 ? base.replace(/e$/, '') : base;
 }
 
 /** @typedef {{ words: string[], row: number, weight: number, less?: number }} Said one phrase of a row, by its roots, and what they weigh together */

@@ -265,8 +265,8 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
               const allowedCount = svcEntries.filter(([n,d]) => { const t=getToggle(catName,svcKey,n,d); return t.allow&&!t.force; }).length;
 
               return (
-                <div key={svcKey}>
-                  {svcKey === firstRelated && <p className="sg-label" data-related="">{RELATED_WORD}</p>}
+                <div key={svcKey} data-related={svcKey in related ? '' : undefined}>
+                  {svcKey === firstRelated && <p className="sg-label">{RELATED_WORD}</p>}
                   {/* On the sheet (SITE-PAGE CREATE P, unit 3): a house's head is a line under a hairline, as Trade's
                       lists' heads (the shared Button, drawn by the style it is handed, as the strip's chips are); open
                       or shut told by its mark and aria-expanded, never by a ground. */}

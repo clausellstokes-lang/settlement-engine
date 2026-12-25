@@ -52,6 +52,7 @@ const IMPORTERS = [
   'src/components/new/tabs/ResourcesTab.jsx', // what a resource's chain ends in, by the name printed
   // LINKS 2, point B: the goods a house's entry says need it, by the name printed
   'src/domain/display/houseWork.js',
+  'src/domain/dossier/dossierSearchPages.js', 'src/domain/search/searchThings.js', // a search finds a good by the name a person reads (2026-12-25)
   'src/pdf/lib/viewModelBodySlices.js',
   'src/pdf/sections/Cover.jsx',
   'src/pdf/sections/EconomicsTrade.jsx',
