@@ -937,14 +937,14 @@ describe(`the hideable-house walker of the sameness pools (base ${BASE})`, async
       /** @type {Record<string, [string, string]>} word -> [a hit, a non-hit] */
       const cases = {
         organised: ['A chapter of organized crime. Thirty to a hundred members.', 'Guild-organised carpenters, joiners and wrights.'],
-        underground: ['A standing underground market dealing contraband, forged papers, and services no law permits.', 'Drains laid underground.'],
-        criminal: ['Miles of tunnel and catacomb turned to shelter for criminals and refugees alike.', 'Commercial, criminal, and ecclesiastical benches, each in its own house.'],
+        underground: ['A standing underground market dealing contraband, forged papers, and services no law permits.', 'Drains laid underground, which is uncommon.'],
+        criminal: ['Miles of tunnel and catacomb turned to shelter for criminals and refugees.', 'Commercial, criminal, and ecclesiastical benches, each in its own house.'],
         gang: ['The criminal syndicate the city has never rooted out, for fear that open gang war would be worse.', 'A stone quarry, its blocks cut and dressed by a gang of quarrymen.'],
         crime: ['A crime wave the watch cannot stem.', 'Separate courts for trade, for crime, and for the church.'],
         corrupt: ['Bribes and corrupted border infrastructure hold it together.', 'Corrupt, vain and quick to anger.'],
         racket: ['A "security fee" that is, in practice, a protection racket.', 'The racket of the mill wheel never stops.'],
         shadow: ['A shadow market trades behind the granary.', 'Never end up in their shadow.'],
-        thief: ['On the payroll of the thieves\' guild as a silent informant.', 'Enough to discourage the casual thief.'],
+        thief: ['On the payroll of the thieves\' guild, and tells it what they hear.', 'Enough to discourage the casual thief.'],
         clandestine: ['An entirely clandestine trade in persons.', 'An open trade in persons.'],
         syndicate: ['The syndicate takes its cut.', 'The guild takes its cut.'],
         underworld: ['An underworld power the city has never rooted out.', 'A power the city has never rooted out.'],
@@ -958,7 +958,7 @@ describe(`the hideable-house walker of the sameness pools (base ${BASE})`, async
         expect(crimeTextForm(miss), miss).toBeNull();
       }
       expect(crimeTextForm('Several courts sitting at once, each to its province: commercial, criminal, appellate, ecclesiastical.')).toBeNull();
-      expect(crimeTextForm('Holds debtors, criminals, and political prisoners alike.')).toBe('criminal'); // the plural is kept
+      expect(crimeTextForm('Debtors and criminals are kept here, and political prisoners with them.')).toBe('criminal'); // the plural is kept
     });
 
     test('THE WATCH: a new line with a bare crime word outside both form sets is listed, not red; seen, or a form\'s word, it is not listed', () => {

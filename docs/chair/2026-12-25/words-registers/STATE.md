@@ -37,16 +37,80 @@ So 28 and 91 fresh lines stood before the pass; they are old, not the pass's.
 - Rulings I took, open to a veto: the 91 older lines and the 23 rows reworded before the pass are written down too, under
   names of their own (`before`, `earlier`), so that both walkers guard again.
 
+- PIECE 2, the other registers and walkers. Set to the new words, each through its own door where it has one:
+  siegeLines (21 rows follow, 18 leave, 1 joins), claimExclusions, priceLines, partyPlacingLines, stable pick ids (its door:
+  1253 re-worded, 11 older ids added, none retired; no line moved to another id), samenessHideable (bank and readings carried
+  slot by slot over both trees), factLayers, oneSpelling, personMentionCase (the they-table), the byte ledger of the state
+  prose (18 KB less), the wiring census (its own script), proseMoveGrammar, proseEntryContradiction, institutionLabelSeam,
+  and planted quotes in four more. tests/copy: the landing, the culture lines, the Compendium, the legal pins (one sentence
+  each on Terms and Privacy), four ruled rows, the voice ledger (shrunk).
+- THE CONDITIONS OF THE LINES: 34,134 declared rows of 720 modules read before and after the pass, row by row (needs, excludes,
+  crisis, marks, twins, tags). No line lost a condition. The only two that moved are the two famine marks added at a923510b5d.
+
 ## Next
 1. (done) The two registers of what a line presumes.
-2. The other registers and walkers of tests/lint.
-3. tests/docs, tests/copy, tests/architecture, tests/audit, tests/fixtures; then the red names the chair sends.
+2. (done, but for the reds below) The other registers and walkers of tests/lint; tests/copy, tests/audit, tests/architecture.
+3. The red names the chair sends.
+
+## Red, and why
+RED BECAUSE THE WALKER IS RIGHT (each waits for a word of the chair; the numbers are those of the next section):
+- tests/docs/compendiumDataFreshness: point A below.
+- tests/copy/houseDescBritish ARM 1: point B below.
+- tests/lint/partyPlacingLines (3): sentences 2 and 3.
+- tests/lint/personMentionCase "CLASSED + PRINTED: the ties": five new words after a person's second mention are not classed.
+  What prints is right today. The cure is in src/data/people/personMention.js: 'trades' and 'likes' into SUBJECT_FOLLOWERS,
+  'among', 'disobedient' and 'some' into OBJECT_FOLLOWERS. It moves no printed word; it is source, so it was not done here.
+- tests/lint/styleLaw: sentences 4 to 9 ("a stranger" is a struck phrase); beside them seven older keys 'Faction information'.
+- tests/lint/samenessHideable PHASE 3 RULE 1: sentence 10, beside 19 older lines.
+RED BEFORE THE PASS TOO, the same finding on both trees, untouched: architecture/powerKindNameReads (2),
+printedTradeListsRoute (2), copy/landingClaimsParity, copy/wordsBuildC RULED-7 V7, lint: domainAnyCastBaseline (5),
+generationForkRegistry, institutionLabelSeam (the CatalogTabs row), oneSpelling (17 stored service names), priceLines none
+left, proseEntryContradiction (2: 13 lines of earlier lanes), proseWiringCensus (4), wiringCensusDeclared (1),
+serviceCategoryRegistration, siteCoherenceRatchet, factLayers (3), samenessHideable RULE 2 and TOTALITY, defenceFactReaders
+(2), newsHeadlineContract, newsVoiceContract, proseFamilyContract, ledgerCitationIntegrity (it wants a branch this checkout has
+not), and the rest of OLD_REDS.txt for these folders.
+
+## For the chair to decide
+A. THE COMPENDIUM STILL PRINTS TEN OLD NAMES OF TIES. src/domain/compendium/generated/compendiumData.generated.js was not made
+   again after the ties were renamed (2c4ef51c): it says "Commercial complicity", "Corrupt arrangement", "Pragmatic alliance",
+   "Financial dependence" and others where a settlement's page says "Crooked trade", "Paid to look away", "Allies out of need",
+   "Borrowed money". Cure: `npm run gen:compendium-data` (11 lines move). Not done here, because it moves what a reader sees.
+B. A SETTLEMENT SAVED BEFORE THE PASS HOLDS THE OLD SENTENCES, AND MANY READERS FIND A LINE BY ITS WORDS. When only the spelling
+   changed, a step was built for this (src/domain/display/poolSpelling.js, read by 17 files). The pass has no such step.
+   Measured: of 1778 house lines of e604dbd5d4 the tables know 1053 today; of 388 authored hook lines 85 still have their theme.
+   So a saved settlement's old line is not answered again for a siege, a culture or the British spelling, and its hooks lose
+   their theme. Proposed: one table of old sentence to new, made from the diff of the pass, read by that same step.
+   (tests/domain/display/poolSpelling.test.js, another lane's, holds the same promise.)
 
 ## Sentences of the pass that look wrong
+Not one was changed.
 1. src/data/people/widenedTieLines.js:39, "{r} does not know whether to be pleased that {s} has started to do well without
-   {r}'s help." The name stands twice in one sentence, so the engine prints the title the second time: "Bang Sang does not know
-   whether to be pleased that Seok Yejun has started to do well without the watch captain's help." It reads as a third person.
-   Seen in 4 of 360 settlements. Proposed: "{r} does not know whether to be pleased that {s} has started to do well alone."
+   {r}'s help." A person named twice in one sentence is printed by their title the second time when both people are of one
+   gender: "Bang Sang does not know whether to be pleased that Seok Yejun has started to do well without the watch captain's
+   help." It reads as a third person. Seen in 4 of 360 settlements. Proposed: "... has started to do well alone."
+   The same in "{r} pays {s} a little every month against an old loan, and still owes more than {r} likes." (it prints "still
+   owes more than the watch captain likes"). Proposed: "... and still owes a good deal."
+2. src/data/stressInstitutionEffects.js:390, "Sent out the party that provoked the attacks three weeks ago. No one came back,
+   and they filed a false report" At a table "the party" is the players. Proposed: "Sent out the band that provoked ..."
+3. src/data/arrivalProse.js: 14 more spans now speak to the reader as "you" (41 before the pass, 55 now), such as "You hear
+   hammering from the forges wherever you are in {name}." and "Only a thread of smoke rises over the roofs, and you hear no
+   hammer." The walker's list of that voice may only shrink ("the voice is the owner's to choose"). Either the owner's yes
+   raises that row to 55, or the 14 are said without "you". (The two other lists of that voice fell by nine each.)
+4. src/data/npcData.js:1486, "A stranger stands at the back of every rite and leaves before the end." ("a stranger" is struck by
+   the style law.) Proposed: "Someone nobody knows stands at the back of every rite and leaves before the end."
+5. src/data/people/titleSecretsPresentations.js:2151, "Will not be seen talking to a stranger." Proposed: "Will not be seen
+   talking to strangers."
+6. src/data/rareSecrets.js:232, "Is in love with the handwriting of a stranger in a far city, after years of letters" Proposed:
+   "Is in love with the handwriting of someone in a far city, after years of letters"
+7. src/data/readyLines/publicOrder.js:17, "A stranger is greeted, asked their business and pointed to a bed." Proposed:
+   "Strangers are greeted, asked their business and pointed to a bed."
+8. src/domain/crisis/crisisSummaryVantage.js:197, "A stranger in {name} might be the creditor's next collector, or somebody who
+   can help with the debt." Proposed: "Someone new in {name} might be ..."
+9. src/domain/crisis/crisisSummaryVantage.js:421, "A stranger in {name} could be a deserter, a spy or a recruiter." Proposed:
+   "Someone new in {name} could be ..."
+10. src/data/npcData.js (the loyalty lines, `other`), "They know that the thief a neighbour is looking for is the neighbour's own
+   child." The word "thief" makes the sameness walker read a crime of the settlement. Proposed: "They know who has been
+   stealing from a neighbour: the neighbour's own child."
 
 ## New sentences for a reader
 None. This lane writes none.

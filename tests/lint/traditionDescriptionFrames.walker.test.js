@@ -260,7 +260,7 @@ describe('traditionDescriptionFrames — EVERY LINE A DECLARED LINE (CTR10; TRAD
   });
 
   it('RED FIRST: a bare string planted in a frame table is named undeclared; so is a row with no declaration', () => {
-    const planted = [...rows(), { home: 'house.body.planted', line: 'It is kept by {house}.' }, { home: 'owner.planted', line: Object.freeze({ text: 'It is kept now by {owner}.' }) }];
+    const planted = [...rows(), { home: 'house.body.planted', line: 'It is kept by {house}.' }, { home: 'owner.planted', line: Object.freeze({ text: 'It is kept by {owner} now.' }) }];
     expect(undeclaredIn(planted)).toEqual(['house.body.planted', 'owner.planted']);
   });
 });
