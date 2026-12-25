@@ -168,8 +168,7 @@ export default function PendingChangesBar() {
         role="status"
         aria-live="polite"
         style={{
-          margin: `${SP.sm}px auto`,
-          maxWidth: 720,
+          margin: `${SP.sm}px 0`,
           // ON THE PAPER (CARDS 2, AA-9 point 4; the notice's form, the chair's ruling of 06:56 UTC): one line in the
           // second ink by the kit's hairline; no ground, no box, no side bar. This notice stands right under the dark
           // bar's torn edge, so its hairline stands at its FOOT (AA-12 point 8 (e)). The old border's width joins the

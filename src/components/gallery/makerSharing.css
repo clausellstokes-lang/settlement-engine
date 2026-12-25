@@ -1,7 +1,7 @@
 /* makerSharing.css: THE COMMUNITY TAB'S "Sharing" (EDIT PAGE 1, unit U2). On the paper, no boxes: labels in the kit's small
    capitals at the 14 px floor, the two choices close together (the chosen one the black blot, drawn by the shared Button's aria-pressed), the
    address shortened with an ellipsis so that its copy mark always shows. Look choices are listed in the lane's STATE. */
-.ms-form { scroll-margin-top: 6rem; display: grid; gap: 1.25rem; max-width: 40rem; padding-bottom: 3rem; font-family: 'Nunito', system-ui, sans-serif; color: var(--oc-ink-body); }
+.ms-form { scroll-margin-top: 6rem; display: grid; gap: 1.25rem; padding-bottom: 3rem; font-family: 'Nunito', system-ui, sans-serif; color: var(--oc-ink-body); }
 .ms-group, .ms-field { display: grid; gap: 0.4rem; min-width: 0; }
 .ms-label { font-size: 0.875rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-ink-deepest); }
 /* EDIT PAGE 5: a part's label holds the focus after a pick, as a tab's section head does, so it is as wide as its words */
