@@ -220,16 +220,16 @@ const RENDERERS = Object.freeze({
     },
   },
   // THE OTHER PAGES' THINGS (the lane SEARCH WORDS of 2026-12-25, S4), each drawn by its page's own piece from what the search
-  // read for this reader (dossierSearchPages.js), its name the way to its place on that page (openPageAt.js).
-  seat: { Component: SeatFound, page: 'lk-power-page', props: (o, ctx) => ({ head: o.raw, settlement: ctx.page.record, reader: ctx.page.reader, onOpen: ctx.openAt(o) }) },
+  // read for this reader off the record the pages are handed (`ctx.handed`; dossierSearchPages.js), its name the way to its place on that page (openPageAt.js).
+  seat: { Component: SeatFound, page: 'lk-power-page', props: (o, ctx) => ({ head: o.raw, settlement: ctx.handed, reader: ctx.page.reader, onOpen: ctx.openAt(o) }) },
   good: { Component: GoodFound, page: 'lk-ledger-page', props: (o, ctx) => ({ ...o.raw, onOpen: ctx.openAt(o) }) },
   force: {
     Component: ForceGroup, page: 'lk-defense-page',
-    props: (o, ctx) => ({ label: o.raw.label, members: o.raw.members, settlement: ctx.page.record, audience: ctx.page.reader ? 'reader' : 'owner', onOpen: ctx.openAt(o) }),
+    props: (o, ctx) => ({ label: o.raw.label, members: o.raw.members, settlement: ctx.handed, audience: ctx.page.reader ? 'reader' : 'owner', onOpen: ctx.openAt(o) }),
   },
   crisis: {
     Component: CrisisFound, page: 'lk-crisis-page',
-    props: (o, ctx) => (ctx.page.reader ? { ...o.raw, onOpen: ctx.openAt(o) } : { section: o.raw, settlement: ctx.page.record, onOpen: ctx.openAt(o) }),
+    props: (o, ctx) => (ctx.page.reader ? { ...o.raw, onOpen: ctx.openAt(o) } : { section: o.raw, settlement: ctx.handed, onOpen: ctx.openAt(o) }),
   },
   rumour: { Component: RumourFound, page: 'lk-rumors-page', props: (o, ctx) => ({ row: o.raw, reader: ctx.page.reader, onOpen: ctx.openAt(o) }) },
   // SW-B7b item 3: one shipped site's carried text, verbatim — no new words; the group's header
@@ -341,7 +341,7 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
   const page = useMemo(() => pageContext(pageRecord, { publicDossier, playerView, canAuthor }), [pageRecord, publicDossier, playerView, canAuthor]);
   // where a found thing stands on its page (null: at the page's head)
   const openAt = (object) => () => openPageAt(onOpenTab, object.tab, placeOf(object));
-  const ctx = { ...baseCtx, page, openAt, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
+  const ctx = { ...baseCtx, page, handed: settlement, openAt, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
   const labelOf = (tabId) => (tabs || []).find((t) => t.id === tabId)?.label || tabId;
   const q = String(query || '').trim();
   if (!isSearchActive(query)) return children;

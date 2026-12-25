@@ -15,8 +15,8 @@ thing is there:
 | a wrong thing first, or no right one | 4338 (13 in 100) | 405 (1 in 100) |
 
 Both columns use the same answer key. The key was corrected while the table was tuned on two other sets of 72, never on this set; a good
-part of the 352 are faults of the key ("letter" taken for "Credit letters", "fur" for a surname). The rows' last small additions (a good
-"Replacement arms" for the smith's words, the river ferry for "port") came after this measure.
+part of the 352 are faults of the key ("letter" taken for "Credit letters", "fur" for a surname). After the breaking agent's cures the same
+measure says 33439 right, 320 nothing, 411 wrong first (the set is then no longer wholly unseen).
 Run again: `sh docs/chair/2026-12-25/search-words/proof.sh --seed last-unseen --turn 9` (half a minute, four processes); the base:
 the same with `--search <a folder that holds the base's src and a link to node_modules>`. `proof.mjs --eye 200 --seed <word>` prints
 results to read.
@@ -25,7 +25,7 @@ supply first; "healer" found Healing waters before the house of worship; "brewer
 
 ## Where it stands
 - `src/domain/dossier/dossierSearchMatch.js`: the one matcher; its head lists every step of the order.
-- `src/domain/dossier/dossierSearchWords.js`: the table, 318 rows and 1446 common words (113 rows before), and `SEARCH_SEAT_WORDS`.
+- `src/domain/dossier/dossierSearchWords.js`: the table, 320 rows and 1445 common words (113 rows before), and `SEARCH_SEAT_WORDS`.
 - `src/domain/dossier/dossierSearchPages.js`: the seat, goods, forces, crisis and rumours, read by their pages' own functions.
 - `src/domain/dossier/searchPlaces.js`, `src/components/dossier/openPageAt.js`: where a thing stands on its page, and the opening there.
 - `src/domain/dossier/dossierSearch.js`: joins them; ranks.
@@ -47,12 +47,15 @@ Over 36 settlements this took away 10761 results that only held the letters ("so
 S4. The five kinds are found, drawn and opened at their place, for the maker and for a reader, at a desk and on a phone.
 S5. See the head of the matcher. A plot hook stands under the person, house, power, event, tension, conflict or crisis it is about. A hook asked
 for as a hook ("quest", "work", "plot hooks") is the thing itself.
-S6. Four proofs over twelve settlements and three kinds of reader (tests/security/dossierSearchPages.test.jsx): what is found stands on that
-page; what is found is drawn; a word neither served nor printed finds nothing but by the table; two records that differ only in what is
-withheld answer every word alike. Cured on the way: the stored kind of a past event and of a tension, which no page prints, is no
+S6. Six proofs over twelve settlements and every kind of reader, one of them under a share with more hidden, two settlements with a criminal
+power in the seat (tests/security/dossierSearchPages.test.jsx), for the five new kinds: every string of theirs stands on their page; what is
+found is drawn; who rules is answered by the very head the Power page prints. For every kind: a word neither served nor printed finds
+nothing but by the table; two records that differ only in what is withheld answer every word alike; a figure no page prints orders nothing.
+The older kinds are still found, as on the base, by the stored spelling of a shown thing (a house by its catalogue name). Cured on the way: the stored kind of a past event and of a tension, which no page prints, is no
 longer searched on a reader's page; the results make no heading and no count for a thing their page does not draw.
-S7. One key press on a metropolis (541 things): 2.2 ms in the middle and 4.6 at the slow end; the base 3.5 and 20.6 (493 things). The list of things is
-made once, at the first letter: 113 ms, the base 43 (the rumours and the crisis are composed then). The table stays in the late chunk.
+S7. One key press on a metropolis (541 things): 2 ms in the middle and 5 at the slow end; the base 3.5 and 20.6 (493 things). The list of things is
+made once, at the first letter: about 110 ms, the base 43 (the rumours and the crisis are composed then). The table stays in the late chunk
+(dossierSearch, 104 KB, not in the first paint's closure of the built site).
 
 ## New words for a reader
 NONE is written. What the new results print are the pages' own words, letter for letter:
@@ -88,3 +91,19 @@ rows are now kept by the search itself, proved over the whole table: case b2).
 4. The words of a good in brackets only explain it ("Timber (for large vessels)" is found by "vessels" as a text).
 5. A tradition's own name only mentions; its act and its element say what it is.
 6. The results stay grouped by page, so a page's text-only mentions follow its best thing before the next page begins.
+
+## What the breaking agent proved, and what was done
+1. Under a share with more hidden, who rules said nobody is named while the page names the ruler: the search read a second projection of the
+record. CURED: the five kinds are read off the very record the page is handed. Proof (5).
+2, 3. In the maker's own player view a veiled seat was told otherwise than on the page. CURED by the same. Proof (5).
+4. A rumour, a group of arms and a reader's crisis opened under the sticky bars: a rule of this lane outweighed the page's. CURED: the rule
+is gone; seen in the real app at 1440 and 390, maker and reader, each place clear of the bars.
+5. A record saved with a broken trade or arms list took the dossier down. CURED: such a family is left out, the rest is searched.
+6. A person's name was read as a compound ("rats" in Balderat); "axes" missed the axe. CURED; a compound's end now stands under the table's words.
+7. "siege" gave a siege long past before the one that runs. CURED.
+8. A settlement called Lord Harbour lost the word "lord"; "who rules in" and "'s ruler" were not read. CURED.
+9. With the maker's depth shared, a figure no page prints ordered the people (the base too). CURED. Proof (6).
+10. "hire" and "labourer" listed every plot hook. CURED: only "job", "work" and "quest" ask for hooks.
+11. "where does salt come from", "head of the watch", "works": CURED. "does salt come by road" finds nothing where the salt is made there or
+is wanting: LEFT (no thing holds both words).
+12. The older kinds and stored spellings: as on the base, named above, LEFT for the chair.

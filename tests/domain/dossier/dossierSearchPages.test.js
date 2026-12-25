@@ -60,6 +60,18 @@ describe('S4: each thing of the pages, by its own words', () => {
     const [best] = hitsOf(enumerateDossierObjects(t, {}), 'salt').filter((o) => o.type === 'good');
     expect(best.raw).toMatchObject({ good: 'Salt', heads: ['Imports'], route: 'road' });
   });
+  it('a record saved broken takes no family but its own down: the search still stands', () => {
+    const t = TOWNS[1];
+    for (const broken of [{ economicState: { ...t.economicState, primaryImports: {} } }, { defenseProfile: { ...t.defenseProfile, institutions: { ...t.defenseProfile.institutions, garrison: {} } } }]) {
+      const page = enumerateDossierObjects({ ...t, ...broken }, {});
+      expect(page.objects.some((o) => o.type === 'seat') && page.objects.some((o) => o.type === 'npc')).toBe(true);
+    }
+  });
+  it('a crisis that runs stands before the past that bears its name', () => {
+    const t = { ...TOWNS[1], history: { ...TOWNS[1].history, historicalEvents: [{ name: 'The Siege', type: 'disaster', description: 'Long ago.' }] } };
+    const hits = hitsOf(enumerateDossierObjects(t, {}), 'siege');
+    expect(hits[0].type).toBe('crisis'); expect(hits.some((o) => o.type === 'event')).toBe(true);
+  });
   it('what defends the settlement, by its groups; the crisis, by its name and its cast; the seat, once', () => {
     let forces = 0; let crises = 0;
     for (const t of TOWNS) {

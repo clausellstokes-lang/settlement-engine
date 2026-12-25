@@ -1,7 +1,7 @@
 /**
  * dossierSearchPages.js - WHAT THE DOSSIER'S OTHER PAGES PRINT, as things the search can find (the lane SEARCH WORDS of
  * 2026-12-25, S2 and S4): who rules (the Power page's head), the rumours, the goods of the trade lists, what defends the
- * settlement, and the crisis. Each family is read by the function its own page reads, over the copy the search was handed,
+ * settlement, and the crisis. Each family is read by the function its own page reads, over the record that page is handed,
  * for the reader who searches: so nothing is found here that the page would not show that reader.
  *
  *   seat     Power      `seatHead.js :: seatHeadOf`, the rows of the page's head
@@ -94,7 +94,7 @@ function goodsOf(view, reader) {
   for (const name of neededNamesOf(lists.needed)) put(name, [TRADE_HEADS.needed], false);
   return [...goods.values()].map((row, i) => ({
     // what stands in brackets only explains the good: "timber (for large vessels)" is a timber
-    type: 'good', key: `good:${i}`, tab: 'economics', id: null, names: [row.good.replace(/\s*\([^()]*\)\s*$/, '') || row.good], text: [row.good], kinds: row.heads, prominence: row.heads.length, raw: row, meta: { at: TRADE_PLACE },
+    type: 'good', key: `good:${i}`, tab: 'economics', id: null, names: [row.good.replace(/\s*\([^()]*\)\s*$/, '') || row.good], text: [row.good, row.route], kinds: row.heads, prominence: row.heads.length, raw: row, meta: { at: TRADE_PLACE },
   }));
 }
 
@@ -138,10 +138,14 @@ function crisesOf(view, reader) {
 }
 
 /**
- * The things of the other pages, for one reader, over the copy the search was handed.
+ * The things of the other pages, for one reader, over THE RECORD THE PAGES ARE HANDED (never a copy projected again: the page reads its record
+ * once, so a second projection answers otherwise than the page, and the difference would tell of what is withheld).
  * @param {unknown} view @param {Reader} viewer @returns {PageThing[]}
  */
 export function thingsOnPages(view, viewer) {
   const reader = viewer.playerView === true || viewer.publicDossier === true;
-  return [seatOf, goodsOf, forcesOf, crisesOf, rumoursOf].flatMap((family) => family(view, reader));
+  return [seatOf, goodsOf, forcesOf, crisesOf, rumoursOf].flatMap((family) => {
+    // a list its own page cannot read (a record saved broken) is no list to search, and must not take the search line down with it
+    try { return family(view, reader); } catch { return []; }
+  });
 }

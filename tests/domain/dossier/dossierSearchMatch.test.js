@@ -34,6 +34,11 @@ describe('S3: inside a word', () => {
       expect(matchScore(thing('institution', name), word), `${word} in ${name}`).toBe(MATCH.NONE); // anchored: the compounds above are found
     }
   });
+  it('a person\'s name is no compound', () => {
+    for (const type of ['npc', 'tie', 'neighbour', 'conflict']) expect(matchScore(thing(type, 'Balderat Stellmacher'), 'rats'), type).toBe(MATCH.NONE);
+    expect(matchScore(thing('institution', 'Paperrat'), 'paperrat')).toBe(MATCH.EXACT); // anchored: a name typed whole is found
+    expect(singularOf('axes')).toBe('axe');
+  });
   it('the singular and the plural find alike, with a possessive mark or without', () => {
     for (const [one, many] of [['thief', 'thieves'], ['smith', 'smiths'], ['ally', 'allies'], ['watchman', 'watchmen'], ['church', 'churches']]) { expect(pluralOf(one)).toBe(many); expect(singularOf(many)).toBe(one); }
     expect(matchScore(thing('faction', 'Thieves\' Guild'), 'thieves guild')).toBe(STEP.NUMBER);
@@ -42,12 +47,12 @@ describe('S3: inside a word', () => {
 });
 
 describe('S5: the order of what is found', () => {
-  it('the steps, best first: a whole name, an office, a name\'s beginning, a kind, a compound, the table, the past, a hook, a text', () => {
+  it('the steps, best first: a whole name, an office, a name\'s beginning, a kind, the table, the past, a beginning, a compound, a hook, a text', () => {
     const own = ownWordsOf(['apothecary']);
     const steps = [
       matchScore(thing('npc', 'Healer'), 'healer'), matchScore(thing('npc', 'Ada', '', ['the healer']), 'healer'), matchScore(thing('institution', 'Healer (divine)'), 'healer'),
       matchScore(thing('npc', 'Ada', '', ['the senior healer']), 'healer'), matchScore(thing('institution', 'The old healer hall'), 'healer'), matchScore(thing('service', 'Healer visits'), 'healer'),
-      matchScore(thing('institution', 'Bonehealer'), 'healer'), ownWordScore(thing('institution', 'Apothecary'), own), matchScore(thing('event', 'The Healer Riot'), 'healer'),
+      ownWordScore(thing('institution', 'Apothecary'), own), matchScore(thing('event', 'The Healer Riot'), 'healer'), matchScore(thing('institution', 'Healerwick'), 'healer'), matchScore(thing('institution', 'Bonehealer'), 'healer'),
       matchScore(thing('hook', 'A healer is missing'), 'healer'), matchScore(thing('tie', 'Ada', 'The healer saved him.'), 'healer'), matchScore(thing('npc', 'Ada', 'Hates the healer.'), 'healer'),
       ownWordScore(thing('npc', 'Ada', 'Hates the apothecary.'), own),
     ];
@@ -110,9 +115,9 @@ describe('S1: a player\'s question, and the reach of the table', () => {
     const own = ownWordsOf([...new Set(SEARCH_WORD_GROUPS.flatMap((g) => g.own.map(foldSearchText)))]);
     const commons = [...new Set(SEARCH_WORD_GROUPS.flatMap((g) => g.common.map(foldSearchText)))];
     const unreached = [...new Set(all.filter(Boolean))].filter((n) => { const o = { names: [n, institutionDisplayName(n)], text: [] }; return !ownWordScore(o, own) && !commons.some((c) => matchScore(o, c) >= STEP.KIND); });
-    // the faces and the goods of the held rows, which take no word; one service whose name holds a held one ("Brokerage"), found by "trade"
-    // as typed; and two keys no page prints
-    expect(unreached.sort()).toEqual(['Enslaved persons', 'Slave registration', 'Trade brokerage', 'maritime_access', 'the ringleader', 'the slaver', 'the trafficker', 'trade_access']);
+    // the faces and the goods of the held rows, which take no word; two services whose names hold a held one ("Brokerage"), found by their
+    // own other word as typed; and two keys no page prints
+    expect(unreached.sort()).toEqual(['Enslaved persons', 'Plot brokerage', 'Slave registration', 'Trade brokerage', 'maritime_access', 'the ringleader', 'the slaver', 'the trafficker', 'trade_access']);
     expect(all.length).toBeGreaterThan(1500);
   }, 60_000);
 });

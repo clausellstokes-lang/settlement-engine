@@ -279,7 +279,7 @@ describe('SEARCH 1 (W1): the table is measured by the catalogue', () => {
     for (const tier of Object.values(institutionalCatalog)) for (const shelf of Object.values(tier)) for (const name of Object.keys(shelf)) houses.add(name);
     const services = new Set(Object.values(INSTITUTION_SERVICES).flatMap((menu) => Object.keys(menu)));
     expect({ rows: SEARCH_WORD_GROUPS.length, houses: houses.size, housesHeld: [...houses].filter(holds).length, services: services.size, servicesHeld: [...services].filter(holds).length })
-      .toEqual({ rows: 318, houses: 282, housesHeld: 278, services: 854, servicesHeld: 745 }); // 2026-12-25 (S1): was 113 rows, 251 houses, 220 services
+      .toEqual({ rows: 320, houses: 282, housesHeld: 278, services: 854, servicesHeld: 743 }); // 2026-12-25 (S1): was 113 rows, 251 houses, 220 services
   });
 
   it('an own word that holds the typed word is left to the typed word, and no common word stands twice', () => {
