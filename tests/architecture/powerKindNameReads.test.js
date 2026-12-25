@@ -102,6 +102,9 @@ const EXEMPT = Object.freeze({
   'src/domain/seat/seatCircumstances.js': { count: 1, reason: ROUTED4('an outside creditor by /creditor/: kind.creditor') },
   'src/domain/rulingPower.js': { count: 2, reason: `routed (R5, the chair's ruling of 20:35 UTC on 2026-11-29) — the coup keeps the seat's form (keepsForm hands the incumbent's name to pairLicense): the incumbent's stored kind.form.pairs answer first; ${IDENTITY} (522: each power's old standing word looked up by its name, for the clergy's lines)` },
   'src/domain/seat/blocRows.js': { count: 2, reason: 'the blocs\' own table (the governments, ONE 13): a birth writes the power a bloc leans on as `of`; its name is read, by the exact name, only at that birth and for a row of a place born before, which carries no `of`; routed (72): of the category economy the stored kind.craftPower parts the Artisans from the Merchants, the name only where none is stored' },
+  // LISTED 2026-12-25 (SLIPS POWER), each line read
+  'src/domain/seat/seatState.js': { count: 1, reason: `${IDENTITY} (the ruler's own ties, found by the ruler's name in the pair, 61)` },
+  'src/domain/seat/ownLineHolds.js': { count: 1, reason: `${IDENTITY} (a power's own line that tells of the merchants asks whether the power of that name stands here, 112)` },
   'src/domain/seat/holderOfSeat.js': { count: 3, reason: 'routed (R2, the chair\'s rulings of 20:17 and 20:35 UTC on 2026-11-29) — the seat\'s FORM: the governing row\'s stored kind.form answers the office kind (row: formKindOf), R5 (family: the appointed family, APPOINTED_SEAT_FORMS) and the crown (family, crown: isCrownedForm) first; the name only where none is stored' },
   'src/domain/seat/foldSeat.js': { count: 2, reason: 'the fold of a place born before (the governments, ONE 14): its government stood as a row and is told by its name, which is all such a record holds: the occupier\'s authority by the closed list of old names, or by its stored kind (100); the crisis\'s own row by the names of the crisis governments, with the crisis\'s type (258)' },
   'src/domain/seat/houseThatFits.js': { count: 1, reason: 'not a power: a house asked by its size and by whether it fits; the standing government is handed on whole beside it (`...government`, 63) and no name of it is read (S16, 2026-12-23)' },
@@ -121,7 +124,7 @@ const EXEMPT = Object.freeze({
   'src/domain/worldPulse/migrationKernel.js': { count: 1, reason: 'routed: a neighbour\'s ruling kind (171): factionArchetype is handed the governing row, whose category and stored kind answer first; the bare governing name only where the record holds no governing row' },
   'src/generators/density/applyDensityLaw.js': { count: 2, reason: GENERATION },
   'src/generators/economy/criminalCapture.js': { count: 1, reason: `${IDENTITY} (a house's backing counted where the power it goes to is one of the criminal powers, by name, 58)` },
-  'src/generators/factionDynamics.js': { count: 4, reason: `${GENERATION}; the relationship of the seat and its holder found by both names (600, which powers)` },
+  'src/generators/factionDynamics.js': { count: 5, reason: `${GENERATION}; the relationship of the seat and its holder found by both names (600, which powers); 4 -> 5 on 2026-12-25: whether a tie of the birth is one of the landed power's, by its name` },
   'src/generators/historyGenerator.js': { count: 2, reason: GENERATION },
   'src/generators/legacyGenerator.js': { count: 1, reason: GENERATION },
   'src/generators/narrativeGenerator.js': { count: 1, reason: GENERATION },

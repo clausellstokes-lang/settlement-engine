@@ -54,7 +54,6 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Holds a post under the council, with a quiet daily round.', 'Holds a post under the council, with a daily round to keep.'],
   ['Holds a post of the seat in good years, when there is steady work and coin.', 'Holds a post of the seat, with work enough and coin for it.'],
   ['Commands those under arms, and has to keep idle hands sharp.', 'Commands those under arms, and has to keep them sharp.'],
-  ['Has to argue for every extra hand while nothing threatens, though the place could afford it.', 'Has to argue for every extra hand, though the place could afford it.'],
   ['Discipline slips when nothing happens, however much they drill.', 'Discipline slips whenever the drill does.'],
   ['Runs a smaller house in the trade, and business is steady.', 'Runs a smaller house in the trade, and knows its customers by name.'],
   ['Heads the leading house in the trade, and business is steady.', 'Heads the leading house in the trade, and has a hand in most of the business done.'],

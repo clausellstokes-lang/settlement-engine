@@ -1,8 +1,9 @@
 /** ownLineHolds.test.js: a power's own line is asked of its people, its institutions and its share (SLIPS POWER, the second round); a settlement saved before prints it so. */
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { POWER_DESCRIPTION_LINES } from '../../../src/data/powerDescriptionLines.js';
 import { powerDescShownOf } from '../../../src/domain/dossier/powerStrata.js';
-import { LEADERLESS, deniedLineOf, ownLineShown, weighsInPlace } from '../../../src/domain/seat/ownLineHolds.js';
+import { CLAIMS, LEADERLESS, deniedLineOf, ownLineShown, weighsInPlace } from '../../../src/domain/seat/ownLineHolds.js';
 import { HOLDER_LINES, HOLDER_LINES_BEFORE, holderLineIn } from '../../../src/generators/power/seatedRoster.js';
 import { withTrueOwnLines } from '../../../src/generators/power/ownLines.js';
 import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT } from '../../../src/domain/factions/clergyLines.js';
@@ -22,6 +23,7 @@ const CASES = [
   ['Military', 9, 'Undermanned and underfunded; it enforces the law when it has the people to spare.', { houses: ['Town watch', 'Garrison'] }, { houses: ['Town watch'] }],
   ['Military', 20, 'Small for a place of this size; it cannot enforce the law everywhere at once.', { houses: ['Town watch'] }, null],
   ['Military', 12, 'Part-time armed volunteers with little organization; people listen to them out of respect.', { houses: ['Garrison'] }, { houses: ['Village watch', 'Citizen militia'] }],
+  ['Military', 12, 'Able-bodied residents who take up arms; they are the first to be called when a quarrel turns violent.', { houses: ['Village watch', 'Garrison'] }, { houses: ['Village watch', 'Citizen militia'] }],
   ['Military', 12, 'City watch; it answers for keeping order and is growing more sure of its own authority.', { houses: ['Professional city watch', 'Garrison'], npcs: [person('Military', 'Garrison')] }, { houses: ['Professional city watch', 'Garrison'], npcs: [person('Military', 'Professional city watch')] }],
   ['Military', 12, 'City watch; law enforcement and external defence, stretched between multiple responsibilities.', { houses: ['Professional city watch', 'Garrison'], npcs: [person('Military', 'Professional city watch')] }, { houses: ['Professional city watch'] }],
   ['Artisans', 9, 'Artisan guilds maintaining standards in a thin economy; while trade is this poor they have little say.', { houses: ['Craft guilds (5-15)'], prosperity: 'Comfortable' }, { houses: ['Craft guilds (5-15)'], prosperity: 'Poor' }],
@@ -43,6 +45,11 @@ test.each(CASES)('%s at %i: "%s"', (faction, power, desc, not, so) => {
   expect(shown(held, faction)).toBe(desc + REST);
 });
 
+test('every opening the table knows opens a line the forge writes today, so a line said in new words is not left unasked', () => {
+  const root = new URL('../../../src/', import.meta.url);
+  const written = ['generators/', 'generators/power/', 'generators/density/', 'data/'].flatMap((dir) => readdirSync(new URL(dir, root)).filter((f) => f.endsWith('.js')).map((f) => readFileSync(new URL(dir + f, root), 'utf8'))).join('\n').replaceAll("\\'", "'");
+  for (const [opening] of CLAIMS) expect(new RegExp(`(?<=['"\`])${opening.source.slice(1)}`).test(written), String(opening)).toBe(true);
+});
 test('a crime that is stronger has pushed the faith aside', () => {
   const line = 'There are clergy here, but the church has little say in how the place is run; organized crime has pushed it aside.';
   expect(shown(place([row('Organized Crime', 30, '', { category: 'criminal' }), row('Merchants', 29), row('Military', 28), row('Religion', 6, line)], { houses: ['Parish church'] }), 'Religion')).toBe(line);
