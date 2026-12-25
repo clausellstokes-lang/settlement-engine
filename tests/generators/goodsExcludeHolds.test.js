@@ -60,7 +60,8 @@ const EXPORTING = [
   ["gd-nat-3", "town", "Guild-manufactured goods"],
   ["gd-nat-4", "city", "Legal services"],
   ["gd-nat-9", "town", "Quality tools and weapons"],
-  ["gd-nat-10", "city", "Quality tools and weapons"],
+  // RE-KEYED 2026-12-25: -10 by a good it sells now, its tools are used at home (1a13ff4fbe)
+  ["gd-nat-10", "city", "Glassware"],
   ["gd-nat-11", "metropolis", "Educational services"],
   ["gd-nat-14", "village", "Livestock"],
   ["gd-nat-15", "town", "Guild-manufactured goods"],

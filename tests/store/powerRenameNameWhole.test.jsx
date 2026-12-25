@@ -8,11 +8,13 @@
  * that held "The Independent Bloc" became "The Ashen Hand". The AI copy rewrites every string of the narrated record, its name
  * fields included, so the narrated owner's page printed "The Ashen Hand" where the DM typed "Ashen Hand"; and the record's own
  * tension party roster (the line's sibling, base and tip alike) took the same head form.
- *   (a) C dp-hamlet-66 and C dp-city-39, narrated, through the store's `renameFaction`: every leaf of the AI copy that was the
+ *   (a) C dp-hamlet-66 and C dp-city-4, narrated, through the store's `renameFaction`: every leaf of the AI copy that was the
  *       old name is the typed new name, and the Power tab rendered from the copy prints the typed name;
- *   (b) C dp-hamlet-56: the record's tension roster takes the typed name;
+ *   (b) C dp-village-10: the record's tension roster takes the typed name;
  *       (RE-KEYED 2026-12-23 (RUN 25): dp-hamlet-2 to dp-hamlet-56, the lowest with "The Highborn Circle" among a tension's sides since the houses
- *       of a place were tuned, 3d53e4737e);
+ *       of a place were tuned, 3d53e4737e;
+ *       RE-KEYED 2026-12-25: dp-hamlet-56 to dp-village-10, the lowest place with that circle among a tension's sides, and dp-city-39 to dp-city-4, the
+ *       lowest city with "The Mages' Compact": the ranks and the powers moved);
  *   (c) a typed name with a slash ("Military/Guard", "Zyx/Quorum") is written as typed in a name field, never its prose form.
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
@@ -47,7 +49,7 @@ const leaves = (v, p = '', out = []) => {
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const [seed, settType] of [['dp-hamlet-66', 'hamlet'], ['dp-city-39', 'city'], ['dp-hamlet-56', 'hamlet']]) born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
+  for (const [seed, settType] of [['dp-hamlet-66', 'hamlet'], ['dp-city-4', 'city'], ['dp-village-10', 'village']]) born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }, HEAVY);
 
 /** a narrated save whose AI copy is the record itself (the refinement starts as a deep clone of the source) @param {any} rec */
@@ -77,9 +79,9 @@ const notTyped = (before, after, from, to) => {
 };
 
 describe('(a) the narrated page prints the typed name', () => {
-  // each with the label line the reader rendered: dp-hamlet-66's contender line, dp-city-39's roster row (name, then share);
+  // each with the label line the reader rendered: dp-hamlet-66's contender line, dp-city-4's roster row (name, then share);
   // in the tab's form of today: a card reads its name, its word and its weight; a roster row its name, then its share
-  for (const [seed, from, to, line] of [['dp-hamlet-66', 'The Independent Bloc', 'Ashen Hand', 'Ashen Hand Contender · Dominant'], ['dp-city-39', "The Mages' Compact", 'Q', 'Q7%']]) {
+  for (const [seed, from, to, line] of [['dp-hamlet-66', 'The Independent Bloc', 'Ashen Hand', 'Ashen Hand Contender · Dominant'], ['dp-city-4', "The Mages' Compact", 'Q', 'Q6%']]) {
     it(`C ${seed}: "${from}" renamed "${to}"`, async () => {
       const rec = born[seed];
       const { copy, record } = await renameNarrated(rec, from, to);
@@ -96,8 +98,8 @@ describe('(a) the narrated page prints the typed name', () => {
 });
 
 describe('(b) the record\'s tension roster takes the typed name', () => {
-  it('C dp-hamlet-56: "The Highborn Circle" renamed "Ashen Hand"', async () => {
-    const rec = born['dp-hamlet-56'];
+  it('C dp-village-10: "The Highborn Circle" renamed "Ashen Hand"', async () => {
+    const rec = born['dp-village-10'];
     const roster = (/** @type {any} */ r) => (r.history?.currentTensions || []).flatMap((/** @type {any} */ t) => t.factions || []);
     expect(roster(rec), 'premise: a side of a tension').toContain('The Highborn Circle');
     const { record } = await renameNarrated(rec, 'The Highborn Circle', 'Ashen Hand');

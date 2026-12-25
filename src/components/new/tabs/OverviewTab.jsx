@@ -276,7 +276,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const healthRows = [...orderByName([
     statusRowOf({ label: 'Prosperity', value: eco.prosperity, accent: PROSPERITY_COLORS[eco.prosperity], note: prosperityInCrisis }),
     statusRowOf({ label: 'Safety', value: safetyShown.band, accent: safetySeverityOf(sp.safetyLabel).color, note: safetyShown.qualifier, noteTestId: 'overview-safety-beside-law' }),
-    statusRowOf({ label: 'Outlook', value: via.viable===false?'Not Viable':via.viable===true?'Viable':EMPTY_VALUE, accent: via.viable===false?swatch['#8B1A1A']:via.viable===true?swatch['#1A5A28']:undefined }),
+    statusRowOf({ label: 'Outlook', value: via.viable===false?'Not Viable':via.viable===true?'Viable':EMPTY_VALUE, accent: via.viable===false?swatch.danger:via.viable===true?swatch['#1A5A28']:undefined }),
     statusRowOf({ label: printedGroupingOf('Defense'), value: dp.readiness?.label, accent: dp.readiness?.color }),
     // RELIANCE ON MAGIC, THE ONE READING (lane MAGIC, chair ruling 2, 2026-11-03): the view model's one reading, in the
     // word the Magic tab and Foundations print; the shared magic gate removes it where magic does not work. PAGE-1 MAGIC
@@ -367,7 +367,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
 
       {/* ── CURRENT TENSIONS & CONFLICTS ── */}
       {(hist.currentTensions?.length>0||(r.conflicts||[]).length>0)&&(
-        <SectionFold head="Tensions & Conflicts" id="overview-tensions">
+        <SectionFold head="Tensions and Conflicts" id="overview-tensions">
           {hist.currentTensions?.map((t,i)=>isNameOnlyCard('tension', t) ? <NameOnlyCard key={`t${i}`} kind="tension" card={t} /> : (
             <Entry key={`t${i}`} name={tensionHead(t)}>
               {t.factions?.length>0?<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {t.factions.map((f,j)=><React.Fragment key={j}>{j>0&&' · '}<OverviewMentions text={sideShown(f)} structural/></React.Fragment>)}</p>:null}

@@ -33,7 +33,7 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 const born = {};
 beforeAll(async () => {
   await ensureLaws();
-  for (const i of [1582, 1445, 1678, 1589]) born[i] = birth(i).settlement;
+  for (const i of [1492, 2212, 3076, 1589]) born[i] = birth(i).settlement;
 }, 240_000);
 
 /** @param {number} storageMonths @param {boolean} stressFamine */
@@ -43,13 +43,15 @@ const recordAt = (storageMonths, stressFamine = true) => deriveFoodRecord({
 
   // RE-KEYED BY IDENTITY (R2-CODE-B-3 item 2a, the chair's ruling: the words contain the figure, "about" from a month up):
   // the same records, the same held/open reading and the same rounding; the span now says "about".
-describe('rung 2D · the held granary and the stores line read one rounding', () => {
+describe('rung 2D · the held granary and the stores line read one rounding', () => { // 2026-12-25: the line counts no granary, for a city has several
   // LANDING-R2 seat E: one parameterless test over the three seeds, every seed run and collected.
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): soak1k-2962's famine granary lit holds 5.1 months (the stores
   // moved); the lowest soak seed not named here whose famine granary holds 5.5 to 5.9 months is soak1k-1678 (5.7, a city under
   // a famine and a slave revolt: 1445 1582 1678 3076 3196 3592 3953 of 0..3999)
-  it('soak1k-1582, -1445, -1678: a famine granary printed as six months is held, and the page says so', () => {
-    const failures = collectSeedFailures([1582, 1445, 1678], (i) => {
+  // RE-KEYED 2026-12-25: soak1k-1582, -1445, -1678 -> -1492, -2212, -3076, why: their stores are 5.1, 6 and 6.1 months now (befb22eda6, the harvest by its grain land); the three lowest
+  // soak seeds whose famine granary holds 5.5 to 5.9 months (1492 2212 3076 3196 3592 of 0..3999)
+  it('soak1k-1492, -2212, -3076: a famine granary printed as six months is held, and the page says so', () => {
+    const failures = collectSeedFailures([1492, 2212, 3076], (i) => {
       const s = born[i];
       const record = s.economicState.foodSecurity.foodRecord;
       expect(record, `soak1k-${i}`).toMatchObject({ band: 'famine', hasGranary: true });
@@ -57,7 +59,7 @@ describe('rung 2D · the held granary and the stores line read one rounding', ()
       expect(record.storageMonths, `soak1k-${i}`).toBeLessThan(FAMINE_HELD_STORE_MONTHS);
       expect(record.storesHeld, `soak1k-${i}`).toBe(true);
       const words = foodStoresWords(record);
-      expect(words, `soak1k-${i}`).toBe(`Stores: a granary of about six months that ${HELD_STORES_WORDS}.`);
+      expect(words, `soak1k-${i}`).toBe(`Stores: about six months of grain that ${HELD_STORES_WORDS}.`);
       expect(famineStoresFindings(s, words), `soak1k-${i}`).toHaveLength(0);
       expect(foodEnduranceLine(s)?.sentence, `soak1k-${i}`).toContain(HELD_STORES_WORDS);
     });
@@ -69,14 +71,14 @@ describe('rung 2D · the held granary and the stores line read one rounding', ()
     expect(record).toMatchObject({ band: 'famine', hasGranary: true, storesHeld: true });
     // the lit birth's value (THE FLIP, 2026-11-23, both birth laws lit): the control's stores moved, twelve months -> eleven,
     // still a famine granary held well above six
-    expect(foodStoresWords(record)).toBe(`Stores: a granary of about eleven months that ${HELD_STORES_WORDS}.`);
+    expect(foodStoresWords(record)).toBe(`Stores: about eleven months of grain that ${HELD_STORES_WORDS}.`);
   });
 
   it('the boundary is the printed figure: 5.49 prints five and is open, 5.5 prints six and is held', () => {
     expect(recordAt(5.49).storesHeld).toBe(false);
-    expect(foodStoresWords(recordAt(5.49))).toBe('Stores: a granary, about five months of grain.');
+    expect(foodStoresWords(recordAt(5.49))).toBe('Stores: about five months of grain.');
     expect(recordAt(5.5).storesHeld).toBe(true);
-    expect(foodStoresWords(recordAt(5.5))).toBe(`Stores: a granary of about six months that ${HELD_STORES_WORDS}.`);
+    expect(foodStoresWords(recordAt(5.5))).toBe(`Stores: about six months of grain that ${HELD_STORES_WORDS}.`);
     expect(recordAt(6).storesHeld).toBe(true);
     expect('storesHeld' in recordAt(12, false)).toBe(false);
   });

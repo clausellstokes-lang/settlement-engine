@@ -47,7 +47,7 @@ import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFai
 import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
-const SEEDS = SIZES.flatMap((size) => Array.from({ length: 100 }, (_, i) => ({ size, seed: `${size}-${i}` })));
+const SEEDS = SIZES.flatMap((size) => Array.from({ length: size === 'village' ? 120 : 100 }, (_, i) => ({ size, seed: `${size}-${i}` }))); // RE-KEYED 2026-12-25: twenty villages more, so that thirty wrong pairs are met as before
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** @param {string} seed @param {string} size */
 const birth = (seed, size) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, ...RIDERS }), null, { seed, customContent: {} });
@@ -70,13 +70,15 @@ const KEEP = {
   'dried and salted provisions': 'provisions', 'cotton cloth in bulk': 'textiles', 'refined iron ingots': 'iron',
   'imported silk': 'textiles', 'steel and iron': 'iron', 'salted provisions and hardtack': 'provisions',
   'advanced weapons and armor': 'arms', 'flour and meal': 'flour', 'silk from eastern routes': 'textiles', 'pig iron': 'iron', 'dyed cloth': 'textiles', 'grain and produce': 'grain',
+  'fine arms': 'arms', 'finished cloth': 'textiles', 'sawn timber': 'timber', 'bars of rock salt': 'salt', // RE-AIMED 2026-12-25: nine new labels classed (these and the five of OWN), by e9df6d86eb
 };
 const REPOINT = { 'smoked seafood': 'fish', 'mineral salts': 'salt', 'salt slabs': 'salt', 'raw gemstones': 'luxury_goods', 'processed textiles': 'textiles', 'quality horses': 'livestock' };
 const NO_ROW = ['magical identification', 'weapon enchantment', 'ship passage', 'contraband goods', 'ship construction', 'planar trade access'];
 const OWN = ['sacred wood', 'paper materials', 'precious metals', 'herbs and forage', 'game meat', 'game and hides', 'luxury materials',
   'alchemical reagents and scribal supplies', 'extraplanar goods', 'caravan trade goods', 'exotic imports', 'river craft', 'river barges',
   'rare texts', 'felt and leather goods', 'herbs', 'raw sand', 'baked goods', 'grain and salted fish', 'cordage and leather',
-  'salted fish and hardtack', 'fish oil', 'finished clothing'];
+  'salted fish and hardtack', 'fish oil', 'finished clothing',
+  'boots', 'clothing', 'precious ore', 'raw hides', 'magic items'];
 /** @param {string} key @returns {'keep'|'repoint'|'no-row'|'own'|null} */
 const classOf = (key) => (key in KEEP ? 'keep' : key in REPOINT ? 'repoint' : NO_ROW.includes(key) ? 'no-row' : OWN.includes(key) ? 'own' : null);
 

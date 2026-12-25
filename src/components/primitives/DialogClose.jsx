@@ -51,7 +51,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 const VERB = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
   background: 'none', border: 'none', padding: '0 4px', cursor: 'pointer',
-  fontFamily: "'Nunito', system-ui, sans-serif", fontSize: 13, fontWeight: 700,
+  fontFamily: "'Nunito', system-ui, sans-serif", fontSize: 14, fontWeight: 700,
   color: 'var(--oc-ink-strong)', textDecoration: 'underline', textUnderlineOffset: 3,
 };
 

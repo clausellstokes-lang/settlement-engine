@@ -1,6 +1,8 @@
 /** @vitest-environment jsdom */
 /**
- * tests/ui/sampleWordsShown.test.jsx: WHAT IS WRITTEN FOR A SAMPLE, ON THE MAKER'S PAGE OF IT AND NOWHERE ELSE (SAMPLE WORDS, 2026-12-25).
+ * tests/ui/sampleWordsShown.test.jsx: WHAT IS WRITTEN FOR A SAMPLE, ON THE PAGE OF WHOEVER SAVED IT (SAMPLE WORDS, 2026-12-25). Its page in the
+ * Gallery: sharedSampleWords.test.jsx. RE-AIMED (SAMPLE WORDS I8): the page was also a visit's draft on Create; a visit leads to the Gallery now, so the cases
+ * that stood on that draft stand on the saved page, and a draft there wears none of it.
  *
  *   1. nothing written reaches the store, a save, an export, a version, a shared page, the players' view, a count or a message to a server;
  *   2. the pair in the black bar: "Narrated" at first, a press changes the text and nothing else, and it is the page's own state;
@@ -15,7 +17,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 
 const held = vi.hoisted(() => ({ words: /** @type {any} */ (null), here: true, ask: /** @type {null | (() => Promise<any>)} */ (null), sent: /** @type {any[]} */ ([]), open: false }));
 vi.mock('../../src/lib/sampleWordsLoad.js', () => ({
-  CNOCBY: 'sample-cnocby', isWritten: (/** @type {string} */ id) => id === 'sample-cnocby' && !!held.words,
+  isWritten: (/** @type {string} */ id) => id === 'sample-cnocby' && !!held.words,
   wordsHere: () => (held.here ? held.words : null), askForWords: () => (held.ask ? held.ask() : Promise.resolve(held.words)),
 }));
 vi.mock('../../src/lib/analytics.js', async (real) => {
@@ -53,6 +55,7 @@ import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { forgeSample, withNeeds } from '../../scripts/sample-words.mjs';
 import { emptyFile } from '../helpers/sampleWordsGuard.js';
 import { ARRIVAL, wordsOfMine } from '../helpers/sampleWordsOfMine.js';
+import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.js';
 
 /** @type {any} */ let TOWN;
 /** @type {any} */ let WORDS;
@@ -91,24 +94,24 @@ const pair = () => screen.queryByRole('group', { name: 'Text shown' });
 const press = (/** @type {string} */ name) => act(async () => { fireEvent.click(within(/** @type {HTMLElement} */ (pair())).getByRole('button', { name })); });
 const drawn = async (/** @type {string} */ id) => waitFor(() => { if (!document.getElementById(`sf-panel-${id}`)?.textContent || document.querySelector('[aria-busy=true]')) throw new Error(`waiting for ${id}`); }, { timeout: 15_000 });
 /** The saved settlement's page as the Library draws it. */
-async function savedPage(/** @type {any} */ { kit = null, town = TOWN, arrive = 'overview' } = {}) {
+async function savedPage(/** @type {any} */ { kit = null, town = TOWN, arrive = 'overview', beside = null } = {}) {
   useStore.setState({ savedSettlements: [savedRow({ settlement: town })], activeSaveId: 'x', settlement: town });
   const page = <OutputContainer settlement={town} readOnly saveId="x" rail={{ arrive }} suppressNarrativeCta />;
-  const view = render(kit ? <EditKitContext.Provider value={kit}>{page}</EditKitContext.Provider> : page);
+  const view = render(kit ? <EditKitContext.Provider value={kit}>{page}</EditKitContext.Provider> : <>{beside}{page}</>);
   await drawn(arrive);
   return view;
 }
 /** The made draft as Create draws it: its bar above, the dossier under it. */
-async function draftPage(/** @type {any} */ more = null) {
-  const view = render(<><WizardOutputToolbar settlement={TOWN} maxWidth={1000} />{more}<OutputContainer hideHeader draft={{ settlement: TOWN }} /></>);
+async function draftPage() {
+  const view = render(<><WizardOutputToolbar settlement={TOWN} maxWidth={1000} /><OutputContainer hideHeader draft={{ settlement: TOWN }} /></>);
   await drawn('overview');
   return view;
 }
 
 describe('1. nothing written leaves the page', () => {
   it('the store holds what it held, and the counts, the saves and the messages carry none of it', async () => {
+    await savedPage({ beside: <SaveToLibraryButton {...{ settlement: TOWN, canSave: true, saveId: null, onSignIn: () => {} }} /> });
     const before = deep(useStore.getState());
-    await draftPage(<SaveToLibraryButton {...{ settlement: TOWN, canSave: true, saveId: null, onSignIn: () => {} }} />);
     expect(text()).toContain('Smoke comes first');
     nothingWrittenIn(useStore.getState(), 'the store');
     await press('Simulated');
@@ -128,7 +131,7 @@ describe('1. nothing written leaves the page', () => {
   it('an export takes the forge\'s own text', async () => {
     held.open = true;
     useStore.setState({ auth: { ...useStore.getState().auth, tier: 'premium', role: 'admin' } });
-    await draftPage(<ExportDraftButton />);
+    await savedPage({ beside: <ExportDraftButton /> });
     expect(text()).toContain('Smoke comes first');
     await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: /Export dossier/ })[0]); });
     const go = await waitFor(() => { const b = screen.getAllByRole('button', { hidden: true }).filter((x) => /^(Export|Download|Make)/.test(String(x.textContent)) && x.textContent !== 'Export dossier').at(-1); if (!b) throw new Error(`the sheet: ${screen.getAllByRole('button', { hidden: true }).map((x) => x.textContent).join(' | ')}`); return b; });
@@ -165,9 +168,14 @@ describe('1. nothing written leaves the page', () => {
 });
 
 describe('2. the pair', () => {
-  it('stands in a draft\'s bar and in a saved page\'s, "Narrated" at first, and changes the text alone', async () => {
-    for (const open of [draftPage, savedPage]) {
-      const { container } = await open();
+  it('stands in a saved page\'s bar, "Narrated" at first, and changes the text alone; a draft on Create has none, and the forge\'s own text', async () => {
+    const draft = await draftPage();
+    expect(pair()).toBeNull();
+    expect(draft.container.textContent).toContain(TOWN.arrivalScene.slice(0, 40));
+    nothingWrittenIn(String(draft.container.textContent), 'the draft');
+    cleanup();
+    {
+      const { container } = await savedPage();
       const bar = /** @type {HTMLElement} */ (container.querySelector('[data-dark-bar]'));
       expect(within(bar).getByRole('group', { name: 'Text shown' })).toBeTruthy();
       const on = (/** @type {string} */ name) => within(bar).getByRole('button', { name }).getAttribute('aria-pressed');
@@ -296,7 +304,7 @@ describe('6. what reads the page, and what reads the record', () => {
     expect(document.querySelector('.ek-field__words')?.textContent).toMatch(/^Smoke comes first/);
     cleanup();
     page((r) => r);
-    expect(document.querySelector('.ek-field__words')?.textContent).toBe(TOWN.arrivalScene);
+    expect(document.querySelector('.ek-field__words')?.textContent).toBe(churchLineShown(TOWN.arrivalScene, TOWN)); // 2026-12-25: a small norse place prints no halls (a slip about the place), and Edit mode opens with the words printed
   }, 30_000);
 
   it('and the dossier hands it them: narrated while "Narrated" is chosen, the forge\'s own while "Simulated" is', async () => {
@@ -312,7 +320,7 @@ describe('6. what reads the page, and what reads the record', () => {
     await drawn('overview');
     await press('Simulated');
     rerender(page(ARRIVAL));
-    expect(await field()).toBe(TOWN.arrivalScene);
+    expect(await field()).toBe(churchLineShown(TOWN.arrivalScene, TOWN));
   }, 30_000);
 
   it('the search finds the words that stand, and not those they stand in the place of', () => {

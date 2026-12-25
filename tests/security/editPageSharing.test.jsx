@@ -295,7 +295,7 @@ describe('P1: on Private the form says what the private link withholds', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.public })); });
     expect(pressed()).toEqual(['false', 'true']);
-    expect(swLine()).toBe('Shows the secrets, the plot hooks and what each person wants. To hide one secret, close its eye.'); // RE-AIMED by the chair's word of 00:14 UTC on 2026-12-22 (NEW WORDS 4, row 199)
+    expect(swLine()).toBe('Shows the secrets, the plot hooks, what each person wants and what people say. To hide one secret, close its eye.'); // RE-AIMED by the chair's word of 00:14 UTC on 2026-12-22 (NEW WORDS 4, row 199)
     expect(document.body.textContent).not.toContain(SHARING.privateWithholds); // anchored: the same page is found to hold the shown line above
   });
 

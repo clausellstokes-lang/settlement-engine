@@ -107,7 +107,7 @@ export function law3(T, town) {
   }
 
   // L3.foodLineStopped: the food line puts on the table a catch the page marks stopped
-  const fishStopped = T.all.find((x) => /^Fish & maritime produce Stopped by|Fresh fish \(stopped/.test(x.text) || (/Fresh fish \(stopped/.test(x.text)));
+  const fishStopped = T.all.find((x) => /^Fish and maritime produce Stopped by|Fresh fish \(stopped/.test(x.text) || (/Fresh fish \(stopped/.test(x.text)));
   const huntStopped = T.all.find((x) => /^Hunting[^·]* Stopped by|Game meat \(stopped|Fresh game \(stopped/.test(x.text));
   for (const x of T.all) {
     if (!/puts on the table itself is|^It puts .+ on its own table/.test(x.text) || MARK_LEAD.test(x.text)) continue;

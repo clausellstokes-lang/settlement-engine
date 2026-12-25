@@ -1,5 +1,7 @@
 # JOIN CURES 4: STATE (CLOSED, 2026-12-14; the close line at its end)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seat: JOIN CURES 4, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), among the ten
 (N-106 point 8). Session: session_01FbPLbfvTojpcvgp4E13m2k.
 Lane: `lane/join-cures-4-2026-12-14`, made at `b595eb48f196594e7da9848bd68eec07cd4ecbe8` (the fifth join's tip after its

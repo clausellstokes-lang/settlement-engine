@@ -1,5 +1,7 @@
 # JOIN CURES 2: STATE (kept current at every push; JOIN CURES 1's sections below are left as they were)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seat: JOIN CURES 2, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
 Lane: `lane/join-cures-2-2026-12-13`, made at `739d33936a9d26600a18f8fdbccc1af6ecf67aa5` (the fifth join's tip after merge
 8, JOIN CURES 1's lane; read by name at seating, letter for letter, N-85 point 1). Start file:

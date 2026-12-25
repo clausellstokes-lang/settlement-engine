@@ -10,7 +10,7 @@ import { retainHooks, retentionKey, editedHookTextKeys } from './hookRetention.j
 import { crisisHooksOf, leverAndLoserOf } from '../crisis/crisisHooks.js';
 import { effectiveCastOf } from '../crisis/crisisCast.js';
 import { firstPowerOf as cardFirstPowerOf, powerOrderOf } from '../people/cardPowers.js';
-import { EVENT_KIND_NAMES, tensionNameOf } from '../display/historyKindNames.js';
+import { EVENT_KIND_NAMES, tensionNameOf } from '../display/historyKindNames.js'; import { eventHookBeside } from '../display/historyBesideItself.js';
 import { withStop } from '../display/townText.js'; import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
 
 /** THE NAMES OVER THE FOOD AND TRADE HOOKS (row 507): the stored names are the hooks' keys; two food bands' own names say nothing here. */
@@ -584,7 +584,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   (settlement.history?.currentTensions || []).forEach((tension, index) => {
     // SW-6 CRISIS-SURFACES (B3): a type the table lacks is said in words, never its raw key ("corruption_scandal").
     const label = tensionNameOf(tension.type) || 'Tension';
-    (tension.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'tension', index, line }, plotHookText(hook), (words) => withStop(String(words ?? '')), {
+    (tension.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'tension', index, line }, plotHookText(hook), (words) => withStop(String(churchLineShown(String(words ?? ''), /** @type {never} */ (settlement)))), {
       source: label,
       // Full description — tension prose runs ~95 chars and the role renders
       // small/muted; a hard slice left mid-word fragments ('…resist investi').
@@ -615,7 +615,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   });
 
   (settlement.economicState?.safetyProfile?.plotHooks || []).forEach((hook, index) => pushAt({ kind: 'defense', index, line: 0 }, plotHookText(hook), (words) => churchLineShown(words, /** @type {never} */ (settlement)), { // SOUTH ASIAN BUILD 1, U1: the culture's words
-    source: 'Safety & crime',
+    source: 'Safety and crime',
     role: '',
     category: 'safety',
     // R-P6: a tension of the place (the crime), no person
@@ -625,7 +625,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
 
   (settlement.history?.historicalEvents || []).forEach((event, index) => {
     const label = (typeof event.name === 'string' && event.name.trim()) || EVENT_KIND_NAMES[String(event.type)] || EVENT_KIND_NAMES.political;
-    (event.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'event', index, line }, plotHookText(hook), (words) => withStop(/** @type {string} */ (onFinal(words, { kind: 'event', type: event.type }))), {
+    (event.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'event', index, line }, plotHookText(hook), (words) => { const final = onFinal(words, { kind: 'event', type: event.type }); return withStop(/** @type {string} */ (typeof final === 'string' ? churchLineShown(eventHookBeside(final, event), /** @type {never} */ (settlement)) : final)); }, {
       source: label,
       role: event.yearsAgo ? `${event.yearsAgo}y ago` : '',
       sub: event.anchored ? 'Still affecting this settlement' : null,

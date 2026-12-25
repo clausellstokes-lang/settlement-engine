@@ -32,7 +32,9 @@ beforeAll(async () => {
   plain = await forgedTown();
   plain.economicState.primaryImports = [...plain.economicState.primaryImports, 'Alchemical reagents']; // a reason names a ware from outside where an import does (the slips list, 49)
   town = pricedTown(plain, GIVEN);
-  siege = pricedTown(await forgedTown('goods3-town-0', { selectedStresses: ['under_siege'] }), { services: [{ name: 'Fresh bread', step: 'quarter_more', why: 'want:under_siege' }, { name: 'Accommodation', step: 'triple' }] });
+  // RE-KEYED 2026-12-25: Fresh bread -> Grain grinding for what the siege curtails, and Accommodation -> Fresh bread for what is stopped: by the account of goods (order of 2026-12-24) the bakers
+  // of each besieged town of the first 200 have nothing left to bake with, and the inns' beds are curtailed
+  siege = pricedTown(await forgedTown('goods3-town-0', { selectedStresses: ['under_siege'] }), { services: [{ name: 'Grain grinding', step: 'quarter_more', why: 'want:under_siege' }, { name: 'Fresh bread', step: 'triple' }] });
 }, 60_000);
 afterEach(cleanup);
 
@@ -108,8 +110,8 @@ describe('the prints', () => {
       expect(text).toContain('Fresh meat');
       expect(text).not.toMatch(/Fresh meat \(|\(usual|Price: /); // anchored: toContain('Fresh meat') on the same text
       const besieged = of(siege);
-      expect(besieged).toContain('Fresh bread (curtailed, a quarter more, the siege raises demand)');
-      expect(besieged).toContain('Accommodation (stopped)'); // a stopped entry has no price, whatever its row stores
+      expect(besieged).toContain('Grain grinding (curtailed, a quarter more, the siege raises demand)');
+      expect(besieged).toContain('Fresh bread (stopped)'); // a stopped entry has no price, whatever its row stores
     });
     test(`${print}: a settlement of an earlier law prints letter for letter as without the steps`, () => {
       const early = of(ofTheLawBefore(town));

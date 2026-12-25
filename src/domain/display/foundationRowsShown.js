@@ -38,7 +38,7 @@ const VAR_LABEL = /** @type {Readonly<Record<string, string>>} */ (Object.freeze
   magical_stability: 'Magical stability',
   social_trust: 'Social trust',
   economic_capacity: 'Economic capacity',
-  law_order: 'Law & order',
+  law_order: 'Law and order',
 }));
 
 /** The band is the model's health signal; it orders the rows. */

@@ -199,7 +199,7 @@ test('the row\'s Actions list shuts when a line of it is pressed (231)', async (
 describe('Hide all secrets: each state prints its own sentence, and the form writes nothing for it (199, 200)', () => {
   const line = () => form().querySelector('[data-sharing-switch-line]').textContent;
   const ON = 'Keeps every secret off the shared page. To show one, open its eye.';
-  const OFF = 'Shows the secrets, the plot hooks and what each person wants. To hide one secret, close its eye.';
+  const OFF = 'Shows the secrets, the plot hooks, what each person wants and what people say. To hide one secret, close its eye.'; // RE-AIMED 2026-12-25 (SAMPLE WORDS I9): "and what people say", for a settlement shared with its secrets shown is heard too
   const EYES = 'Shows the secrets and rumours whose eyes are open, and no others.';
   const open = (address) => ({ gallery_member_overrides: { $veil: { v: 1, deltas: [{ address, hidden: false }] } } });
   const PEOPLE = { ...TOWN, npcs: [{ id: 'zq-a', name: 'Zq Ada', secret: 'words' }] };
@@ -220,7 +220,7 @@ describe('Hide all secrets: each state prints its own sentence, and the form wri
 test('a phone\'s Off line ends after its first sentence, as On\'s does (199)', async () => {
   S.phone = true;
   await mount({ ...PUBLIC, gallery_share_dm: true });
-  expect(form().querySelector('[data-sharing-switch-line]').textContent).toBe('Shows the secrets, the plot hooks and what each person wants.');
+  expect(form().querySelector('[data-sharing-switch-line]').textContent).toBe('Shows the secrets, the plot hooks, what each person wants and what people say.');
 });
 
 // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23, "Chronicles does not show in shared"): no shared page has a chronicle, so the one line

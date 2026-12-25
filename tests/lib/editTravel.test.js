@@ -34,7 +34,7 @@ import {
   serializeWorldSnapshotPublic,
   WORLD_SNAPSHOT_HARD_DENY,
 } from '../../src/domain/display/worldSnapshotPublic.js';
-import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
+import { SAMPLE_SETTLEMENTS, sampleConfigOf } from '../../src/data/sampleSettlements.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { partializeStoreState, PERSIST_KEY } from '../../src/store/persistProjection.js';
@@ -116,11 +116,11 @@ describe('EM-B3a — HZ-TRAVEL: a fork and a realm snapshot carry neither key', 
     // an edit with it.
     const sample = SAMPLE_SETTLEMENTS.find((entry) => entry.id === 'sample-cnocby');
     expect(sample.tier).toBe('village');
-    const forkedConfig = forkConfigFor(sample);
+    const forkedConfig = sampleConfigOf(sample);
     expect(forkedConfig.customName).toBe('Cnocby');
     expect(Object.hasOwn(forkedConfig, 'seed')).toBe(false);
     const forked = generateSettlementPipeline(forkedConfig, null, {
-      seed: forkSeedFor(sample, 'user-1234'), customContent: {},
+      seed: `${sample.config.seed}-user-1234`, customContent: {},
     });
     expect(typeof forked.name).toBe('string');
     expect(Object.hasOwn(forked, 'dmLayer')).toBe(false);
@@ -218,8 +218,8 @@ describe('EM-B3a — HZ-TRAVEL: a fork and a realm snapshot carry neither key', 
 
     // ── (i) A FORK IS A FRESH GENERATION ────────────────────────────────────────────
     const sample = SAMPLE_SETTLEMENTS.find((entry) => entry.id === 'sample-cnocby');
-    const forked = generateSettlementPipeline(forkConfigFor(sample), null, {
-      seed: forkSeedFor(sample, 'user-1234'), customContent: {},
+    const forked = generateSettlementPipeline(sampleConfigOf(sample), null, {
+      seed: `${sample.config.seed}-user-1234`, customContent: {},
     });
     expect(typeof forked.name).toBe('string');
     expect(tracers(JSON.stringify(forked))).toEqual([]);

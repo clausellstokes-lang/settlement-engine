@@ -48,7 +48,7 @@ export function cardStripeOf(stage, besieged = false) {
   if (stage === 'unexploited') return swatch['#B8860B'];
   if (stage === 'failed') return null;
   if (stage === 'partial') return swatch['#5A6A1A'];
-  return besieged ? swatch['#8B1A1A'] : swatch['#1A5A28'];
+  return besieged ? swatch.danger : swatch['#1A5A28'];
 }
 
 // ── 3 · the strengths (the terrain head's sort) ──
@@ -69,7 +69,7 @@ export function groundsOf(r) {
 
 // ── 5 · the gap's colour (ResourcesTab :: gc) ──
 /** @param {string} sev */
-export const gapStripeOf = (sev) => (sev === 'high' ? swatch['#8B1A1A'] : sev === 'medium' ? swatch['#A0762A'] : swatch['#6B5340']);
+export const gapStripeOf = (sev) => (sev === 'high' ? swatch.danger : sev === 'medium' ? swatch['#A0762A'] : swatch['#6B5340']);
 
 // ── 6 · the exports (ResourcesTab :: the Export Potential sort) ──
 /** @param {any} res @param {any} [r] the settlement, for the note on a material that is finished here after all */

@@ -3,7 +3,7 @@
  * the audit's `low.hook-party` ("the old families") KEPT AS A GUARD, over fixed seeds.
  *   (a) 9a.order: in every siege town of the sixth read's thirty and the wide read's 150 (`bar0-hamlet-under_siege` and
  *       `bar0-city-under_siege+famine`, rand-27 to rand-44), the safety line AS PRINTED (`defenseDisplay.js ::
- *       deriveSafetyLine`) says no force keeps order where the page prints `Law & order · Collapsed` (the audit's own
+ *       deriveSafetyLine`) says no force keeps order where the page prints `Law and order · Collapsed` (the audit's own
  *       pattern, `tests/helpers/pageLaws/law9w.mjs :: rules9a`, verbatim), and holds no siege order clause there (its frame,
  *       `SIEGE_ORDER_FRAME`, which also reads the two subjects the audit's pattern does not);
  *   (b) THE CONTROL C5430 (bar0-city-under_siege+famine-rand-43): its STORED line keeps the drawn clause (the draw is not
@@ -71,12 +71,12 @@ const FAMILIES_UNHELD_TOWNS = [
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): were r2r-hamlet-88, r2r-village-197, r2s-famine-hamlet-50 and r2s-insurgency-hamlet-8; the lowest of each family not in the list whose line names the families with no party held
   'r2r-hamlet-0', 'r2r-hamlet-156', 'r2r-thorp-52', 'r2r-village-119', 'r2s-famine-hamlet-97', 'r2s-indebted-thorp-19', 'r2s-insurgency-hamlet-28',
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2s-politically_fractured-village-2; the lowest of its family by the same rule
-  'r2s-insurgency-thorp-3', 'r2s-politically_fractured-thorp-3', 'r2s-politically_fractured-village-13', 'r2s-religious_conversion-village-4',
+  'r2s-insurgency-thorp-3', 'r2s-politically_fractured-thorp-3', 'r2s-politically_fractured-village-13', 'r2s-religious_conversion-village-0', // RE-KEYED 2026-12-25: village-4 -> village-0, why: the claimants' families stand in 4's tensions now; the lowest of its family by the same rule
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2s-under_siege-thorp-3; the lowest of its family by the same rule, under the thorps' own seat law
   'r2s-under_siege-thorp-6',
   // the 150 (rand-27..41)
   // RE-AIMED 2026-12-23 (3f08e515fe: the past): the second thorp was bar0-thorp-calm-rand-39; the lowest of its family by the same rule
-  'bar0-hamlet-calm-rand-21', 'bar0-thorp-calm-rand-38', 'bar0-thorp-calm-rand-1', 'bar0-village-famine-rand-10', 'bar0-village-famine-rand-17',
+  'bar0-hamlet-calm-rand-21', 'bar0-thorp-calm-rand-38', 'bar0-thorp-calm-rand-1', 'bar0-village-famine-rand-17', 'bar0-village-famine-rand-38', // RE-KEYED 2026-12-25: rand-10 -> rand-38, why: the Elders are a power of 10 now; the lowest of its family not in the list
 ];
 /** THE AUDIT'S KEY, verbatim (`lowFamiliesI.mjs :: KEY['old families']`). */
 const FAMILIES_KEY = /famil|noble|clan|elder/i;
@@ -202,7 +202,7 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
   // bar0-hamlet-under_siege-rand-29
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): were r2r-hamlet-82 and bar0-hamlet-under_siege-rand-11, whose hooks no longer hold the only families word; the lowest of each family not in the list where they do
   // RE-AIMED 2026-12-24 (RANKS: the figures of the powers follow their people's unity): was r2r-hamlet-54, whose record names an old family beside the hook now; the lowest r2r-hamlet not in the list whose hook is the only one
-  const HOOK_ONLY_TOWNS = ['r2r-hamlet-0', 'r2r-hamlet-82', 'r2s-famine-hamlet-44', 'bar0-village-famine-rand-7', 'bar0-village-famine-rand-10', 'bar0-hamlet-under_siege-rand-30'];
+  const HOOK_ONLY_TOWNS = ['r2r-hamlet-0', 'r2r-hamlet-82', 'r2s-famine-hamlet-44', 'bar0-village-famine-rand-7', 'bar0-village-famine-rand-1', 'bar0-hamlet-under_siege-rand-30']; // RE-KEYED 2026-12-25: famine-rand-10 -> -1, why: the Elders are a power of 10 now; the lowest of its family not in the list
   const PARTY_WORDS = /\bThe old families\b|\bthe oldest families\b/;
   /** The record with every tension's stored plot hooks taken away, nothing else. @param {any} t */
   const withoutHooks = (t) => {

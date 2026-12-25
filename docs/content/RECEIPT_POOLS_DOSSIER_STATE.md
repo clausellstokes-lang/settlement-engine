@@ -2990,10 +2990,10 @@ supplies the ancestry.
 4. `[unfolding · garrison · crisis: under_siege]` Paid soldiers are holding {settlement}'s walls against the siege, and so far they have held.
 
 **`Invasion & War`: walls with citizen militia** {colour}
-1. `[ledger]` {settlement} has walls and townspeople to man them, which would do against raiders but not against professionals with siege gear.
+1. `[ledger]` {settlement} has walls and people to man them, which would do against raiders but not against professionals with siege gear.
 2. `[street · no crisis: under_siege]` Every household at {settlement} would send someone to the walls with a spear, but that does not make them an army.
-3. `[unfolding]` The walls and townsfolk of {settlement} would see off a raid but not a proper army.
-4. `[street · crisis: under_siege]` Every household at {settlement} has someone under arms now, but they are townsfolk with spears and no training.
+3. `[unfolding]` The walls and people of {settlement} would see off a raid but not a proper army.
+4. `[street · crisis: under_siege]` Every household at {settlement} has someone under arms now, but they are ordinary people with spears and no training.
 
 **`Invasion & War`: walls with NO force** {colour}
 1. `[ledger · no watch · no mercenary · no crisis: under_siege · no crisis: occupied]` {settlement} has walls and nobody to put on them. A determined attacker could take the town with ladders and some patience.
@@ -3001,7 +3001,7 @@ supplies the ancestry.
 3. `[street · no watch · no mercenary · no crisis: under_siege · no crisis: occupied]` Ask who holds {settlement}'s walls and people admit that nobody does.
 4. `[ledger · watch · no mercenary · no crisis: under_siege · no crisis: occupied]` The watch alone keeps {settlement}'s walls. It can see who comes and goes, but it could not hold them against anyone.
 5. `[street · watch · no mercenary · no crisis: under_siege · no crisis: occupied]` The only people on {settlement}'s walls are the watch on their rounds, and they would not stop an army.
-6. `[unfolding · no watch · no mercenary · crisis: under_siege]` {settlement} had nobody to put on its walls until the siege came; the people on them now are townsfolk who have never held a wall before.
+6. `[unfolding · no watch · no mercenary · crisis: under_siege]` {settlement} had nobody to put on its walls until the siege came; the people on them now have never held a wall before.
 7. `[street · crisis: under_siege]` Since the siege began, {settlement}'s walls are manned by whoever can be spared from everything else.
 
 **`Invasion & War`: force with NO walls** {colour}
@@ -3012,7 +3012,7 @@ supplies the ancestry.
 **`Invasion & War`: militia only** {colour}
 1. `[ledger]` {settlement} can arm its own citizens, and on their own ground they would be some use against a disorganized raid. A disciplined force would beat them.
 2. `[street · militia]` The militia at {settlement} know every path around the town, but that would not stop a professional army.
-3. `[visitor]` The armed townspeople you meet at {settlement} are capable on their own ground and have never stood in a line with anyone.
+3. `[visitor]` The people you meet under arms at {settlement} are capable on their own ground and have never stood in a line with anyone.
 
 **`Invasion & War`: neither walls nor force** {crisis-scoped}
 1. `[ledger · crisis: any · no crisis: threat · no watch · no mercenary]` {settlement} has no line and no force, and could not resist an organized attack. It relies on distance, on diplomacy, or on not being noticed.
@@ -3376,7 +3376,7 @@ the leash is the state, not a fate.
 
 **structure `semi-organized`** {colour}
 1. `[ledger]` The criminals at {settlement} work together well enough to hold routes and territories, but they do not run the whole town yet.
-2. `[street]` Everyone at {settlement} knows someone takes a cut, but who it is changes by street and by season.
+2. `[street]` Everyone at {settlement} knows someone takes a cut, but who it is changes with the season.
 3. `[unfolding · tier: ≥ village · rival rings · no crisis: occupied · law: ≤ adequate]` Rival crews at {settlement} are fighting over who runs the streets, and until one wins, people pay the cut and put up with the brawling.
 4. `[unfolding · tier: ≥ village · no rival rings · crime: = organized]` Whatever crime is organized at {settlement} has no rival, and no crew is contesting the streets with it.
 5. `[unfolding · tier: ≥ village · rival rings · crisis: occupied]` The crews at {settlement} that would fight over the streets keep out of sight under the occupation, and their quarrel waits.
@@ -3874,7 +3874,7 @@ street, the unfolding).
 5. `[street · no guardPresence]` With nobody at {settlement} paid to keep order, the hunger is policed by neighbours watching each other's doors.
 
 **override: UNDER OCCUPATION** {colour}
-1. `[ledger]` The occupiers command {settlement}'s defence now. The arms in the town are theirs, and the townsfolk could raise very little against them.
+1. `[ledger]` The occupiers command {settlement}'s defence now. The arms in the town are theirs, and the people here could raise very little against them.
 2. `[street]` The occupiers' troops at {settlement} protect it from everyone except the people who sent them.
 3. `[unfolding]` As long as the occupation lasts, {settlement}'s defence is someone else's to order.
 
@@ -4312,7 +4312,7 @@ PEACE, not missing data.
 **`occupation.pays` false (the occupation is a net drain on the holder)** {colour}
 1. `[ledger]` Holding {settlement} is costing {counterpart} more than {settlement} yields; the garrison here is an expense the occupier has not yet found a way to end.
 2. `[unfolding]` {counterpart} is bleeding into {settlement} rather than out of it, and every season of that makes the holding harder to justify at home.
-3. `[street]` The troops holding {settlement} cost {counterpart} more than the town has ever produced, and the townsfolk know it.
+3. `[street]` The troops holding {settlement} cost {counterpart} more than the town has ever produced, and everyone here knows it.
 
 **`occupation.pays` true** {colour}
 1. `[ledger]` {counterpart}'s tribute books now show {settlement} paying more than the troops holding it cost, and the occupation has become worth keeping.
@@ -4443,14 +4443,14 @@ each cell below is authored from the page-owner's side.
 5. `[unfolding · no walls]` The occupiers have held {settlement} quietly for so long that the occupation is starting to look permanent.
 
 **`territorial` · `strained`**
-1. `[street · walls]` The garrison keeps {settlement}'s walls uneasily now; the townspeople chafe, stones are thrown, and the throwing has stopped being the work of children.
+1. `[street · walls]` The garrison keeps {settlement}'s walls uneasily now; the people chafe, stones are thrown, and the throwing has stopped being the work of children.
 2. `[unfolding · colour]` What was a quiet occupation at {settlement} is becoming a contested one, incident by incident, and no single incident has been large enough to name.
 3. `[ledger · walls · tier: >= village]` The occupiers' duty lists at {settlement} now put more of their troops on the streets than on the walls, and more each season.
-4. `[street · no walls]` The occupiers keep {settlement} uneasily now; the townspeople chafe, stones are thrown, and the throwing has stopped being the work of children.
+4. `[street · no walls]` The occupiers keep {settlement} uneasily now; the people chafe, stones are thrown, and the throwing has stopped being the work of children.
 5. `[ledger · no walls]` The occupiers' duty lists at {settlement} now put more of their troops on policing the town than on watching the country, and more each season.
 
 **`territorial` · `defaulted`**
-1. `[ledger · colour]` The townspeople of {settlement} have taken up arms against the occupiers' troops, now besieged inside the town they hold, and the treaty's terms here are torn up.
+1. `[ledger · colour]` The people of {settlement} have taken up arms against the occupiers' troops, now besieged inside the town they hold, and the treaty's terms here are torn up.
 2. `[street · colour]` The town has turned on the soldiers holding it, and the soldiers are now holding a position rather than a place.
 3. `[unfolding · walls]` What holds {settlement}'s walls is now under attack from inside them, and the occupation has become a siege in reverse.
 4. `[unfolding · no walls]` What holds {settlement} is now under attack from inside it, and the occupation has become a siege in reverse.
@@ -6613,7 +6613,7 @@ unchanged.
 1. `[ledger · no crisis: unrest · tier: >= village]` The streets of {settlement} are quiet because it is under occupation and soldiers hold them.
 2. `[street · no crisis: unrest]` {settlement} is orderly under foreign soldiers, and its people go about their business with their eyes down.
 3. `[visitor · no crisis: unrest]` {settlement} is quiet under occupation: no unrest, and nobody doing anything they were not told to.
-4. `[counterforce · no ruler: occupier]` {settlement} is occupied, but its own hall still governs; the occupier takes its tribute and leaves the running to the townsfolk.
+4. `[counterforce · no ruler: occupier]` {settlement} is occupied, but its own hall still governs; the occupier takes its tribute and leaves the running to the people here.
 
 **`power_economic`: temple economy under a secular seat** {crisis-scoped}
 1. `[ledger · institution: temple · crisis: any]` In {settlement} the temples run the trade and collect the tithes while {govFaction} holds the seat, and the temples have the more real power.
@@ -7006,7 +7006,7 @@ unchanged.
 **the MARGINAL arm: neither verdict returned** {colour}
 1. `[ledger]` {settlement} only just holds together; most of it adds up, but a few things do not.
 2. `[threshold]` {settlement} is getting by, but not comfortably, and a couple of weak points could tip it.
-3. `[visitor]` One or two things about {settlement} do not quite add up, and the townsfolk shrug them off like the weather.
+3. `[visitor]` One or two things about {settlement} do not quite add up, and people here shrug them off like the weather.
 4. `[street]` People here will not discuss with outsiders the few things about the town that make no sense.
 
 **`viable: false`: the arithmetic does not close** {colour}
@@ -7146,10 +7146,10 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 12. `[unfolding · no market · no crisis: under_siege]` {settlement} has no market, and trades in a small way: a sack here, a bundle there, carried between neighbours.
 
 **`COMMERCE: a bank`** *(the commercial houses on the live roster, `compound.inst`: `hasBank`)*
-1. `[visitor · no crisis: under_siege]` A traveller passing through {settlement} can change coin, borrow or settle a debt at the town's bank without carrying the silver home.
-2. `[ledger · no crisis: under_siege]` {settlement}'s larger dealings, from cargoes to building work, are paid for through its bank.
-3. `[street · colour]` Townsfolk at {settlement} keep their savings at the bank and go there when they need to borrow.
-4. `[threshold · colour]` A trader wanting credit at {settlement} must satisfy the bank about who they are before it lends.
+1. `[visitor · no crisis: under_siege]` A traveller passing through {settlement} can change coin, borrow or settle a debt with the bankers here without carrying the silver home.
+2. `[ledger · no crisis: under_siege]` {settlement}'s larger dealings, from cargoes to building work, are paid for through its bankers.
+3. `[street · colour]` People at {settlement} keep their savings with the bankers and go to them when they need to borrow.
+4. `[threshold · colour]` A trader wanting credit at {settlement} must satisfy the bankers about who they are before they lend.
 
 **`COMMERCE: a merchant guild, no bank`** *(`hasMerchantGuild`, not `hasBank`)*
 1. `[visitor · no crisis: under_siege]` A merchant who wants to sell at {settlement} goes first to its merchant guild to learn where, when and for what fee.
@@ -7196,7 +7196,7 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 1. `[elder]` {settlement} was made for a purpose that is {timeband_age} now, and has been added to every year since.
 2. `[ledger]` {settlement} still knows why it was first built, and the town has grown well past that since.
 3. `[visitor]` Generations of patching and rebuilding have nearly hidden the plan {settlement} was laid out to.
-4. `[traveller]` The oldest houses in {settlement} stand at its middle, and everything newer has been built outward from them.
+4. `[traveller]` The oldest part of {settlement} is its middle, and the newer houses have been built outward from there.
 5. `[local]` Families in {settlement} still point out where the first houses stood, though few of them look as they first did.
 6. `[newcomer]` People in {settlement} will tell you why it was founded, though the place has long outgrown the reason.
 7. `[official]` {settlement} has been added to so often that little of its first building is left standing.
@@ -7505,8 +7505,8 @@ no compass word, no real-world place, no named analogy.*
 
 **`ADMINISTERED`** {colour}
 1. `[ledger · no crisis: occupied · court sits · prison]` {settlement} keeps its own court and its own gaol, and settles its own quarrels.
-2. `[visitor · court sits · prison]` {settlement} is visibly governed: it has a hall of justice, a gaol and officers to staff them.
-3. `[street · court sits]` In {settlement} the law keeps a building of its own, and people take their quarrels there.
+2. `[visitor · court sits · prison]` {settlement} is visibly governed: it has judges, a gaol and officers.
+3. `[street · court sits]` In {settlement} people take their quarrels to court, and a judge decides them.
 4. `[visitor · no court sits · prison]` {settlement} keeps a gaol of its own, though no court sits here to try anyone.
 5. `[visitor · no court sits · no prison]` {settlement} has no court sitting and no gaol in use.
 
@@ -7530,10 +7530,10 @@ no compass word, no real-world place, no named analogy.*
 ⭐ **THE GREAT HOUSE LENSES (W4 PEOPLE, 2026-11-07; the wiring inventory's C5, "great religious houses present").** Two more lenses at the same position, each keyed on its own composition boolean — `compound.inst.hasCathedral` and `compound.inst.hasMonastery` — and silent where it is false. Every variant names the house by its kind (the cathedral, the monastery), never by the roster's catalogue row, so no slot beyond `{settlement}` is needed. Four vantages each (the intro position), each declaring the house it names.
 
 **`GREAT HOUSE: cathedral`**
-1. `[traveller · institution: temple · no crisis: threat]` The cathedral stands taller than anything else in {settlement}, and travellers see it long before they arrive.
-2. `[local · institution: temple]` {settlement} sets its days by the cathedral bells: the feasts, the burials and the hours of work all follow them.
-3. `[newcomer · institution: temple]` Ask the way anywhere in {settlement} and you will be given it from the cathedral.
-4. `[official · institution: temple]` {settlement} keeps a cathedral, a bishop's church that the clergy of the whole district answer to.
+1. `[traveller · institution: temple · no crisis: threat]` The great temple stands taller than anything else in {settlement}, and travellers see it long before they arrive.
+2. `[local · institution: temple]` {settlement} sets its days by the bells of the great temple: the feasts, the burials and the hours of work all follow them.
+3. `[newcomer · institution: temple]` Ask the way anywhere in {settlement} and you will be given it from the great temple.
+4. `[official · institution: temple]` {settlement} keeps a great temple, and the clergy of the country around answer to its high priest.
 
 **`GREAT HOUSE: monastery`**
 1. `[traveller · institution: monastery · no crisis: under_siege]` Robed monks and nuns are a common sight on the way into {settlement}.

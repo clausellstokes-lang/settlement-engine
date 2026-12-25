@@ -299,7 +299,7 @@ export function upper(s) {
 export function prominentPair(pr) {
   const a = typeof pr?.npc1 === 'string' ? pr.npc1.trim() : '';
   const b = typeof pr?.npc2 === 'string' ? pr.npc2.trim() : '';
-  if (a && b) return `${a} & ${b}`;
+  if (a && b) return `${a} and ${b}`;
   return a || b || '';
 }
 

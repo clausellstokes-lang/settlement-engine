@@ -3,12 +3,12 @@ import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { SampleCard } from './SampleCard.jsx';
 
 /**
- * @param {{ onFork?: Function, forkingId?: string|null, tier?: string }} props
+ * @param {{ tier?: string }} props
  *   `tier` is the viewer's auth tier, threaded from SettlementsPanel. An
  *   ANONYMOUS visitor has `maxSaves: 0` (store/authSlice TIER_GATE), so the card
  *   must not promise them "your own saves": keeping one is what an account is for.
  */
-export function SampleDashboard({ onFork, forkingId, tier }) {
+export function SampleDashboard({ tier }) {
   const isAnon = tier === 'anon';
   return (
     // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L10): the empty and the signed-out shelf stand on the same paper, no frame.
@@ -39,12 +39,7 @@ export function SampleDashboard({ onFork, forkingId, tier }) {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {SAMPLE_SETTLEMENTS.map(sample => (
-          <SampleCard
-            key={sample.id}
-            sample={sample}
-            onFork={onFork}
-            forking={forkingId === sample.id}
-          />
+          <SampleCard key={sample.id} sample={sample} />
         ))}
       </div>
     </div>

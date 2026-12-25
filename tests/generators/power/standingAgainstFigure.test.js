@@ -98,16 +98,18 @@ describe('(b) a rival of the density law carries its own standing, never its hos
   // to a rival that does not hold the seat: rw3-city-calm-11, The Merchant Bloc (a rival of Craft Guilds), which keeps its
   // host's general description and settles its own standing; with the path cut it carries its host's "worth buying" line, and
   // this arm reds.
-  it('rw3-metropolis-calm-167: The Merchant Bloc (a rival of Craft Guilds) does not read its host\'s standing sentence', () => {
-    const s = born('rw3-metropolis-calm-167');
-    const circle = s.powerStructure.factions.find((f) => f.faction === 'The Merchant Bloc');
-    const host = s.powerStructure.factions.find((f) => f.faction === 'Artisans');
-    expect(circle?.contestsNiche, 'premise: the bloc is the density law\'s rival').toBe('Artisans');
-    const HOSTS = 'Close enough to the two above that their support is worth buying';
+  // RE-KEYED 2026-12-25: rw3-metropolis-calm-167 -> rw3-city-calm-78, the lowest city whose rival keeps its host's general description under a standing of its own
+  // (the city family holds one again); measured: with the settle's host path cut the bloc carries its host's sentence, and this arm reds
+  it('rw3-city-calm-78: The Landed Bloc (a rival of Nobility) does not read its host\'s standing sentence', () => {
+    const s = born('rw3-city-calm-78');
+    const circle = s.powerStructure.factions.find((f) => f.faction === 'The Landed Bloc');
+    const host = s.powerStructure.factions.find((f) => f.faction === 'Nobility');
+    expect(circle?.contestsNiche, 'premise: the bloc is the density law\'s rival').toBe('Nobility');
+    const HOSTS = 'The Merchant oligarchy has more say now: the noble families keep their titles, their land and their precedence, but the money has moved.';
     expect(String(host?.desc), 'premise: the host carries its own standing sentence').toContain(HOSTS);
-    expectAbsentWithAnchor(String(circle.desc), HOSTS, 'The trades regulate their own production and apprenticeships; a reliable secondary presence in civic life',
+    expectAbsentWithAnchor(String(circle.desc), HOSTS, 'Landed families increasingly outpaced by merchant capital; they compete for council seats, marriage alliances, and royal appointments to maintain relevance.',
       'the rival keeps its host\'s general description, never its host\'s standing');
-    expect(String(circle.desc), 'the rival\'s own settled standing').toContain('The artisans currently carry more weight than they do');
+    expect(String(circle.desc), 'the rival\'s own settled standing').toContain('They have a say on only a few matters; on everything else they side with whoever will deal with them that week.');
   }, 60_000);
 });
 

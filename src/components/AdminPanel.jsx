@@ -8,8 +8,8 @@
  * the user console's support set (search, the redacted summary, warnings,
  * internal notes, billing review, the redacted diagnostic bundle), the Support
  * Queue, and the usage reports (admin/usage/UsagePage.jsx).
- * Nothing the server denies support renders: no broadcasts, gallery reports
- * (privileged RPCs), operational obligations, AI pricing, full-PII or account
+ * Nothing the server denies support renders: no broadcasts, gallery reports or
+ * examples (privileged RPCs), operational obligations, AI pricing, full-PII or account
  * writes. Sim Tuning makes no server call and is not a server grant, so it
  * stays with the staff roles.
  * Protected reads AND writes go through the admin-actions edge function so
@@ -27,6 +27,7 @@ import GalleryModerationPanel from './gallery/GalleryModerationPanel.jsx';
 import UsagePage from './admin/usage/UsagePage.jsx';
 import AdminUsersPanel from './admin/AdminUsersPanel.jsx';
 import AdminBroadcastPanel from './admin/AdminBroadcastPanel.jsx';
+import AdminExamplesPanel from './admin/AdminExamplesPanel.jsx';
 import SupportQueuePanel from './admin/SupportQueuePanel.jsx';
 import AiPricingResyncPanel from './admin/AiPricingResyncPanel.jsx';
 import AdminSimTuningPanel from './admin/AdminSimTuningPanel.jsx';
@@ -66,7 +67,7 @@ const STACK = /** @type {const} */ ({ display: 'flex', flexDirection: 'column', 
 
 /**
  * "Accounts and support": the user console and the queue; the staff roles also get the
- * broadcasts and the gallery reports, which the server does not grant the support desk.
+ * broadcasts, the gallery reports and the site's examples, which the server does not grant the support desk.
  * No raw profiles read: the only user source is the audited list_users / get_user_* actions.
  * @param {{ supportOnly: boolean }} props
  */
@@ -76,6 +77,7 @@ function AccountPanels({ supportOnly }) {
       <Section heading="Accounts"><AdminUsersPanel supportDesk={supportOnly} /></Section>
       {!supportOnly && <Section heading="Messages to everyone"><AdminBroadcastPanel /></Section>}
       {!supportOnly && <Section heading="Reports"><GalleryModerationPanel /></Section>}
+      {!supportOnly && <Section heading="Examples"><AdminExamplesPanel /></Section>}
       <Section heading="Support tickets"><SupportQueuePanel /></Section>
     </div>
   );

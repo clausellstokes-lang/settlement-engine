@@ -1,5 +1,7 @@
 # NO FOLDS: STATE, SEAT FOLDS 3 (lane `lane/no-folds-2026-12-21`; taken up at `74fdab301b`, 00:56 UTC on 2026-12-22)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 The sections of FOLDS 2 and FOLDS 1 stand below as handed over; where they differ, this one governs. The bookmark is not touched.
 
 ## UNITS F AND G (the chair's orders of 01:57 and about 02:05 UTC on 2026-12-22; G on the owner's own words)

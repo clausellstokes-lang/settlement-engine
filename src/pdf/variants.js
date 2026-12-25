@@ -144,7 +144,7 @@ export const PDF_VARIANTS = {
   campaign_state: {
     audience: 'owner',
     label: 'Campaign State / War Room',
-    get description() { return doorClosed(DOOR.REALM) ? 'The snapshot: state and the timeline.' : 'The living-world snapshot: state, the war front & pantheon, and the timeline.'; },
+    get description() { return doorClosed(DOOR.REALM) ? 'The snapshot: state and the timeline.' : 'The living-world snapshot: state, the war front and the pantheon, and the timeline.'; },
     chapters: {
       cover: true,
       toc: true,

@@ -103,7 +103,7 @@ export const CAUSE_SENTENCE = Object.freeze({
 const STRUCTURAL_SOURCES = new Set(['religious_authority', 'institutions', 'devotion']);
 export const STRUCTURAL_LABEL = Object.freeze({
   religious_authority: 'Religious authority',
-  institutions: 'Temples & orders',
+  institutions: 'Temples and orders',
   devotion: 'Patron devotion',
 });
 

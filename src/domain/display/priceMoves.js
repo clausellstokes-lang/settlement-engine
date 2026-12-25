@@ -98,6 +98,6 @@ export function priceMovesOf(before, after) {
  */
 export function onlyPricesMoved(before, after) {
   if (!pricesShownOf(after)) return false;
-  const unpriced = (/** @type {any} */ town) => JSON.parse(JSON.stringify(town?.availableServices ?? null, (key, value) => (key === 'price' || key === 'why' ? undefined : value)));
-  return sameJson(unpriced(before), unpriced(after));
+  /** @type {(v: any) => any} */ const unpriced = (v) => (Array.isArray(v) ? v.map(unpriced) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([key]) => key !== 'price' && key !== 'why').map(([key, x]) => [key, unpriced(x)])) : v);
+  return sameJson(unpriced(before?.availableServices ?? null), unpriced(after?.availableServices ?? null));
 }

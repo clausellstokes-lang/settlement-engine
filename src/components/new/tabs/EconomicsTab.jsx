@@ -252,7 +252,7 @@ function LedgerService({ svc, town, offerAudience }) {
       particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
       word={card.word || null} wordInk={supplyInkOf(card.word)}
       lines={[{ label: 'Via', value: townPrinted(orderByName(serviceHousesOnCard(svc, town).map((h) => printedName(institutionHouseLabelShownIn(rosterName(town, h), /** @type {never} */ (town)))), (h) => h).join(', ')) },
-        ...(outs.length > 0 ? [{ label: 'Outputs', value: orderByName(outs.slice(0, 3), (o) => o).join(', ') }] : [])]}>
+        ...(outs.length > 0 ? [{ label: 'Outputs', value: orderByName(outs.slice(0, 3).map((o) => String(printedName(o))), (o) => o).join(', ') }] : [])]}>
       {card.mark && <p data-testid="flow-crisis-mark" className="lk-i">{card.mark}</p>}
     </Entry>
   );
@@ -417,7 +417,7 @@ function incomeTailAfterSign(offerAudience) {
  */
 import { swatch } from '../../theme.js';
 export const FLOW_STATUS = {
-  impaired:            {color:'#8b1a1a', bg:'#fdf4f4', border:'#e8c0c0'},
+  impaired:            {color:'#8b2e2e', bg:'#fdf4f4', border:'#e8c0c0'},
   vulnerable:          {color:'#8a4010', bg:'#fdf8f0', border:'#e0c090'},
   running:             {label:'✓ Running',           color:'#1b1408', bg:'#faf8f4', border:'#e0d0b0'},
   entrepot:            {label:'Transit',            color:'#a0762a', bg:'#faf6ec', border:'#d8c090'},

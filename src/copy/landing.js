@@ -131,10 +131,6 @@ export const landing = {
     population: 'Population: {n}',
     more:    '{n} more plot hooks in the dossier',
     save:     'Save to Library',
-    // The one interactive artifact control: it opens the settlement the page shows, forged from the
-    // fixture's own seed and settings. {name}: that settlement's own name (the owner, 2026-12-25: "it
-    // should be a visit cnocby instead").
-    visit:    'Visit {name}',
     // `deterministic` ('The same seed makes the same town every time.') went with its line (the nineteenth chair's
     // ruling (b), N-96 point 6): with the seed shown to no one it is false as a person meets it.
   },
@@ -284,9 +280,8 @@ export const landing = {
     // no flag and no cap: an empty gallery showed six of them to every visitor. The
     // strip now shows REAL published rows once the gallery has three, and otherwise the
     // three curated Founding Worlds the Create page already offers (real generations,
-    // forkable, single-sourced from src/data/sampleSettlements.js). No slot is ever
-    // filled with fiction, so no 'fork' chip copy is needed either — the fallback
-    // carries the Create page's real "Visit" buttons.
+    // single-sourced from src/data/sampleSettlements.js). No slot is ever
+    // filled with fiction — the fallback carries the Create page's "Visit" links.
   },
 
   // ── 06 · Set out (closer) ────────────────────────────────────────────────────

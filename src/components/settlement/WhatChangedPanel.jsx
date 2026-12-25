@@ -90,7 +90,7 @@ export default function WhatChangedPanel({ settlement, priorSettlement, before, 
   return (
     <Surface className="lk-page lk-edit-panel" data-testid="what-changed-panel">
       <div className="lk-edit-headline">
-        <SectionHead>What changed &amp; why</SectionHead>
+        <SectionHead>What changed and why</SectionHead>
         <span className="lk-edit-count">since the world last moved</span>
       </div>
 

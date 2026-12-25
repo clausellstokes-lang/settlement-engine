@@ -106,7 +106,7 @@ export default function ExportDraftButton({ as: Control = Button } = {}) {
       {error && (
         // role=alert (SB5): the export failure appears after the user acts, so
         // it must interrupt assistive tech (WCAG 4.1.3).
-        <span role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 320, textAlign: 'center' }}>
+        <span role="alert" style={{ color: swatch.danger, fontSize: FS['14'], fontFamily: sans, maxWidth: 320, textAlign: 'center' }}>
           {error}
         </span>
       )}

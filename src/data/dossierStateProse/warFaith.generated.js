@@ -409,7 +409,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The troops holding {settlement} cost {counterpart} more than the town has ever produced, and the townsfolk know it.",
+          "text": "The troops holding {settlement} cost {counterpart} more than the town has ever produced, and everyone here knows it.",
           "slots": [
             "settlement",
             "counterpart"
@@ -1437,7 +1437,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "The garrison keeps {settlement}'s walls uneasily now; the townspeople chafe, stones are thrown, and the throwing has stopped being the work of children.",
+          "text": "The garrison keeps {settlement}'s walls uneasily now; the people chafe, stones are thrown, and the throwing has stopped being the work of children.",
           "slots": [
             "settlement"
           ],
@@ -1471,7 +1471,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "The occupiers keep {settlement} uneasily now; the townspeople chafe, stones are thrown, and the throwing has stopped being the work of children.",
+          "text": "The occupiers keep {settlement} uneasily now; the people chafe, stones are thrown, and the throwing has stopped being the work of children.",
           "slots": [
             "settlement"
           ],
@@ -1495,7 +1495,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "The townspeople of {settlement} have taken up arms against the occupiers' troops, now besieged inside the town they hold, and the treaty's terms here are torn up.",
+          "text": "The people of {settlement} have taken up arms against the occupiers' troops, now besieged inside the town they hold, and the treaty's terms here are torn up.",
           "slots": [
             "settlement"
           ],

@@ -53,7 +53,7 @@ const IMPORTERS = [
   'src/domain/dossier/dossierSearchPages.js', // the dossier's search: a good on Economics is found, and listed, by the name that page prints (2026-12-25)
   // LINKS 2, point B: the goods a house's entry says need it, by the name printed
   'src/domain/display/houseWork.js',
-  'src/domain/dossier/dossierSearchPages.js', 'src/domain/search/searchThings.js', // a search finds a good by the name a person reads (2026-12-25)
+  'src/domain/search/searchThings.js', // a search finds a good by the name a person reads (2026-12-25)
   'src/pdf/lib/viewModelBodySlices.js',
   'src/pdf/sections/Cover.jsx',
   'src/pdf/sections/EconomicsTrade.jsx',
@@ -87,9 +87,9 @@ describe('THE TABLE OF A GOOD\'S PRINTED NAME: stored names as keys, British spe
   const sources = STORING_FILES.map((f) => readFileSync(join(ROOT, f), 'utf8'));
   const entries = Object.entries(GOOD_NAMES_PRINTED);
 
-  it('the table is frozen and holds the fourteen pairs', () => {
+  it('the table is frozen and holds the thirteen pairs', () => {
     expect(Object.isFrozen(GOOD_NAMES_PRINTED)).toBe(true);
-    expect(entries.length).toBe(14);
+    expect(entries.length).toBe(13); // 14 -> 13 (LAST LOOKS): 'Weapons & Armor' prints through printedNames.js, which writes the "and" out
   });
 
   it('(a) every key is a stored name, found letter for letter in the source that stores goods\' names', () => {

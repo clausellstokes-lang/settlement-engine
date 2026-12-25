@@ -35,7 +35,7 @@ export function readCards(lines = []) {
   const cards = [];
   let card = null;
   // a card's heading: "<name> · <Category>[ · <state>]" (the category one capitalised word or an "&" pair)
-  const isHead = (l) => /^[^·]+ · [A-Z][A-Za-z]+( & [A-Z][A-Za-z]+)?( · [A-Z][A-Za-z ]+)?$/.test(l) && !/^(Backs|Services|Connection|Law & order)\b/.test(l);
+  const isHead = (l) => /^[^·]+ · [A-Z][A-Za-z]+( & [A-Z][A-Za-z]+)?( · [A-Z][A-Za-z ]+)?$/.test(l) && !/^(Backs|Services|Connection|Law and order)\b/.test(l);
   lines.forEach((l, i) => {
     if (isHead(l)) {
       const parts = l.split(' · ');

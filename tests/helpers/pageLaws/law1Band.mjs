@@ -4,7 +4,7 @@
  * `law1.mjs` (BAR5-AUDIT seat A): a pure function over one town `{ record, tabs, town }` (`tabs`: the DOSSIER tabs,
  * `page.mjs :: dossierTabs`) that returns instances `{ law, town, tab, line, against, why, ... }`.
  *
- * THE RULE. The Foundations row prints "Law & order · Critical" or "· Collapsed" (the law has failed) on a page whose
+ * THE RULE. The Foundations row prints "Law and order · Critical" or "· Collapsed" (the law has failed) on a page whose
  * own words say nothing of the kind: the Overview's Safety word is Moderate or better, no crisis is in force, no crime
  * wave stands among the live tensions, and no criminal power is strong enough to rival the law (the model's own
  * `criminal_power` term). The wide read of 2026-11-16 let four such rows STAND (bar0-hamlet-calm-rand-33, -36,
@@ -21,7 +21,7 @@ import { liveInstitutions } from '../../../src/domain/institutions/institutionRo
 import { deriveSystemVariable } from '../../../src/domain/causalState.js';
 
 /** The row as the Foundations print it (SubstrateTab.jsx: `<label> · <Band>`). */
-export const LAW_ROW = /^Law & order · (Collapsed|Critical|Strained|Adequate|Surplus)$/;
+export const LAW_ROW = /^Law and order · (Collapsed|Critical|Strained|Adequate|Surplus)$/;
 /** The bands that say the law has failed. */
 const FAILED = new Set(['Collapsed', 'Critical']);
 /** The Overview's Safety words that say daily life is safe enough (the ladder's top three: bandLadders.js). */

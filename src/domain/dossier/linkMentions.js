@@ -15,7 +15,7 @@
  *   - THE NAME AS A SENTENCE WRITES IT (LINKS 1, point D; two forms beside the stored name and no other): a house's name as
  *     the page prints it (the index's `printedNames`), and a thing's name of two words or more with its first letter small
  *     ("the town watch"). A house's or a power's name of ONE word links in its capital form alone, and not where it is a
- *     piece of a longer name or title ("Master Cooper", "Mine-Master", "Religion & civic"), nor a base power's plain word at a
+ *     piece of a longer name or title ("Master Cooper", "Mine-Master", "Religion and civic"), nor a base power's plain word at a
  *     sentence's start ("Merchants from abroad": the power is "the Merchants").
  *   - EXACT otherwise: case-sensitive, the index's live current name. "mara voss" is not "Mara Voss",
  *     and a surname alone ("Voss") is not a name the index holds, so it never links.
@@ -44,6 +44,7 @@
 import { buildDossierEntityIndex } from './entityLinks.js';
 import { toPublicSafe } from '../display/publicSafe.js';
 import { basePowerWordsOf } from '../../data/basePowerNames.js';
+import { PRINTED_NAMES } from '../display/printedNames.js';
 
 /**
  * @typedef {{ id: string, type: string, tab?: string, currentName?: string, printedNames?: string[], identity?: { interactive?: boolean } }} MentionEntry
@@ -152,6 +153,9 @@ function writtenForms(entry, type) {
 const LEADING_WORDS = new Set(['The', 'A', 'An', 'And', 'But', 'Or', 'Of', 'For', 'In', 'On', 'At', 'By', 'To', 'With', 'From', 'As', 'If', 'When', 'While',
   'Where', 'Since', 'Until', 'After', 'Before', 'Against', 'Under', 'Over', 'Near', 'Only', 'Even', 'Both', 'Neither', 'Either', 'Not', 'No', 'That', 'This',
   'Behind', 'Beside', 'Between', 'Among', 'Above', 'Below', 'Beneath', 'Within', 'Without', 'Through', 'Despite', 'Because', 'Once']);
+/** The site's own titles of two parts ("Religion and civic", "Taverns and social life"): their first word is a piece of the title, never the power's or the
+ *  house's name. They were told by the short sign "&" between their parts until it was written out. */
+const TITLES_WITH_AND = [...new Set(Object.values(PRINTED_NAMES))].filter((title) => /^\p{Lu}\p{L}* and /u.test(title));
 /**
  * Whether a one-word name of a house or a power is a piece of a longer name or title where it stands.
  * @param {string} text @param {number} at @param {number} end @returns {boolean}
@@ -160,6 +164,7 @@ function isPieceOfName(text, at, end) {
   const before = text.slice(0, at);
   const after = text.slice(end);
   if (/[-&]\s*$/.test(before) || /^\s*&/.test(after) || /^-/.test(after) || /^ \p{Lu}/u.test(after)) return true;
+  if (/^ and \p{Ll}/u.test(after) && TITLES_WITH_AND.some((title) => text.startsWith(title, at))) return true;
   const lead = /(?<![\p{L}\p{N}])(\p{Lu}[\p{L}'\u2019]*) $/u.exec(before);
   return !!lead && !LEADING_WORDS.has(lead[1]);
 }

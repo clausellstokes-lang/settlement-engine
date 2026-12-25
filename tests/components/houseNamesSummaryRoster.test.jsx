@@ -34,7 +34,7 @@ describe('unit 2, src/components/new (b): the Summary roster and landmarks throu
   test.each(CASES)('in a town of culture %s the roster prints and orders %j, and a landmark prints the house\'s name; never "%s"', (culture, order, not) => {
     const { container } = render(<SummaryTab settlement={townOf(culture)} />);
     fireEvent.click(screen.getByRole('button', { name: /Institutions/ }));
-    fireEvent.click(screen.getByRole('button', { name: /Setting & Context/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Setting and Context/ }));
     const pills = [...container.querySelectorAll('span[id^="dossier-institution-"]')].map((n) => n.textContent);
     expect(pills).toEqual(order);
     const word = order.find((w) => /circle/.test(w));

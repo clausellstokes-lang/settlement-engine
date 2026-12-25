@@ -247,7 +247,7 @@ describe('what changed (WhatChangedPanel.jsx) in the new look', () => {
     const { getByTestId } = render(<WhatChangedPanel priorSettlement={before} settlement={after} />);
     const page = getByTestId('what-changed-panel');
     expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
-    expect(page.querySelector('h2.lk-sechead__text').textContent).toBe('What changed & why');
+    expect(page.querySelector('h2.lk-sechead__text').textContent).toBe('What changed and why');
     expect(page.textContent).toContain('since the world last moved');
     const list = getByTestId('what-changed-list');
     expect(list.classList.contains('lk-edit-rows'), 'each change a ruled line').toBe(true);

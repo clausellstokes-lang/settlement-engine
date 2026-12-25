@@ -159,7 +159,7 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
       { label: 'Themes',             value: wordOf(THEME_WORD, config.contentProfile || 'grounded') },
       { label: 'Age',                value: config.settlementAgeMode === 'custom' ? typedYears(config.settlementAgeYears) : wordOf(AGE_WORD, config.settlementAgeMode || 'auto') },
       { label: 'Regional threat',    value: wordOf(THREAT_WORD, config.monsterThreat) },
-      { label: 'Magic in the world', value: magicOff ? 'No' : 'Yes' },
+      { label: 'Magic', value: magicOff ? 'No' : 'Yes' },
       ...picked,
     ],
     emphasis: emphasis.length ? emphasis : null,

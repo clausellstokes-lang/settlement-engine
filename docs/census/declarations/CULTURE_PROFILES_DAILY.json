@@ -2543,7 +2543,8 @@
      "lineId": "CULTURE_PROFILES.steppe.exchangePattern[1]",
      "text": "At the seasonal markets the herding families trade for grain, metalwork, and textiles, and deal with officials.",
      "needs": [
-      "market"
+      "market",
+      "tier: >= town"
      ],
      "excludes": [],
      "colour": false,
@@ -2946,7 +2947,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.greek.defensePattern[1]",
-     "text": "Civic musters come first; paid guards are added only when a threat lasts and the town can pay.",
+     "text": "Citizens muster first, and paid guards are hired only if the threat lasts and the place can pay.",
      "needs": [],
      "excludes": [],
      "colour": false,

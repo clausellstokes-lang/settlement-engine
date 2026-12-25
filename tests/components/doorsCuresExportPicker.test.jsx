@@ -31,7 +31,7 @@ const { default: ExportSheet } = await import('../../src/components/settlement/E
 const { PDF_VARIANTS } = await import('../../src/pdf/variants.js');
 const { DOOR } = await import('../../src/lib/underDevelopment.js');
 
-const OPEN = 'The living-world snapshot: state, the war front & pantheon, and the timeline.';
+const OPEN = 'The living-world snapshot: state, the war front and the pantheon, and the timeline.';
 const CLOSED = 'The snapshot: state and the timeline.';
 
 /** The Campaign State card as a person meets it: its printed text and its tip. */

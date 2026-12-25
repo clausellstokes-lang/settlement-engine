@@ -143,9 +143,11 @@ describe('under the governments\' own law, each power ends its description with 
   };
 
   it('a power that left the list and was raised again by its houses', () => {
-    for (const n of [4, 5]) {
+    // RE-AIMED 2026-12-25: raised-again-4 and 5 -> 6 and 7, the lowest two whose raised power has a sentence today; and its line, "Those who carry arms here, paid or
+    // sworn" -> the one below, for nobody armed stands in them, by 510761b1f (no card says what armed people do where none of them stands)
+    for (const n of [6, 7]) {
       const [desc, said] = read(born({ settType: 'hamlet', selectedStresses: ['under_siege'], selectedStressesRandom: false }, `raised-again-${n}`), 'Military');
-      expect(desc).toBe(`Those who carry arms here, paid or sworn; they are listened to when trouble comes and seldom before. ${said}`);
+      expect(desc).toBe(`They measure the place by how it could be defended. Ask one of them, and you will hear at length where it could not. ${said}`);
     }
   });
 

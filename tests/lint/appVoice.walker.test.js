@@ -44,7 +44,7 @@ export const RULES = Object.freeze([
   { id: 'machinery', re: /\b(?:engine|pipeline|generator|command plane|session boundary)s?\b|\bthe server\b/gi,
     plant: 'Roughly 10 to 20 seconds. Watch the pipeline as it runs.' },
   // (ii) A FORECAST OF A WAIT: a figure of seconds or of minutes (1 row: the wait under the forge's button). A time past ("1 min ago") is a state.
-  { id: 'wait-forecast', re: /\b\d+(?:\s*(?:to|-|–)\s*\d+)?\s*(?:seconds?|secs?|minutes?|mins?)\b(?!\s+ago)/gi,
+  { id: 'wait-forecast', re: /\b\d+(?:\s*(?:to|-|–)\s*\d+)?\s*(?:seconds?|secs?|minutes?|mins?)\b(?!\s+ago)(?!\()/gi, // 2026-12-25: "0 min(48px, 3vh)" is a length of the page's style, no wait: `min(` opens it
     plant: 'Roughly 10 to 20 seconds. Watch the pipeline as it runs.' },
   // (iii) THE APP'S "WE" (23 rows). Case kept, so the country's "US" is not the app.
   { id: 'app-we', re: /\b(?:[Ww]e|[Ww]e[’'](?:re|ve|ll|d)|[Oo]urs?|us)\b/g,
@@ -127,7 +127,7 @@ describe('the app does not speak of itself: the walker', () => {
       expect(hitsOf(planted, 'planted.js').map((h) => h.rule), `${id} misses its plant`).toContain(id);
     }
     // and none catches the cured form of its own row
-    const cured = 'export const CURED = ["Checking the payment.", "Forge any size.", "Edited NPCs are kept when NPCs are regenerated.", "This dossier could not be verified", "1 min ago", "Prices are in US dollars."];\n';
+    const cured = 'export const CURED = ["Checking the payment.", "Forge any size.", "Edited NPCs are kept when NPCs are regenerated.", "This dossier could not be verified", "1 min ago", "0 0 min(48px, 3vh)", "Prices are in US dollars."];\n';
     expect(hitsOf(cured, 'cured.js')).toEqual([]);
   });
 });

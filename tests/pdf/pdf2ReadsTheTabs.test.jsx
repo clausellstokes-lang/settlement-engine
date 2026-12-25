@@ -197,7 +197,7 @@ describe('PDF-2 item 2: the PDF\'s NEARBY RESOURCES prints every ground a house 
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed);
       const at = x.res.indexOf('Nearby resources');
-      const end = at < 0 ? -1 : x.res.slice(at + 1).findIndex((l) => /^(Export potential|Terrain effects|Gaps & opportunities)$/.test(l));
+      const end = at < 0 ? -1 : x.res.slice(at + 1).findIndex((l) => /^(Export potential|Terrain effects|Gaps and opportunities)$/.test(l));
       const block = at < 0 ? [] : x.res.slice(at + 1, end < 0 ? x.res.length : at + 1 + end);
       const near = x.t?.config?.nearbyResources || [];
       const want = (x.vm.resources?.nearbyAvailable || []).filter((/** @type {string} */ g) => !near.includes(g)).map((/** @type {string} */ g) => clean(Object.hasOwn(RESOURCE_DISPLAY_LABELS, g) ? resourceDisplayName(g) : humanize(label(g))));

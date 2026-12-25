@@ -97,6 +97,22 @@ export const ACT_LEADS = Object.freeze({
     plain('LEAD.offering.3', 'An offering made together'), plain('LEAD.offering.4', 'A day of small offerings'),
   ]),
 });
+/**
+ * A RITE KEPT FOR TWO WEEKS IS NO DAY AND NO NIGHT (slips 167, 204, 211, 251): the leads above that say one, each with the lead of its
+ * own pool that says no length. Read by the composer where the rite's window runs two weeks; the draw is the pool's, as before.
+ */
+export const LEADS_OVER_TWO_WEEKS = Object.freeze({
+  'A feast day': 'A feast',
+  'A feast day kept by custom': 'A feast kept by custom',
+  'A feast day kept the old way': 'A feast kept the old way',
+  "A night's vigil": 'A vigil',
+  'A vigil kept through the night': 'A vigil',
+  'A day of contests': 'A contest',
+  'A day of games and contests': 'A contest',
+  'A fair day': 'A fair',
+  'A day of offerings': 'An offering',
+  'A day of small offerings': 'An offering',
+});
 /** The act pools that opted into the crisis dimension (silence reads as calm). */
 export const CRISIS_SCOPED_ACTS = Object.freeze(['feast', 'fair']);
 

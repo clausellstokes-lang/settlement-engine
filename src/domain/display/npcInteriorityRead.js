@@ -41,6 +41,7 @@ import { strongestBond, bondedPeersAbove } from '../worldPulse/npcLadderState.js
 import { npcCredibilityScoreOf, hasNpcCredibilityLedger } from '../worldPulse/npcCredibility.js';
 import { wantOnPrices } from './wantOnPrices.js';
 import { waresBroughtBy } from '../supply/goodsTownInputs.js';
+import { houseWordsPrinted } from './printedNames.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
 
 // ⛔ NO STANDING WORD FROM `influence` (PAGE-1 CARD, F4, 2026-11-20). "commanding", "established" and "marginal" were
@@ -330,10 +331,11 @@ export function npcGoalShownOf(settlement, npc) {
   const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
-  const short = wantOnPrices(goal.short, settlement);
-  if (!withheld?.size && short === goal.short) return npc;
+  const short = houseWordsPrinted(wantOnPrices(goal.short, settlement));
+  const long = houseWordsPrinted(goal.long);
+  if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
-  const shown = { ...goal, short };
+  const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };
   for (const k of withheld ?? []) shown[k] = '';
   return /** @type {T} */ ({ ...card, goal: shown });
 }

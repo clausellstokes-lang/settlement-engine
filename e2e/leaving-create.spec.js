@@ -411,13 +411,17 @@ test('the Enter that asked for the page, still held, does not press "Discard"; l
   await at(page, '/gallery');
 });
 
-test('a visited sample nobody changed is left with no question and opens again; with a note typed on it, it is asked about', async ({ page }) => {
+// SET TO THE NEW TRUTH 2026-12-25 (SAMPLE WORDS, part I): "Visit" leads to the example's own page in the Gallery and forges nothing on Create, so nothing on it can be lost and it has no Notes to type in.
+test('a visited sample is left with no question and opens again, the same settlement; it has no notes to lose', async ({ page }) => {
   await seat(page, SIZES[0][1], true);
   await page.goto('/forge');
-  const visit = page.getByRole('button', { name: /^Visit / }).first();
+  const visit = page.locator('main').getByRole('link', { name: /^Visit / }).first();
   await visit.click();
   await panel(page, 'overview');
+  const where = new URL(page.url()).pathname;
+  expect(where).toMatch(/^\/gallery\/[a-z-]+$/);
   const name = await nameOf(page);
+  await expect(page.getByRole('tab', { name: 'Notes', exact: true })).toHaveCount(0);
   await site(page, 'Compendium').click();
   await at(page, '/compendium');
   await expect(question(page)).toHaveCount(0);
@@ -425,11 +429,8 @@ test('a visited sample nobody changed is left with no question and opens again; 
   await noTown(page);
   await visit.click();
   await panel(page, 'overview');
+  await at(page, where);
   expect(await nameOf(page), 'the same settlement').toBe(name);
-  await group(page, 'Notes');
-  await page.locator('[role="tabpanel"] textarea').first().fill('mine');
-  await site(page, 'Compendium').click();
-  await asked(page, name);
 });
 
 test('signed out on the Account page, a saved settlement does not stand on Create for the next person', async ({ page }) => {

@@ -85,10 +85,11 @@ describe('the food share has one home, the writer\'s record', () => {
   // N-14 (the chair's amendment of N-13 point 3 (f)): A SHARE OF NOTHING IS NO SUPPORT. The summary divides the pounds
   // it is handed for the support form, as before; where that share rounds to nothing it takes the self-sufficient form.
   // It printed "imports, reserves, or extraordinary supply cover 0% of daily food need" in these two.
-  it.each([['r2s-wartime-village-229'], ['r2s-wartime-village-2']])('%s: no support form beside a covered share of nothing', (seed) => {
+  it.each([['r2s-indebted-village-24', 'indebted'], ['r2s-wartime-village-2', 'wartime']])('%s: no support form beside a covered share of nothing', (seed, crisis) => {
     // RE-PICKED 2026-12-22 (was r2r-town-21): village-2 is the only town of the 720 with such a share today; village-14 the next of its family
+    // RE-KEYED 2026-12-25: r2s-wartime-village-229 -> r2s-indebted-village-24: the harvest follows the grain land (83840ab7b7), and no other wartime village of 900 holds such a share; the lowest indebted one
     // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): village-14 -> village-229, the next after -2 (none from -3 to -228 holds a covered share of nothing)
-    const s = /** @type {any} */ (generateSettlementPipeline(configOf({ seed, size: 'village', crisis: 'wartime' }, DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} }));
+    const s = /** @type {any} */ (generateSettlementPipeline(configOf({ seed, size: 'village', crisis }, DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} }));
     expect(s.economicViability.metrics.foodBalance.rawDeficit).toBeGreaterThan(0); // anchored: the record's pounds still show a covered gap
     expect(s.economicViability.summary).toBe('✓ VIABLE: Settlement is economically self-sufficient and historically plausible.');
   });

@@ -60,7 +60,8 @@ const ONE_ORGANISATION = ['r2r-city-16', 'r2r-city-50', 'r2r-city-56', 'r2r-metr
   'rr3w-metropolis-famine-isolated-0', 'rr3w-metropolis-famine-river-1', 'rr3w-metropolis-calm-river-0',
   'rr2s-city-calm-rand-1'];
 /** The guard towns: rival rings the ruling keeps (the roster's rival gangs alone; two minor rings; a minor guild seat beside them). */
-const RIVAL_RINGS = ['r2r-city-3', 'r2r-city-29', 'r2r-city-5'];
+// RE-KEYED 2026-12-25: r2r-city-5 -> r2r-city-15, the lowest of the family with a guild's seat beside a rival ring and this note (city-5's guild answers to one head now, and has the note of 95d7505a1)
+const RIVAL_RINGS = ['r2r-city-3', 'r2r-city-29', 'r2r-city-15'];
 
 /** @param {any} town */
 const governedOrGuilded = (town) => town.powerStructure.factions.some((/** @type {any} */ f) => f.category === 'criminal'

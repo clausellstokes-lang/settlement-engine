@@ -30,6 +30,8 @@ const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** A birth at the Create page's dials, by the measure's own seed. @param {number} i */
 const birth = (i) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...RIDERS, settType: TIERS[i % TIERS.length] }), null, { seed: `d13-create-${i}`, customContent: {} });
+/** The same thorp, its maker having taken every export but the contraband off: a page of one export. @param {any} owner */
+const onlyContraband = (owner) => ({ ...owner, economicState: { ...owner.economicState, primaryExports: owner.economicState.primaryExports.filter((/** @type {string} */ x) => /^Contraband goods/.test(x)) } });
 /** The players' page as the party link builds it, and what it prints. @param {any} owner */
 function pageOf(owner) {
   const page = projectShareVeil(toPublicSafe(withPublicProse(owner, composePublicProse(owner))), writeShareVeil({}, []));
@@ -46,10 +48,11 @@ describe('D-13: the stamp\'s export posture counts the column the players\' page
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('Nektarrema and Knockwell: a contraband transit the page does not print is not counted', () => {
-    // [the measure's index, the owner's printed exports, the players' column]
-    const towns = /** @type {Array<[number, number, number]>} */ ([[438, 1, 0], [330, 2, 1]]);
-    const failures = collectSeedFailures(towns, ([i, ownerCount, columnCount]) => {
-      const owner = birth(i);
+    // RE-KEYED 2026-12-25: d13-create-438 and -330 send out no contraband now -> -240 (Rhodostoon), the lowest thorp of the measure that sends it beside one other good. No thorp of the first
+    // 1,400 sends out contraband alone any more (trade follows the houses and the land since b04432ed7a), so the empty column is the same thorp's with the other good taken off.
+    // [the page's record, the owner's printed exports, the players' column]
+    const towns = /** @type {Array<[any, number, number]>} */ ([[onlyContraband(birth(240)), 1, 0], [birth(240), 2, 1]]);
+    const failures = collectSeedFailures(towns, ([owner, ownerCount, columnCount]) => {
       const { column, stamp, drawn, pool } = pageOf(owner);
       expect(tradeListsAsPrinted(owner).exports.length, `${owner.name}: the owner's column (non-vacuity)`).toBe(ownerCount);
       expect(column.length, `${owner.name}: the players' column`).toBe(columnCount);
@@ -62,7 +65,7 @@ describe('D-13: the stamp\'s export posture counts the column the players\' page
   test('THE KNOWN LIMIT (named, the chair\'s ruling): a share whose veil the owner lifts prints the contraband the stamp counted out', () => {
     // the stamp is composed at the save under the RESTING veil; a share whose veil is lifted later prints by its own veil until
     // the next save, so its stamp says less than its page (never more). A unit that cures this must change this pin.
-    const owner = birth(438);
+    const owner = onlyContraband(birth(240)); // RE-KEYED 2026-12-25: -438 -> -240, as above
     const saved = withPublicProse(owner, composePublicProse(owner));
     const projection = toPublicSafe(saved);
     const lifted = writeShareVeil({}, defaultVeilFor(projection).map((d) => ({ address: d.address, hidden: false })));
@@ -73,7 +76,7 @@ describe('D-13: the stamp\'s export posture counts the column the players\' page
   }, 120000);
 
   test('THE STANDING ARM: over the corpus, every stamp is the served draw and its count class is the players\' column\'s', () => {
-    const ids = Array.from({ length: 48 }, (_, k) => 300 + k * 3).concat([330, 438]);
+    const ids = Array.from({ length: 48 }, (_, k) => 300 + k * 3).concat([240, 330, 438]);
     let counted = 0;
     const failures = collectSeedFailures(ids, (i) => {
       const owner = birth(i);

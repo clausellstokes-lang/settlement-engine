@@ -6,10 +6,9 @@
  * Cnocby samples the Library's saves empty-state shows (imported from
  * src/data/sampleSettlements.js — single source, zero string duplication).
  *
- * THE ACT OF 'Visit <name>' IS hooks/useSampleFork.js (the seventeenth chair's
- * ruling 1, 2026-12-08: one act for every set of the sample towns' cards; its
- * history moved there with it). Create's first screen draws the same towns with
- * generate/FoundingWorldsCards.jsx on that hook; this file is the landing's commons
+ * 'Visit <name>' IS primitives/VisitSample.jsx (one way for every set of the sample
+ * towns' cards): a link to the sample's page in the Gallery. Create's first screen
+ * draws the same towns with generate/FoundingWorldsCards.jsx; this file is the landing's commons
  * fallback (home/LandingBelowFold.jsx, lazily) and its rendered markup is held
  * unchanged by tests/components/createFirstScreen.guards.test.jsx.
  *
@@ -23,9 +22,7 @@
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { INK, BODY, MUTED, BORDER, CARD, CARD_ALT, CARD_HDR, sans, serif_, FS, SP } from '../theme.js';
-import Button from '../primitives/Button.jsx';
-import RefusalNotice from '../primitives/RefusalNotice.jsx';
-import useSampleFork from '../../hooks/useSampleFork.js';
+import VisitSample from '../primitives/VisitSample.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
 
@@ -51,7 +48,7 @@ const LANDING_LABEL = {
   letterSpacing: '0.1em', textTransform: 'uppercase',
 };
 
-export default function FoundingWorlds({ onNavigate, face = 'create' }) {
+export default function FoundingWorlds({ face = 'create' }) {
   const onLanding = face === 'landing';
   // On the landing the pale notes take the house's secondary ink (site-page landing step 5).
   const noteInk = onLanding ? 'var(--oc-ink-secondary)' : MUTED;
@@ -59,7 +56,6 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
   const desk14 = (size) => (onLanding ? FS['14'] : size);
   const deskType = onLanding ? { fontSize: FS['14'] } : null;
   const mobile = useIsMobile();
-  const { forkSample, busyId, refusal } = useSampleFork({ onNavigate });
 
   if (!SAMPLE_SETTLEMENTS.length) return null;
 
@@ -85,9 +81,6 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
           <h2 data-label-words={onLanding ? '' : undefined} style={onLanding ? LANDING_LABEL : { margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>{stripName}</h2>
         </div>
       </div>
-      {/* The refusal sits directly under the lead-in, above the cards the reader
-          clicked, announced as well as shown (role=alert inside the notice). */}
-      <RefusalNotice refusal={refusal} style={{ marginBottom: SP.md }} />
       {/* On the landing the three listings stand on the paper, hairlines between the columns (`.sf-home-listings`, siteLate.css). */}
       <div className={onLanding ? 'sf-home-listings' : undefined}
         style={onLanding ? null : { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: SP.md }}>
@@ -122,9 +115,7 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
             <div style={{ flex: 1 }} />
             {/* The foot strip: its fill only on /create; on the landing the hairline above it alone. */}
             <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, ...(onLanding ? null : { background: CARD }) }}>
-              <Button variant={onLanding ? 'secondary' : 'primary'} size="sm" style={deskType || undefined} busy={busyId === sample.id} onClick={forkSample(sample)}>
-                {busyId === sample.id ? 'Opening…' : `Visit ${sample.name}`}
-              </Button>
+              <VisitSample name={sample.name} variant={onLanding ? 'secondary' : 'primary'} size="sm" style={deskType || undefined} />
             </div>
           </article>
         ))}

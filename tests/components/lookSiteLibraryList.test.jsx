@@ -113,7 +113,7 @@ describe('a saved settlement\'s row: the words stand without their icons', () =>
     const dateLine = screen.getByText(/2026/).closest('div');
     expect(dateLine.querySelector('svg'), 'no clock beside the date').toBeNull();
     expect(screen.getByText('Greenhollow')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Open Greenhollow' })).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Visit Greenhollow' })[0]).toBeTruthy();
   });
 
   test('its presses print words, no sign; none of them opens a menu', () => {
