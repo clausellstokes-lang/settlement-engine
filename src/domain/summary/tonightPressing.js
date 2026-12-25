@@ -18,7 +18,8 @@
  * NOTHING IS GUESSED: a name is matched whole and in its own letters (a power's name with a capital, so "the merchants" of a
  * sentence are never the power "Merchants"), and a longer name that holds a shorter one is read as itself.
  *
- * ONE REASON SENTENCE A KIND, all in TONIGHT_REASONS. Pure: no randomness, no clock, no write.
+ * ONE REASON SENTENCE A KIND, all in TONIGHT_REASONS; a tie whose own sentence in the record names the person it ties to is
+ * its own reason, and is not announced first. A want about the person's own power is told by what they are to it. Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/tonightPressing.test.js
  */
 import { TENSION_SIDE_MEANINGS } from '../../data/tensionSideMeanings.js';
@@ -43,38 +44,41 @@ import { membersByRank, rankIn } from '../people/membership.js';
  */
 export const TONIGHT_REASONS = Object.freeze({
   brunt: 'Takes the worst of {it}.',
-  lever: 'The outcome of {it} depends on them.',
-  exploiter: 'Exploits {it}.',
-  instigator: 'Is the instigator of {it}.',
-  target: 'Is the target of {it}.',
+  lever: 'Holds the key to {it}.',
+  exploiter: 'Stands to gain from {it}.',
+  instigator: 'Is behind {it}.',
+  target: '{it} is aimed at them.',
   defender: 'Leads the defence in {it}.',
-  treater: 'Would come to terms in {it}.',
+  treater: 'Would come to terms to end {it}.',
   face: "Passes on the occupier's orders.",
   profiteer: 'Profits from {it}.',
-  collaborator: 'Collaborates in {it}.',
+  collaborator: 'Works with those behind {it}.',
   scapegoat: 'Is blamed for {it}.',
   waverer: 'Could take either side in {it}.',
-  voice: 'Has a voice in {it}.',
-  leads: 'Leads {x}, one side of {it}.',
-  stands: 'Stands with {x}, one side of {it}.',
-  keeper: 'Keeps a secret of {it}.',
-  want: 'What they want concerns {x}.',
-  secret: 'Their secret concerns {x}.',
-  tie: 'Has a tie to {x}.',
-  hook: 'Their plot hook concerns {x}.',
+  voice: 'Has a say in {it}.',
+  leads: 'Leads {x}, one side in {it}.',
+  belongs: 'Belongs to {x}, one side in {it}.',
+  stands: 'Stands with {x}, one side in {it}.',
+  keeper: 'Is hiding something about {it}.',
+  want: 'Has plans that involve {x}.',
+  life: 'Has hopes that involve {x}.',
+  secret: 'Has a secret to do with {x}.',
+  tie: 'Has ties to {x}.',
+  hook: 'Has a plot hook to do with {x}.',
   seat: 'Holds the seat.',
   cleric: 'Is the senior cleric.',
 });
 
 /** @param {keyof typeof TONIGHT_REASONS} kind @param {{ x?: string, it?: string }} [fill] @returns {string} */
 export function reasonOf(kind, { x = '', it = '' } = {}) {
-  return TONIGHT_REASONS[kind].replace('{x}', x).replace('{it}', it);
+  const said = TONIGHT_REASONS[kind].replace('{x}', x).replace('{it}', it);
+  return said.charAt(0).toUpperCase() + said.slice(1);
 }
 
 /** @typedef {import('./tonightSheet.js').TonightNpc} Person */
 /** @typedef {{ npc: Person, index: number }} PersonRow */
 /** @typedef {{ name: string, text: string, sides: string[] }} TonightTension one tension: its name, its sentence, its sides */
-/** @typedef {{ kind: 'person' | 'house' | 'power', forms: string[], said: string }} Anchor what a record's words may name: every form it goes by, and the one the reason says */
+/** @typedef {{ kind: 'person' | 'house' | 'power', forms: string[], said: string, name?: string, it?: string }} Anchor what a record's words may name: every form it goes by, and the one the reason says; a power's own name, and the tension it is a side in */
 
 /** @param {unknown} v @returns {string} */
 const clean = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '');
@@ -158,7 +162,7 @@ export function sidePeopleOf(settlement, people) {
         const name = powerNameOf(power);
         const cards = membersByRank(people.map((p) => p.npc), name);
         const first = people.find((p) => p.npc === cards[0]);
-        if (first) out.push({ row: first, reason: reasonOf(rankIn(first.npc, name) === 1 ? 'leads' : 'stands', { x: powerNameWithArticle(name), it }), power: powerAnchorOf(settlement, power) });
+        if (first) out.push({ row: first, reason: reasonOf(rankIn(first.npc, name) === 1 ? 'leads' : 'belongs', { x: powerNameWithArticle(name), it }), power: powerAnchorOf(settlement, power, it) });
         continue;
       }
       const force = FORCE_WORDS[side];
@@ -170,11 +174,11 @@ export function sidePeopleOf(settlement, people) {
   return out;
 }
 
-/** A power's forms in the record's words: its name, its name in a sentence, and the seat's government by its names. @param {unknown} settlement @param {Record<string, unknown>} power @returns {Anchor} */
-function powerAnchorOf(settlement, power) {
+/** A power's forms in the record's words: its name, its name in a sentence, and the seat's government by its names. @param {unknown} settlement @param {Record<string, unknown>} power @param {string} it the tension it is a side in @returns {Anchor} */
+function powerAnchorOf(settlement, power, it) {
   const name = powerNameOf(power);
   const forms = [name, powerNameAfterArticle(name), ...(power.isGoverning === true ? governmentNamesOf(settlement) : [])];
-  return { kind: 'power', forms: [...new Set(forms.map(clean).filter(Boolean))], said: powerNameWithArticle(name) };
+  return { kind: 'power', forms: [...new Set(forms.map(clean).filter(Boolean))], said: powerNameWithArticle(name), name, it };
 }
 
 /**
@@ -253,12 +257,23 @@ export function tiedPeopleOf(settlement, people, pressing, hooksOf) {
     [near, far].forEach((anchors, tier) => TIE_ORDER.forEach((kind, k) => anchors.forEach((anchor, a) => {
       const at = ((tier * TIE_ORDER.length + k) * 1000 + a) * 10000 + place;
       const holding = kind === 'tie' ? tieWordsOf(settlement, ties, npc, anchor, pressing) : words[kind].find((text) => namedIn(text, anchor, names)) || '';
-      const x = kind === 'tie' ? anchor.said : saidOf(holding, anchor, namedIn(holding, anchor, names));
-      if (holding) out.push({ row, kind, reason: reasonOf(kind === 'life' ? 'want' : kind, { x }), words: holding, at });
+      if (holding) out.push({ row, kind, reason: tieReasonOf(npc, kind, anchor, holding, names), words: holding, at });
     })));
   });
   out.sort((a, b) => a.at - b.at);
   return out.filter((t, i) => out.findIndex((o) => o.row === t.row) === i).map(({ row, kind, reason, words }) => ({ row, kind, reason, words }));
+}
+
+/**
+ * Why a tied person stands on the page. A tie's own sentence, where it names the other; what they are to the power, where they
+ * want something of their own; else the kind's sentence.
+ * @param {Person} npc @param {TieKind} kind @param {Anchor} anchor @param {string} holding the record's words that hold the tie @param {ReadonlyArray<string>} names @returns {string}
+ */
+function tieReasonOf(npc, kind, anchor, holding, names) {
+  if (kind === 'tie') return namedIn(holding, anchor, names) ? withStop(holding) : reasonOf('tie', { x: anchor.said });
+  const own = anchor.name && (kind === 'want' || kind === 'life') ? rankIn(npc, anchor.name) : undefined;
+  if (own !== undefined) return reasonOf(own === 1 ? 'leads' : 'belongs', { x: anchor.said, it: anchor.it });
+  return reasonOf(kind, { x: saidOf(holding, anchor, namedIn(holding, anchor, names)) });
 }
 
 /**

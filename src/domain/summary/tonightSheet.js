@@ -41,7 +41,7 @@ import { rulingChainOf } from '../dossier/powerStrata.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 // NAMES BUILD 2, unit 2 (CN-4): the defences are named through the door, handed the sheet's record.
 import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
-import { foodWordPrinted } from '../display/townText.js'; import { FOOD_SECURITY_BANDS } from '../../data/bandLadders.js';
+import { foodWordPrinted, withStop } from '../display/townText.js'; import { FOOD_SECURITY_BANDS } from '../../data/bandLadders.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js'; import { heldCardLine } from '../../data/people/personMention.js'; // E8b: a crisis secret matched as drawn
 import { CRISIS_ROLE_LABEL, effectiveCastOf } from '../crisis/crisisCast.js';
 import { crisisSummaryForSurface } from '../crisis/crisisSummaryVantage.js'; import { pickKeyOf } from '../display/pickKey.js';
@@ -258,8 +258,8 @@ export function composeTonightSheet(settlement, options = {}) {
   };
 }
 
-/** The fields that hold the words of the tie that brought a person here. */
-const TIE_FIELDS = Object.freeze(/** @type {const} */ (['tie', 'life', 'secret', 'hook']));
+/** The fields that say why a person stands here, and hold the words of the tie that brought them. */
+const TIE_FIELDS = Object.freeze(/** @type {const} */ (['reason', 'tie', 'life', 'secret', 'hook']));
 
 /** The maker's own sheet: what presses, whole, with its people. @param {TonightSource} source @param {TonightCrisis | null} crisis @returns {TonightSheet} */
 function pressingSheetOf(source, crisis) {
@@ -621,9 +621,10 @@ function pressingPeopleOf(source, hooks) {
   const add = (row, why, reason, more = {}) => {
     if (stands(row.npc) || out.length >= PRESSING_COUNT) return;
     const own = ownLineOf(row.npc, { withholdSecret: withholdSecret(row.npc) });
-    const house = housePrintedOf(source, row.npc);
+    const role = roleOf(row.npc); const found = housePrintedOf(source, row.npc);
+    const house = found.toLowerCase() === role.replace(/^the /i, '').toLowerCase() ? '' : found; // one word for one thing: "the brewer", found at "Brewer"
     out.push({
-      row, name: clean(row.npc.name), role: roleOf(row.npc), why, line: own.line, says: own.says, reason, ...(house ? { house } : {}),
+      row, name: clean(row.npc.name), role, why, line: own.line, says: own.says, reason, ...(house ? { house } : {}),
       ...(why !== 'seat' && row === seat ? { seated: true } : {}), sourcePath: `npcs[${row.index}]`, ...more,
     });
   };
@@ -668,8 +669,9 @@ function keeperKindOf(source, npc) {
  * want in life, a secret, a tie or a hook stands beside it.
  * @param {TonightNpc} npc @param {import('./tonightPressing.js').TiedPerson} tied @returns {Partial<TonightPerson>}
  */
-function tiedWordsOf(npc, { kind, words }) {
+function tiedWordsOf(npc, { kind, words, reason }) {
   if (kind === 'want') return { line: wantOf(npc), says: 'want' };
+  if (kind === 'tie' && reason === withStop(words)) return {}; // the tie's own sentence is the reason
   if (kind !== 'secret') return { [kind]: sentence(words) };
   return ownLineOf(npc).says === 'secret' ? {} : { secret: sentence(words) };
 }

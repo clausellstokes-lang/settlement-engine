@@ -2,6 +2,7 @@
  * TONIGHT, the proof. Run from the root of the checkout, in shards (one shard of three takes about half a minute):
  *   node docs/chair/2026-12-25/tonight/proof.mjs 0 3 100   (shard, of how many, settlements in this shard; writes one JSON line)
  *   node docs/chair/2026-12-25/tonight/proof.mjs print friday-game town [crisis,crisis]   (one sheet, whole)
+ *   node docs/chair/2026-12-25/tonight/proof.mjs sheets a:town b:village:famine c:city:famine,under_siege   (many, whole)
  * It draws settlements as the Create page does, all six sizes in turn, a third of them under one or two forced crises, renders
  * the Overview itself and holds the page against it and against the record. The checks share no code with tonightPressing.js.
  */
@@ -48,9 +49,11 @@ function printed(s) {
 const [, , a, b, c] = process.argv;
 if (a === 'print') { console.log(printed(birth(b, c, process.argv[5]?.split(',')))); await server.close(); process.exit(0); }
 
+if (a === 'sheets') { for (const x of process.argv.slice(3)) { const [seed, tier, st] = x.split(':'); let s; try { s = birth(seed, tier, st?.split(',')); } catch (e) { console.error(`${x}: not born: ${e.message}`); continue; } console.log(`\n=== ${x}\n${printed(s)}`); } await server.close(); process.exit(0); }
+
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const KINDS = Object.keys(STRESS_TYPE_MAP);
-const ROLE_OF = { 'Takes the worst of': 'brunt', 'The outcome of': 'lever', Exploits: 'exploiter', 'Is the instigator of': 'instigator', 'Is the target of': 'target', 'Leads the defence in': 'defender', 'Would come to terms in': 'treater', "Passes on the occupier's": 'face', 'Profits from': 'profiteer', 'Collaborates in': 'collaborator', 'Is blamed for': 'scapegoat', 'Could take either side in': 'waverer', 'Has a voice in': 'voice' };
+const ROLE_OF = [[/^Takes the worst of /, 'brunt'], [/^Holds the key to /, 'lever'], [/^Stands to gain from /, 'exploiter'], [/^Is behind /, 'instigator'], [/ is aimed at them\.$/, 'target'], [/^Leads the defence in /, 'defender'], [/^Would come to terms to end /, 'treater'], [/^Passes on the occupier's orders/, 'face'], [/^Profits from /, 'profiteer'], [/^Works with those behind /, 'collaborator'], [/^Is blamed for /, 'scapegoat'], [/^Could take either side in /, 'waverer'], [/^Has a say in /, 'voice']];
 const out = { n: 0, crises: 0, crisesOn: 0, tensions: 0, tensionsOn: 0, sides: 0, safety: 0, people: 0, reasonsTrue: 0, hooks: 0, full: 0, kinds: {}, faults: [] };
 for (let i = 0; i < Number(c); i += 1) {
   const k = i * Number(b) + Number(a);
@@ -90,18 +93,21 @@ for (let i = 0; i < Number(c); i += 1) {
       const known = isPerson || isHouse || powers.some((f) => plain(f).replace(/^The /, '').toLowerCase() === bare.toLowerCase()) || plain(governmentName(s)).toLowerCase().includes(bare.toLowerCase()) || near.some((q) => JSON.stringify(q).toLowerCase().includes(bare.toLowerCase()));
       return known && plain(words).toLowerCase().includes(bare.toLowerCase());
     };
-    const kind = Object.keys(ROLE_OF).find((x) => r.startsWith(x));
-    if (kind) ok = roles.some((x) => x.role === ROLE_OF[kind] && (x.id === n.id || x.id === n.name));
-    else if ((m = r.match(/^Leads (.+), one side of the (.+)\.$/))) ok = (n.memberships || []).some((x) => plain(x.power).replace(/^The /, '') === plain(m[1]).replace(/^the /, '') && x.rank === 1);
-    else if ((m = r.match(/^Stands with (.+), one side of the (.+)\.$/))) ok = m[1] === 'the criminal network' ? n.category === 'criminal' : (n.memberships || []).some((x) => plain(x.power).replace(/^The /, '') === plain(m[1]).replace(/^the /, '')) || new RegExp(m[1].replace(/^the /, ''), 'i').test(JSON.stringify([n.title, n.role, n.institution, n.structuralPosition]));
-    else if ((m = r.match(/^What they want concerns (.+)\.$/))) ok = anchor(m[1], `${n.goal?.short} ${n.goal?.long}`) && (plain(p.life || p.line).toLowerCase().includes(plain(m[1]).replace(/^the /, '').toLowerCase()));
-    else if ((m = r.match(/^Their secret concerns (.+)\.$/))) ok = anchor(m[1], n.secret?.what) && all.includes(plain(n.secret.what).slice(1));
-    else if ((m = r.match(/^Their plot hook concerns (.+)\.$/))) ok = anchor(m[1], JSON.stringify(n.plotHooks)) && !!p.hook;
-    else if ((m = r.match(/^Has a tie to (.+)\.$/))) { const o = by(m[1]); ok = !!o && near.includes(o) && (s.relationships || []).some((x) => (x.from === n.id && x.to === o.id) || (x.to === n.id && x.from === o.id)) && !!p.tie; }
+    const kind = ROLE_OF.find(([re]) => re.test(r))?.[1];
+    const tie = (s.relationships || []).find((x) => near.some((q) => q !== n && [x.from, x.to].includes(n.id) && [x.from, x.to].includes(q.id) && r.includes(q.name) && r.includes(n.name)) && plain(r).slice(-24) === plain(`${x.description}`.trim()).slice(-24)); // the tie's own words; an office in them may print in the settlement's own form
+    if (kind) ok = roles.some((x) => x.role === kind && (x.id === n.id || x.id === n.name));
+    else if ((m = r.match(/^Leads (.+), one side in the (.+)\.$/))) ok = (n.memberships || []).some((x) => plain(x.power).replace(/^The /, '') === plain(m[1]).replace(/^the /, '') && x.rank === 1);
+    else if ((m = r.match(/^Belongs to (.+), one side in the (.+)\.$/))) ok = (n.memberships || []).some((x) => plain(x.power).replace(/^The /, '') === plain(m[1]).replace(/^the /, ''));
+    else if ((m = r.match(/^Stands with (.+), one side in the (.+)\.$/))) ok = m[1] === 'the criminal network' ? n.category === 'criminal' : (n.memberships || []).some((x) => plain(x.power).replace(/^The /, '') === plain(m[1]).replace(/^the /, '')) || new RegExp(m[1].replace(/^the /, ''), 'i').test(JSON.stringify([n.title, n.role, n.institution, n.structuralPosition]));
+    else if ((m = r.match(/^Has (?:plans|hopes) that involve (.+)\.$/))) ok = anchor(m[1], `${n.goal?.short} ${n.goal?.long}`) && (plain(p.life || p.line).toLowerCase().includes(plain(m[1]).replace(/^the /, '').toLowerCase()));
+    else if ((m = r.match(/^Has a secret to do with (.+)\.$/))) ok = anchor(m[1], n.secret?.what) && all.includes(plain(n.secret.what).slice(1));
+    else if ((m = r.match(/^Has a plot hook to do with (.+)\.$/))) ok = anchor(m[1], JSON.stringify(n.plotHooks)) && !!p.hook;
+    else if (tie) ok = near.some((q) => q !== n && (q.id === tie.from || q.id === tie.to));
+    else if ((m = r.match(/^Has ties to (.+)\.$/))) { const o = by(m[1]); ok = !!o && near.includes(o) && (s.relationships || []).some((x) => (x.from === n.id && x.to === o.id) || (x.to === n.id && x.from === o.id)) && !!p.tie; }
     else if (r === 'Holds the seat.') ok = rulingChainOf(s).npc?.name === n.name;
     else if (r === 'Is the senior cleric.') ok = n.category === 'religious' && !s.npcs.some((x) => x.category === 'religious' && !x.ousted && (x.power || 0) > (n.power || 0));
-    else if (/^Keeps a secret of /.test(r)) ok = p.says === 'secret' && !!n.secret?.what && roles.length + [s.stress].flat().filter(Boolean).length > 0;
-    const label = kind || r.replace(/ (concerns|to|with|a secret of) .*|^(Leads) .*/, ' $1$2').trim();
+    else if (/^Is hiding something about /.test(r)) ok = p.says === 'secret' && !!n.secret?.what && roles.length + [s.stress].flat().filter(Boolean).length > 0;
+    const label = kind || (tie ? 'the tie, in its own sentence' : r.replace(/^(Leads|Belongs|Stands with|Is hiding|Has (?:plans|hopes|a secret|a plot hook|ties)) .*/, '$1'));
     out.kinds[label] = (out.kinds[label] || 0) + 1;
     if (ok) out.reasonsTrue += 1; else fault(`${p.name}: "${r}" is not on the record`);
     if (!p.role && !p.house) fault(`${p.name}: no office`);

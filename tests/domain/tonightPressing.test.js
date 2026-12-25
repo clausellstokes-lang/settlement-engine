@@ -60,8 +60,8 @@ describe('T2: the people of what presses', () => {
 
   test('the first person of the power a side names; the criminal network is the criminals; a crowd names nobody', () => {
     const sheet = composeTonightSheet(town([captain, person('m2', 'Two Rain', { memberships: member('Military', 2), power: 8 }), boss, commander]), OWNER);
-    expect(reasonFor(sheet, 'Thirteen Reed')).toBe('Leads the Military, one side of the crime wave.');
-    expect(reasonFor(sheet, 'Ten Lizard')).toBe('Stands with the criminal network, one side of the crime wave.');
+    expect(reasonFor(sheet, 'Thirteen Reed')).toBe('Leads the Military, one side in the crime wave.');
+    expect(reasonFor(sheet, 'Ten Lizard')).toBe('Stands with the criminal network, one side in the crime wave.');
     expect(names(sheet).slice(0, 2)).toEqual(['Thirteen Reed', 'Ten Lizard']);
     expect(names(sheet), 'the second of the Military is no first person and has no tie').not.toContain('Two Rain');
   });
@@ -74,16 +74,28 @@ describe('T2: the people of what presses', () => {
     ], { relationships: [{ from: 't', to: 'b', type: 'debt', description: 'Four Wind owes Ten Lizard for a roof.' }] });
     const sheet = composeTonightSheet(s, OWNER);
     expect(Object.fromEntries(sheet.people.map((p) => [p.name, p.reason]))).toMatchObject({
-      'Five Movement': 'What they want concerns Ten Lizard.', 'Six Dog': 'What they want concerns Thirteen Reed.',
-      'One Rain': 'Their secret concerns Ten Lizard.', 'Four Wind': 'Has a tie to Ten Lizard.', 'Seven Deer': 'Their plot hook concerns Ten Lizard.',
+      'Five Movement': 'Has plans that involve Ten Lizard.', 'Six Dog': 'Has hopes that involve Thirteen Reed.',
+      'One Rain': 'Has a secret to do with Ten Lizard.', 'Four Wind': 'Four Wind owes Ten Lizard for a roof.', 'Seven Deer': 'Has a plot hook to do with Ten Lizard.',
     });
     expect(names(sheet), 'no tie, no person').not.toContain('Nine Grass');
     const of = (name) => sheet.people.find((p) => p.name === name);
     expect(of('Five Movement').line).toBe('get enough on Ten Lizard to hold them.');
     expect(moreLinesOf(of('Six Dog'))).toEqual([{ label: 'Wants in life:', text: 'Rise past Thirteen Reed one day.' }]);
     expect(moreLinesOf(of('One Rain'))).toEqual([{ label: 'Secret:', text: 'Takes coin from Ten Lizard.' }]);
-    expect(reasonLineOf(of('Four Wind'))).toBe('Has a tie to Ten Lizard. Four Wind owes Ten Lizard for a roof.');
+    expect(reasonLineOf(of('Four Wind'))).toBe('Four Wind owes Ten Lizard for a roof.');
     expect(moreLinesOf(of('Seven Deer'))).toEqual([{ label: 'Plot hook:', text: 'A letter for Ten Lizard came to the wrong door.' }]);
+  });
+
+  test('a tie whose words leave the other unnamed is announced; a member who wants something of their own power is told by it', () => {
+    const s = town([commander, boss, person('t', 'Four Wind'),
+      person('o', 'One Flint', { memberships: member('Military', 3), goal: { short: 'Do one thing for the Military this season' } }),
+      person('v', 'Two Flint', { goal: { short: 'Keep the Military out of the square' } }),
+    ], { relationships: [{ from: 't', to: 'b', type: 'debt', description: 'A debt no one has named.' }] });
+    const { people } = composeTonightSheet(s, OWNER);
+    const line = (name) => reasonLineOf(people.find((p) => p.name === name));
+    expect(line('Four Wind')).toBe('Has ties to Ten Lizard. A debt no one has named.');
+    expect(line('One Flint')).toBe('Belongs to the Military, one side in the crime wave.');
+    expect(line('Two Flint')).toBe('Has plans that involve the Military.');
   });
 
   test('a name is matched whole, in its own letters, and never inside a longer name', () => {
@@ -114,7 +126,7 @@ describe('T2: the people of what presses', () => {
   });
 
   test('a secret says it is one, and the line under a name is the office, the house and the seat', () => {
-    expect(secretLeadOf({ why: 'secret', says: 'secret', reason: 'Keeps a secret of the siege.' })).toBe('Secret:');
+    expect(secretLeadOf({ why: 'secret', says: 'secret', reason: 'Is hiding something about the siege.' })).toBe('Secret:');
     expect(personTagOf({ role: 'First Magnate', house: 'Trading hall', seated: true, why: 'side', reason: 'x' })).toBe('First Magnate · Trading hall · Holds the seat');
     expect(personTagOf({ role: 'First Magnate', why: 'seat' }), 'a reader\'s sheet as it was').toBe('First Magnate · Holds the seat');
   });
