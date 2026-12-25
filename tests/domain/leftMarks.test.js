@@ -127,7 +127,8 @@ describe('L25 · SEAM-ECON\'s houses: short where the page says their good is no
 });
 
 describe('L16 · the house that works only a surplus is short where the page\'s food line is short', () => {
-  const SHORT = ['r2r-hamlet-27', 'r2s-under_siege-hamlet-1', 'r2s-under_siege-hamlet-3', 'r2s-wartime-village-3'];
+  // RE-KEYED 2026-12-25 (here and below): r2r-hamlet-27 -> -131, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest hamlet with a maltster and a short food line
+  const SHORT = ['r2r-hamlet-131', 'r2s-under_siege-hamlet-1', 'r2s-under_siege-hamlet-3', 'r2s-wartime-village-3'];
   // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): each the lowest of its family not yet read that stands a maltster;
   // were r2r-village-42 and r2s-politically_fractured-village-0, which stand none now
   const FED = ['r2r-hamlet-31', 'r2r-hamlet-44', 'r2r-hamlet-56', 'r2r-village-22', 'r2r-village-36', 'r2s-monster_pressure-hamlet-2',
@@ -157,8 +158,8 @@ describe('M3 · the head line over a failed venture: no "marked short" sentence 
   // 2026-12-24 (one set of words): these four hold a venture and an institution whose own filed need is not met ("Short of magic.", "Short of
   // stone."): its card is marked, so the Institutions tab prints the sentence; no service row of theirs is marked short
   const VENTURE_AND_A_NEED = ['r2r-town-13', 'r2r-town-18', 'r2s-under_siege-city-1', 'r2s-wartime-city-3'];
-  test('absent on both tabs in the five towns whose only mark is a venture\'s; on the Institutions tab alone in the four that hold an unmet need too; present in r2r-city-20 (a short mark) and r2r-hamlet-27 (the maltster\'s)', () => {
-    expectNoSeedFailures(collectSeedFailures([...VENTURE_ONLY, ...VENTURE_AND_A_NEED, 'r2r-city-20', 'r2r-hamlet-27'], (seed) => {
+  test('absent on both tabs in the five towns whose only mark is a venture\'s; on the Institutions tab alone in the four that hold an unmet need too; present in r2r-city-20 (a short mark) and r2r-hamlet-131 (the maltster\'s)', () => {
+    expectNoSeedFailures(collectSeedFailures([...VENTURE_ONLY, ...VENTURE_AND_A_NEED, 'r2r-city-20', 'r2r-hamlet-131'], (seed) => {
       const shown = printed(town(seed));
       if (VENTURE_ONLY.includes(seed)) expect(shown, `${seed}: the sentence on the Institutions and the Services tab`).toEqual({ inst: false, svc: false });
       else if (VENTURE_AND_A_NEED.includes(seed)) expect(shown, `${seed}: the sentence over the marked card alone`).toEqual({ inst: true, svc: false });

@@ -31,7 +31,7 @@ const MOUTHS = /^The occupiers are fed from local stores|^Newcomers keep arrivin
 /** every food-supply crisis note of a town, against its own balance @param {any} s */
 function check(s) {
   const fb = s.economicViability.metrics.foodBalance;
-  const gap = (fb.deficit || 0) > 0;
+  const gap = (fb.deficit || 0) > fb.dailyNeed * 0.05; // SLIPS ECONOMY E2, 2026-12-25: under it a gap is rounding (facts/foodGap.js)
   const grows = fb.dailyProduction >= fb.dailyNeed;
   const notes = (s.economicViability.issues || []).filter((/** @type {any} */ i) => i?.type === 'stress_consequence' && i?.category === 'Food Supply');
   for (const i of notes) {

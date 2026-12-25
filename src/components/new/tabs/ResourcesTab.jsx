@@ -194,7 +194,7 @@ function drawsOnOf(deps) {
 function FlowLine({ steps }) {
   const shown = steps.filter((step) => step.length > 0);
   if (shown.length < 2) return null; // the resource alone is the entry's own name: it prints once
-  return <p className="lk-ledger-line">{shown.map((step, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{step.map(printedName).join(', ')}</span></React.Fragment>)}</p>;
+  return <p className="lk-ledger-line">{shown.map((step, j) => <React.Fragment key={j}>{j > 0 && <span> → </span>}<span>{townPrinted(step.map(printedName).join(', '))}</span></React.Fragment>)}</p>;
 }
 
 /** ResourcesTab :: ResourceChainCard, in the kit: the grade as the clerk's word, the value as the entry's kind. */

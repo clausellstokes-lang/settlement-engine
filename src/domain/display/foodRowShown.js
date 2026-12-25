@@ -26,6 +26,7 @@
 
 import { magicFoodChannelWord } from './foodBalanceBar.js';
 import { magicTraditionHolds } from './magicProvisionShown.js';
+import { foodGapCounts, foodGapHolds } from '../facts/foodGap.js';
 
 /** The tradition each kind word of the view's provision note is of. */
 const KIND_TRADITION = Object.freeze({ druidic: 'druid', divine: 'divine', arcane: 'arcane' });
@@ -67,20 +68,23 @@ export function foodRowShown(town, tradeOpen) {
   const remainder = need - production - imported - magic;
   const deficit = num(fs.deficit) > 0 || imported < Math.max(0, num(fs.importCoverage)) ? Math.max(0, remainder) : 0;
   const recordPct = Math.round(num(fs.deficitPct));
-  const deficitPct = deficit <= 0 ? 0 : Math.max(1, deficit === num(fs.deficit) ? recordPct : Math.round((deficit / need) * 100));
+  const counts = foodGapHolds(town, deficit, need); // `facts/foodGap.js`: a gap that is rounding is none, and the lines still add up
+  const deficitPct = !counts ? 0 : Math.max(1, deficit === num(fs.deficit) ? recordPct : Math.round((deficit / need) * 100));
+  const rounding = counts ? 0 : deficit, over = Math.max(0, production - need);
+  const [grown, carried, made] = imported > 0 ? [production, imported + rounding, magic] : magic > 0 ? [production, imported, magic + rounding] : [production + rounding, imported, magic];
   return {
     fb: {
-      dailyProduction: production,
+      dailyProduction: grown,
       dailyNeed: need,
-      importCoverage: imported,
-      magicFoodOffset: magic,
+      importCoverage: carried,
+      magicFoodOffset: made,
       // the provision's kind (druidic, divine, arcane) is the view's note, named only where the town holds that tradition
       // (W2-C-LEAVES-5 item 5: `magicProvisionShown.js :: magicTraditionHolds`, the defence's tradition facts); else no kind
       // is named and the figure stands ("magical", the bar's own word for a provision of no named kind)
       magicFoodNote: kindHeld(town, t?.economicViability?.metrics?.foodBalance?.magicFoodNote) ? t?.economicViability?.metrics?.foodBalance?.magicFoodNote ?? null : null,
-      deficit,
-      surplus: Math.max(0, production - need),
-      rawDeficit: Math.max(0, need - production),
+      deficit: counts ? deficit : 0,
+      surplus: foodGapCounts(over, need) ? over : 0,
+      rawDeficit: Math.max(0, need - grown),
     },
     deficitPct,
   };

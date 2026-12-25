@@ -93,7 +93,7 @@ const PAIRS = [
   ['53, 84, 200: whether one meets their own power', (p) => p.has(/has been meeting anyone from/)],
   ['54: the rest of a power', (p) => p.has(/^Let the rest of .* get something wrong/)],
   ['58: only one craft can make what the merchants sell', (p) => p.has(/know how to make what .* sell/)],
-  ['128, 129: they vote together against a power one of them is bound to', (p) => p.ties.find((t) => / vote together against /.test(t.narrative || '')
+  ['128, 129: they vote together against a power one of them is bound to', (p) => p.ties.find((t) => / (?:vote|side) together against /.test(t.narrative || '')
     && p.ties.some((o) => o !== t && ['dependent', 'symbiotic'].includes(o.type) && o.pair.some((n) => t.pair.includes(n)) && /nobility|gentry|manor/i.test(o.pair.join(' '))))?.narrative],
   ['260: one side in every quarrel', (p) => p.has(/In every quarrel this place has/)],
   ['255: a quarrel next week with a friend', (p) => { const named = hookNamesOf(p.s); return p.s.npcs.map((n) => { const line = named(n.id, n.plotHooks?.[0]); return line && /'s quarrel with them goes/.test(line)
