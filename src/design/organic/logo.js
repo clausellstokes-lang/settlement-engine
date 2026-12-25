@@ -23,14 +23,11 @@
  * ONE-INK VARIANT: the dot renders in the ink — the device must still read.
  * Pure string builders; lazy.
  *
- * ⚠ THE DEVICE NO LONGER DRESSES THE PRODUCT (owner order 2026-09-19, ODQ §934.17).
- * Every shipped icon and share card is now a cut of the owner's arrow painting
- * (scripts/derive-brand-marks.mjs), so the three asset builders this file used to
- * export — faviconSvg, appleTouchIconSvg, ogImageSvg — are gone with the assets they
- * made. What remains is the DRAWN DEVICE itself, which is still live in the dossier:
- * src/pdf/primitives/HouseDeviceSeal.jsx and HouseCountersealSeal.jsx strike it as the
- * charter's vector mark, and scripts/gen-organic-logo.mjs keeps the documentation
- * goldens under docs/samples/organic-craft/logo honest.
+ * ⚠ THE DEVICE STANDS ON NO SURFACE ANY MORE (the owner, 2026-09-19, ODQ §934.17, and 2026-12-25: the logo is the wax
+ * seal, public/brand/seal.png). Every shipped icon, the head of About and the printed cover wear the seal
+ * (scripts/derive-brand-marks.mjs). What remains here is the drawn device of 2026-07-18 as a record: its palette, which
+ * the settlement's own medallion wears in print (src/pdf/primitives/HouseCountersealSeal.jsx), and the documentation
+ * goldens under docs/samples/organic-craft/logo (scripts/gen-organic-logo.mjs).
  */
 
 import { INK, FIELD_INK } from './ink.js';
@@ -96,6 +93,6 @@ export function houseDevice({ mode = 'light', weight = 'standard', oneInk = fals
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${DEVICE_VIEWBOX} ${DEVICE_VIEWBOX}" width="${size}" height="${size}" role="presentation" aria-hidden="true" focusable="false">${bg}${deviceMarkup(p, weight, oneInk)}</svg>`;
 }
 
-/** The motto — set ONLY as an adjacent typographic caption in ceremonial
- *  contexts (export colophon, the About seal); never inside the mark. */
-export const HOUSE_MOTTO = 'State, never fate';
+/** THE MOTTO (the owner, 2026-12-25), the one line of the house: the front page's first line, the title and the card of a
+ *  shared link, and in type under the seal (the head of About, the foot of the printed cover); never inside the mark. */
+export const HOUSE_MOTTO = 'Living settlements for game masters';

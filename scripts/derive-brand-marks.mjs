@@ -14,10 +14,9 @@
  * header and the end of a forging are one object seen at four sizes.
  *
  * The geometric house device (src/design/organic/logo.js) was the owner-approved
- * mark of 2026-07-18 and is superseded HERE, for the shipped assets. It survives as
- * the documentation golden set (scripts/gen-organic-logo.mjs) and as the PDF's own
- * vector charter mark (src/pdf/primitives/HouseDeviceSeal.jsx), which this order
- * did not reach.
+ * mark of 2026-07-18 and is superseded HERE. It survives as the documentation golden
+ * set alone (scripts/gen-organic-logo.mjs): the owner's word of 2026-12-25 is that the
+ * logo is this seal, so the printed cover and the head of About wear it too.
  *
  * WHAT IT WRITES
  *   public/brand/seal.png        the wax seal without its two drips, clear ground, 256px

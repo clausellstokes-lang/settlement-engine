@@ -27,8 +27,6 @@
  */
 
 export const footer = {
-  // RULED-1 row F (RULE B): the mark says how a town is made, nothing about AI.
-  antiAi:   'Simulated from constraints.',
   about:    'About',
   // The Practical Guide (/about/guide) and the public roadmap (/roadmap) had ZERO
   // inbound links outside the route registry: reachable only by typing the URL or

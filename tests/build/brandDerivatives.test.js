@@ -766,7 +766,7 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
     expect(w, 'the dossier seal is too small to print').toBeGreaterThanOrEqual(128);
   });
 
-  it('the dossier cover mounts that seal beside the title', async () => {
+  it('the dossier cover mounts that seal beside the title, and small at its foot', async () => {
     const { Cover } = await import('../../src/pdf/sections/Cover.jsx');
     const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
     const { buildViewModel } = await import('../../src/pdf/lib/viewModel.js');
@@ -778,8 +778,10 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
     const nodes = pdfNodes(Cover({ settlement, vm: buildViewModel({ settlement }) }));
     expect(nodes.length, 'the cover rendered no nodes, so finding no image proves nothing').toBeGreaterThan(20);
     const images = nodes.filter((n) => n.type === 'IMAGE');
-    expect(images.length, 'the cover draws no image at all — the seal is not on the page').toBe(1);
-    expect(images[0].props.src, 'the cover image is not the shipped seal').toBe(BRAND_SEAL_PNG);
+    // two: beside the title, and at the foot where the drawn device stood until 2026-12-25 (the owner: the logo is the seal)
+    expect(images.length, 'the cover does not draw the seal in its two places').toBe(2);
+    for (const image of images) expect(image.props.src, 'the cover image is not the shipped seal').toBe(BRAND_SEAL_PNG);
+    expect(images.map((image) => image.props.style.width)).toEqual([44, 14]);
   }, 60_000);
 });
 

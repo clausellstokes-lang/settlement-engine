@@ -8,10 +8,8 @@
  *
  * The geometric device this module used to inline — a ring broken by a settlement
  * roofline, the station triangle, one seal-point — was the owner-approved mark of
- * 2026-07-18 and is superseded HERE. It is still live in the dossier as the
- * charter's vector mark (src/pdf/primitives/HouseDeviceSeal.jsx) and as the
- * documentation goldens (scripts/gen-organic-logo.mjs); what it no longer does is
- * dress the product.
+ * 2026-07-18 and is superseded HERE. It is kept as the documentation goldens alone
+ * (scripts/gen-organic-logo.mjs): the logo is this seal (the owner, 2026-12-25).
  *
  * The FILE NAME is historical. Three call sites and two instruments key on it, and
  * renaming the module would be churn bought with nothing a reader gains.

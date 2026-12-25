@@ -21,7 +21,7 @@
     "vips": "8.18.3"
   },
   "inputs": {
-    "scripts/derive-brand-marks.mjs": "38283ca10dba72f9f46c82efe0b36552832248b75a34fabce2a29c03f7e16e93",
+    "scripts/derive-brand-marks.mjs": "37587202f48414ec1db0929dcae8bf5577776ba626eb45502d0672a54e9e4c59",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
     "scripts/ai-media-provenance.json": "fa6caae1f6af0ff43b6b11600903562e564471d9b3490477005c42f6eb46ecdc",
     "public/brand/arrow/arrow-strip.webp": "d97914cebe2d37368e71e199f34c514da07ccb3c2ae3d12ad2cf05a44763dfb1",

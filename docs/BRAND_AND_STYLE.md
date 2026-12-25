@@ -78,9 +78,26 @@ Do not write "Settlement Forge", "Settlementforge" or "SF". Do not set the name 
 sign-in form stands a small line that would be in capitals; since it holds the name, its capitals are switched off
 (`src/styles/signinSheet.css`).
 
+### The logo and the motto
+
+**The logo is the seal**: the red wax with its uneven rim, `public/brand/seal.png`. There is no second sign. A mark drawn in
+lines stood in its place until December 2026; it is kept in `src/design/organic/logo.js` as a record, and no page draws it.
+
+**The motto is "Living settlements for game masters".** It stands in five places:
+
+| Place | How | File |
+|---|---|---|
+| The front page | As its first line, with a full stop | `src/copy/landing.js` |
+| The title of a link to the site | After the name and a colon | `index.html` |
+| The card of a link to the site | On the paper | `public/og-craft.png` |
+| The head of the About page | In type under the seal | `src/components/organic/HouseColophon.jsx` |
+| The foot of the printed cover | In small type, in the middle | `src/pdf/sections/Cover.jsx` |
+
+No other line does its work. A heading says what its own page is about, and the foot of a page holds the copyright alone.
+
 ### The marks
 
-All marks but one are cut from two paintings: the arrow at the head of every page, and the wax seal that closes a
+All marks are cut from two paintings: the arrow at the head of every page, and the wax seal that closes a
 forging. The seal in the arrow's plaque is the same seal, painted in on 2026-12-25, so the wood, the brass and the red
 wax are the same everywhere.
 
@@ -88,7 +105,7 @@ wax are the same everywhere.
 |---|---|---|---|
 | `public/brand/arrow/arrow-strip.webp` | 2133 × 182 | The arrow: feather, plaque, wood, six painted words, brass plate, head. The master. | The head of every page. |
 | `public/brand/arrow/arrow-filler.webp` | 372 × 70 | A piece of plain wood from the same painting. | Between the bindings, where a wide window needs a longer shaft. |
-| `public/brand/seal.png` | 256 × 256 | The seal: red wax with an uneven rim and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px). |
+| `public/brand/seal.png` | 256 × 256 | The seal: red wax with an uneven rim and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px), the head of the About page (56 px), and the printed cover: beside the name and small at the foot. |
 | `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | The card of a shared link. In the head it is part of the arrow. |
 | `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. The master of every seal. | The end of a forging. |
 | `public/brand/ribbon/ribbon-body.png` | 216 × 96 | A crimson ribbon with a gold edge. | Kept for the bookmark. No page draws it today. |
@@ -100,10 +117,6 @@ wax are the same everywhere.
 | `public/apple-touch-icon.png` | 180 × 180 | The seal on the page's paper. | An Apple home screen. |
 | `public/og-craft.png` | 1200 × 630 | A dark band, and under it on paper the plaque with one line of text. | The card of a link to the site. |
 | `public/og-default.png` | 1200 × 630 | The same card with a second line. | Spare. Nothing links to it today. |
-
-One mark is drawn and not painted: the house device in `src/design/organic/logo.js`, a ring with a roofline, a
-triangle and one dark red point. It is a vector for the places where a painting would be too heavy at a small size: the foot of
-the printed cover, and the head of the About page, 56 px wide, over the line "State, never fate".
 
 ### Room, ground and smallest size
 
@@ -1560,7 +1573,7 @@ fade in print.
 
 From the second page on, the settlement's name stands at the upper left and "Settlement dossier" at the upper right,
 "SettlementForge" and "Page 3 of 12" at the foot. The cover has the name in capitals, made smaller until it fits, with
-"Settlement dossier" over it and the seal beside it. At its foot stand the drawn device, the settlement's emblem, a line for
+"Settlement dossier" over it and the seal beside it. At its foot stand the seal once more, small, the settlement's emblem, a line for
 the campaign and the day of printing. The print keeps its own darker red, and has cards with a thick line at the left that
 the site does not have. There is no green in print.
 

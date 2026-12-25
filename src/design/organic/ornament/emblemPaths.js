@@ -5,7 +5,7 @@
  * STRING fragments — perfect for the DOM (`dangerouslySetInnerHTML`), impossible
  * for @react-pdf, which mounts a React element tree of <Svg>/<Path>/<Circle>, not
  * markup strings. That is exactly why the settlement COUNTERSEAL was web-only and
- * absent from the PDF (the recorded seam in pdf/primitives/HouseDeviceSeal.jsx).
+ * absent from the PDF.
  *
  * This module is the structured-path half of the seam: the SAME hand-authored
  * path/circle geometry, keyed by emblem name, as react-pdf-renderable primitives.

@@ -2,7 +2,7 @@
  * pdf/primitives/HouseCountersealSeal — THE SETTLEMENT COUNTERSEAL for the PDF
  * (V-27c, the structured-path refactor that closes the recorded seam).
  *
- * The web dossier foot closes like a charter: the maker's device (HouseDeviceSeal)
+ * The web dossier foot closes like a charter: the maker's seal
  * beside the subject's own seeded medallion. The medallion was web-only because the
  * ornament pool draws SVG STRINGS react-pdf cannot mount. This renders it through
  * @react-pdf's Svg/Path/Circle from the structured geometry (ornament/emblemPaths),
@@ -12,7 +12,7 @@
  *
  * Decorative + text-free by construction (no <Text> ever — it adds nothing to the
  * PDF's text leaves, so the goldenViewModel / collectText parity family is
- * unmoved). Inked to match HouseDeviceSeal (devicePalette).
+ * unmoved). Its ink is the drawn device's (devicePalette).
  */
 import { Svg, Path, Circle } from '@react-pdf/renderer';
 import { seededPicker } from '../../design/organic/ornament/fnv.js';
