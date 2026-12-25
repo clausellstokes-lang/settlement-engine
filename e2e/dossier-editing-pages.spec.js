@@ -14,6 +14,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { makeSettlement, prepare, settle } from './support/pageProof.js';
+import { paperEnd } from './support/paperEnd.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
 
 test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Measured in Chromium; the windows are set by the case itself');
@@ -65,8 +66,11 @@ async function openPage(page, p) {
   await page.waitForTimeout(600); // the page's rise
   await settle(page);
 }
-/** From the last word, field or press of the page to the foot of its paper, in the page's own letters (rem). */
-const foot = (page) => page.evaluate(() => {
+/**
+ * From the last word, field or press of the page to the foot of its paper, in the page's own letters (rem). `held`: a page shorter than the window, whose
+ * paper is held so long that the picture shows as tall under it as over it (the owner's newest order; siteWash.css, EQUAL ROOM; e2e/paper-ends-with-its-text.spec.js holds it).
+ */
+const foot = async (page) => ({ held: (await page.evaluate(paperEnd)).held, ...await page.evaluate(() => {
   const card = document.querySelector('.lk-dossier-card'); const column = card.querySelector('.lk-sl-column'); let last = 0;
   const walk = document.createTreeWalker(column, NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
@@ -76,7 +80,7 @@ const foot = (page) => page.evaluate(() => {
   }
   for (const el of column.querySelectorAll('input, textarea, button, img, .ek-field__words')) { const r = el.getBoundingClientRect(); if (r.width > 1) last = Math.max(last, r.bottom); }
   return { room: (card.getBoundingClientRect().bottom - last) / parseFloat(getComputedStyle(document.documentElement).fontSize), tall: card.getBoundingClientRect().height, words: column.innerText.trim().length };
-});
+}) });
 const MOST = 3.6; // rem: the page's own room under its last line, and the room of that line's own part
 const columnsOf = (page) => page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('.ek-page .tp-names')].map((g) => getComputedStyle(g).gridTemplateColumns.split(' ').filter((c) => parseFloat(c) > 1).length)));
 
@@ -89,7 +93,7 @@ for (const width of [1024, 1440, 2560]) {
         await openPage(page, p);
         const at = await foot(page);
         expect(at.words, `${nameOf(p)}: control, the page is drawn`).toBeGreaterThan(20);
-        expect.soft(at.room, `${nameOf(p)}: the paper runs on below the last line`).toBeLessThanOrEqual(MOST);
+        if (!at.held) expect.soft(at.room, `${nameOf(p)}: the paper runs on below the last line`).toBeLessThanOrEqual(MOST);
         expect.soft(at.room, `${nameOf(p)}: the last line has its room`).toBeGreaterThan(1.5);
         if (p.columns) expect.soft(await columnsOf(page), `${nameOf(p)}: columns of names`).toBe(p.columns[width]);
         if (/tie|conflict/.test(nameOf(p))) {
@@ -126,7 +130,7 @@ for (const width of [390, 1024, 1440, 2560]) {
     for (const [group, tab] of [['Summary', 'Overview'], ['Summary', 'Crisis'], ['World', 'Rumours'], ['Community', 'Comments']]) {
       await toTab(page, group, tab);
       const at = await foot(page);
-      expect.soft(at.room, `${tab}: the paper runs on below the last line`).toBeLessThanOrEqual(MOST);
+      if (!at.held) expect.soft(at.room, `${tab}: the paper runs on below the last line`).toBeLessThanOrEqual(MOST);
     }
   });
 }
