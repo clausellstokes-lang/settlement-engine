@@ -1,7 +1,7 @@
 /** TRAIT CHOICES: the traits that do not go together (`data/people/contraryTraits.js`), the chair's list: every word the forge's own, and every pair births keep apart. */
 import { describe, expect, test } from 'vitest';
 import { CONTRARY_WITHIN_A_LINE, FLAWS_CONTRARY_TO, contraryToAny } from '../../src/data/people/contraryTraits.js';
-import { FLAWS_DENIED_BY_TEMPERAMENT, NPC_PERSONALITY_TRAITS } from '../../src/data/npcData.js';
+import { FLAWS_DENIED_BY_TEMPERAMENT, NPC_PERSONALITY_TRAITS, temperamentAdmitting, temperamentYieldsToSecret } from '../../src/data/npcData.js';
 
 const { positive, negative } = NPC_PERSONALITY_TRAITS;
 
@@ -21,6 +21,16 @@ describe('the traits that do not go together', () => {
     const pairs = Object.entries(FLAWS_DENIED_BY_TEMPERAMENT).flatMap(([t, flaws]) => flaws.map((f) => [t, f]));
     expect(pairs.length).toBeGreaterThan(40);
     for (const [t, f] of pairs) expect(FLAWS_CONTRARY_TO[t], `${t}: ${f}`).toContain(f);
+  });
+
+  test('a birth reads the same list: whatever is drawn, a temperament stands beside no flaw that is its contrary, and one that is none stands as drawn', () => {
+    for (const t of positive) for (const f of negative) {
+      const held = temperamentAdmitting(t, f);
+      expect(contraryToAny(String(held), [f]), `${t} beside ${f}`).toBe(false);
+      if (!contraryToAny(t, [f])) expect(held).toBe(t);
+      const lied = temperamentYieldsToSecret({ personality: { dominant: 'honest', flaw: f }, secret: { what: 'Forged the charter' } }).personality.dominant;
+      expect(contraryToAny(String(lied), [f]), `for a secret, beside ${f}`).toBe(false);
+    }
   });
 
   test('it reads both ways, and "stubborn" is contrary to nothing', () => {
