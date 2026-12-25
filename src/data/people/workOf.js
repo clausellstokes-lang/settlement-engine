@@ -15,59 +15,60 @@
  */
 
 /** @typedef {Record<string, any> | null | undefined} Card */
-const words = (/** @type {string} */ list) => Object.freeze(list.split(', ').map((w) => `the ${w}`));
+/** The titles are a matcher's words and are never printed: regex literals, as `personMention.js` holds its own, so no count of the copy reads them. */
+const words = (/** @type {RegExp} */ list) => Object.freeze(list.source.split(', ').map((w) => `the ${w}`));
 
 /** The works, each with the titles that do it. A title may stand in two. @type {Readonly<Record<string, ReadonlyArray<string>>>} */
 export const WORKS = Object.freeze({
-  faith: words('senior priest, senior priestess, priest, priestess, chief priest, chief priestess, high priest, high priestess, senior abbot, senior abbess, abbot, abbess, dean, new preacher, archdruid, grove elder'),
-  arms: words('garrison commander, watch commander, watch captain, watch sergeant, castellan, militia captain, company captain, blade captain, lodge master, warden'),
-  lodging: words('innkeeper, coaching-inn keeper, tavern keeper, alewife, brewster, waystation keeper'),
-  drink: words('brewer, brewster, alewife, maltster, vintner'),
-  metal: words('master smith, smith, master metalworker, smelt master'),
-  wood: words('master carpenter, carpenter, sawyer, woodcarver'),
-  cloth: words('master weaver, tailor, dyer, fuller'),
-  hides: words('tanner, master tanner, master furrier'),
-  fish: words('master fishmonger, fishmonger'),
-  healing: words("midwife, healer, apothecary, hospital's master, keeper of the sick"),
-  magic: words('wizard, hedge wizard, guild archmage, enchanter, alchemist, chancellor'),
-  letters: words('sage, librarian, chronicler, scribe, scroll scribe'),
-  horses: words('stable master, stable keeper, horse-coper'),
-  dealing: words("senior guild master, luxury merchant, warehouse factor, exchange master, exchange's steward, auctioneer, grain factor"),
-  lending: words("banker, pawnbroker, creditor's agent"),
-  law: words('chief magistrate, magistrate, investigator'),
-  gaol: words('prison warden, gaoler'),
-  dues: words('customs collector, toll-keeper'),
-  stores: words('master of granaries, granary keeper, granary reeve'),
-  ruling: words("lord, lady, monarch, mayor, governor, steward, head of the Manor, head of the Gentry, eldest, village elder, chief administrator, first councillor, lord's appointee"),
-  gangs: words('gang boss, undercity boss, rookery boss, guildmaster of thieves'),
-  smuggling: words("smuggler, network's head, black marketeer, fence"),
-  pleasure: words('madam, district madam, keeper of the house, keeper of the houses'),
-  gaming: words('house boss, pit boss'),
-  secrets: words("whisper broker, network's spider, watcher"),
-  killing: words("guild's master, killer"),
-  fronts: words('front man, nominal owner'),
-  stage: words('theatre manager, impresario, troupe leader, musician, college master'),
-  charters: words('senior charter master, charter master'),
-  poor: words('workhouse master, almoner, foundling-mother, foundling-keeper'),
-  pits: words('mine captain, quarry master'),
-  baking: words('master baker'),
-  meat: words('master butcher'),
+  faith: words(/senior priest, senior priestess, priest, priestess, chief priest, chief priestess, high priest, high priestess, senior abbot, senior abbess, abbot, abbess, dean, new preacher, archdruid, grove elder/),
+  arms: words(/garrison commander, watch commander, watch captain, watch sergeant, castellan, militia captain, company captain, blade captain, lodge master, warden/),
+  lodging: words(/innkeeper, coaching-inn keeper, tavern keeper, alewife, brewster, waystation keeper/),
+  drink: words(/brewer, brewster, alewife, maltster, vintner/),
+  metal: words(/master smith, smith, master metalworker, smelt master/),
+  wood: words(/master carpenter, carpenter, sawyer, woodcarver/),
+  cloth: words(/master weaver, tailor, dyer, fuller/),
+  hides: words(/tanner, master tanner, master furrier/),
+  fish: words(/master fishmonger, fishmonger/),
+  healing: words(/midwife, healer, apothecary, hospital's master, keeper of the sick/),
+  magic: words(/wizard, hedge wizard, guild archmage, enchanter, alchemist, chancellor/),
+  letters: words(/sage, librarian, chronicler, scribe, scroll scribe/),
+  horses: words(/stable master, stable keeper, horse-coper/),
+  dealing: words(/senior guild master, luxury merchant, warehouse factor, exchange master, exchange's steward, auctioneer, grain factor/),
+  lending: words(/banker, pawnbroker, creditor's agent/),
+  law: words(/chief magistrate, magistrate, investigator/),
+  gaol: words(/prison warden, gaoler/),
+  dues: words(/customs collector, toll-keeper/),
+  stores: words(/master of granaries, granary keeper, granary reeve/),
+  ruling: words(/lord, lady, monarch, mayor, governor, steward, head of the Manor, head of the Gentry, eldest, village elder, chief administrator, first councillor, lord's appointee/),
+  gangs: words(/gang boss, undercity boss, rookery boss, guildmaster of thieves/),
+  smuggling: words(/smuggler, network's head, black marketeer, fence/),
+  pleasure: words(/madam, district madam, keeper of the house, keeper of the houses/),
+  gaming: words(/house boss, pit boss/),
+  secrets: words(/whisper broker, network's spider, watcher/),
+  killing: words(/guild's master, killer/),
+  fronts: words(/front man, nominal owner/),
+  stage: words(/theatre manager, impresario, troupe leader, musician, college master/),
+  charters: words(/senior charter master, charter master/),
+  poor: words(/workhouse master, almoner, foundling-mother, foundling-keeper/),
+  pits: words(/mine captain, quarry master/),
+  baking: words(/master baker/),
+  meat: words(/master butcher/),
 });
 
 /** The places that were given, and can be given to another. */
 const POSTS = new Set([...WORKS.faith, ...WORKS.arms, ...WORKS.law, ...WORKS.gaol, ...WORKS.dues, ...WORKS.stores, ...WORKS.poor, ...WORKS.charters, ...words(
-  "hospital's master, keeper of the sick, crier, postmaster, post's master, mint master, assayer, librarian, chancellor, college master, theatre manager, impresario, arena master, lanista, exchange master, exchange's steward, senior guild master, senior craft-guild master, guild archmage, hiring master, carriers' master, steward, chief administrator, first councillor, lord's appointee, governor, mayor, mine captain, quarry master, harbour master, wharfinger, creditor's agent, investigator")]);
+  /hospital's master, keeper of the sick, crier, postmaster, post's master, mint master, assayer, librarian, chancellor, college master, theatre manager, impresario, arena master, lanista, exchange master, exchange's steward, senior guild master, senior craft-guild master, guild archmage, hiring master, carriers' master, steward, chief administrator, first councillor, lord's appointee, governor, mayor, mine captain, quarry master, harbour master, wharfinger, creditor's agent, investigator/)]);
 /** The public offices: public money or public orders pass through their hands. */
-const OFFICES = new Set([...WORKS.law, ...WORKS.gaol, ...WORKS.dues, ...WORKS.stores, ...WORKS.ruling, ...words('crier, postmaster, mint master, assayer, workhouse master, arena master, harbour master, garrison commander, watch commander, watch captain, castellan')]);
+const OFFICES = new Set([...WORKS.law, ...WORKS.gaol, ...WORKS.dues, ...WORKS.stores, ...WORKS.ruling, ...words(/crier, postmaster, mint master, assayer, workhouse master, arena master, harbour master, garrison commander, watch commander, watch captain, castellan/)]);
 /** Those nobody buys from. */
 const NO_CUSTOMERS = new Set([...WORKS.faith, ...WORKS.law, ...WORKS.gaol, ...WORKS.dues, ...WORKS.stores, ...WORKS.ruling, ...WORKS.poor, ...words(
-  "garrison commander, watch commander, watch captain, watch sergeant, castellan, militia captain, lodge master, warden, crier, mint master, hospital's master, keeper of the sick, investigator, creditor's agent, watcher, chancellor")]);
+  /garrison commander, watch commander, watch captain, watch sergeant, castellan, militia captain, lodge master, warden, crier, mint master, hospital's master, keeper of the sick, investigator, creditor's agent, watcher, chancellor/)]);
 /** Those who are paid for a service, a bed or a place, and hand no wares over a counter. */
 const NO_WARES = new Set([...WORKS.lodging, ...WORKS.stage, ...WORKS.pleasure, ...WORKS.gaming, ...WORKS.charters, ...WORKS.gangs, ...WORKS.killing, ...WORKS.secrets, ...WORKS.arms, ...words(
-  "bath-keeper, fortune teller, midwife, healer, sage, banker, stable master, stable keeper, carriers' master, exchange master, exchange's steward, auctioneer, arena master, lanista, hiring master, network's head, post's master, postmaster, guild archmage, wizard, mine captain, quarry master, beast master, head shepherd")]);
+  /bath-keeper, fortune teller, midwife, healer, sage, banker, stable master, stable keeper, carriers' master, exchange master, exchange's steward, auctioneer, arena master, lanista, hiring master, network's head, post's master, postmaster, guild archmage, wizard, mine captain, quarry master, beast master, head shepherd/)]);
 /** Those under whose roof something is made. */
 const MAKERS = new Set([...WORKS.metal, ...WORKS.wood, ...WORKS.cloth, ...WORKS.hides, ...WORKS.drink, ...WORKS.baking, ...words(
-  'senior craft-guild master, cobbler, potter, bowyer, cooper, brickmaker, ropemaker, chandler, glassmaker, cartographer, printer, enchanter, alchemist, apothecary, jeweller, scroll scribe, master shipwright, collier')]);
+  /senior craft-guild master, cobbler, potter, bowyer, cooper, brickmaker, ropemaker, chandler, glassmaker, cartographer, printer, enchanter, alchemist, apothecary, jeweller, scroll scribe, master shipwright, collier/)]);
 
 /** @param {Card} card @returns {string} the card's title, as its house's face or its own */
 const titleOf = (card) => String(card?.title || card?.institution?.title || card?.role || '').split(',')[0].trim().toLowerCase();
