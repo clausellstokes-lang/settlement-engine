@@ -65,8 +65,8 @@ const readRibbon = () => {
     },
     seeds: (drawing.match(/seed="\d+"/g) || []).length,
     paper: paper ? paper.bottom : null,
-    // a settlement's paper hangs from its card (siteWash.css, 6): how far over the ribbon it ends
-    card: card ? box.top - card.getBoundingClientRect().bottom + parseFloat(getComputedStyle(card, '::after').bottom) : null,
+    // a settlement's paper hangs from its card (siteWash.css, 6): how far over the ribbon the card ends
+    card: card ? box.top - card.getBoundingClientRect().bottom : null,
   };
 };
 
@@ -94,6 +94,7 @@ for (const [width, height] of [[390, 844], [768, 1024], [1024, 768], [1440, 900]
     expect(new Set(papers).size, JSON.stringify(papers)).toBe(1);
     // a settlement's paper ends clear of the ribbon too; on a phone the page's ground is the paper itself
     expect(read[TOWN].card, 'presence control: the settlement\'s card').not.toBeNull();
-    if (width > 600) expect(read[TOWN].card).toBeGreaterThanOrEqual(39.5);
+    // RE-AIMED (the owner's order of 2026-12-25 on equal room over and under a sheet; siteWash.css, --sheet-room): the card itself stands that room over the ribbon, and its paper ends in it. Was: 39.5 px under the paper's last trace
+    if (width > 600) expect(read[TOWN].card).toBeGreaterThanOrEqual(90);
   });
 }

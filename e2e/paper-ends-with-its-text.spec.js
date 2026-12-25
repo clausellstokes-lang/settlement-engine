@@ -121,6 +121,25 @@ for (const [width, height] of [[1024, 1366], [1920, 1080], [2560, 1440]]) {
   });
 }
 
+/** Where the site's own bar lies along the window's foot, that bar is the bottom ribbon a reader sees: the footer waits behind it. */
+test('at 820 by 1180: the painting shows as tall between a short page of a settlement and the bar at the window\'s foot as over it', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const { ctx, page } = await open(browser, { viewport: { width: 820, height: 1180 } }, SAVED, '/settlements/proof-save-1', 'ends-rooms@820');
+  await page.locator('[aria-label="Dossier sections"] [role="tab"]').filter({ hasText: /^\s*Notes\s*$/ }).first().click();
+  await still(page);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const r = await page.evaluate(() => {
+    const bar = [...document.querySelectorAll('nav')].find((n) => getComputedStyle(n).position === 'fixed' && n.getBoundingClientRect().top > window.innerHeight / 2);
+    const card = document.querySelector('.dossier-ground').getBoundingClientRect(); const main = document.querySelector('main#main-content').getBoundingClientRect();
+    return { bar: bar ? bar.getBoundingClientRect().top : null, over: card.top - main.top, under: bar ? bar.getBoundingClientRect().top - card.bottom : null, footer: document.querySelector('.parchment-bg > footer').getBoundingClientRect().top };
+  });
+  expect(r.bar, 'presence control: the bar stands at the window\'s foot').not.toBeNull();
+  expect(r.footer, 'the footer waits behind the bar').toBeGreaterThanOrEqual(r.bar);
+  // the sheet's two torn edges alone, for the bar's own head is straight (siteWash.css, --sheet-room: 30 px with the footer's torn head of 13)
+  expect(Math.abs(r.under - r.over - (TORN - 13)), `the room over the sheet, ${r.over} px, and from it to the bar, ${r.under} px`).toBeLessThanOrEqual(2);
+  await ctx.close();
+});
+
 for (const [name, how] of [['1440 by 900', DESK], ['390 by 844', PHONE]]) {
   for (let part = 0; part < 3; part += 1) {
     test(`at ${name}: every public address, part ${part + 1} of 3`, async ({ browser }) => {

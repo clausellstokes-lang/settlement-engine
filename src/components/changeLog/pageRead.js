@@ -33,6 +33,9 @@ const ABOUT = Object.freeze(['crisis-stake', 'crisis-lever']);
 const VOICE = '[data-testid="card-voice"]';
 const SPEAKER = '[data-testid="card-voice-by"]';
 const VOICE_DM = '[data-testid="card-voice-dm"]';
+/** What a power says of itself, of the settlement or of another power: one row, whom it is about its label. */
+const SAYS = '.lk-power-says__row';
+const SAYS_OF = '.lk-power-says__of';
 /** What stands beside the word of how a trade stands: its export. */
 const PARTS = '.lk-ledger-flow .lk-entry__parts';
 /** One place of the card, though the page draws it in more than one way: how a trade stands, and what it puts out. */
@@ -129,6 +132,9 @@ function voiceLines(el) {
   return [{ words: [wordsOf(el, `${SPEAKER}, ${VOICE_DM}`), by].filter(Boolean).join(' '), of: QUOTED, spot: `${PLACE}voice` }, ...(dm ? [{ words: dm, spot: `${PLACE}voice-dm` }] : [])].filter((l) => l.words);
 }
 
+/** One row of what a power says, told whole as any quotation is. @param {Element} el @returns {ReadLine} */
+const saysLine = (el) => ({ label: wordsOf(/** @type {Element} */ (el.querySelector(SAYS_OF))), words: wordsOf(el, SAYS_OF), of: QUOTED, spot: 'says' });
+
 /** Everything a drawn page prints. @param {Element} root @param {{ spots?: boolean }} [also] `spots`: each line with its place on the card, to compare by @returns {Block[]} */
 export function blocksRead(root, { spots = false } = {}) {
   const readItem = itemReader(root);
@@ -198,6 +204,7 @@ export function blocksRead(root, { spots = false } = {}) {
     if (el.matches(PARTS) && run.text.trim() && !/^\s*\u00b7/.test(el.textContent || '')) { run.text = `${run.text.trimEnd()} \u00b7 `; apart = false; }
     if (el.matches(ITEMS)) run.items.push(wordsOf(el));
     if (el.matches(VOICE)) at.block.lines.push(...voiceLines(el));
+    else if (el.matches(SAYS)) at.block.lines.push(saysLine(el));
     else if (el.tagName === 'TR') at.block.lines.push(...rowLines(el));
     else if (el.matches('.lk-roll')) {
       // a list without a label of its own stands under the one before it, with what is said over this run of it

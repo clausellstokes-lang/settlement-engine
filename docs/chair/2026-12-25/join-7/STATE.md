@@ -2,9 +2,11 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-THE HEAD FOR THE SECOND READER of economics-true's and import-cures' second turns: 96e5bc3c21 (hook green). In it are chair-late dfc6d4ff0a, guide d894a2c292,
-economics-true a0859fa4bf, import-cures 45e8538559 and search-ideas 540ad4c881. On top of it, in the commit this line stands in: conflict-people 01b5382cea.
-Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true).
+THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are power-says cab356decc and audit aaca2ae9d3.
+At e567d4d141, after which only tests and this record changed: the build is green, boot-smoke PASS, 820 chunks and 14871 edges without a ring; typecheck 167, domain-strict 1113; the fence green, its number
+unmoved; gen:site-search --check green. The page Power was looked at in 1440x900, 820x1180, 390x844 and 2560x1440, and the Chronicle at 820: nothing cut, no sideways scroll.
+Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words).
 
 ## The lanes that are in
 
@@ -43,6 +45,9 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | compendium-true | a4a0700407 | CatalogTabs, CompendiumRoll, sectionLists, searchIndex, institutionSearchEntries, the site map's and the search's tests | wide-compendium's four parts of Size and region with its heads and lines; an institution's own line asked where the list and the search both read it; the data generated once from all |
 | guide | d894a2c292 | InPlaceQuestion.jsx, MailConversation.jsx | the red answer keeps the question's first focus; the plain tone without the tall sheet; three rows of the guide say the joined tree: the home page's title, the room round a settlement's sheet, the arrow of the home page |
 | search-ideas | 540ad4c881 | nothing | it had taken the join in itself; the Compendium's data, the search and the site map made anew |
+| chair-words | b9b0c80d16 | compendiumGrammar.test.jsx | rows by words stay; the counts are the ones measured on the joined copy |
+| power-says | cab356decc | nothing | the two walkers of what a line presumes leave its ten files out by name, by the lane and the chair |
+| audit | aaca2ae9d3 | nothing | |
 
 ## Cures that are the join's own
 
@@ -118,7 +123,9 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
     writer of the notes between powers may have none for a pair (Religion at 0.48 of the ruler); the test holds that this is the only way a note goes.
   - editKit/readyTexts, the pressure line: no fault. That village is told no pressure line at all, its page prints none, and nothing is offered. Held by a test.
   - goodNamesPrinted (e) and voiceMechanics: a row each, with its reason.
-  - tests/security/dossierSearchPages (3) and dossierSearchWords, "long night": wait for search-ideas' second end.
+  - tests/security/dossierSearchPages (3) and dossierSearchWords, "long night": search-ideas did not touch them; cured here, both green. "tans" found "Charlatan fortune tellers"
+    by a slip in the matcher: a word that ends a compound must have four letters, and that was asked of what is typed and not of the word itself ("tan"). No feast is
+    called "long night"; the word left the table, since it stood in one watchman's line alone, which the pass reworded.
 - NOTHING BEGINS TO PASS AT A REMOVAL (the chair's ruling on economics-true's open point). The clause lies in src/domain/display/tradeListDisplay.js ::
   madeOfGoodsBroughtIn, which passingTradeOf's readers ask: goods the maker took off the imports count there as if they still came. No birth can move by it: a birth
   has no goods taken off. tests/domain/townEdit/importTakenOff.test.js, 24 of 24, with a case for Wine and for Fine metalwork and jewelry, on the maker's page and on the
@@ -146,18 +153,25 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 - At a38767e193, with economics-true's second turn: build green, boot-smoke PASS, no ring among 811 chunks and 14302 edges. src/domain/display/chainsOnPage.js no
   longer matches institutions by the first twelve letters of their names (the chair's cure); of tests/joins/labelJoins two files are left, the chair's own.
 
+- At e27ef4f742, with import-cures, search-ideas and conflict-people: build green, boot-smoke PASS, no ring among 817 chunks and 14836 edges; whatChangesFollows green, all six
+  sizes; the dormancy fence green, its number unmoved; the search's proofs green (searchIdeasProof, siteSearchProof, siteSearchIndex, siteSearchFreshness).
+
 ## What is next
 
-Each at the chair's word: chair-words, power-says, last-looks, sample-words, the five slips lanes, the audit's points.
+Each at the chair's word: chair-small, last-looks, sample-words (its two parts together), import-cures' third turn, browser-cases, the five slips lanes.
 What "cure j" is: the tenth of the ten cures a to j in the order this join was seated with. e2e/fixtures/createSearchHeldRest.json holds the boxes and the keyboard order of Create's
 institutions as they stand at rest, pixel for pixel; once the Forge page has its last form it is to be recorded again by e2e/create-search-held.spec.js itself
 (CREATE_SEARCH_HELD_RECORD=<path>). Until then that spec's first case may be red.
 
 ## What is red and why
 
+- The run over the files that name a town by its seed, 333 files in nine parts at ad7bff3717, is read to its end: what it found beside the old reds is cured, but for supplyAtSeam below.
+- tests/generators/supplyAtSeam.test.js, 9 of 15; 7 of them red at e604dbd5d4 too (words-forge names them). It asks the account's input at the end of powerEconomyReconcilePass and holds it to
+  the finished record. One part differs, the goods the export list names: the list has its last word where the prices are laid (six cases are green when asked there), and the goods that pass
+  through ("(transit)") join it after every step (three cases: the two new ones, which economics-true made places of transit, and a metropolis). Nothing but this test asks supplyInputAtSeam.
+  Not weakened and not moved; whether the seam is asked later, or the test goes with its function, is the chair's.
 - 35 more of the recorded forgings move by economics-true's second turn (isEntrepot in 34, the income in 1): the chair renews every record once, at the very end.
 - tests/domain/rumors/rumourNames.test.js, "a rumour of two": the chair aims it anew in chair-late.
-- tests/security/dossierSearchPages (3) and tests/domain/dossier/dossierSearchWords, "long night": wait for search-ideas' second end.
 - The recorded settlements that economics-true's one draw moves, red over the start commit already, the chair's to record at the very end:
   tests/fixtures/generator-golden-master.json, generator-golden-master-lit.json and dossier-prose-manifest-golden.json,
   tests/pdf/__snapshots__/goldenViewModel.test.js.snap, tests/generators/generationForkCensus.test.js, tests/property/espionageDormancyFence.test.js.
@@ -175,6 +189,24 @@ institutions as they stand at rest, pixel for pixel; once the Forge page has its
   SavedOnCreate.jsx, and the strip sites in SearchPage.jsx, siteIndex.js, siteMatch.js: lines of the lanes, moved or written since the last bank.
 
 ## For the chair
+
+- THE READER'S SEARCH. The search lane (b364d04b05) took the search's own stripping of a record away from a shared page: it reads the record as the page is handed it, so that a secret its maker
+  opened is found there. Every mount of a reader's page is handed a stripped record, so nothing is shown that was not. But the second wall behind the server is gone there, and the test that
+  stood on it (tests/ui/dossier.smoke.test.jsx) handed over a raw settlement and was red since that lane. It hands over the stripped record now, as every page does, and asks the same.
+  Whether the second wall should come back is the chair's.
+- THE NEWS CONTRACT (tests/lint/newsVoiceContract.walker.test.js), the frozen counts not touched. It asks 404 introductions, 0 retirements, 404 entries, 44 homes.
+  Read commit by commit with the contract's own reader (introductions, retirements, entries, homes):
+  854831d659, where the counts were frozen: 404, 0, 404, 44. The start commit e604dbd5d4: 401, 0, 401, 38, so the file was red before any lane; it dies in its set-up, and no case is named.
+  economics-true's first turn: 406, 1, 405, 38 (48 entries left, 53 came). conflict-people's first turn: 394, 1, 393, 37 (27 left, 15 came). Its second turn: 396, 1, 395, 37 (8 left, 10 came).
+  No other lane read in between moves one: import-cures, trait-choices, compendium-true, the words lanes, economics-true's second turn, chair-words.
+  So the eight are a balance and no eight sentences: from the frozen commit to the start commit 193 left and 190 came, and the rest is the year of the observed towns dealt anew after them.
+  By kind, from the start commit to now: a person's contest 8 fewer (all of it conflict-people's: a quarrel is as grave as the people at odds in it), a reform 6 fewer applied and 1 queued,
+  a promotion sought 2 fewer, one fewer each of roads, suppression (applied), a conflict's pressure, trade's pressure (applied), sabotage (queued), the birth of indebtedness and of a dead zone;
+  protection 6 more, exposure 3, a suit for peace 2, a strategy deployed 2, one more each of exploitation, a resource's depletion, a turn to rivalry, mobilization, suppression and trade's pressure (queued).
+  Homes gone since the start commit: applied conflict_pressure, stressor_birth_indebtedness, trade_pressure; queued npc_sabotage, stressor_birth_magic_deadzone.
+  New: applied resource_depletion; queued npc_mobilize, npc_suppress, trade_pressure. The one retirement came with economics-true's first turn.
+- The four reds the chair named at 83a364e42f: dossierSearchPages is green; readersFace's eighth birth is real-4 now, since the ruler of real-255 is of the hunter's lodge and keeps
+  that house on the page by the face's own rule; readersFaceHides names the same four births by seed, one of them renamed (Gidan Giginya, was Garin-kuka); the news contract is above.
 
 - Settled by the chair: the edge from src/domain/townEdit/houseWorking.js to generators/economy/goodsAtSeam.js stays in its list
   (tests/build/domainGeneratorsBoundary.test.js); the page /search becomes one column, after search-ideas.
@@ -214,3 +246,5 @@ the Calamity switch, one for names of changed files, whose exclusion did not hol
 nothing of the nine was printed, none was run and none was changed.
 It happened again on the same day: some searches for a sentence or a module's name ran over all of tests/ and left the nine out of the answer only, not out of
 the reading. Again nothing of them was printed, run or changed. Every search of the join goes through one command now that leaves the nine out by name.
+A third time, after the audit lane: a lint run by hand over the folder tests/lint read negativeAssertionAnchor.walker.test.js with the rest. It printed nothing of it, ran none of its cases and
+changed nothing. The lint by hand names src and single files since; the push hook's own lint is as it always was.

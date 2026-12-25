@@ -8901,6 +8901,80 @@
     "96b707237fe4d19d"
    ]
   ],
+  "src/data/powerPlaceNotes.js": [
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.",
+    "998e0b113396a418"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.",
+    "9a98dc37cf6c862e"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.",
+    "f94a63035004ee1a"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through counc",
+    "81182b9f6b565447"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than",
+    "a72187e3a3dc0d48"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.",
+    "0e4bbc701a50478d"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and",
+    "147cc86821907fc5"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is her",
+    "7cf125d697d770b6"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ",
+    "5062953470005b03"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation c",
+    "e8f5e2c5cf41d602"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.",
+    "3e0e998558f8c788"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; othe",
+    "d45122adafa6d45a"
+   ]
+  ],
   "src/data/powerSiblings.js": [
    [
     "watch",
@@ -25509,6 +25583,20 @@
     "0599d93cce8e3eb9"
    ]
   ],
+  "src/domain/summary/foodStoresWords.js": [
+   [
+    "granary",
+    "root",
+    "Stores: a granary of ",
+    "828920517fc736eb"
+   ],
+   [
+    "granary",
+    "root",
+    "Stores: a granary, ",
+    "5e42deadb696f612"
+   ]
+  ],
   "src/domain/summary/settlementQuickGuide.js": [
    [
     "docks",
@@ -25677,6 +25765,20 @@
     "after-base: whole-copy-2026-12",
     "built of round thatched houses on the hillside, around a weekly market and a court that travels",
     "9749afa9e71395a6"
+   ]
+  ],
+  "src/domain/summary/tonightPressing.js": [
+   [
+    "occupation",
+    "after-base: tonight-2026-12",
+    "Passes on the occupier's orders.",
+    "4e38ee8b531e7da6"
+   ],
+   [
+    "clergy",
+    "after-base: tonight-2026-12",
+    "Is the senior cleric.",
+    "b78770eaffe04cb4"
    ]
   ],
   "src/domain/supplyChainState.js": [
@@ -32108,108 +32210,6 @@
     "The metropolis has too few soldiers: it needs several garrisons, or one garrison and a professional city watch.",
     "ca61794093362b69"
    ]
-  ],
-  "src/data/powerPlaceNotes.js": [
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.",
-    "998e0b113396a418"
-   ],
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.",
-    "9a98dc37cf6c862e"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.",
-    "f94a63035004ee1a"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through counc",
-    "81182b9f6b565447"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than",
-    "a72187e3a3dc0d48"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.",
-    "0e4bbc701a50478d"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and",
-    "147cc86821907fc5"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is her",
-    "7cf125d697d770b6"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ",
-    "5062953470005b03"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation c",
-    "e8f5e2c5cf41d602"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.",
-    "3e0e998558f8c788"
-   ],
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; othe",
-    "d45122adafa6d45a"
-   ]
-  ],
-  "src/domain/summary/foodStoresWords.js": [
-   [
-    "granary",
-    "root",
-    "Stores: a granary of ",
-    "828920517fc736eb"
-   ],
-   [
-    "granary",
-    "root",
-    "Stores: a granary, ",
-    "5e42deadb696f612"
-   ]
-  ],
-  "src/domain/summary/tonightPressing.js": [
-   [
-    "occupation",
-    "after-base: tonight-2026-12",
-    "Passes on the occupier's orders.",
-    "4e38ee8b531e7da6"
-   ],
-   [
-    "clergy",
-    "after-base: tonight-2026-12",
-    "Is the senior cleric.",
-    "b78770eaffe04cb4"
-   ]
   ]
  },
  "strips": [
@@ -32334,6 +32334,11 @@
    "not-a-draw"
   ],
   [
+   "src/components/new/tabs/power/PowerSays.jsx",
+   "rows",
+   "not-a-draw"
+  ],
+  [
    "src/components/new/tabs/ViabilityTab.jsx",
    "staffRows",
    "not-a-draw"
@@ -32359,11 +32364,6 @@
    "not-a-draw"
   ],
   [
-   "src/components/TonightSheet.jsx",
-   "moreLinesOf(p)",
-   "not-a-draw"
-  ],
-  [
    "src/components/surveyor/CorpusFactoryPanel.jsx",
    "list",
    "not-a-draw"
@@ -32376,6 +32376,11 @@
   [
    "src/components/surveyor/SurveyorTextIntentShell.jsx",
    "messages",
+   "not-a-draw"
+  ],
+  [
+   "src/components/TonightSheet.jsx",
+   "moreLinesOf(p)",
    "not-a-draw"
   ],
   [
@@ -32434,6 +32439,11 @@
    "not-a-draw"
   ],
   [
+   "src/domain/display/powerSays.js",
+   "saidLines",
+   "not-a-draw"
+  ],
+  [
    "src/domain/display/serviceLinePrinted.js",
    "(set)",
    "not-a-draw"
@@ -32486,6 +32496,11 @@
   [
    "src/domain/dossier/chronicleFeed.js",
    "arr(worldPulse)",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/dossier/dossierSearch.js",
+   "says",
    "not-a-draw"
   ],
   [
@@ -32805,6 +32820,11 @@
    "not-a-draw"
   ],
   [
+   "src/lib/powerSays.js",
+   "rows",
+   "not-a-draw"
+  ],
+  [
    "src/lib/surveyorWrite.js",
    "(Array.isArray(data?.musings) ? data.musings : [])",
    "not-a-draw"
@@ -32822,6 +32842,11 @@
   [
    "src/pdf/primitives/Dense.jsx",
    "list",
+   "not-a-draw"
+  ],
+  [
+   "src/pdf/primitives/PowerSays.jsx",
+   "rows",
    "not-a-draw"
   ],
   [

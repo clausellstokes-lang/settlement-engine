@@ -260,6 +260,20 @@ describe('the reader\'s face: what the maker closed, and the words beside the re
     expect(readerFaceOf(held(lady, 'Priest Lady')).npcs.map((c) => c.goal)).toEqual([{ short: 'See the priest lady of the next town.', long: 'Let Ada be the Mayor and no more.' }, { short: "Get the mayor's seal from Ada.", long: "Drink at the Priest Lady's Arms with Ada." }]);
   });
 
+  it('a tie of the ruler\'s that speaks of the trade leaves, and the tie the page leads with where it is that one; a name is no word of the trade', () => {
+    const tie = (/** @type {any} */ more) => ({ id: 't1', from: 'npc_tower_1', to: 'npc_tower_2', type: 'debtor_creditor', typeName: 'Money on Account', archetypeKey: 'money_on_account', npc1Name: 'Ada', npc2Name: 'Zang Gang', ...more });
+    const lead = (/** @type {any} */ t) => ({ npc1: t.npc1Name, npc2: t.npc2Name, type: t.typeName, phrasing: t.tension, full: t.description, tension: t.tension });
+    const read = (/** @type {any} */ t, /** @type {any} */ led = t) => { const face = readerFaceOf(town(RED, [[RED, 60, 'criminal'], ['Merchants', 40, 'economy']], seatOf('criminal'), { relationships: [t], prominentRelationship: lead(led) })); return [face.relationships.length, 'prominentRelationship' in face]; };
+    const debt = tie({ description: 'Ada pays Zang Gang a little every month.', tension: 'Zang Gang has said nothing.' });
+    expect(read(debt)).toEqual([1, true]);
+    const bribe = tie({ typeName: 'Corrupt Arrangement', description: 'Ada takes a bribe from Zang Gang.', tension: 'Zang Gang wants more for it.' });
+    expect(read(bribe)).toEqual([0, false]);
+    // another tie leads: it stands
+    expect(read(bribe, debt)).toEqual([0, true]);
+    // the same words between two people of whom neither rules are the town's own
+    expect(read({ ...bribe, from: 'npc_tower_2', to: 'npc_inn' })).toEqual([1, true]);
+  });
+
   it('the log wears the same face', () => {
     const s = second();
     const log = [{ id: 'e1', summary: 'The Red Hand took the seat.' }];
