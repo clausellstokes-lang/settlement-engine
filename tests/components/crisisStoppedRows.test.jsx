@@ -37,6 +37,7 @@ import { CRIMINAL_INCOME_LABELS } from '../../src/domain/worldPulse/treasury.js'
 import { rowStoppedBy, stoppedRowMark, SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
 import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
 import { serviceLinePrinted } from '../../src/domain/display/serviceLinePrinted.js';
+import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
@@ -243,7 +244,8 @@ describe('TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on
     for (const [seed, tab, stored, mark] of MARKED) {
       // SPELLING 3 (B), the chair's ruling of 01:49 UTC on 2026-12-20: a house's description prints through the one spelling's
       // print step at the one reader; the table keeps the stored line, letter for letter
-      const desc = tab === 'institutions' ? descPrintedBritish(stored) : stored;
+      // 2026-12-25 (the slips about the place): and a service's line says no "parish" where the town's own house of worship is no church
+      const desc = tab === 'institutions' ? descPrintedBritish(stored) : churchLineShown(stored, town(seed));
       const text = await tabText(seed, tab);
       if (!text.includes(desc)) { failures.push(`${seed} ${tab}: the row does not print (${desc})`); continue; }
       if (!text.includes(`${mark} ${desc}`)) failures.push(`${seed} ${tab}: "${desc}" prints without "${mark}"`);
@@ -383,7 +385,8 @@ describe('TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on
     const failures = [];
     for (const [seed, tab, prints, not] of BATCH2) {
       const text = await tabText(seed, tab);
-      if (!text.includes(prints)) failures.push(`${seed} ${tab}: does not print "${prints}"`);
+      // 2026-12-25: a service's line in the words of the town's own house of worship
+      if (!text.includes(tab === 'services' ? churchLineShown(prints, town(seed)) : prints)) failures.push(`${seed} ${tab}: does not print "${prints}"`);
       if (not && text.includes(not)) failures.push(`${seed} ${tab}: still prints "${not}"`);
     }
     expect(failures).toEqual([]);

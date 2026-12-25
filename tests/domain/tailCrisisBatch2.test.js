@@ -61,7 +61,7 @@ const FALSE = [
   ['r2r-village-27', 'run by its estates', 'built in timber and stone.'], // RE-KEYED 2026-12-25: village-21 -> village-27, why: a Lord of the Manor rules 21 since 63a3c7d1b1 (a power's figure follows its institutions), so its estates are true; the lowest of its family
   ['r2s-under_siege-metropolis-6', 'run by guild and estate', 'Germanic-inspired throughout, built in timber and stone.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-under_siege-metropolis-0, probed
   ['r2s-under_siege-city-3', 'run by guild and estate', 'built in timber and stone.'],
-  ['r2r-thorp-45', 'run by its estates', 'built in timber and stone.'],
+  ['r2r-thorp-45', 'run by its estates', 'built in timber.'], // 2026-12-25: the smallest places' houses are timber or wattle, on the Institutions tab too
   // under an occupation: who holds the place (09628 B03858 18585 18583 18459 12540 10066 10049 10048)
   ['r2s-occupied-village-0', 'run by its estates', 'built in timber and stone, held, for now, by another power.'],
   ['r2s-occupied-city-14', 'run by guild and estate', 'held, for now, by another power.'],
@@ -101,7 +101,7 @@ const FALSE = [
 
 /** [seed, a true sibling that must still print] */
 const KEEP = [
-  ['r2r-thorp-14', 'built in timber and stone, and run by its estates.'], // a lord's or a landed power's town
+  ['r2r-thorp-14', 'built in timber, and run by its estates.'], // a lord's or a landed power's town
   ['r2r-town-82', 'and run by guild and estate.'], // RE-KEYED 2026-12-25: town-17 -> town-82, why: 17's Merchants fell behind its Arcane at 63a3c7d1b1 (a power's figure follows its institutions); the lowest r2r-town that prints it
   ['r2r-village-36', 'and run by patronage and law.'],
   ['r2r-town-15', 'and run by civic association.'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-8
@@ -125,10 +125,10 @@ const NOW = [
   ['r2s-succession_void-village-3', vantages, 'and each office does as it sees fit meanwhile.', 'until the seat is filled, and meanwhile everyone does as they see fit.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-succession_void-village-0, probed
   ['r2s-succession_void-thorp-6', vantages, 'now runs itself, and no one has the standing to make them answer.', 'has the standing to make anyone answer.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-succession_void-thorp-0, probed
   // K1/K7 (READ-ALL 18671): the granary under a famine, and under a siege that leaves a gap
-  ['r2s-famine-town-2', stores, 'about five months of grain.', 'Stores: a granary, about five months of grain, and the famine is eating into them.'],
-  ['r2s-famine-town-4', stores, 'about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
-  ['r2s-under_siege-town-0', stores, 'about six months of grain.', 'Stores: a granary, about six months of grain, and the siege is eating into them.'],
-  ['r2s-under_siege-city-0', stores, 'about nine months of grain.', 'Stores: a granary, about nine months of grain, and the siege is eating into them.'],
+  ['r2s-famine-town-2', stores, 'about five months of grain.', 'Stores: about five months of grain, and the famine is eating into them.'],
+  ['r2s-famine-town-4', stores, 'about three months of grain.', 'Stores: about three months of grain, and the famine is eating into them.'],
+  ['r2s-under_siege-town-0', stores, 'about six months of grain.', 'Stores: about six months of grain, and the siege is eating into them.'],
+  ['r2s-under_siege-city-0', stores, 'about nine months of grain.', 'Stores: about nine months of grain, and the siege is eating into them.'],
 ];
 /** [seed, surface, a true line that must still print] */
 const STILL = [

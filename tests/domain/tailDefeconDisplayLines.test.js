@@ -62,7 +62,7 @@ const KEEP = [
   ['B00162', 'r2r-town-14', 'One criminal ring decides what crime is allowed here.'], // point 121: re-seated from r2r-town-7 (its rank now heads RING-4) to a town whose rank heads RING-1 // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-town-40, probed
   ['B11428', 'r2r-town-17', 'It keeps the streets quiet because trouble brings the law'], // RE-KEYED 2026-12-23 (d2c40b09df, safe or dangerous): was r2r-town-58, whose streets are not quiet now // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-town-0, probed
   // the lit birth's value (THE FLIP, 2026-11-23, both birth laws lit): the granary's months moved (was "about five months")
-  ['09264', 'r2r-town-0', 'the granary would carry the town for about six months at full rations'],
+  ['09264', 'r2r-town-0', 'the stored grain would carry the town for about six months at full rations'],
 ];
 
 const towns = {};

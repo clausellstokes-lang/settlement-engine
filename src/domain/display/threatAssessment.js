@@ -423,8 +423,9 @@ export function buildThreatAssessment(r) {
     assess: disA,
   });
 
-  return result;
+  return result.map((row) => ({ ...row, assess: saidOfMany(row.assess, r) })); // a city's several guilds, a metropolis's hospitals
 }
+import { saidOfMany } from './oneHouseOrMany.js';
 import { beastsReadinessOf } from '../facts/beastsReadiness.js'; // P9 (RULING G22): the beasts grade read against the need; at the end of the file, so no cited line moves
 
 /** The five threats as a page prints them (W3 of the table of every list): the stored label stays the key every score, sentence and test reads. */

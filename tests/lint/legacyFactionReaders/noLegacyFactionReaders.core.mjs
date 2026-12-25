@@ -40,6 +40,7 @@ export const OTHER_SHAPES = Object.freeze({
   // SummaryTab.jsx's two rows (:36 'w = powerStructure', :48 'FactionBar(ps.factions)') LEFT at TAIL-CLOSE-SRC-1 item 3: the
   // character sentence reads its powers as `ps` (POWERS_RECEIVER) and FactionBar takes them as `powers`; no site remains.
   'src/components/new/tabs/HistoryTab.jsx': 'a tension\'s faction names', 'src/components/new/tabs/OverviewTab.jsx': 'a tension\'s faction names',
+  'src/domain/display/historyShown.js': 'a tension\'s faction names', 'src/domain/display/tensionOfToday.js': 'a tension\'s faction names', // 2026-12-25: today's sides of a tension whose own event is long over
   'src/components/new/tabs/PowerTab.jsx': 'r = powerStructure',
   // JOIN CURES 2 (the nineteenth chair's N-96 (b)): one of these two rows leaves when the tab's switch retires its twin.
   'src/components/settlement/EventComposer.jsx:179': 'the DM\'s custom powers',

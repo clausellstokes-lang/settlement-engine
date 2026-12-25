@@ -174,6 +174,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
     'the eldest', 'the village elder', 'the headman', 'the lord', 'the mayor', 'the monarch', 'the governor', 'the royal governor',
     'the occupying governor', 'the war-leader', 'the priest', 'the elder priest', 'the high priest',
     'the commander', 'the garrison commander', 'the watch captain', 'the watch commander',
+    'the alewife', // 2026-12-25, a slip about the place: in a culture whose alehouse prints "Wine house" the keeper sells wine
     'the abbot', 'the senior abbot', 'the archdruid', 'the grove elder', // SOUTH ASIAN BUILD 1, U1 (E-150): faith titles the five read plainly
   ]);
   /** culture → title → [masculine form, feminine form] */
@@ -181,7 +182,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
     germanic: { 'the mayor': ['Burgomaster', 'Burgomaster'] },
     latin: {
       'the lord': ['Dominus', 'Domina'], 'the high priest': ['Pontifex', 'Pontifex'], 'the watch captain': ['Tribune', 'Tribune'],
-      'the watch commander': ['Prefect', 'Prefect'], 'the garrison commander': ['Prefect', 'Prefect'],
+      'the watch commander': ['Prefect', 'Prefect'], 'the garrison commander': ['Prefect', 'Prefect'], 'the alewife': ['Wine Seller', 'Wine Seller'],
     },
     celtic: {
       'the headman': ['Chieftain', 'Chieftain'], 'the priest': ['Druid', 'Druid'], 'the elder priest': ['Druid', 'Druid'],
@@ -215,7 +216,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
       'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
     },
     east_asian: { 'the lord': ['Daimyō', 'Daimyō'], 'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], },
-    greek: { 'the mayor': ['Archon', 'Archon'], 'the commander': ['Strategos', 'Strategos'], 'the high priest': ['Hierophant', 'Hierophant'] },
+    greek: { 'the mayor': ['Archon', 'Archon'], 'the commander': ['Strategos', 'Strategos'], 'the high priest': ['Hierophant', 'Hierophant'], 'the alewife': ['Wine Seller', 'Wine Seller'] },
   };
   const seeds = Array.from({ length: 24 }, (_, i) => `seed-${i}`);
 
@@ -229,7 +230,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
       }
     }
     expect(Object.keys(FACE_HONORIFICS_BY_CULTURE).sort()).toEqual([...CULTURES].sort());
-    expect(Object.values(PINS).reduce((n, t) => n + Object.keys(t).length, 0)).toBe(67); // SOUTH ASIAN BUILD 1, U1: 47 + 4 faith titles in each of the five
+    expect(Object.values(PINS).reduce((n, t) => n + Object.keys(t).length, 0)).toBe(69); // 2026-12-25: 67 + the wine seller, latin and greek; SOUTH ASIAN BUILD 1, U1: 47 + 4 faith titles in each of the five
   });
 
   it('every (culture, title) reads exactly its pinned forms by gender, through the resolver and the card door', () => {

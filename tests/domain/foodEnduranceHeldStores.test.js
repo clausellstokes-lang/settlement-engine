@@ -32,8 +32,8 @@ describe('rung-2 window · the Food endurance line reads the held stores', () =>
     expect(record).toMatchObject({ band: 'famine', hasGranary: true, storesHeld: true });
     const line = foodEnduranceLine(s3605);
     expect(line?.sentence).toContain(FACTS.HELD_STORES_WORDS);
-    expect(line?.sentence).not.toMatch(/\bthe granary carries\b/); // anchored: the held-stores words are matched in this same sentence on the line above
-    expect(line?.door).toBe('the granary');
+    expect(line?.sentence).not.toMatch(/\bthe (?:granary|stored grain) carries\b/); // anchored: the held-stores words are matched in this same sentence on the line above
+    expect(line?.door).toBe('the stored grain'); // 2026-12-25: a city has several granaries, so the door counts none
   });
 
   it('the stores words have one home: the Economy row and the endurance line speak the same clause', () => {
@@ -49,10 +49,10 @@ describe('rung-2 window · the Food endurance line reads the held stores', () =>
     const line = foodEnduranceLine(placeWith({ storageMonths: 12 }));
     // re-keyed (W2-A-LEAVES 2 + 20, 2026-11-12): outside a siege the line is a condition, so the open granary
     // WOULD carry the town; the held-stores words stay the held granary's alone (the line below)
-    expect(line?.sentence).toMatch(/\bthe granary would carry the town\b/);
-    expect(line?.sentence).not.toContain(FACTS.HELD_STORES_WORDS); // anchored: 'the granary carries the town' is matched in this same sentence on the line above
+    expect(line?.sentence).toMatch(/\bthe stored grain would carry the town\b/);
+    expect(line?.sentence).not.toContain(FACTS.HELD_STORES_WORDS); // anchored: 'the stored grain would carry the town' is matched in this same sentence on the line above
     const besieged = { ...placeWith({ storageMonths: 12 }) }; besieged.economicState.foodSecurity.hasSiege = true;
-    expect(foodEnduranceLine(besieged)?.sentence).toMatch(/\bthe granary carries the town\b/);
+    expect(foodEnduranceLine(besieged)?.sentence).toMatch(/\bthe stored grain carries the town\b/);
   });
 
   it('a held granary that the harvest alone would cover still says the hall holds it', () => {
