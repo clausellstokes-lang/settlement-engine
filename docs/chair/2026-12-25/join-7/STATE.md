@@ -3,7 +3,7 @@
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
 THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are power-says 33842d5b13, audit aaca2ae9d3 and chair-small 496d04eb15.
-@@PROOF@@
+The proof stands under "The proof after chair-small".
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
 96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit).
 
@@ -72,6 +72,10 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 - src/components/home/ScrollCue.jsx: its arrow came from the icon library past the site's gate (tests/lint/lucideTotality.test.js was red); it is the same
   two strokes, drawn in place. e2e/home-scroll-cue.spec.js, 13 of 13.
 - docs/BRAND_AND_STYLE.md and its test stand as the guidelines lane left them (the chair's word): the guide is set right in lane/guide-2026-12-25.
+
+- "Search this section" on the Compendium's pages finds a row by the facts printed under it again: what a crisis makes dear and cheap, what a resource needs and gives, the ways a government
+  rules by. Since search-ideas it asked an entry's own text alone, so "bread" found nothing among the crises, though several of them print it. Handed over the way that lane hands the operations'
+  lines; tests/ui/compendiumSearchPrintedFacts.test.jsx asks every one. The Compendium's front page and the site's own search do not read these facts: whether they should is the chair's.
 
 ## The proof after the first half
 
@@ -155,6 +159,14 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 
 - At e27ef4f742, with import-cures, search-ideas and conflict-people: build green, boot-smoke PASS, no ring among 817 chunks and 14836 edges; whatChangesFollows green, all six
   sizes; the dormancy fence green, its number unmoved; the search's proofs green (searchIdeasProof, siteSearchProof, siteSearchIndex, siteSearchFreshness).
+
+## The proof after chair-small
+
+- At b3c2fa4d16: npm run build green, boot-smoke PASS, 821 chunks and 14901 edges without a ring; gen:site-search --check green; typecheck 167, domain-strict 1113, lint 0 errors; the fence green, its
+  number unmoved. The 35 files of the packed site: one red, the generation worker over its ceiling (3725038 B), which the chair sets at the very end.
+- The named tests of the three lanes, and the 256 files that name what they changed: no new red. Two cases were red under load and are green alone (veilNamesInCampaignRecord, galleryGoneRoads).
+- The browser: 129 cases of the places kept, the editing pages, Back, the searches, the Compendium and "Jump to"; 128 green, and the last showed the section search's gap that is cured above.
+  Before them paper-ends-with-its-text, ribbon-one-on-every-page and wide-forms, all green, after the audit.
 
 ## What is next
 
