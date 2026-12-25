@@ -428,7 +428,7 @@ describe('T2-24 — magic does not function: no arcane provision, no magic-depen
     const toggle = [...container.querySelectorAll('.lk-secfold__summary')].find((b) => /Armed forces & fortifications/.test(b.textContent)); // the head's line (C7: no summary)
     expect(toggle.textContent).toContain('Armed forces & fortifications');
     expect(toggle.textContent).not.toMatch(/\d+ arcane/); // anchored: the forces header is on this render
-    expect(container.textContent, 'the forces body opens by default').toContain('Standing forces');
+    expect(container.textContent, 'the forces body opens by default').toContain('Local forces'); // SLIPS (2026-12-25): the heading claims no standing force
     expect(container.textContent).not.toContain('Arcane defence'); // anchored: the open forces body is on this render
   });
 

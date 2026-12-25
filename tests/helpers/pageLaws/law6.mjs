@@ -194,7 +194,7 @@ const MEMBERS_CLAIM = /\b(its members|members cannot agree|cannot agree among th
 const SMALL_BLURB = /\b(come on market days|a small group of traders|a handful of (families|traders|elders|households)|a few (households|families) who)\b/i;
 const BIG_BLURB = /\b(dozens of|hundreds of|district-wide|citywide|city-wide|across the districts|a formal parliament|every quarter of)\b/i;
 // a military power's stock blurb asserting a force the defence roster does not keep (BAR5-POWERS (b): C43925, C39734)
-const FORCE_BLURB = /\b(Significant military force for this scale|Armed patrol of able-bodied residents|professional soldiers under arms|a standing garrison)\b/i;
+const FORCE_BLURB = /\b(Significant military force for this scale|Armed patrol of able-bodied residents|Able-bodied residents who take up arms|professional soldiers under arms|a standing garrison)\b/i;
 const FIELD_FOODWAYS = /\b(intensive plots|terraces|raised fields|paddies|rice fields|grain fields|ploughed fields|tilled (fields|plots))\b/i;
 const FARM_HOUSE = /farm|field|paddy|orchard|terrace|plough|vineyard|allotment|market garden/i; // a granary stores, it farms nothing
 

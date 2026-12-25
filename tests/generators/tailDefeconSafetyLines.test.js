@@ -64,7 +64,7 @@ const GONE = [
   // government, so neither the vacuum line nor its reworded twin prints; the anchor is a crime line the town still prints
   ['15308', 'r2r-village-23', 'has filled the power vacuum', 'Some goods change hands here without a licence or a duty paid.'],
   // RE-AIMED 2026-12-23 (every text pool in British spelling, -ize kept, ea521f2beb): organisation -> organization, here and in KEEP
-  ['14654', 'r2s-plague_onset-village-160', 'No single dominant organization', 'Petty theft, small frauds and chance violence go on all the time, mostly the work of people who have too little'],
+  ['14654', 'r2s-plague_onset-village-160', 'No single dominant organization', 'Petty theft and small frauds go on all the time, mostly the work of people who have too little'],
 ];
 /** The liveness anchor of each SILENT pair: a sibling crime line the same profile really prints. */
 const LIVE = {
