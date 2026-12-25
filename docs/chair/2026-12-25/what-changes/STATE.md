@@ -102,8 +102,10 @@ Run by name: all of tests/lint and tests/architecture but the closed file, all t
 names are red there. New reds of this lane were five inventories that count readers; the column is written into each with its reason (goalPrintSites, houseDescReader, houseDescReadCensus, editTabsNpcsSecretEye,
 editTabsNpcsWordsOneWay). houseDescReadCensus holds a total that the owner signs: it stands at 15, one reading having moved to townPages/houseDesc.js. Outside the walkers, old and red at the start:
 suggestionTallyTownPages (the powers' page), powerEconomyFreshness, pairSave (one), pressesCountedDossier (one), pricesOnPages (two), offerStepsServed, priceMoves, readyTexts (one), rumourNames (one),
-titleKeyDoor127 (one), chronicleEveryDoor.town (remove-institution). Not run: chronicleEveryDoor.metropolis, the browser checks under e2e (town-backs-projection is set to the new column, not run).
-tests/property/espionageRiderDormancyFence.test.js: its last run is told in the last commit's message.
+titleKeyDoor127 (one), chronicleEveryDoor.town (remove-institution). Not run: chronicleEveryDoor.metropolis.
+The browser check e2e/town-backs-projection is set to the new column and green at both windows; it was run against the plain page server, for the forge's own server of these checks does not start
+here (its bundle lacks applyTownChange), which this lane did not touch. No other check under e2e was run.
+tests/property/espionageRiderDormancyFence.test.js: green, its number unmoved. Nothing under src/domain or src/generators was changed.
 
 ## EVERY NEW SENTENCE FOR A READER
 
