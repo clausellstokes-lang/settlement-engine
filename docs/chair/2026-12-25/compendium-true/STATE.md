@@ -42,6 +42,7 @@ All 42 points, with their tests. The sentences are listed at the end, letter for
 ## Births
 60 settlements, six sizes, calm and in ten crises, 12 of them without magic, forged at the start commit and here and compared leaf by leaf:
 two texts differ, both the Gambling district's in a metropolis without magic. Nothing else.
+A settlement saved before this keeps the text it stores: a Gambling district saved without magic still speaks of compelled truth.
 
 ## The hidden Calamity page
 The switch (compendiumCalamityShown) is taken letter for letter from lane/wide-compendium-2026-12-25, with the same lines in
@@ -64,7 +65,24 @@ to that page and names no kind.
 - Sentence 19 is true only with lane/conflict-people-2026-12-25.
 
 ## Red, and why
-IN WORK: the 358 files that read these lists run here; what fails is run at the start commit too and the names compared.
+358 files that read these lists were run here, after the merge of lane/words-pages-2026-12-25 at a550740d4a, and those that failed also at
+that head. No failing case is this lane's alone. What is red here is red there, by the same name: the words lane's own list (its STATE).
+Of the Compendium's own tests these two: tests/ui/compendiumEntryCensus.test.jsx (seven names of "When priorities combine" the words pass
+changed) and tests/copy/compendiumWordsBritish.test.js. Two walkers were compared by their lists as well, since they are red on both sides:
+
+THE TWO REGISTERS OF WHAT A LINE PRESUMES. Nothing is banked here: both forbid a builder to add a row, and the words pass alone leaves
+1033 undeclared lines and 1150 stale rows for the chair's one door run. This lane adds to the first (presumedThings):
+- src/domain/compendium/bandLadders.js: siege ("The settlement is under siege, and order is fa"); revolt ("A slave revolt that the law cannot contain."); garrison ("Occupiers keep order by force, or a garrison d"); occupation ("Occupiers keep order by force, or a garrison d"); streets ("The criminals hold streets and routes, but nob"); siege ("How long the stores would feed the settlement")
+- src/domain/compendium/generated/compendiumData.generated.js: siege ("How long the stores would feed the settlement"); siege ("The settlement is under siege, and order is fa"); revolt ("A slave revolt that the law cannot contain."); garrison ("Occupiers keep order by force, or a garrison d"); occupation ("Occupiers keep order by force, or a garrison d"); streets ("The criminals hold streets and routes, but nob"); powersCount ("Nine powers can hold the seat. The strongest o"); famine ("Nine powers can hold the seat. The strongest o")
+- src/domain/compendium/institutionTexts.js: house: stone quarry ("A stone quarry, opened by quarrymen with picks"); resource: stone_quarry ("A stone quarry, opened by quarrymen with picks"); market ("Where the day's catch is sold. In a village it")
+- src/domain/compendium/sectionLists.js: militia ("Monsters or war press on the settlement. Even"); resource: defended_pass ("Exports are what a settlement sells: what it m"); powersCount ("A person who has at least two more ties of tru"); powersCount ("How two powers of a settlement stand to each o"); famine ("The Grain Holders in a famine, the Creditors i"); revolt ("The Grain Holders in a famine, the Creditors i"); temple ("Where a settlement runs short of food, timber"); house: druid ("Where a settlement runs short of food, timber"); house: mine ("Where a settlement runs short of food, timber"); house: teleportation ("Where a settlement runs short of food, timber")
+- src/domain/display/institutionDescPlain.js: house: druid ("A circle of druids tied to the land. They regu"); house: druid ("A circle of druids tied to the land. They medi"); house: druid ("A circle of druids bound to the land. They kee"); house: druid ("A circle of druids bound to the land. They tre"); house: druid ("Druids gathered in a circle. They order the se"); house: druid ("Druids gathered in a circle. They mediate quar")
+- src/components/compendium/CatalogTabs.jsx: mill ("A Core institution stands in almost every sett")
+- stale by this lane, 9 rows: bandLadders.js watch; compendiumData.generated.js watch, powersCount, famine; sectionLists.js militia,
+  resource: defended_pass, temple, house: druid, house: teleportation.
+To the second (presumptionClasses): institutionDescPlain.js, resource, three lines (the open pit); crisisPrices.js, plenty, one line; two old
+lines of crisisPrices.js are gone. All of them print on the Compendium's pages alone, but the lines of institutionDescPlain.js, which stand
+under the very institution they name.
 
 ## How to run the proof again
 npm run gen:compendium-data

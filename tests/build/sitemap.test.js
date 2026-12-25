@@ -81,12 +81,14 @@ describe('public/sitemap.xml', () => {
   // The twelfth old ?tab= URL was the dead `deities` section, which this re-key drops.
   // RE-AIMED (CURES AFTER 16, item (32)): eleven section pages before; the Operations section is listed only while the build
   // draws it (lib/compendiumOperationsGate.js compendiumOperationsShown), hidden as the build stands, so ten, and it is absent.
-  it('canonicalizes home to / and fans the compendium out to its 10 catalog section pages', () => {
+  // The Calamity section is hidden in the same way since 2026-12-25 (compendiumCalamityShown), so nine, and it is absent.
+  it('canonicalizes home to / and fans the compendium out to its 9 catalog section pages', () => {
     const locs = staticUrls().map((u) => u.loc);
     expect(locs).toContain('https://settlementforge.com/');
     expect(locs).not.toContain('https://settlementforge.com/home');
-    const sections = COMPENDIUM_SECTIONS.filter((x) => x.tab !== 'custom' && x.tab !== 'operations').map((x) => `https://settlementforge.com/compendium/${x.slug}`);
-    expect(sections).toHaveLength(10);
+    const sections = COMPENDIUM_SECTIONS.filter((x) => x.tab !== 'custom' && x.tab !== 'operations' && x.tab !== 'calamity').map((x) => `https://settlementforge.com/compendium/${x.slug}`);
+    expect(sections).toHaveLength(9);
+    expectAbsentWithAnchor(locs, 'https://settlementforge.com/compendium/calamity', 'https://settlementforge.com/compendium/tiers', 'sitemap section pages');
     expectAbsentWithAnchor(locs, 'https://settlementforge.com/compendium/operations', 'https://settlementforge.com/compendium/tiers', 'sitemap section pages');
     for (const loc of sections) expect(locs, loc).toContain(loc);
     expect(locs.filter((l) => l.includes('/compendium?tab='))).toEqual([]);
@@ -100,11 +102,11 @@ describe('public/sitemap.xml', () => {
     const locs = [...committed.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const O = 'https://settlementforge.com';
     for (const tab of ['lenses', 'facets']) {
-      expectAbsentWithAnchor(locs, `${O}/compendium/${tab}`, `${O}/compendium/calamity`, 'committed sitemap sections');
-      expectAbsentWithAnchor(locs, `${O}/compendium?tab=${tab}`, `${O}/compendium/calamity`, 'committed sitemap sections');
+      expectAbsentWithAnchor(locs, `${O}/compendium/${tab}`, `${O}/compendium/stress`, 'committed sitemap sections');
+      expectAbsentWithAnchor(locs, `${O}/compendium?tab=${tab}`, `${O}/compendium/stress`, 'committed sitemap sections');
     }
     for (const id of ['lens-parchment', 'lens-watercolor', 'lens-darkfantasy', 'lens-vtt', 'lens-accessible']) {
-      expectAbsentWithAnchor(locs, `${O}/compendium/${id}`, `${O}/compendium/calamity-flood`, 'committed sitemap entries');
+      expectAbsentWithAnchor(locs, `${O}/compendium/${id}`, `${O}/compendium/stress-famine`, 'committed sitemap entries');
     }
   });
 
