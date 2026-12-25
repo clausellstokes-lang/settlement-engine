@@ -12,7 +12,7 @@
  * Styling uses this tree's theme vocabulary — no new raw colors.
  */
 import { useEffect, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
-import { GOLD, INK, BODY, MUTED, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, MUTED, SP, FS, swatch } from '../theme.js';
 import { BLOT_CLEAR } from './accountTheme.js';
 import { EMAIL_CATEGORIES, getMyEmailPreferences, setMyEmailPreference } from '../../lib/emailPreferences.js';
 import { authSessionIdentity, captureAuthSessionFence, isAuthSessionFenceCurrent } from '../../lib/authSessionFence.js';
@@ -31,7 +31,7 @@ function Toggle({ checked, onChange, label }) {
         aria-label={label}
         checked={checked}
         onChange={e => onChange(e.target.checked)}
-        style={{ accentColor: GOLD, width: 18, height: 18, cursor: 'pointer' }}
+        style={{ cursor: 'pointer' }}
       />
     </label>
   );

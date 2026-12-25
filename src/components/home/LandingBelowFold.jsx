@@ -657,7 +657,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
 
         {/* leg 3 · hamlet → village */}
         <div className="sf-welcome-leg" data-welcome-leg="2" aria-hidden="true" />
-        {/* ══ 03 · The voice — plain parchment (#F7F0E4), hairline borders (stop 3 · village) ══ */}
+        {/* ══ 03 · The voice — plain parchment (#FBF5E6), hairline borders (stop 3 · village) ══ */}
       <section
         id="voice"
         aria-labelledby="sf-voice-title"

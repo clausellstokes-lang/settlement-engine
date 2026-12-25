@@ -104,7 +104,7 @@ const lightColors = Object.freeze({
 
   // Red — destructive actions and hard errors; the only non-destructive use is
   // the named operatorAlert semantic alias, fenced to unread-count chrome.
-  'red-600': '#A23434',
+  'red-600': '#8B2E2E',
   'red-100': '#F4DEDE',
 
   // Green — confirmation, canon-phase badge
@@ -260,7 +260,7 @@ export const swatch = Object.freeze({
   '#FCF6E7': '#fcf6e7',
   '#FFFBF5': '#fffbf5',
   // Recurring tones — named for readability (exact values; consolidation deferred)
-  danger: '#8b1a1a',
+  danger: '#8b2e2e',
   dangerBg: '#fdf4f4',
   success: '#1a5a28',
   successBg: '#f0faf2',
@@ -269,7 +269,7 @@ export const swatch = Object.freeze({
   magic: '#5a2a8a',
   ai: '#6a2a9a',
   white: '#ffffff',
-  inkMag: '#1c1409',
+  inkMag: '#1b1408',
   inkMag2: '#3d2b1a',
   inkMag3: '#6b5340',
   // OutputContainer JSX migration (A+ components-core.2) — exact values, zero

@@ -383,7 +383,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 aria-label={`Select ${s.name}`}
                 style={TALLY_INPUT_HIDDEN}
               />
-              <span aria-hidden="true" style={{ width:14, height:14, flexShrink:0, display:'inline-flex', alignItems:'center', justifyContent:'center', border:`1px solid ${selected ? GOLD : BORDER}`, color:GOLD, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:800, lineHeight:1, opacity: active ? 1 : 0.5 }}>{selected ? '✓' : ''}</span>
+              <span aria-hidden="true" style={{ width:18, height:18, boxSizing:'border-box', flexShrink:0, display:'inline-flex', alignItems:'center', justifyContent:'center', border:`1px solid ${selected ? 'var(--oc-ink-deepest)' : 'var(--oc-btn-border)'}`, background: selected ? 'var(--oc-ink-deepest)' : 'transparent', color:'var(--sem-page-bg)', fontSize:chromeFontSize(FS.xs, mobile), fontWeight:800, lineHeight:1, opacity: active ? 1 : 0.5 }}>{selected ? '✓' : ''}</span>
             </label>
           </td>
         )}

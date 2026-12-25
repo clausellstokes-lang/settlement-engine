@@ -38,17 +38,6 @@ export function ModeSelector({ mode, onModeChange, large = false, plain = false 
       flexWrap: 'wrap',
       padding: large ? `${SP.xxl}px 0` : `${SP.sm}px 0`,
     }}>
-      {/* Keyboard focus must be perceivable in its own right, not only via the
-          JS onFocus handler that mirrors hover. This encodes focus in two
-          channels — a solid outline AND a gold ring — independent of pointer
-          state, so it survives even if the hover-mirroring handlers are skipped. */}
-      <style>{`
-        .sf-mode-card:focus-visible {
-          outline: 2px solid ${GOLD};
-          outline-offset: 2px;
-          box-shadow: 0 0 0 4px ${GOLD_BG};
-        }
-      `}</style>
       {modes.map(({ id, label, desc }) => {
         const active = mode === id;
         return (

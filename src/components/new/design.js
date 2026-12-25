@@ -6,14 +6,14 @@ export const C = {
   textPrimary: INK, textSecond: SECOND, textMuted: MUTED,
   gold: GOLD, goldBright: GOLD_B, goldBg: GOLD_BG,
   border: BORDER2, borderLight: '#ede3cc', borderDark: BORDER,
-  safe:     { bg:'#faf8f4', border:'#e0d0b0', accent:'#1c1409', text:'#1c1409' },
+  safe:     { bg:'#faf8f4', border:'#e0d0b0', accent:'#1b1408', text:'#1b1408' },
   moderate: { bg:'#fdf8e8', border:'#e0c860', accent:'#8a7a10', text:'#4a3a10' },
   unsafe:   { bg:'#fdf4e8', border:'#e0b880', accent:'#a0580a', text:'#5a3010' },
   danger:   { bg:'#fdf0e8', border:'#e8b0a0', accent:'#a03010', text:'#5a1a10' },
   critical: { bg:'#fdf4f4', border:'#e8b0b0', accent:'#8b1a1a', text:'#5a1a1a' },
   minor: '#8b5a2a', major: '#a0762a', catastrophic: '#8b1a1a',
   government: '#2a3a7a', military: '#8b1a1a', economy: '#a0762a',
-  religious:  '#1c1409', magic: '#5a2a8a', criminal: '#4a1a4a', other: '#5a4a2a',
+  religious:  '#1b1408', magic: '#5a2a8a', criminal: '#4a1a4a', other: '#5a4a2a',
 };
 
 // ⚠ `thorp` READS AS "Thorpe" ON EVERY READER-FACING SURFACE (ODQ §934.63 F14). The

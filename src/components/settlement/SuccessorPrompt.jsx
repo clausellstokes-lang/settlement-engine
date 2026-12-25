@@ -217,7 +217,7 @@ export default function SuccessorPrompt() {
 
 const overlayStyle = {
   position: 'fixed', inset: 0,
-  background: 'rgba(28,20,9,0.5)',
+  background: 'rgba(27,20,8,0.5)',
   display: 'flex', alignItems: 'center', justifyContent: 'center',
   zIndex: 1000,
 };

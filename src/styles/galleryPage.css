@@ -48,7 +48,7 @@
 .sg .sg-filters details[open] > summary::after { content: '▾'; }
 .sg .gx-cap { text-transform: capitalize; }
 .sg .gx-count { margin: 0 0 var(--space-4); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
-.sg .gx-count:focus { outline: 2px solid var(--sf-focus); outline-offset: 2px; }
+.sg .gx-count:focus { outline: 3px solid var(--sf-focus); outline-offset: 2px; }
 .sg .gx-results { min-width: 0; }
 .sg .gx-results .sg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-7); } /* no box parts the listings: rows 48 px, columns 32 px (GALLERY 12) */
 .sg .gx-results .sg-notice { max-width: none; }
