@@ -430,3 +430,50 @@
 - 18. WHAT FOLLOWS: points 7 to 9 back into one copy; the two samples; the reds settled once; the tip named to DIAL 5 to 7 and JOIN 1; one early
   run; then point 12; then the join's close, the signatures, the day's commit and request 75 with the one full run. The opening is not
   before 2026-12-27; the owner is told the day once everything is measured.
+
+## AC-11 (01:35 UTC, 2026-12-25). The hand-over to the twenty-seventh chair: one tip with everything joined, six paused lanes, what is left in order
+
+- 1. WHY THIS ENTRY. At about 01:30 UTC the owner asked for the stop: "start pausing everything now and preparing for another account to take
+  over". Nothing new was begun after it. Every builder is stopped, every piece of work is committed on its lane and pushed. The private
+  papers of this chair go to the owner as one zip; the owner hands it to the next chair with an opening message.
+- 2. THE TIP is `lane/coherence-2026-12-24` = e604dbd5d4 (the same commit as `lane/join-6-2026-12-24`). In it, joined since AC-10: ranks, ties,
+  unity and no ages; the two new change pages; one account of goods and services with a price word on Services alone; the first and second
+  round of coherence cures; the words of rows 1899 to 2702; the Chronicle with every change told by its lines; Versions in its new form;
+  the Library's lines with their picture, "Visit" and a red "Delete"; the messages; the usage counts with their reports; the sign-in
+  buttons with their logos; the About page with "Who we are" and a drawn settlement; the search in a dossier.
+- 3. THE OWNER'S NEWEST WISHES, ON THE TIP. (a) A pull at the top of a page takes the sheet out of the window, ever faster, until the picture
+  behind stands whole; the bookmark goes with the sheet and no longer fades. (b) The bookmark goes up with the first scroll and stops 48 px
+  under the header; the right column of a change page stops at the same height. Both in d39f2321bb. (c) "Visit Cnocby", "Visit Mossgate"
+  and "Visit Black Crag" in place of "Forge your own", on every card, and "Visit Cnocby" on the home page and the About page; each opens that very
+  settlement, the same one for everybody, and saves nothing: e604dbd5d4. ITS CODE IS DONE, ITS TESTS ARE NOT SET; the commit names the files.
+- 4. NOT BUILT YET, the owner's wish of 01:20 UTC: every page that adds or edits something tells on its right side what follows from it. Four of the
+  seven change pages do. The page of a person tells only its own fields and is to tell the ties that come, whether the institution and the
+  power gain or lose, and the ruler where they change; the page of rumours shows only refusals; the page of who an institution backs and the
+  older editing pages are to be looked at.
+- 5. PAUSED LANES, all from the tip's history, all to be read by the chair before they are joined.
+  `lane/cards-true-2026-12-24` = 842fa7229d: what a power's card says under occupiers, without clergy, without armed people, with criminals. The
+  builder ended; a fresh checker was half through.
+  `lane/import-cut-2026-12-24` = 9cb5ab431e: an import taken off no longer comes, whoever needs it goes short to the end of the chain, prices follow,
+  and no new line appears anywhere. The first commit is whole, the second is half done and untested.
+  `lane/guidelines-2026-12-24` = 0ce56033b5: the look half of `docs/BRAND_AND_STYLE.md` held against the real pages, and the few places where the
+  site disagreed with itself. Committed whole; its named tests were half through. The voice half follows point 6.
+  `lane/economics-true-2026-12-25`, `lane/search-words-2026-12-25`, `lane/tonight-2026-12-25`: three cures promised to the owner before the opening. Goods that only
+  pass through want a crossroads, a port or a river AND a trading house, and are drawn; one name for a condition of food; the rank of
+  institutions rings true. The search knows the words players use. "Tonight" carries the crises and the people they touch. Each lane has
+  its page: `docs/chair/2026-12-25/<economics-true, search-words, tonight>/STATE.md`.
+- 6. ONE PASS OVER EVERY TEXT AGAINST THE SIGNS OF MACHINE WRITING: every text of the site and of a settlement has been read once, in 20 families;
+  a second reader has judged fourteen of them. Left to judge: institutions; services and goods; economy and crises; the state in general;
+  history; the place. Then the chair rules, numbers the rows from 2703 and lays them by script. The rows are in the private papers.
+- 7. THE TWELFTH EARLY RUN over 70f48e47b2: most red cases are premises of settlements forged anew and are settled once, after the last change of
+  the forge. Three real causes were cured on the tip: a ring between two pieces of the packed site, two proofs of the server, the first
+  page's sheet. Two are left: "Visit" and "Delete" in the Library are not of one size at 601 px; the foot of the landing's fourth sheet has too long a
+  straight run. Three size ceilings of the build are set anew once, at the close, by the chair: the engine's piece, the data pieces, the
+  worker that forges.
+- 8. AFTER EVERY JOIN: types, strict types and lint; the named tests; the fence of the spies' story, whose number must not move; one build, whose
+  pieces hold no ring.
+- 9. WHAT FOLLOWS, in the owner's order: points 3, 4 and 5; point 6 with the last short wording pass, the Compendium and the Guide; the style guide
+  whole; then the four settlements (Cnocby, Mossgate, Black Crag and the film's village) forged once more with their prose worked over, which
+  WAIT until then; then nothing new is built: everything is joined, the lanes DIAL 5 to 7 record the forge, one full run, its reds cured, the
+  three signatures by the chair, the opening day's page to the owner, request 75, database (205 to 266, no gap), functions, site. After the
+  deploy: the released code cleaned, the recording of a walk through the site, the ties' nudge.
+

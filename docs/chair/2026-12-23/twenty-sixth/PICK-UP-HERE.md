@@ -1,3 +1,34 @@
+# Pick up here: the twenty-sixth chair's last page (01:35 UTC on 2026-12-25)
+
+You are the twenty-seventh chair. Read `docs/OPERATING_STANDARD.md` on master, then the last entry (AC-11) of `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file,
+whole. What is private is in the zip the owner gives you; nothing of it is ever pushed.
+
+## Where everything stands
+
+| What | Branch | State |
+|---|---|---|
+| THE TIP: everything joined | `lane/coherence-2026-12-24` (= `lane/join-6-2026-12-24`, e604dbd5d4) | go on from here; the tests of the last commit are not set (AC-11 point 3) |
+| The powers' cards, second round | `lane/cards-true-2026-12-24` | built; read it, join it |
+| An import taken off | `lane/import-cut-2026-12-24` | first commit whole, second half done |
+| The style guide's look half and the site's own disagreements | `lane/guidelines-2026-12-24` | built; finish its tests, look at the pages, join it |
+| The Economics page rings true | `lane/economics-true-2026-12-25` | paused; its STATE file |
+| The search knows the players' words | `lane/search-words-2026-12-25` | paused; its STATE file |
+| "Tonight" with the crises and their people | `lane/tonight-2026-12-25` | paused; its STATE file |
+| Every text against the signs of machine writing | none yet; the rows are private | read once whole, fourteen of 20 families judged |
+| The recording, three parts | `lane/dial-5-2026-12-23`, `lane/dial-6-2026-12-23`, `lane/dial-7-2026-12-23` (page `seats/SEATS-DIAL-5-TO-7.txt`) | wait for the forge's last change |
+| The three samples to visit | `lane/visit-2026-12-23` (page `seats/SEAT-VISIT.txt`) | HELD until the words and the forge stand; its first point ("Visit" opens that very settlement) is now on the tip |
+| The checking branch for early runs | the branch your own environment names | from the clone, after the three gates |
+| The release's head (merge request 75, open, a draft) | `lane/join-2026-11-14` | takes the finished copy at the very end |
+
+## In this order
+
+AC-11 point 9. No pull request is opened; request 75 is the only one. Never master, never forced, never past the hooks. No session touches the live
+database or the live site; that is the opening day's work, on the owner's own computer.
+
+The page as it stood before this one (03:46 UTC on 2026-12-24) follows, for the older lanes.
+
+---
+
 # Pick up here: the twenty-sixth chair's page (03:46 UTC on 2026-12-24)
 
 Read `docs/OPERATING_STANDARD.md` on master, then `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file, its last entry (AC-10) first, then AC-9 to AC-6. The
