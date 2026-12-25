@@ -7998,7 +7998,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           5,
           6
         ],
-        "readsCount": 4,
+        "readsCount": 3,
         "attach": []
       }
     }

@@ -79,6 +79,7 @@ describe('textOf', () => {
     // 293 -> 301 (CULTURES WIRE, 2026-12-22): the West- and the East-African-inspired arrival lines join, four declared rows each.
     // 301 -> 303 (DIAL 2, 2026-12-23, the chair's cure d): the twins of the faith key's two pilgrim lines under a siege join.
     // RE-AIMED 2026-12-25: 303 -> 311, counted at each commit: 307 at 42af2fc9e, 308 at 0049962a9, 310 at c2b45fb3c, 308 at 5645ad2bd, 311 at 6b022ba5f (a siege's twins, the herbs and the herds)
-    expect(rows.filter((r) => typeof r === 'object').length).toBe(311);
+    // 311 -> 316 (round 1, magic, 2026-12-25): the five twins of the arcane lines that say much magic, or name who works it
+    expect(rows.filter((r) => typeof r === 'object').length).toBe(316);
   });
 });

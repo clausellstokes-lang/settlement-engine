@@ -30,7 +30,7 @@ Members the list had missed, cured with their class:
 - 3: a scene saved before says "the air prickles" where little magic is at hand: at the print that line gives way to another of its own
   table (arrivalSceneShown.js, read by the page, the summary, the print and the editing page).
 - 4: "Magic carries real weight" and its siblings spoke in a place with one hedge wizard: they ask for much magic at hand (economyStateProse.js,
-  incomeWeightPoolKey). An arrival line about magic worked "inside its own houses" asks for somebody who works it (arrivalProse.js).
+  weighsHere). An arrival line about magic worked "inside its own houses" asks for somebody who works it (arrivalProse.js).
 - 1: the thieves of a town did business with "its mages" where one person works magic (DS-ECO-6, arcaneBlackMarket 3).
 - The page and the print now say a kind of crime through one reader (crimeKindsShown.js, crimeLineShown).
 
@@ -52,6 +52,10 @@ Left, with the reason:
 10. "A visitor after arcane goods finds them here more easily than they should: the town's thieves do business with whoever works magic." [DS-ECO-6, arcaneBlackMarket 3]
 
 11. "No sign in {name} offers enchanting by the hour." [an arrival line where nobody works magic; arrivalProse.js, the first half of the line beside it]
+12. "A single sign offers enchanting by the hour." [an arrival line where magic is worked and there is not much of it; arrivalProse.js, as 13 to 15]
+13. "Now and then a window lights up in a colour no lamp gives."
+14. "Somebody has scrubbed a chalked circle off the ground, and you can still see where it was."
+15. "Talk stops for a moment when somebody mentions a spell."
 
 ## What my lane moves
 
