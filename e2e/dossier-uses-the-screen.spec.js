@@ -132,7 +132,14 @@ for (const width of [1024, 1440, 2560]) {
     await page.getByRole('button', { name: 'Edit the arrival scene', exact: true }).click();
     await expect(page.locator('.ek-page__heading')).toHaveText('Arrival scene');
     await settle(page);
-    expect(await page.evaluate(shortLines, PAGE), 'a line that ends short').toEqual([]);
+    // "What changes" stands in the right column from the first moment (the order of 2026-12-25) and stays in view as one scrolls: a line may end at
+    // that column, a gap before it, and nowhere sooner
+    const room = await page.evaluate(() => {
+      const [text, side] = document.querySelector('.ek-page__body').children;
+      return side?.innerText.trim() && side.getBoundingClientRect().top < text.getBoundingClientRect().bottom && side.getBoundingClientRect().left > text.getBoundingClientRect().right
+        ? side.getBoundingClientRect().right - text.getBoundingClientRect().right : 0;
+    });
+    expect((await page.evaluate(shortLines, PAGE)).filter((l) => l.free - l.w > room + 4), 'a line that ends short').toEqual([]);
     const words = page.locator('.ek-field__words').first();
     const whole = await words.evaluate((el) => el.getBoundingClientRect().width);
     // a name is looked for: the names found stand beside the words, on the paper
@@ -150,7 +157,7 @@ for (const width of [1024, 1440, 2560]) {
     expect(lay.sideways).toBeLessThanOrEqual(0);
     await page.keyboard.press('Escape');
     await expect(found).toHaveCount(0);
-    expect(await words.evaluate((el) => el.getBoundingClientRect().width), 'the words take the line back').toBeCloseTo(whole, 0);
+    expect(await words.evaluate((el) => el.getBoundingClientRect().width), 'the words stand as they stood').toBeCloseTo(whole, 0);
   });
   test(`an NPC's page at ${width}: each field runs to the column that tells what changes, and does not move as names are found`, async ({ page }) => {
     test.setTimeout(120_000);
