@@ -128,7 +128,8 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
       expect(beside(hide(s, 'criminal'), {}), 'another power of the trade is shown').toBe(`Unstable${after}`);
       for (const read of [stabilityBandOf, stabilityPoolKey]) expect(read(order(hide(s, 'criminal')))).toBe(read(s.powerStructure.stability));
     }
-    const seated = forged(423, { priorityCriminal: 95 });
+    // RE-KEYED 2026-12-25: 423 -> 9, the lowest with the criminals in the seat
+    const seated = forged(9, { priorityCriminal: 95 });
     expect([seated.powerStructure.seat.kind, order({ ...seated, powerStructure: { ...seated.powerStructure, stability: 'Unstable \u2014 criminal governance; monsters on the roads' } })]).toEqual(['criminal', 'Unstable; monsters on the roads']);
   });
 
@@ -165,8 +166,8 @@ describe('what a town says by a hidden power, on the reader\'s face', () => {
   });
 
   it('no line on the safety of a town names a hidden power; its other sentences stand', () => {
-    // RE-KEYED 2026-12-25: 134 -> 2, the lowest whose safety line speaks of the foothold; the forge was changed on purpose since and the towns moved
-    const s = forged(2, { settType: 'village', priorityEconomy: 95, selectedStressesRandom: false });
+    // RE-KEYED 2026-12-25: village 134 -> city 5, the lowest city whose safety line speaks of the foothold beside a criminal power; no village of 300 holds both now
+    const s = forged(5, { settType: 'city', priorityEconomy: 95, selectedStressesRandom: false });
     const line = (town) => pageOf(town).economicState.safetyProfile.safetyDesc;
     expect(line(s), 'positive control').toContain('organized crime has a limited foothold.');
     expect(line(hide(s, 'criminal'))).toBe(line(s).split(/(?<=[.]) /).filter((t) => !t.includes('organized crime')).join(' '));

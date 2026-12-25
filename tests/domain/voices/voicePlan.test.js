@@ -38,7 +38,7 @@ const TOWNS = Object.freeze([
 ]);
 /** Towns whose case is about a power of the seat law before the grid's (a government as a power, a seat split between two powers,
  *  a crisis's own body): each is born under that law. */
-const OLDER_LAW = new Set(['dp-city-23', 'dp-city-34', 'dp-hamlet-147', 'dp-hamlet-179', 'dp-thorp-110', 'dp-thorp-17', 'dp-thorp-320', 'dp-thorp-70', 'dp-thorp-95', 'dp-town-27', 'dp-town-42', 'dp-town-533', 'dp-town-60', 'dp-village-120', 'dp-village-4', 'dp-village-55', 'dp-village-68', 'dp-village-8', 'dp-village-83']);
+const OLDER_LAW = new Set(['dp-city-23', 'dp-city-34', 'dp-hamlet-147', 'dp-hamlet-179', 'dp-thorp-110', 'dp-thorp-17', 'dp-thorp-320', 'dp-thorp-70', 'dp-thorp-95', 'dp-town-42', 'dp-town-467', 'dp-town-2', 'dp-village-119', 'dp-village-120', 'dp-village-60', 'dp-village-4', 'dp-village-55', 'dp-village-68', 'dp-village-83']);
 /** @param {string} seed */ const lawOf = (seed) => (OLDER_LAW.has(seed) ? { _seatLawVersion: 2 } : {});
 /** @type {Map<string, Record<string, any>>} */ const born = new Map();
 
@@ -282,6 +282,7 @@ describe('the chair\'s ruling V-2: the cause of a crisis never voices it as one 
 
   // 2026-12-23 (3d544685b9, how a place is ruled): dp-village-98 shows the case under today's law and no longer under the older one: the Elders lose,
   // were the Elder Council, the target the same card; the instigator is the ale house's keeper, was the charter hall's, the gaining Merchants' one member
+  // RE-KEYED 2026-12-25: the same place and target; its instigator is the New Faith's now, was the ale house's keeper of the Merchants: another crisis stands there
   it('V-4 (C) narrows it: dp-village-98\'s target, the peat cutter of the Elders (which LOSE), is no cause; the instigator\'s own power is', () => {
     const s = generateBorn('dp-village-98', 'village');
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
@@ -290,7 +291,7 @@ describe('the chair\'s ruling V-2: the cause of a crisis never voices it as one 
     expect(c.stakes.filter((k) => k.stake === 'loses').map((k) => k.factionId), 'the Elders lose').toEqual(['Elders']);
     expect(s.npcs.find((n) => n.id === 'npc_peat_cutter').memberships.map((m) => m.power), 'the target is of the loser').toContain('Elders');
     expect(card.exclude.has('npc_peat_cutter'), 'the target of the losing Elders').toBe(false);
-    expect(card.exclude.has('npc_ale_house'), 'the instigator, of the Merchants that gain').toBe(true);
+    expect(card.exclude.has('npc_power_the_new_faith'), 'the instigator, of the New Faith that gains').toBe(true);
     expect([...card.exclude].sort()).toEqual([...causeOf(s, c)].sort());
   });
 
@@ -678,8 +679,9 @@ describe('V-9 (10): where the ruling power holds the seat of another named power
       expect(seen, `${seed}: a seat card speaks`).toBeGreaterThan(0);
     });
   }
-  it('C dp-village-8: a governed-side line on the seat\'s card is never signed by one of the seat', () => {
-    const plan = voicePlanOf(generateBorn('dp-village-8', 'village'), { audience: OWNER_AUDIENCE });
+  // RE-KEYED 2026-12-25: dp-village-8 -> -119, the next village with a split seat on which a governed-side line is said (after -4, held above)
+  it('C dp-village-119: a governed-side line on the seat\'s card is never signed by one of the seat', () => {
+    const plan = voicePlanOf(generateBorn('dp-village-119', 'village'), { audience: OWNER_AUDIENCE });
     const ctx = /** @type {any} */ (plan.cards).context;
     let seen = 0;
     for (const c of plan.cards.filter((x) => x.kind === 'power' && ctx.seatNames.has(x.power))) {
@@ -786,7 +788,8 @@ describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the sea
   // the reader's two pages: "Nobody at Koltun has moved against the Guild Council…" beside "People hope the losing side is
   // treated kindly when it's over." (C dp-town-60); the seat "holds because no rival yet outweighs" it beside "Nothing gets
   // decided while they fight over the seat, and trade waits." (V dp-city-40)
-  for (const [seed, settType, extra] of /** @type {const} */ ([['dp-town-60', 'town', {}], ['dp-city-40', 'city', V_CITY]])) {
+  // RE-KEYED 2026-12-25: dp-town-60 -> dp-town-2, the lowest town whose Holding seat is doubted by no flag
+  for (const [seed, settType, extra] of /** @type {const} */ ([['dp-town-2', 'town', {}], ['dp-city-40', 'city', V_CITY]])) {
     it(`${seed}: a Holding seat's cards are seat-secure, and print neither a contest under way nor a denial of any rival`, () => {
       const plan = voicePlanOf(generateBorn(seed, settType, extra), { audience: OWNER_AUDIENCE });
       const ctx = /** @type {any} */ (plan.cards).context;
@@ -806,8 +809,9 @@ describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the sea
   }
   // R3-4 (READER VOICES 3 FINAL, the chair's 00:10 UTC 2026-11-30 ruling (1)): rules of the delta no case held, each its own
   const seatCardsOf = (/** @type {any} */ plan) => plan.cards.filter((/** @type {any} */ c) => c.kind === 'power' && plan.cards.context.seatNames.has(c.power));
-  it('a Contested seat draws seat-contested (C dp-town-27; V dp-town-42, a split seat, on both rows)', () => {
-    const failures = collectSeedFailures(/** @type {const} */ ([['dp-town-27', 'town', {}, 1], ['dp-town-42', 'town', V_CITY, 2]]), ([seed, settType, extra, rows]) => {
+  // RE-KEYED 2026-12-25: dp-town-27 -> dp-village-60, the lowest place of C whose one Contested seat no flag doubts (no town of 400 and no city of 300 has one)
+  it('a Contested seat draws seat-contested (C dp-village-60; V dp-town-42, a split seat, on both rows)', () => {
+    const failures = collectSeedFailures(/** @type {const} */ ([['dp-village-60', 'village', {}, 1], ['dp-town-42', 'town', V_CITY, 2]]), ([seed, settType, extra, rows]) => {
       const seats = seatCardsOf(voicePlanOf(generateBorn(seed, settType, extra), { audience: OWNER_AUDIENCE }));
       expect(seats.length, `${seed}: the seat's rows`).toBe(rows);
       for (const c of seats) {
@@ -822,8 +826,9 @@ describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the sea
   // (Tolerated, 46; the first found by search from dp-town-0 on); the premise and every assertion are kept.
   // re-keyed 2026-12-23 (3d544685b9): dp-town-405's seat is not Critical now; dp-town-533 (Tolerated, 53) is the first found by the
   // same search whose seat is held (dp-town-25's and -504's stand empty); it is a split seat, so the case holds on both its rows
-  it('a Critical seat counts as doubted, where no legitimacy flag says so (C dp-town-533)', () => {
-    const s = generateBorn('dp-town-533', 'town');
+  // RE-KEYED 2026-12-25: dp-town-533 -> -467, the first found by the same search
+  it('a Critical seat counts as doubted, where no legitimacy flag says so (C dp-town-467)', () => {
+    const s = generateBorn('dp-town-467', 'town');
     const legit = /** @type {any} */ (s.powerStructure).publicLegitimacy || {};
     expect([legit.isContested, legit.isLegitimacyCrisis], 'neither flag doubts the seat').toEqual([false, false]);
     const seats = seatCardsOf(voicePlanOf(s, { audience: OWNER_AUDIENCE }));
