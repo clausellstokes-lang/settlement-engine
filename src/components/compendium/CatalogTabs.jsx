@@ -45,13 +45,13 @@ export function TiersTab({ search='' }) {
   const parts = [
     // P19 (2026-12-06): each tier row is its own landing, as each institution row is,
     // so /compendium/tier-village opens on the Village row (searchIndex.js anchors here).
-    { id: 'sizes', head: 'Sizes', rows: CD.tiers.map((t) => ({ key: t.id, id: `tier-${t.id}`, name: sizeName(t), under: `population ${sizePeople(t)}`, text: SIZE_READING[t.id] || '' })) },
-    { id: 'trade-routes', head: 'Trade routes', rows: TRADE_ROUTES.map(([name, text]) => ({ key: name, name, text })) },
+    { id: 'sizes', head: 'Sizes', rows: CD.tiers.map((t) => ({ key: t.id, id: `tier-${t.id}`, name: sizeName(t), under: `population ${sizePeople(t)}`, reading: SIZE_READING[t.id] || '' })) },
+    { id: 'trade-routes', head: 'Trade routes', rows: TRADE_ROUTES.map(([name, reading]) => ({ key: name, name, reading })) },
     { id: 'threat', head: 'Regional threat', note: 'How dangerous the country around a settlement is. More danger makes walls, a militia and a siege more likely.',
-      rows: THREATS.map(([name, text]) => ({ key: name, name, text })) },
+      rows: THREATS.map(([name, reading]) => ({ key: name, name, reading })) },
     { id: 'terrain', head: 'Terrain', note: 'Terrain shapes which resources lie near, which institutions are likely, and how much food must be brought in.',
-      rows: orderByName(CD.terrain, landName).map((t) => ({ key: t.id, name: landName(t), text: t.reading })) },
-  ].map((k) => ({ ...k, rows: k.rows.filter((r) => holds(k.head) || holds(`${r.name}${r.under || ''}${r.text}`)) }))
+      rows: orderByName(CD.terrain, landName).map((t) => ({ key: t.id, name: landName(t), reading: t.reading })) },
+  ].map((k) => ({ ...k, rows: k.rows.filter((r) => holds(k.head) || holds(`${r.name}${r.under || ''}${r.reading}`)) }))
     .filter((k) => k.rows.length || holds(`${k.head}${k.note || ''}`));
   return <>
     <div id="tiers" className="sg-prose cx-note"><p>A settlement’s size sets its population and which institutions it can have.</p></div>
@@ -63,7 +63,7 @@ export function TiersTab({ search='' }) {
         {k.rows.length > 0 && (
           <dl className="sg-fields cx-side">
             {k.rows.map((r) => (
-              <div key={r.key} id={r.id}><dt>{r.name}{r.under && <span className="cx-pop">{r.under}</span>}</dt><dd>{r.text}</dd></div>))}
+              <div key={r.key} id={r.id}><dt>{r.name}{r.under && <span className="cx-pop">{r.under}</span>}</dt><dd>{r.reading}</dd></div>))}
           </dl>)}
       </section>))}
   </>;

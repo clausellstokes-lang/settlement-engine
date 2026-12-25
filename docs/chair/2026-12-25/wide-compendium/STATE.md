@@ -30,7 +30,11 @@ Red on the base as well, by name and figure, and not of these pages:
   case asks 150. The same figures at 95145dedf6. It came with the one wide paper (siteWash.css and the outlines): for whoever holds the wash.
 - tests/design/siteGrammarSheet.test.js (two cases of the old widths), tests/config/viewGrounds.test.js, tests/components/washWrapper.test.jsx
   (the legal pages): the pages' own lanes. lane/wide-text-2026-12-25 has the first two set.
-- The walkers of tests/lint, tests/copy, tests/docs and tests/design, first half: the same names fail as on the base. The second half is running.
+- The walkers of tests/lint, tests/copy, tests/docs and tests/design: many fail on the base. Compared here: the first half by name (the same
+  cases); of the second half the 25 files that could read these pages, message by message (the same). Not compared: the rest of the second
+  half, engine and prose registers; none of their messages names a file of this lane.
+- e2e/compendium-hash-fold.spec.js, "a fresh load": can run out of its 5 seconds as the first test on a cold dev server. The row opens as
+  soon as it is drawn, on the base and here, also on a processor slowed 15 times; 16 of 16 on a warm server.
 Cured on the way: tests/design/routeSheetFloors.test.js, red on the base, reads a size that grows with the paper (tests/helpers/sheetReader.js).
 
 ## For the merge
