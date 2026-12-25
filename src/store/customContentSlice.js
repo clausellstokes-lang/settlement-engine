@@ -19,6 +19,7 @@ import {
   VANILLA_CONTENT_ENVIRONMENT,
   VANILLA_ENVIRONMENT_REVISION_ID,
 } from '../domain/content/contentEnvironmentDefaults.js';
+import { loadOnce } from '../lib/loadOnce.js';
 
 const LOCAL_KEY = 'sf_custom_content';
 const LOCAL_KEY_PREFIX = 'sf_custom_content:';
@@ -96,15 +97,9 @@ function emptyContent() {
   );
 }
 
-/** @type {Promise<typeof import('./customContentSliceRuntime.js')>|null} */
-let runtimePromise = null;
-
-function loadRuntime() {
-  if (!runtimePromise) {
-    runtimePromise = import('./customContentSliceRuntime.js');
-  }
-  return runtimePromise;
-}
+/** The runtime once it has been loaded. @type {typeof import('./customContentSliceRuntime.js')|null} */
+let runtime = null;
+const loadRuntime = loadOnce(() => import('./customContentSliceRuntime.js').then((module) => { runtime = module; return module; }));
 
 /**
  * Invoke one deferred action through the memoized per-module runtime.
@@ -251,15 +246,7 @@ export const createCustomContentSlice = (set, get) => {
       });
       // Resolution entries are owner-keyed and immutable. The deferred runtime
       // clears its memo only if it was loaded; no eager import is needed.
-      runtimePromise
-        ?.then(module => {
-          module.clearCustomContentRuntimeCaches?.();
-        })
-        .catch(() => {
-          // The initiating action already owns/report its chunk-load failure.
-          // Account reset must remain synchronous and cannot create a second
-          // unhandled rejection while clearing optional runtime caches.
-        });
+      runtime?.clearCustomContentRuntimeCaches?.();
     },
   };
 };

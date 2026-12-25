@@ -185,6 +185,8 @@ export default defineConfig({
       env: {
         VITE_ENGINE_REMOTE: 'true',
         VITE_ENGINE_GENERATE_URL: FLAGGED_ENGINE_URL,
+        // where this client sends its crash reports: caught and read by e2e/broken-settlement-told.spec.js
+        VITE_ERROR_REPORT_URL: `${FLAGGED_URL}/reported`,
       },
     },
     {

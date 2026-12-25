@@ -21,7 +21,7 @@ export async function updateSharedPage(settlementId) {
   // the copy readers were served may hold a cover the new one does not: it leaves (MEND 1 (I))
   return lettingCoversGo(settlementId, async () => {
     const { data, error } = await supabase.rpc('update_shared_page', { target_id: settlementId });
-    if (error) throw new Error(error.message || 'Could not update the shared page');
+    if (error) throw new Error(error.message || 'Could not update the shared page', { cause: error });
     return data;
   });
 }

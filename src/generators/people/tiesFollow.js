@@ -177,7 +177,9 @@ export function tiesFollow(settlement, people, ties, { own = new Set() } = {}) {
     // a tie between the same two of the same kind keeps its order of the two names
     const twin = others.find((t) => t.archetypeKey === key);
     const twinFirst = twin ? String(isTurned(twin) ? twin.to : twin.from) : null;
-    const variant = twinFirst !== null && twinFirst !== String(tie.from) ? REVERSED_TIE + index : index;
+    // a tie that stands as this rule left it keeps its line: what others have come to say since moves no word of it
+    const stands = madeAs.has(String(tie.id)) && ties[i].archetypeKey === key && lines.includes(tieIndexOf(Number(ties[i].proseVariant)));
+    const variant = stands ? Number(ties[i].proseVariant) : twinFirst !== null && twinFirst !== String(tie.from) ? REVERSED_TIE + index : index;
     next[i] = as(tie, key, strengthsOf(key)[rung], inOrder(tie, key, variant));
     kept.push({ ...madeOf(tie), now: standsAs(next[i]) });
     count(key, 1);

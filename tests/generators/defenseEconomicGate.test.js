@@ -301,8 +301,8 @@ describe('the gates have a consumer: readiness rows carry funding notes', () => 
 
   test('an underfunded gate annotates its row; fully funded rows stay silent', () => {
     const poorRows = deriveDefenseReadiness(withProfile({ priorityEconomy: 10, prosperity: 'Struggling', institutions: FUNDED_DEFENSES }));
-    expect(poorRows.find(r => r.label === 'Invasion & War').fundingNote).toMatch(/^Money is short: .+ gets? \d+% of (?:its|their) upkeep\.$/);
-    expect(poorRows.find(r => r.label === 'Internal Security').fundingNote).toMatch(/^Money is short: keeping order gets \d+% of what it needs\.$/);
+    expect(poorRows.find(r => r.label === 'Invasion & War').fundingNote).toMatch(/^The .+ gets? \d+% of (?:its|their) upkeep\.$/); // SLIPS (2026-12-25): this place has money for a short crisis, so no line calls its money short
+    expect(poorRows.find(r => r.label === 'Internal Security').fundingNote).toMatch(/^Keeping order gets \d+% of what it needs\.$/);
     const richRows = deriveDefenseReadiness(withProfile({ priorityEconomy: 80, prosperity: 'Prosperous', institutions: FUNDED_DEFENSES }));
     expect(richRows.every(r => r.fundingNote === null)).toBe(true);
   });

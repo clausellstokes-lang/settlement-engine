@@ -72,7 +72,7 @@ const FALSE = [
   // K19: the tank (wells and springs only), the herding life (no herds, no pasture: a coastal port fed by its fish)
   ['r2r-town-7', scope, 'the tank and the bazaar', 'built around the bazaar, in quarters by trade, under temple and guild'],
   ['r2r-village-1', scope, 'the tank and the bazaar', 'built around the bazaar, under the temple'],
-  ['r2r-hamlet-41', scope, 'herding life', 'built on clan lines, held by clan and caravan'],
+  ['r2r-hamlet-41', scope, 'herding life', 'built on clan lines.'], // ROUND 1, wealth (2026-12-25): was "..., held by clan and caravan"; the hamlet earns nothing by passing trade
   ['r2r-thorp-21', scope, 'herding life', 'built on clan lines.'],
   // K20: the brunt's reason, on the cast and in the hook
   ['r2r-thorp-17', cast, 'the only one in the house the crisis hits', 'the only one named here of a power that loses by the crisis'],

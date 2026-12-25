@@ -35,7 +35,8 @@ const ANY_FORCE = Object.freeze(/** @type {const} */ (['garrison', 'militia', 'w
 const PATROL = Object.freeze(/** @type {const} */ (['militia', 'watch']));
 /** @type {ReadonlyArray<{ opens: string, needs: ReadonlyArray<keyof ForceFacts>, twin: string }>} */
 const FORCE_LINES = Object.freeze([
-  { opens: 'Armed patrol of able-bodied residents;', needs: PATROL, twin: NO_PATROL_LINE },
+  { opens: 'Armed patrol of able-bodied residents;', needs: PATROL, twin: NO_PATROL_LINE }, // the line's words in a record born before 2026-12-25
+  { opens: 'Able-bodied residents who take up arms;', needs: PATROL, twin: NO_PATROL_LINE },
   { opens: 'Significant military force for this scale;', needs: ANY_FORCE, twin: NO_FORCE_LINE },
   { opens: 'Significant military presence;', needs: ANY_FORCE, twin: NO_FORCE_LINE },
 ]);

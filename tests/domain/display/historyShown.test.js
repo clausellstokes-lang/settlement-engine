@@ -49,7 +49,7 @@ describe('an old record, its names and sentences put right where they are printe
     expect(h.historicalEvents[2].description).toBe('Common labourers were bitter that the merchants prospered while they fell behind');
     expect(h.currentTensions[1].description).toBe('Common labourers are bitter that the merchants prosper while they fall behind');
     expect(h.currentTensions[0].description).toBe('Newcomers and long-settled residents dislike each other, though it has not come to blows');
-    expect(h.historicalEvents[3].description).toBe(old.history.historicalEvents[3].description);
+    expect(h.historicalEvents[3].description).toBe('Many newcomers settled here, and they and long-settled residents disliked each other, though it did not come to blows'); // the event told, not the years after it (the four points)
   });
   it('the spelling, and a small number in words', () => {
     expect(h.founding.reason).toBe('grew as an agricultural market centre');
@@ -60,7 +60,7 @@ describe('an old record, its names and sentences put right where they are printe
     expect(withHistoryShown(withHistoryShown(old))).toBe(withHistoryShown(old));
     expect(withHistoryShown(JSON.parse(JSON.stringify(withHistoryShown(old)))).history).toEqual(h);
     expect(printRecordOf(old, { audience: 'owner' }).history.historicalEvents[0].name).toBe('The Plague');
-    const plain = town({ historicalEvents: [event({})] });
+    const plain = town({ historicalEvents: [event({ description: 'Whole families moved in' })] }); // a line no table holds
     expect(withHistoryShown(plain)).toBe(plain);
   });
   it('a line the maker wrote is never touched', () => {

@@ -77,6 +77,12 @@ function crisisApartOf(settlement) {
   return nouns.length ? { standing, shown, nouns, events } : null;
 }
 
+/**
+ * Whether a crisis in force has lowered the word for prosperity: exactly where the sentence below prints. The atom `lowered by crisis`.
+ * @param {unknown} settlement @returns {boolean}
+ */
+export const loweredByCrisisOf = (settlement) => crisisApartOf(/** @type {Parameters<typeof crisisApartOf>[0]} */ (settlement)) !== null;
+
 /** @param {string[]} nouns @returns {string} "the famine", "the famine and the siege" */
 const theNouns = (nouns) => listOf(nouns.map((n) => `the ${n}`));
 

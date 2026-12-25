@@ -263,7 +263,7 @@ const scaleWords = (bands) => bands.filter((b) => b !== 'absent' && b !== 'extre
  */
 const MAGIC_ROW_LEVELS = Object.freeze([
   { name: 'Availability', reading: `How easy magic is to come by. From hardest to easiest: ${scaleWords(magicAvailabilityBands())}.` },
-  { name: 'Control',      reading: 'Who oversees magic. “Guild” is a great power of mages, “Divided” each institution of magic by itself, and “None” nobody.' },
+  { name: 'Control',      reading: 'Who oversees magic. “Guild” is a great power of mages, “Divided” each institution of magic by itself, “The government” whoever rules here, and “None” nobody.' },
   { name: 'Religion',     reading: 'How the faith here looks on magic. “Outside the faith’s own houses” means that its own houses work magic, and it mistrusts the rest.' },
   { name: 'Risk',         reading: `How dangerous magic is. From least to most: ${scaleWords(magicRiskBands())}.` },
   { name: 'Uses of magic', reading: `How much magic is used in the economy, defence, healing and infrastructure. From least to most: Absent, ${scaleWords(magicRoleBands())}.` },

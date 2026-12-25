@@ -660,7 +660,7 @@ const heldLine = (settlement, faction, desc) => (isMakersWords(settlement, desc)
 /** D-1's reading of the description, before its words are read in the town's culture. @param {unknown} settlement
  * @param {{ isGoverning?: unknown } | null | undefined} faction @param {unknown} text @returns {string} */
 function powerDescClaimShown(settlement, faction, text) {
-  const desc = typeof text === 'string' ? text : '';
+  const desc = typeof text === 'string' ? text.replace(PATROL_BEFORE, 'Able-bodied residents who take up arms;') : '';
   if (!desc || faction?.isGoverning !== true || isMakersWords(settlement, desc)) return desc;
   const line = kindClaimLineOf(desc);
   if (!line) return desc;
@@ -694,5 +694,7 @@ export function claimedKindsOf(desc) {
 export function ofClaimedKind(card, kinds) {
   return !!kinds && kinds.includes(String(/** @type {{ category?: unknown }} */ (card || {}).category));
 }
+/** SLIPS: the power's line in a record born before 2026-12-25 calls a militia that cannot patrol every day an armed patrol; it prints in today's words. */
+const PATROL_BEFORE = /^Armed patrol of able-bodied residents;/;
 import { writtenFor } from '../display/writtenWords.js'; // SAMPLE WORDS: a text written for a power is printed as written
 import { ownLineShown } from '../seat/ownLineHolds.js';

@@ -10,7 +10,7 @@
  *   church) or a wayside shrine: no house with clergy stands on the live roster (r2r-thorp-0, r2r-hamlet-0 under siege,
  *   r2s-famine-thorp-0 in famine). Its guard: r2s-under_siege-village-0, whose own parish church keeps the line.
  * - "The defenders are already paid late…" where no force stands (r2r-thorp-0, r2r-thorp-14): its twin "Money is already
- *   short; a long crisis would empty the reserves." Its guard: r2r-thorp-1, where a force stands and keeps the line.
+ *   short, and nothing is laid by for a long crisis." r2r-thorp-1, where unpaid volunteers stand, prints the twin too.
  * Births in the app's own shape (the census's 720, SECOND-WAVE-CENSUS/births.mjs: the r2r- and r2s- arms).
  */
 import { threatLabelPrinted } from '../../src/domain/display/threatAssessment.js'; // LISTS 2, W3: the page prints the label's own words
@@ -19,6 +19,7 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { DefenseSecurity } from '../../src/pdf/sections/DefenseSecurity.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { orderForceOf } from '../../src/domain/facts/orderForce.js';
 import { forceStands } from '../../src/domain/display/threatAssessment.js';
 import { liveInstitutionNames } from '../../src/domain/facts/institutions.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -85,7 +86,7 @@ const surfaces = (seed) => { const town = birth720(seed); return { town, tab: ta
 
 const CLERGY = 'Clergy dress wounds here';
 const PAID_LATE = 'The defenders are already paid late';
-const TWIN = 'Money is already short; a long crisis would empty the reserves.';
+const TWIN = 'Money is already short, and nothing is laid by for a long crisis.';
 
 describe('the threat assessment speaks of clergy and defenders only where they stand (EXPORTS-B1), on the tab and the PDF', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
@@ -118,8 +119,9 @@ describe('the threat assessment speaks of clergy and defenders only where they s
   // RE-KEYED BY IDENTITY 2026-12-05 (PDF-CURE, the chair's AR-7c): the well-off reader widened by one tier (Comfortable or
   // better), and r2r-thorp-3 and -14 read Comfortable, so their clause is now withheld too; the claim stands on r2r-thorp-9
   // (Poor) and r2r-thorp-31 (Moderate, the tier just below the new edge), the same shape. The assertions are unchanged.
-  test('no defenders paid late where no force stands: the twin prints (r2r-thorp-9, r2r-thorp-31)', () => {
-    const failures = collectSeedFailures(['r2r-thorp-9', 'r2r-thorp-31'], (seed) => {
+  // RE-KEYED 2026-12-25 (ROUND 1, wealth): the reader is one tier wider again (Moderate or better), so r2r-thorp-31 (Moderate) gives way to r2r-thorp-10 (Struggling)
+  test('no defenders paid late where no force stands: the twin prints (r2r-thorp-9, r2r-thorp-10)', () => {
+    const failures = collectSeedFailures(['r2r-thorp-9', 'r2r-thorp-10'], (seed) => {
       const { town, tab, pdf } = surfaces(seed);
       expect(forceStands(town), `${seed} anchored: no force stands`).toBe(false);
       for (const [side, rows] of [['tab', tab], ['pdf', pdf]]) {
@@ -131,10 +133,12 @@ describe('the threat assessment speaks of clergy and defenders only where they s
     expectNoSeedFailures(failures, 'no defenders paid late where no force stands, and the twin prints, on the tab and the PDF');
   }, 180000);
 
-  test('the guard: where a force stands, the defenders paid late keep their line (r2r-thorp-1)', () => {
+  // SLIPS (2026-12-25): r2r-thorp-1's force is a militia of volunteers, whom nobody pays, so they are not paid late either; a paid force keeps
+  // the line (tests/domain/defencePayReadsStanding.test.js)
+  test('volunteers are not paid late: where the force that stands is unpaid, the twin prints (r2r-thorp-1)', () => {
     const { town, tab, pdf } = surfaces('r2r-thorp-1');
     expect(forceStands(town), 'anchored: a force stands').toBe(true);
-    expect(tab['Economic Survival']).toContain(PAID_LATE);
-    expect(pdf['Economic Survival']).toContain(PAID_LATE);
+    expect(orderForceOf(town).paid, 'anchored: nobody in it is paid').toBe(false);
+    for (const rows of [tab, pdf]) expectAbsentWithAnchor(rows['Economic Survival'], PAID_LATE, TWIN, 'r2r-thorp-1');
   }, 120000);
 });

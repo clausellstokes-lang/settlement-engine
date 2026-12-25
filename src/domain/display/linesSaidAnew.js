@@ -36,6 +36,10 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Heads the casters in quiet times, when their place is secure and their spells are wanted.', 'Heads the casters, whose spells are wanted here.'],
   ['Heads the casters, whose spells are in demand in quiet times but whose word counts for little beyond them.', 'Heads the casters, whose spells are in demand but whose word counts for little beyond them.'],
   ['Leads a squad on routine work in quiet times.', 'Leads a squad on routine work.'],
+  // SLIPS defence (164, 186, 208): a commander's limits beside a danger on its way; a crew "never caught" beside real arrests
+  ['Has to argue for every extra hand while nothing threatens, though the place could afford it.', 'Has to argue for every extra hand, though the place could afford it.'],
+  ['Finds it hard to argue for paying hired companies when nothing threatens.', 'Finds it hard to argue for paying hired companies.'],
+  ['A crew that is never caught makes some people curious.', 'A crew that is seldom caught makes some people curious.'],
   ['Nothing is done here until the rest of the council agrees.', 'Nothing large is done here until enough of the council agrees.'],
   ['Has no paid hands, so nothing is done unless the neighbours are willing.', 'Has few paid hands, so nothing large is done unless the neighbours are willing.'],
   ['Has no paid hands to make its word stick, and must win people back one household at a time.', 'Has few paid hands to make its word stick, and must win people back one household at a time.'],
@@ -50,8 +54,6 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['Holds a post under the council, with a quiet daily round.', 'Holds a post under the council, with a daily round to keep.'],
   ['Holds a post of the seat in good years, when there is steady work and coin.', 'Holds a post of the seat, with work enough and coin for it.'],
   ['Commands those under arms, and has to keep idle hands sharp.', 'Commands those under arms, and has to keep them sharp.'],
-  ['Has to argue for every extra hand while nothing threatens, though the place could afford it.', 'Has to argue for every extra hand, though the place could afford it.'],
-  ['Finds it hard to argue for paying hired companies when nothing threatens.', 'Finds it hard to argue for paying hired companies from one season to the next.'],
   ['Discipline slips when nothing happens, however much they drill.', 'Discipline slips whenever the drill does.'],
   ['Runs a smaller house in the trade, and business is steady.', 'Runs a smaller house in the trade, and knows its customers by name.'],
   ['Heads the leading house in the trade, and business is steady.', 'Heads the leading house in the trade, and has a hand in most of the business done.'],
@@ -89,7 +91,7 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
 ]));
 
-const HINT = /rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|ordinary business to settle|in good years|people accept it|has not broken yet|day without trouble|quiet daily round|idle hands|nothing threatens|nothing happens, however|business is steady|secure hold|place is secure|comfortable and hard|nothing troubles people|order is well kept|keeps the poor quiet/;
+const HINT = /is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|ordinary business to settle|in good years|people accept it|has not broken yet|day without trouble|quiet daily round|idle hands|nothing threatens|nothing happens, however|business is steady|secure hold|place is secure|comfortable and hard|nothing troubles people|order is well kept|keeps the poor quiet/;
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
 export function lineSaidAnew(line) {

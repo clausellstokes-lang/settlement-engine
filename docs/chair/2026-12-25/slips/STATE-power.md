@@ -1,6 +1,6 @@
 # SLIPS POWER: the state of the lane
 
-Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b1; that lane is merged in at dbfc1785, d969a7d9, 8bc7919b and 14e1cbe8. The list is `power.md` beside this file (58 pairs).
+Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b1; that lane is merged in at dbfc1785, d969a7d9, 8bc7919b, 14e1cbe8 and d86fb4d2. The list is `power.md` beside this file (58 pairs).
 
 ## What stands
 - ONE STATE OF THE SEAT: `src/domain/seat/seatState.js` (its share and the others', ahead, level or behind, who is at odds with it, whether people argue over who
@@ -208,7 +208,7 @@ People, their place:
 People, their limits:
 82. Few will pay to mend a thing before it breaks.
 83. Has to argue for every extra hand, though the place could afford it.
-84. Finds it hard to argue for paying hired companies from one season to the next.
+84. Finds it hard to argue for paying hired companies. (the joined lane's wording, taken)
 85. Discipline slips whenever the drill does.
 86. There is custom enough here, but others have the pick of it.
 87. Those who come to pray do not always do as they are told.

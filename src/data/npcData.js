@@ -345,7 +345,7 @@ export const NPC_PLOT_HOOKS = {
       disposition: 'cautious',
     },
     {
-      impression: 'Tired, after a long time in the job.',
+      impression: 'Tired, with more work than hours to do it in.',
       disposition: 'cautious',
     },
   ],
@@ -2084,10 +2084,11 @@ export const pairTradeKnown = (a, b) => typeof a?.category === 'string' && typeo
  */
 const voteUnheld = (row, a, b) => {
   if (!Array.isArray(a?.memberships) || !Array.isArray(b?.memberships)) return false;
+  if (outOfSight(a) || (row.votes === 'both' && outOfSight(b))) return true; // a gang holds no seat a vote is cast from
   return row.votes === 'both' ? !sharesPower(a, b) : !sharesPower(a, a);
 };
 const closureFor = (row, a, b) => (row && typeof row === 'object' && typeof row.twin === 'function'
-  && ((row.sharedTrade && pairTradeKnown(a, b) && !pairSharesTrade(a, b)) || (row.votes && voteUnheld(row, a, b))
+  && (tieAskRefused(row, a, b) || (row.votes && voteUnheld(row, a, b))
     || (row.sharedPlace && pairSharesPlaceOf(null, [a, b]) !== true)) ? row.twin : closureOf(row)); // PD1: no place to pass, the twin
 const pairProse = (salt, variants, order = null, debt = false, reserve = []) => ((lines, endsFor) => Object.assign((r, s, variant, force) => {
   // the two in the order the line names them (`pairEnds`, at the file's end): the stored direction (TAIL-TIES-2, T6),
@@ -2502,41 +2503,45 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `Only ${r.name} or ${s.name} can come out ahead. They stay polite about it.`, colour: true },
       { line: (r, s) =>
-        `Whatever ${r.name} gains, ${s.name} has matched within the season.`, colour: true },
+        `Whatever favour ${r.name} wins here, ${s.name} has matched within the season.`, colour: true },
       { line: (r, s) =>
-        `${r.name} and ${s.name} bid for the same contracts, and each keeps count of what the other wins.`, colour: true, sharedTrade: true, // BAR2-PEOPLE-2 (PP3b): a present shared trade; its twin where the pair shares none
+        `${r.name} and ${s.name} bid for the same contracts, and each keeps count of what the other wins.`, colour: true, sharedTrade: true, asks: 'custom', // BAR2-PEOPLE-2 (PP3b): a present shared trade; its twin where the pair shares none
         twin: (r, s) => `${r.name} and ${s.name} want the same things from the same people. Each keeps count of what the other gets.` },
       { line: (r, s) =>
-        `${r.name} and ${s.name} trained together and have competed ever since.`, colour: true },
+        `${r.name} and ${s.name} trained together and have competed ever since.`, colour: true, asks: 'training',
+        twin: (r, s) => `${r.name} and ${s.name} have each been told that the other is the better of the two.` },
       { line: (r, s) =>
-        `${r.name} wants ${s.name}'s position, and ${s.name} would like ${r.name}'s good name.`, colour: true },
+        `${r.name} wants ${s.name}'s position, and ${s.name} would like ${r.name}'s good name.`, colour: true, asks: 'post of the second',
+        twin: (r, s) => `${r.name} envies ${s.name}'s friends, and ${s.name} would like ${r.name}'s good name.` },
       { line: (r, s) =>
-        `Every client ${r.name} wins is one that ${s.name} has lost. They keep a polite distance.`, colour: true, sharedTrade: true, // BAR2-PEOPLE-2 (PP3b)
+        `Every client ${r.name} wins is one that ${s.name} has lost. They keep a polite distance.`, colour: true, sharedTrade: true, asks: 'custom', // BAR2-PEOPLE-2 (PP3b)
         twin: (r, s) => `Every friend ${r.name} wins is one that ${s.name} has lost. They keep a polite distance.` },
       { line: (r, s) =>
         `All year ${r.name} and ${s.name} have been after the same patron's favour.`, colour: true },
     ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
-        `The contest has made both ${r.name} and ${s.name} better, though neither would tell the other.`, colour: true },
+        `Being rivals has made both ${r.name} and ${s.name} better, though neither would tell the other.`, colour: true },
       { line: (r, s) =>
         `${r.name} and ${s.name} were friends before they were rivals, and sometimes still are.`, colour: true },
     ]),
     tension: pairProse('t', [
       { line: (r, s) => `A decision next season will favour either ${r.name} or ${s.name}.`, colour: true },
       { line: (r, s) => `A patron they share means to keep only one of them, ${r.name} or ${s.name}.`, colour: true },
-      { line: (r, s) => `${s.name} is thinking of breaking an unwritten rule of the contest, as ${r.name} already has.`, colour: true },
+      { line: (r, s) => `${s.name} is thinking of breaking an unwritten rule between them, as ${r.name} already has.`, colour: true },
       { line: (r, s) => `${r.name} has hired away ${s.name}'s best assistant. ${s.name} has said nothing about it, to anyone.`, colour: true },
-      { line: (r, s) => `Only ${r.name} or ${s.name} can fill the post that opens at midsummer.`, colour: true },
+      { line: (r, s) => `Only ${r.name} or ${s.name} can fill the post that opens at midsummer.`, colour: true, asks: 'post of either',
+        twin: (r, s) => `At midsummer something they both want will go to ${r.name} or to ${s.name}.` },
       { line: (r, s) =>
-        `${s.name} has been telling clients that ${r.name}'s work is slipping. Two of the clients have repeated it to ${r.name}.`, colour: true },
+        `${s.name} has been telling clients that ${r.name}'s work is slipping. Two of the clients have repeated it to ${r.name}.`, colour: true, asks: 'custom of both',
+        twin: (r, s) => `${s.name} has been telling people that ${r.name} cannot be relied on. Two of them have repeated it to ${r.name}.` },
       { line: (r, s) =>
         `${r.name} and ${s.name} will both put a plan before the next council session, which can take only one.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
-      { line: (r, s) => `${r.name} has learned who cast the single vote that gave ${s.name} the last contract.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
+      { line: (r, s) => `${r.name} has learned who cast the single vote that settled the last question in ${s.name}'s favour.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
     ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} starts work earlier now that ${s.name} has come out ahead three times running.`, colour: true },
       { line: (r, s) =>
-        `${r.name} has not yet found a way to ask for ${s.name}'s help with something outside the contest.`, colour: true },
+        `${r.name} has not yet found a way to ask for ${s.name}'s help with something that has nothing to do with their rivalry.`, colour: true },
     ]),
     type: 'rival',
   },
@@ -2546,12 +2551,13 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `${r.name} made ${s.name}'s career, and ${s.name} rarely says so.`, colour: true },
       { line: (r, s) =>
         `${s.name} rose with ${r.name}'s help but has kept others from climbing the same way.`, colour: true },
-      { line: (r, s) => `${r.name} taught ${s.name} everything, including how to get the better of ${r.name}.`, colour: true },
+      { line: (r, s) => `${r.name} taught ${s.name} everything, including how to get the better of ${r.name}.`, colour: true, asks: 'work',
+        twin: (r, s) => `${r.name} taught ${s.name} most of what ${s.name} knows about people, and how to get the better of ${r.name}.` },
       { line: (r, s) =>
         `As ${r.name}'s apprentice ${s.name} learned the trade and the names worth knowing.`, colour: true, sharedTrade: true, // BAR3-PEOPLE (C22325): a trade taught is a trade shared; its twin where the pair shares none
         twin: (r, s) => `${r.name} taught ${s.name} the customs and the names worth knowing.` },
       { line: (r, s) =>
-        `${s.name} worked at ${r.name}'s side for years, and half of ${s.name}'s clients used to go to ${r.name}.`, colour: true, sharedTrade: true, // BAR3-PEOPLE (C22325)
+        `${s.name} worked at ${r.name}'s side for years, and half of ${s.name}'s clients used to go to ${r.name}.`, colour: true, sharedTrade: true, asks: 'custom', // BAR3-PEOPLE (C22325)
         twin: (r, s) => `${s.name} spent years at ${r.name}'s side. Half of the people ${s.name} deals with came to ${r.name} first.` },
       { line: (r, s) => `Nobody else would vouch for ${s.name}. ${r.name} did, and that is how ${s.name} got a first post.`, colour: true },
       { line: (r, s) =>
@@ -2572,13 +2578,13 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${s.name} now does things ${r.name} would not approve of, and they do not talk about it.`, colour: true },
       { line: (r, s) => `${s.name} is waiting for ${r.name} to call in the one favour that is left.`, colour: true },
       { line: (r, s) => `When somebody asked whether ${s.name} can be trusted, ${r.name} took too long to answer.`, colour: true },
-      { line: (r, s) => `${s.name} has taken on a client ${r.name} turned away on principle.`, colour: true },
+      { line: (r, s) => `${s.name} has agreed to something ${r.name} turned down on principle.`, colour: true },
       { line: (r, s) =>
-        `${s.name} has heard that ${r.name}'s new apprentice is being taught things ${s.name} never was.`, colour: true },
+        `${s.name} has heard that ${r.name}'s new pupil is being taught things ${s.name} never was.`, colour: true },
       { line: (r, s) => `${s.name} corrected ${r.name} in public last month, and was right.`, colour: true },
       { line: (r, s) =>
         `For the first time it is ${r.name} who has asked ${s.name} for a loan.`, colour: true },
-      { line: (r, s) => `${s.name} has begun teaching ${r.name}'s methods as ${s.name}'s own.`, colour: true },
+      { line: (r, s) => `${s.name} has begun giving out ${r.name}'s advice as ${s.name}'s own.`, colour: true },
       { line: (r, s) =>
         `${s.name} has stopped answering ${r.name}'s advice, though ${s.name} still follows most of it.`, colour: true },
     ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
@@ -2636,7 +2642,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       // `needs: ['legal house']` here refuses the tie's whole INDEX (one index picks this tension and its description, "… sit on
       // opposite sides of most questions …", true everywhere), and the pair closure has no town facts to write a twin by: measured,
       // it silenced the description in 49 towns of the fresh 300 and moved the tie. The copy's keeper is no office.
-      { line: (r, s) => `${s.name} has written down what ${r.name} owes and left a sealed copy with a third party.`, colour: true },
+      { line: (r, s) => `${s.name} has written down everything ${r.name} has promised and left a sealed copy with a third party.`, colour: true },
       { line: (r, s) =>
         `${r.name} wants the arrangement with ${s.name} written down and witnessed. ${s.name} would rather keep it a matter of word.`, colour: true },
     ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
@@ -2678,7 +2684,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
     tension: pairProse('t', [
       { line: (r, s) => `Someone else is working to pull ${r.name} and ${s.name} apart.`, colour: true },
       { line: (r, s) => `The threat that brought ${r.name} and ${s.name} together is gone, though nobody says so.`, excludes: ['crisis: threat', 'crisis: wartime'] },
-      { line: (r, s) => `${s.name} has found out about a precaution that ${r.name} took against ${s.name} and meant to keep from ${s.name}.`, colour: true },
+      { line: (r, s) => `${s.name} has found out about a precaution that ${r.name} took and meant to keep quiet. It was against ${s.name}.`, colour: true },
       { line: (r, s) => `${s.name} has been dining with ${r.name}'s rivals. ${r.name} heard about it from a servant.`, colour: true },
       { line: (r, s) =>
         `${r.name} wants to bring a third member into the alliance. ${s.name} thinks the newcomer would take ${s.name}'s place.`, colour: true },
@@ -2707,7 +2713,8 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} have never broken their word to each other, which is rare in this settlement.`, colour: true, trust: 'full' }, // BAR2-PEOPLE (PP4)
       { line: (r, s) =>
-        `${r.name} sends difficult cases to ${s.name}. ${s.name} sends them back solved, without a fee.`, colour: true },
+        `${r.name} sends difficult cases to ${s.name}. ${s.name} sends them back solved, without a fee.`, colour: true, asks: 'work',
+        twin: (r, s) => `${r.name} sends people with hard questions to ${s.name}, and ${s.name} never charges them for the answer.` },
       { line: (r, s) =>
         `${r.name} and ${s.name} have stood on opposite sides of three disputes and praised each other after every one.`, colour: true },
       { line: (r, s) =>
@@ -2722,7 +2729,8 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `${r.name} is being pressed to act against ${s.name}, and has not mentioned it.`, colour: true },
       { line: (r, s) => `${r.name} and ${s.name} still respect each other, but they no longer want the same things.`, colour: true },
       { line: (r, s) => `${r.name} has learned something about ${s.name}'s family that ${s.name} does not know.`, colour: true },
-      { line: (r, s) => `${s.name} has been offered ${r.name}'s post by people who want ${r.name} gone.`, colour: true },
+      { line: (r, s) => `${s.name} has been offered ${r.name}'s post by people who want ${r.name} gone.`, colour: true, asks: 'post of the first',
+        twin: (r, s) => `People who want ${r.name} gone have asked ${s.name} to help them.` },
       { line: (r, s) => `${r.name} has made a mistake that ${s.name} is bound to report. ${s.name} has not reported it.`, colour: true },
       { line: (r, s) =>
         `${r.name} and ${s.name} have been asked to audit each other's accounts, and neither likes it.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
@@ -2750,7 +2758,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${s.name} nursed ${r.name} through a winter fever when no one else would come, and ${r.name} still feels in debt.`, colour: true },
       { line: (r, s) => `${r.name} borrowed ${s.name}'s good name to win a post. ${s.name} has never asked for it back.`, colour: true },
       { line: (r, s) =>
-        `${s.name} once spoke up for ${r.name}, which cost ${s.name} something. ${r.name} has never been asked for anything in return.`, colour: true },
+        `${s.name} once spoke up for ${r.name}, which cost ${s.name} something. ${r.name} was never asked for anything in return until this season.`, colour: true },
     ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name} stood surety for ${r.name} once, and ${r.name} has kept every term since so that ${s.name} would never have to pay.`, colour: true },
@@ -2770,7 +2778,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       // BAR3-PEOPLE (P1, C31676 C44190): the creditor may hold the seat (a monarch, a governor): no ruin is claimed
       { line: (r, s) => `${s.name} has begun to count the debt ${r.name} owes among ${s.name}'s assets, and has had it written down before witnesses.`, colour: true },
       { line: (r, s) =>
-        `${s.name} has asked ${r.name} to speak up for someone else, as ${s.name} once spoke up for ${r.name}.`, colour: true },
+        `${s.name} has now asked ${r.name} to speak up for someone else, as ${s.name} once spoke up for ${r.name}.`, colour: true },
     ], null, true, [ // BAR3-PEOPLE-2 (C35097): debtor first; the pair's one debt; GOALS-1 (GR3): the reserve, reached only past the head
       { line: (r, s) =>
         `${s.name}'s surety for ${r.name} still stands. ${s.name} would like to be released from it.`, colour: true },
@@ -2800,7 +2808,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `${r.name} and ${s.name} will soon be unable to hide that they are family.`, colour: true },
       { line: (r, s) => `A relative has begun to profit from the tie between ${r.name} and ${s.name}.`, colour: true },
       { line: (r, s) => `The family has taken sides in a quarrel between ${r.name} and ${s.name}, and has pleased neither.`, colour: true },
-      { line: (r, s) => `${r.name}'s child wants to marry into ${s.name}'s household. Neither parent has given an answer.`, colour: true },
+      { line: (r, s) => `${s.name} has been asked to settle a quarrel in the family, and ${r.name} does not trust the answer ${s.name} will give.`, colour: true },
       { line: (r, s) =>
         `The family expects ${r.name} to keep the peace now that ${s.name} has gone into business against ${r.name}'s partners.`, colour: true },
       { line: (r, s) =>
@@ -2824,7 +2832,8 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => // BAR4-PEOPLE (P1, C18833; the chair's TI1): a silence needs the two to carry no other tie (5 towns of the 720)
         `${r.name} once testified against ${s.name} in a case. ${s.name} lost a fortune and has not spoken to ${r.name} since.`, contact: 'none', needs: ['lone tie'], trust: 'none' },
       { line: (r, s) =>
-        `${s.name} took the post ${r.name} had been promised. ${r.name} has treated ${s.name} as an enemy from that day.`, colour: true, trust: 'none' },
+        `${s.name} took the post ${r.name} had been promised. ${r.name} has treated ${s.name} as an enemy from that day.`, colour: true, trust: 'none', asks: 'post of the second',
+        twin: (r, s) => `${s.name} got the house ${r.name} had been promised. ${r.name} has treated ${s.name} as an enemy from that day.` },
       { line: (r, s) =>
         `${r.name} and ${s.name} were partners until one of them emptied the shared account. Each says it was the other.`, colour: true, trust: 'none' },
       { line: (r, s) => `${r.name} blames ${s.name} for a death in ${r.name}'s family. ${s.name} has never denied it.`, colour: true, trust: 'none' },
@@ -2839,7 +2848,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `${r.name} has found the document that proves what ${s.name} did, and has kept it locked away.`, colour: true },
       { line: (r, s) =>
         `${r.name} and ${s.name} have been handed the same dispute to settle together. The first meeting is next week.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },  // BAR2-PEOPLE (PP7): no council seat claimed for a card that holds none (70 of 95 ties); text only, the same admission
-      { line: (r, s) => `${s.name}'s child has asked to apprentice with ${r.name}. ${r.name} has not refused.`, colour: true },
+      { line: (r, s) => `Someone of ${s.name}'s household has asked ${r.name} for work. ${r.name} has not refused.`, colour: true },
       { line: (r, s) => `${r.name} has learned that ${s.name} is in debt and could be ruined by one call on a loan.`, colour: true },
     ]),
     type: 'enemy',
@@ -3142,3 +3151,22 @@ function pairEnds(order, debt) {
   };
 }
 import { traitWords } from './people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves
+/**
+ * WHAT A TIE'S LINE ASKS OF THE TWO (`asks` on a row, or `sharedTrade` alone for one work): where they do not bear it, the
+ * row's twin is said. The index, the draw and every other tie are as drawn. The two are in the line's own order. A pair whose
+ * work the cards do not state is not judged. @param {any} row @param {any} a @param {any} b @returns {boolean} the row is refused
+ */
+function tieAskRefused(row, a, b) {
+  const asks = row.asks ?? (row.sharedTrade ? 'work' : null);
+  if (!asks || !workKnown(a) || !workKnown(b)) return false;
+  if (asks === 'custom of both') return !hasCustomers(a) || !hasCustomers(b);
+  if (!sameWork(a, b)) return true;
+  if (asks === 'custom') return !hasCustomers(a) || !hasCustomers(b);
+  if (asks === 'training') return Math.abs(yearsBetween(a, b) ?? 0) > 12;
+  if (asks === 'post of the first') return !holdsPost(a);
+  if (asks === 'post of the second') return !holdsPost(b);
+  return asks === 'post of either' && !(holdsPost(a) && holdsPost(b));
+}
+/** One of a gang, which keeps out of sight and has no seat anybody votes from. @param {any} card */
+const outOfSight = (card) => card?.category === 'criminal';
+import { hasCustomers, holdsPost, sameWork, workKnown, yearsBetween } from './people/workOf.js'; // at the end of the file, so no cited line moves
