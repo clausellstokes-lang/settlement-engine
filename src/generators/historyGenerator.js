@@ -773,10 +773,10 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
     resourceEvents.push({
       name: 'The Iron Dispute',
       description:
-        'Rights to the local iron deposits became the subject of a prolonged dispute between the settlement and a rival lord. The outcome shaped who controls extraction to this day.',
+        'The settlement and a rival lord were in dispute for years over the rights to the iron here. The outcome still decides who may dig for it.',
       lastingEffects: [
-        'Iron production rights still legally contested in some records',
-        'Fortified extraction sites established during the dispute',
+        'The papers still do not agree on who holds the rights to the iron',
+        'Some of the workings were fortified during the dispute',
       ],
       plotHooks: [
         "An old deed to the iron rights has turned up among a dead owner's papers",
@@ -792,14 +792,14 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
     resourceEvents.push({
       name: 'The Great Harvest Compact',
       description:
-        'After years of disputed grain prices, the major farming families and the guilds negotiated a formal compact regulating grain sale and storage. It held for a generation.',
+        'After years of quarrels over the price of grain, the big farming families and the guilds agreed on a compact for selling and storing it, which held for a generation.',
       lastingEffects: [
-        'Grain price regulation persists in modified form',
-        "Compact signatories' families still hold first call on the grain sales",
+        'Some of its rules on the price of grain are still in force',
+        "The families who signed it still have first call on the grain sales",
       ],
       plotHooks: [
         'A clause in the compact entitles certain families to first refusal on grain sales, and in a lean year that clause is worth fighting over', // BAR3-PLACES-3 (C54896): it claimed "the current shortage" in towns whose food record holds none (16 of 19 on the 720); a lean year, never a claim of now (VETOABLE wording)
-        'The original compact was signed under duress; someone wants that history exposed',
+        'The first compact was signed under duress, and someone wants that known',
       ],
       severity: ['minor', 'major'],
       type: 'economic',
@@ -811,10 +811,10 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
     resourceEvents.push({
       name: 'The Great Construction',
       description:
-        defenseFactsOf({ institutions: context?._institutions || [] }).hasWalls ? "A period of ambitious stone construction transformed the settlement's character. Walls, civic buildings, or a cathedral raised from local quarry stone. The quarry workers became a political force." : "A period of ambitious stone construction transformed the settlement's character. Civic buildings or a cathedral raised from local quarry stone. The quarry workers became a political force.", // F1: walls only where they stand
+        defenseFactsOf({ institutions: context?._institutions || [] }).hasWalls ? "For some years the settlement built in local quarry stone on a scale it had never tried: walls, civic buildings, a temple. The quarry workers became a political force." : "For some years the settlement built in local quarry stone on a scale it had never tried: civic buildings and a temple. The quarry workers became a political force.", // F1: walls only where they stand
       lastingEffects: [
-        "Quarrymen's guild retains unusual civic influence",
-        "Architectural legacy of the construction period defines the settlement's visual character",
+        "The quarrymen's guild still has an unusual say in local affairs",
+        "The stone buildings of those years still give the settlement its look",
       ],
       plotHooks: [
         'Something was sealed inside the walls during construction, deliberately',
@@ -842,14 +842,14 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
     resourceEvents.push({
       name: 'The Arcane Incident',
       description:
-        'A catastrophic or transformative event tied to the local ley line concentration occurred, permanently altering a district of the settlement and the lives of its inhabitants.',
+        'Magic from the ley lines that meet here changed one district of the settlement for good, and the lives of the people in it.',
       lastingEffects: [
-        'Affected district retains residual magical effects',
-        'Arcane regulatory body established with unusual local authority',
+        'The district it struck still shows the effects of the magic',
+        'An office to regulate magic was set up, with unusual powers here',
       ],
       plotHooks: [
-        'The incident was caused by deliberate misuse of the node: someone covered it up',
-        'The transformation affected a family lineage in ways that are only now becoming apparent',
+        'Somebody misused the node on purpose, and somebody covered it up',
+        'The change touched one family too, and it is only now beginning to show',
       ],
       severity: ['major', 'catastrophic'],
       type: 'magical',
@@ -1266,7 +1266,7 @@ import { crimeWaveBar, guildSwapBar, isWeightedTrouble, smallPlaceCrimeChance } 
 
 // BAR3-PLACES (H3, 2026-11-15): a trade collapse within five years of the town's age (4 of 88 on the census's 720) failed no
 // trade "the settlement was built upon": it takes the founding twin, draw-free (event, year and every draw unmoved).
-export const TRADE_COLLAPSE_AT_FOUNDING = 'The trade the settlement was founded to serve failed within its first few years, and the wealth it was meant to carry never came';
+export const TRADE_COLLAPSE_AT_FOUNDING = 'The trade the settlement was founded to serve failed within its first few years, and the money it was meant to bring never came';
 /** @param {any} event @param {unknown} templateType @param {number} age */
 export const collapseAtFounding = (event, templateType, age) => { if (event && templateType === 'trade_collapse' && typeof event.yearsAgo === 'number' && event.yearsAgo >= age - 5) event.description = TRADE_COLLAPSE_AT_FOUNDING; return event; };
 import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'; // D4 (RULING G4): at the file's end, so no cited line moves

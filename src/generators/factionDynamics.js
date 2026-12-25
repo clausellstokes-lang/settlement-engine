@@ -361,7 +361,7 @@ export function criminalMilitaryRelation(crim, mil, crimCapture, publicLeg) {
   if (isRebels(mil)) return { pair: [crim.faction, mil.faction], type: 'tense', direction: 'stable', captureState: crimCapture, narrative: opening(`${say(mil)} and ${say(crim)} both keep out of the occupiers' sight, and neither hunts the other.`) };
   if (crimCapture === 'corrupted' || crimCapture === 'capture') {
     type = 'corrupted';
-    narrative = `${say(mil)} and ${say(crim)} have a working arrangement. Patrol routes avoid certain streets. Certain arrests never happen. The rank and file may not know; the command does.`;
+    narrative = `${say(mil)} and ${say(crim)} have a working arrangement: patrols keep out of some streets, and some arrests are never made. Those in command know about it, but the rank and file may not.`;
   } else if (crimCapture === 'equilibrium') {
     type = 'tense';
     // TAIL-POWERS-B: where the row is escalating (contested, or a legitimacy crisis) the line says "yet"
@@ -372,7 +372,7 @@ export function criminalMilitaryRelation(crim, mil, crimCapture, publicLeg) {
     }
   } else {
     type = 'competitive';
-    narrative = `${say(mil)} is hunting ${say(crim)} in earnest and making real arrests; ${say(crim)} knows the streets and the people better, hides, and comes back.`;
+    narrative = `${say(mil)} is making real arrests in the hunt for ${say(crim)}, but ${say(crim)} knows the streets and the people better. Those who go into hiding come back.`;
   }
 
   direction = publicLeg.isContested || publicLeg.isLegitimacyCrisis ? 'escalating' : 'stable';
@@ -486,7 +486,7 @@ export const MERCHANT_CRAFT_VOTE = Object.freeze({
   against: (/** @type {string} */ merchants, /** @type {string} */ craft, /** @type {string} */ landholders) => `${powerNameWithArticle(merchants, true)} and ${powerNameWithArticle(craft)} vote together against ${powerNameWithArticle(landholders)}, then fight over who keeps the profit.`,
   sibling: (/** @type {string} */ merchants, /** @type {string} */ craft) => `${powerNameWithArticle(merchants, true)} and ${powerNameWithArticle(craft)} vote together whenever trade is at stake, then fight over who keeps the profit.`,
   // TAIL-POWERS-B-4 (P31 (3)): the twin where the conflicts hold the pair at HIGH (withConflictRelations)
-  atOdds: (/** @type {string} */ merchants, /** @type {string} */ craft, /** @type {string} */ issue) => `${powerNameWithArticle(merchants, true)} and ${powerNameWithArticle(craft)} are at odds over ${issue}, and fight over who keeps the profit of the trade.`,
+  atOdds: (/** @type {string} */ merchants, /** @type {string} */ craft, /** @type {string} */ issue) => `${powerNameWithArticle(merchants, true)} and ${powerNameWithArticle(craft)} fight over who keeps the profit of the trade, and they are at odds over ${issue}.`,
 });
 
 /** The seat-and-faith row's dependent line (computeFactionRelationships), in either of its seat forms: its parts, for the
@@ -632,10 +632,10 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       // R6 (soak 1000 rung 1, kind 4): the soldiers sentence needs soldiers on the record, a
       // garrison or a hired company (the defence-words check's own reading of the word).
       const soldiersStand = !defenseFacts || defenseFacts.hasGarrison || defenseFacts.hasMercenary;
-      narrative = `${say(mil)} carries out what ${say(gov)} ${verb(gov, 'decides', 'decide')}.${soldiersStand ? ' The soldiers enforce the law; they do not make it.' : ''}`;
+      narrative = `${say(mil)} carries out what ${say(gov)} ${verb(gov, 'decides', 'decide')}.${soldiersStand ? ' The soldiers enforce the law and have no part in making it.' : ''}`;
     } else if (ratio <= 0.85) {
       type = 'symbiotic';
-      narrative = `${say(gov)} ${verb(gov, 'gives', 'give')} the orders and ${say(mil)} carries them out; each needs the other to stay strong.`;
+      narrative = `${say(gov)} ${verb(gov, 'gives', 'give')} the orders and ${say(mil)} carries them out, and both are stronger for it.`;
     } else if (ratio <= 1.2) {
       type = 'tense';
       narrative = `${say(mil)} is now about as strong as ${say(gov)}. The hall asks for ${sayOf(mil)} agreement instead of giving orders, and less and less is decided without it.`;
@@ -644,7 +644,7 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       // R3-CODE-C-2 (ROUND-3-CUT-INCREMENT #pf-591): "makes the decisions that matter" only where the force is the
       // strongest power; beside a stronger one (Religious Authorities 47 to the Guard's 19) the first sentence stands alone.
       const strongest = factions.every((f) => f === mil || (f.power || 0) <= (mil.power || 0));
-      narrative = `${say(mil)} no longer takes orders from ${say(gov)}.${strongest ? ` ${say(gov)} ${verb(gov, 'keeps', 'keep')} the title; ${say(mil)} makes the decisions that matter.` : ''}`;
+      narrative = `${say(mil)} no longer takes orders from ${say(gov)}.${strongest ? ` ${say(gov)} ${verb(gov, 'keeps', 'keep')} the title, but ${say(mil)} decides.` : ''}`;
     }
     // The occupier's row (#1074): its kind from the same bands, never subordinate or symbiotic; its words the crisis's.
     if (occupier) {
@@ -669,11 +669,11 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
     if (ratio >= 1.2) {
       type = 'competitive';
       // TAIL-POWERS-B: under an occupation the occupier orders the levy, so no bargained taxes are said
-      narrative = `Day-to-day trade here is run by ${say(merc)} more than by ${say(gov)}, and taxes are bargained over, not ordered.`;
+      narrative = `Day-to-day trade here is run by ${say(merc)} more than by ${say(gov)}, and taxes are bargained over.`;
       if (stressed('occupied')) narrative = `Day-to-day trade here is run by ${say(merc)} more than by ${say(gov)}.`;
     } else if (ratio >= 0.6) {
       type = 'dependent';
-      narrative = `${say(gov)} ${verb(gov, 'needs', 'need')} the taxes and loans of ${say(merc)}, and ${say(merc)} ${verb(merc, 'needs', 'need')} ${say(gov)} to enforce ${verb(merc, 'its', 'their')} contracts and keep the law. Neither can afford to ruin the other.`;
+      narrative = `${say(gov)} ${verb(gov, 'needs', 'need')} the taxes and loans of ${say(merc)}, and ${say(merc)} ${verb(merc, 'needs', 'need')} ${say(gov)} to enforce ${verb(merc, 'its', 'their')} contracts and uphold the law.`;
     } else {
       type = 'subordinate';
       narrative = `${say(merc)} ${verb(merc, 'works', 'work')} under the rules ${say(gov)} ${verb(gov, 'sets', 'set')}, and ${verb(merc, 'pays', 'pay')} for a hearing in the hall when ${verb(merc, 'it wants', 'they want')} something.`;
@@ -772,10 +772,10 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       narrative = `${say(merc)} and ${say(rel)} want the same households' money: tithes on one side, debts and contracts on the other. Church land exemptions and the church's rules on lending are a standing grievance with the merchants.`;
     } else if (merP > relP * 1.5) {
       type = 'competitive';
-      narrative = `${say(merc)} now ${verb(merc, 'has', 'have')} more money than ${say(rel)} ${verb(rel, 'has', 'have')} sway. Merchants pay for churches, ${!defenseFacts || defenseFacts.hasHospital ? 'hospitals' : 'charities'} and indulgences, and they set the terms.`; // F1: a hospital only where one stands
+      narrative = `${say(merc)} now ${verb(merc, 'has', 'have')} more say here than ${say(rel)} ${verb(rel, 'has', 'have')}. Merchants pay for churches, ${!defenseFacts || defenseFacts.hasHospital ? 'hospitals' : 'charities'} and indulgences, and they set the terms.`; // F1: a hospital only where one stands
     } else {
       type = 'dependent';
-      narrative = `The money of ${say(merc)} pays for the charity of ${say(rel)}, and the charity keeps the poor quiet. Each needs the other, and neither likes it.`;
+      narrative = `The money of ${say(merc)} pays for the charity of ${say(rel)}, and the charity keeps the poor quiet. Neither side likes the arrangement.`;
     }
 
     addRel({ pair: [merc.faction, rel.faction], type, direction: 'stable', narrative });
@@ -799,7 +799,7 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
     narrative = type === 'tense'
       ? `${say(noble)} ${verb(noble, 'holds', 'hold')} old rights ${say(gov)} cannot take away; nothing about land, inheritance or levies gets done without ${verb(noble, 'its', 'their')} agreement.`
       : type === 'dependent'
-      ? `${say(noble)} ${verb(noble, 'lives', 'live')} under the rule of ${say(gov)} but ${verb(noble, 'keeps', 'keep')} enough rights of ${verb(noble, 'its', 'their')} own (${courtSits === false ? 'land, levies' : 'land, courts, levies'}) to bargain, not simply obey.` // FR25 (c): the twin, "courts" struck, where no court sits
+      ? `${say(noble)} ${verb(noble, 'lives', 'live')} under the rule of ${say(gov)} but ${verb(noble, 'keeps', 'keep')} enough rights of ${verb(noble, 'its', 'their')} own (${courtSits === false ? 'land, levies' : 'land, courts, levies'}) to bargain.` // FR25 (c): the twin, "courts" struck, where no court sits
       : `${say(noble)} still ${verb(noble, 'has', 'have')} ${verb(noble, 'its', 'their')} titles, but ${merc && (merc.power || 0) > (noble.power || 0) ? 'merchant money and ' : ''}the hall's offices have taken most of ${verb(noble, 'its', 'their')} power.`; // R3-CODE-C-2 (#pf-90): merchant money only where a merchant power outranks them
 
     if (!(type === 'subordinate' && nobleIsCreditor)) addRel({ pair: [noble.faction, gov.faction], type, direction: 'declining', ratio: Math.round(ratio*100)/100, narrative });
@@ -1012,9 +1012,9 @@ export function trustInTheContest(publicLegitimacy, crises, economicState, defen
 
 /** The levy's quarrel with the merchants, who stay away; the same where their tie with the ruler is settled; and where they rule themselves (2026-12-24: nobody stays away from their own sessions). */
 const LEVY_SENTENCES = Object.freeze(/** @type {const} */ ([
-  'The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.',
+  'The merchants have stopped attending the sessions. Each side behaves as if it had already won.',
   'The merchants have argued against every one of them, and nothing has been settled yet.',
-  'The smaller traders say the rich ones mean to pay the least, and nothing has been settled yet.',
+  'The smaller traders say the rich ones mean to pay the least, so there is no agreement yet.',
 ]));
 
 /**

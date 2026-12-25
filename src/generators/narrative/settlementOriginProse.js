@@ -94,45 +94,45 @@ export const GROUND_PHRASE = Object.freeze({
  */
 export const ORIGIN_POOLS = Object.freeze({
   road: Object.freeze([
-    'Established along a road route. Trade flows in, goods flow out, people pass through.',
+    'Established along a road route. Trade and travellers both come through it.',
     // BAR2-PLACES (the chair's ruling (PL2), 2026-11-15): the rung is drawn before the History and cannot read the town's age,
     // so no row claims generations ("for generations" printed in a thorp twenty years old) nor gives the road an age in years.
     'The road was here first. The settlement grew along its verge, and its news has always come on somebody else\'s cart.',
     // BAR5-WORLD (2026-11-16; LAW 4's founding, 23 of the 720 and 9 of the fresh 300 at 9867b4b17): THE FOUNDING IS TOLD
     // ONCE, BY THE HISTORY (`history.founding.reason`, drawn after this rung): this row said "Founded roadside" above a
     // History that founds the town at a ford, a mill or a naval base. It says where the place stands, as its siblings do.
-    'It stands roadside, where the day is measured in traffic: what arrives before noon, what leaves before dusk, and what stops for the night.',
+    'It stands beside the road. Carts come and go all day, and some stop for the night.',
     // BAR2-PLACES (PL2): it claims the road and the meal, not the living (the income is the economy's: a mineral town printed it)
-    'A road settlement: other people\'s journeys pass its doors, and some of them stop for a meal on the way.',
-    'Sited on a route already worn deep before anyone built here; a road that old is not soon abandoned.',
+    'A road settlement, where some of the people passing through stop for a meal.',
+    'Sited on a route that was already worn deep before anyone built here.',
   ]),
 
   crossroads: Object.freeze([
     // STYLE-2 FIRST-IMPRESSIONS (A·O16): the aphorism "by geography, not by choice" became the plain fact.
     'Built at a major crossroads, and trade comes in on every road.',
     'Built where two busy roads cross, and laid out around the crossing.',
-    'A crossroads settlement: every road brings it trade, and any of them can bring it trouble.',
-    'Built at a junction, and the oldest logic there is applies: whoever holds the meeting of roads holds what moves along them.',
+    'A crossroads settlement, with trade coming in by every road and trouble now and then.',
+    'Built at a meeting of roads, and whoever holds it has a hand on everything that moves along them.',
     'It stands where the roads meet, on ground travellers stopped at long before anyone built here.',
   ]),
 
   river: Object.freeze([
-    'Built along the river: water access shapes every economic decision.',
+    'Built along the river, and most of its business depends on the water.',
     // BAR3-PLACES-2 (C30340, 2026-11-15; the form of b6a0c074c, N6): the line says where the place stands, not why it was
     // founded: the rung is drawn before the History, whose founding reason is the soil, a grove, the herders' gathering or a
     // ford in the 27 census towns that print it (bar0-town-occupied-rand-7: the soil).
-    'It stands on the bank, and the current does the hauling; every trade here is priced against what the water carries for nothing.',
-    'A river settlement. The channel sets the calendar: what floods, what freezes, and what can be moved between the two.',
-    'Sited at the water\'s edge, where the river was the only road worth having, and it has been the argument for staying ever since.',
+    'It stands on the bank, and the current does most of the hauling.',
+    'A river settlement, where work is planned round the months when the river floods or freezes.',
+    'Sited at the water\'s edge, where the river was the only road worth having.',
     // BAR2-PLACES (PL2): no mill is claimed (the roster's, unread here: "All three still hold" beside no mill) and no cause
-    'Built on the river: it gives the place its water, and carries what the fields produce, as it always has.',
+    'Built on the river, which gives the place its water and carries what the fields produce.',
   ]),
 
   'port.generic': Object.freeze([
-    'A port settlement whose wharves and navigable water define its trade.',
+    'A port settlement on navigable water, built round its wharves.',
     'A port: the waterside is the front of the place, and everything else lies behind it.',
     'It stands where the water runs deep enough to unload, and its trade comes in over the side of a boat.',
-    'A working port: its wealth is the cargo it unloads, and its worry is a season when the cargo does not come.',
+    'A working port, which lives on the cargo it unloads.',
     'Built around a landing: what it trades comes in by boat, and the place is laid out around the unloading.',
   ]),
 
@@ -147,19 +147,19 @@ export const ORIGIN_POOLS = Object.freeze({
   // `settlementReason` for /river port|barges/i. Both rules are pinned in
   // tests/generators/settlementOriginProse.test.js against the REAL predicate.
   'port.riverside': Object.freeze([
-    'A river port built around navigable inland water; barges, wharves, and seasonal river traffic shape its economy.',
-    'An inland river port: barges, not ships, and a working season that closes when the channel does.',
-    'A river port whose wharves face a moving current; the year is divided by what the channel will allow.',
-    'A river port, founded where the water runs deep and steady enough to take a loaded barge. Rarer than it sounds, and worth more.',
-    'An inland river port: cargo moves from barges to carts here, and the handling is its living.',
+    'A river port on navigable inland water. In the season, barges come to its wharves.',
+    'An inland river port. It works for as long as the channel is open to barges.',
+    'A river port, where the year\'s work goes by the state of the channel.',
+    'A river port, founded where the water runs deep and steady enough to take a loaded barge.',
+    'An inland river port, which lives by moving cargo from barges to carts.',
   ]),
 
   'port.coastal': Object.freeze([
-    'A coastal seaport whose existence is inseparable from the sea.',
-    'A seaport. The tide sets the working day, and the harbour is the only asset that finally matters.',
-    'Built on the coast around the shelter of its anchorage, and the sea has set the terms of its living ever since.',
+    'A coastal seaport that depends on the sea for nearly everything.',
+    'A seaport, where work in the harbour goes by the tide.',
+    'Built on the coast around a sheltered anchorage, and it has lived by the sea ever since.',
     'A coastal settlement built to face the water; most of its trade has always gone by sea.',
-    'A seaport that lives by its ships: what they carry off matters more here than anything the land behind it grows.',
+    'A seaport that lives by its ships far more than by the land behind it.',
   ]),
 
   // #10's GATE, FINALLY (STYLE-2-SURFACES A·O16; STYLE-RULINGS-2 B2): a port route whose roster
@@ -178,18 +178,18 @@ export const ORIGIN_POOLS = Object.freeze({
   // row here says what the founders meant: each states the terrain and that the place's trade has gone by water (the route).
   ground: Object.freeze([
     `Built ${GROUND_TOKEN}; its trade has always gone by water.`,
-    `The first families built ${GROUND_TOKEN}, and its trade has gone by water ever since.`,
+    `The first families built ${GROUND_TOKEN}, and have traded by water from the start.`,
     `It stands ${GROUND_TOKEN}, and its trade has always gone by water.`,
     `Founded ${GROUND_TOKEN}, it has always traded by water.`,
     `It was built ${GROUND_TOKEN}, and what it trades has always gone by water.`,
   ]),
 
   'isolated.sustained': Object.freeze([
-    'Isolated from major trade routes. Self-sufficiency is not an aspiration here; it is a constraint.',
-    'Isolated from major trade routes. What the settlement needs, it makes; what it cannot make, it learns to do without.',
-    'Set apart from the trade roads. The distance has kept it small and whole.',
+    'Isolated from major trade routes, so it has to live on what it grows and makes itself.',
+    'Isolated from major trade routes. What it cannot make for itself it does without.',
+    'Set apart from the trade roads, which has kept it small.',
     'Isolated by the lie of the land. The place feeds itself, and it cannot grow past what its own fields give.',
-    'Off the trade routes entirely. Nothing arrives that was not sent for, and little is sent for.',
+    'Off the trade routes entirely, and very little is ever sent for.',
   ]),
 
   // #7 (R2-CODE-A-4): an isolated shortfall where the FOOD RECORD brings nothing in (importCoverage 0: the
@@ -197,9 +197,9 @@ export const ORIGIN_POOLS = Object.freeze({
   // town has in store and what it produces itself, in the words of `holdingsOf`. A new arm: index 0 is its own.
   'isolated.unsupplied': Object.freeze([
     `Isolated from major trade routes. The settlement cannot fully feed itself, and no food comes in from outside: it must make do with ${HOLDS_TOKEN}.`,
-    `Isolated from major trade routes, and short of what it eats. Nothing is brought in to close the gap; it must make do with ${HOLDS_TOKEN}.`,
+    `Isolated from major trade routes, and short of what it eats. No food is brought in, so it must make do with ${HOLDS_TOKEN}.`,
     `Set apart from the trade roads, on ground that does not fully feed it. No food reaches it from outside, and it must make do with ${HOLDS_TOKEN}.`,
-    `Isolated, and running a shortfall it cannot farm its way out of. Nothing comes in from outside; it must make do with ${HOLDS_TOKEN}.`,
+    `Isolated, and unable to grow all it eats. Nothing comes in from outside; it must make do with ${HOLDS_TOKEN}.`,
     `Off the trade routes and under-fed by its own land. Nothing is brought in, and every season it must make do with ${HOLDS_TOKEN}.`,
   ]),
 
@@ -209,12 +209,12 @@ export const ORIGIN_POOLS = Object.freeze({
     `Isolated from major trade routes, and now under siege. The settlement cannot fully feed itself, and nothing comes in by road: it must make do with ${HOLDS_TOKEN}.`,
     `Isolated from major trade routes, and short of what it eats. With the siege closing the roads, it must make do with ${HOLDS_TOKEN}.`,
     `Set apart from the trade roads, on ground that does not fully feed it, and now cut off by a siege. It must make do with ${HOLDS_TOKEN}.`,
-    `Isolated, and running a shortfall it cannot farm its way out of. The siege has closed the roads; it must make do with ${HOLDS_TOKEN}.`,
+    `Isolated, and unable to grow all it eats. The siege has closed the roads; it must make do with ${HOLDS_TOKEN}.`,
     `Off the trade routes and under-fed by its own land, and now besieged: nothing comes in by road, and it must make do with ${HOLDS_TOKEN}.`,
   ]),
 
   'isolated.deficit': Object.freeze([
-    `Isolated from major trade routes. The settlement cannot fully feed itself; what the land does not give arrives expensively — through ${CHANNELS_TOKEN} — or not at all.`,
+    `Isolated from major trade routes. The settlement cannot fully feed itself, and the rest has to come through ${CHANNELS_TOKEN}. It is expensive, and sometimes it does not come.`,
     // ⚠️ THE SPLICE POINT NEEDS A VISIBLE CLOSE. `{channels}` is a LIST, and a
     // comma after it disappears into that list: "…through magical transport,
     // sanctioned caravans, seasonal access, or patronage, at a price the
@@ -222,10 +222,10 @@ export const ORIGIN_POOLS = Object.freeze({
     // em-dash is the close the list's end needs — the same device index 0 uses
     // on both sides of its own splice. Any future variant that continues AFTER
     // the token must close it the same way; a bare comma cannot.
-    `Isolated from major trade routes, and short of what it eats. To close the gap it turns to ${CHANNELS_TOKEN} — at a price the settlement feels.`,
-    `Set apart from the trade roads, on ground that does not fully feed it. What is missing comes in through ${CHANNELS_TOKEN} — when it comes at all.`,
+    `Isolated from major trade routes, and short of what it eats. For the rest it turns to ${CHANNELS_TOKEN}. The settlement pays dearly for it.`,
+    `Set apart from the trade roads, on ground that does not fully feed it. What is missing comes in through ${CHANNELS_TOKEN}. Sometimes it does not come at all.`,
     // R2-CODE-A-4 (#7): the list is the record's own and may hold one channel; the close reads for one or many.
-    `Isolated, and running a shortfall it cannot farm its way out of. Survival here rests on ${CHANNELS_TOKEN} — none of it certain.`,
+    `Isolated, and unable to grow all it eats. It depends on ${CHANNELS_TOKEN}. None of that is certain.`,
     `Off the trade routes and under-fed by its own land. For what it lacks it looks to ${CHANNELS_TOKEN}. Every season the terms are bargained again.`,
   ]),
 });
@@ -303,8 +303,8 @@ const openRoad = (state) => state.siege !== true && state.plague !== true;
  * the note gives the birth self-check the row's atom to re-assert against the final record.
  */
 export const ORIGIN_DECLARED = Object.freeze({
-  'It stands roadside, where the day is measured in traffic: what arrives before noon, what leaves before dusk, and what stops for the night.': Object.freeze([
-    Object.freeze({ text: 'It stands roadside, where the day is measured in traffic: what arrives before noon, what leaves before dusk, and what stops for the night.', excludes: Object.freeze(['crisis: under_siege']) }),
+  'It stands beside the road. Carts come and go all day, and some stop for the night.': Object.freeze([
+    Object.freeze({ text: 'It stands beside the road. Carts come and go all day, and some stop for the night.', excludes: Object.freeze(['crisis: under_siege']) }),
   ]),
 });
 

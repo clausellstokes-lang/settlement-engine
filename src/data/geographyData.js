@@ -123,7 +123,7 @@ export const TERRAIN_DATA = {
       "Salt production",
       "Shipbuilding"
     ],
-    strategicValue: "High - a coastal position, within reach of the sea routes and naval access"
+    strategicValue: "High - it lies on the coast, within reach of the sea routes, and ships of war can put in"
   },
   riverside: {
     name: "Riverside",
@@ -205,7 +205,7 @@ export const TERRAIN_DATA = {
       "River trade",
       "Brewing"
     ],
-    strategicValue: "Medium - controls river crossing and inland trade"
+    strategicValue: "Medium - it controls a river crossing and the inland trade"
   },
   mountain: {
     name: "Mountain",
@@ -618,7 +618,7 @@ export const TERRAIN_DATA = {
       "Wool production",
       "Mining"
     ],
-    strategicValue: "Medium-High - defensible terrain, good visibility"
+    strategicValue: "Medium-High - easy to defend, and you can see a long way"
   },
   desert: {
     name: "Desert/Arid",
@@ -717,7 +717,7 @@ export const TERRAIN_DATA = {
       "Salt trade",
       "Exotic goods"
     ],
-    strategicValue: "Medium - water sources are strategic, and command any caravan route that comes this way",
+    strategicValue: "Medium - whoever holds the water holds any caravan route that comes this way",
     // B1(i) (RULING-R24, R24b): WHAT THIS LAND WITHHOLDS. A house that lives on one of these things (its catalogue
     // family's `livesOn`) is not taken here unless the place's route or native nearby resources give the thing
     // (LAND_GIVERS below). Read by one function only: domain/landWithholding.js :: landWithholdsHouse.

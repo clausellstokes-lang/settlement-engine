@@ -147,7 +147,7 @@ export function healerSubject(healerName) {
 
 /** The lead an outbreak in force gives the care sentence, and the clergy's sentence it keeps after it. */
 const OUTBREAK_LEAD = 'The outbreak has come.';
-const CLERGY_CARE = 'Clergy provide basic wound care: better than nothing, worse than a hospital.';
+const CLERGY_CARE = 'Clergy dress wounds here, but they cannot do what a hospital does.';
 
 /**
  * ⭐ AN OUTBREAK IN FORCE IS NOT A HYPOTHESIS (TAIL-DISPLAY-CIVIC-2, READ-ALL-3 20491 26932 27231, the exports' read): the
@@ -163,7 +163,7 @@ const CLERGY_CARE = 'Clergy provide basic wound care: better than nothing, worse
 export function careSentence(facts, clergy, outbreak) {
   if (outbreak) {
     return facts.hasHospital
-      ? 'The outbreak has come; the hospital is where the sick can be isolated.'
+      ? 'The outbreak has come. The sick can be isolated in the hospital.'
       : facts.hasHealer
         ? `The outbreak has come, and ${healerSubject(facts.healerName).replace(/^\w/, (ch) => ch.toLowerCase())} treats the sick one at a time.`
         : clergy
@@ -173,7 +173,7 @@ export function careSentence(facts, clergy, outbreak) {
   return facts.hasHospital
     ? 'The hospital can isolate the sick and keep an outbreak from spreading.'
     : facts.hasHealer
-      ? healerSubject(facts.healerName) + ' treats the sick one at a time; an outbreak would outrun it.'
+      ? healerSubject(facts.healerName) + ' treats the sick one at a time, and could not keep up with an outbreak.'
       : clergy
         ? CLERGY_CARE
         : 'Nobody here treats the sick, and a plague would run until it burned out.';
@@ -188,7 +188,7 @@ export function careSentence(facts, clergy, outbreak) {
  */
 function heartlandUnderArms(c) {
   if (c.has('monster_pressure')) return 'Heartland country, but creatures are pressing on it now.';
-  if (c.has('under_siege') || c.has('occupied') || c.has('wartime')) return 'Few creatures trouble this country; the danger here now is not from beasts.';
+  if (c.has('under_siege') || c.has('occupied') || c.has('wartime')) return 'Few creatures trouble this country. The danger now is from armed men.';
   return null;
 }
 
@@ -249,9 +249,9 @@ export function buildThreatAssessment(r) {
         ? 'A palisade stands, but there are too few people to keep a watch on it.'
         : 'Walls stand, but there are too few people to keep a watch on them.', ['WEAK', 'CRITICAL']]];
     } else if (hasGarrison) {
-      monLines = [['A garrison, but no walls: it has to fight in the open, and creatures can come from any side.', ['ADEQUATE', 'WEAK']]];
+      monLines = [['With no walls, the garrison has to fight in the open, and creatures can come from any side.', ['ADEQUATE', 'WEAK']]];
     } else if (!force && !hasWalls) {
-      monLines = [['An embattled region, with no organized defence and no walls. Survival depends on terrain, luck and the ability to flee.', ['CRITICAL']]];
+      monLines = [['An embattled region, with no organized defence and no walls. People survive by luck and by knowing where to run.', ['CRITICAL']]];
     }
   } else if (threat === 'frontier') {
     if (hasWalls && hasGarrison) {
@@ -259,19 +259,19 @@ export function buildThreatAssessment(r) {
         + (hasCharter
           ? 'The charter hall handles anything beyond the garrison\u2019s usual work. '
           : '')
-        + 'Enough for the threats around it.', ['STRONG', 'ADEQUATE']]];
+        + 'That is enough against the creatures here.', ['STRONG', 'ADEQUATE']]];
     } else if (hasWalls && hasMilitia) {
-      monLines = [[(palisade ? 'A palisade' : 'Walls') + ' and a militia, as most frontier places have: enough for most creatures, not for several attacks at once.'
+      monLines = [[(palisade ? 'A palisade' : 'Walls') + ' and a militia, as most frontier places have. They can deal with most creatures, but not with several attacks at once.'
         + (hasCharter
           ? ' The charter hall sends specialists when the militia is not enough.'
           : ''), ['ADEQUATE']]];
     } else if (hasGarrison || hasMilitia) {
       const held = hasGarrison ? 'a garrison' : 'a militia';
       monLines = [['Frontier country, with ' + held
-        + ' but no walls, so an attacker chooses where to strike: enough for the usual dangers, not for a planned attack.', ['ADEQUATE', 'WEAK']],
-      [`Active frontier with ${held} but no perimeter, and too little to meet what the country sends.`, ['CRITICAL']]];
+        + ' but no walls, so an attacker can choose where to strike. That is enough for the usual dangers, but a planned attack would get through.', ['ADEQUATE', 'WEAK']],
+      [`Active frontier, with ${held} but no walls, which is too little against the creatures here.`, ['CRITICAL']]];
     } else if (!force) {
-      monLines = [['Wild country all round and nobody organized to meet it; any creature of real size would get in.', ['WEAK', 'CRITICAL']]];
+      monLines = [['There is wild country all round and nobody organized to meet it, so any large creature would get in.', ['WEAK', 'CRITICAL']]];
     } else if (hasWalls && standingDefenseForces(r).watch.present) {
       monLines = [[`Active frontier, with ${wallWord} and a watch to meet what comes.`, BANDS]];
     }
@@ -281,11 +281,11 @@ export function buildThreatAssessment(r) {
     if (hasWalls && hasGarrison) {
       monLines = [['Quiet country, and far more defences than it calls for.', ['STRONG']]];
     } else if (hasWalls || force || hasCharter) {
-      monLines = [['Safe heartland, where few creatures come. The defences kept here are enough, and what threatens the place comes from inside it.', ['ADEQUATE', 'STRONG']],
-        ['Quiet country, and little is kept against it.', ['WEAK', 'CRITICAL']]];
+      monLines = [['Safe heartland, where few creatures come. The defences kept here are enough for them.', ['ADEQUATE', 'STRONG']],
+        ['Quiet country, and few defences are kept.', ['WEAK', 'CRITICAL']]];
     } else {
-      monLines = [['Quiet country and no organized defence, which is all the country asks.', ['ADEQUATE', 'STRONG']],
-        ['Quiet country, and nothing organized is kept against it.', ['WEAK', 'CRITICAL']]];
+      monLines = [['Quiet country, so no organized defence is kept and none is needed.', ['ADEQUATE', 'STRONG']],
+        ['Quiet country, but there is no organized defence at all.', ['WEAK', 'CRITICAL']]];
     }
   }
   const mon = trueUnder(monLines, monBand);
@@ -302,9 +302,9 @@ export function buildThreatAssessment(r) {
   let milLines = [];
   if (hasWalls && hasGarrison) {
     milLines = [[(palisade ? 'A palisade' : 'Walls')
-      + ' and a professional garrison: enough to make raiders and most armies think twice, not enough for a long siege without full stores.', ['STRONG', 'ADEQUATE']]];
+      + ' and a professional garrison make raiders and most armies think twice, but without full stores they could not last a long siege.', ['STRONG', 'ADEQUATE']]];
   } else if (hasWalls && hasMilitia) {
-    milLines = [[(palisade ? 'A palisade' : 'Walls') + ' and armed citizens: enough to turn raiders away, not enough against an army that brings siege gear.', ['ADEQUATE', 'WEAK']],
+    milLines = [[(palisade ? 'A palisade' : 'Walls') + ' and armed citizens can turn raiders away, but they are not enough against an army that brings siege gear.', ['ADEQUATE', 'WEAK']],
       [palisade ? 'A palisade and armed citizens who know how to hold it.' : 'Walls and armed citizens who know how to hold them.', ['STRONG']]];
   } else if (hasWalls && !force) {
     // under a siege the townsfolk are on the walls, as the desk's lines above say
@@ -312,25 +312,25 @@ export function buildThreatAssessment(r) {
       ? 'The palisade stands, held by people nobody has trained. A determined attacker with ladders and time would take it.'
       : 'Walls stand, held by people nobody has trained. A determined attacker with ladders and time would take them.', ['WEAK', 'CRITICAL']],
     [palisade
-      ? 'The palisade stands, held by people nobody has trained: enough to turn away a raid, not a determined attack.'
-      : 'Walls stand, held by people nobody has trained: enough to turn away a raid, not a determined attack.', ['ADEQUATE']]];
+      ? 'The palisade stands, held by people nobody has trained. They could turn away a raid, but not a determined attack.'
+      : 'Walls stand, held by people nobody has trained. They could turn away a raid, but not a determined attack.', ['ADEQUATE']]];
     else milLines = [[palisade
       ? 'A palisade stands, but nobody is organized to man it. A determined attacker with ladders and time would take it.'
       : 'Walls stand, but nobody is organized to man them. A determined attacker with ladders and time would take them.', ['WEAK', 'CRITICAL']],
     [palisade
-      ? 'A palisade and nobody organized to man it: enough to turn away a raid, not a determined attack.'
-      : 'Walls and nobody organized to man them: enough to turn away a raid, not a determined attack.', ['ADEQUATE']]];
+      ? 'There is a palisade, but nobody is organized to man it. It would stop a raid and no more.'
+      : 'There are walls, but nobody is organized to man them. They would stop a raid and no more.', ['ADEQUATE']]];
   } else if (hasWalls && standingDefenseForces(r).watch.present && !hasGarrison && !hasMilitia) {
     milLines = [[palisade ? 'A palisade, and a watch to keep it.' : 'Walls, and a watch to keep them.', BANDS]];
   } else if (hasGarrison) {
-    milLines = [['A professional garrison, but no walls: enough against raiders, not against a siege.', ['ADEQUATE', 'WEAK']]];
+    milLines = [['A professional garrison can deal with raiders, but without walls it could not stand a siege.', ['ADEQUATE', 'WEAK']]];
   } else if (hasMilitia) {
-    milLines = [['Armed citizens who know their ground: enough against raiders, not against a trained army.', ['ADEQUATE', 'WEAK']],
-      ['Armed citizens who know their ground, and no walls: too few to turn back any force that comes in earnest.', ['CRITICAL']]];
+    milLines = [['Armed citizens who know their ground would do well against raiders, but not against a trained army.', ['ADEQUATE', 'WEAK']],
+      ['Armed citizens who know their ground, but too few to turn back any force that comes in earnest. There are no walls.', ['CRITICAL']]];
   } else if (!hasWalls) {
     const armyHere = crisis.has('under_siege') || crisis.has('occupied') || crisis.has('wartime');
-    milLines = [[armyHere ? 'No walls, and no force that could keep an army out.' : 'No walls and no garrison. An army could not be kept out; the place lives by being far away, on good terms, or not worth taking.', ['WEAK', 'CRITICAL']],
-      ['No walls or garrison, but enough here to turn away raiders; nothing that could hold off an army.', ['ADEQUATE']]];
+    milLines = [[armyHere ? 'No walls, and no force that could keep an army out.' : 'No walls and no garrison. An army could not be kept out, and the place lives by being far away, on good terms or not worth taking.', ['WEAK', 'CRITICAL']],
+      ['No walls or garrison. There is enough here to turn away raiders, but not an army.', ['ADEQUATE']]];
   }
   const mil = trueUnder(milLines, milBand);
   result.push({
@@ -403,7 +403,7 @@ export function buildThreatAssessment(r) {
     const rest = lateLine.slice(lateLine.indexOf('; ') + 2); // AR-7b: the late pay withheld, the rest of the line kept
     econA = wellOff ? `${rest.charAt(0).toUpperCase()}${rest.slice(1)}` : lateLine;
   } else {
-    econA = wellOff ? 'A long crisis would empty the reserves.' : 'There is no money to meet a crisis; any lasting trouble would find nothing to spend.'; // AR-7b: the fallback
+    econA = wellOff ? 'A long crisis would empty the reserves.' : 'There is no money to meet a crisis, let alone a long one.'; // AR-7b: the fallback
   }
   result.push({
     label: 'Economic Survival',
