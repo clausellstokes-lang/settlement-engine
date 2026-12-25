@@ -100,7 +100,7 @@ function goodsOf(view, reader) {
 
 /** The Defence page's groups of what defends the settlement, in the page's order and by the page's labels. */
 export const FORCE_GROUPS = Object.freeze([
-  ['fortifications', 'Fortifications'], ['standing', 'Standing forces'], ['contracted', 'Contracted forces'], ['charter', 'Monster response'], ['arcane', 'Arcane defence'],
+  ['fortifications', 'Fortifications'], ['standing', 'Local forces'], ['contracted', 'Contracted forces'], ['charter', 'Monster response'], ['arcane', 'Arcane defence'],
 ]);
 
 /** @param {any} view @param {boolean} reader @returns {PageThing[]} */

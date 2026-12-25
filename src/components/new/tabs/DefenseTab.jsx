@@ -342,7 +342,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       {/* DS-DEF-11: why the wall, or why not — beside the works themselves. */}
       {wallLine&&<p className="lk-prose lk-i lk-secondary"><MentionText text={organizedShown(wallLine)} /></p>}
     </> },
-    { label: 'Standing forces', members: mainForces },
+    { label: 'Local forces', members: mainForces },
     { label: 'Contracted forces', members: mercForces },
     { label: 'Monster response', members: charterForces },
     { label: 'Arcane defence', members: magicDef },

@@ -178,7 +178,7 @@ describe('Part 11: Defence', () => {
     inOrder(c.textContent, ['Extortion', 'Theft']);
     const groups = [...c.querySelectorAll('#defense-forces, [id="defense-forces"]')].length;
     expect(groups).toBeGreaterThan(0);
-    const heads = ['Contracted forces', 'Fortifications', 'Monster response', 'Standing forces'];
+    const heads = ['Contracted forces', 'Fortifications', 'Local forces', 'Monster response']; // SLIPS (2026-12-25): a part-time muster is no standing force
     inOrder(c.textContent, heads);
     const forces = words(c, '.lk-defense-force .lk-entry__name');
     inOrder(forces.join(' | '), ['Citadel', 'Town walls']);

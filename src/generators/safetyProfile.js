@@ -1007,8 +1007,8 @@ export function COURT_AND_PRISON(lawRef) {
 export function COURT_NO_PRISON(lawRef) {
   return [
     ' A court exists, though there is nowhere to hold the guilty.',
-    ' The court can try a case, but there is little room to hold anyone it convicts.',
-    ` Offenders the ${lawRef} ${manyForce(lawRef) ? 'catch' : 'catches'} go before the court; there is little room to hold them after.`,
+    ' The court can try a case, but there is nowhere to hold anyone it convicts.',
+    ` Offenders the ${lawRef} ${manyForce(lawRef) ? 'catch' : 'catches'} go before the court; there is nowhere to hold them after.`,
   ];
 }
 
@@ -1016,8 +1016,8 @@ export function COURT_NO_PRISON(lawRef) {
 function STANDARD_PATROL(lawRef) {
   const many = manyForce(lawRef); // TAIL-DEFECON (#20616): two bodies, a plural verb
   return [
-    `The ${lawRef} ${many ? 'maintain' : 'maintains'} standard patrol coverage. Chance thieves are deterred, but ` +
-      'anyone better organized can plan around the patrol routes.',
+    `The ${lawRef} ${many ? 'maintain' : 'maintains'} standard patrol coverage. ` +
+      'That keeps the main ways in order, but it does not stop a patient thief.',
     `The ${lawRef} ${many ? 'walk' : 'walks'} the usual rounds. That stops a pickpocket or a brawl, though a thief who has learned the rounds can work between them.`,
     `The ${lawRef} ${many ? 'patrol' : 'patrols'} on a regular round, so petty theft is often caught and planned crime seldom is.`,
     `You will see the ${lawRef} on the rounds most hours of the day; ${many ? 'they catch' : 'it catches'} the odd careless thief.`,
