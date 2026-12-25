@@ -1,0 +1,210 @@
+/** @vitest-environment jsdom */
+/**
+ * S6 OF THE LANE SEARCH WORDS (2026-12-25), FOR WHAT THE SEARCH LEARNED THERE: THE SEAT, THE GOODS, THE ARMED FORCES, THE CRISIS AND
+ * THE RUMOURS. A shared page and a player's view find only what that page shows. Over settlements of every size, with hidden houses,
+ * secrets, hooks and rumours, and for each reader a dossier has:
+ *   (1) every string the search holds of the five kinds is printed by the page that owns it, as that page is drawn for that reader;
+ *   (2) every one of them that is found is drawn, and what is drawn holds nothing the page does not print;
+ *   (3) a word that the record served to that reader does not hold, and no page of theirs prints, finds nothing but what a common
+ *       word of the table names on that page; and the past and the tensions are found by what the History page prints of them;
+ *   (4) two records that differ only in what is withheld answer every query alike, result for result.
+ */
+import React from 'react';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { act, cleanup, render } from '@testing-library/react';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { foldSeat } from '../../src/domain/openSettlement.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { publicProseOf } from '../../src/domain/display/publicProse.js';
+import { rumorLiftable, townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
+import { withHistoryShown } from '../../src/domain/display/historyShown.js';
+import { singularOf, pluralOf } from '../../src/domain/dossier/dossierSearchMatch.js';
+import { bornNameOf } from '../../src/data/basePowerNames.js';
+import { printRecordOf } from '../../src/domain/display/printRecord.js';
+import { enumerateDossierObjects, rankDossierObjects, searchOwnWordsFor, searchQueryTwins, foldSearchText } from '../../src/domain/dossier/dossierSearch.js';
+import { TRADE_HEADS } from '../../src/domain/dossier/dossierSearchPages.js';
+import { SEARCH_SEAT_WORDS } from '../../src/domain/dossier/dossierSearchWords.js';
+import { useStore } from '../../src/store/index.js';
+import { PLAYERS_WORDS } from '../fixtures/dossierSearch/playersWords.js';
+import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
+import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
+import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
+import CrisisTab from '../../src/components/new/tabs/CrisisTab.jsx';
+import RumorsTab from '../../src/components/new/tabs/RumorsTab.jsx';
+import * as Overview from '../../src/components/new/tabs/OverviewTab.jsx';
+import * as Economics from '../../src/components/new/tabs/EconomicsTab.jsx';
+
+import * as Institutions from '../../src/components/new/tabs/InstitutionsTab.jsx';
+import * as Services from '../../src/components/new/tabs/ServicesTab.jsx';
+import * as Npcs from '../../src/components/new/tabs/NPCsTab.jsx';
+import * as Relationships from '../../src/components/new/tabs/RelationshipsTab.jsx';
+import * as Traditions from '../../src/components/new/tabs/TraditionsTab.jsx';
+import * as History from '../../src/components/new/tabs/HistoryTab.jsx';
+import * as Resources from '../../src/components/new/tabs/ResourcesTab.jsx';
+import * as PlotHooks from '../../src/components/new/tabs/PlotHooksTab.jsx';
+
+const OverviewTab = Overview.default || Overview.OverviewTab;
+const EconomicsTab = Economics.default || Economics.EconomicsTab;
+const NEW_KINDS = ['seat', 'good', 'force', 'crisis', 'rumour'];
+const TABS = ['overview', 'crisis', 'plot_hooks', 'institutions', 'services', 'economics', 'resources', 'power', 'defense', 'npcs', 'relationships', 'traditions', 'history', 'rumors'].map((id) => ({ id, label: id }));
+const clone = (v) => JSON.parse(JSON.stringify(v));
+
+const PLAN = [
+  ['thorp', 'celtic', 'famine'], ['hamlet', 'norse', null], ['village', 'latin', 'plague_onset'], ['town', 'germanic', 'under_siege'], ['city', 'east_asian', 'insurgency'], ['metropolis', 'arabic', 'succession_void'],
+  ['village', 'slavic', 'indebted'], ['town', 'latin', null], ['city', 'norse', 'famine'], ['town', 'greek', 'insurgency'], ['city', 'germanic', null], ['hamlet', 'south_asian', 'under_siege'],
+];
+
+/** The hidden house planted in every town, among its arms too. Words no catalogue holds. */
+const HIDDEN = { name: 'Quillonweir company', desc: 'Forty knives under a man called Zebrundel.' };
+
+/** The record as a maker saves it, with what is to be withheld planted; the first half of the rumours that may be shared are. */
+function savedOf([settType, culture, stress], i) {
+  const config = { settType, culture, ...(stress ? { selectedStresses: [stress], selectedStressesRandom: false } : {}) };
+  const t = clone(foldSeat(generateSettlementPipeline(birthConfig(config), null, { seed: `search-pages-${i}`, customContent: {} })));
+  const house = { id: 'inst.quillonweir', name: HIDDEN.name, desc: HIDDEN.desc, category: 'Criminal', priorityCategory: 'criminal', tags: ['criminal'] };
+  t.institutions = [...(t.institutions || []), house];
+  t.defenseProfile.institutions.mercenary = [...(t.defenseProfile.institutions.mercenary || []), house];
+  if (i % 4 === 3) t.economicState.primaryExports = [...(t.economicState.primaryExports || []), 'Rare spices and exotic dyes (transit)']; // a good brought in and sold on
+  t.npcs[0] = { ...t.npcs[0], secret: { what: 'Keeps the ledger of Quorpentine.', stakes: 'Ruin.' }, activeConstraint: 'Owes the Yarrowmoth a debt.', plotHooks: ['The Yarrowmoth sends for Quorpentine.'] };
+  const liftable = townRumorWordsOf(t).filter((w) => rumorLiftable(t, w.id));
+  const overrides = writeShareVeil({}, liftable.filter((_, k) => k % 2 === 0).map((w) => ({ address: `card:rumor:${w.id}`, hidden: false })));
+  const record = { ...t, publicProse: composePublicProse(clone(t), { memberOverrides: overrides }) };
+  return { t: record, overrides, liftable };
+}
+
+/** Each reader of one saved record: the copy the page is handed, and the flags the page is drawn with. */
+const readersOf = ({ t: saved, overrides }) => { const t = withHistoryShown(saved); return [
+  { who: 'the maker', record: t, viewer: {} },
+  { who: 'a shared page', record: projectShareVeil(toPublicSafe(t), overrides), viewer: { publicDossier: true, playerView: true } },
+  { who: 'a shared page with the maker\'s depth', record: projectShareVeil(toPublicSafe(t, { full: true }), overrides, { full: true }), viewer: { publicDossier: true } },
+  { who: 'the player view', record: t, viewer: { playerView: true } },
+]; }; // withHistoryShown: the copy OutputContainer hands every page and the search
+const isReader = ({ viewer }) => !!(viewer.publicDossier || viewer.playerView);
+
+/** @type {Array<ReturnType<typeof savedOf>>} */ let TOWNS = [];
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  act(() => { useStore.setState({ settlement: null, savedSettlements: [], campaigns: [], editMode: false }); });
+  TOWNS = PLAN.map(savedOf);
+}, 300_000);
+afterEach(cleanup);
+
+/** Words as they are compared: folded, and the marks a page turns as it prints taken out. */
+const plain = (s) => foldSearchText(String(s)).replace(/[\u2018\u2019\u201c\u201d'"]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+/** The words one page prints for one reader. */
+function printedBy(tab, { record, viewer }) {
+  const p = { settlement: record, publicDossier: !!viewer.publicDossier, playerView: !!viewer.playerView, narrativeNote: null, onNavigateTab: () => {} };
+  const page = { power: <PowerTab {...p} powerStructure={record.powerStructure} />, economics: <EconomicsTab {...p} />, defense: <DefenseTab {...p} />,
+    crisis: <CrisisTab {...p} />, overview: <OverviewTab {...p} />, rumors: <RumorsTab {...p} />,
+    institutions: <Institutions.default {...p} />, services: <Services.default {...p} services={record.availableServices} />, npcs: <Npcs.default {...p} npcs={record.npcs} />,
+    relationships: <Relationships.default {...p} />, traditions: <Traditions.default {...p} />, history: <History.default {...p} />, resources: <Resources.default {...p} />,
+    plot_hooks: <PlotHooks.default {...p} /> }[tab];
+  const { container, unmount } = render(page);
+  const text = plain([...container.querySelectorAll('*')].flatMap((el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent)).join(' ')) + ' \u0001 ' + plain(container.textContent);
+  unmount();
+  return text;
+}
+/** What the page is handed is the printed record for the maker, as the search is (DossierSearchResults.jsx). */
+const handed = (r) => (isReader(r) ? r : { ...r, record: printRecordOf(r.record, { audience: 'owner' }) });
+const newThings = (r) => enumerateDossierObjects(r.record, r.viewer).objects.filter((o) => NEW_KINDS.includes(o.type));
+
+describe('the five new kinds hold only what the page that owns them prints for that reader', () => {
+  it('(1) every string of theirs stands on that page', () => {
+    const strays = []; const counted = {};
+    for (const town of TOWNS) for (const reader of readersOf(town)) {
+      const r = handed(reader);
+      const pages = new Map();
+      for (const o of newThings(r)) {
+        counted[`${r.who} ${o.type}`] = (counted[`${r.who} ${o.type}`] || 0) + 1;
+        for (const head of o.kinds) if (o.type === 'good') counted[head] = (counted[head] || 0) + 1;
+        if (!pages.has(o.tab)) pages.set(o.tab, printedBy(o.tab, r));
+        for (const s of [...o.names, ...o.text, ...o.kinds]) if (!pages.get(o.tab).includes(plain(s))) strays.push(`${town.t.name}, ${r.who}, ${o.type}: ${s}`);
+      }
+    }
+    expect(strays).toEqual([]);
+    for (const head of Object.values(TRADE_HEADS)) expect(counted[head], `NOT VACUOUS: a good under "${head}"`).toBeGreaterThan(0);
+    for (const who of ['the maker', 'a shared page', 'a shared page with the maker\'s depth', 'the player view']) for (const kind of NEW_KINDS) expect(counted[`${who} ${kind}`], `NOT VACUOUS: ${who}, ${kind}`).toBeGreaterThan(0);
+  }, 300_000);
+});
+
+describe('what is found is drawn, and nothing is drawn that the page does not print', () => {
+  it('(2) each of the five kinds, found by its own words, is drawn by the results, every word of it a word of its page', () => {
+    const wrong = []; const drawn = {};
+    for (const town of TOWNS.slice(0, 7)) for (const reader of readersOf(town)) {
+      const r = handed(reader);
+      const pages = new Map();
+      const seen = new Set();
+      for (const o of newThings(r)) {
+        const query = o.names[0] || o.text[0];
+        const one = `${o.type}:${o.type === 'good' ? [...o.kinds].join() : query}`; // one good of each list says it for them all
+        if (seen.has(one)) continue; seen.add(one);
+        const { container, unmount } = render(<DossierSearchResults settlement={reader.record} query={query} tabs={TABS} publicDossier={!!r.viewer.publicDossier} playerView={!!r.viewer.playerView} onOpenTab={() => {}} />);
+        const pieces = [...container.querySelectorAll(`[data-search-object="${o.type}"]`)];
+        const own = pieces.filter((el) => plain(el.textContent).includes(plain(query)));
+        if (!own.length) wrong.push(`${town.t.name}, ${r.who}: "${query}" (${o.type}) is found and not drawn`);
+        if (!pages.has(o.tab)) pages.set(o.tab, printedBy(o.tab, r));
+        for (const el of own) for (const node of [...el.querySelectorAll('*')].flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3))) {
+          for (const w of plain(node.textContent).split(' ')) if (w && !` ${pages.get(o.tab)} `.includes(` ${w} `)) wrong.push(`${town.t.name}, ${r.who}, ${o.type} "${query}": draws "${w}"`);
+        }
+        drawn[`${r.who} ${o.type}`] = (drawn[`${r.who} ${o.type}`] || 0) + own.length;
+        unmount();
+      }
+    }
+    expect(wrong).toEqual([]);
+    for (const who of ['the maker', 'a shared page', 'a shared page with the maker\'s depth', 'the player view']) for (const kind of NEW_KINDS) expect(drawn[`${who} ${kind}`], `NOT VACUOUS: ${who}, ${kind}`).toBeGreaterThan(0);
+  }, 300_000);
+});
+
+describe('no word tells a reader that something is held back', () => {
+  it('(3) a word that is neither served to the reader nor printed for them finds nothing but what the table names there', () => {
+    const told = []; let asked = 0; let named = 0;
+    for (const town of TOWNS) {
+      const maker = handed(readersOf(town)[0]);
+      const words = [...new Set(enumerateDossierObjects(maker.record, {}).objects.flatMap((o) => [...o.names, ...o.text]).flatMap((s) => plain(s).split(' ')).filter((w) => w.length > 3))];
+      for (const r of readersOf(town).filter(isReader)) {
+        const pages = ['overview', 'economics', 'defense', 'power', 'rumors', 'institutions', 'services', 'npcs', 'relationships', 'traditions', 'history', 'resources', ...(r.viewer.playerView ? [] : ['plot_hooks'])];
+        const printed = new Set(pages.map((tab) => printedBy(tab, r)).join(' ').split(' '));
+        const page = enumerateDossierObjects(r.record, r.viewer);
+        for (const w of plain(JSON.stringify(page.settlement)).split(' ')) printed.add(w);
+        const stands = new Set([...printed].flatMap((p) => Array.from({ length: Math.max(0, p.length - 3) }, (_, n) => p.slice(0, n + 4)))); // each word and its beginnings
+        const history = printedBy('history', r);
+        for (const o of page.objects) if (o.type === 'event' || o.type === 'tension') for (const s of o.names) if (!history.includes(plain(s))) told.push(`${town.t.name}, ${r.who}: ${o.type} is found by "${s}", which its page does not print`);
+        for (const w of [...words, 'quillonweir', 'zebrundel', 'quorpentine', 'yarrowmoth']) {
+          if ([w, singularOf(w), pluralOf(singularOf(w))].some((form) => stands.has(form) || printed.has(form))) continue; // it stands there, or its other number does
+          asked += 1;
+          const hits = rankDossierObjects(page, w).groups.flatMap((g) => g.objects);
+          if (searchQueryTwins(w).some((v) => searchOwnWordsFor(v).length) || SEARCH_SEAT_WORDS.includes(w)) { named += 1; continue; } // a word of the table: tests/security/dossierSearchWords.test.js
+          for (const o of hits) if (o.type !== 'faction' || !plain(bornNameOf(o.names[0])).split(' ').includes(w)) told.push(`${town.t.name}, ${r.who}: "${w}" finds ${o.type} ${o.names[0] || ''}: ${[...o.names, ...o.text].find((x) => ` ${plain(x)}`.includes(` ${w}`))}`);
+        }
+      }
+    }
+    expect(told).toEqual([]);
+    expect(asked).toBeGreaterThan(500);
+    expect(named).toBeGreaterThan(0);
+  }, 300_000);
+
+  it('(4) what is withheld changes no answer: the same record with every withheld thing written otherwise answers every query alike', () => {
+    const queries = [...new Set(PLAYERS_WORDS.flatMap((row) => row.words)), 'quillonweir', 'zebrundel', 'quorpentine', 'yarrowmoth', 'company', 'debt', 'ledger'];
+    const differ = [];
+    for (const town of TOWNS.slice(0, 8)) {
+      const shared = new Set((publicProseOf(readersOf(town)[1].record, 'town:rumors') || []).map((r) => r.telling));
+      expect(town.liftable.some((w) => !shared.has(w.telling)) || town.liftable.length < 2, `${town.t.name}: a rumour is held back`).toBe(true);
+      const other = clone(town.t);
+      other.institutions = other.institutions.map((i) => (i.name === HIDDEN.name ? { ...i, name: 'Brassmoor cellar', desc: 'Something else entirely.' } : i));
+      other.defenseProfile.institutions.mercenary = other.defenseProfile.institutions.mercenary.map((i) => (i.name === HIDDEN.name ? { ...i, name: 'Brassmoor cellar', desc: 'Something else entirely.' } : i));
+      other.npcs = other.npcs.map((n) => ({ ...n, secret: { what: 'Another secret.', stakes: 'None.' }, activeConstraint: 'Another.', plotHooks: ['Another hook.'], goal: { short: 'Another end.', long: 'Another.' } }));
+      const [a, b] = [town.t, other].map((t) => readersOf({ t, overrides: town.overrides }).filter((r) => r.viewer.playerView));
+      a.forEach((r, k) => {
+        // the hidden house stands on the maker's own player view, which no veil cuts: there it is no withheld thing, and stays
+        const twin = r.viewer.publicDossier ? b[k].record : { ...b[k].record, institutions: r.record.institutions, defenseProfile: r.record.defenseProfile };
+        const pageA = enumerateDossierObjects(r.record, r.viewer); const pageB = enumerateDossierObjects(twin, r.viewer);
+        const said = (page, q) => rankDossierObjects(page, q).groups.map((g) => `${g.tab}:${g.objects.map((o) => `${o.type}/${o.names[0] || o.text[0]}@${o.score}`).join('|')}`).join(' ; ');
+        for (const q of queries) if (said(pageA, q) !== said(pageB, q)) differ.push(`${town.t.name}, ${r.who}: "${q}"`);
+      });
+    }
+    expect(differ).toEqual([]);
+  }, 300_000);
+});
