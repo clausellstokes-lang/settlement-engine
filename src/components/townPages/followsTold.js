@@ -1,7 +1,7 @@
 import { cardPowerParts } from '../../domain/people/cardPowers.js';
 import { powerOrderOf } from '../../domain/people/membership.js';
 import { listedPowersOf } from '../../domain/dossier/powerSupport.js';
-import { composeCrisisPage } from '../../domain/crisis/crisisPage.js';
+import { composeCrisisPage, CRISIS_PAGE_COPY } from '../../domain/crisis/crisisPage.js';
 import { tieKindShown } from '../../domain/relationships/cardTies.js';
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
 import { dealingShown } from '../../domain/display/dealingShown.js';
@@ -13,7 +13,7 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { backsProjection } from './backsProjection.js';
 import { instName } from './changeSummary.js';
 import {
-  conflictLine, heldInCrisisLine, newPersonLine, partInCrisisLine, peopleInLine, personPartLine, placeInPower, PROJECTION_WORDS, tieLine, TOWN_PAGE_WORDS as W, unityLine,
+  betweenMoved, conflictLine, heldInCrisisLine, newPersonLine, partInCrisisLine, peopleInLine, personPartLine, placeInPower, PROJECTION_WORDS, tieLine, TOWN_PAGE_WORDS as W, unityLine,
 } from '../../copy/townPages.js';
 
 /**
@@ -27,8 +27,9 @@ import {
  * projection of "Backs" (backsProjection.js), their unity by the forge's own measure (generators/people/unity.js), who has a part in a crisis as the
  * Crisis page prints it. Nothing is reckoned here, and what does not move is not told. It writes nothing.
  *
- * @typedef {{ cards: { added: string[], changed: string[], removed: string[] }, parts: Array<{ id: string, label: string, lines: string[] }> }} Follows
- *   `cards`: what stands on the cards themselves; `parts`: what follows from it, each part under its label
+ * @typedef {{ cards: { added: string[], changed: string[], removed: string[] }, parts: Array<{ id: string, label: string, lines: string[] }>, said: { powers: string[], causes: string[] } }} Follows
+ *   `cards`: what stands on the cards themselves; `parts`: what follows from it, each part under its label; `said`: what of the door's own lines these say already, the
+ *   powers whose influence comes from nought or goes to it and the causes of what is left (`saidOnce`)
  * @enforced-by tests/ui/whatChangesFollows.test.js
  */
 
@@ -58,8 +59,8 @@ const GOES_ALONG = new Set([W.wantsNow, W.wantsInLife, W.secretHead, W.hook]);
 /** @param {any} town */
 const peopleOf = (town) => new Map(list(town?.npcs).filter((p) => p.id != null).map((p) => [String(p.id), p]));
 
-/** What comes, what moves and what goes on the cards: whoever comes by name and role, then each person's parts in one line. @param {any} before @param {any} after @returns {Follows['cards']} */
-function cardsTold(before, after) {
+/** What comes, what moves and what goes on the cards: whoever comes by name and role, then each person's parts in one line. @param {any} before @param {any} after @param {(id: unknown) => string} nameOf @returns {Follows['cards']} */
+function cardsTold(before, after, nameOf) {
   const [was, now] = [peopleOf(before), peopleOf(after)];
   /** @type {Follows['cards']} */
   const out = { added: [], changed: [], removed: [] };
@@ -74,29 +75,43 @@ function cardsTold(before, after) {
       const [a, b] = [old ? read(old, before) : '', card ? read(card, after) : ''];
       if (a !== b) moved[!a ? 'added' : !b ? 'removed' : 'changed'].push(head);
     }
-    const name = words((card ?? old).name);
+    const name = nameOf(id);
     if (!old) out.added.push(newPersonLine(name, roleSaid(card)));
     for (const how of /** @type {const} */ (['added', 'changed', 'removed'])) if (moved[how].length) out[how].push(personPartLine(name, moved[how].join(', ')));
   }
   return { added: orderByName(out.added, (w) => w), changed: orderByName(out.changed, (w) => w), removed: orderByName(out.removed, (w) => w) };
 }
 
-/** The ties of a settlement, each by its two and its kind. @param {any} town @returns {Map<string, string>} the line of each */
-function tiesOf(town) {
-  const people = peopleOf(town);
-  const nameOf = (/** @type {unknown} */ id, /** @type {unknown} */ stored) => words(people.get(String(id))?.name) || words(stored);
-  return new Map(list(town?.relationships).map((t) => {
-    const kind = tieKindShown(t.typeName || t.type);
-    return [JSON.stringify([t.from ?? t.npc1Name, t.to ?? t.npc2Name, kind]), tieLine(nameOf(t.from, t.npc1Name), nameOf(t.to, t.npc2Name), kind)];
-  }));
+/**
+ * What stands between two of the settlement's own: the two, what it is, and the line that says it.
+ * @typedef {{ ends: [string, string], part: string, line: string }} Between
+ */
+/** The ties of a settlement, each by its two and its kind. @param {any} town @param {(id: unknown, stored: unknown) => string} nameOf @returns {Between[]} */
+const tiesOf = (town, nameOf) => list(town?.relationships).map((t) => {
+  const kind = tieKindShown(t.typeName || t.type);
+  return { ends: [String(t.from ?? t.npc1Name), String(t.to ?? t.npc2Name)], part: kind, line: tieLine(nameOf(t.from, t.npc1Name), nameOf(t.to, t.npc2Name), kind) };
+});
+/** The conflicts between the powers, each by its two and what it is about, as the Relationships page heads it. @param {any} town @returns {Between[]} */
+const conflictsOf = (town) => list(town?.conflicts).map((c) => {
+  const [one, other, part] = [words(c.parties?.[0]), words(c.parties?.[1]), words(c.issue)];
+  return { ends: [one, other], part, line: conflictLine(one, other, part) };
+});
+/** What comes, what goes, and what stays between the same two and is another now. @param {Between[]} was @param {Between[]} now @returns {{ came: string[], went: string[], moved: string[] }} */
+function betweenTold(was, now) {
+  const keyOf = (/** @type {Between} */ b) => JSON.stringify([b.ends, b.part]);
+  const [held, holds] = [was, now].map((all) => new Set(all.map(keyOf)));
+  const went = was.filter((b) => !holds.has(keyOf(b)));
+  /** @type {string[]} */
+  const [moved, came] = [[], []];
+  for (const b of now.filter((x) => !held.has(keyOf(x)))) {
+    const at = went.findIndex((x) => x.ends.every((end) => b.ends.includes(end)));
+    if (at < 0) { came.push(b.line); continue; }
+    const [old] = went.splice(at, 1);
+    moved.push(betweenMoved(old.line, b.line, b.part, old.ends[0] !== b.ends[0]));
+  }
+  const inOrder = (/** @type {string[]} */ lines) => orderByName(lines, (w) => w);
+  return { came: inOrder(came), went: inOrder(went.map((b) => b.line)), moved: inOrder(moved) };
 }
-/** The conflicts between the powers, each by its two and what it is about, as the Relationships page heads it. @param {any} town @returns {Map<string, string>} */
-const conflictsOf = (town) => new Map(list(town?.conflicts).map((c) => {
-  const [one, other, issue] = [words(c.parties?.[0]), words(c.parties?.[1]), words(c.issue)];
-  return [JSON.stringify([one, other, issue]), conflictLine(one, other, issue)];
-}));
-/** What the first has and the second has not. @param {Map<string, string>} one @param {Map<string, string>} other */
-const without = (one, other) => orderByName([...one].filter(([key]) => !other.has(key)).map(([, line]) => line), (w) => w);
 
 /** How many people each institution has that stands before and after. @param {any} before @param {any} after @returns {string[]} */
 function institutionsTold(before, after) {
@@ -115,13 +130,13 @@ function placesOf(town) {
   const order = powerOrderOf(town);
   return new Map([...peopleOf(town)].map(([id, p]) => [id, new Map(cardPowerParts(p, order).map((m) => [m.power, m.word]))]));
 }
-/** A line for each person whose place in a power comes, moves or goes. @param {any} before @param {any} after @returns {string[]} */
-function placesTold(before, after) {
-  const [was, now, old, people] = [placesOf(before), placesOf(after), peopleOf(before), peopleOf(after)];
+/** A line for each person whose place in a power comes, moves or goes. @param {any} before @param {any} after @param {(id: unknown) => string} nameOf @returns {string[]} */
+function placesTold(before, after, nameOf) {
+  const [was, now] = [placesOf(before), placesOf(after)];
   const lines = [...new Set([...now.keys(), ...was.keys()])].flatMap((id) => {
     const [a, b] = [was.get(id) ?? new Map(), now.get(id) ?? new Map()];
     const said = [...new Set([...b.keys(), ...a.keys()])].filter((power) => a.get(power) !== b.get(power)).map((power) => placeInPower(powerNameWithArticle(power), a.get(power) ?? null, b.get(power) ?? null));
-    return said.length ? [personPartLine(words((people.get(id) ?? old.get(id)).name), said.join('; '))] : [];
+    return said.length ? [personPartLine(nameOf(id), said.join('; '))] : [];
   });
   return orderByName(lines, (w) => w);
 }
@@ -136,55 +151,85 @@ function unityTold(before, after) {
   }), (w) => w);
 }
 
-/** Who has another part in a crisis that stands before and after, a part for each crisis, under its name. @param {any} before @param {any} after @returns {Follows['parts']} */
+/**
+ * Who has another part in a crisis that stands before and after, a part for each crisis, under its name; and which of its own words move with it.
+ * @param {any} before @param {any} after @returns {{ parts: Follows['parts'], changed: string[], emptied: string[] }} `emptied`: the causes of what nobody has any more
+ */
 function crisesTold(before, after) {
-  if (before?.stress === after?.stress && before?.stressors === after?.stressors) return [];
+  /** @type {string[]} */
+  const [changed, emptied] = [[], []];
   const was = new Map(composeCrisisPage(before).map((c) => [c.type, c]));
   /** @param {any} section @param {any} town */
   const rolesOf = (section, town) => {
-    /** @type {Map<string, string[]>} */
+    /** @type {Map<string, Array<{ id: string, name: string }>>} */
     const by = new Map();
-    for (const r of section.cast) by.set(r.roleLabel, [...(by.get(r.roleLabel) ?? []), r.kind === 'institution' ? instName(r.name, town) : String(r.name)]);
-    return new Map([...by].map(([role, names]) => [role, orderByName(names, (n) => n).join(', ')]));
+    for (const r of section.cast) by.set(r.roleLabel, [...(by.get(r.roleLabel) ?? []), { id: `${r.kind}:${r.id}`, name: r.kind === 'institution' ? instName(r.name, town) : String(r.name) }]);
+    return new Map([...by].map(([role, who]) => [role, orderByName(who, (n) => n.name)]));
   };
   /** @param {any} section @param {any} town */
-  const heldOf = (section, town) => new Map(section.levers.map((/** @type {any} */ l) => [instName(l.institution, town), words(l.holderName)]));
-  /** @param {Map<string, string>} a @param {Map<string, string>} b @param {(part: string, was: string, now: string) => string} say */
-  const moved = (a, b, say) => orderByName([...new Set([...b.keys(), ...a.keys()])], (w) => w).flatMap((part) => ((a.get(part) ?? '') === (b.get(part) ?? '') ? [] : [say(part, a.get(part) ?? '', b.get(part) ?? '')]));
-  return composeCrisisPage(after).flatMap((now) => {
+  const heldOf = (section, town) => new Map(section.levers.map((/** @type {any} */ l) => [instName(l.institution, town), l.holderName ? [{ id: String(l.holderDoorId || l.holderName), name: words(l.holderName) }] : []]));
+  const said = (/** @type {Array<{ name: string }>} */ who) => who.map((n) => n.name).join(', ');
+  const same = (/** @type {Array<{ id: string }>} */ a, /** @type {Array<{ id: string }>} */ b) => a.map((n) => n.id).sort().join('\n') === b.map((n) => n.id).sort().join('\n'); // one by another name is the same one
+  /** @param {Map<string, any[]>} a @param {Map<string, any[]>} b @param {(part: string, was: string, now: string) => string} say */
+  const moved = (a, b, say) => orderByName([...new Set([...b.keys(), ...a.keys()])], (w) => w).flatMap((part) => {
+    const [had, has] = [a.get(part) ?? [], b.get(part) ?? []];
+    if (same(had, has)) return [];
+    if (!has.length) emptied.push(say === heldInCrisisLine ? 'lever_empty' : 'role_empty');
+    return [say(part, said(had), said(has))];
+  });
+  const parts = composeCrisisPage(after).flatMap((now) => {
     const old = was.get(now.type);
     if (!old) return [];
+    const own = [now.hook !== old.hook ? W.hook : '', JSON.stringify(now.stakes) !== JSON.stringify(old.stakes) ? CRISIS_PAGE_COPY.stakes : ''].filter(Boolean);
+    if (own.length) changed.push(personPartLine(now.label, own.join(', ')));
     const lines = [...moved(rolesOf(old, before), rolesOf(now, after), (part, a, b) => partInCrisisLine(String(upperFirst(part)), a, b)), ...moved(heldOf(old, before), heldOf(now, after), heldInCrisisLine)];
     return lines.length ? [{ id: `crisis:${now.type}`, label: now.label, lines }] : [];
   });
+  return { parts, changed, emptied };
 }
 
 /**
- * The door's lines without what this column says in figures: an institution left without an NPC is "from 1 to 0" here already.
- * @param {{ delta: any[], left: any[] }} steps
+ * The door's lines without what this column says already: an institution left without an NPC is "from 1 to 0", a power that comes or goes has its influence from
+ * nought or to it, and a part of a crisis that nobody has any more is "now nobody".
+ * @param {{ delta: any[], left: any[] }} steps @param {Follows} follows
  */
-export const saidOnce = ({ delta, left }) => ({ delta, left: left.filter((line) => line.cause !== 'no_face') });
+export function saidOnce({ delta, left }, follows) {
+  const { powers, causes } = follows.said;
+  return { delta: delta.filter((l) => l.thing?.kind !== 'power' || l.op === 'change' || !powers.includes(l.thing.name)), left: left.filter((l) => !causes.includes(l.cause)) };
+}
 
 /**
  * What the change moves among the people and what follows from it.
  * @param {any} before the settlement as it stands @param {any} after the settlement as the change leaves it
- * @param {{ ofPowers?: boolean }} [how] `ofPowers`: the change is one of the powers, so that where none of them moves the column says so @returns {Follows}
+ * @param {{ ofPowers?: boolean, called?: Map<string, string> }} [how] `ofPowers`: the change is one of the powers, so that where none of them moves the column says so; `called`: by
+ *   what name the page has somebody, by their id, where neither settlement has it @returns {Follows}
  */
-export function followsTold(before, after, { ofPowers = false } = {}) {
+export function followsTold(before, after, { ofPowers = false, called = new Map() } = {}) {
   /** @type {Follows} */
-  const none = { cards: { added: [], changed: [], removed: [] }, parts: [] };
+  const none = { cards: { added: [], changed: [], removed: [] }, parts: [], said: { powers: [], causes: [] } };
   if (!before || !after || before === after) return none;
-  const [ties, tiesNow, conflicts, conflictsNow] = [tiesOf(before), tiesOf(after), conflictsOf(before), conflictsOf(after)];
+  // ONE NAME FOR ONE PERSON, on both sides of a change: the page's own, else the name they have after it, else the one they had
+  const [was, now] = [peopleOf(before), peopleOf(after)];
+  const nameOf = (/** @type {unknown} */ id, /** @type {unknown} */ stored = '') => called.get(String(id)) || words(now.get(String(id))?.name) || words(was.get(String(id))?.name) || words(stored);
+  const [ties, conflicts] = [betweenTold(tiesOf(before, nameOf), tiesOf(after, nameOf)), betweenTold(conflictsOf(before), conflictsOf(after))];
   const among = [
-    { id: 'ties-new', label: W.newTies, lines: without(tiesNow, ties) },
-    { id: 'ties-ended', label: W.endedTies, lines: without(ties, tiesNow) },
-    { id: 'conflicts-new', label: W.newConflicts, lines: without(conflictsNow, conflicts) },
-    { id: 'conflicts-ended', label: W.endedConflicts, lines: without(conflicts, conflictsNow) },
+    { id: 'ties-new', label: W.newTies, lines: ties.came },
+    { id: 'ties-ended', label: W.endedTies, lines: ties.went },
+    { id: 'ties-changed', label: W.changedTies, lines: ties.moved },
+    { id: 'conflicts-new', label: W.newConflicts, lines: conflicts.came },
+    { id: 'conflicts-ended', label: W.endedConflicts, lines: conflicts.went },
+    { id: 'conflicts-changed', label: W.changedConflicts, lines: conflicts.moved },
     { id: 'institutions', label: W.inInstitutions, lines: institutionsTold(before, after) },
-    { id: 'places', label: W.placesInPowers, lines: placesTold(before, after) },
+    { id: 'places', label: W.placesInPowers, lines: placesTold(before, after, nameOf) },
   ];
-  const powers = [...backsProjection(before, after).filter((line) => line !== PROJECTION_WORDS.nothing), ...unityTold(before, after)];
-  // where the people move among one another and no power with them, one line says so
-  if (!powers.length && (ofPowers || among.some((part) => part.lines.length))) powers.push(PROJECTION_WORDS.nothing);
-  return { cards: cardsTold(before, after), parts: [...among, { id: 'powers', label: W.powersLabel, lines: powers }, ...crisesTold(before, after)].filter((part) => part.lines.length) };
+  const figures = backsProjection(before, after).filter((line) => line !== PROJECTION_WORDS.nothing);
+  const powers = [...figures, ...unityTold(before, after)];
+  // where people or conflicts move and no power's figure with them, one line says so
+  const moves = among.some((part) => part.lines.length);
+  if (!figures.some((line) => / influence from /.test(line)) && moves) powers.unshift(W.sameInfluence);
+  else if (!powers.length && ofPowers) powers.push(PROJECTION_WORDS.nothing);
+  const crises = crisesTold(before, after);
+  const cards = cardsTold(before, after, nameOf);
+  return { cards: { ...cards, changed: orderByName([...cards.changed, ...crises.changed], (w) => w) }, parts: [...among, { id: 'powers', label: W.powersLabel, lines: powers }, ...crises.parts].filter((part) => part.lines.length),
+    said: { powers: figures.flatMap((line) => / influence from 0 to | influence from \d+ to 0$/.test(line) ? [line.slice(0, line.lastIndexOf(': influence from '))] : []), causes: ['no_face', ...crises.emptied] } };
 }

@@ -37,7 +37,7 @@ function pricesTold(before, after) {
 }
 
 /** Whether the column has a part to draw. @param {Told} told */
-const anyDrawn = (told) => [told.added, told.removed, told.left, told.warn, told.rulers, told.prices, ...(told.follows ? [...Object.values(told.follows.cards), told.follows.parts] : [])].some((l) => l.length > 0);
+export const anyDrawn = (told) => [told.added, told.removed, told.left, told.warn, told.rulers, told.prices, ...(told.follows ? [...Object.values(told.follows.cards), told.follows.parts] : [])].some((l) => l.length > 0);
 /** Whether anything changes at all; a page that changes is told by no list, for none could name every page. @param {Told} told */
 export const anyTold = (told) => told.changed.length > 0 || anyDrawn(told);
 

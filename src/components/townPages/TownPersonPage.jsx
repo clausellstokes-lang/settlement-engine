@@ -26,7 +26,7 @@ import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally 
 import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
 import { otherHand, handNow, keepHand } from './readyHand.js';
 import { olderConstraintOf, saveOverOlderWords } from './olderWords.js';
-import WhatChanges, { toldOf } from './WhatChanges.jsx';
+import WhatChanges, { anyDrawn, toldOf } from './WhatChanges.jsx';
 import { followsTold, saidOnce } from './followsTold.js';
 import { nameTold, personLine, personSaid } from './nameTold.js';
 import { Told } from './AddingNames.jsx';
@@ -134,7 +134,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const [personKey, setPersonKey] = useState(/** @type {string | null} */ (fresh ? null : String(kind).slice('person:'.length)));
   const [domain, setDomain] = useState(/** @type {null | { options: Function, roles: string[], nameMax: number, bound: (line: string, options?: unknown[]) => number, drawNew: (town: any, card: any, press: number, free: (name: string) => boolean) => string | null, drawName: (town: any, id: unknown, ask: number, shown: Set<string>) => string | null }} */ (null));
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
-  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
+  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown, of?: string }} */ (null)); // `of`: the lines of a new NPC that were refused
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
   const [working, setWorking] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -268,7 +268,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     setRefused(null);
     const result = await applyTownEditChange(get, set, change, how);
     setWorking(false);
-    if (!result.ok) { setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined }); return null; }
+    if (!result.ok) { setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined, of: JSON.stringify(change) }); return null; }
     return result;
   });
   /** "DELETE" CHOSEN OR LET GO: the page's steps give way to the one removal, and are laid again as they were. In its turn: a press on "Yes" straight
@@ -418,9 +418,12 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     if (!laid || !before || !after) return null;
     // who comes and who is deleted here is told by the page itself
     const itself = (/** @type {any} */ l) => l.thing?.kind === 'person' && (l.op === 'add' || (l.op === 'remove' && String(l.thing.id) === String(card?.id)));
-    return { ...toldOf(saidOnce(tellTogether(/** @type {any} */ (laid))), itself, before, after, summarize), follows: followsTold(before, after) };
-  }, [count, steps, base, town, foretold, summarize, card]);
-  const no = refused ?? foretoldNo;
+    const follows = followsTold(before, after, { called: aside && card ? new Map([[String(card.id), String(card.name)]]) : undefined });
+    const all = { ...toldOf(saidOnce(tellTogether(/** @type {any} */ (laid)), follows), itself, before, after, summarize), follows };
+    return anyDrawn(all) ? all : null; // a change put back is no change
+  }, [count, steps, base, town, foretold, summarize, card, aside]);
+  // a refusal of a new NPC stands while the lines are those that were refused
+  const no = (refused && (card || refused.of === wish) ? refused : null) ?? foretoldNo;
   const heading = fresh ? W.addPerson : (card?.name || '');
   const nameOf = (id) => (Array.isArray(shownTown?.npcs) ? shownTown.npcs : []).find((p) => p && String(p.id) === String(id))?.name || '';
   const instName = (name) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');

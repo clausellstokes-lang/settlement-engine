@@ -33,6 +33,9 @@ import { followsTold } from '../../src/components/townPages/followsTold.js';
 import { personLine, personSaid } from '../../src/components/townPages/nameTold.js';
 import { faceOfInstitution, FACE_SEAT } from '../../src/data/institutionalCatalog.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
+import { rumourTold } from '../../src/components/townPages/rumourTold.js';
+import { OWN_RUMOUR_PREFIX } from '../../src/domain/rumors/rumourEdits.js';
+import { powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
 import { rumourNamesOf, townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
 import { chooseName, foundIn, lineOf, typeName } from '../helpers/personSheet.js';
 
@@ -99,6 +102,12 @@ describe('a new NPC', () => {
     vi.useRealTimers();
     await waitFor(() => expect(page.q('[data-town-refusal="name_taken"]')).not.toBeNull(), { timeout: 30_000 });
     expect([watch.asked.length, page.q('[data-town-working]'), page.q('[data-town-nothing-chosen]')]).toEqual([1, null, null]);
+    // refused at the press too; with another name nothing of the refusal stands beside what is told
+    fireEvent.click(/** @type {HTMLElement} */ ([...page.c.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add')));
+    await waitFor(() => expect(watch.asked).toHaveLength(2), { timeout: 30_000 });
+    fireEvent.change(lineOf(page.c, 'name'), { target: { value: 'Wenna Hartley' } });
+    await waitFor(() => expect(page.lines('[data-town-cards="added"]')).toEqual(['Wenna Hartley, Keeper of the weir']), { timeout: 30_000 });
+    expect(page.q('[data-town-refusal]')).toBeNull();
   }, 90_000);
 });
 
@@ -129,7 +138,42 @@ describe('what the mouse is on', () => {
   }, 90_000);
 });
 
+describe('one NPC, several steps', () => {
+  test('given another name and deleted: one name for them all over the column; the name put back is no change', async () => {
+    const who = town.npcs.find((/** @type {any} */ p) => town.relationships.some((/** @type {any} */ t) => t.from === p.id));
+    const page = open(`person:${galleryMemberKey(who)}`);
+    await waitFor(() => expect(lineOf(page.c, 'hook')?.disabled).toBe(false), { timeout: 30_000 });
+    const name = async (/** @type {string} */ to, /** @type {number} */ steps) => {
+      fireEvent.change(lineOf(page.c, 'name'), { target: { value: to } });
+      fireEvent.keyDown(lineOf(page.c, 'name'), { key: 'Enter' });
+      await waitFor(() => expect(page.steps()).toHaveLength(steps), { timeout: 30_000 });
+    };
+    await name('Bo Peep', 1);
+    await waitFor(() => expect(page.lines('[data-town-cards="changed"]')).toContain('Bo Peep: Name'));
+    const [yes, no] = page.c.querySelectorAll('[data-town-delete] button');
+    fireEvent.click(yes);
+    await waitFor(() => expect(page.lines('[data-town-follows="ties-ended"]').some((l) => String(l).includes('Bo Peep'))).toBe(true), { timeout: 30_000 });
+    const parts = [...page.column().querySelectorAll('[data-town-cards], [data-town-follows]')].map((x) => x.textContent).join(' ');
+    expect([parts.includes('Bo Peep'), parts.includes(who.name)]).toEqual([true, false]);
+    fireEvent.click(no);
+    await waitFor(() => expect(page.lines('[data-town-cards="changed"]')).toContain('Bo Peep: Name'), { timeout: 30_000 });
+    await name(who.name, 2);
+    await quiet(page);
+  }, 90_000);
+});
+
 describe('a rumour', () => {
+  test('in the maker\'s own words names the NPCs and the powers its words name, and nobody else', () => {
+    const [one, two] = town.npcs;
+    const power = town.powerStructure.factions.find((/** @type {any} */ f) => f.hidden !== true).faction;
+    const withRumour = (/** @type {any} */ over) => ({ ...town, dmNotes: { rumours: { edits: {}, added: [{ id: 'own_0123456789abcdef', words: 'x', ...over }] } } });
+    const id = `${OWN_RUMOUR_PREFIX}0123456789abcdef`;
+    const at = (/** @type {string} */ said) => withRumour({ id, words: said });
+    const told = Object.fromEntries(rumourTold(town, at(`${one.name} and ${two.name} robbed ${powerNameWithArticle(power)}.`), id));
+    expect([told.NPCs.split(', ').sort(), told.Powers]).toEqual([[one.name, two.name].sort(), power]);
+    expect(Object.fromEntries(rumourTold(at(`${one.name} is a thief.`), at('Somebody is a thief.'), id))).toEqual({ Changed: 'What people say', NPCs: `${one.name}, now nobody` });
+  });
+
   test('a suggestion taken on "Add rumour": added, where it is heard, whom it names; nothing else changes', async () => {
     const page = open('rumours:add');
     await quiet(page);
@@ -173,6 +217,8 @@ describe('who an institution backs', () => {
     const slider = /** @type {HTMLInputElement} */ (page.c.querySelector('input[type="range"]'));
     fireEvent.change(slider, { target: { value: slider.value === '100' ? '0' : '100' } });
     expect(page.lines('[data-town-follows="powers"]').length).toBeGreaterThan(0);
+    // a power the slider raises is told by its influence from nought, and not once more among what comes
+    for (const line of page.lines('[data-town-follows="powers"]')) if (/ influence from 0 to /.test(String(line))) expect(page.column().textContent).not.toContain('Also added'); // anchored: the same column is found to hold the power's line
     expect(page.steps()).toHaveLength(0);
   }, 90_000);
 });

@@ -384,9 +384,9 @@ export default function EditingPage({ address, saveId = null }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `same` and `leadOf` read what these name
   }, [fields, now, start]);
   const nameNow = frame?.kind === 'event' && !whole?.yes && now.name && start.name && !same(now.name, start.name.state) ? now.name.html : '';
-  const [followed, setFollowed] = useState(/** @type {string[]} */ ([]));
+  const [followed, setFollowed] = useState(/** @type {{ of: string, pages: string[] }} */ ({ of: '', pages: [] })); // `of`: the name that was read
   useEffect(() => {
-    const timer = setTimeout(() => setFollowed(nameNow ? pagesThatFollow(kit.laid ?? kit.record, address, { field: ['name'], ...now.name }) : []), nameNow ? 700 : 0);
+    const timer = setTimeout(() => setFollowed({ of: nameNow, pages: nameNow ? pagesThatFollow(kit.laid ?? kit.record, address, { field: ['name'], ...now.name }) : [] }), nameNow ? 700 : 0);
     return () => clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the new name, and only that
   }, [nameNow, kit.record, address]);
@@ -523,8 +523,8 @@ export default function EditingPage({ address, saveId = null }) {
               <>
                 {wordsMoved.map(([label, names]) => <ToldPart key={label} label={label} run={names} data-town-words={label} />)}
                 {tie?.told && <WhatChanges told={tie.told} alone={!wordsMoved.length && !tie.working} />}
-                {followed.length > 0 && <ToldPart label={W.newNameOn} run={followed} data-town-name-on="" />}
-                {changed && !tie?.told && !followed.length && !working && <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>}
+                {followed.of === nameNow && <ToldPart label={W.newNameOn} run={followed.pages} data-town-name-on="" />}
+                {changed && !tie?.told && followed.of === nameNow && !followed.pages.length && !working && <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>}
               </>
             )}
           </div>

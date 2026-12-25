@@ -104,8 +104,11 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // WHAT A PERSON'S CHANGE BRINGS (WHAT CHANGES; the owner's words of 2026-12-25): the labels under "What changes" beyond those above
   newTies: 'New ties',
   endedTies: 'Ended ties',
+  changedTies: 'Changed ties',
   newConflicts: 'New conflicts',
   endedConflicts: 'Ended conflicts',
+  changedConflicts: 'Changed conflicts',
+  sameInfluence: 'No power gains or loses influence.', // where people or conflicts move and no power's figure does
   inInstitutions: 'NPCs in an institution',
   placesInPowers: 'Places in the powers',
   newNameOn: 'The new name is also on',
@@ -297,6 +300,8 @@ export const legitimacyLine = (rises, word) => `${rises ? PROJECTION_WORDS.legit
  */
 /** (7) @param {string} power @param {boolean} rises how the people of a power stand with one another */
 export const unityLine = (power, rises) => `${power}: unity ${rises ? 'rises' : 'falls'}`;
+/** Two of the settlement's own and what stands between them, where one of the two parts of it moves: the same order says the second part alone. @param {string} was @param {string} now @param {string} part the second part as it is now @param {boolean} turned the two have changed places */
+export const betweenMoved = (was, now, part, turned) => nowReads(was, turned || !part ? now : part);
 /** Two people and the kind of their tie. @param {string} one @param {string} other @param {string} kind */
 export const tieLine = (one, other, kind) => `${one} and ${other}: ${kind || TOWN_PAGE_WORDS.tie}`;
 /** Two powers and what they fight over. @param {string} one @param {string} other @param {string} issue */

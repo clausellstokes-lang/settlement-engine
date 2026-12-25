@@ -1,9 +1,10 @@
 import { personOf } from '../new/tabs/peopleView.js';
 import { cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
 import { institutionDescShown } from '../../domain/display/institutionDescShown.js';
-import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
+import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
-import { withStop } from '../../domain/display/townText.js';
+import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
+import { curly, withStop } from '../../domain/display/townText.js';
 import { upperFirst } from '../../domain/display/labelCase.js';
 import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
 import { nameOf } from '../../domain/rulingPower.js';
@@ -42,15 +43,20 @@ export const foundKey = ({ group, name }) => `${group}:${name}`;
 export function nameTold(town, key) {
   const at = key.indexOf(':');
   const [group, name] = [key.slice(0, at), key.slice(at + 1)];
+  /** Whether a stored name is the one the list prints, which may turn its marks. @param {unknown} stored */
+  const isIt = (stored) => typeof stored === 'string' && curly(stored) === curly(name);
   const told = (/** @type {unknown} */ desc) => (typeof desc === 'string' && desc.trim() ? { name, desc: desc.trim(), needs: [], notes: [], facts: /** @type {Array<[string, string]>} */ ([]) } : null);
   switch (group) {
-    case 'NPCs': { const card = list(town?.npcs).find((p) => p.name === name); return card ? told(personLine(personSaid(card, town))) : null; }
+    case 'NPCs': { const card = list(town?.npcs).find((p) => isIt(p.name)); return card ? told(personLine(personSaid(card, town))) : null; }
     case 'Institutions': {
-      const house = list(town?.institutions).find((i) => [String(i.name), institutionHouseLabelShownIn(String(i.name), town), nameMarkPrinted(String(institutionHouseLabelShownIn(String(i.name), town) || ''))].includes(name));
+      const house = list(town?.institutions).find((i) => {
+        const shown = institutionHouseLabelShownIn(String(i.name), town);
+        return [i.name, shown, nameMarkPrinted(String(shown || '')), houseNameShownIn(i.name, town), institutionDisplayNameShownIn(String(i.name), town)].some(isIt);
+      });
       return house ? told(institutionDescShown(house, town, { audience: 'owner' })) : null;
     }
     case 'Powers': {
-      const row = list(town?.powerStructure?.factions).find((f) => nameOf(f) === name || powerNameListed(town, nameOf(f)) === name);
+      const row = list(town?.powerStructure?.factions).find((f) => isIt(nameOf(f)) || isIt(powerNameListed(town, nameOf(f))));
       return row ? told(powerDescShownOf(town, row, row.desc)) : null;
     }
     default: return null;

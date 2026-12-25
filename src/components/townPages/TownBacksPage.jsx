@@ -6,10 +6,10 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
-import { offeredPointsOf } from '../../domain/townEdit/pushedPowers.js';
+import { offeredPointsOf, withPowersNamed } from '../../domain/townEdit/pushedPowers.js';
 import SaveLine from './SaveLine.jsx';
 import { moveShare } from './backsSliders.js';
-import { followsTold } from './followsTold.js'; import { summary } from './changeSummary.js'; import { tellTogether } from './tellTogether.js';
+import { followsTold, saidOnce } from './followsTold.js'; import { summary } from './changeSummary.js'; import { tellTogether } from './tellTogether.js';
 import WhatChanges, { toldOf } from './WhatChanges.jsx';
 import { Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
@@ -87,10 +87,11 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     if (answer ? !answer.ok : !count) return null;
     const after = answer?.ok ? answer.town.settlement : town;
     const laid = [...steps, ...(answer?.ok ? [answer] : [])];
-    return { ...toldOf(tellTogether(/** @type {any} */ (laid)), () => false, base, after, summary), follows: followsTold(base, after, { ofPowers: true }) };
+    const follows = followsTold(base, after, { ofPowers: true });
+    return { ...toldOf(saidOnce(tellTogether(/** @type {any} */ (laid)), follows), () => false, base, after, summary), follows };
   }, [town, row, read, name, at, count, steps, base]);
   const teller = useTeller();
-  const explain = useCallback((/** @type {string} */ who) => nameTold(town, foundKey({ group: 'Powers', name: who })), [town]);
+  const explain = useCallback((/** @type {string} */ who) => nameTold(town && withPowersNamed(town, new Set([who.toLowerCase()])), foundKey({ group: 'Powers', name: who })), [town]);
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {

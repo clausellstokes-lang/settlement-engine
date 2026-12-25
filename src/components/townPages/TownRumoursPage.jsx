@@ -87,7 +87,7 @@ export default function TownRumoursPage(props) {
 function RumourSitting({ kind, saveId, onClose, onAgain }) {
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
-  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
+  const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown, of: string }} */ (null));
   // WHAT IS OWED (READER 4's F2): a removed rumour's showing not yet taken back, or the press alone; and the record itself, where its
   // own save was refused after the library's row took it
   const [owed, setOwed] = useState(() => owedOf(saveId, row));
@@ -194,7 +194,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
   const from = useStore((s) => s[TOWN_EDIT_KEY]?.base ?? null);
   const { answer, waits, refused: foretoldNo } = useForetold(get, from, moved && (gone || str(words)) ? { kind: EDIT_RUMOURS, rumours: next } : null, working);
   const told = useMemo(() => (answer && from ? rumourTold(from.settlement, answer.town.settlement, id) : null), [answer, from, id]);
-  const no = refused ?? foretoldNo;
+  const no = (refused?.of === JSON.stringify(next) ? refused : null) ?? foretoldNo; // a refusal stands while the rumour is the one that was refused
   const onSave = async () => {
     if (working || !saveLive || hash.unfinished()) return;
     setWorking(true); setSaveFault(null); setRefused(null); const counted = tally.saving();
@@ -202,7 +202,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
     if (moved || recordOwed) {
       // what is written is always what the page shows now, whatever an earlier refused Save had taken
       const taken = await applyTownEditChange(get, set, { kind: EDIT_RUMOURS, rumours: next });
-      if (!taken.ok) { setWorking(false); setRefused({ code: taken.code, detail: taken.detail }); return; }
+      if (!taken.ok) { setWorking(false); setRefused({ code: taken.code, detail: taken.detail, of: JSON.stringify(next) }); return; }
       const result = await saveTownEdit(get, set);
       // from the moment the library's row holds the rumour no more, its showing is owed; a refused Save laid back leaves the row holding it
       if (gone && noLongerHeld(rowNow()?.settlement, id)) { oweTakeBack(saveId); setOwed('take_back_failed'); due = true; }

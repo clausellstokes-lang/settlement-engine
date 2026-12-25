@@ -85,9 +85,25 @@ export function changesOf(s, i, each = 4) {
 }
 
 const words = (v) => (typeof v === 'string' ? v.trim() : '');
+/** What comes, goes and moves between two and two: the same two on both sides, whatever their order, are one thing that moved. */
+function betweenBoth(a, b, read, say) {
+  const pair = ([x, y]) => [x, y].sort().join('\n');
+  const rest = [...read(a)];
+  const out = { came: [], went: [], moved: [] };
+  const left = read(b).filter((n) => { const at = rest.findIndex((o) => o.join('\n') === n.join('\n')); if (at >= 0) rest.splice(at, 1); return at < 0; });
+  for (const n of left) {
+    const at = rest.findIndex((o) => pair(o) === pair(n));
+    if (at < 0) { out.came.push(say(...n)); continue; }
+    const [o] = rest.splice(at, 1);
+    out.moved.push(`${say(...o)}, now ${o[0] === n[0] ? say(...n).slice(say(n[0], n[1], '').length) : say(...n)}`);
+  }
+  out.went = rest.map((o) => say(...o));
+  for (const k of Object.keys(out)) out[k].sort();
+  return out;
+}
 const rolesOf = (s) => list([s.stress].flat()).map((c) => [c.type, new Map(), c]).map(([type, , c]) => {
   const by = {};
-  for (const r of list(c.cast?.roles)) (by[r.role] ??= []).push(String(r.name));
+  for (const r of list(c.cast?.roles)) (by[r.role] ??= []).push(String(r.id ?? r.name));
   return [type, Object.fromEntries(Object.entries(by).map(([k, v]) => [k, v.sort().join('|')]))];
 });
 
@@ -95,9 +111,9 @@ const rolesOf = (s) => list([s.stress].flat()).map((c) => [c.type, new Map(), c]
 export function movedBetween(a, b) {
   const people = (s) => new Map(list(s.npcs).map((p) => [String(p.id), p]));
   const [was, now] = [people(a), people(b)];
-  const ties = (s) => new Map(list(s.relationships).map((t) => [`${t.from}>${t.to}>${t.typeName || t.type}`, `${people(s).get(String(t.from)).name} and ${people(s).get(String(t.to)).name}: ${statusCase(t.typeName || t.type)}`]));
-  const [ta, tb] = [ties(a), ties(b)];
-  const fights = (s) => list(s.conflicts).map((c) => `${words(c.parties[0])} against ${words(c.parties[1])}: ${words(c.issue)}`);
+  const nameOf = (id) => (now.get(String(id)) ?? was.get(String(id))).name;
+  const ties = betweenBoth(a, b, (s) => list(s.relationships).map((t) => [String(t.from), String(t.to), t.typeName || t.type]), (x, y, k) => `${nameOf(x)} and ${nameOf(y)}: ${statusCase(k)}`);
+  const fights = betweenBoth(a, b, (s) => list(s.conflicts).map((c) => [words(c.parties[0]), words(c.parties[1]), words(c.issue)]), (x, y, k) => `${x} against ${y}: ${k}`);
   const at = (s, name) => list(s.npcs).filter((p) => p.institution?.kind === 'house' && p.institution.key === name).length;
   const place = (p, power) => { const m = list(p?.memberships).find((x) => x.power === power); return m ? m.rank ?? 0 : null; };
   const ids = [...new Set([...was.keys(), ...now.keys()])];
@@ -106,9 +122,8 @@ export function movedBetween(a, b) {
   const [ca, cb] = [new Map(rolesOf(a)), new Map(rolesOf(b))];
   const unity = (s, power) => unityOf(power, list(s.npcs), list(s.relationships));
   return {
-    tiesNew: [...tb].filter(([k]) => !ta.has(k)).map(([, l]) => l).sort(),
-    tiesEnded: [...ta].filter(([k]) => !tb.has(k)).map(([, l]) => l).sort(),
-    conflictsNew: fights(b).filter((l) => !fights(a).includes(l)).sort(), conflictsEnded: fights(a).filter((l) => !fights(b).includes(l)).sort(),
+    tiesNew: ties.came, tiesEnded: ties.went, tiesChanged: ties.moved,
+    conflictsNew: fights.came, conflictsEnded: fights.went, conflictsChanged: fights.moved,
     houses: list(b.institutions).filter((h) => at(a, h.name) !== at(b, h.name)).map((h) => `from ${at(a, h.name)} to ${at(b, h.name)}`).sort(),
     /** the people whose place in some power moved, and how many places */
     places: ids.map((id) => {
@@ -133,17 +148,18 @@ export function movedBetween(a, b) {
 }
 
 /** The same out of the column's own answer. @param {import('../../src/components/townPages/followsTold.js').Follows} told */
-export function movedAsTold(told) {
+export function movedAsTold(told, crises = []) {
   const of = (id) => told.parts.find((p) => p.id === id)?.lines ?? [];
   const powers = of('powers');
   /** @type {Record<string, string[]>} */
   const cards = {};
   for (const line of [...told.cards.added, ...told.cards.changed, ...told.cards.removed]) {
+    if (/: (?:Hook, )?Stakes$/.test(line) || crises.some((c) => line === `${c}: Hook`)) continue; // a crisis's own words, held in the test itself
     const m = /^(.*?): (.*)$/.exec(line);
     if (m) cards[m[1]] = [...(cards[m[1]] ?? []), ...m[2].split(', ')];
   }
   return {
-    tiesNew: [...of('ties-new')].sort(), tiesEnded: [...of('ties-ended')].sort(), conflictsNew: [...of('conflicts-new')].sort(), conflictsEnded: [...of('conflicts-ended')].sort(),
+    tiesNew: [...of('ties-new')].sort(), tiesEnded: [...of('ties-ended')].sort(), tiesChanged: [...of('ties-changed')].sort(), conflictsChanged: [...of('conflicts-changed')].sort(), conflictsNew: [...of('conflicts-new')].sort(), conflictsEnded: [...of('conflicts-ended')].sort(),
     houses: of('institutions').map((l) => l.slice(l.lastIndexOf(': ') + 2)).sort(),
     places: of('places').map((l) => { const at = l.indexOf(': '); return `${l.slice(0, at)} ${l.slice(at + 2).split('; ').length}`; }).sort(),
     influence: powers.filter((l) => / influence from /.test(l)).map((l) => l.replace(/, now .*$/, '')).sort(),

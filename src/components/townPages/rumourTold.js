@@ -1,5 +1,9 @@
 import { rumourNamesOf, townRumorWordsOf } from '../../domain/rumors/rumorWords.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
+import { nameOf } from '../../domain/rulingPower.js';
+import { curly } from '../../domain/display/townText.js';
+import { wholeNameTest } from '../../domain/townEdit/wholeName.js';
+import { powerNameAfterArticle } from '../../data/people/powerSentenceName.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { nowReads, TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
 
@@ -15,11 +19,12 @@ function read(town, id) {
   const told = townRumorWordsOf(town).find((w) => w.id === id);
   const names = told ? rumourNamesOf(town, id) : null;
   if (!told || !names) return null;
-  const people = new Map((Array.isArray(town.npcs) ? town.npcs : []).map((/** @type {any} */ p) => [String(p?.id), String(p?.name ?? '')]));
+  // WHOM IT NAMES IS READ FROM ITS WORDS: what the record keeps beside a rumour also holds whom the truth is about, which nobody says
+  const named = (/** @type {unknown[]} */ all, /** @type {(name: string) => string} */ inWords = (n) => n) => all.map((x) => String(x ?? '')).filter((name) => name && wholeNameTest(curly(inWords(name)))?.test(curly(told.telling)));
   const run = (/** @type {string[]} */ all) => orderByName([...new Set(all.filter(Boolean))], (n) => n).join(', ');
   return {
     words: told.telling, truth: [told.kind, told.so].filter(Boolean).join('\n'), place: names.place ? String(houseNameShownIn(names.place, town)) : '',
-    people: run(names.people.map((p) => people.get(p) ?? '')), powers: run(names.powers),
+    people: run(named((Array.isArray(town.npcs) ? town.npcs : []).map((/** @type {any} */ p) => p?.name))), powers: run(named((town.powerStructure?.factions ?? []).filter((/** @type {any} */ f) => f && f.hidden !== true).map(nameOf), powerNameAfterArticle)),
   };
 }
 
