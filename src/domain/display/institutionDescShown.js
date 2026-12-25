@@ -17,6 +17,8 @@
  * READER's page re-answers EVERY sibling set, on the FLOOR (`traditions/traditionFloor.js :: traditionFloorOf`: the record
  * less every house a DM can hide whole, X-21e), so the docks a page lists are read and no hidden house is: the floor never
  * moves with the DM's hides, so no re-answer is a tell. The owner's page re-answers on the record itself.
+ * THE PLACE AS IT STANDS (round 2 of 2026-12-25): what the sibling sets have answered is then asked against every need the tables declare
+ * (`descForThePlace.js`; the rows, and how one is laid: `data/institutionDescNeeds.js`): a line refused gives way to another of its pool, or to a plain one.
  * Read by the Institutions tab, and once for the whole-document surfaces by `printRecord.js` (S-A-2): one leaf.
  *
  * Pure: no randomness, no clock, no write.
@@ -79,17 +81,18 @@ export function institutionDescShown(inst, settlement, options = {}) {
   const written = own && writtenFor(inst, 'desc'); if (written) return written; // SAMPLE WORDS: a text written for this house is printed as written
   if (!own || !audience || !settlement || typeof settlement !== 'object') return own; // S-A-4: no audience, as stored
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
+  const facts = () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement));
+  const placed = (/** @type {string} */ line) => (ofItsMaker(inst) ? line : descForThePlace(line, { facts, noun, house: nameOf(inst) ?? '' })); // ROUND 2 (2026-12-25): every need a table declares, asked of the place as it stands
   const line0 = asThePoolsSpell(own), set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(line0); // THE POOLS' SPELLING: a line stored in the older spelling is the same line
   if (!set) { // SPELLING 3 (B): the one spelling printed for a line the tables know; a custom house's words print as stored
     if (ofItsMaker(inst) && !isKnownDescLine(own, noun)) return own;
-    const line = churchLineShown(cultureWordsOf(isKnownDescLine(own, noun) ? line0 : own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
+    const line = churchLineShown(cultureWordsOf(isKnownDescLine(own, noun) ? placed(line0) : own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
     return isKnownDescLine(own, noun) ? asOffered(descPrintedBritish(line, noun), /** @type {{ name?: unknown } | null} */ (inst)) : line;
   }
   // S-E-2 (the chair's ruling of 19:55 UTC): a READER's description is re-answered on the FLOOR (`traditionFloorOf`: the
   // record less every hideable house, each less its function eye), which no veil state moves; the owner's on the record
-  const shown = lineOnFinal(line0, { siblings: { [line0]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
-    () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
-  return descPrintedBritish(churchLineShown(cultureWordsOf(typeof shown === 'string' ? shown.trim() : line0, settlement, audience), /** @type {never} */ (settlement)), noun); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
+  const shown = lineOnFinal(line0, { siblings: { [line0]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) }, facts);
+  return descPrintedBritish(churchLineShown(cultureWordsOf(placed(typeof shown === 'string' ? shown.trim() : line0), settlement, audience), /** @type {never} */ (settlement)), noun); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
 }
 
 /** Is this a house of the maker's own making? @param {unknown} inst @returns {boolean} */
@@ -247,5 +250,5 @@ function indexOf(table, noun) {
   }
   return index;
 }
-import { descPrintedBritish, isKnownDescLine } from './institutionDescBritish.js'; // SPELLING 3 (B): the one spelling, printed
+import { descForThePlace } from './descForThePlace.js'; import { descPrintedBritish, isKnownDescLine } from './institutionDescBritish.js'; // SPELLING 3 (B): the one spelling, printed
 import { writtenFor } from './writtenWords.js';
