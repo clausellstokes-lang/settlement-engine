@@ -12,5 +12,5 @@ export function wordsInHash(hash = typeof window === 'undefined' ? '' : window.l
   try { return decodeURIComponent(at.slice(NAME.length)); } catch { return ''; }
 }
 
-/** The hash that holds these words, '' for none. @param {string} words @returns {string} */
-export const hashOfWords = (words) => (words ? `#${NAME}${encodeURIComponent(words)}` : '');
+/** The hash that holds these words, '' for none; half a sign (an emoji cut in two) is left out, for an address cannot hold it. @param {string} words @returns {string} */
+export const hashOfWords = (words) => { const whole = String(words || '').replace(/\p{Cs}/gu, ''); return whole ? `#${NAME}${encodeURIComponent(whole)}` : ''; };

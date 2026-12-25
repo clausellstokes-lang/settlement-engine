@@ -13,15 +13,16 @@
  *
  * A WORD NOTHING KNOWS is first read as the nearest words that exist; if none does, it is left out of a longer question.
  *
- * A HELD THING (searchTable.js :: heldBack; the thing's own `held`) is found by its own name alone: by no table, no idea and no text.
+ * A HELD THING (searchTable.js :: heldBack; the thing's own `held`) is found by its own name alone, as it was typed (`calledAs`): by no
+ * table, no idea, no text, no slip of the finger and no word of its family.
  *
  * Pure. Read by the searches' lazy chunks alone, never by first paint.
  *
  * @enforced-by tests/domain/search/searchList.test.js
  */
 import { MATCH, STEP, foldSearchText, foldedOf, matchScore, namedWords, ownWordScore, readingsOf, singularOf, stemsOf, wordsOfQuery } from '../dossier/dossierSearchMatch.js';
-import { heldBack, knownWords, listWordsFor, searchQueryTwins, unitOf as tableUnit, unitScore } from './searchTable.js';
-import { ideasFor, ideaWords, themesVersion } from './searchIdeas.js';
+import { heldBack, knownWords, listWordsFor, namesHeld, searchQueryTwins, unitOf as tableUnit, unitScore } from './searchTable.js';
+import { ideasFor, ideaWords, themesPending, themesVersion } from './searchIdeas.js';
 import { nearestWords, vocabularyOf } from './searchSlips.js';
 
 /** How many related things stand in one group. */
@@ -57,6 +58,7 @@ const PLACE = new Set('town towns village villages city cities settlement settle
  * @property {ReadonlyArray<{ words: ReadonlyArray<string>, at: number }>} [led]  the site's own words that lead to it, `at` its place in their row
  * @property {string} [type]     'institution', 'service', 'good' where the held rows may name it
  * @property {boolean} [scale]  a level of a scale ("Stable"), found by its very word
+ * @property {string[]} [said]   what is said of it that much of its list shares: found by the very words, by nothing else
  * @property {boolean} [held]    found by its own name alone
  * @property {string} [key]      an address the themes may name it by
  * @property {any} [raw]         what the caller asked for
@@ -78,7 +80,7 @@ function sharedWords() {
 
 /** @param {ReadonlyArray<ListThing>} given @returns {SearchList} */
 export function makeSearchList(given) {
-  const things = given.map((t) => ({ ...t, names: t.names.filter(Boolean), kinds: (t.kinds || []).filter(Boolean), text: (t.text || []).filter(Boolean) }));
+  const things = given.map((t) => ({ ...t, names: t.names.filter(Boolean), kinds: (t.kinds || []).filter(Boolean), text: (t.text || []).filter(Boolean), held: Boolean(t.held) || heldBack(/** @type {any} */ (t)) }));
   /** @type {Map<string, ListThing[]>} */
   const byName = new Map();
   const words = new Set();
@@ -101,7 +103,33 @@ export const wordsAsked = (query) => wordsOfQuery(foldSearchText(typeof query ==
 /** How much of a text is read: a page pasted into the field is asked by its beginning. */
 const LONGEST = 400;
 /** Whether enough is typed for an answer: from the second letter on. @param {unknown} query */
-export const isListAsked = (query) => wordsAsked(query).join('').replace(/'/g, '').length >= 2;
+export const isListAsked = (query) => tokensOf(typeof query === 'string' ? query.slice(0, LONGEST) : query).join('').length >= 2;
+
+/** The words of a text in whatever letters they are written, the marks inside them left out. @param {unknown} text @returns {string[]} */
+const tokensOf = (text) => foldSearchText(text).replace(/['\u2019]/g, '').match(/[\p{L}\p{N}]+/gu) || [];
+/** @type {WeakMap<object, { typed: string, words: string[] }[]>} */
+const nameTokens = new WeakMap();
+/**
+ * How a thing's own name answers what was typed, letter for letter: the whole name, the words of it that stand together, the last of them
+ * perhaps still being typed. In any script, and with no slip forgiven.
+ * @param {ListThing} t @param {string[]} typed @param {boolean} whole whether the last word is one that exists, and so begins no other
+ */
+function calledAs(t, typed, whole) {
+  let of = nameTokens.get(t);
+  if (!of) { of = t.names.map((n) => ({ typed: tokensOf(n).join(' '), words: tokensOf(n).map(singularOf) })); nameTokens.set(t, of); }
+  const asked = typed.map(singularOf);
+  const last = typed.length - 1;
+  const very = typed.join(' ');
+  let best = 0;
+  for (const { typed: called, words: name } of of) {
+    if (very && called === very) return MATCH.EXACT;
+    for (let at = 0; asked.length && at + asked.length <= name.length; at += 1) {
+      if (!asked.every((w, i) => name[at + i] === w || (i === last && !whole && name[at + i].startsWith(typed[last])))) continue;
+      best = Math.max(best, at === 0 ? MATCH.PREFIX : MATCH.WORD);
+    }
+  }
+  return best;
+}
 
 /** Whether a word only names a settlement's size or says "place". @param {string} w */
 export const isPlaceWord = (w) => PLACE.has(w);
@@ -129,7 +157,7 @@ function meant(list, typed) {
   /** @type {string[][]} */
   let out = [[]];
   for (const w of typed) {
-    const near = isKnown(list, w) ? [w] : [...twoWords(w, list.vocabulary), ...nearestWords(w.replace(/'/g, ''), list.vocabulary)];
+    const near = isKnown(list, w) ? [w] : [...twoWords(w, list.vocabulary), ...(themesPending() ? [] : nearestWords(w.replace(/'/g, ''), list.vocabulary))];
     if (!near.length) lost.add(w);
     const each = near.length ? near.slice(0, 4) : [w];
     out = out.flatMap((had) => each.map((x) => [...had, x])).slice(0, 4);
@@ -175,10 +203,22 @@ export function askSearchList(list, query) {
   const typed = wordsAsked(query);
   /** @type {Map<ListThing, number>} */
   const scores = new Map();
+  // By its very name, as typed: a held thing by this alone, any other where it is the whole name or is written in letters the tables do not know.
+  const letters = tokensOf(typeof query === 'string' ? query.slice(0, LONGEST) : query);
+  const named = namedWords(letters);
+  const strange = letters.some((w) => !/^[a-z0-9]+$/.test(w));
+  const whole = list.vocabulary.whole.has(letters[letters.length - 1]);
+  // A question that says a held row's word is answered by what is called so, and leads to nothing else.
+  const dark = namesHeld(letters.join(' '));
+  for (const t of list.things) {
+    const score = Math.max(calledAs(t, letters, whole), t.held && named.length < letters.length ? calledAs(t, named, whole) : 0);
+    if (score && (dark || t.held || strange || score === MATCH.EXACT)) scores.set(t, score);
+    else if (t.said?.some((w) => plainKey(w) === plainKey(letters.join(' ')) || singularOf(plainKey(w)) === singularOf(letters.join(' ')))) scores.set(t, MATCH.TEXT);
+  }
   /** @type {Map<ListThing, number>} */
   const ideas = new Map();
-  const readings = meant(list, typed);
-  const said = new Set();
+  const readings = typed.length && !dark ? meant(list, typed) : [];
+  const said = new Set(strange || dark ? letters : []);
   for (const [turn, { words, lost }] of readings.entries()) {
     const less = turn * 2; // the likeliest reading of a slip stands before the others
     const kept = words.filter((w) => !lost.has(w));
@@ -207,10 +247,10 @@ function askOnce(list, words, cut, keep, relate) {
   const whole = namedWords(words).map(one);
   /** @type {Map<ListThing, number>} what each thing is lent by everything that belongs to the question, between 0 and 1 */
   const lent = new Map();
-  const lend = (/** @type {ListThing} */ t, /** @type {number} */ worth) => { if (worth > 0) lent.set(t, 1 - (1 - (lent.get(t) || 0)) * (1 - Math.min(0.97, worth))); };
+  const lend = (/** @type {ListThing} */ t, /** @type {number} */ worth) => { if (worth > 0 && !t.held) lent.set(t, 1 - (1 - (lent.get(t) || 0)) * (1 - Math.min(0.97, worth))); };
   let thing = false; // whether a thing was found by its name, its kind or another word for it
   const found = (/** @type {ListThing} */ t, /** @type {number} */ score) => {
-    if (score <= MATCH.NONE) return;
+    if (score <= MATCH.NONE || t.held) return;
     if (score < CALLED && !mention) return;
     if (score >= MATCH.NAME) thing = true;
     keep(t, score);
@@ -218,7 +258,7 @@ function askOnce(list, words, cut, keep, relate) {
   const last = words[words.length - 1];
   /** How well a thing answers a word or a phrase; `begun`: whether its last word may still be being typed. */
   const scoreOf = (/** @type {ListThing} */ t, /** @type {ReturnType<typeof unitOf>} */ unit, begun = true) => {
-    if (t.held || heldBack(/** @type {any} */ (t))) return Math.max(...unit.typed.map((x) => matchScore({ type: t.type, names: t.names, text: [] }, x)));
+    if (t.held) return MATCH.NONE;
     const score = unitScore(/** @type {any} */ (t), unit);
     if (t.scale && score === STEP.NUMBER) return MATCH.TEXT; // "stables" asks for no settlement that is stable
     if (score && score !== STEP.PART && score !== STEP.OFFICE_PART && score !== STEP.TEXT_PART) return score;
@@ -230,7 +270,7 @@ function askOnce(list, words, cut, keep, relate) {
     if (words.length > 1 || word.length < 4) return score ? ownWordScore(/** @type {any} */ (t), unit.own) : MATCH.NONE;
     return (score && ownWordScore(/** @type {any} */ (t), unit.own)) || (score > STEP.TEXT_PART || formsIn(foldedOf(/** @type {any} */ (t)).text, word) ? STEP.TEXT_PART : MATCH.NONE);
   };
-  for (const t of list.things) if (t.led && !t.held) found(t, ledScore(t, telling.map(one), whole, !cut && !list.vocabulary.whole.has(whole[whole.length - 1])));
+  for (const t of list.things) if (t.led) found(t, ledScore(t, telling.map(one), whole, !cut && !list.vocabulary.whole.has(whole[whole.length - 1])));
   // Two sizes asked of together ("village or town") are each an answer.
   if (telling.length > 1 && telling.every((w) => PLACE.has(w))) for (const unit of telling.map((w) => unitOf(w))) for (const t of list.things) { const n = scoreOf(t, unit); if (n >= STEP.NUMBER) found(t, STEP.OWN); }
   const phrases = [...reading.phrases, telling.join(' ')].filter((s, i, all) => s.length > 1 && all.indexOf(s) === i);
@@ -262,12 +302,12 @@ function askOnce(list, words, cut, keep, relate) {
   if (!idle) for (const [name, worth] of ideasFor(words.map(one), telling.map(one))) {
     const called = list.byName.get(plainKey(name)) || [];
     // What many of a list are called (a size, a trade route) picks none of them out.
-    if (called.length <= Math.max(8, SHARED * list.things.length)) for (const t of called) if (!t.held && !heldBack(/** @type {any} */ (t))) lend(t, worth);
+    if (called.length <= Math.max(8, SHARED * list.things.length)) for (const t of called) lend(t, worth);
   }
   // The site's own words for a part of what is asked ("phone" in "phone layout broken").
-  for (const t of list.things) if (t.led?.length && !t.held) lend(t, ledPart(t, words.map(one), telling.map(one)));
+  for (const t of list.things) if (t.led?.length) lend(t, ledPart(t, words.map(one), telling.map(one)));
   const nearOf = unitOf(telling.join(' '));
-  for (const t of list.things) if (t.near?.length && !t.held && !heldBack(/** @type {any} */ (t))) lend(t, matchNear(t, nearOf));
+  for (const t of list.things) if (t.near?.length) lend(t, matchNear(t, nearOf));
   // A question no thing answers whole: what answers the words that tell the most, beside what the themes gave.
   if (!thing && grid && !idle) {
     const rare = units.map((_, j) => { const n = /** @type {number[][]} */ (grid).filter((r) => r[j] >= CALLED).length; return n ? 1 / Math.sqrt(n) : 0; });
@@ -280,7 +320,7 @@ function askOnce(list, words, cut, keep, relate) {
   // "A random village": the place itself, where nothing else is called by the words.
   if (!thing) for (const w of words) if (PLACE.has(w) && !telling.includes(w)) {
     const size = one(w);
-    for (const t of list.things) if (!t.held && (t.holds ? t.kinds || [] : t.names).some((n) => plainKey(n) === size)) lend(t, 0.35);
+    for (const t of list.things) if ((t.holds ? t.kinds || [] : t.names).some((n) => plainKey(n) === size)) lend(t, 0.35);
   }
   for (const [t, worth] of lent) if (worth >= LEAST) relate(t, RELATED * worth);
 }

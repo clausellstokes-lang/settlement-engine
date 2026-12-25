@@ -87,7 +87,8 @@ export function cutAtFound(text, asked, inName = false) {
   let from = 0;
   for (const m of text.matchAll(TOKEN)) {
     const word = [plain(m[0])];
-    if (!asked.some((a) => (inName ? answersInName(a, word) : answersInText(a, word)))) continue;
+    // marked where the word itself or its beginning stands, and not where its letters stand inside another ("safe" in "Unsafe")
+    if (!asked.some((a) => (inName ? answersInName(a, word) > 1 : answersInText(a, word)))) continue;
     if (m.index > from) out.push({ text: text.slice(from, m.index), found: false });
     out.push({ text: m[0], found: true });
     from = m.index + m[0].length;

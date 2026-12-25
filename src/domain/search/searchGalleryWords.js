@@ -56,7 +56,7 @@ function sameAs(w) {
  * @returns {{ words: string[], related: string[] }} both empty where nothing is asked
  */
 export function galleryWordsFor(query) {
-  if (!isListAsked(query)) return { words: [], related: [] };
+  if (!isListAsked(query) || HELD.test(plain(String(query)))) return { words: [], related: [] }; // a held row's name leads nowhere
   const written = wordsAsked(query);
   const typed = wordsMeant(written); // a slip of the finger is read as the word it meant
   const one = (/** @type {string} */ w) => singularOf(w.replace(/'s?$/, ''));

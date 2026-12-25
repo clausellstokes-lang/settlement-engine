@@ -118,6 +118,7 @@ as $$
         -- a size and a terrain count like a tag; a trade route stands among the tags alone
         case when has.any_more then ' ' || regexp_replace(public._gallery_fold_case(concat_ws(' | ', array_to_string(coalesce(r.gallery_tags, '{}'), ' | '), r.tier, r.terrain)), '[^[:alnum:]'']+', ' ', 'g') || ' ' end as tags_read
       from (select exists (select 1 from more) as any_more) has
+      offset 0 -- read once a row, and not again for every word
     ) as reading
     -- 269: HOW THE ROW ANSWERS. The typed words, by 261's rule: 3 in the name, 2 in a tag, 1 in the description, 0 in none; then what the
     -- other words count for, a name or a tag twice a description, the first sent the most

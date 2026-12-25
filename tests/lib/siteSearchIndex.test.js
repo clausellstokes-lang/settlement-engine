@@ -2,7 +2,8 @@
  * siteSearchIndex.test.js: WHAT THE SITE'S SEARCH FINDS, AND WHAT IT NEVER SHOWS (the owner's search of the whole site,
  * 2026-12-25). Hidden things are held by their own switches, each turned here as the build turns it.
  */
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { beforeAll, afterEach, describe, expect, test, vi } from 'vitest';
+import { loadThemes } from '../../src/domain/search/searchIdeas.js';
 
 const doors = vi.hoisted(() => ({ open: /** @type {string[]} */ ([]) }));
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
@@ -94,6 +95,12 @@ describe('the reader’s own settlements', () => {
     expect(own("king's ref")).toEqual(['/settlements/s-2']);
     expect(own('kings refuge')).toEqual(['/settlements/s-2']);
   });
+  test('two of one name are two, and one that is off the stage is none', () => {
+    const saves = [{ id: 'a', name: 'Bree', tier: 'town' }, { id: 'b', name: 'Bree', tier: 'town' }, { id: 'c', name: 'Ghostford', settlement: { name: 'Ghostford', kind: 'phantom' } }];
+    const own = (/** @type {string} */ typed) => find(typed, { signedIn: true, saves }).find((g) => g.id === 'settlements')?.hits.map((h) => h.place.href) || [];
+    expect(own('bree').sort()).toEqual(['/settlements/a', '/settlements/b']);
+    expect(own('ghostford')).toEqual([]);
+  });
   test('nothing inside a dossier is searched, and a signed-out reader has none', () => {
     expect(hrefs(find('Quillfeather', { signedIn: true, saves: SAVES }))).toEqual([]);
     expect(hrefs(find('bjornholt', { signedIn: false, saves: SAVES }))).not.toContain('/settlements/s-1');
@@ -144,12 +151,26 @@ describe('WHAT IS HIDDEN IS NOT FOUND, and comes back by its own switch', () => 
   });
 });
 
+describe('RELATED', () => {
+  beforeAll(loadThemes);
+  test('never stands before an answer: not before the next group\u2019s, nor over one that waits behind "Show all"', () => {
+    let some = 0;
+    for (const q of ['man knows history', 'city below', 'star', 'ink', 'running', 'honor', 'torch', 'bandit', 'heist', 'a hard winter', 'lost my town', 'guard']) {
+      const groups = find(q);
+      const last = groups.map((g) => g.hits.length > 0).lastIndexOf(true);
+      groups.forEach((g, i) => { if (g.related.length) { some += 1; expect(i >= last && g.hits.length <= g.first, `${q}: ${g.id}`).toBe(true); expect(g.related.length).toBeLessThanOrEqual(5); } });
+    }
+    expect(some).toBeGreaterThan(0);
+  });
+});
+
 describe('the words in the address', () => {
   test('stand after the # and come back as they were typed', () => {
     for (const words of ['refund', 'hide a secret', 'player’s 100% & more = #1', 'Björn']) {
       expect(hashOfWords(words).startsWith('#q=')).toBe(true);
       expect(wordsInHash(hashOfWords(words))).toBe(words);
     }
+    expect(wordsInHash(hashOfWords('tavern \ud83c')), 'half a sign breaks nothing').toBe('tavern ');
     expect([hashOfWords(''), wordsInHash(''), wordsInHash('#terms-refunds'), wordsInHash('#q=%E0%A4%A')]).toEqual(['', '', '', '']);
   });
 });

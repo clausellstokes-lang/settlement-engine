@@ -993,12 +993,13 @@ function sanitizeReport(row) {
 }
 
 async function fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, search, filters, summaries }) {
-  const more = await galleryWordsWith(search);
+  const typed = String(search || '').trim(); // a space still being typed is no part of a word
+  const more = await galleryWordsWith(typed);
   const { data, error } = await supabase.rpc('list_gallery_dossiers', {
     page_number: page,
     page_size: pageSize,
     sort_key: sort,
-    search_query: search,
+    search_query: typed,
     filters: { ...normalizeGalleryFilters(filters), ...more },
     exclude_curated: excludeCurated,
   });
@@ -1010,7 +1011,7 @@ async function fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, 
   const rows = summaries ? await withSummaries(data) : data || [];
   const total = Number(rows[0]?.total_count) || rows.length;
   const items = rows.map(sanitizeTile);
-  if (more.related) await markRelated(items, search, more.words);
+  if (more.related) await markRelated(items, typed, more.words);
   return {
     items,
     hasMore: total > (page + 1) * pageSize,

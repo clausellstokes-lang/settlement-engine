@@ -26,6 +26,7 @@ import { SECTION_LABELS, cap } from '../../domain/compendium/sectionLists.js';
 import { LED, RELATED_SHOWN, askSearchList, isListAsked, makeSearchList } from '../../domain/search/searchList.js';
 import { COMPENDIUM_SECTIONS } from '../compendiumSections.js';
 import { customContentShown, firstHundredShown, surveyorButtonShown } from '../launchGate.js';
+import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { NAV, redirectForView, routeLabelForView, viewToPath } from '../routes.js';
 import { VIEW_DESCRIPTIONS } from '../seo.js';
 import { COMPENDIUM_SECTION_META, compendiumEntryPath } from '../seoCompendium.js';
@@ -139,6 +140,7 @@ const compendiumPlace = (e) => place({
 /** A reader's settlements, by name alone. @param {ReadonlyArray<any>} saves @returns {SitePlace[]} */
 export function settlementPlaces(saves) {
   return (saves || []).flatMap((save) => {
+    if (isPhantomSave(save)) return []; // off the stage, and on no shelf (LibraryToolbar.jsx)
     const id = save?.id || save?.settlement?.id;
     const name = save?.name || save?.settlement?.name;
     if (!id || !name) return [];
@@ -215,7 +217,8 @@ export function searchSite(site, query) {
   const seen = new Set();
   const put = (/** @type {any} */ h, /** @type {'hits' | 'related'} */ to) => {
     const { group, place: p } = h.thing.raw;
-    const key = `${group}|${p.name}|${p.where}`; // the catalogue holds a few houses under one printed name
+    // the catalogue holds a few houses under one printed name and one line; two things that differ in either, and two settlements, are two
+    const key = group === 'settlements' ? p.href : `${group}|${p.name}|${p.where}|${p.lines.join('|')}`;
     if (seen.has(key)) return;
     seen.add(key);
     let g = by.get(group);
@@ -235,5 +238,8 @@ export function searchSite(site, query) {
     const near = best >= ITSELF ? Math.max(1, g.hits.filter((h) => h.score >= ITSELF).length) : g.hits.length;
     g.first = Math.min(FIRST_SHOWN, near, g.hits.length);
   }
+  // What is only related never stands before an answer: not before the next group's, nor over one that waits behind "Show all".
+  const answers = groups.filter((g) => g.hits.length);
+  for (const g of answers) if (g !== answers[answers.length - 1] || g.hits.length > g.first) g.related = [];
   return groups;
 }

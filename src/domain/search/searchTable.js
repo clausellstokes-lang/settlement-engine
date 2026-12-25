@@ -115,6 +115,8 @@ export function unitScore(object, unit) {
 
 /** THE HELD ROWS take no word of the table: their houses, what those give, and their good (dossierSearchWords.js :: SEARCH_HELD_ROWS). */
 const HELD_NAME = new RegExp(`\\b(?:slaves?|enslaved|${SEARCH_HELD_ROWS.houseNames.map((n) => escapeRegExp(foldSearchText(n))).join('|')})\\b`);
+/** Whether a question names a held row, or says its word. @param {string} q folded */
+export const namesHeld = (q) => HELD_NAME.test(q);
 /** @param {SearchThing} object @returns {boolean} */
 export function heldBack(object) {
   if (object.type !== 'institution' && object.type !== 'service' && object.type !== 'good') return false;

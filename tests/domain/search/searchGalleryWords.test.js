@@ -25,6 +25,9 @@ describe('the words', () => {
       expect(all.filter((w) => w.length > GALLERY_WORD_LENGTH || !/^[\p{Ll}\p{N}' ]+$/u.test(w) || /slave|traffick|kidnapping ring/.test(w)), q).toEqual([]);
     }
   });
+  test('a held row\u2019s name leads nowhere', () => {
+    for (const q of ['kidnapping ring', 'slave market', 'enslaved persons', 'slaver', 'human trafficking network']) expect(galleryWordsFor(q), q).toEqual({ words: [], related: [] });
+  });
   test('nothing for nothing', () => {
     for (const q of ['', ' ', 'a', '?!', null]) expect(galleryWordsFor(q)).toEqual({ words: [], related: [] });
   });

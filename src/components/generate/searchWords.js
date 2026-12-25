@@ -42,7 +42,7 @@ const lists = new Map();
  * @returns {{ matches: Map<string, number>, related: Map<string, number> }}
  */
 export function rowsFound(kind, things, text) {
-  const of = `${kind}|${things.map((t) => t.key).join('|')}`;
+  const of = `${kind}|${things.map((t) => `${t.key}:${(t.text || []).join('').length}`).join('|')}`;
   let held = lists.get(of);
   if (!held) {
     if (lists.size > 12) lists.clear();

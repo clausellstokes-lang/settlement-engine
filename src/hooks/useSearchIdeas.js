@@ -8,14 +8,21 @@ import { loadThemes, themesVersion } from '../domain/search/searchIdeas.js';
 
 export { loadThemes };
 
+/** How long after a failed fetch the next is tried. */
+const AGAIN = 4000;
+
 /** @param {boolean} wanted whether something is typed (or the page is itself the search) @returns {number} */
 export function useSearchIdeas(wanted) {
   const [at, setAt] = useState(themesVersion);
   useEffect(() => {
     if (!wanted || at) return undefined;
     let here = true;
-    loadThemes().then((v) => { if (here && v) setAt(v); });
-    return () => { here = false; };
+    /** @type {ReturnType<typeof setTimeout> | undefined} */
+    let again;
+    // Where it could not be fetched it is asked for again a few times, for as long as the words stand.
+    const ask = (/** @type {number} */ left) => { loadThemes().then((v) => { if (!here) return; if (v) setAt(v); else if (left) again = setTimeout(() => ask(left - 1), AGAIN); }); };
+    ask(3);
+    return () => { here = false; clearTimeout(again); };
   }, [wanted, at]);
   return at;
 }

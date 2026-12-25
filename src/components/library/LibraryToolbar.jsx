@@ -22,6 +22,7 @@
 import { useState } from 'react';
 import { sans, FS, SP, BORDER, INK, MUTED } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
+import { relatedShown } from '../../domain/search/searchList.js';
 import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
 import { isDestroyedRow } from '../map/heraldRegister.js';
@@ -177,6 +178,9 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
       ? out.filter(s => String(campaignIdFor(s)) === String(filters.campaignId))
       : [];
   }
+
+  // Of what is only related the few that belong the most, taken once the filters have had their say.
+  if (related && places) out = relatedShown([...out].sort((a, b) => (places.get(b) || 0) - (places.get(a) || 0)));
 
   const sortFn = SORT_OPTIONS[sort]?.compare || SORT_OPTIONS.recent.compare;
   // While words stand, the starting order ("Recent") is the search's: the best answer first, equal ones the most recent first. An order a

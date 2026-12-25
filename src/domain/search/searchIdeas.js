@@ -20,9 +20,12 @@ let version = 0;
 let coming = null;
 /** 0 while the table has not come; what is kept of an answer is asked anew when it moves. */
 export const themesVersion = () => version;
+let failed = false;
+/** Whether the table is on its way: until it is there a word it may hold is not yet read as a slip of another. */
+export const themesPending = () => coming !== null && version === 0 && !failed;
 /** Fetches the table of themes once; a fetch that failed may be tried again. @returns {Promise<number>} */
 export function loadThemes() {
-  coming ??= import('./searchThemes.js').then((m) => { SEARCH_THEMES = m.SEARCH_THEMES; made = null; version = 1; return version; }, () => { coming = null; return version; });
+  coming ??= import('./searchThemes.js').then((m) => { SEARCH_THEMES = m.SEARCH_THEMES; made = null; version = 1; return version; }, () => { coming = null; failed = true; return version; });
   return coming;
 }
 

@@ -31,6 +31,18 @@ describe('the Library', () => {
     expect([...find('stole'), ...find('stole', { related: true })]).toEqual([]);
     expect(find('once')).toEqual([]);
   });
+  test('a settlement called by one letter, by a number or a sign is found by just that, and else one letter asks nothing', () => {
+    const odd = [save('s1', 'X'), save('s2', '\ud83c\udff0'), save('s3', 'Oakfield')];
+    expect(applyLibraryFilters(odd, { query: 'x' }).map((s) => s.name)).toEqual(['X']);
+    expect(applyLibraryFilters(odd, { query: '\ud83c\udff0' }).map((s) => s.name)).toEqual(['\ud83c\udff0']);
+    expect(applyLibraryFilters(odd, { query: 'o' })).toHaveLength(3);
+  });
+  test('a power that stands in more than a third of the shelf is found by its own word alone', () => {
+    const all = Array.from({ length: 12 }, (_, i) => save(`s${i}`, `Place ${i}`, { powerStructure: { factions: [{ faction: 'Religion' }, ...(i === 3 ? [{ faction: 'Arcane' }] : [])] } }));
+    expect(applyLibraryFilters(all, { query: 'church' })).toEqual([]);
+    expect(applyLibraryFilters(all, { query: 'religion' })).toHaveLength(12);
+    expect(applyLibraryFilters(all, { query: 'wizards' }).map((s) => s.name)).toEqual(['Place 3']);
+  });
   test('a destroyed settlement stands under no crisis', () => {
     const gone = { ...ROWS[0], settlement: { ...ROWS[0].settlement, status: 'destroyed' } };
     expect(applyLibraryFilters([gone], { query: 'famine' })).toEqual([]);

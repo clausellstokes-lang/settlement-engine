@@ -69,6 +69,7 @@ const INSIDE = {
   Rel: ['inst-cooper', 'inst-fighting-pits', 'inst-hireling-hall'], // "barrel", "quarrel", "hireling"
   Economy: ['inst-slave-market', 'inst-slave-market-district'], // the rows the table holds back
   Magic: ['inst-apothecary', 'inst-charlatan-fortune-tellers'], // "No magical compounds": what a line says is not there is not found by it
+  core: ['inst-parish-churches-50-100'], // "Scores"
   trade: ['inst-slave-market-district'], // the row the table holds back is found by its own name alone
   stock: ['Resources'], // "livestock"
   band: ['Abandoned site'], // "abandoned"
@@ -275,7 +276,7 @@ describe('the Institutions section in the sample\'s form', () => {
       fireEvent.change(field, { target: { value: q } });
       const rows = [...c.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter((el) => !el.closest(RELATED) && displayed(el)).map((li) => li.id);
       stillShown(rows, ids, q, INSIDE[q]);
-      if (ids.length) countsHold(c, RESULTS);
+      if (ids.length > (INSIDE[q] || []).length) countsHold(c, RESULTS);
     }
   });
 

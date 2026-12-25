@@ -58,7 +58,7 @@ describe('RELATED', () => {
     expect(heist.some((n) => /bank/i.test(n))).toBe(true);
     expect(heist.length).toBeLessThanOrEqual(RELATED_SHOWN);
   });
-  test('what a house makes and needs stands near it', () => {
+  test('what a house makes stands near it', () => {
     const goods = makeSearchList(['Ale', 'Beer', 'Hops', 'Salt', 'Furs'].map((g) => goodThing(g)));
     const { direct, related } = askSearchList(goods, 'brewery');
     expect([...direct, ...related].map((h) => h.thing.raw)).toEqual(expect.arrayContaining(['Ale', 'Beer', 'Hops']));
@@ -69,6 +69,10 @@ describe('RELATED', () => {
 describe('A SLIP, A PLURAL, A SMALL WORD', () => {
   test.each([['blaksmith', 'Blacksmith'], ['blacksmiths', 'Blacksmith'], ['assasins', "Assassins' guild"], ['saltworks', 'Salt works'], ['where can I find a blacksmith?', 'Blacksmith'], ['BLACKSMITH', 'Blacksmith'], ['bl\u00e0cksmith', 'Blacksmith']])('"%s" finds %s', (q, name) => {
     expect(names(askSearchList(houses, q).direct)).toContain(name);
+  });
+  test('an everyday word is no slip of another, and a slip keeps its first letter', () => {
+    for (const [q, not] of [['casket', 'Market'], ['using', 'Civil'], ['minister', 'minster'], ['mask', 'market']]) expect(names(askSearchList(houses, q).direct).filter((n) => n.includes(not)), q).toEqual([]);
+    expect(ask([thing('Tavern'), thing('Haven'), thing('Raven')], 'taven').direct).toEqual(['Tavern']);
   });
   test('the small words and the word "town" say nothing beside another', () => {
     expect(tellingWords(['a', 'town', 'with', 'a', 'castle'])).toEqual(['castle']);
@@ -89,10 +93,33 @@ describe('THE HELD ROWS are found by their own name and by nothing else', () => 
     const wrong = [];
     for (const q of typed) {
       const { direct, related } = askSearchList(houses, q);
-      for (const h of [...direct, ...related]) if (isHeld(h.thing.raw) && !q.split(' ').some((w) => w.length > 2 && h.thing.raw.toLowerCase().includes(w.slice(0, 5)))) wrong.push(`${q}: ${h.thing.raw}`);
+      for (const h of related) if (isHeld(h.thing.raw)) wrong.push(`${q}: related ${h.thing.raw}`);
+      for (const h of direct) if (isHeld(h.thing.raw) && !` ${h.thing.raw.toLowerCase()}`.includes(` ${q}`)) wrong.push(`${q}: ${h.thing.raw}`);
     }
     expect(wrong).toEqual([]);
   }, 120_000);
+  test('no slip, no word of its family and no question that only holds one of its words reaches one, and its name leads to nothing else', () => {
+    for (const q of ['slve market', 'slaev market', 'kiddnapping', 'rink', 'rung', 'humane', 'humn', 'slaver', 'institution', 'institutoin', 'magic ring', 'ring of thieves', 'human sacrifice', 'slaves for sale', 'elves and humans']) {
+      const { direct, related } = askSearchList(houses, q);
+      expect(names([...direct, ...related]).filter(isHeld), q).toEqual([]);
+    }
+    for (const n of held) expect(askSearchList(houses, n).related, n).toEqual([]);
+    const goods = makeSearchList(['Enslaved persons', 'Trade goods', 'Raw wool'].map((g) => goodThing(g)));
+    for (const q of ['trade', 'trades', 'goods', 'missing persons', 'enslavd']) expect([...askSearchList(goods, q).direct, ...askSearchList(goods, q).related].map((h) => h.thing.raw), q).not.toContain('Enslaved persons');
+    expect(askSearchList(goods, 'enslaved persons').direct.map((h) => h.thing.raw)).toEqual(['Enslaved persons']);
+  });
+});
+
+describe('A NAME, LETTER FOR LETTER', () => {
+  test('a long name with its commas is found by itself, first', () => {
+    const got = ask([thing('Keep a copy', { led: [{ words: ['export', 'settlement'], at: 0 }] }), thing('Export, narrate or import a settlement')], 'Export, narrate or import a settlement');
+    expect(got.direct[0]).toBe('Export, narrate or import a settlement');
+  });
+  test('a name in any script is found by the whole of it and by its beginning', () => {
+    const rows = ['\u041c\u043e\u0441\u043a\u0432\u0430', '\u5317\u4eac', '\u0391\u03b8\u03ae\u03bd\u03b1', 'Bree'].map((n) => thing(n));
+    for (const { names: [n] } of rows) expect(ask(rows, n).direct, n).toEqual([n]);
+    expect(ask(rows, '\u043c\u043e\u0441\u043a').direct).toEqual(['\u041c\u043e\u0441\u043a\u0432\u0430']);
+  });
 });
 
 describe('ODD TYPING', () => {
