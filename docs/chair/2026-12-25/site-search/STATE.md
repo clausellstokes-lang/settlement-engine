@@ -8,25 +8,23 @@ website to help you find if you are looking for some things (minus what's specif
 
 ## What stands
 
-Nothing yet but this record: the ground is read, the plan below is settled.
-
-## The plan
-
-1. The route /search, the footer's link "Search", the lazy page `src/components/SearchPage.jsx`.
-2. `scripts/generate-site-search.mjs` draws the sections of Guide, About, Terms, Privacy and Roadmap from the pages
-   themselves into `src/domain/siteSearch/siteSections.generated.js`; each part that waits for a switch carries the
-   switch's name, so it comes and goes by that switch.
-3. The index and the matching in `src/lib/siteSearch/`; the everyday words in one table beside them.
-4. The tests: index, matching, a proof list of eighty searches and more, freshness, and `e2e/site-search.spec.js`.
+- The footer's link "Search" (A to Z in the row), the route /search (not indexed), the page on the wide paper.
+- `scripts/generate-site-search.mjs` writes `src/lib/siteSearch/siteSections.generated.js` from the drawn pages (Guide,
+  About, Terms, Privacy, Roadmap), each part and line with the switches it waits for. `npm run gen:site-search` after a
+  change to one of those pages; `node scripts/generate-site-search.mjs --check` says whether the file is current.
+- The index, the matching and the everyday words: `src/lib/siteSearch/` (siteIndex, siteMatch, siteWords, siteSwitches).
+- The page: `src/components/search/SearchPage.jsx`, `src/styles/searchPage.css`, its words `src/copy/searchPage.js`.
+- New lasting ids: the Guide's sub-headings and account rows, three parts of Terms, the Roadmap's entries (the ledger's ids).
+- The words go to the Gallery after a # (`src/lib/searchHash.js`); the Gallery's own search field reads them once.
 
 ## What is next
 
-Step 1, then 2.
+The tests (index, matching, the proof list, freshness), the tests that list routes, and `e2e/site-search.spec.js`.
 
 ## What is red and why
 
-Nothing known.
+The tests that list the routes, the grounds and the footer's links are not yet set to the new page.
 
-## How to run the proof again
+## How to look at it
 
-Not yet written.
+`npm run dev -- --mode e2e`, then /search (or /search#q=refund).

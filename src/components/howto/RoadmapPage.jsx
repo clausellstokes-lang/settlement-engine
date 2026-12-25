@@ -23,13 +23,14 @@ import '../../styles/siteGrammar.css';
 import '../../styles/siteWash.css';
 import '../../styles/wash/wash-roadmap.css';
 import Button from '../primitives/Button.jsx';
+import useAboutHashScroll from '../about/useAboutHashScroll.js';
 import { orderedRoadmap, ROADMAP_STATUS_LABELS } from '../../data/roadmapLedger.js';
 
 /** An entry's state, said in plain italic words in the page's ink, as the marks of About and the Guide stand: no tint, no box,
  *  no colour of its own (the chair, 2026-12-22). */
 function StatusMark({ status }) {
   return (
-    <span style={{ fontStyle: 'italic', whiteSpace: 'nowrap' }}>
+    <span data-roadmap-state="" style={{ fontStyle: 'italic', whiteSpace: 'nowrap' }}>
       {ROADMAP_STATUS_LABELS[status] || status}
     </span>
   );
@@ -39,7 +40,7 @@ function RoadmapRow({ entry }) {
   return (
     <div className="sg-block">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16 }}>
-        <h2>{entry.title}</h2>
+        <h2 id={entry.id}>{entry.title}</h2>
         <StatusMark status={entry.status} />
       </div>
       <p>{entry.summary}</p>
@@ -59,6 +60,8 @@ function byState(list) {
 }
 
 export default function RoadmapPage({ onNavigate }) {
+  // A link to an entry (/roadmap#world-map) lands on it; its id is the ledger's own.
+  useAboutHashScroll();
   const groups = byState(orderedRoadmap());
 
   return (

@@ -20,9 +20,7 @@ import { REALM_LADDERS } from '../../domain/compendium/searchIndex.js';
 // 'Thorp'; what a reader sees is SIZE_LABEL's 'Thorpe', as on Create, the Gallery and the Guide.
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted, earlierPrintedNames } from '../../domain/display/institutionDisplayName.js';
-import { descPrintedBritish } from '../../domain/display/institutionDescBritish.js';
-import { descForEveryCulture } from '../../domain/display/institutionDescPlain.js';
-import { institutionAnchor } from './institutionSearchEntries.js';
+import { institutionAnchor, institutionText as catalogText } from './institutionSearchEntries.js';
 import { institutionFacts, backingNames } from '../../domain/compendium/institutionFacts.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
@@ -338,8 +336,6 @@ export function NeighbourTab({ search='' }) {
 const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) || {}).label || null;
 // The facts as the field list of the entry's fold (CompendiumRoll.jsx `RollFacts`), in today's order.
 // The size is printed once, on the row under the roll's head "Size" (`RollRow`'s `fact`), not here.
-// An institution's text (its description) as the page prints it: for every culture, in plain words and the one spelling.
-const catalogText = (i) => curly(descPrintedBritish(descForEveryCulture(i.desc || '')));
 // TOWN FIT 1 (F4, the chair's ruling of 20:19 UTC on 2026-12-18): the row's "Size" prints the institution's span of
 // sizes from the catalogue (`institutionSizes`, worded by `copy/townFit.js :: sizeSpan`: "Village", "Town and larger",
 // "Hamlet to village"), and the fold's first fact line "People" prints the population a row asks, where it asks one.

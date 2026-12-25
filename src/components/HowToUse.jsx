@@ -125,9 +125,12 @@ function SectionNav() {
   );
 }
 
-/** A sub-heading inside a section — the h3 rung of the page's heading tree. */
-function SubHead({ children }) {
-  return <h3>{children}</h3>;
+/** Where a part with an address of its own stops: clear of the header, as its section does. */
+const LANDING = Object.freeze({ scrollMarginTop: ANCHOR_OFFSET });
+
+/** A sub-heading inside a section — the h3 rung of the page's heading tree. Its id is its address (the site's search opens there). */
+function SubHead({ id, children }) {
+  return <h3 id={id} style={LANDING}>{children}</h3>;
 }
 
 /**
@@ -139,17 +142,17 @@ function Step({ children }) {
 }
 
 /** A label and its line: one row of a ruled list (guidePage.css `.guide-rows`), today's two spans. */
-function Row({ label, children }) {
+function Row({ label, id, children }) {
   return (
-    <div><span>{label}</span><span>{children}</span></div>
+    <div id={id} style={id ? LANDING : undefined}><span>{label}</span><span>{children}</span></div>
   );
 }
 
-/** Rows of a label and its line, a ruled list. A row that waits for a door is left out by its caller. */
+/** Rows of a label and its line, a ruled list; a third word is the row's address. A row that waits for a door is left out by its caller. */
 function Rows({ rows }) {
   return (
     <div className="guide-rows">
-      {rows.map(([label, line]) => <Row key={label} label={label}>{line}</Row>)}
+      {rows.map(([label, line, id]) => <Row key={label} label={label} id={id}>{line}</Row>)}
     </div>
   );
 }
@@ -242,7 +245,7 @@ function ReadDossier() {
       <p>A bookmark hangs beside every page; on a smaller screen it is a row under the list of pages. <Q>Jump to</Q> lists the parts of a long page, and its first line, <Q>Pages</Q>, takes you back to the list of pages. <Q>Actions</Q> holds what you can do there.</p>
       <p><Q>Search this dossier</Q> finds a person, an institution or a service. It knows everyday words too: type “pub” and it finds the alehouse.</p>
       <div className="guide-group">
-        <SubHead>Choose a page to read</SubHead>
+        <SubHead id="choose-a-page">Choose a page to read</SubHead>
         {DOSSIER_TAB_GROUPS.map((g) => (
           <Fragment key={g.group}>
             <p className="guide-caps">{g.label}</p>
@@ -267,7 +270,7 @@ function ChangeSettlement() {
       <p>On a tablet or larger screen, press <Q>Visit</Q> beside the settlement in the Library. A text you can change has a quill beside it; one you can <a href="#share-a-settlement">hide from readers</a> has an eye.</p>
       <p>To read the pages without them, press <Q>Hide marks</Q> under <Q>Actions</Q>. <Q>Show marks</Q> brings them back.</p>
       <div className="guide-group">
-        <SubHead>Take back a change</SubHead>
+        <SubHead id="take-back-a-change">Take back a change</SubHead>
         <p>Under <Q>Actions</Q>, <Q>Undo</Q> takes back your last change. The line then reads <Q>Redo</Q> until you change something else. An eye is taken back by pressing it again.</p>
         <p><Q>Undo</Q> lasts until you close or reload the site.</p>
         <p>Under <Q>Notes</Q>, the <Q>Chronicle</Q> lists every change you have made, with what stood there before.</p>
@@ -276,7 +279,7 @@ function ChangeSettlement() {
         <p>Changed your mind? <Q>Undo</Q> takes a restore back like any other change.</p>
       </div>
       <div className="guide-group">
-        <SubHead>Change a text</SubHead>
+        <SubHead id="change-a-text">Change a text</SubHead>
         <ol className="guide-steps">
           <Step>Press the quill beside it.</Step>
           <Step>Write your own words, or press one of the <Q>Suggestions</Q> for the field you are in. The die beside that heading brings others.</Step>
@@ -288,7 +291,7 @@ function ChangeSettlement() {
         <p>To delete a text, go to <Q>Delete</Q> at the foot of its page, press <Q>Yes</Q>, then <Q>Save</Q>. A past event, a tension, a tie or a conflict is deleted whole.</p>
       </div>
       <div className="guide-group">
-        <SubHead>Change an NPC or a name</SubHead>
+        <SubHead id="change-an-npc">Change an NPC or a name</SubHead>
         <ol className="guide-steps">
           <Step>On <Q>NPCs</Q>, press the quill beside the NPC.</Step>
           <Step>Write over a line, or press one of the <Q>Suggestions</Q> under it. The die beside that heading brings others.</Step>
@@ -298,7 +301,7 @@ function ChangeSettlement() {
         <p>To rename the settlement, press its name at the top of its page, type, and press Enter. A new name reaches every text that says the old one, your own words included.</p>
       </div>
       <div className="guide-group">
-        <SubHead>Add an NPC or a rumour</SubHead>
+        <SubHead id="add-an-npc">Add an NPC or a rumour</SubHead>
         <ol className="guide-steps">
           <Step>Open <Q>NPCs</Q> or <Q>Rumours</Q>.</Step>
           <Step>Under <Q>Actions</Q>, press <Q>Add NPC</Q> or <Q>Add rumour</Q>.</Step>
@@ -307,7 +310,7 @@ function ChangeSettlement() {
         </ol>
       </div>
       <div className="guide-group">
-        <SubHead>Change the size, the land or the road</SubHead>
+        <SubHead id="change-the-size-or-land">Change the size, the land or the road</SubHead>
         <ol className="guide-steps">
           <Step>On <Q>Overview</Q>, press <Q>Change settlement</Q> under <Q>Actions</Q>.</Step>
           <Step>Press a size, a terrain, a trade route or a regional threat. A size brings a number of people with it. You can write another, inside the bounds under the field, or press the die.</Step>
@@ -317,7 +320,7 @@ function ChangeSettlement() {
         <p>If you change the terrain, you also choose whether the settlement keeps its resources or takes those of the new land.</p>
       </div>
       <div className="guide-group">
-        <SubHead>Change institutions, trade goods, resources and crises</SubHead>
+        <SubHead id="change-institutions-and-goods">Change institutions, trade goods, resources and crises</SubHead>
         <ol className="guide-steps">
           <Step>Open <Q>Institutions</Q>, <Q>Economics</Q>, <Q>Resources</Q> or <Q>Crisis</Q>.</Step>
           <Step>Under <Q>Actions</Q>, press <Q>Change institutions</Q>, <Q>Change trade goods</Q>, <Q>Change resources</Q> or <Q>Change crises</Q>.</Step>
@@ -332,7 +335,7 @@ function ChangeSettlement() {
       </div>
       {POWERS_PAGE_OPEN && (
       <div className="guide-group">
-        <SubHead>Change who rules, or a power’s name</SubHead>
+        <SubHead id="change-who-rules">Change who rules, or a power’s name</SubHead>
         <ol className="guide-steps">
           <Step>Open <Q>Power</Q>, and press <Q>Change powers</Q> under <Q>Actions</Q>.</Step>
           <Step>Press the power that should rule and the government you want, then read <Q>What changes</Q>. To rename the government or a power, write over its name.</Step>
@@ -359,13 +362,13 @@ function DesignNext() {
       </ol>
       <p>The size, the route, the terrain, the crises and the institutions you choose are certain. The priorities only tip the odds, and what you leave on <Q>Random</Q> is left to chance.</p>
       <div className="guide-group">
-        <SubHead>Set the priorities</SubHead>
+        <SubHead id="set-the-priorities">Set the priorities</SubHead>
         <p>An archetype sets the five <Q>Priorities</Q> (Crime, Economy, Magic, Military and Religion), and the <Q>Regional threat</Q> with them. Each priority makes institutions of its kind more likely, and raising one does not lower another.</p>
         <p>In <Q>Advanced</Q> you can move each one yourself, or let <Q>Random</Q>, under <Q>Archetype</Q>, draw them anew for each settlement.</p>
         <p>High Religion with low Magic can give you a settlement that hunts magic as heresy. High Crime with low Military can put crime where a government should be.</p>
       </div>
       <div className="guide-group">
-        <SubHead>Choose resources and crises</SubHead>
+        <SubHead id="choose-resources-and-crises">Choose resources and crises</SubHead>
         <p>Left to chance, resources suit the route and the terrain, some of them depleted from the start, and most settlements have no crisis.</p>
         <ol className="guide-steps">
           <Step>In <Q>Advanced</Q>, go to <Q>Resources and crises</Q>.</Step>
@@ -376,7 +379,7 @@ function DesignNext() {
         <p>A crisis changes the powers and the tensions, and as a rule how safe and how rich the place is. The <a href="/compendium?tab=stress">Compendium</a> says what each one does.</p>
       </div>
       <div className="guide-group">
-        <SubHead>Force or exclude an institution</SubHead>
+        <SubHead id="force-or-exclude">Force or exclude an institution</SubHead>
         <ol className="guide-steps">
           <Step>In <Q>Advanced</Q>, type its name in <Q>Search this section</Q>, or go to <Q>Institutions</Q>.</Step>
           <Step>Press its row until it reads <Q>Forced</Q> or <Q>Excluded</Q>. <Q>Allowed</Q> leaves it to chance.</Step>
@@ -405,11 +408,11 @@ function KeepInOrder() {
     <>
       <p>What you save is kept in the <a href="/settlements">Library</a>: {FREE_SAVE_LIMIT} settlements on Wanderer, the free plan, and as many as you like with Cartographer.</p>
       <Rows rows={[
-        ['Find a settlement', <>With Cartographer, once you have saved five, <Q>Search this Library</Q> finds one by its name, its people or its powers.</>],
-        ...(NEW_CAMPAIGN_SHOWN ? [['Group settlements', <>With Cartographer, press <Q>New campaign</Q>, name it and press <Q>Create</Q>. Then press <Q>Select</Q>, mark the settlements and press <Q>Add to campaign</Q>. A settlement belongs to one campaign at a time.</>]] : []),
-        ['Keep a copy', <>In your account, under <Q>Data and privacy</Q>, <Q>Download JSON</Q> saves all your settlements to a file. <Q>Choose export file</Q>, then <Q>Import</Q>, brings back as many as your plan has room for, unshared and with nothing hidden. Their Chronicles and versions do not come back.</>],
-        ['Delete a settlement', <>Without a copy nothing brings it back, and what you shared of it goes too. Press <Q>Delete</Q> on its row, then <Q>Delete</Q> again.</>],
-        ['If your plan ends', <>Your settlements are frozen and do not open. <Q>Reactivate</Q>, on a settlement’s row, opens up to {FREE_SAVE_LIMIT} of them again. The rest can be exported for {RETENTION_MONTHS} months and are then deleted, except one whose PDF you bought.</>],
+        ['Find a settlement', <>With Cartographer, once you have saved five, <Q>Search this Library</Q> finds one by its name, its people or its powers.</>, 'find-a-settlement'],
+        ...(NEW_CAMPAIGN_SHOWN ? [['Group settlements', <>With Cartographer, press <Q>New campaign</Q>, name it and press <Q>Create</Q>. Then press <Q>Select</Q>, mark the settlements and press <Q>Add to campaign</Q>. A settlement belongs to one campaign at a time.</>, 'group-settlements']] : []),
+        ['Keep a copy', <>In your account, under <Q>Data and privacy</Q>, <Q>Download JSON</Q> saves all your settlements to a file. <Q>Choose export file</Q>, then <Q>Import</Q>, brings back as many as your plan has room for, unshared and with nothing hidden. Their Chronicles and versions do not come back.</>, 'keep-a-copy'],
+        ['Delete a settlement', <>Without a copy nothing brings it back, and what you shared of it goes too. Press <Q>Delete</Q> on its row, then <Q>Delete</Q> again.</>, 'delete-a-settlement'],
+        ['If your plan ends', <>Your settlements are frozen and do not open. <Q>Reactivate</Q>, on a settlement’s row, opens up to {FREE_SAVE_LIMIT} of them again. The rest can be exported for {RETENTION_MONTHS} months and are then deleted, except one whose PDF you bought.</>, 'if-your-plan-ends'],
       ]} />
       {/* The World Map's step runs through the Realm (lib/underDevelopment.js): it returns with that door, its words as they were. */}
       {!doorClosed(DOOR.REALM) && <p><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</p>}
@@ -431,18 +434,18 @@ function ShareSettlement() {
       <p>A private link opens for anyone who has it, without an account. Your public name is on everything you share, and in the Gallery your picture too; both are yours to change <a href="/account?section=profile">in your account</a>.</p>
       <p>Pasted in a chat, a link shows as a card with the settlement’s name, your public name and a painting for its size. A Gallery page’s card shows your <Q>Cover image</Q> and <Q>Summary</Q>, where you gave them.</p>
       <div className="guide-group">
-        <SubHead>Choose what readers see</SubHead>
+        <SubHead id="choose-what-readers-see">Choose what readers see</SubHead>
         <p>A shared page leaves out secrets, plot hooks, what people want, criminal institutions, debts and rumours. <Q>Notes</Q> and <Q>Crisis</Q> are never on it.</p>
         <p>To hide more, press the eye beside a thing. It acts at once, on a page you have already shared too. A hidden person, institution, power, past event or tension stays there by its name alone; anything else you hide is not shown.</p>
         <p>On a public page you can show more: press the closed eye beside a secret, or beside a rumour where there is one. <Q>Hide all secrets</Q>, set to <Q>Off</Q>, shows every secret, every plot hook and what each person wants. A private link shows none of these.</p>
       </div>
       <div className="guide-group">
-        <SubHead>Update a shared page, or stop sharing</SubHead>
+        <SubHead id="update-or-stop-sharing">Update a shared page, or stop sharing</SubHead>
         <p>Apart from what you hide, readers see the settlement as you last shared it. After a change, or after opening an eye, go back to <Q>Sharing</Q> and press <Q>Update shared page</Q> under <Q>Actions</Q>.</p>
         <p><Q>Stop sharing</Q> closes the page at once, and a private link for good: sharing again makes another. <Q>Make new link</Q> ends a private link that has gone astray.</p>
       </div>
       <div className="guide-group">
-        <SubHead>Read what others have shared</SubHead>
+        <SubHead id="read-what-others-share">Read what others have shared</SubHead>
         <p>Anyone can read what the Gallery lists. Signed in, press <Q>Like</Q> or <Q>Report</Q> under a settlement’s <Q>Actions</Q>, or <Q>Report</Q> on a comment.</p>
         <p>Under <Q>Community</Q> you can write a comment, or see what else the same maker has listed. Type @ in a comment to name the maker or someone who has commented: they are told. With <Q>Add yours</Q>, beside <Q>Readers say</Q>, you pick a short phrase for the settlement, such as <Q>Good history</Q>.</p>
         {purchasesOpen() && <p>With Cartographer, press <Q>Import</Q> on a settlement whose maker allows it, and a copy goes into your Library.</p>}
@@ -463,7 +466,7 @@ function AtTheTable() {
       {!purchasesOpen() && <p>Narrating a settlement and exporting its dossier as a PDF open at launch, when purchases do.</p>}
       {purchasesOpen() && (
       <div className="guide-group">
-        <SubHead>Narrate a settlement</SubHead>
+        <SubHead id="narrate-a-settlement">Narrate a settlement</SubHead>
         <p><Q>Narrate with AI</Q> stands under a saved settlement’s <Q>Actions</Q>, with its price in credits beside it. It writes the dossier as prose, and the text as forged is kept. The <a href="/privacy#privacy-ai">Privacy policy</a> says what is sent.</p>
         <p>Stay on the settlement’s page until it is done: if you leave, or your connection is lost, it stops and the credits are spent.</p>
         <p>At the top of the page, choose <Q>Narrated</Q> or <Q>Simulated</Q>, the text as forged. <Q>Share the AI-narrated dossier</Q>, on <Q>Sharing</Q>, sets which of the two your readers get. What you add later shows only under <Q>Simulated</Q> until you press <Q>Narrate again</Q>, and that spends credits again.</p>
@@ -472,7 +475,7 @@ function AtTheTable() {
       )}
       {purchasesOpen() && (
       <div className="guide-group">
-        <SubHead>Export a dossier as a PDF</SubHead>
+        <SubHead id="export-a-pdf">Export a dossier as a PDF</SubHead>
         <p>On a tablet or larger screen, press <Q>Export dossier</Q> under <Q>Actions</Q>, then <Q>Export PDF</Q>. The PDF has a page called <Q>Tonight</Q> to run the session from. It also holds every secret, so give your players a private link instead.</p>
         <p>Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} buys one settlement’s dossier as a PDF.</p>
         {NEW_CAMPAIGN_SHOWN && <p>With Cartographer, a campaign’s <Q>Books and export</Q> holds a <Q>World book</Q> and a short <Q>Campaign PDF</Q> for you, and a <Q>Player book</Q> for your players.</p>}
@@ -509,6 +512,7 @@ function Reference() {
   return (
     <>
       <p>What is true of every settlement is in the <a href="/compendium">Compendium</a>, open to everyone. Search it by an entry’s name, or open a section.</p>
+      <p>To search the whole site, press <Q>Search</Q> at the foot of any page.</p>
       <div className="guide-rows">
         {COMPENDIUM_TABS.map(([tab, label, desc, door]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} door={door} />)}
       </div>
@@ -516,7 +520,7 @@ function Reference() {
           open, by the doors' one record, and comes back with it, its rows as they were. */}
       {!doorClosed(DOOR.REALM) && (
       <div className="guide-group">
-        <SubHead>The Realm&rsquo;s map</SubHead>
+        <SubHead id="the-realms-map">The Realm&rsquo;s map</SubHead>
         <Rows rows={[
           ['Place a settlement','Drag a saved settlement\'s card onto the map. A new burg is made at that point, linked to your settlement.'],
           ['Open a placed settlement',`Click its burg to see its settlement and open it in the ${LIBRARY}.`],
@@ -536,19 +540,19 @@ function Account() {
     <>
       <p>Press your name or picture at the top of the page, then <Q>Account</Q>. <Q>Sign out</Q> is at the foot of its list.</p>
       <Rows rows={[
-        ['Profile', 'The public name and picture others see, and the display name only you see.'],
-        ...(surveyorButtonShown() ? [['AI provider and keys', <>With Cartographer, your own Anthropic key can run the Surveyor, the AI you ask about a settlement. <Q>Save and verify</Q> checks it.</>]] : []),
-        ['Data and privacy', <><Q>AI model</Q> sets which AI narrates your settlements; press <Q>Save</Q> to keep your choice. The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>],
-        ['Delete your account', <>What you have saved or shared is not deleted with your account: delete your work, or stop sharing it, first. Then, under <Q>Data and privacy</Q>, press <Q>Delete account</Q>, type DELETE, and press <Q>Delete account</Q> again. The <a href="/privacy#privacy-deletion">Privacy policy</a> tells the rest.</>],
-        ['Messages', 'What other people and SettlementForge write to you, and the replies to your comments in the Gallery. No email tells you when a person has written: a number beside your name or picture does.'],
-        ['Send a private message', <>Under <Q>Messages</Q>, press <Q>Write a message</Q>, type the person’s public name or account ID and press <Q>Find</Q>. A person’s page in the Gallery has the same button, if they let anyone write to them. Someone you find by name gets one message from you until they answer.</>],
-        ['Who can write to you', <>At the foot of <Q>Messages</Q>, choose <Q>Anyone</Q>, <Q>People with my account ID</Q> or <Q>No one</Q>. To stop one person, open their message and press <Q>Block</Q>: they are not told. <Q>Report</Q> lets staff read the message.</>],
-        ['Preferences', <>Which side the bookmark is on, and the one optional email: <Q>Product updates</Q>, about new features.</>],
-        ['Security', <>Change your password, or link Google or Discord to sign in with. When you sign in, <Q>Email me a sign-in link</Q> lets you in without a password. Signing in on your phone signs your computer out; if you lose a device, press <Q>Sign out everywhere</Q>.</>],
-        ['Recovery questions', <>Set two now, under <Q>Security</Q>. If you forget your password, a right answer brings a reset link to your email; without them <Q>Reset password</Q> cannot help.</>],
-        ['Subscription', <>Your plan, your credits and your receipts. On a paid plan, <Q>Manage subscription</Q> opens the billing page, where you change your card or cancel. <a href="/pricing">Pricing</a> answers the common questions.</>],
-        ...(purchasesOpen() ? [['Redeem code', <>Before you buy, enter your code under <Q>Subscription</Q> and press <Q>Apply</Q>. It goes with the purchase you choose.</>]] : []),
-        ['Support', <>Press <Q>New ticket</Q>. The answer comes here, and an email tells you when it has. Signed out, the <a href="/feedback">Support</a> page gives the address to write to.</>],
+        ['Profile', 'The public name and picture others see, and the display name only you see.', 'account-profile'],
+        ...(surveyorButtonShown() ? [['AI provider and keys', <>With Cartographer, your own Anthropic key can run the Surveyor, the AI you ask about a settlement. <Q>Save and verify</Q> checks it.</>, 'account-ai-keys']] : []),
+        ['Data and privacy', <><Q>AI model</Q> sets which AI narrates your settlements; press <Q>Save</Q> to keep your choice. The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>, 'account-data'],
+        ['Delete your account', <>What you have saved or shared is not deleted with your account: delete your work, or stop sharing it, first. Then, under <Q>Data and privacy</Q>, press <Q>Delete account</Q>, type DELETE, and press <Q>Delete account</Q> again. The <a href="/privacy#privacy-deletion">Privacy policy</a> tells the rest.</>, 'delete-your-account'],
+        ['Messages', 'What other people and SettlementForge write to you, and the replies to your comments in the Gallery. No email tells you when a person has written: a number beside your name or picture does.', 'account-messages'],
+        ['Send a private message', <>Under <Q>Messages</Q>, press <Q>Write a message</Q>, type the person’s public name or account ID and press <Q>Find</Q>. A person’s page in the Gallery has the same button, if they let anyone write to them. Someone you find by name gets one message from you until they answer.</>, 'send-a-private-message'],
+        ['Who can write to you', <>At the foot of <Q>Messages</Q>, choose <Q>Anyone</Q>, <Q>People with my account ID</Q> or <Q>No one</Q>. To stop one person, open their message and press <Q>Block</Q>: they are not told. <Q>Report</Q> lets staff read the message.</>, 'who-can-write-to-you'],
+        ['Preferences', <>Which side the bookmark is on, and the one optional email: <Q>Product updates</Q>, about new features.</>, 'account-preferences'],
+        ['Security', <>Change your password, or link Google or Discord to sign in with. When you sign in, <Q>Email me a sign-in link</Q> lets you in without a password. Signing in on your phone signs your computer out; if you lose a device, press <Q>Sign out everywhere</Q>.</>, 'account-security'],
+        ['Recovery questions', <>Set two now, under <Q>Security</Q>. If you forget your password, a right answer brings a reset link to your email; without them <Q>Reset password</Q> cannot help.</>, 'recovery-questions'],
+        ['Subscription', <>Your plan, your credits and your receipts. On a paid plan, <Q>Manage subscription</Q> opens the billing page, where you change your card or cancel. <a href="/pricing">Pricing</a> answers the common questions.</>, 'account-subscription'],
+        ...(purchasesOpen() ? [['Redeem code', <>Before you buy, enter your code under <Q>Subscription</Q> and press <Q>Apply</Q>. It goes with the purchase you choose.</>, 'redeem-code']] : []),
+        ['Support', <>Press <Q>New ticket</Q>. The answer comes here, and an email tells you when it has. Signed out, the <a href="/feedback">Support</a> page gives the address to write to.</>, 'account-support'],
       ]} />
       <p>What is coming, and what is only a thought, is on the <a href="/roadmap">Roadmap</a>.</p>
     </>

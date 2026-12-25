@@ -12,6 +12,12 @@ import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../gener
 import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted, earlierPrintedNames } from '../../domain/display/institutionDisplayName.js';
 import { COMPENDIUM_INDEX, operationEntries } from '../../domain/compendium/searchIndex.js';
 import { slug } from './registrySlug.js';
+import { curly } from '../../domain/display/townText.js';
+import { descPrintedBritish } from '../../domain/display/institutionDescBritish.js';
+import { descForEveryCulture } from '../../domain/display/institutionDescPlain.js';
+
+/** An institution's text (its description) as its row prints it: for every culture, in plain words and the one spelling. @param {{ desc?: string }} i */
+export const institutionText = (i) => curly(descPrintedBritish(descForEveryCulture(i.desc || '')));
 
 /** The anchor id an institution card carries. @param {string} name @returns {string} */
 export function institutionAnchor(name) {

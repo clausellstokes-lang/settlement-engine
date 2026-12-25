@@ -138,6 +138,8 @@ export const ROUTES = Object.freeze([
   // K1 (POP-UPS 7, unit (5)): feedback and support, a page where it was a corner panel. Linked from the footer's
   // "Feedback & support"; titled by its heading. Noindex (seo.js): a form, no content of its own to index.
   { view: 'feedback',              path: '/feedback',              title: 'Support' },
+  // The search of the whole site (the owner, 2026-12-25), linked from the footer. Noindex (seo.js): its words stand on other pages.
+  { view: 'search',                path: '/search',                title: 'Search' },
   // RETIRED (the words rulings, RULED-4 1.2): the Portability Covenant and the
   // Contradiction Bounty pages are gone. The paths stay so an old link lands:
   // redirectForView forwards /covenant to the Privacy page (export and deletion)
