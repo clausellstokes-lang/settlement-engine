@@ -13,12 +13,14 @@
  */
 import { gridPowerOf } from '../../data/governmentGrid.js';
 import { ANY_WORDS, RIVAL_NOTES } from '../../data/powerPlaceNotes.js';
+import { activeCrisisTypes } from '../../domain/facts/crisisKind.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { isEdited } from '../../domain/userEdits.js';
+import { tieReadsBought } from '../factionDynamics.js';
 import { RANK_STANDINGS } from './factionStanding.js';
-import { ownLinesToday } from './ownLines.js';
-import { standingToday } from './rosterText.js';
+import { ownLinesToday, standsHere } from './ownLines.js';
+import { presenceOf, standingToday } from './rosterText.js';
 import { HOLDER_LINES } from './seatedRoster.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -36,6 +38,13 @@ function rulersLine(s, own) {
   const kind = s.powerStructure.seat?.kind;
   return kind === 'occupation' ? own : HOLDER_LINES[gridPowerOf(kind)] ?? own;
 }
+
+/**
+ * ALL THAT A CARD RESTS ON beside the powers' own rows, for a step that asks whether a card must be laid again (townEdit/powerCards.js): what
+ * `ownLinesToday` and `standingToday` read. @param {Rec} s @returns {unknown[]}
+ */
+export const groundsOf = (s) => [s?.powerStructure?.seat?.kind, s?.powerStructure?.seat?.way, s?.powerStructure?.publicLegitimacy, s?.powerStructure?.criminalCaptureState, tieReadsBought(s?.powerStructure?.factionRelationships),
+  s?.tier, s && [...activeCrisisTypes(s)].sort(), s && standsHere(s), s && presenceOf(liveInstitutions(s), s.npcs)];
 
 /** Does a card stay as it is: none is written, or its maker wrote it? @param {Rec} row @returns {boolean} */
 export const cardStays = (row) => typeof row.desc !== 'string' || isEdited(row, 'desc');

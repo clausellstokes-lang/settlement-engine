@@ -143,6 +143,58 @@ describe('what goes with who stands here, or with the word, comes back with it',
     expect(POWER_DESCRIPTION_LINES.Military).toContain(at({ faction: 'Military', desc }, { houses: ['Citizen militia'], tier: 'village' }));
     expect(at({ faction: 'Military', desc }, { houses: ['Town watch'] })).toMatch(/^Town watch; [^.]* reports to the hall\.$/);
   });
+  test('where nobody armed stands nobody bears arms, on the card of the ruler, of a second group and of any other; they come and the line is its own again', () => {
+    const quiet = 'Those who carry arms here, paid or sworn; they are listened to when trouble comes and seldom before.';
+    expect(at({ faction: 'Military', desc: quiet }, { houses: ['Garrison'] })).toBe(quiet);
+    expect(at({ faction: 'Military', desc: quiet })).toMatch(/^No watch or patrol stands here; /);
+    const ARMS = /carry arms|bear arms|steel|serves? with|Discipline|turns to blows|armed/;
+    for (const desc of [quiet, HOLDER_LINES.military, ...POWER_DESCRIPTION_LINES.Military]) {
+      expect(at({ faction: 'Military', desc }).replace(/^No watch.*/, ''), desc).not.toMatch(ARMS);
+      if (desc === quiet) continue; // never the ruler's
+      const rows = [{ faction: 'Military', power: 40, powerLabel: 'Strong', isGoverning: true, desc }];
+      const ruler = (houses) => ownLinesToday({ tier: 'town', _seed: 'own', config: { _seatLawVersion: 3 }, institutions: houses.map((name) => ({ name, category: 'Any' })), npcs: [], powerStructure: { seat: { way: 'office' }, factions: rows } }, rows)[0].desc;
+      expect(ruler([]), desc).toBe(POWER_DESCRIPTION_LINES.Military[5]);
+      if (desc === HOLDER_LINES.military) expect(ruler(['Garrison'])).toBe(desc);
+    }
+  });
+  test('where nobody works magic no card has mages at work; a tower or a mage and it may', () => {
+    const lines = ['Arcane institutions hold substantial political leverage here. Contracts, security, and infrastructure all depend on magical services only they provide.',
+      'Wizard towers and mage guilds hold genuine political weight; their services are structurally irreplaceable and they know it.',
+      'Mages and arcane practitioners hold real influence through monopoly on magical services and the latent fear their capabilities inspire.'];
+    const TRUE_OF_NOBODY = [0, 2, 5].map((i) => POWER_DESCRIPTION_LINES.Arcane[i]);
+    for (const desc of [...lines, ...POWER_DESCRIPTION_LINES.Arcane, HOLDER_LINES.mages]) expect(TRUE_OF_NOBODY, desc).toContain(at({ faction: 'Arcane', powerLabel: 'Significant', desc }));
+    for (const desc of lines) expect(at({ faction: 'Arcane', powerLabel: 'Significant', desc }, { houses: ["Wizard's tower"] })).toBe(desc);
+    // a mage without a house has no tower and no guild
+    expect(at({ faction: 'Arcane', powerLabel: 'Significant', desc: lines[2] }, { people: ['Court wizard'] })).toBe(lines[2]);
+    expect(at({ faction: 'Arcane', powerLabel: 'Significant', desc: lines[1] }, { people: ['Court wizard'] })).not.toBe(lines[1]);
+    const bloc = { faction: 'The Arcane Circle', of: 'arcane', contestsNiche: 'Arcane' };
+    const without = at({ ...bloc, desc: BLOC_LINES.arcane });
+    expect(TRUE_OF_NOBODY).toContain(without);
+    for (const desc of [without, BLOC_LINES.arcane]) expect(at({ ...bloc, desc }, { houses: ["Wizard's tower"] })).toBe(BLOC_LINES.arcane);
+  });
+  test('merchants of a strong word are not yet anything no more', () => {
+    const desc = 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.';
+    for (const powerLabel of ['Strong', 'Dominant']) expect(POWER_DESCRIPTION_LINES.Merchants).toContain(at({ faction: 'Merchants', powerLabel, desc }));
+    for (const powerLabel of ['Significant', 'Minor']) expect(at({ faction: 'Merchants', powerLabel, desc })).toBe(desc);
+  });
+  test('the crafts\' chapters are spoken of only where a guild of a craft stands', () => {
+    const said = 'Its own line. The arrival of skilled workers outside guild structures is an existential concern being discussed at every chapter meeting.';
+    expect(at({ faction: 'Artisans', desc: said })).toBe('Its own line.');
+    const rows = [{ faction: 'Artisans', power: 12, powerLabel: 'Minor', desc: said }];
+    const s = { tier: 'town', _seed: 'own', config: { _seatLawVersion: 3 }, institutions: [{ name: 'Craft guilds (5-15)', category: 'Crafts' }], npcs: [], powerStructure: { seat: { way: 'office' }, factions: rows } };
+    expect(ownLinesToday(s, rows)[0].desc).toBe(said);
+  });
+  test('an institution of the maker\'s own counts by its category, and is a guild by its name', () => {
+    const own = (category, name = 'The Raven House') => standsHere({ institutions: [{ name, category, isCustom: true, source: 'custom' }], npcs: [] });
+    expect([own('Defense').armed, own('military').armed, own('Economy', 'Raven Watch').armed]).toEqual([true, true, false]);
+    expect([own('Religious').clergy, own('Economy', 'Raven Church').clergy]).toEqual([true, false]);
+    expect([own('Magic').magic, own('arcane').magic, own('Economy').magic]).toEqual([true, true, false]);
+    expect([own('Crafts', "The Glaziers' Guild").guilds, own('Crafts').guilds]).toEqual([true, false]);
+    const rows = [['Merchants', 40], ['Organized Crime', 14], ['Military', 14]].map(([faction, power], i) => ({ faction, power, desc: '', isGoverning: i === 0 }));
+    const beside = (institutions) => standingToday({ factions: rows, seat: { way: 'office' } }, institutions, 'Military', []);
+    expect(beside([{ name: 'The Raven House', category: 'Defense', isCustom: true, source: 'custom' }])).toMatch(/arrests/);
+    expect(beside([])).not.toMatch(/arrests/);
+  });
   test('a second armed company is one only while somebody armed stands', () => {
     const bloc = { faction: "The Soldiers' Bloc", of: 'military', contestsNiche: 'Military' };
     const without = at({ ...bloc, desc: BLOC_LINES.military });
