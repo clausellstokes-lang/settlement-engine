@@ -17,7 +17,8 @@ shared settlement keeps its own; only the picked edge is drawn; every edge measu
   one address stand evenly apart, one in each eleventh of the room.
 - THE DARK BAND, THE HOME PAGE'S FOUR SHEETS AND ITS FOG, THE FORGING SCREEN'S PAPER: the seeds in the image's own text are moved by a measured
   number (src/lib/edgeSeeds.js, src/design/edgeSalts.js) in the step that first draws the element. A turned dark head has three waves a tile where
-  the first has two: with two, every head that did not read straight was the same picture.
+  the first has two (on a phone two and one): with two, every head that did not read straight was the same picture. A turned band's tile holds no
+  end of the foot, and its slices are its own (--wash-dark-slice-in, --wash-dark-band-in): THE NOTCH AND THE SIDES, below.
 - THE RIBBON (and the home page's little bar, by the same rule): one image, drawn wider and moved 390 px a turn; CSS alone, no cost in the trace.
 - THE POP-UPS on paper (go to, how it was made) and the page of a shared settlement that is gone: the page's turn, by their own names.
   The sign-in pop-up wears no paper (the owner's word of 2026-12-19, "the only place it's allowed to be geometric"), so nothing turns there. THE ACCOUNT MENU KEEPS ITS FIRST EDGE at every load: its bands (32 px, 6 at its head) are
@@ -26,8 +27,10 @@ shared settlement keeps its own; only the picked edge is drawn; every edge measu
   address of the site at eleven turns and every width from 320 to 3,840 px; --measure opens a browser and measures every image anew (one minute).
 
 ## Measured (longest run inside 4 px, in px; 200 reads as a straight line)
-- Turned: ribbon 180 at most, dark head 188, dark foot 140, home sheets 194, forging 182; fog 292 (its first edge: 307).
-- The first edges, left as they were: dark head 390 (at a phone 362), forging 239 at a desk, fog 307.
+- Turned: ribbon 180 at most, dark head 189, dark foot 161, home sheets 194, forging 182; fog 292 (its first edge: 307).
+- A turned band's foot stands bare over 15 px at most (the first one's: 47, on a phone 34); its sides wander 9 px at the least, on a phone 7, their longest
+  run 47 hundredths of the bar's height (the first one's: 52, on a phone 82, and 4 px of wander there).
+- The first edges, left as they were: dark head 390, on a bar of 55.6 px 485 (at a phone 362), forging 239 at a desk, fog 307.
 
 ## How to run the proof
 - npx vitest run tests/build/edgeTurns.test.js tests/build/paperEdge.test.js tests/build/washOutlines.test.js tests/design/paperEdgeLaw.test.js
@@ -57,7 +60,7 @@ shared settlement keeps its own; only the picked edge is drawn; every edge measu
 
 ## Known, and left as it was
 - The compendium's and the guide's heads are shallow, so their twelve lie within 395 px of the strip, 34 px apart at the least; other pages' 123.
-- In the middle of every dark band's foot, where its two tiles meet, a bare arch some 60 px wide stands at every number, the first one too.
+- The first dark band keeps the bare notch in its foot where its two tiles meet, and on a phone its straight right side: number 0 stays as it was.
 - The first edges read as before, the straight ones too (the dark head's run of 390 px): turn 0 was to stay exactly as it was. So one load in
   twelve, and one settlement in twelve, wears it.
 - The page's own turn is the same again when two loads lie a whole number of twelves of seconds apart; another kind parts then.
@@ -81,3 +84,25 @@ shared settlement keeps its own; only the picked edge is drawn; every edge measu
 5. The account menu keeps its first edge (above). The strips are measured at the other pop-ups' 80 px now.
 Run once more: edges-turn, paper-edge-straightness, dossier-sheet-head, footer-strip-fade, saved-on-create: 53 of 53. 182 test files that name what was
 changed: no red that does not stand over 9ec9b825 too. The entry is 1,364 bytes larger than before the lane (799 packed).
+
+## THE NOTCH AND THE SIDES: DONE at adb63c7d
+1. The notch at every number was no noise: the two ramps that turn the foot inward at the band's ends lay in the tile that repeats, so every joint of
+   two tiles was bare, whatever the seeds. At the numbers 1 to 11 the ramps are drawn once, at the band's two ends, and the tile between holds noise
+   alone. All eleven were dealt again, at a desk and on a phone, among some thousands: by the measures that stood, by the new ones, and by their
+   difference from one another.
+2. The two sides are measured over the bar's height at half strength: 6 px of wander at the least and no run longer than half the bar. On a phone the
+   glass cuts them, so the edge itself is measured, with room beside it. (The old number 1 had a side of 1 px at a desk.)
+3. Found on the way: the record drew the bar 62 px tall, and the page's stands at 55.6; the picture is scaled by its bar, so a head that passed at 62
+   could read straight at 55.6. The record is read at 55.6, 62 and 70 px now, and all eleven hold at each. And on a phone a tile with one wave
+   alone does not meet its neighbour (the browser stitches none): the turned heads have two there, and a step from one column to the next is a fault.
+Held by scripts/generate-edge-turns.mjs (its record: bare, side, wander, step), tests/build/edgeTurns.test.js, and
+e2e/edges-twelve.spec.js on the page, at 1,440, 1,920 and 402, made and saved: 4 of 4 (about five minutes);
+at each width no place of the foot stands bare at more than 4 of the eleven, and by the first band's slices the notch is found (its presence control).
+A saved settlement: the band's picture hangs on its number alone, not on its address, so its number's measures are the ones above; what its address
+deals is the paper, and the same spec reads the band on the papers of two more addresses a number, those whose own number it is.
+Number 0: the band drawn by the start commit's sheet of style and by this one, at 1,440, 1,920, 820, 402 and 390 and at one and two pixels a point: no
+pixel differs. Looked at: the twelve side by side at a desk and on a phone (twelve-dossier-heads.jpg).
+Run once more: dossier-sheet-head, dossier-bar-box-joint, dossier-box-outline, dossier-bookmarks-box, edges-turn, saved-on-create, saved-head-strip: 53 of
+53 (two of them red on a full machine and green in a second run; the shared faces want the second server on 5174). 269 test files that name what was
+changed: 17 reds, 16 of them over 2f34a4e8 too, and tests/security/sampleBothRoads.pglite.test.jsx once on a full machine, green by itself. The build
+and boot-smoke: green.
