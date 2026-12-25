@@ -34,6 +34,10 @@ describe('S3: inside a word', () => {
       expect(matchScore(thing('institution', name), word), `${word} in ${name}`).toBe(MATCH.NONE); // anchored: the compounds above are found
     }
   });
+  it('a word of three letters ends no compound, in its plural either: "tans" is not in "charlatan"', () => {
+    for (const word of ['tan', 'tans']) expect(matchScore(thing('institution', 'Charlatan fortune tellers'), word), word).toBe(MATCH.NONE);
+    expect(matchScore(thing('institution', 'Dyeworks'), 'works')).toBeGreaterThan(MATCH.NONE); // the rule itself stands
+  });
   it('a person\'s name is no compound', () => {
     for (const type of ['npc', 'tie', 'neighbour', 'conflict']) expect(matchScore(thing(type, 'Balderat Stellmacher'), 'rats'), type).toBe(MATCH.NONE);
     expect(matchScore(thing('institution', 'Paperrat'), 'paperrat')).toBe(MATCH.EXACT); // anchored: a name typed whole is found

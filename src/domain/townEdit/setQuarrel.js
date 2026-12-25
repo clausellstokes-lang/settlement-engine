@@ -57,6 +57,26 @@ const homesOf = (settlement) => [list(settlement.conflicts), list(settlement.pow
 const paired = (quarrels, a, b) => quarrels.some((c) => Array.isArray(c.parties) && c.parties.includes(a) && c.parties.includes(b));
 
 /**
+ * A CONFLICT ITS MAKER CHOSE IS THEIRS: the record remembers it beside the ties its maker chose (`townPlaces.madeQuarrels`, as
+ * `townPlaces.made` for a tie: placesMade.js), by its issue, which no two conflicts of a settlement share and a power's new name leaves as
+ * it is. No page prints the mark and it is on no face a reader is given. Peace never ends such a conflict (peaceEnds.js).
+ * @param {Rec | null | undefined} settlement @returns {(quarrel: Rec) => boolean}
+ */
+export const isMakersQuarrel = (settlement) => {
+  const made = new Set(marksOf(settlement).map((m) => String(m.issue)));
+  return (quarrel) => made.has(String(quarrel?.issue));
+};
+/** The marks as the record keeps them (the memory's own readers spell it so: seatKept.js, houseKept.js). @param {Rec | null | undefined} s @returns {Rec[]} */
+const marksOf = (s) => list(s?.townPlaces?.madeQuarrels);
+/** The mark written: the conflict as it stands now, for the one it was; a mark of a conflict that stands no more goes. @param {Rec} settlement written in place @param {Rec} old @param {Rec} next @param {Rec[]} others */
+function makersQuarrel(settlement, old, next, others) {
+  const places = rec(settlement.townPlaces);
+  const stand = new Set(others.map((c) => String(c.issue)));
+  const kept = marksOf(settlement).filter((m) => m.issue !== old.issue && m.issue !== next.issue && stand.has(String(m.issue)));
+  settlement.townPlaces = { ...places, madeQuarrels: [...kept, { issue: String(next.issue) }] };
+}
+
+/**
  * The one conflict a card's id names, and the others that stand, or null. @param {Rec} settlement @param {unknown} id
  * @returns {null | { row: Rec, others: Rec[], isIt: (c: Rec) => boolean }}
  */
@@ -149,6 +169,24 @@ const escaped = (words) => words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** One phrase of a sentence exchanged for another, where it stands whole. @param {string} text @param {string} was @param {string} now */
 const exchanged = (text, was, now) => text.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escaped(was)}(?![\\p{L}\\p{N}])`, 'gu'), () => now);
 
+/** What a goal part is aimed at: the power it names, and whether it was written of a conflict (`people/goals.js`, the family POWER). @param {Rec} intent */
+const aimOf = (intent) => ({ rival: rec(intent.target).kind === 'power' ? String(rec(intent.target).id) : null, ofQuarrel: intent.family === 'POWER' && intent.kind === 'conflict' });
+
+/**
+ * Does a goal speak of a conflict that stands no more? A part written of a conflict names the other power and the issue; it holds while a
+ * conflict with that power in it and that issue stands (houseKept.js asks it of a goal that comes back with its person).
+ * @param {Rec | null | undefined} goal @param {Rec} settlement @returns {boolean}
+ */
+export function goalOfQuarrelGone(goal, settlement) {
+  const standing = homesOf(settlement).flat();
+  return ['short', 'long'].some((part) => {
+    const { rival, ofQuarrel } = aimOf(rec(rec(rec(goal).intent)[part]));
+    if (!ofQuarrel || rival === null) return false;
+    const words = String(rec(goal)[part] ?? '').toLowerCase();
+    return !standing.some((c) => Array.isArray(c.parties) && c.parties.includes(rival) && String(c.issue ?? '').trim() !== '' && words.includes(String(c.issue).trim().toLowerCase()));
+  });
+}
+
 /**
  * THE GOALS THAT SPEAK OF THE CONFLICT (`people/goals.js`, the family POWER: `{power}`, `{rival}` and `{issue}`). Where the holder's power is still a
  * party, the sentence keeps its form and takes the new rival's name and the new issue; where it is not, that part is dealt again from its own
@@ -168,9 +206,9 @@ function goalsFollow(settlement, old, next, stream) {
       const goal = rec(card.goal);
       const words = String(goal[part] ?? '');
       const intent = rec(rec(goal.intent)[part]);
-      const rival = rec(intent.target).kind === 'power' ? String(rec(intent.target).id) : null;
+      const { rival, ofQuarrel } = aimOf(intent);
       const names = said !== '' && words.toLowerCase().includes(said.toLowerCase());
-      const ofIt = names && intent.family === 'POWER' && intent.kind === 'conflict' && rival !== null && old.parties.includes(rival);
+      const ofIt = names && ofQuarrel && rival !== null && old.parties.includes(rival);
       const clash = part === 'long' && dealt && intent.family != null && intent.family === rec(rec(goal.intent).short).family;
       if (!ofIt && !clash) {
         if (names && !Object.keys(intent).length) left.push({ thing, cause: 'words_name_gone' });
@@ -194,11 +232,21 @@ function goalsFollow(settlement, old, next, stream) {
 }
 
 /**
- * The goals that spoke of a conflict that is gone (peaceEnds.js): each such part dealt again from its own options, as where its holder's power is
- * no longer a party. @param {Rec} settlement written in place @param {Rec} old the conflict that went @param {Parameters<typeof goalsFollow>[3]} stream
- * @returns {{ delta: DeltaLine[], left: LeftLine[] }}
+ * A CONFLICT GONE FROM THE RECORD BY ITSELF (peaceEnds.js): the note between its two powers as it stood without it, then both its homes,
+ * then the goals that spoke of it, each such part dealt again from its own options, as where its holder's power is no longer a party.
+ * @param {Rec} settlement written: its lists are new lists, its people must be copies @param {Rec} old the conflict that goes
+ * @param {Parameters<typeof goalsFollow>[3]} stream @returns {{ delta: DeltaLine[], left: LeftLine[] }}
  */
-export const goalsOfQuarrelGone = (settlement, old, stream) => goalsFollow(settlement, old, { parties: [], issue: '' }, stream);
+export function quarrelGone(settlement, old, stream) {
+  const id = CARD_KINDS.conflict.idOf(old);
+  const gone = (/** @type {Rec} */ c) => !!c && typeof c === 'object' && CARD_KINDS.conflict.idOf(c) === id;
+  const [ours, theirs] = homesOf(settlement);
+  const stand = [...ours, ...theirs.filter((c) => !ours.some((x) => CARD_KINDS.conflict.idOf(x) === CARD_KINDS.conflict.idOf(c)))].filter((c) => !gone(c));
+  if (settlement.powerStructure) settlement.powerStructure = withoutQuarrel(settlement.powerStructure, old, stand);
+  if (Array.isArray(settlement.conflicts)) settlement.conflicts = settlement.conflicts.filter((/** @type {Rec} */ c) => !gone(c));
+  if (Array.isArray(settlement.powerStructure?.conflicts)) settlement.powerStructure = { ...settlement.powerStructure, conflicts: settlement.powerStructure.conflicts.filter((/** @type {Rec} */ c) => !gone(c)) };
+  return goalsFollow(settlement, old, { parties: [], issue: '' }, stream);
+}
 
 /** @param {Rec} settlement @param {Rec} change */
 function apply(settlement, change) {
@@ -241,6 +289,9 @@ function apply(settlement, change) {
     settlement.powerStructure = noted;
     delta.push(powers('factionRelationships'));
   }
+  const remembered = settlement.townPlaces ?? null;
+  makersQuarrel(settlement, old, next, others);
+  if (!sameJson(remembered, settlement.townPlaces)) delta.push({ op: 'change', thing: { kind: 'part', name: 'townPlaces' }, cause: 'attribute_set' });
   const stream = createPRNG(ground.seed).fork('town-edit').fork(SET_QUARREL).fork(id).fork(`${a.name}>${b.name}`).fork(String(row.issue));
   const goals = goalsFollow(settlement, old, next, stream);
   return { ok: /** @type {const} */ (true), settlement, delta: [...delta, ...goals.delta], left: goals.left };

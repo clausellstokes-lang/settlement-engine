@@ -783,7 +783,7 @@ function severCorruptionTiesTo(s, institutionName) {
       changed = true;
       // ALLEGIANCE-CAR1: the allegiance is severed with its house (the card is clean, and ousted as before)
       const { allegiance: _severed, ...clean } = npc;
-      return { ...clean, ousted: true };
+      return oustedCard(clean); // and no rank in any power, so every face of the record reads alike (people/oustedPlace.js)
     }
     return npc;
   });
@@ -1073,3 +1073,4 @@ export {
   exposeCorruption, imposeCorruption,
   swapNpcStanding, setPrimaryDeity, imposeCult, shiftTier,
 };
+import { oustedCard } from '../people/oustedPlace.js'; // whoever is ousted holds no rank; at the end, so no cited line moves

@@ -370,7 +370,7 @@ export const SEARCH_WORD_GROUPS = Object.freeze([
   row(['alibi', 'frame someone', 'cover up', 'fake accident', 'silence a witness'], ['Staging accidents', 'Evidence removal', 'Witness removal', 'Manufactured claim', 'Assassins\' guild', 'Thieves\' guild', 'Whisper market', 'Legitimate facade']),
   row(['stranger', 'who is he', 'who is she'], ['Name check', 'Rookery', 'Citizen registration', 'Entry inspection']),
   row(['ancestor', 'the dead', 'spirits of the dead', 'remembrance'], ['Dead', 'Burial ground', 'Register of the dead', 'Graveyard', 'vigil', 'priest']),
-  row(['midsummer', 'midwinter', 'solstice', 'equinox', 'new year'], ['long sun', 'long night', 'feast', 'Tradition']),
+  row(['midsummer', 'midwinter', 'solstice', 'equinox', 'new year'], ['long sun', 'feast', 'Tradition']),
   row(['star', 'astrology', 'astronomer', 'astronomy', 'constellation'], ['stars', 'Divination and scrying', 'fortune teller', 'Sage\'s quarter']),
   row(['sowing', 'planting', 'plough', 'seed'], ['furrow', 'greening', 'Farmland', 'Subsistence farming', 'Fertile floodplain']),
   row(['river', 'stream', 'waterway'], ['River ferry', 'River fisheries', 'River mills', 'river', 'barge master', 'Docks', 'Water source']),
