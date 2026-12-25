@@ -5,10 +5,11 @@
  * A power's description is its own line, then the sentences on its place among the powers (generators/power/factionStanding.js). A birth
  * writes both on its finished figures; a change moves the figures, the list or the seat after them, so the card is laid again:
  *
- *   THE OWN LINE    the power that rules says what it is as the ruler (seatedRoster.js :: HOLDER_LINES); any other has a line that is so
- *                   beside the ruler, as a birth's end has it (generators/power/ownLines.js :: ownLinesToday): a claim that a weak power's
- *                   word denies takes the line of that word, a council is named only where one sits, and nothing speaks of a watch, a
- *                   garrison, a church, a priest or a guild that is gone. A crisis's sentence on the line stands and goes by the same rule.
+ *   THE OWN LINE    the power that rules says what it is as the ruler (seatedRoster.js :: HOLDER_LINES), Religion without anybody of the
+ *                   clergy by a ready line; any other has a line that is so beside the ruler, as a birth's end has it
+ *                   (generators/power/ownLines.js :: ownLinesToday): a claim that a weak power's word denies takes the line of that word, a
+ *                   council is named only where one sits, and nothing speaks of a watch, a garrison, a church, a priest or a guild that is
+ *                   gone. A crisis's sentence on the line stands and goes by the same rule.
  *   THE SENTENCES   those true today (rosterText.js :: standingToday), in place of those it had.
  *
  * Under the grid's law alone, where the marked row is a power. A description its maker wrote stays, and so does every card where the step

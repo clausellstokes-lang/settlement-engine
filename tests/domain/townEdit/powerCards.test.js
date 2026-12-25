@@ -80,6 +80,19 @@ describe('one answer for a birth and a change', () => {
     expect(cards(there({ kind: 'remove-institution', name: watch }, { kind: 'add-institution', name: watch }))).toEqual(cards(s));
     expect(cards(there({ kind: 'add-crisis', type: 'famine' }, { kind: 'remove-crisis', type: 'famine' }))).toEqual(cards(s));
   }, 60000);
+  test('Religion rules and the last of the clergy go: its card no longer says that clergy administer; they come back and it does', () => {
+    for (const s of [TOWN, CITY]) {
+      const ruled = change(s, { kind: 'choose-ruler', power: 'Religion' }).town.settlement;
+      expect(rulerOf(ruled).desc.startsWith(HOLDER_LINES.religion)).toBe(true);
+      const names = liveInstitutions(ruled).map((h) => h.name).filter((name) => /church|cathedral|monaster|priest|temple|shrine|chapel|friar/i.test(name));
+      const without = names.reduce((now, name) => change(now, { kind: 'remove-institution', name }).town.settlement, ruled);
+      expect([rulerOf(without).faction, standsHere(without).clergy], names.join()).toEqual(['Religion', false]);
+      expect(rulerOf(without).desc).not.toMatch(/clergy/i);
+      expect(POWER_DESCRIPTION_LINES.Religion).toContain(ownLineOf(rulerOf(without).desc));
+      const back = [...names].reverse().reduce((now, name) => change(now, { kind: 'add-institution', name }).town.settlement, without);
+      expect(rulerOf(back).desc).toBe(rulerOf(ruled).desc);
+    }
+  }, 60000);
   test('nothing but who stands here moved, and the cards follow: the priest gone, no card says what the clergy do', () => {
     const rows = [['Merchants', 50], ['Religion', 20], ['Military', 18]].map(([faction, power], i) => ({ faction, power, powerLabel: 'Moderate', isGoverning: i === 0, desc: '' }));
     const base = { ...copy(TOWN), institutions: [{ name: 'Town watch', category: 'Defense' }], npcs: [{ name: 'Ana', role: 'Priest' }] };

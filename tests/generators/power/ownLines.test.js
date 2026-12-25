@@ -41,10 +41,12 @@ beforeAll(() => { BORN = Array.from({ length: 30 }, (_, i) => JSON.parse(JSON.st
 
 describe('at a birth', () => {
   test('the power that rules says so, whatever its share, and nothing of a power beside the seat', () => {
-    const rulers = BORN.map((s) => s.powerStructure.factions.find((f) => f.isGoverning)).filter((f) => f.faction !== 'The Occupiers');
-    expect(rulers.length).toBeGreaterThan(20);
-    for (const f of rulers) {
-      expect(f.desc.startsWith(HOLDER_LINES[GRID_POWER_OF_ROW[f.faction]]), `${f.faction} (${f.powerLabel}): ${f.desc}`).toBe(true);
+    const ruled = BORN.map((s) => ({ s, f: s.powerStructure.factions.find((row) => row.isGoverning) })).filter(({ f }) => f.faction !== 'The Occupiers');
+    expect(ruled.length).toBeGreaterThan(20);
+    for (const { s, f } of ruled) {
+      // the ruler's line of Religion speaks of the clergy: where nobody of them stands a ready line takes its place
+      const lines = f.faction === 'Religion' && !standsHere(s).clergy ? POWER_DESCRIPTION_LINES.Religion : [HOLDER_LINES[GRID_POWER_OF_ROW[f.faction]]];
+      expect(lines.some((line) => f.desc.startsWith(line)), `${f.faction} (${f.powerLabel}): ${f.desc}`).toBe(true);
       expect(f.desc, f.faction).not.toMatch(BESIDE_THE_SEAT);
     }
   });

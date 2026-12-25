@@ -8,7 +8,8 @@
  *   - a line of little say on a power whose word is Significant or more;
  *   - the lord's household "though other powers hold more practical influence", where none is stronger;
  *   - a line that speaks of what does not stand here (RESTS_ON): the watch, the garrison, the church and its institutions, the clergy, the
- *     guilds of a craft; and "No watch or patrol stands here", where somebody armed does.
+ *     guilds of a craft; and "No watch or patrol stands here", where somebody armed does;
+ *   - the line of Religion as the ruler, "clergy are administrators as much as priests", where nobody of the clergy stands.
  * A sentence a crisis added that speaks of armed people or of the clergy (CRISIS_RESTS_ON) goes where none stand; it comes back with them,
  * for a change that brings them works the powers anew. Every other sentence after the line stays.
  * `ownLinesToday` adds the word's own line and the seat's words, for a birth's end (tiesToday.js) and for a change (townEdit/powerCards.js) alike.
@@ -85,9 +86,10 @@ function readyLineOf(s, row) {
   return lines ? lines[fnv1a32(`${s._seed ?? s.id ?? s.name ?? ''}:${row.faction}`) % lines.length] : null;
 }
 
-/** The line a power's description opens with, where it is not so of a power that stands there beside the ruler. @param {Rec} row @param {Rec[]} rows @param {boolean} trouble does a crisis stand? @param {Stands} here @returns {string | null} */
+/** The line a power's description opens with, where it is not so of the power that stands there, beside the ruler or as the ruler. @param {Rec} row @param {Rec[]} rows @param {boolean} trouble does a crisis stand? @param {Stands} here @returns {string | null} */
 function untrueLineOf(row, rows, trouble, here) {
   const desc = String(row.desc);
+  if (row.isGoverning === true) return !here.clergy && desc.startsWith(HOLDER_LINES.religion) ? HOLDER_LINES.religion : null; // the ruler's line is its own; one speaks of the clergy
   return Object.values(HOLDER_LINES).find((line) => desc.startsWith(line))
     ?? (OF_WEIGHT.has(String(row.powerLabel)) && !(trouble && desc.startsWith(WHEN_TROUBLE_COMES)) ? littleSayOf(desc) : null)
     ?? (desc.startsWith(LORDS_HOUSEHOLD) && rows.every((r) => r === row || !(Number(r.power) > Number(row.power))) ? LORDS_HOUSEHOLD : null)
@@ -102,11 +104,11 @@ export function withTrueOwnLines(s, rows) {
   if (!ruledByTheGrid(s)) return rows;
   const [trouble, here] = [activeCrisisTypes(s).length > 0, standsHere(s)];
   return rows.map((row) => {
-    if (!row || row.isGoverning === true || typeof row.desc !== 'string') return row;
+    if (!row || typeof row.desc !== 'string') return row;
     const untrue = untrueLineOf(row, rows, trouble, here);
     const ready = untrue ? readyLineOf(s, row) : null;
     const lined = untrue && ready ? ready + row.desc.slice(untrue.length) : row.desc;
-    const desc = CRISIS_RESTS_ON.reduce((said, [sentence, so]) => (so(here) ? said : said.replace(sentence, '')), lined);
+    const desc = row.isGoverning === true ? lined : CRISIS_RESTS_ON.reduce((said, [sentence, so]) => (so(here) ? said : said.replace(sentence, '')), lined);
     return desc === row.desc ? row : { ...row, desc };
   });
 }
