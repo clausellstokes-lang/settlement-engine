@@ -135,10 +135,9 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     const goal = valueOf(2);
     expect(curly(goal)).toBe(goalSaid);
     const changes = container.querySelector('.tp-changes');
-    // RE-AIMED (WHAT CHANGES, 2026-12-25): a person's parts are one line, in the order of their page, and it tells what a choice moved beside them (a flaw, how they deal)
+    // RE-AIMED (WHAT CHANGES, 2026-12-25): a person's parts are one line, in the order of their page
     const items = linesOf(changes);
-    const mine = items.filter((line) => line.startsWith(`${person.name}: `)).join(', ');
-    for (const part of ['Hook', 'Flaw', 'Wants in life']) expect(mine).toContain(part);
+    expect(items.filter((line) => line.startsWith(`${person.name}: `))).toEqual([`${person.name}: Flaw, Wants in life, Hook`]);
     expect(items).not.toContain('NPCs'); // anchored: the same list is found to hold the three parts on the line above
     for (const words of [hook, flaw, goal]) expect(changes.textContent).not.toContain(words); // anchored: the same list is found to hold the three parts above
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);

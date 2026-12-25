@@ -16,7 +16,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | guidelines | 044377fcce | PageFailed, two account sections, libraryListStates, galleryPage.css, three censuses | the wide form of the page that failed; its colours with wide-forms' sizes; no cap; 3 px ring and the picture's height; the counts measured again (borderRadius 30, /forge 194, /settlements 265, the walk 1008) |
 | import-cut | d221dec7b0 | nothing | |
 | support-pictures | 66b454f055 | PRIVACY_POLICY_DRAFT.md, legalLinkInk.test.jsx (with account) | both sentences; the page's digest taken again |
-| what-changes | 3aa6058ebf | editKitPage.css | the words' column as wide as the page leaves it, the right column what-changes' 16rem |
+| what-changes | 7f31791187 | editKitPage.css, namesStanding.js | the words' column as wide as the page leaves it, the right column what-changes' 16rem |
 | site-search | 73d33cb027 | page-widths-rule.spec.js, RoadmapPage.jsx, pageBackgrounds.js | wide-text's page with each entry's lasting id; /search on the one paper and in the new test. The Roadmap has no mark beside an entry any more, so the search takes the state from the heading over it |
 | cards-true | a6b6760730 | nothing | |
 | saved-on-create | dcfa0894cd | GenerateWizard, DossierRail, freshSaveSharingPage, phoneChromeFloor | both: a new town opens at its top, and the change to the saved page moves nothing; /forge 202 lines, for it reaches the saved page's files |
@@ -29,7 +29,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 
 ## Cures that are the join's own
 
-- b. "Ana" is not found in "Ana Maria": src/domain/townEdit/namesStanding.js, tests/ui/heldNamesWhole.test.js.
+- b. "Ana" is not found in "Ana Maria": src/domain/townEdit/namesStanding.js, in what-changes' own form; tests/ui/heldNamesWhole.test.js holds it too.
 - c. (a part) the site's search never finds the hidden Calamity page, and a test holds it.
 - a. The right column. By what-changes' order "What changes" with "Nothing changes yet." stands in it from the first moment on every page that adds or
   edits, so it is never empty and the lines end at it from the start: nothing jumps as names are found. The one page where it was empty, a rumour that is not there,
@@ -63,7 +63,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 ## What is next
 
 The lanes of point 15 as each ends: economics-true, conflict-people, trait-choices, then search-words last; cures h and j; then the wording pass.
-Also named by the chair: chair-late right after chair-cures; import-cures ("IMPORT CURES END:"); what-changes and leaving-create once more; search-ideas and
+Also named by the chair: chair-late right after chair-cures; import-cures ("IMPORT CURES END:"); leaving-create once more; search-ideas and
 sample-words after search-words; words-registers at "WORDS REGISTERS END AGAIN:"; at the very end compendium-true and guide. After words-registers AND
 compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm run gen:site-search` once more.
 
@@ -81,8 +81,6 @@ compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm ru
 ## For the chair
 
 - leaving-create is in at 4e37297fda and wide-dossier at dd12a60da0, both before your word to wait. The later head of each is taken when it comes.
-- namesTold: a longer name that still stands is not the removed one's (src/domain/townEdit/namesStanding.js). It was done before your word that WHAT CHANGES
-  does it; where their second part meets it, theirs stands.
 - src/domain/townEdit/houseWorking.js asks generators/economy/goodsAtSeam.js (import-cut): a new edge from domain to generators, written into the list of
   tests/build/domainGeneratorsBoundary.test.js with its reason, as the lists before it were. That list is to shrink; strike it if you see another way.
 - The page /search lists the site's pages in two columns at a desk, as its lane built it.

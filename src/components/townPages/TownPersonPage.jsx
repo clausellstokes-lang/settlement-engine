@@ -26,8 +26,8 @@ import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally 
 import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
 import { otherHand, handNow, keepHand } from './readyHand.js';
 import { olderConstraintOf, saveOverOlderWords } from './olderWords.js';
-import WhatChanges, { anyDrawn, toldOf } from './WhatChanges.jsx';
-import { followsTold, saidOnce } from './followsTold.js';
+import WhatChanges, { anyDrawn } from './WhatChanges.jsx';
+import { toldWhole } from './toldWhole.js';
 import { nameTold, personLine, personSaid } from './nameTold.js';
 import { Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
@@ -249,7 +249,8 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     return String(listed.current || '');
   };
   // THE LEAVE GUARD: while a step is taken and not saved, or a line is being written, the site's own navigation asks once
-  const dirty = count > 0 || Object.keys(drafts).some((key) => plain(drafts[key]) !== plain(standingOf(key)));
+  const unread = Object.keys(drafts).some((key) => plain(drafts[key]) !== plain(standingOf(key)));
+  const dirty = count > 0 || unread;
   const clearGuard = useRef(() => {});
   useEffect(() => {
     if (!dirty) return undefined;
@@ -421,8 +422,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     // a constraint written anew takes the place of the older words that stand over it (olderWords.js), which are what the card prints today
     const over = rewritten && !aside ? olderConstraintOf(row, address) : null;
     const stood = over === null ? before : { ...before, npcs: before.npcs.map((/** @type {any} */ p) => (p === savedCard ? { ...p, activeConstraint: over } : p)) };
-    const follows = followsTold(stood, after, { called: aside && card ? new Map([[String(card.id), String(card.name)]]) : undefined });
-    const all = { ...toldOf(saidOnce(tellTogether(/** @type {any} */ (laid)), follows), itself, before, after, summarize), follows };
+    const all = toldWhole(tellTogether(/** @type {any} */ (laid)), itself, before, after, summarize, { stood, called: aside && card ? new Map([[String(card.id), String(card.name)]]) : undefined });
     // who is deleted goes by the name the page has them by
     const [old, called] = [String(savedCard?.name ?? ''), String(card?.name ?? '')];
     if (aside && old && old !== called) all.rulers = all.rulers.map(([label, line]) => [label, label === W.rulerLabel && line.startsWith(old) ? `${called}${line.slice(old.length)}` : line]);
@@ -430,6 +430,8 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   }, [count, steps, base, town, foretold, summarize, card, aside, rewritten, row, address, savedCard]);
   // a refusal of a new NPC stands while the lines are those that were refused
   const no = (refused && (card || refused.of === wish) ? refused : null) ?? foretoldNo;
+  // A LINE THAT IS WRITTEN AND NOT YET WORKED OUT: one steady line says so, from its first letter until the answer, and nothing told before it stands beside it
+  const works = !no && (working || foretelling || (unread && !aside));
   const heading = fresh ? W.addPerson : (card?.name || '');
   const nameOf = (id) => (Array.isArray(shownTown?.npcs) ? shownTown.npcs : []).find((p) => p && String(p.id) === String(id))?.name || '';
   const instName = (name) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
@@ -492,7 +494,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   /** A part's own line: words on paper, no box; Enter or leaving it writes them. "#" finds a name in a sentence, never in the NPC's own name. */
   const writing = (/** @type {string} */ key, /** @type {string} */ id) => {
     const lineId = `tp-person-${id}-line`;
-    const layLine = (/** @type {string} */ words) => lay((d) => ({ ...d, [key]: words }));
+    const layLine = (/** @type {string} */ words) => { setRefused(null); lay((d) => ({ ...d, [key]: words })); };
     return (
       <textarea id={lineId} className="tp-line-edit" rows={1} value={drafts[key] ?? (key === 'name' ? standingOf(key) : curly(standingOf(key)))} maxLength={boundOf(key)} aria-labelledby={`tp-person-${id}-head`} disabled={off}
         {...(key === 'name' ? {} : hash.line(lineId, layLine))}
@@ -521,7 +523,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     if (SINGLE_WORDS.has(key)) return (
       <NameField id={`tp-person-${id}-line`} value={drafts[key] ?? standingOf(key)} names={singles[key]} hash={hash} labelledBy={labelledBy} maxLength={boundOf(key)} disabled={off}
         onLook={(at) => lookAt(key, at)} onChoose={(word) => { if (word !== lists[key]?.current) pick(key, word); }}
-        onWrite={(words, left) => { lay((d) => ({ ...d, [key]: words })); if (left) take(key); }} />
+        onWrite={(words, left) => { setRefused(null); lay((d) => ({ ...d, [key]: words })); if (left) take(key); }} />
     );
     return writing(key, id);
   };
@@ -587,9 +589,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
             <div className="tp-follows" aria-live="polite">
               <p className="tp-changes__head">{W.changes}</p>
               {no && <p className="tp-line" role="status" data-town-refusal={no.code}>{refusalLine(no.code, townName, no.detail)}</p>}
-              {(working || foretelling) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
-              {!told && !no && !working && !foretelling && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
-              {told && <WhatChanges told={told} alone={!working} />}
+              {works && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+              {!told && !no && !works && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
+              {told && !works && <WhatChanges told={told} alone />}
             </div>
           </aside>
         </div>
