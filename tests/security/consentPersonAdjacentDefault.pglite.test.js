@@ -12,7 +12,7 @@
  * WHY NEITHER HALF SUFFICES ALONE — and this suite proves it with the real RPC
  * rather than asserting it in prose:
  *   • 194's trigger inserts a change record only per CHANGED key, while the `v`
- *     stamp lands wholesale with the row. So a user who opens Privacy & data and
+ *     stamp lands wholesale with the row. So a user who opens Privacy and data and
  *     SAVES WITHOUT MOVING A TOGGLE gets `v` and ZERO change records. Arm C drives
  *     that through public.set_my_telemetry_consent itself, so the specimen is
  *     executed, not imagined. A change-records-only predicate flips that user and

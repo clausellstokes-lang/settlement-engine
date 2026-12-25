@@ -50,7 +50,7 @@ describe('the DM\'s pages of the module', () => {
 
   test('Defence, Power and Outlook say what the book says, and a player opens none of it (row 1589)', () => {
     const defence = page('Defence').text.markdown;
-    for (const head of ['## Guard assessment', '## Threat assessment', '**Food endurance:**', '## Crime &amp; public order']) expect(defence.replace('Crime & public', 'Crime &amp; public')).toContain(head);
+    for (const head of ['## Guard assessment', '## Threat assessment', '**Food endurance:**', '## Crime and public order']) expect(defence.replace('Crime & public', 'Crime &amp; public')).toContain(head);
     expect(vm.defense.threatReadiness.length).toBe(5);
     for (const row of vm.defense.threatReadiness) { expect(defence).toContain(`- **${esc(threatPrinted(row.label))}** (`); expect(defence).toContain(esc(row.assess)); }
     const power = page('Power').text.markdown;

@@ -34,7 +34,7 @@ export default function PictureField({ held, busy = false }) {
               return (
                 <li key={id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.md }}>
                   <img src={url} alt={called} style={{ width: 104, height: 78, objectFit: 'contain', border: `1px solid ${BORDER}` }} />
-                  <Button variant="danger" size="sm" disabled={busy} aria-label={`${PICTURE_WORDS.remove} ${called}`}
+                  <Button variant="secondary" size="sm" disabled={busy} aria-label={`${PICTURE_WORDS.remove} ${called}`}
                     onClick={() => { remove(id); adder.current?.querySelector('button')?.focus(); }}>
                     {PICTURE_WORDS.remove}
                   </Button>

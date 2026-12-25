@@ -119,7 +119,7 @@ describe('EditableText — commit + cancel', () => {
   test('Shift+Enter inserts a newline instead of committing (multiline)', () => {
     const onSave = vi.fn();
     render(<EditableText value="" editMode onSave={onSave} />);
-    fireEvent.click(screen.getByText('Click to edit'));
+    fireEvent.click(screen.getByText('Edit'));
     const ta = document.querySelector('textarea');
     fireEvent.keyDown(ta, { key: 'Enter', shiftKey: true });
     expect(onSave).not.toHaveBeenCalled();

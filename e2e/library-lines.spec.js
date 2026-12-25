@@ -52,7 +52,7 @@ async function seat(page, saves, campaigns = []) {
   }, { saves, campaigns });
   await page.goto('/settlements');
   await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
-  await expect(page.getByRole('button', { name: /^Open / }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Visit / }).first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }
 

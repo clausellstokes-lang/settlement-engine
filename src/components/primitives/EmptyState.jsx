@@ -1,18 +1,14 @@
 /**
  * EmptyState — the shared "designed empty room" primitive.
  *
- * The house answer to a barren panel: an invitation, not an apology. One quiet
- * plate in the clerk's-note idiom — FLAT parchment, a hairline rule, square
- * corners, no elevation, no tinted wash (the kill-list flat-plate doctrine, so
- * the primitive stays off every SaaS-structure ceiling) — carrying a heading,
- * an optional body line in the calm-archivist register, and one optional call
- * to action. An optional leading glyph is supported for the few surfaces that
- * live inside the map's icon context.
+ * An empty page (docs/BRAND_AND_STYLE.md, 7): a heading that says what will stand
+ * here, one sentence on how to begin, one button. Flat paper, a hairline, square
+ * corners, no shadow and no tint. No picture of an empty box and no joke.
  *
  * This is the INFORMATIONAL empty (empty gallery, no news yet, a tier with no
  * services). Its sibling CampaignEmptyState is the ACTIONABLE gold activation
  * callout for the no-campaign seam; the two stay distinct on purpose so the DM
- * reads "here is a room to fill" versus "one click brings this to life".
+ * can tell a place that is empty from one that waits for a press.
  *
  * a11y: the plate is a role="note" region named by its heading, so a screen
  * reader announces the empty state as one labelled unit. Copy never rides a
@@ -25,8 +21,8 @@ import { useIconsOn } from './IconsContext.js';
 
 /**
  * @param {object}   props
- * @param {string}    props.heading  the short invitation headline (also the accessible name)
- * @param {React.ReactNode} [props.body]  one calm line of what will appear and how
+ * @param {string}    props.heading  what will stand here (also the accessible name)
+ * @param {React.ReactNode} [props.body]  one line on what will stand here and how to begin
  * @param {{ label: string, onClick: () => void, Icon?: React.ComponentType, variant?: string }} [props.action]  optional single CTA
  * @param {'center'|'start'} [props.align='start']  text/box alignment
  *

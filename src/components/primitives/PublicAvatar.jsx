@@ -97,7 +97,8 @@ export default function PublicAvatar({
           color: swatch.white,
           fontFamily: serif_,
           fontWeight: 700,
-          fontSize: Math.round(box * 0.44),
+          // a small circle's letter is as large as the circle carries, 14 px at the most, so a phone's plate (a circle of 21 px) says it in 13
+          fontSize: Math.round(Math.max(box * 0.44, Math.min(14, box * 0.62))),
           lineHeight: `${box}px`,
           textAlign: 'center',
         }}

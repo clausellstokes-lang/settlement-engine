@@ -38,7 +38,7 @@ describe('the owner’s choices: one place, the chair’s choices by default (20
   });
   it('sentence case lowers the capitals that open later words only', () => {
     expect(sentenceCase('Systems Health')).toBe('Systems health');
-    expect(sentenceCase('Tensions & Conflicts')).toBe('Tensions & conflicts');
+    expect(sentenceCase('Tensions and Conflicts')).toBe('Tensions and conflicts');
     expect(sentenceCase('The place')).toBe('The place');
   });
 });

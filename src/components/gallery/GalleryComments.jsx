@@ -6,9 +6,9 @@ import {
 import {
   commentPageCursor, fetchGalleryCommentReplies, pinGalleryComment, replyToGalleryComment, unpinGalleryComment,
 } from '../../lib/galleryCommentReplies.js';
-import GalleryCommentLine from './GalleryCommentLine.jsx';
+import GalleryCommentLine from './GalleryCommentLine.jsx'; import { LINE_FIELD } from '../account/accountTheme.js';
 import {
-  BODY, BORDER, CARD_ALT, FS, INK, MUTED, RED, SP, sans } from '../theme.js';
+  BODY, FS, INK, RED, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { checkCivility } from '../../lib/civility.js';
 import { t } from '../../copy/index.js';
@@ -16,7 +16,7 @@ import DeleteConfirmation from '../DeleteConfirmation.jsx';
 import { formatDate, REPORT_REASONS_DRAWN, REPORTS_GO, voteCountLabel } from './galleryUtils.js';
 import { GALLERY_COMMENT_VOTES_ON } from '../../config/galleryCommentVotes.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { chromeFontSize } from '../../design/proseScale.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import InkMark from '../primitives/InkMark.jsx';
 import './galleryVisit.css';
@@ -45,14 +45,13 @@ function CommentActions({ comment, canReport, reporting, onToggleReport, onDelet
  * Its words, Escape, Cancel, Send report and its failure line unchanged.
  */
 function ReportForm({ comment, onReport, onClose, onSent }) {
-  const mobile = useIsMobile();
   const [reason, setReason] = useState('unsafe_content');
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const reasonId = useId();
   const notesId = useId();
-  const label = { fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: INK, fontFamily: sans };
+  const label = { fontSize: FS['14'], fontWeight: 700, color: INK, fontFamily: sans };
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
@@ -60,7 +59,7 @@ function ReportForm({ comment, onReport, onClose, onSent }) {
     return () => document.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const field = { border: `1px solid ${BORDER}`, background: CARD_ALT, color: INK, fontFamily: sans, fontSize: FS.sm, padding: '6px 8px' };
+  const field = { ...LINE_FIELD, fontSize: FS['16'] }; // a field is a line, as every other of the site (docs/BRAND_AND_STYLE.md, 5)
 
   const submitReport = async (e) => {
     e.preventDefault();
@@ -73,18 +72,18 @@ function ReportForm({ comment, onReport, onClose, onSent }) {
   return (
     <form onSubmit={submitReport} className="gv-comments__write gv-comments__write--reply" aria-label="Report comment">
       {/* THE SETTLEMENT'S OWN REPORT FORM (row 250): its heading, its printed "Notes", and where a report goes */}
-      <h3 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.lg, fontWeight: 950 }}>Report comment</h3>
+      <h3 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS['16'], fontWeight: 700 }}>Report comment</h3>
       {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
       <label htmlFor={reasonId} style={label}>Reason</label>
-      <select id={reasonId} value={reason} onChange={e => setReason(e.target.value)} style={field}>
+      <select id={reasonId} value={reason} onChange={e => setReason(e.target.value)} style={{ ...field, justifySelf: 'start', maxWidth: '100%' }}>
         {REPORT_REASONS_DRAWN.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select>
       {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
       <label htmlFor={notesId} style={label}>Notes</label>
       <textarea id={notesId} aria-label="Notes" value={body} onChange={e => setBody(e.target.value)} rows={3} maxLength={2000}
         style={{ ...field, resize: 'vertical' }} />
-      <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.45 }}>{REPORTS_GO}</p>
-      {err && <p role="alert" style={{ margin: 0, color: RED, fontSize: proseFontSize(FS.xs, mobile), fontFamily: sans }}>{err}</p>}
+      <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.45 }}>{REPORTS_GO}</p>
+      {err && <p role="alert" style={{ margin: 0, color: RED, fontSize: FS['14'], fontFamily: sans }}>{err}</p>}
       <div style={{ display: 'flex', gap: SP.sm, justifyContent: 'flex-end' }}>
         <Button variant="secondary" size="sm" onClick={onClose} disabled={busy}>Cancel</Button>
         <Button type="submit" variant="primary" size="sm" busy={busy}>Send report</Button>
@@ -426,7 +425,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       // never reach the client. Distinct from an author delete (which is hidden).
       return (
         <article aria-label="Removed comment">
-          <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: mobile ? FS.sm : FS['14'] }}>Removed by moderation.</p>
+          <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS['14'] }}>Removed by moderation.</p>
         </article>
       );
     }
@@ -529,7 +528,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       )}
       {loadError && <p role="alert" className="gv-fail">{loadError}</p>}
       {commentsLoading && (
-        <div role="status" style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>
+        <div role="status" style={{ color: BODY, fontFamily: sans, fontSize: FS['14'] }}>
           Loading comments…
         </div>
       )}

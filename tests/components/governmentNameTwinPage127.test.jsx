@@ -3,7 +3,7 @@
  * governmentNameTwinPage127.test.jsx — CULTURE-TRUE 127, U6b (the thirteenth chair's ruling 127-13 of 2026-11-30, reader 127's
  * twin): THE SAME RECORD WITH ONLY THE GOVERNMENT'S NAME SWAPPED GIVES THE SAME PAGE. Three V births governed by a renamed
  * power (dp-town-134 "Temple Council", dp-city-134 "High Temple Council", dp-town-7 "Council of Notables"; reader 127
- * rendered the first two misread: "run by civic association", the Law & order band dropped), each against its OLD twin (the
+ * rendered the first two misread: "run by civic association", the Law and order band dropped), each against its OLD twin (the
  * record with the old name written in, as a town saved before 127 holds it). Both rendered as the owner sees them (arm B's
  * harness: OutputContainer, every tab walked), and every printed line compared with the government's name, in every
  * spelling, read as one token (the article that agrees with it too). Red before 127-13 (the classifiers read the raw name).

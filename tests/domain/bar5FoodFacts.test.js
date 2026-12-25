@@ -64,7 +64,7 @@ function pageOf(s, raw) {
   return [
     '== Systems/Resources ==', ...(failed ? [`Failed this year · ${failed.charAt(0).toUpperCase()}${failed.slice(1)}`] : []),
     'Raw commodities:', items.join(' · '),
-    '== Systems/Economics ==', ...(fishMark ? [`Fish & maritime produce ${fishMark}`] : []), food,
+    '== Systems/Economics ==', ...(fishMark ? [`Fish and maritime produce ${fishMark}`] : []), food,
     '== Systems/Institutions ==', ...cards,
   ].join('\n');
 }

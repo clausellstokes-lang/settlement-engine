@@ -133,7 +133,7 @@ export const BAND_COLOR = {
   Stable:     '#1a5a28',  // ~5:1 on card
   Strained:   '#8a5e10',  // was #a0762a (3.98:1) → 5.52:1
   Vulnerable: '#9a4a16',  // was #b15a1f (4.68:1, borderline at micro size) → 6.05:1
-  Critical:   '#8b1a1a',  // ~7:1 on card
+  Critical:   '#8b2e2e',  // ~7:1 on card
 };
 
 /** A short DM-facing one-liner per band — for tooltips and the PDF. These read

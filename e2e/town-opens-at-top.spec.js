@@ -107,7 +107,7 @@ test('"Visit Cnocby" pressed at the foot of the Forge page, whose address does n
 test('opened by "Visit" from the middle of the Library, after another of its pages was open the last time', async ({ page }) => {
   await start(page, await nineSaves());
   await page.goto('/settlements');
-  const visit = page.getByRole('button', { name: 'Visit Proofham 5', exact: true });
+  const visit = page.getByRole('button', { name: 'Visit Proofham 5', exact: true }).last();
   await visit.click();
   await panel(page, 'overview');
   await page.getByRole('tab', { name: 'Systems', exact: true }).first().click();
@@ -130,7 +130,7 @@ test.describe('from the Gallery', () => {
     await page.setViewportSize({ width: 1440, height: 500 });
     await stubGalleryBackend(page, await makeSettlement(process.cwd()));
     await page.goto('/gallery');
-    const listing = page.getByRole('button', { name: 'Open Dunham', exact: true }).first();
+    const listing = page.getByRole('button', { name: 'Visit Dunham', exact: true }).first();
     await expect(listing).toBeVisible({ timeout: 20_000 });
     await settle(page);
     await listing.evaluate((a) => a.scrollIntoView({ block: 'center', behavior: 'instant' }));

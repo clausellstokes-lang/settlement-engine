@@ -63,7 +63,7 @@ const RELATIONSHIP_META = {
   dependent:   { label: 'Dependent',   color: '#1a3a6a', bg: '#f0f4fa', glyph: '↔' },
   subordinate: { label: 'Subordinate', color: '#1b1408', bg: '#faf8f4', glyph: '↓' },
   tense:       { label: 'Tense',       color: '#8a4010', bg: '#fdf6ec', glyph: '~' },
-  competitive: { label: 'Competitive', color: '#8b1a1a', bg: '#fdf4f4', glyph: '×' },
+  competitive: { label: 'Competitive', color: '#8b2e2e', bg: '#fdf4f4', glyph: '×' },
   corrupted:   { label: 'Corrupted',   color: '#4a1a4a', bg: '#fdf0fc', glyph: '◆' },
 };
 const metaFor = (kind) => RELATIONSHIP_META[kind] || { label: kind || 'Other', color: MUTED, bg: swatch['#FAF8F4'], glyph: '·' };
@@ -93,7 +93,7 @@ export function rulerRiskOf(settlement) {
   if (isSeatVacant(settlement)) return null;
   const read = coupContenders(settlement);
   const band = read ? coupRiskLabel(read) : 'Stable';
-  if (band === 'Critical. The seat could fall') return { label: 'Critical', color: '#8b1a1a' };
+  if (band === 'Critical. The seat could fall') return { label: 'Critical', color: '#8b2e2e' };
   if (band === 'Contested') return { label: 'Contested', color: '#a0762a' };
   if (band === 'Holding') return { label: 'Holding', color: powerAccent('ruler') }; // the seat's own gold, the file's one tint
   return { label: 'Uncontested', color: '#1b1408' };

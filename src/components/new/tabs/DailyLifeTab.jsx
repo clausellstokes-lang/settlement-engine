@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicDailyLife.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { FieldList } from '../../organic/Devices.jsx';
+import { FieldList, SectionHead } from '../../organic/Devices.jsx';
 import { extractSettlementContext } from '../dailyLifeLogic';
 import { deriveDailyLife, DAILY_LIFE_PAGE_SLOTS } from '../../../domain/dailyLife.js';
 import { useLiveDailyLife } from '../../dossier/pastPage.js';
@@ -101,6 +101,7 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, narratedDay = null,
 
   return (
     <Surface as="article" className="lk-page lk-dailylife-page">
+      <SectionHead>Daily life</SectionHead>
 
       {/* ── ANCHOR FACTS ─────────────────────────────────────────────────────
           THE FOUR FACTS THAT FRAME DAILY LIFE AND LIVE ON NO OTHER PAGE (chair ruling D1,

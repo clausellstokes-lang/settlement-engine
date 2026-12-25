@@ -98,14 +98,14 @@ for (const [kind, name] of [['a campaign folder card', 'Hearthfell'], ['an unass
     await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
     await expect(page.getByRole('heading', { name: 'Library', exact: true })).toBeVisible();
     await expect(page.getByRole('status', { name: 'Opening the Library…' })).toHaveCount(0);
-    // the row's heading is spoken as its press, "Open" and the name (LIBRARY SHEET 1, L4)
-    await expect(page.getByRole('heading', { name: `Open ${name}`, exact: true })).toBeVisible();
+    // the row's heading is spoken as its press, "Visit" and the name (LIBRARY SHEET 1, L4)
+    await expect(page.getByRole('heading', { name: `Visit ${name}`, exact: true })).toBeVisible();
     const m = await measureRow(page, name);
     expect(m.missing, `${name}'s row is on the page`).toBe(false);
     // RE-AIMED (2d17f23a96, PHONE VIEW 1, the owner's order of 2026-12-20: at a phone's width a town is read, not changed):
     // old, three controls at the least, the card's "Actions" among them; new, the two that a phone keeps, by name
     // RE-AIMED (2026-12-24, the owner's "change action to visit"): the line has a button that opens it, on a phone too: three
-    expect(m.names, `${name}'s row carries its action controls`).toEqual([`Open ${name}`, `Visit ${name}`, `Delete ${name}`]);
+    expect(m.names, `${name}'s row carries its action controls`).toEqual([`Visit ${name}`, `Visit ${name}`, `Delete ${name}`]);
     expect(m.bad, `\n${m.bad.join('\n')}`).toEqual([]);
   });
 }

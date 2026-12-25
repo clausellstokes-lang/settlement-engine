@@ -13,15 +13,15 @@
  *     dead controls) BENEATH the same desktop message + CTA. Use this where
  *     there is readable content worth previewing on mobile.
  *
- * Copy is house voice — calm campaign archivist, no em dashes, no exclamation
- * points. The default messages are deliberately plain; callers can override.
+ * The words are the page's voice (docs/BRAND_AND_STYLE.md, 13): plain, short, no
+ * long dash. Callers can write their own.
  * This primitive is presentation only and ships unwired; a later sub-wave
  * decides which surfaces gate and with which variant.
  *
  * @param {Object} props
  * @param {'gate'|'teaser'} [props.variant='gate']
  * @param {React.ReactNode} [props.title='Best on a larger screen']  panel heading
- * @param {React.ReactNode} [props.message]   the body explanation (calm default supplied)
+ * @param {React.ReactNode} [props.message]   the explanation under it (a default stands in)
  * @param {React.ReactNode} [props.cta]       optional CTA node (e.g. a Button or link)
  * @param {React.ReactNode} [props.children]  teaser content (variant="teaser" only)
  */

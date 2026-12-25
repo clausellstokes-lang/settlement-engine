@@ -141,9 +141,9 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
   test('under a siege the card, the flow and the journal say what the line lacks where the tab does (r2r-hamlet-0, r2r-metropolis-14)', () => {
     const rows = ['r2r-hamlet-0', 'r2r-metropolis-14'].map((seed) => ({ seed, out: disagreements(birth720(seed)) }));
     const hamlet = birth720('r2r-hamlet-0');
-    const grain = hamlet.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, hamlet).label === 'Grain & bread');
+    const grain = hamlet.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, hamlet).label === 'Grain and bread');
     expect([grain?.status, grain?.supply], 'anchored: the record stores what the line lacks').toEqual(['impaired', { state: 'short', wares: ['grain'] }]);
-    expect(cardOf(hamlet, 'Grain & bread')?.statusLabel).toBe('Short of grain');
+    expect(cardOf(hamlet, 'Grain and bread')?.statusLabel).toBe('Short of grain');
     expect(rows).toEqual([{ seed: 'r2r-hamlet-0', out: [] }, { seed: 'r2r-metropolis-14', out: [] }]);
   }, 180000);
 
@@ -167,7 +167,7 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
     // "Quality tools and weapons"; r2r-thorp-38, a refused forage card); the five above held none.
     const seeds = ['r2r-thorp-0', 'r2r-hamlet-0', 'r2r-hamlet-16', 'r2r-metropolis-14', 'r2r-city-0', 'r2r-village-8', 'r2r-village-17', 'r2r-village-25', 'r2r-thorp-38'];
     const thorp = birth720('r2r-thorp-0');
-    const faith = thorp.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, thorp).label === 'Faith & worship');
+    const faith = thorp.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, thorp).label === 'Faith and worship');
     expect(faith?.outputs, 'anchored: the record stores the parish outputs').toContain('Religious services');
     expect(chainOutputsShown(faith, thorp), 'anchored: the tab prints none (no church here)').toEqual([]);
     expect(seeds.map((seed) => ({ seed, out: outputDisagreements(birth720(seed)) }))).toEqual(seeds.map((seed) => ({ seed, out: [] })));
@@ -178,7 +178,7 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
 
   test('a chain run only through a neighbour\'s house prints no state on the card (r2r-thorp-0); the guard town agrees whole (r2r-city-0)', () => {
     const thorp = birth720('r2r-thorp-0');
-    const faith = cardOf(thorp, 'Faith & worship');
+    const faith = cardOf(thorp, 'Faith and worship');
     expect(faith, 'anchored: the card prints').toBeTruthy();
     expect(faith?.statusLabel).toBe('');
     expect(disagreements(thorp)).toEqual([]);

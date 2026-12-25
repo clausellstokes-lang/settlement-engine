@@ -26,7 +26,7 @@ import { useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicTraditions.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { Entry, labelWords } from '../../organic/Devices.jsx';
+import { Entry, SectionHead, labelWords } from '../../organic/Devices.jsx';
 import { shownTraditionsOf, sameWindowPlan, descriptionSetOf } from '../../../domain/traditions/shownTraditions.js';
 import { describeTradition } from '../../../domain/traditions/traditionDescription.js';
 import { publicProseOf } from '../../../domain/display/publicProse.js';
@@ -124,6 +124,7 @@ export default function TraditionsTab({ settlement, publicDossier = false, playe
   if (!traditions || traditions.length === 0) {
     return (
       <Surface as="article" data-testid="traditions-tab" className="lk-page lk-traditions-page">
+        <SectionHead>Traditions</SectionHead>
         <p className="lk-traditions-empty">{publicDossier ? <>No traditions shared.</> : <>No traditions recorded.</>}</p>
       </Surface>
     );
@@ -131,6 +132,7 @@ export default function TraditionsTab({ settlement, publicDossier = false, playe
 
   return (
     <Surface as="article" data-testid="traditions-tab" className="lk-page lk-traditions-page">
+      <SectionHead>Traditions</SectionHead>
       <div className="lk-traditions-list">
         {traditions.map((rec, i) => (publicDossier
           ? <SharedTraditionRow key={rec.id || i} row={rec} />

@@ -242,7 +242,7 @@ function readinessWords(readiness01) {
 function MusterBlock({ musterLine, armyStatus, martial }) {
   return (
     <section data-testid="war-muster" className="lk-war-block">
-      <SectionHead id="war-muster">Muster &amp; condition</SectionHead>
+      <SectionHead id="war-muster">Muster and condition</SectionHead>
       {musterLine && <Line strong="Marched out.">{musterLine}</Line>}
       {armyStatus && (
         <Line strong="Condition.">
