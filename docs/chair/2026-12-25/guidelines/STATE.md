@@ -50,14 +50,32 @@ a page shorter than the window); the arrow and the line in the phone's bar; the 
 1; where a dashed line stands; which words are still 12 px; the disc on the brass plate.
 The old buttons "Forge your own" were named nowhere in the guide; the new ones, "Visit Cnocby" and so on, now are.
 
+## The tests, here and over the start state
+
+Every test file that names a touched file, class, token or word: 986 files here, 985 there (the guide's own test is new here),
+the same list in both trees, the failing names and their messages compared.
+- Red only here: none.
+- Red in both, so old and left alone: 253 tests in 113 files. Their names are in OLD_REDS.txt beside this file.
+- One message differs: the count of the estate's files (lint/sovereigntyLightingContract), old and red, is one higher here,
+  for tests/docs/brandAndStyle.test.js.
+- lint/observedShapeReaders and lint/presumedThings were cut off once when the machine ran out of memory. Run again, each gives
+  the same result in both trees. components/mobileTapFloor has one test that is red or green by timing, in both trees.
+- Of the reds named in the stopped run, components/phoneChromeFloor.census and components/publicChromeFloor.census are green;
+  the others are old.
+The tests this lane changed: three that held two reds apart now hold the one red; the skip link's test reads its one sheet; the
+other counts only went down. Each has its reason beside it.
+
 ## What is next
 
-1. The test comparison, still running (no test is red only here so far).
-2. `npm run lint`, the type gates, the push, the closing commit.
+Nothing in this lane but the two places marked "To be filled" in the guide, when the lane that changes the paper's width stands.
+The half of the guide on the voice was not touched.
 
 ## What is red and why
 
-Not yet fully compared.
+The 253 old reds: architecture 2 in 1 file; build 14 in 7 files; components 79 in 29 files; copy 2 in 2 files; data 3 in 2 files; design 1 in 1 file; domain 20 in 10 files; edgeFunctions 2 in 2 files; generators 12 in 2 files; lint 91 in 42 files; pdf 2 in 2 files; property 5 in 2 files; ui 20 in 11 files.
+Thirteen of the build ones (all but landingChronicleTagCategory) come from the forge's server bundle, which is behind `src/`
+and its function. None is this lane's: they belong to the lanes that changed those files before e604dbd5d4.
+Green: `typecheck:ratchet`, `typecheck:domain:strict`, `lint`, and the guide's own test.
 
 ## How to run it again
 
