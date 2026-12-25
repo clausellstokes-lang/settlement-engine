@@ -28,6 +28,7 @@ import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 import { generalDeskLines } from '../../src/components/new/generalDeskRead.js';
 import { craftInstitutionFill } from '../../src/domain/display/stateProse/generalStateProse.js';
 import { CRAFT_NEED_LABELS, WORKSHOP_LINE, craftReasonCorpus } from '../../src/domain/display/stateProse/craftWorkshopLine.js';
+import { supplyOfChain } from '../../src/domain/display/supplyShown.js';
 import { variantByVid } from '../helpers/drawnProse.js';
 import { drawVariant } from '../../src/domain/display/stateProse/stateProseKernel.js';
 import { DOSSIER_STATE_PROSE_GENERAL } from '../../src/data/dossierStateProse/general.generated.js';
@@ -55,29 +56,33 @@ const WORKSHOP_VID = WORKSHOP_LINE.vid;
 const stalledLine = (vid, settlement) => variantByVid({ leaf: 'general', blockId: 'DS-GEN-18', poolKey: 'STALLED', vid, slots: { settlement } });
 /** The chain the STALLED reading is about, picked as the desk picks it. @param {any} rec */
 const stalledChainOf = (rec) => {
-  const rows = (rec.economicState?.activeChains || []).filter((c) => Array.isArray(c?.upstreamMissing) && c.upstreamMissing.length > 0);
+  // ROUND 1, wealth (2026-12-25): the desk counts a chain only where its own card says that it is short of something or has stopped
+  const rows = (rec.economicState?.activeChains || []).filter((c) => Array.isArray(c?.upstreamMissing) && c.upstreamMissing.length > 0 && ['short', 'stopped'].includes(String(supplyOfChain(rec, c)?.state)));
   return rows.find((c) => craftInstitutionFill(c.processingInstitutions)) || rows[0] || null;
 };
-/** The line on both faces: the owner's Economics tab and the PDF's Economics chapter. @param {string} seed @param {string} size */
-function read(seed, size) {
-  const town = birth(seed, size);
+/** The line on both faces: the owner's Economics tab and the PDF's Economics chapter; `planted` gives the town's stalled chain another family.
+ * @param {string} seed @param {string} size @param {string} [planted] */
+function read(seed, size, planted) {
+  let town = birth(seed, size);
+  const stalled = planted ? stalledChainOf(town) : null;
+  if (stalled) town = { ...town, economicState: { ...town.economicState, activeChains: town.economicState.activeChains.map((c) => (c === stalled ? { ...c, needLabel: planted } : c)) } };
   const rec = printRecordOf(normalizeSettlement(town), { audience: 'owner' });
   const stateProse = buildPrintProse(rec, { worldState: null, faithUnlocked: false });
   const pdf = leaves(EconomicsTrade({ settlement: rec, narrativeMode: false, vm: buildViewModel({ settlement: rec }), stateProse })).join('\n').replace(/\u2019/g, "'"); // the print's curly mark (row 1462) read as the pool's
   return { name: town.name, chain: stalledChainOf(rec), tab: generalDeskLines(town, { tier: town.tier }).economics.craftReasonLine, pdf };
 }
 
-// Novoichi (ACCEPT A w1-town-1) and Ambagebeya (pdfcure-town-23): a garrison chain, each printing the workshop sentence at
-// 2dfac1f63c; each now takes the pool's next line by its own hash, vid 8 (the "until somebody finds a supply" member)
-const NON_CRAFT = /** @type {Array<[string, string, number]>} */ ([
-  ['mx99sgwy000dw6uq0d5pm5gk', 'town', 8],
-  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pdfcure-town-5's stalled chain is a craft's now; pdfcure-town-23 is the lowest
-  // pdfcure-town whose garrison chain drew the workshop sentence from the whole pool (its id's own draw), and it takes the pool's next line, vid 7
-  ['pdfcure-town-23', 'town', 7],
+// RE-KEYED 2026-12-25 (ROUND 1, wealth): were mx99sgwy000dw6uq0d5pm5gk and pdfcure-town-23, whose garrison chains are held up by nothing, so the desk names no
+// stalled chain there. pdfcure-town-6 is the one of the first 520 whose garrison chain is short and drew the workshop sentence from the whole pool; the
+// second is planted: pdfcure-town-34, whose craft chain draws it, with its chain given the garrison's family. Each takes the pool's next line
+const NON_CRAFT = /** @type {Array<[string, string, number, string?]>} */ ([
+  ['pdfcure-town-6', 'town', 6],
+  ['pdfcure-town-34', 'town', 7, 'Defense & Security'],
 ]);
 // a craft chain of each family, the sentence kept byte for byte
 const CRAFT = /** @type {Array<[string, string, string]>} */ ([
-  ['pdfcure-town-74', 'town', 'Manufacturing & Crafts'],
+  // RE-KEYED 2026-12-25 (ROUND 1, wealth): was pdfcure-town-74, whose chain is held up by nothing; the lowest of the family that is
+  ['pdfcure-town-34', 'town', 'Manufacturing & Crafts'],
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pdfcure-town-80's stalled chain is of the other family now; the lowest is pdfcure-town-119
   ['pdfcure-town-119', 'town', 'Raw Materials & Fuel'],
 ]);
@@ -86,8 +91,8 @@ describe('AR-14e: the workshop sentence is said only of a craft chain', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('a stalled garrison chain no longer gets the workshop sentence: the pool\'s next line, on the tab and in the PDF', () => {
-    const failures = collectSeedFailures(NON_CRAFT, ([seed, size, vid]) => {
-      const { name, chain, tab, pdf } = read(seed, size);
+    const failures = collectSeedFailures(NON_CRAFT, ([seed, size, vid, planted]) => {
+      const { name, chain, tab, pdf } = read(seed, size, planted);
       expect(chain?.needLabel, name).toBe('Defense & Security');
       const workshop = stalledLine(WORKSHOP_VID, name);
       const line = stalledLine(vid, name);

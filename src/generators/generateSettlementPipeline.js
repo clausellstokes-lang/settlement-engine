@@ -235,6 +235,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   if (conflictBefore && finalCtx.settlement.pressureSentence === conflictBefore) finalCtx.settlement.pressureSentence = finalCtx.settlement.powerStructure.recentConflict; // a pressure line that is the recent conflict follows it
   settleCastsToRecord(finalCtx.settlement); if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) { layCrisisWants(finalCtx.settlement); settleCardPlacesToRecord(finalCtx.settlement); } // who a crisis touches, and that crisis in what they want, on the finished record
   settlePriceLines(finalCtx.settlement); // the stored sentences that state a price, on the stored prices; after the prices are worked
+  settleIncomesToRecord(finalCtx.settlement); // an income the finished lists do not bear out leaves; nothing below or above reads it again
   seatPassingWares(finalCtx.settlement?.economicState, finalCtx.settlement?.config, finalCtx.goodsToggles); // what passes through, last of all: nothing counts it, and the maker can take it off
   if (finalCtx.settlement && !['npcs', 'relationships'].some((key) => Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, key))) finalCtx.settlement = peopleLinesThatFit(finalCtx.settlement); // the lines of the people and their ties, true of them, on the finished record; a held cast stays as held
   if (typeof options.onComplete === 'function') {
@@ -812,3 +813,4 @@ import { settlePriceLines } from './settlePriceLines.js'; // the sentences that 
 export const dealTroubleHooks = settleTroubleHooksToRecord; // a changed place deals a trouble's hooks again (domain/townEdit/houseWorking.js)
 import { peopleLinesThatFit } from '../domain/people/linesThatFit.js'; // at the end of the file, so no cited line moves
 import { layUnity, withoutUnity } from './people/unity.js'; // a power's figure by the unity of its people, laid again where the people are
+import { settleIncomesToRecord } from './economy/settleIncomesToRecord.js'; // the incomes beside the finished lists; at the end, so no cited line moves

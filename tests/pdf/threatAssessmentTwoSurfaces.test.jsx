@@ -119,8 +119,9 @@ describe('the threat assessment speaks of clergy and defenders only where they s
   // RE-KEYED BY IDENTITY 2026-12-05 (PDF-CURE, the chair's AR-7c): the well-off reader widened by one tier (Comfortable or
   // better), and r2r-thorp-3 and -14 read Comfortable, so their clause is now withheld too; the claim stands on r2r-thorp-9
   // (Poor) and r2r-thorp-31 (Moderate, the tier just below the new edge), the same shape. The assertions are unchanged.
-  test('no defenders paid late where no force stands: the twin prints (r2r-thorp-9, r2r-thorp-31)', () => {
-    const failures = collectSeedFailures(['r2r-thorp-9', 'r2r-thorp-31'], (seed) => {
+  // RE-KEYED 2026-12-25 (ROUND 1, wealth): the reader is one tier wider again (Moderate or better), so r2r-thorp-31 (Moderate) gives way to r2r-thorp-10 (Struggling)
+  test('no defenders paid late where no force stands: the twin prints (r2r-thorp-9, r2r-thorp-10)', () => {
+    const failures = collectSeedFailures(['r2r-thorp-9', 'r2r-thorp-10'], (seed) => {
       const { town, tab, pdf } = surfaces(seed);
       expect(forceStands(town), `${seed} anchored: no force stands`).toBe(false);
       for (const [side, rows] of [['tab', tab], ['pdf', pdf]]) {

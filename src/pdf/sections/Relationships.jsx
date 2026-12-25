@@ -13,7 +13,7 @@
  *   - relationships.shared.<i>.description
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
-import { PageChrome } from '../primitives/PageChrome.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import {
   ChapterBand, ChapterHeadline, HairRule,
 } from '../primitives/Dense.jsx';
@@ -70,9 +70,11 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── Neighbour network ───────────────────────────────── */}
       {r.neighbours?.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            {`Neighbours (${r.neighbours.length})`}
-          </Text>
+          <GroupHead>
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+              {`Neighbours (${r.neighbours.length})`}
+            </Text>
+          </GroupHead>
           {byKindThenName(r.neighbours, relWord, (n) => humanize(n.name || 'Neighbour')).map((n, i) => (
             <NeighbourCard key={`n-${i}`} n={n} idx={i} />
           ))}
@@ -82,9 +84,11 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── Single live neighbour fallback ──────────────────── */}
       {!r.neighbours?.length && r.neighborSingle && (
         <View style={{ marginBottom: space.sm }}>
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Neighbours (1)
-          </Text>
+          <GroupHead>
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+              Neighbours (1)
+            </Text>
+          </GroupHead>
           <NeighbourCard
             n={{
               name: r.neighborSingle.neighbourName || r.neighborSingle.name,
@@ -102,10 +106,12 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── Emergent conditions ─────────────────────────────── */}
       {r.emergentConditions?.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.second, fontSize: pt['8'], marginBottom: 3 }}>
-            Emergent conditions
-          </Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.second, fontSize: pt['8'], marginBottom: 3 }}>
+              Emergent conditions
+            </Text>
+          </GroupHead>
           {orderByName(r.emergentConditions, (c) => humanize(c.label || c.name || c.type || 'Condition')).map((c, i) => (
             <View
               key={`ec-${i}`}
@@ -132,10 +138,12 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── Inter-settlement (shared figures/stories) ───────── */}
       {r.interSettlement?.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.cool, fontSize: pt['8'], marginBottom: 3 }}>
-            {`Cross-settlement contacts (${r.interSettlement.length})`}
-          </Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.cool, fontSize: pt['8'], marginBottom: 3 }}>
+              {`Cross-settlement contacts (${r.interSettlement.length})`}
+            </Text>
+          </GroupHead>
           {byKindThenName(r.interSettlement, (rel) => (rel.relationshipType ? relWord({ type: rel.relationshipType }) : ''), (rel) => humanize(rel.npcName || rel.title || rel.label || '')).map((rel, i) => (
             <View
               key={`is-${i}`}
@@ -169,10 +177,12 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── Cross-settlement conflicts ──────────────────────── */}
       {r.crossConflicts?.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
-            Cross-settlement conflicts
-          </Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
+              Cross-settlement conflicts
+            </Text>
+          </GroupHead>
           {orderByName(r.crossConflicts, (c) => humanize(c.title || (Array.isArray(c.parties) ? c.parties.join(' against ') : ''))).map((c, i) => (
             <View
               key={`cc-${i}`}
@@ -206,10 +216,12 @@ export function Relationships({ settlement, chapter = null, narrativeMode, vm, s
       {/* ── NPC relationships ──────────────────────────── */}
       {r.internal?.length > 0 && (
         <View>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
-            NPC relationships
-          </Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
+              NPC relationships
+            </Text>
+          </GroupHead>
           {/* VERIFIER F13 (X-2: a tie's tension is a FACT of the tie, not a hook) and N9: every tie
               prints, named by its pair and type rather than the "Link" fallback, with its tension
               line beside it, as the screen's tie card carries it. */}

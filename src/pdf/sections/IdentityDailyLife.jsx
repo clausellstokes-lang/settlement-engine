@@ -9,7 +9,7 @@
  *   - daily.<time>
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
 import { ChapterBand, HairRule } from '../primitives/Dense.jsx';
 import { EditableProse } from '../primitives/Editable.jsx';
@@ -115,8 +115,10 @@ export function IdentityDailyLife({ settlement, chapter = null, narrativeMode, v
       {/* ── Structured cultural identity ─────────────────────── */}
       {(culture || cultureBlock.notesAuthored) && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Culture</Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Culture</Text>
+          </GroupHead>
           {scopeLine && (
             <Text
               style={{
