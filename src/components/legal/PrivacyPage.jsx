@@ -72,8 +72,8 @@ export default function PrivacyPage() {
           So what you remove from a settlement stays in them. On the site, only you can open them.
         </LegalP>
         <LegalP>
-          Pictures you send to Support are kept with your ticket, only you and Support can open them, and they are
-          deleted with the ticket or with your account.
+          Pictures you send to Support are kept with your ticket until your account is deleted. Only you and Support
+          can open them. If a message fails to send, its pictures are deleted after about a day.
         </LegalP>
       </LegalSection>
 
@@ -335,7 +335,8 @@ export default function PrivacyPage() {
         <LegalP>
           After {DELETION_GRACE_DAYS} days, billing stops, and your sign-in, email address and display name are
           removed. The notices sent to you alone, your message receipts, your consent history, the versions and
-          Chronicles of your settlements, and the usage events tied to your account go too. The totals made from
+          Chronicles of your settlements, the pictures you sent to Support, and the usage events tied to your
+          account go too. The totals made from
           those events stay. The profile is locked, and can never be signed in to or changed again.
         </LegalP>
         <LegalP>

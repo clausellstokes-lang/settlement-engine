@@ -21,7 +21,6 @@ import { useScreenSteps } from '../../hooks/useScreenSteps.js';
 import { supabase } from '../../lib/supabase.js';
 import { t, tOptional } from '../../copy/index.js';
 import { SUPPORT_EMAIL, supportMailto } from '../../copy/support.js';
-import { PICTURE_WORDS } from '../../copy/supportPictures.js';
 import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
 import PictureField from '../support/PictureField.jsx';
@@ -70,7 +69,7 @@ const logged = (what, e) => console.error(`Support tickets, ${what}:`, e);
 /** Whether the server refused a ticket or a reply for its hour's limit (account-actions, 429): "Try again." would fail for an hour. */
 const tooMany = (e) => e?.context?.status === 429;
 /** The line of a message that did not go: its pictures, the hour's limit, or the rest. */
-const failure = (e, limit, other) => (e?.pictures ? PICTURE_WORDS.notSent : t(tooMany(e) ? limit : other));
+const failure = (e, limit, other) => (e?.pictures ?? t(tooMany(e) ? limit : other));
 /** As the box draws them: General first (the starting choice), A to Z by the words printed, Other last (LISTS 156). */
 const CATEGORIES_DRAWN = ['general', ...orderByName(CATEGORIES.filter((c) => c !== 'general' && c !== 'other'), (c) => CATEGORY_LABEL[c]), 'other'];
 

@@ -4,10 +4,11 @@
  */
 export const PICTURE_WORDS = Object.freeze({
   add: 'Add pictures',
-  hint: 'Optional, up to four. You can also drop or paste them here.',
+  hint: 'Optional, up to four.',
   remove: 'Remove',
   tooMany: 'A message can carry four pictures.',
   notSent: 'Nothing was sent, because the pictures did not go through. Try again, or remove them.',
+  dayFull: 'Nothing was sent: too many pictures for one day. Remove them, or try again tomorrow.',
   /** @param {string} name */
   wrongKind: (name) => `“${name}” is not a PNG, JPEG or WebP picture.`,
   /** @param {string} name */

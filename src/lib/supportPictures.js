@@ -47,6 +47,25 @@ export async function remakePicture(file, { decode = decodeImageSource } = {}) {
 /** The file is there already: an earlier try put it up and its answer was lost. */
 const isThere = (error) => String(error?.statusCode ?? error?.status) === '409' || /already exists/i.test(error?.message || '');
 
+/** Whether the bucket's rule refused a file because the day is full: it refuses an account that stands for nothing else. Never throws. */
+async function dayFull(user, error) {
+  if (!/row-level security/i.test(error?.message || '')) return false;
+  try {
+    const { data } = await supabase.rpc('account_is_active', { p_uid: user });
+    return data === true;
+  } catch { return false; }
+}
+
+/**
+ * Whether the server ANSWERED that it wrote nothing: an edge function by a status of the 400s, the database by a code of its own. Not so
+ * where a picture is of another message already (23505: an earlier try was written) or is there no more (22023), and not where no answer came.
+ */
+export function nothingWritten(error) {
+  const status = error?.context?.status;
+  if (status) return status >= 400 && status < 500 && status !== 408;
+  return typeof error?.code === 'string' && error.code !== '' && !['23505', '22023'].includes(error.code);
+}
+
 /**
  * Put the pictures up, each under the name kept for it, and give the names as the server wants them. Throws where one did not go.
  * @param {Array<{ id: string, blob: Blob }>} pictures `id` is a random UUID, made when the picture was chosen
@@ -58,8 +77,8 @@ export async function uploadPictures(pictures) {
   if (!user) throw new Error('nobody is signed in');
   return Promise.all(pictures.map(async ({ id, blob }) => {
     const name = `${user}/${id}.jpg`;
-    const { error } = await supabase.storage.from(SUPPORT_PICTURES_BUCKET).upload(name, blob, { contentType: 'image/jpeg', cacheControl: '3600', upsert: false });
-    if (error && !isThere(error)) throw error;
+    const { error } = await supabase.storage.from(SUPPORT_PICTURES_BUCKET).upload(name, blob, { contentType: 'image/jpeg', cacheControl: '60', upsert: false });
+    if (error && !isThere(error)) throw Object.assign(new Error('a picture did not go up', { cause: error }), { dayFull: await dayFull(user, error) });
     return name;
   }));
 }
