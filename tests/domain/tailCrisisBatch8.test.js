@@ -155,7 +155,7 @@ describe('a power the crisis has not touched prints no stake row', () => {
   /** @type {Array<[string, string, string]>} */
   const SILENT = [
     ['r2s-under_siege-town-2', 'under_siege', 'Gentry'], ['r2s-under_siege-city-0', 'under_siege', 'Arcane'],
-    ['r2s-under_siege-metropolis-0', 'under_siege', 'Nobility'], ['r2s-under_siege-metropolis-2', 'under_siege', 'The Highborn Circle'],
+    /* 2026-12-25 (the people of a conflict): was metropolis-0, whose Nobility is at odds now */ ['r2s-under_siege-metropolis-2', 'under_siege', 'Nobility'], ['r2s-under_siege-metropolis-2', 'under_siege', 'The Highborn Circle'],
     // RE-KEYED BY IDENTITY 2026-11-25, CLOSE-7 ANCHORS-4 (the tenth chair's R24q, point 117): THE CAUSE, B1(i) (R24b; green at 0ec96f13d,
     // red at 6d30700e6): r2s-famine-city-1 (Skaldhammer, desert) loses its Fish market, Toll bridge, Weavers, Chandler and Smuggling
     // network, and the re-dealt town gives Merchant Guilds its own quarrel with the seat, so the page prints "atOddsMany · in their own

@@ -56,7 +56,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // town-48 (was town-30, "The Merchant Guilds and the Craft Guilds ... control of the market licensing process")
   // RE-PICKED 2026-12-25 (the chair's ruling on the gravity: enemies a step up, a tense tie a step down, nothing counted): town-21 holds the two at
   // moderate now; the lowest r2r-town of 600 after town-17 whose conflicts hold the Merchants and the Artisans at HIGH is town-127
-  ['r2r-town-127', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over strangers trading without paying their dues'],
+  ['r2r-town-127', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans fight over who keeps the profit of the trade, and they are at odds over strangers trading without paying their dues'],
   // (4) not three level: a Significant power over Minor ones; or five level, said so
   ['r2r-city-7', 'Three powers stand almost level here', 'They are always at the table, but cannot set their own terms.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-metropolis-39's roster lit holds three level, all Minor (16, 15,
@@ -93,7 +93,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   ['r2r-village-0', 'The Merchants and the Artisans vote together whenever trade is at stake'], // no quarrel on the record // NAMES-1 (CN1): the article
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-succession_void-metropolis-3's roster lit holds no three level; the lowest
   // r2s-succession_void-metropolis that does is metropolis-21 (17, 14, 14: three, all Minor; 21 26 71 82 114 128 of 200)
-  ['r2s-succession_void-metropolis-12', 'Three powers stand almost level here'], // 24, 23, 20: three, all Significant
+  // RE-PICKED 2026-12-25 (the people of a conflict, the ranks): was metropolis-12, where one of the three leads now; the lowest of its family
+  ['r2s-succession_void-metropolis-3', 'Three powers stand almost level here'],
   ['r2r-village-7', 'holds the seat and collects the taxes; Religion tells people'], // no quarrel, no occupation // NAMES-1 (CN1): the article; RE-AIMED 2026-12-21 (the chair's ruling: "Religion" takes no article)
   ['r2s-wartime-town-3', WAR_MERCH], // the merchant powers of the same town
 ]);
