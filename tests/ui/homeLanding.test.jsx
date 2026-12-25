@@ -10,7 +10,7 @@
  *   - the anon ceiling string appears EXACTLY once across the page;
  *   - decorative chips (Save to Library / Fork / Advance time) stay plain
  *     spans, never buttons (§3.8) — while the ONE interactive artifact control
- *     ("Forge this exact town") renders as a real button;
+ *     ("Visit Cnocby") renders as a real button;
  *   - the hero primary CTA label equals landing.hero.cta for an anon visitor;
  *   - FIXTURE SHAPE: the frozen module carries non-empty derived artifacts
  *     (brief town + hooks, voice receipts + narration, why-trace deltas, the
@@ -42,6 +42,10 @@ import { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { curly } from '../../src/domain/display/townText.js';
 import { BOTTOM_NAV_H, FOOTER_INSET, FS, SP } from '../../src/components/theme.js';
+
+/** A sample card's button on the road. The page's own "Visit Cnocby" stands in the brief (RE-AIMED 2026-12-25: both say "Visit" now), so the cards' are read in their section. */
+const SAMPLE_BUTTON = /^(Visit|Sign in to visit) /;
+const sampleButtons = async () => within(await screen.findByRole('region', { name: 'Sample settlements' }, { timeout: 10_000 })).getAllByRole('button', { name: SAMPLE_BUTTON });
 
 // Analytics is fire-and-forget (landing_funnel_used via the SM-5-pattern lazy
 // helper — lib/landingFunnelAnalytics.js imports track + EVENTS from this
@@ -206,7 +210,7 @@ describe('HomeLanding — scrollable landing', () => {
 
   // RE-AIMED by CURES LOOK 4 (h1)(c): the samples' dummy buttons ("Save to Library" with "Free account", "Advance time") are gone,
   // so no control-shaped thing on the road does nothing; the real controls stay real buttons.
-  test('the samples carry no dummy button; the forge-exact control is a real button', async () => {
+  test('the samples carry no dummy button; "Visit Cnocby" is a real button', async () => {
     renderLanding();
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     expect(screen.queryByText(landing.brief.save)).toBeNull();
@@ -218,14 +222,15 @@ describe('HomeLanding — scrollable landing', () => {
     // page's own action). §3.8 forbids decorative chips that look like controls,
     // not controls that work.
     // RE-AIMED 2026-12-22 (RUN 2, row 280): the sample above a visitor's sizes says to sign in; the others forge. Every sample has its one control.
-    const forks = await screen.findAllByRole('button', { name: /^(Forge your own|Sign in to forge) / });
-    expect(forks.map((b) => b.textContent)).toEqual(SAMPLE_SETTLEMENTS.map((x) => `${x.tier === 'city' ? 'Sign in to forge' : 'Forge your own'} ${x.name}`));
+    const forks = await sampleButtons();
+    expect(forks.map((b) => b.textContent)).toEqual(SAMPLE_SETTLEMENTS.map((x) => `${x.tier === 'city' ? 'Sign in to visit' : 'Visit'} ${x.name}`));
 
     // The ONE interactive artifact control (owner addition W-L2/5).
-    // It names the sample's own size (the strict pass, ruled line 14): "Forge this exact village".
-    const forgeExact = screen.getByRole('button', { name: new RegExp(tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD })) });
-    expect(forgeExact.tagName).toBe('BUTTON');
-    expect(forgeExact.textContent).toBe(`Forge this exact ${fixture.town.tier}`);
+    // RE-AIMED 2026-12-25 (the owner: "it should be a visit cnocby instead"): was "Forge this exact village".
+    const [visit, ...others] = screen.getAllByRole('button', { name: 'Visit Cnocby' }).filter((b) => !forks.includes(b));
+    expect(others).toEqual([]);
+    expect(visit.tagName).toBe('BUTTON');
+    expect(visit.textContent).toBe(`Visit ${fixture.town.name}`);
   });
 
   test('the hero primary CTA label matches landing.hero.cta for anon', () => {
@@ -477,7 +482,7 @@ describe('HomeLanding — scrollable landing', () => {
     // The curated strip's own buttons are the one text unique to the strip; a sample's
     // NAME is not (the owner's 2026-10-30 reorder put Cnocby first, and the fixture town
     // is named elsewhere on the landing), so the absence is read on the buttons.
-    expect(screen.queryAllByRole('button', { name: /^Forge your own / })).toHaveLength(0);
+    expect(within(document.getElementById('commons')).queryAllByRole('button', { name: SAMPLE_BUTTON })).toHaveLength(0);
 
     // Settled (empty) — now, and only now, the curated strip is reached for.
     release();
@@ -757,14 +762,14 @@ describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-
   test('desk, signed out: the gold fill is on the two "Forge your first settlement" buttons and nothing else', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
+    await sampleButtons();
     const gold = [...container.querySelectorAll('*')].filter((el) => el.textContent.trim() && goldFilled(el));
     expect(gold.map((el) => el.textContent)).toEqual([landing.hero.cta, landing.closer.cta]);
   });
-  // RE-AIMED 2026-12-22 (RUN 2, row 280): the third, the city's, says "Sign in to forge" to a visitor and wears the same face
+  // RE-AIMED 2026-12-22 (RUN 2, row 280): the third, the city's, says "Sign in to visit" to a visitor and wears the same face
   test('desk: the three samples\' buttons (was "Visit") wear the plain face ("Advance time" left with (h1)(c))', async () => {
     renderLanding({ isMobile: false });
-    const visits = await screen.findAllByRole('button', { name: /^(Forge your own|Sign in to forge) / }, { timeout: 10_000 });
+    const visits = await sampleButtons();
     expect(visits).toHaveLength(3);
     // RE-AIMED (CURES AFTER 14, item (27), the chair's ruling of 08:55 UTC on 2026-12-19): f06cdb496 (BLOT EACH 1 (B1)) carries a blot
     // button's colour in --blot-ink; the case reads --blot-ink, the token letter for letter. Before, it read --sf-btn-bg.
@@ -777,7 +782,7 @@ describe('HomeLanding: pale text on paper takes the secondary ink (site-page lan
   test('desk: no text of the road is set in the chrome-only MUTED (#9C8068); the notes are the secondary ink', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
+    await sampleButtons();
     const els = [...container.querySelectorAll('#forge, #voice, #realm, #commons, #closer')].flatMap((s) => [...s.querySelectorAll('*')]);
     const muted = els.filter((el) => /^(#9c8068|rgb\(156, 128, 104\))$/i.test(el.style.color)).map((el) => el.textContent.slice(0, 30));
     expect(muted).toEqual([]);
@@ -798,7 +803,7 @@ describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the ph
   test('desk: every inline size on the landing is 14 px or more, a label 12 or more', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
+    await sampleButtons();
     const small = [...container.querySelectorAll('*')].filter(underFloor)
       .map((el) => `${el.style.fontSize} "${el.textContent.slice(0, 30)}"`);
     expect(small).toEqual([]);
@@ -904,7 +909,7 @@ describe("HomeLanding: the free line after its link left (ruling 4, site-page la
 });
 
 // ── THE EXACT FORGE, ON THE LANDING AND ON THE GUIDE (the chair's ruling of 10:24 UTC on 2026-12-14) ──
-// The promise under the frozen sample, "Forge this exact settlement": FOR A VISITOR WITH NO ACCOUNT AND FOR A
+// The promise under the frozen sample, "Visit Cnocby": FOR A VISITOR WITH NO ACCOUNT AND FOR A
 // SIGNED-IN READER ALIKE, THE BUTTON'S OUTPUT EQUALS THE FROZEN ARTIFACT, OR THE BUTTON SAYS WHY NOT; THE
 // GUIDE'S DEMO (howto/ForgeExactDemo.jsx) ALIKE. Both replay `fixture.forge` whole as a curated fork, and
 // say from the fixture's own recorded mode that its frozen birth rolled its priorities (lib/generationIntent.js),
@@ -926,10 +931,10 @@ describe('the exact forge, on the landing and on the Guide: the frozen artifact 
       return npc ? `${n} · goal: ${npc.goal.short.replace(/\.$/, '').replace(/^./, (ch) => ch.toLowerCase())}.` : `${n}: not among the forged town's people`;
     }),
   });
-  // The landing's button names the sample's size (the strict pass, ruled line 14); the Guide's demo prints the same (the long pages, 2026-12-21).
+  // Both print "Visit Cnocby" (the owner, 2026-12-25).
   const SURFACE_NAMES = {
-    'the landing\'s button': tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD }),
-    'the Guide\'s demo': tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD }),
+    'the landing\'s button': tl('brief.visit', { name: fixture.town.name }),
+    'the Guide\'s demo': tl('brief.visit', { name: fixture.town.name }),
   };
   const SURFACES = [
     ['the landing\'s button', async () => (await import('../../src/components/home/LandingArtifacts.jsx')).MiniDossierCard],

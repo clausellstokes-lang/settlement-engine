@@ -284,7 +284,7 @@ describe('SettlementsPanel library load — correctness-3', () => {
  * when the bind is removed is the `activeSaveId` one; this one dies with it and
  * additionally catches a bind re-routed around `claimSettlementForAccount`.
  */
-describe('SettlementsPanel — the sample fork binds the row it just created', () => {
+describe('SettlementsPanel: a visit to a sample writes no row', () => {
   /** The panel's own dynamic import of mapEdits is real; nothing else here is. */
   const forkedWorld = { name: 'Mossgate (forked)', tier: 'town', _config: { settType: 'town' } };
 
@@ -312,41 +312,23 @@ describe('SettlementsPanel — the sample fork binds the row it just created', (
     return state;
   }
 
-  async function forkTheFirstSample() {
-    saves.list.mockResolvedValueOnce([]);
-    render(<SettlementsPanel onNavigate={() => {}} />);
-    const forkButton = (await screen.findAllByRole('button', { name: /^Forge your own / }))[0];
-    fireEvent.click(forkButton);
-    await waitFor(() => expect(saves.save).toHaveBeenCalledTimes(1));
+  // RE-AIMED 2026-12-25 (the owner, 2026-12-25: a sample is visited, the same one for everybody): a visit writes no row and binds
+  // none, for a keeper who can save as for one who cannot. Was: a member's fork wrote a row, bound it and claimed the world.
+  // The binding of a first save is held where the save is pressed (SaveToLibraryButton, BuyThisDossier, the sign-in's own save).
+  for (const canSave of [true, false]) {
+    test(`a visit by a keeper who ${canSave ? 'can' : 'cannot'} save opens the sample, writes no row and binds none`, async () => {
+      storeState = forkStore({ id: 'owner-A' });
+      storeState.canSave = () => canSave;
+      saves.list.mockResolvedValueOnce([]);
+      const onNavigate = vi.fn();
+      render(<SettlementsPanel onNavigate={onNavigate} />);
+      fireEvent.click((await screen.findAllByRole('button', { name: /^Visit / }))[0]);
+      await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
+      expect(storeState.generateSettlement).toHaveBeenCalledTimes(1);
+      expect(storeState.settlement, 'the sample was not opened').toBe(forkedWorld);
+      await new Promise((r) => { setTimeout(r, 20); }); // a save behind the page's back would have been asked for by now
+      expect(saves.save).not.toHaveBeenCalled();
+      expect(storeState.activeSaveId, 'no row was written, so nothing may be bound').toBe(null);
+    });
   }
-
-  test('a signed-in fork makes the new row the active save and claims the world', async () => {
-    storeState = forkStore({ id: 'owner-A' });
-    saves.save.mockResolvedValueOnce('save-from-fork');
-
-    await forkTheFirstSample();
-
-    await waitFor(() => expect(storeState.activeSaveId).toBe('save-from-fork'));
-    expect(storeState.draftOrigin, 'the forked world is the account\'s, not the device\'s draft')
-      .toBe('account');
-    // THE ROW IT BOUND IS THE ROW IT WROTE: the id came back from the save call
-    // this click made, not from anything the fixture pre-seeded.
-    expect(saves.save).toHaveBeenCalledWith(expect.objectContaining({ tier: 'town' }));
-  });
-
-  test('CONTROL: a keeper who cannot save writes no row, so there is none to bind', async () => {
-    storeState = forkStore({ id: 'owner-A' });
-    storeState.canSave = () => false;
-
-    saves.list.mockResolvedValueOnce([]);
-    render(<SettlementsPanel onNavigate={() => {}} />);
-    const forkButton = (await screen.findAllByRole('button', { name: /^Forge your own / }))[0];
-    fireEvent.click(forkButton);
-    await waitFor(() => expect(storeState.generateSettlement).toHaveBeenCalledTimes(1));
-
-    // NON-VACUITY FOR THE ARM ABOVE: the binding is not something this harness
-    // does on every fork — with no save there is no id, and none is stamped.
-    expect(saves.save).not.toHaveBeenCalled();
-    expect(storeState.activeSaveId, 'no row was written, so nothing may be bound').toBe(null);
-  });
 });

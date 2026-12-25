@@ -10,9 +10,10 @@
  * has merged, you need to regeenrate mossgate, cnocby, and black crag vwith the updated
  * system".
  *
- * ⛔ AND THE CANONICAL SEED IS NOT WHAT A VISITOR OPENS. "Visit" forks the card with a
- * seed suffixed by who is forking (forkSeedFor), so a promise the canonical town keeps
- * and its forks do not is a promise broken to nearly every visitor. The chair's ruling N8
+ * ⛔ WHAT A VISITOR OPENS IS THE FIRST THING HELD (the owner, 2026-12-25: "Visit" opens the
+ * sample's own settlement, the same for everybody; lib/sampleVisit.js). Before that day it forked
+ * the card with a seed suffixed by who was forking (forkSeedFor); the forks stay measured, so a
+ * card's promise is one of its settings and no accident of one seed. The chair's ruling N8
  * (2026-11-10): every clause of every teaser and every tag HOLDS IN AT LEAST 19 OF 20
  * FORKS AT THE CARD'S DIALS, or is pinned by a real wizard dial, or leaves the card.
  * Measured that day, the guild government held in 1 of 20 Black Crag forks, Cnocby's
@@ -32,6 +33,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
+import { visitOf } from '../../src/lib/sampleVisit.js';
+import { FORK_PRIORITIES_ROLLED } from '../../src/lib/generationIntent.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 
@@ -51,6 +54,16 @@ const generateAt = (sample, seed) => generateSettlementPipeline(
   null,
   { seed, customContent: {} },
 );
+
+/** The settlement "Visit <name>" opens, on the forge's own road. @param {any} sample */
+const visited = (sample) => {
+  const { seed, options } = visitOf(sample);
+  return generateSettlementPipeline(
+    birthConfig({ ...DEFAULT_CONFIG, ...options.config, ...(options.forkPriorities === FORK_PRIORITIES_ROLLED ? { _randomizePriorities: true } : {}) }),
+    null,
+    { seed, customContent: {} },
+  );
+};
 
 /** The fork seeds: forkSeedFor's own shape, with a fixed, spread-out forker per index. */
 const forkSeeds = (/** @type {any} */ sample) => Array.from({ length: FORK_SAMPLE }, (_, i) =>
@@ -106,14 +119,14 @@ const PROMISES = {
   },
 };
 
-/** @type {Record<string, { canonical: any, forks: any[] }>} */
+/** @type {Record<string, { visit: any, canonical: any, forks: any[] }>} */
 const towns = {};
 
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const id of Object.keys(PROMISES)) {
     const sample = card(id);
-    towns[id] = { canonical: generateAt(sample, sample.config.seed), forks: forkSeeds(sample).map((seed) => generateAt(sample, seed)) };
+    towns[id] = { visit: visited(sample), canonical: generateAt(sample, sample.config.seed), forks: forkSeeds(sample).map((seed) => generateAt(sample, seed)) };
   }
 }, 120_000);
 
@@ -125,6 +138,13 @@ describe('every Founding World keeps every promise on its card', () => {
       expect(card(id).tags, `${id}: the tags changed; re-measure them against the forks`).toEqual(row.tags);
       expect(row.promises.length, `${id}: a card with no measured promise`).toBeGreaterThan(0);
     }
+  });
+
+  it('every promise holds in the settlement its "Visit" opens', () => {
+    const broken = Object.entries(PROMISES).flatMap(([id, row]) => row.promises
+      .filter((p) => !p.holds(towns[id].visit))
+      .map((p) => `${card(id).name}: ${p.clause}`));
+    expect(broken).toEqual([]);
   });
 
   it('every promise holds at the card\'s canonical seed', () => {

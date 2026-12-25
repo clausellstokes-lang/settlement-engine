@@ -159,10 +159,10 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
 
   // The seed's sentence left (the nineteenth chair's ruling (b), N-96 point 6): with the seed shown to no one it was
   // false as a person met it. The control that replays the fixture's own seed stands, and the golden master backs it.
-  // RE-WORDED (the strict pass, unit A, ruled line 14): the control names the sample's own size.
-  it("'Forge this exact village' is backed by the golden master, and the seed's sentence is gone", () => {
+  // RE-WORDED (the strict pass, unit A, ruled line 14): the control names the sample's own size; since 2026-12-25 its name (the owner).
+  it("'Visit Cnocby' is backed by the golden master, and the seed's sentence is gone", () => {
     expect(landing.brief.deterministic).toBeUndefined();
-    expect(landing.brief.forgeExact).toBe('Forge this exact {size}');
+    expect(landing.brief.visit).toBe('Visit {name}');
     expect(has('tests/property/generatorGoldenMaster.test.js'), 'golden-master suite missing — the determinism claim is no longer proven').toBe(true);
     expect(has('tests/fixtures/generator-golden-master.json'), 'golden-master fixture missing').toBe(true);
   });

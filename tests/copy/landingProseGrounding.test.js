@@ -355,8 +355,8 @@ describe('the keys the rewrite retired stay retired', () => {
     // them can pass because a whole copy block was emptied or renamed — which is
     // exactly how a "the key is gone" assertion outlives the thing it guards.
     expectAbsentWithAnchor(Object.keys(landing.realm), 'whyTraceTag', 'whyTraceTitle', 'landing.realm copy block');
-    expectAbsentWithAnchor(Object.keys(landing.brief), 'cta', 'forgeExact', 'landing.brief copy block');
-    expectAbsentWithAnchor(Object.keys(landing.brief), 'link', 'forgeExact', 'landing.brief copy block');
+    expectAbsentWithAnchor(Object.keys(landing.brief), 'cta', 'visit', 'landing.brief copy block');
+    expectAbsentWithAnchor(Object.keys(landing.brief), 'link', 'visit', 'landing.brief copy block');
     expectAbsentWithAnchor(Object.keys(landing.forge), 'cta', 'waypoint', 'landing.forge copy block');
     expectAbsentWithAnchor(Object.keys(landing.commons), 'cta', 'waypoint', 'landing.commons copy block');
     // The two "Read on" hand-offs were cut as signposts (RULED-1 L7, 2026-12-08), keys and links together.

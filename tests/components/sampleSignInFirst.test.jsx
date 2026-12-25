@@ -21,10 +21,10 @@ import FoundingWorldsCards from '../../src/components/generate/FoundingWorldsCar
 afterEach(cleanup);
 
 describe('the first screen\'s samples, for a visitor', () => {
-  test('the city says to sign in and opens the sign-in; the others still forge', () => {
+  test('the city says to sign in and opens the sign-in; the others are visited', () => {
     render(<FoundingWorldsCards onNavigate={() => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Sign in to forge Black Crag' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in to visit Black Crag' }));
     expect(opened).toHaveBeenCalledWith(true);
-    expect(screen.getByRole('button', { name: 'Forge your own Cnocby' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Visit Cnocby' })).toBeTruthy();
   });
 });

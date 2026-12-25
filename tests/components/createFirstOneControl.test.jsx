@@ -170,7 +170,7 @@ describe('(i) a member\'s first screen holds one control in the old picker\'s pl
       const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
       const names = controlNames(container);
       const forge = names.indexOf('Forge a town');
-      const firstVisit = names.findIndex((n) => n.startsWith('Forge your own '));
+      const firstVisit = names.findIndex((n) => n.startsWith('Visit '));
       expect(forge, 'the hero\'s action is drawn').toBeGreaterThan(-1);
       expect(firstVisit, 'the sample towns are drawn').toBeGreaterThan(forge);
       expect(names.slice(forge + 1, firstVisit)).toEqual(['Designer mode']);
