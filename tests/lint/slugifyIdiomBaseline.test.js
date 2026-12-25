@@ -35,7 +35,7 @@ import { describe, expect, test } from 'vitest';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const KERNEL_HOME = 'src/kernel/slugify.js'; // the sanctioned home — exempt
-const BASELINE_CEILING = 33; // 34 -> 33 (2026-12-22): compendium/searchIndex.js reads the kernel primitive now
+const BASELINE_CEILING = 32; // 34 -> 33 (2026-12-22): compendium/searchIndex.js reads the kernel primitive now; 33 -> 32 (2026-12-25): the account's file is gone
 // committed max: lower it as copies migrate; never raise it
 
 // The slug BUILDER idiom: collapse non-alphanumerics to a single [-_] separator.
