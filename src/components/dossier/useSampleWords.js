@@ -45,9 +45,11 @@ export function writtenSampleOf(settlement) {
  */
 export function useSampleWords(settlement, mine) {
   const id = useMemo(() => (mine ? writtenSampleOf(settlement) : null), [mine, settlement]);
-  // what this opening has: the sample it asked for, and its words or null; carried with the reader when a draft is saved in its place
-  const [has, setHas] = useCarriedState('sampleWords', /** @type {{ id: string | null, words: any }} */ ({ id: null, words: null }));
-  const [narrated, setNarrated] = useCarriedState('sampleText', true);
+  // what this opening has: the sample it asked for, and its words or null; carried with the reader when a draft is saved in its place. A page that is not the
+  // maker's own (a version, a reading of the pages for the Chronicle) stands under a word of its own, so that it neither gives nor takes away
+  const own = mine ? '' : ':other';
+  const [has, setHas] = useCarriedState(`sampleWords${own}`, /** @type {{ id: string | null, words: any }} */ ({ id: null, words: null }));
+  const [narrated, setNarrated] = useCarriedState(`sampleText${own}`, true);
   const here = id && has.id !== id ? wordsHere(id) : null;
   const words = !id ? null : has.id === id ? has.words : here;
   const waiting = !!id && has.id !== id && !here;
@@ -65,8 +67,8 @@ export function useSampleWords(settlement, mine) {
   const on = stands && narrated;
   const pair = useMemo(() => (stands ? { narrated, choose: setNarrated } : null), [stands, narrated, setNarrated]);
   const tell = useCallback((/** @type {any} */ record, /** @type {any} */ shown = record) => {
-    const own = on && record ? standingWords(record, words) : null;
-    return own?.places.length ? withWritten(shown, own.places) : shown;
+    const laid = on && record ? standingWords(record, words) : null;
+    return laid?.places.length ? withWritten(shown, laid.places) : shown;
   }, [on, words]);
   return { waiting, pair, parts: on ? standing.parts : null, tell };
 }

@@ -26,9 +26,6 @@ export const writtenField = (row, field) => writtenFor(field.slice(0, -1).reduce
 /** What a page prints of a field: the text written for it, else the field itself. @param {any} row @param {string} key @returns {any} */
 export const toldOf = (row, key) => (row?.[key] ? writtenFor(row, key) : undefined) ?? row?.[key];
 
-/** Whether this record carries any written text. @param {any} record @returns {boolean} */
-export const carriesWritten = (record) => !!record?.[WRITTEN];
-
 /** A copy of a row that keeps what hangs on it. @param {any} row */
 const copyOf = (row) => {
   if (!Array.isArray(row)) return { ...row };

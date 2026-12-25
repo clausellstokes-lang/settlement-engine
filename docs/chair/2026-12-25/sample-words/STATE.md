@@ -1,18 +1,62 @@
 # SAMPLE WORDS: the three samples can carry finished prose
 
-Branch lane/sample-words-2026-12-25, cut from lane/join-7-2026-12-25 at dab53c80d9. No pull request, by the order.
+Branch lane/sample-words-2026-12-25, cut from lane/join-7-2026-12-25 at dab53c8041. No pull request, by the order.
+
+The three files ship empty, and with empty files nothing anywhere is another. Every proof below is made with words written inside the tests.
 
 ## What stands
 
-- The three files, empty: src/data/samples/{cnocby,mossgate,black-crag}.words.json, and src/data/samples/written.js, the list of the samples something is written for (none).
-- src/lib/sampleWords.js lays a file on a record; scripts/sample-words.mjs works out `needs`; tests/helpers/sampleWordsGuard.js is the guard. tests/data/sampleWords.test.js is green (55).
-- The dossier's pages print a written text where they print the field, beside the forge's own, which every rule goes on reading (src/domain/display/writtenWords.js). tests/ui/sampleWordsPages.test.jsx is green (3).
-- The pair in the black bar, the words' own chunks, the wait: built (src/components/dossier/useSampleWords.js, SampleTextPair.jsx), not yet looked at in a browser.
+- THE FILES: src/data/samples/{cnocby,mossgate,black-crag}.words.json, and src/data/samples/written.js, the list of the samples something is written for (none). A sample that is not in the list is never fetched and never waited for.
+- LAYING THEM ON: src/lib/sampleWords.js. A text stands only while its `was` is letter for letter what the record says there and everything it needs still stands.
+- THE SCRIPT: scripts/sample-words.mjs forges each sample as "Visit" does, works out `needs`, writes the list; `--check` writes nothing and ends with 1 at any fault; `--fields <name>` lists the fields.
+- THE GUARD: tests/helpers/sampleWordsGuard.js, read by the script and by tests/data/sampleWords.test.js.
+- THE PAGES: src/components/dossier/useSampleWords.js (the words of an opening, the wait of 0.7 seconds at the most, the choice), SampleTextPair.jsx (the pair in the black bar, on the made draft and on the saved page).
+- THE HOME PAGE: scripts/generate-landing-fixture.mjs lays cnocby.words.json over the village's own sentences and writes `town.narrated: true` where one of them is a written one; the card then carries the word "Narrated". About prints the village's name and size and no sentence of it, so nothing was to do there.
+
+## Four things to know
+
+1. THE PAGES KEEP THE FORGE'S OWN RECORD. The order asked that no rule be handed the narrated copy. Many do read the sentences (who rules is told by the founding's words, a past event by its sentence, and Edit mode finds a part by the mark of its own words), so the dossier is handed the record itself, letter for letter, with each written text hung beside the field it was written for (src/domain/display/writtenWords.js). The places that print a field ask for it. Nothing that writes a record out can see it. The narrated copy itself is made for the home page's fixture and the tests alone.
+2. "Available at launch" stands on the label line of the narrated passage ("Narrated Available at launch"), not beside the pair: at 390 px it pushed the settlement's name out of the bar. It is therefore seen on a page that has a thesis or a note, and not on Daily life or Guidance.
+3. An older settlement that grew from a sample's seed (before 2026-12-25 each visitor had a seed of their own) is another place under the same name: it gets no words and no pair. Only the very settlement "Visit" opens does.
+4. "Simulated" pressed on Guidance shows the Overview, for Guidance is written whole and has no simulated text; "Narrated" pressed again shows Guidance again.
+
+## What a writer of the files has to know
+
+1. `node scripts/sample-words.mjs --fields cnocby` (or mossgate, black-crag) prints every field that may carry a text, with the forge's words (`was`) and the most signs it holds. Copy `path` and `was`, write `text`. Leave `needs` alone.
+2. `node scripts/sample-words.mjs` fills `needs` and written.js and says every fault. Then `node scripts/sample-words.mjs --check` and `npx vitest run tests/data/sampleWords.test.js` must be green.
+3. Then the home page: `node scripts/generate-landing-fixture.mjs --seed lf-033 --emit`. It is to be done on the last forge in any case (see "red" below).
+4. The shapes: `thesis` one text, a blank line parts its paragraphs. `notes` by page: economics, services, power, defense, npcs, history, resources, viability (plot_hooks is taken by the guard and printed on no page). `dailyLife`: dawn, morning, midday, evening, night. `identityMarkers`: ["..."]. `frictionPoints`: [{ "who", "what" }]. `connectionsMap`: [{ "from", "to", "via", "nature" }], `via` may be "". `dmCompass`: { "hooks": three at the most, "redFlags": two at the most, "twist": "..." }.
+5. The caps: 280 signs for a want, a secret, a tension, a conflict and every line of the last four parts; 900 for all else.
+6. The signs: curly quotes and apostrophes (a person's name too: O'Leary with the curly mark), no long dash, no exclamation mark. A text keeps every name and figure of its `was` and brings none that stands nowhere in the settlement.
+7. WHERE A FIELD IS PRINTED. Overview: arrivalScene, pressureSentence, settlementReason, historicalCharacter (History too), prominentRelationship.phrasing, the current tensions (History too), a conflict's issue. Relationships: a conflict's issue and stakes. Power: a power's desc, recentConflict. Defence: the guard, the public order, the kinds of crime, and the institutions that defend. Economics: economicDragDesc. History: the founding, the past events. Institutions: desc. NPCs: goal.short, secret.what.
+8. PRINTED NOWHERE TODAY, so not worth a word: economicViability.summary in all three; recentConflict in Mossgate and Black Crag; economicDragDesc in Black Crag.
+9. ONE SENTENCE IN TWO FIELDS: Cnocby's pressureSentence and powerStructure.recentConflict are the same sentence on two pages. Write both. The notable connection's sentence also stands on Relationships as the tie's own, in the forge's words, which no file can change; the Traditions page says who founded the place in the forge's words too.
+10. The service rewrites the first 20 institutions and the first 15 NPCs of a settlement, so a file may too: all of Cnocby, 20 of 39 and 15 of 31 in Mossgate, 20 of 64 and 15 of 56 in Black Crag.
+11. A person who removes an institution moves the rows after it up, and a text written for a row stands only while that row is in its place: the later institutions then show the forge's own text.
+12. `needs` is wide on purpose: "the mill" needs the Mill, "village" the size, a figure of the population that figure, two people named together their tie, "the timber" the wood in the state it is in. A text that names less stands longer.
+
+## Every sentence a reader can meet
+
+All of them are the site's own words, in new places. None is new.
+
+1. "Narrated": in the black bar of a sample settlement (draft and saved), left of 2; on the home page over the card's sentences.
+2. "Simulated": in the black bar, right of 1.
+3. "Available at launch": beside "Narrated" over the passage on the Overview and over a page's note, while purchases are closed.
+4. "Text shown": the name of the pair, for a reader who hears the page.
+
+## How to run the proof again
+
+- `npx vitest run tests/data/sampleWords.test.js` (the files, the guard, every reason to leave a text out)
+- `npx vitest run tests/ui/sampleWordsPages.test.jsx` (all three samples, every page: each written text is printed, and no other line, heading or entry moves)
+- `npx vitest run tests/ui/sampleWordsShown.test.jsx` (what leaves the page, the pair, the maker's own words, Edit mode, the search, the wait)
+- `npx vitest run tests/build/landingFixtureWords.test.jsx` (the home page)
+- THE BROWSER, and how to look at it with my words or yours: `node scripts/build-edge-shared.mjs` first (the committed engine bundle is older than the function that reads it, so the tests' server does not start; do not commit what it writes), then
+  `SAMPLE_WORDS_PICTURES=<folder> npx playwright test e2e/sample-words.spec.js --project chromium --trace off`. It lays tests/helpers/sampleWordsOfMine.js in by the browser alone and leaves pictures at 1440, 820 and 390. To see your own words, fill the file, run the script and open the site: nothing has to be laid in.
 
 ## What is next
 
-The proofs of C 1 to 7, the home page's fixture (E), the browser case, the named tests of every file touched, the build.
+- The named tests of every file touched against the start commit (under way), then the build and the boot check.
 
 ## What is red and why
 
-Nothing known; the named tests of the files touched have not been run yet.
+- tests/build/landingFixtureFreshness.test.js was red before this lane: the forge moved under the home page's fixture. The fixture written by this lane's script and by the start commit's are the same bytes.
