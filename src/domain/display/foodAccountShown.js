@@ -51,7 +51,9 @@ export function foodSentenceOf(s, eco, fb, fbal, foodBar, foodDeficit, foodSurpl
   const carriers = foodCarriersShown(carriersOf(s, eco), s?.economicViability?.metrics?.foodBalance?.importChannel);
   const channel = String(churchLineShown(foodBar.magicChannel, s)); const magic = fb.magicFoodOffset > 0 ? ` ${channel.charAt(0).toUpperCase()}${channel.slice(1)} provision makes up ${shareWords(fb.magicFoodOffset / Math.max(1, fb.dailyNeed), MAGIC_BANDS, 'nearly all')} of what it needs.` : '';
   if (!foodDeficit) {
-    if (!foodSurplus) return `What is grown here${fb.importCoverage > 0 && carriers ? ' and brought in' : ''} covers each day's food${Math.round(Number(eco?.foodSecurity?.foodRecord?.storageMonths)) >= 3 ? '.' : ', with nothing to spare against a bad year.'}`;
+    // the ladder sets a place of few kinds of food lower though nobody goes short: the sentence says why its label is not "Secure"
+    const record = eco?.foodSecurity?.foodRecord, few = Number(record?.staple?.short) > 0 && !['secure', 'surplus'].includes(String(record?.band)), kept = Math.round(Number(record?.storageMonths)) >= 3;
+    if (!foodSurplus) return `What is grown here${fb.importCoverage > 0 && carriers ? ' and brought in' : ''} covers each day's food${few ? ', though it is of few kinds' : ''}${kept ? '.' : few ? ' and little is put by against a bad year.' : ', with little put by against a bad year.'}`;
     const over = fb.surplus / Math.max(1, fb.dailyNeed);
     return `${name} grows ${over < OVER_BOUNDS.little ? 'a little more than it eats' : over < OVER_BOUNDS.more ? 'more than it eats' : 'far more than it eats'}${storesHeld(s) ? ', with some to put by against a bad year.' : ', though little of it is kept for a bad year.'}`;
   }

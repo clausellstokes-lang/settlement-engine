@@ -160,7 +160,7 @@ export const CONSTRAINT_VARIANTS = Object.freeze({
     Object.freeze({ text: 'Must keep {house} fed and paid on what the seat allows.', needs: ['own house'], excludes: ['crisis'], house: 'people' }),
     Object.freeze({ text: 'Has to ask for the coin to keep up the walls, and it comes slowly.', needs: ['walls'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Has to argue for every extra hand, though the place could afford it.', needs: ['prosperity: ≥ comfortable'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'There is no coin for a larger force without new dues.', needs: ['prosperity: moderate'], excludes: ['crisis'] }),
+    Object.freeze({ text: 'There is no coin for a larger force without new dues.', needs: ['prosperity: moderate'], excludes: ['crisis', 'deep reserves'] }), // ROUND 1, wealth: one teller of the money
     Object.freeze({ text: 'Much of its strength is neighbours who turn out when called, and they have fields and trades to get back to.', needs: ['militia'], excludes: ['crisis', 'paid watch'] }),
     Object.freeze({ text: 'Finds it hard to argue for paying hired companies.', needs: ['mercenary'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Cannot keep more under arms than the place can feed.', needs: [], excludes: ['crisis'] }),

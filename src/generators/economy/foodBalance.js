@@ -13,7 +13,7 @@ import {
   getTradeRouteFeatures,
   hasTeleportationInfra,
 } from '../helpers.js';
-import { formatCount } from '../../domain/formatNumber.js';
+import { formatCount } from '../../domain/formatNumber.js'; import { foodGapHolds } from '../../domain/facts/foodGap.js';
 import {
   isMaterializedCustomContent,
   nativeSemanticName,
@@ -580,6 +580,7 @@ export const deriveFoodBalanceAnalysis = (population, terrain, institutions, con
   }
 
   // Stress food impact notes
+  const gapHolds = foodGapHolds({ economicState: { foodSecurity } }, deficit, dailyNeedFinal); // the site's one threshold (domain/facts/foodGap.js)
   if (stressNotes.length > 0) {
     // a famine that leaves the place short by no more than trade can bring in does not decide whether it lives
     const isCritical = stresses.includes('under_siege') || (stresses.includes('famine') && deficitPercent > FOOD_SECURITY_CUTS.importDependent);
@@ -592,10 +593,10 @@ export const deriveFoodBalanceAnalysis = (population, terrain, institutions, con
         // SW-B1 (STYLE-RULINGS-2 B1(b), the SURFACES audit's P73): the label read no surplus, so a town that
         // still grows more than it eats (Lundey, soak1k-1, +17) printed "Cutting the Food Supply" beside
         // "it feeds itself". The label and its note now read the surplus beside the cut.
-        title: MOUTH_NOTES.has(note) ? 'Crisis Adding Mouths to Feed' : Math.round(deficit) > 0 ? 'Crisis Cutting the Food Supply' : 'Crisis Thinning the Harvest', // TAIL-DEFECON-4 (B05887): a crisis that adds mouths cuts no supply, gap or none; its line below still says the gap // R2-CODE-A-2 (cold #1068): the heading reads the gap this balance publishes (it read the local surplus, a second home), and a crisis that adds mouths thins no harvest
+        title: MOUTH_NOTES.has(note) ? 'Crisis Adding Mouths to Feed' : gapHolds ? 'Crisis Cutting the Food Supply' : 'Crisis Thinning the Harvest', // TAIL-DEFECON-4 (B05887): a crisis that adds mouths cuts no supply, gap or none; its line below still says the gap // R2-CODE-A-2 (cold #1068): the heading reads the gap this balance publishes (it read the local surplus, a second home), and a crisis that adds mouths thins no harvest
         message: note,
         description: note,
-        priorityNote: Math.round(deficit) > 0
+        priorityNote: gapHolds
           ? 'The crisis is cutting into the food supply now.'
           : `${MOUTH_NOTES.has(note) ? 'There are more mouths to feed' : 'The crisis has cut the harvest'}, but ${Math.round(dailyProductionFinal) >= Math.round(dailyNeedFinal) ? 'what is grown still covers what is eaten' : 'the shortfall is still made up'}.`,
       });
@@ -765,7 +766,8 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
   const warnings = [];
   const hooks = [];
   const route = config?.tradeRouteAccess || 'isolated';
-  const hasDeficit = foodBalance.deficit > 0 && !grainTakenOff(config);
+  const ladder = /** @type {any} */ (typeof facts === 'function' ? facts() : facts)?.famine?.band;
+  const hasDeficit = foodGapHolds({ economicState: { foodSecurity: { foodRecord: { band: ladder } } } }, foodBalance.deficit, foodBalance.dailyNeed) && !grainTakenOff(config); // the site's one threshold (domain/facts/foodGap.js)
   // a siege shuts the road and the river to grain, whatever else may still bring food past it
   const besieged = siegeCutsImports(config, foodBalance) || (config?.stressTypes || []).includes('under_siege');
 

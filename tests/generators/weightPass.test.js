@@ -25,9 +25,9 @@ const { weighTown } = await import('../../src/domain/townEdit/townWeight.js');
 const { institutionalCatalog } = await import('../../src/data/institutionalCatalog.js');
 
 const SEED = 'golden-master-v3';
-const forge = (/** @type {any} */ cfg, off = false) => {
+const forge = (/** @type {any} */ cfg, off = false, seed = SEED) => {
   sw.off = off;
-  try { return generateSettlementPipeline(cfg, null, { seed: SEED, customContent: {} }); } finally { sw.off = false; }
+  try { return generateSettlementPipeline(cfg, null, { seed, customContent: {} }); } finally { sw.off = false; }
 };
 const CUT_OFF = { settType: 'metropolis', culture: 'germanic', terrainOverride: 'forest', tradeRouteAccess: 'isolated', monsterThreat: 'civilized' };
 const OPEN = { settType: 'town', culture: 'germanic', terrainOverride: 'plains', tradeRouteAccess: 'road', monsterThreat: 'civilized' };
@@ -71,8 +71,10 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
     // RE-AIMED (INCOME SHARES 3, the owner's ordered rule of 2026-12-20): the weigher moves nothing here; the reckoner,
     // laid last, moves the income rows' shares and order and nothing else: every other field of the record letter for
     // letter, each row its own fields but its share (was: the whole record letter for letter)
-    const on = forge(OPEN);
-    const off = forge(OPEN, true);
+    // RE-AIMED 2026-12-25 (ROUND 1, wealth): the town of the seed itself sells no grain, so its row of grain sales leaves at the last step and the
+    // reckoner lays the others with this step on or off; the town below keeps every row, so the step alone moves its shares
+    const on = forge(OPEN, false, `${SEED}-b`);
+    const off = forge(OPEN, true, `${SEED}-b`);
     const rest = (/** @type {any} */ s) => JSON.stringify({ ...s, economicState: { ...s.economicState, incomeSources: null } });
     expect(rest(on)).toBe(rest(off));
     for (const row of on.economicState.incomeSources) {
@@ -80,12 +82,10 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
       expect({ ...row, percentage: null }).toEqual({ ...was, percentage: null });
     }
     expect(off.economicState.incomeSources.map((/** @type {any} */ l) => [l.source, l.percentage])).toEqual([
-      ['Market Taxes', 25], ['Guild Fees', 20], ['Property Rents', 11], ['Iron & Metalwork', 9],
-      ['Wool & Textile Trade', 9], ['Timber Trade', 8], ['Grain Sales', 7], ['Spellcasting Services', 7], ['Apothecary & Alchemy', 4],
+      ['Market Taxes', 32], ['Guild Fees', 26], ['Property Rents', 14], ['Iron & Metalwork', 11], ['Wool & Textile Trade', 11], ['Apothecary & Alchemy', 6],
     ]);
     expect(on.economicState.incomeSources.map((/** @type {any} */ l) => [l.source, l.percentage])).toEqual([
-      ['Market Taxes', 27], ['Guild Fees', 21], ['Property Rents', 10], ['Wool & Textile Trade', 10],
-      ['Timber Trade', 9], ['Spellcasting Services', 7], ['Grain Sales', 6], ['Iron & Metalwork', 6], ['Apothecary & Alchemy', 4],
+      ['Market Taxes', 35], ['Guild Fees', 30], ['Property Rents', 13], ['Wool & Textile Trade', 10], ['Iron & Metalwork', 7], ['Apothecary & Alchemy', 5],
     ]);
   });
 

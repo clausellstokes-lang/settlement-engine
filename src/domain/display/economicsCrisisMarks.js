@@ -131,7 +131,17 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : ordinary ?? src?.desc), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : bySize(harvestLineShown(town, ordinary ?? src?.desc), town, /** @type {{ percentage?: unknown }} */ (src))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+}
+
+/** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */
+const LARGEST_CLAIM = ', one of the largest sources of public money', LARGEST_AMONG = 3;
+/** An income is called one of the largest by its share, not by its name: below the first three the claim leaves the line. @param {unknown} desc @param {unknown} town @param {{ percentage?: unknown } | null | undefined} src @returns {unknown} */
+function bySize(desc, town, src) {
+  if (typeof desc !== 'string' || !desc.includes(LARGEST_CLAIM)) return desc;
+  const all = /** @type {{ economicState?: { incomeSources?: unknown } } | null | undefined} */ (town)?.economicState?.incomeSources;
+  const larger = (Array.isArray(all) ? all : []).filter((row) => Number(row?.percentage) > Number(src?.percentage)).length;
+  return larger < LARGEST_AMONG ? desc : desc.replace(LARGEST_CLAIM, '');
 }
 
 /** The metal share's title (`crisisDependence.js :: INCOME_TRADE_HOUSES`). */
@@ -368,3 +378,14 @@ export function serviceHousesOnCard(svc, town) {
 import { magicalGoodOfferedHere } from './tradeListDisplay.js';
 import { servicesShownOf } from './townOffers.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
+
+/** The harvest row's second sentence (`economy/incomeLineSiblings.js :: OWN_HARVEST_LINE`). */
+const LIVED_BY = ' Most people here live by it.';
+/**
+ * The harvest's line where a famine took the food most people lived by (ROUND 1, wealth): what the households grow, and no word on who lives by it now.
+ * @param {unknown} town @param {unknown} desc @returns {unknown}
+ */
+function harvestLineShown(town, desc) {
+  const failed = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { failedSource?: unknown } | null } | null } | null } | null | undefined} */ (town)?.economicState?.foodSecurity?.foodRecord?.failedSource;
+  return typeof desc === 'string' && failed && stoppingCrisesOf(/** @type {object} */ (town)).includes('famine') && desc.endsWith(LIVED_BY) ? desc.slice(0, -LIVED_BY.length) : desc;
+}

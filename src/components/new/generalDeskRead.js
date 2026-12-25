@@ -304,6 +304,7 @@ export function generalDeskLines(settlement, options = {}) {
       // exploitation ledger is `resourceAnalysis`'s, NOT `economicState`'s — the two carry
       // different resource vocabularies and this desk keys the join on the canonical token.
       activeChains: chainsOnPage(r),
+      chainHeldUp: (chain) => ['short', 'stopped'].includes(String(supplyOfChain(r, chain)?.state)),
       exploitation: r.resourceAnalysis?.exploitation,
       primaryImports: tradeListsAsPrinted(/** @type {Parameters<typeof tradeListsAsPrinted>[0]} */ (options.importsFrom ?? r)).arriving, // ROUTES 4: the printed imports
       // ⛔ DS-GEN-8's GRADE IS PASSED IN, AND THE REASON IS A MEASURED RATCHET RED RATHER
@@ -434,3 +435,4 @@ import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RU
 import { tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // PDF-CURE ROUTES 4: the printed imports' one home; at the end of the file, so no cited line moves
 import { chainsOnPage, waresPassHere } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { riteLineShown } from '../../domain/display/riteOfTheDead.js'; // a quarrel over a grave, where the dead are burned; at the end of the file, so no cited line moves
+import { supplyOfChain } from '../../domain/display/supplyShown.js';

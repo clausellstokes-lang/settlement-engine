@@ -157,16 +157,19 @@ describe('the grain line: none left to sell, only where none is sold and the har
     // RE-KEYED 2026-12-23 (RUN 15, the cause above): city-recently_betrayed-1 -> -5, the lowest of its family with a Grain Sales row and flour sold out
     for (const seed of ['rww-metropolis-famine-1', 'rww-city-recently_betrayed-5', 'rr2s-town-calm-rand-1']) {
       const s = birth(seed);
-      expect(grainRow(s)?.desc, seed).toBe(''); // the Grain Sales row stands, with no sentence
-      expect(lines(s), seed).not.toContain(GRAIN_OWN_FIELDS_LINE); // anchored: the row was asserted present above
+      // ROUND 1, wealth (2026-12-25): none of the three sells grain or anything made of it by its finished list, so the row itself is gone (it stood with no sentence)
+      expect(s.economicState.primaryExports.filter((x) => GRAIN_SOLD_OUT.test(String(x))), seed).toEqual([]);
+      expect([grainRow(s), lines(s).length > 0], seed).toEqual([undefined, true]);
+      expect(lines(s), seed).not.toContain(GRAIN_OWN_FIELDS_LINE); // anchored: the other rows were asserted present above
     }
   });
-  test('the anchor: a city under a siege, no flour sold and the harvest standing, keeps the line', () => {
+  // ROUND 1, wealth (2026-12-25), a changed truth: an income asks that something of it is sold elsewhere, or that the place grows more than it eats
+  test('a city under a siege, no flour sold and the harvest standing: no income from grain, so no line', () => {
     const seed = 'rv2-under_siege-city-0'; // the lane's 1,490 (UPKEEP-8's shape: no randomized priorities)
     const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city', selectedStresses: ['under_siege'], selectedStressesRandom: false }), null, { seed, customContent: {} });
     expect(s.economicState.foodSecurity.foodRecord.failedSource).not.toBe('grain');
     expect(s.economicState.primaryExports.some((x) => GRAIN_SOLD_OUT.test(String(x)))).toBe(false);
-    expect(grainRow(s)?.desc).toBe(GRAIN_OWN_FIELDS_LINE);
+    expect([grainRow(s), lines(s).length > 0]).toEqual([undefined, true]);
   });
   test('the law, over births of every crisis: the line never stands beside a failed grain harvest or grain or flour sold out', () => {
     const CRISES = ['calm', 'famine', 'wartime', 'under_siege', 'recently_betrayed', 'indebted'];

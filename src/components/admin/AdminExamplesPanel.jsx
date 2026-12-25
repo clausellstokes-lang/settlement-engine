@@ -26,7 +26,7 @@ const THERE = 'in the Gallery';
 const NOT_THERE = 'not in the Gallery yet';
 const UNKNOWN = 'the Gallery did not answer. Reload the page.';
 const UNDER_WAY = 'being put in the Gallery';
-const ELSEWHERE = 'in the Gallery, from another account';
+const ELSEWHERE = 'another account holds its address'; // true of one it has put there and of one it only holds the address of
 
 export default function AdminExamplesPanel() {
   const owner = useStore((s) => s.auth?.user?.id);

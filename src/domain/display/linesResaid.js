@@ -29,7 +29,11 @@ export const LINES_RESAID = Object.freeze([
   ['Local flocks provide raw wool, and cloth is woven or finished here.', 'Local flocks provide raw wool, and some of it is worked into cloth here.'],
   ['Sells ore by the cart, from what the workings still give, and hires by the week.', 'Sells ore by the cart when there is any to sell, and hires by the week.'],
   ['Has kept back from the tally what ore the workings still give, and sold it to a smelter elsewhere', 'Has kept ore back from the tally, and sold it to a smelter elsewhere'],
+  ['There is no coin for the repairs and relief that people are asking for.', 'Cannot pay for all the repairs and relief that people are asking for.'], // ROUND 1, wealth
   ["Sells the hospital's medicines to an apothecary and treats the poor with cheaper ones", "Sells off the hospital's medicines and treats the poor with cheaper ones"],
+  // two sides of a shortage, in a settlement where nothing costs more: their stored names are keys, and stay
+  ['Those hoarding what they can', 'Those putting by what they can'],
+  ['Those who cannot pay the prices', 'Those who fear they will go without'],
 ].map(([was, is]) => Object.freeze(/** @type {const} */ ([was, is]))));
 
 /** Lines that name a place or a trade: the words round the name. @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -40,7 +44,7 @@ const NAMED = Object.freeze([
   [/ are one of the mainstays of ([^.]+)\./g, ' bring $1 money too.'],
 ]);
 /** A word every line above holds, so that a text without one is left at once. */
-const ANY = /coin to spare|just enough land|for the table\.|dried fish|barrels of salt fish|sends its ore here|crude ore from|settlement lives on|afraid for their|flocks provide|be reopened, but|bales of wool|this small|public purse|workings still|an apothecary and|good share of|its living from|the mainstays of/;
+const ANY = /coin to spare|no coin for the repairs|just enough land|for the table\.|dried fish|barrels of salt fish|sends its ore here|crude ore from|settlement lives on|afraid for their|flocks provide|be reopened, but|bales of wool|this small|public purse|workings still|an apothecary and|good share of|its living from|the mainstays of|^Those (?:hoarding|who cannot pay)/;
 
 /** @param {string} text @returns {string} */
 export function lineResaid(text) {
