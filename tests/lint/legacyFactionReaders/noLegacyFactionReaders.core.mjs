@@ -48,7 +48,7 @@ export const OTHER_SHAPES = Object.freeze({
   'src/domain/dossier/plotHooks.js:461': 'a tension\'s camps', // re-keyed by identity 445 -> 452 at MERGE-WAVE's FIX-EXPORT-KEYS point: W7 HOOKS's conflict hooks (fdf41ee95) sit above it; 452 -> 462 at SW-6 CRISIS-SURFACES (91622ea6f): the import and `titleOfToken` sit above it
   'src/domain/aiGrounding.js': 'the powers\' profiles', 'src/domain/coherence/readerBattery.js:307': 'a tension',
   'src/domain/density/densityBands.js': 'the signed band', 'src/domain/display/defenseDisplay.js': 'the crime signal',
-  'src/domain/dossier/dossierSearch.js:298': 'the search index', 'src/domain/dossier/realmEntityWeb.js:163': 'the search index',
+  'src/domain/dossier/dossierSearch.js:299': 'the search index', 'src/domain/dossier/realmEntityWeb.js:163': 'the search index',
   'src/domain/dossier/realmEntityWeb.js:233': 'index entries', 'src/domain/edit/recordInvariants.js': 'the power card',
   'src/domain/npc/regenIdentityFold.js': 'the ladder ledger', 'src/domain/townMap/ladderRead.js': 'the ladder ledger',
   'src/domain/worldPulse/gratitudeBonds.js': 'the ladder ledger', 'src/domain/worldPulse/npcLadderKernel.js': 'the ladder ledger',

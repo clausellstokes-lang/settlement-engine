@@ -6065,6 +6065,10 @@
       "kind": "rationale",
       "rationale": "THE SEARCH FIELD'S EXAMPLE NEVER SHOWS A READER WHAT THE READER IS NOT SERVED (the twenty-fifth chair's order of 2026-12-21, WORDS 3 unit 3, THE SECURITY CLASS). Introduced by commit 3027abe8ee (2026-12-21: \"words-d unit 3: the search field's example is a word found where it is shown\"); the lane's record names it (docs/chair/2026-12-21/twenty-fifth/words-d/STATE.md). WHY RATIONALE, NOT kind:'mutation': it forges real settlements and reads the finished record; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."
     },
+    "tests/security/dossierSearchPages.test.jsx": {
+      "kind": "rationale",
+      "rationale": "S6 OF THE LANE SEARCH WORDS: the seat, the goods, the armed forces, the crisis and the rumours that the dossier's search finds betray nothing to a reader. Introduced on 2026-12-25 by the lane search-words (docs/chair/2026-12-25/search-words/STATE.md). WHY RATIONALE, NOT kind:'mutation': it forges twelve settlements, plants a hidden house, secrets, hooks and unshared rumours, renders the pages each reader is served and holds the search to their printed words, so a planted fault in one source line would only repeat what its four proofs read from the finished pages; its counts keep each of them from being empty."
+    },
     "tests/security/dossierSearchWords.test.js": {
       "kind": "rationale",
       "rationale": "SEARCH 1 (the chair's AA-2 point 8 (i)): THE GUARANTEE OF THE COMMON WORDS. Introduced by commit ccba81ccc9 (2026-12-20: \"SEARCH 1, push 1: the dossier's search finds by common words, in order of relevance\"); the lane's record names it (docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md). WHY RATIONALE, NOT kind:'mutation': it forges real settlements and reads the finished record; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."

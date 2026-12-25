@@ -32,7 +32,7 @@ describe('S2: who rules', () => {
         const hits = hitsOf(page, q);
         const first = holder ? ['npc', 'seat', 'faction'] : ['seat', 'faction'];
         const wanted = first.filter((type) => type !== 'faction' || head.seat);
-        expect(hits.filter((o) => o.score > 5.5).sort((a, b) => b.score - a.score).map((o) => o.type), `${t.name}, "${q}"`).toEqual(wanted);
+        expect(hits.filter((o) => o.score > 5500).sort((a, b) => b.score - a.score).map((o) => o.type), `${t.name}, "${q}"`).toEqual(wanted);
         if (holder) expect(hits[0].names[0], `${t.name}, "${q}"`).toBe(holder);
         else { expect(hits[0].type, `${t.name}, "${q}"`).toBe('seat'); if (head.absence) expect(hits[0].text).toContain(head.absence); }
       }
@@ -43,10 +43,10 @@ describe('S2: who rules', () => {
   });
   it('every word of the list asks it; none is a name typed whole, so no card is forced open', () => {
     const page = enumerateDossierObjects(TOWNS[3], {});
-    for (const q of SEARCH_SEAT_WORDS) { const [best] = hitsOf(page, q); expect(best?.score, q).toBeGreaterThan(5.5); expect(best.score, q).not.toBe(MATCH.EXACT); }
+    for (const q of SEARCH_SEAT_WORDS) { const [best] = hitsOf(page, q); expect(best?.score, q).toBeGreaterThan(5500); expect(best.score, q).not.toBe(MATCH.EXACT); }
   });
   it('a word that only holds one of them asks nothing about the seat', () => {
     const page = enumerateDossierObjects(TOWNS[3], {});
-    for (const q of ['headache', 'kingfisher', 'guild leader dispute', 'landlord']) for (const o of hitsOf(page, q)) expect(o.score, `${q}: ${o.names[0]}`).toBeLessThan(5.5); // anchored: the words above reach it on this same page
+    for (const q of ['headache', 'kingfisher', 'guild leader dispute', 'landlord']) for (const o of hitsOf(page, q)) expect(o.score, `${q}: ${o.names[0]}`).toBeLessThan(5500); // anchored: the words above reach it on this same page
   });
 });

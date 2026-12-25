@@ -61,13 +61,13 @@ for (const [i, { config, seed }] of SETTLEMENTS.entries()) {
       if (verdict === 'NOTHING') sum.nothing += 1; else if (verdict === 'MISSED') sum.missed += 1; else sum.right += 1;
       if (verdict === 'MISSED' || verdict === 'WRONG FIRST') sum.wrongFirst += 1;
       if (verdict !== 'right') {
-        const first = hits[0] ? `${hits[0].type}: ${hits[0].names[0] || String(hits[0].text[0]).slice(0, 40)} @${Number(hits[0].score.toFixed(2))}` : 'nothing';
+        const first = hits[0] ? `${hits[0].type}: ${hits[0].names[0] || String(hits[0].text[0]).slice(0, 40)} @${Math.round(hits[0].score)}` : 'nothing';
         const k = `${verdict} | ${word}`;
         const b = bad.get(k) || { n: 0, one: `${config.settType} ${born.name}: ${first} -- there: ${things.filter((o) => right.has(o.key)).slice(0, 2).map((o) => `${o.type}: ${o.names[0]} [${(o.kinds || []).filter(Boolean).join('/')}]`).join(', ')}` };
         b.n += 1; bad.set(k, b);
       }
     }
-    rows.push([`${config.settType} ${config.culture}`, word, verdict, hits.length, hits.slice(0, 4).map((o) => `${o.type}: ${o.names[0] || String(o.text[0]).slice(0, 60)}${(o.kinds || [])[0] ? ` [${o.kinds[0]}]` : ''} @${Number(o.score.toFixed(2))}`).join(' ; ')]);
+    rows.push([`${config.settType} ${config.culture}`, word, verdict, hits.length, hits.slice(0, 4).map((o) => `${o.type}: ${o.names[0] || String(o.text[0]).slice(0, 60)}${(o.kinds || [])[0] ? ` [${o.kinds[0]}]` : ''} @${Math.round(o.score)}`).join(' ; ')]);
   }
 }
 if (process.argv.includes('--json')) console.log(JSON.stringify({ sum, bad: [...bad] }));

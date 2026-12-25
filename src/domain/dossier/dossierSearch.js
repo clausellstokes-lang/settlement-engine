@@ -606,7 +606,7 @@ import { SEARCH_WORD_GROUPS, SEARCH_SEAT_WORDS, SEARCH_HELD_ROWS } from './dossi
 import { SEARCH_SPELLING_PAIRS } from './dossierSearchSpellings.js'; // SEARCH 1 (W4): the spelling pairs
 import { servicesShownOf } from '../display/townOffers.js'; // SEARCH 5, S5 (A): the Services page's own rows for a reader; at the end of the file, so no cited line moves
 
-import { MATCH, STEP, foldSearchText, escapeRegExp, matchScore, wholeWordsTier, ownWordScore, ownWordsOf, singularOf, stemsOf, wordsOfQuery, readingsOf, foldedOf, patternOf } from './dossierSearchMatch.js';
+import { MATCH, STEP, foldSearchText, escapeRegExp, matchScore, wholeWordsTier, ownWordScore, ownWordsOf, singularOf, stemsOf, wordsOfQuery, readingsOf, foldedOf, patternOf, wordsHeldBy } from './dossierSearchMatch.js';
 import { thingsOnPages } from './dossierSearchPages.js';
 
 /** @type {Map<string, string[]>|null} each common word (in the singular) to its rows' own words, folded once on first use */
@@ -688,7 +688,7 @@ function unitScore(object, unit) {
   if (unit.asked && best === STEP.NOUN) return STEP.ASKED; // "hear any rumours" asks for the rumours before the inn they are heard in
   if ((best >= STEP.OWN && !unit.asked) || heldBack(object)) return best;
   const own = ownWordScore(object, unit.own);
-  return Math.max(best, unit.asked && own > MATCH.TEXT ? own + 0.5 : own);
+  return Math.max(best, unit.asked && own > MATCH.TEXT ? own + STEP.ASKED_MORE : own);
 }
 
 /** THE HELD ROWS take no word of the table: their houses, what those give, and their good (dossierSearchWords.js :: SEARCH_HELD_ROWS). */
@@ -720,9 +720,9 @@ function asksForTheSeat(q, placeWords) {
  * @param {SearchObject} object @param {SearchObject} seat @returns {number}
  */
 function seatScore(object, seat) {
-  if (object === seat) return STEP.SEAT - 0.1;
+  if (object === seat) return STEP.SEAT - 100;
   if (object.type === 'npc') return seat.meta.holder && object.names.includes(asText(seat.meta.holder)) ? STEP.SEAT : MATCH.NONE;
-  return object.type === 'faction' && seat.meta.power && object.names.includes(asText(seat.meta.power)) ? STEP.SEAT - 0.2 : MATCH.NONE;
+  return object.type === 'faction' && seat.meta.power && object.names.includes(asText(seat.meta.power)) ? STEP.SEAT - 200 : MATCH.NONE;
 }
 
 /** What a plot hook can be about, by the name its heading or its words say. */
@@ -737,7 +737,7 @@ function holdHooksBack(scores) {
   const asked = (/** @type {number} */ score) => score >= MATCH.NAME && score <= STEP.ASKED;
   const hooks = [...scores.keys()].filter((o) => o.type === 'hook' && !asked(/** @type {number} */ (scores.get(o))));
   if (!hooks.length) return;
-  const words = hooks.map((h) => `${foldedOf(h).label} ${foldedOf(h).text}`).join(' \u0001 ');
+  const words = hooks.map(wordsHeldBy).join(' \u0001 ');
   let least = Infinity;
   for (const [object, score] of scores) {
     if (score >= least || !HOOK_IS_ABOUT.has(object.type)) continue;
@@ -746,7 +746,7 @@ function holdHooksBack(scores) {
   for (const hook of hooks) {
     const score = /** @type {number} */ (scores.get(hook));
     // the hooks under it keep their own order: a held score is a hundredth of its own below the bar
-    scores.set(hook, score < least ? score : least - 0.02 + score / 1000);
+    scores.set(hook, score < least ? score : least - 20 + score / 1000);
   }
 }
 import { basePowerNameAtBirth, bornNameOf } from '../../data/basePowerNames.js'; // BIRTHS 1 (e); at the end of the file, so no cited line moves

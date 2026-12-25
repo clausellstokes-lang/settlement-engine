@@ -8,23 +8,23 @@
  * in its singular and its plural alike, and with or without the mark of a possessive ("thieves guild").
  *
  * THE ORDER (S5), best first; a plot hook is held under the party it is about by the ranking (dossierSearch.js):
- *   5          the whole name, letter for letter (MATCH.EXACT, the one score that opens a card as a link does)
- *   4.9        the whole name, in the other number or without its "the"
- *   4.6        a person's whole office, title or role
- *   4          the beginning of the name of a person, a house, a power or a neighbour, as whole words
- *   3.5        the last word of an office ("captain" in "watch captain")
- *   3.1        the word for the thing itself, where a question asks for it ("hear any rumours")
- *   3          a whole word of such a name
- *   2.95       a whole word of any other thing's name
- *   2.9        a whole word of an office, or of the kind a page prints for a thing
- *   2.6        the word for the thing itself ("rumour", "tradition")
- *   2.55       a compound's end in a name ("smith" in Blacksmith)
- *   2.5 down   an own word of the table in a name, an office or a kind, in the order its row lists them
- *   2.3        a word of a past event's name, 1.9 of a plot hook's heading, 1.5 down an own word there (they only mention a thing)
- *   2.2        the beginning of a word of a name, 2.05 the beginning of a word of an office
- *   1.05       a whole word of what a tie says of two people
- *   1 and 0.9  a whole word of the text, and the beginning of one (not of a word of the table, which is typed whole)
- *   0.8 down   an own word of the table in what a tie says of two people, 0.5 down in any other text
+ *   5000          the whole name, letter for letter (MATCH.EXACT, the one score that opens a card as a link does)
+ *   4900          the whole name, in the other number or without its "the"
+ *   4600          a person's whole office, title or role
+ *   4000          the beginning of the name of a person, a house, a power or a neighbour, as whole words
+ *   3500          the last word of an office ("captain" in "watch captain")
+ *   3100          the word for the thing itself, where a question asks for it ("hear any rumours")
+ *   3000          a whole word of such a name
+ *   2950          a whole word of any other thing's name
+ *   2900          a whole word of an office, or of the kind a page prints for a thing
+ *   2600          the word for the thing itself ("rumour", "tradition")
+ *   2550          a compound's end in a name ("smith" in Blacksmith)
+ *   2500 down     an own word of the table in a name, an office or a kind, in the order its row lists them
+ *   2300          a word of a past event's name, 1900 of a plot hook's heading, 1500 down an own word there (they only mention a thing)
+ *   2200          the beginning of a word of a name, 2050 the beginning of a word of an office
+ *   1050          a whole word of what a tie says of two people
+ *   1000 and 900  a whole word of the text, and the beginning of one (not of a word of the table, which is typed whole)
+ *   800 down      an own word of the table in what a tie says of two people, 500 down in any other text
  *
  * Pure. Read by the search's lazy chunk alone, never by first paint.
  *
@@ -33,12 +33,13 @@
 import { searchLetters } from '../../lib/searchLetters.js';
 
 /** Match tiers, best first. The steps between them are listed in the head of this file. */
-export const MATCH = Object.freeze({ EXACT: 5, PREFIX: 4, WORD: 3, NAME: 2, TEXT: 1, NONE: 0 });
+export const MATCH = Object.freeze({ EXACT: 5000, PREFIX: 4000, WORD: 3000, NAME: 2000, TEXT: 1000, NONE: 0 });
 
-/** The steps between the tiers. */
+/** The steps between the tiers; `EACH_PLACE`: what an own word loses for each place it stands behind the first of its row; `ASKED_MORE`: what the table's
+ *  answer gains where a question left the word alone. */
 export const STEP = Object.freeze({
-  SEAT: 6, NUMBER: 4.9, OFFICE: 4.6, OFFICE_END: 3.5, ASKED: 3.1, OTHER_NAME: 2.95, KIND: 2.9, NOUN: 2.6, OWN: 2.5,
-  PART: 2.2, END: 2.55, OFFICE_PART: 2.05, OWN_MENTION: 1.5, TEXT_PART: 0.9, TIE_SAID: 1.05, TIE_TEXT: 0.8, OWN_TEXT: 0.5,
+  SEAT: 6000, NUMBER: 4900, OFFICE: 4600, OFFICE_END: 3500, ASKED: 3100, OTHER_NAME: 2950, KIND: 2900, NOUN: 2600, OWN: 2500,
+  PART: 2200, END: 2550, OFFICE_PART: 2050, OWN_MENTION: 1500, TEXT_PART: 900, TIE_SAID: 1050, TIE_TEXT: 800, OWN_TEXT: 500, EACH_PLACE: 4, ASKED_MORE: 500,
 });
 
 /**
@@ -116,10 +117,18 @@ function stemOf(word) {
  * Words that stand at the end of longer words and are no part of a compound there ("rest" in "forest", "stable" in
  * "constable", "city" in "scarcity"), found by walking every name the catalogue and forty-eight born settlements print.
  */
-const NO_COMPOUND = new Set(('able acted acts adel aged ages ally anger bride hide ride seer silo wife arch city corn count cultural cure dance dies ease edge ended enters entry former grim gate guard '
-  + 'iron late lies line lion list lock love lower mage marking mist ness node older ones order oven pact patch pest planar pose position press racks rage '
-  + 'rate ration rent rest ritual rope round ruin ruins sage sale sell served sent shed sight site sits stable stall story structure sure table tack tale '
-  + 'hold side hard part fall owed band use axe wide image form born borne air soon break house ground tend tent test then ties tile tiles time trial used using vent very vice vine vision visions ward well wine work').split(' '));
+const NO_COMPOUND = new Set([
+  'able', 'acted', 'acts', 'adel', 'aged', 'ages', 'ally', 'anger', 'bride', 'hide', 'ride', 'seer', 'silo', 'wife',
+  'arch', 'city', 'corn', 'count', 'cultural', 'cure', 'dance', 'dies', 'ease', 'edge', 'ended', 'enters', 'entry',
+  'former', 'grim', 'gate', 'guard', 'iron', 'late', 'lies', 'line', 'lion', 'list', 'lock', 'love', 'lower', 'mage',
+  'marking', 'mist', 'ness', 'node', 'older', 'ones', 'order', 'oven', 'pact', 'patch', 'pest', 'planar', 'pose',
+  'position', 'press', 'racks', 'rage', 'rate', 'ration', 'rent', 'rest', 'ritual', 'rope', 'round', 'ruin', 'ruins',
+  'sage', 'sale', 'sell', 'served', 'sent', 'shed', 'sight', 'site', 'sits', 'stable', 'stall', 'story', 'structure',
+  'sure', 'table', 'tack', 'tale', 'hold', 'side', 'hard', 'part', 'fall', 'owed', 'band', 'use', 'axe', 'wide',
+  'image', 'form', 'born', 'borne', 'air', 'soon', 'break', 'house', 'ground', 'tend', 'tent', 'test', 'then', 'ties',
+  'tile', 'tiles', 'time', 'trial', 'used', 'using', 'vent', 'very', 'vice', 'vine', 'vision', 'visions', 'ward',
+  'well', 'wine', 'work',
+]);
 /** Two ends that make a compound after these beginnings alone: an airship is a ship and a stewardship is none. */
 const COMPOUND_AFTER = Object.freeze(/** @type {Record<string, string>} */ ({ ship: 'air|sky|war|flag|long|sail', port: 'sea|sky|air|new|river|free' }));
 
@@ -184,8 +193,14 @@ export function foldedOf(object) {
   return made;
 }
 
+/** Every folded word a thing holds, in one string. @param {Parameters<typeof foldedOf>[0]} object @returns {string} */
+export function wordsHeldBy(object) {
+  const { label, text } = foldedOf(object);
+  return label + APART + text;
+}
+
 /** What only MENTIONS a thing though the word stands in its heading (S5): the past, and a plot hook. At most this, but for the whole heading typed. */
-const MENTIONS = Object.freeze(/** @type {Record<string, number>} */ ({ event: 2.3, hook: 1.9 }));
+const MENTIONS = Object.freeze(/** @type {Record<string, number>} */ ({ event: 2300, hook: 1900 }));
 
 /**
  * How well one object answers a folded query, by the steps of the head of this file (the table's own words apart).
@@ -248,13 +263,13 @@ export function ownWordScore(object, own) {
   // the word for the family itself ("Plot hook", "History") names the things of that family, and is no word of another's kind
   const at = own.patterns.findIndex((p) => f.label.includes(p.stem) && (NOUNS.has(p.q) ? f.nouns.includes(p.q) : p.whole.test(f.label)));
   if (at >= 0) {
-    if (NOUNS.has(own.patterns[at].q)) return STEP.OWN - Math.min(at, 90) * 0.004;
+    if (NOUNS.has(own.patterns[at].q)) return STEP.OWN - Math.min(at, 90) * STEP.EACH_PLACE;
     // a rite's own name only mentions what it is called after ("The Elder Procession" is no elder); its act and its element say what it is
     const mentions = MENTIONS[object.type || ''] || (object.type === 'tradition' && ![...f.kinds, ...f.nouns].some((k) => own.patterns[at].whole.test(k)));
-    return (mentions ? STEP.OWN_MENTION : STEP.OWN) - Math.min(at, 90) * 0.004;
+    return (mentions ? STEP.OWN_MENTION : STEP.OWN) - Math.min(at, 90) * STEP.EACH_PLACE;
   }
   const said = own.patterns.findIndex((p) => f.text.includes(p.stem) && p.whole.test(f.text));
-  return said >= 0 ? (object.type === 'tie' ? STEP.TIE_TEXT : STEP.OWN_TEXT) - Math.min(said, 90) * 0.004 : MATCH.NONE;
+  return said >= 0 ? (object.type === 'tie' ? STEP.TIE_TEXT : STEP.OWN_TEXT) - Math.min(said, 90) * STEP.EACH_PLACE : MATCH.NONE;
 }
 
 /** @typedef {{ patterns: Pattern[] }} OwnWords  a list of folded own words as patterns, the best answer first */

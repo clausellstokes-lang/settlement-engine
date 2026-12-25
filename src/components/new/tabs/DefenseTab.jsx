@@ -637,7 +637,9 @@ function ForceCard({ inst: i, settlement: r, audience }) {
  * @param {{ label: string, members: any[], settlement: any, audience: string, at?: string, onOpen?: (() => void) | null }} props
  */
 export function ForceGroup({ label, members, settlement, audience, at, onOpen = null }) {
-  const cards = orderByName(members,(m)=>institutionDisplayNameShownIn(m, /** @type {never} */ (settlement))).map((m,i)=><ForceCard key={i} inst={m} settlement={settlement} audience={audience}/>);
+  const cards = (
+    <>{orderByName(members,(m)=>institutionDisplayNameShownIn(m, /** @type {never} */ (settlement))).map((m,i)=><ForceCard key={i} inst={m} settlement={settlement} audience={audience}/>)}</>
+  );
   if (onOpen) return <Entry name={<Verb onAction={onOpen}>{label}</Verb>}>{cards}</Entry>;
   return <div className="lk-defense-group" id={at}><GroupLabel>{label}</GroupLabel>{cards}</div>;
 }
