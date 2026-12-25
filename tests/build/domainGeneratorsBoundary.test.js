@@ -128,6 +128,8 @@ const BASELINE_EDGES = Object.freeze({
   'src/domain/townEdit/houseWorking.js': ['../../generators/economy/goodsAtSeam.js', '../../generators/generateSettlementPipeline.js', '../../generators/people/unity.js'],
   'src/domain/townEdit/importFit.js': ['../../generators/computeActiveChains.js', '../../generators/demandProfile.js', '../../generators/economy/finishedGoodsDemand.js', '../../generators/people/unity.js', '../../generators/priorityHelpers.js'],
   'src/domain/townEdit/institutionFit.js': ['../../generators/generationContext.js', '../../generators/structuralValidator.js', '../../generators/threatDefensePolicy.js'],
+  // linesToday.js: whether a changed settlement still gives a line is asked of the function that dealt it at the birth
+  'src/domain/townEdit/linesToday.js': ['../../generators/history/troubleHooksOf.js', '../../generators/npcStructure.js', '../../generators/people/goals.js', '../../generators/people/wantsStand.js'],
   'src/domain/townEdit/personAttribute.js': ['../../generators/generationContext.js', '../../generators/narrativeGenerator.js', '../../generators/npc/factionLeaderSecret.js', '../../generators/npcGenerator.js', '../../generators/npcStructure.js', '../../generators/people/dealingLinesOfTown.js', '../../generators/people/goals.js', '../../generators/people/poolMap.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/powerGenerator.js'],
   // placesAnew.js: after a change the people's places, the powers' unity and the words that follow from them are worked out by the forge's own hands
   'src/domain/townEdit/placesAnew.js': ['../../generators/narrativeGenerator.js', '../../generators/people/castPowers.js', '../../generators/people/mintTitles.js', '../../generators/people/settleStanding.js', '../../generators/people/standing.js', '../../generators/people/unity.js'],
@@ -245,7 +247,7 @@ describe('architecture boundary — domain → generators ratchet', () => {
     ).toEqual([]);
   });
 
-  it('baseline is exactly the 53 files and 150 known edges (cardinality guard)', () => {
+  it('baseline is exactly the 54 files and 152 known edges (cardinality guard)', () => {
     // A coarse second lock: even if the per-file diff above were somehow fooled,
     // the total count must match the documented baseline. Lower is fine (cycle
     // shrank); higher means an edge crept in.
@@ -260,7 +262,8 @@ describe('architecture boundary — domain → generators ratchet', () => {
     // gonePowers.js and removePerson.js), and a seat's title takes the form of the one who holds it (seat/titleAsHeld.js 1).
     // 149 and 52 files with crisisWeighed.js (1): a step in a crisis asks the institutions again with everybody in place, as a birth ends.
     // 150 and 53 files with houseKept.js (2; removePerson.js gave one back): what is taken out and put back stands as it stood.
-    expect(liveCount).toBeLessThanOrEqual(150);
+    // 152 and 54 files with linesToday.js (4; 148 lived before it): the lines a birth asks once are asked again at a step's end (2026-12-25).
+    expect(liveCount).toBeLessThanOrEqual(152);
   });
 
   it('derives its repository root from this module URL, never the working directory', () => {

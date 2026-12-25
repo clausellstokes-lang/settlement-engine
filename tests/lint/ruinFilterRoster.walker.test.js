@@ -106,6 +106,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/townEdit/placeChange.js': 'mutation: keeps the record\'s own rows, ruined ones too, and lays on each the description a birth in the new place gives it; the working itself is workTown\'s; counts nothing',
   'src/domain/townEdit/placeWords.js': 'mutation: tells the sentences of each row at the new size and writes the whole roster back, ruined ones too; counts nothing',
   // THE ORDERS OF 2026-12-24 AND 2026-12-25, five files, each read opened
+  'src/domain/townEdit/linesToday.js': 'name-lookup: which institution left in a step, so that no remembered line names it again, and whether a name or a standing moved; counts nothing', // ROUND 2, after (2026-12-25)
   'src/domain/townEdit/houseKept.js': 'name-lookup: which institution left or came back, and which names the kept words may still say; a ruined one keeps its name and its place in the list too; counts nothing',
   'src/domain/townEdit/houseLinesAnew.js': 'mutation: tells the description of each row again and writes the whole roster back, ruined ones too; counts nothing',
   'src/domain/townEdit/makersNames.js': 'name-lookup: whether a name on the record is taken (a power, a person, an institution, ruined ones too); counts nothing',
@@ -769,7 +770,8 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // RANKS (2026-12-24): 153 -> 154, townEdit/placesAnew.js (EXEMPT above).
     // THE ORDERS OF 2026-12-24 AND 2026-12-25: 154 -> 161, seven readers: chainsOnPage, houseKept, houseLinesAnew, makersNames and crisisCastsAnew (EXEMPT
     // above), choiceWeighed and crisisWeighed (HANDS ON above). Read from this arm's own failure ("expected 161 to be 154").
-    expect(readers.length).toBe(161);
+    // ROUNDS 1 AND 2 (2026-12-25): 161 -> 163, display/incomesToday.js (it asks which institutions stand) and townEdit/linesToday.js (EXEMPT above).
+    expect(readers.length).toBe(163);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {
