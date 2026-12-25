@@ -23,6 +23,7 @@
 // lives under foundry-module/ because that folder IS the shipped Foundry module
 // and must stay self-contained, so the dependency runs app → module.
 import { statusCase } from '../domain/display/labelCase.js';
+import { tieKindShown } from '../domain/relationships/cardTies.js';
 import { eventKindNameOf, tensionNameOf } from '../domain/display/historyKindNames.js';
 import { printedName, terrainPrinted } from '../domain/display/printedNames.js';
 import { stripViabilityToken } from '../domain/display/viabilityFilter.js';
@@ -776,7 +777,7 @@ function groundEntry(row, settlement) {
 }
 
 /** @param {any} rel */
-const tieKind = (rel) => String(statusCase(rel?.typeName || (rel?.type ? humanize(rel.type) : '')) || '');
+const tieKind = (rel) => tieKindShown(rel?.typeName || (rel?.type ? humanize(rel.type) : ''));
 /** @param {any} rel */
 const tiePair = (rel) => (rel?.npc1Name && rel?.npc2Name ? `${rel.npc1Name} and ${rel.npc2Name}`
   : String(rel?.label || rel?.title || (rel?.from && rel?.to ? `${rel.from} and ${rel.to}` : 'Tie')));

@@ -310,7 +310,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
             <FilterChoice key={name} onPick={()=>{ if (fromFilter!==name) usedTool('page_filter', 'settlements'); setFromFilter(name); }} chosen={fromFilter===name}>{name==='all'?'All settlements':name}</FilterChoice>
           ))}
         </p>}
-        {byKindThenName(filteredRels,{kindOf:rel=>rel.typeName||rel.type,nameOf:rel=>rel.npc1Name,thenOf:rel=>rel.npc2Name}).map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
+        {byKindThenName(filteredRels,{kindOf:rel=>tieKindShown(rel.typeName||rel.type),nameOf:rel=>rel.npc1Name,thenOf:rel=>rel.npc2Name}).map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
       </SectionFold>}
 
       {/* GS-2 (ODQ §934.101): the "Factions" section is CUT. Its groups were tie-components
