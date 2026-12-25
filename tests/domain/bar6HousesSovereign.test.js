@@ -12,6 +12,7 @@
 //     butcher's "Beef, pork, mutton" under a siege (the hunger family), r2s-under_siege-town-0, red at afa46d644; KEEP r2r-town-1.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { HOUSES_REWORDED } from '../helpers/housesReworded.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { SOV_FACT } from '../helpers/pageLaws/law6.mjs';
@@ -81,7 +82,8 @@ const SIEGE = 'r2s-under_siege-town-0';
 const CALM = 'r2r-town-0';
 /** the wide read's C16139 (the brewery's "regional distribution" under a siege) and its KEEP under a war that closes no road */
 const BREW_SIEGE = 'bar0-city-under_siege+famine-rand-33';
-const BREW_WAR = 'bar0-city-wartime-rand-34';
+// RE-KEYED 2026-12-25 (the wording pass: the draw is keyed by the text): rand-34's brewery takes another wording now; the lowest of the family that prints the original is rand-2
+const BREW_WAR = 'bar0-city-wartime-rand-2';
 /** the brewery's siege sets (found by their declaration and their good, never a literal) */
 const BREWERY = Object.entries(DESC_LATE_SIBLINGS).filter(([k, set]) => /\bale\b/.test(k) && set.some((/** @type {any} */ l) => (l.excludes || []).includes('crisis: under_siege')));
 /** @type {Record<string, any>} */ const towns = {};
@@ -225,7 +227,11 @@ describe('LAW 5 WIDENED: the reviewed reasons of these files are live (no stale 
     const rows = JSON.parse(readFileSync(new URL('../../docs/chair/2026-11-16/bar6/AUDIT/tables/G.exclusions.HOUSES.json', import.meta.url), 'utf8'));
     expect(rows.length).toBeGreaterThan(200);
     const src = /** @type {Record<string, string>} */ ({});
-    const stale = rows.filter((/** @type {any} */ r) => !(src[r.file] ??= readFileSync(new URL(`../../${r.file}`, import.meta.url), 'utf8')).includes(r.text.slice(0, 60).replace(/'/g, "\\'")) && !src[r.file].includes(r.text.slice(0, 60)));
+    const isIn = (/** @type {string} */ file, /** @type {string} */ text) => [text.slice(0, 60), text.slice(0, 60).replace(/'/g, "\\'")].some((x) => (src[file] ??= readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8')).includes(x));
+    // THE WORDING PASS 2026-12-25: the table is a record and keeps the reviewed words; a row said anew is live by its new sentence, and no pair is idle
+    const now = new Map(HOUSES_REWORDED);
+    const stale = rows.filter((/** @type {any} */ r) => !isIn(r.file, r.text) && !(now.has(r.text) && isIn(r.file, /** @type {string} */ (now.get(r.text)))));
+    expect(HOUSES_REWORDED.filter(([was]) => !rows.some((/** @type {any} */ r) => r.text === was && !isIn(r.file, was)))).toEqual([]);
     expect(stale).toEqual([]);
     for (const r of rows) expect(typeof r.reason === 'string' && r.reason.length > 20).toBe(true);
   });
