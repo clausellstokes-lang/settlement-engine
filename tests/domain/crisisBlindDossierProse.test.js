@@ -148,6 +148,8 @@ const PRESENCE_SETTER = {
   // DEBT-1 (2026-11-17): the presence atoms state pools declare since the table's last extension (one-home facts each):
   // BAR6-CRIME's `crime wave` (`lawBand.js :: crimeWaveStands`) and `rival rings` (`rivalRings.js`), BAR6-DEFDESK's `monster
   // frontier` (`monsterFrontier.js`), and `food surplus` (the food record's `growsMoreThanEats`)
+  // ROUND 2 (force, 8), 2026-12-25: `force: paid` and `force: volunteers` (`orderForce.js`), declared by the lines of a crisis pool now: one force is one or the other
+  force: (f, a, want) => ({ ...f, orderForce: { ...f.orderForce, [a.key]: want, ...(want && { kept: true }), ...(want && a.key === 'paid' && { volunteers: false }), ...(want && a.key === 'volunteers' && { paid: false }) } }),
   'crime wave': (f, _a, want) => ({ ...f, crimeWave: want }),
   'rival rings': (f, _a, want) => ({ ...f, rivalRings: want }),
   'monster frontier': (f, _a, want) => ({ ...f, monsterFrontier: want }),
