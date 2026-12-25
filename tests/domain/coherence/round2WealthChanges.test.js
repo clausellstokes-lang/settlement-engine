@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { button } from '../../helpers/round1Wealth.js';
+import { CHECKS as ROUND_1, button, pagesOf as pagesOfRound1 } from '../../helpers/round1Wealth.js';
 import { CHANGES, CHECKS, pagesOf } from '../../helpers/round2Wealth.js';
 
 /** `<kind of change>-<size born>-<n>`: those that showed the most of the list, and some of every kind. */
@@ -26,7 +26,7 @@ const SEEDS = [
   'smaller-city-334', 'smaller-metropolis-354', 'smaller-town-74', 'spent-city-216', 'spent-hamlet-396', 'spent-town-196', 'weavers-gone-city-86',
   'weavers-gone-metropolis-106', 'weavers-gone-town-66', 'famine-laid-city-441',
 ];
-/** @type {Array<{ seed: string, kind: string, pages: ReturnType<typeof pagesOf> }>} */
+/** @type {Array<{ seed: string, kind: string, pages: ReturnType<typeof pagesOf>, first: ReturnType<typeof pagesOfRound1> }>} */
 let TOWNS = [];
 
 beforeAll(async () => {
@@ -36,7 +36,8 @@ beforeAll(async () => {
     const born = generateSettlementPipeline(birthConfig(button(size, CHANGES[kind].born ?? null)), null, { seed, customContent: {} });
     const result = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement: born }, CHANGES[kind].change(born)));
     if (!result.ok) throw new Error(`${seed}: ${result.code}`);
-    return { seed, kind, pages: pagesOf(JSON.parse(JSON.stringify(result.town.settlement))) };
+    const s = JSON.parse(JSON.stringify(result.town.settlement));
+    return { seed, kind, pages: pagesOf(s), first: pagesOfRound1(s) };
   });
 }, 120000);
 
@@ -47,6 +48,12 @@ describe('no page says what another denies, after a change', () => {
   });
   test.each(Object.keys(CHECKS))('class %s', (name) => {
     const read = TOWNS.map(({ seed, pages }) => ({ seed, wrong: CHECKS[name](pages) })).filter(({ wrong }) => wrong !== null);
+    expect(read.length, 'some settlement is about it').toBeGreaterThan(0);
+    expect(read.flatMap(({ seed, wrong }) => (wrong?.length ? [`${seed}: ${wrong.join('; ')}`] : []))).toEqual([]);
+  });
+  // the seventeen classes of round 1 (docs/chair/2026-12-25/round-1/wealth.md): their births stand in round1Wealth.test.js
+  test.each(Object.keys(ROUND_1))('round 1, class %s', (name) => {
+    const read = TOWNS.map(({ seed, first }) => ({ seed, wrong: ROUND_1[name](first) })).filter(({ wrong }) => wrong !== null);
     expect(read.length, 'some settlement is about it').toBeGreaterThan(0);
     expect(read.flatMap(({ seed, wrong }) => (wrong?.length ? [`${seed}: ${wrong.join('; ')}`] : []))).toEqual([]);
   });
