@@ -66,7 +66,7 @@ export function cardPlaceShown(card, settlement) {
   if (power && SMALLER_HOUSE.test(said)) {
     // a trade's head bears one id in most places, so the settlement's own key tells the places apart
     const key = String(pickKeyOf(settlement, /** @type {{ _seed?: unknown } | null} */ (settlement)?._seed ?? ''));
-    const own = pickVariantMixed(FIRST_OF_A_TRADE_LINES, `${key}::cardPlace::${String(c.id ?? c.name ?? '')}`);
+    const own = pickVariantMixed(FIRST_OF_A_TRADE_LINES, `${key}::cardPlace::${String(c.id ?? c.name ?? '')}`) ?? FIRST_OF_A_TRADE_LINES[0];
     return own.replace('{power}', () => powerNameWithArticle(power));
   }
   if (power && Object.hasOwn(OF_LITTLE_WORD, said) && weighs(settlement, power)) return OF_LITTLE_WORD[said];
