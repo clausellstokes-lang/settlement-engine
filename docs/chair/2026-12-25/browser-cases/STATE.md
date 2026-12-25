@@ -1,6 +1,6 @@
 # BROWSER CASES: twenty red cases of the joined copy
 
-Lane `lane/browser-cases-2026-12-25`, cut from lane/join-7-2026-12-25 at 96e5bc3c21, with that lane at d969a7d97a merged in. No pull request, by the order.
+Lane `lane/browser-cases-2026-12-25`, cut from lane/join-7-2026-12-25 at 96e5bc3c21, with that lane at 14e1cbe8 merged in. No pull request, by the order.
 The full run the order speaks of stood on bc09b96a62; a few of its reds were cured in the join after that.
 
 ## One line for each of the twenty
@@ -67,7 +67,7 @@ src/components/compendium/CompendiumRoll.jsx (an entry is gone to at once) and s
 On a tall window a short page of a settlement has much empty paper: "Change crises" at 2560 by 1440 runs 700 px on under its last name. That is the equal
 room over and under the sheet, which came after "the paper ends with its text"; the case follows the newer order.
 
-## The proof (the join at d969a7d97a under this lane; the join has moved since and is not in)
+## The proof of the first turn (the join at d969a7d97a under this lane)
 
 - npm run build and scripts/boot-smoke.mjs --dist dist: green on 2d725385; after it only tests and this record changed. Types, strict types and lint: the push hook, each time.
 - The 17 files of the twenty and of what was touched, 226 cases, on 2d725385: 226 green, then 225. The one red, the Gallery pull of top-picture, was cured, and
@@ -84,11 +84,15 @@ The join lane is in once more, at 14e1cbe8. Three checks ask more, each seen red
 - phone-reads-pages, the adding page: the settlement's own people (npc cards), seen at 601 before the press, are gone at 390. Its last check before could not
   fail. Red with the settlement's page drawn beside the adding page at a phone's width (9 cards).
 - paper-ends-with-its-text: no paper in the whole document under the Realm's door again; of the home page its own ground alone is asked. Red with the door on
-  paper; the same for the home page is still to be shown.
+  paper; red for the home page with its own ground on paper.
 - top-picture, wholePull: one more pull at the most, and only after a gap. Red after one pull where a pull needs twice its way; with every gap 200 ms it was
   made twice and then red.
 
-STILL RUNNING: the three files whole, twice; then the other files that hold the twenty; then the build and the boot check.
+The proof of this turn, on that tree:
+- The three files whole, 41 cases, twice: 39, with the push hook running beside them, then 41. The two reds are checks this turn did not touch, and each is
+  green six times of six alone: the room under a short page at 1920 by 1080 (60 and 74 px read, 6 px apart allowed), and the return to rest under a second.
+- The other twelve files that hold the twenty: 174 of 174.
+- 41 unit test files on the Compendium, the Library's lines and the Chronicle: 265 of 265. npm run build and scripts/boot-smoke.mjs --dist dist: green.
 
 ## What is next
 
