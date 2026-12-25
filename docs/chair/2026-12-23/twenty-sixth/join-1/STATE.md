@@ -4,6 +4,9 @@
 - PAUSED at 01:40 UTC, 2026-12-25, by the owner's stop (AC-11). THE JOIN IS NOT ENDED: its close has not begun. Nothing runs, nothing is unpushed.
 - In: the forge at f86e58faee, DIAL 7, RUN 14 to 26 with their later cures, CHRONICLE. All of this lane's code (up to 425e194af4) is in
   lane/coherence-2026-12-24 since e04c00436d; what this lane has beyond it is this page and its tools.
+- MY SLIP: the chair's lines of 18:34, 20:11, 20:31 and 23:27 UTC of 2026-12-23 reached me only after the pause. They held RUN 26 until its commit was
+  named, and asked for no further lane and no run of a whole folder. I had joined RUN 18, 20 to 23 and 26, DIAL 7 and CHRONICLE, and run tests/security.
+  RUN 26 at 035cb67f29 was NOT its final form: the chair's tip governs for every file of the reader's face, never this lane.
 - Not joined: DIAL 5 and DIAL 6 (they wait for the forge's last change), the words, everything of 2026-12-24 and 2026-12-25.
 - Last measured here: types 167 of 167, strict types 1113 of 1113; tests/security on this copy, all but the server-log file: no case red, one file
   (enginePostedLists) cannot start before the server's bundle is built. No bundle, build, limit or wide run of the close has been made.
@@ -14,7 +17,7 @@
    20 files of tests/generators.
 2. The registers by their own doors; lint/sourceCitationIntegrity last of all: its tree count rises by one for each new signed record of a recording.
    Open: writerReach (ready for its --rebank with a mark), observedShapeReaders (its re-freeze, with CHRONICLE's five files), presumedThings (ten lines
-   of DIAL 7, thirteen of PLACE), powerOthers' one line, two rows of EM-B3e in docs/implementation/PACKET_MANIFEST.json that name old titles.
+   of DIAL 7, thirteen of PLACE), powerOthers' one line (ruled, FOR THE CHAIR 1), two rows of EM-B3e in docs/implementation/PACKET_MANIFEST.json that name old titles.
 3. npm run build:edge-shared, a commit of its own. Then tests/build/engineBundleReplay, engineTownChange*, the freshness and reproducibility files of
    tests/edgeFunctions, analyticsEventsBundle.freshness, enginePostedLists, e2e/change-settlement.spec.js, and hamperInstitutionWord's two sums.
 4. npm run build, node scripts/boot-smoke.mjs, git checkout -- public/sitemap.xml. The limits ONCE, with old and new beside each: tools/limits.py.txt. It
@@ -133,13 +136,14 @@
 - The four files the chair signs, and presumptionClasses (powerOthers' line).
 
 ## FOR THE CHAIR
-1. NOT BANKED, one class line: powerOthers.js, "They count everything: people, stores, weapons, doors. ..." (goods). AC-7, 5 does not name it.
+1. ANSWERED (15:32 and 18:34 UTC, 2026-12-23): bank it at the close under "after-base: site-verb-2026-12". Not done yet. One class line: powerOthers.js, "They count everything: people, stores, weapons, doors. ..." (goods). AC-7, 5 does not name it.
    Your three rulings of that point are laid (4fcd24027b). It was the braces of the comment, not its quote signs, that misled the scan.
 2. ANSWERED: the spies' fence has its signed row (65446c8327, joined). lint/goldenFreeze is green.
 3. ANSWERED: the log's class of a refused program (9c929c6fca, joined). The test file of the log's lines could not be run by me: this environment
    refuses me the file. The rest of tests/security: 4,922 cases, none red, one skipped (before those two merges); the run of the whole must read that one file.
 4. THE SHAPES. Two reads of true fields had no row (`dossier_edits`, houseWorking.js; `outputs`, admin/usage/pickedNames.js); they are taken apart at
    the door of their function, as townPages/pickedNames.js does. You ruled in AC-7 that they stay so.
+   ANSWERED (18:34 UTC): no rows wanted, they stay as they are.
    AFTER THAT RULING, three more the same way in generators/priorityHelpers.js (the neighbour's type twice, the switch of magic once): old reads with a
    writer, that the scan sees since FORGE SPEED dropped a call with empty settings. Say so if you want rows instead.
 5. THE CLASSES' BASE went 2170 to 2178 for the twelve lines you ruled in; 2177 stand now.
