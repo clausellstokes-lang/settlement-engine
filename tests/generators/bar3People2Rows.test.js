@@ -152,6 +152,18 @@ describe('BAR3-PEOPLE-2 · one debt, a sentence name, the holder\'s honorific, (
       expect([p.dominant, p.flaw]).toEqual([dominant, flaw]);
     });
   }
+  // 2026-12-25, a real fault cured (`nameMaker.js :: romanName`): a Latin noblewoman's whole name is her family's pair, and a claimant to an empty seat was handed a family without asking
+  // whether a woman of the town bears it: the Manor's own lady and her rival were both "Valeria Ursa". The four towns of 840 births where it stood
+  it('no two people of a settlement bear one name, a claimant and the lady of the house among them', () => {
+    const claimants = [];
+    for (const [seed, name] of [['r2s-succession_void-village-48', 'Valeria Ursa'], ['r2s-succession_void-village-157', 'Valeria Ursa'], ['r2s-succession_void-town-171', 'Aemilia Calva'], ['r2r-village-595', 'Postumia Corda']]) {
+      const people = born(seed).npcs.map((/** @type {any} */ n) => [String(n.id), String(n.name)]);
+      claimants.push(...people.filter(([id]) => /^npc_crisis_succession_void_/.test(id)));
+      expect(people.filter(([, n]) => n === name).length, `${seed}: one ${name}`).toBe(1);
+      expect(new Set(people.map(([, n]) => n)).size, `${seed}: as many names as people`).toBe(people.length);
+    }
+    expect(claimants.length, 'two claimants stand in each').toBe(8);
+  });
   it('P7: the table lists only the pools\' own words', () => {
     for (const [temperament, denied] of Object.entries(FLAWS_DENIED_BY_TEMPERAMENT)) {
       expect(NPC_PERSONALITY_TRAITS.positive, temperament).toContain(temperament);
