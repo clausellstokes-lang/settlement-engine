@@ -17,7 +17,7 @@
  * PDF where this chapter never appears — and never a deity name.
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import { ChapterBand, ChapterHeadline, HairRule, Tag } from '../primitives/Dense.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
 import { cap, humanize } from '../lib/format.js';
@@ -281,8 +281,10 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
           engine's treaty table, the exact artifact the vision names) ──────── */}
       {treaties.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>TREATIES</Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>TREATIES</Text>
+          </GroupHead>
           {treaties.map(doc => (
             <View key={doc.pairKey} style={{ marginBottom: 4 }} wrap={false}>
               <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink }}>
@@ -350,8 +352,10 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
             LEGITIMACY), the patron-contest forecast, and the divine mandate. ── */}
       {(livePantheon.length > 1 || cults.length > 0 || contestOdds || mandate) && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Pantheon standings</Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Pantheon standings</Text>
+          </GroupHead>
           {cults.length > 0 && (
             <Line label="Cults:" tone="gold">
               {orderByName(cults, (c) => c.name).map((c, i) => `${i > 0 ? ', ' : ''}${c.name}${c.alignmentAxis ? ` (${c.alignmentAxis})` : ''}`).join('')}
@@ -387,8 +391,10 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
       {/* ── Realm pantheon standings ──────────────────────────────────── */}
       {pantheon.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>REALM PANTHEON</Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>REALM PANTHEON</Text>
+          </GroupHead>
           {pantheon.map(p => (
             <View key={p.id} style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
               <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink, width: 120 }}>{p.name}</Text>
@@ -405,8 +411,10 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
       {/* ── Named realm arcs ──────────────────────────────────────────── */}
       {realmArcs.length > 0 && (
         <View>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Faiths and wars</Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Faiths and wars</Text>
+          </GroupHead>
           {realmArcs.map((arc, i) => (
             <View key={i} style={{ flexDirection: 'row', marginBottom: 2, alignItems: 'flex-start' }}>
               <Text style={{ color: palette.gold, marginRight: 5, fontSize: pt['9.5'] }}>•</Text>
@@ -419,8 +427,10 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
       {/* ── Word from the roads (rumors, pdf-1) ───────────────────────── */}
       {rumors.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Word from the wider realm</Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>Word from the wider realm</Text>
+          </GroupHead>
           {rumors.map(r => (
             <View key={r.id} style={{ marginBottom: 3 }} wrap={false}>
               <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink }}>
@@ -438,8 +448,10 @@ export function FaithWar({ settlement, chapter = null, narrativeMode, vm, stateP
       {/* ── What they believe (belief-divergence, pdf-1) ──────────────── */}
       {beliefs.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>What it believes of its neighbours</Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>What it believes of its neighbours</Text>
+          </GroupHead>
           {beliefs.map((b, i) => (
             <Text key={i} style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4, marginBottom: 2 }}>
               <Text style={{ ...type.body_em, color: palette.ink }}>{b.subject}: </Text>

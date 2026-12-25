@@ -12,7 +12,7 @@ import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { hooksHeadline } from '../lib/headlines.js';
-import { HEADING_AHEAD } from '../primitives/Heading.jsx';
+import { GroupHead, HEADING_AHEAD } from '../primitives/Heading.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { hookText, humanize } from '../lib/format.js';
 import { StateProse } from '../primitives/StateProse.jsx';
@@ -63,8 +63,8 @@ export function PlotHooks({ settlement, chapter = null, narrativeMode, vm, state
         const source = page.id;
         return (
           <Fragment key={`grp-${source}`}>{/* the head stands among the page's own children, so it can move with its first row (row 1471) */}
-            <View
-              minPresenceAhead={HEADING_AHEAD}
+            <GroupHead
+              ahead={roomOfFirstRow(list)}
               style={{
                 marginTop: space.sm,
                 flexDirection: 'row',
@@ -73,10 +73,9 @@ export function PlotHooks({ settlement, chapter = null, narrativeMode, vm, state
                 paddingBottom: 2,
                 borderBottom: `0.5pt solid ${palette.border}`,
               }}
-              wrap={false}
             >
               <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'] }}>{`${page.label} (${list.length})`}</Text>
-            </View>
+            </GroupHead>
             <HookGrid items={list} source={source} printed={printed} />
           </Fragment>
         );
@@ -88,6 +87,17 @@ export function PlotHooks({ settlement, chapter = null, narrativeMode, vm, state
 /** A source with more hooks than half a page holds may break over a page's foot, its row with it. */
 const isLong = (card) => !!card && card.hooks.length > 6;
 
+/** The cards of a group: one source and its hooks. */
+const cardsOf = (items) => groupHooksBySource(items.map((h) => ({ source: h.sourceName, hook: h.hook })));
+
+/** About the height of a group's first row (56 letters a line, 12.2 points a line); a row that may break asks for a heading's room. */
+function roomOfFirstRow(items) {
+  const pair = cardsOf(items).slice(0, 2);
+  if (pair.some(isLong)) return HEADING_AHEAD;
+  const heights = pair.map((card) => 20 + card.hooks.reduce((sum, h) => sum + Math.ceil(hookText(h.hook).length / 56) * 12.2, 0));
+  return Math.max(HEADING_AHEAD, ...heights);
+}
+
 /**
  * HookGrid — 2-col layout for a hook source group. Each cell is one source: its
  * name once, its hooks under it (row 1559), so the reader knows whose hook it is
@@ -95,7 +105,7 @@ const isLong = (card) => !!card && card.hooks.length > 6;
  * (row 1471) unless one of its sources is long.
  */
 function HookGrid({ items, source, printed }) {
-  const cards = groupHooksBySource(items.map((h) => ({ source: h.sourceName, hook: h.hook })));
+  const cards = cardsOf(items);
   const rows = [];
   for (let i = 0; i < cards.length; i += 2) {
     rows.push([cards[i], cards[i + 1] || null]);
