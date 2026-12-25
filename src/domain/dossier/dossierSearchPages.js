@@ -65,8 +65,8 @@ function rumoursOf(view, reader) {
   }));
 }
 
-/** The lists of the Economics page's trade, by the heads the page prints over them. */
-export const TRADE_HEADS = Object.freeze({ exports: 'Exports', imports: 'Imports', local: 'Produced locally', needed: 'Needed, and not brought in', transit: 're-exported transit goods' });
+/** The lists of the Economics page's trade, by the heads the page prints over them; a good of transit by the words of the page's key (deviceChoices.js :: TRANSIT_KEYS). */
+export const TRADE_HEADS = Object.freeze({ exports: 'Exports', imports: 'Imports', local: 'Produced locally', needed: 'Needed, and not brought in', transit: 'Brought in and sold on' });
 const upperFirst = (/** @type {string} */ s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** @param {any} view @param {boolean} reader @returns {PageThing[]} */

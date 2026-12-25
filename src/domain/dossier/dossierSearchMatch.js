@@ -62,7 +62,7 @@ export function escapeRegExp(s) {
 }
 
 /** Words that end in "s" and are no plural, or whose singular is another word. */
-const NOT_PLURAL = new Set(['news', 'officials', 'alms', 'arms', 'goods', 'customs', 'always', 'perhaps', 'series', 'species', 'chess', 'gas', 'has', 'was',
+const NOT_PLURAL = new Set(['news', 'officials', 'supplies', 'alms', 'arms', 'goods', 'customs', 'always', 'perhaps', 'series', 'species', 'chess', 'gas', 'has', 'was',
   'his', 'its', 'yes', 'this', 'thus', 'plus', 'us', 'is', 'as', 'whos', 'baths', 'glass', 'process', 'christmas', 'canvas', 'atlas', 'lens', 'physics', 'politics']);
 /** Plurals of their own, each `[one, many]`. */
 const OWN_PLURALS = /** @type {ReadonlyArray<[string, string]>} */ (Object.freeze([
