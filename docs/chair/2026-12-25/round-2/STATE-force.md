@@ -1,6 +1,6 @@
 # Round 2, force: STATE
 
-Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-2026-12-25 (4edfd825, and with the join 95f4d61c), lane/slips-power-2026-12-25 at 270e81b7 and lane/join-7-2026-12-25 at a8a84699. The list is force.md beside this file.
+Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-2026-12-25 at dbe67cf7, lane/slips-power-2026-12-25 at 270e81b7 and lane/join-7-2026-12-25 at 5a4a0a8f, each its last commit when this was written. The list is force.md beside this file.
 
 ## What stands
 
@@ -20,15 +20,41 @@ Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-20
 
 ## What is next
 
-The sweep tests/domain/coherence/round2Force.test.js, the tests of the touched files against the start commit, the look at a phone's width.
+Nothing of the list. What is left, and why:
+- 10: "does not have to raise anyone" still prints in a revolt of the bound or an insurgency, for the marks the list gives do not name them. One mark more (no crisis: unrest) would close it.
+- 6: in settled country the mark for creatures still reads high where the people are too few, as RULING G22 has it.
+- 1: a small volatile place with a split rule can still print "stretched but standing", which the list allows.
+- 5: the map keeps its own reader of the one crisis (src/components/map is left alone).
+- 7: a mercenary quarter still asks for a hireling hall before it stands (spatialData.js).
 
 ## What is red and why
 
-- Being read now against the start commit.
+Compared by name with the start commit 72c291af. Red there too, and not touched by this lane: bar5SafetyLawBand (b), powerKindNameReads (its two rows: seatState.js, ownLineHolds.js, factionDynamics.js),
+stateProseKernel (the counts of pools by size), worldFactRederive A7, tailTies3Batch1 KEEP (a), tailExportsPdf2Batch2 (one row of coal), groveCircleSixSurfaces, storedHookShown (three).
+Red by a line of slips-defence, green at the start commit: threatAssessmentTwoSurfaces ("Sickness is the weak point: nobody here ..."), houseChosenClausesOnPlayersPage (a gate by the water; what a player reads
+is the house-free line, so nothing hidden is told).
+factLayers.walker, POOLS and READERS: shrink-only lists. This lane adds to POOLS the pools DS-DEF-11 WALLED-STRAINED (force: paid, force: volunteers) and DS-DEF-5 garrison PRESENT (danger coming).
+The proof over the rest of the touched files is being read; what it finds comes here.
+
+Lists and recorded pages this lane moves, left for the chair: presumptionClasses.register.json and presumedThings.widened.register.json, dossier-prose-manifest-golden.json, goldenViewModel's snapshot, the
+voice baselines, generator-golden-master (words of the cards of a force that is not paid).
+
+Set to the new truth, each with its reason beside it: bar5LawBandFloor, bar5SafetyLawBand, defenseStateProseDesk (DS-DEF-8), engineChunkLazy (the path of the stress rank), dossierBarLive, dossierBarOneRow,
+galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRowsTrueUnderBand (one line), beastsGradeOneReader.walker (one row), crisisBlindDossierProse (it can set who is paid).
+
+## The built site
+
+The start commit does not boot: two chunks wait for each other (engine-shared-lazy and coherence-lazy), and scripts/boot-smoke.mjs stops there. vite.config.js now pins src/domain/display/standsToday.js,
+src/domain/display/moodOfPlace.js and src/domain/seat/ownLineHolds.js to the lazy side, beside the leaves already named there, and the rank of the crises is data (src/data/stressPriority.js). The build
+passes, the smoke passes with every chunk begun, and vendorPdfLazy and engineChunkLazy are green over the built pages. Those three files are other lanes' work; not a word of them is changed here.
 
 ## How to run the proof again
 
-npx vitest run tests/domain/coherence
+npx vitest run tests/domain/coherence tests/components/round2ForceLines.test.jsx
+npx vitest run tests/domain/townEdit tests/property/espionageRiderDormancyFence.test.js
+npx vite build, then node scripts/boot-smoke.mjs --dist dist
+
+No draw moves: births made with this lane's lines in the generators and without them are the same to the letter, but for the cured words and one card of military contracts.
 
 ## Lines changed in files that another lane holds
 
