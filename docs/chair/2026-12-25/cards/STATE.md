@@ -9,7 +9,9 @@ function answers for both (`src/generators/power/ownLines.js :: ownLinesToday`, 
 
 - The five commits up to `842fa7229d`: the seat's words, the place on the list, the army, the clergy, armed people, the trades.
 - A birth and a change lay a card by one function: `src/generators/power/cardsToday.js`, asked by `tiesToday.js :: powersAtTheEnd` and by
-  `src/domain/townEdit/powerCards.js`.
+  `src/domain/townEdit/powerCards.js`. The sentences on another power, which a new card takes off first, stand in
+  `src/data/powerPlaceNotes.js`, a leaf the reader's face reads too: a generator that asked the face for them drew the engine's tables onto
+  the first page.
 - A power renamed and named back. The ordinary words some of the forge's lines open with stay through a renaming:
   `src/domain/powerNameMatch.js :: ordinaryOpeningOf`, read by the renaming (`factionRename.js`) and by the guard (`powerNameHeld.js`).
   At the next change a renamed power's card is laid under the forge's name and takes the maker's (`powerCards.js`).
@@ -53,7 +55,9 @@ function answers for both (`src/generators/power/ownLines.js :: ownLinesToday`, 
 
 Compared by the names of the failing tests: `observedShapeReaders.walker`, `ruinFilterRoster.walker`, `samenessHideable.walker`,
 `powerKindNameReads`, `census2dTables`, `seatHolderLines`, `powerEconomyFreshness`, `crisisRenameCascade`, `powerRenameNameWhole`,
-`voicePlan`, `tailCrisisBatch7`, `tailCrisisBatch8`, `defenceTwinLines`, `bar2Places2Rows`, `bar3PlacesRows`, `powersReadTheRosterP31`,
+`voicePlan`, `setQuarrel`, `addPersonOverlay`, `personAttributeConstraint`, `personRenameReachesSentences`, `readersFace.pglite`,
+`pricedHousesUnsaid`, `crisisMovesUnsaid`, `presumedThings.walker`, `presumptionClasses.walker`, `domainAnyCastBaseline`,
+`arcaneClassifierCensus.walker`, `seedLoopTotality.walker`, `tuningRegister.walker` and other walkers of `tests/lint/`, `tailCrisisBatch7`, `tailCrisisBatch8`, `defenceTwinLines`, `bar2Places2Rows`, `bar3PlacesRows`, `powersReadTheRosterP31`,
 `claimsReadInHallForm`, `titleKeyDoor127`, `churchLinesElsewhere`, `powerProseNameInSentences`, and under `tests/generators/power/`:
 `seatNamedAsItSits`, `standingAgainstFigure`, `claimRungsCommanding`.
 
