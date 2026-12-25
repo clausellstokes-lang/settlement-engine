@@ -53,7 +53,7 @@ const PEACE = /** the hooks are peacetime's, and ride on iron bought in */ (/** 
 /** what each re-keyed seed must hold for its row to ask anything, asserted first @type {Record<string, [string, (s: any) => boolean]>} */
 const PREMISE = {
   'r2r-city-115': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
-  'r2r-town-15': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
+  'r2r-town-85': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
   'r2r-town-188': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
   'r2r-city-181': ['peace, iron bought in, no smith stands', (s) => PEACE(s) && !stands(s, /smith/i)],
   'r2r-metropolis-75': ['peace, iron bought in, no smith stands', (s) => PEACE(s) && !stands(s, /smith/i)],
@@ -70,7 +70,8 @@ const FALSE = [
   // r2r-town-2 -> r2r-city-115, the lowest where iron costs double; r2r-town-1 -> r2r-town-188, the lowest where the toll's line stands; r2r-city-181 has more iron
   // than anyone buys and reads that (f9eed3ae9b), and its own line is read on a made price below (no birth of 1,000 without a smith pays double for iron)
   ['r2r-city-115', 'The iron merchants have doubled their price this season, and the smiths', 'Iron costs at least double this season, and tools are being mended with scrap.'], // 20908
-  ['r2r-town-15', 'The smiths are rationing what they have', 'What iron there is will not last long, and after that no tool gets mended.'], // 22079
+  // RE-KEYED 2026-12-25: r2r-town-15 -> -85, why: iron costs no more than usual at -15 and nobody is short of it, so its carts are not late (wantingLines.js); the lowest town with a smith where they are
+  ['r2r-town-85', 'The smiths are rationing what they have', 'What iron there is will not last long, and after that no tool gets mended.'], // 22079
   ['r2r-town-188', 'The smiths blame whoever set it', 'People blame whoever set it, and the tools still need mending.'], // 22080
   ['r2r-city-181', 'The iron merchants have doubled their price this season, and iron for tools', 'Carts of iron keep coming, and there is more of it here than anyone will buy.'], // the twin, same fault
 ];

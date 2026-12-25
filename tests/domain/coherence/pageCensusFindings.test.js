@@ -153,7 +153,8 @@ describe('the rendered-dossier arm: one planted fault per row', () => {
     expect(pageCensusFindings({ tier: 'town', institutions: [{ name: 'Small hospital' }] }, PLANTS.NOHEAL.views).map((f) => f.row)).toEqual(['NOHEAL']);
     // R24-A2: a shortage line beside a printed "Pressured" is coherent (R24a (a)); a price-only grievance beside "Secure" is true
     const fed = (/** @type {string} */ band, /** @type {number} */ gapPct) => ({ tier: 'town', economicState: { foodSecurity: { foodRecord: { band, gapPct, normalImportPct: 20 } } } });
-    expect(pageCensusFindings(fed('secure', 1), PLANTS.FOODSEC.views)).toEqual([]);
+    // since the one threshold of a gap (facts/foodGap.js) "secure" stands up to five parts in a hundred, so the control's gap is over it
+    expect(pageCensusFindings(fed('secure', 6), PLANTS.FOODSEC.views)).toEqual([]);
     expect(pageCensusFindings(fed('pressured', 8), PLANTS.FOODSEC.views)).toEqual([]);
     const price = COMMONER_RESENTMENTS.food.find((l) => l.id === 'F6').text;
     expect(pageCensusFindings(fed('secure', 0), { 'World/Daily Life': [price] })).toEqual([]);

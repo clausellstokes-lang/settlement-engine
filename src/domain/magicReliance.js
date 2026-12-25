@@ -208,6 +208,12 @@ export function foodMagicShare(record) {
   return Number.isFinite(magic) && magic > 0 && Number.isFinite(need) && need > 0 ? magic / need : 0;
 }
 
+/** The share of a need from which a place is said to lean on what meets it: under it, a little of it comes so, and nothing would fail without. */
+export const LEANING_SHARE = 0.05;
+
+/** Whether the place leans on magic for its food, by the size of the provision and not by its presence. @param {unknown} record @returns {boolean} */
+export const foodLeansOnMagic = (record) => foodMagicShare(record) >= LEANING_SHARE;
+
 /** The dependent the food record's provision is, as the census names it (never printed: the dependents are counted). */
 export const FOOD_SUPPLY_DEPENDENT = 'Food supply';
 

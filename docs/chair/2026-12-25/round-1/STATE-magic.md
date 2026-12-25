@@ -1,6 +1,6 @@
 # Round 1, magic: STATE
 
-Lane lane/r1-magic-2026-12-25. lane/join-7-2026-12-25 is merged in at d86fb4d2. The list is magic.md beside this file.
+Lane lane/r1-magic-2026-12-25. lane/join-7-2026-12-25 is merged in at be706a27. The list is magic.md beside this file.
 
 ## What stands
 
@@ -13,7 +13,7 @@ arrival scene takes the next line of its own table.
 | --- | --- | --- |
 | 1. Who works the magic is counted | cured | One person at one house is one caster. A card's own link to its house decides it (magicReliance.js, practisingPeople); the Defence row, the supply of the Magic page and the count all read it. A wizard's tower is "most of" the defence against magic, and nobody counts "a few practitioners". A crime of magic names several only where several work it (src/domain/crimeOfMagic.js), at the birth and at the print. |
 | 2. Who governs magic | cured | Where mages hold the seat, Control is "Guild" and the law one step freer, never forbidden or restricted. In a thorp or a hamlet where nobody works magic, Control is "None" and the law lets it be, unless the faith there hunts magic as heresy: such a hunt is a rule, and the words stay as they were. Both words are derived, so a saved settlement prints them too (magicProfile.js). |
-| 3. One reading of the magic at hand | cured | Availability, the four uses, the visitor's line, the arrival scene, the faith's view and the clergy's prayer ask the one reader. "Integral" needs a weight: 15% of the food or of the income (the only healing of a place is no part of the rule: no field says which house heals without magic, and a hospital may be the faith's); under it the line speaks of the whole place and not of one trade. |
+| 3. One reading of the magic at hand | cured | Availability, the four uses, the visitor's line, the arrival scene, the faith's view and the clergy's prayer ask the one reader. "Integral" needs a weight: 15% of the food or of the income (the only healing of a place is no part of the rule: no field says which house heals without magic, and a hospital may be the faith's); under it the line speaks of the whole place and not of one trade. On the joined copy the economy list says that a place leans on magic for its food from a twentieth of the need; the two marks stand together. |
 | 4. Magic that is possible is not magic at hand | cured | A new fact, `caster` (somebody who is no healer works magic here), is asked by the gaming houses and the outfitter. The line of the learned asks for a tower, a school, a guild of mages or a scribe of spells; a library with a lone hedge wizard beside it is none, since the line calls magic a trained trade. |
 | 5. Magic in the trade of a place with none | cured | By the one reader: a use is said only where something on the record serves it, and "Common" in trade or defence only where somebody works magic. |
 

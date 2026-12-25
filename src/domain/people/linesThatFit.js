@@ -20,7 +20,7 @@
  */
 import {
   HANDLER_TIE_ARCHETYPES, NPC_CRIMINAL_SECRETS_BY_HOLDER, NPC_FACTION_LOYALTY, NPC_FEATURES, REVERSED_TIE,
-  SECRETS_DENIED_BY_TEMPERAMENT, STRESS_ECONOMIC_EFFECTS, tieIndexOf,
+  SECRETS_DENIED_BY_TEMPERAMENT, STRESS_ECONOMIC_EFFECTS, tieIndexOf, votersOf,
 } from '../../data/npcData.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
 import { GOAL_SECRET_REFUSAL_ROWS } from '../../data/people/goalSecretRefusals.js';
@@ -37,10 +37,14 @@ import { isMakersWords } from '../display/makersWords.js';
 import { lineText } from '../facts/drawDeclared.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
-import { isArcaneInstitution } from '../arcaneInstitutionIdentity.js'; import { isPractisingNpc } from '../magicReliance.js'; import { liveInstitutions } from '../institutions/institutionRoster.js';
-import { seatPowerOf } from '../seat/governmentRecord.js';
+import { isArcaneInstitution } from '../arcaneInstitutionIdentity.js'; import { isPractisingNpc } from '../magicReliance.js';
+import { rulingBodyOf } from '../facts/rulingBody.js';
+import { sharesPower } from '../facts/sharedPower.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { seatPowerOf, wayOf } from '../seat/governmentRecord.js';
 import { personShownOf, rulerTitleOn } from '../seat/rulerTitleShown.js';
 import { isEdited } from '../userEdits.js';
+import { wantsThatFit } from './wantsThatFit.js';
 import { bondsOf, secretIsOfHeart } from '../voices/bonds.js';
 import { familyNameOf, headsOldFamily, rootsOf, secretIsPast } from '../voices/roots.js';
 
@@ -62,8 +66,24 @@ function readersOf(s) {
   const memberships = (/** @type {Rec} */ c) => list(c?.memberships);
   const came = (/** @type {Rec} */ c) => { const r = roots.get(String(c?.id)); return r && /^came-(?:grown|young)$/.test(r.kind) ? Number(r.years) : null; };
   const rules = (/** @type {Rec} */ c) => rulerTitleOn(s, c) !== null || (governing !== '' && memberships(c).some((m) => m.power === governing && m.rank === 1));
+  // a vote is cast where a council or an assembly holds the seat; an old record that names no way is asked whether a body rules
+  const way = wayOf(s);
+  const votesHere = way ? way === 'council' || way === 'assembly' : rulingBodyOf(s) === true;
+  /** @type {Map<string, number>} the ties between each two */ const tiesOfPair = new Map();
+  const pairOf = (/** @type {unknown} */ a, /** @type {unknown} */ b) => [String(a), String(b)].sort().join('\u0000');
+  for (const t of list(s.relationships)) tiesOfPair.set(pairOf(t.from, t.to), (tiesOfPair.get(pairOf(t.from, t.to)) || 0) + 1);
   return {
     rules,
+    /** sits where votes are cast: of the power in the seat, and the seat a council or an assembly; null where the card names no power of its own */
+    castsVote: (/** @type {Rec} */ c) => (Array.isArray(c?.memberships) && governing !== '' ? votesHere && memberships(c).some((m) => m.power === governing) : null),
+    /** spends the place's own money; null where the card names no power of its own */
+    holdsPurse: (/** @type {Rec} */ c) => (Array.isArray(c?.memberships) && governing !== '' ? rules(c) : null),
+    /** the two have no other tie */
+    loneTie: (/** @type {Rec} */ a, /** @type {Rec} */ b) => (tiesOfPair.get(pairOf(a?.id, b?.id)) || 0) <= 1,
+    /** of one power, or of one house */
+    together: (/** @type {Rec} */ a, /** @type {Rec} */ b) => sharesPower(a, b) || (a?.institution?.kind === 'house' && b?.institution?.kind === 'house' && a.institution.key === b.institution.key),
+    /** the best place a person holds openly in any power, 1 the first; past every place where they hold none */
+    bestPlace: (/** @type {Rec} */ c) => Math.min(Number.MAX_SAFE_INTEGER, ...memberships(c).filter((m) => m.veiled !== true && typeof m.rank === 'number').map((m) => m.rank)),
     /** came so lately that their card says "not long ago" */
     isNew: (/** @type {Rec} */ c) => { const y = came(c); return y !== null && y <= 2; },
     /** has been here for so many years, as far as the record says */
@@ -100,6 +120,16 @@ const all = (...asks) => (r, s, f) => asks.every((ask) => ask(r, s, f));
 const namesApart = (r, s) => { const [a, b] = [familyNameOf(text(r.name)), familyNameOf(text(s.name))]; return a === '' || a !== b; };
 /** @type {Ask} the power both sit in has somebody above the first of the two */
 const placeAbove = (r, s, f) => !f.rules(r) && !f.rules(s) && list(r.memberships).some((m) => typeof m.rank === 'number' && m.rank > 1 && list(s.memberships).some((n) => n.power === m.power));
+/** @type {Ask} the two stand in no power and no house together */
+const apart = (r, s, f) => !f.together(r, s);
+/** @type {Ask} */
+const loneTie = (r, s, f) => f.loneTie(r, s);
+/** What a card says of one whose word does not hold: how they deal, and what is wrong with them. */
+const BREAKS_WORD = /\busually late\b|misses the date|as little as the deal allows|the least that the bargain requires|turns up late|hard to find afterwards|turns out a little different/;
+const FALSE_BY_NATURE = new Set(['deceitful', 'mendacious', 'dishonest', 'unreliable', 'hypocritical', 'manipulative', 'corrupt']);
+/** The card does not deny that this person keeps their word. @param {Rec} c */
+const keepsWord = (c) => !BREAKS_WORD.test(text(c.presentation?.behaviour)) && !traitWords(c.personality?.flaw).some((/** @type {string} */ w) => FALSE_BY_NATURE.has(w))
+  && !(!/^Knows\b/.test(text(c.secret?.what)) && SECRETS_DENIED_BY_TEMPERAMENT.honest.test(text(c.secret?.what)));
 /** @type {Ask} a place that a person of this place could have been given in the other's stead */
 const placeExpected = (r, s, f) => !f.bornToIt(r) && !f.rules(s) && !f.isNew(s);
 
@@ -116,25 +146,26 @@ export const TIE_LINE_ASKS = Object.freeze({
     4: all(bothLongHere, elder(4)), 5: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 6: all(bothLongHere, elder(4)), 7: all(bothLongHere, elder(4)), 9: all(bothLongHere, elder(4)),
   }),
   old_debt: Object.freeze({
-    1: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 4: bothLongHere, 5: bothLongHere, 6: bothLongHere, 7: all((r, _s, f) => !f.bornToIt(r)), 9: bothLongHere,
+    1: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 4: bothLongHere, 5: bothLongHere, 6: bothLongHere, 7: all((r, _s, f) => !f.bornToIt(r)), 9: all(bothLongHere, (r) => keepsWord(r)),
   }),
   family_complication: Object.freeze({
     0: namesApart,
-    3: all(namesApart, (r, s, f) => !f.knowsBonds(r) || (f.everWed(r) && (yearsBetween(r, s) ?? 0) <= 10)), 4: namesApart,
+    3: all(namesApart, (r, s, f) => !f.knowsBonds(r) || (f.everWed(r) && (yearsBetween(r, s) ?? 0) <= 10)), 4: all(namesApart, apart),
     5: all((r, s, f) => Math.abs(yearsBetween(r, s) ?? 0) <= 18 && (f.fromHere(r) === null || f.fromHere(s) === null || f.fromHere(r) === f.fromHere(s))),
-    6: namesApart, 7: all(bothLongHere, (r, s, f) => f.aged(s, 27) && f.aged(r, 24)),
+    6: namesApart, 7: all(bothLongHere, apart, (r, s, f) => f.aged(s, 27) && f.aged(r, 24)),
   }),
   bitter_history: Object.freeze({
     0: all(bothLongHere, (r, s, f) => f.aged(r, 24) && f.aged(s, 24)), 1: bothLongHere, 2: all(bothLongHere, (r, s, f) => f.aged(r, 40) && f.aged(s, 40)), 5: bothLongHere,
   }),
-  wary_alliance: Object.freeze({ 2: bothLongHere, 5: bothLongHere, 6: all((r, s, f) => !f.rules(r) && !f.rules(s) && r.category !== 'criminal' && s.category !== 'criminal') }),
-  genuine_respect: Object.freeze({ 4: bothLongHere }),
+  mutual_leverage: Object.freeze({ 5: all((r, s) => keepsWord(r) && keepsWord(s)) }),
+  wary_alliance: Object.freeze({ 1: loneTie, 9: loneTie, 2: bothLongHere, 5: bothLongHere, 6: all((r, s, f) => !f.rules(r) && !f.rules(s) && r.category !== 'criminal' && s.category !== 'criminal') }),
+  genuine_respect: Object.freeze({ 2: all((r, s) => keepsWord(r) && keepsWord(s)), 4: bothLongHere, 7: all((_r, s) => keepsWord(s)) }),
   patron_favour: Object.freeze({ 1: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 5: bothLongHere }),
-  elder_counsel: Object.freeze({ 1: all(elder(4), bothLongHere), 4: all((r, _s, f) => !f.isNew(r)) }),
+  elder_counsel: Object.freeze({ 0: all((r) => keepsWord(r)), 1: all(elder(4), bothLongHere), 3: all((r) => keepsWord(r)), 4: all((r, _s, f) => !f.isNew(r)), 7: all((r, s, f) => f.bestPlace(r) < f.bestPlace(s)) }),
   shared_allegiance: Object.freeze({ 4: bothLongHere }),
   precedence_rivals: Object.freeze({ 6: all(placeExpected, placeAbove) }),
   long_acquaintance: Object.freeze({ 0: bothLongHere, 1: all(bothLongHere, (r, s) => Math.abs(yearsBetween(r, s) ?? 0) <= 8), 3: bothLongHere, 4: bothLongHere, 7: bothLongHere }),
-  conscience_counsel: Object.freeze({ 3: bothLongHere, 6: bothLongHere }),
+  conscience_counsel: Object.freeze({ 3: bothLongHere, 4: loneTie, 6: bothLongHere, 7: all((r) => keepsWord(r)) }),
   money_on_account: Object.freeze({ 0: bothLongHere, 3: bothLongHere }),
   mil_crim_corruption: Object.freeze({ 4: bothLongHere }),
   mil_crim_suppression: Object.freeze({ 7: bothLongHere }),
@@ -164,6 +195,9 @@ function tiesThatFit(s, f, facts, narrated) {
   /** @type {Map<string, Set<number>>} */ const used = new Map();
   // the ties the record remembers another kind of (`generators/people/tiesFollow.js`): their line is one that says nothing of a place
   const remembered = new Set(list(s.townPlaces?.ties).map((was) => String(was.id)));
+  /** @type {Map<string, Set<string>>} the lines each person's ties say so far: nobody has one and the same thing happen with two people */ const told = new Map();
+  const toldAt = (/** @type {Rec} */ card, /** @type {string} */ line) => told.get(String(card.id))?.has(line) === true;
+  const tell = (/** @type {Rec} */ card, /** @type {string} */ line) => { const id = String(card.id); told.set(id, (told.get(id) ?? new Set()).add(line)); };
   let moved = false;
   const next = ties.map((/** @type {Rec} */ tie) => {
     const kind = tie && Object.hasOwn(KINDS, String(tie.archetypeKey)) ? KINDS[tie.archetypeKey] : null;
@@ -171,30 +205,36 @@ function tiesThatFit(s, f, facts, narrated) {
     if (!kind || !from || !to || typeof tie.proseVariant !== 'number') return tie;
     const own = (/** @type {string} */ field) => !text(tie[field]) || isMakersWords(s, tie[field]) || isEdited(/** @type {never} */ (tie), field);
     if (own('description') || own('tension')) return tie;
-    const [one, two] = [from, to].map((card) => personShownOf(/** @type {any} */ (s), card));
+    const shown = [from, to].map((card) => personShownOf(/** @type {any} */ (s), card));
+    // what a row asks of the two and cannot read off a card: who casts a vote, and who spends the place's money (`npcData.js`, `votes` and `asks: 'purse'`)
+    const [one, two] = shown.map((card, i) => ({ ...card, castsVote: f.castsVote([from, to][i]), holdsPurse: f.holdsPurse([from, to][i]) }));
     const say = (/** @type {number} */ v) => ({ description: kind.desc(one, two, v, force), tension: kind.tension(one, two, v, force) });
     const key = String(tie.archetypeKey);
     const pool = tiePairPool(kind);
     const stored = Number(tie.proseVariant);
     const at = tieIndexOf(stored) % pool.length;
-    // a mentor is the elder of the two, whichever of them holds the tie
-    const by = key === 'mentor_legacy' ? yearsBetween(from, to) ?? 0 : 0;
-    const turned = Math.abs(by) >= 4 ? (by < 0 ? REVERSED_TIE : 0) : stored - tieIndexOf(stored);
+    // a mentor is the elder of the two, and so is the one whose advice is asked, whichever of them holds the tie
+    const by = key === 'mentor_legacy' || key === 'elder_counsel' ? yearsBetween(from, to) ?? 0 : 0;
+    const turned = Math.abs(by) >= (key === 'elder_counsel' ? 1 : 4) ? (by < 0 ? REVERSED_TIE : 0) : stored - tieIndexOf(stored);
     const [r, t] = kind.desc.ends(from, to, turned);
-    const bears = (/** @type {number} */ i) => (TIE_LINE_ASKS[key]?.[i] ? TIE_LINE_ASKS[key][i](r, t, f) : true);
+    const rowBears = (/** @type {any} */ row) => typeof row?.twin === 'function' || !((row?.votes && votersOf(row, r, t).some((c) => f.castsVote(c) === false || c.category === 'criminal')) || (row?.asks === 'purse' && f.holdsPurse(r) === false));
+    const bears = (/** @type {number} */ i) => (!TIE_LINE_ASKS[key]?.[i] || TIE_LINE_ASKS[key][i](r, t, f)) && [kind.desc, kind.tension].every(({ lines }) => rowBears(lines[i % lines.length]));
+    const fresh = (/** @type {number} */ i) => !toldAt(from, `${key}:${i}`) && !toldAt(to, `${key}:${i}`);
     let index = at;
-    if (!bears(at)) {
+    if (!bears(at) || !fresh(at)) {
       if (!used.has(key)) used.set(key, usedOf(key));
       const taken = /** @type {Set<number>} */ (used.get(key));
       const admitted = (/** @type {number} */ i) => admits(pool[i], facts, { pair: [from, to] });
       const others = Array.from({ length: pool.length - 1 }, (_, k) => (at + 1 + k) % pool.length).filter((i) => pool[i].trust === pool[at].trust && bears(i) && (!remembered.has(String(tie.id)) || (!pool[i].needs.length && !pool[i].excludes.length)));
-      const pick = others.find((i) => !taken.has(i) && admitted(i)) ?? others.find((i) => admitted(i));
+      const pick = others.find((i) => !taken.has(i) && admitted(i)) ?? others.find((i) => fresh(i) && admitted(i)) ?? (bears(at) ? undefined : others.find((i) => admitted(i)));
       if (pick !== undefined) { index = pick; taken.add(pick); }
     }
+    for (const card of [from, to]) tell(card, `${key}:${index}`);
     const variant = turned + index;
     const now = say(variant);
     if (variant !== stored) {
-      if (narrated && (tie.description !== say(stored).description || tie.tension !== say(stored).tension)) return tie;
+      const [a, b] = shown;
+      if (narrated && (tie.description !== kind.desc(a, b, stored, force) || tie.tension !== kind.tension(a, b, stored, force))) return tie;
     } else {
       // the same line; its words are laid anew only where the row has a second saying, or was itself said anew
       const again = (/** @type {'desc' | 'tension'} */ side, /** @type {'description' | 'tension'} */ field) => {
@@ -407,7 +447,9 @@ export function peopleLinesThatFit(settlement, options = {}) {
   const { ties, said } = tiesThatFit(s, f, facts, narrated);
   const features = new Set(s.npcs.map((/** @type {Rec} */ c) => text(c?.physical?.feature)));
   const whole = s.npcs.every((/** @type {unknown} */ c) => c && typeof c === 'object');
-  const npcs = whole ? hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(looksThatFit(c, features), f)) : s.npcs;
+  const fitted = whole ? hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(looksThatFit(c, features), f)) : s.npcs;
+  // last, what each wants, beside the ties as they are said now
+  const npcs = whole ? wantsThatFit(ties === s.relationships ? s : { ...s, relationships: ties }, fitted, facts).map((c, i) => (c === fitted[i] ? c : boundReflexives(c))) : fitted;
   const peopleMoved = npcs.some((/** @type {Rec} */ c, /** @type {number} */ i) => c !== s.npcs[i]);
   /** @type {any} */ let out = s;
   if (peopleMoved || ties !== s.relationships) {

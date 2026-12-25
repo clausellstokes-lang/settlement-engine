@@ -8,7 +8,7 @@
  * EACH GROUND FROM A STORED FACT, NEVER MADE UP: a ground stands only where the record holds its fact, so its pool's
  * lines are never asked where the fact is absent (the one door still asks every line's own nouns, as today).
  *   work        the card's own pools, as before this seat (its house's, or a power's face's)
- *   debt        a `debtor_creditor` tie: `from` owes, `to` is owed (`goalFamilies.js :: TIE_TYPE_TO_GOAL_SUBKIND`)
+ *   debt        a `debtor_creditor` tie: who owes is read as the tie's sentence says it (`data/people/debtorOf.js`)
  *   head        a member, of the head of their first power        members   a head, of one named of their inner circle
  *   tie         a tie by its kind (ally, rival, mentor), the person's own tie first
  *   self        by the family of their temperament                want      by the family of their want
@@ -33,6 +33,7 @@
  * @enforced-by tests/domain/voices/voicesPersonGrounds.test.js
  */
 import { firstRankMembershipOf, membersByRank, powerOrderOf, rankIn } from '../people/membership.js';
+import { debtorOf } from '../../data/people/debtorOf.js';
 import { PERSONALITY_CLUSTER_OF } from '../../data/people/goalFamilies.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { ageLowerOf, familyNameOf, rootsOf } from './roots.js';
@@ -126,7 +127,7 @@ export function personGroundsOf(s, npc, page, work) {
   for (const t of ties.filter((x) => x.type === 'debtor_creditor')) {
     const other = byId.get(str(t.from === id ? t.to : t.from));
     const name = spokenNameOf(other);
-    if (name) { add('debt', t.from === id ? 'person.debt-debtor' : 'person.debt-creditor', { other: name }, str(t.id)); break; }
+    if (name) { add('debt', debtorOf(t, (x) => byId.get(x)) === id ? 'person.debt-debtor' : 'person.debt-creditor', { other: name }, str(t.id)); break; }
   }
   // (2) (3) HEAD AND MEMBERS, in the person's first power
   const first = firstRankMembershipOf(npc, page.order);

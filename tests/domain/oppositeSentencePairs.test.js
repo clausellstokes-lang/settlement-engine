@@ -77,8 +77,9 @@ const MEASURE_SEEDS = ['dz-town-12', 'dz-city-54', 'dz-metropolis-2', 'dz-town-2
 // watched row: CRITICAL v2 prints on dz-thorp-2 (which also draws NO-MARKET v12, ARM 3's head), CRITICAL v3 on dz-thorp-3,
 // GARRISONED v1 on dz-village-7 (the forms probe on b443be64b, /home/user/logs/prose-e2-forms-base.log).
 // RE-KEYED 2026-12-25: dz-metropolis-6 with its food trades PLANTED failing (`FAILING`), why: since ea2fd379b6 (what a place sells and buys) they fail in two of some 6600 births, both besieged
+// RE-KEYED 2026-12-25: dz-metropolis-6 -> dz-city-14, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js), and the line wants the food below secure; the lowest of the family's larger places that is
 const FAILING = ' · food trades failing';
-const CONTROL_SEEDS = [`dz-metropolis-6${FAILING}`, 'dz-metropolis-6', 'dz-thorp-2', 'dz-thorp-3', 'dz-village-7'];
+const CONTROL_SEEDS = [`dz-city-14${FAILING}`, 'dz-metropolis-6', 'dz-thorp-2', 'dz-thorp-3', 'dz-village-7'];
 const SEEDS = [...new Set([...MEASURE_SEEDS, ...CONTROL_SEEDS, ...SIZES.flatMap((size) => Array.from({ length: N }, (_, i) => `dz-${size}-${i}`))])];
 
 /** @type {Map<string, { s: any, texts: string[], drawn: Set<string> }>} */

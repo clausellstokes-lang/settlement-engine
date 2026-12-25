@@ -620,7 +620,7 @@ ALSO LIVE: whatPhrase subject "the granaries running lean during war" [J-LEG-2 d
 2. The reeve has begun measuring the seed {good}, which is the last measure before hunger. `[live, verbatim]` · `requiredSlots: ['seedGood']`
 3. The war eats first and the town eats after; that order is written in the stores. `[live, verbatim]` · `requiredSlots: []`
 4. The campaign continues while the stores remain low. `[live, verbatim]` · `requiredSlots: []`
-5. There is bread enough for the season, and the season is not the question. `[live, verbatim]` · `requiredSlots: ['breadSupply']`
+5. There is food enough for the season, and the season is not the question. `[live, verbatim]` · `requiredSlots: ['breadSupply']`
 6. The reeve carries the granary keys on his own belt now, which he did not last year. `requiredSlots: ['granary']`
 7. There is bread, and there is a queue for it, and the queue is the news. `requiredSlots: ['breadSupply']`
 8. Last year's store is carrying this year's spring, and it reads {band}. `requiredSlots: ['band']`
@@ -1027,7 +1027,7 @@ CADENCE: chronic → floor 8 · live 1 · +7 · AUDIENCE: public
 3. a granary measured more often than it is opened
 4. thin soup and short tempers
 5. the weeks nobody names and everybody counts
-6. travellers advised to carry their own bread through here
+6. travellers advised to carry their own food through here
 7. seed grain looked at longer than it should be
 8. a season that decides how many are here at the next one
 
@@ -1879,7 +1879,7 @@ ALSO LIVE: condition label "Food anchor lost" + gloss [J-LEG-1]
 1. food anchor lost `[fallback, live — byte-identity anchor]`
 2. the mill that fed the town gone
 3. a granary struck from the town's own rolls
-4. bread that has to come from somewhere else now
+4. food that has to come from somewhere else now
 5. a shortage with a single cause
 6. a wheel that has stopped turning
 7. carters sent further for what used to be at hand

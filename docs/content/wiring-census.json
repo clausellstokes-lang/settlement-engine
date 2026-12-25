@@ -2,9 +2,9 @@
   "schema": "wiring-census/1",
   "stamp": {
     "files": {
-      "src/domain/display/stateProse/generalStateProse.js": "c7fb174653ee4b2d1f3590ca1f5b6a429ab782a48a95b711fef442fb39d03c3f",
+      "src/domain/display/stateProse/generalStateProse.js": "679f5b452789223de5b54591bc114180ac56967b107c1a7ba83cbd39bf79d700",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
-      "src/domain/display/stateProse/economyStateProse.js": "cc57a0d0a2106caa03a66fde787f2298aae886a28efd5d5985657b6d0c13bb59",
+      "src/domain/display/stateProse/economyStateProse.js": "85b2265753100269937c00f9c84de43474ec6cc9a149221cf07f62f3fc4a4590",
       "src/domain/display/stateProse/defenseStateProse.js": "27d46158e130699a99ba5c55ac7b374d997d776482c9fad28bd46973c13991e3",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1903
+    "producerIndexFiles": 1907
   },
   "totals": {
     "pools": 861,
