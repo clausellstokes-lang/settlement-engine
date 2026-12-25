@@ -58,7 +58,7 @@ async function settle(page) {
 }
 
 /** Create, Builder mode, as a member, at 1440 x 900. */
-async function openDesigner(page) {
+async function openBuilder(page) {
   await page.addInitScript((a) => {
     if (!sessionStorage.getItem('__echo_init')) {
       sessionStorage.setItem('__echo_init', '1');
@@ -146,7 +146,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
   test.use({ reducedMotion: 'reduce' });
 
   test('(1) from rest, the key paints its letter, the folds and their counts before any group opens; then every group drawn opens with no further act', async ({ page }) => {
-    await openDesigner(page);
+    await openBuilder(page);
     await page.getByRole('textbox', { name: FIELD }).click();
     await settle(page);
     await page.evaluate(startFrames);
@@ -165,7 +165,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
   });
 
   test('(2) a stale text opens nothing: "a" then "b" 80 ms apart, and "b" after "a"\'s groups stand open', async ({ page }) => {
-    await openDesigner(page);
+    await openBuilder(page);
     const field = page.getByRole('textbox', { name: FIELD });
     const cdp = await page.context().newCDPSession(page);
     const key = (k) => { // a real key, sent without waiting on the page
@@ -221,7 +221,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
   // "guild"; SITE-PAGE CREATE U, E-133 point 3 (a), the second reader's probe): in EVERY frame while the field holds a
   // text, every one of them that the frame draws (a group drawn under a text holds a match) stands open.
   test('(3) groups opened by hand that hold a match stand open in every frame while a text stands, past the first letter and back', async ({ page }) => {
-    await openDesigner(page);
+    await openBuilder(page);
     for (const id of ['institutions', 'services', 'trade']) {
       await page.locator(`${SECTION} [data-section-id="${id}"] .sheet-fold-head`).click();
       await settle(page);
@@ -262,7 +262,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
   // arm of the page's own move is retired by that ruling (the head of this file).
   test('(4) what matches is in the window: typed from three depths of a long open list, and never moved where a match stands in it', async ({ page }) => {
     const TEXT = 'temple';
-    await openDesigner(page);
+    await openBuilder(page);
     await page.locator(`${SECTION} [data-section-id="services"] .sheet-fold-head`).click();
     await settle(page);
     await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand all/ }).first().click();

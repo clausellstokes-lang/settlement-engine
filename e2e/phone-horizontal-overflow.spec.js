@@ -490,9 +490,9 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     expect(clean.reachedEnd, reachEndReport('/', clean)).toBe(true);
     expect(clean.under, 'presence control: the landing is clean before the plant').toEqual([]);
     expect(await page.evaluate((attr) => {
-      const a = document.querySelector(`[${attr}] [aria-label="Scroll to top"]`);
+      const a = document.querySelector(`[${attr}] [aria-label="Back to top"]`);
       return !!a && getComputedStyle(a).visibility === 'hidden';
-    }, BOTTOM_NAV_ATTR), 'presence control: at the landing\'s own end the bar\'s "Scroll to top" seat stands hidden').toBe(true);
+    }, BOTTOM_NAV_ATTR), 'presence control: at the landing\'s own end the bar\'s "Back to top" seat stands hidden').toBe(true);
 
     const cleanHeight = clean.reachHeight;
     // A SEPARATE TASK from the plant below, so the scroll event this queues is dispatched
@@ -537,9 +537,9 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     });
 
     const planted = await unreachable(page);
-    // the bar's own "Scroll to top" seat, hidden at the landing's own end and shown at the grown page's end (below)
+    // the bar's own "Back to top" seat, hidden at the landing's own end and shown at the grown page's end (below)
     const arrowShown = await page.evaluate((attr) => {
-      const a = document.querySelector(`[${attr}] [aria-label="Scroll to top"]`);
+      const a = document.querySelector(`[${attr}] [aria-label="Back to top"]`);
       return !!a && getComputedStyle(a).visibility === 'visible';
     }, BOTTOM_NAV_ATTR);
     expect(planted.reachedEnd, reachEndReport('/ (with a late-growing block planted)', planted))
@@ -557,7 +557,7 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     expect(planted.under[0].name).toBe('PLANTED under the bar, after the growth');
     expect(planted.under[0].past, 'the plant sits under the bar by the bar\'s own height')
       .toBe(planted.barHeight);
-    // RE-AIMED (CURES BROWSER 1): on a phone the "Scroll to top" arrow is the bottom bar's last seat (CURES LOOK 1, unit (22)
+    // RE-AIMED (CURES BROWSER 1): on a phone the "Back to top" arrow is the bottom bar's last seat (CURES LOOK 1, unit (22)
     // item 1, the chair's order of 01:18 UTC on 2026-12-16), so it is no longer one of the page's own controls; its arrival
     // at the grown page's end is read from the bar's seat instead, which App.jsx shows at `y > 400`.
     expect(
@@ -567,7 +567,7 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     ).toBe(clean.pageControls + 2);
     expect(
       arrowShown,
-      'the bar\'s "Scroll to top" seat shows at `y > 400` and the landing\'s own end is 281px, so it is hidden at the '
+      'the bar\'s "Back to top" seat shows at `y > 400` and the landing\'s own end is 281px, so it is hidden at the '
       + 'clean measurement and shown once the plant has grown the page past three thousand. Its arrival is itself '
       + 'evidence that the loop came to rest at the GROWN page\'s end and not at the landing\'s own.',
     ).toBe(true);

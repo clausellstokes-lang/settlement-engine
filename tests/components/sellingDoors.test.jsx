@@ -309,6 +309,8 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     // it still stands in the waypoint's label row, beside "THE REALM / CARTOGRAPHER". Was: its hidden marker's text.
     expect(marks(realm)[0].closest('[aria-hidden="true"]')).toBeNull();
     expect(marks(realm)[0].parentElement.parentElement.textContent).toMatch(/^The RealmCartographer/);
+    // The label is the paper's own first line now, no longer a stop on a road above the paper (the owner, 2026-12-25).
+    expect(realm.firstElementChild.firstElementChild.contains(marks(realm)[0]), 'the label opens the paper').toBe(true);
     expect(document.getElementById('sf-realm-title').parentElement.querySelectorAll('[data-under-development-mark]')).toHaveLength(0);
     expect(screen.queryByRole('button', { name: new RegExp(tl('realm.cta')) })).toBeNull();
     expect(screen.queryByText(tl('realm.micro'))).toBeNull();
