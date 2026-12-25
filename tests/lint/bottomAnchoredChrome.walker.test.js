@@ -69,10 +69,11 @@ const BAR_RE = /\baboveBottomNav\(|\bBOTTOM_NAV_H\b/;
 
 /** Lifted sites per file (they compose aboveFooter or FOOTER_INSET). */
 const LIFTED = Object.freeze({
-  // the scroll-button stack (the owner's square arrow). The dossier-claim toast LEFT (the second pass, row 1023): it is a line
+  // the corner's one button, "Back to top": out of App.jsx into its own file (the owner, 2026-12-25; it was the stack of two)
+  'src/components/nav/BackToTop.jsx': 1,
+  // App.jsx's own LEFT with that move. The dossier-claim toast LEFT before it (the second pass, row 1023): it is a line
   // with the site's notices, in the page's flow. The onboarding nudge LEFT (POP-UPS 6, unit
   // (7), S1): the save's slip is said under its control, fixed nowhere.
-  'src/App.jsx': 1,
   // FeedbackWidget.jsx LEFT (POP-UPS 7, unit (5), K1): feedback and support is a page, fixed nowhere.
   'src/components/InterviewPanel.jsx': 1,
   'src/components/map/WorldMapOverlays.jsx': 1,

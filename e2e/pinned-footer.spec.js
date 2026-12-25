@@ -219,7 +219,7 @@ test.describe('the landing: the dark band ends where the floating links band beg
           scrollY: window.scrollY,
           footerTop: f.top,
           heroBottom: h.bottom,
-          cues: hero.querySelectorAll('a[href="#forge"]').length,
+          cues: [...hero.querySelectorAll('a[href="#forge"]')].map((a) => a.getBoundingClientRect().bottom),
           probeInHero: !!probe && hero.contains(probe),
           termsPainted: !!termsHit && terms.contains(termsHit),
           footerPosition: getComputedStyle(footer).position,
@@ -236,9 +236,10 @@ test.describe('the landing: the dark band ends where the floating links band beg
       expect(m.heroBottom - m.footerTop, 'the hero ends at the band top edge').toBeLessThanOrEqual(2);
       expect(m.probeInHero, 'directly above the band is the hero, not the film').toBe(true);
       expect(m.termsPainted, 'the footer\'s Terms link is painted on top, "plain as day"').toBe(true);
-      // THE CUE WENT WITH ITS RULING (CURES BROWSER 1): "Follow the road" is gone, a page leaves out a cue to scroll (T-49 point 5;
-      // the strict pass, ruled line 6; src/components/HomeLanding.jsx). Where it stood above the band, it is now asserted absent.
-      expect(m.cues, 'the cue to scroll is gone from the hero').toBe(0);
+      // RE-AIMED (the owner, 2026-12-25): a cue stands again at the foot of the opening picture, "Scroll down to see Forge"
+      // (components/home/ScrollCue.jsx), whole above the band. Was: none (the strict pass, ruled line 6).
+      expect(m.cues, 'one cue to scroll on the hero').toHaveLength(1);
+      expect(m.cues[0], 'the cue stands above the band').toBeLessThanOrEqual(m.footerTop);
 
       await scrollToY(page, 'max');
       expectWholeFooter(await footerBox(page));
