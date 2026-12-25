@@ -118,7 +118,7 @@ export function shadowOf(s) {
     ? 'Much of the trade here is never taxed, so the duties come in far short and those who pay their dues are undersold by traders who pay none.'
     : bmc >= 15
       ? 'A good part of the trade here goes unrecorded, and merchants who pay their duties and guild fees are undersold by those who do not.'
-      : 'Some petty theft goes on here, and some trading without a licence. It is a nuisance, nothing more.';
+      : 'Some petty theft goes on here, and some trading without a licence.';
   return { bmc, dragDesc, crimChains, scaleNote };
 }
 

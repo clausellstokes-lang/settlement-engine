@@ -177,326 +177,326 @@ function reg(cat, cond, dom, sub) {
 reg('government',GOVERNANCE_FRACTURED,
   { position:  'Holds the seat in name, but fewer people come when called, and some orders go unanswered.',
     goal:      'Get the seat obeyed again before the week is out, or find a quiet way out of it.',
-    constraint:'Cannot mend what is broken without bringing to light the quiet deals that keep the place running now.' },
-  { position:  'Holds an office under a seat that fewer people now obey; the office is only as strong as the seat.',
+    constraint:'Cannot put things right without exposing the private deals that keep the place running.' },
+  { position:  'Holds an office that counts for less now that fewer people obey the seat.',
     goal:      'Keep their office through the collapse without being seen with the failing seat or its rivals.',
-    constraint:'Moving to protect the office looks like a grab; standing still means falling with the seat.' }
+    constraint:'Any move to protect the office looks like a grab for the seat.' }
 );
 reg('government','corruption',
-  { position:  'Holds the seat while criminals pay for favours close to it; some orders that matter are settled elsewhere.',
-    goal:      'Keep the seat running without crossing the people whose payments keep it running.',
+  { position:  'Holds the seat, but criminals pay people close to it, and some of the orders that matter are decided elsewhere.',
+    goal:      'Keep the seat running and stay on good terms with the criminals who pay for it.',
     constraint:'Cannot move against the criminals without cutting off the payments the seat now runs on.' },
-  { position:  'Holds an office among officials who take bribes; not one of the takers, but working beside them.',
+  { position:  'Holds an office, takes no bribes, and works beside officials who do.',
     goal:      'Show their own books are clean while the people above them take payments.',
     constraint:'Any honest inquiry needs the help of officials who are themselves on the take.' }
 );
 reg('government','food_crisis',
-  { position:  'Holds the seat while the food runs short; how the hunger ends will decide whether the seat is kept.',
-    goal:      'Get food to every door before a rival for the seat does it first.',
-    constraint:'Cannot hand out food that is not there, and cannot say how short it is without frightening people further.' },
+  { position:  'Holds the seat, but may not keep it if the food stays short.',
+    goal:      'Get food to every door before a rival for the seat does.',
+    constraint:'Cannot say how little food is left without frightening people even more.' },
   { position:  'Holds an office that is blamed for the shortage but has little say over the food.',
     goal:      'Be seen handing out what little there is, and let the blame for the rest go upward.',
-    constraint:'Being seen to work hard while the food stays short only spreads the blame.' }
+    constraint:'However hard it works, the office is blamed for as long as the food is short.' }
 );
 reg('government','economic_stress',
-  { position:  'Holds the seat while money is short, and people judge the seat by what it can no longer pay for.',
+  { position:  'Holds the seat, and is blamed for everything it can no longer pay for.',
     goal:      'Win the people back with things that cost nothing: fair hearings and quick answers.',
-    constraint:'Cannot pay for the repairs and relief people want without coin the place does not have.' },
+    constraint:'There is no coin for the repairs and relief that people are asking for.' },
   { position:  'Holds an office whose purse shrinks with everyone else\'s.',
     goal:      'Become the one person who signs off on every coin the seat still spends.',
-    constraint:'Every office is after the same few coins; making this one needed means taking from the others.' }
+    constraint:'Every office is after the same few coins, so whatever this one gets, another loses.' }
 );
 reg('government','contested',
-  { position:  'Holds the seat, but many doubt its right to it, and the doubt has not gone away.',
-    goal:      'Win the doubters back before their doubt hardens into refusal.',
-    constraint:'Every hard move gives the doubters a new reason; every delay lets the doubt grow.' },
+  { position:  'Holds the seat, though many still doubt its right to rule.',
+    goal:      'Win the doubters back before they start refusing orders.',
+    constraint:'Any harsh order gives the doubters another reason to refuse.' },
   { position:  'Holds an office that hangs on a seat many people doubt.',
-    goal:      'Keep their office out of the arguments over the seat until it is plain which way people lean.',
-    constraint:'Keeping quiet keeps the office safe today and earns no credit with the seat or with its doubters.' }
+    goal:      'Say nothing about the seat until people have made up their minds.',
+    constraint:'Neither the seat nor its doubters will give any thanks for keeping quiet.' }
 );
 reg('government','stable',
-  { tags: CALM_ONLY, position:  'Holds the seat, and people accept it; there is room to act, not just to hold on.',
-    goal:      "Find and mend the seat's weak spot before a rival finds it first.", // W3 POW (the owner's style law of 2026-11-07; STYLE-AUDIT #211): the CLAIMS 'current stability' row re-anchored
-    constraint:'With nothing pressing, it is hard to win support for mending the weak spots before they break.' },
-  { tags: CALM_ONLY, position:  'Holds an office that runs from day to day, with no crisis to answer.',
+  { tags: CALM_ONLY, position:  'Holds the seat, and people accept it.',
+    goal:      "Find and mend the seat's weak spot before a rival finds it.", // W3 POW (the owner's style law of 2026-11-07; STYLE-AUDIT #211): the CLAIMS 'current stability' row re-anchored
+    constraint:'Few will support mending what has not broken yet.' },
+  { tags: CALM_ONLY, position:  'Holds an office that runs from day to day without trouble.',
     goal:      'Do every task the seat hands them so well that the seat cannot do without them.',
-    constraint:'Good work is expected and goes unnoticed; a mistake is remembered.' }
+    constraint:'Nobody notices the work until something goes wrong.' }
 );
 
 // ── military ──────────────────────────────────────────────────────────────────
 // SW-6 second seat (B10(b)): the armed seat-holders in plain words, the machinery struck; the goals untouched.
 reg('military',GOVERNANCE_FRACTURED,
-  { position:  'Commands those under arms while the seat loses its hold; whoever gives the orders next will want them.',
+  { position:  'Commands those under arms, and whoever holds the seat next will want them.',
     goal:      'Keep the people under their command together, whoever ends up giving the orders.',
     constraint:'Cannot step in to keep order without taking a side in the fight over the seat.' },
   { position:  'Leads a squad that now takes orders from more than one master.',
-    goal:      'Stop any power buying their squad away from them while the seat is broken.',
+    goal:      'Stop any power buying their squad away from them.',
     constraint:'Keeping the squad in hand takes quiet favours that no one can be told about.' }
 );
 reg('military','corruption',
-  { position:  'Commands those under arms while criminals pay some of the people in their ranks.',
+  { position:  'Commands those under arms, some of whom are paid by criminals.',
     goal:      'Find out which of their own officers are on the take, before the payers notice.',
     constraint:'Anyone sent to look into the payments is offered the same coin.' },
   { position:  'Leads a squad in a force where some officers are known to take bribes.',
-    goal:      'Keep their own hands clean without catching the eye of the bribers or the inquiry.',
-    constraint:'Going along too easily or pushing back too hard both draw notice the squad cannot afford.' }
+    goal:      'Take no bribes, and stay out of sight of the bribers and the inquiry.',
+    constraint:'Refusing a bribe gets the squad noticed, and so does taking one.' }
 );
 reg('military','food_crisis',
-  { position:  'Keeps order while the food runs short, when hungry crowds are quickest to riot.',
+  { position:  'Keeps order while the food runs short and any crowd may riot.',
     goal:      'Keep the hungry from rioting without striking anyone the crowd will remember.',
-    constraint:'Enough force to stop a riot can be enough to start the next, and nobody knows beforehand how much is too much.' },
+    constraint:'Stopping one riot by force could start the next.' },
   { position:  'Leads a squad that keeps order among people who are going hungry.',
-    goal:      'Hold their patch quiet with too few hands, and start no fight they cannot finish.',
+    goal:      'Hold their patch quiet with too few hands and without a fight.',
     constraint:'Has too few hands for the work, and is judged as though it had enough.' }
 );
 reg('military','economic_stress',
-  { position:  'Keeps order while money is short, when trouble grows and the pay for stopping it shrinks.',
+  { position:  'Keeps order on less pay than before, and there is more trouble to stop.',
     goal:      'Be seen enough to stop trouble, and not so much that people start to hate them.',
-    constraint:'The same lack of coin that stirs the trouble cuts the pay of those sent to stop it.' },
+    constraint:'Cannot ask much of people whose pay has been cut.' },
   { position:  'Leads a squad that is short of pay, gear and hands.',
     goal:      'Hide how short of pay and gear their squad has become before someone tests it.',
-    constraint:'If anyone sees how thin the squad has worn, they will test it.' }
+    constraint:'Cannot ask for help without showing how thin the squad has worn.' }
 );
 reg('military','contested',
-  { position:  'Commands those under arms while many doubt the seat\'s right, and both the seat and its doubters watch where they stand.',
+  { position:  'Commands those under arms, and both the seat and its doubters want to know whose side they are on.',
     goal:      'Keep everyone under their command out of the arguments over the seat until they are settled.',
-    constraint:'Keeping those under arms out of it takes quiet work that cannot be owned in public.' },
-  { position:  'Leads a squad whose members are split over whether the seat deserves obeying.',
+    constraint:'Cannot admit in public how hard it is to keep those under arms out of it.' },
+  { position:  'Leads a squad that cannot agree whether the seat should be obeyed.',
     goal:      'Stop their squad splitting into two camps over the seat.',
-    constraint:'Some of the squad have loyalties of their own, and they do not all point the same way.' }
+    constraint:'Some of the squad have loyalties of their own.' }
 );
 reg('military','stable',
-  { tags: CALM_ONLY, position:  'Commands those under arms in quiet times; the work is keeping trouble from starting.',
+  { tags: CALM_ONLY, position:  'Commands those under arms, whose work is keeping trouble from starting.',
     goal:      'Keep the drills, the patrols and the pay going, and the old hands in charge of them.',
-    constraint:'It is hard to win the coin and the say that would be needed if worse trouble came.' }, // BAR2-PEOPLE (PP7): no 'nothing threatening' beside a constant monster threat (15 of 74 towns)
-  { tags: CALM_ONLY, position:  'Leads a squad in quiet times, where the work is routine and the risks are low.',
+    constraint:'Cannot get the coin or the say that worse trouble would call for.' }, // BAR2-PEOPLE (PP7): no 'nothing threatening' beside a constant monster threat (15 of 74 towns)
+  { tags: CALM_ONLY, position:  'Leads a squad on routine work in quiet times.',
     goal:      'Get their squad noticed for doing the dull work well, and earn a patron by it.',
-    constraint:'Steady work earns no notice; getting ahead takes a crisis or a patron.' }
+    constraint:'Nobody gets ahead here without a crisis or a patron.' }
 );
 
 // ── economy / crafts ──────────────────────────────────────────────────────────
 for (const cat of ['economy','crafts']) {
 // SW-6 second seat (B10(b)): the trade's seat-holders in plain words, the machinery struck; the goals untouched.
 reg(cat,GOVERNANCE_FRACTURED,
-  { position:  'Heads the leading house in the trade while the seat fails; deals still get done where orders do not.',
+  { position:  'Heads the leading house in the trade, and still does business though the seat is failing.',
     goal:      'Get their trade\'s new freedoms written down before whoever takes the seat next takes them back.',
-    constraint:'Taking new freedoms too openly makes whoever next holds the seat see the house as a threat.' },
+    constraint:'The house will look like a threat if it takes its new freedoms too openly.' },
   { position:  'Runs a smaller house behind the leading one in the trade while the seat fails.',
     goal:      'Take customers from the biggest house in the trade while the seat is too weak to care.',
-    constraint:'The disorder that lets the house get ahead can just as quickly knock it back.' }
+    constraint:'Whatever the house wins in the disorder it can lose again just as fast.' }
 );
 reg(cat,'corruption',
-  { position:  'Heads the leading house in the trade where criminals have deals with those who keep order; honest and protected business are hard to tell apart.',
+  { position:  'Heads the leading house in a trade where honest business and protected business are hard to tell apart.',
     goal:      'Keep trading without paying the gangs, and without needing their protection either.',
-    constraint:'Some of the trade\'s own dealings lean on the same bought officials it must keep clear of.' },
+    constraint:'Some of the trade\'s own deals depend on bought officials too.' },
   { position:  'Runs a smaller house in a trade where many pay the criminals to be left alone.',
     goal:      'Be known as the honest dealer without the crooks deciding to make an example of them.',
-    constraint:'Standing apart from the crooked dealing draws the crooks\' eye; going along makes it everyone\'s habit.' }
+    constraint:'The crooks soon notice a house that keeps apart from them.' }
 );
 reg(cat,'food_crisis',
-  { position:  'Heads the leading house in the trade while food is short; what it sells, and to whom, is now watched.',
-    goal:      'Sell what food they hold at a price nobody will hold against them after the shortage.',
-    constraint:'Every price it sets during the shortage is taken as a side chosen, whatever was meant.' },
-  { position:  'Runs a smaller house in the trade while food is short, with no hand in who gets the food.',
-    goal:      'Find something else to sell while the food runs short and the big dealers hold it.',
-    constraint:'What can be sold now depends on what the shortage has pushed aside, and that can change overnight.' }
+  { position:  'Heads the leading house in the trade. While food is short, people watch what it sells and to whom.',
+    goal:      'Sell the food they have at a price nobody will resent after the shortage.',
+    constraint:'Whatever price it sets during the shortage, people think it has taken a side.' },
+  { position:  'Runs a smaller house in the trade, and has no say in who gets the food.',
+    goal:      'Find something else to sell while the big dealers hold what food there is.',
+    constraint:'What people will still buy in a shortage can change overnight.' }
 );
 reg(cat,'economic_stress',
-  { position:  'Heads the leading house in the trade while money is short; it holds on, but does not grow.',
-    goal:      'Work out which buyers will still pay next year, and drop the rest before they drag them down.',
-    constraint:'Keeping the best buyers means dropping others in plain view, and rivals notice the gaps.' },
-  { position:  'Runs a smaller house while money is short and the bigger houses take more of the trade.',
+  { position:  'Heads the leading house in the trade, which has stopped growing now that money is short.',
+    goal:      'Work out which buyers will still pay next year, and drop the rest.',
+    constraint:'Rivals notice every buyer the house drops.' },
+  { position:  'Runs a smaller house, and is losing trade to the bigger ones.',
     goal:      'Find the small trade the big houses will not bother to fight them for.',
     constraint:'The work the big houses leave alone is the work that pays least.' }
 );
 reg(cat,'contested',
-  { position:  'Heads the leading house in the trade while many doubt the seat\'s right; whatever the seat does next can make or break it.',
+  { position:  'Heads the leading house in the trade. Many doubt the seat\'s right, but it could still make or ruin the house.',
     goal:      'Lend to the seat and to its doubters alike, so whoever wins the argument owes them.',
-    constraint:'Keeping friends on both sides means neither side fully trusts the house.' },
-  { position:  'Runs a smaller house that sells to the seat\'s people and to its doubters alike.',
-    goal:      'Keep selling to every power without any of them treating their goods as its own.',
+    constraint:'The house has friends on both sides, and neither fully trusts it.' },
+  { position:  'Runs a smaller house that sells to the seat\'s people and to those who doubt it.',
+    goal:      'Keep selling to every power without belonging to any of them.',
     constraint:'To both sides, staying out of it looks like fear or scheming.' }
 );
 reg(cat,'stable',
-  { tags: CALM_ONLY, position:  'Heads the leading house in the trade in quiet times; its hold is secure and its say is real.',
-    goal:      'Turn their hold on the trade into a charter, a seat at the table, or a monopoly.',
-    constraint:'Every new privilege it gathers in plain sight draws the eye of the seat and of its rivals.' },
-  { tags: CALM_ONLY, position:  'Runs a smaller house behind the leading one in quiet times.',
+  { tags: CALM_ONLY, position:  'Heads the leading house in the trade in quiet times, with a secure hold and a real say.',
+    goal:      'Turn their hold on the trade into a charter, a monopoly or a say in how the place is run.',
+    constraint:'The seat notices every new privilege the house gains, and so do its rivals.' },
+  { tags: CALM_ONLY, position:  'Runs a smaller house behind the leading one.',
     goal:      'Win more custom without treading on the biggest house in the trade.',
-    constraint:'Growing into the leading house\'s trade invites a reply; staying out of it means staying small.' }
+    constraint:'The leading house will not let a smaller one grow into its trade.' }
 );
 }
 
 // ── religious ─────────────────────────────────────────────────────────────────
 // SW-6 second seat (B10(b)): the faith's seat-holders in plain words, the machinery struck; the goals untouched.
 reg('religious',GOVERNANCE_FRACTURED,
-  { position:  'Leads the faith while the seat fails, and people bring it the quarrels the seat no longer settles.',
+  { position:  'Leads the faith. People bring it the quarrels that the seat no longer settles.',
     goal:      'Settle the disputes the seat has stopped settling, in the faith\'s name, and keep doing it afterwards.',
-    constraint:'Whatever the faith takes on now, whoever next holds the seat firmly may resent and take back.' },
-  { position:  'Serves the faith under its leaders while the seat fails around them.',
-    goal:      'Keep marrying, burying and comforting their flock while the seat fails around them.',
-    constraint:'The flock\'s trust is easy to earn now, but it buys no say once someone holds the seat firmly again.' }
+    constraint:'The next holder of the seat may want these duties back.' },
+  { position:  'Serves the faith under its leaders, whatever becomes of the seat.',
+    goal:      'Go on marrying, burying and comforting their flock, seat or no seat.',
+    constraint:'Has the flock\'s trust, but no say once someone holds the seat firmly again.' }
 );
 reg('religious','corruption',
-  { position:  'Leads the faith among officials who take bribes; its good name rests on keeping clear of them.',
-    goal:      'Keep the faith\'s name clean while every other office in the place takes payments.',
-    constraint:'The faith still needs those same officials for its lands and its rights, so it cannot cut them off.' },
+  { position:  'Leads the faith, whose good name depends on keeping clear of bribed officials.',
+    goal:      'Make sure no one can say the faith takes payments like every other office.',
+    constraint:'Still needs those same officials for the faith\'s lands and rights.' },
   { position:  'Serves the faith among people who know their officials take bribes.',
-    goal:      'Earn their flock\'s trust face to face, so it outlasts their trust in the crooked seat.',
-    constraint:'Trust won by standing against the crooked officials can fade once honest ones return.' }
+    goal:      'Earn the trust that people no longer give the crooked seat.',
+    constraint:'People may trust the faith less again once the officials are honest.' }
 );
 reg('religious','food_crisis',
-  { position:  'Leads the faith while the food runs short, and its alms are among the few things holding people together.',
+  { position:  'Leads the faith, whose alms people cannot do without while food is short.',
     goal:      'Feed the hungry from the faith\'s stores, and make sure everyone knows who fed them.',
-    constraint:'The faith\'s stores will run out; feeding its own first, or for show, would be a scandal remembered long after the hunger.' },
-  { position:  'Serves the faith with little of its own to give while the food runs short.',
-    goal:      'Get their own flock a share of whatever relief there is, and be thanked for it.',
-    constraint:'Its standing rests on the relief it passes on; if the relief fails, the blame falls on it too.' }
+    constraint:'The faith\'s stores will run out, and people will see who was fed first.' },
+  { position:  'Serves the faith, and has little of its own to give the hungry.',
+    goal:      'Get their own flock a share of whatever relief there is.',
+    constraint:'Will be blamed too if the relief fails.' }
 );
 reg('religious','economic_stress',
-  { position:  'Leads the faith while money is short; its lands and alms are both a help and a target.',
+  { position:  'Leads the faith, and has lands and alms that others would like to have.',
     goal:      'Keep the faith\'s lands and coin intact without looking rich while the people go short.',
-    constraint:'Anything it does to guard its own wealth while people go short is seen by all.' },
+    constraint:'People who go short can see what the faith still owns.' },
   { position:  'Serves the faith on shrinking alms while money is short.',
     goal:      'Keep their small charge going on half the alms and none of the help.',
-    constraint:'With less to give, there is less reason for the post to exist.' }
+    constraint:'With so little to give, the post may not last.' }
 );
 reg('religious','contested',
-  { position:  'Leads the faith while many doubt the seat\'s right, and the seat wants its blessing.',
+  { position:  'Leads the faith. The seat wants its blessing now that many doubt the seat\'s right.',
     goal:      'Give the seat no blessing until it is plain the people will stand behind it.',
-    constraint:'The longer it waits to bless the seat, the less the blessing will be worth.' },
+    constraint:'A blessing that comes late will not be worth much.' },
   { position:  'Serves the faith under its leaders while many doubt the seat\'s right.',
     goal:      'Follow their superiors\' word on the seat, and be seen to have waited for it.',
-    constraint:'Following the leaders\' choice means setting aside one\'s own judgement, and paying for it whether they chose well or not.' }
+    constraint:'Must follow the leaders\' choice, right or wrong.' }
 );
 reg('religious','stable',
-  { tags: CALM_ONLY, position:  'Leads the faith in quiet times, whatever it thinks of the seat beside it.', // BAR2-PEOPLE (PP7): no peace with the seat the faith may contest (20 of 75 towns)
-    goal:      'Keep the faith at every naming, wedding and burial, and out of the seat\'s quarrels.',
-    constraint:'With nothing pressing, it is easy to grow comfortable and hard to argue for growing.' },
-  { tags: CALM_ONLY, position:  'Serves the faith under its leaders in quiet times.',
+  { tags: CALM_ONLY, position:  'Leads the faith here, whether or not it agrees with the seat.', // BAR2-PEOPLE (PP7): no peace with the seat the faith may contest (20 of 75 towns)
+    goal:      'See to every naming, wedding and burial, and stay out of the seat\'s quarrels.',
+    constraint:'The faithful are comfortable and hard to stir.' },
+  { tags: CALM_ONLY, position:  'Serves the faith under its leaders.',
     goal:      'Serve their flock so faithfully that their superiors cannot pass them over again.',
-    constraint:'Doing the work well, the leaders\' way, goes unnoticed; doing it another way brings trouble.' }
+    constraint:'Gets into trouble for doing the work any way but the leaders\'.' }
 );
 
 // ── criminal ──────────────────────────────────────────────────────────────────
 // SW-6 second seat (B10(b)): the crews' seat-holders in plain words, the machinery struck; the goals untouched.
 reg('criminal',GOVERNANCE_FRACTURED,
-  { position:  'Heads the leading crew while the seat fails; whatever the seat stops watching is there to take.',
+  { position:  'Heads the leading crew, which has little to fear from the failing seat.',
     goal:      'Take over whatever the seat has stopped watching, and dig in before it recovers.',
-    constraint:'Growing too openly now may make the crew the first thing a recovered seat goes after.' },
+    constraint:'Once the seat recovers, the crew that has grown most will be the first it goes after.' },
   { position:  'Holds a place under the crew\'s boss while the seat fails.',
     goal:      'Climb over the boss\'s other lieutenants while nobody is enforcing anything.',
-    constraint:'Climbing means being worth more to the boss or being more of a danger, and the boss can see both.' }
+    constraint:'The boss keeps an eye on anyone who climbs too fast.' }
 );
 reg('criminal','corruption',
-  { position:  'Heads the crew that has bought some of those who keep order, and works freely while they stay bought.',
+  { position:  'Heads the crew that has bought some of those who keep order.',
     goal:      'Keep the bribed officials paid and quiet, and keep proof of every payment in case they turn.',
-    constraint:'Too many people know about the payments; they hold the crew as much as they shield it.' },
-  { position:  'Holds a place in a crew that has bought protection, without having arranged it.',
+    constraint:'Too many people know about the payments.' },
+  { position:  'Holds a place in a crew that has bought protection, but had no part in arranging it.',
     goal:      'Use the bought protection while it lasts, and have a way out when it ends.',
-    constraint:'Living off the bought protection while keeping clear of it is a balance the crew may not allow.' }
+    constraint:'The crew may not let anyone live off the protection and keep clear of how it was bought.' }
 );
 reg('criminal','food_crisis',
-  { position:  'Heads the crew that moves goods on the side while food is short, and the shortage pays well.',
+  { position:  'Heads the crew that moves goods on the side, and the shortage pays well.',
     goal:      'Sell food on the side at hungry prices, without becoming the face of the shortage.',
-    constraint:'Open profit from the hunger makes the crew a target even the bought officials cannot ignore.' },
+    constraint:'If the crew profits too openly from the hunger, even bought officials will have to act.' },
   { position:  'Holds a place in a crew that is moving into the black-market food trade.',
     goal:      'Get a cut of the black-market food before the boss shuts everyone else out.',
-    constraint:'A share of it means offering the boss something needed, or taking a small part and no say later.' }
+    constraint:'The boss gives no share to anyone who brings nothing.' }
 );
 reg('criminal','economic_stress',
-  { position:  'Heads the crew while money is short, and desperate people are easy to recruit and use.',
+  { position:  'Heads the crew at a time when desperate people are easy to recruit.',
     goal:      'Sign up the desperate while they are cheap, and keep them once times get better.',
-    constraint:'A crew built on desperation shrinks when times get better.' },
+    constraint:'Many of the new people will leave when times get better.' },
   { position:  'Holds a place in a crew while money is short.',
-    goal:      'Make themselves worth keeping to the crew for reasons that will survive good times.',
-    constraint:'Staying worth keeping means showing a value that will last, which is hard to show in the middle of hard times.' }
+    goal:      'Make themselves worth keeping, so the crew does not drop them when times get better.',
+    constraint:'Hard times leave few chances to show what one is worth.' }
 );
 reg('criminal','contested',
-  { position:  'Heads the crew while many doubt the seat\'s right and those who keep order look elsewhere.',
+  { position:  'Heads the crew while those who keep order are busy with the doubts about the seat.',
     goal:      'Move into new rackets while the seat is busy holding on to its own people.',
-    constraint:'The seat may turn on the crew to show it can still keep order, so today\'s freedom could end without warning.' },
+    constraint:'The seat may turn on the crew at any time to show that it can still keep order.' },
   { position:  'Holds a place in a crew that is pushing into new ground while the seat is in doubt.',
     goal:      'Grab their own share of the crew\'s new ground, so they keep it if the push fails.',
-    constraint:'Ground taken in a push that fails is the first to be lost when the crew pulls back.' }
+    constraint:'If the push fails, the new ground is the first the crew will give up.' }
 );
 reg('criminal','stable',
-  { tags: CALM_ONLY, position:  'Heads the crew in quiet times, working only where those who keep order choose not to look.',
-    goal:      'Keep the rackets small and steady enough that the law never bothers to look.',
-    constraint:'Staying just under notice for too long draws the eye of anyone who looks for exactly that.' },
-  { tags: CALM_ONLY, position:  'Holds a place in a crew in quiet times, with order well kept around it.',
+  { tags: CALM_ONLY, position:  'Heads the crew, which works only where those who keep order choose not to look.',
+    goal:      'Keep the rackets small and steady, so that the law never takes an interest.',
+    constraint:'A crew that is never caught makes some people curious.' },
+  { tags: CALM_ONLY, position:  'Holds a place in a crew that must be careful, since order is well kept.',
     goal:      'Prove to the boss they can be trusted with more, without the law learning their name.',
-    constraint:'Getting ahead in the crew means showing what one can do, and showing it is how one gets noticed.' }
+    constraint:'Cannot show the boss much without being noticed by the law.' }
 );
 
 // ── magic ─────────────────────────────────────────────────────────────────────
 // SW-6 second seat (B10(b)): the casters' seat-holders in plain words, the machinery struck; the goals untouched.
 reg('magic',GOVERNANCE_FRACTURED,
-  { position:  'Heads the casters while the seat fails; if the seat needs their spells, it now owes them.',
-    goal:      'Turn every favour the seat now begs of their spells into a right it cannot take back.',
-    constraint:'Rights won from a weak seat are the first a recovered seat takes back.' },
+  { position:  'Heads the casters, whose spells the failing seat now has to ask for.',
+    goal:      'Make the seat pay for their spells with rights it cannot take back.',
+    constraint:'Rights granted by a weak seat may not last.' },
   { position:  'Works spells under the senior casters while the seat fails.',
-    goal:      'Keep working spells for anyone who pays while refusing to be counted on any side.',
-    constraint:'Staying on no side while everyone suffers is hard to do without looking like a calculation.' }
+    goal:      'Work spells for anyone who pays, and be counted on no side.',
+    constraint:'A caster who takes no side looks cold while others suffer.' }
 );
 reg('magic','corruption',
-  { position:  'Heads the casters among bribe-taking officials, where spells that hide things buy favour and debt.',
-    goal:      'Stop casting concealments for the crooks before the crooks own them outright.',
-    constraint:'Once their spells have hidden someone\'s dealings, getting free of those people is hard.' },
+  { position:  'Heads the casters, who win favours from crooked officials with spells that hide things.',
+    goal:      'Stop casting spells that hide the crooks\' dealings, while they still can.',
+    constraint:'Those whose dealings they have hidden will not let them go.' },
   { position:  'Works spells under the senior casters, among officials who take bribes.',
-    goal:      'Take the spellwork their seniors turn down, and ask no questions about why it was refused.',
-    constraint:'The work the seniors turn down is often turned down for a reason.' }
+    goal:      'Take the spellwork their seniors turn down, and ask no questions.',
+    constraint:'The seniors usually have a reason for turning work down.' }
 );
 reg('magic','food_crisis',
-  { position:  'Heads the casters while food is short, and any spell that grows or keeps food is suddenly worth a great deal.',
-    goal:      'Save what food magic can save, and make the seat pay for it in rights.',
-    constraint:'People fed by spells once will expect it again, and it cannot go on for ever.' },
+  { position:  'Heads the casters at a time when any spell that grows or keeps food is worth a great deal.',
+    goal:      'Save what food magic can save, in return for rights from the seat.',
+    constraint:'People fed by spells once will expect it again.' },
   { position:  'Works spells that could help with the shortage, but cannot use them without the seniors\' leave.',
-    goal:      'Offer their spells for the shortage through their seniors, and see their own name on it.',
-    constraint:'Helping through the seniors limits both what the help can do and who gets the credit.' }
+    goal:      'Offer their spells against the shortage without letting their seniors take the credit.',
+    constraint:'The seniors decide which spells are used, and take the credit.' }
 );
 reg('magic','economic_stress',
-  { position:  'Heads the casters while money is short, and spellwork is among the first things people stop paying for.',
-    goal:      'Work out which spells people will still pay for when the coin runs short, and keep those.',
-    constraint:'Proving the spells are needed may mean casting them so often that they lose their price.' },
-  { position:  'Works spells under the senior casters while money is short and patrons drop away.',
-    goal:      'Find the plain, needed spellwork that people buy even when they buy nothing else.',
-    constraint:'The spells people still buy in hard times are the humble ones that pay least.' }
+  { position:  'Heads the casters, and sells fewer spells now that money is short.',
+    goal:      'Stop offering spells that nobody pays for any more.',
+    constraint:'Spells cast too often soon sell for less.' },
+  { position:  'Works spells under the senior casters, and has fewer patrons than before.',
+    goal:      'Offer plain spells that people need even when they buy little else.',
+    constraint:'The plain spells that still sell bring in very little.' }
 );
 reg('magic','contested',
-  { position:  'Heads the casters while many doubt the seat\'s right, and the seat wants their spells.',
+  { position:  'Heads the casters, and the seat keeps asking for their spells.',
     goal:      'Refuse the seat\'s calls on their spells, so no one can call them its tools.',
-    constraint:'Staying out of it means refusing the seat, and the seat will remember.' },
+    constraint:'The seat will remember who refused it.' },
   { position:  'Works spells under the senior casters while many doubt the seat\'s right.',
     goal:      'Be useful to the seat without being seen as its creature, and promise nothing yet.',
-    constraint:'Serving the seat while it is in doubt means keeping the work small enough that no one calls it taking sides.' }
+    constraint:'Can do only small work for the seat before people say they have taken sides.' }
 );
 reg('magic','stable',
-  { tags: CALM_ONLY, position:  'Heads the casters in quiet times; their place is secure and their spells are in demand.',
-    goal:      'Win more of the seat\'s work for their spells, and more of everyone else\'s.',
-    constraint:'In quiet times the seat slowly hems the casters in with rules; recognition comes with limits.' },
-  { tags: CALM_ONLY, position:  'Works spells under the senior casters in quiet times.',
+  { tags: CALM_ONLY, position:  'Heads the casters in quiet times, when their place is secure and their spells are wanted.',
+    goal:      'Sell more spells to the seat, and to everyone else.',
+    constraint:'The seat keeps making new rules for casters.' },
+  { tags: CALM_ONLY, position:  'Works spells under the senior casters.',
     goal:      'Become the caster people ask for by name, whatever their seniors think of them.',
-    constraint:'Skill without a senior post leaves the caster at the mercy of whoever decides who may cast.' }
+    constraint:'Others decide who may cast, however skilled the caster is.' }
 );
 
 // ── other (noble, etc.) ───────────────────────────────────────────────────────
 // SW-6 second seat (B10(b)): the old families' seat-holders in plain words, the machinery struck; the goals untouched. The stable rows also serve the four conditions below, so they claim no calm of their own.
 reg('other',GOVERNANCE_FRACTURED,
-  { position:  'Heads an old family while the seat fails, and old names count for more when the seat counts for less.',
-    goal:      'Take back the old family rights the seat stripped away, while it is too weak to refuse.',
-    constraint:'Old claims that would once have been laughed off are now watched by everyone looking for a grab at power.' },
+  { position:  'Heads an old family. Its name counts for more now that the seat is failing.',
+    goal:      'Take back the old family rights that the seat stripped away.',
+    constraint:'Everyone fears a grab at power now, and an old claim looks like one.' },
   { position:  'Belongs to a lesser family behind the leading one while the seat fails.',
-    goal:      'Catch up with the greater family while the seat is too busy to keep them apart.',
-    constraint:'Getting ahead of the greater family now will look like seizing a chance, not earning a place.' }
+    goal:      'Catch up with the greater family while the seat is too busy to stop them.',
+    constraint:'If they get ahead now, people will say they used the seat\'s weakness.' }
 );
 reg('other','stable',
-  { tags: CALM_ONLY, position:  'Heads an old family while the seat\'s offices take up more of what the family once did.',
+  { tags: CALM_ONLY, position:  'Heads an old family, whose old duties are passing to the seat\'s offices.',
     goal:      'Keep the family\'s name honoured at every feast while the new offices take its old work.',
-    constraint:'The family\'s say slowly shrinks beside the offices that run things.' },
+    constraint:'Each year fewer people wait for the family\'s word.' },
   { tags: CALM_ONLY, position:  'Belongs to a lesser old family, behind the leading one.',
     goal:      'Marry, lend or befriend their way into the offices that now run things.',
-    constraint:'The family has as much say as the offices find it useful to give, whatever its old claim.' }
+    constraint:'The offices give the family a say only when it suits them.' }
 );
 // Fill remaining conditions for 'other' with stable variants
 for (const cond of ['corruption','food_crisis','economic_stress','contested']) {
@@ -554,10 +554,10 @@ const HOLDS_A_SEAT = /^Holds the seat\b/;
 // rank (the leading house, the casters' head) and claims no say. Draw-free; the slot never empties.
 /** @type {Readonly<Record<string, string>>} */
 const LOW_STANDING_TWIN = Object.freeze({
-  'Heads the leading house in the trade in quiet times; its hold is secure and its say is real.':
+  'Heads the leading house in the trade in quiet times, with a secure hold and a real say.':
     'Heads the leading house in the trade in quiet times, though its word counts for little beyond the trade.',
-  'Heads the casters in quiet times; their place is secure and their spells are in demand.':
-    'Heads the casters in quiet times; their spells are in demand, though their word counts for little beyond them.',
+  'Heads the casters in quiet times, when their place is secure and their spells are wanted.':
+    'Heads the casters, whose spells are in demand in quiet times but whose word counts for little beyond them.',
 });
 /** The card's position as its standing bears it. @param {Record<string, any>} npc @param {unknown} position */
 const positionForStanding = (npc, position) => (npc?.influence === 'low' && typeof position === 'string' && LOW_STANDING_TWIN[position]) || position;

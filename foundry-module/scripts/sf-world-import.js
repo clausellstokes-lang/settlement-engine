@@ -42,7 +42,7 @@ async function pickAndImport() {
       await importWorld(data);
     } catch (err) {
       console.error('SettlementForge |', err);
-      if (globalThis.ui && ui.notifications) ui.notifications.error('SettlementForge: could not import world — ' + (err && err.message ? err.message : err));
+      if (globalThis.ui && ui.notifications) ui.notifications.error('SettlementForge: the world was not imported. ' + (err && err.message ? err.message : err));
     }
   });
   input.click();

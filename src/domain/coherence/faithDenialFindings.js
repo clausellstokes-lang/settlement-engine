@@ -21,7 +21,7 @@ import { faithHasChurchEvidence, faithReadingOf } from '../dossier/faithReading.
  */
 export const FAITH_DENIALS = Object.freeze([
   /keeps no named faith/i,
-  /no single creed holds sway/i,
+  /no single creed holds sway|they share no creed/i,
   /there is no patron here/i,
   /nothing claims the \w+/i,
   /no faith holds the \w+/i,

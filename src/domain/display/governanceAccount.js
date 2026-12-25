@@ -188,10 +188,10 @@ function standingSentence(label, causes, place, ruler, pick, said) {
         ? `${by} ${one ? 'has' : 'have'} left ${possessive(ruler)} right to rule contested in ${place}.`
         : `In ${place}, ${possessive(ruler)} right to rule is contested. ${by} ${one ? 'is' : 'are'} the reason.`;
     case 'Tolerated':
-      if (!causes.length) return `${place} tolerates ${ruler}, and no more.`;
+      if (!causes.length) return `${place} puts up with ${ruler}.`;
       return a === 0
         ? `Because of ${listOf(causes)}, ${place} does no more than tolerate ${ruler}.`
-        : `${place} tolerates ${ruler} and no more. ${by} ${one ? 'is' : 'are'} the reason.`;
+        : `${place} only just tolerates ${ruler}. ${by} ${one ? 'is' : 'are'} the reason.`;
     case 'Approved':
       if (!causes.length) return `${place} approves of ${ruler}.`;
       return a === 0
@@ -201,7 +201,7 @@ function standingSentence(label, causes, place, ruler, pick, said) {
       if (!causes.length) return `${place} stands behind ${ruler}.`;
       return a === 0
         ? `${by} ${one ? 'has' : 'have'} won ${ruler} the backing of ${place}.`
-        : `${place} stands behind ${ruler}. ${by} won ${said.them} over.`;
+        : `${place} stands behind ${ruler}. ${by} won ${said.them} that support.`;
     default:
       return '';
   }
@@ -481,8 +481,8 @@ export function governanceAccountOf(settlement, opts = {}) {
   const trade = named('trade');
   const occupied = governanceStressTypesOf(s).includes('occupied');
   if (capture) sentences.push([
-    `${capture.names} ${capture.plural ? 'decide' : 'decides'} what the hall decides.`,
-    `What the hall decides, ${lowerFirst(capture.names)} ${capture.plural ? 'decide' : 'decides'}.`,
+    `${capture.names} ${capture.plural ? 'decide' : 'decides'} everything for the hall.`,
+    `In the hall ${lowerFirst(capture.names)} ${capture.plural ? 'decide' : 'decides'} everything.`,
   ][pick('capture', 2)]);
   if (corrupted) sentences.push([
     `${corrupted.names} ${corrupted.plural ? 'have' : 'has'} bought people inside the hall.`,
@@ -490,7 +490,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   ][pick('corrupted', 2)]);
   if (competitive) sentences.push([
     `${competitive.names} no longer ${competitive.plural ? 'take' : 'takes'} the hall's orders.`,
-    `${competitive.names} ${competitive.plural ? 'take' : 'takes'} the hall's orders no longer.`,
+    `${competitive.names} ${competitive.plural ? 'take' : 'takes'} no more orders from the hall.`,
   ][pick('competitive', 2)]);
   if (tense) sentences.push([
     `${tense.names} ${tense.plural ? 'are' : 'is'} at odds with ${person ? person.them : 'it'}.`,
@@ -498,7 +498,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   ][pick('tense', 2)]);
   // the occupiers take the taxes, so nothing is said of them
   if (trade) sentences.push(occupied ? `${trade.names} ${trade.plural ? 'run' : 'runs'} more of the day-to-day trade than the hall does.` : [
-    `${trade.names} ${trade.plural ? 'bargain over their' : 'bargains over its'} taxes instead of simply paying them.`,
+    `${trade.names} ${trade.plural ? 'bargain over their' : 'bargains over its'} taxes instead of paying what is asked.`,
     `The hall has to bargain with ${lowerFirst(trade.names)} over taxes.`,
   ][pick('trade', 2)]);
   const gravest = estranged[0]?.tie;
@@ -507,22 +507,22 @@ export function governanceAccountOf(settlement, opts = {}) {
   /** @type {Record<string, string[]>} */
   const CONSEQUENCE = {
     capture: [
-      'The hall keeps its title and its meetings, but not its decisions.',
-      'Decisions are no longer the hall\'s, though it keeps its title and its meetings.',
+      'The hall keeps its title and goes on meeting.',
+      'The hall still meets, and it still has its title.',
     ],
     corrupted: [
-      'The hall still sits, but its arrests and its offices are no longer its own to give.',
-      'Arrests and offices are no longer the hall\'s own to give, though it still sits.',
+      'The hall still sits, but it no longer decides who is arrested or who gets an office.',
+      'Who is arrested and who gets an office is no longer up to the hall, though it still sits.',
     ],
     competitive: [
-      'The hall still gives its orders, but it can no longer make them hold alone.',
-      'The hall gives them still, but can no longer make them hold alone.',
-      'Alone, the hall can no longer make its orders hold, though it still gives them.',
+      'The hall still gives its orders, but it can no longer enforce them alone.',
+      'The hall can still give an order, but can no longer enforce it alone.',
+      'The hall can no longer enforce its orders alone, though it still gives them.',
     ],
     tense: [
       `Nothing large is settled in the hall without bargaining with ${withWhom} first.`,
       `The hall settles nothing large without bargaining with ${withWhom} first.`,
-      `Without bargaining with ${withWhom} first, the hall settles nothing large.`,
+      `Before anything large is settled, the hall has to bargain with ${withWhom}.`,
     ],
     trade: [
       'The hall can ask for money, but it cannot order them to pay.',

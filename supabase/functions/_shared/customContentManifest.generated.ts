@@ -976,7 +976,7 @@ export const CUSTOM_CONTENT_MANIFEST = deepFreeze({
           "placement": "dependency",
           "label": "Enables institutions",
           "category": "institutions",
-          "hint": "Institutions whose viability is associated with this resource.",
+          "hint": "Institutions that depend on this resource.",
           "effect": "presentation",
           "activation": "always",
           "consumers": [
@@ -1088,7 +1088,7 @@ export const CUSTOM_CONTENT_MANIFEST = deepFreeze({
           "placement": "dependency",
           "label": "Disables institutions",
           "category": "institutions",
-          "hint": "Institutions associated with this stressor. Current simulation does not automatically apply the disablement.",
+          "hint": "Institutions this crisis would close. They are shown with it, and change nothing else.",
           "effect": "presentation",
           "activation": "always",
           "consumers": [
@@ -1105,7 +1105,7 @@ export const CUSTOM_CONTENT_MANIFEST = deepFreeze({
           "placement": "dependency",
           "label": "Disables trade goods",
           "category": "tradeGoods",
-          "hint": "Goods associated with this stressor. Current simulation does not automatically halt production.",
+          "hint": "Goods this crisis would stop. They are shown with it, and change nothing else.",
           "effect": "presentation",
           "activation": "always",
           "consumers": [
@@ -1291,7 +1291,7 @@ export const CUSTOM_CONTENT_MANIFEST = deepFreeze({
             "tradeGoods",
             "services"
           ],
-          "hint": "Resources, intermediate goods, or services associated with producing this good.",
+          "hint": "The resources, goods, or services needed to make this good.",
           "effect": "mechanical",
           "activation": "conditional",
           "condition": "Only when the author confirms a reviewed supply chain that uses this dependency.",
@@ -1982,7 +1982,7 @@ export const CUSTOM_CONTENT_MANIFEST = deepFreeze({
           "placement": "dependency",
           "label": "Controls institutions",
           "category": "institutions",
-          "hint": "Institutions this power is associated with controlling. Current simulation does not apply control automatically.",
+          "hint": "Institutions this power controls. They are shown with it, and change nothing else.",
           "effect": "presentation",
           "activation": "always",
           "consumers": [
@@ -1999,7 +1999,7 @@ export const CUSTOM_CONTENT_MANIFEST = deepFreeze({
           "placement": "dependency",
           "label": "Rivals (conflicts with)",
           "category": "factions",
-          "hint": "Powers associated as rivals. Current simulation does not create conflict automatically.",
+          "hint": "Powers it is at odds with. They are shown with it, and change nothing else.",
           "effect": "presentation",
           "activation": "always",
           "consumers": [

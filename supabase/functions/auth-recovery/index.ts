@@ -333,7 +333,7 @@ export async function handleAuthRecovery(
         // TRANSFER LOCK (160, §6.3): question-based recovery is paused during a live
         // founder-transfer case. Fail CLOSED (a lock-read error refuses too).
         if (await hasActiveTransferLock(admin, email)) {
-          return json({ error: "transfer_lock", message: "Recovery is paused during an account transfer — contact support." }, 403);
+          return json({ error: "transfer_lock", message: "Recovery is paused during a Founder chair transfer. Write to Support." }, 403);
         }
 
         const { data, error } = await admin.rpc("pick_recovery_question", { p_email: email });
@@ -412,7 +412,7 @@ export async function handleAuthRecovery(
         // told to contact support rather than silently churning wrong answers.
         if (await hasActiveTransferLock(admin, email)) {
           await floorVerify();
-          return json({ error: "transfer_lock", message: "Recovery is paused during an account transfer — contact support." }, 403);
+          return json({ error: "transfer_lock", message: "Recovery is paused during a Founder chair transfer. Write to Support." }, 403);
         }
 
         const { data: ok, error } = await admin.rpc("verify_recovery_answer", {

@@ -27,12 +27,12 @@
  */
 const PAIRS = [
   [
-    "Every household works just enough land to stay alive, and no more.",
+    "Every household works just enough land to stay alive.",
     "Each family tills a small holding, all of it for the table.",
   ],
   [
-    "A shared cellar for grain, roots, and preserved food. It is what stands between the thorp and a failed harvest.",
-    "Grain, roots, and preserves kept in a common underground store. The settlement's guard against a bad year.",
+    "A shared cellar where the thorp keeps grain, roots, and preserved food in case a harvest fails.",
+    "Grain, roots, and preserves, kept in a common underground store for a bad year.",
   ],
   [
     "Nets, traps, and racks for drying. Whoever fishes the water here keeps them.",
@@ -40,7 +40,7 @@ const PAIRS = [
   ],
   [
     "The flock is held and worked in common, and the thorp keeps time by the grazing calendar.",
-    "One shared flock, tended together. The grazing seasons set the rhythm of the place.",
+    "One shared flock, tended together. The work follows the grazing seasons.",
   ],
   [
     "Felling and stacking timber by the season. The whole camp smells of fresh sawdust and pine resin.",
@@ -52,7 +52,7 @@ const PAIRS = [
   ],
   [
     "A modest prayer marker. No clergy in residence.",
-    "Plain wayside shrine for prayer. Unstaffed.",
+    "Plain wayside shrine for prayer. It has no clergy.",
   ],
   [
     "Services mean a walk of a few miles to the village house of worship.",
@@ -67,16 +67,16 @@ const PAIRS = [
     "Communal matters fall to the eldest or most respected farmer, who guides them to consensus.",
   ],
   [
-    "Every head of household has an equal say in shared concerns. Slower to decide, but the fairer for it.",
-    "Common matters are settled by all the family heads together, each voice equal. It is unhurried, and the more egalitarian for that.",
+    "Every head of household has an equal say in shared concerns, and deciding anything takes a while.",
+    "The family heads settle common matters together, slowly, and each voice counts the same.",
   ],
   [
-    "A distant lord's officer, set here to watch the settlement and remit what it owes. The writ is legitimate; the welcome is not.",
-    "Placed by a lord who never visits, this officer holds official charge of the settlement. The paperwork backs the office. The neighbours do not.",
+    "A distant lord's officer, set here to watch the settlement and remit what it owes. The writ is lawful, though the officer is not welcome.",
+    "Placed by a lord who never visits, this officer holds official charge of the settlement. The neighbours dislike the arrangement.",
   ],
   [
-    "A single household head speaks for the settlement without ever being chosen to. No office, no title, no vote. Simply the door people knock on when a thing has to be settled.",
-    "One head of household carries the settlement's voice by common habit, with no appointment behind it. Nobody named them to it; everybody defers to it anyway.",
+    "A single household head speaks for the settlement without ever being chosen, and holds no office or title. People knock at that door when a thing has to be settled.",
+    "By common habit, one head of household speaks for the settlement. Nobody named them to it, but the rest go along.",
   ],
   [
     "Wattle-and-daub or timber, one or two rooms to a household.",
@@ -84,23 +84,23 @@ const PAIRS = [
   ],
   [
     "A well or a spring, yielding at least a bucketful a person each day.",
-    "Water from a well or spring, barely a bucketful per person each day.",
+    "Water from a well or spring, a bucketful or more for each person a day.",
   ],
   [
-    "A ring of sharpened stakes around the settlement. Little real defence, but enough to turn away an idle raider.",
-    "Pointed stakes driven in a rough circle. They stop nothing determined, yet enough to discourage the casual thief.",
+    "A ring of sharpened stakes around the settlement, enough to turn away an idle raider.",
+    "Pointed stakes driven in a rough circle. They put off a casual thief, but nobody who is determined.",
   ],
   [
     "When danger reaches the fields, each household sends one able-bodied adult with a hunting bow, spear, or whatever farm tool can serve as a weapon.",
     "One fit adult musters from every household when the alarm is raised. Their arms are hunting bows, spears, and sharpened tools; no one has a soldier's kit.",
   ],
   [
-    "Someone here takes goods and never asks their history. The name is common knowledge. It is simply not spoken aloud.",
-    "There is a person who pays for things and skips the question of where they came from. Everyone can point to the house. No one points out loud.",
+    "Someone here takes in goods and asks nothing about them. The name is common knowledge, but nobody says it aloud.",
+    "There is a person here who pays for things without asking where they came from. Any neighbour could point out the house.",
   ],
   [
-    "Someone here will hide a person who needs to vanish. A barn, a cellar, a bargain no one speaks of.",
-    "There is cover here for those who must disappear: a loft, a cellar, an understanding that stays unspoken.",
+    "Someone here will hide a person who needs to vanish, in a barn or a cellar, and say nothing about it.",
+    "Those who must disappear can find a loft or a cellar here, on the understanding that it is never mentioned.",
   ],
   [
     "Strips worked in the open fields.",
@@ -111,68 +111,68 @@ const PAIRS = [
     "Common ground where the settlement's beasts are pastured together.",
   ],
   [
-    "A crude landing hung with racks for drying and salting the catch. Near water, and whenever fish can be had, it is the chief source of protein.",
+    "A crude landing hung with racks for drying and salting the catch. People here eat more fish than meat, whenever fish can be had.",
     "A rough jetty and its salting-and-drying racks, where the hamlet's catch is landed and cured whenever fish can be had.",
   ],
   [
-    "Keeps flocks of sheep for wool and mutton, driving them by season between the low winter pastures and the high summer grazing. Wool is what the flocks are chiefly kept for.",
-    "Runs sheep for their wool and meat, moving the flocks with the seasons: down to the lowland in winter, up to the hills in summer. Wool is the first of what the flocks yield.",
+    "Keeps sheep for mutton and, above all, wool. The flocks winter on the low pastures and go up to the high grazing in summer.",
+    "Moves sheep down to the lowland in winter and up to the hills in summer. They are kept for wool first and meat second.",
   ],
   [
     "Milk, butter, and cheese from cattle or goats, whenever livestock can be had. The work is seasonal, and heaviest in summer.",
-    "A dairy for milk, butter, and cheese, from a herd of cattle or goats, whenever livestock can be had. Seasonal work, cresting in the summer months.",
+    "A dairy for milk, butter, and cheese, from a herd of cattle or goats, whenever livestock can be had. Summer is the busy time.",
   ],
   [
     "A forest-edge camp of fellers and a yard where the logs are stacked. Timber and the hauling of it are the camp's whole living.",
     "Axe crews work the treeline and stack their cut in a yard nearby. The crews live by timber and the carting of it.",
   ],
   [
-    "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn. The necessary link between forest and forge.",
-    "Works kilns in the woodland close by, turning timber into the fuel that burns hottest. Without the kilns nothing gets from the trees to the fire.",
+    "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn.",
+    "Works kilns in the woodland close by. What comes out of them burns hotter than any wood.",
   ],
   [
-    "Cuts peat from the marsh nearby and dries it into blocks for the hearth. Seasonal work: what it sells is winter warmth.",
-    "Digs and dries peat blocks from the neighbouring marshland to burn at home. The trade is seasonal, and the thing sold is warmth against the winter.",
+    "Cuts peat from the marsh nearby and dries it into blocks for the winter hearth. The work is seasonal.",
+    "Digs peat from the neighbouring marshland while the season lasts, and sells it in dried blocks for the winter's fires.",
   ],
   [
-    "A shallow working or shaft sunk for iron ore, coal, or stone. It takes on the poorest hands, and the work is dangerous, filthy, and indispensable.",
-    "Iron ore, coal, or stone dug from a shallow pit or shaft. The labour falls to the poorest, and it is perilous, grimy, and needed all the same.",
+    "A shallow working or shaft sunk for iron ore, coal, or stone. It takes on the poorest hands, and the work is filthy and dangerous.",
+    "Iron ore, coal, or stone, dug from a shallow pit or shaft by people too poor to turn down dangerous work.",
   ],
   [
-    "A stone quarry, its blocks cut and dressed by a gang of quarrymen with picks and wedges. Slow going, and the only proper building material the place has had.",
-    "A quarry opened with picks and wedges, its stone cut and dressed for building by hand. Slow work, and the only real building stone the place has known.",
+    "A stone quarry, its blocks cut and dressed by a gang of quarrymen with picks and wedges. It goes slowly, but the place has had no other proper building material.",
+    "A quarry opened with picks and wedges, its stone slowly cut and dressed for building by hand. No other real building stone is known here.",
   ],
   [
-    "Boils or dries saline brine whenever brine can be had, yielding the raw salt that preserves food. It works best where workable brine lies close by.",
-    "Evaporates brine, whenever brine can be had, to leave salt behind: the raw mineral used to preserve nearly everything. A strong brine source close by serves it best.",
+    "Boils or dries brine whenever brine can be had, for the raw salt that preserves food. It works best with good brine close by.",
+    "Evaporates brine, whenever brine can be had, to leave the raw salt that nearly everything is preserved with. A strong brine source close by serves it best.",
   ],
   [
-    "Hunters share what they know, dress their game, and sell the pelts. Among them they keep the routes, the seasons, and the beasts worth avoiding.",
-    "A gathering of hunters who trade knowledge, butcher game, and deal in furs, keeping account of trails, seasons, and which animals mean harm.",
+    "Hunters share what they know here, dress their game, and sell the pelts. They can say which routes suit which season, and which beasts to avoid.",
+    "Hunters meet here to trade what they know of trails, seasons, and dangerous animals. They also butcher game and deal in furs.",
   ],
   [
-    "A trading day held monthly or by season. There is no charter behind it, only habit, nearness, and a flat patch of ground.",
-    "Monthly or seasonal, the market gathers without any charter to sanction it. Sustained by custom, by convenience, and by a level piece of earth.",
+    "A trading day held monthly or by season, on a flat patch of ground near enough for everyone. There is no charter.",
+    "A monthly or seasonal market on a level piece of ground. No charter sanctions it, but it is the custom and it is convenient.",
   ],
   [
     "Lends against goods left in pledge, at steep interest and no questions asked. For peasants and small craftsmen it is the only credit going.",
-    "Money advanced on pawned goods, dear in interest and incurious as to origin. The one source of credit a peasant or a minor craftsman can reach.",
+    "Lends money on pawned goods at high interest, without asking where they came from. Peasants and small craftsmen can borrow nowhere else.",
   ],
   [
-    "A room over the stable and a shared meal for whoever the road brings through. It exists because the road does.",
-    "Lodging above the stable and a common table for passing travellers. Were there no road, there would be no inn.",
+    "A room over the stable and a shared meal for whoever the road brings through.",
+    "Lodging above the stable and a common table for passing travellers. Without the road there would be no inn.",
   ],
   [
-    "Ale brewed at home and sold out of a back room. It doubles as the hamlet's common room. Every rumour, quarrel, and bargain passes through it.",
-    "Somebody's back room, a barrel of home brew, and a bench. It is where the hamlet hears its news, airs its grievances, and strikes its deals.",
+    "Ale brewed at home and sold out of a back room, which is also the hamlet's common room. People trade rumours, quarrel, and strike bargains here.",
+    "Somebody's back room, a barrel of home brew, and a bench. The hamlet comes here to hear the news, complain, and make deals.",
   ],
   [
-    "A walled waystation offering merchants, their beasts, and their goods a safe night's rest. It is the hinge of the desert trade (water, fodder, and protection, all for a fee), and without it no caravan crosses the country around in safety.",
-    "Behind its walls, merchants shelter their animals and cargo overnight in security. Water, fodder, and guard are had here for payment, and it stands at the heart of the desert trade; lacking one, no caravan can safely make the surrounding passage.",
+    "A walled waystation where merchants, their beasts, and their goods can spend a night in safety. Water, fodder, and protection all cost a fee, and no caravan crosses the country around safely without stopping here.",
+    "Behind its walls, merchants shelter their animals and cargo overnight, and pay for water, fodder, and guard. The country around is too dangerous to cross without such a stop.",
   ],
   [
     "Deals in mules, donkeys, and draught horses, buying and selling, and hires them out to travellers and merchants who need something to carry a load down the road.",
-    "Buys and sells mules, donkeys, and draught horses, and rents them to whoever on the road wants carrying power. Traveller or merchant alike.",
+    "Trades in mules, donkeys, and draught horses. A traveller or a merchant can rent one for the road.",
   ],
   [
     "A shared stable where travellers may leave their horses, the stableman offering rough farriery and fodder.",
@@ -187,24 +187,24 @@ const PAIRS = [
     "Malts barley for brewing on a modest scale, supplying the alehouses nearby. It needs grain to spare before it can work at all.",
   ],
   [
-    "Mends tools, shoes horses. Also works a plot.",
+    "Mends tools and shoes horses, and works a plot besides.",
     "Tool repair and horseshoeing. Farms on the side.",
   ],
   [
     "Puts up buildings and mends them, and makes tools besides.",
-    "Raises and repairs both structures and tools.",
+    "Mends buildings and tools, and makes new ones.",
   ],
   [
     "A plain spot for prayer. No clergy.",
-    "Modest prayer marker. Unattended.",
+    "A modest prayer marker, with nobody in charge of it.",
   ],
   [
     "The nearest house of worship is the village's, usually a few miles off.",
     "None of its own; the village's lies usually a few miles away.",
   ],
   [
-    "A walled plot gated against livestock, kept by the households in turn. The rite waits for a priest passing through; the burial does not.",
-    "A gated ground at the settlement edge, tended household by household. Families lie in rows by house, whatever their standing; that is custom here, not want.",
+    "A walled plot gated against livestock, kept by the households in turn. Burials do not wait for a priest, and the rite is said when one next passes through.",
+    "A gated ground at the settlement edge, tended household by household. By custom the families lie in rows by house, whatever their standing.",
   ],
   [
     "A free hamlet, with no lord's man set over it; the elders, agreeing among themselves, settle what the community holds in common.",
@@ -212,11 +212,11 @@ const PAIRS = [
   ],
   [
     "A lord's agent runs the hamlet's holdings, gathers the rents, and speaks for noble authority.",
-    "The office acts for the lord: it administers the land, takes in rent, and imposes the noble's will.",
+    "The office acts for the lord. It administers the land and takes in rent, and sees that the noble's will is done.",
   ],
   [
-    "One well-regarded resident holds sway without a mandate. Nobody voted, nobody appointed, everybody accepts it. What gets decided is practical, never ceremonial.",
-    "A single trusted figure runs things by common agreement, holding no office. The rulings are matters of sense, not procedure.",
+    "One well-regarded resident decides the practical matters, without a vote or an appointment, and people accept it.",
+    "One trusted person runs things by general agreement, without holding an office. The rulings go by common sense.",
   ],
   [
     "Timber-framed houses under thatch.",
@@ -227,7 +227,7 @@ const PAIRS = [
     "Water drawn from a well or a nearby spring.",
   ],
   [
-    "A plain wooden palisade, or a bank of earth. Enough to slow a raid or a wandering beast, no more.",
+    "A plain wooden palisade, or a bank of earth, that will slow a raid or a wandering beast.",
     "A rough timber palisade or an earthen berm. It checks raiders and creatures without stopping them.",
   ],
   [
@@ -236,23 +236,23 @@ const PAIRS = [
   ],
   [
     "Turns up now and then. Nothing above the smallest spells.",
-    "Comes by on occasion. The smallest magic and no higher.",
+    "Comes by on occasion, and casts only the smallest spells.",
   ],
   [
-    "A plain hall held under a regional adventurers' charter. It posts bounties, houses monster hunters, and takes up the local defence no garrison is here to keep. You find them along dangerous frontiers.",
-    "Chartered by the region's adventuring order and little more than a rough hall for it. Bounties go up on its board, monster hunters bed down inside, and with no garrison to call on it musters the defence. A frontier fixture where the country is dangerous.",
+    "A plain hall held under a regional adventurers' charter, as halls along dangerous frontiers often are. It posts bounties, houses monster hunters, and takes up the local defence no garrison is here to keep.",
+    "Chartered by the region's adventuring order and little more than a rough hall for it. Bounties go up on its board, monster hunters bed down inside, and with no garrison to call on it musters the defence. Such halls are common where the country is dangerous.",
   ],
   [
-    "Stolen property passes through the hamlet without fuss. You would know the go-between by sight, never by name.",
-    "Lifted goods change hands here discreetly. The contact has a face people recognize and a name they don't use.",
+    "Stolen property passes through the hamlet without fuss. People know the go-between by sight but not by name.",
+    "Lifted goods change hands here discreetly. People would recognize the contact, though they avoid the name.",
   ],
   [
     "A household or two here keep quiet ties to the bandits who work the roads about. News, shelter, and goods pass in both directions.",
-    "Somewhere among these homes are people bound to the road-bandits nearby. What flows between them (word, refuge, supply) flows both ways.",
+    "Some of the people here are bound to the bandits on the roads nearby. Each side takes the other in when it must, and they share news and supplies.",
   ],
   [
-    "Goods route through the hamlet to slip past the toll roads and customs posts. It is paid for the service in kind, and glad of it.",
-    "Contraband moves through here, skirting the tolls and the customs checks. The hamlet takes its cut in goods, not coin.",
+    "Goods are taken through the hamlet to slip past the toll roads and customs posts. The hamlet is paid for it in kind.",
+    "Contraband moves through here, skirting the tolls and the customs checks. The hamlet takes its cut in goods.",
   ],
   [
     "Open fields worked in rotation.",
@@ -264,43 +264,43 @@ const PAIRS = [
   ],
   [
     "Buys fish whenever fish can be had, salts it, and sells it on. The trade that carries fish from the net to the table. By the water it comes fresh; inland, dried or salted.",
-    "Deals in fish, whenever fish can be had: bought, salted, and sold. It bridges the fisherman and the eater. Near water the stock is fresh, further inland dried or salted.",
+    "Deals in fish whenever fish can be had, buying it, salting it, and selling it on. Near water the stock is fresh, and further inland dried or salted.",
   ],
   [
     "An open stall or small roofed market for selling the day's catch. The price falls quickly, for fish keeps no better than a day.",
-    "Where the day's catch is sold, from an open stall or a small covered market. Prices sink fast. Fish will not wait.",
+    "Where the day's catch is sold, from an open stall or a small covered market. The price drops as the day goes on.",
   ],
   [
     "Milk, butter, and soft cheese from cattle or goats, whenever livestock can be had. What isn't used is sold on.",
     "A herd of cattle or goats, whenever livestock can be had, for milk, butter, and soft cheese. Any surplus is sold on.",
   ],
   [
-    "Keeps hives for their honey and wax. The honey sweetens; the beeswax goes to candles, seals, and polish.",
-    "Tends bees for honey and beeswax alike. One to sweeten food, the other for candles, wax seals, and polish.",
+    "Keeps hives for their honey, and for the wax, which makes candles, seals, and polish.",
+    "Tends bees, for honey to sweeten food and beeswax for candles, wax seals, and polish.",
   ],
   [
     "Takes waterfowl and game birds with nets, traps, and trained hunting birds, and sells the ducks, geese, and pigeons.",
-    "Catches wildfowl (using snares, nets, and trained birds) to stock the market with duck, goose, and pigeon.",
+    "Nets and snares wildfowl, or takes them with trained birds, and stocks the market with duck, goose, and pigeon.",
   ],
   [
-    "Works kilns out in the surrounding woods, producing the fuel for smiths, bakers, and hearths. Where timber runs plentiful, no fuel source is steadier.",
-    "Tends charcoal kilns in the nearby woodland to feed the forge, the oven, and the fire. When timber is abundant, it is the settlement's surest supply of fuel.",
+    "Works kilns out in the surrounding woods, making fuel for smiths, bakers, and hearths. The supply is steady as long as timber is plentiful.",
+    "Tends charcoal kilns in the nearby woodland for the forge, the oven, and the hearth. With plenty of timber it is the settlement's surest fuel.",
   ],
   [
-    "A shaft or working dug for iron ore, coal, or stone. It demands capital and order beyond a thorp's means, though a village on good deposits can bear it. The labour falls to the poorest.",
-    "Ore, coal, or stone is won from a shaft or open cut here. The capital and organization are more than a thorp could carry, but a village near the seams manages it, working its poorest hands.",
+    "A shaft or working dug for iron ore, coal, or stone. It takes a good deal of money and organization to run, and the poorest do the digging.",
+    "Ore, coal, or stone is won from a shaft or open cut here. The capital and organization are more than a thorp could carry, but a village near the seams can. Its poorest hands do the work.",
   ],
   [
     "A building-stone quarry laid out in an ordered working. A village sitting on good quarry ground can furnish half a region's building, and the quarry master is well aware of the fact.",
-    "A quarry for building stone, opened with method. Set on the right ground, a village can meet half a region's need for it. Something the quarry master never forgets.",
+    "A quarry for building stone, opened with method. On good ground a village can supply half a region.",
   ],
   [
     "Evaporation pans and brine-works for making salt whenever brine can be had, and no household does without salt.",
-    "Broad evaporation pans, where salt is won from brine whenever brine can be had. Salt is a necessity in every home.",
+    "Broad evaporation pans, where salt is won from brine whenever brine can be had.",
   ],
   [
-    "Musters hunting parties across the lands about the settlement, selling venison, pelts, and game at market. It is also where the wilderness is known best: which trails are safe and which are not.",
-    "Whenever game can be had, it sends out hunting parties over the surrounding country and brings back venison, pelts, and game to sell. It doubles as the local authority on the wilds, the safe trails and the treacherous ones.",
+    "Musters hunting parties across the lands about the settlement, selling venison, pelts, and game at market. Nobody knows the wilderness and its safe trails better than the hunters here.",
+    "Whenever game can be had, it sends out hunting parties over the surrounding country and brings back venison, pelts, and game to sell. The hunters know the safe trails and the treacherous ones.",
   ],
   [
     "Local produce and wares. Held under charter.",
@@ -308,27 +308,27 @@ const PAIRS = [
   ],
   [
     "The village's one inn for the traders, pilgrims, and wayfarers who pass. Beds, a stable, and a shared table.",
-    "A lone inn catering to whoever the road brings: merchants, pilgrims, travellers. It offers a room, stabling, and the common meal.",
+    "A lone inn catering to whoever the road brings, merchants and pilgrims among them. There are rooms and stabling, and a common meal.",
   ],
   [
     "Run from the home. Ale is brewed and sold under the same roof.",
     "A household trade. The ale is brewed at home and sold there.",
   ],
   [
-    "A large walled compound built for desert traders: camel stabling, storage under lock, a well, and beds for fifty. Where caravans come, it is the desert settlement's economic heart.",
-    "A stout walled enclosure for the desert merchant, with stabling for camels, locked stores, a well, and sleeping room for fifty. Any desert settlement on a caravan route turns about it.",
+    "A large walled compound built for desert traders: camel stabling, storage under lock, a well, and beds for fifty. Where caravans come, most of the settlement's trade goes on in here.",
+    "A stout walled enclosure for desert merchants, with stabling for camels, locked stores, a well, and sleeping room for fifty.",
   ],
   [
-    "A fortified halt for the night, with stabling, a well, and plain provisions. It serves merchant caravans and travellers going far. Unlike the inn, it is made for beasts and loaded wagons, not for comfort.",
-    "An overnight stop behind walls, offering stabling, a well, and basic supplies to caravans and long-haul travellers. Where the inn sees to comfort, this sees to the animals and the laden wagons.",
+    "A fortified halt for the night, with stabling, a well, and plain provisions for merchant caravans and travellers going far. It is made for beasts and loaded wagons more than for comfort.",
+    "An overnight stop behind walls for caravans and long-haul travellers, with stabling, a well, and basic supplies. There is room for the animals and the laden wagons, and not much comfort.",
   ],
   [
-    "A yard where carters, teamsters, and pack-drivers take on road work. Drivers back from the road trade news of the way and of bandits over ale. A matter of hire, not of guild.",
-    "Here one hires carters, teamsters, and pack-drivers for a journey. Those lately returned swap road conditions and bandit sightings over a cup. Transactional, never institutional.",
+    "A yard where carters, teamsters, and pack-drivers take on road work. They have no guild. Drivers back from the road trade news of the way and of bandits over ale.",
+    "Here one hires carters, teamsters, and pack-drivers for a journey. Those lately returned swap road conditions and bandit sightings over a cup.",
   ],
   [
     "Keeps the stables and breaks horses to saddle and harness. Any settlement on a road needs one.",
-    "Maintains stabling and trains horses for the saddle and the traces. Indispensable wherever a road runs through.",
+    "Maintains stabling and trains horses for the saddle and the traces.",
   ],
   [
     "A flat-bottomed ferry over the river, the crossing rights held in one family. Carts, beasts and walkers wait their turn on the bank.",
@@ -336,23 +336,23 @@ const PAIRS = [
   ],
   [
     "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.",
-    "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.",
+    "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. A shallow hull that flexes, with parts that can be swapped out, is a specialist's work.",
   ],
   [
-    "A bridge with a toll house upon it. The keeper takes the passage fees and sees to simple upkeep. The income is small but never fails.",
-    "A toll house guards this bridge; its keeper gathers the crossing fees and handles the basic repairs. Modest revenue, but steady.",
+    "A bridge with a toll house upon it. The keeper takes the passage fees, which are small but regular, and sees to simple upkeep.",
+    "A toll house guards this bridge. Its keeper gathers the crossing fees, never much but always something, and handles the basic repairs.",
   ],
   [
-    "Water or wind drives the grindstones, and with them goes the sole right to grind. Whoever keeps them tends to be the richest in the village, and the least loved.",
-    "Milling here is a monopoly, water or wind powered. Its keeper is usually the wealthiest villager and, for that reason, the most begrudged.",
+    "Water or wind drives the grindstones, and with them goes the sole right to grind. Whoever keeps them tends to be the richest in the village, and is seldom liked.",
+    "Milling here is a monopoly, water or wind powered. Whoever holds it is usually the wealthiest villager, and is resented for it.",
   ],
   [
-    "A full-time smith. Indispensable for tools and shoeing.",
+    "A full-time smith, for tools and shoeing.",
     "Works metal full-time. Tools and horseshoes depend on this work.",
   ],
   [
     "Houses, carts, and furniture, all of it made here.",
-    "Raises houses, builds carts, makes furniture.",
+    "Puts up houses, and makes carts and furniture.",
   ],
   [
     "Lays roofs and mends them.",
@@ -363,12 +363,12 @@ const PAIRS = [
     "Casks for storage and carriage, all made here.",
   ],
   [
-    "Herbal medicines, poultices, and everyday remedies for sale. Nothing magical here, no acid flasks. The proprietor knows the roots that break a fever and the mushrooms that end a life. Herbalism supplies on hand.",
+    "Herbal medicines, poultices, and everyday remedies for sale, with herbalism supplies on hand. There is nothing magical here and no acid flasks. The proprietor knows the roots for a fever, and which mushrooms not to eat.",
     "Sells poultices, common cures, and medicines drawn from herbs. Magical compounds and acid are no part of this trade. Its keeper can name which root treats fever and which mushroom kills, and keeps herbalism supplies in stock.",
   ],
   [
-    "Bows, crossbows, and arrows all made here. Finished ammunition sells off the shelf, and custom bows are made to order. Any adventurer with an empty quiver comes here first.",
-    "Turns out bows, crossbows, and arrows, selling ready-made ammunition and taking commissions for bespoke bows. The first door an adventurer knocks on when the quiver runs dry.",
+    "Bows, crossbows, and arrows. Ammunition is sold off the shelf, and bows are made to order. Adventurers come here first when they run out of arrows.",
+    "Turns out bows, crossbows, and arrows, selling ready-made ammunition and taking commissions for bespoke bows.",
   ],
   [
     "A saw driven by water or ox, for cutting raw logs into planks and beams whenever logs can be had, for building and furniture-making.",
@@ -376,59 +376,59 @@ const PAIRS = [
   ],
   [
     "Turns malted grain into ale by the barrel. Only bread takes more of the grain. It supplies both alehouses and homes.",
-    "Makes ale in bulk from malted grain. The second-greatest draw on the grain supply after bread. Alehouses and households alike are stocked from here.",
+    "Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. Alehouses and households are stocked from here.",
   ],
   [
-    "Turns hides to leather with oak bark, whenever hides can be had. The stink of it keeps it downstream. Without it there are no shoes, no harness, no straps.",
-    "Hides become leather here whenever hides can be had, cured with oak bark. It reeks, and so it sits downstream, but shoes, harness, and straps all depend on it.",
+    "Turns hides to leather with oak bark, whenever hides can be had, for shoes, harness, and straps. The stink of it keeps it downstream.",
+    "Hides become leather here whenever hides can be had, cured with oak bark. It reeks, and so it sits downstream. People need the leather for shoes, harness, and straps.",
   ],
   [
-    "Finishes woven cloth, cleaning and thickening it, the work often driven by water. Raw weave leaves as hard-wearing textile.",
-    "Cleans and felts fresh-woven cloth to finish it, frequently by water power, turning loose weave into a durable fabric.",
+    "Woven cloth is cleaned and thickened here, often by water power, and comes out hard-wearing.",
+    "Cleans and felts fresh-woven cloth, often by water power, so that it wears well.",
   ],
   [
-    "Colours cloth, whether raw fibre or finished weave. Without it there is nothing but undyed grey wool.",
-    "Puts colour into wool and cloth, raw or woven. Anything beyond plain grey wool depends on the work.",
+    "Dyes raw fibre and woven cloth. Wool that has not been through here is grey.",
+    "Puts colour into wool and cloth, raw or woven.",
   ],
   [
     "Pottery for the household (plates, jugs, vessels for storage), thrown at the wheel and fired in a small kiln whenever clay can be had.",
-    "A wheel and a modest kiln for domestic ware: plates, jugs, and storage jars, made whenever clay can be had.",
+    "Plates, jugs, and storage jars, made with a wheel and a modest kiln whenever clay can be had.",
   ],
   [
-    "Shapes and fires clay into bricks for building, whenever clay can be had. With them, structures can be made to last. Clay and fuel are needed.",
-    "Moulds and a kiln for building brick, fired whenever clay can be had; brick allows sturdier, more lasting construction. The work depends on clay and fuel.",
+    "Shapes and fires clay into bricks, whenever clay can be had, for buildings that are meant to last. The kiln needs fuel too.",
+    "Moulds and a kiln for building brick, fired whenever clay can be had. It takes fuel as well. Brick makes for sturdier buildings.",
   ],
   [
-    "Makes and mends shoes and boots. Everyone needs something on their feet, which keeps this among the steadiest trades going.",
-    "Cuts and repairs footwear of every kind. Since no one goes unshod, the work never dries up.",
+    "Makes and mends shoes and boots. It is a reliable trade, since everyone needs something on their feet.",
+    "Cuts and repairs footwear of every kind, and always has work.",
   ],
   [
-    "Cuts and stitches finished cloth into clothes, filling the middle ground between the home seamstress and the master clothier.",
-    "Makes garments from finished cloth, serving those above the household seamstress but below the master clothier.",
+    "Cuts and stitches finished cloth into clothes, for people who can pay for more than home sewing but not for a master clothier.",
+    "Makes garments from finished cloth, for customers of the middling sort.",
   ],
   [
-    "Attends births, handles the hard labours, and gives what women's care there is. No medical service in a settlement is called upon more.",
-    "Sees mothers through childbirth, works the difficult deliveries, and tends the ordinary complaints of women. The most-used healer anywhere.",
+    "Attends births, handles the hard labours, and gives what women's care there is.",
+    "Sees mothers through childbirth and difficult deliveries, and tends the ordinary complaints of women.",
   ],
   [
-    "Works wood into the useful and the ornamental alike (tool handles, holy figures, inlay for furniture) and makes the sacred images and reliquaries the church requires.",
+    "Carves tool handles, holy figures, and inlay for furniture, and makes the sacred images and reliquaries the church requires.",
     "Carves both plain and decorative pieces from wood: handles for tools, religious figures, furniture inlay. Sacred images and reliquaries are carved here too.",
   ],
   [
     "One of the few here who can read and write: letters copied, plain contracts set down, documents read out for those who cannot. Usually schooled at a monastery, or by whoever here could teach.",
-    "Literate where most are not: copying correspondence, drawing up simple contracts, and reading papers aloud for the unlettered. As often as not the priest's assistant or a monastery-taught layman.",
+    "Reads papers aloud for the unlettered, copies their correspondence, and draws up simple contracts. As often as not the priest's assistant or a monastery-taught layman.",
   ],
   [
     "A mapmaker's workshop, drawing and selling road maps of the region, property surveys, and rough sketches of the wilds pieced from travellers' tales. Uncommon enough that most villages lack one.",
-    "Here a craftsman renders and sells maps: regional roads, land surveys, and crude wilderness charts drawn from what travellers report. Few enough exist that the average village has none.",
+    "Here a craftsman draws and sells maps: regional roads, land surveys, and crude wilderness charts made from what travellers report.",
   ],
   [
     "A small shrine by the road at the edge of the parish. No priest keeps it.",
     "A prayer marker set beside the road where the parish ends, with no clergy of its own.",
   ],
   [
-    "The hub of village life. Built in stone. Tithes are compulsory.",
-    "Stone-built and central to everything. Tithing is not optional.",
+    "Built in stone. Most of village life goes on in it or around it, and tithes are compulsory.",
+    "Stone-built, and in the middle of everything. Tithing is not optional.",
   ],
   [
     "Hallowed ground about the church.",
@@ -440,11 +440,11 @@ const PAIRS = [
   ],
   [
     "A circle of druids bound to the land. They keep the seasons in order, treat with wild things when they trouble men, and know which streams run clean. Most at home in forest or in isolation, they still adapt. Some tend gardens in the city, or groves hidden within it.",
-    "Druids gathered in a circle and rooted to the country around them, ordering the seasons, mediating quarrels with wild creatures, and knowing the clean streams from the foul. Forested and remote places suit them best, yet they bend to circumstance. A few keep city gardens or concealed urban groves.",
+    "Druids gathered in a circle. They order the seasons, mediate quarrels with wild creatures, and know the clean streams from the foul. They prefer forests and remote places, but a few keep gardens or hidden groves in cities.",
   ],
   [
     "Shared business is settled by the elders together. There is no reeve and no steward; the old families decide among themselves.",
-    "No reeve, no steward. The village's old families meet as elders and settle common affairs between them.",
+    "The elders of the old families settle the village's affairs between them, with no reeve or steward over them.",
   ],
   [
     "A steward in the lord's service, gathering the rents and pressing the manor's authority on a village that is bound to it.",
@@ -455,8 +455,8 @@ const PAIRS = [
     "A peasant elected by the others, to parcel out the labour dues, mediate disputes, and speak for the village to those above it.",
   ],
   [
-    "The oldest or most respected villager steers the decisions on standing alone, holds no office, and is heeded all the same.",
-    "The eldest or best-regarded resident guides what the village decides: an authority of regard, not of office.",
+    "The oldest or most respected villager has no office but steers the decisions, and the others go along.",
+    "The eldest or best-regarded resident guides what the village decides, without holding any office.",
   ],
   [
     "Built of timber on stone footings.",
@@ -468,27 +468,27 @@ const PAIRS = [
   ],
   [
     "A palisade or an earthen berm around the edge. It governs the approaches and slows an attack.",
-    "Perimeter stakes or a raised bank of earth, set to control the ways in and blunt an assault.",
+    "A ring of stakes or a raised bank of earth, set to control the ways in and blunt an assault.",
   ],
   [
     "A community drawn up for its own defence. It turns out for raids and monster attacks, and holds together better than any hamlet levy.",
-    "Organized local defence, mustered against raiders and monsters alike. Steadier than the levies a hamlet can raise.",
+    "Local people, organized to defend the place. They muster against raiders and monsters.",
   ],
   [
     "A drinking hall for old soldiers and mercenaries put out to pasture. It offers rough security, the odd brawl, and now and then work for a party in want of swords.",
-    "Where retired soldiers and sellswords do their drinking. Security of a sort, the occasional brawl, and, from time to time, a job for anyone needing hired blades.",
+    "Where retired soldiers and sellswords do their drinking. They keep a sort of order, though it sometimes comes to blows, and anyone who needs to hire blades asks here.",
   ],
   [
     "A modest resident spellcaster. Minor spells only.",
-    "A minor caster who lives here. Minor spells and no greater.",
+    "A minor caster who lives here and knows only small spells.",
   ],
   [
     "Casts basic healing spells. Closing a wound costs more than most households earn in a month.",
     "A healer of simple spells, whose fee for closing a wound is more than a household sees in a month.",
   ],
   [
-    "A licensed hall that posts bounties, coordinates the hunting of monsters, and musters armed help in emergencies across the surrounding land. Commoner out on the frontier.",
-    "Chartered under licence, the hall sets bounties, organizes monster-hunts, and answers armed emergencies for the territory about it. Found more often in frontier country.",
+    "A licensed hall, of a kind commoner out on the frontier. It posts bounties, coordinates the hunting of monsters, and musters armed help in emergencies across the surrounding land.",
+    "The hall is licensed to set bounties, organize monster-hunts, and answer armed emergencies for the territory about it. Frontier country has more of them.",
   ],
   [
     "The one to see when stolen goods need moving without noise. The dealing is done from behind a legitimate trade.",
@@ -499,7 +499,7 @@ const PAIRS = [
     "A handful of tunnels under the houses, cut to slip contraband past the law.",
   ],
   [
-    "A singer, fiddler, or piper who lives here, playing the festivals and the weddings, and in song keeping the local history alive.",
+    "A singer, fiddler, or piper who lives here and plays at the festivals and the weddings. The local history is kept in the songs.",
     "The village's own singer, fiddler, or piper, heard at every festival and wedding. Through those songs the settlement's history is remembered.",
   ],
   [
@@ -508,7 +508,7 @@ const PAIRS = [
   ],
   [
     "Crews tend kilns out in the woods and sell charcoal to smelters, smiths, and bakers. The metal trades here use up a forest a generation.",
-    "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens. At this pace of metalwork, a forest lasts a generation.",
+    "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens, which get through a great deal of it.",
   ],
   [
     "A mine of shafts and adits, with winding gear and ore carts at the head, worked whenever ore can be had.",
@@ -519,8 +519,8 @@ const PAIRS = [
     "Yards for dressing stone stand beside the quarry face, at work whenever good stone can be had.",
   ],
   [
-    "Held by charter. The heart of the town's trade.",
-    "Requires a market charter. A principal source of the town's trade.",
+    "Held by charter. Much of what the town buys and sells changes hands here.",
+    "Requires a market charter. It accounts for a good part of the town's trade.",
   ],
   [
     "The central plaza where the weekly market and the fairs are held.",
@@ -535,11 +535,11 @@ const PAIRS = [
     "Trade in certain goods runs through their hands alone.",
   ],
   [
-    "Foreign coin exchanged. The first stirrings of banking.",
-    "They change coin from abroad. Banking in its infancy.",
+    "Foreign coin is changed here, and some money lent.",
+    "They change coin from abroad, and do some simple banking.",
   ],
   [
-    "Takes pledges and lends at steep interest, no questions asked. It is the only credit for labourers, journeymen, and whoever the banks refuse.",
+    "Takes pledges and lends at steep interest, no questions asked. The customers are labourers, journeymen, and others the banks refuse.",
     "High-interest loans against pledged goods, with no questions. For labourers, journeymen, and anyone the banks will not serve, it is the only lender.",
   ],
   [
@@ -547,48 +547,48 @@ const PAIRS = [
     "Lodging for the travelling trade.",
   ],
   [
-    "Houses for drink. And for company.",
+    "Houses for drink and for company.",
     "Drinking houses, and the town's gathering places.",
   ],
   [
-    "Built for the road: relay stabling, coaches on a schedule, meals at set hours, and a room for waiting passengers. Horses are changed here, not merely rested.",
-    "A house made for travellers by coach: fresh horses stabled, departures timed, fixed mealtimes, and a passengers' waiting room. The teams are swapped out, not just given a rest.",
+    "Relay stabling, coaches on a schedule, meals at set hours, and a room for waiting passengers. A tired team is left here and a fresh one taken on.",
+    "A house made for travellers by coach: fresh horses stabled, departures timed, fixed mealtimes, and a passengers' waiting room.",
   ],
   [
-    "Coordinates caravan assembly, departure times, and word of the roads. Merchants register cargo, take on guards, and pool ventures here.",
-    "Where regional caravans are mustered, scheduled, and briefed on their routes. Traders enrol their goods, hire escorts, and strike joint ventures.",
+    "The post puts caravans together and times their departure, and has word of the roads. Merchants register cargo here, take on guards, and pool ventures.",
+    "Regional caravans are mustered here, and told when to leave and by what road. Traders enrol their goods and hire escorts, and some go shares in a venture.",
   ],
   [
-    "A guild of carters, teamsters, and pack-drivers who haul goods overland for pay. They know every road, every toll, and every road shut by season, and price their work by it.",
-    "Professional carters and teamsters, organized, moving cargo across country for hire. Every route, levy, and winter closure is known to them, and billed for.",
+    "A guild of carters, teamsters, and pack-drivers who haul goods overland for pay. They know every road and toll, and which roads the season shuts.",
+    "Professional carters and teamsters, organized, moving cargo across country for hire. They know the routes and the levies, and which roads close in winter, and charge for it.",
   ],
   [
-    "Stabling, horse-dealing, and farriery gathered in one quarter, serving merchants, soldiers, and travellers in want of a fresh mount.",
-    "A district given to stables, horse-trade, and the farrier's craft, for any merchant, soldier, or traveller needing a new mount.",
+    "Stabling, horse-dealing, and farriery, all in one quarter. Merchants, soldiers, and travellers look here for a fresh mount.",
+    "A district of stables and horse dealers, with farriers among them. Anyone who needs a new mount can find one here.",
   ],
   [
     "Horses, dogs and falcons, broken and trained to order.",
     "Horses, dogs, and falcons, each trained for its work.",
   ],
   [
-    "Keeps relay horses at the coaching inn for fast message riders. Letters and small parcels move far faster than anyone on foot.",
-    "A relay of fresh horses stabled at the coaching inn carries letters and small packages far faster than foot traffic could.",
+    "Keeps relay horses at the coaching inn for the message riders, who take letters and small parcels.",
+    "A relay of fresh horses stabled at the coaching inn carries letters and small packages far faster than a messenger on foot could.",
   ],
   [
-    "Builds and mends ocean-going merchantmen. It wants a steady supply of timber, iron fittings, and skilled shipwrights. A great employer, and a heavy investment of capital.",
-    "Sea-going trade vessels are built and repaired here, on a footing of constant timber, iron fittings, and specialist labour. It employs many and ties up much capital.",
+    "Builds and mends ocean-going merchantmen. It employs a great many people, and needs timber, iron fittings, skilled shipwrights, and a lot of capital.",
+    "Sea-going trade vessels are built and repaired here. It takes a constant supply of timber and iron fittings, many specialist hands, and much capital.",
   ],
   [
-    "A fleet of river barges working scheduled and commissioned runs. It carries bulk cargo, passengers, and military supply along the river network.",
-    "River barges run in fleet, some to a schedule and some to order. Bulk freight, passengers, and army supply all move on them through the river network.",
+    "Passengers, bulk cargo, and army supplies go by its fleet of river barges, on regular runs or on commission.",
+    "River barges, some running to a schedule and some to order. They take bulk freight and passengers, and supply the army up and down the river.",
   ],
   [
-    "A dock on river or coast. Bulk trade and river carriage depend on it.",
-    "Coastal or riverside wharfage, without which no heavy water-borne trade moves.",
+    "A dock on river or coast, for bulk trade and river carriage.",
+    "Coastal or riverside wharfage for the heavy trade that goes by water.",
   ],
   [
     "It orders waterborne traffic, gathers anchorage fees, assigns the berths, and enforces port law.",
-    "Traffic is regulated here, anchorage fees collected, berths handed out, and sea-law enforced.",
+    "Berths are given out here and anchorage fees taken. The same office keeps the traffic in order and enforces sea-law.",
   ],
   [
     "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.",
@@ -596,34 +596,34 @@ const PAIRS = [
   ],
   [
     "Shared grain stores that even out the harvests and hold off famine.",
-    "Grain kept in common, a hedge against lean harvests and hunger.",
+    "Grain kept in common against a lean harvest.",
   ],
   [
-    "Storage for merchants' goods held back for sale, transit, or the season's distribution. No trade-route settlement does without it.",
-    "Warehouses where traders keep stock awaiting sale, shipment, or seasonal release. Indispensable to any town on a trade route.",
+    "Storage for merchants' goods held back for sale, transit, or the season's distribution.",
+    "Warehouses where traders keep stock awaiting sale, shipment, or seasonal release.",
   ],
   [
-    "Heated water for communal bathing. Some places treat it as a gathering-house, others eye it as a den of vice, but nowhere in town carries more rumour and news.",
-    "A shared bath fed with heated water, prized as a social hub in one culture and mistrusted as a haunt of vice in another. Whichever it is, it is where the town's talk collects.",
+    "Heated water for communal bathing. It is a gathering-house or a den of vice, depending on who is asked, and nowhere in town carries more rumour and news.",
+    "A shared bath fed with heated water, where the town's talk collects. Some mistrust it as a haunt of vice.",
   ],
   [
-    "Enslaved people sold at public auction. Taken in war, ruined by debt, condemned by court, or trafficked. Where the law permits slavery, this counts as civic commerce.",
-    "A public sale of the enslaved: war captives, debtors, convicts, and the trafficked. In places where slavery is lawful, it stands as ordinary commercial infrastructure.",
+    "Enslaved people are sold here at public auction: taken in war, ruined by debt, condemned by a court, or trafficked. Where the law permits slavery, nobody hides it.",
+    "A public sale of the enslaved: war captives, debtors, convicts, and the trafficked. Where slavery is lawful, it is a sale like any other.",
   ],
   [
     "A formal house for the sale of costly goods: estates, ships, livestock, art, and now and then a whole household's goods. It takes a premium from buyer and seller both.",
-    "The recognized venue for high-value lots, be they estates, ships, livestock, art, or on occasion a debtor's whole house. Both buyer and seller pay its premium.",
+    "Costly lots are sold here: estates, ships, livestock, art, and on occasion a debtor's whole house. Buyer and seller both pay a premium.",
   ],
   [
-    "Tests the purity of precious metals brought in. Infrastructure without which banking and minting cannot work. It charges by the assay.",
-    "Precious metals are proved here for their fineness, a necessity for any bank or mint. A fee is taken on each test.",
+    "Tests the purity of precious metals brought in, and charges by the assay. Banks and mints rely on it.",
+    "Precious metals are proved here for their fineness, and a fee is taken on each test.",
   ],
   [
     "Turns refined precious metal into standard coin. It runs only under noble or royal charter, and earns the granting authority no small revenue.",
-    "Coin of uniform standard struck from refined precious metal. A noble or royal charter is required, and the grant brings its holder considerable revenue.",
+    "Under a noble or royal charter, coin of one standard is struck here from refined precious metal. The grant is worth a good deal to whoever holds it.",
   ],
   [
-    "A small licensed register office among much larger trades. It pays for arrivals and writes them down: who, from where, and carrying word of what.",
+    "A small licensed register office. It pays for word of arrivals and writes it down: who they are, where they came from, and what news they carry.",
     "The modest end of the news trade. A paid register of who came into the city and what they reported, kept openly and taxed like any other counter.",
   ],
   [
@@ -636,29 +636,29 @@ const PAIRS = [
   ],
   [
     "Sets precious metal and gemstones into rings, necklaces, seals, and other luxuries. The work is to commission; stones are valued, and now and then bought from customers who keep quiet about provenance.",
-    "Rings, necklaces, seals, and finery, worked from gold and gemstone. Orders are taken, stones appraised, and the occasional purchase from a discreet seller is not refused.",
+    "Rings, necklaces, seals, and finery, worked from gold and gemstone. Orders are taken and stones appraised, and now and then a piece is bought from a discreet seller.",
   ],
   [
     "Builders and makers of furniture.",
-    "They raise buildings and craft furniture both.",
+    "They put up buildings and make furniture.",
   ],
   [
-    "A proper shop kept by a trained herbalist, its shelves stocked and a back room set aside for consultations. It sells herbalism kit supplies, common antidotes, medicinal herbs, and basic surgical dressings. A few of its keepers also work as chirurgeons.",
+    "A proper shop kept by a trained herbalist, its shelves stocked and a back room set aside for consultations. It sells herbalism kit supplies, common antidotes, medicinal herbs, and basic surgical dressings. Some of these herbalists also work as chirurgeons.",
     "An established herbalist's shop, well stocked, with a back room for private consultation. On offer are herbalism kit supplies, common antidotes, medicinal herbs, and simple surgical dressings, and some apothecaries here double as chirurgeons.",
   ],
   [
     "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.",
-    "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. Enough to resupply the caravans and outfit their guards.",
+    "A guild of bowyers and fletchers. It sells standard arrows by the sheaf and special broadheads, and makes composite bows on commission. The caravans resupply here and outfit their guards.",
   ],
   [
-    "A mill driven by water or ox, cutting planks and beams for builders. Sited near timber, it can meet a whole region's building needs. The crew is permanent.",
-    "Water or ox power turns logs into planks and beams for the construction trade. A town with timber to hand supplies the region's building work, and keeps a standing crew to do it.",
+    "A mill driven by water or ox, with a permanent crew, cutting planks and beams for builders. Sited near timber, it can supply a whole region.",
+    "Water or ox power turns logs into planks and beams for the building trade. A town with timber to hand supplies the whole region, and keeps a standing crew to do it.",
   ],
   // BAR3-PLACES (H4, 2026-11-15): no beer sent beyond the town (a brewery stands where no beer is exported): both texts
   // claim the taverns, the grain and the hands only.
   [
     "Ale and beer brewed at commercial scale, supplying the town's taverns. It eats grain and hires hands in quantity.",
-    "A brewery working at commercial scale. It keeps the taverns stocked, and stands among the larger buyers of grain and employers in the town.",
+    "A brewery working at commercial scale. It keeps the taverns stocked, and few in the town buy more grain or employ more hands.",
   ],
   [
     "A cellar of presses and casks for wine, from grapes grown near or must brought in, whenever either can be had. Such wine as it holds goes by the barrel, and by the bottle to the rich.",
@@ -669,19 +669,19 @@ const PAIRS = [
     "The making of leather. Sited downwind and downstream of the rest where a town can manage it.",
   ],
   [
-    "A full tannery of many vats and a guild-trained workforce, turning out fine leather for shoes, armour, and saddlery.",
-    "Multiple vats, trained hands from the guild. A proper tannery whose leather is good enough for footwear, armour, and saddlery.",
+    "A full tannery of many vats, where guild-trained hands turn out fine leather for shoes, armour, and saddlery.",
+    "A proper tannery with many vats and guild-trained hands, whose leather is good enough for footwear, armour, and saddlery.",
   ],
   [
     "The making of cloth, usually under a guild.",
     "Cloth-work, more often than not guild-run.",
   ],
   [
-    "A guild of shoemakers turning out boots, shoes, and sandals for the townsfolk. Its quality is strictly regulated.",
-    "Organized cobblers who shoe the town in boots, shoes, and sandals, with quality kept under strict regulation.",
+    "A guild of shoemakers turning out boots, shoes, and sandals for the townsfolk. It is strict about quality.",
+    "Organized cobblers who shoe the town in boots, shoes, and sandals, with strict rules on quality.",
   ],
   [
-    "Master clothiers cutting garments from finished cloth, working clothes and household livery alike.",
+    "Master clothiers cutting garments from finished cloth. They make livery for great households, and working clothes too.",
     "A guild of master clothiers who make up finished cloth into everything from labourers' wear to noble livery.",
   ],
   [
@@ -693,8 +693,8 @@ const PAIRS = [
     "Bread baked for sale, with the guild setting the price.",
   ],
   [
-    "Charcoal furnaces reduce raw ore to refined metal. It stands between the mine and the smithy.",
-    "Refines crude ore into workable metal over charcoal fire. The industrial step from what the mine yields to what the smith uses.",
+    "Charcoal furnaces reduce raw ore to refined metal. The mine sends its ore here, and the smithy buys the metal.",
+    "Takes crude ore from the mine and refines it over charcoal fire into metal the smith can work.",
   ],
   [
     "Candles from tallow and beeswax, and soap and rope besides from much the same stock. Without it there is no light.",
@@ -702,19 +702,19 @@ const PAIRS = [
   ],
   [
     "Glass worked on a small scale, whenever sand reaches the furnace: bottles, window panes, goblets. It calls for silica sand, potash, and a skilled hand at the furnace.",
-    "A modest glassworks for bottles, panes, and goblets, dependent on silica sand, potash, and a practised furnace operator.",
+    "A modest glassworks for bottles, panes, and goblets. It uses silica sand and potash, and the work takes practice.",
   ],
   [
-    "Spins hemp, flax, and other plant fibres into rope and cordage. Ships, building work, and farming all depend on it.",
-    "Rope and cordage twisted from hemp, flax, or whatever plant fibre comes to hand. Nothing sails, rises, or is harvested without it.",
+    "Spins hemp, flax, and other plant fibres into rope and cordage. People buy it for ships, for building, and for work on the land.",
+    "Rope and cordage twisted from hemp, flax, or whatever plant fibre comes to hand.",
   ],
   [
-    "Books and broadsheets, where the technology has arrived.",
+    "Books and broadsheets, printed on a press.",
     "Printed books and broadsheets, struck off by the sheet.",
   ],
   [
     "Sells road maps, regional surveys, and coastal charts, and takes commissions to survey estates or sketch dungeons. An older collection is kept for reference. Adventurers, merchants, and army scouts all stop here.",
-    "Road maps, regional surveys, and coastal charts for sale; estate surveys and dungeon sketches to order; a reference shelf of older maps to consult. A usual call for anyone who travels with purpose: adventurer, merchant, or scout.",
+    "Road maps, regional surveys, and coastal charts for sale; estate surveys and dungeon sketches to order; a reference shelf of older maps to consult. Merchants and scouts use it as much as adventurers do.",
   ],
   [
     "They set the standard of work, the prices, and the terms of apprenticeship.",
@@ -741,16 +741,16 @@ const PAIRS = [
     "The ailing poor are nursed here, most often by a religious order.",
   ],
   [
-    "A charity house sheltering the destitute poor, the aged, and the disabled who cannot work. Church endowment and wealthy donors pay for it. Board and lodging are given; prayers for the benefactors are returned.",
+    "A charity house sheltering the destitute poor, the aged, and the disabled who cannot work. Church endowment and wealthy donors pay for it. Residents get board and lodging, and say prayers for the benefactors.",
     "Kept for the poor, the old, and the crippled who have no work in them, funded by church endowment and rich patrons. It feeds and houses its residents, who repay the kindness in prayer for those who gave it.",
   ],
   [
     "Takes in abandoned infants and small children and keeps them in basic care until they are apprenticed, placed with families, or raised on within its walls. The church usually runs it. A turning wheel set in the wall lets a child be left anonymously after dark.",
-    "Abandoned babies and young children are received here and given plain care until apprenticeship, a family placement, or a childhood spent in the house itself. Generally a church foundation. The wheel in the wall admits a child by night, no name asked.",
+    "Abandoned babies and young children are received here and given plain care until they are apprenticed or a family takes them, or else they grow up in the house itself. Generally a church foundation. The wheel in the wall admits a child by night, no name asked.",
   ],
   [
     "Senior druids who govern how their circle deals with the town. They may keep a grove hidden beneath the streets, hold the line between the town's spread and the wild, or advise its rulers on the land.",
-    "A council of elder druids charged with their circle's standing in the town: sometimes tending a concealed grove below the streets, sometimes mediating between expansion and wild ground, sometimes counselling those in power on ecological matters.",
+    "A council of elder druids who answer for their circle's standing in the town. They may tend a hidden grove below the streets, mediate where the town spreads into wild ground, or advise those in power on the land.",
   ],
   [
     "One of the lord's choosing governs, and noble authority overrides whatever the town was accustomed to.",
@@ -758,7 +758,7 @@ const PAIRS = [
   ],
   [
     "A loose council of leading citizens sees to the town's common business. It answers to no one in particular, but the work gets done.",
-    "The town's notables gather and settle its common business by consensus. Less answerable than an elected body, but steady.",
+    "The town's notables gather, unelected, and settle its common business by consensus. They are steady at it.",
   ],
   [
     "The town's leadership, whether elected or named to office.",
@@ -800,12 +800,12 @@ const PAIRS = [
     "A few cells, and a place for punishment in public view.",
   ],
   [
-    "The able-bodied poor are given shelter and food, and made to earn it at compulsory labour: textile work, grinding, construction. It is not a prison, though the distinction is thin. It thins the ranks of vagrants and turns out goods besides, and its conditions are kept harsh on purpose, so that none grow too content to leave.",
-    "In return for a roof and a meal, the able-bodied poor are set to forced work: textiles, milling, construction. Not quite a gaol, but the line blurs. It cuts vagrancy and yields product, and the deliberately grim conditions are the point: dependency is meant to sting.",
+    "The able-bodied poor are given shelter and food, and made to earn it at compulsory labour: textile work, grinding, construction. It is not a prison, but it is run much like one. There are fewer vagrants because of it, and it turns out goods besides. Conditions are harsh on purpose, so that nobody settles in.",
+    "The able-bodied poor get a roof and a meal here in return for forced work at textiles, milling, or construction. It is not quite a gaol, though it is kept grim on purpose so that people would sooner stay away. It cuts vagrancy and yields goods.",
   ],
   [
-    "Gated stone defences. Costly to raise and no cheaper to keep up.",
-    "Masonry walls pierced by gates. Dear to build, dearer to maintain.",
+    "Gated stone defences, dear to raise and no cheaper to keep up.",
+    "Masonry walls pierced by gates. The upkeep costs more than the building did.",
   ],
   [
     "Guarded ways in and out, each with its keeper.",
@@ -824,12 +824,12 @@ const PAIRS = [
     "An innermost stronghold, the city's final hold under siege.",
   ],
   [
-    "A billet and hiring office for professional soldiers idle between campaigns. Caravan escort, garrison work, and short-term hire go at day-wages here. Cheaper than a standing army and steadier than a mob. These are salaried men who fight in formation, not for plunder.",
-    "Where a band of soldiers lodges and takes contracts between wars. They hire out by the day for escort, garrison duty, and brief campaigns: less costly than keeping an army, more dependable than a rabble. They form up for a wage, not for treasure.",
+    "A billet and hiring office for professional soldiers idle between campaigns. Caravan escort, garrison work, and short-term hire go at day-wages here, which costs less than a standing army. They are salaried and fight in formation.",
+    "Where a band of soldiers lodges and takes contracts between wars. They hire out by the day for escort, garrison duty, and brief campaigns, and cost less than keeping an army. They work for a wage and can be depended on.",
   ],
   [
     "A ranger post. Those here watch the wilds, keep the trails, and follow the movements of beasts. In a crisis they turn scout and tracker.",
-    "Rangers keep this lodge, minding the wilderness about the town, tending its trails, and marking where the beasts migrate. When trouble comes they scout and track for the town.",
+    "Rangers lodge here when they are not out on the trails, which are theirs to keep up. They know where the beasts migrate, and when trouble comes they scout and track for the town.",
   ],
   [
     "One wizard's home.",
@@ -844,20 +844,20 @@ const PAIRS = [
     "Scrolls of spells across the counter: the smallest charm at a craftsman's month of pay, a greater working at a merchant's year.",
   ],
   [
-    "A permanent circle, and a rare one. Dear to build and dearer to keep, calling for magical skill past what a town usually commands.",
-    "Rarely seen: a fixed teleportation circle whose construction and upkeep cost enormously, and which demands expertise beyond the ordinary town's means.",
+    "A rare permanent circle. It is dear to build and to keep, and calls for more magical skill than a town usually commands.",
+    "A fixed teleportation circle, which is a rare thing. Building and upkeep cost enormous sums, and an ordinary town has nobody with the skill for it.",
   ],
   [
-    "A chartered hall that serves as the region's chief adventuring hub. It posts contracts, grades the monster threats, keeps gear in repair, and runs the large operations no militia could handle.",
-    "The region's principal adventuring hub, working under charter. Contracts are posted here, monster threats graded, equipment maintained, and the great operations beyond any militia coordinated from its floor.",
+    "Held under charter, this is the chief adventuring hall in the region. It posts contracts, grades the monster threats, keeps gear in repair, and runs the large operations no militia could handle.",
+    "The region's principal adventuring hall, working under charter. Contracts are posted here and monster threats graded, and gear is looked after. Operations beyond any militia are run from here.",
   ],
   [
-    "A board where torchbearers and porters sign on by the session at a day labourer's wage.",
-    "Torchbearers and porters take work here by the session, paid what a day labourer earns.",
+    "A board where torchbearers and porters sign on at a day labourer's wage.",
+    "Torchbearers and porters take work here, and are paid what a day labourer earns.",
   ],
   [
     "Professional fighters, alone or in small bands, taking private work: guarding a person, collecting a debt, or quietly ending a difficulty.",
-    "Fighters for private hire, singly or in small groups: bodyguarding, debt-collection, and the discreet removal of problems.",
+    "Fighters for private hire, singly or in small groups. They guard people and collect debts, and will make a problem go away.",
   ],
   [
     "Contraband moved, and the duty on it never paid.",
@@ -868,12 +868,12 @@ const PAIRS = [
     "An organized crew of cutpurses and toughs, some 10 to 30 of them.",
   ],
   [
-    "Honest-looking trades that mask the dishonest kind.",
+    "Honest-looking trades with criminals behind them.",
     "Lawful businesses standing cover for unlawful work.",
   ],
   [
     "Tunnels and false cellars, dug and linked to move contraband beneath the streets.",
-    "A network of excavated passages joining cellars and yards to the town's edge. None of it on any map.",
+    "A network of excavated passages, on no map, joining cellars and yards to the town's edge.",
   ],
   [
     "Message birds kept above a city yard by people who declare nothing. The word arrives unsigned and moves faster than the watch.",
@@ -885,7 +885,7 @@ const PAIRS = [
   ],
   [
     "Fixed houses for performance.",
-    "Standing venues for the stage.",
+    "Permanent buildings, put up for plays.",
   ],
   [
     "Dice, cards, and the plainer games of chance.",
@@ -900,7 +900,7 @@ const PAIRS = [
     "Fights unlawful or half-lawful, staged in hidden places.",
   ],
   [
-    "Trains fighters for the crowd's amusement, drawn from prisoners, debtors, and volunteers. It supplies the arena circuit.",
+    "Trains fighters for the crowd's amusement, drawn from prisoners, debtors, and volunteers. It supplies the arenas.",
     "Prisoners, debtors, and the willing are made into fighters for public show, and sent on to feed the arenas.",
   ],
   [
@@ -908,11 +908,11 @@ const PAIRS = [
     "Fortunes told by Deception, with no real magic in them, for a few coins each.",
   ],
   [
-    "Fur processors, traders, and retailers gathered into one quarter. It is high-value work, for good fur is a luxury good.",
-    "Those who dress, trade, and sell fur, all pressed into one district. The trade runs high, quality pelts being luxuries.",
+    "Furriers and fur dealers gathered into one quarter. There is money in it, since good fur is a luxury.",
+    "Those who dress, trade, and sell fur, all pressed into one district.",
   ],
   [
-    "Trade that never closes, spread across several sites.",
+    "Trade goes on every day, at several sites.",
     "Standing markets in more than one quarter, open every day.",
   ],
   [
@@ -928,24 +928,24 @@ const PAIRS = [
     "Between them they handle much of the city's trade.",
   ],
   [
-    "Loans, coin exchange, and letters of credit. The beginnings of banking.",
-    "Lending, currency exchange, and credit by letter. Rudimentary banking.",
+    "Loans, coin exchange, and letters of credit.",
+    "They lend, change money, and give credit by letter, which is banking of a simple kind.",
   ],
   [
     "Several inn districts, given over to merchants, travellers, and those who stay long.",
-    "More than one quarter of inns, serving the merchant, the traveller, and the lingering guest.",
+    "More than one quarter of inns, for merchants, travellers, and guests who stay on.",
   ],
   [
-    "Permanent offices where caravan masters, merchants, and armed escorts do business. It handles bonded freight, route intelligence, the assembly of armed convoys, and the settling of commercial disputes.",
-    "A city-scale exchange with standing offices, where caravan masters meet merchants and armed escorts to transact. Bonded freight, route intelligence, armed convoy assembly, and commercial dispute resolution are all conducted here.",
+    "Permanent offices where caravan masters, merchants, and armed escorts do business: bonded freight, armed convoys, news of the routes. Commercial disputes are heard here as well.",
+    "A city-scale exchange with standing offices, where caravan masters meet merchants and armed escorts. They arrange bonded freight and armed convoys, trade word of the routes, and have their disputes settled.",
   ],
   [
-    "A city-scale yard building large merchant ships and warships alike. It holds several dry docks, a ropewalk, a sail loft, and its own ironworks. It employs many, and matters to the state's defence.",
-    "Here large merchant and war vessels are built at city scale, across multiple dry docks, with ropewalk, sail loft, and dedicated ironworks besides. A major employer, and a strategic military asset.",
+    "A city-scale yard building large merchant ships and warships. It holds several dry docks, a ropewalk, a sail loft, and its own ironworks. It employs many, and matters to the state's defence.",
+    "Here large merchant and war vessels are built at city scale, across several dry docks, with a ropewalk, a sail loft, and an ironworks besides. It employs a great many, and the state counts on it in war.",
   ],
   [
-    "Where there is coast or river to reach. Bulk trade cannot do without them.",
-    "Present only with sea or river access, and indispensable to trade in bulk.",
+    "Landings on the coast or the river, where cargo is handled in bulk.",
+    "The place for trade in bulk, by sea or by river.",
   ],
   [
     "Several large grain stores feed the city between them. The state keeps them.",
@@ -956,27 +956,27 @@ const PAIRS = [
     "Storage set aside for the merchants' stock.",
   ],
   [
-    "Heated communal baths. Some cultures make them a social hub, others suspect them of vice; either way they are the district's best place for rumour and news.",
-    "A public bathhouse with hot water, a gathering place in some cultures and a suspected den of vice in others. Nowhere in the district hears more news.",
+    "Heated communal baths. Some call them a meeting place and some a den of vice, and either way they are the district's best place for rumour and news.",
+    "A public bathhouse with hot water. People talk of vice and go there all the same, and nowhere in the district hears more news.",
   ],
   [
-    "A settled auction block with holding pens, registered brokers, and papers of provenance. Commerce in persons, sanctioned by law, taxed and regulated and woven into the city's economy.",
-    "An established block for the sale of persons, with holding facilities, licensed brokers, and provenance documents. The law permits it; it is taxed, regulated, and set deep in the city economy.",
+    "A settled auction block with holding pens, registered brokers, and papers of provenance. The trade in persons is lawful here, taxed and regulated, and the city's economy leans on it.",
+    "A permanent block where persons are held and sold. The brokers are licensed and keep the papers of provenance, and the sales are taxed.",
   ],
   [
-    "A standing, licensed quarter for the trade in persons: auction halls, holding compounds, broker offices, and the legal and financial apparatus around them. It works at a scale no single market block could reach.",
-    "A permanent district, licensed for commerce in persons, with auction halls, holding compounds, broker offices, and the attendant legal and financial infrastructure. The scale runs well beyond one market block.",
+    "A standing, licensed quarter for the trade in persons: auction halls, holding compounds, broker offices, and the legal and lending offices around them. No single market block could hold it all.",
+    "A permanent district, licensed for commerce in persons, with auction halls, holding compounds, broker offices, and the clerks and lenders to serve them. It takes up far more than one market block.",
   ],
   [
-    "Tests precious metal brought to market for purity, charging by the assay. Banking and minting depend on it.",
-    "An office that assays the purity of gold and silver brought to market, for a fee each time. Minting and banking cannot work without it.",
+    "Tests precious metal brought to market for purity, charging by the assay.",
+    "An office that assays the purity of gold and silver brought to market, for a fee each time. Banks and mints send theirs here.",
   ],
   [
     "Coin struck under state or noble charter. It sets a single standard of currency across the region and returns a steady revenue through seigniorage.",
-    "Chartered by state or noble to make coin, it standardizes the region's currency and yields significant ongoing revenue by seigniorage.",
+    "Makes coin under a charter from state or noble. The coin is the region's standard, and the seigniorage on it is a large and steady revenue.",
   ],
   [
-    "A guild house of the listening trade. Correspondents kept on several roads, an archive that sets one report against another, and a fixed price for an answer in writing. Costly, and the only counter that grades a claim before selling it.",
+    "A guild house that deals in news. It keeps correspondents on several roads, checks one report against another in its archive, and sells an answer in writing at a fixed price. It is costly, but no other counter grades a claim before selling it.",
     "A chartered house of correspondents. Reports arrive from several roads and are checked against each other before anything is sold. The written answer carries a standing rate and a grade.",
   ],
   [
@@ -989,7 +989,7 @@ const PAIRS = [
   ],
   [
     "Armourers, swordsmiths, and jewellers, each in its own guild.",
-    "Swordsmiths, armourers, jewellers. The trades kept to separate guilds.",
+    "Swordsmiths, armourers, and jewellers, kept to separate guilds.",
   ],
   [
     "Silks, spices, and other precious goods.",
@@ -1012,8 +1012,8 @@ const PAIRS = [
     "A mill turned by water or oxen that saws planks and beams for construction and keeps a standing crew.",
   ],
   [
-    "Brews ale and beer at commercial scale for the taverns and for regional sale. A major employer and a heavy buyer of grain.",
-    "Commercial brewing of ale and beer supplies the taverns and ships across the region, employing many and consuming grain in bulk.",
+    "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain.",
+    "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload.",
   ],
   [
     "Meat markets and shambles kept under strict civic rules.",
@@ -1025,14 +1025,14 @@ const PAIRS = [
   ],
   [
     "Windows, vessels, and mirrors. The craft demands real skill.",
-    "Glass for windows, vessels, and mirrors. Expert work, not casual.",
+    "Glass for windows, vessels, and mirrors, made by experts.",
   ],
   [
     "A guild of professional cartographers turning out regional maps, sea charts, property surveys, and military reconnaissance. It sells ready-made maps and works to commission. No maps in the region are more accurate than the city's.",
-    "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.",
+    "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, sea charts, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.",
   ],
   [
-    "Specialization carried to an extreme, down to gold-beaters and mirror-makers.",
+    "The crafts divide as far as they will go, down to gold-beaters and mirror-makers.",
     "Trades split so finely they yield gold-beaters and mirror-makers.",
   ],
   [
@@ -1052,8 +1052,8 @@ const PAIRS = [
     "More than one monastery, and no two of the same order.",
   ],
   [
-    "The bishop's seat, and its presence marks a city as a major one.",
-    "Seat of a bishop, and the mark of a first-rank city.",
+    "The bishop's seat, which few cities have.",
+    "Seat of a bishop, in a city of the first rank.",
   ],
   [
     "A large house for the sick poor, of 50 to 100 beds.",
@@ -1064,28 +1064,28 @@ const PAIRS = [
     "Rule falls to a royal or ducal appointee, the city being worked as a noble's fief.",
   ],
   [
-    "Officials, clerks, and ward officers do the city's daily business between them, whoever gives the orders. It runs by the momentum of its own paperwork.",
-    "A standing body of officials, clerks, and ward officers carries out the city's administration, functional whatever rules above it. What moves it is bureaucratic inertia.",
+    "Officials, clerks, and ward officers do the city's daily business between them, whoever gives the orders.",
+    "A standing body of officials, clerks, and ward officers runs the city's administration, and stays in place when its rulers change.",
   ],
   [
-    "A civic council backed by a complete administrative staff.",
-    "A civic council with the full apparatus of office beneath it.",
+    "A civic council with a full staff of officials.",
+    "The city is governed by a civic council, with a full set of offices beneath it.",
   ],
   [
-    "Effective power over the city sits with a consortium of guild masters.",
+    "The city is run, in all but name, by a consortium of guild masters.",
     "The guild masters, banded into a consortium, hold the real civic power.",
   ],
   [
-    "The settlement rules itself and the land around it as a sovereign polity, answering to no higher lord and holding no external charter.",
-    "An independent state in its own right, governing both itself and its hinterland. No overlord above it, no charter granted from outside.",
+    "The settlement rules itself and the land around it. There is no external charter, and it answers to no higher lord.",
+    "With no overlord above it and no charter from outside, this is an independent state, and it governs its hinterland too.",
   ],
   [
     "Formal power rests with an assembly of citizens; those entitled to vote argue and decide the major ordinances and appointments.",
-    "A citizens' assembly wields the formal authority, its eligible voters debating and settling the larger ordinances and the appointments to office.",
+    "A citizens' assembly wields the formal authority. In it, the voters debate and settle the larger ordinances and the appointments to office.",
   ],
   [
-    "The crown governs the city from here, in person or through a royal governor. The standing is high, and so is the scrutiny.",
-    "The crown governs here at first hand, whether the monarch sits in it or a viceroy does. Great prestige, and no less watchfulness.",
+    "The crown governs the city from here, in person or through a royal governor. The city gains standing by it, and is watched closely.",
+    "The crown governs here at first hand, and watches closely. Whether a monarch or a viceroy holds it, the place has standing.",
   ],
   [
     "The official announcer, reading proclamations, market prices, and news in the market squares at set hours, paid by the city or a guild.",
@@ -1100,7 +1100,7 @@ const PAIRS = [
     "Engineered waterworks: conduits feeding cisterns and fountains.",
   ],
   [
-    "A commanding seat of civic government.",
+    "A seat of civic government, made to impress.",
     "An imposing hall for the city's affairs.",
   ],
   [
@@ -1108,12 +1108,12 @@ const PAIRS = [
     "Commercial, criminal, and ecclesiastical benches, each in its own house.",
   ],
   [
-    "Holds debtors, criminals, and political prisoners alike.",
-    "For debtors, for criminals, and for the politically inconvenient.",
+    "Debtors and criminals are kept here, and political prisoners with them.",
+    "Keeps debtors and criminals, and anyone locked up for politics.",
   ],
   [
-    "Drains laid underground. Uncommon, and vital to public health.",
-    "Buried drainage. A rarity, and one the city's health depends on.",
+    "Drains laid underground, which is uncommon. There is less sickness because of them.",
+    "Buried drainage, a rare thing, and good for the city's health.",
   ],
   [
     "Towered stone walls. Several gatehouses along their length.",
@@ -1140,11 +1140,11 @@ const PAIRS = [
     "Where magic items are crafted.",
   ],
   [
-    "A permanent teleportation circle. Its use is restricted and its upkeep dear, but any settlement fortunate enough to hold one is transformed by it.",
-    "A fixed teleportation circle, guarded in its access and costly to keep. For the rare settlement that has one, it changes everything.",
+    "A permanent teleportation circle. Its use is restricted and its upkeep dear, but any settlement would want one.",
+    "A fixed teleportation circle, guarded and costly to keep. The few settlements that have one are nothing like what they were before it.",
   ],
   [
-    "Rival organizations.",
+    "Rival guilds.",
     "Guilds set against one another.",
   ],
   [
@@ -1173,27 +1173,27 @@ const PAIRS = [
   ],
   [
     "A warren of tunnels beneath the city, wide enough for cargo and old enough that no one alive knows every branch.",
-    "Excavated ways running under walls and wards alike; whole shipments pass below the city without touching a street.",
+    "Excavated ways under walls and wards. Whole shipments pass below the city without touching a street.",
   ],
   [
     "A covert guild. Brokers deal in knowledge by the piece, attach a grade to it, and will build a claim to order for a patron with the coin. It settles where the talk already runs thickest.",
-    "A hidden guild of information brokers. They sell by the piece, grade what they sell, and take commissions to put a story into circulation. Always sited among the fences and the houses that keep late hours.",
+    "A hidden guild of information brokers. They sell by the piece, grade what they sell, and take commissions to put a story into circulation. It is always found among the fences and the houses that keep late hours.",
   ],
   [
     "Trade in forbidden goods, conducted out of sight.",
     "Illicit wares, bought and sold in hidden places.",
   ],
   [
-    "A lone hand or small cell with no assassins guild behind it. Work comes through criminal go-betweens: less dependable, but deniable.",
-    "One killer, or a handful, answering to no assassins guild. Contracts arrive by way of criminal intermediaries, less reliable and for that reason harder to trace back.",
+    "A lone hand or small cell with no assassins guild behind it. Work comes through criminal go-betweens. The job is not always done, but nothing leads back to whoever paid.",
+    "One killer, or a handful, answering to no assassins guild. Contracts arrive by way of criminal intermediaries, which makes them hard to trace. The work is less reliable than a guild's.",
   ],
   [
     "It seizes free persons and slips them into slavery on forged provenance papers. No lawful market stands here to absorb them, so it keeps its own holding and its own routes.",
-    "Free persons are taken and passed into slavery through counterfeit provenance documents. With no lawful market to lean on, it moves them through its own apparatus.",
+    "Free persons are taken and passed into slavery through counterfeit provenance documents. With no lawful market to lean on, it holds and moves them itself.",
   ],
   [
-    "A wholly hidden operation that moves persons across borders outside any legal channel. It runs its own logistics, its own safe houses, and its own bought border officials.",
-    "An entirely clandestine trade in persons, carried across jurisdictions beyond the reach of law. Separate logistics, safe houses, and corrupted border infrastructure hold it together.",
+    "A wholly hidden operation that moves persons across borders outside any legal channel. It has its own routes and safe houses, and border officials in its pay.",
+    "A secret trade in persons, carried across jurisdictions beyond the reach of law. Safe houses, carriers of its own, and bribed border guards keep it going.",
   ],
   [
     "Music taught in the formal way, with an amphitheatre and dormitories.",
@@ -1213,7 +1213,7 @@ const PAIRS = [
   ],
   [
     "Constructed servants, put to the heavy work.",
-    "Servants made, not born, if magic permits it.",
+    "Servants that somebody built.",
   ],
   [
     "Corpses raised to labour. Not everyone approves.",
@@ -1221,58 +1221,58 @@ const PAIRS = [
   ],
   [
     "Between five and ten standing market districts, each to its own trade: grain, livestock, cloth, metals, exotica.",
-    "Five to ten permanent quarters given over to markets, sorted by ware: grain, livestock, cloth, metals, and the exotic.",
+    "Grain, livestock, cloth, metals, and exotic wares each have a permanent market quarter. There are five to ten of them in all.",
   ],
   [
-    "Where foreign merchant agents gather, trade disputes are arbitrated, and commodities change hands.",
-    "A centre for overseas trade representatives, the settling of commercial disputes, and dealing in commodities.",
+    "Foreign merchant agents meet here to deal in commodities. Trade disputes are arbitrated here too.",
+    "A centre for overseas trade, where representatives deal in commodities and have their disputes settled.",
   ],
   [
     "Dozens of merchant guilds, one for each major good and route, convened as a formal parliament of trade.",
     "Every principal commodity and trade route has its guild, scores of them in all, sitting together as a chartered guild parliament.",
   ],
   [
-    "A whole quarter given to money: banking across borders, credit by letter, and speculation in coin at scale.",
-    "The city's finance gathered into one district: international houses, letters of credit, and currency dealing on a grand scale.",
+    "A whole quarter given to money. Its banks lend across borders, give credit by letter, and gamble on the price of foreign coin.",
+    "The city's finance, gathered into one district. The houses here do business in many lands by letter of credit, and deal in large sums of foreign currency.",
   ],
   [
-    "A network of granaries run by the state, holding reserves against emergency.",
-    "State-managed grain stores, kept as a strategic reserve.",
+    "Several granaries run by the state, with a reserve kept for an emergency.",
+    "Grain stores run by the state and held in reserve.",
   ],
   [
-    "More than a hundred separate craft specializations, each with a guild. No trade goes unrepresented.",
+    "More than a hundred separate craft specializations, each with a guild.",
     "A guild for every trade imaginable, well past a hundred distinct crafts in all.",
   ],
   [
-    "Parishes by the score, anywhere from fifty to past a hundred. No street of the city is far from the faith.",
-    "Every quarter keeps its own parish, so that faith runs through every part of the city.",
+    "Parishes by the score, anywhere from fifty to past a hundred, and no street is far from one.",
+    "Every quarter keeps its own parish.",
   ],
   [
     "Burial has left the walls: grounds beyond every gate, each with its road and its gatekeepers, and a trade in plots the revenue office keeps an eye on.",
     "One central roll now holds what the local grounds can no longer track. Wards are assigned to grounds, so a family that moves across the city may find itself divided by the assignment.",
   ],
   [
-    "Between five and ten great monastic houses, each given to scholarship, contemplation, and charity at scale.",
-    "Five to ten major monasteries, their scholarly, contemplative, and charitable work carried out on a grand scale.",
+    "Between five and ten great monastic houses, each given to scholarship, contemplation, and charity.",
+    "Five to ten major monasteries. There is study and prayer in all of them, and their charity reaches a great many people.",
   ],
   [
     "The metropolitan cathedral, seat of the region's highest prelate and a draw for pilgrims.",
     "The great church of the metropolis. The region's chief religious authority sits here, and the faithful travel to it.",
   ],
   [
-    "Hospitals and infirmaries across the districts, medical care organized for a city's numbers.",
-    "A spread of hospitals and infirmaries throughout the quarters, ordered medical care at population scale.",
+    "Hospitals and infirmaries across the districts, run as one to look after a whole city's sick.",
+    "Hospitals and infirmaries throughout the quarters, enough for so large a population.",
   ],
   [
     "Tall, crowded blocks and tenement courts, with suburbs spreading beyond the walls.",
     "Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls.",
   ],
   [
-    "Aqueducts, cisterns, and fountains throughout. Water managed across the whole city at scale.",
-    "Several aqueducts feed cisterns and fountains spread across the districts, a water system built for a city's size.",
+    "Aqueducts, cisterns, and fountains throughout the city.",
+    "Several aqueducts feed cisterns and fountains spread across the districts, enough for a city of this size.",
   ],
   [
-    "The heart of metropolitan or state rule. A palace with its ministries, audience halls, and clerks' bureaux.",
+    "A palace with its ministries, audience halls, and clerks' bureaux, from which the metropolis or the state is ruled.",
     "Where the metropolis or the state governs from: palace, ministries, halls of audience, and offices without number.",
   ],
   [
@@ -1285,7 +1285,7 @@ const PAIRS = [
   ],
   [
     "The region's greatest store of learning: thousands of volumes, archives of maps, and the historical record.",
-    "No larger collection of knowledge exists in the region: thousands of books, a map archive, and the histories.",
+    "Thousands of books, a map archive, and the histories. No other collection in the region is as large.",
   ],
   [
     "Walls within walls: an outer line and an inner line, with gatehouses at every stage.",
@@ -1304,16 +1304,16 @@ const PAIRS = [
     "A formal college of magic. A complete curriculum, rooms for research, and a stream of visiting adepts.",
   ],
   [
-    "A formal legation from a power of another plane. It trades, it gathers word, and now and then it intervenes.",
-    "The standing diplomatic mission of a planar power: commerce, intelligence, and the occasional intervention.",
+    "A formal legation from a power of another plane. It is here for trade and for news, and has been known to intervene.",
+    "The standing diplomatic mission of a planar power. Most of its business is trade and news, though it does intervene now and then.",
   ],
   [
     "The criminal syndicate the city has never rooted out, for fear that open gang war would be worse.",
     "An underworld power the city has never rooted out, the alternative being the bloodshed of rival gangs.",
   ],
   [
-    "Miles of tunnel and catacomb turned to shelter for criminals and refugees alike.",
-    "An old warren of catacombs and passages, repurposed as a sanctuary for the hunted and the hiding.",
+    "Miles of tunnel and catacomb turned to shelter for criminals and refugees.",
+    "An old warren of catacombs and passages, where people who are hunted go to hide.",
   ],
   [
     "A standing underground market dealing contraband, forged papers, and services no law permits.",
@@ -1321,19 +1321,19 @@ const PAIRS = [
   ],
   [
     "Killing to order, done as a trade. It works through intermediaries and is never owned to in public.",
-    "A professional trade in murder, screened behind cutouts and admitted by no one.",
+    "Professional murderers, who deal with their customers through middlemen. No one will admit they are here.",
   ],
   [
-    "Standing venues, worked by professional companies.",
+    "Standing playhouses, worked by professional companies.",
     "Permanent playhouses with companies that make their living at it.",
   ],
   [
-    "High culture, kept by elite patrons.",
-    "A house of high art, sustained by the patronage of the elite.",
+    "High culture, paid for by rich patrons.",
+    "A house of high art. It lives on the favour of the rich.",
   ],
   [
     "Gaming houses packed together, kept honest by compelled truth.",
-    "A concentration of gaming houses, with compelled truth to enforce fair play.",
+    "A great many gaming houses, with compelled truth to enforce fair play.",
   ],
   [
     "Gladiators, or beasts set to fight, on a massive scale.",
@@ -1348,8 +1348,8 @@ const PAIRS = [
     "The city is home to an ancient dragon.",
   ],
   [
-    "Experiences worked by dream-walking magic: lucid dreams shared between minds, and speech within them.",
-    "Dream-walking magic sold as experience, offering shared lucid dreaming and communication through it.",
+    "Lucid dreams worked by dream-walking magic. Several people can share one and speak in it.",
+    "Dream-walking magic for sale. Those who buy it share a lucid dream, and can talk to each other in it.",
   ],
   [
     "Mooring towers, warded against the weather by magic.",
@@ -1361,7 +1361,7 @@ const PAIRS = [
   ],
   [
     "Each household takes its turn walking the lanes after dark, a lantern kept burning at the crossroads and the alarm raised at the first sign of trouble. Nobody is paid, and the households hold the rota.",
-    "A rota of unpaid householders who walk the lanes by night, keep a lantern lit at the crossroads, and raise the alarm. Whose turn it is, the rota decides.",
+    "A rota of unpaid householders who walk the lanes by night, keep a lantern lit at the crossroads, and raise the alarm.",
   ],
 ];
 
@@ -1897,21 +1897,21 @@ export const INSTITUTION_DESC_VARIANTS = Object.freeze({
  * every twin to the byte. VETOABLE wording, as before (the owner's).
  */
 export const DESC_VARIANT_SIBLINGS = Object.freeze({
-  'An overnight stop behind walls, offering stabling, a well, and basic supplies to caravans and long-haul travellers. Where the inn sees to comfort, this sees to the animals and the laden wagons.': Object.freeze([
-    Object.freeze({ text: 'An overnight stop behind walls, offering stabling, a well, and basic supplies to caravans and long-haul travellers. Where the inn sees to comfort, this sees to the animals and the laden wagons.', needs: Object.freeze(['walls']) }),
-    Object.freeze({ text: 'An overnight stop inside a fenced yard, offering stabling, a well, and basic supplies to caravans and long-haul travellers. Where the inn sees to comfort, this sees to the animals and the laden wagons.', twinOf: 'An overnight stop behind walls, offering stabling, a well, and basic supplies to caravans and long-haul travellers. Where the inn sees to comfort, this sees to the animals and the laden wagons.', excludes: Object.freeze(['walls']) }),
+  'An overnight stop behind walls for caravans and long-haul travellers, with stabling, a well, and basic supplies. There is room for the animals and the laden wagons, and not much comfort.': Object.freeze([
+    Object.freeze({ text: 'An overnight stop behind walls for caravans and long-haul travellers, with stabling, a well, and basic supplies. There is room for the animals and the laden wagons, and not much comfort.', needs: Object.freeze(['walls']) }),
+    Object.freeze({ text: 'An overnight stop inside a fenced yard for caravans and long-haul travellers, with stabling, a well, and basic supplies. There is room for the animals and the laden wagons, and not much comfort.', twinOf: 'An overnight stop behind walls for caravans and long-haul travellers, with stabling, a well, and basic supplies. There is room for the animals and the laden wagons, and not much comfort.', excludes: Object.freeze(['walls']) }),
   ]),
    "International merchants. Letters of credit accepted.": Object.freeze([
     Object.freeze({ text: "International merchants. Letters of credit accepted.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Merchants come from other lands in other years, and letters of credit are taken. None can come while the siege lasts.", twinOf: "International merchants. Letters of credit accepted.", crisis: Object.freeze(["under_siege"]) }),
+    Object.freeze({ text: "Merchants come from other lands in other years, and letters of credit are taken. This year the siege keeps them away.", twinOf: "International merchants. Letters of credit accepted.", crisis: Object.freeze(["under_siege"]) }),
   ]),
   "Merchants from abroad. Letters of credit are honoured.": Object.freeze([
     Object.freeze({ text: "Merchants from abroad. Letters of credit are honoured.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "In other years merchants come from abroad, and their letters of credit are honoured. None can come while the siege lasts.", twinOf: "Merchants from abroad. Letters of credit are honoured.", crisis: Object.freeze(["under_siege"]) }),
+    Object.freeze({ text: "In other years merchants come from abroad, and their letters of credit are honoured. The siege has put a stop to that.", twinOf: "Merchants from abroad. Letters of credit are honoured.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "A room above a stable and a common meal for travellers passing through. Exists because the road does.": Object.freeze([
-    Object.freeze({ text: "A room above a stable and a common meal for travellers passing through. Exists because the road does.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A room above a stable and a common meal. It lives by the road, and nobody passes on it while the siege lasts.", twinOf: "A room above a stable and a common meal for travellers passing through. Exists because the road does.", crisis: Object.freeze(["under_siege"]) }),
+  "A room above a stable and a common meal for travellers passing through.": Object.freeze([
+    Object.freeze({ text: "A room above a stable and a common meal for travellers passing through.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A room above a stable and a common meal. It lives on travellers, and the siege has closed the road.", twinOf: "A room above a stable and a common meal for travellers passing through.", crisis: Object.freeze(["under_siege"]) }),
   ]),
   // A house that lives by who comes and goes says so in other times: under a siege nobody does (the twins say what stands).
   "Formal institution of arcane learning. Full curriculum, research facilities, visiting scholars.": Object.freeze([
@@ -1920,7 +1920,7 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
   ]),
   "A chartered school of the arcane, with a full course of study, laboratories, and scholars come from abroad.": Object.freeze([
     Object.freeze({ text: "A chartered school of the arcane, with a full course of study, laboratories, and scholars come from abroad.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A chartered school of the arcane, with a full course of study and laboratories. No scholar can come from abroad while the siege lasts.", twinOf: "A chartered school of the arcane, with a full course of study, laboratories, and scholars come from abroad.", crisis: Object.freeze(["under_siege"]) }),
+    Object.freeze({ text: "A chartered school of the arcane, with a full course of study and laboratories. The siege keeps scholars from abroad away.", twinOf: "A chartered school of the arcane, with a full course of study, laboratories, and scholars come from abroad.", crisis: Object.freeze(["under_siege"]) }),
   ]),
   "A formal college of magic. A complete curriculum, rooms for research, and a stream of visiting adepts.": Object.freeze([
     Object.freeze({ text: "A formal college of magic. A complete curriculum, rooms for research, and a stream of visiting adepts.", excludes: Object.freeze(["crisis: under_siege"]) }),
@@ -1928,37 +1928,37 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
   ]),
   "Controlled entry points with gatekeepers.": Object.freeze([
     Object.freeze({ text: "Controlled entry points with gatekeepers.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Gates with keepers, shut and barred while the siege lasts.", twinOf: "Controlled entry points with gatekeepers.", crisis: Object.freeze(["under_siege"]) }),
+    Object.freeze({ text: "Gates with keepers, shut and barred until the siege is over.", twinOf: "Controlled entry points with gatekeepers.", crisis: Object.freeze(["under_siege"]) }),
   ]),
   "A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.": Object.freeze([
     Object.freeze({ text: "A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A single inn serving the road in other times. Rooms, stabling, and a common meal, and nobody passing through while the siege lasts.", twinOf: "A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.", crisis: Object.freeze(["under_siege"]) }),
+    Object.freeze({ text: "A single inn serving the road, with rooms, stabling, and a common meal. Nobody has passed through since the siege began.", twinOf: "A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.", crisis: Object.freeze(["under_siege"]) }),
   ]),
   "The village's one inn for the traders, pilgrims, and wayfarers who pass. Beds, a stable, and a shared table.": Object.freeze([
     Object.freeze({ text: "The village's one inn for the traders, pilgrims, and wayfarers who pass. Beds, a stable, and a shared table.", excludes: Object.freeze(["crisis: under_siege"]) }),
     Object.freeze({ text: "The village's one inn for whoever passes. Beds, a stable, and a shared table, and nobody on the road to use them while the siege lasts.", twinOf: "The village's one inn for the traders, pilgrims, and wayfarers who pass. Beds, a stable, and a shared table.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "A lone inn catering to whoever the road brings: merchants, pilgrims, travellers. It offers a room, stabling, and the common meal.": Object.freeze([
-    Object.freeze({ text: "A lone inn catering to whoever the road brings: merchants, pilgrims, travellers. It offers a room, stabling, and the common meal.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A lone inn catering, in other times, to whoever the road brings. It offers a room, stabling, and the common meal, and while the siege lasts the road brings nobody.", twinOf: "A lone inn catering to whoever the road brings: merchants, pilgrims, travellers. It offers a room, stabling, and the common meal.", crisis: Object.freeze(["under_siege"]) }),
+  "A lone inn catering to whoever the road brings, merchants and pilgrims among them. There are rooms and stabling, and a common meal.": Object.freeze([
+    Object.freeze({ text: "A lone inn catering to whoever the road brings, merchants and pilgrims among them. There are rooms and stabling, and a common meal.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A lone inn catering in other times to whoever the road brings. There are rooms and stabling, and a common meal, but while the siege lasts the road brings nobody.", twinOf: "A lone inn catering to whoever the road brings, merchants and pilgrims among them. There are rooms and stabling, and a common meal.", crisis: Object.freeze(["under_siege"]) }),
   ]),
   "Coordinates regional caravan assembly, departure schedules, and route intelligence. Merchants register goods, hire guards, and arrange joint ventures here.": Object.freeze([
     Object.freeze({ text: "Coordinates regional caravan assembly, departure schedules, and route intelligence. Merchants register goods, hire guards, and arrange joint ventures here.", excludes: Object.freeze(["crisis: under_siege"]) }),
     Object.freeze({ text: "Caravans gather here in other times, agree when to leave, and hear the state of the roads. None can leave while the siege holds them.", twinOf: "Coordinates regional caravan assembly, departure schedules, and route intelligence. Merchants register goods, hire guards, and arrange joint ventures here.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "Coordinates caravan assembly, departure times, and word of the roads. Merchants register cargo, take on guards, and pool ventures here.": Object.freeze([
-    Object.freeze({ text: "Coordinates caravan assembly, departure times, and word of the roads. Merchants register cargo, take on guards, and pool ventures here.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Coordinates caravan assembly, departure times, and word of the roads. While the siege lasts there is no caravan to assemble.", twinOf: "Coordinates caravan assembly, departure times, and word of the roads. Merchants register cargo, take on guards, and pool ventures here.", crisis: Object.freeze(["under_siege"]) }),
+  "The post puts caravans together and times their departure, and has word of the roads. Merchants register cargo here, take on guards, and pool ventures.": Object.freeze([
+    Object.freeze({ text: "The post puts caravans together and times their departure, and has word of the roads. Merchants register cargo here, take on guards, and pool ventures.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "The post puts caravans together and times their departure, and has word of the roads. While the siege lasts there is no caravan to assemble.", twinOf: "The post puts caravans together and times their departure, and has word of the roads. Merchants register cargo here, take on guards, and pool ventures.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "Where regional caravans are mustered, scheduled, and briefed on their routes. Traders enrol their goods, hire escorts, and strike joint ventures.": Object.freeze([
-    Object.freeze({ text: "Where regional caravans are mustered, scheduled, and briefed on their routes. Traders enrol their goods, hire escorts, and strike joint ventures.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Where regional caravans are mustered, scheduled, and briefed on their routes. None can be mustered while the siege holds the roads.", twinOf: "Where regional caravans are mustered, scheduled, and briefed on their routes. Traders enrol their goods, hire escorts, and strike joint ventures.", crisis: Object.freeze(["under_siege"]) }),
+  "Regional caravans are mustered here, and told when to leave and by what road. Traders enrol their goods and hire escorts, and some go shares in a venture.": Object.freeze([
+    Object.freeze({ text: "Regional caravans are mustered here, and told when to leave and by what road. Traders enrol their goods and hire escorts, and some go shares in a venture.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Regional caravans are mustered here in other times, and told when to leave and by what road. None can be mustered while the siege holds the roads.", twinOf: "Regional caravans are mustered here, and told when to leave and by what road. Traders enrol their goods and hire escorts, and some go shares in a venture.", crisis: Object.freeze(["under_siege"]) }),
   ]),
  // W2-FIX-DATA (2026-11-13; the REVIEW-W2B cold list): each line the cold read found false declares what makes it
   // false, and its twin, in the same voice, says what is true in that case (VETOABLE wording, the owner's).
-  "Converts barley into malt for brewing. Small operation supplying local alehouses. Requires grain surplus.": Object.freeze([
-    Object.freeze({ text: "Converts barley into malt for brewing. Small operation supplying local alehouses. Requires grain surplus.", needs: Object.freeze(["institution: tavern"]) }),
-    Object.freeze({ text: "Converts barley into malt for brewing. A small operation; the households brew their own ale from it. Requires grain surplus.", twinOf: "Converts barley into malt for brewing. Small operation supplying local alehouses. Requires grain surplus.", excludes: Object.freeze(["institution: tavern"]) }),
+  "Converts barley into malt for brewing. It is a small operation that supplies the local alehouses, and it requires a grain surplus.": Object.freeze([
+    Object.freeze({ text: "Converts barley into malt for brewing. It is a small operation that supplies the local alehouses, and it requires a grain surplus.", needs: Object.freeze(["institution: tavern"]) }),
+    Object.freeze({ text: "Converts barley into malt for brewing. It is a small operation that requires a grain surplus, and the households brew their own ale from the malt.", twinOf: "Converts barley into malt for brewing. It is a small operation that supplies the local alehouses, and it requires a grain surplus.", excludes: Object.freeze(["institution: tavern"]) }),
   ]),
   "Turns barley into malt for the brewers. A small concern feeding the local alehouses, and one that only runs when grain is in surplus.": Object.freeze([
     Object.freeze({ text: "Turns barley into malt for the brewers. A small concern feeding the local alehouses, and one that only runs when grain is in surplus.", needs: Object.freeze(["institution: tavern"]) }),
@@ -1973,17 +1973,17 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
   // (VETOABLE wording, the owner's). The twins presume no alehouse either way (the Town watch's shape): the cascade adds
   // an Ale house AFTER the description draw (r2r-village-24, -54: 2 of the census's 6 brewer villages with one), so a twin
   // that excluded it would be false there by the final record.
-  "Converts malted grain to ale in quantity. The largest consumer of grain after bread. Supplies alehouses and households.": Object.freeze([
-    Object.freeze({ text: "Converts malted grain to ale in quantity. The largest consumer of grain after bread. Supplies alehouses and households.", needs: Object.freeze(["institution: tavern"]) }),
-    Object.freeze({ text: "Converts malted grain to ale in quantity. The largest consumer of grain after bread. Supplies the households.", twinOf: "Converts malted grain to ale in quantity. The largest consumer of grain after bread. Supplies alehouses and households." }),
+  "Brews ale in quantity from malted grain, for the alehouses and the households. After bread, nothing uses more grain.": Object.freeze([
+    Object.freeze({ text: "Brews ale in quantity from malted grain, for the alehouses and the households. After bread, nothing uses more grain.", needs: Object.freeze(["institution: tavern"]) }),
+    Object.freeze({ text: "Brews ale in quantity from malted grain, for the households. After bread, nothing uses more grain.", twinOf: "Brews ale in quantity from malted grain, for the alehouses and the households. After bread, nothing uses more grain." }),
   ]),
   "Turns malted grain into ale by the barrel. Only bread takes more of the grain. It supplies both alehouses and homes.": Object.freeze([
     Object.freeze({ text: "Turns malted grain into ale by the barrel. Only bread takes more of the grain. It supplies both alehouses and homes.", needs: Object.freeze(["institution: tavern"]) }),
     Object.freeze({ text: "Turns malted grain into ale by the barrel. Only bread takes more of the grain. It supplies the homes hereabouts.", twinOf: "Turns malted grain into ale by the barrel. Only bread takes more of the grain. It supplies both alehouses and homes." }),
   ]),
-  "Makes ale in bulk from malted grain. The second-greatest draw on the grain supply after bread. Alehouses and households alike are stocked from here.": Object.freeze([
-    Object.freeze({ text: "Makes ale in bulk from malted grain. The second-greatest draw on the grain supply after bread. Alehouses and households alike are stocked from here.", needs: Object.freeze(["institution: tavern"]) }),
-    Object.freeze({ text: "Makes ale in bulk from malted grain. The second-greatest draw on the grain supply after bread. The households are stocked from here.", twinOf: "Makes ale in bulk from malted grain. The second-greatest draw on the grain supply after bread. Alehouses and households alike are stocked from here." }),
+  "Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. Alehouses and households are stocked from here.": Object.freeze([
+    Object.freeze({ text: "Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. Alehouses and households are stocked from here.", needs: Object.freeze(["institution: tavern"]) }),
+    Object.freeze({ text: "Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. The households are stocked from here.", twinOf: "Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. Alehouses and households are stocked from here." }),
   ]),
   "Part-time guards. Night patrol and gate duty.": Object.freeze([
     Object.freeze({ text: "Part-time guards. Night patrol and gate duty.", needs: Object.freeze(["gate"]) }),
@@ -2005,38 +2005,38 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Crews tend kilns out in the woods and sell charcoal to smelters, smiths, and bakers. The metal trades here use up a forest a generation.", needs: Object.freeze(["terrain: forest"]) }),
     Object.freeze({ text: "Charcoal kilns, tended day and night while a burn lasts, whenever wood can be had. Charcoal feeds the hottest fires.", twinOf: "Crews tend kilns out in the woods and sell charcoal to smelters, smiths, and bakers. The metal trades here use up a forest a generation.", excludes: Object.freeze(["terrain: forest"]) }),
   ]),
-  "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens. At this pace of metalwork, a forest lasts a generation.": Object.freeze([
-    Object.freeze({ text: "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens. At this pace of metalwork, a forest lasts a generation.", needs: Object.freeze(["terrain: forest"]) }),
-    Object.freeze({ text: "A collier's kilns under their turf, turning wood into charcoal whenever wood can be had: the fuel that burns hottest.", twinOf: "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens. At this pace of metalwork, a forest lasts a generation.", excludes: Object.freeze(["terrain: forest"]) }),
+  "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens, which get through a great deal of it.": Object.freeze([
+    Object.freeze({ text: "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens, which get through a great deal of it.", needs: Object.freeze(["terrain: forest"]) }),
+    Object.freeze({ text: "A collier's kilns under their turf, turning wood into charcoal whenever wood can be had.", twinOf: "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens, which get through a great deal of it.", excludes: Object.freeze(["terrain: forest"]) }),
   ]),
-  "Operates kilns in the surrounding woodland, supplying fuel for smithing, baking, and heating. The settlement's most reliable fuel source when timber is abundant.": Object.freeze([
-    Object.freeze({ text: "Operates kilns in the surrounding woodland, supplying fuel for smithing, baking, and heating. The settlement's most reliable fuel source when timber is abundant.", needs: Object.freeze(["terrain: forest"]) }),
-    Object.freeze({ text: "Turf-covered kilns for burning wood slowly down to charcoal whenever wood can be had: the fuel that burns hottest.", twinOf: "Operates kilns in the surrounding woodland, supplying fuel for smithing, baking, and heating. The settlement's most reliable fuel source when timber is abundant.", excludes: Object.freeze(["terrain: forest"]) }),
+  "Burns charcoal in the surrounding woodland, for smithing, baking, and heating. When timber is abundant, charcoal is the fuel the settlement relies on.": Object.freeze([
+    Object.freeze({ text: "Burns charcoal in the surrounding woodland, for smithing, baking, and heating. When timber is abundant, charcoal is the fuel the settlement relies on.", needs: Object.freeze(["terrain: forest"]) }),
+    Object.freeze({ text: "Turf-covered kilns for burning wood slowly down to charcoal whenever wood can be had: the fuel that burns hottest.", twinOf: "Burns charcoal in the surrounding woodland, for smithing, baking, and heating. When timber is abundant, charcoal is the fuel the settlement relies on.", excludes: Object.freeze(["terrain: forest"]) }),
   ]),
-  "Works kilns out in the surrounding woods, producing the fuel for smiths, bakers, and hearths. Where timber runs plentiful, no fuel source is steadier.": Object.freeze([
-    Object.freeze({ text: "Works kilns out in the surrounding woods, producing the fuel for smiths, bakers, and hearths. Where timber runs plentiful, no fuel source is steadier.", needs: Object.freeze(["terrain: forest"]) }),
-    Object.freeze({ text: "Charcoal kilns, tended day and night while a burn lasts, whenever wood can be had. Charcoal feeds the hottest fires.", twinOf: "Works kilns out in the surrounding woods, producing the fuel for smiths, bakers, and hearths. Where timber runs plentiful, no fuel source is steadier.", excludes: Object.freeze(["terrain: forest"]) }),
+  "Works kilns out in the surrounding woods, making fuel for smiths, bakers, and hearths. The supply is steady as long as timber is plentiful.": Object.freeze([
+    Object.freeze({ text: "Works kilns out in the surrounding woods, making fuel for smiths, bakers, and hearths. The supply is steady as long as timber is plentiful.", needs: Object.freeze(["terrain: forest"]) }),
+    Object.freeze({ text: "Charcoal kilns, tended day and night while a burn lasts, whenever wood can be had. Charcoal feeds the hottest fires.", twinOf: "Works kilns out in the surrounding woods, making fuel for smiths, bakers, and hearths. The supply is steady as long as timber is plentiful.", excludes: Object.freeze(["terrain: forest"]) }),
   ]),
-  "Tends charcoal kilns in the nearby woodland to feed the forge, the oven, and the fire. When timber is abundant, it is the settlement's surest supply of fuel.": Object.freeze([
-    Object.freeze({ text: "Tends charcoal kilns in the nearby woodland to feed the forge, the oven, and the fire. When timber is abundant, it is the settlement's surest supply of fuel.", needs: Object.freeze(["terrain: forest"]) }),
-    Object.freeze({ text: "A collier's kilns under their turf, turning wood into charcoal whenever wood can be had: the fuel that burns hottest.", twinOf: "Tends charcoal kilns in the nearby woodland to feed the forge, the oven, and the fire. When timber is abundant, it is the settlement's surest supply of fuel.", excludes: Object.freeze(["terrain: forest"]) }),
+  "Tends charcoal kilns in the nearby woodland for the forge, the oven, and the hearth. With plenty of timber it is the settlement's surest fuel.": Object.freeze([
+    Object.freeze({ text: "Tends charcoal kilns in the nearby woodland for the forge, the oven, and the hearth. With plenty of timber it is the settlement's surest fuel.", needs: Object.freeze(["terrain: forest"]) }),
+    Object.freeze({ text: "A collier's kilns under their turf, turning wood into charcoal whenever wood can be had.", twinOf: "Tends charcoal kilns in the nearby woodland for the forge, the oven, and the hearth. With plenty of timber it is the settlement's surest fuel.", excludes: Object.freeze(["terrain: forest"]) }),
   ]),
   "Operates kilns in nearby woodland. Supplies fuel for smithing and baking. Essential intermediate step between forest and forge.": Object.freeze([
     Object.freeze({ text: "Operates kilns in nearby woodland. Supplies fuel for smithing and baking. Essential intermediate step between forest and forge.", needs: Object.freeze(["terrain: forest"]) }),
     Object.freeze({ text: "Turf-covered kilns for burning wood slowly down to charcoal whenever wood can be had: the fuel that burns hottest.", twinOf: "Operates kilns in nearby woodland. Supplies fuel for smithing and baking. Essential intermediate step between forest and forge.", excludes: Object.freeze(["terrain: forest"]) }),
   ]),
-  "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn. The necessary link between forest and forge.": Object.freeze([
-    Object.freeze({ text: "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn. The necessary link between forest and forge.", needs: Object.freeze(["terrain: forest"]) }),
-    Object.freeze({ text: "Charcoal kilns, tended day and night while a burn lasts, whenever wood can be had. Charcoal feeds the hottest fires.", twinOf: "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn. The necessary link between forest and forge.", excludes: Object.freeze(["terrain: forest"]) }),
+  "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn.": Object.freeze([
+    Object.freeze({ text: "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn.", needs: Object.freeze(["terrain: forest"]) }),
+    Object.freeze({ text: "Charcoal kilns, tended day and night while a burn lasts, whenever wood can be had. Charcoal feeds the hottest fires.", twinOf: "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn.", excludes: Object.freeze(["terrain: forest"]) }),
   ]),
-  "Works kilns in the woodland close by, turning timber into the fuel that burns hottest. Without the kilns nothing gets from the trees to the fire.": Object.freeze([
-    Object.freeze({ text: "Works kilns in the woodland close by, turning timber into the fuel that burns hottest. Without the kilns nothing gets from the trees to the fire.", needs: Object.freeze(["terrain: forest"]) }),
-    Object.freeze({ text: "A collier's kilns under their turf, turning wood into charcoal whenever wood can be had: the fuel that burns hottest.", twinOf: "Works kilns in the woodland close by, turning timber into the fuel that burns hottest. Without the kilns nothing gets from the trees to the fire.", excludes: Object.freeze(["terrain: forest"]) }),
+  "Works kilns in the woodland close by. What comes out of them burns hotter than any wood.": Object.freeze([
+    Object.freeze({ text: "Works kilns in the woodland close by. What comes out of them burns hotter than any wood.", needs: Object.freeze(["terrain: forest"]) }),
+    Object.freeze({ text: "A collier's kilns under their turf, turning wood into charcoal whenever wood can be had.", twinOf: "Works kilns in the woodland close by. What comes out of them burns hotter than any wood.", excludes: Object.freeze(["terrain: forest"]) }),
   ]),
   "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.": Object.freeze([
     Object.freeze({ text: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
     Object.freeze({ text: "Levies duties on goods entering and leaving by the main roads. Run by royal or municipal officials.", twinOf: "Levies duties on goods entering and leaving via the port or main roads. Run by royal or municipal officials.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
-    Object.freeze({ text: "Levies duties on goods entering and leaving. Run by royal or municipal officials, who have little or nothing to levy while the siege lasts.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
+    Object.freeze({ text: "Levies duties on goods entering and leaving, which the siege has all but stopped. Run by royal or municipal officials.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.": Object.freeze([
     Object.freeze({ text: "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
@@ -2046,15 +2046,15 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
   "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.": Object.freeze([
     Object.freeze({ text: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", needs: Object.freeze(["institution: docks"]), excludes: Object.freeze(["crisis: under_siege"]) }),
     Object.freeze({ text: "Levies charged on all trade in and out by road, collected by officials of crown or town.", twinOf: "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.", excludes: Object.freeze(["institution: docks", "crisis: under_siege"]) }),
-    Object.freeze({ text: "Levies charged on trade in and out, collected by officials of crown or town. While the siege lasts there is little or nothing to collect.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
+    Object.freeze({ text: "Levies charged on trade in and out, collected by officials of crown or town. The siege leaves them little or nothing to collect.", needs: Object.freeze(["crisis: under_siege"]) }), // no twin mark: reached where the two above are refused
   ]),
   "Lends against pledged goods at high interest and asks no questions. The only credit open to labourers, journeymen, and anyone the banks turn away.": Object.freeze([
     Object.freeze({ text: "Lends against pledged goods at high interest and asks no questions. The only credit open to labourers, journeymen, and anyone the banks turn away.", needs: Object.freeze(["institution: bank"]) }),
     Object.freeze({ text: "Lends against pledged goods at high interest and asks no questions. For labourers and journeymen it is the only credit there is.", twinOf: "Lends against pledged goods at high interest and asks no questions. The only credit open to labourers, journeymen, and anyone the banks turn away.", excludes: Object.freeze(["institution: bank"]) }),
   ]),
-  "Takes pledges and lends at steep interest, no questions asked. It is the only credit for labourers, journeymen, and whoever the banks refuse.": Object.freeze([
-    Object.freeze({ text: "Takes pledges and lends at steep interest, no questions asked. It is the only credit for labourers, journeymen, and whoever the banks refuse.", needs: Object.freeze(["institution: bank"]) }),
-    Object.freeze({ text: "Takes pledges and lends at steep interest, no questions asked. Labourers and journeymen have nowhere else to borrow.", twinOf: "Takes pledges and lends at steep interest, no questions asked. It is the only credit for labourers, journeymen, and whoever the banks refuse.", excludes: Object.freeze(["institution: bank"]) }),
+  "Takes pledges and lends at steep interest, no questions asked. The customers are labourers, journeymen, and others the banks refuse.": Object.freeze([
+    Object.freeze({ text: "Takes pledges and lends at steep interest, no questions asked. The customers are labourers, journeymen, and others the banks refuse.", needs: Object.freeze(["institution: bank"]) }),
+    Object.freeze({ text: "Takes pledges and lends at steep interest, no questions asked. The customers are labourers and journeymen, who have nowhere else to borrow.", twinOf: "Takes pledges and lends at steep interest, no questions asked. The customers are labourers, journeymen, and others the banks refuse.", excludes: Object.freeze(["institution: bank"]) }),
   ]),
   "High-interest loans against pledged goods, with no questions. For labourers, journeymen, and anyone the banks will not serve, it is the only lender.": Object.freeze([
     Object.freeze({ text: "High-interest loans against pledged goods, with no questions. For labourers, journeymen, and anyone the banks will not serve, it is the only lender.", needs: Object.freeze(["institution: bank"]) }),
@@ -2101,17 +2101,17 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "The market wardens keep a roofed fish market where, whenever fish can be had, carted barrels of salt fish are weighed out and inspected before sale.", twinOf: "The market wardens keep a roofed fish market where, whenever fish can be had, fresh catch and salted barrels are weighed out and inspected before sale.", needs: Object.freeze(["market"]), excludes: Object.freeze(["navigable"]) }),
   ]),
   // W2-FIX-DATA-4 (2026-11-13; REVIEW-W2A-3 #502, #508): the river's boatyard and ferry stand in coastal ports with no river (the catalogue admits them by a port route); each text that names the river declares it, and its twin speaks of the water. VETOABLE wording (the owner's).
-  "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draught, flexible hull, replaceable parts.": Object.freeze([
-    Object.freeze({ text: "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draught, flexible hull, replaceable parts.", needs: Object.freeze(["river"]) }),
-    Object.freeze({ text: "Builds and repairs flat-bottomed craft for shallow water: punts, ferries, fishing boats. Specialist knowledge: shallow draught, flexible hull, replaceable parts.", twinOf: "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draught, flexible hull, replaceable parts.", excludes: Object.freeze(["river"]) }),
+  "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. The builders know how to make a shallow, flexible hull with parts that can be replaced.": Object.freeze([
+    Object.freeze({ text: "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. The builders know how to make a shallow, flexible hull with parts that can be replaced.", needs: Object.freeze(["river"]) }),
+    Object.freeze({ text: "Builds and repairs flat-bottomed craft for shallow water: punts, ferries, fishing boats. The builders know how to make a shallow, flexible hull with parts that can be replaced.", twinOf: "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. The builders know how to make a shallow, flexible hull with parts that can be replaced.", excludes: Object.freeze(["river"]) }),
   ]),
   "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.": Object.freeze([
     Object.freeze({ text: "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.", needs: Object.freeze(["river"]) }),
     Object.freeze({ text: "Builds and mends flat-bottomed boats for shallow water: punts, ferries, fishing craft. The work turns on a shallow draught, a hull that flexes, and parts made to be replaced.", twinOf: "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.", excludes: Object.freeze(["river"]) }),
   ]),
-  "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.": Object.freeze([
-    Object.freeze({ text: "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.", needs: Object.freeze(["river"]) }),
-    Object.freeze({ text: "Shallow-water boats, all flat-bottomed, made and repaired here: punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.", twinOf: "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.", excludes: Object.freeze(["river"]) }),
+  "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. A shallow hull that flexes, with parts that can be swapped out, is a specialist's work.": Object.freeze([
+    Object.freeze({ text: "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. A shallow hull that flexes, with parts that can be swapped out, is a specialist's work.", needs: Object.freeze(["river"]) }),
+    Object.freeze({ text: "Shallow-water boats, all flat-bottomed, made and repaired here: punts, ferries, and fishing craft. A shallow hull that flexes, with parts that can be swapped out, is a specialist's work.", twinOf: "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. A shallow hull that flexes, with parts that can be swapped out, is a specialist's work.", excludes: Object.freeze(["river"]) }),
   ]),
   "A flat-bottomed ferry crossing the river. The ferryman's family holds the crossing rights, and every crossing pays the family its fare.": Object.freeze([
     Object.freeze({ text: "A flat-bottomed ferry crossing the river. The ferryman's family holds the crossing rights, and every crossing pays the family its fare.", needs: Object.freeze(["river"]) }),
@@ -2130,13 +2130,13 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
   // house). Each text declares both houses; its twin names neither. The catalogue's own text ("The industrial intermediate
   // between mine and smithy") is not keyed here: its literal would be a new `house: mine` line (PARKED, HANDBACK-11).
   // VETOABLE wording (the owner's).
-  "Charcoal furnaces reduce raw ore to refined metal. It stands between the mine and the smithy.": Object.freeze([
-    Object.freeze({ text: "Charcoal furnaces reduce raw ore to refined metal. It stands between the mine and the smithy.", needs: Object.freeze(["institution: mine", "institution: smith"]) }),
-    Object.freeze({ text: "Charcoal furnaces for reducing raw ore to refined metal whenever ore can be had, cast in bars for whoever will buy them.", twinOf: "Charcoal furnaces reduce raw ore to refined metal. It stands between the mine and the smithy." }),
+  "Charcoal furnaces reduce raw ore to refined metal. The mine sends its ore here, and the smithy buys the metal.": Object.freeze([
+    Object.freeze({ text: "Charcoal furnaces reduce raw ore to refined metal. The mine sends its ore here, and the smithy buys the metal.", needs: Object.freeze(["institution: mine", "institution: smith"]) }),
+    Object.freeze({ text: "Charcoal furnaces for reducing raw ore to refined metal whenever ore can be had, cast in bars for whoever will buy them.", twinOf: "Charcoal furnaces reduce raw ore to refined metal. The mine sends its ore here, and the smithy buys the metal." }),
   ]),
-  "Refines crude ore into workable metal over charcoal fire. The industrial step from what the mine yields to what the smith uses.": Object.freeze([
-    Object.freeze({ text: "Refines crude ore into workable metal over charcoal fire. The industrial step from what the mine yields to what the smith uses.", needs: Object.freeze(["institution: mine", "institution: smith"]) }),
-    Object.freeze({ text: "Refines crude ore into workable metal over charcoal fire whenever ore can be had, and sells it on by the bar.", twinOf: "Refines crude ore into workable metal over charcoal fire. The industrial step from what the mine yields to what the smith uses." }),
+  "Takes crude ore from the mine and refines it over charcoal fire into metal the smith can work.": Object.freeze([
+    Object.freeze({ text: "Takes crude ore from the mine and refines it over charcoal fire into metal the smith can work.", needs: Object.freeze(["institution: mine", "institution: smith"]) }),
+    Object.freeze({ text: "Refines crude ore into workable metal over charcoal fire whenever ore can be had, and sells it on by the bar.", twinOf: "Takes crude ore from the mine and refines it over charcoal fire into metal the smith can work." }),
   ]),
   // W2-FIX-DATA-5 (2026-11-13; REVIEW-W2A-3 #973, #238; the cell of ROUND-3-CUT-INCREMENT ww-494): the Annual fair's merchants
   // and the toll bridge's steady fees under a siege that cuts every road. Each text declares the siege off; its twin says
@@ -2153,17 +2153,17 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "A yearly draw for regional traders, with fine goods on offer.", excludes: Object.freeze(["crisis: under_siege"]) }),
     Object.freeze({ text: "A yearly draw for regional traders, though none can come while the roads are held.", twinOf: "A yearly draw for regional traders, with fine goods on offer.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. Minor but steady revenue.": Object.freeze([
-    Object.freeze({ text: "A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. Minor but steady revenue.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. With the roads held, no one crosses and nothing is taken.", twinOf: "A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. Minor but steady revenue.", crisis: Object.freeze(["under_siege"]) }),
+  "A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. It is small money, but steady.": Object.freeze([
+    Object.freeze({ text: "A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. It is small money, but steady.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. With the roads held, no one crosses and nothing is taken.", twinOf: "A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. It is small money, but steady.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "A bridge with a toll house upon it. The keeper takes the passage fees and sees to simple upkeep. The income is small but never fails.": Object.freeze([
-    Object.freeze({ text: "A bridge with a toll house upon it. The keeper takes the passage fees and sees to simple upkeep. The income is small but never fails.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A bridge with a toll house upon it. The keeper takes the passage fees and sees to simple upkeep, though no one has crossed since the roads were cut.", twinOf: "A bridge with a toll house upon it. The keeper takes the passage fees and sees to simple upkeep. The income is small but never fails.", crisis: Object.freeze(["under_siege"]) }),
+  "A bridge with a toll house upon it. The keeper takes the passage fees, which are small but regular, and sees to simple upkeep.": Object.freeze([
+    Object.freeze({ text: "A bridge with a toll house upon it. The keeper takes the passage fees, which are small but regular, and sees to simple upkeep.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A bridge with a toll house upon it. The keeper takes the passage fees and sees to simple upkeep, though no one has crossed since the roads were cut.", twinOf: "A bridge with a toll house upon it. The keeper takes the passage fees, which are small but regular, and sees to simple upkeep.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "A toll house guards this bridge; its keeper gathers the crossing fees and handles the basic repairs. Modest revenue, but steady.": Object.freeze([
-    Object.freeze({ text: "A toll house guards this bridge; its keeper gathers the crossing fees and handles the basic repairs. Modest revenue, but steady.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A toll house guards this bridge; its keeper gathers the crossing fees and handles the basic repairs. Since the siege closed the roads, there are none to gather.", twinOf: "A toll house guards this bridge; its keeper gathers the crossing fees and handles the basic repairs. Modest revenue, but steady.", crisis: Object.freeze(["under_siege"]) }),
+  "A toll house guards this bridge. Its keeper gathers the crossing fees, never much but always something, and handles the basic repairs.": Object.freeze([
+    Object.freeze({ text: "A toll house guards this bridge. Its keeper gathers the crossing fees, never much but always something, and handles the basic repairs.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A toll house guards this bridge; its keeper gathers the crossing fees and handles the basic repairs. Since the siege closed the roads, there are none to gather.", twinOf: "A toll house guards this bridge. Its keeper gathers the crossing fees, never much but always something, and handles the basic repairs.", crisis: Object.freeze(["under_siege"]) }),
   ]),
   // W2-FIX-DATA-5 (2026-11-13; ROUND-3-CUT #17): the thorp's burial ground says no clergy is near enough to speak, in a thorp
   // whose people go to a neighbour's parish church ("Access to parish church", whose Last rites the parish priest comes to say).
@@ -2177,7 +2177,7 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
   // 0 births move (Create 600, golden 525, fence 360, hooks 60) and 0 printed lines at view on the Create 600.
   "A corner of the holding left out of the plough, banked with turf and marked with fieldstones. No clergy lives near enough to speak over anyone, so the words are said by whoever knew the dead best. The oldest markers have lost their names to the weather and are kept clear anyway.": Object.freeze([
     Object.freeze({ text: "A corner of the holding left out of the plough, banked with turf and marked with fieldstones. No clergy lives near enough to speak over anyone, so the words are said by whoever knew the dead best. The oldest markers have lost their names to the weather and are kept clear anyway.", excludes: Object.freeze(["church access", "church"]) }),
-    Object.freeze({ text: "A corner of the holding left out of the plough, banked with turf and marked with fieldstones. A priest says the words when one can be brought in time; when one cannot, whoever knew the dead best says them. The oldest markers have lost their names to the weather and are kept clear anyway.", twinOf: "A corner of the holding left out of the plough, banked with turf and marked with fieldstones. No clergy lives near enough to speak over anyone, so the words are said by whoever knew the dead best. The oldest markers have lost their names to the weather and are kept clear anyway." }),
+    Object.freeze({ text: "A corner of the holding left out of the plough, banked with turf and marked with fieldstones. A priest says the words if one can be brought in time, and otherwise whoever knew the dead best does. The oldest markers have lost their names to the weather and are kept clear anyway.", twinOf: "A corner of the holding left out of the plough, banked with turf and marked with fieldstones. No clergy lives near enough to speak over anyone, so the words are said by whoever knew the dead best. The oldest markers have lost their names to the weather and are kept clear anyway." }),
   ]),
   "A turf-banked corner of the holding, kept out of the plough and marked with fieldstones. No clergy is near enough to speak, so the words fall to whoever knew the dead best.": Object.freeze([
     Object.freeze({ text: "A turf-banked corner of the holding, kept out of the plough and marked with fieldstones. No clergy is near enough to speak, so the words fall to whoever knew the dead best.", excludes: Object.freeze(["church access", "church"]) }),
@@ -2198,9 +2198,9 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "A guild of professional cartographers turning out regional maps, sea charts, property surveys, and military reconnaissance. It sells ready-made maps and works to commission. No maps in the region are more accurate than the city's.", needs: Object.freeze(["coast"]) }),
     Object.freeze({ text: "A guild of professional cartographers turning out regional maps, property surveys, and military reconnaissance. It sells ready-made maps and works to commission. No maps in the region are more accurate than the city's.", twinOf: "A guild of professional cartographers turning out regional maps, sea charts, property surveys, and military reconnaissance. It sells ready-made maps and works to commission. No maps in the region are more accurate than the city's.", excludes: Object.freeze(["coast"]) }),
   ]),
-  "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.": Object.freeze([
-    Object.freeze({ text: "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", needs: Object.freeze(["coast"]) }),
-    Object.freeze({ text: "Professional cartographers, guild-organized, producing regional maps, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", twinOf: "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", excludes: Object.freeze(["coast"]) }),
+  "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, sea charts, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.": Object.freeze([
+    Object.freeze({ text: "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, sea charts, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.", needs: Object.freeze(["coast"]) }),
+    Object.freeze({ text: "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.", twinOf: "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, sea charts, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.", excludes: Object.freeze(["coast"]) }),
   ]),
   // SAMPLE CURES S9 (2026-12-23): a weapon is warded only where magic is; elsewhere the outfitter's gear is told without it.
   "Specialized adventuring gear. Warded weapons, silver weapons, etc.": Object.freeze([
@@ -2234,35 +2234,35 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
  */
 export const DESC_VARIANT_DECLARATIONS = Object.freeze({
   "A rough jetty and its salting-and-drying racks, where the hamlet's catch is landed and cured whenever fish can be had.": Object.freeze({ needs: Object.freeze(["tier: ≤ hamlet"]) }), // hamlet|Economy|Fisher's landing#1
-  "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn. The necessary link between forest and forge.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
-  "Works kilns in the woodland close by, turning timber into the fuel that burns hottest. Without the kilns nothing gets from the trees to the fire.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
-  "A plain hall held under a regional adventurers' charter. It posts bounties, houses monster hunters, and takes up the local defence no garrison is here to keep. You find them along dangerous frontiers.": Object.freeze({ excludes: Object.freeze(["garrison"]) }), // hamlet|Adventuring|Adventurers' charter hall#0
-  "Chartered by the region's adventuring order and little more than a rough hall for it. Bounties go up on its board, monster hunters bed down inside, and with no garrison to call on it musters the defence. A frontier fixture where the country is dangerous.": Object.freeze({ excludes: Object.freeze(["garrison"]) }), // hamlet|Adventuring|Adventurers' charter hall#1
-  "Goods route through the hamlet to slip past the toll roads and customs posts. It is paid for the service in kind, and glad of it.": Object.freeze({ needs: Object.freeze(["tier: ≤ hamlet"]) }), // hamlet|Criminal|Smuggling waypoint#0
-  "Contraband moves through here, skirting the tolls and the customs checks. The hamlet takes its cut in goods, not coin.": Object.freeze({ needs: Object.freeze(["tier: ≤ hamlet"]) }), // hamlet|Criminal|Smuggling waypoint#1
+  "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
+  "Works kilns in the woodland close by. What comes out of them burns hotter than any wood.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
+  "A plain hall held under a regional adventurers' charter, as halls along dangerous frontiers often are. It posts bounties, houses monster hunters, and takes up the local defence no garrison is here to keep.": Object.freeze({ excludes: Object.freeze(["garrison"]) }), // hamlet|Adventuring|Adventurers' charter hall#0
+  "Chartered by the region's adventuring order and little more than a rough hall for it. Bounties go up on its board, monster hunters bed down inside, and with no garrison to call on it musters the defence. Such halls are common where the country is dangerous.": Object.freeze({ excludes: Object.freeze(["garrison"]) }), // hamlet|Adventuring|Adventurers' charter hall#1
+  "Goods are taken through the hamlet to slip past the toll roads and customs posts. The hamlet is paid for it in kind.": Object.freeze({ needs: Object.freeze(["tier: ≤ hamlet"]) }), // hamlet|Criminal|Smuggling waypoint#0
+  "Contraband moves through here, skirting the tolls and the customs checks. The hamlet takes its cut in goods.": Object.freeze({ needs: Object.freeze(["tier: ≤ hamlet"]) }), // hamlet|Criminal|Smuggling waypoint#1
   "An open stall or small roofed market for selling the day's catch. The price falls quickly, for fish keeps no better than a day.": Object.freeze({ needs: Object.freeze(["navigable"]) }), // village|Economy|Fish market#0
-  "Where the day's catch is sold, from an open stall or a small covered market. Prices sink fast. Fish will not wait.": Object.freeze({ needs: Object.freeze(["navigable"]) }), // village|Economy|Fish market#1
+  "Where the day's catch is sold, from an open stall or a small covered market. The price drops as the day goes on.": Object.freeze({ needs: Object.freeze(["navigable"]) }), // village|Economy|Fish market#1
   "Milk, butter, and soft cheese from cattle or goats, whenever livestock can be had. What isn't used is sold on.": Object.freeze({ needs: Object.freeze(["market"]) }), // village|Economy|Dairy farmer#0
   "A herd of cattle or goats, whenever livestock can be had, for milk, butter, and soft cheese. Any surplus is sold on.": Object.freeze({ needs: Object.freeze(["market"]) }), // village|Economy|Dairy farmer#1
-  "Catches wildfowl (using snares, nets, and trained birds) to stock the market with duck, goose, and pigeon.": Object.freeze({ needs: Object.freeze(["market"]) }), // village|Economy|Wildfowler#1
-  "Works kilns out in the surrounding woods, producing the fuel for smiths, bakers, and hearths. Where timber runs plentiful, no fuel source is steadier.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
-  "Tends charcoal kilns in the nearby woodland to feed the forge, the oven, and the fire. When timber is abundant, it is the settlement's surest supply of fuel.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
+  "Nets and snares wildfowl, or takes them with trained birds, and stocks the market with duck, goose, and pigeon.": Object.freeze({ needs: Object.freeze(["market"]) }), // village|Economy|Wildfowler#1
+  "Works kilns out in the surrounding woods, making fuel for smiths, bakers, and hearths. The supply is steady as long as timber is plentiful.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
+  "Tends charcoal kilns in the nearby woodland for the forge, the oven, and the hearth. With plenty of timber it is the settlement's surest fuel.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "A flat-bottomed ferry over the river, the crossing rights held in one family. Carts, beasts and walkers wait their turn on the bank.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River ferry#0
   "The river is crossed here by a flat-bottomed ferry, worked by the family that holds the right to it.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River ferry#1
   "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River boatyard#0
-  "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River boatyard#1
-  "Turns hides to leather with oak bark, whenever hides can be had. The stink of it keeps it downstream. Without it there are no shoes, no harness, no straps.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Crafts|Tannery#0
-  "Hides become leather here whenever hides can be had, cured with oak bark. It reeks, and so it sits downstream, but shoes, harness, and straps all depend on it.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Crafts|Tannery#1
+  "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. A shallow hull that flexes, with parts that can be swapped out, is a specialist's work.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River boatyard#1
+  "Turns hides to leather with oak bark, whenever hides can be had, for shoes, harness, and straps. The stink of it keeps it downstream.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Crafts|Tannery#0
+  "Hides become leather here whenever hides can be had, cured with oak bark. It reeks, and so it sits downstream. People need the leather for shoes, harness, and straps.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Crafts|Tannery#1
   "Crews tend kilns out in the woods and sell charcoal to smelters, smiths, and bakers. The metal trades here use up a forest a generation.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
-  "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens. At this pace of metalwork, a forest lasts a generation.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
-  "Builds and mends ocean-going merchantmen. It wants a steady supply of timber, iron fittings, and skilled shipwrights. A great employer, and a heavy investment of capital.": Object.freeze({ needs: Object.freeze(["coast"]) }), // town|Economy|Shipyard#0
-  "Sea-going trade vessels are built and repaired here, on a footing of constant timber, iron fittings, and specialist labour. It employs many and ties up much capital.": Object.freeze({ needs: Object.freeze(["coast"]) }), // town|Economy|Shipyard#1
-  "A fleet of river barges working scheduled and commissioned runs. It carries bulk cargo, passengers, and military supply along the river network.": Object.freeze({ needs: Object.freeze(["river"]) }), // town|Economy|Barge and river transport company#0
-  "River barges run in fleet, some to a schedule and some to order. Bulk freight, passengers, and army supply all move on them through the river network.": Object.freeze({ needs: Object.freeze(["river"]) }), // town|Economy|Barge and river transport company#1
-  "Traffic is regulated here, anchorage fees collected, berths handed out, and sea-law enforced.": Object.freeze({ needs: Object.freeze(["coast"]) }), // town|Economy|Harbour master's office#1
+  "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens, which get through a great deal of it.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
+  "Builds and mends ocean-going merchantmen. It employs a great many people, and needs timber, iron fittings, skilled shipwrights, and a lot of capital.": Object.freeze({ needs: Object.freeze(["coast"]) }), // town|Economy|Shipyard#0
+  "Sea-going trade vessels are built and repaired here. It takes a constant supply of timber and iron fittings, many specialist hands, and much capital.": Object.freeze({ needs: Object.freeze(["coast"]) }), // town|Economy|Shipyard#1
+  "Passengers, bulk cargo, and army supplies go by its fleet of river barges, on regular runs or on commission.": Object.freeze({ needs: Object.freeze(["river"]) }), // town|Economy|Barge and river transport company#0
+  "River barges, some running to a schedule and some to order. They take bulk freight and passengers, and supply the army up and down the river.": Object.freeze({ needs: Object.freeze(["river"]) }), // town|Economy|Barge and river transport company#1
+  "Berths are given out here and anchorage fees taken. The same office keeps the traffic in order and enforces sea-law.": Object.freeze({ needs: Object.freeze(["coast"]) }), // town|Economy|Harbour master's office#1
   "The modest end of the news trade. A paid register of who came into the city and what they reported, kept openly and taxed like any other counter.": Object.freeze({ needs: Object.freeze(["tier: ≥ city"]) }), // town|Economy|Listening post#1
-  "A full tannery of many vats and a guild-trained workforce, turning out fine leather for shoes, armour, and saddlery.": Object.freeze({ needs: Object.freeze(["guild"]) }), // town|Crafts|Tanner (established)#0
-  "Multiple vats, trained hands from the guild. A proper tannery whose leather is good enough for footwear, armour, and saddlery.": Object.freeze({ needs: Object.freeze(["guild"]) }), // town|Crafts|Tanner (established)#1
+  "A full tannery of many vats, where guild-trained hands turn out fine leather for shoes, armour, and saddlery.": Object.freeze({ needs: Object.freeze(["guild"]) }), // town|Crafts|Tanner (established)#0
+  "A proper tannery with many vats and guild-trained hands, whose leather is good enough for footwear, armour, and saddlery.": Object.freeze({ needs: Object.freeze(["guild"]) }), // town|Crafts|Tanner (established)#1
   "The town's bread. Prices fixed by the guild.": Object.freeze({ needs: Object.freeze(["guild"]) }), // town|Crafts|Bakers (5-15)#0
   "Bread baked for sale, with the guild setting the price.": Object.freeze({ needs: Object.freeze(["guild"]) }), // town|Crafts|Bakers (5-15)#1
   "Each congregation buries its own, and the sexton keeps the roll that inheritance disputes are settled from. Guilds buy plots together so their members lie among their trade.": Object.freeze({ needs: Object.freeze(["guild"]) }), // town|Religious|Parish burial grounds#1
@@ -2273,7 +2273,7 @@ export const DESC_VARIANT_DECLARATIONS = Object.freeze({
   "Bards, jugglers, and acrobats, come for the festivals.": Object.freeze({ needs: Object.freeze(["market"]) }), // town|Entertainment|Traveling performers#0
   "The festivals bring bards, jugglers, and acrobats through.": Object.freeze({ needs: Object.freeze(["market"]) }), // town|Entertainment|Traveling performers#1
   "Armourers, swordsmiths, and jewellers, each in its own guild.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Specialized metalworkers#0
-  "Swordsmiths, armourers, jewellers. The trades kept to separate guilds.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Specialized metalworkers#1
+  "Swordsmiths, armourers, and jewellers, kept to separate guilds.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Specialized metalworkers#1
   "Guild-organized carpenters, joiners, and furniture makers for building and fitting out.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Carpenters (5-15)#0
   "Builders' carpenters, joiners, and furniture makers, each trade organized under its guild.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Carpenters (5-15)#1
   "Guild bowyers and fletchers selling arrows by the sheaf, special broadheads, and composite bows to order, supplying the watch, the garrison, and the caravans.": Object.freeze({ needs: Object.freeze(["watch","garrison"]) }), // city|Crafts|Bowyers & fletchers (guild)#0
@@ -2286,7 +2286,7 @@ export const DESC_VARIANT_DECLARATIONS = Object.freeze({
   "Carts go out at dusk to ground bought beyond the walls, and the charnel house holds what the old plots gave up. What a family endowed decides who is lifted and who is left.": Object.freeze({ needs: Object.freeze(["walls"]), excludes: Object.freeze(["crisis: under_siege"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "The official announcer, reading proclamations, market prices, and news in the market squares at set hours, paid by the city or a guild.": Object.freeze({ needs: Object.freeze(["market"]) }), // city|Government|Town crier#0
   "Employed by the city or a guild to call proclamations, prices, and news in the market squares at fixed times.": Object.freeze({ needs: Object.freeze(["market"]) }), // city|Government|Town crier#1
-  "Excavated ways running under walls and wards alike; whole shipments pass below the city without touching a street.": Object.freeze({ needs: Object.freeze(["walls"]) }), // city|Criminal|Underground network#1
+  "Excavated ways under walls and wards. Whole shipments pass below the city without touching a street.": Object.freeze({ needs: Object.freeze(["walls"]) }), // city|Criminal|Underground network#1
   "Burial has left the walls: grounds beyond every gate, each with its road and its gatekeepers, and a trade in plots the revenue office keeps an eye on.": Object.freeze({ needs: Object.freeze(["walls","gate"]) }), // metropolis|Religious|Cemetery network#0
   "Tall, crowded blocks and tenement courts, with suburbs spreading beyond the walls.": Object.freeze({ needs: Object.freeze(["walls"]) }), // metropolis|Infrastructure|Housing (3500+ households)#0
   "Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls.": Object.freeze({ needs: Object.freeze(["walls"]) }), // metropolis|Infrastructure|Housing (3500+ households)#1
@@ -2294,11 +2294,11 @@ export const DESC_VARIANT_DECLARATIONS = Object.freeze({
   "A defence built in layers, an outer wall and an inner wall, with gatehouses throughout.": Object.freeze({ needs: Object.freeze(["garrison"]) }), // metropolis|Defense|Massive walls and fortifications#1
   "Turns barley into malt for the brewers. A small concern feeding the local alehouses, and one that only runs when grain is in surplus.": Object.freeze({ needs: Object.freeze(["institution: tavern"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "Turns malted grain into ale by the barrel. Only bread takes more of the grain. It supplies both alehouses and homes.": Object.freeze({ needs: Object.freeze(["institution: tavern"]) }), // W2-FIX-DATA-8 row 3 (ww-1415)
-  "Makes ale in bulk from malted grain. The second-greatest draw on the grain supply after bread. Alehouses and households alike are stocked from here.": Object.freeze({ needs: Object.freeze(["institution: tavern"]) }), // W2-FIX-DATA-8 row 3 (ww-1415)
+  "Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. Alehouses and households are stocked from here.": Object.freeze({ needs: Object.freeze(["institution: tavern"]) }), // W2-FIX-DATA-8 row 3 (ww-1415)
   "Malts barley for brewing on a modest scale, supplying the alehouses nearby. It needs grain to spare before it can work at all.": Object.freeze({ needs: Object.freeze(["institution: tavern"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "Duties are taken here on goods passing through the port or the main roads. Royal or municipal officers run it.": Object.freeze({ needs: Object.freeze(["institution: docks"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.": Object.freeze({ needs: Object.freeze(["institution: docks"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
-  "Takes pledges and lends at steep interest, no questions asked. It is the only credit for labourers, journeymen, and whoever the banks refuse.": Object.freeze({ needs: Object.freeze(["institution: bank"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
+  "Takes pledges and lends at steep interest, no questions asked. The customers are labourers, journeymen, and others the banks refuse.": Object.freeze({ needs: Object.freeze(["institution: bank"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "High-interest loans against pledged goods, with no questions. For labourers, journeymen, and anyone the banks will not serve, it is the only lender.": Object.freeze({ needs: Object.freeze(["institution: bank"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "Shared grain stores that even out the harvests and hold off famine.": Object.freeze({ excludes: Object.freeze(["crisis: famine"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "Sellsword companies under proper organization, mustering hundreds to thousands.": Object.freeze({ needs: Object.freeze(["tier: = metropolis","mercenary"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
@@ -2326,24 +2326,24 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
   // the census's 37 Household elders stand beside a governing Elder or Household Council), so it claims no "no office, no
   // title, no vote" and no "no title" (false where the household head ranks first of the council that governs): it says
   // only whose door is knocked on first. The third twin claims habit only and stands.
-  "One household head acts as de facto voice for the settlement. No formal appointment, no title. Just the person everyone goes to when something needs deciding.": Object.freeze([
-    Object.freeze({ text: "One household head acts as de facto voice for the settlement. No formal appointment, no title. Just the person everyone goes to when something needs deciding.", needs: Object.freeze(['ruler: elder']), excludes: Object.freeze(['ruling body']) }),
-    Object.freeze({ text: "One household head is the person everyone goes to first when something needs deciding.", twinOf: "One household head acts as de facto voice for the settlement. No formal appointment, no title. Just the person everyone goes to when something needs deciding." }),
+  "One household head speaks for the settlement without a title or an appointment, because that is who everyone goes to when something needs deciding.": Object.freeze([
+    Object.freeze({ text: "One household head speaks for the settlement without a title or an appointment, because that is who everyone goes to when something needs deciding.", needs: Object.freeze(['ruler: elder']), excludes: Object.freeze(['ruling body']) }),
+    Object.freeze({ text: "One household head is the person everyone goes to first when something needs deciding.", twinOf: "One household head speaks for the settlement without a title or an appointment, because that is who everyone goes to when something needs deciding." }),
   ]),
-  "A single household head speaks for the settlement without ever being chosen to. No office, no title, no vote. Simply the door people knock on when a thing has to be settled.": Object.freeze([
-    Object.freeze({ text: "A single household head speaks for the settlement without ever being chosen to. No office, no title, no vote. Simply the door people knock on when a thing has to be settled.", needs: Object.freeze(['ruler: elder']), excludes: Object.freeze(['ruling body']) }),
-    Object.freeze({ text: "A single household head is the door people knock on first when a thing has to be settled.", twinOf: "A single household head speaks for the settlement without ever being chosen to. No office, no title, no vote. Simply the door people knock on when a thing has to be settled." }),
+  "A single household head speaks for the settlement without ever being chosen, and holds no office or title. People knock at that door when a thing has to be settled.": Object.freeze([
+    Object.freeze({ text: "A single household head speaks for the settlement without ever being chosen, and holds no office or title. People knock at that door when a thing has to be settled.", needs: Object.freeze(['ruler: elder']), excludes: Object.freeze(['ruling body']) }),
+    Object.freeze({ text: "A single household head is the door people knock on first when a thing has to be settled.", twinOf: "A single household head speaks for the settlement without ever being chosen, and holds no office or title. People knock at that door when a thing has to be settled." }),
   ]),
-  "One head of household carries the settlement's voice by common habit, with no appointment behind it. Nobody named them to it; everybody defers to it anyway.": Object.freeze([
-    Object.freeze({ text: "One head of household carries the settlement's voice by common habit, with no appointment behind it. Nobody named them to it; everybody defers to it anyway.", needs: Object.freeze(['ruler: elder']), excludes: Object.freeze(['ruling body']) }),
-    Object.freeze({ text: "One head of household is heard first on the settlement's common matters, out of habit and with no appointment. Nobody named them to it.", twinOf: "One head of household carries the settlement's voice by common habit, with no appointment behind it. Nobody named them to it; everybody defers to it anyway." }),
+  "By common habit, one head of household speaks for the settlement. Nobody named them to it, but the rest go along.": Object.freeze([
+    Object.freeze({ text: "By common habit, one head of household speaks for the settlement. Nobody named them to it, but the rest go along.", needs: Object.freeze(['ruler: elder']), excludes: Object.freeze(['ruling body']) }),
+    Object.freeze({ text: "One head of household is heard first on the settlement's common matters, out of habit. Nobody named them to it.", twinOf: "By common habit, one head of household speaks for the settlement. Nobody named them to it, but the rest go along." }),
   ]),
   // TAIL-HOUSES-5 batch 8 (H20 (ii)): the Merchant oligarchy holds civic power ALONE ("solely", "monopolise", "exclusive"):
   // false where another power stands at Significant or above (`rival power`: 23 of the census's 37); the twin claims the
   // merchants' hold on the offices, true under their own government (37 of 37), not that no other power stands.
-  "Wealthy merchant families hold exclusive civic power; political office is effectively purchased.": Object.freeze([
-    Object.freeze({ text: "Wealthy merchant families hold exclusive civic power; political office is effectively purchased.", excludes: Object.freeze(['rival power']) }),
-    Object.freeze({ text: "Wealthy merchant families hold the civic offices; political office is effectively purchased.", twinOf: "Wealthy merchant families hold exclusive civic power; political office is effectively purchased." }),
+  "Wealthy merchant families hold exclusive civic power, and political office is in effect bought.": Object.freeze([
+    Object.freeze({ text: "Wealthy merchant families hold exclusive civic power, and political office is in effect bought.", excludes: Object.freeze(['rival power']) }),
+    Object.freeze({ text: "Wealthy merchant families hold the civic offices, and political office is in effect bought.", twinOf: "Wealthy merchant families hold exclusive civic power, and political office is in effect bought." }),
   ]),
   "Civic power belongs solely to the wealthy merchant families, and office is bought in all but name.": Object.freeze([
     Object.freeze({ text: "Civic power belongs solely to the wealthy merchant families, and office is bought in all but name.", excludes: Object.freeze(['rival power']) }),
@@ -2369,13 +2369,13 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
   // Lumber chain working its input, `facts/timberAtHand.js`); the chains are settled after the draw, so the late re-read
   // reads it. 11 of the 19 towns of the census's 720 that print the two lines have none (the woodland cleared or never there);
   // the twin claims the mill's own trade on whatever logs reach it, true wherever a sawmill stands.
-  "A mill driven by water or ox, cutting planks and beams for builders. Sited near timber, it can meet a whole region's building needs. The crew is permanent.": Object.freeze([
-    Object.freeze({ text: "A mill driven by water or ox, cutting planks and beams for builders. Sited near timber, it can meet a whole region's building needs. The crew is permanent.", needs: Object.freeze(['timber at hand']) }),
-    Object.freeze({ text: "A saw driven by water or ox, cutting planks and beams for builders whenever logs can be had. The crew is permanent.", twinOf: "A mill driven by water or ox, cutting planks and beams for builders. Sited near timber, it can meet a whole region's building needs. The crew is permanent." }),
+  "A mill driven by water or ox, with a permanent crew, cutting planks and beams for builders. Sited near timber, it can supply a whole region.": Object.freeze([
+    Object.freeze({ text: "A mill driven by water or ox, with a permanent crew, cutting planks and beams for builders. Sited near timber, it can supply a whole region.", needs: Object.freeze(['timber at hand']) }),
+    Object.freeze({ text: "A saw driven by water or ox, with a permanent crew, cutting planks and beams for builders whenever logs can be had.", twinOf: "A mill driven by water or ox, with a permanent crew, cutting planks and beams for builders. Sited near timber, it can supply a whole region." }),
   ]),
-  "Water or ox power turns logs into planks and beams for the construction trade. A town with timber to hand supplies the region's building work, and keeps a standing crew to do it.": Object.freeze([
-    Object.freeze({ text: "Water or ox power turns logs into planks and beams for the construction trade. A town with timber to hand supplies the region's building work, and keeps a standing crew to do it.", needs: Object.freeze(['timber at hand']) }),
-    Object.freeze({ text: "Water or ox power turns logs into planks and beams for the construction trade whenever logs can be had, and a standing crew works it.", twinOf: "Water or ox power turns logs into planks and beams for the construction trade. A town with timber to hand supplies the region's building work, and keeps a standing crew to do it." }),
+  "Water or ox power turns logs into planks and beams for the building trade. A town with timber to hand supplies the whole region, and keeps a standing crew to do it.": Object.freeze([
+    Object.freeze({ text: "Water or ox power turns logs into planks and beams for the building trade. A town with timber to hand supplies the whole region, and keeps a standing crew to do it.", needs: Object.freeze(['timber at hand']) }),
+    Object.freeze({ text: "Water or ox power turns logs into planks and beams for the building trade whenever logs can be had, and a standing crew works it.", twinOf: "Water or ox power turns logs into planks and beams for the building trade. A town with timber to hand supplies the whole region, and keeps a standing crew to do it." }),
   ]),
   // BAR4-HOUSES (kind H1 (iii), REVIEW-BAR-4 C39560, 2026-11-16; vetoable by the owner): the town council that "answers to no
   // one in particular" is false under an occupation, where the page says the town's own officials take the occupiers' orders
@@ -2391,17 +2391,17 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
   // BAR5-MARKS (LAW 2's `L2.siege.abroad`, 2026-11-16; vetoable by the owner): the bowyers' lines that sell to the caravans.
   // The house is not stopped or curtailed by a siege (the watch and the garrison buy more: the chair's S8), so each line
   // that names the caravans declares the siege it is false in, and its twin, in the same voice, says where the arrows go.
-  "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, speciality broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.": Object.freeze([
-    Object.freeze({ text: "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, speciality broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, speciality broadheads, composite bows to commission. While the siege holds the roads no caravan comes, and the arrows go to the town's defence.", twinOf: "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, speciality broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.", crisis: Object.freeze(["under_siege"]) }),
+  "Bowyers and fletchers under one guild. Standard arrows by the sheaf, special broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.": Object.freeze([
+    Object.freeze({ text: "Bowyers and fletchers under one guild. Standard arrows by the sheaf, special broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Bowyers and fletchers under one guild. Standard arrows by the sheaf, special broadheads, composite bows to commission. While the siege holds the roads no caravan comes, and the arrows go to the town's defence.", twinOf: "Bowyers and fletchers under one guild. Standard arrows by the sheaf, special broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.", crisis: Object.freeze(["under_siege"]) }),
   ]),
   "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.": Object.freeze([
     Object.freeze({ text: "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
     Object.freeze({ text: "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. With the roads held there are no caravans to restock, and the arrows go to the town's defence.", twinOf: "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. Enough to resupply the caravans and outfit their guards.": Object.freeze([
-    Object.freeze({ text: "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. Enough to resupply the caravans and outfit their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. No caravan comes while the siege lasts, and every sheaf goes to the town's defence.", twinOf: "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. Enough to resupply the caravans and outfit their guards.", crisis: Object.freeze(["under_siege"]) }),
+  "A guild of bowyers and fletchers. It sells standard arrows by the sheaf and special broadheads, and makes composite bows on commission. The caravans resupply here and outfit their guards.": Object.freeze([
+    Object.freeze({ text: "A guild of bowyers and fletchers. It sells standard arrows by the sheaf and special broadheads, and makes composite bows on commission. The caravans resupply here and outfit their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A guild of bowyers and fletchers. It sells standard arrows by the sheaf and special broadheads, and makes composite bows on commission. No caravan comes while the siege lasts, and every sheaf goes to the town's defence.", twinOf: "A guild of bowyers and fletchers. It sells standard arrows by the sheaf and special broadheads, and makes composite bows on commission. The caravans resupply here and outfit their guards.", crisis: Object.freeze(["under_siege"]) }),
   ]),
   "Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.": Object.freeze([
     Object.freeze({ text: "Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.", excludes: Object.freeze(["crisis: under_siege"]) }),
@@ -2423,21 +2423,21 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
   // name answers the atom), the cathedral's `church` and its metropolitan size `population: ≥ middling`; the bowyers' twins
   // above, their defenders `guardPresence`. Each holds wherever its line prints (the 900, the 525, 700 besieged births), so no
   // line moves.
-  "A billet and contracting office for a band of professional soldiers available between campaigns. Offers caravan escort, garrison contracts, and short-term military hire at day-wage rates. Cheaper than a standing army, more reliable than a mob. These men fight in formation on salary, not for treasure.": Object.freeze([
-    Object.freeze({ text: "A billet and contracting office for a band of professional soldiers available between campaigns. Offers caravan escort, garrison contracts, and short-term military hire at day-wage rates. Cheaper than a standing army, more reliable than a mob. These men fight in formation on salary, not for treasure.", needs: Object.freeze(["mercenary"]), excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A billet and contracting office for a band of professional soldiers available between campaigns. With the roads held there is no caravan to escort, and garrison contracts and short-term military hire go at day-wage rates. Cheaper than a standing army, more reliable than a mob. These men fight in formation on salary, not for treasure.", twinOf: "A billet and contracting office for a band of professional soldiers available between campaigns. Offers caravan escort, garrison contracts, and short-term military hire at day-wage rates. Cheaper than a standing army, more reliable than a mob. These men fight in formation on salary, not for treasure.", needs: Object.freeze(["mercenary"]), crisis: Object.freeze(["under_siege"]) }),
+  "A billet and contracting office for a band of professional soldiers available between campaigns. Offers caravan escort, garrison contracts, and short-term military hire at day-wage rates. They fight in formation and are paid a salary, so they are more reliable than a mob, and still cheaper than a standing army.": Object.freeze([
+    Object.freeze({ text: "A billet and contracting office for a band of professional soldiers available between campaigns. Offers caravan escort, garrison contracts, and short-term military hire at day-wage rates. They fight in formation and are paid a salary, so they are more reliable than a mob, and still cheaper than a standing army.", needs: Object.freeze(["mercenary"]), excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A billet and contracting office for a band of professional soldiers available between campaigns. With the roads held there is no caravan to escort, and garrison contracts and short-term military hire go at day-wage rates. They fight in formation and are paid a salary, so they are more reliable than a mob, and still cheaper than a standing army.", twinOf: "A billet and contracting office for a band of professional soldiers available between campaigns. Offers caravan escort, garrison contracts, and short-term military hire at day-wage rates. They fight in formation and are paid a salary, so they are more reliable than a mob, and still cheaper than a standing army.", needs: Object.freeze(["mercenary"]), crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "A billet and hiring office for professional soldiers idle between campaigns. Caravan escort, garrison work, and short-term hire go at day-wages here. Cheaper than a standing army and steadier than a mob. These are salaried men who fight in formation, not for plunder.": Object.freeze([
-    Object.freeze({ text: "A billet and hiring office for professional soldiers idle between campaigns. Caravan escort, garrison work, and short-term hire go at day-wages here. Cheaper than a standing army and steadier than a mob. These are salaried men who fight in formation, not for plunder.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A billet and hiring office for professional soldiers idle between campaigns. No caravan leaves while the siege holds the roads, so garrison work and short-term hire go at day-wages here. Cheaper than a standing army and steadier than a mob. These are salaried men who fight in formation, not for plunder.", twinOf: "A billet and hiring office for professional soldiers idle between campaigns. Caravan escort, garrison work, and short-term hire go at day-wages here. Cheaper than a standing army and steadier than a mob. These are salaried men who fight in formation, not for plunder.", needs: Object.freeze(["mercenary"]), crisis: Object.freeze(["under_siege"]) }),
+  "A billet and hiring office for professional soldiers idle between campaigns. Caravan escort, garrison work, and short-term hire go at day-wages here, which costs less than a standing army. They are salaried and fight in formation.": Object.freeze([
+    Object.freeze({ text: "A billet and hiring office for professional soldiers idle between campaigns. Caravan escort, garrison work, and short-term hire go at day-wages here, which costs less than a standing army. They are salaried and fight in formation.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A billet and hiring office for professional soldiers idle between campaigns. No caravan leaves while the siege holds the roads, so garrison work and short-term hire go at day-wages here, which costs less than a standing army. They are salaried and fight in formation.", twinOf: "A billet and hiring office for professional soldiers idle between campaigns. Caravan escort, garrison work, and short-term hire go at day-wages here, which costs less than a standing army. They are salaried and fight in formation.", needs: Object.freeze(["mercenary"]), crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "Where a band of soldiers lodges and takes contracts between wars. They hire out by the day for escort, garrison duty, and brief campaigns: less costly than keeping an army, more dependable than a rabble. They form up for a wage, not for treasure.": Object.freeze([
-    Object.freeze({ text: "Where a band of soldiers lodges and takes contracts between wars. They hire out by the day for escort, garrison duty, and brief campaigns: less costly than keeping an army, more dependable than a rabble. They form up for a wage, not for treasure.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Where a band of soldiers lodges and takes contracts between wars. While the siege holds the roads they hire out by the day for garrison duty and the town's defence: less costly than keeping an army, more dependable than a rabble. They form up for a wage, not for treasure.", twinOf: "Where a band of soldiers lodges and takes contracts between wars. They hire out by the day for escort, garrison duty, and brief campaigns: less costly than keeping an army, more dependable than a rabble. They form up for a wage, not for treasure.", needs: Object.freeze(["mercenary"]), crisis: Object.freeze(["under_siege"]) }),
+  "Where a band of soldiers lodges and takes contracts between wars. They hire out by the day for escort, garrison duty, and brief campaigns, and cost less than keeping an army. They work for a wage and can be depended on.": Object.freeze([
+    Object.freeze({ text: "Where a band of soldiers lodges and takes contracts between wars. They hire out by the day for escort, garrison duty, and brief campaigns, and cost less than keeping an army. They work for a wage and can be depended on.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Where a band of soldiers lodges and takes contracts between wars. While the siege holds the roads they hire out by the day for garrison duty and the town's defence, and cost less than keeping an army. They work for a wage and can be depended on.", twinOf: "Where a band of soldiers lodges and takes contracts between wars. They hire out by the day for escort, garrison duty, and brief campaigns, and cost less than keeping an army. They work for a wage and can be depended on.", needs: Object.freeze(["mercenary"]), crisis: Object.freeze(["under_siege"]) }),
   ]),
   "Metropolitan cathedral. Seat of the highest regional religious authority. Pilgrimage destination.": Object.freeze([
     Object.freeze({ text: "Metropolitan cathedral. Seat of the highest regional religious authority. Pilgrimage destination.", needs: Object.freeze(["population: ≥ middling"]), excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Metropolitan cathedral. Seat of the highest regional religious authority. Its pilgrims cannot reach it while the siege holds.", twinOf: "Metropolitan cathedral. Seat of the highest regional religious authority. Pilgrimage destination.", needs: Object.freeze(["church","population: ≥ middling"]), crisis: Object.freeze(["under_siege"]) }),
+    Object.freeze({ text: "Metropolitan cathedral. The region's highest religious authority has its seat here, and its pilgrims cannot reach it while the siege holds.", twinOf: "Metropolitan cathedral. Seat of the highest regional religious authority. Pilgrimage destination.", needs: Object.freeze(["church","population: ≥ middling"]), crisis: Object.freeze(["under_siege"]) }),
   ]),
   "The metropolitan cathedral, seat of the region's highest prelate and a draw for pilgrims.": Object.freeze([
     Object.freeze({ text: "The metropolitan cathedral, seat of the region's highest prelate and a draw for pilgrims.", excludes: Object.freeze(["crisis: under_siege"]) }),
@@ -2450,17 +2450,17 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
   // BAR5-MARKS (LAW 2's `L2.famine.work`, 2026-11-16; vetoable by the owner): the cobbler's three lines of a trade that
   // never wants for work, false where the page says no one earns a normal living while the famine lasts. Each declares
   // the famine; its twin says the shoes still wear out and few can pay.
-  "Makes and repairs shoes and boots. Every person needs footwear. One of the most reliable and consistent trades.": Object.freeze([
-    Object.freeze({ text: "Makes and repairs shoes and boots. Every person needs footwear. One of the most reliable and consistent trades.", excludes: Object.freeze(["crisis: famine"]) }),
-    Object.freeze({ text: "Makes and repairs shoes and boots. Every person needs footwear, though in the famine few can pay for it.", twinOf: "Makes and repairs shoes and boots. Every person needs footwear. One of the most reliable and consistent trades.", crisis: Object.freeze(["famine"]) }),
+  "Makes and repairs shoes and boots. Every person needs footwear, so the work is steady.": Object.freeze([
+    Object.freeze({ text: "Makes and repairs shoes and boots. Every person needs footwear, so the work is steady.", excludes: Object.freeze(["crisis: famine"]) }),
+    Object.freeze({ text: "Makes and repairs shoes and boots. Every person needs footwear, though in the famine few can pay for it.", twinOf: "Makes and repairs shoes and boots. Every person needs footwear, so the work is steady.", crisis: Object.freeze(["famine"]) }),
   ]),
-  "Makes and mends shoes and boots. Everyone needs something on their feet, which keeps this among the steadiest trades going.": Object.freeze([
-    Object.freeze({ text: "Makes and mends shoes and boots. Everyone needs something on their feet, which keeps this among the steadiest trades going.", excludes: Object.freeze(["crisis: famine"]) }),
-    Object.freeze({ text: "Makes and mends shoes and boots. Everyone needs something on their feet, but in the famine the mending waits while every coin goes on food.", twinOf: "Makes and mends shoes and boots. Everyone needs something on their feet, which keeps this among the steadiest trades going.", crisis: Object.freeze(["famine"]) }),
+  "Makes and mends shoes and boots. It is a reliable trade, since everyone needs something on their feet.": Object.freeze([
+    Object.freeze({ text: "Makes and mends shoes and boots. It is a reliable trade, since everyone needs something on their feet.", excludes: Object.freeze(["crisis: famine"]) }),
+    Object.freeze({ text: "Makes and mends shoes and boots. Everyone needs something on their feet, but in the famine the mending waits while every coin goes on food.", twinOf: "Makes and mends shoes and boots. It is a reliable trade, since everyone needs something on their feet.", crisis: Object.freeze(["famine"]) }),
   ]),
-  "Cuts and repairs footwear of every kind. Since no one goes unshod, the work never dries up.": Object.freeze([
-    Object.freeze({ text: "Cuts and repairs footwear of every kind. Since no one goes unshod, the work never dries up.", excludes: Object.freeze(["crisis: famine"]) }),
-    Object.freeze({ text: "Cuts and repairs footwear of every kind. Shoes still wear out in the famine, though few can pay to have them mended.", twinOf: "Cuts and repairs footwear of every kind. Since no one goes unshod, the work never dries up.", crisis: Object.freeze(["famine"]) }),
+  "Cuts and repairs footwear of every kind, and always has work.": Object.freeze([
+    Object.freeze({ text: "Cuts and repairs footwear of every kind, and always has work.", excludes: Object.freeze(["crisis: famine"]) }),
+    Object.freeze({ text: "Cuts and repairs footwear of every kind. Shoes still wear out in the famine, though few can pay to have them mended.", twinOf: "Cuts and repairs footwear of every kind, and always has work.", crisis: Object.freeze(["famine"]) }),
   ]),
   // BAR6-HOUSES (THE CHAIR'S RULING SV1, 2026-11-16; vetoable by the owner): A SOVEREIGN NAMED, READ LATE. A house's line that names
   // a crown or a lord its own house does not give presumes the town has one (`facts/sovereign.js`: the government, a power, a
@@ -2482,13 +2482,13 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
   // tavern (`institution: tavern`, the maltster's form above). No third twin: the late re-read tries a refused original's
   // first twin only, so a brewery of these lines with no tavern (none: 15 of the 150 and 90 of the 720 print them, every one
   // beside a tavern) keeps its original, noted for the birth check.
-  "Commercial-scale ale and beer production supplying taverns and regional distribution. Major grain consumer and employer.": Object.freeze([
-    Object.freeze({ text: "Commercial-scale ale and beer production supplying taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern']), excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: "Commercial-scale ale and beer production for the taverns; while the siege holds the roads none of it goes further. Major grain consumer and employer.", twinOf: "Commercial-scale ale and beer production supplying taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
+  "Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.": Object.freeze([
+    Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.", needs: Object.freeze(['institution: tavern']), excludes: Object.freeze(['crisis: under_siege']) }),
+    Object.freeze({ text: "Brews ale and beer on a commercial scale for the taverns; while the siege holds the roads none of it goes further. It uses a great deal of grain and employs many people.", twinOf: "Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
   ]),
   "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.": Object.freeze([
     Object.freeze({ text: "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern']), excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: "Commercial-scale ale and beer production. Supplies the town's taverns; while the siege holds the roads none of it goes further. Major grain consumer and employer.", twinOf: "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
+    Object.freeze({ text: "Brews ale and beer on a commercial scale. It supplies the town's taverns, and while the siege holds the roads none of it goes further. It uses a great deal of grain and gives work to many.", twinOf: "Commercial-scale ale and beer production. Supplies the town's taverns and regional distribution. Major grain consumer and employer.", needs: Object.freeze(['institution: tavern']), crisis: Object.freeze(['under_siege']) }),
   ]),
   // FAULTS-ROWS (the sixth chair's BRIEF-FAULTS ruling FR3, 2026-11-18; vetoable by the owner): THE FAIR'S LUXURIES. The Annual
   // fair's two lines offer luxuries the town's own need list says are not brought in ("Needed, and not brought in: luxury goods.",
@@ -2532,16 +2532,16 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
   // give the market its "Preserved fish"), "the day's catch" is false (bar0-village-calm-rand-47); the imports are written after
   // the draw, so the card is read here. ONE TWIN: salted and dried fish, no catch of the day. An idle town (nothing brought in)
   // and a live fishery keep the line; its draw declaration (`navigable`, DESC_VARIANT_DECLARATIONS) stands as it was.
-  "Where the day's catch is sold, from an open stall or a small covered market. Prices sink fast. Fish will not wait.": Object.freeze([
-    Object.freeze({ text: "Where the day's catch is sold, from an open stall or a small covered market. Prices sink fast. Fish will not wait.", excludes: Object.freeze(['fish bought in']) }),
-    Object.freeze({ text: "Salted and dried fish is sold here, from an open stall or under a small roof. No fresh catch comes in.", twinOf: "Where the day's catch is sold, from an open stall or a small covered market. Prices sink fast. Fish will not wait.", needs: Object.freeze(['fish bought in']) }),
+  "Where the day's catch is sold, from an open stall or a small covered market. The price drops as the day goes on.": Object.freeze([
+    Object.freeze({ text: "Where the day's catch is sold, from an open stall or a small covered market. The price drops as the day goes on.", excludes: Object.freeze(['fish bought in']) }),
+    Object.freeze({ text: "Salted and dried fish is sold here, from an open stall or under a small roof. No fresh catch comes in.", twinOf: "Where the day's catch is sold, from an open stall or a small covered market. The price drops as the day goes on.", needs: Object.freeze(['fish bought in']) }),
   ]),
   // FAULTS-ROWS (the chair's ruling FR20 (2), 2026-11-18; vetoable by the owner; the twins' words are the chair's): the card's two
   // siblings of the village Fish market's draw pool, the catalogue line (`institutionalCatalog.js`) and the pool's #0, in the same
   // form (r2r-village-11: the catalogue line beside "Preserved fish").
-  "An open-air stall or small covered market where the day's catch is sold. Prices drop fast. Fish doesn't wait.": Object.freeze([
-    Object.freeze({ text: "An open-air stall or small covered market where the day's catch is sold. Prices drop fast. Fish doesn't wait.", excludes: Object.freeze(['fish bought in']) }),
-    Object.freeze({ text: "An open-air stall or small covered market where salted and dried fish is sold. No fresh catch is landed here.", twinOf: "An open-air stall or small covered market where the day's catch is sold. Prices drop fast. Fish doesn't wait.", needs: Object.freeze(['fish bought in']) }),
+  "An open-air stall or small covered market where the day's catch is sold. Anything unsold by evening goes cheap.": Object.freeze([
+    Object.freeze({ text: "An open-air stall or small covered market where the day's catch is sold. Anything unsold by evening goes cheap.", excludes: Object.freeze(['fish bought in']) }),
+    Object.freeze({ text: "An open-air stall or small covered market where salted and dried fish is sold. No fresh catch is landed here.", twinOf: "An open-air stall or small covered market where the day's catch is sold. Anything unsold by evening goes cheap.", needs: Object.freeze(['fish bought in']) }),
   ]),
   "An open stall or small roofed market for selling the day's catch. The price falls quickly, for fish keeps no better than a day.": Object.freeze([
     Object.freeze({ text: "An open stall or small roofed market for selling the day's catch. The price falls quickly, for fish keeps no better than a day.", excludes: Object.freeze(['fish bought in']) }),

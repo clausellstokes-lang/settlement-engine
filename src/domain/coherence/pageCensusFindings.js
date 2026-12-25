@@ -217,7 +217,7 @@ const F4_TESTS = /** @type {const} */ ([
   ['ore', 'Local ore feeds the smithy', /smith|forge|foundr|smelt|metal|armou?r|weapon/],
   ['coal', 'Local coal fires the forges, ', /smith|forge|foundr|smelt|metal|armou?r|weapon/],
   ['quarry', 'Local quarry provides dressed stone', /quarr|mason|stone/],
-  ['saw', 'managed felling and sawmilling', /sawmill|lumber|timber|carpent|wood|forest/],
+  ['saw', 'felled every year, and the logs are cut into planks', /sawmill|lumber|timber|carpent|wood|forest/],
 ]);
 
 /**

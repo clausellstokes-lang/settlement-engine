@@ -28,7 +28,7 @@ export const TIE_READINGS = Object.freeze({
   old_debt: 'One owes the other a great deal, in favours or in coin.',
   patron_favour: 'One does the favours, and the other owes loyalty for them.',
   wary_alliance: 'They work together because fighting would cost both more.',
-  peer_rivalry: 'They want the same thing, and compete for it.',
+  peer_rivalry: 'They compete for the same thing.',
   econ_crim_exploitation: 'One pays the other to be left alone.',
   precedence_rivals: 'Both want the higher place in the same power.',
   rel_mil_crusader: 'One preaches, and the other enforces it.',

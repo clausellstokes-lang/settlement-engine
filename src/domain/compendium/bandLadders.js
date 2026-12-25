@@ -52,12 +52,12 @@ import { powerLabelOf } from '../factions/powerBands.js';
  * @type {Readonly<Record<string, string>>}
  */
 export const PROSPERITY_READINGS = Object.freeze({
-  Struggling:  'Basic needs are met unevenly, and any shock is felt at once. A siege or a famine brings any settlement down to this.',
+  Struggling:  'Not everyone has what they need. A siege or a famine brings any settlement down to this.',
   Poor:        'Getting by. Little is left to build with.',
-  Moderate:    'Steady and ordinary. The settlement supports itself with a thin margin to spare.',
-  Comfortable: 'Reliable surplus. Trade and craft carry it well past subsistence, and reserves exist.',
-  Prosperous:  'Visibly well off. Surplus funds its institutions and defences across a broad web of trade.',
-  Wealthy:     'Abundant. The settlement commands wide trade and has coin to spare.',
+  Moderate:    'An ordinary settlement that supports itself on a thin margin.',
+  Comfortable: 'Trade and craft bring in well over what it needs to live, and it has reserves.',
+  Prosperous:  'Visibly well off. It trades widely, and the surplus pays for its institutions and defences.',
+  Wealthy:     'Its trade reaches far, and it has coin to spare.',
 });
 
 /** The base only an isolated thorp or hamlet is reckoned from: the label it prints is Struggling or Poor (`prosperity.js :: labelFromBase`). */
@@ -71,11 +71,11 @@ export const NEVER_PRINTED = 'Subsistence';
  * @type {Readonly<Record<string, string>>}
  */
 const PRIORITY_READING_BY_KEY = Object.freeze({
-  very_low: 'Up to 15. Its institutions are unlikely, and it leaves little mark.',
+  very_low: 'Up to 15. Its institutions are unlikely, and it counts for little.',
   low: 'Up to 35. A few of its institutions may stand, but it does not steer the settlement.',
   medium: 'Up to 65. An ordinary part, and where every priority starts.',
-  high: 'Up to 85. A strong part: its institutions are expected, and leave their mark.',
-  very_high: 'Above 85. The leading part: its institutions stand in force and can define the settlement’s character.',
+  high: 'Up to 85. A strong part: its institutions are expected.',
+  very_high: 'Above 85. The leading part: its institutions stand in force, and the settlement can be known for them.',
 });
 /** @type {ReadonlyArray<BandLevel>} */
 const PRIORITY_LEVELS = Object.freeze(PRIORITY_BANDS.map((band) => Object.freeze({
@@ -103,7 +103,7 @@ const CHAIN_STATUS_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const OUTLOOK_LEVELS = Object.freeze([
-  { name: 'Viable',     reading: 'Nothing critical stands in its way.' },
+  { name: 'Viable',     reading: 'It has no critical issue.' },
   { name: 'Not viable', reading: 'At least one critical issue threatens its survival.' },
 ]);
 
@@ -129,7 +129,7 @@ const PANTHEON_RANK_LEVELS = Object.freeze([
 const MAGIC_LEVEL_LEVELS = Object.freeze([
   { name: 'None',   reading: 'There is no magic.' },
   { name: 'Low',    reading: 'Magic priority up to 25. Magic is rare and limited.' },
-  { name: 'Medium', reading: 'Magic priority up to 65. Magic is an everyday presence.' },
+  { name: 'Medium', reading: 'Magic priority up to 65. Magic is an everyday thing.' },
   { name: 'High',   reading: 'Magic priority above 65. Magic is everywhere.' },
 ]);
 
@@ -140,11 +140,11 @@ const MAGIC_LEVEL_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const MAGIC_LEGALITY_LEVELS = Object.freeze([
-  { name: 'Forbidden',  reading: 'Magic is outlawed; practising it is a crime.' },
-  { name: 'Restricted', reading: 'Magic is tightly controlled, permitted only in narrow licensed forms.' },
+  { name: 'Forbidden',  reading: 'Practising magic is a crime.' },
+  { name: 'Restricted', reading: 'Only a few kinds of magic are allowed, and only under licence.' },
   { name: 'Regulated',  reading: 'Magic is legal but overseen, with rules on who may practise and how.' },
   { name: 'Tolerated',  reading: 'Magic is accepted as an ordinary part of life.' },
-  { name: 'Celebrated', reading: 'Magic is embraced and openly honoured.' },
+  { name: 'Celebrated', reading: 'People honour magic openly.' },
 ]);
 
 /**
@@ -157,7 +157,7 @@ const MAGIC_LEGALITY_LEVELS = Object.freeze([
 const FOOD_SECURITY_LEVELS = Object.freeze([
   { name: 'Surplus',          reading: 'It grows over 40% more than it eats, which softens a bad season.' },
   { name: 'Secure',           reading: 'It has the food it needs, grown here or brought in.' },
-  { name: 'Pressured',        reading: 'Up to 15% of its food is missing, even with what is brought in. A bad season would bite.' },
+  { name: 'Pressured',        reading: 'Up to 15% of its food is missing, even with what is brought in.' },
   { name: 'Import-dependent', reading: 'Up to 40% of its food is missing. It needs more from outside than it gets.' },
   { name: 'Deficit',          reading: 'More than 40% of its food is missing, or more than 15% where nothing can be brought in. It cannot feed its people.' },
   { name: 'Active famine',    reading: 'Its largest source of food has failed.' },
@@ -171,10 +171,10 @@ const FOOD_SECURITY_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const LEGITIMACY_LEVELS = Object.freeze([
-  { name: 'Endorsed', reading: '75 or more. The people stand behind whoever rules, and crime finds little room.' },
+  { name: 'Endorsed', reading: '75 or more. The people stand behind whoever rules, and that keeps crime down.' },
   { name: 'Approved', reading: '60 to 74. The rulers are accepted, and a little stronger for it.' },
   { name: 'Tolerated', reading: '45 to 59. People put up with the rulers, and no more.' },
-  { name: 'Contested', reading: '30 to 44. Acceptance is fraying: the rulers weaken, and crime gains ground.' },
+  { name: 'Contested', reading: '30 to 44. Many no longer accept the rulers, who weaken while crime grows.' },
   { name: 'Legitimacy crisis', reading: 'Below 30. The people no longer follow the rulers. The government can break apart, and crime moves in.' },
 ]);
 
@@ -187,7 +187,7 @@ const LEGITIMACY_LEVELS = Object.freeze([
 const SAFETY_LEVELS = Object.freeze([
   { name: 'Very safe', reading: 'The law is far stronger than the criminals.' },
   { name: 'Safe',      reading: 'The law has the upper hand, and crime is kept down.' },
-  { name: 'Moderate',  reading: 'The law is present, and so is crime.' },
+  { name: 'Moderate',  reading: 'The law is somewhat stronger than the criminals.' },
   { name: 'Unsafe',    reading: 'Crime outruns the law.' },
   { name: 'Dangerous', reading: 'Organized crime has overwhelmed the watch.' },
 ]);
@@ -201,7 +201,7 @@ const SAFETY_LEVELS = Object.freeze([
 const DEFENSE_READINESS_LEVELS = Object.freeze([
   { name: 'Strong',    reading: 'Well covered.' },
   { name: 'Adequate',  reading: 'Covered, with little to spare.' },
-  { name: 'Weak',      reading: 'Thinly covered. A real threat would strain it.' },
+  { name: 'Weak',      reading: 'Thinly covered.' },
   { name: 'Very weak', reading: 'As good as uncovered.' },
 ]);
 
@@ -271,7 +271,7 @@ const POWER_STRENGTH_LEVELS = Object.freeze([
  */
 const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
-    blurb: 'How well off a settlement is. It is not set by hand: it follows from the trade route, the regional threat, what the settlement sells and what it lacks, food, crime, and most crises. The Economy, Magic and Military priorities count too.' },
+    blurb: 'How well off a settlement is. It follows from the trade route, the regional threat, what the settlement sells and what it lacks, food, crime, and most crises. The Economy, Magic and Military priorities count too.' },
   { id: 'priority', concept: 'Priorities', tab: 'power', anchor: 'class-priorities', levels: PRIORITY_LEVELS,
     blurb: 'The five priorities (economy, military, magic, religion, and crime) run from 5 to 95. Each says how much that side of life shapes a settlement. Magic also sets how much magic there is.' },
   { id: 'chain-status', concept: 'Supply chains', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,

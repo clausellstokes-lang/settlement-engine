@@ -96,8 +96,7 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
                 ? <p className="lk-prose lk-i">{magicLine}</p>
                 : magicFrozen && <p className="lk-prose">
                   This place leans on its spellcasters: some of what it eats or makes, or some of the
-                  trouble it keeps at bay, depends on their work. Lose them to war, plague or politics
-                  and the gap would show at once.
+                  trouble it keeps at bay, depends on their work. If they were gone, it would show at once.
                 </p>}
               {magicFrozen && dependenceNotesOf(settlement).map(({ label, note }, i) => (
                 <p key={i} className="lk-magic-note lk-detail lk-i">{label}: {note}</p>

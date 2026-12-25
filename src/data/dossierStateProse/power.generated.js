@@ -1624,7 +1624,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "succession settled",
             "no crisis: unrest"
           ],
-          "text": "Nobody at {settlement} is in a position to take the {seat}'s place: whatever the town thinks of the {seat}, no contender stands ready to try.",
+          "text": "Nobody at {settlement} is ready to take the {seat}'s place, whatever the town thinks of the {seat}.",
           "slots": [
             "settlement",
             "seat"
@@ -1637,10 +1637,10 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "succession settled",
             "no crisis: unrest"
           ],
-          "text": "If anyone at {settlement} asked who might replace the {seat}, the town would have no contender to name.",
+          "text": "If the {seat} at {settlement} had to be replaced, people could not say by whom.",
           "slots": [
-            "settlement",
-            "seat"
+            "seat",
+            "settlement"
           ],
           "vid": 2
         },
@@ -1663,7 +1663,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "succession open"
           ],
-          "text": "No contender stands at {settlement} to take the {seat}, and the absence settles nothing: who governs is an open question, and nobody is strong enough to close it.",
+          "text": "Who governs {settlement} is not settled, and nobody there is strong enough to take the {seat}'s place and settle it.",
           "slots": [
             "settlement",
             "seat"
@@ -1675,7 +1675,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "succession open"
           ],
-          "text": "The {seat} at {settlement} has no rival and no secure holder either; the town asks who governs and gets no answer it can act on.",
+          "text": "The {seat} at {settlement} has no rival, and no secure holder either. People ask who governs and get no clear answer.",
           "slots": [
             "seat",
             "settlement"
@@ -1688,10 +1688,10 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "succession settled",
             "unrest"
           ],
-          "text": "In a season of fighting, having no rival at {settlement} is small comfort to the {seat}: what threatens it now is the fighting itself.",
+          "text": "The {seat} has no rival at {settlement}, but what threatens it now is the fighting.",
           "slots": [
-            "settlement",
-            "seat"
+            "seat",
+            "settlement"
           ],
           "vid": 6
         }
@@ -1711,7 +1711,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "{settlement} has people who would take the hall if they could. For now they cannot, and everyone involved knows it.",
+          "text": "{settlement} has people who would take the hall if they could, but for now they cannot.",
           "slots": [
             "settlement"
           ],
@@ -1723,7 +1723,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "no crisis: occupied",
             "no seat outranked"
           ],
-          "text": "The {seat} at {settlement} holds because no rival yet outweighs {faction}, and the weighing is done again every season.",
+          "text": "The {seat} at {settlement} holds because no rival yet outweighs {faction}.",
           "slots": [
             "seat",
             "settlement",
@@ -1736,7 +1736,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no seat outranked"
           ],
-          "text": "A visitor at {settlement} hears more than one name spoken about the hall, and the one with the most weight behind it is {faction}.",
+          "text": "More than one name comes up at {settlement} when people talk about the hall, and the strongest is {faction}.",
           "slots": [
             "settlement",
             "faction"
@@ -1745,7 +1745,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "counterforce",
-          "text": "Nobody at {settlement} has moved against {faction}, because nobody who wants the hall is heavy enough to take it.",
+          "text": "Nobody at {settlement} has moved against {faction}. Those who want the hall are not strong enough to take it.",
           "slots": [
             "settlement",
             "faction"
@@ -1757,7 +1757,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no seat outranked"
           ],
-          "text": "Should a rival at {settlement} come to outweigh {faction}, the hall would be contested; none does.",
+          "text": "The hall at {settlement} would be contested only if a rival outgrew {faction}, and none has so far.",
           "slots": [
             "settlement",
             "faction"
@@ -1787,10 +1787,10 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "The challenger at {settlement} could now take the hall, but the {seat} has not changed hands yet. What happens next depends on who moves first.",
+          "text": "The {seat} still holds the hall at {settlement}, but there is a challenger now who could take it.",
           "slots": [
-            "settlement",
-            "seat"
+            "seat",
+            "settlement"
           ],
           "vid": 3
         },
@@ -1799,7 +1799,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "Visitors to {settlement} are quietly told to stay polite to {counterpart} as well as to {faction}, and nobody says why.",
+          "text": "Visitors to {settlement} are told to stay polite to {counterpart} as well as to {faction}.",
           "slots": [
             "settlement",
             "counterpart",
@@ -1811,7 +1811,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
       "riskLabel: Critical. The seat could fall": [
         {
           "angle": "ledger",
-          "text": "The office no longer shields the {seat} at {settlement}: against a move by {counterpart}, holding the title will not be enough.",
+          "text": "The title alone will not save the {seat} at {settlement} from a move by {counterpart}.",
           "slots": [
             "seat",
             "settlement",
@@ -1821,7 +1821,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "{settlement} is waiting. The hall could change hands within the season and the town has already begun arranging itself for both answers.",
+          "text": "The hall at {settlement} could change hands within the season, and people are getting ready for either outcome.",
           "slots": [
             "settlement"
           ],
@@ -2186,10 +2186,10 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: succession"
           ],
-          "text": "Decisions at {settlement} come quickly; what comes out of the {seat} arrives whole and can change entirely between one season and the next.",
+          "text": "Decisions come quickly from the {seat} at {settlement}, and next season they may be quite different.",
           "slots": [
-            "settlement",
-            "seat"
+            "seat",
+            "settlement"
           ],
           "vid": 1
         },
@@ -2199,7 +2199,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "no crisis: succession",
             "no crisis: occupied"
           ],
-          "text": "At {settlement} the answer comes quickly, and asking again seldom gets a different one.",
+          "text": "Nobody at {settlement} waits long for an answer, and asking again seldom gets a different one.",
           "slots": [
             "settlement"
           ],
@@ -2223,10 +2223,10 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "no crisis: succession",
             "no crisis: occupied"
           ],
-          "text": "At {settlement} one audience with the {seat} gets a decision, good or bad, and it comes quickly.",
+          "text": "One audience with the {seat} at {settlement} is enough to get a decision, good or bad.",
           "slots": [
-            "settlement",
-            "seat"
+            "seat",
+            "settlement"
           ],
           "vid": 4
         },
@@ -2235,7 +2235,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: succession"
           ],
-          "text": "Who speaks for the {seat} at {settlement} is an open question now, and until it is settled, nothing that comes out of the {seat} is sure to stand.",
+          "text": "It is not clear who speaks for the {seat} at {settlement}, and no order from the {seat} is sure to stand until it is.",
           "slots": [
             "seat",
             "settlement"
@@ -2278,7 +2278,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "ruling body",
             "seat members"
           ],
-          "text": "At {settlement} the town's business goes to the whole {seat}, and everybody has learned how long the answer takes.",
+          "text": "The town's business at {settlement} goes before the whole {seat}, and people are used to waiting for the answer.",
           "slots": [
             "settlement",
             "seat"
@@ -2290,7 +2290,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: succession"
           ],
-          "text": "The {seat} at {settlement} watches the town's temper closely: what it fears is the town turning on it.",
+          "text": "The {seat} at {settlement} watches the town's temper closely, for fear that people will turn on the hall.",
           "slots": [
             "seat",
             "settlement"
@@ -2330,7 +2330,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "no ruler: lord",
             "no seat members"
           ],
-          "text": "At {settlement} the town's business goes to the {seat}, and everybody has learned how long the answer takes.",
+          "text": "People at {settlement} take their business to the {seat} and expect to wait for an answer.",
           "slots": [
             "settlement",
             "seat"
@@ -2344,7 +2344,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: occupied"
           ],
-          "text": "The {seat} at {settlement} rules by its faith: every decision is checked against doctrine first, and only then against what the town needs.",
+          "text": "The {seat} at {settlement} rules by its faith, and every decision is checked against doctrine before anyone asks what the town needs.",
           "slots": [
             "seat",
             "settlement"
@@ -2359,7 +2359,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "Heresy is what the {seat} at {settlement} fears: its right to govern rests on the faith, and doubt about the faith is doubt about the {seat}.",
+          "text": "Heresy is what the {seat} at {settlement} fears: its right to govern rests on the faith, and people who doubt the faith may go on to doubt the {seat}.",
           "slots": [
             "seat",
             "settlement"
@@ -2382,7 +2382,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: occupied"
           ],
-          "text": "The {seat} at {settlement} is run by the houses that keep the account books, and it decides things the way a business does: by what pays.",
+          "text": "The {seat} at {settlement} is run by the houses that keep the account books, and it decides things the way a business does.",
           "slots": [
             "seat",
             "settlement"
@@ -2403,7 +2403,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "no crisis: occupied"
           ],
-          "text": "What the {seat} at {settlement} fears most is running out of money, and every decision is made with that in mind.",
+          "text": "The {seat} at {settlement} worries most about running out of money, and decides everything with that in mind.",
           "slots": [
             "seat",
             "settlement"
@@ -2437,7 +2437,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "dm-only"
           ],
-          "text": "Everyone at {settlement} knows who really decides, and nobody says it aloud.",
+          "text": "The criminals decide things at {settlement}, and people know better than to say so.",
           "slots": [
             "settlement"
           ],
@@ -2448,7 +2448,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "dm-only"
           ],
-          "text": "The {seat} at {settlement} rules by fear and favours, not consent, so its real danger is one of its own people turning on it.",
+          "text": "The {seat} at {settlement} rules by fear and favours. The real danger is one of its own people turning on it.",
           "slots": [
             "seat",
             "settlement"
@@ -2459,10 +2459,10 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
       "mixed": [
         {
           "angle": "ledger",
-          "text": "Nothing at {settlement} governs cleanly: the {seat} is several kinds of power sitting together, and the town waits on the most reluctant of them.",
+          "text": "The {seat} at {settlement} is several kinds of power sitting together, and nothing is decided until the most reluctant of them agrees.",
           "slots": [
-            "settlement",
-            "seat"
+            "seat",
+            "settlement"
           ],
           "vid": 1
         },
@@ -2477,7 +2477,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "No part of the {seat} at {settlement} can rule alone, so they rule the town together, and each watches for the day one of them can do without the others.",
+          "text": "No part of the {seat} at {settlement} can rule alone yet, so they rule the town together.",
           "slots": [
             "seat",
             "settlement"
@@ -2735,7 +2735,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "garrison",
             "no crisis: threat"
           ],
-          "text": "Travellers reach {settlement} and find nobody about and soldiers wherever they look. Nobody will talk about the {seat}, and nobody will say where the missing went.",
+          "text": "Travellers who reach {settlement} see soldiers everywhere and nobody else about. People will not talk about the {seat} or say where the missing went.",
           "slots": [
             "settlement",
             "seat"
@@ -2760,7 +2760,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "garrison",
             "crisis: threat"
           ],
-          "text": "Soldiers are posted all over {settlement} and nobody else is about. Nobody will talk about the {seat}, and nobody will say where the missing went.",
+          "text": "Soldiers are posted all over {settlement} and nobody else is about. Ask about the {seat} or about the missing and there is no answer.",
           "slots": [
             "settlement",
             "seat"
@@ -2774,7 +2774,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no guardPresence"
           ],
-          "text": "There is no law at {settlement} but what the gang bosses enforce. They keep a kind of order and charge for it, and whoever cannot pay goes unprotected.",
+          "text": "The only law at {settlement} is what the gang bosses enforce. They charge for it, and whoever cannot pay goes unprotected.",
           "slots": [
             "settlement"
           ],
@@ -2797,7 +2797,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Newcomers at {settlement} learn quickly that a grievance goes to whoever runs their part of the place, not to the {seat}, and that the hearing has a price.",
+          "text": "Anyone new to {settlement} who goes to the {seat} with a grievance is sent to whoever runs their part of the place, and pays to be heard.",
           "slots": [
             "settlement",
             "seat"
@@ -2836,7 +2836,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "mercenary",
             "no crisis: occupied"
           ],
-          "text": "Order at {settlement} is kept by a private army of hired swords on the trading houses' pay. They answer to whoever pays them, not to the {seat}.",
+          "text": "A private army of hired swords keeps order at {settlement}, paid by the trading houses. It takes no orders from the {seat}.",
           "slots": [
             "settlement",
             "seat"
@@ -2863,7 +2863,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "guild"
           ],
-          "text": "At {settlement} the richest merchants and the criminal bosses are often the same people; a deal struck in the guild hall and a deal struck in a back room look much alike.",
+          "text": "At {settlement} the richest merchants and the criminal bosses are often the same people.",
           "slots": [
             "settlement"
           ],
@@ -2874,7 +2874,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Ask at {settlement} which traders are honest and people laugh. The money behind the trade and the money behind the rackets is the same money.",
+          "text": "Ask at {settlement} which traders are honest and people laugh. The trade and the rackets run on the same money.",
           "slots": [
             "settlement"
           ],
@@ -2889,7 +2889,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "no sacredHouse",
             "no crisis: occupied"
           ],
-          "text": "{settlement} is ruled by force. Soldiers carry out the {seat}'s orders, and no temple or priest stands between the town and the punishment.",
+          "text": "{settlement} is ruled by force. Soldiers carry out the {seat}'s orders, and there is no temple or priest to plead for mercy.",
           "slots": [
             "settlement",
             "seat"
@@ -2915,7 +2915,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "no sacredHouse",
             "crisis: occupied"
           ],
-          "text": "{settlement} is ruled by force. Soldiers carry out the occupiers' orders through the {seat}, and nobody of the faith stands between the town and the punishment.",
+          "text": "{settlement} is ruled by force. Soldiers carry out the occupiers' orders through the {seat}, and nobody of the faith is there to speak up for the town.",
           "slots": [
             "settlement",
             "seat"
@@ -3269,7 +3269,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Whether the town backs the {seat} is not something anybody at {settlement} has had cause to establish.",
+          "text": "Whether the town backs the {seat} has never come up at {settlement}.",
           "slots": [
             "seat",
             "settlement"
@@ -3278,7 +3278,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "Nobody at {settlement} could tell you whether the hall is loved or merely put up with, least of all the hall.",
+          "text": "Nobody at {settlement} could tell you whether the hall is liked or only put up with.",
           "slots": [
             "settlement"
           ],
@@ -3291,10 +3291,10 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "Nothing at {settlement} is moving the town's view of its rulers: not the harvest, not the watch, not the walls. The {seat} stands on the bare fact of being the {seat}.",
+          "text": "The {seat} gets no thanks at {settlement} for the harvest or the walls, and no blame either.",
           "slots": [
-            "settlement",
-            "seat"
+            "seat",
+            "settlement"
           ],
           "vid": 1
         },
@@ -3315,7 +3315,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} has no settled view of the {seat} yet; the first crisis will make one for it.",
+          "text": "People at {settlement} are still making up their minds about the {seat}.",
           "slots": [
             "settlement",
             "seat"
@@ -3327,7 +3327,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "Nothing at {settlement} is moving the town's view of its rulers: not the harvest, not the watch, not the roads. The {seat} stands on the bare fact of being the {seat}.",
+          "text": "Neither the harvest nor the roads have changed how {settlement} sees the {seat}. People obey because it is the {seat}.",
           "slots": [
             "settlement",
             "seat"
@@ -3345,7 +3345,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "no crisis: wartime",
             "no watch"
           ],
-          "text": "Criminal money would go a long way with the officials of {settlement}: the town is poor, its streets are badly watched, and nobody has shut the door.",
+          "text": "Criminal money would go a long way with the officials of {settlement}. The town is poor and its streets are badly watched.",
           "slots": [
             "settlement"
           ],
@@ -3360,7 +3360,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "no crisis: wartime",
             "no watch"
           ],
-          "text": "Each season it gets easier to buy an official at {settlement}: the town stays poor, the streets stay badly guarded, and nobody in the {seat} is mending either.",
+          "text": "It gets easier each season to buy an official at {settlement}. The town stays poor, the streets stay badly guarded, and the {seat} does nothing about either.",
           "slots": [
             "settlement",
             "seat"
@@ -3373,7 +3373,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "no crisis: occupied"
           ],
-          "text": "Officials at {settlement} are paid little and watched less, and a purse offered in the right doorway would not be turned away.",
+          "text": "Officials at {settlement} are badly paid and hardly watched, and a bribe would not be turned away.",
           "slots": [
             "settlement"
           ],
@@ -3412,7 +3412,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "tier: ≥ village",
             "crisis: wartime"
           ],
-          "text": "With the war taking everyone's attention, {settlement}'s officials are left to themselves, and on what they are paid a purse is hard to refuse.",
+          "text": "The war has everyone's attention, and {settlement}'s officials are left to themselves on pay that makes a bribe hard to refuse.",
           "slots": [
             "settlement"
           ],
@@ -3460,7 +3460,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "crisis: threat",
             "no crisis: occupied"
           ],
-          "text": "With everyone's mind on the present danger, nobody at {settlement} is watching its officials, and they are paid little enough to be bought.",
+          "text": "Nobody at {settlement} has time to watch the officials while the danger lasts, and they are badly paid.",
           "slots": [
             "settlement"
           ],
@@ -3512,7 +3512,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "watch"
           ],
-          "text": "The approach was made at {settlement} and did not take. Prosperity and a working watch did what no investigation did.",
+          "text": "The approach was made at {settlement} and did not take. The town is doing well, and it has a working watch.",
           "slots": [
             "settlement"
           ],
@@ -3549,7 +3549,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "dm-only"
           ],
-          "text": "Someone in {faction} at {settlement} is being paid to pass on what they hear. Whoever it is, they hear a great deal.",
+          "text": "Someone in {faction} at {settlement} is paid to pass on what they hear, and they hear a great deal.",
           "slots": [
             "faction",
             "settlement"
@@ -3561,7 +3561,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "dm-only"
           ],
-          "text": "Somebody at {settlement} is a little too well informed about {faction}'s business and a little too easy about money, and nobody has connected the two.",
+          "text": "Somebody at {settlement} knows too much about {faction}'s business and has more money than they should.",
           "slots": [
             "settlement",
             "faction"
@@ -3587,7 +3587,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "dm-only"
           ],
-          "text": "The person who speaks for {faction} at {settlement} will not speak against one particular interest. No minute of any meeting shows why, and whatever that interest wants passes unopposed.",
+          "text": "The person who speaks for {faction} at {settlement} never opposes one particular interest, and what that interest wants goes through.",
           "slots": [
             "faction",
             "settlement"
@@ -3611,7 +3611,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "dm-only"
           ],
-          "text": "{faction} at {settlement} has stopped opposing one particular interest and has never explained the change, which the town has noticed without being able to name.",
+          "text": "{faction} at {settlement} has stopped opposing one particular interest and has never explained the change.",
           "slots": [
             "faction",
             "settlement"
@@ -3625,7 +3625,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "There is a second market at {settlement} running alongside the lawful one, selling what the lawful one may not and competing with it directly for the same custom.",
+          "text": "{settlement} has a second market beside the lawful one. It sells what the lawful one may not, to the same customers.",
           "slots": [
             "settlement"
           ],
@@ -3670,7 +3670,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "gate",
             "no crisis: under_siege"
           ],
-          "text": "A share of what arrives at {settlement} never appears at the gate, and the dues on it are never paid.",
+          "text": "Part of what comes into {settlement} goes round the gate and pays nothing.",
           "slots": [
             "settlement"
           ],
@@ -3691,7 +3691,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
       "operation role unlicensed revenue": [
         {
           "angle": "ledger",
-          "text": "There is gambling at {settlement} that nobody licenses, and it funds a good deal more than itself.",
+          "text": "There is gambling at {settlement} without a licence, and the money pays for other things too.",
           "slots": [
             "settlement"
           ],
@@ -3699,13 +3699,13 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Debts run up in one house here are collected in another, and the two are the same concern.",
+          "text": "Debts run up in one house here are collected by another, and the same people own both.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "unfolding",
-          "text": "The money lost at {settlement}'s gambling tables pays for far more than the tables, and every unpaid debt pulls someone in deeper.",
+          "text": "Anyone who cannot pay what they lost at {settlement}'s gambling tables only gets in deeper.",
           "slots": [
             "settlement"
           ],
@@ -3715,7 +3715,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
       "operation role money laundering": [
         {
           "angle": "ledger",
-          "text": "Several perfectly ordinary businesses at {settlement} exist to make criminal revenue look ordinary, and they are good enough at it to also turn a legitimate profit.",
+          "text": "Several businesses at {settlement} exist to make criminal money look honest, and they turn a profit of their own as well.",
           "slots": [
             "settlement"
           ],
@@ -3731,7 +3731,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "counterforce",
-          "text": "Several houses at {settlement} keep perfect books, because perfect books are what they are paid to keep.",
+          "text": "Several houses at {settlement} are paid to keep their books looking perfect.",
           "slots": [
             "settlement"
           ],
@@ -3744,7 +3744,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "What is taken at {settlement} is moved back into lawful circulation through a clearinghouse, which is the arrangement that makes the taking worth doing at all.",
+          "text": "What is stolen at {settlement} goes through a clearinghouse and comes out as lawful goods.",
           "slots": [
             "settlement"
           ],
@@ -3755,7 +3755,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "watch"
           ],
-          "text": "Theft at {settlement} would not be profitable without somewhere to sell, and the somewhere is the part the watch has never reached.",
+          "text": "Thieves at {settlement} have somewhere to sell what they take, and the watch has never found it.",
           "slots": [
             "settlement"
           ],
@@ -3766,7 +3766,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "Things taken at {settlement} reappear in the market a season later with nothing wrong about them, and the town has stopped looking closely at the interval.",
+          "text": "Things stolen at {settlement} turn up in the market again a season later.",
           "slots": [
             "settlement"
           ],
@@ -3776,7 +3776,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
       "operation role protection + extraction": [
         {
           "angle": "ledger",
-          "text": "The criminal interest at {settlement} sells safety from itself and calls it something else, steadily, to the same people, every season.",
+          "text": "The criminals at {settlement} sell protection from themselves, to the same people every season.",
           "slots": [
             "settlement"
           ],
@@ -3792,7 +3792,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "What is asked of the traders at {settlement} rises a little each year, and each rise is small enough that no single one is worth the trouble of refusing.",
+          "text": "The traders at {settlement} are asked for slightly more each year, never enough at once to be worth refusing.",
           "slots": [
             "settlement"
           ],
@@ -3816,7 +3816,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Somebody at {settlement} does very well out of business nobody asks about; the money is all anyone sees.",
+          "text": "One person at {settlement} has far more money than their trade would explain.",
           "slots": [
             "settlement"
           ],
@@ -3841,10 +3841,10 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "commander"
           ],
-          "text": "The commander at {settlement} is a political player in their own right. Whatever the {seat} plans needs the commander's backing, and that backing has to be kept, bought or worked around.",
+          "text": "The {seat} gets nothing done at {settlement} without the commander's backing, which has to be kept, bought or worked around.",
           "slots": [
-            "settlement",
-            "seat"
+            "seat",
+            "settlement"
           ],
           "vid": 1
         },
@@ -3854,10 +3854,10 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "commander"
           ],
-          "text": "Treat the commander at {settlement} as a power, not a servant: the {seat} cannot act against the soldiers' wishes, and anyone who wins the commander over wins the town's muscle.",
+          "text": "The {seat} cannot act against the soldiers' wishes at {settlement}. Anyone who wins over the commander has the soldiers too.",
           "slots": [
-            "settlement",
-            "seat"
+            "seat",
+            "settlement"
           ],
           "vid": 2
         },
@@ -3895,7 +3895,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "colour"
           ],
-          "text": "{faction} has grown stronger than the {seat} at {settlement}, and both know it; the {seat} keeps the title while {faction} decides what is enforced.",
+          "text": "{faction} has grown stronger than the {seat} at {settlement}. The {seat} keeps the title, and {faction} decides what is enforced.",
           "slots": [
             "faction",
             "seat",

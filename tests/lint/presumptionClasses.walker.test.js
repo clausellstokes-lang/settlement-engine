@@ -45,8 +45,10 @@ import { VOICES_FILES, unnamedVoicesFiles } from '../../scripts/gen-voices-lines
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 /** the debt banked at the base: the ceiling may only fall from here. The base moved once by the twenty-fifth chair's word of 2026-12-22, from
  * afa46d644 (1938 lines) to the whole copy at c9cd959862 (2170: the 1732 left and 438 written down as debt after the base); and a
- * second time, 2166 left and 12 lines banked by hand, by the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5) */
-const BASE_CEILING = 2178;
+ * second time, 2166 left and 12 lines banked by hand, by the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5).
+ * 2178 -> 2123 on 2026-12-25, when the rows followed the words of the pass over every sentence: 432 rows carried to their new words,
+ * 39 lines named one by one, 81 rows gone with their class word (the register's `about`) */
+const BASE_CEILING = 2123;
 
 /** The hits of a planted file, as `class:status` per text. @param {string} rel @param {string} src */
 const planted = (rel, src) => hitsOf(scanSource(rel, src)).map((h) => `${h.cls}:${h.status} :: ${h.text}`);
@@ -236,6 +238,12 @@ describe('the tree against its register', () => {
   test('no stale row: a cured line leaves the register (the close runs `node scripts/presumption-classes-door.mjs --shrink`)', () => {
     const found = new Set(hits.map((h) => h.key));
     expect([...bankedKeys(register)].filter((k) => !found.has(k))).toEqual([]);
+  });
+  test('every named line is a row of the register, with its reason and the side of the pass it stood on', () => {
+    const banked = bankedKeys(register);
+    const named = Object.entries(register.named);
+    expect(named.length).toBeLessThanOrEqual(39); // the lines without an old row, 2026-12-25: the list only shrinks
+    expect(named.filter(([k, why]) => !banked.has(k) || !/^(?:pass|before): \S.{20,}$/.test(why))).toEqual([]);
   });
   test('every row is of the register\'s shape, unique, and the register only shrinks', () => {
     const rows = Object.entries(register.rows).flatMap(([f, rs]) => rs.map((r) => [f, r]));

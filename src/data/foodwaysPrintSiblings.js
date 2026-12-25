@@ -20,35 +20,35 @@
  *
  * @enforced-by tests/generators/bar4HousesPresumptions.test.js
  */
-const MARKET_VENDORS = 'Market vendors and shared dining customs make food distribution visibly civic.';
-const MARKET_SUPPLY = 'Market supply and imported grain become politically charged as population grows.';
-const HARVEST_KEPT = 'Fermentation, pickling, and drying stretch the harvest through winter.';
+const MARKET_VENDORS = 'Food is sold at the market, and meals are eaten together.';
+const MARKET_SUPPLY = 'As the place grows, people argue more about the market and the grain bought in.';
+const HARVEST_KEPT = 'Much of the harvest is pickled, fermented, or dried to last the winter.';
 // BAR5-WORLD (the chair's ruling WS1, 2026-11-16; LAW 5): the arabic profile's foodways presumes the caravans come; under a
 // siege none does (60 towns of the 720 print it, 2 besieged; 27 of the fresh 300, 6 besieged, at 600b7683a).
-const CARAVAN_STAPLES = 'Water access and preservation skill determine the balance between local produce and caravan-borne staples.';
+const CARAVAN_STAPLES = 'Where water is short, or food will not keep, more has to come by caravan.';
 // the grain a trading people buys does not come in while a siege stands
-const TRADED_GRAIN = 'Meat, dairy, fermented drinks, traded grain, hardy vegetables, and preserved travel foods form the staple pattern.';
+const TRADED_GRAIN = 'The staples are meat, milk, fermented drinks, hardy vegetables, food that keeps on the road, and traded grain.';
 
 /** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ text: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string>, twinOf?: string }>>>>} */
 export const FOODWAYS_PRINT_SIBLINGS = Object.freeze({
   [MARKET_VENDORS]: Object.freeze([
     Object.freeze({ text: MARKET_VENDORS, excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: 'Shared dining customs make food distribution visibly civic.', twinOf: MARKET_VENDORS }),
+    Object.freeze({ text: 'Meals are eaten together here.', twinOf: MARKET_VENDORS }),
   ]),
   [MARKET_SUPPLY]: Object.freeze([
     Object.freeze({ text: MARKET_SUPPLY, excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: 'Food supply and the grain stores become politically charged as population grows.', twinOf: MARKET_SUPPLY }),
+    Object.freeze({ text: 'As the place grows, people argue more about food and the grain stores.', twinOf: MARKET_SUPPLY }),
   ]),
   [CARAVAN_STAPLES]: Object.freeze([
     Object.freeze({ text: CARAVAN_STAPLES, excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: 'Water access and preservation skill decide how long local produce must last while no caravan can come.', twinOf: CARAVAN_STAPLES }),
+    Object.freeze({ text: 'While no caravan can come, people live on what is grown here and what they have preserved.', twinOf: CARAVAN_STAPLES }),
   ]),
   [TRADED_GRAIN]: Object.freeze([
     Object.freeze({ text: TRADED_GRAIN, excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: 'Meat, dairy, fermented drinks, hardy vegetables, and preserved travel foods form the staple pattern.', twinOf: TRADED_GRAIN }),
+    Object.freeze({ text: 'The staples are meat, milk, fermented drinks, hardy vegetables, and food that keeps on the road.', twinOf: TRADED_GRAIN }),
   ]),
   [HARVEST_KEPT]: Object.freeze([
     Object.freeze({ text: HARVEST_KEPT, needs: Object.freeze(['food: > deficit']) }),
-    Object.freeze({ text: 'Fermentation, pickling, and drying are how the households make what food they have last.', twinOf: HARVEST_KEPT }),
+    Object.freeze({ text: 'Households pickle, ferment, or dry whatever food they have, to make it last.', twinOf: HARVEST_KEPT }),
   ]),
 });

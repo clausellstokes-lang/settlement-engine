@@ -28,7 +28,7 @@ const declaredSet = (text, needs, twin) => Object.freeze([
  * ledgered the kept-refused original: 162 of 1,000 false, reworded and twinned below). The three
  * twins are the chair's rulings (R-G), recorded in `docs/CENSUS_3_LANE_2026-11-04.md`.
  */
-const WAR_IRON_HOOK = 'War has taken the iron: the metal suppliers sell to the armies first, and the smiths have nothing to mend tools with. Work slows, and people are starting to complain.';
+const WAR_IRON_HOOK = 'War has taken the iron. The metal suppliers sell to the armies first, so the smiths have nothing to mend tools with and work is slowing down.';
 /** The iron line where the record holds no war: [original (needs a smith), twin]. TAIL-CRISIS (the chair's ruling K9; READ-ALL
  * 22079 22080 20908): no plural "smiths" where one forge stands, and no "iron merchants" the record does not hold; the three
  * originals reworded in foodBalance.js in the same commit, by exception. The iron carts' CONDITION (20893) is DEFECON's. */
@@ -53,21 +53,21 @@ const STARVING_HOOK = 'The settlement is starving. Its hungriest are turning to 
 /** Where no merchant can come: an isolated route, or a siege on the roads (R3-CODE-C-2, CENSUS-2 kind a). */
 const NO_MERCHANT_COMES = Object.freeze(['route: isolated', 'crisis: under_siege']);
 export const OUTLOOK_HOOK_SIBLINGS = Object.freeze({
-  "Something is killing the forest the timber comes from, and the settlement's building and shipbuilding trades stall without it. Find another supplier, or find out what is in those woods?": declaredSet(
-    "Something is killing the forest the timber comes from, and the settlement's building and shipbuilding trades stall without it. Find another supplier, or find out what is in those woods?", ['navigable'],
-    "Something is killing the forest the timber comes from, and the settlement's building trades stall without it. Find another supplier, or find out what is in those woods?"),
+  "Something is killing the forest the timber comes from, and the settlement's building and shipbuilding trades stall without it. Somebody must find another supplier, or go and see what is in those woods.": declaredSet(
+    "Something is killing the forest the timber comes from, and the settlement's building and shipbuilding trades stall without it. Somebody must find another supplier, or go and see what is in those woods.", ['navigable'],
+    "Something is killing the forest the timber comes from, and the settlement's building trades stall without it. Somebody must find another supplier, or go and see what is in those woods."),
   // COHERENCE-AGREE (the chair's ruling on hooks, 2026-11-11): the war line asserts a war, so it
   // excludes peace; its twin answers the smith, as every twin answers its original's needs.
   [WAR_IRON_HOOK]: Object.freeze([
     Object.freeze({ text: WAR_IRON_HOOK, needs: Object.freeze(['institution: smith']), excludes: Object.freeze(['war: peace', 'crisis: under_siege']) }),
     Object.freeze({
-      text: 'War has taken the iron: the metal suppliers sell to the armies first, and the iron for tools and repairs stops arriving. Work slows, and people are starting to complain.',
+      text: 'War has taken the iron. The metal suppliers sell to the armies first, so the iron for tools and repairs no longer arrives and work is slowing down.',
       // COHERENCE-AGREE-3 (F4): the twin asserts the war too, so it declares the peace it refuses.
       twinOf: WAR_IRON_HOOK, excludes: Object.freeze(['institution: smith', 'war: peace', 'crisis: under_siege']), // the site prints either war line only where the record holds a war
     }),
     // under a siege it is the siege that has cut the iron off; members of their own, reached where both war lines are refused
-    Object.freeze({ text: 'The siege has cut off the iron, and the smiths have nothing to mend tools with. Work slows, and people are starting to complain.', needs: Object.freeze(['institution: smith', 'crisis: under_siege']) }),
-    Object.freeze({ text: 'The siege has cut off the iron, and broken tools stay broken. Work slows, and people are starting to complain.', needs: Object.freeze(['crisis: under_siege']), excludes: Object.freeze(['institution: smith']) }),
+    Object.freeze({ text: 'Since the siege cut off the iron, the smiths have nothing to mend tools with, and work is slowing down.', needs: Object.freeze(['institution: smith', 'crisis: under_siege']) }),
+    Object.freeze({ text: 'Since the siege cut off the iron, nobody can get a broken tool mended, and work is slowing down.', needs: Object.freeze(['crisis: under_siege']), excludes: Object.freeze(['institution: smith']) }),
   ]),
   // under a siege the timber stopped with everything else, and the line says so
   [TIMBER_RAFT_HOOK]: Object.freeze([

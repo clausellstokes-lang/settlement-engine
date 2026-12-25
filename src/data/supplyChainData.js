@@ -126,7 +126,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         minTier: 'hamlet',
         resourceSubstitutes: ['Salt Pans'],
         entrepotNote:
-          'Salt is among the most-traded commodities. Port and crossroads settlements profit from redistribution.',
+          'Salt is traded almost everywhere, and a port or a crossroads can live well by passing it on.',
       },
       {
         id: 'forage',
@@ -629,7 +629,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         exportable: true,
         entrepot: true,
         entrepotNote:
-          'Luxury goods are the primary cargo of long-distance trade. Entrepôt cities profit enormously from the markup.',
+          'Most of what is carried a long way is luxury goods, and the cities that pass them on grow rich.',
         minTier: 'city',
       },
       {
@@ -743,7 +743,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         exportable: true,
         entrepot: true,
         entrepotNote:
-          'Produced in distant lands. Crossroads and port settlements control distribution and take the markup.',
+          'Spices and dyes are produced in distant lands. The ports and crossroads they pass through take their share.',
         minTier: 'town',
       },
       {
@@ -762,7 +762,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         exportable: true,
         entrepot: true,
         entrepotNote:
-          'Silk is not produced locally anywhere. Port cities control import; crossroads cities control inland distribution.',
+          'Silk is never made locally. It is landed at the ports and goes inland through the crossroads.',
         minTier: 'city',
       },
       {
@@ -781,7 +781,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         exportable: false,
         entrepot: true,
         entrepotNote:
-          'Entrepôt cities develop banking infrastructure to facilitate large-volume trade. The bank profits from the flow of others.',
+          'Where a lot of trade passes, there are banks to pay for it, and they earn on every deal.',
         minTier: 'town',
       },
       {
@@ -796,7 +796,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         exportable: false,
         entrepot: true,
         entrepotNote:
-          'Ports and crossroads profit by charging for storage, loading, and onward transport, not by producing anything themselves.',
+          'The money is in storing, loading, and sending on what was made elsewhere.',
         minTier: 'town',
       },
       {
@@ -812,7 +812,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         exportable: true,
         entrepot: true,
         entrepotNote:
-          'Furs travel from the hunting grounds through trading posts, and the settlements along the route profit from the trade.', // BAR3-PLACES (H4, 2026-11-15): no northern origin claimed (a town hunting its own grounds printed it)
+          'Furs travel from the hunting grounds through trading posts, and each settlement on the way earns something by them.', // BAR3-PLACES (H4, 2026-11-15): no northern origin claimed (a town hunting its own grounds printed it)
         minTier: 'hamlet',
       },
       {
@@ -827,7 +827,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         exportable: true,
         entrepot: true,
         entrepotNote:
-          'Wine is produced in specific vineyard regions and consumed everywhere. Port and river settlements profit from redistribution.',
+          'Wine is made where vines grow and drunk everywhere. Ports and river settlements earn by selling it on.',
         minTier: 'village',
       },
       {
@@ -1199,7 +1199,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         exportable: true,
         entrepot: true,
         entrepotNote:
-          'Magical items are among the highest-value trade goods. Cities near magical nodes become distribution hubs.',
+          'Few goods are worth as much as magical items. Most of them pass through cities near a ley line.',
         minTier: 'town',
       },
       {
@@ -1218,7 +1218,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         exportable: true,
         entrepot: true,
         entrepotNote:
-          'Planar goods are extreme-value entrepôt items. Only a metropolis can support the infrastructure.',
+          'Goods from other planes are worth a fortune, and only a metropolis can handle the trade.',
         // Was 'city' — but 'Planar traders' carries its own minTier:'metropolis'
         // gate in the catalog and 'Planar embassy' lives in the metropolis
         // section, so no city settlement can generate a processor. metropolis
@@ -1415,7 +1415,7 @@ export const SUPPLY_CHAIN_NEEDS = {
         exportable: false,
         entrepot: true,
         entrepotNote:
-          'Smuggling is the entrepôt trade run in the dark. Goods that cannot be taxed or declared flow through criminal networks.',
+          'Goods that cannot be taxed or declared are passed on by criminals, from one hiding place to the next.',
         minTier: 'thorp',
       },
       {
