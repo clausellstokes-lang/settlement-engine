@@ -923,6 +923,7 @@ than fit, the row fades at its end and can be pushed.
 
 Over the Library stand a search, "Sort by", "Select" and the count. "Select" turns black and puts a checkbox before each row; a line
 above the list then says how many are chosen and offers "Delete" and "Done".
+On a free account a line under the title says how many more settlements there is room for, with a short gold bar after it.
 
 ### Tables
 
