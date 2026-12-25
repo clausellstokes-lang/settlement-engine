@@ -362,7 +362,7 @@ function markWordOnPage(settlement, kind, src) {
 
 function economicsPage(vm, settlement = vm.raw) { // W2-C-LEAVES-8: the settlement handed in (tonightPage's idiom), not read off vm.raw
   const e = vm.economics;
-  const trade = tradeListsAsPrinted(settlement); // W2-C-LEAVES-7 item 8: the tab's lists (a siege that stops trade: no Imports row)
+  const trade = tradeListsAsPrinted(settlement, { audience: 'owner' }); // W2-C-LEAVES-7 item 8: the tab's lists (a siege that stops trade: no Imports row)
   // E12 (TAIL-EXPORTS-JOURNAL-2 batch 3): an income share or a supply chain that lives on what the crisis stops is
   // marked by the crisis leaf (an income share by the record's source, a chain by the record's chain id): a share,
   // which prints no description, takes the leaf's word after its name (the Institutions tab's form for a row with no
@@ -370,7 +370,7 @@ function economicsPage(vm, settlement = vm.raw) { // W2-C-LEAVES-8: the settleme
   // PDF-2b item 4 (the chair's second reader's LOW 1, 2026-11-18): the records of the rows the view model prints, in its
   // order: it drops a chain with no print label (`viewModelBodySlices.js`, UPKEEP-14 (j)), so `e.chains[i]` pairs with
   // these, never with `activeChains[i]` by bare index (a dropped chain would hand its word and its mark to the next row).
-  const records = (settlement?.economicState?.activeChains || []).filter((c) => chainPrintName(c, settlement).label);
+  const records = chainsOnPage(settlement).filter((c) => chainPrintName(c, settlement).label);
   // LEFT-PDF L1 (BRIEF-LEFT, 2026-11-17; vetoable by the owner): a share is marked as the Economics tab marks it, by its
   // crisis AND by its houses short (`economicsCrisisMarks.js :: incomeMarkShown`, through the PDF's reader
   // `crisisMarksOnPage.js`): its word after its name ("short"), the head line's crisis and its short sentence.
@@ -871,3 +871,4 @@ import { criminalHouseNameShown } from '../domain/display/criminalHouseNameShown
 import { arrivalPassage, narratedPassage } from './heldPassages.js'; // rows 1458, 1488
 import { keepAsTyped, townPrinted } from '../domain/display/townPrinted.js'; // rows 472, 480: the pages' last step
 import { influenceGroups } from '../domain/people/cardPowers.js'; // the book's groups of people
+import { chainsOnPage } from '../domain/display/chainsOnPage.js'; // E5: the chains a page prints

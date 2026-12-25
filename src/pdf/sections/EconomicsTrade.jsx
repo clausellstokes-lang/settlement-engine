@@ -92,14 +92,14 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
   // outputs are its card's, never the raw record's. ROUTES 3 (the security reader's amend): by the CARD's own reader
   // (economicsCrisisMarks.js :: chainOutputsOnCard, ruling CY1: a refused yield names no service the page keeps on offer),
   // not the reading beneath it; and the row's yield word reads the same chain (printedChains[i], not the record's i-th)
-  const printedChains = (settlement?.economicState?.activeChains || []).filter((c) => chainPrintName(c, settlement).label);
+  const printedChains = chainsOnPage(settlement).filter((c) => chainPrintName(c, settlement).label);
   /** @param {number} i */
-  const outsShown = (i) => (printedChains[i] ? chainOutputsOnCard(printedChains[i], settlement) : []);
+  const outsShown = (i) => (printedChains[i] ? chainOutputsOnCard(printedChains[i], settlement, { audience: 'owner' }) : []);
   /** THE ORDER IS THE PAGE'S, A TO Z BY THE WORD PRINTED (LISTS 167); the view's own lists do not move: the cover names their first. @param {readonly unknown[]} list */
   const byWord = (list) => orderByName(list, (x) => String(label(x) || ''));
 
-  const trade = tradeListsAsPrinted(settlement); // W2-C-LEAVES-7 item 8: the tab's lists, one reader (a siege that stops trade: no Imports)
-  const listed = trade.exports.length > 0 || trade.imports.length > 0 || trade.local.length > 0 || trade.needed.length > 0;
+  const trade = tradeListsAsPrinted(settlement, { audience: 'owner' }); // W2-C-LEAVES-7 item 8: the tab's lists, one reader (a siege that stops trade: no Imports)
+  const listed = trade.exports.length > 0 || trade.imports.length > 0 || trade.local.length > 0 || neededNamesOf(trade.needed).length > 0;
   const { fb, food } = foodAccountOf(settlement, settlement?.economicState);
   const captured = shadowCaptureShown(settlement?.economicState?.safetyProfile);
   const said = { stateProse, tab: 'economics' };
@@ -140,7 +140,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
         <Text style={{ ...type.italic, color: palette.second, fontSize: pt['8.5'], marginBottom: space.xs }}>{line}</Text>
       ) : null))(ordinaryTimesOnPage(settlement, [
         ...(e.incomeSources || []).map((src) => /** @type {const} */ (['income', src])),
-        ...(flag('pdfVisualChains') ? (settlement?.economicState?.activeChains || []).filter((c) => c && c.status !== 'unexploited') : []).map((c) => /** @type {const} */ (['chain', c])),
+        ...(flag('pdfVisualChains') ? chainsOnPage(settlement).filter((c) => c && c.status !== 'unexploited') : []).map((c) => /** @type {const} */ (['chain', c])),
       ]))}
 
       {/* ── Income sources ─────────────────────────────────────── */}
@@ -197,7 +197,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
       {e.tradeLinks?.length > 0 && (
         <ChapterPart title="Trade with neighbours">
           {orderByName(Object.entries(
-            e.tradeLinks.reduce((acc, l) => {
+            e.tradeLinks.filter((l) => l.direction === 'import' || magicalGoodOfferedHere(l.good, settlement, { audience: 'owner' })).reduce((acc, l) => {
               const b = acc[l.partner] = acc[l.partner] || { imports: [], exports: [] };
               (l.direction === 'import' ? b.imports : b.exports).push(l.good);
               return acc;
@@ -221,7 +221,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
       <ChapterPart title={e.chains?.length > 0 ? `Supply chains (${e.chains.length})` : 'Supply chains'} {...said} mounts={MOUNTS.chains}>
         {e.chains?.length > 0 && (flag('pdfVisualChains') ? (
           <SupplyChainFlow
-            chains={settlement?.economicState?.activeChains}
+            chains={chainsOnPage(settlement)}
             instNames={(settlement?.institutions || []).map((inst) => inst.name || '')}
             tier={settlement?.tier} town={settlement}
           />
@@ -436,3 +436,5 @@ function crisisYieldWords(mod) {
   if (mod >= 0.25) return 'The crisis has left about a third of the usual local food production.';
   return 'The crisis has left little of the usual local food production.';
 }
+import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
+import { magicalGoodOfferedHere } from '../../domain/display/tradeListDisplay.js';

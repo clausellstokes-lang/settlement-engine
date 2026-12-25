@@ -96,7 +96,8 @@ const NOW = [
 ];
 // [seed, surface, must still print]
 const KEEP = [
-  ['r2r-hamlet-17', 'economics', /^ · Transit$/m], // the flag and an entrepôt chain both
+  // RE-KEYED (the economics-true order, E7 d): was r2r-hamlet-17, whose passing trade is not drawn; the lowest hamlet of the family whose is
+  ['r2r-hamlet-54', 'economics', /^ · Transit$/m], // the flag and an entrepôt chain both
   ['r2r-metropolis-24', 'institutions', /^Charcoal burner$/m],
   ['r2s-famine-city-3', 'institutions', /^: Scarce in the famine\. Daily bread\./m], // the first cause stands
 ];
