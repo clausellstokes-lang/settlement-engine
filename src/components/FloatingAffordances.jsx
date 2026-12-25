@@ -24,9 +24,11 @@ import SurveyorDoor from './surveyor/SurveyorDoor.jsx';
 // The picture behind shows at the top of a page (the owner's order of 2026-12-23): its listeners and its rule ride this lazy chunk too.
 import '../styles/topPicture.css';
 import { startTopPicture } from '../lib/topPicture.js';
+import { keepPagePlaces } from '../lib/pagePlace.js'; // Back, and a page loaded again, stand where the reader stood
 
 export default function FloatingAffordances({ visible = true, backToTop = false }) {
   useEffect(() => startTopPicture(), []);
+  useEffect(() => keepPagePlaces(), []);
   return (
     <>
       <SurveyorDoor visible={visible} />
