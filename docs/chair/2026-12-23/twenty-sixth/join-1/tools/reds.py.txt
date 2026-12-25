@@ -1,0 +1,9 @@
+# python3 reds.py <report of vitest --reporter=json> [signs a message]: the red cases of one run, by file
+import json,sys
+n=int(sys.argv[2]) if len(sys.argv)>2 else 500
+d=json.load(open(sys.argv[1])); print(d['numTotalTests'],'cases',d['numPassedTests'],'pass',d['numFailedTests'],'fail',d['numPendingTests'],'skip', d['numTotalTestSuites'])
+for f in d['testResults']:
+    bad=[a for a in f['assertionResults'] if a['status']=='failed']
+    if bad or f['status']=='failed':
+        print('##',f['name'].split('settlement-engine/')[-1],len(bad),(f.get('message') or '')[:300] if not bad else '')
+        for a in bad: print('  -',a['title'][:140],'\n     ',a['failureMessages'][0][:n].replace('\n','\n      '))

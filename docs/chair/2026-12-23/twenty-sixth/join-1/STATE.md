@@ -1,11 +1,28 @@
 # JOIN 1, STATE
 
 ## REPORT
-- HOLDS, by AC-10 point 4: this lane takes in nothing more and signs nothing on the reader's face before the chair's word. In: the forge at
-  f86e58faee, DIAL 7, RUN 14 to 26 with their later cures, CHRONICLE. The security folder on this copy (all but the server-log file): no case red,
-  one file (enginePostedLists) cannot start before the server's bundle is built.
-- Waited for: the tip named on lane/forge-stands, DIAL 5 to 7 recorded on it, lane/words-3.
-- After them, once: the lists left to me, the bundles, the build with its limits, the validations, the wide runs.
+- PAUSED at 01:40 UTC, 2026-12-25, by the owner's stop (AC-11). THE JOIN IS NOT ENDED: its close has not begun. Nothing runs, nothing is unpushed.
+- In: the forge at f86e58faee, DIAL 7, RUN 14 to 26 with their later cures, CHRONICLE. All of this lane's code (up to 425e194af4) is in
+  lane/coherence-2026-12-24 since e04c00436d; what this lane has beyond it is this page and its tools.
+- Not joined: DIAL 5 and DIAL 6 (they wait for the forge's last change), the words, everything of 2026-12-24 and 2026-12-25.
+- Last measured here: types 167 of 167, strict types 1113 of 1113; tests/security on this copy, all but the server-log file: no case red, one file
+  (enginePostedLists) cannot start before the server's bundle is built. No bundle, build, limit or wide run of the close has been made.
+- TO GO ON: the section HOW TO GO ON, below.
+
+## HOW TO GO ON
+1. Start from the chair's named tip, not from this lane. Then DIAL 5, 6 and 7, recorded on it; DIAL 5 as it stands today conflicts with the RUN lanes in
+   20 files of tests/generators.
+2. The registers by their own doors; lint/sourceCitationIntegrity last of all: its tree count rises by one for each new signed record of a recording.
+   Open: writerReach (ready for its --rebank with a mark), observedShapeReaders (its re-freeze, with CHRONICLE's five files), presumedThings (ten lines
+   of DIAL 7, thirteen of PLACE), powerOthers' one line, two rows of EM-B3e in docs/implementation/PACKET_MANIFEST.json that name old titles.
+3. npm run build:edge-shared, a commit of its own. Then tests/build/engineBundleReplay, engineTownChange*, the freshness and reproducibility files of
+   tests/edgeFunctions, analyticsEventsBundle.freshness, enginePostedLists, e2e/change-settlement.spec.js, and hamperInstitutionWord's two sums.
+4. npm run build, node scripts/boot-smoke.mjs, git checkout -- public/sitemap.xml. The limits ONCE, with old and new beside each: tools/limits.py.txt. It
+   looks for the old figures letter by letter and stops where one has moved, so read it against the tip first. The size cases run with VERIFY_DIST=1.
+5. The validations at the head of npm run check. The wide runs: tools/wide-run-files.txt, tests/security, tests/edgeFunctions, tests/build, tests/lint,
+   and the files of RUN 14 to 26; tools/reds.py.txt reads a report.
+6. tests/lint/ledgerCitationIntegrity wants a local branch review-fixes-2026-07-08 (a plain fetch of the ledger).
+7. The chair's own to sign, left red: domainAnyCastBaseline, labelJoins, samenessHideable, sovereigntyLightingContract.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -107,8 +124,13 @@
 - typecheck:ratchet 167 of 167, typecheck:domain:strict 1113 of 1113, lint 0 errors. The bare typecheck prints the same 167.
 
 ## MEASURED
+- A trial build before the tuning, NOT the final figures: first load raw 1,301,614, gzip 419,835, Brotli 347,306; lazy data gzip 777,479; the engine
+  file 1,007,491; the worker 3,475,374. Only the six known limits were red.
 
 ## STILL RED
+- economicsGoodsPillsBorneOut (1): RUN 22's own finding F1, left red for the cure of the table.
+- hamperInstitutionWord, enginePostedLists and the freshness files: they want the new bundles.
+- The four files the chair signs, and presumptionClasses (powerOthers' line).
 
 ## FOR THE CHAIR
 1. NOT BANKED, one class line: powerOthers.js, "They count everything: people, stores, weapons, doors. ..." (goods). AC-7, 5 does not name it.

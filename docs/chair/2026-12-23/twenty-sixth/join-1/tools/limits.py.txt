@@ -1,0 +1,21 @@
+# From the root of the checkout: python3 limits.py raw gzip brotli datalazy engine worker : sets each limit once, old and new in a comment
+import sys,re
+R='./'; v=R+'tests/build/vendorPdfLazy.test.js'; w=R+'tests/build/generationWorkerLazy.test.js'
+raw,gz,br,dl,en,wk=map(int,sys.argv[1:7]); u=lambda n:f'{n:_}'
+N='2026-12-23, JOIN 1'
+W="measured on the joined copy, by the chair's decision of 2026-12-22 under the owner's word of 2026-11-15"
+s=open(v).read()
+def once(a,b):
+    global s
+    assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+old={'CLOSURE_BUDGET_BYTES':(1175492,raw),'CLOSURE_GZIP_BUDGET_BYTES':(373999,gz),'CLOSURE_BROTLI_BUDGET_BYTES':(313994,br)}
+for k,(o,n) in old.items():
+    once(f'const {k} = {u(o)}; // ',f'const {k} = {u(n)}; // {N}: {u(o)} -> {u(n)}, {W}; // ')
+for k,(o,n) in old.items():
+    m=re.search(rf"expect\({k}, '[^']*'\)\.toBe\({u(o)}\); // ",s); assert m,k
+    s=s[:m.start()]+m.group(0).replace(u(o),u(n))+f'JOIN 1, 2026-12-23: {u(o)} before; '+s[m.end():]
+once('const DATA_LAZY_GZIP_CEILING_BYTES = 771_897;',f'// {N}: 771_897 -> {u(dl)}, {W}.\nconst DATA_LAZY_GZIP_CEILING_BYTES = {u(dl)};')
+once('    expect(size).toBeLessThan(909_928);',f'    // CEILING 909_928 -> {u(en+1)} ({N}): the engine file measured {u(en)} on the joined copy; the bound is strict, so it stands one byte above. By the\n    // chair\'s decision of 2026-12-22 under the owner\'s word of 2026-11-15.\n    expect(size).toBeLessThan({u(en+1)});')
+open(v,'w').write(s)
+t=open(w).read(); a='export const WORKER_BUNDLE_CEILING_BYTES = 2579708;'; assert t.count(a)==1
+t=t.replace(a,f'// {N}: 2,579,708 -> {wk:,}, {W}. MONOTONE-DOWN from here.\nexport const WORKER_BUNDLE_CEILING_BYTES = {wk};'); open(w,'w').write(t)
