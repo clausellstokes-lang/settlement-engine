@@ -12,10 +12,12 @@ Cut from lane/wide-pages-2026-12-25 at 95145ded; lane/saved-on-create-2026-12-25
   primitives/InPlaceQuestion.jsx has a form with one answer (`cancelLabel` null), used here only.
 - It goes when the town is saved, when another of its pages is opened, a control of it is pressed or words are typed into it, by Escape in it, and by
   Back. The bookmark's lines and "Actions" leave it standing, since the save is there.
-- Two presses lose nothing and are not asked. (a) While a save is out ("Saving...") the press leads on at once: landed, the town is in the Library;
-  failed, the copy on the device is offered on the forge page ("A save was interrupted"). This replaces the press that waited (4e37297f). (b) A
-  visited sample as its visit forged it (lib/sampleVisit.js, visitedAsForged: its text as one short number in the tab): the same press opens it
-  again. A name, a die, a word in its notes, and it is asked about like any other.
+- While a save is out ("Saving...") nothing is said to be lost. A press that leads away waits for the answer, the control pressed busy (aria-busy, dimmed,
+  the waiting cursor): landed, it goes where it led with no question; failed, or ten seconds with no answer, the question stands. Going on in the town
+  or Back lets the waiting press go. No new word is printed. The browser's Back does not wait;
+  should the save then fail, its copy on the device is offered on the forge page ("A save was interrupted").
+- A visited sample as its visit forged it (lib/sampleVisit.js, visitedAsForged: its text as one short number in the tab) loses nothing, for the same
+  press opens it again: it is not asked about. A name, a die, a word in its notes, and it is asked about like any other.
 - While the forging screen plays the question stands over it, just under the site's bar, on paper of its own.
 - A key held from the press that raised the question does nothing to "Discard" until it is let go. The question's sentence is told with the group and
   with the button (aria-describedby).
@@ -72,10 +74,14 @@ collection longer than its first page comes back with its first page alone, so a
   shared slot; the cases of two tabs are held of two tabs' own storages.
 - tests/hooks/useScreenSteps.test.jsx: the option `alone` is gone with its one reader. tests/ui/homeHeroAnonGauge, homeHeroPricingLink: the new line.
 - e2e: back-one-screen, made-town-actions, change-settings-line, draft-verbs-box, flow-a, saved-on-create: the new question's words (its slow save
-  also answers it on the way to the Library); back-one-screen
+  also answers it on the way to the Library, and waits the ten seconds for its press while the save is out); back-one-screen
   also reads the forge page after the town's first page.
 - tests/ui/homeForgeAtOnce.test.jsx, tests/components/createFirstScreen.guards.test.jsx: the copy of an interrupted save is shown to its owner alone.
 New: tests/store/tabDraft.test.js, tests/store/signInAndOutOnCreate.test.js, tests/ui/leavingCreate.test.jsx, e2e/leaving-create.spec.js, e2e/back-one-subpage.spec.js.
+
+## Point 7 of the second reading
+It fell away by the chair's later word: the press that waits (first at 4e37297f) stands. 0b17468c, which had taken it out, is overruled by the commit
+after it.
 
 ## The other lane
 lane/saved-on-create-2026-12-25 is merged in whole, its last commit "SAVED ON CREATE ENDS AGAIN:" among it.
@@ -89,7 +95,7 @@ lane/saved-on-create-2026-12-25 is merged in whole, its last commit "SAVED ON CR
 - npm run lint, typecheck:ratchet and typecheck:domain:strict: green.
 - Looked at: the question at the head of a town and far down it, at 1440, 768 and 390, signed in and signed out.
 
-- After the second reading: each browser case for the chair's points 1, 2, 3, 4, 7 and 8 was run over 882eddb7 (red) and here (green); then six
+- After the second reading: each browser case for the chair's points 1, 2, 3, 4 and 8 was run over 882eddb7 (red) and here (green); then six
   browser files whole, 86 cases, green; 183 unit files that name what was touched, their reds compared by name with the start commit: none is this
   lane's but the two files set to the new truth above.
 

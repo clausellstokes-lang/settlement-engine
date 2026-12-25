@@ -21,6 +21,7 @@ import { draftKeyOf, useNotesDraft } from '../../src/store/notesDraft.js';
 import { forgetEvictedSave, rememberEvictedSave } from '../../src/store/evictedSaveMemory.js';
 import { sendForgeFromBar } from '../../src/lib/forgeFromBar.js';
 import { noteVisited } from '../../src/lib/sampleVisit.js';
+import { forgetCreateSave, useCreateSave } from '../../src/components/generate/createSave.js';
 import { clearDraft, writeDraft } from '../../src/lib/pendingSaveDraft.js';
 import { INTENTS, clearPending, readPending, setPending } from '../../src/lib/authIntents.js';
 
@@ -38,7 +39,7 @@ beforeEach(() => {
   window.history.pushState(null, '', '/forge');
   useStore.setState({ ...INITIAL, settlement: TOWN, draftOrigin: 'anon' }, true);
 });
-afterEach(() => { cleanup(); useStore.setState(INITIAL, true); clearPending(); forgetEvictedSave(); clearDraft(); useNotesDraft.setState({ drafts: {} }); });
+afterEach(() => { cleanup(); useStore.setState(INITIAL, true); clearPending(); forgetCreateSave(); vi.useRealTimers(); forgetEvictedSave(); clearDraft(); useNotesDraft.setState({ drafts: {} }); });
 
 test('a town that stands is an entry of its own over the screen it was forged from', async () => {
   await create();
@@ -97,16 +98,14 @@ describe('what is asked about, and what is not', () => {
   const QUESTION = 'Leave without saving?';
   const away = async () => { act(() => navigate('gallery')); await waitFor(() => expect(window.location.pathname).toBe('/gallery')); expect(screen.queryByText(QUESTION)).toBeNull(); expect(town()).toBeNull(); };
 
-  test('while a save is out the press leads on at once; should it fail, its copy is offered again, to its owner alone', async () => {
+  test('Back while a save is out: should it fail, its copy is offered again, to its owner alone', async () => {
     useStore.setState((s) => ({ draftOrigin: 'account', auth: { ...s.auth, tier: 'free', user: { id: 'u-1' } } }));
-    const view = await create();
+    await create();
     writeDraft({ name: TOWN.name, tier: TOWN.tier, settlement: TOWN }, 'u-1');
     /** @type {(v?: unknown) => void} */ let answer = () => {};
     const out = outWhile('save', new Promise((r) => { answer = r; }));
-    await away();
-    view.unmount();
-    window.history.pushState(null, '', '/forge');
-    render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
+    await act(async () => { window.history.back(); await new Promise((r) => setTimeout(r, 60)); });
+    expect(town()).toBeNull();
     expect(screen.queryByText('A save was interrupted'), 'it is still out').toBeNull();
     await act(async () => { answer(); await out; });
     expect(screen.getByText('A save was interrupted')).toBeTruthy();
@@ -187,4 +186,64 @@ test('a new load that finds the town gone on an entry over the form leads back t
   render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
   await waitFor(() => expect(useStore.getState().wizardMode).toBe('basic'));
   expect(window.history.state?.town).toBeUndefined();
+});
+
+describe('a press while a save is out (the save mostly lands, so nothing is said to be lost)', () => {
+  const QUESTION = 'Leave without saving?';
+  /** A save that is out, a press that leads away. */
+  async function pressed() {
+    await create();
+    /** @type {(ok: boolean) => void} */ let answer = () => {};
+    const out = outWhile('save', new Promise((r) => { answer = (ok) => { if (ok) useStore.setState({ activeSaveId: 'save-1' }); r(undefined); }; }));
+    const control = document.createElement('button');
+    control.addEventListener('click', () => navigate('gallery'));
+    document.body.append(control);
+    act(() => control.click());
+    expect(control.getAttribute('aria-busy'), 'the press is seen to be taken').toBe('true');
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    expect(window.location.pathname).toBe('/forge');
+    return { control, answers: (ok) => act(async () => { answer(ok); await out; await new Promise((r) => setTimeout(r, 30)); }) };
+  }
+
+  test('landed: it goes where it led, with no question, and the settlement is known when one comes back', async () => {
+    useStore.setState((s) => ({ auth: { ...s.auth, tier: 'free', user: { id: 'u-1' } } }));
+    const { control, answers } = await pressed();
+    await answers(true);
+    await waitFor(() => expect(window.location.pathname).toBe('/gallery'));
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    expect(town()?.name).toBe('Amberfold');
+    expect(useCreateSave.getState().id).toBe('save-1');
+    expect(control.hasAttribute('aria-busy')).toBe(false);
+  });
+
+  test('failed: the question stands, and "Discard" goes there', async () => {
+    const { control, answers } = await pressed();
+    await answers(false);
+    expect(screen.getByText(QUESTION)).toBeTruthy();
+    expect(control.hasAttribute('aria-busy')).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Discard' }));
+    await waitFor(() => expect(window.location.pathname).toBe('/gallery'));
+    expect(town()).toBeNull();
+  });
+
+  test('ten seconds with no answer: the question stands; landed after that, it goes and the person stays', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
+    const { answers } = await pressed();
+    act(() => { vi.advanceTimersByTime(9_000); });
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    act(() => { vi.advanceTimersByTime(1_500); });
+    expect(screen.getByText(QUESTION)).toBeTruthy();
+    await answers(true);
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    expect(window.location.pathname).toBe('/forge');
+  });
+
+  test('Back meanwhile: the town is left, and the press that waited leads nowhere', async () => {
+    const { answers } = await pressed();
+    await act(async () => { window.history.back(); await new Promise((r) => setTimeout(r, 60)); });
+    expect(town()).toBeNull();
+    await answers(false);
+    expect(window.location.pathname).toBe('/forge');
+    expect(screen.queryByText(QUESTION)).toBeNull();
+  });
 });

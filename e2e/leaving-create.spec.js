@@ -339,7 +339,7 @@ test('save pressed signed out and the sign-in put away: the town is still not sa
 });
 
 for (const [how, lands] of [['lands', true], ['fails', false]]) {
-  test(`a press while the save is out leads on at once, with no question, and the save ${how}`, async ({ page }) => {
+  test(`a press while the save is out waits for its answer: it ${how}`, async ({ page }) => {
     await page.setViewportSize(SIZES[0][1]);
     /** @type {(ok: boolean) => void} */ let answer = () => {};
     const rows = await serverWith(page, { insert: new Promise((r) => { answer = r; }) });
@@ -350,27 +350,29 @@ for (const [how, lands] of [['lands', true], ['fails', false]]) {
     const name = await nameOf(page);
     await promise(page);
     await expect(page.locator('aside.lk-dr').getByRole('button', { name: 'Saving…' })).toBeVisible();
-    await site(page, 'Compendium').click();
-    await at(page, '/compendium');
-    await expect(question(page)).toHaveCount(0);
+    const press = site(page, 'Library');
+    await press.click();
+    await expect(press, 'the press is seen to be taken').toHaveAttribute('aria-busy', 'true');
+    await expect(press).toHaveCSS('cursor', 'progress');
+    await expect(press).toHaveCSS('opacity', '0.6');
+    await page.waitForTimeout(1500);
+    await expect(question(page), 'nothing is said to be lost while the save is out').toHaveCount(0);
+    await at(page, '/forge');
     answer(lands);
-    if (lands) await expect.poll(() => rows.length).toBe(1);
-    await page.waitForTimeout(800);
-    expect(rows).toHaveLength(lands ? 1 : 0);
-    await site(page, 'Forge').click();
-    await expect(forgePage(page)).toBeVisible();
-    await noTown(page);
-    const note = page.getByText('A save was interrupted');
-    if (lands) {
-      await expect(note).toHaveCount(0);
-      await site(page, 'Library').click();
-      await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
-      return;
+    if (!lands) {
+      await asked(page, name);
+      await at(page, '/forge');
+      await discard(page).click();
     }
-    await expect(note, 'its copy is offered again').toBeVisible();
-    await page.getByRole('button', { name: 'Restore', exact: true }).click();
-    await panel(page, 'overview');
-    expect(await nameOf(page)).toBe(name);
+    await at(page, '/settlements');
+    await expect(question(page)).toHaveCount(0);
+    expect(rows).toHaveLength(lands ? 1 : 0);
+    if (!lands) return;
+    await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
+    // and back on Create it is the saved settlement, never a draft that offers its save again
+    await step(page, -1);
+    await at(page, '/forge');
+    await expect(standsOnCreate(page)).toBeVisible({ timeout: 20_000 });
   });
 }
 
