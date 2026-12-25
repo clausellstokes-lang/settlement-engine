@@ -72,7 +72,8 @@ const WARM_COLD_TOWNS = Object.freeze([
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2r-village-33, Kambuvatīdevī and Shashiprabhā daughter of Shyām;
   // the lowest r2r-village whose pair's first tie is a devoted mentorship, its second in that temper
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-village-30, Galina Rurikova and Ulyana Dobroslavova; the lowest by the same rule, a respect's tie second
-  ['r2r-village-109', 'Agamemnon son of Alexarchos|Aristaineta daughter of Thrasyllos'],
+  // RE-KEYED 2026-12-25: village-109, Agamemnon and Aristaineta -> village-1, why: its people's ranks and ties are dealt anew; the lowest by the same rule, a devoted mentorship first, a respect's tie second
+  ['r2r-village-1', 'Bhāgika son of Bijjarāja|Sajjala son of Janakachandra'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved and the base's pair (Dáirine
   // Flaherty|Emmet O'Meara) holds none lit; the town's one pair of two ties lit is this one, a lifelong teacher's (warm) first
   // and a formal teacher's second (the first's temper)
@@ -83,7 +84,9 @@ const WARM_COLD_TOWNS = Object.freeze([
   // Hildisdóttir; the lowest of its family with a lifelong teacher's tie first and a formal teacher's second
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2s-infiltrated-town-16, Baethgalach mac Tomaltach and Tressach Gruamdha; none of 400 of its family holds a lifelong and a
   // formal teacher's tie together, and this is the lowest with a pair whose first tie is warm and whose second is in its temper
-  ['r2s-infiltrated-town-183', 'Evpraksia Dirova|Yaroslav Sveneldov'],
+  // RE-KEYED 2026-12-25: town-183, Evpraksia and Yaroslav -> town-11, why: its people's ranks and ties are dealt anew; the lowest of its family whose pair's first tie is warm (an allegiance) and whose
+  // second is a respect's
+  ['r2s-infiltrated-town-11', 'Gu Seongmin|Yook Jihye'],
 ]);
 
 /** The read's rows: [town, the text that must not print (ties, secrets, presentations), what prints in its place] */
@@ -145,7 +148,8 @@ const KEEP = /** @type {Array<[string, string, number?]>} */ ([
   // its rule belongs to the seat law before the grid's: no r2r-hamlet of 400 born today prints a true successor's line
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-hamlet-97, Ivana daughter of Uglješa and Dragomir; the lowest r2r-hamlet under that law that prints it, the namer first
   // and the named third of the Headman's Authority
-  ['r2r-hamlet-52', 'Randvér Hávarsson named Gudleif Rögnvaldsdóttir as successor in front of witnesses but has not handed over yet.', 2],
+  // RE-KEYED BY IDENTITY 2026-12-25: the same town and namer, the named is its carpenter Bergsvein now, second of that power (was Gudleif), why: the ranks are dealt anew
+  ['r2r-hamlet-52', 'Randvér Hávarsson named Bergsvein Ásláksson as successor in front of witnesses but has not handed over yet.', 2],
   // PDF-CURE AR-24k (the chair's ruling, 2026-12-04): r2r-village-16's namer was the YOUNGER of the pair, the class AR-24
   // (3079fdeecc) cures: its mentor line is now written elder first, so its successor line gives its twin. The witness moved
   // to r2r-village-41, where the namer is the elder (late sixties, the named late thirties) and heads the Elder Council the

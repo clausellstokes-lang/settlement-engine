@@ -80,11 +80,12 @@ function cfgFor(seed) {
  * each is the lowest seed of its family that draws the pool and admits one of the base's own lines (r2r-thorp-0 and r2r-town-67: two;
  * r2r-town-141, the lowest town to admit one, admits two in all: in the seat's STATE). Were: Moderate bar0-hamlet-45, bar0-thorp-31, r2r-hamlet-17; Safe bar0-thorp-28,
  * r2s-infiltrated-village-2, r2r-town-4; Very Safe bar0-village-36; Unsafe bar0-hamlet-27 and -29, r2r-thorp-30 and -5005. */
+// RE-KEYED 2026-12-25: r2r-hamlet-20 -> -1, r2r-thorp-73 -> -8, why: 20 reads Unsafe and 73 Dangerous now; the lowest of each family of the same case
 const SHORT = {
-  Moderate: ['bar0-hamlet-calm-rand-35', 'bar0-thorp-calm-rand-1', 'r2r-hamlet-20', 'r2r-thorp-0'],
+  Moderate: ['bar0-hamlet-calm-rand-35', 'bar0-thorp-calm-rand-1', 'r2r-hamlet-1', 'r2r-thorp-0'],
   Safe: ['bar0-thorp-calm-rand-0', 'r2s-infiltrated-village-1', 'r2r-town-67'],
   'Very Safe': ['bar0-village-calm-rand-6', 'r2r-hamlet-11'],
-  Unsafe: ['bar0-hamlet-calm-rand-47', 'bar0-hamlet-calm-rand-137', 'r2r-thorp-73', 'r2r-thorp-266'], // LR6 (4): a household levy, no watch
+  Unsafe: ['bar0-hamlet-calm-rand-47', 'bar0-hamlet-calm-rand-137', 'r2r-thorp-8', 'r2r-thorp-266'], // LR6 (4): a household levy, no watch
 };
 /** a town where each new line is the one the slot prints. RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening, so every seed deals another settlement):
  * each is the lowest seed of the row's own family that prints its line (the wide read runs past the 900 where the 900 hold none: Very Safe v7,
@@ -100,7 +101,7 @@ const PRINTS = [
   { pool: 'Safe', vid: 8, seed: 'r2r-village-287' }, // was -5004
   { pool: 'Moderate', vid: 9, seed: 'bar0-village-calm-rand-25' }, // was -46
   { pool: 'Moderate', vid: 10, seed: 'bar0-thorp-calm-rand-6' }, // was -45
-  { pool: 'Unsafe', vid: 5, seed: 'bar0-hamlet-calm-rand-152' }, // was -29
+  { pool: 'Unsafe', vid: 5, seed: 'bar0-hamlet-calm-rand-340' }, // was -29, then -152; RE-KEYED 2026-12-25: 152 draws another of the pool's lines now; the lowest of its family that prints this one
   { pool: 'Unsafe', vid: 6, seed: 'bar0-hamlet-calm-rand-47' }, // was -27
   { pool: 'Unsafe', vid: 7, seed: 'r2r-thorp-266' }, // was -5005
 ];

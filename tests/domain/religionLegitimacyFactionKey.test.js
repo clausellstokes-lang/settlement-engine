@@ -177,8 +177,9 @@ describe('rulerLens reads the canonical governing seat', () => {
     // 14/44 -> 17/57 (LANDING-7 lane E, 2026-11-06): both powers moved with the institution budget, not the shape:
     // git bisect a07ee4e0a..8e60cb2a5, first bad 47829c070 (X-46 car 3, U3, the density factor: 14 -> 16), then
     // 16 -> 17 at a later budget stage (not bisected). The seat is still the Elder Council under the temple.
-    expect(Number(seat.power)).toBe(17);
-    expect(Number(wrongPick.power)).toBe(57);
+    // RE-KEYED BY IDENTITY 2026-12-25: 17/57 -> 18/56, why: a power's figure follows its institutions (63a3c7d1b1), the shape the same
+    expect(Number(seat.power)).toBe(18);
+    expect(Number(wrongPick.power)).toBe(56);
     expect(factionArchetype(seat)).toBe('government');     // from the name ('council')
     expect(factionArchetype(wrongPick)).toBe('religious'); // from the category
 
