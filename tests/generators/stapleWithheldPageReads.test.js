@@ -63,7 +63,7 @@ import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';
 import { settleTitleLines } from '../../src/generators/people/poolMap.js';
 import { TITLE_SECRETS } from '../../src/data/people/titleSecretsPresentations.js';
 
-const plan = new Map(censusPlan('r2', 7).map((row) => [row.seed, row]));
+const plan = new Map(censusPlan('r2', 18).map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
 const withheldIds = (s) => (s.simulationTrace || [])
   .filter((t) => t.result === 'withheld' && String(t.causes?.[0]?.source || '').startsWith('staple.'))
@@ -146,11 +146,20 @@ describe('K9: the foodways sentence is composed from the sources less the withhe
     const s = birth('r2s-wartime-city-3');
     expect(withheldIds(s)).toContain('institution.mills_2_5');
     const record = s.economicState.foodSecurity.foodRecord;
-    expect(record.foodSources).toEqual(['fish', 'mill']);
+    expect(record.foodSources).toEqual(['fish']); // RE-AIMED 2026-12-25: was fish and mill; without grain a withheld mill is no source (197d80e2f6)
     expect(sourcesNamedIn(record.foodwaysLine)).toEqual(['fish']);
     expect(sourcesNamedIn(foodwaysLineOf(s))).toEqual(['fish']);
     expect(sourcesNamedIn(s.culturalIdentity?.foodways || ''), 'the stored foodways names the fish').toContain('fish');
     expect(sourcesNamedIn(s.culturalIdentity?.foodways || '')).not.toContain('mill'); // anchored: the same line names fish on the line above
+  }, 60_000);
+  it('r2s-wartime-city-68: beside grain the sources stay as drawn, the withheld mill\'s too, and no sentence names it', () => {
+    const s = birth('r2s-wartime-city-68');
+    expect(withheldIds(s)).toContain('institution.mills_2_5');
+    expect(s.economicState.foodSecurity.foodRecord.foodSources).toEqual(['grain', 'fish', 'mill']);
+    for (const line of [s.economicState.foodSecurity.foodRecord.foodwaysLine, foodwaysLineOf(s), s.culturalIdentity?.foodways || '']) {
+      expect(sourcesNamedIn(line)).toContain('fish');
+      expect(sourcesNamedIn(line)).not.toContain('mill'); // anchored: the same line names fish on the line above
+    }
   }, 60_000);
 });
 

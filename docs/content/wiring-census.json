@@ -2,10 +2,10 @@
   "schema": "wiring-census/1",
   "stamp": {
     "files": {
-      "src/domain/display/stateProse/generalStateProse.js": "fc863c979effc835e41612b698871611a0ddc7277c12ac1e05c1387ca5f48e77",
+      "src/domain/display/stateProse/generalStateProse.js": "778418cb7eb37987f3f14863fda8b43dffcef24b2e3c6e91b60b5a8fd4bc7f25",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
-      "src/domain/display/stateProse/economyStateProse.js": "811c1c114205843aa573eec0b30ff64a4fd52226ff6054103b31b841a0b6f125",
-      "src/domain/display/stateProse/defenseStateProse.js": "84e2208780288391ad118d3d84caf2a0040720b2542eb59326d1cb2df91b3d63",
+      "src/domain/display/stateProse/economyStateProse.js": "5dd84403e69b5a4bee79535ee63ab4f16d9148dc6270da03bed33ac2b0e2ab65",
+      "src/domain/display/stateProse/defenseStateProse.js": "06b4a479508d2870f12b288803883008ae1ddaadebc059eb6e6070f7a2c80e2a",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
       "src/domain/display/stateProse/dossierMounts.js": "66dc430305a530d9ea275c83aec18acd3ba0a7512bc687363369144fbcbed1ad"
@@ -18,12 +18,12 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1891
+    "producerIndexFiles": 1895
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3212,
+    "variants": 3214,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
@@ -278,7 +278,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 9,
+      "variants": 10,
       "grammars": 2,
       "predicate": [
         {
@@ -327,7 +327,7 @@
       },
       "declares": [],
       "lineDeclares": {
-        "crisis: any": 9,
+        "crisis: any": 10,
         "law: = collapsed": 1,
         "law: > collapsed": 1,
         "no crisis: threat, unrest": 7,
@@ -1224,7 +1224,8 @@
         "crisis: under_siege": 1,
         "garrison": 4,
         "no crisis: occupied": 3,
-        "no crisis: under_siege": 2
+        "no crisis: under_siege": 2,
+        "stores: < 6": 1
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -2072,7 +2073,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: calm": 1,
-        "guardPresence": 2,
+        "guardPresence": 3,
         "no crisis: occupied": 1,
         "no crisis: under_siege": 1,
         "no crisis: wartime": 1,
@@ -2821,7 +2822,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 8,
+      "variants": 9,
       "grammars": 1,
       "predicate": [],
       "branchReads": [],
@@ -2856,12 +2857,13 @@
       "declares": [],
       "lineDeclares": {
         "court or gaol": 3,
-        "crime wave": 2,
-        "crisis: any": 8,
+        "crime wave": 3,
+        "crisis: any": 9,
         "guardPresence": 3,
-        "no crime wave": 3,
+        "no crime wave": 4,
         "no crisis: threat, unrest": 5,
         "no guardPresence": 2,
+        "no organised crime": 1,
         "no prison": 1,
         "tier: ≤ village": 1
       },
@@ -12385,6 +12387,7 @@
       "declares": [],
       "lineDeclares": {
         "colour": 2,
+        "food brought in": 2,
         "grain": 2,
         "institution: granary": 1,
         "no crisis: under_siege": 2
@@ -15662,6 +15665,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: under_siege": 2,
+        "food brought in": 2,
         "no crisis: under_siege": 2
       },
       "undeclared": 1,
@@ -56533,7 +56537,7 @@
         "DS-DEF-1 :: readiness WEAK",
         "DS-DEF-1 :: readiness CRITICAL"
       ],
-      "variants": 25,
+      "variants": 26,
       "grammars": 7,
       "blocks": [
         "DS-DEF-1"
@@ -67665,7 +67669,7 @@
         "readinessBandOf(readinessScore).label (via POSTURE_POOL_OF_BADGE in defenseStateProse.js)"
       ],
       "readingFunction": "POSTURE_POOL_OF_BADGE",
-      "count": "9 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "10 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -68020,7 +68024,7 @@
       "subject": "Safe",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "8 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "9 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
