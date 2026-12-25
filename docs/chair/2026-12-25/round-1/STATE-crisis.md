@@ -134,11 +134,26 @@ none (`round1CrisisAfter.test.js`). They hold as they were built; the sweep is r
 
 ## What is next
 
-The named tests of the touched files against the start commit, the join, the build and the boot.
+Tests that pin a settlement without naming a file of this lane are being read, for the quarrels are dealt anew. For the chair: the recorded surfaces and the closed lists below, and the figure of class 19.
 
 ## What is red and why
 
-Being read.
+Every test file that names a touched file was run on the joined tree, and every red one again on a second tree that holds the start commit, the joined copy and the
+defence lane without this lane's work. The failing names were laid side by side, and their messages too. No name is red here that is not red there. Three files ran out of
+time while many ran at once (`joins/ordering`, `ui/townPagesAddingActions`, `ui/whatChangesFollows`), and two more failed once under the same load
+(`ui/mapOverlayTransformContract`, `ui/chronicleSnapshotShape`); each is green alone.
+
+Recorded surfaces that move by the cured words, red before this lane too and not recorded again: `generatorGoldenMaster`, `generationForkCensus`,
+`goldenViewModel`, `editCorpusRatchet`, `espionageDormancyFence` (its recorded hash), `dmLayerGoldenIsolation`, `safetyReaderBytes`, `dossierWordsHold`. Births of every
+size under every crisis were laid beside the same births without this work: the powers, the houses, the goods, the shares and the figures are the same, and the
+fork census counts the same draws. What moves in the record is words, the matter of a quarrel with its stakes and hook, whom a crisis casts, and the wants that follow a
+cast. The spies' own fence, `tests/property/espionageRiderDormancyFence.test.js`, is green, and its number did not move.
+
+Two lines more in the corpus of Defence are counted in `composeStateProse`, `proseWiringCensus`, `proseEntryContradiction`, `proseWaveGate`, `proseComposed` and
+`dossierStateProseProjection`; the leaf is some bytes larger in `proseCorpusBytes`. All of them were red by their counts before.
+
+Closed lists, with the rows this lane moves. None of them was edited:
+- Being read, row by row, against the tree without this lane's work.
 
 ## A slip of this lane's own
 

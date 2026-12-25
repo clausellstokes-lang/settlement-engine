@@ -34,7 +34,7 @@ const line = (opens, ...falseWhere) => Object.freeze({ opens, falseWhere: Object
 export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
   // 3: strong by land, beside "any ship can sail in"; R1 CRISIS: every strong line praises the force, and three the works (`postureLineDisqualifiers.js` has the precedent)
   'DS-DEF-1::readiness STRONG': Object.freeze({
-    1: line('{settlement} looks defended from the road in', 'short of arms', 'the works want repair'),
+    1: line('{settlement} looks defended', 'short of arms', 'the works want repair'),
     2: line('What {settlement} can field and what {settlement} has built', 'an open harbour', 'short of arms', 'the works want repair'),
     3: line('The town does not spend much time thinking about being attacked', 'an open harbour', 'short of arms', 'the works want repair'),
     4: line('Nothing presses {settlement} at present', 'an open harbour', 'short of arms'),
@@ -81,14 +81,14 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
   }),
   // R1 CRISIS (the chair's round 2, class 1): the watch praised beside its own want of arms
   'DS-DEF-3::Very Safe': Object.freeze({
-    1: line('Nothing much happens to people at {settlement}, because the watch', 'short of arms'),
+    1: line('Nothing much happens to people at {settlement}', 'short of arms'),
     4: line('There is money at {settlement} and chances to take it', 'short of arms'),
   }),
   'DS-DEF-6::Economic Backing: Well-funded': Object.freeze({
     1: line('{settlement} pays its defence in full and on time', 'short of arms', 'the works want repair'),
   }),
   'DS-DEF-11::WALLED-THREATENED': Object.freeze({
-    3: line("Fresh repairs show on {settlement}'s {defwork}", 'the works want repair'),
+    3: line('Fresh repairs show on', 'the works want repair'),
   }),
   'DS-DEF-11::WALLED-QUIET': Object.freeze({
     1: line('{settlement} keeps its {defwork} in repair', 'the works want repair'),
