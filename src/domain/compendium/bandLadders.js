@@ -39,6 +39,7 @@ import { PROSPERITY_TIERS } from '../../data/constants.js';
 import { glossaryByCategory } from '../display/glossary.js';
 import { PRIORITY_BANDS } from '../priorityBands.js';
 import { powerLabelOf } from '../factions/powerBands.js';
+import { magicAvailabilityBands, magicRiskBands, magicRoleBands } from '../magicProfile.js';
 
 /**
  * Authored one-line readings for the prosperity rungs. PROSPERITY_TIERS carries
@@ -93,8 +94,8 @@ const CHAIN_STATUS_LEVELS = Object.freeze([
   { name: 'Running',             reading: 'The chain has enough of what it needs.' },
   { name: 'Short of a good',     reading: 'The chain has some of the good it needs, but too little.' },
   { name: 'Stopped for lack of a good', reading: 'The chain has next to none of the good it needs, so no work is done.' },
-  { name: 'Trade dependent',     reading: 'The chain works on a good that comes mostly from outside.' },
-  { name: 'Transit',             reading: 'The goods pass through the settlement and are not made here.' },
+  { name: 'Trade dependent',     reading: 'It works on a good that comes mostly from outside.' },
+  { name: 'Transit',             reading: 'The goods pass through the settlement and are sold on. Some may be made here too.' },
 ]);
 
 /**
@@ -129,8 +130,8 @@ const PANTHEON_RANK_LEVELS = Object.freeze([
 const MAGIC_LEVEL_LEVELS = Object.freeze([
   { name: 'None',   reading: 'There is no magic in the world.' },
   { name: 'Low',    reading: 'Magic priority up to 25. Magic is rare and limited.' },
-  { name: 'Medium', reading: 'Magic priority up to 65. Magic is an everyday thing.' },
-  { name: 'High',   reading: 'Magic priority above 65. Magic is everywhere.' },
+  { name: 'Medium', reading: 'Magic priority up to 65. Most cities have somebody who works magic, and most smaller places have nobody.' },
+  { name: 'High',   reading: 'Magic priority above 65. Almost every town and city has somebody who works magic, and some smaller places do too.' },
 ]);
 
 /**
@@ -185,11 +186,39 @@ const LEGITIMACY_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const SAFETY_LEVELS = Object.freeze([
-  { name: 'Very safe', reading: 'The law is far stronger than the criminals.' },
-  { name: 'Safe',      reading: 'The law has the upper hand, and crime is kept down.' },
-  { name: 'Moderate',  reading: 'The law is somewhat stronger than the criminals.' },
-  { name: 'Unsafe',    reading: 'Crime outruns the law.' },
-  { name: 'Dangerous', reading: 'Organized crime has overwhelmed the watch.' },
+  { name: 'Very safe', reading: 'There is little crime, and people can walk anywhere at any hour.' },
+  { name: 'Safe',      reading: 'Crime is kept down, by the law or by the neighbours.' },
+  { name: 'Moderate',  reading: 'There is crime, but it is held in check.' },
+  { name: 'Unsafe',    reading: 'Crime outruns the law, or hunger drives people to steal.' },
+  { name: 'Dangerous', reading: 'Crime or a crisis has overwhelmed the law.' },
+]);
+
+/**
+ * The words that stand in place of the five while a crisis lasts, and "Controlled", which a garrison that takes its own cut brings
+ * too (safetyProfile.js). Held to every word that file can print by tests/domain/compendium/compendiumTrueLists.test.js.
+ * @type {ReadonlyArray<BandLevel>}
+ */
+const SAFETY_IN_CRISIS = Object.freeze([
+  { name: 'Tense',       reading: 'A crisis keeps people on edge.' },
+  { name: 'Strained',    reading: 'A crisis wears at the law, which still holds.' },
+  { name: 'Suspicious',  reading: 'After a betrayal or in a quarrel over the creed, neighbours no longer trust one another.' },
+  { name: 'Volatile',    reading: 'Nobody agrees on who rules, and the law is too weak to keep order.' },
+  { name: 'Desperate',   reading: 'The settlement is under siege, and order is failing.' },
+  { name: 'Restricted',  reading: 'There is disease, and the law can only just keep people apart.' },
+  { name: 'Quarantined', reading: 'There is disease, and the law keeps people apart.' },
+  { name: 'Critical',    reading: 'A slave revolt that the law cannot contain.' },
+  { name: 'Controlled',  reading: 'Occupiers keep order by force, or a garrison does and takes its own cut.' },
+]);
+
+/**
+ * Criminal structure — how the criminals here are organized (display/defenseDisplay.js :: deriveCriminalStructure). Its three words
+ * are held to that file by the same test.
+ * @type {ReadonlyArray<BandLevel>}
+ */
+const CRIMINAL_STRUCTURE_LEVELS = Object.freeze([
+  { name: 'Organized',         reading: 'One ring decides what crime is allowed, and can be bargained with.' },
+  { name: 'Loosely organized', reading: 'The criminals hold streets and routes, but nobody rules them all.' },
+  { name: 'Scattered',         reading: 'Thieves and fences each work for themselves.' },
 ]);
 
 /**
@@ -225,15 +254,19 @@ const RESOURCE_EXPLOITATION_LEVELS = Object.freeze([
   { name: 'Failed this year',    reading: 'The source of food that failed in the famine.' },
 ]);
 
+/** The words of a scale of magic that a settlement can print beside a row. @param {ReadonlyArray<string>} bands @returns {string} */
+const scaleWords = (bands) => bands.filter((b) => b !== 'absent' && b !== 'extreme').map((b) => b.charAt(0).toUpperCase() + b.slice(1)).join(', ');
 /**
- * Four rows of a settlement's Magic page (domain/magicProfile.js).
+ * The rows of a settlement's Magic page (domain/magicProfile.js); the words of a scale are read from its bands, "Absent" only where a
+ * settlement prints it, and "Extreme", which no forged settlement reaches, never.
  * @type {ReadonlyArray<BandLevel>}
  */
 const MAGIC_ROW_LEVELS = Object.freeze([
-  { name: 'Availability', reading: 'How easy magic is to come by.' },
+  { name: 'Availability', reading: `How easy magic is to come by. From hardest to easiest: ${scaleWords(magicAvailabilityBands())}.` },
   { name: 'Control',      reading: 'Who oversees magic. “Guild” is a great power of mages, “Divided” each institution of magic by itself, and “None” nobody.' },
-  { name: 'Religion',     reading: 'How the faith here looks on magic.' },
-  { name: 'Risk',         reading: 'How dangerous magic is.' },
+  { name: 'Religion',     reading: 'How the faith here looks on magic. “Outside the faith’s own houses” means that its own houses work magic, and it mistrusts the rest.' },
+  { name: 'Risk',         reading: `How dangerous magic is. From least to most: ${scaleWords(magicRiskBands())}.` },
+  { name: 'Uses of magic', reading: `How much magic is used in the economy, defence, healing and infrastructure. From least to most: Absent, ${scaleWords(magicRoleBands())}.` },
 ]);
 
 /**
@@ -266,8 +299,9 @@ const POWER_STRENGTH_LEVELS = Object.freeze([
  * glossary LINK map), and a one-line blurb of what the concept IS (kept em-dash-free
  * and free of engine tokens). A `levels` field carries an authored rung list; a
  * `category` field reads rungs from the glossary; prosperity is special-cased.
+ * `after`: rows that stand behind the steps and are none of them, under `afterHead` where it is given.
  * Order here is the Compendium render order.
- * @type {ReadonlyArray<{id:string, concept:string, blurb:string, tab:string, anchor:string, category?:string, levels?:ReadonlyArray<BandLevel>}>}
+ * @type {ReadonlyArray<{id:string, concept:string, blurb:string, tab:string, anchor:string, category?:string, levels?:ReadonlyArray<BandLevel>, afterHead?:string, after?:ReadonlyArray<BandLevel>}>}
  */
 const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
@@ -275,12 +309,15 @@ const LADDER_META = Object.freeze([
   { id: 'priority', concept: 'Priorities', tab: 'power', anchor: 'class-priorities', levels: PRIORITY_LEVELS,
     blurb: 'The five priorities (economy, military, magic, religion, and crime) run from 5 to 95. Each says how much that side of life shapes a settlement. Magic also sets how much magic there is in the world.' },
   { id: 'chain-status', concept: 'Supply chains', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
-    blurb: 'Most supply chains on a settlement’s Economics page carry one of these words. Where a crisis has stopped or curtailed one, or made its goods scarce, the page says that instead.' },
+    after: [{ name: 'In a crisis', reading: 'In a crisis the page may say Stopped, Curtailed or Scarce instead. What is stopped can’t be had; of the rest there is less than usual.' }],
+    blurb: 'Most supply chains on a settlement’s Economics page carry one of these words. An institution or a good can carry Trade dependent or Short of a good too.' },
   { id: 'coherence', concept: 'Outlook', tab: 'economy', anchor: 'economy', levels: OUTLOOK_LEVELS,
     blurb: 'Whether a settlement can survive as it stands. Its Outlook page gives the reasons.' },
   { id: 'food-security', concept: 'Food security', tab: 'economy', anchor: 'economy', levels: FOOD_SECURITY_LEVELS,
+    after: [{ name: 'Food endurance', reading: 'How long the stores would feed the settlement under siege, with nothing coming in from outside, at full rations and at half. A small part of the harvest could still be brought in, which would make them last longer.' }],
     blurb: 'How well a settlement is fed: what it grows, what it brings in and what magic adds, against what it needs. A famine or a severe shortage holds prosperity down, however strong the trade.' },
   { id: 'resource-exploitation', concept: 'Resource exploitation', tab: 'economy', anchor: 'economy', levels: RESOURCE_EXPLOITATION_LEVELS,
+    after: [{ name: 'Medium, High and Very high value', reading: 'How much the goods made from the resource are worth in trade. It is the same in every settlement.' }],
     blurb: 'How far a settlement works each of its resources.' },
   { id: 'stability', concept: 'Health', tab: 'stress', anchor: 'stress', category: 'stability-band',
     blurb: 'In the Library every settlement has one word for its health. It weighs five things: crime, prosperity, the ruler’s legitimacy, defence against the dangers of the region, and food. The weakest counts most. A crisis lowers it, and no settlement in a crisis is Stable.' },
@@ -291,7 +328,10 @@ const LADDER_META = Object.freeze([
   { id: 'magnitude', concept: 'Grain relief', tab: 'stress', anchor: 'stress', category: 'magnitude',
     blurb: 'How much of its spare grain a settlement sends when you have it help a neighbour.' },
   { id: 'safety', concept: 'Safety', tab: 'stress', anchor: 'stress', levels: SAFETY_LEVELS,
-    blurb: 'How safe daily life is: how strong the law is against the criminals. In a crisis the word can be the crisis’s own, such as Tense or Quarantined. Where the garrison keeps order and takes its own cut for it, the word is Controlled.' },
+    afterHead: 'In a crisis', after: SAFETY_IN_CRISIS,
+    blurb: 'How safe daily life is: how well the law, the courts and the neighbours hold crime down.' },
+  { id: 'criminal-structure', concept: 'Criminal structure', tab: 'stress', anchor: 'class-criminal-structure', levels: CRIMINAL_STRUCTURE_LEVELS,
+    blurb: 'How the criminals of a settlement are organized. Its Defence page says so where there are any.' },
   { id: 'defense-readiness', concept: 'Defence', tab: 'stress', anchor: 'stress', levels: DEFENSE_READINESS_LEVELS,
     blurb: 'How ready a settlement is for each of five threats: beasts and monsters, invasion and war, internal security, economic survival, and disasters and famine.' },
   { id: 'legitimacy', concept: 'Public legitimacy', tab: 'power', anchor: 'power', levels: LEGITIMACY_LEVELS,
@@ -307,7 +347,7 @@ const LADDER_META = Object.freeze([
   { id: 'magic-level', concept: 'Magic level', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEVEL_LEVELS,
     blurb: 'How much magic there is in the world. It follows from the Magic priority, and shapes how easy magic is to come by, what the law says of it, and its risk.' },
   { id: 'magic-rows', concept: 'Magic in a settlement', tab: 'arcane', anchor: 'magic', levels: MAGIC_ROW_LEVELS,
-    blurb: 'Four rows of a settlement’s Magic page.' },
+    blurb: 'Five parts of a settlement’s Magic page.' },
   { id: 'magic-legality', concept: 'Magic legality', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEGALITY_LEVELS,
     blurb: 'How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mages looser.' },
   { id: 'magic-reliance', concept: 'Reliance on magic', tab: 'arcane', anchor: 'magic', levels: MAGIC_RELIANCE_LEVELS,
@@ -346,7 +386,7 @@ function levelsFor(meta) {
  * THE ASSEMBLY — build every banded-concept ladder the Compendium renders, from the
  * live typed tables. Pure, deterministic. Returns plain JSON-serialisable objects so
  * the generator can bake the result into COMPENDIUM_DATA verbatim.
- * @returns {Array<{id:string, concept:string, blurb:string, tab:string, anchor:string, levels:BandLevel[]}>}
+ * @returns {Array<{id:string, concept:string, blurb:string, tab:string, anchor:string, levels:BandLevel[], afterHead?:string, after?:BandLevel[]}>}
  */
 export function buildBandLadders() {
   return LADDER_META.map((meta) => ({
@@ -356,5 +396,7 @@ export function buildBandLadders() {
     tab: meta.tab,
     anchor: meta.anchor,
     levels: levelsFor(meta),
+    ...(meta.afterHead ? { afterHead: meta.afterHead } : {}),
+    ...(meta.after ? { after: meta.after.map((row) => ({ ...row })) } : {}),
   }));
 }

@@ -58,11 +58,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/calamity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://settlementforge.com/compendium/neighbours</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -218,6 +213,11 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://settlementforge.com/compendium/size-trade-routes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://settlementforge.com/compendium/route-crossroads</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -259,6 +259,11 @@
   </url>
   <url>
     <loc>https://settlementforge.com/compendium/threat-embattled-region</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/size-terrain</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -324,6 +329,11 @@
   </url>
   <url>
     <loc>https://settlementforge.com/compendium/price-the-reason</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/econ-shadow-economy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -513,17 +523,17 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://settlementforge.com/compendium/tie-allies-out-of-need</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://settlementforge.com/compendium/tie-arcane-supplier</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-commercial-complicity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/tie-corrupt-arrangement</loc>
+    <loc>https://settlementforge.com/compendium/tie-borrowed-money</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -533,12 +543,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-family-complication</loc>
+    <loc>https://settlementforge.com/compendium/tie-crooked-trade</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-financial-dependence</loc>
+    <loc>https://settlementforge.com/compendium/tie-family-trouble</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -548,12 +558,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-institutional-cover</loc>
+    <loc>https://settlementforge.com/compendium/tie-hidden-money</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-jurisdictional-tension</loc>
+    <loc>https://settlementforge.com/compendium/tie-a-hold-on-each-other</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -573,7 +583,7 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-mutual-leverage</loc>
+    <loc>https://settlementforge.com/compendium/tie-old-quarrel</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -583,12 +593,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-patron-and-client</loc>
+    <loc>https://settlementforge.com/compendium/tie-paid-to-look-away</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-pragmatic-alliance</loc>
+    <loc>https://settlementforge.com/compendium/tie-patron-and-client</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -598,7 +608,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-protection-arrangement</loc>
+    <loc>https://settlementforge.com/compendium/tie-protection-money</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/tie-quarrel-over-orders</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -638,7 +653,42 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-unresolved-history</loc>
+    <loc>https://settlementforge.com/compendium/powers-ties</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/powers-tie-working-together</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/powers-tie-bound-together</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/powers-tie-one-under-the-other</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/powers-tie-tense</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/powers-tie-rivals</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/powers-tie-corrupted</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/powers-tie-tension-rising</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -733,12 +783,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-crime-fills-the-vacuum</loc>
+    <loc>https://settlementforge.com/compendium/turn-crime-in-charge</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-crusader-synthesis</loc>
+    <loc>https://settlementforge.com/compendium/turn-faith-and-arms</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -753,12 +803,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-magic-fills-the-void</loc>
+    <loc>https://settlementforge.com/compendium/turn-mages-in-place-of-priests</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-magic-militarized</loc>
+    <loc>https://settlementforge.com/compendium/turn-mages-under-orders</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -768,7 +818,7 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-merchant-criminal-blur</loc>
+    <loc>https://settlementforge.com/compendium/turn-merchant-crime</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -778,7 +828,7 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-secular-brutalism</loc>
+    <loc>https://settlementforge.com/compendium/turn-rule-by-force</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -788,7 +838,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-theocratic-economy</loc>
+    <loc>https://settlementforge.com/compendium/turn-temple-economy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/powers-all</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -834,6 +889,21 @@
   </url>
   <url>
     <loc>https://settlementforge.com/compendium/power-religion</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/power-smaller-groups</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/power-powers-of-a-crisis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/power-holding-back</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1008,6 +1078,11 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://settlementforge.com/compendium/arcane-cultures</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://settlementforge.com/compendium/culture-germanic</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -1078,6 +1153,11 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://settlementforge.com/compendium/arcane-gods</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://settlementforge.com/compendium/axis-alignment</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -1089,6 +1169,21 @@
   </url>
   <url>
     <loc>https://settlementforge.com/compendium/axis-temperament</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/arcane-magical-capability</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/stress-defensive-posture</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/stress-crises</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1348,6 +1443,11 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://settlementforge.com/compendium/level-chain-status-in-a-crisis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://settlementforge.com/compendium/ladder-coherence</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -1394,6 +1494,41 @@
   </url>
   <url>
     <loc>https://settlementforge.com/compendium/level-food-security-active-famine</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-food-security-food-endurance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/ladder-resource-exploitation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-resource-exploitation-unexploited</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-resource-exploitation-partially-exploited</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-resource-exploitation-fully-exploited</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-resource-exploitation-failed-this-year</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-resource-exploitation-medium-high-and-very-high-value</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1523,6 +1658,71 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://settlementforge.com/compendium/level-safety-tense</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-safety-strained</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-safety-suspicious</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-safety-volatile</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-safety-desperate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-safety-restricted</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-safety-quarantined</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-safety-critical</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-safety-controlled</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/ladder-criminal-structure</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-criminal-structure-organized</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-criminal-structure-loosely-organized</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-criminal-structure-scattered</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://settlementforge.com/compendium/ladder-defense-readiness</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -1638,6 +1838,21 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://settlementforge.com/compendium/ladder-contenders</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-contenders-contender</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-contenders-could-contend</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://settlementforge.com/compendium/ladder-pantheon-rank</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -1683,6 +1898,36 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://settlementforge.com/compendium/ladder-magic-rows</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-magic-rows-availability</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-magic-rows-control</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-magic-rows-religion</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-magic-rows-risk</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-magic-rows-uses-of-magic</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://settlementforge.com/compendium/ladder-magic-legality</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -1709,6 +1954,31 @@
   </url>
   <url>
     <loc>https://settlementforge.com/compendium/level-magic-legality-celebrated</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/ladder-magic-reliance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-magic-reliance-none</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-magic-reliance-present</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-magic-reliance-relied-upon</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/compendium/level-magic-reliance-integral</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -2014,41 +2284,6 @@
   </url>
   <url>
     <loc>https://settlementforge.com/compendium/xset-renaming</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-flood</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-fire</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-quake</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-storm</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-severity-minor</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-severity-moderate</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-severity-severe</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>

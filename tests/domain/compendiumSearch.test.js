@@ -127,16 +127,17 @@ describe('COMPENDIUM_INDEX integrity', () => {
   // Owner order 2026-09-16: the Map Lenses and Facets pages left the Compendium (neither
   // the settlement-map lenses nor building interiors ship). No destination tab, index
   // entry, or per-entry id may route a reader, a sitemap row, or a prerender to them.
+  // The anchor of the index's rows is the crises since 2026-12-25: the Calamity section's own are out while it is hidden.
   it('routes nothing to the removed Map Lenses and Facets pages', () => {
     expectAbsentWithAnchor(COMPENDIUM_TABS, 'lenses', 'calamity', 'COMPENDIUM_TABS');
     expectAbsentWithAnchor(COMPENDIUM_TABS, 'facets', 'calamity', 'COMPENDIUM_TABS');
     const tabs = COMPENDIUM_INDEX.map((e) => e.tab);
-    expectAbsentWithAnchor(tabs, 'lenses', 'calamity', 'index entry tabs');
-    expectAbsentWithAnchor(tabs, 'facets', 'calamity', 'index entry tabs');
+    expectAbsentWithAnchor(tabs, 'lenses', 'stress', 'index entry tabs');
+    expectAbsentWithAnchor(tabs, 'facets', 'stress', 'index entry tabs');
     const categories = COMPENDIUM_INDEX.map((e) => e.category);
-    expectAbsentWithAnchor(categories, 'Map Lens', 'Calamity', 'index entry categories');
+    expectAbsentWithAnchor(categories, 'Map Lens', 'Crisis', 'index entry categories');
     const idPrefixes = COMPENDIUM_INDEX.map((e) => e.id.split('-')[0]);
-    expectAbsentWithAnchor(idPrefixes, 'lens', 'calamity', 'index entry id prefixes');
+    expectAbsentWithAnchor(idPrefixes, 'lens', 'stress', 'index entry id prefixes');
   });
 });
 

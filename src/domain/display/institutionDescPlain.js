@@ -137,6 +137,13 @@ export const DESC_PLAIN = Object.freeze([
   ['High-level spellcaster residence. Multiple towers possible.', 'The home of a great spellcaster. A city may have several.'],
   ['Charter required. Major economic driver.', 'It needs a charter. Much of the town\'s trade is done here.'],
   ['Wells and springs throughout village.', 'Wells and springs throughout the settlement.'],
+  // COMPENDIUM TRUE (2026-12-25): what a pit is worked for, and what druids do, as the forge has them
+  ['A shallow excavation or shaft dug to extract iron ore, coal, or stone. Employs the poorest labourers. The work is dirty and dangerous.', 'A shallow pit for ore, coal, stone or gemstones. The poorest labourers work here, and the work is dirty and dangerous.'],
+  ['A shallow working or shaft sunk for iron ore, coal, or stone. It takes on the poorest hands, and the work is filthy and dangerous.', 'A shallow pit for ore, coal, stone or gemstones. It takes on the poorest hands, and the work is filthy and dangerous.'],
+  ['Iron ore, coal, or stone, dug from a shallow pit or shaft by people too poor to turn down dangerous work.', 'Ore, coal, stone or gemstones, dug from a shallow pit by people too poor to turn down dangerous work.'],
+  ['A circle of druids tied to the land. They regulate the seasons, mediate disputes with wild creatures, and know which streams run clean. Most are found in forested or isolated settlements, though some tend city gardens, or keep a hidden grove among the houses.', 'A circle of druids tied to the land. They mediate disputes with wild creatures, and know which streams run clean.'],
+  ['A circle of druids bound to the land. They keep the seasons in order, treat with wild things when they trouble men, and know which streams run clean. Most at home in forest or in isolation, they still adapt. Some tend gardens in the city, or groves hidden within it.', 'A circle of druids bound to the land. They treat with wild creatures when these trouble people, and know which streams run clean.'],
+  ['Druids gathered in a circle. They order the seasons, mediate quarrels with wild creatures, and know the clean streams from the foul. They prefer forests and remote places, but a few keep gardens or hidden groves in cities.', 'Druids gathered in a circle. They mediate quarrels with wild creatures, and know the clean streams from the foul.'],
 ]);
 
 /**
@@ -151,6 +158,8 @@ export const DESC_EVERY_CULTURE = Object.freeze([
   ['Scores of parishes, from fifty to a hundred and more. The faith reaches every street of the city.', 'Scores of temples, from fifty to a hundred and more. The faith reaches every street of the city.'],
   ['Commercial, criminal, and ecclesiastical courts.', 'Commercial, criminal, and religious courts.'],
   ['Performs sacraments, collects tithes. Often only literate person.', 'Performs the rites and collects the offerings. Often the only person here who can read.'],
+  // a line that is true of a world with magic alone
+  ['Concentrated gaming houses. Play kept honest by compelled truth.', 'A quarter of gaming houses. In a world with magic, spells that compel the truth keep the play honest.'],
   // a line that names one size beside an entry that spans two
   ['Stolen goods move through this hamlet quietly. The contact gives no name, though people know the face.', 'Stolen goods move through here quietly. The contact gives no name, though people know the face.'],
   ['Dug smuggling passages beneath the village.', 'Dug smuggling passages beneath the settlement.'],

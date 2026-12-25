@@ -176,7 +176,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
           {c.wLine && <p className="lk-entry__line"><PeopleMentions text={c.wLine} selfId={selfId} /></p>}
           {/* THE TIES' MARK (TABS SWITCH A 1, T-19 point 2 (d)): the old card's own marker on its ties, carried at the switch */}
           {c.ties.length > 0 && <div data-testid="npc-card-ties">{c.ties.map((t, i) => (t.direction === 'own' ? (
-            <Line key={`tie-${i}`} label={t.kind || 'Tie'} data-tie-direction={t.direction}>
+            <Line key={`tie-${i}`} label={t.kind ? tieKindShown(t.kind) : 'Tie'} data-tie-direction={t.direction}>
               {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}
             </Line>
           ) : (

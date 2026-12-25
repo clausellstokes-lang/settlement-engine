@@ -21,7 +21,8 @@ import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 // (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
 // This file reads the section drawn: the build's switch is set on before the modules load (the search index is built at
 // load), and again before each case where the file clears its stubs; every assertion is as it was.
-vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
+// The Calamity section is hidden in the same way since 2026-12-25 (compendiumCalamityShown): it is read here drawn, by the same switch.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -38,7 +39,7 @@ import {
 // THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
 // button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
 // were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
-beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
 afterEach(() => { vi.unstubAllEnvs(); });
 
 const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');
@@ -137,7 +138,7 @@ describe('the Institutions section in the sample\'s form', () => {
     expect(sheet, 'the reading sheet').toBeTruthy();
     expect(sheet.querySelector('.sg-head .sg-deck')).toBeNull();
     expect(sheet.querySelector('[data-compendium-filter-root] > .cx-note')?.textContent)
-      .toBe('Every institution a settlement can hold, with the powers it backs, its services, and what it needs and makes.');
+      .toBe('Every institution a settlement can hold, with the powers it backs, the services it can offer, and what it needs and makes.');
   });
 
   it('has an index by class whose every link lands on its class heading', () => {

@@ -8,6 +8,8 @@
  * opens at itself, its text in view. A page that gains a name the list does not hold reds this.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
+// The Calamity section is hidden as the build stands since 2026-12-25 (compendiumCalamityShown): its names are read here with its switch on.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
 import { render, cleanup, fireEvent, act } from '@testing-library/react';
 import CompendiumPanel from '../../src/components/CompendiumPanel.jsx';
 import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';

@@ -14,7 +14,7 @@ export const TIE_READINGS = Object.freeze({
   mil_crim_suppression: 'One is out to break the other’s criminal business, and the other fights back.',
   mag_crim_market: 'One makes magical goods and false papers in secret, for a criminal business.',
   econ_crim_blur: 'An honest trader lends a criminal a good name, and both profit.',
-  mil_crim_corruption: 'One is paid to look away.',
+  mil_crim_corruption: 'One takes a criminal’s money to leave the business alone.',
   conscience_counsel: 'One asks the other what is right.',
   family_complication: 'They are family, and it suits neither of them.',
   gov_econ_dependence: 'One governs on money borrowed from the other, and can’t cross them.',

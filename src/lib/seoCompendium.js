@@ -133,7 +133,7 @@ export const COMPENDIUM_SECTION_META = Object.freeze({
   neighbour:    { title: 'Neighbours · Compendium · SettlementForge',
                   desc: 'How two settlements of one campaign can stand to each other, from allied to hostile, and what passes between them. Under development.' },
   institutions: { title: 'Institutions · Compendium · SettlementForge',
-                  desc: 'Every institution a settlement can hold, with the powers it backs, its services, and what it needs and makes.' },
+                  desc: 'Every institution a settlement can hold, with the powers it backs, the services it can offer, and what it needs and makes.' },
   operations:   { title: 'Operations · Compendium · SettlementForge',
                   desc: 'Every change that can be made to your settlements, campaigns, and account, with its class (canon, macro, mechanical), its scope, its receipt, and whether it can be undone.' },
   calamity:     { title: 'Calamity · Compendium · SettlementForge',
