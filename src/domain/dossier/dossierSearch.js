@@ -728,9 +728,9 @@ import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // R90: the r
 
 // SAMPLE WORDS (2026-12-25): a search finds the text that stands on the page. At the end of the file, so no line above moves.
 import { toldOf } from '../display/writtenWords.js';
-/** A line of a person's card as the page prints it: the text written for their goal or their secret in its place. @param {any} npc @param {unknown} value @returns {unknown} */
+/** A line of a person's card as the page prints it: the text written for their goal or their secret in its place. @param {Record<string, unknown>} npc @param {unknown} value @returns {unknown} */
 function toldTrait(npc, value) {
   if (!value) return value;
-  if (value === npc?.goal?.short) return toldOf(npc.goal, 'short');
-  return value === npc?.secret?.what ? toldOf(npc.secret, 'what') : value;
+  if (value === asRecord(npc.goal)?.short) return toldOf(npc.goal, 'short');
+  return value === asRecord(npc.secret)?.what ? toldOf(npc.secret, 'what') : value;
 }

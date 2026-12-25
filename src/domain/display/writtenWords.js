@@ -17,22 +17,31 @@
 
 const WRITTEN = Symbol('written words');
 
-/** The text written for a field of this row, or undefined where none is. @param {any} row @param {string | number} key @returns {string | undefined} */
-export const writtenFor = (row, key) => row?.[WRITTEN]?.[key];
+/** @typedef {Record<PropertyKey, unknown>} Row a row of the record, or a list of them */
+/** @param {unknown} v @returns {Row | null} */
+const rowOf = (v) => (v && typeof v === 'object' ? /** @type {Row} */ (v) : null);
+/** @param {unknown} row @returns {Record<string, string>} what hangs on it */
+const hung = (row) => /** @type {Record<string, string>} */ (rowOf(row)?.[WRITTEN] ?? {});
 
-/** The same for a field named by its keys from the row (`['settlementReason', 0]`: a line of the row's own list). @param {any} row @param {ReadonlyArray<string | number>} field @returns {string | undefined} */
-export const writtenField = (row, field) => writtenFor(field.slice(0, -1).reduce((at, key) => at?.[key], row), field[field.length - 1]);
+/** The text written for a field of this row, or undefined where none is. @param {unknown} row @param {string | number} key @returns {string | undefined} */
+export const writtenFor = (row, key) => hung(row)[key];
 
-/** What a page prints of a field: the text written for it, else the field itself. @param {any} row @param {string} key @returns {any} */
-export const toldOf = (row, key) => (row?.[key] ? writtenFor(row, key) : undefined) ?? row?.[key];
+/** The same for a field named by its keys from the row (`['settlementReason', 0]`: a line of the row's own list). @param {unknown} row @param {ReadonlyArray<string | number>} field @returns {string | undefined} */
+export const writtenField = (row, field) => writtenFor(field.slice(0, -1).reduce((/** @type {unknown} */ at, key) => rowOf(at)?.[key], row), field[field.length - 1]);
 
-/** A copy of a row that keeps what hangs on it. @param {any} row */
-const copyOf = (row) => {
+/** What a page prints of a field: the text written for it, else the field itself. @param {unknown} row @param {string} key @returns {unknown} */
+export function toldOf(row, key) {
+  const own = rowOf(row)?.[key];
+  return (own ? writtenFor(row, key) : undefined) ?? own;
+}
+
+/** A copy of a row that keeps what hangs on it. @param {Row} row @returns {Row} */
+function copyOf(row) {
   if (!Array.isArray(row)) return { ...row };
-  const out = row.slice();
-  if (/** @type {any} */ (row)[WRITTEN]) /** @type {any} */ (out)[WRITTEN] = /** @type {any} */ (row)[WRITTEN];
+  const out = /** @type {Row} */ (/** @type {unknown} */ (row.slice()));
+  if (Object.hasOwn(row, WRITTEN)) out[WRITTEN] = hung(row);
   return out;
-};
+}
 
 /**
  * The record with the written texts hung on the rows that hold their fields: the same fields letter for letter, new rows along the way.
@@ -40,22 +49,27 @@ const copyOf = (row) => {
  * @template T @param {T} record @param {ReadonlyArray<{ path: string, text: string }>} places @returns {T}
  */
 export function withWritten(record, places) {
-  if (!record || typeof record !== 'object') return record;
-  /** @type {any} */
-  const root = copyOf(record);
-  root[WRITTEN] = { ...root[WRITTEN] };
+  const from = rowOf(record);
+  if (!from) return record;
+  const root = copyOf(from);
+  root[WRITTEN] = { ...hung(root) };
   const fresh = new Set([root]);
   for (const { path, text } of places) {
     const keys = path.split('.');
     const key = /** @type {string} */ (keys.pop());
+    /** @type {Row | null} */
     let row = root;
     for (const k of keys) {
-      const next = row && typeof row === 'object' && Object.hasOwn(row, k) ? row[k] : null;
-      if (!next || typeof next !== 'object') { row = null; break; }
-      if (!fresh.has(next)) { row[k] = copyOf(next); fresh.add(row[k]); }
-      row = row[k];
+      /** @type {Row | null} */
+      const next = row && Object.hasOwn(row, k) ? rowOf(row[k]) : null;
+      if (!row || !next) { row = null; break; }
+      if (fresh.has(next)) { row = next; continue; }
+      const copy = copyOf(next);
+      row[k] = copy;
+      fresh.add(copy);
+      row = copy;
     }
-    if (row && typeof row[key] === 'string') row[WRITTEN] = { ...row[WRITTEN], [key]: text };
+    if (row && typeof row[key] === 'string') row[WRITTEN] = { ...hung(row), [key]: text };
   }
-  return root;
+  return /** @type {T} */ (/** @type {unknown} */ (root));
 }

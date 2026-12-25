@@ -300,7 +300,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     const address = cardPartAddress('tension', t);
     const desc = address && typeof t?.description === 'string' ? ['description'] : null;
     const marks = address ? <PartMarks address={address} label={tensionOf(t, r).label} eye quill={!!desc} /> : null;
-    return <>{editing&&marks}<span className="lk-overview-plain">{desc ? (stands(address, desc) && <FieldWords part={address} field={desc}><OverviewMentions text={writtenFor(t, 'description') ?? tensionDescriptionShown(r,t)} /></FieldWords>) : <OverviewMentions text={withStop(typeof t==='object'?tensionDescriptionShown(r,t):t)} />}</span>{!editing&&marks}</>;
+    return <>{editing&&marks}<span className="lk-overview-plain">{desc ? (stands(address, desc) && <FieldWords part={address} field={desc}><OverviewMentions text={tensionDescriptionShown(r,t)} /></FieldWords>) : <OverviewMentions text={withStop(typeof t==='object'?tensionDescriptionShown(r,t):t)} />}</span>{!editing&&marks}</>;
   };
   const conflictHead = (c) => {
     const address = cardPartAddress('conflict', c);

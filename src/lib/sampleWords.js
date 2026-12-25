@@ -10,8 +10,10 @@
  * what the record says at that place, and every thing it needs still stands. What speaks of something that has gone is left out.
  * The record is never touched, nothing written is stored or sent, and no rule reads it.
  *
- * What a file may hold is held by tests/data/sampleWords.test.js. Pure, and without an import: the script, the tests and the page read it.
+ * What a file may hold is held by tests/data/sampleWords.test.js. Pure: the script, the tests and the page read it.
  */
+import { NPC_UNAVAILABLE_STATUSES } from '../domain/entities/npcs.js';
+import { isLiveInstitution } from '../domain/institutions/institutionRoster.js';
 
 const isText = (/** @type {unknown} */ v) => typeof v === 'string' && v.trim().length > 0;
 const isObject = (/** @type {unknown} */ v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -63,8 +65,8 @@ export function textsOf(words) {
 /** Whether anything is written at all: an empty file changes nothing anywhere. @param {any} words @returns {boolean} */
 export const hasSampleWords = (words) => textsOf(words).length > 0;
 
-const GONE = new Set(['dead', 'departed', 'removed', 'destroyed', 'exiled', 'missing', 'hostage', 'captured', 'imprisoned']);
-const here = (/** @type {any} */ x) => !!x && !GONE.has(String(x.status ?? '').toLowerCase()) && !x._worldPulseInactive && x.whereabouts?.state !== 'hostage';
+/** Whether a person is there to be spoken of: alive, not sent away or locked up, and nobody's hostage. @param {any} p */
+const isHere = (p) => !!p && !NPC_UNAVAILABLE_STATUSES.includes(/** @type {any} */ (String(p.status ?? '').toLowerCase())) && p.whereabouts?.state !== 'hostage';
 const nameOf = (/** @type {any} */ x) => (typeof x === 'string' ? x : x?.name ?? x?.faction ?? x?.good ?? '');
 
 /** The rows whose place a path counts by number: the row that stands there is named, so a text is never laid on its neighbour's. */
@@ -97,9 +99,9 @@ export function thingsOf(record) {
   add('settlement', record.name);
   add('tier', record.tier);
   add('population', record.population);
-  for (const x of list(record.institutions)) if (here(x)) add('institution', nameOf(x));
-  for (const x of list(record.npcs)) if (here(x)) { add('person', nameOf(x)); if (isText(x.role)) add('role', `${nameOf(x)}, ${x.role}`); }
-  for (const x of list(record.powerStructure?.factions)) if (here(x)) add('power', x.faction ?? x.name);
+  for (const x of list(record.institutions)) if (isLiveInstitution(x)) add('institution', nameOf(x));
+  for (const x of list(record.npcs)) if (isHere(x)) { add('person', nameOf(x)); if (isText(x.role)) add('role', `${nameOf(x)}, ${x.role}`); }
+  for (const x of list(record.powerStructure?.factions)) add('power', x?.faction ?? x?.name);
   for (const x of list(record.resourceAnalysis?.resourceConditions)) add('resource', `${x?.key}, ${x?.condition}`);
   const economy = record.economicState || {};
   for (const x of list(economy.primaryExports)) add('export', nameOf(x));

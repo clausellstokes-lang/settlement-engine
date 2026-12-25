@@ -66,7 +66,7 @@ export function tensionOf(t, settlement) {
   const sevArr = Array.isArray(t.severity)?t.severity:[t.severity].filter(Boolean);
   const sevWords = [...new Set(sevArr.filter(Boolean))];
   const sevOne = sevWords.length===1&&SEV_COLORS[sevWords[0]] ? sevWords[0] : null;
-  const text = typeof t==='object'?writtenFor(t,'description')||tensionDescriptionShown(settlement,t)||t.issue||t.type:String(t);
+  const text = typeof t==='object'?tensionDescriptionShown(settlement,t)||t.issue||t.type:String(t);
   return { label: tm.label, sevOne, text };
 }
 
