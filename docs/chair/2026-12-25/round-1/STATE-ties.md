@@ -56,7 +56,7 @@ Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at
 src/data/npcData.js:
 1. The people who listen to {r} take {s}'s side as long as {s} sends what {r} needs.
 2. {r} pays old bills with money borrowed from {s}. {r} cannot cross {s}, and {s} makes sure {r} remembers it.
-3. {r} owes {s} more than {r} earns in two years. {s} is paid first, every quarter.
+3. {r} owes {s} more than {r} earns in two years. {s} is paid before anyone else.
 4. {r} lives on {s}'s credit. Every new loan comes with one more condition.
 5. {s} has already written out new terms, since {r} cannot pay the interest due at midsummer.
 6. {r} has a roof to mend before winter, but {s} has refused the money for it.

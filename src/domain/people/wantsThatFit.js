@@ -29,13 +29,16 @@ import { isEdited } from '../userEdits.js';
 import { criminalHousesOf } from './allegiance.js';
 import { pointPeopleOf } from './pointPeople.js';
 
-/** @typedef {Record<string, any>} Rec */
+/** @typedef {Record<string, unknown>} Rec */
+/** @typedef {string | Readonly<{ line: string, needs?: readonly string[], excludes?: readonly string[] }>} Row a line of a list */
+/** @typedef {() => Parameters<typeof declarationAdmits>[1]} Facts */
 /** @typedef {'short' | 'long'} Vantage */
 /** @typedef {{ family: string, kind: string, line: string, words: string[], card: Rec, target: Rec | null }} Want a dealt want: its cell, its line as the list has it, and what fills the line's slots, in their order */
 const list = (/** @type {unknown} */ v) => /** @type {Rec[]} */ (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 const text = (/** @type {unknown} */ v) => (typeof v === 'string' ? v.trim() : '');
-const at = (/** @type {unknown} */ table, /** @type {string[]} */ ...keys) => keys.reduce((/** @type {any} */ o, k) => (o && typeof o === 'object' && Object.hasOwn(o, k) ? o[k] : undefined), table);
-const lineOf = (/** @type {any} */ row) => (typeof row === 'string' ? row : String(row?.line ?? ''));
+const rec = (/** @type {unknown} */ v) => /** @type {Rec} */ (v && typeof v === 'object' ? v : {});
+const at = (/** @type {unknown} */ table, /** @type {string[]} */ ...keys) => keys.reduce((/** @type {unknown} */ o, k) => (Object.hasOwn(rec(o), k) ? rec(o)[k] : undefined), table);
+const lineOf = (/** @type {Row} */ row) => (typeof row === 'string' ? row : row.line);
 
 // ── A LINE READ BACK TO ITS LIST ─────────────────────────────────────────────────────────────────────────────────────
 const SLOT = /\{(\w+)(?:\|([^}|]*)\|([^}]*))?\}/g;
@@ -58,13 +61,13 @@ function patternOf(line) {
   PATTERNS.set(line, out);
   return out;
 }
-/** The rows of a cell, the drawn ones and then the reserve. @param {string} family @param {string} kind @param {Vantage} v @returns {any[]} */
-const cellOf = (family, kind, v) => [GOAL_FAMILY_LINES, GOAL_RESERVE_LINES].flatMap((table) => at(table, family, kind, v) ?? []);
+/** The rows of a cell, the drawn ones and then the reserve. @param {string} family @param {string} kind @param {Vantage} v @returns {Row[]} */
+const cellOf = (family, kind, v) => [GOAL_FAMILY_LINES, GOAL_RESERVE_LINES].flatMap((table) => /** @type {ReadonlyArray<Row>} */ (at(table, family, kind, v) ?? []));
 /** A line with its slots filled; null where one has no words or takes its power's number, which is not known here. @param {string} line @param {Rec} slots */
 function filled(line, slots) {
   if (line.includes('|')) return null;
   let whole = true;
-  const said = line.replace(SLOT, (_m, k) => { if (!text(slots[k])) whole = false; return slots[k]; });
+  const said = line.replace(SLOT, (_m, k) => { if (!text(slots[k])) whole = false; return text(slots[k]); });
   return whole ? said[0].toUpperCase() + said.slice(1) : null;
 }
 
@@ -90,17 +93,18 @@ const OPEN_BOOKS = new Set([
 const DEEP_STORES = 6;
 const STORES = /\bgranar|\broot cellar\b/i;
 
-/** @param {Rec} s @param {() => any} facts @param {Rec} card @returns {(line: string) => boolean} whether a line of a house's money can stand for this person's house */
+/** @param {Rec} s @param {Facts} facts @param {Rec} card @returns {(line: string) => boolean} whether a line of a house's money can stand for this person's house */
 function moneyAsks(s, facts, card) {
-  const key = text(card.institution?.key);
+  const key = text(rec(card.institution).key);
+  const economy = rec(s.economicState);
   const house = list(liveInstitutions(s)).find((i) => i.name === key);
   const ofMaker = house?.isCustom === true || house?.source === 'custom';
   if (NO_TILL.test(key) || (ofMaker && !TILL_SHELVES.has(text(house?.category).toLowerCase()))) return () => false;
   const crooked = list(criminalHousesOf(s)).some((i) => i.name === key);
-  const lacking = list(s.economicState?.supplyMarks).some((m) => m.house === key && m.state !== 'bought');
-  const indebted = [s.stressors, s.stress].flat().some((x) => /debt/.test(String(x?.type ?? x ?? '')));
-  const wellOff = (s.defenseProfile?.economicGates?.economic === 1 && !indebted && declarationAdmits(declarationOf({ needs: ['prosperity: \u2265 comfortable'], excludes: [] }), facts()).admitted)
-    || (STORES.test(key) && Number(s.economicState?.foodSecurity?.storageMonths) >= DEEP_STORES);
+  const lacking = list(economy.supplyMarks).some((m) => m.house === key && m.state !== 'bought');
+  const indebted = [s.stressors, s.stress].flat().some((x) => /debt/.test(String(rec(x).type ?? x ?? '')));
+  const wellOff = (rec(rec(s.defenseProfile).economicGates).economic === 1 && !indebted && declarationAdmits(declarationOf({ needs: ['prosperity: \u2265 comfortable'], excludes: [] }), facts()).admitted)
+    || (STORES.test(key) && Number(rec(economy.foodSecurity).storageMonths) >= DEEP_STORES);
   return (line) => !(crooked && OPEN_BOOKS.has(line)) && !(line === PAYS_HANDS && NO_WAGES.test(key)) && !(wellOff && !lacking && SHORT_OF_MONEY.has(line));
 }
 
@@ -138,7 +142,7 @@ const TRUCE_LINES = new Set([
 
 /**
  * What a want is asked, over one settlement: whether a line of a list can stand for a person, and what the tie of two makes each to the other.
- * @param {Rec} s the settlement, its ties as they are said now @param {Rec[]} cards its people @param {() => any} facts
+ * @param {Rec} s the settlement, its ties as they are said now @param {Rec[]} cards its people @param {Facts} facts
  */
 function asksOf(s, cards, facts) {
   const byId = new Map(cards.map((c) => [String(c.id), c]));
@@ -148,13 +152,13 @@ function asksOf(s, cards, facts) {
   const kindOnTie = (/** @type {Rec} */ t, /** @type {Rec} */ card) => (t.type === 'debtor_creditor' ? (debtorOf(t, cardOf) === String(card.id) ? 'debtor' : 'creditor')
     : String(at(TIE_TYPE_TO_GOAL_SUBKIND, String(t.type), String(t.from) === String(card.id) ? 'from' : 'to') ?? ''));
   const powersOf = (/** @type {Rec} */ card) => new Set(list(card.memberships).map((m) => text(m.power)));
-  const truces = list(s.powerStructure?.factionRelationships).filter((r) => Array.isArray(r.pair) && TRUCE.test(text(r.narrative))).map((r) => r.pair.map(String));
+  const truces = list(rec(s.powerStructure).factionRelationships).filter((r) => TRUCE.test(text(r.narrative))).map((r) => (Array.isArray(r.pair) ? r.pair.map(String) : []));
   /** @type {Set<string> | null} */ let speakers = null;
   const speaks = (/** @type {Rec} */ card) => (speakers ??= new Set(list(s.conflicts).flatMap((c) => pointPeopleOf(s, c).people).map(String))).has(String(card.id));
   /** @type {Map<string, (line: string) => boolean>} */ const money = new Map();
   const moneyOf = (/** @type {Rec} */ card) => { const id = String(card.id); const known = money.get(id); if (known) return known; const ask = moneyAsks(s, facts, card); money.set(id, ask); return ask; };
 
-  /** @param {Rec} card @param {string} family @param {string} kind @param {string} line @param {Rec | null} target */
+  /** @param {Rec} card @param {string} family @param {string} kind @param {string} line @param {Rec | null} target @returns {boolean} */
   const stands = (card, family, kind, line, target) => {
     if (family === 'INSTITUTION' && kind === 'solvency') return moneyOf(card)(line);
     if (family === 'POWER' && kind === 'tense') return TRUCE_LINES.has(line) || !truces.some((pair) => pair.includes(String(target?.id)) && pair.some((/** @type {string} */ p) => p !== String(target?.id) && powersOf(card).has(p)));
@@ -169,36 +173,37 @@ function asksOf(s, cards, facts) {
 
 /**
  * Whether a want offered to a maker would stand on the page as it is offered: asked before it is offered, so that what is chosen is what is said.
- * @param {Rec} s @param {Rec[]} cards @param {() => any} facts @returns {(card: Rec, v: Vantage, want: string, intent: Rec) => boolean}
+ * @param {Rec} s @param {Rec[]} cards @param {Facts} facts @returns {(card: Rec, v: Vantage, want: string, intent: Rec) => boolean}
  */
 export function wantStandsOn(s, cards, facts) {
   const { stands } = asksOf(s, cards, facts);
   return (card, v, want, intent) => {
     const row = cellOf(text(intent.family), text(intent.kind), v).find((r) => patternOf(lineOf(r)).re.test(heldCardLine(want)));
-    return !row || stands(card, text(intent.family), text(intent.kind), lineOf(row), intent.target ?? null);
+    return !row || stands(card, text(intent.family), text(intent.kind), lineOf(row), intent.target ? rec(intent.target) : null);
   };
 }
 
 /**
  * Each person's wants, true beside the record.
- * @param {Rec} s the settlement, its ties as they are said now @param {Rec[]} cards its people @param {() => any} facts @returns {Rec[]}
+ * @param {Rec} s the settlement, its ties as they are said now @param {Rec[]} cards its people @param {Facts} facts @returns {Rec[]}
  */
 export function wantsThatFit(s, cards, facts) {
   const { stands, ties, cardOf, kindOnTie } = asksOf(s, cards, facts);
-  const admitted = (/** @type {any} */ row) => typeof row === 'string' || declarationAdmits(declarationOf({ needs: row.needs || [], excludes: row.excludes || [] }), facts()).admitted;
-  /** The list's line a stored want is, by its intent. @param {any} c @param {Vantage} v */
-  const lineHeld = (c, v) => { const [was, it] = [heldCardLine(text(c?.goal?.[v])), c?.goal?.intent?.[v]]; return was && it ? cellOf(text(it.family), text(it.kind), v).map(lineOf).find((line) => patternOf(line).re.test(was)) ?? null : null; };
+  const admitted = (/** @type {Row} */ row) => typeof row === 'string' || declarationAdmits(declarationOf({ needs: [...row.needs ?? []], excludes: [...row.excludes ?? []] }), facts()).admitted;
+  /** The list's line a stored want is, by its intent. @param {Rec} c @param {Vantage} v */
+  const lineHeld = (c, v) => { const goal = rec(c.goal); const [was, it] = [heldCardLine(text(goal[v])), rec(rec(goal.intent)[v])]; return was && it.family ? cellOf(text(it.family), text(it.kind), v).map(lineOf).find((line) => patternOf(line).re.test(was)) ?? null : null; };
   /** @type {{ said: Set<string>, lines: Set<string> } | null} every want the settlement holds, and the lines they are, so that nothing is said twice where the list has another */ let held = null;
 
   return cards.map((card) => {
-    const goal = card.goal;
-    if (!goal || typeof goal !== 'object' || !goal.intent || isEdited(/** @type {never} */ (card), 'goal')) return card;
+    const goal = rec(card.goal);
+    if (!goal.intent || isEdited(/** @type {never} */ (card), 'goal')) return card;
     /** @type {Rec | null} */ let next = null;
     for (const v of /** @type {const} */ (['short', 'long'])) {
       const was = heldCardLine(text(goal[v]));
-      const intent = goal.intent[v];
-      if (!was || !intent || typeof intent !== 'object' || isMakersWords(s, goal[v]) || isEdited(/** @type {never} */ (card), `goal.${v}`)) continue;
-      const [family, kind, target] = [text(intent.family), text(intent.kind), intent.target ?? null];
+      const intent = rec(rec(goal.intent)[v]);
+      if (!was || !intent.family || isMakersWords(s, goal[v]) || isEdited(/** @type {never} */ (card), `goal.${v}`)) continue;
+      const [family, kind] = [text(intent.family), text(intent.kind)];
+      const target = intent.target ? rec(intent.target) : null;
       const rows = cellOf(family, kind, v);
       const here = rows.findIndex((row) => patternOf(lineOf(row)).re.test(was));
       if (here < 0 || stands(card, family, kind, lineOf(rows[here]), target)) continue;
@@ -207,7 +212,7 @@ export function wantsThatFit(s, cards, facts) {
       /** @type {Rec} */ const fill = {};
       slots.forEach((k, i) => { fill[k] ??= i === 0 && was.startsWith(words[i]) && /^The /.test(words[i]) ? `the ${words[i].slice(4)}` : words[i]; });
       const taken = (held ??= {
-        said: new Set(cards.flatMap((c) => [c.goal?.short, c.goal?.long]).map((x) => heldCardLine(text(x))).filter(Boolean)),
+        said: new Set(cards.flatMap((c) => [rec(c.goal).short, rec(c.goal).long]).map((x) => heldCardLine(text(x))).filter(Boolean)),
         lines: new Set(cards.flatMap((c) => [lineHeld(c, 'short'), lineHeld(c, 'long')]).filter((x) => x !== null)),
       });
       /** the first line of a cell, from a place on, that stands for this person and that nobody holds @param {string} f @param {string} k @param {number} from @param {Rec} fills @param {Rec | null} aim */
@@ -226,26 +231,26 @@ export function wantsThatFit(s, cards, facts) {
           const k = kindOnTie(t, card);
           if (!other || !k) continue;
           const got = firstOf('TIES', k, 0, { other: text(other.name) }, { kind: 'npc', id: String(other.id) });
-          if (got && !Object.entries(GOAL_LINE_NOT_ON_TIES).some(([line, on]) => patternOf(line).re.test(got.said) && at(on, String(t.type))?.includes(String(t.strength)))) return got;
+          if (got && !Object.entries(GOAL_LINE_NOT_ON_TIES).some(([line, on]) => patternOf(line).re.test(got.said) && /** @type {ReadonlyArray<string>} */ (at(on, String(t.type)) ?? []).includes(String(t.strength)))) return got;
         }
         return null;
       };
       const ofSelf = () => {
-        const p = card.personality ?? {};
-        const cluster = [p.flaw, p.dominant, p.modifier].flatMap(traitWords).map((w) => at(PERSONALITY_CLUSTER_OF, String(w))).find((c) => c && !GOAL_SECRET_REFUSED_CLUSTERS.includes(c)) ?? 'caution';
+        const p = rec(card.personality);
+        const cluster = [p.flaw, p.dominant, p.modifier].flatMap(traitWords).map((w) => text(at(PERSONALITY_CLUSTER_OF, String(w)))).find((c) => c && !GOAL_SECRET_REFUSED_CLUSTERS.includes(c)) ?? 'caution';
         return firstOf('PERSONALITY', cluster, 0, {}, null) ?? firstOf('PERSONALITY', 'caution', 0, {}, null);
       };
       // a want of a debt told from the wrong end is the same line of the other end's list; every other gives way to the next of its own, then to
       // one of the person's ties or their own nature, whichever their other want is not of
       const otherEnd = family === 'TIES' && (kind === 'debtor' || kind === 'creditor') && stands(card, family, kind === 'debtor' ? 'creditor' : 'debtor', '', target) ? (kind === 'debtor' ? 'creditor' : 'debtor') : null;
-      const beside = text((next ?? goal).intent?.[v === 'short' ? 'long' : 'short']?.family);
+      const beside = text(rec(rec((next ?? goal).intent)[v === 'short' ? 'long' : 'short']).family);
       const own = otherEnd ? firstOf(family, otherEnd, here, fill, target) : firstOf(family, kind, here + 1, fill, target);
       const got = own ?? (beside === 'PERSONALITY' ? ofTies() ?? ofSelf() : ofSelf() ?? ofTies());
       if (!got) continue;
       taken.said.add(got.said);
       taken.lines.add(got.line);
       const base = /** @type {Rec} */ (next ?? goal);
-      next = { ...base, [v]: got.said, intent: { ...base.intent, [v]: { ...intent, family: got.family, kind: got.kind, key: at(KEY_OF_WANT, got.family, got.kind) ?? intent.key, target: got.target } } };
+      next = { ...base, [v]: got.said, intent: { ...rec(base.intent), [v]: { ...intent, family: got.family, kind: got.kind, key: at(KEY_OF_WANT, got.family, got.kind) ?? intent.key, target: got.target } } };
     }
     return next ? { ...card, goal: next } : card;
   });

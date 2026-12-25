@@ -2436,7 +2436,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${s.name} holds the tax rolls as security for the settlement's loans, and ${s.name}'s clerks count every levy ${r.name} raises.`, colour: true, asks: 'purse' },
       { line: (r, s) =>
-        `${r.name} owes ${s.name} more than the settlement collects in two years of taxes. ${s.name} is paid first, every quarter.`, colour: true, asks: 'purse', twin: (r, s) => `${r.name} owes ${s.name} more than ${r.name} earns in two years. ${s.name} is paid first, every quarter.` },
+        `${r.name} owes ${s.name} more than the settlement collects in two years of taxes. ${s.name} is paid first, every quarter.`, colour: true, asks: 'purse', twin: (r, s) => `${r.name} owes ${s.name} more than ${r.name} earns in two years. ${s.name} is paid before anyone else.` },
       { line: (r, s) =>
         `The council meets in ${r.name}'s chamber, but the money is ${s.name}'s. ${r.name} decides nothing that ${s.name} has not agreed to.`, needs: ["institution: bank","ruling body"], excludes: ["ruler: lord","ruler: occupier"], asks: 'purse', votes: 'r' }, // COHERENCE-POWERS-2: no counting-house where the town has no bank
       { line: (r, s) => `${r.name} holds office on ${s.name}'s credit. Every new loan comes with one more condition.`, colour: true, asks: 'purse', twin: (r, s) => `${r.name} lives on ${s.name}'s credit. Every new loan comes with one more condition.` }, // BAR4-PEOPLE (C37293, WEAK): the government's card holds an office, not always the seat (20 of 21 printings on the 720)
