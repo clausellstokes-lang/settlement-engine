@@ -23,7 +23,7 @@
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3228,
+    "variants": 3227,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
@@ -4319,7 +4319,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 8,
+      "variants": 7,
       "grammars": 1,
       "predicate": [
         {
@@ -56442,7 +56442,7 @@
         "DS-DEF-4 :: structure semi-organized",
         "DS-DEF-4 :: structure diffuse"
       ],
-      "variants": 18,
+      "variants": 17,
       "grammars": 5,
       "blocks": [
         "DS-DEF-4"
@@ -68277,7 +68277,7 @@
         "key (via CRIMINAL_STRUCTURE_POOL in defenseStateProse.js)"
       ],
       "readingFunction": "CRIMINAL_STRUCTURE_POOL",
-      "count": "8 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "7 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",

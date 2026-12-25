@@ -61,7 +61,7 @@ Numbered on from ../slips/STATE-defence.md.
 63. "One criminal ring decides what crime is allowed here. Its rules are predictable and it can be bargained with; it lives on protection money." Defence, criminal structure.
 64. "A few people here deal in stolen or forbidden goods. They hold no ground, and nobody rules them." The same.
 65. Taken back before it was ever printed.
-66. "A few people at {settlement} make a living from crime, and they hold no ground of their own." The same.
+66. Taken back: a crime pool takes no new line (tests/lint/samenessHideable.walker.test.js), and sentence 64 says it.
 67. "{settlement} is well defended on the land side. No warship guards the water." Defence, the posture.
 68. "There is a real danger now for {settlement}'s works to meet, and nobody is set to man them." Defence, Beasts and monsters.
 69. "An army that came by land would pay dearly for {settlement}'s walls, and paid soldiers stand on them." Defence, Invasion and war.
@@ -89,9 +89,36 @@ Numbered on from ../slips/STATE-defence.md.
 91. "They get past the port officials with bribes, or when the shift changes." The same.
 92. "There are no gates, and they know how to slip past the toll." The same.
 
+## What is left, and why
+
+- Criminal opportunity can read Elevated beside "there is little crime". A gang's house or a ring gives the chance; the line speaks of what is done.
+- The marks, the stored food and the key of the loose structure stay as they are, by the order.
+- The loose structure's note of sentence 64 prints only where a criminal house stands and no power among criminals; elsewhere the power's own note prints. A test of its own holds it, for the sweep has no such place.
+
+## What is red and why
+
+Every test file that names a touched file was run on the lane and on the start commit in a second worktree, and the failing names were laid side by side. No name is red here
+that is not red there. Some old reds count other figures now, because lines were added.
+
+Recorded surfaces that move by the cured words, red before this round and not recorded again: tests/property/espionageDormancyFence.test.js (the driven corpus),
+tests/ui/safetyReaderBytes.test.jsx, tests/data/dossierStateProseProjection.contract.test.js, and the counts of composeStateProse, stateProseKernel, proseComposed,
+proseEntryContradiction, proseMoveGrammar, proseWaveGate, proseWiringCensus and proseCorpusBytes. tests/property/espionageRiderDormancyFence.test.js is green, its number unmoved.
+
+Set to the new truth, each with its reason in the line: the units of WALLED-STRAINED (proseWaveGate), one line of the trailing class (proseEntryContradiction), this lane's own rows of
+tests/lint/samenessHideable.houseReadings.json. The two rows of QUARANTINE ACTIVE 5 in that list were owed before this lane and are left to their lane.
+
+Closed registers, not edited. What this round moves in them, for the chair:
+
+- tests/lint/presumptionClasses.register.json. New: defenceTruths.js, the court of law; guardLineUnderTheLaw.js, "The militia keeps the peace."; defenceLineDisqualifiers.js, three
+  openings of lines it strikes; threatAssessment.js, the line of who hears cases. Each is said only where the fact was read.
+- presumedThings, the register and its widened twin. New: defenceTruths.js, four; guardLineUnderTheLaw.js, five; defenceLineDisqualifiers.js, five; threatAssessment.js, three; safetyProfile.js,
+  the walls. The openings in defenceLineDisqualifiers.js name a line to strike and are never printed.
+- The pool table of tests/lint/poolDominance.walker.test.js and the hand list of samenessHideable: the pools SAFE_COURT and SAFE_WALLS have no row, as SAFE_RISK and SAFE_FORCE have none.
+- The tuning register: the dependents of LINES_WITHIN and MOST_ANSWERS. No value moved.
+
 ## What is next
 
-The failing names of the touched files' tests against the start commit, the settlements printed once more, and the build.
+Nothing of the order is open on this lane.
 
 ## How to run the proof again
 

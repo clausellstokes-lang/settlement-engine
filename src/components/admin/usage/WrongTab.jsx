@@ -1,21 +1,11 @@
-/** WrongTab.jsx - errors, failed and refused actions, speed, events lost. */
-import { useState } from 'react';
-import Button from '../../primitives/Button.jsx';
+/** WrongTab.jsx - the settlements that broke, errors, failed and refused actions, speed, events lost. */
 import { BORDER, FS, INK, SP, sans } from '../../theme.js';
 import { useReport } from './UsageData.jsx';
 import UsageTable from './UsageTable.jsx';
-import ErrorAlert from './ErrorAlert.jsx';
+import BrokenSettlements from './BrokenSettlements.jsx';
+import CopyButton from './CopyButton.jsx';
 import { FEW_NAME, isFew, actionName, badShare, fmtMs, fmtShare, fmtWhen, list, pageName, reasonName, share, speedName, fmtInt } from './usageMath.js';
 import { BY_VISITS } from './notes.js';
-
-/** @param {{ text: string }} props */
-function CopyButton({ text }) {
-  const [said, setSaid] = useState('Copy');
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(text); setSaid('Copied'); } catch { setSaid('Not copied. Try again.'); }
-  };
-  return <Button variant="secondary" size="sm" onClick={copy}>{said}</Button>;
-}
 
 /** @param {{ row: Record<string, any> }} props */
 function ErrorDetail({ row }) {
@@ -44,7 +34,7 @@ export default function WrongTab() {
   const reasons = actions.rows.flatMap((r) => list(r.reasons).map((x) => ({ action: r.action, reason: x.reason, n: x.n, tries: r.tries })));
   return (
     <div>
-      <ErrorAlert />
+      <BrokenSettlements />
       <UsageTable id="errors" heading="Errors" {...errors} sort={{ key: 'n', down: true }} rowKey={(r) => String(r.signature)} detail={(r) => <ErrorDetail row={r} />}
         note={`Press a message for its details. Crash reports are kept 30 days. ${BY_VISITS}`}
         columns={[

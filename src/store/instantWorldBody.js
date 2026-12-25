@@ -35,6 +35,7 @@ import {
   persistCampaignState,
   newCampaignId,
 } from './campaignSliceShared.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 
 // NOTE: no dedicated analytics event is emitted here — a NEW EVENTS name is an
 // eager string on the first-paint-imported registry, and the zero-eager pin has
@@ -210,6 +211,7 @@ export async function runInstantWorld({
       assertSessionCurrent();
     }
   } catch (err) {
+    tellBroken('forge.run', err, null, ['realm']);
     if (err?.code === 'auth_session_changed') {
       // Old-owner rows cannot be deleted with the replacement credentials.
       // Preserve the new account and report the durable rows left in the old one.

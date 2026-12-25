@@ -6,6 +6,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, saveTownEdit, cancelTownEdit, selectTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 import { institutionChoices } from '../../domain/townEdit/institutionChoices.js';
 import { crisisChoices } from '../../domain/townEdit/crisisChoices.js';
 import { goodChoices } from '../../domain/townEdit/goodFit.js';
@@ -286,12 +287,16 @@ function AddingPage({ kind, saveId, onClose }) {
     if (working || saving || !count) return;
     setSaving(true);
     setSaveFault(null);
-    const result = await saveTownEdit(get, set);
-    setSaving(false);
-    if (!result.ok) { setSaveFault(result.code); return; }
-    clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) }); countPicked(base, chosen.map((c) => c.change)); measureSaved(get(), saveId);
-    closedRef.current = true;
-    onClose();
+    try {
+      const result = await saveTownEdit(get, set);
+      if (!result.ok) { setSaveFault(result.code); return; }
+      clearGuard.current();
+      closedRef.current = true;
+      onClose();
+      usedTool('town_page', 'save', { part: townPageCode(kind) }); countPicked(base, chosen.map((c) => c.change)); measureSaved(get(), saveId);
+    } catch (error) {
+      setSaveFault('save_failed'); tellBroken('edit.page', error, base?._seed);
+    } finally { setSaving(false); }
   };
   const onCancel = () => { usedTool('town_page', 'cancel', { part: townPageCode(kind) }); if (count) setAsking(() => close); else close(); };
 

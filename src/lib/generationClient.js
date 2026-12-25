@@ -229,7 +229,7 @@ export async function runGeneration(request, {
       if (packet.kind === GENERATION_ERROR_KIND) {
         return fail(Object.assign(
           new Error(packet.message || 'The generation failed.'),
-          { code: packet.code, stepId: packet.stepId ?? null, workerStack: packet.stack ?? null },
+          { code: packet.code, stepId: packet.stepId ?? null, workerStack: packet.stack ?? null, ...(packet.stack ? { stack: packet.stack } : null) },
         ));
       }
     };

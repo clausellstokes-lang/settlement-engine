@@ -10,7 +10,7 @@ import { deskFactsOf } from '../../../src/domain/facts/factsAnswered.js';
 import { casesHeardHere, comesByWater, courtOfLaw, courtSaidByItsName, judgesByNameOf, musterThins, openHarbour, smallDealingOnly, someoneArmed, tollTakenHere, whyPassedBy } from '../../../src/domain/display/defenceTruths.js';
 import { gatesAndTheWater, guardLineUnderTheLaw, safetyLineAsPrinted } from '../../../src/domain/display/guardLineUnderTheLaw.js';
 import { crimeDescShown } from '../../../src/domain/display/crimeKindsShown.js';
-import { deriveSupportingCapabilities, deriveDefenseReadiness } from '../../../src/domain/display/defenseDisplay.js';
+import { SMALL_DEALING_NOTE, deriveCriminalStructure, deriveSupportingCapabilities, deriveDefenseReadiness } from '../../../src/domain/display/defenseDisplay.js';
 import { foundationRowsShown } from '../../../src/domain/display/foundationRowsShown.js';
 import { DEFENCE_LINE_DISQUALIFIERS } from '../../../src/domain/display/stateProse/defenceLineDisqualifiers.js';
 import { DOSSIER_STATE_PROSE_DEFENSE } from '../../../src/data/dossierStateProse/defense.generated.js';
@@ -24,7 +24,7 @@ const SAYS = {
   'a court, or a court of another kind': [/\bcourts?\b(?!yard)|judge|magistrat/i, (r) => casesHeardHere(r) || defenseFactsOf(r).hasCourt || courtOfLaw('There is no court here.', r) === 'There is no court of law here.'],
   'walls or a keep': [/\bwalls?\b|rampart|palisade|castle|citadel|stronghold|hillfort/i, (r) => defenseFactsOf(r).hasWalls],
   'people under arms': [/garrison|barrack|warband|retinue|warrior|militia|levy/i, (r) => someoneArmed(r)],
-  'a house for the sick': [/hospital|healing|infirm/i, (r) => { const f = defenseFactsOf(r); return f.hasHospital || f.hasHealer; }],
+  'somewhere to treat the sick': [/hospital|healing|infirm/i, (r) => { const f = defenseFactsOf(r); return f.hasHospital || f.hasHealer; }],
   'a temple': [/^(?!access to\b).*(?:temple|shrine|prayer hall|sacred enclosure)s?$/i, (r) => deskFactsOf(r).sacredHouse === true],
 };
 
@@ -73,6 +73,8 @@ describe('the reasons, the way in and the force', () => {
   test('2: a few dealers are no gang, and a street gang is one', () => {
     const crime = { powerStructure: { factions: [{ faction: 'Organized Crime', category: 'criminal', power: 3 }] } };
     expect([smallDealingOnly(place(['Pawnbroker'], crime)), smallDealingOnly(place(['Street gang'], crime))]).toEqual([true, false]);
+    expect(deriveCriminalStructure(place(['Gambling den']))?.note).toBe(SMALL_DEALING_NOTE); // no power among criminals, and no gang
+    expect(deriveCriminalStructure(place(['Street gang']))?.note).not.toBe(SMALL_DEALING_NOTE);
   });
 });
 

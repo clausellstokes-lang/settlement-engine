@@ -81,7 +81,8 @@ export const crimeDescShown = (desc, settlement) => /** @type {T} */ (isMakersWo
 function smugglersComeIn(desc, settlement) {
   if (typeof desc !== 'string') return desc;
   /** @type {string} */ let out = desc;
-  if (/through the port\./.test(out)) out = out.replace(/ They get past the gates(?: and walls)? by bribing officials, by hidden ways in, or when the shift changes\./, ' They get past the port officials with bribes, or when the shift changes.');
+  const byShip = !/ overland\./.test(out); // the forge says one or the other
+  if (byShip) out = out.replace(/ They get past the gates(?: and walls)? by bribing officials, by hidden ways in, or when the shift changes\./, ' They get past the port officials with bribes, or when the shift changes.');
   if (/There are no gates, so goods come and go easily\./.test(out) && tollTakenHere(settlement)) out = out.replace('There are no gates, so goods come and go easily.', 'There are no gates, and they know how to slip past the toll.');
   if (/Those who keep order have trouble telling them from residents\./.test(out) && !orderForceOf(settlement).kept) out = out.replace('Those who keep order have trouble telling them from residents.', 'It is hard to tell them from residents.');
   return /** @type {T} */ (/** @type {unknown} */ (out));

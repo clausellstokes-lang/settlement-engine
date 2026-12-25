@@ -6,7 +6,7 @@
  * implementation into the initial dossier chunk.
  */
 
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { useStore } from '../../store/index.js';
 import { viewerCanAuthor } from '../../lib/viewerAuthority.js';
 

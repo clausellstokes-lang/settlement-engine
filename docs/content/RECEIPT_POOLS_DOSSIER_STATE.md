@@ -3400,7 +3400,6 @@ the leash is the state, not a fate.
 5. `[unfolding · tier: ≥ village · rival rings · crisis: occupied]` The crews at {settlement} that would fight over the streets keep out of sight under the occupation, and their quarrel waits.
 6. `[unfolding · tier: ≥ village · rival rings · no crisis: occupied · law: surplus]` More than one crew works {settlement}, but the town's law is heavier than any of them, and none of them can fight for the streets in the open.
 7. `[unfolding · tier: ≥ village · no rival rings · crime: ≤ semi-organized]` No one boss runs the crime at {settlement}. Whoever works a route keeps it.
-8. `[street]` A few people at {settlement} make a living from crime, and they hold no ground of their own.
 
 **structure `diffuse`** {colour}
 1. `[ledger · no crime wave]` Crime at {settlement} is fences, bandits and small operators working for themselves, with nobody in charge to threaten or buy off.

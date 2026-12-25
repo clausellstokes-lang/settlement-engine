@@ -22,6 +22,7 @@ import { addressAt, holdsSide, rowOfSave, stillHeld, viewerOf } from '../../stor
 import { RENAME_STEP, renameSaveCheck } from '../townPages/renameHides.js';
 import { carryHides, hidesAsCards } from '../townPages/carryHides.js';
 import { closeCardEyes, moveRowHalf } from '../editKit/editKitState.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 
 /** @typedef {import('../../store/lastChange.js').Half} Half */
 /** @typedef {import('../../store/lastChange.js').Side} Side */
@@ -60,7 +61,7 @@ async function layRecord(get, set, row, half, to, overrides) {
       await closeCardEyes(row.id, /** @type {string[]} */ (record.hides), now?.gallery_member_overrides ?? null,
         { takeBack: false, onAnswer: (answer) => { get().updateSavedSettlement?.(row.id, { gallery_member_overrides: answer }); } });
       return true;
-    } catch { /* a card that cannot be hidden again does not come back */ }
+    } catch (error) { tellBroken('edit.undo', error, row.settlement?._seed); /* a card that cannot be hidden again does not come back */ }
   }
   await writeSavedRecord(get, set, rowOfSave(get(), row.id) || row, record[otherOf(to)]);
   return false;
@@ -83,7 +84,8 @@ async function layNotes(get, row, half, to) {
   try {
     await get().updateDossierNotes(row.id, /** @type {import('../../store/lastChange.js').NotesHalf} */ (half)[to]);
     return true;
-  } catch {
+  } catch (error) {
+    tellBroken('edit.undo', error, row.settlement?._seed);
     withdrawSaveUpdate(row.id, { aiData: {} }, earlier);
     get().updateSavedSettlement?.(row.id, { aiData: row.aiData });
     return false;
@@ -139,7 +141,8 @@ async function lay(get, set, saveId, half, to, overrides) {
       case 'name': return await layName(get, set, row, half, to);
       default: return await layNotes(get, row, half, to);
     }
-  } catch {
+  } catch (error) {
+    tellBroken('edit.undo', error, row?.settlement?._seed);
     return false;
   }
 }

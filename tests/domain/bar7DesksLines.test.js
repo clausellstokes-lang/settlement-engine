@@ -249,7 +249,7 @@ describe('item 6 · the turf war declares the rings it asserts (the new atom `ri
   // was four: "three twins"); its second reader proved the per-town claim holds with five (exactly one of v3 to v7 stands
   // in each town of the key). The set is held by its vids, not by a count of whatever sits at vid ≥ 3.
   test('exactly one of the line and its four twins stands in each village or larger town keyed semi-organised', () => {
-    const five = DEF.filter((x) => x.block === 'DS-DEF-4' && x.pool === 'structure semi-organized' && x.v.vid >= 3 && x.v.vid !== 8); // v8 (ROUND 1 (2026-12-25)): a few dealers and no ring, no twin of the turf war
+    const five = DEF.filter((x) => x.block === 'DS-DEF-4' && x.pool === 'structure semi-organized' && x.v.vid >= 3);
     expect(five.map((x) => x.v.vid)).toEqual([3, 4, 5, 6, 7]);
     expectNoSeedFailures(collectSeedFailures(THIRTY, (seed) => {
       const s = town(seed);

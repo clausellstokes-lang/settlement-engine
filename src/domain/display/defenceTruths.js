@@ -15,7 +15,7 @@ import { tradeRouteOf } from '../facts/terrain.js';
 import { atomHolds } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
 import { orderForceOf } from '../facts/orderForce.js';
-import { criminalStructureKeyOf } from '../facts/criminalStructureKey.js';
+import { criminalStructureKeyOf, decidesOnCrime } from '../facts/criminalStructureKey.js';
 import { rivalRingsOf } from '../corruption.js';
 import { weighedRecord } from '../seat/governmentRecord.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js';
@@ -146,14 +146,19 @@ const HOLDS_GROUND = /\bgangs?\b|smuggl|thieves|criminal factions|underground|sy
 export function smallDealingOnly(r) {
   if (criminalStructureKeyOf(r) !== 'semi-organized') return false;
   const seats = weighedRecord(r)?.powerStructure?.factions || [];
-  return !standing(r).some((n) => HOLDS_GROUND.test(n)) && !rivalRingsOf(seats, r?.institutions)
-    && !seats.some((/** @type {{ category?: unknown, power?: unknown } | null | undefined} */ f) => f?.category === 'criminal' && Number(f?.power) >= 5);
+  return !standing(r).some((n) => HOLDS_GROUND.test(n)) && !rivalRingsOf(seats, liveInstitutions(r))
+    && !seats.some(decidesOnCrime);
 }
 
 // ── 3: THE WAY IN BY WATER ──
-const WATERFRONT = /\bport\b|harbou?r|\bdocks?\b|\bquays?\b|wharf|shipyard|landing/i;
+/** The two houses at the water that the institutions' home does not count among the docks. */
+const AT_THE_WATER = /shipyard|landing/i;
+const BY_WATER = Object.freeze(['route: port', 'route: river', 'institution: docks']);
 /** Whether people and goods can come by water: the trade comes by a river or the sea, or a waterfront house stands. @param {Rec} r @returns {boolean} */
-export const comesByWater = (r) => ['port', 'river'].includes(tradeRouteOf(r)) || standing(r).some((n) => WATERFRONT.test(n));
+export function comesByWater(r) {
+  if (BY_WATER.some((atom) => holds(r, atom))) return true;
+  return standing(r).some((n) => AT_THE_WATER.test(n));
+}
 /** Whether the page says that any ship can sail in: a sea port with no ships of war (the Naval row's "Port only"). @param {Rec} r @returns {boolean} */
 export function openHarbour(r) {
   const f = r?.economicState?.compound?.inst;
