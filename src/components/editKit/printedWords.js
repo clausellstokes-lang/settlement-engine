@@ -5,6 +5,7 @@ import { tensionDescriptionShown } from '../../domain/display/tensionDescription
 import { tieLineShown } from '../../domain/display/tieLineShown.js';
 import { deriveGuardAssessment, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
 import { safetyLineSaidOnce } from '../../domain/display/guardLineUnderTheLaw.js';
+import { crimeDescShown } from '../../domain/display/crimeKindsShown.js';
 import { incomeDescShown } from '../../domain/display/economicsCrisisMarks.js';
 import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
 import { collectPlotHooksShown } from '../../domain/dossier/storedHookShown.js';
@@ -31,7 +32,7 @@ const SAID = Object.freeze({
   'powerTie.narrative': (words, _part, s) => churchLineShown(tieLineShown(words), s),
   'guard.guardEffectivenessDesc': (_words, _part, s) => deriveGuardAssessment(s, { audience: 'owner' }),
   'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }),
-  'crimePattern.desc': (words, _part, s) => churchLineShown(words, s),
+  'crimePattern.desc': (words, _part, s) => churchLineShown(crimeDescShown(words, s), s),
   'person.activeConstraint': (words, _part, s) => constraintShown(words, s),
   'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf),
 });
