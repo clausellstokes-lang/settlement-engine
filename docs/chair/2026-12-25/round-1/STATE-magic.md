@@ -20,6 +20,21 @@ arrival scene takes the next line of its own table.
 Refuted members: the dream houses and the mooring towers of airships are houses of magic themselves, so the house is the ground of its own
 line (class 4). src/data/defenceWeights.js line 104 is a note on a weight and prints nowhere.
 
+Members the list had missed, cured with their class:
+- 1: a wizard, a guild's head or the keeper of any house of magic had "a gift for magic that they have always hidden"; the next secret of
+  the same list takes its place (domain/people/linesThatFit.js, one row; the file belongs to the people's list).
+- 1: a golem's workshop and a circle that carries people kept the wards beside a mage: the mage is named.
+- 2: "Spellcasting now requires a licence" stood where nobody governs magic: the effect of an old quarrel is told as past (historyBesideItself.js).
+- 4: "Magic is practised at home, or by people who travel" stood beside "Nobody here works arcane magic" (outlookShown.js).
+- 4: "Nobody here works arcane magic" stood beside enchantment and forgery by magic under Services (magicProvisionShown.js, magicSpokenOfHere).
+- 3: a scene saved before says "the air prickles" where little magic is at hand: at the print that line gives way to another of its own
+  table (arrivalSceneShown.js, read by the page, the summary, the print and the editing page).
+- The page and the print now say a kind of crime through one reader (crimeKindsShown.js, crimeLineShown).
+
+Left, with the reason:
+- "The arcane orders are present" on the clergy's card where nobody works magic: it names the power of the arcane that the record holds, and
+  the words of a power's card are the list of power's (generators/power/factionStanding.js).
+
 ## New sentences
 
 1. "Magic is sold on the quiet: false faces, scrying and curses. Nobody will say who works it." [crimeOfMagic.js; Defence and its print]
@@ -29,6 +44,9 @@ line (class 4). src/data/defenceWeights.js line 104 is a note on a weight and pr
 5. "Whoever works magic at {settlement} counts among its defenders, though nobody is bound to stay." [DS-DEF-5, ARCANE: practitioners 2]
 6. "Magic is a trained trade at {settlement}, which few towns its size can afford." [DS-GEN-17, LETTERED 1]
 7. "Somebody works magic, and it makes 15% or more of the food or of the income, or it is the only healing here." [the Compendium, Reliance on magic, Integral; the figure is read]
+
+8. "After it, nobody could cast spells here without a licence" [History, a lasting effect; historyBesideItself.js]
+9. "Magic runs strong here, but a {size} is too small for an arcane house, and nobody lives by it." [Outlook; outlookShown.js]
 
 ## How to run the proof again
 

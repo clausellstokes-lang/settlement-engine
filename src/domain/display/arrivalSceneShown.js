@@ -1,0 +1,24 @@
+/**
+ * domain/display/arrivalSceneShown.js: THE ARRIVAL SCENE AS PRINTED. The scene is written once, at the birth, and stored. A settlement
+ * saved before the scene asked how much magic is at hand (`magicAtHand.js`) can hold a line of plenty where little is: there that one
+ * line gives way to the plainest of its own table (`data/arrivalProse.js`, the arcane sense). Every other line, and a scene the maker
+ * wrote, prints as it is. The record is not touched.
+ *
+ * Pure: no randomness, no clock, no write.
+ *
+ * @enforced-by tests/domain/coherence/round1Magic.test.js
+ */
+import { churchLineShown } from './churchLinesElsewhere.js';
+import { isMakersWords } from './makersWords.js';
+import { magicAtHandOf } from '../magicAtHand.js';
+
+/** The arrival lines that say magic is everywhere; each is the start of a sentence of the arcane sense. */
+const PLENTY_OF_MAGIC = /So much spellwork is done here that the air prickles\.|People in the lanes of [^.]+ talk about spells as plainly as about the weather\.|Magic is a trade in [^.:]+ like any other: signs offer enchanting and identification by the hour\./;
+const PLAINER = 'Sigils are scratched into door frames here and there. Some of them work.';
+
+/** @param {unknown} scene the stored scene @param {unknown} settlement @returns {unknown} */
+export function arrivalSceneShown(scene, settlement) {
+  const plain = typeof scene === 'string' && PLENTY_OF_MAGIC.test(scene) && !isMakersWords(/** @type {never} */ (settlement), scene) && magicAtHandOf(settlement) !== 'plenty'
+    ? scene.replace(PLENTY_OF_MAGIC, PLAINER) : scene;
+  return churchLineShown(plain, /** @type {never} */ (settlement));
+}

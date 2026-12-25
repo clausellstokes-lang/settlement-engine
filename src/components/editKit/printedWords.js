@@ -1,6 +1,6 @@
 import { partAt, partFields } from '../../domain/editKit/partFields.js';
 import { hookPlace } from '../../domain/editKit/hookSlots.js';
-import { churchLineShown, constraintShown } from '../../domain/display/churchLinesElsewhere.js';
+import { churchLineShown, constraintShown } from '../../domain/display/churchLinesElsewhere.js'; import { arrivalSceneShown } from '../../domain/display/arrivalSceneShown.js'; import { crimeLineShown } from '../../domain/display/crimeKindsShown.js';
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js';
 import { tieLineShown } from '../../domain/display/tieLineShown.js';
 import { deriveGuardAssessment, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
@@ -22,7 +22,7 @@ import { withPeopleShown } from '../../domain/people/linesThatFit.js';
 
 /** How each kind's page prints a field; a field not named here is printed as the record keeps it. @type {Readonly<Record<string, (words: string, part: any, record: any) => unknown>>} */
 const SAID = Object.freeze({
-  'arrival.arrivalScene': (words, _part, s) => churchLineShown(words, s),
+  'arrival.arrivalScene': (words, _part, s) => arrivalSceneShown(words, s),
   'tension.description': (_words, part, s) => tensionDescriptionShown(s, part),
   'tie.description': (words, _part, s) => churchLineShown(words, s),
   'tie.tension': (words, _part, s) => churchLineShown(words, s),
@@ -31,7 +31,7 @@ const SAID = Object.freeze({
   'powerTie.narrative': (words, _part, s) => churchLineShown(tieLineShown(words), s),
   'guard.guardEffectivenessDesc': (_words, _part, s) => deriveGuardAssessment(s, { audience: 'owner' }),
   'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }),
-  'crimePattern.desc': (words, _part, s) => churchLineShown(words, s),
+  'crimePattern.desc': (words, _part, s) => crimeLineShown(words, s),
   'person.activeConstraint': (words, _part, s) => constraintShown(words, s),
   'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf),
 });

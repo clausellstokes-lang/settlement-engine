@@ -58,6 +58,8 @@ const NEWCOMERS_LONG_HERE = Object.freeze({
 export function effectBeside(line, event) {
   // slip 52: the event says that its outcome decides who holds the iron
   if (line === 'The papers still do not agree on who holds the rights to the iron') return 'Some old papers still name the losing side as the owner of the iron';
+  // round 1, magic: the law on magic of today is said by the Magic page, by who works it and who governs; this tells of the one the quarrel left
+  if (line === 'Spellcasting now requires a licence from the local authority') return 'After it, nobody could cast spells here without a licence';
   return years(event.yearsAgo) > LAST_CENTURY && Object.hasOwn(NEWCOMERS_LONG_HERE, line) ? NEWCOMERS_LONG_HERE[line] : line;
 }
 

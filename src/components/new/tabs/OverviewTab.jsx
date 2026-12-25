@@ -30,7 +30,7 @@ import {PROSPERITY_COLORS} from '../tabConstants';
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
 import { SYSTEMS_HEALTH_ROWS, scoreWordOf } from '../../../domain/display/systemsHealthShown.js';
-import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js';
+import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js'; import { arrivalSceneShown } from '../../../domain/display/arrivalSceneShown.js';
 import { magicMeasuresApartLine } from '../../../domain/display/magicMeasuresApart.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
 import { foodWordShown } from '../../../domain/display/foodWordShown.js';
@@ -323,7 +323,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <section className="lk-block" data-testid="overview-place">
           <SectionHead id="overview-place">{<>{headIn('Arrival scene', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="Arrival scene" spoken="the arrival scene" eyeAddress="block:overview.arrival" eyeSpoken="the arrival scene" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
           {stands(ARRIVAL, ['arrivalScene'])&&<div className="lk-prose">
-            <p className={/^[A-Za-z]\s/.test(writtenFor(r, 'arrivalScene') ?? r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{writtenFor(r, 'arrivalScene') ?? thorpePrinted(churchLineShown(r.arrivalScene, r))}</FieldWords></p>
+            <p className={/^[A-Za-z]\s/.test(writtenFor(r, 'arrivalScene') ?? r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{writtenFor(r, 'arrivalScene') ?? thorpePrinted(arrivalSceneShown(r.arrivalScene, r))}</FieldWords></p>
           </div>}
         </section>
       )}

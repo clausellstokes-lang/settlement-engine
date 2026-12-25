@@ -13,6 +13,9 @@ import { institutionDescShown } from '../../../src/domain/display/institutionDes
 import { defenseForcesProse, defenseMagicDependencyProse } from '../../../src/domain/display/stateProse/defenseStateProse.js';
 import { institutionsPoolKey } from '../../../src/domain/display/stateProse/generalStateProse.js';
 import { deriveDailyLife } from '../../../src/domain/dailyLife.js';
+import { withHistoryShown } from '../../../src/domain/display/historyShown.js';
+import { withPeopleShown } from '../../../src/domain/people/linesThatFit.js';
+import { outlookOf } from '../../../src/components/new/tabs/viabilityView.js';
 import { foodMagicShare, practisingInstitutions } from '../../../src/domain/magicReliance.js';
 import { liveInstitutions } from '../../../src/domain/institutions/institutionRoster.js';
 
@@ -56,6 +59,8 @@ function pagesOf(s) {
     forces: PICKS.flatMap((p) => sentencesOf(defenseForcesProse(own(p), { seed: p }))).join('\n'),
     leans: PICKS.flatMap((p) => sentencesOf(defenseMagicDependencyProse(own(p), { seed: p }))).join('\n'),
     outsider: PICKS.map((p) => deriveDailyLife(own(p)).slots.outsider_impressions?.text || '').join('\n'),
+    history: JSON.stringify(withHistoryShown(s).history?.historicalEvents ?? []),
+    outlook: JSON.stringify(outlookOf(s, s.economicViability || {}, false)),
     descs: s.institutions.map((/** @type {any} */ i) => institutionDescShown(i, s, { audience: 'owner' })).join('\n'),
     services: Object.values(s.availableServices || {}).flat().map((/** @type {any} */ r) => `${r?.name} ${r?.desc}`).join('\n'),
   };
@@ -99,6 +104,18 @@ describe('who governs magic', () => {
     const small = (/** @type {any} */ p) => p.works && ['thorp', 'hamlet'].includes(p.s.tier) && !p.houses.length && NOBODY(p) && p.word('availability') !== 'absent';
     expect(PAGES.filter(small).length).toBeGreaterThan(5);
     expect(failing((p) => p.word('institutionalControl') !== 'None' || /forbidden|restricted|regulated/i.test(p.word('legality')), small)).toEqual([]);
+  });
+});
+
+describe('the pages beside the Magic page', () => {
+  test('nobody practises magic at home where nobody works it', () => {
+    expect(failing((p) => /Magic is practised at home/.test(p.outlook), NOBODY)).toEqual([]);
+  });
+  test('the law of an old quarrel over magic is told as past', () => {
+    expect(failing((p) => /Spellcasting now requires a licence/.test(p.history))).toEqual([]);
+  });
+  test('who lives by magic hides no gift for it', () => {
+    expect(failing((p) => withPeopleShown(p.s).npcs.some((/** @type {any} */ n) => /gift for magic that they have always hidden/.test(n.secret?.what ?? '') && (p.houses.includes(n.institution?.key) || /wizard/.test(n.role))))).toEqual([]);
   });
 });
 
