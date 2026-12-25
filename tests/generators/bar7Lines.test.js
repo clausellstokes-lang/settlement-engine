@@ -33,8 +33,10 @@ const TOWNS = Object.freeze({
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit) (A JUDGEMENT, AT ANOTHER SIZE): bar0-hamlet-calm-rand-42 and -28 lit name no plural cause ("Weak
   // defences keeps …" at the base), and no bar0-hamlet-calm-rand of 0..799 does; the two lowest of the sample's calm town family
   // that do are bar0-town-calm-rand-74 and -131 ("Weak defences are the reason."; 74 131 156 220 221 224 of 0..399)
-  'bar0-town-calm-rand-74': ['agree'],
-  'bar0-town-calm-rand-131': ['agree'],
+  // RE-KEYED 2026-12-25: bar0-town-calm-rand-74 -> -257 and -131 -> r2r-town-58, the forge moved on 2026-12-24 and 2026-12-25 and neither blames its defences now; -257 is the one of its
+  // family that does (of 400), r2r-town-58 the lowest r2r-town
+  'bar0-town-calm-rand-257': ['agree'],
+  'r2r-town-58': ['agree'],
 });
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';

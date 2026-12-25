@@ -16,11 +16,15 @@ import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { birthConfigWith } from '../helpers/bornUnderLawBefore.js';
 import * as leaf from '../../src/domain/display/incomeOrdinaryLines.js';
 import * as siblings from '../../src/generators/economy/incomeLineSiblings.js';
 import { importsAsPrinted, chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
 // RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): the lowest of the same family that holds the row's own rule: a livestock service row beside livestock on the critical imports bar0-town-calm-rand-46 -> 12 and bar0-city-wartime-rand-0 -> 12; the escort chain through a veteran's lodge alone bar0-town-calm-rand-47 -> 40 (30, the lowest, stands here already)
 
+/** RE-KEYED 2026-12-25: this city is born under the law before the goods account: a settlement with one reads what is bought in off its own marks, and there its smelter is
+ * short of iron ore, so the page's need is true (c2b45fb3c5: "A settlement saved before the account ... is read by its gap rows exactly as before") */
+const bornWith = birthConfigWith(['bar0-city-under_siege+famine-rand-45']);
 const RITES = /\brites keep the catch coming\b/;
 const BOUGHT = /^The fishery here is fished out; the fish sold now is salted and bought in\.$/;
 const SALTED = /\bsalt(?:ed)? fish\b/i;
@@ -36,7 +40,9 @@ const TOWNS = Object.freeze({
   'bar0-city-under_siege+famine-rand-27': ['imported'],
   'bar0-town-calm-rand-12': ['livestock'],
   // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest of the family that prints a livestock service row: 33 -> 0
-  'bar0-city-wartime-rand-12': ['livestock'],
+  // RE-KEYED 2026-12-25: bar0-city-wartime-rand-12 -> bar0-town-wartime-rand-54, the forge moved and 12 holds no fair now; the lowest town at war with a livestock service row
+  // beside livestock on the critical imports (the one such city of 200, -93, has a house marked short of livestock, so its need rightly stays)
+  'bar0-town-wartime-rand-54': ['livestock'],
   'bar0-town-calm-rand-40': ['hunt'], // C36003
   'bar0-town-calm-rand-30': ['hunt'],
 });
@@ -64,7 +70,7 @@ beforeAll(async () => {
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
   await boundary.loadGenerationLawPayloads();
-  for (const seed of Object.keys(TOWNS)) BORN.set(seed, generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} }));
+  for (const seed of Object.keys(TOWNS)) BORN.set(seed, generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...configOf(seed) }, seed), null, { seed, customContent: {} }));
 }, 600000);
 
 const seedsOf = (/** @type {string} */ rule) => Object.entries(TOWNS).filter(([, r]) => r.includes(rule)).map(([s]) => s);

@@ -46,11 +46,13 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the same town holds the claim on the merged tree, under new names, on another line of the pool
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the same exchanged tie, its two cards under their new names, another line of its pool
-  ['r2r-village-246', 'Years ago Del Samra daughter of Semeon did Berhan Zamada daughter of Tsaga Zaab a favour too large to repay', 'Years ago Berhan Zamada daughter of Tsaga Zaab did Del Samra daughter of Semeon a favour too large to repay'],
+  // RE-KEYED 2026-12-25: r2r-village-246 -> 443, the forge moved on 2026-12-24 and 2026-12-25 and the two of 246 owe each other nothing now; the next exchanged debt after 437 (437 443 728 of 900)
+  ['r2r-village-443', 'Merebodo Stahl nursed Behhilt Sigihelm through a winter fever', 'Behhilt Sigihelm nursed Merebodo Stahl through a winter fever'],
   // BAR3-CLOSE-SWEEP-A (2026-11-15): re-keyed at the joined line (98363cb84) where two declared cures meet: the places
   // branch's b7bf413a7 (H1, BAR3-PLACES-HANDBACK: "made worse by decisions taken by {faction}") rewords the famine secret,
   // the people branch's a2f332ec (P4) fills its {faction} slot with the power's sentence name; both show here
-  ['r2s-famine-village-2', 'decisions taken by Military/Guard', 'decisions taken by the Military'], // NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
+  // RE-KEYED 2026-12-25: r2s-famine-village-2 -> 3, the secret of 2 names the Manor now; the lowest whose secret names the Military (3 4 12 of 100)
+  ['r2s-famine-village-3', 'decisions taken by Military/Guard', 'decisions taken by the Military'], // NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
@@ -59,9 +61,11 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // r2r-village whose debt line the debtor's own secret agrees with (was Lofn Halfdarson and Thorstein Ljotsson)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-village-23 on the ties lane)
-  ['r2r-town-120', 'Indīvaraprabhā from Somagundi owes Devaprasāda son of Devasharman a great deal, and they have never spoken of it.'], // the debtor's own secret agrees
+  // RE-KEYED 2026-12-25: r2r-town-120 -> r2r-hamlet-163, the forge moved on 2026-12-24 and 2026-12-25 and the two of 120 are tied no more; the lowest that prints this line with a debtor whose own secret agrees
+  ['r2r-hamlet-163', 'Hadebert owes Josefine a great deal, and they have never spoken of it.'], // the debtor's own secret agrees
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the same town's one old debt, never exchanged
-  ['r2r-hamlet-32', 'Years ago Amandus son of Pistus did Appius Stertinius a favour too large to repay'], // the debtor's own secret agrees
+  // RE-KEYED 2026-12-25: r2r-hamlet-32 -> r2r-village-4, the two of 32 are kin now; the lowest that prints this line with a debtor whose own secret agrees
+  ['r2r-village-4', 'Years ago Ishọla Adigun did Idowu Ariyọ a favour too large to repay'], // the debtor's own secret agrees
   // BAR3-CLOSE-SWEEP-A (2026-11-15): the same famine secret in the places branch's b7bf413a7 words (H1), P4's sentence name
   ['r2r-village-24', 'decisions taken by the Elders'], // a name with no slash is its own sentence name; NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);
