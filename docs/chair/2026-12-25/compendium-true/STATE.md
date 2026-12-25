@@ -40,7 +40,7 @@ All 42 points, with their tests. The sentences are listed at the end, letter for
 - Tests: tests/domain/compendium/compendiumTrueLists.test.js (new) holds each figure and list to the code that decides it.
 
 ## Births
-60 settlements, six sizes, calm and in ten crises, 20 of them without magic, forged at the start commit and here and compared leaf by leaf:
+60 settlements, six sizes, calm and in ten crises, 12 of them without magic, forged at the start commit and here and compared leaf by leaf:
 two texts differ, both the Gambling district's in a metropolis without magic. Nothing else.
 
 ## The hidden Calamity page
