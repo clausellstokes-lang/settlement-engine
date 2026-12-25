@@ -718,8 +718,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // any settlement is saved) falls through to the campaign folders below
         // instead of seeing a "you have nothing" sample.
         <div style={{ marginTop:SP.xl }}>
-          {/* The reason, above the cards the reader clicked — FoundingWorlds' idiom, and
-              the only thing that was missing here when a fork came back null. */}
+          {/* The samples, each a "Visit" to its page in the Gallery: nothing is forged
+              here, so there is nothing to refuse. */}
           <SampleDashboard tier={authTier} />
         </div>
       ) : (filteredSaves.length === 0 && relatedSaves.length === 0 && shelfSaves.length > 0) ? (

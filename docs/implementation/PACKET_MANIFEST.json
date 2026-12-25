@@ -30467,15 +30467,18 @@
         },
         {
           "path": "src/lib/generationIntent.js",
-          "symbol": "export const GENERATION_INTENT_SAMPLE_FORK"
+          "symbol": "export const GENERATION_INTENT_SAMPLE_FORK",
+          "retiredBy": "§731.3's idiom, by the chair's order of 2026-12-25 (docs/chair/2026-12-25/sample-words/STATE.md, part I8): a visit to a sample leads to its page in the Gallery and forges nothing, so the intent of its forge is gone with its file"
         },
         {
           "path": "src/data/sampleSettlements.js",
-          "symbol": "export function forkConfigFor"
+          "symbol": "export function forkConfigFor",
+          "retiredBy": "§731.3's idiom, by the chair's order of 2026-12-25 (docs/chair/2026-12-25/sample-words/STATE.md, part I8): a visit to a sample leads to its page in the Gallery and forges nothing, so the settings are read under the name sampleConfigOf, by the script that forges the records"
         },
         {
           "path": "src/data/sampleSettlements.js",
-          "symbol": "export function forkSeedFor"
+          "symbol": "export function forkSeedFor",
+          "retiredBy": "§731.3's idiom, by the chair's order of 2026-12-25 (docs/chair/2026-12-25/sample-words/STATE.md, part I8): a visit to a sample leads to its page in the Gallery and forges nothing, so no seed is grown with its presser's own mark"
         },
         {
           "path": "src/domain/normalizeSettlement.js",
