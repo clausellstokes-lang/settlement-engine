@@ -20,6 +20,7 @@ import { supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
 import { chainOutputsShown, importsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { sellsOwnGrain } from '../../../src/domain/foodSurplus.js';
 import { foodwaysLineOf } from '../../../src/domain/foodways.js';
+import { resourceGapLines } from '../../../src/domain/display/validationOnPage.js';
 import { rawGoodsWonHereToo, wareBroughtIn } from '../../../src/domain/supply/broughtIn.js';
 import { filterDeclared } from '../../../src/domain/facts/drawDeclared.js';
 
@@ -80,6 +81,12 @@ describe('who makes what, and of what', () => {
     const coin = chainOf({ chainId: 'precious_metals_mining', processingInstitutions: ['Specialized metalworkers'], outputs: ['Coin minting'] });
     expect(card(townOf({ houses: ['Specialized metalworkers', 'Mint (official)'], chains: [coin], services: { financial: [{ name: 'Coin production', institution: 'Mint (official)' }] } }), 'precious_metals_mining').processingInstitutions).toContain('Mint (official)');
     expect(chainOutputsShown(coin, /** @type {never} */ (townOf({ houses: ['Specialized metalworkers'], chains: [coin] })))).toEqual([]);
+  });
+  test('where wool is woven, dyed and tailored, only the fulling mill is said to be lacking', () => {
+    const gaps = [{ chain: 'wool', missing: ['Fulling mill'], impact: 'Cannot produce final goods, limited to intermediate products', severity: 'medium' }];
+    const cloth = chainOf({ needKey: 'manufacturing', chainId: 'textiles', resourceInputKey: 'grazing_land', resourceInputAvailable: true, processingInstitutions: ["Weavers' guild"], outputs: ['Cloth'] });
+    const lines = resourceGapLines(/** @type {never} */ (townOf({ houses: ["Weavers' guild", 'Dyer'], near: ['grazing_land'], chains: [cloth], more: { resourceAnalysis: { gaps } } }))).map((l) => l.impact);
+    expect(lines).toEqual(['Wool is woven here, and there is no fulling mill for the cloth.']);
   });
   test('swords are hired from the company that hires them out, not from the watch', () => {
     expect(serviceHousesOnCard({ label: 'Military Contracts', institutions: ['mercenary quarter', 'professional city watch'] })).toEqual(['mercenary quarter']);
