@@ -80,8 +80,9 @@ function wholeShares(weights, total) {
 
 /** The lists already told, so that none is told twice. @type {WeakSet<object>} */
 const TOLD = new WeakSet();
-/** Each settlement's rows, told once. @type {WeakMap<object, { stored: unknown, rows: Row[] }>} */
+/** Each settlement's rows, told once for the parts of the record they are read from. @type {WeakMap<object, { from: unknown[], rows: Row[] }>} */
 const KNOWN = new WeakMap();
+const readFrom = (/** @type {Row} */ s) => [s.economicState, s.economicState?.incomeSources, s.institutions, s.config, s.stress, s.stressors, s.activeConditions];
 
 /**
  * The income rows of a settlement as its pages print them today.
@@ -89,13 +90,12 @@ const KNOWN = new WeakMap();
  */
 export function incomeRowsToday(town) {
   const s = rec(town);
-  const stored = s.economicState?.incomeSources;
-  const rows = list(stored);
+  const rows = list(s.economicState?.incomeSources);
   if (!rows.length || TOLD.has(rows)) return rows;
-  const known = KNOWN.get(s);
-  if (known?.stored === stored) return known.rows;
+  const from = readFrom(s), known = KNOWN.get(s);
+  if (known && known.from.every((part, i) => part === from[i])) return known.rows;
   const told = toldToday(s, rows);
-  KNOWN.set(s, { stored, rows: told });
+  KNOWN.set(s, { from, rows: told });
   return told;
 }
 
