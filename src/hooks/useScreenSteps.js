@@ -16,8 +16,8 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 
-/** What marks ONE entry for its own keeper (NotesLeaveGuard.jsx, EditingPage.jsx): never carried into the next entry. */
-const ONE_ENTRY = ['notesUnsaved', 'editKitPage', 'depth'];
+/** What marks ONE entry for its own keeper (NotesLeaveGuard.jsx, EditingPage.jsx, useTownPlace.js): never carried into the next entry. */
+const ONE_ENTRY = ['notesUnsaved', 'editKitPage', 'depth', 'townPlace'];
 
 const stateNow = () => (typeof window === 'undefined' ? null : window.history.state);
 const pathNow = () => (typeof window === 'undefined' ? '' : window.location.pathname);

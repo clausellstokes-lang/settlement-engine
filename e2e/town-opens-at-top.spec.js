@@ -2,10 +2,11 @@
  * A TOWN OPENS AT THE VERY TOP OF ITS OVERVIEW (the owner, 2026-12-25; GenerateWizard.jsx, useRoute.js), wherever the press that
  * forged it or opened it stood on its page: forged from the forge page, forged from the foot of the long form, opened by "Visit"
  * from the middle of the Library after another of its pages was open the last time, opened from the Gallery. And what the rule may not
- * touch: a reload, and Back to a page of the town, keep the page that was open.
+ * touch: a reload, and Back to a page of the town, keep the page that was open and the place on it.
  */
 import { test, expect } from '@playwright/test';
 import { AUTH, makeSettlement, saveRecord, seedOf, settle, stillInit, stubGalleryBackend } from './support/pageProof.js';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Measured in Chromium; the windows are set by the case itself');
 test.setTimeout(120_000);
@@ -124,10 +125,17 @@ const listen = () => {
 };
 const scrolls = (page) => page.evaluate(() => window.__scrolls);
 
-// THE PLACE ITSELF IS LOST BY THE BROWSER, AND WAS BEFORE THE RULE (measured alike at e604dbd5d4): a reload ends at the page's head, and
-// Back from another page of the site at its foot, because the page is still short when the browser puts the scroll back. So these two
-// hold what the rule may not do: the page of the town is kept, and nothing of the app moves it to the head.
-test('a reload of a saved settlement keeps the page of it that was open, and the app moves nothing', async ({ page }) => {
+// THE PLACE ITSELF IS KEPT TOO (hooks/useTownPlace.js, the join of 2026-12-25): the browser alone lost it, a reload ending at the page's head and
+// Back from another page of the site at its foot, because the page is still short when it puts the scroll back. The page of the town is
+// kept, the reader stands where they stood, and nothing of the app moves it anywhere else.
+const THE_PLACE = '[{"top":620,"behavior":"instant"}]';
+const elsewhere = async (page) => (await scrolls(page)).filter((to) => to !== THE_PLACE);
+const atThePlace = async (page) => {
+  await expect.poll(() => y(page)).toBe(620);
+  await page.waitForTimeout(900);
+  expect(await y(page), 'and stays there while the late parts come in').toBe(620);
+};
+test('a reload of a saved settlement keeps the page of it that was open, at the place it had', async ({ page }) => {
   await page.addInitScript(listen);
   await start(page, await nineSaves());
   await economicsScrolled(page);
@@ -135,11 +143,14 @@ test('a reload of a saved settlement keeps the page of it that was open, and the
   await panel(page, 'economics');
   await settle(page);
   await expect(page.locator('#sf-panel-overview')).toHaveCount(0);
-  expect(await scrolls(page)).toEqual([]);
+  await atThePlace(page);
+  expect(await elsewhere(page)).toEqual([]);
 });
 
-for (const what of ['a made draft on the forge page', 'a saved settlement']) {
-  test(`Back to ${what} keeps the page of it that was open, and does not put it at the head`, async ({ page }) => {
+// A made draft was the first of the two until a town not saved is asked about before it is left, and gone once it is left (generate/
+// useLeavingCreate.js, e2e/leaving-create.spec.js): the page Back can still lead to on Create is that of the settlement saved there.
+for (const what of ['a settlement saved on the forge page', 'a saved settlement']) {
+  test(`Back to ${what} keeps the page of it that was open, at the place it had`, async ({ page }) => {
     await page.addInitScript(listen);
     if (what === 'a saved settlement') {
       await start(page, await nineSaves());
@@ -150,6 +161,8 @@ for (const what of ['a made draft on the forge page', 'a saved settlement']) {
       await page.getByRole('button', { name: /^Forge a town/ }).click();
       await panel(page, 'overview');
       expect(await scrolls(page), 'control: the rule is heard as the town is forged').toContain('[{"top":0,"behavior":"instant"}]');
+      await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
+      await expect(standsOnCreate(page)).toBeVisible({ timeout: 20_000 });
       await page.getByRole('tab', { name: 'Systems', exact: true }).first().click();
       await page.locator('#sf-tab-economics').click();
       await panel(page, 'economics');
@@ -165,7 +178,7 @@ for (const what of ['a made draft on the forge page', 'a saved settlement']) {
     await panel(page, 'economics');
     await settle(page);
     await expect(page.locator('#sf-panel-overview')).toHaveCount(0);
-    expect(await scrolls(page)).toEqual([]);
-    expect(await y(page)).toBeGreaterThan(0);
+    await atThePlace(page);
+    expect(await elsewhere(page)).toEqual([]);
   });
 }
