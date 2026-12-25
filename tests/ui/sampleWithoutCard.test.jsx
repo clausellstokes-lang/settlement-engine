@@ -64,5 +64,5 @@ it('has no card: every page of cards draws the three', () => {
 });
 
 it('and the script writes its name into the list the home page reads', () => {
-  expect(namesModule([...SAMPLE_SETTLEMENTS, ...SAMPLES_WITHOUT_CARD])).toContain("  { id: 'sample-reedham', name: 'Reedham', slug: 'reedham' },\n]);");
+  expect(namesModule([...SAMPLE_SETTLEMENTS, ...SAMPLES_WITHOUT_CARD])).toContain("  { id: 'sample-reedham', name: 'Reedham', tier: 'town', slug: 'reedham' },\n]);");
 });

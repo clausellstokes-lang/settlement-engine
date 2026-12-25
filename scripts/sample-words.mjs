@@ -12,7 +12,7 @@
  * for "Citizen militia"); a tie where both its people are named. A need too many leaves a text out sooner; one too few would tell a reader of what is gone.
  *
  * It also writes src/data/samples/written.js, the list of the samples something is written for: no other file is ever fetched; and names.js, every sample by
- * its id, its name and the name of its files. A sample of data/sampleSettlements.js that has no words file yet is given an empty one.
+ * its id, its name, its size and its address. A sample of data/sampleSettlements.js that has no words file yet is given an empty one.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
@@ -139,8 +139,8 @@ export function faultsOfFile(record, file) {
 
 const asText = (/** @type {any} */ file) => `${JSON.stringify(file, null, 2)}\n`;
 /** names.js as this script gives it. */
-export const namesModule = (/** @type {ReadonlyArray<{ id: string, name: string }>} */ samples) => readFileSync(NAMES_FILE, 'utf8')
-  .replace(/\(\[\n[^\]]*\]\)/, `([\n${samples.map((s) => `  { id: '${s.id}', name: '${s.name.replaceAll("'", "\\'")}', slug: '${slugOf(s)}' },\n`).join('')}])`);
+export const namesModule = (/** @type {ReadonlyArray<{ id: string, name: string, tier: string }>} */ samples) => readFileSync(NAMES_FILE, 'utf8')
+  .replace(/\(\[\n[^\]]*\]\)/, `([\n${samples.map((s) => `  { id: '${s.id}', name: '${s.name.replaceAll("'", "\\'")}', tier: '${s.tier}', slug: '${slugOf(s)}' },\n`).join('')}])`);
 const writtenModule = (/** @type {string[]} */ ids) => readFileSync(WRITTEN_FILE, 'utf8').replace(/\(\[[^\]]*\]\)/, `([${ids.map((id) => `'${id}'`).join(', ')}])`);
 
 function main() {

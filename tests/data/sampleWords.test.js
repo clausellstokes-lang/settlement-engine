@@ -44,7 +44,7 @@ describe('the words files that ship', () => {
   });
 
   it('the list of their names is every sample there is', () => {
-    expect(SAMPLE_NAMES).toEqual(EVERY_SAMPLE.map((s) => ({ id: s.id, name: s.name, slug: slugOf(s) })));
+    expect(SAMPLE_NAMES).toEqual(EVERY_SAMPLE.map((s) => ({ id: s.id, name: s.name, tier: s.tier, slug: slugOf(s) })));
   });
 });
 
