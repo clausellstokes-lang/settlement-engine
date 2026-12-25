@@ -10,25 +10,17 @@
 import { revertEdit } from '../domain/pendingEdits.js';
 import { evictedSaveHeldFor } from './evictedSaveMemory.js';
 import { returnReadSettledFor } from './evictedSaveReturnRead.js';
+import { loadOnce } from '../lib/loadOnce.js';
 
 /** @typedef {() => any} StoreGet */
 /** @typedef {(recipe:(state:any) => void) => void} StoreSet */
 
 /** @type {any} */
 let pendingEditModule = null;
-/** @type {Promise<any>|null} */
-let pendingEditPromise = null;
-
-function loadPendingEditModule() {
-  if (pendingEditModule) return Promise.resolve(pendingEditModule);
-  if (!pendingEditPromise) {
-    pendingEditPromise = import('./settlementPendingEdits.js').then((module) => {
-      pendingEditModule = module;
-      return module;
-    });
-  }
-  return pendingEditPromise;
-}
+const loadPendingEditModule = loadOnce(() => import('./settlementPendingEdits.js').then((module) => {
+  pendingEditModule = module;
+  return module;
+}));
 
 /**
  * B3-2 (ENGINE-CURE 9): at the eviction's give-back, move the edits staged on this town while

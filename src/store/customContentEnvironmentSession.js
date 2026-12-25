@@ -13,19 +13,10 @@ import {
   VANILLA_CONTENT_ENVIRONMENT,
   VANILLA_ENVIRONMENT_REVISION_ID,
 } from '../domain/content/contentEnvironmentDefaults.js';
+import { loadOnce } from '../lib/loadOnce.js';
 
 const environmentResolutionCache = new Map();
-/** @type {Promise<typeof import('../domain/content/contentEnvironment.js')>|null} */
-let environmentDomainPromise = null;
-
-function loadEnvironmentDomain() {
-  if (!environmentDomainPromise) {
-    environmentDomainPromise = import(
-      '../domain/content/contentEnvironment.js'
-    );
-  }
-  return environmentDomainPromise;
-}
+const loadEnvironmentDomain = loadOnce(() => import('../domain/content/contentEnvironment.js'));
 
 function ownerIdFromState(state) {
   return state?.auth?.user?.id ? String(state.auth.user.id) : 'anon';

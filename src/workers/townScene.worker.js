@@ -24,10 +24,8 @@ let manifestCompilerPromise = null;
  * generation in this worker.
  */
 function loadManifestCompiler() {
-  manifestCompilerPromise ||= import(
-    '../domain/townScene/compileTownSceneManifest.js'
-  );
-  return manifestCompilerPromise;
+  return (manifestCompilerPromise ||= import('../domain/townScene/compileTownSceneManifest.js')
+    .catch((error) => { manifestCompilerPromise = null; throw error; }));
 }
 
 let namingPoolsPromise = null;
@@ -38,8 +36,8 @@ let namingPoolsPromise = null;
  * never contains them. Memoized exactly as the compiler promise above is.
  */
 function loadNamingPools() {
-  namingPoolsPromise ||= import('../data/namingData.js');
-  return namingPoolsPromise;
+  return (namingPoolsPromise ||= import('../data/namingData.js')
+    .catch((error) => { namingPoolsPromise = null; throw error; }));
 }
 
 const current = (generationId) => (

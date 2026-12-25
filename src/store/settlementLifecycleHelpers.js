@@ -23,6 +23,7 @@ import { canonRelationshipTargetFor } from '../domain/events/canonRelationshipLi
 import { twinDirectiveForEvent } from '../domain/crisisLifecycle.js';
 import { saveEnvelopeFor, visibleSettlementIdsForCampaign } from './settlementSliceHelpers.js';
 import { forgetEvictedSave } from './evictedSaveMemory.js';
+import { tellLate as tellBroken } from '../lib/tellLate.js';
 
 /**
  * Coarse SystemState summary for an ActionResult before/after slice — the four
@@ -217,7 +218,8 @@ export function rippleEventThroughWorld({ get, afterState, campaign, event, befo
 export function activateFaithIfEntitled(settlement, _get) {
   try {
     return activateLatentPantheon(settlement);
-  } catch {
+  } catch (error) {
+    tellBroken('state', error, /** @type {any} */ (settlement)?._seed ?? null);
     return settlement;
   }
 }

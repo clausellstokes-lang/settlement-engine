@@ -1,5 +1,5 @@
 import { t } from '../../copy/index.js'; import { endedAction } from '../../lib/usage.js';
-import { useId, useState, useRef, lazy, Suspense } from 'react';
+import { useId, useState, useRef, Suspense } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js'; import { tellBroken } from '../../lib/brokenDossier.js';
 import {Check, X, FolderOpen} from 'lucide-react';
 
 // Campaign PDF export pulls in jsPDF (~200KB) plus the campaign layout.
@@ -143,7 +143,7 @@ export function CampaignFolder({
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
       await generateWorldBook(campaign, allSettlements, { mode, faithUnlocked }); endedAction('export', 'done', { reason: 'campaign_book' });
     } catch (err) {
-      setWbError(t('errors.worldBookFail')); endedAction('export', 'failed', { reason: 'campaign_book' });
+      setWbError(t('errors.worldBookFail')); tellBroken('export.campaign', err, null); endedAction('export', 'failed', { reason: 'campaign_book' });
     } finally {
       setWbBusy(false);
     }
@@ -162,7 +162,7 @@ export function CampaignFolder({
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
       await generateCampaignPDF(campaign, allSettlements, { faithUnlocked }); endedAction('export', 'done', { reason: 'campaign_pdf' });
     } catch (err) {
-      setPdfError(t('errors.libraryPdfFail')); endedAction('export', 'failed', { reason: 'campaign_pdf' });
+      setPdfError(t('errors.libraryPdfFail')); tellBroken('export.campaign', err, null); endedAction('export', 'failed', { reason: 'campaign_pdf' });
     } finally {
       setPdfBusy(false);
     }

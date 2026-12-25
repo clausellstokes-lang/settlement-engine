@@ -396,7 +396,9 @@ describe('gallery.js — fetchPublicDossier (slug lookup)', () => {
       .mockResolvedValueOnce({ data: null, error: null })  // bump_public_view
       .mockResolvedValueOnce({ data: [{ net_votes: 4, voted: true }], error: null })
       .mockResolvedValueOnce({ data: [], error: null });
-    const dossier = await fetchPublicDossier('s1');
+    const { beside, ...page } = await fetchPublicDossier('s1');
+    // The votes come after the settlement, on their own (one that fails keeps it from opening no more): read them with it.
+    const dossier = Object.assign({}, page, ...await Promise.all(beside));
     expect(dossier).toMatchObject({
       id: '1',
       slug: 's1', name: 'X', tier: 'town',

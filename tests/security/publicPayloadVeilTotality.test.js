@@ -181,7 +181,9 @@ describe('the public-payload veil seam — totality', () => {
   test('fetchPublicDossier carries ZERO plain occurrences (incl. the chronicle column)', async () => {
     const row = flaggedRow();
     queueDossierRow(row, [flaggedRow()]);
-    const dossier = await fetchPublicDossier('a1b2c3d4e5f6');
+    const { beside, ...page } = await fetchPublicDossier('a1b2c3d4e5f6');
+    // The side facts come after the page and on their own (a failed one keeps no settlement from opening): the page is held to the veil, and what follows with it.
+    const dossier = Object.assign({}, page, ...await Promise.all(beside));
     expectFullyVeiled('public dossier', row, dossier);
     // The chronicle rides a SEPARATE server-projected column that deliberately does not
     // route through toPublicSafe — before the seam moved it was unveiled prose sitting

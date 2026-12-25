@@ -139,13 +139,13 @@ function getPdfWorker() {
     return null;
   }
   pdfWorker.onmessage = (event) => {
-    const { id, ok, blob, error } = event.data || {};
+    const { id, ok, blob, error, name, stack } = event.data || {};
     const entry = pending.get(id);
     if (!entry) return;
     pending.delete(id);
     if (entry.timer !== undefined) clearTimeout(entry.timer);
     if (ok) entry.resolve(blob);
-    else entry.reject(new Error(error || 'PDF render failed in worker'));
+    else entry.reject(Object.assign(new Error(error || 'PDF render failed in worker'), name && { name }, stack && { stack }));
   };
   // 'error' fires for SCRIPT-LEVEL failures — the worker module failed to
   // load or evaluate (CSP, a bundling regression, a global-scope crash the
