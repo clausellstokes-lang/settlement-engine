@@ -8,7 +8,7 @@ import {generateCrossSettlementConflictsDeterministic} from '../generators/cross
 import {getAllModifiers} from '../lib/relationshipGraph.js';
 import { campaignMembershipIndex } from '../domain/relationships/effectiveNeighbours.js';
 import { sans, FS, SP, swatch } from './theme.js';
-import { useStore } from '../store/index.js'; import { createdAfter, lineAfter } from '../store/lineAfter.js';
+import { useStore } from '../store/index.js'; import { lineAfter } from '../store/lineAfter.js';
 import { navigate } from '../hooks/useRoute.js';
 import { viewToPath } from '../lib/routes.js';
 import { saves as savesService } from '../lib/saves.js';
@@ -27,9 +27,7 @@ import useIsMobile from '../hooks/useIsMobile.js';
 import { useLibraryLiveWorld } from '../hooks/useLibraryLiveWorld.js';
 import LibraryToolbar, { applyLibraryFilters as _applyLibraryFilters } from './library/LibraryToolbar.jsx';
 import SettlementDetail from './SettlementDetail';
-import { forkConfigFor, forkSeedFor } from '../data/sampleSettlements.js';
-import { GENERATION_INTENT_SAMPLE_FORK } from '../lib/generationIntent.js';
-import { forkIdentity } from '../lib/anonForkSalt.js';
+import useSampleFork from '../hooks/useSampleFork.js';
 import {
   migrateConfig, applySavedConfigOf, findSaveById, saveCountBand, dayGapBand,
   canonPhaseOf, lastEditedMs, hasAiData,
@@ -73,22 +71,17 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const setSettlement = useStore(s => s.setSettlement);
   const setLoadedFromSave = useStore(s => s.setLoadedFromSave);
   const maxSaves = useStore(s => s.maxSaves());
-  const canSave = useStore(s => s.canSave());
   const authTier = useStore(s => s.auth.tier);
   const planUnread = useStore(s => Boolean(s.auth.planUnread));
   const isElevated = useStore(s => s.isElevated());
   const authUser = useStore(s => s.auth.user);
   const applyCosmeticRename = useStore(s => s.applyCosmeticRename);
-  const generateSettlement = useStore(s => s.generateSettlement);
   const clearLoadedFromSave = useStore(s => s.clearLoadedFromSave);
   // The lane records WHY it refused; this surface only renders it (and, for the ONE
   // reason that has a purchase door, opens that door as well).
-  const lastRefusal = useStore(s => s.lastRefusal);
-  const clearRefusal = useStore(s => s.clearRefusal);
   // The fork door's half of the create chokepoint (ODQ §934.14). Read the same
   // way the three sibling doors read it (BuyThisDossier, SaveToLibraryButton,
   // ConstructionPanel) so there is one access pattern to recognise.
-  const setActiveSaveId = useStore(s => s.setActiveSaveId);
 
   // Campaign store
   const campaigns = useStore(s => s.campaigns);
@@ -132,125 +125,11 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     onNavigate?.('generate');
   };
 
-  // Which sample is mid-generation (holds the sample.id). Drives the
-  // per-card disabled state + transient "Generating…" label so a slow
-  // engine load can't be double-clicked into two concurrent forks.
-  const [forkingId, setForkingId] = useState(null);
-
-  /**
-   * Fork a Tier 8.2 sample. "Generate" on a sample card now actually
-   * produces the settlement (it used to only pre-fill the wizard and
-   * navigate, which read as a no-op). The flow:
-   *   1. Hand the sample's config, minus its seed, to that one forge
-   *      (forkConfigFor: a seed is the generation argument, never a
-   *      config key).
-   *   2. Run the engine with a user-suffixed seed (generateSettlement(seed))
-   *      so two users forking the same sample get mechanically-different
-   *      towns; this populates the
-   *      store's `settlement` so the Create view shows the result.
-   *   3. If the user can save (signed-in, under cap), persist the fork
-   *      to their library immediately — "generate AND save" in one tap —
-   *      and BIND the returned id as the active save, so the row the tap
-   *      just created is the one the rest of the app is looking at.
-   *   4. Navigate to the Create view to reveal the dossier.
-   * ⛔ A NULL IS NOT ALWAYS A PRICE (adversarial review of the second wave). This
-   * handler answered EVERY null with the purchase modal, on the guess that a fork can
-   * only fail by tier — so an anonymous reader whose day's allowance was spent, or
-   * anyone whose engine chunk failed to load, was shown a checkout for a problem money
-   * does not solve. The lane names its reason; only `tier` has a door worth selling, and
-   * every other reason is SAID where the reader clicked.
-   */
-  const forkSample = useCallback(async (sample) => {
-    if (!sample?.config || forkingId) return;
-    clearRefusal?.();
-    setForkingId(sample.id);
-    // ⛔ forkIdentity, NEVER A BARE auth id — the same rule the create landing's fork
-    // door obeys, and the reason it is one function rather than two spellings. A
-    // signed-out reader has no id, and the constant 'anon' that used to stand in for
-    // one is the same constant in every browser, so two anonymous visitors forked
-    // byte-identical towns (REVIEW-P F1); a signed-in id becomes a short DIGEST of
-    // the WHOLE id, because truncating it to eight characters collided two real
-    // accounts (noticed 8) while the id itself is too long to be an address.
-    const seed = forkSeedFor(sample, forkIdentity(authUser?.id));
-    // The seed is the generation argument, never a config key (forkConfigFor).
-    const forkedConfig = {
-      ...migrateConfig(forkConfigFor(sample)),
-      _forkedFromSample: sample.id,
-    };
-
-    let result = null;
-    try {
-      // ⛔ A FORK OF A CURATED SAMPLE IS A CURATED SEED, NOT A FREE GENERATION (owner
-      // ruling, ODQ §934.24(b)) — and this door was the one that had not been told.
-      // generate/FoundingWorlds.jsx has passed the intent since the ruling landed; the
-      // Library's identical fork did not, so the SAME click spent the day's allowance on
-      // one surface and was exempt on the other. `intentOf` fails closed, so the
-      // exemption has to be asked for by its exact name, which is why the omission was
-      // silent. The intent rides the ARGUMENT and never the persisted config: `config` is
-      // persisted, so an exemption stamped there would outlive the fork that earned it.
-      result = await generateSettlement(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, config: forkedConfig });
-    } catch (e) {
-      console.error('[SettlementsPanel] fork generate failed:', e);
-    }
-
-    if (!result) {
-      setForkingId(null);
-      // ⛐ READ THE REASON OFF THE STORE, NOT OFF A SELECTOR CLOSURE. The gate recorded
-      // it DURING the await above, so the `lastRefusal` this callback closed over is the
-      // value from before the click. `getState()` is the estate's idiom for exactly this
-      // (App.jsx's front-door effects read it the same way).
-      // Every refusal (the size door, the day's allowance, a failed engine chunk, a tab
-      // that outlived a deploy) is rendered by the notice below, already mounted above the
-      // cards the reader clicked; nothing opens (the purchase part is gone: THE OWNER'S WORD on the "Buy credits" part (2026-12-21): "Remove this entirely" (POP-UPS 10, unit (e))).
-      return;
-    }
-
-    // Signed-in users: persist the fork to the library straight away so
-    // the sample becomes a real save, not just an unsaved draft.
-    if (canSave) {
-      try {
-        // V2 DEFAULT-MINT (create chokepoint 2/3): a forked settlement is a NEW settlement —
-        // mint layout v2 onto its fresh blob (non-clobbering; a fork carries no mapEdits).
-        // Lazy import keeps first-paint byte-identical.
-        const { newSettlementMapEdits } = await import('../domain/townMap/mapEdits.js');
-        const minted = result.mapEdits ? result : { ...result, mapEdits: newSettlementMapEdits() };
-        const newSaveId = await savesService.save({
-          name: minted.name || sample.name,
-          tier: minted.tier || sample.tier,
-          settlement: minted,
-          config: minted._config || forkedConfig,
-        });
-        // ⭐ BIND THE NEW ROW THROUGH THE SAME DOOR THE OTHER THREE CREATE
-        // CHOKEPOINTS USE (ODQ §934.14). This was the fourth, and the only one
-        // that saved without binding: it wrote a real library row and left
-        // `activeSaveId` null, so the world the keeper had just forked went on
-        // being an UNBOUND draft. Everything keyed to the active save then read
-        // the wrong answer about it — the exit dialog calls a saved world
-        // unsaved, the AI lifecycle's `activeSaveId === saveId` guards never
-        // match the row, and the durable-purchase rung does not advance.
-        //
-        // `setActiveSaveId` → `bindActiveSaveId` also CLAIMS the world for the
-        // account (claimSettlementForAccount), which matters on the anonymous
-        // path even though this branch is gated on `canSave`: a visitor who
-        // signs in mid-generation reaches here with `draftOrigin` already
-        // 'account' from the generate action, and the claim keeps the two
-        // writers agreeing rather than depending on which ran last.
-        endedAction('save', 'done'); createdAfter(useStore.getState, newSaveId, 'sample', minted, sample.name); if (typeof setActiveSaveId === 'function') setActiveSaveId(newSaveId);
-        // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
-        import('../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(newSaveId)).catch(() => {});
-      } catch (e) {
-        console.error('[SettlementsPanel] fork auto-save failed:', e); endedAction('save', sendReason(e) === 'limit' ? 'refused' : 'failed', { reason: sendReason(e) });
-      }
-    }
-
-    clearLoadedFromSave();
-    setForkingId(null);
-    onNavigate?.('generate');
-  }, [
-    authUser?.id, generateSettlement, canSave,
-    clearLoadedFromSave, onNavigate, forkingId,
-    setActiveSaveId, clearRefusal,
-  ]);
+  // A sample's "Visit" in an empty Library: the one act of every set of these cards. It opens the sample's own settlement and saves
+  // nothing; "Save to Library" stands on its page (hooks/useSampleFork.js).
+  const { forkSample, busyId: forkingId, refusal: sampleRefusal } = useSampleFork({
+    onNavigate: (view) => { clearLoadedFromSave(); onNavigate?.(view); },
+  });
 
   const [deleteId, setDeleteId] = useState(null);
   const [detail, setDetail] = useState(null);
@@ -846,8 +725,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         <div style={{ marginTop:SP.xl }}>
           {/* The reason, above the cards the reader clicked — FoundingWorlds' idiom, and
               the only thing that was missing here when a fork came back null. */}
-          <RefusalNotice refusal={lastRefusal} style={{ marginBottom: SP.md }} />
-          <SampleDashboard onFork={forkSample} forkingId={forkingId} tier={authTier} />
+          <RefusalNotice refusal={sampleRefusal} style={{ marginBottom: SP.md }} />
+          <SampleDashboard onFork={(sample) => forkSample(sample)()} forkingId={forkingId} tier={authTier} />
         </div>
       ) : (filteredSaves.length === 0 && shelfSaves.length > 0) ? (
         // The library has saves, but none survive the active search/filters.

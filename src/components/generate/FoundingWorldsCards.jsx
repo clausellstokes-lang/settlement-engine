@@ -70,7 +70,7 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
               </ul>
               <div className="sg-fw-foot">
                 <Button variant="secondary" size="sm" busy={busyId === sample.id} onClick={signInFirst(sample) ? openSignIn : forkSample(sample)}>
-                  {busyId === sample.id ? 'Forging…' : signInFirst(sample) ? `Sign in to forge ${sample.name}` : `Forge your own ${sample.name}`}
+                  {busyId === sample.id ? 'Opening…' : signInFirst(sample) ? `Sign in to visit ${sample.name}` : `Visit ${sample.name}`}
                 </Button>
               </div>
             </article>

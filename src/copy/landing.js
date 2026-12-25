@@ -121,11 +121,10 @@ export const landing = {
     population: 'Population: {n}',
     more:    '{n} more plot hooks in the dossier',
     save:     'Save to Library',
-    // The one interactive artifact control (owner addition W-L2/5): replays the
-    // fixture's exact seed + config through the SAME forge action as every
-    // other generation — same anon cap, no special path. Determinism, quietly.
-    // {size}: the sample's own size word (fixture.town.tier), ruled line 14.
-    forgeExact:    'Forge this exact {size}',
+    // The one interactive artifact control: it opens the settlement the page shows, forged from the
+    // fixture's own seed and settings. {name}: that settlement's own name (the owner, 2026-12-25: "it
+    // should be a visit cnocby instead").
+    visit:    'Visit {name}',
     // `deterministic` ('The same seed makes the same town every time.') went with its line (the nineteenth chair's
     // ruling (b), N-96 point 6): with the seed shown to no one it is false as a person meets it.
   },
