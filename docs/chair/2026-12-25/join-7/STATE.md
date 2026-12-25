@@ -2,7 +2,7 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-The head for the chair's own lane on the dossier: eebbefedfb (hook green; conflict-people is in it, every lane below but sample-words).
+The head for the chair's own lane on the dossier: eebbefedfb (hook green; conflict-people is in it). The whole copy with sample-words: 4c59e06211 (hook green).
 
 ## The lanes that are in
 
@@ -71,6 +71,11 @@ The head for the chair's own lane on the dossier: eebbefedfb (hook green; confli
   it is held longer now by the owner's newest order, so they leave held pages to paper-ends-with-its-text. The NPC cases of dossier-uses-the-screen wrote "#" in
   what is a line of Flaw since trait-choices; they write in the secret's line. Run again, with
   back-one-screen, whose two reds were a full machine's: 16 of 16.
+
+## The joined tree proved whole, before the words lanes (after sample-words and trait-choices' second turn)
+
+- npm run build: green. scripts/boot-smoke.mjs --dist dist: PASS, 807 of 807 chunks. No ring among the 807 chunks and 14226 edges.
+- typecheck 167 of 167, domain-strict 1113 of 1113, lint 0 errors (the push hook, at 4c59e06211). The dormancy fence: green, its number unmoved.
 
 ## The proof of the first half
 
