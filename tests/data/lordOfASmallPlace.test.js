@@ -25,6 +25,6 @@ describe('the lord of a small place', () => {
     expect(honorificOfTitle('the lord', 'male', 'x', { culture: 'norse', tier: 'town' })).toBe('Jarl');
     expect(honorificOfTitle('the lord', 'female', 'x', { culture: 'arabic', tier: 'hamlet' })).toBe('Sheikha');
     expect(honorificOfTitle('the lord', 'male', 'x', { culture: 'slavic', tier: 'thorp' })).toBe('Boyar');
-    expect(honorificOfTitle('the headman', 'male', 'x', { culture: 'norse', tier: 'hamlet' })).toBe('Höfdingi');
+    expect(honorificOfTitle('the headman', 'male', 'x', { culture: 'norse', tier: 'hamlet' })).toBe('Jarl'); // the owner's own word for a Norse headman
   });
 });

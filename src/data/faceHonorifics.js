@@ -307,7 +307,7 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
   }),
   norse: Object.freeze({
     "the lord": ["Jarl"],
-    "the headman": [{ male: "Höfdingi", female: "Húsfreyja" }], // a headman stands in the smallest places alone: the ladder's word for them, never an earl's
+    "the headman": ["Jarl"],
     "the priest": [{ male: "Godi", female: "Gydja" }],
     "the elder priest": [{ male: "Godi", female: "Gydja" }],
     "the high priest": [{ male: "Godi", female: "Gydja" }],

@@ -22,7 +22,7 @@ temper of a person whose secret denies it (class 5), with the wants and manners 
    refuses kinds. Principled, fair-minded, equitable, conscientious and dependable have rows now. At a birth the temper yields; in a saved
    settlement the secret is said as the next of its list, since what the maker may have typed is the temper.
 6. A great lord's word for the lord of a small place: cured in src/data/faceHonorifics.js. Five peoples read the small word of their own
-   ladder in a thorp, a hamlet or a village. One member more: the Norse headman, who was called a jarl.
+   ladder in a thorp, a hamlet or a village. The Norse headman stays a jarl: that word was chosen by hand and tests/data/faceHonorifics.test.js holds it.
 7. Where a person comes from, against name or post: cured in roots.js. Those who speak for the newcomers came not long ago; one whose name
    tells of another place came, unless they were born to their seat. The draws for years and reason are the same.
 8. A council of the oldest with members who are not: the sentence is the chair's (src/data/governmentGrid.js), and nobody of the Elders is told as
