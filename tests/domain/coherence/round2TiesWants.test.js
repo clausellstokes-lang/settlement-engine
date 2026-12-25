@@ -9,4 +9,4 @@ import { wantRules } from '../../helpers/round1WantRules.js';
 /** @type {Awaited<ReturnType<typeof changedSettlements>>} */ let changed = [];
 beforeAll(async () => { changed = await changedSettlements(); }, 180000);
 
-wantRules(() => changed);
+wantRules(() => changed, { lostRoads: 1 });

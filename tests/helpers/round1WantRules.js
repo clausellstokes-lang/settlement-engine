@@ -8,8 +8,11 @@ import { pointPeopleOf } from '../../src/domain/people/pointPeople.js';
 import { criminalHousesOf } from '../../src/domain/people/allegiance.js';
 
 /** @typedef {Awaited<ReturnType<typeof import('./round1Ties.js').round1Births>>} Births */
-/** The rules, each a case, over the settlements handed. @param {() => Births} all */
-export function wantRules(all) {
+/**
+ * The rules, each a case, over the settlements handed. @param {() => Births} all
+ * @param {{ lostRoads?: number }} [floors] `lostRoads`: how many people at least are to hold a house whose own road or water is gone
+ */
+export function wantRules(all, { lostRoads = 0 } = {}) {
 
 /** Every want of every person, as printed. @returns {Array<{ seed: string, s: any, c: any, card: (id: unknown) => any, want: string, intent: any }>} */
 const wants = () => all().flatMap(({ seed, s, card }) => s.npcs.flatMap((/** @type {any} */ c) => { const goal = /** @type {any} */ (npcGoalShownOf(s, c)).goal; return ['short', 'long'].map((v) => ({ seed, s, c, card, want: String(goal?.[v] || ''), intent: goal?.intent?.[v] })); }));
@@ -45,6 +48,7 @@ describe('a want and the rest of the settlement', () => {
     const WATERS = /^(?:River ferry|River boatyard|Shipyard|Barge and river transport company|Docks\/port facilities|Harbour master's office)$/;
     const lost = (/** @type {any} */ s, /** @type {string} */ house) => { const route = s.config.tradeRouteAccess; const land = s.config.terrainType || s.config.terrainOverride;
       return (route === 'isolated' && ROADS.test(house)) || (/^(?:road|crossroads|isolated|mountain_pass)$/.test(route) && !/^(?:riverside|coastal)$/.test(land) && WATERS.test(house) && !s.institutions.some((/** @type {any} */ i) => /airship/i.test(i.name))); };
+    expect(all().flatMap(({ s }) => s.npcs.filter((/** @type {any} */ c) => lost(s, c.institution?.key))).length, 'people at a house whose own road or water is gone').toBeGreaterThanOrEqual(lostRoads);
     expect(found(({ s, c, want }) => /good times at|more hands at|one more pair of hands|^Win new business|^Look for a way to do more|^Grow the work|what this place is known for|^Carry the name of|^Build a trade at|^Bring every step|^Double the work|under the same roof as|^Win over the best hands|^Win the next big piece/.test(want)
       && lost(s, c.institution?.key))).toEqual([]);
   });

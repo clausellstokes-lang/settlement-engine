@@ -27,6 +27,7 @@ import { layUnity, withoutUnity } from '../../generators/people/unity.js';
 import { withRulerPlaceCut } from '../factions/legitimacyPlace.js';
 import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
 import { isVeiledPower } from '../people/cardVeil.js';
+import { isChosen } from '../people/chosenLines.js';
 import { powerOrderOf, structuralStandingOf } from '../people/membership.js';
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 import { nameOf } from '../rulingPower.js';
@@ -176,9 +177,14 @@ export function placesAnew(before, after, { own = new Set(), ownQuarrels = new S
         if (!same(hall, s.powerStructure)) s.powerStructure = hall;
       }
       const people = new Map(s.npcs.map((/** @type {Rec} */ p) => [String(p.id), p]));
-      const stale = s.npcs.filter((/** @type {Rec} */ p) => !p._userEdits?.goal && !Object.keys(p._userEdits ?? {}).some((k) => k.startsWith('goal')) && ['short', 'long'].some((v) => !goalStands(p, p.goal?.intent?.[v], people)));
+      const powers = new Set(rowsOf(s).map((f) => nameOf(f)));
+      const stale = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ v) => {
+        const [intent, target] = [p.goal?.intent?.[v], p.goal?.intent?.[v]?.target?.id];
+        // one its maker chose stands while whoever or whatever it names is here
+        return !goalStands(p, intent, people) && !(isChosen(p, `goal.${v}`) && (people.has(String(target)) || powers.has(target)));
+      };
       const seed = s._seed ?? s.id;
-      if (stale.length && seed != null && seed !== '') goalsAnew(s, new Set(stale.map((/** @type {Rec} */ p) => String(p.id))), createPRNG(String(seed)).fork('town-edit').fork('places').fork(stream));
+      if (seed != null && seed !== '') goalsAnew(s, stale, createPRNG(String(seed)).fork('town-edit').fork('places').fork(stream));
     }
   } else if (!laid) return after;
   return reasonsToday(before, withPowersWords(before, layUnity(s), laid));

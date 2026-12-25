@@ -35,6 +35,7 @@ import { guardPayOf } from '../facts/guardPay.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nameOf } from '../rulingPower.js';
 import { dealGoalPart } from './personAttribute.js';
+import { typedWant } from './wantsThatStand.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -208,10 +209,11 @@ function goalsFollow(settlement, old, next, stream) {
       const intent = rec(rec(goal.intent)[part]);
       const { rival, ofQuarrel } = aimOf(intent);
       const names = said !== '' && words.toLowerCase().includes(said.toLowerCase());
-      const ofIt = names && ofQuarrel && rival !== null && old.parties.includes(rival);
-      const clash = part === 'long' && dealt && intent.family != null && intent.family === rec(rec(goal.intent).short).family;
+      const typed = typedWant(card, part); // the maker's own words stay, and are told
+      const ofIt = !typed && names && ofQuarrel && rival !== null && old.parties.includes(rival);
+      const clash = !typed && part === 'long' && dealt && intent.family != null && intent.family === rec(rec(goal.intent).short).family;
       if (!ofIt && !clash) {
-        if (names && !Object.keys(intent).length) left.push({ thing, cause: 'words_name_gone' });
+        if (names && (typed || !Object.keys(intent).length)) left.push({ thing, cause: 'words_name_gone' });
         continue;
       }
       const mine = old.parties.find((/** @type {string} */ name) => name !== rival);

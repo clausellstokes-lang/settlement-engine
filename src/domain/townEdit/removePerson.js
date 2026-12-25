@@ -197,16 +197,12 @@ function apply(settlement, change) {
   forgetGoneTies(settlement, relationships);
 
   // R-1: the goals that name the person, dealt again with every other card kept
-  const goalNames = (/** @type {Rec} */ p) => {
+  const goalNames = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ part) => {
     const goal = rec(p.goal);
-    return [rec(rec(goal.intent).short).target, rec(rec(goal.intent).long).target].some((t) => rec(t).kind === 'npc' && rec(t).id === id)
-      || namesGone([goal.short, goal.long]);
+    const target = rec(rec(rec(goal.intent)[part]).target);
+    return (target.kind === 'npc' && target.id === id) || namesGone(goal[part]);
   };
-  const regoal = new Set(people.filter(goalNames).map((p) => String(p.id)));
-  if (regoal.size) {
-    goalsAnew(settlement, regoal, root.fork('goals'));
-    for (const pid of regoal) touch(pid, 'goal', 'goal_named_removed');
-  }
+  for (const pid of goalsAnew(settlement, goalNames, root.fork('goals'))) touch(pid, 'goal', 'goal_named_removed');
 
   // R-1: the secrets that name the person, by their own writers
   const secrets = secretsAnew(settlement, (secret) => namesGone([secret.what, secret.stakes]), root.fork('secret'));

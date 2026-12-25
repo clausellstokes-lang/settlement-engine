@@ -265,8 +265,6 @@ function apply(settlement, change) {
   // 3. the people: the maker's own placed there stay without a place; a handler's house; a goal that aims at it
   const people = list(settlement.npcs);
   const byWords = wholeNameTest(name);
-  /** @type {Set<string>} */
-  const redeal = new Set();
   const next = people.map((p) => {
     let card = p;
     if (rec(p.institution).key === name) {
@@ -281,11 +279,11 @@ function apply(settlement, change) {
       delta.push({ op: 'change', thing: { kind: 'person', id: String(p.id) }, field: 'allegiance', cause: 'house_removed' });
       left.push({ thing: { kind: 'person', id: String(p.id) }, cause: 'handler_house_gone', where: name });
     }
-    const intent = rec(rec(p.goal).intent);
-    const words = [rec(p.goal).short, rec(p.goal).long].filter((g) => typeof g === 'string');
-    if ([intent.short, intent.long].some((g) => rec(rec(g).target).id === name) || (byWords && words.some((g) => byWords.test(g)))) redeal.add(String(p.id));
     return card;
   });
+  // a want its maker chose that does not name it stands, and the person's other want alone is dealt again (wantsThatStand.js)
+  const aims = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ v) => { const words = rec(p.goal)[v]; return rec(rec(rec(rec(p.goal).intent)[v]).target).id === name || (!!byWords && typeof words === 'string' && byWords.test(words)); };
+  const { whole: redeal, half } = partsGone(next, aims);
   if (redeal.size) {
     const keep = new Set(next.map((p) => String(p.id)).filter((id) => !redeal.has(id)));
     const stream = removalRoot(settlement, name);
@@ -295,12 +293,14 @@ function apply(settlement, change) {
       if (!redeal.has(id)) continue;
       const card = dealt.find((c) => String(c.id) === id);
       if (card && !sameJson(card.goal, next[i].goal)) {
-        next[i] = { ...next[i], goal: card.goal };
+        next[i] = unchosen({ ...next[i], goal: card.goal }, GOAL_PATHS);
         delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_aimed_at_removed' });
       }
     }
   }
   settlement.npcs = next;
+  goalsBesideChosen(settlement, half, removalRoot(settlement, name));
+  for (const id of half.keys()) delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_aimed_at_removed' });
   // a power that left the list with it is named by no goal and no secret (goneWords.js)
   const words = powerWordsLeave(settlement, powersThen, removalRoot(settlement, name).fork('powers'));
   delta.push(...words.lines);
@@ -335,13 +335,14 @@ function apply(settlement, change) {
   let fresh = newFindings(findingsBefore, settlement);
   if (fresh.length) {
     /** @type {Set<string>} */
-    const regoal = new Set();
+    const speaking = new Set();
     for (const f of fresh) {
       const at = evidenceAt(settlement, f);
-      const m = at ? /^npcs\[(\d+)\]\.goal\./.exec(at) : null;
-      if (m) regoal.add(String(list(settlement.npcs)[Number(m[1])].id));
+      const m = at ? /^npcs\[(\d+)\]\.goal\.(\w+)/.exec(at) : null;
+      if (m) speaking.add(`${String(list(settlement.npcs)[Number(m[1])].id)}.${m[2]}`);
     }
-    if (regoal.size) {
+    const { whole: regoal, half: beside } = partsGone(list(settlement.npcs), (p, v) => speaking.has(`${String(p.id)}.${v}`));
+    if (regoal.size || beside.size) {
       const cards = list(settlement.npcs);
       const keep = new Set(cards.map((p) => String(p.id)).filter((id) => !regoal.has(id)));
       const stream = removalRoot(settlement, name).fork('words');
@@ -353,8 +354,10 @@ function apply(settlement, change) {
         if (!delta.some((l) => l.thing.kind === 'person' && l.thing.id === id && l.field === 'goal')) {
           delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_names_gone' });
         }
-        return { ...p, goal: card.goal };
+        return unchosen({ ...p, goal: card.goal }, GOAL_PATHS);
       });
+      goalsBesideChosen(settlement, beside, stream);
+      for (const id of beside.keys()) if (!delta.some((l) => l.thing.kind === 'person' && l.thing.id === id && l.field === 'goal')) delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_names_gone' });
       fresh = newFindings(findingsBefore, settlement);
     }
     for (const f of fresh) {
@@ -395,6 +398,7 @@ function leftOnRow(row, change) {
 
 export default { kind: REMOVE_INSTITUTION, apply: (/** @type {any} */ s, /** @type {any} */ c) => { const was = structuredClone(s?.powerStructure?.factions ?? []); return weightSeam(apply(s, c), was); } /* TOWN PAGES 3: the seam of weight */, leftOnRow, atTheEnd: withHousesKept };
 import { withHousesKept } from './houseKept.js'; // who left with it, remembered; at the end of the file, so no cited line moves
+import { GOAL_PATHS, partsGone } from './wantsThatStand.js'; import { goalsBesideChosen, unchosen } from './wordsAnew.js'; // a want its maker chose stands; at the end of the file, so no cited line moves
 import { weightSeam } from './weightSeam.js'; // TOWN PAGES 3: the seam of weight (the twenty-third chair, 09:52 UTC on 2026-12-19); at the end of the file, so no cited line moves
 /** The removal unweighed (TOWN PAGES 3, one seam a change): the absorbing step of an add calls this, so the seam of weight runs once, on the town the whole change leaves. */
 export const removeUnweighed = apply;

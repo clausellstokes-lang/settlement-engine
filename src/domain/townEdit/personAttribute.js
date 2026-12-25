@@ -130,7 +130,7 @@ function hookOptions(settlement, card) {
 }
 
 /** A goal's two parts, in the order a card holds them. */
-const GOAL_PARTS = Object.freeze(['short', 'long']);
+const GOAL_PARTS = PARTS;
 /** A want in the form the deal holds and compares (`goals.js :: heldText`). @param {unknown} t */
 const heldGoal = (t) => String(t ?? '').replace(/\b(?:him|her)self\b/g, 'themselves').trim();
 
@@ -169,6 +169,7 @@ function goalCandidates(settlement, card, part, shortFamily) {
   const keep = new Set(cards.filter((p) => p.id !== card.id).map((p) => String(p.id)));
   /** @type {{ text: string, intent: Rec, crisisNote: string | null }[]} */
   const out = [];
+  const house = rec(card.institution).key;
   const standsOn = wantStandsOn(settlement, cards, /** @type {Parameters<typeof wantStandsOn>[2]} */ (ctx.facts)); // what the page would say otherwise is not offered
   for (const family of DRAWN_FAMILIES) {
     if (family === notFamily) continue;
@@ -177,7 +178,7 @@ function goalCandidates(settlement, card, part, shortFamily) {
       const written = c.selfText ? c.selfText(reflexiveOf(card)) : c.text;
       if (!written || held.has(heldGoal(written)) || out.some((o) => o.text === written)) continue;
       const intent = { family: c.family, kind: c.kind, key: intentKeyOf(c.family, c.kind), target: c.target };
-      if (!standsOn(card, part, written, intent)) continue;
+      if (!standsOn(card, part, written, intent) || wantOnPrices(written, settlement, house) !== written) continue;
       if (c.family === 'PERSONALITY' && GOAL_SECRET_REFUSED_CLUSTERS.includes(c.kind)) {
         const trial = cards.map((p) => (p.id === card.id ? { ...p, goal: { ...goal, [part]: written, intent: { ...rec(goal.intent), [part]: intent } } } : p));
         if (refuseWantsBesideSecrets(settlement, trial, ties, { keep }) !== trial) continue;
@@ -296,7 +297,11 @@ function tieGoalStands(ties, holder, intent) {
 export function dealGoalPart(settlement, card, part, stream) {
   const goal = rec(card.goal);
   const shortFamily = part === 'long' ? text(rec(rec(goal.intent).short).family) : undefined;
-  const options = goalCandidates(settlement, card, part, shortFamily);
+  const fitting = goalCandidates(settlement, card, part, shortFamily);
+  // a short dealt beside a long of its maker's choice is of another family, so that the long may stand
+  const chosenLong = part === 'short' && isChosen(card, 'goal.long') ? text(rec(rec(goal.intent).long).family) : '';
+  const apart = chosenLong ? fitting.filter((o) => o.intent.family !== chosenLong) : fitting;
+  const options = apart.length ? apart : fitting;
   if (!options.length) return false;
   const took = options[Math.floor(stream.random() * options.length)];
   card.goal = { ...goal, [part]: took.text, intent: { ...rec(goal.intent), [part]: took.intent } };
@@ -587,7 +592,7 @@ export function personAttributeOptions(settlement, id, attribute, opts = {}) {
   const lister = LISTERS[word];
   if (!lister) return { ok: false, code: 'not_built' };
   const part = opts?.part === undefined ? (word === 'temperament' ? 'temperament' : 'short') : opts.part;
-  if (word === 'goal' && !GOAL_PARTS.includes(/** @type {string} */ (part))) return { ok: false, code: 'unknown_part' };
+  if (word === 'goal' && !GOAL_PARTS.includes(/** @type {"short" | "long"} */ (part))) return { ok: false, code: 'unknown_part' };
   if (word === 'temperament' && !Object.hasOwn(TEMPERAMENT_PARTS, String(part))) return { ok: false, code: 'unknown_part' };
   const o = word === 'goal' || word === 'temperament' ? { part } : {};
   if (NEEDS_A_ROLE.includes(word) && !text(card.category)) return { ok: true, options: [], current: currentOf(word, card, o, rec(settlement)) };
@@ -666,6 +671,7 @@ function writeTraits(settlement, change, id, raw, base) {
   const key = base.fork(`line-${part}-${line}`);
   let shortAnew = false;
   for (const gp of clusters.length ? GOAL_PARTS : []) {
+    if (typedWant(card, gp)) continue; // the maker's own words
     const intent = rec(rec(card.goal).intent);
     const it = rec(intent[gp]);
     const clash = shortAnew && text(it.family) && text(it.family) === text(rec(intent.short).family);
@@ -820,7 +826,7 @@ function apply(settlement, change) {
     // a want the new secret refuses, by the simulator's own post-pass, every other person kept
     const keep = new Set(people.filter((p) => p !== card).map((p) => String(p.id)));
     const refused = rec(refuseWantsBesideSecrets(settlement, people, list(settlement.relationships), { keep }).find((p) => p.id === card.id));
-    if (refused !== card && refused.goal) {
+    if (refused !== card && refused.goal && !PARTS.some((part) => typedWant(card, part) && rec(refused.goal)[part] !== rec(card.goal)[part])) { // the maker's own words stand
       const note = card.stressNote;
       for (const part of GOAL_PARTS) if (rec(refused.goal)[part] !== rec(card.goal)[part]) unmark(card, `goal.${part}`);
       card.goal = refused.goal;
@@ -883,6 +889,7 @@ export function belowTheTie(settlement, card, oldTo, value, key, gone = null) {
   for (const holder of [card, oldTo]) {
     if (!holder) continue;
     for (const part of /** @type {const} */ (['short', 'long'])) {
+      if (typedWant(holder, part)) continue; // the maker's own words
       const it = rec(rec(rec(holder.goal).intent)[part]);
       const clash = part === 'long' && text(it.family) && text(it.family) === text(rec(rec(rec(holder.goal).intent).short).family);
       if (!clash && !(it.family === 'TIES' && rec(it.target).kind === 'npc' && !tieGoalStands(debtorFirst(next, settlement.npcs), holder, it))) continue;
@@ -990,4 +997,4 @@ import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN
 import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { makersTie } from './placesMade.js'; // the maker's own tie stays as they made it; at the end, so no cited line moves
 import { traitLine, traitWords } from '../../data/people/traitWords.js'; import { contraryToAny } from '../../data/people/contraryTraits.js'; // TRAIT CHOICES; at the end, so no cited line moves
-import { isChosen, markChosen, unmark } from '../people/chosenLines.js'; import { linesOffered } from '../people/linesThatFit.js'; // what the maker set stands; at the end, so no cited line moves
+import { isChosen, markChosen, unmark } from '../people/chosenLines.js'; import { linesOffered } from '../people/linesThatFit.js'; import { wantOnPrices } from '../display/wantOnPrices.js'; import { PARTS, typedWant } from './wantsThatStand.js'; // what the maker set stands; at the end, so no cited line moves

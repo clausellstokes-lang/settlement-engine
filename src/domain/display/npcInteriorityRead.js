@@ -39,7 +39,7 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { getSpatialLedger, hasSpatialLedger } from '../spatial/distanceRead.js';
 import { strongestBond, bondedPeersAbove } from '../worldPulse/npcLadderState.js';
 import { npcCredibilityScoreOf, hasNpcCredibilityLedger } from '../worldPulse/npcCredibility.js';
-import { wantOnPrices } from './wantOnPrices.js';
+import { wantOnPrices } from './wantOnPrices.js'; import { isChosen } from '../people/chosenLines.js';
 import { waresBroughtBy } from '../supply/goodsTownInputs.js';
 import { houseWordsPrinted } from './printedNames.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
@@ -333,8 +333,10 @@ export function npcGoalShownOf(settlement, npc) {
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
   const own = /** @type {{ key?: unknown } | null | undefined} */ (card?.institution)?.key;
-  const short = houseWordsPrinted(wantOnPrices(goal.short, settlement, own));
-  const long = houseWordsPrinted(wantOnPrices(goal.long, settlement, own));
+  const intent = /** @type {Record<string, unknown> | null | undefined} */ (goal.intent);
+  // what its maker picked or typed stands word for word; words with no intent of the forge's beside them are no line of the forge's to say otherwise
+  const said = (/** @type {'short' | 'long'} */ part) => (isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${part}`) ? goal[part] : houseWordsPrinted(intent?.[part] ? wantOnPrices(goal[part], settlement, own) : goal[part]));
+  const [short, long] = [said('short'), said('long')];
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
   const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };

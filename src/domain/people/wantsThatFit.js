@@ -14,8 +14,8 @@
  *   a truce            where the seat leaves the ring alone, and the ring keeps its head down, nobody waits for the next blow
  *   a dispute          the one who speaks for a power in an open conflict does not want to speak for it once
  *
- * NO DRAW: the deal stands (`generators/people/goals.js`), and only which line is said follows the facts. A line a maker wrote, one of a
- * crisis, or one that is no list's line is left as it is. Pure: no randomness, no clock, no write.
+ * NO DRAW: the deal stands (`generators/people/goals.js`), and only which line is said follows the facts. A line a maker picked or typed
+ * (`chosenLines.js`), one of a crisis, or one that is no list's line is left as it is. Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/coherence/round1TiesWants.test.js
  */
 import { debtorOf } from '../../data/people/debtorOf.js';
@@ -27,7 +27,7 @@ import { isMakersWords } from '../display/makersWords.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { ownRouteGone } from '../institutions/ownRoute.js';
-import { isEdited } from '../userEdits.js';
+import { isChosen } from './chosenLines.js';
 import { criminalHousesOf } from './allegiance.js';
 import { pointPeopleOf } from './pointPeople.js';
 
@@ -65,6 +65,8 @@ function patternOf(line) {
 }
 /** The rows of a cell, the drawn ones and then the reserve. @param {string} family @param {string} kind @param {Vantage} v @returns {Row[]} */
 const cellOf = (family, kind, v) => [GOAL_FAMILY_LINES, GOAL_RESERVE_LINES].flatMap((table) => /** @type {ReadonlyArray<Row>} */ (at(table, family, kind, v) ?? []));
+/** Whether these words are a line of the list their intent names, in the form a list holds or the person's own. @param {unknown} words @param {unknown} intent @param {Vantage} v */
+export const isLineOfIntent = (words, intent, v) => { const [was, it] = [heldCardLine(text(words)), rec(intent)]; return !!was && cellOf(text(it.family), text(it.kind), v).some((row) => patternOf(lineOf(row)).re.test(was)); };
 /** A line with its slots filled; null where one has no words or takes its power's number, which is not known here. @param {string} line @param {Rec} slots */
 function filled(line, slots) {
   if (line.includes('|')) return null;
@@ -202,12 +204,12 @@ export function wantsThatFit(s, cards, facts) {
 
   return cards.map((card) => {
     const goal = rec(card.goal);
-    if (!goal.intent || isEdited(/** @type {never} */ (card), 'goal')) return card;
+    if (!goal.intent) return card;
     /** @type {Rec | null} */ let next = null;
     for (const v of /** @type {const} */ (['short', 'long'])) {
       const was = heldCardLine(text(goal[v]));
       const intent = rec(rec(goal.intent)[v]);
-      if (!was || !intent.family || isMakersWords(s, goal[v]) || isEdited(/** @type {never} */ (card), `goal.${v}`)) continue;
+      if (!was || !intent.family || isMakersWords(s, goal[v]) || isChosen(card, `goal.${v}`)) continue;
       const [family, kind] = [text(intent.family), text(intent.kind)];
       const target = intent.target ? rec(intent.target) : null;
       const rows = cellOf(family, kind, v);
