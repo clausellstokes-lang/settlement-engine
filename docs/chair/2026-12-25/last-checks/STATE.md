@@ -1,25 +1,23 @@
 # LAST CHECKS: the scroll at the top, the bookmark, the right column, and small faults
 
-Branch: lane/last-checks-2026-12-25. Start commit: e604dbd528. No pull request, by the order.
+Branch: lane/last-checks-2026-12-25. Start commit: e604dbd528. No pull request, by the order. By the chair's later word lane
+chair-cures-2026-12-25 is merged in at e6ebd8503b, without a conflict; the low window's cure stands whole.
 
 ## Stands
 1. LOW WINDOW. The saved page's bookmark at 1440 by 360 is whole in its box. Where the box with three lines of its list does not fit
    at its spot, it gives up its spare room (`data-tight`); where a line of the list still does not fit (about 340 px high and less), list
    and actions scroll in one scroll and nothing runs out. src/components/organic/DossierRail.jsx, dossierRail.css.
    e2e/bookmarks-one-spot.spec.js: case 3 (the Power tab's long list) had its first turn and is green.
-2. e2e/top-picture.spec.js: nine turns, the bar as it was; the Gallery case run with the server on 5174. All seven green. Its two whole
-   pulls on the desk read the slide 9 px too early now and then (3 of 9 runs of the Gallery case on a busy machine): they turn
-   on until the sheet is gone and then read, the same bars; 20 of 20 since.
+2. TAKEN OUT: e2e/top-picture.spec.js is the chair's; it stands here in the chair's form.
 3. e2e/dossier-bookmarks-box.spec.js: nine of nine green as it stood. It reads the box's place nowhere, so no rule moved; its head
    comment says where that place is held. Two pins of the sheet's text (tests/ui/dossierBookmarks.test.jsx, dossierBookmarksSide.test.jsx)
    were red since d39f2321bb and are set to the new place.
 4. and 5. NEW e2e/pulled-page-keeps-its-places.spec.js: a pull at the top with a resize and an animationend in its middle, on a made
-   draft, on "Change settlement" (the right column) and on the Gallery's page of a shared settlement, in four windows; afterwards all
-   stands where it stood, at the top and further down, 48 px under the header. With the pull left out of the reading (the old fault) it
-   is red in every window.
-7. "Export dossier  At launch" on the left edge of "Save to Library" at 1280, 1366, 1440, 1536 and 1920, with the words and without
-   them. Its wrapper centred a line wider than its room. Where the words do not fit beside it they stand under it, the rule of the
-   house's action line. src/components/generate/ExportDraftButton.jsx; the case is in the new file above.
+   draft, on "Change settlement" (the right column) and on the Gallery's page of a shared settlement, in four desk windows and at 768 and
+   390 px wide (there the row "Jump to ... Actions"); afterwards all stands where it stood, at the top and further down, on the desk 48 px
+   under the header. Each pull waits out the pause at the top first. With the pull left out of the reading (the old fault) all three
+   pages are red in every desk window.
+7. TAKEN OUT: "Export dossier" is hidden from every bookmark by the chair's lane.
 8. "Visit" and "Delete" of one size by their columns, no longer by their letters: "Delete" was 62.03 px against a least width of 62, so
    a machine with wider letters read them unlike. src/styles/librarySheet.css, SettlementCard.jsx; a case with wider letters.
 9. THE FOURTH SHEET'S FOOT. The outline's noise lies from the sheet's head, so the sheet's height picked the stretch its foot fell on (160 to
@@ -38,15 +36,15 @@ LOOKED AT, at 1440 by 900, 1920 by 1080, 390 by 844 and 1440 by 360: a made draf
 ## Next
 Nothing of this order is left.
 
-## 10. FOR docs/BRAND_AND_STYLE.md (another builder's)
-- THE PULL AT THE TOP: At the top of a page that stands on the painting, a pull (the wheel, or a finger) slides the page's sheet down
-  ever faster until it has left the window and the picture stands whole and clear, and on letting go the sheet glides back within a
-  second; the header and the footer stand still, and with reduced motion nothing moves.
+## 10. FOR docs/BRAND_AND_STYLE.md (another builder's; the pull's sentence is the chair's)
 - THE BOOKMARK'S PLACE: The dossier's bookmark opens on the search line's line, rises with the first scroll and stops 48 px under the
   header, never flush with the arrow, and stays there to the page's end; the right column of a page that changes a settlement stops at the
   same height.
 
 ## Red, and why
+- CAME WITH THE MERGE, the same 22 over e6ebd8503b alone: tests/ui/dossierRailLive.test.jsx (17), tests/ui/bookmarkLinesSwitch.test.jsx (3),
+  tests/components/draftActionsInTheBox.test.jsx (2). 19 of them mock src/config/bookmarkLines.js without its new
+  `exportLineShown`, and three still expect the export's line or the file's old list of names. The merged lane's to set; not touched here.
 - Old, the same over the start commit: 16 tests of 147 neighbouring files, among them tests/lint/writerReach.walker (its register),
   tests/copy/wordsBuildC.pins, tests/lint/oneList.walker, tests/ui/libraryLivingSurface.
 - Old, the same names and the same words over the start commit: 8 cases in 6 of the 31 guards of the tree run here (clampPrimitiveBaseline,

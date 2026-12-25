@@ -4,27 +4,32 @@
  * an animation's end heard in the middle of a pull (a list opened then, a phone turned) once gave it the place of the page as it
  * stood pulled, and it kept that. So: a pull at the top, and in its middle a `resize` and an `animationend`; once the page is back
  * at rest the bookmark, and the right column of a page that changes a settlement, stand where they stood, at the top and further
- * down (48 px under the header), in four windows; on a made draft, on a saved page's "Change settlement" and on the Gallery's page
+ * down (48 px under the header), in four desk windows, and at 768 and 390 px wide, where the bookmark is the row "Jump to ... Actions"; on a made draft, on a saved page's "Change settlement" and on the Gallery's page
  * of a shared settlement.
+ * THE PAUSE AT THE TOP (the owner's order of the same day): a page just scrolled to its top stands before a pull begins, and one that has
+ * stood there that long follows at once; so each pull here waits it out first.
  * The browser seams are the neighbours': e2e/bookmarks-one-spot.spec.js (a maker by `settlement_mock_auth`), e2e/top-picture.spec.js
  * (the Gallery on the configured server).
  */
 import { test, expect } from '@playwright/test';
 import { makeSettlement, stubGalleryBackend } from './support/pageProof.js';
+import { PAUSE_MS } from '../src/lib/topPicture.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
 
 const auth = (tier) => ({
   user: { id: `mock-${tier}-e2e`, email: 'wanderer@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
   tier, role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false, emailNotifications: true,
 });
-const WINDOWS = [[1440, 900], [1920, 1080], [1280, 720], [1440, 360]];
+const WINDOWS = [[1440, 900], [1920, 1080], [1280, 720], [1440, 360], [768, 1024], [390, 844]];
+/** The box stands from this width on (dossierRail.css, 80rem); narrower, the row. */
+const BOX_FROM = 1280;
 const DOWN = 600;
 /** How far under the header's foot the bookmark stays as the page goes up (sectionList.css, `--lk-stay`). */
 const STAY = 48;
 
 test.beforeEach(async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'mobile-safari', 'the windows are set by the case itself');
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   // the pull's listeners ride a lazy chunk, after the first paint
@@ -62,7 +67,7 @@ const read = (page) => page.evaluate(() => {
   const frame = document.querySelector('.lk-dr-frame');
   const pick = [...document.querySelectorAll('.tp-pick')].find((e) => e.getClientRects().length);
   return {
-    box: at(document.querySelector('aside.lk-dr')), pick: at(pick), y: Math.round(window.scrollY),
+    box: at(document.querySelector('aside.lk-dr')), row: at(document.querySelector('.lk-sl-jump')), pick: at(pick), y: Math.round(window.scrollY),
     placed: Object.fromEntries([...frame.style].filter((p) => p.startsWith('--lk-bm-')).map((p) => [p, Math.round(parseFloat(frame.style.getPropertyValue(p)))])),
     pulled: document.querySelectorAll('[data-top-pull], .wash-clear').length, header: Math.round(document.querySelector('header').getBoundingClientRect().bottom),
   };
@@ -79,6 +84,7 @@ const slide = (page) => page.evaluate(() => Math.max(0, ...[...document.querySel
 /** A pull at the top, and in its middle a window's size and an animation's end. Returns how far down the sheet stood as they were heard. */
 async function pullAndMeasure(page) {
   const { height } = page.viewportSize();
+  await page.waitForTimeout(PAUSE_MS + 100); // the page has stood at its top
   let stood = 0;
   for (let i = 0; i < 40 && stood < 60; i += 1) { await page.mouse.wheel(0, -height / 10); await page.waitForTimeout(16); stood = await slide(page); }
   const heard = await page.evaluate(() => {
@@ -105,8 +111,9 @@ for (const [face, open, column] of [['a made draft', madeDraft, false], ['"Chang
       const down = await settled(page);
       await scrollTo(page, 0);
       const rest = await settled(page);
-      expect(rest.box, `${width} by ${height}: positive control: the bookmark stands`).not.toBeNull();
-      if (column) expect(rest.pick, `${width} by ${height}: positive control: the right column stands`).not.toBeNull();
+      const boxed = width >= BOX_FROM;
+      expect((boxed ? rest.box : rest.row)?.[2] ?? 0, `${width} by ${height}: positive control: the bookmark stands, as the box or as the row`).toBeGreaterThan(100);
+      if (column && boxed) expect(rest.pick, `${width} by ${height}: positive control: the right column stands`).not.toBeNull();
       const heard = await pullAndMeasure(page);
       expect(heard, `${width} by ${height}: positive control: the page stood pulled as the events were heard`).toBeGreaterThan(30);
       const after = await settled(page);
@@ -114,7 +121,7 @@ for (const [face, open, column] of [['a made draft', madeDraft, false], ['"Chang
       await scrollTo(page, DOWN);
       const again = await settled(page);
       if (JSON.stringify(again) !== JSON.stringify(down)) faults.push(`${width} by ${height}, further down: ${JSON.stringify(again)}, before the pull ${JSON.stringify(down)}`);
-      if (Math.abs(down.box[1] - down.header - STAY) > 1) faults.push(`${width} by ${height}: the bookmark ${down.box[1] - down.header} px under the header, its place ${STAY}`);
+      if (boxed && Math.abs(down.box[1] - down.header - STAY) > 1) faults.push(`${width} by ${height}: the bookmark ${down.box[1] - down.header} px under the header, its place ${STAY}`);
       await scrollTo(page, 0);
     }
     expect(faults).toEqual([]);
