@@ -7,6 +7,9 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 
+/* One line for what stands beside a label, a list's names and an entry's words alike: the key column is the label column's width. */
+.lk-ledger-page { --lk-key: var(--lk-label); }
+
 /* L1 · the head flush left: the rating word at the head size, its sentences beneath, the one labelled field. */
 .lk-ledger-head { padding: 0 0 1rem; }
 .lk-ledger-rating { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0 0 0.2rem !important; }
@@ -23,6 +26,8 @@
 .lk-ledger-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 2rem; }
 @container lkpage (min-width: 44rem) { .lk-ledger-lists { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .lk-ledger-lists .lk-roll__list { columns: 1; }
+/* On a wide sheet every list of the trade stands on the same four columns: two under each head, four under a head alone. */
+@container lkpage (min-width: 56rem) { .lk-ledger-lists .lk-roll__list { columns: 2; } .lk-ledger-part .lk-roll__list { columns: 4; } }
 /* Row 621: the settlement's own line under the two lists takes the space its other lines have. */
 .lk-ledger-lists ~ .lk-ledger-desk { margin-top: 1rem !important; }
 .lk-ledger-part { margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px solid var(--_hairline); }
