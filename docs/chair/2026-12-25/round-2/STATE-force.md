@@ -29,7 +29,7 @@ Nothing of the list. What is left, and why:
 ## What is red and why
 
 Compared by name with the start commit 72c291af. Red there too, and not touched by this lane: bar5SafetyLawBand (b), powerKindNameReads (its two rows: seatState.js, ownLineHolds.js, factionDynamics.js),
-stateProseKernel (the counts of pools by size), worldFactRederive A7, tailTies3Batch1 KEEP (a), tailExportsPdf2Batch2 (one row of coal), groveCircleSixSurfaces, storedHookShown (three).
+stateProseKernel (the counts of pools by size), worldFactRederive A7, tailTies3Batch1 KEEP (a), tailExportsPdf2Batch2 (one row of coal; green since the last merge), groveCircleSixSurfaces, storedHookShown (three).
 Red there too, in the wider lists: cultureTrueGrid.owner, proseComposed.walker, proseDrawnAnchors.walker, proseWaveGate.walker (the count of units), finalRecordCensus, corpusCureGuards (five towns of the economy
 desk), changeLogMakerAlone, presumedThings.walker, proseMoveGrammar.walker, dossierWordsHold, organicPeopleTowns, observedShapeReaders.walker, goldenViewModel, magicAudience, magicMeasuresApart,
 dossierStateProseProjection (the pinned measures of the corpus), fortuneLawSafety, presumptionClasses.walker, proseWiringCensus.walker, samenessHideable.walker, usageCodes.walker, safetyReaderBytes,
@@ -55,7 +55,10 @@ npx vitest run tests/domain/coherence tests/components/round2ForceLines.test.jsx
 npx vitest run tests/domain/townEdit tests/property/espionageRiderDormancyFence.test.js
 npx vite build, then node scripts/boot-smoke.mjs --dist dist
 
-No draw moves: births made with this lane's lines in the generators and without them are the same to the letter, but for the cured words and one card of military contracts.
+No draw moves: births made with this lane's lines in the generators and without them are the same to the letter, but for the cured words and the card of military contracts that rested on a hireling hall.
+
+What was run where: the wide list of tests that name a touched file ran before the last merge with slips-defence and slips-power. After it ran the coherence and townEdit tests, the fence of the spies
+(its number has not moved), this lane's own tests, every test of the first list that had been red, types, strict types, lint, the build and the smoke.
 
 ## Lines changed in files that another lane holds
 
