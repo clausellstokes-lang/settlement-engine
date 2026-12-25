@@ -77,7 +77,7 @@ export const PRICE_LIST_NAMES = Object.freeze({
   'pig iron': keep('iron'),
   'dyed cloth': keep('textiles'), // as Dyed cloth and quality textiles
   'grain and produce': keep('grain'), // the earlier seat's Create 600 (1 row)
-  'fine arms': keep('arms'), 'finished cloth': keep('textiles'), 'sawn timber': keep('timber'), // the labels Economics takes from what is made here (e9df6d86eb)
+  'fine arms': keep('arms'), 'finished cloth': keep('textiles'), 'sawn timber': keep('timber'), 'bars of rock salt': keep('salt'), // the labels Economics takes from what is made here (e9df6d86eb)
   // REPOINT — another catalogue good is plainly right.
   'smoked seafood': repoint('fish'), // 69 +1 (guessed: Salt)
   'mineral salts': repoint('salt'), // 26 (guessed: Fish)

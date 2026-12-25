@@ -70,7 +70,7 @@ const KEEP = {
   'dried and salted provisions': 'provisions', 'cotton cloth in bulk': 'textiles', 'refined iron ingots': 'iron',
   'imported silk': 'textiles', 'steel and iron': 'iron', 'salted provisions and hardtack': 'provisions',
   'advanced weapons and armor': 'arms', 'flour and meal': 'flour', 'silk from eastern routes': 'textiles', 'pig iron': 'iron', 'dyed cloth': 'textiles', 'grain and produce': 'grain',
-  'fine arms': 'arms', 'finished cloth': 'textiles', 'sawn timber': 'timber', // RE-AIMED 2026-12-25: eight new labels classed (these and the five of OWN), by e9df6d86eb
+  'fine arms': 'arms', 'finished cloth': 'textiles', 'sawn timber': 'timber', 'bars of rock salt': 'salt', // RE-AIMED 2026-12-25: nine new labels classed (these and the five of OWN), by e9df6d86eb
 };
 const REPOINT = { 'smoked seafood': 'fish', 'mineral salts': 'salt', 'salt slabs': 'salt', 'raw gemstones': 'luxury_goods', 'processed textiles': 'textiles', 'quality horses': 'livestock' };
 const NO_ROW = ['magical identification', 'weapon enchantment', 'ship passage', 'contraband goods', 'ship construction', 'planar trade access'];
