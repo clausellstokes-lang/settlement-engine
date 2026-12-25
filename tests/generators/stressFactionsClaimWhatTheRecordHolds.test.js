@@ -41,7 +41,8 @@ const PAIRS = [
   ['r2s-politically_fractured-metropolis-0', 'controls a distinct district or institution', 'Claims legitimate authority through different means and has a following of its own.'],
   ['r2r-village-25', 'controls a distinct district or institution', 'Claims legitimate authority through different means and has a following of its own.'],
   ['r2s-wartime-metropolis-0', "Currently functioning smoothly: the war is going well enough that its authority isn't contested.", 'While the war goes well, few people ask what it does.'],
-  ['r2s-wartime-metropolis-3', "Currently functioning smoothly: the war is going well enough that its authority isn't contested.", 'While the war goes well, few people ask what it does.'],
+  // RE-KEYED 2026-12-25: r2s-wartime-metropolis-3 -> 17 and r2r-city-31 -> 199, the next of each family that shows the line
+  ['r2s-wartime-metropolis-17', "Currently functioning smoothly: the war is going well enough that its authority isn't contested.", 'While the war goes well, few people ask what it does.'],
   ['r2s-monster_pressure-metropolis-2', 'temporarily powerful because they are useful', 'Outside professionals brought in or passing through; wanted while the monsters are.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-religious_conversion-village-3 lit draws no rival-sides line for
   // its faith; the lowest r2s-religious_conversion-village whose faith draws it is village-7 (7 8 9 15 18 19 of 200)
@@ -52,7 +53,7 @@ const PAIRS = [
   ['r2s-recently_betrayed-town-22', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-10 lit draws no bread hook; the lowest r2r-city that draws
   // it is city-12 (12 23 56 95 100 105 of 200)
-  ['r2r-city-31', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
+  ['r2r-city-199', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
 ];
 /** KEEP: a true sibling of a cured line, green before and after [seed, words that must still print] */
 const KEEP = [

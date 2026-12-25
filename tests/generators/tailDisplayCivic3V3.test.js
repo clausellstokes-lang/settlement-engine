@@ -44,7 +44,8 @@ const CURED = [
   ['r2s-mass_migration-thorp-3', 'Lodging and a way onward', 'black market passage: A way onward is sold to newcomers who were told to move on.'],
   // 2026-11-15 BAR2-LABELS-2 LB4 (the chair's grant LB7): the anchor re-keyed by its identity, the same slot of the same town. r2r-town-9's military
   // gate is 0.88 (Moderate), so its guard line is the irregular-pay line now ("well paid" only at a gate of 1, safetyLineTruth.js :: payTruth).
-  ['r2r-town-9', 'keep what rounds they can while the supplies they need are cut off', 'The garrison and town watch are disciplined but resource-constrained: motivated with inadequate equipment and irregular pay.'],
+  // RE-AIMED 2026-12-25: no garrison stands there now and its military gate is 1, so the well-paid line stands (no road reaches it, and no crisis is on it, as before)
+  ['r2r-town-9', 'keep what rounds they can while the supplies they need are cut off', 'The town watch is well paid, well equipped and patrols properly.'],
 ];
 // [seed, a true sibling that must still print]
 const KEPT = [

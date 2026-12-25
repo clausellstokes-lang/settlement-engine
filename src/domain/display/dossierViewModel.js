@@ -286,7 +286,11 @@ export function deriveViability(settlement) {
         ['DC4', `Some of what ${town} eats is brought in ${route}; its own land does not produce enough.`], // TAIL-DEFECON-D: 'much' overclaimed
       ], [true, true, seen.keepsOrder && seen.paysItsWay, true], '');
     } else {
-      line = pick([
+      // a road that brings some food, or none: the maker took grain off the imports
+      line = importsTakenOff(settlement).includes('grain') ? pick([
+        ['DN3', `${town} grows less than it eats, and no food comes in by trade to make up the difference.`],
+        ['DN4', `${town}'s own land does not grow enough, and no food reaches it from outside.`],
+      ]) : pick([
         ['DL1', `${town} grows less than it eats, and its trade brings in little food to make up the difference.`],
         ['DL2', `${town}'s own land does not grow enough, and little food reaches it from outside.`],
       ]);
