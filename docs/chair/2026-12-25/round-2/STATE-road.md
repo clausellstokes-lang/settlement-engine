@@ -20,7 +20,7 @@ The question stands in `institutionDescShown.js`, through `src/domain/display/de
 - `plain` is one sentence or a list, each a string or `{ text, needs, excludes }`; the first that fits is printed.
 - Order of the answer: the stored line where it fits; else another line of the house's own pool that fits; else the plain line; else the stored line.
 - What the draw declares already (`DESC_VARIANT_DECLARATIONS`, the sibling sets) is asked too. It needs a row only for a plain line, or where the pool's first line says the same and declares nothing.
-- The draw never reads this table: no birth moves by it. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. A house of the maker's own making and words they wrote are never asked.
+- The draw never reads this table: no birth moves by it. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. A house of the maker's own making and words they wrote are never asked.
 
 ## The classes
 1. Cured at the print (`descForThePlace.js`, the rows of `institutionDescNeeds.js`). Members the list had missed, closed with it: the fishers' landing, the fishing

@@ -8,6 +8,7 @@ import { TERRAINS } from '../../../src/data/worldFactOptions.js';
 import { SELECTABLE_ROUTE_VALUES } from '../../../src/domain/tradeRouteSemantics.js';
 import { getCompatibleResources } from '../../../src/domain/resourceTerrainCompatibility.js';
 import { nativeSemanticResourceKeys } from '../../../src/domain/content/customContentSemanticAuthority.js';
+import { impliedGroundsOnPage } from '../../../src/domain/facts/houseInputAtHand.js';
 import { PLACE_BOUND_GROUNDS, groundsStandingOf, groundStands, settingsStanding } from '../../../src/domain/facts/groundsStanding.js';
 
 describe('the grounds that stand', () => {
@@ -35,5 +36,12 @@ describe('the grounds that stand', () => {
   it('a place that does not say its terrain or its route loses nothing', () => {
     expect(groundsStandingOf({ nearbyResources: ['deep_harbour', 'crossroads_position'] })).toEqual(['deep_harbour', 'crossroads_position']);
     expect(groundsStandingOf(null)).toEqual([]);
+  });
+
+  it('a landing at work proves the water it fishes: the sea its fishing grounds, any river the river\'s fish, and none where the water is gone', () => {
+    const proves = (/** @type {string} */ terrainType, /** @type {string} */ tradeRouteAccess) => impliedGroundsOnPage(/** @type {any} */ ({ config: { terrainType, tradeRouteAccess, nearbyResources: [] },
+      institutions: [{ name: "Fisher's landing" }], economicState: { primaryImports: [], foodSecurity: { foodRecord: { foodSources: ['fish'] } } } })).there;
+    for (const [terrain, route, grounds] of [['coastal', 'port', ['fishing_grounds']], ['coastal', 'isolated', ['fishing_grounds']], ['riverside', 'road', ['river_fish']],
+      ['plains', 'river', ['river_fish']], ['forest', 'river', ['river_fish']], ['plains', 'road', []]]) expect([terrain, route, proves(String(terrain), String(route))]).toEqual([terrain, route, grounds]);
   });
 });

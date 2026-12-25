@@ -31,7 +31,7 @@
  *
  * @enforced-by tests/generators/bar4RecordHouseInput.test.js
  */
-import { groundsStandingOf, groundStands, settingsStanding } from './groundsStanding.js';
+import { groundsStandingOf, settingsStanding } from './groundsStanding.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { availableNativeResourceKeys, resourceKeyForLabel } from '../resourceSemantics.js';
 import { hasTradeRouteConnection, waterAccessKind } from '../tradeRouteSemantics.js';
@@ -987,9 +987,10 @@ export const impliedGroundsOnPage = (record) => {
   return { there, used };
 };
 
-/** What the houses prove, as far as today's road and land allow it (round 2 of 2026-12-25, road.md class 5): a landing on a river proves the river's
- * fish, and one that has lost its water proves none. @param {string[]} grounds @param {InputRecord | null | undefined} record @returns {string[]} */
+/** What the houses prove, as far as today's water allows it (round 2 of 2026-12-25, road.md class 5): a landing at the sea proves its fishing grounds, one on
+ * any river the river's fish, and one that has lost its water proves none. @param {string[]} grounds @param {InputRecord | null | undefined} record @returns {string[]} */
 const groundsProvedHere = (grounds, record) => {
-  const config = /** @type {{ config?: Record<string, unknown> | null } | null | undefined} */ (record)?.config;
-  return [...new Set(grounds.map((g) => (g === 'fishing_grounds' && !groundStands(config, g) ? 'river_fish' : g)).filter((g) => groundStands(config, g)))];
+  const water = waterAccessKind(str(record?.config?.terrainType), str(record?.config?.tradeRouteAccess));
+  const fishOf = water === 'maritime' ? ['fishing_grounds'] : water === 'river' ? ['river_fish'] : [];
+  return [...new Set(grounds.flatMap((g) => (g === 'fishing_grounds' ? fishOf : [g])))];
 };
