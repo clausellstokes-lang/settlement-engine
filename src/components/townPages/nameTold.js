@@ -1,6 +1,6 @@
 import { personOf } from '../new/tabs/peopleView.js';
 import { cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
-import { institutionDescShown } from '../../domain/display/institutionDescShown.js';
+import { houseDesc } from './houseDesc.js';
 import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
@@ -53,7 +53,7 @@ export function nameTold(town, key) {
         const shown = institutionHouseLabelShownIn(String(i.name), town);
         return [i.name, shown, nameMarkPrinted(String(shown || '')), houseNameShownIn(i.name, town), institutionDisplayNameShownIn(String(i.name), town)].some(isIt);
       });
-      return house ? told(institutionDescShown(house, town, { audience: 'owner' })) : null;
+      return house ? told(houseDesc(house, town)) : null;
     }
     case 'Powers': {
       const row = list(town?.powerStructure?.factions).find((f) => isIt(nameOf(f)) || isIt(powerNameListed(town, nameOf(f))));
