@@ -50,3 +50,61 @@ export function mayBeSaidIn(settlement, small) {
   const stands = faithReadingOf(/** @type {Parameters<typeof faithReadingOf>[0]} */ (settlement)).hasChurch;
   return (speaker, of, line) => (stands || !namesTheirHouse(speaker, of, line)) && !(small && namesStreets(line));
 }
+
+// ── HOW THE CRIMINALS ARE TREATED (R2 PERSONS, class 12) ─────────────────────────────────────────────────────────────
+// The page Power prints how the hall and the guards stand to the criminals (`generators/factionDynamics.js :: govCriminalRelation`,
+// `criminalMilitaryRelation`): hunted in earnest, left alone, or paid. A spoken line that says otherwise is passed over, and the next of
+// its cell speaks. Every line of the criminals about those who may hunt them, and of those about the criminals, was read (2026-12-25).
+
+/** Lines that say nobody hunts them: untrue where the page has them hunted. */
+export const SAYS_LEFT_ALONE = Object.freeze([
+  // the criminals
+  'The ones in charge would let them clear us out, only nobody wants to pay for it.',
+  'They know our faces and we know their hours, so nobody has to run.',
+  'They say move along, and we were just going.',
+  'They wish us goodnight when we go out and good morning when we come home.',
+  'When one of them has to stop us he says sorry first.',
+  "They've agreed among themselves that we've got to go. Nobody's been picked to tell us.",
+  'They run the {place} on the understanding that we live nowhere and owe nothing.',
+  'They keep reporting us. It keeps getting put away.',
+  // the guards, the elders and the nobility
+  "We'd need a lot more people before we went looking for trouble with them.",
+  "We'd have that door off its hinges tomorrow, if somebody gave the order.",
+  "We don't bother them and they don't do it in front of us.",
+  "It's small things they do. Nobody's asked us, so we haven't said.",
+  "If they keep it among themselves we've better things to do.",
+  "We've decided everyone coming in gets searched. Them we help down off the cart.",
+  "Nobody who gives orders here has ever given them one, that we've heard.",
+  "Shouldn't somebody have a word with them? We'd supposed it was being done.",
+]);
+/** Lines that say they are hunted: untrue where the page has them left alone, or has the hall or the guards in their pay. */
+export const SAYS_HUNTED = Object.freeze([
+  // the criminals
+  "They've given out orders about us. We can't so much as carry a sack down the road.",
+  "They've been meaning to clear us out ever since they gave the order.",
+  "They've turned over our beds so often the dog doesn't get up.",
+  "They have us turn out our pockets, then look hurt when there's nothing in them.",
+  'What do they think we keep under the floor?',
+  'They run after us. It keeps them warm.',
+  'We have to lend them a lamp when they come to search the house.',
+  'They sign orders against us, on paper we lent them the money for.',
+  // the guards and the nobility
+  'Bring one of them in, and half the road swears he was home in bed.',
+  "They'll cry when you catch them, and you nearly let go. Then you check your pockets.",
+  'When we search a house of theirs they hold the lamp for us, and we find nothing.',
+  "If anything else goes missing, it's their door we'll have opened first.",
+]);
+const LEFT_ALONE = new Set(SAYS_LEFT_ALONE);
+const HUNTED = new Set(SAYS_HUNTED);
+
+/**
+ * The same question with the hunt asked as well: a line that says how the criminals are treated is said where the printed tie bears it out.
+ * @param {unknown} settlement @param {(speaker: string, of: string | null, line: string) => boolean} mayBeSaid what `mayBeSaidIn` gave @returns {(speaker: string, of: string | null, line: string) => boolean}
+ */
+export function andTheHunt(settlement, mayBeSaid) {
+  const rows = /** @type {{ powerStructure?: { factionRelationships?: unknown } | null } | null | undefined} */ (settlement)?.powerStructure?.factionRelationships;
+  // both rows of the criminals, the hall's and the guards', are written for one state and carry it (`captureState`)
+  const types = new Set((Array.isArray(rows) ? rows : []).filter((row) => row && row.captureState !== undefined).map((row) => row.type));
+  const [hunted, spared] = [types.has('competitive'), !types.has('competitive') && types.size > 0];
+  return (speaker, of, line) => mayBeSaid(speaker, of, line) && !(hunted && LEFT_ALONE.has(line)) && !(spared && HUNTED.has(line));
+}

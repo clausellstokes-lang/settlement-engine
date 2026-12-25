@@ -5,7 +5,7 @@
  */
 import { random as _rng } from '../../kernel/rngContext.js';
 import { pickRandom2, random01 } from '../helpers.js';
-import { sameWork, workKnown } from '../../data/people/workOf.js'; // BAR2-PEOPLE-2 (PP3b): one work, not one category
+import { tensionStandsAlone, tieToldAlone } from '../../domain/people/tieToldAlone.js'; import { sameWork, workKnown } from '../../data/people/workOf.js'; // BAR2-PEOPLE-2 (PP3b): one work, not one category
 import { powerNameAfterArticle, powerNameWithArticle, powerPossessive } from '../../domain/display/powerSentenceName.js'; // NAMES-1 (CN1, the seventh chair's ruling of 2026-11-20, vetoable by the owner): a power in a sentence takes its article; on the blank line, so no cited line moves
 // STRESS_FLAVOR
 export const STRESS_FLAVOR = {
@@ -70,13 +70,13 @@ const tieGlossOf = (rel, cards) => {
 const STRESS_RUMORS = [
   (rel) => {
     var detail;
-    return `${((detail = rel.description.split('—')[1]) == null ? void 0 : detail.trim()) || rel.tension}`;
+    return `${((detail = rel.description.split('—')[1]) == null ? void 0 : detail.trim()) || tieToldAlone(rel)}`;
   },
-  (rel) => `${rel.tension}`,
+  (rel) => tieToldAlone(rel),
   (rel, cards) => {
-    return `${rel.npc1Name} and ${rel.npc2Name} ${tieGlossOf(rel, cards)}. ${rel.tension}`;
+    return tensionStandsAlone(rel) ? `${rel.npc1Name} and ${rel.npc2Name} ${tieGlossOf(rel, cards)}. ${rel.tension}` : tieToldAlone(rel);
   },
-  (rel) => rel.tension,
+  (rel) => tieToldAlone(rel),
 ];
 
 // resolvePartyPair — resolve two party display names (with fallbacks), then

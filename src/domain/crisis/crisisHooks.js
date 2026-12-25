@@ -124,7 +124,7 @@ const TREATER_AS_ONCE_STORED = "a member of the merchants' power, with the seat 
  */
 export function castReasonShown(reason) {
   const said = typeof reason === 'string' && reason.endsWith(NEXT_IN_LINE_SUFFIX) ? reason.slice(0, -NEXT_IN_LINE_SUFFIX.length) : reason;
-  return /** @type {T} */ (said === GAINS_AS_ONCE_STORED ? CAST_REASONS.instigatorGains : said === TREATER_AS_ONCE_STORED ? CAST_REASONS.treaterMerchantMember : said);
+  return /** @type {T} */ (said === GAINS_AS_ONCE_STORED ? CAST_REASONS.instigatorGains : said === TREATER_AS_ONCE_STORED ? CAST_REASONS.treaterMerchantMember : said === CLAIMED_TO_GOVERN ? ACCEPTS_NO_SEAT : said);
 }
 
 /**
@@ -448,6 +448,7 @@ import { STRESS_TYPE_PRINT_SIBLINGS, OCCUPIED_COLLABORATOR_SENTENCE } from '../.
 
 import { titleWordKey } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-17 (3))
 import { crisisLinePrinted } from '../display/crisisLinePrinted.js';
+import { ACCEPTS_NO_SEAT, CLAIMED_TO_GOVERN } from './speakerOfTheSplit.js';
 
 /**
  * A stress entry's own note ("if nothing is done") as it prints: the stored text read again on the final record against its
