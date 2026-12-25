@@ -18,12 +18,13 @@ The order: on an NPC's page several temperaments and several flaws can be chosen
 - ONE LINE IS ONE STEP of the working copy, however often it is changed: it is laid where the line was first changed and what was done since is done again after it. So a word put in and
   taken out again is no change, and nothing is dealt twice. Where something done since cannot be done again, the line is a step of its own at the end and nothing done is lost.
 - THE COUNT (lib/suggestionTally.js): each word is a suggestion of its own, kept where it stands in the line when the page is saved.
-- THE GUIDE: one sentence.
+- THE GUIDE: one sentence, its two names in guideControls.js.
 
 ## WHAT IS NEXT
 
-1. The wider tests, read against the start. 2. The push. 3. Last, births by the new list, in a commit of its own that can be left out.
+Nothing of the order is left. Births by the new list stand in a commit of their own (see BIRTHS); leaving that one commit out leaves everything else whole.
 
+@@BIRTHS@@
 ## CHOICES MADE HERE, FOR THE CHAIR
 
 1. Coming to a line that holds words, those are among the five from the start, first and on the black blot ("as many as are chosen"). Before, the one that stood was left out of the five.
@@ -36,11 +37,13 @@ The order: on an NPC's page several temperaments and several flaws can be chosen
 
 ## THE PROOF
 
-- tests/data/traitWords.test.js, tests/data/contraryTraits.test.js, tests/domain/townEdit/personTraitLines.test.js, tests/ui/townPagesTraits.test.jsx
-- Run: npx vitest run <the four files>
+- tests/data/traitWords.test.js, tests/data/contraryTraits.test.js, tests/domain/townEdit/personTraitLines.test.js, tests/ui/townPagesTraits.test.jsx,
+  tests/components/traitLinesPrinted.test.jsx (a reader's page, the public copy and the print: the words, and nothing more; a hidden personality leaves none)
+- Run: npx vitest run --maxWorkers=2 <the five files>
 - 402 real births (67 of each of the six sizes, at war, 12,584 NPCs), this lane against the start: the same byte for byte.
 - In the browser (Chromium, 1440 by 900 and 390 by 844): empty Temperament beside "paranoid", three chosen, the die, a flaw line of eight words. No line moved at 1440 while words were chosen, nothing
-  was cut, no page wider than the window. Then a run of random presses, dice, typing, undoing and deleting: 525 acts, no contrary word offered, no press moved the other line.
+  was cut, no page wider than the window. Then random presses, dice, typing,
+  undoing and deleting, three runs, 1,092 acts: no contrary word offered among the five (the last run read the typed matches too), and no press moved the other line.
 
 ## EVERY NEW SENTENCE FOR A READER
 
@@ -48,4 +51,12 @@ The order: on an NPC's page several temperaments and several flaws can be chosen
 
 ## RED AND WHY
 
-To be filled from the wider run.
+Run by name: every test that names a file this lane touches (456 files), all of tests/lint and tests/architecture but the closed file, and the Guide's (23 files). Every red was run again on the start
+commit and its message held against this lane's: the same names, the same messages. 57 less 3 in the pages, stores and inventories, 98 in the generators and rules, 44 and 18 in the other inventories.
+Two walkers count files and say so in the figure (sovereigntyLightingContract, mutationCoverageManifest; the new tests have their entries). The 3 were this lane's or the machine's:
+- proseTasteCorruption: the reader of a trait's line joins what corruption.js brings with it; set to the new truth.
+- balanceCodes, flavorFields.census: out of time on a full machine; green when run alone.
+Set to the new truth, each with its reason in a line: personTyped, personAttributeTemperament, townPagesReadyHand, townPagesPersonDice, townPagesPersonOneDoor.
+tests/property/espionageRiderDormancyFence.test.js: green, its number unmoved, with births and without.
+The first page (verify:dist) is within its budget. Two later chunks are over their ceilings at the start by the same tests (the engine 1,071,334 B, then 1,071,339; the lazy data 811,081 B, then 811,688).
+supabase/functions/_shared/engineBundle.js was older than its source at the start; this lane did not build it, so a forge on the server reads the new births only once it is built.
