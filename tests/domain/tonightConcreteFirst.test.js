@@ -52,7 +52,14 @@ describe('R11 · the Tonight sheet prefers the concrete', () => {
   });
 
   it('soak1k-378: the seat (the crisis\'s target) with an abstract goal, the crisis secret withheld and no temperament on the record is voiced with nothing, never the abstract goal', () => {
-    const seat = composeTonightSheet(born[EMPTY_SEAT_SEED]).people.find((p) => p.why === 'seat');
+    // RE-KEYED 2026-12-25: the same town with its seat's goal PLANTED abstract, short and long, why: since 98f7df3cdc (in a crisis, the people it hits hardest want something because of it) every seat of
+    // soak1k-0 to -2099 has a want that can be voiced; the target, the withheld secret and the missing temperament are the town's own
+    const planted = structuredClone(born[EMPTY_SEAT_SEED]);
+    const holder = planted.npcs.find((n) => n.id === 'npc_household_elder');
+    const ABSTRACT = "Preserve the institution's position through the transition without abandoning the congregation";
+    expect([isVoiceableWant(ABSTRACT), holder.personality.dominant, holder.secret.what.length > 0], 'the premise').toEqual([false, null, true]);
+    holder.goal = { short: ABSTRACT, long: ABSTRACT };
+    const seat = composeTonightSheet(planted).people.find((p) => p.why === 'seat');
     // COMPOSED 2026-11-09 (STYLE-2-MERGE, SW-7 point): SW-7 re-keyed this arm at its own base seed (868, Slavica
     // Smirnov -> 'secret') under fb712a8d7's frame-keyed refusal; car 4 had already moved the arm to soak1k-78. Measured at
     // the merged tree, soak1k-78's seat still says 'want' with nothing: the frame refusal does not reach this roster.

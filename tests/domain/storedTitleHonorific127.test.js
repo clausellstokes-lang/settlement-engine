@@ -125,6 +125,7 @@ describe('127-31 F3: EVERY READ OF A PERSON\'S `gender` OUTSIDE THE MINT IS ONE 
       [join('src', 'domain', 'people', 'patronage.js')]: 1, // the title in the culture's words, handed to `titleShownIn`
       [join('src', 'domain', 'seat', 'changeOfRuler.js')]: 1, // the kin who follows a ruler, for the line's word (son, daughter)
       [join('src', 'domain', 'seat', 'seatRead.js')]: 1, // the seat's `sex`, for the ruler's own title
+      [join('src', 'domain', 'seat', 'titleAsHeld.js')]: 1, // 2026-12-25: the seat's own title, as the one who sits in it bears it (625a1c4eb5)
       [join('src', 'domain', 'summary', 'tonightSheet.js')]: 1, // the title in the culture's words, handed to `titleShownIn`
       [join('src', 'domain', 'townEdit', 'addPerson.js')]: 1, // the mint of a person the maker adds, as a birth writes the holder's form
       [join('src', 'domain', 'townEdit', 'governmentChoose.js')]: 1, // the seat's `sex`, for the ruler's own title

@@ -52,17 +52,19 @@ const fareBranchOf = (t) => Object.entries(FOOD_CULTURE).find(([, lines]) => lin
 
 /** THE CELL (R24d; A2's table at d447ee31e): printed Famine over production adequate (C 3, V 3) or surplus (C 1). */
 const CELL = /** @type {const} */ ([
-  ['C', 'dp-hamlet-117', 'adequate'], ['C', 'dp-hamlet-171', 'adequate'], ['C', 'dp-village-76', 'adequate'],
+  // RE-KEYED 2026-12-25: C dp-hamlet-171 -> -224 and V dp-hamlet-100 -> -25, why: their harvest moved (ea2fd379bd, befb22eda6), so production reads surplus and strained there; the lowest of each
+  // family not yet here that is in the cell and draws K1
+  ['C', 'dp-hamlet-117', 'adequate'], ['C', 'dp-hamlet-224', 'adequate'], ['C', 'dp-village-76', 'adequate'],
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was C dp-village-54, whose production reads adequate now; no village or hamlet of C or V, 0 to 399, prints Famine over
   // surplus, so the famine is ticked, and bar0-village-famine-rand-1 is the lowest of that family that does
   ['F', 'bar0-village-famine-rand-1', 'surplus'],
-  ['V', 'dp-hamlet-100', 'adequate'], ['V', 'dp-hamlet-139', 'adequate'], ['V', 'dp-village-76', 'adequate'],
+  ['V', 'dp-hamlet-25', 'adequate'], ['V', 'dp-hamlet-139', 'adequate'], ['V', 'dp-village-76', 'adequate'],
 ]);
 // RE-AIMED 2026-12-22 (the grid's law): C dp-hamlet-171 stands for C dp-village-51, whose production reads strained now
 /** The cell's places whose Dawn Work stands on F6's index of the food branch (measured: `close-7/mirror/`). */
 // point 124 (the pick keys on the town's id, no longer its name), measured: the K1 drawers under the id are C dp-hamlet-117,
 // C dp-village-51, V dp-hamlet-100 and V dp-hamlet-139 (they were C dp-village-76, C dp-village-54 and V dp-hamlet-100 by name)
-const K1_PLACES = new Set(['C dp-hamlet-117', 'C dp-hamlet-171', 'V dp-hamlet-100', 'V dp-hamlet-139']); // D13 STABLE-PICKS: the K1 drawers under the rendezvous
+const K1_PLACES = new Set(['C dp-hamlet-117', 'C dp-hamlet-224', 'V dp-hamlet-25', 'V dp-hamlet-139']); // D13 STABLE-PICKS: the K1 drawers under the rendezvous
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);
 

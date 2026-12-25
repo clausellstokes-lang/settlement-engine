@@ -65,7 +65,8 @@ const NOT = [
 /** KEEP: each original where no crime wave stands. */
 const KEEP = [
   // RE-AIMED 2026-12-23 (d2c40b09df: safe or dangerous): was r2r-thorp-12, which prints another safety line now; the lowest thorp of no crime wave that prints it
-  { seed: 'r2r-thorp-2', read: said('safetyDesc'), line: first(WELL[0]) },
+  // RE-KEYED 2026-12-25: thorp-2 -> thorp-26, why: thorp-2 draws another of the pool's kept-in-hand lines now; the lowest thorp of no crime wave that prints this one
+  { seed: 'r2r-thorp-26', read: said('safetyDesc'), line: first(WELL[0]) },
   { seed: 'r2r-village-5', read: said('economicDragDesc'), line: sentences(HARM[0])[1] },
   { seed: 'r2s-occupied-thorp-0', read: said('safetyDesc'), line: OCCUPIED[0] },
 ];
@@ -80,7 +81,8 @@ const TIMBER_NOT = [
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-metropolis-14, no timber hook now; the lowest metropolis on a road or crossroads that buys no timber and prints the twin (-33 stands on a river)
   // RE-AIMED 2026-12-23 (d4c98b156a: the cultures): was r2r-metropolis-2, no timber hook now; the next metropolis of the same case after -40
   // RE-AIMED 2026-12-23 (3f08e515fe: the past): the third was r2s-insurgency-city-3, which buys its shipbuilding timber now, so the rafts are true there; no insurgency city of 400 on water prints the twin, and r2r-metropolis-33, on a river, is the lowest metropolis that does
-  { seed: 'r2r-metropolis-40', not: CARTS }, { seed: 'r2r-metropolis-115', not: CARTS }, { seed: 'r2r-metropolis-33', not: TIMBER_RAFT_HOOK },
+  { seed: 'r2r-metropolis-40', not: CARTS }, { seed: 'r2r-metropolis-115', not: CARTS }, { seed: 'r2r-metropolis-45', not: TIMBER_RAFT_HOOK },
+  // RE-KEYED 2026-12-25: metropolis-33 -> -45, why: 33 has timber enough and prints no timber hook now (ea2fd379bd (what a place sells and buys)); the lowest metropolis on a river that prints the twin
 ];
 // RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-city-4, no timber hook now; the lowest city that imports timber and prints the carts line
 const TIMBER_KEEP = 'r2r-city-18'; // imports Timber

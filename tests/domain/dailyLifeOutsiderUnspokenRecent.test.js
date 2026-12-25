@@ -168,7 +168,13 @@ function expected(rec, P) {
   const ev = String(beat?.references?.eventName ?? '');
   if (beat && ev && ev !== EVENT_TYPE_NAMES.crime_wave && ev !== EVENT_TYPE_NAMES.corruption_scandal) rc.push({ b: 'beat', t: say('recent_changes', P.RECENT_CHANGES, 'beat', (t) => fillEvent(t, ev)) });
   const fresh = deriveAllActiveConditions(rec).filter((c) => (c.duration?.elapsedTicks ?? 0) < 2);
-  for (const c of fresh.slice(0, 2)) { const b = `condition.${c.archetype}`; if (P.RECENT_CHANGES[b] && !rc.some((p) => p.b === b)) rc.push({ b, t: say('recent_changes', P.RECENT_CHANGES, b) }); }
+  // RE-AIMED 2026-12-25: old, every new condition with a pool; new, but those a crisis leaves at the birth whose lines speak of something else, by 7277e82277 (a debt is no lost tax, a split no
+  // office nobody obeys, raids no war)
+  const crises = [rec.stress].flat().map((/** @type {any} */ x) => String(x?.type ?? ''));
+  const ofAnother = (/** @type {any} */ c) => c.triggeredAt?.sourceEventType === 'GENERATION' && ((c.archetype === 'regional_tax_revenue_disruption' && crises.includes('indebted'))
+    || (c.archetype === 'regional_authority_instability' && crises.includes('politically_fractured'))
+    || (c.archetype === 'war_pressure' && crises.includes('monster_pressure') && !crises.includes('wartime') && !crises.includes('under_siege')));
+  for (const c of fresh.slice(0, 2)) { if (ofAnother(c)) continue; const b = `condition.${c.archetype}`; if (P.RECENT_CHANGES[b] && !rc.some((p) => p.b === b)) rc.push({ b, t: say('recent_changes', P.RECENT_CHANGES, b) }); }
   const acuteOf = (/** @type {any} */ t) => !isRating(t) && (t.currentStage === 'imminent' || t.currentStage === 'realized');
   const acute = threats.filter((t) => t.visibility === 'open' && acuteOf(t)).sort((a, b) => b.severity - a.severity);
   for (const t of acute.slice(0, 2)) { const b = `threat.${t.type}.${formOf(t, rec)}.${t.currentStage}`; if (P.RECENT_CHANGES[b] && !rc.some((p) => p.b === b)) rc.push({ b, t: say('recent_changes', P.RECENT_CHANGES, b) }); }

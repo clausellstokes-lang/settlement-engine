@@ -67,7 +67,9 @@ const POW6A = (/** @type {string} */ c, /** @type {string} */ seat) => {
 };
 // [seed, the sentence that must not print, what prints instead]
 const CURED = [
-  ['r2r-city-44', "The Military/Guard takes the hall's orders no longer.", "The Military takes the hall's orders no longer."],
+  // RE-KEYED 2026-12-25: city-44 -> city-7, why: its Military follows the hall now; the lowest r2r-city that prints the line. RE-AIMED 2026-12-25: old "takes the hall's orders no longer",
+  // new "no longer takes the hall's orders", by 6b022ba5f2 (powers, said plainly)
+  ['r2r-city-7', "The Military/Guard no longer takes the hall's orders.", "The Military no longer takes the hall's orders."],
   // RE-PICKED BY THE PREMISE (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): lit, r2r-hamlet-18 holds its Military/Guard on the roster
   // and no sentence names it; r2r-hamlet-10 is the lowest r2r-hamlet of the census's 60 whose text names the Guard in a
   // sentence (10, 27), and it prints the row's own pair (was r2r-hamlet-18)
@@ -76,7 +78,8 @@ const CURED = [
   // Lit, r2r-city-37 no longer prints it, nor any r2r-city of 200; r2r-town-7 is the lowest census r2r seed that prints the
   // pair (town 7, 111, 188; metropolis 69 ...). The original pair kept (was r2r-city-37)
   // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was r2r-town-7, whose Military is no longer estranged
-  ['r2r-town-145', 'The hall is at odds with the Military/Guard.', 'The hall is at odds with the Military.'],
+  // RE-KEYED 2026-12-25: town-145 -> r2r-hamlet-18, why: no r2r-town of 200 prints it now (quarrels come from people at odds since 8dc9096ff4); the lowest of the next size that does
+  ['r2r-hamlet-18', 'The hall is at odds with the Military/Guard.', 'The hall is at odds with the Military.'],
   // point 124 (the arrangement keys on the town's id): r2r-village-50 now names its two estranged powers as the subject; the pair
   // in that arrangement (was 'The hall is at odds with the Military/Guard and the Religious Authorities.' / '... the Guard and ...')
   ['r2r-village-50', 'The Military/Guard and the Religious Authorities are at odds with it.', 'The Military and Religion are at odds with it.'], // RE-AIMED 2026-12-21 (the chair's ruling: "Religion" takes no article)
@@ -93,7 +96,8 @@ const CURED = [
   // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was r2r-metropolis-8, whose crisis raises no claimants now, nor does any r2r-metropolis of 400;
   // the file's other family, a vacant seat asked for: r2s-succession_void-city-55 is the lowest that names both lines
   ['r2s-succession_void-city-55', 'Noble Claimant (Senior Line) and Noble Claimant (Reform Line) contend for it.', 'The Senior Line and the Reform Line contend for it.'],
-  ['r2r-metropolis-39', 'Bloc will back whichever side meets its price.', 'The Neutrals will back whichever side meets their price.'],
+  // RE-KEYED 2026-12-25: r2r-metropolis-39 -> r2s-politically_fractured-metropolis-2, why: 39 raises no neutral bloc now; the lowest of the family whose crisis raises it
+  ['r2s-politically_fractured-metropolis-2', 'Bloc will back whichever side meets its price.', 'The Neutrals will back whichever side meets their price.'],
 ];
 // [seed, a true sibling that must still print]
 const KEPT = [

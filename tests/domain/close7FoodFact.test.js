@@ -74,7 +74,8 @@ describe('(a) red first, by name: no shortage line where the page prints Secure'
     // 45 -> 46: Dawn Work's food branch has a line of its own for a siege, and it says that food is counted
     expect(SHORTAGE.length).toBe(46);
   });
-  for (const [corpus, seed] of /** @type {const} */ ([['V', 'dp-city-83'], ['C', 'dp-town-27'], ['C', 'dp-city-12'], ['C', 'dp-metropolis-3'], ['V', 'dp-town-13']])) {
+  // RE-KEYED 2026-12-25: C dp-town-27 -> -17, C dp-metropolis-3 -> -1, why: their harvest moved (ea2fd379bd, befb22eda6) and they print less than Secure now; the lowest of each family that prints Secure over a strained production
+  for (const [corpus, seed] of /** @type {const} */ ([['V', 'dp-city-83'], ['C', 'dp-town-17'], ['C', 'dp-city-12'], ['C', 'dp-metropolis-1'], ['V', 'dp-town-13']])) {
     it(`${corpus} ${seed}`, () => {
       const s = birth(seed, corpus);
       expect(atomHolds('food: ≥ secure', factsOf(s)), `${seed}: the page prints Secure or Surplus`).toBe(true);
@@ -84,15 +85,17 @@ describe('(a) red first, by name: no shortage line where the page prints Secure'
 });
 
 describe('(b) the controls: a printed "Pressured" keeps its shortage line (R24a (a))', () => {
-  it('V dp-metropolis-57 prints Pressured, and its fare still says people go short', () => {
-    const s = birth('dp-metropolis-57', 'V');
+  // RE-KEYED 2026-12-25: V dp-metropolis-57 -> -7, why: 57 is not Pressured now (the same harvests); the lowest of its family that is and says so
+  it('V dp-metropolis-7 prints Pressured, and its fare still says people go short', () => {
+    const s = birth('dp-metropolis-7', 'V');
     expect(atomHolds('food: = pressured', factsOf(s))).toBe(true);
     expect(shortageSaid(s).some((w) => w.startsWith('food_culture.'))).toBe(true);
   }, 120000);
-  it('the twin of dm24-hamlet-1 (read24/dm24-twins.jsonl: the visitor\'s hamlet config, seed dm24-hamlet-1) prints Pressured, and keeps it', () => {
-    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'hamlet', _randomizePriorities: true }), null, { seed: 'dm24-hamlet-1', customContent: {} });
-    // RE-KEYED BY IDENTITY 2026-12-23 (d4c98b156a: the cultures): the same seed's town was Ball\u016bt al-Ahmar
-    expect(s.name).toBe('Maygebeya');
+  // RE-KEYED 2026-12-25: dm24-hamlet-1 -> V dp-hamlet-78 (the same config), why: its production reads adequate now (ea2fd379bd, befb22eda6), so its fare is not short, nor is one of dm24-hamlet-0 to -199;
+  // the lowest V hamlet of 400 that prints Pressured over a strained production
+  it('a hamlet of the visitor\'s config, V dp-hamlet-78 (was the twin of dm24-hamlet-1), prints Pressured, and keeps it', () => {
+    const s = birth('dp-hamlet-78', 'V');
+    expect(s.name).toBe('Navako');
     expect(atomHolds('food: = pressured', factsOf(s))).toBe(true);
     expect(shortageSaid(s).some((w) => w.startsWith('food_culture.'))).toBe(true);
   }, 120000);
@@ -107,7 +110,8 @@ describe('(c) the bound (R24d): the printed band bounds the fare, production pla
     ['dp-village-52', 'famine', 'strained', 'critical'],
     ['dp-village-5', 'pressured', 'surplus', 'adequate'],
     ['dp-metropolis-32', 'pressured', 'critical', 'strained'],
-    ['dp-thorp-2', 'secure', 'adequate', 'adequate'], // inside its bound: unchanged
+    // RE-KEYED 2026-12-25: dp-thorp-2 -> dp-village-0, why: a place with much over reads the surplus fare since 7277e82277 (Daily life agrees with the pages beside it), and every thorp has; the lowest of C that does not
+    ['dp-village-0', 'secure', 'adequate', 'adequate'], // inside its bound: unchanged
     ['dp-village-51', 'famine', 'adequate', 'critical'], // THE MIRROR (R24d): held at A2 ('adequate'), now inside its bound
   ]);
   for (const [seed, printed, production, branch] of CELLS) {
@@ -124,7 +128,8 @@ describe('(d) G6 #8: under a printed "Pressured" no fare line says nobody goes h
   // 2026-12-13 (STAPLE BUILD 3; the staple's U4 at 8a002f4e11, its holder signed as moved by the nineteenth chair, N-9
   // point 4 (d)): V dp-village-31 printed Pressured; the kinds term (5 points of gap a missing kind) now prints it
   // Import-Dependent, the next band below, and its fare holds no "nobody goes short" line there either.
-  for (const [corpus, seed, band] of [['C', 'dp-city-73', 'pressured'], ['V', 'dp-hamlet-144', 'pressured'], ['V', 'dp-village-31', 'importDependent']]) {
+  // RE-KEYED 2026-12-25: C dp-city-73 -> -5, why: 73 is not Pressured now; the lowest of its family that is, over an adequate production
+  for (const [corpus, seed, band] of [['C', 'dp-city-5', 'pressured'], ['V', 'dp-hamlet-144', 'pressured'], ['V', 'dp-village-31', 'importDependent']]) {
     it(`${corpus} ${seed}`, () => {
       const s = birth(seed, /** @type {any} */ (corpus));
       expect(atomHolds(`food: = ${band}`, factsOf(s))).toBe(true);

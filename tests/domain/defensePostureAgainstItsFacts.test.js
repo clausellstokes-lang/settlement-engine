@@ -55,8 +55,9 @@ const KEEPS = 'rr3-city-indebted-rand-4'; // RE-KEYED 2026-12-23 (RUN 19; 3d53e4
  */
 // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): rr3-town-calm-rand-2 reads Defensible now; the lowest calm town of the family that is Well-Defended and draws the strong
 // pool is rr3-town-calm-rand-6
-const WEAK_BAR_FROM = 'rr3-town-calm-rand-6';
-const LIFTED = 'rr3-town-calm-rand-6 with its Invasion & War bar made Weak';
+// RE-KEYED 2026-12-25: rr3-town-calm-rand-6 -> -28, why: 6 stands so high on the readiness ladder now that the line tip's pool is the strong one too, and the row is silent; the lowest where it is not
+const WEAK_BAR_FROM = 'rr3-town-calm-rand-28';
+const LIFTED = 'rr3-town-calm-rand-28 with its Invasion & War bar made Weak';
 const WEAK_MILITARY = 30;
 const ARM = [...SEEDS, LIFTED];
 const TOWNS = {};
@@ -234,15 +235,21 @@ describe('no strong posture beside a guard that exists on paper', () => {
 // town or city of those 200 goes short): rr3-city-calm-rand-11 (Fortress) and rr3-city-wartime-rand-4 (Well-Defended).
 // RE-KEYED 2026-12-23 (RUN 19; 3f08e515fe, the past): rr3-city-calm-rand-11 is no longer short; the lowest calm city whose Invasion row goes short under a badge that would
 // draw the strong pool is rr3-city-calm-rand-15
-const SHORT = ['rr3-town-religious_conversion-rand-1', 'rr3-city-calm-rand-15', 'rr3-city-wartime-rand-4'];
-const GOES_SHORT = /make do|the defenders go short|worse off|runs short/;
+// RE-KEYED 2026-12-25: the same shape as MADE records (as the walls arm above): the two first towns and rr3-city-wartime-rand-0 (rand-4 is Defensible now; the lowest wartime city on the strong pool), each
+// with ONLY its defence's supply set to the short sum r2s-under_siege-town-4 holds (-5), why: since ea2fd379bd (what a place sells and buys) the trades of all three are at work, and of 4400 births two
+// go short, neither under such a badge. RE-AIMED 2026-12-25: the pool's words of 5fd064a79d (was make do, the defenders go short, worse off, runs short)
+const SHORT = ['rr3-town-religious_conversion-rand-1', 'rr3-city-calm-rand-15', 'rr3-city-wartime-rand-0'];
+const goingShort = (s) => ({ ...s, defenseProfile: { ...s.defenseProfile, chainModifiers: { ...s.defenseProfile.chainModifiers, military: -5 } } });
+const GOES_SHORT = /trades that feed and equip .* are unsteady|are not secure, and its food and gear|cannot always be relied on|a little worse off/i;
 describe('no strong posture beside a defence short of supply', () => {
-  beforeAll(() => { for (const seed of SHORT) TOWNS[seed] = TOWNS[seed] || birth(seed); }, 300000);
+  /** @type {Record<string, any>} */ const MADE = {};
+  beforeAll(() => { for (const seed of SHORT) { TOWNS[seed] = TOWNS[seed] || birth(seed); MADE[seed] = goingShort(TOWNS[seed]); } }, 300000);
   test('the strong pool is not drawn where the Invasion row says the defenders go short', () => {
     const failures = collectSeedFailures(SHORT, (seed) => {
-      const s = TOWNS[seed];
+      if (postureOf(seed)?.rung?.provenance?.poolKey !== 'readiness STRONG') throw new Error('premise: with its trades at work it draws the strong pool');
+      const s = MADE[seed];
       if (!GOES_SHORT.test(defenseThreatProse(s, { seed }).invasion?.sentence || '')) throw new Error('premise: no short supply sentence');
-      const posture = postureOf(seed);
+      const posture = defensePostureProse(s, { seed }).posture;
       if (posture?.rung?.provenance?.poolKey === 'readiness STRONG') throw new Error(`strong beside a short supply: ${posture.beside}`);
     });
     expectNoSeedFailures(failures, 'the posture beside its supply');

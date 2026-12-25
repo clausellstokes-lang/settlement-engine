@@ -31,14 +31,15 @@ import {
   NON_CASCADED_SURFACES as INSTITUTION_NON_CASCADED,
   applyInstitutionRenameToSettlement,
 } from '../../src/domain/institutionRename.js';
-import { SEAT_RENAME_SURFACES } from '../../src/domain/seat/governmentNameAside.js';
+import { SEAT_RENAME_SURFACES, governmentNamesHeld } from '../../src/domain/seat/governmentNameAside.js';
 import { powerNameRe } from '../helpers/powerNameHeld.js';
 import { applyInstitutionRemovalToSettlement } from '../../src/domain/institutionRemoval.js';
 
 /** The first 48 soak records: every stress cell of the corpus's opening rotation, both container shapes. */
 const SAMPLE = 48;
 /** The first record past the sample where a criminal service names a roster house (81215189b0, R126: soak1k-5 no longer holds the two together). */
-const LABEL_WITNESS = 65;
+// RE-KEYED 2026-12-25: soak1k-65 -> -101, why: its services moved (ea2fd379bd); the first past the sample again (of 600: 101 161 185 209 239 and five more)
+const LABEL_WITNESS = 101;
 const NEW_FACTION = 'The Amber Concord';
 const NEW_PERSON = 'Ysolde Amberlane';
 const NEW_HOUSE = 'The Amber Concord Hall';
@@ -100,7 +101,9 @@ describe('the crisis cast follows a FACTION rename', () => {
         applyFactionRenameToSettlement(record, name, NEW_FACTION);
         renamed += 1;
         const re = wholeWordRe(name);
-        const stale = [...new Set(stringsOf(record).filter(([path, value]) => !exempt.has(path) && (value.trim() === name || re.test(value))).map(([path]) => path))];
+        // RE-AIMED 2026-12-25: old, every string with the name in it; new, but the government's own name ("Lord of the Manor", "Lady of the Manor"), which a power's rename leaves be (518aa7d08d, GOVERNMENT ONE 5 and 8)
+        const ofTheSeat = governmentNamesHeld(save.powerStructure, name);
+        const stale = [...new Set(stringsOf(record).filter(([path, value]) => !exempt.has(path) && !ofTheSeat.includes(value.trim()) && (value.trim() === name || re.test(value))).map(([path]) => path))];
         if (stale.length) failures.push(`soak1k-${index} "${name}": ${stale.join(', ')}`);
         const after = castsOf(record).flatMap((cast) => cast.stakes || []).filter((stake) => stake.factionId === NEW_FACTION).length;
         if (after !== before) failures.push(`soak1k-${index} "${name}": ${before} stakes before, ${after} under the new name`);

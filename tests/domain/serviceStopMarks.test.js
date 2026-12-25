@@ -10,7 +10,7 @@ import { CRISIS_SERVICES, MIGRATION_SERVICES, crisisActOn } from '../../src/data
 import { serviceKindOf } from '../../src/data/serviceKinds.js';
 import { STRESS_TYPE_MAP } from '../../src/data/stressTypes.js';
 import { STOPPED_WORD, STOPPING_CRISES, crisisNounOf, ordinaryTimesLine, rowStoppedBy, serviceStopped, stoppedRowMark, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
-import { marksOf, serviceMarkWords } from '../../src/components/new/tabs/institutionsView.js';
+import { marksOf } from '../../src/components/new/tabs/institutionsView.js';
 import { billOf, servicesOf } from '../../src/components/new/tabs/servicesView.js';
 import { houseStoppedBySiege } from '../../src/domain/facts/tradeAtWork.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
@@ -170,6 +170,7 @@ describe('on the page', () => {
     expect(view.ordinaryLine).toContain('What the occupation touches is marked.');
     const entries = town.institutions.map((inst) => ({ inst, services: view.allServices.map((s) => s.svc).filter((svc) => svc.institution === inst.name) }));
     const marks = marksOf(town, entries);
-    for (const svc of stopped) expect(serviceMarkWords(svc, marks.serviceStoppedBy, marks.serviceShortBy)).toMatch(/^ \(stopped/);
+    // RE-AIMED 2026-12-25: old `serviceMarkWords`, new `marks.wordOf`, by cdd74740c4 (one set of words for what an institution lacks); the word is the same
+    for (const svc of stopped) expect(marks.wordOf(svc)).toMatch(/^stopped/);
   });
 });

@@ -9,7 +9,16 @@ How to run the proof again: npx vitest run --maxWorkers=4 $(grep '^## ' docs/cha
 
 ## Real faults
 
-None found so far.
+Cured, each in a commit of its own:
+
+1. 4d706b1870. A wartime settlement in a legitimacy crisis was called loyal: r2s-wartime-town-0 (Medri Nebri), -city-14 and -city-34, 3 of 240 wartime births.
+   The ruler's place cuts the legitimacy after the pressure line is written, and the line was not asked again. src/generators/narrativeGenerator.js,
+   settlePressureToLegitimacy. No new words, no draw; nothing else of 560 births moves.
+   Before: "Medri Nebri is losing people and resources to a war it had no say in. ... The settlement is loyal, but it is running thin."
+   After, the pool's next row: "What Medri Nebri sees of the war is demands, for men, for timber and for coin, and none of them can be refused. ..."
+2. 9f19f10953. The head of a cathedral stayed in their twenties where the culture says "the senior priest" or "the senior priestess": 15 of some 114000 people
+   (r2r-town-90, r2r-town-160). src/generators/people/yearsForOffice.js reads the title through the door (CULTURE-TRUE 127). Only physical.age of those people moves,
+   which no page prints.
 
 ## For the close
 

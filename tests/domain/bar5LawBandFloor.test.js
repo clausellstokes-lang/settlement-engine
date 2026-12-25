@@ -93,7 +93,9 @@ const CONTROLS = /** @type {Array<[string, string, string]>} */ ([
   ['r2s-infiltrated-thorp-2', 'critical', 'a small place under a crisis (infiltrated), Safety Moderate, no office of the law'],
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-hamlet-54, whose model reads strained now; the lowest r2r-hamlet of the same band and word; none of 400 reads critical beside a crime wave and the word Dangerous
   ['r2r-hamlet-9', 'critical', 'a small place whose Safety word is Dangerous (no crime wave: crime alone), no office of the law'],
-  ['r2r-town-148@2', 'critical', 'a place that keeps a Town watch and a Courthouse, no crisis, Safety Moderate'],
+  // RE-KEYED 2026-12-25: town-148 under the seat law before -> town-17 with its order PLANTED at nothing (`noOrder`), why: no r2r-town of 300 that keeps both, in no crisis and Moderate, reads
+  // critical any longer, under that law or today's; the lowest r2r-town of that case that reads critical so planted and prints Moderate
+  ['r2r-town-17@no-order', 'critical', 'a place that keeps a Town watch and a Courthouse, no crisis, Safety Moderate'],
 ]);
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
@@ -143,8 +145,9 @@ describe('G9 (1): the place\'s own crime caps the law\'s band', () => {
   const C = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
   // RE-AIMED 2026-12-23 (d2c40b09df: safe or dangerous): were C dp-city-12, -140 and -143, Moderate now; none of the C cities of 0 to 399 is plainly Unsafe, so the three
   // are the lowest cities of the file's own next family (its r2r-city) whose stored word is a plain "Unsafe" over a model's "adequate"
-  test('r2r-city-5, -11, -12: a plain "Unsafe", and the band is not above strained', () => {
-    for (const seed of ['r2r-city-5', 'r2r-city-11', 'r2r-city-12']) {
+  // RE-KEYED 2026-12-25: city-11 -> city-9, why: its own crime no longer makes 11 Unsafe; the three lowest again
+  test('r2r-city-5, -9, -12: a plain "Unsafe", and the band is not above strained', () => {
+    for (const seed of ['r2r-city-5', 'r2r-city-9', 'r2r-city-12']) {
       const s = town(seed);
       expect(ownCrimeUnsafe(s), seed).toBe(true);
       expect(bandForVariable(s, 'law_order'), `${seed}: the model's band is unchanged`).toBe('adequate');
