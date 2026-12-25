@@ -229,9 +229,6 @@ function spoken(line, a, b, issue) {
   return typeof v === 'function' ? openOnCapital(v(a, b, issue)) : String(v);
 }
 
-/** The quarrel over the food of a famine, by its name now and before. */
-const FOOD_THAT_IS_LEFT = /^(?:The grain that is left|Control of the remaining grain stores)$/;
-
 /**
  * ONE DRAW PER DOSSIER, WITHOUT REPLACEMENT PER FAMILY.
  *
@@ -241,9 +238,7 @@ const FOOD_THAT_IS_LEFT = /^(?:The grain that is left|Control of the remaining g
  * presumption ledger as `HOOK_LINE_POOLS.conflict.<family>`.
  *
  * @param {object|null|(() => object|null)} [facts] `factsOf(settlement)` (or a thunk), which
- *   answers a declared line; none = a declared line is refused (fail-closed)
- * @param {string} [foodHolder] the power that holds the food, where a crisis raised one (R1 CRISIS, class 12): in a quarrel over the
- *   food that is left, which it is no party to, the line names it as the side that has the food. The draw does not read it.
+ *   answers a declared line; none = a declared line is refused (fail-closed) @param {string} [foodHolder] the power a crisis raised to hold the food (see the foot)
  * @returns {(conflict: { parties?: unknown, issue?: unknown }) => string[]} the lines for
  *   one conflict, in the order they should be read. One line per conflict: the chair's
  *   ruling 3 ("one hook per conflict, chosen").
@@ -317,3 +312,9 @@ export const HOOK_LINE_POOLS = Object.freeze({
   conflict: CONFLICT_LINES,
   foodGap: FOOD_GAP_LINES,
 });
+
+/**
+ * R1 CRISIS, class 12 (at the foot, so no cited line moves): in a quarrel over the food of a famine, by its name now and before, the line names the power that
+ * holds the food as the side that has it, though it is no party to the quarrel. The draw does not read it.
+ */
+const FOOD_THAT_IS_LEFT = /^(?:The grain that is left|Control of the remaining grain stores)$/;
