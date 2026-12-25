@@ -101,7 +101,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       'we.more.rivals': ["How are we to run a {place} that's just heard them pray for the likes of us?"],
       'we.more.none': ["When somebody's dying we wait outside like anybody, in charge or not, till they've been."],
       'we.less.friends': ["They've never been short of bread to give away while we've been in charge, and they're good enough to say so."],
-      'we.less.rivals': ["They'd like it known that it's wicked, us having the say, and they'd like the roof mended."],
+      'we.less.rivals': [
+        "They'd like it known that it's wicked, us having the say, and they'd like the roof mended.",
+        "They tell children about us to get them to say their prayers. It works, we're told.",
+      ],
       'we.less.none': ["They've asked us what we do with the dues, and then said they'd sooner not know."],
       'none.more.friends': ["What they're told stays with them, whoever comes asking. Some of us sleep better for it."],
       'none.more.rivals': ["They mention us to the people in charge, always with such a sad face."],

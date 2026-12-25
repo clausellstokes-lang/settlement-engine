@@ -57,7 +57,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
         "They'll let a family run up a bill on our word alone.",
         "There's always something put by for us, little as they have.",
       ],
-      'none.less.rivals': ["They sell outside our door on holy days to annoy us. We let them get cold."],
+      'none.less.rivals': [
+        "They sell outside our door on holy days to annoy us. We let them get cold.",
+        "They charged a widow double for the cloth to bury him in. We bring it up every year.",
+      ],
       'none.less.none': [
         "They bring us a very small cart to bless, freshly washed.",
         "Their prices drop when one of us comes in.",
@@ -86,7 +89,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       'we.more.friends': ["When we've run things badly they tell us to our faces, and then they help."],
       'we.more.rivals': ["We ask them to stop work for prayers. We tried telling them."],
       'we.more.none': ["They could stop everything we've started by staying in bed."],
-      'we.less.friends': ["We've only to mention a draught and one of them's at the door with a plane."],
+      'we.less.friends': [
+        "We've only to mention a draught and one of them's at the door with a plane.",
+        "They never send a bill for a coffin. If we mention it they find something to sweep.",
+      ],
       'we.less.rivals': ["We said no hammering during prayers. Now they drop things."],
       'we.less.none': [
         "They don't argue with what we decide. They ask who's paying for the nails.",
@@ -119,7 +125,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       ],
     },
     military: {
-      'they.more.friends': ["They run things, and one of them still sits up by our door so we can sleep."],
+      'they.more.friends': [
+        "They run things, and one of them still sits up by our door so we can sleep.",
+        "They have everybody on their feet before light, and then ask us, quietly, to say something for them.",
+      ],
       'they.more.rivals': ["When we say an order of theirs is wrong, somebody turns up at prayers who doesn't pray."],
       'they.more.none': [
         "They give short orders and like short prayers.",
@@ -264,7 +273,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     },
     crime: {
       'they.more.friends': ["The ones who give the orders here send us two big lads for the benches, and they mind their language."],
-      'they.more.rivals': ["We say at prayers what they are. They run things, so everyone looks at the door."],
+      'they.more.rivals': [
+        "We say at prayers what they are. They run things, so everyone looks at the door.",
+        "While they run things we can only preach against greed. We look at nobody in particular.",
+      ],
       'they.more.none': ["With them in charge everybody lowers their voice, even to say good morning."],
       'they.less.friends': ["Not one of them sits down in our house before we do, and they have the say in everything."],
       'they.less.rivals': ["We tell everyone what we think of them while they sit there, and they run the {place}."],
@@ -328,7 +340,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
         "It's for them to decide, they tell us. Then they go home and get asked what we think.",
         "They say no to us, look round at all the faces, and say they'll think about it.",
       ],
-      'they.less.none': ["Before they decide anything they walk past our door, very slowly, in case we have an opinion."],
+      'they.less.none': [
+        "Before they decide anything they walk past our door, very slowly, in case we have an opinion.",
+        "Whatever they settle, somebody's sent over by evening to ask us if it was kind.",
+      ],
       'we.more.friends': ["We're supposed to be in charge, so they sit next to us and nudge."],
       'we.more.rivals': ["We tell everybody what's to be done, and they ask each other, quite loudly, if somebody spoke."],
       'we.more.none': ["We've the say here, and they still tell us off for letting the candles drip."],
@@ -605,6 +620,7 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.mass_migration': [
       "We've run out of benches, and they keep thanking us for the floor.",
       "We don't know half the prayers being said at our door. We say ours alongside.",
+      "We've blessed more strangers this month than neighbours. Nobody's asked us which prayers were the right ones.",
     ],
     'own.first': [
       "They pray when we pray, a bit louder, and ask after our health.",
