@@ -14,7 +14,7 @@
   "rows": [
     {
       "id": "dangerous_presents_safe#0.impression",
-      "text": "Genuinely helpful, or indistinguishable from it. Knowledgeable, generous with information, nothing that raises concern.",
+      "text": "Helpful and well informed. Nothing about them raises concern.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -22,7 +22,7 @@
     },
     {
       "id": "dangerous_presents_safe#0.behaviour",
-      "text": "Volunteers information before you ask. Seems invested in your success here.",
+      "text": "Tells you things before you ask, and wants you to do well here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -30,7 +30,7 @@
     },
     {
       "id": "dangerous_presents_safe#1.impression",
-      "text": "Friendly and community-minded. The kind of person other residents speak well of.",
+      "text": "Friendly. The neighbours speak well of them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -38,7 +38,7 @@
     },
     {
       "id": "dangerous_presents_safe#1.behaviour",
-      "text": "Knows everyone, introduces you to people, seems like the natural first contact for newcomers.",
+      "text": "Knows everyone and introduces newcomers to people.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -46,7 +46,7 @@
     },
     {
       "id": "dangerous_presents_safe#2.impression",
-      "text": "Warm, a little effusive. The first person to make you feel you've arrived somewhere safe.",
+      "text": "So warm that you feel safe at once.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -54,7 +54,7 @@
     },
     {
       "id": "dangerous_presents_safe#2.behaviour",
-      "text": "Asks good questions about your journey. Remembers the answers.",
+      "text": "Asks about your journey and remembers the answers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -62,7 +62,7 @@
     },
     {
       "id": "compromised_presents_professional#0.impression",
-      "text": "Efficient and correct in every interaction. The manner of someone following procedure.",
+      "text": "Quick and correct. Does everything by the rules.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -70,7 +70,7 @@
     },
     {
       "id": "compromised_presents_professional#0.behaviour",
-      "text": "Processes requests quickly. Doesn't ask about things that aren't their business.",
+      "text": "Deals with your request quickly and asks nothing that is not their business.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -78,7 +78,7 @@
     },
     {
       "id": "compromised_presents_professional#1.impression",
-      "text": "Reserved. Appropriately cautious with strangers. You would be too, in their position.",
+      "text": "Reserved with strangers, as you would be in their place.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -86,7 +86,7 @@
     },
     {
       "id": "compromised_presents_professional#1.behaviour",
-      "text": "Asks reasonable questions. Gives reasonable answers. Nothing out of the ordinary.",
+      "text": "Asks sensible questions and gives sensible answers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -94,7 +94,7 @@
     },
     {
       "id": "compromised_presents_professional#2.impression",
-      "text": "Busy. The impression of someone with real responsibilities who is giving you an appropriate portion of their attention.",
+      "text": "Busy, with a great deal to look after, but hears you out.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -102,7 +102,7 @@
     },
     {
       "id": "compromised_presents_professional#2.behaviour",
-      "text": "Helpful within the limits of their role. Refers you to others for anything outside it.",
+      "text": "Helps with what their post covers and sends you to others for the rest.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -110,7 +110,7 @@
     },
     {
       "id": "significant_presents_ordinary#0.impression",
-      "text": "Unremarkable. The particular invisible quality of someone who has spent years not being noticed.",
+      "text": "Unremarkable, after years of taking care not to be noticed.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -118,7 +118,7 @@
     },
     {
       "id": "significant_presents_ordinary#0.behaviour",
-      "text": "Answers questions. Asks nothing. Remembers more than they show.",
+      "text": "Asks you nothing, and remembers more than they show.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -126,7 +126,7 @@
     },
     {
       "id": "significant_presents_ordinary#1.impression",
-      "text": "Tired and ordinary. The manner of someone who is carrying less than they are.",
+      "text": "Looks tired and ordinary, and has more to carry than you would think.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -134,7 +134,7 @@
     },
     {
       "id": "significant_presents_ordinary#1.behaviour",
-      "text": "Cooperative. Unassuming. Easy to overlook.",
+      "text": "Helpful but easy to overlook.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -142,7 +142,7 @@
     },
     {
       "id": "significant_presents_ordinary#2.impression",
-      "text": "Quiet, neighbourly. The impression of someone with a small life and modest concerns.",
+      "text": "A quiet neighbour who seems to have few concerns.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -150,7 +150,7 @@
     },
     {
       "id": "significant_presents_ordinary#2.behaviour",
-      "text": "Helpful in the small practical ways that don't invite scrutiny.",
+      "text": "Helps with small practical things.",
       "needs": [],
       "excludes": [],
       "crisis": [],

@@ -18,7 +18,7 @@
   "rows": [
     {
       "id": "government#0",
-      "text": "A sealed letter arrived for them three weeks ago. They haven't opened it. They won't say why.",
+      "text": "They have had a sealed letter for three weeks without opening it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -26,7 +26,7 @@
     },
     {
       "id": "government#1",
-      "text": "They've been quietly buying up property in a district that hasn't been announced as a development site. Yet.",
+      "text": "They are buying up property in a district where building is planned and not yet announced.",
       "needs": [
         "tier: ≥ town"
       ],
@@ -36,7 +36,7 @@
     },
     {
       "id": "government#2",
-      "text": "One of their staff has started asking questions about records from seven years ago. They've been reassigned twice already.",
+      "text": "One of their staff, already moved to other work twice, keeps asking about records from seven years ago.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -52,7 +52,7 @@
     },
     {
       "id": "government#4",
-      "text": "Their most trusted advisor hasn't been seen in four days. The official story changes each time it's told.",
+      "text": "Nobody has seen their closest adviser for four days, and the reason given is never the same.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -60,7 +60,7 @@
     },
     {
       "id": "government#5",
-      "text": "They know who committed a crime the guard is currently investigating. They're not telling the guard.",
+      "text": "They have not told the guard that they know who committed the crime it is looking into.",
       "needs": [
         "watch"
       ],
@@ -70,7 +70,7 @@
     },
     {
       "id": "government#6",
-      "text": "Someone has been leaving anonymous notes in their office pointing to a colleague's corruption. The notes are accurate.",
+      "text": "The unsigned notes left in their office about a colleague's corruption are all true.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -78,7 +78,7 @@
     },
     {
       "id": "government#7",
-      "text": "They've been meeting privately with someone from outside the settlement whose identity they won't disclose.",
+      "text": "They have been meeting someone from outside the settlement in secret.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -86,7 +86,7 @@
     },
     {
       "id": "government#8",
-      "text": "A routine appointment they made three weeks ago has been rescheduled four times. Each time they initiated the change.",
+      "text": "They have put off the same small meeting four times in three weeks.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -94,7 +94,7 @@
     },
     {
       "id": "government#9",
-      "text": "Someone who publicly supports them is being paid by someone who opposes them. They know this.",
+      "text": "They know that one of their loudest supporters is paid by someone who opposes them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -102,7 +102,7 @@
     },
     {
       "id": "government#10",
-      "text": "They received a deposition in a civil case that, if acted on, would be correct, and would ruin someone they need.",
+      "text": "They have been sent a sworn statement, all of it true, that would ruin someone they need.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -110,7 +110,7 @@
     },
     {
       "id": "military#0",
-      "text": "Three guards have gone missing in the same district on night patrol. The report filed says they deserted.",
+      "text": "Three guards went missing on night patrol in the same district, and the report calls them deserters.",
       "needs": [
         "watch",
         "tier: ≥ town"
@@ -121,7 +121,7 @@
     },
     {
       "id": "military#1",
-      "text": "Weapons from the armoury have been disappearing in small quantities for months. The inventory matches, somehow.",
+      "text": "For months weapons have been leaving the armoury a few at a time, but the inventory matches.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -129,7 +129,7 @@
     },
     {
       "id": "military#2",
-      "text": "They received orders from above that contradict what they know to be right. They haven't acted on either yet.",
+      "text": "They have not yet carried out an order from above that they think is wrong.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -137,7 +137,7 @@
     },
     {
       "id": "military#3",
-      "text": "A prisoner in their custody knows something valuable. So does someone with reason to ensure they never speak.",
+      "text": "Somebody wants to silence a prisoner in their custody who knows something valuable.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -145,7 +145,7 @@
     },
     {
       "id": "military#4",
-      "text": "They've noticed the same group of faces at multiple locations where incidents occurred. No one else has.",
+      "text": "They've noticed the same group of faces wherever there has been trouble.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -153,7 +153,7 @@
     },
     {
       "id": "military#5",
-      "text": "Someone is paying their soldiers more than their salary. The soldiers aren't saying who.",
+      "text": "Their soldiers will not say who is paying them extra.",
       "needs": [
         "garrison"
       ],
@@ -163,7 +163,7 @@
     },
     {
       "id": "military#6",
-      "text": "A spy they turned is now being turned back, and feeding information in both directions.",
+      "text": "A spy they turned is now reporting to both sides.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -171,7 +171,7 @@
     },
     {
       "id": "military#7",
-      "text": "The ambush that killed two of their best people wasn't random. Someone knew the patrol route.",
+      "text": "Whoever laid the ambush that killed two of their best people knew the patrol route.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -179,7 +179,7 @@
     },
     {
       "id": "military#8",
-      "text": "A recruit they turned away has since joined a different outfit. The different outfit is now paying them to monitor this one.",
+      "text": "A recruit they turned away is now paid by another company to spy on them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -187,7 +187,7 @@
     },
     {
       "id": "military#9",
-      "text": "They are carrying out orders they believe are wrong. They have not yet decided at what point they stop carrying them out.",
+      "text": "So far they have followed orders that they think are wrong.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -195,7 +195,7 @@
     },
     {
       "id": "military#10",
-      "text": "A weapons cache they were responsible for is smaller than it should be. They haven't reported it yet.",
+      "text": "They have not reported that some of the weapons in their charge are missing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -203,7 +203,7 @@
     },
     {
       "id": "religious#0",
-      "text": "A parishioner confessed something to them three months ago. The information is dangerous. They cannot act on it.",
+      "text": "A parishioner confessed something to them three months ago. It is dangerous to know, and they cannot act on it.",
       "needs": [
         "institution: temple"
       ],
@@ -213,7 +213,7 @@
     },
     {
       "id": "religious#1",
-      "text": "The holy relic in their keeping is not what everyone believes it is. Only they know this.",
+      "text": "Only they know that the holy relic in their keeping is not what people believe it is.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -221,7 +221,7 @@
     },
     {
       "id": "religious#2",
-      "text": "Someone has been leaving offerings at the shrine that shouldn't be possible. The site has been sealed.",
+      "text": "The shrine has been sealed since someone began leaving offerings there that should not be possible.",
       "needs": [
         "institution: temple"
       ],
@@ -231,7 +231,7 @@
     },
     {
       "id": "religious#3",
-      "text": "A novice has the gift. They know what that means for the novice. They're not sure what to do.",
+      "text": "A novice has the gift. They know what it means for the novice but not what to do.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -239,7 +239,7 @@
     },
     {
       "id": "religious#4",
-      "text": "They received a directive from the hierarchy that contradicts their own theology. Compliance is expected.",
+      "text": "They are expected to obey an order from above that goes against what they believe.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -247,7 +247,7 @@
     },
     {
       "id": "religious#5",
-      "text": "A healing they performed was successful in a way they cannot explain. It's happened twice now.",
+      "text": "Twice now they have healed someone and could not say how.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -263,7 +263,7 @@
     },
     {
       "id": "religious#7",
-      "text": "A member of their congregation is systematically working against the faith. From inside it.",
+      "text": "One of their own congregation is working against the faith.",
       "needs": [
         "institution: temple"
       ],
@@ -273,7 +273,7 @@
     },
     {
       "id": "religious#8",
-      "text": "They have been asked to perform a ceremony they have theological objections to. The person asking has leverage.",
+      "text": "Someone with a hold over them wants them to perform a ceremony they believe is wrong.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -281,7 +281,7 @@
     },
     {
       "id": "religious#9",
-      "text": "A donation was made to the institution under conditions the donor didn't disclose publicly. The conditions are becoming relevant.",
+      "text": "The institution took a gift on conditions that were never made public, and now has to meet them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -289,7 +289,7 @@
     },
     {
       "id": "religious#10",
-      "text": "They know which of the current leadership will be the next to fall from grace. They are waiting.",
+      "text": "They know which of the current leadership will be the next to fall from grace. They are waiting for it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -297,7 +297,7 @@
     },
     {
       "id": "economy#0",
-      "text": "A shipment they weren't expecting arrived and is now in their warehouse. They don't know who sent it or what to do.",
+      "text": "There is a shipment in their warehouse that they never ordered, and they do not know who sent it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -305,7 +305,7 @@
     },
     {
       "id": "economy#1",
-      "text": "A business rival has offered them a partnership with terms so good it must be a trap. They can't find the trap.",
+      "text": "A business rival has offered them a partnership on terms that are too good, and they cannot find the trap.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -313,7 +313,7 @@
     },
     {
       "id": "economy#2",
-      "text": "One of their most reliable suppliers has gone dark. The goods are still arriving. Someone else is sending them.",
+      "text": "One of their most reliable suppliers has gone dark. The goods still arrive, so somebody else is sending them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -321,7 +321,7 @@
     },
     {
       "id": "economy#3",
-      "text": "They have evidence of price-fixing across the whole market. Publishing it helps their competition as much as their customers.",
+      "text": "They can prove that prices are fixed across the whole market, but saying so would help their rivals too.",
       "needs": [
         "market"
       ],
@@ -339,7 +339,7 @@
     },
     {
       "id": "economy#5",
-      "text": "Someone is buying up their debts. Quietly. They don't know who, or why, or when they plan to call them in.",
+      "text": "Someone is buying up their debts. They do not know who it is, or when the debts will be called in.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -357,7 +357,7 @@
     },
     {
       "id": "economy#7",
-      "text": "Their master craftsman is talking to a rival. They haven't confronted them. They're not sure what they'd do.",
+      "text": "They have said nothing yet about their master craftsman talking to a rival.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -365,7 +365,7 @@
     },
     {
       "id": "economy#8",
-      "text": "A contract they signed in difficult times has a clause they didn't fully read. Someone has read it.",
+      "text": "A contract they signed in difficult times has a clause they never read, but someone else has.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -373,7 +373,7 @@
     },
     {
       "id": "economy#9",
-      "text": "They have been slowly acquiring a controlling interest in a competitor through intermediaries. The competitor hasn't noticed yet.",
+      "text": "A competitor has not noticed that they are buying it up piece by piece through other people.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -381,7 +381,7 @@
     },
     {
       "id": "economy#10",
-      "text": "A supplier is providing goods of uncertain provenance. The price is too good to ask questions. People have started asking questions.",
+      "text": "A supplier is providing goods of uncertain provenance. The price kept them from asking, but other people have begun to.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -389,7 +389,7 @@
     },
     {
       "id": "criminal#0",
-      "text": "One of their people is talking to the guard. They don't know which one yet. They're watching.",
+      "text": "They do not know which of their people is talking to the guard.",
       "needs": [
         "organised crime",
         "watch"
@@ -400,7 +400,7 @@
     },
     {
       "id": "criminal#1",
-      "text": "A valuable item came through their network recently. Three different parties have asked about it quietly.",
+      "text": "Three different parties have asked about something valuable that passed through their hands lately.",
       "needs": [
         "organised crime"
       ],
@@ -420,7 +420,7 @@
     },
     {
       "id": "criminal#3",
-      "text": "A job went wrong in a way that suggests information was leaked. They have three suspects.",
+      "text": "A job went wrong because somebody talked, and they suspect three people.",
       "needs": [
         "organised crime"
       ],
@@ -430,7 +430,7 @@
     },
     {
       "id": "criminal#4",
-      "text": "They're protecting someone from something worse. The someone doesn't know and wouldn't thank them.",
+      "text": "They are protecting someone who does not know it and would not thank them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -448,7 +448,7 @@
     },
     {
       "id": "criminal#6",
-      "text": "The guard captain has a file. They know because someone who works for the guard captain also works for them.",
+      "text": "The guard captain has a file on them. They know it from someone who works for both.",
       "needs": [
         "organised crime",
         "watch"
@@ -469,7 +469,7 @@
     },
     {
       "id": "magic#0",
-      "text": "An experiment failed in a way that shouldn't be possible. The results have been sealed. They're still thinking.",
+      "text": "They have sealed the results of an experiment that failed in a way that should not be possible.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -485,7 +485,7 @@
     },
     {
       "id": "magic#2",
-      "text": "Something in the settlement is absorbing ambient magical energy. The readings are increasing.",
+      "text": "Each time they measure, something in the settlement is drawing in more magic.",
       "needs": [
         "magic"
       ],
@@ -503,7 +503,7 @@
     },
     {
       "id": "magic#4",
-      "text": "An old colleague has sent a message asking for a meeting. The colleague was declared dead six years ago.",
+      "text": "A colleague who was declared dead six years ago has written to ask for a meeting.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -521,7 +521,7 @@
     },
     {
       "id": "magic#6",
-      "text": "They have two competing theories about what is happening to magic in this region. Both are alarming.",
+      "text": "Both of their explanations for what is happening to magic in this region alarm them.",
       "needs": [
         "magic"
       ],
@@ -531,7 +531,7 @@
     },
     {
       "id": "magic#7",
-      "text": "Someone has been making inquiries about their past research. Not the published work, the unpublished work.",
+      "text": "Someone has been asking about the work they never published.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -547,7 +547,7 @@
     },
     {
       "id": "other#1",
-      "text": "A regular customer has stopped coming. The reason they've been given doesn't make sense.",
+      "text": "A regular customer has stopped coming, for a reason that makes no sense.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -555,7 +555,7 @@
     },
     {
       "id": "other#2",
-      "text": "Someone left an item in their care and hasn't returned. The item is valuable. The absence is now suspicious.",
+      "text": "Someone left something valuable in their care and has not come back for it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -563,7 +563,7 @@
     },
     {
       "id": "other#3",
-      "text": "Three different people have asked them the same unusual question. None of them knew each other.",
+      "text": "Three people who do not know each other have asked them the same odd question.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -571,7 +571,7 @@
     },
     {
       "id": "other#4",
-      "text": "They found something hidden in a place it shouldn't be. They put it back. They haven't told anyone.",
+      "text": "They found something hidden where it should not be, and put it back without telling anyone.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -611,7 +611,7 @@
     },
     {
       "id": "other#9",
-      "text": "They've been offered money to not ask questions about something they hadn't even started asking about.",
+      "text": "They have been offered money to stop asking about something they never asked about.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -619,7 +619,7 @@
     },
     {
       "id": "other#10",
-      "text": "A document they were asked to witness contained a clause they noticed at the time and said nothing about.",
+      "text": "They said nothing about a clause they noticed in a document they were asked to witness.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -627,7 +627,7 @@
     },
     {
       "id": "other#11",
-      "text": "Their predecessor left something behind (in a place where it shouldn't have been), and they haven't reported finding it.",
+      "text": "They have not reported something their predecessor left where it should not have been.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -635,7 +635,7 @@
     },
     {
       "id": "small_settlement#0",
-      "text": "Everyone in the settlement is behaving slightly differently towards a visitor from outside. Not unfriendly, careful.",
+      "text": "Everyone in the settlement is being careful around a visitor from outside.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -643,7 +643,7 @@
     },
     {
       "id": "small_settlement#1",
-      "text": "There is a building no one talks about, goes into, or mentions. It is clearly maintained. No one will say by whom.",
+      "text": "There is a building no one goes into or mentions. Somebody keeps it in repair.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -659,7 +659,7 @@
     },
     {
       "id": "small_settlement#3",
-      "text": "Something is left at the crossroads each new moon. No one admits to leaving it. It is always gone by morning.",
+      "text": "Something is left at the crossroads at each new moon. By morning it is gone.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -667,7 +667,7 @@
     },
     {
       "id": "small_settlement#4",
-      "text": "Two families who should be feuding are recently, unexpectedly civil. Neither will explain why.",
+      "text": "Two families with every reason to feud have lately become polite to each other.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -675,7 +675,7 @@
     },
     {
       "id": "small_settlement#5",
-      "text": "A child has been asking questions about a person no one has heard of, insisting this person lived here recently.",
+      "text": "A child keeps asking after someone no one has heard of, and insists they lived here not long ago.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -683,7 +683,7 @@
     },
     {
       "id": "small_settlement#6",
-      "text": "The well gives good water. The spring above it dried up three years ago. No one mentions this.",
+      "text": "The well still gives good water, although the spring above it dried up three years ago.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -691,7 +691,7 @@
     },
     {
       "id": "small_settlement#7",
-      "text": "They buried someone last season that they refer to only as 'the traveller'. They will not say more.",
+      "text": "Someone was buried here last season whom people call only 'the traveller'.",
       "needs": [],
       "excludes": [],
       "crisis": [],

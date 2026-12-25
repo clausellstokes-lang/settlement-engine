@@ -14,7 +14,7 @@
   "rows": [
     {
       "id": "government#0.impression",
-      "text": "Efficient, slightly distracted: someone with too many things in their head and a practised way of not showing it.",
+      "text": "Efficient, with half their mind on the next thing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -22,7 +22,7 @@
     },
     {
       "id": "government#1.impression",
-      "text": "Warmer than their office suggests. They have the gift of making people feel briefly important.",
+      "text": "Warmer than their office suggests. People leave feeling important.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -38,7 +38,7 @@
     },
     {
       "id": "government#3.impression",
-      "text": "Tired. Not rudely, but visibly. This is a person who has been doing a hard job for a long time.",
+      "text": "Tired, after a long time in the job.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -46,7 +46,7 @@
     },
     {
       "id": "military#0.impression",
-      "text": "Direct. They assess you in the first three seconds and their expression tells you they've reached a provisional conclusion.",
+      "text": "Direct. One look at you and they have made up their mind.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -54,7 +54,7 @@
     },
     {
       "id": "military#1.impression",
-      "text": "Professionally cordial: the manner of someone who deals with strangers all day and has a system for it.",
+      "text": "Polite the way people are who deal with strangers all day.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -70,7 +70,7 @@
     },
     {
       "id": "military#3.impression",
-      "text": "Alert. Not hostile, but attentive in a way that doesn't quite switch off.",
+      "text": "Alert the whole time you talk, though not unfriendly.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -78,7 +78,7 @@
     },
     {
       "id": "religious#0.impression",
-      "text": "Genuinely glad to see you, or performs it so well the difference doesn't matter at first.",
+      "text": "Seems truly glad to see you.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -86,7 +86,7 @@
     },
     {
       "id": "religious#1.impression",
-      "text": "Composed. The particular stillness of someone who has practised being still.",
+      "text": "Calm and very still.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -94,7 +94,7 @@
     },
     {
       "id": "religious#2.impression",
-      "text": "Interested in you as a person, or at least in what you might need. The attention feels real.",
+      "text": "Asks how you are and what you need, and listens to the answer.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -102,7 +102,7 @@
     },
     {
       "id": "religious#3.impression",
-      "text": "Watchful, in a religious way: not suspicious, but as though taking a reading.",
+      "text": "Watches you closely, without seeming suspicious.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -110,7 +110,7 @@
     },
     {
       "id": "economy#0.impression",
-      "text": "Quick to smile, quick to calculate. Both things are happening simultaneously.",
+      "text": "Smiles at once while already doing sums.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -118,7 +118,7 @@
     },
     {
       "id": "economy#1.impression",
-      "text": "Busy, or presenting as busy. The first impression is of someone who doesn't waste time.",
+      "text": "Busy, or wants to look it. Does not waste time.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -126,7 +126,7 @@
     },
     {
       "id": "economy#2.impression",
-      "text": "Affable. The manner of someone for whom friendliness is both genuine and useful.",
+      "text": "Friendly, which is good for business too.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -134,7 +134,7 @@
     },
     {
       "id": "economy#3.impression",
-      "text": "Cautious with newcomers, because the work requires it; it is nothing personal.",
+      "text": "Careful with newcomers, as their work requires.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -142,7 +142,7 @@
     },
     {
       "id": "criminal#0.impression",
-      "text": "Unremarkable, deliberately. The kind of person you would walk past twice.",
+      "text": "Takes care not to be noticed. You could pass them twice and not know it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -150,7 +150,7 @@
     },
     {
       "id": "criminal#1.impression",
-      "text": "Helpful in a way that asks for nothing obvious in return. Yet.",
+      "text": "Very helpful, and has not yet said what they want for it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -166,7 +166,7 @@
     },
     {
       "id": "criminal#3.impression",
-      "text": "Quiet. They let other people fill the silence.",
+      "text": "Says little and lets other people talk.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -174,7 +174,7 @@
     },
     {
       "id": "magic#0.impression",
-      "text": "Elsewhere, mentally. The conversation is happening in the foreground while something else has most of their attention.",
+      "text": "Listens with half an ear. Something else is on their mind.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -182,7 +182,7 @@
     },
     {
       "id": "magic#1.impression",
-      "text": "Precise: words chosen carefully, pauses before answering, a slight sense of being assessed.",
+      "text": "Chooses their words, waits before answering, and seems to be sizing you up.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -190,7 +190,7 @@
     },
     {
       "id": "magic#2.impression",
-      "text": "Unexpectedly approachable. Whatever you expected, this isn't it.",
+      "text": "Easier to talk to than you expected.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -198,7 +198,7 @@
     },
     {
       "id": "magic#3.impression",
-      "text": "Polite but removed. Not unfriendly, just operating at a different register.",
+      "text": "Polite but distant.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -206,7 +206,7 @@
     },
     {
       "id": "other#0.impression",
-      "text": "Ordinary in a way that is itself a kind of presence.",
+      "text": "Looks much like everybody else here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -214,7 +214,7 @@
     },
     {
       "id": "other#1.impression",
-      "text": "Open. The impression of someone with nothing in particular to hide, or who has decided not to hide it.",
+      "text": "Open, with nothing much to hide.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -222,7 +222,7 @@
     },
     {
       "id": "other#2.impression",
-      "text": "Tired, but alert. The combination of someone who works hard and pays attention.",
+      "text": "Tired, but pays attention.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -230,7 +230,7 @@
     },
     {
       "id": "other#3.impression",
-      "text": "Reserved. Not hostile, just private.",
+      "text": "Reserved about their own affairs.",
       "needs": [],
       "excludes": [],
       "crisis": [],

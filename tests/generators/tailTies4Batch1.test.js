@@ -35,7 +35,7 @@ const hooks = (seed) => (of(seed).npcs || []).flatMap((/** @type {any} */ n) => 
 
 const L = {
   cargo: 'A valuable cargo was reported lost', road: 'A valuable cargo was reported lost on the road', way: 'A valuable cargo was reported lost on its way here',
-  sea: 'A valuable cargo was reported lost at sea', scales: 'Their scales were tested and found heavy', lender: 'A lender has bought the note on their shop',
+  sea: 'A valuable cargo was reported lost at sea', scales: 'Their scales were found to weigh in their favour', lender: 'A lender has bought the note on their shop',
 };
 /** [seed, line, the fact that makes it false there] */
 const NOT = [

@@ -84,7 +84,8 @@ export function standsHere(s) {
 }
 /**
  * The power step's lines that rest on what stands here (rulingStructure.js, militaryForceLine.js), each with what makes it so. An army of
- * genuine weight needs a garrison and a word that bears it out; where a watch stands, the line of the lower word is the watch's (claimStanding.js).
+ * genuine weight needs a garrison and a word that bears it out; where a watch stands, the line of the lower word is the watch's (claimStanding.js). A line is
+ * known by the words it opens with: one that is said anew is written in here too, beside the older words that a saved town still holds.
  * @type {ReadonlyArray<readonly [RegExp, (here: Stands, row: Rec, small: boolean) => boolean]>}
  */
 const RESTS_ON = Object.freeze([
@@ -95,8 +96,8 @@ const RESTS_ON = Object.freeze([
   [/^(?:Small for a place of this size|Undermanned and underfunded|Kept small before the war|Part-time armed volunteers|Armed patrol)\b[^.]*\./, (/** @type {Stands} */ here) => here.armed],
   [/^Those who carry arms here, paid or sworn; [^.]*\./, (/** @type {Stands} */ here) => here.armed],
   [/^No watch or patrol stands here; [^.]*\./, (/** @type {Stands} */ here) => !here.armed],
-  [/^(?:The \w+ priest is|The local clergy serve|Clergy are present|Clergy operate here) [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
-  [/^(?:Church institutions|Church holds|Clergy and church institutions|Major church institutions [^.]*\.) [^.]*\./, (/** @type {Stands} */ here) => here.church],
+  [/^(?:The \w+ priest is|The local clergy serve|The clergy stand|There are clergy here,|Clergy are present|Clergy operate here) [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
+  [/^(?:The faith has a settled place in public life;|Church institutions|Church holds|Clergy and church institutions|Major church institutions [^.]*\.) [^.]*\./, (/** @type {Stands} */ here) => here.church],
   [/^(?:Well-organi[sz]ed craft guilds|Craft guilds|Artisan guilds) [^.]*\./, (/** @type {Stands} */ here) => here.guilds],
   [/^Arcane institutions hold [^.]*\. [^.]*\./, (/** @type {Stands} */ here) => here.magicHouses],
   [/^Wizard towers and mage guilds [^.]*\./, (/** @type {Stands} */ here) => here.magicHouses],

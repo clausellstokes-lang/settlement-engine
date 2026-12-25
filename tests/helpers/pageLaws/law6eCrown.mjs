@@ -19,7 +19,7 @@ import { SOV_FACT } from './law6.mjs';
 
 export const CROWN = /\b(the crown(?:'s)?|crown (?:requisition|supply|officers?|officials?|orders?|carts|tax|taxes|levy|levies|agents?|authority|lands?|appointed|contracts?|pays|writ|charter|garrison|road)|a crown officer|crown-(?:appointed|chartered)|royal (?:decrees?|officers?|charter|writs?|tax|taxes|levy|court|road|seal|warrants?|authority|garrison|patent|assent)|the king(?:'s)?|the queen(?:'s)?|in the king's name|the realm(?:'s)?|by royal)\b/i;
 const SPARED = /\bcrown or\b|\bor (?:the )?crown\b|\broyal or\b|\bor royal\b|\bno (?:lord|overlord|liege|crown|king)\b|\b(?:rival|nearby|neighbou?ring|surrounding|distant|foreign|other|enemy) (?:crowns?|kings?|realms?)\b|\bcrown (?:jewel|glass)\b|\bcrown of (?:the )?(?:hill|head|road|arch)\b/i;
-const NO_HIGHER = /\b(No higher lord|no external charter|governs itself and its surrounding territory as an independent polity|answers to no lord|owes no lord)\b/;
+const NO_HIGHER = /\b([Nn]o higher lord|no external charter|governs itself and its surrounding territory as an independent (?:polity|state)|answers to no lord|owes no lord)\b/;
 
 /** the town's own facts (the crisis left out): the atom's sources, as `sovereign.js` spells them */
 function ownSovereign(rec) {

@@ -13,8 +13,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { settleCrimeLinesToSignal } from '../../src/generators/safetyProfile.js';
 
-const FULL = 'Residents fleeing creditor obligations, transferring assets fraudulently, or using criminal networks to avoid collection.';
-const PLAIN = 'Residents fleeing creditor obligations or transferring assets fraudulently to avoid collection.';
+const FULL = 'Debtors run, sign their goods over to others, or use criminals to hold off the collectors.';
+const PLAIN = 'Debtors run, or sign their goods over to others before the collectors come.';
 const debt = (economicState) => economicState.safetyProfile.crimeTypes.find((c) => c.type === 'debt evasion');
 
 describe('the debt-evasion line reads the crime signal', () => {

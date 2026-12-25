@@ -17,6 +17,48 @@ import { CELL_READING, CHANGED_WORDS, CLASS_ANSWERS, NEEDS_ATOM, routeOf, NOUN_D
 const said = Object.entries(SAID_LINES).flatMap(([pool, rows]) => rows.map((row) => ({ pool, row })));
 const liar = Object.entries(LIAR_LINES).flatMap(([group, rows]) => rows.map((row) => ({ group, row })));
 
+/** The pass over every sentence (2026-12-25) said 37 of the 54 changed words anew: the rulings' own words are held in CHANGED_WORDS, and the
+ * line as it stands now is here beside them. */
+const SAID_ANEW = Object.freeze(/** @type {Record<string, string>} */ ({
+  'SAID.inst.workshop-ordinary.4 cautious': "Ask me tomorrow and the price might be different.", // was Prices are hard to guess these days.
+  'SAID.trad.feast.3 welcoming': "If you're short of pans, we've got some.", // was Neighbours lend each other pans and dishes for the feast.
+  'SAID.person.powerface.1 welcoming': "I do listen, when they come to me for favours.", // was People come with favours to ask, and most are heard.
+  'LIE.front.trade.1 welcoming': "You can look at the accounts whenever you like, except today.", // was Anyone may look at the accounts, and plenty have.
+  'LIE.front.trade.1 cautious': "Nobody's ever asked about the accounts before.", // was The accounts here have never had a question asked of them.
+  'SAID.inst.hall-ordinary.5 transactional': "We burn lights half the night, and it all costs money.", // was The lights burn here long after dark, and someone pays for them.
+  'SAID.inst.inn-ordinary.2 transactional': "We keep the lamps lit half the night, and we buy the oil.", // was Keeping the lamps lit late costs a fair bit.
+  'SAID.trad.vigil.3 transactional': "We're asked for more every year to light it.", // was Lighting the vigil costs more each year.
+  'SAID.trad.vigil.3 welcoming': "My turn at the lights is always the coldest one.", // was Families take turns tending the lights all night.
+  'SAID.tension.arcane.2 welcoming': "I'd stand up for a neighbour, magic or no magic.", // was Neighbours still stand up for those who work magic.
+  'SAID.tension.arcane.3 cautious': "I don't know where all this bad luck's coming from.", // was What's causing all the bad luck isn't clear.
+  'SAID.tension.calamity.1 welcoming': "I know what I'm grabbing first, if it comes.", // was Every family knows what to grab first if it comes.
+  'SAID.tension.crime.6 cautious': "I don't know which officials I can talk to now.", // was It's hard to tell which officials can still be trusted.
+  'SAID.tension.faith.2 welcoming': "I go to all the rites, just to keep the peace at home.", // was Families still go to every rite, just to keep the peace.
+  'SAID.tension.neighbours.6 cautious': "Who else are you going to tell?", // was Anyone might be passing on what's said.
+  'SAID.tension.rule.5 cautious': "There are meetings at night now. It worries the older ones.", // was Quiet meetings at night have the older people worried.
+  'SAID.tension.threat.3 cautious': "I think it's closer than they're telling us.", // was The danger may be closer than it looks.
+  'SAID.tension.trade.2 welcoming': "I still get the old price. Don't tell the others.", // was Sellers still give the old price to old friends.
+  'SAID.crisis.faith.2 cautious': "They listen to the preachers and go home and say nothing.", // was Those who listen to the preachers often go quiet at home.
+  'SAID.crisis.newcomers.3 welcoming': "The one we took on works harder than me.", // was Families who gave the newcomers work find it's working out.
+  'SAID.crisis.newcomers.1 cautious': "I don't know half of these people.", // was Most of the new faces are strangers to everyone.
+  'SAID.crisis.newcomers.3 cautious': "I asked how long they're staying. They don't know either.", // was How long the newcomers mean to stay hasn't been said.
+  'SAID.crisis.rising.2 cautious': "I don't open up unless I know the knock.", // was Doors only open to a known knock now.
+  'SAID.crisis.rising.3 cautious': "I haven't said which side I'm on. You can probably guess.", // was Which side people are on goes unsaid, though most can guess.
+  'SAID.crisis.sickness.3 cautious': "There's been nothing from that house today.", // was Houses have gone very quiet.
+  'SAID.trad.offering.2 cautious': "One or two could have given more. Don't tell them I said so.", // was A few give much less than they could afford.
+  'SAID.trad.any-crisis.3 cautious': "I don't think many will come this year.", // was Worry may keep people away this year.
+  'LIE.office.hall.4 cautious': "Nobody important has ever asked me to change a ruling.", // was Rulings here have never been bent for anyone important.
+  'SAID.inst.any-crisisunmarked.1 cautious': "I don't know how long we can keep going.", // was Nobody knows how long this place can keep going.
+  'SAID.inst.any-crisisunmarked.2 transactional': "People aren't spending, not with the {crisisNoun} on.", // was Everyone holds on to their money with the {crisisNoun} on their minds.
+  'SAID.inst.any-crisisunmarked.4 cautious': "I keep getting asked how we're still open.", // was Staying open through all this gets a place talked about.
+  'SAID.inst.any-crisisunmarked.5 transactional': "We get asked for help more often since the {crisisNoun}.", // was People ask for help more often since the {crisisNoun}.
+  'SAID.inst.any-short.7 welcoming': "It's all late, and people have been very good about it.", // was People have been kind about the work running late.
+  'SAID.trad.any-crisis.1 cautious': "I'm not sure we should be holding it at all.", // was Some say it shouldn't be held at all this year.
+  'SAID.trad.any-crisis.3 welcoming': "I cried at the old songs this year, with the {crisisNoun}.", // was The old songs mean more this year, with the {crisisNoun}.
+  'SAID.inst.workshop-ordinary.2 cautious': "I'd show you how it's done, but then you'd know.", // was Nobody here shows an outsider how it's really done.
+  'SAID.tension.neighbours.8 welcoming': "If a newcomer tells us their business, we're friendly enough.", // was Most people still welcome a newcomer who's open about their business.
+}));
+
 describe('the said lines (the first load, 197 lines, and the second writers\' 65, 48, 5 and A3\'s 6, B3\'s 5, and the chair\'s 2, appended: 328 in 54 pools; and PEOPLE VOICES 1\'s 235 in 47 pools of a person\'s card: 563 in 101; and PEOPLE VOICES 2\'s 225 in 45 pools of the place and 30 in 6 of the hearth: 818 in 152)', () => {
   it('holds every line of the writer once, filed by its kind and state', () => {
     expect(said).toHaveLength(197 + 65 + 48 + 5 + 6 + 5 + 2 + 235 + 225 + 30 + 30 + 10); /* PEOPLE VOICES 3: the hearth's two named pools, 10 lines (`P2-hearth-lines.tsv`) */ /* RUMORS 1: the whisper's 30 in 6 pools (`docs/chair/2026-12-13/nineteenth/rumors/R2-whisper-lines.tsv`) */ // PEOPLE VOICES 2: what a person likes and cannot stand of the place, and the hearth (`docs/chair/2026-12-13/nineteenth/people-voices-2/P2-place-lines.tsv`, `P2-hearth-lines.tsv`); PEOPLE VOICES 1: the twelve grounds' lines, the roots' 50 and the memory's 15 among them (`docs/chair/2026-12-13/nineteenth/people-voices/P1-person-lines.tsv`); and writer A's five for the infiltrated crisis's own pool (V-3 (A)); A3's six, B3's five; the chair's crisis.rising.6 (V-9 (3)) and inn-ordinary.9 (V-9 (4))
@@ -81,7 +123,8 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
   it('carries the changed words (G1-3 (3), G1-4) and the class answers (G1-3 (1), (2)) onto the versions they name', () => {
     const all = [...said, ...liar].map(({ row }) => row);
     const at = (/** @type {string} */ k) => { const [id, w] = k.split(' '); const row = all.find((r) => r.id === id); return w === 'inTruth' ? { text: row.inTruth, needs: row.needs, excludes: row.excludes } : row.versions[w]; };
-    for (const [k, c] of Object.entries(CHANGED_WORDS)) expect(at(k).text, k).toBe(c.to);
+    expect(Object.keys(SAID_ANEW).filter((k) => !(k in CHANGED_WORDS))).toEqual([]);
+    for (const [k, c] of Object.entries(CHANGED_WORDS)) expect(at(k).text, k).toBe(SAID_ANEW[k] ?? c.to);
     for (const [k, a] of Object.entries(CLASS_ANSWERS)) {
       for (const x of a.needs || []) expect(at(k).needs, k).toContain(x);
       for (const x of a.excludes || []) expect(at(k).excludes, k).toContain(x);

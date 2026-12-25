@@ -63,6 +63,6 @@ describe('a quarrel names the power its issue touches', () => {
     // SET TO THE NEW TRUTH (the owner's word of 2026-12-25): the two at odds lead their powers, so the conflict is high (it read moderate, by the count of ties)
     // RE-KEYED BY IDENTITY 2026-11-15 (TAIL-POWERS-B-4, the chair's U2): the sentence names each party by its prose form, from the
     // one leaf (582b8acad, POWERS-16 r2: "Military/Guard" -> "The Guard"); `parties` keeps the label, so the pin reads the leaf
-    expect(quarrel.desc).toBe(`Military/Guard and Town Council are in high conflict over ${CONSCRIPTION.toLowerCase()}. The stakes are labour control.`.replace('Military/Guard and Town Council', `${powerNameWithArticle(quarrel.parties[0], true)} and ${powerNameWithArticle(quarrel.parties[1])}`)); // NAMES-1 (CN1): the article
+    expect(quarrel.desc).toBe(`Military/Guard and Town Council are in high conflict over ${CONSCRIPTION.toLowerCase()}. The stakes are the guild's labour.`.replace('Military/Guard and Town Council', `${powerNameWithArticle(quarrel.parties[0], true)} and ${powerNameWithArticle(quarrel.parties[1])}`)); // NAMES-1 (CN1): the article
   });
 });

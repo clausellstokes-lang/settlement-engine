@@ -35,11 +35,11 @@ const of = (/** @type {string} */ seed) => { if (!births.has(seed)) births.set(s
 const hooks = (seed) => (of(seed).npcs || []).flatMap((/** @type {any} */ n) => n.plotHooks || []);
 
 const L = {
-  traveller: 'A traveller passed through asking which nights', cousin: 'A cousin has arrived to stay without warning',
-  drinks: 'started paying for drinks with new silver', customer: 'has started avoiding their street', petition: 'gathered names from half their street',
+  traveller: 'A traveller passed through asking which nights', cousin: 'A cousin who came to stay without warning',
+  drinks: 'started paying for drinks in new silver', customer: 'has started avoiding their street', petition: 'Half their street has signed a petition',
   suppliers: 'One of their most reliable suppliers has gone dark', provenance: 'A supplier is providing goods of uncertain provenance',
-  shipment: "A shipment they weren't expecting arrived", fronts: 'Someone tried to rob one of their fronts', captain: 'The guard captain has a file',
-  district: 'Three guards have gone missing in the same district', armoury: 'Weapons from the armoury have been disappearing',
+  shipment: 'a shipment in their warehouse that they never ordered', fronts: 'Someone tried to rob one of their fronts', captain: 'The guard captain has a file',
+  district: 'Three guards went missing on night patrol in the same district', armoury: 'weapons have been leaving the armoury',
   sea: 'A valuable cargo was reported lost at sea', road: 'A valuable cargo was reported lost on its way here' /* TAIL-TIES-4 (T18), re-keyed by identity: the twin reworded */, quarrel: 'The person who settled every quarrel here has died',
   theatre: 'and the house is full every night',
 };
@@ -51,7 +51,7 @@ const NOT = [
   ['r2r-thorp-772', 'customer', 'a thorp'], ['r2s-religious_conversion-hamlet-55', 'customer', 'a hamlet'],
   ['r2r-thorp-52', 'petition', 'a thorp'], ['r2r-thorp-137', 'petition', 'a thorp'], ['r2s-occupied-hamlet-19', 'petition', 'a hamlet'],
   ['r2r-city-415', 'suppliers', 'isolated'], ['r2r-city-501', 'suppliers', 'isolated'], ['r2s-under_siege-city-1', 'suppliers', 'siege'],
-  ['r2r-metropolis-44', 'provenance', 'isolated'], ['r2r-metropolis-167', 'provenance', 'isolated'],
+  ['r2r-metropolis-44', 'provenance', 'isolated'], ['r2r-metropolis-54', 'provenance', 'isolated'] /* 2026-12-25: a road comes to r2r-metropolis-167 now; the lowest isolated r2r-metropolis beside -44 */,
   ['r2r-city-48', 'shipment', 'isolated'], ['r2r-metropolis-9', 'shipment', 'isolated'], ['r2s-under_siege-city-1', 'shipment', 'siege'],
   ['r2r-city-32', 'fronts', 'no front on the roster'], ['r2r-city-4', 'fronts', 'no front on the roster'],
   ['r2r-thorp-387', 'captain', 'no watch (a household levy)'],
@@ -63,10 +63,12 @@ const NOT = [
   ['r2s-occupied-metropolis-0', 'theatre', 'an occupation curfew'], ['r2s-occupied-metropolis-2', 'theatre', 'an occupation curfew'],
 ]; // HOOKS 3 (2026-12-21, the chair's ruling (c)): 22 vacuous rows at 1ab18c61 (the seed no longer landed on the line) moved to a town of the same fact on which the draw lands on the line with its rule lifted (a scratch probe; the sea row, a town that draws the twin). Old: traveller r2r-city-19, r2r-town-37; cousin r2r-city-19, r2s-plague_onset-city-0; drinks r2r-hamlet-20, -21, r2r-thorp-41; customer r2r-thorp-58, r2s-religious_conversion-hamlet-2; petition r2r-thorp-29, -34, r2s-occupied-hamlet-0; suppliers r2r-city-20, -48; provenance r2r-metropolis-56; shipment r2r-metropolis-44; captain r2r-thorp-16; armoury r2r-town-37, -48; sea r2r-city-55; quarrel r2r-hamlet-11, -27. The fronts and theatre rows are left: their words are no longer in the source (a question to the chair)
 /** [seed, line] a true print at the base */
+// RE-KEYED 2026-12-25: the draw of a hook reads the words of the line, and the pass over every sentence said them anew: quarrel
+// r2s-succession_void-hamlet-6 -> -10, the lowest of its family; customer r2r-city-8 -> -9 and petition r2r-city-7 -> -10 had moved before it
 const KEEP = [
-  ['r2r-city-2', 'traveller'], ['r2r-city-1', 'cousin'], ['r2r-city-2', 'drinks'], ['r2r-city-8', 'customer'], ['r2r-city-7', 'petition'],
+  ['r2r-city-2', 'traveller'], ['r2r-city-1', 'cousin'], ['r2r-city-2', 'drinks'], ['r2r-city-9', 'customer'], ['r2r-city-10', 'petition'],
   ['r2r-city-5', 'suppliers'], ['r2r-city-7', 'shipment'] /* HOOKS 1 (2026-12-21): re-aimed from r2r-city-1, the economy list doubled */, ['r2r-city-10', 'captain'], ['r2r-city-1', 'district'], ['r2r-city-2', 'armoury'],
-  ['r2r-city-16', 'sea'], ['r2s-succession_void-hamlet-6', 'quarrel'], // HOOKS 1 (2026-12-21): the hook lists doubled; re-aimed from r2r-city-1 (traveller, drinks, customer, petition, captain, armoury), r2r-city-11 (suppliers) and r2s-succession_void-hamlet-0
+  ['r2r-city-16', 'sea'], ['r2s-succession_void-hamlet-10', 'quarrel'], // HOOKS 1 (2026-12-21): the hook lists doubled; re-aimed from r2r-city-1 (traveller, drinks, customer, petition, captain, armoury), r2r-city-11 (suppliers) and r2s-succession_void-hamlet-0
 ];
 
 describe('TAIL-TIES batch 2: a hook presumes only what the town holds (T3)', () => {

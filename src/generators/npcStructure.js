@@ -319,7 +319,7 @@ reg(cat,'contested',
 );
 reg(cat,'stable',
   { tags: CALM_ONLY, position:  'Heads the leading house in the trade in quiet times, with a secure hold and a real say.',
-    goal:      'Turn their hold on the trade into a charter, a monopoly or a say in how the place is run.',
+    goal:      'Turn their hold on the trade into a charter, a monopoly or a say in government.',
     constraint:'The seat notices every new privilege the house gains, and so do its rivals.' },
   { tags: CALM_ONLY, position:  'Runs a smaller house behind the leading one.',
     goal:      'Win more custom without treading on the biggest house in the trade.',

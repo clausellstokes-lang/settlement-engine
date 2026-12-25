@@ -66,7 +66,7 @@ import { BUYS_AND_WORKS, IMPORT_WORD } from '../../src/domain/facts/houseKinds.j
 import { CHAIN_RAW_INPUT, houseInputAtHand } from '../../src/domain/facts/houseInputAtHand.js';
 
 /** Travel past the gates, in a row's own words. */
-export const TRAVEL_WORDS = /\b(escort(?:s|ed)?|convoys?|caravans?|expeditions?|through dangerous territory|overland|journeys?|voyages?|ferry|ferries|crossings?)\b/i;
+export const TRAVEL_WORDS = /\b(escort(?:s|ed)?|convoys?|caravans?|expeditions?|through dangerous (?:territory|country)|overland|journeys?|voyages?|ferry|ferries|crossings?)\b/i;
 /** A travel row that keeps inside the walls (EX-WITHIN). */
 export const WITHIN_WORDS = /\bwithin the (?:settlement|walls|town|city)|\bbeneath the walls\b|\binside the walls\b/i;
 /** The food a famine fails, in a row's own words, by the food record's failed source. */

@@ -25,7 +25,7 @@ const TRADES = [
 ];
 // a scene that already says the work is thin, or the goods are stock (law8H's QUIET, kept as it is)
 const QUIET = /\b(quiet|quieter|idle|silent|cold|still|for want of|nothing to|no longer|little|few|brought in|from elsewhere|used to|once|stopped|short|mostly empty|empty)\b/i;
-const BOOM = /\b(day and night|never (?:quite )?stops|new ironwork|running|ring|clang|echo(?:es)?|hangs over everything|waiting for the carts|busy|full swing|every quarter)\b/i;
+const BOOM = /\b(day and night|never (?:quite )?stops|new ironwork|running|ring|clang|echo(?:es)?|hangs over everything|lies over the whole place|all day long|waiting for the carts|for the carts to take|busy|full swing|every quarter)\b/i;
 
 export function law12K(T, town) {
   const out = [];
@@ -66,7 +66,7 @@ export function law12K(T, town) {
         // FULL WORK ("day and night", "never quite stops", new ironwork waiting for the carts) under a crisis mark is the
         // fault the second check let stand; an ordinary line of work ("the clang carries", "the hammering echoes") under
         // "Curtailed" is a thin trade the second check's rule 1 does not deny: counted apart as `.mild` (LAW 8k's `.mild`)
-        const full = /\b(day and night|never (?:quite )?stops|hangs over everything|new ironwork|waiting for the carts|full swing)\b/i.test(x.s);
+        const full = /\b(day and night|never (?:quite )?stops|hangs over everything|lies over the whole place|all day long|new ironwork|waiting for the carts|for the carts to take|full swing)\b/i.test(x.s);
         push(full ? '12b.boom' : '12b.boom.mild', x, { tab: INST, i: hs[0].headIdx, line: hs.map((c, k) => `${c.name}: ${ms[k]}`).join(' | ') },
           `a scene shows the ${key} trade at full work; every house of it on the page is marked by the crisis`, key,
           /running day and night/.test(x.s) ? 'src/generators/narrativeText.js (the war\'s "right side" pool, needs institution: smith)' : 'src/data/arrivalProse.js (needs trade at work: <trade>)');
@@ -88,7 +88,7 @@ export function law12K(T, town) {
   }
 
   // ---- 12d · every essential covered, beside the page's own unmet need
-  const ENOUGH = /\b(covers what it must and nothing beyond|Every essential is accounted for|wants for nothing|has all it needs)\b/i;
+  const ENOUGH = /\b(covers what it must and nothing beyond|can pay for the essentials and nothing more|Every essential is accounted for|wants for nothing|has all it needs)\b/i;
   // WHAT DENIES "every essential is accounted for" (read on the 720, 47 towns): the page's own food short, or a need list
   // that names food, salt, fuel or livestock (`12d.enough`); a need of plain stone, timber or metal is counted apart
   // (`.wide`: a poor place may honestly go without them); a need the list itself sets beyond the essential ("stone (for

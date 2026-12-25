@@ -21,17 +21,17 @@ describe("the plague's fishing note, born as the app births them", () => {
     return /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} }));
   };
   /** @param {any} s */
-  const note = (s) => (s.economicViability?.issues || []).map((/** @type {any} */ i) => i?.message).find((/** @type {string} */ m) => /^The sickness is spreading among those who (?:fish|crew)/.test(m || ''));
+  const note = (s) => (s.economicViability?.issues || []).map((/** @type {any} */ i) => i?.message).find((/** @type {string} */ m) => /^(?:The sickness is among those who fish|Sickness has left the boats)/.test(m || ''));
   it('a river town fishes; no sea is named (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(['rww-thorp-plague_onset-1', 'rww-thorp-plague_onset+famine-207'], (seed) => {
       const s = born(seed);
       expect(waterOf(s).kind, `${seed}: a river town`).toBe('river');
-      expect(note(s), `${seed}: fishes; no sea is named`).toBe('The sickness is spreading among those who fish, and the ones still working face a thin catch and a hard winter.');
+      expect(note(s), `${seed}: fishes; no sea is named`).toBe('The sickness is among those who fish, so less is caught than the winter will need.');
     }), 'a river town fishes; no sea is named');
   });
   it('rww-hamlet-plague_onset+famine-202: a coastal town keeps its boats at sea', () => {
     const s = born('rww-hamlet-plague_onset+famine-202');
     expect(waterOf(s).kind).toBe('maritime');
-    expect(note(s)).toBe('The sickness is spreading among those who crew the boats, and the ones still at sea face a thin catch and a hard winter.');
+    expect(note(s)).toBe('Sickness has left the boats short of hands. Catches are thin, and the winter will be hard.');
   });
 });

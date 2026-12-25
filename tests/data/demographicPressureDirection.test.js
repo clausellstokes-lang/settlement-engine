@@ -19,8 +19,8 @@ describe('demographic_pressure split by direction (CENSUS-3e, R-AA)', () => {
   it('each hook declares its direction; the texts are unchanged', () => {
     expect(TEMPLATE.plotHooks.map((h) => [lineText(h), atomsOf(declarationOf(h))])).toEqual([
       ['The relief meant for the newcomers is being skimmed, and the shortfall is being blamed on the newcomers', ['migration: influx']],
-      ['An old family is quietly buying the properties the departed left behind, before anyone can return to claim them', ['migration: exodus']],
-      ['The newcomers fled something, and that something has followed them here', ['migration: influx']],
+      ['An old family is buying the properties the departed left behind, before anyone can return to claim them', ['migration: exodus']],
+      ['What the newcomers fled from has followed them here', ['migration: influx']],
     ]);
   });
 

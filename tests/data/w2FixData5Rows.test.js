@@ -47,7 +47,7 @@ describe('W2-FIX-DATA-5: round three\'s rows in the data lane\'s files', () => {
     const burial = String(named(town, 'Burial ground')?.desc);
     expect(burial).toMatch(/\ba priest\b/i);
     // anchored: the same burial text is shown directly above to name a priest
-    expect(burial).not.toMatch(/No clergy|nobody else to say them/);
+    expect(burial).not.toMatch(/no clergy|nobody else to say them/i);
   }, 60_000);
   test('#331: a village\'s great fire burns no districts, quarters or streets, and names no wharves it lacks (rr2s-village-monster_pressure-rand-3)', () => {
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): rr2s-village-monster_pressure-rand-1
@@ -97,7 +97,7 @@ describe('W2-FIX-DATA-5: round three\'s rows in the data lane\'s files', () => {
     // now: the anchor sibling again. The claim (no war's forge in a famine city with no war) is this town's still. The cold
     // forge is borne by no town to key it to: none of the 720, the 150 or 180 famine towns of this family (rww-<town|city|
     // metropolis>-famine-0..59) prints it.
-    expectAbsentWithAnchor(arrivalText(town), 'making something meant for a war', 'and most of it is the sound of blades being made', 'rww-city-famine-1 arrival');
+    expectAbsentWithAnchor(arrivalText(town), 'making something meant for a war', 'and most of it is blades being made', 'rww-city-famine-1 arrival');
   }, 60_000);
 
   test('ww-494 (HIGH): the fair\'s trading under a siege says no merchant can reach it (rww-town-under_siege-1)', () => {
@@ -113,6 +113,6 @@ describe('W2-FIX-DATA-5: round three\'s rows in the data lane\'s files', () => {
     const bridge = named(bornRw3('rw3-metropolis-under_siege-1'), 'Toll bridge');
     expect(String(bridge?.desc)).toMatch(/roads were cut|roads held|closed the roads/);
     // anchored: the same bridge text is shown directly above to say the roads were cut
-    expect(String(bridge?.desc)).not.toMatch(/never fails|but steady|steady revenue/);
+    expect(String(bridge?.desc)).not.toMatch(/small but regular|never much but always something|steady revenue/);
   }, 60_000);
 });

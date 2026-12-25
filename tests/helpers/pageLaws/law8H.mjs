@@ -120,7 +120,7 @@ const POOL = (() => {
 // a line hedged on its own input, or about stock already made, or about the crisis itself
 const HEDGED = /\b(when there is|when .{1,30} to be had|what is left|what little|while it lasts|while stocks last|before the (?:siege|war|famine)|since the (?:siege|war|famine)|used to|no longer|nothing to|for want of|until the|whatever is left|on the shelves|in store)\b/i;
 // a deal line about the person's manner or about others' work shows no work of the house (precision draw of the thirty)
-const MANNER_ONLY = /^(Polite\b|Says nothing about\b|Tells you to see\b|Talks about who is (?:building|weaving)\b)/;
+const MANNER_ONLY = /^(Polite\b|Says nothing about\b|Tells you to see\b|Talks about who is (?:building|weaving)\b|(?:Can tell you|Knows) who is (?:building|weaving)\b)/;
 const OWN_MARK = /^(How they deal\s+)?(Stopped by|Curtailed by|Scarce in|Short of)\b/;
 
 /**
@@ -285,7 +285,7 @@ census.push({ kind: 'hook', front: false, trade: true, cause: m.short && !m.cris
   const markets = T.cards.filter((c) => /\b(market|fair|bazaar|shambles)\b/i.test(c.name) && !/black market/i.test(c.name));
   const SCENE = [
     ['clothMade', /\b(looms?|weaving|shuttles?|tenters?|fulling stocks|bolts of (?:new )?cloth)\b/i],
-    ['iron', /\b(forges?|anvils?|smithy|bellows|hammering of)\b/i],
+    ['iron', /\b(forges?|anvils?|smithy|bellows|hammering (?:of|from))\b/i],
     ['clay', /\b(kilns?|potter's wheel|wheel-thrown)\b/i],
     // not "saw" alone: the verb (precision draw of the 150, "… saw … men carrying crates")
     ['timber', /\b(sawpits?|sawdust|sawn timber|sawmill|the saws? (?:whine|scream|rasp|bite)s?)\b/i],

@@ -40,13 +40,13 @@ const WRITERS = [
   ['spatialGenerator.js :: LAYOUT_BY_TIER "Stone-walled village" with no walls (soak1k-32)', 32, /Stone-walled village/],
   ['economicState.js :: Property Rents "within the walls" with no walls (soak1k-21)', 21, /plots within the walls/],
   ['stressFactions.js :: occupied desc "how many soldiers they have here" (soak1k-152)', 152, /how many soldiers they have here/],
-  ['historyGenerator.js :: stone construction "Walls, civic buildings" with no walls (soak1k-12)', 12, /Walls, civic buildings/],
+  ['historyGenerator.js :: stone construction "Walls, civic buildings" with no walls (soak1k-12)', 12, /scale it had never tried: walls, civic buildings/],
   ['npcGenerator.js :: the Garrison Commander over a town watch (soak1k-69)', 69, /^Garrison Commander$/],
-  ['narrativeData.js :: arrival "There are soldiers on the streets" with no force (soak1k-212)', 212, /There are soldiers on/],
-  ['rulingStructure.js :: the wartime faith desc "soldiers praying" with no soldiers (soak1k-380)', 380, /soldiers praying/],
+  ['narrativeData.js :: arrival "There are soldiers on the streets" with no force (soak1k-212)', 212, /The soldiers on .+ streets move in pairs/],
+  ['rulingStructure.js :: the wartime faith desc "soldiers praying" with no soldiers (soak1k-380)', 380, /soldiers pray before they leave/],
   ['institutionalCatalog.js :: the charter hall desc "when the garrison falls short" (soak1k-205)', 205, /garrison falls short|garrison cannot/],
   ['factionDynamics.js :: "Merchants pay for churches, hospitals" with no hospital (soak1k-88; re-keyed with cause, W3 POW third seat #44: was "fund churches, endow hospitals")', 88, /pay for churches, hospitals/],
-  ['rulingStructure.js :: "Land grants, hospital networks" with no hospital (soak1k-4)', 4, /hospital networks/],
+  ['rulingStructure.js :: "Land grants, hospital networks" with no hospital (soak1k-4)', 4, /Land grants, hospitals and moral authority/],
   ['factionStanding.js :: "The garrison handles bodies" with a militia only (soak1k-20)', 20, /garrison handles bodies|garrison can arrest|garrison outweighs/],
 ];
 
