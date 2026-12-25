@@ -99,7 +99,7 @@ describe('TAIL-POWERS batch 1 · the towns read: what each prints instead (birth
     ],
     "r2s-famine-city-2": [
         "the master baker",
-        "Sells what is baked; special orders by the day before, paid on collection.",
+        "Sells what is baked. Anything special has to be ordered the day before.",
         "Gives no credit to anyone they do not know."
     ],
     "r2s-famine-metropolis-0": [
@@ -109,7 +109,7 @@ describe('TAIL-POWERS batch 1 · the towns read: what each prints instead (birth
     ],
     "r2r-thorp-58": [
         "the boat-headman",
-        "Talks about the catch, the weather and the boats; quick to offer a meal of fish.",
+        "Quick to offer a meal of fish and talk about the weather.",
         "Wants to know why you have come to the landing."
     ],
     "r2r-metropolis-14": [
@@ -119,7 +119,7 @@ describe('TAIL-POWERS batch 1 · the towns read: what each prints instead (birth
     ],
     "r2s-under_siege-metropolis-0": [
         "the postmaster",
-        "Talks about the roads and the riders' news; knows who has been writing to whom.",
+        "Cannot help telling you who has been writing to whom.",
         "Polite, but asks for the name and lodgings of anyone collecting a letter."
     ],
     "r2s-under_siege-city-1": [

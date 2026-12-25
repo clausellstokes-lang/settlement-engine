@@ -37,7 +37,7 @@ describe('the readers\' towns: the cured line does not print, its twin does', ()
     ['rr2s-city-occupied-rand-43', /largely a formality/, /keep their own mercenary companies beside the/], // #1080
     ['rr2s-metropolis-calm-rand-1', /^Hunger-driven theft/, /^Theft of food, livestock, and stored goods by people with too little/], // #1173
     ['rr2s-metropolis-plague_onset-port-4', /does little harm/, /^Some goods change hands here without a licence or a duty paid\.$/], // #1377
-    ['rww-town-under_siege-1', /^Territorial gangs control specific districts/, /^A street gang controls part of the place/], // #ww-516
+    ['rww-town-under_siege-1', /^Gangs hold some districts/, /^A street gang holds part of the place/], // #ww-516
     ['rww-thorp-under_siege-1', /military command has taken charge/, /^Those holding the place keep order/], // #ww-275
   ];
   test("each reader's town: its twin prints and the cured line does not", () => {

@@ -52,7 +52,7 @@ describe('W2-FIX-DATA-3: the round\'s high lines in this lane\'s files', () => {
     const town = born('rw3-thorp-calm-1');
     expect(town.institutions.some((/** @type {any} */ i) => /market/i.test(i.name)), 'the thorp has no market').toBe(false);
     expect(String(town.arrivalScene)).toMatch(/\S/);
-    expect([String(town.arrivalScene)].filter((t) => t.includes('Craftspeople sit in rows'))).toEqual([]);
+    expect([String(town.arrivalScene)].filter((t) => t.includes('Craftspeople sit working in rows'))).toEqual([]);
   }, 60_000);
 
   test('a place of one forge does not "live by its forges"; a town of many still may (rw3-hamlet-plague_onset-1)', async () => {
@@ -65,6 +65,6 @@ describe('W2-FIX-DATA-3: the round\'s high lines in this lane\'s files', () => {
     const hamlet = born('rw3-hamlet-plague_onset-1');
     expect(hamlet.institutions.some((/** @type {any} */ i) => i.name === 'Resident smith (part-time)'), 'its one smith').toBe(true);
     expect(String(hamlet.arrivalScene)).toMatch(/Drumgorm/);
-    expect([String(hamlet.arrivalScene)].filter((t) => /lives by its forges|forge smoke hangs over everything|racks of new ironwork/i.test(t))).toEqual([]);
+    expect([String(hamlet.arrivalScene)].filter((t) => /lives by its forges|forge smoke lies over the whole place|racks of new ironwork/i.test(t))).toEqual([]);
   }, 60_000);
 });

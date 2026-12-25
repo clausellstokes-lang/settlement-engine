@@ -139,7 +139,7 @@ describe('governance narrative institutional phrasing', () => {
     });
 
     expect(result.recentConflict).toBe(
-      'The investigation into the betrayal has been obstructed twice. The obstruction came from within the office of the elected reeve. No one will say who.',
+      'The investigation into the betrayal has been blocked twice, both times from within the office of the elected reeve. No one will say who.',
     );
   });
 

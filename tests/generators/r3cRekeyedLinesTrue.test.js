@@ -75,7 +75,7 @@ describe('the re-keyed vantage lines print only under their own crisis', () => {
     }
     expect(seen.length).toBeGreaterThan(0);
     // anchored: the famine column draws the very vantage the war line would sit in, so a war line planted there reds above
-    const FAMINE_OFFICIAL = 'Those who answer for {name} spend their days settling quarrels over food';
+    const FAMINE_OFFICIAL = "{name}'s leaders spend their days settling quarrels over food";
     expect(towns.filter((s) => vantagePrints(s).some((p) => p.kind === 'famine' && p.surface === 'defence'
       && String(p.text).startsWith(FAMINE_OFFICIAL.replace('{name}', s.name)))).length).toBeGreaterThan(0);
   });

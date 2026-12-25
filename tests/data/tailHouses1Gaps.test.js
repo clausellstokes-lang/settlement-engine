@@ -70,9 +70,9 @@ const missing = (t, name) => (t.resourceAnalysis?.gaps || []).some((/** @type {a
 const RED = [
   ['r2r-town-54', 'Potter', 'Wheel-thrown pottery for domestic use.', 'A wheel and a small kiln for domestic pottery'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-4 (its clay bought in now)
   ['r2r-city-48', 'Potter', 'Throws pottery at the wheel for the household', 'Pottery for the household'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-17 (its clay bought in now)
-  ['r2r-village-34', 'Potter', 'Domestic ware thrown on the wheel', 'A wheel and a modest kiln for domestic ware'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-27 (its clay bought in now)
+  ['r2r-village-34', 'Potter', 'Domestic ware thrown on the wheel', 'Plates, jugs, and storage jars, made with a wheel and a modest kiln whenever clay can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-27 (its clay bought in now)
   ['r2r-city-48', 'Brickmaker', 'Moulds and fires clay bricks for construction.', 'Moulds and fires clay bricks for construction whenever clay can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-10 (its clay bought in now)
-  ['r2r-city-426', 'Brickmaker', 'Shapes and fires clay into bricks for building.', 'Shapes and fires clay into bricks for building, whenever clay can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-45 (its clay bought in now)
+  ['r2r-city-426', 'Brickmaker', 'Shapes and fires clay into bricks for building.', 'Shapes and fires clay into bricks, whenever clay can be had, for buildings that are meant to last.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-45 (its clay bought in now)
   ['r2r-town-54', 'Brickmaker', 'Clay is moulded and fired into building brick here', 'Moulds and a kiln for building brick'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-28 (its clay bought in now)
   ['r2r-city-48', 'Vintner', 'Produces and ages wine', 'Presses and ages wine'],
   ['r2r-metropolis-494', 'Vintner', 'Makes and ages wine', 'A cellar of presses and casks for wine'],
@@ -116,8 +116,8 @@ const RED = [
 // each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-village-11 -> r2r-village-0; r2r-village-52 -> r2r-village-9.
 /** [seed, house, the trade its description still names] — towns whose house HAS its input (no gap). */
 const KEEP = [
-  ['r2r-town-15', 'Potter', /plates, jugs/],
-  ['r2r-town-15', 'Brickmaker', /bricks? for (?:building|construction)|building brick/],
+  ['r2r-town-15', 'Potter', /plates, jugs/i],
+  ['r2r-town-15', 'Brickmaker', /bricks? for (?:building|construction)|building brick|into bricks,/],
   ['r2r-hamlet-2', 'Dairy farmer', /milk, butter, and (?:soft )?cheese/],
   ['r2r-hamlet-3', 'Salt works', /salt/],
   ['r2r-village-36', 'Charcoal burner', /charcoal/i],

@@ -47,7 +47,7 @@ const DENIED = {
 
 /** [seed, house, what denies it, the old text's words (must not print), the rewording's words (print instead)] */
 const RED = [
-  ['r2r-city-0', "Cartographer's guild", 'coast', 'sea charts', 'producing regional maps, property surveys'],
+  ['r2r-city-0', "Cartographer's guild", 'coast', 'sea charts', 'They make regional maps, property surveys'],
   ['r2r-metropolis-54', 'Message network (high magic)', 'crown', 'only the crown', 'only the richest powers keep one'],
   ['r2r-town-1', 'Weekly market', 'crown', 'Held by royal charter.', 'Held by charter.'],
   ['r2r-town-0', 'Weekly market', 'crown', 'Requires a charter from the crown.', 'Requires a market charter.'],
@@ -66,7 +66,7 @@ const KEEP = [
 ];
 
 /** Batch 1's hedge forms before the one form (the chair's note, 00:38 UTC); the vintner's and glassblower's stand. */
-const OLD_HEDGES = [/when there is clay/, /as far as the clay/, /clay reaches/, /beasts to (milk|run)/, /where one can be kept/, /beasts can be kept/, /saline source can be had/, /\bwhen brine can be had/, /wood to burn/, /whatever wood can be had/, /logs reach/, /\bwhen hides can be had/, /whenever they can be had/, /fish to be had/, /whatever catch/, /\bwhen fish can be had/, /ore reaches/];
+const OLD_HEDGES = [/when there is clay/i, /as far as the clay/, /clay reaches/, /beasts to (milk|run)/, /where one can be kept/, /beasts can be kept/, /saline source can be had/, /\bwhen brine can be had/, /wood to burn/, /whatever wood can be had/, /logs reach/, /\bwhen hides can be had/, /whenever they can be had/, /fish to be had/, /whatever catch/, /\bwhen fish can be had/, /ore reaches/];
 
 /** Every description text of the catalogue and the variant table (and their twins). */
 const allTexts = () => {

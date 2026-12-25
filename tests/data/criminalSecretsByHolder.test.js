@@ -47,7 +47,7 @@ describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {
       "Has a relic that was declared destroyed. They were to destroy it and could not",
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.any.religious)).toEqual([
-      'Secretly receives what they believe are genuine divine visions, which terrifies them',
+      'Is terrified by what they believe are divine visions',
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.military.military)).toEqual([
       'Gave an order in battle that killed their own people. The enemy was blamed',

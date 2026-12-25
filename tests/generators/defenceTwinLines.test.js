@@ -71,7 +71,7 @@ describe('F10 unit 4 · the three soak seeds', () => {
     const { settlement, text } = BIRTHS[452];
     const f = defenseFactsOf(settlement);
     expect(f.hasGarrison || f.hasMercenary).toBe(false);
-    expect(text.filter((s) => /paying their soldiers/.test(s))).toEqual([]);
+    expect(text.filter((s) => /who is paying them extra/.test(s))).toEqual([]);
   });
 
   it('soak1k-21 keeps its public works without the walls it lacks', () => {

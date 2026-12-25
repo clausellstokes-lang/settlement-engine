@@ -64,7 +64,7 @@ const PRE_RR_BODY = {
   'port.riverside': 'A river port on navigable inland water. In the season, barges come to its wharves.',
   'port.coastal': 'A coastal seaport that depends on the sea for nearly everything.',
   'isolated.sustained': 'Isolated from major trade routes, so it has to live on what it grows and makes itself.',
-  'isolated.deficit': `Isolated from major trade routes. The settlement cannot fully feed itself; what the land does not give arrives expensively — through ${CHANNELS_TOKEN} — or not at all.`,
+  'isolated.deficit': `Isolated from major trade routes. The settlement cannot fully feed itself, and the rest has to come through ${CHANNELS_TOKEN}. It is expensive, and sometimes it does not come.`,
   // R2-CODE-A-4 (round three #7): a new arm, the shortfall the food record brings nothing in for; it opens on its own first sentence.
   'isolated.unsupplied': ORIGIN_POOLS['isolated.unsupplied'][0], // no pre-RR sentence: index 0 is its own (proseDrawnAnchors: no literal state prose in a test)
   // R2-CODE-A-4 (round two #215): a new arm, the shortfall under a siege in force; it opens on its own first sentence.
@@ -279,6 +279,7 @@ describe('RR law 3 — every variant of every pool is reachable', () => {
     // repair is "make the list's end visible", not "ban commas".
     expect(CLOSES_THE_LIST.test(', and the arrangement is renegotiated every season.')).toBe(true);
     expect(CLOSES_THE_LIST.test(' — at a price the settlement feels.')).toBe(true);
+    expect(CLOSES_THE_LIST.test('. The settlement pays dearly for it.'), 'the line that took its place closes the list too').toBe(true);
     // LIVENESS: the loop must actually have examined continuations.
     const examined = ORIGIN_POOLS['isolated.deficit']
       .filter((b) => b.split(CHANNELS_TOKEN).slice(1).join('').trim()).length;

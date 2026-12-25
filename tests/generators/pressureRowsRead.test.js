@@ -98,7 +98,7 @@ describe('A3 the history\'s character, born in the census shape', () => {
     expect(born('r2s-occupied-village-0').history.historicalCharacter).not.toMatch(/merchant class/);
   });
   it('r2s-famine-town-0 (a market) keeps the line', () => {
-    expect(born('r2s-famine-town-0').history.historicalCharacter).toMatch(/didn't create the merchant class/);
+    expect(born('r2s-famine-town-0').history.historicalCharacter).toMatch(/There were merchants here before the /);
   });
 });
 

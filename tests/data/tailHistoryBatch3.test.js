@@ -35,19 +35,19 @@ const bornCensus = (/** @type {string} */ seed) => {
  * @type {Record<string, { past: RegExp, live: RegExp }>}
  */
 const WORDS = {
-  crime_wave: { past: /overwhelmed the authorities|vigilantes began to form|"Vigilantes"|The vigilantes have begun/, live: /Crime is rising faster than those in charge can answer it/ },
+  crime_wave: { past: /Vigilantes began to form bands|more crime than the authorities could stop|"Vigilantes"|The vigilantes have begun/, live: /Crime is rising faster than those in charge can answer it/ },
   resource_scarcity: { past: /became scarce, causing hoarding|Price regulators/, live: /A critical resource is running short/ },
   guild_conflict: { past: /Rival guilds fought|Established guilds|Upstart guilds|sabotaging both guilds/, live: /Guild and non-guild traders are fighting/ },
   legitimacy_crisis: { past: /was openly and widely questioned, and no one could agree/, live: /is openly and widely questioned, and no one can agree/ },
-  outside_debt: { past: /settlement owed a significant debt|was preparing to collect|profited and escaped/, live: /owes a heavy debt to an outside power/ },
-  external_threat: { past: /approaching danger divided the community/, live: /approaching danger divides the community/ },
+  outside_debt: { past: /settlement owed a heavy debt|was preparing to collect|profited and escaped/, live: /owes a heavy debt to an outside power/ },
+  external_threat: { past: /approaching danger set people arguing/, live: /There is news of approaching danger, and people disagree/ },
   leadership_vacuum: { past: /The last strong leader died or left|The departed leader left|Multiple weak claimants/, live: /No one holds a firm grip on the leadership/ },
-  succession_crisis: { past: /The ruler of the time was aging or ill|heirs jockeyed for position/, live: /Who will lead next is the quarrel of the day/ },
-  magical_controversy: { past: /regulation of magic divided the community/, live: /regulation of magic divides the community/ },
-  trade_dispute: { past: /soured into something that touched|Merchants tied to the old partner/, live: /is souring, and it touches every merchant/ },
-  population_friction: { past: /population fell into sustained/, live: /are locked in sustained, low-level conflict/ },
-  religious_tension: { past: /interpretations competed for influence/, live: /interpretations compete for influence/ },
-  infiltration_fear: { past: /caused suspicion and denunciations/, live: /are stirring suspicion and denunciations/ },
+  succession_crisis: { past: /The ruler of the time was ageing or ill|several people hoped to come next/, live: /People are arguing about who will lead next/ },
+  magical_controversy: { past: /People here were divided over the place of magic/, live: /There is a quarrel over the place of magic here/ },
+  trade_dispute: { past: /terms of trade turned bad|Merchants tied to the old partner/, live: /terms of trade is getting worse and costing everyone here money/ },
+  population_friction: { past: /old population fell into small quarrels/, live: /old population are always quarrelling over small things/ },
+  religious_tension: { past: /ways of keeping one, competed for influence/, live: /ways of keeping one, compete for influence/ },
+  infiltration_fear: { past: /There were rumours of enemy agents in the settlement/, live: /There are rumours of enemy agents in the settlement/ },
 };
 
 // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):

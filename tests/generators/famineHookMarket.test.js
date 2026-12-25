@@ -22,7 +22,7 @@ describe('the import hook reads the roster for its merchants, born as the app bi
     return /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} }));
   };
   /** @param {any} s */
-  const hook = (s) => (s.economicViability?.plotHooks || []).map((/** @type {any} */ h) => h?.hook).find((/** @type {string} */ h) => /watching it decide\.$/.test(h || ''));
+  const hook = (s) => (s.economicViability?.plotHooks || []).map((/** @type {any} */ h) => h?.hook).find((/** @type {string} */ h) => /waiting (?:for the answer|to hear)\.$/.test(h || ''));
   it('no market, so no merchants (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(['rr2s-thorp-famine-rand-1', 'rww-village-famine-1'], (seed) => {
       const s = born(seed);

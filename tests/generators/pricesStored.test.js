@@ -90,8 +90,8 @@ describe('what a settlement stores of its prices', () => {
     expect(sales, 'positive control').toBeGreaterThan(20);
   });
   it('no sentence on the income names a trade the lists do not hold', () => {
-    const trades = [[/salt fish are a major regional export/, 'primaryExports', /salt(?:ed)? fish/i], [/sold on to other towns/, 'primaryExports', /^coal/i],
-      [/Grain purchased from farming regions/, 'primaryImports', /grain/i], [/none is left to sell/, 'primaryExports', null]];
+    const trades = [[/Much of the salt fish goes to other settlements/, 'primaryExports', /salt(?:ed)? fish/i], [/sold to other towns, so what it earns/, 'primaryExports', /^coal/i],
+      [/Grain bought in farming country/, 'primaryImports', /grain/i], [/none is left to sell/, 'primaryExports', null]];
     for (const { name, economicState } of TOWNS) for (const { desc } of economicState.incomeSources) for (const [says, list, good] of trades) {
       if (!says.test(desc || '')) continue;
       expect(economicState[list].some((/** @type {string} */ label) => (good || /grain|flour/i).test(label)), `${name}: ${desc}`).toBe(!!good);

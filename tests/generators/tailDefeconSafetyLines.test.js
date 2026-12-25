@@ -45,18 +45,18 @@ const GONE = [
   ['20612', 'r2s-wartime-city-1', 'The garrison and city watch is well paid', 'The garrison and city watch are well paid, well equipped and patrol properly.'],
   ['20616', 'r2r-city-38', 'The garrison and city watch walks the usual rounds', 'The garrison and city watch walk the usual rounds.'],
   ['18786', 'r2s-mass_migration-village-1', 'enforcers who can be bought', "The adventurers' charter hall takes bounty work against threats"],
-  ['B14103', 'r2s-occupied-thorp-1', NOBODY_PAID, 'No one of the place is paid to keep order; the occupiers keep their own.'],
+  ['B14103', 'r2s-occupied-thorp-1', NOBODY_PAID, 'Nobody from here is paid to keep order; the occupiers see to that themselves.'],
   ['02876', 'r2s-wartime-town-117', "A part from the wizard's tower", SILENT],
-  ['B03371', 'r2s-under_siege-metropolis-2', 'smuggling operation moves contraband through the settlement', 'The siege has shut the roads, so goods come in over the walls by night, and the smugglers ask a high price for them.'],
+  ['B03371', 'r2s-under_siege-metropolis-2', 'Smugglers move contraband', 'The siege has shut the roads, so goods come in over the walls by night, and the smugglers ask a high price for them.'],
   // TAIL-CORPUS-DEF-5: the twin re-keyed to its cure's words (no stored food on the Defense tab: defenseWordsFindings)
-  ['05801', 'r2s-under_siege-thorp-2', 'Controlled goods (grain, salt, preserved meat)', "What food there is goes to whoever can pay the holder's price."],
-  ['18708', 'r2s-insurgency-thorp-2', 'insurgent supporters and those who keep order', "Confrontations between the rebels' supporters and those loyal to the current authority."],
-  ['16495', 'r2s-religious_conversion-thorp-0', 'Religious buildings, land, and endowments', SILENT],
+  ['05801', 'r2s-under_siege-thorp-2', 'Grain, salt and preserved meat are sold in secret', "What food there is goes to whoever can pay the holder's price."],
+  ['18708', 'r2s-insurgency-thorp-2', 'rebel supporters and those who keep order', "Confrontations between the rebels' supporters and those loyal to the current authority."],
+  ['16495', 'r2s-religious_conversion-thorp-0', 'nobody is sure who owns the religious buildings, land and endowments', SILENT],
   // BAR6-CRIME, 2026-11-16 (the chair's SV1): re-keyed by identity to its cure's words (the army's contracts, no crown named)
-  ['18752', 'r2s-wartime-thorp-3', "Suppliers adulterating grain and leather sold to the army's contracts", 'Deserters passing through need food and discretion, and some here give both.'], // TAIL-DISPLAY-CIVIC-3 V3, re-keyed by identity: an isolated thorp sells nothing to an army's buyers
-  ['03039', 'r2s-wartime-thorp-3', 'A small industry has emerged to provide all three', 'Deserters passing through need food and discretion, and some here give both.'],
-  ['B27552', 'r2s-wartime-thorp-3', 'Wealthy families paying poorer ones', SILENT],
-  ['09343', 'r2s-mass_migration-thorp-3', 'Forged residence documents', 'A way onward is sold to newcomers who were told to move on.'], // TAIL-DISPLAY-CIVIC-3 V3, re-keyed by identity: no bed presumed
+  ['18752', 'r2s-wartime-thorp-3', "Suppliers adulterating grain and leather sold to the army's contracts", 'Deserters passing through need food and silence, and some people here give both'], // TAIL-DISPLAY-CIVIC-3 V3, re-keyed by identity: an isolated thorp sells nothing to an army's buyers
+  ['03039', 'r2s-wartime-thorp-3', 'Some people here make a living by', 'Deserters passing through need food and silence, and some people here give both'],
+  ['B27552', 'r2s-wartime-thorp-3', 'Wealthy families pay poorer ones', SILENT],
+  ['09343', 'r2s-mass_migration-thorp-3', 'There is good money in forged papers', 'A way onward is sold to newcomers who were told to move on.'], // TAIL-DISPLAY-CIVIC-3 V3, re-keyed by identity: no bed presumed
   ['09714', 'r2r-village-55', 'the stalls that pay their fees', 'With the siege closed round the place, goods come in by night and change hands in back rooms, at whatever the holder asks.'],
   ['09714', 'r2r-thorp-10', 'the stalls that pay their fees', 'Goods change hands here in back rooms and after dark, and nobody accounts for them.'],
   ['18208', 'r2s-infiltrated-thorp-3', 'Some goods change hands here without a licence', 'A little changes hands here between neighbours, and no one reckons it up.'],
@@ -64,13 +64,13 @@ const GONE = [
   // government, so neither the vacuum line nor its reworded twin prints; the anchor is a crime line the town still prints
   ['15308', 'r2r-village-23', 'has filled the power vacuum', 'Some goods change hands here without a licence or a duty paid.'],
   // RE-AIMED 2026-12-23 (every text pool in British spelling, -ize kept, ea521f2beb): organisation -> organization, here and in KEEP
-  ['14654', 'r2s-plague_onset-village-160', 'No single dominant organization', 'Petty theft, minor fraud, and opportunistic violence are persistent, driven by too many people with too little'],
+  ['14654', 'r2s-plague_onset-village-160', 'No single dominant organization', 'Petty theft, small frauds and chance violence go on all the time, mostly the work of people who have too little'],
 ];
 /** The liveness anchor of each SILENT pair: a sibling crime line the same profile really prints. */
 const LIVE = {
   'r2s-wartime-town-117': 'Alchemists and other magical practitioners who operate outside legal channels',
-  'r2s-religious_conversion-thorp-0': 'False conversion declarations sold or arranged for a fee',
-  'r2s-wartime-thorp-3': 'Deserters passing through need food and discretion',
+  'r2s-religious_conversion-thorp-0': 'False declarations of conversion are sold',
+  'r2s-wartime-thorp-3': 'Deserters passing through need food and silence',
 };
 /** [row, seed, a true sibling that must still print] */
 const KEEP = [
@@ -82,14 +82,14 @@ const KEEP = [
   ['18786', 'r2s-religious_conversion-town-0', 'exists on paper'],
   ['B14103', 'r2s-under_siege-thorp-2', NOBODY_PAID],
   ['02876', 'r2r-town-51', "A part from the wizard's tower"],
-  ['B03371', 'r2s-infiltrated-town-3', 'smuggling operation moves contraband through the settlement'],
-  ['05801', 'r2r-village-58', 'Controlled goods (grain, salt, preserved meat)'],
+  ['B03371', 'r2s-infiltrated-town-3', 'Smugglers move contraband'],
+  ['05801', 'r2r-village-58', 'Grain, salt and preserved meat are sold in secret'],
   ['18708', 'r2r-thorp-25', 'insurgent supporters and'],
-  ['16495', 'r2s-religious_conversion-hamlet-1', 'Religious buildings, land, and endowments'],
+  ['16495', 'r2s-religious_conversion-hamlet-1', 'nobody is sure who owns the religious buildings, land and endowments'],
   // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): SEAM-DESKS (2026-11-17) took the leather out of the same line
   // (safetyProfile.js, the war profiteering crime: "the grain and provisions"); the same row, the same town, the line's own words
-  ['18752', 'r2s-wartime-village-3', "Suppliers adulterating the grain and provisions sold to the army's contracts"], // BAR6-CRIME, 2026-11-16 (SV1): re-keyed by identity
-  ['09343', 'r2s-mass_migration-village-3', 'Forged residence documents'],
+  ['18752', 'r2s-wartime-village-3', "Suppliers pad out the grain and provisions sold to the army"], // BAR6-CRIME, 2026-11-16 (SV1): re-keyed by identity
+  ['09343', 'r2s-mass_migration-village-3', 'There is good money in forged papers'],
   ['09714', 'r2s-plague_onset-village-3', 'the stalls that pay their fees'],
   ['18208', 'r2r-village-12', 'Some goods change hands here without a licence'],
   ['14654', 'r2r-village-58', 'No single dominant organization'],

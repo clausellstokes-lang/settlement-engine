@@ -100,8 +100,8 @@ const CALM = { selectedStressesRandom: false, selectedStresses: [], stressType: 
 const FIXTURE = [
   { id: 'c16-town-none', seed: 'review-w2b-16', config: { settType: 'town', ...CALM }, rows: [31], text: 'The last strong leader died or left', where: 'tension' },
   { id: 'c05-thorp-random', seed: 'review-w2b-5', config: { settType: 'thorp' }, rows: [300], text: 'The last strong leader died or left', where: 'tension' },
-  { id: 'c21-city-none', seed: 'review-w2b-21', config: { settType: 'city', ...CALM }, rows: [40], text: 'A speculative frenzy', where: 'tension' },
-  { id: 'c10-hamlet-random', seed: 'review-w2b-10', config: { settType: 'hamlet' }, rows: [314], text: 'Competing guilds struggled', where: 'history' },
+  { id: 'c21-city-none', seed: 'review-w2b-21', config: { settType: 'city', ...CALM }, rows: [40], text: 'until prices collapsed almost overnight', where: 'tension' },
+  { id: 'c10-hamlet-random', seed: 'review-w2b-10', config: { settType: 'hamlet' }, rows: [314], text: 'Each guild wanted the market for itself', where: 'history' },
 ];
 
 describe('W2-FIX-DATA-2 items 2 and 3: the fixture towns, re-born', () => {

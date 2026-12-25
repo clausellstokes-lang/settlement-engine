@@ -126,7 +126,7 @@ describe('BAR3-PEOPLE · a vote from a seat, a trade taught shared, the tie\'s o
   }
   it('under a siege: the carts, the imports, the seasons and the coaches are refused by declaration (P1)', () => {
     const blur = STRESS_ECONOMIC_EFFECTS.econ_crim_blur;
-    for (const [part, text] of /** @type {Array<['desc'|'tension', string]>} */ ([['desc', 'carts moving on roads'], ['desc', 'signs the import papers'], ['tension', 'The seasons keep being profitable']])) {
+    for (const [part, text] of /** @type {Array<['desc'|'tension', string]>} */ ([['desc', 'carts moving on roads'], ['desc', 'signs the import papers'], ['tension', 'keeps saying that the next profitable season will be the last']])) {
       expect(lineOf(blur, part, text)?.excludes, text).toContain('crisis: under_siege');
     }
     for (const text of ['Tells a band on the road which coaches carry money and when they leave', 'Changes tired horses for fresh ones and sells the good ones on, giving travellers the worst of the stable']) {

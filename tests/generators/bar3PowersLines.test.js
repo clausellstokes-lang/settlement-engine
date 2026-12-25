@@ -48,8 +48,8 @@ const accountOf = (t) => String(governanceAccountOf(t)?.text || '');
 
 /** [row, town, what is read, the refused words, what prints instead] */
 const REFUSED = /** @type {Array<[string, string, (t: any) => string, string, string]>} */ ([
-  ['C9941', 'r2s-wartime-town-0', (t) => descOf(t, /military|guard/i), 'into a primary power centre', 'into an arm of the war'],
-  ['C9941', 'r2s-wartime-metropolis-2', (t) => descOf(t, /military|guard/i), 'into a primary power centre', 'into an arm of the war'],
+  ['C9941', 'r2s-wartime-town-0', (t) => descOf(t, /military|guard/i), 'into a primary power centre', 'In wartime the military serves the war first'],
+  ['C9941', 'r2s-wartime-metropolis-2', (t) => descOf(t, /military|guard/i), 'into a primary power centre', 'In wartime the military serves the war first'],
   ['C11669', 'r2r-town-47', (t) => descOf(t, /military|guard/i), 'Undermanned and underfunded', 'Small for a place of this size; it cannot enforce the law everywhere at once.'],
   ['C11669', 'r2s-wartime-town-0', (t) => descOf(t, /military|guard/i), 'Undermanned and underfunded', 'Kept small before the war, and the war has put more on it than it was built to carry.'],
   ['C5398', 'r2r-city-36', (t) => descOf(t, /High Temple Council/), /* CULTURE-TRUE 127 (U6b, 127-11): the Ecclesiastical Council is born the High Temple Council */ 'alongside elected aldermen', 'Senior clergy hold effective civic authority through the council'],
@@ -67,7 +67,7 @@ const REFUSED = /** @type {Array<[string, string, (t: any) => string, string, st
   ['C31100', 'r2s-occupied-hamlet-2', accountOf, 'Nothing large is settled in the hall without bargaining', 'Nothing large is settled in the hall until the occupiers have approved it.'],
   // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-9's quarrels (its seat's
   // one quarrel is now with the Merchants, none with the Military); r2r-town-34 is the lowest r2r-town of 200 whose bargain row
-  // "each needs the other to stay strong" stands beside a conflict of its pair BELOW HIGH (the Guild Council ~ the Military, moderate)
+  // "both are stronger for it" stands beside a conflict of its pair BELOW HIGH (the Guild Council ~ the Military, moderate)
   ['C51168', 'r2r-town-86', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'each needs the other to stay strong. ‖', 'Even so, the two are now at odds over'],
 ]);
 /** KEEP: [row, town, what is read, the true sibling that still prints] */

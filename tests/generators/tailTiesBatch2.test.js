@@ -35,11 +35,11 @@ const of = (/** @type {string} */ seed) => { if (!births.has(seed)) births.set(s
 const hooks = (seed) => (of(seed).npcs || []).flatMap((/** @type {any} */ n) => n.plotHooks || []);
 
 const L = {
-  traveller: 'A traveller passed through asking which nights', cousin: 'A cousin has arrived to stay without warning',
-  drinks: 'started paying for drinks with new silver', customer: 'has started avoiding their street', petition: 'gathered names from half their street',
+  traveller: 'A traveller passed through asking which nights', cousin: 'A cousin who came to stay without warning',
+  drinks: 'started paying for drinks in new silver', customer: 'has started avoiding their street', petition: 'Half their street has signed a petition',
   suppliers: 'One of their most reliable suppliers has gone dark', provenance: 'A supplier is providing goods of uncertain provenance',
-  shipment: "A shipment they weren't expecting arrived", fronts: 'Someone tried to rob one of their fronts', captain: 'The guard captain has a file',
-  district: 'Three guards have gone missing in the same district', armoury: 'Weapons from the armoury have been disappearing',
+  shipment: 'a shipment in their warehouse that they never ordered', fronts: 'Someone tried to rob one of their fronts', captain: 'The guard captain has a file',
+  district: 'Three guards went missing on night patrol in the same district', armoury: 'weapons have been leaving the armoury',
   sea: 'A valuable cargo was reported lost at sea', road: 'A valuable cargo was reported lost on its way here' /* TAIL-TIES-4 (T18), re-keyed by identity: the twin reworded */, quarrel: 'The person who settled every quarrel here has died',
   theatre: 'and the house is full every night',
 };

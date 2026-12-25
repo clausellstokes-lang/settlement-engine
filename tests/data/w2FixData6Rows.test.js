@@ -36,7 +36,7 @@ describe('W2-FIX-DATA-6: the census writers in the data lane\'s files', () => {
   // whose inn deals both of its siege lines is town-29 (town-0's inn deals the beds line alone). The assertions are unchanged.
   test('CENSUS-2 b: under a siege the coaching inn takes no traveller off the road and sends no relay out (r2s-under_siege-metropolis-0); a calm town keeps both lines (r2r-town-2)', () => {
     const besieged = servicesOf(bornCensus('r2s-under_siege-metropolis-0'), 'Coaching inn').map((v) => String(v.desc));
-    expect(besieged.filter((t) => /for travelers on the road|Reduces travel time/.test(t))).toEqual([]);
+    expect(besieged.filter((t) => /for travellers on the road|to save them time/.test(t))).toEqual([]);
     expect(besieged).toContain('Beds, meals, and stabling, though with the roads held the rooms stand mostly empty.');
     expect(besieged).toContain('Relay horses kept for coaches and dispatch riders; while the siege holds the roads, none go out.');
     const calm = servicesOf(bornCensus('r2r-town-2'), 'Coaching inn').map((v) => String(v.desc));
@@ -83,7 +83,7 @@ describe('W2-FIX-DATA-7: the census writers in the data lane\'s files (the seven
     // re-addressed by its text (BAR3-PLACES-2, C4510, 2026-11-15): the hook names no good, a store laid in before the shortage
     expect(crisisHookFor(miller, famine)).toMatch(new RegExp(`^${lever.name} has stores laid in before the shortage, enough to matter\\.`));
     expect(crisisHookFor(bornCensus('r2r-city-19'), crisisOf(bornCensus('r2r-city-19'), 'plague_onset'))).toMatch(/, the healer who first named the outbreak, has gone quiet\./);
-    expect(crisisOf(bornCensus('r2s-religious_conversion-town-0'), 'religious_conversion').viabilityNote).toMatch(/feast days and fairs are held twice over/);
+    expect(crisisOf(bornCensus('r2s-religious_conversion-town-0'), 'religious_conversion').viabilityNote).toMatch(/Feast days and fairs in .+ are held twice over/);
   }, 240_000);
 });
 
@@ -104,7 +104,7 @@ describe('W2-FIX-DATA-8: the census writers in the data lane\'s files (the eight
     }), 'no tavern, inn or alehouse: the brewer supplies none');
     const kept = bornCensus('r2r-village-15');
     expect(hasInstitution(kept, 'tavern')).toBe(true);
-    expect((kept.institutions || []).find((/** @type {any} */ i) => i.name === 'Brewer').desc).toBe('Converts malted grain to ale in quantity. The largest consumer of grain after bread. Supplies alehouses and households.');
+    expect((kept.institutions || []).find((/** @type {any} */ i) => i.name === 'Brewer').desc).toBe('Brews ale in quantity from malted grain, for the alehouses and the households. After bread, nothing uses more grain.');
     // the order, measured: the cascade adds r2s-wartime-village-1's Ale house after the draw, so it prints the twin, which is true there too
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-village-24 holds no
     // Ale house at all now, and no r2r-village of 0 to 399 shows the order with this line; the lowest r2s-wartime-village does, -1

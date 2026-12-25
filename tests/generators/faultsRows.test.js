@@ -200,7 +200,7 @@ describe('FAULTS-ROWS item 5: the luxury quarter trades in no spice or silk the 
 const CATCH_CARD = "Where the day's catch is sold, from an open stall or a small covered market. The price drops as the day goes on.";
 const CATCH_TWIN = 'Salted and dried fish is sold here, from an open stall or under a small roof. No fresh catch comes in.';
 /** The card drawn and the fish bought in (the market's row "Preserved fish"): the twin. */
-const CAT_CARD = "An open-air stall or small covered market where the day's catch is sold. Prices drop fast. Fish doesn't wait.";
+const CAT_CARD = "An open-air stall or small covered market where the day's catch is sold. Anything unsold by evening goes cheap.";
 const CAT_TWIN = 'An open-air stall or small covered market where salted and dried fish is sold. No fresh catch is landed here.';
 const ZERO_CARD = "An open stall or small roofed market for selling the day's catch. The price falls quickly, for fish keeps no better than a day.";
 const ZERO_TWIN = 'An open stall or small roofed market for salted and dried fish, brought in from elsewhere. The catch is no longer landed here.';

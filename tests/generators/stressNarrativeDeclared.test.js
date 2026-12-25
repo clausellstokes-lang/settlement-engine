@@ -27,7 +27,7 @@ describe('mass_migration: the food line needs hunger (R-P 1)', () => {
     // anchored: the next two assertions pin the twin in the refused line's place and the paragraph's head
     expect(text).not.toContain(FOOD);
     expect(text).toContain(FED);
-    expect(text.startsWith('Avel is taking in more people than it has houses or work for. ')).toBe(true);
+    expect(text.startsWith('Avel is overcrowded. ')).toBe(true);
   });
   it('an influx the record cannot feed (a deficit band) keeps the food line', () => {
     expect(renderStressSummary('mass_migration', 'Avel', null, undefined, factsOf(recordOf(['mass_migration'], 'deficit')))).toContain(FOOD);
@@ -36,7 +36,7 @@ describe('mass_migration: the food line needs hunger (R-P 1)', () => {
     expect(renderStressSummary('mass_migration', 'Avel', null, undefined, factsOf(recordOf(['famine', 'mass_migration'], 'famine')))).toContain(FOOD);
   });
   it('the provisional render (no facts) is byte-identical to the old paragraph', () => {
-    expect(renderStressSummary('mass_migration', 'Avel', null)).toBe(`Avel is taking in more people than it has houses or work for. ${FOOD} The old residents and the new ones keep apart.`);
+    expect(renderStressSummary('mass_migration', 'Avel', null)).toBe(`Avel is overcrowded. ${FOOD} The old residents and the new ones keep apart.`);
   });
   it('the sibling set is keyed by the original text and declares crisis: hunger; the twin the complementary atom', () => {
     const set = STRESS_SUMMARY_SIBLINGS[FOOD];
@@ -64,7 +64,7 @@ describe('plague_onset: "Healers are overwhelmed." needs a healer (CENSUS-2c uni
     const text = renderStressSummary('plague_onset', 'Avel', null, undefined, factsOf(plagueRecord(false)));
     // anchored: the next assertion pins the whole paragraph, the twin in the refused line's place
     expect(text).not.toContain(HEALERS);
-    expect(text).toBe(`Something is spreading in Avel. It is not yet a plague, but it will be if nothing changes. ${TEND} The origin is disputed. Quarantine measures are being resisted.`);
+    expect(text).toBe(`A sickness is spreading in Avel. It is not yet a plague, but it will be if nothing changes. ${TEND} People disagree about where the sickness came from, and some resist the quarantine.`);
   });
   it('a place with a healer keeps the line', () => {
     expect(renderStressSummary('plague_onset', 'Avel', null, undefined, factsOf(plagueRecord(true)))).toContain(HEALERS);
@@ -101,7 +101,7 @@ describe('wartime (loss): "Food prices have doubled." needs hunger (CENSUS-2d un
     const text = renderStressSummary('wartime', 'Avel', loss, undefined, factsOf(recordOf(['wartime'], 'secure')));
     // anchored: the next assertion pins the whole paragraph, the twin in the refused line's place
     expect(text).not.toContain(PRICES);
-    expect(text).toBe(`Avel is fighting a war it may not win. Conscription has taken a third of the working-age men. Supply caravans pass through on army requisition. ${ROAD} The governing authority is demanding sacrifice while certain families are quietly thriving on contracts.`);
+    expect(text).toBe(`Avel is fighting a war it may not win. Conscription has taken a third of the working-age men. Supply caravans pass through on army requisition. ${ROAD} The governing authority is demanding sacrifice while certain families make money from contracts.`);
   });
   it('a war on a deficit keeps the price line (hunger on by the food record)', () => {
     expect(renderStressSummary('wartime', 'Avel', loss, undefined, factsOf(recordOf(['wartime'], 'deficit')))).toContain(PRICES);
@@ -124,7 +124,7 @@ describe('wartime (loss): no caravans pass through an isolated place (R2-CODE-B-
     expect(text).not.toContain(CARAVANS);
     // TAIL-CRISIS (READ-ALL 20648): re-keyed by identity with its cause: no army contract reaches an isolated place, so its
     // sacrifice sentence is the isolated twin
-    expect(text).toBe('Avel is fighting a war it may not win. Conscription has taken a third of the working-age men. Food prices have doubled. The governing authority is demanding sacrifice, and not every household gives it in equal measure.');
+    expect(text).toBe('Avel is fighting a war it may not win. Conscription has taken a third of the working-age men. Food prices have doubled. The governing authority asks every household for sacrifices, and some give less than others.');
   });
   it('the profit coin refused in an isolated place resolves to the same loss text, without the caravans', () => {
     const text = renderStressSummary('wartime', 'Avel', { profit: true }, undefined, factsOf(warOn('isolated')));
@@ -143,7 +143,7 @@ describe('wartime (loss): no caravans pass through an isolated place (R2-CODE-B-
     // anchored: the next assertion pins the whole paragraph, both clauses left out and its neighbours joined by one space
     expect(text).not.toContain('the road');
     // TAIL-CRISIS (READ-ALL 20648): re-keyed by identity, the isolated sacrifice twin
-    expect(text).toBe('Avel is fighting a war it may not win. Conscription has taken a third of the working-age men. The governing authority is demanding sacrifice, and not every household gives it in equal measure.');
+    expect(text).toBe('Avel is fighting a war it may not win. Conscription has taken a third of the working-age men. The governing authority asks every household for sacrifices, and some give less than others.');
   });
   it('the guard town: a fed place on a road keeps the twin', () => {
     const fed = { ...recordOf(['wartime'], 'secure'), config: { tradeRouteAccess: 'road' } };
@@ -160,6 +160,6 @@ describe('slave_revolt: the summary presumes only slaves and a revolt (CENSUS-2d
     const text = renderStressSummary('slave_revolt', 'Avel', null, undefined, factsOf(recordOf(['slave_revolt'], 'secure')));
     // anchored: the next assertion pins the reworded paragraph whole
     expect(text).not.toMatch(/slave market/i);
-    expect(text).toBe('The enslaved population of Avel has organized. What began as work stoppages and passive resistance has moved into open defiance. Whole work gangs have downed tools and will not take them up again. The governing authority\'s first response was inadequate. Its second response is still being decided.');
+    expect(text).toBe('The enslaved people of Avel have organized. It began with work stoppages and passive resistance, and now they openly refuse to obey. Whole work gangs have downed tools and will not take them up again. The governing authority\'s first answer failed, and it has not yet decided what to do next.');
   });
 });

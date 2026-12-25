@@ -432,7 +432,7 @@ describe('full-pipeline world-law enforcement', () => {
       desc: expect.stringMatching(/\b(?:barges|wharves|river traffic)\b/i),
     });
     expect(settlement.history.founding.initialChallenge).toMatch(
-      /seasonal flooding|water rights|navigation hazards|river bandits/i,
+      /seasonal flooding|water rights|dangerous water upriver|river bandits/i,
     );
     // 'River Tolls' is the liveness anchor for the 'Port Duties' exclusion: both are
     // minted by the same income-source pass off the same resolved trade access, so an
@@ -550,7 +550,7 @@ describe('full-pipeline world-law enforcement', () => {
       expect(conflicts.length, `${seed} generated faction conflicts to scan`).toBeGreaterThan(0);
       // anchored: the assertion above pins a non-empty conflict list, so this exclusion measures the prose rather than its absence.
       expect(conflictProse).not.toMatch(
-        /arcane research permit|magical autonomy/i,
+        /licensing of magical research|arcane research permit|magical autonomy/i,
       );
       expect(
         settlement.generationCoherenceReceipt.checks.find(

@@ -24,6 +24,6 @@ describe('(f) the Moderate line is not printed in a thorp or a hamlet', () => {
   it('village: the line written for its size is kept', () => {
     const p = generateSafetyProfile(SET, 'village', ROSTER);
     expect(p.safetyLabel).toBe('Moderate');
-    expect(p.safetyDesc).toMatch(/^A mix of safer and more exposed areas\. /);
+    expect(p.safetyDesc).toMatch(/^It is not safe everywhere\. /);
   });
 });

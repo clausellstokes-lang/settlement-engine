@@ -32,16 +32,16 @@ const bornCensus = (/** @type {string} */ seed) => {
  * @type {Record<string, { aftermath: RegExp, live: RegExp }>}
  */
 const WORDS = {
-  plague_years: { aftermath: /moved through the settlement|plague pit|Quarantine hardliners|The bereaved and the blamed|survivors remember/, live: /Fear of sickness runs through the settlement/ },
-  great_fire: { aftermath: /consumed .* across whole districts|Rebuilders and profiteers|seeking someone to blame|Rebuilding uncovered|The fire spared/, live: /Fire is the settlement's standing fear/ },
-  great_flood: { aftermath: /Waters rose with little warning|Displaced families|Those who profited from the redrawing|washed away/, live: /Rising water is the settlement's standing fear/ },
+  plague_years: { aftermath: /went through the settlement|plague pit|Quarantine hardliners|The bereaved and the blamed|survivors remember/, live: /Any fever here frightens people into quarrelling/ },
+  great_fire: { aftermath: /consumed .* across whole districts|Rebuilders and profiteers|seeking someone to blame|Rebuilding uncovered|The fire took exactly the houses/, live: /People here are afraid of fire/ },
+  great_flood: { aftermath: /The water rose with little warning|Displaced families|Those who profited from the redrawing|washed away/, live: /Every wet season people here watch the water/ },
   popular_uprising: { aftermath: /rose against the ruling powers|Former rebels|The restored order|informed on the rebels|The uprising was funded/, live: /The common people are pressing those in charge/ },
-  tyranny: { aftermath: /seized power through|Old loyalists|Those who suffered under the regime|The tyrant's private records|confiscated was never returned/, live: /Whether one person is taking more power than anyone granted/ },
-  wild_magic: { aftermath: /left its mark on|The changed and their descendants|Scholars studying the residue|The surge was no accident|touched by the surge/, live: /Strange flares of magic come without warning/ },
-  trade_collapse: { aftermath: /failed, and the wealth it once carried drained away|Displaced traders|profited from the diversion|swears the collapse was arranged/, live: /Whether the trade the settlement lives on is about to fail/ },
+  tyranny: { aftermath: /seized power through|Old loyalists|Those who suffered under the regime|The tyrant's private records|confiscated was never returned/, live: /Some say that one person is taking more power than anyone granted/ },
+  wild_magic: { aftermath: /surge of magic struck|The changed and their descendants|Scholars studying the residue|The surge came from an experiment|touched by the surge/, live: /Strange flares of magic come without warning/ },
+  trade_collapse: { aftermath: /failed, and within a few hard years the money was gone|Displaced traders|profited from the diversion|swears the collapse was arranged/, live: /Some here say that the trade the settlement lives on is about to fail/ },
   market_crash: { aftermath: /collapsed almost overnight|Ruined speculators|Those who sold in time|survived the crash/, live: /Talk of a coming crash in/ },
-  heresy_trial: { aftermath: /split the faithful and drew in|convicted the heretic|seized during the trial|condemned doctrine/, live: /An accusation of heresy against a prominent figure is splitting the faithful/ },
-  pilgrimage_surge: { aftermath: /drew pilgrims in numbers|Temple beneficiaries|Overwhelmed old residents|The pilgrim trade made/, live: /A claimed miracle is splitting the settlement/ },
+  heresy_trial: { aftermath: /split the faithful, and the secular authorities took sides|convicted the heretic|seized during the trial|condemned doctrine/, live: /An accusation of heresy against a prominent figure is splitting the faithful/ },
+  pilgrimage_surge: { aftermath: /drew more pilgrims than the settlement could hold|Temple beneficiaries|Overwhelmed old residents|The pilgrim trade made/, live: /There is talk of a miracle here, and people cannot agree/ },
 };
 
 // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):

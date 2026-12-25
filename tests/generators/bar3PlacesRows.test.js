@@ -76,26 +76,26 @@ describe('BAR3-PLACES: the rows read the town', () => {
     ['C8717 class: no kingdom (loss)', 'r2r-hamlet-53', /is in a kingdom fighting/, /is fighting a war it may not win/],
     ['C8717 class: no crown requisition', 'r2r-hamlet-53', /on crown requisition/, /Supply caravans pass through on army requisition\./],
     ['H2 class: no crown receipts', 'r2r-hamlet-5', /when the crown returns them/, /the receipts do not say when the army returns them\./],
-    ['H2 class: no crown colours', 'r2s-wartime-town-0', /clerk in crown colours/, /a clerk with an army seal records what comes and goes\. This is a war.s traffic, not trade.s\./],
+    ['H2 class: no crown colours', 'r2s-wartime-town-0', /clerk in crown colours/, /Heavy army wagons have rutted the road to .+ deep\. At the gate a clerk with an army seal records what comes and goes\./],
     ['H2 class: no crown paying', 'r2s-wartime-city-11', /the crown is paying/, /and the war chest is paying\./],
-    ['C4391 no runner out of a shut gate', 'r2s-under_siege-metropolis-2', /A runner comes out of the small side gate/, /A face shows at the grille of the small side gate, sees your group, and is gone\./],
+    ['C4391 no runner out of a shut gate', 'r2s-under_siege-metropolis-2', /A runner comes out of the small side gate/, /A face shows at the grille of the small side gate, looks you over, and is gone\./],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): the anchor was the line then drawn on the slot; the reader's
     // town keeps the guard, the slot computed from its pool's export (`slotOf`)
     ['C30302 no wine shop', 'r2r-city-3', /at a wine shop/, slotOf(ARRIVAL_PEOPLE.greek, /at a wine shop/)],
     ['C2300 not every yard', 'r2r-city-20', /across every yard/, /Bolts of cloth hang drying in long bright strips across the yards\./],
     // BAR4-SCENES-2 (2026-11-16, re-keyed by identity; the chair's ruling HW1): r2r-city-18's one stone house, its every ground spent, is
     // "Short of stone." on the page, so the living-from-the-ground line takes its twin on the slot; the flagged words stay out
-    ['C0013 no living from the ground', 'r2s-wartime-village-231', /lives on what comes out of the ground/, /living used to come out of the ground, and the workings stand quiet now\./],
+    ['C0013 no living from the ground', 'r2s-wartime-village-231', /lives on what comes out of the ground/, /living used to come out of the ground\. The workings are quiet now\./],
     ['C53735 no press of the lane', 'r2r-hamlet-20', /press of the lane/, /The smell of incense drifts out into the lane\./],
     ['C35876 no export decisions', 'r2r-city-44', /caused by export decisions/, /the famine was made worse by decisions taken by/],
-    ['C29348 no beer across the region', 'r2r-town-7', /sends beer across the region/, /It keeps the taverns stocked, and stands among the larger buyers/],
+    ['C29348 no beer across the region', 'r2r-town-7', /sends beer across the region/, /It keeps the taverns stocked, and few in the town buy more grain or employ more hands/],
     ['C29348 class: no wider region', 'r2r-town-18', /and the wider region\. It eats grain/, /supplying the town's taverns\. It eats grain/],
     ['C13819 no seigniorage revenue claimed', 'r2r-city-13', /Significant ongoing revenue via seigniorage/, /Its seigniorage is revenue while precious metal reaches the dies\./],
-    ['H2/H4 class: no royal charter', 'r2r-town-1', /Requires noble or royal charter/, /under the charter of whoever rules\. Revenue for the granting authority while metal comes in\./],
+    ['H2/H4 class: no royal charter', 'r2r-town-1', /Requires noble or royal charter/, /under the charter of whoever rules\. The revenue goes to the granting authority while metal comes in\./],
     ['C14378 no northern furs', 'r2r-city-0', /Furs originate in frontier/, /Furs travel from the hunting grounds through trading posts/],
-    ['C15699 no trade built upon at the founding', 'r2s-succession_void-hamlet-2', /was built upon failed|what it was collapsed|depended on failed/, /The trade the settlement was founded to serve failed within its first few years/],
+    ['C15699 no trade built upon at the founding', 'r2s-succession_void-hamlet-2', /had built the settlement failed|had made the settlement rich|depended on failed/, /The trade the settlement was founded to serve failed within its first few years/],
     ['C24238 no one kind of tension', 'r2r-city-36', /The tensions here are the domestic kind/, /Beside whatever else divides it, its oldest quarrels are the domestic kind/],
-    ['C24620 no stability claimed', 'r2r-city-18', /Stable enough that its tensions/, /Its oldest tensions are the slow kind/],
+    ['C24620 no stability claimed', 'r2r-city-18', /Stable enough that its tensions/, /Its oldest quarrels are about inheritances that were never settled/],
     // BAR3-CLOSE-SWEEP-A (2026-11-15): re-keyed by identity from r2r-town-8, whose theocratic note the defecon branch's
     // declared cure withdraws (7a4b48a84, BAR3-DEFECON-HANDBACK `flags.theocraticEconomy`: its tithes row, 12%, is not
     // the income record's largest); r2r-town-54 (a Strong Feudal Appointee beside Strong Religious Authorities) is the
@@ -109,22 +109,22 @@ describe('BAR3-PLACES: the rows read the town', () => {
     ['C8742 the sovereign city: no crown officer', 'bar0-city-wartime-rand-7', /A crown officer has arrived/, /An army requisition officer has arrived with orders/],
     ['C8717 the sovereign city: no kingdom', 'bar0-city-wartime-rand-7', /is in a kingdom/, /is at war and doing well out of it/],
     ['C34091 the sovereign city: no kingdom', 'bar0-city-wartime-rand-13', /is in a kingdom/, /is at war and doing well out of it/],
-    ['C31794 no trade mark inside the history', 'bar0-town-occupied-rand-11', /\(taxed by occupation\) and property/, /A speculative frenzy in [^"(]*(\([a-z]+\) )?and property collapsed/],
+    ['C31794 no trade mark inside the history', 'bar0-town-occupied-rand-11', /\(taxed by occupation\) and property/, /People speculated in [^"(]*(\([a-z]+\) )?and property until prices collapsed/],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): the anchor was the line then drawn on the slot; the reader's
     // town keeps the guard, the slot computed from its pool's export (`slotOf`)
     ['C30302 no wine shop (the town read)', 'bar0-town-occupied-rand-7', /at a wine shop/, slotOf(ARRIVAL_PEOPLE.greek, /at a wine shop/)],
-    ['C30299 no busy streets under the occupation', 'bar0-town-occupied-rand-7', /the streets are busy/, /The market is open, the streets are orderly/],
-    ['C15699 no trade built upon at the founding (the town read)', 'bar0-hamlet-under_siege-rand-8', /was built upon failed/, /The trade the settlement was founded to serve failed within its first few years/],
+    ['C30299 no busy streets under the occupation', 'bar0-town-occupied-rand-7', /the streets are busy/, /The streets of .+ are orderly and the market is open/],
+    ['C15699 no trade built upon at the founding (the town read)', 'bar0-hamlet-under_siege-rand-8', /had built the settlement failed/, /The trade the settlement was founded to serve failed within its first few years/],
     ['C4391 no runner out of a shut gate (the town read)', 'bar0-city-under_siege+famine-rand-12', /A runner comes out of the small side gate/, /A face shows at the grille of the small side gate/],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): the anchor was the line then drawn on the slot; the reader's
     // town keeps the guard, the slot computed from its pool's export (`slotOf`)
     ['C13758 no herd across the road under a siege', 'bar0-hamlet-under_siege-rand-2', /A dog drives a handful/, slotOf(/** @type {any} */ (ARRIVAL_SENSES.find((s) => s.key === 'livestock')).lines, /A dog drives a handful/)],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): the anchor was the line then drawn on the slot; the reader's
     // town keeps the guard, the slot computed from its pool's export (`slotOf`)
-    ['C13759 no lanes of stalls in a besieged hamlet', 'bar0-hamlet-under_siege-rand-6', /Each lane of stalls/, slotOf(ARRIVAL_PEOPLE.south_asian, /Each lane of stalls/)],
+    ['C13759 no lanes of stalls in a besieged hamlet', 'bar0-hamlet-under_siege-rand-6', /speak for each lane of stalls/, slotOf(ARRIVAL_PEOPLE.south_asian, /speak for each lane of stalls/)],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): the anchor was the line then drawn on the slot; the reader's
     // town keeps the guard, the slot computed from its pool's export (`slotOf`)
-    ['C24627 no broker of far goods with no market', 'bar0-thorp-calm-rand-31', /matching buyers to goods from routes/, slotOf(ARRIVAL_PEOPLE.arabic, /matching buyers to goods from routes/)],
+    ['C24627 no broker of far goods with no market', 'bar0-thorp-calm-rand-31', /finding buyers for goods that came by distant routes/, slotOf(ARRIVAL_PEOPLE.arabic, /finding buyers for goods that came by distant routes/)],
   ]);
   it('the flagged line no longer prints, and its slot says what the record bears (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([id, seed, gone, instead]) => {
@@ -139,10 +139,10 @@ describe('BAR3-PLACES: the rows read the town', () => {
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-hamlet-18 -> r2r-thorp-79, a calm census thorp
     ['H1: the herd on the road where no siege stands', 'r2r-thorp-79', /A dog drives a handful of animals across the road, and you wait for them\./],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-city-32 -> r2r-town-4, a south-asian market town
-    ['H1: the lanes of stalls in a market town', 'r2r-town-4', /Each lane of stalls has someone who speaks for it, and they are all speaking at once\./],
+    ['H1: the lanes of stalls in a market town', 'r2r-town-4', /The people who speak for each lane of stalls are all talking at once\./],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2s-monster_pressure-city-0 -> r2r-metropolis-62, an arabic market town
     // with a road open (tailHistoryBatch4.test.js's KEEP takes the same address)
-    ['H1: the broker of far goods where a market stands', 'r2r-metropolis-62', /A broker sits in the shade, matching buyers to goods from routes you have never travelled\./],
+    ['H1: the broker of far goods where a market stands', 'r2r-metropolis-62', /A broker sits in the shade, finding buyers for goods that came by distant routes\./],
     ['H1: the covert grain route where no siege stands', 'r2r-city-44', /through a covert route and selling them at triple the official price after dark/],
   ]);
   it('the true siblings still print (every row)', () => {
@@ -180,10 +180,10 @@ describe('BAR3-PLACES-2: the routed rows read the town', () => {
     ['C6485 the profiteer under the war (a thorp)', 'r2r-thorp-11', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
     ['C6485 the profiteer beside a power the contracts made rich', 'r2s-wartime-metropolis-0', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
     ['C6485 class: the profiteer under a debt', 'r2s-indebted-city-20', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
-    ['C24313 no office, no title, no vote under a council (the read town)', 'bar0-thorp-calm-rand-6', /No office, no title, no vote/, /A single household head is the door people knock on first when a thing has to be settled\."/],
-    ['C24313 under the Elder Council', 'r2r-thorp-2', /No office, no title, no vote/, /A single household head is the door people knock on first when a thing has to be settled\."/],
-    ['C24313 under the Household Council', 'r2s-succession_void-thorp-2', /No office, no title, no vote/, /A single household head is the door people knock on first when a thing has to be settled\."/],
-    ['C24313 class: no title under a council', 'r2r-thorp-28', /No formal appointment, no title/, /One household head is the person everyone goes to first when something needs deciding\."/],
+    ['C24313 no office, no title, no vote under a council (the read town)', 'bar0-thorp-calm-rand-6', /without ever being chosen, and holds no office or title/, /A single household head is the door people knock on first when a thing has to be settled\."/],
+    ['C24313 under the Elder Council', 'r2r-thorp-2', /without ever being chosen, and holds no office or title/, /A single household head is the door people knock on first when a thing has to be settled\."/],
+    ['C24313 under the Household Council', 'r2s-succession_void-thorp-2', /without ever being chosen, and holds no office or title/, /A single household head is the door people knock on first when a thing has to be settled\."/],
+    ['C24313 class: no title under a council', 'r2r-thorp-28', /speaks for the settlement without a title or an appointment/, /One household head is the person everyone goes to first when something needs deciding\."/],
     ['C4510 no food named for the fishmonger of a failed fishery', 'r2s-famine-city-0', /A grain merchant has food, enough to matter/, /A grain merchant has stores laid in before the shortage, enough to matter\./],
     ['C4510 (a metropolis)', 'r2s-famine-metropolis-1', /A grain merchant has food, enough to matter/, /A grain merchant has stores laid in before the shortage, enough to matter\./],
     ['C4510 class: the miller', 'r2s-famine-village-2', /A grain merchant has food, enough to matter/, /A grain merchant has stores laid in before the shortage, enough to matter\./],
@@ -204,7 +204,7 @@ describe('BAR3-PLACES-2: the routed rows read the town', () => {
     // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest seed of the same family that prints the row's own line: 38 -> 46
     // RE-PICKED 2026-12-23 (DIAL 2, the chair's cure c): r2r-thorp-46 -> r2r-thorp-86, the lowest thorp of the family where no power gains; at 46 a power gains, so its slot reads "no one is named for it"
     ['C6485: the exploiter of a natural crisis keeps its own absence', 'r2r-thorp-86', /"role":"exploiter","reason":"no power gains"/],
-    ['C24313: the habit twin stands under a council', 'r2r-thorp-5', /One head of household is heard first on the settlement's common matters, out of habit and with no appointment\. Nobody named them to it\."/],
+    ['C24313: the habit twin stands under a council', 'r2r-thorp-5', /One head of household is heard first on the settlement's common matters, out of habit\. Nobody named them to it\."/],
     ['C4510: the mill-less famine keeps its own twin', 'r2r-thorp-17', /Someone here still has food put by, enough to matter\./],
   ]);
   it('the true siblings still print (every row)', () => {
@@ -225,9 +225,9 @@ describe('BAR3-PLACES-2 batch 2: the origin, the war and the table read the town
 
   /** [row, seed, must not print, what prints instead] */
   const CURED = /** @type {Array<[string, string, RegExp, RegExp]>} */ ([
-    ['C30340 no founding cause on the bank (the read town)', 'bar0-town-occupied-rand-7', /Founded on the bank, where the current/, /It stands on the bank, and the current does the hauling/],
-    ['C30340 (a thorp)', 'r2r-thorp-41', /Founded on the bank, where the current/, /It stands on the bank, and the current does the hauling/],
-    ['C30340 (a city at war)', 'r2s-wartime-city-3', /Founded on the bank, where the current/, /It stands on the bank, and the current does the hauling/],
+    ['C30340 no founding cause on the bank (the read town)', 'bar0-town-occupied-rand-7', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
+    ['C30340 (a thorp)', 'r2r-thorp-41', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
+    ['C30340 (a city at war)', 'r2s-wartime-city-3', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
     ['C34042 no trade that never paid better (the read city)', 'bar0-city-wartime-rand-13', /trade has never paid better/, /(running day and night on the army's contracts|lives on the army's contracts), and the place now needs the war/],
     ['C34042 (a village)', 'r2s-wartime-village-45', /trade has never paid better/, /(running day and night on the army's contracts|lives on the army's contracts), and the place now needs the war/],
     ['C34042 (a metropolis)', 'r2s-wartime-metropolis-0', /trade has never paid better/, /(running day and night on the army's contracts|lives on the army's contracts), and the place now needs the war/],
@@ -245,7 +245,7 @@ describe('BAR3-PLACES-2 batch 2: the origin, the war and the table read the town
 
   /** [row, seed, the true sibling that must still print] */
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
-    ['C30340: the river pool\'s first line stands', 'r2r-thorp-22', /Built along the river: water access shapes every economic decision\./],
+    ['C30340: the river pool\'s first line stands', 'r2r-thorp-22', /Built along the river, and most of its business depends on the water\./],
     ['C36357: the two-source frame stands', 'r2r-thorp-12', /"foodwaysLine":"Bread from the home fields and the day's catch anchor the table\./],
   ]);
   it('the true siblings still print (every row)', () => {
@@ -306,7 +306,7 @@ describe('BAR3-PLACES-3: the compact and the guild war read the town', () => {
 
   /** [row, seed, the true sibling that must still print] */
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
-    ["C54896: the compact's other hook stands", 'r2r-hamlet-17', /The original compact was signed under duress; someone wants that history exposed/],
+    ["C54896: the compact's other hook stands", 'r2r-hamlet-17', /The first compact was signed under duress, and someone wants that known/],
     ['the siege: its sibling, the famine\'s own description, stands', 'r2s-famine-village-0', /No one can earn a normal living while the famine lasts, and every coin goes on food\./],
   ]);
   it('the true siblings still print (every row)', () => {
@@ -324,7 +324,7 @@ describe('BAR3-PLACES-3: the compact and the guild war read the town', () => {
     expect(hooks.length, "the live quarrel's three hooks").toBe(3);
     expect(hooks.filter((h) => !(troubleHookPool('guild_conflict') ?? []).some((r) => r.text === h)), 'each a line of the pool').toEqual([]);
     expect(noted.filter((e) => e.pool === GUILD_POOL).length, 'each drawn through the ledger').toBe(3);
-    expect((troubleHookPool('guild_conflict') ?? []).find((r) => r.text.startsWith('Someone is sabotaging both sides'))?.needs, 'the sabotage line declares its guild').toContain('guild');
+    expect((troubleHookPool('guild_conflict') ?? []).find((r) => r.text.startsWith('Someone working for a third party is sabotaging both sides'))?.needs, 'the sabotage line declares its guild').toContain('guild');
     expect(findings.filter((f) => f.atom === 'guild'), 'every guild atom holds on the final record').toEqual([]);
   });
 });

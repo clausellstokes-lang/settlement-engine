@@ -102,7 +102,7 @@ describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
   }, 180_000);
 
   test('REVIEW-R2-CODE-A (the chair\'s 10:57, HIGH): the wine shop\'s patron stands drinks only where a tavern stands, at a village\'s size or more (r2r-thorp-27, r2s-recently_betrayed-hamlet-1, r2r-village-5 hold none); r2r-town-2 keeps it', () => {
-    const WINE = /A patron stands drinks for the whole room/;
+    const WINE = /A patron is standing drinks for the whole room/;
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-village-55 -> r2r-village-5,
     // the lowest r2r-village with no house to drink in
     expectNoSeedFailures(collectSeedFailures(['r2r-thorp-27', 'r2s-recently_betrayed-hamlet-1', 'r2r-village-5'], (seed) => {
@@ -120,7 +120,7 @@ describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
 
   test('item 3 and the reader\'s A04: the smiths\' dominant pool claims no living by the forges (r2s-infiltrated-metropolis-3, r2r-town-47) and speaks only where a smith stands (r2r-town-26, r2s-mass_migration-town-0: a Smelter alone)', () => {
     const LIVES = /lives by its forges/;
-    const POOL = /hammering|Forge smoke|ring of the anvils|new ironwork|clang of iron/;
+    const POOL = /hammering|Forge smoke|the anvils ring|new ironwork|hear a smithy at work/;
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2s-infiltrated-metropolis-3 -> r2r-metropolis-20 and r2r-town-47 ->
     // r2r-town-72 (the same tiers; a smith stands, the forge line is drawn), so the forge line's sound is read and its living is not
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-town-72 -> r2r-town-3, the lowest
@@ -129,7 +129,7 @@ describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
       const town = bornCensus(seed);
       expect((town.institutions || []).some((/** @type {any} */ i) => /smith|forge|metalwork/i.test(i.name)), `premise: ${seed} holds a smith`).toBe(true);
       const a = String(town.arrivalScene || '');
-      expect(a, seed).toMatch(/The hammering of the forges echoes through all of|The clang of iron from the smithies carries down the lanes of/);
+      expect(a, seed).toMatch(/The hammering of the forges echoes through all of|Down most of the lanes of .+ you can hear a smithy at work/);
       // anchored: the same arrival scene is shown directly above to print the forge line's sound
       expect(a, seed).not.toMatch(LIVES);
     }), 'the forge line names the sound, not the living');
@@ -143,7 +143,7 @@ describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
   }, 180_000);
 
   test('item 5, the reader\'s A06: the arms racks wait for no carts under a siege, as their twins do (r2s-under_siege-city-3); r2r-town-48 keeps them', () => {
-    const RACKS = /Racks of spearheads and helms/;
+    const RACKS = /Spearheads and helms stand in racks/;
     const siege = bornCensus('r2s-under_siege-city-3');
     const siegeScene = String(siege.arrivalScene || '');
     expect(siegeScene, 'r2s-under_siege-city-3: the arrival scene names its town').toContain(siege.name);

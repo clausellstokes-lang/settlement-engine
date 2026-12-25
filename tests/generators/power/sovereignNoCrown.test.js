@@ -38,6 +38,6 @@ describe('COHERENCE-POWERS-7 · no crown where the town governs itself', () => {
     expect(String(s.powerStructure.factions.find((f) => f.faction === 'War Council')?.desc)).toMatch(/^Emergency body /);
     // BAR3-CLOSE-SWEEP-A (2026-11-15): re-keyed by identity to the self-governing twin the powers branch's c0d013098
     // rewords (its declared cure C9941: `stressFactions.js :: WARTIME_SOVEREIGN_MILITARY`, no rank, no crown)
-    expect(String(s.powerStructure.factions.find((f) => f.faction === 'Military')?.desc)).toContain('Authority over the war flows through military channels now.');
+    expect(String(s.powerStructure.factions.find((f) => f.faction === 'Military')?.desc)).toContain('In wartime the military serves the war first, and orders about the war go through it.');
   }, 60_000);
 });

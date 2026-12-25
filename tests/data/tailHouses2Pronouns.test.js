@@ -33,11 +33,11 @@ const instOf = (t, name) => (t.institutions || []).find((/** @type {any} */ i) =
 // each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-hamlet-19 -> r2r-hamlet-62; r2r-village-24 -> r2r-village-35; r2r-town-3 -> r2r-town-107.
 /** [seed, house, the old text's words (must not print), the rewording's words (print instead), the older seat law where the house stands no more under today's] */
 const RED = [
-  ['r2r-thorp-4', "Lord's reeve", 'His writ is legitimate', 'The writ is legitimate; the welcome is not.', 'law 2'],
-  ['r2r-thorp-16', "Lord's reeve", 'The paperwork backs him.', 'The paperwork backs the office.', 'law 2'],
+  ['r2r-thorp-4', "Lord's reeve", 'His writ is legitimate', 'The writ is lawful, though the officer is not welcome.', 'law 2'],
+  ['r2r-thorp-16', "Lord's reeve", 'The paperwork backs him.', 'The neighbours dislike the arrangement.', 'law 2'],
   ['r2r-hamlet-62', "Lord's steward", "A lord's man runs", "A lord's agent runs"],
-  ['r2r-hamlet-27', 'Shepherd', 'The textile trade leans on him.', 'Wool is the first of what the flocks yield.'],
-  ['r2r-hamlet-39', 'Peat cutter', 'what he sells is winter warmth', 'what it sells is winter warmth'],
+  ['r2r-hamlet-27', 'Shepherd', 'The textile trade leans on him.', 'They are kept for wool first and meat second.'],
+  ['r2r-hamlet-39', 'Peat cutter', 'what he sells is winter warmth', 'dries it into blocks for the winter hearth'],
   ['r2r-village-4', "Cartographer's workshop", 'draws and sells his work', "A mapmaker's workshop, drawing and selling"],
   ['r2r-village-6', 'Mill', 'the richest man in the village', 'Whoever keeps them tends to be the richest in the village'],
   ['r2r-village-8', 'Ale house', "is women's work", 'Ale is brewed and sold under the same roof.'],

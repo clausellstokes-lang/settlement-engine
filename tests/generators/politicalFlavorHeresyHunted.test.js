@@ -21,7 +21,7 @@ import { atomHolds, declarationOf } from '../../src/domain/facts/factVocabulary.
 import { POLITICAL_FLAVOR } from '../../src/generators/narrativeText.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
-const WARY = /There is a wariness in how people here speak of doctrine/;
+const WARY = /People here are careful when they talk about doctrine/;
 // found by its template's own source (calling the closure draws, which needs the pipeline's seeded stream)
 const WARY_ROW = POLITICAL_FLAVOR.religious_heavy.find((r) => r && typeof r === 'object' && WARY.test(String(r.text)));
 
@@ -57,7 +57,7 @@ describe('AR-10: the wariness row is not drawn where the faith hunts heresy now'
     expect(hc.length, 'anti-vacuity: the headline is born').toBeGreaterThan(0);
     // anchored (the join's negativeAssertionAnchor lint): the same pool's draw resolves to the religious row "Visitors
     // sometimes ask…" in the wariness row's place, so the headline is the religious pool's and live
-    expectAbsentWithAnchor(hc, 'There is a wariness in how people here speak of doctrine', 'Visitors sometimes ask why the people here seem so personally invested in theological questions',
+    expectAbsentWithAnchor(hc, 'People here are careful when they talk about doctrine', 'Ordinary people here argue about points of theology that other places leave to the priests',
       'Becanha: the religious row resolves away from the wariness row');
   });
 });

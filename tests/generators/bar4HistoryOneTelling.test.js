@@ -174,7 +174,7 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
     expect(shapeYieldingKey('LEGACY-SHIFTED', 'religious conflict', occupation, pools)).toBe('LEGACY-SHIFTED-MARKED');
     expect(shapeYieldingKey('LEGACY-SHIFTED', 'occupation', occupation, pools)).toBe('LEGACY-SHIFTED'); // KEEP: its own event
     expect(shapeYieldingKey('LEGACY-LINKED', 'religious conflict', occupation, pools)).toBe('LEGACY-LINKED'); // KEEP: claims no shape
-    expect(shapeYieldingKey('LEGACY-SHIFTED', 'religious conflict', 'Its character built up slowly, with no single break', pools)).toBe('LEGACY-SHIFTED'); // KEEP: no claim
+    expect(shapeYieldingKey('LEGACY-SHIFTED', 'religious conflict', 'the place came by its character slowly', pools)).toBe('LEGACY-SHIFTED'); // KEEP: no claim
     const failures = collectSeedFailures(SHAPE_AT_BASE, (seed) => {
       const s = born(seed);
       const lines = strings(generalDeskLines(s, { audience: 'dm' }));

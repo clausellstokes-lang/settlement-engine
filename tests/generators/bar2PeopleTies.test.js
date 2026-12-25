@@ -50,7 +50,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // ('@c:<pool>': the member of the constraint pool the town prints)
   ['r2r-village-27', 'With nothing threatening, it is hard to win the coin and the say that would be needed if trouble came.', '@c:military__stable__dominant'],
   // PP4 (C13193's town, Weihu: Tian Ma and Xiao Gao "disagree often and trust completely")
-  ['bar0-hamlet-calm-rand-12', 'They cooperate efficiently and neither trusts the other at all.', 'Ix Nahau Balam and Ix Zacbeliz Cuy trade favours on a strict count.'],
+  ['bar0-hamlet-calm-rand-12', 'They work well together without trusting each other at all.', 'Ix Nahau Balam and Ix Zacbeliz Cuy trade favours on a strict count.'],
   // PP6 (a coordinated crime wave beside it)
   ['r2r-city-0', 'Well-funded city watch; it keeps order reliably and is growing more sure of its own authority.', 'City watch; it answers for keeping order and is growing more sure of its own authority.'],
 ]);

@@ -124,11 +124,11 @@ describe('genSuccessionNarr party-pair dedup', () => {
     expect(line).toBeTruthy();
     expectAbsentWithAnchor(
       line,
-      'Merchant Houses holds the surplus, and Merchant Houses',
-      'holds the surplus and will not share it',
+      'The surplus stays with Merchant Houses, and Merchant Houses',
+      'The surplus stays with Merchant Houses, who will not share it',
       'economic-disparity sentence collapses to one party',
     );
-    expect(line).toContain('holds the surplus and will not share it');
+    expect(line).toContain('The surplus stays with Merchant Houses, who will not share it');
   });
 
   test('resource-scarcity sentence collapses to a single party on collision', () => {
@@ -139,15 +139,15 @@ describe('genSuccessionNarr party-pair dedup', () => {
       govFaction: 'Corrupt Council',
       topFaction: 'Corrupt Council',
     });
-    const line = findLine(narratives, 'supply is tighter than the official position');
+    const line = findLine(narratives, 'is smaller than people are told');
     expect(line).toBeTruthy();
     expectAbsentWithAnchor(
       line,
-      'has been told a different version',
-      'Corrupt Council knows the real numbers and has kept them close',
+      'got a different one',
+      'Corrupt Council could give the real figure and will not',
       'resource-scarcity sentence drops the second-party clause on collision',
     );
-    expect(line).toContain('Corrupt Council knows the real numbers and has kept them close');
+    expect(line).toContain('Corrupt Council could give the real figure and will not');
   });
 
   test('resource-scarcity sentence keeps both parties when they differ', () => {
@@ -158,8 +158,8 @@ describe('genSuccessionNarr party-pair dedup', () => {
       govFaction: 'The town council',
       topFaction: 'Merchant Houses',
     });
-    const line = findLine(narratives, 'supply is tighter than the official position');
-    expect(line).toContain('Merchant Houses knows the real numbers');
-    expect(line).toContain('The town council has been told a different version');
+    const line = findLine(narratives, 'is smaller than people are told');
+    expect(line).toContain('Merchant Houses could give the real figure');
+    expect(line).toContain('The town council got a different one');
   });
 });

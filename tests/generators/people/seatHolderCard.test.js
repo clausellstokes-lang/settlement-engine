@@ -42,7 +42,7 @@ function born(seed) {
 /** The seat's rows' openings (npcStructure.js, government × condition × dominant), literals. */
 const HOLDS = /^Holds the seat\b/;
 /** Every row that places its holder under the seat, an office or a greater house (the review's C1 list and its kin). */
-const SUBORDINATE = /(^|\. )(Heads an old family while the seat|Serves the faith under its leaders|Belongs to a lesser|Runs a smaller house|Leads a squad|Works spells under|Holds an office|Holds a place)/;
+const SUBORDINATE = /(^|\. )(Heads an old family\. Its name counts|Heads an old family, whose old duties|Serves the faith under its leaders|Belongs to a lesser|Runs a smaller house|Leads a squad|Works spells under|Holds an office|Holds a place)/;
 
 /** @param {any} s */
 const holderOf = (s) => {

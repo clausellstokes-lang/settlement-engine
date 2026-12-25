@@ -61,7 +61,7 @@ const DENIED = {
 /** [seed, house, what denies it, the old words (must not print), the rewording's words (print instead)] */
 const RED = [
   ['r2r-hamlet-28', STRATEGIC, 'no navy', 'controls sea routes', 'within reach of the sea routes'],
-  ['r2r-thorp-46', STRATEGIC, 'isolated', 'controls caravan routes', 'command any caravan route that comes this way'],
+  ['r2r-thorp-46', STRATEGIC, 'isolated', 'controls caravan routes', 'whoever holds the water holds any caravan route that comes this way'],
   ['r2r-village-56', 'River ferry', 'young', 'for generations', 'worked by the family that holds the right to it'],
   ['r2r-village-14', 'River ferry', 'young', 'for generations', "The ferryman's family holds the crossing rights"],
   ['r2s-occupied-village-2', 'River ferry', 'young', 'for generations', 'the crossing rights held in one family.'],
@@ -83,7 +83,7 @@ const RED = [
 
 /** [seed, house, the words its text still names] — true siblings: green before and after. */
 const KEEP = [
-  ['r2r-metropolis-13', STRATEGIC, 'sea routes and naval access'],
+  ['r2r-metropolis-13', STRATEGIC, 'within reach of the sea routes, and ships of war can put in'],
   ['r2r-town-7', STRATEGIC, 'caravan route'],
   ['r2r-town-17', 'River ferry', 'the crossing rights held in one family'],
   ['r2r-town-28', 'Traveling performers', 'Bards, jugglers, acrobats'],

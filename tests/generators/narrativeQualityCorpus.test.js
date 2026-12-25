@@ -277,8 +277,8 @@ describe('safety prose agrees in number and respects settlement scale', () => {
     // The city-scale wording is the liveness anchor: it fails first if the description
     // drifts, empties, or is re-keyed, so "no metropolis wording" can never pass over
     // an absent description.
-    expect(marketTaxes.desc).toMatch(/urban districts/i);
-    // anchored: the urban-districts toMatch directly above proves this description is live and city-scaled.
+    expect(marketTaxes.desc).toMatch(/goods sold in each district/i);
+    // anchored: the goods-sold-in-each-district toMatch directly above proves this description is live and city-scaled.
     expect(marketTaxes.desc).not.toMatch(/metropolis scale/i);
   });
 
@@ -353,8 +353,8 @@ describe('safety prose agrees in number and respects settlement scale', () => {
     expect(authoritarian.flags.stateCrime).toBe(true);
     expectAbsentWithAnchor(
       authoritarian.safetyDesc,
-      'The garrison are visible',
-      'The garrison is visible everywhere',
+      'The garrison are everywhere',
+      'The garrison is everywhere',
       'state-control branch — singular predicate',
     );
 
@@ -376,8 +376,8 @@ describe('safety prose agrees in number and respects settlement scale', () => {
     expect(fraud.flags.religiousFraud).toBe(true);
     expectAbsentWithAnchor(
       fraudDesc,
-      'authority provide cover',
-      "The church's moral authority provides cover",
+      'trust in the church are cover',
+      "People's trust in the church is cover for fraud",
       'religious-fraud branch — singular predicate',
     );
   });

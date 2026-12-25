@@ -52,7 +52,7 @@ describe('the cold list\'s town, born as the app births it', () => {
     const character = String(s.history.historicalCharacter);
     const named = (s.history.historicalEvents || []).find((/** @type {any} */ e) => e.type === 'economic' && character.includes(String(e.name).replace(/^The /, '')));
     expect(named?.yearsAgo, character).toBeGreaterThan(60);
-    expect(character).toMatch(/^Economically dynamic/);
-    expectAbsentWithAnchor(character, RECENT, 'Economically dynamic', '#181: the character opens on its economic line, and does not call its event recent');
+    expect(character).toMatch(/^Money is made quickly here and sometimes lost as quickly/);
+    expectAbsentWithAnchor(character, RECENT, 'Money is made quickly here', '#181: the character opens on its economic line, and does not call its event recent');
   });
 });

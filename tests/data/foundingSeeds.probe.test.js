@@ -154,7 +154,7 @@ describe('claims-parity — each synopsis is proven by the forged world', () => 
 // for that place (npcStructure.js).
 const deanOf = (t) => (Array.isArray(t.npcs) ? t.npcs : []).find((n) => (n?.memberships || []).some((m) => m.power === 'Religion' && m.rank === 1)
   && n?.settlementCondition === 'governance_fractured' && n?.structuralRank === 'head'
-  && /Leads the faith while fewer heed the seat, and more ask the faith to settle what the seat once did\./.test(n?.structuralPosition || ''));
+  && /Leads the faith, which more and more people ask to judge in place of the seat\./.test(n?.structuralPosition || ''));
 const governingOf = (t) => (t.powerStructure?.factions || []).find((f) => f.isGoverning);
 const religionOf = (t) => (t.powerStructure?.factions || []).find((f) => f.faction === 'Religion');
 /** The showcase story's five facts, each a predicate on the forged world (the same truths the claims above pin). */

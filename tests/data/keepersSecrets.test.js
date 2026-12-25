@@ -10,7 +10,7 @@ const secretsOf = (/** @type {keyof typeof TITLE_SECRETS} */ title) => TITLE_SEC
 describe('the keeper of a house and of its quarter', () => {
   it('has these secrets, in this order', () => {
     expect(secretsOf('the madam')).toEqual([
-      ["Keeps a list of the house's most respected customers and what they like", 'Some of the people on it would sooner see its keeper gone'],
+      ["Keeps a list of which respected people come to the house, and for what", 'Some of the people on it would sooner see its keeper gone'],
       ['Writes down what the customers let slip, and sells it', 'No one would come to the house again'],
       ['Pays someone in authority to leave the house alone and to send word before any raid', 'The official would deny ever knowing the keeper'],
     ]);

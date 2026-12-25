@@ -123,12 +123,12 @@ describe('the last reading, on the finished record (settleInsurgencyToRecord)', 
 describe('monster_pressure: "built for quieter times" needs a defence that exists (KEEP pairs, both ways)', () => {
   it('each DEFENDED seed keeps a defence and says its defences were built for quieter times (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(DEFENDED, (seed) => {
-      expect(summaryOf(birth(seed), 'monster_pressure'), `${seed} keeps a defence and says its defences were built for quieter times`).toContain('Its defences were built for quieter times.');
+      expect(summaryOf(birth(seed), 'monster_pressure'), `${seed} keeps a defence and says its defences were built for quieter times`).toContain('The defences here were built for quieter times.');
     }), 'every DEFENDED seed says its defences were built for quieter times');
   });
   it('each UNDEFENDED seed keeps none and says it has nothing to hold such things off (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(UNDEFENDED, (seed) => {
-      expect(summaryOf(birth(seed), 'monster_pressure'), `${seed} keeps none and says it has nothing to hold such things off`).toContain('It has nothing built or kept to hold such things off.');
+      expect(summaryOf(birth(seed), 'monster_pressure'), `${seed} keeps none and says it has nothing to hold such things off`).toContain('Nothing is built or kept here to hold such things off.');
     }), 'every UNDEFENDED seed says it has nothing to hold such things off');
   });
 });

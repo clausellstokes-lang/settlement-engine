@@ -14,7 +14,7 @@ import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 
 const DECLARED = Object.freeze({
   "a dockhand's oilskins, though their hands are clean": ['docks'],
-  'guild colours worn with pride': ['guild'],
+  'the colours of their guild': ['guild'],
   'vestments too grand for the shrine they serve': ['sacredHouse'],
 });
 

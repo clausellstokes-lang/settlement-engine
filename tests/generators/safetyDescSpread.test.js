@@ -145,7 +145,7 @@ const TODAY = Object.freeze({
   tiny: 'The neighbours keep an eye on one another, and everyone soon hears of any trouble.',
   moderateWalls: ' The trouble stays inside the walls and off the roads beyond.',
   force: { garrison: 'The garrison patrols', watch: 'The watch covers', militia: 'Militia volunteers patrol', none: 'Locals watch over' },
-  unsafe: 'Crime is a persistent and visible problem. The garrison is overwhelmed or corrupt. Travellers are advised to move in groups and keep valuables hidden.',
+  unsafe: 'There is a lot of crime, and it shows. The garrison is overwhelmed or corrupt. Travellers are advised to move in groups and keep valuables hidden.',
   unsafeWalls: " The walls do nothing about what happens inside them.",
 });
 
@@ -169,7 +169,7 @@ describe('(c) canonical at zero: a seedless call prints today\'s line in every c
           else {
             const force = d.garrison ? 'garrison' : d.watch ? 'watch' : d.militia ? 'militia' : 'none';
             kind = `moderate.${force}${walls ? '+walls' : ''}`;
-            want = `A mix of safer and more exposed areas. ${TODAY.force[force]} the main paths; quieter spots after dark carry genuine risk. Residents know which corners to avoid.${wallNote}`;
+            want = `It is not safe everywhere. ${TODAY.force[force]} the main paths; the quieter spots are risky after dark. Residents know which corners to avoid.${wallNote}`;
           }
         } else if (p.safetyLabel === 'Unsafe' && d.garrison) {
           kind = `unsafe.garrison${walls ? '+walls' : ''}`; want = `${TODAY.unsafe}${gatedWalls ? TODAY.unsafeWalls : ''}`;
