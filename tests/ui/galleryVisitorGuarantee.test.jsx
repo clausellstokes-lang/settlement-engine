@@ -56,6 +56,7 @@ vi.mock('../../src/components/OutputContainer.jsx', async () => {
 import { useStore } from '../../src/store/index.js';
 import { listedMakerOf } from '../../src/lib/publicIdentity.js';
 import { swatch } from '../../src/components/theme.js';
+import { dayOf } from '../helpers/dayColour.js';
 
 const FIXTURE = Object.freeze({
   id: 'zqid-0001', slug: 'zqslug-town', name: 'Zqtitle Listing',
@@ -194,7 +195,7 @@ describe('each control the ruling moves or renames', () => {
     expect(line.querySelector('.lk-db__makername').textContent).toBe('Zqmaker Name');
     const circle = line.querySelector('[data-testid="public-avatar-letter"]');
     expect(circle.getAttribute('aria-hidden')).toBe('true');
-    expect(circle.style.boxShadow).toContain(swatch['#C9A24C']); // PublicAvatar's gold ring: the house's named gold (the chair, 17:03 UTC on 2026-12-18)
+    expect(circle.style.boxShadow).toContain(dayOf(swatch['#C9A24C'])); // PublicAvatar's gold ring: the house's named gold (the chair, 17:03 UTC on 2026-12-18)
     expect(line.querySelector('img')).toBeNull();
     // the facts line beneath it, at the same right end
     expect(line.nextElementSibling.classList.contains('lk-db__end')).toBe(true);
