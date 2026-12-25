@@ -61,7 +61,7 @@ Numbered on from ../slips/STATE-defence.md.
 63. "One criminal ring decides what crime is allowed here. Its rules are predictable and it can be bargained with; it lives on protection money." Defence, criminal structure.
 64. "A few people here deal in stolen or forbidden goods. They hold no ground, and nobody rules them." The same.
 65. Taken back before it was ever printed.
-66. "A few people at {settlement} make a living from crime, and they hold no ground of their own." The same.
+66. Taken back: a crime pool takes no new line (tests/lint/samenessHideable.walker.test.js), and sentence 64 says it.
 67. "{settlement} is well defended on the land side. No warship guards the water." Defence, the posture.
 68. "There is a real danger now for {settlement}'s works to meet, and nobody is set to man them." Defence, Beasts and monsters.
 69. "An army that came by land would pay dearly for {settlement}'s walls, and paid soldiers stand on them." Defence, Invasion and war.

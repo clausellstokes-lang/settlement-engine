@@ -15,7 +15,6 @@ import { corpusAdmittingLines } from './crimeLineDisqualifiers.js';
 export const DEFENCE_LINE_FACTS = Object.freeze({
   'no law to fear': (/** @type {Truths} */ f) => !f.lawFeared,
   'small dealing': (/** @type {Truths} */ f) => f.smallDealing,
-  'more than small dealing': (/** @type {Truths} */ f) => !f.smallDealing,
   'a way in by water': (/** @type {Truths} */ f) => f.byWater,
   'an open harbour': (/** @type {Truths} */ f) => f.openHarbour,
   'no open harbour': (/** @type {Truths} */ f) => !f.openHarbour,
@@ -64,12 +63,11 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
     1: line('Crime at {settlement} is organized. Whoever runs it decides', 'no law to fear'),
     4: line("The people who run {settlement}'s crime put down any violence", 'no law to fear'),
   }),
-  // 2: a few dealers hold no routes
+  // 2: a few dealers hold no routes; the structure's note says what they are, and no line of a crime pool is added
   'DS-DEF-4::structure semi-organized': Object.freeze({
     1: line('The criminals at {settlement} work together well enough', 'small dealing'),
     2: line('Everyone at {settlement} knows someone takes a cut', 'small dealing'),
     7: line('No one boss runs the crime at {settlement}', 'small dealing'),
-    8: line('A few people at {settlement} make a living from crime', 'more than small dealing'),
   }),
   'DS-DEF-5::walls PRESENT': Object.freeze({
     3: line('The town has a wall, and its day starts when the gates open', 'a way in by water'),

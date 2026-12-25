@@ -96,10 +96,11 @@ describe('the threat assessment speaks of clergy and defenders only where they s
     const failures = collectSeedFailures(['r2r-thorp-0', 'r2r-hamlet-0', 'r2s-famine-thorp-0'], (seed) => {
       const { town, tab, pdf } = surfaces(seed);
       expect(liveInstitutionNames(town), `${seed} anchored: access to a neighbour's church`).toContain('Access to parish church');
-      expect(tab['Disasters & Famine'], `${seed} tab`).toContain('Nobody here treats the sick');
-      expect(pdf['Disasters & Famine'], `${seed} pdf`).toContain('Nobody here treats the sick');
-      expectAbsentWithAnchor(tab['Disasters & Famine'], CLERGY, 'Nobody here treats the sick', `${seed} tab`);
-      expectAbsentWithAnchor(pdf['Disasters & Famine'], CLERGY, 'Nobody here treats the sick', `${seed} pdf`);
+      // ROUND 1 (2026-12-25): beside a good mark the lack is named as the weak point, so the sentence may open with that
+      expect(tab['Disasters & Famine'], `${seed} tab`).toContain('obody here treats the sick');
+      expect(pdf['Disasters & Famine'], `${seed} pdf`).toContain('obody here treats the sick');
+      expectAbsentWithAnchor(tab['Disasters & Famine'], CLERGY, 'obody here treats the sick', `${seed} tab`);
+      expectAbsentWithAnchor(pdf['Disasters & Famine'], CLERGY, 'obody here treats the sick', `${seed} pdf`);
     });
     expectNoSeedFailures(failures, 'no clergy line where the only sacred row is a neighbour\'s church, on the tab and the PDF');
     const famine = surfaces('r2s-famine-thorp-0');

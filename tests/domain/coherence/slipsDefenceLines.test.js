@@ -31,7 +31,7 @@ describe('the rarer pairs', () => {
     const s = born('dfa-city-17', 'city');
     expect(deriveCriminalStructure(s)?.note).toMatch(/answers to one head, but it is too weak/);
     const lines = drawn(s, (d) => d.criminal.structure);
-    expect(lines.join('\n')).toMatch(/make a living from crime, and they hold no ground/); // ROUND 1 (2): a power this weak, with no gang's house, holds no routes
+    expect(lines.join('\n')).not.toMatch(/routes|takes a cut/); // ROUND 1 (2): a power this weak, with no gang's house, holds no routes; the note above speaks for it
     expect(lines.filter((l) => /who it is changes|No one boss/.test(l))).toEqual([]);
   });
   test('295: where a gang holds districts, crime does not stay small because everyone knows who does it', () => {
