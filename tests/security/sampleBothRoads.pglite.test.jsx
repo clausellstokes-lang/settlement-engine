@@ -6,7 +6,7 @@
  * page is drawn from both and compared line for line; and the Gallery's page of the two differs only by what a row alone has.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, waitFor, within } from '@testing-library/react';
 import { bootHostedChain } from './hostedDefaultHarness.js';
 
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: false, supabase: null }));
@@ -18,6 +18,7 @@ import GalleryDetail from '../../src/components/gallery/GalleryDetail.jsx';
 import { fetchPublicDossier } from '../../src/lib/gallery.js';
 import { veilGroupingsOf, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { EVERY_SAMPLE } from '../../src/data/sampleSettlements.js';
+import { SAMPLE_LISTING } from '../../src/data/samples/listing.js';
 import { readRecord, slugOf } from '../../scripts/sample-records.mjs';
 
 const OWNER = '27000000-0000-4000-8000-000000000001';
@@ -36,9 +37,11 @@ beforeAll(async () => {
   await q('insert into auth.users (id, email) values ($1, $2)', [OWNER, 'owner@example.test']);
   for (const [i, sample] of EVERY_SAMPLE.entries()) {
     const record = readRecord(sample);
+    const { summary, description, tags } = SAMPLE_LISTING[slugOf(sample)];
     const id = `27000000-0000-4000-8000-${String(i + 10).padStart(12, '0')}`;
-    await q(`insert into public.settlements (id, user_id, name, tier, data, gallery_importable, gallery_share_dm, gallery_member_overrides) values ($1, $2, $3, $4, $5::jsonb, true, true, $6::jsonb)`,
-      [id, OWNER, record.name, record.tier, JSON.stringify(record), JSON.stringify(writeShareVeil({}, []))]);
+    await q(`insert into public.settlements (id, user_id, name, tier, data, gallery_importable, gallery_share_dm, gallery_member_overrides,
+      gallery_summary, gallery_description, gallery_tags) values ($1, $2, $3, $4, $5::jsonb, true, true, $6::jsonb, $7, $8, $9)`,
+      [id, OWNER, record.name, record.tier, JSON.stringify(record), JSON.stringify(writeShareVeil({}, [])), summary, description, tags]);
     await as('authenticated', OWNER, 'select public.publish_settlement($1)', [id]);
     await as('authenticated', OWNER, 'select public.update_shared_page($1)', [id]);
     const [{ public_slug: made }] = await q('select public_slug from public.settlements where id = $1', [id]);
@@ -80,7 +83,7 @@ describe('the two roads to a sample\'s page', () => {
     expect(own.settlement.id, 'the id that a line may be picked by').toBe(served.settlement.id);
     expect(differ(own.settlement, served.settlement).filter((at) => !BOOKKEEPING.some((known) => known.test(at)))).toEqual([]);
     expect([...(veilGroupingsOf(own.settlement) ?? [])].sort()).toEqual([...(veilGroupingsOf(served.settlement) ?? [])].sort());
-    for (const part of ['name', 'tier', 'ownWords', 'shareDm', 'chronicle']) expect(own[part], part).toEqual(served[part]);
+    for (const part of ['name', 'tier', 'ownWords', 'shareDm', 'chronicle', 'description', 'tags', 'imageUrl', 'imageAlt']) expect(own[part], part).toEqual(served[part]);
   });
 
   it.each(EACH)('%s: every page of it says the same, line for line', async (_, id) => {
@@ -101,7 +104,11 @@ describe('the two roads to a sample\'s page', () => {
       history.replaceState(null, '');
       const { container } = render(<GalleryDetail {.../** @type {any} */ ({ dossier, loading: false, error: null, onBack: () => {}, auth: { user: null } })} />);
       await waitFor(() => { if (!document.getElementById('sf-panel-overview')?.textContent || document.querySelector('[aria-busy=true]')) throw new Error('waiting'); }, { timeout: 15_000 });
-      const said = { bar: String(container.querySelector('.lk-db')?.textContent), overview: String(document.getElementById('sf-panel-overview')?.textContent), all: String(container.textContent) };
+      const said = { bar: String(container.querySelector('.lk-db')?.textContent), overview: String(document.getElementById('sf-panel-overview')?.textContent), all: String(container.textContent), described: '' };
+      // the last tab: what the Gallery lists it with
+      await act(async () => { fireEvent.click(within(container).getAllByRole('tab', { name: 'Community' })[0]); });
+      await act(async () => { fireEvent.click(/** @type {HTMLElement} */ (document.getElementById('sf-tab-community_description'))); });
+      said.described = String(document.getElementById('sf-panel-community_description')?.textContent);
       cleanup();
       return said;
     };
@@ -110,7 +117,8 @@ describe('the two roads to a sample\'s page', () => {
     expect(fromServer.bar.startsWith(fromRecord.bar), 'the bar less its end').toBe(true);
     expect(fromServer.all).toMatch(/0 views/);
     expect(fromServer.all).toMatch(/Report/);
-    expect(fromServer.all).toMatch(/Community/);
-    expect(fromRecord.all).not.toMatch(/views|comments?\b|Shared \d|Report|Community|Import|\bLike\b/);
+    expect(fromRecord.described).toBe(fromServer.described);
+    expect(fromRecord.described).toContain(own.description.replace(/<[^>]*>/g, ''));
+    expect(fromRecord.all).not.toMatch(/views|comments?\b|Shared \d|Report|Import|\bLike\b/);
   }, 60_000);
 });

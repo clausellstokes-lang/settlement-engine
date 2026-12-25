@@ -26,6 +26,7 @@
 
 import { makersWords, sharedDossierLine, sharedDossierTitle } from '../src/lib/sharedDossierLine.js';
 import { settlementCardImage } from '../src/domain/display/tierStockImage.js';
+import { SAMPLE_LISTING } from '../src/data/samples/listing.js';
 import { SAMPLE_NAMES } from '../src/data/samples/names.js';
 
 export const ORIGIN = 'https://settlementforge.com';
@@ -87,7 +88,8 @@ export function cardFactsOf(row, said) {
 /** What a card says of a sample of the site whose address has no row on the server: its page opens all the same (src/lib/sampleRecord.js). @param {string} slug */
 export function sampleCardFacts(slug) {
   const sample = SAMPLE_NAMES.find((s) => s.slug === slug);
-  return sample ? { name: sample.name, tier: sample.tier } : null;
+  const listed = SAMPLE_LISTING[slug];
+  return sample ? { name: sample.name, tier: sample.tier, summary: listed?.summary, description: listed?.description, imageUrl: listed?.picture } : null;
 }
 
 /**
