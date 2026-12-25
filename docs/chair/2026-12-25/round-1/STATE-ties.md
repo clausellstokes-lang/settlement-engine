@@ -60,14 +60,19 @@ src/data/npcData.js:
 4. {r} lives on {s}'s credit. Every new loan comes with one more condition.
 5. {s} has already written out new terms, since {r} cannot pay the interest due at midsummer.
 6. {r} has a roof to mend before winter, but {s} has refused the money for it.
+7. {r} and {s} will both ask for the same thing this season, and only one of them can have it.
+8. {r} has learned who settled the last question in {s}'s favour.
+9. {s} has asked {r} to stand by somebody {r} distrusts. Refusing could cost them the alliance.
+10. {s} once told a full room that {r} was right and {s} was wrong. {r} has not forgotten it.
+11. {r} and {s} have been asked to settle a quarrel between two neighbours. The first meeting is next week.
 
 src/generators/factionDynamics.js, and src/domain/display/linesSaidAnew.js for stored ones:
-7. {merchants} and {craft} side together against {landholders}, then fight over who keeps the profit.
-8. {merchants} and {craft} side together whenever trade is at stake, then fight over who keeps the profit.
-9. The merchants usually get their way over them on prices and wages, so craft masters now win what they can by adding their own conditions to each deal.
+12. {merchants} and {craft} side together against {landholders}, then fight over who keeps the profit.
+13. {merchants} and {craft} side together whenever trade is at stake, then fight over who keeps the profit.
+14. The merchants usually get their way over them on prices and wages, so craft masters now win what they can by adding their own conditions to each deal.
 
 src/domain/crisis/crisisCast.js:
-10. the only one named here of their own power, which loses by the crisis
+15. the only one named here of their own power, which loses by the crisis
 
 ## How to run the proof again
 

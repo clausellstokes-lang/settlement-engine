@@ -2535,8 +2535,8 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${s.name} has been telling clients that ${r.name}'s work is slipping. Two of the clients have repeated it to ${r.name}.`, colour: true, asks: 'custom of both',
         twin: (r, s) => `${s.name} has been telling people that ${r.name} cannot be relied on. Two of them have repeated it to ${r.name}.` },
       { line: (r, s) =>
-        `${r.name} and ${s.name} will both put a plan before the next council session, which can take only one.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both' },
-      { line: (r, s) => `${r.name} has learned who cast the single vote that settled the last question in ${s.name}'s favour.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 's' },
+        `${r.name} and ${s.name} will both put a plan before the next council session, which can take only one.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both', twin: (r, s) => `${r.name} and ${s.name} will both ask for the same thing this season, and only one of them can have it.` },
+      { line: (r, s) => `${r.name} has learned who cast the single vote that settled the last question in ${s.name}'s favour.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 's', twin: (r, s) => `${r.name} has learned who settled the last question in ${s.name}'s favour.` },
     ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} starts work earlier now that ${s.name} has come out ahead three times running.`, colour: true },
@@ -2694,7 +2694,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} both want the same office, which the alliance will not survive.`, colour: true },
       { line: (r, s) =>
-        `${s.name} has asked ${r.name} to back a candidate ${r.name} distrusts. Refusing would cost the alliance its majority.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both' },
+        `${s.name} has asked ${r.name} to back a candidate ${r.name} distrusts. Refusing would cost the alliance its majority.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both', twin: (r, s) => `${s.name} has asked ${r.name} to stand by somebody ${r.name} distrusts. Refusing could cost them the alliance.` },
       { line: (r, s) =>
         `${s.name} has asked ${r.name} why at last, and ${r.name} has not decided how much to say.`, colour: true },
     ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
@@ -2718,7 +2718,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} have stood on opposite sides of three disputes and praised each other after every one.`, colour: true },
       { line: (r, s) =>
-        `${s.name} once told the council that ${r.name} was right and ${s.name} was wrong. ${r.name} has not forgotten it.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 's' },
+        `${s.name} once told the council that ${r.name} was right and ${s.name} was wrong. ${r.name} has not forgotten it.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 's', twin: (r, s) => `${s.name} once told a full room that ${r.name} was right and ${s.name} was wrong. ${r.name} has not forgotten it.` },
       { line: (r, s) =>
         `${r.name} and ${s.name} ask each other's advice before any decision that matters, and take it.`, colour: true, trust: 'full' }, // BAR2-PEOPLE (PP4)
       { line: (r, s) =>
@@ -2847,7 +2847,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `${s.name} has been appointed to judge a case in which ${r.name} is a party.`, needs: ["court sits"] }, // BAR6-PEOPLE (LAW 5 widened, office): a case is judged where a court sits; FAULTS-WATCH FR25 (a): the Legal row's court (`court sits`), as it reads at the draw
       { line: (r, s) => `${r.name} has found the document that proves what ${s.name} did, and has kept it locked away.`, colour: true },
       { line: (r, s) =>
-        `${r.name} and ${s.name} have been handed the same dispute to settle together. The first meeting is next week.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both' },  // BAR2-PEOPLE (PP7): no council seat claimed for a card that holds none (70 of 95 ties); text only, the same admission
+        `${r.name} and ${s.name} have been handed the same dispute to settle together. The first meeting is next week.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both', twin: (r, s) => `${r.name} and ${s.name} have been asked to settle a quarrel between two neighbours. The first meeting is next week.` },  // BAR2-PEOPLE (PP7): no council seat claimed for a card that holds none (70 of 95 ties); text only, the same admission
       { line: (r, s) => `Someone of ${s.name}'s household has asked ${r.name} for work. ${r.name} has not refused.`, colour: true },
       { line: (r, s) => `${r.name} has learned that ${s.name} is in debt and could be ruined by one call on a loan.`, colour: true },
     ]),
