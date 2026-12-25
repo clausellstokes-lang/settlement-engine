@@ -65,7 +65,6 @@ export const READERS = Object.freeze({
   'src/lib/customContentSource.js': [CLOSED, "the library source's definition"],
   'src/lib/customRegistry.js': [CLOSED, "the registry's own helper"],
   'src/store/activeCustomContentContext.js': [CLOSED, "the library selector's definition"],
-  'src/store/customContentArchiveActions.js': [CLOSED, 'the library slice'],
   'src/store/customContentEnvironmentSession.js': [CLOSED, 'the library slice'],
   'src/store/customContentReviewedSupplyChainActions.js': [CLOSED, 'the library slice'],
   'src/store/customContentSlice.js': [CLOSED, 'the library slice'],
@@ -76,6 +75,7 @@ export const READERS = Object.freeze({
   'src/store/campaignAdvanceSession.js': [MEASURED, "a campaign's advance"],
   'src/store/campaignContentBindingModel.js': [MEASURED, "a campaign's content binding"],
   'src/store/campaignContentBindingSession.js': [MEASURED, "a campaign's content binding"],
+  'src/store/campaignImportedCreation.js': [MEASURED, "a campaign's birth"],
   'src/store/campaignLoadSession.js': [MEASURED, "a campaign's load"],
   'src/store/instantWorldBody.js': [MEASURED, 'Instant World'],
   'src/components/surveyor/CustomContentPanel.jsx': [MEASURED, 'not held by this lane'],
@@ -125,8 +125,9 @@ describe('the readers of the stored custom content library', () => {
   });
 
   it('the classes, counted', () => {
+    // DISPLAY 2 to 0 and CLOSED 16 to 15 on 2026-12-25: the account's file read them, and it is gone.
     const count = (c) => Object.values(READERS).filter(([k]) => k === c).length;
     expect({ DRAW: count(DRAW), DISPLAY: count(DISPLAY), CLOSED: count(CLOSED), MEASURED: count(MEASURED) })
-      .toEqual({ DRAW: 7, DISPLAY: 2, CLOSED: 16, MEASURED: 9 });
+      .toEqual({ DRAW: 7, DISPLAY: 0, CLOSED: 15, MEASURED: 9 });
   });
 });
