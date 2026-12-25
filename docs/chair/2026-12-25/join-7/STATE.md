@@ -26,6 +26,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | account | 2be9c2fbf7 | 32 files: the account's sections, the Guide, the Privacy page and its pins, the numbers of the migrations | account's presses and words with wide-forms' sizes and short fields; change 267's wave beside 268's; the Guide's rows keep their lasting ids, "Keep a copy" is gone |
 | wide-dossier | dd12a60da0 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column |
 | chair-cures | 8faf307069 | topPicture.js, draftActionsInTheBox, five Compendium tests | the wheel reads the page's place at each turn, and lets go when half of a flick is gone; its export rule in the bookmark tests |
+| chair-late | e4a6094cd0 | nothing | the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account |
 
 ## Cures that are the join's own
 
@@ -34,7 +35,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 - a. The right column. By what-changes' order "What changes" with "Nothing changes yet." stands in it from the first moment on every page that adds or
   edits, so it is never empty and the lines end at it from the start: nothing jumps as names are found. The one page where it was empty, a rumour that is not there,
   has no column now. Where such a column ever holds nothing (a part for screen readers alone counts as nothing) the lines run on.
-- d. e2e/paper-edge-straightness.spec.js: the floor of the fade is 50 px.
+- d. Taken over by the chair: the sides fade slowly again, and the test asks 90 px at 1440 and 130 px at 1920 (chair-late).
 - e. The first screen after the day's free town runs the paper's full length already (wide-forms took the box of 720 px away); its case stands in
   e2e/every-page-uses-its-paper.spec.js.
 - g. The place on a settlement's page: src/hooks/useTownPlace.js. Back from another page of the site and a reload stand where the reader stood; a fresh
@@ -63,12 +64,13 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 ## What is next
 
 The lanes of point 15 as each ends: economics-true, conflict-people, trait-choices, then search-words last; cures h and j; then the wording pass.
-Also named by the chair: chair-late right after chair-cures; import-cures ("IMPORT CURES END:"); leaving-create once more; search-ideas and
+Also named by the chair: import-cures ("IMPORT CURES END:"); leaving-create once more; search-ideas and
 sample-words after search-words; words-registers at "WORDS REGISTERS END AGAIN:"; at the very end compendium-true and guide. After words-registers AND
 compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm run gen:site-search` once more.
 
 ## What is red and why
 
+- tests/ui/homeLanding.test.jsx, "the exact forge" (2), and tests/build/landingFixtureFreshness: the landing record, which the chair makes anew at the end.
 - tests/docs/brandAndStyle.test.js, "quotes rules that stand in the files it names": 14 rows of the style guide still tell the two old sheets, the fixed sizes,
   the arrows of the old corner and the old column of a choice. Expected until lane/guide-2026-12-25 is in.
 - e2e/saved-on-create.spec.js, "saved: the page stands in the draft's place", moves 23 px on some settlements, over the start commit too. Written down, not chased.
