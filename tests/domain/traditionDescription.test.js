@@ -320,7 +320,7 @@ describe('describeTradition — who keeps it, who presides, who pays (CTR1, CTR7
     const taxes = { source: 'Market Taxes', percentage: 30 };
     const harvest = { source: 'Harvest', percentage: 20 };
     const CHIEF = /Nothing brings Ashford more than market taxes|Market taxes bring Ashford more than anything else|Ashford takes in more from market taxes than from anything else/;
-    const LESSER = /A good share of what Ashford takes in comes from market taxes|Market taxes are one of the mainstays of Ashford|Ashford takes in a good part of its living from market taxes/;
+    const LESSER = /Part of what Ashford takes in comes from market taxes|Market taxes bring Ashford money too|Ashford makes part of its living from market taxes/;
     const ONLY = /All that Ashford takes in comes from market taxes|Ashford lives by market taxes alone|Market taxes are all Ashford lives by/;
     const said = (incomeSources, audience) => describeTradition(rite(2, 'market', 'fair'), town({ economicState: { incomeSources } }), { audience }).text;
     expect(said([crime, taxes, harvest], 'reader')).toMatch(CHIEF);

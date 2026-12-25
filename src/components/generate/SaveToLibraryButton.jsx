@@ -56,7 +56,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   const saveError = pressError || (promised && settlement && promised.name === settlement.name ? t(`errors.${promised.says}`) : null);
   const setSaveError = (error) => { if (promised) useStore.setState({ signupSaveError: null }); setPressError(error); };
   const said = slip ? (
-    <div role="status" style={{ color: 'var(--oc-ink-secondary)', fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
+    <div role="status" style={{ color: 'var(--oc-ink-secondary)', fontSize: FS['14'], fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
       {slip}
     </div>
   ) : null;
@@ -198,7 +198,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         </Control>
         {said}
         {saveError && (
-          <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
+          <div role="alert" style={{ color: swatch.danger, fontSize: FS['14'], fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
             {saveError}
           </div>
         )}
@@ -219,7 +219,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       </Control>
       {said}
       {saveError && (
-        <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
+        <div role="alert" style={{ color: swatch.danger, fontSize: FS['14'], fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
           {saveError}
         </div>
       )}

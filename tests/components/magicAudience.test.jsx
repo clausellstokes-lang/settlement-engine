@@ -40,7 +40,7 @@ import { SIZES } from './pageCensusWalk.shared.mjs';
 afterEach(cleanup);
 
 const HEALING = 'Divine & Magical Healing';
-const HEARD = 'divine & magical healing'; // RE-AIMED 2026-12-22 (RUN 2): the Overview's line says it in small letters, as the Magic page does
+const HEARD = 'divine and magical healing'; // RE-AIMED 2026-12-22 (RUN 2): the Overview's line says it in small letters, as the Magic page does
 
 /** A made-up village that leans on its parish church's healing, with next to no arcane strength. */
 function madeUp() {

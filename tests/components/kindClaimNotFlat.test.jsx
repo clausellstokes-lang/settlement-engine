@@ -84,12 +84,12 @@ describe('D-1: a one-kind governing line is withheld where the ruling three seat
     town.ripavetum = born(1281, 'town');
     town.tarkhankol = born(478, 'town');
     // the kind dials' set: the dials as the measure's sha256 of "kinds-65" set them
-    town.katolimani = generateSettlementPipeline(olderLaw({ ...CREATE, settType: 'metropolis', _randomizePriorities: false, priorityMagic: 86, priorityReligion: 6, priorityMilitary: 15, priorityEconomy: 26, priorityCriminal: 34 }), null, { seed: 'ar13d-kinds-2', customContent: {} });
+    town.katolimani = generateSettlementPipeline(olderLaw({ ...CREATE, settType: 'metropolis', _randomizePriorities: false, priorityMagic: 86, priorityReligion: 6, priorityMilitary: 15, priorityEconomy: 26, priorityCriminal: 34 }), null, { seed: 'ar13d-kinds-121', customContent: {} }); // RE-KEYED 2026-12-25: ar13d-kinds-2 (Maygebeya; a mage sits among its three now) -> -121, Phyllhodos, the lowest of the family without one
     town.novoichi = generateSettlementPipeline(olderLaw({ ...CREATE, settType: 'town', population: 1500 }), null, { seed: 'mx99sgwy000dw6uq0d5pm5gk', customContent: {} });
   }, 180000);
 
   it('the fixtures: each governing line claims a kind its three do not hold (Novoichi: the wizard among them)', () => {
-    expect([town.ripavetum.name, town.tarkhankol.name, town.katolimani.name, town.novoichi.name]).toEqual(['Bunurlár', 'Wiesenwarden', 'Maygebeya', 'Starogorsk']);
+    expect([town.ripavetum.name, town.tarkhankol.name, town.katolimani.name, town.novoichi.name]).toEqual(['Bunurlár', 'Wiesenwarden', 'Phyllhodos', 'Starogorsk']);
     expect(gov(town.ripavetum).desc).toBe(MERCHANTS);
     expect(gov(town.tarkhankol).desc.startsWith(MERCHANTS)).toBe(true);
     expect(gov(town.katolimani).desc).toBe(SENATE);
@@ -99,7 +99,7 @@ describe('D-1: a one-kind governing line is withheld where the ruling three seat
   it('the owner\'s card: the claim is withheld and the rest stands; a mix keeps its line', () => {
     expectAbsentWithAnchor(card(town.tarkhankol), MERCHANTS, OUTPACED, 'Wiesenwarden: no merchant among the three');
     cleanup();
-    expectAbsentWithAnchor(card(town.katolimani), SENATE, 'Arcane Senate', 'Maygebeya: no mage among the three; the card stands without its line');
+    expectAbsentWithAnchor(card(town.katolimani), SENATE, 'Arcane Senate', 'Phyllhodos: no mage among the three; the card stands without its line');
     cleanup();
     expectAbsentWithAnchor(card(town.ripavetum), MERCHANTS, 'Merchant oligarchy', 'Bunurlár: no merchant among the three; the card stands without its line');
     cleanup();

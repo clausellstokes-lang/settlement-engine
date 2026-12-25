@@ -6,7 +6,7 @@
   noindex app/auth/transient routes, guarded routes, and retired redirect
   surfaces), the compendium sections, every per-entry Compendium route
   (src/domain/compendium/searchIndex.js — the V-19 long tail), the gallery facet
-  hubs (src/lib/galleryHubs.js), and — at deploy, where Supabase credentials exist
+  hubs (src/lib/galleryHubs.js), the site's own samples, and — at deploy, where Supabase credentials exist
   in the env (opt out with SITEMAP_INCLUDE_GALLERY=0) — every public
   /gallery/:slug. Vercel serves /public/* as static files. Regenerate with:
   node scripts/generate-sitemap.mjs
@@ -180,6 +180,21 @@
   <url>
     <loc>https://settlementforge.com/gallery/tier/metropolis</loc>
     <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/gallery/cnocby</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/gallery/mossgate</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://settlementforge.com/gallery/black-crag</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>

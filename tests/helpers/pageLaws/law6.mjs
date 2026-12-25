@@ -155,7 +155,7 @@ export function law6c(T, town) {
   }
   // 6c-halfway: "Work on the <R> here stops half-way: no <house> finishes it" while the page exports or yields the finished good
   for (const x of resSentences) {
-    const m = /^Work on the (.+?) here stops half-way: no (.+?) finishes it\.?$/.exec(x.text);
+    const m = /^Work on the (.+?) here stops half-way: no (.+?) finishes it\.?$/.exec(x.text) ?? (/no fulling mill for the cloth/.test(x.text) ? [x.text, 'wool', 'fulling mill'] : null);
     if (!m) continue;
     const fin = FINISHER.filter(([re]) => re.test(m[2])).map(([, goods]) => goods);
     if (!fin.length) continue;

@@ -745,7 +745,7 @@ const ROWS = [
       "Wants your company's name, and the name of whoever stands behind it."),
   ]],
   ["the hospital's master", 220, [
-    S("Sells the hospital's medicines to an apothecary and treats the poor with cheaper ones",
+    S("Sells off the hospital's medicines and treats the poor with cheaper ones",
       "The patrons think they are paying for good medicine"),
     S("Lets families who give generously jump the queue for beds while the poor wait in the hall",
       "A patient died in the hall last winter while a bed stood empty for a patron's servant"),
@@ -1017,7 +1017,7 @@ const ROWS = [
   ["the mine captain", 160, [
     S("Has sent miners into a gallery they knew was unsafe, because the ore there was the richest",
       "The miners know that the captain knew"),
-    S("Has kept back from the tally what ore the workings still give, and sold it to a smelter elsewhere",
+    S("Has kept ore back from the tally, and sold it to a smelter elsewhere",
       "The mine's owners count the ore twice a year, and the last count was short"),
     S("Covered up a cave-in that killed three men by sealing the gallery and reporting them as run off",
       "One of the men's brothers works in the mine, and has been asking to reopen the gallery"),
@@ -1025,7 +1025,7 @@ const ROWS = [
     P("cautious", "Grime in every line of the face, a lamp at the belt and a cough they do not mention.",
       "Asks why you want to go below before saying yes or no."),
     P("transactional", "Hard and practical. Talks in loads and shifts.",
-      "Sells ore by the cart, from what the workings still give, and hires by the week."),
+      "Sells ore by the cart when there is any to sell, and hires by the week."),
     P("dismissive", "Busy and short. The shift change is coming and there is no time for visitors.",
       "Gives you a word or two on the way to the shaft."),
   ]],
@@ -2326,7 +2326,7 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     'Has kept an apprentice on for years past the indenture by holding back the papers that would free them': Object.freeze({ topic: PERSONS_HELD }),
     // TAIL-POWERS batch 1 (P2): a trade out of town is not dealt under a siege; the game "sold in the market" needs one
     'Writes good grain down as spoiled and sells it to merchants in another market': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
-    'Has kept back from the tally what ore the workings still give, and sold it to a smelter elsewhere': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    'Has kept ore back from the tally, and sold it to a smelter elsewhere': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     // under a siege nobody carts, rides, sails or walks in, and nothing is caught or fetched outside the walls: a line that rests on
     // it now is not dealt; every title keeps at least one admitted line (or a twin, below)
     "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once": Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),

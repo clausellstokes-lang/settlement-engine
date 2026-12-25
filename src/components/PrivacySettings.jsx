@@ -147,7 +147,7 @@ export default function PrivacySettings({ bare = false }) {
         </div>
       ) : (
         <h3 style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, margin: 0 }}>
-          Privacy &amp; data
+          Privacy and data
         </h3>
       )}
       <p style={{ fontSize: NOTE_SIZE, color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>

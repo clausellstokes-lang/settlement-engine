@@ -6,7 +6,8 @@
  *   A crisis stops it        the crisis's mark alone: "Stopped by the siege."; one word: stopped, curtailed, scarce
  *   stopped  nothing here    mark "Stopped for lack of iron."   state word "Stopped for lack of iron"   one word "stopped"
  *   short    too little      mark "Short of iron."              state word "Short of iron"              one word "short"
- *   bought   from outside    no mark                            pill and state word "Trade dependent"   no one word
+ *   bought   from outside    no mark                            pill and state word "Trade dependent"   no one word, and only where the list of imports
+ *                                                               names a ware of it, or what it is made of (`supplyLack.js :: storedLackSaid`)
  *   all of it here           nothing (a chain: "Running", or "Transit", or "Magically sustained")
  *
  *   supplyOfHouse(settlement, name)      an institution, by its roster name
@@ -44,7 +45,7 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
 import { chainCardUnderCrisis, chainCrisisKind, mildestKind } from './chainUnderCrisis.js';
 import { STOPPED_WORD, crisisMarkText, crisisOfRow, rowMarkText, rowVentureMark, stoppingCrisesOf, supplyOfHouse, supplyOfRow } from './crisisStoppedRow.js';
-import { ONE_WORDS, SUPPLY_WORDS, cutOff, importsOf, lackOfNeeds, nounsOfNeed, said, storedLack } from './supplyLack.js';
+import { ONE_WORDS, SUPPLY_WORDS, cutOff, importsOf, lackOfNeeds, nounsOfNeed, said, storedLack, storedLackSaid } from './supplyLack.js';
 import { wareNameOf } from './wareNames.js';
 
 export { ONE_WORDS, SUPPLY_WORDS, rowMarkText, rowVentureMark, supplyOfHouse, supplyOfRow };
@@ -193,10 +194,9 @@ export const yieldLabelOf = (line) => (line.state === ONE_WORDS.stopped && chain
 const workersOf = (s, chain) => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (s))
   .filter((h) => !ACCESS_ONLY.test(String(h?.name ?? '')) && arr(chain.processingInstitutions).some((pattern) => institutionMatchesProcessor(h, pattern)));
 
-/** @param {Rec} s @param {Rec} chain one whose status is a lowered one @returns {Lack} */
+/** @param {Rec} s @param {Rec} chain one whose status is a lowered one @returns {Lack | null} null: what it needs comes from outside, and the list of imports names none of it */
 function lackOfChain(s, chain) {
-  const own = storedLack(chain.supply);
-  if (own) return own;
+  if (storedLack(chain.supply)) return storedLackSaid(s, chain.supply);
   if (hasGoodsAccount(/** @type {any} */ (s)) || !s.economicState) return { state: chain.status === 'vulnerable' ? 'bought' : 'short', nouns: [] }; // a maker's own chain
   return olderLackOfChain(s, chain, new Set([chain]));
 }

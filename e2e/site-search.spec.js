@@ -204,20 +204,18 @@ test('on a phone the field is ready on arrival, and a step back opens no keyboar
 test('a sample settlement is found and its row visits it, by a press or by Enter; Back returns to the words', async ({ page }) => {
   await open(page);
   await field(page).fill('Cnocby');
-  const row = page.locator('button.sp-place').first();
+  // RE-AIMED 2026-12-25 (SAMPLE WORDS I): the row is a link to the sample's page in the Gallery; it was a press that opened it on Forge
+  const row = page.locator('a.sp-place').first();
   await expect(row).toContainText('Visit Cnocby', { timeout: 30_000 });
-  await expect(row).toContainText('Forge');
+  await expect(row).toContainText('Gallery');
   await page.keyboard.press('ArrowDown');
   await expect(row).toBeFocused();
   await page.keyboard.press('ArrowUp');
   await expect(field(page)).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect.poll(() => address(page), { timeout: 60_000 }).toBe('/forge');
+  await expect.poll(() => address(page), { timeout: 60_000 }).toBe('/gallery/cnocby');
   await expect(page.getByRole('heading', { name: /Cnocby/ }).first()).toBeVisible({ timeout: 60_000 });
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
-  // SET TO THE NEW TRUTH 2026-12-25 (LEAVING CREATE): Back goes one screen at a time, from the settlement to the forge page and then to where the reader came from
-  await page.goBack();
-  await expect(page.getByRole('heading', { name: 'Sample settlements' })).toBeVisible({ timeout: 60_000 });
   await page.goBack();
   await expect(field(page)).toHaveValue('Cnocby', { timeout: 60_000 });
 });

@@ -45,10 +45,8 @@ import { reconcileSettlementChange } from '../domain/settlementReconciliation.js
 import { anonAtCap, incrementAnonFull, incrementAnonReroll } from '../lib/anonGenCounter.js';
 import { REFUSAL_REASONS, refusalOf } from '../lib/refusalReasons.js';
 import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
-import { GENERATION_INTENT_SAMPLE_FORK, forkPrioritiesRolled, intentOf } from '../lib/generationIntent.js';
 import { isChunkLoadError } from '../lib/staleDeploy.js';
 import { DEFAULT_CONFIG } from './configSlice.js';
-import { userContentTunableIntentForPatch } from '../domain/content/userContentTunableIntent.js';
 
 /**
  * The DISPLAY label for a size token, and the ceiling label for an account tier.
@@ -107,7 +105,7 @@ import {
   GENERATION_PROTOCOL_VERSION,
   GENERATION_REQUEST_KIND,
 } from '../lib/generationProtocol.js';
-import { curatedForgeContentState, loadSettlementContentRuntimeOptions } from './settlementContentRuntime.js';
+import { loadSettlementContentRuntimeOptions } from './settlementContentRuntime.js';
 import { customContentMayDraw } from '../lib/customContentDraw.js';
 import {
   carryLockedSections, remapLocksAfterGenerate,
@@ -214,19 +212,13 @@ async function inThreadGeneration(request, onStep) {
  * @param {(fn: (draft: any) => void) => void} set
  * @param {() => any} get
  * @param {string} [seedOverride]
- * @param {{ intent?: string, at?: string, promote?: string|number, forkPriorities?: string, config?: Record<string, any>, form?: boolean, formName?: import('../lib/formName.js').FormName }} [options] `promote`
+ * @param {{ at?: string, promote?: string|number, form?: boolean, formName?: import('../lib/formName.js').FormName }} [options] `promote`
  *   names a SAVED ROW this forge lands on instead of a fresh draft — the phantom
- *   promotion of design §2.8, resolved and gated below. `intent` names WHO is asking
- *   (lib/generationIntent.js); only the anonymous daily cap reads it, and only to
- *   exempt a curated sample fork. `at` names WHERE they clicked (REFUSAL_SURFACES in
+ *   promotion of design §2.8, resolved and gated below. `at` names WHERE they clicked (REFUSAL_SURFACES in
  *   lib/refusalReasons.js): it changes nothing about the generation and is stamped on
  *   any refusal this call records, so one page's two controls stop announcing one
  *   refusal twice. Omitting it leaves the record unkeyed and said by every surface,
- *   which is the behaviour every caller had before the field existed. `forkPriorities`
- *   is read only under the sample fork's intent: `FORK_PRIORITIES_ROLLED` says the fork's
- *   frozen birth rolled its priorities, so they are rolled again (lib/generationIntent.js).
- *   `config`, read only under the same intent, is the curated settlement's own facts: that
- *   one forge starts from an empty form with them and reads nothing the reader chose.
+ *   which is the behaviour every caller had before the field existed.
  *   `form` says the press came from the form that shows the archetypes (`prioritiesRolled` below), and
  *   `formName` is the name that form drew, taken where the config holds none the maker typed.
  * @returns {Promise<any>} the activated settlement, or null when a gate refused
@@ -235,11 +227,6 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // A refusal from a PREVIOUS attempt must not outlive this one: the reader clicked
   // again, and whatever they read before is now either cured or about to be re-raised.
   set(state => { state.lastRefusal = null; });
-  // ⛔ SAMPLE FORKS ARE EXEMPT FROM THE ANONYMOUS DAILY CAP (owner ruling, ODQ
-  // §934.24(b)) — and from nothing else. `intentOf` fails CLOSED: anything it does not
-  // recognise reads as an ordinary generation, so the exemption must be asked for by
-  // its exact name and an older or mistyped caller is still capped.
-  const isSampleFork = intentOf(options) === GENERATION_INTENT_SAMPLE_FORK;
   // ⛔ WHERE THE READER CLICKED TRAVELS WITH THE REASON (REVIEW-P F12). `lastRefusal`
   // is ONE record and every surface renders it, so a page with two forging controls
   // announced one refusal twice — measured on /create, forking the Black Crag card.
@@ -247,10 +234,6 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // exactly as it was, said by everyone, so nothing outside the keyed surfaces moves.
   // Compared, never rendered: it cannot reach a sentence, so no id can reach a reader.
   const at = typeof options?.at === 'string' ? options.at : null;
-  // A CURATED FORGE'S FACTS ARE ITS ARGUMENT (MEND 2 (A), (B)). They used to be written into the
-  // stored form, which is persisted: every later forge in that browser kept them, and the reader's
-  // own bags, neighbour and content travelled into a forge that promised the exact settlement.
-  const curated = isSampleFork && options?.config && typeof options.config === 'object' ? options.config : null;
   /** Every reason this lane records carries the click that earned it. */
   const refusedAt = (reason, vars = null) => refusalOf(reason, vars, at);
   const state = get();
@@ -260,13 +243,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     categoryToggles: storedCategoryToggles,
     goodsToggles: storedGoodsToggles,
     servicesToggles: storedServicesToggles,
-  } = curated ? {
-    config: { ...DEFAULT_CONFIG, ...curated },
-    institutionToggles: {},
-    categoryToggles: {},
-    goodsToggles: {},
-    servicesToggles: {},
-  } : state;
+  } = state;
   // ⛔ AN ANONYMOUS GENERATION IS EVERYTHING ON RANDOM (the owner, §934.34: "only hamlet,
   // village, and town can be accessed without signing in and only with everything on
   // random"). Every dial rolls, and the size is a Town (see `baseConfig` below).
@@ -286,25 +263,15 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // anonymous config is the defaults with a Town on top, which also means
   // this can never drift from what the wizard calls "random".
   //
-  // ⛔ A CURATED SAMPLE FORK IS NOT THE READER'S CONFIGURATION, AND FORCING RANDOM ON IT
-  // WOULD HAVE DESTROYED IT. `forkConfigFor(sample)` replays the PRODUCT'S own config for
-  // one of the three curated worlds — the owner ruled the fork a curated seed, not a free
-  // generation (§934.24(b)) — so rolling its dials would have handed an anonymous reader
-  // a random town under a curated town's name. The exemption is asked for by the same
-  // fail-closed intent the cap uses, so an ordinary generation cannot borrow it. (None of
-  // the three samples is a thorpe — town, city, village — so §934.34's floor changes
-  // nothing about them; the TIER gate still applies to a fork, which is why the city
-  // sample already refuses for an anonymous reader.)
   // ⛔ AND IT FAILS CLOSED. The `typeof` guard exists because a hand-built store (a test's,
   // an older persisted shape) may not carry the selector — but its fallback was `true`,
   // which is a CAPABILITY GATE answering "yes" to a store that could not be asked. Every
   // real store carries it (store/authSlice.js), so the fallback is never taken in
   // production and closing it costs nothing there; what it buys is that the ONE point
-  // §934.34 is enforced at cannot be opened by an absence. The exemption above still
-  // wins, because a curated sample fork is not the reader's configuration at all.
-  const canCustomize = isSampleFork || (typeof state.canCustomizePreGeneration === 'function'
+  // §934.34 is enforced at cannot be opened by an absence.
+  const canCustomize = typeof state.canCustomizePreGeneration === 'function'
     ? state.canCustomizePreGeneration() === true
-    : false);
+    : false;
   // ⭐ THE PROMOTION TARGET, RESOLVED ONCE AND FAIL-CLOSED (design §2.8; the charter's
   // EM-F2 row). `promote` names a SAVE ROW this forge lands on: the phantom the DM has
   // been playing with becomes the real settlement its own seed names, IN PLACE, on the
@@ -330,9 +297,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // option, you have is a town"). Not the stored size, whatever it reads: a stale or
   // hand-edited config cannot forge a hamlet, a city or a typed population for a signed-out
   // visitor, because the clamp sits HERE, at the point every free-form forge funnels
-  // through, and not in the pickers that merely stopped offering the choice. A curated
-  // sample fork is exempt (chair ruling, 2026-10-30) through `isSampleFork` above, an
-  // argument that dies with the call, never through the persisted `_forkedFromSample`.
+  // through, and not in the pickers that merely stopped offering the choice.
   const baseConfig = canCustomize
     ? storedConfig
     : { ...DEFAULT_CONFIG, settType: ANON_FORGE_SIZE };
@@ -364,15 +329,11 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // An IMPORTED NEIGHBOUR is a pre-generation input too — and it is already premium-only
   // (TIER_GATE.{tier}.neighbour is false for anon and free), so it is left exactly as it
   // was: a second gate here would be a second source for a rule that already has one.
-  const neighbor = curated ? null : (state.importedNeighbour ? (await loadSettlementDoor()).foldSeat(state.importedNeighbour) : state.importedNeighbour);
+  const neighbor = state.importedNeighbour ? (await loadSettlementDoor()).foldSeat(state.importedNeighbour) : state.importedNeighbour;
 
   // Tier gate check
   const settType = config.settType;
-  // ⛔ A VISIT TO A SAMPLE MEETS NO SIZE (the owner, 2026-12-25: "remove the requirement for black crag needing an
-  // account to visit"; from 2026-10-30 to that day it passed the floor alone). A visitor's own forge is a Town, but
-  // the samples are the site's own settlements, the same for everybody: Cnocby a village, Black Crag a city, open to
-  // all. Asked by the same fail-closed intent as the cap exemption, so a free-form forge cannot borrow it.
-  if (settType && settType !== 'random' && settType !== 'custom' && !isSampleFork) {
+  if (settType && settType !== 'random' && settType !== 'custom') {
     if (!state.isTierAllowed(settType)) {
       console.warn(`Tier "${settType}" not allowed for current user tier.`);
       // …and SAY so where the reader clicked. The sentence names the size asked for
@@ -388,7 +349,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       //
       // ⛔ AND IT NAMES WHOSE FORGE IT IS TALKING ABOUT (REVIEW-P F13). The ceiling
       // sentence read "past what THIS ACCOUNT forges" for everybody, so an anonymous
-      // visitor forking the Black Crag sample was told about an account they do not
+      // visitor asking for a city was told about an account they do not
       // have, one clause before being invited to make one. The tier is known HERE and
       // nowhere else the sentence passes through, so the phrase is measured here and
       // derived from the one home that holds both spellings.
@@ -422,11 +383,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // the right bucket (reroll vs. full) after a successful run.
   const isAnon = state.auth?.tier === 'anon';
   const hadSettlement = !!state.settlement;
-  // ⛔ THE SAMPLE FORK DOES NOT PASS THROUGH THIS GATE (ODQ §934.24(b)). It also never
-  // reaches the two increments at the bottom, so the counter is not merely bypassed on
-  // the way in — a fork leaves the day's allowance BYTE-IDENTICAL, which is the half
-  // an exemption written only here would have got wrong.
-  if (!isSampleFork && isAnon && anonAtCap()) {
+  if (isAnon && anonAtCap()) {
     console.warn('[settlementSlice] anonymous daily generation cap reached.');
     set(s => { s.lastRefusal = refusedAt(REFUSAL_REASONS.DAILY_CAP); }); endedAction('forge', 'refused', { reason: 'daily_cap' });
     return null;
@@ -464,15 +421,13 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // is this action's ARGUMENT (seedOverride, else generateSeed), never a config key:
   // the pipeline reads options.seed or a replayed config._seed, and since Lane PT2-1
   // (4dbef1d16, 2026-08-03) it THROWS on a config carrying `seed`, because a seed
-  // there would be silently ignored. The two sample-fork surfaces (FoundingWorlds,
-  // SettlementsPanel.forkSample) had stamped `seed` into the stored config since
-  // 2026-07-21, and `config` is persisted (store/persistProjection.js), so a single
+  // there would be silently ignored. The two surfaces of the old sample fork (gone since
+  // 2026-12-25) had stamped `seed` into the stored config since 2026-07-21, and `config` is persisted (store/persistProjection.js), so a single
   // fork failed and then broke every later generation in that browser until its
   // storage was cleared. Dropping the key here, where the STORE config reaches the
   // pipeline, cures every stored state.config and any writer at once; the other
   // reader of saved configs, the campaign content-binding preview, drops it in
-  // domain/content/contentSamplePreview.js; the fork writers no longer stamp it
-  // (data/sampleSettlements.js forkConfigFor). `seed`
+  // domain/content/contentSamplePreview.js. `seed`
   // stays an ADMITTED key: pruning it would change saved-config loads, which
   // tests/generators/configPatchAllowlistWalker.test.js records as a product call.
   //
@@ -544,27 +499,11 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     // "Random" slider mode: resolveConfig rolls the priorities per
     // generation (fresh seed per regenerate) instead of silently using
     // flat 50s — and never writes the rolls back into the stored config.
-    // ⛔ EXCEPT A SAMPLE FORK (FOUNDING-WORLDS, the chair's ruling N5b, under the owner's
-    // word of 2026-11-10: "regeenrate mossgate, cnocby, and black crag vwith the updated
-    // system"). A Founding World's card states its five priorities, and this flag, spread
-    // after the config, threw them away on every fresh visitor's "Visit" (the store then
-    // shipped randomSliderMode true). Scoped by the same fail-closed `isSampleFork` as the
-    // allowance exemption and the curated tier floor; the visitor's mode is not written.
-    // tests/store/sampleForkPriorities.test.js.
-    // ⛔ N5b IS NARROWED BY NAME (the chair's ruling of 2026-12-14): it stands letter for letter
-    // for every fork that states its priorities (the Founding Worlds, the Library's samples: they
-    // pass nothing). A SAMPLE FORK ROLLS ONLY WHERE ITS CALLER SAYS ITS FROZEN BIRTH ROLLED
-    // (`forkPrioritiesRolled`, an argument that fails closed): the exact replay of the landing's
-    // fixture, born with its priorities rolled, so that it forges the town the page shows.
-    // tests/ui/homeLanding.test.jsx.
-    ...((isSampleFork ? forkPrioritiesRolled(options) : prioritiesRolled(state, options)) ? { _randomizePriorities: true } : {}),
+    ...(prioritiesRolled(state, options) ? { _randomizePriorities: true } : {}),
     ...(neighbor ? { _importedNeighbor: neighbor } : {}),
   });
 
-  // A curated forge reads its own config for the content switch and no content of the reader's.
-  const contentRuntimeOptions = await loadSettlementContentRuntimeOptions(curated
-    ? curatedForgeContentState(state, config, userContentTunableIntentForPatch(curated, {}))
-    : state);
+  const contentRuntimeOptions = await loadSettlementContentRuntimeOptions(state);
   // THE CREATE BOUNDARY'S OTHER HALF (see `loadGenerationLawPayloads`). The
   // config above has just been minted under this build's laws, and one of those
   // laws is obeyed by a module behind a lazy seam: a lit config reaching the
@@ -745,8 +684,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // second door. (It is also what keeps the promoted record at parity with a fresh forge:
   // a carried crisis would be a fact the seed never produced.)
   const locked = carryLockedSections(state.locks, state.settlement, withRoster);
-  // A curated forge is another identity too, so it takes the same branch.
-  const reconciled = (state.activeSaveId || promoting || curated)
+  const reconciled = (state.activeSaveId || promoting)
     ? locked
     : reconcileSettlementChange(locked, state.settlement, {
         source: 'regenerate', changeType: 'GENERATE_SETTLEMENT', changeLabel: locked?.name,
@@ -887,11 +825,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // Count this anonymous generation against the daily cap. A regeneration
   // (a settlement was already on screen) spends a reroll; the first
   // generation of the day spends the full allowance. Only on success.
-  // ⛔ AND A SAMPLE FORK SPENDS NOTHING (ODQ §934.24(b)) — the write half of the
-  // exemption. A fork that was let past the gate above but still incremented here
-  // would burn the reader's real allowance for a curated seed, which is the exemption
-  // failing on its second lifecycle path while passing on its first.
-  if (!isSampleFork && isAnon && withRoster) {
+  if (isAnon && withRoster) {
     if (hadSettlement) incrementAnonReroll();
     else incrementAnonFull();
   }
@@ -950,7 +884,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       // A draw, not the switch: nothing is drawn while the custom content page is closed.
       custom_content_active: customContentMayDraw() && resolvedConfig?.useCustomContent !== false,
       // Both name kinds of the closed list alone; [] is none.
-      stressor_genesis: Object.fromEntries(Object.entries(extractStressorGenesis(reconciled)).filter(([kind]) => CRISIS_KINDS.includes(kind))), crises: crisisOf(reconciled).kinds, ...saidOfChoices(reconciled, resolvedConfig, { size: settType, rolledSliders: state.randomSliderMode, free: canCustomize, sample: isSampleFork, traits: !!phantom }),
+      stressor_genesis: Object.fromEntries(Object.entries(extractStressorGenesis(reconciled)).filter(([kind]) => CRISIS_KINDS.includes(kind))), crises: crisisOf(reconciled).kinds, ...saidOfChoices(reconciled, resolvedConfig, { size: settType, rolledSliders: state.randomSliderMode, free: canCustomize, traits: !!phantom }),
     });
     // Activate the dead neighbour_generated event: the generation-time
     // neighbour bias (which axes it shifted), only when a neighbour was bound.
@@ -959,7 +893,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     if (hadSettlement) {
       track(EVENTS.REGENERATION_TRIGGERED, { regen_mode: 'full', config_signature });
     }
-    if (!isSampleFork) (await import('../lib/balanceCodes.js')).measured('forged', reconciled);
+    (await import('../lib/balanceCodes.js')).measured('forged', reconciled);
   }).catch(() => {});
 
   endedAction('forge', 'done', { ms: generationMs }); tookTime('forge', generationMs); choicesForged(); // Wave E1 — the generation-id spine. Mint the pseudonymous id (stable across

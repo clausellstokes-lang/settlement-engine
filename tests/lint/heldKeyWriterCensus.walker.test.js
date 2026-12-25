@@ -238,6 +238,11 @@ const DISCOVERY_EXEMPT = Object.freeze([
   { symbol: 'promoteStressorsToConditions', reason: 'promotes live stressors into `activeConditions`, a WORLD key, never a held one.' },
   { symbol: 'reapplyEventConditions', reason: 'the same surface as the row above, for event-sourced conditions.' },
   { symbol: 'culturalNotesFor', reason: 'a pure lookup over the culture profile table; it writes nothing at all.' },
+  // 2026-12-25: four symbols the assembly step came to call (42af2fc9e1, 7b38d8bb41, da5590a645), each body read
+  { symbol: 'identityAtFinalFacts', reason: 'answers `culturalIdentity`, no held key: a culture\'s line that names a house the place never got gives way to one that is true.' },
+  { symbol: 'conflictAtFinalPowers', reason: 'answers one sentence and is handed the powers to read alone; the step lays the sentence itself, as it does with resolveSibling\'s.' },
+  { symbol: 'placesForChoice', reason: 'answers copies of the people, each with their place, for the choice of a conflict; the record and its people are not written.' },
+  { symbol: 'schismOf', reason: 'answers the one story of a change of faith out of what the power step kept; it writes nothing at all.' },
   { symbol: 'buildGenerationCoherenceReceipt', reason: 'builds `generationCoherenceReceipt`, classed RECEIPT, not HELD.' },
   { symbol: 'refreshPowerGenerationTraces', reason: 're-stamps the power traces in `simulationTrace`, the sanctioned cross-cutting ledger, never `powerStructure` itself.' },
   // RUNG1B-F4 unit 4 (9fd39cf6d), added at the window compose, 2026-11-04.

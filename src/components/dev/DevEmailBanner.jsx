@@ -80,7 +80,7 @@ export default function DevEmailBanner() {
         zIndex: 99999,
         background: swatch['#3A1A1A'],
         color: swatch['#FFCFCF'],
-        border: '1px solid #8b1a1a',
+        border: '1px solid #8b2e2e',
         padding: '10px 14px',
         fontFamily: 'monospace',
         fontSize: FS.sm,

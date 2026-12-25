@@ -83,7 +83,7 @@
   "rows": [
     {
       "id": "thorp|Economy|Subsistence farming#0",
-      "text": "Every household works just enough land to stay alive.",
+      "text": "Every household works its own land, and eats from it first.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -91,7 +91,7 @@
     },
     {
       "id": "thorp|Economy|Subsistence farming#1",
-      "text": "Each family tills a small holding, all of it for the table.",
+      "text": "Each family tills a small holding, and fills its own table first.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2885,7 +2885,7 @@
     },
     {
       "id": "town|Crafts|Smelter#0",
-      "text": "Charcoal furnaces reduce raw ore to refined metal. The mine sends its ore here, and the smithy buys the metal.",
+      "text": "Charcoal furnaces reduce raw ore to refined metal, and the smithy buys the metal.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2893,7 +2893,7 @@
     },
     {
       "id": "town|Crafts|Smelter#1",
-      "text": "Takes crude ore from the mine and refines it over charcoal fire into metal the smith can work.",
+      "text": "Takes crude ore and refines it over charcoal fire into metal the smith can work.",
       "needs": [],
       "excludes": [],
       "crisis": [],

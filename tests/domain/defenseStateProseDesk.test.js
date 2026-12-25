@@ -1277,7 +1277,7 @@ describe('DS-DEF-8 — the military-status override, and the pool that must NOT 
   });
 });
 
-/** DS-DEF-5 — armed forces & fortifications, the five lenses. */
+/** DS-DEF-5 — armed forces and fortifications, the five lenses. */
 const DEF5 = 'DS-DEF-5';
 const DEF5_POOLS = DOSSIER_STATE_PROSE_DEFENSE[DEF5].pools;
 const DEF5_LENSES = ['fortification', 'force', 'contracted', 'charter', 'arcane'];

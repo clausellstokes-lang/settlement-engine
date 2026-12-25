@@ -65,7 +65,7 @@ title:the tanner[2]	Sells thin leather as thick by stretching it on the frame an
 title:the workhouse master[0]	Sells the food meant for the inmates and feeds them thin gruel instead
 title:the ferryman[1]	Overcharges travellers who do not know the fare, and keeps the difference
 title:the granary reeve[1]	Takes a bribe from merchants to sell from the stores at low prices when grain is dear
-title:the mine captain[1]	Has kept back from the tally what ore the workings still give, and sold it to a smelter elsewhere
+title:the mine captain[1]	Has kept ore back from the tally, and sold it to a smelter elsewhere
 title:the grove elder[0]	Has been taking offerings left at the grove and selling them in the market
 title:the librarian[0]	Has been selling rare books from the library's stacks and replacing them with copies
 title:the wharfinger[1]	Lets cargo come ashore at night without the tally, for a share of its worth

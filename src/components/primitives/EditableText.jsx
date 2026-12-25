@@ -48,7 +48,7 @@ export function EditableText({
   isEdited = false,
   editMode = false,
   multiline = true,
-  placeholder = 'Click to edit',
+  placeholder = 'Edit',
   onSave,
   onRevert,
   style = {},
@@ -145,7 +145,7 @@ export function EditableText({
         }
       } : undefined,
       style: { ...baseStyle, ...textStyle },
-      title: isEdited ? 'User-edited. Click to edit, or use Revert to restore.' : (editMode ? 'Click to edit' : undefined),
+      title: isEdited ? 'Your words. Revert brings the first ones back.' : (editMode ? 'Edit' : undefined),
     };
     return (
       <span {...textProps}>

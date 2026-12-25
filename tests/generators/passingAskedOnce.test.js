@@ -27,6 +27,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { PASSING_TRADE } from '../../src/data/passingTrade.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const forge = (size, i) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, tradeRouteAccess: 'crossroads' }), null, { seed: `held-${size}-${i}`, customContent: {} });
 /** The settlement as a copy from the Gallery or from a file holds it: a new id, and no seed. */
@@ -129,7 +130,7 @@ describe('the income weighed again', () => {
   }, 60000);
 
   it('an edit that touches no trade moves no share', () => {
-    for (const town of [traders[1], traders[2]]) expect(shares(change(town, { kind: 'add-institution', name: 'Public bathhouse' })), town._seed).toEqual(shares(town));
+    expectNoSeedFailures(collectSeedFailures([traders[1], traders[2]], (town) => { expect(shares(change(town, { kind: 'add-institution', name: 'Public bathhouse' })), town._seed).toEqual(shares(town)); }), 'an edit that touches no trade moves no share');
   }, 60000);
 
   it('a ware that only passes through is no sale of the weavers', () => {

@@ -34,8 +34,9 @@ describe('#93: a small place\'s house of work earns', () => {
     ['rv2-famine-thorp-13', 'What the fishers land is sold here.'],
     ['rv2-wartime-thorp-5', 'The woodcutters sell their wood here.'],
     ['rv2-calm-hamlet-25', 'Hunters bring in game and hides and sell them here.'],
-    ['rv2-calm-village-3', 'What the miners dig is sold here.'],
-    ['rv3-recently_betrayed-village-1', "The quarrymen's stone is sold here."],
+    // RE-KEYED 2026-12-25: rv2-calm-village-3 -> 130 and rv3-recently_betrayed-village-1 -> 117: both hold iron and earn by metalwork; each the one of its 200 whose rents or harvest stand beside this trade alone
+    ['rv2-calm-village-130', 'What the miners dig is sold here.'],
+    ['rv3-recently_betrayed-village-117', "The quarrymen's stone is sold here."],
   ];
   test('each town prints its trade\'s line beside its rents, and no house\'s stored name', () => {
     const failures = collectSeedFailures(ROWS, ([seed, text]) => {

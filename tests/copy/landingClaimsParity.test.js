@@ -32,7 +32,7 @@
  * failing for a different, real reason.
  */
 import { describe, it, expect } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createElement } from 'react';
@@ -162,7 +162,8 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
   // RE-WORDED (the strict pass, unit A, ruled line 14): the control names the sample's own size; since 2026-12-25 its name (the owner).
   it("'Visit Cnocby' is backed by the golden master, and the seed's sentence is gone", () => {
     expect(landing.brief.deterministic).toBeUndefined();
-    expect(landing.brief.visit).toBe('Visit {name}');
+    // RE-AIMED 2026-12-25 (SAMPLE WORDS I): the words are the one control's own (primitives/VisitSample.jsx); was landing.brief.visit.
+    expect(readFileSync(join(ROOT, 'src/components/primitives/VisitSample.jsx'), 'utf8')).toContain('{`Visit ${name}`}');
     expect(has('tests/property/generatorGoldenMaster.test.js'), 'golden-master suite missing — the determinism claim is no longer proven').toBe(true);
     expect(has('tests/fixtures/generator-golden-master.json'), 'golden-master fixture missing').toBe(true);
   });

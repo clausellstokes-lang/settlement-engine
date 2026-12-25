@@ -56,7 +56,7 @@ describe('S-A site 1: a stored house description re-answered on the final record
   });
 
   it('THE OWNER\'s PAGE (the Institutions tab) prints the line the final record admits', () => {
-    expect(institutionDescription(houseOf(t['dp-metropolis-2'], 'Customs house'), t['dp-metropolis-2'], { audience: 'owner' })).toBe('Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.');
+    expect(institutionDescription(houseOf(t['dp-metropolis-2'], 'Customs house'), t['dp-metropolis-2'], { audience: 'owner' })).toBe('Levies charged on all trade in and out by road or harbour, collected by sworn officials.'); // 2026-12-25: the line says no longer that nobody knows whose officials they are (a slip about the place)
     expect(institutionDescription(houseOf(t['dp-hamlet-12'], 'Charcoal burner'), t['dp-hamlet-12'], { audience: 'owner' })).toMatch(/^Kiln crews in the surrounding woodland supply charcoal/);
     expect(institutionDescription(houseOf(t['dp-city-98'], 'Toll bridge'), t['dp-city-98'], { audience: 'owner' })).toBe(houseOf(t['dp-city-98'], 'Toll bridge').desc.trim()); // the control: unchanged
   });

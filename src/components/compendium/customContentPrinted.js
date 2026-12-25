@@ -30,7 +30,7 @@ const KIND_PRINTED = Object.freeze({
 /** A built-in kind as the form prints it; any other word as given. @param {string} type @param {string} stored */
 export function categoryPrinted(type, stored) {
   const key = type === 'services' ? serviceTypeKeyFromCategory(stored) : null;
-  if (key) return serviceLabel(key).replace(' and ', ' & ');
+  if (key) return serviceLabel(key);
   return KIND_PRINTED[type]?.[stored] || printedGroupingOf(stored);
 }
 

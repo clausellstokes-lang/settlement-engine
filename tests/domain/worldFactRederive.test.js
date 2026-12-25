@@ -223,6 +223,9 @@ const CULTURE_READERS = Object.freeze([
   'src/generators/people/ownNames.js',
   'src/generators/people/peopleKeyOf.js',
   'src/generators/power/seatDecision.js',
+  // 2026-12-25 (OLD REDS DOMAIN): one file JOINED through the face-key door's NAME, as the five of 2026-11-30 did: the years of a
+  // late office are read by the card's face title, so that a dean is a dean where the culture prints another word. It reads no culture.
+  'src/generators/people/yearsForOffice.js',
 ]);
 
 describe('EM-B2b — world facts by consequence: the route, the refusals and the stated radius', () => {

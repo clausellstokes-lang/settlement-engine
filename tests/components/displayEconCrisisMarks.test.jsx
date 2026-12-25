@@ -71,20 +71,21 @@ const NOT = /** @type {const} */ ([
   // RE-AIMED 2026-12-22 (RUN 2; INCOME SHARES, unit 3, the owner's "Build it." of 2026-12-20: a town cut off by a siege earns nothing by a trade
   // line, and a line none of whose houses works goes): the same town, whose circle and closed road stand as before, prints no row of magical
   // trade at all, bare or marked (none of the 200 first besieged towns of the family does); the row the siege does mark there prints instead.
-  ['r2s-under_siege-town-2', 'Magical trade revenue', 'Iron & metalwork Curtailed by the siege. Local ore feeds the smithy, so metalwork here does not depend on the trade route.'],
-  ['r2s-plague_onset-thorp-2', 'Toll revenue Tolls taken on the roads that cross here.', 'Toll revenue Curtailed by the outbreak. Tolls taken on the roads that cross here.'],
+  ['r2s-under_siege-town-2', 'Magical trade revenue', 'Iron and metalwork Curtailed by the siege. Local ore feeds the smithy, so metalwork here does not depend on the trade route.'],
+  // RE-KEYED 2026-12-25: r2s-plague_onset-thorp-2 -> town-4, and r2r-hamlet-0 below -> r2s-under_siege-town-19: a toll needs somebody to take it since b04432ed7a, so no thorp, hamlet or village of the first 150 takes one; the lowest of the family that shows it
+  ['r2s-plague_onset-town-4', 'Toll revenue Tolls taken on the roads that cross here.', 'Toll revenue Curtailed by the outbreak. Tolls taken on the roads that cross here.'],
   // PINNED 2026-11-18 (LEFT-KEYS K3, the chair's rulings BR11 and BR12): the TRUE claim on the anchor of the retired KEEP row
   // below. Under a siege the town's own ground is curtailed too, and so are the houses that work its material (BR11), so the
   // besieged forge's share prints the siege's mark. Measured on the census: of the 720's 31 besieged towns 15 print the
   // Iron & Metalwork share marked "Curtailed by the siege." and 16 print no such share; of the 150's 30, 16 and 14. NONE
   // prints it bare (a bare one would be a fault to name, BR12).
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-city-0; it works no iron now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2s-under_siege-city-1', 'Iron & metalwork Metal is smelted or worked here.', 'Iron & metalwork Curtailed by the siege. Metal is smelted or worked here.'],
+  ['r2s-under_siege-city-1', 'Iron and metalwork Metal is smelted or worked here.', 'Iron and metalwork Curtailed by the siege. Metal is smelted or worked here.'],
 ]);
 /** [seed, the twin true in the state that made the unmarked row false] (red at the base by design) */
 const TWIN = /** @type {const} */ ([
   ...NOT.map(([seed, , instead]) => [seed, instead]),
-  ['r2r-hamlet-0', 'Toll revenue Stopped by the siege.'], // a share the siege closes prints no description: the mark alone
+  ['r2s-under_siege-town-19', 'Toll revenue Stopped by the siege.'], // a share the siege closes prints no description: the mark alone
   ['r2s-under_siege-town-1', 'The descriptions here are of ordinary times. What the siege touches is marked.'],
   ['r2r-town-37', 'The descriptions here are of ordinary times. What the outbreak touches is marked.'],
   ['r2s-famine-hamlet-0', 'The descriptions here are of ordinary times. What the famine touches is marked.'],
@@ -97,7 +98,7 @@ const KEEP = /** @type {const} */ ([
   // material. Its true claim is pinned on the same anchor among the NOT rows above; the same line keeps its KEEP row in a
   // state that cuts no supply and stops no forge: r2r-city-31, no crisis, its iron its own (none bought in).
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-city-31; it works no iron now; the lowest of the family with no crisis and its iron its own: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-city-4', 'Iron & metalwork Metal is smelted or worked here.'],
+  ['r2r-city-4', 'Iron and metalwork Metal is smelted or worked here.'],
   ['r2r-town-37', 'Guild fees Licence fees paid once a year, and fines for breaking guild rules.'],
   // re-keyed by identity (TAIL-CLOSE-DISPLAY-1): the same claim in a famine hamlet that still holds the rents row (TAIL-DEFECON-2
   // df2fa5ca: r2s-famine-hamlet-0's own-fields share is "Harvest" now, the rents row only where a lord's steward or reeve stands)

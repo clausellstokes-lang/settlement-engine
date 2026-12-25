@@ -63,8 +63,9 @@ describe('the first entry', () => {
       nearbyResourcesRandom: false, nearbyResources: ['iron_deposits', 'grain_fields'], nearbyResourcesState: { iron_deposits: 'abundant' }, selectedStressesRandom: false, selectedStresses: ['under_siege'] } });
     const said = Object.fromEntries(lines.filter((l) => l.label).map((l) => [l.label, l.now]));
     expect(said).toMatchObject({ Name: 'Ash', Size: 'Town', 'Trade route': expect.any(String), Terrain: expect.any(String), 'Cultural tradition': 'Mixed', Age: expect.stringContaining('300'),
-      'Regional threat': expect.any(String), 'Magic in the world': 'No', Economy: expect.stringContaining('(90)'), 'Nearby resources': expect.stringContaining('(abundant)'), Crises: expect.any(String), Neighbour: 'Dunmere' });
-    expect(said, 'magic that is not in the world has no slider').not.toHaveProperty('Magic');
+      'Regional threat': expect.any(String), 'Magic': 'No', Economy: expect.stringContaining('(90)'), 'Nearby resources': expect.stringContaining('(abundant)'), Crises: expect.any(String), Neighbour: 'Dunmere' });
+    // the choice and its slider are both named "Magic" (the owner, 2026-12-25): one row alone says "Magic", and it is the choice's "No" (held above)
+    expect(lines.filter((l) => l.label === 'Magic'), 'magic that is not there has no slider').toHaveLength(1);
     expect(JSON.stringify(lines)).not.toMatch(/undefined|_|null/);
   });
 

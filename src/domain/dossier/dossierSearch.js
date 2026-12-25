@@ -43,7 +43,7 @@ import { buildDossierEntityIndex, neighbourIdFor, slugifyEntity } from './entity
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
 import { collectPlotHooks } from './plotHooks.js';
 import { toPublicSafe } from '../display/publicSafe.js';
-import { institutionDisplayName, nameMarkPrinted, earlierPrintedNames } from '../display/institutionDisplayName.js'; import { houseNameShownIn } from '../display/churchLinesElsewhere.js'; // U1b (3)
+import { institutionDisplayName, nameMarkPrinted, earlierPrintedNames } from '../display/institutionDisplayName.js'; import { churchLineShown, houseNameShownIn } from '../display/churchLinesElsewhere.js'; // U1b (3)
 import { resourceDisplayName } from '../display/resourceDisplayName.js';
 import { relationshipsDeskLists } from '../display/stateProse/relationshipsDeskRead.js';
 import { shownTraditionsOf, descriptionSetOf } from '../traditions/shownTraditions.js';
@@ -249,7 +249,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       text: [
         npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npcOnImportsOf(view, npc).structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? toldTrait(npc, t.value) : '')),
-        ...(dmFieldsSearchable ? [npcOnImportsOf(view, npc).activeConstraint, toldTrait(npc, asRecord(npcGoalShownOf(view, npc).goal)?.short), textsOf(npcGoalShownOf(view, npc).goal).map((t) => toldTrait(npc, t))] : []), // FAITH-CURE D-3b
+        ...(dmFieldsSearchable ? [churchLineShown(npcOnImportsOf(view, npc).activeConstraint, /** @type {never} */ (view)), toldTrait(npc, asRecord(npcGoalShownOf(view, npc).goal)?.short), textsOf(npcGoalShownOf(view, npc).goal).map((t) => toldTrait(npc, t))] : []), // FAITH-CURE D-3b
       ],
       kinds: [npc.title, officeAsHeld(npc), npc.role],
       prominence: dmFieldsSearchable ? rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power) : 0, // no page prints either to a reader, so their order tells neither
@@ -278,7 +278,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'institution', key: `institution:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [nameMarkPrinted(houseNameShownIn(inst, /** @type {never} */ (source))), institutionDisplayName(inst), inst.name, ...earlierPrintedNames(asText(inst.name))], // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as printed first
-      text: [tokenWords(inst.category), toldOf(inst, 'desc'), ...services.flatMap((s) => [institutionDisplayName(s.name), s.desc])], // a service's own name, no house's (NAMES BUILD 5)
+      text: [tokenWords(inst.category), toldOf(inst, 'desc'), ...services.flatMap((s) => [institutionDisplayName(s.name), serviceLinePrinted(String(s.desc ?? ''))])], // a service's own name, no house's (NAMES BUILD 5)
       kinds: [tokenWords(inst.category)],
       prominence: isLiveInstitution(inst) ? services.length : -1,
       raw: inst, meta: {},
@@ -294,7 +294,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
 
       type: 'service', key: `service:${category}:${i}`, tab: 'services', id: null,
       names: [institutionDisplayName(name), name], // a service's own name, no house's (NAMES BUILD 5)
-      text: row ? [row.desc, houseNameShownIn(row.institution, /** @type {never} */ (source)), institutionDisplayName(row.institution)] : [], // the host house, its name as printed first (NAMES BUILD 5, unit 2)
+      text: row ? [serviceLinePrinted(String(row.desc ?? '')), houseNameShownIn(row.institution, /** @type {never} */ (source)), institutionDisplayName(row.institution)] : [], // the host house, its name as printed first (NAMES BUILD 5, unit 2)
       prominence: 0,
       raw: svc, meta: { category, host: row ? asText(row.institution).toLowerCase() : name.toLowerCase() },
     });
@@ -698,3 +698,4 @@ function toldTrait(npc, value) {
   if (value === asRecord(npc.goal)?.short) return toldOf(npc.goal, 'short');
   return value === asRecord(npc.secret)?.what ? toldOf(npc.secret, 'what') : value;
 }
+import { serviceLinePrinted } from '../display/serviceLinePrinted.js'; // a service is found by the words its line prints

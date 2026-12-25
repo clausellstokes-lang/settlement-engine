@@ -156,7 +156,7 @@ describe('(c) the credits row', () => {
   test('names the balance and routes to pricing', () => {
     const { plate, calls } = renderPlate({ creditBalance: 12 });
     fireEvent.click(plate);
-    const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 12 credits left' });
+    const credits = screen.getByRole('menuitem', { name: 'Plan and credits, 12 credits left' });
     expect(credits.textContent).toContain('12 credits');
     fireEvent.click(credits);
     expect(calls.onManageSubscription).toHaveBeenCalledTimes(1);
@@ -167,13 +167,13 @@ describe('(c) the credits row', () => {
   test('a balance of one is singular', () => {
     const { plate } = renderPlate({ creditBalance: 1 });
     fireEvent.click(plate);
-    const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 1 credit left' });
+    const credits = screen.getByRole('menuitem', { name: 'Plan and credits, 1 credit left' });
     expect(credits.textContent).toContain('1 credit');
     expectAbsentWithAnchor(credits.textContent, '1 credits', '1 credit', 'RULED-9 AM6: the row prints its balance, in the singular');
   });
 });
 
-describe('(c) where "Plan & credits" goes', () => {
+describe('(c) where "Plan and credits" goes', () => {
   test('the site opens the account\'s own section Subscription; "Upgrade" stays with Pricing', async () => {
     const { readFileSync } = await import('node:fs');
     const app = readFileSync('src/App.jsx', 'utf8');
@@ -216,7 +216,7 @@ describe('(d) Upgrade: free tier only, and launch-locked', () => {
     const { plate } = renderPlate({ showUpgrade: false });
     fireEvent.click(plate);
     const names = rowNames();
-    expect(names).toEqual(['Account', 'Messages', 'Plan & credits, 7 credits left']); // FIXES 2, census row iii-52 (Z-24 point 7): the spoken name holds the printed balance
+    expect(names).toEqual(['Account', 'Messages', 'Plan and credits, 7 credits left']); // FIXES 2, census row iii-52 (Z-24 point 7): the spoken name holds the printed balance
   });
 });
 
@@ -304,7 +304,7 @@ describe('(f) the menu-button keys', () => {
     expect(focused()).toBe(`Upgrade${AVAILABLE_AT_LAUNCH}`);
     expect(document.activeElement.getAttribute('aria-disabled')).toBe('true');
     fireEvent.keyDown(menu, { key: 'ArrowUp' });
-    expect(focused()).toBe('Plan & credits, 7 credits left'); // FIXES 2, census row iii-52 (Z-24 point 7): the spoken name holds the printed balance
+    expect(focused()).toBe('Plan and credits, 7 credits left'); // FIXES 2, census row iii-52 (Z-24 point 7): the spoken name holds the printed balance
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
     expect(focused()).toBe('Admin panel');

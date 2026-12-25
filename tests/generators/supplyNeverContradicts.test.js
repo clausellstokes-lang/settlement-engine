@@ -74,14 +74,14 @@ describe('what is said of a good', () => {
     }), 'an entry that contradicts itself');
     expect(seen).toBeGreaterThan(20);
   });
-  it('a quarry on used-up ground that the place has stone without bears no mark, and the resources still say it is worked out', async () => {
+  it('a quarry on used-up ground has nothing to sell though the place has stone without it, as the resources say (the slips list, 282)', async () => {
     const town = await forgedTown('r2r-city-1-used-up-quarry', { settType: 'city', tradeRouteAccess: 'road', selectedStresses: [], nearbyResourcesRandom: false, nearbyResources: ['stone_quarry', 'grain_fields'] });
     const quarry = { name: 'Stone quarry', catalogId: 'stone_quarry', category: 'Economy', status: 'active' };
     const record = { ...town, institutions: [...town.institutions.filter((/** @type {any} */ h) => !/quarry|mine|mason/i.test(h.name)), quarry],
       config: { ...town.config, nearbyResources: ['stone_quarry', 'grain_fields'], nearbyResourcesDepleted: ['stone_quarry'] },
       economicState: { ...town.economicState, supplyMarks: [], activeChains: town.economicState.activeChains.filter((/** @type {any} */ c) => c.resourceKey !== 'stone_quarry') } };
     expect([...housesOnSpentGround(record).keys(), sourceGround(record, quarry)]).toEqual(['Stone quarry', 'Stone quarry']);
-    expect(supplyOfHouse(record, 'Stone quarry')).toBeNull();
+    expect(supplyOfHouse(record, 'Stone quarry')).toMatchObject({ state: 'stopped', words: 'Stopped for lack of stone' });
     expect(resourceGapLines(record).map(({ impact }) => impact.toLowerCase())).toContain(`${houseWords(quarry, record)} is worked out.`.toLowerCase());
     expect(tradeAtWorkOf(record, 'cut stone')).toBe(false);
   });

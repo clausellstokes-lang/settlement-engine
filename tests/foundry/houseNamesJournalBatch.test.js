@@ -81,7 +81,7 @@ const sitesOf = (pages) => {
     'the crisis page\'s levers': linesUnder(crisis, 'What it turns on'),
     'a notable NPC\'s house': npcHouses,
     'the institutions page\'s rows': institutions,
-    'the defence page\'s armed forces': linesUnder(defence, 'Armed forces & fortifications'),
+    'the defence page\'s armed forces': linesUnder(defence, 'Armed forces and fortifications'),
     'the defence page\'s criminal operations': linesUnder(defence, 'Criminal institutions'),
   };
 };

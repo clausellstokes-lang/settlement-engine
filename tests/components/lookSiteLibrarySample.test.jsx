@@ -28,7 +28,7 @@ const css = (prop, value) => { const el = document.createElement('div'); el.styl
 describe('the Library\'s sample card: the mark a word, the stripe gone, the hairline kept', () => {
   for (const sample of SAMPLE_SETTLEMENTS) {
     test(sample.name, () => {
-      const { container } = render(<SampleCard sample={sample} onFork={() => {}} forking={false} />);
+      const { container } = render(<SampleCard sample={sample} />);
       // RE-AIMED BY STRICT F 1 (row 26; W1): the card's own "Sample" mark is gone, said once by the group's label above
       // the samples (the test below); the card's name stands, so the absence is of the mark and not of the card.
       expect(screen.getByRole('heading', { name: sample.name })).toBeTruthy();
@@ -47,7 +47,8 @@ describe('the Library\'s sample card: the mark a word, the stripe gone, the hair
       expect(screen.getByRole('heading', { name: sample.name })).toBeTruthy();
       // RE-AIMED BY STRICT F 1 (row 30): the act is Create's; since 2026-12-25 it is a visit (the owner).
       // This render is a visitor's: every sample is open to one, the city too (RE-AIMED 2026-12-25, the owner; it was refused from 2026-12-22).
-      expect(screen.getByRole('button', { name: `Visit ${sample.name}` })).toBeTruthy();
+      // A link since SAMPLE WORDS I (2026-12-25): it leads to the sample's page in the Gallery; was a press that forged.
+      expect(screen.getByRole('link', { name: `Visit ${sample.name}` })).toBeTruthy();
       // RE-AIMED BY LIBRARY SHEET 1 (unit 4, L-T; the chair's order of 01:07 UTC on 2026-12-16): the tags are one line of
       // plain words parted by a dot, as the Gallery's line of tags; every word kept, no box and no capitals by style.
       const line = screen.getByTestId('sample-tags');
@@ -65,7 +66,7 @@ describe('the Library\'s sample card: the mark a word, the stripe gone, the hair
 // no border, no rounded corner, spaced capitals, its weight and ink as the label has stood (no ink moved by the pass).
 describe('the Library\'s samples: one mark over the group, a word in the kit\'s capitals', () => {
   test('the label', () => {
-    render(<SampleDashboard onFork={() => {}} forkingId={null} tier="free" />);
+    render(<SampleDashboard tier="free" />);
     const mark = screen.getByText('Samples');
     expect(mark.style.background, 'no fill').toBe('');
     expect(mark.style.border, 'no border').toBe('');

@@ -1,0 +1,1360 @@
+{
+  "pool": {
+    "id": "castWants.CRISIS_CAST_WANTS",
+    "file": "src/domain/crisis/castWants.js",
+    "drawKind": "H",
+    "drawSite": "castWants.js castWantOf: pickRendezvous over the lines castWantAdmits lets stand (person, crisis and role; no rng draw)",
+    "colour": false,
+    "crisisScoped": false,
+    "keyDeclares": {},
+    "lines": 168,
+    "declaring": 0,
+    "note": "Keyed by <crisis>.<role>: a line is reached only by a person whom that crisis has cast in that role, so an active crisis is guaranteed by the call site (as tonightSheet.CAST_WANTS). A line that needs a fact of the place is asked for it by castWantAdmits beside the table. Every line stands twice in the extract, by its own id and by its text."
+  },
+  "rows": [
+    {
+      "id": "famine.voice#0.id",
+      "text": "famine.voice.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "famine.voice#0.text",
+      "text": "sell what is left of the stores slowly, and only to those who can pay.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "famine.voice#1.id",
+      "text": "famine.voice.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "famine.voice#1.text",
+      "text": "keep the stores from being taken by force.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "famine.voice#2.id",
+      "text": "famine.voice.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "famine.voice#2.text",
+      "text": "be thanked for feeding people, and be paid for it as well.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "mass_migration.voice#0.id",
+      "text": "mass_migration.voice.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "mass_migration.voice#0.text",
+      "text": "find the newcomers work and a roof before people here lose patience.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "mass_migration.voice#1.id",
+      "text": "mass_migration.voice.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "mass_migration.voice#1.text",
+      "text": "be given a say in what happens to the newcomers.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "mass_migration.voice#2.id",
+      "text": "mass_migration.voice.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "mass_migration.voice#2.text",
+      "text": "keep the newcomers out of trouble until people here are used to them.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "leaving.voice#0.id",
+      "text": "leaving.voice.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "leaving.voice#0.text",
+      "text": "see that everyone who wants to go can leave safely, with what they own.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "leaving.voice#1.id",
+      "text": "leaving.voice.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "leaving.voice#1.text",
+      "text": "leave before they are made to stay.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "leaving.voice#2.id",
+      "text": "leaving.voice.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "leaving.voice#2.text",
+      "text": "hear those in charge say openly why so many are leaving.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.brunt#0.id",
+      "text": "monster_pressure.brunt.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.brunt#0.text",
+      "text": "bring {people} through the raids alive.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.brunt#1.id",
+      "text": "monster_pressure.brunt.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.brunt#1.text",
+      "text": "never let {people} stand guard alone.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.brunt#2.id",
+      "text": "monster_pressure.brunt.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.brunt#2.text",
+      "text": "hold {people} together through the raids, and remember who helped.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.exploiter#0.id",
+      "text": "monster_pressure.exploiter.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.exploiter#0.text",
+      "text": "be paid for protection by people too afraid to refuse.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.exploiter#1.id",
+      "text": "monster_pressure.exploiter.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.exploiter#1.text",
+      "text": "buy cheaply from people the raids have frightened into leaving.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.exploiter#2.id",
+      "text": "monster_pressure.exploiter.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "monster_pressure.exploiter#2.text",
+      "text": "get rich on the raids and let nobody know how.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.voice#0.id",
+      "text": "politically_fractured.voice.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.voice#0.text",
+      "text": "be treated as an equal by whoever ends up in the seat.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.voice#1.id",
+      "text": "politically_fractured.voice.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.voice#1.text",
+      "text": "keep their own side together until the others come to terms.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.voice#2.id",
+      "text": "politically_fractured.voice.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.voice#2.text",
+      "text": "see an agreement signed that their own side can live with.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.target#0.id",
+      "text": "politically_fractured.target.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.target#0.text",
+      "text": "win one side over before they all turn on the seat.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.target#1.id",
+      "text": "politically_fractured.target.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.target#1.text",
+      "text": "be accepted as the rightful ruler by enough people to govern.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.target#2.id",
+      "text": "politically_fractured.target.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "politically_fractured.target#2.text",
+      "text": "keep the others talking until they are too tired to fight.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "succession_void.voice#0.id",
+      "text": "succession_void.voice.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "succession_void.voice#0.text",
+      "text": "be named to the seat before anyone looks too closely at the claim.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "succession_void.voice#1.id",
+      "text": "succession_void.voice.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "succession_void.voice#1.text",
+      "text": "win over enough people to take the seat without a fight.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "succession_void.voice#2.id",
+      "text": "succession_void.voice.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "succession_void.voice#2.text",
+      "text": "get the claim put in writing, where nobody can argue with it.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.leader#0.id",
+      "text": "insurgency.leader.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.leader#0.text",
+      "text": "win over enough people that the seat has to give way.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.leader#1.id",
+      "text": "insurgency.leader.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.leader#1.text",
+      "text": "see the seat change hands without bloodshed.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.leader#2.id",
+      "text": "insurgency.leader.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.leader#2.text",
+      "text": "make whoever holds the seat answer to the people here.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.leader#3.id",
+      "text": "insurgency.leader.4",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.leader#3.text",
+      "text": "win a say for people who have never had one.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.target#0.id",
+      "text": "insurgency.target.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.target#0.text",
+      "text": "keep the seat until this is over, and remember who stood by them.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.target#1.id",
+      "text": "insurgency.target.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.target#1.text",
+      "text": "learn who is behind the unrest.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.target#2.id",
+      "text": "insurgency.target.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "insurgency.target#2.text",
+      "text": "give way just enough to stay in the seat.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.leader#0.id",
+      "text": "slave_revolt.leader.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.leader#0.text",
+      "text": "see every one of their people free, and safe from being taken back.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.leader#1.id",
+      "text": "slave_revolt.leader.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.leader#1.text",
+      "text": "win freedom in writing, so that no later ruler can take it back.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.leader#2.id",
+      "text": "slave_revolt.leader.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.leader#2.text",
+      "text": "hold the revolt together until the other side agrees to talk.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.target#0.id",
+      "text": "slave_revolt.target.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.target#0.text",
+      "text": "end the revolt before word of it spreads.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.target#1.id",
+      "text": "slave_revolt.target.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.target#1.text",
+      "text": "find out who helped the revolt begin.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.target#2.id",
+      "text": "slave_revolt.target.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "slave_revolt.target#2.text",
+      "text": "talk to the rebels in secret.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.voice#0.id",
+      "text": "religious_conversion.voice.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.voice#0.text",
+      "text": "win over whoever holds the seat, because the rest will follow.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.voice#1.id",
+      "text": "religious_conversion.voice.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.voice#1.text",
+      "text": "preach in the open without being driven out.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.voice#2.id",
+      "text": "religious_conversion.voice.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.voice#2.text",
+      "text": "bring over one more household before the season ends.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.target#0.id",
+      "text": "religious_conversion.target.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.target#0.text",
+      "text": "keep the two sides from coming to blows.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.target#1.id",
+      "text": "religious_conversion.target.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.target#1.text",
+      "text": "hold on to the seat until this is over.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.target#2.id",
+      "text": "religious_conversion.target.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "religious_conversion.target#2.text",
+      "text": "give both sides just enough to stay in the seat.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.voice#0.id",
+      "text": "recently_betrayed.voice.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.voice#0.text",
+      "text": "name whoever sold the place out, no matter who it turns out to be.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.voice#1.id",
+      "text": "recently_betrayed.voice.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.voice#1.text",
+      "text": "find proof before the one responsible learns how close the inquiry is.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.voice#2.id",
+      "text": "recently_betrayed.voice.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.voice#2.text",
+      "text": "finish the inquiry without accusing the wrong person.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.target#0.id",
+      "text": "recently_betrayed.target.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.target#0.text",
+      "text": "find out what was sold, and to whom, before the buyer uses it.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.target#1.id",
+      "text": "recently_betrayed.target.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.target#1.text",
+      "text": "learn who else knew about the betrayal.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.target#2.id",
+      "text": "recently_betrayed.target.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "recently_betrayed.target#2.text",
+      "text": "be trusted again by the people here.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.agent#0.id",
+      "text": "infiltrated.agent.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.agent#0.text",
+      "text": "be trusted here a little longer.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.agent#1.id",
+      "text": "infiltrated.agent.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.agent#1.text",
+      "text": "find out what they were sent to find out, and leave unnoticed.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.agent#2.id",
+      "text": "infiltrated.agent.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.agent#2.text",
+      "text": "find one more person here who can be bought.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.instigator#0.id",
+      "text": "infiltrated.instigator.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.instigator#0.text",
+      "text": "keep people from asking who is really deciding things.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.instigator#1.id",
+      "text": "infiltrated.instigator.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.instigator#1.text",
+      "text": "get friends of the outsiders into every post worth having.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.instigator#2.id",
+      "text": "infiltrated.instigator.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.instigator#2.text",
+      "text": "use what the outsiders know to come out ahead of the seat.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.collaborator#0.id",
+      "text": "infiltrated.collaborator.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.collaborator#0.text",
+      "text": "be paid for what they tell the outsiders, and never be asked about it.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.collaborator#1.id",
+      "text": "infiltrated.collaborator.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.collaborator#1.text",
+      "text": "be out of it before anyone works out who has been talking.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.collaborator#2.id",
+      "text": "infiltrated.collaborator.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "infiltrated.collaborator#2.text",
+      "text": "learn who the outsiders really are before helping them again.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "under_siege.treater#0.id",
+      "text": "under_siege.treater.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "under_siege.treater#0.text",
+      "text": "agree on terms with the besiegers before the food runs out.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "under_siege.treater#1.id",
+      "text": "under_siege.treater.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "under_siege.treater#1.text",
+      "text": "find out what the besiegers would accept, without being called a traitor.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "under_siege.treater#2.id",
+      "text": "under_siege.treater.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "under_siege.treater#2.text",
+      "text": "save as much as they can if the place has to give in.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "under_siege.profiteer#0.id",
+      "text": "under_siege.profiteer.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "under_siege.profiteer#0.text",
+      "text": "sell what they have stored while nobody can bring in more.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "under_siege.profiteer#1.id",
+      "text": "under_siege.profiteer.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "under_siege.profiteer#1.text",
+      "text": "be a good deal richer when the {noun} is over.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.face#0.id",
+      "text": "occupied.face.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.face#0.text",
+      "text": "keep the place quiet and its taxes coming in, without sending for more soldiers.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.face#1.id",
+      "text": "occupied.face.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.face#1.text",
+      "text": "learn who is working against the {noun} before they find more friends here.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.face#2.id",
+      "text": "occupied.face.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.face#2.text",
+      "text": "win over someone people here trust, so that fewer orders need force behind them.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.collaborator#0.id",
+      "text": "occupied.collaborator.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.collaborator#0.text",
+      "text": "stay useful to the occupiers without the neighbours finding out.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.collaborator#1.id",
+      "text": "occupied.collaborator.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.collaborator#1.text",
+      "text": "be safe whichever way the {noun} ends.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.collaborator#2.id",
+      "text": "occupied.collaborator.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.collaborator#2.text",
+      "text": "get a post from the occupiers that will outlast them.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.profiteer#0.id",
+      "text": "occupied.profiteer.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.profiteer#0.text",
+      "text": "sell the occupiers what they need, and never say for how much.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.profiteer#1.id",
+      "text": "occupied.profiteer.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "occupied.profiteer#1.text",
+      "text": "buy up what the {noun} forces others to sell.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "wartime.voice#0.id",
+      "text": "wartime.voice.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "wartime.voice#0.text",
+      "text": "bring an offer of peace to someone who can accept it.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "wartime.voice#1.id",
+      "text": "wartime.voice.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "wartime.voice#1.text",
+      "text": "argue for peace without being called a traitor.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "wartime.voice#2.id",
+      "text": "wartime.voice.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "wartime.voice#2.text",
+      "text": "see the {noun} end before it reaches their own door.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "wartime.profiteer#0.id",
+      "text": "wartime.profiteer.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "wartime.profiteer#0.text",
+      "text": "sell to the army, and be paid before the {noun} ends.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "wartime.profiteer#1.id",
+      "text": "wartime.profiteer.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "wartime.profiteer#1.text",
+      "text": "make money out of the {noun} without anyone asking how.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.treater#0.id",
+      "text": "indebted.treater.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.treater#0.text",
+      "text": "win more time from the creditor, and pledge nothing the place needs to live.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.treater#1.id",
+      "text": "indebted.treater.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.treater#1.text",
+      "text": "agree with the creditor on a sum that can really be paid.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.treater#2.id",
+      "text": "indebted.treater.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.treater#2.text",
+      "text": "settle the debt before the creditor names a price nobody here will accept.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.voice#0.id",
+      "text": "indebted.voice.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.voice#0.text",
+      "text": "take back what they were sent for, and be gone before it comes to blows.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.voice#1.id",
+      "text": "indebted.voice.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.voice#1.text",
+      "text": "find out what this place is keeping from the creditor.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.voice#2.id",
+      "text": "indebted.voice.3",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.voice#2.text",
+      "text": "leave with what the creditor is owed, without a fight if possible.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.profiteer#0.id",
+      "text": "indebted.profiteer.1",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.profiteer#0.text",
+      "text": "buy cheaply what others must sell to pay the debt.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.profiteer#1.id",
+      "text": "indebted.profiteer.2",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    },
+    {
+      "id": "indebted.profiteer#1.text",
+      "text": "lend to those the debt has left short, on terms that will cost them dearly.",
+      "needs": [],
+      "excludes": [],
+      "crisis": [],
+      "colour": false
+    }
+  ]
+}

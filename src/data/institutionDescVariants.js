@@ -27,8 +27,8 @@
  */
 const PAIRS = [
   [
-    "Every household works just enough land to stay alive.",
-    "Each family tills a small holding, all of it for the table.",
+    "Every household works its own land, and eats from it first.",
+    "Each family tills a small holding, and fills its own table first.",
   ],
   [
     "A shared cellar where the thorp keeps grain, roots, and preserved food in case a harvest fails.",
@@ -693,8 +693,8 @@ const PAIRS = [
     "Bread baked for sale, with the guild setting the price.",
   ],
   [
-    "Charcoal furnaces reduce raw ore to refined metal. The mine sends its ore here, and the smithy buys the metal.",
-    "Takes crude ore from the mine and refines it over charcoal fire into metal the smith can work.",
+    "Charcoal furnaces reduce raw ore to refined metal, and the smithy buys the metal.",
+    "Takes crude ore and refines it over charcoal fire into metal the smith can work.",
   ],
   [
     "Candles from tallow and beeswax, and soap and rope besides from much the same stock. Without it there is no light.",
@@ -2090,15 +2090,15 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
   ]),
   "A covered fish market under the market wardens. Whenever fish can be had, the morning's catch or the week's salted barrels are sold by weight and inspected for rot.": Object.freeze([
     Object.freeze({ text: "A covered fish market under the market wardens. Whenever fish can be had, the morning's catch or the week's salted barrels are sold by weight and inspected for rot.", needs: Object.freeze(["navigable","market"]) }),
-    Object.freeze({ text: "A covered fish market under the market wardens. Salted, smoked and dried fish come in by cart whenever fish can be had, sold by weight and inspected for rot.", twinOf: "A covered fish market under the market wardens. Whenever fish can be had, the morning's catch or the week's salted barrels are sold by weight and inspected for rot.", needs: Object.freeze(["market"]), excludes: Object.freeze(["navigable"]) }),
+    Object.freeze({ text: "A covered fish market under the market wardens. Salted, smoked and dried fish are sold by weight whenever fish can be had, and inspected for rot.", twinOf: "A covered fish market under the market wardens. Whenever fish can be had, the morning's catch or the week's salted barrels are sold by weight and inspected for rot.", needs: Object.freeze(["market"]), excludes: Object.freeze(["navigable"]) }),
   ]),
   "Covered stalls under the wardens' eye, selling the morning's catch or the week's salted barrels by weight whenever fish can be had, each checked for rot.": Object.freeze([
     Object.freeze({ text: "Covered stalls under the wardens' eye, selling the morning's catch or the week's salted barrels by weight whenever fish can be had, each checked for rot.", needs: Object.freeze(["navigable","market"]) }),
-    Object.freeze({ text: "Covered stalls under the wardens' eye, selling salt fish and dried fish carted in by the barrel whenever fish can be had, each checked for rot.", twinOf: "Covered stalls under the wardens' eye, selling the morning's catch or the week's salted barrels by weight whenever fish can be had, each checked for rot.", needs: Object.freeze(["market"]), excludes: Object.freeze(["navigable"]) }),
+    Object.freeze({ text: "Covered stalls under the wardens' eye, selling salt fish and dried fish by the barrel whenever fish can be had, each checked for rot.", twinOf: "Covered stalls under the wardens' eye, selling the morning's catch or the week's salted barrels by weight whenever fish can be had, each checked for rot.", needs: Object.freeze(["market"]), excludes: Object.freeze(["navigable"]) }),
   ]),
   "The market wardens keep a roofed fish market where, whenever fish can be had, fresh catch and salted barrels are weighed out and inspected before sale.": Object.freeze([
     Object.freeze({ text: "The market wardens keep a roofed fish market where, whenever fish can be had, fresh catch and salted barrels are weighed out and inspected before sale.", needs: Object.freeze(["navigable","market"]) }),
-    Object.freeze({ text: "The market wardens keep a roofed fish market where, whenever fish can be had, carted barrels of salt fish are weighed out and inspected before sale.", twinOf: "The market wardens keep a roofed fish market where, whenever fish can be had, fresh catch and salted barrels are weighed out and inspected before sale.", needs: Object.freeze(["market"]), excludes: Object.freeze(["navigable"]) }),
+    Object.freeze({ text: "The market wardens keep a roofed fish market where, whenever fish can be had, barrels of salt fish are weighed out and inspected before sale.", twinOf: "The market wardens keep a roofed fish market where, whenever fish can be had, fresh catch and salted barrels are weighed out and inspected before sale.", needs: Object.freeze(["market"]), excludes: Object.freeze(["navigable"]) }),
   ]),
   // W2-FIX-DATA-4 (2026-11-13; REVIEW-W2A-3 #502, #508): the river's boatyard and ferry stand in coastal ports with no river (the catalogue admits them by a port route); each text that names the river declares it, and its twin speaks of the water. VETOABLE wording (the owner's).
   "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. The builders know how to make a shallow, flexible hull with parts that can be replaced.": Object.freeze([
@@ -2130,13 +2130,13 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
   // house). Each text declares both houses; its twin names neither. The catalogue's own text ("The industrial intermediate
   // between mine and smithy") is not keyed here: its literal would be a new `house: mine` line (PARKED, HANDBACK-11).
   // VETOABLE wording (the owner's).
-  "Charcoal furnaces reduce raw ore to refined metal. The mine sends its ore here, and the smithy buys the metal.": Object.freeze([
-    Object.freeze({ text: "Charcoal furnaces reduce raw ore to refined metal. The mine sends its ore here, and the smithy buys the metal.", needs: Object.freeze(["institution: mine", "institution: smith"]) }),
-    Object.freeze({ text: "Charcoal furnaces for reducing raw ore to refined metal whenever ore can be had, cast in bars for whoever will buy them.", twinOf: "Charcoal furnaces reduce raw ore to refined metal. The mine sends its ore here, and the smithy buys the metal." }),
+  "Charcoal furnaces reduce raw ore to refined metal, and the smithy buys the metal.": Object.freeze([
+    Object.freeze({ text: "Charcoal furnaces reduce raw ore to refined metal, and the smithy buys the metal.", needs: Object.freeze(["institution: smith"]) }),
+    Object.freeze({ text: "Charcoal furnaces for reducing raw ore to refined metal whenever ore can be had, cast in bars for whoever will buy them.", twinOf: "Charcoal furnaces reduce raw ore to refined metal, and the smithy buys the metal." }),
   ]),
-  "Takes crude ore from the mine and refines it over charcoal fire into metal the smith can work.": Object.freeze([
-    Object.freeze({ text: "Takes crude ore from the mine and refines it over charcoal fire into metal the smith can work.", needs: Object.freeze(["institution: mine", "institution: smith"]) }),
-    Object.freeze({ text: "Refines crude ore into workable metal over charcoal fire whenever ore can be had, and sells it on by the bar.", twinOf: "Takes crude ore from the mine and refines it over charcoal fire into metal the smith can work." }),
+  "Takes crude ore and refines it over charcoal fire into metal the smith can work.": Object.freeze([
+    Object.freeze({ text: "Takes crude ore and refines it over charcoal fire into metal the smith can work.", needs: Object.freeze(["institution: smith"]) }),
+    Object.freeze({ text: "Refines crude ore into workable metal over charcoal fire whenever ore can be had, and sells it on by the bar.", twinOf: "Takes crude ore and refines it over charcoal fire into metal the smith can work." }),
   ]),
   // W2-FIX-DATA-5 (2026-11-13; REVIEW-W2A-3 #973, #238; the cell of ROUND-3-CUT-INCREMENT ww-494): the Annual fair's merchants
   // and the toll bridge's steady fees under a siege that cuts every road. Each text declares the siege off; its twin says

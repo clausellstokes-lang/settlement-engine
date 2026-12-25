@@ -239,14 +239,14 @@ describe('the hour\'s limit is said as the limit', () => {
     fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Hi' } });
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'There' } });
     fireEvent.click(screen.getByRole('button', { name: 'Create ticket' }));
-    expect((await screen.findByRole('alert')).textContent).toBe('Your ticket was not created: too many messages this hour. Try again later.');
+    expect((await screen.findByRole('alert')).textContent).toBe('Your ticket was not created: too many messages this hour. Try again in an hour.');
     unmount();
     limited('reply_ticket');
     render(<Section />);
     fireEvent.click(await screen.findByText('My town vanished'));
     fireEvent.change(await screen.findByLabelText('Your reply'), { target: { value: 'Hello' } });
     fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
-    expect((await screen.findByRole('alert')).textContent).toBe('Your reply was not sent: too many messages this hour. Try again later.');
+    expect((await screen.findByRole('alert')).textContent).toBe('Your reply was not sent: too many messages this hour. Try again in an hour.');
   });
 });
 

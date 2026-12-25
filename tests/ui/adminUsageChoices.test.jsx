@@ -177,7 +177,7 @@ describe('"Balance"', () => {
   test('a table for each field in its order, the values from low to high, with their share', async () => {
     answers = { ...ANSWERS, balance: STANDS };
     await open('Balance');
-    expect(screen.getByTestId('usage-tab-balance').textContent).toMatch(/^How the settlements people forge and change turn out\. Each forging and each Save on a “Change” page counts once under every heading\. A forging from a sample is counted on Overview, not here\./);
+    expect(screen.getByTestId('usage-tab-balance').textContent).toMatch(/^How the settlements people forge and change turn out\. Each forging and each Save on a “Change” page counts once under every heading\./); // RE-AIMED 2026-12-25 (SAMPLE WORDS I9): the sentence on forgings from a sample left with them
     expect(screen.getAllByRole('table').map((t) => t.getAttribute('aria-label'))).toEqual(['Share of prices above the usual', 'Its people’s unity', 'Conflicts between powers']);
     expect(cells('Share of prices above the usual')).toEqual([['Under 10%', '2', '25%'], ['Half or more', '5', '63%'], ['Other', '1', '13%']]);
     expect(cells('Its people’s unity')).toEqual([['Loses by it', '5', '63%'], ['Gains by it', '3', '38%']]);

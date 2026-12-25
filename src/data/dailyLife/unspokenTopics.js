@@ -112,7 +112,7 @@ export const UNSPOKEN_TOPICS = Object.freeze({
     { id: 'W2', text: 'Whether prices are about to fall is argued in private, never in front of buyers.', needs: ['market'] },
   ]),
   'wound.trade_collapse': frozen([
-    { id: 'W0', text: 'Strangers are not told much about what has become of the trade the place was built on.', needs: [] },
+    { id: 'W0', text: 'Strangers are not told that people here fear for the trade.', needs: [] },
     { id: 'W1', text: 'Nobody here likes to talk about the trade the place has lived by, or how it has fared.', needs: [] },
   ]),
   'wound.great_fire': frozen([

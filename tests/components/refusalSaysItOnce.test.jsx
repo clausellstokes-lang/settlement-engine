@@ -141,19 +141,15 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('F12 — one click raises exactly one notice', () => {
-  test('forking the city card says it ONCE, on the strip that was clicked', async () => {
+  // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was "forking the city card says it ONCE, on the strip that was clicked"; a visit forges nothing now.
+  test('visiting the city sample raises none, on either surface', async () => {
+    window.scrollTo = () => {};
     useStore.setState((s) => { s.generateSettlement = refusesWith(REFUSAL_REASONS.TIER, CITY_VARS); });
     await renderCreateLandingPair();
-    fireEvent.click(await screen.findByRole('button', { name: /^Visit Black Crag/i })); // the CITY card, by name (the owner's 2026-10-30 reorder moved it to the third slot)
-
-    const alerts = await screen.findAllByRole('alert');
-    expect(alerts, 'one refusal was announced by more than one surface').toHaveLength(1);
-    // …and it is the STRIP's, not the hero's: the notice sits inside the section the
-    // reader clicked in, which is the whole content of "where the reader clicked".
-    expect(
-      screen.getByRole('region', { name: /founding worlds/i }).contains(alerts[0]),
-      'the one surviving notice is not on the surface that raised it',
-    ).toBe(true);
+    fireEvent.click(await screen.findByRole('link', { name: /^Visit Black Crag/i })); // the CITY card, by name (the owner's 2026-10-30 reorder moved it to the third slot)
+    expect(window.location.pathname).toBe('/gallery/black-crag');
+    expect(useStore.getState().generateSettlement).not.toHaveBeenCalled();
+    expect(screen.queryAllByRole('alert')).toHaveLength(0); // anchored: the press moved the page, two lines above
   });
 
   test('the hero still says its OWN refusal, and still says it once', async () => {
@@ -180,12 +176,12 @@ describe('F12 — one click raises exactly one notice', () => {
       });
     });
     await renderCreateLandingPair();
-    fireEvent.click(await screen.findByRole('button', { name: /^Visit Black Crag/i })); // the CITY card, by name (the owner's 2026-10-30 reorder moved it to the third slot)
+    fireEvent.click(screen.getByRole('button', { name: /forge a /i }));
 
     expect(
       (await screen.findAllByRole('alert')).length,
-      'an unkeyed record stopped reaching the surfaces that always rendered it',
-    ).toBe(2);
+      'an unkeyed record stopped reaching the surface that always rendered it',
+    ).toBe(1); // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): was 2; the sample strip forges nothing and says no refusal
   });
 });
 

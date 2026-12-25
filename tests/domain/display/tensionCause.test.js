@@ -15,6 +15,7 @@ import { pickVariant } from '../../../src/kernel/proseHash.js';
 import { TENSION_CAUSES } from '../../../src/data/tensionCauses.js';
 import { TENSION_CAUSE_HOLDS } from '../../../src/domain/display/tensionCauseHolds.js';
 import { POWER_SLOT, tensionCauseSentenceOf } from '../../../src/domain/display/tensionCause.js';
+import { pricedText } from '../../../src/domain/display/priceLines.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { declarationAdmits, declarationOf } from '../../../src/domain/facts/factVocabulary.js';
 import { solePowerNameOf } from '../../../src/data/tensionSidePower.js';
@@ -47,7 +48,8 @@ const expectedOf = (record, kind) => {
   const tier = r1.length ? r1 : held.filter((c) => c.rank === 2);
   const name = String(record?.name ?? '');
   const cause = tier.length ? pickVariant(tier, `${name}::held::${kind}`) : undefined;
-  const text = /** @type {any} */ (pickVariant(cause ? cause.wordings : table.plain, `${name}::cause::${kind}`)).text;
+  // RE-AIMED 2026-12-25: the line as stored -> on the settlement's own prices, by b6e5e3277 (a stored sentence that states a price)
+  const text = pricedText(/** @type {any} */ (pickVariant(cause ? cause.wordings : table.plain, `${name}::cause::${kind}`)).text, record);
   return { cause: cause ? cause.id : 'plain', sentence: cause?.power ? text.split('{power}').join(solePowerNameOf(record, cause.power, text.startsWith('{power}'))) : text };
 };
 
@@ -110,7 +112,7 @@ describe('a kind with no table', () => {
       for (const t of record.history?.currentTensions || []) {
         const s = tensionCauseSentenceOf(record, t);
         if (!Object.hasOwn(TENSION_CAUSES, t.type)) { expect(s, `${seed} ${t.type}`).toBeNull(); continue; }
-        const own = [...TENSION_CAUSES[t.type].causes.flatMap((c) => c.wordings), ...TENSION_CAUSES[t.type].plain, /** @type {any} */ (TENSION_CAUSES[t.type]).withoutItsHouse].filter(Boolean).map((l) => l.text);
+        const own = [...TENSION_CAUSES[t.type].causes.flatMap((c) => c.wordings), ...TENSION_CAUSES[t.type].plain, /** @type {any} */ (TENSION_CAUSES[t.type]).withoutItsHouse].filter(Boolean).map((l) => pricedText(l.text, record));
         expect(own.some((w) => w === s || (w.includes('{power}') && new RegExp(`^${w.split('{power}').map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.+')}$`).test(String(s)))), `${seed} ${t.type}: ${s}`).toBe(true);
       }
     });
@@ -252,7 +254,8 @@ describe('force_unpaid_or_cut holds on its served arms alone (CAUSES-PARITY B)',
     // lowest r2r town with payCut and a crime wave is town-18, and its only r2s cities or metropolises with them are these two
     // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): town-18 and infiltrated-metropolis-3 hold no unpaid watch beside a crime wave now; the lowest of each family that does:
     // r2r-town-0 and r2s-infiltrated-metropolis-5 (the plan read at twice its size: the same seeds, further along)
-    const WANT = ['r2r-town-0', 'r2s-recently_betrayed-metropolis-3', 'r2s-infiltrated-metropolis-5'];
+    // RE-KEYED 2026-12-25: r2s-infiltrated-metropolis-5 -> -47, the lowest of its family with an unpaid watch beside a crime wave; the plan is read further along; the forge was changed on purpose since and the towns moved
+    const WANT = ['r2r-town-0', 'r2s-recently_betrayed-metropolis-3', 'r2s-infiltrated-metropolis-47'];
     /** @type {Array<[string, any]>} */ let faults = [];
     beforeAll(async () => {
       const { generateSettlementPipeline } = await import('../../../src/generators/generateSettlementPipeline.js');
@@ -260,7 +263,7 @@ describe('force_unpaid_or_cut holds on its served arms alone (CAUSES-PARITY B)',
       const { DEFAULT_CONFIG } = await import('../../../src/store/configSlice.js');
       const { censusPlan, configOf } = await import('../../components/pageCensusWalk.shared.mjs');
       await loadGenerationLawPayloads();
-      faults = censusPlan('r2', 2).filter((r) => WANT.includes(r.seed)).map((row) => /** @type {[string, any]} */ ([row.seed,
+      faults = censusPlan('r2', 12).filter((r) => WANT.includes(r.seed)).map((row) => /** @type {[string, any]} */ ([row.seed,
         generateSettlementPipeline(configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed: row.seed, customContent: {} })]));
     }, 120000);
     it('each is reborn with payCut on the owner record, and its crime_wave sentence is the same on plain toPublicSafe', () => {

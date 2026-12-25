@@ -101,13 +101,13 @@
 .sg .sg-prose ul { margin: 0 0 var(--space-4); padding-left: var(--space-6); font-size: 1em; line-height: 1.5; }
 .sg .sg-prose li { margin: var(--space-1) 0 0; }
 .sg .sg-prose li:first-child { margin-top: 0; }
-.sg a:not(.sg-btn), .sg a:not(.sg-btn):visited {   /* links: the body's ink, underlined (OC 4) */
+.sg a:not(.sg-btn, .sf-btn), .sg a:not(.sg-btn, .sf-btn):visited {   /* links: the body's ink, underlined (OC 4) */
   color: var(--oc-ink-body);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
 }
-.sg a:not(.sg-btn):hover { color: var(--oc-ink-deepest); }
+.sg a:not(.sg-btn, .sf-btn):hover { color: var(--oc-ink-deepest); }
 
 /* ------------------------------------------------------------------ 4. RULE AND SECTION HEAD */
 .sg .sg-rule { border: 0; border-top: 1px solid var(--oc-ink-hairline); margin: var(--space-8) 0 var(--space-6); height: 0; }

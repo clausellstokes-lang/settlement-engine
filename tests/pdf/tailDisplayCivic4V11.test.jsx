@@ -40,12 +40,13 @@ beforeAll(async () => {
 
 describe('V11: the exports name a nearby resource by the catalogue\'s label', () => {
   test('r2r-city-20: the journal prints "Mountain pass", never "Defended Pass"', () => {
-    const row = journal.split('\n').find((l) => /Nearby resources/.test(l)) || '';
+    const row = journal.split('\n').find((l) => /^- \*\*Available:/.test(l)) || ''; // RE-AIMED 2026-12-25: "Nearby resources" -> "Abundant", "Available" and "Depleted", the page's own three states, by b4233b9ec0
     expectAbsentWithAnchor(row, 'Defended pass', 'Mountain pass'); // row 631: one capital
     expectAbsentWithAnchor(row, 'Defended Pass', 'Mountain pass');
   });
   test('kept: the journal still prints its nearby-resources row', () => {
-    expect(journal).toMatch(/Nearby resources/);
+    expect(journal).toMatch(/^- \*\*Available:\*\* \S/m); // RE-AIMED 2026-12-25: as above, by b4233b9ec0
+    expect(journal).toMatch(/^- \*\*Depleted:\*\* \S/m);
   });
   test('the PDF\'s nearby tags read the same table', () => {
     const src = readFileSync(join(ROOT, 'src/pdf/sections/ResourcesProduction.jsx'), 'utf8');

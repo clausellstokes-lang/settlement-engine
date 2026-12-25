@@ -51,7 +51,7 @@
 .lk-db__choice .lk-verb[aria-pressed='true'], .lk-db__choice .lk-verb[aria-pressed='true'] .lk-verb__text { color: var(--lk-db-gold); text-decoration: none; }
 /* A GALLERY VISITOR'S BAR, ITS MAKER (GALLERY VISITOR 1, unit (53)): at the bar's right end, "by", the maker's public name in the
    bar's gold serif and the picture after it; the day, the views and the comments beneath, at the same right edge. */
-.lk-db__side { flex: none; align-self: center; display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; }
+.lk-db__side { flex: none; max-width: 100%; align-self: center; display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; }
 .lk-db__side .lk-db__end { align-self: flex-end; justify-content: flex-end; }
 .lk-db__maker { display: flex; align-items: center; gap: 0.5rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
 .lk-db__makername { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-gold); overflow-wrap: anywhere; }

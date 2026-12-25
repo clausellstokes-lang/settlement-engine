@@ -405,7 +405,8 @@ function romanName(row, input, standing, tier, rows) {
       if ([...taken].some((n) => n.endsWith(pair.toLowerCase()) || (g.woman && n === hers))) held.add(pair);
     }
     const seatKey = String(input.id);
-    const seat = input.seat || seatsFor(input.culture, [seatKey], rows, held, input.birth).get(seatKey) || `${p.great[0].family} ${p.great[0].branch}`;
+    const twin = female && p.great.some((x) => `${x.family} ${x.branch}` === input.seat && taken.has(`${feminine(x.family)}${x.woman ? ` ${x.woman}` : ''}`.toLowerCase())) && held.add(String(input.seat)); // 2026-12-25: a woman's pair is her whole name, so a handed one another woman bears is passed over
+    const seat = (!twin && input.seat) || seatsFor(input.culture, [seatKey], rows, held, input.birth).get(seatKey) || `${p.great[0].family} ${p.great[0].branch}`;
     const g = p.great.find((x) => `${x.family} ${x.branch}` === seat) || p.great[0];
     if (female) return { name: `${feminine(g.family)}${g.woman ? ` ${g.woman}` : ''}`, form };
     return { name: marked(`${pickAt(p.forenames, at('forename'))} ${seat}`), form };

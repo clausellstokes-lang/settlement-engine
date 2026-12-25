@@ -25,7 +25,7 @@ import { dealRareSecrets } from './people/rareSecrets.js'; // SECRETS-1: the ver
 import { generateConflicts, genRelNarrative } from './powerGenerator.js';
 import { carryBornQuarrels, placesForChoice } from './power/conflicts.js';
 import { generateHistory } from './historyGenerator.js';
-import { enrichNpcCoherence, withHallCapture } from './narrativeGenerator.js'; // MERGE-CAR: CENSUS-4 R12's fitFactionRoster retired (the chair's SC-1 ruling: superseded by construction — memberships born by rank)
+import { enrichNpcCoherence, settlePressureToLegitimacy, withHallCapture } from './narrativeGenerator.js'; // MERGE-CAR: CENSUS-4 R12's fitFactionRoster retired (the chair's SC-1 ruling: superseded by construction — memberships born by rank)
 import { enrichHistoryCoherence } from './narrative/historyCoherence.js';
 import { withCustomContent } from '../lib/dependencyEngine.js';
 // THE whole-word substitution, shared with the faction-rename convergence. The
@@ -228,6 +228,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   settleTroubleHooksToRecord(finalCtx.settlement); // a trouble's hooks on the final list of powers
   settleSeatHolderToRecord(finalCtx.settlement); // SEAT-10 U6 (E65): the holder known only on the final record (R2) holds the office in its rows; before withConflictRelations reads them
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement = settleRulerPlace(finalCtx.settlement, PLACE_SEAMS); settleSeatWhyToRecord(finalCtx.settlement); // the seat's reason on the finished list; POWER LAW (unit 3; the chair's rulings of 15:14 and 15:34 UTC on 2026-12-20): after the last write of a share, before the relation rows are read; with its tail (point 4 (b))
+  settlePressureToLegitimacy(finalCtx.settlement); // the pressure line on the legitimacy as it stands now
   // TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
   const conflictBefore = finalCtx.settlement?.powerStructure?.recentConflict;
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = powersAtTheEnd(finalCtx.settlement, { held: Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure') }); // and the grid's law: every tie, the word for stability and the levy's sentence on the finished record (power/tiesToday.js)

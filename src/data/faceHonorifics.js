@@ -276,6 +276,7 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
   }),
   latin: Object.freeze({
     "the lord": [{ male: "Dominus", female: "Domina" }],
+    "the alewife": ["Wine Seller"], // the house prints "Wine house" (houseNamesByCulture.js; slip 45 of 2026-12-25)
     "the high priest": ["Pontifex"],
     "the watch captain": ["Tribune"],
     "the watch commander": ["Prefect"],
@@ -361,6 +362,7 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the mayor": ["Archon"],
     "the commander": ["Strategos"],
     "the high priest": ["Hierophant"],
+    "the alewife": ["Wine Seller"], // as in latin
   }),
 });
 

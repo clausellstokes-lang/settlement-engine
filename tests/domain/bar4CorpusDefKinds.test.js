@@ -47,7 +47,8 @@ const CENSUS = [
 const READ = [
   // RE-AIMED 2026-12-23 (3f08e515fe: the past): was bar0-hamlet-calm-rand-23, which holds no live threat now; the lowest of its family that does
   { seed: 'bar0-hamlet-calm-rand-2', row: 'C18744', kind: 'D1', d: { blockId: 'DS-DEF-11', poolKey: 'UNWALLED-SMALL', vid: 4 } },
-  { seed: 'bar0-village-calm-rand-23', row: 'C45642', kind: 'D1', d: { blockId: 'DS-DEF-11', poolKey: 'UNWALLED-SMALL', vid: 4 } },
+  // RE-KEYED 2026-12-25: rand-23 -> rand-62, why: 23 holds no live threat now; the lowest of its family that does
+  { seed: 'bar0-village-calm-rand-62', row: 'C45642', kind: 'D1', d: { blockId: 'DS-DEF-11', poolKey: 'UNWALLED-SMALL', vid: 4 } },
   { seed: 'bar0-town-calm-rand-22', row: 'C36862', kind: 'D2', d: { blockId: 'DS-DEF-9', poolKey: 'magicDependency false', vid: 2 } },
   { seed: 'bar0-metropolis-calm-rand-23', row: 'C31074', kind: 'D2', d: { blockId: 'DS-DEF-9', poolKey: 'magicDependency true, with a NAMED dependent chain', vid: 2 } },
   { seed: 'bar0-town-occupied-rand-21', row: 'C40032', kind: 'D3', d: { blockId: 'DS-DEF-5', poolKey: 'watch PRESENT', vid: 3 } },

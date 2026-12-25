@@ -21,9 +21,7 @@ export const SEARCH_PAGE = Object.freeze({
   showAll: 'Show all {count}',
   gallery: 'Search the Gallery for “{words}”',
   none: 'Nothing here matches “{words}”.',
-  support: 'Ask Support',
-  /** While a sample settlement opens, as its button says elsewhere. */
-  opening: 'Opening…',
+  askHelp: 'Ask Support',
   unread: 'Your settlements did not load, so they are not searched.',
   spokenOne: '1 result',
   spokenMany: '{count} results',
@@ -45,7 +43,7 @@ export const pageLines = Object.freeze({
 export const accountLines = Object.freeze({
   profile: 'Your public name, your picture and your display name.',
   ai: 'Your own AI key, for the Surveyor.',
-  data: 'What we record, and how to delete your work or your account.',
+  data: 'What is recorded about you, and how to delete your work or your account.',
   messages: 'What other people and SettlementForge write to you.',
   preferences: 'The side the bookmark is on, and the email about new features.',
   security: 'Your password, your recovery questions and where you are signed in.',

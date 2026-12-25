@@ -32,7 +32,7 @@ function cfgFor(seed) {
     selectedStressesRandom: false, selectedStresses: m[3] === 'calm' ? [] : m[3].split('+'), _randomizePriorities: true });
 }
 /** The houses kept out by the form's own setting, by seed. @type {Record<string, Record<string, { allow: boolean }>>} */
-const HOUSES_OUT = { 'rr2s-city-wartime-rand-4': { 'city::Crafts::Blacksmiths (3-10)': { allow: false } } };
+const HOUSES_OUT = { 'rr2s-city-wartime-rand-22': { 'city::Crafts::Blacksmiths (3-10)': { allow: false } } };
 const birth = (seed) => generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
 const lines = (s) => (s.economicState?.incomeSources || []).map((e) => e.desc);
 
@@ -41,7 +41,8 @@ describe('the reader\'s towns: the cured line does not print', () => {
     ['rr2s-town-under_siege-rand-1', ALCHEMY_TRADE_LINE, REMEDIES_SHORT_LINE], // #439: an apothecary, the herbs short, a siege
     ['rr2s-town-under_siege-rand-1', LOCAL_COAL_SOLD_LINE, null], // #501: nothing sold out by road under a siege
     ['rr2s-town-under_siege-rand-1', GRAIN_BOUGHT_LINE, null], // #438: nothing bought in under a siege
-    ['rr2s-town-under_siege-rand-1', WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE], // #437: no fullers, and no cloth sold across the region
+    // RE-KEYED 2026-12-25: rand-1 -> 51 (51 53 of 150): the cloth trade of 1 is short of its wares, and the line says so (the goods account of 2026-12-24 (ab02afaf09, 1a13ff4fbe, c2b45fb3c5))
+    ['rr2s-town-under_siege-rand-51', WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE], // #437: no fullers, and no cloth sold across the region
     // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
     // rr2s-hamlet-calm-rand-1 -> -18 (its town holds a smith today and rightly says so), the lowest of its family with no smithy and the iron row taken off
     ['rr2s-hamlet-calm-rand-18', IRON_IMPORTED_LINE, null, 'Iron & Metalwork'], // #145: no smithy, no iron brought in
@@ -49,7 +50,8 @@ describe('the reader\'s towns: the cured line does not print', () => {
     // re-keyed by identity (PORTS 1, 2026-12-22): #621's town, port-1, now holds fishing grounds and a fish market; port-2 has no fishing house
     ['rr2s-town-indebted-port-2', FISH_EXPORT_LINE, null, /^Fish & /], // #621: no fishing house
     ['rr2s-city-under_siege+famine-rand-1', FISH_EXPORT_LINE, null, /^Fish & /], // #910: no fishing house, and a siege
-    ['rr2s-city-under_siege+famine-rand-1', ALCHEMY_TRADE_LINE, ALCHEMY_UNDER_SIEGE_LINE], // an alchemist, under a siege
+    // RE-KEYED 2026-12-25: rand-1 -> 0 (0 3 6 of 150): the herbs of 1 run short now, and the line says so (the goods account of 2026-12-24 (ab02afaf09, 1a13ff4fbe, c2b45fb3c5))
+    ['rr2s-city-under_siege+famine-rand-0', ALCHEMY_TRADE_LINE, ALCHEMY_UNDER_SIEGE_LINE], // an alchemist, under a siege
     // BAR7-ECON item 1 (2026-11-17), re-keyed BY IDENTITY, the same town and the same cured line: this metropolis's iron and
     // smelting chains are impaired (anchored below), so its true twin is now the impaired chain's arm, METAL_SHORT_LINE, and
     // no longer "Metal is smelted or worked here." (the cloth line's arm, written for metal)
@@ -59,11 +61,14 @@ describe('the reader\'s towns: the cured line does not print', () => {
     // directly." is cured to the plain line (its smelting chain vulnerable, not impaired)
     // RE-KEYED 2026-12-23 (RUN 15, the cause above): a smithy stands in every city and town of the family that works its own ore (none in 400 of six of its
     // crises), so the house is kept out by the form's own setting (HOUSES_OUT): rr2s-city-wartime-rand-1 -> -4, the lowest that then holds the case
-    ['rr2s-city-wartime-rand-4', LOCAL_ORE_LINE, METAL_WORKED_LINE],
+    // RE-KEYED 2026-12-25: -4 -> -22, the smelting of 4 is impaired today; the lowest that holds the case with its smelter and its metalworkers both running (22 39 48 of 120)
+    ['rr2s-city-wartime-rand-22', LOCAL_ORE_LINE, METAL_WORKED_LINE],
     ['rww-metropolis-wartime-1', TITHES_RENTS_LINE, TITHES_RENTS_PLAIN_LINE], // #ww-414: the third source does not dominate
   ];
-  test('the re-key\'s anchor (BAR7-ECON, 2026-11-17): #1301\'s metropolis holds its iron chain impaired', () => {
-    expect((birth('rr2s-metropolis-wartime-rand-1').economicState.activeChains || []).filter((c) => c.chainId === 'iron').map((c) => c.status)).toEqual(['impaired']);
+  // RE-AIMED 2026-12-25: a line of supply is no longer impaired for want of what the place buys (ab02afaf09): its iron chain runs on the ore it buys, and the other chain the metal line
+  // reads (`incomeLineSiblings.js :: METAL_CHAINS`), its smelting, stands impaired for want of coal and ore
+  test('the re-key\'s anchor (BAR7-ECON, 2026-11-17): #1301\'s metropolis holds its smelting chain impaired', () => {
+    expect((birth('rr2s-metropolis-wartime-rand-1').economicState.activeChains || []).filter((c) => c.chainId === 'smelting').map((c) => c.status)).toEqual(['impaired']);
   });
   test("each reader's town: the cured line does not print, and its twin or the silent row does", () => {
     for (const [seed, cured, twin, gone] of ROWS) {

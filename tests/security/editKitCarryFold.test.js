@@ -2,9 +2,9 @@
  * editKitCarryFold.test.js (security, by guarantee; EDIT KIT 3, K6.1 point 2 with the chair's ruling of 22:04 UTC, (c)): THE
  * FOLD'S FIFTH HOME. When a town's people or history are regenerated, what the maker hid stays hidden, and what the maker showed
  * or wrote passes to no other thing. Driven through the STORE against the REAL pipeline, as the pins' remap is
- * (tests/store/pinnedNpcRegenRemap.test.js, whose fixture this borrows: under its pinned mint the authored innkeeper moves).
+ * (tests/store/pinnedNpcRegenRemap.test.js, whose fixture this borrows: under its pinned mint an authored person moves).
  */
-import { describe, test, expect, beforeEach, vi } from 'vitest';
+import { describe, test, expect, beforeAll, beforeEach, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
@@ -38,15 +38,28 @@ const trues = (o) => Object.entries(o || {}).filter(([k, e]) => k !== '$veil' &&
 
 let store;
 let town;
-beforeEach(async () => {
+/** The birth and its kept person's place in the list: the lowest pins-store-regen-# of twelve, and in it the first person from the third on, whom the pinned mint moves.
+ * RE-KEYED 2026-12-25: pins-store-regen-19's twelfth person -> this search (today pins-store-regen-0's eleventh, the abbess, from the friary to the hospital): the
+ * goals and the ties follow the final places since 2026-12-24, the lists stand in another order, and no twelfth person of the first eighty births moves. */
+let found = null;
+beforeAll(async () => {
+  const { generateSettlementPipeline, regenNPCsPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+  for (let n = 0; n < 12 && !found; n += 1) {
+    const born = reloaded(generateSettlementPipeline(CFG, null, { seed: `pins-store-regen-${n}`, customContent: {} }));
+    for (let k = 2; k < born.npcs.length && !found; k += 1) {
+      const held = reloaded(born);
+      held.npcs[k]._authored = true;
+      const after = regenNPCsPipeline(held, held.config, { seed: 'pins-regen-remap-fixed' }).npcs.find((c) => c.name === held.npcs[k].name);
+      if (after && galleryMemberKey(after) !== galleryMemberKey(held.npcs[k])) found = { born, k };
+    }
+  }
+}, 180_000);
+beforeEach(() => {
   vi.clearAllMocks();
   store = makeStore();
-  const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
-  // RE-KEYED 2026-12-23 from pins-store-regen-5 (3d53e4737e, what stands where, re-dealt the houses: its kept person stays at their place) to the
-  // lowest pins-store-regen-# whose twelfth person moves under the pinned mint
-  town = reloaded(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-19', customContent: {} }));
-  expect(town.npcs.length, 'premise: a twelfth person stands').toBeGreaterThan(11);
-  town.npcs[11]._authored = true;
+  expect(found, 'premise: a kept person whom the pinned mint moves').toBeTruthy();
+  town = reloaded(found.born);
+  town.npcs[found.k]._authored = true;
 }, 90_000);
 
 function seat(overrides) {
@@ -59,7 +72,7 @@ const row = () => store.getState().savedSettlements.find((s) => s.id === SAVE_ID
 
 describe('the people regenerated: the fold carries the share\'s hides and showings', () => {
   test('a kept person who moves is hidden after, and the old place too; a showing follows them; a showing on a replaced person is gone', async () => {
-    const keeper = galleryMemberKey(town.npcs[11]);
+    const keeper = galleryMemberKey(town.npcs[found.k]);
     const other = galleryMemberKey(town.npcs[0]);
     const third = galleryMemberKey(town.npcs[1]);
     expect(new Set([keeper, other, third]).size).toBe(3);
@@ -78,7 +91,7 @@ describe('the people regenerated: the fold carries the share\'s hides and showin
 
     await store.getState().regenSection('npcs');
 
-    const survivor = store.getState().settlement.npcs.find((n) => n.name === town.npcs[11].name);
+    const survivor = store.getState().settlement.npcs.find((n) => n.name === town.npcs[found.k].name);
     const moved = galleryMemberKey(survivor);
     // NON-VACUITY: the keeper must inherit a different key
     expect(moved).not.toBe(keeper);

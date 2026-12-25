@@ -155,7 +155,7 @@ describe('Phase 7 — live chapter present + the *Axis-not-tier fix', () => {
   it('the rendered Faith & War chapter prints the live front, the deity, and its axes', () => {
     const vm = buildViewModel({ settlement: warTown, campaign: warCampaign });
     const texts = collectText(FaithWar({ settlement: warTown, vm })).join(' ');
-    expect(texts).toMatch(/Faith & war/);
+    expect(texts).toMatch(/Faith and war/);
     expect(texts).toMatch(/Maug/);
     expect(texts).toMatch(/major/i);    // rankAxis printed
     expect(texts).toMatch(/warlike/i);  // the derived temper printed (F7c)

@@ -6,7 +6,7 @@
  * own detector (`tests/helpers/pageLaws/law1Band.mjs :: law1cBand`, rule `1c-band/quiet`).
  *
  * The page the detector reads is rebuilt from the record as the tabs print it: the Foundations row
- * (`Law & order · <band>`, SubstrateTab.jsx through `foundationBandShown`) and the Overview's Safety tag
+ * (`Law and order · <band>`, SubstrateTab.jsx through `foundationBandShown`) and the Overview's Safety tag
  * (`labelBands.js :: safetyBandOf`). Births are the census's own (CENSUS-3 seedcfg.mjs: the r2r-, r2s- and bar0- arms).
  *   1. THE FOUR REAL ROWS of the wide read (bar0-hamlet-calm-rand-33, -36, bar0-thorp-calm-rand-32: Critical;
  *      bar0-hamlet-calm-rand-34: Collapsed) print "Strained"; each is the POSITIVE CONTROL: on the model's own band
@@ -59,7 +59,7 @@ const bandsOf = (s) => { const model = String(bandForVariable(s, 'law_order')); 
 /** The two printed facts the detector reads, rebuilt from the record. @param {any} s @param {string} band */
 const pageOf = (s, band) => {
   const label = s?.economicState?.safetyProfile?.safetyLabel;
-  return { 'Summary/Foundations': [`Law & order · ${cap(band)}`], 'Summary/Overview': ['Safety', String(safetyBandOf(label) ?? label)] };
+  return { 'Summary/Foundations': [`Law and order · ${cap(band)}`], 'Summary/Overview': ['Safety', String(safetyBandOf(label) ?? label)] };
 };
 const quietHits = (/** @type {string} */ seed, /** @type {string} */ band) => law1cBand({ record: town(seed), tabs: pageOf(town(seed), band), town: seed }).filter((x) => x.law === '1c-band/quiet');
 
@@ -93,7 +93,9 @@ const CONTROLS = /** @type {Array<[string, string, string]>} */ ([
   ['r2s-infiltrated-thorp-2', 'critical', 'a small place under a crisis (infiltrated), Safety Moderate, no office of the law'],
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-hamlet-54, whose model reads strained now; the lowest r2r-hamlet of the same band and word; none of 400 reads critical beside a crime wave and the word Dangerous
   ['r2r-hamlet-9', 'critical', 'a small place whose Safety word is Dangerous (no crime wave: crime alone), no office of the law'],
-  ['r2r-town-148@2', 'critical', 'a place that keeps a Town watch and a Courthouse, no crisis, Safety Moderate'],
+  // RE-KEYED 2026-12-25: town-148 under the seat law before -> town-17 with its order PLANTED at nothing (`noOrder`), why: no r2r-town of 300 that keeps both, in no crisis and Moderate, reads
+  // critical any longer, under that law or today's; the lowest r2r-town of that case that reads critical so planted and prints Moderate
+  ['r2r-town-17@no-order', 'critical', 'a place that keeps a Town watch and a Courthouse, no crisis, Safety Moderate'],
 ]);
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
@@ -107,8 +109,8 @@ describe('BAR5-BAND LB1: a quiet place without an office of the law prints its l
       expect(quietPlaceKeepsLaw(s), `${seed}: the floor stands`).toBe(true);
       expect(lawBandOf(s), `${seed}: the one home reads the floor`).toBe('strained');
       expect(b.shown, `${seed}: the row prints the floor`).toBe('strained');
-      expect(quietHits(seed, b.model).map((x) => x.line), `${seed}: POSITIVE CONTROL: the page at the base is the rule's instance`).toEqual([`Law & order · ${cap(model)}`]);
-      expect(quietHits(seed, b.shown).map((x) => x.line), `${seed}: the page at the tip prints "Law & order · Strained" and is no instance`).toEqual([]);
+      expect(quietHits(seed, b.model).map((x) => x.line), `${seed}: POSITIVE CONTROL: the page at the base is the rule's instance`).toEqual([`Law and order · ${cap(model)}`]);
+      expect(quietHits(seed, b.shown).map((x) => x.line), `${seed}: the page at the tip prints "Law and order · Strained" and is no instance`).toEqual([]);
     }), 'every row the strict second check let stand');
   });
 
@@ -136,15 +138,16 @@ describe('BAR5-BAND LB1: a quiet place without an office of the law prints its l
 });
 
 // WORDS-2, the tenth chair's RULING G9 (1) (E2's census #3+4): where the place's own crime makes it Unsafe (a plain stored
-// label below Moderate), "Law & order" does not read Adequate: the band is capped at `strained`, as under a crime wave.
+// label below Moderate), "Law and order" does not read Adequate: the band is capped at `strained`, as under a crime wave.
 // Red first by name on 0ec96f13d8: C dp-city-12, -140, -143 printed "Adequate" beside "Unsafe". The control, a rung set by a
 // crisis (C dp-city-34, "Volatile — Succession Crisis"), keeps its band.
 describe('G9 (1): the place\'s own crime caps the law\'s band', () => {
   const C = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
   // RE-AIMED 2026-12-23 (d2c40b09df: safe or dangerous): were C dp-city-12, -140 and -143, Moderate now; none of the C cities of 0 to 399 is plainly Unsafe, so the three
   // are the lowest cities of the file's own next family (its r2r-city) whose stored word is a plain "Unsafe" over a model's "adequate"
-  test('r2r-city-5, -11, -12: a plain "Unsafe", and the band is not above strained', () => {
-    for (const seed of ['r2r-city-5', 'r2r-city-11', 'r2r-city-12']) {
+  // RE-KEYED 2026-12-25: city-11 -> city-9, why: its own crime no longer makes 11 Unsafe; the three lowest again
+  test('r2r-city-5, -9, -12: a plain "Unsafe", and the band is not above strained', () => {
+    for (const seed of ['r2r-city-5', 'r2r-city-9', 'r2r-city-12']) {
       const s = town(seed);
       expect(ownCrimeUnsafe(s), seed).toBe(true);
       expect(bandForVariable(s, 'law_order'), `${seed}: the model's band is unchanged`).toBe('adequate');

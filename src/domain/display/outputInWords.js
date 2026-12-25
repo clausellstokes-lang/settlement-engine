@@ -34,7 +34,8 @@
  * WHAT IT SAYS (no figure out of 100, none of the model's working):
  *   "It gets about three quarters of what its work could yield."
  *   "It gets about half of what its work could yield, held back by having no market."
- *   "It gets all that its work could yield."
+ *   "The work done here earns nearly all that it should."
+ *   "The work done here earns all that it should."
  *   "It gets more than its work alone could yield."
  * Null where the record holds no figure or no dial (then the surface prints nothing in the figure's place).
  *
@@ -63,9 +64,6 @@ const FRACTIONS = Object.freeze(/** @type {ReadonlyArray<readonly [number, numbe
   [6, 5, 'more than'],
 ]));
 
-/** The rung at and above which no drag is named (the chair's ruling: the drag clause holds only below "nearly all"). */
-const NEARLY_ALL = FRACTIONS.findIndex((row) => row[2] === 'nearly all');
-
 /** @param {unknown} v @returns {number | null} */
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
@@ -92,10 +90,11 @@ export function outputReading(settlement) {
 export function outputInWords(settlement) {
   const r = outputReading(settlement);
   if (!r) return null;
-  if (r.words === 'all') return 'It gets all that its work could yield.';
+  if (r.words === 'all') return 'The work done here earns all that it should.';
   if (r.words === 'more than') return 'It gets more than its work alone could yield.';
+  // the reading weighs what holds the trade back, never the work that nobody does: at the top it speaks of the work that is done
+  if (r.words === 'nearly all') return 'The work done here earns nearly all that it should.';
   const plain = `It gets ${r.words} of what its work could yield.`;
-  if (FRACTIONS.findIndex((row) => row[2] === r.words) >= NEARLY_ALL) return plain;
   // the one drag, stated: declared, so it prints only where the market's own home holds no live market
   const [held] = filterDeclared([{ text: `It gets ${r.words} of what its work could yield, held back by having no market.`,
     excludes: ['market'] }], { facts: () => factsOf(settlement), poolId: 'outputInWords:noMarket', surface: 'economics', drawKind: 'A' });

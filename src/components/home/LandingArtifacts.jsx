@@ -10,15 +10,9 @@
  * active with the other tabs present but inert, a CSS fade on the brief's final
  * line (.sf-landing-prose-fade).
  *
- * ONE interactive artifact control (owner addition W-L2/5): the §02 "Forge this
- * exact town" button replays the fixture's recorded { seed, config } through the
- * SAME store forge action as every other generation, AS A CURATED FORK (the
- * chair's ruling of 2026-12-14), as its sister on the Guide does
- * (howto/ForgeExactDemo.jsx): it asks the sample fork's intent and says, from the
- * fixture's own recorded mode, that the frozen birth rolled its priorities, so
- * every reader, with an account or without, is handed the town the page shows.
- * Like every sample fork it is exempt from the daily count and passes the floor,
- * never the ceiling; a refusal is said under the button. All other chips remain
+ * ONE interactive artifact control (owner addition W-L2/5): the §02 card's "Visit
+ * Cnocby" leads to that very village's page in the Gallery (primitives/VisitSample.jsx;
+ * the owner's order of 2026-12-25), the same for everybody. All other chips remain
  * decorative spans (§3.8).
  *
  * Lives in the SAME lazy chunk as LandingBelowFold (its only importer) — the
@@ -46,10 +40,10 @@ import {
   SLATE_DEEP, RED, GREEN, AMBER, AMBER_DEEP,
   FS, SP, sans, serif_,
 } from '../theme.js';
-import { useStore } from '../../store/index.js'; import { askForWords, CNOCBY } from '../../lib/sampleWordsLoad.js';
+import { useStore } from '../../store/index.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
-import { raisedHere, REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../lib/refusalReasons.js';
-import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../lib/generationIntent.js';
+import VisitSample from '../primitives/VisitSample.jsx';
+import { REFUSAL_REASONS, refusalOf } from '../../lib/refusalReasons.js';
 import { trackLandingFixtureForge } from '../../lib/landingFunnelAnalytics.js';
 import { tl } from '../../copy/landing.js';
 import { fixture } from './landingFixture.js';
@@ -134,76 +128,11 @@ export function Chip({ rubric = false, children, style }) {
   return <span data-label-words="" style={{ ...LABEL_WORDS, ...(rubric ? { color: 'var(--oc-rubric)' } : null), ...style }}>{children}</span>;
 }
 
-// ── The one interactive artifact control: "Visit Cnocby" ─────────────
-// Replays fixture.forge.config + fixture.seed through the store's ONE forge
-// entry point, as a curated fork (the chair's ruling of 2026-12-14): the lane's
-// sample fork exemptions apply (no daily count, the floor passed, the ceiling
-// held), and the frozen birth's rolled priorities are rolled again, so the
-// output is the frozen artifact or the lane's refusal, said under the button.
-function ForgeExactButton({ onNavigate }) {
-  const generate = useStore(s => s.generateSettlement);
-  // ⛔ THE LANE REFUSES AND SAYS WHY (ODQ §934.24(c)). The hand-rolled cap pre-flight
-  // that used to sit in this handler navigated to /create with NOTHING said — one of
-  // four copies of the same silent refusal the 2026-09-19 walk found. The gate lives
-  // in the generation lane, which is where it was always enforced; this surface reads
-  // the reason it recorded and renders it where the reader clicked.
-  const lastRefusal = useStore(s => s.lastRefusal);
-  const clearRefusal = useStore(s => s.clearRefusal);
-  const [forging, setForging] = useState(false);
-
-  const forgeExact = async () => {
-    if (forging) return;
-    clearRefusal?.();
-    // W-DOC: the landing funnel LANDED — landing_funnel_used
-    // feature:'fixture_forge' via the SM-5-pattern lazy helper (the seed is the
-    // fixture's constant — provenance, not user data).
-    trackLandingFixtureForge({ seed: fixture.seed });
-    setForging(true); void askForWords(CNOCBY); // SAMPLE WORDS: what is written for it comes while it is forged
-    try {
-      // Replay EVERY recorded generation input as this one forge's argument, so the
-      // button's output can never disagree with the frozen artifact, and the reader's
-      // own form is neither read nor changed (MEND 2 (B)).
-      // `at` names WHERE the reader clicked (REVIEW-P F12): one store record was
-      // painted by every mount on the page, so one refusal was announced twice. The
-      // gate stamps this key; only this surface says what it raised.
-      // A CURATED FORK (the chair's ruling of 2026-12-14): the sample fork's intent, and the
-      // frozen birth's own recorded mode, so the replay rolls what the birth rolled.
-      const forged = await generate(fixture.seed, {
-        intent: GENERATION_INTENT_SAMPLE_FORK,
-        config: fixture.forge.config,
-        ...(fixture.forge.randomSliderMode === true ? { forkPriorities: FORK_PRIORITIES_ROLLED } : {}),
-        at: REFUSAL_SURFACES.LANDING_ARTIFACTS,
-      });
-      // ⛔ A REFUSAL NEVER NAVIGATES. The old `finally` navigated on EVERY path, so a
-      // refused or failed forge still threw the reader at /create with no settlement
-      // and no reason — which is indistinguishable, from the chair, from nothing
-      // happening at all.
-      if (!forged) { setForging(false); return; }
-      setForging(false);
-      onNavigate('generate');
-    } catch (e) {
-      console.error('[LandingArtifacts] fixture forge failed:', e);
-      setForging(false);
-    }
-  };
-
-  return (
-    // The control and its refusal are ONE block: the notice renders directly beneath
-    // the button the reader pressed, never on another page.
-    <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: SP.sm }}>
-      <Button variant="secondary" size="sm" style={{ fontSize: FS['14'] }} busy={forging} onClick={forgeExact}>
-        {tl('brief.visit', { name: fixture.town.name })}
-      </Button>
-      <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.LANDING_ARTIFACTS) ? lastRefusal : null} />
-    </span>
-  );
-}
-
 // ── 02 · Brief — the mini dossier, frozen real engine output ────────────────
 // The bar's spaced capitals (CURES LOOK 4, (h1)(b)): the size and terrain line and the population, on the dark.
 export const BAR_INK = 'var(--oc-btn-blotwash)'; // #E6DBC6
 const BAR_CAPS = { fontFamily: sans, fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: BAR_INK };
-export function MiniDossierCard({ onNavigate }) {
+export function MiniDossierCard() {
   const tabs = tl('brief.tabs') || [];
   const town = fixture.town;
   return (
@@ -257,7 +186,8 @@ export function MiniDossierCard({ onNavigate }) {
         </div>
         {/* The sample's dummy "Save to Library" and its note left it (CURES LOOK 4, (h1)(c)): its real control stays. */}
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginTop: SP.md, flexWrap: 'wrap' }}>
-          <ForgeExactButton onNavigate={onNavigate} />
+          {/* the landing's own count of the press stands (`fixture_forge`: "Visit Cnocby" was pressed, by the fixture's constant seed) */}
+          <VisitSample name={town.name} size="sm" style={{ fontSize: FS['14'] }} onVisit={() => trackLandingFixtureForge({ seed: fixture.seed })} />
         </div>
       </div>
     </div>
@@ -297,7 +227,7 @@ export function VoiceNarrateButton({ onNavigate }) {
 
   return (
     // The control and its refusal are ONE block — the notice renders directly beneath
-    // the button the reader pressed, never on another page (the ForgeExactButton idiom).
+    // the button the reader pressed, never on another page.
     <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: SP.sm }}>
       <Button variant="ai" style={{ fontSize: FS['14'] }} onClick={narrate}>{tl('voice.cta')}</Button>
       <RefusalNotice

@@ -62,7 +62,7 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
       const turn = await open(page, vp, '/settlements', ['save'], patch);
       await expect(page.getByRole('button', { name: /^Rename Ravens$/ }), 'positive control: a campaign stands').toBeVisible();
       await turn();
-      for (const [k, name] of [['Delete', /^Delete /], ['the name that opens it', /^Open /], ['Visit', /^Visit /]]) expect(await count(page, 'button', name), `${k} stays at ${vp.width}`).toBeGreaterThan(0);
+      for (const [k, name, n] of [['Delete', /^Delete /, 1], ['the name and "Visit"', /^Visit /, 2]]) expect(await count(page, 'button', name), `${k} stays at ${vp.width}`).toBeGreaterThanOrEqual(n);
       expect(await count(page, 'button', /^Actions for /), 'no menu on a line at any width').toBe(0);
       expect(await count(page, 'button', /^New campaign$/), `"New campaign" at ${vp.width}, by its switch`).toBe(NEW_CAMPAIGN_SHOWN && !phone(vp) ? 1 : 0);
       const changing = {

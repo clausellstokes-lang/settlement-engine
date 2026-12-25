@@ -187,7 +187,7 @@ function settlementJournal(entry, realmName) {
       const fname = f && (f.faction || f.name);
       lines.push(`- **${esc(fname)}**${f && f.desc ? `: ${esc(f.desc)}` : ''}`);
     }
-    pages.push(page('Power & Factions', joinLines(lines)));
+    pages.push(page('Power and Factions', joinLines(lines)));
   }
 
   // DM-only chapter: plot hooks (a player export carries none — see

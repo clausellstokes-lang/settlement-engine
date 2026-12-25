@@ -25,8 +25,9 @@ describe('the cold list\'s towns with crime and no thieves\' guild, born as the 
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   // At e969a75b7 the informant prints in the siege metropolis; the other two (#128, #720 on the reviewer's tree) are dealt
   // other secrets here, and stay guarded against the guild.
+  // RE-KEYED 2026-12-25: rw3-metropolis-under_siege-1 -> 0 (0 26 of 100), the forge moved on 2026-12-24 and 2026-12-25 and 1 holds a thieves' guild now; the lowest with none whose informant prints
   it('no secret names a thieves\' guild the town lacks (every row)', () => {
-    expectNoSeedFailures(collectSeedFailures([['rw3-metropolis-politically_fractured-1', false], ['rw3-metropolis-under_siege-1', true], ['rw3-city-wartime-1', false]], ([seed, informant]) => {
+    expectNoSeedFailures(collectSeedFailures([['rw3-metropolis-politically_fractured-1', false], ['rw3-metropolis-under_siege-0', true], ['rw3-city-wartime-1', false]], ([seed, informant]) => {
       const m = /** @type {RegExpMatchArray} */ (seed.match(/^rw3-(\w+)-([a-z_+]+)-\d+$/));
       const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} }));
       const signal = crimeSignalOf({ seats: s.powerStructure?.factions, estate: s.institutions });

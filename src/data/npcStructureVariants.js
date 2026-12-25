@@ -144,7 +144,7 @@ export const CONSTRAINT_VARIANTS = Object.freeze({
     Object.freeze({ text: 'Must deal with the guild on anything that touches prices or wages.', needs: ['guild'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Has no say over the church or its clergy, and can only ask.', needs: ['church'], excludes: ['crisis', 'ruler: priest'] }),
     Object.freeze({ text: 'Any new building or hire means asking the households for more coin.', needs: ['prosperity: moderate'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'There is coin to spare, but every new cost has to be argued for before those who pay it.', needs: ['prosperity: ≥ comfortable'], excludes: ['crisis'] }),
+    Object.freeze({ text: 'There is coin to spend, but every new cost has to be argued for before those who pay it.', needs: ['prosperity: ≥ comfortable'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Has few paid hands, so nothing large is done unless the neighbours are willing.', needs: ['militia'], excludes: ['crisis', 'paid watch', 'garrison', 'mercenary'] }),
     Object.freeze({ text: 'Must pay for every extra round the watch walks.', needs: ['paid watch', 'watch'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Rules by custom, and can only talk round a household that will not listen.', needs: ['ruler: elder', 'population: small'], excludes: ['crisis', 'court sits'] }),

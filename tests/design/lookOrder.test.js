@@ -86,17 +86,17 @@ describe('lookOrder: a list by group (E-73 point 2 (a), (c), (f))', () => {
   const list = [
     item('Wool trade', 'Trade & entrepôt'),
     item('Bread', 'Food security'),
-    item('Scriptorium', 'Knowledge & information'),
+    item('Scriptorium', 'Knowledge and information'),
     item('Grain import', 'Trade & entrepôt'),
-    item('Apothecary', 'Healing & medicine'),
+    item('Apothecary', 'Healing and medicine'),
     item('Cartwright', 'Service economy'),
     item('Ale', 'Food security'),
     item('Barber', 'Service economy'),
   ];
   const ruled = [
     ['Food security', ['Ale', 'Bread']],
-    ['Healing & medicine', ['Apothecary']],
-    ['Knowledge & information', ['Scriptorium']],
+    ['Healing and medicine', ['Apothecary']],
+    ['Knowledge and information', ['Scriptorium']],
     ['Service economy', ['Barber', 'Cartwright']],
     ['Trade & entrepôt', ['Grain import', 'Wool trade']],
   ];

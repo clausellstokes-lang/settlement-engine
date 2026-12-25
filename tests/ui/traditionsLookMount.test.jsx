@@ -77,7 +77,8 @@ describe('the Traditions tab in the kit\'s devices, on every face', () => {
       }
       expect(words.filter(Boolean), 'the watch\'s stars and vigil stand as the clerk\'s word; this town\'s names say every motif they have').toEqual(face === 'mirror' ? ['Stars · Vigil'] : []);
       expect(container.querySelectorAll('[aria-hidden="true"]'), 'no glyph stamp').toHaveLength(0);
-      expect(container.querySelectorAll('h2, h3, h4'), 'no head the old tab did not print as a head').toHaveLength(0);
+      // RE-AIMED (LAST LOOKS, point 7): the page begins with its one section heading, and has no other
+      expect([...container.querySelectorAll('h1, h2, h3, h4')].map((h) => `${h.tagName} ${h.textContent}`), 'its one heading').toEqual(['H2 Traditions']);
       expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
     });
   }
