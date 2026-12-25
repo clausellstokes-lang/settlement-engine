@@ -15,6 +15,7 @@
  */
 import { chainStandingOf, passingWaresShown } from './tradeListDisplay.js';
 import { chainCarrierOf } from '../facts/chainCarrier.js';
+import { chainHousesOf } from './chainHouses.js';
 import { passingTradeOf } from '../facts/passingHere.js';
 import { PASSING_TRADE } from '../../data/passingTrade.js';
 
@@ -77,7 +78,10 @@ export function incomeSharesOnPage(town, incomes, shareOf) {
   const own = new Map(shown.map((c) => [idOf(c), shareOf(c, incomes)]));
   const told = new Set(own.values()), standing = new Set(own.keys());
   /** @type {Map<string, S[]>} */ const taken = new Map();
-  const housesOf = (/** @type {ChainRow} */ c) => (Array.isArray(c.processingInstitutions) ? c.processingInstitutions : []).map((h) => String(h).toLowerCase().slice(0, 12));
+  // two chains share an institution where the roster gives both the same one, never where two names begin alike
+  const institutions = /** @type {{ institutions?: unknown } | null | undefined} */ (town)?.institutions;
+  const roster = (Array.isArray(institutions) ? institutions : []).map((i) => i?.name).filter(Boolean);
+  const housesOf = (/** @type {ChainRow} */ c) => chainHousesOf(Array.isArray(c.processingInstitutions) ? c.processingInstitutions : [], roster).map((h) => h.name);
   for (const gone of recorded(town).filter((c) => !standing.has(idOf(c)))) {
     const share = shareOf(gone, incomes);
     if (!share || told.has(share)) continue;
