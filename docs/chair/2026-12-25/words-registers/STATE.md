@@ -26,7 +26,8 @@ So 28 and 91 fresh lines stood before the pass; they are old, not the pass's.
     proves every row over the sources (the old words stood before, the new words stand at a923510b5d, one old row to one
     new row) and writes nothing if one row fails or if the count would grow.
   - CARRIED.tsv: 1276 rows by the pairs (the same slot of the diff), 72 read in the diff by hand, 23 reworded by an
-    earlier lane before the pass (the commit is named). 91 old and new sentences least like each other were read by eye.
+    earlier lane before the pass (the commit is named). The 44 pairs least like each other were read by eye; the rest
+    stand on their slot alone.
   - NAMED.tsv: 133 lines without a banked old form, each with why it may stand. None needed a new condition: each is bound to
     its house, title, crisis or key, or the walker's word is a false alarm. 91 of them stood before the pass.
   - Of the lines to look at first: the siege tension prints only in its `besieged` form; the siege goals only under
@@ -42,15 +43,21 @@ So 28 and 91 fresh lines stood before the pass; they are old, not the pass's.
   1253 re-worded, 11 older ids added, none retired; no line moved to another id), samenessHideable (bank and readings carried
   slot by slot over both trees), factLayers, oneSpelling, personMentionCase (the they-table), the byte ledger of the state
   prose (18 KB less), the wiring census (its own script), proseMoveGrammar, proseEntryContradiction, institutionLabelSeam,
-  and planted quotes in four more. tests/copy: the landing, the culture lines, the Compendium, the legal pins (one sentence
+  and planted quotes in four more. The soak's crime check (tests/audit) is
+  proved on the words of today beside its old pages. tests/copy: the landing, the culture lines, the Compendium, the legal pins (one sentence
   each on Terms and Privacy), four ruled rows, the voice ledger (shrunk).
-- THE CONDITIONS OF THE LINES: 34,134 declared rows of 720 modules read before and after the pass, row by row (needs, excludes,
-  crisis, marks, twins, tags). No line lost a condition. The only two that moved are the two famine marks added at a923510b5d.
+- THE CONDITIONS OF THE LINES: 34,134 rows of the exported tables of 720 modules read before and after the pass, row by row (needs, excludes,
+  crisis, marks, twins, tags). No such line lost a
+  condition (a table inside a function is not seen by this reading). The only two that moved are the two famine marks added at a923510b5d.
 
 ## Next
 1. (done) The two registers of what a line presumes.
 2. (done, but for the reds below) The other registers and walkers of tests/lint; tests/copy, tests/audit, tests/architecture.
-3. The red names the chair sends.
+3. The red names the chair sends had not come when this was written. All of these folders were run here instead
+   (tests/lint, tests/copy, tests/docs, tests/architecture, tests/audit, without the two closed files among them): every
+   red is in the next section. The two tests of tests/audit changed after that run were run by themselves, green. Four walkers
+   were not run again at the end: pageClashCensus, poolDominance and siteCoherenceRatchet are red and say the same thing on
+   both trees; exportTokenCoverage was green.
 
 ## Red, and why
 RED BECAUSE THE WALKER IS RIGHT (each waits for a word of the chair; the numbers are those of the next section):
@@ -64,11 +71,11 @@ RED BECAUSE THE WALKER IS RIGHT (each waits for a word of the chair; the numbers
 - tests/lint/samenessHideable PHASE 3 RULE 1: sentence 10, beside 19 older lines.
 RED BEFORE THE PASS TOO, the same finding on both trees, untouched: architecture/powerKindNameReads (2),
 printedTradeListsRoute (2), copy/landingClaimsParity, copy/wordsBuildC RULED-7 V7, lint: domainAnyCastBaseline (5),
-generationForkRegistry, institutionLabelSeam (the CatalogTabs row), oneSpelling (17 stored service names), priceLines none
-left, proseEntryContradiction (2: 13 lines of earlier lanes), proseWiringCensus (4), wiringCensusDeclared (1),
+generationForkRegistry, institutionLabelSeam (the CatalogTabs row), oneSpelling (17 stored service names),
+proseEntryContradiction (2: 13 lines of earlier lanes), proseWiringCensus (4), wiringCensusDeclared (1),
 serviceCategoryRegistration, siteCoherenceRatchet, factLayers (3), samenessHideable RULE 2 and TOTALITY, defenceFactReaders
 (2), newsHeadlineContract, newsVoiceContract, proseFamilyContract, ledgerCitationIntegrity (it wants a branch this checkout has
-not), and the rest of OLD_REDS.txt for these folders.
+not), pageClashCensus, poolDominance (3), and the rest of OLD_REDS.txt for these folders.
 
 ## For the chair to decide
 A. THE COMPENDIUM STILL PRINTS TEN OLD NAMES OF TIES. src/domain/compendium/generated/compendiumData.generated.js was not made
@@ -76,11 +83,15 @@ A. THE COMPENDIUM STILL PRINTS TEN OLD NAMES OF TIES. src/domain/compendium/gene
    "Financial dependence" and others where a settlement's page says "Crooked trade", "Paid to look away", "Allies out of need",
    "Borrowed money". Cure: `npm run gen:compendium-data` (11 lines move). Not done here, because it moves what a reader sees.
 B. A SETTLEMENT SAVED BEFORE THE PASS HOLDS THE OLD SENTENCES, AND MANY READERS FIND A LINE BY ITS WORDS. When only the spelling
-   changed, a step was built for this (src/domain/display/poolSpelling.js, read by 17 files). The pass has no such step.
+   changed, a step was built for this (src/domain/display/poolSpelling.js, read by 16 files). The pass has no such step.
    Measured: of 1778 house lines of e604dbd5d4 the tables know 1053 today; of 388 authored hook lines 85 still have their theme.
    So a saved settlement's old line is not answered again for a siege, a culture or the British spelling, and its hooks lose
    their theme. Proposed: one table of old sentence to new, made from the diff of the pass, read by that same step.
-   (tests/domain/display/poolSpelling.test.js, another lane's, holds the same promise.)
+   (tests/domain/display/poolSpelling.test.js, not of this lane's folders, holds the same promise and is red in two arms.)
+C. TWO MEASURED REGISTERS WAIT FOR THE JOINED TREE: scripts/census/sameness-census.register.json (1,800 births, rendered) still
+   quotes 33 old sentences, and the style law's baseline is written lower at the joining, by its own door.
+D. THE RECORDS OF tests/fixtures ARE UNTOUCHED (rule 5). Their readers stand in tests/domain, tests/generators, tests/data and
+   tests/store; a reader that compares old to new learns the pairs of the pass there.
 
 ## Sentences of the pass that look wrong
 Not one was changed.
@@ -117,4 +128,8 @@ None. This lane writes none.
 
 ## How to run the proof again
 - `node scripts/presumption-classes-door.mjs --check` and `node scripts/presumed-things-door.mjs --check`
+- `node scripts/stable-pick-ids-door.mjs`, `node scripts/wiring-census.mjs --check`
 - `npx vitest run --maxWorkers=2 tests/lint/presumptionClasses.walker.test.js tests/lint/presumedThings.walker.test.js`
+- `npx vitest run --maxWorkers=2 tests/copy tests/docs tests/architecture tests/audit --exclude tests/docs/abuse-model-paths.test.js`
+- tests/lint in three parts, one after the other, each with `--exclude tests/lint/negativeAssertionAnchor.walker.test.js`
+  (two parts side by side is the most this machine bears).
