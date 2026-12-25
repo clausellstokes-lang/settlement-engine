@@ -75,11 +75,14 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 
 The lanes of point 15 as each ends: conflict-people, trait-choices, import-cures, then search-words last; cure j; then the wording pass.
 Also named by the chair: import-cures ("IMPORT CURES END:"); search-ideas and
-sample-words after search-words; words-registers at "WORDS REGISTERS END AGAIN:"; at the very end compendium-true and guide. After words-registers AND
+sample-words after search-words; power-says after wide-dossier's last head; words-registers at "WORDS REGISTERS END AGAIN:"; at the very end compendium-true and guide. After words-registers AND
 compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm run gen:site-search` once more.
 
 ## What is red and why
 
+- The recorded settlements that economics-true's one draw moves, red over the start commit already, the chair's to record at the very end:
+  tests/fixtures/generator-golden-master.json, generator-golden-master-lit.json and dossier-prose-manifest-golden.json,
+  tests/pdf/__snapshots__/goldenViewModel.test.js.snap, tests/generators/generationForkCensus.test.js, tests/property/espionageDormancyFence.test.js.
 - tests/ui/homeLanding.test.jsx, "the exact forge" (2), and tests/build/landingFixtureFreshness: the landing record, which the chair makes anew at the end.
 - tests/docs/brandAndStyle.test.js, "quotes rules that stand in the files it names": 14 rows of the style guide still tell the two old sheets, the fixed sizes,
   the arrows of the old corner and the old column of a choice. Expected until lane/guide-2026-12-25 is in.
