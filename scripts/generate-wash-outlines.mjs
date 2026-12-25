@@ -121,7 +121,11 @@ export const SETTINGS = Object.freeze({
   // TIGHTER"): the paper under the forging screen's words over the journey film dissolves in about half the distance the
   // pages' paper does and still wanders, by a steeper slope and a third octave inside shorter bands, in place of the one
   // profile; the frequency by this script's own rule, 0.28 over the mean side band (60 px). A mask, as the pages' own.
-  forging: Object.freeze({ ...FINAL, slope: 1.5, amp: 1.2, oct: 3, f: +(0.28 / 60).toFixed(5), side: [56, 64], head: [44, 50], foot: [52, 60] }),
+  // AT A PHONE ITS SIDES STAND EVEN (`phone`; the owner, 2026-12-25: "Can you better center the paper? This is from my phone"): there
+  // the window cut the wide bands, and the slow wave leant the sheet to one side. The phone's own bands lie whole inside the window,
+  // both alike, and wander half as far in shorter waves, so neither side is wider than the other for long.
+  forging: Object.freeze({ ...FINAL, slope: 1.5, amp: 1.2, oct: 3, f: +(0.28 / 60).toFixed(5), side: [56, 64], head: [44, 50], foot: [52, 60],
+    phone: Object.freeze({ side: 40, amp: 0.6, f: 0.009 }) }),
   // THE LANDING'S FOG (LANDING FOG 1; the owner's order of 00:32 UTC on 2026-12-19, the twenty-third chair's Z-11 point 8):
   // each scene of Home's lower part ends at its head and its foot in a fog bank and a layer of wisps ahead of it, never in a
   // straight line. Written into Home's file (`of`), one image per scene, edge and layer, each seeded by the page's name, the
@@ -359,7 +363,9 @@ export function outline(name) {
   const p = params(name);
   // the phone's outline: same seed, the head and foot bands shortened (the side bands lie beyond the screen; a paper
   // outline's sides are flat paper there, so its side bands are none)
-  const pp = { ...p, dt: Math.min(96, Math.round(p.dt * 0.8)), db: Math.round(p.db * 0.8), ...(own?.paper && { dl: 0, dr: 0 }) };
+  const ph = own?.phone || null;
+  const pp = { ...p, dt: Math.min(96, Math.round(p.dt * 0.8)), db: Math.round(p.db * 0.8), ...(own?.paper && { dl: 0, dr: 0 }),
+    ...(ph && { dl: ph.side, dr: ph.side, amp: ph.amp, fx: ph.f, fy: ph.f }) };
   const prop = own?.paper ? '--wash-paper' : '--wash-mask';
   const flood = own?.paper || '#fff';
   // the dark's wandering foot at the desk (unit C2): its noise the footer strip's frequencies and octaves, its own seed
@@ -402,7 +408,7 @@ export function outline(name) {
     + `   wash-${name}: page seed ${p.seed} (FNV-1a of "${name}:wash"), sides ${p.dl}/${p.dr}, head ${p.dt}, foot ${p.db}, freq ${p.fx} ${p.fy}; ${own ? `its own settings, ${own.paper ? 'the paper itself' : 'a mask'}` : 'final settings A'} */\n`
     + `${sel} {\n  --wash-dl: ${p.dl}px; --wash-dr: ${p.dr}px; --wash-dt: ${p.dt}px; --wash-db: ${p.db}px;\n`
     + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db, top(p, deskBox), own.top ? p.dt : null, foot)}` : ''}${darkOf(p, deskBox, true)}${boxes}\n}\n`
-    + `@media (max-width: 600px) {\n  ${sel} { ${own?.paper ? `--wash-dl: ${own.reach}px; --wash-dr: ${own.reach}px; ` : ''}--wash-dt: ${pp.dt}px; --wash-db: ${pp.db}px;\n`
+    + `@media (max-width: 600px) {\n  ${sel} { ${own?.paper ? `--wash-dl: ${own.reach}px; --wash-dr: ${own.reach}px; ` : ''}${ph ? `--wash-dl: ${pp.dl}px; --wash-dr: ${pp.dr}px; ` : ''}--wash-dt: ${pp.dt}px; --wash-db: ${pp.db}px;\n`
     + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''}${own?.paper ? `\n    ${ring(own.reach, own.reach, pp.db, top(pp, phoneBox), own.top ? pp.dt : null, foot)}` : ''}${darkOf(pp, phoneBox, true).replace('\n  ', '\n    ')} }\n`
     + `}\n`;
   return { name, params: p, phone: pp, desk, phoneMask: phone, css };
