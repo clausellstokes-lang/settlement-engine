@@ -46,6 +46,8 @@ import { saves } from '../lib/saves.js';
 import { sameJson } from '../kernel/sameJson.js';
 import { asOneChange, ordered, rememberChange, unstamped } from './lastChange.js';
 import { engineRemoteOpen, runRemoteTownChange } from '../lib/engineRemote.js';
+import { tellBroken } from '../lib/brokenDossier.js';
+import { forgeFault } from '../lib/forgeFailure.js';
 import { townChangeCode } from '../lib/townChangeRefusal.js';
 import { narrationFollowing } from './narrationFollows.js';
 import { noteStood } from './stoodBefore.js';
@@ -111,9 +113,15 @@ async function doorOnTheServer(save, change) {
     const answer = await runRemoteTownChange({ save: sentRow(row), change: /** @type {Record<string, unknown>} */ (change) });
     return answer.ok ? { ok: true, town: { ...row, settlement: answer.settlement }, delta: answer.delta, left: answer.left } : answer;
   } catch (error) {
+    // a refusal of the service (a limit, a sign-in, its version) and a lost connection are answers; the rest is a fault of ours
+    const fault = forgeFault(error, 'run');
+    if (fault) tellBroken('edit.change', error, row.settlement?._seed, [changeKind(change), `forge_${fault}`]);
     return { ok: false, code: townChangeCode(error) };
   }
 }
+
+/** The kind of a change as the door names it: a word of its own list, never of the maker's. @param {unknown} change */
+const changeKind = (change) => String(/** @type {{ kind?: unknown }} */ (change)?.kind ?? 'none');
 
 /**
  * @param {any} state
@@ -190,14 +198,22 @@ export function beginTownEdit(get, set, saveId) {
  */
 async function askedOf(get, town, change, opts) {
   let door = opts && typeof opts.door === 'function' ? opts.door : null;
+  const told = (/** @type {unknown} */ error) => tellBroken('edit.change', error, town?.settlement?._seed, [changeKind(change)]);
   if (!door) {
     try {
       door = (await loadDoor()).applyTownChange;
-    } catch {
+    } catch (error) {
+      told(error);
       return { ok: false, code: 'door_unavailable' };
     }
   }
-  const result = await door(town, change);
+  let result;
+  try {
+    result = await door(town, change);
+  } catch (error) {
+    told(error);
+    return { ok: false, code: 'refused' }; // the general line: "This was not changed. Try again."
+  }
   // A session another device has claimed is the store's eviction to say, as for a re-roll (settlementRegenAction.js)
   if (result?.code === 'session_superseded') get().evictSession?.();
   if (result && result.ok) return result;
@@ -465,6 +481,7 @@ async function writeTownEdit(get, set, also = {}) {
     back: (draft) => { const held = mine(draft); if (held) { held.inFlight = false; held.base = edit.base; } },
   });
   if (result.ok === false) return { ok: false, code: result.code };
+  // THE RECORD HAS LANDED: whatever is remembered of the change beside it, a throw there does not make it unsaved
   await asOneChange(async () => {
     // the name's half is laid first, both ways, so that the record's own letters stand last
     const named = also.rename ? await also.rename() : null;
@@ -474,7 +491,7 @@ async function writeTownEdit(get, set, also = {}) {
     if (Array.isArray(row.dossier_edits) && row.dossier_edits.length) {
       await (await import('../components/editKit/namesFollow.js')).wordsFollowTheSave(get, set, row, edit.steps.map((s) => s.town.settlement));
     }
-  });
+  }).catch((error) => { tellBroken('edit.save', error, settlement?._seed, ['after']); });
   set((draft) => { if (mine(draft)) draft[TOWN_EDIT_KEY] = null; });
   return { ok: true, written: true, left: leftOfSteps(edit.steps) };
 }
@@ -488,7 +505,15 @@ async function writeTownEdit(get, set, also = {}) {
  */
 export async function saveTownEdit(get, set, also = {}) {
   const began = Date.now();
-  const result = await writeTownEdit(get, set, also);
+  /** @type {Awaited<ReturnType<typeof writeTownEdit>>} */
+  let result;
+  try {
+    result = await writeTownEdit(get, set, also);
+  } catch (error) {
+    tellBroken('edit.save', error, editOf(get())?.base?.settlement?._seed);
+    set((draft) => { if (editOf(draft)) draft[TOWN_EDIT_KEY].inFlight = false; });
+    result = { ok: false, code: 'save_failed' };
+  }
   const ms = Date.now() - began;
   if (result.ok === false) endedAction('save_changes', result.code === 'save_failed' ? 'failed' : 'refused', { reason: changeReason(result.code), ms });
   else if (result.written) { endedAction('save_changes', 'done', { ms }); tookTime('save_changes', ms); }

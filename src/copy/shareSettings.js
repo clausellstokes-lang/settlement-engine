@@ -4,6 +4,8 @@
  * (listed in the Gallery) or a Private link (for the players), or not shared. Every displayed apostrophe is U+2019.
  * Pinned word for word in tests/components/shareSettingsWords.test.js.
  */
+import { tellBroken } from '../lib/brokenDossier.js';
+
 export const SHARE_SETTINGS = Object.freeze({
   /** A settlement not yet saved. */
   saveFirst: 'Save first to share.',
@@ -85,5 +87,6 @@ export function shareErrorWords(error, fallback) {
   if (/summary is longer than 160/i.test(message)) return SHARE_SETTINGS.summaryTooLong;
   if (/description is longer than 4,000/i.test(message)) return SHARE_SETTINGS.descriptionTooLong;
   if (/taken down and cannot be shared/i.test(message)) return SHARE_SETTINGS.takenDown;
+  tellBroken('share.failed', error); // what no sentence of its own is for is a fault of ours, or a lost connection, which is not told
   return fallback;
 }

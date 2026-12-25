@@ -13,7 +13,7 @@
  * Reads all state from the Zustand store — zero props.
  */
 import '../styles/organicMotion.css';
-import { useCallback, useState, useRef, useEffect, useLayoutEffect, useSyncExternalStore, lazy, Suspense } from 'react';
+import { useCallback, useState, useRef, useEffect, useLayoutEffect, useSyncExternalStore, Suspense } from 'react'; import { lazyAgain as lazy } from '../lib/lazyAgain.js';
 import { leaveGuardNow } from '../hooks/useRoute.js';
 import { useStore } from '../store/index.js';
 import useIsMobile from '../hooks/useIsMobile.js';
@@ -54,7 +54,7 @@ import { holdsEvictedSave } from '../store/evictedSaveMemory.js';
 import { useSavedOnCreate } from './generate/useSavedOnCreate.js';
 
 // Lazy-load OutputContainer — 457 kB chunk deferred until settlement is generated
-import { OutputContainer } from './dossier/outputContainerLazy.js';
+import { OutputContainer } from './dossier/outputContainerLazy.js'; import WholeDossier from './dossier/WholeDossier.jsx';
 // P100 — pipeline reveal overlay (tiny, but stays lazy so non-generating
 // surfaces don't pay for the playback animator).
 const PipelineReveal = lazy(() => import('./generate/PipelineReveal.jsx'));
@@ -661,7 +661,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
                 box) and on mobile (the auto-hiding bar keeps its reserved space). */}
             {/* No will-change here: it would frame every fixed layer the dossier opens (organic.css, THE ARRIVAL). */}
             <div className="oc-arrival" style={{ maxWidth: DOSSIER_MAX, margin: '0 auto', marginTop: -16, width: '100%' }}>
-              <OutputContainer hideHeader draft={{ settlement, canSave, isMobile, saveId: activeSaveId, onSignIn, onNavigate, handleGenerate, generating, handleNewSettlement, handleBack: wizardMode ? handleBack : undefined }} />
+              <WholeDossier settlement={settlement}><OutputContainer hideHeader draft={{ settlement, canSave, isMobile, saveId: activeSaveId, onSignIn, onNavigate, handleGenerate, generating, handleNewSettlement, handleBack: wizardMode ? handleBack : undefined }} /></WholeDossier>
             </div>
           </Suspense>
           </div>

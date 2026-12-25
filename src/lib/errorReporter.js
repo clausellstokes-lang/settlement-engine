@@ -88,7 +88,7 @@ function knownWords(text) {
 /** The error as it is sent: its class, its code, the known words of its text. @param {any} e @param {string} text */
 function toldError(e, text) {
   const name = safe(() => e.name);
-  const code = safe(() => e.code);
+  const code = safe(() => e.code || e.cause?.code);
   return [/^\w{0,40}(?:Error|Exception)$/.test(name) && name, /^[\w.-]{2,40}$/.test(code) && code, knownWords(text)].filter(Boolean).join(': ');
 }
 
@@ -157,12 +157,14 @@ function isBenignBrowserNotice(message) {
 const MAX_REPORTS = 25;
 const seen = new Set();
 let sentCount = 0;
+/** The errors already told: one that is thrown on to a second catcher is no second failure. */
+const told = new WeakSet();
 
 /**
  * Report a client error. Always logs; POSTs only when an endpoint is set.
  * @param {unknown} error
- * @param {{ kind?: string, componentStack?: string, seed?: unknown }} [context] `seed`: the settlement this is about;
- *   null says that it is about none that may be named
+ * @param {{ kind?: string, componentStack?: string, seed?: unknown, codes?: string[] }} [context] `seed`: the settlement this is about;
+ *   null says that it is about none that may be named. `codes`: words of the caller's own closed lists, sent beside the error
  */
 export function reportError(error, context = {}) {
   const e = /** @type {any} */ (error);
@@ -186,7 +188,7 @@ export function reportError(error, context = {}) {
   const seed = seedOf(context);
   const payload = {
     kind,
-    message: toldError(e, message),
+    message: [toldError(e, message), ...(context.codes || []).filter((c) => /^[\w.-]{1,60}$/.test(c))].join(' | ').slice(0, 1000),
     stack: safe(() => frames(e?.stack, message)) || '',
     componentStack: safe(() => bare(String(context.componentStack || '')).slice(0, 4000)) || '',
     // Origin + pathname ONLY — never the query string or fragment. Those can carry
@@ -207,6 +209,10 @@ export function reportError(error, context = {}) {
 
   if (!ENDPOINT) return;
 
+  if (e && typeof e === 'object') {
+    if (told.has(e)) return;
+    told.add(e);
+  }
   // Dedup + cap (see MAX_REPORTS above).
   const sig = [kind, seed, message, payload.stack.split('\n')[0]].join('|');
   if (seen.has(sig) || sentCount >= MAX_REPORTS) return;

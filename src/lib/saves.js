@@ -13,10 +13,10 @@
 import { supabase, isConfigured } from './supabase.js';
 import { ACTIVE_SAVE_STATE, activeSaveCount, isSaveActive } from './saveAccess.js';
 import { loadSettlementDoor } from './settlementDoor.js';
+import { loadOnce } from './loadOnce.js';
+import { tellBroken } from './brokenDossier.js';
 
 const LOCAL_KEY = 'dnd_settlement_saves';
-
-let _neighbourBackLinkPromise = null;
 
 /**
  * Reciprocal neighbour linking generates deterministic NPC contacts and
@@ -24,14 +24,7 @@ let _neighbourBackLinkPromise = null;
  * the already-async persistence operation so reading the initial application
  * shell does not load save-time relationship generation.
  */
-function loadNeighbourBackLink() {
-  if (!_neighbourBackLinkPromise) {
-    _neighbourBackLinkPromise = import(
-      '../domain/relationships/neighbourBackLink.js'
-    );
-  }
-  return _neighbourBackLinkPromise;
-}
+const loadNeighbourBackLink = loadOnce(() => import('../domain/relationships/neighbourBackLink.js'));
 
 /**
  * The service keeps admission accounting beside the boundary that produced it.
@@ -55,14 +48,7 @@ let lastSaveAdmissionDiagnostics = Object.freeze({
   entries: Object.freeze([]),
 });
 let _settlementSchemaVersion = null;
-let _saveAdmissionPromise = null;
-
-function loadSaveAdmission() {
-  if (!_saveAdmissionPromise) {
-    _saveAdmissionPromise = import('./saveAdmission.js');
-  }
-  return _saveAdmissionPromise;
-}
+const loadSaveAdmission = loadOnce(() => import('./saveAdmission.js'));
 
 /**
  * normalizeSettlement wraps the ~30 kB settlement-migration closure. It's only
@@ -135,7 +121,8 @@ async function localLoad() {
     });
     lastSaveAdmissionDiagnostics = admitted.diagnostics;
     return admitted.entries;
-  } catch {
+  } catch (error) {
+    tellBroken('library.list', error, null, ['cache_json_invalid']);
     lastSaveAdmissionDiagnostics = saveAdmissionDiagnostics('local-cache', [{
       status: 'rejected',
       index: null,
@@ -252,21 +239,11 @@ function newLocalSaveId(existing) {
 
 // ── The public prose stamp (STYLE-RULINGS-2 B10(a); lane SW-B7b) ─────────────
 
-let _publicProseComposePromise = null;
-
 /**
  * The composer reaches every desk's corpus leaf, so this module (in the eager first-paint
  * chain) reaches it by a dynamic import alone, exactly as `loadNeighbourBackLink` does.
  */
-function loadPublicProseCompose() {
-  if (!_publicProseComposePromise) {
-    // R7 (VEIL-FIX, 2026-11-10): a failed import (a chunk gone after a deploy) is NOT cached for
-    // the tab's life; the next save tries again.
-    _publicProseComposePromise = import('../components/new/publicProseCompose.js')
-      .catch((error) => { _publicProseComposePromise = null; throw error; });
-  }
-  return _publicProseComposePromise;
-}
+const loadPublicProseCompose = loadOnce(() => import('../components/new/publicProseCompose.js'));
 
 const isRecord = (value) => !!value && typeof value === 'object' && !Array.isArray(value);
 
@@ -1295,23 +1272,35 @@ async function localMutateBatch(
 
 // ── Exported API ────────────────────────────────────────────────────────────
 
+/**
+ * WHAT FAILS HERE THROUGH OUR FAULT IS TOLD TO THE SITE'S OWNER, with the seed of the settlement where the call holds one: the one door
+ * through which the Library is read and every settlement is saved, by a press or in the background. The caller has the failure as before.
+ * @template {(...args: any[]) => Promise<any>} F
+ * @param {string} kind lib/reportKinds.js @param {F} call @returns {F}
+ */
+const told = (kind, call) => /** @type {F} */ ((...args) => call(...args).catch((/** @type {unknown} */ error) => {
+  const held = args.find((arg) => arg && typeof arg === 'object' && (arg.settlement || arg.seed));
+  tellBroken(kind, error, held?.settlement?._seed ?? held?.seed ?? null);
+  throw error;
+}));
+
 export const saves = {
-  list:     isConfigured ? supabaseList     : localList,
+  list:     told('library.list', isConfigured ? supabaseList     : localList),
   /** The one saved row of an id, read fresh (the list's own table, columns and entry); null where there is none. */
-  read:     isConfigured ? supabaseRead     : localRead,
+  read:     told('open.saved', isConfigured ? supabaseRead     : localRead),
   /** A frozen settlement's own record for its export alone (MEND 2 (C)); the device's own library freezes nothing. */
   readForExport: isConfigured ? supabaseReadForExport : async (id) => (await localRead(id))?.settlement || null,
   /** F42: metadata-only library projection (no blob columns) for grid paint. */
   listMeta: isConfigured ? supabaseListMeta : localListMeta,
-  save:     isConfigured ? supabaseSave     : localSaveEntry,
-  upsert:   isConfigured ? supabaseUpsert   : localUpsert,
-  update:   isConfigured ? supabaseUpdate   : localUpdate,
-  delete:   isConfigured ? supabaseDelete   : localDelete,
+  save:     told('save.first', isConfigured ? supabaseSave     : localSaveEntry),
+  upsert:   told('save.again', isConfigured ? supabaseUpsert   : localUpsert),
+  update:   told('save.again', isConfigured ? supabaseUpdate   : localUpdate),
+  delete:   told('save.delete', isConfigured ? supabaseDelete   : localDelete),
   count:    isConfigured ? supabaseCount    : localCount,
   reactivateFreeSettlement: isConfigured ? supabaseReactivateFreeSettlement : localReactivateFreeSettlement,
   /** One whole state laid over a row in one act (VERSIONS); a library on this device alone keeps no versions. */
   restoreState: isConfigured ? supabaseRestoreState : null,
-  mutateBatch: isConfigured ? supabaseMutateBatch : localMutateBatch,
+  mutateBatch: told('save.again', isConfigured ? supabaseMutateBatch : localMutateBatch),
   /** Write entire saves array — only available in local mode. */
   writeAll: isConfigured ? null             : localWriteAll,
   /** SW-B7b: the store's adopter hears what each cloud write stamped (see ackPublicProse). */

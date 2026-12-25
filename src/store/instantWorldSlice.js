@@ -14,6 +14,7 @@ import {
   captureCampaignSession,
   isCurrentCampaignSession,
 } from './campaignSliceShared.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 
 const authChangedBeforeCommit = () => ({
   ok: false,
@@ -46,7 +47,8 @@ async function runInstantWorldAction({
       options,
       expectedSession: session,
     });
-  } catch {
+  } catch (error) {
+    tellBroken('forge.run', error, null, ['realm']);
     return { ok: false, reason: 'error' };
   } finally {
     set(state => { state.instantWorldBusy = false; });

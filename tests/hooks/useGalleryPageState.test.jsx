@@ -324,3 +324,25 @@ describe('useGalleryPageState: a press that needs an account, signed out', () =>
     delete mocks.storeState.setAuthModalOpen;
   });
 });
+
+describe('what stands beside a shared settlement comes when it comes', () => {
+  test('the settlement is drawn before its likes, which then take their place; a like pressed meanwhile is newer than the answer on its way', async () => {
+    let votes = (/** @type {any} */ _said) => {};
+    const page = { id: 'd-1', slug: 'fen-hollow', netVotes: 1, voteState: { netVotes: 1, voted: false }, reactionState: null, moreByCreator: [] };
+    mocks.gallery.fetchPublicDossier.mockImplementation(async () => ({ ...page, beside: [new Promise((done) => { votes = done; }), Promise.resolve({ reactionState: { counts: {}, mine: {} } })] }));
+    const { result } = renderHook(() => useGalleryPageState('fen-hollow'));
+    await act(async () => { await vi.advanceTimersByTimeAsync(10); });
+    expect(result.current.dossierLoading).toBe(false);
+    expect(result.current.dossier).toMatchObject({ id: 'd-1', netVotes: 1, reactionState: { counts: {}, mine: {} } });
+    expect(result.current.dossier).not.toHaveProperty('beside');
+    await act(async () => { votes({ netVotes: 5, voteState: { netVotes: 5, voted: true } }); });
+    expect(result.current.dossier).toMatchObject({ netVotes: 5, voteState: { voted: true } });
+
+    mocks.gallery.toggleGalleryVote.mockResolvedValue({ netVotes: 2, voted: true });
+    const again = renderHook(() => useGalleryPageState('fen-hollow'));
+    await act(async () => { await vi.advanceTimersByTimeAsync(10); });
+    await act(async () => { await again.result.current.voteOn(again.result.current.dossier); });
+    await act(async () => { votes({ netVotes: 1, voteState: { netVotes: 1, voted: false } }); });
+    expect(again.result.current.dossier).toMatchObject({ netVotes: 2, voteState: { voted: true } });
+  });
+});

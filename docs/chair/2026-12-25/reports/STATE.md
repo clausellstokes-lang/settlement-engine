@@ -25,11 +25,21 @@ system with their versions, and the settlement's seed. While "Product analytics"
 
 No longer sent, for no sentence names them (the sink never stored them either): the clock of a realm, the names of the flags that are on, the time by the visitor's clock.
 
-## What is next
-Steps 3 to 9 and the faults A, B and C of the order.
+## Written and proven by tests by name, not yet in the browser
+Steps 3 to 9 and the faults A, B and C of the order: `src/lib/brokenDossier.js` (the one door of a report on a dossier), `src/lib/reportKinds.js`
+(the closed list of kinds), `src/lib/forgeFailure.js` (a forge that fails, a record with a part missing, the forge's own check),
+`src/lib/lazyAgain.js` and `src/lib/loadOnce.js` (a late file is asked for again), and the staff page's table "Broken settlements".
 
-## The size of the first page
-Files the entry carries, raw bytes: 1,144,804 with steps 1 and 2 (the figure before is being measured on the start commit).
+## What is next
+The proof in the browser (`e2e/broken-settlement-told.spec.js`, written, not run yet), the build and the size of the first page, the owner's table,
+the list of the leads that were wrong, and the last merge of join-7.
+
+## Red, and older than this lane (the same names on the start commit)
+usageCodes.walker (1), savesColumnParity (1), dossierPhoneFloorAllViews (2), phoneChromeFloor.census (2), proseNumerics (3), powerKindNameReads (2),
+institutionsInverted (1), presumptionClasses.walker (2), homeLanding (2), observedShapeReaders.walker (8), writerReach.walker (10).
 
 ## How to run the proof again
 `GATE_MUTEX_TIER=shared npx vitest run --maxWorkers=3 tests/lib/errorReporter.test.js tests/lib/crashForensics.test.js tests/lib/crashForensicsBootTiming.test.js tests/lint/entropyRootCensus.walker.test.js`
+The same for: tests/lint/dossierReports.walker.test.js tests/lint/lateLoads.walker.test.js tests/store/forgeFailureTold.test.js tests/store/editThrowTold.test.js
+tests/lib/forgeFailure.test.js tests/lib/generationTelemetryNeighbour.test.js tests/lib/saveServiceTold.test.js tests/lib/gallerySideFacts.test.js
+tests/components/brokenPageTold.test.jsx tests/functions/brokenSettlements.test.js

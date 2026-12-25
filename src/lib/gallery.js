@@ -13,7 +13,7 @@
  *   defense in depth for mocks, older local databases, and future columns.
  */
 
-import { supabase, isConfigured } from './supabase.js';
+import { supabase, isConfigured } from './supabase.js'; import { tellBroken } from './brokenDossier.js';
 import { openOwnWords } from '../domain/editKit/ownWords.js'; import { toPublicSafe, veilPublicPayload, maskChronicleHiddenNames, closedEventNewsIds, withoutClosedEventNews } from '../domain/display/publicSafe.js';
 import { projectShareVeil, veilChronicle, withVeilMarksOf, clampVeilDeltas, clampShareMode, readShareMode, readShareVeil, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
 import { sanitizeGalleryHtml } from './sanitizeGalleryHtml.js';
@@ -67,7 +67,7 @@ export async function publishSettlement(settlementId, metadata = null) {
     await updateGalleryMetadata(settlementId, metadata);
   }
   const { data, error } = await supabase.rpc('publish_settlement', { target_id: settlementId });
-  if (error) throw new Error(error.message || 'Publish failed');
+  if (error) throw new Error(error.message || 'Publish failed', { cause: error });
   // GALLERY_PUBLISHED — fire-and-forget on success. Only props derivable at
   // this API layer: image presence + narrated-share opt-in (from the metadata
   // the caller passed). tier / canon_phase aren't available here without
@@ -85,7 +85,7 @@ export async function publishSettlement(settlementId, metadata = null) {
 export async function unpublishSettlement(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { error } = await supabase.rpc('unpublish_settlement', { target_id: settlementId });
-  if (error) throw new Error(error.message || 'Unpublish failed');
+  if (error) throw new Error(error.message || 'Unpublish failed', { cause: error });
   try { track(EVENTS.GALLERY_UNPUBLISHED, {}); } catch { /* never affects unpublish */ }
 }
 
@@ -147,7 +147,7 @@ export async function updateGalleryMetadata(settlementId, metadata = {}) {
   const patch = galleryMetadataPatch(metadata);
   const write = async () => {
     const { error } = await supabase.from('settlements').update(patch).eq('id', settlementId);
-    if (error) throw new Error(error.message || 'Gallery metadata update failed');
+    if (error) throw new Error(error.message || 'Gallery metadata update failed', { cause: error });
     return patch;
   };
   return metadata.imageUrl === undefined ? write() : lettingCoversGo(settlementId, write);
@@ -230,7 +230,7 @@ export async function shareMap(campaignId, opts = {}) {
   if (!UUID_RE.test(String(campaignId || ''))) throw new Error('Save the campaign before you share its map.');
   const params = publishMapParams(opts);
   const { data, error } = await supabase.rpc('publish_map', { target_id: campaignId, ...params });
-  if (error) throw new Error(error.message || 'It was not shared. Try again.');
+  if (error) throw new Error(error.message || 'It was not shared. Try again.', { cause: error });
   try { track(EVENTS.GALLERY_PUBLISHED, { kind: params.p_kind }); } catch { /* analytics never affects publish */ }
   return data; // slug
 }
@@ -238,7 +238,7 @@ export async function shareMap(campaignId, opts = {}) {
 export async function unshareMap(campaignId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { error } = await supabase.rpc('unpublish_map', { target_id: campaignId });
-  if (error) throw new Error(error.message || 'Sharing was not stopped. Try again.');
+  if (error) throw new Error(error.message || 'Sharing was not stopped. Try again.', { cause: error });
   try { track(EVENTS.GALLERY_UNPUBLISHED, { kind: 'map' }); } catch { /* never affects unshare */ }
 }
 
@@ -272,7 +272,7 @@ export async function fetchGalleryMaps({ page = 0, pageSize = 24, sort = 'newest
     p_search_query: search || '',
     p_filters: normalizeMapFilters(filters),
   });
-  if (error) throw new Error(error.message || 'Could not load shared maps');
+  if (error) throw new Error(error.message || 'Could not load shared maps', { cause: error });
   return { items: Array.isArray(data) ? data : [] };
 }
 
@@ -280,7 +280,7 @@ export async function fetchGalleryMaps({ page = 0, pageSize = 24, sort = 'newest
 export async function fetchGalleryMap(slug) {
   if (!isConfigured || !slug) return null;
   const { data, error } = await supabase.rpc('get_gallery_map', { p_slug: slug });
-  if (error) throw new Error(error.message || 'Could not load that map');
+  if (error) throw new Error(error.message || 'Could not load that map', { cause: error });
   return data || null;
 }
 
@@ -340,7 +340,7 @@ export async function fetchMyGallery() {
   if (!isConfigured) return { items: [], hasMore: false, total: 0 };
   const { data, error } = await supabase.rpc('list_my_gallery_dossiers');
   // A LIST the page renders — throws, per the list-fetch failure contract.
-  if (error) throw new Error(error.message || 'Could not load your settlements');
+  if (error) throw new Error(error.message || 'Could not load your settlements', { cause: error });
   const rows = await withSummaries(data);
   return { items: rows.map(sanitizeTile), hasMore: false, total: rows.length };
 }
@@ -390,7 +390,7 @@ export async function setCurated(settlementId, curated, sortOrder = null) {
     curated,
     sort_order: sortOrder,
   });
-  if (error) throw new Error(error.message || 'Curation toggle failed');
+  if (error) throw new Error(error.message || 'Curation toggle failed', { cause: error });
 }
 
 /**
@@ -405,7 +405,7 @@ export async function fetchFeaturedGallery() {
 
   const { data, error } = await supabase.rpc('list_featured_dossiers');
   // A LIST the page renders — throws, per the list-fetch failure contract.
-  if (error) throw new Error(error.message || 'Could not load the featured settlements');
+  if (error) throw new Error(error.message || 'Could not load the featured settlements', { cause: error });
 
   return (await withSummaries(data)).map(row => ({
     id:          row.id,
@@ -434,7 +434,7 @@ export async function setFeatured(settlementId, featured, sortOrder = null) {
     featured,
     sort_order: sortOrder,
   });
-  if (error) throw new Error(error.message || 'Featured toggle failed');
+  if (error) throw new Error(error.message || 'Featured toggle failed', { cause: error });
 }
 
 // ── V-20 UNLISTED SHARING + featured maps (migration 168) ────────────────────
@@ -477,7 +477,7 @@ export async function setPartyLiveUpdates(settlementId, on) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.from('settlements').update({ party_live: on === true }).eq('id', settlementId).select('party_live');
   const row = Array.isArray(data) ? data[0] : data;
-  if (error || !row) throw new Error(error?.message || 'Could not change live updates');
+  if (error || !row) throw new Error(error?.message || 'Could not change live updates', { cause: error });
   return row.party_live === true;
 }
 
@@ -506,7 +506,7 @@ async function servedDossier(slug, { throwOnError = false, link = true }) {
 
   if (error) {
     console.error('[gallery] dossier fetch failed:', error);
-    if (throwOnError) throw new Error(error.message || 'Could not read the settlement');
+    if (throwOnError) throw new Error(error.message || 'Could not read the settlement', { cause: error });
     return null;
   }
   const row = Array.isArray(data) ? data[0] : data;
@@ -517,9 +517,18 @@ async function servedDossier(slug, { throwOnError = false, link = true }) {
   // delay rendering; failure here just leaves the number stale.
   bumpPublicView(slug).catch(() => { /* swallow */ });
 
-  const [voteState, reactionState, moreByCreator] = await Promise.all([fetchGalleryVoteState(row.id), fetchGalleryReactionState(row.id), fetchMoreByCreator(slug)]);
+  if (!row.data) tellBroken('open.no_record', new Error('missing'), null);
 
-  return { ...sanitizeDossier({ ...row, net_votes: voteState.netVotes, moreByCreator }), voteState, reactionState };
+  // THE SETTLEMENT OPENS WITH WHAT ITS ROW SAYS; its likes, its reactions and more by the same maker each come when they come, and one that
+  // fails or hangs keeps nothing else waiting. `beside`: each resolves to the fields it brings, or to nothing.
+  const quiet = (/** @type {Promise<Record<string, unknown>>} */ fact) => fact.catch(() => ({}));
+  const beside = [
+    quiet(fetchGalleryVoteState(row.id).then((voteState) => ({ netVotes: voteState.netVotes, voteState }))),
+    quiet(fetchGalleryReactionState(row.id).then((reactionState) => ({ reactionState }))),
+    quiet(fetchMoreByCreator(slug).then((tiles) => veilPublicPayload({ moreByCreator: tiles.map(sanitizeTile) }))),
+  ];
+  const page = sanitizeDossier(row);
+  return { ...page, voteState: { netVotes: page.netVotes, voted: false }, reactionState: null, beside };
 }
 
 /**
@@ -592,7 +601,7 @@ export async function fetchMoreByCreator(slug) {
 export async function toggleGalleryVote(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.rpc('toggle_gallery_vote', { target_settlement_id: settlementId });
-  if (error) throw new Error(error.message || 'Your like was not saved. Try again.');
+  if (error) throw new Error(error.message || 'Your like was not saved. Try again.', { cause: error });
   try { track(EVENTS.GALLERY_ENGAGEMENT, { action: 'vote' }); } catch { /* never affects vote */ }
   const row = Array.isArray(data) ? data[0] : data;
   return { netVotes: Math.max(0, Number(row?.net_votes) || 0), voted: !!row?.voted };
@@ -651,7 +660,7 @@ export async function toggleGalleryReaction(settlementId, reactionKey) {
     target_settlement_id: settlementId,
     reaction: reactionKey,
   });
-  if (error) throw new Error(error.message || 'Reaction failed');
+  if (error) throw new Error(error.message || 'Reaction failed', { cause: error });
   try { track(EVENTS.GALLERY_ENGAGEMENT, { action: 'reaction' }); } catch { /* never affects the toggle */ }
   return sanitizeReactionState(Array.isArray(data) ? data : []);
 }
@@ -682,7 +691,7 @@ export async function addGalleryComment(settlementId, body) {
     target_settlement_id: settlementId,
     comment_body: body,
   });
-  if (error) throw new Error(error.message || 'Comment failed');
+  if (error) throw new Error(error.message || 'Comment failed', { cause: error });
   try { track(EVENTS.GALLERY_ENGAGEMENT, { action: 'comment' }); } catch { /* never affects comment */ }
   return data;
 }
@@ -690,7 +699,7 @@ export async function addGalleryComment(settlementId, body) {
 export async function deleteGalleryComment(commentId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { error } = await supabase.rpc('delete_gallery_comment', { target_comment_id: commentId });
-  if (error) throw new Error(error.message || 'Delete comment failed');
+  if (error) throw new Error(error.message || 'Delete comment failed', { cause: error });
 }
 
 export async function reportGalleryDossier(settlementId, reason = 'other', body = '') {
@@ -701,7 +710,7 @@ export async function reportGalleryDossier(settlementId, reason = 'other', body 
     report_reason: reason,
     report_body: body,
   });
-  if (error) throw new Error(error.message || 'Report failed');
+  if (error) throw new Error(error.message || 'Report failed', { cause: error });
   try { track(EVENTS.GALLERY_ENGAGEMENT, { action: 'report' }); } catch { /* never affects report */ }
   return data;
 }
@@ -712,7 +721,7 @@ export async function fetchGalleryReports({ status = 'open', limit = 50 } = {}) 
     report_status: status,
     limit_count: limit,
   });
-  if (error) throw new Error(error.message || 'The reports did not load. Refresh.');
+  if (error) throw new Error(error.message || 'The reports did not load. Refresh.', { cause: error });
   return (data || []).map(sanitizeReport);
 }
 
@@ -724,7 +733,7 @@ export async function resolveGalleryReport(reportId, status = 'resolved', note =
     next_status: status,
     resolution_note: note,
   });
-  if (error) throw new Error(error.message || 'The report was not updated. Try again.');
+  if (error) throw new Error(error.message || 'The report was not updated. Try again.', { cause: error });
 }
 
 // ── Sanitizers ────────────────────────────────────────────────────────────
@@ -1003,7 +1012,7 @@ async function fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, 
   // privacy boundary (pinned by tests/lib/gallery.test.js and the privacy
   // contract test), so a failed listing IS a failed listing. Throw, per the
   // list-fetch failure contract above.
-  if (error) throw new Error(error.message || 'Could not load the gallery');
+  if (error) throw new Error(error.message || 'Could not load the gallery', { cause: error });
   const rows = summaries ? await withSummaries(data) : data || [];
   const total = Number(rows[0]?.total_count) || rows.length;
   const items = rows.map(sanitizeTile);
@@ -1415,7 +1424,7 @@ export async function updateMapGalleryMetadata(campaignId, metadata = {}) {
     .from('saved_maps')
     .update(patch)
     .eq('id', campaignId);
-  if (error) throw new Error(error.message || 'It was not saved. Try again.');
+  if (error) throw new Error(error.message || 'It was not saved. Try again.', { cause: error });
   return patch;
 }
 

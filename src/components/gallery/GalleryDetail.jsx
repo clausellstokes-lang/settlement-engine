@@ -1,4 +1,4 @@
-import React from 'react'; import { usedTool } from '../../lib/usage.js';
+import React from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js'; import { usedTool } from '../../lib/usage.js';
 
 import { terrainPrinted } from '../../domain/display/printedNames.js';
 import { t } from '../../copy/index.js';
@@ -37,10 +37,10 @@ import '../../styles/wash/wash-dossier.css'; // the page where a settlement does
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 
-const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
+const PublicDossierView = lazy(() => import('../PublicDossierView.jsx'));
 // The players' page (SW-B7 row (b)): a party link renders here, never the gallery's
 // social chrome below.
-const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
+const PartyLinkView = lazy(() => import('../PartyLinkView.jsx'));
 /** A word in the sheet's case: its first letter up. */
 const sheetCase = (w) => (w ? String(w)[0].toUpperCase() + String(w).slice(1) : w);
 /** The comments' address (in the Community tab's "Comments" page). */

@@ -265,7 +265,7 @@ describe('the errors of "What’s wrong": alert, rows, refusal (T7 survey)', () 
 
   test('renders the alert of the last hour and the grouped rows', async () => {
     const utils = await openErrors({
-      get_client_error_dashboard: { data: { success: true, rows: [],
+      get_client_error_dashboard: { data: { success: true, rows: [], broken: [],
         alert: { distinct_signatures: 4, total_events: 9, threshold: 3, over_threshold: true, window_minutes: 60 } }, error: null },
       get_usage_report: ({ report }) => ({ data: { success: true, rows: report === 'errors'
         ? [{ signature: 'TypeError: x', message: 'x is undefined', place: 'a.js:1', n: 5, visits: 2, last_seen: '2026-10-30T11:00:00Z' }] : [] }, error: null }),
@@ -319,7 +319,8 @@ describe('AdminPanel — the support door (T9)', () => {
     // The header figures (get_stats is granted to support).
     expect(utils.getByText('Accounts')).toBeTruthy();
     // Only granted reads ran: the figures and the usage reports.
-    expect([...new Set(actionsCalled())].sort()).toEqual(['get_stats', 'get_usage_report']);
+    // set to the new truth 2026-12-25: the line that warns of errors stands above every tab, and its read is granted to support too
+    expect([...new Set(actionsCalled())].sort()).toEqual(['get_client_error_dashboard', 'get_stats', 'get_usage_report']);
     const headings = () => utils.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     await openTab(utils, SERVER);
     expect(utils.getByRole('region', { name: 'Nightly and other jobs' })).toBeTruthy();
@@ -332,7 +333,8 @@ describe('AdminPanel — the support door (T9)', () => {
     // Gallery reports ride privileged RPCs.
     expect(utils.queryByTestId('gallery-moderation-panel')).toBeNull();
     expect(headings()).toEqual(['Accounts', 'Support tickets']);
-    expect([...new Set(actionsCalled())].sort()).toEqual(['get_stats', 'get_usage_report']);
+    // set to the new truth 2026-12-25: the line that warns of errors stands above every tab, and its read is granted to support too
+    expect([...new Set(actionsCalled())].sort()).toEqual(['get_client_error_dashboard', 'get_stats', 'get_usage_report']);
     expect(utils.queryByText(/only the settlementforge team can open this page/i)).toBeNull();
   });
 

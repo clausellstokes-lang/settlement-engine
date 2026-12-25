@@ -18,6 +18,7 @@ import { curateModelWithRumors, liftedRumorIdsOf, keepRowHides } from '../domain
 import { saves, readRowOverrides } from '../lib/saves.js';
 import { updateSharedPage } from '../lib/sharedPage.js';
 import { shareAddressesOf } from '../domain/display/shareTrueAddresses.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 
 export default function useGalleryShareControls({
   saveId, settlement, shareDm, savedShareDm = false, memberOverrides: given, setMemberOverrides, importable, setImportable,
@@ -145,7 +146,8 @@ export default function useGalleryShareControls({
     setBusy(true);
     try {
       await updateSharedPage(saveId);
-    } catch {
+    } catch (e) {
+      tellBroken('share.update', e, settlement?._seed);
       // L1d (READER 3): the save and the row both landed; a refused press says the press's own line (the dialog draws no status)
       setError(SHARING.updateFailed);
     } finally {

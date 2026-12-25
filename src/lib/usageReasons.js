@@ -72,6 +72,8 @@ const DOSSIER_PAGES = Object.freeze(['overview', 'crisis', 'substrate', 'plot_ho
   'dm_notes', 'ai_notes', 'versions', 'community_sharing', 'community_comments', 'community_description', 'community_maker', 'other'].map((id) => `dossier_${id}`));
 /** @param {string} tab */
 export const dossierCode = (tab) => (DOSSIER_PAGES.includes(`dossier_${asCode(tab)}`) ? `dossier_${asCode(tab)}` : 'dossier_other');
+/** The same code as a report names the page: without its first word. @param {string} tab */
+export const pageCode = (tab) => dossierCode(tab).slice('dossier_'.length);
 
 /** What the Chronicle can be narrowed to (domain/changeLog/changeLog.js :: KINDS). */
 const CHRONICLE_KINDS = Object.freeze(['settlement', 'institutions', 'goods', 'crises', 'powers', 'people', 'history', 'texts', 'sharing', 'versions', 'other']);
@@ -91,7 +93,7 @@ export function sendReason(error) {
   const said = String(error?.message || '').toLowerCase();
   const status = Number(error?.status) || 0;
   if (/save limit reached/.test(said)) return 'limit';
-  if (/failed to fetch|network|load failed|timeout|timed out/.test(said)) return 'offline';
+  if (/failed to fetch|fetch failed|networkerror|network (?:error|request|connection)|load failed|timeout|timed out/.test(said)) return 'offline'; // not "network" alone: a throw can name a field of that name
   if (status === 429 || /rate.?limit|too many/.test(said)) return 'too_many';
   if (status === 401 || status === 403 || /not authori[sz]ed|permission|row-level security/.test(said)) return 'not_allowed';
   return status >= 500 ? 'server' : 'other';

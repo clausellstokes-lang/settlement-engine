@@ -13,6 +13,7 @@ import {
   toggleGalleryReaction,
 } from '../lib/gallery.js';
 import { navigate } from './useRoute.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 import { useStore } from '../store/index.js';
 import { wholeListKey } from '../components/gallery/galleryUtils.js';
 import { useEnsureSavedSettlementsLoaded } from './useOwnerScopedSaves.js';
@@ -268,9 +269,18 @@ export function useGalleryPageState(routeSlug = null) {
         setDossier(null);
         routeOwnerToLibrary(next);
       } else {
-        setDossier(next);
+        const { beside, ...page } = next;
+        setDossier(page);
+        // what stands beside the settlement comes when it comes; a like or a reaction pressed meanwhile is newer than the answer on its way
+        for (const fact of beside || []) {
+          void fact.then((/** @type {Record<string, any>} */ said) => {
+            if (dossierRequestGenRef.current !== requestGen) return;
+            setDossier((shown) => (shown && shown.id === page.id && Object.keys(said).every((key) => shown[key] === page[key]) ? { ...shown, ...said } : shown));
+          });
+        }
       }
     } catch (err) {
+      if (globalThis.navigator?.onLine !== false) tellBroken('open.shared', err, null);
       if (dossierRequestGenRef.current !== requestGen) return;
       // (55): never a word taken from the error; a read that failed or came too late says that it did not open
       console.error('[gallery] a settlement did not open', err);
@@ -544,7 +554,7 @@ export function useGalleryPageState(routeSlug = null) {
       setActionNotice('Imported to your Library.'); usedTool('gallery', 'import'); endedAction('import', 'done', { reason: 'gallery' });
     } catch (err) {
       endedAction('import', err?.refusal ? 'refused' : 'failed', { reason: sendReason(err) }); // a refusal keeps its own words; a failure is one line, never the machine's
-      if (!err?.refusal) console.error('[gallery] import failed', err);
+      if (!err?.refusal) { console.error('[gallery] import failed', err); tellBroken('open.import', err, null); }
       setActionError(err?.refusal ? err.message : 'The settlement was not imported. Try again.');
     } finally {
       setImportBusyId(null);
