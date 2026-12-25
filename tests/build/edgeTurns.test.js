@@ -7,10 +7,10 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { closeDeals, drift, straightDeals, addresses, images, RECORD_FILE, ROOMS, SALTS, TURNS, RIBBON_STEP } from '../../scripts/generate-edge-turns.mjs';
+import { closeDeals, drift, straightDeals, addresses, images, BAND, DARK, RECORD_FILE, ROOMS, SALTS, TURNS, RIBBON_STEP } from '../../scripts/generate-edge-turns.mjs';
 import { paperOffsets } from '../../src/design/paperNumber.js';
 import { RIBBON_STEP as SITE_STEP } from '../../src/lib/edgeTurn.js';
-import { turnSeeds } from '../../src/lib/edgeSeeds.js';
+import { turnBand, turnSeeds } from '../../src/lib/edgeSeeds.js';
 
 const ROOT = join(import.meta.dirname, '../..');
 const record = JSON.parse(readFileSync(RECORD_FILE, 'utf8'));
@@ -32,6 +32,17 @@ describe('the kept record', () => {
     const chance = (_, turn) => ({ t: { 4: 983, 7: 981 }[turn] ?? 100 * turn, b: 150 * turn });
     expect(closeDeals('/about/guide', chance)).toContain('/about/guide: the heads of turns 4 and 7 lie 2 px apart');
   });
+  it('a turned dark band keeps no wide bare notch and no straight side; the first one, which had both, is only read', () => {
+    for (const kind of ['desk', 'phone']) {
+      const of = (what) => record.runs[`dark:${kind}:${what}`];
+      expect(of('bare')).toHaveLength(TURNS);
+      expect(of('bare')[0], 'presence control: the first band\'s notch is found').toBeGreaterThan(BAND.bare);
+      expect(Math.max(...of('bare').slice(1))).toBeLessThanOrEqual(BAND.bare);
+      expect(Math.max(...of('step').slice(1)), 'two tiles meet').toBeLessThanOrEqual(BAND.step);
+      expect(Math.max(...of('side').slice(1)), 'in hundredths of the bar').toBeLessThanOrEqual(50);
+      expect(Math.min(...of('wander').slice(1))).toBeGreaterThanOrEqual(BAND.side);
+    }
+  });
   it('twelve of each kind, the first the image as it stands, no two alike', () => {
     for (const list of [SALTS.DARK_SALTS, SALTS.DARK_PHONE_SALTS, SALTS.FORGING_SALTS, SALTS.FOG_SALTS, ...Object.values(SALTS.HOME_SALTS)]) {
       expect(list).toHaveLength(TURNS);
@@ -41,10 +52,17 @@ describe('the kept record', () => {
     for (const at of [0, 1]) expect(new Set(SALTS.DARK_SALTS.slice(1).map((v) => v[at])).size).toBe(TURNS - 1);
     expect(SITE_STEP, 'the ribbon moves by the measured step').toBe(RIBBON_STEP);
   });
-  it('a turned image has the seeds moved and nothing else but a dark head\'s waves', () => {
+  // (a dark band's tile holds no end of its foot any more, so its noise is stitched to a narrower one and its two ends stand further out)
+  it('a turned image has the seeds moved and nothing else but a dark band\'s waves, tile and ends', () => {
     const image = encodeURIComponent(images()['dark:desk']);
-    const plain = (s) => s.replace(/seed%3D%22\d+/g, '').replace(/baseFrequency%3D%220\.00\d+/g, '');
-    const dark = turnSeeds(image, SALTS.DARK_SALTS[1]);
+    const plain = (s) => s.replace(/seed%3D%22\d+/g, '').replace(/baseFrequency%3D%220\.00\d+/g, '').replace(/stitch%22%20x%3D%22\d+(%22%20y%3D%22\d+%22%20width%3D%22)\d+/g, '$1').replace(/translate\(-?\d+\)/g, '');
+    const dark = turnBand(image, SALTS.DARK_SALTS[1]);
+    const tiles = (s) => [...s.matchAll(/stitch%22%20x%3D%22(\d+)%22%20y%3D%22\d+%22%20width%3D%22(\d+)/g)].map((m) => [+m[1], +m[2]]);
+    expect(tiles(image).length, 'presence control: the noise is stitched').toBeGreaterThan(0);
+    expect(tiles(dark)).toEqual(tiles(image).map(([x, w]) => [x + DARK.DARK_ENDS, w - 2 * DARK.DARK_ENDS]));
+    const ends = (s) => [...s.matchAll(/translate\((-?\d+)\)/g)].map((m) => +m[1]);
+    expect(ends(image)).toEqual([0, 0]);
+    expect(ends(dark)).toEqual([-DARK.DARK_OUT, DARK.DARK_OUT]);
     expect(plain(dark)).toBe(plain(image));
     const seeds = (s) => [...s.matchAll(/seed%3D%22(\d+)/g)].map((m) => +m[1]);
     const [head, foot] = SALTS.DARK_SALTS[1];

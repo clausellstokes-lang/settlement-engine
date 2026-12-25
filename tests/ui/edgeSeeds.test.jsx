@@ -56,9 +56,13 @@ describe('an edge laid costs one reading', () => {
     const back = layDarkBand(bar, 3);
     expect(bar.style.getPropertyValue('--dark-turned')).toBe(image(100 + DARK_SALTS[3][1])); // its one seed is the last, the foot's
     expect(document.querySelectorAll('.page-wash')).toHaveLength(0);
-    expect(log).toEqual(['styles', 'read', 'write']);
+    // (two writes more than the image: a turned band is cut by slices of its own)
+    expect(log).toEqual(['styles', 'read', 'write', 'write', 'write']);
+    expect(['slice', 'band'].map((k) => bar.style.getPropertyValue(`--dark-${k}`))).toEqual(['var(--wash-dark-slice-in)', 'var(--wash-dark-band-in)']);
     back();
-    expect(bar.style.getPropertyValue('--dark-turned')).toBe('');
+    for (const k of ['turned', 'slice', 'band']) expect(bar.style.getPropertyValue(`--dark-${k}`)).toBe('');
+    layDarkBand(bar, 0)();
+    expect(bar.style.getPropertyValue('--dark-slice'), 'the first band is cut as it was').toBe('');
     bar.remove();
   });
 });

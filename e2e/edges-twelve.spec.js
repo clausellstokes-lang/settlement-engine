@@ -6,15 +6,19 @@
  * - THE RIBBON: none either, its head wanders 10 px and more, and its middle is the full dark.
  * - A SETTLEMENT'S SHEET, at 1,440, 1,920 and a phone: the dark band's head and foot read nowhere straight, the head dissolves over 8 px and
  *   wanders, the foot wanders; the dark is nowhere wider than the paper under it; every word of the bar stands on the full dark and none of the
- *   foot's dark on the search line's words; no straight row beside the sheet at the bar's top or foot.
+ *   foot's dark on the search line's words; no straight row beside the sheet at the bar's top or foot. The foot stands bare nowhere wider than
+ *   16 px and at no one place at every number; the band's two sides each wander 6 px and more over the bar's height, no run of them longer than
+ *   half of it. And a saved settlement's own deal: the papers of two more addresses a number, the ones whose own number it is.
  * - THE BOOKMARK: its outer side, its top and its foot read nowhere straight and wander.
  * - THE HOME PAGE: no side of its four sheets reads straight at the turns looked at.
  * One load a turn; each kind a test of its own, so that they run side by side.
  */
 import { test, expect } from '@playwright/test';
 import { ACTIONS, atRest, makeSettlement, prepare, settle } from './support/pageProof.js';
-import { edge, shot, standAt, STRAIGHT } from './support/edgeRead.js';
+import { contour, edge, longestRun, shot, standAt, STRAIGHT } from './support/edgeRead.js';
 import { SETTINGS } from '../scripts/generate-wash-outlines.mjs';
+import { BAND } from '../scripts/generate-edge-turns.mjs';
+import { fnv, paperOffsets } from '../src/design/paperNumber.js';
 
 const TURNS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const { above: ABOVE, below: BELOW } = SETTINGS.dossier.darkFoot;
@@ -90,11 +94,13 @@ for (const [path, width] of /** @type {const} */ ([['/terms', 1440], ['/compendi
   });
 }
 
+/** Two saved settlements whose own number is `turn` (src/lib/edgeTurn.js, edgeTurn), by their addresses. @param {number} turn */
+const ownNumber = (turn) => Array.from({ length: 400 }, (_, i) => `/settlements/own-${i}`).filter((a) => fnv(`${a}:dossier`) % 12 === turn).slice(0, 2);
 const ALONE = (/** @type {string} */ ground, /** @type {string} */ what) => `body { background: ${ground} !important; } body * { visibility: hidden !important; } ${what} { visibility: visible !important; }`;
 for (const [face, width] of /** @type {const} */ ([['saved', 1440], ['saved', 1920], ['made', 402], ['saved', 402]])) {
   test(`a settlement's sheet (${face}) at ${width}: its dark band${width < 600 ? '' : ' and its bookmark'}, at eleven turns`, async ({ browser }) => {
-    test.setTimeout(300_000);
-    const phone = width < 600, faults = [], seeds = new Set();
+    test.setTimeout(420_000);
+    const phone = width < 600, faults = [], seeds = new Set(), notches = /** @type {number[]} */ ([]);
     const row = face === 'made' ? { path: '/create' } : { path: '/settlements/proof-save-1', who: 'free', seed: ['save'] };
     let { ctx, page } = await at(browser, 1, row, { width, height: phone ? 874 : 900 });
     for (const turn of TURNS) {
@@ -122,7 +128,8 @@ for (const [face, width] of /** @type {const} */ ([['saved', 1440], ['saved', 19
       const seen = async (/** @type {string} */ css) => { const h = await page.addStyleTag({ content: css }); await page.waitForTimeout(60); const s = await shot(page); await h.evaluate((/** @type {any} */ n) => n.remove()); return s; };
       const inked = await shot(page), bare = await seen('input[aria-label="Search this dossier"]::placeholder { color: transparent !important; }');
       const both = '.dossier-ground, [data-dark-bar]';
-      const [w, k, pw, pk] = [await seen(ALONE('#fff', both)), await seen(ALONE('#000', both)), await seen(ALONE('#fff', '.dossier-ground')), await seen(ALONE('#000', '.dossier-ground'))];
+      const two = async (/** @type {string} */ what) => [await seen(ALONE('#fff', what)), await seen(ALONE('#000', what))];
+      let [w, k] = await two(both); const [pw, pk] = await two('.dossier-ground');
       const W = w.width, H = w.height, alpha = (/** @type {number} */ x, /** @type {number} */ y) => 1 - (w.g(x, y) - k.g(x, y)) / 255;
       const tone = (/** @type {number} */ x, /** @type {number} */ y) => { const a = alpha(x, y); return a > 0.05 ? k.g(x, y) / a : null; };
       const paper = (/** @type {number} */ x, /** @type {number} */ y) => { const a = 1 - (pw.g(x, y) - pk.g(x, y)) / 255; return a > 0.05 ? pk.g(x, y) / a : null; };
@@ -134,11 +141,13 @@ for (const [face, width] of /** @type {const} */ ([['saved', 1440], ['saved', 19
       const n = R - L - 16, head = edge(n, 62, (i, d) => alpha(L + 8 + i, Math.max(0, T - 60 + d)));
       expect(head.read, 'presence control: the head is read').toBeGreaterThan(n * 0.95);
       straight(faults, `turn ${turn} the band's head`, head, phone ? 4 : 6);
+      const step = Math.max(...head.mid.map((/** @type {number} */ v, /** @type {number} */ i) => (i ? Math.abs(v - head.mid[i - 1]) : 0)));
+      if (step > BAND.step) say(`the band's head steps ${step} px from one column to the next: its tiles do not meet`);
       const depth = Array.from({ length: n }, (_, i) => { let a = 0, b = 0; for (let y = T + 2; y > Math.max(0, T - 60); y--) { const v = alpha(L + 8 + i, y); if (v >= 0.9) a = y; if (v < 0.1) { b = y; break; } } return a - b; }).sort((p, q) => p - q)[n >> 1];
       if (depth < 8) say(`the band's head dissolves over ${depth} px`);
       straight(faults, `turn ${turn} the band's foot`, edge(n, ABOVE + BELOW + 2, (i, d) => share(L + 8 + i, B + BELOW + 1 - d)), 6);
       // the dark nowhere wider than its paper, the full dark at the card's edge
-      for (const [side, x0, dir] of /** @type {const} */ ([['left', Math.round(g.card.l) - 1, -1], ['right', Math.round(g.card.r), 1]])) {
+      const within = (/** @type {string} */ whose) => { for (const [side, x0, dir] of /** @type {const} */ ([['left', Math.round(g.card.l) - 1, -1], ['right', Math.round(g.card.r), 1]])) {
         let wide = 0, pale = 0, hard = 0;
         for (let y = Math.max(0, T + 6); y <= B - 6; y++) {
           let x = x0; while (x >= 0 && x < W && alpha(x, y) >= 0.5) x += dir;
@@ -150,7 +159,41 @@ for (const [face, width] of /** @type {const} */ ([['saved', 1440], ['saved', 19
           let from = null, to = null; for (let q = x0; q >= 0 && q < W; q += dir) { const a = alpha(q, y); if (from === null && a < 0.9) from = q; if (a < 0.1) { to = q; break; } }
           if (from !== null && to !== null && Math.abs(to - from) < 8) hard++;
         }
-        if (wide || pale || hard) say(`${side}: ${wide} rows darker than the paper is wide, ${pale} not full dark at the card's edge, ${hard} cut short`);
+        if (wide || pale || hard) say(`${whose}${side}: ${wide} rows darker than the paper is wide, ${pale} not full dark at the card's edge, ${hard} cut short`);
+      } };
+      within('');
+      // the band alone: how wide its foot stands bare, and where; its two sides over the bar's height, whole: a phone's glass cuts them, so there
+      // the page is moved aside to look at each
+      const band = async (/** @type {number} */ by) => {
+        const b = await seen(`${ALONE('#fff', '[data-dark-bar]')} [data-dark-bar] * { visibility: hidden !important; }${by ? ` html { overflow: hidden !important; } body, .page-wash, main#main-content { overflow: visible !important; } body { transform: translateX(${by}px) !important; }` : ''}`);
+        const ink = 255 - b.g(W >> 1, T + 30);
+        return (/** @type {number} */ x, /** @type {number} */ y) => (x + by < 0 || x + by >= W ? 0 : (255 - b.g(x + by, y)) / ink);
+      };
+      const tall = B - T, aside = phone ? 60 : 0, whole = await band(0), left = phone ? await band(aside) : whole, right = phone ? await band(-aside) : whole;
+      const barest = (/** @type {(x: number, y: number) => number} */ of, /** @type {(x: number, open: boolean) => void} */ each = () => {}) => {
+        let wide = 0, widest = 0;
+        for (let x = 0; x < W; x++) {
+          let y = B - 12; while (y < B - 4 && of(x, y) >= 0.5) y++;
+          const open = of(x, B - 16) >= 0.5 && y < B - 4;
+          each(x, open); wide = open ? wide + 1 : 0; widest = Math.max(widest, wide);
+        }
+        return widest;
+      };
+      // (outside the card's edges no foot hangs at any number: the band's corners)
+      const widest = barest(whole, (x, open) => { if (x >= L && x < R) notches[x] = (notches[x] || 0) + +open; });
+      if (turn === 1) {
+        // the first band on the same bar, which keeps its notch
+        const laid = await page.evaluate(() => { const b = /** @type {HTMLElement} */ (document.querySelector('[data-dark-bar]')), was = b.style.cssText; b.style.setProperty('--dark-turned', 'var(--wash-dark)'); b.style.removeProperty('--dark-slice'); b.style.removeProperty('--dark-band'); return was; });
+        expect(barest(await band(0)), 'presence control: the first band\'s notch is found').toBeGreaterThan(BAND.bare);
+        await page.evaluate((/** @type {string} */ was) => { /** @type {HTMLElement} */ (document.querySelector('[data-dark-bar]')).style.cssText = was; }, laid);
+      }
+      if (widest > BAND.bare) say(`the band's foot stands bare over ${widest} px`);
+      for (const [name, from] of /** @type {const} */ ([['left', (/** @type {number} */ i, /** @type {number} */ d) => left(Math.round(g.card.l) - 50 + d, T + 4 + i)], ['right', (/** @type {number} */ i, /** @type {number} */ d) => right(Math.round(g.card.r) + 49 - d, T + 4 + i)]])) {
+        const c = contour(tall - 13, 110, 0.5, from), e = c.filter((v) => v !== null);
+        expect(e.length, `presence control: turn ${turn}: the band's ${name} side is read at every row`).toBe(tall - 13);
+        expect(Math.min(...e), `presence control: turn ${turn}: the band's ${name} side is seen whole`).toBeGreaterThan(0);
+        const wander = Math.max(...e) - Math.min(...e), run = longestRun(c);
+        if (wander < BAND.side || run > tall / 2) say(`the band's ${name} side wanders ${wander} px, ${run} of ${tall} px straight`);
       }
       // the words on the full dark, the foot's dark on none
       if (!phone) {
@@ -177,8 +220,16 @@ for (const [face, width] of /** @type {const} */ ([['saved', 1440], ['saved', 19
         expect(side.read, 'presence control: the bookmark\'s side is read').toBeGreaterThan(tall / 2);
         straight(faults, `turn ${turn} the bookmark's side`, side, 4);
         straight(faults, `turn ${turn} the bookmark's head`, edge(Math.round(q.r - q.l) - 24, 60, (i, d) => ink(Math.round(q.l) + 12 + i, Math.round(q.t) - 52 + d)), 4);
+        // the same band on the papers other saved settlements of this number have
+        for (const address of ownNumber(turn)) {
+          await page.evaluate((/** @type {any} */ o) => { for (const [k, v] of Object.entries(o)) /** @type {HTMLElement} */ (document.querySelector('.page-wash')).style.setProperty(`--paper-o${k}`, `${v}px`); }, paperOffsets(address, turn, true));
+          [w, k] = await two(both);
+          within(`${address} `);
+        }
       }
     }
+    // (by the first band's slices one stood in the middle at every number)
+    expect(Math.max(...Object.values(notches)), 'turns whose foot stands bare at one place').toBeLessThanOrEqual(6);
     expect(seeds.size, 'eleven turns, eleven bands').toBe(TURNS.length);
     expect(faults).toEqual([]);
     await ctx.close();

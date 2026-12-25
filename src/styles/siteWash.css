@@ -164,7 +164,8 @@
   /* `--dark-turned` (EDGES 1): the image `--wash-dark` with the seeds of the settlement's own number, laid on the bar by the card
      (OutputContainer.jsx) in the step that first draws them; until the card stands no dark is drawn, so none is ever replaced by another.
      Where a card stands and no band was laid, the first edge (`--dark-first`, below), so no bar is ever left without its dark */
-  border-image: var(--dark-turned, var(--dark-first)) var(--wash-dark-slice) / var(--wash-dark-band) / var(--wash-dark-reach) round;
+  /* (`--dark-slice` and `--dark-band`: a turned band's own, whose tile holds no end of the foot: lib/edgeSeeds.js) */
+  border-image: var(--dark-turned, var(--dark-first)) var(--dark-slice, var(--wash-dark-slice)) / var(--dark-band, var(--wash-dark-band)) / var(--wash-dark-reach) round;
 }
 /* (the first edge of the dark, for a bar whose card stands: above) */
 .page-wash[data-sheet="dossier"]:has(.dossier-ground) { --dark-first: var(--wash-dark); }

@@ -244,9 +244,10 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
       // UNDER THE BAR'S FOOT THE ENDS TURN INWARD (unit C3): from the band's top to the bar's foot the ends' bands move in from
       // outside the card's edge to inside it, both by the one ramp (so the dark's end is never cut along the card's edge), and
       // under the foot no dark lies past the card's edge (where the box stands)
-      + `<g mask="url(#w)"><rect width="${box.x}" height="100%"/><rect x="${xr}" width="${box.w - xr}" height="100%"/>`
-      + `<rect x="${box.x}" width="${foot.ends}" height="100%" fill="url(#gl)"/>`
-      + `<rect x="${xr - foot.ends}" width="${foot.ends}" height="100%" fill="url(#gr)"/></g></mask>`
+      // (each end a group of its own, standing where it is drawn; a turned band moves the two outward: src/lib/edgeSeeds.js, turnBand)
+      + `<g mask="url(#w)"><g transform="translate(0)"><rect width="${box.x}" height="100%"/>`
+      + `<rect x="${box.x}" width="${foot.ends}" height="100%" fill="url(#gl)"/></g><g transform="translate(0)">`
+      + `<rect x="${xr}" width="${box.w - xr}" height="100%"/><rect x="${xr - foot.ends}" width="${foot.ends}" height="100%" fill="url(#gr)"/></g></g></mask>`
       + filter('k', ease(p.slope), `<feTurbulence type="fractalNoise" baseFrequency="${foot.fx} ${foot.fy}" numOctaves="${foot.oct}" seed="${foot.seed}" stitchTiles="stitch" x="${box.x}" y="0" width="${box.q}" height="${fy1}" result="t"/><feTile in="t" result="n"/>`)
       + `<mask id="u" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#k)"><rect width="100%" height="100%" fill="#fff" mask="url(#o)"/></g></mask>`
     : '';
@@ -351,10 +352,15 @@ function boxOf(p, l, r, [across, down], top = 0) {
 // carries no paper; src/styles/siteWash.css), the layer reaching `below` px under the bar's foot (`--wash-dark-below`)
 // and the bar keeps `room` px over what follows it (`--wash-dark-room`); without one, the dark's slice is the paper's and
 // its layer ends 4 px under the bar's foot, as before.
+// THE TURNED BAND'S SLICES (EDGES 1): the ramps that turn the foot inward at the band's ends lie in the first and the last `ends` px of the
+// middle slice, which repeats, so at every joint of two tiles the foot was bare, at one place whatever the noise. A turned band's corners are
+// `ends` px deeper (`--wash-dark-slice-in`, `--wash-dark-band-in`), so its ramps are drawn once, at its ends, and its tile holds noise alone,
+// stitched to the narrower tile (src/lib/edgeSeeds.js). The first band keeps its slices.
 const ring = (l, r, b, t, dt = null, foot = null) => `--wash-paper-slice: ${t} ${r + 1} ${b + 1} ${l + 1}; --wash-paper-band: ${t}px ${r + 1}px ${b + 1}px ${l + 1}px; `
   + `--wash-paper-reach: 0 ${r}px ${b}px ${l}px;`
   + (dt === null ? '' : ` --wash-paper-sides: ${r + 1}px ${b + 1}px ${l + 1}px; --wash-dark-band: ${foot ? `calc(100% - ${foot.above + foot.below}px)` : '100%'} ${r + 1}px ${foot ? foot.above + foot.below : 0}${foot ? 'px' : ''} ${l + 1}px; --wash-dark-reach: ${dt}px ${r}px 0 ${l}px; --wash-dark-clip: ${Math.max(l, r, dt)}px;`
-    + ` --wash-dark-slice: ${foot ? `${t} ${r + 1} ${foot.above + foot.below} ${l + 1}` : `${t} ${r + 1} ${b + 1} ${l + 1}`}; --wash-dark-below: ${foot ? foot.below : 4}px; --wash-dark-room: ${foot ? foot.room : 0}px;`);
+    + ` --wash-dark-slice: ${foot ? `${t} ${r + 1} ${foot.above + foot.below} ${l + 1}` : `${t} ${r + 1} ${b + 1} ${l + 1}`}; --wash-dark-below: ${foot ? foot.below : 4}px; --wash-dark-room: ${foot ? foot.room : 0}px;`
+    + (foot ? ` --wash-dark-slice-in: ${t} ${r + 1 + foot.ends} ${foot.above + foot.below} ${l + 1 + foot.ends}; --wash-dark-band-in: calc(100% - ${foot.above + foot.below}px) ${r + 1 + foot.ends}px ${foot.above + foot.below}px ${l + 1 + foot.ends}px;` : ''));
 
 /** The outline of one name: its parameters, both masks, and the stylesheet the product imports. */
 export function outline(name) {
