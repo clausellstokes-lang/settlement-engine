@@ -318,7 +318,7 @@ export function law11(T, town) {
   // 11b.landOffers: a tick of "What the land offers" naming a material whose every ground is used up
   {
     const ls = T.tabs['Systems/Resources'] || [];
-    const i = ls.findIndex((l) => l === 'What the land offers');
+    const i = ls.findIndex((l) => l === 'What the land offers:');
     if (i >= 0 && ls[i + 1]) {
       for (const tick of ls[i + 1].split('✓').map((x) => x.trim()).filter(Boolean)) {
         const hit = OFFERS.find(([re]) => re.test(tick));
