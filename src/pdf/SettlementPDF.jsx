@@ -121,6 +121,9 @@ export function SettlementPDF({
   // built by the CALLER (`utils/generateSettlementPDF.js` → `domain/voices/voicePlan.js :: printedQuotesOf`) on its own
   // thread and posted as plain data, never a liar's line. Null (every other caller): no card prints a quote.
   voiceQuotes = null,
+  // WHAT EACH POWER SAYS: the power's name to its rows, `{ label, text }`, chosen by the CALLER and posted as plain strings, as
+  // the quotes are. Null (every other caller): no card prints them.
+  powerSays = null,
   // THE PERSON CARDS' TWO LINES (N-145 point 5 (a); PRINTED MEASURE 1): the card's id to its roots' line and bond's line,
   // built by the CALLER with the maker's page's own functions and posted as plain strings. Null: no card prints them.
   cardLines = null,
@@ -227,7 +230,7 @@ export function SettlementPDF({
       {inc('institutions')        && <Institutions         settlement={safe} chapter={chapterOf('institutions')} narrativeMode={useAi} vm={vm} voices={voiceQuotes} />}
       {inc('economicsTrade')      && <EconomicsTrade       settlement={safe} chapter={chapterOf('economics')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('resourcesProduction') && <ResourcesProduction  settlement={safe} chapter={chapterOf('resources')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {inc('powerStructure')      && <PowerStructure       settlement={safe} chapter={chapterOf('power')} narrativeMode={useAi} vm={vm} stateProse={stateProse} primaryStress={primaryStress} voices={voiceQuotes} />}
+      {inc('powerStructure')      && <PowerStructure       settlement={safe} chapter={chapterOf('power')} narrativeMode={useAi} vm={vm} stateProse={stateProse} primaryStress={primaryStress} voices={voiceQuotes} says={powerSays} />}
       {inc('defenseSecurity')     && <DefenseSecurity      settlement={safe} chapter={chapterOf('defense')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('viabilityAssessment') && <ViabilityAssessment  settlement={safe} chapter={chapterOf('viability')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('npcQuickRef')         && <NPCQuickRef          settlement={safe} chapter={chapterOf('npcQuickRef')} narrativeMode={useAi} vm={vm} />}

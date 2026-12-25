@@ -29,6 +29,7 @@
  *
  * Pure apart from the file reads of arm 1; arm 2 reads the records it is handed.
  */
+import { POWER_SAYS_FILES } from './spokenFiles.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
@@ -568,7 +569,7 @@ export function listFiles(root) {
     }
   };
   for (const r of ARM1_ROOTS) walk(r);
-  return files;
+  return files.filter((file) => !POWER_SAYS_FILES.includes(file)); // a speaker's word is no claim of the page
 }
 
 /** @param {string} root @returns {Array<{ file: string, thing: string, text: string }>} */
