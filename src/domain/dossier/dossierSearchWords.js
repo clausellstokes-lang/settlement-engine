@@ -1,27 +1,35 @@
 /**
  * dossierSearchWords.js - THE TABLE OF COMMON WORDS for the dossier's own search (SEARCH 1; the owner's order of
  * 2026-12-19, "Search that also finds common words for a service it institutions or people or other objects, so
- * "forger" finds the scriveners, sorted by relevance"; the chair's AA-2 point 8 (i)).
+ * "forger" finds the scriveners, sorted by relevance"; the chair's AA-2 point 8 (i); made the players' own words by the lane
+ * SEARCH WORDS of 2026-12-25).
  *
- * A row is a GROUP: its COMMON words, what a person at the table types, and its OWN words, what the town's pages print
- * for the things that answer, taken from the catalogue letter for letter (a house's name or a word of it, a service, a
- * title or a role, a good, a resource). A typed query that is a common word, whole, or one with an "s" added at its
- * end, also searches the group's own words; a query that is only part of a common word names no group, nor does a
- * common word with its last "s" taken off. So a row lists the singular a person types. Each own
- * word is searched through the search's one matcher over the same names and text (dossierSearch.js :: searchOwnWordsFor). So a common word finds nothing that its own words, typed in full, would not find there.
+ * A row is a GROUP: its COMMON words, what a player at the table says (a thing, a verb, a tie: healer, sleep, married), and its
+ * OWN words, what the dossier's pages print for what answers, taken from the catalogue letter for letter (a house's name or a
+ * word of it, a service, a title or a role, a good, a resource, a tie, a crisis, a head of a list), THE BEST ANSWER FIRST:
+ * persons and houses before services. A typed query that is a common word, whole, in the singular or the plural, or a form of
+ * a verb ("gambling" is "gamble"), also searches the group's own words; a query that is only part of a common word names no
+ * group. Each own word is searched through the one matcher over the same names and text (dossierSearch.js ::
+ * searchOwnWordsFor, dossierSearchMatch.js), so a common word finds nothing that its own words, typed in full, would not find
+ * there. An own word that holds the typed word is found by the typed word itself.
  *
- * THE RULES OF A ROW: a common word only where the things' own names do not already hold it; British and American
- * spellings both stand as common words where they differ (the search also reads either spelling as both,
- * dossierSearchSpellings.js); an own word counts only as whole words; no slur, no vulgar word, no name of a real people, faith,
- * nation or person. The rows about slavery, and two more rows of the criminal class the chair names, take no common
- * word, and no group's own word reaches them.
+ * THE RULES OF A ROW: British and American spellings both stand as common words where they differ (the search also reads
+ * either spelling as both, dossierSearchSpellings.js); an own word counts only as whole words; no slur, no vulgar word, no name
+ * of a real people, faith, nation or person. The rows about slavery, and two more rows of the criminal class the chair names,
+ * take no common word, and no group's own word reaches them.
+ *
+ * WHO RULES is no row: its words (`SEARCH_SEAT_WORDS`, below) are answered from the record.
  *
  * Data only. Read by the search's lazy chunk alone, never by first paint.
  *
  * @enforced-by tests/domain/dossier/dossierSearchWords.test.js
  * @enforced-by tests/security/dossierSearchWords.test.js
- * @type {ReadonlyArray<Readonly<{ common: ReadonlyArray<string>, own: ReadonlyArray<string> }>>}
  */
+
+/** Every market the catalogue names but the held ones: "Market" alone would reach those too. */
+const MARKETS = Object.freeze(['Market square', 'Weekly market', 'Daily markets', 'Periodic market', 'Multiple market squares', 'District markets', 'Five-day market', 'Daily bazaars', 'District bazaars', 'Strangers\' market', 'Fish market', 'Market access']);
+
+/** @type {ReadonlyArray<Readonly<{ common: ReadonlyArray<string>, own: ReadonlyArray<string> }>>} */
 export const SEARCH_WORD_GROUPS = Object.freeze([
   // THE SCRIBE'S DESK (the first row is the owner's own example)
   row(['forger', 'copyist', 'clerk', 'secretary', 'scribe', 'notary'], ['Village scribe', 'the scribe', 'Scrivener', 'Notary', 'Letter writing', 'Contract recording', 'Document reading', 'Document writing', 'Copying services', 'Legal documents', 'Forged travel papers', 'Copyist services', 'Copying and reproduction', 'Written answer', 'Record of custom', 'Printing house', 'Document printing', 'Letter drafting', 'Advanced scribing', 'Scroll scribe']),
@@ -69,11 +77,11 @@ export const SEARCH_WORD_GROUPS = Object.freeze([
   row(['alehouse'], ['tavern', 'Ale house', 'inn', 'the innkeeper', 'Ale', 'Brewer', 'the brewster', 'Drink service']),
   row(['innkeep', 'barkeep', 'bartender', 'barman', 'barmaid', 'landlord', 'landlady', 'publican', 'host'], ['the innkeeper', 'the tavern keeper', 'the alewife', 'the coaching-inn keeper', 'the caravanserai keeper', 'the waystation keeper', 'tavern', 'inn', 'Alehouse', 'the brewster', 'the keeper of the houses', 'the keeper of the house']),
   row(['innkeeper'], ['the tavern keeper', 'the alewife', 'the coaching-inn keeper', 'the caravanserai keeper', 'the waystation keeper', 'inn', 'tavern', 'Alehouse', 'the brewster', 'the keeper of the houses', 'the keeper of the house']),
-  row(['eat', 'hungry', 'dinner', 'lunch', 'breakfast', 'supper', 'restaurant', 'dine', 'cook', 'kitchen', 'something to eat'], ['tavern', 'inn', 'Alehouse', 'Meals', 'Street food', 'Basic food', 'Food and drink', 'Bakers', 'Butchers', 'Fishmonger', 'Market', 'Basic provisions', 'Fresh bread', 'Fresh produce', 'Fresh fish', 'Farm produce', 'Food', 'Waystation', 'Farmland', 'Pastries', 'Preserved fish', 'Subsistence farming', 'Communal root cellar', 'Mill']),
-  row(['food', 'meal', 'groceries', 'ration', 'foodstuff'], ['tavern', 'inn', 'Bakers', 'Butchers', 'Fishmonger', 'Market', 'Provisions', 'Bread', 'Farm produce', 'Fresh produce', 'Farmland', 'Fishing community', 'Fisher\'s landing', 'Pastries', 'Preserved fish', 'Subsistence farming', 'Communal root cellar', 'Mill']),
-  row(['provisions', 'supplies', 'travel rations'], ['Market', 'Bakers', 'Butchers', 'Bread', 'Farm produce', 'Fresh produce', 'Equipment purchase', 'inn', 'Subsistence farming', 'Provisions', 'Mill', 'Equipment and supply', 'Farmland', 'Livestock', 'Honey and beeswax']),
-  row(['bakery', 'bakehouse', 'pastry', 'loaf', 'cake', 'pie', 'biscuit'], ['Bakers', 'the master baker', 'Batch baking', 'Fresh bread', 'Bread', 'Pastries', 'Mill', 'Flour', 'Market']),
-  row(['baker', 'bread'], ['Batch baking', 'Mill', 'Flour', 'Market', 'Pastries']),
+  row(['eat', 'hungry', 'dinner', 'lunch', 'breakfast', 'supper', 'restaurant', 'dine', 'cook', 'kitchen', 'something to eat'], ['tavern', 'inn', 'Alehouse', 'Meals', 'Street food', 'Basic food', 'Food and drink', 'Bakers', 'Butchers', 'Fishmonger', ...MARKETS, 'Basic provisions', 'Fresh bread', 'Fresh produce', 'Fresh fish', 'Farm produce', 'Food', 'Waystation', 'Farmland', 'Pastries', 'Preserved fish', 'Subsistence farming', 'Communal root cellar', 'Mill']),
+  row(['food', 'meal', 'groceries', 'ration', 'foodstuff'], ['tavern', 'inn', 'Bakers', 'Butchers', 'Fishmonger', ...MARKETS, 'Provisions', 'Bread', 'Farm produce', 'Fresh produce', 'Farmland', 'Fishing community', 'Fisher\'s landing', 'Pastries', 'Preserved fish', 'Subsistence farming', 'Communal root cellar', 'Mill']),
+  row(['provisions', 'supplies', 'travel rations'], [...MARKETS, 'Bakers', 'Butchers', 'Bread', 'Farm produce', 'Fresh produce', 'Equipment purchase', 'inn', 'Subsistence farming', 'Provisions', 'Mill', 'Equipment and supply', 'Farmland', 'Livestock', 'Honey and beeswax']),
+  row(['bakery', 'bakehouse', 'pastry', 'loaf', 'cake', 'pie', 'biscuit'], ['Bakers', 'the master baker', 'Batch baking', 'Fresh bread', 'Bread', 'Pastries', 'Mill', 'Flour', ...MARKETS]),
+  row(['baker', 'bread'], ['Batch baking', 'Mill', 'Flour', ...MARKETS, 'Pastries']),
   row(['slaughterhouse', 'abattoir', 'sausage', 'beef', 'pork', 'mutton', 'bacon', 'ham'], ['Butchers', 'the master butcher', 'Fresh meat', 'Game meat', 'Cured goods', 'Preserved meat', 'Livestock', 'Offal and by-products', 'Wild game sales']),
   row(['butcher', 'meat'], ['Hunter\'s lodge', 'Wildfowler', 'Livestock', 'Shepherd', 'Cured goods', 'Offal and by-products', 'Wild game sales']),
   row(['miller', 'grist', 'windmill', 'watermill', 'grind'], ['Mill', 'Mills', 'Grain milling', 'Grain grinding', 'Flour', 'Mill sites', 'River mills', 'the miller']),
@@ -81,21 +89,21 @@ export const SEARCH_WORD_GROUPS = Object.freeze([
   row(['winery', 'vineyard', 'winemaker'], ['Vintner', 'the vintner', 'Aged wine', 'Wine', 'Grapes', 'inn', 'tavern', 'the innkeeper', 'the tavern keeper']),
   row(['wine'], ['Vintner', 'the vintner', 'Grapes', 'tavern', 'inn', 'Drink service']),
   row(['milkmaid', 'creamery', 'cheesemaker', 'milk', 'cheese', 'butter', 'cream', 'dairy'], ['Dairy farmer', 'the dairy farmer', 'Fresh milk', 'Dairy', 'Cheese', 'Livestock', 'Butter']),
-  row(['pepper', 'seasoning', 'cinnamon', 'sugar'], ['Spices', 'Palm sugar', 'Foreign merchants', 'Market']),
+  row(['pepper', 'seasoning', 'cinnamon', 'sugar'], ['Spices', 'Palm sugar', 'Foreign merchants', ...MARKETS]),
 
   // THE CRAFTS
-  row(['armorer', 'armourer', 'weaponsmith', 'swordsmith'], ['Blacksmith', 'the smith', 'the master smith', 'Specialized metalworkers', 'the master metalworker', 'Armour repair', 'Weapon creation', 'Weapon smithing', 'Quality weapons and armour', 'Resident smith', 'Smith', 'Forge']),
+  row(['armorer', 'armourer', 'weaponsmith', 'swordsmith'], ['Blacksmith', 'the smith', 'the master smith', 'Specialized metalworkers', 'the master metalworker', 'Armour repair', 'Weapon creation', 'Weapon smithing', 'Quality weapons and armour', 'Resident smith', 'Smith']),
   row(['armour', 'armoury', 'shield', 'helmet', 'chainmail', 'breastplate'], ['Blacksmith', 'the smith', 'the master smith', 'Specialized metalworkers', 'the master metalworker', 'Weapon smithing', 'Weapon creation', 'Fine arms', 'Arms', 'Equipment purchase', 'Tanner', 'Resident smith', 'Tannery']),
   row(['sword', 'spear', 'axe', 'dagger', 'knife', 'mace', 'blade'], ['Blacksmith', 'the smith', 'the master smith', 'Specialized metalworkers', 'Weapon smithing', 'Weapon creation', 'Quality weapons and armour', 'Arms', 'Fine arms', 'Equipment purchase', 'Resident smith', 'Weapons']),
   row(['weapon', 'arms'], ['Blacksmith', 'the smith', 'the master smith', 'Specialized metalworkers', 'Bowyer', 'the bowyer', 'Equipment purchase', 'Resident smith']),
   row(['farrier', 'ironworker', 'toolmaker', 'forge', 'smithy', 'anvil', 'horseshoe', 'nails', 'ploughshare'], ['Blacksmith', 'the smith', 'the master smith', 'Horseshoeing', 'Tool repair', 'Tool manufacture', 'Smelter', 'Tools', 'Specialized metalworkers', 'Resident smith', 'Repairs', 'Iron refining']),
   row(['smith', 'blacksmith', 'metalworker'], ['the smith', 'the master metalworker', 'Tool repair', 'Horseshoeing', 'Basic smithing', 'Armour repair', 'Smelter', 'Resident smith', 'Repairs', 'Iron refining', 'Precision metalwork', 'Alloy production']),
-  row(['tool', 'shovel', 'hammer'], ['Blacksmith', 'the smith', 'Carpenter', 'Equipment purchase', 'Equipment hire', 'Market', 'Resident smith', 'Repairs', 'Weapon creation', 'Equipment and supply']),
+  row(['tool', 'shovel', 'hammer'], ['Blacksmith', 'the smith', 'Carpenter', 'Equipment purchase', 'Equipment hire', ...MARKETS, 'Resident smith', 'Repairs', 'Weapon creation', 'Equipment and supply']),
   row(['mend', 'fix', 'broken', 'repair'], ['Tool repair', 'Armour repair', 'Garment repair', 'Boot repair', 'Building repairs', 'Basic repairs', 'Rope repair', 'Boat repair', 'Blacksmith', 'Carpenter', 'Cobbler', 'Tailor', 'Repairs', 'Shoe repair', 'Cask repair', 'Repair and refit']),
   row(['archery', 'longbow', 'crossbow', 'quiver'], ['Bowyer', 'the bowyer', 'Bow crafting', 'Arrow production', 'Arrow and bolt production', 'Bows', 'Arrows', 'Crossbow bolts', 'Weapon creation', 'Weapons', 'Blacksmith', 'Hunter\'s lodge']),
   row(['bow', 'arrow', 'fletcher'], ['Bowyer', 'the bowyer', 'Hunting equipment', 'Hunter\'s lodge', 'Weapon creation', 'Weapons', 'Blacksmith', 'Wildfowler', 'Arms']),
-  row(['seamstress', 'dressmaker', 'clothier', 'clothes', 'dress', 'cloak', 'coat', 'shirt', 'robe', 'hat', 'sew'], ['Tailor', 'the tailor', 'Custom garments', 'Garment repair', 'Fine garments', 'Clothing', 'Weavers', 'Cloth', 'Market', 'Livery and uniforms', 'Working clothes', 'Fur garments', 'textiles', 'Textile labour', 'Market square']),
-  row(['tailor'], ['Weavers', 'Garment repair', 'Clothing', 'Cloth production', 'Livery and uniforms', 'Working clothes', 'textiles', 'Market']),
+  row(['seamstress', 'dressmaker', 'clothier', 'clothes', 'dress', 'cloak', 'coat', 'shirt', 'robe', 'hat', 'sew'], ['Tailor', 'the tailor', 'Custom garments', 'Garment repair', 'Fine garments', 'Clothing', 'Weavers', 'Cloth', ...MARKETS, 'Livery and uniforms', 'Working clothes', 'Fur garments', 'textiles', 'Textile labour', 'Market square']),
+  row(['tailor'], ['Weavers', 'Garment repair', 'Clothing', 'Cloth production', 'Livery and uniforms', 'Working clothes', 'textiles', ...MARKETS]),
   row(['shoemaker', 'shoe', 'cordwainer', 'sandal'], ['Cobbler', 'the cobbler', 'Custom boots', 'Boot repair', 'Custom footwear', 'Boots', 'Sandal-makers\' guild', 'Shoes', 'Shoe repair', 'Tanner']),
   row(['boot', 'cobbler'], ['Custom footwear', 'Tanner', 'Leather', 'Sandal-makers\' guild', 'Shoes', 'Shoe repair']),
   row(['joiner', 'woodworker', 'cabinetmaker', 'chair', 'table', 'cupboard', 'bench'], ['Carpenter', 'the carpenter', 'the master carpenter', 'Furniture making', 'Basic carpentry', 'Woodcarver', 'Furniture', 'Carved goods']),
@@ -125,15 +133,15 @@ export const SEARCH_WORD_GROUPS = Object.freeze([
   row(['banker', 'money changer', 'moneychanger', 'moneylender', 'money lender', 'lender', 'bank', 'borrow', 'usurer', 'change money'], ['Banking', 'Banking houses', 'Money changers', 'Pawnbroker', 'the pawnbroker', 'Currency exchange', 'Coin exchange', 'Loans', 'Small loans', 'Large loans', 'Deposit accounts', 'Letters of credit', 'Credit letters', 'Bullion exchange', 'Investment pooling', 'Merchant guilds']),
   row(['loan', 'credit'], ['Banking houses', 'Banking district', 'the banker', 'Money changers', 'Pawnbroker', 'the pawnbroker', 'Merchant guilds', 'Credit letters', 'Investment pooling']),
   row(['money', 'coin', 'cash'], ['Banking houses', 'Banking district', 'Money changers', 'Pawnbroker', 'Mint', 'Assay office', 'Loans', 'Bullion exchange', 'Credit letters', 'Investment pooling', 'the banker']),
-  row(['pawn', 'pawnshop', 'pawnbroker'], ['Pawnbroker', 'the pawnbroker', 'Loans', 'Small loans', 'Local fence', 'Commercial loans', 'loans', 'Money changers', 'Market']),
+  row(['pawn', 'pawnshop', 'pawnbroker'], ['Pawnbroker', 'the pawnbroker', 'Loans', 'Small loans', 'Local fence', 'Commercial loans', 'loans', 'Money changers', ...MARKETS]),
   row(['strongbox', 'vault', 'valuables'], ['Safe deposit', 'Safekeeping', 'Deposit accounts', 'Banking houses', 'Goods storage', 'Warehouse district']),
   row(['treasury', 'minting'], ['Mint', 'the mint master', 'Coin production', 'Coin exchange', 'Assay office', 'Bullion exchange']),
   row(['appraise', 'appraiser', 'valuation', 'how much is it worth'], ['Appraisal', 'Gem purchase', 'Assay office', 'the assayer', 'Pawnbroker', 'Jeweller', 'Auction house']),
-  row(['buy', 'purchase', 'shop', 'shopping', 'store', 'marketplace', 'stall', 'vendor', 'shopkeeper', 'general store', 'bazaar'], ['Market square', 'Market', 'Weekly market', 'Daily markets', 'Periodic market', 'District markets', 'Merchant guilds', 'Auction house', 'Pawnbroker', 'Equipment purchase', 'Merchant warehouses', 'International trade center', 'Fresh produce', 'Surplus sale', 'Annual fair', 'Merchants', 'Exports', 'Produced locally', 'Agora', 'Forum', 'Emporium', 'General trade', 'Wholesale trade', 'Large-scale trading', 'District trading', 'Seasonal trading', 'Luxury shops', 'Public auction', 'No-questions sales', 'Graded purchase']),
-  row(['sell', 'seller', 'sale', 'sell loot'], ['Market square', 'Market', 'Weekly market', 'Daily markets', 'Periodic market', 'District markets', 'Pawnbroker', 'the pawnbroker', 'Merchant guilds', 'Auction house', 'Consignment sales', 'Local fence', 'Fence', 'Goods purchase', 'International trade center', 'Annual fair', 'Merchants', 'Imports', 'Agora', 'Forum', 'Emporium', 'General trade', 'Wholesale trade', 'Large-scale trading', 'District trading', 'Seasonal trading', 'Public auction', 'Jewellery purchase', 'Trade brokerage', 'No-questions sales', 'Discreet sale', 'Recovered artefacts', 'Claim weighing', 'Exports', 'Produced locally']),
+  row(['buy', 'purchase', 'shop', 'shopping', 'store', 'marketplace', 'stall', 'vendor', 'shopkeeper', 'general store', 'bazaar'], ['Market square', ...MARKETS, 'Weekly market', 'Daily markets', 'Periodic market', 'District markets', 'Merchant guilds', 'Auction house', 'Pawnbroker', 'Equipment purchase', 'Merchant warehouses', 'International trade center', 'Fresh produce', 'Surplus sale', 'Annual fair', 'Merchants', 'Exports', 'Produced locally', 'Agora', 'Forum', 'Emporium', 'General trade', 'Wholesale trade', 'Large-scale trading', 'District trading', 'Seasonal trading', 'Luxury shops', 'Public auction', 'No-questions sales', 'Graded purchase']),
+  row(['sell', 'seller', 'sale', 'sell loot'], ['Market square', ...MARKETS, 'Weekly market', 'Daily markets', 'Periodic market', 'District markets', 'Pawnbroker', 'the pawnbroker', 'Merchant guilds', 'Auction house', 'Consignment sales', 'Local fence', 'Fence', 'Goods purchase', 'International trade center', 'Annual fair', 'Merchants', 'Imports', 'Agora', 'Forum', 'Emporium', 'General trade', 'Wholesale trade', 'Large-scale trading', 'District trading', 'Seasonal trading', 'Public auction', 'Jewellery purchase', 'No-questions sales', 'Discreet sale', 'Recovered artefacts', 'Claim weighing', 'Exports', 'Produced locally']),
   row(['market'], ['Merchant guilds', 'Annual fair', 'Auction house', 'Caravan masters\' exchange', 'Fresh produce', 'Surplus sale', 'Merchants', 'Exports', 'Agora', 'Forum', 'Emporium', 'General trade', 'Wholesale trade', 'Large-scale trading', 'District trading', 'Seasonal trading', 'Produced locally']),
-  row(['trader', 'tradesmen', 'merchant', 'dealer'], ['Merchants', 'Merchant guilds', 'the guild master', 'Merchant oligarchy', 'Caravan masters\' exchange', 'the exchange master', 'International trade center', 'Foreign merchants', 'Market', 'the senior guild master', 'First Magnate', 'Senior Trader', 'Emporium', 'General trade', 'Wholesale trade', 'Large-scale trading', 'Trade brokerage', 'Exports', 'Produced locally', 'inn']),
-  row(['trade route', 'goods', 'commerce', 'trading'], ['Exports', 'Imports', 'Market', 'Merchant guilds', 'Merchants', 'Trade goods', 'Caravan masters\' exchange', 'General trade', 'Wholesale trade', 'Large-scale trading', 'Trade brokerage', 'Trade facilitation', 'Trade regulation', 'Trade monopoly access']),
+  row(['trader', 'tradesmen', 'merchant', 'dealer'], ['Merchants', 'Merchant guilds', 'the guild master', 'Merchant oligarchy', 'Caravan masters\' exchange', 'the exchange master', 'International trade center', 'Foreign merchants', ...MARKETS, 'the senior guild master', 'First Magnate', 'Senior Trader', 'Emporium', 'General trade', 'Wholesale trade', 'Large-scale trading', 'Exports', 'Produced locally', 'inn']),
+  row(['trade route', 'goods', 'commerce', 'trading'], ['Exports', 'Imports', ...MARKETS, 'Merchant guilds', 'Merchants', 'Trade goods', 'Caravan masters\' exchange', 'General trade', 'Wholesale trade', 'Large-scale trading', 'Trade facilitation', 'Trade regulation', 'Trade monopoly access']),
   row(['made here', 'produce', 'what does it make'], ['Produced locally', 'Exports', 'Export']),
   row(['brought in', 'shortage', 'scarce', 'in short supply'], ['Needed, and not brought in', 'Imports', 'Resource scarcity', 'The Shortage']),
   row(['guild', 'guildmaster'], ['the guild master', 'Craft guilds', 'Merchant guilds', 'Merchants', 'Artisans', 'the senior guild master', 'Guild governance', 'Guild consortium', 'First Guildmaster', 'Master of the Guilds', 'Guildmaster', 'The Guild War', 'Journeymen\'s League', 'Quality standards']),
@@ -190,10 +198,10 @@ export const SEARCH_WORD_GROUPS = Object.freeze([
   row(['identify'], ['Magical identification', 'Item identification', 'Arcane identification', 'Enchanter\'s shop', 'Mages\' guild', 'Wizard\'s tower', 'Hedge wizard', 'Appraisal', 'Component identification', 'the wizard', 'the enchanter', 'the guild archmage', 'Alchemist quarter', 'Magic']),
   row(['alchemy', 'alchemist'], ['Alchemical products', 'Potion brewing', 'Potions', 'Alchemical', 'Apothecary', 'Specialist compounds']),
   row(['psychic', 'seer', 'soothsayer', 'oracle', 'prophet', 'fortune', 'tarot', 'tell the future', 'prophecy'], ['Charlatan fortune tellers', 'the fortune teller', 'Fortune telling', 'Divination and scrying', 'Scrying', 'Cold reading', 'Prophetic consultation', 'Hedge wizard', 'Fake prophecy', 'Illusion shows']),
-  row(['golem', 'automaton'], ['Golem workforce', 'the golem-master']),
+  row(['automaton'], ['Golem workforce', 'the golem-master']),
   row(['zombie', 'necromancer', 'undead'], ['Undead labor', 'the necromancer-overseer']),
   row(['demon', 'other worlds', 'planes'], ['Planar embassy', 'Planar traders', 'Planar transit', 'Extraplanar goods']),
-  row(['dreams', 'nightmare'], ['Dream parlors', 'the dream-keeper', 'Dream walking']),
+  row(['nightmare'], ['Dream parlors', 'the dream-keeper', 'Dream walking']),
 
   // LEARNING, MUSIC AND PLAY
   row(['school', 'teacher', 'tutor', 'university', 'student', 'learn', 'teach', 'lesson', 'study', 'class'], ['Education', 'Educational network', 'Advanced education', 'Higher education', 'Bardic college', 'Academy of magic', 'Sage\'s quarter', 'Great library', 'Parish church', 'Monastery or friary', 'Music lessons', 'the college master', 'Monastic schools', 'House of worship', 'Temple', 'the sage', 'Monasteries']),
@@ -239,10 +247,10 @@ export const SEARCH_WORD_GROUPS = Object.freeze([
   row(['soldier', 'army', 'troop', 'military', 'warrior', 'regiment', 'enlist', 'barracks', 'garrison', 'militia'], ['Barracks', 'Garrison', 'the garrison commander', 'Multiple garrisons', 'Citizen militia', 'the militia captain', 'Household levy', 'Standing forces', 'Citadel', 'Free company hall', 'Military', 'Town watch', 'Warband', 'Retinue', 'Warriors\' hall', 'Cohorts of the watch', 'Swift muster', 'Veteran Soldier', 'Emergency defence']),
   row(['old soldiers', 'veteran'], ['Veteran\'s lodge', 'Garrison', 'Barracks', 'Citizen militia', 'Veteran Soldier', 'Veteran expertise', 'Household levy']),
   row(['sellsword', 'bodyguard', 'mercenary', 'muscle', 'fighter', 'henchman', 'hired hand'], ['Free company hall', 'the company captain', 'Mercenary quarter', 'Hired blades', 'the blade captain', 'Guard hire', 'Armed escort', 'Contracted forces', 'Hireling hall', 'Adventurers\' charter hall', 'Mercenary hire', 'Bodyguard service', 'Escort', 'Escort contracts', 'Pit-fighter hire', 'Fighter hire', 'Emergency defence', 'Household levy']),
-  row(['hire', 'hireling', 'recruit', 'employ', 'employment', 'job', 'work', 'worker', 'labourer'], ['Hireling hall', 'the hiring master', 'Hired blades', 'Free company hall', 'Adventurers\' charter hall', 'Contract board', 'Carriers\' hiring hall', 'Mercenary quarter', 'Labour hire', 'Day labour', 'Hiring day', 'Guard hire', 'Workhouse', 'Craft guilds', 'Market', 'Mercenary hire', 'Mage hire', 'Specialist hire', 'Labourer hire', 'Hiring hall', 'Performer hire', 'Quest coordination', 'Major contracts', 'Labour house', 'Communal labour', 'Plot hook']),
+  row(['hire', 'hireling', 'recruit', 'employ', 'employment', 'job', 'work', 'worker', 'labourer'], ['Hireling hall', 'the hiring master', 'Hired blades', 'Free company hall', 'Adventurers\' charter hall', 'Contract board', 'Carriers\' hiring hall', 'Mercenary quarter', 'Labour hire', 'Day labour', 'Hiring day', 'Guard hire', 'Workhouse', 'Craft guilds', ...MARKETS, 'Mercenary hire', 'Mage hire', 'Specialist hire', 'Labourer hire', 'Hiring hall', 'Performer hire', 'Quest coordination', 'Major contracts', 'Labour house', 'Communal labour', 'Plot hook']),
   row(['quest', 'bounty board', 'notice board', 'adventurers guild', 'quest board', 'job board', 'adventure', 'adventurer', 'bounty', 'treasure hunt'], ['Adventurers\' charter hall', 'the charter master', 'Contract board', 'Multiple adventurers\' guilds', 'the senior charter master', 'Hireling hall', 'Monster response', 'Plot hook', 'Ancient ruins', 'Quest coordination', 'Monster bounties', 'Hiring hall', 'the lodge master']),
   row(['monster', 'monster hunter', 'creature', 'beast', 'dragon slayer'], ['Monster response', 'Adventurers\' charter hall', 'Multiple adventurers\' guilds', 'Hunter\'s lodge', 'Warden\'s Lodge', 'Beast trainers', 'Dragon resident', 'Monster hunting services', 'Beast & Raider Threat', 'Monster lore', 'Monster bounties', 'the dragon', 'Fear of the dragon']),
-  row(['outfitter', 'adventuring gear', 'gear', 'equipment', 'kit'], ['Dungeon delving supply district', 'the outfitter', 'Equipment purchase', 'Equipment hire', 'Blacksmith', 'Market', 'Tools', 'Hunting equipment', 'Specialist equipment', 'Equipment and supply', 'Resident smith', 'Repairs', 'Weapon creation', 'Market square', 'Tool repair']),
+  row(['outfitter', 'adventuring gear', 'gear', 'equipment', 'kit'], ['Dungeon delving supply district', 'the outfitter', 'Equipment purchase', 'Equipment hire', 'Blacksmith', ...MARKETS, 'Tools', 'Hunting equipment', 'Specialist equipment', 'Equipment and supply', 'Resident smith', 'Repairs', 'Weapon creation', 'Market square', 'Tool repair']),
   row(['dungeon', 'ruin', 'treasure', 'loot'], ['Ancient ruins', 'Recovered artefacts', 'Dungeon delving supply district', 'Dungeon maps', 'Treasure appraisal', 'Adventurers\' charter hall', 'Claim grading', 'Claim weighing', 'Quest coordination']),
 
   // THE CRIMINAL CLASS (the held rows take none)
@@ -280,7 +288,7 @@ export const SEARCH_WORD_GROUPS = Object.freeze([
   row(['traitor', 'betray', 'betrayal', 'turncoat'], ['Recently Betrayed', 'Infiltrated', 'Infiltration', 'A Secret Between Them', 'betrayed', 'betrayal']),
   row(['faction', 'power', 'party in power', 'influential', 'powerful'], ['Power', 'Nobility', 'Merchants', 'Military', 'Religion', 'Artisans', 'Thieves\' Guild', 'The Independent Bloc', 'People\'s Council', 'The Inquiry', 'Peace Movement']),
   row(['villager', 'townsfolk', 'inhabitant', 'people', 'person', 'resident', 'who lives here', 'npc'], ['NPC', 'Dwellings', 'Housing']),
-  row(['neighbour', 'nearby town', 'other settlements'], ['Neighbour']),
+  row(['nearby town', 'other settlements'], ['Neighbour']),
 
   // WHAT GOES WRONG
   row(['crisis', 'trouble', 'problem', 'danger', 'emergency', 'threat'], ['Crisis', 'Tension', 'Conflict', 'Crime wave', 'Monster response', 'The Scandal', 'The Trade Collapse', 'The Crash', 'The Wild Magic']),
@@ -308,7 +316,7 @@ export const SEARCH_WORD_GROUPS = Object.freeze([
   row(['forest', 'woodland', 'grove'], ['Managed woodland', 'Woodcutter\'s camp', 'Ancient grove', 'Hunting grounds', 'Druid Circle', 'Foraging areas', 'Timber']),
   row(['swamp', 'bog', 'marsh'], ['Marshlands', 'Reeds', 'Peat', 'the peat-reeve']),
   row(['miner', 'mining', 'ore', 'mine'], ['Mine', 'Mine (open cast)', 'the mine captain', 'Iron ore deposits', 'Precious metal veins', 'Coal or peat deposits', 'Gemstone deposits', 'Smelter', 'Iron ore']),
-  row(['iron', 'steel', 'metal', 'copper'], ['Smelter', 'the smelt master', 'Iron ore deposits', 'Blacksmith', 'Mine', 'Pig iron', 'Refined iron', 'Iron refining', 'Alloy production', 'Resident smith', 'Forge', 'Metals']),
+  row(['iron', 'steel', 'metal', 'copper'], ['Smelter', 'the smelt master', 'Iron ore deposits', 'Blacksmith', 'Mine', 'Pig iron', 'Refined iron', 'Iron refining', 'Alloy production', 'Resident smith', 'Metals']),
   row(['trapper', 'gamekeeper', 'huntsman', 'hunter', 'hunt', 'deer', 'venison'], ['Hunter\'s lodge', 'the master of the hunt', 'Wildfowler', 'the wildfowler', 'Furrier\'s district', 'Furs and pelts', 'Game meat', 'Hunting guide hire', 'Hunting grounds', 'Wild game sales', 'Quality furs', 'Fur garments', 'Animal hides', 'Monster Hunters', 'Wild game']),
   row(['fur', 'pelt', 'furrier'], ['Furrier\'s district', 'the master furrier', 'Hunter\'s lodge', 'Dressed hides', 'Raw hides', 'Tanner', 'Quality furs', 'Fur garments', 'Animal hides']),
   row(['bees', 'apiary', 'beehive', 'honey', 'beekeeper'], ['Beekeeper', 'the beekeeper', 'Beeswax', 'Mead']),

@@ -1,8 +1,10 @@
 # SEARCH WORDS: the search learns the words players use
 
 Lane: lane/search-words-2026-12-25, from lane/coherence-2026-12-24 at 70f48e47.
-PAUSED HALF DONE, on the chair's word. NOT READY TO JOIN: eleven tests are red (below), the shared-page proof has not run
-over the new code, and the page cannot draw five of the new kinds of result.
+UNDER WAY AGAIN on base e604dbd5d4. The two binding proofs (S6) are green over the new code: tests/security/dossierSearchWords.test.js
+(9 of 9) and dossierSearchExampleWithheld.test.js (3 of 3). The five new kinds are drawn (DossierSearchResults.jsx) and open their page
+at their place (openPageAt.js, searchPlaces.js). NOT YET: the same proof for the five new kinds, the other red tests below, the tests of
+the rules, the browser, the breaking agent. NOT READY TO JOIN.
 
 ## What is done
 - `src/domain/dossier/dossierSearchMatch.js` (new): the one matcher. A typed word counts from the start of a word; in a name also

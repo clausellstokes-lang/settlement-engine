@@ -121,6 +121,26 @@ function WhoRuns({ parts }) {
   return lists.map((list, i) => (Array.isArray(list) ? <FieldList key={i} rows={list} /> : <div key={i} className="lk-power-prose">{list}</div>));
 }
 
+/** The head's own parts: its rows, the government's line, and why it rules, as the page and the search's result of the seat print them. */
+const headPartsOf = (head, settlement, reader) => [
+  ...headRowsOf(head, settlement, reader),
+  head?.line && <p className="lk-power-account" data-testid="ruling-chain-line"><RegisterMentions text={head.line} /></p>,
+  head?.why && <p className="lk-power-account" data-testid="ruling-chain-why"><RegisterMentions text={head.why} /></p>,
+];
+/**
+ * WHO RULES, as the dossier's search draws the seat it found (DossierSearchResults.jsx): the head of this page and its parts, no
+ * more; the head is the way to this page.
+ * @param {{ head: any, settlement: any, reader: boolean, onOpen: () => void }} props
+ */
+export function SeatFound({ head, settlement, reader, onOpen }) {
+  return (
+    <div className="lk-power-chain" data-testid="seat-found">
+      <GroupLabel><Verb onAction={onOpen}>Who runs this settlement</Verb></GroupLabel>
+      <WhoRuns parts={headPartsOf(head, settlement, reader)} />
+    </div>
+  );
+}
+
 /**
  * The account of who governs, and the recent conflict that closes it, in a paragraph of its own (QUILLS 1, (e)): printed when it is
  * printed today, with its eye and its quill.
@@ -527,9 +547,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       <div className="lk-power-chain" data-testid="ruling-chain" ref={headRef}>
         {head && <SectionHead id="power-rulers">Who runs this settlement</SectionHead>}
         <WhoRuns parts={[
-          ...headRowsOf(head, s, reader),
-          head?.line && <p className="lk-power-account" data-testid="ruling-chain-line"><RegisterMentions text={head.line} /></p>,
-          head?.why && <p className="lk-power-account" data-testid="ruling-chain-why"><RegisterMentions text={head.why} /></p>,
+          ...headPartsOf(head, s, reader),
           leg && { label: 'Public legitimacy', value: <Rating word={statusCase(leg.label)} level={leg.score} /> },
           leg && (drawnBanner?.sentence || drawnLens?.sentence) && <RegisterLines lines={[drawnBanner?.sentence, drawnLens?.sentence]} settlementName={s?.name} tier={s?.tier} />,
           ...standing,

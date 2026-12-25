@@ -3,7 +3,7 @@ import React from 'react'; import { churchLineShown } from '../../../domain/disp
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import '../../../styles/organicDevices.css'; import '../../../styles/organicSystems.css'; // THE NEW LOOK (LOOK SYSTEMS 3): the kit's sheet and the lane's own
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfolded, labelWords } from '../../organic/Devices.jsx';
+import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfolded, Verb, labelWords } from '../../organic/Devices.jsx';
 
 import {buildThreatAssessment, disasterReadinessScore, threatLabelPrinted} from '../../../domain/display/threatAssessment.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
@@ -347,11 +347,6 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
     { label: 'Monster response', members: charterForces },
     { label: 'Arcane defence', members: magicDef },
   ], (g) => g.label);
-  const ForceCard = ({inst:i}) => (
-    <Entry className={i.desc ? 'lk-defense-force' : 'lk-defense-force lk-defense-force--bare'} name={institutionDisplayNameShownIn(i, /** @type {never} */ (r))}>
-      {i.desc&&<p>{institutionDescShown(i, r, { audience: publicDossierPassed ? 'reader' : 'owner' })}</p>}
-    </Entry>
-  );
   // The public-order card's readings, each as the old card printed it (the label withheld where it says Moderate).
   const orderLabelShown = safetyLabel && !safetyLabel.includes('Moderate');
 
@@ -527,10 +522,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       {/* ── ARMED FORCES & FORTIFICATIONS: a section fold kept open on first paint, its head carrying the tally. ── */}
       <SectionFold id="defense-forces" head={headIn('Armed Forces & Fortifications')}>
           {forceGroups.map(({label,members,after})=><React.Fragment key={label}>
-            {members.length>0&&<div className="lk-defense-group">
-              <GroupLabel>{label}</GroupLabel>
-              {orderByName(members,(m)=>institutionDisplayNameShownIn(m, /** @type {never} */ (r))).map((m,i)=><ForceCard key={i} inst={m}/>)}
-            </div>}
+            {members.length>0&&<ForceGroup label={label} members={members} settlement={r} audience={publicDossierPassed ? 'reader' : 'owner'} at={forceAddressOf(label)}/>}
             {after}
           </React.Fragment>)}
           {!hasAnyForce&&<p className="lk-prose lk-defense-none">
@@ -630,3 +622,26 @@ import { criminalHouseNameShown } from '../../../domain/display/criminalHouseNam
 import { sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // the lines of a kind of crime, as the print says them too; at the END, so no cited line moves
 export { sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // moved to the leaf the print reads
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+
+/** One force: its name as the roster prints it, and its own line. @param {{ inst: any, settlement: any, audience: string }} props */
+function ForceCard({ inst: i, settlement: r, audience }) {
+  return (
+    <Entry className={i.desc ? 'lk-defense-force' : 'lk-defense-force lk-defense-force--bare'} name={institutionDisplayNameShownIn(i, /** @type {never} */ (r))}>
+      {i.desc&&<p>{institutionDescShown(i, r, { audience })}</p>}
+    </Entry>
+  );
+}
+/**
+ * One of the five groups of arms, its label over its own ForceCards A to Z: drawn by this page, and by the dossier's search for a
+ * group it found (DossierSearchResults.jsx), whose label is then a way to it (`onOpen`). `at`: the group's address on this page.
+ * @param {{ label: string, members: any[], settlement: any, audience: string, at?: string, onOpen?: (() => void) | null }} props
+ */
+export function ForceGroup({ label, members, settlement, audience, at, onOpen = null }) {
+  return (
+    <div className="lk-defense-group" id={at}>
+      <GroupLabel>{onOpen ? <Verb onAction={onOpen}>{label}</Verb> : label}</GroupLabel>
+      {orderByName(members,(m)=>institutionDisplayNameShownIn(m, /** @type {never} */ (settlement))).map((m,i)=><ForceCard key={i} inst={m} settlement={settlement} audience={audience}/>)}
+    </div>
+  );
+}
+import { forceAddressOf } from '../../../domain/dossier/searchPlaces.js'; // the addresses the search opens this page at
