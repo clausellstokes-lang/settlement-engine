@@ -150,13 +150,13 @@ Power, NPCs, Overview, Economics: the house of worship (`src/domain/display/chur
 64. The clergy and the houses of the faith exercise meaningful civic influence through moral authority, land ownership, and popular trust.
 65. The houses of the faith hold direct temporal power; offerings, land, and courts are all the priests'.
 66. Has no say over the clergy, and can only ask.
-67. There is not enough coin for both the temple's roof and the poor box.
+67. There is not enough coin for both the temple's roof and the poor box. (of an enclosure: "the sacred enclosure's upkeep")
 68. (the lines that say "temple" of a parish house say "shrine", "prayer hall" or "sacred enclosure" where the house prints so, and the Celtic great house is "the great sanctuary")
 
 Economics, Crisis, Defence, Daily life: the stores (`foodStoresWords.js`, `defenseDisplay.js`, `dawnWork.js`)
 
 69. Stores: {span} of grain.
-70. Stores: {span} of grain that the hall will not open.
+70. Stores: {span} of grain, kept back by the hall.
 71. Stores: {span} of grain, and the famine is eating into them. (or: the siege)
 72. ... the stored grain would carry the {size} for ...
 73. ... the stored grain would stand in reserve.
@@ -182,6 +182,10 @@ Defence, a city's several guilds and a metropolis's hospitals (`src/domain/displ
 87. The outbreak has come. The sick can be isolated in the hospitals.
 115. ... The adventurers' guilds deal with threats from outside and leave this alone.
 116. ... The adventurers' guilds handle threats the watch cannot.
+117. ... , but the hall will not give it out.
+118. The adventurers' guilds send people out against threats. They deal with monsters and serious trouble, but seldom with ordinary crime.
+119. The adventurers' guilds take bounty work against threats, ...
+120. The adventurers' guilds take the jobs that need hunters.
 
 Names: "Headman" and "Militia" where the place is no village, and the honorific "Wine Seller" in a Latin and a Greek wine house
 
@@ -215,6 +219,23 @@ The corpus of Overview, History, Defence and War (`docs/content/RECEIPT_POOLS_DO
 112. {settlement} sets its days by the bells of the great temple: the feasts, the burials and the hours of work all follow them.
 113. Ask the way anywhere in {settlement} and you will be given it from the great temple.
 114. {settlement} keeps a great temple, and the clergy of the country around answer to its high priest.
+
+The second round: the house of worship (`src/domain/display/institutionDescChurchTwins.js`), the feasts (`src/domain/traditions/epithetShown.js`), the needs, the history
+
+121. Funded by the faith and wealthy donors.
+122. The faith and wealthy donors pay for it.
+123. ... funded by the faith and rich patrons.
+124. Usually run by the clergy.
+125. The clergy usually run it.
+126. Generally a foundation of the faith.
+127. Offerings are mandatory.
+128. ... and offerings are compulsory.
+129. Offerings and rents; Offerings; faith sway; faith guidance (the rows' own twins, where the house is a prayer hall, a shrine or an enclosure)
+130. kept behind shut doors
+131. when everyone comes home
+132. people here do not forget it
+133. Sanctuary repairs here depend on stone brought in ...
+134. Newcomers and the first families are always quarrelling over small things
 
 Said shorter, with no new word: the trader in pack animals ("Trades in mules, donkeys, and draught horses.", "Buys and sells mules, donkeys, and draught horses.",
 "Deals in mules, donkeys, and draught horses, buying and selling."); the first line of the smallest Germanic places ("built in timber", as their houses are).
@@ -253,6 +274,33 @@ by this lane are those of "The corpus" above, by their words alone. `tests/prope
 2. `npx vitest run tests/domain/coherence tests/property/espionageRiderDormancyFence.test.js tests/security/institutionDescSharedPage.test.js`
 3. `npm run typecheck:ratchet`, `npm run typecheck:domain:strict`, `npm run lint`, `npm run build`, `node scripts/boot-smoke.mjs --dist dist`: all green.
 4. The settlements of the list, forged again as FORGE-AND-PRINT.md says: every number was read in its place on the last tree.
+
+## Second round
+Fifteen points of the chair, each cured with a test that is red on the first round's tree: `tests/domain/display/placeSecondRound.test.js` names them by number.
+1. Cured: `defenseForcesProse` itself says several guilds, so the print and the shared copy take it with the page.
+2. Cured: held grain is "kept back by the hall" on the Economy page and "the hall will not give it out" in the Food endurance line; the finders and the soak review follow.
+   The hall is said where it was said before, and nowhere else.
+3. Cured: the rows that made a compound of the house's name carry no house; "Temple offerings", "temple sway" and "temple guidance" take their own twins where the house is
+   no temple. Every row the swap can touch was read, in every culture, for both readers; the test reads them all again.
+4. Cured: a shared page says the size of the place in the lines of its houses of worship, as the owner's does.
+5. Cured: a rite of more than one week takes the twin of the three lines that call it a day (`src/domain/traditions/epithetShown.js`), on the page, in the PDF, at the table and in the search.
+6. Cured: a guard line its maker wrote is read first and printed as written.
+7. Cured: the three rows are in `oneHouseOrMany.js`.
+8. Cured: an enclosure has upkeep and no roof.
+9. Cured: the settlement's name is taken out of the line before the words are said, and stands as it is.
+10. Cured: the search reads a power, a tie, a service and a house by the functions their pages print them with, for the owner and for a reader, from the record that page is handed.
+11. Cured, both holes, and the two names. A service and a house of the maker's own making are printed as written. A constraint is said again only where it is, whole, one of
+    the writer's two lines that name a church. Every place where this lane says a line again was looked at for a third hole, and there was one kind: a fragment of three to
+    five words could stand in a maker's own sentence (a hook, a past event, a description). Every fragment of `placeLines.js` and `historyBesideItself.js`, and those of
+    `churchLinesElsewhere.js` this lane opened to four more cultures, is now the writer's whole clause. A maker who types one of the writer's own sentences letter for letter
+    on a person's page gets it as the page prints it, for the record keeps no mark of who wrote it.
+    Seen and left, for it is older than this lane: in the five cultures outside Europe a hook typed on a person's page still has "the abbot", "the abbess", "the archdruid"
+    and "druids" said in that culture's words.
+12. Cured: the fifth line of the newcomers has its row.
+13. Cured: the label takes the great house's own word.
+14. Done: the three tests hold the expected words written out.
+15. Done: the sweep reads the Defence desk's force lines, the PDF's prose and a shared page's lines of its institutions.
+Not touched: the feast names of genesis.js, and the two names one institution can have on one page.
 
 ## What is next
 Nothing is open on this lane.

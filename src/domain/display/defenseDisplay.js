@@ -115,9 +115,7 @@ const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defen[cs]e|guard|stru
  */
 export function deriveGuardAssessment(settlement, options = {}) { // S-D-Y1-e: `options.audience`, the page's (a DM's own words by `display/ownWords.js`)
   const value = settlement?.economicState?.safetyProfile?.guardEffectivenessDesc;
-  if (typeof value !== 'string' || !value.trim()) return null;
-  const said = guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped); // BAR5-SAFETY: below
-  return isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', options.audience) ? said : saidOfMany(said, settlement);
+  return typeof value === 'string' && value.trim() ? guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped) : null; // BAR5-SAFETY: below
 }
 
 /**
@@ -999,7 +997,7 @@ import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words, the l
  * @param {string} text @param {unknown} settlement @param {'owner' | 'reader' | undefined} [audience] S-D-Y1-e: the page's @param {boolean} [shipped] a reader's copy: the save's finished sentence, where it carries one @returns {string}
  */
 function guardLineAsPrinted(text, settlement, audience, shipped = false) {
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : organizedShown(guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience))); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : saidOfMany(organizedShown(guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience)), settlement)); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
 }
 
 // ── BAR6-CRIME (BRIEF-BAR6 (a) (c) (d); vetoable by the owner) ── at the END: no line above moves.

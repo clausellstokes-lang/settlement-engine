@@ -82,7 +82,7 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   // the ties between two people and the faith's plot hook (data/npcData.js)
   phrase(/ is godparent to (.+?)'s eldest child\./g, ' stood witness at the naming of $1\'s eldest child.'),
   phrase(/ hears (.+?)'s confession each week\b/g, ' hears $1\'s troubles each week'), // U1b (2), E-157 point 4 (a): the one who hears keeps the other's secrets
-  phrase(/\bA parishioner confessed something to them\b/g, 'A worshipper confided something to them'),
+  phrase(/\bA parishioner confessed something to them three months ago\. It is dangerous to know\b/g, 'A worshipper confided something to them three months ago. It is dangerous to know'),
   // the powers' relationship (generators/factionDynamics.js)
   phrase(/\bMerchants pay for churches, (.+?) and indulgences\b/g, 'Merchants pay for temples, $1 and festivals', ['church'], 'Merchants pay for $1 and festivals'),
   // the religious conversion (data/stressTypes.js)

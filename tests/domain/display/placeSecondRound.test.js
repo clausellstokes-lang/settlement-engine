@@ -122,6 +122,8 @@ describe('the maker\'s own words stand', () => {
       const shown = /** @type {any} */ (withHistoryShown(s));
       expect(shown.history.historicalEvents[0].description).toBe(line);
       expect(collectPlotHooksShown(s).filter((h) => h.category === 'history').map((h) => h.text)).toEqual(hooks);
+      const typed = { npcs: [{ id: 'n', name: 'Aia', plotHooks: ['A parishioner confessed something to them last night.'] }] };
+      expect(collectPlotHooksShown(place(culture, 'town', [], typed)).filter((h) => h.category === 'npc').map((h) => h.text)).toEqual(typed.npcs[0].plotHooks);
     }
   });
 });
