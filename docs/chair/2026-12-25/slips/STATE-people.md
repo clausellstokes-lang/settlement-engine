@@ -127,7 +127,7 @@ CURES OF THE SECOND READERS: DONE at fcd5f54b1
 1. A line the maker chose is the line that is printed. The person's page offers only what fits (`whatFitsIn` in linesThatFit.js, asked by the
    listers of src/domain/townEdit/personAttribute.js), and a line chosen, dealt by the die or typed there is marked on the card as the maker's
    (`handLines`, the keys of the lines). No page says a marked line otherwise. A line that the engine deals again is its own once more. Whoever
-   writes a person's line after a change asks `handLines` first and takes the mark off with the words. The mark is served to no reader.
+   writes a person's line after a change asks `handLines` first and takes the mark off with the words. A players' copy never holds the mark; a share of the whole record does, as it holds the lines.
 2. A reader's copy names nobody's sex and not all of a person's places, so no tie gives way there and none is made anew that would need a sex: the
    served sentence stands. Births read the same for maker and reader. In a settlement saved before this lane a reader may still meet the
    stored sentence of a tie where the maker's page says the new one.
