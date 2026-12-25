@@ -263,7 +263,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
       },
       economy: {
         complexity: complexityLabelShown(ec) || null,
-        topExport: labelOfThing(exportsAsPrinted(s)[0]), // MS-1 ROUTES 2: the first export the page prints, not the record's
+        topExport: labelOfThing(exportsAsPrinted(s, { audience: 'owner' })[0]), // MS-1 ROUTES 2: the first export the page prints, not the record's
       },
       defense: {
         readiness: dp?.readiness?.label || null,
@@ -630,7 +630,7 @@ function viabilitySlice(active) {
   // that routes them there), and exclude them from the violations list below.
   const byDesignContradictions = [...(v.issues || []), ...(s?.structuralViolations || [])]
     .filter(i => i?.severity === 'by_design');
-  const activeMagicChains = (s?.economicState?.activeChains || []).filter(isArcaneChain);
+  const activeMagicChains = chainsOnPage(s).filter(isArcaneChain);
 
   // Magic legality facets — the 10-facet magic profile summarized
   // for the Viability/Identity chapter, via the SAME summarizeMagic the screen
@@ -1062,3 +1062,4 @@ function tiesInOrder(ties) {
 }
 import { pricedText } from '../../domain/display/priceLines.js'; // at the end, so no cited line moves
 import { dealingShown } from '../../domain/display/dealingShown.js';
+import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints

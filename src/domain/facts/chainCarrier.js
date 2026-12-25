@@ -34,3 +34,51 @@ export function chainCarrierOf(chain, record) {
   if (c.entrepot === true) return { kind: 'transit', resource: null };
   return { kind: 'bought', resource: null };
 }
+
+import { PASSING_TRADE, PASSING_ROUTES } from '../../data/passingTrade.js';
+import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
+import { institutionMatchesKeyword } from '../institutions/institutionCategory.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
+
+/** The roads magical goods come by where no hub route does: a circle, planar traders, airships (`computeActiveChains.js`'s own reading). */
+const ARCANE_ROAD = Object.freeze(['teleportation', 'planar', 'airship']);
+
+/**
+ * THE INSTITUTIONS THAT OPEN A WARE'S PASSING TRADE HERE (E7): the live institutions that trade or carry the chain's ware
+ * (`data/passingTrade.js`), where goods pass on the settlement's route. None where the chain carries no ware, where only its
+ * makers stand, or where nothing passes. A road to another place's institution is none.
+ * @param {string} chainId a chain's own id @param {ReadonlyArray<unknown>} institutions the live roster @param {unknown} route the trade route
+ * @returns {Array<{ name?: unknown }>}
+ */
+export function passingHousesOf(chainId, institutions, route) {
+  const row = Object.prototype.hasOwnProperty.call(PASSING_TRADE, chainId) ? PASSING_TRADE[chainId] : null;
+  if (!row) return [];
+  const roster = /** @type {Array<{ name?: unknown }>} */ (institutions.filter((i) => i && typeof i === 'object' && !/^access to/i.test(String(/** @type {{ name?: unknown }} */ (i).name ?? ''))));
+  const houses = roster.filter((i) => row.trades.some((pattern) => institutionMatchesProcessor(i, pattern)));
+  if (houses.length === 0) return [];
+  const own = [...row.trades, ...row.makes];
+  const passes = PASSING_ROUTES.includes(String(route ?? ''))
+    || (row.arcane && roster.some((i) => ARCANE_ROAD.some((word) => institutionMatchesKeyword(i, word)) && !own.some((pattern) => institutionMatchesProcessor(i, pattern))));
+  return passes ? houses : [];
+}
+
+/**
+ * WHAT PASSES THROUGH HERE ON A CHAIN'S ACCOUNT (E7), or null: the wares, and the institutions that carry them. Only a chain
+ * flagged `entrepot` that lives on nothing the settlement has (`chainCarrierOf`: `transit` or `none`), never one on its own
+ * ground, used up or not. A good the maker took off the trade lists (`config.customTradeGoods.removed`) does not pass.
+ * @param {unknown} chain one of `economicState.activeChains` @param {unknown} record the settlement record
+ * @returns {{ wares: ReadonlyArray<string>, houses: ReadonlyArray<string> } | null}
+ */
+export function passingTradeOf(chain, record) {
+  const c = /** @type {{ chainId?: unknown, entrepot?: unknown, resourceKey?: unknown, outputs?: unknown } | null} */ (chain && typeof chain === 'object' ? chain : null);
+  if (!c || c.entrepot !== true || !['transit', 'none'].includes(chainCarrierOf(c, record).kind)) return null;
+  const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown, customTradeGoods?: { removed?: unknown } | null } | null, economicState?: { tradeAccess?: unknown } | null }} */ (record && typeof record === 'object' ? record : {});
+  if (typeof c.resourceKey === 'string' && Array.isArray(s.config?.nearbyResources) && s.config.nearbyResources.map(String).includes(c.resourceKey)) return null;
+  const id = String(c.chainId ?? '');
+  const houses = passingHousesOf(id, liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)), s.config?.tradeRouteAccess ?? s.economicState?.tradeAccess);
+  if (houses.length === 0) return null;
+  const removed = new Set((Array.isArray(s.config?.customTradeGoods?.removed) ? s.config.customTradeGoods.removed : []).map((x) => String(x).replace(/\s*\(transit\)\s*$/i, '').trim().toLowerCase()));
+  if ((Array.isArray(c.outputs) ? c.outputs : []).some((o) => removed.has(String(o).toLowerCase()))) return null;
+  const wares = PASSING_TRADE[id].wares.filter((ware) => !removed.has(ware.toLowerCase()));
+  return wares.length > 0 ? { wares, houses: houses.map((h) => String(h.name ?? '')) } : null;
+}
