@@ -26,6 +26,7 @@ import { popToTier } from '../data/constants.js';
 // already in the eager closure through it) — the autoplacement Herald record is a
 // campaign write, so it persists the way every other campaign write does.
 import { persistCampaignState, findActiveCampaign } from './campaignSliceShared.js';
+import { loadOnce } from '../lib/loadOnce.js';
 
 // FP-G9 first-paint reclaim: computeRoadEdges (+ its supplyChains dep, ~19 KB
 // source) is reached from the eager store ONLY here, and ONLY for the
@@ -37,11 +38,7 @@ import { persistCampaignState, findActiveCampaign } from './campaignSliceShared.
 // observable shift is analytics timing: MAP_ROUTE_DRAWN fires one microtask
 // later (the placement, its gate return, and MAP_PLACEMENT_ADDED all stay
 // synchronous). @enforced-by tests/build/vendorPdfLazy.test.js (byte budget).
-let _roadNetworkPromise;
-const loadRoadNetwork = () => {
-  if (!_roadNetworkPromise) _roadNetworkPromise = import('../lib/roadNetwork.js');
-  return _roadNetworkPromise;
-};
+const loadRoadNetwork = loadOnce(() => import('../lib/roadNetwork.js'));
 
 // W-G: the Herald record for an autoplacement act. Reached from the eager store
 // ONLY here, and only to APPEND one news entry after the placements have already
@@ -49,11 +46,7 @@ const loadRoadNetwork = () => {
 // rather than dragging the region news module into the first-paint closure. The
 // one observable consequence is timing: the Herald entry lands one microtask
 // after the placements, exactly as MAP_ROUTE_DRAWN does.
-let _wizardNewsPromise;
-const loadWizardNews = () => {
-  if (!_wizardNewsPromise) _wizardNewsPromise = import('../domain/region/wizardNews.js');
-  return _wizardNewsPromise;
-};
+const loadWizardNews = loadOnce(() => import('../domain/region/wizardNews.js'));
 
 export const MAP_MODES = {
   VIEW: 'view',

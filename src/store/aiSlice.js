@@ -64,6 +64,7 @@ import {
   rereadCreditBalance,
   resyncCreditBalanceAfterFailure,
 } from './aiRequestLifecycle.js';
+import { loadOnce } from '../lib/loadOnce.js';
 // FP-2a first-paint reclaim (−2,448 B closure): lib/ai.js (the AI transport) and
 // narrativeMutations.js are SOLE-imported by this slice and only reached from
 // inside async actions, AFTER each action's synchronous prefix (the guards, credit
@@ -76,19 +77,8 @@ import {
 // result is still discarded — but two F18 tests that introspected the mock's
 // SYNCHRONOUS capture now yield one tick first (see aiSlice.orchestration.test.js).
 // @enforced-by tests/build/vendorPdfLazy.test.js (first-paint byte budget).
-let _aiLibPromise;
-const loadAiLib = () => {
-  if (!_aiLibPromise) _aiLibPromise = import('../lib/ai.js');
-  return _aiLibPromise;
-};
-
-let _aiChronicleContextPromise = null;
-const loadAiChronicleContext = () => {
-  if (!_aiChronicleContextPromise) {
-    _aiChronicleContextPromise = import('./aiChronicleContext.js');
-  }
-  return _aiChronicleContextPromise;
-};
+const loadAiLib = loadOnce(() => import('../lib/ai.js'));
+const loadAiChronicleContext = loadOnce(() => import('./aiChronicleContext.js'));
 
 /**
  * The OWNING campaign's raw worldState plus the saves roster, for the AI grounding

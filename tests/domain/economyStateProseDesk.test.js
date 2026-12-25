@@ -1060,8 +1060,9 @@ describe('DESK-7 — the {complexity} band, wired from the chair\'s eleven forms
 
     // C3 and C5 — the two other pools whose count moves. C2's is measured on a narrow
     // approach because that is the only state that reaches it.
-    expect(drawnKeys('Moderate', 'road', '').size).toBe(2);
-    expect(drawnKeys('Moderate', 'road', deriveEconomicComplexity('town', 4, 0, false)).size).toBe(3);
+    // ROUND 1, wealth (2026-12-25): C3 has one line more (v6), which names no {complexity}, so both sides gain it: 2 -> 3 and 3 -> 4
+    expect(drawnKeys('Moderate', 'road', '').size).toBe(3);
+    expect(drawnKeys('Moderate', 'road', deriveEconomicComplexity('town', 4, 0, false)).size).toBe(4);
     expect(drawnKeys('Struggling', 'mountain_pass', '').size).toBe(2);
     expect(drawnKeys('Struggling', 'mountain_pass', deriveEconomicComplexity('hamlet', 1, 1, false)).size).toBe(3);
     // C4 is the ONE combination the slot never touched, and the slot must not move it. C4-SECOND-LINE (G49 (5); CLOSE-11): 3 -> 4,

@@ -45,7 +45,8 @@ const asPrinted = (row) => ({ ...row, weight: undefined });
 /** A row without its figure (FIGURES: a players' page prints each row's share of the rows it prints). */
 const figureless = (row) => ({ ...asPrinted(row), percentage: undefined });
 /** The shares the players' page prints on the found towns, as measured on the figures lane (they sum to 100). */
-const SHARES_5099 = [25, 15, 11, 10, 9, 8, 6, 6, 4, 2, 2, 2];
+// ROUND 1, wealth (2026-12-25): one row of the twelve is gone, an income nothing on the finished lists bears out, and the reckoner fills the others up
+const SHARES_5099 = [24, 16, 11, 10, 9, 9, 6, 6, 4, 3, 2];
 const SHARES_R2_11 = [20, 14, 9, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4];
 const crimRow = (doc) => (doc?.economicState?.incomeSources || []).find(r => r && r.isCriminal) || null;
 const sources = (doc) => (doc?.economicState?.incomeSources || []).map(r => r.source);

@@ -71,7 +71,9 @@ const TABS = [
 // stops. The town is poor, and its people say so to anyone who asks."); the pin follows the same variant by identity.
 // BAR2-CLOSE-SWEEP-B (2026-11-15): BAR2-CORPUS batch 2 (42064c9d5, declared in its hand-back) reworded C4 v2 to "Little that
 // comes past {settlement} stops there. The town is poor, ..."; the old words matched nothing, so the pin follows v2 again.
-const HEADER = /stops there\. The \p{L}+ is poor/u;
+// RE-AIMED 2026-12-25 (ROUND 1, wealth): a place that only a crisis has made poor prints the line of its ordinary standing now, so C4 v2 left
+// the named places below; the arm follows a line that small places do print, DS-ECO-1 C3 v2 ("... and nobody here calls the town poor")
+const HEADER = /nobody here calls the \p{L}+ poor/u;
 
 function expandAll(container) {
   for (let pass = 0; pass < 4; pass += 1) {
@@ -91,7 +93,8 @@ const PLACES = [];
 const HEADER_DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true };
 // RE-WALKED (point 124, 2026-11-28: the desk keys on the town's id): the same walk from i = 0 finds the first three now at 1307, 1661
 // and 1692 (they were the thorps 690, 720 and 942, which no longer draw the line)
-const HEADER_KEYS = /** @type {const} */ ([['village', 'diag118b-village-1307'], ['village', 'diag118b-village-1661'], ['thorp', 'diag118b-thorp-1692']]);
+// RE-WALKED 2026-12-25 with the line above: the first three from i = 0 are 12, 19 and 30
+const HEADER_KEYS = /** @type {const} */ ([['thorp', 'diag118b-thorp-12'], ['hamlet', 'diag118b-hamlet-19'], ['thorp', 'diag118b-thorp-30']]);
 /** @type {Array<{s: object, pages: Record<string, string>}>} */
 const HEADER_PLACES = [];
 beforeAll(async () => {

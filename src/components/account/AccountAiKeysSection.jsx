@@ -12,7 +12,7 @@
  * the encrypted vault, and is never read back or logged. This whole tree rides the lazy
  * AccountPage chunk (zero first-paint bytes); the dashboard is a further lazy split.
  */
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { useAccountSurveyorGate } from './useAccountSurveyorGate.js';
 import { INK, BODY, MUTED, GOLD, RED, AMBER, CARD_ALT, SP, R, sans, swatch } from '../theme.js';
 import { BLOT_CLEAR, FS, LINE_FIELD } from './accountTheme.js';

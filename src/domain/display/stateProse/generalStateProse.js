@@ -1425,11 +1425,14 @@ export function craftInstitutionFill(processingInstitutions) {
  * choice is stated rather than left to array order. The first row whose `upstreamMissing[]` is
  * non-empty AND whose processing list can name a house, so the key and the fill cannot
  * disagree about which workshop the sentence is about.
- * @param {unknown} chains @returns {ChainRow|null}
+ * @param {unknown} chains @param {((chain: ChainRow) => boolean)|null} [held] whether a chain's card says that its work is held up
+ * @returns {ChainRow|null}
  */
-function stalledChain(chains) {
+function stalledChain(chains, held = null) {
+  // ROUND 1, wealth: the list of missing neighbours holds warehouses and tolls as well, so a chain counts only where its own card says that it is
+  // short of something or has stopped (`supplyShown.js :: supplyOfChain`, handed in as `held`).
   const rows = chainRows(chains).filter(
-    (c) => Array.isArray(c.upstreamMissing) && c.upstreamMissing.length > 0,
+    (c) => Array.isArray(c.upstreamMissing) && c.upstreamMissing.length > 0 && (!held || held(c)),
   );
   return rows.find((c) => craftInstitutionFill(c.processingInstitutions)) || rows[0] || null;
 }
@@ -1478,14 +1481,14 @@ function chainRows(chains) {
  * generation-side act and not a desk one.
  * @param {{activeChains?: unknown, exploitation?: {fullyExploited?: unknown,
  *   partiallyExploited?: unknown, unexploited?: unknown}|null, isEntrepot?: unknown,
- *   primaryImports?: unknown}} readings
+ *   primaryImports?: unknown, chainHeldUp?: ((chain: ChainRow) => boolean)|null}} readings
  * @returns {string|null}
  */
 export function craftReasonPoolKey(readings) {
   const ex = readings?.exploitation && typeof readings.exploitation === 'object'
     ? readings.exploitation : {};
   const worked = rawResources(ex.fullyExploited).concat(rawResources(ex.partiallyExploited));
-  const key = stalledChain(readings?.activeChains) ? 'STALLED'
+  const key = stalledChain(readings?.activeChains, readings?.chainHeldUp) ? 'STALLED'
     : homeFedChain(readings?.activeChains, worked) ? 'HOME-FED'
       : (readings?.isEntrepot === true || boughtGood(readings?.primaryImports)) ? 'BOUGHT-IN'
         : rawResources(ex.unexploited).length > 0 ? 'UNWORKED' : null;
@@ -1844,7 +1847,7 @@ export const GENERAL_STATE_PROSE_SILENT = Object.freeze({
  *   relationships?: ReadonlyArray<{flagDriven?: unknown}|null>|null,
  *   hookCategories?: ReadonlyArray<unknown>|null,
  *   clockIds?: ReadonlyArray<unknown>|null, governingName?: unknown,
- *   activeChains?: unknown, primaryImports?: unknown,
+ *   activeChains?: unknown, chainHeldUp?: ((chain: ChainRow) => boolean)|null, primaryImports?: unknown,
  *   lifecycleStatus?: unknown, steadings?: ReadonlyArray<unknown>|null,
  *   ancientRuin?: {name?: unknown, yearsAgo?: unknown}|null,
  *   neighbours?: ReadonlyArray<unknown>|null, crossEngagements?: ReadonlyArray<unknown>|null,
@@ -2031,7 +2034,7 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
   // because those are the two records those keys are ABOUT; `{good}` is offered only where a
   // conforming import exists, and `{institution}` only where a singular house does.
   const craftKey = craftReasonPoolKey(readings);
-  const stalledRow = craftKey === 'STALLED' ? stalledChain(readings.activeChains) : null;
+  const stalledRow = craftKey === 'STALLED' ? stalledChain(readings.activeChains, readings.chainHeldUp) : null;
   const workedRow = craftKey === 'HOME-FED'
     ? homeFedChain(readings.activeChains, rawResources(readings.exploitation?.fullyExploited)
       .concat(rawResources(readings.exploitation?.partiallyExploited)))

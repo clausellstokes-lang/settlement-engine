@@ -19,6 +19,7 @@ import { withPeopleShown } from '../../../src/domain/people/linesThatFit.js';
 import { outlookOf } from '../../../src/components/new/tabs/viabilityView.js';
 import { foodMagicShare, practisingInstitutions } from '../../../src/domain/magicReliance.js';
 import { heresyStanceOf } from '../../../src/domain/facts/heresyStance.js';
+import { arrivalSceneShown } from '../../../src/domain/display/arrivalSceneShown.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** What the Forge button sends, with one thing changed. @param {string} settType @param {Record<string, unknown>} [more] */
@@ -154,6 +155,21 @@ describe('one reading of the magic at hand', () => {
     expect(PAGES.filter(integral).length).toBeGreaterThan(0);
     expect(failing((p) => foodMagicShare(p.s) < 0.15 && income(p) < 15, integral)).toEqual([]);
     expect(failing((p) => /would yield less than it does now|part of the town's work/.test(p.leans), integral)).toEqual([]);
+  });
+});
+
+describe('an arrival scene saved before the one reader', () => {
+  const PLENTY = 'Oakford is an ordinary place. People live there and work and argue and sleep. So much spellwork is done here that the air prickles.';
+  const saved = (/** @type {string[]} */ houses) => ({ name: 'Oakford', tier: 'village', arrivalScene: PLENTY, institutions: houses.map((name) => ({ name })), config: { magicExists: true } });
+  test('says no plenty where little magic is at hand, and still minds the rest of the scene', () => {
+    const shown = arrivalSceneShown(PLENTY, saved(['Hedge wizard']));
+    expect(shown).toContain('Sigils are scratched into door frames here and there.');
+    expect(shown).not.toMatch(/prickles|an ordinary place/);
+  });
+  test('keeps what a maker wrote, and passes over what is no line', () => {
+    expect(arrivalSceneShown(undefined, saved([]))).toBeUndefined();
+    const own = { ...saved([]), arrivalScene: 'My own words.' };
+    expect(arrivalSceneShown('My own words.', own)).toBe('My own words.');
   });
 });
 

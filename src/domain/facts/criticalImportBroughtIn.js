@@ -65,10 +65,15 @@ export const wordsOf = (label) => label.toLowerCase().replace(/\([^)]*\)/g, ' ')
 /** @param {string[]} words @returns {Set<string>} */
 export const familiesOf = (words) => new Set(words.flatMap((w) => FAMILIES_BY_WORD.get(w) ?? []));
 
+/** The words of a need that ask for a luxury of any kind, and the luxuries by their own names (ROUND 1, wealth): feathers, jade, silk, wine. */
+export const LUXURY_NEED = Object.freeze(['luxury', 'exotic']);
+export const LUXURY_WARE = /\b(?:luxur\w*|exotic|silks?|spices?|wines?|furs?|pelts?|olive|aromatics?|incense|perfumes?|ivory|amber|pearls?|jade|gems?|gemstones?|jewel(?:le)?ry|feathers?|fine (?:textiles?|cloths?))\b/i;
+
 /** An import meets a need under another name (`needMetBy`'s rule). @param {string} need @param {string} imp */
 export function meets(need, imp) {
-  if (WORKED_GOOD.test(imp)) return false;
   const needWords = wordsOf(need);
+  if (needWords.some((w) => LUXURY_NEED.includes(w)) && LUXURY_WARE.test(imp.replace(/\([^)]*\)/g, ' '))) return true; // ROUND 1, wealth: a luxury by its own name meets the class word
+  if (WORKED_GOOD.test(imp)) return false;
   const asked = familiesOf(needWords);
   for (const [w, fams] of Object.entries(WIDE_WORDS)) if (needWords.includes(w)) for (const f of fams) asked.add(f);
   if (!asked.size) return false;

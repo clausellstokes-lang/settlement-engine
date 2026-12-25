@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import React, { useMemo } from 'react';
 import { terrainPrinted } from '../../../domain/display/printedNames.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicOverview.css';
@@ -323,7 +323,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <section className="lk-block" data-testid="overview-place">
           <SectionHead id="overview-place">{<>{headIn('Arrival scene', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="Arrival scene" spoken="the arrival scene" eyeAddress="block:overview.arrival" eyeSpoken="the arrival scene" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
           {stands(ARRIVAL, ['arrivalScene'])&&<div className="lk-prose">
-            <p className={/^[A-Za-z]\s/.test(writtenFor(r, 'arrivalScene') ?? r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{writtenFor(r, 'arrivalScene') ?? thorpePrinted(arrivalSceneShown(r.arrivalScene, r))}</FieldWords></p>
+            <p className={/^[A-Za-z]\s/.test(writtenFor(r, 'arrivalScene') ?? r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{sceneWithItsSpace(writtenFor(r, 'arrivalScene') ?? thorpePrinted(arrivalSceneShown(r.arrivalScene, r)))}</FieldWords></p>
           </div>}
         </section>
       )}
@@ -464,3 +464,11 @@ import { READERS_CRISIS_PLACE } from '../../../domain/dossier/searchPlaces.js'; 
 import PointPeopleLine from './PointPeopleLine.jsx'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
 import { sideShown } from '../../../domain/display/sideShown.js'; // each side's first letter raised; at the end of the file, so no cited line moves
+
+/** The arrival scene as printed. Where it opens on a one-letter word ("A child runs past you") the space after the big first letter stands in an
+ *  element of no width: a browser drops a plain one after a floated letter, and gave "Achild" to whoever copied the scene or had it read aloud.
+ *  @param {string} scene */
+function sceneWithItsSpace(scene) {
+  const said = townPrinted(scene);
+  return /^[A-Za-z] /.test(said) ? <>{said[0]}<span className="lk-overview-space">{'\u00a0'}</span>{said.slice(2)}</> : said;
+}

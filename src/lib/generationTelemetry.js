@@ -144,7 +144,8 @@ export function generationFingerprint(settlement) {
   // chain here would have traded one dead read for another — which the reader
   // ratchet caught as growth. `economicState.activeChains` is the live address.
   const chains = arr(s.economicState?.activeChains).length;
-  const neighbours = arr(s.neighbourNetwork).length + arr(s.neighbours).length;
+  // a forge binds its one neighbour as `neighborRelationship`; the network is written when a settlement is linked in the Library
+  const neighbours = arr(s.neighbourNetwork).length + arr(s.neighbours).length + (s.neighborRelationship ? 1 : 0);
   const known = withKnownValues({ tier: str(s.tier), terrainType: str(cfg.terrainType), prosperity: str(s.economicState?.prosperity) });
   return {
     tier: known.tier,

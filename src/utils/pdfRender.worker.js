@@ -53,6 +53,7 @@ self.onmessage = async (event) => {
     const blob = await pdf(React.createElement(SettlementPDF, props)).toBlob();
     self.postMessage({ id, ok: true, blob });
   } catch (err) {
-    self.postMessage({ id, ok: false, error: err?.message || String(err) });
+    // whole, so that a report says where it was thrown: the name and the stack beside the text
+    self.postMessage({ id, ok: false, error: err?.message || String(err), name: err?.name, stack: err?.stack });
   }
 };

@@ -151,7 +151,7 @@ function SummaryTab({ settlement:r }) {
       `# ${name}`,
       `*${tierLabel} · Population ${formatCount(pop)} · ${tradeAccess} · ${hist?.age||'?'} years old*`,
       stresses.length?'\n**Active Crisis:** '+stresses.map(v=>`${v.label} - ${crisisHookFor(r,v)}`).join(' | '):'',
-      r.arrivalScene?`\n> ${arrivalSceneShown(r.arrivalScene, r)}`:'',
+      r.arrivalScene?'\n> '+arrivalSceneShown(r.arrivalScene, r):'',
       `\n**${characterSentence(r)}**`,
       `\n**Power:** ${allFactions.slice(0,3).map(f=>`${f.faction} (${f.power}%)`).join(', ')}. ${ps?.stability||''}`,
       `**Economy:** ${eco.prosperity||'?'} - ${complexityLabelShown(eco)||''}.${prosperityInCrisis?` ${prosperityInCrisis}`:''} Exports: ${exportsAsPrinted(r).join(', ')||'none'}.${foodCanon.deficit>0?` Food deficit ${foodCanon.deficitPct}%.`:''}`,

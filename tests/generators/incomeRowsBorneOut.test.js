@@ -38,7 +38,7 @@ const falseRows = (s) => {
 /** @type {Record<string, any>} */ const S = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const seed of ['r2r-hamlet-14', 'r2r-thorp-16', 'r2r-city-10', 'r2r-town-25', 'r2r-thorp-24', 'r2s-succession_void-town-0']) S[seed] = born(seed);
+  for (const seed of ['r2r-hamlet-14', 'r2r-hamlet-15', 'r2r-city-10', 'r2r-town-25', 'r2r-thorp-24', 'r2s-succession_void-town-0']) S[seed] = born(seed);
 }, 240_000);
 
 describe('(o) re-ruled, D: an income row is borne out by the page', () => {
@@ -55,8 +55,9 @@ describe('(o) re-ruled, D: an income row is borne out by the page', () => {
   it('r2r-city-10: the Stone Quarrying row with no house and no stone sold is taken off', () => {
     expectAbsentWithAnchor(S['r2r-city-10'].economicState.incomeSources.map((/** @type {any} */ e) => e.source), 'Stone Quarrying', 'Market Taxes');
   });
-  it('r2r-thorp-16: coal sold under "Iron & Metalwork" with no house of the trade is titled "Coal Sales", its line silent', () => {
-    const rows = S['r2r-thorp-16'].economicState.incomeSources;
+  // RE-KEYED 2026-12-25 (ROUND 1, wealth): was r2r-thorp-16, which sends no coal out, so nothing bears out its row; the lowest hamlet that does
+  it('r2r-hamlet-15: coal sold under "Iron & Metalwork" with no house of the trade is titled "Coal Sales", its line silent', () => {
+    const rows = S['r2r-hamlet-15'].economicState.incomeSources;
     expectAbsentWithAnchor(rows.map((/** @type {any} */ e) => e.source), 'Iron & Metalwork', 'Coal Sales');
     const coal = rows.find((/** @type {any} */ e) => e.source === 'Coal Sales');
     expect(coal, 'the coal sale is kept').toBeTruthy();

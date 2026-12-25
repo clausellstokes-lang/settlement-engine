@@ -8,7 +8,7 @@
  * same per-tab dynamic chunks; OutputContainer (itself lazy) simply imports
  * the registry. Each tab loads only when first viewed.
  */
-import { lazy } from 'react';
+import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 
 // The DM Summary tab is REMOVED (X-5, 2026-10-30, ODQ §934.101): its two lazy exports
 // (SummaryTab, SummaryTabV2) left with it. Both files stay in place; nothing in src

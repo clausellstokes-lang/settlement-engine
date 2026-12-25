@@ -18,8 +18,8 @@ const PLAINER = 'Sigils are scratched into door frames here and there. Some of t
 
 /** @template T @param {T} scene the stored scene @param {unknown} settlement @returns {T} */
 export function arrivalSceneShown(scene, settlement) {
-  const plainer = typeof scene === 'string' ? scene.replace(EVERYWHERE, PLAINER) : scene;
-  const stands = plainer === scene || isMakersWords(/** @type {never} */ (settlement), scene) || magicAtHandOf(settlement) === 'plenty';
-  const plain = stands ? scene : plainer;
-  return /** @type {T} */ (churchLineShown(plain, /** @type {never} */ (settlement)));
+  const shown = churchLineShown(scene, /** @type {never} */ (settlement)); // first: that door knows the stored scene by its own words
+  if (typeof shown !== 'string' || isMakersWords(/** @type {never} */ (settlement), scene)) return shown;
+  const plainer = shown.replace(EVERYWHERE, PLAINER);
+  return plainer === shown || magicAtHandOf(settlement) === 'plenty' ? shown : /** @type {T} */ (plainer);
 }

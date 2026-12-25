@@ -12,7 +12,7 @@
  * This is a class component because React error boundaries can only be class
  * components (getDerivedStateFromError / componentDidCatch have no hook form).
  * It mirrors the two existing patterns it consolidates:
- *   • DetailErrorBoundary (settlementDetail/DetailErrorBoundary.jsx) — small
+ *   • SettlementDetail's old boundary (gone since 2026-12-25: this one stands there) — small
  *     fallback + a console.error scoped log.
  *   • the root ErrorBoundary (main.jsx) — reportError() telemetry.
  * Doing BOTH gives defense-in-depth: the panel recovers locally AND the failure
@@ -22,10 +22,15 @@
  * settlement id, the active tab). When any of them changes, the boundary clears
  * its error state and re-renders children — so navigating away from the broken
  * input recovers automatically without a remount or page reload.
+ *
+ * `kind`: which part of the site broke, a row of lib/reportKinds.js. `seed`: the settlement drawn here, null where it
+ * has none to give (a shared copy); left out, the store is asked. A file that did not arrive (a lost connection, a new
+ * release) is no fault of the part it belongs to and is told as such, 'late_part'.
  */
 import { Component } from 'react';
 import { reportError } from '../lib/errorReporter.js';
 import { STALE_DEPLOY_EVENT, isChunkLoadError, isStaleDeployNoticeShown } from '../lib/staleDeploy.js';
+import { askAgain } from '../lib/lazyAgain.js';
 import Button from './primitives/Button.jsx';
 import { FS, SP, sans } from './theme.js';
 
@@ -67,13 +72,15 @@ export default class FeatureErrorBoundary extends Component {
 
   componentDidCatch(error, info) {
     const label = this.props.label || 'feature';
+    this.props.onBreak?.();
     // Local, scoped log (mirrors DetailErrorBoundary) …
     console.error(`[${label}] render failed`, error, info);
     // … plus structured telemetry (mirrors the root boundary), so the recovery
     // never hides the failure from monitoring.
     reportError(error, {
-      kind: this.props.kind || 'react.render.feature',
+      kind: isChunkLoadError(error) ? 'late_part' : this.props.kind || 'react.render.feature',
       componentStack: info?.componentStack,
+      ...('seed' in this.props ? { seed: this.props.seed } : null),
     });
   }
 
@@ -83,11 +90,12 @@ export default class FeatureErrorBoundary extends Component {
     // React pattern for resetKeys-style recovery: it only runs while errored and
     // only when the keys actually changed, so it can't loop.
     if (this.state.error && keysChanged(prevProps.resetKeys, this.props.resetKeys)) {
-      this.setState({ error: null });
+      this.handleRetry();
     }
   }
 
   handleRetry() {
+    askAgain(); // a file that did not arrive is asked for again
     this.setState({ error: null });
   }
 

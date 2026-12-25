@@ -36,6 +36,9 @@ const ENGINE_REASONS = new Set(SECTION_REROLL_REFUSAL_REASONS);
 import {
   cloneJson, persistSaveUpdate, pickleCampaignState, sectionLocked, foldRegeneratedRoster, foldRegeneratedHistory,
 } from './settlementSliceHelpers.js';
+import { loadOnce } from '../lib/loadOnce.js';
+import { tellBroken } from '../lib/brokenDossier.js';
+import { forgeFault } from '../lib/forgeFailure.js';
 
 /**
  * The slice state this body reads and writes: a structural view (the store holds more).
@@ -61,21 +64,16 @@ import {
  */
 
 /**
- * The regeneration-time module bag: the two passes, through the local engine seam.
- * @type {?Promise<{ regenNPCsPipeline: PipelineModule['regenNPCsPipeline'], regenHistoryPipeline: PipelineModule['regenHistoryPipeline'] }>}
+ * The regeneration-time module bag: the two passes, through the local engine seam's pipeline door
+ * (ENGINE-3 unit 2), which a VITE_ENGINE_REMOTE build resolves to its refusing twin; that build never
+ * reaches this loader (the remote branch below takes the regeneration first).
  */
-let _enginePromise = null;
-function loadEngine() {
-  // Through the local engine seam's pipeline door (ENGINE-3 unit 2), which a VITE_ENGINE_REMOTE
-  // build resolves to its refusing twin; that build never reaches this loader (the remote branch
-  // below takes the regeneration first).
-  return (_enginePromise ||= import('../lib/localPipeline.js')
-    .then((seam) => seam.loadLocalPipeline())
-    .then((pipe) => ({
-      regenNPCsPipeline: pipe.regenNPCsPipeline,
-      regenHistoryPipeline: pipe.regenHistoryPipeline,
-    })));
-}
+const loadEngine = loadOnce(() => import('../lib/localPipeline.js')
+  .then((seam) => seam.loadLocalPipeline())
+  .then((pipe) => ({
+    regenNPCsPipeline: pipe.regenNPCsPipeline,
+    regenHistoryPipeline: pipe.regenHistoryPipeline,
+  })));
 
 /**
  * The engine service's build flag, `engineRemote.js :: engineRemoteOpen`'s rule (closed unless
@@ -146,6 +144,8 @@ async function remoteRegenPartsSaid(set, get, section, settlement, cfg, locks, r
       };
     }
     const said = sectionRerollRefusalOf(error);
+    const fault = forgeFault(error, 'run');
+    if (fault) tellBroken('edit.reroll', error, settlement?._seed, [section, `forge_${fault}`]);
     set((s) => { s.lastRefusal = refusalOf(said.reason, said.vars); });
     const err = /** @type {{ code?: unknown }|null|undefined} */ (error);
     return {
@@ -199,8 +199,19 @@ export async function regenSectionAction(set, get, section, opts = {}) {
   /** @type {(answer: unknown) => void} */
   let landed = () => {};
   const record = new Promise((resolve) => { landed = resolve; });
+  /** The part as it stood: one that is another when something throws has landed. */
+  const partNow = () => /** @type {any} */ (get().settlement)?.[section];
+  const stood = partNow();
   try {
     return await regenSectionBody(set, get, section, opts, { record, landed });
+  } catch (error) {
+    // A THROW HERE IS SAID AS THE SERVICE'S FAILURES ARE (above), by the line that stands for them; it used to go past the two
+    // buttons, which do not catch, to nobody
+    const stands = partNow() !== stood;
+    tellBroken('edit.reroll', error, get().settlement?._seed, stands ? [section, 'after'] : [section]);
+    if (stands) { clearSaidReroll(set); return undefined; } // the new part is on the page: what failed came after it, and the line would be false
+    set((s) => { s.lastRefusal = refusalOf(REFUSAL_REASONS.REROLL_FAILED); });
+    return makeActionResult('regenSection', { ok: false, before: { reason: REFUSAL_REASONS.REROLL_FAILED, section, code: null } });
   } finally { landed(false); }
 }
 
@@ -349,6 +360,7 @@ async function regenSectionBody(set, get, section, { remote = remoteFlagOpen(), 
     // Delta is a defensive surface — never block the regenerate
     // on a delta-derivation failure.
     console.warn('[settlementSlice] regenerationDelta failed', e);
+    tellBroken('edit.reroll', e, before?._seed, [section, 'what_changed']);
   }
 
   // state-lifecycle-4: when a SAVE is hydrated into the live editor (activeSaveId
