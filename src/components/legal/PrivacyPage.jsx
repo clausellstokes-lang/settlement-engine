@@ -71,6 +71,10 @@ export default function PrivacyPage() {
           Chronicle lists every change you make, with what stood there before, for as long as the settlement does.
           So what you remove from a settlement stays in them. On the site, only you can open them.
         </LegalP>
+        <LegalP>
+          Pictures you send to Support are kept with your ticket, only you and Support can open them, and they are
+          deleted with the ticket or with your account.
+        </LegalP>
       </LegalSection>
 
       <LegalSection heading="How you use the site" id="privacy-usage">

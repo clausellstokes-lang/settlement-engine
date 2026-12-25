@@ -13,6 +13,7 @@ Your public name is seen by everyone: on what you share, on your comments, and o
 The first hundred accounts are also shown to every visitor, by public name and picture, on the page called “The First Hundred”.
 What you save to your account is stored so that you can open it again. What you share leaves out a settlement’s seed, the code it was forged from, and its private settings.
 We also keep versions of each settlement you save, and its Chronicle. A version is a copy. One is made every day at 9 a.m. Eastern if the settlement has changed since the last one, and one each time you take a snapshot. Each is deleted after 30 days. The Chronicle lists every change you make, with what stood there before, for as long as the settlement does. So what you remove from a settlement stays in them. On the site, only you can open them.
+Pictures you send to Support are kept with your ticket, only you and Support can open them, and they are deleted with the ticket or with your account.
 How you use the site
 We record which features are used and where people get stuck. That includes which pages you open and for how many seconds each is in sight, how long a step takes, and whether it works. Each such record is a usage event; together they keep the site working and let us find and fix problems.
 Each event is tied to a random code kept in your browser. When you are signed in, it may also be tied to an ID that is linked to your account without naming you.

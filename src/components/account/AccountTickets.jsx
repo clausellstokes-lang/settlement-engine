@@ -23,6 +23,9 @@ import { t, tOptional } from '../../copy/index.js';
 import { SUPPORT_EMAIL, supportMailto } from '../../copy/support.js';
 import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
+import PictureField from '../support/PictureField.jsx';
+import SentPictures from '../support/SentPictures.jsx';
+import { useSupportPictures } from '../../hooks/useSupportPictures.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
   GOLD_TXT, INK, SECOND, BODY, RED, sans, FS, SP, swatch } from '../theme.js';
@@ -65,6 +68,8 @@ export function statusLine(body) {
 const logged = (what, e) => console.error(`Support tickets, ${what}:`, e);
 /** Whether the server refused a ticket or a reply for its hour's limit (account-actions, 429): "Try again." would fail for an hour. */
 const tooMany = (e) => e?.context?.status === 429;
+/** The line of a message that did not go: its pictures, the hour's limit, or the rest. */
+const failure = (e, limit, other) => (e?.pictures ? 'errors.supportPicturesFail' : tooMany(e) ? limit : other);
 /** As the box draws them: General first (the starting choice), A to Z by the words printed, Other last (LISTS 156). */
 const CATEGORIES_DRAWN = ['general', ...orderByName(CATEGORIES.filter((c) => c !== 'general' && c !== 'other'), (c) => CATEGORY_LABEL[c]), 'other'];
 
@@ -126,6 +131,7 @@ export default function AccountTickets({ operatorMessage = null }) {
   const [priority, setPriority] = useState('normal');
   const [settlementId, setSettlementId] = useState('');
   const [creating, setCreating] = useState(false);
+  const newPictures = useSupportPictures();
   const [linkedOperatorMessageId, setLinkedOperatorMessageId] = useState(null);
   const appliedOperatorMessageId = useRef(null);
 
@@ -134,6 +140,8 @@ export default function AccountTickets({ operatorMessage = null }) {
   const [events, setEvents] = useState([]);
   const [replyBody, setReplyBody] = useState('');
   const [replying, setReplying] = useState(false);
+  const replyPictures = useSupportPictures();
+  const [whole, setWhole] = useState(null);     // the one picture of the thread that stands open: { id: the line's, i }
 
   const loadTickets = useCallback(async () => {
     if (!supabase) { setTickets([]); return; }
@@ -167,7 +175,7 @@ export default function AccountTickets({ operatorMessage = null }) {
   }, [operatorMessage]);
 
   const showThread = useCallback(async (ticket) => {
-    setActive(ticket); setView('thread'); setEvents([]); setError(null);
+    setActive(ticket); setView('thread'); setEvents([]); setWhole(null); setError(null);
     setLoading(true);
     try {
       const data = await callAccount({ action: 'list_ticket_thread', ticketId: ticket.id });
@@ -208,33 +216,33 @@ export default function AccountTickets({ operatorMessage = null }) {
         ...(typeof navigator !== 'undefined' ? { ua: navigator.userAgent } : {}),
         ...(linkedOperatorMessageId ? { operator_message_id: linkedOperatorMessageId } : {}),
       };
-      await callAccount({
+      await newPictures.send((pictures) => callAccount({
         action: 'create_ticket',
         subject: subject.trim(), message: message.trim(),
         category, priority, links,
-        metadata,
-      }); usedTool('support', 'ticket_opened'); sent = true;
+        metadata, ...(pictures.length ? { pictures } : {}),
+      })); usedTool('support', 'ticket_opened'); sent = true;
       setSubject(''); setMessage(''); setCategory('general'); setPriority('normal'); setSettlementId('');
       setLinkedOperatorMessageId(null);
       backToScreen('list');
       await loadTickets();
     } catch (e) {
       logged('create', e); if (!sent) usedTool('support', 'failed');
-      setError(t(tooMany(e) ? 'errors.ticketCreateTooMany' : 'errors.ticketCreateFail'));
+      setError(t(failure(e, 'errors.ticketCreateTooMany', 'errors.ticketCreateFail')));
     } finally {
       setCreating(false);
     }
-  }, [subject, message, category, priority, settlementId, linkedOperatorMessageId, loadTickets, backToScreen]);
+  }, [subject, message, category, priority, settlementId, linkedOperatorMessageId, newPictures, loadTickets, backToScreen]);
 
   const submitReply = useCallback(async () => {
     if (!active || !replyBody.trim()) return;
     setReplying(true); setError(null);
     try {
-      await callAccount({ action: 'reply_ticket', ticketId: active.id, body: replyBody.trim() }); usedTool('support', 'ticket_answered');
+      await replyPictures.send((pictures) => callAccount({ action: 'reply_ticket', ticketId: active.id, body: replyBody.trim(), ...(pictures.length ? { pictures } : {}) })); usedTool('support', 'ticket_answered');
       setReplyBody('');
     } catch (e) {
       logged('reply', e); usedTool('support', 'failed');
-      setError(t(tooMany(e) ? 'errors.ticketReplyTooMany' : 'errors.ticketReplyFail'));
+      setError(t(failure(e, 'errors.ticketReplyTooMany', 'errors.ticketReplyFail')));
       setReplying(false);
       return;
     }
@@ -248,7 +256,7 @@ export default function AccountTickets({ operatorMessage = null }) {
     } finally {
       setReplying(false);
     }
-  }, [active, replyBody]);
+  }, [active, replyBody, replyPictures]);
 
   const inputStyle = { ...LINE_FIELD, width: '100%' };
 
@@ -269,7 +277,7 @@ export default function AccountTickets({ operatorMessage = null }) {
             {/* "New ticket" is this part's one gold blot (the shared button's main action). */}
             <Button variant="primary" size="sm" onClick={() => {
               setError(null); setLinkedOperatorMessageId(null);
-              setSubject(''); setMessage(''); setCategory('general'); setPriority('normal'); setSettlementId('');
+              setSubject(''); setMessage(''); setCategory('general'); setPriority('normal'); setSettlementId(''); newPictures.clear();
               goToScreen('create');
             }}
              >
@@ -331,7 +339,7 @@ export default function AccountTickets({ operatorMessage = null }) {
 
       {/* ── CREATE ───────────────────────────────────────────────────── */}
       {view === 'create' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+        <div {...newPictures.form} style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {linkedOperatorMessageId && (
             <div role="status" style={{ color: BODY, fontSize: FS['14'] }}>
               This ticket is about a message from SettlementForge.
@@ -362,11 +370,12 @@ export default function AccountTickets({ operatorMessage = null }) {
                 style={{ ...inputStyle, resize: 'vertical' }} />
             )}
           </Named>
+          <PictureField held={newPictures} busy={creating} />
           <Named name="Link to the settlement (optional)">
             {(id) => <input aria-labelledby={id} type="text" value={settlementId} onChange={(e) => setSettlementId(e.target.value)} style={inputStyle} />}
           </Named>
           <Button variant="primary" size="lg" busy={creating} style={{ alignSelf: 'flex-start' }}
-            onClick={submitCreate} disabled={creating || !subject.trim() || !message.trim()}>
+            onClick={submitCreate} disabled={creating || newPictures.reading || !subject.trim() || !message.trim()}>
             {creating ? 'Creating your ticket…' : 'Create ticket'}
           </Button>
           <span style={{ fontSize: FS['14'], color: BODY }}>
@@ -392,7 +401,7 @@ export default function AccountTickets({ operatorMessage = null }) {
             </div>
           )}
 
-          <div style={{ display: 'flex', flexDirection: 'column', maxHeight: 320, overflowY: 'auto' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', maxHeight: whole ? undefined : 320, overflowY: 'auto' }}>{/* an open picture stands whole, so its thread is as long as it is */}
             {loading ? (
               <div style={{ textAlign: 'center', padding: SP.md, color: BODY, fontSize: FS['14'] }}>Loading this ticket…</div>
             ) : events.map((ev) => {
@@ -403,12 +412,13 @@ export default function AccountTickets({ operatorMessage = null }) {
                     {ev.author_role === 'automatic' ? 'SettlementForge' : fromAgent ? 'Support' : 'You'}
                   </div>
                   <div style={{ fontSize: FS['14'], color: INK, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{ev.kind === 'status_change' ? statusLine(ev.body) : ev.body}</div>
+                  <SentPictures pictures={ev.pictures} open={whole?.id === ev.id ? whole.i : null} onOpen={(i) => setWhole(i === null ? null : { id: ev.id, i })} />
                 </div>
               );
             })}
           </div>
 
-          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: BLOT_CLEAR, alignItems: isMobile ? 'stretch' : 'flex-end' }}>
+          <div {...replyPictures.form} style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: BLOT_CLEAR, alignItems: isMobile ? 'stretch' : 'flex-end' }}>
             <div style={{ flex: 1 }}>
               <Named name="Your reply">
                 {(id) => (
@@ -416,9 +426,10 @@ export default function AccountTickets({ operatorMessage = null }) {
                     style={{ ...inputStyle, resize: 'vertical' }} />
                 )}
               </Named>
+              <PictureField held={replyPictures} busy={replying} />
             </div>
             <Button variant="gold" size="md" busy={replying} fullWidth={isMobile}
-              onClick={submitReply} disabled={replying || !replyBody.trim()}>
+              onClick={submitReply} disabled={replying || replyPictures.reading || !replyBody.trim()}>
               Reply
             </Button>
           </div>

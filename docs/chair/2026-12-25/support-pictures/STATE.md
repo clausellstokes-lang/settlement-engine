@@ -5,7 +5,11 @@ The owner, 2026-12-25: "in the support page, add an option where they can attach
 
 ## What stands
 
-Nothing built yet. The plan below is settled.
+- Migration 268 and its test (tests/security/supportPictures.pglite.test.js), the registers that name functions, tables and waves.
+- The three edge functions and their tests; the shared module supabase/functions/_shared/supportPictures.ts.
+- The page: src/lib/supportPictures.js, src/hooks/useSupportPictures.js, src/components/support/{PictureField,SentPictures}.jsx, mounted on
+  the Support page, in New ticket, in a reply, in the ticket's thread and at the staff's desk; the Privacy sentence and its pins.
+- e2e/support-pictures.spec.js.
 
 ## The plan
 
@@ -23,8 +27,12 @@ Nothing built yet. The plan below is settled.
 
 ## Next
 
-The migration and its test, then the edge functions, then the part, then the words, then the browser file.
+Unit tests of the part, the staff's desk in the browser file, the look at 1440 and 390, the list of words, the final gates.
 
-## Red
+## Red, and why
 
-Nothing known.
+- Until migration 267 stands beside 268: tests/docs/{architectureFreshness,docCounts,migrationContiguity}.test.js,
+  tests/ops/migrationRehearsal.test.js and npm run validate:migration-head. They ask for a chain with no gap; the counts are written for the
+  joined chain. With a stand-in for 267 they were green.
+- Red at the start commit already, by the same names: tests/copy/{landingClaimsParity,landingProseGrounding,wordsBuildC.pins}.test.js,
+  tests/components/adminMobileGate.test.jsx, and the edge suites engine-generate and engine-version (the engine's bundle is not rebuilt).
