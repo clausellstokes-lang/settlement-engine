@@ -18,7 +18,7 @@
  * Pins, in Chromium:
  *   (a) a visitor's forge produces a dossier;
  *   (b) a signed-in account's metropolis does;
- *   (c) a sample settlement's "Visit" does;
+ *   (c) a sample settlement's "Visit" leads to its page in the Gallery and asks the function for nothing;
  *   (d) a 429 from the function prints the limit's own sentence, not "Try once more".
  * Every arm asserts the function answered (status and op), so a dossier made any other way
  * cannot pass.
@@ -117,18 +117,20 @@ test.describe('the flagged client (VITE_ENGINE_REMOTE=true) against the real eng
     expect(replies.filter((r) => r.op === 'generate' && r.status === 200)).toHaveLength(1);
   });
 
-  test('(c) a sample settlement\'s "Visit" produces a dossier, made by the function', async ({ page }) => {
+  // RE-AIMED (every "Visit" leads to the sample's page in the Gallery, 2026-12-25): old, a visit was forged by the function; new, nothing is forged
+  test('(c) a sample settlement\'s "Visit" shows its dossier in the Gallery, and the function is asked for nothing', async ({ page }) => {
     await page.addInitScript((auth) => {
       try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
     }, MOCK_FREE_AUTH);
     const replies = await serveFunction(page);
     await page.goto('/create');
     const worlds = page.getByRole('region', { name: 'Sample settlements' });
-    const visit = worlds.getByRole('button', { name: /^Visit / }).first();
+    const visit = worlds.getByRole('link', { name: /^Visit / }).first();
     await expect(visit).toBeVisible({ timeout: 15_000 });
     await visit.click();
-    await waitForDossier(page);
-    expect(replies.filter((r) => r.op === 'generate' && r.status === 200)).toHaveLength(1);
+    await expect(page).toHaveURL(/\/gallery\/[a-z-]+$/);
+    await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 45_000 });
+    expect(replies).toEqual([]);
   });
 
   test('(d) a 429 from the function prints the limit\'s own sentence, not "Try once more"', async ({ page }) => {
