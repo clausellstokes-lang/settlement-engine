@@ -169,8 +169,9 @@ describe('BAR8-SCENES item 7 (9g.food-soft): "nobody looks hungry" wants the foo
   const row = () => rowOf(/** @type {any[]} */ (ARRIVAL_TENSIONS.prosperous), /nobody looks hungry/);
   /** @param {any} s */
   const band = (s) => { const f = /** @type {any} */ (factsOf(s)); return f.famine?.shownBand ?? f.famine?.band; };
-  test('bar0-metropolis-calm-rand-29: a prosperous metropolis whose food band is pressured', () => {
-    const s = town('bar0-metropolis-calm-rand-21');
+  // RE-KEYED 2026-12-25: -21 -> -374, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest prosperous metropolis of its family that is pressured
+  test('bar0-metropolis-calm-rand-374: a prosperous metropolis whose food band is pressured', () => {
+    const s = town('bar0-metropolis-calm-rand-374');
     expect(String(s.economicState.prosperity).toLowerCase()).toMatch(/^(prosperous|wealthy)$/);
     expect(band(s)).toBe('pressured');
     expect(admits(row(), s)).toBe(false);

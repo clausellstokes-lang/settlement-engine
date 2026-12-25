@@ -879,14 +879,15 @@ describe('DS-GEN-6 — the route, the tier overlay, and the demoted deficit dime
   it('THE DEFICIT DIMENSION: both values fire, and an unmeasured town is neither', () => {
     // The threshold is the producer's own, and it is PINNED to the producer's source rather
     // than to this file's belief about it.
-    const body = src('src/generators/narrativeGenerator.js');
-    mustExtract(body, 'export const MEANINGFUL_FOOD_GAP = 0.05;', 'the one home of the cut');
-    mustExtract(body, 'gap / need >= MEANINGFUL_FOOD_GAP', 'the hasFoodDeficit cut in generateSettlementReason');
+    // SLIPS ECONOMY E2, 2026-12-25: the producer and the desk ask one leaf for the cut, so neither holds a figure of its own
+    mustExtract(src('src/generators/narrativeGenerator.js'), 'const hasFoodDeficit = foodGapCounts(gap, need);', 'the hasFoodDeficit cut in generateSettlementReason');
+    mustExtract(src('src/domain/facts/foodGap.js'), 'Number(pct) > FOOD_SECURITY_CUTS.pressured', 'the one home of the cut');
     expect(foodDeficitDimension(DEFICIT)).toBe('deficit');
     expect(foodDeficitDimension(NO_DEFICIT)).toBe('no deficit');
     // Rounding noise below five percent must not flip the founding narrative.
     expect(foodDeficitDimension({ dailyNeed: 100, rawDeficit: 4, deficit: 0 })).toBe('no deficit');
-    expect(foodDeficitDimension({ dailyNeed: 100, rawDeficit: 5, deficit: 0 })).toBe('deficit');
+    expect(foodDeficitDimension({ dailyNeed: 100, rawDeficit: 5, deficit: 0 })).toBe('no deficit'); // the ladder's first cut is open below
+    expect(foodDeficitDimension({ dailyNeed: 100, rawDeficit: 6, deficit: 0 })).toBe('deficit');
     // The residual and the pre-import gap are BOTH signals; the larger wins, as it does in
     // the producer.
     expect(foodDeficitDimension({ dailyNeed: 100, rawDeficit: 0, deficit: 40 })).toBe('deficit');

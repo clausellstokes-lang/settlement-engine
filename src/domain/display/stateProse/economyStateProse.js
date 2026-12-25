@@ -73,7 +73,7 @@
  * @enforced-by tests/domain/economyStateProseDesk.test.js
  */
 import { prosperityRank } from '../../../data/constants.js';
-import { compareCodepoint } from '../../deterministicSort.js';
+import { compareCodepoint } from '../../deterministicSort.js'; import { LEANING_SHARE } from '../../magicReliance.js';
 import { DOSSIER_STATE_PROSE_ECONOMY } from '../../../data/dossierStateProse/economy.generated.js';
 import { composeStateProse } from './composeStateProse.js';
 import { economyStateProseCandidates } from './economyStateProseCandidates.js';
@@ -615,8 +615,8 @@ export function famineSourcePoolKey(foodRecord) {
 const BROUGHT_IN_FROM = 20;
 
 /**
- * DS-ECO-9's how-the-need-is-met lens (construction C4). Magic first: any magic share is the
- * rarer and more telling fact. The brought-in pool is withheld where the food-security rung is
+ * DS-ECO-9's how-the-need-is-met lens (construction C4). Magic first: a share a place leans on (`magicReliance.js ::
+ * LEANING_SHARE`) is the rarer and more telling fact; less than that would be missed by nobody, and is not said here. The brought-in pool is withheld where the food-security rung is
  * already IMPORT-DEPENDENT, because that rung's own pool says the same thing (one fact, one
  * sentence at one position).
  * @param {{normalImportPct?: unknown, magicPct?: unknown}|null|undefined} foodRecord
@@ -625,7 +625,7 @@ const BROUGHT_IN_FROM = 20;
  */
 export function foodMeansPoolKey(foodRecord, securityKey) {
   if (!foodRecord) return null;
-  if (share(foodRecord.magicPct) > 0) return 'HOW THE NEED IS MET: part of it by magic';
+  if (share(foodRecord.magicPct) >= LEANING_SHARE * 100) return 'HOW THE NEED IS MET: part of it by magic';
   if (share(foodRecord.normalImportPct) >= BROUGHT_IN_FROM && securityKey !== 'IMPORT-DEPENDENT') {
     return 'HOW THE NEED IS MET: much of it brought in';
   }

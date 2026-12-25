@@ -23,6 +23,17 @@ import { rawGoodsWonHereToo, wareBroughtIn } from '../../../src/domain/supply/br
 import { wantOnPrices } from '../../../src/domain/display/wantOnPrices.js';
 import { filterDeclared } from '../../../src/domain/facts/drawDeclared.js';
 import { housesShortOf } from '../../../src/domain/facts/houseInputAtHand.js';
+import { chainHousesOf } from '../../../src/domain/display/chainHouses.js';
+import { incomeDescShown } from '../../../src/domain/display/economicsCrisisMarks.js';
+import { foodSentenceOf } from '../../../src/domain/display/foodAccountShown.js';
+import { foodRowShown } from '../../../src/domain/display/foodRowShown.js';
+import { dailyFoodOf, stapleSaid } from '../../../src/domain/display/stapleSaid.js';
+import { keepAsTyped, letPageGo, townPrinted } from '../../../src/domain/display/townPrinted.js';
+import { WANTING_LINES } from '../../../src/domain/display/wantingLines.js';
+import { collectPlotHooks } from '../../../src/domain/dossier/plotHooks.js';
+import { foodBandShownKey } from '../../../src/domain/facts/foodBandShown.js';
+import { foodGapCounts } from '../../../src/domain/facts/foodGap.js';
+import { foodLeansOnMagic } from '../../../src/domain/magicReliance.js';
 
 vi.unmock('../../../src/domain/display/townPrinted.js');
 
@@ -57,6 +68,12 @@ describe('food', () => {
     expect(foodwaysLineOf(townOf({ houses: ['Subsistence farming'], exports: ['Grain surplus'], food }))).toBe('Its own fields give it grain, and beyond that its food is meat and milk from the herds.');
     expect(foodwaysLineOf(townOf({ houses: ['Mill'], food }))).toBe('Its own food is meat and milk from the herds.');
     expect(sellsOwnGrain(townOf({ exports: ['Grain surplus (transit)'] }))).toBe(false);
+  });
+  test('a place set low on the ladder for few kinds of food, with nobody short, says why', () => {
+    const said = (/** @type {any} */ record) => foodSentenceOf({ name: 'Harrow' }, { foodSecurity: { foodRecord: record } }, { importCoverage: 0, magicFoodOffset: 0 }, { deficitPct: 0 }, {}, false, false);
+    expect(said({ band: 'pressured', staple: { short: 2 }, storageMonths: 4 })).toBe("What is grown here covers each day's food, though it is of few kinds.");
+    expect(said({ band: 'pressured', staple: { short: 2 }, storageMonths: 1 })).toBe("What is grown here covers each day's food, though it is of few kinds and little is put by against a bad year.");
+    expect(said({ band: 'secure', staple: { short: 2 }, storageMonths: 4 })).toBe("What is grown here covers each day's food.");
   });
   test('warehouses fill after the harvest only where grain is grown', () => {
     const line = DOSSIER_STATE_PROSE_GENERAL['DS-GEN-13'].pools.WAREHOUSES.find((/** @type {any} */ v) => /fill after the harvest/.test(v.text));
@@ -217,7 +234,7 @@ describe('prices and wants', () => {
   test('where iron is in glut its carts are not late', () => {
     const late = 'The iron carts are three weeks late and the carters will not say why. Broken tools stay broken, and work waits.';
     expect(pricedText(late, townOf({ prices: [{ ware: 'bar_iron', step: 'quarter_less' }] }))).toMatch(/^Carts of iron keep coming/);
-    expect(pricedText(late, townOf())).toBe(late);
+    expect(pricedText(late, townOf({ prices: [{ ware: 'bar_iron', step: 'half_more' }] }))).toBe(late); // since the third round a cart is late only where iron is dear or somebody is short of it
   });
 });
 
@@ -229,4 +246,83 @@ test('a stored line is said in today\'s words, once and for all', () => {
   expect(lineResaid('Harrow takes in a good part of its living from iron and metalwork.')).toBe('Harrow makes part of its living from iron and metalwork.');
   expect(lineResaid('Farm rents are one of the mainstays of Harrow.')).toBe('Farm rents bring Harrow money too.');
   expect(lineResaid('A good share of what Harrow takes in comes from market taxes.')).toBe('Part of what Harrow takes in comes from market taxes.');
+});
+
+describe('a class, and not one line', () => {
+  const fed = (/** @type {Record<string, unknown>} */ food) => ({ ...townOf(), economicState: { tradeAccess: 'road', foodSecurity: { dailyNeed: 3300, dailyProduction: 2400, importCoverage: 899, magicOffset: 0, deficit: 1, deficitPct: 0, foodRecord: { band: 'secure', gapPct: 0 }, ...food } } });
+  test('one threshold says when a gap of food is one', () => {
+    expect([foodGapCounts(1, 3300), foodGapCounts(165, 3300), foodGapCounts(166, 3300), foodGapCounts(3, 0), foodGapCounts(0, 10)]).toEqual([false, false, true, true, false]);
+    expect([foodBandShownKey({ band: 'secure', gapPct: 5 }), foodBandShownKey({ band: 'secure', gapPct: 6 }), foodBandShownKey({ band: 'pressured', gapPct: 0 })]).toEqual(['secure', 'pressured', 'pressured']);
+  });
+  test('a pound of rounding is no shortfall, and the account adds up', () => {
+    expect(foodRowShown(fed({}), true)).toMatchObject({ deficitPct: 0, fb: { dailyProduction: 2400, importCoverage: 900, deficit: 0, surplus: 0 } });
+    expect(foodRowShown(fed({ dailyProduction: 3299, importCoverage: 0 }), false)).toMatchObject({ fb: { dailyProduction: 3300, importCoverage: 0, deficit: 0 } });
+    expect(foodRowShown(fed({ importCoverage: 600, deficit: 300, deficitPct: 9 }), true)).toMatchObject({ deficitPct: 9, fb: { importCoverage: 600, deficit: 300 } });
+  });
+  test('two pounds of food by magic are leaned on by nobody', () => {
+    expect([foodLeansOnMagic(fed({ magicOffset: 2 })), foodLeansOnMagic(fed({ magicOffset: 165 }))]).toEqual([false, true]);
+  });
+  test('an income is one of the largest where its share is', () => {
+    const desc = 'Duties on goods sold in each district, one of the largest sources of public money.';
+    const at = (/** @type {number[]} */ ...others) => incomeDescShown({ ...townOf(), economicState: { incomeSources: [...others.map((percentage) => ({ source: 'Rents', percentage })), { source: 'Market Taxes', percentage: 5, desc }] } }, { source: 'Market Taxes', percentage: 5, desc });
+    expect(at(40, 30)).toBe(desc);
+    expect(at(40, 30, 20)).toBe('Duties on goods sold in each district.');
+  });
+  test('the docks take the harbour\'s dues and load its goods; a caravan\'s post does it where there are none', () => {
+    const via = (/** @type {string} */ id, /** @type {string} */ access, /** @type {string[]} */ ...houses) => {
+      const town = townOf({ houses, chains: [chainOf({ chainId: id, processingInstitutions: ["Caravaneer's post", 'Toll bridge', 'Coaching inn'] })] });
+      town.config.tradeRouteAccess = access;
+      return chainHousesOf(card(town, id).processingInstitutions, houses, { chain: card(town, id), town }).map((h) => h.name);
+    };
+    expect(via('crossroads_trade', 'port', "Caravaneer's post", 'Docks/port facilities')).toEqual(['Docks and wharves']);
+    expect(via('crossroads_trade', 'road', "Caravaneer's post", 'Toll bridge')).toEqual(['Toll bridge']);
+    expect(via('warehouse_logistics', 'port', "Caravaneer's post", 'Docks/port facilities')).toEqual(['Docks and wharves']);
+    expect(via('warehouse_logistics', 'road', "Caravaneer's post")).toEqual(["Caravaneer's post"]);
+  });
+  test('a line on the want of a good stands where it is felt, and tells of the same trouble where it is not', () => {
+    for (const { said, of, still } of WANTING_LINES) {
+      const ware = of[0] ?? 'salt';
+      expect(pricedText(said, townOf({ prices: [{ ware, step: 'half_more' }] })), said).toBe(said);
+      expect(pricedText(said, townOf({ marks: [{ house: 'Blacksmith', state: 'short', wares: [ware] }] })), said).toBe(said);
+      expect(pricedText(said, townOf({ marks: [{ house: 'Blacksmith', state: 'bought', wares: [ware] }] })), said).toBe(still);
+      expect(pricedText(said, { economicState: {} }), said).toBe(said); // an older settlement stores no prices
+    }
+  });
+  test('a saved settlement\'s hooks are said on the prices it holds, and a gap that is rounding has none', () => {
+    const plotHooks = [{ category: 'Strategic Resource', hook: WANTING_LINES[0].said }, { category: 'Trade Monopoly', hook: WANTING_LINES[12].said }];
+    const hooks = (/** @type {number} */ deficit) => collectPlotHooks(/** @type {never} */ ({ ...townOf(), economicState: { ...fed({ deficit }).economicState, priceSteps: [] }, economicViability: { plotHooks } })).map((h) => h.text);
+    expect(hooks(1)).toEqual([WANTING_LINES[0].still]);
+    expect(hooks(900)).toEqual([WANTING_LINES[0].still, WANTING_LINES[12].still]);
+  });
+});
+
+describe('the daily food in the grain of the place', () => {
+  const eats = (/** @type {Record<string, unknown>} */ staple) => ({ name: 'Harrow', economicState: { foodSecurity: { foodRecord: { staple } } } });
+  const RICE = eats({ need: 'farmed', mix: { bread_grain: 0.2, rice: 0.8, maize: 0 } }), MAIZE = eats({ need: 'bought', mix: { bread_grain: 0, rice: 0, maize: 1 } });
+  test('what is eaten each day is read off the stored staple', () => {
+    expect([dailyFoodOf(RICE), dailyFoodOf(MAIZE), dailyFoodOf(eats({ need: 'substitute', substitute: 'fish', mix: { bread_grain: 1, rice: 0, maize: 0 } })), dailyFoodOf(eats({ need: 'farmed', mix: { bread_grain: 0.8, rice: 0.2, maize: 0 } })), dailyFoodOf({}), dailyFoodOf(null)])
+      .toEqual(['rice', 'maize', 'food', null, null, null]);
+  });
+  test.each([
+    ['If a family\'s short, I put in a bit more flour.', 'If a family\'s short, I put in a bit more.', 'If a family\'s short, I put in a bit more.', 'If a family\'s short, I put in a bit more.'],
+    ['The table is fish, with flour from the mill beside it.', 'The table is fish, with rice from the mill beside it.', 'The table is fish, with maize meal from the mill beside it.', 'The table is fish, with grain from the mill beside it.'],
+    ['How much? For one loaf?', 'How much? For one bowl of rice?', 'How much? For one maize cake?', 'How much? For one meal?'],
+    ['Every week people in Harrow pay more for their bread.', 'Every week people in Harrow pay more for their rice.', 'Every week people in Harrow pay more for their maize.', 'Every week people in Harrow pay more for their food.'],
+    ['The bakers have the first bread out as people wake.', 'The bakers have the first bread out as people wake.', 'The bakers have the first bread out as people wake.', 'The bakers have the first bread out as people wake.'],
+    ['Flour', 'Milled rice', 'Maize meal', 'Flour'],
+  ])('%s', (line, rice, maize, food) => {
+    expect([stapleSaid(line, 'rice'), stapleSaid(line, 'maize'), stapleSaid(line, 'food'), stapleSaid(line, null)]).toEqual([rice, maize, food, line]);
+  });
+  test('the page says it, the maker\'s own words stand, and the page let go says bread again', () => {
+    const line = 'Nobody here talks about the price of bread.';
+    keepAsTyped(RICE);
+    expect(townPrinted(line)).toBe('Nobody here talks about the price of rice.');
+    keepAsTyped({ ...RICE, npcs: [{ id: 'npc_added_1', secret: 'Bakes bread in the crypt' }] });
+    expect(townPrinted('Bakes bread in the crypt')).toBe('Bakes bread in the crypt');
+    const open = { ...RICE };
+    keepAsTyped(open); letPageGo(RICE);
+    expect(townPrinted(line), 'another page was let go').toBe('Nobody here talks about the price of rice.');
+    letPageGo(open);
+    expect(townPrinted(line)).toBe(line);
+  });
 });

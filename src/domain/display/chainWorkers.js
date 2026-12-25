@@ -39,6 +39,34 @@ const WORKERS = Object.freeze({
   fuel: { by: { Coal: /\bmines?\b/i, Charcoal: /charcoal/i, 'Peat fuel': /\bpeat/i } },
   petty_mining: { not: /charcoal/i, by: { Coal: /\bmines?\b/i }, cardless: true },
 });
+/**
+ * WHOSE WORK A CHAIN IS BY ITS NATURE. The templates file a chain under stand-ins too: a caravan's post for the harbour's dues and the storehouses, an
+ * inn for the river's toll, a cooper for the ale. Where an institution whose work it is stands here, the card names it and no stand-in; where none
+ * does, the stand-ins are who does it. A row reads the settlement's roster, not the template: the docks load and store, though no template says so.
+ * Dues and tolls are taken where the traffic passes: at the quays of a port, at the crossing of a river, at the gate or bridge of a road.
+ * @type {Readonly<Record<string, RegExp | Readonly<Record<string, RegExp>>>>}
+ */
+const BY_NATURE = Object.freeze({
+  crossroads_trade: Object.freeze({ port: /^docks?\b|port facilit|^harbou?r|customs/i, river: /\btoll|customs|^docks?\b|port facilit|river ferry/i, road: /\btoll|customs/i }),
+  mountain_pass_trade: /\btoll|customs/i,
+  warehouse_logistics: /warehouse|storehouse|^docks?\b|port facilit/i,
+  brewing: /\bbrew|\bale ?house|maltster/i,
+  fishing: /\bfish|salt works/i,
+  river_fishing: /\bfish/i,
+  reed_marsh: /peat|thatch|wildfowl|\breed|ropemaker|basket/i,
+  date_palm_harvest: /farm/i,
+  cartography: /cartograph|surveyor/i,
+  scholarship: /\bsage|librar|universit|scholar|printing/i,
+  alchemy: /alchem/i,
+  hospital: /hospital|surgeon/i,
+  garrison: /barracks|garrison/i,
+  bowyer_fletcher: /bowyer|fletcher/i,
+  ceramics_brick: /\bpotter|\bbrick/i,
+  wine_spirits: /vintner|wine ?maker|vineyard/i,
+  textiles: /weaver|tailor|\bfuller|\bdyer|draper/i,
+  herbalism: /apothecar|herbal|warden|grove council/i,
+});
+
 /** The chains that are the winning of a ground's own good, and nothing more. */
 const HARVESTS = new Set(['reed_marsh', 'forage', 'hunting', 'river_fishing']);
 /** The good a chain wins from its ground, beside what is made here of goods brought in: a worked-out ground gives none. @type {Readonly<Record<string, string>>} */
@@ -86,6 +114,16 @@ function underItsWorkers(chain, town) {
   return houses.length === 0 || (houses.length === filed.length && houses.every((h, i) => h === filed[i])) ? chain : { ...chain, processingInstitutions: houses };
 }
 
+/** @param {ChainRow} chain @param {unknown} town @returns {ChainRow} the chain under those whose work it is, where any of them stands here */
+function byItsNature(chain, town) {
+  const id = String(chain.chainId ?? '');
+  if (!Object.hasOwn(BY_NATURE, id)) return chain;
+  const row = BY_NATURE[id], access = String(/** @type {{ config?: { tradeRouteAccess?: unknown } | null } | null | undefined} */ (town)?.config?.tradeRouteAccess ?? '');
+  const work = row instanceof RegExp ? row : row[access] ?? row.road;
+  const theirs = housesOf(town).map((h) => h.name).filter((name) => work.test(name));
+  return theirs.length === 0 ? chain : { ...chain, processingInstitutions: theirs };
+}
+
 /** A mine or a quarry that is worked out feeds no chain, where somebody else works it. @param {ChainRow} chain @param {unknown} town @returns {ChainRow} */
 function withoutTheDugOut(chain, town) {
   const patterns = strings(chain.processingInstitutions);
@@ -125,7 +163,7 @@ export function chainAsWorkedHere(chain, town) {
   const short = chain.status === 'impaired' || ['short', 'stopped'].includes(String(/** @type {{ state?: unknown } | undefined} */ (chain.supply)?.state ?? ''));
   // where another ground of the settlement stands in for the worked-out one, that ground is the source (`chainHouses.js :: chainSourceOf`)
   const stoodIn = chain.resourceDepleted === true && chain.substituteActive === true && chain.resourceInputCondition === 'available';
-  let out = underItsWorkers(onItsGround(stoodIn ? { ...chain, resourceCondition: 'absent', resourceDepleted: false } : chain, town), town);
+  let out = underItsWorkers(byItsNature(onItsGround(stoodIn ? { ...chain, resourceCondition: 'absent', resourceDepleted: false } : chain, town), town), town);
   if (!out) return null;
   out = withoutTheDugOut(out, town);
   if (spent && !short && AT_WORK.has(String(chain.status))) {

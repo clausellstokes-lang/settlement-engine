@@ -192,7 +192,8 @@ describe('X-51: one Tonight sheet', () => {
       // RE-KEYED BY IDENTITY (R2-CODE-B-3 item 2b, the chair's ruling: a label of plenty never stands beside a deficit): the
       // record's own band word, except where the record makes it false — "Secure"/"Surplus" with a share of the need unmet
       // (gapPct > 0) reads the ladder's "Pressured"; "Import-Dependent" with no food brought in by trade reads "Deficit".
-      const ruled = (band === 'secure' || band === 'surplus') && Number(record?.gapPct) > 0 ? 'pressured'
+      const ruled = (band === 'secure' || band === 'surplus') && Number(record?.gapPct) > 5 ? 'pressured' // SLIPS ECONOMY E2, 2026-12-25: a gap is one from more than five parts in a hundred on (facts/foodGap.js)
+       
         : band === 'importDependent' && record?.normalImportPct === 0 ? 'deficit' : band;
       if (food && !food.text.startsWith(`${FOOD_SECURITY_BANDS[ruled]?.label ?? '\u0000'}.`)) offenders.push(`${seed}: food fact misreads the band ${band}: ${food.text}`);
       for (const [name, s] of Object.entries(surfaces)) {

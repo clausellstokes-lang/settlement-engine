@@ -290,7 +290,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const phase = useStore(s => s.phase);
 
   const rawSettlement = propSettlement || storeSettlement;
-  React.useMemo(() => keepAsTyped(rawSettlement), [rawSettlement]); // what the maker typed is printed as typed (domain/display/townPrinted.js)
+  React.useMemo(() => keepAsTyped(rawSettlement), [rawSettlement]); React.useEffect(() => () => letPageGo(rawSettlement), [rawSettlement]); // what the maker typed is printed as typed, and the daily food is the place's own (domain/display/townPrinted.js)
   // AI narrative is now gated behind a saveId (AI-1): the ai_data has a
   // durable home on the saved settlement row. readOnly still controls
   // editing affordances (regen, setAi from local-dev mock) independently.
@@ -1020,7 +1020,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   );
 }
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
-import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import useStaysOpen from '../hooks/useStaysOpen.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
+import { keepAsTyped, letPageGo } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import useStaysOpen from '../hooks/useStaysOpen.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
 import { useSampleWords, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves
 import { withVeilMarksOf } from '../domain/display/galleryVeil.js'; // what a page prints of a served record keeps that record's marks
 import { withPeopleShown } from '../domain/people/linesThatFit.js'; // the people's stored lines as every page prints them; at the end of the file, so no cited line moves

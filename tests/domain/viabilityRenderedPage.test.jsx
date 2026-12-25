@@ -58,6 +58,7 @@ describe('V1: no line says the place pays its way or owes no one beside a debt t
   // way once the tension is taken off the record.
   // RE-KEYED 2026-12-25: the six hold no such tension now (the past was dealt again with ea2fd379b6 (what a place sells and buys)). Three births of some 3500 show the case: soak1k-842, C dp-metropolis-14 and V dp-village-94. The other
   // three are the lowest C places that pay their way and owe no one, with dp-thorp-98's own tension LAID on the record: without it the line says so (the premise, asked below).
+  // RE-KEYED 2026-12-25: C dp-metropolis-14 -> dp-hamlet-167, why: -14 has no gap of food now (facts/foodGap.js) and its line speaks of the goods it buys; the lowest C place of the case
   const v = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: seed.split('-')[1], _randomizePriorities: true }), null, { seed, customContent: {} });
   /** @param {string} seed */
   const laid = (seed) => {
@@ -67,7 +68,7 @@ describe('V1: no line says the place pays its way or owes no one beside a debt t
     return s;
   };
   const NAMED = /** @type {Array<[string, () => any]>} */ ([
-    ['soak1k-842', () => soakBirth(842).settlement], ['C dp-metropolis-14', () => c('dp-metropolis-14')], ['V dp-village-94', () => v('dp-village-94')],
+    ['soak1k-842', () => soakBirth(842).settlement], ['C dp-hamlet-167', () => c('dp-hamlet-167')], ['V dp-village-94', () => v('dp-village-94')],
     ...['dp-thorp-43', 'dp-hamlet-52', 'dp-hamlet-138'].map((seed) => /** @type {[string, () => any]} */ ([`C ${seed} with the tension laid`, () => laid(seed)])),
   ]);
   for (const [name, born] of NAMED) {

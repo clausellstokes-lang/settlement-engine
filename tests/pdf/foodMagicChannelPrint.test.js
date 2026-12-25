@@ -134,17 +134,18 @@ describe('THE PRINT — the channel is named whether or not a gap survives it', 
     // and the magic line sits under it — the arrangement §934.20 shipped.
     // RE-KEYED BY IDENTITY (TAIL-DEFECON-5, ruling R3): the view reads the writer's own pounds, so the fixture's writer
     // publishes its gap (40 lb, 4%) and the split of the 60 it covers (24 by trade, 36 by the circle), as the writer does.
-    const record = writtenRecord({ deficitPct: 4, deficit: 40, importCoverage: 24, magicOffset: 36 }); const fb = asViewModel(record);
+    // SLIPS ECONOMY E2, 2026-12-25: a gap is one from more than five parts in a hundred on, so the fixture's is 60 of 1,000 and the split of the rest 14 and 26
+    const record = writtenRecord({ deficitPct: 6, deficit: 60, importCoverage: 14, magicOffset: 26 }); const fb = asViewModel(record);
     expect(fb.deficit, 'the control fixture has no deficit').toBeGreaterThan(0);
     const text = printed(fb, record);
-    expect(text).toContain('Imported 24 By druidic provision 36 Need 1,000 Short 40');
+    expect(text).toContain('Imported 14 By druidic provision 26 Need 1,000 Short 60');
   });
 
   it('CONTROL: with no caster credited, nothing is invented', () => {
-    const record = writtenRecord({ magicOffset: 0, deficitPct: 4, deficit: 40, importCoverage: 60 }); const fb = asViewModel(record);
+    const record = writtenRecord({ magicOffset: 0, deficitPct: 6, deficit: 60, importCoverage: 40 }); const fb = asViewModel(record);
     expect(fb.magicOffset, 'the no-magic control still credits a caster').toBeNull();
     const text = printed(fb, record);
-    expect(text).toContain('Short 40');
+    expect(text).toContain('Short 60');
     // anchored: the line above proves this very fixture still prints its Short row, so the chapter is live and the absence below is a real absence.
     expect(text, 'a channel was named with nothing behind it').not.toContain('provision');
   });

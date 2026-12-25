@@ -648,7 +648,7 @@ export const WHAT_PHRASE_POOLS = Object.freeze({
     'a granary measured more often than it is opened',
     'thin soup and short tempers',
     'the weeks nobody names and everybody counts',
-    'travellers advised to carry their own bread through here',
+    'travellers advised to carry their own food through here',
     'seed grain looked at longer than it should be',
     'a season that decides how many are here at the next one',
   ]),
