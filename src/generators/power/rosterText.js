@@ -99,8 +99,8 @@ export function settleStandingToRoster(powerStructure, annotated, force, written
     const host = before.get(name) ? null : hostByStanding(String(f?.desc || ''), before);
     // under the governments' own law a power its houses alone raised (domain/seat/majorPowers.js) joined after the sentences were written: it had
     // none, and takes the final list's as every other power does; so does one that left the list and was raised again (`standingHeld`)
-    // a second group with a line of its own (data/blocNames.js) dropped its host's sentence at the mint: it takes the final list's wherever its host had one
-    const ownLine = !!f?.contestsNiche && f.desc === BLOC_LINES[String(f.of || '')] && !!before.get(String(f.contestsNiche))?.standing;
+    // a second group with a line of its own (data/blocNames.js) dropped its host's sentence at the mint: it takes the final list's, whether its host had one or not
+    const ownLine = !!f?.contestsNiche && f.desc === BLOC_LINES[String(f.of || '')];
     const joined = !host && (!f?.contestsNiche || ownLine) && seated ? NO_STANDING : undefined;
     const had = before.get(name) || (host ? before.get(host) : joined);
     const old = seated ? standingHeld(String(f?.desc || ''), had, beside.get(name)) : had;
