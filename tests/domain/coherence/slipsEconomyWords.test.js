@@ -197,7 +197,7 @@ describe('what comes from outside', () => {
     const said = (/** @type {string} */ why, /** @type {string[]} */ imports, row = {}) => priceReasonLine(reasonOnPage(why, townOf({ imports }), row));
     expect(said('outside:leather', ['Salt'])).toBe('Too little leather here.');
     expect(said('outside:bread', ['Grain'])).toBe('Needs grain from outside.');
-    expect(said('outside:bread', ['Grain'], { name: 'Lodging (rooms to let)', institution: 'Alehouse' })).toBe('Food costs more here.');
+    expect(said('outside:bread', ['Grain'], { name: 'Lodging (rooms to let)', institution: 'Alehouse' })).toBeNull(); // ROUND 2, trade 12: food is no reason for a room
     expect(said('outside:tallow', ['Salt'], { name: 'Beeswax candles', institution: 'Chandler' })).toBe('There is too little of it.');
     expect(said('short:iron_ore', ['Salt'])).toBe('Short of iron ore.');
     // the bare reason, of an entry that is itself the ware
