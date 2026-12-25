@@ -32934,6 +32934,11 @@
    "not-a-draw"
   ],
   [
+   "src/domain/display/powerSays.js",
+   "saidLines",
+   "not-a-draw"
+  ],
+  [
    "src/domain/display/serviceLinePrinted.js",
    "(set)",
    "not-a-draw"

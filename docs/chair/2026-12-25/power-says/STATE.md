@@ -61,7 +61,7 @@ The real lines: ten files in src/data/powerSays/, from lane/power-says-lines-202
 
 - Every combination gives a line; every rule has its test; 300 forged settlements: no sentence twice on a page, no row without words, nothing written into the record.
 - The shared page, "Preview as reader" and the Gallery's record hold not one line.
-- The built site: the first paint is 39 bytes heavier (5 when packed) of 1141422, the name of one late file; the lines are a file of their own; boot-smoke passes.
+- The built site: the first paint is 39 bytes heavier (2 when packed) than join-7's 1142440, the name of one late file; the lines are a file of their own; boot-smoke passes.
 - tests/property/espionageRiderDormancyFence: its number has not moved.
 - Opened, Black Crag, Mossgate and Cnocby, at 1440 by 900, 1024 by 768 and 390 by 844: every power has its rows, no sideways scroll. Read by eye so far: Cnocby at 1440 and 390,
   Black Crag at 1024. One column, nothing cut. The words
@@ -79,7 +79,9 @@ The real lines: ten files in src/data/powerSays/, from lane/power-says-lines-202
 Nothing that this lane made. 249 test files that name a changed file, and the 273 of tests/lint, architecture, docs and content, were run here and over the start commit: the
 same reds on both sides, but for those that this lane's own words moved, each cured or set in its own commit:
 - tests/pdf/fullPdf.smoke: the export reaches its worker at once again.
-- Two walkers' lists (houseDescReader, nameListColumns) and four lists printed whole (presumedThings, by its own door).
+- Two walkers' lists (houseDescReader, nameListColumns) and five lists printed or joined whole (presumedThings, by its own door).
+- The 161 of tests/build and tests/design too, over join-7 alone: the same reds. Red in both once the site is built: tests/build/generationWorkerLazy, for the generation worker is
+  3805371 bytes in join-7 without this lane, over its ceiling of 2579708.
 
 ## The proof, run again
 
