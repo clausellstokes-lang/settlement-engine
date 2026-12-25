@@ -218,7 +218,9 @@ export function debtTruthOf(ties, a, b, line = '') {
   const between = (/** @type {string} */ x, /** @type {string} */ y) => debts.find((t) => str(t.from) === x && str(t.to) === y);
   const alone = !b || NAMES_THE_DEBTOR.has(line);
   const own = debts.filter((t) => str(t.from) === a);
-  const direct = (b ? between(a, b) : undefined) ?? (alone ? own.find((t) => heldByTie(t) === 'money') ?? own.find((t) => heldByTie(t) === 'favour') ?? own[0] : undefined);
+  const back = b ? between(b, a) : undefined;
+  // of one person alone: the money they owe; where they owe none, the rumour's own two are answered before a kindness to a third
+  const direct = (b ? between(a, b) : undefined) ?? (alone ? own.find((t) => heldByTie(t) === 'money') ?? (back ? undefined : own.find((t) => heldByTie(t) === 'favour') ?? own[0]) : undefined);
   if (direct) {
     const names = { person: a, other: str(direct.to) };
     const held = heldByTie(direct);
@@ -226,7 +228,6 @@ export function debtTruthOf(ties, a, b, line = '') {
     if (held === 'favour') return SPEAKS_OF_MONEY.has(line) ? { kind: 'half', so: 'so.debt.favour-not-money', names } : { kind: 'true', so: 'so.debt.favour', names };
     return { kind: 'half', so: `so.debt.${held}`, names };
   }
-  const back = b ? between(b, a) : undefined;
   if (back) {
     const names = { person: a, other: b };
     const held = heldByTie(back);
