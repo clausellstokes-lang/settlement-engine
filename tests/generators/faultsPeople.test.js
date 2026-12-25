@@ -7,8 +7,8 @@
  * the card's own house AND seats: a card whose house is a standing force's (a Defense house of the military's priority
  * that hires out for no coin) and that sits on no power of trade holds no line of the economy pool but the six true of
  * any holder (`npcData.js :: ECONOMY_HOOKS_TRUE_OF_ANY_HOLDER`), read after the seats land
- * (`people/personHooks.js :: truePersonHooks`). NEGATIVE: C5328 and C5358 (a castellan and a watch commander on the
- * merchant oligarchy) keep theirs; a mercenary company's captain keeps a customers line.
+ * (`people/personHooks.js :: truePersonHooks`). NEGATIVE: the masters of a trade keep theirs, and
+ * C5328 and C5358 (a castellan and a watch commander on the merchant oligarchy) hold one of their own post since 2026-12-25; a mercenary company's captain keeps a customers line.
  *
  * FR5 · THE FISHMONGER'S TALK. "Talks about the boats, the catch and who has been in today; …" (the master fishmonger's
  * welcoming row) prints only where a catch is landed in the town (`trade at work: fish taken here`); where none is (the
@@ -102,7 +102,7 @@ describe("FAULTS-PEOPLE 14e · a trade's hook is not dealt to a card that keeps 
     expect(soldiers, 'liveness: the towns hold soldiers who keep no trade').toBeGreaterThan(SOLDIER_TOWNS.length);
   }, 600_000);
 
-  it('NEGATIVE (C5328, C5358): a castellan and a watch commander on the merchant oligarchy keep their trade lines', () => {
+  it('NEGATIVE (C5328, C5358): the masters of a trade keep their trade lines; a castellan and a watch commander on the merchant oligarchy hold a line of their own post', () => {
     const s = born('bar0-city-under_siege+famine-rand-47');
     const hookOf = (/** @type {string} */ role) => plotHookText(s.npcs.find((n) => n.role === role)?.plotHooks?.[0]).trim();
     // RE-KEYED BY IDENTITY 2026-12-23 (RUN 15; the forge's figures set for the opening, 3d53e4737e to d4c98b156a, draw another line of the same pool):
@@ -110,8 +110,12 @@ describe("FAULTS-PEOPLE 14e · a trade's hook is not dealt to a card that keeps 
     const trade = tradeLines();
     for (const role of ['the castellan', 'the watch commander']) {
       expect(keepsNoTrade(s, s.npcs.find((n) => n.role === role)), `premise: ${role} sits on a power of trade`).toBe(false);
-      expect(trade.has(hookOf(role)), `${role} keeps a trade line: "${hookOf(role)}"`).toBe(true);
+      // SET TO THE NEW TRUTH 2026-12-25: a seat among the merchants gives a soldier no shop and no old customer (`linesThatFit.js`), so their hook is one of their own post
+      expect(hookOf(role), `${role} keeps one hook`).not.toBe('');
+      expect(trade.has(hookOf(role)), `${role} holds a trade line: "${hookOf(role)}"`).toBe(false);
     }
+    // and the card that has the shop keeps the shop's line, in the same town
+    for (const role of ['the master fishmonger', 'the vintner']) expect(trade.has(hookOf(role)), `${role} keeps a trade line: "${hookOf(role)}"`).toBe(true);
     // C5296 beside them: the garrison commander (one seat, the Garrison Bloc) no longer holds the market's price-fixing
     expect(hookOf('the garrison commander'), 'the garrison commander keeps one hook').not.toBe('');
     expect(hookOf('the garrison commander')).not.toMatch(/prices are fixed across the whole market/); // anchored: the card's one hook is pinned non-empty on the line above, beside its two siblings printed in full

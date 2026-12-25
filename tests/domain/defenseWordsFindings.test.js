@@ -192,10 +192,13 @@ describe('the Defense tab says only what the place has', () => {
   // stands at the identity. Re-scanned defense-thorp-0..199 lit for the case's own predicate (a palisade its one defence, and
   // the purse short, keepOfRecord(...).funded under 1): 35 144 154 168; 35 is the first (Moderate; was defense-thorp-20)
   it('a palisade never pays "garrison pay": the note names the palisade', () => {
-    const thorp20 = born('thorp', 35);
-    const row = deriveDefenseReadiness(thorp20).find((r) => r.label === 'Invasion & War');
-    expect(defenseFactsOf(thorp20).defenceNames, 'anchored: the palisade is its one defence').toEqual(['Palisade']);
-    expect(row.fundingNote).toMatch(/^Money is short: the palisade gets \d+% of its upkeep\.$/);
+    // ROUND 1, wealth (2026-12-25): the lead "Money is short" is said below Moderate alone, so the case is thorp 71 (Poor); 35 keeps the note without it
+    for (const [i, note] of /** @type {Array<[number, RegExp]>} */ ([[71, /^Money is short: the palisade gets \d+% of its upkeep\.$/], [35, /^The palisade gets \d+% of its upkeep\.$/]])) {
+      const thorp = born('thorp', i);
+      const row = deriveDefenseReadiness(thorp).find((r) => r.label === 'Invasion & War');
+      expect(defenseFactsOf(thorp).defenceNames, 'anchored: the palisade is its one defence').toEqual(['Palisade']);
+      expect(row.fundingNote).toMatch(note);
+    }
   });
 
   it('"Hospital present" only with a real hospital; a healer is named as a healer', () => {

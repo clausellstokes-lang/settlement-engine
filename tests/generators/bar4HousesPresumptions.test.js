@@ -22,7 +22,8 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { DESC_LATE_SIBLINGS } from '../../src/data/institutionDescVariants.js';
 import { FOODWAYS_PRINT_SIBLINGS } from '../../src/data/foodwaysPrintSiblings.js';
 import { CULTURE_PROFILES } from '../../src/data/cultureProfiles.js';
-import { foodwaysLineOf } from '../../src/domain/foodways.js';
+import { foodwaysLineOf, sourcesNamedIn } from '../../src/domain/foodways.js';
+import { fishOnlyBought } from '../../src/domain/facts/foodByYield.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const CRISES = ['famine', 'indebted', 'infiltrated', 'insurgency', 'mass_migration', 'monster_pressure', 'occupied', 'plague_onset',
@@ -110,18 +111,21 @@ describe('BAR4-HOUSES H1: a house\'s description and the foodways line presume n
     const WOODLAND = ['managed_forest', 'ancient_grove', 'shipbuilding_timber', 'mountain_timber'];
     /** @param {any} s */
     const woodless = (s) => !(s.config.nearbyResources || []).some((/** @type {string} */ r) => WOODLAND.includes(r)) && !/forest|jungle|wood/.test(String(s.config.terrainType || ''));
-    /** @type {string[]} */ const swapped = [];
+    /** @type {string[]} */ const swapped = [], bought = [];
     const failures = collectSeedFailures(SEEDS, (seed) => {
       const s = born(seed);
       if (!(s.culturalIdentity && foodwaysLineOf(s))) return;
       const stored = String(s.culturalIdentity.foodways);
       expect(stored).toBe(foodwaysLineOf({ institutions: s.institutions, economicState: s.economicState }));
+      // ROUND 1, wealth (2026-12-25), the second print-time cure: fish that only comes in by trade is no source, read off the waters the settings name
+      if (fishOnlyBought(s)) { bought.push(seed); expect(sourcesNamedIn(foodwaysLineOf(s) || '').includes('fish'), `${seed}: the line names no catch`).toBe(false); return; }
       const shown = woodless(s) ? stored.replace('game from the woods', 'the hunters\' game').replace(/^Game from the woods/, 'The hunters\' game') : stored;
       if (shown !== stored) swapped.push(seed);
       expect(foodwaysLineOf(s)).toBe(shown);
     });
     expectNoSeedFailures(failures, 'the stored foodways identity is the line the surfaces print, save the woods phrase where no woodland stands');
     expect(swapped.length).toBeGreaterThan(0); // the arm met the R8 class it states
+    expect(bought.length).toBeGreaterThan(0); // and the fish that is only bought
   }, 600000);
 
   it('(e) each key of the print-time foodways table is a culture profile\'s own foodways row, spelled once more', () => {

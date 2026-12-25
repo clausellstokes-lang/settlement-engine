@@ -48,7 +48,8 @@ import { goodsOfListName } from './listNameGoods.js';
 /**
  * @typedef {'sound' | 'rich' | 'half' | 'spent'} GroundState
  * @typedef {keyof typeof NUM.roads} Road
- * @typedef {{ need: number, grown: number, carried: number, magic: number, surplus: boolean, cut?: number }} TownFood in any one unit; `cut`: what was carried before the maker took grain off
+ * @typedef {{ need: number, grown: number, carried: number, magic: number, surplus: boolean, cut?: number, stored?: number }} TownFood in any one unit; `cut`: what was carried before the maker took grain off
+ * `stored`: the grain laid by, as a part of a year's need, where the account is the finished one (settlePrices.js)
  * A house's `name` is the catalogue's; `shown` is the one it has on the roster.
  * @typedef {{ size: number, houses: Array<{ id: string, name: string, shown?: string }>, grounds: Record<string, GroundState>, road: Road, siegeRoad: Road,
  *   food: TownFood, quietFood: TownFood, crises: string[], direction: string | null, struck?: StruckLine[], named?: string[] }} GoodsTown
@@ -484,6 +485,8 @@ export function goodsPlanOf(town, { calm = false } = {}) {
 
   const food = calm ? town.quietFood : town.food;
   const grain = grainOf(food, size);
+  // A siege leaves the grain in store: it is there while it lasts, counted as every ware that can wait is, by the part of a year's use it covers.
+  if (siege) grain.local = Math.min(1 - grain.brought, grain.local + (food.stored || 0));
   const there = Math.min(1, grain.local + grain.brought);
   const eaten = 1 - NUM.brewed;
   const milled = Math.min(1, there / eaten);

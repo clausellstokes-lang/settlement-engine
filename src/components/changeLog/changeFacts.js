@@ -2,7 +2,7 @@ import { sameJson as same } from '../../kernel/sameJson.js';
 import { entityIdFor, eventIdFor } from '../../domain/dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { CARD_KINDS } from '../../domain/display/galleryVeil.js';
-import { withHistoryShown } from '../../domain/display/historyShown.js'; import { constraintShown } from '../../domain/display/churchLinesElsewhere.js';
+import { withHistoryShown } from '../../domain/display/historyShown.js'; import { constraintShown } from '../../domain/display/churchLinesElsewhere.js'; import { withPeopleShown } from '../../domain/people/linesThatFit.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { npcGoalShownOf, npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
@@ -63,7 +63,7 @@ const printed = (v) => String(townPrinted(typeof v === 'string' ? v.trim() : '')
 const list = (v) => (Array.isArray(v) ? v : []);
 const text = (/** @type {unknown} */ v) => (typeof v === 'string' ? v.trim() : '');
 /** @param {any} town @param {unknown} id */
-const personOf = (town, id) => list(town?.npcs).find((p) => p && String(p.id) === String(id)) || null;
+const personOf = (town, id) => list(withPeopleShown(town)?.npcs).find((p) => p && String(p.id) === String(id)) || null;
 /** @param {any} history @param {'event' | 'tension'} kind @param {unknown} id */
 const entryOf = (history, kind, id) => list(kind === 'event' ? history?.historicalEvents : history?.currentTensions).find((e) => CARD_KINDS[kind].idOf(e) === String(id)) || null;
 /** The history as the maker's page prints it, their own words in their places. @param {any} town @param {ReturnType<typeof readEdits>} edits */

@@ -277,7 +277,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
           {orderByName(services, (svc) => institutionHouseLabel(svc.name)).map((svc, i) => (
             <Text key={`sv-${idx}-${i}`} style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
               <Text style={{ color: palette.ink }}>{nameMarkPrinted(institutionHouseLabel(svc.name))}</Text>
-              {((d) => (d ? `: ${d}` : ''))(markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc)))}
+              {((d) => (d ? `: ${d}` : ''))(markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc, town)))}
             </Text>
           ))}
         </View>

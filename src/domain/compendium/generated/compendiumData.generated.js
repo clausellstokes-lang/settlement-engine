@@ -578,7 +578,7 @@ export const COMPENDIUM_DATA = Object.freeze({
     {"id":"rel_crim_fraud","label":"Hidden money","address":"institutional-cover","reading":"A place of worship hides a criminal’s money."},
     {"id":"mutual_leverage","label":"A hold on each other","address":"mutual-leverage","reading":"Each holds something over the other."},
     {"id":"long_acquaintance","label":"Long acquaintance","address":"long-acquaintance","reading":"They have known each other for years, and get on."},
-    {"id":"mentor_legacy","label":"Mentor and successor","address":"mentor-and-successor","reading":"One taught the other, or made their career."},
+    {"id":"mentor_legacy","label":"Mentor and pupil","address":"mentor-and-successor","reading":"One taught the other, or made their career."},
     {"id":"money_on_account","label":"Money on account","address":"money-on-account","reading":"One owes the other money, for goods or a loan."},
     {"id":"bitter_history","label":"Old quarrel","address":"unresolved-history","reading":"They fell out long ago, and neither has forgiven it."},
     {"id":"old_debt","label":"Outstanding debt","address":"outstanding-debt","reading":"One owes the other a great deal, in favours or in coin."},

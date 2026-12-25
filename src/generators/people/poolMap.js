@@ -35,7 +35,7 @@
  */
 
 import { NPC_FACTION_GOALS, NPC_FACTION_LOYALTY } from '../../data/npcData.js';
-import { TITLE_LINE_DECLARATIONS, TITLE_LINE_TWINS, TITLE_PRESENTATIONS, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
+import { TITLE_LINE_DECLARATIONS, TITLE_LINE_TWINS, TITLE_SECRET_INSTEAD, TITLE_PRESENTATIONS, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
 import { declarationAdmits, declarationOf } from '../../domain/facts/factVocabulary.js';
 
 /** The seven categories the pools are keyed by. */
@@ -400,7 +400,8 @@ export function settleTitleLines(card, title, town, heldDealing = null) {
   };
   const sAt = lines.secrets.findIndex((r) => r.secret === card.secret?.what);
   if (sAt >= 0 && !admits(TITLE_LINE_DECLARATIONS.secret[lines.secrets[sAt].secret])) {
-    const r = nextAdmitted(lines.secrets, sAt, (x) => x.secret, TITLE_LINE_DECLARATIONS.secret, (x) => !town.held?.has(String(x.secret).trim()));
+    const instead = Object.hasOwn(TITLE_SECRET_INSTEAD, lines.secrets[sAt].secret) ? TITLE_SECRET_INSTEAD[lines.secrets[sAt].secret] : null;
+    const r = instead && !town.held?.has(instead.secret) ? instead : nextAdmitted(lines.secrets, sAt, (x) => x.secret, TITLE_LINE_DECLARATIONS.secret, (x) => !town.held?.has(String(x.secret).trim()));
     if (r) card.secret = { what: r.secret, stakes: r.stakes };
   }
   const pAt = lines.presentations.findIndex((r) => r.impression === card.presentation?.impression);

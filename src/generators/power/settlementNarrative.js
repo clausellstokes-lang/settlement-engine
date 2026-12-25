@@ -5,7 +5,7 @@
  */
 import { random as _rng } from '../../kernel/rngContext.js';
 import { pickRandom2, random01 } from '../helpers.js';
-import { pairSharesTrade, pairTradeKnown } from '../../data/npcData.js'; // BAR2-PEOPLE-2 (PP3b)
+import { sameWork, workKnown } from '../../data/people/workOf.js'; // BAR2-PEOPLE-2 (PP3b): one work, not one category
 import { powerNameAfterArticle, powerNameWithArticle, powerPossessive } from '../../domain/display/powerSentenceName.js'; // NAMES-1 (CN1, the seventh chair's ruling of 2026-11-20, vetoable by the owner): a power in a sentence takes its article; on the blank line, so no cited line moves
 // STRESS_FLAVOR
 export const STRESS_FLAVOR = {
@@ -47,7 +47,7 @@ const TIE_GLOSS = Object.freeze({
   'Financial Dependence': 'are tied by money, one depending on the other',
   'Jurisdictional Tension': 'are at odds over who has the say',
   'Professional Rivalry': 'are rivals in the same line of work',
-  'Mentor and Successor': 'are teacher and heir',
+  'Mentor and Successor': 'are teacher and pupil',
   'Mutual Leverage': 'each hold something over the other',
   'Pragmatic Alliance': 'are allies of convenience',
   'Genuine Respect': 'have real respect for each other',
@@ -56,8 +56,7 @@ const TIE_GLOSS = Object.freeze({
   'Unresolved History': 'share a past neither has put behind them',
 });
 // BAR2-PEOPLE-2 (PP3b, the chair's ruling of 2026-11-15, vetoable by the owner): a gloss that claims a PRESENT SHARED
-// TRADE takes its twin where the tie's two cards share none (`npcData.js :: pairSharesTrade`: one house family, or one
-// category that is not `other`), read off the town's own cards; the rumour's draw is unchanged.
+// TRADE takes its twin where the tie's two cards share none (`data/people/workOf.js :: sameWork`), read off the town's own cards; the rumour's draw is unchanged.
 const TIE_GLOSS_NO_SHARED_TRADE = Object.freeze({
   'Professional Rivalry': 'are rivals, and neither gives the other ground',
 });
@@ -65,7 +64,7 @@ const TIE_GLOSS_NO_SHARED_TRADE = Object.freeze({
 const tieGlossOf = (rel, cards) => {
   const twin = TIE_GLOSS_NO_SHARED_TRADE[rel.typeName];
   const a = cards?.get(rel.from), b = cards?.get(rel.to);
-  if (twin && pairTradeKnown(a, b) && !pairSharesTrade(a, b)) return twin;
+  if (twin && workKnown(a) && workKnown(b) && !sameWork(a, b)) return twin;
   return TIE_GLOSS[rel.typeName] || 'are closely tied';
 };
 const STRESS_RUMORS = [

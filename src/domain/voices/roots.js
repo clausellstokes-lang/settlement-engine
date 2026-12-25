@@ -42,6 +42,8 @@ export const OLD_FAMILY_MIN_YEARS = 50;
 export const GROWN_AT = 16;
 /** "As a child" only of one who came at twelve or under (the chair's bound, N-100 point 4 (b)); between, "young". */
 export const CHILD_AT_MOST = 12;
+/** Of an age to be posted somewhere: the years a person must have had when they came "on a posting". */
+export const POSTED_AT = 24;
 
 /** THE MIX'S TUNING, the owner's to sign: the share of FAMILIES that came, by tier, and the route's factor on it. */
 export const ROOTS_TUNING = Object.freeze({
@@ -59,6 +61,9 @@ export const ROOTS_TUNING = Object.freeze({
 
 /** A power kind that posts its people to a town. */
 const POSTING_KINDS = new Set(['government', 'military', 'religious', 'noble', 'nobility']);
+/** Whether a card is the head of an old family here: its own line says so, or it is the lord's or the lady's face. @param {any} npc @returns {boolean} */
+export const headsOldFamily = (npc) => /\b(?:Heads|Belongs to) an? (?:lesser )?old family\b/.test(str(npc?.structuralPosition))
+  || (npc?.institution?.kind === 'power' && /^the (?:lord|lady)$/.test(str(npc.institution.title)));
 /** A power kind whose bearers are mostly of old family. */
 const NOBLE_KINDS = new Set(['noble', 'nobility']);
 
@@ -95,7 +100,7 @@ export function ageUpperOf(band) {
  * WHETHER A STORED SECRET IS THE PERSON'S PAST: a secret that speaks of a former life, a name or a flight. PLAUSIBLE,
  * read by words of the secret's own text (the record stores no kind of secret).
  */
-const PAST_SECRET = /\b(?:(?:they|he|she) fled|fled (?:a|an|their|his|her|the law)|identity|another name|real name|false name|true name|former life|(?:their|his|her) (?:own )?past|used to be|was once|before (?:they|he|she) came|ran from (?:a|an|their|his|her|the))\b/i;
+const PAST_SECRET = /\b(?:(?:they|he|she) fled|fled (?:a|an|their|his|her|the law)|identity|another name|real name|false name|true name|former life|(?:their|his|her) (?:own )?past|used to be|was once|before (?:they|he|she) came|ran from (?:a|an|their|his|her|the)|arrived a decade ago under a false history)\b/i;
 /** @param {Record<string, unknown>} npc @returns {boolean} */
 export function secretIsPast(npc) {
   const s = npc?.secret;
@@ -165,12 +170,14 @@ function composeRoots(s) {
     const fk = `${key}::voices.roots::${fam}`;
     // THE FAMILY'S DRAW: came, or stayed (old, or born here)
     const maxYears = townYears === null ? eldest - GROWN_AT : Math.min(townYears, eldest - GROWN_AT);
-    // ONE BORN TO THE TITLE DID NOT ARRIVE, nor did their kin: of the old family, where the place is old enough to have one
-    const crowned = members.some((m) => bornToTheTitle(s, m.npc));
+    // ONE BORN TO THE TITLE DID NOT ARRIVE, nor did their kin: of the old family, where the place is old enough to have one.
+    // Nor did the head of an old family, whose own card says that its name opens doors here
+    const crowned = members.some((m) => bornToTheTitle(s, m.npc) || headsOldFamily(m.npc));
     const came = !crowned && maxYears >= 1 && drawOf(`${fk}::came`) < (noble ? cameShare / 3 : cameShare);
     if (came) {
       const years = 1 + Math.floor(drawOf(`${fk}::years`) * maxYears);
-      const weights = Object.entries(T.why).filter(([w]) => w !== 'posted' || posts);
+      // nobody is posted anywhere before they are of an age to hold a post
+      const weights = Object.entries(T.why).filter(([w]) => w !== 'posted' || (posts && eldest - years >= POSTED_AT));
       const total = weights.reduce((a, [, p]) => a + p, 0);
       let u = drawOf(`${fk}::why`) * total;
       let why = weights[weights.length - 1][0];

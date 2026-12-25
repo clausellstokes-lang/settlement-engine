@@ -86,7 +86,8 @@ const leaves = (node, acc = []) => {
 };
 
 // RE-AIMED 2026-12-22 (RUN 2, row 1145): the printed line says what the siege has done to them; one house is said as "this institution"
-const IMPAIRED = /^The siege has cut off (this institution\u2019s|these (\d+) institutions\u2019) supplies: (.+)\.$/;
+// ROUND 1, wealth: counted off the marks the page prints, the first six by name ("... and 3 more")
+const IMPAIRED = /^The siege has stopped or slowed (this institution|these (\d+) institutions): (.+?)(?: and (\d+) more)?\.$/;
 
 describe('BAR7-CARDS: a person\'s card says its house\'s state once; the PDF prints what the tabs print', () => {
   beforeAll(async () => {
@@ -167,7 +168,8 @@ describe('BAR7-CARDS: a person\'s card says its house\'s state once; the PDF pri
         if (!m) continue;
         lists += 1;
         const names = m[3].split(', ');
-        expect(m[2] === undefined ? 1 : Number(m[2]), `${seed}: the count is the list's`).toBe(names.length);
+        expect(m[2] === undefined ? 1 : Number(m[2]), `${seed}: the count is the list's`).toBe(names.length + Number(m[4] ?? 0));
+        expect(names.length + Number(m[4] ?? 0), `${seed}: and the page's marks'`).toBe(houses.filter((/** @type {any} */ h) => /^(?:Stopped|Curtailed|Short)\b/.test(rowMarkText(t, 'house', h) ?? '')).length);
         for (const name of names) {
           const house = houses.find((/** @type {any} */ h) => h?.name === name || institutionDisplayName(h?.name) === name);
           expect(!house || !!rowMarkText(t, 'house', house), `${seed}: "${name}" is named only where the leaf marks it`).toBe(true);
