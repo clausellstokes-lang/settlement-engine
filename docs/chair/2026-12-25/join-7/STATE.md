@@ -2,6 +2,8 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
+The head for the chair's own lane on the dossier: ef331cd511 (hook green; every lane below but conflict-people and search-words).
+
 ## The lanes that are in
 
 | Lane | Head merged | What clashed | How it was settled |
@@ -30,6 +32,8 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | economics-true | e9df6d86eb | nothing | |
 | import-cures | fc1510df45 | nothing | the site's search made anew with its sentences |
 | trait-choices | 059de5319c | TownPersonPage.jsx, crisisCast.js | a line of Temperament or Flaw counts as written by its words, and what follows is told while it is written (what-changes); a refusal goes with the next letter |
+| conflict-people | edbf1beca9 | nothing (its own last merges had settled followsTold.js) | a conflict of a power its maker hid is told by nobody, as what-changes has it. The search guard's planted good stands now where an institution trades it (economics-true) |
+| search-words | b364d04b05 | nothing | it came inside conflict-people, whose lane held it; its three security tests were green on the trial copy before |
 
 ## Cures that are the join's own
 
@@ -81,13 +85,11 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 
 ## What is next
 
-The lanes of point 15 as each ends: conflict-people, economics-true's second turn ("ECONOMICS ENDS AGAIN:"), power-says,
-then search-words last; cure j; then the wording pass. conflict-people, sample-words and words-registers have been
-merged on trial beside this branch: their clashes are known, both type checks stand at their ceilings.
-conflict-people carries search-words in it, so its three security tests are asked before conflict-people goes in.
-Also named by the chair: search-ideas and
-sample-words after search-words; words-registers at "WORDS REGISTERS END AGAIN:"; at the very end compendium-true and guide. After words-registers AND
-compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm run gen:site-search` once more.
+economics-true's second turn ("ECONOMICS ENDS AGAIN:"), power-says, search-ideas ("SEARCH IDEAS END"), sample-words' first head ("SAMPLE WORDS END:") and late
+its second ("SAMPLE WORDS END AGAIN:"); cure j; then the wording pass: words-registers 9419e8243a, words-forge 58a9237f71, words-pages ("WORDS PAGES TESTS END AGAIN:");
+at the very end compendium-true ae3eaf089e (with the fixed ids under "When priorities combine") and guide d894a2c292. search-ideas, sample-words and the words lanes
+have been merged on trial beside this branch, so their clashes are known. After words-registers AND compendium-true: `npm run gen:compendium-data` once. After
+search-ideas: `npm run gen:site-search` once more.
 
 ## What is red and why
 
