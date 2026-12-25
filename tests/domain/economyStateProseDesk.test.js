@@ -1370,6 +1370,8 @@ describe('W1 ECO — the construction lenses', () => {
   });
   /** @param {object} settlement @param {string} lens @param {string} tag */
   const drawn = (settlement, lens, tag) => economyStateProse(settlement, {}, { seed: `w1-${tag}`, audience: AUDIENCE_DM })[lens];
+  /** the pool of the income of the houses of faith, named from the leaf: its key holds words a sentence of the pool holds too */
+  const FAITH_WEIGHS = String(Object.keys(DOSSIER_STATE_PROSE_ECONOMY['DS-ECO-12']?.pools || {}).find((k) => /^INCOME WEIGHT.*religious/.test(k)));
   const STATES = [
     ['arcaneMarket', 'DS-ECO-6', 'FLAG: arcaneBlackMarket', base({ safetyProfile: { flags: { arcaneBlackMarket: true } } })],
     ['theocraticEconomy', 'DS-ECO-6', 'FLAG: theocraticEconomy', base({ safetyProfile: { flags: { theocraticEconomy: true } } })],
@@ -1391,7 +1393,7 @@ describe('W1 ECO — the construction lenses', () => {
     ['resourceCondition', 'DS-ECO-11', 'RESOURCE CONDITION: worked out, recovers only with work', base({}, { resourceAnalysis: { resourceConditions: [{ label: 'Salt Flats', condition: 'depleted', recoveryMode: 'manual' }] } })],
     ['criticalImport', 'DS-ECO-12', 'CRITICAL IMPORT: a house needs what the land lacks', base({}, { resourceAnalysis: { imports: { critical: ['metals', 'timber'], reasons: { metals: 'Plains terrain cannot produce this locally', timber: 'Required by Sawmill but not available in Plains terrain' } } } })],
     ['criticalImport', 'DS-ECO-12', 'CRITICAL IMPORT: the land cannot give it', base({}, { resourceAnalysis: { imports: { critical: ['stone (for major construction)', 'metals'], reasons: { 'stone (for major construction)': 'Plains terrain cannot produce this locally', metals: 'Plains terrain cannot produce this locally' } } } })],
-    ['incomeWeight', 'DS-ECO-12', 'INCOME WEIGHT: the religious houses', base({ safetyProfile: { compound: { religionInfluence: 72, magicInfluence: 80 } } })],
+    ['incomeWeight', 'DS-ECO-12', FAITH_WEIGHS, base({ safetyProfile: { compound: { religionInfluence: 72, magicInfluence: 80 } } })],
     ['incomeWeight', 'DS-ECO-12', 'INCOME WEIGHT: the practice of magic', base({ safetyProfile: { compound: { religionInfluence: 20, magicInfluence: 64 } } })],
     ['upstreamWeak', 'DS-SUP-2', "UPSTREAM WEAK: a chain the town's work draws on is failing", base({ activeChains: [{ label: 'Weapons & Armor', upstreamWeak: ['smelting'] }] })],
   ];

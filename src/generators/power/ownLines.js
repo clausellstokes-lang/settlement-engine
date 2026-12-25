@@ -107,16 +107,16 @@ const RESTS_ON = Object.freeze([
 
 /**
  * The sentences a crisis or the seat adds (stressFactions.js, rulingStructure.js) that say what armed people, the clergy or the crafts' chapters
- * do, each with who must stand for it.
+ * do, each with who must stand for it. One that is said anew stands in here too, beside the older words that a saved town still holds.
  * @type {ReadonlyArray<readonly [RegExp, (here: Stands) => boolean]>}
  */
 const CRISIS_RESTS_ON = Object.freeze([
-  [/ Fully deployed for containment\. [^.]* are being asked to do things [^.]*\./, (/** @type {Stands} */ here) => here.armed],
+  [/ (?:It is fully taken up with containing the revolt|Fully deployed for containment)\. [^.]* are being asked to do things [^.]*\./, (/** @type {Stands} */ here) => here.armed],
   [/ Operationally distinct from the command council: [^.]*\./, (/** @type {Stands} */ here) => here.armed],
   [/ The arrival of skilled workers outside guild structures [^.]*\./, (/** @type {Stands} */ here) => here.guilds],
-  [/ The institution's charitable work among new arrivals [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
+  [/ (?:Charity among the new arrivals|The institution's charitable work among new arrivals) [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
   [/ The pastoral burden of wartime [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
-  [/ Losing congregation to the new faith faster than leadership acknowledges publicly\./, (/** @type {Stands} */ here) => here.clergy],
+  [/ (?:The old faith is losing people to the new one faster than its leaders admit|Losing congregation to the new faith faster than leadership acknowledges publicly)\./, (/** @type {Stands} */ here) => here.clergy],
 ]);
 
 /** The ready line this settlement gives a power, always the same one while its people stand or are missing; null for a power of no kind. @param {Rec} s @param {Rec} row @param {Stands} here @returns {string | null} */
