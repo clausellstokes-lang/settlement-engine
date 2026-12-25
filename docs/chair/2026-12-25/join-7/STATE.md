@@ -59,6 +59,11 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 - tests/ui/whatChangesFollows.test.js (66 settlements): green after what-changes' second part, after economics-true, and after import-cures, trait-choices and
   wide-dossier together, all six sizes; the fence with it.
 
+- Browser, after chair-late's 6a9f7607f5: paper-ends-with-its-text whole (every public address, every page of a saved, made and shared settlement, at both sizes),
+  dossier-box-outline and the pages of dossier-uses-the-screen are green. Three cases of dossier-editing-pages asked that a short page's paper end with its text;
+  it is held longer now by the owner's newest order, so they leave held pages to paper-ends-with-its-text. The NPC cases of dossier-uses-the-screen wrote "#" in
+  what is a line of Flaw since trait-choices; they write in the secret's line. Both to be run again, and with them back-one-screen, whose two reds were a full machine's.
+
 ## The proof of the first half
 
 - npm run build: green. scripts/boot-smoke.mjs --dist dist: PASS, 810 of 810 chunks. No ring among the 810 chunks and 14095 edges.
@@ -98,7 +103,6 @@ compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm ru
 - A wider run, 688 files that name a file two lanes changed, in ten parts: all are read. What it found is cured (the search in the table of doors; the heading's size in the Library's
   row test; the layer of "Back to top" and Tonight's page in their registers) or was chair-cures' to set; tests/domain/display/offerStepsServed is an old
   red whose case account renamed.
-- Browser tests of the lanes that came after the first half are queued behind it.
 
 ## For the chair
 
