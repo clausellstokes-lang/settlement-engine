@@ -85,4 +85,8 @@ magicRoleFoodProvision, magicRoleRowsReadTheirHomes, bar8Scenes, textOf; arcaneC
 ## How to run the proof again
 
 npx vitest run tests/domain/coherence/round1Magic.test.js (about half a minute; seventeen of its tests are red on the merged start).
-A test that names a file of this lane and is red here is red on the merged start too: the comparison was made by name, file by file.
+A test that names a file of this lane and is red here is red by name on the joined copy be706a27 too, but for editCorpusRatchet, which I did
+not run there. The worker's size ceiling (tests/build/generationWorkerLazy.test.js) is red on both once both are built; this lane adds
+about six thousand bytes to it.
+By a slip of mine a run without a list of files started once and was stopped after about two minutes. It may have started some of the nine
+closed files. Nothing of its output was read.
