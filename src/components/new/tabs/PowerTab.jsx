@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react'; import { bringTo } from '../../dossier/bringTo.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPowerRegister.css';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -266,7 +266,7 @@ export const seatPowersOf = (powers, noShare) => (noShare ? powers.filter((p) =>
 /** The roster row's jump: to the power's own card on this page. */
 const jumpToPower = (name) => {
   const el = typeof document !== 'undefined' ? document.getElementById(cardAnchorOf(name)) : null;
-  el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  bringTo(el);
 };
 
 const NOTHING_SHOWN = Object.freeze(/** @type {string[]} */ ([]));
@@ -485,7 +485,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   useEffect(() => {
     const at = toHead ? headRef.current : focusIndex < 0 ? null : rowRefs.current[focusIndex];
     if (!at) return;
-    at.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    bringTo(at);
   }, [focusedEntity?.ts, focusIndex, toHead]);
 
   if (!r) return <Surface as="article" className="lk-page lk-power-page"><p className="lk-power-caption">No powers recorded.</p></Surface>;

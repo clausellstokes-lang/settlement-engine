@@ -20,7 +20,7 @@ import { faceOfInstitution, FACE_SEAT } from '../../data/institutionalCatalog.js
 import DieMark from './DieMark.jsx';
 import { takeSection } from './openAtSection.js';
 import DeleteChoice from './DeleteChoice.jsx';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import NameField from './NameField.jsx';
 import TraitField from './TraitField.jsx';
 import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally } from '../editKit/useSuggestionTally.js'; import { asCode } from '../../lib/suggestionTally.js';
@@ -612,7 +612,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={fresh ? heading : `${W.editing} ${heading}`.trim()} data-town-page={fresh ? 'new-person' : 'person'}>
       <div className="ek-page__top">
         {!fresh && !blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         {!fresh && !blocked && engine && <p className="tp-lead" data-town-standing="">{engine}</p>}
         <SaveLine inRail={inRail} acts={acts} lead={fresh && !card ? W.savePlaceAdd : null} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}

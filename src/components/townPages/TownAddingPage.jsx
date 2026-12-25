@@ -22,7 +22,7 @@ import { TOWN_PAGE_WORDS as W, goodTells, refusalLine, mayStopLine, goneAlready 
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import TownPersonPage from './TownPersonPage.jsx';
 import TownBacksPage from './TownBacksPage.jsx';
 import TownPowersPage from './TownPowersPage.jsx';
@@ -330,7 +330,7 @@ function AddingPage({ kind, saveId, onClose }) {
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
       <div className="ek-page__top">
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} lead={W.savePlaceNames} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, town)}</p>}
       </div>

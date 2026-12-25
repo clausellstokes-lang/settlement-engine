@@ -7,7 +7,7 @@ import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { offeredPointsOf, withPowersNamed } from '../../domain/townEdit/pushedPowers.js';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import { moveShare } from './backsSliders.js';
 import { toldWhole } from './toldWhole.js'; import { summary } from './changeSummary.js'; import { tellTogether } from './tellTogether.js';
 import WhatChanges from './WhatChanges.jsx';
@@ -170,7 +170,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={`${W.editing} ${heading}`} data-town-page="backs">
       <div className="ek-page__top">
         {!blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} lead={W.savePlaceSliders} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>

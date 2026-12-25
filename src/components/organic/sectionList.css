@@ -25,6 +25,8 @@
 .lk-sl-column { min-width: 0; }
 /* R5 · an addressed element jumped to lands whole below the docked row (narrow) or the site's header (desk). */
 .lk-sl .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) + 0.75rem); }
+/* and so does a card a pressed name leads to (dossier/useEntityFocus.js) */
+.lk-sl .lk-sl-column [data-lands] { scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) + 0.75rem); }
 
 /* The list: one level, the heads' names, a link each. */
 .lk-sl-list { display: none; }

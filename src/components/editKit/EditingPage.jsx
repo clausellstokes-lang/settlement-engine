@@ -16,7 +16,7 @@ import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { useHashNames, HashHint } from './useHashNames.jsx';
 import { visible } from './ownEdit.js';
 import DeleteChoice from '../townPages/DeleteChoice.jsx';
-import SaveLine from '../townPages/SaveLine.jsx';
+import SaveLine, { RowLines } from '../townPages/SaveLine.jsx';
 import WhatChanges, { ToldPart } from '../townPages/WhatChanges.jsx';
 import { Told } from '../townPages/AddingNames.jsx';
 import { useTeller } from '../townPages/useTeller.js';
@@ -447,7 +447,7 @@ export default function EditingPage({ address, saveId = null }) {
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
         {[whole?.refused, tie?.refused].map((no, i) => no && <p key={i} className="ek-page__refused" role="status">{refusalLine(no.code, String(record?.name || ''), no.detail)}</p>)}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
-        <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2>
+        <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} />
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">

@@ -14,6 +14,10 @@
 @media (prefers-reduced-motion: reduce) {
   .ek-page { animation: none; }
 }
+/* the last thing on the page brings no margin of its own, nor its last thing's last thing: the paper ends with the text (as siteGrammar.css, 1) */
+.lk-page.ek-page[class] :is(.tp-list, .ek-page__words) > :last-child,
+.lk-page.ek-page[class] :is(.tp-list, .ek-page__words) > :last-child > :last-child,
+.lk-page.ek-page[class] :is(.tp-list, .ek-page__words) > :last-child > :last-child > :last-child { margin-bottom: 0; }
 
 /* THE TOP ROW, THE HEADING AND THE TOOLS stand on the page's own paper, as every page's title does: no ground of their own, so not held at the top. */
 .ek-page__top { position: static; background-color: transparent; padding-bottom: 0.2rem; }
