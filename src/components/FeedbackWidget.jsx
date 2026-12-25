@@ -35,7 +35,7 @@ import { Check } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { supabase, isConfigured } from '../lib/supabase.js';
 import { deriveGenerationId } from '../lib/generationTelemetry.js';
-import { INK, BODY, BORDER, sans, SP, FS, swatch } from './theme.js';
+import { INK, BODY, BORDER, sans, SP, swatch } from './theme.js'; import { FS } from './account/accountTheme.js';
 import Button from './primitives/Button.jsx';
 
 export default function FeedbackWidget() {
@@ -116,7 +116,7 @@ export default function FeedbackWidget() {
       ) : sent ? (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.sm, padding: SP.md }}>
           <Check size={28} color={BODY} />
-          <div style={{ fontSize: FS.sm, color: BODY, textAlign: 'center', lineHeight: 1.5 }}>
+          <div style={{ fontSize: FS['14'], color: BODY, textAlign: 'center', lineHeight: 1.5 }}>
             Message sent. Support answers in Account, under “Support”, and an email tells you when it has.
           </div>
           <Button variant="secondary" size="sm" onClick={reset}>Send another</Button>
@@ -124,7 +124,7 @@ export default function FeedbackWidget() {
       ) : (
         <>
           {error && (
-            <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS.sm, color: swatch.danger }}>{/* on the paper (CARDS 2): no ground, no side bar; its 3 px join the left padding */}
+            <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.danger }}>{/* on the paper (CARDS 2): no ground, no side bar; its 3 px join the left padding */}
               {error}
             </div>
           )}
@@ -140,7 +140,7 @@ export default function FeedbackWidget() {
             style={{
               width: '100%', padding: `${SP.sm + 2}px ${SP.md}px`,
               border: `1px solid ${BORDER}`,
-              fontSize: FS.sm, fontFamily: sans, outline: 'none',
+              fontSize: FS['14'], fontFamily: sans, outline: 'none',
               resize: 'vertical', boxSizing: 'border-box',
             }}
           />
