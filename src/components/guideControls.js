@@ -34,6 +34,8 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Undo': 'src/copy/undo.js',
   'Redo': 'src/copy/undo.js',
   'Suggestions': 'src/components/editKit/ReadyTexts.jsx',
+  'Temperament': 'src/copy/townPages.js',
+  'Flaw': 'src/copy/townPages.js',
   'Yes': 'src/copy/townPages.js',
   'Change powers': 'src/copy/townPages.js',
   'Rumours': 'src/components/OutputContainer.jsx',
