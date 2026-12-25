@@ -113,6 +113,8 @@ export function factsOf(record, options = {}) {
     get growsMoreThanEats() { return growsMoreThanEatsOf(record); },
     /** some food comes from outside (`foodBroughtIn.js`) */
     get foodBroughtIn() { return foodBroughtInOf(record); },
+    /** a crisis in force has lowered the word for prosperity (`display/prosperityInCrisis.js`) */
+    get loweredByCrisis() { return loweredByCrisisOf(record); },
     /** fact 3: walls / gate / watch / militia / garrison / hospital / healer */
     get defence() { return defenceOf(record); },
     /** the ONE composite (the vocabulary rulings §3): watch ∨ garrison ∨ militia ∨ hired company */
@@ -326,3 +328,4 @@ import { foodProductionOf } from './foodProduction.js'; // CLOSE-7 THE MIRROR (R
 import { nothingLaidByShown, deepReservesShown } from './nothingLaidBy.js';
 export { withSurvivalBand } from './nothingLaidBy.js'; // S-D: re-exported for the guard assessment's purse lines (safetyProfile.js) // SURVEY S-B (S-B-1): at the END, no line above moves
 import { foodBroughtInOf } from './foodBroughtIn.js'; // at the END, no line above moves
+import { loweredByCrisisOf } from '../display/prosperityInCrisis.js'; // at the END, no line above moves

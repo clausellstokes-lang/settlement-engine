@@ -161,7 +161,8 @@ describe('(3) THE WORDS THEMSELVES', () => {
     expect(ladder.levels.map((l) => l.name)).toContain('Stopped for lack of a good');
     expect(JSON.stringify(ladder)).not.toMatch(/impair|disrupt|Reduced|Strained|substitute/); // anchored: the line above asserts the same ladder holds the new state
   });
-  test('the siege\'s list on the Outlook and the print: "The siege has cut off these N institutions\u2019 supplies: ..."', () => {
+  // ROUND 1, wealth: the list is counted off the marks where the settlement keeps an account of goods, and says so in its own words
+  test('the siege\'s list on the Outlook and the print: "The siege has stopped or slowed these N institutions: ..."', () => {
     const lines = [];
     for (const { rec } of records) {
       for (const issue of rec.economicViability?.issues || []) {
@@ -171,6 +172,6 @@ describe('(3) THE WORDS THEMSELVES', () => {
       }
     }
     expect(lines.length).toBeGreaterThan(0);
-    expect(lines.filter((l) => !/^The siege has cut off (this institution|these \d+ institutions)\u2019s? supplies: .+\.$/.test(l))).toEqual([]);
+    expect(lines.filter((l) => !/^The siege has (?:cut off (?:this institution|these \d+ institutions)\u2019s? supplies|stopped or slowed (?:this institution|these \d+ institutions)): .+\.$/.test(l))).toEqual([]);
   });
 });

@@ -142,6 +142,7 @@
  * R | l | chains          | surface | src/generators/economy/finishedGoodsDemand.js
  * R | l | none            | member  | src/generators/economy/foodBalance.js
  * R | l | none            | member  | src/generators/economy/nativeEconomicInputs.js
+ * R | l | none            | member  | src/generators/economy/settleIncomesToRecord.js
  * R | l | identity+chains | surface | src/generators/economy/tradeGoods.js
  * R | l | chains          | surface | src/generators/economy/viability.js
  * R | l | none            | member  | src/generators/foodLand.js

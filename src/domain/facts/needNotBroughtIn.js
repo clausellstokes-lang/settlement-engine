@@ -114,6 +114,7 @@ const importedByGapRow = (gaps) => /** @type {Array<{ kind?: unknown, chain?: un
 /** The service rows that deal in a good (`tradeListDisplay.js :: NEED_DEALT_ROWS`, a copy held equal by the guard). */
 export const NEED_DEALT_ROWS_COPY = Object.freeze(/** @type {ReadonlyArray<readonly [string, RegExp]>} */ ([
   ['livestock', /^livestock (?:auctions?|management)$/i],
+  ['preserved provisions', /^(?:preserved|salt(?:ed)?|smoked|dried|cured) (?:fish|meats?|foods?)$/i],
 ]));
 
 /**
