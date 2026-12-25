@@ -56,7 +56,7 @@ const PREMISE = {
   'r2r-town-15': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
   'r2r-town-188': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
   'r2r-city-181': ['peace, iron bought in, no smith stands', (s) => PEACE(s) && !stands(s, /smith/i)],
-  'r2r-city-8': ['peace, iron bought in, no smith stands', (s) => PEACE(s) && !stands(s, /smith/i)],
+  'r2r-metropolis-75': ['peace, iron bought in, no smith stands', (s) => PEACE(s) && !stands(s, /smith/i)],
 };
 const held = (/** @type {string} */ seed, /** @type {any} */ s) => { const p = PREMISE[seed]; if (p) expect(p[1](s), `premise: ${seed}: ${p[0]}`).toBe(true); };
 
@@ -67,17 +67,18 @@ const FALSE = [
   // iron hook prints there at all. The same two lines are read where they print: r2r-town-20 (the doubled line, iron ore
   // imported) and r2r-town-1 (the rations line, iron imported).
   // RE-AIMED 2026-12-25: a stored line that states a price prints only where the settlement's own prices bear it (b6e5e3277d); else the late carts stand for it.
-  // r2r-town-2 -> r2r-city-115, the lowest where iron costs double; r2r-town-1 -> r2r-town-188, the lowest where the toll's line stands; r2r-city-181 buys iron at a fair
-  // price and reads the late carts, and its own line is read on a made price below (no birth of 1,000 without a smith pays double for iron)
+  // r2r-town-2 -> r2r-city-115, the lowest where iron costs double; r2r-town-1 -> r2r-town-188, the lowest where the toll's line stands; r2r-city-181 has more iron
+  // than anyone buys and reads that (f9eed3ae9b), and its own line is read on a made price below (no birth of 1,000 without a smith pays double for iron)
   ['r2r-city-115', 'The iron merchants have doubled their price this season, and the smiths', 'Iron costs at least double this season, and tools are being mended with scrap.'], // 20908
   ['r2r-town-15', 'The smiths are rationing what they have', 'What iron there is will not last long, and after that no tool gets mended.'], // 22079
   ['r2r-town-188', 'The smiths blame whoever set it', 'People blame whoever set it, and the tools still need mending.'], // 22080
-  ['r2r-city-181', 'The iron merchants have doubled their price this season, and iron for tools', 'The iron carts are three weeks late and the carters will not say why. Broken tools stay broken, and work waits.'], // the twin, same fault
+  ['r2r-city-181', 'The iron merchants have doubled their price this season, and iron for tools', 'Carts of iron keep coming, and there is more of it here than anyone will buy.'], // the twin, same fault
 ];
 
 /** [seed, a true sibling that must still print] */
 const KEEP = [
-  ['r2r-city-8', 'The iron carts are three weeks late and the carters will not say why. Broken tools stay broken, and work waits.'], // the twin, unchanged
+  // RE-KEYED 2026-12-25: r2r-city-8 -> r2r-metropolis-75, the lowest without a smith that still waits for its carts; 8 has iron to spare (f9eed3ae9b)
+  ['r2r-metropolis-75', 'The iron carts are three weeks late and the carters will not say why. Broken tools stay broken, and work waits.'], // the twin, unchanged
 ];
 
 describe('TAIL-CRISIS K9/K17: the peacetime iron hooks name no smiths, forge or iron merchants', () => {

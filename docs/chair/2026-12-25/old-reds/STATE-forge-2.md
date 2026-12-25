@@ -123,7 +123,7 @@ R real fault, S the sample moved, W the words or the page were changed by a deci
 | stressFactionsClaimWhatTheRecordHolds | two rows | S | wartime-metropolis-3 -> 17, r2r-city-31 -> 199 |
 | stressLateReRead | RIVAL, NEVER | S | the lowest of each family again |
 | supplyAtSeam | nine births | W | the goods sold are final where the prices are laid, passing wares last (1a13ff4fbe, c2b45fb3c5, 6abc3e4ae6): the whole input is asked there, all but the goods sold at the old seam |
-| tailCrisisIronHooks | no FALSE words | W | a price is said on the settlement's own prices (b6e5e3277d); three rows re-keyed, the twin read on a made price |
+| tailCrisisIronHooks | no FALSE words | W | a price is said on the settlement's own prices (b6e5e3277d), and iron in plenty is said so (f9eed3ae9b); four rows re-keyed or re-aimed, the twin read on a made price |
 | tailDefecon5RecordCures | four rows of R3 | S | both homes still print one figure (7277e8227d, 83840ab7b7) |
 | tailDefeconExportSide | five cases | W and S | the pairs are read where the table's gate stands, the finished list beside it (1a13ff4fbe); eight rows re-keyed |
 | tailDefeconMadeListTableRows | KEEP | S | metropolis-19 -> 25 |
