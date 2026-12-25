@@ -66,8 +66,10 @@ describe('the panel', () => {
     await waitFor(() => expect(lines()).toEqual(['Cnocby: in the Gallery', 'Mossgate: in the Gallery', 'Black Crag: in the Gallery']));
   });
 
-  it('one that another account has put there is passed by', async () => {
-    press.put.mockResolvedValueOnce({ ok: false, step: 'save', elsewhere: true });
+  it.each([
+    ['has put there', { ok: false, step: 'save', elsewhere: true }], ['holds the address of', { ok: false, step: 'address', elsewhere: true, id: 'row-0' }],
+  ])('one that another account %s is passed by', async (_, answer) => {
+    press.put.mockResolvedValueOnce(answer);
     render(<AdminExamplesPanel />);
     await waitFor(() => expect(lines()).toHaveLength(3));
     fireEvent.click(button());

@@ -1,7 +1,7 @@
 /**
  * AdminExamplesPanel.jsx: "EXAMPLES", ONE BUTTON FOR THE STAFF (SAMPLE WORDS I, 2026-12-25). The press puts the site's examples in the Gallery as settlements
  * of the account that presses, or lays today's records over those an earlier press made (lib/samplesInGallery.js). One line for each example says where it
- * stands: in the Gallery, or why not. The first that fails ends the press; one that another account has put there is passed by.
+ * stands: in the Gallery, or why not. The first that fails ends the press; one that another account has put there, or whose address it holds, is passed by.
  * The server's own rule is the gate (migration 270); this panel is drawn for the staff roles alone (AdminPanel.jsx).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -49,7 +49,7 @@ export default function AdminExamplesPanel() {
     for (const { slug } of SAMPLE_NAMES) {
       say({ [slug]: UNDER_WAY });
       const answer = await putExampleInGallery(slug, String(owner));
-      if (answer.ok) last = answer.id;
+      if (answer.id) last = answer.id;
       say({ [slug]: answer.ok ? THERE : answer.elsewhere ? ELSEWHERE : FAILED[answer.step] });
       if (!answer.ok && !answer.elsewhere) break;
     }

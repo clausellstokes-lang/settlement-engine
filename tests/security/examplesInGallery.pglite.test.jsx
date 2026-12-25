@@ -6,7 +6,7 @@
  *      address of another form, a second press, and the grants;
  *   2. the press itself (lib/samplesInGallery.js), the site's own calls laid on that chain: each example opens at its address with the page its record
  *      gives; a second press keeps the settlement, its comments and what was hidden by hand; a press that broke off is finished by the next, with no second row;
- *      and another account's examples are left alone.
+ *      another account's examples are left alone, and so is an address another account's stopped row holds, with the examples after it still put there.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bootHostedChain } from './hostedDefaultHarness.js';
@@ -199,4 +199,27 @@ describe('the press', () => {
     for (const { slug } of SAMPLE_NAMES) expect(await putExampleInGallery(slug, OTHER_STAFF)).toEqual({ ok: false, step: 'save', elsewhere: true });
     expect(held.calls.filter((c) => /insert|update|publish/.test(c))).toEqual([]);
   });
+
+  it('an example whose sharing another account stopped still holds its address: the new one leaves the Gallery again, and the next example is reached', async () => {
+    const [stopped, gone] = SAMPLE_NAMES;
+    held.who = STAFF;
+    expect((await as(STAFF, 'select public.unpublish_settlement($1)', [first.find((r) => r.public_slug === stopped.slug).id])).error).toBeUndefined();
+    await q('delete from public.settlements where id = $1', [first.find((r) => r.public_slug === gone.slug).id]);
+    expect(await slugNow(first.find((r) => r.public_slug === stopped.slug).id), 'it keeps its address').toBe(stopped.slug);
+    held.who = OTHER_STAFF;
+    const theirs = () => q("select id, public_slug, is_public, visibility from public.settlements where user_id = $1 and config ->> '_siteExample' = $2", [OTHER_STAFF, stopped.slug]);
+    for (const press of ['the first press', 'the next one']) {
+      expect(await putExampleInGallery(stopped.slug, OTHER_STAFF), press).toEqual({ ok: false, step: 'address', elsewhere: true, id: expect.any(String) });
+      const rows_ = await theirs();
+      expect(rows_, press).toHaveLength(1);
+      expect(rows_[0], press).toMatchObject({ is_public: false });
+      expect(rows_[0].public_slug, press).not.toBe(stopped.slug);
+    }
+    expect(await putExampleInGallery(gone.slug, OTHER_STAFF)).toMatchObject({ ok: true });
+    expect(await examplesInGallery()).toEqual(new Set(SAMPLE_NAMES.slice(1).map((s) => s.slug)));
+    // and where the sharing cannot be stopped, the line stays the one that is true: shared, but not at its own address
+    held.refuse = (call) => call === 'unpublish_settlement';
+    expect(await putExampleInGallery(stopped.slug, OTHER_STAFF)).toMatchObject({ ok: false, step: 'address', cause: expect.any(Error) });
+    expect((await theirs())[0].is_public).toBe(true);
+  }, 120_000);
 });
