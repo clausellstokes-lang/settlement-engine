@@ -3,8 +3,9 @@
  * left. Every road away is one of these:
  *   A PRESS that leads to another page of the site, or begins anew here, is held: the question stands in the page (generate/LeaveQuestion.jsx)
  *     with its one answer, "Discard". Saved, or gone on in the town, or Escape: the question goes and nothing has moved.
- *     Two presses lose nothing and are not asked: one made while a save is out (it lands in the Library, or its copy on the device is offered again:
- *     lib/pendingSaveDraft.js), and one that leaves a sample as its visit forged it (lib/sampleVisit.js), which the same press opens again.
+ *     While a save is out the town is not lost, for the save mostly lands: the press waits for the answer, and the control pressed is busy. Landed,
+ *     it goes where it led with no question; failed, or not answered in ten seconds, the question stands.
+ *     A sample left as its visit forged it (lib/sampleVisit.js) loses nothing, for the same press opens it again: it is not asked about.
  *   THE BROWSER'S BACK asks nothing. The town's pages are entries of their own over the screen it was forged from (hooks/useScreenSteps.js);
  *     Back from the first of them lands there and the town is gone. An entry of a town that is gone leads back to that same screen.
  *   ANOTHER SITE, and back again: gone. What a new load of the tab finds is said by store/tabDraft.js.
@@ -17,12 +18,22 @@ import { backToFirstScreen, nextEntry, onTownEntry, screenHere, walkingBack } fr
 import { resolveLocation } from '../../lib/routes.js';
 import { clearDraft, readDraft } from '../../lib/pendingSaveDraft.js';
 import { saveWaitsForSignIn, signInTripStands, spendSignInTrip } from '../../store/tabDraft.js';
-import { isOut } from '../../store/saveUnderWay.js';
+import { isOut, onOut } from '../../store/saveUnderWay.js';
 import { draftKeyOf, useNotesDraft } from '../../store/notesDraft.js';
 import { visitedAsForged } from '../../lib/sampleVisit.js';
-import { forgetCreateSave } from './createSave.js';
+import { forgetCreateSave, keepCreateSave } from './createSave.js';
+import { useGoingOnInTown } from './goingOnInTown.js';
 
 const onCreate = () => window.location.pathname !== '/' && resolveLocation(window.location.pathname + window.location.search).view === 'generate';
+
+/** How long a press waits for a save that is out, in ms. */
+const SAVE_WAIT = 10_000;
+
+/** The control being pressed now, which the press may leave without the keyboard's place (Safari). @returns {Element | null} */
+const pressedNow = () => {
+  const at = typeof window === 'undefined' ? null : window.event?.target;
+  return (at instanceof Element ? at.closest('button, a[href], [role="menuitem"]') : null) ?? null;
+};
 
 /** The town's first entry, over the screen it was forged from, which is named in its own entry. @param {string} mode */
 function enterTown(mode) {
@@ -67,12 +78,19 @@ export function useLeavingCreate({ stands, unsaved, mode, onForm }) {
   const disarm = useRef(() => {});
   const mine = useRef(/** @type {unknown} */ (null));
 
-  /** Raise the question, unless nothing is lost by the press; `run` is what "Discard" does. */
-  const ask = useCallback((/** @type {() => void} */ run) => {
-    if (isOut('save') || leavesNothingBehind()) { setAsking(null); run(); return; }
-    setAsking((was) => ({ run, turn: (was?.turn ?? 0) + 1 }));
-  }, []);
-  const putQuestionAway = useCallback(() => setAsking(null), []);
+  // a press made while a save is out: `run` is what "Discard" would do, `onward` where the press leads once the town is saved
+  const [waiting, setWaiting] = useState(/** @type {{ run: () => void, onward: () => void, control: Element | null } | null} */ (null));
+
+  const raise = useCallback((/** @type {() => void} */ run) => { setWaiting(null); setAsking((was) => ({ run, turn: (was?.turn ?? 0) + 1 })); }, []);
+  /** Raise the question, or wait for a save that is out; `run` is what "Discard" does. */
+  const ask = useCallback((/** @type {() => void} */ run, /** @type {() => void} */ onward = run) => {
+    if (leavesNothingBehind()) { setAsking(null); run(); return; }
+    if (!isOut('save')) { raise(run); return; }
+    setAsking(null);
+    setWaiting({ run, onward, control: pressedNow() });
+  }, [raise]);
+  const putQuestionAway = useCallback(() => { setWaiting(null); setAsking(null); }, []);
+  useGoingOnInTown(!!waiting, putQuestionAway);
   if (asking && !unsaved) setAsking(null); // saved: the question goes, and nothing asks any more
 
   /** The town goes, its pages leave the browser's history, and the person goes where they were going. */
@@ -81,6 +99,26 @@ export function useLeavingCreate({ stands, unsaved, mode, onForm }) {
     putTownAway();
     go();
   }), []);
+
+  // THE PRESS THAT WAITS
+  useEffect(() => {
+    if (!waiting) return undefined;
+    const { run, onward, control } = waiting;
+    if (!unsaved) {
+      // landed: which settlement stands here is kept, for one who comes back before its own page took the draft's place
+      const s = useStore.getState();
+      if (s.auth?.user && s.activeSaveId != null) keepCreateSave(String(s.activeSaveId));
+      const go = setTimeout(() => { setWaiting(null); disarm.current(); if (page.current.stands) onward(); }, 0);
+      return () => clearTimeout(go);
+    }
+    const answered = () => { if (!isOut('save') && useStore.getState().activeSaveId == null) raise(run); };
+    answered();
+    control?.setAttribute('aria-busy', 'true');
+    const late = setTimeout(() => raise(run), SAVE_WAIT);
+    const off = onOut(answered);
+    return () => { clearTimeout(late); off(); control?.removeAttribute('aria-busy'); };
+  }, [waiting, unsaved, raise]);
+
   const discard = useCallback(() => {
     const run = asking?.run;
     setAsking(null);
@@ -101,7 +139,7 @@ export function useLeavingCreate({ stands, unsaved, mode, onForm }) {
     /** @type {import('../../hooks/useRoute.js').LeaveGuard} */
     const guard = (go, url) => {
       if (url && new URL(url, window.location.origin).pathname === window.location.pathname) return true;
-      ask(() => leaveFor(go));
+      ask(() => leaveFor(go), go);
       return false;
     };
     guard.stays = true; // a move inside the town is not asked (hooks/useScreenSteps.js, the dossier's `holds`)
@@ -116,7 +154,8 @@ export function useLeavingCreate({ stands, unsaved, mode, onForm }) {
       if (link.origin !== window.location.origin || link.pathname === window.location.pathname) return;
       e.preventDefault();
       const { href } = link;
-      ask(() => leaveFor(() => window.location.assign(href)));
+      const go = () => window.location.assign(href);
+      ask(() => leaveFor(go), go);
     };
     document.addEventListener('click', onClick);
     return () => { clear(); document.removeEventListener('click', onClick); };
