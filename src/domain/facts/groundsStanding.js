@@ -4,7 +4,8 @@
  * A ground that is the road, the water or the land itself (a crossroads, a harbour, a mill site on the river) counts only while the
  * route and the terrain it stands on are there. The record keeps it, so that it comes back with the road; whoever asks which grounds
  * there are asks here. The law of each is the forge's own (`resourceTerrainCompatibility.js :: getCompatibleResources`, `offered`),
- * written out so that this leaf imports nothing; the test holds the two equal over every route and every terrain.
+ * written out so that this leaf imports nothing; the test holds the two equal over every route and every terrain. THE TWO GROUNDS OF THE FISH
+ * stand by the land alone (the chair's ruling of 2026-12-25): the forge deals none where no road reaches, but no road that is cut takes the water away.
  *
  * HOW IT IS ASKED: `groundsStandingOf(settlement.config)` gives the keys, in the record's order; `groundStands(config, key)` answers for
  * one; `settingsStanding(config)` gives the settings with every list of grounds read so (the same object where nothing falls away).
@@ -20,9 +21,9 @@
 const STANDS_ON = Object.freeze({
   crossroads_position: Object.freeze({ routes: Object.freeze(['crossroads']) }),
   deep_harbour: Object.freeze({ terrain: 'coastal', routes: Object.freeze(['port']) }),
-  fishing_grounds: Object.freeze({ terrain: 'coastal', never: Object.freeze(['isolated']) }),
+  fishing_grounds: Object.freeze({ terrain: 'coastal' }),
   river_mills: Object.freeze({ terrain: 'riverside', routes: Object.freeze(['river']) }),
-  river_fish: Object.freeze({ terrain: 'riverside', never: Object.freeze(['isolated', 'port']) }),
+  river_fish: Object.freeze({ terrain: 'riverside' }),
   defended_pass: Object.freeze({ terrain: 'mountain', never: Object.freeze(['port', 'river', 'crossroads']) }),
   oasis_water: Object.freeze({ terrain: 'desert' }),
 });

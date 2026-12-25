@@ -23,3 +23,9 @@ export const tollTakenHere = (settlement) => defenseFactsOf(settlement).hasTollG
 export const TOLL_CHAIN = 'crossroads_trade';
 /** The chain of the pass, whose toll is taken by its own houses: a pass nobody comes over yields none. */
 export const PASS_CHAIN = 'mountain_pass_trade';
+
+/**
+ * Does anybody pass here to pay one: every road but none at all. The rows of the docks, of the river, of the crossroads and of the pass ask it among the
+ * incomes, and the two chains among the chains, whatever a house may send and fetch by magic. @param {unknown} route the trade route @returns {boolean}
+ */
+export const passedHere = (route) => String(route ?? '') !== 'isolated';

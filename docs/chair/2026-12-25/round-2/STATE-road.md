@@ -142,7 +142,7 @@ In `src/data/placeLines.js` (services, an income, stored arrivals):
 69. Access to libraries and other places of study.
 70. Rare medicines and treatments, found by asking round.
 71. Last rites, and a place in one of the grounds here.
-72. Runs the offices and officers of the (size).
+72. Runs the offices and officers here.
 73. The congregations settle feast days and shared observances between them.
 74. Duties on goods sold in each market square
 75. Hammering from the forge carries (all over the place).

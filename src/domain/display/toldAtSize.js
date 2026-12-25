@@ -20,7 +20,7 @@ const oldNouns = (was, now) => (was === 'metropolis' ? ['metropolis', 'city'] : 
 export function toldAtSize(was, now, names) {
   const nouns = oldNouns(was, now);
   if (!nouns.length) return (line) => line;
-  const said = new RegExp(`(^|[^\\p{L}\\p{N}_-])((?:The|the|This|this)(?: whole| subject| bound)? |[Tt]hroughout |[Ff]or |[Ww]ithin |[Aa]ppointed |[Cc]ontrol )(${nouns.join('|')})(?=['’]s|[^\\p{L}\\p{N}_'’-]|$)`, 'gu');
+  const said = new RegExp(`(^|[^\\p{L}\\p{N}_-])((?:The|the|This|this)(?: whole| subject| bound)? |[Aa] whole |[Tt]hroughout |[Ff]or |[Ww]ithin |[Aa]ppointed |[Cc]ontrol )(${nouns.join('|')})(?=['’]s|[^\\p{L}\\p{N}_'’-]|$)`, 'gu');
   // "a city this size" speaks of this one
   const ofThisSize = new RegExp(`(^|[^\\p{L}\\p{N}_-])(A|a)n? (?:${nouns.join('|')})(?= this size| of this s)`, 'gu');
   const kept = names.map((name) => name.toLowerCase()).filter((name) => nouns.some((noun) => name.startsWith(`${noun} `)));

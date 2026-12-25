@@ -385,6 +385,38 @@ export const DESC_NEEDS = Object.freeze([
   row([
     'Ancient wyrm living in city.',
   ], { needs: ['tier: ≥ city'] }),
+  // A SIZE NAMED BY ANOTHER WORD THAN "THE": a free hamlet, a bound village, the villager (the chair's second reading of 2026-12-25)
+  row([
+    "A free hamlet with no lord's representative. The elders govern shared affairs by consensus.",
+    "A free hamlet, with no lord's man set over it; the elders, agreeing among themselves, settle what the community holds in common.",
+  ], { needs: ['tier: = hamlet'] }, 'No lord has a man here. The elders settle shared affairs by agreement.'),
+  row([
+    'The oldest or most respected resident guides village decisions on the strength of standing alone; no office goes with it.',
+    'The oldest or most respected villager has no office but steers the decisions, and the others go along.',
+  ], { needs: ['tier: = village'] }, 'The oldest or most respected person here guides what is decided, and holds no office.'),
+  row([
+    "A lord's steward collects rents and enforces manor authority over a bound village.",
+    "A steward in the lord's service, gathering the rents and pressing the manor's authority on a village that is bound to it.",
+  ], { needs: ['tier: = village'] }, 'The steward collects the rents for the lord and holds people here to their duties.'),
+  row([
+    "People here have organized their own defence. They muster for raids and monster attacks, and are more reliable than a hamlet's levies.",
+    'A community drawn up for its own defence. It turns out for raids and monster attacks, and holds together better than any hamlet levy.',
+  ], { needs: ['tier: ≥ village'] }, 'Local people, organized to defend the place. They muster against raiders and monsters.'),
+  row([
+    'A shaft or excavation to extract iron ore, coal, or stone. A thorp could not pay for one, but a village near deposits can. The mine employs the poorest labourers.',
+    'Ore, coal, or stone is won from a shaft or open cut here. The capital and organization are more than a thorp could carry, but a village near the seams can. Its poorest hands do the work.',
+  ], { needs: ['tier: = village'] }, 'A shaft or working dug for iron ore, coal, or stone. The poorest do the digging.'),
+  row([
+    "A quarry of building stone, laid out in ordered workings. On good land a village quarry can supply half a region's construction needs.",
+    "A building-stone quarry laid out in an ordered working. A village sitting on good quarry ground can furnish half a region's building, and the quarry master is well aware of the fact.",
+    'A quarry for building stone, opened with method. On good ground a village can supply half a region.',
+  ], { needs: ['tier: = village'] }, 'A quarry for building stone, its workings laid out in order.'),
+  row([
+    'Heated water for communal bathing. It is a gathering-house or a den of vice, depending on who is asked, and nowhere in town carries more rumour and news.',
+  ], { needs: ['tier: = town'] }),
+  row([
+    'The official voice, reading proclamations, market prices, and news at set hours in the market square. Town or guild pays the wage.',
+  ], { needs: ['tier: = town'] }, 'The official voice, reading out proclamations, prices, and news at set hours.'),
   // THE HOUSES: the first line of a pool that says what its others declare (their plain lines are laid by the lane of the houses)
   row([
     'Full-scale tannery with several vats. Guild-trained workers make good leather here for shoes, armour, and saddlery.',

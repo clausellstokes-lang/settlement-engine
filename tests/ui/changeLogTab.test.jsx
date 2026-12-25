@@ -27,6 +27,7 @@ vi.mock('../../src/lib/settlementChanges.js', async (/** @type {any} */ importOr
 import ChangeLogTab from '../../src/components/changeLog/ChangeLogTab.jsx';
 import { tellEntry } from '../../src/components/changeLog/changeLogNews.js';
 import { cameAndWent, factsOf } from '../../src/components/changeLog/changeFacts.js';
+import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { CHRONICLE_WORDS, sentenceText } from '../../src/components/changeLog/changeLogWords.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
@@ -172,6 +173,12 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     await draw({ save: save() }, [entry(at(5, 15, 45), [add('institution', 'Smith')], { more: { added, removed } })]);
     expect([...document.querySelectorAll('.lk-changes-short')].map((el) => el.textContent)).toEqual(
       ['Also added: Mill, Ada Kern; Power: Gentry; Exports: Timber, Fish oil; Import: Barley.', 'Also removed: Export: Barley; Import: Timber.']);
+  });
+  it('a ground that goes with the road is told as gone, and as come where the road comes back', () => {
+    const at = (/** @type {string} */ tradeRouteAccess) => /** @type {any} */ ({ settlement: { name: 'Cnocmor', tier: 'town', institutions: [], npcs: [], config: { terrainType: 'plains', tradeRouteAccess, nearbyResources: ['grain_fields', 'crossroads_position'] } } });
+    const crossroads = resourceDisplayName('crossroads_position');
+    expect(cameAndWent(at('crossroads'), at('isolated'), [], [])).toMatchObject({ added: [], removed: [crossroads] });
+    expect(cameAndWent(at('isolated'), at('crossroads'), [], [])).toMatchObject({ added: [crossroads], removed: [] });
   });
   it('a power that another size calls by another name is told once, by its two names, and is no power that came or went', () => {
     const at = (/** @type {string} */ tier, /** @type {string[]} */ names) => ({ settlement: { name: 'Cnocmor', tier, institutions: [], npcs: [], powerStructure: { factions: names.map((faction) => ({ faction, power: 9 })) }, economicState: { primaryExports: [], primaryImports: [] } }, dossierEdits: [] });

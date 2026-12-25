@@ -16,7 +16,12 @@ describe('the grounds that stand', () => {
     const wrong = [];
     for (const terrainType of TERRAINS) for (const tradeRouteAccess of SELECTABLE_ROUTE_VALUES) {
       const offered = new Map(getCompatibleResources(tradeRouteAccess, terrainType).map((r) => [r.key, r.offered]));
-      for (const key of PLACE_BOUND_GROUNDS) if (groundStands({ terrainType, tradeRouteAccess }, key) !== offered.get(key)) wrong.push(`${key} ${terrainType} ${tradeRouteAccess}`);
+      for (const key of PLACE_BOUND_GROUNDS) {
+        // the fish stand by the land alone (the chair's ruling of 2026-12-25): the forge deals none where no road reaches, and a road that is cut takes none away
+        const law = key === 'fishing_grounds' ? terrainType === 'coastal' : key === 'river_fish' ? terrainType === 'riverside' : offered.get(key);
+        if (offered.get(key) && !law) wrong.push(`${key}: the forge deals it and the law refuses it`);
+        if (groundStands({ terrainType, tradeRouteAccess }, key) !== law) wrong.push(`${key} ${terrainType} ${tradeRouteAccess}`);
+      }
     }
     expect(PLACE_BOUND_GROUNDS.every((key) => Object.hasOwn(RESOURCE_DATA, key))).toBe(true);
     expect(wrong).toEqual([]);
@@ -36,6 +41,14 @@ describe('the grounds that stand', () => {
   it('a place that does not say its terrain or its route loses nothing', () => {
     expect(groundsStandingOf({ nearbyResources: ['deep_harbour', 'crossroads_position'] })).toEqual(['deep_harbour', 'crossroads_position']);
     expect(groundsStandingOf(null)).toEqual([]);
+  });
+
+  it('a ground that is held as used up stays used up, whatever road or land the landing has now', () => {
+    const landing = (/** @type {Record<string, unknown>} */ config) => impliedGroundsOnPage(/** @type {any} */ ({ config, institutions: [{ name: "Fisher's landing" }], economicState: { primaryImports: [], foodSecurity: { foodRecord: { foodSources: ['fish'] } } } }));
+    const spent = { nearbyResources: ['river_fish'], nearbyResourcesDepleted: ['river_fish'] };
+    for (const tradeRouteAccess of ['river', 'road', 'isolated']) expect(settingsStanding({ terrainType: 'riverside', tradeRouteAccess, ...spent }).nearbyResourcesDepleted).toEqual(['river_fish']);
+    expect(landing({ terrainType: 'plains', tradeRouteAccess: 'river', ...spent })).toEqual({ there: [], used: ['river_fish'] });
+    expect(landing({ terrainType: 'plains', tradeRouteAccess: 'river', nearbyResources: [] }).there).toEqual(['river_fish']);
   });
 
   it('a landing at work proves the water it fishes: the sea its fishing grounds, any river the river\'s fish, and none where the water is gone', () => {

@@ -33,3 +33,14 @@ export async function roadTowns({ births = 10, land = true, road = true, size = 
   }
   return out;
 }
+
+/** One birth as the button sends it, on this land and this route. @param {string} settType @param {string} terrainOverride @param {string} tradeRouteAccess @param {string} seed @returns {any} */
+export function roadTown(settType, terrainOverride, tradeRouteAccess, seed) {
+  return generateSettlementPipeline(birthConfig({ ...BUTTON, settType, terrainOverride, tradeRouteAccess }), null, { seed, customContent: {} });
+}
+/** A settlement after one change of its maker's, through the one door. @param {any} town @param {Record<string, unknown>} change @returns {any} */
+export function changedTown(town, change) {
+  const done = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement: town }, change));
+  if (!done.ok) throw new Error(`${JSON.stringify(change)} was refused, ${done.code}`);
+  return done.town.settlement;
+}

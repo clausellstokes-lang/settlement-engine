@@ -3,7 +3,8 @@
  * births of every size as the forge's button sends them and sixty changes of the land, the road and the size. A settlement is read as its maker reads it.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { roadTowns } from '../../helpers/round2Road.js';
+import { changedTown, roadTown, roadTowns } from '../../helpers/round2Road.js';
+import { groundStands } from '../../../src/domain/facts/groundsStanding.js';
 import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
 import { churchLineShown } from '../../../src/domain/display/churchLinesElsewhere.js';
 import { serviceLinePrinted } from '../../../src/domain/display/serviceLinePrinted.js';
@@ -13,6 +14,11 @@ import { chainsOnPage } from '../../../src/domain/display/chainsOnPage.js';
 import { chainNeedLine } from '../../../src/domain/display/chainNeedShown.js';
 import { importsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { resourcesByState } from '../../../src/domain/display/resourcesSaid.js';
+import { FISH_SOLD_LINE } from '../../../src/generators/economy/incomeLineSiblings.js';
+import { institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
+import { INSTITUTION_DESC_VARIANTS } from '../../../src/data/institutionDescVariants.js';
+import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
+import { speakTierNoun } from '../../../src/domain/display/stateProse/stateProseKernel.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
 
 /** @typedef {{ key: string, town: any, f: any, lines: Array<[string, string]> }} Read */
@@ -55,19 +61,47 @@ describe('the customs house says how goods come and go (class 2)', () => {
   });
 });
 
+/** Every word for a size and for its people, in every form: a free hamlet, a bound village, a whole city's, a villager. */
+const SIZE_WORDS = { thorp: 'thorpe?s?', hamlet: 'hamlets?', village: 'villages?|villagers?', town: 'towns?|townsfolk|townspeople|townsm[ae]n', city: 'city|cities', metropolis: 'metropolis(?:es)?' };
+/** What is true whatever the size: another place's own word (the village a thorp walks to, what few villages have, trade between towns), an office or a form of rule by its name, and in a place
+ * of the right size the smaller one it is set against. */
+const SAID_OF_OTHERS = /the (?:manor or )?(?:next )?village (?:house of worship|mill)|the (?:next )?village's|city-state|town crier|few villages have one|most villages lack one|than most towns can call on|between towns|some tend gardens in cities|treaties with other cities|than (?:any|a) hamlet(?:'s)? lev(?:y|ies)|a thorpe could not pay for one|than a thorpe could carry/gi;
+/** @param {string} line @param {string} tier @returns {boolean} */
+const namesAnotherSize = (line, tier) => new RegExp(`\\b(?:${Object.entries(SIZE_WORDS).filter(([size]) => size !== tier && !(tier === 'metropolis' && size === 'city')).map(([, words]) => words).join('|')})\\b`, 'i')
+  .test(String(line).replaceAll('\u2019', "'").replace(SAID_OF_OTHERS, ''));
+
 describe('the word for the size (class 3)', () => {
   const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
   const small = (r) => SIZES.indexOf(r.town.tier) < 3;
   const WARDS = /\bwards?\b(?!ed)|\bdistricts?\b|city-wide|\b(?:every|each|one|whole|the|own|many|several) quarters?\b|\bquarters? of\b|market quarter|licensed quarter|prostitution quarter|inn districts/i;
-  it('no house calls the place by a size it has not', () => {
-    // another place's own word: the village a thorp walks to, what a city has, an office and an institution by its name
-    const ELSEWHERE = /the (?:next )?village house of worship|the (?:next )?village's|city-state|town crier/gi;
-    const wrong = found((r, line) => {
-      const others = SIZES.filter((size) => size !== r.town.tier && !(r.town.tier === 'metropolis' && size === 'city')).map((size) => (size === 'thorp' ? 'thorpe?' : size));
-      return new RegExp(`\\b(?:the|this) (?:whole )?(?:${others.join('|')})\\b(?! (?:watch|council|hall|granar|walls|gates))`, 'i').test(line.replace(ELSEWHERE, '')) || (r.town.tier !== 'village' && /village life|wealthiest villager/.test(line));
-    });
-    expect(wrong).toEqual([]);
+  it('no house, no service and no income calls the place by a size it has not', () => {
+    expect(found((r, line) => namesAnotherSize(line, r.town.tier))).toEqual([]);
+    const others = read.flatMap((r) => [...Object.values(servicesShownOf(r.town, { audience: 'owner' }) || {}).flat().map((s) => serviceLinePrinted(churchLineShown(String(/** @type {any} */ (s)?.desc ?? ''), r.town), r.town)),
+      ...r.town.economicState.incomeSources.map((row) => incomeDescShown(r.town, row))].filter((line) => namesAnotherSize(line, r.town.tier)).map((line) => `${r.key} | ${line}`));
+    expect(others).toEqual([]);
   });
+  it('no line of the catalogue does, whatever size the house is put into: every description and every service, told at every size', () => {
+    /** @type {Array<[string, string]>} */ const lines = [];
+    for (const [tier, shelves] of Object.entries(institutionalCatalog)) for (const [shelf, rows] of Object.entries(shelves)) for (const [name, house] of Object.entries(rows)) {
+      for (const line of [/** @type {any} */ (house)?.desc, .../** @type {Record<string, any[]>} */ (INSTITUTION_DESC_VARIANTS)[`${tier}|${shelf}|${name}`] ?? []]) if (typeof line === 'string') lines.push([name, line]);
+    }
+    const wrong = new Set();
+    for (const tier of SIZES) for (const [terrainType, tradeRouteAccess] of [['riverside', 'river'], ['hills', 'isolated']]) {
+      const at = { name: 'Here', tier, population: 900, config: { terrainType, tradeRouteAccess, nearbyResources: [] } };
+      for (const [name, line] of lines) {
+        const inst = { name, desc: speakTierNoun(line, tier).trim() }, said = institutionDescShown(inst, { ...at, institutions: [inst] }, { audience: 'owner' });
+        if (namesAnotherSize(said, tier)) wrong.add(`${tier} | ${name} | ${said}`);
+      }
+      for (const [name, services] of Object.entries(INSTITUTION_SERVICES)) for (const service of Object.values(services)) {
+        const line = /** @type {any} */ (service)?.desc, town = { ...at, institutions: [{ name }] };
+        if (typeof line !== 'string') continue;
+        const said = serviceLinePrinted(churchLineShown(line, town), town);
+        if (namesAnotherSize(said, tier)) wrong.add(`${tier} | ${name} | ${said}`);
+      }
+    }
+    expect(lines.length).toBeGreaterThan(500);
+    expect([...wrong]).toEqual([]);
+  }, 60000);
   it('no small place has wards, quarters or districts, in its houses, its services or its incomes', () => {
     expect(found((r, line) => small(r) && WARDS.test(line.replace(/troops quartered|quarters for/gi, '')))).toEqual([]);
     expect(found((r, line) => /city-scale|city scale/i.test(line) && !['city', 'metropolis'].includes(r.town.tier))).toEqual([]);
@@ -99,12 +133,39 @@ describe('the smithies of the arrival are the ones that stand (class 4)', () => 
 
 describe('a position on the road goes with the road (class 5)', () => {
   it('no resource near the place is a road, a water or a land that is not there', () => {
-    // a landing at work proves the water it fishes, whatever road leads there: the river's fish on a river, the sea's at the sea
+    // the fish stand by the land alone; a landing at work proves the water it fishes, on a river of any land. What is used up is a ground of the place too
     const FISHED = (/** @type {Read} */ r, /** @type {string} */ key) => (key === 'river_fish' ? r.f.water.river : key === 'fishing_grounds' && r.f.water.coast) && r.town.institutions.some((i) => /^(?:Fisher's landing|Fishing community)$/.test(i.name));
     const STANDS = { crossroads_position: (f) => f.route === 'crossroads', deep_harbour: (f) => f.terrain === 'coastal' && f.route === 'port', river_mills: (f) => f.terrain === 'riverside' && ['river', 'port'].includes(f.route),
-      river_fish: (f) => f.terrain === 'riverside' && f.route !== 'isolated', fishing_grounds: (f) => f.terrain === 'coastal' && f.route !== 'isolated', defended_pass: (f) => f.terrain === 'mountain', oasis_water: (f) => f.terrain === 'desert' };
-    const wrong = read.flatMap((r) => { const said = resourcesByState(r.town); return [...said.available, ...said.abundant].filter((key) => STANDS[key]?.(r.f) === false && !FISHED(r, key)).map((key) => `${r.key} | ${key}`); });
+      river_fish: (f) => f.terrain === 'riverside', fishing_grounds: (f) => f.terrain === 'coastal', defended_pass: (f) => f.terrain === 'mountain', oasis_water: (f) => f.terrain === 'desert' };
+    const wrong = read.flatMap((r) => { const said = resourcesByState(r.town); return [...said.available, ...said.abundant, ...said.depleted].filter((key) => STANDS[key]?.(r.f) === false && !FISHED(r, key)).map((key) => `${r.key} | ${key}`); });
     expect(wrong).toEqual([]);
+  });
+  it('no road that is cut takes the fish away, uses them up or heals them', () => {
+    const FISH = ['river_fish', 'fishing_grounds'], stateOf = (town, key) => { const said = resourcesByState(town); return ['depleted', 'abundant', 'available'].find((state) => said[state].includes(key)) ?? 'none'; };
+    const wrong = []; let held = 0, markets = 0, spent = 0;
+    for (const [terrain, route, key] of [['riverside', 'river', 'river_fish'], ['coastal', 'port', 'fishing_grounds']]) for (const settType of ['village', 'town', 'city']) for (let i = 0; i < 4; i += 1) {
+      const born = roadTown(settType, terrain, route, `fish-${settType}-${i}`);
+      if (!born.config.nearbyResources.includes(key)) continue;
+      held += 1;
+      if (!born.institutions.some((h) => /^(?:Fisher's landing|Fishing community)$/.test(h.name)) && born.institutions.some((h) => /fish market|fishmonger/i.test(h.name))) markets += 1;
+      const states = [['as born', born], ...(i % 2 && stateOf(born, key) !== 'depleted' ? [['used up by hand', changedTown(born, { kind: 'change-resource', key, state: 'depleted' })]] : [])];
+      for (const [how, town] of states) {
+        const was = stateOf(town, key), cut = changedTown(town, { kind: 'change-place', route: 'isolated' }), back = changedTown(cut, { kind: 'change-place', route });
+        if (was === 'depleted') spent += 1;
+        for (const [when, now] of [['cut', cut], ['back', back]]) if (stateOf(now, key) !== was) wrong.push(`${terrain} fish-${settType}-${i}, ${how}, ${when}: ${was}, then ${stateOf(now, key)}`);
+        const sound = (t) => t.economicState.incomeSources.some((row) => row.desc === FISH_SOLD_LINE);
+        if (was === 'depleted' && sound(cut) && !sound(town)) wrong.push(`${terrain} fish-${settType}-${i}, ${how}: the income calls the fishery sound`);
+      }
+    }
+    expect([held > 8, markets > 2, spent > 4]).toEqual([true, true, true]);
+    expect(wrong).toEqual([]);
+  }, 180000);
+  it('no birth moves by the law of the fish: none that no road reaches holds them, so the land alone says what the forge said', () => {
+    const births = read.filter((r) => !/ /.test(r.key));
+    expect(births.length).toBeGreaterThanOrEqual(60);
+    const all = (r) => [...(r.town.config.nearbyResources ?? []), ...(r.town.config.nearbyResourcesDepleted ?? [])].filter((key) => /^(?:river_fish|fishing_grounds)$/.test(key));
+    expect(births.filter((r) => r.f.route === 'isolated' && all(r).length).map((r) => r.key)).toEqual([]);
+    expect(births.flatMap((r) => all(r).filter((key) => !groundStands(r.town.config, key)).map((key) => `${r.key} | ${key}`))).toEqual([]);
   });
   it('nothing is a trade hub or takes the toll of a crossroads where no roads cross', () => {
     const wrong = read.filter((r) => r.f.route !== 'crossroads' && (r.town.resourceAnalysis?.economicStrengths ?? []).includes('Central trade hub')).map((r) => r.key);

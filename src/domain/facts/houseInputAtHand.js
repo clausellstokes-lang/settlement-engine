@@ -984,7 +984,9 @@ export const impliedGroundsOnPage = (record) => {
   const shown = impliedGroundsShown(/** @type {Parameters<typeof impliedGroundsShown>[0]} */ (record));
   const never = neverHeldGroundsUsed(record).filter((g) => !shown.used.includes(g) && !shown.there.includes(g));
   const [there, used] = [shown.there, never.length ? [...shown.used, ...never] : shown.used].map((list) => groundsProvedHere(list, record));
-  return { there, used };
+  // a ground the record holds as used up stays so, whichever water the landing works now
+  const spent = new Set(arr(record?.config?.nearbyResourcesDepleted).map(str)), gone = there.filter((g) => spent.has(g));
+  return gone.length ? { there: there.filter((g) => !spent.has(g)), used: [...new Set([...used, ...gone])] } : { there, used };
 };
 
 /** What the houses prove, as far as today's water allows it (round 2 of 2026-12-25, road.md class 5): a landing at the sea proves its fishing grounds, one on

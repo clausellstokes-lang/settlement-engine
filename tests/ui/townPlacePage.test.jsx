@@ -13,6 +13,7 @@ vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ .
 
 import { useStore } from '../../src/store/index.js';
 import { TOWN_PAGE_WORDS as W } from '../../src/copy/townPages.js';
+import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
 import { actOf, atWidth, chosenOf, closed, Dossier, forged, hadOf, laySaved, named, openPage, row, saveReady } from './placePagesSupport.jsx';
 
 const TOWN = forged();
@@ -93,6 +94,19 @@ describe('"Change settlement"', () => {
     expect([now.name, now.tier, now.settlement.name, now.settlement.population, now.settlement.tier]).toEqual(['Cnocmor', 'city', 'Cnocmor', 9000, 'city']);
     expect([now.settlement.config.terrainType, now.settlement.config.tradeRouteAccess, now.settlement.config.monsterThreat]).toEqual(['coastal', 'port', 'frontier']);
     expect(now.settlement.npcs.map((p) => p.name)).toEqual(TOWN.npcs.map((p) => p.name));
+  });
+
+  test('what changes names the grounds that go with the road and those that come back with it', async () => {
+    const at = (route) => { const s = copy(TOWN); s.config = { ...s.config, tradeRouteAccess: route, nearbyResources: [...s.config.nearbyResources, 'crossroads_position'] }; return s; };
+    const lines = (page, how) => [...page.querySelectorAll('.tp-follows *')].filter((e) => !e.children.length).map((e) => e.textContent).join(' ').split(how)[1] ?? '';
+    for (const [from, to, how] of [['road', 'crossroads', 'Also added'], ['crossroads', 'road', 'Also removed']]) {
+      act(() => { laySaved(at(from)); });
+      const { container, page } = await open();
+      fireEvent.click(named(page, `route:${to}`));
+      await saveReady(container);
+      expect(lines(page, how), `${from} to ${to}`).toContain(resourceDisplayName('crossroads_position'));
+      cleanup();
+    }
   });
 
   test('a number outside the limits is said and not saved, and one typed back is no change', async () => {
