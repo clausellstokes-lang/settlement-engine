@@ -318,9 +318,9 @@ export const FIELD_ALIASES = Object.freeze({
  *   refuses any `src/` file outside the island that so much as NAMES one of its fifteen
  *   modules — the scan is `text.includes(<module>)` over raw bytes, so a comment counts.
  *   Cite it by phrase, never by name, from anywhere in `src/` outside that island.
- *   ⚠ THREE LIVE READERS READ THE ALWAYS-EMPTY FIELD and are deliberately unchanged:
+ *   ⚠ TWO LIVE READERS READ THE ALWAYS-EMPTY FIELD and are deliberately unchanged:
  *   `src/lib/structuralFingerprint.js:261` (`service_count` — a constant 0 INSIDE a
- *   fingerprint), `src/store/settlementGenerateAction.js:384` (an analytics prop), and
+ *   fingerprint; the event of a forge counts `availableServices` since 2026-12-25), and
  *   `src/domain/worldPulse/factionCompetition.js:156`/`:186` (which fall through to
  *   `institutions`). Populating the field, or retiring it from this typedef, is a
  *   persistence/schema-shape change AND an output-moving one — giving

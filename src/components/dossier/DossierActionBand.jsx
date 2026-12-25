@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { FS, SP, swatch } from '../theme.js';
 import SharingPress from '../gallery/SharingPress.jsx';
 import { useStore } from '../../store/index.js';

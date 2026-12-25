@@ -32,7 +32,7 @@
  * @param {() => void} [props.onSelectCampaign] empty-state: select a campaign
  * @param {boolean} [props.hasCampaigns]        whether any campaign is selectable
  */
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import {
   ARROW_CLEAR, BODY, CHROME, FS, SP, bottomClearance, sans,
 } from '../theme.js';

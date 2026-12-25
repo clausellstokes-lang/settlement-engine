@@ -397,6 +397,22 @@ describe('the Rumours page', () => {
       expect([net.records, net.meta.length, net.pressed]).toEqual([1, 1, ['s1']]);
     });
 
+    test('F2: something throws once the record has landed: the page never says that it was not saved, but what is owed, and the next press does that alone', async () => {
+      held(null, { visibility: 'private', is_public: false, public_slug: null });
+      net.row = liftOf([id]);
+      const { fetchSharedPageStatus } = /** @type {any} */ (await import('../../src/lib/sharedPage.js'));
+      fetchSharedPageStatus.mockRejectedValueOnce(new Error('x is broken'));
+      const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const c = openPage();
+      remove(c); save(c);
+      await waitFor(() => expect(said(c)).toBe(PRESS));
+      net.shared = { shared: true, up_to_date: false, pressed: true };
+      save(c);
+      await waitFor(() => expect(pageOf(c)).toBeNull());
+      expect([net.records, net.pressed]).toEqual([1, ['s1']]);
+      log.mockRestore();
+    });
+
     test('F2: a press owed is not forgotten: with it owed, another rumour nobody was shown is removed and saved, and the press is still sent', async () => {
       held(liftOf([id]));
       if (own) act(() => { useStore.setState((st) => ({ savedSettlements: st.savedSettlements.map((x) => ({ ...x, settlement: { ...x.settlement,

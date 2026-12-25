@@ -8,6 +8,7 @@ import { CARD, SP } from '../../theme.js';
 import { UsageProvider } from './UsageData.jsx';
 import UsageFilterBar from './UsageFilterBar.jsx';
 import OverviewTab from './OverviewTab.jsx';
+import ErrorAlert from './ErrorAlert.jsx';
 import WrongTab from './WrongTab.jsx';
 import PeopleTab from './PeopleTab.jsx';
 import { ForgedTab, JobsTable, MoneyTab } from './OtherTabs.jsx';
@@ -47,6 +48,7 @@ export default function UsagePage({ accounts = null, server = null }) {
     <UsageProvider choice={choice} stamp={stamp}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, minWidth: 0, background: CARD, padding: SP.md }}>
         <UsageFilterBar choice={choice} onChange={change} onRefresh={() => setStamp((n) => n + 1)} />
+        <ErrorAlert />
         <div style={{ overflowX: 'auto' }}>
           <Segmented size="sm" ariaLabel="Parts of the page" options={TABS} value={tab} onChange={setTab} />
         </div>

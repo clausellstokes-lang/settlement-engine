@@ -6,14 +6,9 @@
  * > env > default). It deliberately carries NO description prose — those live in
  * the (lazy) lib/flags.js sidecar and are read only by the dev flag panel.
  *
- * WHY THE SPLIT (R-14 first-paint reclaim): crash forensics (lib/crashForensics.js,
- * armed eagerly at store boot) must read flags_on SYNCHRONOUSLY at crash time, so
- * getAllFlags has to sit in the first-paint closure. When getAllFlags lived in
- * flags.js, importing it dragged the whole ~4.5 KB description registry eager for
- * nothing. Splitting the resolution core out here keeps the synchronous
- * crash-forensics contract intact while the prose stays lazy (the registryProse
- * idiom — see tests/build/vendorPdfLazy.test.js). flags.js re-exports every
- * function below unchanged, so its 20-plus consumers see an identical API.
+ * WHY THE SPLIT: a consumer that only resolves a flag must not carry the ~4.5 KB of
+ * descriptions with it (the registryProse idiom, tests/build/vendorPdfLazy.test.js). flags.js
+ * re-exports every function below unchanged, so its consumers see an identical API.
  *
  * Resolution order (highest precedence first):
  *   1. URL parameter  ?flag.heroV2=true             (persisted to localStorage)
@@ -228,8 +223,7 @@ export function useFlag(name) {
 }
 
 /**
- * Read all current flag values at once. Useful for dev panels and
- * for sending the flag state with error reports (crash forensics).
+ * Read all current flag values at once, for the dev panel.
  */
 export function getAllFlags() {
   const out = {};

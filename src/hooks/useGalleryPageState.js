@@ -13,6 +13,7 @@ import {
   toggleGalleryReaction,
 } from '../lib/gallery.js';
 import { navigate } from './useRoute.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 import { useStore } from '../store/index.js';
 import { wholeListKey } from '../components/gallery/galleryUtils.js';
 import { useEnsureSavedSettlementsLoaded } from './useOwnerScopedSaves.js';
@@ -38,7 +39,7 @@ const notOpenLine = () => (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_
 /** A read that settles within OPEN_WAIT_MS or is refused. */
 const waited = (promise) => {
   let timer;
-  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('the open waited too long')), OPEN_WAIT_MS); });
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(Object.assign(new Error('the open waited too long'), { code: 'open_waited' })), OPEN_WAIT_MS); });
   return Promise.race([promise, late]).finally(() => clearTimeout(timer));
 };
 
@@ -268,10 +269,20 @@ export function useGalleryPageState(routeSlug = null) {
         setDossier(null);
         routeOwnerToLibrary(next);
       } else {
-        setDossier(next);
+        const { beside, ...rest } = next;
+        const page = beside ? rest : next; // the players' page has nothing beside it: its own copy stands, which a re-read is held against
+        setDossier(page);
+        // what stands beside the settlement comes when it comes; a like or a reaction pressed meanwhile is newer than the answer on its way
+        for (const fact of beside || []) {
+          void fact.then((/** @type {Record<string, any>} */ said) => {
+            if (dossierRequestGenRef.current !== requestGen) return;
+            setDossier((shown) => (shown && shown.id === page.id && Object.keys(said).every((key) => shown[key] === page[key]) ? { ...shown, ...said } : shown));
+          });
+        }
       }
     } catch (err) {
-      if (dossierRequestGenRef.current !== requestGen) return;
+      if (dossierRequestGenRef.current !== requestGen) return; // the reader is elsewhere: nothing is said of it, and nothing told
+      if (globalThis.navigator?.onLine !== false) tellBroken('open.shared', err, null);
       // (55): never a word taken from the error; a read that failed or came too late says that it did not open
       console.error('[gallery] a settlement did not open', err);
       setDossierError(READ_FAILED_TITLE);
@@ -456,7 +467,7 @@ export function useGalleryPageState(routeSlug = null) {
       setAuthModalOpen?.(true); // a press that needs an account opens the sign-in, as on a settlement's own page
       return;
     }
-    if (!item?.id || voteBusyId) return;
+    if (!item?.id || voteBusyId || item.voteState === null) return; // null: the reader's own like has not come, and a press would turn it over
     setVoteBusyId(item.id);
     setVoteFailedId(null);
     setActionAt('like');
@@ -486,7 +497,7 @@ export function useGalleryPageState(routeSlug = null) {
       setActionNotice(null);
       return;
     }
-    if (!item?.id || !reactionKey || reactionBusyKey) return;
+    if (!item?.id || !reactionKey || reactionBusyKey || item.reactionState === null) return;
     setReactionBusyKey(`${item.id}:${reactionKey}`);
     setActionAt('pick');
     setActionError(null);
@@ -544,7 +555,7 @@ export function useGalleryPageState(routeSlug = null) {
       setActionNotice('Imported to your Library.'); usedTool('gallery', 'import'); endedAction('import', 'done', { reason: 'gallery' });
     } catch (err) {
       endedAction('import', err?.refusal ? 'refused' : 'failed', { reason: sendReason(err) }); // a refusal keeps its own words; a failure is one line, never the machine's
-      if (!err?.refusal) console.error('[gallery] import failed', err);
+      if (!err?.refusal) { console.error('[gallery] import failed', err); tellBroken('open.import', err, null); }
       setActionError(err?.refusal ? err.message : 'The settlement was not imported. Try again.');
     } finally {
       setImportBusyId(null);

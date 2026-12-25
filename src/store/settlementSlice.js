@@ -31,20 +31,12 @@
 // `createPRNG` was previously imported here but is only used by the
 // store test (which imports it directly). Removed from this chunk.
 
-/** @type {?Promise<typeof import('./settlementGenerateAction.js')>} */
-let _generateLanePromise = null;
-/** The generation lane's own lazy chunk, memoized. */
-function loadGenerateLane() {
-  return (_generateLanePromise ||= import('./settlementGenerateAction.js'));
-}
+/** The generation lane's own lazy chunk. */
+const loadGenerateLane = loadOnce(() => import('./settlementGenerateAction.js'));
+/** Section regeneration's own lazy chunk. */
+const loadRegenLane = loadOnce(() => import('./settlementRegenAction.js'));
 
-/** @type {?Promise<typeof import('./settlementRegenAction.js')>} */
-let _regenLanePromise = null;
-/** Section regeneration's own lazy chunk, memoized like the generation lane's. */
-function loadRegenLane() {
-  return (_regenLanePromise ||= import('./settlementRegenAction.js'));
-}
-
+import { loadOnce } from '../lib/loadOnce.js'; import { tellLate as tellBroken } from '../lib/tellLate.js';
 import { deriveSystemState } from '../domain/state/deriveSystemState.js';
 import { previewEvent as domainPreviewEvent } from '../domain/events/previewEvent.js';
 import { eventStalenessKey } from '../domain/events/stalenessKey.js';
@@ -376,7 +368,7 @@ export const createSettlementSlice = (set, get) => ({
       // never reflect the prior identity; tolerate a partial/absent settlement.
       if (settlement) {
         try { state.systemState = deriveSystemState(settlement); }
-        catch (e) { state.systemState = null; }
+        catch (e) { state.systemState = null; tellBroken('state', e, settlement._seed ?? null); }
       } else {
         state.systemState = null;
       }
@@ -1472,7 +1464,7 @@ export const createSettlementSlice = (set, get) => ({
       state.systemState = cs.systemState;
     } else if (loadedSettlement) {
       try { state.systemState = deriveSystemState(loadedSettlement); }
-      catch (e) { state.systemState = null; }
+      catch (e) { state.systemState = null; tellBroken('state', e, state.lastSeed); }
     } else {
       state.systemState = null;
     }

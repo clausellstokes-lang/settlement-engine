@@ -32,7 +32,7 @@ export async function fetchFeaturedMaps() {
 export async function setFeaturedMap(mapId, featured, sortOrder = null) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { error } = await supabase.rpc('set_featured_map', { target_id: mapId, featured, sort_order: sortOrder });
-  if (error) throw new Error(error.message || 'Featured toggle failed');
+  if (error) throw new Error(error.message || 'Featured toggle failed', { cause: error });
 }
 
 // ── Settlement unlisted sharing ──────────────────────────────────────────────
@@ -44,7 +44,7 @@ export async function setFeaturedMap(mapId, featured, sortOrder = null) {
 export async function shareSettlementUnlisted(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.rpc('share_settlement_unlisted', { target_id: settlementId });
-  if (error) throw new Error(error.message || 'Could not create the unlisted link');
+  if (error) throw new Error(error.message || 'Could not create the unlisted link', { cause: error });
   return data;
 }
 
@@ -52,7 +52,7 @@ export async function shareSettlementUnlisted(settlementId) {
 export async function rotateSettlementUnlistedSlug(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.rpc('rotate_settlement_unlisted_slug', { target_id: settlementId });
-  if (error) throw new Error(error.message || 'Could not rotate the link');
+  if (error) throw new Error(error.message || 'Could not rotate the link', { cause: error });
   return data;
 }
 
@@ -66,14 +66,14 @@ export async function rotateSettlementUnlistedSlug(settlementId) {
 export async function stopSharingSettlement(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { error } = await supabase.rpc('stop_sharing_settlement', { target_id: settlementId });
-  if (error) throw new Error(error.message || 'Could not stop sharing');
+  if (error) throw new Error(error.message || 'Could not stop sharing', { cause: error });
   return coverLeavesWithShare(settlementId);
 }
 
 export async function revokeSettlementUnlisted(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { error } = await supabase.rpc('revoke_settlement_unlisted', { target_id: settlementId });
-  if (error) throw new Error(error.message || 'Could not stop the unlisted share');
+  if (error) throw new Error(error.message || 'Could not stop the unlisted share', { cause: error });
 }
 
 /**
@@ -87,7 +87,7 @@ export async function fetchMyUnlistedDossiers() {
   // gallery.js's list-fetch failure contract: a failed read throws rather than
   // reading to the page as "you have no unlisted worlds".
   const { data, error } = await supabase.rpc('list_my_unlisted_dossiers');
-  if (error) throw new Error(error.message || 'Could not load your unlisted settlements');
+  if (error) throw new Error(error.message || 'Could not load your unlisted settlements', { cause: error });
   return (data || []).map(row => ({
     id: row.id, slug: row.unlisted_slug, name: row.name, tier: row.tier,
     publishedAt: row.published_at, unlisted: true,
@@ -106,7 +106,7 @@ export async function fetchUnlistedDossier(slug, { throwOnError = false } = {}) 
   const { data, error } = await supabase.rpc('get_unlisted_dossier', { p_slug: slug });
   if (error) {
     // LIVE: a live refresh tells a failed read from a missing link (it keeps the page on a failure).
-    if (throwOnError) throw new Error(error.message || 'Could not read the link');
+    if (throwOnError) throw new Error(error.message || 'Could not read the link', { cause: error });
     console.error('[gallery] unlisted dossier fetch failed:', error);
     return null;
   }
@@ -138,7 +138,7 @@ export async function fetchUnlistedDossierVersion(slug) {
 export async function shareMapUnlisted(mapId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.rpc('share_map_unlisted', { target_id: mapId });
-  if (error) throw new Error(error.message || 'Could not create the unlisted link');
+  if (error) throw new Error(error.message || 'Could not create the unlisted link', { cause: error });
   return data;
 }
 
@@ -146,7 +146,7 @@ export async function shareMapUnlisted(mapId) {
 export async function rotateMapUnlistedSlug(mapId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.rpc('rotate_map_unlisted_slug', { target_id: mapId });
-  if (error) throw new Error(error.message || 'Could not rotate the link');
+  if (error) throw new Error(error.message || 'Could not rotate the link', { cause: error });
   return data;
 }
 
@@ -158,7 +158,7 @@ export async function rotateMapUnlistedSlug(mapId) {
 export async function revokeMapUnlisted(mapId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { error } = await supabase.rpc('revoke_map_unlisted', { target_id: mapId });
-  if (error) throw new Error(error.message || 'Could not end the link');
+  if (error) throw new Error(error.message || 'Could not end the link', { cause: error });
 }
 
 /**
@@ -170,7 +170,7 @@ export async function fetchMyUnlistedMaps({ throwOnError = false } = {}) {
   if (!isConfigured) return [];
   const { data, error } = await supabase.rpc('list_my_unlisted_maps');
   if (error) {
-    if (throwOnError) throw new Error(error.message || 'Could not load your unlisted maps');
+    if (throwOnError) throw new Error(error.message || 'Could not load your unlisted maps', { cause: error });
     console.error('[gallery] my-unlisted maps listing failed:', error);
     return [];
   }
@@ -197,7 +197,7 @@ export async function fetchMyListedMaps(userId) {
     .eq('user_id', userId)
     .eq('is_public', true)
     .order('published_at', { ascending: false, nullsFirst: false });
-  if (error) throw new Error(error.message || 'Could not load your listed maps');
+  if (error) throw new Error(error.message || 'Could not load your listed maps', { cause: error });
   return (data || []).map(row => ({
     id: row.id, name: row.name, shareKind: row.share_kind, publishedAt: row.published_at,
   }));

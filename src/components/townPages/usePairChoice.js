@@ -7,6 +7,7 @@ import { savePairChoice } from './pairSave.js';
 import { pairOf } from './pairs.js';
 import { summary } from './changeSummary.js';
 import { toldWhole } from './toldWhole.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 
 /**
  * townPages/usePairChoice.js: WHO A TIE IS BETWEEN, AND ITS KIND, ON THE TIE'S OWN PAGE (R115; the owner's words of about 16:01 UTC on 2026-12-22:
@@ -31,7 +32,7 @@ const NONE = Object.freeze({ pick: null, base: null, town: null, address: null, 
 const listing = new Map();
 /** @param {import('./pairs.js').Pair} pair @returns {Promise<Lister | null>} */
 const listerOf = (pair) => {
-  const asked = listing.get(pair.change) ?? pair.list().catch(() => { failed.add(pair.change); return null; });
+  const asked = listing.get(pair.change) ?? pair.list().catch((error) => { failed.add(pair.change); tellBroken('edit.page', error); return null; });
   listing.set(pair.change, /** @type {Promise<Lister | null>} */ (asked));
   return /** @type {Promise<Lister | null>} */ (asked);
 };
@@ -76,7 +77,7 @@ export function usePairChoice({ saveId, address, record }) {
       const saved = list(base, String(id));
       const of = saved && [pair.key, 'from', 'to'].every((key) => pick[key] === saved[key]) ? '' : `${pick.from}>${pick.to}::${pick[pair.key]}`;
       lay({ pick, base, town, address: `card:${pair.card}:${now}`, of, told: toldWhole(done, itself, base, town, summary), working: false, refused: held.current.refused });
-    }).catch(() => { drop(); lay({ ...NONE, refused: { code: 'refused' } }); });
+    }).catch((error) => { tellBroken('edit.page', error, get()[TOWN_EDIT_KEY]?.base?.settlement?._seed); drop(); lay({ ...NONE, refused: { code: 'refused' } }); });
     return line.current;
   }, [drop, get, set, saveId, id, lay, pair, list]);
 
@@ -108,7 +109,10 @@ export function usePairChoice({ saveId, address, record }) {
   const save = useCallback(async (press) => {
     const to = /** @type {string} */ (held.current.address);
     lay({ ...held.current, working: true, refused: null });
-    const done = await savePairChoice(get, set, { from: address, to, ...press });
+    const done = await savePairChoice(get, set, { from: address, to, ...press }).catch((error) => {
+      tellBroken('edit.page', error, get()[TOWN_EDIT_KEY]?.base?.settlement?._seed);
+      return { ok: /** @type {const} */ (false), code: 'save_failed' };
+    });
     if (done.ok) { ours.current = false; lay({ ...held.current, working: false }); return { ok: /** @type {const} */ (true), address: to }; }
     lay({ ...held.current, working: false, refused: done.code ? { code: done.code } : null });
     // the save may have closed the working copy before it had to lay the record back: the choice is worked again, so that Save can be pressed again

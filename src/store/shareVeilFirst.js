@@ -11,6 +11,7 @@
  * Lazy: fetched at the action seam by both callers; it rides no first-paint byte.
  */
 import { closedSetOf, withRowHides, withoutShowingsNotHeld } from '../domain/display/veilClosedFirst.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 
 /** The last write still on its way, by save: a second change of the same save waits for it. @type {Map<string, Promise<void>>} */
 const onItsWay = new Map();
@@ -37,6 +38,7 @@ export async function closeShareFirst(saveId, overrides, carry) {
     return { ok: true, closed, carried };
   } catch (e) {
     console.warn('[share veil] the hides were not written first, so the change was not made:', /** @type {any} */ (e)?.message || e);
+    tellBroken('share.hides', e);
     return { ok: false };
   }
 }
@@ -63,7 +65,7 @@ export function writeCarried(get, saveId, before, next, { cloud, tag, record }) 
       await updateGalleryMetadata(/** @type {string} */ (saveId), { memberOverrides: kept });
     } catch (e) {
       const why = String(/** @type {any} */ (e)?.message || e || '');
-      if (!/not configured/i.test(why)) console.warn(`[${tag}] the share's carried hides were not written to the cloud:`, why);
+      if (!/not configured/i.test(why)) { console.warn(`[${tag}] the share's carried hides were not written to the cloud:`, why); tellBroken('share.hides', e); }
     }
   })();
   onItsWay.set(key, write);
