@@ -8,12 +8,12 @@ whole. What is private is in the zip the owner gives you; nothing of it is ever 
 | What | Branch | State |
 |---|---|---|
 | THE TIP: everything joined | `lane/coherence-2026-12-24` (= `lane/join-6-2026-12-24`, e604dbd5d4) | go on from here; the tests of the last commit are not set (AC-11 point 3) |
-| The powers' cards, second round | `lane/cards-true-2026-12-24` | built; read it, join it |
-| An import taken off | `lane/import-cut-2026-12-24` | first commit whole, second half done |
-| The style guide's look half and the site's own disagreements | `lane/guidelines-2026-12-24` | built; finish its tests, look at the pages, join it |
-| The Economics page rings true | `lane/economics-true-2026-12-25` | paused; its STATE file |
-| The search knows the players' words | `lane/search-words-2026-12-25` | paused; its STATE file |
-| "Tonight" with the crises and their people | `lane/tonight-2026-12-25` | paused; its STATE file |
+| The powers' cards, second round | `lane/cards-true-2026-12-24` (842fa7229d) | built; read it, join it |
+| An import taken off | `lane/import-cut-2026-12-24` (097a87527a) | first commit whole, second half done |
+| The style guide's look half and the site's own disagreements | `lane/guidelines-2026-12-24` (ac08b49b60, on the tip) | built; finish its tests, look at the pages, join it |
+| The Economics page rings true | `lane/economics-true-2026-12-25` (5b2b6fce06) | half done, paused; its STATE file |
+| The search knows the players' words | `lane/search-words-2026-12-25` (2a517204db) | half done, eleven tests red, paused; its STATE file |
+| "Tonight" with the crises and their people | `lane/tonight-2026-12-25` (baa8bf56ae) | the page stands, its walkers and gates are open; its STATE file |
 | Every text against the signs of machine writing | none yet; the rows are private | read once whole, fourteen of 20 families judged |
 | The recording, three parts | `lane/dial-5-2026-12-23`, `lane/dial-6-2026-12-23`, `lane/dial-7-2026-12-23` (page `seats/SEATS-DIAL-5-TO-7.txt`) | wait for the forge's last change |
 | The three samples to visit | `lane/visit-2026-12-23` (page `seats/SEAT-VISIT.txt`) | HELD until the words and the forge stand; its first point ("Visit" opens that very settlement) is now on the tip |

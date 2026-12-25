@@ -445,7 +445,12 @@
   behind stands whole; the bookmark goes with the sheet and no longer fades. (b) The bookmark goes up with the first scroll and stops 48 px
   under the header; the right column of a change page stops at the same height. Both in d39f2321bb. (c) "Visit Cnocby", "Visit Mossgate"
   and "Visit Black Crag" in place of "Forge your own", on every card, and "Visit Cnocby" on the home page and the About page; each opens that very
-  settlement, the same one for everybody, and saves nothing: e604dbd5d4. ITS CODE IS DONE, ITS TESTS ARE NOT SET; the commit names the files.
+  settlement, the same one for everybody, and saves nothing: e604dbd5d4. ITS CODE IS DONE and was seen in a browser (Forge, home page, About);
+  ITS TESTS ARE NOT SET; the commit names the files. The browser checks of (a) and (b), run over that commit: the bookmark's one place is green
+  at every depth, on a made draft and on a saved page; the picture's checks are green but two, none of them the page's fault: line 97 of
+  `e2e/top-picture.spec.js` turns the wheel too little for the new pull (nine turns, the bar stays), line 137 needs the configured copy. One small
+  fault is left: on a saved page in a window only 360 px high the bookmark at rest is 13 px too tall for its box
+  (`e2e/bookmarks-one-spot.spec.js`, second case).
 - 4. NOT BUILT YET, the owner's wish of 01:20 UTC: every page that adds or edits something tells on its right side what follows from it. Four of the
   seven change pages do. The page of a person tells only its own fields and is to tell the ties that come, whether the institution and the
   power gain or lose, and the ruler where they change; the page of rumours shows only refusals; the page of who an institution backs and the
@@ -453,14 +458,16 @@
 - 5. PAUSED LANES, all from the tip's history, all to be read by the chair before they are joined.
   `lane/cards-true-2026-12-24` = 842fa7229d: what a power's card says under occupiers, without clergy, without armed people, with criminals. The
   builder ended; a fresh checker was half through.
-  `lane/import-cut-2026-12-24` = 9cb5ab431e: an import taken off no longer comes, whoever needs it goes short to the end of the chain, prices follow,
+  `lane/import-cut-2026-12-24` = 097a87527a: an import taken off no longer comes, whoever needs it goes short to the end of the chain, prices follow,
   and no new line appears anywhere. The first commit is whole, the second is half done and untested.
-  `lane/guidelines-2026-12-24` = 0ce56033b5: the look half of `docs/BRAND_AND_STYLE.md` held against the real pages, and the few places where the
+  `lane/guidelines-2026-12-24` = ac08b49b60, the tip merged into it: the look half of `docs/BRAND_AND_STYLE.md` held against the real pages, and the few places where the
   site disagreed with itself. Committed whole; its named tests were half through. The voice half follows point 6.
   `lane/economics-true-2026-12-25`, `lane/search-words-2026-12-25`, `lane/tonight-2026-12-25`: three cures promised to the owner before the opening. Goods that only
   pass through want a crossroads, a port or a river AND a trading house, and are drawn; one name for a condition of food; the rank of
-  institutions rings true. The search knows the words players use. "Tonight" carries the crises and the people they touch. Each lane has
-  its page: `docs/chair/2026-12-25/<economics-true, search-words, tonight>/STATE.md`.
+  institutions rings true. The search knows the words players use. "Tonight" carries the crises and the people they touch. All three are half
+  done and paused at 5b2b6fce06, 2a517204db and baa8bf56ae; each has its page with what stands, what is red and the next three steps:
+  `docs/chair/2026-12-25/<economics-true, search-words, tonight>/STATE.md`. The search is not joined before its two proofs that a shared page
+  betrays nothing are green; the draw of goods that pass moves the forge, so the fence of the spies' story runs before and after it.
 - 6. ONE PASS OVER EVERY TEXT AGAINST THE SIGNS OF MACHINE WRITING: every text of the site and of a settlement has been read once, in 20 families;
   a second reader has judged fourteen of them. Left to judge: institutions; services and goods; economy and crises; the state in general;
   history; the place. Then the chair rules, numbers the rows from 2703 and lays them by script. The rows are in the private papers.
