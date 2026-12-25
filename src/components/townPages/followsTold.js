@@ -155,6 +155,12 @@ function crisesTold(before, after) {
 }
 
 /**
+ * The door's lines without what this column says in figures: an institution left without an NPC is "from 1 to 0" here already.
+ * @param {{ delta: any[], left: any[] }} steps
+ */
+export const saidOnce = ({ delta, left }) => ({ delta, left: left.filter((line) => line.cause !== 'no_face') });
+
+/**
  * What the change moves among the people and what follows from it.
  * @param {any} before the settlement as it stands @param {any} after the settlement as the change leaves it
  * @param {{ ofPowers?: boolean }} [how] `ofPowers`: the change is one of the powers, so that where none of them moves the column says so @returns {Follows}

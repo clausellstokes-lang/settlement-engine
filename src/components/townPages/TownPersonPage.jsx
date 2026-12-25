@@ -27,7 +27,7 @@ import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
 import { otherHand, handNow, keepHand } from './readyHand.js';
 import { olderConstraintOf, saveOverOlderWords } from './olderWords.js';
 import WhatChanges, { toldOf } from './WhatChanges.jsx';
-import { followsTold } from './followsTold.js';
+import { followsTold, saidOnce } from './followsTold.js';
 import { nameTold, personLine, personSaid } from './nameTold.js';
 import { Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
@@ -418,7 +418,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     if (!laid || !before || !after) return null;
     // who comes and who is deleted here is told by the page itself
     const itself = (/** @type {any} */ l) => l.thing?.kind === 'person' && (l.op === 'add' || (l.op === 'remove' && String(l.thing.id) === String(card?.id)));
-    return { ...toldOf(tellTogether(/** @type {any} */ (laid)), itself, before, after, summarize), follows: followsTold(before, after) };
+    return { ...toldOf(saidOnce(tellTogether(/** @type {any} */ (laid))), itself, before, after, summarize), follows: followsTold(before, after) };
   }, [count, steps, base, town, foretold, summarize, card]);
   const no = refused ?? foretoldNo;
   const heading = fresh ? W.addPerson : (card?.name || '');
