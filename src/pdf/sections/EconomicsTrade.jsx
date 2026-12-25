@@ -99,6 +99,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
   const byWord = (list) => orderByName(list, (x) => String(label(x) || ''));
 
   const trade = tradeListsAsPrinted(settlement, { audience: 'owner' }); // W2-C-LEAVES-7 item 8: the tab's lists, one reader (a siege that stops trade: no Imports)
+  const tooFew = importsTooFew(settlement, trade.imports);
   const listed = trade.exports.length > 0 || trade.imports.length > 0 || trade.local.length > 0 || neededNamesOf(trade.needed).length > 0;
   const { fb, food } = foodAccountOf(settlement, settlement?.economicState);
   const captured = shadowCaptureShown(settlement?.economicState?.safetyProfile);
@@ -179,12 +180,12 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
         <ChapterPart title="Trade profile">
           <ThreeCol
             a={
-              <GoodsList title="Exports" items={trade.exports} empty={exportsEmptyLine(settlement)} word={(item) => renderedTradeLabel(e, 'exports', item)}>
+              <GoodsList title="Exports" items={trade.exports} empty={exportsEmptyLine(settlement)} word={(item) => `${renderedTradeLabel(e, 'exports', item)}${exportTail(settlement, item)}`}>
                 <StateProse {...said} mounts={MOUNTS.exports} />
               </GoodsList>
             }
             b={trade.tradeStopped ? null
-              : <GoodsList title="Imports" items={trade.imports} empty={importsEmptyLine(fb)} word={(item) => renderedTradeLabel(e, 'imports', item)} />}
+              : <GoodsList title="Imports" items={trade.imports} empty={importsEmptyLine(fb)} word={(item) => `${renderedTradeLabel(e, 'imports', item)}${tooFew.includes(item) ? TOO_FEW_TAIL : ''}`} />}
             c={<GoodsList title="Produced locally" items={trade.local} empty="None recorded" word={(item) => cap(label(printedName(goodNamePrinted(item))))} />}
           />
           <NeededLine needed={trade.needed} />
@@ -438,3 +439,4 @@ function crisisYieldWords(mod) {
 }
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { magicalGoodOfferedHere } from '../../domain/display/tradeListDisplay.js';
+import { exportTail, importsTooFew, TOO_FEW_TAIL } from '../../domain/display/tradeToday.js';

@@ -56,7 +56,8 @@ beforeAll(async () => { await loadGenerationLawPayloads(); }, 60000);
 afterEach(cleanup);
 
 const GO_SHORT = 'A few households still go short, and a bad season would leave more of them hungry.';
-const SECURE_TWIN = 'Between them, nearly every household is fed, and a bad season would leave some of them short.';
+// SLIPS ECONOMY E2, 2026-12-25: a gap the band calls secure is rounding (facts/foodGap.js), so the account says that the food is covered and nobody is short
+const SECURE_TWIN = 'covers each day';
 
 /** [seed, what must NOT print, what prints instead] */
 const NOT = /** @type {const} */ ([

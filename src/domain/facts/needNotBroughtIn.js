@@ -112,6 +112,7 @@ const importedByGapRow = (gaps) => /** @type {Array<{ kind?: unknown, chain?: un
 /** The service rows that deal in a good (`tradeListDisplay.js :: NEED_DEALT_ROWS`, a copy held equal by the guard). */
 export const NEED_DEALT_ROWS_COPY = Object.freeze(/** @type {ReadonlyArray<readonly [string, RegExp]>} */ ([
   ['livestock', /^livestock (?:auctions?|management)$/i],
+  ['preserved provisions', /^(?:preserved|salt(?:ed)?|smoked|dried|cured) (?:fish|meats?|foods?)$/i],
 ]));
 
 /**
@@ -330,6 +331,22 @@ export function needNotBroughtInOf(record) {
  */
 export function goodNeededNotBroughtIn(record, good, list) {
   return goodsNeededNotBroughtIn(record, good, list).length > 0;
+}
+
+/**
+ * THE GOODS OF A DEPENDENCY THAT ARE BROUGHT IN (ROUND 2, trade 16). A house's dependency is stored as one label for several goods ("Stone + iron + grain");
+ * a want that speaks of their supplier names only those the imports bring, each asked as a need is (`meets`). A label of one good answers with that good,
+ * but where the place raises or makes it itself and none is brought in. [] where none is left.
+ * @param {unknown} record @param {unknown} label the dependency's own @returns {string[]}
+ */
+export function goodsOfNeedBroughtIn(record, label) {
+  const goods = String(label ?? '').replace(/\s*\([^)]*\)\s*/g, ' ').split(/\s*[+/]\s*/).map((good) => good.trim()).filter(Boolean);
+  const eco = /** @type {{ economicState?: { primaryImports?: unknown, localProduction?: unknown } | null } | null | undefined} */ (record)?.economicState;
+  const lines = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').map((x) => x.replace(/_/g, ' ')) : []);
+  const named = (/** @type {string} */ good, /** @type {string[]} */ list) => list.some((line) => fold(line) === fold(good) || meets(good, line));
+  const imports = lines(eco?.primaryImports);
+  const brought = goods.filter((good) => named(good, imports));
+  return brought.length > 0 || goods.length !== 1 || named(goods[0], lines(eco?.localProduction)) ? brought : goods;
 }
 
 /**

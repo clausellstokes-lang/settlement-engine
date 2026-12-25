@@ -7,6 +7,7 @@
  * Pure: no randomness, no clock, no write.
  */
 import { HELD_STORES_WORDS } from '../defense/defenseFacts.js';
+import { foodShareCounts } from '../facts/foodGap.js';
 import { storesSpanWords } from './storesSpanWords.js';
 
 /**
@@ -31,7 +32,7 @@ export function foodStoresWords(record, crisis = null) {
   if (record.hasGranary === true) {
     const eating = !crisis ? null
       : (record.band === 'famine' || crisis.has?.('famine') === true) ? 'famine'
-        : (crisis.has?.('under_siege') === true && Number(record.gapPct) > 0) ? 'siege' : null;
+        : (crisis.has?.('under_siege') === true && foodShareCounts(record.gapPct)) ? 'siege' : null;
     // how many granaries hold it is the roster's to say: a town has one, a city several (slip 180 of 2026-12-25)
     return eating ? `Stores: ${span} of grain, and the ${eating} is eating into them.` : `Stores: ${span} of grain.`;
   }

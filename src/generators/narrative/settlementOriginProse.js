@@ -235,18 +235,18 @@ export const ORIGIN_POOLS = Object.freeze({
  * The `{channels}` list is read from the record's own isolation receipt (`isolationSupport.js ::
  * deriveIsolationSupport`, kept on the config as `_isolationSupport` by the coherence pass), one phrase for
  * each path that carries food in from outside the place's own land, in this order. A path the receipt
- * lacks is not named: no carriage by magic without the magical-transit path, no patron without the
- * patronage path, no caravans without a caravan or pack-train house among the seasonal path's evidence.
+ * lacks is not named: no carriage by magic without the magical-transit path, no patron at all, no caravans without a caravan or pack-train house among the seasonal path's evidence.
  * The local foodshed and the reserves are the place's own and are never channels.
  * @type {ReadonlyArray<readonly [string, (path: { evidence?: readonly string[] }) => string]>}
  */
 const CHANNEL_OF_PATH = Object.freeze([
   ['magical_transit', () => 'carriage by magic'],
-  ['hinterland', () => 'carts from the country around it'],
+  ['hinterland', () => 'the people of the country around it'], // ROUND 2, trade 10: no carts where no road goes
   // TAIL-NARRATIVE-2 B3 (18781): a caravan house on the seasonal path's evidence is not caravans that come (a page beside it
   // says "No camels reach the caravanserai"); the seasonal path is named as the tracks in a good season, whatever stands.
   ['seasonal_access', () => 'the tracks in a good season'],
-  ['patronage', () => 'the favour of a patron'],
+  // ROUND 2, trade 10: the receipt's patronage counts a house of the place's own that is great (a monastery, a manor, a citadel), and the record names nobody
+  // who gives from outside. What it counts stands; no patron is spoken of.
 ]);
 
 /**

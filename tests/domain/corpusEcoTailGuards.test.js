@@ -128,7 +128,8 @@ const GONE = [
   // `market` taken off v6 is (the mutant reds this row)
   { seed: 'r2r-thorp-23', pool: 'DS-ECO-8::STRUGGLING', gone: /Sellers at \{settlement\} give credit/, prints: 1, why: 'no market, no shop: "Sellers ... give credit" (17631; v6 + `market`)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 1 -> 2, the cured words still not drawn
-  { seed: 'r2s-famine-city-0', pool: 'DS-ECO-8::STRUGGLING', gone: /repairs are put off, halls go unheated/, prints: 2, why: 'a famine: "The shortage shows in small things" (since 2026-12-25 "repairs are put off") of hunger (21997; v3 + `no crisis: hunger`, the fact atom: a `no hunger` MARK would ask the desk for a dimension it does not hand)' },
+  // ROUND 1, wealth (2026-12-25): v2 says what the place always is, and it was Moderate before the famine: v4 prints
+  { seed: 'r2s-famine-city-0', pool: 'DS-ECO-8::STRUGGLING', gone: /repairs are put off, halls go unheated/, prints: 4, why: 'a famine: "The shortage shows in small things" (since 2026-12-25 "repairs are put off") of hunger (21997; v3 + `no crisis: hunger`, the fact atom: a `no hunger` MARK would ask the desk for a dimension it does not hand)' },
   // RE-KEYED BY IDENTITY 2026-11-22 (point 89, e7096fe96: BUILD-1 13c57d9f6 with its cure 588967385, the pool's appended members): eligible 3 -> 3,7..12; the appended v10 takes the draw, the old words still gone: prints v3 -> v10.
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 10 -> 9, the cured words still not drawn
   { seed: 'r2r-thorp-17', pool: 'DS-GEN-13::NO-MARKET', gone: /house to house and on the road/, prints: 9, why: 'an isolated thorp: trade "on the road" (14619; v3 reworded "done house to house")' },
@@ -143,8 +144,10 @@ const GONE = [
   { seed: 'r2r-thorp-33', pool: 'DS-ECO-8::PROSPEROUS', gone: /its halls and its defences/, prints: 4, why: 'no defence and no hall on the record: "spends it on its halls and its defences" (00755, the bar\'s #168; v1 reworded)' },
   // ── BATCH 3 · the economy desk's header, shadow, strategic, wealth, posture and food lines (TAIL-CORPUS-ECO-2): DECLARED (the replay's inheritor) or REWORDED (the same vid) ──
   // RE-KEYED BY IDENTITY 2026-11-23 (THE FLIP, both birth laws lit; the file's door, probed on the 720 lit): r2r-thorp-0 no longer reads C3 (Prosperous lit): moved to r2r-thorp-20, the lowest Comfortable thorp that draws v2 there.
-  { seed: 'r2r-thorp-20', pool: 'DS-ECO-1::COMBINATION C3: the middle rungs', gone: /thin margin/, prints: 2, why: 'Comfortable: "gets by on a thin margin" a rung above the margin (00583; v2 reworded: a declaration would leave a Comfortable calm town with no market and no {complexity} mute)' },
-  { seed: 'r2s-famine-city-1', pool: 'DS-ECO-1::COMBINATION C4: a low rung on a working approach', gone: /market sells little/, prints: 3, why: 'daily markets, fairs, a caravan exchange: "the market sells little" (01572; v3 reworded)' },
+  // ROUND 1, wealth (2026-12-25): was r2r-thorp-20, which draws the new v6; the lowest thorp that draws v2
+  { seed: 'r2r-thorp-0', pool: 'DS-ECO-1::COMBINATION C3: the middle rungs', gone: /thin margin/, prints: 2, why: 'Comfortable: "gets by on a thin margin" a rung above the margin (00583; v2 reworded: a declaration would leave a Comfortable calm town with no market and no {complexity} mute)' },
+  // ROUND 1, wealth (2026-12-25): was r2s-famine-city-1, not poor before the famine; the lowest of the family that is, and draws v3
+  { seed: 'r2s-famine-city-19', pool: 'DS-ECO-1::COMBINATION C4: a low rung on a working approach', gone: /market sells little/, prints: 3, why: 'daily markets, fairs, a caravan exchange: "the market sells little" (01572; v3 reworded)' },
   { seed: 'r2r-thorp-17', pool: 'DS-ECO-1::COMBINATION C5: a low rung on a narrow approach', gone: /feeds it and no more/, prints: 3, why: 'a famine, 64% short: "feeds it and no more" (01191; v2 + `food: ≥ secure · no crisis: under_siege`)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 1 -> 3, the cured words still not drawn
   { seed: 'r2r-village-43', pool: 'DS-ECO-1::COMBINATION C5: a low rung on a narrow approach', gone: /feeds it and no more/, prints: 3, why: 'a siege, 71% short (01181)' },
@@ -162,7 +165,8 @@ const GONE = [
   { seed: 'r2s-occupied-hamlet-0', pool: 'DS-ECO-10::POSTURE: none', gone: /the town uses/, prints: 2, why: 'an occupation, the occupier levying: "What the town makes, the town uses" (B27697; v1 + `no crisis: occupied`)' },
   { seed: 'r2s-occupied-hamlet-1', pool: 'DS-ECO-10::POSTURE: none', gone: /surplus there is stays/, prints: 2, why: 'an occupation: "Whatever surplus there is stays" (v3 + `no crisis: occupied`)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 1 -> 2, the cured words still not drawn
-  { seed: 'r2r-town-42', pool: 'DS-ECO-9::PRESSURED', gone: /grows a little less food/, prints: 2, why: 'grows 69% and buys the rest bar 6%: "grows a little less food than it needs" (00588; v1 reworded)' },
+  // RE-KEYED 2026-12-25: r2r-town-42 -> -8, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest town that draws the same member
+  { seed: 'r2r-town-8', pool: 'DS-ECO-9::PRESSURED', gone: /grows a little less food/, prints: 2, why: 'grows part and buys the rest bar 6%: "grows a little less food than it needs" (00588; v1 reworded)' },
   // RE-KEYED (BAR5-FOOD, 2026-11-16, the chair's FD1: the rung and the `food` atom read the band the page prints): an import-dependent band with nothing imported prints Deficit, so no town of the 720 reads IMPORT-DEPENDENT with nothing imported (0 of 720): the same town and gone text, read in the rung it prints.
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 2 -> 3, the cured words still not drawn
   { seed: 'r2s-wartime-thorp-3', pool: 'DS-ECO-9::DEFICIT', gone: /bought rather than grown/, prints: 3, why: 'isolated, nothing imported, 17% short: "bought rather than grown ... a trade item" (03095 22253; v1 reworded)' },
@@ -236,7 +240,8 @@ const GONE = [
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 3 -> 1, the cured words still not drawn
   { seed: 'r2r-thorp-23', pool: 'DS-ECO-1::COMBINATION C5: a low rung on a narrow approach', gone: /too poor to mend its road/, prints: 1, why: 'an isolated thorp with no road trade: "the road brings in too little" (C19; v3 now "poor and hard to reach")' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 3 -> 8, the cured words still not drawn
-  { seed: 'r2s-occupied-town-3', pool: 'DS-ECO-1::COMBINATION C4: a low rung on a working approach', gone: /little of what passes leaves its money/, prints: 8, why: 'river tolls the first income: "little of what passes leaves its money here" (C19; v3 now claims the busy route and the poverty only)' },
+  // ROUND 1, wealth (2026-12-25): was r2s-occupied-town-3, not poor before the occupation; the lowest of the family that is
+  { seed: 'r2s-occupied-town-2', pool: 'DS-ECO-1::COMBINATION C4: a low rung on a working approach', gone: /little of what passes leaves its money/, prints: 8, why: 'river tolls the first income: "little of what passes leaves its money here" (C19; v3 now claims the busy route and the poverty only)' },
   // RE-KEYED BY IDENTITY 2026-11-23 (THE FLIP, both birth laws lit; the file's door, probed on the 720 lit): r2s-indebted-city-1 no longer reads C1: moved to r2s-indebted-city-38, the one indebted city of 0..39 that reads it (eligible 4, the twin drawn).
   { seed: 'r2s-indebted-city-38', pool: 'DS-ECO-1::COMBINATION C1: a high rung on a working approach', gone: /money to spare/, prints: 4, why: 'indebted to an outside power: "ends each year with money to spare" (C19; v2 + `no crisis: indebted`, the twin v4)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 3 -> 1, the cured words still not drawn
@@ -303,7 +308,8 @@ const KEEP = [
   // RE-KEYED BY IDENTITY 2026-12-25 (a place through which a ware passes is an entrepôt, whatever its route): wares pass at r2r-metropolis-23; the lowest of its family that still reads the pool
   { seed: 'r2r-metropolis-36', pool: 'DS-ECO-10::POSTURE: established', keep: 3, text: /always something going out/, why: 'no plague' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v2 no longer draws at r2r-metropolis-7; r2r-metropolis-1 is the first town of its case where it does
-  { seed: 'r2r-metropolis-1', pool: 'DS-ECO-9::HOW THE NEED IS MET: much of it brought in', keep: 2, text: /the rest comes in/, why: 'no famine' },
+  // ROUND 1, wealth (2026-12-25): v2 reworded: a place whose own farms feed it named them as what comes in
+  { seed: 'r2r-metropolis-1', pool: 'DS-ECO-9::HOW THE NEED IS MET: much of it brought in', keep: 2, text: /the rest is brought in/, why: 'no famine' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v3 no longer draws at r2r-metropolis-7; r2r-metropolis-21 is the first town of its case where it does
   { seed: 'r2r-metropolis-21', pool: 'DS-ECO-10::POSTURE: entrepot', keep: 3, text: /Goods come and go through the town/, why: 'no plague' },
   // RE-KEYED BY IDENTITY 2026-11-23 (THE FLIP, both birth laws lit; the file's door, probed on the 720 lit): r2r-town-19 no longer reads DS-ECO-8::STRUGGLING, and v6 draws at no r2r-town of the 720 lit: moved to r2s-famine-town-1, the first town of the 720 where v6 draws (a market stands).

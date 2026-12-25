@@ -203,7 +203,7 @@ reg('government','food_crisis',
 reg('government','economic_stress',
   { position:  'Holds the seat, and is blamed for everything it can no longer pay for.',
     goal:      'Win the people back with things that cost nothing: fair hearings and quick answers.',
-    constraint:'There is no coin for the repairs and relief that people are asking for.' },
+    constraint:'Cannot pay for all the repairs and relief that people are asking for.' },
   { position:  'Holds an office whose purse shrinks with everyone else\'s.',
     goal:      'Become the one person who signs off on every coin the seat still spends.',
     constraint:'Every office is after the same few coins, so whatever this one gets, another loses.' }

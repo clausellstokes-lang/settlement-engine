@@ -24,7 +24,7 @@
  */
 
 import { bornNameOf } from '../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
-import { textOf } from '../domain/facts/textOf.js';
+import { textOf } from '../domain/facts/textOf.js'; import { foodGapCounts } from '../domain/facts/foodGap.js';
 import { defenseWordsFindings } from '../domain/coherence/defenseWordsFindings.js'; import { factsOf } from '../domain/facts/factsOf.js'; import { legitimacyCrisisOf } from '../domain/facts/legitimacyCrisis.js'; import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js'; // F11, CENSUS-1c, R2-CODE-A P1: one line
 import {
   clearActiveRng,
@@ -782,9 +782,6 @@ function smallPlaceLineFor(key, prosperity) {
 }
 
 // ─── generateSettlementReason ─────────────────────────────────────────────────
-/** The part of a place's daily need from which a food gap is said: under it, rounding. */
-export const MEANINGFUL_FOOD_GAP = 0.05;
-
 /**
  * Generate the founding reason description for the settlement header.
  * Selects from trade-route appropriate narrative hooks.
@@ -811,7 +808,7 @@ export const generateSettlementReason = (tier, route, neighbor, _config = {}, fo
   // noise can't flip the founding narrative.
   const gap  = foodBalance ? Math.max(foodBalance.rawDeficit ?? 0, foodBalance.deficit ?? 0) : 0;
   const need = foodBalance?.dailyNeed ?? foodBalance?.need ?? 0;
-  const hasFoodDeficit = gap > 0 && (need <= 0 || gap / need >= MEANINGFUL_FOOD_GAP);
+  const hasFoodDeficit = foodGapCounts(gap, need);
 
   // Primary settlement reason. THE ARM LOGIC IS UNCHANGED — route, with the port
   // terrain sub-arms and the isolated deficit split — but each arm now holds a pool

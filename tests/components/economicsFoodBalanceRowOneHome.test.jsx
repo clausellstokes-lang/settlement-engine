@@ -74,7 +74,7 @@ describe('the food balance row reads the food record and adds up as printed (ite
       const r = rowOf(town);
       expect(r.production, `${seed}: ${r.text}`).toBe(fs.dailyProduction);
       expect(r.need, seed).toBe(fs.dailyNeed);
-      expect(r.imported, `${seed}: the food record's import`).toBe(fs.importCoverage);
+      expect(r.imported, `${seed}: the food record's import`).toBe(fs.importCoverage + (fs.deficit <= fs.dailyNeed * 0.05 ? fs.deficit : 0)); // SLIPS ECONOMY E2, 2026-12-25: pounds that are rounding are counted with what is brought in
       expect(r.provision ?? 0, `${seed}: the food record's provision`).toBe(fs.magicOffset);
       expect(addsUp(r), `${seed}: the row adds up as printed: ${r.text}`).toBe(r.need);
     }), 'a seed\'s row does not print the food record or does not add up');

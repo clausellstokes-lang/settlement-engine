@@ -556,8 +556,8 @@ function stillBorne(kind, line, card, f, facts) {
 }
 
 /**
- * Each person's way of dealing, borne by the settlement as it stands; else the next of their trade's own that is, from its place on, else the next
- * first look of the same manner. A line with a second saying for a settlement that refuses the first is said the way that is true now.
+ * Each person's way of dealing, borne by the settlement as it stands (the keeper of a house whose trade is at a stand among them: ROUND 2, trade 15);
+ * else the next of their trade's own that is, from its place on, else the next first look of the same manner. Their temper stays as it was dealt. A line with a second saying for a settlement that refuses the first is said the way that is true now.
  * @param {Rec} s @param {Rec[]} cards @param {Facts} f @param {() => any} facts @returns {Rec[]}
  */
 function waysStillBorne(s, cards, f, facts) {
@@ -572,9 +572,9 @@ function waysStillBorne(s, cards, f, facts) {
       const now = at < 0 ? deal : saidNow(rows[at]);
       return now === deal ? card : boundReflexives({ ...card, presentation: { ...card.presentation, behaviour: now } });
     }
-    const after = rows.map((_, k) => rows[(at + 1 + k) % rows.length]).filter((r) => r.impression !== look && stillBorne('way', r.impression, card, f, facts));
+    const after = rows.map((_, k) => rows[(at + 1 + k) % rows.length]).filter((r) => r.impression !== look && !(/** @type {Record<string, any>} */ (TITLE_LINE_DECLARATIONS.presentation)[r.impression]?.topic) && stillBorne('way', r.impression, card, f, facts));
     const row = after.find((r) => !deals.has(saidNow(r))) ?? after[0];
-    if (row) { deals.add(saidNow(row)); return boundReflexives({ ...card, presentation: { ...card.presentation, ...row, behaviour: saidNow(row) } }); }
+    if (row) { deals.add(saidNow(row)); return boundReflexives({ ...card, presentation: { ...card.presentation, impression: row.impression, behaviour: saidNow(row) } }); }
     const from = FIRST_LOOKS.findIndex((r) => r.line === look);
     const mine = FIRST_LOOKS[from];
     const other = mine && [...FIRST_LOOKS.slice(from + 1), ...FIRST_LOOKS.slice(0, from)].find((r) => r.kind === mine.kind && r.manner === mine.manner && stillBorne('way', r.line, card, f, facts));
