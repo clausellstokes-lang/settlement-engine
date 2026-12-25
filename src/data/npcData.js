@@ -2438,17 +2438,17 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} owes ${s.name} more than the settlement collects in two years of taxes. ${s.name} is paid first, every quarter.`, colour: true, asks: 'purse', twin: (r, s) => `${r.name} owes ${s.name} more than ${r.name} earns in two years. ${s.name} is paid first, every quarter.` },
       { line: (r, s) =>
-        `The council meets in ${r.name}'s chamber, but the money is ${s.name}'s. ${r.name} decides nothing that ${s.name} has not agreed to.`, needs: ["institution: bank","ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'r' }, // COHERENCE-POWERS-2: no counting-house where the town has no bank
+        `The council meets in ${r.name}'s chamber, but the money is ${s.name}'s. ${r.name} decides nothing that ${s.name} has not agreed to.`, needs: ["institution: bank","ruling body"], excludes: ["ruler: lord","ruler: occupier"], asks: 'purse', votes: 'r' }, // COHERENCE-POWERS-2: no counting-house where the town has no bank
       { line: (r, s) => `${r.name} holds office on ${s.name}'s credit. Every new loan comes with one more condition.`, colour: true, asks: 'purse', twin: (r, s) => `${r.name} lives on ${s.name}'s credit. Every new loan comes with one more condition.` }, // BAR4-PEOPLE (C37293, WEAK): the government's card holds an office, not always the seat (20 of 21 printings on the 720)
     ], ['government', 'economy']),
     tension: pairProse('t', [
       { line: (r, s) => `${s.name} has heard that ${r.name} is talking to another creditor.`, colour: true },
       { line: (r, s) => `${s.name} has already written out new terms, since the treasury cannot pay the interest due at midsummer.`, colour: true, asks: 'purse', twin: (r, s) => `${s.name} has already written out new terms, since ${r.name} cannot pay the interest due at midsummer.` },
-      { line: (r, s) => `Some on the council want to refuse to pay the debt at all. ${r.name} no longer argues with them.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'r' },
+      { line: (r, s) => `Some on the council want to refuse to pay the debt at all. ${r.name} no longer argues with them.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], asks: 'purse', votes: 'r' },
       { line: (r, s) =>
-        `${s.name} has asked for a seat on the council as a condition of the next loan. ${r.name} has three weeks to answer.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier","seat held"], votes: 'r' }, // BAR6-PEOPLE (10d-seat, C66115): never a seat its asker holds
+        `${s.name} has asked for a seat on the council as a condition of the next loan. ${r.name} has three weeks to answer.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier","seat held"], asks: 'purse', votes: 'r' }, // BAR6-PEOPLE (10d-seat, C66115): never a seat its asker holds
       { line: (r, s) =>
-        `${r.name} has proposed a new tax to clear the debt. ${s.name}'s friends on the council will vote against it.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 's' },
+        `${r.name} has proposed a new tax to clear the debt. ${s.name}'s friends on the council will vote against it.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], asks: 'purse', votes: 's' },
       { line: (r, s) =>
         `${s.name} is calling in a third of the debt at once. ${r.name} has until the next quarter day to find it.`, colour: true },
       { line: (r, s) =>
