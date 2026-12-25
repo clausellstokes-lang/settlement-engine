@@ -2,7 +2,7 @@
  * e2e/create-search-echo.spec.js: EVERY KEY'S ECHO COMES FIRST, in a real browser (SITE-PAGE CREATE P, unit 1,
  * 2026-12-11; the chair's ruling E-16 point 3).
  *
- * In Create's "Institutions, services and exports" (Designer mode, at a desk), a text in "Search institutions, services
+ * In Create's "Institutions, services and exports" (Builder mode, at a desk), a text in "Search institutions, services
  * and goods" opens every Institutions category and every Available Services house that holds a match (commit 4), and
  * Trade's two lists where they hold one (SITE-PAGE CREATE S, cure (b): its groups are read with the others). The
  * ruling: a key paints its letter, the folds' counts and the folds' own state first; the groups open after that paint
@@ -57,7 +57,7 @@ async function settle(page) {
   });
 }
 
-/** Create, Designer mode, as a member, at 1440 x 900. */
+/** Create, Builder mode, as a member, at 1440 x 900. */
 async function openDesigner(page) {
   await page.addInitScript((a) => {
     if (!sessionStorage.getItem('__echo_init')) {
@@ -69,9 +69,9 @@ async function openDesigner(page) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/create', { waitUntil: 'domcontentloaded' });
   await settle(page);
-  // RE-AIMED (CURES BROWSER 1): the road the Guide gives (STRICT I 1): "press Designer mode on Forge, then Advanced" (the
-  // owner's name "Designer mode", SITE-PAGE CREATE FIRST 6 unit 1); the first screen no longer draws an "Advanced" of its own
-  await page.getByRole('button', { name: 'Designer mode', exact: true }).click({ timeout: 15000 });
+  // RE-AIMED (CURES BROWSER 1): the road the Guide gives (STRICT I 1): "press Builder mode on Forge, then Advanced" (the
+  // owner's name "Builder mode", SITE-PAGE CREATE FIRST 6 unit 1); the first screen no longer draws an "Advanced" of its own
+  await page.getByRole('button', { name: 'Builder mode', exact: true }).click({ timeout: 15000 });
   await page.getByRole('button', { name: 'Advanced', exact: true }).click({ timeout: 15000 });
   await settle(page);
   await page.evaluate(() => Promise.race([

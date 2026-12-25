@@ -284,10 +284,10 @@ const byRole = (page, role, name) => page.getByRole(role, { name }).first();
 
 /** The named steps a page's row may take after it settles (`action`). */
 export const ACTIONS = {
-  async modeBasic(page) { await byRole(page, 'button', /^Designer mode$/).click({ timeout: 8000 }); },
+  async modeBasic(page) { await byRole(page, 'button', /^Builder mode$/).click({ timeout: 8000 }); },
   async modeAdvanced(page) {
     await ACTIONS.modeBasic(page);
-    await page.getByRole('group', { name: 'Designer mode' }).getByRole('button', { name: /^Advanced$/ }).click({ timeout: 8000 });
+    await page.getByRole('group', { name: 'Builder mode' }).getByRole('button', { name: /^Advanced$/ }).click({ timeout: 8000 });
   },
   async forgeTown(page) {
     await byRole(page, 'button', /^(Forge|Generate) a /).click({ timeout: 8000 });

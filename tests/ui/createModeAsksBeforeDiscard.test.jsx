@@ -205,7 +205,7 @@ describe('P39 — a mode click under "Start a new settlement" asks before it dis
     await renderWizard();
 
     // The first screen's one control (SITE-PAGE CREATE FIRST 6, the owner's word of 2026-12-09) makes the old "Basic".
-    fireEvent.click(screen.getByRole('button', { name: 'Designer mode' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Builder mode' }));
     expect(screen.queryByText('Leave this draft?')).toBeNull();
     expect(storeState.clearSettlement).not.toHaveBeenCalled();
     expect(storeState.setWizardMode).toHaveBeenCalledWith('basic');

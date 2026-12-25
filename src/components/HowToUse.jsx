@@ -350,7 +350,7 @@ function DesignNext() {
     <>
       <p>If you change the same thing every time, set it before you forge, on a tablet or larger screen.</p>
       <ol className="guide-steps">
-        <Step>Signed in, open <Q>Forge</Q> and press <Q>Designer mode</Q>.</Step>
+        <Step>Signed in, open <Q>Forge</Q> and press <Q>Builder mode</Q>.</Step>
         <Step>Choose an <Q>Archetype</Q>, the kind of place it is, or stay with <Q>Balanced</Q>.</Step>
         <Step>Keep the name you are given, type your own, or press the die for another.</Step>
         <Step>Choose a <Q>Size</Q>, a <Q>Trade route</Q>, a <Q>Terrain</Q> and a <Q>Cultural tradition</Q>. Only the tradition can’t be changed later.</Step>

@@ -50,7 +50,7 @@ export function ChangeModeBar({ mode, onChangeMode }) {
         Forge
       </Button>
       <span>·</span>
-      <span id={nameId} style={{ color: 'var(--oc-ink-strong)' }}>Designer mode</span>
+      <span id={nameId} style={{ color: 'var(--oc-ink-strong)' }}>Builder mode</span>
       <div data-blot-set role="group" aria-labelledby={nameId} className="cr-modes-group">
         {MODE_OPTIONS.map((o) => (
           <Button
