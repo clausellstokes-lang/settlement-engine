@@ -165,9 +165,9 @@ const namesCellOf = (set, key) => (key != null && Object.hasOwn(set, key) ? set[
  */
 export function churchLineShown(line, record) {
   if (typeof line !== 'string' || !line || isMakersWords(record, line)) return line;
-  line = lineSaidAnew(line); // a stored line another line of the same settlement denied (SLIPS POWER)
+  const said = String(lineSaidAnew(line)); // a stored line another line of the same settlement denied (SLIPS POWER)
   const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, namesKeyOf(record));
-  const named = houseLines ? phrasesShownIn(houseLines, line, record, HOUSE_LINES_POOL) : line;
+  const named = houseLines ? phrasesShownIn(houseLines, said, record, HOUSE_LINES_POOL) : said;
   if (churchWordsHeld(record)) return /** @type {T} */ (/** @type {unknown} */ (named));
   return /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(CHURCH_PHRASES_ELSEWHERE, named, record)));
 }
