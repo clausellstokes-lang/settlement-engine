@@ -176,7 +176,7 @@ test.describe('production-build browser performance', () => {
      * the title, which the browser times as any press, and which changes nothing.
      */
     await expect(hero.locator('button[data-settlement-size]')).toHaveCount(0);
-    const words = hero.getByText(/kept in this browser for \d+ hours\.$/);
+    const words = hero.getByText(/kept only if you save it\.$/);
     for (let sample = 0; sample < 3; sample += 1) {
       await words.click();
       await expect(words).toBeVisible();

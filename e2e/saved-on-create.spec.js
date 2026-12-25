@@ -185,7 +185,7 @@ test('the previews of a version and of a reader stand on Create and lead back; F
   // the site bar's Forge, the way back to the form: nothing unsaved, no question
   await site(page, 'Forge').click();
   await expect(page.getByRole('button', { name: /^Forge a town/ })).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByText('Leave this draft?')).toHaveCount(0);
+  await expect(page.getByText('Leave without saving?')).toHaveCount(0);
   await expect(page.getByText('Last forged')).toHaveCount(0);
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('.lk-dr__verbs--draft').first()).toBeAttached({ timeout: 40_000 });
@@ -260,7 +260,7 @@ test('refused: a full library keeps the draft, with today\'s sentence', async ({
   expect(server.inserts, 'positive control: the server was asked and refused').toBe(1);
   // the draft is unsaved still: the way back to the form asks first
   await site(page, 'Forge').click();
-  await expect(page.getByText('Leave this draft?')).toBeVisible();
+  await expect(page.getByText('Leave without saving?')).toBeVisible();
 });
 
 test('signed out, then saved by the sign-in: the draft stays till then, and the saved page takes its place', async ({ page }) => {
@@ -305,7 +305,7 @@ test('a slow save: while it is out the dice rest; answered after a discard and a
   await expect(die, 'while the save is out the die rests').toBeDisabled();
   // away from it before the answer: the form, then another settlement
   await site(page, 'Forge').click();
-  await page.getByRole('button', { name: 'Discard draft' }).click();
+  await page.getByRole('button', { name: 'Discard', exact: true }).click();
   await forge();
   const second = await name();
   server.answer();
@@ -317,6 +317,8 @@ test('a slow save: while it is out the dice rest; answered after a discard and a
   // the first is in the Library
   expect(server.rows).toHaveLength(1);
   await site(page, 'Library').click();
+  // the new settlement is not saved, so the press is held (the owner's order of 2026-12-25; e2e/leaving-create.spec.js)
+  await page.getByRole('button', { name: 'Discard', exact: true }).click();
   await expect(page.getByText(server.rows[0].name).first()).toBeVisible({ timeout: 15_000 });
 });
 

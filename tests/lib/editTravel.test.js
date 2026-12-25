@@ -499,10 +499,10 @@ describe('EM-B3a — HZ-TRAVEL: a fork, a backup export and a realm snapshot car
         config: { settType: 'town' },
         displayPrefs: { theme: 'dark' },
       });
-      // Anchored: the projection really ran and really re-emitted the OTHER tab's world,
-      // so the absence below is a refusal rather than an empty blob.
+      // Anchored: the projection really ran, so the absence below is a refusal rather than an empty blob. No town is on the device
+      // any more (2026-12-25, store/tabDraft.js), so the one planted there is not written back either.
       expect(blob.config).toEqual({ settType: 'town' });
-      expect(blob.anonDraft.settlement.name).toBe('Redhollow');
+      expect(blob.anonDraft).toBeNull();
       expect(tracers(JSON.stringify(blob))).toEqual([]);
     } finally {
       if (priorStorage === undefined) delete globalThis.localStorage;

@@ -12,12 +12,9 @@ import LegalPage, { LegalSection, LegalP, LegalList, LegalLink } from './LegalPa
 import { supportMailto } from '../../copy/support.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { RETENTION_MONTHS } from '../../config/entitlementLadder.js';
-import { ANON_DRAFT_TTL_MS } from '../../store/persistMerge.js';
 import { humanCheckOn } from '../../lib/humanCheck.js';
 import { engineRemoteOpen } from '../../lib/engineRemote.js';
 
-/** The unsaved draft's life, printed in hours; the number is the store's own. */
-const ANON_DRAFT_HOURS = ANON_DRAFT_TTL_MS / (60 * 60 * 1000);
 /** The days before a deletion asked for is carried out: the default of the server's own setting of this name
  *  (supabase/functions/account-actions), held to it by tests/components/privacyPolicyParity.test.js. */
 const DELETION_GRACE_DAYS = 7;
@@ -292,7 +289,8 @@ export default function PrivacyPage() {
           'Your settings, such as your choices on usage and research, and the notices you have already seen.',
           'The time of your last visit and, without an account, how often you forged that day.',
           'Without an account, also a note that you have forged here before, and a code that makes what you forge from a sample settlement differ from what others get.',
-          `Work you have not saved to an account, for up to ${ANON_DRAFT_HOURS} hours.`,
+          'Without an account, a settlement you have not saved, until you leave its page or close the tab.',
+          'A settlement whose saving was interrupted, for up to 24 hours.',
           'Changes to your saved work that have not reached our server yet, until they do, even after you sign out.',
           'Your campaigns, which stay there after you sign out, until you clear this site’s data in your browser.',
           'A dossier you are buying without an account: for up to 24 hours before you pay, and once paid until you move on from the page you return to. The proof of purchase stays for 14 days.',

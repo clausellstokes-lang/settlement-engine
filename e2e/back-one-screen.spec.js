@@ -107,7 +107,7 @@ for (const [name, viewport] of [['a desk', DESK], ['a phone', PHONE]]) {
     await at(page, '/compendium');
   });
 
-  test(`${name}: a made draft: Back walks its tabs and leaves Forge from its first; the draft is there again`, async ({ page }) => {
+  test(`${name}: a made draft: Back walks its tabs, Forward puts them back; from its first, Back stands on the forge page and the draft is gone`, async ({ page }) => {
     await signIn(page, viewport);
     await page.goto('/compendium');
     await forge(page);
@@ -118,6 +118,13 @@ for (const [name, viewport] of [['a desk', DESK], ['a phone', PHONE]]) {
     await history(page, -1); await panel(page, 'npcs');
     await history(page, -1); await panel(page, 'overview');
     await history(page, 2); await panel(page, 'institutions');
+    // set to the owner's order of 2026-12-25 (e2e/leaving-create.spec.js holds the whole of it)
+    await history(page, -3);
+    await expect(page.locator('[role="tabpanel"]')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Forge a town/ })).toBeVisible();
+    await at(page, '/forge');
+    await history(page, -1);
+    await at(page, '/compendium');
   });
 }
 
@@ -194,7 +201,7 @@ test('a desk: Forge\'s first screen and the Builder mode form: Back returns to t
   await group(page, 'World');
   await panel(page, 'npcs');
   await page.getByRole('navigation').getByText('Forge', { exact: true }).first().click();
-  await page.getByRole('button', { name: 'Discard draft' }).click();
+  await page.getByRole('button', { name: 'Discard', exact: true }).click();
   await expect(page.locator('[role="tabpanel"]')).toHaveCount(0);
   await expect(form).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => window.history.state?.screens?.create?.n)).toBe(0);

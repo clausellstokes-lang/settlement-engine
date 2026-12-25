@@ -69,7 +69,8 @@ Your sign-in, so that you stay signed in.
 Your settings, such as your choices on usage and research, and the notices you have already seen.
 The time of your last visit and, without an account, how often you forged that day.
 Without an account, also a note that you have forged here before, and a code that makes what you forge from a sample settlement differ from what others get.
-Work you have not saved to an account, for up to 24 hours.
+Without an account, a settlement you have not saved, until you leave its page or close the tab.
+A settlement whose saving was interrupted, for up to 24 hours.
 Changes to your saved work that have not reached our server yet, until they do, even after you sign out.
 Your campaigns, which stay there after you sign out, until you clear this site’s data in your browser.
 A dossier you are buying without an account: for up to 24 hours before you pay, and once paid until you move on from the page you return to. The proof of purchase stays for 14 days.

@@ -50,7 +50,6 @@ import { VOICED_HEADER } from './howto/HandbookVoiced.jsx';
 import { doorClosed, DOOR } from '../lib/underDevelopment.js';
 import { purchasesOpen, surveyorButtonShown } from '../lib/launchGate.js';
 import { NEW_CAMPAIGN_SHOWN } from '../config/bookmarkLines.js';
-import { ANON_DRAFT_TTL_MS } from '../store/persistMerge.js';
 import { POWERS_PAGE_OPEN } from './townPages/powersPageOpen.js';
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
 // SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4): the page is composed in the site grammar on the wash
@@ -149,9 +148,6 @@ function Q({ children }) {
   return <>&ldquo;{children}&rdquo;</>;
 }
 
-/** The hours an unsaved, signed-out settlement is kept (the store's own figure). */
-const DRAFT_HOURS = ANON_DRAFT_TTL_MS / 3_600_000;
-
 export { GUIDE_CONTROLS } from './guideControls.js';
 
 // THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21): the whole text of the Guide, section by section, letter for
@@ -165,7 +161,7 @@ function QuickStart() {
         <Step>Open <Q>Forge</Q> and press <Q>Forge a settlement</Q>. Signed in, choose a size first: the button then reads <Q>Forge a town</Q>, or whatever size you chose.</Step>
         <Step>When the settlement opens, press <Q>Save to Library</Q> under <Q>Actions</Q>: beside the page or, on a smaller screen, under the list of pages.</Step>
       </ol>
-      <p>Without an account you forge {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, its conditions left to chance, and this browser keeps it for {DRAFT_HOURS} hours. The <Q>Sample settlements</Q> do not count.</p>
+      <p>Without an account you forge {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, its conditions left to chance, and it is kept only if you save it. The <Q>Sample settlements</Q> do not count.</p>
       <p>With an account you can forge one after another, but only what you save is kept: save a settlement before you leave its page.</p>
     </>
   );

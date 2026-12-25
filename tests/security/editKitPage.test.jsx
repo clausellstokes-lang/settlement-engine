@@ -107,4 +107,15 @@ describe('the leave guard', () => {
     expect(window.location.pathname).toBe('/');
     clearNew();
   });
+  it('where the newer guard is cleared, the one under it stands again, and each is told the address', () => {
+    const told = [];
+    const clearUnder = setLeaveGuard((_go, url) => { told.push(['under', url]); return false; });
+    const clearOver = setLeaveGuard((_go, url) => { told.push(['over', url]); return false; });
+    navigate('account');
+    clearOver();
+    navigate('gallery');
+    clearUnder();
+    expect(told).toEqual([['over', '/account'], ['under', '/gallery']]);
+    expect(window.location.pathname).toBe('/');
+  });
 });
