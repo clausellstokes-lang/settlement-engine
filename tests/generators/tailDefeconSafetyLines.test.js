@@ -39,7 +39,7 @@ const NOBODY_PAID = NO_WATCH_SMALL[2].split('. ')[0];
 /** [row, seed, the sentence that must NOT print, what prints instead (SILENT: the slot is silent by design)] */
 const GONE = [
   ['23466', 'r2r-village-79', 'the local guard sees to that', 'Visitors can walk anywhere at any hour, and there is little crime.'],
-  ['16568', 'r2r-hamlet-54', 'whoever controls their street', 'Residents protect themselves through their neighbours, or by paying whoever is strongest.'],
+  ['16568', 'r2r-hamlet-60', 'whoever controls their street', 'Residents protect themselves through their neighbours, or by paying whoever is strongest.'],
   ['07373', 'r2s-under_siege-town-3', 'Everyone comes and goes by the gates', 'The gates are shut against the siege, and the town watch holds them.'],
   ['07371', 'r2s-under_siege-city-1', 'Everyone comes and goes by the gates', 'The gates are shut against the siege, and the garrison and city watch hold them.'],
   ['20612', 'r2s-wartime-city-1', 'The garrison and city watch is well paid', 'The garrison and city watch are well paid, well equipped and patrol properly.'],
@@ -75,7 +75,7 @@ const LIVE = {
 /** [row, seed, a true sibling that must still print] */
 const KEEP = [
   ['23466', 'r2r-hamlet-11', 'and there is little crime; the '],
-  ['16568', 'r2r-city-9', 'whoever controls their street'],
+  ['16568', 'r2r-town-14', 'whoever controls their street'],
   ['07371', 'r2s-occupied-town-2', 'Everyone comes and goes by the gates'],
   ['20612', 'r2s-famine-town-1', 'The town watch is well paid and well equipped, but hunger is eroding the order it keeps.'], // TAIL-DISPLAY-CIVIC-3 V3, re-keyed by identity: the famine's twin
   ['20616', 'r2s-recently_betrayed-town-1', 'The town watch walks the usual rounds'],
@@ -101,7 +101,9 @@ const PREMISE = {
   'r2r-village-79': ['Very Safe, and no watch, garrison or militia stands', (s) => s.economicState.safetyProfile.safetyLabel === 'Very Safe' && !names(s).some((n) => /watch|garrison|militia/i.test(n))],
   'r2s-wartime-town-117': ["the alchemists' black market, and no wizard's tower", (s) => names(s).some((n) => /alchemist/i.test(n)) && !names(s).some((n) => /wizard/i.test(n))],
   'r2r-village-23': ['its one house of crime is a smuggling waypoint', (s) => s.institutions.filter((/** @type {any} */ i) => /crim/i.test(i.category)).map((/** @type {any} */ i) => i.name).join() === 'Smuggling waypoint'],
-  'r2r-city-9': ['Dangerous, and a city', (s) => s.economicState.safetyProfile.safetyLabel === 'Dangerous' && s.tier === 'city'],
+  // RE-KEYED 2026-12-25 (safety counts the houses of order, 1943778443): hamlet-54 -> 60, the lowest Dangerous hamlet; city-9 -> town-14, the lowest Dangerous place with
+  // streets (no city of 330 is Dangerous now)
+  'r2r-town-14': ['Dangerous, and a town', (s) => s.economicState.safetyProfile.safetyLabel === 'Dangerous' && s.tier === 'town'],
   'r2s-recently_betrayed-town-1': ['a town watch stands and no garrison', (s) => names(s).includes('Town watch') && !names(s).some((n) => /garrison/i.test(n))],
 };
 /** @type {Record<string, any>} */

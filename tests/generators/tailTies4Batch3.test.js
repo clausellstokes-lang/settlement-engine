@@ -29,8 +29,9 @@ const of = (/** @type {string} */ seed) => { if (!births.has(seed)) births.set(s
 /** every person's secret text in the town @param {string} seed @returns {string[]} */
 const secrets = (seed) => (of(seed).npcs || []).map((/** @type {any} */ n) => JSON.stringify(n.secret ?? ''));
 const OLD = 'shorting investments they publicly recommend', NOW = 'Bets against the ventures they talk their neighbours into';
+// RE-KEYED 2026-12-25 to the lowest of each family with this secret and no house of finance: r2r-hamlet-32 -> 11, r2r-town-17 -> 16
 /** [seed, why the old line was false there] */
-const NOT = [['r2r-hamlet-32', 'a hamlet with no house of finance'], ['r2r-town-17', 'no house of finance'], ['r2s-famine-metropolis-2', 'no house of finance']];
+const NOT = [['r2r-hamlet-11', 'a hamlet with no house of finance'], ['r2r-town-16', 'no house of finance'], ['r2s-famine-metropolis-2', 'no house of finance']];
 
 describe('TAIL-TIES-4 batch 3: a secret claims no investments the town has no house for (T21)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });

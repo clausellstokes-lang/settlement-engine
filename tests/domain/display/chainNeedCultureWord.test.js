@@ -42,7 +42,7 @@ describe('CL-2: the chain-need label follows the town\'s culture', () => {
       expect(chainServiceShown('cathedral repairs', { config: { culture } }), culture).toBe('temple repairs');
     }
     for (const culture of ['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek']) {
-      expect(chainServiceShown('cathedral repairs', { config: { culture } }), culture).toBe('temple repairs');
+      expect(chainServiceShown('cathedral repairs', { config: { culture } }), culture).toBe(culture === 'celtic' ? 'sanctuary repairs' : 'temple repairs'); // the Celtic row prints "Great sanctuary"
     }
     expect(chainServiceShown('cathedral repairs', {}), 'a record that names no culture').toBe('cathedral repairs');
     expect(chainServiceShown('cathedral repairs', { culturalIdentity: { key: 'steppe' } }), 'a config-stripped save').toBe('temple repairs');

@@ -76,7 +76,7 @@ describe('TAIL-TIES-3 batch 1', () => {
   });
 
   it('KEEP (a): a lesser trade house behind a leading one still reads its row', () => {
-    const s = town('r2r-town-2');
+    const s = town('r2r-town-4'); // RE-KEYED 2026-12-25: r2r-town-2 -> 4, the lowest whose craft-guild master heads a lesser house
     const guild = (s.npcs || []).find((/** @type {any} */ n) => n.title === 'the senior craft-guild master');
     // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the smaller house's calm row is pooled
     expect(memberOf('economy__stable__subordinate', guild.structuralPosition), String(guild.structuralPosition)).toBe(true);
@@ -91,7 +91,8 @@ describe('TAIL-TIES-3 batch 1', () => {
     // reads 'contested'), the lowest of its family of 200: r2r-hamlet-4; r2r-village-10, the lowest contested village that
     // also seats a faith card heading the first religious power (the faith's contested row below; village-1, the lowest
     // contested, seats none). Was r2r-village-48 and r2r-hamlet-32
-    const failures = collectSeedFailures(['r2s-plague_onset-thorp-1', 'r2r-village-47', 'r2r-hamlet-4', 'r2r-town-113'], (seed) => {
+    // RE-KEYED 2026-12-25, the lowest of each in the contested condition: plague_onset-thorp-1 -> 3, r2r-hamlet-4 -> 9, r2r-town-113 -> 31 (its crew's line too)
+    const failures = collectSeedFailures(['r2s-plague_onset-thorp-3', 'r2r-village-47', 'r2r-hamlet-9', 'r2r-town-31'], (seed) => {
       const printed = (town(seed).npcs || []).map((/** @type {any} */ n) => `${n.structuralPosition ?? ''} ${n.activeConstraint ?? ''} ${n.goal?.short ?? ''}`).join(' | ');
       for (const word of NOT) expectAbsentWithAnchor(printed, word, contestedWords(printed), seed); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the contested pools' own words
     });
@@ -100,7 +101,7 @@ describe('TAIL-TIES-3 batch 1', () => {
     // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same faith's card anew, one name alone (was Palnatoke Andersson)
     expect(memberOf('religious__contested__dominant', card('r2r-village-47', 'Sulhana son of Domba').structuralPosition), 'the faith\'s contested row').toBe(true); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the row is pooled
     // RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second lane met, N-96 (a)): the Greek-inspired row names the same card, npc_gambling_den, anew (was Nikesipolis Angelos)
-    expect(card('r2r-town-113', 'Binhild Kämmererin').structuralPosition).toBe("Heads the crew while those who keep order are busy with the doubts about the seat."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
+    expect(card('r2r-town-31', 'Talatu daughter of Danladi').structuralPosition).toBe("Heads the crew while those who keep order are busy with the doubts about the seat."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
   });
 
   it('INSTEAD (b): the contested seat-holder still holds the seat on the card, in the condition\'s words', () => {

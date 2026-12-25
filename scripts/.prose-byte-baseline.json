@@ -61,8 +61,8 @@
       "ceilingGzip": 108482
     },
     "src/data/dossierStateProse/economy.generated.js": {
-      "raw": 212475,
-      "gzip": 27074,
+      "raw": 212599,
+      "gzip": 27086,
       "ceilingRaw": 393810,
       "ceilingGzip": 87513
     },

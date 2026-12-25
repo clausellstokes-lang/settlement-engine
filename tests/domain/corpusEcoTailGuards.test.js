@@ -247,12 +247,13 @@ const GONE = [
   { seed: 'r2s-occupied-village-2', pool: MARKET_NO_GUILD, gone: memberRe(MARKET_NO_GUILD, 4), prints: 5, why: 'an occupation and a guild power: "with nobody\'s leave but the stall-keeper\'s" (C19; v4 + `no guild · no crisis: occupied`, the twin v5)' },
   // ── BATCH 8 (ruling C20: a lone food source is not "the whole" beside a farm house or a harvest income; no atom reads that gate, so the family is REWORDED to the twin's claim, "first") ──
   // RE-KEYED BY IDENTITY (BAR4-CORPUS-ECO, 2026-11-16): the same town and the same gone text; what prints instead is the own-plots twin v6 (the chair's FW1): v1-v3 now refuse `own plots`.
-  { seed: 'r2r-thorp-3', pool: 'DS-ECO-9::FOOD SOURCES: one source', gone: /and little else/, prints: 6, why: 'a farm house or a harvest income beside the one named source: "comes from its {good} and little else" (C20; v1 now "comes first of all from its {good}")' },
+  // RE-KEYED 2026-12-25 (the slips lanes reworded what a place eats from): thorp-3 -> thorp-9 and thorp-8 -> thorp-10, the lowest with a harvest income that print 6
+  { seed: 'r2r-thorp-9', pool: 'DS-ECO-9::FOOD SOURCES: one source', gone: /and little else/, prints: 6, why: 'a farm house or a harvest income beside the one named source: "comes from its {good} and little else" (C20; v1 now "comes first of all from its {good}")' },
   // RE-KEYED BY IDENTITY (BAR4-CORPUS-ECO, 2026-11-16): the same town and the same gone text; what prints instead is the own-plots twin v7.
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 7 -> 6, the cured words still not drawn
   { seed: 'r2r-thorp-9', pool: 'DS-ECO-9::FOOD SOURCES: one source', gone: /all goes back to the/, prints: 6, why: 'the same: "all goes back to the {good}" (C20; v2 now "its {good} comes first")' },
   // RE-KEYED BY IDENTITY (BAR4-CORPUS-ECO, 2026-11-16): the same town and the same gone text; what prints instead is the own-plots twin v6.
-  { seed: 'r2r-thorp-8', pool: 'DS-ECO-9::FOOD SOURCES: one source', gone: /little food of its own but/, prints: 6, why: 'the same: "has little food of its own but its {good}" (C20; v3 now "leans first on its {good}")' },
+  { seed: 'r2r-thorp-10', pool: 'DS-ECO-9::FOOD SOURCES: one source', gone: /little food of its own but/, prints: 6, why: 'the same: "has little food of its own but its {good}" (C20; v3 now "leans first on its {good}")' },
 ];
 /** @type {ReadonlyArray<KeepRow>} */
 const KEEP = [
@@ -289,7 +290,7 @@ const KEEP = [
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v2 no longer draws at r2s-wartime-metropolis-1; r2s-wartime-metropolis-4 is the first town of its case where it does
   { seed: 'r2s-wartime-metropolis-4', pool: 'DS-ECO-12::CRITICAL IMPORT: a house needs what the land lacks', keep: 2, text: /must come from elsewhere; when none comes, that work stands idle/, why: 'a metropolis at war' },
   // ── BATCH 2 · the declared lines still draw where their towns bear them; the reworded keep their stem ──
-  { seed: 'r2r-metropolis-7', pool: 'DS-GEN-13::WAREHOUSES', keep: 3, text: /fill after the harvest/, why: 'no famine' },
+  { seed: 'r2r-metropolis-1', pool: 'DS-GEN-13::WAREHOUSES', keep: 3, text: /fill after the harvest/, why: 'no famine' }, // RE-KEYED 2026-12-25: was metropolis-7, which no longer reaches the line; the lowest that draws it
   { seed: 'r2r-metropolis-58', pool: 'DS-GEN-17::ADMINISTERED', keep: 1, text: /keeps its own court and its own gaol/, why: 'no occupation' },
   // RE-KEYED (BAR5-FOOD, 2026-11-16, the chair's FD1: the rung and the `food` atom read the band the page prints): r2r-metropolis-58 prints Pressured, so its food is not secure on the page; r2r-metropolis-0 (Secure) draws v3.
   // RE-KEYED BY IDENTITY 2026-11-23 (THE FLIP, both birth laws lit; the file's door, probed on the 720 lit): r2r-metropolis-0 no longer reads DS-ECO-8::COMFORTABLE: moved to r2r-metropolis-9, the lowest metropolis where v3 draws (its food secure).

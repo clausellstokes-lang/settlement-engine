@@ -12,9 +12,12 @@
  * Pure: no randomness, no clock.
  */
 
+/** The verb of an event by its name: two are plural, the Plague Years and the Heresy Trials. @param {unknown} name @returns {'is'|'are'} */
+export const isOrAre = (name) => (/\b(?:Years|Trials)$/i.test(String(name)) ? 'are' : 'is');
+
 /** The character's lines that claim the shape, each with its event's name group. */
 export const CHARACTER_SHAPING_CLAIMS = Object.freeze([
-  /^The (?<ev>[A-Z][\w' -]+?) is why this place looks as it does/,
+  /^The (?<ev>[A-Z][\w' -]+?) (?:is|are) why this place looks as it does/,
   /^Everything before the (?<ev>[A-Z][\w' -]+?) is referred to as 'the old settlement'\. What exists now was built after/,
   /^The (?<ev>[A-Z][\w' -]+?) (?:changed everything here|left the buildings standing and changed everything else); the place was rebuilt afterwards/,
 ]);

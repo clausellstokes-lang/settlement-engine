@@ -173,8 +173,14 @@ function line(mount, rung) {
   return drawnAtMount(mount, rung)?.sentence ?? null;
 }
 
-/** The great house's line in the place's own word: a Celtic place's is a sanctuary. @param {string | null} said @param {any} town @returns {string | null} */
-const greatHouseLine = (said, town) => (said ? inWorshipWords(said, town) : said);
+/**
+ * The great house's line in the place's own word: a Celtic place's is a sanctuary. The settlement's name stands in the line and is no part
+ * of it: a place called "Temple Green" keeps its name. @param {string | null} said @param {any} town @returns {string | null}
+ */
+const greatHouseLine = (said, town) => {
+  const name = typeof town?.name === 'string' ? town.name.trim() : '';
+  return said && (name ? said.split(name).map((part) => inWorshipWords(part, town)).join(name) : inWorshipWords(said, town));
+};
 
 /**
  * THE PLACE'S TRIM (chair ruling T1-2, 2026-10-30, rubric R3/R4). The ground, market and

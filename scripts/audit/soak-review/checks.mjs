@@ -478,8 +478,8 @@ export function reviewSettlement(s, config, r) {
   }
 
   // ── X-49: the stores figure printed once, on the Economy tab
-  // RUNG2-F13: the held famine granary is the same stores row ("Stores: N months of grain that the hall will not open."). 2026-12-25: the row counts no granary.
-  const STORE = /\b(?:Stores: [^.]+ of grain(?: that the hall will not open|, and the [a-z]+ is eating into them)?|No granary; [^.]+ in (?:household stores|the larder))\./g;
+  // RUNG2-F13: the held famine granary is the same stores row ("Stores: N months of grain, kept back by the hall."). 2026-12-25: the row counts no granary.
+  const STORE = /\b(?:Stores: [^.]+ of grain(?:, kept back by the hall|, and the [a-z]+ is eating into them)?|No granary; [^.]+ in (?:household stores|the larder))\./g;
   const storeHits = Object.entries(r.tabs).flatMap(([tab, text]) => (text.match(STORE) || []).map((q) => [tab, q]));
   const record = s.economicState?.foodSecurity?.foodRecord;
   const stored = record ? Number(storesMonthsOf(s)) : NaN;
