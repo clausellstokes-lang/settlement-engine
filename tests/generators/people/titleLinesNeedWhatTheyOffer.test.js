@@ -132,7 +132,8 @@ describe('TAIL-POWERS batch 1 · the towns read: what each prints instead (birth
         "Has kept ore back from the tally, and sold it to a smelter elsewhere",
         "Covered up a cave-in that killed three men by sealing the gallery and reporting them as run off"
     ],
-    "r2s-politically_fractured-hamlet-0": [
+    // RE-KEYED 2026-12-25: hamlet-0 -> hamlet-23, why: a secret is asked whether it fits the person (slips/people); the next hamlet that would print the refused line without its declaration
+    "r2s-politically_fractured-hamlet-23": [
         "the master of the hunt",
         "Has been hunting on land that belongs to someone else and selling the game in the market",
         "Said that a hunter killed by a beast last season had gone off alone"

@@ -1,6 +1,6 @@
 /**
- * data/rumors/rumorLineDeclarations.js: THE RUMOUR LINES THAT SPEAK OF SOMEONE COMING OR GOING, or of someone whose work needs a water, a
- * gate or a bell, each with what it needs and the crises it is not told in: nobody carts goods in or passes through while a siege stands or a sickness keeps the place closed. Keyed by the line's id in
+ * data/rumors/rumorLineDeclarations.js: THE RUMOUR LINES THAT SPEAK OF SOMEONE COMING OR GOING, or of someone whose work needs a water, a gate or a bell,
+ * each with what it needs and the crises it is not told in: nobody carts goods in or passes through while a siege stands or a sickness keeps the place closed. Keyed by the line's id in
  * `rumorLines.js` (a generated file, so the declarations stand beside it). `domain/rumors/rumorWords.js` passes a refused line
  * over for the next of its pool; the line stays in the pool, so no keyed place moves.
  */

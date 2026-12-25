@@ -11,9 +11,7 @@
  * lookup — lives in lib/flagRegistry.js, which is first-paint-safe (it carries no
  * prose). This module is the LAZY sidecar: it re-exports that API verbatim and
  * adds the description prose plus the composed `FLAGS` object the dev flag panel
- * reads. Crash forensics imports getAllFlags from flagRegistry.js directly, so the
- * ~4.5 KB of descriptions below never reach the eager crash-forensics closure (the
- * registryProse idiom — see tests/build/vendorPdfLazy.test.js). Every existing
+ * reads (the registryProse idiom — see tests/build/vendorPdfLazy.test.js). Every existing
  * consumer imports `flag` / `useFlag` / `getAllFlags` / `setFlagOverride` from THIS
  * module unchanged.
  *

@@ -252,7 +252,7 @@ const HOOK_ASKS = Object.freeze([
   [/whole business|the business was only ever lent/, (c, f) => hasCustomers(c) && !holdsPost(c) && !f.rules(c) && !f.bornToIt(c)],
   [/^A business rival has offered|^They can prove that prices|^A new trader keeps|^A competitor has not noticed|^For years their bookkeeper|^A rival has hired away|^A lender has bought the note on their shop|^A family they put out of business|^For a month a rival|^A hand they took on|old customer's will|^Two of their oldest customers|^The child of a rival|^They were paid in false coin|^They hold a pledge|^The family of a customer|^Their best customer|^A customer paid them|^A regular customer/, (c, f) => hasCustomers(c) && !f.bornToIt(c) && !f.rules(c)],
   // a tower's or a school's strongroom, a front, a punishment
-  [/^Someone got past the ward on their vaults/, (c) => /\b(?:tower|academy|college|mages|guild|archmage|chancellor)\b/i.test(`${titleKeyOf(c)} ${text(c.institution?.key)}`)],
+  [/^Someone got past the ward on their vaults/, (c) => /\b(?:tower|academy|college|guild|chancellor)\b/i.test(`${titleKeyOf(c)} ${text(c.institution?.key)}`)],
   [/^A measurement they have taken|^Each time they measure|^An instrument they built/, (c) => !/^the scroll scribe$/.test(titleKeyOf(c))],
   [/one of their fronts by name/, (c) => isOfWork(c, 'gangs') || isOfWork(c, 'smuggling') || /network|guild.s master/.test(titleKeyOf(c))],
   [/^Someone they once punished/, (c, f) => isOfWork(c, 'law') || isOfWork(c, 'gaol') || isOfWork(c, 'ruling') || COMMANDS.test(titleKeyOf(c)) || f.rules(c)],

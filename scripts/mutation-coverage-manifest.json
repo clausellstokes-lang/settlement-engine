@@ -653,6 +653,10 @@
       "kind": "rationale",
       "rationale": "TRAIT CHOICES (2026-12-25): the list of the traits that do not go together (data/people/contraryTraits.js) against the forge's own two pools. Proved by hand: a word misspelt in the list and the pairs read one way alone each red this file."
     },
+    "tests/data/lordOfASmallPlace.test.js": {
+      "kind": "rationale",
+      "rationale": "THE LORD OF A SMALL PLACE (2026-12-25): the small words for a lord (data/faceHonorifics.js :: LORD_OF_A_SMALL_PLACE) laid beside the ladder of seats they are taken from. Proved by hand: one word of the table misspelt reds this file."
+    },
     "tests/data/traitWords.test.js": {
       "kind": "rationale",
       "rationale": "TRAIT CHOICES (2026-12-25): a trait's line read by its words (data/people/traitWords.js), and every rule that looks a trait up. Proved by hand: a line never split reds the whole file, and one reader (corruption.js) that takes the line whole reds the arm that names every reader."

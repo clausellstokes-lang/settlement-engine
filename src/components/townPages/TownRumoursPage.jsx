@@ -5,6 +5,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 import { townRumorsOf } from '../../domain/rumors/townRumors.js';
 import { townRumorWordsOf, readyRumoursOf } from '../../domain/rumors/rumorWords.js';
 import { rumourEditsOf, EDIT_RUMOURS, OWN_RUMOUR_PREFIX, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../../domain/rumors/rumourEdits.js';
@@ -201,29 +202,40 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
     if (working || !saveLive || hash.unfinished()) return;
     setWorking(true); setSaveFault(null); setRefused(null); const counted = tally.saving();
     let due = !!owed;
-    if (moved || recordOwed) {
-      // what is written is always what the page shows now, whatever an earlier refused Save had taken
-      const taken = await applyTownEditChange(get, set, { kind: EDIT_RUMOURS, rumours: next });
-      if (!taken.ok) { setWorking(false); setRefused({ code: taken.code, detail: taken.detail, of: JSON.stringify(next) }); return; }
-      const result = await saveTownEdit(get, set);
-      // from the moment the library's row holds the rumour no more, its showing is owed; a refused Save laid back leaves the row holding it
-      if (gone && noLongerHeld(rowNow()?.settlement, id)) { oweTakeBack(saveId); setOwed('take_back_failed'); due = true; }
-      if (!result.ok) { setRecordOwed(result.code === 'save_failed'); setWorking(false); setSaveFault(result.code); return; }
-      setRecordOwed(false); counted(!gone);
-    }
-    // A REMOVED RUMOUR'S SHOWING TAKEN OUT IN THE SAME SAVE (the chair's ruling Q2), or what an earlier save left owed (F2)
-    if (due) {
-      const back = await takeBackRemoved({ saveId, save: rowNow(), onRow: (overrides) => {
-        const [shown, still] = [rowNow()?.gallery_member_overrides, overrides].map(liftedRumorIdsOf);
-        get().updateSavedSettlement?.(saveId, { gallery_member_overrides: overrides });
-        const n = [...shown].filter((r) => !still.has(r)).length;
-        if (n) carriedAfter(get, saveId, { act: 'hide', of: 'eye', how: 'rumour', n });
-      } });
-      // the record is saved: the page begins again from it, says what is owed (`owedOf`), and Save is live for it
-      if (!back.ok) { onAgain(); return; }
-    }
-    clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) });
-    close();
+    /** The record holds what this page shows: what throws from here on makes nothing unsaved. */
+    let stands = false;
+    try {
+      if (moved || recordOwed) {
+        // what is written is always what the page shows now, whatever an earlier refused Save had taken
+        const taken = await applyTownEditChange(get, set, { kind: EDIT_RUMOURS, rumours: next });
+        if (!taken.ok) { setRefused({ code: taken.code, detail: taken.detail, of: JSON.stringify(next) }); return; }
+        const result = await saveTownEdit(get, set);
+        // from the moment the library's row holds the rumour no more, its showing is owed; a refused Save laid back leaves the row holding it
+        if (gone && noLongerHeld(rowNow()?.settlement, id)) { oweTakeBack(saveId); setOwed('take_back_failed'); due = true; }
+        if (!result.ok) { setRecordOwed(result.code === 'save_failed'); setSaveFault(result.code); return; }
+        stands = true;
+        setRecordOwed(false); counted(!gone);
+      }
+      stands = true;
+      // A REMOVED RUMOUR'S SHOWING TAKEN OUT IN THE SAME SAVE (the chair's ruling Q2), or what an earlier save left owed (F2)
+      if (due) {
+        const back = await takeBackRemoved({ saveId, save: rowNow(), onRow: (overrides) => {
+          const [shown, still] = [rowNow()?.gallery_member_overrides, overrides].map(liftedRumorIdsOf);
+          get().updateSavedSettlement?.(saveId, { gallery_member_overrides: overrides });
+          const n = [...shown].filter((r) => !still.has(r)).length;
+          if (n) carriedAfter(get, saveId, { act: 'hide', of: 'eye', how: 'rumour', n });
+        } });
+        // the record is saved: the page begins again from it, says what is owed (`owedOf`), and Save is live for it
+        if (!back.ok) { onAgain(); return; }
+      }
+      clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) });
+      close();
+    } catch (error) {
+      tellBroken('edit.page', error, base?._seed, stands ? ['after'] : []);
+      if (!stands) setSaveFault('save_failed');
+      else if (due) onAgain(); // as where the take-back is refused: the page begins again from the saved record and says what is owed
+      else { clearGuard.current(); close(); }
+    } finally { setWorking(false); }
   };
   const onCancel = () => { usedTool('town_page', 'cancel', { part: townPageCode(kind) }); if (moved) setAsking(() => close); else close(); };
 

@@ -54,7 +54,7 @@ const COUNCIL_KEEP = [
   ['r2r-village-4', 'to audit each other\'s accounts'], // RE-KEYED 2026-12-25: was r2r-village-45; the lowest r2r-village that prints it
 ];
 // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): r2r-city-7 -> r2r-city-1 and r2r-village-0 -> r2r-village-24, the lowest of each family with such a debt
-const DEBT_SEEDS = ['r2r-city-1', 'r2r-city-9', 'r2r-village-24'];
+const DEBT_SEEDS = ['r2r-city-1', 'r2r-city-3', 'r2r-village-24']; // r2r-city-9 -> r2r-city-3, the next r2r-city with such a debt: the ties are asked whether the two people can bear them (slips/people)
 
 describe('TAIL-TIES batch 1: the council lines need a ruling body (T1/T5); one state for the debt (T2)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });

@@ -3,6 +3,7 @@ import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import { beginTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
 import { townPageCode } from '../../lib/usageReasons.js';
@@ -63,13 +64,16 @@ export function useChangeActs({ kind, open, moved, working, ready, save, onClose
     if (saveOff) return;
     setSaving(true);
     setSaveFault(null);
-    const result = await save();
-    setSaving(false);
-    if (result.ok === false) { setSaveFault(result.code); return; }
-    clearGuard.current();
-    usedTool('town_page', 'save', { part: townPageCode(kind) });
-    closedRef.current = true;
-    onClose();
+    try {
+      const result = await save();
+      if (result.ok === false) { setSaveFault(result.code); return; }
+      clearGuard.current();
+      usedTool('town_page', 'save', { part: townPageCode(kind) });
+      closedRef.current = true;
+      onClose();
+    } catch (error) {
+      setSaveFault('save_failed'); tellBroken('edit.page', error, open.base?._seed);
+    } finally { setSaving(false); }
   };
   const onCancel = () => { usedTool('town_page', 'cancel', { part: townPageCode(kind) }); if (moved) setAsking(() => close); else close(); };
   const ask = asking ? {

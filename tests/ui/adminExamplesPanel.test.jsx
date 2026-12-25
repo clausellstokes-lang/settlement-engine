@@ -73,6 +73,6 @@ describe('the panel', () => {
     render(<AdminExamplesPanel />);
     await waitFor(() => expect(lines()).toHaveLength(3));
     fireEvent.click(button());
-    await waitFor(() => expect(lines()).toEqual(['Cnocby: in the Gallery, from another account', 'Mossgate: in the Gallery', 'Black Crag: in the Gallery']));
+    await waitFor(() => expect(lines()).toEqual(['Cnocby: another account holds its address', 'Mossgate: in the Gallery', 'Black Crag: in the Gallery']));
   });
 });

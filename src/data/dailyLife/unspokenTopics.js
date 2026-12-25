@@ -142,8 +142,8 @@ export const UNSPOKEN_TOPICS = Object.freeze({
   ]),
   'wound.popular_uprising': frozen([
     { id: 'W0', text: 'The common people argue in private over how hard to press those in charge.', needs: [] },
-    { id: 'W1', text: 'Nobody talks openly about the people\'s grievances against those in charge, least of all to strangers.', needs: [] },
-    { id: 'W2', text: 'The quarrel between the common people and those who rule them is not aired in public.', needs: [] },
+    { id: 'W1', text: 'Strangers are not told how bad things have become between the people and those in charge.', needs: [] },
+    { id: 'W2', text: 'Whether a household is for the people or for those in charge is not something to ask here.', needs: [] },
   ]),
   'wound.tyranny': frozen([
     { id: 'W0', text: 'People ask only behind closed doors whether one person is taking too much power.', needs: [] },

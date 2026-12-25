@@ -20,7 +20,7 @@
  *   admin       — Developer admin panel (elevated roles only)
  */
 import { sendForgeFromBar } from './lib/forgeFromBar.js'; import { useRoutePage } from './hooks/usePageCount.js';
-import { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react'; import { lazyAgain as lazy } from './lib/lazyAgain.js';
 import useIsMobile from './hooks/useIsMobile';
 import { PRESSED_FLOOR } from './design/proseScale.js';
 import useCustomContentCloudSync from './hooks/useCustomContentCloudSync.js';

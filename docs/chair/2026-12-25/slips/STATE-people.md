@@ -1,6 +1,6 @@
 # STATE: people, their ties, wants, secrets, hooks and rumours
 
-Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 5a4a0a8f3. The list is people.md beside this file.
+Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at d86fb4d2. The list is people.md beside this file.
 
 ## What stands
 
@@ -62,6 +62,9 @@ Tests set to the new truth, each with its reason on the line:
 - tests/generators/people/reflexiveSlot.test.js: the want of one who would serve the leaders of a power, as it is now said.
 - tests/lint/personMentionCase.walker.test.js: the "them" of sentence "never charges them for the answer" is classed by hand.
 - tests/domain/personRenameReachesSentences.test.js: the tie it renames says "envies ...'s friends" now, for nobody wants a post they could never hold.
+- tests/generators/people/titleLinesNeedWhatTheyOffer.test.js, tests/generators/powerVerbAgreement.test.js, tests/generators/tailNarrativeRows.test.js:
+  a secret is asked whether it fits the person, so one witness in each moved to another town of its family.
+- tests/generators/tailTiesBatch1.test.js: a tie is asked whether the two can bear it, so one witness of the old debt moved.
 
 The ledgers docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json and institutionDescVariants.INSTITUTION_DESC_VARIANTS.json
 hold the reworded lines letter for letter; no declaration in them moved. The compendium (generated) and the search say "Mentor and pupil"; the entry's address stands.
@@ -80,7 +83,7 @@ For the chair to close, the lane has not touched them:
   through linesThatFit.js. Until it is struck tests/lint/writerReach.walker.test.js stops as it loads.
 - tests/domain/storedTitleHonorific127.test.js: src/domain/people/linesThatFit.js reads `gender` twice (a beard on a woman's card; the title in the culture's words, handed to titleShownIn).
 - tests/lint/factLayers.walker.test.js: one reader more, src/domain/people/linesThatFit.js.
-- tests/lint/domainAnyCastBaseline.test.js: one file more, src/domain/people/linesThatFit.js. The counts of rumorWords.js, rumourEdits.js, personGrounds.js and roots.js moved with the six classes.
+- tests/lint/domainAnyCastBaseline.test.js: three files more, src/domain/people/linesThatFit.js, src/domain/dossier/hookNames.js and src/domain/editKit/ownWords.js. The counts of rumorWords.js, rumourEdits.js, personGrounds.js and roots.js moved with the six classes.
 - tests/lint/tuningRegister.walker.test.js: one named number more, POSTED_AT in src/domain/voices/roots.js, and the numbers of roots.js and bonds.js have one more dependent.
 - tests/lint/presumedThings.register.json and presumedThings.widened.register.json hold nine rows with nothing behind them now. Four are of
   lines said anew: the go-between of the hamlet (its new words want the row, for the same reason) and three on the brewer's taverns. Five are

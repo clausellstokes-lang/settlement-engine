@@ -6,7 +6,7 @@
  * NOTHING when `dm` is absent, so every other export is byte-identical. "Who hunts whom" is car 4's: no block yet.
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { Callout } from '../primitives/Callout.jsx';
+import { Callout } from '../primitives/Callout.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import { type, palette, pt, space } from '../theme.js';
 import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { WHO_RUNS_HEADS, agentWords, whoRunsShownOf } from '../../domain/display/whoRunsShown.js';
@@ -44,10 +44,10 @@ export function WhoRunsThisTown({ dm, settlement }) {
     <>
       <Callout tone="bad" title={`Who really runs this ${shown.tierNoun}`}>
         <Text style={{ ...rowStyle, color: palette.second }}>{CLERKS_INFERENCE}</Text>
-        <Text style={headStyle}>{WHO_RUNS_HEADS.hall}</Text>
+        <GroupHead><Text style={headStyle}>{WHO_RUNS_HEADS.hall}</Text></GroupHead>
         <Text style={rowStyle}>{`${shown.hall.label}. ${shown.hall.line}`}</Text>
 
-        {shown.answers.length > 0 && <Text style={headStyle}>{WHO_RUNS_HEADS.answers}</Text>}
+        {shown.answers.length > 0 && <GroupHead><Text style={headStyle}>{WHO_RUNS_HEADS.answers}</Text></GroupHead>}
         {shown.answers.map((g) => (
           <View key={g.guild}>
             <Text style={rowStyle}>{headed(g.guild, g.strength)}</Text>
@@ -62,12 +62,12 @@ export function WhoRunsThisTown({ dm, settlement }) {
           </View>
         ))}
 
-        {shown.fronts.length > 0 && <Text style={headStyle}>{WHO_RUNS_HEADS.fronts}</Text>}
+        {shown.fronts.length > 0 && <GroupHead><Text style={headStyle}>{WHO_RUNS_HEADS.fronts}</Text></GroupHead>}
         {shown.fronts.map((f) => (
           <Text key={f.id} style={rowStyle}>{`${institutionHouseLabelShownIn(f.house, /** @type {never} */ (settlement))} · ${f.name} · fronts for ${powerNameWithArticle(f.guild)}`}</Text>
         ))}
 
-        {shown.serves.length > 0 && <Text style={headStyle}>{WHO_RUNS_HEADS.serves}</Text>}
+        {shown.serves.length > 0 && <GroupHead><Text style={headStyle}>{WHO_RUNS_HEADS.serves}</Text></GroupHead>}
         {shown.serves.map((s) => (
           <View key={s.powerName} wrap={false}>
             <Text style={rowStyle}>{headed(s.powerName, s.strength)}</Text>

@@ -31,6 +31,7 @@ import { Overview } from '../../src/pdf/sections/Overview.jsx';
 import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
 import { Cover } from '../../src/pdf/sections/Cover.jsx';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
+import { economyDeskRead } from '../../src/components/new/economyDeskRead.js';
 import { gazetteerRows } from '../../src/components/map/heraldRegister.js';
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -153,12 +154,19 @@ describe('nothing new where there is nothing to say', () => {
     expect(registerLine(calm)).toBe(registerLine(old));
   });
 
-  test('a capped record saved before the second word existed prints no sentence, and differs from the capped birth by the sentence alone', () => {
+  // ROUND 1, wealth (2026-12-25), a changed truth: the header and the tile beneath the word read the ordinary standing where the record keeps it, so
+  // they part here too; they are set aside on both sides, and nothing else differs
+  const deskSaid = (/** @type {any} */ s) => { const d = economyDeskRead(s); return [d.prosperityHeader?.sentence, d.prosperityRung?.sentence].filter(Boolean).map((t) => plain(String(t))); };
+  const plain = (/** @type {string} */ text) => text.replace(/[\u2018\u2019]/g, "'");
+  const aside = (/** @type {string} */ text, /** @type {any} */ s) => deskSaid(s).reduce((t, line) => t.replace(line, ''), plain(text));
+
+  test('a capped record saved before the second word existed prints no sentence, and differs from the capped birth by the sentence and what reads it', () => {
     const old = withoutStanding(capped);
+    expect(deskSaid(old), 'anchored: the header or the tile does part').not.toEqual(deskSaid(capped));
     for (const which of /** @type {Array<keyof typeof SCREENS>} */ (Object.keys(SCREENS))) {
       const text = screenText(old, which);
       expect(text.includes(sentence), which).toBe(false);
-      expect(screenText(capped, which).replace(sentence, ''), which).toBe(text);
+      expect(aside(screenText(capped, which).replace(sentence, ''), capped), which).toBe(aside(text, old));
     }
     const before = pdfText(old);
     const after = pdfText(capped);
@@ -167,7 +175,7 @@ describe('nothing new where there is nothing to say', () => {
       // Re-keyed at the chair's ruling D(iii): on the PDF the sentence is led by its word (prosperityInCrisisLed).
       const led = prosperityInCrisisLed(sentence);
       expect(after[where].includes(led), `${where}: led by its word`).toBe(true);
-      expect(after[where].replace(`${led}\n`, '').replace(`\n${led}`, ''), where).toBe(before[where]);
+      expect(aside(after[where].replace(`${led}\n`, '').replace(`\n${led}`, ''), capped), where).toBe(aside(before[where], old));
     }
     expect(Object.values(journal(old)).join('\n').includes(sentence)).toBe(false);
     expect(registerLine(old)).toBe('A struggling town, at peace.');

@@ -194,6 +194,7 @@ async function defaultAccessToken() {
  *   getAccessToken?: () => Promise<string|null>,
  *   engineVersion?: string|null,
  *   signal?: any,
+ *   waitMs?: number,
  * }} RemoteOptions
  */
 
@@ -247,6 +248,38 @@ async function postEngine(body, { fetchImpl, url, getAccessToken = defaultAccess
 }
 
 /**
+ * How long one answer of the service is waited for, in milliseconds, where the caller names no limit of its own. The longest of real births
+ * measured on 2026-12-25 took 0.4 s to forge (a metropolis), and the platform ends a request of its own after 150 s: past a minute no answer is coming.
+ */
+export const ENGINE_WAIT_MS = 60_000;
+
+/**
+ * One request that is ended when no whole answer has come in time, and then counts as a service not reached (`late` marks it).
+ * @param {Record<string, unknown>} body
+ * @param {RemoteOptions & { url: string|null }} opts
+ * @param {number} [waitMs]
+ */
+async function postEngineWithin(body, opts, waitMs = opts.waitMs ?? ENGINE_WAIT_MS) {
+  const ended = new AbortController();
+  const leave = () => ended.abort();
+  if (opts.signal?.aborted) leave(); else opts.signal?.addEventListener?.('abort', leave);
+  /** @type {ReturnType<typeof setTimeout>|undefined} */
+  let timer;
+  const late = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(engineRemoteError('engine_unavailable', 'The engine service did not answer in time.', { late: true }));
+      ended.abort();
+    }, waitMs);
+  });
+  try {
+    return /** @type {Record<string, any>} */ (await Promise.race([postEngine(body, { ...opts, signal: ended.signal }), late]));
+  } finally {
+    clearTimeout(timer);
+    opts.signal?.removeEventListener?.('abort', leave);
+  }
+}
+
+/**
  * The `remote` transport: one generation request → the worker's result packet, from the
  * engine service.
  *
@@ -265,7 +298,7 @@ export async function runRemoteGeneration(request, opts = {}) {
       { inputs: unsupported, scope: payload?.contentRuntime?.contentProvenance?.scope ?? null });
   }
   const pin = opts.engineVersion ?? null;
-  const reply = await postEngine(
+  const reply = await postEngineWithin(
     { seed: payload.seed, config: payload.fullConfig, ...(pin ? { engineVersion: pin } : {}) },
     { ...opts, url: opts.url !== undefined ? opts.url : engineFunctionUrl('engine-generate') },
   );
@@ -306,7 +339,7 @@ export async function runRemoteDerive({ seed, config, pins }, opts = {}) {
       { inputs: ['seed'] });
   }
   const pin = opts.engineVersion ?? null;
-  const reply = await postEngine(
+  const reply = await postEngineWithin(
     { op: 'derive', seed, config, ...(pins === undefined ? {} : { pins }), ...(pin ? { engineVersion: pin } : {}) },
     { ...opts, url: opts.url !== undefined ? opts.url : engineFunctionUrl('engine-generate') },
   );
@@ -325,7 +358,7 @@ export async function runRemoteDerive({ seed, config, pins }, opts = {}) {
  */
 export async function fetchRemoteStepMeta(opts = {}) {
   const pin = opts.engineVersion ?? null;
-  const reply = await postEngine(
+  const reply = await postEngineWithin(
     { op: 'stepMeta', ...(pin ? { engineVersion: pin } : {}) },
     { ...opts, url: opts.url !== undefined ? opts.url : engineFunctionUrl('engine-generate') },
   );
@@ -359,7 +392,7 @@ export async function runRemoteRegenSection({ section, settlement, config, locks
       { inputs: ['section'] });
   }
   const pin = opts.engineVersion ?? null;
-  const reply = await postEngine(
+  const reply = await postEngineWithin(
     {
       op: 'regenSection', section, settlement, config,
       ...(locks == null ? {} : { locks }),
@@ -390,29 +423,6 @@ export const TOWN_CHANGE_WAIT_MS = 30_000;
 export const TOWN_CHANGE_REQUESTS = 25;
 
 /**
- * One request that is ended when no whole answer has come in time, and then counts as a service not reached.
- * @param {Record<string, unknown>} body
- * @param {RemoteOptions & { url: string|null }} opts
- * @param {number} waitMs
- */
-async function postEngineWithin(body, opts, waitMs) {
-  const ended = new AbortController();
-  /** @type {ReturnType<typeof setTimeout>|undefined} */
-  let timer;
-  const late = new Promise((_, reject) => {
-    timer = setTimeout(() => {
-      reject(engineRemoteError('engine_unavailable', 'The engine service did not answer in time.'));
-      ended.abort();
-    }, waitMs);
-  });
-  try {
-    return /** @type {Record<string, any>} */ (await Promise.race([postEngine(body, { ...opts, signal: ended.signal }), late]));
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/**
  * THE `townChange` OP (EDIT SERVICE, 2026-12-23): one change of a saved settlement that works it over, through the town editor's one
  * door on the server (`src/domain/townEdit/door.js :: applyTownChange`, from the engine bundle). `save` is what the door reads of the
  * saved row (`src/domain/townEdit/sentRow.js`). Resolves to the door's own answer, a refusal of the door among them; every failure to get
@@ -423,7 +433,7 @@ async function postEngineWithin(body, opts, waitMs) {
  * answer is whole.
  *
  * @param {{ save: Record<string, unknown>, change: Record<string, unknown> }} call
- * @param {RemoteOptions & { waitMs?: number }} [opts]
+ * @param {RemoteOptions} [opts]
  * @returns {Promise<{ ok: true, settlement: Record<string, any>, delta: any[], left: any[] } | { ok: false, code: string, detail?: unknown }>}
  */
 export async function runRemoteTownChange({ save, change }, opts = {}) {

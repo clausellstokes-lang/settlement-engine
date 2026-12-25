@@ -438,9 +438,11 @@ describe('the coal line: coal fires the forges only where a forge house stands',
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   const FORGE = /smith|forge|foundr|smelt|metal|armou?r|weapon/i;
   const born = (/** @type {string} */ seed) => generateSettlementPipeline(bornWith({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }, seed), null, { seed, customContent: {} });
-  test('r2r-thorp-2, r2r-village-9 and r2r-thorp-16 hold coal and no forge house, and no line says coal fires the forges', async () => {
+  // RE-KEYED 2026-12-25 (ROUND 1, wealth): were r2r-thorp-2, r2r-village-9 and r2r-thorp-16, which send no coal out, so nothing bears out their row; the three
+  // hamlets below do
+  test('r2r-hamlet-15, r2r-hamlet-103 and r2r-hamlet-138 hold coal and no forge house, and no line says coal fires the forges', async () => {
     const { LOCAL_COAL_LINE, LOCAL_COAL_SOLD_LINE } = await import('../../src/generators/economy/incomeLineSiblings.js');
-    expectNoSeedFailures(collectSeedFailures(['r2r-thorp-2', 'r2r-village-9', 'r2r-thorp-16'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['r2r-hamlet-15', 'r2r-hamlet-103', 'r2r-hamlet-138'], (seed) => {
       const s = born(seed);
       expect(s.institutions.filter((i) => FORGE.test(String(i.name))), `${seed}: anchored, no forge house`).toEqual([]);
       // UPKEEP-16 (the chair's ruling (o) re-ruled, candidate D): re-keyed BY IDENTITY, the same three towns, the cured row:

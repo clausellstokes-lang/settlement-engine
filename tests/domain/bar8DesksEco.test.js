@@ -127,7 +127,8 @@ function deskLine(/** @type {string} */ desk, /** @type {string} */ block, /** @
 
 /** [line, desk, block, pool, the cured vid, its twin's vid, readings where the premise holds, readings where it fails] */
 const DESK_LINES = /** @type {Array<[string, string, string, string, number, number, Record<string, unknown>, Record<string, unknown>]>} */ ([
-  ['12d · every essential is accounted for', 'economy', 'DS-ECO-8', 'POOR', 1, 5, bandMet('secure'), bandMet('pressured')],
+  // ROUND 1, wealth (2026-12-25): v1 ("and nothing more") asks for `nothing laid by` too
+  ['12d · every essential is accounted for', 'economy', 'DS-ECO-8', 'POOR', 1, 5, { ...bandMet('secure'), nothingLaidBy: true }, { ...bandMet('pressured'), nothingLaidBy: true }],
   // 2026-11-18 (BAR8-DESKS-2, ruling BR28 (5)): the twin v5's band is narrowed to Pressured alone, so the two rows that held v5
   // as the twin under `importDependent` and `deficit` move to the arm below (v1 and v5 are both refused there).
   ['11c · must come from elsewhere', 'economy', 'DS-ECO-12', 'CRITICAL IMPORT: a house needs what the land lacks', 2, 4, { criticalImportBroughtIn: true }, { criticalImportBroughtIn: false }],
@@ -144,7 +145,8 @@ describe('BAR8-DESKS-ECO · the desk lines: absent where the premise is false, t
     const { line, twin, admits } = deskLine('economy', 'DS-ECO-8', 'POOR', 1, 5);
     expect([line?.vid, twin?.vid, twin?.marks]).toEqual([1, 5, ['crisis: any', 'food: = pressured']]);
     const BANDS = ['famine', 'deficit', 'importDependent', 'pressured', 'secure', 'surplus'];
-    expect(BANDS.map((b) => [b, admits(line, over(bandMet(b))), admits(twin, over(bandMet(b)))])).toEqual([
+    const met = (/** @type {string} */ b) => over({ ...bandMet(b), nothingLaidBy: true }); // ROUND 1, wealth (2026-12-25): v1 asks for `nothing laid by` too
+    expect(BANDS.map((b) => [b, admits(line, met(b)), admits(twin, met(b))])).toEqual([
       ['famine', false, false], ['deficit', false, false], ['importDependent', false, false],
       ['pressured', false, true], ['secure', true, false], ['surplus', true, false],
     ]);
@@ -261,7 +263,8 @@ describe('BAR8-DESKS-2 · 15e: `trade at work: building`, read the same on every
       for (const [form, r] of /** @type {Array<[string, any]>} */ ([['record', s], ['public', toPublicSafe(structuredClone(s))], ['the share veil', projectShareVeil(toPublicSafe(structuredClone(s)), null)]])) {
         const f = factsOf(r);
         expect(f.tradeAtWork('building'), `${seed} (${form}): a building house at work`).toBe(building);
-        expect(admits(v3, f), `${seed} (${form}): v3`).toBe(!building);
+        // ROUND 1, wealth (2026-12-25): v3 is not said where a crisis has lowered the place (an occupied town here), so that fact is held still
+        expect(admits(v3, { ...f, hasInstitution: f.hasInstitution, loweredByCrisis: false }), `${seed} (${form}): v3`).toBe(!building);
       }
     }), 'the building towns and the towns with none');
   }, 240_000);

@@ -11,6 +11,10 @@ import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/doss
 import { isSaveActive } from '../../lib/saveAccess.js';
 import { partEntriesOf } from '../../store/lastChange.js';
 import { writtenOnce } from './writtenOnce.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
+
+/** @param {unknown} record */
+const seedOf = (record) => /** @type {{ _seed?: unknown } | null | undefined} */ (record)?._seed;
 
 /**
  * editKit/editKitState.js: THE STATE BEHIND EditKitContext ON THE MAKER'S OWN PAGE (EDIT KIT 1, units K1 and K2).
@@ -395,7 +399,8 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
         setHeld({ base: overrides, value: /** @type {object} */ (answer) });
         updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
         told(answer);
-      } catch {
+      } catch (e) {
+        tellBroken('edit.eye', e, seedOf(record));
         setHeld(laid ? { base: overrides, value: laid } : null); usedTool('eyes', 'failed', { part });
         setFailed({ address, act });
       }
@@ -423,7 +428,8 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
         } catch { /* the row reads No with every secret hidden, which is true */ }
       }
       told(answer, turned);
-    } catch {
+    } catch (e) {
+      tellBroken('edit.eye', e, seedOf(record));
       setHeld(null); usedTool('eyes', 'failed', { part });
       setFailed({ address, act });
     }
@@ -435,12 +441,12 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     if (!owner || !saveId || typeof address !== 'string') throw new Error('not the maker');
     // signed out: the site's own sign-in pop-up, no call; the page keeps its words (resolves to null, not a refusal)
     if (!signedIn) { onSignIn?.(); return null; }
-    const began = Date.now(); const list = await Promise.resolve(saveEdits(saveId, address, entries)).catch((/** @type {unknown} */ e) => { endedAction('save_changes', 'failed', { reason: sendReason(e) }); throw e; }); endedAction('save_changes', 'done', { ms: Date.now() - began });
+    const began = Date.now(); const list = await Promise.resolve(saveEdits(saveId, address, entries)).catch((/** @type {unknown} */ e) => { tellBroken('edit.words', e, seedOf(record)); endedAction('save_changes', 'failed', { reason: sendReason(e) }); throw e; }); endedAction('save_changes', 'done', { ms: Date.now() - began });
     updateSavedSettlement?.(saveId, { dossier_edits: list });
     // the words have landed: remembered for "Undo" (UNDO 1), what the part held before and what it holds now
     await Promise.resolve(onChanged?.({ road: 'part', address, before: partEntriesOf(edits, address), after: partEntriesOf(list, address) })).catch(() => {});
     return list;
-  }, [owner, signedIn, onSignIn, saveId, saveEdits, updateSavedSettlement, edits, onChanged]);
+  }, [owner, signedIn, onSignIn, saveId, saveEdits, updateSavedSettlement, edits, onChanged, record]);
 
   return useMemo(() => ({
     owner: !!owner,
