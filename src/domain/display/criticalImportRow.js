@@ -79,10 +79,14 @@ export const TERRAIN_ONLY_RE = /terrain cannot produce this locally$/;
  * DS-ECO-12's critical import (construction C6): ONE critical import with its reason, the
  * house-requires form first (the worklist's lead), then the terrain form. `{good}` is the
  * import's own key in bare-common form (a parenthesised gloss is refused), never the export bag.
+ * ROUND 1, wealth: A CLASS WORD IS NO GOOD. "luxury goods", "exotic goods" and "metals" stand first on a country's fixed list of wants, whatever the
+ * place lacks. Such a row gives way to the good its account of goods holds shortest, else to the next good of the list that a place needs; it speaks only where the
+ * record keeps no account.
  * @param {{critical?: unknown, reasons?: Record<string, unknown>|null}|null|undefined} imports
+ * @param {string|null} [shortest] `shortestGood.js :: shortestGoodOf`: null where the account holds none short, undefined where there is no account
  * @returns {{good: string, reason: string, institution: string|undefined}|null}
  */
-export function criticalImportRow(imports) {
+export function criticalImportRow(imports, shortest = undefined) {
   const critical = Array.isArray(imports?.critical) ? imports.critical : [];
   const rows = critical.map((item) => {
     const raw = text(item);
@@ -90,8 +94,15 @@ export function criticalImportRow(imports) {
     const house = REQUIRED_BY_RE.exec(reason);
     return { good: raw.includes('(') ? '' : bareCommonFill(raw) || '', reason, institution: house ? properFill(house[1]) : undefined };
   }).filter((row) => row.good && row.reason);
-  return rows.find((row) => row.institution) || rows.find((row) => TERRAIN_ONLY_RE.test(row.reason)) || null;
+  const lead = rows.find((row) => row.institution) || rows.find((row) => TERRAIN_ONLY_RE.test(row.reason)) || null;
+  if (!lead || lead.institution || shortest === undefined || !CLASS_WORD.test(lead.good)) return lead;
+  return shortest ? { ...lead, good: shortest } : rows.find((row) => TERRAIN_ONLY_RE.test(row.reason) && !CLASS_WORD.test(row.good) && !UNNEEDED.test(row.good)) || null;
 }
+
+/** The words of the fixed lists that name a class of goods and no good. */
+const CLASS_WORD = /^(?:luxury (?:goods|materials)|exotic goods|metals)$/i;
+/** Goods of the lists that a place can want and never needs: they do not take a class word's place. */
+const UNNEEDED = /^(?:spices|fine textiles)$/i;
 
 /**
  * A record label as it sits inside a sentence, where it is only a FILL (RULING 122-B-2 unit 4; 122-B-3 unit 4 (b)): a slash
