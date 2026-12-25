@@ -43,7 +43,11 @@ describe('ROUTES 4: DS-GEN-18\'s bought-in line names what the page\'s import li
     expect(listed(t)[0], 'the page\'s first import (non-vacuity)').toBe('incense and votive candles');
     expect(lineOf(t)).toBe(bought(4, { settlement: t.name, good: 'incense and votive candles' }));
     expect(lineOf(withEco(t, { primaryImports: [] }))).toBeNull();
-    const entrepot = lineOf(withEco(t, { primaryImports: [], isEntrepot: true }));
+    // an entrepôt is a place through which a ware passes (the one question, 2026-12-25): the stored mark alone makes none
+    expect(lineOf(withEco(t, { primaryImports: [], isEntrepot: true }))).toBeNull();
+    const furs = { needKey: 'trade_entrepot', chainId: 'furs_north', label: 'Furs', status: 'entrepot', entrepot: true, resource: null, processingInstitutions: ['Annual fair'], outputs: ['Furs and pelts'] };
+    const passes = { ...t, config: { ...t.config, tradeRouteAccess: 'crossroads' }, institutions: [...t.institutions, { name: 'Annual fair' }] };
+    const entrepot = lineOf(withEco(passes, { primaryImports: [], activeChains: [...t.economicState.activeChains, furs] }));
     expect(entrepot).toBe(bought(9, { settlement: t.name }));
     expectAbsentWithAnchor(String(entrepot), 'incense', t.name, 'the entrepôt\'s line over an empty list');
   }, 60000);
