@@ -192,7 +192,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   }
 
   // ── Toll revenue / gate tolls ──
-  const takesTolls = defenceHome.hasTollGate || hasInst('toll', 'customs', 'gate', 'bridge'); // a toll needs somebody to take it
+  const takesTolls = defenceHome.hasTollGate || hasInst('toll', 'customs', 'bridge'); // a toll needs somebody to take it
   if (!trulyIsolated && tradeRoute === 'crossroads' && takesTolls) {
     incomeBuild.push({
       source: 'Toll Revenue',
