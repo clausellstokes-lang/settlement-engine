@@ -90,7 +90,7 @@ export const SIEGE_ORDER_FRAME = Object.freeze({
   needs: Object.freeze([LAW_ANSWERS_ATOM]),
   /** @param {string} subject the writer's own subject @returns {string} */
   // the chair's read of 4275a997d (2026-11-17): the clause prints for a charter hall alone, so the twin presumes only the siege
-  twin: (subject) => `${subject} ${subject === 'Those holding the place' ? 'hold' : 'holds'} out, but order among the people has gone, and things get worse as the food runs down`,
+  twin: (subject) => `${subject} ${subject === 'Those holding the place' ? 'hold' : 'holds'} out, but order among the people has gone, and things get worse`,
 });
 
 /**
@@ -422,5 +422,5 @@ export function gatesAndTheWater(text, record) {
  * before it says how the food is going. Asked last, after the band's twin. The stored line stays as drawn. @param {string} text @returns {string}
  */
 const storesLeftToTheirHome = (text) => text
-  .replace(/ keeps? order, and more harshly as the food runs down/, (said) => said.replace('more harshly as the food runs down', 'harshly'))
+  .replace(/\bmore harshly as the food runs down/, 'harshly')
   .replace(/ as the food runs down/g, '');

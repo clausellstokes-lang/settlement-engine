@@ -24,7 +24,6 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { deriveDailyLife, fareBandOfRecord } from '../../src/domain/dailyLife.js';
 import { deriveAllThreatProfiles } from '../../src/domain/threatProfile.js';
-import { deriveCausalState } from '../../src/domain/causalState.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { deriveAllCapacities } from '../../src/domain/capacityModel.js'; // CLOSE-7 THE MIRROR: the profile the pools' `food production` atom reads
 import { defenceOf } from '../../src/domain/facts/defence.js';
@@ -112,7 +111,7 @@ function branchesOf(rec) {
   const wanting = deriveAllThreatProfiles(rec).some((t) => t.type === 'famine' || t.type === 'siege');
   const food = band === 'surplus' ? (wanting ? 'surplus.wanting' : 'surplus') : ['adequate', 'strained', 'critical'].includes(band) ? band : 'collapsed';
   const resent = [];
-  if (BAD.includes(deriveCausalState(rec).bands.public_legitimacy)) resent.push('legitimacy');
+  if (['Contested', 'Legitimacy Crisis'].includes(rec.powerStructure.publicLegitimacy.label)) resent.push('legitimacy'); // ROUND 2 (2026-12-25): the word that Power prints
   if (BAD.includes(band)) resent.push('food');
   if (factsOf(rec).uprising === true) resent.push('uprising');
   return { food, resent };
