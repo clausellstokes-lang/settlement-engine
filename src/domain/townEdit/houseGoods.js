@@ -24,7 +24,7 @@
  *      once from the record's settings and once from the changed settings, the two lists set back after the
  *      narratives step in both (`holdTradeLists`), and takes only the units the two workings differ on
  *      (houseWorking.js :: takeUnits), the arrival scene among them (the present, worked). The account of goods lets a
- *      ware that was taken off come in no more (supply/goodsTownInputs.js :: barredWares), so whoever needs it is short of
+ *      ware that was taken off come in no more (supply/goodsAccount.js :: sidesOf), so whoever needs it is short of
  *      it by the same rules as in a siege;
  *   3. moves the two lists line by line (`listsAfter`): a good taken off leaves, and with it a line of the exports the
  *      account no longer has anything of to sell, and an import that names nothing but wares that no longer come; nothing
@@ -47,7 +47,7 @@ import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent } from './houseWo
 import { unitLines } from './houseLines.js';
 import { heldSeatOf } from './heldSeat.js';
 import { asAtFirst, GOODS_WAS, linesBetween, withoutMemory, withTheWayBack } from './firstPlace.js';
-import { barredWares, namesOnly } from '../supply/goodsTownInputs.js';
+import { namesOnly, struckWares } from '../supply/goodsTownInputs.js';
 import { sameJson } from '../../kernel/sameJson.js';
 import { exactGoodId, GOOD_CATALOG } from '../region/goodsCatalog.js';
 import { goodsUniverse } from './goodFit.js'; import { tradeListsAsPrinted, tradeMarkOf } from '../display/tradeListDisplay.js';
@@ -264,7 +264,7 @@ function applyGood(spec, settlement, change, saved = settlement) {
   const offered = withLines(held, back);
   const first = workTown(settlement, roster, { holdTradeLists: moves ? held : true, holdSeat, reads: GOODS_PARTS });
   const second = workTown(changed, roster, { holdTradeLists: moves ? offered : true, holdSeat, reads: GOODS_PARTS });
-  const barred = new Set(barredWares(rec(changed.config)));
+  const barred = new Set(struckWares(rec(changed.config)).flat());
   const lists = moves ? listsAfter(held, offered, listsOf(first.economicState), listsOf(second.economicState), barred, { list: spec.list, key, add: spec.add }) : null;
   const { parts, units } = takeUnits(settlement, first, second, first, GOODS_PARTS);
 

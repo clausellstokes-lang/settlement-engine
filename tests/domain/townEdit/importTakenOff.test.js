@@ -1,13 +1,14 @@
 /**
  * tests/domain/townEdit/importTakenOff.test.js: AN IMPORT TAKEN OFF IS FELT. The maker takes a good off the imports and its ware no longer comes: whoever
  * works it is short of it or stopped, what was made of it costs three times as much or is sold no more, as in a siege; no line joins anywhere; and the good
- * put back gives the settlement as it was, letter for letter.
+ * put back gives the settlement as it was, letter for letter. An export taken off stays in the place, where what is over makes it cheaper.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { GOODS_TABLE } from '../../../src/data/goodsTable.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { goodsAccountOf, goodsBalanceOf, workGoods } from '../../../src/domain/supply/goodsAccount.js';
-import { barredWares, goodsPlanOf, goodsTownOf, namesOnly, WARES } from '../../../src/domain/supply/goodsTownInputs.js';
+import { goodsPlanOf, goodsTownOf, namesOnly, struckWares, WARES } from '../../../src/domain/supply/goodsTownInputs.js';
+import { PRICE_STEPS } from '../../../src/domain/display/priceWords.js';
 import { tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -133,7 +134,7 @@ describe('the ware and its line', () => {
   it('by road, by river, by sea, by magic and past the guards nothing of it comes, in calm times and in crises', () => {
     for (const crises of [[], ['under_siege'], ['wartime']]) for (const drawn of drawnTowns(30, { crises })) {
       for (const calm of [true, false]) {
-        const plan = goodsPlanOf({ ...drawn, barred: ['salt', 'bar_iron'] }, { calm });
+        const plan = { ...goodsPlanOf(drawn, { calm }), barred: new Set(['salt', 'bar_iron']) };
         const { goods } = workGoods(plan);
         const land = (w) => (plan.land[w] || 0) + plan.home[w] + (plan.makes[w] || 0);
         for (const w of ['salt', 'bar_iron']) expect(plan.store > 0 || (goods[w].brought === 0 && goods[w].bought === 0 && (land(w) > 0 || goods[w].there <= 1)), `${w} ${drawn.road} ${crises}`).toBe(true);
@@ -143,27 +144,57 @@ describe('the ware and its line', () => {
   it('a ware nobody here needs moves no price and no mark', () => {
     const quiet = drawnTowns(60).find((t) => goodsAccountOf(t).goods.ships.unknown);
     const before = goodsAccountOf(quiet);
-    const after = goodsAccountOf({ ...quiet, barred: ['ships'] });
+    const after = goodsAccountOf({ ...quiet, struck: [['ships']] });
     for (const w of WARES) expect([w, after.goods[w].step]).toEqual([w, before.goods[w].step]);
   });
   it('a place is never richer for it: what is counted in calm times for its prosperity', () => {
     for (const drawn of drawnTowns(60, { road: 'open' })) {
-      const bare = { ...drawn, barred: ['salt', 'bar_iron', 'timber', 'cloth'] };
+      const bare = { ...drawn, struck: [['salt'], ['bar_iron'], ['timber'], ['cloth']] };
       expect(goodsBalanceOf(bare).lacking).toBeGreaterThanOrEqual(goodsBalanceOf(drawn).lacking - 1e-9);
     }
   });
   it('no bar at all is the account as it always was', () => {
-    for (const drawn of drawnTowns(30)) expect(goodsAccountOf({ ...drawn, barred: [] }).goods).toEqual(goodsAccountOf(drawn).goods);
+    for (const drawn of drawnTowns(30)) expect(goodsAccountOf({ ...drawn, struck: [] }).goods).toEqual(goodsAccountOf(drawn).goods);
   });
+});
+
+describe('an export taken off is no longer carried away', () => {
+  const sold = (t) => { const { goods } = goodsAccountOf(t); return WARES.filter((w) => w !== 'grain' && goods[w].sold > 0); };
+  it('what is over stays here and makes it no dearer, often cheaper; none of it is sold, and nobody goes short for it', () => {
+    let cheaper = 0;
+    for (const drawn of drawnTowns(40, { road: 'open' })) {
+      const before = goodsAccountOf(drawn);
+      for (const w of sold(drawn).slice(0, 4)) {
+        const after = goodsAccountOf({ ...drawn, struck: [[w]] });
+        expect(after.goods[w].sold).toBe(0);
+        for (const v of WARES) expect(after.goods[v].price, `${w}: ${v}`).toBeLessThanOrEqual(before.goods[v].price + 1e-9);
+        for (const v of WARES) expect(after.goods[v].there, `${w}: ${v}`).toBeCloseTo(before.goods[v].there, 9);
+        if (after.goods[w].price < before.goods[w].price - 1e-9) cheaper += 1;
+      }
+    }
+    expect(cheaper).toBeGreaterThan(20);
+  });
+  it('what else its line names and the place buys comes on', () => {
+    const drawn = drawnTowns(60, { road: 'open' }).find((t) => sold(t).length && goodsAccountOf(t).goods.salt.bought > 0);
+    const after = goodsAccountOf({ ...drawn, struck: [[sold(drawn)[0], 'salt']] });
+    expect([after.goods.salt.bought > 0, after.goods.salt.cut]).toEqual([true, false]);
+  });
+  it('in a settlement: nothing of it costs more, no line joins, and put back it is as it was', () => {
+    for (const s of [village, town]) for (const label of s.economicState.primaryExports) {
+      const without = change(s, { kind: 'remove-export', label }).now;
+      for (const w of struckWares(without.config).flat()) expect(PRICE_STEPS.indexOf(priceOf(without, w)), `${label}: ${w}`).toBeLessThanOrEqual(PRICE_STEPS.indexOf(priceOf(s, w)));
+      expect([label, newRows(s, without), differences(s, change(without, { kind: 'add-export', label }).now)]).toEqual([label, [], []]);
+    }
+  }, 600_000);
 });
 
 describe('what a label names', () => {
   it('the wares of what was struck, less those the maker put on the imports; words that name none, and luxuries, bar nothing', () => {
-    expect(barredWares({ customTradeGoods: { removed: ['Salt'] } })).toEqual(['salt']);
-    expect(barredWares({ customTradeGoods: { removed: ['Salt'], imports: ['Salt'] } })).toEqual([]);
-    expect(barredWares({ customTradeGoods: { removed: ['Religious services', 'Luxury textiles and exotic goods'] } })).toEqual([]);
-    expect(barredWares({})).toEqual([]);
-    expect(goodsTownOf(village).barred).toEqual([]);
+    expect(struckWares({ customTradeGoods: { removed: ['Salt'] } })).toEqual([['salt']]);
+    expect(struckWares({ customTradeGoods: { removed: ['Salt'], imports: ['Salt'] } })).toEqual([]);
+    expect(struckWares({ customTradeGoods: { removed: ['Religious services', 'Luxury textiles and exotic goods'] } })).toEqual([]);
+    expect(struckWares({})).toEqual([]);
+    expect(goodsTownOf(village).struck).toEqual([]);
   });
   it('a line names only barred wares where each of its wares is one', () => {
     expect(namesOnly('Salt', new Set(['salt']))).toBe(true);

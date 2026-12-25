@@ -12,9 +12,11 @@
  * counts what he really takes, the plentiful ware first, and sets what is made, bought and sold. 3. What is there, raw to
  * finished: who gets what, what the road brings of the rest, and what it costs.
  *
- * A WARE THE MAKER TOOK OFF THE TRADE LISTS is brought by nothing (goodsTownInputs.js :: barredWares). What was made here of it and of nothing else is
+ * A WARE THE MAKER TOOK OFF THE TRADE LISTS is brought by nothing (goodsTownInputs.js :: struckWares). What was made here of it and of nothing else is
  * not quietly brought instead: such a ware comes from outside only as far as it came with every ware on the lists, for which the same plan is worked
  * once without the bar. So the want goes down the whole line, as in a siege, and only what the place itself still has of a ware makes it less than that.
+ * Where the line it left is one of the exports nobody carries the ware away any more: whatever is made or won here stays here, what is over makes it as
+ * cheap as where no road is open, and none of it counts as sold. What was bought of it comes on.
  *
  * A price is a multiple of the usual one and leaves this directory only as one of the seven steps (display/priceWords.js).
  *
@@ -101,6 +103,8 @@ export function workGoods(plan, { before, calm } = {}) {
   /** Whether nothing brings this ware, though something would bring another; the food record counts the grain. @param {string} w */
   const barred = (w) => w !== 'grain' && plan.barred?.has(w) === true && (open > 0 || plan.smuggled > 0);
   const road = open > 0;
+  /** Whether a road carries off what is over. @param {string} w */
+  const carried = (w) => road && !plan.stays?.has(w);
   /** What a ware of the middle place costs for the part of it that is usually bought. @param {string} w */
   const usualOf = (w) => 1 + NUM.usuallyBought * (plan.usual[w] || 0);
   /** The part of a gap that comes in from outside. @param {string} w */
@@ -247,7 +251,7 @@ export function workGoods(plan, { before, calm } = {}) {
     const over = W > NOTHING ? Math.max(0, here / W - 1) : made > NOTHING ? 1 : 0;
     const kept = GOODS_TABLE[w].crop === true && !plan.surplus; // no more of the harvest is sold than is left over
     let taken = { local, brought, over: kept ? 0 : over };
-    const plainly = priceOfWare(w, taken, usual, carriage, road);
+    const plainly = priceOfWare(w, taken, usual, carriage, carried(w));
     let price = plainly;
     const raised = price * (1 + dearer * ((made - (land[w] || 0)) / (here + brought * W || 1)));
     // Where a road is open nothing made here costs more than the same ware brought in.
@@ -272,10 +276,10 @@ export function workGoods(plan, { before, calm } = {}) {
     goods[w] = {
       wish: W, demand: D, made, home: home[w], local, brought, over: kept ? 0 : over, there, from: there > NOTHING ? outside / there : 0,
       sold: 0, bought: outside * D, lacking: (1 - met) * D, price: within(price), plain: within(price), step: stepOfPrice(within(price)), unknown: W <= NOTHING && made <= NOTHING, cut, part,
-      root, pushes: pushesOfWare(w, root, taken, { usual, carriage, road }, brings && brings.ware, input),
+      root, pushes: pushesOfWare(w, root, taken, { usual, carriage, road: carried(w) }, brings && brings.ware, input),
     };
   }
-  for (const w of WARES) if (w !== 'grain') goods[w].sold = GOODS_TABLE[w].crop && !plan.surplus ? 0 : left[w];
+  for (const w of WARES) if (w !== 'grain') goods[w].sold = plan.stays?.has(w) || (GOODS_TABLE[w].crop && !plan.surplus) ? 0 : left[w];
 
   /** @type {HouseLine[]} */
   const asks = [];
@@ -355,10 +359,22 @@ function workLeftovers(hands, lines, left) {
   return made;
 }
 
+/**
+ * What a place that struck lines off its trade lists gets no more, and what it sells no more. A line of which it has something to sell left the exports,
+ * and what it buys comes on; nothing of any other line is brought.
+ * @param {import('./goodsTownInputs.js').GoodsTown} town @returns {{ barred: Set<string>, stays: Set<string> }}
+ */
+function sidesOf(town) {
+  const { goods } = workGoods(goodsPlanOf(town, { calm: true }));
+  const struck = town.struck || [];
+  const sells = (/** @type {string[]} */ wares) => wares.some((w) => goods[w].sold > NOTHING);
+  return { barred: new Set(struck.filter((wares) => !sells(wares)).flat()), stays: new Set(struck.flat()) };
+}
+
 /** One of its two plans, its calm times or its crises. @param {import('./goodsTownInputs.js').GoodsTown} town @param {{ calm: boolean }} how @param {GoodsAccount} [calm] */
 function workedPlan(town, how, calm) {
   const plan = goodsPlanOf(town, how);
-  return town.barred?.length ? workGoods(plan, { before: workGoods({ ...plan, barred: undefined }), calm }) : workGoods(plan);
+  return town.struck?.length ? workGoods({ ...plan, ...sidesOf(town) }, { before: workGoods(plan), calm }) : workGoods(plan);
 }
 
 /**
