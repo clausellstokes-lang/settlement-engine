@@ -145,6 +145,19 @@ export function economyShowsMagic(record) {
 }
 
 /**
+ * HOW MUCH OF THE INCOME COMES BY MAGIC, as a share of one: the income rows whose own words name it (`economicState.incomeSources`).
+ * @param {unknown} record the settlement record
+ * @returns {number}
+ */
+export function incomeByMagicShare(record) {
+  const rows = /** @type {{ economicState?: { incomeSources?: unknown } | null } | null | undefined} */ (record)?.economicState?.incomeSources;
+  return (Array.isArray(rows) ? rows : []).reduce((sum, row) => {
+    const { source, percentage } = /** @type {{ source?: unknown, percentage?: unknown }} */ (row ?? {});
+    return typeof source === 'string' && MAGIC_ECONOMY.test(source) && Number(percentage) > 0 ? sum + Number(percentage) / 100 : sum;
+  }, 0);
+}
+
+/**
  * The arcane houses the economy's arcane-industry line names (UPKEEP-12 #115: the mages' guild's sentence only where a
  * guild or an academy of magic stands). TAIL-CLOSE-SRC-3: the list moved verbatim from `economy/economicState.js ::
  * arcaneIndustryLineOf` into the magic fact's home; a mages' guild is a house of magic, not a trade guild.

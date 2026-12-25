@@ -3591,7 +3591,7 @@ print nowhere). Description position: plain lines.
 
 **ARCANE: wizard's tower** {colour}
 1. `[street]` The wizard's tower at {settlement} is where the town turns when a threat is beyond its ordinary defences.
-2. `[ledger]` {settlement} relies on the wizard's tower against magic, and would lose that defence if the wizard left.
+2. `[ledger]` {settlement} relies on the wizard's tower for most of its defence against magic.
 
 **ARCANE: mages' guild** {colour}
 1. `[street]` The mages at {settlement} keep the town's wards and answer hostile spells.
@@ -3615,8 +3615,8 @@ print nowhere). Description position: plain lines.
 2. `[ledger]` {settlement}'s druids keep watch over the country around it and help to defend it, but they take no orders from the town.
 
 **ARCANE: practitioners** {colour}
-1. `[street]` Practitioners of the arcane at {settlement} are called on when the town is threatened.
-2. `[ledger]` {settlement} counts a few practitioners of the arcane among its defenders, though none of them is bound to stay.
+1. `[street]` When {settlement} is threatened, it calls on whoever works magic there.
+2. `[ledger]` Whoever works magic at {settlement} counts among its defenders, though nobody is bound to stay.
 
 ---
 
@@ -7524,7 +7524,7 @@ no compass word, no real-world place, no named analogy.*
 2. `[ledger · walls · no crisis: occupied]` {settlement} pays wages for its defence as well as keeping its walls.
 
 **`LETTERED`** {colour}
-1. `[visitor]` {settlement} supports trained practitioners of the Art, which few towns its size can afford.
+1. `[visitor · caster]` Magic is a trained trade at {settlement}, which few towns its size can afford.
 2. `[street]` There are people in {settlement} whose whole trade is knowing things, and the town has decided it can afford them.
 
 **`PROVISIONED`**

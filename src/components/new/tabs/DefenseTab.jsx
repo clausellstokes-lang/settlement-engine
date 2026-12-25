@@ -499,7 +499,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               // repeats a sentence the public-order paragraph above already printed (a slave
               // revolt's "Active armed conflict between revolt participants …") keeps its name
               // and the rest of its description; the sentence is said once, up there.
-              const desc = sentencesNotIn(organizedShown(churchLineShown(ct.desc, r)), orderOwn ? '' : safetyLine); // SOUTH ASIAN BUILD 1, U1
+              const desc = sentencesNotIn(crimeLineShown(ct.desc, r), orderOwn ? '' : safetyLine); // SOUTH ASIAN BUILD 1, U1
               const at = itemPartAddress('crimePattern', ct);
               const described = own(at, ['desc']) ? stands(at, ['desc']) : !!desc;
               return (
@@ -619,7 +619,7 @@ import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'
 /** A vulnerability's word as its entry prints it. @param {any} v */
 const violationWordOf = (v) => (v.severity==='error'||v.severity==='critical' ? 'Critical' : 'Warning');
 import { criminalHouseNameShown } from '../../../domain/display/criminalHouseNameShown.js'; // one house, one name: a listed operation under its house's printed name; at the END, so no cited line moves
-import { sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // the lines of a kind of crime, as the print says them too; at the END, so no cited line moves
+import { crimeLineShown, sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // the lines of a kind of crime, as the print says them too; at the END, so no cited line moves
 export { sentencesNotIn, wholeSentencesWithin } from '../../../domain/display/crimeKindsShown.js'; // moved to the leaf the print reads
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 

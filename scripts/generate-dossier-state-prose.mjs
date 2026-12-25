@@ -767,6 +767,10 @@ const WORD_CORRECTIONS = Object.freeze([
   { pool: 'DS-ECO-11 :: EXPLOITATION: partiallyExploited, nothing exported', vid: 1, from: '601db961035973a121ebc1f32c4cdca407caabd357796aac4abbd2875a08f0a4', to: 'e677c1413d5aa2e695395bd0c3f565ce96260c94d14355c255b14c2878ed09d6', ruling: 'SLIPS ECONOMY, the chair, 2026-12-25' },
   { pool: 'DS-GEN-18 :: BOUGHT-IN', vid: 5, from: 'cb676bfc1cb35cff8183fd09855ded54a76c12be037de0ca184a60db03f5651f', to: '3c443c4c6cddb9906f1f872a5ec3c6389d7076ad98e27126e9998d9cd9df0301', ruling: 'SLIPS ECONOMY, the chair, 2026-12-25' },
   { pool: 'DS-GEN-13 :: COMMERCE: a market, no guild', vid: 5, from: '25f59a14c5fd57561498db034a8171a8bc5cbeb66aaac0cd94d674d0522f8018', to: '64594affea4937b78b58e2a6712deed83c610bf2c24a8a41cb6a2ee38e845d32', ruling: 'SLIPS POWER, 2026-12-25: "the guilds are a power" stood where no guild does; the power is of those who make and sell' },
+  { pool: "DS-DEF-5 :: ARCANE: wizard's tower", vid: 2, from: '47c3c3596966d3bb6e6e7cba4715d6afc65f59f6b7ea053ace32f7c688b243f3', to: 'd26f096430fc63d9ec6e8b2d2936f3ecc98c9c49b747267ff86f5a5c1e8b230f', ruling: 'ROUND 1 magic (2026-12-25): one person at one house is one caster' },
+  { pool: 'DS-DEF-5 :: ARCANE: practitioners', vid: 1, from: '096c38fcf6472bf6930cfffe0c2ba8bbf1c09a2855254d8522f42282e29ceaaf', to: 'ae704a33a88b6353bf534bcdcca47de75f594f5d4c61fa8898c8058e45107834', ruling: 'ROUND 1 magic (2026-12-25): one person at one house is one caster' },
+  { pool: 'DS-DEF-5 :: ARCANE: practitioners', vid: 2, from: '0bf086c2ddcbcd801e0fae72004088d83b5d2b42dbcb67590d384eca2990d137', to: 'e961b05da25fe7905bf3c34f24027873ecc3f576c2687fa8e0ce4d9a79aa16a2', ruling: 'ROUND 1 magic (2026-12-25): one person at one house is one caster' },
+  { pool: 'DS-GEN-17 :: LETTERED', vid: 1, from: '4cc9d5a263929b9d00deaaef34f29e6e04595b6f66e46d2aaccaedb72b3460f7', to: '9605bbe81c496d01364d8957a6a331b2469bbbab7689c2f173f850b40ca86b72', ruling: 'ROUND 1 magic (2026-12-25): one person at one house is one caster' },
 ]);
 
 async function readNumberingBaseline() {

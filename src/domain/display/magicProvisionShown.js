@@ -12,9 +12,10 @@
  *
  * Pure: no randomness, no clock, no write.
  */
-import { defenceHoldsArcane, defenceHoldsDivine, defenceHoldsDruidic, economyShowsMagic, magicOf } from '../facts/magic.js';
+import { defenceHoldsArcane, defenceHoldsDivine, defenceHoldsDruidic, magicOf } from '../facts/magic.js';
+import { clergyWorkMagic, magicServes } from '../magicAtHand.js'; // the one reader of what magic does here
 import { MAGIC_NOTE_TRADITION } from '../facts/magicSource.js';
-import { chainNeedsMagic, deriveMagicReliance, foodMagicShare, FOOD_SUPPLY_DEPENDENT, magicPractitioners, practisingInstitutions } from '../magicReliance.js';
+import { chainNeedsMagic, deriveMagicReliance, foodMagicShare, FOOD_SUPPLY_DEPENDENT } from '../magicReliance.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js'; // BAR2-LABELS-4: the standing (ruin-filtered) magic bucket
 import { magicSourceOf } from '../facts/magicSource.js'; // BAR3-LABELS-2 L1c: the houses that supply the magic, one home
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // L1c: the live roster the supply names its houses from
@@ -231,8 +232,8 @@ export function foodAmongMagicDependents(record) {
 
 /**
  * THE RELIANCE READING THE PAGE PRINTS: the one reading (`magicReliance.js :: deriveMagicReliance`) never above what the
- * page shows magic doing (`magicDependentsShown`), by the reading's own rule: a dependent makes it relied upon, two
- * (or the top band) with a practitioner make it integral; with none, practitioners alone make it present. Never raises.
+ * page shows magic doing (`magicDependentsShown`), by the reading's own rule: a dependent makes it relied upon,
+ * and with a practitioner a dependence that weighs makes it integral; with none, practitioners alone make it present. Never raises.
  * @param {unknown} record the settlement record
  * @param {{ reading: string, practitioners: readonly unknown[] }} reliance the one reading
  * @returns {string} the reading
@@ -290,54 +291,30 @@ export function relianceDepth(record) {
  * @returns {unknown} the band the row prints
  */
 export function magicRoleBandShown(record, role, band) {
-  // BAR5-MAGIC (LAW 1 rule 1a; vetoable by the owner): "integral" is a dependence; under a reliance word that says nothing
-  // depends on magic (None, Present) the row prints the ladder's next word, "common" (r2s-religious_conversion-city-3:
+  // BAR5-MAGIC (LAW 1 rule 1a; vetoable by the owner): "integral" is a dependence; under a reliance word that says less
+  // the row prints the ladder's next word, "common" (r2s-religious_conversion-city-3:
   // "Economic role: integral" and "Infrastructure role: integral" under "Reliance on magic: Present"; 1 town of 1,080).
-  const shown = band === 'integral' && !['relied-upon', 'integral'].includes(relianceShownOf(record)) ? 'common' : band;
-  if (role === 'economic') return magicRoleHeld(record, role) ? economicRoleBandShown(record, shown) : 'absent';
-  if (shown !== 'absent' && !magicRoleHeld(record, role)) return 'absent';
-  return shown;
+  const shown = band === 'integral' && relianceShownOf(record) !== 'integral' ? 'common' : band;
+  if (!magicRoleHeld(record, role)) return 'absent';
+  const said = role === 'economic' ? economicRoleBandShown(record, shown) : shown;
+  return said === 'absent' ? 'occasional' : said; // what the record holds is never said to be absent
 }
 
 /**
- * WHETHER THE RECORD HOLDS ANYTHING OF A MAGIC ROLE (a role row prints "absent" only where it holds nothing of it):
- *   economic: the economy's own words (`economyShowsMagic`), a made magical service, a chain note the page prints, or
- *     food made by magic; military: a house of magic among the defences; medical: an active healing chain that needs
- *     magic, or a healing note the page prints; infrastructure: a note of arcane stone-shaping the page prints.
+ * WHETHER THE RECORD HOLDS ANYTHING OF A MAGIC ROLE (a role row prints "absent" only where it holds nothing of it): what the one
+ * reader finds in the houses, the services and the people (`magicAtHand.js :: magicServes`), or what the page itself prints beside a
+ * chain: a note of magic, a note of healing, a note of stone-shaping, or food made by magic.
  * @param {unknown} record the settlement record
  * @param {string} role 'economic' | 'military' | 'medical' | 'infrastructure'
  * @returns {boolean}
  */
 export function magicRoleHeld(record, role) {
+  if (magicServes(record, role)) return true;
   const notes = notesShown(record);
-  if (role === 'economic') return economyShowsMagic(record) || magicServiceMade(record) || notes.length > 0 || foodMagicShare(record) > 0 || arcaneWorkers(record).length > 0;
-  if (role === 'military') return magicAmongDefences(record);
-  if (role === 'medical') return activeChainsOf(record).some((c) => chainNeedsMagic(c) && /heal/i.test(String(c.chainId ?? '')))
-    || notes.some((n) => MEDICAL_NOTES.has(n)) || healingByMagicShown(record);
-  if (role === 'infrastructure') return notes.some((n) => WORKS_NOTES.has(n)) || practisingInstitutions(/** @type {never} */ (record)).some((i) => !healsAlone(i));
+  if (role === 'economic') return notes.length > 0 || foodMagicShare(record) > 0;
+  if (role === 'medical') return notes.some((n) => MEDICAL_NOTES.has(n));
+  if (role === 'infrastructure') return notes.some((n) => WORKS_NOTES.has(n));
   return false;
-}
-
-/** A healing row's own words that say it heals by magic. */
-const HEALS_BY_MAGIC = /\b(?:magic\w*|divine|spell\w*)\b/i;
-
-/**
- * BAR4-SERVICES S3 (C45429; the chair's direction of 2026-11-16; vetoable by the owner): A HEALING ROW THE SERVICES TAB
- * PRINTS THAT HEALS BY MAGIC IS THE MEDICAL ROLE HELD. "Medical role: absent" printed beside the priest's "Divine healing
- * magic for the sick and injured." in 33 towns of the census's 720 at 8aef8e7d4 (20 of the fresh 300): the role row reads
- * the healing chain and the notes, and not the healing the page itself offers. One settled reading: a row of the record's
- * healing services (`availableServices.healing`, not custom) whose own words name magic, the divine or a spell holds the role.
- * @param {unknown} record
- * @returns {boolean}
- */
-function healingByMagicShown(record) {
-  return healingRowsByMagic(record).length > 0;
-}
-/** Those rows themselves, for a reader that asks whose they are (SLIPS 47, 69). @param {unknown} record @returns {Array<{ institution?: unknown }>} */
-function healingRowsByMagic(record) {
-  const rows = /** @type {{ availableServices?: { healing?: unknown } }} */ (record ?? {}).availableServices?.healing;
-  return (Array.isArray(rows) ? rows : []).filter((r) => r && typeof r === 'object' && r.custom !== true && r.source !== 'custom'
-    && HEALS_BY_MAGIC.test(`${typeof r.name === 'string' ? r.name : ''} ${typeof r.desc === 'string' ? r.desc : ''}`));
 }
 
 /** The acceptance words a faith's own supply of magic qualifies (the scale's hostile end: `magicProfile.js`). */
@@ -359,26 +336,7 @@ export function religiousAcceptanceShown(record, word) {
   const supplying = new Set(magicSourceOf(record).houses);
   const religious = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))
     .some((inst) => supplying.has(String(/** @type {{ name?: unknown }} */ (inst).name ?? '')) && /** @type {{ category?: unknown }} */ (inst).category === 'Religious');
-  return religious || faithHealsByMagic(record) ? `${word} outside the faith’s own houses` : word;
-}
-
-// ── SLIPS (2026-12-25; docs/chair/2026-12-25/slips/defence.md 47, 68, 69) ──
-/** A healer's own house, or a house of the faith: its magic heals, and works no trade and no building. */
-const HEALING_ONLY = /heal|priest|temple|church|monaster|friary|cathedral|worship|shrine/i;
-/** @param {unknown} inst @returns {boolean} */
-const healsAlone = (inst) => HEALING_ONLY.test(String(/** @type {{ name?: unknown } | null} */ (inst)?.name ?? inst ?? ''));
-/** Those who practise and are no healers: the magic a trade could use (68). @param {unknown} record @returns {unknown[]} */
-const arcaneWorkers = (record) => magicPractitioners(/** @type {never} */ (record)).filter((p) => !healsAlone(p));
-
-/**
- * WHETHER THE FAITH'S OWN PEOPLE HEAL BY MAGIC HERE (47, 69): a healing row Services prints whose words name magic, the divine or a
- * spell, sold by a house of the faith on the live roster ("Priest (resident)": "Divine healing magic for the sick and injured.").
- * @param {unknown} record @returns {boolean}
- */
-function faithHealsByMagic(record) {
-  const faith = new Set(liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))
-    .filter((i) => /** @type {{ category?: unknown }} */ (i).category === 'Religious').map((i) => String(/** @type {{ name?: unknown }} */ (i).name ?? '')));
-  return healingRowsByMagic(record).some((r) => faith.has(String(r.institution ?? '')));
+  return religious || clergyWorkMagic(record) ? `${word} outside the faith’s own houses` : word;
 }
 
 /**
@@ -390,6 +348,6 @@ export function magicSpokenOfHere(record) {
   const r = /** @type {{ availableServices?: Record<string, unknown>, powerStructure?: { factions?: unknown } } | null | undefined} */ (record);
   const rows = Object.values(r?.availableServices || {}).flatMap((v) => (Array.isArray(v) ? v : []));
   const powers = Array.isArray(r?.powerStructure?.factions) ? r.powerStructure.factions : [];
-  return rows.some((x) => /\barcane\b|\bspell/i.test(String(x?.name ?? '')))
+  return rows.some((x) => /\barcane\b|\bspell|\bmagical\b|\benchantment\b/i.test(String(x?.name ?? '')))
     || powers.some((p) => ['magic', 'arcane'].includes(String(p?.category ?? '')));
 }

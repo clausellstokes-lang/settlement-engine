@@ -2,10 +2,10 @@
   "schema": "wiring-census/1",
   "stamp": {
     "files": {
-      "src/domain/display/stateProse/generalStateProse.js": "778418cb7eb37987f3f14863fda8b43dffcef24b2e3c6e91b60b5a8fd4bc7f25",
+      "src/domain/display/stateProse/generalStateProse.js": "e5f07200abcc9735b8b9f8dd18a8a1cced4aa6ed6752eb3780e96a2f5cd47a7e",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
       "src/domain/display/stateProse/economyStateProse.js": "5dd84403e69b5a4bee79535ee63ab4f16d9148dc6270da03bed33ac2b0e2ab65",
-      "src/domain/display/stateProse/defenseStateProse.js": "06b4a479508d2870f12b288803883008ae1ddaadebc059eb6e6070f7a2c80e2a",
+      "src/domain/display/stateProse/defenseStateProse.js": "27d46158e130699a99ba5c55ac7b374d997d776482c9fad28bd46973c13991e3",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
       "src/domain/display/stateProse/dossierMounts.js": "66dc430305a530d9ea275c83aec18acd3ba0a7512bc687363369144fbcbed1ad"
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1894
+    "producerIndexFiles": 1896
   },
   "totals": {
     "pools": 861,
@@ -32827,7 +32827,9 @@
         "twoSource": false
       },
       "declares": [],
-      "lineDeclares": {},
+      "lineDeclares": {
+        "caster": 1
+      },
       "undeclared": 0,
       "crisisScoped": false
     },
@@ -54749,6 +54751,8 @@
         "institution: mill": 3,
         "institution: smith": 22,
         "iron at hand": 1,
+        "magic at hand: ≥ plenty": 3,
+        "magic at hand: ≥ some": 1,
         "market": 12,
         "navigable": 6,
         "no crisis: hunger": 22,
@@ -55050,6 +55054,7 @@
       "lines": 1162,
       "declares": [],
       "lineDeclares": {
+        "caster": 6,
         "church": 2,
         "coast": 9,
         "colour": 714,
@@ -55063,10 +55068,10 @@
         "institution: docks": 6,
         "institution: smith": 6,
         "institution: tavern": 14,
-        "magic": 6,
         "market": 23,
         "mercenary": 10,
         "navigable": 8,
+        "no caster": 6,
         "no church": 2,
         "no church access": 2,
         "no coast": 4,
@@ -55077,7 +55082,6 @@
         "no institution: bank": 6,
         "no institution: docks": 6,
         "no institution: tavern": 4,
-        "no magic": 6,
         "no navigable": 6,
         "no need not brought in: silk": 4,
         "no need not brought in: spice": 4,

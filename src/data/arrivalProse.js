@@ -398,9 +398,9 @@ export const ARRIVAL_SENSES = Object.freeze([
       { text: () => 'A doorway off the lane is lit by an ordinary oil lamp.', twinOf: 'A lamp that burns without oil lights a doorway off the lane.', excludes: ['trade at work: arcane'] }, // BAR4-SCENES-2 (HW1): its twin; a twin keeps the slot and spends no redraw, so no other beat of the scene moves
     ],
     dominant: [
-      { text: (n) => `Magic is a trade in ${n} like any other: signs offer enchanting and identification by the hour.`, needs: ['enchanting', 'trade at work: arcane'] }, // BAR4-SCENES (kind A1; REVIEW-BAR-4 C2056): the signs want a house that offers it (the Services tab's rows)
+      { text: (n) => `Magic is a trade in ${n} like any other: signs offer enchanting and identification by the hour.`, needs: ['enchanting', 'trade at work: arcane', 'magic at hand: ≥ plenty'] }, // BAR4-SCENES (kind A1; REVIEW-BAR-4 C2056): the signs want a house that offers it (the Services tab's rows)
       { text: (n) => `No sign in ${n} offers enchanting by the hour. What magic is worked here is worked inside its own houses.`, twinOf: 'Magic is a trade in {name} like any other: signs offer enchanting and identification by the hour.', excludes: ['enchanting'] }, // BAR6-SCENES (LAW 9 rule 9e.quietly; REVIEW-WIDE-6 C32780): was "Nobody in X sells enchanting by the hour, and what magic is done here is done quietly", false beside an enchanting chain at work or a reliance the page prints Integral; reworded to claim neither, so it keeps the slot in every town its original refuses (VETOABLE wording) // BAR4-SCENES (A1): its twin where no house offers it
-      { text: () => 'So much spellwork is done here that the air prickles.', needs: ['trade at work: arcane'] }, // BAR4-SCENES-2 (HW1; kind A1's `house at work`)
+      { text: () => 'So much spellwork is done here that the air prickles.', needs: ['trade at work: arcane', 'magic at hand: ≥ plenty'] }, // BAR4-SCENES-2 (HW1; kind A1's `house at work`)
       { text: (n) => `Little spellwork is done in ${n} now. The stuff it takes is hard to get.`, twinOf: 'So much spellwork is done here that the air prickles.', excludes: ['trade at work: arcane'] }, // BAR4-SCENES-2 (HW1): its twin where every arcane house is short
       { text: () => 'Stalls sell reagents in stoppered jars to buyers who know what they want.', needs: ['trade at work: arcane'] },
       { text: () => 'The reagent stalls are half bare, and the few jars left are dear.', twinOf: 'Stalls sell reagents in stoppered jars to buyers who know what they want.', excludes: ['trade at work: arcane'] }, // BAR4-SCENES-2 (HW1): its twin; a twin keeps the slot and spends no redraw, so no other beat of the scene moves
@@ -408,8 +408,8 @@ export const ARRIVAL_SENSES = Object.freeze([
       // L2 (PAGE-2's lines, 2026-11-20): APPENDED. Each says that magic is worked here at all (the key's own fact, where magic is
       // real), not that its materials are at hand today: nothing to declare, no twin
       { text: () => 'Sigils are scratched into door frames here and there. Some of them work.', needs: ['trade at work: arcane'] },
-      { text: (n) => `People in ${n} walk round a chalked circle on the ground as if it were a puddle.`, needs: ['trade at work: arcane'] },
-      { text: (n) => `People in the lanes of ${n} talk about spells as plainly as about the weather.`, needs: ['trade at work: arcane'] },
+      { text: (n) => `People in ${n} walk round a chalked circle on the ground as if it were a puddle.`, needs: ['trade at work: arcane', 'magic at hand: ≥ some'] },
+      { text: (n) => `People in the lanes of ${n} talk about spells as plainly as about the weather.`, needs: ['trade at work: arcane', 'magic at hand: ≥ plenty'] },
     ] },
 ]);
 

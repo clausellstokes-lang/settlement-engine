@@ -2202,31 +2202,31 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, sea charts, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.", needs: Object.freeze(["coast"]) }),
     Object.freeze({ text: "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.", twinOf: "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, sea charts, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.", excludes: Object.freeze(["coast"]) }),
   ]),
-  // SAMPLE CURES S9 (2026-12-23): a weapon is warded only where magic is; elsewhere the outfitter's gear is told without it.
+  // SAMPLE CURES S9 (2026-12-23): a weapon is warded only where somebody works magic (`caster`); elsewhere the outfitter's gear is told without it.
   "Specialized adventuring gear. Warded weapons, silver weapons, etc.": Object.freeze([
-    Object.freeze({ text: "Specialized adventuring gear. Warded weapons, silver weapons, etc.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Specialized adventuring gear. Warded weapons, silver weapons, etc.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Specialized adventuring gear. Warded weapons, silver weapons, etc.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Specialized adventuring gear. Warded weapons, silver weapons, etc.", excludes: Object.freeze(["caster"]) }),
   ]),
   "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.": Object.freeze([
-    Object.freeze({ text: "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.", excludes: Object.freeze(["caster"]) }),
   ]),
   "Gear for those who go underground. Warded weapons, silver weapons, and such.": Object.freeze([
-    Object.freeze({ text: "Gear for those who go underground. Warded weapons, silver weapons, and such.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Gear for those who go underground. Warded weapons, silver weapons, and such.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Warded weapons, silver weapons, and such.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Gear for those who go underground. Warded weapons, silver weapons, and such.", excludes: Object.freeze(["caster"]) }),
   ]),
-  // COMPENDIUM TRUE (2026-12-25): where magic does not exist nothing compels the truth, so each of the three lines is told without it.
+  // COMPENDIUM TRUE (2026-12-25): where nobody here works magic nothing compels the truth, so each of the three lines is told without it.
   "Concentrated gaming houses. Play kept honest by compelled truth.": Object.freeze([
-    Object.freeze({ text: "Concentrated gaming houses. Play kept honest by compelled truth.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Concentrated gaming houses. Play kept honest by compelled truth.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Concentrated gaming houses. Play kept honest by compelled truth.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Concentrated gaming houses. Play kept honest by compelled truth.", excludes: Object.freeze(["caster"]) }),
   ]),
   "Gaming houses packed together, kept honest by compelled truth.": Object.freeze([
-    Object.freeze({ text: "Gaming houses packed together, kept honest by compelled truth.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Gaming houses packed together, kept honest by compelled truth.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Gaming houses packed together, kept honest by compelled truth.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Gaming houses packed together, kept honest by compelled truth.", excludes: Object.freeze(["caster"]) }),
   ]),
   "A great many gaming houses, with compelled truth to enforce fair play.": Object.freeze([
-    Object.freeze({ text: "A great many gaming houses, with compelled truth to enforce fair play.", needs: Object.freeze(["magic"]) }),
-    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "A great many gaming houses, with compelled truth to enforce fair play.", excludes: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "A great many gaming houses, with compelled truth to enforce fair play.", needs: Object.freeze(["caster"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "A great many gaming houses, with compelled truth to enforce fair play.", excludes: Object.freeze(["caster"]) }),
   ]),
 });
 

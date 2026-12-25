@@ -27,9 +27,10 @@
  *                  does not function at all: `magicWorksAt`).
  *   - present      someone practises; nothing depends on them.
  *   - relied-upon  something depends on magic.
- *   - integral     a practitioner AND a dependent, and the dependence is deep: two or more
- *                  dependents, or the world's top magic band. The slider alone never says
- *                  integral, and the siege/famine/plague flag never enters at all.
+ *   - integral     a practitioner AND a dependent, and the dependence weighs (`relianceWeighs`): a
+ *                  share of the food or of the income that would be missed, or the only healing here.
+ *                  Neither the number of dependents nor the slider says integral, and the
+ *                  siege/famine/plague flag never enters at all.
  *
  * Pure; tolerant of partial records; never throws.
  */
@@ -40,6 +41,7 @@ import { liveInstitutions } from './institutions/institutionRoster.js';
 import { nativeSemanticName } from './content/customContentSemanticAuthority.js';
 import { magicLedger } from './magicLedger.js';
 import { magicWorksAt } from './worldPulse/magicWorksAt.js';
+import { incomeByMagicShare } from './facts/magic.js';
 
 // The world's one "does magic work here" answer, re-exported beside the reading it gates so the
 // dossier view model reads both from one leaf.
@@ -162,18 +164,35 @@ export function isPractisingNpc(npc) {
   return textAssertsFunctionalMagic(withoutCrownTitles(`${str(person.role)} ${str(person.title)}`)); // a crown's title is no trade (GOVERNMENT ONE 7)
 }
 
+/** @param {unknown} name @returns {string} */
+const folded = (name) => str(name).toLowerCase().replace(/\u2019/g, "'").replace(/^the /, '');
+
 /**
- * The practitioner census: institutions by catalogue identity, people by role.
+ * THE PEOPLE WHO PRACTISE AND KEEP NO HOUSE OF MAGIC. One person at one house is one caster: whoever keeps a house the census
+ * already names (the card's own `institution.key`) is that house. A card without the link, on a record saved before it was kept, is
+ * the house that carries its work in its name ("Wizard", "Wizard's tower").
+ * @param {MagicRelianceSource | null | undefined} settlement
+ * @returns {Record<string, unknown>[]}
+ */
+export function practisingPeople(settlement) {
+  const houses = practisingInstitutions(settlement).map((inst) => folded(inst.name));
+  return (Array.isArray(settlement?.npcs) ? settlement.npcs : []).filter(isPractisingNpc).map(asRecord).filter((npc) => {
+    const place = asRecord(npc.institution);
+    if (place.kind) return !(place.kind === 'house' && houses.includes(folded(place.key)));
+    const work = folded(npc.role) || folded(npc.title);
+    return !(work && houses.some((name) => name === work || name.startsWith(`${work}'s `)));
+  });
+}
+
+/**
+ * The practitioner census: institutions by catalogue identity, then the people who keep none of them.
  * @param {MagicRelianceSource | null | undefined} settlement
  * @returns {string[]}
  */
 export function magicPractitioners(settlement) {
   const houses = practisingInstitutions(settlement)
     .map((inst) => str(inst.name) || 'an arcane institution');
-  const people = (Array.isArray(settlement?.npcs) ? settlement.npcs : [])
-    .filter(isPractisingNpc)
-    .map((npc) => str(asRecord(npc).name) || str(asRecord(npc).role) || 'a practitioner');
-  return [...houses, ...people];
+  return [...houses, ...practisingPeople(settlement).map((npc) => str(npc.name) || str(npc.role) || 'a practitioner')];
 }
 
 /**
@@ -224,6 +243,24 @@ export function magicDialAbsent(settlement) {
   return ledger.present && ledger.magicLevel === 'none' && practisingInstitutions(settlement).length === 0;
 }
 
+/** From what share of the food, or of the income, magic is more than one trade among others. */
+export const MAGIC_WEIGHS_FROM = 0.15;
+/** A house that tends the sick without magic. */
+const HEALS_WITHOUT_MAGIC = /hospital|infirmary|hospice|herbalist|apothecary|physician|barber|almshouse/i;
+
+/**
+ * WHETHER THE PLACE WOULD MISS ITS MAGIC: it makes `MAGIC_WEIGHS_FROM` of the food or of the income, or the healing here needs it and
+ * no house tends the sick without it. A count of the kinds of thing that lean on magic says nothing of how much they are.
+ * @param {MagicRelianceSource | null | undefined} settlement
+ * @returns {boolean}
+ */
+export function relianceWeighs(settlement) {
+  if (foodMagicShare(settlement) >= MAGIC_WEIGHS_FROM || incomeByMagicShare(settlement) >= MAGIC_WEIGHS_FROM) return true;
+  const chains = settlement?.economicState?.activeChains;
+  return (Array.isArray(chains) ? chains : []).some((c) => chainNeedsMagic(c) && /heal/i.test(str(asRecord(c).chainId)))
+    && !liveInstitutions(settlement).some((inst) => HEALS_WITHOUT_MAGIC.test(nativeSemanticName(inst)));
+}
+
 /**
  * THE ONE READING.
  * @param {MagicRelianceSource | null | undefined} settlement
@@ -236,11 +273,10 @@ export function deriveMagicReliance(settlement) {
   }
   const practitioners = magicPractitioners(settlement);
   const dependents = magicDependents(settlement);
-  const topBand = magicLedger(settlement).magicLevel === 'high';
   /** @type {MagicReliance['reading']} */
   let reading = 'none';
   if (dependents.length > 0) {
-    reading = practitioners.length > 0 && (dependents.length >= 2 || topBand) ? 'integral' : 'relied-upon';
+    reading = practitioners.length > 0 && relianceWeighs(settlement) ? 'integral' : 'relied-upon';
   } else if (practitioners.length > 0) {
     reading = 'present';
   }

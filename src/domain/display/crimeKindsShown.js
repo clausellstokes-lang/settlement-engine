@@ -7,6 +7,7 @@
  * architecture on carries no kinds, so none is said. Pure: no draw, no clock, no write.
  * @enforced-by tests/pdf/crimeSaidInPrint.test.jsx
  */
+import { crimeOfMagicLine } from '../crimeOfMagic.js';
 import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crimeKindShown, organizedShown } from './defenceWordsShown.js';
 import { orderByName } from './nameOrder.js';
@@ -48,6 +49,12 @@ export function wholeSentencesWithin(text, maxChars) {
 const chanceViolenceSaidNow = (desc) => (typeof desc === 'string'
   ? desc.replace(/^Petty theft, small frauds and chance violence (go on all the time, mostly the work of)/, 'Petty theft and small frauds $1') : desc);
 
+/**
+ * A crime's line as this settlement prints it, one reading for the page and the print.
+ * @param {unknown} desc the line as stored @param {unknown} settlement @returns {unknown}
+ */
+export const crimeLineShown = (desc, settlement) => organizedShown(churchLineShown(crimeOfMagicLine(chanceViolenceSaidNow(desc), settlement), /** @type {never} */ (settlement)));
+
 /** The longest a kind's lines run, in letters: whole sentences up to it. */
 const LINES_WITHIN = 200;
 
@@ -63,6 +70,6 @@ export function crimeKindsShown(settlement, orderLine) {
     ?.economicState?.safetyProfile?.crimeTypes;
   return orderByName((Array.isArray(kinds) ? kinds : []).filter((k) => k && typeof k === 'object').map((k) => ({
     type: crimeKindShown(k.type),
-    said: wholeSentencesWithin(sentencesNotIn(organizedShown(churchLineShown(chanceViolenceSaidNow(k.desc), /** @type {never} */ (settlement))), orderLine), LINES_WITHIN),
+    said: wholeSentencesWithin(sentencesNotIn(crimeLineShown(k.desc, settlement), orderLine), LINES_WITHIN),
   })), (k) => k.type);
 }
