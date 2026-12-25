@@ -54,9 +54,11 @@ async function measure({ root, each, lane }) {
 
     for (const audience of ['player', 'owner']) {
       // each row by the name the page prints and by the catalogue's own (a culture may call "Gladiator training" "Fighter training")
-      const rows = new Set([...Object.values(servicesShownOf(town, { audience })).flat(), ...townOffersOf(town, { audience })].map((s) => String(s?.name ?? s).toLowerCase()));
+      const offers = [...Object.values(servicesShownOf(town, { audience })).flat(), ...townOffersOf(town, { audience })];
+      const rows = new Set(offers.map((s) => String(s?.name ?? s).toLowerCase()));
       const sold = (label) => Object.entries(OFFER_FAMILIES).filter(([, f]) => f.labels.some((l) => l.toLowerCase() === label.toLowerCase()))
-        .some(([key, f]) => [...f.services, ...DERIVED_OFFERS.filter((d) => d.family === key).map((d) => d.name)].some((s) => rows.has(s.toLowerCase())));
+        .some(([key, f]) => [...f.services, ...DERIVED_OFFERS.filter((d) => d.family === key).map((d) => d.name)].some((s) => rows.has(s.toLowerCase()))
+          || Object.entries(f.at ?? {}).some(([house, names]) => offers.some((o) => o.institution === house && names.includes(o.name))));
       const seen = [...tradeListsAsPrinted(town, { audience }).exports.map(bare)];
       for (const chain of chains) seen.push(...crisis.chainOutputsOnCard(chain, town, { audience }).slice(0, 3));
       for (const svc of eco.institutionalServices ?? []) seen.push(...(crisis.serviceOutputsOnCard ? crisis.serviceOutputsOnCard(svc, town, { audience }).slice(0, 3) : [svc.output].filter(Boolean)));
@@ -69,7 +71,7 @@ async function measure({ root, each, lane }) {
       const house = ['own', 'substitute'].includes(chainCarrierOf(chain, town).kind);
       const ground = chain.resourceKey && (town.config?.nearbyResources ?? []).includes(chain.resourceKey);
       const maker = row && row.makes.some((h) => live.has(h.toLowerCase()));
-      const bought = maker && [...lists.arriving, ...lists.imports].some((g) => row.bought.some((key) => SUPPLY_GOODS[key].names.some((n) => n.toLowerCase() === bare(g).toLowerCase())));
+      const bought = maker && [...lists.arriving, ...lists.imports].some((g) => [...row.bought.flatMap((key) => SUPPLY_GOODS[key].names), ...(row.from?.goods ?? [])].some((n) => n.toLowerCase() === bare(g).toLowerCase()));
       // any chain of any ground: its own, a stand-in, bought in (by the trade lists' own words), or carried through
       const known = [...lists.arriving, ...lists.imports].map((g) => bare(g).toLowerCase());
       const wants = [chain.resource, ...(RESOURCE_DATA[chain.resourceKey]?.commodities ?? [])].map((w) => String(w ?? '').replace(/_/g, ' ').toLowerCase()).filter(Boolean);
@@ -83,6 +85,7 @@ async function measure({ root, each, lane }) {
       if (!crisis.chainOutputsOnCard(chain, town, { audience: 'player' }).length) add('6. cards with no line of what they make', chain.chainId);
     }
     if (page) for (const chain of eco.activeChains) if (!chains.some((c) => c.chainId === chain.chainId && c.needKey === chain.needKey)) add('5. chains left off the page', chain.chainId);
+    for (const good of [...lists.exports, ...eco.primaryExports]) if (outputKindOf(good.replace(/(?:\s*\((?:transit|naval route only|taxed by occupation)\))+$/, '')) === null) add('8. export names in neither kind', bare(good));
     for (const good of lists.exports.filter((g) => /\(transit\)/.test(g))) add('4. exports with the transit mark', bare(good));
     if ((lists.needed ?? []).length && !neededNamesOf(lists.needed).length) add('7. "Needed, and not brought in" with nothing behind it in the raw list', page ? 'not printed' : 'printed');
   }

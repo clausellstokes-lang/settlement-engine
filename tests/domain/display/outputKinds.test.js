@@ -8,6 +8,9 @@ import { RESOURCE_DATA } from '../../../src/data/resourceData.js';
 import { OFFER_FAMILIES, outputKindOf } from '../../../src/data/townOffers.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { PASSING_TRADE } from '../../../src/data/passingTrade.js';
+import { CARRIED_KINDS, SUPPLY_GOODS } from '../../../src/data/supplyGoods.js';
+import { GOODS_MODIFIERS_BY_TIER } from '../../../src/data/tradeGoodsData.js';
+import { offerFamiliesOfService } from '../../../src/domain/display/townOffers.js';
 
 const chains = Object.values(SUPPLY_CHAIN_NEEDS).flatMap((need) => need.chains);
 
@@ -19,6 +22,26 @@ describe('two kinds of output', () => {
     ]);
     expect(names.size).toBeGreaterThan(200);
     expect([...names].filter((name) => outputKindOf(name) === null).sort()).toEqual([]);
+  });
+
+  it('sorts every good of the goods catalogue and every good the maker may choose before the forging', () => {
+    const names = [
+      ...Object.values(SUPPLY_GOODS).filter((g) => CARRIED_KINDS.includes(g.kind)).map((g) => g.name),
+      ...Object.values(GOODS_MODIFIERS_BY_TIER).flatMap((tier) => Object.keys(tier)),
+    ];
+    expect(names.length).toBeGreaterThan(200);
+    expect([...new Set(names)].filter((name) => outputKindOf(name) === null)).toEqual([]);
+    for (const name of ['Boots', 'Tallow', 'Grapes', 'Rare spices and dyes']) expect(outputKindOf(name), name).toBe('ware');
+  });
+
+  it('reads a row that sells more at one institution than its name says at that institution alone', () => {
+    expect(offerFamiliesOfService('Lodging', 'Coaching inn')).toEqual(['lodging', 'meals', 'stabling', 'hospitality']);
+    expect(offerFamiliesOfService('Lodging', "Travelers' inn")).toEqual(['lodging']);
+    expect(offerFamiliesOfService('Lodging')).toEqual(['lodging']);
+    for (const [key, family] of Object.entries(OFFER_FAMILIES)) for (const [house, names] of Object.entries(family.at ?? {})) {
+      const menu = Object.entries(INSTITUTION_SERVICES).find(([name]) => name.toLowerCase() === house.toLowerCase())?.[1] ?? {};
+      for (const name of names) expect(Object.keys(menu), `${key}: ${house}`).toContain(name);
+    }
   });
 
   it('sorts the ones the order names as it names them', () => {

@@ -13,7 +13,7 @@
  *
  * @enforced-by tests/domain/display/chainsOnPage.test.js
  */
-import { chainStandingOf } from './tradeListDisplay.js';
+import { chainStandingOf, passingWaresShown } from './tradeListDisplay.js';
 import { chainCarrierOf, passingTradeOf } from '../facts/chainCarrier.js';
 import { PASSING_TRADE } from '../../data/passingTrade.js';
 
@@ -34,7 +34,7 @@ function onPage(chain, town) {
   if (standing === 'passes') {
     const passing = passingTradeOf(chain, town);
     // a ware on its way through is held up by nothing the place lacks: only a crisis stops it, and the crisis is read apart
-    return passing ? { ...chain, status: 'entrepot', supply: undefined, upstreamNote: null, processingInstitutions: [...passing.houses], outputs: [...passing.wares], passes: true } : null;
+    return passing ? { ...chain, status: 'entrepot', supply: undefined, upstreamNote: null, processingInstitutions: [...passing.houses], outputs: passingWaresShown(chain, town), passes: true } : null;
   }
   const ware = Object.prototype.hasOwnProperty.call(PASSING_TRADE, String(chain.chainId)); // a ware the forge drew as not passing says entrepot: false
   if ((chain.entrepot !== true && !ware) || !AT_WORK.has(String(chain.status)) || ['own', 'substitute'].includes(chainCarrierOf(chain, town).kind)) return chain;

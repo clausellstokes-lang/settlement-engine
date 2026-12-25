@@ -74,7 +74,10 @@ export function makersGoodsOf(record) {
   const s = /** @type {{ tier?: unknown, config?: { customTradeGoods?: Record<string, unknown> | null, _goodsToggles?: Record<string, { allow?: unknown, force?: unknown } | null> | null } | null }} */ (record && typeof record === 'object' ? record : {});
   const own = s.config?.customTradeGoods ?? {}, toggles = s.config?._goodsToggles ?? {};
   const names = (/** @type {unknown} */ list) => (Array.isArray(list) ? list : []).map((x) => String(x).replace(/(?:\s*\([^)]*\))+$/, '').trim().toLowerCase());
-  const removed = names(own.removed), added = [...names(own.exports), ...names(own.transit)].filter((good) => !removed.includes(good));
+  // a good put back under its plain name, where what was taken off was its passage, is put back
+  const struck = (Array.isArray(own.removed) ? own.removed : []).map((x) => String(x).trim().toLowerCase());
+  const back = (Array.isArray(own.exports) ? own.exports : []).map((x) => String(x).trim().toLowerCase()).filter((label) => !struck.includes(label) && struck.includes(`${label} (transit)`));
+  const removed = names(own.removed).filter((good) => !back.includes(good)), added = [...names(own.exports), ...names(own.transit)].filter((good) => !removed.includes(good));
   const edited = new Set([...added, ...removed]); // an edit of the settlement comes after the choices it was forged with
   for (const name of new Set(Object.keys(toggles).map((key) => /_good_(.+)$/.exec(key)?.[1] ?? '').filter(Boolean))) {
     if (edited.has(name.toLowerCase())) continue;
@@ -96,7 +99,7 @@ const isTheGood = (good, ware) => ware.toLowerCase().includes(good) || (supplyGo
  * @returns {{ wares: ReadonlyArray<string>, houses: ReadonlyArray<string> } | null}
  */
 export function passingTradeOf(chain, record) {
-  const c = /** @type {{ chainId?: unknown, entrepot?: unknown, resourceKey?: unknown, outputs?: unknown } | null} */ (chain && typeof chain === 'object' ? chain : null);
+  const c = /** @type {{ chainId?: unknown, entrepot?: unknown, resourceKey?: unknown, } | null} */ (chain && typeof chain === 'object' ? chain : null);
   if (!c || c.entrepot !== true || !['transit', 'none'].includes(chainCarrierOf(c, record).kind)) return null;
   const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown } | null, economicState?: { tradeAccess?: unknown } | null }} */ (record && typeof record === 'object' ? record : {});
   if (typeof c.resourceKey === 'string' && Array.isArray(s.config?.nearbyResources) && s.config.nearbyResources.map(String).includes(c.resourceKey)) return null;
@@ -105,7 +108,6 @@ export function passingTradeOf(chain, record) {
   if (houses.length === 0) return null;
   const { removed } = makersGoodsOf(record);
   const struck = (/** @type {unknown} */ name) => removed.some((good) => isTheGood(good, String(name)));
-  if ((Array.isArray(c.outputs) ? c.outputs : []).some(struck)) return null;
   const wares = PASSING_TRADE[id].wares.filter((ware) => !struck(ware));
   return wares.length > 0 ? { wares, houses: houses.map((h) => String(h.name ?? '')) } : null;
 }
