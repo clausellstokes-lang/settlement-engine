@@ -22,11 +22,9 @@ lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b
 4. The first page weighs 39 bytes more (22 when packed), about the length of the late file's name, which the built site lists so that it can fetch it. The lines are not in it.
 5. tests/lint/priceLines: four spoken lines are allowed there singly, each with its reason (three remarks of the merchants on prices, and "yes, dear").
 6. Whoever changes who hears the voices (the `audience` in OutputContainer.jsx) opens or closes these rows with it; nothing here has to follow.
-7. Where no house of worship stands, these cells have no line of their own left, for every line in them names the house of the faithful. The chooser then takes the same cell without the
-   tie, and after it what the speaker says of any power that counts for more, or for less. One line more in each, without the house, would mend it:
-   - artisans: religion we.more.none
-   - crime: religion we.less.rivals
-   - religion: merchants none.less.rivals; artisans we.less.friends; military they.more.friends; crime they.more.rivals; elders they.less.none; crisis.mass_migration (both of its lines)
+7. Answered: where no house of worship stands, eight cells had no line of their own left, for every line in them named the house of the faithful. The chair wrote one line more in each
+   (artisans of religion, we.more.none; crime of religion, we.less.rivals; religion of merchants, none.less.rivals, of artisans, we.less.friends, of military, they.more.friends, of crime,
+   they.more.rivals, of elders, they.less.none; religion, crisis.mass_migration), so 3466 lines stand.
 8. The faithful's graves, benches and candles were left as they are: people are buried, sit and light a candle where no house stands. If you see it otherwise, it is one word list in
    src/domain/display/powerSaysNeeds.js.
 
@@ -61,15 +59,15 @@ lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b
 2. "Their own place": the label of the line a power says of itself, there too.
 3. "The thorpe", "The hamlet", "The village", "The town", "The city": the label of the line about the settlement, there too.
 4. "Could contend, bound to the Artisans": in the seat's list and in the power's row; the name is the ruler's.
-5. The 3458 lines of src/data/powerSays/: 3389 written on their own lane, 69 by the chair after the second reader.
+5. The 3466 lines of src/data/powerSays/: 3389 written on their own lane, 77 by the chair after the second reader.
 
 ## The proof
 
-- The files: 3458 lines, each once; every cell that can be asked holds one and none stands that is never asked; 4 to 24 words, a full stop or a question mark, no slot but {place}, no
+- The files: 3466 lines, each once; every cell that can be asked holds one and none stands that is never asked; 4 to 24 words, a full stop or a question mark, no slot but {place}, no
   exclamation mark, long dash, figure or curly mark, and no name of a power, house, god or office.
 - 300 forged settlements of six sizes, over the real lines and a stand-in: every power has its rows, no sentence twice on a page, none that a conflict, a tie or a description
   says there, nothing written into the record, and the same choice on a copy shared with its secrets.
-- All 3458 lines are searched for what a small place may lack. None names a hall, a gate, a town wall, a market square, a watch house, a guild, a bridge, a harbour, an inn or a mill.
+- All 3466 lines are searched for what a small place may lack. None names a hall, a gate, a town wall, a market square, a watch house, a guild, a bridge, a harbour, an inn or a mill.
   Nineteen cells hold lines that name streets; two of them were cells a small place could draw.
 - 90 forged thorpes, hamlets and villages: no line names the house of the faithful where none stands, none names streets, every row has its words, nothing is said twice; and where a
   house stands those lines are still drawn.
