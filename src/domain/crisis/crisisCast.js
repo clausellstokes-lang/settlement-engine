@@ -42,7 +42,7 @@ import { nativeSemanticName } from '../content/customContentSemanticAuthority.js
 import { firstRankMembershipOf, membersByRank, membershipsOf, powerOrderOf } from '../people/membership.js';
 import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
 import { isSeatVacant } from '../people/seatKeeper.js'; // ROUND THREE item 4: the empty seat's one home
-import { namesBlocsAnew } from '../seat/blocRows.js'; import { powerOfRow } from '../seat/majorPowers.js'; import { migrationDirectionOf } from './migrationDirection.js';
+import { blocLeansOn, namesBlocsAnew } from '../seat/blocRows.js'; import { powerOfRow } from '../seat/majorPowers.js'; import { migrationDirectionOf } from './migrationDirection.js';
 import { asThePoolsSpell } from '../display/poolSpelling.js'; import { basePowerNameAtBirth, bornNameOf } from '../../data/basePowerNames.js'; import { raisedByCrisis } from '../../data/blocNames.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
 // ── The tuning (the owner's dials; docs/DESIGN_CRISIS_TAB.md "Open for the owner's veto") ──
@@ -351,17 +351,17 @@ export const RAISED_BY_CRISIS = /** @type {ReadonlyArray<readonly [kind: string,
  * sentence stands only where it is so of the power: the chapters are the artisans' alone, the war's pastoral work needs somebody of the
  * clergy; the newcomers threaten the merchants' hold on the trades too, and a war needs the faith without a priest.
  */
-const TOUCHED_BY_KIND = /** @type {Readonly<Record<string, { powers: string, reason: keyof typeof STAKE_REASONS }>>} */ (Object.freeze({ mass_migration: { powers: 'merchants artisans', reason: 'guildsThreatened' }, wartime: { powers: 'religion', reason: 'warNeedsIt' } }));
-/** The power of the grid a row is, by any name it had; a second group of an older law (no `of`) is of the kind whose place it contests. @param {CastFaction & { of?: unknown, contestsNiche?: unknown }} f */
-const gridPowerOfRow = (f) => powerOfRow({ ...f, faction: basePowerNameAtBirth(f.contestsNiche && !f.of ? String(f.contestsNiche) : factionName(f)) });
+const TOUCHED_BY_KIND = /** @type {Readonly<Record<string, { powers: string, reason: keyof typeof STAKE_REASONS }>>} */ (Object.freeze({ mass_migration: { powers: 'merchants artisans merchant craft', reason: 'guildsThreatened' }, wartime: { powers: 'religion religious', reason: 'warNeedsIt' } }));
+/** The kind of a power: the grid's, by any name it had; in a place born before the governments a second group is of the kind it leans on. @param {CastFaction} f @param {CastSettlement} s */
+const kindTouched = (f, s) => powerOfRow({ ...f, faction: basePowerNameAtBirth(factionName(f)) }) ?? (namesBlocsAnew(s) ? null : blocLeansOn(f));
 
 /**
  * The stake reason the crisis's own record gives a power it raised, wrote into or touches by its kind, or null. A migration of people who
- * leave (`entry.direction`) brings no newcomers. @param {string} kind @param {CastFaction} f @param {boolean} isGov @param {CastEntry} [entry] @returns {string | null}
+ * leave (`entry.direction`) brings no newcomers. @param {string} kind @param {CastFaction} f @param {boolean} isGov @param {CastEntry | undefined} entry @param {CastSettlement} s @returns {string | null}
  */
-function raisedReasonOf(kind, f, isGov, entry) {
+function raisedReasonOf(kind, f, isGov, entry, s) {
   const touched = isGov || (kind === 'mass_migration' && migrationDirectionOf(entry) === 'exodus') ? null : TOUCHED_BY_KIND[kind];
-  if (touched?.powers.split(' ').includes(String(gridPowerOfRow(f)))) return STAKE_REASONS[touched.reason];
+  if (touched?.powers.split(' ').includes(String(kindTouched(f, s)))) return STAKE_REASONS[touched.reason];
   const desc = typeof (/** @type {{ desc?: unknown }} */ (f)).desc === 'string' ? asThePoolsSpell(String((/** @type {{ desc?: unknown }} */ (f)).desc)) : '';
   const row = RAISED_BY_CRISIS.find(([k, text, , how]) => k === kind
     && (how === 'opens' ? desc.startsWith(text) : desc.includes(text) && !isGov && factionArchetype(f) !== A.CRIMINAL));
@@ -700,7 +700,7 @@ export function deriveStakes(s, kind, entry) {
     else if (gains) stake = { factionId: name, stake: 'gains', reason: gains };
     else if (loses) stake = { factionId: name, stake: 'loses', reason: STAKE_REASONS.loses };
     else if (losesSeat) stake = { factionId: name, stake: 'loses', reason: STAKE_REASONS.losesSeat };
-    else stake = { factionId: name, stake: 'split', reason: /** @type {Record<string, string>} */ (RAISED_TO_LEAD)[kind] === bornNameOf(name) ? STAKE_REASONS.leadsRevolt : (raisedReasonOf(kind, f, isGov, entry) || STAKE_REASONS.untouched) };
+    else stake = { factionId: name, stake: 'split', reason: /** @type {Record<string, string>} */ (RAISED_TO_LEAD)[kind] === bornNameOf(name) ? STAKE_REASONS.leadsRevolt : (raisedReasonOf(kind, f, isGov, entry, s) || STAKE_REASONS.untouched) };
     return stake;
   });
 }
