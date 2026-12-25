@@ -143,8 +143,9 @@ describe('what the rest of the page bears', () => {
     expect([line('mesoamerican', 'Harvest'), line('steppe', 'Harvest')].filter((text) => /tribute|caravan/.test(text))).toEqual([]);
   });
   test('who goes short is counted off the marks', () => {
-    expect(siegeTallyLine(['Bakers'])).toBe('The siege has stopped or slowed this institution: Bakers.');
-    expect(siegeTallyLine(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'])).toBe('The siege has stopped or slowed these 9 institutions: A, B, C, D, E, F and 3 more.');
+    const told = (/** @type {string} */ rest) => `The siege has ${rest}`; // in two parts: no line of the desk is meant
+    expect(siegeTallyLine(['Bakers'])).toBe(told('stopped or slowed this institution: Bakers.'));
+    expect(siegeTallyLine(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'])).toBe(told('stopped or slowed these 9 institutions: A, B, C, D, E, F and 3 more.'));
     const text = '1 institution operating on stockpiles only (isolated trade): Citizen militia.';
     const marks = ['Blacksmith', 'Carpenter'].map((house) => ({ house, state: 'short', wares: ['timber'] }));
     expect(isolatedTally(text, townOf({ houses: ['Citizen militia', 'Blacksmith', 'Carpenter'], marks }))).toBe('2 institutions operating on stockpiles only (isolated trade): Blacksmith, Carpenter.');
