@@ -127,12 +127,16 @@ const readsOf = (s) => [
   s?.powerStructure?.criminalCaptureState, s?.powerStructure?.publicLegitimacy, s?.isolationSupport,
 ];
 
-/** The names that stood before and stand no more: a line that says one of them by its words is not said again. @param {Rec} before @param {Rec} s @returns {(value: any) => boolean} */
+/** The names that stood before and stand no more: a line that says one of them by its words, or a want aimed at a power that left the list, is not said again. @param {Rec} before @param {Rec} s @returns {(value: any) => boolean} */
 function namesNobody(before, s) {
   const namesOf = (/** @type {Rec} */ r) => [...list(r?.npcs).map((p) => p.name), ...list(r?.institutions).flatMap((i) => [i.name, houseFill(i.name)]), ...list(r?.powerStructure?.factions).map((f) => f.faction)].filter(Boolean).map(String);
   const now = new Set(namesOf(s));
   const gone = namesOf(before).filter((name) => !now.has(name)).map((name) => name.toLowerCase());
-  return (value) => { const line = text(value?.line).toLowerCase(); return !!line && gone.some((name) => line.includes(name)); };
+  const powers = new Set(list(s?.powerStructure?.factions).map((f) => String(f.faction)));
+  return (value) => {
+    const [line, aim] = [text(value?.line).toLowerCase(), value?.intent?.target];
+    return (aim?.kind === 'power' && !powers.has(String(aim.id))) || (!!line && gone.some((name) => line.includes(name)));
+  };
 }
 
 /** What the page of a person chose in this step, and the parts of that person it moved. @param {Rec | null} change @returns {{ id: string, part: string | null } | null} */
@@ -180,6 +184,8 @@ export function linesToday(before, after, { change = null } = {}) {
         const key = `${part} ${id}`;
         if (isOwn(s, card, part) || (pressed?.id === id && old && !same(valueOf(old, part), valueOf(card, part)))) { memory.delete(key); continue; }
         if (!moved) continue;
+        // a limit goes with its place: one who had neither before they held the seat has neither again
+        if (part === 'limit' && card.structuralPosition !== undefined && next.structuralPosition === undefined) { memory.delete(key); continue; }
         const now = valueOf(card, part);
         const held = memory.get(key);
         // what another part of the step dealt in this one's place

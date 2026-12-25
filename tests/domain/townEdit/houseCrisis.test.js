@@ -35,10 +35,12 @@ const heldPeople = (s, next, r) => {
 
 // RE-AIMED 2026-12-24 (583d8aac5e, the owner's order of 2026-12-23): the past is held; of the tensions of today, those the crisis brings come
 // with it and leave with it, and every other stands letter for letter
+// RE-AIMED 2026-12-25 (round 2, the lane "after", class 3): of such a trouble the hooks alone are asked again, since a crisis moves what they lean on
 const pastOf = ({ currentTensions: _today, ...past }) => past;
 const tensionsMoved = (s, next, type) => {
   const [was, now] = [s, next].map((x) => x.history.currentTensions);
-  const apart = (a, b) => a.filter((t) => !b.some((x) => JSON.stringify(x) === JSON.stringify(t)));
+  const bare = ({ plotHooks: _asked, ...rest }) => JSON.stringify(rest);
+  const apart = (a, b) => a.filter((t) => !b.some((x) => bare(x) === bare(t)));
   const ofTheCrisis = (t) => t.type === STRESS_TO_TENSION[type] || !!t.specificIssue;
   return { now, came: apart(now, was), left: apart(was, now), ofTheCrisis };
 };
