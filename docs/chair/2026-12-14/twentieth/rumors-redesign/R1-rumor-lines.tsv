@@ -178,15 +178,15 @@ card.house	Institutions
 card.power	Power
 card.trade	Economics
 so.true.secret	{person} holds a secret.
-so.half.secret	{person} holds the secret, not {wrong}.
+so.half.secret	The secret in this tale is {person}'s.
 so.true.crime	It is {house}.	dm-only
-so.half.crime	It is {house}; nothing ties {wrongHouse} to the crime.	dm-only
+so.half.crime	The crime in this tale belongs to {house}.	dm-only
 so.true.trouble	{trouble} profits {power}.
 so.half.trouble	{trouble} profits {rightPower} and costs {power}.
 so.true.cold-tie	{person} and {other} are at odds.
-so.half.cold-tie	{person} is at odds with {other}, not with {wrong}.
+so.half.cold-tie	The bad blood in this tale is between {person} and {other}.
 so.true.cold-power	There is bad blood between {power} and {otherPower}.
-so.half.cold-power	The bad blood is between {power} and {rightPower}, not {otherPower}.
+so.half.cold-power	The bad blood in this tale is between {power} and {rightPower}.
 so.true.debt	{person} owes {other}.
 so.half.debt	It runs the other way: {other} owes {person}.
 so.debt.favour	{person} owes {other} a favour.
