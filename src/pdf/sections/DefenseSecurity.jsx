@@ -20,7 +20,7 @@ import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, StatStrip, BulletList } from '../primitives/Dense.jsx';
 import { defenseHeadline, defenseTone } from '../lib/headlines.js';
 import { Callout } from '../primitives/Callout.jsx';
-import { Heading, HEADING_AHEAD } from '../primitives/Heading.jsx';
+import { GroupHead, Heading, HEADING_AHEAD } from '../primitives/Heading.jsx';
 import { EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { statusCase } from '../../domain/display/labelCase.js'; import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
@@ -66,9 +66,9 @@ function PartHeading({ title, children = null }) {
 /** A small label over a list inside a part. */
 function GroupLabel({ children }) {
   return (
-    <Text minPresenceAhead={HEADING_AHEAD} style={{ ...type.label_plain, fontSize: pt['8'], color: palette.muted, marginTop: 3, marginBottom: 2 }}>
-      {children}
-    </Text>
+    <GroupHead>
+      <Text style={{ ...type.label_plain, fontSize: pt['8'], color: palette.muted, marginTop: 3, marginBottom: 2 }}>{children}</Text>
+    </GroupHead>
   );
 }
 

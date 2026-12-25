@@ -191,7 +191,7 @@
     },
     {
       "id": "government__economic_stress__dominant.constraint",
-      "text": "There is no coin for the repairs and relief that people are asking for.",
+      "text": "Cannot pay for all the repairs and relief that people are asking for.",
       "needs": [],
       "excludes": [],
       "crisis": [],

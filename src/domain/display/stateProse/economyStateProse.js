@@ -1108,11 +1108,12 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
    * @param {string} blockId
    * @param {string|null} poolKey
    * @param {Record<string, string|undefined>|null} [extra] a PER-LENS slot override
+   * @param {Record<string, unknown>|null} [known] a fact as this lens reads it, where that is not the record's first reading
    * @returns {import('./composeStateProse.js').ComposedUnit|null}
    */
-  const line = (blockId, poolKey, extra = null) => (poolKey
+  const line = (blockId, poolKey, extra = null, known = null) => (poolKey
     ? composeStateProse(CORPUS, blockId, {
-      ...options,
+      ...options, ...(known ? { facts: factsWith(options, known) } : {}),
       slots: extra ? { ...slots, ...extra } : slots,
       spineKey: poolKey,
       candidates: economyStateProseCandidates(blockId, readings),
@@ -1134,19 +1135,21 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   if (accessRow) headerDetail.push(accessRow);
   if (complexityDisplay) headerDetail.push({ label: 'Economy', value: complexityDisplay });
 
-  const headerKey = prosperityHeaderPoolKey(rank, access);
+  const headerKey = lastingHeaderKey(settlement, rank, access);
   // FS7 F1 (FORTUNE-1's U4, the fortune law ONLY): the high rung credits its money to the economy `{complexity}` names
   // ("lives on a {complexity} and ends each year with money to spare"); under the law a thorp or hamlet reaches it on the
   // size ladder's bottom rung, and "subsistence living" is no source of that money. There the slot is left unfilled, so the
   // variants naming it are not drawn (anchored liveness) and the pool keeps the lines that never needed it. Law 1 fills it.
-  const headerSlots = isSizeRelativeFortune(settlement) && rank >= HIGH_RUNG_FROM
-    && complexityDisplay === COMPLEXITY_LABEL.SUBSISTENCE ? { complexity: undefined } : null;
+  // ROUND 1, wealth: nor is it filled where the grade and the income shares below it tell of another economy (`gradeFitsShares`).
+  const incomeRows = (readings.incomeFrom ? readings.incomeFrom.economicState : eco)?.incomeSources; // PDF-CURE D-13b: the rows the served page shows, on the public road
+  const headerSlots = (complexityDisplay === COMPLEXITY_LABEL.SUBSISTENCE && (headerKey === MIDDLE_HEADER || (isSizeRelativeFortune(settlement) && HIGH_HEADERS.includes(String(headerKey)))))
+    || !gradeFitsShares(complexityDisplay, incomeRows) ? { complexity: undefined } : null;
   const foodKey = foodTilePoolKey(foodBalance);
   const granaryKey = granaryPoolKey(granary);
   // BAR5-FOOD (BRIEF-BAR5 fact (c); AUDIT-A 1b): the rung keys on the food word THE PAGE PRINTS (`foodWordShown.js`: the band's
   // word, "Pressured" where the stored label says "Secure" over a daily gap), never the stored label it lowers.
   const securityKey = foodSecurityPoolKey(foodWordShown(settlement)?.label ?? eco.foodSecurity?.label, eco.foodSecurity?.stockpile);
-  const mixKey = incomeMixPoolKey((readings.incomeFrom ? readings.incomeFrom.economicState : eco)?.incomeSources); // PDF-CURE D-13b: the rows the served page shows, on the public road
+  const mixKey = incomeMixPoolKey(incomeRows);
   const crimeKey = criminalIncomePoolKey(eco.incomeSources);
   const tradeKey = tradeProfilePoolKey(eco);
   const shadowKey = shadowEconomyPoolKey(eco.safetyProfile);
@@ -1199,13 +1202,16 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   // the record's sources); the NAME is the record's largest source. They agree by construction.
   const recordSources = Array.isArray(foodRecord?.foodSources) ? foodRecord.foodSources : null;
   const chainsCount = Number(eco.foodSecurity?.activeChainsCount);
+  // ROUND 1, wealth: the source named is the one that yields most (`facts/foodByYield.js`), never the first word of the record's set list.
+  const byYield = foodSourcesByYield(settlement, { ownGrainSold: sellsOwnGrain(settlement) });
   const sourcesKey = oneSourceUnderFoodways(recordSources && (!Number.isFinite(chainsCount) || chainsCount === recordSources.length)
-    ? foodSourcesPoolKey(eco.foodSecurity?.foodRecord?.foodSources)
-    : null, settlement, recordSources?.[0]); // BAR7-DESKS (9g.source): one reading of the first source
+    && !(recordSources.length === 1 && byYield.length > 1) // one source beside fields the record doesn't name: the foodways line tells both
+    ? foodSourcesPoolKey(byYield)
+    : null, settlement, byYield[0]); // BAR7-DESKS (9g.source): one reading of the first source
   const foodProsperityKey = foodProsperityPoolKey(eco.foodSecurity?.prosperityMod);
   const depletedRow = depletedResourceRow(analysis?.resourceConditions);
   const conditionKey = resourceConditionPoolKey(depletedRow);
-  const criticalRow = criticalImportRow(analysis?.imports);
+  const criticalRow = criticalImportRow(analysis?.imports, shortestGoodOf(settlement));
   const criticalKey = criticalImportPoolKey(criticalRow);
   const weightKey = incomeWeightPoolKey(eco.safetyProfile?.compound);
   const upstreamNoun = weakUpstreamNoun(eco.activeChains);
@@ -1214,7 +1220,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   // THIS lens's fact here, never the shared bag's leading export.
   const hiddenSlots = hiddenKey ? { institution: properFill(text(hiddenRow?.name)) } : null;
   const famineSlots = famineKey ? { good: FOOD_SOURCE_WORDS[text(foodRecord?.failedSource)] } : null;
-  const sourcesSlots = sourcesKey ? { good: FOOD_SOURCE_WORDS[text(recordSources?.[0])] } : null;
+  const sourcesSlots = sourcesKey ? { good: FOOD_SOURCE_WORDS[text(byYield[0])] } : null;
   const conditionSlots = conditionKey ? { resource: bareCommonFill(resourceDisplayName(text(depletedRow?.label)).toLowerCase()) } : null;
   const criticalSlots = criticalKey ? { good: slashInProse(criticalRow?.good), institution: criticalRow?.institution } : null; // RULING 122-B-3: a fill, said in prose
   const upstreamSlots = upstreamKey ? { chain: upstreamNoun } : null;
@@ -1290,7 +1296,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
     hiddenHouse: commercialRung(line('DS-ECO-6', hiddenKey, hiddenSlots)),
     famineSource: commercialRung(line('DS-ECO-9', famineKey, famineSlots)),
     foodMeans: commercialRung(line('DS-ECO-9', meansKey)),
-    foodSources: commercialRung(line('DS-ECO-9', sourcesKey, sourcesSlots)),
+    foodSources: commercialRung(line('DS-ECO-9', sourcesKey, sourcesSlots, { leadingSourceSpent: sourceSpentOf(/** @type {Parameters<typeof sourceSpentOf>[0]} */ (settlement ?? {}), byYield[0]) })),
     foodOnProsperity: commercialRung(line('DS-ECO-8', foodProsperityKey)),
     resourceCondition: commercialRung(line('DS-ECO-11', conditionKey, conditionSlots)),
     criticalImport: commercialRung(line('DS-ECO-12', criticalKey, criticalSlots)),
@@ -1396,7 +1402,7 @@ export function foodwaysFirstAgrees(settlement, recordFirst) {
   }
   return first === null || first === text(recordFirst);
 }
-import { foodwaysLineOf, SOURCE_WORDS } from '../../foodways.js';
+import { foodwaysLineOf, sellsOwnGrain, SOURCE_WORDS } from '../../foodways.js';
 
 /**
  * "SELLS ON GOODS IT NEVER MADE" READS THE IMPORT LIST THE PAGE PRINTS (BAR7-DESKS, LAW 9's rule 9h.entrepot of BRIEF-BAR7
@@ -1426,3 +1432,54 @@ export function entrepotUnderNoImport(key, settlement, posture) {
 // table that refused those vids here (SOLVENT_LINES) is retired: the lines DECLARE the two facts as atoms of the vocabulary
 // (`no place debt`, `no nothing laid by`) in their own pools, and the kernel's one rule refuses them (`eligibleVariants`, the
 // same pre-filter, then the same argmax by vid); the desks' door answers `place debt` (`facts/factsAnswered.js`).
+
+/**
+ * THE HEADER'S LASTING WORD (ROUND 1, wealth): every line of DS-ECO-1 but the siege's says what the place always is, so where a crisis in
+ * force has lowered the word for prosperity the pool is chosen by the ordinary standing the header prints beside it ("Comfortable before the famine").
+ * The siege's own lines, in the pool of a low rung on a working approach, say what is so today: there today's word stays.
+ * @param {EconomyDeskSettlement|null|undefined} settlement @param {number} rank today's rung @param {string} access
+ * @returns {string|null}
+ */
+export function lastingHeaderKey(settlement, rank, access) {
+  const today = prosperityHeaderPoolKey(rank, access);
+  if (!loweredByCrisisOf(settlement) || (today === LOW_ON_A_WORKING_APPROACH && besiegedHere(settlement))) return today;
+  return prosperityHeaderPoolKey(prosperityRank(standingLabelOf(settlement?.economicState)), access);
+}
+const LOW_ON_A_WORKING_APPROACH = 'COMBINATION C4: a low rung on a working approach';
+/** The header's middle pool: its line that names the economy says that money is left over, which no subsistence living leaves. */
+const MIDDLE_HEADER = 'COMBINATION C3: the middle rungs';
+/** The header's pools of a high rung, by the rung that chose them. */
+const HIGH_HEADERS = Object.freeze([prosperityHeaderPoolKey(HIGH_RUNG_FROM, 'road'), prosperityHeaderPoolKey(HIGH_RUNG_FROM, 'isolated')].map(String));
+
+/**
+ * ONE TRADE OR MANY (ROUND 1, wealth): the header says how broad the economy is by its stored grade ("a specialist trade"), and the line under the
+ * incomes counts their shares ("lives on more than one trade"). The grade is said only where the shares bear it out: one trade where one source
+ * carries the place, several where none does, and a handful only where a few of them lead.
+ * @param {string} grade `economicState.economicComplexity` @param {Parameters<typeof incomeMixPoolKey>[0]} rows the income rows the page prints
+ * @returns {boolean}
+ */
+export function gradeFitsShares(grade, rows) {
+  const mix = incomeMixPoolKey(rows);
+  if (!mix) return true;
+  const one = mix === 'INCOME MIX: one source carries the town';
+  if (grade === COMPLEXITY_LABEL.SPECIALIZED || grade === COMPLEXITY_LABEL.LIMITED) return one;
+  if (grade === COMPLEXITY_LABEL.CONCENTRATED) return mix === 'INCOME MIX: two or three sources between them';
+  return !one || (grade !== COMPLEXITY_LABEL.HIGHLY_DIVERSIFIED && grade !== COMPLEXITY_LABEL.DIVERSIFIED);
+}
+/** @param {unknown} settlement @returns {boolean} */
+const besiegedHere = (settlement) => activeCrisisTypes(/** @type {object} */ (settlement)).some((type) => crisisKindOf(type) === 'under_siege');
+import { loweredByCrisisOf } from '../prosperityInCrisis.js';
+import { standingLabelOf } from '../../facts/keep.js';
+import { activeCrisisTypes, crisisKindOf } from '../../facts/crisisKind.js';
+import { foodSourcesByYield } from '../../facts/foodByYield.js';
+import { sourceSpentOf } from '../../facts/leadingSourceSpent.js';
+
+/** The desk's facts with one of them as a lens reads it. @param {object} options @param {Record<string, unknown>} known @returns {object} */
+function factsWith(options, known) {
+  const facts = /** @type {{ facts?: object | null }} */ (options).facts ?? {};
+  return Object.freeze(Object.defineProperties({}, {
+    ...Object.getOwnPropertyDescriptors(facts),
+    ...Object.fromEntries(Object.entries(known).map(([key, value]) => [key, { value, enumerable: true }])),
+  }));
+}
+import { shortestGoodOf } from '../shortestGood.js';
