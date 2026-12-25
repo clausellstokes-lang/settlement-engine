@@ -49,7 +49,7 @@ fi
 STEP=4; if due 4; then clean
   must node scripts/presumption-classes-door.mjs --shrink
   keep "The register of presumption classes lets its cured rows go" tests/lint/presumptionClasses.register.json
-  hand "the register of presumption classes: its lines that no row holds stand in STATE, step 4, each read. The chair either sets register.base and the test's pin to today's tip and raises BASE_CEILING by what it takes (it was 2 on 2026-12-25), then node scripts/presumption-classes-door.mjs --bank debt-at-base; or has the lines declared. Proof: npx vitest run tests/lint/presumptionClasses.walker.test.js. Commit."
+  hand "the register of presumption classes: its lines that no row holds stand in STATE, step 4, each read. The chair either sets register.base and the test's pin to today's tip and raises BASE_CEILING by what it takes (it was 4 on 2026-12-25), then node scripts/presumption-classes-door.mjs --bank debt-at-base; or has the lines declared. Proof: npx vitest run tests/lint/presumptionClasses.walker.test.js. Commit."
 fi
 STEP=5; if due 5; then clean
   must node $JOIN prose-bytes --write; prove tests/lint/proseCorpusBytes.test.js
