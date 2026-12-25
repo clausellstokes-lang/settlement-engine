@@ -20,7 +20,7 @@ The question stands in `institutionDescShown.js`, through `src/domain/display/de
 - `plain` is one sentence or a list, each a string or `{ text, needs, excludes }`; the first that fits is printed.
 - Order of the answer: the stored line where it fits; else another line of the house's own pool that fits; else the plain line; else the stored line.
 - What the draw declares already (`DESC_VARIANT_DECLARATIONS`, the sibling sets) is asked too. It needs a row only for a plain line, or where the pool's first line says the same and declares nothing.
-- The draw never reads this table: no birth moves by it. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. A house of the maker's own making and words they wrote are never asked.
+- The draw never reads this table: no birth moves by it. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. The rows at the end of the table, under THE HOUSES, say what the first line of a pool needs (a guild, a market, walls); their plain lines are yours to lay. A house of the maker's own making and words they wrote are never asked.
 
 ## The classes
 1. Cured at the print (`descForThePlace.js`, the rows of `institutionDescNeeds.js`). Members the list had missed, closed with it: the fishers' landing, the fishing
@@ -136,31 +136,32 @@ In `src/data/placeLines.js` (services, an income, stored arrivals):
 67. They know who goes where, and will sell it.
 68. Run the pickpockets, burglars, and robbers here.
 69. Access to libraries and other places of study.
-70. Burial in one of the grounds here.
-71. Runs the offices and officers of the (size).
-72. The congregations settle feast days and shared observances between them.
-73. Duties on goods sold in each market square, one of the largest sources of public money.
-74. Hammering from the forge carries (all over the place).
-75. The forge at (the place) is short of iron or charcoal, and quiet (more often than not).
-76. (Forge smoke lies over the whole place,) and the anvil rings all day long.
-77. and the anvil rings now and then
-78. The smithy can be heard at work all over (the place).
-79. The smithy at (the place) is quieter than it ought to be
-80. The forge at (the place) is cold: there is no iron (left to make blades from).
-81. The forge is making something meant for a war
-82. Carts of grain rattle off towards the mill
+70. Rare medicines and treatments, found by asking round.
+71. Burial in one of the grounds here.
+72. Runs the offices and officers of the (size).
+73. The congregations settle feast days and shared observances between them.
+74. Duties on goods sold in each market square, one of the largest sources of public money.
+75. Hammering from the forge carries (all over the place).
+76. The forge at (the place) is short of iron or charcoal, and quiet (more often than not).
+77. (Forge smoke lies over the whole place,) and the anvil rings all day long.
+78. and the anvil rings now and then
+79. The smithy can be heard at work all over (the place).
+80. The smithy at (the place) is quieter than it ought to be
+81. The forge at (the place) is cold: there is no iron (left to make blades from).
+82. The forge is making something meant for a war
+83. Carts of grain rattle off towards the mill
 In `src/data/houseNameLinesByCulture.js`:
-83. The notables here see to the (size)'s common affairs
-84. The leading notables here see to the (size)'s common business
-85. A council of the elders
-86. A loose council of the elders
-87. The elders gather
+84. The notables here see to the (size)'s common affairs
+85. The leading notables here see to the (size)'s common business
+86. A council of the elders
+87. A loose council of the elders
+88. The elders gather
 In `src/data/dailyLife/dawnWork.js`:
-88. The forge fires are lit before sunrise, and the first hammering is heard as it grows light.
+89. The forge fires are lit before sunrise, and the first hammering is heard as it grows light.
 In `src/generators/economy/economicState.js`:
-89. Duties on the goods that are landed and loaded here.
-90. Tolls on the boats and the goods that pass on the river.
-91. Tolls taken on the road over the pass.
+90. Duties on the goods that are landed and loaded here.
+91. Tolls on the boats and the goods that pass on the river.
+92. Tolls taken on the road over the pass.
 
 ## For the owner to strike
 - A ground the maker forced on a place whose road does not allow it (a crossroads where no roads cross) does not count either, until the road is there. The page that lists what does not go together still says so.
