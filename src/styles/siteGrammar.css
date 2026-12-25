@@ -60,6 +60,9 @@
   padding-right: calc(var(--space-8) + var(--space-2));
 }
 .sg .sg-sheet > :first-child { margin-top: 0; }
+/* the sheet's last thing brings no margin of its own, nor its last thing's last thing: the paper ends with the text (siteWash.css's foot) */
+.sg .sg-sheet > :last-child, .sg .sg-sheet > :last-child > :last-child,
+.sg .sg-sheet > :last-child > :last-child > :last-child, .sg .sg-sheet > :last-child > :last-child > :last-child > :last-child { margin-bottom: 0; }
 @media (max-width: 600px) {
   .sg { padding: var(--space-9) 0 0; }            /* the band of painting at the head of a phone page */
   .sg .sg-sheet, .sg .sg-sheet--reading {
