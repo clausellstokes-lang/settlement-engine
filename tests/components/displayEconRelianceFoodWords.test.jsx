@@ -86,8 +86,9 @@ const NOT = /** @type {const} */ ([
   ['r2r-hamlet-16', 'economics', 'Otlaoyan grows about two parts in five of what it eats', 'Otlaoyan grows about two parts in five of what it needs', 'Otlaoyan grows about two parts in five of what it needs'],
   ['r2r-thorp-54', 'economics', 'Magical provision makes up about a quarter of what it eats.', 'Magical provision makes up about a quarter of what it needs.', 'Magical provision makes up about a quarter of what it needs.'],
   ['r2s-under_siege-hamlet-2', 'economics', 'Many households go short, and a bad season would bring real hunger.', 'Many households go short, and hunger is already here.', 'Many households go short, and hunger is already here.'],
-  ['r2s-famine-town-2', 'economics', 'Law enforcement, patrol and gate control here depend on iron', 'Law enforcement and patrol here depend on iron (no gate, no wall)', 'Law enforcement and patrol here depend on iron'],
-  ['r2s-under_siege-town-1', 'economics', 'Law enforcement, patrol and gate control here depend on iron from outside', 'Law enforcement and patrol here depend on iron from outside', 'Law enforcement and patrol here depend on iron from outside'],
+  // SLIPS (2026-12-25): a round needs no iron, the arms and gear of the watch do; no gate is named with or without one
+  ['r2s-famine-town-2', 'economics', 'Law enforcement, patrol and gate control here depend on iron', 'The arms and gear of the watch here depend on iron (no gate, no wall)', 'The arms and gear of the watch here depend on iron'],
+  ['r2s-under_siege-town-1', 'economics', 'Law enforcement, patrol and gate control here depend on iron from outside', 'The arms and gear of the watch here depend on iron from outside', 'The arms and gear of the watch here depend on iron from outside'],
   ['r2s-under_siege-town-0', 'economics', 'Contributes to Transit trade, 5% of income', 'silent: the siege stopped the card', 'Curtailed by the siege.'], // 11% -> 5%, today's birth, and row 575's sentence case (RUN 2, 2026-12-22); anchor re-keyed by identity 2026-11-16 (BAR6-ECON, 8d.income): the sibling card's share (Iron & Metalwork) is the siege's now, so its card's line is silent and the share's own mark is the sibling
   // settled at the merge of the joined line at 17e38c547 (TAIL-CLOSE-DISPLAY-1): the record's shares moved 4 -> 5 and 13 -> 14
   // at 837cad90 (TAIL-DEFECON-2 5f67f382d, TAIL-DEFECON-3 2ac50c55d) and back to 4 and 13 on JOIN-9's points (measured by the
@@ -108,7 +109,7 @@ const TWIN = /** @type {const} */ ([
   ['r2r-hamlet-16', 'economics', 'Otlaoyan grows about two parts in five of what it needs'],
   ['r2r-thorp-54', 'economics', 'Magical provision makes up about a quarter of what it needs.'],
   ['r2s-under_siege-hamlet-2', 'economics', 'Many households go short, and hunger is already here.'],
-  ['r2s-famine-town-2', 'economics', 'Law enforcement and patrol here depend on iron'],
+  ['r2s-famine-town-2', 'economics', 'The arms and gear of the watch here depend on iron'],
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([
@@ -116,7 +117,7 @@ const KEEP = /** @type {const} */ ([
   ['r2r-village-25', 'magic', 'Reliance on magicNone'], // BAR2-LABELS LB1 (2026-11-15): its one dependent a food note the card does not print (no provision): re-keyed
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-famine-town-2; its hunger is told otherwise now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2s-famine-town-0', 'economics', 'Many households go short, and hunger is already here.'],
-  ['r2r-town-6', 'economics', 'Law enforcement, patrol and gate control here depend on iron brought in'],
+  ['r2r-town-6', 'economics', 'The arms and gear of the watch here depend on iron brought in'],
   ['r2s-famine-town-1', 'economics', 'Contributes to Transit trade, 9% of income'], // RE-AIMED 2026-12-23 (RUN 22): 14% -> 9%, today's shares: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23); // 12 -> 14, today's birth, and row 575's sentence case (RUN 2, 2026-12-22); the same card: 13 -> 14 at 837cad90 (TAIL-DISPLAY-ECON-5's re-key), back to 13 on JOIN-9's points (settled at the 17e38c547 merge); 13 -> 12 (INCOME SHARES 3, the ordered rule)
   // RE-KEYED BY IDENTITY (TAIL-DISPLAY-ECON-4, the chair's ruling X25.1): batch 2's silence gave way to the crisis leaf
   // (`crisisStoppedRow.js`), whose table holds the forge and the mine at work under a siege ("Iron & Metalwork": NONE);

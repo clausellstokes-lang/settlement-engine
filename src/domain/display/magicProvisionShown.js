@@ -331,8 +331,12 @@ const HEALS_BY_MAGIC = /\b(?:magic\w*|divine|spell\w*)\b/i;
  * @returns {boolean}
  */
 function healingByMagicShown(record) {
+  return healingRowsByMagic(record).length > 0;
+}
+/** Those rows themselves, for a reader that asks whose they are (SLIPS 47, 69). @param {unknown} record @returns {Array<{ institution?: unknown }>} */
+function healingRowsByMagic(record) {
   const rows = /** @type {{ availableServices?: { healing?: unknown } }} */ (record ?? {}).availableServices?.healing;
-  return Array.isArray(rows) && rows.some((r) => r && typeof r === 'object' && r.custom !== true && r.source !== 'custom'
+  return (Array.isArray(rows) ? rows : []).filter((r) => r && typeof r === 'object' && r.custom !== true && r.source !== 'custom'
     && HEALS_BY_MAGIC.test(`${typeof r.name === 'string' ? r.name : ''} ${typeof r.desc === 'string' ? r.desc : ''}`));
 }
 
@@ -372,11 +376,9 @@ const arcaneWorkers = (record) => magicPractitioners(/** @type {never} */ (recor
  * @param {unknown} record @returns {boolean}
  */
 function faithHealsByMagic(record) {
-  const rows = /** @type {{ availableServices?: { healing?: unknown } }} */ (record ?? {}).availableServices?.healing;
   const faith = new Set(liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))
     .filter((i) => /** @type {{ category?: unknown }} */ (i).category === 'Religious').map((i) => String(/** @type {{ name?: unknown }} */ (i).name ?? '')));
-  return Array.isArray(rows) && rows.some((r) => r && typeof r === 'object' && r.custom !== true && r.source !== 'custom'
-    && HEALS_BY_MAGIC.test(`${r.name ?? ''} ${r.desc ?? ''}`) && faith.has(String(r.institution ?? '')));
+  return healingRowsByMagic(record).some((r) => faith.has(String(r.institution ?? '')));
 }
 
 /**
