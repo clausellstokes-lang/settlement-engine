@@ -1701,9 +1701,10 @@ describe('G72 (2): DS-POW-5 merchant_league v2 states no debt', () => {
     expect(/\bowes?\b|\bdebt/i.test(v2)).toBe(false);
   });
   it('the same vid, the same slots, no mark: no pick moves', () => {
+    // SLIPS POWER 2026-12-25: the pool has a fifth line, for a seat of the crafts
     const pool = /** @type {any} */ (DOSSIER_STATE_PROSE_POWER)['DS-POW-5'].pools.merchant_league;
     const v2 = pool.find((/** @type {any} */ v) => v.vid === 2);
     expect({ vids: pool.map((/** @type {any} */ v) => v.vid), angle: v2.angle, slots: v2.slots, marks: v2.marks ?? null })
-      .toEqual({ vids: [1, 2, 3, 4], angle: 'street', slots: ['settlement'], marks: null });
+      .toEqual({ vids: [1, 2, 3, 4, 5], angle: 'street', slots: ['settlement'], marks: null });
   });
 });

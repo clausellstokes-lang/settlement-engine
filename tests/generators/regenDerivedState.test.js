@@ -32,7 +32,8 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 
 const TIERS = ['village', 'town', 'city', 'metropolis'];
 /** the planted seeds: the measurement's index i reads tier TIERS[i % 4] */
-const PLANTED = [6, 10, 15, 29];
+// RE-KEYED 2026-12-25: fsr-6 -> fsr-3, the lowest whose regenerated cast earns a different hall; 6 earns none before and after
+const PLANTED = [3, 10, 15, 29];
 
 /** @param {number} i */
 function plant(i) {
@@ -114,6 +115,18 @@ describe('FIX-SECTION-REGEN — an NPC section regen derives the hall-capture st
       expect([seed, record.conflicts]).toEqual([seed, parts.conflicts]);
       expect(born.powerStructure?.conflicts).toEqual(born.conflicts);
     }), 'the conflicts\' two addresses hold one list after a regen');
+  }, 240_000);
+
+  test('the powers stand by the unity of the people who are there now, and the record remembers those points (2026-12-25)', () => {
+    // the reroll kept the points the old people's unity had given and forgot that it had, so the next change of the settlement laid a second unity on top
+    /** @param {any} s */ const unity = (s) => Object.fromEntries((s.townPlaces?.unity || []).map((/** @type {any} */ r) => [r.power, r.by]));
+    let moved = 0;
+    expectNoSeedFailures(collectSeedFailures(planted(), ({ seed, born, record, full }) => {
+      expect([seed, unity(record)]).toEqual([seed, unity(full)]);
+      expect([seed, record.powerStructure.factions.map((/** @type {any} */ f) => [f.faction, f.power])]).toEqual([seed, full.powerStructure.factions.map((/** @type {any} */ f) => [f.faction, f.power])]);
+      if (JSON.stringify(unity(born)) !== JSON.stringify(unity(record))) moved += 1;
+    }), 'the powers stand by the unity of the regenerated cast');
+    expect(moved, 'a regenerated cast holds together otherwise than the born one').toBeGreaterThan(0);
   }, 240_000);
 
   test('not vacuous: on every planted seed the regenerated cast earns a different hall than the born one', () => {

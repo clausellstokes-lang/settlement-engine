@@ -114,7 +114,7 @@ describe('one answer for a birth and a change', () => {
 describe('a step that leaves a power where it was', () => {
   test('a claim of its ladder that the step let fall is on the card again, only where word, seat and crises are what they were', () => {
     const CLAIM = 'Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence the seat cannot easily override.';
-    const LOWER = 'Noble families with hereditary land rights and traditional privileges; active in local politics.';
+    const LOWER = 'Noble families with land and old privileges; active in local politics.'; // SLIPS POWER 2026-12-25: nothing hereditary beside a member who came by road
     const at = (desc, powerLabel, more = {}) => ({ ...copy(CITY), institutions: [], ...more, powerStructure: { ...copy(CITY).powerStructure, factions: [{ faction: 'Merchants', power: 40, powerLabel: 'Strong', isGoverning: true, desc: '' }, { faction: 'Nobility', power: 18, powerLabel, desc }] } });
     const own = (before, after) => ownLineOf(rowOf(powerCardsAnew(before, after), 'Nobility').desc);
     expect(own(at(CLAIM, 'Significant'), at(LOWER, 'Significant'))).toBe(CLAIM);

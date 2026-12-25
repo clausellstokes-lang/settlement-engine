@@ -81,7 +81,7 @@ const LINES = Object.freeze({
   Arcane: 'Magical practitioners are consulted but not formally empowered. Their influence is advisory, transactional, and quietly resented.',
   'Organized Crime': NO_STANDING_CRIME,
 });
-const SMALL_CRIME = 'A local protection operation tolerated because the alternative is open conflict with people who know the terrain better.';
+const SMALL_CRIME = 'A local protection operation; its people know the ground better than anyone sent after them.';
 
 /** WHERE MAGIC DOES NOT EXIST no power of the mages is raised: what its houses would have given it goes to the powers they also support, by
  * the rule for any power that does not stand. A maker may still raise it by hand (`townEdit/pushedPowers.js`). @type {ReadonlySet<string>} */

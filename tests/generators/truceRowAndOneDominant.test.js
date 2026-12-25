@@ -14,6 +14,8 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { govCriminalRelation } from '../../src/generators/factionDynamics.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-37 -> r2r-town-114, r2s-famine-town-2 -> r2s-famine-town-34
 
+// RE-KEYED 2026-12-25: r2r-town-114 -> r2r-town-3, r2s-famine-town-34 -> r2s-famine-town-2, the lowest of each family whose hall and thieves stand at the truce
+
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
 const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
@@ -38,7 +40,7 @@ function born(seed) {
   return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
 }
 /** census towns: the reader's (r2r-town-37: Feudal Appointee~Thieves' Guild escalating at the truce) */
-const TRUCE_TOWNS = ['r2r-town-114', 'r2s-famine-town-34'];
+const TRUCE_TOWNS = ['r2r-town-3', 'r2s-famine-town-2'];
 /** @type {Record<string, any>} */
 const births = {};
 beforeAll(async () => {

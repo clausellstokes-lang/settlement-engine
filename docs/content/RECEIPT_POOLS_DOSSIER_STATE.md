@@ -869,8 +869,8 @@ wants a sentence.
 **SLOTS.** `{settlement}` `{season}`
 
 **FOOD: deficit**
-1. `[ledger · no crisis: under_siege]` {settlement} does not grow enough to eat. Every week it pays for food from outside.
-2. `[street · grain · no crisis: under_siege]` Bread here is bought. The fields do not cover the town, and everyone knows which day the carts come.
+1. `[ledger · food brought in · no crisis: under_siege]` {settlement} does not grow enough to eat. Every week it pays for food from outside.
+2. `[street · food brought in · grain · no crisis: under_siege]` Bread here is bought. The fields do not cover the town, and everyone knows which day the carts come.
 3. `[visitor · institution: granary · grain]` The town's own fields do not keep the granary at {settlement} full.
 4. `[ledger · colour]` Set what {settlement} raises against what it eats and the place comes out short.
 5. `[unfolding · colour]` Every day {settlement} eats more than it raises and has to find the rest.
@@ -1363,8 +1363,8 @@ sentence in two voices. **No named deaths.**
 6. `[street · crisis: under_siege]` With the trade that fed it shut out by the siege, {settlement} is learning to do without.
 
 **DEFICIT**
-1. `[ledger · no crisis: under_siege]` {settlement} grows far less food than it needs, and not enough comes in to make up the rest.
-2. `[street · no crisis: under_siege]` There is not enough here and there has not been for a while. What comes in helps, but it is too little.
+1. `[ledger · food brought in · no crisis: under_siege]` {settlement} grows far less food than it needs, and not enough comes in to make up the rest.
+2. `[street · food brought in · no crisis: under_siege]` There is not enough here and there has not been for a while. What comes in helps, but it is too little.
 3. `[unfolding]` What the town raises falls far short of what it needs. The rest is coming out of the stores.
 4. `[ledger · crisis: under_siege]` {settlement} grows far less food than it needs, and with the roads cut by the siege nothing comes in openly to make up the difference.
 5. `[street · crisis: under_siege]` Nothing has come into {settlement} by road since the siege began, and what the town can still grow is not near enough.
@@ -2409,6 +2409,7 @@ did not die.
 4. `[ledger · succession open]` Who governs {settlement} is not settled, and nobody there is strong enough to take the {seat}'s place and settle it.
 5. `[street · succession open]` The {seat} at {settlement} has no rival, and no secure holder either. People ask who governs and get no clear answer.
 6. `[ledger · succession settled · unrest]` The {seat} has no rival at {settlement}, but what threatens it now is the fighting.
+7. `[ledger · succession settled]` The argument at {settlement} is over who will lead next. Nobody has moved against the present {seat}.
 
 **`riskLabel: Holding`** {colour}
 1. `[ledger · no seat outranked]` {faction} outweighs everyone at {settlement} who wants its place, and the whole town knows who they are. {faction} holds on, but has to watch them.
@@ -2417,6 +2418,9 @@ did not die.
 4. `[visitor · no seat outranked]` More than one name comes up at {settlement} when people talk about the hall, and the strongest is {faction}.
 5. `[counterforce]` Nobody at {settlement} has moved against {faction}. Those who want the hall are not strong enough to take it.
 6. `[threshold · no seat outranked]` The hall at {settlement} would be contested only if a rival outgrew {faction}, and none has so far.
+7. `[ledger]` The hall at {settlement} stays with {faction} for now, though the strongest power there is another.
+8. `[street]` A stronger power than {faction} stands at {settlement}, but the hall has not changed hands so far.
+9. `[unfolding]` People at {settlement} argue over who will lead next, but the hall is still with {faction}.
 
 **`riskLabel: Contested`** {colour}
 1. `[ledger]` {counterpart} could now take the hall from {faction} at {settlement}; {faction} keeps it only because the office is still its own.
@@ -2488,6 +2492,8 @@ and never an assertion that the feared thing is happening.
 4. `[visitor · no crisis: succession · no crisis: occupied]` One audience with the {seat} at {settlement} is enough to get a decision, good or bad.
 5. `[unfolding · crisis: succession]` It is not clear who speaks for the {seat} at {settlement}, and no order from the {seat} is sure to stand until it is.
 6. `[visitor · no crisis: succession · crisis: occupied]` At {settlement} the {seat} still answers quickly, but under the occupation it carries out what the occupiers decide.
+7. `[ledger · no crisis: succession · no crisis: occupied]` The {seat} at {settlement} settles small matters at once. Large ones wait until other powers agree.
+8. `[visitor · no crisis: succession · no crisis: occupied]` Small matters are settled at {settlement} in one visit to the hall. Anything larger takes longer.
 
 **`council`** {colour}
 1. `[ledger · no ruler: lord · ruling body · seat members]` Decisions at {settlement} are slow because the whole {seat} must agree, and once made they are rarely undone.
@@ -2508,6 +2514,7 @@ and never an assertion that the feared thing is happening.
 2. `[street]` The people who run {settlement} are also the people who trade in it, and they do not keep the two apart.
 3. `[unfolding · no crisis: under_siege · no crisis: occupied]` The {seat} at {settlement} worries most about running out of money, and decides everything with that in mind.
 4. `[counterforce]` The {seat} at {settlement} has let quarrels drop that it could have won, because winning would have cost more than it was worth.
+5. `[ledger]` People who work at a trade run {settlement}, and prices and wages come first with them.
 
 **`criminal`** {colour}
 1. `[ledger · dm-only]` {settlement} is run by criminals in all but name. The hall still meets and keeps its forms, but the real decisions are bought.
@@ -7170,7 +7177,7 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 2. `[ledger · market · no guild · no crisis: under_siege]` No guild keeps a house at {settlement}'s market: the town's own hold on trade there is the stall fee.
 3. `[street · no guild · no crisis: under_siege]` Buying and selling at {settlement} is done face to face at the market with no guild between seller and buyer.
 4. `[threshold · no guild · no crisis: under_siege · no crisis: occupied]` A stranger can set up and sell at {settlement} on the next market day with nobody's leave but the stall-keeper's.
-5. `[ledger · market · guild]` The guilds are a power at {settlement}, and anyone trading at its market reckons with them.
+5. `[ledger · market · guild]` Those who make and sell things are a power at {settlement}, and anyone trading at its market reckons with them.
 6. `[street · market · no guild · crisis: under_siege]` Since the siege shut the market, what little buying and selling {settlement} still does is done face to face, door to door.
 
 **`WAREHOUSES`** *(`hasWarehouse`, R-W3: one clause, only when true)*

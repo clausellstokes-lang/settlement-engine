@@ -1,0 +1,82 @@
+/**
+ * domain/display/linesSaidAnew.js: STORED LINES THAT ANOTHER LINE OF THE SAME SETTLEMENT DENIED, SAID SO THAT BOTH HOLD (SLIPS
+ * POWER, 2026-12-25). The forge writes the new words; a settlement saved before holds the old ones, and they are said anew here,
+ * where they are printed. The record is never rewritten, and what a maker wrote is never touched (`churchLineShown` asks first).
+ *
+ * THE FOLK'S LINE is still stored in its old words, by new births too: the server's face of a hidden ruler writes the same words
+ * (migration 254), so the two may not part in the record. Every page prints the new ones for both.
+ *
+ * A leaf: no import. Pure.
+ * @enforced-by tests/domain/display/linesSaidAnew.test.js
+ */
+
+/** The old words, whole phrases, and the new. @type {ReadonlyArray<readonly [string, string]>} */
+export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>} */ ([
+  // "no lord", beside a government that stands for a ruler who lives elsewhere (155)
+  ['Ordinary residents trusted with the common business; they rule for no lord, guild or temple.', 'Ordinary residents trusted with the common business, whatever their trade.'],
+  // "the last word", beside a stronger power; "hereditary", beside a member who came by road (148, 201, 265, 266)
+  ['Hereditary landowners; the land, the rents and the last word are all theirs.', 'The people who hold land here also hold the seat; land and rents come before other business.'],
+  ['Noble families with hereditary land rights and traditional privileges; active in local politics.', 'Noble families with land and old privileges; active in local politics.'],
+  // generations, in a place younger than they are (22)
+  ['One family has owned the land for generations, and its head rules everyone who lives on it.', 'One family owns the land, and its head rules everyone who lives on it.'],
+  // tolerated, beside a tie that has them hunted (19)
+  ['A local protection operation tolerated because the alternative is open conflict with people who know the terrain better.', 'A local protection operation; its people know the ground better than anyone sent after them.'],
+  // the cards of a place with live troubles: no quiet season, no secure peace (185, 264, 281); the limits of a post beside what stands (23, 230, 263, 296)
+  ['Holds the seat in a quiet season, with time to act.', 'Holds the seat, and deals with whatever comes to its door.'],
+  ['Commands those under arms, who walk the walls and have little else to do.', 'Commands those under arms, and sees that the walls are manned.'],
+  ['Commands those under arms, who mostly watch the market crowds and stop the odd brawl.', 'Commands those under arms, who watch the market crowds among their other duties.'],
+  ['Commands those under arms in a large place at peace, where the work is many small quarrels.', 'Commands those under arms in a large place, where much of the work is small quarrels.'],
+  ['Keeps those under arms ready in a quiet season.', 'Keeps those under arms ready for when they are needed.'],
+  ['Commands those under arms while the place is quiet; the work is the rounds, the roll and the pay.', 'Commands those under arms; the work is the rounds, the roll and the pay.'],
+  ['Leads the faith in an ordinary year, with its weddings, feast days and burials.', 'Leads the faith, and sees to its weddings, feast days and burials.'],
+  ['Leads the faith, with no crisis to call its people together.', 'Leads the faith, and knows who comes to pray and who has stopped coming.'],
+  ['Heads the casters in a quiet season, with ordinary charms and wards to make.', 'Heads the casters, with ordinary charms and wards to make.'],
+  ['Heads the leading house in the trade in quiet times, with a secure hold and a real say.', 'Heads the leading house in the trade, with a secure hold on it and a real say.'],
+  ['Heads the leading house in the trade in quiet times, though its word counts for little beyond the trade.', 'Heads the leading house in the trade, though its word counts for little beyond the trade.'],
+  ['Heads the casters in quiet times, when their place is secure and their spells are wanted.', 'Heads the casters, whose place is secure and whose spells are wanted.'],
+  ['Heads the casters, whose spells are in demand in quiet times but whose word counts for little beyond them.', 'Heads the casters, whose spells are in demand but whose word counts for little beyond them.'],
+  ['Leads a squad on routine work in quiet times.', 'Leads a squad on routine work.'],
+  // SLIPS defence (164, 186, 208): a commander's limits beside a danger on its way; a crew "never caught" beside real arrests
+  ['Has to argue for every extra hand while nothing threatens, though the place could afford it.', 'Has to argue for every extra hand, though the place could afford it.'],
+  ['Finds it hard to argue for paying hired companies when nothing threatens.', 'Finds it hard to argue for paying hired companies.'],
+  ['A crew that is never caught makes some people curious.', 'A crew that is seldom caught makes some people curious.'],
+  ['Nothing is done here until the rest of the council agrees.', 'Nothing large is done here until enough of the council agrees.'],
+  ['Has no paid hands, so nothing is done unless the neighbours are willing.', 'Has few paid hands, so nothing large is done unless the neighbours are willing.'],
+  ['Has no paid hands to make its word stick, and must win people back one household at a time.', 'Has few paid hands to make its word stick, and must win people back one household at a time.'],
+  ['Doing the work well earns thanks, but little say.', 'Doing the work well earns thanks, and seldom anything more.'],
+  ['The seat decides how many may be kept under arms.', 'Cannot keep more under arms than the place can feed.'],
+  // the hall's offices, where one person decides and no hall stands (12, 41)
+  ["the hall's offices have taken most of", 'those who govern have taken most of'],
+  // a hunted ring that speaks for the place in public (176)
+  ['Who speaks for the place to outsiders', 'What outsiders are told about the place'], ['over who speaks for the place to outsiders', 'over what outsiders are told about the place'],
+  // a steady council, beside a rule that nobody trusts (119)
+  ['They are steady, though an elected council would answer to more people.', 'An elected council would answer to more people.'], ['settle its common business by consensus. They are steady at it.', 'settle its common business by consensus.'],
+  // an ailing ruler who names an heir, where the ruler is well and is chosen (81); a captain who sells, where the captain does not (104)
+  ['The ailing ruler wants a final errand completed before naming a successor', 'Someone who hopes to lead next wants an errand done quietly before people choose'],
+  ['A guard captain is on the payroll of the criminal network', 'One of the watch is on the payroll of the criminal network'],
+]));
+
+/** The old words that hold a name, and the new. @type {ReadonlyArray<readonly [RegExp, string]>} */
+export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  // a first who asks whether the second meets their own power, and "the rest of" a power of two (53, 54, 84, 200)
+  [/\bFind out whether (.+?) has been meeting anyone from .+? in private\./, 'Find out who $1 has been meeting in private.'],
+  [/\bLet the rest of .+? see (.+?) get something wrong\./, 'Let people see $1 get something wrong.'],
+  // what one craft makes, of a merchant who sells another thing (58)
+  [/\bOnly the masters of (.+?) know how to make what .+? sells?, so the merchants pay their price\./, 'Nobody else here can make what $1 make, so the merchants pay their price.'],
+  // two on one side in every quarrel, where their powers quarrel (260)
+  [/\bIn every quarrel this place has, /, 'In most quarrels here, '],
+  // an event that decided who rules, where the rule rests on another ground (146); no single master, where one rules (79)
+  [/ decided who holds power here, and every household/, ' changed who has a say here, and every household'],
+  [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
+]));
+
+const HINT = /nothing threatens|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady/;
+
+/** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
+export function lineSaidAnew(line) {
+  if (typeof line !== 'string' || !HINT.test(line)) return line;
+  /** @type {string} */ let out = line;
+  for (const [was, is] of LINES_SAID_ANEW) if (out.includes(was)) out = out.replace(was, () => is);
+  for (const [was, is] of NAMED_LINES_SAID_ANEW) out = out.replace(was, is);
+  return /** @type {T} */ (/** @type {unknown} */ (out));
+}

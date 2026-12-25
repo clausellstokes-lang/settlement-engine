@@ -26,6 +26,17 @@ export const WARE_NAMES = Object.freeze({
   extraplanar_goods: 'goods from other planes',
 });
 
+/** The wares whose noun is counted ("too few herbs"); of every other there is too little ("too little leather"). @type {ReadonlySet<string>} */
+const COUNTED = new Set([
+  'hops', 'raw_hides', 'furs', 'feathers', 'herbs', 'grapes', 'foreign_luxuries', 'dates', 'camels', 'pack_animals', 'gems', 'reeds', 'ritual_components',
+  'recovered_artefacts', 'rare_texts', 'healing_waters', 'mineral_salts', 'hunting_trophies', 'dyes', 'precious_metals', 'tools', 'boots', 'bricks', 'barrels',
+  'candles', 'herbal_remedies', 'books', 'broadsheets', 'decorative_items', 'arms', 'fine_arms', 'bows', 'reagents', 'potions', 'alchemical_products',
+  'trained_horses', 'hunting_dogs', 'trained_falcons', 'river_craft', 'ships', 'maps', 'extraplanar_goods',
+]);
+
+/** Whether a ware's noun is counted. @param {unknown} ware @returns {boolean} */
+export const wareIsCounted = (ware) => typeof ware === 'string' && COUNTED.has(ware);
+
 /** The noun of a ware, or null where there is no such ware. @param {unknown} ware @returns {string | null} */
 export function wareNameOf(ware) {
   return typeof ware === 'string' && Object.hasOwn(WARE_NAMES, ware) ? WARE_NAMES[ware] : null;

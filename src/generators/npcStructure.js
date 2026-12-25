@@ -21,6 +21,7 @@
  * activeGoal replaces the existing goal.short field on enriched NPCs so
  * the DM sees one coherent goal derived from the current situation.
  */
+import { cardPlaceShown } from '../domain/people/cardPlaceShown.js';
 import { resolveDeclared, lineText, filterDeclared } from '../domain/facts/drawDeclared.js';
 import { factsOf } from '../domain/facts/factsOf.js';
 import { declarationAdmits, declarationOf } from '../domain/facts/factVocabulary.js';
@@ -318,7 +319,7 @@ reg(cat,'contested',
     constraint:'To both sides, staying out of it looks like fear or scheming.' }
 );
 reg(cat,'stable',
-  { tags: CALM_ONLY, position:  'Heads the leading house in the trade in quiet times, with a secure hold and a real say.',
+  { tags: CALM_ONLY, position:  'Heads the leading house in the trade, with a secure hold on it and a real say.',
     goal:      'Turn their hold on the trade into a charter, a monopoly or a say in government.',
     constraint:'The seat notices every new privilege the house gains, and so do its rivals.' },
   { tags: CALM_ONLY, position:  'Runs a smaller house behind the leading one.',
@@ -472,7 +473,7 @@ reg('magic','contested',
     constraint:'Can do only small work for the seat before people say they have taken sides.' }
 );
 reg('magic','stable',
-  { tags: CALM_ONLY, position:  'Heads the casters in quiet times, when their place is secure and their spells are wanted.',
+  { tags: CALM_ONLY, position:  'Heads the casters, whose place is secure and whose spells are wanted.',
     goal:      'Sell more spells to the seat, and to everyone else.',
     constraint:'The seat keeps making new rules for casters.' },
   { tags: CALM_ONLY, position:  'Works spells under the senior casters.',
@@ -554,10 +555,10 @@ const HOLDS_A_SEAT = /^Holds the seat\b/;
 // rank (the leading house, the casters' head) and claims no say. Draw-free; the slot never empties.
 /** @type {Readonly<Record<string, string>>} */
 const LOW_STANDING_TWIN = Object.freeze({
-  'Heads the leading house in the trade in quiet times, with a secure hold and a real say.':
-    'Heads the leading house in the trade in quiet times, though its word counts for little beyond the trade.',
-  'Heads the casters in quiet times, when their place is secure and their spells are wanted.':
-    'Heads the casters, whose spells are in demand in quiet times but whose word counts for little beyond them.',
+  'Heads the leading house in the trade, with a secure hold on it and a real say.':
+    'Heads the leading house in the trade, though its word counts for little beyond the trade.',
+  'Heads the casters, whose place is secure and whose spells are wanted.':
+    'Heads the casters, whose spells are in demand but whose word counts for little beyond them.',
 });
 /** The card's position as its standing bears it. @param {Record<string, any>} npc @param {unknown} position */
 const positionForStanding = (npc, position) => (npc?.influence === 'low' && typeof position === 'string' && LOW_STANDING_TWIN[position]) || position;
@@ -844,4 +845,15 @@ export function settleConstraintsToRecord(settlement) {
   const refused = cards.filter((c) => { const row = CONDITIONED.get(c?.activeConstraint); return row && !declarationAdmits(declarationOf(row), facts, { ctx: { npc: c } }).admitted; });
   if (!refused.length) return;
   settlement.npcs = cards.map((c) => { const [own] = refused.includes(c) ? constraintLinesOf(c, settlement) : []; return own ? { ...c, activeConstraint: own } : c; });
+}
+
+/**
+ * EVERY CARD'S PLACE ON THE FINISHED RECORD (SLIPS POWER): the line as `people/cardPlaceShown.js` reads it beside the last shares, the last
+ * ties and the ruler's place. In place; draw-free; where no line is denied, nothing is written.
+ * @param {any} settlement
+ */
+export function settleCardPlacesToRecord(settlement) {
+  const cards = /** @type {any[]} */ (settlement?.npcs || []);
+  const placed = cards.map((c) => { const line = c?.structuralPosition ? cardPlaceShown(c, settlement) : null; return line && line !== c.structuralPosition ? { ...c, structuralPosition: line } : c; });
+  if (placed.some((c, i) => c !== cards[i])) settlement.npcs = placed;
 }

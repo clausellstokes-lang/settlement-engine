@@ -39,14 +39,14 @@ export const POSITION_VARIANTS = Object.freeze({
     Object.freeze({ text: "Holds the seat in good years, when it can meet its costs.", needs: ['prosperity: ≥ comfortable'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Holds the seat, with enough coin for the everyday work and little over.', needs: ['prosperity: moderate'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Holds the seat in a place that sends out {export} and is paid for it.', needs: ['export good'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Holds the seat in a quiet season, with time to act.', needs: [], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Holds the seat, and deals with whatever comes to its door.', needs: [], excludes: ['crisis'] }),
   ]),
   military__stable__dominant: Object.freeze([
     Object.freeze({ text: 'Commands {house}, and sees to the drill, the roster and the gear.', needs: ['own house'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Commands those under arms, who walk the walls and have little else to do.', needs: ['walls'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Commands those under arms, who mostly watch the market crowds and stop the odd brawl.', needs: ['market'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Commands those under arms in a large place at peace, where the work is many small quarrels.', needs: ['population: large'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Keeps those under arms ready, season after season.', needs: [], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Commands those under arms, and sees that the walls are manned.', needs: ['walls'], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Commands those under arms, who watch the market crowds among their other duties.', needs: ['market'], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Commands those under arms in a large place, where much of the work is small quarrels.', needs: ['population: large'], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Keeps those under arms ready for when they are needed.', needs: [], excludes: ['crisis'] }),
     Object.freeze({ text: 'Commands those under arms; the work is the rounds, the roll and the pay.', needs: [], excludes: ['crisis'] }),
     Object.freeze({ text: 'Commands those under arms, and has to keep idle hands sharp.', needs: [], excludes: ['crisis'] }),
   ]),
@@ -55,9 +55,9 @@ export const POSITION_VARIANTS = Object.freeze({
     // the read's rewrite: the count of houses struck, the large place alone
     Object.freeze({ text: 'Leads the faith across a large place, where its people are too many for one priest to know.', needs: ['population: large', 'church'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Leads the faith in a small place, where the priest knows every family by name.', needs: ['population: small', 'church'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Leads the faith in an ordinary year, with its weddings, feast days and burials.', needs: [], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Leads the faith, and sees to its weddings, feast days and burials.', needs: [], excludes: ['crisis'] }),
     Object.freeze({ text: 'Leads the faith, and looks after the services and the poor.', needs: [], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Leads the faith, with no crisis to call its people together.', needs: [], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Leads the faith, and knows who comes to pray and who has stopped coming.', needs: [], excludes: ['crisis'] }),
   ]),
   economy__stable__subordinate: Object.freeze([
     Object.freeze({ text: 'Keeps {house} going, one of the smaller houses in the trade.', needs: ['own house'], excludes: ['crisis'] }),
@@ -86,7 +86,7 @@ export const POSITION_VARIANTS = Object.freeze({
     Object.freeze({ text: 'Heads {house}, which does ordinary spellwork.', needs: ['own house'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Heads the casters of a large place, where there is call for spells every day.', needs: ['population: large'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Heads the casters in good years, when people can afford to pay for spellwork.', needs: ['prosperity: ≥ comfortable'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Heads the casters in a quiet season, with ordinary charms and wards to make.', needs: [], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Heads the casters, with ordinary charms and wards to make.', needs: [], excludes: ['crisis'] }),
   ]),
   // the old families' row also serves the four crisis keys the writer fills from it, so its wordings claim no calm
   other__stable__dominant: Object.freeze([
@@ -140,12 +140,12 @@ export const POSITION_VARIANTS = Object.freeze({
 export const CONSTRAINT_VARIANTS = Object.freeze({
   // the seat's holder in a calm place: a plain limit of the office, read from who shares the seat and what the place has
   government__stable__dominant: Object.freeze([
-    Object.freeze({ text: 'Nothing is done here until the rest of the council agrees.', needs: ['ruling body'], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Nothing large is done here until enough of the council agrees.', needs: ['ruling body'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Must deal with the guild on anything that touches prices or wages.', needs: ['guild'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Has no say over the church or its clergy, and can only ask.', needs: ['church'], excludes: ['crisis', 'ruler: priest'] }),
     Object.freeze({ text: 'Any new building or hire means asking the households for more coin.', needs: ['prosperity: moderate'], excludes: ['crisis'] }),
     Object.freeze({ text: 'There is coin to spend, but every new cost has to be argued for before those who pay it.', needs: ['prosperity: ≥ comfortable'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Has no paid hands, so nothing is done unless the neighbours are willing.', needs: ['militia'], excludes: ['crisis', 'paid watch', 'garrison', 'mercenary'] }),
+    Object.freeze({ text: 'Has few paid hands, so nothing large is done unless the neighbours are willing.', needs: ['militia'], excludes: ['crisis', 'paid watch', 'garrison', 'mercenary'] }),
     Object.freeze({ text: 'Must pay for every extra round the watch walks.', needs: ['paid watch', 'watch'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Rules by custom, and can only talk round a household that will not listen.', needs: ['ruler: elder', 'population: small'], excludes: ['crisis', 'court sits'] }),
     Object.freeze({ text: 'Cannot push anything through against the strongest power in the place, which outweighs the seat.', needs: ['seat outranked'], excludes: ['crisis'] }),
@@ -163,7 +163,7 @@ export const CONSTRAINT_VARIANTS = Object.freeze({
     Object.freeze({ text: 'There is no coin for a larger force without new dues.', needs: ['prosperity: moderate'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Much of its strength is neighbours who turn out when called, and they have fields and trades to get back to.', needs: ['militia'], excludes: ['crisis', 'paid watch'] }),
     Object.freeze({ text: 'Finds it hard to argue for paying hired companies.', needs: ['mercenary'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'The seat decides how many may be kept under arms.', needs: [], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Cannot keep more under arms than the place can feed.', needs: [], excludes: ['crisis'] }),
     Object.freeze({ text: 'Must share the coin for keeping order with the paid watch, whom people see every day.', needs: ['paid watch', 'watch'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Those under arms are spread thin across many streets.', needs: ['population: large', 'tier: ≥ village'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Discipline slips when nothing happens, however much they drill.', needs: [], excludes: ['crisis'] }),
@@ -175,7 +175,7 @@ export const CONSTRAINT_VARIANTS = Object.freeze({
     Object.freeze({ text: 'The other priests obey in name, but each goes their own way.', needs: ['population: large', 'church'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Those who give most in good years also want a say.', needs: ['prosperity: ≥ comfortable'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Has only what people choose to give.', needs: [], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Doing the work well earns thanks, but little say.', needs: [], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Doing the work well earns thanks, and seldom anything more.', needs: [], excludes: ['crisis'] }),
     Object.freeze({ text: 'Oaths and marriages are the faith\'s to bless, but quarrels over them go before the court.', needs: ['court sits'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Must look after the faith\'s own people as well as its flock.', needs: [], excludes: ['crisis'] }),
   ]),
@@ -221,7 +221,7 @@ export const CONSTRAINT_VARIANTS = Object.freeze({
   // the small places' crisis rows (a trouble the record already names: the wordings change the vantage, never the weight)
   government__governance_fractured__dominant: Object.freeze([
     Object.freeze({ text: 'Cannot act without the council, which agrees on nothing.', needs: ['ruling body'], excludes: [] }),
-    Object.freeze({ text: 'Has no paid hands to make its word stick, and must win people back one household at a time.', needs: ['militia'], excludes: ['paid watch', 'garrison', 'mercenary'] }),
+    Object.freeze({ text: 'Has few paid hands to make its word stick, and must win people back one household at a time.', needs: ['militia'], excludes: ['paid watch', 'garrison', 'mercenary'] }),
     Object.freeze({ text: 'Everyone here talks about each new attempt to take charge.', needs: ['population: small'], excludes: [] }),
     Object.freeze({ text: 'People have learned that nothing happens if they refuse.', needs: [], excludes: [] }),
   ]),

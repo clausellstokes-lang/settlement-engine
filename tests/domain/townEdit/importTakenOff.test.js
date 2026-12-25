@@ -9,7 +9,8 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { goodsAccountOf, goodsBalanceOf, workGoods } from '../../../src/domain/supply/goodsAccount.js';
 import { goodsPlanOf, goodsTownOf, namesOnly, struckLines, WARES } from '../../../src/domain/supply/goodsTownInputs.js';
 import { PRICE_STEPS } from '../../../src/domain/display/priceWords.js';
-import { tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
+import { supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
+import { chainOutputsShown, tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { waresPassHere, chainsOnPage } from '../../../src/domain/display/chainsOnPage.js';
 import { projectShareVeil, writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
@@ -139,6 +140,11 @@ describe('down the whole line', () => {
       expect(told(city, 'owner').exports, `${ware} is made here of what is brought in: the ground of the test`).toContain(ware);
       const without = cut(city, label);
       expect(without.economicState.primaryImports).not.toContain(label); // anchored: `cut` found the label on that same list
+      // and a ware whose only maker stands still leaves the exports and the card's yields, whoever else works beside him; one that is made with less stays
+      const stands = ware === 'Wine' && supplyOfHouse(without, 'Vintner')?.state === 'stopped';
+      expect([ware, stands], 'the vintner is the one maker of wine here, and has nothing to press').toEqual([ware, ware === 'Wine']);
+      expect(told(without, 'owner').exports.includes(ware)).toBe(!stands);
+      expect(chainsOnPage(without).flatMap((c) => chainOutputsShown(c, without, { audience: 'owner' })).includes(ware)).toBe(!stands);
       for (const [was, now, audience] of [[city, without, 'owner'], [served(city), served(without), 'player']]) {
         const [before, after] = [told(was, audience), told(now, audience)];
         for (const list of ['exports', 'imports', 'needed', 'local', 'passes']) expect(after[list].filter((row) => !before[list].includes(row)), `${label}, ${audience}, ${list}`).toEqual([]);

@@ -38,7 +38,7 @@ const CATEGORY = Object.freeze({ folk: 'government', occupiers: 'military', nobi
  * @type {Readonly<Record<GridPower, string>>}
  */
 export const HOLDER_LINES = Object.freeze({
-  nobility: 'Hereditary landowners; the land, the rents and the last word are all theirs.',
+  nobility: 'The people who hold land here also hold the seat; land and rents come before other business.',
   merchants: 'The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic access is purchased.',
   religion: 'Religious law is the law here; the clergy run the place as well as its worship, and the faith decides what is allowed.',
   military: 'The people who bear arms for the place also run it, so its defence comes first.',

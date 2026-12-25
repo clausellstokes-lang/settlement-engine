@@ -11,7 +11,7 @@ import { INPUT, INPUT_GAP_HELD_EVERYWHERE, SPENT_GROUND_YIELD, SURPLUS_HOUSES, h
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { NOT_CARRIED_NEEDS } from '../../data/supplyLineTables.js';
 import { crisisOf } from '../facts/crisisKind.js';
-import { housesOnSpentGround, housesShortOf, housesWantingTradeInput, ventureHouseOf } from '../facts/houseInputAtHand.js';
+import { diggingLackOf, housesOnSpentGround, housesShortOf, housesWantingTradeInput, ventureHouseOf } from '../facts/houseInputAtHand.js';
 import { STORY_OF_RECORD, sourceStoryOf, ventureMarkText } from '../facts/supplyStory.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -21,8 +21,7 @@ import { entryMeetsName } from '../supply/listEntryGoods.js';
 import { hasTradeRouteConnection } from '../tradeRouteSemantics.js';
 import { carriersOf } from './foodCarrier.js';
 import { foodRowShown } from './foodRowShown.js';
-import { SOURCE_GROUNDS } from '../facts/houseKinds.js';
-import { gapNounOf, sourceGround } from './houseLack.js';
+import { gapNounOf } from './houseLack.js';
 import { wareNameOf } from './wareNames.js';
 
 /** @typedef {'stopped' | 'short' | 'bought'} SupplyState */
@@ -233,21 +232,11 @@ export function ventureOf(s, name) {
   return venture && venture.name === name ? ventureMarkText(venture) : null;
 }
 
-/** The institutions that only dig: with their ground worked out they have nothing to sell. */
-const DIGGINGS = new Set(['mine', 'mine_open_cast', 'stone_quarry', 'peat_cutter']);
-/** What a digging house whose every ground is worked out used to dig, or null. @param {Rec} s @param {Rec} house @returns {string | null} */
-function diggingsSpent(s, house) {
-  const id = String((typeof house.catalogId === 'string' && house.catalogId) || catalogIdForName(house.name) || '');
-  if (!DIGGINGS.has(id) || isCustom(house) || !sourceGround(/** @type {any} */ (s), house)) return null;
-  const ground = arr(s.config?.nearbyResourcesDepleted).find((key) => SOURCE_GROUNDS[id]?.includes(key));
-  return /** @type {Record<string, string>} */ (SPENT_GROUND_YIELD)[ground] ?? 'ore';
-}
-
-/** Whether this institution only digs, and there is nothing left to dig. @param {unknown} town @param {string} name @returns {boolean} */
-export function isDugOut(town, name) {
-  const house = liveInstitutions(/** @type {any} */ (town)).find((h) => h?.name === name);
-  return !!house && diggingsSpent(/** @type {Rec} */ (town), house) !== null;
-}
+/** Whether this institution only digs, and there is nothing left to dig, by nature or by magic. @param {unknown} town @param {string} name @returns {boolean} */
+export const isDugOut = (town, name) => dugLackOf(town, name)?.state === 'stopped';
+/** Whether it only digs, and its ground is worked out, wholly or but for magic. @param {unknown} town @param {unknown} name @returns {boolean} */
+export const isDigging = (town, name) => dugLackOf(town, name) !== null;
+const dugLackOf = (/** @type {unknown} */ town, /** @type {unknown} */ name) => diggingLackOf(town, liveInstitutions(/** @type {any} */ (town)).find((h) => h?.name === name));
 
 /** @param {Rec} s @param {string} name @returns {Supply | null} what it lacks, before a crisis is asked */
 export function lackOfHouse(s, name) {
@@ -255,9 +244,9 @@ export function lackOfHouse(s, name) {
   if (!house || ventureOf(s, name)) return null;
   if (hasGoodsAccount(/** @type {any} */ (s))) {
     const lack = storedLackSaid(s, arr(s.economicState?.supplyMarks).find((m) => m?.house === name));
-    // the Resources page says "The mine is worked out." of it: it digs nothing, whatever the account finds elsewhere
-    const spent = lack?.state === 'stopped' ? null : diggingsSpent(s, house);
-    return said(spent ? { state: 'stopped', nouns: [spent] } : lack);
+    // a mine with nothing left to dig is stopped, and one that magic gives a part of its ground is short, whatever the account finds elsewhere
+    const dug = diggingLackOf(s, house);
+    return said(dug && lack?.state !== 'stopped' && (dug.state === 'stopped' || lack?.state !== 'short') ? { state: dug.state, nouns: [dug.noun] } : lack);
   }
   return isCustom(house) ? null : said(olderLackOfHouse(s, house));
 }
