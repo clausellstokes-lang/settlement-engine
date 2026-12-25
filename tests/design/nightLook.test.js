@@ -100,7 +100,9 @@ describe('(3) by day the sheet says nothing', () => {
     expect([...outside.matchAll(/(--[\w-]+):/g)].map((m) => m[1])).toEqual(['--stay-dark', '--stay-paper', '--stay-wash']);
   });
   test('every night value stands under it, on a screen alone', () => {
-    const inside = SHEET.slice(SHEET.indexOf('@media screen')); expect(inside.match(/[^{}]+(?=\{)/g).map((s) => s.trim())).toEqual(['@media screen', ':root[data-night]']);
+    const inside = SHEET.slice(SHEET.indexOf('@media screen')); // the second rule is no value: a word of the site's foot, which is dark by day as well, takes no wash under the pointer at night
+    expect(inside.replace(/\/\*[\s\S]*?\*\//g, '').match(/[^{}]+(?=\{)/g).map((s) => s.trim())).toEqual(['@media screen', ':root[data-night]', ':root[data-night] footer:has([data-sf-footer-links]) .sf-btn:hover']);
+    expect(inside).toMatch(/footer:has\(\[data-sf-footer-links\]\) \.sf-btn:hover \{ background-color: transparent; \}/);
   });
   test('a name falls back to its day value, and a tone seen through keeps its own share of the colour', () => {
     expect(named('sem-text-body', '#4A3B22')).toBe('var(--sem-text-body, #4A3B22)');

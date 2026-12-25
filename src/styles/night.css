@@ -68,4 +68,7 @@
     --sw-FDF8E8: #2C281A; --sw-FDF8EC: #2C281D; --sw-FFCFCF: #512C2D; --sw-FFF5F5: #2E271D; --sw-FFF7EC: #2E271D; --sw-FFFBF5: #2F271A;
     --sw-FFFDF8: #2F271A; --sw-FFFFFF: #342B1D;
   }
+  /* THE SITE'S FOOT IS DARK BY DAY AS WELL, and under the pointer a word there takes ink on ink, which nobody sees. By night it takes nothing,
+     so that no pale box stands round it; what the pointer shows is the words' own sign (a11y.css). */
+  :root[data-night] footer:has([data-sf-footer-links]) .sf-btn:hover { background-color: transparent; }
 }
