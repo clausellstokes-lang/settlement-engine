@@ -40,6 +40,9 @@ temper of a person whose secret denies it (class 5), with the wants and manners 
 
 A saved settlement prints the new sentences of 8, 11 and 12 through src/domain/display/linesSaidAnew.js. That file, claimStanding.js, rulingStructure.js,
 majorPowers.js, blocNames.js and governmentGrid.js belong to the lane of power: single lines were changed there.
+wantsThatFit.js belongs to the lane of ties: two single lines were changed there, so that a want chosen on the person's page stands and the
+list of a truce holds its line as it is now said. Where the two lanes meet in linesThatFit.js, a shared copy keeps the saying it was served,
+and the lines are laid again until nothing moves, so that a second reading says the same.
 
 FORGE-AND-PRINT.md gives a printed settlement its own id now, as the order asks.
 

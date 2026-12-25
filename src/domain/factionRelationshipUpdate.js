@@ -640,7 +640,7 @@ const ARCHETYPE_IMPACTS = Object.freeze({
     ],
     merchant: [
       { field: 'wealth',      delta: +3, reason: 'A wave of cheap labour and new demand widens margins.' },
-      { field: 'publicTrust', delta: -3, reason: 'Gouging on rents and bread against the newcomers draws anger.' },
+      { field: 'publicTrust', delta: -3, reason: 'Gouging on rents and food against the newcomers draws anger.' },
     ],
     criminal: [
       { field: 'power',       delta: +4, reason: 'The desperate and undocumented are the underworld\'s easiest recruits.' },

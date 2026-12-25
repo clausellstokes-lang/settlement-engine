@@ -121,7 +121,8 @@ describe('TAIL-TIES-2 batch 1', () => {
     // ruling-body state, from a seated voter: r2r-hamlet-42.
     // RE-KEYED 2026-12-25 to the lowest hamlet a body rules that draws each: 12 -> 41, 10 -> 15, 1 -> 57
     // 2026-12-25 (SLIPS PEOPLE): the vote settled "the last question", since a rival of any trade may have won it and not a contract alone; the same tie of the same town
-    const kept = collectSeedFailures([['r2r-hamlet-41', 'who cast the single vote that settled'], ['r2r-hamlet-15', 'for a vote against'], ['r2r-hamlet-57', 'they have not lost a vote that mattered']], ([seed, frag]) => {
+    // RE-KEYED 2026-12-25 (R1 TIES: a vote is cast by one who sits in the council, and by nobody else): the lowest hamlet where one does, 41 stays, 15 -> 115, 57 -> 86
+    const kept = collectSeedFailures([['r2r-hamlet-41', 'who cast the single vote that settled'], ['r2r-hamlet-115', 'for a vote against'], ['r2r-hamlet-86', 'they have not lost a vote that mattered']], ([seed, frag]) => {
       const s = town(seed);
       expect(rulingBodyOf(s), seed).toBe(true);
       expect(ties(s).some((t) => tieText(t).includes(frag)), `${seed}: ${frag}`).toBe(true);

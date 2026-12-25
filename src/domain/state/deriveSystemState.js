@@ -31,6 +31,7 @@ import { deriveExportPosture } from '../display/exportPosture.js';
 import { isIsolatedRoute } from '../tradeRouteSemantics.js';
 import { canonStressors, canonImports } from '../canonicalAccessors.js';
 import { foodLedger } from '../foodLedger.js';
+import { foodShareCounts } from '../facts/foodGap.js';
 import { governanceLedger } from '../governanceLedger.js';
 import { prosperityRank } from '../../data/constants.js';
 import { isCovertOnlyImpairment } from '../entities/status.js';
@@ -139,7 +140,7 @@ function deriveResilience(s) {
   // foodSecurity label thresholds.
   const food = foodLedger(s);
   if (food.present) {
-    if (food.deficitPct > 0) {
+    if (foodShareCounts(food.deficitPct)) {
       const penalty = food.deficitPct > 40 ? 20 : food.deficitPct > 15 ? 12 : food.deficitPct > 5 ? 6 : 3;
       value -= penalty;
       risks.push(`${food.deficitPct}% food deficit`);

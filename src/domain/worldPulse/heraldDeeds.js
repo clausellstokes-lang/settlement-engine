@@ -28,7 +28,7 @@
  */
 export const CONDITION_DEEDS = Object.freeze({
   food:       { underway: (n) => `Hunger is closing on ${n}`,          done: (n) => `Famine grips ${n}`,
-                fact: (n) => `${n}'s granaries are running low, and bread has gone dear.` },
+                fact: (n) => `${n}'s granaries are running low, and food has gone dear.` },
   disease:    { underway: (n) => `Sickness is spreading through ${n}`, done: (n) => `Plague breaks out in ${n}`,
                 fact: (n) => `Fever is moving from house to house in ${n}.` },
   conflict:   { underway: (n) => `${n} is arming for war`,             done: (n) => `${n} goes onto a war footing`,

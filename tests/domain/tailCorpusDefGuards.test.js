@@ -42,7 +42,8 @@ const DECLARED = [
   { batch: 4, seed: 'r2s-succession_void-thorp-3', pool: 'DS-CND-1::DIRECTION: stable · CRISIS: succession_void', vid: 3, instead: 1, why: 'no market: "merchants deal season to season" (row 15102)' },
   { batch: 5, seed: 'r2s-wartime-town-0', pool: 'DS-DEF-2::Beasts & Monsters: plagued, perimeter AND organized force', vid: 2, instead: 1, why: 'a war: "not an emergency arrangement … nobody treats any of it as unusual" (row B06130)' },
   { batch: 5, seed: 'r2s-monster_pressure-city-0', pool: 'DS-DEF-2::Beasts & Monsters: plagued, perimeter AND organized force', vid: 2, instead: 4, why: 'a monster crisis: "not an emergency arrangement" (row B06130\'s class)' },
-  { batch: 5, seed: 'r2r-town-42', pool: 'DS-DEF-2::Economic Survival: STRONG', vid: 8, instead: 1, why: 'a food deficit even now (pressured): "nobody lies awake over a lean year" (row 14935)' },
+  // RE-KEYED 2026-12-25: r2r-town-42 -> -9, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest town that is pressured and admits v1
+  { batch: 5, seed: 'r2r-town-9', pool: 'DS-DEF-2::Economic Survival: STRONG', vid: 8, instead: 1, why: 'a food deficit even now (pressured): "nobody lies awake over a lean year" (row 14935)' },
   { batch: 6, seed: 'r2s-wartime-thorp-0', pool: 'DS-DEF-11::UNWALLED-SMALL', vid: 4, instead: 1, why: 'a war: "nothing threatens it now that a wall would keep out" (C18, UNWALLED)' },
   // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): BAR6-DEFDESK (be35850406) put a crime-wave twin at Safe v3, so the pool's
   // later members moved up one: "plain that somebody keeps it that way" is v4 (was v3) and the neighbours' line is v5 (was

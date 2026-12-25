@@ -1,6 +1,6 @@
 # STATE: people, their ties, wants, secrets, hooks and rumours
 
-Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at d86fb4d2. The list is people.md beside this file.
+Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at be706a27. The list is people.md beside this file.
 
 ## What stands
 
@@ -64,7 +64,10 @@ Tests set to the new truth, each with its reason on the line:
 - tests/domain/personRenameReachesSentences.test.js: the tie it renames says "envies ...'s friends" now, for nobody wants a post they could never hold.
 - tests/generators/people/titleLinesNeedWhatTheyOffer.test.js, tests/generators/powerVerbAgreement.test.js, tests/generators/tailNarrativeRows.test.js:
   a secret is asked whether it fits the person, so one witness in each moved to another town of its family.
-- tests/generators/tailTiesBatch1.test.js: a tie is asked whether the two can bear it, so one witness of the old debt moved.
+- tests/generators/tailTiesBatch1.test.js: a tie is asked whether the two can bear it, so one witness of the old debt moved; two of the council line with the ties lane's votes.
+- tests/generators/people/titleLinesClaimTheTrade.test.js, tests/generators/people/boundCardLines.test.js: a secret is asked whether it fits the
+  person, so one witness moved and one more birth is read.
+- tests/domain/people/wantsThatFit.test.js: the want of a truce as it is now said, and a want chosen on the person's page.
 
 The ledgers docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json and institutionDescVariants.INSTITUTION_DESC_VARIANTS.json
 hold the reworded lines letter for letter; no declaration in them moved. The compendium (generated) and the search say "Mentor and pupil"; the entry's address stands.

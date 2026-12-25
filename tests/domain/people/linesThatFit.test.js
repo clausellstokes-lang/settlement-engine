@@ -202,6 +202,13 @@ describe('what the second readers found (2026-12-25)', () => {
     }
     expect(ties).toBeGreaterThan(50);
   }, 60000);
+  test('a second reading of a birth says the same as the first', async () => {
+    await loadGenerationLawPayloads();
+    for (const seed of ['rdr-metropolis-2', 'rdr-metropolis-6', 'rdr-city-6', 'rdr-town-3']) {
+      const s = generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
+      expect(peopleLinesThatFit(s), seed).toBe(s);
+    }
+  }, 60000);
   test("the maker's words for a tie stand on a served copy", () => {
     const words = 'Ada and Berta were sworn sisters once.';
     const stored = town([smith, lord], [tie('peer_rivalry', 2, smith, lord, { description: `\ue000${words}` })]);

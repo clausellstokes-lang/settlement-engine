@@ -34,7 +34,8 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-metropolis-14', 'Sells stone by the block and the cart; wants half paid before cutting begins.', 'Sells by the block and the cart, from what the quarry still gives, with half paid before cutting begins.'],
   ['r2s-plague_onset-village-2', 'Sells leather to anyone; cash only.', 'Sells leather to anyone with cash when there are hides to be had.'],
   ['r2s-under_siege-hamlet-3', 'Offers a cup and talk of the herd and the weather.', 'Offers a cup and talk of the weather and the price of milk.'],
-  ['r2s-indebted-hamlet-6', 'Waters the milk before it goes to market and has done so for years', 'Has watered the milk for years, whenever there was milk to sell'],
+  // RE-KEYED 2026-12-25: hamlet-6 -> hamlet-23, why: a secret is asked whether it fits the person (slips/people); the lowest that prints the hedge
+  ['r2s-indebted-hamlet-23', 'Waters the milk before it goes to market and has done so for years', 'Has watered the milk for years, whenever there was milk to sell'],
   ['r2s-religious_conversion-hamlet-1', 'Sells milk, butter and cheese at the posted price.', 'Sells milk, butter and cheese at the posted price, when the cows are giving.'],
   ['r2r-hamlet-12', "Has been grazing the herd on a neighbour's land at night", "Has grazed the herd on a neighbour's land at night, whenever there was a herd to graze"],
   ['r2r-hamlet-18', 'the best places to hunt', 'where the hunting has been best'],
