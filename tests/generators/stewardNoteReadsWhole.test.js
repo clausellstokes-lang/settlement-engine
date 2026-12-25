@@ -10,14 +10,16 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
+// RE-KEYED 2026-12-25: rr2s-town-calm-rand-9 -> 49, the lowest whose steward's note draws this line (49 54 78 159 of 200)
+
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
 const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 describe('COHERENCE-POWERS-8 #565 · the steward\'s note reads whole', () => {
-  it('rr2s-town-calm-rand-9 (the app\'s shape): "each would say it does", never "both would say themselves"', async () => {
+  it('rr2s-town-calm-rand-49 (the app\'s shape): "each would say it does", never "both would say themselves"', async () => {
     await loadGenerationLawPayloads();
     const cfg = birthConfig({ ...DEFAULT_CONFIG, settType: 'town', selectedStressesRandom: false, selectedStresses: [], _randomizePriorities: true });
-    const s = /** @type {any} */ (generateSettlementPipeline(cfg, null, { seed: 'rr2s-town-calm-rand-9', customContent: {} }));
+    const s = /** @type {any} */ (generateSettlementPipeline(cfg, null, { seed: 'rr2s-town-calm-rand-49', customContent: {} }));
     const text = JSON.stringify(s.powerStructure.factions.map((/** @type {any} */ f) => f.desc));
     expect(text).toContain('Which one actually governs depends on the day and the question; each would say it does.');
     expectAbsentWithAnchor(text, 'both would say themselves', 'each would say it does', 'the steward note reads whole');

@@ -87,7 +87,10 @@ describe('a birth under the grid\'s law', () => {
       expect([tier, governingName, government, seat.kind, seat.way, seat.why]).toEqual([tier, 'The Occupiers', 'Occupation Authority', 'occupation', 'office', { seat: 'occupied', way: [] }]);
       // R83 (the owner's word of 05:28:54 UTC on 2026-12-22): the title is the people's own word for the box, here the Germanic one
       const [his, hers] = ['thorp', 'hamlet', 'village'].includes(tier) ? ['Burgvogt', 'Burgvögtin'] : tier === 'town' ? ['Landvogt', 'Landvögtin'] : ['Landpfleger', 'Landpflegerin'];
-      expect(seat.title).toBe(seat.sex === 'female' ? hers : his);
+      // RE-AIMED 2026-12-25: a seat of no sex wore the older form; it wears now the form of the one of the seat's power who holds it (625a1c4eb4)
+      expect(seat.sex).toBe(null);
+      const holder = s.npcs.find((p) => p.memberships.some((m) => m.power === governingName && m.rank === 1));
+      expect(seat.title).toBe(holder?.gender === 'female' ? hers : his);
       expect(seat.standing.power).not.toBe('The Occupiers');
       expect(ALL_GOVERNMENT_NAMES).toContain(seat.standing.government.name);
     }

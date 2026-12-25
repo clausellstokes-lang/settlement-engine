@@ -459,6 +459,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
+            "food brought in",
             "no crisis: under_siege"
           ],
           "text": "{settlement} does not grow enough to eat. Every week it pays for food from outside.",
@@ -470,6 +471,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
+            "food brought in",
             "grain",
             "no crisis: under_siege"
           ],
@@ -3910,6 +3912,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
+            "food brought in",
             "no crisis: under_siege"
           ],
           "text": "{settlement} grows far less food than it needs, and not enough comes in to make up the rest.",
@@ -3921,6 +3924,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
+            "food brought in",
             "no crisis: under_siege"
           ],
           "text": "There is not enough here and there has not been for a while. What comes in helps, but it is too little.",

@@ -94,6 +94,19 @@ export function chainMagicallySustained(chain) {
 }
 
 /**
+ * HOW MUCH OF A WORKED-OUT GROUND MAGIC GIVES BACK, ONE READER: the account of goods (`supply/goodsTownInputs.js`), the mark of a mine or a
+ * quarry, the scene, the resources and the chains' cards ask here. A line of the ground that carries a magic note is helped by magic; one that magic
+ * holds up whole gives in full.
+ * @param {unknown} lines `economicState.activeChains` @param {string} key a ground that is worked out
+ * @returns {'whole' | 'part' | null} null: no magic is at work on it
+ */
+export function groundHeldByMagic(lines, key) {
+  const lifted = (Array.isArray(lines) ? lines : []).filter((line) => line?.resourceKey === key && line.magicNote);
+  if (lifted.length === 0) return null;
+  return lifted.some(chainMagicallySustained) ? 'whole' : 'part';
+}
+
+/**
  * @typedef {Object} MagicRelianceSource
  * @property {unknown} [institutions]
  * @property {unknown} [npcs]

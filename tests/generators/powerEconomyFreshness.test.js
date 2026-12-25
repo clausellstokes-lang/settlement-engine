@@ -221,11 +221,13 @@ describe('bounded final economy -> power reconciliation', () => {
   // publicLegitimacy equals computePublicLegitimacy(final economy, final defense label, tier) in 3,000 of 3,000, so no
   // defect is hiding behind the move. Re-hunted exactly as before, every check of this arm applied: 875, 1151, 1221,
   // 1238, 1567, 1690, 2038, 2143, 2813 and 2994 are the hits in 0..2999; 875 is the first.
-  test('econ-power-freshness-875 consumes Moderate, not provisional Comfortable', () => {
+  // RE-KEYED 2026-12-25: 875 -> 706. Prosperity follows what a place sells and lacks (16d4381ac3), so the economy seldom moves between the two steps: 0..705 hold
+  // no stale join, 706 is the first, and it turns the other way (a provisional Moderate settles to Comfortable). The law is the same: the closeout consumes the last word
+  test('econ-power-freshness-706 consumes Comfortable, not provisional Moderate', () => {
     const snapshots = {};
     const settlement = generate(
       STALE_SEED_CONFIG,
-      'econ-power-freshness-875',
+      'econ-power-freshness-706',
       {
         onStep(name, ctx) {
           if (
@@ -249,18 +251,18 @@ describe('bounded final economy -> power reconciliation', () => {
       },
     );
 
-    expect(snapshots.generatePower.prosperity).toBe('Comfortable');
-    expect(snapshots.generatePower.legitimacy.breakdown.prosperity).toBe(8);
-    expect(snapshots.economyReconcilePass.prosperity).toBe('Moderate');
+    expect(snapshots.generatePower.prosperity).toBe('Moderate');
+    expect(snapshots.generatePower.legitimacy.breakdown.prosperity).toBe(0);
+    expect(snapshots.economyReconcilePass.prosperity).toBe('Comfortable');
     // This is the exact stale join: immediately after the economy changes,
-    // power still carries Comfortable's +8 until the bounded closeout runs.
+    // power still carries Moderate's 0 until the bounded closeout runs.
     expect(
       snapshots.economyReconcilePass.legitimacy.breakdown.prosperity,
-    ).toBe(8);
+    ).toBe(0);
 
     expect(
       snapshots.powerEconomyReconcilePass.legitimacy.breakdown.prosperity,
-    ).toBe(0);
+    ).toBe(8);
     // Split re-pinned 2026-08-01: wave I1 added four information-brokerage entries to the
     // town/city catalogs, which moves this city's institution mix and so the power the
     // bounded closeout re-derives from the FINAL economy. Two powers traded one point
@@ -271,23 +273,24 @@ describe('bounded final economy -> power reconciliation', () => {
     // Re-pinned 2026-11-06 for seed 875 (LANDING-7 R-E12, above): the table below is seed 875's.
     // Re-pinned 2026-12-22 (THE WHOLE COPY, DIAL 1): the crime power is weighed by its trade (9 -> 8), so four powers trade a point,
     // and the mages' power is named "Arcane"; the total still sums to 100.
+    // Pinned 2026-12-25 for seed 706.
     expect(snapshots.powerEconomyReconcilePass.powers).toEqual({
-      'Religion': 26,
-      'Military': 15,
-      'Merchant City Council': 14,
-      'Merchants': 10,
-      'Artisans': 8,
-      "Thieves' Guild": 8,
-      'Quarantine Council': 8,
-      'Nobility': 6,
-      'Arcane': 5,
+      'City-State Council': 26,
+      'Religion': 20,
+      'Military': 13,
+      'Merchants': 8,
+      'Arcane': 8,
+      'Artisans': 7,
+      'Quarantine Council': 7,
+      "Thieves' Guild": 6,
+      'Nobility': 5,
     });
     // 2026-12-22 (THE WHOLE COPY, DIAL 1): the rule of weight reads the finished record after the closeout (weightPass.js) and weighs the
-    // crime power by its trade there, so one point goes from the Thieves' Guild to Religion; every other power is the closeout's.
+    // crime power by its trade there, so one point goes between the Thieves' Guild and one open power (here to the guild, from the council); every other power is the closeout's.
     // (Measured over seeds 0..1499 of this config: 4 hold the stale join, and the rule moves a point in each.)
     expect(powerByFaction(settlement)).toEqual({
       ...snapshots.powerEconomyReconcilePass.powers,
-      'Religion': 27,
+      'City-State Council': 25,
       "Thieves' Guild": 7,
     });
     expect(
