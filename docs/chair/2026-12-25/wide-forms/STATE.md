@@ -15,15 +15,18 @@ it had before 2026-12-25 (commit e604dbd5d4).
   tablet; the sliders, the search, the folds and the line of outcome run to the paper's end; a name's line is 460 px, a
   number's 144.
 - The adding and editing pages (townPages.css, AddingNames.jsx): beside the list "What changes" keeps its place; on a narrow
-  page it stands under the list (it stood over it), but the names found while one writes stay over the lines one writes in;
-  a settlement's name has a line of 460 px; the two states of a resource are written at 14 px (13 before).
+  page it stands above the list, near the press, as before; a page that adds or changes ends with its last line, its paper no
+  taller for a tall window (editKitPage.css, the least height of a window is gone); a settlement's name has a line of 460 px; the two states of a resource are written at 14 px (13 before).
 - Account: its lines grow with the paper, 14 px to 18 at 2560, by one shared size (account/accountTheme.js, FS); a
   password, a name, a code and the phrase that confirms a deletion have fields of 460 px at the most (SHORT_FIELD); under
   900 px the menu stands above the panel, its lines one after another, and the panel has the whole paper; a name's field and
   its two presses wrap on a phone (they ran past the screen).
-- Support: a ticket's category and priority are 256 px each, side by side as before; its long fields run on; "Send" on the
+- The Sharing page's form (gallery/makerSharing.css): its lines and long fields run on, the title's field keeps 640 px, the
+  mark that copies the address stands beside the address, and no empty room is left under the form.
+- Support: the page /feedback writes its lines, its answer after a send and its line of failure in Account's growing size, 14 px
+  at the least (two of them were 12). A ticket's category and priority are 256 px each, side by side as before; its long fields run on; "Send" on the
   page /feedback is as wide as its word.
-- Messages (accountMail.css): the writing, the report and the blocked list lose their caps; no row runs past the paper at
+- Messages (accountMail.css), and the subscription's list (accountSheet.css): every line grows with the paper; the writing, the report and the blocked list lose their caps; no row runs past the paper at
   720 px any more.
 - The three pages a mail leads to stand on the one wide sheet, their fields in the middle, 460 px at the most; the sign-in
   pop-up keeps its width, its two tabs are written at 14 px (12 before).
@@ -37,11 +40,12 @@ it had before 2026-12-25 (commit e604dbd5d4).
 - tests/helpers/sheetReader.js: reads a product written with spaces, `calc(1.75 * var(--sg-text))`.
 - src/styles/siteWash.css and src/config/pageBackgrounds.js: not touched.
 
-## For the chair to decide
+## Left to the join
 
-The page where one edits words, and those of an NPC and a rumour, keep an empty column at the right (224 px) until a name is
-found while one writes. The column was left as the base has it, so the lines end at it. Taking it away while it is empty
-would make the lines run on, and break them anew at the first name found.
+The empty column at the right of the pages where one writes goes (the chair's answer). lane/wide-dossier-2026-12-25 does it for the
+page that edits a text and for a rumour's page (564e1be090), and takes the cap off `.tp-find__input`. The two pages of an NPC keep
+an aside that always holds an element, which lane/what-changes-2026-12-25 fills: that one is for the join. Nothing of it is done
+here. makerSharing.css, editKitPage.css and townPages.css are changed on lane/wide-dossier-2026-12-25 too, on other lines.
 
 ## What is red and why
 
@@ -67,7 +71,12 @@ on lane/visit-tests-2026-12-25); siteGrammarSheet (3), signinSheet (3), routeShe
 
 `npm run build:edge-shared` (do not commit what it writes), then
 `npx playwright test e2e/wide-forms.spec.js --project chromium --trace off`. It reads each page at 2560, 1440, 1024, 768,
-720 (a zoom of 200 percent), 390 and 320 px with e2e/support/formFaults.js and e2e/support/paperSpace.js.
+720 (a zoom of 200 percent), 390 and 320 px with e2e/support/formFaults.js and e2e/support/paperSpace.js: the forge's two screens,
+Account's sections, Messages (the list, a conversation, a message being written), Support before and after a send, sent and failed;
+and over 600 px every page that adds or changes and the page that edits a text, with where their paper ends.
+NOT READ BY IT: the page of the powers (closed by its one constant), the page of an NPC who is already there (the page of a new one
+is), the Sharing page, the sign-in pop-up and the three pages a mail leads to. Those were measured and looked at by hand.
+e2e/support/mailServer.js is the stand-in server of e2e/private-messages.spec.js, moved whole so that both read it.
 
 ## New words for a reader
 

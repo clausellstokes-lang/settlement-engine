@@ -4,9 +4,9 @@
    no rounded corner, no shadow. Every colour by the house's name; no text under 14 px on a desk or under 12 px on a phone.
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* THE PAGE: in the dossier's own column, the paper at least the window's height. It rises from where its quill stood to its
+/* THE PAGE: in the dossier's own column, and it ends with its last line, however tall the window. It rises from where its quill stood to its
    place on the house's settle time and curve, and its ink comes up on the ink time; place and opacity alone. */
-.ek-page { min-height: 100vh; animation: ek-rise var(--oc-motion-settle) var(--oc-ease-settle) both; }
+.ek-page { animation: ek-rise var(--oc-motion-settle) var(--oc-ease-settle) both; }
 @keyframes ek-rise {
   from { opacity: 0; transform: translateY(var(--ek-rise, 0px)); }
   to { opacity: 1; transform: translateY(0); }
