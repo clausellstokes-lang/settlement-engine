@@ -106,6 +106,21 @@ for (const [width, height] of [[1440, 900], [768, 1024]]) {
   });
 }
 
+for (const [width, height] of [[844, 390], [1440, 520]]) {
+  test(`in a low window, ${width} by ${height}, the line on the opening picture keeps clear of the words over it`, async ({ page }) => {
+    await home(page, width, height);
+    const m = await page.evaluate(() => {
+      const hero = document.querySelector('.sf-landing-hero');
+      const cue = hero.querySelector('.sf-landing-cue').getBoundingClientRect();
+      const words = [...hero.querySelectorAll('h1, p, button, div')].filter((el) => el.textContent.trim() && !el.closest('.sf-landing-cue'));
+      return { gap: cue.top - Math.max(...words.map((el) => el.getBoundingClientRect().bottom)), room: hero.getBoundingClientRect().bottom - cue.bottom, tall: hero.getBoundingClientRect().height > window.innerHeight * 0.8 };
+    });
+    expect(m.tall, 'control: the picture is there').toBe(true);
+    expect(m.gap, 'at least 16 px between the words and the line').toBeGreaterThanOrEqual(16);
+    expect(m.room, 'and the line stays on the picture').toBeGreaterThanOrEqual(40);
+  });
+}
+
 test('on a phone the home page is the opening picture alone, with no such line', async ({ page }) => {
   await home(page, 390, 844);
   await page.waitForTimeout(1500); // the parts below would have come by now

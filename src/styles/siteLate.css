@@ -65,6 +65,10 @@
 .sf-landing-cue--light, .sf-landing-cue--light:visited {
   position: absolute; bottom: 40px; left: 0; right: 0; margin: 0 auto; color: rgba(251, 245, 230, 0.88); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
+/* THE LINE'S ROOM ON THE OPENING PICTURE: the words stand in the middle of the picture, and where a low window leaves none to spare
+   they keep 20 px more under them than the picture's own 84, so that 16 px part them from the line (48 px tall, 40 px up). */
+.sf-landing-hero:has(> .sf-landing-cue--light)::before, .sf-landing-hero:has(> .sf-landing-cue--light)::after { content: ''; flex: 1 1 0px; }
+.sf-landing-hero:has(> .sf-landing-cue--light)::after { min-height: 20px; }
 .sf-landing-cue--light:hover, .sf-landing-cue--light:focus-visible { color: #FBF5E6; }
 
 /* 03 · The voice previously used `.sf-landing-voice` (#F7F0E4 opaque parchment).

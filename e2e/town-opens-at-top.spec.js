@@ -75,8 +75,32 @@ test('forged from the foot of the long form', async ({ page }) => {
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   await press.scrollIntoViewIfNeeded();
   expect(await y(page), 'control: the form is long and the press stands at its foot').toBeGreaterThan(400);
+  await page.evaluate(() => { // where the page stands on every frame that shows the forging screen
+    window.__forging = [];
+    const look = () => { if (document.querySelector('.pr-forge')) window.__forging.push(Math.round(window.scrollY)); requestAnimationFrame(look); };
+    look();
+  });
   await press.click();
   await atTheTop(page);
+  const forging = await page.evaluate(() => window.__forging);
+  expect(forging.length, 'control: the forging screen was seen').toBeGreaterThan(10);
+  expect([...new Set(forging)], 'the forging screen is seen from its top').toEqual([0]);
+});
+
+test('"Visit Cnocby" pressed at the foot of the Forge page, whose address does not change', async ({ page }) => {
+  await start(page);
+  await page.setViewportSize({ width: 1440, height: 420 }); // a short window, so that the samples stand under the fold
+  await page.goto('/forge');
+  const visit = page.getByRole('button', { name: 'Visit Cnocby', exact: true });
+  await expect(visit).toBeVisible({ timeout: 20_000 });
+  await settle(page);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await visit.scrollIntoViewIfNeeded();
+  expect(await y(page), 'control: the page was scrolled to its foot').toBeGreaterThan(300);
+  await visit.click();
+  await atTheTop(page);
+  await expect(page).toHaveURL(/\/forge$/);
+  await expect(page.getByRole('heading', { name: 'Cnocby' }).first(), 'and it is that settlement').toBeVisible();
 });
 
 test('opened by "Visit" from the middle of the Library, after another of its pages was open the last time', async ({ page }) => {

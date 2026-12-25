@@ -155,6 +155,50 @@ test.describe('THE CORNER HAS ONE BUTTON, "Back to top"', () => {
     await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBe(0);
   });
 
+  test('the mouse leaving the window past its edge hides it, and it begins hidden each time it is drawn', async ({ page }) => {
+    await page.setViewportSize(DESK);
+    await openPage(page, '/terms');
+    await page.mouse.move(700, 200);
+    await scrollTo(page, 1200);
+    const box = await up(page).boundingBox();
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    for (const [edge, out] of [['right', [DESK.width + 40, y]], ['lower', [x, DESK.height + 40]]]) {
+      await page.mouse.move(x, y);
+      await expect.poll(() => opacity(page), 'the mouse on it').toBe(1);
+      await page.mouse.move(out[0], out[1]);
+      await expect.poll(() => opacity(page), `past the ${edge} edge`).toBe(0);
+    }
+    // pressed, the mouse taken away, and the reader turns down again: hidden, with no move of the mouse since
+    await page.mouse.move(x, y);
+    await up(page).click();
+    await expect(seat(page)).toHaveCount(0, { timeout: 10_000 });
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await page.mouse.move(700, 200);
+    await page.mouse.wheel(0, 900);
+    await expect(seat(page)).toHaveCount(1);
+    expect(await seat(page).getAttribute('data-near')).toBeNull();
+    await expect.poll(() => opacity(page)).toBe(0);
+  });
+
+  for (const [what, viewport] of [['the corner\'s button', DESK], ['the phone bar\'s last seat', PHONE]]) {
+    test(`${what}: a press moves the page smoothly, and at once where less motion is asked for`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await openPage(page, '/terms');
+      for (const [reducedMotion, atOnce] of [['no-preference', false], ['reduce', true]]) {
+        await page.emulateMedia({ reducedMotion });
+        await scrollTo(page, 3000);
+        await expect(up(page)).toHaveCount(1);
+        // where the page stands two frames after the press: at its head already, or still on the way
+        const y = await up(page).evaluate((b) => new Promise((done) => {
+          b.click();
+          requestAnimationFrame(() => requestAnimationFrame(() => done(window.scrollY)));
+        }));
+        if (atOnce) expect(y, reducedMotion).toBe(0); else expect(y, reducedMotion).toBeGreaterThan(0);
+        await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBe(0);
+      }
+    });
+  }
+
   test('on a touch screen (a tablet) it stands as it is, and a tap leads to the top', async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true });
     const page = await context.newPage();
