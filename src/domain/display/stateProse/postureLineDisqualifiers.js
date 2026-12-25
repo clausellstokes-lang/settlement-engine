@@ -44,11 +44,14 @@
  *     town's own defences are in good order, beside the banner "The occupiers' troops at … protect it from
  *     everyone except the people who sent them" (14 occupied towns of the reader's 1,536 at bb2bf91c5, 10 at
  *     the line's tip 976db5b19).
+ *   - A RAID IS SEEN OFF / GETS THROUGH (SLIPS, 2026-12-25): the Invasion & War row's own answer
+ *     (`threatAssessment.js :: raidSeenOff`), so the posture and that row never give two answers to one raid.
  * Pure: no randomness, no clock, no write. One view per struck set.
  */
 import { standingDefenseForces } from '../../institutions/defenseInstitutionBuckets.js';
+import { raidSeenOff } from '../threatAssessment.js'; // SLIPS (17, 32, 121): the raid's one answer, the Invasion & War row's
 
-/** @typedef {'at war' | 'under siege' | 'a force stands' | 'no walls' | 'no watch or garrison'} PostureLineFact */
+/** @typedef {'at war' | 'under siege' | 'a force stands' | 'no walls' | 'no watch or garrison' | 'a raid is seen off' | 'a raid gets through'} PostureLineFact */
 /** @typedef {{ opens: string, falseWhere: PostureLineFact | ReadonlyArray<PostureLineFact> }} PostureLineDeclaration */
 
 /**
@@ -64,6 +67,11 @@ export const POSTURE_LINE_DISQUALIFIERS = Object.freeze({
   }),
   'readiness WEAK': Object.freeze({
     2: Object.freeze({ opens: "Much of {settlement}'s perimeter has nobody on it", falseWhere: 'a force stands' }),
+    // SLIPS (17, 32, 121): these three say a raid gets through; false beside an Invasion & War row that says it is seen off
+    1: Object.freeze({ opens: '{settlement} could deal with a brawl or a thief', falseWhere: 'a raid is seen off' }),
+    3: Object.freeze({ opens: '{settlement} would struggle to hold against anything more than a handful of raiders', falseWhere: 'a raid is seen off' }),
+    4: Object.freeze({ opens: '{settlement} could not hold off a raid', falseWhere: 'a raid is seen off' }),
+    10: Object.freeze({ opens: '{settlement} could turn away a raid', falseWhere: 'a raid gets through' }),
   }),
 });
 
@@ -113,10 +121,12 @@ export function corpusAdmittingPostureLines(corpus, settlement) {
   const chainMilitary = /** @type {{ defenseProfile?: { chainModifiers?: { military?: unknown } } } | null | undefined} */ (settlement)?.defenseProfile?.chainModifiers?.military;
   const supplyShort = (forces.garrison.present || forces.militia.present || forces.mercenary.present)
     && typeof chainMilitary === 'number' && Number.isFinite(chainMilitary) && chainMilitary < 0;
+  const raid = raidSeenOff(settlement);
   const strikeWhole = occupied || guardOnPaper(settlement) || supplyShort;
   /** @type {Record<PostureLineFact, boolean>} */
   const holds = {
     'at war': atWar, 'under siege': underSiege, 'a force stands': force,
+    'a raid is seen off': raid, 'a raid gets through': !raid,
     'no walls': !forces.walls.present, 'no watch or garrison': !forces.watch.present && !forces.garrison.present,
   };
   /** @type {Record<string, ReadonlyArray<{ vid?: unknown }>>} */ const pools = {};

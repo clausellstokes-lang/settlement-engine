@@ -17,7 +17,7 @@ import { generatePowerStructure } from '../../src/generators/power/rulingStructu
 import { FACTION_DESC_SIBLINGS } from '../../src/data/powerSiblings.js';
 
 const VOLUNTEERS = 'Part-time armed volunteers with little organization; people listen to them out of respect.';
-const RESIDENTS = "Armed patrol of able-bodied residents; they are the first to be called when a quarrel turns violent.";
+const RESIDENTS = "Able-bodied residents who take up arms; they are the first to be called when a quarrel turns violent."; // SLIPS (2026-12-25): a militia that cannot patrol every day is no patrol
 
 /** @param {number} priorityMilitary @param {Array<{name: string, category?: string}>} institutions */
 function militaryDesc(priorityMilitary, institutions) {

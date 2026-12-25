@@ -39,7 +39,7 @@ import { criticalIssuesOf, stressEffectsOf, viabilityIssueText } from '../../dom
 import { stressEffectsShown } from '../../domain/display/impairedListShown.js';
 import { rowMarkText } from '../../domain/display/supplyShown.js';
 import { summarizeMagic, deriveMagicProfile } from '../../domain/magicProfile.js';
-import { magicRoleBandShown } from '../../domain/display/magicProvisionShown.js';
+import { magicRoleBandShown, religiousAcceptanceShown } from '../../domain/display/magicProvisionShown.js'; import { religiousAcceptanceUnderHeresy } from '../../domain/facts/heresyStance.js';
 import { humanize } from './format.js';
 import { buildPdfLiveWorld } from './liveWorld.js';
 import { directionalRelationshipLabel } from '../../domain/relationships/canonicalRelationship.js';
@@ -644,7 +644,7 @@ function viabilitySlice(active) {
         legality: magicProf.legality || null,
         availability: magicProf.availability || null,
         institutionalControl: magicProf.institutionalControl || null,
-        lines: magicProf.magicExists === false ? [] : summarizeMagic(s, (role, band) => String(magicRoleBandShown(s, role, band))),
+        lines: magicProf.magicExists === false ? [] : summarizeMagic(s, (role, band) => String(magicRoleBandShown(s, role, band)), (word) => religiousAcceptanceShown(s, religiousAcceptanceUnderHeresy(s, word))),
       }
     : { exists: false, legality: null, availability: null, institutionalControl: null, lines: [] };
 
