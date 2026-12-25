@@ -77,8 +77,7 @@ export const hasNavigableWater = (s) => waterOf(s).navigable;
 
 // ───────────────────────── 1. validation-on-page ─────────────────────────
 
-/** "requires X access", and the same said in the plain words of 2026-12-25 (`data/spatialData.js`); the group is what is needed. */
-const REQUIRES_ACCESS = /\brequires? ([a-z ]+?) access\b|\bneeds (the sea)\b|\bonly where busy markets or (a port) bring\b|\bcan only come in from (the sea or up a navigable river)\b/;
+const REQUIRES_ACCESS = /\brequires? ([a-z ]+?) access\b|\bneeds (the sea)\b|\bonly where busy markets or (a port) bring\b|\bcan only come in from (the sea or up a navigable river)\b/; // or the same said in the plain words of 2026-12-25 (data/spatialData.js); a group is what is needed
 const NOT_COMPATIBLE = /\bis not compatible with\b/;
 const LACKS_ACCESS = /\bexists but lacks access to\b/;
 /** A gap line in either voice: the generator's ("X exists but lacks access to Y") or the page's ("Short of Y: the X.", "Stopped for lack of Y: the X."). */

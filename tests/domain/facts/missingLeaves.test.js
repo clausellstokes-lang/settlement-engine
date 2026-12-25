@@ -6,7 +6,7 @@
 import { describe, expect, test } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FOUNDER_KIND, FOUNDER_KINDS, FOUNDER_SAID_BEFORE, founderOf } from '../../../src/domain/facts/founder.js';
+import { FOUNDER_KIND, FOUNDER_KINDS, FOUNDER_KIND_SAID_BEFORE, founderOf } from '../../../src/domain/facts/founder.js';
 import { leaderLeadOf, leaderLeadOfRecord } from '../../../src/domain/facts/leaderLead.js';
 import { foldHouseName, houseHere } from '../../../src/domain/facts/presence.js';
 import { beastsReadinessOf } from '../../../src/domain/facts/beastsReadiness.js';
@@ -33,10 +33,10 @@ describe('the founder (pattern 7a: one founder, the "Founded by" row is its home
     const kindOf = (/** @type {string} */ foundedBy) => founderOf({ history: { founding: { foundedBy } } })?.kind;
     expect(kindOf('royal decree and a century of forced investment')).toBe('crown');
     expect(kindOf('royal decree, and a century of money forced into the place')).toBe('crown');
-    expect(Object.keys(FOUNDER_SAID_BEFORE)).toHaveLength(21);
-    for (const [was, now] of Object.entries(FOUNDER_SAID_BEFORE)) {
-      expect(FOUNDER_KIND[now], was).toBeTypeOf('string');
-      expect([kindOf(was), FOUNDER_KIND[was]], was).toEqual([FOUNDER_KIND[now], undefined]);
+    expect(Object.keys(FOUNDER_KIND_SAID_BEFORE)).toHaveLength(21);
+    for (const [was, kind] of Object.entries(FOUNDER_KIND_SAID_BEFORE)) {
+      expect(FOUNDER_KINDS, was).toContain(kind);
+      expect([kindOf(was), FOUNDER_KIND[was]], was).toEqual([kind, undefined]);
     }
   });
 });

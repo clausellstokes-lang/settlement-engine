@@ -29,7 +29,7 @@ No sentence a person reads is changed here.
 2, 3 and 5 below are said as proposed (3 in its source document too). 6 is left to the join. 9 stands as it is.
 7: a settlement saved with an old sentence is put right as before. The old lines stand as plain lists used for the lookup alone, and what is
    printed is always today's: src/data/historyDescBefore.js (76 past sentences and the small place's crime wave, read by ownEventPlace,
-   ownEventDuration and the page's reading of a tension of today), EVENT_SAID_BEFORE in historyShown.js, FOUNDER_SAID_BEFORE in founder.js.
+   ownEventDuration and the page's reading of a tension of today), EVENT_SAID_BEFORE in historyShown.js, FOUNDER_KIND_SAID_BEFORE in founder.js.
    Not done, since it was not asked: the rules by which the editing page offers an ORIGIN beside a founder (foundingRowAdmits.js,
    editKit/ready/founding.js) still know a saved place's origin and founder by today's lines alone, so an old pair is refused nothing.
 8: the four readers know the new words beside the old, with a plant each.

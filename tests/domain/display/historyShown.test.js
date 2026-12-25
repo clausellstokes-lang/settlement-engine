@@ -8,7 +8,7 @@ import { withHistoryShown, FRICTION_TODAY, EVENT_SAID_BEFORE, EVENT_TOLD_AS_PAST
 import { printRecordOf } from '../../../src/domain/display/printRecord.js';
 import { eventIdFor } from '../../../src/domain/dossier/entityLinks.js';
 import { HISTORICAL_EVENTS_DATA } from '../../../src/data/historyData.js';
-import { HISTORY_DESC_BEFORE } from '../../../src/data/historyDescBefore.js';
+import { historyDescsBefore } from '../../../src/data/historyDescBefore.js';
 import { HISTORY_DESC_VARIANTS } from '../../../src/data/historyDescVariants.js';
 
 const event = (over) => ({ name: 'The Migration', type: 'demographic', templateType: 'population_friction', yearsAgo: 92, severity: 'major',
@@ -86,7 +86,7 @@ describe('a settlement saved before the wording pass of 2026-12-25', () => {
     for (const e of HISTORICAL_EVENTS_DATA) {
       const live = e.type === 'population_friction' ? FRICTION_TODAY : e.byMemory?.unanchored?.description;
       if (!live) continue;
-      for (const line of HISTORY_DESC_BEFORE[e.type] || []) { seen += 1; expect(todayOf(e.type, line.replace(/\{\w+\}/g, 'grain')), `${e.type}: ${line}`).toBe(live.replace(/\{\w+\}/g, 'grain')); }
+      for (const line of historyDescsBefore(e.type)) { seen += 1; expect(todayOf(e.type, line.replace(/\{\w+\}/g, 'grain')), `${e.type}: ${line}`).toBe(live.replace(/\{\w+\}/g, 'grain')); }
     }
     expect(seen).toBeGreaterThan(40);
   });

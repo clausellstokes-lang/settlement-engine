@@ -16,7 +16,7 @@
  */
 import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
-import { HISTORY_DESC_BEFORE } from '../../data/historyDescBefore.js';
+import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
 import { isEdited } from '../userEdits.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
@@ -125,7 +125,7 @@ function kindOf(type) {
     HISTORICAL_EVENTS_DATA.find((e) => e.type === type));
   const live = type === 'population_friction' ? FRICTION_TODAY : template?.byMemory?.unanchored?.description;
   const variants = /** @type {Readonly<Record<string, readonly string[]>>} */ (HISTORY_DESC_VARIANTS)[type] || [];
-  const kind = template && live ? { live, past: [template.description, ...variants, ...(type === 'crime_wave' ? [SMALL_PLACE_CRIME_WAVE] : []), ...(HISTORY_DESC_BEFORE[type] || [])].map((line) => {
+  const kind = template && live ? { live, past: [template.description, ...variants, ...(type === 'crime_wave' ? [SMALL_PLACE_CRIME_WAVE] : []), ...historyDescsBefore(type)].map((line) => {
     /** @type {string[]} */
     const slots = [];
     const source = line.split(/(\{\w+\})/).map((part) => {

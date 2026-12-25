@@ -9,7 +9,7 @@
 //      EVENT_TYPE_NAMES) consumed by historyGenerator.js.
 
 import { HISTORY_DESC_VARIANTS } from './historyDescVariants.js';
-import { HISTORY_DESC_BEFORE } from './historyDescBefore.js';
+import { historyDescsBefore } from './historyDescBefore.js';
 import { pickVariant } from '../kernel/proseHash.js'; import { migrationDirectionOfConfig } from '../domain/migrationDirection.js'; import { resolveSibling } from '../domain/facts/drawDeclared.js';
 
 // Notable power-holder roles by domain (government, religious, crafts,
@@ -1841,7 +1841,7 @@ export const ownEventPlace = (type, timeline) => {
   const own = (Array.isArray(timeline) ? timeline : []).find((e) => e?.templateType === type);
   if (!own) return null;
   const said = String(own.description ?? '');
-  const forms = [HISTORICAL_EVENTS_DATA.find((e) => e.type === type)?.description, ...(HISTORY_DESC_VARIANTS[type] || []), ...(HISTORY_DESC_BEFORE[type] || [])];
+  const forms = [HISTORICAL_EVENTS_DATA.find((e) => e.type === type)?.description, ...(HISTORY_DESC_VARIANTS[type] || []), ...historyDescsBefore(type)];
   for (const form of forms) {
     if (typeof form !== 'string' || !/\{(quarter|location)\}/.test(form)) continue;
     const parts = form.split(/(\{[a-z_]+\})/);
@@ -1868,7 +1868,7 @@ export const ownEventDuration = (type, timeline) => {
   const own = (Array.isArray(timeline) ? timeline : []).find((e) => e?.templateType === type);
   if (!own) return null;
   const said = String(own.description ?? '');
-  const forms = [HISTORICAL_EVENTS_DATA.find((e) => e.type === type)?.description, ...(HISTORY_DESC_VARIANTS[type] || []), ...(HISTORY_DESC_BEFORE[type] || [])];
+  const forms = [HISTORICAL_EVENTS_DATA.find((e) => e.type === type)?.description, ...(HISTORY_DESC_VARIANTS[type] || []), ...historyDescsBefore(type)];
   for (const form of forms) {
     if (typeof form !== 'string' || !form.includes('{duration}')) continue;
     const src = form.split(/(\{[a-z_]+\})/).map((part) => {
