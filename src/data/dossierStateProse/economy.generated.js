@@ -2630,7 +2630,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           7,
           8
         ],
-        "readsCount": 1,
+        "readsCount": 2,
         "attach": []
       },
       "TIER: minor shadow activity (≥3)": {
@@ -2652,7 +2652,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           4,
           5
         ],
-        "readsCount": 1,
+        "readsCount": 2,
         "attach": []
       },
       "FLAG: arcaneBlackMarket": {
@@ -8330,7 +8330,6 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           2,
           3
         ],
-        "readsCount": 2,
         "attach": []
       },
       "ONE EXPECTED CATEGORY MISSING": {
@@ -8346,7 +8345,6 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           2,
           3
         ],
-        "readsCount": 2,
         "attach": []
       },
       "SEVERAL EXPECTED CATEGORIES MISSING": {
@@ -8445,7 +8443,6 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           2,
           3
         ],
-        "readsCount": 2,
         "attach": []
       }
     }
