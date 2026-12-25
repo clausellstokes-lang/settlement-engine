@@ -53,6 +53,7 @@ import CharterRoadCard from '../../src/components/settlementDetail/CharterRoadCa
 import LinkNeighbourCard from '../../src/components/settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
 import AccountPreferencesSection from '../../src/components/account/AccountPreferencesSection.jsx';
 import { regenSectionAction } from '../../src/store/settlementRegenAction.js';
+import { flip } from '../helpers/onOff.js';
 
 const SEND = t('detail.sendToRealmCta');
 const OPEN = t('detail.openRealmCta');
@@ -229,7 +230,7 @@ describe('opened by the helper: each returns as before', () => {
 
   test('row 23: the campaign-map auto-save control renders and writes its value', () => {
     render(<AccountPreferencesSection />);
-    fireEvent.click(screen.getByLabelText('Auto-save campaign map edits'));
+    flip('Auto-save campaign map edits');
     expect(H.store.setProductPref).toHaveBeenCalledWith('campaignMapAutosave', false);
   });
 

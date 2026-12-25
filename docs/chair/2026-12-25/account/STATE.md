@@ -15,7 +15,7 @@ Three wishes of the owner for the account page: A the three switches on by defau
 
 ## NEXT
 
-- The last gates.
+- Nothing in this lane. Migration 267, the two edge functions (ingest-events, send-email) and the site go out by the owner's hand; no order among them is needed. No pull request was opened, by the order.
 
 ## RED, AND WHY
 
@@ -23,8 +23,10 @@ Three wishes of the owner for the account page: A the three switches on by defau
 - Old, by the same names over the start commit e604dbd5 (second worktree): copy/wordsBuildC RULED-7 V7; copy/landingClaimsParity 1; copy/landingProseGrounding 1; edgeFunctions/analyticsEventsBundle.freshness 2 (the committed bundle lags two events); lint/appVoice 1; lint/contractTestAntiVacuity 1; lint/entropyRootCensus 1 (the createPRNG figure); lint/mutationCoverageManifest 2; lint/observedShapeReaders 8; lint/oneList 1; lint/presumedThings 4; lint/sourceCitationIntegrity 2; lint/sovereigntyLightingContract 2; ui/dossierBookmarksSide 1; ui/homeLanding 7; ui/libraryLivingSurface 2; ui/newCampaignSwitch 1; ui/safetyReaderBytes 1; domain/display/offerStepsServed 5; build/sitemap 1; components/adminMobileGate 1 ("a refused resync ...").
 - scripts/.observed-shape-readers-baseline.json still holds rows of files that are gone. Its own door (`node scripts/check-observed-shape-readers.mjs --write`) refuses in a shallow checkout ("genesis is not a committed ancestor"); the test was red before.
 - A wide run by name, of about 600 files that touch what was changed, showed many more old reds (Create's screens, the dossier's words and prose walkers, viability, the ruling power's word, stale bundles of the edge functions). Each file red there was run over the start commit too, and only the names listed under THE BREAKER, 5, were mine. Those are cured.
-- Browser: e2e/signin-one-container has four red cases (SIGNIN 15 P7 G3 three, SIGNIN 16 E-32 one), the same four over the start commit. e2e/account-questions-on-paper, library-lines and signin-boxes are green. playwright.config.js starts an engine server that does not start on this ground (the committed engine bundle lacks four exports), so the cases were run by a copy of the config without it.
+- Browser: e2e/signin-one-container has four red cases (SIGNIN 15 P7 G3 three, SIGNIN 16 E-32 one), the same four over the start commit. e2e/account-questions-on-paper, library-lines, signin-boxes, human-check and private-messages are green; after the second order the four red cases are the same four. playwright.config.js starts an engine server that does not start on this ground (the committed engine bundle lacks four exports), so the cases were run by a copy of the config without it.
 - lint/sovereigntyLightingContract: its count of test files was far off before; my deletions move it further. Its figures are not touched here.
+- FOR THE ROUND'S CLOSE: tests/lint/presumptionClasses.register.json, which no seat but the close may write, was red before (28 fresh, 10 stale) and has rows of this lane now: PrivacySettings.jsx cbb6390a1936348d and PrivacyPage.jsx 516b686eb8195fc7 stand under new words (f3c26b1f3d357068, e97c6cdab1adf885), and AccountDataPrivacySection.jsx 8f869880fdd27745 and c69e897fc501d7a7 left with the import. One fresh line of that section is cured by its going.
+- Also old, found by the second wide run over the start commit: architecture/printedTradeListsRoute 2, lint/editDeclarations 1, lint/institutionLabelSeam 1.
 - FOR THE CHAIR: tests/lint/negativeAssertionAnchor.walker.test.js (closed to this lane) holds inventory rows of test files that went with the feature (tests/lib/accountImport, tests/lib/importReconciliation, tests/lib/importReconciliationRecovery, tests/store/importReconciliationRpcProjection). It was not run; it may ask for those rows to go.
 
 ## RULES BROKEN, SAID PLAINLY
@@ -34,7 +36,7 @@ Three wishes of the owner for the account page: A the three switches on by defau
 
 ## PROOF
 
-- `npx vitest run tests/lib/consent.test.js tests/lib/consentSync.test.js tests/lib/researchCapture.test.js tests/lib/analyticsQueue.test.js tests/store/consentAtReturn.test.js tests/ui/privacySettings.test.jsx tests/ui/privacyDefaultWordsContract.test.jsx tests/components/privacyPolicyParity.test.js tests/security/consentAllOnDefault.pglite.test.js tests/security/consentPersonAdjacentDefault.pglite.test.js tests/ops/migrationRehearsal.test.js tests/ui/accountSecuritySection.test.jsx tests/ui/accountDataPrivacySection.test.jsx tests/copy tests/design/legalLinkInk.test.jsx tests/domain/customContentPromotionContract.test.js tests/lint/usageCodes.walker.test.js tests/store/customContentReaders.walker.test.js tests/ui/compendiumEntryCensus.test.jsx tests/ui/compendiumGrammar.test.jsx`
+- `npx vitest run tests/lib/consent.test.js tests/lib/consentSync.test.js tests/lib/researchCapture.test.js tests/lib/analyticsQueue.test.js tests/store/consentAtReturn.test.js tests/ui/privacySettings.test.jsx tests/ui/privacyDefaultWordsContract.test.jsx tests/components/privacyPolicyParity.test.js tests/security/consentAllOnDefault.pglite.test.js tests/security/consentPersonAdjacentDefault.pglite.test.js tests/ops/migrationRehearsal.test.js tests/ui/accountSecuritySection.test.jsx tests/ui/accountDataPrivacySection.test.jsx tests/copy tests/design/legalLinkInk.test.jsx tests/domain/customContentPromotionContract.test.js tests/lint/usageCodes.walker.test.js tests/store/customContentReaders.walker.test.js tests/ui/compendiumEntryCensus.test.jsx tests/ui/compendiumGrammar.test.jsx tests/lint/accountButtons.walker.test.js tests/ui/accountOnOff.test.jsx tests/ui/accountAiModelAtLaunch.test.jsx tests/ui/authPanelSignInErrorWords.test.jsx`
 - `deno test --allow-env --allow-net --no-check --frozen supabase/functions/ingest-events/ supabase/functions/send-email/` (55 pass) and `deno check --frozen supabase/functions/ingest-events/index.ts`
 
 ## HOW THE SWITCHES WORK NOW (A)
