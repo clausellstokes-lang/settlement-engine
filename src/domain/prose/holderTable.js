@@ -188,7 +188,7 @@ export const HOLDER_SOURCES = Object.freeze({
   exploitation: Object.freeze({ kind: 'market', cite: 'src/generators/resourceGenerator.js :: generateResourceAnalysis', read: true }),
 
   // ── the toll bar: the route, and what may and may not pass along it ──
-  tradeRouteAccess: Object.freeze({ kind: 'toll-bar', cite: 'src/generators/steps/resolveConfig.js:203', read: true }),
+  tradeRouteAccess: Object.freeze({ kind: 'toll-bar', cite: 'src/generators/steps/resolveConfig.js:198', read: true }),
   blockaded: Object.freeze({ kind: 'toll-bar', cite: 'src/domain/worldPulse/foodStockpile.js:422', read: true }),
   blockadeBypass: Object.freeze({ kind: 'toll-bar', cite: 'src/domain/worldPulse/foodStockpile.js:423', read: true }),
 
@@ -244,8 +244,8 @@ export const HOLDER_SOURCES = Object.freeze({
   yearsAgo: Object.freeze({ kind: 'elders', cite: 'src/generators/historyGenerator.js :: generateEventNarrative', read: true }), // BAR3-CLOSE-DOORS-2 (2026-11-16): :328 -> :333 by identity (the line byte-identical, sha256 a4bc6f0c…), moved by the five lines BAR3-CLOSE-SWEEP-B letter a (5bb670f5a) added above it
 
   // ── the road: the look of the country, which anyone travelling it can see ──
-  terrainType: Object.freeze({ kind: 'road', cite: 'src/generators/steps/resolveConfig.js:211', read: true }),
-  monsterThreat: Object.freeze({ kind: 'road', cite: 'src/generators/steps/resolveConfig.js:206', read: true }),
+  terrainType: Object.freeze({ kind: 'road', cite: 'src/generators/steps/resolveConfig.js:206', read: true }),
+  monsterThreat: Object.freeze({ kind: 'road', cite: 'src/generators/steps/resolveConfig.js:201', read: true }),
 
   // ── the office itself: the record's own audit of the record ──
   structuralViolations: Object.freeze({ kind: 'office', cite: 'src/generators/steps/assembleSettlement.js:139', read: true }),

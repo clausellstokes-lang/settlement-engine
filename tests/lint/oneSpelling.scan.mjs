@@ -4,7 +4,7 @@
  *
  * Reads `tests/lint/oneSpelling.table.json` (`forms`: an American form and its British one). Walks the string
  * literals, the templates and the JSX text of `src/` (comments are never read; the parser drops them), outside
- * `src/components/map/` (the map is tabled) and the sample pages (`src/components/organic/samples/`). Out of reach BY
+ * `src/components/map/` (the map is tabled), the sample pages (`src/components/organic/samples/`) and the tables of what a person types into a search. Out of reach BY
  * RULE: a key-shaped string (one lower-case token with no space), a word joined to code (`a.b`, `a:b`, `a_b`, `a/b`
  * or `a-b` in a string with no space, or a word hyphen-joined to a lower-case word anywhere), a string of CSS or markup. Every other American form is a HIT; a hit stands
  * only with its row in `tests/lint/oneSpelling.register.json` (shrink-only), each row naming its keeper.
@@ -16,7 +16,10 @@ import ts from 'typescript';
 
 export const TABLE_REL = 'tests/lint/oneSpelling.table.json';
 export const REGISTER_REL = 'tests/lint/oneSpelling.register.json';
-export const OUT_OF_WALK = [/^src\/components\/map\//, /^src\/components\/organic\/samples\//];
+export const OUT_OF_WALK = [/^src\/components\/map\//, /^src\/components\/organic\/samples\//,
+  // 2026-12-25: WHAT A PERSON TYPES INTO A SEARCH (d2c477a0e6, search ideas, and the site's search): an American types "harbor" and must find it. Tables of
+  // words to match alone, by their own heads on no page; what a search prints comes from the tables of the walk.
+  /^src\/domain\/search\/themes\//, /^src\/domain\/search\/search(?:GalleryWords|Slips|Unread)\.js$/, /^src\/lib\/siteSearch\/siteWords\.js$/];
 
 /** A string's identity in the register: the first sixteen hex of its sha256. @param {string} text */
 export const textHash = (text) => createHash('sha256').update(text).digest('hex').slice(0, 16);

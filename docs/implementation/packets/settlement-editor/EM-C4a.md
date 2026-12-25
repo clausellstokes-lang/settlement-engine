@@ -1,5 +1,7 @@
 # Settlement editor / EM-C4a — THE STORE'S PLAIN-EDIT HALF: one lazy `src/store/editSlice.js`, ONE generic adapter in the command registry, and a plain edit that applies on a DRAFT through the estate's existing application-command boundary — at +0 eager first-paint modules
 
+> HISTORICAL (a landed packet, a record of its day): its file and line addresses are of the tree it was built on.
+
 - **Status:** `LANDED`
   ⚠ The status value above stands ALONE on its line because `parsePacketHeader` anchors the status
   row at end-of-line and takes `status` only when exactly one row matches. Every stamp, caveat and

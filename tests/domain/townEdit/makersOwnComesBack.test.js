@@ -13,6 +13,7 @@ import { itemMark, partAt } from '../../../src/domain/editKit/partFields.js';
 import { peopleOfSize } from '../../../src/domain/townEdit/placeFit.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const copy = (x) => JSON.parse(JSON.stringify(x));
 const forge = (settType, seed, config = {}) => copy(generateSettlementPipeline({
@@ -61,11 +62,11 @@ describe('a power that is away', () => {
 
   test('is offered as the ruler under its maker\'s name, and rules again as they left it', () => {
     let seen = 0;
-    for (const [size, seed] of [['town', 'leave-1'], ['town', 'leave-4'], ['village', 'leave-3'], ['city', 'leave-2']]) {
+    expectNoSeedFailures(collectSeedFailures([['town', 'leave-1'], ['town', 'leave-4'], ['village', 'leave-3'], ['city', 'leave-2']], ([size, seed]) => {
       const s = forge(size, seed);
       const first = s.powerStructure.governingName;
       const other = rulerChoicesOf(s).find((r) => !r.on).id;
-      if (rowOf(steps(s, rules(other)), first)) continue; // they stay without the seat
+      if (rowOf(steps(s, rules(other)), first)) return; // they stay without the seat
       seen += 1;
       const named = steps(s, called(first, 'The Red Table'));
       write(rowOf(named, 'The Red Table'));
@@ -81,7 +82,7 @@ describe('a power that is away', () => {
       const written = copy(s);
       write(rowOf(written, first));
       expect(rowOf(steps(written, rules(other), rules(first)), first), seed).toMatchObject({ desc: WORDS, isGoverning: true });
-    }
+    }), 'a renamed power is offered as the ruler and rules again as its maker left it');
     expect(seen).toBeGreaterThan(0);
   });
 });
@@ -138,16 +139,16 @@ describe('an institution that is out while something else changes', () => {
 
 test('no goal is made about a power that has just left', () => {
   let left = 0;
-  for (const [size, seed] of [['town', 'leave-16'], ['city', 'leave-11'], ['town', 'leave-1'], ['town', 'leave-4']]) {
+  expectNoSeedFailures(collectSeedFailures([['town', 'leave-16'], ['city', 'leave-11'], ['town', 'leave-1'], ['town', 'leave-4']], ([size, seed]) => {
     const s = forge(size, seed);
     const first = s.powerStructure.governingName;
     const after = steps(s, rules(rulerChoicesOf(s).find((r) => !r.on).id));
-    if (rowOf(after, first)) continue;
+    if (rowOf(after, first)) return;
     left += 1;
     const standing = new Set(after.powerStructure.factions.map((f) => f.faction));
     const about = after.npcs.flatMap((p) => ['short', 'long'].map((k) => p.goal?.intent?.[k]?.target).filter((t) => t?.kind === 'power' && !standing.has(t.id)).map((t) => `${p.id}: ${t.id}`));
     expect(about, seed).toEqual([]);
-  }
+  }), 'no goal is about a power that has left');
   expect(left).toBeGreaterThan(1);
 });
 
@@ -155,7 +156,7 @@ test('the tie of two powers that both still stand keeps the words its maker wrot
   const s = forge('thorp', 'pw-0');
   const part = (t) => `item:powerStructure.factionRelationships:${itemMark(t.pair.join('|'))}`;
   let held = 0;
-  for (const seed of ['pw-0', 'pw-14', 'pw-60']) {
+  expectNoSeedFailures(collectSeedFailures(['pw-0', 'pw-14', 'pw-60'], (seed) => {
     const town = seed === 'pw-0' ? s : forge(seed === 'pw-14' ? 'village' : 'thorp', seed);
     const ties = town.powerStructure.factionRelationships;
     for (const change of [crisis('add', 'famine'), crisis('add', 'under_siege'), ...(houseOf(town, 'Citizen militia') ? [] : [back('Citizen militia')])]) {
@@ -164,7 +165,7 @@ test('the tie of two powers that both still stand keeps the words its maker wrot
       const standing = new Set(done.town.settlement.powerStructure.factions.map((f) => f.faction));
       for (const t of ties.filter(({ pair }) => pair.every((p) => standing.has(p)))) { held += 1; expect(partAt(done.town.settlement, part(t)), `${seed} ${change.type ?? change.name}: ${t.pair}`).toBeTruthy(); }
     }
-  }
+  }), 'the tie keeps the words its maker wrote');
   expect(held).toBeGreaterThan(3);
 });
 

@@ -51,7 +51,8 @@ function namesGiven(before, after, renamed) {
 function underNewNames(cast, given, stood) {
   const held = new Set(list(stood?.roles).concat(list(stood?.stakes), list(stood?.levers)).flatMap((r) => Object.values(r)));
   const names = new Map(given.filter(([from]) => !held.has(from)).map(([from, to]) => [from, to]));
-  return cast && names.size ? JSON.parse(JSON.stringify(cast), (_key, value) => (typeof value === 'string' ? names.get(value) ?? value : value)) : cast;
+  /** @type {(v: any) => any} */ const named = (v) => (typeof v === 'string' ? names.get(v) ?? v : Array.isArray(v) ? v.map(named) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([, x]) => x !== undefined).map(([key, x]) => [key, named(x)])) : v);
+  return cast && names.size ? named(cast) : cast;
 }
 
 /**

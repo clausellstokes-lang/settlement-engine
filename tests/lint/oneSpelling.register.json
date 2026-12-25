@@ -22,6 +22,14 @@
     "unread"
    ]
   ],
+  "src/components/changeLog/dossierPages.js": [
+   [
+    "defense",
+    "6d3b491cc4b3b8c9",
+    1,
+    "stored-or-matched"
+   ]
+  ],
   "src/components/gallery/CurateMode.jsx": [
    [
     "rumors",
@@ -205,6 +213,26 @@
     "theaters",
     "dc2fef697e28ea8e",
     1,
+    "stored-or-matched"
+   ]
+  ],
+  "src/data/crisisServices.js": [
+   [
+    "specialty",
+    "b90452eca59df7bc",
+    5,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "226ff590fc1c28c4",
+    7,
+    "stored-or-matched"
+   ],
+   [
+    "gray",
+    "714e893a345e78e6",
+    2,
     "stored-or-matched"
    ]
   ],
@@ -854,7 +882,7 @@
    [
     "defense",
     "7a09fbeed6d1726c",
-    1,
+    2,
     "town-voice"
    ],
    [
@@ -1028,6 +1056,20 @@
     "town-voice"
    ]
   ],
+  "src/data/passingTrade.js": [
+   [
+    "center",
+    "ddcab81dd928f3b4",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "jewelry",
+    "47b5e608240698e0",
+    1,
+    "stored-or-matched"
+   ]
+  ],
   "src/data/people/nameFormRows.js": [
    [
     "honor",
@@ -1094,6 +1136,88 @@
     "2c5cc137169abef6",
     1,
     "town-voice"
+   ]
+  ],
+  "src/data/serviceInputs.js": [
+   [
+    "specialty",
+    "b90452eca59df7bc",
+    1,
+    "stored-or-matched"
+   ]
+  ],
+  "src/data/serviceKinds.js": [
+   [
+    "defense",
+    "7a09fbeed6d1726c",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "defense",
+    "da165240cfd8e893",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "specialty",
+    "9f2a61debee40621",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "1c495c07430f8549",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "laborer",
+    "3f536711ef30ae2d",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "226ff590fc1c28c4",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "specialty",
+    "b90452eca59df7bc",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "specialty",
+    "a2a68e6ff2f62b6f",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "specialties",
+    "062969b410342719",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "6322ec0e6f8c43f0",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "fdf61816abbd42b8",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "gray",
+    "714e893a345e78e6",
+    1,
+    "stored-or-matched"
    ]
   ],
   "src/data/servicesData.js": [
@@ -1262,6 +1386,48 @@
     "dc2fef697e28ea8e",
     1,
     "town-voice"
+   ],
+   [
+    "laborer",
+    "3f536711ef30ae2d",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "defense",
+    "7a09fbeed6d1726c",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "6322ec0e6f8c43f0",
+    3,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "fdf61816abbd42b8",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "armor",
+    "64f4602747c79233",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "jewelry",
+    "47b5e608240698e0",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "sulfur",
+    "2c5cc137169abef6",
+    1,
+    "stored-or-matched"
    ]
   ],
   "src/data/tradeGoodsData.js": [
@@ -2374,32 +2540,62 @@
   ],
   "src/domain/dossier/dossierSearchWords.js": [
    [
-    "travelers",
-    "f6a3ec72db4137cd",
-    1,
-    "stored-or-matched"
-   ],
-   [
     "traveling",
     "3044bcfcdbaa96d3",
-    2,
+    4,
     "stored-or-matched"
    ],
    [
     "theaters",
     "dc2fef697e28ea8e",
-    1,
+    2,
     "stored-or-matched"
    ],
    [
     "theaters",
     "236085ec0d3cb684",
-    1,
+    2,
     "stored-or-matched"
    ],
    [
     "center",
     "ddcab81dd928f3b4",
+    3,
+    "stored-or-matched"
+   ],
+   [
+    "armor",
+    "a592855d0508d161",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "e339e3430d03a309",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "parlors",
+    "205b72012f5e31a3",
+    3,
+    "stored-or-matched"
+   ],
+   [
+    "specialties",
+    "062969b410342719",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "226ff590fc1c28c4",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "sulfur",
+    "2c5cc137169abef6",
     1,
     "stored-or-matched"
    ]

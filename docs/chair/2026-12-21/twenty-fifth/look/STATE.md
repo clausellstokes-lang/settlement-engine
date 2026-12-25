@@ -1,5 +1,7 @@
 # LOOK: STATE (lane `lane/look-2026-12-21`, seat LOOK 1 of the twenty-fifth chair)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Base: `lane/fifth-join-2026-12-13` at `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Order: the seating
 message `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-LOOK-1.txt` on the record branch. Last written: see git log.
 
