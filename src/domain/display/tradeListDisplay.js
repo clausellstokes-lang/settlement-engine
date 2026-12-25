@@ -852,7 +852,7 @@ export function harvestScarceHere(settlement) {
 /** The crops of the field, the grove and the mill, by a word of the good's name (folded). */
 const HARVEST_CROP_GOOD = /\b(?:grain|wheat|barley|rye|oats|millet|rice|maize|dates?|flour|meal|harvest|palm sugar|produce)\b/;
 import { FAMINE_FAILED_FOOD, GRAIN, INCOME_DEPENDENCE, NONE, INPUT, houseDependenceOf } from '../../data/crisisDependence.js';
-import { housesShortOf, ventureHouseOf } from '../facts/houseInputAtHand.js';
+import { diggingLackOf, housesShortOf, ventureHouseOf } from '../facts/houseInputAtHand.js';
 import { accountMarksOf, goodsMarked } from '../facts/accountMarks.js';
 
 /**
@@ -996,7 +996,7 @@ function everyMakerShortHere(settlement, good) {
   // where an account of goods is kept, a house that is short works on with less, and its good is made: only one that has stopped, or a failed venture, makes none
   const marks = accountMarksOf(settlement);
   if (marks) {
-    const idle = new Set([...marks.filter(({ state }) => state === 'stopped').map(({ house }) => house), ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (settlement))?.name].map(fold));
+    const idle = new Set([...marks.filter(({ state }) => state === 'stopped').map(({ house }) => house), ...live.filter((i) => diggingLackOf(settlement, i)?.state === 'stopped').map((i) => i?.name), ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (settlement))?.name].map(fold));
     return everyMakerShort(good, live.map((i) => fold(i?.name)).filter(Boolean), idle, /** @type {Parameters<typeof localProductionAsPrinted>[0]} */ (settlement));
   }
   // the page's own mark: a house of the short set whose dependence holds INPUT (`supplyLack.js :: housesShortOfInput`); the
@@ -1025,7 +1025,8 @@ function markedShortNouns(settlement) {
 }
 
 /** The houses that make a good of the cloth's wool (the weavers, the textile works, the fuller). */
-const MADE_OF_INPUT_BY = new Map(['fulled cloth', 'fine wool cloth', 'cloth'].map((g) => /** @type {[string, RegExp]} */ ([g, /\bweav|\btextile|\bfuller/])));
+const MADE_OF_INPUT_BY = new Map([...['fulled cloth', 'fine wool cloth', 'cloth'].map((g) => /** @type {[string, RegExp]} */ ([g, /\bweav|\btextile|\bfuller/])),
+  ...['cut stone', 'dressed stone', 'quarried stone'].map((g) => /** @type {[string, RegExp]} */ ([g, /\bquarry|\bmason/]))]); // a quarry with nothing left to dig sends no stone out
 
 /**
  * A CHAIN CARD'S FOOD-EXPORT OUTPUTS READ THE FOOD RECORD (BAR3-LABELS-3 item 0, the chair's row of 2026-11-15 21:00 UTC;

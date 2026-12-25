@@ -9,10 +9,11 @@
  * @enforced-by tests/domain/display/priceReasons.test.js
  */
 import { crisisNamedOf } from './crisisStoppedRow.js';
-import { wareNameOf } from './wareNames.js';
+import { wareIsCounted, wareNameOf } from './wareNames.js';
 import { GOODS_TABLE } from '../../data/goodsTable.js';
 import { serviceKindOf } from '../../data/serviceKinds.js';
 import { wareBroughtIn } from '../supply/broughtIn.js';
+import { waresSold } from '../supply/waresSold.js';
 
 /** Who or what offers a kind of service (`data/serviceKinds.js`), as in "Short of healers." @type {Readonly<Record<string, string>>} */
 export const KIND_NOUNS = Object.freeze({
@@ -33,14 +34,14 @@ export const KIND_NOUNS = Object.freeze({
 const HANDS = 'hands';
 const handsOf = (/** @type {string} */ kind) => (Object.hasOwn(KIND_NOUNS, kind) ? KIND_NOUNS[kind] : HANDS);
 
-/** The cause that takes no `of`, or takes a ware. @type {Readonly<Record<string, { alone: string, ware?: (noun: string) => string }>>} */
+/** The cause that takes no `of`, or takes a ware. @type {Readonly<Record<string, { alone: string, ware?: (noun: string, counted: boolean) => string }>>} */
 const CAUSES = Object.freeze({
   short: { alone: 'There is too little of it', ware: (noun) => `Short of ${noun}` },
   makers: { alone: 'Too few hands to make it' },
   much: { alone: 'More of it than needed', ware: (noun) => `More ${noun} than needed` },
   outside: { alone: 'Some of it has to come from outside', ware: (noun) => `Needs ${noun} from outside` },
   food: { alone: 'Food costs more here' }, // said, never stored
-  little: { alone: 'There is too little of it', ware: (noun) => `Too little ${noun} here` }, // said, never stored: `reasonOnPage`
+  little: { alone: 'There is too little of it', ware: (noun, counted) => `Too ${counted ? 'few' : 'little'} ${noun} here` }, // said, never stored: `reasonOnPage`
 });
 /** What a crisis does: its noun, and whether the verb after it takes an s. @type {Readonly<Record<string, (noun: string, s: string) => string>>} */
 const CRISIS_CAUSES = Object.freeze({
@@ -60,7 +61,7 @@ function wordsOf(why) {
   if (Object.hasOwn(CAUSES, cause)) {
     if (of === undefined) return CAUSES[cause].alone;
     const noun = ware === undefined ? wareNameOf(of) : null;
-    return noun && CAUSES[cause].ware ? CAUSES[cause].ware(noun) : null;
+    return noun && CAUSES[cause].ware ? CAUSES[cause].ware(noun, wareIsCounted(of)) : null;
   }
   const crisis = Object.hasOwn(CRISIS_CAUSES, cause) ? crisisNamedOf(of) : null;
   if (!crisis) return null;
@@ -77,7 +78,8 @@ const NOT_MADE_OF = Object.freeze({ 'Beeswax candles': 'tallow', 'Tallow candles
 /**
  * A stored reason as this settlement's pages may say it of this entry:
  *  - "from outside" names a ware the list of imports has, the ware itself or what it is made of; where the list has neither, the page says only that
- *    there is too little of it here;
+ *    there is too little of it here. The same for an entry that is itself the ware, whose stored reason names none: boots that are bought in, or whose
+ *    leather is;
  *  - beeswax candles are short of candles and never of tallow;
  *  - a room is dearer for the meals in its price: the food costs more, the room itself needs no bread.
  * @param {unknown} why @param {unknown} settlement @param {{ name?: unknown, institution?: unknown }} [row] the entry @returns {unknown}
@@ -85,12 +87,23 @@ const NOT_MADE_OF = Object.freeze({ 'Beeswax candles': 'tallow', 'Tallow candles
 export function reasonOnPage(why, settlement, row = {}) {
   if (typeof why !== 'string') return why;
   const [cause, ware, ...rest] = why.split(':');
+  if (why === 'outside') return ownWareFromOutside(settlement, row);
   if (!ware || rest.length || (cause !== 'outside' && cause !== 'short')) return why;
   if (NOT_MADE_OF[String(row.name ?? '')] === ware) return 'short';
   if (Object.hasOwn(GOODS_TABLE, ware) && GOODS_TABLE[ware].food && serviceKindOf(String(row.name ?? ''), String(row.institution ?? ''))?.kind === 'rooms') return 'food';
   if (cause === 'short') return why;
   const brought = wareBroughtIn(settlement, ware);
   return brought ? `outside:${brought}` : `little:${ware}`;
+}
+
+/** The bare "from outside" of an entry that is itself a good. @param {unknown} settlement @param {{ name?: unknown, institution?: unknown }} row @returns {string} */
+function ownWareFromOutside(settlement, row) {
+  const known = serviceKindOf(String(row.name ?? ''), String(row.institution ?? ''));
+  const wares = known?.kind === 'goods' ? waresSold(known.entry) : [];
+  if (wares.length === 0) return 'outside'; // a maker's own, or no good: nothing here to ask the imports about
+  const brought = wares.map((ware) => wareBroughtIn(settlement, ware));
+  const itself = wares.some((ware, i) => brought[i] === ware), from = brought.find((ware) => ware !== null);
+  return itself ? 'outside' : from ? `outside:${from}` : 'short';
 }
 
 /** As a page says it after the price: "Short of iron." @param {unknown} why @returns {string | null} */

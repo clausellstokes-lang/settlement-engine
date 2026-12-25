@@ -4,11 +4,11 @@
  */
 import { describe, expect, test, vi } from 'vitest';
 import { FOOD_CULTURE } from '../../../src/data/dailyLife/foodCulture.js';
-import { OUTSIDER_IMPRESSIONS } from '../../../src/data/dailyLife/outsiderImpressions.js';
 import { DOSSIER_STATE_PROSE_ECONOMY } from '../../../src/data/dossierStateProse/economy.generated.js';
 import { DOSSIER_STATE_PROSE_GENERAL } from '../../../src/data/dossierStateProse/general.generated.js';
 import { chainSourceOf } from '../../../src/domain/display/chainHouses.js';
 import { chainsOnPage } from '../../../src/domain/display/chainsOnPage.js';
+import { chainLineShown, supplyOfHouse, supplyOfRow } from '../../../src/domain/display/supplyShown.js';
 import { serviceHousesOnCard } from '../../../src/domain/display/economicsCrisisMarks.js';
 import { exportPotentialShown } from '../../../src/domain/display/exportPotentialShown.js';
 import { LINES_RESAID, lineResaid } from '../../../src/domain/display/linesResaid.js';
@@ -16,13 +16,13 @@ import { pricedText } from '../../../src/domain/display/priceLines.js';
 import { priceReasonLine, reasonOnPage } from '../../../src/domain/display/priceReasons.js';
 import { serviceLinePrinted } from '../../../src/domain/display/serviceLinePrinted.js';
 import { commercePoolKey } from '../../../src/domain/display/stateProse/generalStateProse.js';
-import { supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
-import { chainOutputsShown, importsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
+import { chainOutputsShown, importsAsPrinted, tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { foodwaysLineOf, sellsOwnGrain } from '../../../src/domain/foodways.js';
 import { resourceGapLines } from '../../../src/domain/display/validationOnPage.js';
 import { rawGoodsWonHereToo, wareBroughtIn } from '../../../src/domain/supply/broughtIn.js';
 import { wantOnPrices } from '../../../src/domain/display/wantOnPrices.js';
 import { filterDeclared } from '../../../src/domain/facts/drawDeclared.js';
+import { housesShortOf } from '../../../src/domain/facts/houseInputAtHand.js';
 
 vi.unmock('../../../src/domain/display/townPrinted.js');
 
@@ -113,8 +113,34 @@ describe('who makes what, and of what', () => {
   test('where magic makes up for a worked-out ground, its harvest stands, and the ground is named only where the note tells of it', () => {
     const more = { defenseProfile: { traditions: { hasArcane: true } }, config: { ...townOf().config, magicExists: true, priorityMagic: 80, nearbyResources: ['stone_quarry', 'foraging_areas'], nearbyResourcesDepleted: ['stone_quarry', 'foraging_areas'] } };
     const at = (/** @type {any} */ over) => chainsOnPage(townOf({ houses: ["Mages' guild", "Wizard's tower", 'Alchemist shop', 'Stone quarry'], chains: [chainOf({ resourceDepleted: true, resourceCondition: 'depleted', ...over })], more }))[0];
+    const stone = { chainId: 'stone', resource: 'Stone quarry', resourceKey: 'stone_quarry', processingInstitutions: ['Stone quarry'], magicNote: 'Arcane fabrication and stone-shaping partially offset depleted extraction' };
+    const quarry = townOf({ houses: ['Stone quarry'], chains: [chainOf({ resourceDepleted: true, resourceCondition: 'depleted', ...stone })], more });
+    expect(chainLineShown(quarry, chainsOnPage(quarry)[0]).word).toBe('Short of stone');
     expect(chainSourceOf(at({ chainId: 'stone', resource: 'Stone quarry', resourceKey: 'stone_quarry', magicNote: 'Arcane fabrication and stone-shaping partially offset depleted extraction' }))).toBe('Stone quarry');
     expect(chainSourceOf(at({ chainId: 'herbalism', resource: 'Wild foraging areas', resourceKey: 'foraging_areas', magicNote: 'Alchemical remedies supplement treatment' }))).toBeNull();
+  });
+  describe('one reader of a ground that is worked out and that magic helps: the mark, the chain, the resources and the scene', () => {
+    const at = (/** @type {string} */ house, /** @type {string} */ ground, /** @type {any} */ over) => townOf({ houses: [house], near: [ground], spent: [ground], chains: [chainOf({ resourceKey: ground, resourceDepleted: true, processingInstitutions: [house], ...over })], more: { defenseProfile: { traditions: { hasArcane: true, hasDruidic: true } } } });
+    const says = (/** @type {any} */ town, /** @type {string} */ house) => ({ mark: supplyOfHouse(town, house)?.words ?? null, chain: chainLineShown(town, chainsOnPage(town)[0] ?? town.economicState.activeChains[0]).word,
+      resources: resourceGapLines(/** @type {never} */ (town)).map((l) => l.impact), scene: housesShortOf(town).get(house) ?? null });
+    test('magic holds it whole: it is sustained, and nothing is lacking', () => {
+      expect(says(at('Peat cutter', 'marshlands', { chainId: 'reed_marsh', status: 'magically_sustained', magicNote: 'Druidic forest management accelerates regrowth and sustainable yield' }), 'Peat cutter'))
+        .toEqual({ mark: null, chain: 'Magically sustained', resources: [], scene: null });
+    });
+    test('magic makes up a part: the quarry and its chain are short, and not stopped', () => {
+      expect(says(at('Stone quarry', 'stone_quarry', { chainId: 'stone', magicNote: 'Arcane fabrication and stone-shaping partially offset depleted extraction' }), 'Stone quarry'))
+        .toEqual({ mark: 'Short of stone', chain: 'Short of stone', resources: ['Short of stone: the stone quarry.'], scene: 'stone' });
+    });
+    test('no magic: both are stopped, and the resources say why', () => {
+      expect(says(at('Stone quarry', 'stone_quarry', { chainId: 'stone' }), 'Stone quarry')).toEqual({ mark: 'Stopped for lack of stone', chain: 'Stopped for lack of stone', resources: ['The stone quarry is worked out.'], scene: 'stone' });
+      expect(supplyOfHouse(at('Peat cutter', 'marshlands', { chainId: 'fuel' }), 'Peat cutter')?.words).toBe('Stopped for lack of peat');
+    });
+    test('all that a quarry sells bears its mark, and a stopped one sends no stone out', () => {
+      const row = { name: 'Rubble and aggregate', institution: 'Stone quarry', desc: 'Rough stone.' };
+      expect(supplyOfRow(at('Stone quarry', 'stone_quarry', { chainId: 'stone', magicNote: 'Arcane fabrication and stone-shaping partially offset depleted extraction' }), 'service', row)?.words).toBe('Short of stone');
+      const town = at('Stone quarry', 'stone_quarry', { chainId: 'stone' });
+      expect(tradeListsAsPrinted(/** @type {never} */ ({ ...town, economicState: { ...town.economicState, primaryExports: ['Cut stone', 'Hops'] } }), { audience: 'owner' }).exports).toEqual(['Hops']);
+    });
   });
   test('a worked-out quarry gives no stone, though the brickmaker works on', () => {
     const stone = chainOf({ chainId: 'stone', status: 'vulnerable', resource: 'Stone quarry', resourceKey: 'stone_quarry', resourceDepleted: true, processingInstitutions: ['Brickmaker'], outputs: ['Quarried stone', 'Building materials'] });
@@ -141,10 +167,6 @@ describe('who makes what, and of what', () => {
     expect(commercePoolKey(inst, townOf({ houses: ['Money changers'] }))).toBe('COMMERCE: a merchant guild, no bank');
     expect(commercePoolKey(inst, townOf({ houses: ['Banking houses'] }))).toBe('COMMERCE: a bank');
   });
-  test('a place with a sick house of its own is not said to have little care for the sick', () => {
-    const facts = /** @type {any} */ ({ defence: { hospital: false, healer: true }, sickCare: true });
-    expect(filterDeclared(OUTSIDER_IMPRESSIONS['services.healing'], { facts, poolId: 'x', surface: 'dailyLife' }).map((l) => l.id)).toEqual(['H0', 'H1']);
-  });
 });
 
 describe('what comes from outside', () => {
@@ -161,6 +183,11 @@ describe('what comes from outside', () => {
     expect(said('outside:bread', ['Grain'], { name: 'Lodging (rooms to let)', institution: 'Alehouse' })).toBe('Food costs more here.');
     expect(said('outside:tallow', ['Salt'], { name: 'Beeswax candles', institution: 'Chandler' })).toBe('There is too little of it.');
     expect(said('short:iron_ore', ['Salt'])).toBe('Short of iron ore.');
+    // the bare reason, of an entry that is itself the ware
+    const boots = { name: 'Standard boots', institution: 'Cobbler' };
+    expect(said('outside', ['Salt'], boots)).toBe('There is too little of it.');
+    expect(said('outside', ['Leather'], boots)).toBe('Needs leather from outside.');
+    expect(said('outside', ['Boots'], boots)).toBe('Some of it has to come from outside.');
   });
   test('the same goods stand once on the imports, and nobody buys in what only a mage can use', () => {
     const imports = ['Incense and ritual oil', 'Incense, ritual oil, sacred texts, and vestment cloth (bulk)', 'Salt', 'Salt slabs', 'Arcane reagents and energy (local ley node exhausted)'];

@@ -430,6 +430,7 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   '/src/domain/supply/settleTradeLists.js',
   '/src/domain/facts/chainWorking.js', // the trade lists ask it whether a ground is worked; no module of the first page does
   '/src/domain/supply/servicePrices.js',
+  '/src/domain/supply/waresSold.js', // the wares of an entry that is a good, moved out of servicePrices.js (the slips list, second round)
   '/src/domain/supply/supplyMarks.js',
   '/src/domain/supply/priceReasons.js',
   '/src/domain/supply/goodsAccount.js',

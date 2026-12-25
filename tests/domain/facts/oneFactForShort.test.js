@@ -6,7 +6,7 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { FORTUNE_LAW_CONFIG_KEY, SIZE_RELATIVE_FORTUNE_LAW_VERSION } from '../../../src/domain/fortune/fortuneLaw.js';
-import { isDugOut, lackOfHouse } from '../../../src/domain/display/supplyLack.js';
+import { lackOfHouse } from '../../../src/domain/display/supplyLack.js';
 import { importsAsPrinted, needMetBy } from '../../../src/domain/display/tradeListDisplay.js';
 import { wareNameOf } from '../../../src/domain/display/wareNames.js';
 import { accountMarksOf, goodsMarked } from '../../../src/domain/facts/accountMarks.js';
@@ -39,8 +39,7 @@ describe('the settlements of today', () => {
     expectNoSeedFailures(collectSeedFailures(towns, ({ s }) => {
       const venture = ventureHouseOf(s)?.name;
       const scene = [...housesShortOf(s).keys()].filter((name) => name !== venture).sort();
-      // the page adds a mine or a quarry whose ground is worked out: it has nothing to sell, whatever the account finds elsewhere (the slips list, 282)
-      const page = [...new Set(liveInstitutions(s).map((i) => String(i.name)))].filter((name) => name !== venture && !(isDugOut(s, name) && !scene.includes(name)) && ['short', 'stopped'].includes(String(lackOfHouse(s, name)?.oneWord))).sort();
+      const page = [...new Set(liveInstitutions(s).map((i) => String(i.name)))].filter((name) => name !== venture && ['short', 'stopped'].includes(String(lackOfHouse(s, name)?.oneWord))).sort();
       expect(scene).toEqual(page);
       short += scene.length;
     }), 'the scene and the page call the same houses short');

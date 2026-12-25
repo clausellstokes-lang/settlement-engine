@@ -96,7 +96,7 @@ import { canonImports } from '../canonicalAccessors.js';
 import { crisesActOn } from '../../data/crisisServices.js';
 import { serviceKindOf } from '../../data/serviceKinds.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
-import { lackOfHouse, said, serviceDepends, supplyToldShort, ventureOf } from './supplyLack.js';
+import { isDigging, lackOfHouse, said, serviceDepends, supplyToldShort, ventureOf } from './supplyLack.js';
 
 /** The crises this leaf reads, in the order a row's mark takes them. @type {ReadonlyArray<string>} */
 export const STOPPING_CRISES = Object.freeze(['under_siege', 'plague_onset', 'famine', 'wartime', 'slave_revolt', 'occupied']); // BAR5-MARKS (WM1): the war, after the first three
@@ -798,7 +798,8 @@ export function supplyOfRow(settlement, kind, row, crises) {
   if (!lack) return null;
   // an institution of which nothing goes on sells nothing (supply/supplyMarks.js :: supplyMarksOf)
   if (lack.state === 'stopped') return lack;
-  const depends = serviceDepends(serviceRowDependence(s, r)) || (!hasGoodsAccount(/** @type {any} */ (s)) && supplyToldShort(s, r.institution));
+  // all that a mine or a quarry sells is what it digs
+  const depends = isDigging(s, r.institution) || serviceDepends(serviceRowDependence(s, r)) || (!hasGoodsAccount(/** @type {any} */ (s)) && supplyToldShort(s, r.institution));
   return depends ? lack : null;
 }
 
