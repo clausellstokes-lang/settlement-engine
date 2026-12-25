@@ -29,6 +29,9 @@ function Line({ children, tight = false }) {
   return <Text style={{ ...type.body, color: palette.second, fontSize: tight ? pt['8.5'] : pt['9'], lineHeight: tight ? 1.2 : 1.3 }}>{children}</Text>;
 }
 
+/** A column's place on the page, by how many stand side by side. */
+const COLUMN_OF = Object.freeze({ 1: {}, 2: { width: '50%' }, 3: { width: '33.33%' } });
+
 /** `narrated`: the narrated record, on a narrated copy: each crisis prints the paragraph written for it, as the page does (row 1457). */
 export function CrisisSections({ settlement: record, narrated = null, printedFacts = [] }) {
   const settlement = narrated || record;
@@ -47,7 +50,7 @@ export function CrisisSections({ settlement: record, narrated = null, printedFac
   return (
     <View style={{ marginBottom: space.sm, ...(columns.length > 1 ? { flexDirection: 'row' } : {}) }}>
       {columns.map((column, i) => (
-        <View key={column[0].s.id} style={{ width: `${100 / columns.length}%`, paddingLeft: i === 0 ? 0 : 8, paddingRight: i === columns.length - 1 ? 0 : 8 }}>
+        <View key={column[0].s.id} style={{ ...COLUMN_OF[columns.length], paddingLeft: i === 0 ? 0 : 8, paddingRight: i === columns.length - 1 ? 0 : 8 }}>
           {column.map(({ s, stakes, seeFirst }) => (
             <View key={s.id} style={{ marginBottom: space.sm }}>
               <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['10.5'] }}>{s.line}</Text>

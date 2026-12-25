@@ -24,7 +24,6 @@
  * @enforced-by tests/domain/tonightPressing.test.js
  */
 import { TENSION_SIDE_MEANINGS } from '../../data/tensionSideMeanings.js';
-import { bornNameOf } from '../../data/basePowerNames.js';
 import { powerNameAfterArticle, powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { tensionDescriptionShown } from '../display/tensionDescriptionShown.js';
 import { isNameOnlyCard, nameOnlyOf } from '../display/nameOnlyCard.js';
@@ -32,11 +31,13 @@ import { TENSION_NAMES, tensionNameOf } from '../display/historyKindNames.js';
 import { churchLineShown, houseNameShownIn } from '../display/churchLinesElsewhere.js';
 import { thorpePrinted } from '../display/thorpePrinted.js';
 import { withStop } from '../display/townText.js';
+import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
 import { powerKindOf } from '../facts/powerKind.js';
 import { isCriminalSeat } from '../crimeSignal.js';
 import { CRISIS_NOUN } from '../crisis/crisisNoun.js';
 import { houseInProse } from '../crisis/crisisHooks.js';
 import { governmentNamesOf } from '../dossier/governmentNames.js';
+import { powerOfRow, rowNameOf } from '../seat/majorPowers.js';
 import { bornToTheTitle } from '../seat/rulerTitleShown.js';
 import { cardInstitutionOf, powerNameOf, powersOf } from '../people/cardPowers.js';
 import { membersByRank, rankIn } from '../people/membership.js';
@@ -138,12 +139,15 @@ const isOfForce = (npc, force) => new RegExp(`\\b${force}s?\\b(?!-)`, 'i').test(
  * @type {Readonly<Record<string, (npc: Person) => boolean>>} */
 const PEOPLE_OF_NO_POWER = Object.freeze({ 'criminal power': (npc) => isCriminalSeat(npc) && !!(clean(npc.title) || clean(npc.role) || cardInstitutionOf(npc)) && !!clean(typeof npc.secret === 'object' ? npc.secret?.what : npc.secret) });
 
+/** A power's born name, by its own name or one it bore before (the powers' one reader); its own where it is none of the major ones. @param {Record<string, unknown>} power @returns {string} */
+const bornPowerOf = (power) => { const kind = powerOfRow(/** @type {never} */ (power)); return kind ? rowNameOf(kind, 'city') : powerNameOf(power); };
+
 /** The one power of a kind the settlement holds, or null (none, two or more: nobody is named). @param {unknown} settlement @param {string} means @returns {Record<string, unknown> | null} */
 function solePowerOf(settlement, means) {
   const powers = powersOf(settlement);
   if (means === 'ruler') return powers.find((p) => p.isGoverning === true) || null;
   /** @param {Record<string, unknown>} p @returns {boolean} */
-  const craft = (p) => powerKindOf(p)?.craftPower ?? [powerNameOf(p), ...listOf(p.formerNames).map(String)].some((name) => bornNameOf(name) === 'Craft Guilds'); // a power the maker renamed keeps its kind
+  const craft = (p) => powerKindOf(p)?.craftPower ?? factionArchetype(bornPowerOf(p)) === FACTION_ARCHETYPES.CRAFT; // a power the maker renamed keeps its kind
   /** @type {Record<string, (p: Record<string, unknown>) => boolean>} */
   const KIND = {
     'craft power': craft,
@@ -161,7 +165,7 @@ function solePowerOf(settlement, means) {
  * @param {unknown} settlement @param {string} side
  */
 function meaningOf(settlement, side) {
-  const born = powersOf(settlement).flatMap((p) => listOf(p.formerNames).map((was) => side.replace(powerNameOf(p), String(was))));
+  const born = powersOf(settlement).map((p) => side.replace(powerNameOf(p), bornPowerOf(p)));
   const words = [side, ...born].find((s) => Object.hasOwn(TENSION_SIDE_MEANINGS, s));
   return words === undefined ? null : TENSION_SIDE_MEANINGS[words];
 }
