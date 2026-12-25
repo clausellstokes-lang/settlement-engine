@@ -63,7 +63,9 @@ describe('URBAN-FIX D-1 — a tension\'s words follow its own event\'s age', () 
    * RE-KEYED BY IDENTITY (W2-FIX-DATA-5 item 1, ROUND-3 #1003): the thorp 108 and the town 207 held their dated
    * Occupation tension under an occupation IN FORCE, where the template is now false and set aside; the thorp 552 and
    * the town 219 hold a dated Occupation tension under a siege (the same template, the same memory words). */
-  const FLAGGED = [552, 217, 128, 219, 28, 47, 353, 539];
+  // RE-KEYED 2026-12-25 (what lies in a place's past moved): the lowest that holds a dated tension of each: thorp 552 -> 588, village 128 -> 962, metropolis 47 -> 89,
+  // the Great Fire 353 -> 125; no hamlet of soak1k-0..1699 holds one, so 217 gives way to a second village, 878, whose fire is dated
+  const FLAGGED = [588, 878, 962, 219, 28, 89, 125, 539];
   /** The twelve (soak1k-0 … 11). */
   const TWELVE = Array.from({ length: 12 }, (_, i) => i);
 
@@ -133,7 +135,7 @@ describe('URBAN-FIX D-1 — a tension\'s words follow its own event\'s age', () 
     // selection (`historyData.js :: tensionHeldByTimeline`), so these six hold none, and each still carries a tension.
     const UNANCHORED = [24, 91, 38, 105, 142, 71];
     /** A tension each of the six does carry (read off its birth): the liveness anchor of its tension list. */
-    const CARRIED = { 24: 'heresy_trial', 91: 'resource_scarcity', 38: 'resource_scarcity', 105: 'resource_scarcity', 142: 'external_threat', 71: 'resource_scarcity' };
+    const CARRIED = { 24: 'plague_years', /* RE-AIMED 2026-12-25: was heresy_trial */ 91: 'resource_scarcity', 38: 'resource_scarcity', 105: 'resource_scarcity', 142: 'external_threat', 71: 'resource_scarcity' };
     const failures = collectSeedFailures(UNANCHORED, (i) => {
       const s = birth(i).settlement;
       expect(s.history.historicalEvents.some((e) => e.templateType === 'occupation_legacy'), `soak1k-${i}: no Occupation on the timeline`).toBe(false);

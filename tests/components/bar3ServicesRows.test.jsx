@@ -117,7 +117,8 @@ const REWORDED = [
 const WAYPOINT_ONLY = ['r2r-village-53', 'bar0-hamlet-under_siege-rand-7'];
 /** (seed, words that must still print: a town with the body the line names). */
 const KEEP_WORDS = [
-  ['r2r-town-8', 'Formal church forgiveness, sold by clergy who read their canon loosely.'], // a church of the town's own stands
+  // RE-KEYED 2026-12-25 (slips-place: a culture whose house of worship is no church says no "church"): was r2r-town-8; the lowest that prints it
+  ['r2r-town-87', 'Formal church forgiveness, sold by clergy who read their canon loosely.'], // a church of the town's own stands
 ];
 
 /** @param {string} t */

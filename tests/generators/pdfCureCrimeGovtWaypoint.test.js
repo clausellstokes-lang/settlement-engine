@@ -35,7 +35,7 @@ const readOf = (t) => {
 
 // Vatansaray and Drumshaw: a smuggling waypoint, no criminal power (the flag raised at 981e60db48), with what each reads now
 const WAYPOINT = /** @type {Array<[string, string, string, string, string[]]>} */ ([
-  ['pdfcure-hamlet-1', 'hamlet', 'Vulnerable (decisions shaped from outside)', 'Moderate', []],
+  ['pdfcure-hamlet-1', 'hamlet', 'Vulnerable (decisions shaped from outside)', 'Unsafe', []], // RE-AIMED 2026-12-25: Moderate -> Unsafe, safety counts the houses of order and this hamlet has none (1943778443)
   // RE-KEYED BY IDENTITY 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a): the same village, its one criminal
   // house and its stability and safety words as they were; its magic stands higher, so its hedge wizard's trade writes "Magical crime" where "Background crime" stood
   // (`safetyProfile.js`: the background row is written where no other is)

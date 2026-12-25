@@ -43,10 +43,11 @@ describe('the hire service needs a company for hire (row 03905)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('every seed (a city watch, no company for hire): no mercenary hire; its kept service is still exported', () => {
+    // RE-KEYED 2026-12-25: r2r-city-7 -> 9, the next with a city watch, no company for hire and the notaries' service sold
     expectNoSeedFailures(collectSeedFailures([
       ['r2r-city-2', 'Legal services (contracts, notarial)'],
       ['r2r-city-3', 'Financial services (letters of credit)'],
-      ['r2r-city-7', 'Legal services (contracts, notarial)'],
+      ['r2r-city-9', 'Legal services (contracts, notarial)'],
     ], ([seed, keep]) => {
       const town = birth(seed);
       expectAbsentWithAnchor(serviceOutputs(town), 'Armed escort & mercenary hire', 'Legal services', 'GONE');

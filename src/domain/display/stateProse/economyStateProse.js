@@ -611,12 +611,6 @@ export function famineSourcePoolKey(foodRecord) {
 const BROUGHT_IN_FROM = 20;
 
 /**
- * The sentence of the food rung, or none where it says that food comes in and the maker took grain off the imports.
- * @template {{ text: string } | null} L @param {L} line @param {unknown} settlement @returns {L | null}
- */
-const foodLine = (line, settlement) => (line && /\bcomes in\b/.test(line.text) && importsTakenOff(settlement).some((label) => /\bgrain\b/i.test(label)) ? null : line);
-
-/**
  * DS-ECO-9's how-the-need-is-met lens (construction C4). Magic first: any magic share is the
  * rarer and more telling fact. The brought-in pool is withheld where the food-security rung is
  * already IMPORT-DEPENDENT, because that rung's own pool says the same thing (one fact, one
@@ -1242,7 +1236,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
       : null,
     foodSecurityRung: securityKey
       ? legibilityRung(text(eco.foodSecurity?.label) || securityKey,
-        foodLine(line('DS-ECO-9', securityKey), settlement), [])
+        line('DS-ECO-9', securityKey), [])
       : null,
     // THE COMMERCIAL PROFILE — three lenses over one record, drawn at ONE position. The
     // GLANCE is empty on all three on purpose: the position is a paragraph under a
@@ -1365,7 +1359,7 @@ export function houseStoppedWhole(key, settlement, name) {
 /** The twin pool's key in DS-SUP-3 (the annex). */
 export const HOUSE_STOPPED_KEY = 'A CATEGORY PRESENT BUT ITS HOUSE STOPPED';
 import { serviceRowsOf } from '../../dossier/entityLinks.js';
-import { importsTakenOff, rowStoppedBy } from '../crisisStoppedRow.js';
+import { rowStoppedBy } from '../crisisStoppedRow.js';
 
 /**
  * THE FOOD-SOURCES LENS READS THE FOODWAYS LINE THE PAGE PRINTS (BAR7-DESKS, LAW 9's rule 9g.source of BRIEF-BAR7 item 4; the

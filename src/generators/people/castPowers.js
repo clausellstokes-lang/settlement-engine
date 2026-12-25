@@ -177,7 +177,7 @@ export function assignCastPowers(settlement, cards, rng, seed = settlement?._see
  * that form. Draw-free: the refusal falls through its pool in seed order with no further roll.
  * @extends {Set<string>}
  */
-class CarriedSecrets extends Set {
+export class CarriedSecrets extends Set {
   /** @param {Iterable<string>} lines @param {(text: string) => string} carry */
   constructor(lines, carry) {
     super(lines);
