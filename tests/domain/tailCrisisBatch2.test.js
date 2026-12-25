@@ -123,10 +123,10 @@ const NOW = [
   ['r2s-succession_void-village-3', vantages, 'and each office does as it sees fit meanwhile.', 'until the seat is filled, and meanwhile everyone does as they see fit.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-succession_void-village-0, probed
   ['r2s-succession_void-thorp-6', vantages, 'now runs itself, and no one has the standing to make them answer.', 'has the standing to make anyone answer.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-succession_void-thorp-0, probed
   // K1/K7 (READ-ALL 18671): the granary under a famine, and under a siege that leaves a gap
-  ['r2s-famine-town-2', stores, 'about five months of grain.', 'Stores: a granary, about five months of grain, and the famine is eating into them.'],
-  ['r2s-famine-town-4', stores, 'about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
-  ['r2s-under_siege-town-0', stores, 'about six months of grain.', 'Stores: a granary, about six months of grain, and the siege is eating into them.'],
-  ['r2s-under_siege-city-0', stores, 'about nine months of grain.', 'Stores: a granary, about nine months of grain, and the siege is eating into them.'],
+  ['r2s-famine-town-2', stores, 'about five months of grain.', 'Stores: about five months of grain, and the famine is eating into them.'],
+  ['r2s-famine-town-4', stores, 'about three months of grain.', 'Stores: about three months of grain, and the famine is eating into them.'],
+  ['r2s-under_siege-town-0', stores, 'about six months of grain.', 'Stores: about six months of grain, and the siege is eating into them.'],
+  ['r2s-under_siege-city-0', stores, 'about nine months of grain.', 'Stores: about nine months of grain, and the siege is eating into them.'],
 ];
 /** [seed, surface, a true line that must still print] */
 const STILL = [
