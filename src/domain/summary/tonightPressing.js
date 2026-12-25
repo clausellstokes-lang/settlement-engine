@@ -32,6 +32,7 @@ import { TENSION_NAMES, tensionNameOf } from '../display/historyKindNames.js';
 import { churchLineShown, houseNameShownIn } from '../display/churchLinesElsewhere.js';
 import { thorpePrinted } from '../display/thorpePrinted.js';
 import { withStop } from '../display/townText.js';
+import { isCriminalSeat } from '../crimeSignal.js';
 import { CRISIS_NOUN } from '../crisis/crisisNoun.js';
 import { houseInProse } from '../crisis/crisisHooks.js';
 import { governmentNamesOf } from '../dossier/governmentNames.js';
@@ -127,6 +128,9 @@ export function tensionsShownOf(settlement) {
 /** The words of the force that keeps order, by the side that names it: the office or the house must bear them. @type {Readonly<Record<string, RegExp>>} */
 const FORCE_WORDS = Object.freeze({ 'The garrison': /\bgarrison\b/i, 'The watch': /\bwatch\b/i, 'The militia': /\bmilitia\b/i });
 
+/** The people a side stands for where no power of its kind is on the roster. @type {Readonly<Record<string, (npc: Person) => boolean>>} */
+const PEOPLE_OF_NO_POWER = Object.freeze({ 'criminal power': isCriminalSeat });
+
 /** The one power of a kind the settlement holds, or null (none, two or more: nobody is named). @param {unknown} settlement @param {string} means @returns {Record<string, unknown> | null} */
 function solePowerOf(settlement, means) {
   const powers = powersOf(settlement);
@@ -139,7 +143,7 @@ function solePowerOf(settlement, means) {
     'merchant power': (p) => p.category === 'economy' && !craft(p),
     'faith power': (p) => p.category === 'religious',
     'military power': (p) => p.category === 'military',
-    'criminal power': (p) => p.category === 'criminal',
+    'criminal power': isCriminalSeat,
   };
   const hits = KIND[means] ? powers.filter(KIND[means]) : [];
   return hits.length === 1 ? hits[0] : null;
@@ -168,7 +172,8 @@ export function sidePeopleOf(settlement, people) {
         continue;
       }
       const force = FORCE_WORDS[side];
-      const first = row?.means === 'criminal power' && row.standsFor ? people.find((p) => p.npc.category === 'criminal')
+      const theirs = row?.standsFor && Object.hasOwn(PEOPLE_OF_NO_POWER, row.means) ? PEOPLE_OF_NO_POWER[row.means] : null;
+      const first = theirs ? people.find((p) => theirs(p.npc))
         : force ? people.find((p) => [p.npc.title, p.npc.role, cardInstitutionOf(p.npc)?.name].some((v) => force.test(String(v ?? '')))) : undefined;
       if (first) out.push({ row: first, reason: reasonOf('stands', { x: side.replace(/^The /, 'the '), it }), power: null });
     }
@@ -239,16 +244,17 @@ export function namedPeopleOf(settlement, people) {
 /** How near a tie stands: a person or a house before a power alone; then by what holds the tie. @type {ReadonlyArray<TieKind>} */
 const TIE_ORDER = Object.freeze(/** @type {TieKind[]} */ (['want', 'secret', 'life', 'tie', 'hook']));
 
+/** @typedef {Record<Exclude<TieKind, 'tie'>, string[]>} TieWords */
 /** @typedef {{ row: PersonRow, kind: TieKind, reason: string, words: string }} TiedPerson `words`: the record's own words that hold the tie */
 
 /**
  * Whoever the record ties to what presses, the nearest first: each person once, by their nearest tie.
  * @param {unknown} settlement @param {PersonRow[]} people the people who may stand on the page, the strongest first
  * @param {Array<{ row: PersonRow, power?: Anchor | null }>} pressing those who stand for what presses, in the page's order
- * @param {(npc: Person) => string[]} hooksOf a person's own plot hooks, as the page prints them
+ * @param {(npc: Person) => TieWords} wordsOf the words of a person's card that may hold a tie, as the page reads them
  * @returns {TiedPerson[]}
  */
-export function tiedPeopleOf(settlement, people, pressing, hooksOf) {
+export function tiedPeopleOf(settlement, people, pressing, wordsOf) {
   if (!pressing.length) return [];
   const held = new Set(pressing.map((p) => p.row.npc));
   const near = pressing.flatMap((p) => personAnchorsOf(settlement, p.row));
@@ -260,14 +266,7 @@ export function tiedPeopleOf(settlement, people, pressing, hooksOf) {
   people.forEach((row, place) => {
     if (held.has(row.npc)) return;
     const { npc } = row;
-    const goal = recordOf(npc.goal);
-    /** @type {Record<Exclude<TieKind, 'tie'>, string[]>} */
-    const words = {
-      want: [clean(typeof npc.goal === 'string' ? npc.goal : goal.short)],
-      secret: [clean(typeof npc.secret === 'string' ? npc.secret : recordOf(npc.secret).what)],
-      life: [clean(goal.long)],
-      hook: hooksOf(npc),
-    };
+    const words = wordsOf(npc);
     [near, far].forEach((anchors, tier) => TIE_ORDER.forEach((kind, k) => anchors.forEach((anchor, a) => {
       const at = ((tier * TIE_ORDER.length + k) * 1000 + a) * 10000 + place;
       const holding = kind === 'tie' ? tieWordsOf(settlement, ties, npc, anchor, pressing) : words[kind].find((text) => namedIn(text, anchor, names)) || '';

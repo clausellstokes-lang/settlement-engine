@@ -647,7 +647,12 @@ function pressingPeopleOf(source, hooks) {
   for (const row of namedPeopleOf(source, npcs)) if (row !== seat && row !== senior && out.length < places) add(/** @type {typeof npcs[number]} */ (row), 'named', reasonOf('named')); // the pressure sentence, just above
   const keeper = keeperOf(stands);
   if (keeper && out.length < places) add(keeper, 'secret', reasonOf('keeper', { it: crisisInSentence(keeperKindOf(source, keeper.npc)) }), { line: sentence(secretOf(keeper.npc)), says: 'secret' });
-  const theirs = (/** @type {TonightNpc} */ npc) => hooks.filter((h) => personOfHook(h) === (clean(npc.id) || clean(npc.name))).map((h) => clean(h.text));
+  const theirs = (/** @type {TonightNpc} */ npc) => ({
+    want: [clean(typeof npc.goal === 'object' ? npc.goal?.short : npc.goal)],
+    secret: [secretOf(npc)],
+    life: [clean(typeof npc.goal === 'object' ? npc.goal?.long : '')],
+    hook: hooks.filter((h) => personOfHook(h) === (clean(npc.id) || clean(npc.name))).map((h) => clean(h.text)),
+  });
   for (const tied of tiedPeopleOf(source, npcs, pressing, theirs)) {
     if (out.length >= places) break;
     const row = /** @type {typeof npcs[number]} */ (tied.row);

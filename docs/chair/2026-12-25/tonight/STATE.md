@@ -75,34 +75,41 @@ begins "TONIGHT ENDS:"; that commit is NOT made. The chair's order stands in pla
 7. A power is named in the reason as the person's own words name it ("the Noble Governorship").
 8. The reader's page is unchanged, because a card's category outlives the veil and naming the criminals would leak it.
 9. Two crises: the notes field has four lines in place of six.
+10. Whoever the pressure sentence names stands on the page, after the people of the sides: the sentence is part of what is urgent, and
+   it named people the page never introduced. Nobody is tied to them for it.
+11. A tie's own sentence, where it names the other person, is the reason, and is not announced first ("Has a tie to X. X and Y ...").
+12. A house whose name only says the office again is not printed ("the brewer", found at "Brewer").
 
 ## 6. Every new sentence or label a reader sees
 
-The reasons, under a person's office ({x} a person, house or power; {it} the crisis or tension):
-1. Takes the worst of {it}.
-2. The outcome of {it} depends on them.
-3. Exploits {it}.
-4. Is the instigator of {it}.
-5. Is the target of {it}.
-6. Leads the defence in {it}.
-7. Would come to terms in {it}.
-8. Passes on the occupier's orders.
-9. Profits from {it}.
-10. Collaborates in {it}.
-11. Is blamed for {it}.
-12. Could take either side in {it}.
-13. Has a voice in {it}.
-14. Leads {x}, one side of {it}.
-15. Stands with {x}, one side of {it}.
-16. Keeps a secret of {it}.
-17. What they want concerns {x}.
-18. Their secret concerns {x}.
-19. Has a tie to {x}.
-20. Their plot hook concerns {x}.
-21. Holds the seat.
-22. Is the senior cleric.
-Labels: 23. Sides (under a tension). 24. Safety (what the players see first). 25. Plot hook: 26. Wants in life: (both under a
-person). In a sentence: 27. the quarrel over heresy; 28. the tension, 29. the crisis (one of no known kind).
+All reasons are in one constant (src/domain/summary/tonightPressing.js :: TONIGHT_REASONS) and print under a person's office on the
+table view, the session screen, the PDF chapter and the journal's page. {x} is a person, house or power; {it} the crisis or tension.
+1. Takes the worst of {it}. (unchanged; the crisis page's own words)
+2. Holds the key to {it}. (was: The outcome of {it} depends on them. The crisis page already says "holds the key")
+3. Stands to gain from {it}. (was: Exploits {it}.)
+4. Is behind {it}. (was: Is the instigator of {it}.)
+5. {it} is aimed at them. (was: Is the target of {it}. The page's first line already says "is aimed at")
+6. Leads the defence in {it}. (unchanged)
+7. Would come to terms to end {it}. (was: Would come to terms in {it}.)
+8. Passes on the occupier's orders. (unchanged)
+9. Profits from {it}. (unchanged)
+10. Works with those behind {it}. (was: Collaborates in {it}.)
+11. Is blamed for {it}. (unchanged)
+12. Could take either side in {it}. (unchanged)
+13. Has a say in {it}. (was: Has a voice in {it}.)
+14. Leads {x}, one side in {it}. (was: one side of)
+15. Stands with {x}, one side in {it}. (was: one side of; now only the criminal network and the force that keeps order)
+16. Is hiding something about {it}. (was: Keeps a secret of {it}.)
+17. Has plans that involve {x}. (was: What they want concerns {x}.)
+18. Has a secret to do with {x}. (was: Their secret concerns {x}.)
+19. Has ties to {x}. (was: Has a tie to {x}. Printed only where the tie's own sentence does not name the other; else that sentence is the reason)
+20. Has a plot hook to do with {x}. (was: Their plot hook concerns {x}.)
+21. Holds the seat. (unchanged; the page's own label)
+22. Is the senior cleric. (unchanged)
+NEW: 23. Belongs to {x}, one side in {it}. (a member of that power who wants something of their own power; the first person of a power
+who does not lead it) 24. Has hopes that involve {x}. (the tie is in a want in life) 25. Is named above. (the pressure sentence names them)
+Labels: 26. Sides (under a tension). 27. Safety (what the players see first). 28. Plot hook: 29. Wants in life: (both under a
+person). In a sentence: 30. the quarrel over heresy; 31. the tension, 32. the crisis (one of no known kind).
 
 ## 7. The next three steps, in order
 

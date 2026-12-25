@@ -4,8 +4,8 @@
  *
  * The same sheet the Table View and Session Mode render (domain/summary/tonightSheet.js ::
  * composeTonightSheet): what is urgent (the crises, the tensions with their sides, the pressure), the people
- * to voice and why each stands here, two to a row, the facts the players test first (food, defence and
- * safety), and the hooks under their sources. `audience` is the variant's own (pdf/variants.js): any but
+ * to voice and why each stands here, two to a row, the facts the players test first (food, from
+ * economicState.foodSecurity.foodRecord, defence and safety), and the hooks under their sources. `audience` is the variant's own (pdf/variants.js): any but
  * 'owner', or none, prints a reader's sheet. The old quick guide's identity sentence and three truths
  * live on the Overview chapter; they are not printed twice.
  *
