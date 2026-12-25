@@ -2873,6 +2873,7 @@ margin *arm*. They are different fields on different rows and both are kept;
 6. `[street · threat · crisis: any · no crisis: occupied]` People at {settlement} take the danger seriously, and they trust the town's defences to hold.
 7. `[street · crisis: wartime]` The war has made {settlement} think about being attacked, though the town would be hard to take.
 8. `[ledger · crisis: wartime · guardPresence]` With the war on, {settlement}'s people under arms and its works are both in good order, and the town means to keep them so.
+9. `[ledger · no threat · no danger coming · crisis: any · no crisis: wartime]` {settlement} is well defended on the land side. No warship guards the water.
 
 **readiness `ADEQUATE`** {colour}
 1. `[ledger · no crisis: occupied]` {settlement} can deal with what it is likely to face, as long as it comes one trouble at a time.
@@ -2960,7 +2961,7 @@ supplies the ancestry.
 3. `[unfolding · watch]` The works at {settlement} do less good each season, because the watch keeps getting smaller.
 
 **`Beasts & Monsters`: `plagued`, NO perimeter and NO force** {colour}
-1. `[ledger]` {settlement} stands in embattled country with nothing organized to meet it, and no specialists to call on. Terrain and distance keep people alive here, and so does being able to leave.
+1. `[ledger]` {settlement} stands in embattled country with nothing organized to meet it, and no specialists to call on.
 2. `[street]` The town does not defend itself. People keep a lookout, move when they have to, and hope the creatures pass them by.
 3. `[visitor]` Visitors to {settlement} feel the danger before anyone mentions it. There is no wall and no organized defence against what comes out of the country.
 
@@ -2980,8 +2981,9 @@ supplies the ancestry.
 2. `[ledger · no threat · crisis: any]` Few beasts come out of the settled country around {settlement}, and the town's works see little of them.
 3. `[visitor · no threat · crisis: any · no crisis: unrest]` You notice {settlement}'s works more than anything beyond them: the settled country around the town holds few creatures.
 4. `[ledger · threat · crisis: any · no crisis: occupied]` {settlement}'s works were seldom tested by the settled country around it, and the threat now at hand is testing them in earnest.
-5. `[visitor · threat · crisis: any · no crisis: occupied]` {settlement}'s works are manned against a real danger now, though they were built against nothing in particular.
+5. `[visitor · threat · crisis: any · no crisis: occupied · guardPresence]` {settlement}'s works are manned against a real danger now, though they were built against nothing in particular.
 6. `[ledger · threat · crisis: occupied]` {settlement}'s works were seldom tested by the settled country around it, and now they stand in the occupiers' hands.
+7. `[visitor · threat · no guardPresence · crisis: any · no crisis: occupied]` There is a real danger now for {settlement}'s works to meet, and nobody is set to man them.
 
 **`Beasts & Monsters`: `settled`, nothing organized** {crisis-scoped}
 1. `[ledger · no threat · crisis: any]` {settlement} has no wall against the country, and the settled heartland around it sends little that would call for one.
@@ -2996,6 +2998,7 @@ supplies the ancestry.
 2. `[visitor · garrison · no crisis: under_siege · no crisis: occupied]` Approaching {settlement}, you see the walls and the soldiers who belong on them, and any attacker would think again about the cost.
 3. `[street · garrison · no crisis: occupied]` People at {settlement} believe the town could be held, and the soldiers on the walls give them good reason to.
 4. `[unfolding · garrison · crisis: under_siege]` Paid soldiers are holding {settlement}'s walls against the siege, and so far they have held.
+5. `[ledger · garrison · no crisis: under_siege · no crisis: occupied]` An army that came by land would pay dearly for {settlement}'s walls, and paid soldiers stand on them.
 
 **`Invasion & War`: walls with citizen militia** {colour}
 1. `[ledger]` {settlement} has walls and people to man them, which would do against raiders but not against professionals with siege gear.
@@ -3023,7 +3026,7 @@ supplies the ancestry.
 3. `[visitor]` The people you meet under arms at {settlement} are capable on their own ground and have never stood in a line with anyone.
 
 **`Invasion & War`: neither walls nor force** {crisis-scoped}
-1. `[ledger · crisis: any · no crisis: threat · no watch · no mercenary]` {settlement} has no line and no force, and could not resist an organized attack. It relies on distance, on diplomacy, or on not being noticed.
+1. `[ledger · crisis: any · no crisis: threat · no watch · no mercenary]` {settlement} has no line and no force, and could not resist an organized attack.
 2. `[counterforce · no threat · crisis: any · no mercenary]` If an army came for {settlement}, nothing about the town would stop it.
 3. `[street · no threat · no danger coming · crisis: any]` The town's plan for an army is to not be interesting to one.
 4. `[counterforce · threat · crisis: any · no watch · no crisis: occupied · no mercenary]` Danger is close at hand, and {settlement} has no line and no force.
@@ -3203,7 +3206,7 @@ reading rather than a settled one.
 8. `[ledger · crime wave · crisis: any]` {settlement} is still a safe place by any fair count, but there has been more theft and trouble of late than people here are used to.
 
 **`Safe`** {crisis-scoped}
-1. `[street · no organised crime · crisis: any · no crisis: threat, unrest]` Things are taken now and then at {settlement}, but it stays small, because everyone knows who would make a habit of it.
+1. `[street · no organised crime · crisis: any · no crisis: threat, unrest · no crisis: mass_migration]` Things are taken now and then at {settlement}, but it stays small, because everyone knows who would make a habit of it.
 2. `[ledger · guardPresence · no crime wave · court or gaol · crisis: any]` There is crime at {settlement}, but enforcement keeps it down and keeps it from growing, and the town's record of crimes stays short.
 3. `[ledger · guardPresence · crime wave · court or gaol · crisis: any]` The town's record of crimes at {settlement} is still short, but it grows longer each season, and enforcement is not keeping pace.
 4. `[visitor · guardPresence · crisis: any · no crisis: threat, unrest · no crime wave]` Visitors feel safe at {settlement}, and it is plain that somebody keeps it that way.
@@ -3324,8 +3327,8 @@ the ledger).
 
 **COMPOUND: mass migration, arrivals** {colour}
 1. `[street]` {settlement} has more people than it was built for, and quarrels between old residents and newcomers are common.
-2. `[visitor]` New faces are everywhere at {settlement}, and nobody keeping order can tell who belongs.
-3. `[ledger]` The town's count of its people at {settlement} is out of date with so many arriving, and nobody keeping order knows who is new.
+2. `[visitor · guardPresence]` New faces are everywhere at {settlement}, and nobody keeping order can tell who belongs.
+3. `[ledger · guardPresence]` The town's count of its people at {settlement} is out of date with so many arriving, and nobody keeping order knows who is new.
 
 **COMPOUND: mass migration, departures** {colour}
 1. `[street]` Families have left {settlement}, and the shuttered houses they left behind draw thieves.
@@ -3391,6 +3394,7 @@ the leash is the state, not a fate.
 5. `[unfolding · tier: ≥ village · rival rings · crisis: occupied]` The crews at {settlement} that would fight over the streets keep out of sight under the occupation, and their quarrel waits.
 6. `[unfolding · tier: ≥ village · rival rings · no crisis: occupied · law: surplus]` More than one crew works {settlement}, but the town's law is heavier than any of them, and none of them can fight for the streets in the open.
 7. `[unfolding · tier: ≥ village · no rival rings · crime: ≤ semi-organized]` No one boss runs the crime at {settlement}. Whoever works a route keeps it.
+8. `[street]` A few people at {settlement} make a living from crime, and they hold no ground of their own.
 
 **structure `diffuse`** {colour}
 1. `[ledger · no crime wave]` Crime at {settlement} is fences, bandits and small operators working for themselves, with nobody in charge to threaten or buy off.
@@ -3480,7 +3484,7 @@ may not say the contract is failing unless the economic arm supplies that.
 2. `[ledger · gate · guardPresence · no port · no crisis: under_siege]` {settlement} is walled, and every arrival by road goes through a gate and into the gate tally.
 3. `[street · gate · no crisis: under_siege]` The town has a wall, and its day starts when the gates open and ends when they shut.
 4. `[visitor · no gate · no crisis: under_siege]` {settlement} has a wall but no proper gate in it: people come and go by gaps everyone knows, and the wall slows trouble more than it stops it.
-5. `[street · no gate · no crisis: under_siege]` The wall around {settlement} turns back a wandering beast and slows a raid; nobody counts who comes in, because there is no gate to count them at.
+5. `[street · no gate · no crisis: under_siege]` The wall around {settlement} turns back a wandering beast and slows a raid. The way in is only a gap, and nobody stands at it to count.
 6. `[ledger · crisis: under_siege]` {settlement}'s wall is all that stands between the town and the siege, and every stretch of it is watched now.
 7. `[ledger · no gate · no crisis: under_siege]` Nothing closes the few ways through {settlement}'s wall, because it has no gate.
 8. `[ledger · no gate · crisis: under_siege]` With no gate in its wall, {settlement} has no proper way to shut itself in against the siege.
@@ -3494,6 +3498,7 @@ may not say the contract is failing unless the economic arm supplies that.
 1. `[ledger]` {settlement} is unfortified. It has no perimeter, so it cannot choose who enters and has no narrow place to stop them at.
 2. `[visitor · no crisis: under_siege · no crisis: occupied]` You can walk into {settlement} from any direction and pass nobody on the way in.
 3. `[street]` {settlement} has no boundary. The town stops wherever the last building happens to be.
+4. `[visitor · no crisis: under_siege · no crisis: occupied]` Nobody guards the way into {settlement}; only the toll is asked for.
 
 **garrison PRESENT**
 1. `[ledger · colour]` {settlement} keeps a standing force, people whose job is to defend the town and who answer for it.
@@ -3507,7 +3512,8 @@ may not say the contract is failing unless the economic arm supplies that.
 **militia PRESENT (no garrison)** {colour}
 1. `[ledger]` {settlement} is defended by its own people under arms. They know the ground, but calling them out stops everything else the town is doing.
 2. `[street · militia]` {settlement}'s people take up arms when they must and go back to work after; they are not soldiers by trade.
-3. `[counterforce · militia]` {settlement} could keep soldiers and does not; the town has decided that arming itself when needed costs less than paying anybody to be armed all year.
+3. `[counterforce · militia · prosperity: ≥ moderate · tier: ≥ village]` {settlement} could keep soldiers and does not; the town has decided that arming itself when needed costs less than paying anybody to be armed all year.
+4. `[counterforce · militia · prosperity: ≤ poor]` {settlement} cannot keep soldiers. When arms are needed, the households take them up themselves.
 
 **watch PRESENT**
 1. `[ledger · colour]` {settlement} keeps a watch. It deals with trouble inside the town, and it was never meant for war.
@@ -7242,15 +7248,16 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 
 **`WALLED-STRAINED`**
 1. `[ledger · watch · no soldiers · no crisis: under_siege · no crisis: occupied]` {settlement} can pay to keep its {defwork} in repair but not much more, so the defences stand and too few people man them.
-2. `[unfolding · guardPresence · no crisis: under_siege · no crisis: occupied]` Fewer people turn out each season to man {settlement}'s defences. The town is slow to notice, though it keeps its {defwork} in repair.
+2. `[unfolding · militia · no garrison · no crisis: under_siege · no crisis: occupied]` Fewer people turn out each season to man {settlement}'s defences. The town is slow to notice, though it keeps its {defwork} in repair.
 3. `[unfolding · no soldiers · crisis: under_siege]` {settlement} had too few hands for its defences before the siege; now everyone who can hold a weapon has a place on them, and most of them are learning as they go.
 4. `[ledger · crisis: under_siege]` The siege has put more people on {settlement}'s defences than the town could ever find for them in quieter seasons.
 5. `[ledger · no guardPresence · no crisis: under_siege · no crisis: occupied]` {settlement} keeps its {defwork} in repair and pays nobody to stand guard there.
 6. `[street · no guardPresence · no crisis: under_siege · no crisis: occupied]` Manning the defences is nobody's work at {settlement}, though the town still mends its {defwork}.
 7. `[ledger · guardPresence · no watch · no crisis: under_siege · no crisis: occupied]` Only {settlement}'s own people would stand on the defences, but the town does keep its {defwork} in repair.
+8. `[unfolding · force: paid · no crisis: under_siege · no crisis: occupied]` Fewer are kept on {settlement}'s defences each season. The town is slow to notice, though it keeps its {defwork} in repair.
 
 **`UNWALLED-SMALL`** {crisis-scoped}
-1. `[street · no threat · crisis: any]` {settlement} is too small to wall. The town's safety is its neighbours, its distance, and its unimportance.
+1. `[street · no threat · crisis: any]` {settlement} is too small to wall, and its houses stand open.
 2. `[visitor · crisis: any]` No wall marks where {settlement} ends. The last houses give way to open country.
 3. `[street · threat · crisis: any]` {settlement} is too small to wall, and now that something has come for it, being small no longer protects it.
 4. `[ledger · no threat · no danger coming · no monster frontier · no crisis: wartime · crisis: any]` {settlement} has no wall, and nothing threatens it now that a wall would keep out.
@@ -7258,8 +7265,9 @@ analogy. No variant carries a digit, an em dash or an exclamation point.*
 6. `[unfolding · threat · crisis: any]` With no wall to fall back behind, {settlement} is meeting the threat in the open, house by house.
 
 **`UNWALLED-LARGE`** {colour}
-1. `[counterforce]` Places as big as {settlement} usually raise a wall of stone. This one never has, whether from confidence or thrift.
-2. `[ledger]` {settlement} spends nothing on a wall. The money a place its size would put into stone goes to other needs.
+1. `[counterforce · prosperity: ≥ moderate]` Places as big as {settlement} usually raise a wall of stone. This one never has, whether from confidence or thrift.
+2. `[ledger · prosperity: ≥ moderate]` {settlement} spends nothing on a wall. The money a place its size would put into stone goes to other needs.
+3. `[ledger · prosperity: ≤ poor]` {settlement} has no wall, and no money to raise one.
 
 ---
 
