@@ -1,17 +1,18 @@
 # POWER SAYS: what every power on the page Power says
 
-Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586. No pull request, by the order.
+Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586; that lane is in again at eebbefed58. No pull request, by the order.
 
 ## What stands
 
 - src/domain/display/powerSays.js: the choosing. Pure; the lines are handed in.
 - tests/helpers/powerSaysStandIn.js: every cell that can be asked, and a stand-in that fills each.
 - tests/domain/display/powerSays.test.js: every combination, and one test for each rule.
-- src/lib/powerSays.js: the one door to the lines, loaded late. src/data/powerSays/index.js reads whatever speakers' files stand beside it; while there are none the page,
+- src/lib/powerSays.js: the pages' one door to the lines, loaded late; src/lib/powerSaysRead.js reads them (the print, itself loaded late, asks it by name).
+  src/data/powerSays/index.js reads whatever speakers' files stand beside it; while there are none the page,
   the print and the search are as they were.
 - src/components/new/tabs/power/PowerSays.jsx and PowerTab.jsx: the rows, for the maker alone. src/pdf/primitives/PowerSays.jsx: the same in the print.
-- src/domain/display/rivalNotes.js: the notes on one single rival, taken out of the description where the rows stand (the maker's page and print alone). Its test runs the
-  forge's own writer over every note, both ways.
+- src/domain/display/rivalNotes.js: the notes on one single rival, taken out of the description where the rows stand (the maker's page and print alone), by the forge's one list
+  of them (src/data/powerPlaceNotes.js, which came with lane/conflict-people). Its test runs the forge's own writer over every note.
 - "Could contend, bound to the Artisans" in the seat's list and in the power's row (powerView.js :: powerMarkOf).
 - The search finds a power by what it says, at the rank of a word of the text, on the maker's page alone: its law is that a thing is found by the strings its card shows.
 - The Chronicle reads the maker's page off, so it reads these rows too, each whole, as it reads the quotes (changeLog/pageRead.js, readPages.jsx). A change that makes a power
@@ -35,7 +36,21 @@ Measured over 1200 forged settlements of all sizes: how often one page asks the 
 
 ## What is next
 
-The wider tests, the built site, looking at the page at three sizes, then the real lines (ten files in src/data/powerSays/).
+The real lines: ten files in src/data/powerSays/, from lane/power-says-lines-2026-12-25. When they are in:
+1. src/data/powerSays/index.js takes ten plain imports in place of its reading of the folder.
+2. A test of the real files: every cell filled, every line a sentence, no long dash, no slot but {place}, and 300 settlements with no sentence twice.
+3. The page is looked at again with the real words, at the three sizes; the built site is measured again.
+4. Two walkers read every line of src/data for things a settlement may not have (tests/lint/presumedThings, presumptionClasses). They leave out the quotes by name, for a
+   speaker's word is no claim of the page. The ten files want the same, which is the chair's to give.
+
+## The proof so far, with the stand-in
+
+- Every combination gives a line; every rule has its test; 300 forged settlements: no sentence twice on a page, no row without words, nothing written into the record.
+- The shared page, "Preview as reader" and the Gallery's record hold not one line.
+- The built site: the first paint is 39 bytes heavier (5 when packed) of 1141422, the name of one late file; the lines are a file of their own; boot-smoke passes.
+- tests/property/espionageRiderDormancyFence: its number has not moved.
+- Looked at, Black Crag, Mossgate and Cnocby, at 1440 by 900, 1024 by 768 and 390 by 844 (Mossgate at 1440 alone so far): one column, nothing cut, no sideways scroll. The words
+  stand upright: a column of italics under the quote of the card read as one long quote. In the print a power's card stays whole on its page.
 
 ## New words for a reader
 
@@ -46,7 +61,11 @@ The wider tests, the built site, looking at the page at three sizes, then the re
 
 ## What is red and why
 
-Nothing known.
+Nothing that this lane made. 249 test files that name a changed file, and the 273 of tests/lint, architecture, docs and content, were run here and over the start commit: the
+same reds on both sides, but for those that this lane's own words moved, each cured or set in its own commit:
+- tests/components/powerStrata: the mark says "Could contend, bound to the Town Council" now.
+- tests/security/searchResultsAsPage: a row may name its ruler too, so its witness is looked up by the name it begins with.
+- Two walkers' lists (houseDescReader, nameListColumns) and four lists printed whole (presumedThings, by its own door).
 
 ## The proof, run again
 
