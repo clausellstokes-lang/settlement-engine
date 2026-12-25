@@ -662,14 +662,28 @@ function economyFaced(es, h) {
   return { ...es, safetyProfile: sp };
 }
 
+/** A tie of the ruler's that speaks of the trade, read without the two names: a name may hold any word. @param {unknown} t @param {string} rulerId @returns {boolean} */
+const tradeTie = (t, rulerId) => isRec(t) && (t.from === rulerId || t.to === rulerId)
+  && TRADE_WORDS.test([t.type, t.typeName, t.archetypeKey, t.description, t.tension].map(str).join(' ').replaceAll('_', ' ').replaceAll(str(t.npc1Name), '').replaceAll(str(t.npc2Name), ''));
+
+/**
+ * The tie the page leads with, where it is one of those, leaves with it: its names in order and its kind word (galleryVeil.js, N-121).
+ * @param {Rec} s @param {Rec|null} ruler @returns {boolean}
+ */
+function leadLeaves(s, ruler) {
+  const lead = s.prominentRelationship;
+  const id = ruler ? str(ruler.id) : '';
+  return !!id && isRec(lead) && !!str(lead.npc1) && listOf(s.relationships).some((t) => isRec(t) && tradeTie(t, id)
+    && str(t.npc1Name) === str(lead.npc1) && str(t.npc2Name) === str(lead.npc2) && str(t.typeName) === str(lead.type));
+}
+
 /** The ruler's ties as the face has them. @param {unknown} ties @param {Holder} h @param {Rec|null} ruler @returns {unknown} */
 function tiesFaced(ties, h, ruler) {
   const rulerId = ruler ? str(ruler.id) : '';
   if (!Array.isArray(ties) || !ruler || !rulerId) return ties;
   const role = roleFaced(ruler, h);
   const told = !h.grid || role !== (ruler.role ?? null);
-  return ties.filter((t) => !(isRec(t) && (t.from === rulerId || t.to === rulerId)
-    && TRADE_WORDS.test([t.type, t.typeName, t.archetypeKey, t.description, t.tension].map(str).join(' ').replaceAll('_', ' ')))).map((t) => {
+  return ties.filter((t) => !tradeTie(t, rulerId)).map((t) => {
     if (!isRec(t)) return t;
     const out = { ...t };
     if (told && t.from === rulerId && Object.hasOwn(t, 'npc1Role')) out.npc1Role = role;
@@ -772,7 +786,7 @@ export function faceOf(settlement, held = null) {
     if (Object.hasOwn(history, 'legacyAnnotations')) history.legacyAnnotations = legacyFaced(history.legacyAnnotations, h, listOf(/** @type {Rec} */ (s.powerStructure).factions));
     out.history = pastFaced(history, h, shown);
   }
-  if (Array.isArray(s.relationships)) out.relationships = tiesFaced(s.relationships, h, ruler); if (h.crime && Object.hasOwn(s, 'coherenceNotes')) out.coherenceNotes = tradeNotesBorne(out, held, h.power);
+  if (Array.isArray(s.relationships)) out.relationships = tiesFaced(s.relationships, h, ruler); if (leadLeaves(s, ruler)) delete out.prominentRelationship; if (h.crime && Object.hasOwn(s, 'coherenceNotes')) out.coherenceNotes = tradeNotesBorne(out, held, h.power);
   const told = withoutSelf(/** @type {Rec} */ (faced(titlesFaced(out, h, str(ruler?.name), listOf(s.npcs)[0] === ruler), h, ids, { root: true })));
   return { record: hallsPlain(told), ids, holder: h };
 }

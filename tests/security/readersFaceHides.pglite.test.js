@@ -105,7 +105,8 @@ describe('254: a hide holds at the card\'s true address', () => {
   });
 
   // RE-KEYED BY IDENTITY 2026-12-23 (d4c98b156a, the cultures): the same four births; the third, hidden-holder-8, is Garin-kuka now and was Ackerleiten
-  const places = { 'the towns born with a hidden power': () => [['a town of every kind', TOWN], ...hiddenHolders(6).filter((s) => ['Qadā al-Zāgh', 'Garin-kuka', 'Krivagory', 'Gyeongwon'].includes(s.name)).map((s) => [s.name, s]),
+  // RE-KEYED BY IDENTITY 2026-12-25 (the join): the same four births; hidden-holder-8 is Gidan Giginya now and was Garin-kuka, and one more birth before them holds a hidden power, so seven are asked for and not six
+  const places = { 'the towns born with a hidden power': () => [['a town of every kind', TOWN], ...hiddenHolders(7).filter((s) => ['Qadā al-Zāgh', 'Gidan Giginya', 'Krivagory', 'Gyeongwon'].includes(s.name)).map((s) => [s.name, s]),
     ...[15, 27].map((i) => [`forged ${i}`, forged(i)])], 'the towns laid with one': () => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((i) => {
     const town = forged(i);
     const holder = holderFor(town);

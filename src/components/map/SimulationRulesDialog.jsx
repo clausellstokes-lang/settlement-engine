@@ -81,8 +81,8 @@ const TOGGLES = [
 // fiction-level card copy lives HERE (lazy chunk) so the entry-closure preset
 // catalog carries only its short summaries.
 const GRID_PRESETS = [
-  ['static_campaign', 'Nothing moves unless you move it.'],
-  ['narrative_campaign', 'The realm reacts and proposes, and you decide.'],
+  ['static_campaign', 'Little moves unless you move it.'],
+  ['narrative_campaign', 'The realm proposes its larger events, and you decide.'],
   ['living_realm', 'Routine life runs itself. The major changes still ask you first.'],
   ['full_simulation', 'War, faith, trade and politics all act on their own.'],
 ];
