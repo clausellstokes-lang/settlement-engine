@@ -517,21 +517,9 @@ async function servedDossier(slug, { throwOnError = false, link = true }) {
   // delay rendering; failure here just leaves the number stale.
   bumpPublicView(slug).catch(() => { /* swallow */ });
 
-  const [voteState, reactionState, moreByCreator] = await Promise.all([
-    fetchGalleryVoteState(row.id),
-    fetchGalleryReactionState(row.id),
-    fetchMoreByCreator(slug),
-  ]);
+  const [voteState, reactionState, moreByCreator] = await Promise.all([fetchGalleryVoteState(row.id), fetchGalleryReactionState(row.id), fetchMoreByCreator(slug)]);
 
-  return {
-    ...sanitizeDossier({
-      ...row,
-      net_votes: voteState.netVotes,
-      moreByCreator,
-    }),
-    voteState,
-    reactionState,
-  };
+  return { ...sanitizeDossier({ ...row, net_votes: voteState.netVotes, moreByCreator }), voteState, reactionState };
 }
 
 /**
