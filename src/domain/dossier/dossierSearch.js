@@ -204,8 +204,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const source = asRecord(settlement);
   if (!source) return { settlement: {}, objects: [] };
   // THE PLAYER GATE: the projection is the payload a player view is served, so nothing the
-  // projection strips can be found, and nothing found can carry it into a rendered card.
-  const view = playerView ? toPublicSafe(source) : source;
+  // projection strips can be found, and nothing found can carry it into a card. A shared page is HANDED that payload, veiled: it is searched as it is.
+  const view = playerView && viewer.publicDossier !== true ? toPublicSafe(source) : source;
   const index = buildDossierEntityIndex(view);
   // An event's index id: the entry that wraps this very record (an authored id), else the
   // name key the index gives a generated, id-less event.
@@ -245,7 +245,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
         ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npcGoalShownOf(view, npc).goal)?.short, npcGoalShownOf(view, npc).goal] : []), // FAITH-CURE D-3b
       ],
       kinds: [npc.title, officeAsHeld(npc), npc.role],
-      prominence: rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power),
+      prominence: dmFieldsSearchable ? rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power) : 0, // no page prints either to a reader, so their order tells neither
       raw: card, meta: npc === card ? {} : { shown: npc },
     });
   });
@@ -303,7 +303,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
       text: [faction.desc, faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
       kinds: [tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null)],
-      prominence: asNumber(faction.power),
+      prominence: dmFieldsSearchable ? asNumber(faction.power) : 0,
       raw: faction, meta: {},
     });
   });
@@ -426,8 +426,9 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   pushChains('full', exploitation.fullyExploited);
 
   // THE OTHER PAGES (S2, S4 of 2026-12-25): who rules, the goods of the trade lists, what defends the settlement, the crisis
-  // and the rumours, each as its own page prints it for this reader (dossierSearchPages.js).
-  for (const thing of thingsOnPages(view, viewer)) push(thing);
+  // and the rumours, each as its own page prints it for this reader (dossierSearchPages.js): read off the very record the page is
+  // handed, by the page's own functions told that a reader reads, and never off a second projection of it, which would answer otherwise.
+  for (const thing of thingsOnPages(source, viewer)) push(thing);
 
   // THE SHIPPED PROSE (STYLE-RULINGS-2 B10(a), SW-B7b item 3) — PLAYER VIEW ONLY. The blocks the
   // owner's save composed as text (`publicProse`), one object per shipped site keyed by its
@@ -538,7 +539,7 @@ export function rankDossierObjects(enumeration, query, options = {}) {
   const q = foldSearchText(query);
   const allowed = Array.isArray(options.tabs) ? new Set(options.tabs) : null;
   const objects = allowed ? enumeration.objects.filter((o) => allowed.has(o.tab)) : enumeration.objects;
-  const placeWords = new Set(wordsOfQuery(foldSearchText(enumeration.settlement?.name)));
+  const placeWords = new Set(wordsOfQuery(foldSearchText(enumeration.settlement?.name)).flatMap((w) => [w, `${w}'s`, `${w}s`]));
   const seat = objects.find((o) => o.type === 'seat') || null;
   const reading = readingsOf(q, placeWords);
   /** @type {Map<SearchObject, number>} */
@@ -711,8 +712,10 @@ const SEAT_ASIDE = new Set('the a an of on this that our your their here there n
 function asksForTheSeat(q, placeWords) {
   const plainly = (/** @type {string} */ said) => wordsOfQuery(said).map((w) => w.replace(/'/g, '')).filter((w) => !SEAT_ASIDE.has(w)).join(' ');
   seatWords ??= new Set(SEARCH_SEAT_WORDS.map((w) => plainly(foldSearchText(w))));
-  const plain = plainly(q).split(' ').filter((w) => !placeWords.has(w)).join(' ');
-  return seatWords.has(plain) || seatWords.has(tableKey(plain)) || seatWords.has(plain.replace(/^(?:who is|whos|who are|where is|wheres) /, ''));
+  const asks = (/** @type {string} */ plain) => !!plain && [plain, tableKey(plain), plain.replace(/^(?:who is|whos|who are|where is|wheres) /, '')].some((s) => /** @type {Set<string>} */ (seatWords).has(s));
+  const plain = plainly(q);
+  // the place's own name aside, but for a place called after a ruler ("Lord Harbour"): there the word itself still asks
+  return asks(plain) || asks(plain.split(' ').filter((w) => !placeWords.has(w)).join(' ').replace(/ in$/, ''));
 }
 /**
  * Who holds the seat, then what the Power page's head says of it, then the power that rules, each as the page names it to

@@ -17,10 +17,11 @@
  * common word (the chair's ruling of 00:16 UTC on 2026-12-20, point 1).
  */
 import { describe, it, expect } from 'vitest';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { enumerateDossierObjects, rankDossierObjects, matchScore, foldSearchText, searchOwnWordsFor, searchQueryTwins, wholeWordsTier, MATCH } from '../../src/domain/dossier/dossierSearch.js';
 import { SEARCH_WORD_GROUPS, SEARCH_HELD_ROWS, SEARCH_SEAT_WORDS } from '../../src/domain/dossier/dossierSearchWords.js';
-import { readingsOf, singularOf, stemsOf, ownWordsOf, ownWordScore } from '../../src/domain/dossier/dossierSearchMatch.js';
+import { readingsOf, singularOf, stemsOf, patternOf } from '../../src/domain/dossier/dossierSearchMatch.js';
 import { seatHeadOf } from '../../src/domain/dossier/seatHead.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
@@ -29,8 +30,10 @@ import { INSTITUTION_SERVICES } from '../../src/data/institutionServices.js';
 import { SUPPLY_GOODS } from '../../src/data/supplyGoods.js';
 import { serviceEntriesOf } from '../../src/components/new/tabs/ServicesTab.jsx';
 
+// born as the Forge button bears a settlement: under the laws of a birth, their content loaded once
+await loadGenerationLawPayloads();
 const born = (settType, culture, seed) => generateSettlementPipeline(
-  { settType, culture, terrainOverride: 'auto', tradeRouteAccess: 'random_trade', monsterThreat: 'civilized' },
+  birthConfig({ settType, culture, terrainOverride: 'auto', tradeRouteAccess: 'random_trade', monsterThreat: 'civilized' }),
   null, { seed, customContent: {} },
 );
 /** the party link's served document, under the default veil */
@@ -125,7 +128,7 @@ describe('SEARCH 1: a common word finds nothing its group\'s own words would not
     const inOne = (c) => c.replace(/[a-z0-9]+$/, (w) => singularOf(w));
     const own = (test) => new Set(SEARCH_WORD_GROUPS.filter((g) => g.common.some((c) => test(inOne(foldSearchText(c))))).flatMap((g) => g.own.map(foldSearchText)));
     // an own word that holds the typed word is what the typed word finds itself
-    const beside = (set, q) => new Set([...set].filter((w) => ownWordScore({ names: [w], text: [] }, ownWordsOf([q])) === MATCH.NONE));
+    const beside = (set, q) => new Set([...set].filter((w) => !patternOf(q).whole.test(w)));
     for (const q of [...QUERIES, 'gambling', 'stolen horses', 'praying', 'healed', 'begging']) {
       let named = own((c) => c === inOne(q));
       for (const stem of stemsOf(q)) if (!named.size) named = own((c) => c === stem);
@@ -178,7 +181,7 @@ describe('SEARCH 1: the held rows take no common word', () => {
     }
     // everyday words a player asks with (S1), which stand in a held name of their own: the typed word finds that name as it always
     // did, and the table adds nothing to it (the next case, over the search itself). No word for a held thing is among them.
-    expect([...reach].sort()).toEqual(['auction', 'equipment', 'hire', 'house', 'market', 'people', 'person', 'registry', 'safe house', 'war']);
+    expect([...reach].sort()).toEqual(['auction', 'equipment', 'hire', 'house', 'market', 'people', 'person', 'registry', 'safe house', 'transport', 'war']);
   });
 
   it('(b2) the search keeps every held house, service and good from the whole table: no common word finds one that the typed word does not find', () => {

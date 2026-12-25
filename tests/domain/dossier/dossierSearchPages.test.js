@@ -48,7 +48,7 @@ describe('S4: each thing of the pages, by its own words', () => {
       for (const o of goods) {
         const moved = o.raw.heads.some((h) => h === TRADE_HEADS.imports || h === TRADE_HEADS.exports);
         expect(o.raw.route, `${t.name}: ${o.raw.good}`).toBe(moved ? route : '');
-        if (moved) travels += 1; else stays += 1;
+        if (moved) { travels += 1; expect(o.text, `${t.name}: ${o.raw.good} is found by its trade route`).toContain(route); } else stays += 1;
         expect(o.meta.at).toBe(TRADE_PLACE);
         expect(hitsOf(page, o.names[0]).some((x) => x.key === o.key), `${t.name}: ${o.names[0]}`).toBe(true);
       }
@@ -59,6 +59,18 @@ describe('S4: each thing of the pages, by its own words', () => {
     const t = { ...TOWNS[0], economicState: { ...TOWNS[0].economicState, primaryImports: ['Salt'], primaryExports: [], tradeAccess: 'road' } };
     const [best] = hitsOf(enumerateDossierObjects(t, {}), 'salt').filter((o) => o.type === 'good');
     expect(best.raw).toMatchObject({ good: 'Salt', heads: ['Imports'], route: 'road' });
+  });
+  it('a record saved broken takes no family but its own down: the search still stands', () => {
+    const t = TOWNS[1];
+    for (const broken of [{ economicState: { ...t.economicState, primaryImports: {} } }, { defenseProfile: { ...t.defenseProfile, institutions: { ...t.defenseProfile.institutions, garrison: {} } } }]) {
+      const page = enumerateDossierObjects({ ...t, ...broken }, {});
+      expect(page.objects.some((o) => o.type === 'seat') && page.objects.some((o) => o.type === 'npc')).toBe(true);
+    }
+  });
+  it('a crisis that runs stands before the past that bears its name', () => {
+    const t = { ...TOWNS[1], history: { ...TOWNS[1].history, historicalEvents: [{ name: 'The Siege', type: 'disaster', description: 'Long ago.' }] } };
+    const hits = hitsOf(enumerateDossierObjects(t, {}), 'siege');
+    expect(hits[0].type).toBe('crisis'); expect(hits.some((o) => o.type === 'event')).toBe(true);
   });
   it('what defends the settlement, by its groups; the crisis, by its name and its cast; the seat, once', () => {
     let forces = 0; let crises = 0;

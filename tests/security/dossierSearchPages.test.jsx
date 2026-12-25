@@ -8,6 +8,9 @@
  *   (3) a word that the record served to that reader does not hold, and no page of theirs prints, finds nothing but what a common
  *       word of the table names on that page; and the past and the tensions are found by what the History page prints of them;
  *   (4) two records that differ only in what is withheld answer every query alike, result for result.
+ *   (5) who rules is answered by the very head the Power page prints for that reader, under every veil;
+ *   (6) a figure no page prints orders nothing;
+ *   (7) on a shared page the one who rules is named, titled and drawn as the People page has them, whatever the share hides more.
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -16,7 +19,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { foldSeat } from '../../src/domain/openSettlement.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { seatHeadOf } from '../../src/domain/dossier/seatHead.js';
+import { projectShareVeil, writeShareVeil, readShareVeil as veilDeltasOf } from '../../src/domain/display/galleryVeil.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { publicProseOf } from '../../src/domain/display/publicProse.js';
 import { rumorLiftable, townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
@@ -24,7 +28,7 @@ import { withHistoryShown } from '../../src/domain/display/historyShown.js';
 import { singularOf, pluralOf } from '../../src/domain/dossier/dossierSearchMatch.js';
 import { bornNameOf } from '../../src/data/basePowerNames.js';
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
-import { enumerateDossierObjects, rankDossierObjects, searchOwnWordsFor, searchQueryTwins, foldSearchText } from '../../src/domain/dossier/dossierSearch.js';
+import { enumerateDossierObjects, rankDossierObjects, searchOwnWordsFor, searchQueryTwins, foldSearchText, MATCH } from '../../src/domain/dossier/dossierSearch.js';
 import { TRADE_HEADS } from '../../src/domain/dossier/dossierSearchPages.js';
 import { SEARCH_SEAT_WORDS } from '../../src/domain/dossier/dossierSearchWords.js';
 import { useStore } from '../../src/store/index.js';
@@ -72,15 +76,20 @@ function savedOf([settType, culture, stress], i) {
   const liftable = townRumorWordsOf(t).filter((w) => rumorLiftable(t, w.id));
   const overrides = writeShareVeil({}, liftable.filter((_, k) => k % 2 === 0).map((w) => ({ address: `card:rumor:${w.id}`, hidden: false })));
   const record = { ...t, publicProse: composePublicProse(clone(t), { memberOverrides: overrides }) };
+  // in two towns a criminal power holds the seat: a reader's Power page then names the government by its plain face and no power
+  if (i % 6 === 4) record.powerStructure.factions = record.powerStructure.factions.map((f) => (f.isGoverning ? { ...f, category: 'criminal' } : f));
   return { t: record, overrides, liftable };
 }
 
+/** The same share with classes hidden that the default leaves standing: whom a person stands with, and who works where. */
+const withHidden = (overrides) => writeShareVeil(overrides, [...veilDeltasOf(overrides).deltas, { address: 'class:npc:ties', hidden: true }, { address: 'class:institution:people', hidden: true }]);
 /** Each reader of one saved record: the copy the page is handed, and the flags the page is drawn with. */
 const readersOf = ({ t: saved, overrides }) => { const t = withHistoryShown(saved); return [
   { who: 'the maker', record: t, viewer: {} },
   { who: 'a shared page', record: projectShareVeil(toPublicSafe(t), overrides), viewer: { publicDossier: true, playerView: true } },
   { who: 'a shared page with the maker\'s depth', record: projectShareVeil(toPublicSafe(t, { full: true }), overrides, { full: true }), viewer: { publicDossier: true } },
   { who: 'the player view', record: t, viewer: { playerView: true } },
+  { who: 'a shared page with more hidden', record: projectShareVeil(toPublicSafe(t), withHidden(overrides)), viewer: { publicDossier: true, playerView: true } },
 ]; }; // withHistoryShown: the copy OutputContainer hands every page and the search
 const isReader = ({ viewer }) => !!(viewer.publicDossier || viewer.playerView);
 
@@ -127,6 +136,44 @@ describe('the five new kinds hold only what the page that owns them prints for t
     expect(strays).toEqual([]);
     for (const head of Object.values(TRADE_HEADS)) expect(counted[head], `NOT VACUOUS: a good under "${head}"`).toBeGreaterThan(0);
     for (const who of ['the maker', 'a shared page', 'a shared page with the maker\'s depth', 'the player view']) for (const kind of NEW_KINDS) expect(counted[`${who} ${kind}`], `NOT VACUOUS: ${who}, ${kind}`).toBeGreaterThan(0);
+  }, 300_000);
+});
+
+describe('the seat, as the Power page has it for that reader', () => {
+  it('(5) who rules is answered by the very head the page prints: the holder first, no power where the page names none, for every reader and veil', () => {
+    let plain = 0; let asked = 0;
+    for (const town of TOWNS) for (const reader of readersOf(town)) {
+      const r = handed(reader); const head = seatHeadOf(r.record, { reader: isReader(r) });
+      const page = enumerateDossierObjects(r.record, r.viewer);
+      expect(page.objects.find((o) => o.type === 'seat')?.raw || null, `${town.t.name}, ${r.who}`).toEqual(head);
+      if (!head) continue;
+      asked += 1; if (!head.seat) plain += 1;
+      const top = rankDossierObjects(page, 'who rules').groups.flatMap((g) => g.objects).filter((o) => o.score > MATCH.EXACT).map((o) => o.type);
+      expect(top.includes('faction'), `${town.t.name}, ${r.who}: a power is named as the page names one`).toBe(!!head.seat);
+      expect(top[0], `${town.t.name}, ${r.who}`).toBe(head.ruler ? 'npc' : 'seat');
+    }
+    expect(asked).toBeGreaterThan(50); expect(plain, 'NOT VACUOUS: a page that names no power in the seat').toBeGreaterThan(0);
+  }, 300_000);
+
+  it('(7) on a shared page the one who rules is found and drawn as the People page prints them, and the power as the Power page does, whatever the share hides more', () => {
+    const strays = new Set(); let titles = 0; let cards = 0;
+    for (const town of TOWNS) for (const reader of readersOf(town).filter((r) => r.viewer.publicDossier)) {
+      const pages = { npc: printedBy('npcs', reader), faction: printedBy('power', reader) };
+      const page = enumerateDossierObjects(reader.record, reader.viewer);
+      const ruler = seatHeadOf(page.settlement, { reader: true })?.ruler?.name;
+      for (const o of page.objects) if (o.type === 'npc' && o.names[0] === ruler) for (const s of o.kinds) {
+        titles += 1;
+        if (!pages.npc.includes(plain(s).replace(/^the /, ''))) strays.add(`${town.t.name}, ${reader.who}: ${ruler} is found as "${s}"`);
+      }
+      const { container, unmount } = render(<DossierSearchResults settlement={reader.record} query="who rules" tabs={TABS} publicDossier playerView={!!reader.viewer.playerView} onOpenTab={() => {}} />);
+      for (const type of ['npc', 'faction']) for (const el of container.querySelectorAll(`[data-search-object="${type}"]`)) {
+        cards += 1;
+        for (const w of plain([...el.querySelectorAll('*')].flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3)).map((n) => n.textContent).join(' ')).split(' ')) if (w && !` ${pages[type]} `.includes(` ${w} `)) strays.add(`${town.t.name}, ${reader.who}: the ${type} draws "${w}"`);
+      }
+      unmount();
+    }
+    expect([...strays]).toEqual([]);
+    expect(titles).toBeGreaterThan(30); expect(cards).toBeGreaterThan(40);
   }, 300_000);
 });
 
@@ -206,5 +253,17 @@ describe('no word tells a reader that something is held back', () => {
       });
     }
     expect(differ).toEqual([]);
+  }, 300_000);
+
+  it('(6) a figure no page prints orders nothing: with the maker\'s depth too, people of another weight stand as they stood', () => {
+    const queries = ['lord', 'god', 'merchant', 'guard', 'debt', 'enemy', 'family', 'secret'];
+    for (const town of TOWNS.slice(2, 8)) {
+      const other = clone(town.t); other.npcs = other.npcs.map((n, i) => ({ ...n, power: (i * 37) % 100, influence: ['low', 'high', 'moderate'][i % 3] }));
+      const [a, b] = [town.t, other].map((t) => readersOf({ t, overrides: town.overrides }).filter(isReader));
+      a.forEach((r, k) => { for (const q of queries) {
+        const said = (x) => rankDossierObjects(enumerateDossierObjects(x.record, x.viewer), q).groups.map((g) => g.objects.filter((o) => o.type === 'npc').map((o) => o.names[0]));
+        expect(said(b[k]), `${town.t.name}, ${r.who}: ${q}`).toEqual(said(r));
+      } });
+    }
   }, 300_000);
 });

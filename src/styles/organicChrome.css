@@ -48,8 +48,6 @@
 /* A found thing's own name that opens its page (a rumour, a good, a group of arms, the crisis, the seat): the entry's own type,
    and a long one turns onto the next line. */
 .lk-chrome-results .lk-entry__name .lk-verb { font: inherit; color: inherit; white-space: normal; text-align: left; }
-/* where the search opens a page at a rumour or at a group of arms, a little ground stands over it, as over a section's head */
-:is([id^="rumour-"], [id^="defense-force-"], #overview-crisis) { scroll-margin-top: 0.8rem; }
 /* EVERY RESULT STARTS AT ONE MARGIN (row 475): an institution's kind and a service's stand above the name, as the kit sets them on
    a narrow page, and keep no column of their own. */
 .lk-chrome-results :is(.lk-houses-at, .lk-services-at) > .lk-entry--keyed { display: block; }

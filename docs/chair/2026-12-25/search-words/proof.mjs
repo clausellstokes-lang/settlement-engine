@@ -20,6 +20,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 const arg = (name) => { const i = process.argv.indexOf(name); return i < 0 ? null : process.argv[i + 1]; };
 const at = (dir, path) => import(pathToFileURL(resolve(dir, path)).href);
 const { generateSettlementPipeline } = await at(root, 'src/generators/generateSettlementPipeline.js');
+const { birthConfig, loadGenerationLawPayloads } = await at(root, 'src/domain/density/densityCreateBoundary.js');
+await loadGenerationLawPayloads(); // a settlement is born as the Forge button bears it
 const { DEFAULT_CONFIG } = await at(root, 'src/store/configSlice.js');
 const { foldSeat } = await at(root, 'src/domain/openSettlement.js');
 const { printRecordOf } = await at(root, 'src/domain/display/printRecord.js');
@@ -48,7 +50,7 @@ const bad = new Map();
 const rows = [];
 for (const [i, { config, seed }] of SETTLEMENTS.entries()) {
   if (i % parts !== part) continue;
-  const born = foldSeat(generateSettlementPipeline({ ...DEFAULT_CONFIG, ...config }, null, { seed, customContent: {} }));
+  const born = foldSeat(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...config }), null, { seed, customContent: {} }));
   const record = printRecordOf(withHistoryShown(born), { audience: 'owner' }); // as OutputContainer hands it to the search
   sum.settlements += 1;
   if ([born.stress].flat().filter(Boolean).length) sum.crises += 1;

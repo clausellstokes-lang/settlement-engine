@@ -14,6 +14,7 @@
  * The guarantee for every reader, and the held rows, stand in tests/security/dossierSearchWords.test.js.
  */
 import { describe, it, expect } from 'vitest';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { searchDossier, enumerateDossierObjects, rankDossierObjects, matchScore, MATCH, foldSearchText, wholeWordsTier, searchQueryTwins, searchOwnWordsFor } from '../../../src/domain/dossier/dossierSearch.js';
 import { SEARCH_WORD_GROUPS } from '../../../src/domain/dossier/dossierSearchWords.js';
@@ -31,8 +32,10 @@ import { resourceDisplayName } from '../../../src/domain/display/resourceDisplay
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
+// born as the Forge button bears a settlement: under the laws of a birth, their content loaded once
+await loadGenerationLawPayloads();
 const born = (settType, culture, seed) => generateSettlementPipeline(
-  { settType, culture, terrainOverride: 'auto', tradeRouteAccess: 'random_trade', monsterThreat: 'civilized' },
+  birthConfig({ settType, culture, terrainOverride: 'auto', tradeRouteAccess: 'random_trade', monsterThreat: 'civilized' }),
   null, { seed, customContent: {} },
 );
 
@@ -129,6 +132,8 @@ describe('SEARCH 1 (W3): the order of relevance, step for step, on a town where 
     expect(searchOwnWordsFor('doctor').length).toBeGreaterThan(0);
     for (const q of ['fo', 'for', 'forg', 'pu', 'lodg', 'sorcer', 'new', 'pres']) expect(searchOwnWordsFor(q), q).toEqual([]);
     expect(searchOwnWordsFor('news').length).toBeGreaterThan(0);
+    expect(searchOwnWordsFor('hire')).not.toContain('plot hook'); // to hire is no plot hook; "work" and "quest" are
+    expect(searchOwnWordsFor('quest')).toContain('plot hook');
     expect(searchOwnWordsFor('press').length).toBeGreaterThan(0);
     expect(searchOwnWordsFor('pub').length).toBeGreaterThan(0);
   });
@@ -154,11 +159,12 @@ describe('SEARCH 1 (W3): the order of relevance, step for step, on a town where 
       for (const q of queries) {
         const typed = searchQueryTwins(q);
         const todayKeys = new Set(page.objects.filter((o) => typed.some((v) => matchScore(o, v) !== MATCH.NONE)).map((o) => o.key));
-        const before = rankDossierObjects({ ...page, objects: page.objects.filter((o) => todayKeys.has(o.key)) }, q);
+        // the seat stays in the page: who rules is read off the record (S2), and "lord" asks for it where a council sits too
+        const before = rankDossierObjects({ ...page, objects: page.objects.filter((o) => todayKeys.has(o.key) || o.type === 'seat') }, q);
         const after = rankDossierObjects(page, q);
         for (const g of before.groups) {
           const kept = after.groups.find((a) => a.tab === g.tab).objects.filter((o) => todayKeys.has(o.key)).map((o) => o.key);
-          expect(kept, `${t.name} "${q}" ${g.tab}`).toEqual(g.objects.map((o) => o.key));
+          expect(kept, `${t.name} "${q}" ${g.tab}`).toEqual(g.objects.map((o) => o.key).filter((key) => todayKeys.has(key)));
         }
       }
     }
@@ -279,7 +285,7 @@ describe('SEARCH 1 (W1): the table is measured by the catalogue', () => {
     for (const tier of Object.values(institutionalCatalog)) for (const shelf of Object.values(tier)) for (const name of Object.keys(shelf)) houses.add(name);
     const services = new Set(Object.values(INSTITUTION_SERVICES).flatMap((menu) => Object.keys(menu)));
     expect({ rows: SEARCH_WORD_GROUPS.length, houses: houses.size, housesHeld: [...houses].filter(holds).length, services: services.size, servicesHeld: [...services].filter(holds).length })
-      .toEqual({ rows: 318, houses: 282, housesHeld: 278, services: 854, servicesHeld: 745 }); // 2026-12-25 (S1): was 113 rows, 251 houses, 220 services
+      .toEqual({ rows: 320, houses: 282, housesHeld: 278, services: 854, servicesHeld: 743 }); // 2026-12-25 (S1): was 113 rows, 251 houses, 220 services
   });
 
   it('an own word that holds the typed word is left to the typed word, and no common word stands twice', () => {

@@ -18,10 +18,10 @@
  *   2950          a whole word of any other thing's name
  *   2900          a whole word of an office, or of the kind a page prints for a thing
  *   2600          the word for the thing itself ("rumour", "tradition")
- *   2550          a compound's end in a name ("smith" in Blacksmith)
  *   2500 down     an own word of the table in a name, an office or a kind, in the order its row lists them
  *   2300          a word of a past event's name, 1900 of a plot hook's heading, 1500 down an own word there (they only mention a thing)
  *   2200          the beginning of a word of a name, 2050 the beginning of a word of an office
+ *   2150          a compound's end in the name of a house, a service, a power or a good ("smith" in Blacksmith)
  *   1050          a whole word of what a tie says of two people
  *   1000 and 900  a whole word of the text, and the beginning of one (not of a word of the table, which is typed whole)
  *   800 down      an own word of the table in what a tie says of two people, 500 down in any other text
@@ -39,7 +39,7 @@ export const MATCH = Object.freeze({ EXACT: 5000, PREFIX: 4000, WORD: 3000, NAME
  *  answer gains where a question left the word alone. */
 export const STEP = Object.freeze({
   SEAT: 6000, NUMBER: 4900, OFFICE: 4600, OFFICE_END: 3500, ASKED: 3100, OTHER_NAME: 2950, KIND: 2900, NOUN: 2600, OWN: 2500,
-  PART: 2200, END: 2550, OFFICE_PART: 2050, OWN_MENTION: 1500, TEXT_PART: 900, TIE_SAID: 1050, TIE_TEXT: 800, OWN_TEXT: 500, EACH_PLACE: 4, ASKED_MORE: 500,
+  PART: 2200, END: 2150, OFFICE_PART: 2050, OWN_MENTION: 1500, TEXT_PART: 900, TIE_SAID: 1050, TIE_TEXT: 800, OWN_TEXT: 500, EACH_PLACE: 4, ASKED_MORE: 500,
 });
 
 /**
@@ -63,13 +63,13 @@ export function escapeRegExp(s) {
 }
 
 /** Words that end in "s" and are no plural, or whose singular is another word. */
-const NOT_PLURAL = new Set(['news', 'officials', 'supplies', 'alms', 'arms', 'goods', 'customs', 'always', 'perhaps', 'series', 'species', 'chess', 'gas', 'has', 'was',
+const NOT_PLURAL = new Set(['news', 'works', 'officials', 'supplies', 'alms', 'arms', 'goods', 'customs', 'always', 'perhaps', 'series', 'species', 'chess', 'gas', 'has', 'was',
   'his', 'its', 'yes', 'this', 'thus', 'plus', 'us', 'is', 'as', 'whos', 'baths', 'glass', 'process', 'christmas', 'canvas', 'atlas', 'lens', 'physics', 'politics']);
 /** Plurals of their own, each `[one, many]`. */
 const OWN_PLURALS = /** @type {ReadonlyArray<[string, string]>} */ (Object.freeze([
   ['man', 'men'], ['woman', 'women'], ['wife', 'wives'], ['thief', 'thieves'], ['knife', 'knives'], ['loaf', 'loaves'], ['wolf', 'wolves'],
   ['calf', 'calves'], ['life', 'lives'], ['leaf', 'leaves'], ['child', 'children'], ['mouse', 'mice'], ['goose', 'geese'], ['tooth', 'teeth'],
-  ['foot', 'feet'], ['ox', 'oxen'], ['elf', 'elves'], ['dwarf', 'dwarves'], ['person', 'people'],
+  ['foot', 'feet'], ['ox', 'oxen'], ['axe', 'axes'], ['elf', 'elves'], ['dwarf', 'dwarves'], ['person', 'people'],
 ]));
 const TO_ONE = new Map(OWN_PLURALS.map(([one, many]) => [many, one]));
 const TO_MANY = new Map(OWN_PLURALS);
@@ -98,6 +98,7 @@ function formsOf(word) {
   if (!/^[a-z0-9]{2,}$/.test(bare)) return [word];
   if (bare.length < 3 || NOT_PLURAL.has(bare)) return [bare];
   const one = singularOf(bare);
+  if (one === 'work') return [bare]; // "looking for work" asks for no works: a salt works is a place, and "work" stays its beginning
   return [...new Set([bare, one, pluralOf(one)])].sort((a, b) => b.length - a.length);
 }
 /** A typed word as a pattern: in both numbers, with a possessive mark or without. @param {string} word @returns {string} */
@@ -159,6 +160,8 @@ export function patternOf(q) {
   return made;
 }
 
+/** The families named by a person or a place, whose names are no compounds: "rats" is no Balderat. */
+const PEOPLES_NAMES = new Set(['npc', 'tie', 'conflict', 'neighbour', 'hook']);
 /** The types whose name is a proper name: a person, a house, a power, a place. */
 const NAMED_TYPES = new Set(['npc', 'institution', 'faction', 'neighbour']);
 
@@ -216,14 +219,15 @@ export function matchScore(object, q) {
   const inText = () => (!f.text.includes(p.stem) ? MATCH.NONE : p.whole.test(f.text) ? (object.type === 'tie' ? STEP.TIE_SAID : MATCH.TEXT) : p.part.test(f.text) ? STEP.TEXT_PART : MATCH.NONE);
   if (!labelled) return inText();
   const party = !object.type || NAMED_TYPES.has(object.type);
+  const bounded = MENTIONS[object.type || ''];
   let best = /** @type {number} */ (MATCH.NONE);
   for (const n of f.names) {
     if (n === q) return MATCH.EXACT;
-    if (p.only.test(n)) best = Math.max(best, STEP.NUMBER);
+    if (p.only.test(n) && !(bounded && !q.includes(' '))) best = Math.max(best, STEP.NUMBER); // "siege" is no name typed for "The Siege" of the past
     else if (p.begin.test(n)) best = Math.max(best, party ? MATCH.PREFIX : STEP.OTHER_NAME);
     else if (p.whole.test(n)) best = Math.max(best, party ? MATCH.WORD : STEP.OTHER_NAME);
-    else if (best < STEP.END && p.tail && p.tail.test(n)) best = STEP.END;
     else if (best < STEP.PART && p.part.test(n)) best = STEP.PART;
+    else if (best < STEP.END && p.tail && !PEOPLES_NAMES.has(object.type || '') && p.tail.test(n)) best = STEP.END;
   }
   if (best < STEP.OFFICE) {
     const person = object.type === 'npc';
@@ -232,8 +236,7 @@ export function matchScore(object, q) {
       else if (best < STEP.OFFICE_PART && p.part.test(k)) best = STEP.OFFICE_PART;
     }
   }
-  const most = MENTIONS[object.type || ''];
-  if (most && best > most && best < STEP.NUMBER) best = most;
+  if (bounded && best > bounded && best < STEP.NUMBER) best = bounded;
   if (best < STEP.NOUN && f.nouns.some((n) => p.only.test(n))) best = STEP.NOUN;
   return best > MATCH.NONE ? best : inText();
 }
@@ -288,10 +291,10 @@ const QUESTION_WORDS = new Set(('who whos whom whose what whats where wheres whe
 const OPENING_WORDS = new Set('who whos whom whose what whats where wheres when why how which can could any anyone anybody someone somebody is are does do i we there theres'.split(' '));
 /** What a person does with the thing asked for, and the words about the place itself. */
 const ASKING_WORDS = new Set(('buy buying sell sells selling sold hire hiring find finding get getting need want see meet visit talk speak ask go going look looking hear hears heard call send learn remove report cast rent keep keeps '
-  + 'make makes making made run runs lead leads own owns work works live lives give gives offer offers know knows here now around nearby near nearest closest best good cheap '
+  + 'come comes came coming charge head leader make makes making made run runs lead leads own owns work works live lives give gives offer offers know knows here now around nearby near nearest closest best good cheap '
   + 'cheapest local town towns city village settlement place hamlet').split(' '));
 /** The verbs and the places that name nothing beside the thing they stand with, question or no question ("sell armour", "town guard"). */
-const BESIDE_WORDS = new Set(('buy buying sell selling hire hiring find finding get rent need want visit see hear look looking call send learn remove report cast '
+const BESIDE_WORDS = new Set(('buy buying sell selling hire hiring find finding get rent need want visit see hear look looking call send learn remove report cast head leader charge '
   + 'nearest closest best good cheap cheapest local town towns city village settlement place somewhere').split(' '));
 
 /** @param {string} q @returns {string[]} the words of a folded query, their marks taken off */

@@ -45,6 +45,10 @@ describe('S2: who rules', () => {
     const page = enumerateDossierObjects(TOWNS[3], {});
     for (const q of SEARCH_SEAT_WORDS) { const [best] = hitsOf(page, q); expect(best?.score, q).toBeGreaterThan(5500); expect(best.score, q).not.toBe(MATCH.EXACT); }
   });
+  it('a settlement called after a ruler, and the place named in the question, still answer', () => {
+    const t = TOWNS[3]; const holder = rulingChainOf(t).npc.name;
+    for (const [name, q] of [['Lord Harbour', 'lord'], ['King Bay', 'who is the king'], ['Mayor Hill', 'mayor'], [t.name, `who rules in ${t.name}`], [t.name, `${t.name}'s ruler`]]) expect(hitsOf(enumerateDossierObjects({ ...t, name }, {}), q)[0]?.names[0], `${name}: ${q}`).toBe(holder);
+  });
   it('a word that only holds one of them asks nothing about the seat', () => {
     const page = enumerateDossierObjects(TOWNS[3], {});
     for (const q of ['headache', 'kingfisher', 'guild leader dispute', 'landlord']) for (const o of hitsOf(page, q)) expect(o.score, `${q}: ${o.names[0]}`).toBeLessThan(5500); // anchored: the words above reach it on this same page
