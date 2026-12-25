@@ -71,7 +71,8 @@ describe('a line about a bloc needs the pair to share a power (s1)', () => {
 
   it('B3 (keep): the guard towns still print it, for a pair that shares a power', () => {
     // RE-KEYED 2026-12-25: rr3-town-under_siege-port-14 -> 5 (5 32 40 of 200) and rr3-hamlet-famine-port-6 -> 79 (79 90 131 of 200), the forge moved on 2026-12-24 and 2026-12-25; the lowest that print the line
-    const failures = collectSeedFailures(['r2r-town-0', 'rr3-town-under_siege-port-5', 'rr3-hamlet-famine-port-79'], (seed) => {
+    // RE-KEYED 2026-12-25 (R1 TIES: a council's bloc is of two who sit in it): r2r-town-0 -> 11 and rr3-hamlet-famine-port-79 -> 189, the lowest that print the line
+    const failures = collectSeedFailures(['r2r-town-11', 'rr3-town-under_siege-port-5', 'rr3-hamlet-famine-port-189'], (seed) => {
       const prints = blocPrints(born(seed));
       expect(prints.length, seed).toBeGreaterThan(0);
       expect(prints.every((p) => p.share), seed).toBe(true);

@@ -11,7 +11,7 @@ import { seatKeeperOf, keeperFormOf } from '../../../domain/people/seatKeeper.js
 import { titleShownIn } from '../../../domain/display/churchLinesElsewhere.js';
 import { plainConflictNature } from '../../../generators/crossSettlementConflicts.js'; // SW-9b-A: the word speaks the description's plain words
 
-/** The type filter's words: All, then the kinds A to Z. */
+/** The type filter's words: All, then the kinds A to Z, then the ties of every other kind. */
 export const REL_TYPES = Object.freeze([
   { key: 'all', label: 'All' },
   ...orderByName([
@@ -21,7 +21,11 @@ export const REL_TYPES = Object.freeze([
     { key: 'debtor_creditor', label: 'Debts' },
     { key: 'patron_client', label: 'Patronage' },
   ], (t) => t.label),
+  { key: 'other', label: 'Other ties' },
 ]);
+const NAMED_KINDS = new Set(REL_TYPES.map((t) => t.key));
+/** Whether a filter lets a tie through. Every tie stands under one filter beside All: one of no named kind under the last, so the figures add up. @param {any} rel @param {string} key */
+const underFilter = (rel, key) => key === 'all' || (key === 'other' ? !NAMED_KINDS.has(rel.type) : rel.type === key);
 
 /**
  * The page's lists, as the tab read them: the ties, the contacts (the inter-settlement rows with no type), the settlements of the
@@ -56,7 +60,7 @@ export function relationshipsPageOf(r, neighbours) {
 /** The ties the two filters let through, as the tab filtered them. */
 export function filteredTiesOf(rels, npcSettlement, typeFilter, fromFilter) {
   return rels.filter((rel) => {
-    const typeOk = typeFilter === 'all' || rel.type === typeFilter;
+    const typeOk = underFilter(rel, typeFilter);
     const fromOk = fromFilter === 'all' || (npcSettlement[rel.npc1Name] === fromFilter || npcSettlement[rel.npc2Name] === fromFilter);
     return typeOk && fromOk;
   });
@@ -67,7 +71,7 @@ export function filteredTiesOf(rels, npcSettlement, typeFilter, fromFilter) {
  * a filter with nothing behind it ("Patronage (0)") is a label re-announcing nothing, so it is not offered.
  */
 export function typeFilterCountOf(rels, key) {
-  const n = key === 'all' ? rels.length : rels.filter((rel) => rel.type === key).length;
+  const n = rels.filter((rel) => underFilter(rel, key)).length;
   if (key !== 'all' && n === 0) return null;
   return n;
 }
