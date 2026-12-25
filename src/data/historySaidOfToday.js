@@ -13,7 +13,7 @@
  * Pure data. Imports nothing. The wording is the owner's to veto.
  */
 
-/** What a line may ask of the record. @typedef {'court' | 'guild' | 'archive' | 'granary' | 'fixed prices' | 'two congregations' | 'mage' | 'guard' | 'debt'} Standing */
+/** What a line may ask of the record. @typedef {'court' | 'guild' | 'archive' | 'granary' | 'fixed prices' | 'two congregations' | 'mage' | 'guard' | 'debt' | 'walls' | 'holy place'} Standing */
 /** @typedef {Readonly<{ said: ReadonlyArray<string>, before: ReadonlyArray<string>, asks: Standing | null, habit: string }>} StandingEffect */
 
 /**
@@ -56,6 +56,22 @@ export const STANDING_EFFECTS = Object.freeze([
   row(['Some of its rules on the price of grain are still in force'], null, 'Farmers here still quote its prices when they argue over grain', ['Grain price regulation persists in modified form']),
   row(['The families who signed it still have first call on the grain sales'], null, 'The families who signed it still expect to be asked first when there is grain to sell', ["Compact signatories' families still hold first call on the grain sales"]),
 ]);
+
+/**
+ * What a crisis that ended in play is said to have left (`worldPulse/stressorAftermath.js`: a few words each, in the event's list and in its
+ * sentence): the ones that name walls, a temple or a force, with what they ask of the record and the words for a place without.
+ * @type {ReadonlyArray<readonly [string, Standing | null, string]>}
+ */
+export const RESIDUES = Object.freeze([
+  ['damaged walls', 'walls', 'houses still under repair'],
+  ['broken defenses', null, 'doors still barred at night'],
+  ['temple debt', 'holy place', 'prayers still argued over'],
+  ['militia burden', 'guard', 'nights still spent on watch'],
+  ['guard corruption', 'guard', 'bribes still talked about'],
+  ['security overreach', null, 'arrests still remembered'],
+]);
+/** The sentence that holds them. */
+export const RESIDUE_SENTENCE = / gripped the settlement not long ago and has passed into memory, and (?=.+ linger\.?$)/;
 
 /** A telling as its writer stored it, whole but for a stop @param {string} source @returns {RegExp} */
 const whole = (source) => new RegExp(`^${source}(?=\\.?$)`);

@@ -6,11 +6,12 @@ import { describe, expect, test } from 'vitest';
 import { HISTORICAL_EVENTS_DATA, HISTORY_DESC_SIBLINGS } from '../../../src/data/historyData.js';
 import { HISTORY_DESC_VARIANTS } from '../../../src/data/historyDescVariants.js';
 import { HISTORY_KIND_SAID_BEFORE } from '../../../src/data/historyDescBefore.js';
-import { EVENTS_RETOLD, STANDING_EFFECTS } from '../../../src/data/historySaidOfToday.js';
+import { EVENTS_RETOLD, RESIDUES, STANDING_EFFECTS } from '../../../src/data/historySaidOfToday.js';
 import { characterBeside, effectBeside, eventAtItsMoment, legacyNoteBeside } from '../../../src/domain/display/historyBesideItself.js';
-import { withHistoryShown } from '../../../src/domain/display/historyShown.js';
+import { eventAsPrinted, withHistoryShown } from '../../../src/domain/display/historyShown.js';
 import { standsToday } from '../../../src/domain/display/standsToday.js';
 import { collectPlotHooks } from '../../../src/domain/dossier/plotHooks.js';
+import { STRESSOR_CATALOG } from '../../../src/domain/worldPulse/stressorsCore.js';
 import { applyUserEdit } from '../../../src/domain/userEdits.js';
 
 /** @param {any[]} events @param {object} [more] @returns {any} */
@@ -79,6 +80,15 @@ describe('what the past left', () => {
     expect(legacyNoteBeside(note, {}, () => false)).toMatch(/What it left behind \(some people here still wonder who informed on whom\) is still part of the place\.$/);
     expect(legacyNoteBeside('The harvest: the offices raised to answer it never gave the standing back. That authority is still theirs.', {})).toBe('The harvest: people here still keep some of the habits of that time.');
   });
+  test('what a crisis that ended in play left names no walls and no temple the place has not', () => {
+    const event = { name: 'Siege', type: 'external_threat', yearsAgo: 0, campaignEra: true, description: 'Siege gripped the settlement not long ago and has passed into memory, and damaged walls, veteran unrest, defensive debt linger.', lastingEffects: ['damaged walls', 'veteran unrest', 'defensive debt'] };
+    expect(first(place([event]))).toMatchObject({ lastingEffects: ['houses still under repair', 'veteran unrest', 'defensive debt'], description: 'Siege gripped the settlement not long ago and has passed into memory, and houses still under repair, veteran unrest, defensive debt linger.' });
+    const walled = place([event], { institutions: [{ name: 'Town walls' }] });
+    expect(first(walled)).toMatchObject({ lastingEffects: event.lastingEffects, description: event.description });
+    const tokens = Object.values(STRESSOR_CATALOG).flatMap((/** @type {any} */ c) => c.residualEffects || []).map((t) => String(t).replace(/_/g, ' '));
+    expect(tokens.filter((t) => /\b(?:walls?|defen[cs]es|temple|militia|guard|security|court|council|guild)\b/.test(t) && !RESIDUES.some(([words]) => words === t))).toEqual([]);
+    for (const [words] of RESIDUES) expect(tokens, words).toContain(words);
+  });
   test('the question is asked over what no maker can hide', () => {
     const asks = standsToday({ institutions: [{ name: 'Courthouse' }] });
     expect(asks('court')).toBe(true);
@@ -130,6 +140,11 @@ describe('an event told at its own moment', () => {
   test('the page prints them for a settlement saved before, and a tension of today keeps its own words', () => {
     const town = place([{ name: 'The Occupation', type: 'political', templateType: 'occupation_legacy', yearsAgo: 28, description: 'Years after an occupation had ended, those who had collaborated and those who had resisted still lived as neighbours.' }]);
     expect(first(town).description).toBe('The settlement was held by an outside power, and some people here worked with it while others resisted.');
+  });
+  test('an event the editing page offers is told as the page would print it, its name the writer\'s own', () => {
+    const offered = eventAsPrinted({ name: 'The Plague Years', yearsAgo: 28, description: 'The occupiers left, and the people who had helped them still had to live beside the people who had fought them', lastingEffects: ['There is still a security office here, with informants of its own'], plotHooks: ['One claimant has faked proof of a mandate'] }, place([]));
+    expect(offered).toMatchObject({ name: 'The Plague Years', lastingEffects: ['Some people here still wonder who informed on whom'], plotHooks: ['One claimant faked proof of a mandate'] });
+    expect(offered.description).toMatch(/^Occupiers held the settlement/);
   });
   test('its hook is past with it', () => {
     const hook = (/** @type {string} */ words, /** @type {number} */ yearsAgo) => collectPlotHooks(/** @type {never} */ (place([{ name: 'The Siege', type: 'political', yearsAgo, plotHooks: [words] }]))).map((/** @type {any} */ h) => h.text ?? h.hook).join('|');

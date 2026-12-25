@@ -21,7 +21,7 @@ import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
-import { characterBeside, effectBeside, eventAtItsMoment, eventLineBeside, legacyNoteBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
+import { characterBeside, effectBeside, eventAtItsMoment, eventHookBeside, eventLineBeside, legacyNoteBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
 import { sidesBeside, tensionHookBeside } from './tensionOfToday.js';
 import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
@@ -187,9 +187,20 @@ function eventShown(event, h, s) {
     if (isMakersWords(s, line)) return line;
     const said = spelled(line);
     if (key === 'lastingEffects') return effectBeside(said, event, standsToday(s));
-    return key === 'description' ? eventAtItsMoment(eventLineBeside(EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said, event, h), event) : said;
+    return key === 'description' ? eventAtItsMoment(eventLineBeside(EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said, event, h), event, standsToday(s)) : said;
   }, (key) => isEdited(/** @type {never} */ (event), key));
   return row.name === event.name ? row : { ...row, id: eventIdFor(/** @type {never} */ (event)) };
+}
+
+/**
+ * An event that is not in the record yet (one the editing page offers), told as the pages would print it here; its name stays the writer's.
+ * @template {object} T @param {T} event @param {unknown} settlement @returns {T}
+ */
+export function eventAsPrinted(event, settlement) {
+  const row = /** @type {Row} */ (event);
+  const shown = eventShown(row, /** @type {Row} */ (/** @type {{ history?: unknown } | null} */ (settlement)?.history || {}), settlement);
+  const plotHooks = Array.isArray(row.plotHooks) ? row.plotHooks.map((hook) => (typeof hook === 'string' ? eventHookBeside(hook, row) : hook)) : row.plotHooks;
+  return /** @type {T} */ (/** @type {unknown} */ ({ ...row, description: shown.description, lastingEffects: shown.lastingEffects, plotHooks }));
 }
 
 /** A tension with its sides and its hooks as they stand today; the same row where none moves. @param {Row} row @param {Row} h its history @param {unknown} s the settlement @returns {Row} */

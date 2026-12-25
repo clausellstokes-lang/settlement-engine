@@ -318,11 +318,11 @@ L1. What the past left.
 - The class: a lasting effect says that an office, a council, a court, an archive, a force, a law or a guild of today came out of an event, and no other page has it.
 - Where it stood: the lasting effects of every kind of event (`historyData.js`), those of the events of the ground (`historyGenerator.js`), the small places' twins of both, the
   same lines as they stood before the wording pass, the effects of a tension of today, the note on what an event left, which quotes its first effect (`legacyGenerator.js`), two of
-  that note's own endings, the sentence of character (rules on magic, a court's precedents), and one line of the History desk (rules written after an event).
+  that note's own endings, the few words a crisis that ended in play leaves (walls, a temple, a militia), the events the editing page offers, the sentence of character (rules on magic, a court's precedents), and one line of the History desk (rules written after an event).
 - How it is closed: `src/data/historySaidOfToday.js :: STANDING_EFFECTS` holds each such line with what it asks of the record and a habit of the people that no page can deny.
-  `src/domain/display/standsToday.js` answers from the settlement (a court that sits, a guild, an archive a service opens, a granary, guards, a mage, a debt), over what no maker
+  `src/domain/display/standsToday.js` answers from the settlement (a court that sits, a guild, an archive a service opens, a granary, guards, walls, a holy house, a mage, a debt), over what no maker
   can hide. What no record can hold (an office of security, a regency council, a licence for spells) is never said. A new effect that names such a thing without a row is red
-  (`tests/domain/display/historyOfToday.test.js`).
+  (`tests/domain/display/historyOfToday.test.js`). What the editing page offers is what the page would print, since a text once laid is the maker's own.
 - Left as they are: seizures and a parcel of land that "remain" unsettled by law. They claim no house and no force.
 
 L2. An event at its own moment.
@@ -449,6 +449,12 @@ New sentences, letter for letter, with where they stand (a full stop is added wh
 233. (the corpus) "The trades in {settlement} argue and still deliver; nobody here takes the quarrel for a real threat."
 234. (the corpus) "The faithful in {settlement} tell the faith's own account of {event}."
 235. (the corpus) "People in {settlement} are still careful in ways they learned from {event}, and can seldom say why."
+236. (what a crisis that ended in play left, for "damaged walls") "houses still under repair"
+237. (what a crisis that ended in play left, for "broken defenses") "doors still barred at night"
+238. (what a crisis that ended in play left, for "temple debt") "prayers still argued over"
+239. (what a crisis that ended in play left, for "militia burden") "nights still spent on watch"
+240. (what a crisis that ended in play left, for "guard corruption") "bribes still talked about"
+241. (what a crisis that ended in play left, for "security overreach") "arrests still remembered"
 
 Tests whose ground was changed on purpose: `historyShown.test.js` and `historyBesideItself.test.js` hold the Migration as it is told now.
 
