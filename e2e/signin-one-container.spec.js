@@ -898,6 +898,8 @@ async function wireShort(page, { member = false, holdProfile = false, holdPut = 
   });
   if (member) await page.addInitScript((s) => { try { localStorage.setItem('sb-mock-auth-token', s); } catch { /* none */ } }, JSON.stringify(SESSION));
 }
+/** A short field's width at the root's 16 px: 28.75rem. */
+const FIELD = 460;
 const shortSheet = (page) => page.locator('main#main-content .sg-signin-sheet');
 const shows = (page, text) => expect(shortSheet(page).getByText(text, { exact: false }).first()).toBeVisible({ timeout: 10000 });
 async function fillNewPassword(page) {
@@ -966,7 +968,10 @@ test.describe('SIGNIN 17 unit 2: on a short page the lines stand in the middle',
           for (const m of c.mids) expect.soft(Math.abs(m - s.mid), `${c.what} (${c.align}): its line's middle is the column's (${m.toFixed(1)} vs ${s.mid.toFixed(1)})`).toBeLessThan(1);
         }
         for (const f of s.fields) {
-          expect.soft(Math.abs(f.left - s.colL) < 1 && Math.abs(f.width - (s.colR - s.colL)) < 1, `a field keeps the full column (${JSON.stringify(f)})`).toBe(true);
+          // RE-AIMED (every page on the wide paper, 2026-12-25): old, a field as wide as the narrow sheet's column; new, a short field of 28.75rem
+          // (styles/signinSheet.css) in the middle of the wide sheet's column, and the whole column where that is narrower
+          const wide = Math.min(FIELD, s.colR - s.colL);
+          expect.soft(Math.abs(f.left + f.width / 2 - s.mid) < 1 && Math.abs(f.width - wide) < 1, `a field is ${wide} px wide in the column's middle (${JSON.stringify(f)})`).toBe(true);
           expect.soft(f.align, 'a field\'s own words stay at its left').toBe('start');
         }
         // each button at its own width (never the column's), and each row of buttons centred on the column's middle

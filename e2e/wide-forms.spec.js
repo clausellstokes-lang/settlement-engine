@@ -5,12 +5,13 @@
  * wide and at a browser zoom of 200 percent (1440 by 900 read as 720 by 450): nothing scrolls sideways, no field is cut off or too narrow for what
  * it holds, no two things lie over one another (support/formFaults.js); no line of text stops short of the paper with nothing beside it
  * (support/paperSpace.js); and the choices of the long form stand in no more than the five columns they always had, across the whole paper. A page that
- * adds or changes ends with its last line: its painted paper runs no further, however tall the window.
+ * adds or changes ends with its last line; one shorter than the window is held to it, with the room under the sheet that it has over it.
  * NOT READ HERE: the page of the powers, closed by its one constant (townPages/powersPageOpen.js), and the three pages a mail leads to.
  */
 import { test, expect } from '@playwright/test';
 import { AUTH, MOCK_HOST } from './support/pageProof.js';
 import { formFaults } from './support/formFaults.js';
+import { paperEnd } from './support/paperEnd.js';
 import { shortLines } from './support/paperSpace.js';
 import { mailServer, signIn } from './support/mailServer.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
@@ -116,7 +117,11 @@ const underTheLastLine = (page) => page.evaluate(() => {
 const paperEnds = (page, where) => async (width) => {
   const under = await underTheLastLine(page);
   expect(under, `${where} at ${width}: the paper holds the last line`).toBeGreaterThanOrEqual(0);
-  expect(under, `${where} at ${width}: the paper ends with the last line`).toBeLessThanOrEqual(96);
+  // RE-AIMED (siteWash.css, EQUAL ROOM OVER AND UNDER A SETTLEMENT'S SHEET, 2026-12-25): old, a page shorter than its window ended with its last
+  // line too; new, it is held to the window, and what is asked of it is the equal room (30 px more under it, for the three torn edges)
+  const e = await page.evaluate(paperEnd);
+  if (e.held) expect(Math.abs(e.under - e.over - 30), `${where} at ${width}: held to the window, ${e.over} px over the sheet and ${e.under} under it`).toBeLessThanOrEqual(2);
+  else expect(under, `${where} at ${width}: the paper ends with the last line`).toBeLessThanOrEqual(96);
 };
 const DESKS = WIDTHS.filter(([w]) => w > PHONE); // a page that adds or changes is not drawn at a phone's width
 

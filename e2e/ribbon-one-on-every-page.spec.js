@@ -6,7 +6,8 @@
  * closed page, at 390, 768, 1024 and 1440, read at the page's end: the
  * ribbon has one height, one ground and line, the same links in the same order, size and ink, the same torn head (its depth, its
  * place, its drawing but for the seed each page draws by), and it begins where the page ends. The paper's own foot stands the same
- * way above it on every page with a paper; the home page's last part is a picture with no paper, which runs down to the ribbon.
+ * way above it on every page with a paper; the home page's last part is a picture with no paper, which runs down to the ribbon. A
+ * settlement's sheet has the room under it that it has over it (siteWash.css, EQUAL ROOM OVER AND UNDER A SETTLEMENT'S SHEET).
  */
 import { test, expect } from '@playwright/test';
 import { makeSettlement, prepare } from './support/pageProof.js';
@@ -27,6 +28,8 @@ async function atTheEnd(page, path) {
     if (at === '/realm') return !!main.querySelector('[data-under-development]'); // its two words are drawn, not text
     return at.includes('proof-save') ? !!main.querySelector('[role="tabpanel"]') : main.innerText.trim().length > 40;
   }, null, { timeout: 30_000 });
+  // the home page's scenes under its first picture come late, and a phone has none: until they stand the page's end is not its end
+  if (path === '/home' && page.viewportSize().width > 600) await page.locator('#commons').waitFor({ timeout: 30_000 });
   // the torn head's sheet is a late one, on the home page above all
   await page.waitForFunction(() => getComputedStyle(document.querySelector('.parchment-bg > footer'), '::before').maskImage.startsWith('url('), null, { timeout: 15_000 });
   await page.evaluate(() => document.fonts.ready);
@@ -65,8 +68,8 @@ const readRibbon = () => {
     },
     seeds: (drawing.match(/seed="\d+"/g) || []).length,
     paper: paper ? paper.bottom : null,
-    // a settlement's paper hangs from its card (siteWash.css, 6): how far over the ribbon it ends
-    card: card ? box.top - card.getBoundingClientRect().bottom + parseFloat(getComputedStyle(card, '::after').bottom) : null,
+    // a settlement's sheet is its card (siteWash.css, 6): the room over it, from the page's head, and under it, to the ribbon
+    card: card ? { over: card.getBoundingClientRect().top - main.getBoundingClientRect().top, under: box.top - card.getBoundingClientRect().bottom } : null,
   };
 };
 
@@ -92,8 +95,13 @@ for (const [width, height] of [[390, 844], [768, 1024], [1024, 768], [1440, 900]
     const papers = PAGES.filter((p) => !PAPERLESS.includes(p)).map((p) => read[p].paper);
     expect(papers.every((p) => /^\d/.test(p)), JSON.stringify(papers)).toBe(true);
     expect(new Set(papers).size, JSON.stringify(papers)).toBe(1);
-    // a settlement's paper ends clear of the ribbon too; on a phone the page's ground is the paper itself
+    // a settlement's sheet stands clear of the ribbon too; on a phone the page's ground is the paper itself. RE-AIMED (the equal room,
+    // 2026-12-25): old, the paper's layer ended 40 px over the ribbon; new, the ribbon follows at the room there is over the sheet, and 30 px
+    // for the three torn edges
     expect(read[TOWN].card, 'presence control: the settlement\'s card').not.toBeNull();
-    if (width > 600) expect(read[TOWN].card).toBeGreaterThanOrEqual(39.5);
+    if (width > 600) {
+      expect(read[TOWN].card.over, 'presence control: the painting shows over the sheet').toBeGreaterThan(40);
+      expect(Math.abs(read[TOWN].card.under - read[TOWN].card.over - 30), JSON.stringify(read[TOWN].card)).toBeLessThanOrEqual(2);
+    }
   });
 }
