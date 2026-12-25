@@ -137,7 +137,9 @@ const audienceOf = (span) => {
     'src/components/generate/searchWords.js': { def: [2, 'a catalogue definition, to be found by; nothing is printed'], d: [4, 'a service definition, the same'], g: [2, 'a trade good, the same'] },
     'src/components/ServicesTogglePanel.jsx': { d: [2, 'a service definition'], def: [2, 'a service definition'] },
     'src/components/TradeDynamicsPanel.jsx': { g: [2, 'a trade good'], good: [2, 'a trade good'] },
-    'src/components/compendium/CatalogTabs.jsx': { a: [2, 'a catalogue entry'], i: [1, 'a catalogue entry (the compendium search)'], inst: [2, 'a catalogue house (the compendium, no town)'], meta: [1, 'page copy'], s: [2, 'a catalogue stress or service'] },
+    'src/components/compendium/CatalogTabs.jsx': { a: [2, 'a catalogue entry'], i: [1, 'a catalogue entry (the compendium search)'], inst: [2, 'a catalogue house (the compendium, no town)'], meta: [1, 'page copy'], r: [1, 'a resource of the land, from its own table'], s: [2, 'a catalogue stress or service'] },
+    // SEARCH IDEAS (2026-12-25): the search's words of a catalogue institution, moved out of the catalogue's page
+    'src/components/compendium/institutionSearchEntries.js': { i: [1, 'a catalogue house (the compendium, no town)'] },
     'src/components/compendium/customContentPrinted.js': { entry: [1, 'a DM\'s custom definition'] },
     'src/components/generate/CharacterPresetCard.jsx': { a: [1, 'a preset'] },
     'src/components/new/dailyLifeLogic.js': { c: [1, 'a Daily Life row'] },

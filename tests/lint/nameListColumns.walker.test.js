@@ -122,8 +122,8 @@ const RULED = Object.freeze({
   'src/components/new/tabs/systemsLook.jsx :: segments':
     'inline-run (a desk paragraph\'s words and the names linked inside it run inline as one sentence: the '
     + 'Systems tabs\' MentionText in the look\'s link form, LOOK SYSTEMS 1).',
-  'src/components/new/tabs/MagicTab.jsx :: FACET_ORDER':
-    'columns — the six envelope facets, each a label and one typed word. At six rows the '
+  'src/components/new/tabs/MagicTab.jsx :: facets': // RE-KEYED from `FACET_ORDER` 2026-12-25: only the facets that hold here are drawn (25762fa16a)
+    'columns — the envelope facets, at most six, each a label and one typed word. At six rows the '
     + 'primitive\'s own floor gives two columns and never three.',
   'src/components/new/tabs/FaithTab.jsx :: rows':
     'columns — the divine-influence channels, each a channel word and two band words. The '
@@ -141,6 +141,10 @@ const RULED = Object.freeze({
     + 'heard-how-long-ago tail.',
   'src/components/new/tabs/WarTab.jsx :: doc.successionLines':
     'prose — the treaty\'s open-question line, a full sentence inside the document card.',
+  'src/components/new/tabs/ServicesTab.jsx :: cs.counts':
+    'inline-run - how many of a category are stopped or trade dependent, a word or two inside its heading, on the heading\'s own line.',
+  'src/components/new/tabs/CrisisTab.jsx :: powers':
+    'inline-run - the powers of one stake, named one after another in its sentence ("The Merchants and Labour gain").',
   'src/components/new/tabs/ServicesTab.jsx :: segments':
     'prose — the words of one desk paragraph, each mention a link inside the sentence (BillMentions).',
 

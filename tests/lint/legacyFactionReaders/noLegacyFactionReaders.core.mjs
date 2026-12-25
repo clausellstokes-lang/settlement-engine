@@ -42,10 +42,10 @@ export const OTHER_SHAPES = Object.freeze({
   'src/components/new/tabs/HistoryTab.jsx': 'a tension\'s faction names', 'src/components/new/tabs/OverviewTab.jsx': 'a tension\'s faction names',
   'src/components/new/tabs/PowerTab.jsx': 'r = powerStructure',
   // JOIN CURES 2 (the nineteenth chair's N-96 (b)): one of these two rows leaves when the tab's switch retires its twin.
-  'src/components/settlement/EventComposer.jsx:178': 'the DM\'s custom powers',
-  'src/components/dossier/CascadePreviewPanel.jsx:263': 'the preview\'s powers count (MERGE-5AB ruling 1: the preview is the edit layer\'s)',
+  'src/components/settlement/EventComposer.jsx:179': 'the DM\'s custom powers',
+  'src/components/dossier/CascadePreviewPanel.jsx:262': 'the preview\'s powers count (MERGE-5AB ruling 1: the preview is the edit layer\'s)',
   'src/lib/editFingerprint.js:63': 'the preview\'s powers count (MERGE-5AB ruling 1)',
-  'src/domain/dossier/plotHooks.js:461': 'a tension\'s camps', // re-keyed by identity 445 -> 452 at MERGE-WAVE's FIX-EXPORT-KEYS point: W7 HOOKS's conflict hooks (fdf41ee95) sit above it; 452 -> 462 at SW-6 CRISIS-SURFACES (91622ea6f): the import and `titleOfToken` sit above it
+  'src/domain/dossier/plotHooks.js:465': 'a tension\'s camps', // re-keyed by identity 445 -> 452 at MERGE-WAVE's FIX-EXPORT-KEYS point: W7 HOOKS's conflict hooks (fdf41ee95) sit above it; 452 -> 462 at SW-6 CRISIS-SURFACES (91622ea6f): the import and `titleOfToken` sit above it
   'src/domain/aiGrounding.js': 'the powers\' profiles', 'src/domain/coherence/readerBattery.js:307': 'a tension',
   'src/domain/density/densityBands.js': 'the signed band', 'src/domain/display/defenseDisplay.js': 'the crime signal',
   'src/domain/dossier/dossierSearch.js:299': 'the search index', 'src/domain/dossier/realmEntityWeb.js:163': 'the search index',
@@ -55,7 +55,7 @@ export const OTHER_SHAPES = Object.freeze({
   'src/domain/worldPulse/warPeaceDecision.js': 'the ladder ledger',
   // RUN 8 (2026-12-23): five files read, none reads the grouping: a tension's names, or `powers = settlement.powerStructure`
   'src/domain/summary/tonightPressing.js': 'a tension\'s sides (TONIGHT, 2026-12-25: what the Overview prints under it)',
-  'src/domain/seat/readerFace.js': 'a tension\'s names (d92fcf67bc, 0da22468ed)', 'src/domain/voices/cardsOf.js:427': 'a tension\'s names',
+  'src/domain/seat/readerFace.js': 'a tension\'s names (d92fcf67bc, 0da22468ed)', 'src/domain/voices/cardsOf.js:428': 'a tension\'s names',
   'src/generators/power/crisisBonds.js': 'powers = powerStructure (81215189b0)', 'src/generators/power/rosterText.js': 'a tension\'s names',
   'src/foundry/journalPages.js': 'vm.power', 'src/generators/aiLayer.js': 'power labels',
   'src/generators/density/densityRoll.js': 'the band', 'src/generators/historyGenerator.js': 'a tension',
@@ -66,7 +66,7 @@ export const OTHER_SHAPES = Object.freeze({
   // lines; +3/+3/+3 at JOIN-17 point 12, BAR6-SEAM-PDF b4dbbd71f, and +3/+3/+15 at point 20, BAR7-CARDS bbd69cf65, lines added above them)
   // re-keyed by identity 352/515/709 -> 353/516/710 (PAGE-1 CARD, F4, 2026-11-20: the same three tension reads, byte-identical
   // lines, moved one line by the cardStandingRead.js import)
-  'src/pdf/lib/viewModel.js:364': 'a tension', 'src/pdf/lib/viewModel.js:533': 'a tension', 'src/pdf/lib/viewModel.js:728': 'a tension', // W4 PEOPLE second seat (merging the car): re-keyed +3 by line, #29's crisisSummaryForSurface import and cover/overview vantage lines above them
+  'src/pdf/lib/viewModel.js:366': 'a tension', 'src/pdf/lib/viewModel.js:535': 'a tension', 'src/pdf/lib/viewModel.js:730': 'a tension', // W4 PEOPLE second seat (merging the car): re-keyed +3 by line, #29's crisisSummaryForSurface import and cover/overview vantage lines above them
   'src/pdf/sections/PowerStructure.jsx': 'vm.power',
   // COHERENCE-POWERS-3 F2 (28c93c9da): a tension's parties, re-named for the final roster (settleTensionsToRoster); read as viewModel's are
   // re-keyed by identity 123 -> 124 (POWERS-10, the reader's M4 at 96a6ced46: the same tension read, moved one line by 943e34d6f's
@@ -81,13 +81,20 @@ export const OTHER_SHAPES = Object.freeze({
   // tension names voices it), the shape HistoryTab's, plotHooks' and viewModel's rows hold; read by VOICES-ENGINE at the site;
   // re-keyed by identity 371 -> 373 (V-2's gate red, 20:08: the tension loop typed, `rec(tension)` above it); 373 -> 376
   // (V-8 (5): three lines of the file's head on a power's rename, above it); 376 -> 382 (V-9 (2): the seat card's governments); 382 -> 388 (V-9 (10): the seat's rows); 388 -> 392 (V-9 (10): the seat's people); 392 -> 400 (V-9 (13)-a: the band); 400 -> 403 (V-9 (13)-b); 403 -> 410 (V-9 (14): the vacant seat); 410 -> 419 (PEOPLE VOICES 1, e317abce37, JOIN CURES 4: nine lines above it, the line itself byte-identical); 419 -> 420 (RUMORS 1 unit 4, 8f7a798314, merge 21: one line above it; JOIN CURES 7, the chair's word, N-125)
-  'src/domain/voices/cardsOf.js:423': 'a tension\'s faction names',
   // THE CENSUS OF 2026-12-22 (after the governments' join): the rows of EventComposer, CascadePreviewPanel, plotHooks, dossierSearch,
   // viewModel and cardsOf above are re-keyed by identity, each the same read on another line. The new rows, each read at its site:
   // the powers under another name of the variable (a power structure before, after or handed in), a tension's names, and the ladder.
   'src/domain/rulingPower.js:520': 'the powers: the power structure the seat passed to',
   'src/domain/seat/changeOfRuler.js:160': 'the powers: the power structure the seat passed to',
-  'src/domain/seat/changeOfRuler.js:224': 'the powers: the power structure before', 'src/domain/seat/changeOfRuler.js:227': 'the powers: the power structure as worked',
+  'src/domain/seat/changeOfRuler.js:225': 'the powers: the power structure before', 'src/domain/seat/changeOfRuler.js:228': 'the powers: the power structure as worked',
+  // 2026-12-25: the rows of EventComposer, CascadePreviewPanel, plotHooks, viewModel, cardsOf and changeOfRuler's two above re-keyed by identity, each the
+  // same read on another line; and seven sites the orders of 2026-12-24 and 2026-12-25 brought, each read: the powers handed in under another name of the
+  // variable, or a list of powers handed in beside other facts
+  'src/domain/seat/changeOfRuler.js:248': 'the powers: now = the power structure as worked', 'src/domain/seat/changeOfRuler.js:249': 'the powers: was = the power structure before',
+  'src/domain/townEdit/choiceWeighed.js:31': 'the powers: seated = the power structure as weighed again',
+  'src/domain/townEdit/crisisWeighed.js:37': 'the powers: powers = powerStructure', 'src/domain/townEdit/placeWords.js:130': 'the powers: powers = powerStructure',
+  'src/domain/townEdit/wordsAnew.js:40': 'the powers: powers = powerStructure',
+  'src/generators/history/tensionHasCause.js:15': 'the powers: the list handed in for what a tension rests on',
   'src/domain/seat/foldSeat.js:217': 'the powers: born = powerStructure', 'src/domain/seat/foldSeat.js:218': 'the powers: born = powerStructure',
   'src/domain/seat/foldSeat.js:236': 'the powers: born = powerStructure', 'src/domain/seat/foldSeat.js:290': 'the powers: born = powerStructure',
   'src/domain/seat/seatRead.js:110': 'the powers: held = the power structure handed in',

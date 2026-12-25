@@ -48,6 +48,7 @@ const ALLOWED_PLACES = Object.freeze({
   'src/data/dossierCausalProse.generated.js': 'the Realm: one settlement\'s news in another',
   'src/data/dossierStateProse/warFaith.generated.js': 'the Realm\'s wars',
   'src/data/readyLines/': 'lines the maker chooses from, said of any settlement',
+  'src/domain/search/themes/': 'the words a reader looks for and the entries they lead to ("Dearer" is an entry\'s name): no sentence of a settlement (2026-12-25)',
 });
 
 /** Single sentences, by a piece of their text. */
@@ -67,6 +68,7 @@ const ALLOWED_LINES = Object.freeze({
   'the price of it is going up': 'the price of a gang\'s quiet, not a good',
   // 2026-12-25, the pass over every sentence: eight lines left with the words that named a price; two are allowed
   'are sold in secret at very high prices.': 'the black market\'s own price, told only in a crisis of food',
+  'what is made from it grows dearer or is no longer sold.': 'the Compendium tells what taking off an import does; no settlement\'s prices',
   'or what it is made of is dear.': 'the Compendium says what "Dearer" means; no settlement\'s prices',
   'Smugglers become essential': 'the Realm: a power\'s answer to a blockade',
   'Flour prices rise.': 'the Realm: what a thing left alone comes to',
