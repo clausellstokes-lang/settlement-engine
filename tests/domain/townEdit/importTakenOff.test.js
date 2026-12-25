@@ -1,0 +1,173 @@
+/**
+ * tests/domain/townEdit/importTakenOff.test.js: AN IMPORT TAKEN OFF IS FELT. The maker takes a good off the imports and its ware no longer comes: whoever
+ * works it is short of it or stopped, what was made of it costs three times as much or is sold no more, as in a siege; no line joins anywhere; and the good
+ * put back gives the settlement as it was, letter for letter.
+ */
+import { beforeAll, describe, expect, it } from 'vitest';
+import { GOODS_TABLE } from '../../../src/data/goodsTable.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { goodsAccountOf, goodsBalanceOf, workGoods } from '../../../src/domain/supply/goodsAccount.js';
+import { barredWares, goodsPlanOf, goodsTownOf, namesOnly, WARES } from '../../../src/domain/supply/goodsTownInputs.js';
+import { tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
+import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
+import { drawnTowns, smallWorld } from '../../helpers/goodsTowns.js';
+import { differences, unlistedDifferences } from '../../helpers/townEditProof.js';
+
+const wire = (v) => JSON.parse(JSON.stringify(v));
+/** A settlement as the Create page forges one with nothing chosen but its size and its crises. */
+const forged = (settType, seed, crises = []) => wire(generateSettlementPipeline({
+  ...birthConfig({ ...DEFAULT_CONFIG, settType, selectedStresses: crises, selectedStressesRandom: false }), _seatLawVersion: 3,
+}, null, { seed, customContent: {} }));
+const change = (settlement, c) => {
+  const r = applyTownChange({ id: 'save-1', settlement }, c);
+  if (!r.ok) throw new Error(`${c.kind} ${c.label}: ${r.code}`);
+  expect(unlistedDifferences(settlement, r.town.settlement, r.delta), `${c.kind} ${c.label}`).toEqual([]);
+  return { ...r, now: wire(r.town.settlement) };
+};
+const labelOf = (s, words) => s.economicState.primaryImports.find((l) => l.startsWith(words));
+const cut = (s, words) => change(s, { kind: 'remove-import', label: labelOf(s, words) }).now;
+const back = (s, label) => change(s, { kind: 'add-import', label }).now;
+const priceOf = (s, ware) => s.economicState.priceSteps.find((r) => r.ware === ware)?.step ?? 'usual';
+const markOf = (s, house) => s.economicState.supplyMarks.find((m) => m.house === house) ?? null;
+const servicesOf = (s) => Object.values(s.availableServices).flatMap((rows) => (Array.isArray(rows) ? rows : [])).filter((r) => r?.name);
+/** Every row the pages list, by the list it stands in. */
+const rowsOf = (s) => {
+  const printed = tradeListsAsPrinted(s, { audience: 'owner' });
+  return {
+    exports: s.economicState.primaryExports, imports: s.economicState.primaryImports, printedExports: printed.exports, printedImports: printed.imports,
+    needed: printed.needed, local: printed.local, services: servicesOf(s).map((r) => `${r.institution}: ${r.name}`), institutions: s.institutions.map((i) => i.name),
+    lines: s.economicState.activeChains.map((c) => c.chainId), dependencies: s.economicState.tradeDependencies.map((d) => JSON.stringify([d.institution, d.good ?? d.resource])),
+    gaps: s.resourceAnalysis.gaps.map((g) => `${g.institution}: ${g.chain}`),
+  };
+};
+const newRows = (before, after) => Object.entries(rowsOf(after)).flatMap(([list, rows]) => rows.filter((row) => !rowsOf(before)[list].includes(row)).map((row) => `${list}: ${row}`));
+
+let village; let town; let city; let besieged;
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  village = forged('village', 'salt-23');
+  town = forged('town', 'pr-3');
+  city = forged('city', 'pr-4');
+  besieged = forged('city', 'pr-10', ['under_siege']);
+}, 600_000);
+
+describe('a village whose salt no longer comes', () => {
+  it('salt and salted fish cost three times as much, and the fishmonger is stopped for want of salt', () => {
+    expect([priceOf(village, 'salt'), priceOf(village, 'salted_fish')]).not.toContain('triple');
+    expect(markOf(village, 'Fishmonger')?.state).not.toBe('stopped');
+    const s = cut(village, 'Salt');
+    expect([priceOf(s, 'salt'), priceOf(s, 'salted_fish')]).toEqual(['triple', 'triple']);
+    expect(markOf(s, 'Fishmonger')).toEqual({ house: 'Fishmonger', state: 'stopped', wares: ['salt'] });
+    // nobody who doesn't need salt is marked for it
+    const others = (v) => v.economicState.supplyMarks.filter((m) => m.house !== 'Fishmonger');
+    expect(others(s)).toEqual(others(village));
+  });
+  it('what was sold of it leaves the exports, and nothing else moves in the two lists', () => {
+    const s = cut(village, 'Salt');
+    expect(village.economicState.primaryExports.filter((l) => !s.economicState.primaryExports.includes(l))).toEqual(['Salted fish', 'Smoked seafood']);
+    expect(s.economicState.primaryImports).toEqual(village.economicState.primaryImports.filter((l) => l !== 'Salt'));
+    expect(s.institutions.map((i) => i.name)).toEqual(village.institutions.map((i) => i.name));
+  });
+  it('is marked as in a siege, whichever of the two came first', () => {
+    const marks = (s) => [markOf(s, 'Fishmonger'), priceOf(s, 'salt'), priceOf(s, 'salted_fish')];
+    const siege = { kind: 'add-crisis', type: 'under_siege' };
+    const both = marks(change(cut(village, 'Salt'), siege).now);
+    expect(both).toEqual(marks(change(village, siege).now));
+    expect(both).toEqual(marks(cut(change(village, siege).now, 'Salt')));
+  });
+  it('salt put back, the village is as it was, letter for letter', () => {
+    const s = back(cut(village, 'Salt'), 'Salt');
+    expect(differences(village, s)).toEqual([]);
+    expect(s).toEqual(village);
+  });
+  it('salt put back after another change: what had left comes back with it', () => {
+    const between = change(cut(village, 'Salt'), { kind: 'remove-import', label: village.economicState.primaryImports.find((l) => l !== 'Salt') }).now;
+    const s = back(between, 'Salt');
+    expect(s.economicState.primaryExports).toEqual(expect.arrayContaining(['Salted fish', 'Smoked seafood']));
+    expect([priceOf(s, 'salt'), priceOf(s, 'salted_fish'), markOf(s, 'Fishmonger')]).toEqual([priceOf(village, 'salt'), priceOf(village, 'salted_fish'), markOf(village, 'Fishmonger')]);
+  });
+});
+
+describe('down the whole line', () => {
+  it('no finished goods come in place of what is no longer made: a smithy without iron, and its tools', () => {
+    const s = cut(town, 'Iron');
+    for (const ware of ['bar_iron', 'tools']) expect([ware, priceOf(s, ware)]).toEqual([ware, 'triple']);
+    expect(markOf(s, 'Blacksmiths (3-10)')?.state).toBe('stopped');
+  });
+  it('a service that can\'t do without it costs three times as much with the road open', () => {
+    const triple = (s) => servicesOf(s).filter((r) => r.price === 'triple').map((r) => r.name);
+    expect(triple(town)).not.toContain('Repairs');
+    expect(triple(cut(town, 'Iron'))).toEqual(expect.arrayContaining(['Repairs', 'Wagon and cart work']));
+  });
+  it('what came in finished before still comes as far as it did, and no further', () => {
+    const world = (more) => smallWorld({ people: { tools: 100 }, can: { tools: 60 }, open: 1, ...more });
+    const before = workGoods(world());
+    const after = workGoods({ ...world(), barred: new Set(['bar_iron']) }, { before });
+    expect(after.goods.tools.made).toBeCloseTo(0, 6);
+    expect(after.goods.tools.brought).toBeCloseTo(before.goods.tools.brought, 6);
+    expect(after.goods.tools.price).toBeGreaterThan(before.goods.tools.price);
+  });
+  it('whatever is taken off, no line joins anywhere, and put back it gives the settlement as it was', () => {
+    for (const s of [village, town, city, besieged]) {
+      for (const label of s.economicState.primaryImports) {
+        const without = change(s, { kind: 'remove-import', label }).now;
+        expect([label, newRows(s, without), differences(s, back(without, label))]).toEqual([label, [], []]);
+      }
+    }
+  }, 600_000);
+});
+
+describe('the ware and its line', () => {
+  const need = { people: { tools: 100 }, can: { tools: 100 }, open: 1 };
+  it('another ware of the line serves: nobody is short', () => {
+    const any = GOODS_TABLE.tools.of.find((line) => line.any.length > 1).any;
+    const before = workGoods(smallWorld(need));
+    const one = workGoods({ ...smallWorld(need), barred: new Set([any[0]]) }, { before });
+    const all = workGoods({ ...smallWorld(need), barred: new Set(any) }, { before });
+    expect(one.goods.tools.made).toBeCloseTo(before.goods.tools.made, 6);
+    expect(one.goods.tools.step).toBe(before.goods.tools.step);
+    expect([all.goods.tools.made, all.goods.tools.step]).toEqual([0, 'triple']);
+  });
+  it('by road, by river, by sea, by magic and past the guards nothing of it comes, in calm times and in crises', () => {
+    for (const crises of [[], ['under_siege'], ['wartime']]) for (const drawn of drawnTowns(30, { crises })) {
+      for (const calm of [true, false]) {
+        const plan = goodsPlanOf({ ...drawn, barred: ['salt', 'bar_iron'] }, { calm });
+        const { goods } = workGoods(plan);
+        const land = (w) => (plan.land[w] || 0) + plan.home[w] + (plan.makes[w] || 0);
+        for (const w of ['salt', 'bar_iron']) expect(plan.store > 0 || (goods[w].brought === 0 && goods[w].bought === 0 && (land(w) > 0 || goods[w].there <= 1)), `${w} ${drawn.road} ${crises}`).toBe(true);
+      }
+    }
+  });
+  it('a ware nobody here needs moves no price and no mark', () => {
+    const quiet = drawnTowns(60).find((t) => goodsAccountOf(t).goods.ships.unknown);
+    const before = goodsAccountOf(quiet);
+    const after = goodsAccountOf({ ...quiet, barred: ['ships'] });
+    for (const w of WARES) expect([w, after.goods[w].step]).toEqual([w, before.goods[w].step]);
+  });
+  it('a place is never richer for it: what is counted in calm times for its prosperity', () => {
+    for (const drawn of drawnTowns(60, { road: 'open' })) {
+      const bare = { ...drawn, barred: ['salt', 'bar_iron', 'timber', 'cloth'] };
+      expect(goodsBalanceOf(bare).lacking).toBeGreaterThanOrEqual(goodsBalanceOf(drawn).lacking - 1e-9);
+    }
+  });
+  it('no bar at all is the account as it always was', () => {
+    for (const drawn of drawnTowns(30)) expect(goodsAccountOf({ ...drawn, barred: [] }).goods).toEqual(goodsAccountOf(drawn).goods);
+  });
+});
+
+describe('what a label names', () => {
+  it('the wares of what was struck, less those the maker put on the imports; words that name none, and luxuries, bar nothing', () => {
+    expect(barredWares({ customTradeGoods: { removed: ['Salt'] } })).toEqual(['salt']);
+    expect(barredWares({ customTradeGoods: { removed: ['Salt'], imports: ['Salt'] } })).toEqual([]);
+    expect(barredWares({ customTradeGoods: { removed: ['Religious services', 'Luxury textiles and exotic goods'] } })).toEqual([]);
+    expect(barredWares({})).toEqual([]);
+    expect(goodsTownOf(village).barred).toEqual([]);
+  });
+  it('a line names only barred wares where each of its wares is one', () => {
+    expect(namesOnly('Salt', new Set(['salt']))).toBe(true);
+    expect(namesOnly('Salt', undefined)).toBe(false);
+    expect(namesOnly('Religious services', new Set(['salt']))).toBe(false);
+  });
+});
