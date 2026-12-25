@@ -1,5 +1,7 @@
 # DESIGN — THE FOUNDERS' HALL (the Founder seat made grand)
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 ## Fable 5 architecture, 2026-08-02, from owner dictation ("make the founder seat more
 ## GRAND — think of it like a hall of fame place; reserve an additional 20 seats, to a
 ## total of 50, invite only, and add it to the page"). Implementation = the external

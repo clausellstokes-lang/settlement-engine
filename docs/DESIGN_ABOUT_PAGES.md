@@ -1,5 +1,7 @@
 # DESIGN — THE ABOUT SPLIT (two pages, one header law, the Hall's nav home)
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 ## Fable 5 architecture, 2026-08-02, from owner dictation. Implementation = the
 ## external implementer. ⚠️ Substrate discipline (the self-audit's lesson, applied):
 ## every claim below about the CURRENT About page is marked VERIFY-AT-BUILD — this

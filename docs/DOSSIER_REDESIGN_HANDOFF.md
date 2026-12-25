@@ -1,5 +1,7 @@
 # SettlementForge — Dossier Redesign (3-Band Brief): Implementation Handoff
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 STATUS: DRAFT — authored 2026-07-11 by the session architect from the approved-in-spirit
 prototype `Dossier Redesign.dc.html` in '/Users/cstokes/Desktop/Settlement Forge template
 review/'. The landing-page handoff in the same folder is the style precedent. OWNER

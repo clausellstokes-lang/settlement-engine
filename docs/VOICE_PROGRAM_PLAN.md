@@ -1,5 +1,7 @@
 # The Voice Program — deeds in the Herald, places in the dossier (plan)
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 > **Progress** (append after every wave — this blockquote alone must reconstruct program state)
 > - THE FULL GATES. (1) `f33d28798`: 26 of 34,981 red, every one the program's, cured in `8046d1630` (the relationship deed
 >   named its pair in edge order, a real orientation defect; nine instruments re-pinned with leaf-diff attribution),

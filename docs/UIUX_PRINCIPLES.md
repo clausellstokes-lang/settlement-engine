@@ -3,9 +3,11 @@
 How a page is built so that a game master can use it: what comes first, what stands together, what a page asks for and what
 it answers. Two checklists follow, one for a page and one for the whole site. The appendix lists the research behind them.
 
-- How the site **looks** (colours, type, space, buttons, pictures, movement) stands in
-  [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md), with every value. Where this file touches looks, that guide decides.
-- How the site **speaks** stands in [`VOICE_AND_TONE.md`](VOICE_AND_TONE.md).
+- How the site **looks** (colours, type, space, buttons, pictures, movement) stands in part one of
+  [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md), with every value.
+- How the site **speaks** stands in part two of the same guide.
+
+Where this file touches looks or words, that guide decides.
 
 ## The aim
 
@@ -83,7 +85,7 @@ most needed stands at the top left.
 **Why.** People skim the headings to find the part, then look for the one fact. A fact in the middle of a paragraph is not found.
 
 **Here.** Facts are a label and a value. Long lists are grouped under kinds. Things that explain each other stand on the same
-tab, so that nobody has to remember one while reading the other. Text that is read keeps to the reading width of the guide. A
+tab, so that nobody has to remember one while reading the other. A page with several sections has "Jump to" under its head. A
 passage written by AI is marked as such in words and in its own ink.
 
 ### P7: Never by colour alone
@@ -143,16 +145,17 @@ action has the same name and the same place on every page. A tab, a link and a t
 "Share", "Visit" and "Delete" are called that everywhere. New work uses the shared button and the tokens, and no colour is
 written by hand.
 
-### P12: A sheet, not a full window
+### P12: One paper, used to its edges
 
-**Rule.** The content is a sheet on a painting and keeps its width. Text is 45 to 75 letters wide, also in a wider part. Columns
-come and go with the room there is.
+**Rule.** Every page stands on the same paper, and the paper grows with the window. A line of text runs the paper's full length and stops only at
+something that stands beside it. The letters grow with the paper. The paper ends with its last line. Text is never set in columns.
 
-**Why.** Long lines are hard to follow. A page that fills a wide window has no middle.
+**Why.** A page that keeps a narrow strip in a wide window makes people scroll past empty room. A page that changes its width from one press to the next
+makes them look for its edge again.
 
-**Here.** The widths are in the guide's section on space: one sheet for working, one for reading. Rows of cards and names use
-columns with a smallest width, so on a tablet and a phone they become fewer by themselves. The painting stays visible round the
-sheet and never lies directly under text.
+**Here.** The law of space and its measures are in the guide's section on space. Things that belong beside each other stand so: cards, names to
+press, the column "What changes". Rows of them take fewer columns by themselves on a tablet and a phone. A dossier has a paper of its own, for its
+bookmark. The painting stays visible round the paper and never lies directly under text.
 
 ## Per-page review checklist
 
@@ -183,14 +186,14 @@ For every page. Section 12 of [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md) has a s
 23. Every reader: section 11 of the guide, line by line?
 24. Sameness: do names, places and looks of shared actions match the rest of the site?
 25. Trust: can the reader see where a state comes from? Is what a shared page leaves out said openly? No typing errors?
-26. Width: one of the two sheets, text no wider than 75 letters, one column on a small tablet?
+26. Space: the one paper, every line to its end or to what stands beside it, text in one column, the paper ending with the last line, no width of the page's own?
 27. Step by step: will the reader want the right thing, see the control, understand it, and see that it worked?
 28. At the table: can the facts be found in seconds? Does the PDF hold the same facts?
 29. Coherence: does everything agree, with the same names everywhere and the reasons in sight?
 
 ## Whole-system review checklist
 
-1. What the site is: is it clear everywhere that a settlement is worked out from causes, neither rolled from a table nor written by AI?
+1. What the site is: is it clear everywhere that a settlement is worked out from causes?
 2. Places: do the names in the menu match what people expect to find there? Where does a forged settlement go, and where is the Gallery different from the Library?
 3. Finding the way: is the menu the same everywhere, is it plain where one is, and can one reach the Forge and the Library from any page?
 4. Sameness: are Save, Share, Import, Export and Delete called the same and placed the same on every page?

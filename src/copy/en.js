@@ -5,10 +5,10 @@
  * scattered through components. Three reasons this matters more than it
  * looks:
  *
- *   1. Tone shifts. The house voice is a calm campaign archivist: plain,
- *      literate, concrete civic nouns, one idea per sentence. No em-dashes in
- *      visitor-facing copy (they read as an AI tell); no exclamation points.
- *      Changing tone later means editing this file, not 80 components.
+ *   1. One voice. How the site speaks stands in part two of
+ *      docs/BRAND_AND_STYLE.md: plain words, one idea to a sentence, no long
+ *      dash, no exclamation mark (tests/copy/voiceMechanics.test.js).
+ *      Changing a word later means editing this file, not 80 components.
  *
  *   2. A/B testing. Swap whole namespace objects to test variants
  *      without touching component code.
