@@ -31,7 +31,7 @@ The head for the chair's own lane on the dossier: eebbefedfb (hook green; confli
 | chair-late | 6a9f7607f5 | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account. Its last head: the paper ends with its last line beside a longer bookmark too, so the least height in siteWash.css is gone, as you said; and a short page of a settlement has as much painting under its paper as over it |
 | economics-true | e9df6d86eb | nothing | |
 | import-cures | fc1510df45 | nothing | the site's search made anew with its sentences |
-| trait-choices | 059de5319c | TownPersonPage.jsx, crisisCast.js | a line of Temperament or Flaw counts as written by its words, and what follows is told while it is written (what-changes); a refusal goes with the next letter |
+| trait-choices | 50606ede07 | TownPersonPage.jsx, crisisCast.js | a line of Temperament or Flaw counts as written by its words, and what follows is told while it is written (what-changes); a refusal goes with the next letter |
 | conflict-people | edbf1beca9 | nothing (its own last merges had settled followsTold.js) | a conflict of a power its maker hid is told by nobody, as what-changes has it. The search guard's planted good stands now where an institution trades it (economics-true) |
 | search-words | b364d04b05 | nothing | it came inside conflict-people, whose lane held it; its three security tests were green on the trial copy before |
 | sample-words | ab2f8759b6 | OutputContainer, three tabs, economicsView, dossierSearch, tonightSheet, useSampleFork | both wants; a text written for the pressure, a want, a secret stands on the maker's page Tonight too, which another lane had built since. Its second head comes late |
@@ -89,7 +89,7 @@ The head for the chair's own lane on the dossier: eebbefedfb (hook green; confli
 
 ## What is next
 
-economics-true's second turn ("ECONOMICS ENDS AGAIN:") and power-says as they end; second turns of import-cures and trait-choices ("... END AGAIN:"); the chair's own
+economics-true's second turn ("ECONOMICS ENDS AGAIN:") and power-says as they end; the second turn of import-cures ("IMPORT CURES END AGAIN:"); the chair's own
 commits on chair-late. search-ideas 2381e58165 waits for the chair's word (a second reader has it); it is merged and proved on trial beside this branch, and after it the page
 /search is set in one column. After sample-words the joined tree is proved whole. Then the words lanes: words-registers 9419e8243a, words-forge 61fdd98d2a, words-pages
 ("WORDS PAGES TESTS END AGAIN:"); at the very end compendium-true ("COMPENDIUM TRUE ENDS AGAIN:", with the fixed ids under "When priorities combine") and guide
