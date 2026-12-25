@@ -204,6 +204,14 @@ describe('an export taken off is no longer carried away', () => {
     const after = goodsAccountOf({ ...drawn, struck: [off('exports', sold(drawn)[0], 'salt')] });
     expect([after.goods.salt.bought > 0, after.goods.salt.cut]).toEqual([true, false]);
   });
+  it('two names of one ware leave together; nobody is marked for it, no other price moves, and nothing else leaves', () => {
+    const s = change(village, { kind: 'remove-export', label: 'Salted fish' }).now;
+    expect(village.economicState.primaryExports.filter((l) => !s.economicState.primaryExports.includes(l))).toEqual(['Salted fish', 'Smoked seafood']);
+    expect(s.economicState.primaryImports).toEqual(village.economicState.primaryImports);
+    expect(s.economicState.supplyMarks).toEqual(village.economicState.supplyMarks);
+    const others = (v) => v.economicState.priceSteps.filter((r) => r.ware !== 'salted_fish');
+    expect(others(s)).toEqual(others(village));
+  });
   it('in a settlement: nothing of it costs more, no line joins, and put back it is as it was', () => {
     for (const s of [village, town]) for (const label of s.economicState.primaryExports) {
       const without = change(s, { kind: 'remove-export', label }).now;
