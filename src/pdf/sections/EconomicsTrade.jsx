@@ -213,7 +213,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
       )}
 
       {/* ── Food security (row 1515: the page's account and its sentence) ── */}
-      <ChapterPart title="Food security" {...said} mounts={MOUNTS.food}>
+      <ChapterPart title="Food security" {...said} mounts={MOUNTS.food} ahead={ACCOUNT_ROOM}>
         {hasFoodData(e.foodBalance) && food && <FoodAccount fb={fb} food={food} view={e.foodBalance} />}
       </ChapterPart>
 
@@ -351,6 +351,9 @@ function NeededLine({ needed }) {
 }
 
 /** The page's food account: its unit once, its rows, its sentence; then the land and the crisis in words. */
+/** About the height of the account of food, which stands in one piece. */
+const ACCOUNT_ROOM = 130;
+
 function FoodAccount({ fb, food, view }) {
   // Both figures missing means the engine did not compute them: say so rather than "Production 0 / Need 0" (§1c).
   if (!(Number(fb?.dailyProduction) > 0 || Number(fb?.dailyNeed) > 0)) {
