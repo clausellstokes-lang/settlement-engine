@@ -191,6 +191,9 @@ function eventNameKey(evt) {
   return asText(evt.name) ? `event.${slugifyEntity(evt.name)}` : '';
 }
 
+/** Whether a record still holds what no player is served of a person: the served payload's people never carry these keys. @param {Record<string, unknown>} record */
+const holdsPrivateHalf = (record) => asList(record.npcs).some((n) => { const person = asRecord(n); return !!person && ['secret', 'goal', 'plotHooks'].some((key) => key in person); });
+
 /**
  * Enumerate every searchable object of one settlement, for one viewer. Run once per
  * settlement (the view memoises it); ranking a query over it is the cheap half.
@@ -207,8 +210,9 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const source = asRecord(settlement);
   if (!source) return { settlement: {}, objects: [] };
   // THE PLAYER GATE: the projection is the payload a player view is served, so nothing the
-  // projection strips can be found, and nothing found can carry it into a card. A shared page is HANDED that payload, veiled: it is searched as it is.
-  const view = playerView && viewer.publicDossier !== true ? toPublicSafe(source) : source;
+  // projection strips can be found, and nothing found can carry it into a card. A shared page is HANDED that payload, veiled: it is searched as it is;
+  // a record that still holds its people's private half is no such payload, and it is projected here all the same.
+  const view = playerView && (viewer.publicDossier !== true || holdsPrivateHalf(source)) ? toPublicSafe(source) : source;
   const index = buildDossierEntityIndex(view);
   // An event's index id: the entry that wraps this very record (an authored id), else the
   // name key the index gives a generated, id-less event.

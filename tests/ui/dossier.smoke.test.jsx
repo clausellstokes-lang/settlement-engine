@@ -290,11 +290,7 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
 
   test('a player view never renders a secret, never lists a hook, and cannot be searched by a secret', async () => {
     const { default: OutputContainer } = await import('../../src/components/OutputContainer.jsx');
-    const { toPublicSafe } = await import('../../src/domain/display/publicSafe.js');
-    const served = toPublicSafe(searchTown());
-    expect([JSON.stringify(searchTown()).includes(SECRET), JSON.stringify(served).includes(SECRET)]).toEqual([true, false]);
-    // RE-AIMED 2026-12-25 (SEARCH ENDS, b364d04b05): a reader's page is searched as it is handed, and what it is handed is the projection, as every mount of it is
-    const { container, findByRole } = render(<OutputContainer settlement={served} readOnly playerView />);
+    const { container, findByRole } = render(<OutputContainer settlement={searchTown()} readOnly playerView />);
     const field = await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
 
     fireEvent.change(field, { target: { value: 'Mara Voss' } });
