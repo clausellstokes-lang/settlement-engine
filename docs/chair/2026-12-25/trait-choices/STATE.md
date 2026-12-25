@@ -36,6 +36,17 @@ npcData.js :: temperamentAdmitting and temperamentYieldsToSecret read the new li
 - WITHOUT IT 245 of the 12,584 are born beside a contrary flaw by the list; with it, none. What the page suggests for them is right either way.
 - Every other test that forges a settlement and keeps a record of it (the 314 of the rules and generators, 205 more) was run with it: no other new red.
 
+## THE LIST READ ONCE MORE (over lane/join-7-2026-12-25 at eebbefedfb)
+
+By the chair's order after the second reader, six pairs: compassionate with vengeful and vindictive; warm-hearted with vengeful and vindictive; gracious with imperious and domineering.
+By the reading of the whole list, four of the same kind, FOR THE CHAIR to veto:
+1. forthright and hypocritical, candid and hypocritical: honest and plain-dealing have it already.
+2. compassionate and dismissive: warm-hearted and gracious have it already.
+3. magnanimous and cruel: merciful, compassionate and gracious have it already.
+Read and left alone, since a person can well be both: gracious and ruthless, loyal and deceitful, generous and petty, stalwart and volatile, protective and cruel, courteous and arrogant.
+All ten stand in tests/data/contraryTraits.test.js, both ways round. The door of an NPC's page alone reads the list; no birth does, so births do not move. The figures of 63e95a61 above are of the list before these ten.
+tests/ui/townPagesTraits.test.jsx: one line set to the joined search, which finds a word from its head ("pi" no longer finds "hospitable"); it was red on the joined lane without this turn's change.
+
 ## CHOICES MADE HERE, FOR THE CHAIR
 
 1. Coming to a line that holds words, those are among the five from the start, first and on the black blot ("as many as are chosen"). Before, the one that stood was left out of the five.
