@@ -118,8 +118,9 @@ function inferNpcFacet(npc, facetKind) {
   if (!npc || typeof npc !== 'object') return null;
   switch (facetKind) {
     case 'temperament': {
+      // of several words the first the bank knows, as the facet is one of its values; a line with none of them stands whole
       const t = npc.personality?.dominant;
-      return typeof t === 'string' && t !== '' ? t : null;
+      return typeof t === 'string' && t !== '' ? traitWords(t).find((w) => isBankValid('temperament', w)) ?? t : null;
     }
     case 'role': {
       const r = officeAsHeld(npc) || npc.category; // 127-35: the role facet as printed (the AI grounding's)
@@ -186,3 +187,4 @@ export function roleInstitutionLegal(role, institutionNature) {
   return allowed.includes(institutionNature);
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

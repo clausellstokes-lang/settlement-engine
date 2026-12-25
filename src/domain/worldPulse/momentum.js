@@ -609,7 +609,7 @@ function authoredMomentumTraits(v) {
   if (!p) core = [];
   else if (typeof p === 'string') core = [p];
   else if (Array.isArray(p)) core = p.filter((x) => typeof x === 'string');
-  else core = [asObject(p).dominant, asObject(p).flaw, asObject(p).modifier].filter((x) => typeof x === 'string').map(String);
+  else core = [asObject(p).dominant, asObject(p).flaw, asObject(p).modifier].flatMap(traitWords);
   return acquired.length ? [...core, ...acquired] : core;
 }
 
@@ -1295,3 +1295,4 @@ export function advanceMomentumCracks({ snapshot, worldState, settlementUpdates,
   const nextUpdates = applyLegitimacyHits(updates, legitimacyHits);
   return { worldState: nextWorldState, settlementUpdates: nextUpdates, newsEntries, changed: true };
 }
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

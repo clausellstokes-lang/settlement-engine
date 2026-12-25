@@ -43,7 +43,7 @@ import { firstRankMembershipOf, membersByRank, membershipsOf, powerOrderOf } fro
 import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
 import { isSeatVacant } from '../people/seatKeeper.js'; // ROUND THREE item 4: the empty seat's one home
 import { namesBlocsAnew } from '../seat/blocRows.js';
-import { asThePoolsSpell } from '../display/poolSpelling.js'; import { bornNameOf } from '../../data/basePowerNames.js'; import { raisedByCrisis } from '../../data/blocNames.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
+import { asThePoolsSpell } from '../display/poolSpelling.js'; import { bornNameOf } from '../../data/basePowerNames.js'; import { raisedByCrisis } from '../../data/blocNames.js'; import { traitWords } from '../../data/people/traitWords.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
 // ── The tuning (the owner's dials; docs/DESIGN_CRISIS_TAB.md "Open for the owner's veto") ──
 
@@ -546,7 +546,7 @@ export function castHash(seed, crisisId, role) {
 /** @param {CastNpc} n @returns {string[]} */
 function traitsOf(n) {
   const p = n.personality || {};
-  return [str(p.dominant), str(p.flaw), str(p.modifier)].filter(Boolean).map((t) => t.toLowerCase());
+  return [p.dominant, p.flaw, p.modifier].flatMap(traitWords).filter(Boolean);
 }
 
 /**
