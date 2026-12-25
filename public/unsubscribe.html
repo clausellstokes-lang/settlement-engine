@@ -21,7 +21,15 @@
       color-scheme: light;
       --paper: #FBF5E6; --ink: #1B1408; --body: #4A3B22; --quiet: #6B5340;
       --hairline: #C8B89A; --ring: #A0762A;
-      --gold: #C9A24C; --wash: #E6DBC6;
+      --gold: #C9A24C; --wash: #E6DBC6; --ongold: #1B1408;
+    }
+    /* The dark look (src/styles/night.css), as the reader chose it on this device or as the device is set (/look.js). */
+    @media screen {
+      :root[data-night] {
+        color-scheme: dark;
+        --paper: #2A2217; --ink: #ECE0C6; --body: #D8C8A8; --quiet: #C0AE8A;
+        --hairline: #5A4E38; --ring: #D9B566; --wash: #3D3322;
+      }
     }
     * { box-sizing: border-box; }
     body {
@@ -37,7 +45,7 @@
     .wrap > div p { margin: 0 0 24px; }
     button {
       font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 800; line-height: 1.4;
-      color: var(--ink); background: var(--gold); border: 0; border-radius: 0;
+      color: var(--ongold); background: var(--gold); border: 0; border-radius: 0;
       min-height: 44px; padding: 12px 16px; cursor: pointer;
     }
     button:disabled { color: var(--quiet); background: var(--wash); cursor: default; }
@@ -50,6 +58,7 @@
       h1 { font-size: 28px; }
     }
   </style>
+  <script src="/look.js"></script>
   <script src="/unsubscribe.js" defer></script>
 </head>
 <body>

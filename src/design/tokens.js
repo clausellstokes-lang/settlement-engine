@@ -3,19 +3,16 @@
  *
  * This is the foundation the rest of the design system stands on. Every
  * colour, font, spacing value, radius, elevation, motion curve is meant to
- * come from here. Two consequences hold today, one is aspirational:
+ * come from here. Three things follow from it:
  *
  *   1. WCAG contrast fixes happen by editing token values here, not by
  *      hunting hard-coded hex strings across 80+ components. (Holds today.)
  *   2. Adding a brand variant means a new theme map, not a fork of every
  *      component file. (Holds today, for code that reads tokens.)
- *   3. ASPIRATIONAL — NOT YET TRUE: "dark mode is one map swap." The app
- *      ships ONLY the light theme; there is no dark theme, no toggle, and no
- *      prefers-color-scheme handling. A true one-swap dark mode is also blocked
- *      by two escape hatches that bypass this map: the exact-value `swatch[...]`
- *      hex keys below and inline `rgba()`/gradient literals in components. Those
- *      must be migrated to semantic tokens before a dark theme could "just work."
- *      Do not claim dark-mode support until that work lands.
+ *   3. The site has two looks, light and dark. The values here are the light
+ *      ones. An element reads a colour by its name (`named`, below), and
+ *      styles/night.css gives the names their values by night. A new colour
+ *      gets one there in the same commit (tests/design/nightLook.test.js).
  *
  * The legacy flat constants in `src/components/theme.js` are now a thin
  * re-export shim pointing here. New code should import from this file or
@@ -37,9 +34,7 @@
  */
 
 // ── Colours ────────────────────────────────────────────────────────────────
-// Light theme — the ONLY theme the app ships. A dark theme is NOT implemented;
-// adding one would mean defining `darkColors` with the same keys AND first
-// migrating the swatch/inline-rgba escape hatches (see header note 3).
+// The light look. What each name turns into by night stands in styles/night.css.
 const lightColors = Object.freeze({
   // Parchment — page + card surfaces
   'parchment-50':  '#FBF5E6',  // page background, default card surface
