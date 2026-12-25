@@ -2984,9 +2984,7 @@ export function secretOwes(x, y) {
  * TEMPERAMENT DENIES, AND THE FLAW STANDS (the ties, goals and behaviour are drawn from it): THE TEMPERAMENT YIELDS. Each
  * temperament (`NPC_PERSONALITY_TRAITS.positive`) names the flaws that are its plain contrary ("incorruptible" and
  * "corrupt"; "honest" and "deceitful"); only contraries are listed, never a tension a person can hold ("loyal" and
- * "ruthless" stand). Read by `npcGenerator.js :: generateReligionType`, which keeps every draw. TRAIT CHOICES (the chair, 2026-12-25;
- * vetoable by the owner): births read the longer list a page's suggestions read (`people/contraryTraits.js`), in which every pair of
- * this one stands (tests/data/contraryTraits.test.js), so that nobody is born with "compassionate" beside "ruthless".
+ * "ruthless" stand). Read by `npcGenerator.js :: generateReligionType`, which keeps every draw.
  * @type {Readonly<Record<string, readonly string[]>>}
  */
 export const FLAWS_DENIED_BY_TEMPERAMENT = Object.freeze({
@@ -3046,7 +3044,7 @@ const deniesSecret = (temperament, secret) => {
   return temperament === 'incorruptible' ? words.test(secret) : !onlyKnownOf(secret) && words.test(secret);
 };
 /** @param {string | null} temperament @param {string | null} flaw @returns {boolean} */
-const deniesFlaw = (temperament, flaw) => !!(temperament && flaw && contraryToAny(temperament, [flaw])); // TRAIT CHOICES: a birth reads the one list a page's suggestions read
+const deniesFlaw = (temperament, flaw) => !!(temperament && flaw && (FLAWS_DENIED_BY_TEMPERAMENT[temperament] || []).includes(flaw));
 /**
  * The temperament a card holds beside its flaw: the drawn one where it admits the flaw, else the next temperament of its
  * own pool (in pool order from the drawn one's index, wrapping) that does not deny the flaw. No draw.
@@ -3143,4 +3141,4 @@ function pairEnds(order, debt) {
     return debt && secretOwes(y, x) && !secretOwes(x, y) ? [y, x] : [x, y];
   };
 }
-import { traitWords } from './people/traitWords.js'; import { contraryToAny } from './people/contraryTraits.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves
+import { traitWords } from './people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves
