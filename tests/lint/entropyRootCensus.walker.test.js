@@ -161,7 +161,7 @@ const READ_SITES = Object.freeze([
   ['RS-6', 'src/domain/worldPulse/traditionsKernel.js', "String(x || '') ⇒ ''", 'row 6', 'YEAR-KEYED'],
   ['RS-18', 'src/domain/worldPulse/worldState.js', 'n/a — THE ONE WRITER', 'the root itself', 'OUT-OF-DENOMINATOR'],
   ['RS-19', 'src/domain/worldPulse/worldState.js', '|| fallback to the fresh default', 'the load normalizer', 'OUT-OF-DENOMINATOR'],
-  ['RS-21', 'src/lib/crashForensics.js', 'none', 'a forensics label — NOT A DRAW', 'OUT-OF-DENOMINATOR'],
+  // RS-21 (src/lib/crashForensics.js) left on 2026-12-25: a crash report gives a settlement's seed, never a realm's.
   ['RS-20', 'src/lib/surveyorAutonomy.js', "String(x ?? '') ⇒ ''", 'a receipt field — NOT A DRAW', 'OUT-OF-DENOMINATOR'],
   ['RS-22', 'src/store/campaignContentBindingSession.js', 'third term of a fallback chain', 'a preview fixture seed', 'OUT-OF-DENOMINATOR'],
 ]);
@@ -345,10 +345,10 @@ function rosterBy(rows, col) {
 }
 
 describe('EP-0 · baseline B — the read-site census', () => {
-  test('the roster is exactly the twenty-three dispositioned sites', () => {
-    // 22 → 23 at ENC-3 (2026-09-03): RS-23, the chance-meeting stage's own seed read.
-    expect(READ_SITES).toHaveLength(23);
-    expect(new Set(READ_SITES.map((r) => r[0])).size).toBe(23);
+  test('the roster is exactly the twenty-two dispositioned sites', () => {
+    // 22 → 23 at ENC-3 (2026-09-03): RS-23, the chance-meeting stage's own seed read; 23 → 22 on 2026-12-25: RS-21 left.
+    expect(READ_SITES).toHaveLength(22);
+    expect(new Set(READ_SITES.map((r) => r[0])).size).toBe(22);
   });
 
   test('every measured read site has a disposition row, counted PER MODULE', () => {
@@ -367,12 +367,12 @@ describe('EP-0 · baseline B — the read-site census', () => {
     ).toEqual(roster);
   });
 
-  test('the read count is exactly twenty-three, counting the writer once', () => {
+  test('the read count is exactly twenty-two, counting the writer once', () => {
     const reads = Object.values(measuredReads()).reduce((n, xs) => n + xs.length, 0);
-    // 22 readable sites + RS-18, the writer, which mints the root and reads nothing.
+    // 21 readable sites + RS-18, the writer, which mints the root and reads nothing.
     // 21 → 22 at ENC-3 (2026-09-03): RS-23 arrived with a new module, and the delta
     // decomposes with nothing left over — no existing module's count moved.
-    expect(reads, 'measured read expressions').toBe(22);
+    expect(reads, 'measured read expressions').toBe(21);
     expect(reads + 1).toBe(READ_SITES.length);
   });
 
@@ -756,7 +756,7 @@ describe('EP-0 · the three executed mutants', () => {
 describe('EP-0 · the closure record, re-run rather than transcribed', () => {
   // Each figure states the command that reproduces it. The volume published 68/37/TEN/31/"8";
   // the corrected, executable set is below and every one is asserted here.
-  test('`rngSeed` LINES in src = 74 across 31 files', () => {
+  test('`rngSeed` LINES in src = 72 across 30 files', () => {
     // grep -rn "rngSeed" src --include="*.js" --include="*.jsx" | wc -l
     // ⚠ LINES, not occurrences. The per-OCCURRENCE count (grep -o) is higher, and quoting
     // one number under the other's label is how this figure was reported as "grown by 12"
@@ -803,7 +803,8 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // (the grid's law), which reads the POWER INTENT's own `rngSeed` (the power step's stream, fixed at the birth) with '::schism' for
     // which of the three splits a conversion brings. No world root is read, so the read-site census above is unmoved.
     // 75/32 -> 74/31 on 2026-12-25: exportSeedStrip.js went with the account's file.
-    expect({ lines, files: hits.length }).toEqual({ lines: 74, files: 31 });
+    // 74/31 -> 72/30 on 2026-12-25: crashForensics.js reads a settlement's own seed and no realm's.
+    expect({ lines, files: hits.length }).toEqual({ lines: 72, files: 30 });
   });
 
   test('`createPRNG(` sites: 52 in src/domain, 76 whole-src; `generateSeed()` 12 hits / 9 call sites', () => {

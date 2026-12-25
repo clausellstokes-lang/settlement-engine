@@ -5,7 +5,9 @@
  * local console.error is unconditional (a dev breadcrumb), but a render-loop
  * crash must not fire hundreds of identical beacons at the sink.
  *
- * ENDPOINT is captured at module-eval from VITE_ERROR_REPORT_URL, so every test
+ * Where a report goes, that it holds nothing of a user's, and which settlement it names are pinned here too.
+ *
+ * ENDPOINT is captured at module-eval from the build's env, so every test
  * stubs the env then re-imports the module fresh (vi.resetModules).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -83,32 +85,68 @@ describe('errorReporter dedup + sampling cap', () => {
   });
 });
 
-// ── R-14 CRASH FORENSICS BY CONSTRUCTION ──────────────────────────────────────
-// Determinism makes every crash reproducible from four small values: seed + tick
-// + flags_on + build hash (release). The report captures the first three from the
-// registered provider — WHITELISTED to scalars — plus the build hash. The load-
-// bearing property is the NO-STATE guarantee by construction: even a provider that
-// returns world state / PII cannot leak it, because reportError copies only the
-// three type-coerced scalar fields.
-describe('R-14 crash forensics — seed + tick + flags_on, no world state', () => {
-  it('captures seed + tick + flags_on from the provider, plus the build hash (release)', async () => {
-    const { beacon, reportError, setCrashForensics } = await loadWithEndpoint();
-    setCrashForensics(() => ({ seed: 'harrowmoor-8823', tick: 137, flags_on: ['heirsEnabled', 'assizeEnabled'] }));
-    reportError(errAt('crash in a known world'));
-    const body = JSON.parse(beacon.mock.calls[0][1]);
-    expect(body.forensics).toEqual({ seed: 'harrowmoor-8823', tick: 137, flags_on: ['heirsEnabled', 'assizeEnabled'] });
-    // The fourth reproduction value — the build hash — rides its existing field.
-    expect(body).toHaveProperty('release');
+// ── WHERE IT GOES ─────────────────────────────────────────────────────────────
+describe('the address a report goes to', () => {
+  /** @param {{ url?: string, base?: string, prod: boolean }} build @returns {Promise<any[][]>} the calls of the beacon */
+  async function sentBy({ url = '', base = '', prod }) {
+    vi.stubEnv('PROD', prod);
+    vi.stubEnv('VITE_SUPABASE_URL', base);
+    const { beacon, reportError } = await loadWithEndpoint(url);
+    reportError(errAt('boom'));
+    return beacon.mock.calls;
+  }
+
+  it("is the sink of the site's own database in a production build, with or without a last stroke", async () => {
+    for (const base of ['https://db.test', 'https://db.test/']) {
+      expect((await sentBy({ base, prod: true }))[0][0]).toBe('https://db.test/functions/v1/log-client-error');
+    }
   });
 
-  it('BY CONSTRUCTION: a provider leaking world state / PII yields ONLY the three scalars', async () => {
+  it('is the address that was set, where one was', async () => {
+    expect((await sentBy({ url: ENDPOINT, base: 'https://db.test', prod: true }))[0][0]).toBe(ENDPOINT);
+  });
+
+  it('is none on a development server and none in a copy without a database', async () => {
+    expect(await sentBy({ base: 'https://db.test', prod: false })).toHaveLength(0);
+    expect(await sentBy({ prod: true })).toHaveLength(0);
+  });
+});
+
+// ── WHICH SETTLEMENT ──────────────────────────────────────────────────────────
+// Set to the new truth on 2026-12-25: the tick and the flags are no longer sent. The Privacy page's sentence on
+// crash reports names a settlement's seed and neither of them, and the sink never stored them.
+const MINTED = 'mbz1k2x4001a1b2c3d4e5f6g7h8i9j0k1l2m3'.slice(0, 24);
+const OTHER = 'mbz1k2x4002z1b2c3d4e5f6g7h8i9j0k1l2m3'.slice(0, 24);
+
+describe("the settlement's seed, and nothing else of it", () => {
+  /** @returns {any} the last body sent */
+  const last = (beacon) => JSON.parse(beacon.mock.calls.at(-1)[1]);
+
+  it('comes from the store when the caller names none', async () => {
     const { beacon, reportError, setCrashForensics } = await loadWithEndpoint();
-    // A hostile/careless provider returns a whole world + PII alongside the coordinates.
+    setCrashForensics(() => ({ seed: 'harrowmoor-8823', tick: 137, flags_on: ['heirsEnabled'] }));
+    reportError(errAt('crash in a known settlement'));
+    expect(last(beacon).forensics).toEqual({ seed: 'harrowmoor-8823' });
+    expect(last(beacon)).toHaveProperty('release');
+  });
+
+  it('comes from the caller when they hand it in: null too, and then the store is not asked', async () => {
+    const { beacon, reportError, setCrashForensics } = await loadWithEndpoint();
+    const asked = vi.fn(() => ({ seed: 'harrowmoor-8823' }));
+    setCrashForensics(asked);
+    reportError(errAt('of this one'), { seed: MINTED });
+    expect(last(beacon).forensics).toEqual({ seed: MINTED });
+    reportError(errAt('of a shared copy'), { seed: null });
+    expect(last(beacon).forensics).toEqual({});
+    reportError(errAt('of one without a seed'), { seed: undefined });
+    expect(last(beacon).forensics).toEqual({});
+    expect(asked).not.toHaveBeenCalled();
+  });
+
+  it('a provider that hands over a whole world gives its seed alone', async () => {
+    const { beacon, reportError, setCrashForensics } = await loadWithEndpoint();
     setCrashForensics(() => ({
-      seed: 'seed-1',
-      tick: 5,
-      flags_on: ['x'],
-      // Everything below MUST be dropped by the whitelist:
+      seed: MINTED,
       worldState: { npcs: [{ name: 'Reeve of Harrowmoor', bonds: [1, 2, 3] }], tick: 5 },
       settlement: { name: "Kelder's Reach", population: 4410 },
       email: 'player@example.com',
@@ -116,35 +154,99 @@ describe('R-14 crash forensics — seed + tick + flags_on, no world state', () =
       npcs: [{ secret: 'covert corruption' }],
     }));
     reportError(errAt('crash with a fat provider'));
-    const body = JSON.parse(beacon.mock.calls[0][1]);
-    // Exactly the three whitelisted keys — nothing else survives.
-    expect(Object.keys(body.forensics).sort()).toEqual(['flags_on', 'seed', 'tick']);
-    // The entire serialized report carries no world/PII token anywhere.
+    expect(last(beacon).forensics).toEqual({ seed: MINTED });
     const wire = beacon.mock.calls[0][1];
     for (const leak of ['npcs', 'worldState', 'population', 'covert corruption', 'player@example.com', 'auth-uuid-1234', 'Kelder']) {
       expect(wire).not.toContain(leak);
     }
   });
 
-  it('type-coerces defensively: non-scalar seed dropped, non-finite tick dropped, non-string flags filtered', async () => {
-    const { beacon, reportError, setCrashForensics } = await loadWithEndpoint();
-    setCrashForensics(() => ({ seed: { nested: 'obj' }, tick: NaN, flags_on: ['ok', 42, null, 'also-ok'] }));
-    reportError(errAt('malformed forensics'));
-    const f = JSON.parse(beacon.mock.calls[0][1]).forensics;
-    expect(f.seed).toBeUndefined();          // object seed dropped
-    expect(f.tick).toBeUndefined();          // NaN tick dropped
-    expect(f.flags_on).toEqual(['ok', 'also-ok']); // non-strings filtered out
+  it("a seed somebody typed, a realm's and an object are none", async () => {
+    const { beacon, reportError } = await loadWithEndpoint();
+    for (const seed of ['My typed name', 'typed', 'world-pulse:My typed name', { nested: 'obj' }, 42, '']) {
+      reportError(errAt(`of ${JSON.stringify(seed)}`), { seed });
+      expect(last(beacon).forensics, JSON.stringify(seed)).toEqual({});
+    }
+    expect(beacon).toHaveBeenCalledTimes(6);
   });
 
-  it('a throwing or absent provider degrades to an empty forensics object (never crashes the reporter)', async () => {
+  it('a throwing or absent provider gives none, and the report still goes', async () => {
     const { beacon, reportError, setCrashForensics } = await loadWithEndpoint();
-    // No provider registered yet:
     reportError(errAt('no provider'));
-    expect(JSON.parse(beacon.mock.calls[0][1]).forensics).toEqual({});
-    // A provider that throws:
+    expect(last(beacon).forensics).toEqual({});
     setCrashForensics(() => { throw new Error('provider blew up'); });
     reportError(errAt('throwing provider'));
-    expect(JSON.parse(beacon.mock.calls[1][1]).forensics).toEqual({});
+    expect(last(beacon).forensics).toEqual({});
+    expect(beacon).toHaveBeenCalledTimes(2);
+  });
+
+  it('the same fault in a second settlement is told too, and once', async () => {
+    const { beacon, reportError } = await loadWithEndpoint();
+    for (const seed of [MINTED, OTHER, MINTED, OTHER]) reportError(errAt('boom'), { kind: 'dossier.page.power', seed });
+    expect(beacon.mock.calls.map(([, wire]) => JSON.parse(wire).forensics.seed)).toEqual([MINTED, OTHER]);
+  });
+});
+
+// ── NOTHING OF A USER'S ───────────────────────────────────────────────────────
+describe("an error's text leaves without a name, a sentence or a value", () => {
+  const NAME = 'Marlow Quill';
+  const SENTENCE = "The miller's daughter keeps the keys";
+  const GOOD = 'Moonberry Cheese';
+
+  /** What `throwing` throws, as it is sent. @param {() => unknown} throwing */
+  async function told(throwing) {
+    const { beacon, reportError } = await loadWithEndpoint();
+    try { throwing(); } catch (e) { reportError(e); }
+    return { wire: beacon.mock.calls[0][1], body: JSON.parse(beacon.mock.calls[0][1]) };
+  }
+
+  it('whatever the engine quotes and however: assignment, reading, `in`, JSON, RegExp, BigInt, our own', async () => {
+    const cases = {
+      assignment: () => { 'use strict'; /** @type {any} */ (SENTENCE).name = 1; },
+      reading: () => /** @type {any} */ (undefined)[GOOD],
+      in: () => 'x' in /** @type {any} */ (SENTENCE),
+      json: () => JSON.parse(`"The "ollde" ${SENTENCE}`),
+      regexp: () => new RegExp(`(${NAME}`),
+      bigint: () => BigInt(SENTENCE),
+      quoted: () => { throw new Error(`Unknown institution "${GOOD}" of ${NAME}`); },
+      unquoted: () => { throw new Error(`${NAME} was not found: ${SENTENCE}`); },
+      lines: () => { throw new Error(`one\n${SENTENCE}\n    at ${NAME}\n    at the mill`); },
+      string: () => { throw SENTENCE; },
+      record: () => { throw { name: NAME, message: SENTENCE, code: GOOD, stack: `${NAME}\n${SENTENCE}` }; },
+      changed: () => { const e = new Error(SENTENCE); e.message = 'other'; throw e; },
+    };
+    for (const [label, throwing] of Object.entries(cases)) {
+      const { wire } = await told(throwing);
+      for (const word of ['Marlow', 'Quill', 'miller', 'daughter', 'keys', 'Moonberry', 'Cheese', '"x"', 'ollde']) {
+        // the frames of this test hold its own file's path and none of the words
+        expect(wire, `${label}: ${word}`).not.toContain(word);
+      }
+    }
+  });
+
+  it('what is left says what kind of fault it was', async () => {
+    expect((await told(() => /** @type {any} */ (undefined)[GOOD])).body.message).toBe('TypeError: Cannot read properties of undefined (reading …');
+    expect((await told(() => { throw Object.assign(new Error(`${NAME} is null`), { name: 'PostgrestError', code: 'PGRST116' }); })).body.message)
+      .toBe('PostgrestError: PGRST116: … is null');
+    expect((await told(() => { throw new Error('Minified React error #418; visit https://react.dev/errors/418?args[]=Marlow'); })).body.message)
+      .toBe('Error: Minified React error #418; …');
+  });
+
+  it('the stack is sent as frames alone, without the line that repeats the text and without what follows a path', async () => {
+    const { body } = await told(() => {
+      const e = new Error(SENTENCE);
+      e.stack = `Error: ${SENTENCE}\n    at forge (https://site.test/a.js?t=Marlow:1:2)\n    at async https://site.test/b.js:3:4\ndraw@https://site.test/c.js:5:6`;
+      throw e;
+    });
+    expect(body.stack).toBe('    at forge (https://site.test/a.js:1:2)\n    at async https://site.test/b.js:3:4\ndraw@https://site.test/c.js:5:6');
+  });
+
+  it("a maker's page is told by its pattern, every other page by its address", async () => {
+    window.history.pushState({}, '', '/gallery/by/marlow-quill');
+    expect((await told(() => { throw new Error('a'); })).body.url).toBe(`${window.location.origin}/gallery/by/:id`);
+    window.history.pushState({}, '', '/settlements/abc-1');
+    expect((await told(() => { throw new Error('a'); })).body.url).toBe(`${window.location.origin}/settlements/abc-1`);
+    window.history.pushState({}, '', '/');
   });
 });
 
@@ -232,8 +334,9 @@ describe('benign browser notices are not application errors', () => {
     expect(beacon).toHaveBeenCalledTimes(1);
     expect(logged).toHaveBeenCalledTimes(1);
     expect(debugged).not.toHaveBeenCalled(); // not a suppression — nothing to announce
+    // Set to the new truth on 2026-12-25: a word the reporter does not know is not sent.
     expect(JSON.parse(beacon.mock.calls[0][1]).message)
-      .toBe('ResizeObserver callback threw: cannot read properties of null');
+      .toBe('Error: … cannot read properties of null');
   });
 
   it('leaves every unrelated error on both paths, and adds no debug noise', async () => {

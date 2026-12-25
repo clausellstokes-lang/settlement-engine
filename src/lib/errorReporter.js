@@ -1,42 +1,36 @@
 /**
  * errorReporter.js - provider-agnostic client error reporting.
  *
- * The app previously had no production error tracking: render crashes and
- * unhandled rejections were only console.error'd, so they were invisible once
- * shipped. This is the minimal hook - a single `reportError(error, context)`
- * that logs every application error locally, and - when `VITE_ERROR_REPORT_URL`
- * is configured - fire-and-forgets a compact JSON payload (sendBeacon, falling
- * back to fetch+keepalive). Network is a no-op when the env var is unset, so dev
- * and self-host stay quiet. The ONE class it drops on both paths is a benign
+ * One `reportError(error, context)`: it logs every application error locally and, in a
+ * production build, sends a compact JSON report (sendBeacon, falling back to
+ * fetch+keepalive) to `VITE_ERROR_REPORT_URL` where one is set, else to this site's own
+ * sink, `log-client-error` of the database it was built with. A development server and a
+ * copy without a database send nothing. The ONE class it drops on both paths is a benign
  * browser NOTICE that is not an application error at all - dropped from the error
  * log and the beacon, but announced once per page load at DEBUG level so the
  * suppression is never invisible - see BENIGN_BROWSER_NOTICES below for the whole
- * list and the reasoning.
+ * list and the reasoning. The reporter never throws.
  *
- * Point `VITE_ERROR_REPORT_URL` at any sink (a Supabase edge function, a
- * Sentry tunnel, Logflare, etc.). The payload is intentionally tiny and
- * PII-light: message, stack, componentStack, url, user-agent, timestamp,
- * release, the visit's ID, the page's pattern and the browser's family. The
- * reporter never throws.
+ * WHAT A REPORT HOLDS is what the Privacy page says of a crash report: the error, the
+ * page's address, the browser and the system, the settlement's seed and, while usage events
+ * are on, the visit's ID. Beside them stands the site's own version (`release`).
  *
- * R-14 CRASH FORENSICS BY CONSTRUCTION: because the world is deterministic, a
- * crash reproduces locally from FOUR small values — seed + tick + flags_on +
- * build hash (`release`). The store registers a forensics provider at boot
- * (setCrashForensics); reportError snapshots it and WHITELISTS three scalar
- * fields (`forensics: { seed, tick, flags_on }`) into the payload — with the
- * `release` build hash that is already captured, those four values regenerate the
- * exact world state a crash happened in. The whitelist is the no-leak guarantee
- * BY CONSTRUCTION: even if the provider returns a fat object, only the three
- * type-coerced scalars survive — never world state, never PII (the prop-hygiene
- * law). @enforced-by tests/lib/errorReporter.test.js (the forensics shape +
- * no-state pins).
+ * NOTHING OF A USER'S. An error's text can quote a name, a sentence or a stored value ("Cannot
+ * create property 'x' on string '...'", JSON's, our own), and the engines quote in many ways, so
+ * the text is not searched for values: only the words of WORDS leave, all others are cut to "…".
+ * The error's class and its code stand before it, and of the stack only true frames are sent.
+ *
+ * WHICH SETTLEMENT. A caller who knows it hands the seed in (`context.seed`, null included: then
+ * nobody else is asked). For the rest the store registers a reader at boot (setCrashForensics).
+ * A seed is sent only when it is a minted one or a sample's, as the sink stores them; a seed
+ * somebody typed is a word of theirs. @enforced-by tests/lib/errorReporter.test.js
  */
 
 import { getConsent } from './consent.js';
 import { browserFamily, pagePattern } from './batchFacts.js';
 
-const ENDPOINT =
-  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_ERROR_REPORT_URL) || '';
+const ENDPOINT = import.meta.env?.VITE_ERROR_REPORT_URL || (import.meta.env?.PROD && import.meta.env.VITE_SUPABASE_URL
+  ? `${String(import.meta.env.VITE_SUPABASE_URL).replace(/\/$/, '')}/functions/v1/log-client-error` : '');
 
 function safe(fn) {
   try {
@@ -55,54 +49,58 @@ function visitId() {
   return safe(() => (getConsent().essential ? sessionStorage.getItem('sf_session_id') || undefined : undefined));
 }
 
-// ── R-14 crash-forensics seam ────────────────────────────────────────────────
-// The store registers a provider at boot returning the reproduction coordinates
-// of the active world. errorReporter stays store-/React-free (a pure lib), so the
-// store injects the reader rather than this module importing the store.
+// The store registers its reader at boot, so this module stays free of the store and of React.
 /** @type {(() => unknown) | null} */
 let _forensicsProvider = null;
 
 /**
- * Register the crash-forensics provider (called once at store init). The provider
- * returns the active world's reproduction coordinates; whatever else it returns is
- * discarded by the whitelist in `forensicsSnapshot`.
+ * Register the reader of the settlement that stands open (called once at store init).
+ * Of whatever it returns only `seed` is read.
  * @param {(() => unknown) | null | undefined} provider
  */
 export function setCrashForensics(provider) {
   _forensicsProvider = typeof provider === 'function' ? provider : null;
 }
 
-const SEED_MAX = 200;      // seeds are short opaque generation strings; cap defensively
-const FLAGS_MAX = 100;     // the flag registry is ~30 entries; cap far above it
-
-/**
- * Snapshot the forensics provider and WHITELIST it to exactly three type-coerced
- * scalar fields. This is the structural no-leak guarantee: no matter what the
- * provider returns, only { seed, tick, flags_on } — all primitives — can escape
- * into the payload. Never throws (a broken provider yields an empty snapshot).
- * @returns {{ seed?: string, tick?: number, flags_on?: string[] }}
- */
-function forensicsSnapshot() {
-  const raw = safe(() => (_forensicsProvider ? _forensicsProvider() : null));
-  if (!raw || typeof raw !== 'object') return {};
-  const out = {};
-  // seed — a string or number generation coordinate only.
-  const seed = /** @type {any} */ (raw).seed;
-  if (typeof seed === 'string' || typeof seed === 'number') {
-    const s = String(seed).slice(0, SEED_MAX);
-    if (s) out.seed = s;
-  }
-  // tick — a finite world-clock integer only.
-  const tick = /** @type {any} */ (raw).tick;
-  if (typeof tick === 'number' && Number.isFinite(tick)) out.tick = tick;
-  // flags_on — a bounded array of flag NAMES (strings) only; never values/objects.
-  const flags = /** @type {any} */ (raw).flags_on;
-  if (Array.isArray(flags)) {
-    const names = flags.filter((f) => typeof f === 'string').slice(0, FLAGS_MAX);
-    out.flags_on = names;
-  }
-  return out;
+// The two forms of seed the sink stores (plainSeed of supabase/functions/log-client-error/index.ts).
+const SEED = /^(?:[0-9a-z]{14}|[0-9a-z]{17}|[0-9a-z]{24}|[0-9a-z]{37}|[a-z]{3,20}-\d[0-9a-z]{2,3}(?:-[0-9a-z]{4,12})?)$/;
+/** @param {any} context @returns {string|undefined} */
+function seedOf(context) {
+  const seed = 'seed' in context ? context.seed : safe(() => /** @type {any} */ (_forensicsProvider?.())?.seed);
+  return typeof seed === 'string' && SEED.test(seed) ? seed : undefined;
 }
+
+// The words an engine or a library says of itself. No other word of an error's text is sent.
+const WORDS = new Set(('a an and any are argument arguments array at be because before call can cannot circular class cloned constant '
+  + 'constructor converting convert could create css data defined denied dynamically element end error exceeded expected failed fetch find function got '
+  + 'import imported in initialization input invalid is iterable it json length limit load loading locale maximum minified missing module network '
+  + 'no node non not null number object of on operator out position preload promise properties property proxy quota react read reading regular request '
+  + 'range removed rendered script server set size stack storage string structure terminated timed timeout to token type undefined unexpected '
+  + 'unable valid value was with worker').split(' '));
+
+/** @param {string} text an error's text @returns {string} its known words; everything else is "…" */
+function knownWords(text) {
+  return (text.slice(0, 600).match(/\S+/g) || [])
+    .map((w) => (WORDS.has(w.toLowerCase().replace(/^\(|[.,;:)]+$/g, '')) || /^#\d{1,3};?$/.test(w) ? w : '…'))
+    .join(' ').replace(/…(?: …)+/g, '…').slice(0, 300);
+}
+
+/** The error as it is sent: its class, its code, the known words of its text. @param {any} e @param {string} text */
+function toldError(e, text) {
+  const name = safe(() => e.name);
+  const code = safe(() => e.code);
+  return [/^\w{0,40}(?:Error|Exception)$/.test(name) && name, /^[\w.-]{2,40}$/.test(code) && code, knownWords(text)].filter(Boolean).join(': ');
+}
+
+/** The true frames of a stack: a text that runs over lines of its own is none. @param {unknown} stack @param {string} text */
+function frames(stack, text) {
+  const s = String(stack || '');
+  const at = text ? s.indexOf(text) : -1;
+  return (at < 0 ? s : s.slice(at + text.length)).split('\n').filter((l) => /^\s*at \S.*:\d+:\d+\)?$|^\S*@\S*:\d+:\d+$/.test(l))
+    .map(bare).join('\n').slice(0, 4000);
+}
+/** An address in a frame without what follows its path. @param {string} l */
+const bare = (l) => l.replace(/[?#][^\s:)]*/g, '');
 
 // ── Benign browser notices — NOT application errors ──────────────────────────
 // "ResizeObserver loop completed with undelivered notifications." (and its older
@@ -153,9 +151,9 @@ function isBenignBrowserNotice(message) {
 }
 
 // Dedup + per-session cap on the NETWORK send only (never the local console): a
-// render-loop crash must not fire hundreds of identical beacons. In-memory, no
-// PII. The signature (kind|message|first-stack-frame) is the dedup key directly —
-// send each distinct signature at most once, never more than MAX_REPORTS total.
+// render-loop crash must not fire hundreds of identical beacons. In memory alone:
+// the signature (kind|seed|whole text|first frame) never leaves. The seed is part of it, so
+// a second broken settlement of one visit is told too.
 const MAX_REPORTS = 25;
 const seen = new Set();
 let sentCount = 0;
@@ -163,7 +161,8 @@ let sentCount = 0;
 /**
  * Report a client error. Always logs; POSTs only when an endpoint is set.
  * @param {unknown} error
- * @param {{ kind?: string, componentStack?: string }} [context]
+ * @param {{ kind?: string, componentStack?: string, seed?: unknown }} [context] `seed`: the settlement this is about;
+ *   null says that it is about none that may be named
  */
 export function reportError(error, context = {}) {
   const e = /** @type {any} */ (error);
@@ -182,36 +181,34 @@ export function reportError(error, context = {}) {
     }
     return;
   }
+  const kind = context.kind || 'error';
+  const page = pagePattern();
+  const seed = seedOf(context);
   const payload = {
-    kind: context.kind || 'error',
-    message,
-    stack: (safe(() => String(e?.stack || '')) || '').slice(0, 4000),
-    componentStack: (safe(() => String(context.componentStack || '')) || '').slice(0, 4000),
+    kind,
+    message: toldError(e, message),
+    stack: safe(() => frames(e?.stack, message)) || '',
+    componentStack: safe(() => bare(String(context.componentStack || '')).slice(0, 4000)) || '',
     // Origin + pathname ONLY — never the query string or fragment. Those can carry
     // single-use secrets (e.g. the founder-transfer one-click abort token in
     // ?transfer_abort=<token>) that must not be persisted into the client_error_events
-    // sink. Honors the app's "no sensitive data in URL params" rule at the log boundary.
-    url: safe(() => location.origin + location.pathname) || '',
+    // sink. A maker's page is told by its pattern: its address is somebody's name.
+    url: safe(() => location.origin + (page === '/gallery/by/:id' ? page : location.pathname)) || '',
     ua: safe(() => navigator.userAgent) || '',
-    ts: safe(() => new Date().toISOString()) || '',
-    // The build hash — the fourth reproduction value alongside forensics below.
     release: safe(() => import.meta.env.VITE_RELEASE) || '',
     sessionId: visitId(),
-    page: pagePattern(),
+    page,
     browser: browserFamily(),
-    // R-14: seed + tick + flags_on — the three world-reproduction coordinates,
-    // whitelisted to scalars (never world state, never PII). Absent when no
-    // provider is registered (SSR / pre-boot / self-host with none wired).
-    forensics: forensicsSnapshot(),
+    forensics: { seed },
   };
 
   // Always surface locally (no-console is intentionally off in this repo).
-  console.error('[error]', payload.kind, payload.message);
+  console.error('[error]', kind, message);
 
   if (!ENDPOINT) return;
 
-  // Dedup + cap (see MAX_REPORTS above). payload fields are already strings.
-  const sig = payload.kind + '|' + payload.message + '|' + (payload.stack.split('\n')[1] || '');
+  // Dedup + cap (see MAX_REPORTS above).
+  const sig = [kind, seed, message, payload.stack.split('\n')[0]].join('|');
   if (seen.has(sig) || sentCount >= MAX_REPORTS) return;
   seen.add(sig);
   sentCount += 1;
