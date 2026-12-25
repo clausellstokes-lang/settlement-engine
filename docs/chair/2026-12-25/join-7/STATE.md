@@ -42,3 +42,9 @@ None yet.
 ## Sentences proposed to the chair
 
 None.
+
+## A slip, for the chair
+
+Three text searches of the join ran over all of tests/ and so read the nine closed files as well (one for the word sheetReader, one for the name of
+the Calamity switch, one for names of changed files, whose exclusion did not hold and which named six of the nine). They only looked for a match:
+nothing of the nine was printed, none was run and none was changed. Every later search takes git's list of files less the nine.
