@@ -63,6 +63,9 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 ## What is next
 
 The lanes of point 15 as each ends: economics-true, conflict-people, trait-choices, then search-words last; cures h and j; then the wording pass.
+Also named by the chair: chair-late right after chair-cures; import-cures ("IMPORT CURES END:"); what-changes and leaving-create once more; search-ideas and
+sample-words after search-words; words-registers at "WORDS REGISTERS END AGAIN:"; at the very end compendium-true and guide. After words-registers AND
+compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm run gen:site-search` once more.
 
 ## What is red and why
 
