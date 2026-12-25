@@ -10,7 +10,8 @@ import { townPrinted } from '../../domain/display/townPrinted.js';
  */
 
 /**
- * @typedef {{ added: string[], changed: string[], removed: string[], left: string[], warn: string[], rulers: Array<[string, string]>, prices: Array<[string, string]> }} Told
+ * @typedef {{ added: string[], changed: string[], removed: string[], left: string[], warn: string[], rulers: Array<[string, string]>, prices: Array<[string, string]>, follows?: import('./followsTold.js').Follows }} Told
+ *   `follows`: what moves on the people's cards, and the ties, places, powers and crises that move with them (followsTold.js), on the pages of a person, a tie, a conflict and a backing
  */
 
 /**
@@ -36,7 +37,7 @@ function pricesTold(before, after) {
 }
 
 /** Whether the column has a part to draw. @param {Told} told */
-const anyDrawn = (told) => [told.added, told.removed, told.left, told.warn, told.rulers, told.prices].some((l) => l.length > 0);
+export const anyDrawn = (told) => [told.added, told.removed, told.left, told.warn, told.rulers, told.prices, ...(told.follows ? [...Object.values(told.follows.cards), told.follows.parts] : [])].some((l) => l.length > 0);
 /** Whether anything changes at all; a page that changes is told by no list, for none could name every page. @param {Told} told */
 export const anyTold = (told) => told.changed.length > 0 || anyDrawn(told);
 
@@ -65,7 +66,9 @@ export default function WhatChanges({ told, alone = false }) {
   return (
     <div className="tp-changes">
       {told.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{told.warn.map((w) => <p key={w} className="tp-warning">{townPrinted(w)}</p>)}</div>}
+      {told.follows && [['added', W.added], ['changed', W.changed], ['removed', W.removed]].map(([how, label]) => <ToldPart key={how} label={label} lines={told.follows?.cards[/** @type {'added'} */ (how)]} data-town-cards={how} />)}
       {told.rulers.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-ruler-now={label} />)}
+      {told.follows?.parts.map((part) => <ToldPart key={part.id} label={part.label} lines={part.lines} data-town-follows={part.id} />)}
       <ToldPart label={W.alsoAdded} lines={kindLines(told.added)} data-town-also="added" />
       <ToldPart label={W.alsoRemoved} lines={kindLines(told.removed)} data-town-also="removed" />
       {told.prices.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-prices={label} />)}

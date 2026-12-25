@@ -6,6 +6,7 @@ import { removalStepOf } from '../../domain/townEdit/removalStep.js';
 import { deletePartQuestion } from '../../copy/townPages.js';
 import { summary } from './changeSummary.js';
 import { toldOf } from './WhatChanges.jsx';
+import { followsTold, saidOnce } from './followsTold.js';
 
 /**
  * townPages/useDeletePart.js: "DELETE" FOR THE PAGE OF ONE PART (REMOVING 1, (q) and (r)), behind the section every such page draws last:
@@ -42,8 +43,9 @@ export function useDeletePart({ saveId, address, name = '' }) {
     if (!ours.current) return;
     if (!done.ok) { drop(); setState({ yes: false, working: false, refused: { code: done.code, detail: done.detail }, told: null }); return; }
     const after = get().townEdit.steps[0].town.settlement;
+    const follows = followsTold(before, after);
     const itself = (/** @type {any} */ l) => l.op === 'remove' && l.cause === 'removed' && l.thing.id === step.id;
-    setState({ yes: true, working: false, refused: null, told: toldOf(done, itself, before, after, summary) });
+    setState({ yes: true, working: false, refused: null, told: { ...toldOf(saidOnce(done, follows), itself, before, after, summary), follows } });
   }, [step, drop, get, set, saveId]);
 
   const save = useCallback(async () => {

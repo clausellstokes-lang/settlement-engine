@@ -45,7 +45,7 @@
 [aria-checked="true"] .ek-dot { box-shadow: 0 0 0 1px var(--_ground); }
 
 /* THE FIELDS: the words' column at the dossier's own measure, and beside it the names found while one writes. */
-.ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 14rem); justify-content: space-between; gap: 2rem 3.5rem; padding-top: 2.125rem; } /* the gap holds the circle arrow */
+.ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 16rem); justify-content: space-between; gap: 2rem 3.5rem; padding-top: 2.125rem; } /* the gap holds the circle arrow */
 /* THE PAGE'S PARTS UNDER AND BESIDE THE WORDS (QUILLS 1): a name over each, as the adding pages have; the ready texts in the words' own
    face at the small size, a hairline between two of them */
 .ek-page__sub { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); margin: 0 0 0.5rem; }
@@ -56,15 +56,14 @@
 .ek-page #ek-kind, .ek-page #ek-kind + #ek-words { margin-top: 2.25rem; }
 .ek-page #ek-people .tp-line-edit { font-size: var(--lk-t3); }
 .ek-page__body .tp-key { font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 0.75rem; }
-.ek-page .ek-told { margin-top: 1.25rem; }
 .ek-page :is(#ek-people, #ek-kind, #ek-words, .ek-ready, .ek-delete) { scroll-margin-top: calc(var(--sf-header-h, 0px) + 9rem); }
-.ek-delete .tp-changes__head { margin-top: 1.25rem; }
 /* A NAME IN A FIELD THAT WILL BE A LINK wears the link's own thin line (nameMarks.js; lookLink.js holds the same form for the page) */
 ::highlight(ek-name) { text-decoration: underline 1px solid var(--_ink-secondary, currentcolor); text-underline-offset: 0.18em; }
 /* A NAME FOUND WHILE ONE WRITES (useHashNames.jsx): how, in one line under the words; the names at the top of the right column, over the ready
    texts, each group's word near its names. The column goes with the page, so the names stand in view beside whichever field is written in */
 .ek-page .ek-hint { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.75rem 0 0; max-width: none; }
-.ek-page__side { position: sticky; top: calc(var(--sf-header-h, 0px) + 9.5rem); align-self: start; }
+/* (what follows from the page's changes stands under them, as on the "Change" pages; a column taller than the window scrolls on its own) */
+.ek-page__side.tp-pick { align-self: start; max-height: calc(100vh - var(--_tp-stay) - 6rem); overflow-y: auto; }
 .ek-page .ek-found { margin: 0 0 1.75rem; }
 .ek-found__group { display: flex; flex-direction: column; align-items: flex-start; }
 .ek-found__group + .ek-found__group { margin-top: 0.625rem; }
@@ -105,7 +104,7 @@
 @container lkpage (max-width: 40rem) {
   .ek-tools__set { flex-basis: 100%; }
   .ek-page__body { grid-template-columns: minmax(0, 1fr); }
-  .ek-page__side { position: static; }
+  .ek-page__side.tp-pick { max-height: none; }
   .ek-field__words { padding-right: 2.75rem; }
   .ek-field__back { right: 0; }
 }
