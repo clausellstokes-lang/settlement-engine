@@ -23,7 +23,7 @@
  *      copyright line are fully inside the viewport;
  *   2. every route carries one footer row, shows only the band at scroll 0 and the
  *      whole footer at maximum scroll;
- *   3. the scroll-button stack (the owner's square arrow) and the Realm map shell end
+ *   3. the corner's one button ("Back to top") and the Realm map shell end
  *      above the band;
  *   4. keyboard: focus in main never lands under the band (WCAG 2.2 SC 2.4.11), and below
  *      1024 px a nearest-aligned scroll stops above the bottom bar; Tab to
@@ -279,20 +279,19 @@ test.describe('the landing: the dark band ends where the floating links band beg
     expect(end.footerBottom, 'at the end of the page the footer clears the bar').toBeLessThanOrEqual(end.barTop + EPS);
   });
 
-  test('the scroll-button stack sits above the footer', async ({ page }) => {
+  test('the corner\'s one button sits above the footer', async ({ page }) => {
     await freshPage(page);
     await page.setViewportSize({ width: 2000, height: 1093 });
     await page.goto('/home', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#closer', { state: 'attached' });
     await settleChrome(page);
     await scrollToY(page, 900);
-    const up = page.getByRole('button', { name: 'Scroll to top' });
-    const down = page.getByRole('button', { name: 'Scroll to bottom' });
-    await expect(up).toBeVisible();
-    await expect(down).toBeVisible();
+    // RE-AIMED (2026-12-25): the corner has one button, "Back to top"; the down arrow is gone. Was: the lower of the two.
+    const up = page.getByRole('button', { name: 'Back to top' });
+    await expect(up).toHaveCount(1);
     const f = await footerBox(page);
-    const downBox = await down.boundingBox();
-    expect(downBox.y + downBox.height, 'the down arrow clears the footer').toBeLessThanOrEqual(f.top + EPS);
+    const upBox = await up.boundingBox();
+    expect(upBox.y + upBox.height, 'the button clears the footer').toBeLessThanOrEqual(f.top + EPS);
   });
 });
 
