@@ -18,12 +18,19 @@ Library opens) in the made draft's place, with no change of address and nothing 
 - e2e/saved-on-create.spec.js: seven cases (saved, changed and seen in the Library and deleted there, the previews, unsaved
   notes, refused, signed out then saved, phone).
 
+## The named unit tests
+481 files that name what this lane touches, run here and (the files with a red) over the start commit e604dbd5. 107 of the
+start commit's reds stand here too, with the same messages; none of them is this lane's. Two were this lane's and are set to the
+new truth: the Guide's sentence in aboutCurrent, and the count of files /forge reaches in phoneChromeFloor.census. The 36 new
+cases are green (createSave, savedPlace, savedOnCreate, savedOnCreateReading, one more in freshSaveSharingPage).
+`npm run build` is green, the first page's size too. `verify:dist` is red in the engine and data bundles, the landing fixture and
+the sitemap, none of which this lane touches.
+
 ## Next
-1. The reds of the named unit tests compared with the start commit (running).
-2. The older browser files run to their end. 34 of them waited for the draft's "Saved to Library"; they now wait for the saved
-   page (e2e/support/savedOnCreate.js). Four measure the draft's own saved lines and hold the list's read back, the one state in
-   which those lines stay.
-3. tests/ui/savedOnCreateReading.test.jsx read green in a calm machine (one case of two timed out while the machine was full).
+The older browser files run to their end (running). 34 of them waited for the draft's "Saved to Library"; they now wait for the
+saved page (e2e/support/savedOnCreate.js). Four measure the draft's own saved lines and hold the list's read back, the one state
+in which those lines stay. Red so far: box-action-lines (three cases, red at the start commit too: the saved page's line "Change
+settlement"), bookmarks-one-spot (the short window, not yet compared).
 
 ## The Guide, for the chair's reading
 Changed, one sentence, in "Change a settlement" (src/components/HowToUse.jsx):
