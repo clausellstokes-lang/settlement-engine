@@ -22,7 +22,7 @@ import { AUTH, stubGalleryBackend } from './support/pageProof.js';
 const NARROW = ['/terms', '/privacy', '/refunds', '/about/what-this-is', '/about/guide', '/roadmap', '/first-hundred', '/founders',
   '/verify-email', '/dossier-success', '/no-such-page-here', '/compendium/institutions', '/compendium/economy', '/compendium/tier-thorp'];
 const WIDE = [['/create'], ['/create?mode=basic'], ['/create?mode=advanced'], ['/settlements', AUTH.paid], ['/pricing'],
-  ['/account', AUTH.paid], ['/compendium']];
+  ['/account', AUTH.paid], ['/compendium'], ['/search']];
 // RE-AIMED: the Compendium's front page prints a tile's name alone under its picture, its count gone (row 1252, 1a3e442201), and a name is not as wide as
 // its tile: its tiles' pictures are read with its words.
 const TILED = ['/compendium'];
