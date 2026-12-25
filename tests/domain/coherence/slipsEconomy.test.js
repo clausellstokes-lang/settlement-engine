@@ -96,6 +96,12 @@ describe('who makes what, and of what', () => {
     expect(where(({ cards }) => cards.filter((c) => c.outs.includes('Coin minting') && !c.via.some((h) => /mint/i.test(h))).map((c) => String(c.via)))).toEqual([]);
     expect(where(({ cards }) => cards.filter((c) => c.id === 'fuel' && c.outs.includes('Coal') && c.via.every((h) => /charcoal|collier/i.test(h))).map((c) => String(c.via)))).toEqual([]);
   });
+  test('neither the watch nor a garrison is hired out, and a worked-out mine feeds no smith', async () => {
+    const marks = await import('../../../src/domain/display/economicsCrisisMarks.js'); // an old commit has no reader of a service card's institutions: the record's own list stands there
+    const via = (/** @type {any} */ svc, /** @type {any} */ s) => (marks.serviceHousesOnCard ? marks.serviceHousesOnCard(svc, s) : list(svc.institutions));
+    expect(where(({ s }) => list(s.economicState.institutionalServices).filter((svc) => svc.label === 'Military Contracts').flatMap((svc) => via(svc, s)).filter((/** @type {string} */ h) => /watch|garrison/i.test(h)))).toEqual([]);
+    expect(where(({ s, cards }) => resourceGapLines(s).some((l) => l.impact === 'The mine is worked out.') && cards.filter((c) => c.via.includes('Mine') && c.via.length > 1).map((c) => c.id))).toEqual([]);
+  });
   test('the sea gives no freshwater fish', () => {
     expect(where(({ s, cards }) => !list(s.config.nearbyResources).includes('river_fish') && cards.filter((c) => c.outs.includes('Freshwater catch')).map((c) => c.id))).toEqual([]);
   });

@@ -89,7 +89,9 @@ describe('who makes what, and of what', () => {
     expect(lines).toEqual(['Wool is woven here, and there is no fulling mill for the cloth.']);
   });
   test('swords are hired from the company that hires them out, not from the watch', () => {
-    expect(serviceHousesOnCard({ label: 'Military Contracts', institutions: ['mercenary quarter', 'professional city watch'] })).toEqual(['mercenary quarter']);
+    expect(serviceHousesOnCard({ label: 'Military Contracts', institutions: ['mercenary quarter', 'professional city watch'] }, townOf())).toEqual(['mercenary quarter']);
+    // the record may file the watch alone, where the company that hires stands beside it
+    expect(serviceHousesOnCard({ label: 'Military Contracts', institutions: ['professional city watch'] }, townOf({ houses: ['Professional city watch', 'Hired blades'] }))).toEqual(['Hired blades']);
   });
   test('a charcoal burner beside worked-out seams burns wood', () => {
     const fuel = chainOf({ chainId: 'fuel', resource: 'Coal or peat deposits', resourceKey: 'coal_deposits', resourceDepleted: true, resourceActive: false, processingInstitutions: ['Charcoal burner'], outputs: ['Coal', 'Peat fuel'] });

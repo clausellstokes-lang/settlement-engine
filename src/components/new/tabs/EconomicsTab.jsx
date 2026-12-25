@@ -251,7 +251,7 @@ function LedgerService({ svc, town, offerAudience }) {
     <Entry className="lk-ledger-flow" name={printedName(svc.label)}
       particulars={svc.exportable ? <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span> : null}
       word={card.word || null} wordInk={supplyInkOf(card.word)}
-      lines={[{ label: 'Via', value: townPrinted(orderByName(serviceHousesOnCard(svc).map((h) => printedName(institutionHouseLabelShownIn(rosterName(town, h), /** @type {never} */ (town)))), (h) => h).join(', ')) },
+      lines={[{ label: 'Via', value: townPrinted(orderByName(serviceHousesOnCard(svc, town).map((h) => printedName(institutionHouseLabelShownIn(rosterName(town, h), /** @type {never} */ (town)))), (h) => h).join(', ')) },
         ...(outs.length > 0 ? [{ label: 'Outputs', value: orderByName(outs.slice(0, 3), (o) => o).join(', ') }] : [])]}>
       {card.mark && <p data-testid="flow-crisis-mark" className="lk-i">{card.mark}</p>}
     </Entry>

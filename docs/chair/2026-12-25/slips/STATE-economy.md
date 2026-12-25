@@ -49,11 +49,11 @@ New files:
 - 140: left. The page says that gems lie near and never that they are dug, and it says so of every ground nobody works. A line that nobody works them would be a new row.
 - 160: cured. Where none is brought in, the want is to find someone who brings it. priceLines.js.
 - 163, 193, 225, 242: cured. The powers around know what the ground is worth; that little of it stays is not said. The annex, economy, with outputInWords.js.
-- 174, 282: cured. The mine-master sells ore "when there is any to sell". A mine that is worked out is stopped for lack of ore. titleSecretsPresentations.js, supplyLack.js.
+- 174, 282: cured. The mine-master sells ore "when there is any to sell". A mine that is worked out is stopped for lack of ore, and no chain runs through it where somebody else does the work. titleSecretsPresentations.js, supplyLack.js, chainWorkers.js.
 - 191: cured. Where iron is in glut its carts are not late. priceLines.js.
 - 213: cured. "Not much care" is not said where a house for the sick stands. outsiderImpressions.js.
 - 219, 244: cured. The rule of 49; coin is struck at the mint. supplyLack.js, chainWorkers.js.
-- 220: cured. Swords are hired from the company that hires them out, not from the watch or the garrison. economicsCrisisMarks.js.
+- 220: cured. Swords are hired from those who hire them out, not from the watch or the garrison; where the record files only the watch, the company that stands here is named. economicsCrisisMarks.js.
 - 226: cured for the two cards of the number: each says its state, without a ground nobody there works. A chain that a place has only through a neighbour's institution still says no state: it is not run here. chainStateShown.js, chainWorkers.js.
 - 241: cured. Where only the fulling mill is lacking, the line says that and no more. validationOnPage.js.
 - 243: cured. The smelter's lines name no mine that sends it ore. institutionDescVariants.js, institutionalCatalog.js.

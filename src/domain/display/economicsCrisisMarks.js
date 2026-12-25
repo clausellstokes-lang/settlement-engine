@@ -40,7 +40,7 @@ export function serviceCardShown(town, svc) {
   const output = typeof svc?.output === 'string' ? [svc.output] : [];
   const named = mildestKind(crises.flatMap((crisis) => kindsOfNamed(town, crisis, output)));
   if (named) return marked(named);
-  const names = new Set(serviceHousesOnCard(svc).map((n) => n.toLowerCase()));
+  const names = new Set(serviceHousesOnCard(svc, town).map((n) => n.toLowerCase()));
   const houses = /** @type {Array<Record<string, unknown>>} */ (liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)))
     .filter((h) => typeof h?.name === 'string' && names.has(h.name.toLowerCase()));
   const say = housesSay(town, houses);
@@ -347,18 +347,23 @@ export function soldByInstitutions(patterns, town, options, stands = false) {
 export function serviceOutputsOnCard(svc, town, options = {}) {
   if (typeof svc?.output !== 'string' || !svc.output) return [];
   if (!town || magicalGoodOfferedHere(svc.output, town, options)) return [svc.output];
-  return soldByInstitutions(serviceHousesOnCard(svc), town, options);
+  return soldByInstitutions(serviceHousesOnCard(svc, town), town, options);
 }
 /** Who keeps the law and holds the walls: neither is for hire. */
-const NOT_FOR_HIRE = /city watch|garrison/i;
+const NOT_FOR_HIRE = /watch|garrison/i;
+/** Who hires out swords (`computeActiveChains.js`, the row of the same label: the card stands only beside one of them). */
+const FOR_HIRE = /mercenary quarter|free company hall|hireling hall|hired blades/i;
 /**
- * The institutions a service card names under `Via`: swords are hired from a company that hires them out, not from the watch or the garrison the record
- * files beside it. @param {{ label?: unknown, institutions?: unknown } | null | undefined} svc @returns {string[]}
+ * The institutions a service card names under `Via`: swords are hired from those who hire them out, though the record may file only the watch or the
+ * garrison. @param {{ label?: unknown, institutions?: unknown } | null | undefined} svc @param {unknown} town @returns {string[]}
  */
-export function serviceHousesOnCard(svc) {
+export function serviceHousesOnCard(svc, town) {
   const all = (Array.isArray(svc?.institutions) ? svc.institutions : []).map(String);
-  const forHire = svc?.label === 'Military Contracts' ? all.filter((name) => !NOT_FOR_HIRE.test(name)) : all;
-  return forHire.length > 0 ? forHire : all;
+  if (svc?.label !== 'Military Contracts') return all;
+  const kept = all.filter((name) => !NOT_FOR_HIRE.test(name));
+  const standing = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (town)).map((h) => String(h?.name ?? '')).filter((name) => FOR_HIRE.test(name) && !kept.some((k) => k.toLowerCase() === name.toLowerCase()));
+  const hired = [...kept, ...standing];
+  return hired.length > 0 ? hired : all;
 }
 import { magicalGoodOfferedHere } from './tradeListDisplay.js';
 import { servicesShownOf } from './townOffers.js';
