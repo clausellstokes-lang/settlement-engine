@@ -131,7 +131,7 @@ export const ELEMENT_GLOSS = Object.freeze({
     line({ id: 'GLOSS.first-landing.1', text: 'honours the water', needs: Object.freeze(['navigable']) }), line({ id: 'GLOSS.first-landing.2', text: 'gives thanks for the water', needs: Object.freeze(['navigable']) }),
     line({ id: 'GLOSS.first-landing.3', text: 'is held for those who travel by water', needs: Object.freeze(['navigable']) }),
   ]),
-  charter: Object.freeze([plain('GLOSS.charter.1', 'honours the old customs'), plain('GLOSS.charter.2', 'marks the customs people keep here'), plain('GLOSS.charter.3', 'remembers the old customs')]),
+  charter: Object.freeze([plain('GLOSS.charter.1', 'honours the old customs'), plain('GLOSS.charter.2', 'marks the customs of the place'), plain('GLOSS.charter.3', 'remembers the old customs')]),
   hearth: Object.freeze([plain('GLOSS.hearth.1', 'honours the hearth'), plain('GLOSS.hearth.2', 'blesses hearth and home'), plain('GLOSS.hearth.3', 'is held for home and family')]),
   harvest: Object.freeze([
     line({ id: 'GLOSS.harvest.1', text: 'gives thanks for the harvest', excludes: NOT_HUNGRY }),
