@@ -13,6 +13,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { deriveExportsFromChains } from '../../src/generators/computeActiveChains.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-village-36 -> r2r-village-104
@@ -35,6 +36,16 @@ const town = (seed) => {
 };
 /** @param {string} seed @returns {string[]} */
 const exportsOf = (seed) => town(seed).economicState.primaryExports || [];
+/**
+ * The list as the table's gate leaves it, asked of the town's own record. RE-AIMED 2026-12-25: what a place sells is settled afterwards by its account of
+ * goods (1a13ff4fbe), which sells only what is left over, so a gated sibling may leave later for want of a surplus (salted fish, flour): the pairs are
+ * read here, and the finished list is asked for the good that must be gone too. With the gate switched off this step lists the gone good.
+ * @param {string} seed @returns {string[]}
+ */
+const derivedFrom = (seed) => {
+  const { economicState: e, config: c, tier, institutions } = town(seed);
+  return deriveExportsFromChains(e.activeChains, c.nearbyResources, tier, c.tradeRouteAccess, c.stressTypes || [], {}, c.nearbyResourcesDepleted || [], institutions, null, e.foodSecurity.foodRecord);
+};
 /** @param {string} seed @returns {string[]} */
 const housesOf = (seed) => (town(seed).institutions || []).map((/** @type {any} */ i) => String(i.name));
 
@@ -52,13 +63,15 @@ const GONE = [
   ['r2r-hamlet-29', 'Flour and meal', 'Grain surplus'],               // only "Access to external mill"
   ['r2r-hamlet-27', 'Barrels and containers', 'Salted fish'],         // no cooper
   ['r2r-hamlet-49', 'Camel leather', 'Date harvest'],                 // camel herds, no tanner
-  ['r2s-succession_void-village-1', 'River craft', 'Salted fish'],    // no boatyard or shipyard
+  // RE-KEYED 2026-12-25 to the lowest that shows each: succession_void-village-1 -> 87 and famine-town-2 -> 17 (a boatyard and a shipyard stand in the old ones),
+  // r2r-city-31 -> 10 (no glass chain there now)
+  ['r2s-succession_void-village-87', 'River craft', 'Salted fish'],   // no boatyard or shipyard
   ['r2r-village-6', 'Dyed cloth', 'Raw wool'],                        // no dyer
   ['r2r-town-20', 'Toll income (transit)', 'Milled flour'],           // the entrepôt's toll, no house takes it
   ['r2r-town-44', 'Bows and crossbows', 'Milled flour'],              // "Craft guilds", no bowyer
   ['r2r-town-50', 'Arrows (sheaf)', 'Sacred wood'],
-  ['r2r-city-31', 'Glassware', 'Coal'],                               // no glassmaker (coal stays: ungated by design)
-  ['r2s-famine-town-2', 'Ocean-going vessels', 'River craft'],        // no shipyard
+  ['r2r-city-10', 'Glassware', 'Transit trade'],                      // no glassmaker
+  ['r2s-famine-town-17', 'Ocean-going vessels', 'River craft'],       // a River boatyard, no shipyard
   ['r2s-succession_void-town-0', 'Ship construction', 'Ship passage'],
   ['r2s-religious_conversion-city-1', 'Fine textiles', 'Transit trade'], // no weaver or tailor
   // D25 (the chair, 2026-11-15): the flats' twin name for the same salt; red at e6700483b, where it took Sea salt's place.
@@ -70,7 +83,9 @@ const GONE = [
   ['r2r-hamlet-44', 'Milled flour', 'Processed grain'],
 ];
 
-/** (seed, a good exported where a house that works it stands, that house) */
+/** (seed, a good exported where a house that works it stands, that house; `false`: the household keeps it all, so the finished list never sells it) */
+// RE-KEYED 2026-12-25 to the lowest that shows each: town-10 -> 21, city-1 -> 4, hamlet-2 -> 5. No hamlet of 200 sells tools of a part-time smith and no
+// place of 720 sells flour since the account of goods settles the lists (1a13ff4fbe): both are read where the gate stands
 const KEEP = [
   ['r2r-thorp-16', 'Toll revenue', 'the defended pass'],              // the pass is its toll's house (no toll house stands)
   ['r2r-town-14', 'Toll revenue', 'Customs house'],                   // a crossroads with a customs house
@@ -78,13 +93,13 @@ const KEEP = [
   ['r2r-hamlet-3', 'Sea salt', 'Salt works'],
   ['r2r-village-12', 'Pilgrim hospitality', "Travelers' inn"],
   ['r2r-village-104', 'Barrels and containers', 'Cooper'],
-  ['r2r-town-10', 'Bows and crossbows', 'Bowyers & fletchers (guild)'],
-  ['r2r-city-1', 'Glassware', 'Glassmakers'],
-  ['r2r-hamlet-2', 'Quality tools and weapons', 'Resident smith (part-time)'],
+  ['r2r-town-21', 'Bows and crossbows', 'Bowyers & fletchers (guild)'],
+  ['r2r-city-4', 'Glassware', 'Glassmakers'],
+  ['r2r-hamlet-5', 'Quality tools and weapons', 'Resident smith (part-time)', false],
   // RE-KEYED BY IDENTITY (TAIL-DEFECON-C-4, D33): this row kept a Maltster's "Flour and meal" (the 'mill' keyword read a
   // maltster as a mill); flour is ground by a GRAIN mill, so r2r-hamlet-44 is now a GONE row (above), and the claim moves
   // to r2r-village-27, whose Mill grinds it.
-  ['r2r-village-27', 'Flour and meal', 'Mill'],
+  ['r2r-village-27', 'Flour and meal', 'Mill', false],
   ['r2s-indebted-town-1', 'Dyed cloth', 'Dyer'],
 ];
 
@@ -93,23 +108,28 @@ describe('C1-E: a good is exported only where a house that digs, makes or works 
 
   test('GONE (every row): seed does not export the good no house works; it still exports its sibling', () => {
     expectNoSeedFailures(collectSeedFailures(GONE, ([seed, gone, still]) => {
-      const out = exportsOf(seed);
+      const out = derivedFrom(seed);
       expect(out, 'anchored: the list still exports').toContain(still);
       expectAbsentWithAnchor(out, gone, still, seed);
+      const sold = exportsOf(seed);
+      expect(sold.length, 'anchored: the finished list sells something').toBeGreaterThan(0);
+      expect(sold).not.toContain(gone); // anchored: the finished list is read, and is not empty
     }), 'GONE: no town exports a good no house of it works, and each still exports its sibling');
   }, 60000);
 
   test('KEEP (every row): seed exports the good where its house stands', () => {
-    expectNoSeedFailures(collectSeedFailures(KEEP, ([seed, good, house]) => {
+    expectNoSeedFailures(collectSeedFailures(KEEP, ([seed, good, house, sold = true]) => {
       if (house === 'the defended pass') expect(town(seed).config?.nearbyResources || [], 'anchored: the pass').toContain('defended_pass');
       else expect(housesOf(seed), 'anchored: the house stands').toContain(house);
-      expect(exportsOf(seed)).toContain(good);
+      expect(derivedFrom(seed)).toContain(good);
+      expect(exportsOf(seed).includes(/** @type {string} */ (good)), `${seed}: the finished list`).toBe(sold);
     }), 'KEEP: each town exports the good its standing house works');
   }, 60000);
 
-  test('coal and peat are ungated by design: coal still leaves r2r-city-31, which works no coal', () => {
-    expect(housesOf('r2r-city-31').some((n) => /coal|collier|mine/i.test(n)), 'anchored: no coal house').toBe(false);
-    expect(exportsOf('r2r-city-31')).toContain('Coal');
+  // RE-KEYED 2026-12-25: r2r-city-31 -> r2r-hamlet-15, the lowest place that sells coal and works none (no city of 120 does now)
+  test('coal and peat are ungated by design: coal still leaves r2r-hamlet-15, which works no coal', () => {
+    expect(housesOf('r2r-hamlet-15').some((n) => /coal|collier|mine/i.test(n)), 'anchored: no coal house').toBe(false);
+    expect(exportsOf('r2r-hamlet-15')).toContain('Coal');
   }, 60000);
 });
 
@@ -121,12 +141,14 @@ describe('C1-E: a good is exported only where a house that digs, makes or works 
  */
 const WATERBORNE = 'Waterborne freight services (cargo, pilotage)';
 const AIRSHIP = 'Airship freight services (cargo, mooring)';
-const AIR = ['r2r-metropolis-9', 'r2r-metropolis-44', 'r2s-occupied-metropolis-0'];
+// RE-KEYED 2026-12-25 to the lowest that show each: AIR r2r-metropolis-9 -> 12, 44 -> 34; WATER the barge company indebted-metropolis-1 -> mass_migration-metropolis-88
+// (none of 100 indebted ones), the boatyard mass_migration-metropolis-2 -> 21, the shipyard r2r-metropolis-21 -> 83
+const AIR = ['r2r-metropolis-12', 'r2r-metropolis-34', 'r2s-occupied-metropolis-0'];
 /** (seed, the water house beside the airship dock, the service's export) */
 const WATER = [
-  ['r2s-indebted-metropolis-1', 'Barge and river transport company', WATERBORNE],
-  ['r2s-mass_migration-metropolis-2', 'River boatyard', WATERBORNE],
-  ['r2r-metropolis-21', 'Shipyard', 'Maritime services (cargo, pilotage)'],
+  ['r2s-mass_migration-metropolis-88', 'Barge and river transport company', WATERBORNE],
+  ['r2s-mass_migration-metropolis-21', 'River boatyard', WATERBORNE],
+  ['r2r-metropolis-83', 'Shipyard', 'Maritime services (cargo, pilotage)'],
 ];
 
 describe('D19: the docks of an air dock are not waterborne', () => {

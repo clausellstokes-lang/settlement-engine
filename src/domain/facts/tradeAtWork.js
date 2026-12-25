@@ -98,7 +98,7 @@
  */
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
-import { housesOnSpentGround, housesShortOf, worksTheGround } from './houseInputAtHand.js';
+import { housesOnSpentGround, housesShortOf, ownGroundHeld, worksTheGround } from './houseInputAtHand.js';
 import { canonExports, canonImports } from '../canonicalAccessors.js';
 import { crisisOf } from './crisisKind.js';
 import { houseDependenceOf } from '../../data/crisisDependence.js'; // BAR8-SCENES (item 1a): the dependence table's own reader (the lazy table houseInputAtHand.js reads)
@@ -307,12 +307,12 @@ const rosterName = (inst) => String(/** @type {{ name?: unknown }} */ (inst)?.na
  * BAR8-SCENES (item 1a): IS THIS HOUSE AT WORK? Not marked short (the one fact, `housesShortOf`), not a house the siege
  * impairs (`impairedUnderSiege`), and (FAULTS-WATCH item 4 (a)) not a house the siege stops (`houseStoppedBySiege`). A house that wins
  * from the ground is not at work where every ground of its own is used up, though the place may have enough of what it gave and the house
- * bear no mark: the resources say the ground is used up, and no scene shows it busy.
+ * bear no mark: the resources say the ground is used up, and no scene shows it busy. One whose ground magic holds up whole is at work.
  * @param {object} record @param {unknown} house a row of the live roster @param {{ has: (name: string) => boolean }} short the houses marked short (`housesShortOf`)
  * @returns {boolean}
  */
 function houseAtWork(record, house, short) {
-  if (housesOnSpentGround(record).has(rosterName(house)) && worksTheGround(idOfHouse(/** @type {{ catalogId?: unknown, name?: unknown }} */ (house)))) return false;
+  if (housesOnSpentGround(record).has(rosterName(house)) && ownGroundHeld(record, /** @type {{ name?: unknown }} */ (house)) !== 'whole' && worksTheGround(idOfHouse(/** @type {{ catalogId?: unknown, name?: unknown }} */ (house)))) return false;
   return !short.has(rosterName(house)) && !impairedUnderSiege(record, house) && !houseStoppedBySiege(record, house);
 }
 

@@ -1,6 +1,6 @@
 # SLIPS POWER: the state of the lane
 
-Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b1; that lane is merged in at dbfc1785. The list is `power.md` beside this file (58 pairs).
+Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b1; that lane is merged in at dbfc1785 and again at d969a7d9. The list is `power.md` beside this file (58 pairs).
 
 ## What stands
 - ONE STATE OF THE SEAT: `src/domain/seat/seatState.js` (its share and the others', ahead, level or behind, who is at odds with it, whether people argue over who
@@ -53,6 +53,10 @@ Of the tests nearest to the files (some 600 files run by name against dbfc1785 a
   data's); this lane adds 366 bytes to the data's.
 - The spies' fence is green, its number as it was. Types, strict types and lint are green by the push hook.
 - The twelve settlements of the list were forged again on the merged tree, their pages printed and the place of each number read; Mossgate and Black Crag were read by their records and lines.
+
+- After the second merge (d969a7d9) six files met: both sides' words are kept in each, and the prose and its census were built anew. The folder `tests/domain/coherence`, the spies'
+  fence and the tests of the touched files were run again (77 files): ten cases are red, in `proseWiringCensus.walker` and `dossierProseManifest`, the same ten as on that lane alone.
+  The 330 births were compared with that lane again, field by field: nothing but words differs, and in four of them the waverer of a crisis.
 
 ## How to run the proof again
 - `npx vitest run tests/domain/coherence/slipsPower.test.js`: forty-two births, forty pairs, about 15 seconds. On the start commit 38 of the pairs are red; 79 and 267 have no

@@ -26,7 +26,7 @@ import { SUPPLY_GROUNDS, SUPPLY_RECIPES } from '../../data/supplyRecipes.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
 import { chainMagicallySustained } from '../magicReliance.js';
-import { WARES, WARE_OF_GOOD } from './goodsTownInputs.js';
+import { serving, WARES, WARE_OF_GOOD } from './goodsTownInputs.js';
 
 /**
  * @typedef {'stopped' | 'short' | 'bought'} SupplyState none is there; too little; it comes from outside
@@ -111,7 +111,11 @@ function lacksOf(account, grounds, id) {
 
   // What goes into the wares it makes.
   const inputs = made.map((w) => (account.inputs[w] || []).filter(({ any }) => !any.some((i) => won.includes(i))));
-  const makings = inputs.map((lines) => lines.map(({ parts }) => lackOf(parts))).filter((lines) => lines.length);
+  // Where an import was taken off, a ware it makes that the place has without it serves in its stead, if its recipe says so: a butcher has the game of his own woods.
+  const { barred, absent } = account.plan;
+  const served = (/** @type {Lack | null} */ lack) => !!lack && barred?.has(lack.ware) === true
+    && recipe.needs.map(waresOf).some((line) => line.includes(lack.ware) && line.some((w) => w !== lack.ware && made.includes(w) && !absent?.has(w)));
+  const makings = inputs.map((lines) => lines.map(({ parts }) => lackOf(parts)).map((lack) => (served(lack) ? null : lack))).filter((lines) => lines.length);
   const stops = makings.every((lines) => lines.some((lack) => lack?.state === 'stopped'));
   for (const lack of makings.flat()) keep(lack, stops);
 
@@ -124,7 +128,7 @@ function lacksOf(account, grounds, id) {
     const any = waresOf(line);
     if (!any.length || any.some((w) => intoMade.has(w) || made.includes(w) || won.includes(w))) continue;
     const own = asked.find((ask) => ask.any.some((w) => any.includes(w)) && ask.parts.some((part) => part.asked > NUM.nothing));
-    keep(own ? lackOf(own.parts) : lackOfAny(account, any), !intoMade.size);
+    keep(own ? lackOf(own.parts) : lackOfAny(account, [...serving(account.plan, any)]), !intoMade.size);
     beside.push(own ? { asks: own.parts.reduce((sum, part) => sum + part.asked, 0), from: fromOutside(own.parts) } : { asks: 0, from: Math.max(...any.map((w) => account.goods[w].from)) });
   }
 

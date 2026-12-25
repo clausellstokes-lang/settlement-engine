@@ -21,6 +21,7 @@ import {
   useMemo,
 } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { useStore } from '../../store/index.js';
+import { npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
 import { nameTakenLine } from '../edit/personNameRefusal.js'; // CUT-3: the one wording of a refused name
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { activeEdits } from '../../domain/pendingEdits.js';
@@ -67,10 +68,10 @@ function firstText(...values) {
   return null;
 }
 
-function entitySummary(entry) {
+function entitySummary(entry, settlement) {
   const raw = entry?.raw || {};
   if (entry?.type === 'npc') {
-    return firstText(raw.description, raw.structuralPosition, raw.title, raw.role)
+    return firstText(raw.description, npcOnImportsOf(settlement, { structuralPosition: raw.structuralPosition }).structuralPosition, raw.title, raw.role)
       || 'A named person in this settlement.';
   }
   if (entry?.type === 'faction') {
@@ -192,6 +193,7 @@ function EntityInspector({ readOnly = false }) {
   const mobile = useIsMobile();
   const focusedEntity = useStore(state => state.focusedEntity);
   const clearFocusedEntity = useStore(state => state.clearFocusedEntity);
+  const settlement = useStore(state => state.settlement);
   const { index, navigateToEntity } = useDossierEntities();
   const entry = focusedEntity?.id ? index?.resolve?.(focusedEntity.id) : null;
   const why = useMemo(() => recordedWhy(entry), [entry]);
@@ -300,7 +302,7 @@ function EntityInspector({ readOnly = false }) {
             Story and state
           </h3>
           <p style={{ margin: 0, color: swatch.inkMag2, fontSize: FS.sm, lineHeight: 1.55 }}>
-            {entitySummary(entry)}
+            {entitySummary(entry, settlement)}
           </p>
         </section>
 

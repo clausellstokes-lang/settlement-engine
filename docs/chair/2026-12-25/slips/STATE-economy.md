@@ -2,7 +2,7 @@
 
 Lane: lane/slips-economy-2026-12-25, cut from lane/join-7-2026-12-25 at 83a364e4.
 The work: the 74 pairs of docs/chair/2026-12-25/slips/economy.md. No pull request, by the order.
-The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. The last run stands on that one.
+The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. A second round followed, on dbfc1785, d969a7d9 and 8bc7919b (below); the last run stands on that one.
 
 ## What stands
 An answer to each of the 74 numbers, below: cured, or left with its reason (13, 92, 140, 271, and a part of 60 and of 226). No draw was added, moved or taken away: the same seed gives the same people, institutions,
@@ -53,7 +53,7 @@ New files:
 - 163, 193, 225, 242: cured. The powers around know what the ground is worth; that little of it stays is not said. The annex, economy, with outputInWords.js.
 - 174, 282: cured. The mine-master sells ore "when there is any to sell". A mine that is worked out is stopped for lack of ore, and no chain runs through it where somebody else does the work. titleSecretsPresentations.js, supplyLack.js, chainWorkers.js.
 - 191: cured. Where iron is in glut its carts are not late. priceLines.js.
-- 213: cured. "Not much care" is not said where a house for the sick stands. outsiderImpressions.js.
+- 213: cured in the second round: a line of ill care for the sick is told only where the page's own "Healing capacity" falls short. dailyLife.js.
 - 219, 244: cured. The rule of 49; coin is struck at the mint. supplyLack.js, chainWorkers.js.
 - 220: cured. Swords are hired from those who hire them out, not from the watch or the garrison; where the record files only the watch, the company that stands here is named. economicsCrisisMarks.js.
 - 226: cured for the two cards of the number: each says its state, without a ground nobody there works. A chain that a place has only through a neighbour's institution still says no state: it is not run here. The counts over the cards still leave out such a chain, and one that is "Magically sustained": each says so on its own card, and a count of its own would be a new part. chainStateShown.js, chainWorkers.js.
@@ -69,6 +69,39 @@ New files:
 - 288: cured. A reason that belongs to another ware of the shop is not laid on this one. priceReasons.js.
 - 290: cured. The medicines are sold off, to no house that is lacking. titleSecretsPresentations.js.
 - 297: cured. Where the seams are worked out the charcoal burner makes charcoal. chainWorkers.js.
+
+## Second round
+Asked by the chair after two readers had read the lane. The joined copy is merged in first, at dbfc1785, again at
+d969a7d9, and a last time at 8bc7919b, with the list of who rules in.
+1. Cured. A ware whose noun is counted has too few of it. The number stands beside the noun (wareNames.js, wareIsCounted); wareNames.test.js walks every ware.
+2. Cured. One reader says how much of a worked-out ground magic gives back (magicReliance.js, groundHeldByMagic): the account of goods asks it, and so does
+   the one reader of what a mine, a quarry or a peat cutter lacks (houseInputAtHand.js, diggingLackOf). Held whole: the chain is "Magically sustained" and
+   the institution bears no mark. A part: the institution is short, and so is a chain that nobody else works in full. No magic: stopped, as before.
+   The institution's card, its services, the prices, the resources, the exports, the scene and daily life read the same. On the way:
+   - all that a mine or a quarry sells bears its mark, not only what the tables call dependent (crisisStoppedRow.js);
+   - a stopped quarry sends no stone out (tradeListDisplay.js, one row of the makers of a good);
+   - a peat cutter is short of peat, and no longer of reeds.
+   A chain where somebody else works in full (a smithy beside the mine) still says "Running", over the note that magic makes up a part.
+3. Cured. The line is told where the page's own word for healing is strained or worse; where it is adequate, the next kind of impression is told, by the
+   same pick. The lines themselves are as they were before this lane.
+4. Cured. An entry that is itself a good asks the imports about its own ware: "from outside" where an import names it, "Needs leather from outside" where one
+   names what it is made of, "There is too little of it" where none does. What an entry is, is read by one leaf (supply/waresSold.js), which the price reads too.
+5. Done. chainsOnPage.test.js holds a list of the six chains that may be without a card, each with its reason, and asks nothing of the function under test.
+6. Done. The scene and the page have one reader now, and the test leaves nothing out.
+No draw moved and no stored field differs: 96 births with strong magic on worked-out ground are the same, field for field, before and after.
+vite.config.js: waresSold.js is pinned beside goodsTownInputs.js, which it reads; without it the built site did not start.
+tests/domain/dailyLifeOutsiderUnspokenRecent.test.js is set to the new truth of point 3: its own reckoning admits the healing lines only where the page's word falls short.
+factLayers.js: tradeAtWork and importsAsPrinted now declare that they read the law's marker (_config).
+Red at the end of this round. 221 test files that read what the round touched, and 18 files of closed lists, were run on the lane and on the joined copy at
+d969a7d9: what is red here is red there, with the same message, so the round adds no red and moves no closed list. By name:
+- tests/lint: presumptionClasses, presumedThings, samenessHideable, stablePickIds, proseComposed, proseCorpusBytes, proseWiringCensus, factLayers (READERS alone);
+- tests/generators: tollNamePrintedEverywhere, selfVouchReceipt; tests/components: bar3ServicesRows, dailyLifePageEight; tests/pdf: tailExportsPdf2Batch2;
+- tests/property: generatorGoldenMaster, espionageDormancyFence; tests/ui: safetyReaderBytes;
+- tests/architecture/engineWorkerDomFree: it takes the word "document" in historyBesideItself.js for the browser's own.
+After the last merge the tests that came in with it, those of the coherence, display, facts, daily life and architecture folders, and the closed lists were run on
+the lane, 274 files, and each red file on the joined copy at 8bc7919b: the same names are red there, with the same messages. Four came in with that copy:
+tests/architecture/powerKindNameReads, tests/generators/tailNarrativeRows, tests/generators/troubleHooksPools, tests/domain/display/historyBesideItself.
+The build is made and the built site starts. The rider fence is green, and its number has not moved.
 
 ## Every new sentence, letter for letter (straight marks here, curly on the page)
 Where it stands is in brackets.
@@ -109,7 +142,7 @@ Where it stands is in brackets.
 35. "Carts of iron keep coming, and there is more of it here than anyone will buy. The carters want their pay all the same." [priceLines.js]
 36. "Keep {house} going until trade picks up, and put something by." [wantOnPrices.js]
 37. "Find someone who will bring {good} here, and buy it in bulk." [wantOnPrices.js]
-38. "Too little {ware} here." [priceReasons.js]
+38. "Too little {ware} here." and, for a noun that is counted, "Too few {ware} here." [priceReasons.js]
 39. "Food costs more here." [priceReasons.js]
 40. The three drink lines and the rough stone and plain plates lines of institutionServices.js, without "Cheap.", "cheap" and "cheaply", and nothing added.
 41. "Wool is woven here, and there is no fulling mill for the cloth." [validationOnPage.js]

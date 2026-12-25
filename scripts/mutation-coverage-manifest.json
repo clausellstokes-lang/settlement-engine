@@ -4711,6 +4711,10 @@
       "kind": "rationale",
       "rationale": "Introduced by TAIL-HOUSES-4 batch 7 (the chair's H18 (i)), commit e45e08b0. It pins two governing houses' texts on census towns: City administration's three texts no longer say \"less formally constituted than a council\" where a council, senate or assembly governs, and claim the house's own trade instead; Lord's appointee reads \"One of the lord's choosing\" not \"A man of the lord's choosing\" where the appointee is a woman; true siblings still print (KEEP). The commit records 11 red pairs at the base and 2 keep; a sweep plant would re-plant the same cure-revert the commit already describes."
     },
+    "tests/generators/pluralEventVerb.test.js": {
+      "kind": "rationale",
+      "rationale": "Introduced 2026-12-25 (old reds, forge-2). It pins shapingEvent.js :: isOrAre and the forge's lines that put a verb after an event's name. Executed: with isOrAre answering 'is' for every name the test reds on the rule and on both births; the pair reads plural names against singular ones, so a rule that always says 'are' reds too."
+    },
     "tests/generators/tailNarrativeRows.test.js": {
       "kind": "rationale",
       "rationale": "Introduced by TAIL-NARRATIVE batch 1, commit b5248130. It pins narrativeText.js (PRESSURE_SENTENCES, POLITICAL_FLAVOR, famineFoodIsPower) and narrativeGenerator.js :: genPressureDetail's roster flags (hasWarehouse, hasCivicHall, hasForce, millExports) on census towns: the flagged sentence no longer prints and its slot says what the town bears, true siblings still print; later describes (B2 to B4) add the origin row and political-flavour arms. For batch 1 the commit records 22 pairs red at base, 9 keeps green, and an executed plant that reds the keeps; a sweep plant would re-plant the same cure-revert the commit already describes."
