@@ -10,6 +10,9 @@ import { goodsAccountOf, goodsBalanceOf, workGoods } from '../../../src/domain/s
 import { goodsPlanOf, goodsTownOf, namesOnly, struckLines, WARES } from '../../../src/domain/supply/goodsTownInputs.js';
 import { PRICE_STEPS } from '../../../src/domain/display/priceWords.js';
 import { tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
+import { waresPassHere, chainsOnPage } from '../../../src/domain/display/chainsOnPage.js';
+import { projectShareVeil, writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
+import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
@@ -128,6 +131,20 @@ describe('down the whole line', () => {
     expect(after.goods.tools.made).toBeCloseTo(0, 6);
     expect(after.goods.tools.brought).toBeCloseTo(before.goods.tools.brought, 6);
     expect(after.goods.tools.price).toBeGreaterThan(before.goods.tools.price);
+  });
+  it('nothing begins to pass at a removal: what a maker here worked it into stays made here, for the maker and for the players', () => {
+    const served = (s) => projectShareVeil(toPublicSafe(s), writeShareVeil({}, []));
+    const told = (s, audience) => { const lists = tradeListsAsPrinted(s, { audience }); return { ...lists, passes: chainsOnPage(s).filter((c) => c.passes).map((c) => c.chainId), any: waresPassHere(s) }; };
+    for (const [label, ware] of [['Grapes and must', 'Wine'], ['Precious metals', 'Fine metalwork and jewelry']]) {
+      expect(told(city, 'owner').exports, `${ware} is made here of what is brought in: the ground of the test`).toContain(ware);
+      const without = cut(city, label);
+      expect(without.economicState.primaryImports).not.toContain(label); // anchored: `cut` found the label on that same list
+      for (const [was, now, audience] of [[city, without, 'owner'], [served(city), served(without), 'player']]) {
+        const [before, after] = [told(was, audience), told(now, audience)];
+        for (const list of ['exports', 'imports', 'needed', 'local', 'passes']) expect(after[list].filter((row) => !before[list].includes(row)), `${label}, ${audience}, ${list}`).toEqual([]);
+        expect(after.any).toBe(before.any);
+      }
+    }
   });
   it('whatever is taken off, no line joins anywhere, and put back it gives the settlement as it was', () => {
     for (const s of [village, town, city, besieged]) {

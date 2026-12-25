@@ -253,7 +253,7 @@ describe('what follows on other pages', () => {
     }
   }, 120_000);
   it('the Compendium and the Guide say it', () => {
-    expect(EXPORTS_IMPORTS[1]).toContain('imports are what it lacks and brings in.');
+    expect(EXPORTS_IMPORTS[1]).toContain('Imports are what it lacks and must bring in.'); // compendium-true's words of the same thing, since goods do pass through too
     expect(GOODS_AND_SERVICES[1][1]).toBe('A crisis can change what there is and what people ask for. An export you take off is no longer sold.');
     expect(readFileSync('src/components/HowToUse.jsx', 'utf8')).toContain('<p>Take off an import, and what is made from it costs three times as much or is not sold, unless it can be had another way.</p>');
   });

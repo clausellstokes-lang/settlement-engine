@@ -864,7 +864,7 @@ function halfWayDeniedHere(settlement, good) {
 }
 import { halfWayGoodsDenied } from '../facts/halfWayGoods.js';
 import { chainCarrierOf } from '../facts/chainCarrier.js';
-import { makersGoodsOf, passingTradeOf } from '../facts/passingHere.js';
+import { makersGoodsOf, passingTradeOf, struckFrom } from '../facts/passingHere.js';
 
 /**
  * THE HOUSES WHOSE TRADE IS NO ONE CHAIN'S (W2-C-LEAVES-6 item 6; the chair's ruling of 2026-11-13 23:40 UTC on the first
@@ -1288,12 +1288,17 @@ export function chainStandingOf(chain, settlement) {
   const wants = [RESOURCE_LABELS.get(key) ?? '', ...(Array.isArray(ground?.commodities) ? ground.commodities.map((x) => String(x).replace(/_/g, ' ')) : [])].filter(Boolean);
   return arriving.some((imp) => wants.some((want) => needMetBy(want, imp))) ? 'bought' : 'off';
 }
-/** Whether a maker here works goods that are brought in into this chain's ware (`passingTrade.js :: from`). @param {string} id @param {unknown} settlement */
+/**
+ * Whether a maker here works goods that are brought in into this chain's ware (`passingTrade.js :: from`). NOTHING BEGINS TO PASS AT A REMOVAL (the chair, on
+ * the owner's word): goods the maker of the settlement took off the imports count here as if they still came, so the ware stays one that is made here, short
+ * or stopped, and is never told as passing in its place. @param {string} id @param {unknown} settlement
+ */
 function madeOfGoodsBroughtIn(id, settlement) {
   const from = PASSING_TRADE[id]?.from;
   if (!from || !liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).some((inst) => from.by.some((name) => institutionMatchesProcessor(inst, name)))) return false;
-  const imports = /** @type {{ economicState?: { primaryImports?: unknown } | null } | null | undefined} */ (settlement)?.economicState?.primaryImports;
-  return Array.isArray(imports) && imports.some((x) => from.goods.some((good) => fold(good) === fold(x) || fold(good) === fold(tradeMarkOf(String(x)).label)));
+  const s = /** @type {{ economicState?: { primaryImports?: unknown } | null, config?: { customTradeGoods?: unknown } | null } | null | undefined} */ (settlement);
+  const imports = [...(Array.isArray(s?.economicState?.primaryImports) ? s.economicState.primaryImports : []), ...struckFrom(s?.config?.customTradeGoods, 'imports')];
+  return imports.some((x) => from.goods.some((good) => fold(good) === fold(x) || fold(good) === fold(tradeMarkOf(String(x)).label)));
 }
 /**
  * The wares that only pass through on this chain's account: those another chain at work here makes are left out, since a ware made here
