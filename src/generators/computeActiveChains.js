@@ -226,6 +226,8 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
   });
 
   const activeChains = [];
+  /** The chains of a ware that does not pass and has no ground here: they lack no workshop's feed, so they ask for no import. @type {Set<object>} */
+  const atRest = new Set();
 
   Object.entries(SUPPLY_CHAIN_NEEDS).forEach(([needKey, need]) => {
     need.chains.forEach(chain => {
@@ -393,6 +395,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
         substituteActive,
         resourceDepleted: primaryCondition === 'depleted',
       });
+      if (wareOfNoGround && !passes) atRest.add(activeChains[activeChains.length - 1]);
     });
   });
 
@@ -500,7 +503,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
 
   activeChains.forEach(chain => {
     const upstream = chain.upstreamChains || [];
-    if (upstream.length === 0) return;
+    if (upstream.length === 0 || atRest.has(chain)) return;
 
     const missingUpstream = upstream.filter(uid => !activeChainIds.has(uid));
     const impairedUpstream = upstream.filter(uid => {
@@ -531,7 +534,7 @@ export function computeActiveChains(institutions = [], resources = [], tier = 'v
   // (needed because first pass may not process chains in dependency order)
   activeChains.forEach(chain => {
     const upstream = chain.upstreamChains || [];
-    if (upstream.length === 0) return;
+    if (upstream.length === 0 || atRest.has(chain)) return;
     if (chain.status === 'vulnerable' || chain.status === 'impaired') return; // already downgraded
     const impairedUpstream = upstream.filter(uid => {
       const up = activeChains.find(c => c.chainId === uid);
