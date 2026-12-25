@@ -17,8 +17,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { keepSameAddress } from './sameAddress.js';
 
-/** What marks ONE entry for its own keeper (NotesLeaveGuard.jsx, EditingPage.jsx, useTownPlace.js): never carried into the next entry. */
-const ONE_ENTRY = ['notesUnsaved', 'editKitPage', 'depth', 'townPlace'];
+/** What marks ONE entry for its own keeper (NotesLeaveGuard.jsx, EditingPage.jsx, useTownPlace.js, lib/pagePlace.js): never carried into the next entry. */
+const ONE_ENTRY = ['notesUnsaved', 'editKitPage', 'depth', 'townPlace', 'pagePlace'];
 
 const stateNow = () => (typeof window === 'undefined' ? null : window.history.state);
 const pathNow = () => (typeof window === 'undefined' ? '' : window.location.pathname);

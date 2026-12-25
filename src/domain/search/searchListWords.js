@@ -78,7 +78,7 @@ export const SEARCH_LIST_GROUPS = Object.freeze([
   row(['prison', 'jail', 'gaol', 'dungeon cell', 'prisoner', 'prisoners', 'lockup', 'jailer', 'prison break', 'jailbreak'], ['Large prison', 'Small prison and stocks', 'Massive prison', 'Court buildings']),
   row(['court', 'judge', 'lawyer', 'justice', 'courtroom', 'magistrate', 'lawsuit', 'verdict', 'advocate'], ['Courthouse', 'Courthouses', 'Court buildings', 'Legal services', 'Law & order']),
   row(['execution', 'gallows', 'hangman', 'executioner', 'pillory'], ['Small prison and stocks', 'Large prison', 'Courthouse', 'Law & order']),
-  row(['police', 'guards', 'guard', 'watchman', 'watchmen', 'sheriff', 'constable', 'patrol', 'city guard', 'town guard', 'guardsman'], ['Town watch', 'Professional city watch', 'Village watch', 'Citizen militia', 'Law & order', 'Safety']),
+  row(['police', 'cop', 'cops', 'guards', 'guard', 'watchman', 'watchmen', 'sheriff', 'constable', 'patrol', 'city guard', 'town guard', 'guardsman'], ['Town watch', 'Professional city watch', 'Village watch', 'Citizen militia', 'Law & order', 'Safety']),
   row(['soldier', 'soldiers', 'army', 'troops', 'infantry', 'conscript', 'recruits'], ['Garrison', 'Garrisons', 'Barracks', 'Citizen militia', 'Household levy', 'Military']),
   row(['mercenary', 'mercenaries', 'sellsword', 'sellswords', 'bodyguard', 'bodyguards', 'hired swords', 'hired muscle'], ['Hired blades', 'Free company hall', 'Mercenary quarter', 'Veteran\'s lodge']),
   row(['watchtower', 'lookout', 'border patrol', 'ranger', 'rangers'], ['Warden\'s lodge', 'Village watch', 'City walls and gates', 'Frontier outpost']),
