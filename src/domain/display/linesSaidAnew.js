@@ -76,7 +76,7 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
 ]));
 
-const HINT = /outvote them|vote together|only one named here|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|nothing threatens|is never caught makes/;
+const HINT = /nothing threatens|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|outvote them|vote together|only one named here/;
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
 export function lineSaidAnew(line) {

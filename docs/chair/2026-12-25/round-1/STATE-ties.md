@@ -99,8 +99,9 @@ src/domain/crisis/crisisCast.js:
 - npx vitest run tests/domain/coherence/round1Ties.test.js tests/domain/coherence/round1TiesWants.test.js tests/domain/people
 - npx vitest run tests/domain/coherence/round2Ties.test.js tests/domain/coherence/round2TiesWants.test.js tests/domain/institutions/ownRoute.test.js
 - The sweeps are red on the start commit. The rules stand once, in tests/helpers/round1TieRules.js and round1WantRules.js; the settlements in tests/helpers/round1Ties.js.
-- Read last on the tree with the joined copy at 5a4a0a8f in: both sweeps, the named tests of every file touched, tests/domain/coherence, tests/lint, tests/architecture,
-  tests/data and tests/copy but for the nine closed files, the spies' fence, both type gates, lint, the build and the boot smoke.
+- Read on the tree with the joined copy at 5a4a0a8f in: both sweeps of round 1, the named tests of every file touched, tests/lint, tests/architecture, tests/data and tests/copy
+  but for the nine closed files. Read again with 666032f1 in, after the class of round 2: the four sweeps, tests/domain/townEdit, tests/domain/coherence and tests/domain/people, the
+  named tests of the files that class touched, the spies' fence, both type gates, lint, the build and the boot smoke.
 
 ## What is next
 

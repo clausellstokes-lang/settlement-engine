@@ -216,7 +216,7 @@ function tiesThatFit(s, f, facts, narrated) {
     const by = key === 'mentor_legacy' || key === 'elder_counsel' ? yearsBetween(from, to) ?? 0 : 0;
     const turned = Math.abs(by) >= (key === 'elder_counsel' ? 1 : 4) ? (by < 0 ? REVERSED_TIE : 0) : stored - tieIndexOf(stored);
     const [r, t] = kind.desc.ends(from, to, turned);
-    const rowBears = (/** @type {any} */ row) => typeof row?.twin === 'function' || !((row?.votes && votersOf(row, r, t).some((c) => f.castsVote(c) === false || c.category === 'criminal')) || (row?.asks === 'purse' && f.holdsPurse(r) === false));
+    const rowBears = (/** @type {Rec | undefined} */ row) => typeof row?.twin === 'function' || !((row?.votes && votersOf(row, r, t).some((c) => f.castsVote(c) === false || c.category === 'criminal')) || (row?.asks === 'purse' && f.holdsPurse(r) === false));
     const bears = (/** @type {number} */ i) => (!TIE_LINE_ASKS[key]?.[i] || TIE_LINE_ASKS[key][i](r, t, f)) && [kind.desc, kind.tension].every(({ lines }) => rowBears(lines[i % lines.length]));
     const fresh = (/** @type {number} */ i) => !toldAt(from, `${key}:${i}`) && !toldAt(to, `${key}:${i}`);
     let index = at;
