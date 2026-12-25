@@ -180,7 +180,7 @@ describe('a view on the wash', () => {
         const w = wrapperOf(container);
         expect([...w.classList]).toEqual(['parchment-bg', 'page-painted', 'scrim-calm', 'page-wash']);
         expect(w.getAttribute('data-wash')).toBe(wash);
-        expect(w.getAttribute('data-sheet')).toBe('working'); // one paper for every page (the owner, 2026-12-25)
+        expect(w.getAttribute('data-sheet')).toBe('working'); // every page on the one wide paper (the owner, 2026-12-25)
         // The painting itself is today's (the wash veils it; it never changes which).
         expect(w.style.getPropertyValue('--page-bg')).toMatch(/create|none/);
         for (const p of PADS) expect(mainOf(container).style[p], p).toBe('');

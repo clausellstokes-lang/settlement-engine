@@ -29,7 +29,7 @@ export default function PrivacyPage() {
       title="Privacy policy"
       subtitle="What SettlementForge keeps about you and why, what it leaves out, and how you change or end it."
     >
-      <LegalSection heading="Your account and your work" id="privacy-collect">
+      <LegalSection heading="Your account and your work" short="Account and work" id="privacy-collect">
         <LegalP>
           We collect little, on purpose, and we tell you what. If you create an account, we keep:
         </LegalP>
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="How you use the site" id="privacy-usage">
+      <LegalSection heading="How you use the site" short="Usage" id="privacy-usage">
         <LegalP>
           We record which features are used and where people get stuck. That includes which pages you open and
           for how many seconds each is in sight, how long a step takes, and whether it works. Each such record is a usage event;
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="What you can turn on and off" id="privacy-consent">
+      <LegalSection heading="What you can turn on and off" short="Your choices" id="privacy-consent">
         <LegalP>
           Three switches on your <LegalLink href="/account">Account page</LegalLink>, under “Data and privacy”,
           control these events and our research. You can change them whenever you like, once you are signed in.
@@ -164,14 +164,14 @@ export default function PrivacyPage() {
         )}
       </LegalSection>
 
-      <LegalSection heading="What usage and research leave out, and what we do not sell" id="privacy-never">
+      <LegalSection heading="What usage and research leave out, and what we do not sell" short="What stays out" id="privacy-never">
         <LegalP>
           Usage events and research never include your private campaign text, your NPCs’ secrets, your personal
           notes or your private messages. We do not sell your personal data.
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="What goes to an AI" id="privacy-ai">
+      <LegalSection heading="What goes to an AI" short="AI" id="privacy-ai">
         <LegalP>
           When you use an AI feature, such as narration, the content it works on goes to the AI provider that
           writes the result: Anthropic or OpenAI. If the first of them does not answer, the other is asked, so
@@ -182,7 +182,7 @@ export default function PrivacyPage() {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Who else handles your data" id="privacy-services">
+      <LegalSection heading="Who else handles your data" short="Other companies" id="privacy-services">
         <LegalP>
           Other companies do some of the work:
         </LegalP>
@@ -279,7 +279,7 @@ export default function PrivacyPage() {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Cookies and your browser" id="privacy-cookies">
+      <LegalSection heading="Cookies and your browser" short="Cookies" id="privacy-cookies">
         <LegalP>
           Our analytics use no cookies. The site keeps these in your browser:
         </LegalP>
@@ -297,7 +297,7 @@ export default function PrivacyPage() {
         ]} />
       </LegalSection>
 
-      <LegalSection heading="Exporting and deleting your data" id="privacy-export">
+      <LegalSection heading="Exporting and deleting your data" short="Exporting and deleting" id="privacy-export">
         <LegalP>
           You can export your saved work on your <LegalLink href="/account">Account page</LegalLink>, under
           “Data and privacy”. The export also holds the Chronicle of each settlement, our messages to you with
@@ -351,7 +351,7 @@ export default function PrivacyPage() {
         ]} />
       </LegalSection>
 
-      <LegalSection heading="If a paid plan ends" id="privacy-lapse">
+      <LegalSection heading="If a paid plan ends" short="When plans end" id="privacy-lapse">
         <LegalP>
           Every settlement you have saved is then frozen, and you can reactivate up to {FREE_SAVE_LIMIT} of
           them. The rest are kept for {RETENTION_MONTHS} months: export them in that time, or subscribe again to
