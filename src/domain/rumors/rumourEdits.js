@@ -201,7 +201,7 @@ export function debtTruthOf(ties, a, b, line = '') {
   if (back) {
     const names = { person: a, other: b };
     const held = heldByTie(back);
-    if (held === 'secret' || held === 'hold') return { kind: 'false', so: `so.debt.back-${held}`, names };
+    if (held !== 'money' && held !== 'favour') return { kind: 'false', so: `so.debt.back-${held}`, names };
     const favour = held === 'favour' ? '-favour' : '';
     if (NAMES_THE_DEBTOR.has(line)) return { kind: 'false', so: `so.debt.is-owed${favour}`, names };
     if (line === NAMES_NO_SIDE) return { kind: 'true', so: `so.debt.between${favour}`, names };
