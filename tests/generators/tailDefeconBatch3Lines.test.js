@@ -70,7 +70,8 @@ const LIVE = {
 const KEEP = [
   ['B07361', 'r2r-town-15', 'Fish & Preserved Produce :: Fish is sold here, fresh or preserved.'],
   ['B07356', 'r2r-thorp-43', 'Fish & Maritime Produce :: Catch landed here and sold fresh or preserved.'],
-  ['B07355', 'r2r-thorp-22', 'Fish & Maritime Produce :: Catch landed and sold fresh or preserved. Much of the salt fish goes to other settlements in the region.'],
+  // RE-KEYED 2026-12-25 (the lanes joined): was r2r-thorp-22, which sends no salt fish out now, nor does a thorp of 200; the lowest village that does
+  ['B07355', 'r2r-village-13', 'Fish & Preserved Produce :: Catch landed and sold fresh or preserved. Much of the salt fish goes to other settlements in the region.'],
   ['18655', 'r2r-village-4', 'Stone Quarrying :: Local quarry provides dressed stone to builders nearby'],
   ['07231', 'r2r-town-13', 'Entrepôt Trade :: Duties and warehouse fees on goods passing through the crossroads, and the profit on those sold on.'],
   ['11808', 'r2r-metropolis-10', 'International Commerce :: Fees for licences, changing money, and finding buyers, all from trade with other lands.'],
