@@ -94,7 +94,7 @@ const cutOff = (plan) => plan.open <= 0 || plan.offRoad === true || plan.crises.
  * open, or where a crisis leaves more hands than work, the same of what nothing brings any more (goodsAccount.js :: cut): what the road brings is at
  * worst dear, and what nobody can work with is dear however few ask for it. Where only a poor road leads, or the sea in a siege, also of a good that
  * the price doesn't count, or nothing in it would say what is short. So little that an institution is stopped for want of it is nothing.
- * The ware is named as the mark of the institution names it, where one of the line stands there.
+ * `why`: the root of what is short, or the ware itself where the mark of the institution names it.
  * @param {GoodsAccount} account @param {string[][]} lines @param {boolean} idle more hands than work @param {ReadonlyArray<string>} lacks the wares its institution lacks
  * @param {Record<string, number>} [parts] the goods the price counts
  */
@@ -110,7 +110,7 @@ function partEquipped(account, lines, idle, lacks, parts = {}) {
     const told = plan.open > 0 && Object.keys(parts).some((use) => waresOfUse(use).some((w) => line.includes(w)));
     if ((none || goods[shortest].cut || (cutOff(plan) && !idle && !told)) && there < part) { part = there; ware = line.find((w) => lacks.includes(w)) ?? shortest; }
   }
-  return { part: Math.max(NUM.leastWork, part), ware };
+  return { part: Math.max(NUM.leastWork, part), why: ware && `short:${lacks.includes(ware) ? ware : goods[ware].root}` };
 }
 
 /**
@@ -183,8 +183,8 @@ export function pricedService(account, name, house, lacks = []) {
   const { plan, goods } = account;
   if (kind === 'goods') {
     const wares = waresSold(entry);
-    const { part, ware } = partEquipped(account, linesOf(name, kind, {}), false, lacks);
-    if (ware && 1 / part > wares.reduce((most, w) => Math.max(most, goods[w].price), 1)) return { price: Math.min(NUM.dearest, 1 / part), why: `short:${ware}` };
+    const { part, why } = partEquipped(account, linesOf(name, kind, {}), false, lacks);
+    if (why && 1 / part > wares.reduce((most, w) => Math.max(most, goods[w].price), 1)) return { price: Math.min(NUM.dearest, 1 / part), why };
     if (!wares.length) return { price: 1, why: null };
     const price = wares.reduce((sum, w) => sum + goods[w].price, 0) / wares.length;
     const moves = farthest(account, wares, price > 1);
@@ -206,7 +206,7 @@ export function pricedService(account, name, house, lacks = []) {
   const price = Math.min(NUM.dearest, Math.max(NUM.cheapest, act.want / (act.hands * (hands * equipped.part)) * (1 + dearer)));
   const moved = (/** @type {'want' | 'hands'} */ what) => crisisThatMoves(plan, name, house, what, act[what] > 1);
   const pushes = pushesOf([
-    [equipped.ware && `short:${equipped.ware}`, 1 / equipped.part],
+    [equipped.why, 1 / equipped.part],
     [whyOfGoods(account, parts, dearer), 1 + dearer],
     [[hands < 1 ? 'few' : 'many', kind].join(':'), 1 / hands],
     [[act.want > 1 ? 'want' : 'idle', moved('want')].join(':'), act.want],

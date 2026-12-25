@@ -123,12 +123,12 @@ describe('a service that can\'t be done without the ware', () => {
     expect(supplyMarksOf(lacks, record)).toEqual([{ house: 'Mint', state: 'stopped', wares: ['precious_metals'] }]);
     expect(supplyMarksOf(lacks, record, () => true)).toEqual([{ house: 'Mint', state: 'short', wares: ['paper', 'precious_metals'] }]);
   });
-  it('names the ware as its institution\'s mark names it', () => {
+  it('names the ware as its institution\'s mark names it, else the root of the lack', () => {
     const a = quietGoods([]);
     a.plan.barred = new Set(['bar_iron', 'charcoal', 'coal']);
     for (const w of ['bar_iron', 'charcoal', 'coal']) a.goods[w] = { ...wareAt(3, 0), root: w === 'bar_iron' ? 'iron_ore' : 'firewood', cut: true };
     const why = (...lacks) => storedPriceOf(a, 'Horseshoeing', 'Blacksmith', lacks).why;
-    expect([why(), why('bar_iron')]).toEqual(['short:bar_iron', 'short:bar_iron']);
+    expect([why(), why('bar_iron')]).toEqual(['short:iron_ore', 'short:bar_iron']);
     a.goods.bar_iron = { ...wareAt(1), root: 'bar_iron' };
     expect([why('coal'), why('charcoal')]).toEqual(['short:coal', 'short:charcoal']);
   });

@@ -10,7 +10,8 @@ The work: eight cures of what a second reader found in "an import taken off is f
    An institution of which something still goes on is "Short of ...". One of which nothing goes on is "Stopped for lack of ...", and the page of
    Services then shows that mark on each of its entries and no price. The line of supply it works keeps its true state either way, so no income,
    no crime and no garrison moves by the softer mark. A besieged institution with nothing left to work with says "Stopped for lack of ..." in place
-   of "Curtailed by the siege." (crisisStoppedRow.js :: rowStoppedBy). The reason after a price names the ware as the institution's mark names it.
+   of "Curtailed by the siege." (crisisStoppedRow.js :: rowStoppedBy). The reason after a price names the root of the lack as
+   before, or the ware itself where the institution's mark names it.
    goodsAccount.js holds beside each ware what whoever is not first gets of it (`given`): people warm their houses before a smith gets charcoal.
 2. The sentence of consequence on a chain's card (display/chainNeedShown.js, goodsTownInputs.js :: bringsWareOf): by wares and not by words, and
    none at a stopped institution.
@@ -63,9 +64,37 @@ The work: eight cures of what a second reader found in "an import taken off is f
 Nothing of the order is open.
 
 ## What is red, and why
-Red at the start commit too, by the same names: tests/lint/priceLines.walker.test.js (a sentence of the Compendium on prices),
-tests/lint/presumedThings.walker.test.js, tests/lint/ruinFilterRoster.walker.test.js, tests/generators/bar8Income.test.js (the need list), and of
-tests/build the boundary between domain and generators, the size of the worker and the landing page's fixture.
+Nothing by this lane. Red at the start commit too, by the same names of tests; none was touched:
+- tests/build/domainGeneratorsBoundary.test.js
+- tests/components/bar3ServicesRows.test.jsx
+- tests/components/crisisStoppedRows.test.jsx
+- tests/components/displayEconCrisisMarks.test.jsx
+- tests/components/goalNotCrossed.test.jsx
+- tests/components/leftChainCards.test.jsx
+- tests/domain/bar4CorpusDefKinds.test.js
+- tests/domain/bar5PowersStanding.test.js
+- tests/domain/bar6CrimeOneReading.test.js
+- tests/domain/bar6SeamEcon.test.js
+- tests/domain/serviceStopMarks.test.js
+- tests/generators/bar2PayAndGrain.test.js
+- tests/generators/bar4ScenePresumption.test.js
+- tests/generators/bar8Income.test.js
+- tests/generators/bar8Scenes.test.js
+- tests/generators/coherenceAgreeCures.test.js
+- tests/generators/faultsWatch.test.js
+- tests/generators/houseOfWorkEarns.test.js
+- tests/generators/incomeLinesSayTheRecord.test.js
+- tests/generators/tailDefeconBatch3Lines.test.js
+- tests/generators/timberManagedFelling.test.js
+- tests/generators/weightPass.test.js
+- tests/lint/appVoice.walker.test.js
+- tests/lint/domainAnyCastBaseline.test.js
+- tests/lint/presumedThings.walker.test.js
+- tests/lint/priceLines.walker.test.js
+- tests/lint/ruinFilterRoster.walker.test.js
+- tests/lint/styleLaw.walker.test.js
+- tests/security/houseDescEyeClosed.test.jsx
+- of tests/build: the committed bundle of the engine, the size of the worker, the landing page's fixture
 
 ## How to run the proof again
 npx vitest run tests/domain/townEdit/importCures.test.js tests/domain/townEdit/importTakenOff.test.js tests/domain/supply tests/data/goodsTable.test.js

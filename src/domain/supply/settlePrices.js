@@ -41,7 +41,8 @@ function offerStepsOf(account, record, lacking) {
 
 /**
  * Whether anything an institution offers goes on without what it has none of: a service on the page, or one a page may derive for it.
- * @param {GoodsAccount} account @param {import('./goodsTownInputs.js').GoodsTown} town @param {any} record @returns {(house: string) => boolean}
+ * @param {GoodsAccount} account @param {import('./goodsTownInputs.js').GoodsTown} town
+ * @param {{ availableServices?: Record<string, Row[] | null> | null, config?: { magicExists?: boolean } | null }} record @returns {(house: string) => boolean}
  */
 function goesOnHere(account, town, record) {
   const rows = [...Object.values(record.availableServices || {}).filter(Array.isArray).flat().filter((row) => row && !row.custom && row.source !== 'custom').map(({ name, institution }) => ({ name, houses: [institution] })),
