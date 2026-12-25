@@ -13,12 +13,12 @@
 
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
-import DetailErrorBoundary from './DetailErrorBoundary.jsx';
+import FeatureErrorBoundary from '../FeatureErrorBoundary.jsx';
 import { useNextActionRailHandlers } from './useNextActionRailHandlers.js';
 import { paidReturnLine, usePaidReturn } from '../../lib/paidReturn.js';
 import ExportUnlockDialog from '../dossier/ExportUnlockDialog.jsx';
 import { useStore } from '../../store/index.js';
-import { swatch } from '../theme'; import { DOSSIER_MAX } from '../dossier/dossierMax.js';
+import { swatch, FS } from '../theme'; import { DOSSIER_MAX } from '../dossier/dossierMax.js';
 import { makerCommunityPages } from '../gallery/MakerCommunity.jsx';
 import { writtenSampleOf } from '../dossier/useSampleWords.js';
 import { askForWords } from '../../lib/sampleWordsLoad.js';
@@ -91,7 +91,9 @@ export default function SettlementDossierHero({
   } : null;
   const body = (
     <div>
-      <DetailErrorBoundary>
+      {/* THE DOSSIER AS A WHOLE: a throw outside the page's own boundary (OutputContainer.jsx) leaves this line in its place. */}
+      <FeatureErrorBoundary label="SettlementDetail" kind="dossier.body" seed={settlement._seed ?? null}
+        fallback={<div style={{ padding: 12, color: swatch.danger, fontSize: FS.sm }}>The settlement did not open. Reload the page.</div>}>
         <Suspense fallback={<div style={{ padding: 20, textAlign: 'center', color: swatch['#6B5340'] }}>Opening the settlement…</div>}>
           <OutputContainer
             settlement={settlement} readOnly saveId={saveId}
@@ -100,7 +102,7 @@ export default function SettlementDossierHero({
             mapCanEdit={canEdit} rail={rail} narrated={narrated} chip={chip} barUpdated={updated} barCreated={created}
           />
         </Suspense>
-      </DetailErrorBoundary>
+      </FeatureErrorBoundary>
     </div>
   );
 

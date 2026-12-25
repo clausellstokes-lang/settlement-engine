@@ -41,7 +41,9 @@ export function paperEnd() {
     end = (sheet && drawn(sheet, '::before', sheet)) ?? drawn(main, '::before', main);
   }
   const box = [...main.querySelectorAll('aside.lk-dr')].filter((b) => b.checkVisibility() && getComputedStyle(b.parentElement).position !== 'static').map((b) => b.getBoundingClientRect().bottom + scrollY);
-  const flow = document.documentElement.scrollHeight - Math.round(document.querySelector('.parchment-bg > footer')?.getBoundingClientRect().height ?? 0);
+  // under the footer the page keeps the room of the bar at the window's foot (640 to 1023 px, App.jsx): that is no part of the page above it
+  const bar = parseFloat(getComputedStyle(document.querySelector('.parchment-bg')).paddingBottom) || 0;
+  const flow = document.documentElement.scrollHeight - Math.round((document.querySelector('.parchment-bg > footer')?.getBoundingClientRect().height ?? 0) + bar);
   const inView = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sf-footer-inset')) || 0; // the footer's part in view, pinned at the desk
   const held = flow <= window.innerHeight - inView + 1; const rooms = dossier && card ? card.getBoundingClientRect() : null;
   // the footer is read at its place in the flow, the end of the page: at the desk it is pinned to the window's foot

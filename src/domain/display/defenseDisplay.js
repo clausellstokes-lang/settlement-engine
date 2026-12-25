@@ -14,13 +14,13 @@
 import { foodShareCounts } from '../facts/foodGap.js';
 import { choiceShown } from './outlookShown.js';
 import { organizedShown } from './defenceWordsShown.js';
-import { buildThreatAssessment, disasterReadinessScore, healerSubject } from './threatAssessment.js';
+import { buildThreatAssessment, disasterReadinessScore, healerSubject, moneyShortShown, sickHouseWord } from './threatAssessment.js';
 import { HELD_GRAIN_WORDS, defenseFactsOf, foodEnduranceOf } from '../defense/defenseFacts.js';
 import { scoreBand, scoreColor, SCORE_BAND_CUTS } from './defenseScoreBands.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { magicWorksAt } from '../worldPulse/magicWorksAt.js';
 import { magicPractitioners } from '../magicReliance.js';
-import { magicServiceMade } from './magicProvisionShown.js';
+import { magicServiceMade, magicSpokenOfHere } from './magicProvisionShown.js';
 import { crimeSignalOf, criminalSeatsNotGoverning } from '../crimeSignal.js';
 import { criminalStructureKeyOf, ringHousesOf, runningCriminalChains } from '../facts/criminalStructureKey.js';
 
@@ -159,7 +159,7 @@ export function criminalOpNote(name) {
   if (n.includes('black market'))
     return 'It sells smuggled and stolen goods, and services that have no licence, and takes trade from the honest merchants.';
   if (n.includes('smuggling')) // presumes no bribed official, by the ring notes' law below (W2-A-LEAVES-2): most towns with this house hold none
-    return 'It moves goods past customs and guild charters, with any official it can bribe, hidden landings and false papers.';
+    return 'It moves goods past customs and guild charters, with false papers and any official it can bribe.';
   if (n.includes('front business'))
     return 'Honest-looking houses that clean criminal money and hide what goes on behind them.';
   // BAR6-CRIME (LAW 5 widened, office): "the law", not "the watch": a gang house stands where no watch does
@@ -401,18 +401,18 @@ export function deriveSupportingCapabilities(settlement) {
         ? `${twoPractitioners(practitioners, r)}: detection, wards and counterspells.`
         // BAR2-LABELS (C1229, LB1's one home): where a magical service is made here (`magicServiceMade`), someone works
         // magic, so the row says only what the defence lacks.
-        : magicServiceMade(r) ? ARCANE_NONE_WITH_SERVICE : ARCANE_NONE,
+        : magicServiceMade(r) || magicSpokenOfHere(r) ? ARCANE_NONE_WITH_SERVICE : ARCANE_NONE,
     },
     {
       // W2-C-LEAVES-SIDE (the chair's #575): the court is read off the live roster (`courtOnRoster`, below), not the flag.
       label: 'Legal Infrastructure',
       status: court && prison ? `${courtWord} + Prison` : court ? `${courtWord} only` : prison ? 'Prison only' : 'None',
       color: court && prison ? '#1a3a5a' : court ? '#3a5a7a' : prison ? '#7a5a3a' : '#9c8068', score: null,
-      note: court && prison ? 'Wrongdoers can be arrested, tried and jailed.' : court ? 'Cases are heard; with no prison, the sentence can only be a fine or exile.' : prison ? 'People are jailed without a trial.' : 'Only force keeps order.',
+      note: court && prison ? 'Wrongdoers can be arrested, tried and jailed.' : court ? 'Cases are heard; with no prison, the sentence can only be a fine or exile.' : prison ? 'People are jailed without a trial.' : 'No court sits here, and there is nowhere to hold an offender.',
     },
     {
       label: 'Medical Readiness',
-      status: facts.hasHospital ? 'Hospital present'
+      status: facts.hasHospital ? hospitalStatus(r)
         : facts.hasHealer ? (healerSubject(facts.healerName) === 'A healer' ? 'Healer' : 'Infirmary')
           : clergyHere(r) ? 'Clergy care' : 'None', // W2-C-LEAVES item 3: clergy who live here, by the faith's home
       color: facts.hasHospital ? '#1c1409' : (facts.hasHealer || clergyHere(r)) ? '#7a5010' : '#8b1a1a', score: null,
@@ -515,14 +515,15 @@ export function deriveDefenseReadiness(settlement) {
     'Disasters & Famine': disasterReadinessScore(r),
   };
   const upkeptNames = [...new Set(defenseFactsOf(r).defenceNames.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (r))).filter(Boolean))]; const upkept = namedForUpkeep(upkeptNames); const patrols = !!factsOf(r).guardPresence; // NO FOLDS F9 (the note always stands on the page now): each thing named as the roster prints it, never by the catalogue's bracket; a place with no force to send out prints no line about its patrols
-  return buildThreatAssessment(r).map((row) => {
+  const moneyInHand = !moneyShortShown(r); return buildThreatAssessment(r).map((row) => {
     const score = scoreFor[row.label] ?? 0;
     const [gateKey, shortLine] = READINESS_GATE_FOR[row.label] || [];
     const gate = gateKey ? gates[gateKey] : undefined;
     const paidShare = Number(gate); // the money of the row's keep, nought to one; short of it by more than rounding, as the food is (`facts/foodGap.js`)
-    const fundingNote = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && foodShareCounts((1 - paidShare) * 100)
-      ? `Money is short: ${shortLine(Math.round(paidShare * 100), upkept, upkeptNames.length > 1 || /s$/i.test(upkept))}.`
-      : null;
+    const said = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && foodShareCounts((1 - paidShare) * 100)
+      ? shortLine(Math.round(paidShare * 100), upkept, upkeptNames.length > 1 || /s$/i.test(upkept)) : '';
+    // SLIPS (178): "Money is short" only where the page says so of the money itself; the Economic Survival row that has money for a crisis says no shortfall
+    const fundingNote = !said || (gateKey === 'economic' && moneyInHand) ? null : moneyInHand ? `${said.charAt(0).toUpperCase()}${said.slice(1)}.` : `Money is short: ${said}.`;
     return {
       label: row.label,
       score,
@@ -534,6 +535,9 @@ export function deriveDefenseReadiness(settlement) {
     };
   });
 }
+
+/** SLIPS (142): the house that treats the sick, by the name Institutions prints. @param {DefenseDisplaySettlement} r @returns {string} */
+const hospitalStatus = (r) => { const w = sickHouseWord(r); return w === 'hospital' ? 'Hospital present' : `${w.charAt(0).toUpperCase()}${w.slice(1)}`; };
 
 /** @type {(arr: ForceEntry[] | null | undefined) => ForceEntry[]} */
 const dedupByName = (arr) => [...new Map((arr || []).map((m) => [m?.name, m])).values()];
@@ -922,20 +926,26 @@ function sickTendedByOne(settlement) {
  */
 function headedPowerAmongRivals(row, settlement) {
   if (row.key !== 'semi-organized') return row;
+  const head = headedPowerOf(settlement); if (!head) return row;
+  if (!head.rivals) {
+    return Object.freeze({ ...row, note: `${powerNameWithArticle(head.name, true)} answers to one head, but it is too weak to decide what crime is allowed here.` });
+  }
+  const held = head.seat.powerLabel === 'Suppressed' ? 'is held down, keeping what routes it can' : 'holds routes and territories';
+  return Object.freeze({ ...row, note: `${powerNameWithArticle(head.name, true)} answers to one head and ${held}, but rival gangs contest its ground: nobody rules all the crime here.` });
+}
+/** The one criminal power that does not govern, where a person of the roster holds its first seat, or null. @param {DefenseDisplaySettlement} settlement @returns {{ name: string, seat: { powerLabel?: unknown }, rivals: boolean } | null} */
+function headedPowerOf(settlement) {
   const rings = criminalSeatsNotGoverning(/** @type {ReadonlyArray<{ category?: unknown, isGoverning?: unknown, faction?: unknown } | null | undefined>} */ (
     weighedRecord(settlement)?.powerStructure?.factions || [])); // the crime home's reader (TAIL-CLOSE-SRC-4)
-  if (rings.length !== 1) return row;
-  const name = String(rings[0]?.faction ?? '');
+  const name = rings.length === 1 ? String(rings[0]?.faction ?? '') : '';
   const people = /** @type {{ npcs?: unknown }} */ (/** @type {unknown} */ (settlement))?.npcs;
   const headed = (Array.isArray(people) ? people : []).some((p) => (Array.isArray(p?.memberships) ? p.memberships : [])
     .some((/** @type {{ power?: unknown, rank?: unknown } | null} */ m) => m?.power === name && m?.rank === 1));
-  if (!name || !headed) return row;
-  if (!factsOf(/** @type {never} */ (/** @type {unknown} */ (settlement))).rivalRings) {
-    return Object.freeze({ ...row, note: `${powerNameWithArticle(name, true)} answers to one head, but it is too weak to decide what crime is allowed here.` });
-  }
-  const held = /** @type {{ powerLabel?: unknown } | null | undefined} */ (rings[0])?.powerLabel === 'Suppressed' ? 'is held down, keeping what routes it can' : 'holds routes and territories';
-  return Object.freeze({ ...row, note: `${powerNameWithArticle(name, true)} answers to one head and ${held}, but rival gangs contest its ground: nobody rules all the crime here.` });
+  if (!name || !headed) return null;
+  return { name, seat: /** @type {{ powerLabel?: unknown }} */ (rings[0]), rivals: factsOf(/** @type {never} */ (/** @type {unknown} */ (settlement))).rivalRings === true };
 }
+/** SLIPS (20, 276): whether the structure's note says that the crime here answers to one head, with no rival ring. @param {unknown} settlement @returns {boolean} */
+export const crimeAnswersToOneHead = (settlement) => headedPowerOf(/** @type {DefenseDisplaySettlement} */ (settlement ?? {}))?.rivals === false;
 import { powerNameWithArticle } from './powerSentenceName.js';
 import { weighedRecord } from '../seat/governmentRecord.js';
 

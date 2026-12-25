@@ -101,6 +101,28 @@ export function chosenFields(sent, { size, rolledSliders } = {}) {
   return CHOSEN_FIELDS.filter((field) => by[field]);
 }
 
+/**
+ * The settings of a forge as codes, for one that failed: there is no settlement then to say its values. A setting left to
+ * chance is left out, and so is everything a person typed (a name, a population, the years).
+ * @param {Record<string, any>|null|undefined} sent the settings the forge was handed
+ * @param {{ size?: unknown, rolledSliders?: boolean|null, crises: readonly string[] }} asked `crises`: the kinds of crisis there are
+ * @returns {Record<string, any>}
+ */
+export function saidOfSettings(sent, { crises, ...asked }) {
+  const c = sent || {};
+  const chosen = chosenFields(c, asked);
+  /** @param {string} field @param {unknown} value */
+  const kept = (field, value) => (chosen.includes(field) ? value : undefined);
+  const said = withKnownValues({
+    tier: asked.size === 'custom' ? undefined : kept('size', c.settType), culture: kept('culture', c.culture), terrainType: kept('terrain', c.terrainOverride),
+    tradeRouteAccess: kept('trade_route', c.tradeRouteAccess), monsterThreat: kept('monsters', c.monsterThreat), magicLevel: kept('magic', 'none'),
+    content: c.contentProfile || 'grounded', neighbour: c._importedNeighbor ? 'yes' : 'no', resources: c.nearbyResourcesRandom === false ? 'chosen' : 'left',
+    crises: kept('crisis', (Array.isArray(c.selectedStresses) ? c.selectedStresses : []).filter((/** @type {string} */ kind) => crises.includes(kind))),
+    chosen,
+  });
+  return Object.fromEntries(Object.entries(said).filter(([, value]) => value !== undefined));
+}
+
 /** A settlement's age as a band; the years themselves are never said. @param {unknown} years @returns {string|undefined} */
 export function ageBand(years) {
   if (typeof years !== 'number' || !Number.isFinite(years) || years < 0) return undefined;

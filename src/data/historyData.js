@@ -1265,7 +1265,7 @@ export const HISTORICAL_EVENTS_DATA = [
     factions: ['Pro-magic', 'Anti-magic', 'Regulation advocates'],
     lastingEffects: [
       'Spellcasting now requires a licence from the local authority',
-      'The place where the disputed spell was cast is still closed off and warded',
+      'The place where the disputed spell was cast is still closed off',
     ],
     plotHooks: [
       'A recent magical accident was covered up and the victims silenced',

@@ -27,7 +27,7 @@
  */
 
 import { orderByName } from '../../../design/organic/lookOrder.js';
-import { Suspense, lazy, useMemo } from 'react';
+import { Suspense, useMemo } from 'react'; import { lazyAgain as lazy } from '../../../lib/lazyAgain.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicWarFaith.css';
 import { Surface } from '../../organic/Manuscript.jsx';

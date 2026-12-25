@@ -13,7 +13,7 @@
  *     tests/components/versionPreview.test.jsx.)
  *   - THE FORGE PAGE keeps the pick of a size and the one button; no Builder mode, and a designer asked for by the store draws
  *     the plain Forge page.
- *   - AN ADDING PAGE open on a tablet draws the town's own page once the window is a phone's width.
+ *   - AN ADDING PAGE open on a tablet stays open once the window is a phone's width; none is opened there.
  * What is drawn, never what is allowed: this case reads the page alone.
  */
 import { test, expect } from '@playwright/test';
@@ -41,7 +41,8 @@ async function tab(page, sec, name) {
   const second = page.getByRole('tablist', { name: 'Dossier pages' }).getByRole('tab', { name, exact: true });
   if (await second.count()) await second.click();
   await page.waitForTimeout(400);
-  await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; }); // every fold, the bookmark's Actions among them (what it unfolds follows it)
+  // every fold, the bookmark's Actions among them (what it unfolds follows it). RE-AIMED: but "Jump to", for the row unfolds one of its two at a time
+  await page.evaluate(() => { for (const d of document.querySelectorAll('details:not(.lk-dr-row__more[data-part="sections"])')) d.open = true; });
   await page.waitForTimeout(150);
 }
 
@@ -166,16 +167,21 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
     }
   });
 
-  test('an adding page open at 601 draws the town\'s own page at 390', async ({ page }) => {
+  test('an adding page open at 601 stays open at 390, with nothing of the town\'s own page beside it', async ({ page }) => {
     const turn = await open(page, { width: 390, height: 844 }, '/settlements/proof-save-1');
     await page.setViewportSize({ width: 601, height: 900 });
     await tab(page, 'World', 'NPCs');
+    const people = page.getByTestId('card-roots').filter({ visible: true }); // what the settlement's own page prints of its people
+    await expect(people.first(), 'positive control: the settlement\'s own page prints its people').toBeVisible({ timeout: 30_000 });
     // RE-AIMED at the merge with the town editor's second round (the chair's order of 08:10 UTC): the plus left the page and the
     // adding action stands in the bookmark's Actions (opened with every fold by `tab`), keeping its hook `data-town-add`
     await page.locator('[data-town-add]').filter({ visible: true }).first().click();
     await expect(page.locator('[data-town-page]'), 'positive control: the adding page is open').toBeVisible({ timeout: 10_000 });
+    const kind = await page.locator('[data-town-page]').getAttribute('data-town-page');
     await turn();
-    await expect(page.locator('[data-town-page]')).toHaveCount(0);
-    await expect(page.locator('[role="tabpanel"]')).toBeVisible();
+    // RE-AIMED (hooks/useStaysOpen.js, 2026-12-25): old, a phone's width took the page down, with what was written in it; new, one opened wider stays
+    await expect(page.locator('[data-town-page]'), 'the page that was open').toHaveAttribute('data-town-page', String(kind));
+    await expect(page.locator('[data-town-page]')).toBeVisible();
+    await expect(people, 'and nothing of the settlement\'s own page beside it').toHaveCount(0);
   });
 });

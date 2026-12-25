@@ -14,7 +14,7 @@ import { orderByName } from '../../design/organic/lookOrder.js';
  * A section in the comments' own head form, above them: its title "Readers say"; on the title's right "Add yours" for a signed-in
  * reader who is not the maker, "Sign in to add yours" for a visitor signed out (its press opens the sign-in pop-up, as "Sign in to
  * comment" does), nothing for the maker. Under it ONE line: the top three phrases with their counts (count first by count, then
- * by the phrase's place in the vocabulary), parted by the middle dot the listing card uses; fewer where fewer were picked; nothing while they are not read (`state` null); "No
+ * by the phrase's place in the vocabulary), parted by the middle dot the listing card uses; fewer where fewer were picked; nothing while they are not read (`state` null, the phrases resting) or could not be (`counts` null); "No
  * reader has picked a phrase yet." where none was. "Add yours" unfolds the six phrases as presses under the line; the reader's own pick is the chosen
  * option (the black blot `Button` draws for a pressed option); pressing it again takes it off; another moves it.
  * The phrases' words are the vocabulary's (src/data/galleryReactionVocab.js). It reads the record's reaction state alone, as the
@@ -35,7 +35,7 @@ export function topPicks(counts, limit = TOP) {
 }
 
 /**
- * @param {{ state?: { counts?: Record<string, number>, mine?: Record<string, boolean> }, signedIn: boolean, isMaker: boolean,
+ * @param {{ state?: { counts?: Record<string, number> | null, mine?: Record<string, boolean> } | null, signedIn: boolean, isMaker: boolean,
  *   onPick: (key: string) => void, onSignIn: () => void, busyKey?: string | null, itemId?: string | null }} props
  */
 export default function ReadersSay({ state, signedIn, isMaker, onPick, onSignIn, busyKey = null, itemId = null }) {
@@ -52,13 +52,13 @@ export default function ReadersSay({ state, signedIn, isMaker, onPick, onSignIn,
         {canPick && <ActionLine words="Add yours" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={`${id}-picks`} />}
         {!signedIn && <ActionLine words="Sign in to add yours" onClick={onSignIn} />}
       </div>
-      {state && <p className={top.length ? 'gv-readers__line' : 'gv-readers__line gv-readers__line--none'}>{top.length ? top.map((r) => `${r.label} ${r.count}`).join(SEP) : 'No reader has picked a phrase yet.'}</p>}
+      {state && state.counts !== null && <p className={top.length ? 'gv-readers__line' : 'gv-readers__line gv-readers__line--none'}>{top.length ? top.map((r) => `${r.label} ${r.count}`).join(SEP) : 'No reader has picked a phrase yet.'}</p>}
       {canPick && open && (
         <div data-blot-each="" id={`${id}-picks`} className="gv-readers__picks" role="group" aria-label={READERS_SAY}>
           {orderByName(REACTION_VOCAB, (r) => r.label).map(({ key, label }) => {
-            const busy = busyKey === `${itemId}:${key}`;
+            const busy = busyKey === `${itemId}:${key}`; // resting until the reader's own pick is known: a press turns it over
             return (
-              <Button key={key} variant="secondary" size="sm" aria-pressed={mine[key] === true} disabled={busy} busy={busy}
+              <Button key={key} variant="secondary" size="sm" aria-pressed={mine[key] === true} disabled={busy || state === null} busy={busy}
                 style={{ fontSize: FS['14'] }} onClick={() => onPick(key)}>
                 {label}
               </Button>

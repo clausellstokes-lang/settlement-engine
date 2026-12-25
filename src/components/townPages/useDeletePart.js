@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { applyTownEditChange, beginTownEdit, cancelTownEdit } from '../../store/townEditSession.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 import { saveRemoval } from './partRemoval.js';
 import { removalStepOf } from '../../domain/townEdit/removalStep.js';
 import { deletePartQuestion } from '../../copy/townPages.js';
@@ -38,17 +39,26 @@ export function useDeletePart({ saveId, address, name = '' }) {
     ours.current = true;
     setState({ yes: true, working: true, refused: null, told: null });
     const before = get().townEdit.base.settlement;
-    const done = await applyTownEditChange(get, set, step);
-    if (!ours.current) return;
-    if (!done.ok) { drop(); setState({ yes: false, working: false, refused: { code: done.code, detail: done.detail }, told: null }); return; }
-    const after = get().townEdit.steps[0].town.settlement;
-    const itself = (/** @type {any} */ l) => l.op === 'remove' && l.cause === 'removed' && l.thing.id === step.id;
-    setState({ yes: true, working: false, refused: null, told: toldWhole(done, itself, before, after, summary) });
+    try {
+      const done = await applyTownEditChange(get, set, step);
+      if (!ours.current) return;
+      if (!done.ok) { drop(); setState({ yes: false, working: false, refused: { code: done.code, detail: done.detail }, told: null }); return; }
+      const after = get().townEdit.steps[0].town.settlement;
+      const itself = (/** @type {any} */ l) => l.op === 'remove' && l.cause === 'removed' && l.thing.id === step.id;
+      setState({ yes: true, working: false, refused: null, told: toldWhole(done, itself, before, after, summary) });
+    } catch (error) {
+      drop();
+      setState({ yes: false, working: false, refused: { code: 'refused' }, told: null }); tellBroken('edit.page', error, before?._seed);
+    }
   }, [step, drop, get, set, saveId]);
 
   const save = useCallback(async () => {
     setState((s) => ({ ...s, working: true, refused: null }));
-    const done = await saveRemoval(get, set);
+    const seed = get().townEdit?.base?.settlement?._seed;
+    const done = await saveRemoval(get, set).catch((error) => {
+      tellBroken('edit.page', error, seed);
+      return { ok: /** @type {const} */ (false), code: 'save_failed' };
+    });
     if (done.ok) ours.current = false;
     setState((s) => ({ ...s, working: false, refused: done.ok ? null : { code: done.code } }));
     return done;

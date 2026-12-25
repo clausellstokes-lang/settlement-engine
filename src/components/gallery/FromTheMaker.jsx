@@ -24,7 +24,7 @@ export default function FromTheMaker({ slug, first, onOpen }) {
   const loadMore = React.useCallback(async () => {
     if (busyRef.current || !more) return;
     busyRef.current = true; setBusy(true); setFailed(false);
-    const next = await fetchFromMakerAfter(slug, items.at(-1));
+    const next = await fetchFromMakerAfter(slug, items.at(-1)).catch(() => null); // a throw is a page that did not come, as a refusal is
     if (Array.isArray(next)) {
       setItems((cur) => { const seen = new Set(cur.map((row) => row.slug)); return [...cur, ...next.filter((row) => row?.slug && !seen.has(row.slug))]; });
       setMore(next.length >= FROM_MAKER_PAGE);

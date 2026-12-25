@@ -187,7 +187,8 @@ test('(c) every cream stop fades its empty tail into the film, so no plain strip
     expect(stop.pad).toBe('84px');
     expect(stop.ground, `${stop.id} lays no flat veil of its own`).toBe('rgba(0, 0, 0, 0)');
     expect(stop.mask, `${stop.id} draws no straight mask`).toBe('none');
-    expect(stop.bankGround, `${stop.id}'s bank is the veil`).toBe('rgba(247, 240, 228, 0.9)');
+    // RE-AIMED (one paper on every page, 2026-12-25): old, a cream of the landing's own (247, 240, 228); new, the site's one paper, 251, 245, 230
+    expect(stop.bankGround, `${stop.id}'s bank is the veil`).toBe('rgba(251, 245, 230, 0.9)');
     const layers = stop.bankMask.split(/,\s*(?=url|linear)/);
     expect(layers, `${stop.id}'s bank: head, flat veil, foot`).toHaveLength(3);
     expect(layers[0]).toMatch(/^url\("data:image\/svg\+xml/);

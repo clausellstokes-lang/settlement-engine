@@ -100,7 +100,7 @@ export const SIEGE_ORDER_FRAME = Object.freeze({
  */
 export const GUARD_LAW_FRAMES = Object.freeze([
   Object.freeze({ frame: / Offenders the [^.]+? catch(?:es)? are tried at the court and held in the prison\./, needs: Object.freeze([LAW_ANSWERS_ATOM]), twin: COURT_AND_PRISON_UNDER_COLLAPSE.text }),
-  Object.freeze({ frame: / Offenders the [^.]+? catch(?:es)? go before the court; there is little room to hold them after\./, needs: Object.freeze([LAW_ANSWERS_ATOM]), twin: COURT_ONLY_UNDER_COLLAPSE }),
+  Object.freeze({ frame: / Offenders the [^.]+? catch(?:es)? go before the court; there is (?:little room|nowhere) to hold them after\./, needs: Object.freeze([LAW_ANSWERS_ATOM]), twin: COURT_ONLY_UNDER_COLLAPSE }),
 ]);
 
 /**
@@ -111,8 +111,23 @@ export const GUARD_LAW_FRAMES = Object.freeze([
  * @returns {string}
  */
 export function guardLineUnderTheLaw(text, record) {
-  return familiesUnheld(guardLineUnderTheBand(text, record), record); // BAR7-ORDER (low.hook-party): the party, after the band
+  return familiesUnheld(guardLineUnderTheBand(guardLineSaidNow(text), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
 }
+
+/**
+ * SLIPS (122, 124, 277; 2026-12-25): three sentences a record born before that day holds, each in the words the safety writer gives
+ * them now. The first said that only the organized thief gets through, beside a town whose thieves are all chance thieves; the
+ * others said there is a little room to hold people beside "nowhere to hold". Print only: the stored line stays as drawn.
+ * @type {ReadonlyArray<readonly [string, string]>}
+ */
+const GUARD_SAID_NOW = Object.freeze([
+  Object.freeze(/** @type {const} */ (['Chance thieves are deterred, but anyone better organized can plan around the patrol routes.', 'That keeps the main ways in order, but it does not stop a patient thief.'])),
+  Object.freeze(/** @type {const} */ (['Chance thieves are deterred, but anyone better organised can plan around the patrol routes.', 'That keeps the main ways in order, but it does not stop a patient thief.'])),
+  Object.freeze(/** @type {const} */ (['there is little room to hold anyone it convicts.', 'there is nowhere to hold anyone it convicts.'])),
+  Object.freeze(/** @type {const} */ (['there is little room to hold them after.', 'there is nowhere to hold them after.'])),
+]);
+/** @param {string} text @returns {string} */
+const guardLineSaidNow = (text) => GUARD_SAID_NOW.reduce((out, [before, now]) => (typeof out === 'string' && out.includes(before) ? out.split(before).join(now) : out), text);
 
 /** @param {string} text @param {unknown} record @returns {string} */
 function guardLineUnderTheBand(text, record) {

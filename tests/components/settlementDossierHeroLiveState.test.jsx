@@ -39,9 +39,6 @@ vi.mock('../../src/components/settlementDetail/resolveExportSeam.js', () => ({
 vi.mock('../../src/hooks/useIsMobile.js', () => ({
   default: () => false,
 }));
-vi.mock('../../src/components/settlementDetail/DetailErrorBoundary.jsx', () => ({
-  default: ({ children }) => children,
-}));
 vi.mock('../../src/components/FeatureErrorBoundary.jsx', () => ({
   default: ({ children }) => children,
 }));

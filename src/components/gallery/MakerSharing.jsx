@@ -194,7 +194,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       await refresh();
     } catch (e) {
       if (live.current) { setImportPending(false); setImportable(true); }
-      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed, settlement?._seed));
     }
   };
 
@@ -215,7 +215,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       } catch { /* non-fatal */ }
       await refresh();
     } catch (e) {
-      const words = shareErrorWords(e, SHARE_SETTINGS.saveFailed);
+      const words = shareErrorWords(e, SHARE_SETTINGS.saveFailed, settlement?._seed);
       // a limit is its own part's; anything else is said under each part that holds words the row does not
       const parts = words === SHARE_SETTINGS.summaryTooLong ? ['summary'] : words === SHARE_SETTINGS.descriptionTooLong ? ['description']
         : FIELDS.filter((k) => now[k] !== kept[k]);
@@ -255,7 +255,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       await refresh();
     } catch (e) {
       if (live.current) setPending(null);
-      setUnsaved((u) => ({ ...u, hide: shareErrorWords(e, SHARE_SETTINGS.saveFailed) }));
+      setUnsaved((u) => ({ ...u, hide: shareErrorWords(e, SHARE_SETTINGS.saveFailed, settlement?._seed) }));
     }
   };
 
@@ -270,7 +270,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       await refresh();
     } catch (e) {
       setNarrated(!on);
-      setUnsaved((u) => ({ ...u, narrated: shareErrorWords(e, SHARE_SETTINGS.saveFailed) }));
+      setUnsaved((u) => ({ ...u, narrated: shareErrorWords(e, SHARE_SETTINGS.saveFailed, settlement?._seed) }));
     }
   };
 
@@ -287,7 +287,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       setAsking(null);
       await refresh();
     } catch (e) {
-      setAskFailed(shareErrorWords(e, W.newLinkFailed)); usedTool('shared_page', 'failed');
+      setAskFailed(shareErrorWords(e, W.newLinkFailed, settlement?._seed)); usedTool('shared_page', 'failed');
     } finally {
       if (live.current) setBusy(false);
     }
@@ -333,7 +333,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       // row; a refused save refuses the press, and the page says its shared page is out of date (its existing words)
       if (choice === 'private' && way !== 'private' && settlement && liftedRumorIdsOf(overrides).size) {
         try { await savesService.update(saveId, { settlement, privateLink: true }); } catch (e) { endedAction('share', 'failed', { reason: sendReason(e) });
-          if (way === 'none') setError(shareErrorWords(e, SHARE_SETTINGS.shareFailed));
+          if (way === 'none') setError(shareErrorWords(e, SHARE_SETTINGS.shareFailed, settlement?._seed));
           else if (live.current) { setAnswer(false); setFromBefore(false); }
           return;
         }
@@ -356,7 +356,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       }
       endedAction('share', 'done', { ms: Date.now() - began }); usedTool('sharing', choice === way ? 'updated' : choice === 'public' ? 'public_link' : 'private_link'); await refresh();
     } catch (e) {
-      endedAction('share', 'failed', { reason: sendReason(e), ms: Date.now() - began }); setError(shareErrorWords(e, way === 'none' ? SHARE_SETTINGS.shareFailed : W.updateFailed));
+      endedAction('share', 'failed', { reason: sendReason(e), ms: Date.now() - began }); setError(shareErrorWords(e, way === 'none' ? SHARE_SETTINGS.shareFailed : W.updateFailed, settlement?._seed));
     } finally {
       if (live.current) { setBusy(false); setPressing(false); toHead(); }
     }
@@ -376,7 +376,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       setAsking(null); usedTool('sharing', 'stopped');
       await refresh();
     } catch (e) {
-      setAskFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed)); usedTool('shared_page', 'failed');
+      setAskFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed, settlement?._seed)); usedTool('shared_page', 'failed');
     } finally {
       if (live.current) setBusy(false);
     }

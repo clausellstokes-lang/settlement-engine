@@ -111,7 +111,8 @@ const NOT = [
   // each output on its chain's line of outputs
   ['17065', 'r2s-mass_migration-hamlet-1', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Milled timber/m],
   ['10234', 'r2r-hamlet-16', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Fish oil/m],
-  ['21452', 'r2s-religious_conversion-hamlet-2', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Coal/m],
+  // RE-KEYED 2026-12-25 (the slips lanes): hamlet-2 yields charcoal and peat and no coal now; the lowest of its family that prints coal
+  ['21452', 'r2s-religious_conversion-hamlet-82', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Coal/m],
   // RE-KEYED BY IDENTITY (SEAM-ECON item 6, 2026-11-17; BRIEF-BAR6-SEAM rule S5): BAR6-RECORD's declared cures made both
   // anchors untrue. (a) fine arms are made only beside Blacksmiths (3-10) or Specialized metalworkers, so the infiltrated
   // village (a lone Blacksmith) no longer prints 'Master-crafted weapons': the claim (the fine arms printed, unbadged,
