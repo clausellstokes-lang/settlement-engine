@@ -44,7 +44,7 @@ import { curly } from '../../src/domain/display/townText.js';
 import { BOTTOM_NAV_H, FOOTER_INSET, FS, SP } from '../../src/components/theme.js';
 
 /** A sample card's button on the road. The page's own "Visit Cnocby" stands in the brief (RE-AIMED 2026-12-25: both say "Visit" now), so the cards' are read in their section. */
-const SAMPLE_BUTTON = /^(Visit|Sign in to visit) /;
+const SAMPLE_BUTTON = /^Visit /;
 const sampleButtons = async () => within(await screen.findByRole('region', { name: 'Sample settlements' }, { timeout: 10_000 })).getAllByRole('button', { name: SAMPLE_BUTTON });
 
 // Analytics is fire-and-forget (landing_funnel_used via the SM-5-pattern lazy
@@ -221,9 +221,9 @@ describe('HomeLanding — scrollable landing', () => {
     // the same pin: they are REAL buttons, because they really forge (the Create
     // page's own action). §3.8 forbids decorative chips that look like controls,
     // not controls that work.
-    // RE-AIMED 2026-12-22 (RUN 2, row 280): the sample above a visitor's sizes says to sign in; the others forge. Every sample has its one control.
+    // Every sample has its one control, and a visitor is asked for no account (RE-AIMED 2026-12-25, the owner; from 2026-12-22 the city asked for one).
     const forks = await sampleButtons();
-    expect(forks.map((b) => b.textContent)).toEqual(SAMPLE_SETTLEMENTS.map((x) => `${x.tier === 'city' ? 'Sign in to visit' : 'Visit'} ${x.name}`));
+    expect(forks.map((b) => b.textContent)).toEqual(SAMPLE_SETTLEMENTS.map((x) => `Visit ${x.name}`));
 
     // The ONE interactive artifact control (owner addition W-L2/5).
     // RE-AIMED 2026-12-25 (the owner: "it should be a visit cnocby instead"): was "Forge this exact village".
@@ -764,7 +764,6 @@ describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-
     const gold = [...container.querySelectorAll('*')].filter((el) => el.textContent.trim() && goldFilled(el));
     expect(gold.map((el) => el.textContent)).toEqual([landing.hero.cta, landing.closer.cta]);
   });
-  // RE-AIMED 2026-12-22 (RUN 2, row 280): the third, the city's, says "Sign in to visit" to a visitor and wears the same face
   test('desk: the three samples\' buttons (was "Visit") wear the plain face ("Advance time" left with (h1)(c))', async () => {
     renderLanding({ isMobile: false });
     const visits = await sampleButtons();
