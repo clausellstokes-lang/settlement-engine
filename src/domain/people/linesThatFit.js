@@ -366,7 +366,8 @@ function looksThatFit(card, features) {
   const untrue = (/** @type {string} */ x) => (card.gender === 'female' && /\bbeard\b|moustache/.test(x)) || (/^Lost a finger/.test(text(card.secret?.what)) && /\bfalse hand\b/.test(x));
   if (!feature || !untrue(feature)) return card;
   const at = NPC_FEATURES.indexOf(feature);
-  const next = NPC_FEATURES.map((_, k) => NPC_FEATURES[(at + 1 + k) % NPC_FEATURES.length]).find((x) => !features.has(x) && !untrue(x));
+  const after = NPC_FEATURES.map((_, k) => NPC_FEATURES[(at + 1 + k) % NPC_FEATURES.length]).filter((x) => !untrue(x));
+  const next = after.find((x) => !features.has(x)) ?? after[0]; // in the largest places every one is taken: a look two people share before one that cannot be hers
   if (!next) return card;
   features.add(next);
   return { ...card, physical: { ...card.physical, feature: next } };
