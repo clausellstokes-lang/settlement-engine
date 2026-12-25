@@ -36,6 +36,11 @@ No sentence a person reads is changed here.
 10: the brewery's two varied lines take their neighbours' condition (a tavern, no siege) and the neighbour's own sentence for a siege. The
    neighbours name the siege alone, so an isolated place is not refused; no other atom says that the roads are shut.
 
+Compared before (204a2a7eb) and after, over 635 files (all of tests/lint, docs, copy, data, audit and architecture but the closed ones, and
+every test that names a changed module), the failing names and their messages: no name is new, and three go green (defenseWordsFindings,
+tabSentencesOnce, and a row of tailCrisisBatch3). Records moved: the expected sentences of crisisHooks, plotHooks and tailDisplayCivic2Batch1, the
+count of the houses' late lines (38 to 40, tests/generators/houseDescLateReRead.test.js), and the count of calm claims (13 again).
+
 ## Sentences of the pass held to be wrong
 1. A LOST CONDITION, cured here (src/generators/power/ownLines.js, RESTS_ON): three lines of the religious power are found by
    their opening words, and the pass changed the openings, so they were said where no church or priest stands. They are "The clergy
