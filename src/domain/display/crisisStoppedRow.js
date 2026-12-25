@@ -763,6 +763,8 @@ export function supplyOfRow(settlement, kind, row, crises) {
   if (kind === 'income') return lackOfIncome(s, r, active);
   const lack = supplyOfHouse(s, r.institution);
   if (!lack) return null;
+  // an institution of which nothing goes on sells nothing (supply/supplyMarks.js :: supplyMarksOf)
+  if (lack.state === 'stopped') return lack;
   const depends = serviceDepends(serviceRowDependence(s, r)) || (!hasGoodsAccount(/** @type {any} */ (s)) && supplyToldShort(s, r.institution));
   return depends ? lack : null;
 }

@@ -197,7 +197,10 @@ function workedAnew(settlement, roster, opts = {}) {
   };
   const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, ...(opts.unweighed === true ? { unweighed: true } : {}) };
   // GOVERNMENT ONE 3: the town worked out again has the shape of the record it is laid beside, and the same power in its seat
-  const again = rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
+  // which wares a good taken off still leaves coming in is asked of the imports the record holds, not of the list this working draws (supply/goodsTownInputs.js :: struckLines)
+  const lists = typeof opts.holdTradeLists === 'object' ? opts.holdTradeLists : rec(settlement.economicState);
+  const settings = Array.isArray(rec(config.customTradeGoods).removed) ? { ...config, _importsHeld: lists.primaryImports ?? [] } : config;
+  const again = rec(generateSettlementPipeline(copy(settings), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
   for (const [i, { home }] of homesOfQuarrels(again).entries()) if (made[i]) home.conflicts = made[i].quarrels;
   const worked = rec(settlement.powerStructure).seat ? foldSeat(again, { twin: settlement }) : again;
   return opts.holdSeat ? keepTheSeat(worked, opts.holdSeat) : underMakersGovernment(worked, settlement);

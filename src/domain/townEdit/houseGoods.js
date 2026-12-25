@@ -275,8 +275,10 @@ function applyGood(spec, settlement, change, saved = settlement) {
   const back = !spec.add ? [] : [...wentOf(settlement).filter((l) => low(l.label) !== key && !struck.has(low(l.label))), wentOf(settlement).find((l) => l.list === spec.list && low(l.label) === key) ?? { list: spec.list, label, at: held[spec.list].length }];
   const offered = withLines(held, back);
   const first = workTown(settlement, roster, { holdTradeLists: moves ? held : true, holdSeat, reads: GOODS_PARTS });
-  const second = workTown(changed, roster, { holdTradeLists: moves ? offered : true, holdSeat, reads: GOODS_PARTS });
-  const barred = new Set(struckLines(rec(changed.config)).filter(({ side }) => side !== 'exports').flatMap(({ wares }) => wares));
+  // the good itself stands in no list of the second working, or the shares of income would follow which of several was taken off last
+  const without = spec.add ? offered : { ...offered, [spec.list]: offered[spec.list].filter((l) => low(l) !== key) };
+  const second = workTown(changed, roster, { holdTradeLists: moves ? without : true, holdSeat, reads: GOODS_PARTS });
+  const barred = new Set(struckLines(rec(changed.config), offered.primaryImports).filter(({ side }) => side !== 'exports').flatMap(({ wares }) => wares));
   const lists = moves ? listsAfter(held, offered, listsOf(first.economicState), listsOf(second.economicState), barred, { list: spec.list, key, add: spec.add }) : null;
   const { parts, units } = takeUnits(settlement, first, second, first, GOODS_PARTS);
 
