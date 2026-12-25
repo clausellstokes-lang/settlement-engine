@@ -139,7 +139,8 @@ describe('an own line that is not so gives way to a ready line of the power\'s k
     const gaveWay = (said) => { expect(said.endsWith(' Behind the Merchants.')).toBe(true); expect(POWER_DESCRIPTION_LINES.Religion).toContain(said.slice(0, -' Behind the Merchants.'.length)); };
     const priests = [[['Parish church']], [['Priest (resident)']], [[], [{ name: 'Ana', role: 'Priest' }]]];
     for (const line of ['The village priest is the most educated person for miles; in a place this small, people follow the priest in practical matters too.', 'The hamlet priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.',
-      'The local clergy serve a real pastoral role; their moral authority has limited political reach but is genuinely respected.', 'The clergy stand at the margins of civic life; people respect them, but they have little say in politics.']) {
+      'The local clergy serve a real pastoral role; their moral authority has limited political reach but is genuinely respected.', 'The clergy stand at the margins of civic life; people respect them, but they have little say in politics.',
+      'There are clergy here, but the church has little say in how the place is run; organized crime has pushed it aside.', 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.' /* as a saved town holds it */]) {
       gaveWay(at(line, ['Wayside shrine', 'Access to parish church']));
       for (const [names, npcs] of priests) expect(at(line, names, npcs)).toBe(`${line} Behind the Merchants.`);
     }

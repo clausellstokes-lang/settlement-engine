@@ -47,14 +47,15 @@ export function standsHere(s) {
   return { watch, armed: watch || garrison || militia || mercenary, church: hasChurch, clergy, guilds: craftGuildStands(s) };
 }
 /**
- * The power step's lines that rest on what stands here (rulingStructure.js, militaryForceLine.js), each with what makes it so.
+ * The power step's lines that rest on what stands here (rulingStructure.js, militaryForceLine.js), each with what makes it so. A line is
+ * known by the words it opens with: one that is said anew is written in here too, beside the older words that a saved town still holds.
  * @type {ReadonlyArray<readonly [RegExp, (here: Stands) => boolean]>}
  */
 const RESTS_ON = Object.freeze([
   [/^(?:Town|City) watch; [^.]*\./, (/** @type {Stands} */ here) => here.watch],
   [/^No watch or patrol stands here; [^.]*\./, (/** @type {Stands} */ here) => !here.armed],
-  [/^(?:The \w+ priest is|The local clergy serve|Clergy are present|Clergy operate here) [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
-  [/^(?:Church institutions|Church holds|Clergy and church institutions|Major church institutions [^.]*\.) [^.]*\./, (/** @type {Stands} */ here) => here.church],
+  [/^(?:The \w+ priest is|The local clergy serve|The clergy stand|There are clergy here,|Clergy are present|Clergy operate here) [^.]*\./, (/** @type {Stands} */ here) => here.clergy],
+  [/^(?:The faith has a settled place in public life;|Church institutions|Church holds|Clergy and church institutions|Major church institutions [^.]*\.) [^.]*\./, (/** @type {Stands} */ here) => here.church],
   [/^(?:Well-organi[sz]ed craft guilds|Craft guilds|Artisan guilds) [^.]*\./, (/** @type {Stands} */ here) => here.guilds],
 ]);
 
