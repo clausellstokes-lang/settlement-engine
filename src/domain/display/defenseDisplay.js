@@ -407,7 +407,7 @@ export function deriveSupportingCapabilities(settlement) {
       label: 'Legal Infrastructure',
       status: (court || judges) && prison ? `${courtWord} + Prison` : court || judges ? `${courtWord} only` : prison ? 'Prison only' : 'None',
       color: court && prison ? '#1a3a5a' : court ? '#3a5a7a' : prison ? '#7a5a3a' : '#9c8068', score: null,
-      note: (court || judges) && prison ? 'Wrongdoers can be arrested, tried and jailed.' : court || judges ? 'Cases are heard; with no prison, the sentence can only be a fine or exile.' : prison ? 'People are jailed without a trial.' : 'No court sits here, and there is nowhere to hold an offender.',
+      note: (court || judges) && prison ? 'Wrongdoers can be arrested, tried and jailed.' : court || judges ? 'Cases are heard; with no prison, the sentence can only be a fine or exile.' : prison ? 'People are jailed without a trial.' : courtOfLaw('No court sits here, and there is nowhere to hold an offender.', r),
     },
     {
       label: 'Medical Readiness',
@@ -1093,7 +1093,7 @@ function guardLineShippedOf(settlement, stored) {
 import { saidOfMany } from './oneHouseOrMany.js';
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
-import { judgesByNameOf, lawFearedHere, smallDealingOnly } from './defenceTruths.js';
+import { courtOfLaw, judgesByNameOf, lawFearedHere, smallDealingOnly } from './defenceTruths.js';
 /** (1) One ring where no law stands to be feared, or where violence is common all the same. */
 export const RING_WITH_NO_LAW_NOTE = 'One criminal ring decides what crime is allowed here. Its rules are predictable and it can be bargained with; it lives on protection money.';
 /** (2) A few people's dealing, and no gang. */
@@ -1105,6 +1105,6 @@ export const SMALL_DEALING_NOTE = 'A few people here deal in stolen or forbidden
  * @returns {{ key: string, label: string, color: string, bg: string, note: string }}
  */
 function ringNoteAsTheLawStands(row, settlement) {
-  if (row.key === 'organized' && row.note !== RING_AMONG_RIVAL_GANGS_NOTE && /violence|streets quiet/.test(row.note) && !lawFearedHere(settlement)) return Object.freeze({ ...row, note: RING_WITH_NO_LAW_NOTE });
+  if (row.key === 'organized' && row.note !== RING_AMONG_RIVAL_GANGS_NOTE && /violence|streets quiet/i.test(row.note) && !lawFearedHere(settlement)) return Object.freeze({ ...row, note: RING_WITH_NO_LAW_NOTE });
   return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && smallDealingOnly(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTE }) : row;
 }

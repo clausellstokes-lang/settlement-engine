@@ -114,7 +114,7 @@ import { legibilityRung } from './legibilityRung.js';
 import { waterAccessKind } from '../../tradeRouteSemantics.js';
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { chainCrisisStateShown } from '../../facts/tradeAtWork.js';
-import { factsAnswered } from '../../facts/factsAnswered.js'; import { casesHeardHere } from '../defenceTruths.js'; import { defenceOf } from '../../facts/defence.js'; // BAR8-DESKS-2 (BR32 (4)): the Legal row's own court keys the internal row; FAULTS-WATCH item 5: and its live prison
+import { factsAnswered } from '../../facts/factsAnswered.js'; import { casesHeardHere, rungOfLaw } from '../defenceTruths.js'; import { defenceOf } from '../../facts/defence.js'; // BAR8-DESKS-2 (BR32 (4)): the Legal row's own court keys the internal row; FAULTS-WATCH item 5: and its live prison
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
 import { corpusAdmittingDefenceLines } from './defenceLineDisqualifiers.js'; import { corpusAdmittingPostureLines } from './postureLineDisqualifiers.js'; import { eachSaidOfMany } from '../oneHouseOrMany.js';
 import { printedRuleNameOf } from '../../seat/seatRead.js'; import { withPossessiveTurnedLine } from '../powerSentenceName.js';
@@ -792,9 +792,9 @@ export function defenseThreatProse(settlement, options = {}) {
     // courthouse, or a live house that drew a court service), not `compound.hasCourtSystem`, a NAME test that takes every
     // town hall for a court. Read off the flag, ten towns of the thirty and the 720 drew the full legal chain's "A thing done
     // wrong … goes somewhere and takes time" beside "Prison only / Detention without process. Arbitrary enforcement."
-    internal: rung(internalRowPoolKey(
+    internal: rungOfLaw(rung(internalRowPoolKey(
       casesHeardHere(settlement), defenceOf(settlement).prison, // FAULTS-WATCH item 5: the row's own (live) prison, not `compound.hasPrison`
-    )),
+    )), settlement),
     economic: rungWith(
       economicRowPoolKey(dp.scores?.economic),
       foodTradesPoolKey(settlement?.defenseProfile?.chainModifiers),

@@ -364,7 +364,7 @@ export function buildThreatAssessment(r) {
   } else if (prison) {
     intA += 'People are locked up without trial.';
   } else {
-    intA += 'There is no court and no gaol.';
+    intA += courtOfLaw('There is no court and no gaol.', r);
   }
   result.push({
     label: 'Internal Security',
@@ -499,7 +499,7 @@ export const moneyShortShown = (r) => nothingLaidByShown(r)
   && atomHolds('prosperity: \u2265 comfortable', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) !== true;
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
-import { judgesByNameOf, openHarbour, someoneArmed, whyPassedBy } from './defenceTruths.js';
+import { courtOfLaw, judgesByNameOf, openHarbour, someoneArmed, whyPassedBy } from './defenceTruths.js';
 
 /**
  * WHETHER A RAID GETS THROUGH (5): only where the Invasion & War row says so, Weak or Critical with nobody to see it off. Where the band

@@ -413,6 +413,6 @@ const BY_ROAD = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
 ]));
 /** @param {string} text @param {unknown} record @returns {string} */
 export function gatesAndTheWater(text, record) {
-  if (typeof text !== 'string' || !/ (?:gates|walls) /i.test(text) || !comesByWater(record)) return text;
+  if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text) || !comesByWater(record)) return text;
   return BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text);
 }

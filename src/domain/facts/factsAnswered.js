@@ -17,7 +17,7 @@
  */
 import { factsOf } from './factsOf.js';
 import { owesDebtShown } from '../display/solvencyShown.js';
-import { judgesByNameOf } from '../display/defenceTruths.js';
+import { judgesByNameOf, templeByName } from '../display/defenceTruths.js';
 
 /**
  * @param {unknown} settlement
@@ -31,6 +31,7 @@ export function deskFactsOf(settlement) {
   const facts = /** @type {ReturnType<typeof factsOf> & { readonly placeDebt: boolean }} */ (Object.defineProperties({}, {
     ...Object.getOwnPropertyDescriptors(read),
     placeDebt: { enumerable: true, get: () => owesDebtShown(settlement) },
+    sacredHouse: { enumerable: true, get: () => read.sacredHouse || templeByName(settlement) },
     courtSits: { enumerable: true, get: () => read.courtSits || byName() },
     courtOrGaol: { enumerable: true, get: () => read.courtOrGaol || byName() },
     defence: { enumerable: true, get: () => (read.defence?.court === false && byName() ? Object.freeze({ ...read.defence, court: true }) : read.defence) },

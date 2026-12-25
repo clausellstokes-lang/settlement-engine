@@ -50,6 +50,19 @@ export function judgesByNameOf(r) {
 /** Whether the page says that cases are heard: a court sits, or a printed name says that somebody judges. @param {Rec} r @returns {boolean} */
 export const casesHeardHere = (r) => courtHoldersOf(r).length > 0 || judgesByNameOf(r) !== null;
 
+/** Whether a printed name says "temple" where no church of the place stands: a small hospital that some peoples call a healing temple. @param {Rec} r @returns {boolean} */
+export const templeByName = (r) => standing(r).some((n) => /\btemple$/i.test(String(institutionDisplayNameShownIn(n, r) || n)) && !/^access to\b/i.test(n));
+
+/**
+ * "No court" is "no court of law" where a house prints as another kind of court (the Khan's court, the Sovereign's court, the merchants'
+ * court) and nobody here hears cases. @template T @param {T} text @param {Rec} r @returns {T}
+ */
+export function courtOfLaw(text, r) {
+  if (typeof text !== 'string' || !/\b(?:[Nn]o|[Ww]ithout a|keeps no) court\b(?! of law)/.test(text) || casesHeardHere(r)) return text;
+  return standing(r).some((n) => /\bcourt$/i.test(String(institutionDisplayNameShownIn(n, r) || n)))
+    ? /** @type {T} */ (/** @type {unknown} */ (text.replace(/\b([Nn]o|[Ww]ithout a) court\b(?! of law)/g, '$1 court of law'))) : text;
+}
+
 /** The stored sentences that deny a court, and what each says where the magistrates hear cases. @type {ReadonlyArray<readonly [string, string]>} */
 const DENIES_A_COURT = Object.freeze([
   Object.freeze(/** @type {const} */ ([' Without a court or a prison, wrongdoers are fined, driven out or beaten.', ' {Who} {hear} cases, but there is nowhere to hold the guilty.'])),
@@ -82,7 +95,12 @@ export function courtSaidByItsName(text, r) {
     const j = judgesByNameOf(r);
     if (j) for (const [was, is] of DENIES_A_COURT) out = out.replace(was, is.replace('{Who}', j.who.charAt(0).toUpperCase() + j.who.slice(1)).replace('{who}', j.who).replace('{hear}', j.many ? 'hear' : 'hears'));
   }
-  return /** @type {T} */ (/** @type {unknown} */ (out));
+  return /** @type {T} */ (/** @type {unknown} */ (courtOfLaw(out, r)));
+}
+/** A drawn line (its `sentence`) with the court it denies named. @template {{ sentence?: unknown } | null} L @param {L} rung @param {Rec} r @returns {L} */
+export function rungOfLaw(rung, r) {
+  const said = courtOfLaw(rung?.sentence, r);
+  return !rung || said === rung.sentence ? rung : Object.freeze({ ...rung, sentence: said });
 }
 
 // ── 1: IS THERE A LAW TO FEAR ──
