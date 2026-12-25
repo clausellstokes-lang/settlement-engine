@@ -585,7 +585,7 @@ export const SITE_WORDS = Object.freeze([
   row(['read town', 'understand town', 'underlined names', 'open npc'], [`${GUIDE}#read-a-dossier`, `${GUIDE}#choose-a-page`]),
   row(['find npcs page', 'pages list', 'page overview', 'sections'], [`${GUIDE}#choose-a-page`]),
   row(['summary', 'overview', 'town at glance', 'brief', 'tldr'], [`${GUIDE}#choose-a-page`, `${GUIDE}#read-a-dossier`]),
-  row(['adventure hooks', 'quest ideas', 'adventure seeds', 'hooks'], [`${GUIDE}#at-the-table`, `${GUIDE}#choose-a-page`]),
+  row(['adventure hooks', 'quest ideas', 'adventure seeds', 'hooks', 'encounter', 'encounters', 'encounter ideas'], [`${GUIDE}#at-the-table`, `${GUIDE}#choose-a-page`]),
   row(['map towns', 'place on map', 'own map', 'put towns together'], ['/realm', '/roadmap#world-map']),
   row(['link towns', 'join settlements'], ['/roadmap#world-map', '/realm']),
   row(['skip ahead', 'next year', 'let time run'], ['/about/what-this-is#when-time-passes', '/realm']),
