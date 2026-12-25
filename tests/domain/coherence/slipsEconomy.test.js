@@ -43,7 +43,8 @@ function cardsOf(s) {
   const chains = chainsOnPage(s), names = s.institutions.map(nameOf);
   const { lineOf } = flowFiltersOf({ chains, institutionalServices: [], incomeSources: [], town: s, flowFilter: 'all' });
   return chains.map((c) => { const line = lineOf.get(c) ?? [...lineOf.values()].find((l) => l.chain.chainId === c.chainId && l.chain.needKey === c.needKey);
-    return { id: c.chainId, word: line?.word ?? '', mark: line?.mark ?? null, spent: c.resourceDepleted === true && !magicNoteStanding(c, s), // a ground that magic makes up for still gives
+    return { id: c.chainId, word: line?.word ?? '', mark: line?.mark ?? null, dry: c.resourceDepleted === true && !magicNoteStanding(c, s), // a harvest that magic makes up for still stands
+      spent: c.resourceDepleted === true && !(magicNoteStanding(c, s) && !/stores|remedies|healing|processed goods/i.test(String(c.magicNote))), // and its ground is named where the note tells of the ground
       from: chainSourceOf(line?.chain ?? c, chainPrintName(line?.chain ?? c, s)),
       via: chainHousesOf(line?.chain?.processingInstitutions ?? c.processingInstitutions, names, { chain: c, town: s }).map((h) => h.name), outs: chainOutputsOnCard(line?.chain ?? c, s, { audience: 'owner' }).slice(0, 3) }; });
 }
@@ -88,7 +89,7 @@ describe('who makes what, and of what', () => {
   });
   test('a harvest from a worked-out ground has no card, and a card names no stone, fur or ore won from one', () => {
     expect(where(({ cards }) => cards.filter((c) => c.spent && /^(Running|Trade dependent)$/.test(c.word)).flatMap((c) => c.outs.filter((o) => ['Quarried stone', 'Furs and pelts', 'Precious metals'].includes(o)).map((o) => `${c.id} gives ${o}`)))).toEqual([]);
-    expect(where(({ cards }) => cards.filter((c) => c.spent && ['reed_marsh', 'forage', 'hunting', 'river_fishing'].includes(c.id) && c.word !== 'Magically sustained').map((c) => c.id))).toEqual([]);
+    expect(where(({ cards }) => cards.filter((c) => c.dry && ['reed_marsh', 'forage', 'hunting', 'river_fishing'].includes(c.id) && c.word !== 'Magically sustained').map((c) => c.id))).toEqual([]);
   });
   test('every chain with an institution of its own says its state', () => {
     expect(where(({ cards }) => cards.filter((c) => !c.word && !c.mark && c.via.some((h) => !/^access to/i.test(h))).map((c) => `${c.id} via ${c.via}`))).toEqual([]);

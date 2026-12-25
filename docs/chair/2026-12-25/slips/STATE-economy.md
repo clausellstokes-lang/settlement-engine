@@ -2,7 +2,7 @@
 
 Lane: lane/slips-economy-2026-12-25, cut from lane/join-7-2026-12-25 at 83a364e4.
 The work: the 74 pairs of docs/chair/2026-12-25/slips/economy.md. No pull request, by the order.
-The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559).
+The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. The last run stands on that one.
 
 ## What stands
 The cures of all 74 numbers, each with its reason below. No draw was added, moved or taken away: the same seed gives the same people, institutions,
@@ -40,7 +40,7 @@ New files:
 - 92: left. Honey is sold and fine wax is wanted: a place can have the first and too little of the second.
 - 98: cured. The carts on the road out hold cloth, not wool. arrivalProse.js.
 - 99: cured. Where trade is slow the keeper wants to keep the house going. wantOnPrices.js.
-- 102, 190: cured. A harvest from a ground that is worked out has no card, a chain at work names no worked-out ground as its source, and no card names stone, furs or precious metals won from one. chainWorkers.js.
+- 102, 190: cured. A harvest from a ground that is worked out has no card, a chain at work names no worked-out ground as its source, and no card names stone, furs or precious metals won from one. Where the card says that magic makes up for the ground, the harvest stands and the ground is named. chainWorkers.js.
 - 103: cured. Leather goods and kept food come from the butcher, the dairy and the leather trades; horses from the stables. chainWorkers.js.
 - 134, 162: cured. The sentence says that some of the wool is sold raw, or that nobody works it. The annex, economy.
 - 135, 239: cured. "Of the food raised here, X comes first" stands beside bread that is bought. The annex, economy.
@@ -114,14 +114,42 @@ Where it stands is in brackets.
 40. The three drink lines and the rough stone and plain plates lines of institutionServices.js, without "Cheap.", "cheap" and "cheaply", and nothing added.
 41. "Wool is woven here, and there is no fulling mill for the cloth." [validationOnPage.js]
 
+## Neighbours cured by the same cures
+- A quarry, a hunting ground or a vein that is worked out gives no stone, no furs and no precious metals on a card, though its institutions work on with goods that are bought.
+- "Needs grain from outside" on a room to let is "Food costs more here."
+- A chain that a worked-out mine is filed under names who else does the work.
+
 ## What is next
-1. The named tests of every touched file against the start commit; tests whose ground was changed on purpose are set to the new truth.
-2. The spies' fence, types, strict types, lint, the build, the boot smoke.
-3. The list's settlements forged and read once more.
+Nothing of the list is open. For the chair: the banked lists below, and the recorded settlements.
 
 ## What is red, and why
-Being measured now, against the start commit. The shrink-only lists and the recorded settlements are not edited here.
+Measured by name, the start commit against this lane: every test file that reads a file touched here, 560 of them, and after that each file that was red here and
+green there, run again on the lane.
+- Green there and red here, all of them lists the chair closes, none edited here:
+  - tests/lint/presumptionClasses.walker.test.js and tests/lint/presumedThings.walker.test.js: the reworded lines leave their old rows and stand undeclared under new
+    words, in historyData.js, incomeLineSiblings.js, economicState.js, institutionDescVariants.js and titleSecretsPresentations.js; the table of old and new lines in
+    linesResaid.js is counted as well, though it draws nothing. goalSecretRefusals.js reads one hit fewer than its count.
+  - tests/lint/samenessHideable.walker.test.js, phase 3 rule 2: the two smelter lines no longer need a mine, and the ore line and the medicines line have new words.
+  - tests/lint/stablePickIds.walker.test.js: viability DG2 and DN2, and traditionDescription ECON.lesser.1, .2 and .3, reworded in place.
+- Red there already, with a row more or a figure moved here:
+  - tests/lint/factLayers.walker.test.js: one line of chainWorkers.js and one of tradeListDisplay.js, readers that are not on the list.
+  - tests/lint/proseCorpusBytes.test.js: economy.generated.js and general.generated.js grew by their marks.
+  - tests/lint/proseComposed.walker.test.js: the four COMMERCE pools read one field more.
+  - tests/lint/priceLines.walker.test.js: the new rows are the joined search's, none is this lane's.
+- Every other red of those files stands on the start commit with the same words, or comes with the joined copy (goodNamesPrinted, whatChangesPages).
+- Three byte ceilings of the built site are over on the start commit too: the generation worker, the engine and data-lazy.
+- tests/property/espionageRiderDormancyFence.test.js is green, and its number has not moved.
+
+## The recorded settlements
+Not recorded again. generator-golden-master.json, generator-golden-master-lit.json, dossier-prose-manifest-golden.json and the snapshot of goldenViewModel.test.js
+differ on every row they hold on the start commit already, with the same test names red there and here.
+What this lane moves in a record is words alone: the same births forged on the joined copy and on this lane, 344 of them, of every size, calm and in fifteen crises,
+were compared field by field. The fields that differ are sentences: the arrival scene, the lines of services, of institutions and of incomes, the food line, a
+tension's sentence and its sides, a hook of an old event, and a person's constraint, want, manner and secret. No name, count, list, price, power or step of any
+draw differs.
 
 ## How to run the proof again
 - npx vitest run tests/domain/coherence/slipsEconomy.test.js tests/domain/coherence/slipsEconomyWords.test.js
-- The pages: docs/chair/2026-12-25/slips/FORGE-AND-PRINT.md.
+  (the first is the sweep: under a minute, red on the start commit when copied there)
+- npm run build, then node scripts/boot-smoke.mjs --dist dist
+- The pages: docs/chair/2026-12-25/slips/FORGE-AND-PRINT.md. The numbers above were read there again, on the list's own settlements.

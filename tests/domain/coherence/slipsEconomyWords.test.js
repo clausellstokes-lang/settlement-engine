@@ -110,6 +110,12 @@ describe('who makes what, and of what', () => {
     expect(chainSourceOf(card(town, 'beekeeping_wax'))).toBe('Ancient grove');
     expect(chainSourceOf(card(townOf({ houses: ['Weavers/Textile workers'], chains: [{ ...cloth, status: 'impaired', supply: { state: 'short', wares: ['wool'] } }], near: ['grazing_land'], spent: ['grazing_land'] }), 'textiles'))).toBe('Grazing land');
   });
+  test('where magic makes up for a worked-out ground, its harvest stands, and the ground is named only where the note tells of it', () => {
+    const more = { defenseProfile: { traditions: { hasArcane: true } }, config: { ...townOf().config, magicExists: true, priorityMagic: 80, nearbyResources: ['stone_quarry', 'foraging_areas'], nearbyResourcesDepleted: ['stone_quarry', 'foraging_areas'] } };
+    const at = (/** @type {any} */ over) => chainsOnPage(townOf({ houses: ["Mages' guild", "Wizard's tower", 'Alchemist shop', 'Stone quarry'], chains: [chainOf({ resourceDepleted: true, resourceCondition: 'depleted', ...over })], more }))[0];
+    expect(chainSourceOf(at({ chainId: 'stone', resource: 'Stone quarry', resourceKey: 'stone_quarry', magicNote: 'Arcane fabrication and stone-shaping partially offset depleted extraction' }))).toBe('Stone quarry');
+    expect(chainSourceOf(at({ chainId: 'herbalism', resource: 'Wild foraging areas', resourceKey: 'foraging_areas', magicNote: 'Alchemical remedies supplement treatment' }))).toBeNull();
+  });
   test('a worked-out quarry gives no stone, though the brickmaker works on', () => {
     const stone = chainOf({ chainId: 'stone', status: 'vulnerable', resource: 'Stone quarry', resourceKey: 'stone_quarry', resourceDepleted: true, processingInstitutions: ['Brickmaker'], outputs: ['Quarried stone', 'Building materials'] });
     expect(card(townOf({ houses: ['Brickmaker'], chains: [stone], near: ['stone_quarry'], spent: ['stone_quarry'] }), 'stone').outputs).toEqual(['Building materials']);

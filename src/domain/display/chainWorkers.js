@@ -43,6 +43,8 @@ const WORKERS = Object.freeze({
 const HARVESTS = new Set(['reed_marsh', 'forage', 'hunting', 'river_fishing']);
 /** The good a chain wins from its ground, beside what is made here of goods brought in: a worked-out ground gives none. @type {Readonly<Record<string, string>>} */
 const WON_FROM_THE_GROUND = Object.freeze({ stone: 'Quarried stone', furs_north: 'Furs and pelts', precious_metals_mining: 'Precious metals' });
+/** The magic notes that tell of stores, of healing or of goods made without the usual materials, and nothing of the ground (`magicProvisionShown.js`). */
+const NOT_OF_THE_GROUND = /stores|remedies|healing|processed goods/i;
 /** The states of a chain at work. */
 const AT_WORK = new Set(['running', 'operational', 'entrepot', 'vulnerable']);
 /** How many outputs a card names. */
@@ -115,9 +117,11 @@ function onItsGround(chain, town) {
  * @template {ChainRow} C @param {C} chain a row of `economicState.activeChains` @param {unknown} town the settlement @returns {C | null}
  */
 export function chainAsWorkedHere(chain, town) {
-  const id = String(chain.chainId ?? ''), kept = chain.status === 'magically_sustained' || Boolean(magicNoteStanding(chain, town)); // magic keeps it up, and its card says so
-  const spent = chain.resourceDepleted === true && !kept && chain.substituteActive !== true;
-  if (spent && HARVESTS.has(id)) return null;
+  const id = String(chain.chainId ?? ''), sustained = chain.status === 'magically_sustained', note = sustained ? '' : magicNoteStanding(chain, town);
+  const dry = chain.resourceDepleted === true && !sustained && chain.substituteActive !== true;
+  // where the card says that magic makes up for it, a harvest stands; and the ground is named where it is the ground that magic helps
+  const spent = dry && (!note || NOT_OF_THE_GROUND.test(String(chain.magicNote)));
+  if (dry && !note && HARVESTS.has(id)) return null;
   const short = chain.status === 'impaired' || ['short', 'stopped'].includes(String(/** @type {{ state?: unknown } | undefined} */ (chain.supply)?.state ?? ''));
   // where another ground of the settlement stands in for the worked-out one, that ground is the source (`chainHouses.js :: chainSourceOf`)
   const stoodIn = chain.resourceDepleted === true && chain.substituteActive === true && chain.resourceInputCondition === 'available';
