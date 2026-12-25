@@ -24,7 +24,7 @@ their kinds, their strengths and every number stand as the seed gives them.
 
 ## What is next
 
-The named tests, types and build on the merged tree, and the pages of the listed settlements read once more.
+Nothing of this list is open. The chair closes the registers and the goldens named under "What is red and why".
 
 ## How to run the proof again
 
@@ -34,7 +34,33 @@ The named tests, types and build on the merged tree, and the pages of the listed
 
 ## What is red and why
 
-See "What moved" below; it is filled as the named tests are laid beside the start commit.
+Each red file was laid beside the join lane at 148fa09c, test name by test name. What is not named here was red there with the same names.
+
+Tests set to the new truth, each with its reason on the line:
+
+- tests/generators/bar2People2Trade.test.js: a line on contracts, on clients or on a shared training asks one work of the two, so three witnesses moved to other towns.
+- tests/generators/faultsPeople.test.js: a castellan and a watch commander with a seat among the merchants have no shop; the masters of a trade keep the trade's lines.
+- tests/generators/tailTiesBatch2.test.js: the captain's file is a line of the criminals, read on another town.
+- tests/domain/bar8DesksEco.test.js: the brewer's secret as it is now said; its declaration stands.
+- tests/lint/personMentionCase.walker.test.js: the "them" of sentence "never charges them for the answer" is classed by hand.
+
+The ledgers docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json and institutionDescVariants.INSTITUTION_DESC_VARIANTS.json
+hold the reworded lines letter for letter; no declaration in them moved. The compendium (generated) and the search say "Mentor and pupil"; the entry's address stands.
+
+For the chair to close, the lane has not touched them:
+
+- The goldens hold the words of births: generator-golden-master.json, generator-golden-master-lit.json, dossier-prose-manifest-golden.json, the
+  goldenViewModel snapshot, the frozen towns of the sample pages, and the number in tests/property/espionageDormancyFence.test.js. All were
+  red on the join lane. Two sets of births laid side by side, the lane's and the join's, differ in words only (and in the number of the line a tie
+  says): no person, tie, kind, strength or figure moved. tests/property/espionageRiderDormancyFence.test.js is green and its number stands.
+- supabase/functions/_shared/engineBundle.js is older than the source, as on the join lane: it is built anew where the lanes meet.
+- scripts/lib/writer-dark-register.mjs: the row "proseVariant on relationships" is to be struck. Every page now reads the number of a tie's line
+  through linesThatFit.js. Until it is struck tests/lint/writerReach.walker.test.js stops as it loads.
+- tests/domain/storedTitleHonorific127.test.js: src/domain/people/linesThatFit.js reads `gender` twice (a beard on a woman's card; the title in the culture's words, handed to titleShownIn).
+- tests/lint/factLayers.walker.test.js: one reader more, src/domain/people/linesThatFit.js.
+- tests/lint/tuningRegister.walker.test.js: one named number more, POSTED_AT in src/domain/voices/roots.js, and the numbers of roots.js and bonds.js have one more dependent.
+- tests/lint/presumedThings.widened.register.json holds two old lines (the go-between of the hamlet, the brewer's taverns).
+- The generation worker's file is past its ceiling, as on the join lane; the lane adds about one part in a hundred. What the first page loads is no larger.
 
 ## Every number of the list
 
