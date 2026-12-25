@@ -53,6 +53,8 @@ Tests set to the new truth, each with its reason on the line:
 - tests/lint/presumedThings.shared.mjs: the count of goalSecretRefusals.js, two fewer, since the brewer's line names no taverns.
 - tests/lint/boundCardLinesReaders.walker.test.js: linesThatFit.js is one more reader through the helper it asks for.
 - tests/domain/bar4PeopleKinds.test.js: a teacher's line is written the elder first, so one row says it the other way round and one witness moved.
+- tests/generators/bar3People2Rows.test.js: good-humoured and wrathful are contrary on the one table, so another pair of the same town stands as the witness.
+- tests/generators/tailTies2Batch1.test.js: the line on the single vote as it is now said.
 - tests/data/contraryTraits.test.js: births ask the one table, and no temper stands beside a flaw it denies.
 - tests/domain/rumors/rumourEdits.test.js: two rivals are rivals, not enemies, so the verdict on their bad blood is "Half right".
 - tests/generators/people/reflexiveSlot.test.js: the want of one who would serve the leaders of a power, as it is now said.
