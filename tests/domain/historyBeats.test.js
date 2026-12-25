@@ -32,7 +32,7 @@ function richHistorySettlement() {
       age: 261,
       founding: {
         age: 261,
-        reason: 'began as a toll collection point that became a permanent post',
+        reason: 'began as a place to collect tolls, and became a permanent post',
         foundedBy: 'military veterans given land grants',
         initialChallenge: 'rival claimants to the land',
         overcoming: 'through determination and cooperation',

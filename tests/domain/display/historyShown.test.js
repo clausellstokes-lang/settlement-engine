@@ -11,7 +11,7 @@ import { HISTORICAL_EVENTS_DATA } from '../../../src/data/historyData.js';
 import { HISTORY_DESC_VARIANTS } from '../../../src/data/historyDescVariants.js';
 
 const event = (over) => ({ name: 'The Migration', type: 'demographic', templateType: 'population_friction', yearsAgo: 92, severity: 'major',
-  description: 'Newcomers and long-settled residents settled into a slow, grinding antagonism that never quite boiled over', lastingEffects: [], plotHooks: [], ...over });
+  description: 'Newcomers and long-settled residents disliked each other for years without coming to blows', lastingEffects: [], plotHooks: [], ...over });
 const town = (history) => ({ id: 's1', name: 'Ford', tier: 'town', history: { age: 200, founding: null, historicalEvents: [], currentTensions: [], eventsTimeline: [], legacyAnnotations: [], ...history } });
 
 describe('an old record, its names and sentences put right where they are printed', () => {
@@ -27,7 +27,7 @@ describe('an old record, its names and sentences put right where they are printe
     eventsTimeline: [{ name: 'The Plague Years', type: 'disaster', yearsAgo: 92 }],
     legacyAnnotations: [{ eventName: 'The Heresy Trials', yearsAgo: 92, annotation: 'the Heresy Trials (92 years ago) set up ways of doing things' }],
     currentTensions: [
-      { type: 'population_friction', description: 'Newcomers and long-settled residents settled into a slow, grinding antagonism that never quite boiled over', factions: ['a'], plotHooks: [] },
+      { type: 'population_friction', description: 'Newcomers and long-settled residents disliked each other for years without coming to blows', factions: ['a'], plotHooks: [] },
       { type: 'economic_disparity', description: 'The merchant class prospers while common laborers fall behind, and the bitterness spreads', factions: ['a'], plotHooks: [] },
     ],
   });
@@ -45,9 +45,9 @@ describe('an old record, its names and sentences put right where they are printe
     expect(eventIdFor(h.eventsTimeline[0])).toBe(eventIdFor(old.history.eventsTimeline[0]));
   });
   it('a past event is told as past; a tension of today keeps, or takes, the present', () => {
-    expect(h.historicalEvents[2].description).toBe('The merchant class prospered while common labourers fell behind, and the bitterness spread');
+    expect(h.historicalEvents[2].description).toBe('Common labourers were bitter that the merchants prospered while they fell behind');
     expect(h.currentTensions[1].description).toBe('The merchant class prospers while common labourers fall behind, and the bitterness spreads');
-    expect(h.currentTensions[0].description).toBe('Newcomers and long-settled residents have settled into a slow, grinding antagonism that has never quite boiled over');
+    expect(h.currentTensions[0].description).toBe('Newcomers and long-settled residents dislike each other, though it has not come to blows');
     expect(h.historicalEvents[3].description).toBe(old.history.historicalEvents[3].description);
   });
   it('the spelling, and a small number in words', () => {

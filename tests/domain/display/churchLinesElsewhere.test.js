@@ -31,14 +31,14 @@ const CHURCH_WORD = /\b(church(es)?|parish(es|ioners?)?|cathedrals?|abbots?|abbe
 
 /** Each writer's stored line (its template's names filled as a birth fills them). */
 const STORED = Object.freeze([
-  'Tithes, offerings, and fees for burial and sacramental services collected by resident clergy.', // economicState.js:247
+  'Tithes, offerings, and fees for burials and sacraments, taken by the clergy here.', // economicState.js:247
   'Temple tithes', // the label incomeDisplayName.js prints for "Church Tithes"
   'Temple tithes & rents',
   'Mandatory tithes, and rents from land the faith owns.',
   'A grand temple keeps the faith in the city. Tithes are collected. Devotion runs deep.', // faithReading.js:487 among its kin
   INSTITUTION_SERVICES['Parish churches (10-30)']['Full religious coverage'].desc,
   INSTITUTION_SERVICES['Access to parish church']['Last rites'].desc,
-  'Formal church forgiveness, delivered by clergy with flexible interpretations of canon.', // servicesGenerator.js:262
+  'Formal church forgiveness, sold by clergy who read their canon loosely.', // servicesGenerator.js:262
   'Druidic consultation', // the grove council's service, by name
   `Religious Authorities gains · ${STAKE_REASONS.gainsChurch}`,
   'Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical. They govern through the High Temple Council.', // rulingStructure.js
@@ -53,7 +53,7 @@ const STORED = Object.freeze([
   "The tithe is split, and the old house's property has no clear owner.",
   'The road climbs. A stone cathedral anchors the high ground.', // structuralValidator.js:291 inside its scene
   'The cathedral bell tower is the first thing visible from this direction.',
-  "The church's moral authority provides cover for sophisticated fraud. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity.", // safetyProfile.js:474
+  "People's trust in the church is cover for fraud: fake relics, forged dispensations, and corrupt clergy who are in it for the money.", // safetyProfile.js:474
   'The garrison chaplain and the commander are the same person, who is authorizing military action for reasons that sound theological.',
   "The settlement's chaplain also leads its armed men, and is authorizing military action for reasons that sound theological.",
   'The church is demanding veto power over council appointments. The council has not yet refused publicly.', // governanceNarrative.js:488

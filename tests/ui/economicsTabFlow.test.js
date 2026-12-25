@@ -420,7 +420,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
   };
 
   // Eighty characters exactly — the length the owner's screenshot was cut at.
-  const LONG_DESC = 'Payments in kind or coin from tenant farmers; the primary revenue at this scale.';
+  const LONG_DESC = 'Payments in kind or coin from tenant farmers, the main income of a place this small.';
   const WITH_INCOME = {
     ...SPEAKING,
     economicState: {

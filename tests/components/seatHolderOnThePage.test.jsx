@@ -145,7 +145,7 @@ describe('COHERENCE-POWERS-5 — the seat-holder on the rendered page (the guard
   // widened guard (holderStructuralLines + the subordinating markers) catches each. The control (no plant) stays green.
   const PLANTS = Object.freeze([
     { field: 'structuralPosition', line: 'Holds the seat, though the guild masters decide what it may do.' },
-    { field: 'activeConstraint', line: 'The family\'s say slowly shrinks beside the offices that run things.' },
+    { field: 'activeConstraint', line: 'Each year fewer people wait for the family\'s word.' },
     { field: 'goal', line: 'Keep their place in the good graces of the guild masters who truly run the seat.' },
   ]);
   /** The holder card's subordinate misses on the rendered page, with the holder's structural field overwritten. @param {any} s @param {string} key @param {{field: string, line: string} | null} plant */

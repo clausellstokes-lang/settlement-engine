@@ -147,7 +147,7 @@ describe('a hook never says town for a place that is not one', () => {
   test('a thorp reads its own noun', () => {
     const hooks = collectPlotHooks(record({
       tier: 'thorp',
-      hooks: ["The condemned doctrine is quietly practised still, by more of the town's leaders than would admit it"],
+      hooks: ["The condemned doctrine is still practised by more of the town's leaders than would admit it"],
     }));
     const line = hooks.find((h) => /doctrine/.test(h.text));
     expect(line?.text).toContain("the thorp's leaders");
@@ -156,7 +156,7 @@ describe('a hook never says town for a place that is not one', () => {
   test('a town keeps its own noun', () => {
     const hooks = collectPlotHooks(record({
       tier: 'town',
-      hooks: ["The condemned doctrine is quietly practised still, by more of the town's leaders than would admit it"],
+      hooks: ["The condemned doctrine is still practised by more of the town's leaders than would admit it"],
     }));
     expect(hooks.find((h) => /doctrine/.test(h.text))?.text).toContain("the town's leaders");
   });

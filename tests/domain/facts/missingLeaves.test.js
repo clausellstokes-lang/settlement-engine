@@ -23,8 +23,8 @@ describe('the founder (pattern 7a: one founder, the "Founded by" row is its home
     for (const kind of Object.values(FOUNDER_KIND)) expect(FOUNDER_KINDS).toContain(kind);
   });
   test('the record\'s founder and its kind; an unknown line reads as other; no founder is null', () => {
-    expect(founderOf({ history: { founding: { foundedBy: 'military veterans given land grants who brought their skills with them' } } }))
-      .toEqual({ text: 'military veterans given land grants who brought their skills with them', kind: 'military' });
+    expect(founderOf({ history: { founding: { foundedBy: 'military veterans who were granted land here and brought their skills with them' } } }))
+      .toEqual({ text: 'military veterans who were granted land here and brought their skills with them', kind: 'military' });
     expect(founderOf({ history: { founding: { foundedBy: 'a wandering bard' } } })).toEqual({ text: 'a wandering bard', kind: 'other' });
     expect(founderOf({ history: {} })).toBeNull();
     expect(founderOf(null)).toBeNull();

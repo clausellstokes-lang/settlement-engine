@@ -64,7 +64,7 @@ const NOT = [
   { row: 'C25320', seed: 'r2r-hamlet-139', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
   // RE-AIMED 2026-12-23 (d2c40b09df: safe or dangerous): was bar0-thorp-calm-rand-8, Unsafe now, where the original is true; the lowest thorp of its family whose label reads violence and draws the line
   { row: 'C25320', seed: 'bar0-thorp-calm-rand-27', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
-  { row: 'C14930', seed: 'bar0-hamlet-under_siege-rand-7', read: crimeLines, not: "The church's moral authority provides cover for sophisticated fraud. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity.", instead: "Fake relics and forged dispensations are sold here in the faith's name, by people who treat it as a commercial opportunity." },
+  { row: 'C14930', seed: 'bar0-hamlet-under_siege-rand-7', read: crimeLines, not: "People's trust in the church is cover for fraud: fake relics, forged dispensations, and corrupt clergy who are in it for the money.", instead: "Fake relics and forged grants are sold here in the faith's name, by people who are in it for the money." },
   { row: 'C10009', seed: 'r2r-thorp-45', read: issueTexts, not: STORES, instead: GROWN },
   { row: 'C19458', seed: 'r2r-village-21', read: issueTexts, not: STORES, instead: GROWN_MAGIC },
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where), RE-KEYED BY IDENTITY: the same town and claim, its fields grow 7 lbs more a day (1027 to 1034), so 1978 and 2560 read 1975 and 2556, the shares unmoved
@@ -75,7 +75,7 @@ const KEEP = [
   { seed: 'r2r-town-6', read: (/** @type {any} */ t) => safety(t, 'safetyDesc'), line: 'Everyone comes in by the gates, where the guard sees them.' },
   { seed: 'r2r-city-28', read: (/** @type {any} */ t) => safety(t, 'safetyDesc'), line: 'The constant monster threat keeps the guard exceptionally well-drilled and alert.' },
   { seed: 'r2r-thorp-20', read: (/** @type {any} */ t) => safety(t, 'guardEffectivenessDesc'), line: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.' },
-  { seed: 'r2r-town-15', read: crimeLines, line: "The church's moral authority provides cover for sophisticated fraud. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity." },
+  { seed: 'r2r-town-15', read: crimeLines, line: "People's trust in the church is cover for fraud: fake relics, forged dispensations, and corrupt clergy who are in it for the money." },
 ];
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);

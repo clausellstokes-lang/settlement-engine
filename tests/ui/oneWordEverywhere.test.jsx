@@ -83,8 +83,8 @@ describe('a house the siege has stopped: the mark, then the line of ordinary tim
   });
   test('a line the late table holds gives way too, and one a culture words its own way', () => {
     const city = { ...town, tier: 'metropolis', population: 40000, config: { culture: 'mesoamerican' }, institutions: [
-      { name: 'Brewery', category: 'Crafts', desc: 'Commercial-scale ale and beer production for the taverns; while the siege holds the roads none of it goes further. Major grain consumer and employer.' },
-      { name: 'Great cathedral', category: 'Religious', desc: 'Metropolitan cathedral. Seat of the highest regional religious authority. Its pilgrims cannot reach it while the siege holds.' },
+      { name: 'Brewery', category: 'Crafts', desc: 'Brews ale and beer on a commercial scale for the taverns; while the siege holds the roads none of it goes further. It uses a great deal of grain and employs many people.' },
+      { name: 'Great cathedral', category: 'Religious', desc: 'Metropolitan cathedral. The region\'s highest religious authority has its seat here, and its pilgrims cannot reach it while the siege holds.' },
       { name: 'Tavern', category: 'Economy', desc: 'Ale and talk.' }] };
     for (const audience of ['owner', 'reader']) {
       const [brewery, cathedral] = printRecordOf(city, { audience }).institutions;

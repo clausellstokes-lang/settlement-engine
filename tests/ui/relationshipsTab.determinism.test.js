@@ -96,7 +96,7 @@ describe('RelationshipsTab — the consolidated page', () => {
     ],
     factions: [{ name: 'The Guild', dominantCategory: 'economy', members: [{ id: 'm', name: 'Mugain', role: 'Clerk' }] }],
     conflicts: [{
-      parties: ['The Guild', 'The Wardens'], issue: 'Control of the toll bridge', stakes: 'Commercial supremacy',
+      parties: ['The Guild', 'The Wardens'], issue: 'Control of the toll bridge', stakes: 'The licensing of market stalls',
       intensity: 'high', desc: DESC, plotHooks: [HOOK],
     }],
   });
@@ -149,7 +149,7 @@ describe('RelationshipsTab — the consolidated page', () => {
     const text = render(e(RelationshipsTab, { settlement: town() })).container.textContent;
     const head = 'The Guild against The Wardens · Control of the toll bridge';
     expect(text).toContain(head);
-    expect(text).toContain('Commercial supremacy');
+    expect(text).toContain('The licensing of market stalls');
     expectAbsentWithAnchor(text, DESC, head, 'the desc template');
     expectAbsentWithAnchor(text, HOOK, head, 'the conflict plot hook (X-2)');
   });

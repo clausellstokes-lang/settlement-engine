@@ -68,7 +68,7 @@ describe('the Compendium front page in the grammar', () => {
     expect(sheet, 'the page\'s root is .sg > .sg-sheet').toBeTruthy();
     expect(sheet.querySelector('.sg-head .sg-kicker'), 'the kicker is struck (STRICT E row 3)').toBeNull();
     expect(sheet.querySelector('.sg-head h1')?.textContent).toBe('Compendium');
-    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('How a settlement is forged, what it is made of, and how it runs.');
+    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('What a settlement is forged from, and what the words on its pages mean.');
   });
 
   it('its one search is the page\'s field, labelled as today', () => {
@@ -137,7 +137,7 @@ describe('the Institutions section in the sample\'s form', () => {
     expect(sheet, 'the reading sheet').toBeTruthy();
     expect(sheet.querySelector('.sg-head .sg-deck')).toBeNull();
     expect(sheet.querySelector('[data-compendium-filter-root] > .cx-note')?.textContent)
-      .toBe('Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others.');
+      .toBe('Every institution a settlement can hold, with the powers it backs, its services, and what it needs and makes.');
   });
 
   it('has an index by class whose every link lands on its class heading', () => {
@@ -561,12 +561,12 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {
     const before = {
-      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Commercial complicity', 'Magic fills the void', 'Merchant army', 'Merchant-criminal blur', 'State crime', 'Theocratic economy'],
+      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Commercial complicity', 'Mages in place of priests', 'Merchant army', 'Merchant crime', 'State crime', 'Temple economy'],
       military: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Military fortress', 'Military', 'Military', 'Ordered'],
-      crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Contender', 'Could contend', 'Unstable', 'Arcane black market', 'Crime fills the vacuum', 'Merchant-criminal blur', 'Religious fraud', 'State crime'],
+      crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Contender', 'Could contend', 'Unstable', 'Arcane black market', 'Crime in charge', 'Merchant crime', 'Religious fraud', 'State crime'],
       coup: ['Coup'],
       legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis'],
-      faith: ['Beset by creatures', 'Besieged holdout', 'Crusader chapter', 'Devout community', 'Holy sanctuary', 'Merchants\u2019 haven', 'Religion', 'Crusader synthesis', 'Heresy suppression', 'Mage theocracy', 'Magic fills the void', 'Religious fraud', 'Secular brutalism', 'Theocratic economy'],
+      faith: ['Beset by creatures', 'Besieged holdout', 'Crusader chapter', 'Devout community', 'Holy sanctuary', 'Merchants\u2019 haven', 'Religion', 'Faith and arms', 'Heresy suppression', 'Mage theocracy', 'Mages in place of priests', 'Religious fraud', 'Rule by force', 'Temple economy'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');

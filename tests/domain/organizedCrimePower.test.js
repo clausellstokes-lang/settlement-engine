@@ -69,7 +69,7 @@ describe('the power of the criminals, read by its new name', () => {
 });
 
 describe('a thieves\' guild is a house', () => {
-  const LINE = "On the payroll of the thieves' guild as a silent informant";
+  const LINE = "On the payroll of the thieves' guild, and tells it what they hear";
   test('the power alone names no guild; a guild house does; an old power of that name still does', () => {
     const said = (/** @type {any} */ t) => withTownsOwnUnderworld(LINE, crimeSignalOf({ seats: t.powerStructure.factions, estate: t.institutions }), crimeFactionNameOf(t.powerStructure.factions));
     expect(said(town(NEW))).toBe('On the payroll of the local underworld as a silent informant');

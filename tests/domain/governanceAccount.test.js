@@ -55,7 +55,7 @@ const FRACTURED_VIGNETTE = (() => buildGovernanceLabels({
   stressTypes: ['politically_fractured'], fallbackStressType: null,
 }).recentConflict)();
 
-const FAMINE_VIGNETTE = 'Food is short, and every quarrel in the settlement has grown sharper for it. Those with stocks are not advertising the fact. Those without are watching those with.';
+const FAMINE_VIGNETTE = 'Food is short, and every quarrel in the settlement has grown sharper for it. People with food put by do not mention it, and the others are watching them.';
 const TWO_ESTRANGED = [
   { pair: [COUNCIL, "Thieves' Guild"], type: 'corrupted', captureState: 'corrupted' },
   { pair: [COUNCIL, 'Religious Authorities'], type: 'tense' },
@@ -188,7 +188,7 @@ describe('the composed governance paragraph', () => {
       + "Few in Polaovo still accept the Corrupt Council's right to rule. Poverty and crime have cost it its standing. "
       + "The Thieves' Guild has bought people inside the hall. "
       + 'The hall is at odds with the Religious Authorities. '
-      + "Arrests and offices are no longer the hall's own to give, though it still sits.",
+      + "Who is arrested and who gets an office is no longer up to the hall, though it still sits.",
     );
     expect(g.text.startsWith('Polaovo is governed by the Corrupt Council. Boleslav Davydov')).toBe(true);
     expect(g.text, 'no connective joins the seat to the ruler or the band to its causes (SW-9)').not.toMatch(/, and Boleslav|, now that|, which governs|, earned by|, won over by|Until it is filled/); // anchored: g.text is asserted to open on the seat by name on the line above

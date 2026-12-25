@@ -43,7 +43,7 @@ const FALSE_UNDER = [
 
 describe('the seventh seat\'s cells: the contradicted sentence does not print, and what prints is true', () => {
   const ROWS = [
-    ['rv2-calm-thorp-3', 'Beasts & Monsters', 'nothing organized is kept against it', 'Quiet country and no organized defence, which is all the country asks.'], // 233 rows: Critical, read against the need since P9 (RULING G22): Adequate, so the reassurance is the true line
+    ['rv2-calm-thorp-3', 'Beasts & Monsters', 'nothing organized is kept against it', 'Quiet country, so no organized defence is kept and none is needed.'], // 233 rows: Critical, read against the need since P9 (RULING G22): Adequate, so the reassurance is the true line
     ['rv2-calm-thorp-1', 'Beasts & Monsters', 'The watches are thin', 'An embattled region, and only a palisade and a citizen militia to hold it.'], // 96: Critical
     // RE-AIMED 2026-12-22 (the grid's law): town-0 now holds a garrison, hamlet-12 reads Adequate; the lowest of each family
     // that prints the twin: town-3 (was town-0), hamlet-20 (was hamlet-12)

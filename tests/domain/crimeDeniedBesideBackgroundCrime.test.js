@@ -17,7 +17,7 @@ import { bootHarness, renderSurfaces } from '../../scripts/audit/soak-review/ren
 
 /** @param {Record<string, unknown>} safetyProfile */
 const place = (safetyProfile) => ({ name: 'Drumburn', tier: 'village', institutions: [], powerStructure: { factions: [] }, economicState: { safetyProfile } });
-const BACKGROUND = { type: 'Background crime', desc: 'Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organization: just the steady pressure of too many people with too little, and too few consequences for taking.' };
+const BACKGROUND = { type: 'Background crime', desc: 'Petty theft, small frauds and chance violence go on all the time. No single dominant organization is behind them, only people who have too little.' };
 const SURVIVAL_NO_NETWORK = { type: 'Survival crime', desc: 'Theft driven by economic desperation rather than organization. No criminal infrastructure: just too many people with too little, doing what they must to survive.' };
 const SURVIVAL_NETWORK = { type: 'Survival crime', desc: 'Hunger-driven theft of food, livestock, and stored goods. Enforcement struggles to distinguish survival crime from organised theft.' };
 const FRAUD = { type: 'religious fraud', desc: 'False conversion declarations sold or arranged for a fee.' };

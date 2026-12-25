@@ -109,7 +109,7 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
   }, 900_000);
 
   test('(b) the crime wave has ONE exported reading, and the vocabulary reads it', () => {
-    const wave = { history: { currentTensions: [{ type: 'crime_wave', plotHooks: ['The crime wave is coordinated. Someone is directing it to create a pretext'] }] } };
+    const wave = { history: { currentTensions: [{ type: 'crime_wave', plotHooks: ['The crime wave is coordinated by someone who needs a pretext'] }] } };
     const calm = { history: { currentTensions: [{ type: 'famine' }] } };
     expect(crimeWaveShown, 'the display re-exports the fact').toBe(crimeWaveStands);
     expect([crimeWaveStands(wave), crimeWaveCoordinated(wave), crimeWaveStands(calm), crimeWaveCoordinated(calm)]).toEqual([true, true, false, false]);

@@ -521,8 +521,8 @@ describe('V-9 (1): a version that presumes an organised body declares it, so no 
  *  round a table": seat-secure.9's four, and seat-contested.7 dismissive ("Too many meetings, not enough sleep.": its words
  *  speak of meeting together, the chair's test). */
 const AT_TABLE = Object.freeze({
-  'SAID.power.seat-secure.9 welcoming': 'Round the table, we talk it through until all agree.',
-  'SAID.power.seat-secure.9 transactional': 'Agreeing takes a long evening, but it saves a quarrel later.',
+  'SAID.power.seat-secure.9 welcoming': 'We sit and talk until everyone agrees, or it\'s midnight.',
+  'SAID.power.seat-secure.9 transactional': 'We were there all evening. Still, better than a quarrel later.',
   'SAID.power.seat-secure.9 cautious': 'We don\'t always agree, but we never say so outside.',
   'SAID.power.seat-secure.9 dismissive': 'We argue, then we decide.',
   'SAID.power.seat-contested.7 dismissive': 'Too many meetings, not enough sleep.',
@@ -606,7 +606,7 @@ describe('V-9 (12): "can say" means "can say a line still free on this page"; a 
     expect(plan.outcome.get('institution:hireling_hall')).toBe('no-speaker');
     expect(plan.speakers.has('institution:hireling_hall')).toBe(false);
     expect(plan.outcome.get('institution:multiple_courthouses')).toBe('quote');
-    expect(plan.quotes.get('institution:multiple_courthouses')?.text, 'the quote it prints').toBe('Petitioners learn not to complain where they can be overheard.');
+    expect(plan.quotes.get('institution:multiple_courthouses')?.text, 'the quote it prints').toBe('Complain outside, if you must. They listen in here.');
     const lines = [...plan.quotes.values()].map((q) => q.lineId);
     expect(new Set(lines).size, 'no line said twice').toBe(lines.length);
     // THE PREMISE BY A PLANT: with the watch's own speaker dead the line is free, and the hall's keeper says that very line
@@ -723,13 +723,13 @@ describe('V-9 (11): the reader\'s four surviving mutants, each held by its own c
     const s = generateBorn('dp-thorp-17', 'thorp');
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
     const q = plan.quotes.get('institution:household_elder');
-    expect(q?.text).toBe('Old people waiting get seen first, by custom.');
+    expect(q?.text).toBe('We see the old ones first. They\'ve waited long enough.');
     const card = /** @type {any} */ (plan.cards.find((c) => c.kind === 'institution' && c.id === 'household_elder'));
     expect(card.tiers[0].map((/** @type {any} */ n) => n.id), 'signed by the card\'s face').toContain(q?.speaker.id);
     expect(cardHouseOf(s.npcs.find((/** @type {any} */ n) => n.id === q?.speaker.id)), 'the face is of another house').not.toBe(card.house);
   });
   // (c) V-1 (a): the members of a power the crisis says GAINS never voice a doubted or captured seat (the mutant empties the
-  // exclusion: the Elder Council's card gains "Those the rulers wronged are still helped by their neighbours." from one)
+  // exclusion: the Elder Council's card gains "Somebody should help the ones the rulers wronged, so we do." from one)
   it('(c) C dp-thorp-95: the doubted seat\'s card excludes every member of a power the crisis says gains', () => {
     const s = generateBorn('dp-thorp-95', 'thorp');
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
@@ -740,7 +740,7 @@ describe('V-9 (11): the reader\'s four surviving mutants, each held by its own c
     expect(seat.exclude.size, 'the gainers\' members are excluded').toBeGreaterThan(0);
     const q = plan.quotes.get(`power:${seat.id}`);
     if (q) expect(seat.exclude.has(q.speaker.id), `"${q.text}" — ${q.speaker.name}`).toBe(false);
-    expect(q?.text).not.toBe('Those the rulers wronged are still helped by their neighbours.');
+    expect(q?.text).not.toBe('Somebody should help the ones the rulers wronged, so we do.');
   });
   // (e) RULING 3's SECOND HALF (the reader's mutant of 06:21 UTC): the seat's own never voice a quarrel over the rule (the
   // `rule` tensions): every member of the seat (either row: V-9 (10)) is excluded. On C dp-hamlet-6 the mutant has one of
@@ -767,8 +767,8 @@ describe('V-9 (11): the reader\'s four surviving mutants, each held by its own c
 
 describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the seat (the band the prose reads); Holding draws seat-secure', () => {
   const NO_RIVAL = Object.freeze({
-    'SAID.power.seat-secure.1 welcoming': 'Nobody argues about who\'s in charge here, and that\'s a relief.',
-    'SAID.power.seat-secure.3 welcoming': 'People grumble, but nobody would swap {seat} for anyone else.',
+    'SAID.power.seat-secure.1 welcoming': 'At least we don\'t argue about who\'s in charge.',
+    'SAID.power.seat-secure.3 welcoming': 'I grumble about {seat} like everybody, but I\'d not swap.',
   });
   it('the two versions that deny any rival hold their words and declare "no rival for the seat"', () => {
     for (const [key, text] of Object.entries(NO_RIVAL)) {

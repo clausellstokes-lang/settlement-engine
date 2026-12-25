@@ -82,13 +82,13 @@ const MARKED = [
   ['r2s-famine-hamlet-2', 'services', 'Preserved fish for travel or winter.', FAMINE], // B15064 (the famine failed the fish)
   // re-keyed by identity (TAIL-CRISIS-7): the same house in the same town, its description re-said in TAIL-HOUSES-4 H17's
   // hedge where the fisheries are spent (ba3af420, landed at d5ec9c7f3): a declared rewording of the row, not of its mark
-  ['r2s-famine-hamlet-0', 'institutions', 'A crude landing hung with racks for drying and salting the catch. Near water, and whenever fish can be had, it is the chief source of protein.', FAMINE], // HOUSES B13370
+  ['r2s-famine-hamlet-0', 'institutions', 'A crude landing hung with racks for drying and salting the catch. People here eat more fish than meat, whenever fish can be had.', FAMINE], // HOUSES B13370
   ['r2r-village-58', 'services', 'Grain sold by the sack to a household, straight from the field at harvest.', FAMINE], // 09820 (a famine naming no source failed the crops)
 ];
 /** (seed, tab, a description that must print with NO mark before it): what prints instead of a mark. */
 const KEEP = [
   ['r2r-town-2', 'services', 'Beds, meals, and stabling for travellers on the road. Priced by quality.'], // a calm town: the inn's line, unmarked
-  ['r2r-town-2', 'institutions', 'Built for the road: relay stabling, coaches on a schedule, meals at set hours, and a room for waiting passengers. Horses are changed here, not merely rested.'],
+  ['r2r-town-2', 'institutions', 'Relay stabling, coaches on a schedule, meals at set hours, and a room for waiting passengers. A tired team is left here and a fresh one taken on.'],
   // BAR6-HOUSES (2026-11-16): re-keyed by identity, the assertion unchanged: the same row (the butcher's Fresh meat under the
   // siege) prints its hunger twin since the definition declares the hunger family (institutionServices.js); 1 town of this table.
   ['r2s-under_siege-city-1', 'services', 'Whatever meat can be had, slaughtered and dressed on premises or nearby.'], // lives on nothing a siege stops

@@ -60,16 +60,16 @@ const hooks = (s) => (s.economicViability?.plotHooks || []).map((/** @type {any}
 // (r2s-insurgency-thorp, -hamlet and -village 0..149), so the plain twin, for a place with none, is read under the seat law before
 const OLDER_LAW = new Set(['r2s-insurgency-hamlet-0']);
 const FALSE = [
-  ['r2s-plague_onset-hamlet-1', faith, 'Devotion runs deep, and the rites set the rhythm of the week.', 'Devotion runs deep, but while the quarantine holds the rites are kept at home, not together.'],
+  ['r2s-plague_onset-hamlet-1', faith, 'People here are devout, and go to the rites every week.', 'Devotion runs deep, but while the quarantine holds the rites are kept at home, not together.'],
   // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
   ['r2s-plague_onset-hamlet-0', faith, 'its people walk to the next village’s house of worship for the rites', 'In better times the hamlet’s people walk to the next village for the rites; while the quarantine holds, they do not.'],
-  ['r2r-thorp-58', faith, 'Most folk attend the rites through the year.', 'In better times most folk attend the rites through the year; while the road is barred they keep them at home.'],
-  ['r2r-thorp-41', faith, 'Devotion runs through every part of life here, and few miss a rite.', 'while the quarantine holds the rites are kept at home, and few miss one.'],
+  ['r2r-thorp-58', faith, 'Most people go to the rites all through the year.', 'In better times most folk attend the rites through the year; while the road is barred they keep them at home.'],
+  ['r2r-thorp-41', faith, 'Faith is part of everything people do here, and few miss a rite.', 'while the quarantine holds the rites are kept at home, and few miss one.'],
   ['r2s-insurgency-hamlet-0', summary, 'has stopped obeying the government. Its people stall, its taxes go unpaid, and it waits.', 'have stopped obeying the government. They stall, their taxes go unpaid, and they wait.'],
   ['r2s-monster_pressure-thorp-1', summary, 'caravans go missing', 'beasts go missing from the fields'],
   ['r2s-monster_pressure-thorp-1', summary, 'Its defences were built for quieter times.', 'It has nothing built or kept to hold such things off.'],
   ['r2s-slave_revolt-thorp-2', summary, 'Whole work gangs have downed tools', 'Those set to work have downed tools and will not take them up again.'],
-  ['r2s-wartime-thorp-2', summary, 'certain families are quietly thriving on contracts', 'The governing authority is demanding sacrifice, and not every household gives it in equal measure.'],
+  ['r2s-wartime-thorp-2', summary, 'certain families are quietly thriving on contracts', 'The governing authority asks every household for sacrifices, and some give less than others.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-thorp-58 lit is under its siege with a deficit, not starving
   // (its outlook draws no starving hook); the lowest r2r-thorp under a siege whose outlook draws the starving hook is
   // thorp-84 (of 200; the others draw it under a famine), the row's own pair restored
@@ -88,7 +88,7 @@ const KEEP = [
   ['r2r-thorp-58', faith, 'the siege keeps its people from the next village’s house of worship'],
   ['r2s-monster_pressure-city-0', summary, 'caravans go missing, and a farmstead was lost to fire last week. Its defences were built for quieter times.'],
   ['r2s-slave_revolt-town-0', summary, 'Whole work gangs have downed tools and will not take them up again.'],
-  ['r2r-thorp-16', summary, 'The governing authority is demanding sacrifice while certain families are quietly thriving on contracts.'],
+  ['r2r-thorp-16', summary, 'The governing authority is demanding sacrifice while certain families make money from contracts.'],
   ['r2r-thorp-17', hooks, 'The settlement is starving, and its hungriest are turning to banditry.'],
 ];
 

@@ -34,16 +34,16 @@ describe('a clause that names a house reads the roster', () => {
   });
   test('a mesoamerican town with no waterworks: "tribute and market"', () => {
     const line = cultureScopeLine(town('mesoamerican', 'Mesoamerican-inspired', 'town', 900, ['Market square', 'Temple']));
-    expect(line).toContain('tribute and market');
-    expectAbsentWithAnchor(line, 'waterworks', 'tribute and market', 'no waterworks');
+    expect(line).toContain('tribute and a market');
+    expectAbsentWithAnchor(line, 'waterworks', 'tribute and a market', 'no waterworks');
   });
 });
 
 describe('an office reads the roster, and is not printed in a small place', () => {
   test('rww-hamlet-succession_void-1: no "bureau" in a hamlet of 31', () => {
     const line = cultureScopeLine(town('east_asian', 'East-Asian-inspired', 'hamlet', 31, ["Lord's steward", 'Dwellings (1-8)']));
-    expect(line).toContain('ordered by lineage');
-    for (const word of ['bureau', 'wards']) expectAbsentWithAnchor(line, word, 'ordered by lineage', 'rww-hamlet-succession_void-1');
+    expect(line).toContain('kept in order by old families');
+    for (const word of ['bureau', 'wards']) expectAbsentWithAnchor(line, word, 'kept in order by old families', 'rww-hamlet-succession_void-1');
   });
   test('the guard: a town with a town hall keeps its bureaux', () => {
     const line = cultureScopeLine(town('east_asian', 'East-Asian-inspired', 'town', 2000, ['Town hall']));
@@ -61,7 +61,7 @@ describe('the size rule reaches every frame: a village is small by its tier as w
     const line = cultureScopeLine(town('south_asian', 'South-Asian-inspired', 'village', 372, ['Dwellings']));
     expectAbsentWithAnchor(line, 'quarters', 'built around the tank', 'a village of 372');
     const line2 = cultureScopeLine(town('east_asian', 'East-Asian-inspired', 'village', 391, ['Dwellings']));
-    for (const word of ['wards', 'bureau']) expectAbsentWithAnchor(line2, word, 'ordered by lineage', 'a village of 391');
+    for (const word of ['wards', 'bureau']) expectAbsentWithAnchor(line2, word, 'kept in order by old families', 'a village of 391');
   });
   test('the Celtic thorp of 15: no assembly ground it lacks', () => {
     const line = cultureScopeLine(town('celtic', 'Celtic-inspired', 'thorp', 15, ['Subsistence farming', 'Informal elder consensus'], { config: { terrainType: 'forest', tradeRouteAccess: 'road', nearbyResources: [] } }));

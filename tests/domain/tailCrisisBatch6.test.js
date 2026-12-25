@@ -64,7 +64,7 @@ const cast = (s) => [].concat(s.stress || []).filter(Boolean)
 /** [seed, surface, words that must NOT print, what prints in their place] */
 const FALSE = [
   // K18: beside "Street-level confrontations between insurgent supporters and the watch" (Dangerous — Insurgency)
-  ['r2r-thorp-52', vantages, 'you would not see the quarrel over who is really in charge', 'Travellers in {name} are pressed, sooner or later, to say which side they are on, and both sides take note of the answer.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-thorp-22, probed
+  ['r2r-thorp-52', vantages, 'you would not see the quarrel over who is really in charge', 'A traveller cannot stay neutral long in {name}.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-thorp-22, probed
   ['r2r-thorp-52', vantages, 'Nobody in {name} fights in the open', 'In {name} both the government and those who defy it press people to say which side they are on, and those watching count who has stopped obeying.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-thorp-22, probed
   ['r2r-thorp-75', vantages, 'There is no fighting in {name}', 'In {name} the quarrel over who is in charge has turned to violence, and orders go unheeded and dues unpaid.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-thorp-25, probed
   ['r2r-thorp-75', vantages, '{name} looks calm', 'In {name} orders go unanswered, and some of its people have turned against those in charge.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-thorp-25, probed
@@ -84,7 +84,7 @@ const FALSE = [
 const KEEP = [
   ['r2r-thorp-25', vantages, 'In {name} people keep out of the quarrel between the government and those who defy it, and away from anyone asking questions.'], // point 124 (the vantage keys on the town's id): re-keyed by identity from r2r-city-33, probed
   ['r2s-plague_onset-metropolis-1', scope, 'built around the tank and the bazaar'],
-  ['r2r-thorp-29', scope, 'built for a pastoral life half-settled and half-moving'],
+  ['r2r-thorp-29', scope, 'built for a herding life half settled and half on the move'],
 ];
 
 describe('TAIL-CRISIS batch 6: the group\'s own new lines say only what the record holds', () => {

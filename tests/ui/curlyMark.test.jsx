@@ -72,7 +72,7 @@ describe('THE CURLY MARK', () => {
   });
   it('the settlement\u2019s own phrases take the one spelling where they are printed; a maker\u2019s words do not', () => {
     // rows 472 and 480, each in its own words; the size a line speaks may be any
-    expect(townPrinted('merchants recognising economic potential before anyone else did')).toBe('merchants recognizing economic potential before anyone else did');
+    expect(townPrinted('merchants recognising economic potential before anyone else did')).toBe('merchants who saw before anyone else that there was money to be made here');
     const banked = variantByVid({ leaf: 'general', blockId: 'DS-GEN-17', poolKey: 'GARRISONED', vid: 2, slots: { settlement: 'Oakham' } });
     // the pool holds the one spelling itself since 2026-12-23 (R127); a line stored before is printed the same
     expect(banked).toContain('its defence');

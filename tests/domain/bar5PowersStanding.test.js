@@ -156,21 +156,21 @@ describe('BAR5-POWERS · 1c and 1d (detector: law1c, law1d over the record\'s pr
         factions: [
           { faction: 'Church Council', powerLabel: 'Significant', isGoverning: true, desc: 'The church governs.' },
           { faction: 'Religious Authorities', powerLabel: 'Suppressed', desc: 'Clergy and church institutions exercise meaningful civic influence through moral authority, land ownership, and popular trust.' },
-          { faction: 'Military Party', powerLabel: 'Strong', desc: "Armed patrol of able-bodied residents; the settlement's primary recourse when disputes turn physical." },
+          { faction: 'Military Party', powerLabel: 'Strong', desc: "Armed patrol of able-bodied residents; they are the first to be called when a quarrel turns violent." },
         ],
       },
     };
     const tabs = {
       'Systems/Power': [...record.powerStructure.factions.map((f) => f.desc),
         String(noRival).replace('{seat}', 'Church Council').replace('{settlement}', 'Pratonovum').replace('{faction}', 'Church Council')],
-      'Summary/People': ['Ada Vintner ●', 'Heads the leading house in the trade in quiet times; its hold is secure and its say is real.', 'Standing marginal'],
+      'Summary/People': ['Ada Vintner ●', 'Heads the leading house in the trade in quiet times, with a secure hold and a real say.', 'Standing marginal'],
       'World/Daily life': [String(upLine).replace('{settlement}', 'Pratonovum')],
     };
     const laws = [...law1c({ record, tabs, town: 'control' }), ...law1d({ record, tabs, town: 'control' })].map((x) => x.law).sort();
     expect(laws).toEqual(['1c-force/roster', '1c-norival/outranked', '1c-npc/marginal', '1c-weight/Suppressed', '1d-up/underfunded']);
   });
   it('(b) the leaves: a force line keeps its words where the force stands and takes its twin where none does', () => {
-    const patrol = "Armed patrol of able-bodied residents; the settlement's primary recourse when disputes turn physical.";
+    const patrol = "Armed patrol of able-bodied residents; they are the first to be called when a quarrel turns violent.";
     expect(forceLineOf(patrol, { militia: true })).toBe(patrol);
     expect(forceLineOf(patrol, null)).toBe(patrol); // R-Q: without the settled atoms the step's own choice prints
     expectAbsentWithAnchor([forceLineOf(patrol, { garrison: true })], patrol, NO_PATROL_LINE, 'no militia and no watch: no patrol of residents');

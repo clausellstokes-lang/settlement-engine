@@ -180,9 +180,9 @@ describe('item 8 · "candid" and "forthright" yield to the secrets of deceit onl
   const card = (dominant, what) => temperamentYieldsToSecret({ personality: { dominant, flaw: null }, secret: { what } });
   test('forthright and candid yield beside the four secrets of deceit', () => {
     expectNoSeedFailures(collectSeedFailures([
-      ['forthright', 'Their appointment was secured through forged credentials'],
+      ['forthright', 'Got their post with forged papers'],
       ['forthright', 'Lied about the battle that earned the lodge\'s honours, and the men who could say otherwise are almost all dead'],
-      ['candid', 'Their celebrated origin story is a fabrication they created to escape an intolerable past'],
+      ['candid', 'Made up the story of where they come from, to get away from their past'],
       ['forthright', 'Falsified the conscription rolls to keep their own household\'s men home'],
     ], ([dominant, what]) => {
       const out = card(dominant, what).personality.dominant;

@@ -29,7 +29,7 @@ const rowsOf = (seed) => Object.fromEntries(buildThreatAssessment(generateSettle
 // [seed, row, the sentence that must not print, what that row prints instead]
 const CURED = [
   ['r2s-plague_onset-thorp-0', 'Disasters & Famine', 'a plague would run until it burned out', 'The outbreak has come, and no house here is kept to treat the sick.'],
-  ['r2s-plague_onset-town-1', 'Disasters & Famine', 'keep an outbreak from spreading', 'The outbreak has come; the hospital is where the sick can be isolated.'],
+  ['r2s-plague_onset-town-1', 'Disasters & Famine', 'keep an outbreak from spreading', 'The outbreak has come. The sick can be isolated in the hospital.'],
   // RE-KEYED 2026-12-23 (3d53e4737e, what stands where): was city-0, which keeps a hospital now
   ['r2s-plague_onset-city-10', 'Disasters & Famine', 'an outbreak would outrun it', 'The outbreak has come, and the monastic infirmary treats the sick one at a time.'],
   // RE-KEYED BY IDENTITY 2026-11-18 (FAULTS-WATCH FR19 item 6): the internal line reads the Legal row's court (`courtHoldersOf`);
@@ -39,9 +39,9 @@ const CURED = [
   ['r2s-famine-town-1', 'Internal Security', 'There is a court', 'Cases are heard here, but there is almost nowhere to hold anyone.'],
   // AR-6 (2026-12-04): the line's lead-in moves with its declared wording, "Internal security: " -> "Safety: "
   ['r2s-plague_onset-thorp-0', 'Internal Security', 'organized crime', 'Safety: Dangerous. No court and no gaol'],
-  ['r2s-occupied-thorp-1', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country; the danger here now is not from beasts.'],
-  ['r2s-under_siege-town-0', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country; the danger here now is not from beasts.'],
-  ['r2s-under_siege-town-2', 'Beasts & Monsters', 'what threatens the place comes from inside it.', 'Few creatures trouble this country; the danger here now is not from beasts.'],
+  ['r2s-occupied-thorp-1', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country. The danger now is from armed men.'],
+  ['r2s-under_siege-town-0', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country. The danger now is from armed men.'],
+  ['r2s-under_siege-town-2', 'Beasts & Monsters', 'what threatens the place comes from inside it.', 'Few creatures trouble this country. The danger now is from armed men.'],
   ['r2s-plague_onset-town-3', 'Economic Survival', 'a long siege', 'Money enough for a short crisis, laid by before the outbreak; a long one would start eating the reserves within months.'],
   ['r2s-famine-town-3', 'Economic Survival', 'a long siege', 'Money enough for a short crisis, laid by before the famine; a long one would start eating the reserves within months.'],
 ];
@@ -51,7 +51,7 @@ const KEPT = [
   ['r2r-town-37', 'Disasters & Famine', 'The outbreak has come. Clergy provide basic wound care: better than nothing, worse than a hospital.'],
   ['r2r-town-12', 'Disasters & Famine', 'The hospital can isolate the sick and keep an outbreak from spreading.'],
   ['r2r-village-8', 'Disasters & Famine', 'A healer treats the sick one at a time; an outbreak would outrun it.'],
-  ['r2r-thorp-0', 'Beasts & Monsters', 'Quiet country and no organized defence, which is all the country asks.'], // P9 (RULING G22): settled country is graded Adequate at least, so the reassurance prints
+  ['r2r-thorp-0', 'Beasts & Monsters', 'Quiet country, so no organized defence is kept and none is needed.'], // P9 (RULING G22): settled country is graded Adequate at least, so the reassurance prints
   ['r2r-city-1', 'Beasts & Monsters', 'Quiet country, and far more defences than it calls for.'],
   ['r2s-famine-city-3', 'Beasts & Monsters', 'Quiet country, and far more defences than it calls for.'],
   ['r2r-town-10', 'Beasts & Monsters', 'what threatens the place comes from inside it.'],

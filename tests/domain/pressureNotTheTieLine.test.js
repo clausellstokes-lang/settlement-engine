@@ -63,7 +63,7 @@ describe('D2b (b): one sentence test, both callers', () => {
     const cases = [
       [`Khatan Tayichi'ud and Qubilai Borjigin respect each other, and it is real. ${tie}`, tie, true],
       [tie, tie, true],
-      ['A dispute over grazing rights and water access has been running for two seasons without resolution.', tie, false],
+      ['A dispute over grazing rights and water access has been running for two seasons now.', tie, false],
       ['It is late. Very late indeed.', 'Very late indeed. Go home.', false],
       ['They wait. The harvest was thin this year!', 'The harvest was thin this year.', true],
       [null, tie, false], [tie, null, false],

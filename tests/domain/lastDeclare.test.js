@@ -161,7 +161,7 @@ describe('LAST-DECLARE item 1: each declaration is the door\'s, and refuses wher
   });
 
   test('the court-and-prison twin needs the prison: printed under a collapsed law where it stands, the line kept where it does not', () => {
-    const key = ' A functioning court and prison mean crimes carry real consequences.';
+    const key = ' With a functioning court and a prison, criminals do get punished.';
     const twin = GUARD_LAW_SIBLINGS[key].find((l) => l.twinOf === key);
     expect(twin.text).toBe(' A court and a prison stand, but few offenders are ever brought to either.');
     const f = (prison) => ({ lawBand: 'collapsed', defence: { prison } });
@@ -178,7 +178,7 @@ describe('LAST-DECLARE item 1: each declaration is the door\'s, and refuses wher
 describe('LAST-DECLARE item 2: the sawyer\'s secret needs building at work', () => {
   const GREEN = 'Sells green planks as seasoned and the buildings made from them warp within a year';
   const town = (building) => ({ facts: { tradeAtWork: (k) => (k === 'building' ? building : undefined) }, boundaries: {}, held: null });
-  const card = () => ({ secret: { what: GREEN, stakes: 'The builders who used the wood would want their losses back, and their customers would want them first' } });
+  const card = () => ({ secret: { what: GREEN, stakes: 'The builders would be blamed for it first' } });
 
   test('declared on `trade at work: building`', () => {
     expect(TITLE_LINE_DECLARATIONS.secret[GREEN]?.needs).toEqual(['trade at work: building']);

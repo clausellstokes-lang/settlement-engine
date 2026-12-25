@@ -8,7 +8,7 @@
  *   where the food record holds a herd. r2r-city-1 (a city of 13,260 fed by its grain alone): "Most meals start from the
  *   field grain. Herding and mixed farming produce a strongly seasonal food calendar." (124 of the 1,722 births).
  *   RE-KEYED BY IDENTITY (TAIL-CLOSE-POOLS-3), a declared move: 825bcf24 (W2-FIX-DATA-HISTORY item B, ww-10, ww-345)
- *   reworded the sentence to "Herds and field grain set a strongly seasonal food calendar.", in the reader's own source
+ *   reworded the sentence to "The herds and the field grain decide what is eaten in each season.", in the reader's own source
  *   words (sourcesNamedIn reads ['grain', 'livestock']), so it stands only where both feed the place (1 of the 720 prints
  *   it, r2r-village-38, on grain, herds and fish; none where the record lacks either). The arm reads the culture's
  *   sentences that claim a herd as the reader reads them (`sourcesNamedIn` holds 'livestock'), not the one word
