@@ -1,0 +1,17 @@
+register	file	thing or class	old row	new row	proof	old words	new words
+classes	src/domain/customContentSchema.js	office	fa49e7ac00aaa444	d47b14594b27098c	again	Watch — patrol & policing	Watch — patrol and policing
+classes	src/domain/display/printedNames.js	goods	19cd269512d4e94e	1ac1a4fd37272bb5	again	Cloth finishing & clothing	Cloth finishing and clothing
+classes	src/domain/display/printedNames.js	goods	ae2f1baf67d27e2e	306bb2e1b3703270	again	Silk & luxury textiles	Silk and luxury textiles
+classes	src/domain/display/printedNames.js	outside	3fd3a866a3ab4296	9d6af32d912ec651	again	Caravan & overland trade	Caravan and overland trade
+classes	src/domain/display/printedNames.js	outside	c16e4f9bfdbf9c79	014e8f91d7778126	again	Pilgrimage & holy sites	Pilgrimage and holy sites
+things	src/components/CommandPalette.jsx	war	a6ec01d45b3125d9	9f8228e4862d731d	again	the war & faith glyphs	the war and faith glyphs
+things	src/components/howto/aboutTown.js	house: tavern	6b50e23cc6dc4751	f42a2ef5084290e4	again	Taverns & social life	Taverns and social life
+things	src/components/settlement/faithPanelModel.js	temple	c8c36750acc80b9a	3ccfbd946ed4325b	again	Temples & orders	Temples and orders
+things	src/domain/display/incomeDisplayName.js	temple	14276a2d5ff924f9	719f50ed23a082b7	again	Temple tithes & rents	Temple tithes and rents
+things	src/domain/display/printedNames.js	house: fishing	b71f45e1c0e425ff	ed50146d92b360ce	again	Fishing & seafood	Fishing and seafood
+things	src/domain/display/printedNames.js	house: river transport	1bc70f9f108c4d4a	7b6c931c492359de	again	Boatbuilding & river transport	Boatbuilding and river transport
+things	src/domain/display/printedNames.js	house: tavern	6b50e23cc6dc4751	f42a2ef5084290e4	again	Taverns & social life	Taverns and social life
+things	src/domain/display/printedNames.js	house: gambling	8b3606ee1369b56d	72a8ce0e3ac6d001	again	Gambling & arena	Gambling and arena
+things	src/domain/display/printedNames.js	house: smuggling	b497b63970bd792f	cd1fc37babe2d4d1	again	Smuggling & contraband	Smuggling and contraband
+things	src/domain/display/printedNames.js	house: theater	c69c5a1c398cc985	d6010a0b95066a35	again	Performance & theatre	Performance and theatre
+things	src/domain/display/printedNames.js	bank	42803037579465ed	147dc37404523d6d	again	Banking & finance	Banking and finance

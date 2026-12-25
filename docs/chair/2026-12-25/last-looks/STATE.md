@@ -32,9 +32,39 @@ Branch lane/last-looks-2026-12-25, cut from lane/join-7-2026-12-25 at a38767e1. 
   (HistoryTab.jsx), 10 but for the closed Realm (DailyLifeTab.jsx, TraditionsTab.jsx), 11 (bands.js and the components), 12 (SummaryTab.jsx), 13
   (AuthPanel.jsx), 14 (EmptyState.jsx, DesktopOnlyGate.jsx, track-voice-overhaul.mjs), 15 (pageBackgrounds.js).
 
+- 17. Looked at and it holds: e2e/town-opens-at-top.spec.js, every case green. Nothing changed.
+- 21. Measured; nothing to cure. See "The first page".
+
+## The first page
+
+Built twice, the start commit and this lane, and every script index.html loads was followed to its end: nine files each time.
+
+- Before: 1,144,606 bytes, 371,116 gzipped. After: 1,144,793 bytes, 371,182 gzipped. The budget is 1,175,492.
+- The two files the order names, src/domain/facts/accountMarks.js and src/domain/display/wareNames.js, are not in the first page, and were not over the
+  start commit: their words stand in the file engine-shared-lazy, which the first page does not load. They are in the list EAGER_FIRST_PAINT_MODULES through one seed,
+  src/domain/facts/needNotBroughtIn.js, but since 2026-12-22 the true graph decides (SOURCE_EAGER_MODULES).
+- What is left on it is what the store holds from the first moment: the events of a settlement and the tables they read, the largest of them
+  src/data/institutionalCatalog.js (142,047 bytes of source) and src/data/governmentGrid.js (64,737). To take them off, a press that answers at once today
+  would have to wait for a file. A reader would see that, so it was left.
+
 ## What is next
 
-17 (a look), 21, the wide run of the tests, the build.
+The wide run of the named tests is on, part after part, each part's red files over the start commit too. Then the last commit.
+
+## The two registers of claims
+
+Point 3 changed the words of sixteen banked lines. They were carried to their new words by the registers' own doors (`--follow`, the list in CARRIED.tsv beside
+this page), so no ceiling moved. The one reason the door drops when a named row is carried was written back by hand. Two lines are new and no door may bank them:
+"Gem mining and lapidary" and the stored name "Armed escort & mercenary hire", both in src/domain/display/printedNames.js. They stand red in
+tests/lint/presumptionClasses.walker.test.js and presumedThings.walker.test.js, which are red over the start commit for 13 and 60 lines of others. The chair rules.
+
+## Seen and left
+
+- src/domain/customContentSchema.js: ten choices of a person's own content are written with a long dash ("Watch - patrol and policing" with the long one). The
+  guide allows none. Not on the list; only the sign "&" in three of them was changed.
+- The Realm's map files keep three headings with "&", by the order.
+- One slip of this lane: six plain searches early on ran over all of tests/ without leaving out the nine closed files. They looked for "8b1a1a", "Power & Factions",
+  "years old", "Regenerate Narrative", "Setting & Context" and "Food & drink". Nothing out of the nine was printed, and none was opened, run or changed. Every later search left them out.
 
 ## Where the order and the code differ
 
@@ -79,16 +109,41 @@ the same line is chosen, its words are new. Every recorded settlement that print
 10. "{Ruler} is being held up by rules that the clerks know better than anyone.": the same.
 11. "{Ruler} signed a requisition order last week that could not be refused, and has paid it.": the same file, wartime.
 12. "{Ruler} signed a requisition order last week that could not be refused, and that the place cannot afford.": the same.
-
-13. "Plan and credits": src/components/AccountMenu.jsx. "Privacy and data": src/components/PrivacySettings.jsx.
-14. On a dossier: "Crime and public order", "Armed forces and fortifications", "Deity and magic", "Tensions and conflicts", "Safety and crime", "Gaps and
-    opportunities", "Muster and condition", "What changed and why", "Temples and orders", "Law and order"; in the print also "Faith and war" and "Character and
-    origin".
-15. Every chain, group, income row and output whose stored name has the sign, with "and" in its place, such as "Grain and bread", "Court fees and fines",
-    "Medical and surgical services", "Bowyer and fletcher".
-16. "New and lost steadings": the Compendium's page Living world, and the campaign's rules.
-17. "The living-world snapshot: state, the war front and the pantheon, and the timeline.": src/pdf/variants.js, shown when the Realm is open.
-18. "Daily life", "Traditions": the headings of those two pages.
+    Of lines 8 to 12 a power that is many reads in the plural: "{Ruler} still hold", "give orders", "look weaker", "are being held up", "have paid it"; of line 6 "are
+    counting heads", of line 7 "have not decided".
+13. "Plan and credits", and spoken "Plan and credits, {n} credits left": src/components/AccountMenu.jsx. "Privacy and data": src/components/PrivacySettings.jsx.
+14. Headings on a dossier: "Crime and public order", "Armed Forces and Fortifications" (new/tabs/DefenseTab.jsx), "Deity and magic" (MagicTab.jsx), "Tensions and
+    Conflicts" (OverviewTab.jsx), "Safety and crime" (PlotHooksTab.jsx, src/domain/dossier/plotHooks.js), "Gaps and Opportunities" (ResourcesTab.jsx), "Muster and
+    condition" (WarTab.jsx), "What changed and why" (settlement/WhatChangedPanel.jsx), "Temples and orders" (settlement/faithPanelModel.js), "Law and order"
+    (src/domain/causalState.js, display/foundationRowsShown.js), "Power and Conflict", "Setting and Context" (new/SummaryTab.jsx).
+15. Headings in the print and the journal: "Faith and war", "Tensions and conflicts", "Character and origin", "Gaps and opportunities", "Armed forces and
+    fortifications", "Crime and public order" (src/pdf/sections, src/pdf/SettlementPDF.jsx, src/foundry/journalPages.js), "Power and Factions"
+    (foundry-module/scripts/build-journals.js).
+16. The campaign's brief: "Powers and conspiracies", "Wars and fraying peace", "Blocs and conspiracies": src/domain/briefs/composers.js.
+17. A person's own content: "Government and law", "Economy and trade", "Military and defence", "Arcane and magic", "Crime and underworld", "Social and cultural",
+    and the ends "patrol and policing", "supply and siege endurance", "scouting and spies": src/domain/customContentSchema.js.
+18. "New and lost steadings": the Compendium's page Living world, and the campaign's rules (src/domain/worldPulse/simulationProfile.js, events/realmManifest.js).
+19. "The living-world snapshot: state, the war front and the pantheon, and the timeline.": src/pdf/variants.js, shown when the Realm is open.
+20. "Daily life", "Traditions": the headings of those two pages, new/tabs/DailyLifeTab.jsx and TraditionsTab.jsx.
+21. "Apply and Regenerate Narrative", "Apply and Progress Narrative ({cost} credits)", "Apply and Revert to Raw": src/copy/en.js, narrativeDrift.
+22. Income rows: "Temple tithes and rents", "Apothecary and alchemy", "Court fees and fines", "Herbalist and apothecary", "Iron and metalwork", "Wool and textile
+    trade", "Fish and maritime produce", "Fish and preserved produce": src/domain/display/incomeDisplayName.js.
+23. Houses: "Bowyer and fletcher", "Bowyers and fletchers (guild)": src/domain/display/institutionDisplayName.js; "the bowyers and fletchers" in a person's want.
+24. Chains, groups and outputs, all in src/domain/display/printedNames.js: "Grain and bread", "Livestock and dairy", "Salt and preservation", "Foraging and
+    smallholding", "Fishing and seafood", "Hunting and trapping", "Brewing and malting", "Horse and animal trade", "Raw materials and fuel", "Timber and
+    lumber", "Iron and metalwork", "Stone and construction", "Fuel and heating", "Clay and ceramics", "Smelting and refining", "Reed and marsh harvest",
+    "Boatbuilding and river transport", "Mining and coinage", "Mining and quarrying", "Harbour and maritime", "Shipbuilding and timber", "Alpine wool and
+    dairy", "Oasis water and agriculture", "Desert glass and sand", "Manufacturing and crafts", "Textiles and cloth", "Leather and hides", "Weapons and
+    armour", "Glass and print", "Cloth finishing and clothing", "Leatherworking and cordwaining", "Pottery and brickmaking", "Beekeeping and wax", "Trade and
+    transit", "Spices and dyes", "Silk and luxury textiles", "Letters of credit and finance", "Storage and logistics", "Furs and pelts", "Wine and spirits",
+    "Caravan and overland trade", "Defence and security", "Adventuring and escort", "Healing and medicine", "Herbalism and remedies", "Hospital and surgery",
+    "Divine and magical healing", "Knowledge and information", "Maps and cartography", "Scholarship and publishing", "Intelligence and communications", "News
+    and public information", "Arcane and magical", "Alchemy and reagents", "Magical items and enchanting", "Religion and civic", "Faith and worship", "Law and
+    governance", "Pilgrimage and holy sites", "Entertainment and culture", "Taverns and social life", "Performance and theatre", "Gambling and arena",
+    "Smuggling and contraband", "Banking and finance", "Education and scholarship", "Gem mining and lapidary", "Advanced weapons and armour", "advanced
+    weapons and armour", "Alchemical products and services", "Arcane and spellcasting services", "Armed escort and mercenary hire", "Entertainment and
+    cultural tourism", "Extraplanar goods and services", "Medical and surgical services", "Pilgrimage and religious tourism", "Port and maritime services",
+    "Research and scholarly services".
 
 ## What is red and why
 

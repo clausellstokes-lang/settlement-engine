@@ -86,9 +86,9 @@ describe('THE TABLE OF A GOOD\'S PRINTED NAME: stored names as keys, British spe
   const sources = STORING_FILES.map((f) => readFileSync(join(ROOT, f), 'utf8'));
   const entries = Object.entries(GOOD_NAMES_PRINTED);
 
-  it('the table is frozen and holds the fourteen pairs', () => {
+  it('the table is frozen and holds the thirteen pairs', () => {
     expect(Object.isFrozen(GOOD_NAMES_PRINTED)).toBe(true);
-    expect(entries.length).toBe(14);
+    expect(entries.length).toBe(13); // 14 -> 13 (LAST LOOKS): 'Weapons & Armor' prints through printedNames.js, which writes the "and" out
   });
 
   it('(a) every key is a stored name, found letter for letter in the source that stores goods\' names', () => {
