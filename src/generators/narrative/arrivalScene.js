@@ -250,7 +250,7 @@ function drawAdmitted(pool, { poolId, scoped, facts, speaks = () => true, cleanO
 }
 
 /** The lines of the arrival scene that show a ware as it is brought in, and the ware. @type {ReadonlyArray<readonly [RegExp, string]>} */
-const UNLOADED = Object.freeze([[/\b(?:slabs|bars) of salt\b/i, 'salt'], [/\bbarrel thuds down from a cart\b/i, 'ale']]);
+export const UNLOADED = Object.freeze([[/\b(?:slabs|bars) of salt\b/i, 'salt'], [/\bbarrel thuds down (?:off|from) a cart\b/i, 'ale']]);
 
 /** @param {Readonly<Record<string, unknown>>} table @param {unknown} pool @returns {string | undefined} */
 const keyOfPool = (table, pool) => Object.keys(table).find((k) => table[k] === pool);

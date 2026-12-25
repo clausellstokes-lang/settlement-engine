@@ -11,6 +11,8 @@ import { GOODS_NUMBERS } from '../../../src/data/goodsTable.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { EXPORTS_IMPORTS, GOODS_AND_SERVICES } from '../../../src/domain/compendium/sectionLists.js';
 import { chainNeedLine } from '../../../src/domain/display/chainNeedShown.js';
+import { CONSTRAINT_VARIANTS, POSITION_VARIANTS } from '../../../src/data/npcStructureVariants.js';
+import { UNLOADED } from '../../../src/generators/narrative/arrivalScene.js';
 import { npcGoalShownOf, npcOnImportsOf } from '../../../src/domain/display/npcInteriorityRead.js';
 import { pricesSaidOf } from '../../../src/domain/display/priceShown.js';
 import { rowMarkText, supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
@@ -315,6 +317,20 @@ describe('the second reading', () => {
     expect(npcOnImportsOf(town(['Wool']), card)).toEqual({ structuralPosition: 'Holds the seat while money is short. Still the priestess as well.', activeConstraint: '' });
     const other = { activeConstraint: 'Must still buy in iron ore, and that comes first, before any repair or relief.' };
     expect([npcOnImportsOf(town(['Iron ore']), other).activeConstraint, npcOnImportsOf(town([]), other).activeConstraint]).toEqual([other.activeConstraint, '']);
+    // every row of the tables that names an import, as it is worded today: a new wording cannot slip by
+    const named = (/** @type {any} */ table) => Object.values(table).flat().map((r) => String(r.text)).filter((t) => t.includes('{import}'));
+    const [positions, constraints] = [named(POSITION_VARIANTS), named(CONSTRAINT_VARIANTS)];
+    expect([positions.length, constraints.length]).toEqual([1, 2]);
+    for (const good of ['salt', 'Grain and produce']) {
+      for (const text of positions.map((t) => t.replace('{import}', good))) {
+        expect(npcOnImportsOf(town([good]), { structuralPosition: text }).structuralPosition).toBe(text);
+        expect(npcOnImportsOf(town(['Wool']), { structuralPosition: text }).structuralPosition).toBe('Holds the seat while money is short.');
+      }
+      for (const text of constraints.map((t) => t.replace('{import}', good))) {
+        expect(npcOnImportsOf(town([good]), { activeConstraint: text }).activeConstraint).toBe(text);
+        expect(npcOnImportsOf(town(['Wool']), { activeConstraint: text }).activeConstraint, text).toBe('');
+      }
+    }
   });
   it('one good put back while another stays off is the settlement with only that other off', () => {
     for (const s of [city, wishTown]) {
@@ -349,6 +365,9 @@ describe('the second reading', () => {
     const [was, now] = [s, without].map((x) => x.arrivalScene.split(/(?<=\.) /));
     expect(now.length).toBe(was.length);
     expect(now.filter((line, i) => line !== was[i])).toHaveLength(1);
+    // each pattern still finds a line of the arrival's own table, as it is worded today
+    const table = readFileSync('src/data/arrivalProse.js', 'utf8');
+    for (const [line, ware] of UNLOADED) expect(line.test(table), ware).toBe(true);
   }, 120_000);
   it('words that name a good which was taken off say so, by any of its parts, and nothing else does', () => {
     const without = (label) => ({ customTradeGoods: { removed: [label], removedImports: [label] } });

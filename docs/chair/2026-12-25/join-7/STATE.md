@@ -29,9 +29,9 @@ guide d894a2c292 and economics-true a0859fa4bf.
 | account | 2be9c2fbf7 | 32 files: the account's sections, the Guide, the Privacy page and its pins, the numbers of the migrations | account's presses and words with wide-forms' sizes and short fields; change 267's wave beside 268's; the Guide's rows keep their lasting ids, "Keep a copy" is gone |
 | wide-dossier | 46bf1e6360 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column. Its last head: "Actions" on a page that edits unfolds under the heading; the bookmark keeps its own line after a press too |
 | chair-cures | 8faf307069 | topPicture.js, draftActionsInTheBox, five Compendium tests | the wheel reads the page's place at each turn, and lets go when half of a flick is gone; its export rule in the bookmark tests |
-| chair-late | 12aae5b55b (four turns) | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account. Its last head: the paper ends with its last line beside a longer bookmark too, so the least height in siteWash.css is gone, as you said; and a short page of a settlement has as much painting under its paper as over it |
+| chair-late | dfc6d4ff0a (five turns) | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account. Its last head: the paper ends with its last line beside a longer bookmark too, so the least height in siteWash.css is gone, as you said; and a short page of a settlement has as much painting under its paper as over it |
 | economics-true | e9df6d86eb, then a0859fa4bf | nothing; tailDefeconBatch3Lines.test.js | . Second turn: the village its row takes now, with the new words of its line; and nothing begins to pass at a removal (below) |
-| import-cures | fc1510df45 | nothing | the site's search made anew with its sentences |
+| import-cures | fc1510df45, then 45e8538559 | nothing; second turn: dossierSearch.js | the site's search made anew with its sentences. Second turn: a person's line is searched as written for a sample, and without a good that nothing brings in; three patterns follow the new sentences (below) |
 | trait-choices | 50606ede07 | TownPersonPage.jsx, crisisCast.js | a line of Temperament or Flaw counts as written by its words, and what follows is told while it is written (what-changes); a refusal goes with the next letter |
 | conflict-people | edbf1beca9 | nothing (its own last merges had settled followsTold.js) | a conflict of a power its maker hid is told by nobody, as what-changes has it. The search guard's planted good stands now where an institution trades it (economics-true) |
 | search-words | b364d04b05 | nothing | it came inside conflict-people, whose lane held it; its three security tests were green on the trial copy before |
@@ -121,6 +121,9 @@ guide d894a2c292 and economics-true a0859fa4bf.
   madeOfGoodsBroughtIn, which passingTradeOf's readers ask: goods the maker took off the imports count there as if they still came. No birth can move by it: a birth
   has no goods taken off. tests/domain/townEdit/importTakenOff.test.js, 24 of 24, with a case for Wine and for Fine metalwork and jewelry, on the maker's page and on the
   players'. 1224 removals over 120 settlements (village to metropolis, half at a crossroads, some in a crisis): no new row on any list of goods or chains.
+- import-cures' second turn was built on a copy from before the words lanes, so three of its patterns had lost their sentences here and are cured: a constraint and a
+  position that name a good which must be bought in (npcInteriorityRead.js), and the barrel that thuds off a cart (arrivalScene.js). The new words stand beside the
+  older ones; the tests take the sentences from their own tables. Its fourth, "comes in" in the food lines, finds the same rows as before.
 - Not the join's, seen on the way: 20 of the 42 phrases by which src/domain/coherence/crisisBlindFindings.js knows a line that denies a crisis stand in no
   sentence of the site any more, on e604dbd5d4 already. That page law is blind there.
 
@@ -200,4 +203,6 @@ None.
 
 Three text searches of the join ran over all of tests/ and so read the nine closed files as well (one for the word sheetReader, one for the name of
 the Calamity switch, one for names of changed files, whose exclusion did not hold and which named six of the nine). They only looked for a match:
-nothing of the nine was printed, none was run and none was changed. Every later search takes git's list of files less the nine.
+nothing of the nine was printed, none was run and none was changed.
+It happened again on the same day: some searches for a sentence or a module's name ran over all of tests/ and left the nine out of the answer only, not out of
+the reading. Again nothing of them was printed, run or changed. Every search of the join goes through one command now that leaves the nine out by name.

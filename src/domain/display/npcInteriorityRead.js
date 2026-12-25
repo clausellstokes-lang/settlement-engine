@@ -338,9 +338,9 @@ export function npcGoalShownOf(settlement, npc) {
   return /** @type {T} */ ({ ...card, goal: shown });
 }
 
-/** The constraints that name a good which must be bought in, and the half of a position that does (data/npcStructureVariants.js). */
-const BUYS_IN = /^Must (?:still )?buy in (.+?)(?:, and that comes first, before any repair or relief| like everyone else, at prices set somewhere else)\.$/;
-const HOLDS_AND_BUYS_IN = /, and ((?:(?!, and ).)+?) must still be bought in at whatever it costs\./;
+/** The constraints that name a good which must be bought in, and the half of a position that does (data/npcStructureVariants.js); beside today's words the older ones, which a saved settlement still holds. */
+const BUYS_IN = /^Must (?:still )?buy in (.+?)(?:(?:, and that comes first,)? before any repair or relief|(?: like everyone else,)? at prices set somewhere else)\.$/;
+const HOLDS_AND_BUYS_IN = /(?:(?<=^Holds the seat while money is short),? and (.+?)) must still be bought in(?: at whatever it costs)?\./;
 /** Whether a line of the imports still brings what a sentence names. @param {string} good @param {unknown} settlement */
 function comesIn(good, settlement) {
   const imports = asRecord(asRecord(settlement).economicState).primaryImports;
