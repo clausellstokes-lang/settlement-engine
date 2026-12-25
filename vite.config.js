@@ -1323,7 +1323,7 @@ export default defineConfig({
           // its outside consumer is components/new/generalDeskRead.js, whose
           // 21,497 B chunk had to fetch the engine to read it. Zero imports, so
           // the chunk cannot drag anything. MUST stay before /src/generators/.
-          if (id.includes('/src/generators/stressPriority.js'))
+          if (id.includes('/src/data/stressPriority.js') || id.includes('/src/generators/stressPriority.js')) // its home is the data since ROUND 2, force (5)
             return 'stress-priority';
 
           // ══ FIX-B2, THE MED PAIR (TOOL-12 moves 2 and 3) ═════════════════

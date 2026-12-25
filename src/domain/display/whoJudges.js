@@ -31,13 +31,12 @@ const BY_BOX = Object.freeze({
   'folk.town.assembly': judge('the assembly'),
   'folk.large.assembly': judge('the assembly'),
 });
-/** The same box under a name that says it closer. @type {Readonly<Record<string, Judge>>} */
-const BY_NAME = Object.freeze({
-  'Lady of the Manor': judge('the lady'),
-  "Headman's Authority": judge('the headman'),
-  "Headwoman's Authority": judge('the headwoman'),
-  'Elected Overseer': judge('the overseer'),
-  'Household Council': judge('the heads of households', true),
+/** Where one box of the grid holds more than one government: by the grid's own word for the one who rules, and the same for a woman. @type {Readonly<Record<string, readonly [Judge, Judge?]>>} */
+const BY_RULER = Object.freeze({
+  Lord: Object.freeze(/** @type {const} */ ([judge('the lord'), judge('the lady')])),
+  Headman: Object.freeze(/** @type {const} */ ([judge('the headman'), judge('the headwoman')])),
+  Overseer: Object.freeze(/** @type {const} */ ([judge('the overseer')])),
+  'Speaker of the Households': Object.freeze(/** @type {const} */ ([judge('the heads of households', true)])),
 });
 /** The clergy rule: people take their quarrels to those they take their prayers to (the Power desk's own line of a theocracy). */
 const CLERGY = judge('the priests', true);
@@ -58,7 +57,8 @@ function seatJudgeOf(record) {
   const open = power === 'crime' ? 'folk' : power;
   const named = open === 'folk' && rest[1] === 'office' && rest[0] === 'small' ? judge('the one who leads here') : null;
   const at = BY_BOX[`${open}.${rest.join('.')}`] ?? named;
-  return at ? (box && BY_NAME[seat.name === box.femaleName ? String(box.femaleName) : String(box.name)]) || at : null;
+  const [one, woman] = (box && BY_RULER[String(box.ruler)]) || [];
+  return at ? (seat.sex === 'female' && woman) || one || at : null;
 }
 
 /**

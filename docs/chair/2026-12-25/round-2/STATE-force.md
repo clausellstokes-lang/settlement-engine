@@ -1,6 +1,6 @@
 # Round 2, force: STATE
 
-Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-2026-12-25 at 4edfd825 and lane/join-7-2026-12-25 at 14e1cbe8. The list is force.md beside this file.
+Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-2026-12-25 (4edfd825, and with the join 95f4d61c), lane/slips-power-2026-12-25 at 270e81b7 and lane/join-7-2026-12-25 at a8a84699. The list is force.md beside this file.
 
 ## What stands
 
@@ -12,7 +12,7 @@ Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-20
 - 5: cured at the print (crisesShown.js): the Defence page, the book and the journal name every crisis; the head of a dossier, the Library's line and the desk take the one that leads by rank. src/components/map is left alone, and so are the forge's readers.
 - 6: cured in print. facts/worksManned.js asks whether the people there are could man the works; where they could not, the badge reads "Lightly defended" at most and the marks for creatures and war Weak at most. The record is not written and no score moves.
 - 7: cured. The hireling hall is out of the safety lines, the card of military contracts and "for hire". The scores read what they read. Left: a mercenary quarter still asks for a hireling hall before it (spatialData.js), the ladder of the halls, and whom a crisis moves (crisisMoves.js): none of them says that the hall fights.
-- 8: cured. people/linesOfVolunteers.js holds one twin for every line of a paid force, chosen by orderForceOf after the same draw, and asked again at the print. No pay is cut where nobody is paid.
+- 8: cured. people/linesOfVolunteers.js holds one twin for every line of a paid force, chosen by orderForceOf after the same draw, and asked again at the print, through the card's whole row (cardPlaceShown.js :: cardRowShown). No pay is cut where nobody is paid. One member the list had missed: the guard's own line called a militia underpaid (guardLineUnderTheLaw.js :: wagesOfNobody).
 - 9, 10: cured by marks alone.
 - 11: most of it stood cured by lane/slips-place-2026-12-25; the lines of the safety profile are now written whole for the many, and one that had no row ("Offenders the hall catches") has one. The rows stand in oneHouseOrMany.js, which that lane holds.
 - 12: cured, the one label.
@@ -30,15 +30,82 @@ The sweep tests/domain/coherence/round2Force.test.js, the tests of the touched f
 
 npx vitest run tests/domain/coherence
 
+## Lines changed in files that another lane holds
+
+oneHouseOrMany.js (slips-place), defenceTruths.js, guardLineUnderTheLaw.js, threatAssessment.js, crimeKindsShown.js, safetyProfile.js (slips-defence), cardPlaceShown.js,
+linesSaidAnew.js, npcStructure.js (slips-power), computeActiveChains.js (slips-economy: one word out of one row). At the merge with slips-power the crew's line took its position
+from that lane and its limit from the defence lane; "Finds it hard to argue for paying hired companies." stands in the defence lane's words.
+
+## Beyond words, for the owner to strike
+
+- 6: a badge and two marks are printed lower than the record holds them, only where the people there are are fewer than half the least people of the size the works are built for.
+- 1: the mark "Law and order" is printed lower where nobody enforces the law, or nobody holds the rule.
+- 7: at a birth, a card of military contracts that rested on a hireling hall alone is not made.
+
 ## Every new sentence
 
-Written at the end of the lane from the sources; so far:
-1. "Quarrels go to the priest, but no court or gaol stands behind the judgement." (or "no court"; the one who judges by the page's own word) Defence, crime and public order.
-2. "A dispute can go to the elders, but no court stands behind the answer." Defence, kinds of crime.
-3. "Not everyone waits for a judgement, and people keep only what they can defend." The same.
-4. "When a quarrel turns violent, the neighbours step in, and the lord settles it." Defence, the guard.
-5. "There is no watch. Quarrels go to the assembly; for the rest, people look after themselves and their own." The same.
-6. "A quarrel can still go to the headman, but few heed the answer." The same.
-7. "A quarrel goes to the priest, and most are settled before they come to blows." The same ("the priest has the last word" in its neighbour).
-8. "The law here is slow and easily outbid. Whoever pays for protection gets a quicker answer." Services.
-9. "Someone wants a dispute settled, and does not trust the guild to do it fairly." Plot hooks.
+"{judge}" is whoever the page says settles quarrels: the priest, the priests, the lord, the lady, the warden, the elders, the assembly, the headman, the headwoman, the overseer,
+the heads of households, the one who leads here, whoever holds the seat, or the reeve by the title the page gives. "{force}" is the garrison, the militia, the watch or a hired company.
+"the walls" is "the palisade" where that is what stands, with its verb.
+
+Defence, crime and public order, and the kinds of crime:
+1. Quarrels go to {judge}, but no court or gaol stands behind the judgement. (With a gaol: but no court stands behind the judgement.)
+2. A dispute can go to {judge}, but no court stands behind the answer.
+3. Not everyone waits for a judgement, and people keep only what they can defend.
+4. Residents protect themselves through community networks.
+5. Residents protect themselves through their neighbours.
+6. The mercenary company behaves like a gang.
+7. Offenders are tried at the court, though that has not kept organized crime out.
+Defence, the guard:
+8. When a quarrel turns violent, the neighbours step in, and {judge} settles it.
+9. There is no watch. Quarrels go to {judge}; for the rest, people look after themselves and their own.
+10. A quarrel can still go to {judge}, but few heed the answer.
+11. A quarrel goes to {judge}, and most are settled before they come to blows. (And: {judge} has the last word.)
+12. Offenders who are caught go before the court; there is nowhere to hold them after. (The first four words are new.)
+13. Offenders the adventurers' guilds catch go before the court; there is nowhere to hold them after. (The same, for several guilds.)
+14. The citizen militia is poorly equipped: these are volunteers with day jobs, not soldiers.
+15. The citizen militia is disciplined but short of gear and of hands.
+Defence, internal security (letter for letter from the list):
+16. Violence and theft are the main danger here.
+Defence, invasion and war:
+17. {Force} is holding the walls against the siege. (Too few people for them: with too few people for their length.)
+18. There are no walls, so {force} has to hold off the siege in the open.
+19. The walls are held against the siege by people nobody has trained.
+20. The occupiers already hold the place, and the walls with it. (No walls: The occupiers already hold the place.)
+21. There are walls and a garrison, but too few people live here to man walls of this length. (No garrison: There are walls, but.)
+22. There is a palisade and a garrison, but too few people live here to fill the garrison's posts. (No works: There is a garrison, but too few people live here to fill its posts.)
+23. Walls stand, and the watch would have to hold them. (Or: A palisade stands, and the watch would have to hold it.)
+Defence, beasts and monsters:
+24. Creatures are pressing on the place now.
+25. {Force} meets them from the walls.
+26. There are no walls, so {force} has to meet them in the open.
+27. The walls stand, but nobody is organized to man them.
+28. There are no walls, and nobody is organized to meet them. (A charter hall alone: There are no walls.)
+29. The charter hall sends specialists against the worst of them.
+30. There are walls against the creatures, but too few people live here to watch their whole length.
+31. There is a garrison against the creatures, but too few people live here to fill its posts.
+Defence, the pools, under a siege:
+32. {settlement} is meeting the siege with just enough to defend itself. (DS-DEF-1, readiness ADEQUATE)
+33. {settlement} is weakly defended. (WEAK; under an occupation too, where the page does not print it)
+34. {settlement} has very little to defend itself with. (CRITICAL; the same)
+35. The fighters at {settlement} are meeting the siege with no wall to stand behind. (DS-DEF-2, force with no walls)
+People, a commander of volunteers:
+36. Keeps order with neighbours who have less time to give, and there is more trouble to stop.
+37. Cannot ask much of people who have their own work to do.
+38. Leads a squad that is short of gear and hands.
+39. Hide how short of gear and hands their squad has become before someone tests it.
+40. Keep the drills and the patrols going, and the old hands in charge of them.
+41. Cannot get the gear or the say that worse trouble would call for.
+42. Commands those under arms; the work is the rounds, the roll and the gear.
+43. Needs the council's leave for more hands or more gear, and seldom gets it.
+44. Commands those under arms, some of whom take money from criminals.
+45. Find out which of their own people are on the take, before the payers notice.
+46. Leads a squad in a force where some are known to take bribes.
+47. Must keep the citizen militia fed and armed on what the seat allows. (The house's own name.)
+Services and plot hooks:
+48. The law here is slow and easily outbid. Whoever pays for protection gets a quicker answer.
+49. Someone wants a dispute settled, and does not trust the guild to do it fairly. (Or whoever the old line named.)
+The head of a dossier, the map's palette and its gazetteer:
+50. Embattled region
+Defence, the crises:
+51. Active crises: Famine, under siege (every crisis in force, A to Z; one crisis is said as before)

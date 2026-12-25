@@ -329,7 +329,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: any": 10,
-        "crisis: under_siege": 1,
+        "crisis: under_siege, occupied": 1,
         "law: = collapsed": 1,
         "law: > collapsed": 1,
         "no crisis: occupied, under_siege": 3,
@@ -403,7 +403,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: any": 4,
-        "crisis: under_siege": 1,
+        "crisis: under_siege, occupied": 1,
         "guardPresence": 1,
         "no crisis: occupied, under_siege": 3,
         "no crisis: threat, unrest": 1,

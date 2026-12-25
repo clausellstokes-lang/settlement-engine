@@ -2895,14 +2895,14 @@ margin *arm*. They are different fields on different rows and both are kept;
 8. `[visitor · no walls · no gate · no guardPresence · crisis: any · no crisis: threat, unrest]` A visitor sees little at {settlement} that is kept for fighting.
 9. `[ledger · crisis: any · no crisis: threat, unrest]` Counted up, the people {settlement} could put under arms make a thin defence.
 10. `[unfolding · crisis: any · no crisis: occupied, under_siege]` {settlement} could turn away a raid, but nothing larger.
-11. `[ledger · crisis: under_siege]` {settlement} is meeting the siege with weak defences.
+11. `[ledger · crisis: under_siege, occupied]` {settlement} is weakly defended.
 
 **readiness `CRITICAL`** {crisis-scoped}
 1. `[ledger · no walls · crisis: any · no crisis: occupied, under_siege · no guardPresence]` {settlement} is all but undefended. Nothing in the town would stop a serious attack for long.
 2. `[street · crisis: any · no crisis: occupied, under_siege]` People at {settlement} know it could not survive a serious attack, so they take care not to provoke anyone who could mount one.
 3. `[visitor · no walls · crisis: any · no crisis: threat, unrest]` You can walk into the centre of {settlement} without being stopped, challenged or counted by anybody at all.
 4. `[street · crisis: any · no crisis: occupied, under_siege · guardPresence]` {settlement} has people under arms, but too few and too badly placed to hold off a serious attack for long.
-5. `[ledger · crisis: under_siege]` {settlement} has very little to hold off the siege with.
+5. `[ledger · crisis: under_siege, occupied]` {settlement} has very little to defend itself with.
 
 **terrain FAVOURABLE to the defender** {colour}
 1. `[visitor]` The ground does more for {settlement} than the town does. The approach is narrow, and anything coming at it has to come the long way and in the open.

@@ -320,9 +320,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "crisis: under_siege"
+            "crisis: under_siege, occupied"
           ],
-          "text": "{settlement} is meeting the siege with weak defences.",
+          "text": "{settlement} is weakly defended.",
           "slots": [
             "settlement"
           ],
@@ -385,9 +385,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "crisis: under_siege"
+            "crisis: under_siege, occupied"
           ],
-          "text": "{settlement} has very little to hold off the siege with.",
+          "text": "{settlement} has very little to defend itself with.",
           "slots": [
             "settlement"
           ],

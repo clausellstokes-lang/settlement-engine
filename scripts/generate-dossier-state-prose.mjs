@@ -735,6 +735,9 @@ const WORD_CORRECTIONS = Object.freeze([
   // SLIPS (2026-12-25): the law row says that nothing is written down, and no longer who keeps order (the safety lines say that)
   { pool: 'DS-DEF-2 :: Internal Security: no legal infrastructure', vid: 1, from: '935839f362f460040aed4055f4e6e305f0c77a1628d02bec782dd6aa7cb769c2', to: 'e261706944af3eb123803952fea91dcf6d0ccb79710cbb7a592aead01847982b', ruling: 'SLIPS defence' },
   { pool: 'DS-DEF-2 :: Invasion & War: neither walls nor force', vid: 2, from: 'bbb8b0b8f927c8ebb793b2c8361889120c5a0b2864a843cadede216faa9e71a3', to: 'be4596a208627beee5b861c1e69d10e1826ed3b9974be28b008ee94895f2152f', ruling: 'SLIPS defence' }, // the row beside it says that raiders can be turned away
+  // ROUND 2 (2026-12-25): the two plain lines of the posture bear a siege and an occupation alike
+  { pool: 'DS-DEF-1 :: readiness WEAK', vid: 11, from: 'ca3456ce7d1116ed7d07aabec5af57101e94008fd7fa75d1f1e864e687cd5609', to: '447aed1c339f705f79579e56b3d074dc7d3a7153763d80611d93f46de9b6aa88', ruling: 'ROUND 2 force' },
+  { pool: 'DS-DEF-1 :: readiness CRITICAL', vid: 5, from: '014efc80d3283d13a9df819a03d82565b7f872c426d8580ba9c8e185d6b020ee', to: '4b9046e0ecdb103540a2a3dd3be2ece30b3a89e43d0a81b2e3a07cf724f1f433', ruling: 'ROUND 2 force' },
   // ROUND 1 (2026-12-25): a gap has nobody to count at it; no lack is explained by a distance, a smallness or a luck the record does not hold
   { pool: 'DS-DEF-5 :: walls PRESENT', vid: 5, from: '05f2f6e537a676380c08df792edf44833323317ef155d6a10e58a6e6b556a154', to: '6e5a327e4975cf6fbed9c0da1251e4a706e107f256053375ca671e519a8fbae5', ruling: 'ROUND 1 defence' },
   { pool: 'DS-DEF-2 :: Invasion & War: neither walls nor force', vid: 1, from: 'e07df6f2e2c3f3f4b55d05d96ad73aba5088bf4836883463746b0db609a9b9cf', to: '502db714c0ca46bf3cbbecee5c50a1cc9010904ea7ce1a00616e88282a9430c1', ruling: 'ROUND 1 defence' },
