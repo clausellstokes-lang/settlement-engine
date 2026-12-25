@@ -61,9 +61,9 @@ it('a mark on a name of a list says what the list\'s own key says of it, and the
 });
 it('the lines that explain a page to its reader are left out, and what stands beside them is read', () => {
   expect(read(<>
-    <p className="lk-dailylife-caption">The clerk’s own inference, kept out of the record.</p><p>Bread is dear.</p>
-    <div data-layer="dm"><p className="lk-power-caption">The clerk’s own inference, kept out of the record.</p></div>
-    <section data-testid="war-beliefs"><p className="lk-war-note">The clerk’s own inference, kept out of the record.</p></section>
+    <p className="lk-dailylife-caption">The clerk’s own inference, kept quiet.</p><p>Bread is dear.</p>
+    <div data-layer="dm"><p className="lk-power-caption">The clerk’s own inference, kept quiet.</p></div>
+    <section data-testid="war-beliefs"><p className="lk-war-note">The clerk’s own inference, kept quiet.</p></section>
     <p className="lk-power-caption">No powers recorded.</p>
     <p data-testid="services-ordinary-times">The descriptions here are of ordinary times.</p>
     <p data-testid="substrate-conditions-note">This reading includes the current crisis: famine.</p>

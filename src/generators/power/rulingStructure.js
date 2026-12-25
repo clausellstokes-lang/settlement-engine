@@ -537,7 +537,7 @@ export const generatePowerStructure = (
                       ? tier === 'metropolis'
                         ? 'Hereditary great families with land grants, court appointments, and dynastic marriage networks; structurally embedded in governance even when not formally in power.'
                         : tier === 'city'
-                          ? 'Noble families with hereditary land rights and traditional privileges; active in local politics.'
+                          ? 'Noble families with land and old privileges; active in local politics.'
                           : 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.'
                       : 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
     factions.push({
@@ -644,7 +644,7 @@ export const generatePowerStructure = (
           : criminalPower > 10
             ? 'Organized criminal network controls the black market and several informal revenue streams; present in council discussions through intermediaries.'
             : ['hamlet', 'village', 'thorp'].includes(tier)
-              ? 'A local protection operation tolerated because the alternative is open conflict with people who know the terrain better.'
+              ? 'A local protection operation; its people know the ground better than anyone sent after them.'
               : 'Criminal network operating in shadows; controls illicit trade and profits from the gap between law and enforcement.';
     factions.push({
       faction: grid ? 'Organized Crime' : "Thieves' Guild",

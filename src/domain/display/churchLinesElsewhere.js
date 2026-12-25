@@ -20,7 +20,7 @@
  *
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
-import { churchNameHeld, churchWordsHeld, inWorshipWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; // QUILLS 1: a maker's own words as written
+import { churchNameHeld, churchWordsHeld, inWorshipWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; import { lineSaidAnew } from './linesSaidAnew.js'; // QUILLS 1: a maker's own words as written
 import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -181,8 +181,9 @@ const namesCellOf = (set, key) => (key != null && Object.hasOwn(set, key) ? set[
  */
 export function churchLineShown(line, record) {
   if (typeof line !== 'string' || !line || isMakersWords(record, line)) return line;
+  const said = String(lineSaidAnew(line)); // a stored line another line of the same settlement denied (SLIPS POWER)
   const key = namesKeyOf(record);
-  const placed = phrasesShownIn([...PLACE_LINES, ...(namesCellOf(HOUSES_BY_CULTURE, key) || [])], line, record, PLACE_POOL);
+  const placed = phrasesShownIn([...PLACE_LINES, ...(namesCellOf(HOUSES_BY_CULTURE, key) || [])], said, record, PLACE_POOL);
   const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, key);
   const named = houseLines ? phrasesShownIn(houseLines, placed, record, HOUSE_LINES_POOL) : placed;
   const rows = !churchWordsHeld(record) ? CHURCH_PHRASES_ELSEWHERE : !churchNameHeld(record) ? CHURCH_HOUSE_PHRASES
@@ -246,7 +247,9 @@ function houseNameInCulture(instOrName, record) {
 }
 
 /** @type {Readonly<Record<string, readonly string[]>>} a house's culture cells as they read before their capitals changed */
-const EARLIER_CELL_FORMS = Object.freeze({ 'Druid Circle': Object.freeze(['Grove Circle']) });
+const EARLIER_CELL_FORMS = Object.freeze({ 'Druid Circle': Object.freeze(['Grove Circle']),
+  // the halls that were a governor's or an overseer's where neither rules (SLIPS POWER)
+  'Town hall': Object.freeze(["Governor's hall", "Overseer's hall"]), 'City hall': Object.freeze(["Governor's palace", "Governor's hall"]) });
 
 /** Every culture key a town can carry: the six, the five, the chosen (CULTURES WIRE 1), and the blend. */
 const EVERY_CULTURE = Object.freeze([...CHURCH_WORD_CULTURES, 'arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'west_african', 'east_african', 'mixed']); // CULTURES WIRE 1

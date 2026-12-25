@@ -47,7 +47,7 @@ export const QUARREL_HOOK_FAMILIES = Object.freeze({
     'The registration of new arrivals',
   ]),
   honour: Object.freeze([
-    'Blame for a costly failure last season', 'Precedence at public gatherings', 'A broken promise of support', 'Who speaks for the place to outsiders',
+    'Blame for a costly failure last season', 'Precedence at public gatherings', 'A broken promise of support', 'What outsiders are told about the place',
     'Credit for a success both claim', 'An insult given in public and not withdrawn', 'Who is to host an important visitor',
     'An old feud between their founders', 'Rumours spread by one about the other', 'A broken betrothal',
   ]),

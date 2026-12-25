@@ -8,7 +8,7 @@
         "needs": []
       },
       {
-        "text": "A guard captain is on the payroll of the criminal network",
+        "text": "One of the watch is on the payroll of the criminal network",
         "needs": [
           "watch",
           "organised crime"
@@ -272,7 +272,7 @@
         ]
       },
       {
-        "text": "The ailing ruler wants a final errand completed before naming a successor",
+        "text": "Someone who hopes to lead next wants an errand done quietly before people choose",
         "needs": [],
         "excludes": [
           "ruler: council",

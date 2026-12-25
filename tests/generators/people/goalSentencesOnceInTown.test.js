@@ -29,7 +29,7 @@ import { GOAL_FAMILY_LINES, GOAL_RESERVE_LINES, PERSONALITY_CLUSTERS, PERSONALIT
 import { dealGoals } from '../../../src/generators/people/goals.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
 import { wordingOf } from '../../helpers/goalWording.mjs';
-import { wantOnPrices } from '../../../src/domain/display/priceLines.js';
+import { wantOnPrices } from '../../../src/domain/display/wantOnPrices.js';
 
 /** Every receipt list the deal and the post-pass returned, in call order (reset per town). */
 const log = vi.hoisted(() => /** @type {{ lists: any[][] }} */ ({ lists: [] }));
@@ -59,7 +59,10 @@ const unmarkedMovers = (held) => held.filter((h) => !h.mark && h.wording !== h.d
 /** RE-AIMED 2026-12-25: a want to buy "while the price is still fair" -> said over where the settlement's own prices have the good dear (2162e3583d): it is read as
  * the line the card drew, only where the record's prices make that very sentence of it. @param {string} goal @param {any} town @returns {string} */
 const beforeItsPrice = (goal, town) => {
-  const fair = goal.replace(/, before it costs even more\.$/, ', while the price is still fair.');
+  const fair = goal.replace(/, before it costs even more\.$/, ', while the price is still fair.')
+    // the two more that slips-economy says over (2026-12-25): a good that is not to be had, and good times where trade is slow
+    .replace(/^Find someone who will bring (.+) here, and buy it in bulk\.$/, 'Buy $1 at the market in bulk this season, while the price is still fair.')
+    .replace(/^Keep (.+) going until trade picks up, and put something by\.$/, 'Make the most of the good times at $1, and put something by.');
   return fair !== goal && wantOnPrices(fair, town) === goal ? fair : goal;
 };
 /** A line's text (a bare string, or a declared `{ line }`). @param {any} l @returns {string} */

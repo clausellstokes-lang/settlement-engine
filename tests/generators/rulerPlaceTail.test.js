@@ -63,12 +63,16 @@ describe('the tail re-runs the draw-free word-writers where the word moved', () 
     expect(out.powerStructure.stability).toBe("Tense (the seat has lost the people's trust); the council sits each month");
   });
 
-  test('the legitimacy tension: a record carried from Approved (62) to Tolerated takes the tension\'s own form', () => {
+  // SLIPS POWER 2026-12-25: a rule that people put up with is accepted, so Tolerated keeps the twin; the tension's own form is Contested's
+  test('the legitimacy tension: a record carried from Approved (62) to Tolerated keeps the twin, one that is Contested takes the tension\'s own form', () => {
     const [form, twin] = Object.entries(LEGITIMACY_HELD_TWINS)[1];
     const record = { ...handRecord(62), history: { currentTensions: [{ type: 'legitimacy_crisis', description: twin }] } };
     const out = settleRulerPlace(record, PLACE_SEAMS);
     expect(out.powerStructure.publicLegitimacy.label).toBe('Tolerated');
-    expect(out.history.currentTensions[0].description).toBe(form);
+    expect(out.history.currentTensions[0].description).toBe(twin);
+    const contested = settleRulerPlace({ ...handRecord(50), history: { currentTensions: [{ type: 'legitimacy_crisis', description: twin }] } }, PLACE_SEAMS);
+    expect(contested.powerStructure.publicLegitimacy.label).toBe('Contested');
+    expect(contested.history.currentTensions[0].description).toBe(form);
   });
 
   test('the standing sentences: every seam leaves a moved record a fixed point (a second run moves nothing)', () => {
