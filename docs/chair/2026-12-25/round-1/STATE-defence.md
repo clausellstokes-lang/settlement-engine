@@ -100,6 +100,8 @@ Numbered on from ../slips/STATE-defence.md.
 Every test file that names a touched file was run on the lane and on the start commit in a second worktree, and the failing names were laid side by side. No name is red here
 that is not red there. Some old reds count other figures now, because lines were added.
 
+One name came in with the join and is red on the join's d86fb4d2 without this lane: tests/domain/generalStateProseDesk.test.js, R7 C (a place whose consistency check now passes).
+
 Recorded surfaces that move by the cured words, red before this round and not recorded again: tests/property/espionageDormancyFence.test.js (the driven corpus),
 tests/ui/safetyReaderBytes.test.jsx, tests/data/dossierStateProseProjection.contract.test.js, and the counts of composeStateProse, stateProseKernel, proseComposed,
 proseEntryContradiction, proseMoveGrammar, proseWaveGate, proseWiringCensus and proseCorpusBytes. tests/property/espionageRiderDormancyFence.test.js is green, its number unmoved.
