@@ -4,7 +4,7 @@
  * Each button opens the sample's own settlement, the same for everybody, and saves nothing. The settlements are forged by the real function
  * (e2e/support/engineServer.mjs), as the released site forges them. At 1440 by 900 and at 390 by 844, signed out and signed in (the mock sign-in).
  * A press is measured by the settlement that then stands in the store: its seed, its name, its population and its people. One sample has one
- * answer, held across every page, both widths and both readers. Without an account Black Crag asks for the sign-in and opens nothing.
+ * answer, held across every page, both widths and both readers. No sample asks for an account, the city neither (the owner, 2026-12-25).
  * The home page holds the buttons at a desk alone: on a phone it ends with its first screen (home/LandingBelowFold.jsx is not drawn there).
  */
 import { expect, test } from '@playwright/test';
@@ -33,7 +33,7 @@ const standing = (page) => page.evaluate(async () => {
 
 /** The page's own buttons of the samples, all drawn (the home page draws its cards as they are reached). */
 async function buttonsOf(page, count) {
-  const all = page.locator('main').getByRole('button', { name: /^(Visit|Sign in to visit) (Cnocby|Mossgate|Black Crag)$/ });
+  const all = page.locator('main').getByRole('button', { name: /^Visit (Cnocby|Mossgate|Black Crag)$/ });
   await expect(async () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     expect(await all.count()).toBe(count);
@@ -54,17 +54,8 @@ for (const viewport of WIDTHS) {
           if (who === 'signed in') await page.addInitScript((auth) => { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); }, AUTH.free);
           await page.goto(path);
           const button = (await buttonsOf(page, names.length)).nth(i);
-          const refused = names[i] === 'Black Crag' && who === 'signed out';
-          await expect(button).toHaveText(`${refused ? 'Sign in to visit' : 'Visit'} ${names[i]}`);
-          const before = (await standing(page)).town;
+          await expect(button).toHaveText(`Visit ${names[i]}`);
           await button.click();
-          if (refused) {
-            await expect(page.getByRole('dialog').or(page.getByRole('heading', { name: /sign in|create account/i })).first()).toBeVisible();
-            expect((await standing(page)).town).toEqual(before);
-            console.log(`${viewport.width} | ${who} | ${where} | ${names[i]} | the sign-in opens, no settlement`);
-            await context.close();
-            continue;
-          }
           await expect.poll(async () => (await standing(page)).town?.seed, { timeout: 60_000 }).toBe(SEED[names[i]]);
           await expect(page).toHaveURL(/\/forge/);
           await waitForDossier(page, { kind: KIND[names[i]], timeout: 45_000 });

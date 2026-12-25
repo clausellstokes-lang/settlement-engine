@@ -290,17 +290,18 @@
   mask-composite: subtract, add, add, add, add;
 }
 
-/* ── PAPER 2, unit P5: EVERY NARROW READING PAGE TAKES THE LONG FADE ──────────────────────────────────────────────────
+/* ── PAPER 2, unit P5: THE LONG FADE, ON EVERY PAPER ─────────────────────────────────────────────────────────────────
    (the owner's order of 2026-12-19, "make sure every paper organically fades into the filter it's over, seamlessly, not
-   rushed"; the twenty-third chair's order of 06:44 UTC: Terms and the other reading pages faded over 45 to 82 px, too
-   short). At the desk a reading sheet's two sides are drawn over bands 240 px wider than its outline's own, outward: the
-   sheet's inner side (where its band ends and the solid paper begins) stays where it stood, so no word stands nearer the
-   fade than before and no box moves; each page's four strips, shifted by its own number, are drawn on the wider bands, so
-   each page keeps its own edge, now faded over some 150 to 270 px. The head and the foot are as they were. */
+   rushed"; first the narrow reading pages alone, since 2026-12-25 every page, for every page has the one wide paper). At
+   the desk a sheet's two sides are drawn over bands wider than its outline's own, outward: by what the window leaves beside
+   the paper, less 24 px of painting, and by 160 px at most. In a window with no room beside the paper the bands are the
+   outline's own. The sheet's inner side (where its band ends and the solid paper begins) stays where it stands, so no word
+   stands nearer the fade and no box moves; each page's four strips, shifted by its own number, are drawn on the wider
+   bands, so each page keeps its own edge. No percentage in the two lengths: the box and its mask read the same ones. */
 @media (min-width: 601px) {
-  .page-wash[data-paper][data-sheet="reading"] main#main-content .sg:not(.sg .sg)::before {
-    --paper-dl: calc(var(--wash-dl) + 240px);
-    --paper-dr: calc(var(--wash-dr) + 240px);
+  .page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+    --paper-dl: calc(var(--wash-dl) + clamp(0px, (100vw - var(--frame-max)) / 2 - var(--wash-dl) - 24px, 160px));
+    --paper-dr: calc(var(--wash-dr) + clamp(0px, (100vw - var(--frame-max)) / 2 - var(--wash-dr) - 24px, 160px));
     left: calc(50% - var(--core-half) - var(--paper-dl));
     width: calc(2 * var(--core-half) + var(--paper-dl) + var(--paper-dr));
     mask-size: 100% 100%, var(--paper-dl) var(--paper-strip-len), var(--paper-dr) var(--paper-strip-len),
@@ -317,7 +318,7 @@
 @media (min-width: 601px) {
   .page-wash[data-paper][data-wash="create"][data-sheet="working"] main#main-content .sg:not(.sg .sg)::before {
     top: calc(var(--wash-band) - 40px);
-    mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
+    mask-size: 100% 100%, var(--paper-dl) var(--paper-strip-len), var(--paper-dr) var(--paper-strip-len),
       var(--paper-strip-len) calc(var(--wash-dt) + 40px), var(--paper-strip-len) var(--wash-db);
   }
 }
@@ -338,8 +339,7 @@
     var(--sem-page-bg);
 }
 /* AT THE DESK, THE MARGINS (P3b): one strip of stronger clouds down each side of the paper, from its edge to short of the
-   words' column (its band and 40 px: the words stand some 50 px inside the band on a wide sheet, 60 on a reading sheet's
-   long one, P5), each tile easing to nothing along a wandering line before its inner side. At a phone the words
+   words' column (its band and 40 px: the words stand some 50 px inside the band), each tile easing to nothing along a wandering line before its inner side. At a phone the words
    fill the paper side to side, so it keeps the faint layer alone. */
 @media (min-width: 601px) {
   .page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {

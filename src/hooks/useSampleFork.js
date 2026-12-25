@@ -11,7 +11,7 @@
  * Library" stands on the settlement's page, as for any other.
  *
  * IT IS A CURATED SEED, NOT A FREE GENERATION: `intent: 'sampleFork'` skips the visitor's daily cap and leaves the day's allowance
- * unspent. The size gate still applies (a city is beyond a visit without an account: hooks/useSignInFirst.js).
+ * unspent, and no size is refused: every sample is open to a visitor without an account, the city too (the owner, 2026-12-25).
  *
  * AND NO REFUSAL IS SILENT: every way out without a settlement leaves the lane's registered reason, which the cards render through
  * primitives/RefusalNotice.jsx (the `refusal` this hook returns), above the cards, and a refusal never navigates.

@@ -26,7 +26,6 @@ import { INK, BODY, MUTED, BORDER, CARD, CARD_ALT, CARD_HDR, sans, serif_, FS, S
 import Button from '../primitives/Button.jsx';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import useSampleFork from '../../hooks/useSampleFork.js';
-import useSignInFirst from '../../hooks/useSignInFirst.js';
 import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
 
@@ -61,7 +60,6 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
   const deskType = onLanding ? { fontSize: FS['14'] } : null;
   const mobile = useIsMobile();
   const { forkSample, busyId, refusal } = useSampleFork({ onNavigate });
-  const { signInFirst, openSignIn } = useSignInFirst();
 
   if (!SAMPLE_SETTLEMENTS.length) return null;
 
@@ -124,8 +122,8 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
             <div style={{ flex: 1 }} />
             {/* The foot strip: its fill only on /create; on the landing the hairline above it alone. */}
             <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, ...(onLanding ? null : { background: CARD }) }}>
-              <Button variant={onLanding ? 'secondary' : 'primary'} size="sm" style={deskType || undefined} busy={busyId === sample.id} onClick={signInFirst(sample) ? openSignIn : forkSample(sample)}>
-                {busyId === sample.id ? 'Opening…' : signInFirst(sample) ? `Sign in to visit ${sample.name}` : `Visit ${sample.name}`}
+              <Button variant={onLanding ? 'secondary' : 'primary'} size="sm" style={deskType || undefined} busy={busyId === sample.id} onClick={forkSample(sample)}>
+                {busyId === sample.id ? 'Opening…' : `Visit ${sample.name}`}
               </Button>
             </div>
           </article>

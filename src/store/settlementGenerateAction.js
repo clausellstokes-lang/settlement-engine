@@ -368,13 +368,11 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
 
   // Tier gate check
   const settType = config.settType;
-  // ⛔ A CURATED FORK PASSES THE FLOOR, NEVER THE CEILING (chair ruling, 2026-10-30). The
-  // anonymous range is Town alone, so the floor would refuse Cnocby, a curated village; a
-  // fixed-seed showcase at or under the ceiling forges at its own tier, and Black Crag (a
-  // city, over the ceiling) still meets the ceiling's refusal and its sign-in door. Asked
-  // by the same fail-closed intent as the cap exemption, so a free-form forge cannot borrow it.
-  const curatedUnderCeiling = isSampleFork && belowFloor(state, settType);
-  if (settType && settType !== 'random' && settType !== 'custom' && !curatedUnderCeiling) {
+  // ⛔ A VISIT TO A SAMPLE MEETS NO SIZE (the owner, 2026-12-25: "remove the requirement for black crag needing an
+  // account to visit"; from 2026-10-30 to that day it passed the floor alone). A visitor's own forge is a Town, but
+  // the samples are the site's own settlements, the same for everybody: Cnocby a village, Black Crag a city, open to
+  // all. Asked by the same fail-closed intent as the cap exemption, so a free-form forge cannot borrow it.
+  if (settType && settType !== 'random' && settType !== 'custom' && !isSampleFork) {
     if (!state.isTierAllowed(settType)) {
       console.warn(`Tier "${settType}" not allowed for current user tier.`);
       // …and SAY so where the reader clicked. The sentence names the size asked for
