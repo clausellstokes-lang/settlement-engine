@@ -357,6 +357,11 @@ function settleUnderworldToSeat(f, seatRank) {
   }
 }
 
+/** The way back of the shadows' rung: a network whose word is no longer Suppressed controls its trade again. In place. @param {ReadonlyArray<Record<string, any>>} factions */
+export function settleShadowsToWord(factions) {
+  for (const f of factions) if (f?.powerLabel !== 'Suppressed' && typeof f?.desc === 'string' && f.desc.startsWith(CRIMINAL_KEEPS_OUT_OF_SIGHT)) f.desc = CRIMINAL_IN_SHADOWS + f.desc.slice(CRIMINAL_KEEPS_OUT_OF_SIGHT.length);
+}
+
 /**
  * A CLAIM AS THE POWER STEP LEAVES IT (ENGINE-CURE 20; the nineteenth chair's N-107 point 7 (a)): the rungs read a claim before
  * `settleClaimsToLabel`'s later lines give it its seat's word ("the hall" under a seat that is no council), cut the warehouse
@@ -366,6 +371,9 @@ function settleUnderworldToSeat(f, seatRank) {
 const formsAsLeft = (claim) => [...new Set([claim, SEAT_WORDS.reduce((d, [said, twin]) => d.replace(said, twin), claim)]
   .flatMap((c) => [c, c.replace('they set prices, control warehousing, and fund', 'they set prices and fund')])
   .flatMap((c) => [c, withoutSeatAccess(c)]))];
+
+/** Does a power's own line open with a claim of its ladder, in any form the power step leaves it in? @param {unknown} desc @returns {boolean} */
+export const opensWithClaim = (desc) => typeof desc === 'string' && CLAIM_RUNGS.some(({ claim }) => (typeof claim === 'string' ? formsAsLeft(claim).some((form) => desc.startsWith(form)) : claim.test(desc)));
 
 /**
  * THE CLAIMS READ AGAIN AFTER THE CONSERVATION (ENGINE-CURE 19; the nineteenth chair's N-58 point 1: every stored sentence

@@ -12,6 +12,7 @@ import { annotateFactionStanding } from './factionStanding.js';
 import { MERCHANT_CRAFT_VOTE } from '../factionDynamics.js';
 import { legitimacyHeldTensions } from '../../data/historyData.js'; // BAR4-HISTORY C26792
 import { inferFactionCategory } from './factionCategories.js';
+import { standsHere } from './ownLines.js';
 import { backingArchetypeOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
 import { BLOC_LINES } from '../../data/blocNames.js';
 import { MAJOR_KINDS, rowOfKind } from '../../domain/seat/majorPowers.js';
@@ -44,8 +45,17 @@ export function standingForceOf(institutions) {
 }
 
 /**
+ * Who stands here of those the standing sentences speak of: the force's words and, by the reader of a power's own line, whether anybody of the
+ * clergy does. Asked where a card is finished; the settles before it do without the second.
+ * @param {unknown} institutions @param {unknown} people the settlement's people @returns {{ body: string, clergy: boolean }}
+ */
+export function presenceOf(institutions, people) {
+  return { ...standingForceOf(institutions), clergy: standsHere({ institutions, npcs: people }).clergy };
+}
+
+/**
  * Each power's standing sentence on a roster, by name, and its rank there.
- * @param {RosterSeat[]} roster the standing roster (standingRosterOf) @param {{ body: string }} force @param {{ publicLegitimacy?: unknown, factionRelationships?: unknown, way?: unknown } | null} [seat] its seat's legitimacy, for the coup reading (C14176); the record's relation rows, where a settle hands them (13G); the seat's way of ruling (`wayOf`)
+ * @param {RosterSeat[]} roster the standing roster (standingRosterOf) @param {{ body: string, clergy?: boolean }} force @param {{ publicLegitimacy?: unknown, factionRelationships?: unknown, way?: unknown } | null} [seat] its seat's legitimacy, for the coup reading (C14176); the record's relation rows, where a settle hands them (13G); the seat's way of ruling (`wayOf`)
  * @returns {Map<string, { standing: string, rank: number }>}
  */
 function standingsOf(roster, force, seat = null) {
@@ -80,10 +90,9 @@ const NO_STANDING = Object.freeze({ standing: '', rank: -1 });
  * A power whose description does not end in the old sentence (another step rewrote it) is left as it is. Returns the same object where nothing moves.
  * @template {{ factions?: Array<Record<string, any>> }} P
  * @param {P} powerStructure the final roster @param {RosterSeat[]} annotated @param {{ body: string }} force
- * @param {unknown} [writtenOn] the relation rows the old sentences were written on, where those are not the roster's own
  * @returns {P}
  */
-export function settleStandingToRoster(powerStructure, annotated, force, writtenOn = /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships) {
+export function settleStandingToRoster(powerStructure, annotated, force) {
   const factions = Array.isArray(powerStructure?.factions) ? powerStructure.factions : null;
   if (!factions || !annotated.length) return powerStructure;
   const finalRoster = standingRosterOf(factions);
@@ -91,7 +100,7 @@ export function settleStandingToRoster(powerStructure, annotated, force, written
   const after = standingsOf(finalRoster, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure)?.publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships, way: wayOf(powerStructure) }); // 13G (N97): the AFTER read carries the record's rows (the tie read bought at the coherence seam), the BEFORE read the power step's
   const seated = Boolean(/** @type {{ seat?: unknown }} */ (powerStructure)?.seat);
   let moved = false;
-  const beside = seated ? standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure).publicLegitimacy, factionRelationships: writtenOn, way: wayOf(powerStructure) }) : before; // the old list read beside the record's relation rows, as an earlier settle read it
+  const beside = seated ? standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure).publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure).factionRelationships, way: wayOf(powerStructure) }) : before; // the old list read beside the record's relation rows, as an earlier settle read it
   const next = factions.map((f) => {
     const name = String(f?.faction || '');
     // COHERENCE-POWERS-7 (#291): a density-law rival is minted as a copy of its host, its host's standing sentence included;
@@ -99,8 +108,8 @@ export function settleStandingToRoster(powerStructure, annotated, force, written
     const host = before.get(name) ? null : hostByStanding(String(f?.desc || ''), before);
     // under the governments' own law a power its houses alone raised (domain/seat/majorPowers.js) joined after the sentences were written: it had
     // none, and takes the final list's as every other power does; so does one that left the list and was raised again (`standingHeld`)
-    // a second group with a line of its own (data/blocNames.js) dropped its host's sentence at the mint: it takes the final list's wherever its host had one
-    const ownLine = !!f?.contestsNiche && f.desc === BLOC_LINES[String(f.of || '')] && !!before.get(String(f.contestsNiche))?.standing;
+    // a second group with a line of its own (data/blocNames.js) dropped its host's sentence at the mint: it takes the final list's, whether its host had one or not
+    const ownLine = !!f?.contestsNiche && f.desc === BLOC_LINES[String(f.of || '')];
     const joined = !host && (!f?.contestsNiche || ownLine) && seated ? NO_STANDING : undefined;
     const had = before.get(name) || (host ? before.get(host) : joined);
     const old = seated ? standingHeld(String(f?.desc || ''), had, beside.get(name)) : had;
@@ -251,10 +260,11 @@ export function settleStandingToLegitimacy(powerStructure, previousLegitimacy, r
  * The sentences on a power's place among the powers that are true today, '' where its place says nothing (QUILLS 2: a picked
  * description keeps them). Draw-free and pure.
  * @param {{ factions?: Array<Record<string, any>>, publicLegitimacy?: unknown, factionRelationships?: unknown } | null | undefined} powerStructure
- * @param {unknown} institutions the record's houses @param {unknown} power the power's name @returns {string}
+ * @param {unknown} institutions the record's houses @param {unknown} power the power's name
+ * @param {unknown} [people] the record's people: a cleric among them speaks for the clergy where no church stands @returns {string}
  */
-export function standingToday(powerStructure, institutions, power) {
-  return standingsOf(standingRosterOf(powerStructure?.factions || []), standingForceOf(institutions), {
+export function standingToday(powerStructure, institutions, power, people) {
+  return standingsOf(standingRosterOf(powerStructure?.factions || []), presenceOf(institutions, people), {
     publicLegitimacy: powerStructure?.publicLegitimacy, factionRelationships: powerStructure?.factionRelationships, way: wayOf(powerStructure),
   }).get(String(power))?.standing || '';
 }
