@@ -1413,7 +1413,8 @@ function importsBesideTheRest(arriving, settlement) {
   }
   const food = eco.foodSecurity;
   if (!(Number(food?.importCoverage) >= STAPLE_FROM * Number(food?.dailyNeed)) || !(Number(food?.dailyNeed) > 0)) return list;
-  if (sellsOwnGrain(settlement) || list.some((label) => waresOfLabel(label).some((w) => w === 'grain' || w === 'flour') || Object.values(STAPLE_NAMES).includes(label) || /\bgrain\b/i.test(label))) return list;
+  const namesIt = (/** @type {string} */ label) => waresOfLabel(label).some((w) => w === 'grain' || w === 'flour') || Object.values(STAPLE_NAMES).includes(label) || /\bgrain\b/i.test(label);
+  if (sellsOwnGrain(settlement) || [...list, ...struckImportsOf(settlement)].some(namesIt)) return list; // one a maker took off does not come back by another name
   const mix = Object.entries(/** @type {Record<string, unknown>} */ (food?.foodRecord?.staple?.mix ?? {})).sort((a, b) => Number(b[1]) - Number(a[1]));
   const staple = (mix.length && Number(mix[0][1]) > 0 && STAPLE_NAMES[mix[0][0]]) || STAPLE_NAMES.bread_grain;
   if (list.length < (/** @type {Record<string, number>} */ (IMPORTS_LISTED)[String(s.tier)] ?? 0)) return [...list, staple];

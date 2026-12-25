@@ -26,6 +26,10 @@ const FIELD_HOUSE = /farmland|grain field/;
 /** What each source adds to the harvest where it is worked (`foodLand.js`); fields of the place's own above them all. */
 const YIELD = Object.freeze(/** @type {Record<string, number>} */ ({ grain: 1, livestock: 0.1, fish: 0.09, mill: 0.08, game: 0 }));
 
+/** A source that gives bread: the grain, or the mill that grinds it. @param {string} source @returns {boolean} */
+export const givesBread = (source) => BREAD.includes(source);
+const BREAD = Object.freeze(['grain', 'mill']);
+
 /** Whether a live house of the roster is of a kind. @param {FedRecord} s @param {RegExp} kind @returns {boolean} */
 const keeps = (s, kind) => liveInstitutions(/** @type {never} */ (s)).some((i) => kind.test(nativeSemanticName(/** @type {object} */ (i)).toLowerCase()));
 
@@ -55,7 +59,7 @@ export function foodSourcesByYield(record, read = {}) {
   if (!Array.isArray(s.institutions)) return own;
   const yieldOf = (/** @type {string} */ source) => (source === failed ? 2 : source === 'livestock' && !keeps(s, HERD_HOUSE) ? 0 : YIELD[source] ?? 0);
   const sorted = own.map((source, at) => ({ source, at })).sort((a, b) => yieldOf(b.source) - yieldOf(a.source) || a.at - b.at).map(({ source }) => source);
-  const fields = own.length > 0 && !failed && food?.hasSiege !== true && !own.some((source) => source === 'grain' || source === 'mill')
+  const fields = own.length > 0 && !failed && food?.hasSiege !== true && !own.some(givesBread)
     && (read.ownGrainSold === true || keeps(s, FIELD_HOUSE));
   return fields ? ['grain', ...sorted] : sorted;
 }

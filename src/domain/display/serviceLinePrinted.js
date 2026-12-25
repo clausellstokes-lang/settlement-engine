@@ -56,7 +56,7 @@ export function serviceLinePrinted(line, settlement = null) {
 /** Whether the place raises grain of its own; a record that names no sources is unread. @param {unknown} settlement @returns {boolean} */
 function raisesGrain(settlement) {
   const listed = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { foodSources?: unknown } | null } | null } | null }} */ (settlement).economicState?.foodSecurity?.foodRecord?.foodSources;
-  return !Array.isArray(listed) || foodSourcesByYield(settlement, { ownGrainSold: sellsOwnGrain(settlement) }).some((source) => source === 'grain' || source === 'mill');
+  return !Array.isArray(listed) || foodSourcesByYield(settlement, { ownGrainSold: sellsOwnGrain(settlement) }).some(givesBread);
 }
-import { foodSourcesByYield } from '../facts/foodByYield.js';
+import { foodSourcesByYield, givesBread } from '../facts/foodByYield.js';
 import { sellsOwnGrain } from '../foodways.js';
