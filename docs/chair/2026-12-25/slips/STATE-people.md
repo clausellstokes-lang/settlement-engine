@@ -42,6 +42,7 @@ Tests set to the new truth, each with its reason on the line:
 
 - tests/generators/bar2People2Trade.test.js: a line on contracts, on clients or on a shared training asks one work of the two, so three witnesses moved to other towns.
 - tests/generators/faultsPeople.test.js: a castellan and a watch commander with a seat among the merchants have no shop; the masters of a trade keep the trade's lines.
+- tests/generators/informantNoThievesGuild.test.js: who enforces a public order holds a place in what rules, so one witness moved.
 - tests/generators/tailTiesBatch2.test.js: the captain's file is a line of the criminals, read on another town.
 - tests/domain/bar8DesksEco.test.js: the brewer's secret as it is now said; its declaration stands.
 - tests/generators/bar3PeopleTies.test.js: a trade is taught to one of the same work, so one witness moved.
