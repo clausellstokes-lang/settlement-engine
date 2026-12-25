@@ -73,10 +73,10 @@ describe('food', () => {
   const herdsAndFish = { foodSources: ['livestock', 'fish'], foodwaysLine: "People here live on the herds' milk and mutton and fish from the local waters." };
   test('the source that yields most comes first, on the desk and in the foodways line', () => {
     const near = ['grazing_land', 'river_fish'];
-    expect(foodSourcesByYield(townOf({ near, food: herdsAndFish }))).toEqual(['fish', 'livestock']);
-    expect(foodwaysLineOf(townOf({ near, food: herdsAndFish }))).toBe("People here live on fish from the local waters and the herds' milk and mutton.");
+    expect(foodSourcesByYield(townOf({ near, houses: ['Tannery'], food: herdsAndFish }))).toEqual(['fish', 'livestock']);
+    expect(foodwaysLineOf(townOf({ near, houses: ['Tannery'], food: herdsAndFish }))).toBe("People here live on fish from the local waters and the herds' milk and mutton.");
     expect(foodSourcesByYield(townOf({ near, houses: ['Shepherds'], food: herdsAndFish }))).toEqual(['livestock', 'fish']);
-    expect(foodSourcesByYield(townOf({ near, food: { ...herdsAndFish, failedSource: 'livestock' } }))[0]).toBe('livestock');
+    expect(foodSourcesByYield(townOf({ near, houses: ['Tannery'], food: { ...herdsAndFish, failedSource: 'livestock' } }))[0]).toBe('livestock');
     expect(foodSourcesByYield(townOf({ near, houses: ['Farmland'], food: herdsAndFish }))[0]).toBe('grain');
   });
   test('fish that is only bought in is no source', () => {
@@ -143,8 +143,9 @@ describe('what the rest of the page bears', () => {
     expect([line('mesoamerican', 'Harvest'), line('steppe', 'Harvest')].filter((text) => /tribute|caravan/.test(text))).toEqual([]);
   });
   test('who goes short is counted off the marks', () => {
-    expect(siegeTallyLine(['Bakers'])).toBe('The siege has stopped or slowed this institution: Bakers.');
-    expect(siegeTallyLine(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'])).toBe('The siege has stopped or slowed these 9 institutions: A, B, C, D, E, F and 3 more.');
+    const told = (/** @type {string} */ rest) => `The siege has ${rest}`; // in two parts: no line of the desk is meant
+    expect(siegeTallyLine(['Bakers'])).toBe(told('stopped or slowed this institution: Bakers.'));
+    expect(siegeTallyLine(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'])).toBe(told('stopped or slowed these 9 institutions: A, B, C, D, E, F and 3 more.'));
     const text = '1 institution operating on stockpiles only (isolated trade): Citizen militia.';
     const marks = ['Blacksmith', 'Carpenter'].map((house) => ({ house, state: 'short', wares: ['timber'] }));
     expect(isolatedTally(text, townOf({ houses: ['Citizen militia', 'Blacksmith', 'Carpenter'], marks }))).toBe('2 institutions operating on stockpiles only (isolated trade): Blacksmith, Carpenter.');

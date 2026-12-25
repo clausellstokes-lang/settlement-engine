@@ -928,6 +928,7 @@ const FORGE = Object.freeze({
     activeChains: [{
       chainId: 'smelting', label: 'Smelting', resource: 'Iron ore deposits',
       resourceActive: true, upstreamMissing: ['fuel'],
+      status: 'vulnerable', supply: { state: 'short', wares: ['charcoal'] }, // ROUND 1, wealth (2026-12-25): work counts as held up only where the card says so
       processingInstitutions: ['Smelter'], outputs: ['Ingots'],
     }],
   }),

@@ -513,7 +513,7 @@ function scopeAgainstRule(phrase, source, facts) {
   }
   if (facts.market === false) out = out.replace(/(around compounds) and a market\b/, '$1').replace(/around a weekly market and (?=a court that travels)/, 'around ');
   const kind = facts.rulerKind;
-  if (kind == null) return out;
+  if (kind == null) return passingTradeEarns(source) ? out : out.replace(', held by clan and caravan', ', held by clan'); // ROUND 1, wealth
   const occupied = kind === 'occupier' || facts.crisis?.has?.('occupied') === true;
   const elder = kind === 'elder';
   const guilds = powersNamed(source, GUILD_POWER, 'commerceGuild');
@@ -523,7 +523,7 @@ function scopeAgainstRule(phrase, source, facts) {
   const estates = kind === 'lord' || powersNamed(source, ESTATE_POWER, 'estate').some((p) => !!p.standing && p.standing !== 'Suppressed');
   // MS-1 ROUTES 3: "caravan" stands on the trade the page PRINTS (tradeListDisplay.js :: tradeListsAsPrinted), not the record's
   const printedTrade = tradeListsAsPrinted(/** @type {Parameters<typeof tradeListsAsPrinted>[0]} */ (source));
-  const caravan = facts.route !== 'isolated' && (printedTrade.imports.length > 0 || printedTrade.exports.length > 0);
+  const caravan = facts.route !== 'isolated' && passingTradeEarns(source) && (printedTrade.imports.length > 0 || printedTrade.exports.length > 0);
   const court = kind === 'lord' && !rosterHolds(source, /^palace\b/i);
   /** @type {ReadonlyArray<readonly [string, boolean, string]>} [the clause, does the record bear it, what prints if not] */
   const clauses = [
@@ -1315,13 +1315,16 @@ const PASSING_TRADE = Object.freeze(['Toll Revenue', 'Gate Tolls', 'Port Duties'
 
 /**
  * HOW IT IS BUILT, AND WHAT IT LIVES ON (ROUND 1, wealth): a culture's phrase that names a living keeps those words only where the incomes hold it. The
- * caravan road, tribute and the caravan ask for an income from passing trade. Elsewhere the phrase says how the place is built and no more. A record
- * with no income rows is unread: the phrase stands as it did. A siege, and no other crisis, stops all of that trade (`display/incomesToday.js`, which this
- * page of the first load does not import), so under one nobody lives by it.
+ * caravan road and tribute ask for an income from passing trade, and so does the caravan (`scopeAgainstRule`, after who rules). Elsewhere the phrase says how the place is built and no more. A record
+ * with no income rows is unread: the phrase stands as it did. A siege, and no other crisis, stops all of that trade (ROUND 2, trade 1).
  * @param {string} phrase @param {SettlementQuickGuideSource} settlement @returns {string}
  */
 function livingAgainstIncomes(phrase, settlement) {
+  return passingTradeEarns(settlement) ? phrase : phrase.replace(', living on endowments and the caravan road', '').replace(/, on tribute\b.*$/, '');
+}
+
+/** Whether an income from passing trade stands and earns; under a siege none does. A record with no income rows is unread. @param {unknown} settlement @returns {boolean} */
+function passingTradeEarns(settlement) {
   const rows = /** @type {{ economicState?: { incomeSources?: unknown } | null }} */ (settlement)?.economicState?.incomeSources;
-  if (!Array.isArray(rows) || (rows.some((row) => PASSING_TRADE.includes(String(row?.source))) && !crisisOf(settlement).has('under_siege'))) return phrase;
-  return phrase.replace(', living on endowments and the caravan road', '').replace(/, on tribute\b.*$/, '').replace(', held by clan and caravan', ', held by clan');
+  return !Array.isArray(rows) || (rows.some((row) => PASSING_TRADE.includes(String(row?.source))) && !crisisOf(/** @type {object} */ (settlement)).has('under_siege'));
 }
