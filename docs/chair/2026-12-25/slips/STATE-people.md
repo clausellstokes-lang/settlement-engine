@@ -1,6 +1,6 @@
 # STATE: people, their ties, wants, secrets, hooks and rumours
 
-Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 148fa09c. The list is people.md beside this file.
+Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at ba8463c66. The list is people.md beside this file.
 
 ## What stands
 
@@ -36,7 +36,7 @@ Nothing of this list is open. The chair closes the registers and the goldens nam
 
 ## What is red and why
 
-Each red file was laid beside the join lane at 148fa09c, test name by test name. What is not named here was red there with the same names.
+Each red file was laid beside the join lane, first at 148fa09c and then at ba8463c66, test name by test name. What is not named here was red there with the same names.
 
 Tests set to the new truth, each with its reason on the line:
 
@@ -61,7 +61,10 @@ For the chair to close, the lane has not touched them:
 - The goldens hold the words of births: generator-golden-master.json, generator-golden-master-lit.json, dossier-prose-manifest-golden.json, the
   goldenViewModel snapshot, the frozen towns of the sample pages, and the number in tests/property/espionageDormancyFence.test.js. All were
   red on the join lane. Two sets of births laid side by side, the lane's and the join's, differ in words only (and in the number of the line a tie
-  says): no person, tie, kind, strength or figure moved. tests/property/espionageRiderDormancyFence.test.js is green and its number stands.
+  says, and what the record remembers of that number): no person, tie, kind, strength or figure moved. tests/property/espionageRiderDormancyFence.test.js is green and its number stands.
+- The records of the three samples (src/data/samples) and the home page's village (src/components/home/landingFixture.js) hold the words of
+  the forge before this lane, so tests/data/sampleRecords.test.js is red on it. scripts/sample-records.mjs and
+  scripts/generate-landing-fixture.mjs lay them again at the close. Until then their pages say the right lines through the print's door.
 - supabase/functions/_shared/engineBundle.js is older than the source, as on the join lane: it is built anew where the lanes meet.
 - scripts/lib/writer-dark-register.mjs: the row "proseVariant on relationships" is to be struck. Every page now reads the number of a tie's line
   through linesThatFit.js. Until it is struck tests/lint/writerReach.walker.test.js stops as it loads.
