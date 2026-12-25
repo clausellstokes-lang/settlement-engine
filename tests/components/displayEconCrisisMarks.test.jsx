@@ -26,6 +26,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { serviceCardShown } from '../../src/domain/display/economicsCrisisMarks.js';
+import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { chainLineShown } from '../../src/domain/display/supplyShown.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
@@ -140,7 +141,8 @@ describe('TAIL-DISPLAY-ECON-4 batch 4: the Economics tab marks what the crisis s
     expectNoSeedFailures(collectSeedFailures(CARD_TOWNS, (seed) => {
       try {
         const t = town(seed);
-        const leaf = (t.economicState.activeChains || []).filter((/** @type {any} */ c) => chainLineShown(t, c).mark).length
+        const leaf = chainsOnPage(t) // 2026-12-25: the chains as the page reads them, each under those whose work it is (chainWorkers.js), not as they are stored
+          .filter((/** @type {any} */ c) => chainLineShown(t, c).mark).length
           + (t.economicState.institutionalServices || []).filter((/** @type {any} */ svc) => serviceCardShown(t, svc).mark).length;
         expect(leaf, `${seed}: the leaf marks a chain`).toBeGreaterThan(0);
         const v = page(t);

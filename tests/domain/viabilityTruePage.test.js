@@ -510,7 +510,7 @@ describe('SURVEY S-B-4: each of S-B2\'s five debt lines prints where the place o
   // each the first C place that owes and prints the line
   const FIVE = /** @type {const} */ ([
     ['DS-DEF-2', 'Economic Survival: STRONG', 14, /^DS-DEF-2::Economic Survival: /, 'dp-town-52', 'dp-town-2'],
-    ['DS-ECO-8', 'COMFORTABLE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-city-9', 'dp-thorp-2'],
+    ['DS-ECO-8', 'COMFORTABLE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-city-106', 'dp-thorp-2'], // RE-KEYED 2026-12-25: -9 -> -106, why: -9 has no gap of food now (facts/foodGap.js) and draws v3; the lowest C place that owes and prints v5
     ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 4, /^DS-ECO-1::/, 'dp-village-13', 'dp-thorp-2'],
     ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 5, /^DS-ECO-1::/, 'dp-thorp-34', 'dp-thorp-2'],
     ['DS-ECO-8', 'MODERATE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-thorp-34', 'dp-thorp-5'],

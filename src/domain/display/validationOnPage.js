@@ -46,7 +46,7 @@ import { idOfHouse } from '../facts/supplyStory.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 import { CHAIN_INPUTS, housesOnSpentGround, ownGroundHeld, tradeFinisherIn, ventureHouseOf, worksTheGround } from '../facts/houseInputAtHand.js';
 import { houseWords, sourceGround, ventureLine } from './houseLack.js';
-import { supplyOfHouse } from './supplyShown.js'; // what an institution lacks: the one leaf, which stands below this file
+import { dailyFoodOf } from './stapleSaid.js'; import { supplyOfHouse } from './supplyShown.js'; // what an institution lacks: the one leaf, which stands below this file
 
 /** @typedef {{ chain: string|null, impact: string, severity: string }} GapLine */
 
@@ -427,6 +427,7 @@ export function resourceGapLines(s) {
     const spec = entry ? CHAIN_INPUTS[entry[0]] : null;
     const raw = (spec?.printed || spec?.raw || str(resourceDisplayName(str(g.chain)))).toLowerCase().replace(/(\w)\/(\w)/g, '$1 and $2');
     const reading = resourceWorkReading(s, g.chain); // R3: asked of the good the line names
+    if (raw === 'grain' && dailyFoodOf(s) !== null) continue; // who lives on rice or maize husks or grinds it at home, and wants no baker
     if (reading.sold) continue; // the economy sells its raw good: someone works it (P1-b: the grade reads the same fact)
     // The houses the line names as missing are read by kind: a house of the roster that is the named one's own
     // family or ladder rung is not missing (W2-C-LEAVES, item 1). R1 (the chair, from REVIEW-R2-STAGES finding 1):

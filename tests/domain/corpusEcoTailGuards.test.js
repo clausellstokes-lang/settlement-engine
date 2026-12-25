@@ -162,7 +162,8 @@ const GONE = [
   { seed: 'r2s-occupied-hamlet-0', pool: 'DS-ECO-10::POSTURE: none', gone: /the town uses/, prints: 2, why: 'an occupation, the occupier levying: "What the town makes, the town uses" (B27697; v1 + `no crisis: occupied`)' },
   { seed: 'r2s-occupied-hamlet-1', pool: 'DS-ECO-10::POSTURE: none', gone: /surplus there is stays/, prints: 2, why: 'an occupation: "Whatever surplus there is stays" (v3 + `no crisis: occupied`)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 1 -> 2, the cured words still not drawn
-  { seed: 'r2r-town-42', pool: 'DS-ECO-9::PRESSURED', gone: /grows a little less food/, prints: 2, why: 'grows 69% and buys the rest bar 6%: "grows a little less food than it needs" (00588; v1 reworded)' },
+  // RE-KEYED 2026-12-25: r2r-town-42 -> -8, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest town that draws the same member
+  { seed: 'r2r-town-8', pool: 'DS-ECO-9::PRESSURED', gone: /grows a little less food/, prints: 2, why: 'grows part and buys the rest bar 6%: "grows a little less food than it needs" (00588; v1 reworded)' },
   // RE-KEYED (BAR5-FOOD, 2026-11-16, the chair's FD1: the rung and the `food` atom read the band the page prints): an import-dependent band with nothing imported prints Deficit, so no town of the 720 reads IMPORT-DEPENDENT with nothing imported (0 of 720): the same town and gone text, read in the rung it prints.
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 2 -> 3, the cured words still not drawn
   { seed: 'r2s-wartime-thorp-3', pool: 'DS-ECO-9::DEFICIT', gone: /bought rather than grown/, prints: 3, why: 'isolated, nothing imported, 17% short: "bought rather than grown ... a trade item" (03095 22253; v1 reworded)' },

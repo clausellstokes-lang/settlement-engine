@@ -23,11 +23,11 @@
  * Pure; no store / React / time dependencies.
  */
 
-import { cleanNum } from './placeholders.js';
+import { cleanNum } from './placeholders.js'; import { foodGapCounts, foodGapHolds } from '../facts/foodGap.js';
 import { pickRendezvous } from '../../kernel/proseHash.js';
 import { avgScore } from './defenseScoreBands.js';
 import { deriveMagicProfile } from '../magicProfile.js';
-import { deriveMagicReliance, magicDialAbsent, magicWorksAt, MAGIC_RELIANCE_WORD } from '../magicReliance.js';
+import { deriveMagicReliance, LEANING_SHARE, magicDialAbsent, magicWorksAt, MAGIC_RELIANCE_WORD } from '../magicReliance.js';
 import { magicDependentsShown, relianceReadingShown } from './magicProvisionShown.js'; // BAR2-LABELS LB1: the magic words read what the page shows magic doing
 import { formatCount } from '../formatNumber.js';
 // The export-posture derivation lives in its own dependency-free leaf so the
@@ -137,9 +137,10 @@ export function deriveFoodBalance(settlement) {
   const produced = cleanNum(fb.dailyProduction);
   const needed   = cleanNum(fb.dailyNeed);
   // placeholders.cleanNum lacks annotations (inferred fallback: null); it accepts a number fallback and returns number here (crossFileNeeds).
-  const surplus  = Math.max(/** @type {number} */ (cleanNum(fb.surplus, 0)), 0);
+  const over  = Math.max(/** @type {number} */ (cleanNum(fb.surplus, 0)), 0);
   // same cleanNum annotation gap (crossFileNeeds).
-  const deficit  = Math.max(/** @type {number} */ (cleanNum(fb.deficit, 0)), 0);
+  const wanting  = Math.max(/** @type {number} */ (cleanNum(fb.deficit, 0)), 0);
+  const surplus = foodGapCounts(over, needed) ? over : 0, deficit = foodGapHolds(settlement, wanting, needed) ? wanting : 0; // `facts/foodGap.js`: under the one threshold the place feeds itself
   const rawKnown = produced != null && needed != null && (produced > 0 || needed > 0);
 
   // Normalize the residual deficit against need. A raw absolute (e.g. −4096)
@@ -177,7 +178,7 @@ export function deriveFoodBalance(settlement) {
     deficit,
     // Residual deficit normalized as a share of daily need (null when unknown).
     deficitPct,
-    deficitPercent: cleanNum(fb.deficitPercent),
+    deficitPercent: deficit === 0 && wanting > 0 ? 0 : cleanNum(fb.deficitPercent),
     produced: rawKnown ? produced : null,
     needed: rawKnown ? needed : null,
     // importCoverage is a QUANTITY (lb/day of the gap covered by imports), not a
@@ -264,7 +265,7 @@ export function deriveViability(settlement) {
     // "Magical provision" is only honest when magic actually closes part
     // of the gap (magicFoodOffset > 0) — a mundane caravan trickle in a
     // magicExists:false world must not read as magically fed.
-    const magicFed = (food.magicFoodOffset || 0) > 0 && recordHoldsMagicFood(settlement); // UPKEEP-12 (#216): and the record holds it
+    const magicFed = (food.magicFoodOffset || 0) > 0 && recordHoldsMagicFood(settlement) && (food.magicFoodOffset || 0) >= LEANING_SHARE * (food.needed || 0); // UPKEEP-12 (#216): and the record holds it
     let line;
     if (access === 'isolated') {
       // Legacy saves carry importCoverage without importChannel — the imports are real (Economics
