@@ -1,6 +1,7 @@
 # Old reds, people: the state
 
-Lane lane/old-reds-people-2026-12-25, cut from lane/join-7-2026-12-25, with 3d721b8ad3 of it merged in. The list is people.md beside this file.
+Lane lane/old-reds-people-2026-12-25, cut from lane/join-7-2026-12-25, with dbfc17851b of it merged in. The whole list ran with 3d721b8ad3 in it; what came after touches no forge,
+and the security files that read the search, a printed name of an institution or the whole of the reader's face ran again (nine files, green). The list is people.md beside this file.
 How to run a file again: `GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=1 <file>`; the pglite files alone.
 
 What stands: 35 of the 36 files are settled. What is red: tests/property/editCorpusRatchet.test.js, six cases, all recorded numbers (For the close).

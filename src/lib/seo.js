@@ -93,7 +93,7 @@ export const VIEW_DESCRIPTIONS = {
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
   founders:   'The Founders’ Hall: thirty chairs, given by invitation.',
   terms:      'The SettlementForge terms of service: your account, acceptable use, plans, cancellation and refunds.',
-  privacy:    'The SettlementForge privacy policy: what is collected, the research data sent only if you opt in, and how to ask for deletion.',
+  privacy:    'The SettlementForge privacy policy: what is collected, what you can turn off, and how to ask for deletion.',
   // /refunds is a back-compat alias that renders the Terms "Refunds and
   // cancellation" section — kept so a shared /refunds link still unfurls with an
   // accurate refund-policy description, even though the URL is noindex (below).
