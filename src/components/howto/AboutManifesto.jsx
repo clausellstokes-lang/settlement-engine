@@ -118,7 +118,7 @@ export default function AboutManifesto() {
         <p>The granary could feed the town for months behind a shut gate. Without it, the town has what is in its kitchens, and that lasts weeks.</p>
         <p>Now add a famine. The harvest fails, so the town grows poor and unsafe, until few still accept its council’s right to rule. The people who hold the last of the grain become a power of their own, the Grain Holders.</p>
         <p>All of it comes from the same rules that built the town.</p>
-        <p>This button forges a small mountain village, the same one for everyone. You need no account.</p>
+        <p>They built Cnocby too, a small mountain village. You need no account to visit it.</p>
         <VisitTheVillage />
       </Band>
 
