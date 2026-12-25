@@ -50,6 +50,7 @@ const IMPORTERS = [
   'src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/RelationshipsTab.jsx',
   'src/components/new/tabs/economicsView.js', // the rolls stand A to Z by the name they print
   'src/components/new/tabs/ResourcesTab.jsx', // what a resource's chain ends in, by the name printed
+  'src/domain/dossier/dossierSearchPages.js', // the dossier's search: a good on Economics is found, and listed, by the name that page prints (2026-12-25)
   // LINKS 2, point B: the goods a house's entry says need it, by the name printed
   'src/domain/display/houseWork.js',
   'src/pdf/lib/viewModelBodySlices.js',

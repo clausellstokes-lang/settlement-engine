@@ -75,7 +75,8 @@ const KINDS = {
     if (i === 1) expect([...SMALL_PLACE_TIER_LINES.map(shown), ...linesOf(ORIGIN_SIZE_LINES)]).toContain(r.words);
     else expect(r.words.split(/[.;:,]/)[0].length).toBeGreaterThan(8);
   }]),
-  'the pressure line': same('part:overview.pressure', ['pressureSentence']),
+  // a quiet village with no quarrel may be told no such line (2026-12-25, the lanes joined): the page prints none there, and nothing is offered (below)
+  'the pressure line': (s) => (s.pressureSentence ? same('part:overview.pressure', ['pressureSentence'])(s) : []),
   'a power': (s) => cards('faction', s.powerStructure.factions, 9).map(([a, f]) => [a, ['desc'], f, (r) => {
     const place = standingToday(s.powerStructure, s.institutions, f.faction, s.npcs);
     const kind = kindOfPower(f, s.tier);
@@ -106,6 +107,11 @@ const KINDS = {
 const FEWER = ({ type } = {}) => type === 'subordinate';
 
 describe('each kind, on twelve settlements of every size', () => {
+  test('where no pressure line stands none is offered', async () => {
+    const none = towns.filter((s) => !s.pressureSentence);
+    expect(none.length).toBeGreaterThan(0);
+    for (const s of none) expect(await readyTexts({ settlement: s, address: 'part:overview.pressure', field: ['pressureSentence'] })).toEqual({ texts: [], more: false });
+  });
   test.each(Object.keys(KINDS))('%s', async (kind) => {
     let answers = 0;
     for (const s of towns) {
