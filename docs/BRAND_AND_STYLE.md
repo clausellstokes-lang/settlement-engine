@@ -1170,7 +1170,6 @@ The arrow keys walk the finds, Enter opens the first, Escape empties the field.
 |---|---|---|---|
 | Name and line of a find | One under the other, each as wide as the paper's column | `.sg a.sp-place:not(.sg-btn)` `grid-template-columns: minmax(0, 1fr)` | `src/styles/searchPage.css` |
 | A found word | The ground of a card, 700 | `.sg .sp mark` `background: var(--parchment-step-card); font-weight: 700` | `src/styles/searchPage.css` |
-| The pages of the site, before a word is typed | 2 in a row | `.sg .sp-roll--two` `grid-template-columns: repeat(2, minmax(0, 1fr))` | `src/styles/searchPage.css` |
 
 ### Folds
 

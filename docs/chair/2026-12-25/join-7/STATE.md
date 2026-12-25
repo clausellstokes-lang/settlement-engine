@@ -2,8 +2,9 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-The whole copy with sample-words: 4c59e06211. With the words lanes: 94e40af359, then bc09b96a62 (hook green each time). On top of it stand chair-late 12aae5b55b,
-guide d894a2c292 and economics-true a0859fa4bf.
+THE HEAD FOR THE SECOND READER of economics-true's and import-cures' second turns, search-ideas among them: the commit this line stands in. In it are chair-late dfc6d4ff0a,
+guide d894a2c292, economics-true a0859fa4bf, import-cures 45e8538559 and search-ideas 540ad4c881.
+Heads before it, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true).
 
 ## The lanes that are in
 
@@ -41,6 +42,7 @@ guide d894a2c292 and economics-true a0859fa4bf.
 | words-pages | b11768f300 | nothing left | |
 | compendium-true | a4a0700407 | CatalogTabs, CompendiumRoll, sectionLists, searchIndex, institutionSearchEntries, the site map's and the search's tests | wide-compendium's four parts of Size and region with its heads and lines; an institution's own line asked where the list and the search both read it; the data generated once from all |
 | guide | d894a2c292 | InPlaceQuestion.jsx, MailConversation.jsx | the red answer keeps the question's first focus; the plain tone without the tall sheet; three rows of the guide say the joined tree: the home page's title, the room round a settlement's sheet, the arrow of the home page |
+| search-ideas | 540ad4c881 | nothing | it had taken the join in itself; the Compendium's data, the search and the site map made anew |
 
 ## Cures that are the join's own
 
@@ -124,6 +126,10 @@ guide d894a2c292 and economics-true a0859fa4bf.
 - import-cures' second turn was built on a copy from before the words lanes, so three of its patterns had lost their sentences here and are cured: a constraint and a
   position that name a good which must be bought in (npcInteriorityRead.js), and the barrel that thuds off a cart (arrivalScene.js). The new words stand beside the
   older ones; the tests take the sentences from their own tables. Its fourth, "comes in" in the food lines, finds the same rows as before.
+- import-cures and economics-true met on one point: tests/domain/townEdit/importCuresPassing.test.js asked that a trade whose import was taken off passes no more at all. By the
+  ruling it asks now that nothing begins to pass. One city showed the difference: nobody there works precious metals, finished metalwork came through before
+  they were taken off, and it still does. 160 births before and after import-cures' second turn, sieges and closed roads among them: none moved.
+- /search is one column at every width, as ordered; docs/BRAND_AND_STYLE.md says so.
 - Not the join's, seen on the way: 20 of the 42 phrases by which src/domain/coherence/crisisBlindFindings.js knows a line that denies a crisis stand in no
   sentence of the site any more, on e604dbd5d4 already. That page law is blind there.
 
@@ -137,9 +143,8 @@ guide d894a2c292 and economics-true a0859fa4bf.
 
 ## What is next
 
-By the chair's word, as each is cleared: search-ideas ("SEARCH IDEAS END AGAIN:"; merged on trial beside this branch, its clashes are known), conflict-people's
-cures ("CONFLICT PEOPLE END AGAIN:"), import-cures' second turn, power-says, sample-words' parts H and I. After search-ideas:
-`npm run gen:site-search` once more, the names of its tables follow the wording pass, and the page /search is set in one column. Cure j stands open.
+By the chair's word, as each is cleared: conflict-people's cures ("CONFLICT PEOPLE END AGAIN:"), power-says, sample-words' parts H and I, last-looks. Cure j stands open
+(the record of Create's held rest, once the Forge page has its last form).
 tests/domain/tailCrisisBatch7 (1) and tailCrisisBatch8 (1) name two towns that moved with the quarrels; they are aimed again in the last sweep, after
 conflict-people's cures, so they move once.
 
