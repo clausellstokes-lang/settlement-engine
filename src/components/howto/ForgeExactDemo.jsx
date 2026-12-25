@@ -86,7 +86,7 @@ export default function ForgeExactDemo() {
     <>
       <h3>The same settlement every time</h3>
       <p>
-        <strong>{fixture.town.name}</strong> is a mountain village on a road, too small to keep a granary. Visit it, open “Economics” under “Systems”, and see what it lives on instead. Everyone gets the same village, the one on the home page.
+        <strong>{fixture.town.name}</strong>, the village on the home page, lies in the mountains on a road. Visit it, then open “Economics” under “Systems” to see what it lives on.
       </p>
       <ForgeExactButton />
     </>

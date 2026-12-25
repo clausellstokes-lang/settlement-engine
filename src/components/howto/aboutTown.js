@@ -29,7 +29,7 @@ export const aboutTown = Object.freeze({
       }],
     },
     {
-      label: 'Food security', count: 2,
+      label: 'Food', count: 2,
       entries: [{
         name: 'Grain & bread', word: 'Running',
         text: 'Flour milling, grain processing and flour purchase here depend on grain brought in.',

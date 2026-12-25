@@ -36,7 +36,7 @@ export const pricingPage = {
     // What the fee buys, as the code runs it (P10, 2026-12-06): a living realm is
     // caught up in the browser when it is opened again, by whole weeks; no server
     // advances a world (tests/copy/livingWorldClaim.test.js).
-    serviceLine: 'Set a realm to living. When you come back, time has passed: wars resolved, prices moved, chronicles written.',
+    serviceLine: 'Set a realm to living and, when you come back, time has passed. Wars end, prices move, and the Chronicle records it.',
     surveyor: {
       name: 'Surveyor AI tasks',
       lead: 'The Surveyor, the AI you ask about a settlement, comes with Cartographer. Narration needs only credits, on any plan.',
@@ -132,7 +132,7 @@ export const pricingPage = {
     rows: {
       'every-size':       'Every size',
       'saves':            'Saved settlements',
-      'custom-content':   'Custom content (gods, guilds, and goods)',
+      'custom-content':   'Custom content (gods, guilds and goods)',
       'campaigns':        'Campaigns',
       'gallery-sharing':  'Sharing to the Gallery',
       'gallery-import':   'Importing from the Gallery',

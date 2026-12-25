@@ -540,7 +540,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} />
       <TheFactions settlement={s} roster={roster} reader={reader} rowRefs={rowRefs} noShare={noShare} seatHead={seatListNamed(seatPowers)} />
       <TheWeb groups={groups} />
-      <DeskBlock id="power-shape" head="The shape of authority" lines={structureLines} settlement={s} />
+      <DeskBlock id="power-shape" head="How it is governed" lines={structureLines} settlement={s} />
       <DeskBlock id="power-succession" head="Rule and succession" lines={successionLines} settlement={s} />
       <DeskBlock id="power-underside" head="Crime and the hall" lines={undersideLines} settlement={s} />
       {!publicDossier && !playerView && <WhoRunsThisTown settlement={s} />}

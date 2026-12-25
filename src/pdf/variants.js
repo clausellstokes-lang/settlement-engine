@@ -68,7 +68,7 @@ export const PDF_VARIANTS = {
   canon_dossier: {
     audience: 'owner',
     label: 'Canon Dossier',
-    description: 'Full campaign-ready document with current state and timeline.',
+    description: 'Every chapter, the current state and the timeline included.',
     chapters: {
       cover: true,
       toc: true,
