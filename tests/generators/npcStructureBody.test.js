@@ -83,11 +83,12 @@ describe('POWERS-9 · a structural row of the card\'s own body', () => {
   it('THE GUARD: the true rows still print (the head of the town\'s one armed power; a noble body\'s lesser member)', () => {
     // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a): rpf-town-calm-13's seat is shaped from outside
     // today, and its armed head takes no calm row; rpf-town-calm-0 is the lowest of its family with one armed power, its head in quiet times
-    const calm = born('rpf-town-calm-0');
+    // RE-KEYED 2026-12-25: -0 -> -1, the forge moved on 2026-12-24 and 2026-12-25 and the captain of 0 holds the seat now, whose row is the seat's; the lowest whose one armed power's head holds no seat
+    const calm = born('rpf-town-calm-1');
     expect(calm.powerStructure.factions.filter((f) => f.category === 'military').length, 'premise: one armed power').toBe(1);
     // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the armed head's calm row is pooled
     // (`data/npcStructureVariants.js :: POSITION_VARIANTS`); the head of the town's one armed power prints a member of it
-    expect(memberOf('military__stable__dominant', calm.npcs.find((c) => c.name === 'Anangalīlā daughter of Sukhavarman')?.structuralPosition), 'the armed head\'s row').toBe(true);
+    expect(memberOf('military__stable__dominant', calm.npcs.find((c) => c.name === 'Charmides son of Melanthios')?.structuralPosition), 'the armed head\'s row').toBe(true);
     // the census's 720 shape (SECOND-WAVE-CENSUS births: every random dial on)
     const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
       selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };

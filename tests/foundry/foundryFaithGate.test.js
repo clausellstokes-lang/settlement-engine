@@ -62,30 +62,30 @@ const pageNames = (pages) => pages.map(p => p.name);
 describe('buildJournalPages — the premium/campaign gate', () => {
   it('a free / lapsed / anon export (faithUnlocked=false) NEVER emits the page', () => {
     const pages = buildJournalPages(vmFor(), { variant: 'canon_dossier', faithUnlocked: false });
-    expect(pageNames(pages)).not.toContain('Faith & war');
+    expect(pageNames(pages)).not.toContain('Faith and war');
   });
 
   it('the default (no faithUnlocked passed) is the safe one — no page', () => {
     const pages = buildJournalPages(vmFor(), { variant: 'canon_dossier' });
-    expect(pageNames(pages)).not.toContain('Faith & war');
+    expect(pageNames(pages)).not.toContain('Faith and war');
   });
 
   it('a premium export of a canon settlement with a live slice emits the page', () => {
     const vm = vmFor();
     expect(vm.liveWorld).not.toBeNull(); // the deity keeps the slice live
     const pages = buildJournalPages(vm, { variant: 'canon_dossier', faithUnlocked: true });
-    expect(pageNames(pages)).toContain('Faith & war');
+    expect(pageNames(pages)).toContain('Faith and war');
   });
 
   it('is canon-only — a draft-phase export never emits it even for premium', () => {
     const pages = buildJournalPages(vmFor('draft'), { variant: 'canon_dossier', faithUnlocked: true });
-    expect(pageNames(pages)).not.toContain('Faith & war');
+    expect(pageNames(pages)).not.toContain('Faith and war');
   });
 
   it('is variant-gated — draft_brief / timeline_packet never include it', () => {
     for (const variant of ['draft_brief', 'timeline_packet']) {
       const pages = buildJournalPages(vmFor(), { variant, faithUnlocked: true });
-      expect(pageNames(pages), variant).not.toContain('Faith & war');
+      expect(pageNames(pages), variant).not.toContain('Faith and war');
     }
   });
 
@@ -95,7 +95,7 @@ describe('buildJournalPages — the premium/campaign gate', () => {
     });
     expect(vm.liveWorld).toBeNull();
     const pages = buildJournalPages(vm, { variant: 'canon_dossier', faithUnlocked: true });
-    expect(pageNames(pages)).not.toContain('Faith & war');
+    expect(pageNames(pages)).not.toContain('Faith and war');
   });
 });
 

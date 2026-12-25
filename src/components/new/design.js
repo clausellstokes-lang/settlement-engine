@@ -10,9 +10,9 @@ export const C = {
   moderate: { bg:'#fdf8e8', border:'#e0c860', accent:'#8a7a10', text:'#4a3a10' },
   unsafe:   { bg:'#fdf4e8', border:'#e0b880', accent:'#a0580a', text:'#5a3010' },
   danger:   { bg:'#fdf0e8', border:'#e8b0a0', accent:'#a03010', text:'#5a1a10' },
-  critical: { bg:'#fdf4f4', border:'#e8b0b0', accent:'#8b1a1a', text:'#5a1a1a' },
-  minor: '#8b5a2a', major: '#a0762a', catastrophic: '#8b1a1a',
-  government: '#2a3a7a', military: '#8b1a1a', economy: '#a0762a',
+  critical: { bg:'#fdf4f4', border:'#e8b0b0', accent:'#8b2e2e', text:'#5a1a1a' },
+  minor: '#8b5a2a', major: '#a0762a', catastrophic: '#8b2e2e',
+  government: '#2a3a7a', military: '#8b2e2e', economy: '#a0762a',
   religious:  '#1b1408', magic: '#5a2a8a', criminal: '#4a1a4a', other: '#5a4a2a',
 };
 

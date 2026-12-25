@@ -161,7 +161,7 @@ function QuickStart() {
         <Step>Open <Q>Forge</Q> and press <Q>Forge a settlement</Q>. Signed in, choose a size first: the button then reads <Q>Forge a town</Q>, or whatever size you chose.</Step>
         <Step>When the settlement opens, press <Q>Save to Library</Q> under <Q>Actions</Q>: beside the page or, on a smaller screen, beside the search.</Step>
       </ol>
-      <p>Without an account you forge {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, its conditions left to chance, and it is kept only if you save it. The <Q>Sample settlements</Q> do not count.</p>
+      <p>Without an account you forge {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, its conditions left to chance, and it is kept only if you save it. The <Q>Sample settlements</Q> are forged already: visit them as often as you like.</p>
       <p>With an account you can forge one after another, but only what you save is kept: save a settlement before you leave its page.</p>
     </>
   );
@@ -365,7 +365,7 @@ function DesignNext() {
           <Step>Press its row until it reads <Q>Forced</Q> or <Q>Excluded</Q>. <Q>Allowed</Q> leaves it to chance. A row that reads <Q>Required</Q> stands at that size as a rule, and pressing it excludes it.</Step>
         </ol>
         <p>A forced institution is placed whatever the size, even beside one it usually rules out. In a settlement too small for it, the rest of the dossier may not mention it.</p>
-        <p>Two things overrule you. A shipyard needs the sea, and no magical institution is placed while <Q>Magic in the world</Q>, the last choice under <Q>Foundations</Q>, is at <Q>No</Q>.</p>
+        <p>Two things overrule you. A shipyard needs the sea, and no magical institution is placed while <Q>Magic</Q>, the last choice under <Q>Foundations</Q>, is at <Q>No</Q>.</p>
         <p>An excluded institution takes its services with it: without a tanner, no one sells tanned leather.</p>
         <p><Q>Services</Q> and <Q>Exports</Q> work the same way. For a service such as curse removal, force it and the institution it is listed under.</p>
         <p>Your choices stay set, and shape the settlements you forge after this one. An institution you exclude with a <Q>Size</Q> chosen is left out at that size only. To leave it out at all sizes, set <Q>Size</Q> to <Q>Random</Q> first. <Q>Clear all</Q> lifts what you have forced or excluded.</p>
@@ -416,7 +416,7 @@ function ShareSettlement() {
         <SubHead id="choose-what-readers-see">Choose what readers see</SubHead>
         <p>A shared page leaves out secrets, plot hooks, what people want, criminal institutions, debts and rumours. <Q>Notes</Q> and <Q>Crisis</Q> are never on it.</p>
         <p>To hide more, press the eye beside a thing. It acts at once, on a page you have already shared too. A hidden person, institution, power, past event or tension stays there by its name alone; anything else you hide is not shown.</p>
-        <p>On a public page you can show more: press the closed eye beside a secret, or beside a rumour where there is one. <Q>Hide all secrets</Q>, set to <Q>Off</Q>, shows every secret, every plot hook and what each person wants. A private link shows none of these.</p>
+        <p>On a public page you can show more: press the closed eye beside a secret, or beside a rumour where there is one. <Q>Hide all secrets</Q>, set to <Q>Off</Q>, shows every secret, every plot hook, what each person wants and what people say. A private link shows none of these.</p>
       </div>
       <div className="guide-group">
         <SubHead id="update-or-stop-sharing">Update a shared page, or stop sharing</SubHead>

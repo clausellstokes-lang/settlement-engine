@@ -20,7 +20,7 @@ const _CAT_COLORS = { // read by nothing since (e3), SITE-PAGE CREATE U: kept so
   Religious:      swatch['#1A5A28'],
   Government:     swatch['#2A3A7A'],
   Infrastructure: swatch['#2A5A7A'],
-  Defense:        swatch['#8B1A1A'],
+  Defense:        swatch.danger,
   Magic:          swatch['#5A2A8A'],
   Adventuring:    swatch['#2A5A8A'],
   Criminal:       swatch['#4A1A4A'],

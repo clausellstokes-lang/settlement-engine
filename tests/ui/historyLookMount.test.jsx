@@ -54,7 +54,8 @@ describe('the History tab in the kit\'s devices, on every face', () => {
       const { container } = render(<HistoryTab settlement={town} narrativeNote={null} {...props} />);
       expect(container.querySelector('article.lk-page.lk-history-page'), 'the kit page').toBeTruthy();
       const heads = [...container.querySelectorAll('h2.lk-sechead__text')].map((h) => h.id);
-      expect(heads).toEqual(['history-tensions', 'history-founding', 'history-events']);
+      // RE-AIMED (LAST LOOKS, point 7): the settlement's age is the first section's heading; it is no stop of the list, so it has no id
+      expect(heads).toEqual(['', 'history-tensions', 'history-founding', 'history-events']);
       expect(container.querySelectorAll('.lk-entry.lk-history-tension')).toHaveLength(town.history.currentTensions.length);
       expect(container.querySelectorAll('.lk-entry.lk-history-annal')).toHaveLength(town.history.historicalEvents.length);
       expect(container.querySelector('dl.lk-fields'), 'the founding a field list').toBeTruthy();

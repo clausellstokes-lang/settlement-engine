@@ -101,8 +101,8 @@ describe('the library ledger at phone width', () => {
     const { container } = await renderLedger(PHONE_WIDTH);
 
     // ⭐ THE CONTROL THE PASS FOUND OFF-SCREEN, and the line's two presses beneath the words.
-    expect(screen.getByRole('button', { name: 'Open Hearthfell' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Visit Hearthfell' })).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Visit Hearthfell' })[0]).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Visit Hearthfell' })[1]).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Delete Hearthfell' })).toBeTruthy();
 
     expect(headsOf(container)).toEqual(['Settlement']);
@@ -131,7 +131,7 @@ describe('the library ledger at phone width', () => {
       expect(headsOf(container), String(width)).toEqual(['Settlement', 'Actions']);
       expect(cellsOf(container), String(width)).toHaveLength(2);
       expect(container.querySelector('.lib-facts').textContent, String(width)).toContain(TIER_LABELS.town);
-      expect(cellsOf(container)[1].contains(screen.getByRole('button', { name: 'Visit Hearthfell' })), String(width)).toBe(true);
+      expect(cellsOf(container)[1].contains(screen.getAllByRole('button', { name: 'Visit Hearthfell' })[1]), String(width)).toBe(true);
       cleanup();
     }
   });
@@ -159,7 +159,7 @@ describe('the library ledger at phone width', () => {
       expect(cellsOf(container), String(width)).toHaveLength(showStatus ? 5 : 4);
       expect(container.querySelector('.lib-facts'), String(width)).toBeNull();
       expect(cellsOf(container)[1].textContent, String(width)).toBe(TIER_LABELS.town);
-      expect(screen.getByRole('button', { name: 'Open Hearthfell' })).toBeTruthy();
+      expect(screen.getAllByRole('button', { name: 'Visit Hearthfell' })[0]).toBeTruthy();
       cleanup();
     }
   });

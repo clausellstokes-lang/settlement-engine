@@ -282,7 +282,7 @@ test('at 1440 by 900 the die\'s outline stands at the edge where the old word st
   const hDie = page.getByRole('button', { name: 'Regenerate history' });
   await expect(hDie, 'positive control: the die is drawn').toBeVisible();
   const h = await dieInk(hDie);
-  const nameLeft = await page.locator('#sf-panel-history .lk-head__name').evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().left; });
+  const nameLeft = await page.locator('#sf-panel-history .lk-history-head .lk-sechead__text').evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().left; });
   expect(Math.abs(h.left - nameLeft), `History: the outline's left ${h.left} against the name's ${nameLeft}`).toBeLessThanOrEqual(1);
   expect(h.target, 'the target keeps its size').toEqual([44, 44]);
   expect(await openTab(page, 'World', 'npcs')).toBe(true);

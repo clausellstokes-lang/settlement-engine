@@ -252,12 +252,12 @@
   },
   {
    "kind": "button",
-   "name": "Help: Magic in the world",
+   "name": "Help: Magic",
    "text": "?"
   },
   {
    "kind": "select",
-   "name": "Magic in the world",
+   "name": "Magic",
    "options": [
     "Yes",
     "No"
@@ -552,12 +552,12 @@
   },
   {
    "kind": "button",
-   "name": "Help: Magic in the world",
+   "name": "Help: Magic",
    "text": "?"
   },
   {
    "kind": "select",
-   "name": "Magic in the world",
+   "name": "Magic",
    "options": [
     "Yes",
     "No"

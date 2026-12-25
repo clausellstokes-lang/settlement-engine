@@ -186,8 +186,9 @@ export function isLawfulSpeaker(npc) {
 
 /**
  * Every card, in tab order. `customTraditions`: the DM's authored traditions the Traditions tab merges in (its store).
+ * `shared`: the page is one its maker shared, so nobody whispers a rumour of the town (voicePlan.js).
  * @param {Record<string, unknown> | null | undefined} settlement
- * @param {{ customTraditions?: unknown }} [options]
+ * @param {{ customTraditions?: unknown, shared?: boolean }} [options]
  * @returns {VoiceCard[] & { context: VoiceContext }}
  */
 export function cardsOf(settlement, options = {}) {
@@ -380,7 +381,7 @@ export function cardsOf(settlement, options = {}) {
     const powerFace = !house && Array.isArray(npc.memberships) && npc.memberships.length > 0;
     const workPools = cond && !cond.silent ? cond.pools : powerFace ? ['person.powerface'] : [];
     // RUMORS 1 (N-108 point 2 (f)): THE WHISPER, one of the town's rumors in this person's mouth, the last ground (on one line, so no cited line moves)
-    const whisper = whisperGroundOf(s, npc); const grounds = [...personGroundsOf(s, npc, groundsPage, { pools: workPools, fill: /** @type {Record<string, string>} */ (cond ? cond.fill : {}) }), ...(whisper ? [/** @type {any} */ (whisper)] : [])];
+    const whisper = options.shared ? null : whisperGroundOf(s, npc); const grounds = [...personGroundsOf(s, npc, groundsPage, { pools: workPools, fill: /** @type {Record<string, string>} */ (cond ? cond.fill : {}) }), ...(whisper ? [/** @type {any} */ (whisper)] : [])];
     const pools = [...new Set(grounds.map((g) => g.pool))];
     // V-7 (10): a house the ruin filter takes out lends its people no card of their own by it
     const ruined = !!house && !inst;

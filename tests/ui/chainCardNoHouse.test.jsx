@@ -82,13 +82,13 @@ describe('a chain\'s card that names no house prints no "Via" line', () => {
     const grain = s.economicState.activeChains.find((c) => c.chainId === 'grain');
     expect(grain.processingInstitutions).toEqual([]);
     const cards = tabCards(s);
-    expect(cards.find((c) => c.title === 'Grain & bread')?.via).toBeNull();
+    expect(cards.find((c) => c.title === 'Grain and bread')?.via).toBeNull();
     expect(cards.find((c) => c.title === 'River fishing')?.via).toBe('Cooper, Merchant guilds'); // RE-AIMED 2026-12-22 (RUN 2, row 532): the names on one line are parted by commas
   }, 60_000);
 
   it('r2r-hamlet-14 (K3, N-41 point 3 (b)): the grain card stands and prints no "Via"', () => {
     const cards = tabCards(birth('r2r-hamlet-14'));
-    const grain = cards.find((c) => c.title === 'Grain & bread');
+    const grain = cards.find((c) => c.title === 'Grain and bread');
     expect(grain).toBeDefined();
     expect(grain.via).toBeNull();
   }, 60_000);

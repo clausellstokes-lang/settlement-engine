@@ -25,7 +25,7 @@ export default function BalanceTab() {
   const tables = Object.keys(BALANCE_NAMES).map((field) => ({ field, rows: stands.rows.filter((r) => r.field === field) })).filter((t) => t.rows.length);
   return (
     <div>
-      <p style={line}>How the settlements people forge and change turn out. Each forging and each Save on a “Change” page counts once under every heading. A forging from a sample is counted on Overview, not here.</p>
+      <p style={line}>How the settlements people forge and change turn out. Each forging and each Save on a “Change” page counts once under every heading.</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.md, margin: `0 0 ${SP.sm}px` }}>
         <OneOf label="Size" all="All sizes" options={SIZES} value={asked.size} onChange={(size) => setAsked({ ...asked, size })} />
         <OneOf label="Crisis" all="Any" options={CRISES} value={asked.crisis} onChange={(crisis) => setAsked({ ...asked, crisis })} />

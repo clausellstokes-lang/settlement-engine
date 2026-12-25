@@ -98,7 +98,7 @@ describe('the destruction affordance appears only where the act is coherent', ()
     const save = canonSave();
     seedStore(save);
     render(<SettlementCard s={save} {...baseProps} />);
-    expect(screen.getByRole('button', { name: 'Visit The Doomed Save' }), 'the line stands').toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Visit The Doomed Save' })[1], 'the line stands').toBeTruthy();
     expect(screen.queryByRole('button', { name: /Record its destruction/ })).toBeNull();
   });
 
@@ -115,7 +115,7 @@ describe('the destruction affordance appears only where the act is coherent', ()
     save.settlement.status = 'destroyed';
     seedStore(save);
     render(<SettlementCard s={save} {...baseProps} />);
-    expect(screen.getByRole('button', { name: 'Visit The Doomed Save' }), 'the line stands').toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Visit The Doomed Save' })[1], 'the line stands').toBeTruthy();
     expect(screen.queryByRole('button', { name: /Record its destruction/ })).toBeNull();
   });
 });

@@ -26,7 +26,7 @@ export function ForgedTab() {
   const under = forged.rows.some((r) => isFew(r.field)) ? ` Answers with ${FEW_NAME.toLowerCase()} behind them are left out of these tables.` : '';
   if (!fields.length) return <><StateLine loading={forged.loading} error={forged.error} empty />{under && <p>{under}</p>}</>;
   return (
-    <><p>A forging from a sample is counted on Overview, not here.</p><Combinations combos={combos} together={together} onChange={setTogether} />
+    <><Combinations combos={combos} together={together} onChange={setTogether} />
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', columnGap: 24 }}>
       {fields.map((field) => {
         const rows = forged.rows.filter((r) => r.field === field);

@@ -76,6 +76,6 @@ describe('a Library row (section G)', () => {
     expect(deleteConfirmed).toHaveBeenCalledWith('s-1');
     expect(screen.getByRole('button', { name: /Reactivate/ }), 'Reactivate stays').toBeTruthy();
     expect(screen.getByRole('button', { name: /Export PDF/ }), 'Export stays').toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Open Greenhollow' }), 'a frozen save still does not open').toBeNull();
+    expect(screen.queryByRole('button', { name: 'Visit Greenhollow' }), 'a frozen save still does not open').toBeNull();
   });
 });

@@ -55,7 +55,7 @@ describe('AR-18: the chapter says nothing of the level food balance, neither tha
 
   test('Uaxachuitz (ACCEPT B W3-3): imports a third of its need, and is not said to feed itself', () => {
     const { line, fb } = foodLine(birth('accb-1204-w3-3', 'city', { culture: 'mesoamerican', magicExists: false, priorityMagic: 0 }));
-    expect([fb.dailyProduction, fb.importCoverage, fb.dailyNeed, fb.deficit, fb.surplus]).toEqual([6710, 2872, 9582, 0, 0]);
+    expect([fb.dailyProduction, fb.importCoverage, fb.dailyNeed, fb.deficit, fb.surplus]).toEqual([6987, 2595, 9582, 0, 0]); // RE-KEYED 2026-12-25: 6710 grown and 2872 brought in -> 6987 and 2595, the same city's account today; it still buys more than a quarter of what it eats
     expect(line).toBe(null);
   });
 

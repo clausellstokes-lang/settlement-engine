@@ -376,7 +376,7 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
       prominentRelationship: { npc1: 'Anna Weber', npc2: 'Karl Brandt', type: 'mutual leverage', phrasing: 'Each holds a letter the other wants burned.' },
     } } }));
     expect(over).toContain('A ford where the river runs shallow.');
-    expect(over).toContain('Anna Weber & Karl Brandt');
+    expect(over).toContain('Anna Weber and Karl Brandt');
     expect(over).not.toContain('The flood is the one event'); // anchored: the origin line is asserted above
     expect(over).not.toContain('Each holds a letter'); // anchored: the pair's names are asserted above
   });

@@ -88,11 +88,12 @@ test('forged from the foot of the long form', async ({ page }) => {
   expect([...new Set(forging)], 'the forging screen is seen from its top').toEqual([0]);
 });
 
-test('"Visit Cnocby" pressed at the foot of the Forge page, whose address does not change', async ({ page }) => {
+// RE-AIMED 2026-12-25 (SAMPLE WORDS I): a visit leads to the sample's page in the Gallery; was a draft on Forge, whose address did not change.
+test('"Visit Cnocby" pressed at the foot of the Forge page', async ({ page }) => {
   await start(page);
   await page.setViewportSize({ width: 1440, height: 420 }); // a short window, so that the samples stand under the fold
   await page.goto('/forge');
-  const visit = page.getByRole('button', { name: 'Visit Cnocby', exact: true });
+  const visit = page.getByRole('link', { name: 'Visit Cnocby', exact: true });
   await expect(visit).toBeVisible({ timeout: 20_000 });
   await settle(page);
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
@@ -100,14 +101,14 @@ test('"Visit Cnocby" pressed at the foot of the Forge page, whose address does n
   expect(await y(page), 'control: the page was scrolled to its foot').toBeGreaterThan(300);
   await visit.click();
   await atTheTop(page);
-  await expect(page).toHaveURL(/\/forge$/);
+  await expect(page).toHaveURL(/\/gallery\/cnocby$/);
   await expect(page.getByRole('heading', { name: 'Cnocby' }).first(), 'and it is that settlement').toBeVisible();
 });
 
 test('opened by "Visit" from the middle of the Library, after another of its pages was open the last time', async ({ page }) => {
   await start(page, await nineSaves());
   await page.goto('/settlements');
-  const visit = page.getByRole('button', { name: 'Visit Proofham 5', exact: true });
+  const visit = page.getByRole('button', { name: 'Visit Proofham 5', exact: true }).last();
   await visit.click();
   await panel(page, 'overview');
   await page.getByRole('tab', { name: 'Systems', exact: true }).first().click();
@@ -130,7 +131,7 @@ test.describe('from the Gallery', () => {
     await page.setViewportSize({ width: 1440, height: 500 });
     await stubGalleryBackend(page, await makeSettlement(process.cwd()));
     await page.goto('/gallery');
-    const listing = page.getByRole('button', { name: 'Open Dunham', exact: true }).first();
+    const listing = page.getByRole('button', { name: 'Visit Dunham', exact: true }).first();
     await expect(listing).toBeVisible({ timeout: 20_000 });
     await settle(page);
     await listing.evaluate((a) => a.scrollIntoView({ block: 'center', behavior: 'instant' }));

@@ -225,16 +225,28 @@ describe('I-13: keyed determinism', () => {
     expect(compared, 'anti-vacuity').toBeGreaterThan(20);
   });
 
-  it('GOALS-I13 (CLOSE-8 cure 3a): Endagebeya by name, where pass two rotated a card whose receipt named none it read', () => {
-    // (the town that shows it among today's births; it was Portaminus)
-    // CLOSE-7 READS-117 item 2: with the middle card removed, npc_customs_house (before it) draws another line among its TIES
-    // candidates to that card, takes the wording npc_parish_churches_10_30 held, and GR1's pass two rotates the latter's short goal
-    const s = towns.find((t) => t.name === 'Endagebeya');
-    expect(s, 'anti-vacuity: the slice holds Endagebeya').toBeTruthy();
-    const cards = s.npcs.filter((c) => !c.temporary).map((c) => ({ ...c, goal: null }));
-    const X = cards[Math.floor(cards.length / 2)];
-    const full = dealGoals(s, cards, s.relationships, createPRNG(`i13::${s.name}`));
-    const less = dealGoals(s, cards.filter((c) => c !== X), s.relationships.filter((t) => t.from !== X.id && t.to !== X.id), createPRNG(`i13::${s.name}`));
+  it('GOALS-I13 (CLOSE-8 cure 3a): a town where pass two rotated a card whose goal does not name the card it read', () => {
+    // CLOSE-7 READS-117 item 2: with the middle card removed, a card before it draws another line, takes or frees the wording another card
+    // held, and GR1's pass two rotates the latter or leaves it; before the cure its receipt named nobody it had read
+    // RE-KEYED 2026-12-25: Endagebeya by name (Portaminus before it) -> the first town of the slice that shows the case (Kitf al-Sūq today, the carpenters'
+    // short goal): its name moved with the names, and the case with every new deal of the goals
+    const dealsOf = (/** @type {any} */ t) => {
+      const cards = t.npcs.filter((/** @type {any} */ c) => !c.temporary).map((/** @type {any} */ c) => ({ ...c, goal: null }));
+      const X = cards[Math.floor(cards.length / 2)];
+      return { X, full: dealGoals(t, cards, t.relationships, createPRNG(`i13::${t.name}`)),
+        less: dealGoals(t, cards.filter((/** @type {any} */ c) => c !== X), t.relationships.filter((/** @type {any} */ r) => r.from !== X.id && r.to !== X.id), createPRNG(`i13::${t.name}`)) };
+    };
+    const showsIt = (/** @type {any} */ t) => {
+      const { X, full, less } = dealsOf(t);
+      const [rFull, rLess] = [full, less].map((deal) => new Map(goalReceiptsOf(deal).map((r) => [r.id, r])));
+      if ([...rFull.values(), ...rLess.values()].some((r) => r.uncanny?.landed)) return false;
+      const lessOf = new Map(less.map((/** @type {any} */ c) => [c.id, c]));
+      return full.some((/** @type {any} */ c) => c.id !== X.id && !JSON.stringify(c.goal.intent).includes(`"${X.id}"`) && rFull.get(c.id).refs.includes(X.id)
+        && ['short', 'long'].some((v) => lessOf.get(c.id).goal[v] !== c.goal[v] && !!rFull.get(c.id)[v]?.rotated !== !!rLess.get(c.id)[v]?.rotated));
+    };
+    const s = towns.filter((t) => t.npcs.length >= 20).find(showsIt);
+    expect(s, 'anti-vacuity: the slice holds a town that shows the case').toBeTruthy();
+    const { X, full, less } = dealsOf(s);
     const rFull = new Map(goalReceiptsOf(full).map((r) => [r.id, r]));
     const rLess = new Map(goalReceiptsOf(less).map((r) => [r.id, r]));
     const byId = new Map(less.map((c) => [c.id, c]));
@@ -248,7 +260,7 @@ describe('I-13: keyed determinism', () => {
       if (JSON.stringify(byId.get(c.id).goal) !== JSON.stringify(c.goal)) faults.push(c.id);
     }
     expect(compared, 'anti-vacuity: the town compares cards').toBeGreaterThan(5);
-    expect(faults, 'Endagebeya').toEqual([]);
+    expect(faults, s.name).toEqual([]);
   });
 });
 

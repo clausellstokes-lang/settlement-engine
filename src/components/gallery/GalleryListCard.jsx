@@ -158,7 +158,7 @@ export default function GalleryListCard({ item, onOpen, onVote, voting, voteFail
     <li className="gx-card">
       <figure className="sg-plate">
         <div className="sg-plate-ring">
-          <Button variant="ghost" className="gx-pic" onClick={() => onOpen(item.slug)} aria-label={`Open ${name}`} style={BARE}>
+          <Button variant="ghost" className="gx-pic" onClick={() => onOpen(item.slug)} aria-label={`Visit ${name}`} style={BARE}>
             <GalleryImage item={item} height="var(--gx-pic-h, 120px)" />
           </Button>
         </div>

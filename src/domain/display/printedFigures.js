@@ -41,7 +41,8 @@ const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
  */
 function rowsWithShares(list, key, bornFigures) {
   if (!Array.isArray(list)) return null;
-  const shares = sharesOfPrinted(list, key);
+  // a power that stands alone prints 100 at any figure, at 0 too: a campaign can wear the last ruler down to it, and the page still says who rules
+  const shares = sharesOfPrinted(list, key) ?? (key === 'power' && list.length === 1 && isRec(list[0]) && list[0].power === 0 ? [100] : null);
   if (!shares) return list.length ? [] : null; // a family the page cannot compute is silent: neither its rows nor its share
   return list.map((row, i) => {
     const out = { .../** @type {Record<string, unknown>} */ (row), [key]: shares[i] };

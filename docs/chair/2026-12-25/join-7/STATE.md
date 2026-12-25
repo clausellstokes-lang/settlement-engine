@@ -2,10 +2,11 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are power-says 33842d5b13, audit aaca2ae9d3 and chair-small 496d04eb15.
-The proof stands under "The proof after chair-small".
+THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are last-looks, chair-small's second turn, sample-words' third turn, old-reds-pages,
+old-reds-people and old-reds-forge-1. Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (828 chunks, 14901 edges), the fence with its number unmoved,
+gen:site-search --check, the three sample records' own check, validate:packets, the migrations (270, contiguous). The named tests over these six are still running; what they find comes in the next head.
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn).
 
 ## The lanes that are in
 
@@ -37,7 +38,6 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | trait-choices | 50606ede07 | TownPersonPage.jsx, crisisCast.js | a line of Temperament or Flaw counts as written by its words, and what follows is told while it is written (what-changes); a refusal goes with the next letter |
 | conflict-people | edbf1beca9, then 01b5382cea | nothing (its own last merges had settled followsTold.js); second turn: removeEntry.test.js, powersReadTheRosterP31.test.js | a conflict of a power its maker hid is told by nobody, as what-changes has it. The search guard's planted good stands now where an institution trades it (economics-true). Second turn: one reading of a conflict that ends in peace, the stricter of the two, with their case for a goal dealt again; their town with today's sentence |
 | search-words | b364d04b05 | nothing | it came inside conflict-people, whose lane held it; its three security tests were green on the trial copy before |
-| sample-words | ab2f8759b6 | OutputContainer, three tabs, economicsView, dossierSearch, tonightSheet, useSampleFork | both wants; a text written for the pressure, a want, a secret stands on the maker's page Tonight too, which another lane had built since. Its second head comes late |
 | words-registers | 9419e8243a | CompendiumRoll, dossierSearch, landingProseGrounding, two registers | the two registers merged row by row (what one side took away goes, what one side added comes); no row written by hand |
 | words-forge | 61fdd98d2a | ownLines.js, titleSecretsPresentations.js, conflictTouched, powersReadTheRosterP31, oneEventOneTelling | both conditions of the powers' lines; two towns of a test say their quarrel in the words of the pass |
 | words-pages | b11768f300 | nothing left | |
@@ -47,7 +47,12 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | chair-words | b9b0c80d16 | compendiumGrammar.test.jsx | rows by words stay; the counts are the ones measured on the joined copy |
 | power-says | 33842d5b13 | nothing | the two walkers of what a line presumes leave its ten files out by name, by the lane and the chair |
 | audit | aaca2ae9d3 | nothing | |
-| chair-small | 496d04eb15 | nothing | the search strips a record once more where it is handed one that is not cut, so the player's case of dossier.smoke asks a raw settlement again, as it always did |
+| chair-small | 0fe243dc93 | nothing | the search strips a record once more where it is handed one that is not cut, so the player's case of dossier.smoke asks a raw settlement again, as it always did |
+| last-looks | 887f33c680 | generate-compendium-data.mjs, npcInteriorityRead.js, compendiumGrammar.test.jsx, two generated files | both sides' lines; "New and lost steadings" with chair-words' longer sentence; the generated files made anew |
+| sample-words | f82ebd20ba | nothing | it had taken the join in itself |
+| old-reds-pages | 4989cff632 | displayEconCrisisMarks.test.jsx | its towns, with last-looks' "Iron and metalwork" |
+| old-reds-people | 399ef2b258 | nothing | |
+| old-reds-forge-1 | d0a69fb80b | nothing | |
 
 ## Cures that are the join's own
 
@@ -76,6 +81,9 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 - "Search this section" on the Compendium's pages finds a row by the facts printed under it again: what a crisis makes dear and cheap, what a resource needs and gives, the ways a government
   rules by. Since search-ideas it asked an entry's own text alone, so "bread" found nothing among the crises, though several of them print it. Handed over the way that lane hands the operations'
   lines; tests/ui/compendiumSearchPrintedFacts.test.jsx asks every one. The Compendium's front page and the site's own search do not read these facts: whether they should is the chair's.
+
+- last-looks writes "and" for the short sign, and search-ideas' word tables knew six names by the sign ("New & lost steadings", "Law & order", two houses, one service, one threat), so "growth" no
+  longer led to the steadings. The one fold of all searches reads the short sign as "and" now, typed or stored, and the tables name what the site prints.
 
 ## The proof after the first half
 

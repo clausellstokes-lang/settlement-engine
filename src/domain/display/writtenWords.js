@@ -16,6 +16,8 @@
  */
 
 const WRITTEN = Symbol('written words');
+/** What is written for the lines a power says, which stand in no field of the record: it hangs on the record itself. */
+const SAID = Symbol('written for what a power says');
 
 /** @typedef {Record<PropertyKey, unknown>} Row a row of the record, or a list of them */
 /** @param {unknown} v @returns {Row | null} */
@@ -72,4 +74,27 @@ export function withWritten(record, places) {
     if (row && typeof row[key] === 'string') row[WRITTEN] = { ...hung(row), [key]: text };
   }
   return /** @type {T} */ (/** @type {unknown} */ (root));
+}
+
+/** @typedef {Readonly<Record<string, Readonly<Record<string, { was: string, text: string }>>>>} WrittenSays the power that speaks -> whom it speaks of -> the row's own text and the one written for it */
+/** @typedef {{ about: string, of: string, text: string }} SaidRowLike a row of domain/display/powerSays.js */
+
+/** Whom a row speaks of, as a words file names it: "self", "place", or the power by its name in the record. @param {SaidRowLike} row @returns {string} */
+export const spokenOf = (row) => (row.about === 'power' ? row.of : row.about);
+
+/** The record with the texts written for the powers' lines hung on it. @template T @param {T} record @param {WrittenSays} says @returns {T} */
+export const withWrittenSays = (record, says) => /** @type {T} */ (/** @type {unknown} */ ({ ...record, [SAID]: says }));
+
+/**
+ * The rows of one power as this record's page prints them: a text written for a row stands only while the row says, letter for letter, what it said when
+ * the text was written. @template {SaidRowLike} R @param {unknown} record @param {string} speaker the power's name in the record @param {R[]} rows @returns {R[]}
+ */
+export function saysAsWritten(record, speaker, rows) {
+  const says = /** @type {WrittenSays | undefined} */ (rowOf(record)?.[SAID]);
+  const own = says && Object.hasOwn(says, speaker) ? says[speaker] : null;
+  if (!own) return rows;
+  return rows.map((row) => {
+    const of = spokenOf(row);
+    return Object.hasOwn(own, of) && own[of].was === row.text ? { ...row, text: own[of].text } : row;
+  });
 }

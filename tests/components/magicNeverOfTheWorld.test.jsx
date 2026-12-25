@@ -3,9 +3,9 @@
  * magicNeverOfTheWorld.test.jsx: THE SITE SAYS HOW MUCH MAGIC A SETTLEMENT HAS, NEVER HOW MUCH THE WIDER WORLD HAS (the owner,
  * 2026-12-25: "it is not for us to decide magic in the world at large just for the settlement").
  *
- * Every sample settlement as it is visited (the Library's own cards, forked), and each again with magic switched off on the form, is
+ * Every sample settlement as it was visited until 2026-12-25 (forged from its card's settings, as a saved one still is), and each again with magic switched off on the form, is
  * read whole: every page of its dossier as the page census walks it, the PDF, the Foundry journal of the site's own export and the one
- * the standalone module makes; and the reason the adding pages give for a house that needs magic. No line speaks of magic and of the world at once. The choice on the form ("Magic in the world") is the
+ * the standalone module makes; and the reason the adding pages give for a house that needs magic. No line speaks of magic and of the world at once. The choice on the form ("Magic") is the
  * game master's own and stays (tests/components/createWorkflowRail.test.jsx, ConfigurationPanel.jsx).
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -23,7 +23,7 @@ vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }
 vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
 
 import OutputContainer from '../../src/components/OutputContainer.jsx';
-import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
+import { SAMPLE_SETTLEMENTS, sampleConfigOf } from '../../src/data/sampleSettlements.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { STEP_METADATA } from '../../src/generators/steps/stepMetadata.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -58,7 +58,7 @@ const strings = (v, out = []) => { if (typeof v === 'string') out.push(v); else 
 window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })), { SF_CONTROLLED: true });
 afterEach(cleanup);
 
-const forked = (sample, extra = {}) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...forkConfigFor(sample), ...extra }), null, { seed: forkSeedFor(sample, 'anon'), customContent: {} });
+const forked = (sample, extra = {}) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...sampleConfigOf(sample), ...extra }), null, { seed: `${sample.config.seed}-anon`, customContent: {} });
 
 describe('no page, no print and no journal speaks of the magic of the wider world', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 300_000);

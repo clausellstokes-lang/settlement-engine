@@ -2,11 +2,14 @@
  * compendium/compendiumSearchList.js: THE COMPENDIUM'S ONE LIST AS THE SITE'S SEARCH READS IT (SEARCH IDEAS, 2026-12-25): the front page's
  * field, "Search this section", the A to Z and the search of the whole site ask these same things, through the one list search
  * (domain/search/searchList.js). An entry is known by its printed name and its other names, by what it is, by its text; an institution
- * also by what its row prints of it: its services, what it needs, makes and hands on.
+ * also by what its row prints of it: its services, what it needs, makes and hands on. So is a resource by the land it lies in and what
+ * it gives, and a crisis by the prices it moves: their rows print it, and their entries hold only their line.
  *
  * Asked anew at each opening, so what a switch hides is no thing here (institutionSearchEntries.js :: compendiumGlobalSearchIndex).
  */
+import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
+import { CRISES, RESOURCES } from '../../domain/compendium/sectionLists.js';
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
 import { askSearchList, isListAsked, makeSearchList, relatedShown } from '../../domain/search/searchList.js';
 import { compendiumGlobalSearchIndex, distinctInstitutions, institutionAnchor, institutionText } from './institutionSearchEntries.js';
@@ -24,6 +27,12 @@ function printedById() {
 /** An institution's own line, as its row prints it. @param {string} id @returns {string} */
 export const institutionLine = (id) => printedById().get(id)?.[0] || '';
 
+/** What a resource's and a crisis' row prints besides its line, by its entry's id ("honey", "bread"). @type {Map<string, string[]>} */
+const BESIDES = new Map([
+  ...RESOURCES.map((/** @type {any} */ r) => /** @type {[string, string[]]} */ ([r.id, [r.land, r.gives].filter(Boolean)])),
+  ...CRISES.map((/** @type {any} */ c) => /** @type {[string, string[]]} */ ([`stress-${slug(c.id)}`, (/** @type {any} */ (CD.crisisPrices)[c.id] || []).flat()])),
+]);
+
 /** What an entry IS; any other word beside a name is the section or the scale it stands in, and only says where. */
 const KINDS = new Set(['Size', 'Trade route', 'Regional threat', 'Resource', 'Archetype', 'Crisis', 'Institution', 'Relationship', 'Calamity', 'Operation']);
 
@@ -33,7 +42,7 @@ export function compendiumThing(e) {
   return {
     // a house's other names are its names; the names a way of ruling goes by are said of it
     names: [e.term, ...(house ? e.also || [] : [])], kinds: KINDS.has(e.category) ? [e.category] : [],
-    text: (house && printedById().get(e.id)) || [e.text, ...(e.also || []), e.category], key: e.id,
+    text: (house && printedById().get(e.id)) || [e.text, ...(e.also || []), e.category, ...(BESIDES.get(e.id) || [])], key: e.id,
     ...(house ? { type: 'institution' } : {}), ...(/^(?:level|governance)-/.test(e.id) ? { scale: true } : {}), raw: e,
   };
 }
