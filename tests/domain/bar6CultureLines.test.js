@@ -93,6 +93,9 @@ describe('BAR6-CULTURE: positive controls (the wide read\'s real rows, built as 
     const tabs = { 'World/History': [events[0].description, tensions[0].description] };
     expect(law10g({ record, tabs, town: 'C133674' }).map((x) => x.rule), 'POSITIVE CONTROL: the base\'s two lengths are the rule\'s instance').toEqual(['10g-span']);
     expect(ownEventDuration('plague_years', events), 'the own event\'s length, read back').toBe('2');
+    // a settlement saved before the wording pass of 2026-12-25 holds the old sentence, and its length is read as before
+    const saved = [{ ...events[0], description: 'For 2 seasons a sickness worked through the settlement, emptying households and straining every institution past what it was built to bear' }];
+    expect(ownEventDuration('plague_years', saved), 'the old sentence\'s length, read back').toBe('2');
     expect(placedTensionTokens({ '{duration}': 'three' }, 'plague_years', events)['{duration}'], 'the tension takes it').toBe('2');
   });
 

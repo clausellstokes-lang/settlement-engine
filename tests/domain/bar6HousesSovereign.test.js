@@ -85,7 +85,7 @@ const BREW_SIEGE = 'bar0-city-under_siege+famine-rand-33';
 // RE-KEYED 2026-12-25 (the wording pass: the draw is keyed by the text): rand-34's brewery takes another wording now; the lowest of the family that prints the original is rand-2
 const BREW_WAR = 'bar0-city-wartime-rand-2';
 /** the brewery's siege sets (found by their declaration and their good, never a literal) */
-const BREWERY = Object.entries(DESC_LATE_SIBLINGS).filter(([k, set]) => /\bale\b/.test(k) && set.some((/** @type {any} */ l) => (l.excludes || []).includes('crisis: under_siege')));
+const BREWERY = Object.entries(DESC_LATE_SIBLINGS).filter(([k, set]) => /\bale\b/i.test(k) && set.some((/** @type {any} */ l) => (l.excludes || []).includes('crisis: under_siege')));
 /** @type {Record<string, any>} */ const towns = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
@@ -213,7 +213,7 @@ describe('(c) the detector on the record: 6e of the houses', () => {
 
 describe('LAW 5 WIDENED: the brewery sends nothing out through a siege (the wide read\'s C16139)', () => {
   it(`${BREW_SIEGE}: the twin is stored where the original stood at afa46d644; under a war (${BREW_WAR}) the original stands`, () => {
-    expect(BREWERY.length).toBe(2);
+    expect(BREWERY.length).toBe(4); // the catalogue's two lines and, since 2026-12-25, the two varied ones
     const twins = BREWERY.map(([k, set]) => set.find((/** @type {any} */ l) => l.twinOf === k).text);
     const descs = (/** @type {any} */ s) => (s.institutions || []).map((/** @type {any} */ i) => String(i.desc));
     const [original] = BREWERY.map(([k]) => k).filter((k) => descs(towns[BREW_WAR]).includes(k));
@@ -234,5 +234,20 @@ describe('LAW 5 WIDENED: the reviewed reasons of these files are live (no stale 
     expect(HOUSES_REWORDED.filter(([was]) => !rows.some((/** @type {any} */ r) => r.text === was && !isIn(r.file, was)))).toEqual([]);
     expect(stale).toEqual([]);
     for (const r of rows) expect(typeof r.reason === 'string' && r.reason.length > 20).toBe(true);
+  });
+});
+
+describe('2026-12-25, by the chair\'s word: the brewery\'s two varied lines take the same condition', () => {
+  it('neither says it sells across the region under a siege; each gives way to the sentence of its neighbour, and stands at peace and under a war', () => {
+    const varied = BREWERY.filter(([k]) => /^(?:Brews ale and beer at commercial scale|Ale and beer, brewed in bulk)/.test(k));
+    expect(varied).toHaveLength(2);
+    const read = (/** @type {string} */ key, /** @type {string[]} */ crises) => resolveSibling(key, DESC_LATE_SIBLINGS, { facts: factsOf({ ...FREE, institutions: [...FREE.institutions, { name: 'Brewery' }, { name: 'Tavern' }], stress: crises.map((type) => ({ type })) }), poolId: 'brewery', surface: 'institutions', drawKind: 'H' });
+    for (const [key] of varied) {
+      expect(key).toMatch(/region/);
+      expect([read(key, []), read(key, ['wartime'])]).toEqual([key, key]);
+      const besieged = String(read(key, ['under_siege']));
+      expect(besieged).toMatch(/while the siege holds the roads none of it goes further/);
+      expect(DESC_LATE_SIBLINGS['Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.'].map((/** @type {any} */ l) => l.text)).toContain(besieged);
+    }
   });
 });

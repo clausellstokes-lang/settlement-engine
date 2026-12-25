@@ -141,6 +141,11 @@ describe('the rendered-dossier arm: one planted fault per row', () => {
     expect(pageCensusFindings({ tier: 'town' }, prod('Produced locally', 'Grain', 'Honey', 'Food security', 'Religious services')).map((f) => f.row)).toEqual([]);
     for (const [row, views] of Object.entries(halves)) expect({ row, found: pageCensusFindings({ tier: 'town' }, views) }).toEqual({ row, found: [] });
     expect(pageCensusFindings({ tier: 'town' }, PLANTS.P14.views)).toEqual([]);
+    // the Maize line's words, those of 2026-12-25 and the ones before: a crowd fed is no hamlet's
+    for (const line of ['So many people can be fed because maize and other grain are grown intensively and shared out through tribute.', 'Maize and other grain, grown intensively and redistributed through tribute, support dense populations.']) {
+      expect(pageCensusFindings({ tier: 'hamlet' }, { 'Systems/Economics': [line] }).length, line).toBe(1);
+      expect(pageCensusFindings({ tier: 'town' }, { 'Systems/Economics': [line] }), line).toEqual([]);
+    }
     // R24-A1: beside a birth alone, a rite, or care only by "Access to", no one here tends the sick: the line reads nothing
     for (const [name, institution] of [['Birth assistance', 'Midwife'], ['Religious services', 'Priest (resident)'], ['Herbal remedies', 'Access to apothecary']]) {
       expect(pageCensusFindings({ tier: 'town', institutions: [{ name: institution }], availableServices: { healing: [{ name, desc: '', institution }] } }, PLANTS.NOHEAL.views), name).toEqual([]);

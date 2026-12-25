@@ -50,6 +50,9 @@ describe('the three checks, planted', () => {
     const influx = { stress: { type: 'mass_migration' } };
     expect(migrationDirectionOf(influx.stress)).toBe('influx');
     expect(migrationDirectionFindings(influx, 'Three families left this week. Two more last week.')).toHaveLength(1);
+    // the shrinking place's line, in its words of 2026-12-25 and in the ones a saved settlement may hold
+    expect(migrationDirectionFindings(influx, 'Numbers here keep falling, though there has been no exodus and no catastrophe.')).toHaveLength(1);
+    expect(migrationDirectionFindings(influx, 'Numbers here are falling quietly: no exodus, no catastrophe, only a settlement that is not holding what it has.')).toHaveLength(1);
     expect(migrationDirectionFindings(influx, 'New arrivals come faster than housing can absorb them.')).toHaveLength(0);
     const exodus = { stress: { type: 'mass_migration', direction: 'exodus' } };
     expect(migrationDirectionFindings(exodus, 'New arrivals come faster than housing can absorb them.')).toHaveLength(1);

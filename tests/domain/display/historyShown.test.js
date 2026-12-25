@@ -4,10 +4,11 @@
  * tension of today as of today, and spells as the site spells.
  */
 import { describe, it, expect } from 'vitest';
-import { withHistoryShown, FRICTION_TODAY, EVENT_TOLD_AS_PAST } from '../../../src/domain/display/historyShown.js';
+import { withHistoryShown, FRICTION_TODAY, EVENT_SAID_BEFORE, EVENT_TOLD_AS_PAST } from '../../../src/domain/display/historyShown.js';
 import { printRecordOf } from '../../../src/domain/display/printRecord.js';
 import { eventIdFor } from '../../../src/domain/dossier/entityLinks.js';
 import { HISTORICAL_EVENTS_DATA } from '../../../src/data/historyData.js';
+import { HISTORY_DESC_BEFORE } from '../../../src/data/historyDescBefore.js';
 import { HISTORY_DESC_VARIANTS } from '../../../src/data/historyDescVariants.js';
 
 const event = (over) => ({ name: 'The Migration', type: 'demographic', templateType: 'population_friction', yearsAgo: 92, severity: 'major',
@@ -66,6 +67,28 @@ describe('an old record, its names and sentences put right where they are printe
     const mine = 'The merchant class prospers while common laborers fall behind, and the bitterness spreads';
     const edited = town({ historicalEvents: [event({ description: mine, _userEdits: { description: { original: 'x', value: mine } } })] });
     expect(withHistoryShown(edited)).toBe(edited);
+  });
+});
+
+describe('a settlement saved before the wording pass of 2026-12-25', () => {
+  const OLD = 'The merchant class prospers while common labourers fall behind, and the bitterness spreads';
+  const NOW = 'Common labourers are bitter that the merchants prosper while they fall behind';
+  const pastOf = (description) => withHistoryShown(town({ historicalEvents: [event({ description })] })).history.historicalEvents[0].description;
+  const todayOf = (type, description) => withHistoryShown(town({ currentTensions: [{ type, description, factions: [], plotHooks: [] }] })).history.currentTensions[0].description;
+  it('its past event is told as past, in the words of today', () => { expect(pastOf(OLD)).toBe(EVENT_TOLD_AS_PAST[NOW]); });
+  it('one that holds the new sentence is told the same', () => { expect(pastOf(NOW)).toBe(EVENT_TOLD_AS_PAST[NOW]); });
+  it('every old sentence leads to a key of the table, and is itself no key', () => {
+    expect(Object.keys(EVENT_SAID_BEFORE).length).toBeGreaterThan(5);
+    for (const [was, now] of Object.entries(EVENT_SAID_BEFORE)) { expect(EVENT_TOLD_AS_PAST[now], was).toBeTypeOf('string'); expect(EVENT_TOLD_AS_PAST[was], was).toBeUndefined(); }
+  });
+  it('a tension of today that holds an old past sentence takes the present, for every old sentence of every kind that has one', () => {
+    let seen = 0;
+    for (const e of HISTORICAL_EVENTS_DATA) {
+      const live = e.type === 'population_friction' ? FRICTION_TODAY : e.byMemory?.unanchored?.description;
+      if (!live) continue;
+      for (const line of HISTORY_DESC_BEFORE[e.type] || []) { seen += 1; expect(todayOf(e.type, line.replace(/\{\w+\}/g, 'grain')), `${e.type}: ${line}`).toBe(live.replace(/\{\w+\}/g, 'grain')); }
+    }
+    expect(seen).toBeGreaterThan(40);
   });
 });
 

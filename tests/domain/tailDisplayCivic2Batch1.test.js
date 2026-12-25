@@ -48,7 +48,7 @@ const CURED = [
 // [seed, row, a true sibling that must still print]
 const KEPT = [
   ['r2r-thorp-0', 'Disasters & Famine', 'Nobody here treats the sick, and a plague would run until it burned out.'],
-  ['r2r-town-37', 'Disasters & Famine', 'The outbreak has come. Clergy dress wounds here, but they cannot do what a hospital does.'],
+  ['r2r-town-37', 'Disasters & Famine', 'The outbreak has come. Clergy dress wounds here, but can do less than a hospital.'],
   ['r2r-town-12', 'Disasters & Famine', 'The hospital can isolate the sick and keep an outbreak from spreading.'],
   ['r2r-village-8', 'Disasters & Famine', 'A healer treats the sick one at a time, and could not keep up with an outbreak.'],
   ['r2r-thorp-0', 'Beasts & Monsters', 'Quiet country, so no organized defence is kept and none is needed.'], // P9 (RULING G22): settled country is graded Adequate at least, so the reassurance prints

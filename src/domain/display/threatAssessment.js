@@ -147,7 +147,7 @@ export function healerSubject(healerName) {
 
 /** The lead an outbreak in force gives the care sentence, and the clergy's sentence it keeps after it. */
 const OUTBREAK_LEAD = 'The outbreak has come.';
-const CLERGY_CARE = 'Clergy dress wounds here, but they cannot do what a hospital does.';
+const CLERGY_CARE = 'Clergy dress wounds here, but can do less than a hospital.';
 
 /**
  * ⭐ AN OUTBREAK IN FORCE IS NOT A HYPOTHESIS (TAIL-DISPLAY-CIVIC-2, READ-ALL-3 20491 26932 27231, the exports' read): the

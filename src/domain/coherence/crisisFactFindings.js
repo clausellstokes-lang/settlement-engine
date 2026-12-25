@@ -145,7 +145,7 @@ export function famineStoresFindings(settlement, text) {
 // ── migration-direction ──────────────────────────────────────────────────────────────────
 
 /** A sentence telling this place's people leaving. */
-const EXODUS = /\b(?:families|households|people) (?:left|have left|are leaving|leaving)\b|\bThe departure is\b|\bDeparture Committee\b|\bThe Emigrants\b|\bemigration crisis\b|\bthose who fled\b|\bnumbers here are falling\b/i;
+const EXODUS = /\b(?:families|households|people) (?:left|have left|are leaving|leaving)\b|\bThe departure is\b|\bDeparture Committee\b|\bThe Emigrants\b|\bemigration crisis\b|\bthose who fled\b|\bnumbers here (?:are|keep) falling\b/i;
 /** A sentence telling people arriving. */
 const INFLUX = /\bnew arrivals\b|\bnewcomers?\b|\breceiving more people\b|\btaking in more people\b|\bhave arrived\b|\barrived this year\b/i;
 

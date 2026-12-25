@@ -51,6 +51,55 @@ export const FOUNDER_KIND = Object.freeze({
 });
 
 /**
+ * The founders' lines as they stood before the wording pass of 2026-12-25, each with the line of the table that says it now: a settlement
+ * saved before holds the old one. For the lookup alone, never for a print. @type {Readonly<Record<string, string>>}
+ */
+export const FOUNDER_SAID_BEFORE = Object.freeze({
+  "a healer who stopped to treat a traveller and found the location too useful to leave":
+    "a healer who stopped to treat a traveller and stayed",
+  "a household that settled first and found others following it in":
+    "a household that settled here first and was followed by others",
+  "a retired tradesperson whose skills attracted dependants":
+    "a retired tradesperson whose skills other people came for",
+  "a small religious community whose members drifted into secular life over two generations":
+    "a small religious community whose members gave up the religious life within two generations",
+  "a group of settlers seeking new opportunities":
+    "a group of settlers looking for a better living",
+  "refugees fleeing war or persecution who found the location defensible":
+    "refugees from war or persecution, who thought the place could be defended",
+  "a noble granted lands by the crown and obligated to populate them":
+    "a noble given land by the crown on condition of settling it",
+  "escaped serfs seeking a place beyond the reach of their former masters":
+    "escaped serfs who wanted to be out of their masters' reach",
+  "a community of tradespeople who left a larger settlement under contested circumstances":
+    "a community of tradespeople who left a larger settlement after a dispute",
+  "merchants recognizing economic potential before anyone else did":
+    "merchants who saw before anyone else that there was money to be made here",
+  "a noble granted lands by the crown with the resources to develop them":
+    "a noble given land by the crown, with the money to build on it",
+  "military veterans given land grants who brought their skills with them":
+    "military veterans who were granted land here and brought their skills with them",
+  "a merchant consortium that needed a waypoint and decided to own it":
+    "a merchant consortium that needed a stopping place of its own",
+  "religious authorities who wanted a centre for their regional operations":
+    "religious authorities, as a centre for the region",
+  "a powerful noble house that needed a commercial base independent of rivals":
+    "a powerful noble house that wanted to trade without going through its rivals",
+  "a merchant coalition that grew too large for the town they started in":
+    "an alliance of merchants that had grown too large for the town it started in",
+  "a military command that built fortifications and found civilians followed":
+    "a military command that built fortifications here and was followed by civilians",
+  "royal decree and a century of forced investment":
+    "royal decree, and a century of money forced into the place",
+  "imperial decree and the systematic forced relocation of skilled populations":
+    "imperial decree, which moved skilled people here by force",
+  "a dynastic decision that this crossroads would anchor the realm":
+    "a dynasty that chose this crossroads as the centre of its realm",
+  "the slow accretion of three smaller settlements that eventually merged under a single administration":
+    "three smaller settlements that slowly grew together and came under a single administration",
+});
+
+/**
  * The town's one founder: the line the record keeps, and its kind.
  * @param {unknown} record a settlement record
  * @returns {{ text: string, kind: string } | null} null where the record keeps no founder
@@ -60,5 +109,6 @@ export function founderOf(record) {
   const founding = history && typeof history === 'object' ? /** @type {{ founding?: unknown }} */ (history).founding : null;
   const by = founding && typeof founding === 'object' ? /** @type {{ foundedBy?: unknown }} */ (founding).foundedBy : null;
   if (typeof by !== 'string' || !by.trim()) return null;
-  return { text: by, kind: FOUNDER_KIND[asThePoolsSpell(by.trim())] || 'other' };
+  const line = asThePoolsSpell(by.trim());
+  return { text: by, kind: FOUNDER_KIND[FOUNDER_SAID_BEFORE[line] || line] || 'other' };
 }

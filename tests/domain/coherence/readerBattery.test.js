@@ -5,6 +5,8 @@
  * sample prints, artifacts/reader-base/sample at 64aeda87) and a record holding only what the check
  * consults: one arm where the fault is on the page, one negative control where it is not.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 
 import { institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
@@ -21,6 +23,17 @@ describe('reader:validation-on-page', () => {
     const rows = R.validationOnPageFindings(s, { overview, resources: 'Gaps & Opportunities ▲\nStone: Stone quarry exists but lacks access to stone' });
     expect(rows.map((r) => r.detail.split(']')[0])).toEqual(['[structural', '[requires-on-water', '[gaps']);
     expect(rows[1].quote).toBe('River Fisheries: River fisheries require river access.');
+  });
+  test('the plain words of 2026-12-25 for the same need are seen, each of the four, and on their own water too', () => {
+    const lines = ['A navy needs the sea. A place on a river can keep patrol boats, but they are not a navy.', 'Goods are stored in bulk only where busy markets or a port bring them in.',
+      'Ships can only come in from the sea or up a navigable river.', 'A major port needs the sea, and docks to begin with.'];
+    const source = readFileSync(join(process.cwd(), 'src/data/spatialData.js'), 'utf8');
+    for (const line of lines) {
+      expect(source, 'the line is the catalogue\'s own').toContain(line);
+      expect(R.validationOnPageFindings(rec(), { overview: line }).map((r) => r.detail), line).toEqual(['[structural] 1 lines']);
+      expect(R.validationOnPageFindings(rec({ config: { terrainType: 'coastal', tradeRouteAccess: 'port' } }), { overview: line }).map((r) => r.detail.split(']')[0]), line).toEqual(['[structural', '[requires-on-water']);
+    }
+    expect(R.validationOnPageFindings(rec(), { overview: 'A printer needs paper, skilled hands and customers who can read.' })).toEqual([]);
   });
   test('the stated count of critical issues against the Critical Issues listed', () => {
     const viability = '✗ Not viable\n2 critical issues prevent settlement survival.\nCritical Issues (1) ▲\nFood production';
