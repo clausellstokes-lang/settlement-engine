@@ -23,7 +23,7 @@ vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }
 vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
 
 import OutputContainer from '../../src/components/OutputContainer.jsx';
-import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
+import { SAMPLE_SETTLEMENTS, sampleConfigOf } from '../../src/data/sampleSettlements.js';
 import { INSTITUTION_SERVICES } from '../../src/data/institutionServices.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../src/data/supplyChainData.js';
 import { SERVICE_TYPES } from '../../src/domain/customCategories.js';
@@ -59,7 +59,7 @@ window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, matches: false, addE
 afterEach(cleanup);
 
 const births = [
-  ...SAMPLE_SETTLEMENTS.map((sample) => [sample.name, () => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...forkConfigFor(sample) }), null, { seed: forkSeedFor(sample, 'anon'), customContent: {} })]),
+  ...SAMPLE_SETTLEMENTS.map((sample) => [sample.name, () => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...sampleConfigOf(sample) }), null, { seed: sample.seed, customContent: {} })]), // the samples are no longer forked for each visitor (SAMPLE WORDS, part I)
   ...(process.env.AND_CENSUS ? censusGrid().map((row) => [row.seed, () => generateSettlementPipeline(configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed: row.seed, customContent: {} })]) : []),
 ];
 
