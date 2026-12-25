@@ -302,6 +302,12 @@ export function wordsOfQuery(q) {
   return q.split(' ').map((w) => w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '')).filter(Boolean);
 }
 
+/** The words of a question without its small ones, or all of them where there is nothing else. @param {string[]} words @returns {string[]} */
+export function namedWords(words) {
+  const named = words.filter((w) => !QUESTION_WORDS.has(w.replace(/'/g, '')));
+  return named.length ? named : words;
+}
+
 /**
  * THE READINGS OF A QUERY, the closest first: as it is typed; without the words of a question that name nothing; without the
  * asking verb; and last its words one by one, each of which a thing must hold. The ranking takes the next reading only where

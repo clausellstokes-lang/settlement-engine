@@ -53,3 +53,6 @@ export const accountLines = Object.freeze({
 
 /** @param {string} line @param {Record<string, string | number>} vars */
 export const fill = (line, vars) => line.replace(/\{(\w+)\}/g, (whole, name) => (Object.hasOwn(vars, name) ? String(vars[name]) : whole));
+
+/** The quiet word over what only belongs to the words typed, the same in every search of the site. */
+export const RELATED_WORD = 'Related';

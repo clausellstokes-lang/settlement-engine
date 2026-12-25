@@ -261,7 +261,7 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
   );
 }
 
-function CategorySection({ category, institutions, tier, toggles, onToggle, isEnabled, _onCategoryToggle, forceCollapsed, _isManualTier, _tierInstitutionNames, hidden = false, searching = false, handOpen, onHand, openedBy = false }) {
+function CategorySection({ category, institutions, tier, toggles, onToggle, isEnabled, _onCategoryToggle, forceCollapsed, _isManualTier, _tierInstitutionNames, hidden = false, searching = false, handOpen, onHand, openedBy = false, places = null }) {
   // SITE-PAGE CREATE Q, cure (a): a category's own state is held by the fold, by its name, so it outlives a shut fold.
   const [collapsed, setCollapsed] = useFoldState(`collapsed:${category}`, true);
   // A header click AFTER "Collapse All" must still be able to open its own
@@ -318,9 +318,9 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
 
       {!isCollapsed && (
         <div>
-          {orderByName(Object.entries(institutions),([n])=>houseNamePrinted(n)).map(([name, def]) => (
+          {rowsInOrder(Object.entries(institutions), places).map(([name, def, first]) => (<Fragment key={name}>
+            {first && <p className="sg-label" data-related="">{RELATED_WORD}</p>}
             <InstitutionCard
-              key={name}
               name={name}
               def={def}
               tier={tier}
@@ -328,7 +328,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
               state={getToggleState(toggles, tier, category, name, !!(def._outOfTier))}
               isOutOfTier={!!(def._outOfTier)}
               onToggle={onToggle}
-            />
+            /></Fragment>
           ))}
         </div>
       )}
@@ -388,6 +388,9 @@ export default function InstitutionalGrid({ query = '' } = {}) {
     // correct. Future: extract just the magic-relevant fields if this
     // becomes a perf concern.
   }, [catalog, search, filterMode, toggles, tier, config]);
+  // SEARCH IDEAS (2026-12-25): the rows that only belong to the text, and the order a search found its rows in.
+  const relatedCatalog = useMemo(() => institutionsRelated(filterCatalogForMagic(catalog || {}, config), search, filterMode, toggles, tier), [catalog, search, filterMode, toggles, tier, config]);
+  const places = useMemo(() => (search ? housesFound(filterCatalogForMagic(catalog || {}, config), search) : null), [catalog, search, config]);
   // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the houses the
   // grid shows (`filteredCatalog`, a shut category counting as shown; a required house skipped by the action as today);
   // at rest on the whole tier's catalog, as before.
@@ -407,13 +410,13 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   const restCatalog = useMemo(() => (search
     ? institutionsMatching(filterCatalogForMagic(catalog || {}, config), '', filterMode, toggles, tier)
     : filteredCatalog), [catalog, search, filterMode, toggles, tier, config, filteredCatalog]);
-  const handAll = (open) => setHandOpen((h) => ({ ...h, ...Object.fromEntries(Object.keys(filteredCatalog).map((k) => [k, open])) }));
+  const handAll = (open) => setHandOpen((h) => ({ ...h, ...Object.fromEntries([...Object.keys(filteredCatalog), ...Object.keys(relatedCatalog)].map((k) => [k, open])) }));
   // SITE-PAGE CREATE P (the chair's E-16 point 3): every key's echo comes first. The categories drawn follow the text at
   // once, shut; the text OPENS them a render later, by React's deferred value (an empty text when the grid mounts), and
   // only a category the settled text also matches: a text the field no longer holds opens nothing.
   const settled = useDeferredValue(search, '');
   const openedBy = useMemo(() => new Set(settled
-    ? Object.keys(institutionsMatching(filterCatalogForMagic(catalog || {}, config), settled, filterMode, toggles, tier))
+    ? [institutionsMatching, institutionsRelated].flatMap((of) => Object.keys(of(filterCatalogForMagic(catalog || {}, config), settled, filterMode, toggles, tier)))
     : []), [catalog, config, settled, filterMode, toggles, tier]);
 
   const { forced: forcedTotal, excluded: excludedTotal } = useMemo(() => standingCounts(toggles, tier), [toggles, tier]);
@@ -450,8 +453,8 @@ export default function InstitutionalGrid({ query = '' } = {}) {
       {/* Category sections (on the sheet, SITE-PAGE CREATE U, (e3): each head draws its own hairline) */}
       <div>
       {Object.entries(restCatalog).sort(([a],[b])=>a.localeCompare(b)).map(([category, restInsts]) => {
-        const shown = !!filteredCatalog[category];
-        const rawInsts = shown ? filteredCatalog[category] : restInsts;
+        const shown = !!filteredCatalog[category] || !!relatedCatalog[category];
+        const rawInsts = shown ? { ...filteredCatalog[category], ...relatedCatalog[category] } : restInsts;
         // Merge in-tier (sorted first) and out-of-tier (sorted after) into one list
         const inTierEntries  = Object.entries(rawInsts)
           .filter(([name]) => !isManualTier || !tierInstitutionNames || tierInstitutionNames.has(name))
@@ -480,11 +483,12 @@ export default function InstitutionalGrid({ query = '' } = {}) {
             handOpen={handOpen[category]}
             onHand={(open) => setHandOpen((h) => ({ ...h, [category]: open }))}
             openedBy={openedBy.has(category)}
+            places={places}
           />
         );
       })}
       </div>
-      {Object.keys(filteredCatalog).length === 0 && (
+      {Object.keys(filteredCatalog).length === 0 && Object.keys(relatedCatalog).length === 0 && (
         <div className="cr-goods-none">
           No institutions match.
         </div>
@@ -493,7 +497,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   );
 }
 import { useFoldState } from './generate/foldState.js'; // SITE-PAGE CREATE Q, cure (a), at the foot so no line above moves (proseNumerics' exact identity)
-import { wordsOf, everyWord } from './generate/searchWords.js'; // SITE-PAGE CREATE R, cures (f) and (j), at the foot so no line above moves (proseNumerics' exact identity)
+import { RELATED_WORD, bestFirst, housesFound } from './generate/searchWords.js'; // SITE-PAGE CREATE R, cures (f) and (j); SEARCH IDEAS, at the foot so no line above moves (proseNumerics' exact identity)
 import { forcedHouseNotesOf } from './forcedHouseNotes.js'; // FORCED-A (2), at the foot so no line above moves (proseNumerics' exact identity): the configuration's notes on a required house
 import { GROUP_HEAD } from './generate/groupHead.js'; // SITE-PAGE CREATE U, (e3): a category's head is Available Services' house head; at the foot so no line above moves (proseNumerics' exact identity)
 
@@ -501,14 +505,20 @@ import { GROUP_HEAD } from './generate/groupHead.js'; // SITE-PAGE CREATE U, (e3
 // section counts a shut fold's matches by the grid's own rule; the grid uses it itself. At the file's foot, with the
 // hook below it, so no line above moves (proseNumerics' exact identity).
 export function institutionsMatching(magicFiltered, search, filterMode, toggles, tier) {
-  if (!search && filterMode === 'all') return magicFiltered;
-  const words = wordsOf(search);   // SITE-PAGE CREATE R, cures (f) and (j): every word, in any order
+  return institutionsOf(magicFiltered, search ? housesFound(magicFiltered, search).matches : null, filterMode, toggles, tier);
+}
+// The few that only belong to what was typed, by the same filter (SEARCH IDEAS): drawn after the matches of their category under
+// "Related", never counted as a match, never pressed by the bulk buttons.
+export function institutionsRelated(magicFiltered, search, filterMode, toggles, tier) {
+  return search ? institutionsOf(magicFiltered, housesFound(magicFiltered, search).related, filterMode, toggles, tier) : {};
+}
+function institutionsOf(magicFiltered, found, filterMode, toggles, tier) {
+  if (!found && filterMode === 'all') return magicFiltered;
   const result = {};
   Object.entries(magicFiltered).forEach(([cat, insts]) => {
     const filtered = Object.fromEntries(
-      Object.entries(insts).filter(([name, def]) => {
-        const matchSearch = !search || everyWord(words, [name, houseNamePrinted(name), def.desc, linePrinted(def.desc)]);
-        if (!matchSearch) return false;
+      Object.entries(insts).filter(([name]) => {
+        if (found && !found.has(name)) return false;
         if (filterMode === 'forced') {
           const st = getToggleState(toggles, tier, cat, name);
           return st.require;
@@ -535,7 +545,26 @@ export function useInstitutionsMatchCount(query, filterMode = 'all') {
   return useMemo(() => Object.values(institutionsMatching(filterCatalogForMagic(catalog || {}, config), query, filterMode, toggles, tier))
     .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier]);
 }
+// Whether the fold holds a related row for a text (its line and its opening while no row matches).
+export function useInstitutionsRelatedCount(query, filterMode = 'all') {
+  const tier = useStore(selectTierForGrid);
+  const catalog = useStore(selectCurrentCatalog);
+  const toggles = useStore(s => s.institutionToggles);
+  const config = useStore(s => s.config);
+  return useMemo(() => Object.values(institutionsRelated(filterCatalogForMagic(catalog || {}, config), query, filterMode, toggles, tier))
+    .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier]);
+}
 import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
 import { standingChoice, standingCounts, forcesElsewhere } from './generate/institutionStanding.js'; // second pass, row 323: at the foot so no line above moves (proseNumerics' exact identity)
 import { houseNamePrinted, linePrinted } from './generate/formNames.js'; // second pass, rows 320 and 335: the names and lines as the town prints them; at the foot for the same reason
 import { orderByName } from '../design/organic/lookOrder.js'; // LISTS 2, Part 3: at the foot so no line above moves
+import { Fragment } from 'react';
+// A category's rows: A to Z by the printed name; under a text the best match first, then those that are only related, the first of
+// them told (`first`) so that the word "Related" stands over it.
+function rowsInOrder(entries, places) {
+  const az = orderByName(entries, ([n]) => houseNamePrinted(n));
+  if (!places) return az;
+  const matches = bestFirst(az.filter(([n]) => places.matches.has(n)), places.matches, ([n]) => n);
+  const related = bestFirst(az.filter(([n]) => !places.matches.has(n)), places.related, ([n]) => n);
+  return [...matches, ...related.map(([n, def], i) => [n, def, i === 0])];
+}

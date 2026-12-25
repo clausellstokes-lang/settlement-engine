@@ -25,6 +25,7 @@ import useLibraryPlace from '../hooks/useLibraryPlace.js';
 import useLinesLeave from '../hooks/useLinesLeave.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { useLibraryLiveWorld } from '../hooks/useLibraryLiveWorld.js';
+import { RELATED_WORD } from '../copy/searchPage.js';
 import LibraryToolbar, { applyLibraryFilters as _applyLibraryFilters } from './library/LibraryToolbar.jsx';
 import SettlementDetail from './SettlementDetail';
 import useSampleFork from '../hooks/useSampleFork.js';
@@ -567,6 +568,10 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       filters: fewSaves ? {} : libraryFilters,
     }, filterContext);
   }, [saves, fewSaves, libraryQuery, librarySort, libraryFilters, filterContext]);
+  // The few that only belong to what is typed (SEARCH IDEAS): under the others, whatever folder they are in.
+  const relatedSaves = useMemo(() => (fewSaves || !libraryQuery.trim() ? [] : _applyLibraryFilters(saves, {
+    query: libraryQuery, sort: librarySort, filters: libraryFilters, related: true,
+  }, filterContext)), [saves, fewSaves, libraryQuery, librarySort, libraryFilters, filterContext]);
   // Row 787: every settlement here is saved, so Status is drawn only when a listed one is canon or destroyed.
   const showStatus = useMemo(() => shelfSaves.some(s => canonPhaseOf(s) === 'canon' || s.settlement?.status === 'destroyed'), [shelfSaves]);
 
@@ -648,7 +653,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   // Row 798: an error stands under the settlement it speaks of, a plain red line with no box. At the head of the page
   // stand only a Library that did not load and an error whose row the list is not showing.
   const barError = selectMode && persistence?.saveId === CHOSEN ? persistence : null; // of several at once: in the Select bar
-  const rowShown = error => error?.saveId != null && (error === barError || filteredSaves.some(s => String(s.id) === String(error.saveId)));
+  const rowShown = error => error?.saveId != null && (error === barError || [...filteredSaves, ...relatedSaves].some(s => String(s.id) === String(error.saveId)));
   const rowError = [reactivationError, persistence].find(rowShown) || null;
   const alertStyle = { color:swatch.danger, fontFamily:sans, fontSize:FS['14'] };
   return (
@@ -728,7 +733,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           <RefusalNotice refusal={sampleRefusal} style={{ marginBottom: SP.md }} />
           <SampleDashboard onFork={(sample) => forkSample(sample)()} forkingId={forkingId} tier={authTier} />
         </div>
-      ) : (filteredSaves.length === 0 && shelfSaves.length > 0) ? (
+      ) : (filteredSaves.length === 0 && relatedSaves.length === 0 && shelfSaves.length > 0) ? (
         // The library has saves, but none survive the active search/filters.
         // Offer a recovery CTA rather than a silent dead-end (no inert list).
         <LibraryNoMatch count={shelfSaves.length} query={libraryQuery} filters={libraryFilters} onClear={() => { setLibraryQuery(''); setLibraryFilters({}); }} />
@@ -786,6 +791,15 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
             <UnassignedLedger
               saves={unassignedSaves} campaignsExist={campaigns.length > 0}
               total={shelfSaves.filter(s => !assignedIds.has(String(s.id))).length} showStatus={showStatus}
+              allModifiers={allModifiers} onView={onViewSettlement}
+              deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteLine}
+              onReactivate={handleReactivateSave} canReactivate={canReactivateInactive} reactivatingId={reactivatingId}
+              onCanonize={handleCanonize} onNavigate={onNavigate}
+              selectMode={selectMode} selectedIds={selectedIds} onToggleSelect={toggleSelect} />
+          )}
+          {relatedSaves.length > 0 && (
+            <UnassignedLedger
+              word={RELATED_WORD} saves={relatedSaves} campaignsExist={false} showStatus={showStatus}
               allModifiers={allModifiers} onView={onViewSettlement}
               deleteId={deleteId} setDeleteId={setDeleteId} deleteConfirmed={deleteLine}
               onReactivate={handleReactivateSave} canReactivate={canReactivateInactive} reactivatingId={reactivatingId}
