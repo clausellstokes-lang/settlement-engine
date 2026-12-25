@@ -2,7 +2,7 @@
 
 Lane: lane/slips-economy-2026-12-25, cut from lane/join-7-2026-12-25 at 83a364e4.
 The work: the 74 pairs of docs/chair/2026-12-25/slips/economy.md. No pull request, by the order.
-The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. The last run stands on that one.
+The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. A second round followed, on dbfc1785 and then d969a7d9 (below); the last run stands on that one.
 
 ## What stands
 An answer to each of the 74 numbers, below: cured, or left with its reason (13, 92, 140, 271, and a part of 60 and of 226). No draw was added, moved or taken away: the same seed gives the same people, institutions,
@@ -71,7 +71,8 @@ New files:
 - 297: cured. Where the seams are worked out the charcoal burner makes charcoal. chainWorkers.js.
 
 ## Second round
-Asked by the chair after two readers had read the lane. The joined copy is merged in first, at dbfc1785.
+Asked by the chair after two readers had read the lane. The joined copy is merged in first, at dbfc1785, and again at
+d969a7d9, which is where it still stood at the end.
 1. Cured. A ware whose noun is counted has too few of it. The number stands beside the noun (wareNames.js, wareIsCounted); wareNames.test.js walks every ware.
 2. Cured. One reader says how much of a worked-out ground magic gives back (magicReliance.js, groundHeldByMagic): the account of goods asks it, and so does
    the one reader of what a mine, a quarry or a peat cutter lacks (houseInputAtHand.js, diggingLackOf). Held whole: the chain is "Magically sustained" and
@@ -89,6 +90,15 @@ Asked by the chair after two readers had read the lane. The joined copy is merge
 6. Done. The scene and the page have one reader now, and the test leaves nothing out.
 No draw moved and no stored field differs: 96 births with strong magic on worked-out ground are the same, field for field, before and after.
 vite.config.js: waresSold.js is pinned beside goodsTownInputs.js, which it reads; without it the built site did not start.
+tests/domain/dailyLifeOutsiderUnspokenRecent.test.js is set to the new truth of point 3: its own reckoning admits the healing lines only where the page's word falls short.
+factLayers.js: tradeAtWork and importsAsPrinted now declare that they read the law's marker (_config).
+Red at the end of this round. 221 test files that read what the round touched, and 18 files of closed lists, were run on the lane and on the joined copy at
+d969a7d9: what is red here is red there, with the same message, so the round adds no red and moves no closed list. By name:
+- tests/lint: presumptionClasses, presumedThings, samenessHideable, stablePickIds, proseComposed, proseCorpusBytes, proseWiringCensus, factLayers (READERS alone);
+- tests/generators: tollNamePrintedEverywhere, selfVouchReceipt; tests/components: bar3ServicesRows, dailyLifePageEight; tests/pdf: tailExportsPdf2Batch2;
+- tests/property: generatorGoldenMaster, espionageDormancyFence; tests/ui: safetyReaderBytes;
+- tests/architecture/engineWorkerDomFree: it takes the word "document" in historyBesideItself.js for the browser's own.
+The build is made and the built site starts. The rider fence is green, and its number has not moved.
 
 ## Every new sentence, letter for letter (straight marks here, curly on the page)
 Where it stands is in brackets.
