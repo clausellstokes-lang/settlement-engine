@@ -8,8 +8,7 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * @param {{ onFork?: Function, forkingId?: string|null, tier?: string }} props
  *   `tier` is the viewer's auth tier, threaded from SettlementsPanel. An
  *   ANONYMOUS visitor has `maxSaves: 0` (store/authSlice TIER_GATE), so the card
- *   must not promise them "your own saves" — a fork lands in the draft they are
- *   already reading, and keeping it is what an account is for.
+ *   must not promise them "your own saves": keeping one is what an account is for.
  */
 export function SampleDashboard({ onFork, forkingId, tier }) {
   const mobile = useIsMobile();
@@ -31,7 +30,7 @@ export function SampleDashboard({ onFork, forkingId, tier }) {
         fontSize: FS['14'], color: SECOND, lineHeight: 1.5,
         fontFamily: sans,
       }}>
-        {isAnon ? 'Forge your own from a sample.' : 'Save a settlement you forge, or forge your own from a sample.'}
+        {isAnon ? 'Visit a sample, or forge your own.' : 'Save a settlement you forge, or visit a sample.'}
       </p>
       <div style={{
         // THE LIBRARY'S LETTERS (the same ruling): the samples' label in the samples' ink.

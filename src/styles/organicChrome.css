@@ -29,6 +29,9 @@
 }
 .lk-chrome-search .lk-search::placeholder { color: var(--_ink-body); }
 .lk-chrome-search .lk-chrome-glass { position: relative; z-index: 1; width: 1.125rem; height: 1.125rem; margin-right: calc(-1.125rem - 0.4rem); color: var(--_ink-body); pointer-events: none; }
+/* The glass's shape: strokes only, its inside empty, 2.25 on a 24 box, round ends (lucide's search, ISC licence, the package the site already ships),
+   kept as the mask's own data. It stands here and not in inkMark.css, which rides with the first page: only this line draws it. */
+.lk-chrome-search .sf-ink-mark--glass { --ink-mark-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3C/svg%3E"); }
 .lk-chrome-search .lk-chrome-clear { margin: 0; padding: 0; border: 0; appearance: none; background: none; cursor: pointer; font: inherit; color: var(--_ink-secondary); min-width: 2.75rem; min-height: 2.75rem; }
 .lk-chrome-search .lk-chrome-clear.sf-btn:hover:not(:disabled) { background-color: transparent; }
 .lk-chrome-search .lk-chrome-clear::before { content: "\00D7"; font-size: var(--lk-t3); }

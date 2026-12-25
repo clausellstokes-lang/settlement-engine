@@ -14,7 +14,7 @@ test.skip(({ browserName }) => browserName !== 'chromium', 'the window is set by
 
 const EMAIL = 'nobody@example.invalid';
 const RIGHT = 'the-right-one';
-const BLOCKED = 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”, or sign in with Google or Discord.';
+const BLOCKED = 'The check against bots did not finish. Press “Try again”, or sign in with Google or Discord. If your browser or network blocks challenges.cloudflare.com, allow it first.';
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
 const json = (body, status = 200) => ({ status, contentType: 'application/json', headers: CORS, body: JSON.stringify(body) });
 

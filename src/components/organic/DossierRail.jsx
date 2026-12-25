@@ -198,8 +198,16 @@ function holdWholeLines(rail, rem) {
   markMore(list);
 }
 
+/** How far the page's sheet stands pulled down (lib/topPicture.js: `translate` on one of the frame's ancestors). Taken out of every place read below, so that a
+ *  size, a window or an animation's end heard in the middle of a pull gives the spot of the page at rest (the owner's word of 2026-12-25: the bookmark's place "should always stay"). */
+function pulledBy(frame) {
+  for (let el = frame; el; el = el.parentElement) if (el.style?.translate) return parseFloat(el.style.translate.split(' ')[1]) || 0;
+  return 0;
+}
+
 function placeUnderBar(frame, rail) {
   if (!frame) return;
+  const onPage = window.scrollY - pulledBy(frame); // from a place in the window to the same place on the page at rest
   let foot = null;
   for (const bar of barsOver(frame)) {
     const cs = getComputedStyle(bar);
@@ -209,7 +217,7 @@ function placeUnderBar(frame, rail) {
   if (foot !== null) frame.style.setProperty('--lk-bm-top', `${foot}px`);
   else frame.style.removeProperty('--lk-bm-top');
   // THE ONE SPOT (the twentieth chair's T-51 point 1 (g) (viii)): the box's rest top at scroll 0 (the tab's first line) and its whole
-  // height are handed to the sheet, which holds the box there from the first pixel of scroll (dossierRail.css). Where it does not fit
+  // height are handed to the sheet, from which the box rises with the page to the place it keeps (dossierRail.css). Where it does not fit
   // and holds no list to scroll, its body scrolls inside it.
   const column = frame.querySelector('.lk-sl-column');
   if (!column || !standsAsRail(rail)) {
@@ -218,9 +226,9 @@ function placeUnderBar(frame, rail) {
     if (list) { list.style.maxHeight = ''; list.style.removeProperty('--lk-sl-fade'); list.removeAttribute('data-more'); }
     return;
   }
-  const rest = column.getBoundingClientRect().top + window.scrollY;
+  const rest = column.getBoundingClientRect().top + onPage;
   const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
-  const cardTop = card ? card.getBoundingClientRect().top + window.scrollY : 0;
+  const cardTop = card ? card.getBoundingClientRect().top + onPage : 0;
   // A CARD THAT BEGINS BELOW THE FIRST SCREEN (edit mode's panels above it; DRAFT ACTIONS 6) sets no floor and no rest deeper than the
   // window: no spot under it is on the first screen, so the pin sticks at the window's foot and the box takes the spot where it fits
   // whole, coming into view with its card.
@@ -231,7 +239,7 @@ function placeUnderBar(frame, rail) {
   // (read in its flow place, its own position set aside for the read, so a pinned bar and a bar in flow read alike)
   const feet = barsOver(frame).map((bar) => {
     const was = bar.style.position; bar.style.position = 'static';
-    const foot = bar.getBoundingClientRect().bottom + window.scrollY;
+    const foot = bar.getBoundingClientRect().bottom + onPage;
     bar.style.position = was;
     return foot;
   });
@@ -243,7 +251,7 @@ function placeUnderBar(frame, rail) {
   const sum = rail.querySelector(':scope > details > summary');
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const headRule = sum && sum.parentElement.open ? sum.getBoundingClientRect().bottom - rail.getBoundingClientRect().top - (parseFloat(getComputedStyle(sum).borderBottomWidth) || 0) / 2 : 2.75 * rem + 0.5;
-  const line = input && input.offsetParent ? input.getBoundingClientRect().bottom + window.scrollY - (parseFloat(getComputedStyle(input).borderBottomWidth) || 0) / 2 - headRule : null;
+  const line = input && input.offsetParent ? input.getBoundingClientRect().bottom + onPage - (parseFloat(getComputedStyle(input).borderBottomWidth) || 0) / 2 - headRule : null;
   // THE DARK'S FOOT BAND IS NEVER UNDER THE BOX (CURES LOOK 1, unit (10); the joint's one red, X-8 point 4 (d)): a box too long for
   // its spot is lifted by the one spot's rule no higher than the end of the dark's foot band (the bar's foot and the band's
   // `--wash-dark-below`), and its list scrolls inside it from there
@@ -529,10 +537,22 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', measure);
     document.addEventListener('animationend', measure, true); // an arrival's lay-down moves the tab by transform, which no size shows
     const frame = frameEl.current;
+    // RISEN: once the box stands at the place it keeps (dossierRail.css, `--_bm-stay`), its list has the room that place gives
+    let soon = 0;
+    const rise = () => {
+      soon = 0;
+      const pin = railEl.current?.parentElement; const f = frameEl.current;
+      if (!pin || !f) return;
+      const up = window.scrollY > 0 && pin.getBoundingClientRect().top <= (parseFloat(getComputedStyle(pin).top) || 0) + 1;
+      if (up !== f.hasAttribute('data-risen')) { f.toggleAttribute('data-risen', up); measure(); }
+    };
+    const onScroll = () => { if (!soon) soon = requestAnimationFrame(rise); };
+    rise();
+    window.addEventListener('scroll', onScroll, { passive: true });
     // the list's own scroll says whether more of it lies below (unit (42))
     const scrolled = (e) => { if (e.target instanceof Element && e.target.classList.contains('lk-sl-list')) markMore(e.target); };
     frame?.addEventListener('scroll', scrolled, { capture: true, passive: true });
-    return () => { frame?.removeEventListener('scroll', scrolled, { capture: true }); watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w', '--lk-bm-clear', '--lk-bm-least']) frame?.style.removeProperty(p); };
+    return () => { cancelAnimationFrame(soon); window.removeEventListener('scroll', onScroll); frame?.removeEventListener('scroll', scrolled, { capture: true }); watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w', '--lk-bm-clear', '--lk-bm-least']) frame?.style.removeProperty(p); };
   }, [measure]);
   // THE RIGHT SIDE'S ROOM (line (j)): the panel ends short of the window's lower right corner (the scroll buttons, the card of
   // next steps) wherever its top stands, so the part hands the sheet that top as the page scrolls.

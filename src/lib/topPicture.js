@@ -3,8 +3,11 @@
  * at the top of a page and it snaps back, rather than all the way at the bottom").
  *
  * On a page that stands on the painting (`.page-wash`) a person at scroll 0 who goes on scrolling up, or pulls down with a
- * finger, slides the page's sheet down as a phone's list slides, with a phone's resistance; in step the painting loses its
- * veil. When they stop, the sheet glides back to where it stood. The header and the footer do not move.
+ * finger, slides the page's sheet down, slowly at first and then ever faster, each turn of the wheel by the same factor further
+ * than the one before; in step the painting loses its veil. At the end of the pull the sheet has left the window whole, with the
+ * dossier's bookmark beside it, and the picture stands clear and whole (the owner's order of 2026-12-25: "an exponential rate
+ * until the picture is fully realized"). When they stop, the sheet glides back to where it stood. The header and the footer do not
+ * move.
  *
  * NOTHING IS EVER PREVENTED: every listener is passive, so the browser's own pull to refresh, its scrolling and its zoom
  * are as they were. THE CLEAR PICTURE is a layer of its own (`.wash-clear`, styles/siteWash.css: the ground's painting
@@ -15,12 +18,13 @@
  * @enforced-by tests/lib/topPicture.test.js, e2e/top-picture.spec.js
  */
 
-/** How far the sheet can ever go, as a part of the window's height; and the resistance (a phone's own list has both). */
-const REACH = 0.7;
-const GIVE = 0.55;
-/** The part of the way at which the picture is wholly clear; at a phone's width, where a finger pulls less, sooner. */
-const CLEAR_AT = 1 / 3;
-const CLEAR_AT_PHONE = 1 / 6;
+/** How fast the slide grows: over the whole pull its pace rises e to this power. */
+const RATE = 3.5;
+/** The pull that takes the sheet out of the window, as a part of the window's height: by the wheel, and by a finger, which has less room. */
+const WHOLE = { wheel: 1.2, finger: 0.5 };
+/** At a phone's width: how much taller than the window the picture is drawn (its dissolving foot ends below the window), and its shape. */
+const PHONE_TALL = 1.15;
+const SHAPE = 16 / 9;
 /** No wheel for this long: the person has stopped. */
 const QUIET_MS = 160;
 const BACK_MS = 380;
@@ -31,12 +35,12 @@ const LATEST_MS = { wheel: 110, finger: 220 };
 /** A finger that has moved less than this has not chosen a way yet. */
 const SLOP = 10;
 
-/** THE LAW OF THE SLIDE: the sheet's offset for a pull of `pull` px where it can go `d` px. */
-export const slideFor = (pull, d) => (pull > 0 && d > 0 ? (1 - 1 / ((pull * GIVE) / d + 1)) * d : 0);
+/** THE LAW OF THE SLIDE: the sheet's offset for a pull of `pull` px, where a pull of `whole` px takes it all its way, `d` px. */
+export const slideFor = (pull, d, whole) => (pull > 0 && d > 0 ? (d * Math.expm1(RATE * Math.min(1, pull / whole))) / Math.expm1(RATE) : 0);
 /** Its inverse: the pull that holds the sheet at `offset`, so a new pull goes on from where the sheet is. */
-export const pullFor = (offset, d) => (offset > 0 && d > offset ? ((1 / (1 - offset / d) - 1) * d) / GIVE : 0);
-/** How clear the picture is (0 to 1) at an offset. */
-export const clearFor = (offset, d, at = CLEAR_AT) => (d > 0 ? Math.min(1, Math.max(0, offset / (d * at))) : 0);
+export const pullFor = (offset, d, whole) => (offset > 0 && d > 0 ? (whole * Math.log1p(Math.min(1, offset / d) * Math.expm1(RATE))) / RATE : 0);
+/** How clear the picture is (0 to 1) at an offset: wholly clear when the sheet is gone. */
+export const clearFor = (offset, d) => (d > 0 ? Math.min(1, Math.max(0, offset / d)) : 0);
 
 const OPEN = 'dialog[open],[role="dialog"],[role="alertdialog"],[aria-modal="true"],[role="menu"]';
 const shown = (/** @type {Element} */ e) => !e.closest('[hidden]') && (e.checkVisibility ? e.checkVisibility({ visibilityProperty: true }) : true);
@@ -87,19 +91,33 @@ function partsOf(/** @type {HTMLElement} */ wash) {
   clear.classList.add('wash-clear');
   clear.setAttribute('aria-hidden', 'true');
   clear.style.opacity = '0';
+  const least = innerWidth <= 600 ? fillPhone(clear, own || wash) : 0;
+  wash.setAttribute('data-top-pull', ''); // before the layer goes in: it is wider than a phone's screen, and is cut there
   sheet.before(clear);
-  // the bookmark's box goes with the sheet and fades as the picture clears (the desk's box alone: under 80rem it is the page's own list)
-  const box = matchMedia('(min-width: 80rem)').matches ? /** @type {HTMLElement[]} */ ([...main.querySelectorAll('.lk-dr')]) : [];
-  wash.setAttribute('data-top-pull', '');
   sheet.style.willChange = 'translate';
-  return { wash, sheet, clear, box };
+  return { wash, sheet, clear, least };
+}
+
+/**
+ * AT A PHONE'S WIDTH the painting lies whole across the page's head alone (styles/siteWash.css). The clear layer is that painting at
+ * the size that fills the window, laid so that at the scale returned here it covers the one at the head exactly: as the sheet goes
+ * down it grows to its own size, its foot always under the sheet's head.
+ */
+function fillPhone(/** @type {HTMLElement} */ clear, /** @type {HTMLElement} */ ground) {
+  const wide = innerWidth;
+  const h = innerHeight * PHONE_TALL;
+  const w = Math.max(wide, h * SHAPE);
+  const x = parseFloat(getComputedStyle(ground).backgroundPosition.split(',').pop() || '');
+  const side = Number.isFinite(x) ? x : 50;
+  Object.assign(clear.style, { left: `${(-(w - wide) * side) / 100}px`, width: `${w}px`, height: `${h}px`, transformOrigin: `${side}% 0` });
+  return wide / w;
 }
 
 /** Listen, for the life of the app. Returns the way to stop. */
 export function startTopPicture() {
   /** @type {ReturnType<typeof partsOf>} */ let parts = null;
-  let d = 0; let at = CLEAR_AT;
-  let pull = 0; let offset = 0;
+  let d = 0; let whole = 1;
+  let pull = 0; let drawn = 0; let offset = 0; // the hand's pull, the part of it the page has followed, and where that has the sheet
   let held = false;                 // the hand is still pulling
   let heard = 0; let due = 0;       // the hand's last word, and when its next one is due
   let innerUntil = 0;
@@ -109,12 +127,15 @@ export function startTopPicture() {
 
   const draw = () => {
     if (!parts) return;
-    const clear = clearFor(offset, d, at);
+    const clear = clearFor(offset, d);
     // on whole pixels of the screen: a fraction of one drew hairlines at the seams of the papers and of the dark band
     const r = window.devicePixelRatio || 1;
     parts.sheet.style.translate = `0 ${+(Math.round(offset * r) / r).toFixed(4)}px`;
-    parts.clear.style.opacity = clear.toFixed(3);
-    for (const b of parts.box) b.style.opacity = (1 - clear).toFixed(3);
+    if (!parts.least) { parts.clear.style.opacity = clear.toFixed(3); return; }
+    // the phone's layer covers the painting at the head from the first pixels on, under the same veil, which then lifts
+    parts.clear.style.opacity = Math.min(1, offset / 16).toFixed(3);
+    parts.clear.style.scale = Math.min(1, parts.least + clear).toFixed(4);
+    parts.clear.style.setProperty('--wash-lifted', clear.toFixed(3));
   };
   const rest = () => {
     cancelAnimationFrame(frame);
@@ -122,9 +143,8 @@ export function startTopPicture() {
       parts.clear.remove();
       parts.wash.removeAttribute('data-top-pull');
       for (const p of ['translate', 'will-change']) parts.sheet.style.removeProperty(p);
-      for (const b of parts.box) b.style.removeProperty('opacity');
     }
-    parts = null; frame = 0; pull = 0; offset = 0; held = false;
+    parts = null; frame = 0; pull = 0; drawn = 0; offset = 0; held = false;
   };
   const hear = (/** @type {number} */ latest) => {
     const now = performance.now();
@@ -137,7 +157,8 @@ export function startTopPicture() {
     if (held) {
       // a page held up by other work still answers: the hand is followed first, then let go
       const dt = Math.min(50, Math.max(1, now - before));
-      offset += (slideFor(pull, d) - offset) * Math.min(0.6, dt / (Math.max(0, due - now) + dt));
+      drawn += (pull - drawn) * Math.min(0.6, dt / (Math.max(0, due - now) + dt));
+      offset = slideFor(drawn, d, whole);
       if (!finger && now - heard > QUIET_MS) letGo();
     } else {
       const t = Math.min(1, Math.max(0, (now - backAt) / BACK_MS));
@@ -149,17 +170,19 @@ export function startTopPicture() {
     frame = requestAnimationFrame(step);
   };
   /** Take hold of the sheet where it is. False where the page has nothing to slide. */
-  const take = () => {
+  const take = (/** @type {'wheel' | 'finger'} */ by) => {
     if (!parts) {
       const wash = ground();
       parts = wash && partsOf(wash);
       if (!parts) return false;
-      d = innerHeight * REACH;
-      at = innerWidth <= 600 ? CLEAR_AT_PHONE : CLEAR_AT;
+      d = innerHeight; // the whole window: nothing of the sheet is left in it at the end
       before = performance.now();
       frame = requestAnimationFrame(step);
     }
-    if (!held) pull = pullFor(offset, d);
+    if (!held || whole !== d * WHOLE[by]) {
+      whole = d * WHOLE[by];
+      pull = pullFor(offset, d, whole); drawn = pull;
+    }
     held = true;
     return true;
   };
@@ -176,9 +199,9 @@ export function startTopPicture() {
       if (now < innerUntil) { innerUntil = now + QUIET_MS; return; }
       if (!mayPull(target)) return;
     }
-    if (!take()) return;
+    if (!take('wheel')) return;
     hear(LATEST_MS.wheel);
-    pull -= e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    pull = Math.min(whole, pull - e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1));
   };
 
   const onStart = (/** @type {TouchEvent} */ e) => {
@@ -196,7 +219,7 @@ export function startTopPicture() {
       const dx = Math.abs(t.clientX - finger.x);
       if (Math.max(Math.abs(dy), dx) < SLOP) return;
       const target = /** @type {Element|null} */ (e.target);
-      if (dy <= dx || innerCanGoUp(target) || !mayPull(target) || !take()) { finger = null; return; }
+      if (dy <= dx || innerCanGoUp(target) || !mayPull(target) || !take('finger')) { finger = null; return; }
       finger.on = true; finger.base = pull;
     }
     pull = Math.max(0, finger.base + dy - SLOP);

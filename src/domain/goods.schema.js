@@ -97,6 +97,7 @@
  * R | E | chains          | direct  | src/domain/region/tradeLinks.js
  * R | E | identity        | surface | src/domain/resourceTerrainCompatibility.js
  * R | l | identity+chains | surface | src/components/admin/usage/pickedNames.js
+ * R | l | identity        | surface | src/components/admin/usage/PlaceTables.jsx
  * R | l | chains          | surface | src/components/new/SupplyChainsPanel.jsx
  * R | l | chains          | direct  | src/components/ServicesTogglePanel.jsx
  * R | l | identity+chains | surface | src/components/settlement/EventComposer.jsx
@@ -105,6 +106,7 @@
  * R | l | chains          | direct  | src/components/TradeDynamicsPanel.jsx
  * R | l | identity        | surface | src/copy/townFit.js
  * R | l | chains          | direct  | src/data/serviceCatalogKey.js
+ * R | l | identity        | surface | src/domain/compendium/sectionLists.js
  * R | l | none            | member  | src/domain/display/chainHouses.js
  * R | l | chains          | surface | src/domain/display/houseLack.js
  * R | l | chains          | surface | src/domain/display/houseWork.js
