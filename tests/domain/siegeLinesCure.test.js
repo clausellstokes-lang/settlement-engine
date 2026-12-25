@@ -191,7 +191,7 @@ describe('settlements born under a siege', () => {
     await loadGenerationLawPayloads();
     const born = (/** @type {string} */ seed, /** @type {string} */ settType, /** @type {string} */ tradeRouteAccess, /** @type {string[]} */ selectedStresses) => generateSettlementPipeline(
       birthConfig({ ...DEFAULT_CONFIG, settType, tradeRouteAccess, selectedStresses, selectedStressesRandom: false }), null, { seed, customContent: {} });
-    for (const size of ['hamlet', 'village', 'town', 'city', 'metropolis']) for (const route of ['road', 'river', 'port', 'crossroads']) {
+    for (const size of ['hamlet', 'village', 'town', 'city', 'metropolis']) for (const route of ['road', 'river', 'port', 'crossroads', 'isolated']) { // ROUND 1: an isolated place says that few would come this far
       const seed = `siege-lines-${size}-${route}`;
       towns.push({ seed, siege: born(seed, size, route, ['under_siege']), calm: born(seed, size, route, []) });
     }
