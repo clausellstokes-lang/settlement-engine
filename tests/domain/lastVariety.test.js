@@ -40,7 +40,7 @@ const BLOCK = DOSSIER_STATE_PROSE_DEFENSE['DS-DEF-3'];
 const NEW_LINES = [
   { pool: 'Very Safe', vid: 6, marks: ['tier: ≤ village', 'no crime wave', 'crisis: any', 'no crisis: threat, unrest'] },
   { pool: 'Very Safe', vid: 7, marks: ['no watch', 'crisis: any', 'no crisis: threat, unrest'] },
-  { pool: 'Safe', vid: 6, marks: ['no prison', 'crisis: any', 'no crisis: threat, unrest'] },
+  { pool: 'Safe', vid: 6, marks: ['no prison', 'no crime wave', 'crisis: any', 'no crisis: threat, unrest'] }, // SLIPS (2026-12-25): a crime wave has a use for a gaol
   { pool: 'Safe', vid: 7, marks: ['no guardPresence', 'no crime wave', 'crisis: any', 'no crisis: threat, unrest'] }, // LR6 (3): `no crime wave`
   { pool: 'Safe', vid: 8, marks: ['tier: ≤ village', 'crime wave', 'crisis: any', 'no crisis: threat, unrest'] }, // LR6 (3)
   { pool: 'Moderate', vid: 9, marks: ['tier: ≤ village'] },
@@ -54,10 +54,10 @@ const BASE_COUNTS = { 'Very Safe': 5, Safe: 5, Moderate: 8, Unsafe: 4 };
 const ADDED = { 'Very Safe': 2, Safe: 3, Moderate: 2, Unsafe: 3 };
 /** appended after this seat, by the same law (appended, nothing renumbered): SURVEY-FINAL's S-D-Y2-b (034b34f99) gave `Very Safe`
  * its v8, the line beside a crime wave (THE SURVEY'S JOIN, the twelfth chair's ruling of 2026-11-30 00:00 UTC; red on FINAL alone) */
-const LATER = /** @type {Record<string, number>} */ ({ 'Very Safe': 1 });
+const LATER = /** @type {Record<string, number>} */ ({ 'Very Safe': 1, Safe: 1 }); // SLIPS (2026-12-25): Safe v9, a line for a crime wave
 /** the lines the later ruling appended, with their declaration (the vids law's case extends to them, the twelfth chair's ruling of
  * 2026-11-30 00:32 UTC; their print towns are that seat's to hold, not this file's) */
-const LATER_LINES = [{ pool: 'Very Safe', vid: 8, marks: ['crime wave', 'crisis: any'] }];
+const LATER_LINES = [{ pool: 'Very Safe', vid: 8, marks: ['crime wave', 'crisis: any'] }, { pool: 'Safe', vid: 9, marks: ['crime wave', 'crisis: any'] }];
 const variantOf = (/** @type {string} */ pool, /** @type {number} */ vid) => (BLOCK.pools[pool] || []).find((/** @type {any} */ v) => v.vid === vid);
 
 /** the bar0- arm of the census probe's seed map (as `faultsDesks.test.js`), and the census's own plan for the 720 */
@@ -97,7 +97,7 @@ const PRINTS = [
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): bar0-thorp-calm-rand-28 lit holds no crime
   // wave (Safe v8 presumes one); no bar0 calm thorp, hamlet or village 0..149 and no small town of the census prints v8
   // lit; of the second reader's fresh 5000..5099 (this file's own cfgFor) r2r-village-5004 prints it on all three forms.
-  { pool: 'Safe', vid: 8, seed: 'r2r-village-287' }, // was -5004
+  { pool: 'Safe', vid: 8, seed: 'r2r-village-87' }, // SLIPS (2026-12-25): was -287, which draws v9 now; was -5004
   { pool: 'Moderate', vid: 9, seed: 'bar0-village-calm-rand-25' }, // was -46
   { pool: 'Moderate', vid: 10, seed: 'bar0-thorp-calm-rand-6' }, // was -45
   { pool: 'Unsafe', vid: 5, seed: 'bar0-hamlet-calm-rand-152' }, // was -29
