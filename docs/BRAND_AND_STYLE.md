@@ -243,7 +243,7 @@ Each blot is a pair: the ink, and the words on it.
 | `--oc-btn-blotgoldink` | `#1B1408` | Words on it. |
 | `--oc-btn-blotsepia` | `#A08060` | Every other action that is drawn as a blot. |
 | `--oc-btn-blotsepiaink` | `#1B1408` | Words on it. |
-| `--oc-btn-blotred` | `#8B2E2E` | Deleting, and nothing else. |
+| `--oc-btn-blotred` | `#8B2E2E` | Deleting, and ending a share. Nothing else. |
 | `--oc-btn-blotredink` | `#FBF5E6` | Words on it. |
 | `--oc-btn-blotchosen` | `#1B1408` | What is chosen. What the mouse is on. |
 | `--oc-btn-blotchosenink` | `#FBF5E6` | Words on it. |
@@ -386,8 +386,8 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 ### What the colours mean
 
 - **Black** and **grey** belong to choices. Section 6 has their rules.
-- **Red** is a label, a warning, an error or deleting. It is one red everywhere on the site; the print has its own, darker one. A
-  red *button* always deletes. A red *name* on a page that changes a settlement would not normally be there, and the page says so.
+- **Red** is a label, a warning, an error or deleting. It is one red everywhere on the site; the print has its own, darker one. After a
+  red *button* something is gone for good. A red *name* on a page that changes a settlement would not normally be there, and the page says so.
 - **Gold** is the main action, or a name on a dark bar. Each part of a page has one main action at most.
 - **Sepia** is any other action.
 - **Green** says that something was done. It is not used for "good" inside a settlement.
@@ -618,10 +618,10 @@ A line parts or carries something. It never frames a paragraph.
 | Round what the keyboard is on | 3 px, 2 px away | `outline: 3px solid var(--sf-focus)` `--sf-focus-ring-offset: 2px` | `src/styles/a11y.css` |
 
 There are no vertical lines in a table and no line at the side of a warning. A dashed line stands round the place where a picture
-is dropped, a dotted one in the drawing on About, and nowhere else.
+is dropped, and a dotted one in the drawing on About. New work has neither.
 
-The line under a field is `--oc-btn-border`, the only one that reaches 3 to 1. The search in a dossier has a darker one
-(`--oc-ink-body`), the fields of the change pages and the notes a paler one (`--oc-ink-hairline`). For new work take the first.
+The line under a field is `--oc-btn-border`: it reaches 3 to 1, which a hairline does not. The search in a dossier has a darker one
+(`--oc-ink-body`), and the fields of the change pages and the notes still have the hairline. For new work take the first.
 
 ### Corners
 
@@ -704,7 +704,7 @@ Library or the Gallery, an empty page. The white field on Support is an old one,
 |---|---|---|
 | `primary` | Gold blot, black words. | The one main action of a part of a page. |
 | `secondary`, `gold` | Sepia blot, black words. | Every other action that needs weight. |
-| `danger` | Red blot, paper words. | Deleting. |
+| `danger` | Red blot, paper words. | Deleting, ending a share. |
 | `ghost` | Words alone. | A small action, a choice at rest. |
 | `ai`, `aiSolid` | Slate blot, paper words. | An action on a passage written by AI. |
 | `success`, `warning`, `info` | Green, brown, blue. | Rare. Ask first whether sepia would do. |
@@ -790,9 +790,11 @@ link goes to the paper's colour.
 
 ### Deleting
 
-A red blot means that something will be gone, and reads "Delete". It asks its question in place, under the whole row and at its left
-edge, in red ink, with one line on what follows and two answers, "Delete" and "Keep" (`src/components/primitives/InPlaceQuestion.jsx`,
-`src/styles/inPlaceQuestion.css`). Taking out something that can be put back is not deleting and is not red.
+A red blot means that something will be gone for good: a settlement, a message, an account, a share, a private link. Its word says what
+it does: "Delete", "Stop sharing". It asks its question in place, under the whole row and at its left edge, in red ink, with one line on
+what follows and two answers: the way back, "Keep" or "Cancel", and the act itself in a red blot
+(`src/components/primitives/InPlaceQuestion.jsx`, `src/styles/inPlaceQuestion.css`). Taking out something that can be put back is not
+deleting and is not red.
 
 ### The sign-in buttons
 
@@ -859,8 +861,9 @@ The brass plate reads "Sign in", or your public name; where there is no room, a 
 opens a small menu on its own piece of paper: Account, Messages, Plan & credits, and what is left of your credits.
 
 Below 1024 px a dark bar at the foot of the window carries the words. It has six, on a phone five: the realm map is not
-offered there. Forge and Library stand together, a small arrow between them, and a thin upright line parts them from the rest. The
-current one is gold and bold. When the page has been scrolled, one more seat with an arrow leads back to the top.
+offered there. A small arrow leads from Forge to Library, and on a wider window from Library to Realm. On a phone a thin upright line
+parts Forge and Library from the rest, and when the page has been scrolled, one more seat with an arrow leads back to the top. The
+current word is gold and bold.
 
 At a desk two small sepia blots with an arrow, one up and one down, stand at the right edge of a long page.
 
@@ -1448,7 +1451,7 @@ Look
 - [ ] One of the two sheets, with the right painting under it.
 - [ ] One title. It names the page as the menu does.
 - [ ] Every colour, space and size comes from a token. No value written by hand.
-- [ ] One gold blot at most in each part of the page. A red button only for deleting.
+- [ ] One gold blot at most in each part of the page. A red button only for what is gone for good.
 - [ ] No box, tint or shadow round something that is read. No round corner.
 - [ ] Nothing under 14 px at a desk, no pressed words under 14 px anywhere.
 - [ ] No sign where a word would do.
