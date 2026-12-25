@@ -4,7 +4,7 @@
  * stand the house's own lines (data/readyLines/origin.js) for that line's state: the route, the land and the supply, or the size.
  */
 import { MEANINGFUL_FOOD_GAP, generateSettlementReason } from '../../../generators/narrativeGenerator.js';
-import { GROUND_PHRASE, GROUND_TOKEN, originArmKey } from '../../../generators/narrative/settlementOriginProse.js';
+import { GROUND_PHRASE, GROUND_TOKEN, hasLandingAmong, originArmKey } from '../../../generators/narrative/settlementOriginProse.js';
 import { getInstFlags } from '../../../generators/priorityHelpers.js';
 import { ORIGIN_LAND_LINES, ORIGIN_PLACE_LINES, ORIGIN_SIZE_LINES } from '../../../data/readyLines/origin.js';
 import { hasInstitution } from '../../facts/institutions.js';
@@ -27,7 +27,7 @@ export function ready({ settlement, houses, address, field }) {
   const config = settlement.config || {};
   const line = field.length > 1 ? Number(field[1]) : 0;
   const standing = { institutions: houses };
-  const roster = { hasDocks: Boolean(/** @type {any} */ (getInstFlags(config, houses).inst).hasPort), hasTravellerHouse: hasInstitution(standing, 'tavern') };
+  const roster = { hasDocks: Boolean(/** @type {any} */ (getInstFlags(config, houses).inst).hasPort), hasTravellerHouse: hasInstitution(standing, 'tavern'), hasLanding: hasLandingAmong(houses) };
   const isolationSupport = config._isolationSupport ?? settlement.isolationSupport;
   const food = settlement.economicViability?.metrics?.foodBalance || null;
   const said = saidOver(`${seedOf(settlement)}::ready::${address}`, 60, (key) => generateSettlementReason(

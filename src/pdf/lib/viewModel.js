@@ -33,7 +33,7 @@ import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 // SEAM-PDF item 3 (2026-11-17; BAR6-ECON's C88465): the complexity label as the Economics tab prints it (no "Subsistence" beside a
 // purse past survival), the one reading (`labelBands.js :: complexityLabelShown`), at every print of it below.
 import { complexityLabelShown } from '../../domain/display/labelBands.js';
-import { choiceShown, outlookItemShown } from '../../domain/display/outlookShown.js';
+import { choicesShown, outlookItemShown } from '../../domain/display/outlookShown.js';
 import { criticalIssuesOf, stressEffectsOf, viabilityIssueText } from '../../domain/display/validationOnPage.js';
 // BAR7-CARDS (2026-11-17): the Outlook's impaired list and a person's house mark, read by the tabs' own leaves.
 import { stressEffectsShown } from '../../domain/display/impairedListShown.js';
@@ -684,7 +684,7 @@ function viabilitySlice(active) {
     stressConsequences:    stressConsequences.map(c => outlookItemShown(c)),
     magicDependency:       !!dp?.magicDependency,
     activeMagicChains:     v?.activeMagicChains?.length ? v.activeMagicChains : activeMagicChains,
-    byDesignContradictions: (v?.byDesignContradictions?.length ? v.byDesignContradictions : byDesignContradictions).map(choiceShown),
+    byDesignContradictions: choicesShown(v?.byDesignContradictions?.length ? v.byDesignContradictions : byDesignContradictions),
     magicProfile,
   };
 }

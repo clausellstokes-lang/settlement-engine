@@ -155,12 +155,12 @@ export function runTownChange(kinds, save, change) {
   // CRIME 5, step (vii): AN OLD TOWN MOVES AT ITS FIRST EDIT that works it over; the crime lane's rule laid before the step's end
   // a kind that hands the settlement back as it once stood (`asItWas`: firstPlace.js) hands it back whole: every step's end was laid on it then
   const asItWas = result.asItWas === true;
-  const ruled = WORKING_KINDS.has(word) && !asItWas ? crimeRuleAt(/** @type {any} */ (result.settlement)) : result.settlement;
+  const ruled = standingBefore(/** @type {any} */ (settlement), WORKING_KINDS.has(word) && !asItWas ? crimeRuleAt(/** @type {any} */ (result.settlement)) : /** @type {any} */ (result.settlement), word); // and what the place was before a crisis is what the record said then
   const ended = /** @type {import('./backsFeed.js').Rec} */ (asItWas ? ruled : stepEnd(/** @type {import('./backsFeed.js').Rec} */ (bare), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed));
   // EVERYBODY IN THEIR PLACE (the owner's word of 2026-12-24): the ranks, the ties that lean on them and the unity of the powers, by one function
   /** @type {LeftLine[]} what a conflict that ended in peace leaves for the maker (peaceEnds.js) */
   const atPeace = [];
-  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (crisisCastsAnew(settlement, houseLinesAnew(stood, powerCardsAnew(stood, powerTiesAnew(stood, placesAnew(bareThen, ended, { own: wordedTiesOf(row), ownQuarrels: wordedQuarrelsOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word), left: atPeace }), wordedPowerTiesOf(row, renamed)))), word, renamed));
+  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (linesToday(stood, crisisCastsAnew(settlement, houseLinesAnew(stood, powerCardsAnew(stood, powerTiesAnew(stood, placesAnew(bareThen, ended, { own: wordedTiesOf(row), ownQuarrels: wordedQuarrelsOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word), left: atPeace }), wordedPowerTiesOf(row, renamed)))), word, renamed), { change: /** @type {any} */ (change) }));
   // R119 (the owner, 17:01 UTC on 2026-12-22): a name that moved is followed by every word that links to it, the maker's own and the history's
   const followed = wordsFollowInRecord(settlement, settled);
   const goneLines = gonePowerLines(ruled, ended);
@@ -205,3 +205,5 @@ import { powerCardsAnew } from './powerCards.js'; // every power's card says whe
 import { houseLinesAnew } from './houseLinesAnew.js'; // an institution's description says what is so today; at the end, so no cited line moves
 import { crisisCastsAnew } from './crisisCastsAnew.js'; // whoever a standing crisis touches is who stands there today; at the end, so no cited line moves
 import { powerTiesAnew, wordedPowerTiesOf } from './powerTiesAnew.js'; // the ties between the powers, the word for stability and the recent conflict are today's; at the end, so no cited line moves
+import { linesToday } from './linesToday.js'; // what a birth asks once of a person's lines and a trouble's is asked again; at the end, so no cited line moves
+import { standingBefore } from './standingBefore.js'; // what a place was before a crisis; at the end, so no cited line moves

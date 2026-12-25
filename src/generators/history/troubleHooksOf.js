@@ -95,6 +95,23 @@ export function settleTroubleHooksToRecord(settlement) {
   if (next.some((tension, i) => tension !== tensions[i])) settlement.history = { ...settlement.history, currentTensions: next };
 }
 
+/**
+ * A TROUBLE'S HOOKS AS THE SETTLEMENT STANDS (round 2, class 3): each kept line is asked its own row; one that is refused gives way to the next line of
+ * its pool in the pool's own order, and the others stay. The lines there were first (`was`) are said again once every one of them holds.
+ * @param {unknown} kind the tension's type @param {unknown} hooks the lines as stored @param {string[] | null} was @param {() => object} facts @param {unknown} townSeed
+ * @returns {string[] | null} null where nothing is refused and nothing comes back, or where a line is no row of the pool
+ */
+export function troubleHooksToday(kind, hooks, was, facts, townSeed) {
+  const pool = troubleHookPool(kind);
+  if (!pool || !Array.isArray(hooks) || !hooks.length) return null;
+  const holds = (/** @type {unknown} */ line) => { const row = pool.find((r) => r.text === line); return !!row && declarationAdmits(declarationOf(row), facts()).admitted; };
+  if (was?.every(holds)) return was;
+  if (hooks.some((line) => !pool.some((r) => r.text === line)) || hooks.every(holds)) return null;
+  const keyOf = (/** @type {{ text: string }} */ line) => mix32(fnv1a32(`${townSeed ?? ''}::trouble::${kind}::hook::${line.text}`));
+  const free = [...pool].sort((a, b) => keyOf(b) - keyOf(a)).map((r) => r.text).filter((line) => !hooks.includes(line) && holds(line));
+  return hooks.flatMap((line) => (holds(line) ? [line] : free.splice(0, 1)));
+}
+
 // ─── W2-FIX-DATA-3 item 6 (2026-11-13; the chair's ruling on the carried red): A TIMELINE HOOK IS NOTED BY ITS OWN ROW ──
 // `drawDeclared` notes a line by its index in the domain it is handed (`drawDeclared.js :: lineIdOf`), and
 // `resolveTimelineHook`'s domain LEADS with the drawn row, so every timeline hook was noted as line 0: the repetition

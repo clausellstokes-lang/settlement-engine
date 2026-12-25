@@ -25,7 +25,7 @@ import {
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
 import { GOAL_SECRET_REFUSAL_ROWS } from '../../data/people/goalSecretRefusals.js';
 import { traitWords } from '../../data/people/traitWords.js';
-import { TITLE_LINE_DECLARATIONS, TITLE_SECRET_INSTEAD, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
+import { TITLE_LINE_DECLARATIONS, TITLE_LINE_TWINS, TITLE_PRESENTATIONS, TITLE_SECRET_INSTEAD, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
 import { hasCustomers, holdsPost, isOfWork, leastYearsOf, makesThings, sellsWares, servesOffice, workKnown, yearsBetween } from '../../data/people/workOf.js';
 import { LINES_SAID_BEFORE } from '../../data/people/linesSaidBefore.js';
 import { boundReflexives, heldCardLine } from '../../data/people/personMention.js';
@@ -64,6 +64,10 @@ function readersOf(s) {
   const rules = (/** @type {Rec} */ c) => rulerTitleOn(s, c) !== null || (governing !== '' && memberships(c).some((m) => m.power === governing && m.rank === 1));
   return {
     rules,
+    /** a line its maker chose on the person's page, by its kind (townEdit/linesToday.js) */
+    chose: (/** @type {Rec} */ c, /** @type {string} */ kind) => list(s.townPlaces?.chosen).some((x) => x.part === kind && x.id === String(c?.id)),
+    /** holds the seat in their own right, and serves nobody in it */
+    ownsTheSeat: (/** @type {Rec} */ c) => s.powerStructure?.seat?.way === 'crown' && rules(c),
     /** came so lately that their card says "not long ago" */
     isNew: (/** @type {Rec} */ c) => { const y = came(c); return y !== null && y <= 2; },
     /** has been here for so many years, as far as the record says */
@@ -266,7 +270,7 @@ function hooksThatFit(s, stored, f, facts) {
     if (!Array.isArray(card.plotHooks)) return card;
     let moved = false;
     const hooks = card.plotHooks.map((/** @type {unknown} */ hook) => {
-      if (typeof hook !== 'string' || hookFits(hook, card, f) || isMakersWords(s, hook) || isEdited(/** @type {never} */ (card), 'plotHooks')) return hook;
+      if (typeof hook !== 'string' || (hookFits(hook, card, f) && stillBorne('hook', hook, card, f, facts)) || isMakersWords(s, hook) || isEdited(/** @type {never} */ (card), 'plotHooks')) return hook;
       const home = String(HOOK_HOME.get(hook));
       const at = homes[home].findIndex((l) => lineText(l) === hook);
       for (const pool of new Set([Object.hasOwn(homes, card.category) ? card.category : 'other', 'other'])) {
@@ -331,9 +335,9 @@ function secretsThatFit(s, stored, f, facts) {
     const what = heldCardLine(text(card.secret?.what)); // as its list has it: a final card says "herself" where the list says "themselves"
     if (!what || isMakersWords(s, card.secret.what) || isEdited(/** @type {never} */ (card), 'secret')) return card;
     const title = text(card.title);
-    const trade = TITLE_SECRETS[/** @type {keyof typeof TITLE_SECRETS} */ (title)] || [];
+    const trade = TITLE_SECRETS[/** @type {keyof typeof TITLE_SECRETS} */ (title)] || TITLE_SECRETS[/** @type {keyof typeof TITLE_SECRETS} */ (text(card.institution?.title))] || [];
     const tradeAt = trade.findIndex((/** @type {any} */ r) => r.secret === what);
-    const refusedByTown = tradeAt >= 0 && LINES_SAID_BEFORE.newlyDeclared.includes(trade[tradeAt].secret) && !declared(/** @type {Record<string, any>} */ (TITLE_LINE_DECLARATIONS.secret)[trade[tradeAt].secret], facts);
+    const refusedByTown = !stillBorne('secret', what, card, f, facts);
     if (TRADE_NEWS.test(what)) {
       const power = f.tradePower(card);
       const own = power ? `Sold commercial information that ${powerNameWithArticle(power)} ${powerVerb(power, 'considers', 'consider')} confidential to a foreign merchant house, to cover an interest payment` : '';
@@ -353,7 +357,7 @@ function secretsThatFit(s, stored, f, facts) {
     const next = chain.find((row) => row.secret !== what && !held.has(row.secret) && !/[{}]/.test(`${row.secret}${row.stakes}`) && !/thieves|guild/i.test(`${row.secret} ${row.stakes}`)
       && secretFits(row.secret, card, f) && !TRADE_NEWS.test(row.secret) && (!VENAL.has(row.secret) || VENAL.has(what)) && !denied.some((re) => re.test(row.secret))
       && kindOf({ what: row.secret, stakes: row.stakes }) === was && declared(TITLE_LINE_DECLARATIONS.secret[/** @type {never} */ (row.secret)], facts)
-      && (!row.direction || row.needs) && !row.twinOf && admits(row, facts, { npc: cards.indexOf(card) }));
+      && (!row.direction || row.needs) && !row.twinOf && admits(row, facts, { npc: cards.indexOf(card) }) && stillBorne('secret', row.secret, card, f, facts));
     if (!next) return card;
     held.add(next.secret);
     return boundReflexives({ ...card, secret: { ...card.secret, what: next.secret, stakes: next.stakes } });
@@ -374,7 +378,7 @@ function looksThatFit(card, features) {
 }
 
 /** The first looks a person may have by their kind of work, each with its kind and its manner (`npcData.js :: NPC_PLOT_HOOKS`). */
-const FIRST_LOOKS = Object.entries(NPC_PLOT_HOOKS).flatMap(([kind, rows]) => rows.map((r) => ({ kind, manner: r.disposition, line: r.impression })));
+const FIRST_LOOKS = Object.entries(NPC_PLOT_HOOKS).flatMap(([kind, rows]) => rows.map((r) => ({ kind, manner: r.disposition, line: r.impression, row: r })));
 /** Those that are said of a kind of work, and so of nobody else: an office, a trade, people who deal with strangers, a crime. */
 const LOOKS_OF_A_WORK = /their office suggests|good for business|doing sums|as their work requires|deal with strangers all day|not to be noticed|what they want for it|where you're from|^Looks much like everybody/;
 /**
@@ -462,7 +466,7 @@ export function peopleLinesThatFit(settlement, options = {}) {
   const { ties, said } = tiesThatFit(s, f, facts, narrated);
   const features = new Set(s.npcs.map((/** @type {Rec} */ c) => text(c?.physical?.feature)));
   const whole = s.npcs.every((/** @type {unknown} */ c) => c && typeof c === 'object');
-  const npcs = whole ? looksInTurn(s, hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(s, looksThatFit(c, features), f))) : s.npcs;
+  const npcs = whole ? looksInTurn(s, waysStillBorne(s, hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(s, looksThatFit(c, features), f)), f, facts)) : s.npcs;
   const peopleMoved = npcs.some((/** @type {Rec} */ c, /** @type {number} */ i) => c !== s.npcs[i]);
   /** @type {any} */ let out = s;
   if (peopleMoved || ties !== s.relationships) {
@@ -524,4 +528,57 @@ export function withPeopleShown(settlement, options = {}) {
   MEMO.set(settlement, { told, out });
   if (out !== settlement) MEMO.set(/** @type {object} */ (/** @type {unknown} */ (out)), { told, out });
   return out;
+}
+
+// ── ASKED AGAIN AFTER A CHANGE (round 2, the lane "after", classes 3 and 4) ─────────────────────────────────────────────────────
+/** The rows of the lists by their line: a hook, a secret, a first look. @type {Readonly<Record<string, Map<string, any>>>} */
+const ROWS = Object.freeze({
+  hook: new Map(Object.values(NPC_FACTION_LOYALTY).flatMap((lines) => /** @type {ReadonlyArray<any>} */ (lines).map((l) => /** @type {[string, any]} */ ([String(lineText(l)), l])))),
+  secret: new Map([...Object.entries(TITLE_LINE_DECLARATIONS.secret), ...SECRET_LISTS.flat().filter((r) => typeof r?.secret === 'string').map((r) => /** @type {[string, any]} */ ([r.secret, r]))]),
+  way: new Map([...FIRST_LOOKS.map((r) => /** @type {[string, any]} */ ([r.line, r.row])), ...Object.entries(TITLE_LINE_DECLARATIONS.presentation)]),
+});
+/** A row's second saying, or none. @param {Rec} r @returns {any} */
+const twinOf = (r) => TITLE_LINE_TWINS.presentation[/** @type {never} */ (r.impression)];
+/** What is said of one who serves the seat, and is false of one who owns it (class 4). */
+const OF_A_SERVANT = new Set([...(TITLE_SECRETS['the steward'] || []).map((r) => r.secret), 'Busy and short with anyone who is not a tenant or a master.']);
+
+/**
+ * Whether the settlement as it stands still bears a line by its own row's declaration, which a birth asked when it dealt it. A birth lets no
+ * refused line through; a crisis laid, a road cut or another seat may make one false afterwards.
+ * @param {'hook' | 'secret' | 'way'} kind @param {string} line as its list has it @param {Rec} card @param {Facts} f @param {() => any} facts @returns {boolean}
+ */
+function stillBorne(kind, line, card, f, facts) {
+  if (f.chose(card, kind)) return true;
+  if (kind !== 'hook' && OF_A_SERVANT.has(line) && f.ownsTheSeat(card)) return false;
+  const row = ROWS[kind].get(line);
+  if (!row || (!row.needs?.length && !row.excludes?.length)) return true;
+  return declarationAdmits(declarationOf({ needs: row.needs || [], excludes: row.excludes || [] }), facts(), { ctx: { npc: card } }).admitted;
+}
+
+/**
+ * Each person's way of dealing, borne by the settlement as it stands; else the next of their trade's own that is, from its place on, else the next
+ * first look of the same manner. A line with a second saying for a settlement that refuses the first is said the way that is true now.
+ * @param {Rec} s @param {Rec[]} cards @param {Facts} f @param {() => any} facts @returns {Rec[]}
+ */
+function waysStillBorne(s, cards, f, facts) {
+  const deals = new Set(cards.map((c) => heldCardLine(text(c.presentation?.behaviour))).filter(Boolean));
+  const next = cards.map((card) => {
+    const [look, deal] = [heldCardLine(text(card.presentation?.impression)), heldCardLine(text(card.presentation?.behaviour))];
+    if (!look || isMakersWords(s, card.presentation.impression) || isMakersWords(s, card.presentation.behaviour) || isEdited(/** @type {never} */ (card), 'presentation')) return card;
+    const rows = Object.values(TITLE_PRESENTATIONS).find((all) => all.some((r) => r.impression === look && [r.behaviour, twinOf(r)?.behaviour].includes(deal))) || [];
+    /** @type {(r: Rec) => string} */ const saidNow = (r) => { const twin = twinOf(r); return twin && !declared(twin, facts) ? twin.behaviour : r.behaviour; };
+    const at = rows.findIndex((r) => r.impression === look);
+    if (stillBorne('way', look, card, f, facts)) {
+      const now = at < 0 ? deal : saidNow(rows[at]);
+      return now === deal ? card : boundReflexives({ ...card, presentation: { ...card.presentation, behaviour: now } });
+    }
+    const after = rows.map((_, k) => rows[(at + 1 + k) % rows.length]).filter((r) => r.impression !== look && stillBorne('way', r.impression, card, f, facts));
+    const row = after.find((r) => !deals.has(saidNow(r))) ?? after[0];
+    if (row) { deals.add(saidNow(row)); return boundReflexives({ ...card, presentation: { ...card.presentation, ...row, behaviour: saidNow(row) } }); }
+    const from = FIRST_LOOKS.findIndex((r) => r.line === look);
+    const mine = FIRST_LOOKS[from];
+    const other = mine && [...FIRST_LOOKS.slice(from + 1), ...FIRST_LOOKS.slice(0, from)].find((r) => r.kind === mine.kind && r.manner === mine.manner && stillBorne('way', r.line, card, f, facts));
+    return other ? boundReflexives({ ...card, presentation: { ...card.presentation, impression: other.line } }) : card;
+  });
+  return next.some((c, i) => c !== cards[i]) ? next : cards;
 }

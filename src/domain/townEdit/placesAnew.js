@@ -260,6 +260,7 @@ export function withPlaceLines(stored, ended, placed, lines) {
     const next = now.get(name);
     for (const field of next ? new Set([...Object.keys(f), ...Object.keys(next)]) : []) if (!FIGURES.includes(field) && !same(f[field], next?.[field])) change({ kind: 'power', name }, field, 'people_of_power');
   }
+  if (ended.history !== placed.history && !same(ended.history, placed.history)) change({ kind: 'part', name: 'history' }, 'currentTensions', 'people_of_power');
   if (!same(stored.townPlaces, placed.townPlaces)) change({ kind: 'part', name: 'townPlaces' }, null, 'people_of_power');
   houseLines(ended, placed).forEach((l) => change(l.thing, String(l.field), String(l.cause)));
   castLines(ended, placed).forEach(tell);

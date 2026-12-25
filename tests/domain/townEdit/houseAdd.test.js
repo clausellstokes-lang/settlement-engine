@@ -70,12 +70,13 @@ describe('add-institution (H1)', () => {
       const before = t.save.settlement;
       const after = t.result.town.settlement;
       const added = new Set(t.result.delta.filter((l) => l.op === 'add' && l.thing.kind === 'person').map((l) => l.thing.id));
+      // round 2: a place in the order, a limit and a want the settlement gives no more are dealt again (linesToday.js); the delta names each
       // RE-AIMED 2026-12-24 (RANKS B, C): the newcomer may move another's place, and a tie that leaned on it follows; the delta names each
       const named = new Set(t.result.delta.filter((l) => l.op === 'change' && ['person', 'tie'].includes(l.thing.kind)).map((l) => l.thing.id));
       const others = (rows) => rows.filter((x) => !added.has(x.id) && !named.has(x.id));
       expect(others(after.npcs), t.label).toEqual(others(before.npcs));
       expect(after.npcs.filter((p) => !added.has(p.id)).map((p) => p.id), t.label).toEqual(before.npcs.map((p) => p.id));
-      for (const p of after.npcs.filter((x) => named.has(x.id))) expect(t.result.delta.filter((l) => l.thing.id === p.id).map((l) => l.field).filter((f) => !['memberships', 'importance', 'structuralRank', 'goal'].includes(f)), `${t.label} ${p.name}`).toEqual([]);
+      for (const p of after.npcs.filter((x) => named.has(x.id))) expect(t.result.delta.filter((l) => l.thing.id === p.id).map((l) => l.field).filter((f) => !['memberships', 'importance', 'structuralRank', 'goal', 'structuralPosition', 'activeConstraint', 'settlementCondition'].includes(f)), `${t.label} ${p.name}`).toEqual([]);
       expect(others(after.relationships.slice(0, before.relationships.length)), t.label).toEqual(others(before.relationships));
     }
   });

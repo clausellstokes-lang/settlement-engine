@@ -291,6 +291,11 @@ export const ORIGIN_ARMS = Object.freeze(Object.keys(ORIGIN_POOLS));
 /** The sizes a "living from other people's journeys" is not said of. */
 const TRAVELLER_LIVING_REFUSED_TIERS = new Set(['city', 'metropolis']);
 
+/** The houses that boats land at: a landing, a ferry, a boat house or docks. */
+const LANDING_HOUSE = /\b(?:landing|ferry|boatyard|boat house|shipyard|barge|docks?|wharf|wharves|harbour)\b/i;
+/** Whether one of the settlement's houses is such a one. @param {ReadonlyArray<unknown> | null | undefined} houses */
+export const hasLandingAmong = (houses) => (Array.isArray(houses) ? houses : []).some((h) => { const house = /** @type {{ name?: unknown, status?: unknown } | null} */ (h); return LANDING_HOUSE.test(String(house?.name ?? '')) && !/airship/i.test(String(house?.name)) && house?.status !== 'ruined'; });
+
 /** @param {{ siege?: boolean }} state */
 const noSiege = (state) => state.siege !== true;
 /** Trade told as flowing in now: said neither under a siege nor in an outbreak, when travellers are turned back. @param {{ siege?: boolean, plague?: boolean }} state */
@@ -320,7 +325,7 @@ export const ORIGIN_DECLARED = Object.freeze({
  *   - "A living from other people's journeys, in stabling and meals" needs a house that serves
  *     travellers (an inn or a tavern: the vocabulary's `tavern` atom, read by the caller), and is not
  *     said of a city or a metropolis, whose living is not other people's journeys.
- * @type {Readonly<Record<string, Readonly<Record<number, (state: { siege?: boolean, plague?: boolean, tier?: string|null, hasTravellerHouse?: boolean }) => boolean>>>>}
+ * @type {Readonly<Record<string, Readonly<Record<number, (state: { siege?: boolean, plague?: boolean, tier?: string|null, hasTravellerHouse?: boolean, hasLanding?: boolean }) => boolean>>>>}
  */
 export const ORIGIN_ROW_ADMITS = Object.freeze({
   road: Object.freeze({
@@ -333,7 +338,8 @@ export const ORIGIN_ROW_ADMITS = Object.freeze({
   crossroads: Object.freeze({ 0: openRoad, 1: openRoad, 2: noSiege }),
   // BAR2-PLACES (PL2's class; the brief's siege law): the river rows that say the water carries trade now are refused
   // under a siege, as the road's and the crossroads' are; rows 0, 2 and 3 stay admitted, so no state is left mute.
-  river: Object.freeze({ 1: noSiege, 4: noSiege }),
+  // round 2 (class 8): that the water does the hauling, and that it carries what the fields give, asks a house that boats use
+  river: Object.freeze({ 1: (state) => noSiege(state) && state.hasLanding !== false, 4: (state) => noSiege(state) && state.hasLanding !== false }),
   // the port's rows that say boats, barges or cargo come in now: each arm keeps two rows or more under a siege
   'port.generic': Object.freeze({ 2: noSiege, 3: noSiege, 4: noSiege }),
   'port.riverside': Object.freeze({ 0: noSiege, 4: noSiege }),
@@ -346,7 +352,7 @@ export const ORIGIN_ROW_ADMITS = Object.freeze({
  * @param {string} arm
  * @param {readonly string[]} pool
  * @param {number} at the hash's pick
- * @param {{ siege?: boolean, plague?: boolean, tier?: string|null, hasTravellerHouse?: boolean }} state
+ * @param {{ siege?: boolean, plague?: boolean, tier?: string|null, hasTravellerHouse?: boolean, hasLanding?: boolean }} state
  * @returns {number}
  */
 const admittedIndex = (arm, pool, at, state) => {
@@ -424,7 +430,7 @@ export const originVariantKey = ({ seed, arm, terrainType = null, hasFoodDeficit
  *
  * @param {{ route?: string, terrainType?: string|null, hasFoodDeficit?: boolean, hasDocks?: boolean,
  *           supportChannels?: string, specialResources?: readonly string[]|null,
- *           seed?: string|null, siege?: boolean, plague?: boolean, tier?: string|null, hasTravellerHouse?: boolean,
+ *           seed?: string|null, siege?: boolean, plague?: boolean, tier?: string|null, hasTravellerHouse?: boolean, hasLanding?: boolean,
  *           hasFoodImport?: boolean, isolationSupport?: { paths?: ReadonlyArray<{ type?: string }> } | null }} state
  * @returns {string}
  */

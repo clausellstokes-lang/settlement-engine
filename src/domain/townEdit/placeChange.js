@@ -18,11 +18,12 @@
  *   4. calls a power that goes by another name at the new size (the Manor, the Gentry, the Nobility; the Elders, the Officials) by that
  *      name, through the whole record: it is the same power, so its people, its ties, its words and its rule stay with it. One its maker
  *      named goes by that name at every size (makersNames.js).
+ *   5. marks the houses that stand in a place too small for them as their maker's choice (`keptAtSize`).
  * WHAT STAYS: the institutions, the people, the crises and the past, row for row. Listed by code: part `history` `history_held`; a
  * power no person is a member of, a membership whose power is gone (houseLines.js :: powersLeft).
  */
 import { sameJson } from '../../kernel/sameJson.js';
-import { holdsCustomContent, dealTroubleHooks, SETTLED_KEYS, takeUnits, WORKED_PARTS, workTown } from './houseWorking.js';
+import { holdsCustomContent, SETTLED_KEYS, takeUnits, WORKED_PARTS, workTown } from './houseWorking.js';
 import { powersLeft } from './houseLines.js';
 import { getEditedPaths } from '../userEdits.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
@@ -32,6 +33,8 @@ import { housesToldForSize } from './houseKept.js';
 import { tensionsOfToday } from './crisisTensions.js';
 import { CHANGE_PLACE, CHANGE_RESOURCE, PLACE_FIELDS, placeFault, placeOf, resourceFault, resourceStateOf } from './placeFit.js';
 import { asAtFirst, linesBetween, PLACE_WAS, withTheWayBack } from './firstPlace.js';
+import { INSTITUTION_TIERS } from '../../data/institutionalCatalog.js';
+import { institutionSizes } from './institutionSizes.js';
 import { tellAtItsSize } from './placeWords.js';
 import { SETTINGS_HOMES, writePlace, writeResource } from './placeSettings.js';
 
@@ -50,6 +53,25 @@ const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type 
 /** @param {unknown} v @returns {Rec[]} */
 const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
 
+/** @param {string} size */
+const rankOf = (size) => INSTITUTION_TIERS.indexOf(/** @type {typeof INSTITUTION_TIERS[number]} */ (size));
+
+/**
+ * THE HOUSES A MAKER KEEPS IN A PLACE TOO SMALL FOR THEM STAND BY THEIR CHOICE (round 2, class 9): marked as one forced at Create above its size is
+ * (`outOfTier`, `nativeTier`: the check then says it as a choice and Outlook prints it), and unmarked where the place is large enough again. One that
+ * stood above its size before the change is as it was; what a maker forced or added keeps its own mark.
+ * @param {Rec[]} houses @param {string} was the size @param {string} now @returns {Rec[]}
+ */
+function keptAtSize(houses, was, now) {
+  if (was === now) return houses;
+  return houses.map((house) => {
+    const { smallest = null } = institutionSizes(String(house.name)) ?? {};
+    if (!smallest || house.forcedByToggle === true || house.isCustom) return house;
+    if (house.outOfTier === true && rankOf(String(house.nativeTier)) <= rankOf(now)) { const { outOfTier: _mark, nativeTier: _size, ...stands } = house; return stands; }
+    return !house.outOfTier && rankOf(smallest) > rankOf(now) && rankOf(smallest) <= rankOf(was) ? { ...house, outOfTier: true, nativeTier: smallest } : house;
+  });
+}
+
 /** What the maker changed, and what followed of it. */
 const SETTLED = new Set(['tier', 'population', ...SETTINGS_HOMES]);
 /** The door's lines of the change. @param {Rec} before @param {Rec} after @returns {DeltaLine[]} */
@@ -61,14 +83,6 @@ function makersOwnStay(before, settlement) {
     const [part] = path.split('.');
     if (Object.hasOwn(before, part) && PLACE_PARTS.includes(part) && !sameJson(before[part], settlement[part])) settlement[part] = before[part];
   }
-}
-
-/** A trouble that holds a line the place no longer bears out ("a boat has come in") is dealt again by the forge's own order; the maker's own stay. @param {Rec} settlement */
-function hooksDealtAgain(settlement) {
-  const was = list(rec(settlement.history).currentTensions);
-  dealTroubleHooks(settlement);
-  const own = (/** @type {Rec} */ t) => getEditedPaths(t).some((path) => path.startsWith('plotHooks'));
-  if (was.some(own)) settlement.history = { ...settlement.history, currentTensions: list(rec(settlement.history).currentTensions).map((t, i) => (own(was[i]) ? was[i] : t)) };
 }
 
 /**
@@ -89,14 +103,15 @@ function workedOver(settlement, saved, write) {
   const roster = Array.isArray(settlement.institutions) ? settlement.institutions : [];
   const opts = { holdSeat: heldSeatOf(settlement), reads: PLACE_READS };
   const first = workTown(settlement, roster, opts);
-  const second = workTown(changed, roster, opts);
+  const kept = keptAtSize(list(roster), String(settlement.tier), String(changed.tier ?? settlement.tier));
+  const second = workTown(changed, kept, opts);
   const { parts } = takeUnits(settlement, first, second, first, PLACE_PARTS);
 
   const before = structuredClone(settlement);
   for (const [part, value] of Object.entries(parts)) settlement[part] = value;
   for (const key of ['tier', 'population', ...SETTINGS_HOMES]) if (Object.hasOwn(changed, key)) settlement[key] = changed[key];
   for (const key of SETTLED_KEYS) if (!sameJson(rec(first.config)[key], rec(second.config)[key])) settlement.config = { ...settlement.config, [key]: rec(second.config)[key] };
-  settlement.institutions = list(settlement.institutions).map((inst) => {
+  settlement.institutions = kept.map((inst) => {
     const [a, b] = [first, second].map((w) => list(w.institutions).find((i) => i.name === inst.name)?.desc);
     if (a === undefined || b === undefined || sameJson(a, b) || sameJson(inst.desc, b)) return inst;
     return { ...inst, desc: b };
@@ -104,7 +119,6 @@ function workedOver(settlement, saved, write) {
   const troubles = [true, false].map((add) => tensionsOfToday(settlement, first, second, '', add));
   tellAtItsSize(settlement, before.tier);
   housesToldForSize(before, settlement);
-  hooksDealtAgain(settlement);
   makersOwnStay(before, settlement);
   const renamed = calledOtherwiseAt(settlement, settlement.tier);
   for (const [name, now] of renamed) applyFactionRenameToSettlement(settlement, name, now);

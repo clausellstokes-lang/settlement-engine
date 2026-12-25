@@ -2,6 +2,7 @@ import { followsTold, saidOnce } from './followsTold.js';
 import { toldOf } from './WhatChanges.jsx';
 import { FIELDS_APART } from '../../copy/townPages.js';
 import { pagesSaying } from './heldNames.js';
+import { withPeopleShown } from '../../domain/people/linesThatFit.js';
 
 /**
  * townPages/toldWhole.js: THE WHOLE OF "WHAT CHANGES", FOR EVERY PAGE THAT HAS IT (WHAT CHANGES, 2026-12-25): what comes and goes, by the door's own lines (WhatChanges.jsx ::
@@ -16,7 +17,8 @@ import { pagesSaying } from './heldNames.js';
  * @returns {import('./WhatChanges.jsx').Told}
  */
 export function toldWhole(steps, isPressed, before, after, summarize, { altogether = false, things = false, stood = before, ...how } = {}) {
-  const follows = followsTold(stood, after, how);
+  // the people as their cards print them: a hook, a secret or a way of dealing the settlement bears no more is said otherwise there (people/linesThatFit.js)
+  const follows = followsTold(withPeopleShown(stood), withPeopleShown(after), how);
   const names = (/** @type {any} */ town) => new Map((Array.isArray(town?.npcs) ? town.npcs : []).map((/** @type {any} */ p) => [String(p?.id), p?.name]));
   const [was, now] = [names(before), names(after)];
   const renamed = [...now].some(([id, name]) => was.has(id) && was.get(id) !== name);

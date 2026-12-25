@@ -362,7 +362,9 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // the first failure, FAMINE_MONTHS_RUN months, by the world pulse's own monthly drawdown
   // (famineStoresLeft). What is printed is what is in hand. Zero draws; outside a famine the full
   // granary (storageMonthsFull) is untouched.
-  const storageMonths = stressFamine
+  // A town worked again whose famine already ran holds what its record says is left (`_storesHeld`, options.held): only a famine that begins is
+  // drawn for its year.
+  const storageMonths = stressFamine && Number.isFinite(config._storesHeld) ? config._storesHeld : stressFamine
     ? Math.max(SMALLEST_ONE_DECIMAL_MONTHS, Math.round(famineStoresLeft(storageMonthsFull, deficitPct, FAMINE_MONTHS_RUN) * 10) / 10)
     : storageMonthsFull;
 
