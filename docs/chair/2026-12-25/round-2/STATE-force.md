@@ -1,6 +1,6 @@
 # Round 2, force: STATE
 
-Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-2026-12-25 at c316e8af, lane/slips-power-2026-12-25 at d84c1be1 (each its last commit when this was written) and, through them, the join as they had it. The join's own later commits (r1-ties, r1-wealth, slips-place, slips-economy) are not in: they meet this lane in npcData.js, economicsCrisisMarks.js, linesSaidAnew.js, npcInteriorityRead.js, threatAssessment.js, tradeListDisplay.js, linesThatFit.js and generateSettlementPipeline.js. Keep the meaning of both sides there. The list is force.md beside this file.
+Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: the last commits of lane/slips-defence-2026-12-25 (0b3d1abc) and lane/slips-power-2026-12-25 (fd6e05d8), both at their END, and through them the join as they had it. The join has gone on since; it meets this lane in npcData.js, linesSaidAnew.js, npcInteriorityRead.js and linesThatFit.js. Keep the meaning of both sides there. The list is force.md beside this file.
 
 ## What stands
 
@@ -45,9 +45,8 @@ galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRo
 
 ## The built site
 
-The start commit does not boot: two chunks wait for each other (engine-shared-lazy and coherence-lazy), and scripts/boot-smoke.mjs stops there. vite.config.js now pins src/domain/display/standsToday.js,
-src/domain/display/moodOfPlace.js and src/domain/seat/ownLineHolds.js to the lazy side, beside the leaves already named there, and the rank of the crises is data (src/data/stressPriority.js). The build
-passes, the smoke passes with every chunk begun, and vendorPdfLazy and engineChunkLazy are green over the built pages. Those three files are other lanes' work; not a word of them is changed here.
+The start commit does not boot: two chunks wait for each other (engine-shared-lazy and coherence-lazy). The lanes that own the leaves have pinned them in vite.config.js, and this lane's own pins came out
+again. What stays of this lane there: the rank of the crises is data (src/data/stressPriority.js), and its rule names that path. The build passes and the smoke passes with every chunk begun.
 
 ## How to run the proof again
 
@@ -57,7 +56,7 @@ npx vite build, then node scripts/boot-smoke.mjs --dist dist
 
 No draw moves: births made with this lane's lines in the generators and without them are the same to the letter, but for the cured words and the card of military contracts that rested on a hireling hall.
 
-What was run where: the wide list of tests that name a touched file ran before the last merge with slips-defence and slips-power. After it ran the coherence and townEdit tests, the fence of the spies
+What was run where: the wide list of tests that name a touched file ran before the last two merges with slips-defence and slips-power. After the last ran the coherence and townEdit tests, the fence of the spies
 (its number has not moved), this lane's own tests, every test of the first list that had been red, types, strict types, lint, the build and the smoke.
 
 ## Lines changed in files that another lane holds
