@@ -431,7 +431,7 @@ export function InstitutionsTab({ _config, search }) {
   const related = useMemo(() => { const here = new Set(pool.map((i) => institutionAnchor(i.name))); return find.related.filter((e) => here.has(e.id)).map((e) => ({ ...e, text: institutionLine(e.id) })); }, [pool, find]);
   // A catalog-load failure (no data AND nothing was searched) is a real error,
   // not an empty result — surface it as such with a reload affordance (P10).
-  // The classes in the catalog's order, each with its rows (the sample's index and headings).
+  // The classes from A to Z, each with its rows (the sample's index and headings); under a search the best match's class first.
   const classes = useMemo(() => {
     const by = new Map();
     for (const inst of shown) {
@@ -439,8 +439,9 @@ export function InstitutionsTab({ _config, search }) {
       if (!by.has(word)) by.set(word, []);
       by.get(word).push(inst);
     }
-    return orderByName([...by.entries()], ([word]) => printedGroupingOf(word)).map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
-  }, [shown]);
+    const kept = [...by.entries()]; // under a search the class that holds the best match stands first, as its rows do (the owner's word of 2026-12-25: "sorted appropriately by relevance")
+    return (find.on ? kept : orderByName(kept, ([word]) => printedGroupingOf(word))).map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
+  }, [shown, find.on]);
   // The index's count beside each class is the number of rows the page prints under that heading now
   // (the chair's ruling, 2026-12-08): at rest the class's whole count; under a search the rows the
   // search keeps in that class, so the counts add up to the count line's figure.
