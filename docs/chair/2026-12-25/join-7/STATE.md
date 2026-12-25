@@ -43,8 +43,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 - i. scripts/ops/migrationRehearsalCore.mjs has 267's own wave.
 - c. The Account's line is the chair's; "import data", "backup" and "json" lead to the Privacy page's part on a copy, no longer to the Account.
 - f. "Designer mode": the search held it as a typed word; it has "builder" and "builder mode" in its place.
-- docs/BRAND_AND_STYLE.md: its table of measures said the two old sheets; it says the one paper now. The paragraph under "Widths" is written anew, for
-  the chair's reading. The line "To be filled" on where a settlement's paper ends stands until chair-cures is in.
+- docs/BRAND_AND_STYLE.md and its test stand as the guidelines lane left them (the chair's word): the guide is set right in lane/guide-2026-12-25.
 
 ## The proof of the first half
 
@@ -67,6 +66,9 @@ The lanes of point 15 as each ends: economics-true, conflict-people, trait-choic
 
 ## What is red and why
 
+- tests/docs/brandAndStyle.test.js, "quotes rules that stand in the files it names": 14 rows of the style guide still tell the two old sheets, the fixed sizes,
+  the arrows of the old corner and the old column of a choice. Expected until lane/guide-2026-12-25 is in.
+- e2e/saved-on-create.spec.js, "saved: the page stands in the draft's place", moves 23 px on some settlements, over the start commit too. Written down, not chased.
 - The reds that stood before are in docs/chair/2026-12-25/guidelines/OLD_REDS.txt. Beside them, red at e604dbd5d4 too:
   tests/design/organicHousesTowns (2), organicPeopleTowns (2), organicSamples (1), the sample settlements the chair renews at the end.
 - A wider run, 688 files that name a file two lanes changed, in ten parts: three are read. What it found is cured (the search in the table of doors) or was
@@ -75,19 +77,22 @@ The lanes of point 15 as each ends: economics-true, conflict-people, trait-choic
 
 ## For the chair
 
+- leaving-create is in at 4e37297fda and wide-dossier at dd12a60da0, both before your word to wait. The later head of each is taken when it comes.
+- namesTold: a longer name that still stands is not the removed one's (src/domain/townEdit/namesStanding.js). It was done before your word that WHAT CHANGES
+  does it; where their second part meets it, theirs stands.
 - src/domain/townEdit/houseWorking.js asks generators/economy/goodsAtSeam.js (import-cut): a new edge from domain to generators, written into the list of
   tests/build/domainGeneratorsBoundary.test.js with its reason, as the lists before it were. That list is to shrink; strike it if you see another way.
 - The page /search lists the site's pages in two columns at a desk, as its lane built it.
 
 ## Places where two lanes said the same thing in different words
 
-1. The button of the Privacy page's row "Jump to" for the part account renamed "A copy of your data, and deleting it". wide-text: "Exporting and deleting",
-   which is no longer true. It reads "Copy or delete" until you choose (three words at the most is the row's rule).
+1. The button of the Privacy page's row "Jump to" for the part account renamed "A copy of your data, and deleting it". wide-text: "Exporting and deleting";
+   it reads "Copying and deleting", the chair's words.
 2. The Guide, "Data and privacy" (account) and its lasting id (site-search): account's words stand.
 
 ## Sentences proposed to the chair
 
-1. "Copy or delete", the button named above.
+None.
 
 ## A slip, for the chair
 

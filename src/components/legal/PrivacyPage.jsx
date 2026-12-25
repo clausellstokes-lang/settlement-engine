@@ -302,7 +302,7 @@ export default function PrivacyPage() {
         ]} />
       </LegalSection>
 
-      <LegalSection heading="A copy of your data, and deleting it" short="Copy or delete" id="privacy-export">
+      <LegalSection heading="A copy of your data, and deleting it" short="Copying and deleting" id="privacy-export">
         <LegalP>
           If you want a copy of the data we keep about you,{' '}
           <LegalLink href={supportMailto('Privacy question')}>email Support</LegalLink> from your account’s address. You
