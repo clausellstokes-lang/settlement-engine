@@ -355,7 +355,7 @@ export function law11(T, town) {
   let warIron = false;
   try { warIron = warIronHookOutsideWar(rec) && !siegeOf(rec); } catch { warIron = false; }
   if (warIron && ironImports.length) {
-    const IRON_WANT = /\bShort of iron\b|\bfor want of iron\b|\bWar has taken the iron\b|\bnothing to mend tools with\b|\bno iron\b|\bforges? (?:are |stand )?(?:quiet|cold|idle)\b|\(short\)/;
+    const IRON_WANT = /\b[Ss]hort of iron\b|\bfor want of iron\b|\bWar has taken the iron\b|\bnothing to mend tools with\b|\bno iron\b|\bforges? (?:are |stand )?(?:quiet|cold|idle)\b|\(short\)/;
     const ironHouses = new Set(liveHouses.filter((h) => MATERIAL_OF[idOfHouse(h)] === 'ironOre').map((h) => h.name));
     for (const [tab, ls] of Object.entries(T.tabs)) {
       if (!DOSSIER.test(tab)) continue;

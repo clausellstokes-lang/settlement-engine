@@ -2,23 +2,16 @@
 /**
  * handlerNotCrossed.test.jsx — FAITH-CURE AR-28 (the fifteenth chair's ruling of 2026-12-05, 01:20 UTC; vetoable by the owner):
  * A HANDLER IS NOT NAMED WHERE THAT PERSON LEADS OR SITS IN ANOTHER (INDEPENDENT) CRIMINAL POWER OF THE TOWN. The birth deal
- * (`allegiance.js :: handlerPoolOf`) can hand one network's agents to a rival network's own leader or members; the record keeps
- * that handler (not touched in this release). Every DM line that prints a handler reads `allegiance.js :: handlerNameableOf`:
- * the DM view's "who answers to whom" ("handled by"), its fronts ("handled by"), its ruling three ("through"), on the owner's
- * page and in the PDF, and the person card's DM line ("through"). A power left with no handler keeps its "led by" line; a front
- * or a "through" line reads whole without the name. No word is added.
+ * (`allegiance.js :: handlerPoolOf`) could hand one network's agents to a rival network's own leader or members; the record keeps
+ * that handler. Every line of the owner's that prints a handler reads `allegiance.js :: handlerNameableOf`: the view's "who answers to
+ * whom" ("through"), its fronts and its ruling three, on the owner's page and in the PDF, and the person card's line ("through"). A
+ * front, or a ruler who answers to criminals, stands whole without the name. No word is added.
  *
- * The towns: ACCEPT B's W3-3 "Uaxachuitz" (seed accb-1204-w3-3: a city, culture mesoamerican, magic off), where each network's
- * leader was printed as the handler of the other's agents; and "Breitenholz" (the measure's ar28-create-268: ACCEPT A's Create
- * config at city), the other class: The Underground's agent handled by the Thieves' Guild's leader, a power with no agents of
- * its own and so no group in the tree.
- *
- * SAVED TOWNS (FAITH-CURE D-2, the birth root cured: allegiance.js :: assignHandlers deals no such handler to a new town).
- * This reader is the belt for a town saved before D-2, so each fixture is the D-2 birth with its handlers restored as its
- * record held them when it was saved (BEFORE_D2: the birth at 05013bf60c, agent -> handler, by name). Where a later birth change
- * moved a governing seat the test reads (FAITH-CURE D-4, the council's rolled seats of its claimed kind: Vedavaram's third), the
- * saved seats are restored too (SEATS_BEFORE_D2: the same birth's rank, importance and structural rank, by name), as a save
- * of that day holds them.
+ * SAVED TOWNS (FAITH-CURE D-2, the birth root cured: allegiance.js :: assignHandlers deals no such handler to a new town). This reader
+ * is the belt for a town saved before D-2, so each fixture is a birth of today whose record is given such a handler, as a town of that
+ * day holds it. RE-CAST 2026-12-25: the towns are found by what the case needs (two networks, their leaders, their agents), no longer
+ * by a seed and the names it bore; those had moved six times with the births. The case of 2026-12-05 stands in each: a network whose
+ * leader handles the other's agents, one with no agents of its own among them, and a ruler who answers to criminals.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -28,78 +21,65 @@ vi.mock('../../src/lib/saves.js', () => ({
 }));
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { dmPowerViewOf } from '../../src/domain/people/patronage.js';
 import { criminalPowersOf, handlerNameableOf } from '../../src/domain/people/allegiance.js';
 import { houseBacksShownOf } from '../../src/domain/dossier/powerSupport.js';
-import WhoRunsThisTownPanel from '../../src/components/new/tabs/WhoRunsThisTownPanel.jsx';
+import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
 import { WhoRunsThisTown } from '../../src/pdf/sections/WhoRunsThisTown.jsx';
 import { NPCInlineCard } from '../../src/components/new/npcComponents.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
-/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
-const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
-
 afterEach(cleanup);
 
-const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
-/** ACCEPT A's plan row w1-town-1's config (the measure's base), the size set per town. */
-const CREATE = Object.freeze({
-  tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded',
-  contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50,
-  priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true,
-  nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true,
-  customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null,
-  defenseScenarioConfig: null, ...RIDERS,
-});
+/** @param {number} i @returns {any} */
+const city = (i) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city' }), null, { seed: `handler-city-${i}`, customContent: {} });
+/** @param {any} t */
+const rulingOf = (t) => (t.powerStructure?.factions || []).find((/** @type {any} */ f) => f.isGoverning);
+/** The town's criminal powers beside the seat. @param {any} t @returns {string[]} */
+const networksOf = (t) => criminalPowersOf(t).map((/** @type {any} */ p) => p.faction).filter((/** @type {string} */ n) => n !== rulingOf(t)?.faction);
+/** @param {any} t @param {string} power */
+const leaderOf = (t, power) => t.npcs.find((/** @type {any} */ c) => (c.memberships || []).some((/** @type {any} */ m) => m.power === power && m.rank === 1));
+/** @param {any} t @param {string} power @returns {any[]} */
+const agentsOf = (t, power) => t.npcs.filter((/** @type {any} */ c) => c.allegiance?.power === power);
 
-// UAXACHUITZ RE-KEYED TO THE SAME CARDS BY ID (NAME FORMS D 4, N-96 (a)): the Mesoamerican-inspired row names every card anew; each
-// name of that town in this file is the new name of the card that bore the old one at ff2447b81 (Zac Chel, Luchtan Coh, Owl Nauat,
-// Akna Tzuc, Ek Hau, Tecpatl Kakupacal, Acamapichtli Tut, Huana Coh, Atl Ox, Oc Ixim; "Iztli Cohuoh", born on neither tree, left the map on 2026-12-22)
-/** Each fixture's handlers as its record held them before D-2 (the birth at 05013bf60c), agent -> handler, by name. */
-// RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same three towns by seed under their new names, here and below: Chiatzonco was Uaxachuitz,
-// Nordwarden Breitenholz, Charmura Vedavaram (and Periyaner Nandakudi)
-const BEFORE_D2 = Object.freeze({
-  Chiatzonco: { 'Eleven Eagle': 'Five Grass', 'Eleven Serpent': 'Six Vulture', 'Two Rabbit': 'Seven Eagle', 'Four Flower': 'One Eagle', 'Seven Flower': 'Five Flower' },
-  // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the cards by the places they hold (the network's
-  // leader, its second, their agents) under their new names; Charmura's five other agents keep the handlers of their birth, none of them crossed
-  Nordwarden: { 'Folcward Mangolt': 'Volfmar Schenkel', 'Kilint Waldmann': 'Hovawib Josefs' },
-  Charmura: { Chandramukha: 'Bhāratīdevī daughter of Shashi', 'Ambaraprabha daughter of Milla': 'Sūryamatī daughter of Sujji' },
-});
-/** Each fixture's governing seats as its record held them before D-2 (the birth at 05013bf60c), where a later birth moved them. */
-const SEATS_BEFORE_D2 = Object.freeze({
-  Charmura: { Chandramukha: { rank: 3, importance: 'notable', structuralRank: 'inner_circle' }, 'Chandrasekhar son of Tilakaraja': { rank: null, importance: 'minor', structuralRank: 'member' } },
-});
-/** The town as saved before D-2: the D-2 birth with BEFORE_D2's handlers and SEATS_BEFORE_D2's seats restored. @param {any} t @returns {any} */
-function savedBeforeD2(t) {
-  const map = /** @type {Record<string, string>} */ (/** @type {any} */ (BEFORE_D2)[t.name]);
-  const idOf = new Map(t.npcs.map((/** @type {any} */ c) => [c.name, String(c.id)]));
-  for (const c of t.npcs) if (c.allegiance && map[c.name]) c.allegiance.handler = idOf.get(map[c.name]);
-  const seats = /** @type {Record<string, any>} */ (/** @type {any} */ (SEATS_BEFORE_D2)[t.name] || {});
-  const gov = (t.powerStructure?.factions || []).find((/** @type {any} */ f) => f.isGoverning)?.faction;
-  for (const c of t.npcs) {
-    const was = seats[c.name];
-    if (!was) continue;
-    const m = (c.memberships || []).find((/** @type {any} */ x) => x.power === gov);
-    if (m) m.rank = was.rank;
-    c.importance = was.importance;
-    c.structuralRank = was.structuralRank;
+/**
+ * The first town of the seeds whose networks stand as a case needs them: `many`, with two agents or more, a front among them and one
+ * who keeps their own handler; `other`, led, with agents of its own or none. No ruler answers to either.
+ * @param {(agents: number) => boolean} othersAgents
+ */
+function townWith(othersAgents) {
+  for (let i = 0; i < 400; i++) {
+    const t = city(i);
+    const nets = networksOf(t).filter((n) => leaderOf(t, n));
+    if (nets.length !== 2 || dmPowerViewOf(t)?.rulingThree.some((/** @type {any} */ f) => f.answersTo)) continue;
+    for (const [many, other] of [nets, [...nets].reverse()]) {
+      const front = agentsOf(t, many).find((c) => c.allegiance.via === 'front');
+      const kept = agentsOf(t, many).filter((c) => c !== front && c.allegiance.handler);
+      if (front && kept.length && othersAgents(agentsOf(t, other).length)) return { t, many, other, front, kept, seed: i };
+    }
   }
-  return t;
+  throw new Error('no town of these seeds holds the case');
 }
 
 /** Every string a react-pdf element tree prints, in order (components are not called: their children are walked). */
 const pdfText = (/** @type {any} */ node) => (node == null || typeof node === 'boolean' ? '' : typeof node === 'string' || typeof node === 'number' ? String(node)
   : Array.isArray(node) ? node.map(pdfText).join('\n') : pdfText(node.props?.children));
+/** The owner's part "Who really runs this city", on the page and in the print. @param {any} t @returns {{ page: string, print: string }} */
+function facesOf(t) {
+  const part = render(<PowerTab powerStructure={t.powerStructure} settlement={t} narrativeNote={null} publicDossier={false} playerView={false} />).container.querySelector('[data-testid="who-runs-this-town"]');
+  const page = [...(part?.querySelectorAll('p') || [])].map((p) => p.textContent).join('\n');
+  cleanup();
+  return { page, print: pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(t)), settlement: t })) };
+}
 
-/** The measure's instrument: every handler the DM view prints that leads or sits in another independent criminal power. @param {any} t */
+/** Every handler the view names that leads or sits in another independent criminal power. @param {any} t */
 function crossedPrinted(t) {
   const v = dmPowerViewOf(t);
   const byName = new Map((t.npcs || []).map((/** @type {any} */ c) => [String(c.name), c]));
   const byId = new Map((t.npcs || []).map((/** @type {any} */ c) => [String(c.id), c]));
-  const gov = (t.powerStructure?.factions || []).find((/** @type {any} */ f) => f.isGoverning)?.faction;
-  const crim = new Set(criminalPowersOf(t).map((/** @type {any} */ p) => p.faction).filter((/** @type {string} */ n) => n !== gov));
+  const crim = new Set(networksOf(t));
   const crosses = (/** @type {string} */ guild, /** @type {any} */ c) => !!c && (c.memberships || []).some((/** @type {any} */ m) => m.power !== guild && crim.has(m.power));
   return [
     ...(v?.answers || []).flatMap((g) => g.handlers.filter((h) => crosses(g.guild, byId.get(String(h.id)))).map((h) => `tree ${g.guild} · ${h.name}`)),
@@ -109,101 +89,83 @@ function crossedPrinted(t) {
 }
 
 describe('AR-28: a handler is not named where that person leads or sits in another criminal power of the town', () => {
-  /** @type {any} */ let uax;
-  /** @type {any} */ let breit;
+  /** Two networks, each with agents: the leader of each handles agents of the other. @type {ReturnType<typeof townWith>} */ let two;
+  /** Two networks, one with no agents of its own: its leader handles an agent of the other. @type {ReturnType<typeof townWith>} */ let one;
+  /** The houses' backing lines of the first town before its record was given those handlers. @type {string} */ let backsBefore;
+  const backsOf = (/** @type {any} */ t) => { const rows = houseBacksShownOf(t); return JSON.stringify(rows instanceof Map ? [...rows] : rows); };
+
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    uax = savedBeforeD2(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, culture: 'mesoamerican', magicExists: false, priorityMagic: 0, settType: 'city', ...RIDERS }), null, { seed: 'accb-1204-w3-3', customContent: {} }));
-    breit = savedBeforeD2(generateSettlementPipeline(birthConfig({ ...CREATE, settType: 'city' }), null, { seed: 'ar28-create-268', customContent: {} }));
+    two = townWith((n) => n > 0);
+    backsBefore = backsOf(two.t);
+    two.front.allegiance.handler = String(leaderOf(two.t, two.other).id);
+    for (const c of agentsOf(two.t, two.other)) c.allegiance.handler = String(leaderOf(two.t, two.many).id);
+    one = townWith((n) => n === 0);
+    one.front.allegiance.handler = String(leaderOf(one.t, one.other).id);
   }, 180000);
 
-  it('the fixtures: each network\'s leader is the stored handler of the other\'s agents; the record keeps them', () => {
-    expect(uax.name).toBe('Chiatzonco');
-    const card = (/** @type {string} */ name) => uax.npcs.find((/** @type {any} */ c) => c.name === name);
-    expect(card('Five Grass').memberships.some((/** @type {any} */ m) => m.power === "Thieves' Guild" && m.rank === 1)).toBe(true);
-    expect(card('Seven Eagle').memberships.some((/** @type {any} */ m) => m.power === 'The Black Circle' && m.rank === 1)).toBe(true);
-    expect(card('Eleven Eagle').allegiance).toMatchObject({ power: 'The Black Circle', handler: String(card('Five Grass').id) });
-    expect(card('Two Rabbit').allegiance).toMatchObject({ power: "Thieves' Guild", handler: String(card('Seven Eagle').id) });
-    expect(breit.name).toBe('Nordwarden');
-    const hovawib = breit.npcs.find((/** @type {any} */ c) => c.name === 'Hovawib Josefs');
-    expect(hovawib.memberships.some((/** @type {any} */ m) => m.power === "Thieves' Guild" && m.rank === 1)).toBe(true);
-    expect(breit.npcs.some((/** @type {any} */ c) => c.allegiance?.power === 'The Underground' && c.allegiance.handler === String(hovawib.id))).toBe(true);
+  it('the view: neither leader handles the other\'s agents; the power keeps its leader; one\'s own people still handle', () => {
+    const v = /** @type {any} */ (dmPowerViewOf(two.t));
+    const other = v.answers.find((/** @type {any} */ g) => g.guild === two.other);
+    expect(other.boss.name).toBe(leaderOf(two.t, two.other).name);
+    expect(other.handlers).toEqual([]);
+    const own = new Set(two.kept.map((c) => String(c.allegiance.handler)));
+    const many = v.answers.find((/** @type {any} */ g) => g.guild === two.many);
+    expect(new Set(many.handlers.map((/** @type {any} */ h) => h.id))).toEqual(own);
+    expect(v.fronts.find((/** @type {any} */ f) => f.id === String(two.front.id)).handler).toBeNull();
+    expect(crossedPrinted(two.t)).toEqual([]);
+    expect(two.front.allegiance.handler, 'the record keeps the handler').toBe(String(leaderOf(two.t, two.other).id));
   });
 
-  it('Uaxachuitz, the view: neither leader handles the other\'s agents; The Black Circle keeps its "led by"; own people still handle', () => {
-    const v = /** @type {any} */ (dmPowerViewOf(uax));
-    const circle = v.answers.find((/** @type {any} */ g) => g.guild === 'The Black Circle');
-    expect(circle.boss.name).toBe('Seven Eagle');
-    expect(circle.handlers).toEqual([]);
-    const guild = v.answers.find((/** @type {any} */ g) => g.guild === "Thieves' Guild");
-    expect(guild.handlers.map((/** @type {any} */ h) => h.name)).toEqual(['Six Vulture', 'Five Flower']);
-    expect(v.fronts.map((/** @type {any} */ f) => [f.name, f.handler])).toEqual([['Four Flower', null], ['Eleven Serpent', 'Six Vulture']]);
-    expect(crossedPrinted(uax)).toEqual([]);
+  it('the owner\'s page and the print: no crossed "through"; the front reads whole, and ends on its power', () => {
+    const own = two.t.npcs.find((/** @type {any} */ c) => String(c.id) === String(two.kept[0].allegiance.handler)).name;
+    for (const [face, text] of Object.entries(facesOf(two.t))) {
+      expectAbsentWithAnchor(text, `through ${leaderOf(two.t, two.other).name}`, `through ${own}`, `${face}: the other network's leader handles none of these agents`);
+      const lines = text.split('\n').map((line) => line.trim());
+      expect(lines.filter((line) => line === two.other || line.startsWith(`${two.other} · `)), `${face}: a power whose only handler may not be named stands nowhere in the groups`).toEqual([]);
+      expect(lines.filter((line) => line.includes(` · ${two.front.name} · fronts for `)), face).toHaveLength(1);
+      expect(lines.find((line) => line.includes(` · ${two.front.name} · fronts for `)), `${face}: nothing stands after the power`).toMatch(new RegExp(`fronts for (?:the )?${two.many.replace(/^The /, '')}$`, 'i'));
+    }
   });
 
-  it('Uaxachuitz, the owner\'s page: no crossed "handled by"; the front reads whole', () => {
-    const text = render(<WhoRunsThisTownPanel settlement={uax} />).container.textContent || '';
-    expectAbsentWithAnchor(text, 'handled by Five Grass', 'The Black Circle · led by Seven Eagle', 'the Thieves\' Guild\'s leader handles no Black Circle agent');
-    expectAbsentWithAnchor(text, 'handled by Seven Eagle', 'handled by Six Vulture', 'the Black Circle\'s leader handles no Thieves\' Guild agent');
-    expectAbsentWithAnchor(text, 'fronts for The Black Circle · handled by', 'fronts for Thieves\' Guild · handled by Six Vulture', 'the Black Circle\'s front names no crossed handler');
+  it('the other class: a network with no agents of its own, whose leader handles another\'s, is named by no line; the network\'s own still handles', () => {
+    const v = /** @type {any} */ (dmPowerViewOf(one.t));
+    expect(v.answers.map((/** @type {any} */ g) => g.guild)).toEqual([one.many]);
+    expect(v.answers[0].handlers.some((/** @type {any} */ h) => h.id === String(leaderOf(one.t, one.other).id))).toBe(false);
+    expect(crossedPrinted(one.t)).toEqual([]);
+    const own = one.t.npcs.find((/** @type {any} */ c) => String(c.id) === String(one.kept[0].allegiance.handler)).name;
+    for (const [face, text] of Object.entries(facesOf(one.t))) expectAbsentWithAnchor(text, `through ${leaderOf(one.t, one.other).name}`, `through ${own}`, `${face}: the leader of a network without agents handles nobody`);
   });
 
-  it('Uaxachuitz, the PDF twin: the same rows; the front\'s line ends without a separator', () => {
-    const text = pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(uax)) }));
-    expectAbsentWithAnchor(text, 'handled by Five Grass', 'The Black Circle · led by Seven Eagle', 'PDF: the Thieves\' Guild\'s leader handles no Black Circle agent');
-    expectAbsentWithAnchor(text, 'handled by Seven Eagle', 'handled by Six Vulture', 'PDF: the Black Circle\'s leader handles no Thieves\' Guild agent');
-    // RE-AIMED 2026-12-22 (RUN 2, row 1088): a power named in the print's line takes its article, and no second "The".
-    expect(text).toMatch(/· Four Flower · fronts for the Black Circle$/m);
+  it('a ruler who answers to criminals: a rival network\'s leader is not named, and the ruler stands under the power alone; a handler who sits in a criminal SEAT is named', () => {
+    const t = structuredClone(two.t);
+    const second = /** @type {any} */ (dmPowerViewOf(t)).rulingThree.find((/** @type {any} */ f) => f.rank === 2);
+    const card = t.npcs.find((/** @type {any} */ c) => String(c.id) === second.id);
+    card.allegiance = { ...two.front.allegiance, via: 'office', handler: String(leaderOf(t, two.other).id) };
+    const three = () => /** @type {any} */ (dmPowerViewOf(t)).rulingThree.find((/** @type {any} */ f) => f.id === second.id).answersTo;
+    expect(three()).toEqual({ guild: two.many, handler: null });
+    expect(crossedPrinted(t)).toEqual([]);
+    for (const [face, text] of Object.entries(facesOf(t))) {
+      const lines = text.split('\n').map((line) => line.trim());
+      expectAbsentWithAnchor(text, `through ${leaderOf(t, two.other).name}`, `second in ${/^The /.test(rulingOf(t).faction) ? 'the ' : ''}`, `${face}: the ruler's line names no rival network's leader`);
+      const at = lines.findIndex((line) => line === two.many || line.startsWith(`${two.many} · `));
+      const row = lines.findIndex((line) => line.startsWith(second.name) && line.includes(', second in '));
+      expect(at, face).toBeGreaterThan(-1);
+      expect(row, `${face}: under the power they answer to`).toBeGreaterThan(at);
+    }
+    // a criminal seat is no rival network: an old council that was bought, and the network's own handler who sits in it too
+    const own = t.npcs.find((/** @type {any} */ c) => String(c.id) === String(two.kept[0].allegiance.handler));
+    delete t.powerStructure.seat;
+    rulingOf(t).category = 'criminal';
+    own.memberships = [...own.memberships.filter((/** @type {any} */ m) => m.power !== rulingOf(t).faction), { power: rulingOf(t).faction, rank: null, share: 0.1 }];
+    card.allegiance.handler = String(own.id);
+    expect(criminalPowersOf(t).map((/** @type {any} */ p) => p.faction), 'the premise: a criminal seat').toContain(rulingOf(t).faction);
+    expect(three()).toEqual({ guild: two.many, handler: own.name });
   });
 
-  it('Breitenholz, the other class: the Thieves\' Guild (no agents, no group) leads no Underground line; the network\'s own still handles', () => {
-    const v = /** @type {any} */ (dmPowerViewOf(breit));
-    expect(v.answers.map((/** @type {any} */ g) => g.guild)).toEqual(['The Underground']);
-    expect(v.answers[0].handlers.map((/** @type {any} */ h) => h.name)).toEqual(['Volfmar Schenkel']);
-    expect(crossedPrinted(breit)).toEqual([]);
-    const text = render(<WhoRunsThisTownPanel settlement={breit} />).container.textContent || '';
-    expectAbsentWithAnchor(text, 'handled by Hovawib Josefs', 'handled by Volfmar Schenkel', 'Breitenholz: the Thieves\' Guild\'s leader handles no Underground agent');
-  });
-
-  it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Endagebeya keeps a handler who sits in a criminal SEAT', () => {
-    const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
-    const veda = savedBeforeD2(born(430, 'city'));
-    expect(veda.name).toBe('Charmura');
-    const bharati = veda.npcs.find((/** @type {any} */ c) => c.name === 'Bhāratīdevī daughter of Shashi');
-    expect(bharati.memberships.some((/** @type {any} */ m) => m.power === 'The Black Circle' && m.rank === 1)).toBe(true);
-    expect(veda.npcs.find((/** @type {any} */ c) => c.name === 'Chandramukha').allegiance).toMatchObject({ power: "Thieves' Guild", handler: String(bharati.id) });
-    const three = /** @type {any} */ (dmPowerViewOf(veda)).rulingThree;
-    expect(three.find((/** @type {any} */ f) => f.name === 'Chandramukha').answersTo).toEqual({ guild: "Thieves' Guild", handler: null });
-    expect(crossedPrinted(veda)).toEqual([]);
-    const page = render(<WhoRunsThisTownPanel settlement={veda} />).container.textContent || '';
-    expectAbsentWithAnchor(page, 'through Bhāratīdevī daughter of Shashi', 'answers to The Black Circle through Sūryamatī daughter of Sujji', 'Vedavaram: the third\'s line names no rival network\'s leader');
-    // the PDF twin: the third's row ends on its guild, no "through" and no separator after it (the walker splits a Text's parts by line)
-    expect(pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(veda)) }))).toContain("Third · Chandramukha, the ferryman\n\n · answers to the Thieves' Guild\n"); // RE-AIMED 2026-12-22 (RUN 2, row 1088): the power takes its article
-    cleanup();
-    // RE-ANCHORED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal Nandahalli (ar28-create-239), whose
-    // third now answers through a handler of the guild alone, no seat; ar28-create-234 (a city, Krasnotsy) is the lowest of
-    // ar28-create-0..399 (city and metropolis) whose ruling three keeps a handler who sits in the guild AND in the town's governing
-    // criminal power, the guild not the seat (was Nandahalli: Rakesh Chakravarti through Dharmaraj Devdas, of the Senate)
-    // MEASURED ON THE WORDS BASE (the births lane and the names lanes both moved this anchor): ar28-create-234 stays the lowest
-    // that holds the premise on the merged tree; the town, its third and the handler are named anew
-    // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane): the same birth and the same two cards' places under their new names (was
-    // Krasnotsy: Stepan Stepanov through Veronika Cvjetkovi\u0107)
-    // RE-KEYED 2026-12-23 (RUN 22): was ar28-create-234 (Svetloaw, Yan Glebov through Ksenia Vladislavova), whose three hold no such handler now;
-    // -1294 is the lowest of the cities ar28-create-0..1599 that hold the premise (no metropolis of 0..399 does): the opening's figures
-    // (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-    const nanda = born(1294, 'city');
-    expect(nanda.name).toBe('Endagebeya');
-    const kept = /** @type {any} */ (dmPowerViewOf(nanda)).rulingThree.find((/** @type {any} */ f) => f.name === 'Amata Giyorgis daughter of Walda Gabreel');
-    const seat = nanda.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning);
-    expect(seat.category, 'the premise: a criminal seat').toMatch(/criminal/);
-    expect(nanda.npcs.find((/** @type {any} */ c) => c.name === kept.answersTo?.handler).memberships.map((/** @type {any} */ m) => m.power), 'the premise: the handler sits in the guild and in the criminal seat').toEqual(expect.arrayContaining(['The Hidden Hand', seat.faction]));
-    expect(kept.answersTo).toEqual({ guild: 'The Hidden Hand', handler: 'Lazab Warqa daughter of Matewos' });
-  }, 120000);
-
-  it('the house "Backs" lines are the record\'s, unchanged by the reader', () => {
-    const smuggling = houseBacksShownOf(uax);
-    const rows = smuggling instanceof Map ? smuggling.get('Smuggling network') : /** @type {any} */ (smuggling)?.['Smuggling network'];
-    expect((rows || []).map((/** @type {any} */ r) => r.faction)).toContain("Thieves' Guild");
+  it('the houses\' "Backs" lines are the record\'s, unchanged by the reader', () => {
+    expect(backsBefore.length, 'the town has such lines').toBeGreaterThan(20);
+    expect(backsOf(two.t)).toBe(backsBefore);
   });
 
   it('the reader: a rival network\'s leader or member is not nameable; one\'s own, a criminal seat\'s, and a stranger\'s are', () => {

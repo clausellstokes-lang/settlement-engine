@@ -5942,7 +5942,7 @@
     }
    },
    {
-    "act": "button Crafts55 allowed▴ > div[role=button] BlacksmithFull-time metalworker. Essential for tools and horseshoes. pressed",
+    "act": "button Crafts55 allowed▴ > div[role=button] BlacksmithA full-time metalworker, who makes the tools and shoes the horses. pressed",
     "request": {
      "institutionToggles.all::Crafts::Blacksmith": {
       "allow": true,
@@ -6482,7 +6482,7 @@
     }
    },
    {
-    "act": "button Criminal22 allowed▴ > div[role=button] Front businessesWarehouses, taverns, shops as criminal covers. pressed",
+    "act": "button Criminal22 allowed▴ > div[role=button] Front businessesWarehouses, taverns, and shops, kept as covers for crime. pressed",
     "request": {
      "institutionToggles.all::Criminal::Front businesses": {
       "allow": true,
@@ -7772,7 +7772,7 @@
     }
    },
    {
-    "act": "button Entertainment16 allowed▴ > div[role=button] Traveling performersBards, jugglers, acrobats visit at festival time. pressed",
+    "act": "button Entertainment16 allowed▴ > div[role=button] Traveling performersBards, jugglers, and acrobats visit at festival time. pressed",
     "request": {
      "institutionToggles.all::Entertainment::Traveling performers": {
       "allow": true,
@@ -7892,7 +7892,7 @@
     }
    },
    {
-    "act": "button Government20 allowed▴ > div[role=button] Guild consortiumexcl.A consortium of guild masters holds effective civic power. pressed",
+    "act": "button Government20 allowed▴ > div[role=button] Guild consortiumexcl.A consortium of guild masters decides how the city is run. pressed",
     "request": {
      "institutionToggles.all::Government::Guild consortium": {
       "allow": true,
@@ -7972,7 +7972,7 @@
     }
    },
    {
-    "act": "button Government20 allowed▴ > div[role=button] Mayor and councilexcl.Civic council with full administrative apparatus. pressed",
+    "act": "button Government20 allowed▴ > div[role=button] Mayor and councilexcl.A civic council, with clerks and officers for all its business. pressed",
     "request": {
      "institutionToggles.all::Government::Mayor and council": {
       "allow": true,
@@ -8232,7 +8232,7 @@
     }
    },
    {
-    "act": "button Infrastructure22 allowed▴ > div[role=button] Sewage systemUnderground drainage. Rare but critical for health. pressed",
+    "act": "button Infrastructure22 allowed▴ > div[role=button] Sewage systemUnderground drainage. Few places have it, and those that do are healthier. pressed",
     "request": {
      "institutionToggles.all::Infrastructure::Sewage system": {
       "allow": true,
@@ -8262,7 +8262,7 @@
     }
    },
    {
-    "act": "button Infrastructure22 allowed▴ > div[role=button] Water sourceRequiredWell or spring access. pressed",
+    "act": "button Infrastructure22 allowed▴ > div[role=button] Water sourceRequiredA well or a spring. pressed",
     "request": {
      "institutionToggles.all::Infrastructure::Water source": {
       "allow": false,
@@ -8432,7 +8432,7 @@
     }
    },
    {
-    "act": "button Religious24 allowed▴ > div[role=button] Cathedral (10,000+ only)excl.Bishop's seat. Defines major city status. pressed",
+    "act": "button Religious24 allowed▴ > div[role=button] Cathedral (10,000+ only)excl.Bishop's seat. Only a great city has one. pressed",
     "request": {
      "institutionToggles.all::Religious::Cathedral (10,000+ only)": {
       "allow": true,
@@ -17740,7 +17740,7 @@
     }
    },
    {
-    "act": "button Ale house services > div[role=button] Dice gamesFood & DrinkInformal gambling. Stakes are low, disputes are loud.○ All pressed",
+    "act": "button Ale house services > div[role=button] Dice gamesFood & DrinkDice for low stakes, with loud arguments.○ All pressed",
     "request": {
      "servicesToggles.Ale house_service_Dice games": {
       "allow": true,
@@ -17850,7 +17850,7 @@
     }
    },
    {
-    "act": "button Apothecary services > div[role=button] ConsultationInformationBasic diagnosis and treatment advice.○ Allow pressed",
+    "act": "button Apothecary services > div[role=button] ConsultationInformationWhat ails you, and how to treat it.○ Allow pressed",
     "request": {
      "servicesToggles.Apothecary_service_Consultation": {
       "allow": true,
@@ -17890,7 +17890,7 @@
     }
    },
    {
-    "act": "button Apothecary (established) services > div[role=button] Poison antidotesHealingPrepared antidotes for known poisons. Kept discreetly.○ A pressed",
+    "act": "button Apothecary (established) services > div[role=button] Poison antidotesHealingAntidotes to the known poisons, kept out of sight.○ A pressed",
     "request": {
      "servicesToggles.Apothecary (established)_service_Poison antidotes": {
       "allow": true,
@@ -17940,7 +17940,7 @@
     }
    },
    {
-    "act": "button Aqueduct or water system services > div[role=button] Mill powerGoods & CraftsWater flow diverted to power mills and workshops.○ Allow pressed",
+    "act": "button Aqueduct or water system services > div[role=button] Mill powerGoods & CraftsWater led off to drive mills and workshops.○ Allow pressed",
     "request": {
      "servicesToggles.Aqueduct or water system_service_Mill power": {
       "allow": true,
@@ -18310,7 +18310,7 @@
     }
    },
    {
-    "act": "button Barracks services > div[role=button] Guard hireEmploymentSoldiers available for static guard duty on contract.○ Allow pressed",
+    "act": "button Barracks services > div[role=button] Guard hireEmploymentSoldiers hired by contract to guard one post.○ Allow pressed",
     "request": {
      "servicesToggles.Barracks_service_Guard hire": {
       "allow": true,
@@ -18360,7 +18360,7 @@
     }
    },
    {
-    "act": "button Beast trainers services > div[role=button] Veterinary careHealingTreatment of animal illness and injury.○ Allow pressed",
+    "act": "button Beast trainers services > div[role=button] Veterinary careHealingTreat sick and injured animals.○ Allow pressed",
     "request": {
      "servicesToggles.Beast trainers_service_Veterinary care": {
       "allow": true,
@@ -18490,7 +18490,7 @@
     }
    },
    {
-    "act": "button Blacksmith services > div[role=button] HorseshoeingGoods & CraftsEssential for carts, carriers, and working horses○ All pressed",
+    "act": "button Blacksmith services > div[role=button] HorseshoeingGoods & CraftsShoes for cart horses and any other working horse○ All pressed",
     "request": {
      "servicesToggles.Blacksmith_service_Horseshoeing": {
       "allow": true,
@@ -18740,7 +18740,7 @@
     }
    },
    {
-    "act": "button Brothel services > div[role=button] CompanionshipEntertainmentPaid companionship services.○ Allow pressed",
+    "act": "button Brothel services > div[role=button] CompanionshipEntertainmentPaid companionship.○ Allow pressed",
     "request": {
      "servicesToggles.Brothel_service_Companionship": {
       "allow": true,
@@ -18750,7 +18750,7 @@
     }
    },
    {
-    "act": "button Brothel services > div[role=button] Private roomsEntertainmentSecure, discreet rooms for meetings requiring privacy. pressed",
+    "act": "button Brothel services > div[role=button] Private roomsEntertainmentRooms let to people who need privacy. pressed",
     "request": {
      "servicesToggles.Brothel_service_Private rooms": {
       "allow": true,
@@ -19090,7 +19090,7 @@
     }
    },
    {
-    "act": "button Carriers' guild services > div[role=button] Delivery contractsTransportationScheduled delivery runs on established routes.○  pressed",
+    "act": "button Carriers' guild services > div[role=button] Delivery contractsTransportationRegular deliveries along fixed routes.○  pressed",
     "request": {
      "servicesToggles.Carriers' guild_service_Delivery contracts": {
       "allow": true,
@@ -19140,7 +19140,7 @@
     }
    },
    {
-    "act": "button Carriers' hiring hall services > div[role=button] Labour hireTransportationManual freight handlers for loading and unloading.○ All pressed",
+    "act": "button Carriers' hiring hall services > div[role=button] Labour hireTransportationPeople who load and unload freight by hand.○ All pressed",
     "request": {
      "servicesToggles.Carriers' hiring hall_service_Labour hire": {
       "allow": true,
@@ -19310,7 +19310,7 @@
     }
    },
    {
-    "act": "button Chandler services > div[role=button] Beeswax candlesGoods & CraftsPremium candles. Cleaner burn, better light.○ Allow pressed",
+    "act": "button Chandler services > div[role=button] Beeswax candlesGoods & CraftsThe better candles. They burn cleaner and give more light.○ Allow pressed",
     "request": {
      "servicesToggles.Chandler_service_Beeswax candles": {
       "allow": true,
@@ -19360,7 +19360,7 @@
     }
    },
    {
-    "act": "button Charlatan fortune tellers services > div[role=button] Cold readingEntertainmentConvincing but fraudulent personality readings.○ Allow pressed",
+    "act": "button Charlatan fortune tellers services > div[role=button] Cold readingEntertainmentTell customers about themselves, convincingly and by trickery.○ Allow pressed",
     "request": {
      "servicesToggles.Charlatan fortune tellers_service_Cold reading": {
       "allow": true,
@@ -19620,7 +19620,7 @@
     }
    },
    {
-    "act": "button City walls and gates services > div[role=button] Patrol serviceLegal & FinancialManned towers and wall walks patrol for threats.○ pressed",
+    "act": "button City walls and gates services > div[role=button] Patrol serviceLegal & FinancialManned towers, and patrols along the wall walk.○ pressed",
     "request": {
      "servicesToggles.City walls and gates_service_Patrol service": {
       "allow": true,
@@ -19720,7 +19720,7 @@
     }
    },
    {
-    "act": "button Cobbler services > div[role=button] Shoes (standard)Goods & CraftsWorking shoes and boots. Durable construction.○ Al pressed",
+    "act": "button Cobbler services > div[role=button] Shoes (standard)Goods & CraftsWorking shoes and boots, made to last.○ Al pressed",
     "request": {
      "servicesToggles.Cobbler_service_Shoes (standard)": {
       "allow": true,
@@ -19770,7 +19770,7 @@
     }
    },
    {
-    "act": "button Cobbler's guild services > div[role=button] Shoe repairGoods & CraftsFull guild workshop. Any repair.○ Allow pressed",
+    "act": "button Cobbler's guild services > div[role=button] Shoe repairGoods & CraftsAny repair, done in the guild’s own workshop.○ Allow pressed",
     "request": {
      "servicesToggles.Cobbler's Guild_service_Shoe repair": {
       "allow": true,
@@ -20160,7 +20160,7 @@
     }
    },
    {
-    "act": "button Dairy farmer services > div[role=button] CreamGoods & CraftsSeparated cream for wealthy households and pastry production. pressed",
+    "act": "button Dairy farmer services > div[role=button] CreamGoods & CraftsCream for wealthy households and for pastry. pressed",
     "request": {
      "servicesToggles.Dairy farmer_service_Cream": {
       "allow": true,
@@ -20360,7 +20360,7 @@
     }
    },
    {
-    "act": "button Druid Circle services > div[role=button] Weather forecastingMagical ServicesAccurate short-term weather prediction.○ Allo pressed",
+    "act": "button Druid Circle services > div[role=button] Weather forecastingMagical ServicesAn accurate forecast for the next few days.○ Allo pressed",
     "request": {
      "servicesToggles.Druid Circle_service_Weather forecasting": {
       "allow": true,
@@ -20380,7 +20380,7 @@
     }
    },
    {
-    "act": "button Dungeon delving supply district services > div[role=button] Dungeon mapsInformationMaps of known dungeon complexes. Accuracy varies.○ Allow pressed",
+    "act": "button Dungeon delving supply district services > div[role=button] Dungeon mapsInformationMaps of known dungeon complexes, not all of them right.○ Allow pressed",
     "request": {
      "servicesToggles.Dungeon delving supply district_service_Dungeon maps": {
       "allow": true,
@@ -20390,7 +20390,7 @@
     }
    },
    {
-    "act": "button Dungeon delving supply district services > div[role=button] Hired portersEmploymentHire human porters to carry equipment into the dungeon.○  pressed",
+    "act": "button Dungeon delving supply district services > div[role=button] Hired portersEmploymentPorters to carry equipment into the dungeon.○  pressed",
     "request": {
      "servicesToggles.Dungeon delving supply district_service_Hired porters": {
       "allow": true,
@@ -20480,7 +20480,7 @@
     }
    },
    {
-    "act": "button Elder Grove Council services > div[role=button] Druidic consultationInformationAdvise city authorities on ecological matters.○ A pressed",
+    "act": "button Elder Grove Council services > div[role=button] Druidic consultationInformationAdvise the city authorities on the woods and the wild.○ A pressed",
     "request": {
      "servicesToggles.Elder Grove Council_service_Druidic consultation": {
       "allow": true,
@@ -20700,7 +20700,7 @@
     }
    },
    {
-    "act": "button Fishmonger services > div[role=button] Salted fishFood & DrinkSalt-cured fish. Weeks of shelf life.○ Allow pressed",
+    "act": "button Fishmonger services > div[role=button] Salted fishFood & DrinkSalt-cured fish that keeps for weeks.○ Allow pressed",
     "request": {
      "servicesToggles.Fishmonger_service_Salted fish": {
       "allow": true,
@@ -20710,7 +20710,7 @@
     }
    },
    {
-    "act": "button Fishmonger services > div[role=button] Smoked fishFood & DrinkCold-smoked. Longest shelf life, richest flavour.○ Allow pressed",
+    "act": "button Fishmonger services > div[role=button] Smoked fishFood & DrinkCold-smoked fish. It keeps the longest and has the most flavour.○ Allow pressed",
     "request": {
      "servicesToggles.Fishmonger_service_Smoked fish": {
       "allow": true,
@@ -20730,7 +20730,7 @@
     }
    },
    {
-    "act": "button Foundling home services > div[role=button] Adoption placementHealingMatch children with suitable families.○ Allow pressed",
+    "act": "button Foundling home services > div[role=button] Adoption placementHealingFind families for the children.○ Allow pressed",
     "request": {
      "servicesToggles.Foundling home_service_Adoption placement": {
       "allow": true,
@@ -20820,7 +20820,7 @@
     }
    },
    {
-    "act": "button Fuller services > div[role=button] Fulled clothGoods & CraftsWashed and thickened cloth. Felted and durable.○ Allow pressed",
+    "act": "button Fuller services > div[role=button] Fulled clothGoods & CraftsCloth washed, thickened, and felted, so that it wears well.○ Allow pressed",
     "request": {
      "servicesToggles.Fuller_service_Fulled cloth": {
       "allow": true,
@@ -20890,7 +20890,7 @@
     }
    },
    {
-    "act": "button Gambling den services > div[role=button] LoansLegal & FinancialAdvance credit for losing players. Rates are punishing.○ A pressed",
+    "act": "button Gambling den services > div[role=button] LoansLegal & FinancialCredit for players who are losing, at punishing rates.○ A pressed",
     "request": {
      "servicesToggles.Gambling den_service_Loans": {
       "allow": true,
@@ -21150,7 +21150,7 @@
     }
    },
    {
-    "act": "button Golem workforce services > div[role=button] Guard dutyEmploymentStationary or patrol guard service. Immune to bribery.○ Allo pressed",
+    "act": "button Golem workforce services > div[role=button] Guard dutyEmploymentGuards that stand or patrol, and cannot be bribed.○ Allo pressed",
     "request": {
      "servicesToggles.Golem workforce_service_Guard duty": {
       "allow": true,
@@ -21180,7 +21180,7 @@
     }
    },
    {
-    "act": "button Graveyard services > div[role=button] Grave maintenanceHealingOngoing care of family plots. Purchased in advance.○ All pressed",
+    "act": "button Graveyard services > div[role=button] Grave maintenanceHealingLook after family plots, paid for in advance.○ All pressed",
     "request": {
      "servicesToggles.Graveyard_service_Grave maintenance": {
       "allow": true,
@@ -21350,7 +21350,7 @@
     }
    },
    {
-    "act": "button Merchant guilds (50-100+) services > div[role=button] Apprenticeship programsEmploymentTrain next generation○ Allow pressed",
+    "act": "button Merchant guilds (50-100+) services > div[role=button] Apprenticeship programsEmploymentTeach the young a trade○ Allow pressed",
     "request": {
      "servicesToggles.Guild Hall_service_Apprenticeship programs": {
       "allow": true,
@@ -21370,7 +21370,7 @@
     }
    },
    {
-    "act": "button Merchant guilds (50-100+) services > div[role=button] Member supportEmploymentFuneral funds, disability aid○ Allow pressed",
+    "act": "button Merchant guilds (50-100+) services > div[role=button] Member supportEmploymentFuneral money, and help for disabled members○ Allow pressed",
     "request": {
      "servicesToggles.Guild Hall_service_Member support": {
       "allow": true,
@@ -21380,7 +21380,7 @@
     }
    },
    {
-    "act": "button Merchant guilds (50-100+) services > div[role=button] Price fixingInformationCoordinate pricing (may be illegal)○ Allow pressed",
+    "act": "button Merchant guilds (50-100+) services > div[role=button] Price fixingInformationAgree on prices (may be illegal)○ Allow pressed",
     "request": {
      "servicesToggles.Guild Hall_service_Price fixing": {
       "allow": true,
@@ -21500,7 +21500,7 @@
     }
    },
    {
-    "act": "button Hedge wizard services > div[role=button] Fortune tellingEntertainmentReading signs and portents. Accuracy varies wildly.○ pressed",
+    "act": "button Hedge wizard services > div[role=button] Fortune tellingEntertainmentRead signs and portents, now and then correctly.○ pressed",
     "request": {
      "servicesToggles.Hedge wizard_service_Fortune telling": {
       "allow": true,
@@ -21630,7 +21630,7 @@
     }
    },
    {
-    "act": "button Hospital network services > div[role=button] Medical trainingHealingClinical training for apprentice physicians and surgeons. pressed",
+    "act": "button Hospital network services > div[role=button] Medical trainingHealingApprentice physicians and surgeons learn at the bedside. pressed",
     "request": {
      "servicesToggles.Hospital network_service_Medical training": {
       "allow": true,
@@ -21740,7 +21740,7 @@
     }
    },
    {
-    "act": "button Hunter's lodge services > div[role=button] Game meatFood & DrinkVenison, boar, rabbit. Seasonal and fresh.○ Allow pressed",
+    "act": "button Hunter's lodge services > div[role=button] Game meatFood & DrinkFresh venison, boar, or rabbit, whatever the season gives.○ Allow pressed",
     "request": {
      "servicesToggles.Hunter's Lodge_service_Game meat": {
       "allow": true,
@@ -21810,7 +21810,7 @@
     }
    },
    {
-    "act": "button Inn (multiple) services > div[role=button] Meals and drinkFood & DrinkHot meals and a range of drinks at multiple venues.○  pressed",
+    "act": "button Inn (multiple) services > div[role=button] Meals and drinkFood & DrinkHot meals and drink of most kinds, in more than one place.○  pressed",
     "request": {
      "servicesToggles.Inn (multiple)_service_Meals and drink": {
       "allow": true,
@@ -21870,7 +21870,7 @@
     }
    },
    {
-    "act": "button Wayside inn services > div[role=button] Message relayInformationInformal postal service○ Allow pressed",
+    "act": "button Wayside inn services > div[role=button] Message relayInformationLetters left here and passed on○ Allow pressed",
     "request": {
      "servicesToggles.Inn/Tavern_service_Message relay": {
       "allow": true,
@@ -21930,7 +21930,7 @@
     }
    },
    {
-    "act": "button Jeweller services > div[role=button] Jewellery purchaseGoods & CraftsRings, necklaces, brooches. Precious metalwork.○ pressed",
+    "act": "button Jeweller services > div[role=button] Jewellery purchaseGoods & CraftsRings, necklaces, and brooches in precious metal.○ pressed",
     "request": {
      "servicesToggles.Jeweller_service_Jewellery purchase": {
       "allow": true,
@@ -21940,7 +21940,7 @@
     }
    },
    {
-    "act": "button Jeweller services > div[role=button] Custom commissionGoods & CraftsDesign your own piece.○ Allow pressed",
+    "act": "button Jeweller services > div[role=button] Custom commissionGoods & CraftsA piece made to the customer’s design.○ Allow pressed",
     "request": {
      "servicesToggles.Jeweller_service_Custom commission": {
       "allow": true,
@@ -21980,7 +21980,7 @@
     }
    },
    {
-    "act": "button Kidnapping ring services > div[role=button] Abduction for hireCriminal ServicesSeize and hold a specific target on contract. pressed",
+    "act": "button Kidnapping ring services > div[role=button] Abduction for hireCriminal ServicesSeize someone and hold them, on contract. pressed",
     "request": {
      "servicesToggles.Kidnapping ring_service_Abduction for hire": {
       "allow": true,
@@ -22040,7 +22040,7 @@
     }
    },
    {
-    "act": "button Large prison services > div[role=button] Visitor permitsLegal & FinancialObtain a permit to visit an incarcerated person. pressed",
+    "act": "button Large prison services > div[role=button] Visitor permitsLegal & FinancialGet a permit to visit a prisoner. pressed",
     "request": {
      "servicesToggles.Large prison_service_Visitor permits": {
       "allow": true,
@@ -22120,7 +22120,7 @@
     }
    },
    {
-    "act": "button Lord's reeve services > div[role=button] Administrative ordersEmploymentImplement the lord's directives at local level.○  pressed",
+    "act": "button Lord's reeve services > div[role=button] Administrative ordersEmploymentSee that the lord’s directives are carried out here.○  pressed",
     "request": {
      "servicesToggles.Lord's appointee_service_Administrative orders": {
       "allow": true,
@@ -22240,7 +22240,7 @@
     }
    },
    {
-    "act": "button Mages' district services > div[role=button] Research accessInformationAccess to district libraries and research facilities.○ pressed",
+    "act": "button Mages' district services > div[role=button] Research accessInformationAccess to district libraries and other places of study.○ pressed",
     "request": {
      "servicesToggles.Mages' district_service_Research access": {
       "allow": true,
@@ -22250,7 +22250,7 @@
     }
    },
    {
-    "act": "button Mages' district services > div[role=button] Item appraisalMagical ServicesMagical item identification and valuation.○ Allow pressed",
+    "act": "button Mages' district services > div[role=button] Item appraisalMagical ServicesMagical items identified and valued.○ Allow pressed",
     "request": {
      "servicesToggles.Mages' district_service_Item appraisal": {
       "allow": true,
@@ -22370,7 +22370,7 @@
     }
    },
    {
-    "act": "button Major hospital services > div[role=button] Medical trainingHealingClinical education for the next generation of physicians. pressed",
+    "act": "button Major hospital services > div[role=button] Medical trainingHealingNew physicians, taught at the bedside. pressed",
     "request": {
      "servicesToggles.Major hospital_service_Medical training": {
       "allow": true,
@@ -22420,7 +22420,7 @@
     }
    },
    {
-    "act": "button Maltster services > div[role=button] Malted barleyFood & DrinkSprouted and kiln-dried barley. The basis of all ale.○  pressed",
+    "act": "button Maltster services > div[role=button] Malted barleyFood & DrinkBarley sprouted and dried in a kiln, for brewing ale.○  pressed",
     "request": {
      "servicesToggles.Maltster_service_Malted barley": {
       "allow": true,
@@ -22440,7 +22440,7 @@
     }
    },
    {
-    "act": "button Periodic market services > div[role=button] Price discoveryInformationFair pricing through competition○ Allow pressed",
+    "act": "button Periodic market services > div[role=button] Price discoveryInformationFair prices, because the sellers compete○ Allow pressed",
     "request": {
      "servicesToggles.Market_service_Price discovery": {
       "allow": true,
@@ -22450,7 +22450,7 @@
     }
    },
    {
-    "act": "button Periodic market services > div[role=button] Trade facilitationLegal & FinancialConnect buyers and sellers○ Allow pressed",
+    "act": "button Periodic market services > div[role=button] Trade facilitationLegal & FinancialBring buyers and sellers together○ Allow pressed",
     "request": {
      "servicesToggles.Market_service_Trade facilitation": {
       "allow": true,
@@ -22470,7 +22470,7 @@
     }
    },
    {
-    "act": "button Periodic market services > div[role=button] News and informationInformationGossip, trade news, opportunities○ Allow pressed",
+    "act": "button Periodic market services > div[role=button] News and informationInformationGossip, trade news, and who wants what○ Allow pressed",
     "request": {
      "servicesToggles.Market_service_News and information": {
       "allow": true,
@@ -22530,7 +22530,7 @@
     }
    },
    {
-    "act": "button Massive prison services > div[role=button] Visitor permitsLegal & FinancialObtain a permit to visit an incarcerated person. pressed",
+    "act": "button Massive prison services > div[role=button] Visitor permitsLegal & FinancialGet a permit to visit a prisoner. pressed",
     "request": {
      "servicesToggles.Massive prison_service_Visitor permits": {
       "allow": true,
@@ -22780,7 +22780,7 @@
     }
    },
    {
-    "act": "button Midwife services > div[role=button] Birth assistanceHealingExperienced midwifery. Available day and night.○ Allow pressed",
+    "act": "button Midwife services > div[role=button] Birth assistanceHealingExperienced midwifery, by day or by night.○ Allow pressed",
     "request": {
      "servicesToggles.Midwife_service_Birth assistance": {
       "allow": true,
@@ -22820,7 +22820,7 @@
     }
    },
    {
-    "act": "button Mill services > div[role=button] Grain millingFood & DrinkProcess grain to flour○ Allow pressed",
+    "act": "button Mill services > div[role=button] Grain millingFood & DrinkGrind grain into flour○ Allow pressed",
     "request": {
      "servicesToggles.Mill_service_Grain milling": {
       "allow": true,
@@ -22830,7 +22830,7 @@
     }
    },
    {
-    "act": "button Mill services > div[role=button] Fulling clothGoods & CraftsTextile processing○ Allow pressed",
+    "act": "button Mill services > div[role=button] Fulling clothGoods & CraftsThicken woven cloth○ Allow pressed",
     "request": {
      "servicesToggles.Mill_service_Fulling cloth": {
       "allow": true,
@@ -22840,7 +22840,7 @@
     }
    },
    {
-    "act": "button Mill services > div[role=button] Sawing timberGoods & CraftsLumber production○ Allow pressed",
+    "act": "button Mill services > div[role=button] Sawing timberGoods & CraftsCut logs into planks○ Allow pressed",
     "request": {
      "servicesToggles.Mill_service_Sawing timber": {
       "allow": true,
@@ -22860,7 +22860,7 @@
     }
    },
    {
-    "act": "button Mills (2-5) services > div[role=button] Fulling clothGoods & CraftsSome mills repurposed for fulling wool cloth.○ Allow pressed",
+    "act": "button Mills (2-5) services > div[role=button] Fulling clothGoods & CraftsWool cloth fulled at one of the mills.○ Allow pressed",
     "request": {
      "servicesToggles.Mills (2-5)_service_Fulling cloth": {
       "allow": true,
@@ -22870,7 +22870,7 @@
     }
    },
    {
-    "act": "button Mills (2-5) services > div[role=button] Sawing timberGoods & CraftsWater-powered sawmill function at some larger mills.○ pressed",
+    "act": "button Mills (2-5) services > div[role=button] Sawing timberGoods & CraftsPlanks cut by water power at one of the larger mills.○ pressed",
     "request": {
      "servicesToggles.Mills (2-5)_service_Sawing timber": {
       "allow": true,
@@ -23280,7 +23280,7 @@
     }
    },
    {
-    "act": "button Opera house services > div[role=button] Performance ticketsEntertainmentPurchase tickets for scheduled performances.○ Al pressed",
+    "act": "button Opera house services > div[role=button] Performance ticketsEntertainmentTickets for any performance on the bill.○ Al pressed",
     "request": {
      "servicesToggles.Opera house_service_Performance tickets": {
       "allow": true,
@@ -23420,7 +23420,7 @@
     }
    },
    {
-    "act": "button Palisade services > div[role=button] Night watchEmploymentBasic patrol of the perimeter after dark.○ Allow pressed",
+    "act": "button Palisade services > div[role=button] Night watchEmploymentA simple patrol of the outer edge after dark.○ Allow pressed",
     "request": {
      "servicesToggles.Palisade or earthworks_service_Night watch": {
       "allow": true,
@@ -23850,7 +23850,7 @@
     }
    },
    {
-    "act": "button Professional city watch services > div[role=button] Crime reportingLegal & FinancialAccept and record crime reports. Issue warrants. pressed",
+    "act": "button Professional city watch services > div[role=button] Crime reportingLegal & FinancialTake down reports of crimes, and issue warrants. pressed",
     "request": {
      "servicesToggles.Professional city watch_service_Crime reporting": {
       "allow": true,
@@ -23880,7 +23880,7 @@
     }
    },
    {
-    "act": "button Public bathhouse services > div[role=button] BathingHealingHot and cold baths available for a small fee. Essential in cities. pressed",
+    "act": "button Public bathhouse services > div[role=button] BathingHealingHot and cold baths for a small fee. pressed",
     "request": {
      "servicesToggles.Public bathhouse_service_Bathing": {
       "allow": true,
@@ -23890,7 +23890,7 @@
     }
    },
    {
-    "act": "button Public bathhouse services > div[role=button] GroomingHealingHaircuts, shaving, and basic grooming services.○ Allow pressed",
+    "act": "button Public bathhouse services > div[role=button] GroomingHealingHaircuts, shaving, and other simple grooming.○ Allow pressed",
     "request": {
      "servicesToggles.Public bathhouse_service_Grooming": {
       "allow": true,
@@ -23900,7 +23900,7 @@
     }
    },
    {
-    "act": "button Public bathhouse services > div[role=button] MassageHealingTherapeutic massage by trained attendants.○ Allow pressed",
+    "act": "button Public bathhouse services > div[role=button] MassageHealingMassage for aches and pains, by trained attendants.○ Allow pressed",
     "request": {
      "servicesToggles.Public bathhouse_service_Massage": {
       "allow": true,
@@ -23960,7 +23960,7 @@
     }
    },
    {
-    "act": "button Resident smith (part-time) services > div[role=button] HorseshoeingGoods & CraftsEssential service for working horses.○ Allow pressed",
+    "act": "button Resident smith (part-time) services > div[role=button] HorseshoeingGoods & CraftsWorking horses shod.○ Allow pressed",
     "request": {
      "servicesToggles.Resident smith (part-time)_service_Horseshoeing": {
       "allow": true,
@@ -24250,7 +24250,7 @@
     }
    },
    {
-    "act": "button Shepherd collective services > div[role=button] Wool shearingGoods & CraftsAnnual fleece harvesting. Seasonal work.○ Allow pressed",
+    "act": "button Shepherd collective services > div[role=button] Wool shearingGoods & CraftsSheep shorn once a year.○ Allow pressed",
     "request": {
      "servicesToggles.Shepherd_service_Wool shearing": {
       "allow": true,
@@ -24410,7 +24410,7 @@
     }
    },
    {
-    "act": "button Small hospital services > div[role=button] MidwiferyHealingAssist with difficult births and postnatal complications.○ Allow pressed",
+    "act": "button Small hospital services > div[role=button] MidwiferyHealingHelp with difficult births and with trouble after them.○ Allow pressed",
     "request": {
      "servicesToggles.Small hospital_service_Midwifery": {
       "allow": true,
@@ -24640,7 +24640,7 @@
     }
    },
    {
-    "act": "button Stable master services > div[role=button] Horse boardingTransportationFeed, water, and shelter privately-owned horses.○ Al pressed",
+    "act": "button Stable master services > div[role=button] Horse boardingTransportationFeed, water, and shelter other people’s horses.○ Al pressed",
     "request": {
      "servicesToggles.Stable master_service_Horse boarding": {
       "allow": true,
@@ -24820,7 +24820,7 @@
     }
    },
    {
-    "act": "button Tailor's guild services > div[role=button] Fine garmentsGoods & CraftsQuality cloth, expert cut.○ Allow pressed",
+    "act": "button Tailor's guild services > div[role=button] Fine garmentsGoods & CraftsGood cloth, well cut.○ Allow pressed",
     "request": {
      "servicesToggles.Tailor's Guild_service_Fine garments": {
       "allow": true,
@@ -24840,7 +24840,7 @@
     }
    },
    {
-    "act": "button Tailor's guild services > div[role=button] Tailoring (bespoke)Goods & CraftsFull commission from cloth to delivery.○ Allow pressed",
+    "act": "button Tailor's guild services > div[role=button] Tailoring (bespoke)Goods & CraftsMade to order, starting with the cloth.○ Allow pressed",
     "request": {
      "servicesToggles.Tailor's Guild_service_Tailoring (bespoke)": {
       "allow": true,
@@ -24890,7 +24890,7 @@
     }
    },
    {
-    "act": "button Tanners services > div[role=button] Bulk leatherGoods & CraftsHigh-volume leather production for large contracts.○ A pressed",
+    "act": "button Tanners services > div[role=button] Bulk leatherGoods & CraftsLeather in quantity, for large contracts.○ A pressed",
     "request": {
      "servicesToggles.Tanners_service_Bulk leather": {
       "allow": true,
@@ -24920,7 +24920,7 @@
     }
    },
    {
-    "act": "button Tannery services > div[role=button] Hide processingGoods & CraftsBring your own hide. Tannery processes it.○ Allow pressed",
+    "act": "button Tannery services > div[role=button] Hide processingGoods & CraftsBring your own hide and the tannery will tan it.○ Allow pressed",
     "request": {
      "servicesToggles.Tannery_service_Hide processing": {
       "allow": true,
@@ -24930,7 +24930,7 @@
     }
    },
    {
-    "act": "button Taverns (5-20) services > div[role=button] Drink serviceFood & DrinkAle, wine, and spirits across multiple establishments.○ pressed",
+    "act": "button Taverns (5-20) services > div[role=button] Drink serviceFood & DrinkAle, wine, and spirits, at several houses.○ pressed",
     "request": {
      "servicesToggles.Taverns (5-20)_service_Drink service": {
       "allow": true,
@@ -24950,7 +24950,7 @@
     }
    },
    {
-    "act": "button Taverns (5-20) services > div[role=button] Short accommodationLodgingBeds or floor space available in most taverns.○ Allow pressed",
+    "act": "button Taverns (5-20) services > div[role=button] Short accommodationLodgingMost taverns have a bed or some floor to sleep on.○ Allow pressed",
     "request": {
      "servicesToggles.Taverns (5-20)_service_Short accommodation": {
       "allow": true,
@@ -25110,7 +25110,7 @@
     }
    },
    {
-    "act": "button Thieves' guild chapter services > div[role=button] FencingCriminal ServicesLocal fence network for chapter members.○ Allow pressed",
+    "act": "button Thieves' guild chapter services > div[role=button] FencingCriminal ServicesFences nearby who buy from members of the chapter.○ Allow pressed",
     "request": {
      "servicesToggles.Thieves' guild chapter_service_Fencing": {
       "allow": true,
@@ -25240,7 +25240,7 @@
     }
    },
    {
-    "act": "button Town granary services > div[role=button] Milling serviceFood & DrinkSome granaries include milling capacity.○ Allow pressed",
+    "act": "button Town granary services > div[role=button] Milling serviceFood & DrinkGrain ground at the granary itself.○ Allow pressed",
     "request": {
      "servicesToggles.Town granary_service_Milling service": {
       "allow": true,
@@ -25380,7 +25380,7 @@
     }
    },
    {
-    "act": "button Traveling hedge wizard services > div[role=button] Fortune tellingEntertainmentDivination and portent reading. Accuracy uncertain.○ pressed",
+    "act": "button Traveling hedge wizard services > div[role=button] Fortune tellingEntertainmentDivination and portents. Nobody can say how much of it is right.○ pressed",
     "request": {
      "servicesToggles.Traveling hedge wizard_service_Fortune telling": {
       "allow": true,
@@ -25650,7 +25650,7 @@
     }
    },
    {
-    "act": "button Village musician services > div[role=button] Music lessonsEntertainmentBasic instruction for interested students.○ Allow pressed",
+    "act": "button Village musician services > div[role=button] Music lessonsEntertainmentLessons for anyone who wants to learn.○ Allow pressed",
     "request": {
      "servicesToggles.Village musician_service_Music lessons": {
       "allow": true,
@@ -25750,7 +25750,7 @@
     }
    },
    {
-    "act": "button Vintner services > div[role=button] Aged wineFood & DrinkCellar stock. Significantly more expensive.○ Allow pressed",
+    "act": "button Vintner services > div[role=button] Aged wineFood & DrinkFrom the cellar, and much more expensive.○ Allow pressed",
     "request": {
      "servicesToggles.Vintner_service_Aged wine": {
       "allow": true,
@@ -25760,7 +25760,7 @@
     }
    },
    {
-    "act": "button Vintner services > div[role=button] Wine wholesaleFood & DrinkSupply to taverns and inns. Contract pricing.○ Allow pressed",
+    "act": "button Vintner services > div[role=button] Wine wholesaleFood & DrinkSupply to taverns and inns, by contract.○ Allow pressed",
     "request": {
      "servicesToggles.Vintner_service_Wine wholesale": {
       "allow": true,
@@ -25780,7 +25780,7 @@
     }
    },
    {
-    "act": "button Warden's Lodge services > div[role=button] Wilderness scoutingEmploymentTrack, map, and surveil the surrounding territory.○ pressed",
+    "act": "button Warden's Lodge services > div[role=button] Wilderness scoutingEmploymentScouts who track, map, and watch the country around.○ pressed",
     "request": {
      "servicesToggles.Warden's Lodge_service_Wilderness scouting": {
       "allow": true,
@@ -25800,7 +25800,7 @@
     }
    },
    {
-    "act": "button Warden's Lodge services > div[role=button] Hunting guide hireEmploymentExpert tracker. Knows the best ground and seasons.○  pressed",
+    "act": "button Warden's Lodge services > div[role=button] Hunting guide hireEmploymentAn expert tracker, who knows where to go and when.○  pressed",
     "request": {
      "servicesToggles.Warden's Lodge_service_Hunting guide hire": {
       "allow": true,
@@ -25840,7 +25840,7 @@
     }
    },
    {
-    "act": "button Warehouse district services > div[role=button] Cold storageLegal & FinancialCool cellars for perishables. Rare but valuable.○ A pressed",
+    "act": "button Warehouse district services > div[role=button] Cold storageLegal & FinancialCool cellars for goods that spoil. Few places have them.○ A pressed",
     "request": {
      "servicesToggles.Warehouse district_service_Cold storage": {
       "allow": true,
@@ -26090,7 +26090,7 @@
     }
    },
    {
-    "act": "button Woodcarver services > div[role=button] Carved goodsGoods & CraftsSpoons, bowls, handles, toys. Functional items.○ Allow pressed",
+    "act": "button Woodcarver services > div[role=button] Carved goodsGoods & CraftsSpoons, bowls, handles, and toys.○ Allow pressed",
     "request": {
      "servicesToggles.Woodcarver_service_Carved goods": {
       "allow": true,
@@ -26758,7 +26758,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Agricultural surplusAgriculturalGrain, wheat, barley in quantity○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Agricultural surplusAgriculturalWheat, barley, and other grain in quantity○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Agricultural surplus": {
       "allow": true,
@@ -26898,7 +26898,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Eggs and dairyProcessedRegular production for market○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Eggs and dairyProcessedBrought to market regularly○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Eggs and dairy": {
       "allow": true,
@@ -26908,7 +26908,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare items, masterwork crafts○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare things and masterpieces○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Extreme luxury goods": {
       "allow": true,
@@ -27008,7 +27008,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, oats beyond subsistence needs○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, and oats the place does not need itself○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Grain surplus": {
       "allow": true,
@@ -27038,7 +27038,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Honey and beeswaxProcessedLocal beekeeping products○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Honey and beeswaxProcessedFrom local hives○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Honey and beeswax": {
       "allow": true,
@@ -27088,7 +27088,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryHigh-quality crafted items○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryFine things made by the best craftsmen○ Allow pressed",
     "request": {
      "goodsToggles.city_good_Luxury manufactured goods": {
       "allow": true,
@@ -27148,7 +27148,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Political influenceServiceAccess to power, legal frameworks○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Political influenceServiceAccess to the powerful and to those who make the law○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Political influence": {
       "allow": true,
@@ -27178,7 +27178,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Printing servicesServiceMass-produced texts○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Printing servicesServiceTexts printed in large numbers○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Printing services": {
       "allow": true,
@@ -27198,7 +27198,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildGuild-certified footwear pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildFootwear passed by the guild pressed",
     "request": {
      "goodsToggles.town_good_Quality boots and shoes": {
       "allow": true,
@@ -27218,7 +27218,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Rare spices and dyesLuxuryImported exotic materials○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Rare spices and dyesLuxuryBrought from abroad○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Rare spices and dyes": {
       "allow": true,
@@ -27238,7 +27238,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialBulk unprocessed animal products○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialUnworked, sold in bulk○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Raw wool and hides": {
       "allow": true,
@@ -33273,7 +33273,7 @@
     }
    },
    {
-    "act": "button Crafts55 allowed▴ > div[role=button] BlacksmithFull-time metalworker. Essential for tools and horseshoes. pressed",
+    "act": "button Crafts55 allowed▴ > div[role=button] BlacksmithA full-time metalworker, who makes the tools and shoes the horses. pressed",
     "request": {
      "institutionToggles.all::Crafts::Blacksmith": {
       "allow": true,
@@ -33813,7 +33813,7 @@
     }
    },
    {
-    "act": "button Criminal22 allowed▴ > div[role=button] Front businessesWarehouses, taverns, shops as criminal covers. pressed",
+    "act": "button Criminal22 allowed▴ > div[role=button] Front businessesWarehouses, taverns, and shops, kept as covers for crime. pressed",
     "request": {
      "institutionToggles.all::Criminal::Front businesses": {
       "allow": true,
@@ -35103,7 +35103,7 @@
     }
    },
    {
-    "act": "button Entertainment16 allowed▴ > div[role=button] Traveling performersBards, jugglers, acrobats visit at festival time. pressed",
+    "act": "button Entertainment16 allowed▴ > div[role=button] Traveling performersBards, jugglers, and acrobats visit at festival time. pressed",
     "request": {
      "institutionToggles.all::Entertainment::Traveling performers": {
       "allow": true,
@@ -35223,7 +35223,7 @@
     }
    },
    {
-    "act": "button Government20 allowed▴ > div[role=button] Guild consortiumexcl.A consortium of guild masters holds effective civic power. pressed",
+    "act": "button Government20 allowed▴ > div[role=button] Guild consortiumexcl.A consortium of guild masters decides how the city is run. pressed",
     "request": {
      "institutionToggles.all::Government::Guild consortium": {
       "allow": true,
@@ -35303,7 +35303,7 @@
     }
    },
    {
-    "act": "button Government20 allowed▴ > div[role=button] Mayor and councilexcl.Civic council with full administrative apparatus. pressed",
+    "act": "button Government20 allowed▴ > div[role=button] Mayor and councilexcl.A civic council, with clerks and officers for all its business. pressed",
     "request": {
      "institutionToggles.all::Government::Mayor and council": {
       "allow": true,
@@ -35563,7 +35563,7 @@
     }
    },
    {
-    "act": "button Infrastructure22 allowed▴ > div[role=button] Sewage systemUnderground drainage. Rare but critical for health. pressed",
+    "act": "button Infrastructure22 allowed▴ > div[role=button] Sewage systemUnderground drainage. Few places have it, and those that do are healthier. pressed",
     "request": {
      "institutionToggles.all::Infrastructure::Sewage system": {
       "allow": true,
@@ -35593,7 +35593,7 @@
     }
    },
    {
-    "act": "button Infrastructure22 allowed▴ > div[role=button] Water sourceRequiredWell or spring access. pressed",
+    "act": "button Infrastructure22 allowed▴ > div[role=button] Water sourceRequiredA well or a spring. pressed",
     "request": {
      "institutionToggles.all::Infrastructure::Water source": {
       "allow": false,
@@ -35763,7 +35763,7 @@
     }
    },
    {
-    "act": "button Religious24 allowed▴ > div[role=button] Cathedral (10,000+ only)excl.Bishop's seat. Defines major city status. pressed",
+    "act": "button Religious24 allowed▴ > div[role=button] Cathedral (10,000+ only)excl.Bishop's seat. Only a great city has one. pressed",
     "request": {
      "institutionToggles.all::Religious::Cathedral (10,000+ only)": {
       "allow": true,
@@ -45071,7 +45071,7 @@
     }
    },
    {
-    "act": "button Ale house services > div[role=button] Dice gamesFood & DrinkInformal gambling. Stakes are low, disputes are loud.○ All pressed",
+    "act": "button Ale house services > div[role=button] Dice gamesFood & DrinkDice for low stakes, with loud arguments.○ All pressed",
     "request": {
      "servicesToggles.Ale house_service_Dice games": {
       "allow": true,
@@ -45181,7 +45181,7 @@
     }
    },
    {
-    "act": "button Apothecary services > div[role=button] ConsultationInformationBasic diagnosis and treatment advice.○ Allow pressed",
+    "act": "button Apothecary services > div[role=button] ConsultationInformationWhat ails you, and how to treat it.○ Allow pressed",
     "request": {
      "servicesToggles.Apothecary_service_Consultation": {
       "allow": true,
@@ -45221,7 +45221,7 @@
     }
    },
    {
-    "act": "button Apothecary (established) services > div[role=button] Poison antidotesHealingPrepared antidotes for known poisons. Kept discreetly.○ A pressed",
+    "act": "button Apothecary (established) services > div[role=button] Poison antidotesHealingAntidotes to the known poisons, kept out of sight.○ A pressed",
     "request": {
      "servicesToggles.Apothecary (established)_service_Poison antidotes": {
       "allow": true,
@@ -45271,7 +45271,7 @@
     }
    },
    {
-    "act": "button Aqueduct or water system services > div[role=button] Mill powerGoods & CraftsWater flow diverted to power mills and workshops.○ Allow pressed",
+    "act": "button Aqueduct or water system services > div[role=button] Mill powerGoods & CraftsWater led off to drive mills and workshops.○ Allow pressed",
     "request": {
      "servicesToggles.Aqueduct or water system_service_Mill power": {
       "allow": true,
@@ -45641,7 +45641,7 @@
     }
    },
    {
-    "act": "button Barracks services > div[role=button] Guard hireEmploymentSoldiers available for static guard duty on contract.○ Allow pressed",
+    "act": "button Barracks services > div[role=button] Guard hireEmploymentSoldiers hired by contract to guard one post.○ Allow pressed",
     "request": {
      "servicesToggles.Barracks_service_Guard hire": {
       "allow": true,
@@ -45691,7 +45691,7 @@
     }
    },
    {
-    "act": "button Beast trainers services > div[role=button] Veterinary careHealingTreatment of animal illness and injury.○ Allow pressed",
+    "act": "button Beast trainers services > div[role=button] Veterinary careHealingTreat sick and injured animals.○ Allow pressed",
     "request": {
      "servicesToggles.Beast trainers_service_Veterinary care": {
       "allow": true,
@@ -45821,7 +45821,7 @@
     }
    },
    {
-    "act": "button Blacksmith services > div[role=button] HorseshoeingGoods & CraftsEssential for carts, carriers, and working horses○ All pressed",
+    "act": "button Blacksmith services > div[role=button] HorseshoeingGoods & CraftsShoes for cart horses and any other working horse○ All pressed",
     "request": {
      "servicesToggles.Blacksmith_service_Horseshoeing": {
       "allow": true,
@@ -46071,7 +46071,7 @@
     }
    },
    {
-    "act": "button Brothel services > div[role=button] CompanionshipEntertainmentPaid companionship services.○ Allow pressed",
+    "act": "button Brothel services > div[role=button] CompanionshipEntertainmentPaid companionship.○ Allow pressed",
     "request": {
      "servicesToggles.Brothel_service_Companionship": {
       "allow": true,
@@ -46081,7 +46081,7 @@
     }
    },
    {
-    "act": "button Brothel services > div[role=button] Private roomsEntertainmentSecure, discreet rooms for meetings requiring privacy. pressed",
+    "act": "button Brothel services > div[role=button] Private roomsEntertainmentRooms let to people who need privacy. pressed",
     "request": {
      "servicesToggles.Brothel_service_Private rooms": {
       "allow": true,
@@ -46421,7 +46421,7 @@
     }
    },
    {
-    "act": "button Carriers' guild services > div[role=button] Delivery contractsTransportationScheduled delivery runs on established routes.○  pressed",
+    "act": "button Carriers' guild services > div[role=button] Delivery contractsTransportationRegular deliveries along fixed routes.○  pressed",
     "request": {
      "servicesToggles.Carriers' guild_service_Delivery contracts": {
       "allow": true,
@@ -46471,7 +46471,7 @@
     }
    },
    {
-    "act": "button Carriers' hiring hall services > div[role=button] Labour hireTransportationManual freight handlers for loading and unloading.○ All pressed",
+    "act": "button Carriers' hiring hall services > div[role=button] Labour hireTransportationPeople who load and unload freight by hand.○ All pressed",
     "request": {
      "servicesToggles.Carriers' hiring hall_service_Labour hire": {
       "allow": true,
@@ -46641,7 +46641,7 @@
     }
    },
    {
-    "act": "button Chandler services > div[role=button] Beeswax candlesGoods & CraftsPremium candles. Cleaner burn, better light.○ Allow pressed",
+    "act": "button Chandler services > div[role=button] Beeswax candlesGoods & CraftsThe better candles. They burn cleaner and give more light.○ Allow pressed",
     "request": {
      "servicesToggles.Chandler_service_Beeswax candles": {
       "allow": true,
@@ -46691,7 +46691,7 @@
     }
    },
    {
-    "act": "button Charlatan fortune tellers services > div[role=button] Cold readingEntertainmentConvincing but fraudulent personality readings.○ Allow pressed",
+    "act": "button Charlatan fortune tellers services > div[role=button] Cold readingEntertainmentTell customers about themselves, convincingly and by trickery.○ Allow pressed",
     "request": {
      "servicesToggles.Charlatan fortune tellers_service_Cold reading": {
       "allow": true,
@@ -46951,7 +46951,7 @@
     }
    },
    {
-    "act": "button City walls and gates services > div[role=button] Patrol serviceLegal & FinancialManned towers and wall walks patrol for threats.○ pressed",
+    "act": "button City walls and gates services > div[role=button] Patrol serviceLegal & FinancialManned towers, and patrols along the wall walk.○ pressed",
     "request": {
      "servicesToggles.City walls and gates_service_Patrol service": {
       "allow": true,
@@ -47051,7 +47051,7 @@
     }
    },
    {
-    "act": "button Cobbler services > div[role=button] Shoes (standard)Goods & CraftsWorking shoes and boots. Durable construction.○ Al pressed",
+    "act": "button Cobbler services > div[role=button] Shoes (standard)Goods & CraftsWorking shoes and boots, made to last.○ Al pressed",
     "request": {
      "servicesToggles.Cobbler_service_Shoes (standard)": {
       "allow": true,
@@ -47101,7 +47101,7 @@
     }
    },
    {
-    "act": "button Cobbler's guild services > div[role=button] Shoe repairGoods & CraftsFull guild workshop. Any repair.○ Allow pressed",
+    "act": "button Cobbler's guild services > div[role=button] Shoe repairGoods & CraftsAny repair, done in the guild’s own workshop.○ Allow pressed",
     "request": {
      "servicesToggles.Cobbler's Guild_service_Shoe repair": {
       "allow": true,
@@ -47491,7 +47491,7 @@
     }
    },
    {
-    "act": "button Dairy farmer services > div[role=button] CreamGoods & CraftsSeparated cream for wealthy households and pastry production. pressed",
+    "act": "button Dairy farmer services > div[role=button] CreamGoods & CraftsCream for wealthy households and for pastry. pressed",
     "request": {
      "servicesToggles.Dairy farmer_service_Cream": {
       "allow": true,
@@ -47691,7 +47691,7 @@
     }
    },
    {
-    "act": "button Druid Circle services > div[role=button] Weather forecastingMagical ServicesAccurate short-term weather prediction.○ Allo pressed",
+    "act": "button Druid Circle services > div[role=button] Weather forecastingMagical ServicesAn accurate forecast for the next few days.○ Allo pressed",
     "request": {
      "servicesToggles.Druid Circle_service_Weather forecasting": {
       "allow": true,
@@ -47711,7 +47711,7 @@
     }
    },
    {
-    "act": "button Dungeon delving supply district services > div[role=button] Dungeon mapsInformationMaps of known dungeon complexes. Accuracy varies.○ Allow pressed",
+    "act": "button Dungeon delving supply district services > div[role=button] Dungeon mapsInformationMaps of known dungeon complexes, not all of them right.○ Allow pressed",
     "request": {
      "servicesToggles.Dungeon delving supply district_service_Dungeon maps": {
       "allow": true,
@@ -47721,7 +47721,7 @@
     }
    },
    {
-    "act": "button Dungeon delving supply district services > div[role=button] Hired portersEmploymentHire human porters to carry equipment into the dungeon.○  pressed",
+    "act": "button Dungeon delving supply district services > div[role=button] Hired portersEmploymentPorters to carry equipment into the dungeon.○  pressed",
     "request": {
      "servicesToggles.Dungeon delving supply district_service_Hired porters": {
       "allow": true,
@@ -47811,7 +47811,7 @@
     }
    },
    {
-    "act": "button Elder Grove Council services > div[role=button] Druidic consultationInformationAdvise city authorities on ecological matters.○ A pressed",
+    "act": "button Elder Grove Council services > div[role=button] Druidic consultationInformationAdvise the city authorities on the woods and the wild.○ A pressed",
     "request": {
      "servicesToggles.Elder Grove Council_service_Druidic consultation": {
       "allow": true,
@@ -48031,7 +48031,7 @@
     }
    },
    {
-    "act": "button Fishmonger services > div[role=button] Salted fishFood & DrinkSalt-cured fish. Weeks of shelf life.○ Allow pressed",
+    "act": "button Fishmonger services > div[role=button] Salted fishFood & DrinkSalt-cured fish that keeps for weeks.○ Allow pressed",
     "request": {
      "servicesToggles.Fishmonger_service_Salted fish": {
       "allow": true,
@@ -48041,7 +48041,7 @@
     }
    },
    {
-    "act": "button Fishmonger services > div[role=button] Smoked fishFood & DrinkCold-smoked. Longest shelf life, richest flavour.○ Allow pressed",
+    "act": "button Fishmonger services > div[role=button] Smoked fishFood & DrinkCold-smoked fish. It keeps the longest and has the most flavour.○ Allow pressed",
     "request": {
      "servicesToggles.Fishmonger_service_Smoked fish": {
       "allow": true,
@@ -48061,7 +48061,7 @@
     }
    },
    {
-    "act": "button Foundling home services > div[role=button] Adoption placementHealingMatch children with suitable families.○ Allow pressed",
+    "act": "button Foundling home services > div[role=button] Adoption placementHealingFind families for the children.○ Allow pressed",
     "request": {
      "servicesToggles.Foundling home_service_Adoption placement": {
       "allow": true,
@@ -48151,7 +48151,7 @@
     }
    },
    {
-    "act": "button Fuller services > div[role=button] Fulled clothGoods & CraftsWashed and thickened cloth. Felted and durable.○ Allow pressed",
+    "act": "button Fuller services > div[role=button] Fulled clothGoods & CraftsCloth washed, thickened, and felted, so that it wears well.○ Allow pressed",
     "request": {
      "servicesToggles.Fuller_service_Fulled cloth": {
       "allow": true,
@@ -48221,7 +48221,7 @@
     }
    },
    {
-    "act": "button Gambling den services > div[role=button] LoansLegal & FinancialAdvance credit for losing players. Rates are punishing.○ A pressed",
+    "act": "button Gambling den services > div[role=button] LoansLegal & FinancialCredit for players who are losing, at punishing rates.○ A pressed",
     "request": {
      "servicesToggles.Gambling den_service_Loans": {
       "allow": true,
@@ -48481,7 +48481,7 @@
     }
    },
    {
-    "act": "button Golem workforce services > div[role=button] Guard dutyEmploymentStationary or patrol guard service. Immune to bribery.○ Allo pressed",
+    "act": "button Golem workforce services > div[role=button] Guard dutyEmploymentGuards that stand or patrol, and cannot be bribed.○ Allo pressed",
     "request": {
      "servicesToggles.Golem workforce_service_Guard duty": {
       "allow": true,
@@ -48511,7 +48511,7 @@
     }
    },
    {
-    "act": "button Graveyard services > div[role=button] Grave maintenanceHealingOngoing care of family plots. Purchased in advance.○ All pressed",
+    "act": "button Graveyard services > div[role=button] Grave maintenanceHealingLook after family plots, paid for in advance.○ All pressed",
     "request": {
      "servicesToggles.Graveyard_service_Grave maintenance": {
       "allow": true,
@@ -48681,7 +48681,7 @@
     }
    },
    {
-    "act": "button Merchant guilds (50-100+) services > div[role=button] Apprenticeship programsEmploymentTrain next generation○ Allow pressed",
+    "act": "button Merchant guilds (50-100+) services > div[role=button] Apprenticeship programsEmploymentTeach the young a trade○ Allow pressed",
     "request": {
      "servicesToggles.Guild Hall_service_Apprenticeship programs": {
       "allow": true,
@@ -48701,7 +48701,7 @@
     }
    },
    {
-    "act": "button Merchant guilds (50-100+) services > div[role=button] Member supportEmploymentFuneral funds, disability aid○ Allow pressed",
+    "act": "button Merchant guilds (50-100+) services > div[role=button] Member supportEmploymentFuneral money, and help for disabled members○ Allow pressed",
     "request": {
      "servicesToggles.Guild Hall_service_Member support": {
       "allow": true,
@@ -48711,7 +48711,7 @@
     }
    },
    {
-    "act": "button Merchant guilds (50-100+) services > div[role=button] Price fixingInformationCoordinate pricing (may be illegal)○ Allow pressed",
+    "act": "button Merchant guilds (50-100+) services > div[role=button] Price fixingInformationAgree on prices (may be illegal)○ Allow pressed",
     "request": {
      "servicesToggles.Guild Hall_service_Price fixing": {
       "allow": true,
@@ -48831,7 +48831,7 @@
     }
    },
    {
-    "act": "button Hedge wizard services > div[role=button] Fortune tellingEntertainmentReading signs and portents. Accuracy varies wildly.○ pressed",
+    "act": "button Hedge wizard services > div[role=button] Fortune tellingEntertainmentRead signs and portents, now and then correctly.○ pressed",
     "request": {
      "servicesToggles.Hedge wizard_service_Fortune telling": {
       "allow": true,
@@ -48961,7 +48961,7 @@
     }
    },
    {
-    "act": "button Hospital network services > div[role=button] Medical trainingHealingClinical training for apprentice physicians and surgeons. pressed",
+    "act": "button Hospital network services > div[role=button] Medical trainingHealingApprentice physicians and surgeons learn at the bedside. pressed",
     "request": {
      "servicesToggles.Hospital network_service_Medical training": {
       "allow": true,
@@ -49071,7 +49071,7 @@
     }
    },
    {
-    "act": "button Hunter's lodge services > div[role=button] Game meatFood & DrinkVenison, boar, rabbit. Seasonal and fresh.○ Allow pressed",
+    "act": "button Hunter's lodge services > div[role=button] Game meatFood & DrinkFresh venison, boar, or rabbit, whatever the season gives.○ Allow pressed",
     "request": {
      "servicesToggles.Hunter's Lodge_service_Game meat": {
       "allow": true,
@@ -49141,7 +49141,7 @@
     }
    },
    {
-    "act": "button Inn (multiple) services > div[role=button] Meals and drinkFood & DrinkHot meals and a range of drinks at multiple venues.○  pressed",
+    "act": "button Inn (multiple) services > div[role=button] Meals and drinkFood & DrinkHot meals and drink of most kinds, in more than one place.○  pressed",
     "request": {
      "servicesToggles.Inn (multiple)_service_Meals and drink": {
       "allow": true,
@@ -49201,7 +49201,7 @@
     }
    },
    {
-    "act": "button Wayside inn services > div[role=button] Message relayInformationInformal postal service○ Allow pressed",
+    "act": "button Wayside inn services > div[role=button] Message relayInformationLetters left here and passed on○ Allow pressed",
     "request": {
      "servicesToggles.Inn/Tavern_service_Message relay": {
       "allow": true,
@@ -49261,7 +49261,7 @@
     }
    },
    {
-    "act": "button Jeweller services > div[role=button] Jewellery purchaseGoods & CraftsRings, necklaces, brooches. Precious metalwork.○ pressed",
+    "act": "button Jeweller services > div[role=button] Jewellery purchaseGoods & CraftsRings, necklaces, and brooches in precious metal.○ pressed",
     "request": {
      "servicesToggles.Jeweller_service_Jewellery purchase": {
       "allow": true,
@@ -49271,7 +49271,7 @@
     }
    },
    {
-    "act": "button Jeweller services > div[role=button] Custom commissionGoods & CraftsDesign your own piece.○ Allow pressed",
+    "act": "button Jeweller services > div[role=button] Custom commissionGoods & CraftsA piece made to the customer’s design.○ Allow pressed",
     "request": {
      "servicesToggles.Jeweller_service_Custom commission": {
       "allow": true,
@@ -49311,7 +49311,7 @@
     }
    },
    {
-    "act": "button Kidnapping ring services > div[role=button] Abduction for hireCriminal ServicesSeize and hold a specific target on contract. pressed",
+    "act": "button Kidnapping ring services > div[role=button] Abduction for hireCriminal ServicesSeize someone and hold them, on contract. pressed",
     "request": {
      "servicesToggles.Kidnapping ring_service_Abduction for hire": {
       "allow": true,
@@ -49371,7 +49371,7 @@
     }
    },
    {
-    "act": "button Large prison services > div[role=button] Visitor permitsLegal & FinancialObtain a permit to visit an incarcerated person. pressed",
+    "act": "button Large prison services > div[role=button] Visitor permitsLegal & FinancialGet a permit to visit a prisoner. pressed",
     "request": {
      "servicesToggles.Large prison_service_Visitor permits": {
       "allow": true,
@@ -49451,7 +49451,7 @@
     }
    },
    {
-    "act": "button Lord's reeve services > div[role=button] Administrative ordersEmploymentImplement the lord's directives at local level.○  pressed",
+    "act": "button Lord's reeve services > div[role=button] Administrative ordersEmploymentSee that the lord’s directives are carried out here.○  pressed",
     "request": {
      "servicesToggles.Lord's appointee_service_Administrative orders": {
       "allow": true,
@@ -49571,7 +49571,7 @@
     }
    },
    {
-    "act": "button Mages' district services > div[role=button] Research accessInformationAccess to district libraries and research facilities.○ pressed",
+    "act": "button Mages' district services > div[role=button] Research accessInformationAccess to district libraries and other places of study.○ pressed",
     "request": {
      "servicesToggles.Mages' district_service_Research access": {
       "allow": true,
@@ -49581,7 +49581,7 @@
     }
    },
    {
-    "act": "button Mages' district services > div[role=button] Item appraisalMagical ServicesMagical item identification and valuation.○ Allow pressed",
+    "act": "button Mages' district services > div[role=button] Item appraisalMagical ServicesMagical items identified and valued.○ Allow pressed",
     "request": {
      "servicesToggles.Mages' district_service_Item appraisal": {
       "allow": true,
@@ -49701,7 +49701,7 @@
     }
    },
    {
-    "act": "button Major hospital services > div[role=button] Medical trainingHealingClinical education for the next generation of physicians. pressed",
+    "act": "button Major hospital services > div[role=button] Medical trainingHealingNew physicians, taught at the bedside. pressed",
     "request": {
      "servicesToggles.Major hospital_service_Medical training": {
       "allow": true,
@@ -49751,7 +49751,7 @@
     }
    },
    {
-    "act": "button Maltster services > div[role=button] Malted barleyFood & DrinkSprouted and kiln-dried barley. The basis of all ale.○  pressed",
+    "act": "button Maltster services > div[role=button] Malted barleyFood & DrinkBarley sprouted and dried in a kiln, for brewing ale.○  pressed",
     "request": {
      "servicesToggles.Maltster_service_Malted barley": {
       "allow": true,
@@ -49771,7 +49771,7 @@
     }
    },
    {
-    "act": "button Periodic market services > div[role=button] Price discoveryInformationFair pricing through competition○ Allow pressed",
+    "act": "button Periodic market services > div[role=button] Price discoveryInformationFair prices, because the sellers compete○ Allow pressed",
     "request": {
      "servicesToggles.Market_service_Price discovery": {
       "allow": true,
@@ -49781,7 +49781,7 @@
     }
    },
    {
-    "act": "button Periodic market services > div[role=button] Trade facilitationLegal & FinancialConnect buyers and sellers○ Allow pressed",
+    "act": "button Periodic market services > div[role=button] Trade facilitationLegal & FinancialBring buyers and sellers together○ Allow pressed",
     "request": {
      "servicesToggles.Market_service_Trade facilitation": {
       "allow": true,
@@ -49801,7 +49801,7 @@
     }
    },
    {
-    "act": "button Periodic market services > div[role=button] News and informationInformationGossip, trade news, opportunities○ Allow pressed",
+    "act": "button Periodic market services > div[role=button] News and informationInformationGossip, trade news, and who wants what○ Allow pressed",
     "request": {
      "servicesToggles.Market_service_News and information": {
       "allow": true,
@@ -49861,7 +49861,7 @@
     }
    },
    {
-    "act": "button Massive prison services > div[role=button] Visitor permitsLegal & FinancialObtain a permit to visit an incarcerated person. pressed",
+    "act": "button Massive prison services > div[role=button] Visitor permitsLegal & FinancialGet a permit to visit a prisoner. pressed",
     "request": {
      "servicesToggles.Massive prison_service_Visitor permits": {
       "allow": true,
@@ -50111,7 +50111,7 @@
     }
    },
    {
-    "act": "button Midwife services > div[role=button] Birth assistanceHealingExperienced midwifery. Available day and night.○ Allow pressed",
+    "act": "button Midwife services > div[role=button] Birth assistanceHealingExperienced midwifery, by day or by night.○ Allow pressed",
     "request": {
      "servicesToggles.Midwife_service_Birth assistance": {
       "allow": true,
@@ -50151,7 +50151,7 @@
     }
    },
    {
-    "act": "button Mill services > div[role=button] Grain millingFood & DrinkProcess grain to flour○ Allow pressed",
+    "act": "button Mill services > div[role=button] Grain millingFood & DrinkGrind grain into flour○ Allow pressed",
     "request": {
      "servicesToggles.Mill_service_Grain milling": {
       "allow": true,
@@ -50161,7 +50161,7 @@
     }
    },
    {
-    "act": "button Mill services > div[role=button] Fulling clothGoods & CraftsTextile processing○ Allow pressed",
+    "act": "button Mill services > div[role=button] Fulling clothGoods & CraftsThicken woven cloth○ Allow pressed",
     "request": {
      "servicesToggles.Mill_service_Fulling cloth": {
       "allow": true,
@@ -50171,7 +50171,7 @@
     }
    },
    {
-    "act": "button Mill services > div[role=button] Sawing timberGoods & CraftsLumber production○ Allow pressed",
+    "act": "button Mill services > div[role=button] Sawing timberGoods & CraftsCut logs into planks○ Allow pressed",
     "request": {
      "servicesToggles.Mill_service_Sawing timber": {
       "allow": true,
@@ -50191,7 +50191,7 @@
     }
    },
    {
-    "act": "button Mills (2-5) services > div[role=button] Fulling clothGoods & CraftsSome mills repurposed for fulling wool cloth.○ Allow pressed",
+    "act": "button Mills (2-5) services > div[role=button] Fulling clothGoods & CraftsWool cloth fulled at one of the mills.○ Allow pressed",
     "request": {
      "servicesToggles.Mills (2-5)_service_Fulling cloth": {
       "allow": true,
@@ -50201,7 +50201,7 @@
     }
    },
    {
-    "act": "button Mills (2-5) services > div[role=button] Sawing timberGoods & CraftsWater-powered sawmill function at some larger mills.○ pressed",
+    "act": "button Mills (2-5) services > div[role=button] Sawing timberGoods & CraftsPlanks cut by water power at one of the larger mills.○ pressed",
     "request": {
      "servicesToggles.Mills (2-5)_service_Sawing timber": {
       "allow": true,
@@ -50611,7 +50611,7 @@
     }
    },
    {
-    "act": "button Opera house services > div[role=button] Performance ticketsEntertainmentPurchase tickets for scheduled performances.○ Al pressed",
+    "act": "button Opera house services > div[role=button] Performance ticketsEntertainmentTickets for any performance on the bill.○ Al pressed",
     "request": {
      "servicesToggles.Opera house_service_Performance tickets": {
       "allow": true,
@@ -50751,7 +50751,7 @@
     }
    },
    {
-    "act": "button Palisade services > div[role=button] Night watchEmploymentBasic patrol of the perimeter after dark.○ Allow pressed",
+    "act": "button Palisade services > div[role=button] Night watchEmploymentA simple patrol of the outer edge after dark.○ Allow pressed",
     "request": {
      "servicesToggles.Palisade or earthworks_service_Night watch": {
       "allow": true,
@@ -51181,7 +51181,7 @@
     }
    },
    {
-    "act": "button Professional city watch services > div[role=button] Crime reportingLegal & FinancialAccept and record crime reports. Issue warrants. pressed",
+    "act": "button Professional city watch services > div[role=button] Crime reportingLegal & FinancialTake down reports of crimes, and issue warrants. pressed",
     "request": {
      "servicesToggles.Professional city watch_service_Crime reporting": {
       "allow": true,
@@ -51211,7 +51211,7 @@
     }
    },
    {
-    "act": "button Public bathhouse services > div[role=button] BathingHealingHot and cold baths available for a small fee. Essential in cities. pressed",
+    "act": "button Public bathhouse services > div[role=button] BathingHealingHot and cold baths for a small fee. pressed",
     "request": {
      "servicesToggles.Public bathhouse_service_Bathing": {
       "allow": true,
@@ -51221,7 +51221,7 @@
     }
    },
    {
-    "act": "button Public bathhouse services > div[role=button] GroomingHealingHaircuts, shaving, and basic grooming services.○ Allow pressed",
+    "act": "button Public bathhouse services > div[role=button] GroomingHealingHaircuts, shaving, and other simple grooming.○ Allow pressed",
     "request": {
      "servicesToggles.Public bathhouse_service_Grooming": {
       "allow": true,
@@ -51231,7 +51231,7 @@
     }
    },
    {
-    "act": "button Public bathhouse services > div[role=button] MassageHealingTherapeutic massage by trained attendants.○ Allow pressed",
+    "act": "button Public bathhouse services > div[role=button] MassageHealingMassage for aches and pains, by trained attendants.○ Allow pressed",
     "request": {
      "servicesToggles.Public bathhouse_service_Massage": {
       "allow": true,
@@ -51291,7 +51291,7 @@
     }
    },
    {
-    "act": "button Resident smith (part-time) services > div[role=button] HorseshoeingGoods & CraftsEssential service for working horses.○ Allow pressed",
+    "act": "button Resident smith (part-time) services > div[role=button] HorseshoeingGoods & CraftsWorking horses shod.○ Allow pressed",
     "request": {
      "servicesToggles.Resident smith (part-time)_service_Horseshoeing": {
       "allow": true,
@@ -51581,7 +51581,7 @@
     }
    },
    {
-    "act": "button Shepherd collective services > div[role=button] Wool shearingGoods & CraftsAnnual fleece harvesting. Seasonal work.○ Allow pressed",
+    "act": "button Shepherd collective services > div[role=button] Wool shearingGoods & CraftsSheep shorn once a year.○ Allow pressed",
     "request": {
      "servicesToggles.Shepherd_service_Wool shearing": {
       "allow": true,
@@ -51741,7 +51741,7 @@
     }
    },
    {
-    "act": "button Small hospital services > div[role=button] MidwiferyHealingAssist with difficult births and postnatal complications.○ Allow pressed",
+    "act": "button Small hospital services > div[role=button] MidwiferyHealingHelp with difficult births and with trouble after them.○ Allow pressed",
     "request": {
      "servicesToggles.Small hospital_service_Midwifery": {
       "allow": true,
@@ -51971,7 +51971,7 @@
     }
    },
    {
-    "act": "button Stable master services > div[role=button] Horse boardingTransportationFeed, water, and shelter privately-owned horses.○ Al pressed",
+    "act": "button Stable master services > div[role=button] Horse boardingTransportationFeed, water, and shelter other people’s horses.○ Al pressed",
     "request": {
      "servicesToggles.Stable master_service_Horse boarding": {
       "allow": true,
@@ -52151,7 +52151,7 @@
     }
    },
    {
-    "act": "button Tailor's guild services > div[role=button] Fine garmentsGoods & CraftsQuality cloth, expert cut.○ Allow pressed",
+    "act": "button Tailor's guild services > div[role=button] Fine garmentsGoods & CraftsGood cloth, well cut.○ Allow pressed",
     "request": {
      "servicesToggles.Tailor's Guild_service_Fine garments": {
       "allow": true,
@@ -52171,7 +52171,7 @@
     }
    },
    {
-    "act": "button Tailor's guild services > div[role=button] Tailoring (bespoke)Goods & CraftsFull commission from cloth to delivery.○ Allow pressed",
+    "act": "button Tailor's guild services > div[role=button] Tailoring (bespoke)Goods & CraftsMade to order, starting with the cloth.○ Allow pressed",
     "request": {
      "servicesToggles.Tailor's Guild_service_Tailoring (bespoke)": {
       "allow": true,
@@ -52221,7 +52221,7 @@
     }
    },
    {
-    "act": "button Tanners services > div[role=button] Bulk leatherGoods & CraftsHigh-volume leather production for large contracts.○ A pressed",
+    "act": "button Tanners services > div[role=button] Bulk leatherGoods & CraftsLeather in quantity, for large contracts.○ A pressed",
     "request": {
      "servicesToggles.Tanners_service_Bulk leather": {
       "allow": true,
@@ -52251,7 +52251,7 @@
     }
    },
    {
-    "act": "button Tannery services > div[role=button] Hide processingGoods & CraftsBring your own hide. Tannery processes it.○ Allow pressed",
+    "act": "button Tannery services > div[role=button] Hide processingGoods & CraftsBring your own hide and the tannery will tan it.○ Allow pressed",
     "request": {
      "servicesToggles.Tannery_service_Hide processing": {
       "allow": true,
@@ -52261,7 +52261,7 @@
     }
    },
    {
-    "act": "button Taverns (5-20) services > div[role=button] Drink serviceFood & DrinkAle, wine, and spirits across multiple establishments.○ pressed",
+    "act": "button Taverns (5-20) services > div[role=button] Drink serviceFood & DrinkAle, wine, and spirits, at several houses.○ pressed",
     "request": {
      "servicesToggles.Taverns (5-20)_service_Drink service": {
       "allow": true,
@@ -52281,7 +52281,7 @@
     }
    },
    {
-    "act": "button Taverns (5-20) services > div[role=button] Short accommodationLodgingBeds or floor space available in most taverns.○ Allow pressed",
+    "act": "button Taverns (5-20) services > div[role=button] Short accommodationLodgingMost taverns have a bed or some floor to sleep on.○ Allow pressed",
     "request": {
      "servicesToggles.Taverns (5-20)_service_Short accommodation": {
       "allow": true,
@@ -52441,7 +52441,7 @@
     }
    },
    {
-    "act": "button Thieves' guild chapter services > div[role=button] FencingCriminal ServicesLocal fence network for chapter members.○ Allow pressed",
+    "act": "button Thieves' guild chapter services > div[role=button] FencingCriminal ServicesFences nearby who buy from members of the chapter.○ Allow pressed",
     "request": {
      "servicesToggles.Thieves' guild chapter_service_Fencing": {
       "allow": true,
@@ -52571,7 +52571,7 @@
     }
    },
    {
-    "act": "button Town granary services > div[role=button] Milling serviceFood & DrinkSome granaries include milling capacity.○ Allow pressed",
+    "act": "button Town granary services > div[role=button] Milling serviceFood & DrinkGrain ground at the granary itself.○ Allow pressed",
     "request": {
      "servicesToggles.Town granary_service_Milling service": {
       "allow": true,
@@ -52711,7 +52711,7 @@
     }
    },
    {
-    "act": "button Traveling hedge wizard services > div[role=button] Fortune tellingEntertainmentDivination and portent reading. Accuracy uncertain.○ pressed",
+    "act": "button Traveling hedge wizard services > div[role=button] Fortune tellingEntertainmentDivination and portents. Nobody can say how much of it is right.○ pressed",
     "request": {
      "servicesToggles.Traveling hedge wizard_service_Fortune telling": {
       "allow": true,
@@ -52981,7 +52981,7 @@
     }
    },
    {
-    "act": "button Village musician services > div[role=button] Music lessonsEntertainmentBasic instruction for interested students.○ Allow pressed",
+    "act": "button Village musician services > div[role=button] Music lessonsEntertainmentLessons for anyone who wants to learn.○ Allow pressed",
     "request": {
      "servicesToggles.Village musician_service_Music lessons": {
       "allow": true,
@@ -53081,7 +53081,7 @@
     }
    },
    {
-    "act": "button Vintner services > div[role=button] Aged wineFood & DrinkCellar stock. Significantly more expensive.○ Allow pressed",
+    "act": "button Vintner services > div[role=button] Aged wineFood & DrinkFrom the cellar, and much more expensive.○ Allow pressed",
     "request": {
      "servicesToggles.Vintner_service_Aged wine": {
       "allow": true,
@@ -53091,7 +53091,7 @@
     }
    },
    {
-    "act": "button Vintner services > div[role=button] Wine wholesaleFood & DrinkSupply to taverns and inns. Contract pricing.○ Allow pressed",
+    "act": "button Vintner services > div[role=button] Wine wholesaleFood & DrinkSupply to taverns and inns, by contract.○ Allow pressed",
     "request": {
      "servicesToggles.Vintner_service_Wine wholesale": {
       "allow": true,
@@ -53111,7 +53111,7 @@
     }
    },
    {
-    "act": "button Warden's Lodge services > div[role=button] Wilderness scoutingEmploymentTrack, map, and surveil the surrounding territory.○ pressed",
+    "act": "button Warden's Lodge services > div[role=button] Wilderness scoutingEmploymentScouts who track, map, and watch the country around.○ pressed",
     "request": {
      "servicesToggles.Warden's Lodge_service_Wilderness scouting": {
       "allow": true,
@@ -53131,7 +53131,7 @@
     }
    },
    {
-    "act": "button Warden's Lodge services > div[role=button] Hunting guide hireEmploymentExpert tracker. Knows the best ground and seasons.○  pressed",
+    "act": "button Warden's Lodge services > div[role=button] Hunting guide hireEmploymentAn expert tracker, who knows where to go and when.○  pressed",
     "request": {
      "servicesToggles.Warden's Lodge_service_Hunting guide hire": {
       "allow": true,
@@ -53171,7 +53171,7 @@
     }
    },
    {
-    "act": "button Warehouse district services > div[role=button] Cold storageLegal & FinancialCool cellars for perishables. Rare but valuable.○ A pressed",
+    "act": "button Warehouse district services > div[role=button] Cold storageLegal & FinancialCool cellars for goods that spoil. Few places have them.○ A pressed",
     "request": {
      "servicesToggles.Warehouse district_service_Cold storage": {
       "allow": true,
@@ -53421,7 +53421,7 @@
     }
    },
    {
-    "act": "button Woodcarver services > div[role=button] Carved goodsGoods & CraftsSpoons, bowls, handles, toys. Functional items.○ Allow pressed",
+    "act": "button Woodcarver services > div[role=button] Carved goodsGoods & CraftsSpoons, bowls, handles, and toys.○ Allow pressed",
     "request": {
      "servicesToggles.Woodcarver_service_Carved goods": {
       "allow": true,
@@ -54089,7 +54089,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Agricultural surplusAgriculturalGrain, wheat, barley in quantity○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Agricultural surplusAgriculturalWheat, barley, and other grain in quantity○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Agricultural surplus": {
       "allow": true,
@@ -54229,7 +54229,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Eggs and dairyProcessedRegular production for market○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Eggs and dairyProcessedBrought to market regularly○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Eggs and dairy": {
       "allow": true,
@@ -54239,7 +54239,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare items, masterwork crafts○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Extreme luxury goodsLuxuryRare things and masterpieces○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Extreme luxury goods": {
       "allow": true,
@@ -54339,7 +54339,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, oats beyond subsistence needs○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Grain surplusAgriculturalWheat, barley, and oats the place does not need itself○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Grain surplus": {
       "allow": true,
@@ -54369,7 +54369,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Honey and beeswaxProcessedLocal beekeeping products○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Honey and beeswaxProcessedFrom local hives○ Allow pressed",
     "request": {
      "goodsToggles.hamlet_good_Honey and beeswax": {
       "allow": true,
@@ -54419,7 +54419,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryHigh-quality crafted items○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Luxury manufactured goodsLuxuryFine things made by the best craftsmen○ Allow pressed",
     "request": {
      "goodsToggles.city_good_Luxury manufactured goods": {
       "allow": true,
@@ -54479,7 +54479,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Political influenceServiceAccess to power, legal frameworks○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Political influenceServiceAccess to the powerful and to those who make the law○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Political influence": {
       "allow": true,
@@ -54509,7 +54509,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Printing servicesServiceMass-produced texts○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Printing servicesServiceTexts printed in large numbers○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Printing services": {
       "allow": true,
@@ -54529,7 +54529,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildGuild-certified footwear pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Quality boots and shoesManufacturedneeds Cobbler's guildFootwear passed by the guild pressed",
     "request": {
      "goodsToggles.town_good_Quality boots and shoes": {
       "allow": true,
@@ -54549,7 +54549,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Rare spices and dyesLuxuryImported exotic materials○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Rare spices and dyesLuxuryBrought from abroad○ Allow pressed",
     "request": {
      "goodsToggles.metropolis_good_Rare spices and dyes": {
       "allow": true,
@@ -54569,7 +54569,7 @@
     }
    },
    {
-    "act": "button Exports56 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialBulk unprocessed animal products○ Allow pressed",
+    "act": "button Exports56 allowed▴ > div[role=button] Raw wool and hidesRaw MaterialUnworked, sold in bulk○ Allow pressed",
     "request": {
      "goodsToggles.village_good_Raw wool and hides": {
       "allow": true,

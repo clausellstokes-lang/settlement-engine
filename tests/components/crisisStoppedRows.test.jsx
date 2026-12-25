@@ -63,8 +63,8 @@ const FAMINE = 'Scarce in the famine.';
 const MARKED = [
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-city-1; it sells no such row now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2s-under_siege-city-0', 'services', 'Jewellery, fine clothing, and luxury goods from across the world.', SIEGE], // 12206; BAR2-SERVICES SV2 (2026-11-15): re-keyed by its text, it names no spice
-  ['r2s-under_siege-city-1', 'services', 'Multiple gated access points. Customs checks and toll collection.', SIEGE], // 06254
-  ['r2s-under_siege-city-1', 'services', 'Large-scale commercial facilitation across regional markets.', SIEGE], // 12523
+  ['r2s-under_siege-city-1', 'services', 'Several gates, where goods are checked and tolls are paid.', SIEGE], // 06254
+  ['r2s-under_siege-city-1', 'services', 'Large deals arranged across the markets of the region.', SIEGE], // 12523
   // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-under_siege-city-1; no row of its inns goes on under the siege now; the lowest of the family that shows it
   ['r2s-under_siege-city-6', 'institutions', 'Multiple inn districts catering to merchants, travellers, and long-term visitors.', SIEGE_PARTLY], // HOUSES 14115; BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-city-1; it has no such quarter now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
@@ -74,21 +74,21 @@ const MARKED = [
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-thorp-1; no priest is sent for there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2s-under_siege-thorp-23', 'services', 'Funeral rites, said by the parish priest, who comes or is sent for.', SIEGE], // 09525
   ['r2s-under_siege-thorp-1', 'institutions', 'Services mean a walk of a few miles to the village house of worship.', SIEGE], // HOUSES 17675
-  ['r2s-plague_onset-city-0', 'services', 'The largest trading event of the year. Merchants from distant regions.', OUTBREAK], // B19912
-  ['r2s-plague_onset-city-0', 'services', 'Major performances, competitions, and public spectacles.', OUTBREAK], // B12194
-  ['r2s-plague_onset-city-0', 'services', 'Performers, games, and live music at multiple venues nightly.', OUTBREAK], // 15641
+  ['r2s-plague_onset-city-0', 'services', 'The biggest trading days of the year, with merchants from distant regions.', OUTBREAK], // B19912
+  ['r2s-plague_onset-city-0', 'services', 'Great shows, contests, and public pageants.', OUTBREAK], // B12194
+  ['r2s-plague_onset-city-0', 'services', 'Performers, games, and live music, every night of the week.', OUTBREAK], // 15641
   ['r2s-plague_onset-city-0', 'institutions', 'Merchants from abroad. Letters of credit are honoured.', OUTBREAK],
   // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-famine-hamlet-0; its landing sells no salted fish now; the lowest of the family that shows it
   ['r2s-famine-hamlet-2', 'services', 'Preserved fish for travel or winter.', FAMINE], // B15064 (the famine failed the fish)
   // re-keyed by identity (TAIL-CRISIS-7): the same house in the same town, its description re-said in TAIL-HOUSES-4 H17's
   // hedge where the fisheries are spent (ba3af420, landed at d5ec9c7f3): a declared rewording of the row, not of its mark
-  ['r2s-famine-hamlet-0', 'institutions', 'A crude landing hung with racks for drying and salting the catch. Near water, and whenever fish can be had, it is the chief source of protein.', FAMINE], // HOUSES B13370
+  ['r2s-famine-hamlet-0', 'institutions', 'A crude landing hung with racks for drying and salting the catch. People here eat more fish than meat, whenever fish can be had.', FAMINE], // HOUSES B13370
   ['r2r-village-58', 'services', 'Grain sold by the sack to a household, straight from the field at harvest.', FAMINE], // 09820 (a famine naming no source failed the crops)
 ];
 /** (seed, tab, a description that must print with NO mark before it): what prints instead of a mark. */
 const KEEP = [
   ['r2r-town-2', 'services', 'Beds, meals, and stabling for travellers on the road. Priced by quality.'], // a calm town: the inn's line, unmarked
-  ['r2r-town-2', 'institutions', 'Built for the road: relay stabling, coaches on a schedule, meals at set hours, and a room for waiting passengers. Horses are changed here, not merely rested.'],
+  ['r2r-town-2', 'institutions', 'Relay stabling, coaches on a schedule, meals at set hours, and a room for waiting passengers. A tired team is left here and a fresh one taken on.'],
   // BAR6-HOUSES (2026-11-16): re-keyed by identity, the assertion unchanged: the same row (the butcher's Fresh meat under the
   // siege) prints its hunger twin since the definition declares the hunger family (institutionServices.js); 1 town of this table.
   ['r2s-under_siege-city-1', 'services', 'Whatever meat can be had, slaughtered and dressed on premises or nearby.'], // lives on nothing a siege stops
@@ -118,7 +118,7 @@ const SHORT_MARKED = [
 ];
 /** S5 keep pairs: (seed, tab, a description that prints with no "Short of" before it): the input reaches the house. */
 const SHORT_KEEP = [
-  ['r2r-town-15', 'services', 'Plates, jugs, storage crocks. Functional and cheap.'], // a potter clay reaches
+  ['r2r-town-15', 'services', 'Plain, cheap plates, jugs, and storage crocks.'], // a potter clay reaches
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-15; it sells no brick now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   ['r2r-town-11', 'services', 'Kiln-fired clay bricks for construction.'],
   // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-under_siege-village-3 makes no salt now; the first of the family that does
@@ -160,9 +160,9 @@ const BATCH2 = [
   ['r2s-plague_onset-hamlet-3', 'services', `${OUTBREAK} The rite that admits a person to the faith. Required for most civil recognition.`, null],
   ['r2s-under_siege-city-0', 'services', `${SIEGE} Interment outside the gates. The bearers and the cart are found by the ground.`, null], // 11805, 06145
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-city-0; it prints no such row now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-city-1', 'services', 'Every parish served. Religious observance accessible to all.', 'Every district has a temple.'], // B06916, 10717
-  ['r2s-under_siege-city-1', 'services', 'Every parish served. Religious observance accessible to all.', 'Every district has a temple.'],
-  ['r2r-village-0', 'services', 'Essential for carts, carriers, and working horses', 'Essential for transport and cavalry'], // 07253
+  ['r2r-city-1', 'services', 'Every parish served. The rites are open to all.', 'Every district has a temple.'], // B06916, 10717
+  ['r2s-under_siege-city-1', 'services', 'Every parish served. The rites are open to all.', 'Every district has a temple.'],
+  ['r2r-village-0', 'services', 'Shoes for cart horses and any other working horse', 'Essential for transport and cavalry'], // 07253
   // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-thorp-50; its fishers sell none in bulk now; the lowest of the family that shows it
   ['r2r-thorp-30', 'services', 'Bulk purchase by households and institutions.', 'Bulk purchase by taverns'], // 04603, 31188 (no tavern stands); BAR2-SERVICES SV2 (2026-11-15): the twin re-keyed by its text, it names no inland trader
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-village-11; nobody gathers the tithe there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)

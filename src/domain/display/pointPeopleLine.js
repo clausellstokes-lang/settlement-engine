@@ -1,6 +1,6 @@
 /**
  * display/pointPeopleLine.js: THE LINE THAT NAMES A CONFLICT'S POINT PEOPLE, one wording for every page that prints a conflict with its
- * two powers (Relationships, Overview, the PDF, Foundry, the dossier's search): "{X} for the Merchants, {Y} for the Artisans. They are
+ * two powers (Power, Overview, the PDF, Foundry, the dossier's search): "{X} for the Merchants, {Y} for the Artisans. They are
  * rivals." The people are read by people/pointPeople.js from the record the page is handed, at the moment it is printed; nothing is stored.
  * @enforced-by tests/domain/people/pointPeople.test.js
  */

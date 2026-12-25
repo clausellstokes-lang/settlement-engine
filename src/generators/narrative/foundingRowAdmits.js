@@ -39,25 +39,25 @@ import { FOUNDER_KIND } from '../../domain/facts/founder.js'; import { asThePool
  */
 export const ORIGIN_AGENT_KINDS = Object.freeze({
   'began as a naval base protecting the coast': ['military', 'crown', 'noble'],
-  'was established as a defensive stronghold that attracted dependants': ['military', 'crown', 'noble'],
-  'was established as a frontier outpost that outlasted its original purpose': ['military', 'crown', 'noble'],
+  'was established as a stronghold, and people settled round it for safety': ['military', 'crown', 'noble'],
+  'was established as a frontier outpost, and outlasted the need for one': ['military', 'crown', 'noble'],
   'developed at a defensible position on the road': ['military', 'crown', 'noble', 'community'],
-  'began as a toll collection point that became a permanent post': ['crown', 'noble', 'military', 'trade'],
+  'began as a place to collect tolls, and became a permanent post': ['crown', 'noble', 'military', 'trade'],
   'began as a customs post where trade roads crossed': ['crown', 'noble', 'military', 'trade'],
-  'began as a grain storage depot for a larger city that no longer exists': ['crown', 'noble', 'trade'],
-  'developed around a sacred grove that attracted religious settlement': ['religious', 'healer', 'community', 'family'],
-  'developed where herders gathered seasonally until the gathering became permanent': ['family', 'community'],
+  'began as a grain store for a larger city that no longer exists': ['crown', 'noble', 'trade'],
+  'developed around a sacred grove where the faithful came to live': ['religious', 'healer', 'community', 'family'],
+  'developed where herders used to gather for a season, until some of them stayed': ['family', 'community'],
   'started as a seasonal camp for deep-water fishers who stopped bothering to go home between seasons': ['family', 'community'],
   'started as a seasonal camp beside a dependable river fishery and became permanent when traders began stopping there': ['family', 'community', 'trade'],
   'began as a mining camp that became permanent when families arrived': ['family', 'community', 'trade'],
-  'was built where two rival mining operations agreed to share infrastructure': ['trade'],
+  'began where two rival companies of miners agreed to share what they had built': ['trade'],
   'grew from a logging camp': ['family', 'community', 'trade'],
   'grew from a seasonal fair that became year-round as traders chose to winter here': ['trade', 'community'],
-  'developed from a hidden refuge community that emerged after a generation': ['community', 'religious', 'family'],
-  'began as a hunting lodge settlement for a noble who died without heirs': ['noble'],
-  'grew from a single household that others joined over decades until it became permanent': ['family'],
+  'developed from a hidden refuge whose people kept out of sight for a generation': ['community', 'religious', 'family'],
+  'began as the hunting lodge of a noble who died without heirs': ['noble'],
+  'grew from a single household that others joined over the decades': ['family'],
   'began when a merchant realized the local sheep produced finer wool than anything available on the open market': ['trade'],
-  'began when a failed soldier received a land grant and discovered the soil was worth more than any battlefield': ['military'],
+  'began when a failed soldier received a land grant and the soil turned out to be good': ['military'],
   'grew from a fishing village into a maritime hub': ['family', 'community', 'trade'],
 });
 /**
@@ -117,10 +117,10 @@ const AGREES_BY_TEST = new WeakMap();
 const naming = (test, founders) => (NAMING.add(test), founders && AGREES_BY_TEST.set(test, founders), test);
 
 /** The "Founded by:" rows an Origin row's own founder can be (`FOUNDERS_BY_TIER` in narrativeGenerator.js, as written). */
-const A_FAMILY = ['a single extended family who came and never left', 'a household that settled first and found others following it in'];
-const A_NOBLE = ['a noble granted lands by the crown and obligated to populate them', 'a noble granted lands by the crown with the resources to develop them'];
-const VETERANS = ['military veterans given land grants who brought their skills with them'];
-const MERCHANTS = ['merchants recognizing economic potential before anyone else did'];
+const A_FAMILY = ['a single extended family who came and never left', 'a household that settled here first and was followed by others'];
+const A_NOBLE = ['a noble given land by the crown on condition of settling it', 'a noble given land by the crown, with the money to build on it'];
+const VETERANS = ['military veterans who were granted land here and brought their skills with them'];
+const MERCHANTS = ['merchants who saw before anyone else that there was money to be made here'];
 
 /**
  * The Origin rows' tests, keyed by the row as written (`TERRAIN_NARRATIVE_HOOKS` and the commodity hooks).
@@ -134,24 +134,24 @@ export const FOUNDING_REASON_ADMITS = Object.freeze({
   // river: a mill is the roster's
   'began as a riverside mill settlement': (st) => holds(st, 'institution: mill'),
   // R2-CODE-A-12 (ruling (2), the bar's #300): a crossing that "became the first bridge" reads the roster's crossing
-  'grew around a ferry crossing that became the first bridge only three generations ago': (st) => bridged(st) && stood(st, 75),
-  'developed from a hidden refuge community that emerged after a generation': (st) => stood(st, 30),
-  'was established as a frontier outpost that outlasted its original purpose': (st) => stood(st, 30),
-  'grew from a single household that others joined over decades until it became permanent': (st) => stood(st, 30),
+  'grew around a ferry crossing, where the first bridge was built only three generations ago': (st) => bridged(st) && stood(st, 75),
+  'developed from a hidden refuge whose people kept out of sight for a generation': (st) => stood(st, 30),
+  'was established as a frontier outpost, and outlasted the need for one': (st) => stood(st, 30),
+  'grew from a single household that others joined over the decades': (st) => stood(st, 30),
   'was established by a family granted mill rights by a distant lord who never visited': (st) => holds(st, 'institution: mill'),
   // port (the coastal terrain's pool): the route is the home of "this is a port"; the roster of what stands
   'was founded as a coastal trading port': isPort,
   'grew from a fishing village into a maritime hub': (st) => isPort(st) && holds(st, 'tier: ≥ town'),
-  'was established to exploit the natural harbour': isPort,
+  'was established for the sake of its natural harbour': isPort,
   'began as a naval base protecting the coast': isPort,
-  "was built around a single family's shipwright operation that outlasted the family": (st) => isPort(st) && holds(st, 'institution: docks') && stood(st, 75),
+  "was built around a single family of shipwrights, whose yard outlasted them": (st) => isPort(st) && holds(st, 'institution: docks') && stood(st, 75),
   // isolated and mountain: the deposits are the town's own resources
-  'grew around a valuable resource deposit': (st) => near(st, DEPOSIT),
-  'was founded to exploit rich mineral deposits': (st) => near(st, MINERAL),
+  'grew around a valuable deposit in the ground': (st) => near(st, DEPOSIT),
+  'was founded to work the rich mineral deposits here': (st) => near(st, MINERAL),
   'began as a mining camp that became permanent when families arrived': (st) => near(st, DIGGINGS) || holds(st, 'institution: mine'),
-  'was built where two rival mining operations agreed to share infrastructure': (st) => near(st, DIGGINGS) || holds(st, 'institution: mine'),
+  'began where two rival companies of miners agreed to share what they had built': (st) => near(st, DIGGINGS) || holds(st, 'institution: mine'),
   // forest: the grove is the town's own resource
-  'developed around a sacred grove that attracted religious settlement': (st) => near(st, ['ancient_grove']),
+  'developed around a sacred grove where the faithful came to live': (st) => near(st, ['ancient_grove']),
   // R2-CODE-A-12 (ruling (2): every row a walk can land on carries its own test): a logging camp reads the timber
   'grew from a logging camp': (st) => near(st, TIMBER),
   // plains: a market centre is no hamlet's, and its market is the roster's; the soil's crop is its own
@@ -159,32 +159,32 @@ export const FOUNDING_REASON_ADMITS = Object.freeze({
   // R2-CODE-A-12 (ruling (2), the reader's MEDIUM (c): 95 landings, 81 with no crop): farmland is the crop's
   'was founded on rich farmland granted to a favoured noble': (st) => near(st, CROP),
   // R2-CODE-A-12 (ruling (2)): where the farmland row is refused the walk lands on the herders: grazing is theirs
-  'developed where herders gathered seasonally until the gathering became permanent': (st) => near(st, PASTURE),
-  'began as a grain storage depot for a larger city that no longer exists': (st) => near(st, CROP),
-  'grew because the local soil produces something that cannot easily be grown elsewhere': (st) => near(st, CROP),
+  'developed where herders used to gather for a season, until some of them stayed': (st) => near(st, PASTURE),
+  'began as a grain store for a larger city that no longer exists': (st) => near(st, CROP),
+  'grew because the soil here bears a crop that is hard to raise anywhere else': (st) => near(st, CROP),
   // the commodity hooks: the first export's good, read against what the town has of its own
-  'grew from a single logging operation whose owner refused to leave when the contract ended': naming((st) => near(st, TIMBER)),
-  'was founded when foresters discovered that the surrounding woodland was three times richer than the maps showed': naming((st) => near(st, TIMBER)),
-  'began when a failed soldier received a land grant and discovered the soil was worth more than any battlefield': naming((st) => near(st, CROP), ['a discharged soldier who liked the view and had nowhere better to be']),
+  'grew from a single logging camp whose owner would not leave when the contract ended': naming((st) => near(st, TIMBER)),
+  'was founded when foresters discovered three times as much timber here as the maps showed': naming((st) => near(st, TIMBER)),
+  'began when a failed soldier received a land grant and the soil turned out to be good': naming((st) => near(st, CROP), ['a discharged soldier who liked the view and had nowhere better to be']),
   'was established on farmland that three generations of the same family refused to sell, and eventually others settled around them': naming((st) => near(st, CROP) && stood(st, 75), A_FAMILY), // R2-CODE-A-12
   'started as a seasonal camp for deep-water fishers who stopped bothering to go home between seasons': atSea,
-  'grew around a natural harbour that fish seemed to prefer. Nobody knows why, and nobody questions it': (st) => atSea(st) && isPort(st),
+  'grew around a natural harbour that fish seemed to prefer, though nobody knows why': (st) => atSea(st) && isPort(st),
   'grew around fishing weirs and a sheltered barge landing where the river catch could be salted and sold': (st) => onRiver(st) && holds(st, 'institution: docks'),
   'started as a seasonal camp beside a dependable river fishery and became permanent when traders began stopping there': onRiver,
   'was founded the week someone hit iron three feet below the surface and word reached the nearest city': (st) => near(st, ['iron_deposits']),
-  'grew around a smithing operation that discovered the local ore was unusually pure and refused to share the location': naming((st) => near(st, ['iron_deposits'])),
-  'began when quarry workers sent to extract stone for a distant cathedral decided the site was worth keeping for themselves': naming((st) => near(st, ['stone_quarry'])),
-  "was established because the local stone cuts cleanly and doesn't crack in frost: a property worth more than it sounds": (st) => near(st, ['stone_quarry']),
+  'grew around a company of iron-workers who found unusually pure ore nearby and would not say where': naming((st) => near(st, ['iron_deposits'])),
+  'began when quarry workers sent to cut stone for a distant cathedral decided to keep the site for themselves': naming((st) => near(st, ['stone_quarry'])),
+  "was established because the local stone cuts cleanly and doesn't crack in frost": (st) => near(st, ['stone_quarry']),
   "was founded the day a shepherd's child found a stone in a streambed that turned out to be worth more than the flock": (st) => near(st, GEMS),
   "grew from a prospectors' camp into something permanent when the gems didn't run out as quickly as expected": (st) => near(st, GEMS),
   'began when a merchant realized the local sheep produced finer wool than anything available on the open market': naming((st) => near(st, PASTURE), MERCHANTS),
-  'grew around a sheep run whose owner had the rare good sense to also build a mill and a market': naming((st) => near(st, PASTURE) && holds(st, 'institution: mill', 'market')),
-  'began as a seasonal gathering point for cattle traders that became permanent when someone built an inn': (st) => holds(st, 'institution: tavern'),
-  'was established to control a salt deposit that the local lord considered more valuable than the surrounding farmland combined': naming((st) => near(st, SALT), A_NOBLE),
-  'grew around salt workings that made everything they touched last longer: including the settlement itself': (st) => near(st, SALT),
-  'began when a wandering alchemist settled here specifically because of what grows along the river margins': naming((st) => onRiver(st)),
-  'was founded when a group of skilled artisans pooled resources to build a permanent workshop district away from guild restrictions': naming((st) => holds(st, 'population: ≥ middling'), ['a community of tradespeople who left a larger settlement under contested circumstances']),
-  "grew because the local clay and water made the finest ceramic work in the region: a reputation that preceded the settlement's name": (st) => near(st, ['river_clay']),
+  'grew around a sheep run whose owner built a mill and a market as well': naming((st) => near(st, PASTURE) && holds(st, 'institution: mill', 'market')),
+  'grew around the inn that someone built where cattle traders met in the season': (st) => holds(st, 'institution: tavern'),
+  'was established to control a salt deposit that the local lord thought worth more than all the farmland round it': naming((st) => near(st, SALT), A_NOBLE),
+  'grew around salt workings': (st) => near(st, SALT),
+  'began when a wandering alchemist settled here for the plants that grow along the river': naming((st) => onRiver(st)),
+  'was founded when a group of skilled artisans pooled their money to build a workshop district out of reach of the guilds': naming((st) => holds(st, 'population: ≥ middling'), ['a community of tradespeople who left a larger settlement after a dispute']),
+  "grew because the clay and water here made the finest ceramic work in the region, known before the settlement had a name": (st) => near(st, ['river_clay']),
 });
 
 const H = TERRAIN_NARRATIVE_HOOKS;
@@ -222,8 +222,8 @@ const AGREEMENTS = [
   [H.isolated[4], ['three or four families who agreed to try wintering together and never stopped']], // families fleeing
   [H.road[4], VETERANS], // a disbanded military unit
   [H.plains[4], VETERANS], // veterans granted land
-  [H.road[5], ['a healer who stopped to treat a traveller and found the location too useful to leave']], // a healer
-  [H.isolated[0], ['a small religious community whose members drifted into secular life over two generations']], // religious hermits
+  [H.road[5], ['a healer who stopped to treat a traveller and stayed']], // a healer
+  [H.isolated[0], ['a small religious community whose members gave up the religious life within two generations']], // religious hermits
   [H.plains[1], A_NOBLE], // farmland granted to a favoured noble
   [H.forest[3], A_NOBLE], // a noble's hunting lodge
   [H.crossroads[4], [...MERCHANTS, 'a great trade house that outgrew every other settlement in the region']], // a merchant family's counting house
@@ -269,16 +269,16 @@ export const oneFounderRow = (pool, reason, foundedBy, admits, state) => {
  */
 export const FOUNDER_ADMITS = Object.freeze({
   // FB (TAIL-NARRATIVE-4, ruling N17): the founder that names THIS CROSSROADS is said only where the route is one
-  'a dynastic decision that this crossroads would anchor the realm': (st) => holds(st, 'route: crossroads'),
+  'a dynasty that chose this crossroads as the centre of its realm': (st) => holds(st, 'route: crossroads'),
   // the founders that claim years of their own (a century, two generations) read the age
-  'royal decree and a century of forced investment': (st) => stood(st, 100),
-  'a small religious community whose members drifted into secular life over two generations': (st) => stood(st, 50),
-  'merchants recognizing economic potential before anyone else did': (st) => holds(st, 'market'),
-  'a merchant consortium that needed a waypoint and decided to own it': (st) => holds(st, 'market'),
-  'religious authorities who wanted a centre for their regional operations': (st) => holds(st, 'sacredHouse'),
-  'a powerful noble house that needed a commercial base independent of rivals': (st) => holds(st, 'market'),
-  'a merchant coalition that grew too large for the town they started in': (st) => holds(st, 'market'),
-  'a military command that built fortifications and found civilians followed': (st) => holds(st, 'walls'),
+  'royal decree, and a century of money forced into the place': (st) => stood(st, 100),
+  'a small religious community whose members gave up the religious life within two generations': (st) => stood(st, 50),
+  'merchants who saw before anyone else that there was money to be made here': (st) => holds(st, 'market'),
+  'a merchant consortium that needed a stopping place of its own': (st) => holds(st, 'market'),
+  'religious authorities, as a centre for the region': (st) => holds(st, 'sacredHouse'),
+  'a powerful noble house that wanted to trade without going through its rivals': (st) => holds(st, 'market'),
+  'an alliance of merchants that had grown too large for the town it started in': (st) => holds(st, 'market'),
+  'a military command that built fortifications here and was followed by civilians': (st) => holds(st, 'walls'),
   'a great trade house that outgrew every other settlement in the region': (st) => holds(st, 'market'),
 });
 
@@ -336,20 +336,20 @@ export const admittedRow = (pool, drawn, admits, state, passOver = null) => {
  * @type {Readonly<Record<string, string>>}
  */
 export const FOUNDER_PURPOSE = Object.freeze({
-  'escaped serfs seeking a place beyond the reach of their former masters': 'refuge',
-  'religious authorities who wanted a centre for their regional operations': 'religious',
-  'a small religious community whose members drifted into secular life over two generations': 'religious',
-  'a military command that built fortifications and found civilians followed': 'military',
+  'escaped serfs who wanted to be out of their masters\' reach': 'refuge',
+  'religious authorities, as a centre for the region': 'religious',
+  'a small religious community whose members gave up the religious life within two generations': 'religious',
+  'a military command that built fortifications here and was followed by civilians': 'military',
   // TAIL-NARRATIVE-5 (N18 (5)): a place that grew from three merged settlements was not founded at a stroke: it stands
   // beside an Origin row that grew ("began as", "grew", "developed"), never beside one that was founded or established
-  'the slow accretion of three smaller settlements that eventually merged under a single administration': 'accretion',
+  'three smaller settlements that slowly grew together and came under a single administration': 'accretion',
 });
 /** @type {Readonly<Record<string, readonly string[]>>} the founder purposes each purpose-stating Origin row admits */
 export const ORIGIN_PURPOSE_ADMITS = Object.freeze({
   'was founded as a coastal trading port': [],
-  'was established to exploit the natural harbour': [],
-  'was founded to exploit rich mineral deposits': [],
-  "was established because the local stone cuts cleanly and doesn't crack in frost: a property worth more than it sounds": [],
+  'was established for the sake of its natural harbour': [],
+  'was founded to work the rich mineral deposits here': [],
+  "was established because the local stone cuts cleanly and doesn't crack in frost": [],
   'was founded the week someone hit iron three feet below the surface and word reached the nearest city': [],
   'was established as a market town where merchants could meet': [],
   'was established as a market metropolis where merchants could meet': [],
@@ -358,8 +358,8 @@ export const ORIGIN_PURPOSE_ADMITS = Object.freeze({
   // TAIL-NARRATIVE-5 (N18 (5)): the rows founded or established at a stroke that no purpose above refuses: they refuse
   // the accretion alone (the rows keyed above with no 'accretion' refuse it already)
   'was founded where the river became navigable for laden vessels': ['refuge', 'religious', 'military'],
-  'was established as a defensive stronghold that attracted dependants': ['refuge', 'religious', 'military'],
-  'was established as a frontier outpost that outlasted its original purpose': ['refuge', 'religious', 'military'],
+  'was established as a stronghold, and people settled round it for safety': ['refuge', 'religious', 'military'],
+  'was established as a frontier outpost, and outlasted the need for one': ['refuge', 'religious', 'military'],
 });
 /**
  * Can this founder have the purpose this Origin row states? A row or a founder not keyed above agrees with any.

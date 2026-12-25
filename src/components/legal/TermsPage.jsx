@@ -203,7 +203,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         <LegalP>
           A founder holds a chair in the <LegalLink href="/founders">Founders’ Hall</LegalLink>, and has all the
           Cartographer plan’s features for as long as SettlementForge runs. The plan’s monthly credits do not
-          come with a chair. There is no renewal, no plan that can lapse, and nothing to keep paying for.
+          come with a chair. There is nothing to renew or keep paying for, and no plan that can lapse.
         </LegalP>
         <LegalP>
           There are {FOUNDER_SEATS} chairs, and there will never be more. They are offered by invitation, to

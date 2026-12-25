@@ -29,7 +29,7 @@ const FOOD_FRAMES = [
   /promised a fair share of the (.+?) reserves/,
   /Make the (.+?) last until the siege ends/i,
   /skimming from the (.+?) reserves/i,
-  /hidden cache of (.+?) reserves/i,
+  /hidden cache of (.+?) that could feed/i,
   /receiving (.+?) shipments through a covert route/i,
   /selling the concealed (.+?) to both armies/i,
 ];

@@ -31,6 +31,7 @@
  *     rows than its ceiling, or the ceiling rises over the count banked at the base.
  * Every arm is EXECUTED against planted source in memory.
  */
+import { POWER_SAYS_FILES } from './spokenFiles.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,15 +39,17 @@ import { beforeAll, describe, expect, test } from 'vitest';
 
 import {
   BOUND_CLASSES, SPEAKER_CLASSES, VOICE_ROOT, CLASS_DIMS, CLASS_FAMILIES, CLASS_IDS, NAMED_ATOMS, NOT_PAGE, RECORD_FACT_POOLS, REGISTER_REL, ROOTS, STOCK_STATUSES,
-  bankedKeys, classesOf, gateAtomsOfPoolKey, hitsOf, knownDimension, notPage, rowKey, scanAnnex, scanSource, scanTree,
+  bankedKeys, classesOf, gateAtomsOfPoolKey, hitsOf, knownDimension, listFiles, notPage, rowKey, scanAnnex, scanSource, scanTree,
 } from './presumptionClasses.shared.mjs';
 import { VOICES_FILES, unnamedVoicesFiles } from '../../scripts/gen-voices-lines.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 /** the debt banked at the base: the ceiling may only fall from here. The base moved once by the twenty-fifth chair's word of 2026-12-22, from
  * afa46d644 (1938 lines) to the whole copy at c9cd959862 (2170: the 1732 left and 438 written down as debt after the base); and a
- * second time, 2166 left and 12 lines banked by hand, by the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5) */
-const BASE_CEILING = 2178;
+ * second time, 2166 left and 12 lines banked by hand, by the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5).
+ * 2178 -> 2123 on 2026-12-25, when the rows followed the words of the pass over every sentence: 432 rows carried to their new words,
+ * 39 lines named one by one, 81 rows gone with their class word (the register's `about`) */
+const BASE_CEILING = 2123;
 
 /** The hits of a planted file, as `class:status` per text. @param {string} rel @param {string} src */
 const planted = (rel, src) => hitsOf(scanSource(rel, src)).map((h) => `${h.cls}:${h.status} :: ${h.text}`);
@@ -211,6 +214,11 @@ describe('the five arms, planted', () => {
     expect(st(block(['colour']))).toEqual(['size:colour', 'threat:colour']);
     expect(st(block([], { crisisScoped: true }))).toEqual(['size:none']);
   });
+  test('what the powers say is left out by name, ten files and no other of their folder (the chair\'s ruling of 2026-12-25)', () => {
+    expect(POWER_SAYS_FILES).toHaveLength(10);
+    const read = listFiles(ROOT).filter((file) => file.startsWith('src/data/powerSays/'));
+    expect(read).toEqual(['src/data/powerSays/index.js']);
+  });
   test('the scope is the four roots, less the surfaces that are no town page (by rule, each present in the tree)', () => {
     expect(ROOTS).toEqual(['src/data', 'src/generators', 'src/domain', 'src/components']);
     expect(NOT_PAGE.map(([p]) => p).filter((p) => !existsSync(join(ROOT, p)))).toEqual([]);
@@ -236,6 +244,12 @@ describe('the tree against its register', () => {
   test('no stale row: a cured line leaves the register (the close runs `node scripts/presumption-classes-door.mjs --shrink`)', () => {
     const found = new Set(hits.map((h) => h.key));
     expect([...bankedKeys(register)].filter((k) => !found.has(k))).toEqual([]);
+  });
+  test('every named line is a row of the register, with its reason and the side of the pass it stood on', () => {
+    const banked = bankedKeys(register);
+    const named = Object.entries(register.named);
+    expect(named.length).toBeLessThanOrEqual(39); // the lines without an old row, 2026-12-25: the list only shrinks
+    expect(named.filter(([k, why]) => !banked.has(k) || !/^(?:pass|before): \S.{20,}$/.test(why))).toEqual([]);
   });
   test('every row is of the register\'s shape, unique, and the register only shrinks', () => {
     const rows = Object.entries(register.rows).flatMap(([f, rs]) => rs.map((r) => [f, r]));

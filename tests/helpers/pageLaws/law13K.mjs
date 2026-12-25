@@ -17,9 +17,9 @@ const DEF = 'Systems/Defense', POW = 'Systems/Power';
 const DESK = 'src/data/dossierStateProse/defense.generated.js';
 
 // a line that DENIES rather than asserts is not read as asserting
-const NEG = /\b(no court|without courts?|nowhere to hold|no gaol|not a prison|not quite a gaol|no prison|though no court|there is no court|almost nowhere)\b/i;
+const NEG = /\b(no court|without (?:a )?courts?|nowhere to hold|no gaol|not a prison|not quite a gaol|no prison|though no court|there is no court|almost nowhere)\b/i;
 const COURT_SAYS = [
-  [/\bheard and held\b|\bexpect a hearing\b/i, DESK + ' (Internal Security: full legal chain: court, prison)'],
+  [/\bheard and held\b|\bheld and given a hearing\b|\bexpect a hearing\b/i, DESK + ' (Internal Security: full legal chain: court, prison)'],
   [/\bThe court sits and the gaol holds\b/i, 'src/generators/servicesGenerator.js :: SLOW_LAW_DESC (needs court, prison)'],
   [/\bthe court sits and the cells are real\b/i, DESK],
   [/\bgo(?:es)? before the court\b/i, DESK + ' / src/generators/safetyProfile.js (the enforcement lines)'],
@@ -30,7 +30,7 @@ const COURT_SAYS = [
   [/\bCases are heard here\b|\bA court exists\b/i, DESK],
 ];
 const GAOL_SAYS = [
-  [/\bheard and held\b/i, DESK + ' (Internal Security: full legal chain: court, prison)'],
+  [/\bheard and held\b|\bheld and given a hearing\b/i, DESK + ' (Internal Security: full legal chain: court, prison)'],
   [/\bthe gaol holds\b/i, 'src/generators/servicesGenerator.js :: SLOW_LAW_DESC (needs court, prison)'],
   [/\bcells are real\b|\bcan be locked up\b|\bArrest, trial and gaol\b|\bheld in the prison\b/i, DESK],
   [/\bkeeps its own gaol\b|\ba gaol\b(?![^.]*\bthough no court\b)/i, 'src/data/dossierStateProse/general.generated.js'],
@@ -88,7 +88,7 @@ export function law13K(T, town) {
 
   // ---- 13g · a war of arrests, where the Web prints a working arrangement
   const pow = T.tabs[POW] || [];
-  const arr = pow.findIndex((l) => /\bhave a working arrangement\b|\bhas bought key people\b|\bCertain arrests never happen\b/.test(l));
+  const arr = pow.findIndex((l) => /\bhave a working arrangement\b|\bhas bought key people\b|\bCertain arrests never happen\b|\bsome arrests are never made\b/.test(l));
   if (arr >= 0) for (const x of T.findSent(/\bA slow war with the (?:guild|criminals)\b|\b(?:the guild|they) can make every investigation costly\b|\bcan arrest their people\b|\benough to keep (?:it|them) down but not to stamp (?:it|them) out\b/i, /^Systems\/Power$/)) {
     push('13g.tie', x, { tab: POW, i: arr, line: pow[arr] }, 'the card calls the tie to the guild a contest of arrests; the Web prints a corrupt working arrangement', 'guild',
       'src/generators/power/factionStanding.js (guard–thieves note by power alone; the relationship\'s type is not read)');

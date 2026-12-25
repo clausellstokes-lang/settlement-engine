@@ -48,8 +48,7 @@
    "names temple (layer 3)"
   ],
   "DS-POW-5::FLAG: merchantCriminalBlur": [
-   "declares guild (layer 3)",
-   "names guildhall (layer 3)"
+   "declares guild (layer 3)"
   ],
   "DS-FTH-4::FLAG: crusaderSynthesis": [
    "names temple (layer 3)"
@@ -1933,33 +1932,33 @@
   "src/generators/narrativeText.js": {
    "granary": [
     {
-     "line": "`The settlement keeps more in reserve than its size explains: granaries a little too large, walls a little too strong. The ${pickRandom2(r.filter((s) => s.type === \"disaster\"))?.name || \"this event\"} is the reason, and no argument about the expense has ever won against that memory`, needs: ['institution: granary'] },",
+     "line": "`The settlement keeps more in reserve than its size explains: granaries a little too large, walls a little too strong. It has done so since the ${pickRandom2(r.filter((s) => s.type === \"disaster\"))?.name || \"this event\"}, and has never been talked out of the expense`, needs: ['institution: granary'] },",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     }
    ],
    "magic": [
     {
-     "line": "`A settlement with an unusual relationship to magic: the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} made it both more dependent on arcane resources and more wary of them simultaneously`, needs: ['magic', 'magic reliance: ≥ relied-upon'] },",
+     "line": "`The ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} left the settlement more dependent on arcane resources, and more wary of them`, needs: ['magic', 'magic reliance: ≥ relied-upon'] }, // BAR5-MAGIC (rule 1a): a dependence the page's reliance word bears out",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "`Ask what the local policy on arcane practice is and you will get a longer answer than the question seems to warrant. The ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} is why`, colour: true },",
+     "line": "`Ask about the rules on magic here and you will get a long answer, most of it about the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"}`, colour: true },",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "`The ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} is why this settlement treats arcane matters with more caution than neighbours do, not superstition, institutional memory`, colour: true },",
+     "line": "`After the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} this settlement became more careful about magic than its neighbours are`, colour: true },",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "`The magic-workers here are respected, consulted and watched, all at once. The ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} taught people here that the most useful people can also be the most dangerous`, needs: ['magic', 'magic reliance: ≥ present'] },",
+     "line": "`People here ask the magic-workers for help and have watched them closely since the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"}`, needs: ['magic', 'magic reliance: ≥ present'] }, // BAR5-MAGIC (rule 1a, the inheritor read): magic-workers need a practitioner, which the page's None denies",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "`The settlement relies on arcane workings it does not entirely trust. The ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} proved the two feelings can coexist indefinitely, and here they do, in the same shrug people give the weather`, needs: ['magic', 'magic reliance: ≥ relied-upon'] },",
+     "line": "`The settlement relies on arcane workings it has not entirely trusted since the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"}`, needs: ['magic', 'magic reliance: ≥ relied-upon'] }, // BAR5-MAGIC (rule 1a): a dependence the page's reliance word bears out",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "`There are places in and around the settlement that people simply do not go, and the reasons have hardened into custom without needing to be spoken. The ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"} is where the custom started`, colour: true },",
+     "line": "`There are places in and around the settlement where nobody goes. The custom started with the ${pickRandom2(r.filter((s) => s.type === \"magical\"))?.name || \"this event\"}`, colour: true },",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     }
    ]

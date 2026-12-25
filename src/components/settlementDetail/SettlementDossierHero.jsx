@@ -11,7 +11,7 @@
  * moment and the event/AI rungs through enter-edit + scroll-focus.
  */
 
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import DetailErrorBoundary from './DetailErrorBoundary.jsx';
 import { useNextActionRailHandlers } from './useNextActionRailHandlers.js';
@@ -20,6 +20,8 @@ import ExportUnlockDialog from '../dossier/ExportUnlockDialog.jsx';
 import { useStore } from '../../store/index.js';
 import { swatch } from '../theme'; import { DOSSIER_MAX } from '../dossier/dossierMax.js';
 import { makerCommunityPages } from '../gallery/MakerCommunity.jsx';
+import { writtenSampleOf } from '../dossier/useSampleWords.js';
+import { askForWords } from '../../lib/sampleWordsLoad.js';
 
 // Lazy exactly as in SettlementDetail: the PDF-dragging OutputContainer loads only
 // when its surface renders, never on first paint (tests/build/vendorPdfLazy.test.js).
@@ -68,6 +70,10 @@ export default function SettlementDossierHero({
     exportWords: paid ? paidReturnLine(paid) : undefined,
     openSessionMode, exportImage, openShare,
   });
+
+  // SAMPLE WORDS: what is written for a sample settlement is asked for as its page opens, beside the dossier's own code and not after it
+  const written = useMemo(() => writtenSampleOf(settlement), [settlement]);
+  useEffect(() => { if (written) void askForWords(written); }, [written]);
 
   if (!settlement) return null;
   const community = editMode ? null : makerCommunityPages({ save: listing, saveId, auth, settlement });

@@ -27,7 +27,18 @@ const SOAK1K_1801 = [
   'Armed Forces & Fortifications ▲',
 ].join('\n');
 
+/** The same page in the words of today (the pass over every sentence, 2026-12-25); the text above is the soak's own page and stays. */
+const SOAK1K_1801_NOW = SOAK1K_1801
+  .replace('False conversion declarations sold or arranged for a fee. Forged certification of compliance.', 'False declarations of conversion are sold, and so are forged certificates. Some priests take money to record conversions that never took place.')
+  .replace('Enforcement authorities paying for information about non-compliant households.', 'Those in charge pay for word of households that break the new rules. Neighbours report each other, often to settle a score.');
+
 describe('A-06 reads the denial beside the block\'s own crime patterns', () => {
+  it('the same page in the words of today is a finding too', () => {
+    expect(SOAK1K_1801_NOW).not.toContain('False conversion declarations'); // anchored: the new line is asserted on the next one
+    expect(SOAK1K_1801_NOW).toContain('False declarations of conversion are sold');
+    expect(crimeAbsentAndOrganised(SOAK1K_1801_NOW, SOAK1K_1801_NOW)).toMatch(/crime patterns/);
+  });
+
   it('soak1k-1801\'s planted Defense text is a finding', () => {
     expect(crimeAbsentAndOrganised(SOAK1K_1801, SOAK1K_1801)).toMatch(/crime patterns/);
   });

@@ -41,19 +41,20 @@
    comes back with it (styles/blot.css keeps every press inside the bookmark without one). */
 .lk-sl-list a[aria-current] { color: var(--_ink); font-weight: 700; }
 
-/* R5 · the row of "Actions" (no list on a small screen: the owner's word of 2026-12-25): in the flow at the tab's head; it alone docks under
-   the site's header once the head has gone. */
+/* R5 · the row of "Jump to" and "Actions": in the flow at the tab's head; it alone docks under the site's header once the head has gone. */
 .lk-sl-jump {
   position: sticky; top: var(--lk-sl-dock); z-index: 2; display: flex; align-items: center; box-sizing: border-box;
   height: var(--lk-sl-row); padding: 0 clamp(1rem, 4cqi, 2.5rem); background-color: var(--_ground); border-bottom: 1px solid var(--_hairline);
 }
 /* THE ROW TAKES NO LINE OF ITS OWN (the owner's words of 2026-12-25 on the space of a page): where the page has a search the row is lifted to
    its line by what lies between them (`--lk-row-up`, organic/DossierRail.jsx) and the page below takes the row's place. At rest it is
-   its one word at the line's right end, without ground or rule, and lets every press beside the word through to the field under it.
+   its two words at the line's right end, without ground or rule, and lets every press beside them through to the field under it.
    Docked under the site's header (`data-docked`) it lies over the page's words, so it has its paper and its rule again. */
 .lk-sl-jump[data-lifted] { margin-block: calc(0px - var(--lk-row-up)) calc(var(--lk-row-up) - var(--lk-sl-row)); }
 .lk-sl-jump[data-lifted]:not([data-docked]) { background-color: transparent; border-bottom-color: transparent; pointer-events: none; }
 .lk-sl-jump[data-lifted]:not([data-docked]) > * { pointer-events: auto; }
+/* docked, the words stand clear of the painted arrow's barb, which hangs a third of the feather's length below the header at the row's end */
+.lk-sl-jump[data-docked] > * { position: relative; top: max(0px, calc(var(--sf-arrow-hang, 0px) * 0.345 - 1rem)); }
 
 /* R3 · the desk form, by THE LIST'S OWN CONTAINER. NO MARGIN AND NO COLUMN IS KEPT FOR THE LIST, ON ANY FACE, WITH A LIST OR
    WITHOUT ONE (the owner's word, 2026-12-14, FIRST SCREEN 1): the sheet stays one block and the page's column takes its whole

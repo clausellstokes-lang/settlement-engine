@@ -125,13 +125,12 @@ describe('the rendered-dossier arm: one planted fault per row', () => {
       expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · strong military presence', `${label}:Fortress`)), label).toEqual([]);
       expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · a quiet place', `${label}:Fortress`)), label).toEqual([]);
     }
-    // P16three (RUN 9, 2026-12-23), positive control: a face's own line stands between it and the next; three faces read nothing, two red, and a
-    // "Third" that stands past the panel's next head is not the ruling three's
-    const three = (/** @type {string[]} */ ...lines) => pageCensusFindings({ tier: 'town' }, { 'Systems/Power': ['The ruling three of Brindle', ...lines] }).map((f) => f.row);
-    const [head, lends, second, third] = ['Head · the Elder · also in the Merchants', 'The Elder heads Brindle and also holds a full share in the Merchants.', 'Second · the Priest', 'Third · the Reeve'];
-    expect(three(head, lends, second, third, 'The hall')).toEqual([]);
-    expect(three(head, lends, second, 'The hall')).toEqual(['P16three']);
-    expect(three(head, lends, second, 'The hall', third)).toEqual(['P16three']);
+    // P16three (RE-AIMED 2026-12-25: the page counts its rulers nowhere): every title that counts them reds, over however many names; the owner's
+    // part as it stands reads nothing
+    const power = (/** @type {string[]} */ ...lines) => pageCensusFindings({ tier: 'town' }, { 'Systems/Power': lines }).map((f) => f.row);
+    const places = ['Head · the Elder', 'Second · the Priest', 'Third · the Reeve'];
+    for (const title of ['The ruling three of the Elder Council', 'The ruling two of the Elder Council', 'Who leads the Elder Council', 'No one stands at the head of the Elder Council']) expect(power(title, ...places), title).toEqual(['P16three']);
+    expect(power('Who really runs this town', 'The hall and the criminals', 'Who answers to whom', 'Organized Crime', 'through Bram Coil, the fence (Black market)', 'Ada Vell, the clerk, second in the Elder Council (Town hall) · brings the office', 'Who else the rulers serve')).toEqual([]);
     // P17 (CURES AFTER 20), positive control: the roll's goods stand one to a line; a service far down the list reds, a list of goods reads nothing,
     // and a service in the roll BEFORE it (Exports) or the line after its end (Food security) is not read as produced here
     const prod = (/** @type {string[]} */ ...lines) => ({ 'Systems/Economics': ['Exports', ...lines] });
@@ -141,6 +140,11 @@ describe('the rendered-dossier arm: one planted fault per row', () => {
     expect(pageCensusFindings({ tier: 'town' }, prod('Produced locally', 'Grain', 'Honey', 'Food security', 'Religious services')).map((f) => f.row)).toEqual([]);
     for (const [row, views] of Object.entries(halves)) expect({ row, found: pageCensusFindings({ tier: 'town' }, views) }).toEqual({ row, found: [] });
     expect(pageCensusFindings({ tier: 'town' }, PLANTS.P14.views)).toEqual([]);
+    // the Maize line's words, those of 2026-12-25 and the ones before: a crowd fed is no hamlet's
+    for (const line of ['So many people can be fed because maize and other grain are grown intensively and shared out through tribute.', 'Maize and other grain, grown intensively and redistributed through tribute, support dense populations.']) {
+      expect(pageCensusFindings({ tier: 'hamlet' }, { 'Systems/Economics': [line] }).length, line).toBe(1);
+      expect(pageCensusFindings({ tier: 'town' }, { 'Systems/Economics': [line] }), line).toEqual([]);
+    }
     // R24-A1: beside a birth alone, a rite, or care only by "Access to", no one here tends the sick: the line reads nothing
     for (const [name, institution] of [['Birth assistance', 'Midwife'], ['Religious services', 'Priest (resident)'], ['Herbal remedies', 'Access to apothecary']]) {
       expect(pageCensusFindings({ tier: 'town', institutions: [{ name: institution }], availableServices: { healing: [{ name, desc: '', institution }] } }, PLANTS.NOHEAL.views), name).toEqual([]);

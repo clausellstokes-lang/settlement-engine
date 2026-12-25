@@ -134,18 +134,18 @@ function coverageWords(pct) {
  */
 const CRISIS_SEEN = Object.freeze({
   'under siege': Object.freeze({ noun: 'the siege', seen: 'nothing comes in by road without the besiegers\' leave' }),
-  famine: Object.freeze({ noun: 'the famine', seen: 'people queue for what food is handed out, and every meal is smaller than the last' }),
-  'under occupation': Object.freeze({ noun: 'the occupation', seen: 'foreign officials give the orders, and the locals say as little as they can' }),
-  'politically fractured': Object.freeze({ noun: 'the quarrel over who rules', seen: 'no order is obeyed by everyone, and each side has its own following' }),
+  famine: Object.freeze({ noun: 'the famine', seen: 'people queue for what food is handed out' }),
+  'under occupation': Object.freeze({ noun: 'the occupation', seen: 'foreign officials give the orders' }),
+  'politically fractured': Object.freeze({ noun: 'the quarrel over who rules', seen: 'each side has its own following, so no order is obeyed by everyone' }),
   'indebted to outside power': Object.freeze({ noun: 'the debt to outsiders', seen: 'what is owed abroad is paid before anything the people here need' }),
-  'recently betrayed': Object.freeze({ noun: 'the betrayal', seen: 'someone they trusted sold them out, and neighbours watch each other' }),
+  'recently betrayed': Object.freeze({ noun: 'the betrayal', seen: 'neighbours watch each other, because someone they trusted sold them out' }),
   infiltrated: Object.freeze({ noun: 'the spies', seen: 'people lower their voices and wonder who is listening' }),
   'disease outbreak': Object.freeze({ noun: 'the sickness', seen: 'the sick are kept indoors, and people keep their distance from each other' }),
-  'succession void': Object.freeze({ noun: 'the empty seat', seen: 'no one holds the seat of power, and those who want it are counting their friends' }),
+  'succession void': Object.freeze({ noun: 'the empty seat', seen: 'with nobody in the seat of power, those who want it are looking for support' }),
   'beast & raider threat': Object.freeze({ noun: 'the beasts and raiders', seen: 'no one travels the roads alone or after dark' }),
   insurgency: Object.freeze({ noun: 'the rising', seen: 'armed bands defy those in charge, and people are careful whom they are seen with' }),
   'religious conversion': Object.freeze({ noun: 'the change of faith', seen: 'more people take up the new gods every week, and families argue over which to keep' }),
-  'slave revolt': Object.freeze({ noun: 'the revolt', seen: 'the enslaved have risen against their masters, and no one knows how far it will spread' }),
+  'slave revolt': Object.freeze({ noun: 'the revolt', seen: 'the enslaved have risen against their masters' }),
   wartime: Object.freeze({ noun: 'the war', seen: 'everyone has a view on what the fighting costs and who gains by it' }),
   'mass migration': Object.freeze({ noun: 'the families on the move', seen: 'carts piled with bundles crowd the roads' }),
 });
@@ -515,7 +515,7 @@ export function npcsHeadline(npcs) {
 // ── Hooks ──────────────────────────────────────────────────────────────────
 /** The group a reader knows, by the page the chapter prints the hook under (plotHooks.js :: PLOT_HOOK_SOURCE_PAGES). */
 const HOOK_GROUP_PLAIN = Object.freeze({
-  npcs: 'the people', relationships: 'the settlement’s ties', history: 'its history and its tensions',
+  npcs: 'the people', power: 'the conflicts between its powers', history: 'its history and its tensions',
   traditions: 'its traditions', viability: 'its outlook', defense: 'its defence', crisis: 'the crisis',
 });
 export function hooksHeadline(hooks) {

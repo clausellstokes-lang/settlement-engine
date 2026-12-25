@@ -414,7 +414,7 @@ export const FACTION_RENAME_SURFACES = Object.freeze([
   // GS-2 (ODQ §934.101): a conflict is fought between two POWER factions, so both homes of the
   // conflict list hold the faction's exact name as a party key and its token in the prose.
   ...CONFLICT_HOMES.flatMap(home => [
-    { path: `${home}.parties[]`, kind: /** @type {'key'} */ ('key'), why: 'a conflict party, the exact name of a power faction the Relationships page, the PDF and the Foundry journal print' },
+    { path: `${home}.parties[]`, kind: /** @type {'key'} */ ('key'), why: 'a conflict party, the exact name of a power faction the Power page, the PDF and the Foundry journal print' },
     { path: `${home}.desc`, kind: /** @type {'prose'} */ ('prose'), why: 'the conflict sentence names both parties' },
     { path: `${home}.plotHooks[]`, kind: /** @type {'prose'} */ ('prose'), why: 'a conflict hook can name a party' },
   ]),

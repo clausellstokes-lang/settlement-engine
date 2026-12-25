@@ -25,7 +25,7 @@ import { birthConfig } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
 const STARVING = 'The settlement is starving. Villagers are turning to banditry, and a merchant has offered to supply food at a price the settlement cannot pay in coin.';
-const SOLDIERS = "Someone is paying their soldiers more than their salary. The soldiers aren't saying who.";
+const SOLDIERS = "Their soldiers will not say who is paying them extra.";
 
 /** Every stored hook's text, the walk `hookTruthFindings` makes (crisis hooks excluded). */
 function storedTexts(s) {

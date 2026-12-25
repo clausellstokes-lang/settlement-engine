@@ -2,7 +2,7 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-The head for the chair's own lane on the dossier: ef331cd511 (hook green; every lane below but conflict-people and search-words).
+The head for the chair's own lane on the dossier: eebbefedfb (hook green; conflict-people is in it). The whole copy with sample-words: 4c59e06211 (hook green).
 
 ## The lanes that are in
 
@@ -31,9 +31,14 @@ The head for the chair's own lane on the dossier: ef331cd511 (hook green; every 
 | chair-late | 6a9f7607f5 | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account. Its last head: the paper ends with its last line beside a longer bookmark too, so the least height in siteWash.css is gone, as you said; and a short page of a settlement has as much painting under its paper as over it |
 | economics-true | e9df6d86eb | nothing | |
 | import-cures | fc1510df45 | nothing | the site's search made anew with its sentences |
-| trait-choices | 059de5319c | TownPersonPage.jsx, crisisCast.js | a line of Temperament or Flaw counts as written by its words, and what follows is told while it is written (what-changes); a refusal goes with the next letter |
+| trait-choices | 50606ede07 | TownPersonPage.jsx, crisisCast.js | a line of Temperament or Flaw counts as written by its words, and what follows is told while it is written (what-changes); a refusal goes with the next letter |
 | conflict-people | edbf1beca9 | nothing (its own last merges had settled followsTold.js) | a conflict of a power its maker hid is told by nobody, as what-changes has it. The search guard's planted good stands now where an institution trades it (economics-true) |
 | search-words | b364d04b05 | nothing | it came inside conflict-people, whose lane held it; its three security tests were green on the trial copy before |
+| sample-words | ab2f8759b6 | OutputContainer, three tabs, economicsView, dossierSearch, tonightSheet, useSampleFork | both wants; a text written for the pressure, a want, a secret stands on the maker's page Tonight too, which another lane had built since. Its second head comes late |
+| words-registers | 9419e8243a | CompendiumRoll, dossierSearch, landingProseGrounding, two registers | the two registers merged row by row (what one side took away goes, what one side added comes); no row written by hand |
+| words-forge | 61fdd98d2a | ownLines.js, titleSecretsPresentations.js, conflictTouched, powersReadTheRosterP31, oneEventOneTelling | both conditions of the powers' lines; two towns of a test say their quarrel in the words of the pass |
+| words-pages | b11768f300 | nothing left | |
+| compendium-true | a4a0700407 | CatalogTabs, CompendiumRoll, sectionLists, searchIndex, institutionSearchEntries, the site map's and the search's tests | wide-compendium's four parts of Size and region with its heads and lines; an institution's own line asked where the list and the search both read it; the data generated once from all |
 
 ## Cures that are the join's own
 
@@ -53,6 +58,8 @@ The head for the chair's own lane on the dossier: ef331cd511 (hook green; every 
 - h. About's drawn page: "Food" where it said "Food security", no "Stabling" at the taverns, and "Baked goods" at the mills, as the forged town's own
   Economics prints them now. tests/ui/aboutTown.test.jsx, red over the start commit, is green.
 - f. "Designer mode": the search held it as a typed word; it has "builder" and "builder mode" in its place.
+- The list at the address of a settlement the Library does not hold had two papers: one lane had moved it to the Library's own ground, another still drew a
+  settlement's paper under it. It has one now, as wide as the Library's (572 px at 620, 720 at 768), src/styles/librarySheet.css.
 - src/components/home/ScrollCue.jsx: its arrow came from the icon library past the site's gate (tests/lint/lucideTotality.test.js was red); it is the same
   two strokes, drawn in place. e2e/home-scroll-cue.spec.js, 13 of 13.
 - docs/BRAND_AND_STYLE.md and its test stand as the guidelines lane left them (the chair's word): the guide is set right in lane/guide-2026-12-25.
@@ -61,12 +68,18 @@ The head for the chair's own lane on the dossier: ef331cd511 (hook green; every 
 
 - tests/property/espionageRiderDormancyFence.test.js: green after economics-true, its number unmoved.
 - tests/ui/whatChangesFollows.test.js (66 settlements): green after what-changes' second part, after economics-true, and after import-cures, trait-choices and
-  wide-dossier together, all six sizes; the fence with it.
+  wide-dossier together, and again after conflict-people, all six sizes; the fence with it each time.
 
 - Browser, after chair-late's 6a9f7607f5: paper-ends-with-its-text whole (every public address, every page of a saved, made and shared settlement, at both sizes),
   dossier-box-outline and the pages of dossier-uses-the-screen are green. Three cases of dossier-editing-pages asked that a short page's paper end with its text;
   it is held longer now by the owner's newest order, so they leave held pages to paper-ends-with-its-text. The NPC cases of dossier-uses-the-screen wrote "#" in
-  what is a line of Flaw since trait-choices; they write in the secret's line. Both to be run again, and with them back-one-screen, whose two reds were a full machine's.
+  what is a line of Flaw since trait-choices; they write in the secret's line. Run again, with
+  back-one-screen, whose two reds were a full machine's: 16 of 16.
+
+## The joined tree proved whole, before the words lanes (after sample-words and trait-choices' second turn)
+
+- npm run build: green. scripts/boot-smoke.mjs --dist dist: PASS, 807 of 807 chunks. No ring among the 807 chunks and 14226 edges.
+- typecheck 167 of 167, domain-strict 1113 of 1113, lint 0 errors (the push hook, at 4c59e06211). The dormancy fence: green, its number unmoved.
 
 ## The proof of the first half
 
@@ -85,14 +98,17 @@ The head for the chair's own lane on the dossier: ef331cd511 (hook green; every 
 
 ## What is next
 
-economics-true's second turn ("ECONOMICS ENDS AGAIN:"), power-says, search-ideas ("SEARCH IDEAS END"), sample-words' first head ("SAMPLE WORDS END:") and late
-its second ("SAMPLE WORDS END AGAIN:"); cure j; then the wording pass: words-registers 9419e8243a, words-forge 58a9237f71, words-pages ("WORDS PAGES TESTS END AGAIN:");
-at the very end compendium-true ae3eaf089e (with the fixed ids under "When priorities combine") and guide d894a2c292. search-ideas, sample-words and the words lanes
-have been merged on trial beside this branch, so their clashes are known. After words-registers AND compendium-true: `npm run gen:compendium-data` once. After
-search-ideas: `npm run gen:site-search` once more.
+By the chair's word, as each is cleared: economics-true's second turn ("ECONOMICS ENDS AGAIN:"), import-cures' second turn ("IMPORT CURES END AGAIN:"), power-says,
+conflict-people's cures ("CONFLICT PEOPLE END AGAIN:"), search-ideas' second end ("SEARCH IDEAS END AGAIN:"), the chair's own commits on chair-late, late sample-words'
+second head ("SAMPLE WORDS END AGAIN:"), and guide d894a2c292. search-ideas and guide have been merged on trial beside this branch, so their clashes are known. After
+search-ideas: `npm run gen:site-search` once more, the names of its tables follow the wording pass, and the page /search is set in one column. Where import-cures'
+second turn meets economics-true: no chain whose own import was taken off is made here or passes (Fine metalwork and jewelry, Wine). Where chair-late meets the words:
+its third line of "equilibrium" and its keeperPlace in dmPowerLines.js stand, and WhoRunsThisTownPanel.jsx stays deleted. Cure j stands open.
+`npm run gen:compendium-data` is done: words-registers and compendium-true are both in.
 
 Left alone by the chair's word until it says so, but where a merge needs them (the conflicts move to Power): RelationshipsTab.jsx, PowerTab.jsx, powerView.js,
-DossierRail.jsx, SectionList.jsx, pdf/sections/WhoRunsThisTown.jsx, foundry/journalPages.js.
+DossierRail.jsx, SectionList.jsx, pdf/sections/WhoRunsThisTown.jsx, foundry/journalPages.js, PointPeopleLine.jsx, dossierSearch.js's kind "conflict",
+editKit/kinds/relationships.js.
 
 ## What is red and why
 
@@ -109,17 +125,33 @@ DossierRail.jsx, SectionList.jsx, pdf/sections/WhoRunsThisTown.jsx, foundry/jour
   row test; the layer of "Back to top" and Tonight's page in their registers) or was chair-cures' to set; tests/domain/display/offerStepsServed is an old
   red whose case account renamed.
 
+- The two registers of what a line presumes, after the words lanes; no row was added by hand, they are for the chair's one run of the doors.
+  presumption-classes: 2124 hits, 2123 banked, 9 fresh, 8 stale, ceiling 2123. presumed-things: 25 fresh, 5 stale, 3 strip sites fresh. The fresh ones lie in
+  townOffers.js, passingTrade.js, powerPlaceNotes.js, threatAssessment.js, postureLineDisqualifiers.js, PrivacySettings.jsx, PrivacyPage.jsx, TermsPage.jsx, HowToUse.jsx,
+  SavedOnCreate.jsx, and the strip sites in SearchPage.jsx, siteIndex.js, siteMatch.js: lines of the lanes, moved or written since the last bank.
+
 ## For the chair
 
-- src/domain/townEdit/houseWorking.js asks generators/economy/goodsAtSeam.js (import-cut): a new edge from domain to generators, written into the list of
-  tests/build/domainGeneratorsBoundary.test.js with its reason, as the lists before it were. That list is to shrink; strike it if you see another way.
-- The page /search lists the site's pages in two columns at a desk, as its lane built it.
+- Settled by the chair: the edge from src/domain/townEdit/houseWorking.js to generators/economy/goodsAtSeam.js stays in its list
+  (tests/build/domainGeneratorsBoundary.test.js); the page /search becomes one column, after search-ideas.
 
 ## Places where two lanes said the same thing in different words
 
 1. The button of the Privacy page's row "Jump to" for the part account renamed "A copy of your data, and deleting it". wide-text: "Exporting and deleting";
    it reads "Copying and deleting", the chair's words.
 2. The Guide, "Data and privacy" (account) and its lasting id (site-search): account's words stand.
+
+3. The line under "Institutions" in the Compendium. Before: "Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others."
+   The wording pass: "Every institution a settlement can hold, with the powers it backs, its services, and what it needs and makes." compendium-true: "Every institution a
+   settlement can hold, with the powers it backs, the services it can offer, and what it needs and makes." It reads as compendium-true has it.
+4. The Compendium, Economy, "Exports and imports", its first words. import-cures: "Exports are what a settlement makes beyond its own needs; imports are what it lacks and
+   brings in." compendium-true: "Exports are what a settlement sells: what it makes beyond its own needs, and goods that only pass through. Imports are what it lacks and must
+   bring in." It reads as compendium-true has it, since goods do pass through; import-cures had taken "must" out.
+5. The same page says one thing twice. "Exports and imports" (compendium-true): "An import you take off no longer comes in. Unless the settlement has enough of its own, what is
+   made from it grows dearer or is no longer sold." "Goods and services" (import-cures): "An import you take off no longer comes, and an export you take off is no longer sold."
+   Both stand; the first half of the second could go.
+6. The trafficker's way with people (titleSecretsPresentations.js). words-registers: "Will not be seen talking to strangers." words-forge, later:
+   "Will not be seen talking to anyone new." The later one stands.
 
 ## Sentences proposed to the chair
 

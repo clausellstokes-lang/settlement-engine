@@ -236,7 +236,9 @@ function hallOf(s, ruler, three) {
   // the head, the second and the third, where all three stand; else the third, which counts no rank
   const syndicate = rung === 'none' && factsOf(s).crime === 'organized';
   const ranks = new Set(three.map((x) => x.rank));
-  const variant = rung === 'capture' && !agents.length ? 2 : syndicate ? (ranks.has(2) && ranks.has(3) ? 1 : 2) : 0;
+  // EACH FACT ONCE (the owner's words of 2026-12-25): where a ruling face answers to the criminals, "Who answers to whom" names them with
+  // their place (display/whoRunsShown.js), so the line takes the rung's third: what it means for the town
+  const variant = agents.length || rung === 'capture' ? 2 : syndicate ? (ranks.has(2) && ranks.has(3) ? 1 : 2) : 0;
   return { rung, label: CAPTURE_RUNG_LABELS[rung], line: CAPTURE_LINES[rung][variant](facts), source: 'hallCapture.js :: writeHallCapture' };
 }
 
@@ -276,13 +278,15 @@ export function dmPowerViewOf(settlement) {
     const lends = patronage.powers.flatMap((p) => p.patrons.filter((pt) => pt.id === id && pt.boost > 0)
       // the rank-2 face takes the third line, every other place the second (variant 0 is the boosts block's)
       .map((pt) => ({ powerName: p.power, kind: pt.kind, share: pt.share, boost: pt.boost, line: patronLine(pt, p.power, rank === 2 ? 2 : 1) })));
+    // every other power the face serves in the open, one that gains nothing by it too: the go-between's line, which claims the place and the share alone
+    const serves = patronage.powers.flatMap((p) => p.patrons.filter((pt) => pt.id === id && pt.kind === 'open').map((pt) => ({ powerName: p.power, line: patronLine(pt, p.power, 1) })));
     return {
       rank, ...faceOf(card, s),
       // COHERENCE-POWERS-5 (N7): the keeper of an empty seat is labelled in the seat row's caretaker form (seatKeeper.js)
       ...(rank === 'steward' && keeperFormOf(s) ? { place: keeperFormOf(s) } : {}),
       openPowers: membershipsOf(card).filter((m) => m.power !== ruler).map((m) => ({ powerName: m.power, rank: m.rank })),
       answersTo: a ? { guild: a.power || a.house, handler: handler ? String(handler.name ?? '') : null } : null,
-      lends,
+      lends, serves,
     };
   });
 

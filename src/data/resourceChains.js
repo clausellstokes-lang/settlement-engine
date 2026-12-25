@@ -281,25 +281,25 @@ export const INDUSTRY_WATER_NEEDS = {
     required: !0,
     names: ["Tannery", "Tanners", "Tanner (established)"],
     alternatives: WATER_SUPPLY_ROWS,
-    reason: "Tanning requires large amounts of water for processing hides",
+    reason: "Tanning hides takes a great deal of water",
   },
   "Dyers' guild": {
     required: !0,
     names: ["Dyers' guild", "Dyer"],
     alternatives: WATER_SUPPLY_ROWS,
-    reason: "Dyeing textiles requires significant water for preparation and rinsing",
+    reason: "Dyeing cloth takes plenty of water, to prepare it and to rinse it",
   },
   Brewery: {
     required: !0,
     names: ["Brewery", "Brewer"],
     alternatives: WATER_SUPPLY_ROWS,
-    reason: "Brewing requires clean water for production",
+    reason: "Brewing takes clean water",
   },
   "Paper mill": {
     required: !0,
     names: ["Paper mill"],
     alternatives: WATER_SUPPLY_ROWS,
-    reason: "Paper production requires water for pulping and processing",
+    reason: "Making paper takes water for the pulp",
   },
 };
 

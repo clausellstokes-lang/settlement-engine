@@ -33,6 +33,7 @@ import { groupPlotHooksBySourcePage } from '../../src/domain/dossier/plotHooks.j
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import { RELATIONSHIP_CHOICES, RELATIONSHIP_SELECTIONS } from '../../src/domain/relationships/canonicalRelationship.js';
 import RelationshipsTab from '../../src/components/new/tabs/RelationshipsTab.jsx';
+import PowerConflicts from '../../src/components/new/tabs/power/PowerConflicts.jsx';
 
 const EMPTY = { campaigns: [], savedSettlements: [] };
 beforeEach(() => { act(() => { useStore.setState(EMPTY); }); });
@@ -99,14 +100,14 @@ describe('Part 7: Relationships', () => {
       { intensity: 'high', parties: ['Temple', 'Watch'] }, { intensity: 'moderate', parties: ['Carters', 'Dyers'] }, { intensity: 'high', parties: ['Council', 'Watch'] },
     ],
   });
-  test('each list by the kind it prints, then by name; the conflicts worst first; the filters A to Z after the choice that takes all', () => {
+  test('each list by the kind it prints, then by name; the conflicts (on the Power page) worst first; the filters A to Z after the choice that takes all', () => {
     const c = draw(<RelationshipsTab settlement={town} />);
     const text = (sel) => words(c, sel).join(' | ');
     inOrder(text('.lk-relationships-neighbour'), ['Yarrow', 'Dulwich', 'Wick']);
     inOrder(text('.lk-relationships-neighbour'), ['Ada Pell', 'Oren Vask', 'Amber', 'Salt', 'Wool']);
     inOrder(text('.lk-relationships-contact'), ['Zed', 'Nell', 'Tam']);
     expect(words(c, '.lk-relationships-tie').map((t) => ['Ivo', 'Ann', 'Zoe', 'Una'].find((n) => t.includes(n)))).toEqual(['Ivo', 'Ann', 'Zoe', 'Una']);
-    expect(words(c, '.lk-relationships-conflict').map((t) => t.match(/Council|Temple|Carters|Weavers|Bakers/)?.[0])).toEqual(['Council', 'Temple', 'Carters', 'Weavers', 'Bakers']);
+    expect(words(draw(<PowerConflicts settlement={town} reader={false} />), '.lk-power-conflict').map((t) => t.match(/Council|Temple|Carters|Weavers|Bakers/)?.[0])).toEqual(['Council', 'Temple', 'Carters', 'Weavers', 'Bakers']);
     const [types, from] = [...c.querySelectorAll('.lk-relationships-filters')].map((p) => words(p, 'button, [role="button"]'));
     expect(types).toEqual(['All (4)', 'Allies (3)', 'Rivals (1)']);
     expect(from).toEqual(['All settlements', 'Dulwich', 'Mirefield', 'Wick', 'Yarrow']);
@@ -257,7 +258,7 @@ describe('Part 17: History', () => {
 describe('Part 18: Plot hooks and Guidance', () => {
   test('the hooks by the page they come from; the groups of the Guidance, the grievances and the connections', () => {
     const hooks = frozen([{ category: 'npc', text: '1' }, { category: 'faction', text: '2' }, { category: 'tension', source: 'Traditions', text: '3' }, { category: 'safety', text: '4' }, { category: 'economics', text: '5' }, { category: 'no such', text: '6' }]);
-    expect(groupPlotHooksBySourcePage(hooks).map((g) => [g.page.label, g.hooks[0].text])).toEqual([['Defence', '4'], ['History', '6'], ['NPCs', '1'], ['Outlook', '5'], ['Relationships', '2'], ['Traditions', '3']]);
+    expect(groupPlotHooksBySourcePage(hooks).map((g) => [g.page.label, g.hooks[0].text])).toEqual([['Defence', '4'], ['History', '6'], ['NPCs', '1'], ['Outlook', '5'], ['Power', '2'], ['Traditions', '3']]);
     const aiSettlement = frozen({ name: 'M', dmCompass: { hooks: ['h'], redFlags: ['r'], twist: 't' }, frictionPoints: [{ who: 'Smiths', what: 'a' }, { who: 'Bakers', what: 'b' }],
       connectionsMap: [{ from: 'Tam', nature: 'n', to: 'X' }, { from: 'Bo', nature: 'n', to: 'Z' }, { from: 'Bo', nature: 'n', to: 'Y' }] });
     const c = draw(<DMCompassTab settlement={aiSettlement} />);

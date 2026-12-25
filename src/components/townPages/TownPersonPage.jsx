@@ -113,7 +113,7 @@ const PART_HEAD = Object.freeze({ name: W.name, 'temperament:temperament': W.tem
 /** The secret line: drawn on the maker's own editing page alone; no reader's page and no preview draws a word of it; read by the
  * chair by message.
  * @param {any} c @returns {string} */
-const secretWordsOf = (c) => (typeof c?.secret === 'string' ? c.secret : String(c?.secret?.what || ''));
+const secretWordsOf = (c) => (typeof c?.secret === 'string' ? c.secret : String(writtenOrStored(c?.secret, 'what') || ''));
 /** THE GOAL'S TWO LINES (THE CHAIR's yes of 17:47 UTC on 2026-12-19): the person's present goal, read through the one door every
  * goal print site reads (npcInteriorityRead.js :: npcGoalShownOf); a half the crossed pair's rule withholds starts empty. */
 const GOAL_PART = Object.freeze({ 'goal-short': 'short', 'goal-long': 'long' });
@@ -170,7 +170,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const [aside, setAside] = useState(/** @type {null | { changes: Record<string, unknown>[], town: any }} */ (null));
   const laidAside = useRef(aside); // the same, for a press that waits its turn
   const putAside = (/** @type {typeof aside} */ now) => { laidAside.current = now; setAside(now); };
-  const shownTown = aside ? aside.town : town;
+  const shownTown = useTelling(aside ? aside.town : town); // SAMPLE WORDS: the words that stand on their entry
   const townName = town?.name || '';
   const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
   const card = useMemo(() => (personKey == null ? null
@@ -249,7 +249,8 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const listed = lists[key];
     if (!listed || !card) return '';
     const goalPart = GOAL_PART[/** @type {keyof typeof GOAL_PART} */ (key)];
-    if (goalPart) return String(npcGoalShownOf(shownTown, card).goal?.[goalPart] || '');
+    const goal = goalPart && npcGoalShownOf(shownTown, card).goal?.[goalPart];
+    if (goalPart) return String((goal && goal === card.goal?.[goalPart] && writtenFor(card.goal, goalPart)) || goal || '');
     if (key === 'secret') return withStop(secretWordsOf(card)); // stored without its full stop, printed with it, as on their entry
     if (key === 'constraint' && older !== null) return older;
     if (key === 'presentation') return dealingShown(card, shownTown);
@@ -679,3 +680,4 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     </Surface>
   );
 }
+import { toldOf as writtenOrStored, writtenFor } from '../../domain/display/writtenWords.js'; import { useTelling } from '../dossier/useSampleWords.js';

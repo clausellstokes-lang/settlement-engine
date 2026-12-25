@@ -265,7 +265,7 @@ describe('C6 (rendered half) — the DM expansion and the public-dossier boundar
   test('a DM viewer gets the deriving record; a player viewer gets the line alone', () => {
     seedStore();
     const dmText = renderTab().textContent;
-    expect(dmText).toContain('DM truth');
+    expect(dmText).toContain('How the clerk knows'); // RE-AIMED (the owner's words of 2026-12-25: "replace anything that says DM secret only or such immersion breaking language"): was 'DM truth'
     expect(dmText).toContain('a story we seeded in their court');
     cleanup();
     seedStore();
@@ -277,7 +277,7 @@ describe('C6 (rendered half) — the DM expansion and the public-dossier boundar
     // DM-nulled date would red here rather than silently giving two viewers two voices.
     expect(dmText).toContain(composedLine());
     // …while the expansion is the only DM-gated half. The line above is the anchor.
-    expectAbsentWithAnchor(playerText, 'DM truth', NEIGHBOUR_MIRROR_HEADING, 'player view keeps the line, drops the expansion');
+    for (const label of ['How the clerk knows', 'DM truth']) expectAbsentWithAnchor(playerText, label, NEIGHBOUR_MIRROR_HEADING, 'player view keeps the line, drops the expansion');
   });
 
   test('a PUBLIC dossier renders none of the block — not the line, not the heading', () => {

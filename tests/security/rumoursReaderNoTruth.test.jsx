@@ -5,7 +5,7 @@
  *
  * THE GUARANTEE. Every row of a stamp's `town:rumors` site carries its telling and where it is heard, and nothing else. On a
  * reader's faces (the players' view, the shared page) the Rumours tab draws a lifted rumour's telling and where it is heard and
- * no truth, kind or card of any rumour, and no "DM truth"; a realm rumour's truth reaches no reader's face. The maker's own
+ * no truth, kind or card of any rumour, and no "Off the record" (the label, once "DM truth"); a realm rumour's truth reaches no reader's face. The maker's own
  * page (the positive control) draws each truth.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -56,7 +56,7 @@ describe('the stamp carries the rumour alone', () => {
 
 describe('a reader\'s faces draw no truth, kind or card, ever', () => {
   for (const [face, props] of /** @type {const} */ ([['the players\' view', { playerView: true }], ['the shared page', { publicDossier: true }]])) {
-    it(`${face}: the lifted rumours drawn, no truth, kind or card of any rumour, no "DM truth", no realm truth`, () => {
+    it(`${face}: the lifted rumours drawn, no truth, kind or card of any rumour, neither label of it, no realm truth`, () => {
       useStore.setState({ campaigns: [{ id: 'c-1', settlementIds: ['zq-row'], worldState: { spatialLedgers: { rumorLedgers: {} } } }], savedSettlements: [] });
       const { container } = render(<RumorsTab settlement={stamped} saveId="zq-row" {...props} />);
       const text = container.textContent || '';
@@ -64,7 +64,7 @@ describe('a reader\'s faces draw no truth, kind or card, ever', () => {
       expect(rows.length).toBeGreaterThan(0);
       for (const r of rows) expect(text, 'the positive control: the rumour is drawn').toContain(r.telling);
       for (const s of secretsOf()) expect(text.includes(s), s).toBe(false);
-      expect(text).not.toContain('DM truth'); // anchored: the same text is found to hold each rumour's telling above
+      for (const label of ['Off the record', 'DM truth']) expect(text).not.toContain(label); // anchored: the same text is found to hold each rumour's telling above
       expect(text).not.toContain(TRUTH.trueHeadline); // anchored: the same text is found to hold each rumour's telling above
       expect(text).not.toContain(TRUTH.divergence[0]); // anchored: the same text is found to hold each rumour's telling above
       expect(container.querySelectorAll('[data-dm-truth-label]')).toHaveLength(0);

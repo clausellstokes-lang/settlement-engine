@@ -8,11 +8,11 @@
  * THE DOUBLING EXISTS UNTIL THE SWITCH (the fifteenth chair's ruling on F2, 2026-12-05, item 4, with Power in Economics'
  * place). The live tab keeps its own copy of each mirrored derivation; the guard (tests/ui/powerRegisterProves.test.jsx)
  * holds the printed result equal over the module's table. The mirrored derivations, each named by the live symbol it
- * mirrors in the old PowerTab.jsx (until its switch), power/PowerStrata.jsx or WhoRunsThisTownPanel.jsx:
+ * mirrors in the old PowerTab.jsx (until its switch) or power/PowerStrata.jsx, and one that is the page's own:
  *   1. PowerTab's CAPTURE table (its five labels only): CAPTURE_LABEL;
  *   2. PowerStrata's ARCHETYPE_LABEL, RELATIONSHIP_META's labels (metaFor's fallback), `seatListTitle`, `shareKnown`,
  *      `chipDirection`: ARCHETYPE_LABEL, kindLabelOf, seatListTitle, shareKnown, chipDirection;
- *   3. WhoRunsThisTownPanel's PLACE, RANK_WORD, `carriesTitle`, `titleAfter`: PANEL_PLACE, PANEL_RANK_WORD, titleAfter.
+ *   3. `titleAfter`, how a person's title stands after their name in the owner's part "Who really runs this town".
  * Section 4, THE OWNER'S ORDER (LOOK HOUSES 8, 2026-12-12), is the one place the register departs from the live order: each
  * list as the chair ruled Power's rows (E-80 point 7 (c)), through the one helper; it orders what it is handed and changes
  * nothing of it.
@@ -112,9 +112,7 @@ export function shareKnown(r) {
 /** The way a tie is moving; one that is not moving prints no word, nor one where a power is losing ground ("declining"), which its own line tells. @param {{ pair: string[], direction: string }} e */
 export const chipDirection = (e) => (e.direction === 'stable' || e.direction === 'declining' ? '' : e.direction);
 
-// ── 3 · WhoRunsThisTownPanel ──
-export const PANEL_PLACE = Object.freeze({ 1: 'Head', 2: 'Second', 3: 'Third', steward: 'Steward' });
-export const PANEL_RANK_WORD = Object.freeze({ 1: 'first', 2: 'second', 3: 'third' });
+// ── 3 · a person's title after their name ──
 const carriesTitle = (/** @type {unknown} */ name, /** @type {string} */ title) => new RegExp(`(^|[^\\p{L}])${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'iu').test(String(name || ''));
 /** @param {{ name?: string, title?: string } | null | undefined} face */
 export const titleAfter = (face) => (face?.title && !carriesTitle(face.name, String(face.title)) ? `, ${face.title}` : '');
@@ -172,20 +170,3 @@ export function webShownOf(groups) {
  * InstitutionLink prints it), never the stored label: a house the door re-names stands where its printed name sorts.
  */
 export const supportShownOf = (groups, record) => groups.map((g) => ({ ...g, edges: orderByName(g.edges, (e) => houseNameShownOf(e.name, record)) }));
-
-/**
- * P6, the owner's panel: the ruling three by rank and what a face lends, as they stand; a face's "also ... in" A to Z by the
- * power's name; the guilds A to Z, their handlers A to Z, each handler's agents A to Z; the fronts by the house's printed
- * label (the door's, over the record the page is handed), then the face's name; the boosts A to Z.
- */
-export function panelShownOf(view, record) {
-  if (!view) return view;
-  const faceName = (f) => f.name;
-  return {
-    ...view,
-    rulingThree: view.rulingThree.map((f) => ({ ...f, openPowers: orderByName(f.openPowers, (m) => m.powerName) })),
-    answers: orderByName(view.answers, (g) => g.guild).map((g) => ({ ...g, handlers: orderByName(g.handlers, faceName).map((h) => ({ ...h, agents: orderByName(h.agents, faceName) })) })),
-    fronts: orderByName(orderByName(view.fronts, faceName), (f) => institutionHouseLabelShownIn(f.house, record)),
-    boosts: orderByName(view.boosts, (b) => b.powerName),
-  };
-}

@@ -61,11 +61,11 @@ const fits = (kind, rec) => !kind || (kind === 'people' ? inBuckets(rec, ['garri
 const MACHINERY = /legitimacy|institutional|governance|governing|structur|faction|civic|rather than|Formal title|contingent|consolidat|accountab|capacity|settlement/i;
 const DEFENCE_WORDS = /\bsoldiers?\b|\bgarrison|\b(?:walls|walled)\b|\bhospitals?\b|Guard Captain/i;
 const SUBORDINATE = new RegExp([
-  'Heads an old family while the seat', 'Serves the faith under its leaders', 'Belongs to a lesser', 'Runs a smaller house',
+  'Heads an old family\\. Its name counts', 'Heads an old family, whose old duties', 'Serves the faith under its leaders', 'Belongs to a lesser', 'Runs a smaller house',
   'Leads a squad', 'Works spells under', 'Holds an office', 'Holds a place',
   'under (its|the|a) (leaders|senior casters|seat|crew)', 'behind the leading', 'a lesser (old )?family', 'smaller house',
-  'takes orders from', 'only as strong as the seat', 'without the seniors\'? leave', 'has little say',
-  'decides? what it (may|can) do', 'offices that run things', 'truly runs? the seat', 'say (slowly )?shrinks',
+  'takes orders from', 'counts for less now that fewer people obey the seat', 'without the seniors\'? leave', 'has little say',
+  'decides? what it (may|can) do', 'fewer people wait for the family', 'truly runs? the seat', 'say (slowly )?shrinks',
 ].join('|'));
 const UNDER = /under its leaders|under the senior casters|under the crew's boss|in a crew|Works spells|Serves the faith|Holds a place/;
 

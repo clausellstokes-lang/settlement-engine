@@ -118,7 +118,7 @@ describe('dawn_work behavior', () => {
       institutions: [],
       activeConditions: [{ archetype: 'food_anchor_lost', severity: 1.0 }],
     });
-    expect(starving.text.toLowerCase()).toMatch(/(forager|granary queue|search for food)/);
+    expect(starving.text.toLowerCase()).toMatch(/(forager|queue at the granary|looking for food)/);
   });
 
   it('changes tone when defense is critical', () => {
@@ -196,7 +196,7 @@ describe('child_warnings behavior', () => {
     // DAILY-2 B2 D2 (LINES-1 § child_warnings): the plagued country's warning is a line of the monster pool, picked among
     // those the record holds (this nameless record holds no road, so not "the road past sundown"): the pin re-recorded to the
     // meaning it guarded, the top threat said by its own kind's warning and cited.
-    expect(CHILD_WARNINGS.monster_pressure.map((l) => `Children are warned about ${l.text}.`)).toContain(s.text);
+    expect(CHILD_WARNINGS.monster_pressure.flatMap((l) => ['Children are warned about', 'Parents here warn their children about', 'The warning children hear most is about'].map((opening) => `${opening} ${l.text}.`))).toContain(s.text);
     expect(s.references.some(r => r.type === 'threat')).toBe(true);
   });
 
@@ -376,7 +376,7 @@ describe('recent_changes behavior', () => {
   });
 
   // The measure's worked example (rmeasure/R-REPORT.md, R4): C dp-thorp-24, born as the page battery births it, holds a
-  // plague in force and printed "There is sickness about, and it is getting close to a real outbreak." beside its fever.
+  // plague in force and printed "There is sickness about that is getting close to a real outbreak." beside its fever.
   it('the born plague thorp (C dp-thorp-24) says no imminent plague line', async () => {
     const boundary = await import('../../src/domain/density/densityCreateBoundary.js');
     await boundary.loadGenerationLawPayloads();
@@ -385,7 +385,7 @@ describe('recent_changes behavior', () => {
     const text = deriveDailyLife(town, { audience: 'owner' }).slots.recent_changes.text;
     expect(IMMINENT_OF('plague').filter((t) => text.includes(t))).toEqual([]);
     // point 124 (the pick keys on the town's id): the in-force plague line is now K1 of the same pool (it was K2 under the name)
-    expect(text).toBe('Sickness has broken out in the place, and more people are falling ill.');
+    expect(text).toBe('Sickness has broken out, and more and more people are ill.');
   });
 
   // RULING 122-B-2 (F6, UNIT 2 (b)): THE FIVE EXCLUSIONS NO CASE HELD (the independent reader): plague T2 (it needs a sick

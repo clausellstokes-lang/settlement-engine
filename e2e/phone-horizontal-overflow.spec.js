@@ -490,10 +490,8 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     const clean = await unreachable(page);
     expect(clean.reachedEnd, reachEndReport('/', clean)).toBe(true);
     expect(clean.under, 'presence control: the landing is clean before the plant').toEqual([]);
-    expect(await page.evaluate((attr) => {
-      const a = document.querySelector(`[${attr}] [aria-label="Back to top"]`);
-      return !!a && getComputedStyle(a).visibility === 'hidden';
-    }, BOTTOM_NAV_ATTR), 'presence control: at the landing\'s own end the bar\'s "Back to top" seat stands hidden').toBe(true);
+    // RE-AIMED (the owner's words of 2026-12-25: "the phone view gets the back to the top floating arrow in the bottom right"): was the bar's last seat, hidden
+    await expect(page.locator('[aria-label="Back to top"]'), 'control: at the landing\'s own end the arrow "Back to top" is not drawn').toHaveCount(0);
 
     const cleanHeight = clean.reachHeight;
     // A SEPARATE TASK from the plant below, so the scroll event this queues is dispatched
@@ -538,11 +536,9 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     });
 
     const planted = await unreachable(page);
-    // the bar's own "Back to top" seat, hidden at the landing's own end and shown at the grown page's end (below)
-    const arrowShown = await page.evaluate((attr) => {
-      const a = document.querySelector(`[${attr}] [aria-label="Back to top"]`);
-      return !!a && getComputedStyle(a).visibility === 'visible';
-    }, BOTTOM_NAV_ATTR);
+    // the corner's arrow "Back to top", absent at the landing's own end and drawn at the grown page's end, outside the bar (below)
+    const arrows = await page.evaluate((attr) => [...document.querySelectorAll('[aria-label="Back to top"]')]
+      .map((a) => (a.closest(`[${attr}]`) ? 'in the bar' : a.closest('.sf-back-to-top') ? 'in the corner' : 'elsewhere')), BOTTOM_NAV_ATTR);
     expect(planted.reachedEnd, reachEndReport('/ (with a late-growing block planted)', planted))
       .toBe(true);
     expect(
@@ -558,20 +554,19 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     expect(planted.under[0].name).toBe('PLANTED under the bar, after the growth');
     expect(planted.under[0].past, 'the plant sits under the bar by the bar\'s own height')
       .toBe(planted.barHeight);
-    // RE-AIMED (CURES BROWSER 1): on a phone the "Back to top" arrow is the bottom bar's last seat (CURES LOOK 1, unit (22)
-    // item 1, the chair's order of 01:18 UTC on 2026-12-16), so it is no longer one of the page's own controls; its arrival
-    // at the grown page's end is read from the bar's seat instead, which App.jsx shows at `y > 400`.
+    // RE-AIMED (2026-12-25): on a phone the arrow "Back to top" floats in the corner over the bar, so it is one of the page's own controls,
+    // drawn at `y > 400` (App.jsx). Was: the bar's last seat, which the count leaves out.
+    expect(
+      arrows,
+      'the corner\'s "Back to top" is drawn at `y > 400` and the landing\'s own end is 281px, so it is absent at the '
+      + 'clean measurement and drawn once the plant has grown the page past three thousand. Its arrival is itself '
+      + 'evidence that the loop came to rest at the GROWN page\'s end and not at the landing\'s own.',
+    ).toEqual(['in the corner']);
     expect(
       planted.pageControls,
-      'the page\'s own controls should be the clean landing plus the two plants, and no more: '
+      'the page\'s own controls should be the clean landing plus the two plants and the corner\'s arrow, and no more: '
       + 'anything larger means the page gained a control this control does not know about.',
-    ).toBe(clean.pageControls + 2);
-    expect(
-      arrowShown,
-      'the bar\'s "Back to top" seat shows at `y > 400` and the landing\'s own end is 281px, so it is hidden at the '
-      + 'clean measurement and shown once the plant has grown the page past three thousand. Its arrival is itself '
-      + 'evidence that the loop came to rest at the GROWN page\'s end and not at the landing\'s own.',
-    ).toBe(true);
+    ).toBe(clean.pageControls + 3);
   });
 });
 
@@ -1009,7 +1004,7 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
       await page.locator('.lk-dr__verbs--draft').waitFor({ state: 'attached', timeout: 60_000 });
       await page.keyboard.press('Escape').catch(() => {});
       await check('a made settlement');
-      if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+      if (await page.locator('.lk-dr-row__more[data-part="actions"]').isVisible()) await page.locator('.lk-dr-row__more[data-part="actions"] > summary').click();
       await page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ }).click();
       await standsOnCreate(page).waitFor({ timeout: 15_000 });
       await rest();
@@ -1071,13 +1066,13 @@ test.describe('phone layout: the draft\'s "How it was made" keeps the focus at 3
     await page.goto('/create');
     await settle(page, '/create');
     await page.getByRole('button', { name: /^(Forge|Generate) a / }).first().click();
-    await page.getByPlaceholder('Search this dossier').first().waitFor({ timeout: 60_000 });
+    await page.getByRole('searchbox', { name: 'Search this dossier' }).first().waitFor({ timeout: 60_000 });
     const panel = page.getByRole('dialog', { name: 'How it was made' });
     // RE-AIMED (CURES BROWSER 1): on a phone the draft's actions stand in the docked row's "Actions" menu, the box's own
     // lines in the box's order (DRAFT ACTIONS 7 S3, X-4 point 2 (c); src/components/organic/DossierRail.jsx), where the
     // toolbar's "More draft actions" menu held them. The keyboard opens it and walks its lines to the control.
-    const menu = page.locator('.lk-dr-row__menu');
-    const opener = page.locator('.lk-dr-row__more > summary');
+    const menu = page.locator('.lk-dr-row__menu[aria-label="Actions"]');
+    const opener = page.locator('.lk-dr-row__more[data-part="actions"] > summary');
 
     await opener.focus();
     await page.keyboard.press('Enter');

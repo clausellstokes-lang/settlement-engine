@@ -55,7 +55,7 @@ const FRACTURED_VIGNETTE = (() => buildGovernanceLabels({
   stressTypes: ['politically_fractured'], fallbackStressType: null,
 }).recentConflict)();
 
-const FAMINE_VIGNETTE = 'Food is short, and every quarrel in the settlement has grown sharper for it. Those with stocks are not advertising the fact. Those without are watching those with.';
+const FAMINE_VIGNETTE = 'Food is short, and every quarrel in the settlement has grown sharper for it. People with food put by do not mention it, and the others are watching them.';
 const TWO_ESTRANGED = [
   { pair: [COUNCIL, "Thieves' Guild"], type: 'corrupted', captureState: 'corrupted' },
   { pair: [COUNCIL, 'Religious Authorities'], type: 'tense' },
@@ -160,7 +160,7 @@ describe('the chair\'s condition (e), 2026-11-09: seed-chosen arrangements of th
     for (let i = 0; i < 40; i += 1) {
       const t = seeded(`seed-${i}`);
       texts.add(t);
-      for (const fact of ['Polaovo', 'Corrupt Council', 'Boleslav Davydov', 'the first councillor', 'poverty', 'crime', "Thieves' Guild", 'Religious Authorities', 'arrests', 'offices']) {
+      for (const fact of ['Polaovo', 'Corrupt Council', 'Boleslav Davydov', 'the first councillor', 'poverty', 'crime', "Thieves' Guild", 'Religious Authorities', 'is arrested', 'gets an office']) {
         expect(t.toLowerCase(), `seed-${i} lost "${fact}"`).toContain(fact.toLowerCase());
       }
     }
@@ -188,7 +188,7 @@ describe('the composed governance paragraph', () => {
       + "Few in Polaovo still accept the Corrupt Council's right to rule. Poverty and crime have cost it its standing. "
       + "The Thieves' Guild has bought people inside the hall. "
       + 'The hall is at odds with the Religious Authorities. '
-      + "Arrests and offices are no longer the hall's own to give, though it still sits.",
+      + "Who is arrested and who gets an office is no longer up to the hall, though it still sits.",
     );
     expect(g.text.startsWith('Polaovo is governed by the Corrupt Council. Boleslav Davydov')).toBe(true);
     expect(g.text, 'no connective joins the seat to the ruler or the band to its causes (SW-9)').not.toMatch(/, and Boleslav|, now that|, which governs|, earned by|, won over by|Until it is filled/); // anchored: g.text is asserted to open on the seat by name on the line above
@@ -276,7 +276,7 @@ describe('the composed governance paragraph', () => {
     const seen = new Set();
     for (let i = 0; i < 24; i += 1) {
       const { text } = governanceAccountOf({ ...s, id: `settlement.trade-${i}` });
-      expect(text).toMatch(/The Merchant Guilds bargain over their taxes instead of simply paying them\.|The hall has to bargain with the Merchant Guilds over taxes\./);
+      expect(text).toMatch(/The Merchant Guilds bargain over their taxes instead of paying what is asked\.|The hall has to bargain with the Merchant Guilds over taxes\./);
       expect(text).toMatch(/The hall can ask for money, but it cannot order them to pay\.|No tax is raised here until they have agreed to it\./);
       expect(text).not.toMatch(/no longer (?:answers?|takes?)|orders/);
       seen.add(text);
@@ -291,8 +291,8 @@ describe('the composed governance paragraph', () => {
     // the merchants' taxes stand between: "them" would be the merchants, so the power at odds is named again
     const alone = planted({ relationships: [{ pair: [COUNCIL, 'Religious Authorities'], type: 'tense' }] });
     for (let i = 0; i < 12; i += 1) {
-      expect(governanceAccountOf({ ...both, id: `settlement.both-${i}` }).text).toMatch(/without bargaining with the Religious Authorities first/i);
-      expect(governanceAccountOf({ ...alone, id: `settlement.alone-${i}` }).text).toMatch(/without bargaining with them first/i);
+      expect(governanceAccountOf({ ...both, id: `settlement.both-${i}` }).text).toMatch(/without bargaining with the Religious Authorities first|the hall has to bargain with the Religious Authorities\./i);
+      expect(governanceAccountOf({ ...alone, id: `settlement.alone-${i}` }).text).toMatch(/without bargaining with them first|the hall has to bargain with them\./i);
     }
   });
 
@@ -308,13 +308,13 @@ describe('the composed governance paragraph', () => {
     }
   });
 
-  it('"gives them still" follows the sentence on the orders and no other', () => {
+  it('"can still give an order" follows the sentence on the orders and no other', () => {
     const orders = { pair: [COUNCIL, 'Religious Authorities'], type: 'competitive' };
     const alone = new Set(); const between = new Set();
     for (let i = 0; i < 24; i += 1) {
       const at = (relationships) => governanceAccountOf({ ...planted({ relationships }), id: `settlement.orders-${i}` }).text;
-      alone.add(/gives them still/.test(at([orders])));
-      between.add(/gives them still/.test(at([orders, { pair: [COUNCIL, "Thieves' Guild"], type: 'tense' }])));
+      alone.add(/The hall can still give an order/.test(at([orders])));
+      between.add(/The hall can still give an order/.test(at([orders, { pair: [COUNCIL, "Thieves' Guild"], type: 'tense' }])));
     }
     expect([...alone].sort()).toEqual([false, true]);
     expect([...between]).toEqual([false]);

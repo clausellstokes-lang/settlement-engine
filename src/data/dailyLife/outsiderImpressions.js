@@ -62,68 +62,68 @@ const frozen = (lines) => Object.freeze(lines.map((l) => Object.freeze({
 export const OUTSIDER_IMPRESSIONS = Object.freeze({
   /** the top power, not veiled, clearly leading: named. */
   power: frozen([
-    { id: 'P0', text: 'Outsiders notice the mark of {power} on every door that matters.', needs: [] },
-    { id: 'P1', text: 'A visitor soon learns that little happens here without {power}.', needs: [] },
+    { id: 'P0', text: 'The mark of {power} is on every door that matters.', needs: [] },
+    { id: 'P1', text: 'Little happens here without {power}.', needs: [] },
     { id: 'P2', text: 'Ask who decides things here, and the answer is {power}.', needs: [] },
     { id: 'P3', text: 'Strangers with business here are sent to {power} sooner or later.', needs: [] },
-    { id: 'P4', text: 'It does not take a visitor long to see who holds sway here: {power}.', needs: [] },
+    { id: 'P4', text: 'The last word here belongs to {power}.', needs: [] },
     { id: 'P5', text: 'Whatever a visitor wants done, {power} {power|has|have} a say in it.', needs: [] },
-    { id: 'P6', text: 'Visitors learn early that it pays to stay on good terms with {power}.', needs: [] },
-    { id: 'P8', text: '{Power} {power|carries|carry} the most weight here, and nobody pretends otherwise.', needs: [] },
+    { id: 'P6', text: 'It pays to stay on good terms with {power}.', needs: [] },
+    { id: 'P8', text: '{Power} {power|carries|carry} the most weight here, and people say so openly.', needs: [] },
     { id: 'P12', text: 'A visitor who wants anything settled here is told to speak to {power} first.', needs: [] },
     { id: 'P13', text: 'Nothing of weight is agreed here without the leave of {power}.', needs: [] },
-    { id: 'P14', text: 'Newcomers soon notice how often talk here comes round to {power}.', needs: [] },
+    { id: 'P14', text: 'Talk here keeps coming round to {power}.', needs: [] },
   ]),
   /** the top power, not veiled, NOT clearly leading (a lead over the second of 6 or less): no one named (ruling 15). */
   'power.level': frozen([
-    { id: 'V0', text: 'Ask who decides things here, and a visitor hears more than one name.', needs: [] },
-    { id: 'V1', text: 'No single name comes up first when a visitor asks who holds sway here.', needs: [] },
-    { id: 'V2', text: 'Several powers carry weight here, and a visitor soon learns not to assume which one matters most.', needs: [] },
-    { id: 'V3', text: 'A visitor finds more than one door to knock on before anything is decided here.', needs: [] },
-    { id: 'V4', text: 'Power here does not sit in one pair of hands, and a visitor learns to ask around.', needs: [] },
-    { id: 'V5', text: 'There is no single master here, and getting anything done means winning over more than one side.', needs: [] },
+    { id: 'V0', text: 'Ask who decides things here and you will hear more than one name.', needs: [] },
+    { id: 'V1', text: 'No one name comes up first when a visitor asks who runs the place.', needs: [] },
+    { id: 'V2', text: 'Several powers carry weight here, and it is hard to tell which of them matters most.', needs: [] },
+    { id: 'V3', text: 'You will have to knock on more than one door before anything is decided here.', needs: [] },
+    { id: 'V4', text: 'Power here does not sit in one pair of hands, and it is best to ask around.', needs: [] },
+    { id: 'V5', text: 'With no single master here, getting anything done means winning over several sides.', needs: [] },
   ]),
   /** a Leadership-void condition (`dominant_npc_removed`) raised as an unrest threat. */
   'threat.unrest.void': frozen([
-    { id: 'UV0', text: 'The place has lost a leading figure, and visitors hear a good deal about who comes next.', needs: [] },
-    { id: 'UV1', text: 'With a leading figure gone, a visitor finds people unsure whose word counts now.', needs: [] },
+    { id: 'UV0', text: 'Visitors hear a good deal about the leader who is gone, and about who might take over.', needs: [] },
+    { id: 'UV1', text: 'People here have lost one of their leaders and are not sure whose word counts now.', needs: [] },
   ]),
   /** an unrest threat from a stressor or the record's own threats. */
   'threat.unrest.stressor': frozen([
-    { id: 'US0', text: 'The place is unsettled, and a visitor feels it in the way people talk.', needs: [] },
+    { id: 'US0', text: 'The place is unsettled, and it comes out in the way people talk.', needs: [] },
     { id: 'US1', text: 'Tempers are short here, and strangers are watched with some care.', needs: [] },
   ]),
   /** a `trade_route_cut` condition raised as an economic threat. */
   'threat.economic_collapse.route': frozen([
     { id: 'ER0', text: 'A trade route the place relies on has been cut, and visitors hear about it at once.', needs: ['route open'] },
-    { id: 'ER1', text: 'With a trade route cut, goods are scarce and a visitor notices the gaps.', needs: ['route open'] },
+    { id: 'ER1', text: 'Goods are hard to come by here since a trade route was cut.', needs: ['route open'] },
   ]),
   /** an economic threat from a stressor or the record's own threats. */
   'threat.economic_collapse.stressor': frozen([
-    { id: 'ES0', text: 'Trade here is in a bad way, and a visitor can hear it in the quiet.', needs: [] },
-    { id: 'ES1', text: 'Money is tight and business is slow, and it shows.', needs: [] },
+    { id: 'ES0', text: 'Trade here is in a bad way, and it has left the place quiet.', needs: [] },
+    { id: 'ES1', text: 'Money is tight here and business is slow.', needs: [] },
   ]),
   /** `config.monsterThreat` 'plagued' ("Region overrun with monsters"). */
   'threat.monster_pressure.overrun': frozen([
     { id: 'MO0', text: 'Every traveller who arrives here has something to say about the beasts in the country around.', needs: ['route open'], excludes: ['crisis: under_siege'] },
     { id: 'MO1', text: 'People here do not travel the country around alone, and they warn visitors not to either.', needs: [], excludes: ['crisis: under_siege'] },
-    { id: 'MO2', text: 'The country around is overrun with beasts, and visitors are told so almost at once.', needs: [] },
+    { id: 'MO2', text: 'The country around is overrun with beasts, and people tell you so before you ask.', needs: [] },
     { id: 'MO3', text: 'Talk of beasts on the roads is the first thing a visitor hears.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'MO4', text: 'Visitors are asked which way they came, and whether they met anything on the way.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'MO5', text: 'People keep close to home here, for the country around is thick with beasts.', needs: [] },
   ]),
   /** `config.monsterThreat` 'frontier' ("Frontier monster pressure"). */
   'threat.monster_pressure.frontier': frozen([
-    { id: 'MF0', text: 'This is frontier country, and people speak of the wild beyond as close at hand.', needs: [] },
-    { id: 'MF1', text: 'Visitors are told to keep to the roads and not to wander off them.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MF0', text: 'This is frontier country, and the wild is close at hand.', needs: [] },
+    { id: 'MF1', text: 'Keep to the road, visitors are told, and don\'t wander off it.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'MF2', text: 'People here keep an eye on the wild country and mention it often.', needs: [] },
     { id: 'MF3', text: 'The wild is not far off, and visitors hear stories of what comes out of it.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'MF4', text: 'Travellers here talk of beasts seen at the edge of the settled land.', needs: ['route open'], excludes: ['crisis: under_siege'] },
-    { id: 'MF5', text: 'A visitor soon learns that the country beyond is not to be walked carelessly.', needs: [], excludes: ['crisis: under_siege'] },
-    { id: 'MF6', text: 'Frontier habits show here: people go out in company and come back before dark.', needs: [], excludes: ['crisis: under_siege'] },
-    { id: 'MF7', text: 'People here are used to living close to the wild, and they tell a visitor where not to go.', needs: [], excludes: ['crisis: under_siege'] },
-    { id: 'MF8', text: 'Living this near the wild has made people watchful, and a visitor notices it.', needs: [] },
-    { id: 'MF9', text: 'People here know the wild country well, and they warn a visitor not to go far into it.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MF5', text: 'The country beyond is no place to walk carelessly, people say.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MF6', text: 'People go out in company and come back before dark, as they do on any frontier.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MF7', text: 'If you ask the way, people tell you where not to go as well. They are used to living close to the wild.', needs: [], excludes: ['crisis: under_siege'] },
+    { id: 'MF8', text: 'Living this near the wild has made people watchful.', needs: [] },
+    { id: 'MF9', text: 'Visitors who mean to go far into the wild country are warned off it by people who know it well.', needs: [], excludes: ['crisis: under_siege'] },
     { id: 'MF10', text: 'The talk here is of beasts as well as of the army outside, and people speak of both in the same low voice.', needs: ['crisis: under_siege'] },
   ]),
   /** a monster threat from a stressor or the record's own threats. */
@@ -135,17 +135,17 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   'threat.plague.any': frozen([
     { id: 'PL0', text: 'There is sickness in the place, and visitors are kept at a polite distance.', needs: [] },
     { id: 'PL1', text: 'People here are wary of fevers, and a visitor who coughs is watched.', needs: [] },
-    { id: 'PL2', text: 'A visitor notices doors kept shut and people keeping apart for fear of sickness.', needs: [] },
+    { id: 'PL2', text: 'Doors are kept shut, and people keep apart for fear of sickness.', needs: [] },
     { id: 'PL3', text: 'Sickness is about, and the healers have their hands full.', needs: ['sick house'] },
   ]),
   'threat.famine.any': frozen([
-    { id: 'FA0', text: 'Hunger is in the place, and a visitor sees it in thin faces.', needs: [] },
+    { id: 'FA0', text: 'People here are hungry, and their faces are thin.', needs: [] },
     { id: 'FA2', text: 'Food is scarce, and a visitor is offered little and asked to pay well for it.', needs: ['market'] },
   ]),
   'threat.siege.any': frozen([
     { id: 'SI0', text: 'The place is under siege, and every stranger is looked at twice.', needs: ['crisis: under_siege'] },
     { id: 'SI1', text: 'With enemies at hand, people here are tense and slow to trust a newcomer.', needs: [], excludes: ['crisis: under_siege'] },
-    { id: 'SI2', text: 'The siege is the first thing anyone talks about, and the last.', needs: ['crisis: under_siege'] },
+    { id: 'SI2', text: 'People here talk of the siege and of very little else.', needs: ['crisis: under_siege'] },
   ]),
   'threat.bandit_raids.any': frozen([
     { id: 'BR0', text: 'People are wary of the roads, where raiders have been at work.', needs: [], excludes: ['crisis: under_siege'] },
@@ -153,11 +153,11 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
     { id: 'BR2', text: 'Raiders were at work on the roads before the army came, and people here still talk of them.', needs: ['crisis: under_siege'] },
   ]),
   'threat.rival_neighbor.any': frozen([
-    { id: 'RN0', text: 'There is bad blood with a neighbouring place, and it comes up in conversation soon enough.', needs: [] },
-    { id: 'RN1', text: 'People here speak sharply of their neighbours, and visitors learn not to take sides.', needs: [] },
+    { id: 'RN0', text: 'There is bad blood with a neighbouring place, and it soon comes up in conversation.', needs: [] },
+    { id: 'RN1', text: 'People here speak sharply of a neighbouring place, and visitors learn not to take sides.', needs: [] },
   ]),
   'threat.arcane_instability.any': frozen([
-    { id: 'AI0', text: 'People here are uneasy about magic, and a visitor notices how they speak of it.', needs: ['magic'] },
+    { id: 'AI0', text: 'People here are uneasy about magic, and you can hear it when they speak of it.', needs: ['magic'] },
     { id: 'AI1', text: 'Something is wrong with the magic here, and people would rather a visitor did not ask.', needs: ['magic'] },
   ]),
   /** the healing lens strained. R24-A1 (CLOSE-7; the chair's RULING-R24 and R24a of 2026-11-24): the five that say no healer
@@ -170,7 +170,7 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
     { id: 'H2', text: 'There is no healer here, and the sick are nursed at home.', needs: [], excludes: ['sick care'] },
     { id: 'H3', text: 'Nobody here heals by trade, and a visitor who falls ill must make do.', needs: [], excludes: ['sick care'] },
     { id: 'H4', text: 'Care for the sick is short here, and people know better than to fall ill.', needs: [] },
-    { id: 'H5', text: 'The sick are not well provided for here, and a visitor notices it.', needs: [] },
+    { id: 'H5', text: 'The sick are not well provided for here.', needs: [] },
     { id: 'H6', text: 'Those who fall ill here cannot count on much care.', needs: [] },
     { id: 'H7', text: 'Anyone who falls ill here is nursed by family, for there is no healer to send for.', needs: [], excludes: ['sick care'] },
     { id: 'H8', text: 'A visitor who falls sick here will find no healer to call on.', needs: [], excludes: ['sick care'] },
@@ -178,7 +178,7 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   ]),
   /** the administrative lens strained. */
   'services.administrative': frozen([
-    { id: 'A1', text: 'Business with {gov} moves slowly; there are more matters than hands to deal with them.', needs: ['government named'] },
+    { id: 'A1', text: 'Business with {gov} moves slowly, for there are too few hands to deal with it.', needs: ['government named'] },
     { id: 'A2', text: 'Petitions and permissions take a long time here, and visitors are told to wait.', needs: [] },
     { id: 'A3', text: 'Any business with {gov} means a long wait, and visitors are warned of it.', needs: ['government named'] },
     { id: 'A4', text: 'Matters brought to {gov} pile up faster than they are settled.', needs: ['government named'] },
@@ -187,8 +187,8 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   ]),
   /** the food lens strained. */
   'services.food_production': frozen([
-    { id: 'F0', text: 'Food is not plentiful, and a visitor is fed but not feasted.', needs: [] },
-    { id: 'F1', text: 'A visitor notices that food is counted carefully here.', needs: [] },
+    { id: 'F0', text: 'Food is not plentiful here, and a visitor should not expect a feast.', needs: [] },
+    { id: 'F1', text: 'Food is counted carefully here.', needs: [] },
     // "dear" states a price: the pair of price facts keeps it to a settlement that stores no prices; F2P is its line where they are stored
     { id: 'F2', text: 'Visitors find food dear here, and portions smaller than they expected.', needs: ['market', 'dear food', 'prices steady'] },
     { id: 'F2P', text: 'Visitors find that food costs more than usual here, and that portions are small.', needs: ['market', 'dear food'], excludes: ['prices steady'] },
@@ -196,19 +196,19 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   /** the defence lens strained: its own three lines, then the ORDER lines (LINES-2b § 3, folded in from the retired
    * `threat.unrest.order`, said only here). */
   'services.defense': frozen([
-    { id: 'D0', text: 'The watch is stretched thin, and a visitor can tell.', needs: ['watch'] },
+    { id: 'D0', text: 'The watch is stretched thin.', needs: ['watch'] },
     { id: 'D1', text: 'Nobody stands guard here, and a visitor walks in unchallenged.', needs: [], excludes: ['guardPresence', 'crisis: under_siege', 'crisis: occupied', 'crisis: plague_onset'] },
-    { id: 'D2', text: 'Its defences are thin, and a visitor sees how little stands ready.', needs: [] },
-    { id: 'D3', text: 'There is little here to keep order, and a visitor can see it.', needs: [] },
-    { id: 'D4', text: 'Keeping the peace here rests on goodwill more than on any force.', needs: [] },
+    { id: 'D2', text: 'The defences here are thin, and little stands ready.', needs: [] },
+    { id: 'D3', text: 'Any visitor can see how little there is here to keep order.', needs: [] },
+    { id: 'D4', text: 'The peace here is kept more by goodwill than by force.', needs: [] },
     { id: 'D6', text: 'Order here depends on people keeping it among themselves.', needs: [] },
-    { id: 'D7', text: 'The means of keeping order here are slight, and a visitor sees it soon enough.', needs: [] },
+    { id: 'D7', text: 'The means of keeping order here are slight.', needs: [] },
     { id: 'D10', text: 'A visitor sees no one whose task it is to keep order.', needs: [], excludes: ['guardPresence'] },
-    { id: 'D11', text: 'Nobody here is paid to keep the peace, and it shows.', needs: [], excludes: ['guardPresence'] },
+    { id: 'D11', text: 'Nobody here is paid to keep the peace.', needs: [], excludes: ['guardPresence'] },
     { id: 'D12', text: 'The watch is small for the ground it has to cover.', needs: ['watch'] },
-    { id: 'D13', text: 'Few of the watch are about, and a visitor wonders how they keep order with so few.', needs: ['watch'] },
-    { id: 'D14', text: 'Those who keep order here are spread thin, and a visitor can tell.', needs: ['guardPresence'] },
-    { id: 'D15', text: 'There is not much here to stop trouble once it starts, and people know it.', needs: [] },
+    { id: 'D13', text: 'Few of the watch are about, hardly enough to keep order.', needs: ['watch'] },
+    { id: 'D14', text: 'Those who keep order here are spread thin.', needs: ['guardPresence'] },
+    { id: 'D15', text: 'Not much here would stop trouble once it started.', needs: [] },
   ]),
   /** the magical lens strained. */
   'services.magical': frozen([
@@ -217,8 +217,8 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   ]),
   /** one of the keyed options of the second part at a place with no real threat. */
   ordinary: frozen([
-    { id: 'O0', text: 'The settlement reads to outsiders as ordinary. Quiet streets, predictable bells, faces that don\'t yet know yours.', needs: ['tier: ≥ village', 'sacredHouse'], excludes: ['crisis: migration', 'crisis: succession'] },
-    { id: 'O1', text: 'Outsiders find the place ordinary: quiet, unremarkable, and in no hurry.', needs: [], excludes: ['crisis: migration', 'crisis: succession'] },
+    { id: 'O0', text: 'The place looks ordinary. The streets are quiet, the bells ring when you expect them, and nobody knows you yet.', needs: ['tier: ≥ village', 'sacredHouse'], excludes: ['crisis: migration', 'crisis: succession'] },
+    { id: 'O1', text: 'Outsiders find the place quiet and ordinary, and in no hurry.', needs: [], excludes: ['crisis: migration', 'crisis: succession'] },
     { id: 'O2', text: 'Nothing about the place strikes a visitor as out of the way.', needs: [], excludes: ['crisis: migration', 'crisis: succession'] },
     { id: 'O3', text: 'A visitor finds nothing much to remark on, which suits the people here.', needs: [], excludes: ['crisis: migration', 'crisis: succession'] },
     { id: 'O4', text: 'A visitor hears about the newcomers before anything else.', needs: ['migration: influx'] },

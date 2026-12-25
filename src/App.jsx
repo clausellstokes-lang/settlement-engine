@@ -45,7 +45,6 @@ import FeatureErrorBoundary from './components/FeatureErrorBoundary.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
-import { goToTop } from './lib/calmScroll.js';
 import { isSupportRole } from './lib/staffEntitlements.js';
 import { onCheckAgain, paidReturn, startPaidReturn, tellPaidReturn } from './lib/paidReturn.js';
 import { IconBlotContext } from './components/primitives/IconButton.jsx';
@@ -797,13 +796,6 @@ export default function App() {
                 </PhoneBarSeat>
               );
             })}
-            {/* THE BACK-TO-TOP ARROW, ON A PHONE, IS THE BAR'S LAST SEAT (CURES LOOK 1, unit (22) item 1; the chair's order of
-                01:18 UTC on 2026-12-16: at 390 the floating arrow lies over no words of the page). A phone has no margin for a
-                floating control, so while the arrow shows it stands here, clear of the text; its words and its press are the
-                floating arrow's own. Measured: at 360 the five seats and this one fit with no seat cut. ITS ROOM IS KEPT AT ALL TIMES (the chair, 02:41
-                UTC): no seat moves; the arrow fades within it, hidden from sight, press and reading order while it does not show (a11y.css
-                collapses the fade under reduced motion). */}
-            {isMobile && <PhoneBarSeat onClick={goToTop} aria-label="Back to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</PhoneBarSeat>}
           </nav>
         )}
 
@@ -962,7 +954,7 @@ export default function App() {
           Off the auth/checkout chrome; self-contained (reads the store, owns its
           open/submit state) so the mount is a one-liner. */}
       <Suspense fallback={null}>
-        <FloatingAffordances visible={allowsFloatingFeedback(view)} backToTop={showScrollTop && !isMobile} /><ChronicleKeeper />
+        <FloatingAffordances visible={allowsFloatingFeedback(view)} backToTop={showScrollTop} /><ChronicleKeeper />
       </Suspense>
 
       {/* THE SAVE'S SLIP IS SAID BY ITS CONTROL (POP-UPS 6, unit (7), S1): "Saved to the Library as (name)." is printed under the

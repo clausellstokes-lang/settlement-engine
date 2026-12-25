@@ -1,6 +1,7 @@
 # POWER SAYS: what every power on the page Power says
 
-Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586; that lane is in again at eebbefed58. No pull request, by the order.
+Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586; that lane is in again at eebbefed58,
+and lane/chair-late-2026-12-25 at ebd97cc014 (the conflicts between the powers stand on Power). No pull request, by the order.
 
 ## What stands
 
@@ -33,7 +34,12 @@ Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586
   say something else is told there as every other change of the page is.
 - tests/property/powerSaysForge.test.js: 300 forged settlements. tests/components/powerSaysRows.test.jsx: the page and the reader. tests/build/powerSaysLazy.test.js: the first paint and the worker.
 
-## FOR WHOEVER WRITES THE LINES: how many a cell needs
+## FOR WHOEVER WRITES THE LINES: the shape has not changed
+
+Ten files src/data/powerSays/<speaker>.js, each `export default Object.freeze({ pairs, rest })`, the cells as they were ordered at the start (tests/helpers/powerSaysStandIn.js names
+every one). What changed since is on the reading side alone: the key a line is chosen by, and `from` on each row.
+
+## How many lines a cell needs
 
 Measured over 1200 forged settlements of all sizes: how often one page asks the same cell. A cell with fewer lines than this says a sentence twice on some page
 (where a tie is the cause, the cell "none" of the same seat and weight is asked next, so only the cells below matter).
@@ -54,8 +60,10 @@ The real lines: ten files in src/data/powerSays/, from lane/power-says-lines-202
 1. src/data/powerSays/index.js takes ten plain imports in place of its reading of the folder.
 2. A test of the real files: every cell filled, every line a sentence, no long dash, no slot but {place}, and 300 settlements with no sentence twice.
 3. The page is looked at again with the real words, at the three sizes; the built site is measured again.
-4. Two walkers read every line of src/data for things a settlement may not have (tests/lint/presumedThings, presumptionClasses). They leave out the quotes by name, for a
-   speaker's word is no claim of the page. The ten files want the same, which is the chair's to give.
+4. No line may repeat word for word what a conflict, a tie or a description says on the same page: read over the 300 settlements too.
+
+The two walkers of what a line presumes (presumedThings, presumptionClasses) leave the ten files out by name, by the chair's word: a speaker's word is no claim of the page
+(tests/lint/spokenFiles.mjs).
 
 ## The proof so far, with the stand-in
 

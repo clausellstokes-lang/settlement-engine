@@ -39,7 +39,7 @@ export function AddNpcTraitFields({
       <Field label="Constraint" hint="What holds them back">
         <input value={constraint} onChange={e => setConstraint(e.target.value)} placeholder="optional" aria-label="Constraint" style={inputStyle(mobile)} />
       </Field>
-      <Field label="Secret" hint="Known only to the DM">
+      <Field label="Secret" hint="What they keep to themselves">
         <input value={secret} onChange={e => setSecret(e.target.value)} placeholder="optional" aria-label="Secret" style={inputStyle(mobile)} />
       </Field>
     </>

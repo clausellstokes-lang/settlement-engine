@@ -29,6 +29,7 @@
  *
  * Pure apart from the file reads of arm 1; arm 2 reads the records it is handed.
  */
+import { POWER_SAYS_FILES } from './spokenFiles.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
@@ -390,10 +391,11 @@ export const ARM1_RULE_BOOK = Object.freeze({
  */
 export const ARM1_INSTRUMENTS = Object.freeze({
   // 11 -> 12 at CLOSE-7 THE MIRROR (R24d): the row FEDFARE's label names the printed band it is read beside ("Famine")
-  'src/domain/coherence/pageCensusFindings.js': Object.freeze({ hits: 12, strips: 2, reason: 'the rendered-dossier census (W2-A-LEAVES): its rows\' labels and the words its counter looks for, read by no printing file' }),
+  'src/domain/coherence/pageCensusFindings.js': Object.freeze({ hits: 11, strips: 2, reason: 'the rendered-dossier census (W2-A-LEAVES): its rows\' labels and the words its counter looks for, read by no printing file' }),
   'src/domain/facts/factLayers.js': Object.freeze({ hits: 3, strips: 0, reason: 'the layer table (W2-A-LEAVES): its leaves\' doc strings, read by its walker and no printing file' }),
-  // the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2)
-  'src/data/people/goalSecretRefusals.js': Object.freeze({ hits: 21, strips: 0, reason: 'the closed list of venal secrets (GOALS-1/2): a matcher, never printed; its texts are copies of live pool lines, pinned by the parity arm "(i) PARITY: every text of the closed list is a live secret line of its source pool; a text no pool holds reds" (tests/data/goalSecretRefusals.test.js); the chair\'s ruling of 2026-11-20 16:04 UTC' }),
+  // the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2); 21 -> 20 at the pass over the words of 2026-12-25: the miller's
+  // secret no longer says "the mill" ("every sack brought ... for grinding")
+  'src/data/people/goalSecretRefusals.js': Object.freeze({ hits: 20, strips: 0, reason: 'the closed list of venal secrets (GOALS-1/2): a matcher, never printed; its texts are copies of live pool lines, pinned by the parity arm "(i) PARITY: every text of the closed list is a live secret line of its source pool; a text no pool holds reds" (tests/data/goalSecretRefusals.test.js); the chair\'s ruling of 2026-11-20 16:04 UTC' }),
   // the eighteenth chair's ruling, E-100 (SUPPLY 2, unit W, 2026-12-12): the supply program's closed table of goods
   'src/data/supplyGoods.js': Object.freeze({ hits: 11, strips: 0, reason: 'the closed table of goods (the supply program): its names are join keys to names today\'s tables already hold, read by the supply account and by no printing file' }),
 });
@@ -554,7 +556,7 @@ export function listFiles(root) {
     }
   };
   for (const r of ARM1_ROOTS) walk(r);
-  return files;
+  return files.filter((file) => !POWER_SAYS_FILES.includes(file)); // a speaker's word is no claim of the page
 }
 
 /** @param {string} root @returns {Array<{ file: string, thing: string, text: string }>} */

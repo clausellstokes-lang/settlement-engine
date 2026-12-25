@@ -25,29 +25,57 @@ export const FOUNDER_KIND = Object.freeze({
   'a single extended family who came and never left': 'family',
   'a pair of siblings who disagreed about which direction to keep walking': 'family',
   'a discharged soldier who liked the view and had nowhere better to be': 'military',
-  'a healer who stopped to treat a traveller and found the location too useful to leave': 'healer',
+  'a healer who stopped to treat a traveller and stayed': 'healer',
   'three or four families who agreed to try wintering together and never stopped': 'family',
-  'a household that settled first and found others following it in': 'family', // R2-CODE-A-10: the lane's hamlet line (R2-CODE-A-3, ww-53) in the miller's place, by the table's own rule
-  'a retired tradesperson whose skills attracted dependants': 'trade',
-  'a small religious community whose members drifted into secular life over two generations': 'religious',
-  'a group of settlers seeking new opportunities': 'community',
-  'refugees fleeing war or persecution who found the location defensible': 'community',
-  'a noble granted lands by the crown and obligated to populate them': 'noble',
-  'escaped serfs seeking a place beyond the reach of their former masters': 'community',
-  'a community of tradespeople who left a larger settlement under contested circumstances': 'trade',
-  'merchants recognizing economic potential before anyone else did': 'trade',
-  'a noble granted lands by the crown with the resources to develop them': 'noble',
-  'military veterans given land grants who brought their skills with them': 'military',
-  'a merchant consortium that needed a waypoint and decided to own it': 'trade',
-  'religious authorities who wanted a centre for their regional operations': 'religious',
-  'a powerful noble house that needed a commercial base independent of rivals': 'noble',
-  'a merchant coalition that grew too large for the town they started in': 'trade',
-  'a military command that built fortifications and found civilians followed': 'military',
-  'royal decree and a century of forced investment': 'crown',
-  'imperial decree and the systematic forced relocation of skilled populations': 'crown',
-  'a dynastic decision that this crossroads would anchor the realm': 'crown',
-  'the slow accretion of three smaller settlements that eventually merged under a single administration': 'community',
+  'a household that settled here first and was followed by others': 'family', // R2-CODE-A-10: the lane's hamlet line (R2-CODE-A-3, ww-53) in the miller's place, by the table's own rule
+  'a retired tradesperson whose skills other people came for': 'trade',
+  'a small religious community whose members gave up the religious life within two generations': 'religious',
+  'a group of settlers looking for a better living': 'community',
+  'refugees from war or persecution, who thought the place could be defended': 'community',
+  'a noble given land by the crown on condition of settling it': 'noble',
+  'escaped serfs who wanted to be out of their masters\' reach': 'community',
+  'a community of tradespeople who left a larger settlement after a dispute': 'trade',
+  'merchants who saw before anyone else that there was money to be made here': 'trade',
+  'a noble given land by the crown, with the money to build on it': 'noble',
+  'military veterans who were granted land here and brought their skills with them': 'military',
+  'a merchant consortium that needed a stopping place of its own': 'trade',
+  'religious authorities, as a centre for the region': 'religious',
+  'a powerful noble house that wanted to trade without going through its rivals': 'noble',
+  'an alliance of merchants that had grown too large for the town it started in': 'trade',
+  'a military command that built fortifications here and was followed by civilians': 'military',
+  'royal decree, and a century of money forced into the place': 'crown',
+  'imperial decree, which moved skilled people here by force': 'crown',
+  'a dynasty that chose this crossroads as the centre of its realm': 'crown',
+  'three smaller settlements that slowly grew together and came under a single administration': 'community',
   'a great trade house that outgrew every other settlement in the region': 'trade',
+});
+
+/**
+ * The founders' lines as they stood before the wording pass of 2026-12-25, each with its kind: a settlement saved before holds the old one.
+ * For the lookup alone, never for a print. @type {Readonly<Record<string, string>>}
+ */
+export const FOUNDER_KIND_SAID_BEFORE = Object.freeze({
+  "a healer who stopped to treat a traveller and found the location too useful to leave": 'healer',
+  "a household that settled first and found others following it in": 'family',
+  "a retired tradesperson whose skills attracted dependants": 'trade',
+  "a small religious community whose members drifted into secular life over two generations": 'religious',
+  "a group of settlers seeking new opportunities": 'community',
+  "refugees fleeing war or persecution who found the location defensible": 'community',
+  "a noble granted lands by the crown and obligated to populate them": 'noble',
+  "escaped serfs seeking a place beyond the reach of their former masters": 'community',
+  "a community of tradespeople who left a larger settlement under contested circumstances": 'trade',
+  "merchants recognizing economic potential before anyone else did": 'trade',
+  "a noble granted lands by the crown with the resources to develop them": 'noble',
+  "military veterans given land grants who brought their skills with them": 'military',
+  "a merchant consortium that needed a waypoint and decided to own it": 'trade',
+  "religious authorities who wanted a centre for their regional operations": 'religious',
+  "a powerful noble house that needed a commercial base independent of rivals": 'noble',
+  "a merchant coalition that grew too large for the town they started in": 'trade',
+  "a military command that built fortifications and found civilians followed": 'military',
+  "royal decree and a century of forced investment": 'crown',
+  "imperial decree and the systematic forced relocation of skilled populations": 'crown',
+  "a dynastic decision that this crossroads would anchor the realm": 'crown',
+  "the slow accretion of three smaller settlements that eventually merged under a single administration": 'community',
 });
 
 /**
@@ -60,5 +88,6 @@ export function founderOf(record) {
   const founding = history && typeof history === 'object' ? /** @type {{ founding?: unknown }} */ (history).founding : null;
   const by = founding && typeof founding === 'object' ? /** @type {{ foundedBy?: unknown }} */ (founding).foundedBy : null;
   if (typeof by !== 'string' || !by.trim()) return null;
-  return { text: by, kind: FOUNDER_KIND[asThePoolsSpell(by.trim())] || 'other' };
+  const line = asThePoolsSpell(by.trim());
+  return { text: by, kind: FOUNDER_KIND[line] || FOUNDER_KIND_SAID_BEFORE[line] || 'other' };
 }

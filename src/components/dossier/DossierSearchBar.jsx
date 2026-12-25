@@ -52,7 +52,9 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
   const { laid } = useEditKit(); // QUILLS 1: the maker's own words are what their search reads
   const customTraditions = useStore(shownCustomTraditions);
   const active = isSearchActive(query);
-  const narrow = useIsMobile(432); // under 432 px the longest example does not fit beside "Actions": the hint is printed whole, without it
+  // "Jump to" and "Actions" stand at the line's end on a phone: the hint is printed whole without its example, and on the narrowest as its first word
+  const narrow = useIsMobile(480);
+  const narrowest = useIsMobile(389);
   const tabIds = (tabs || []).map((t) => t.id).join(' ');
   // The example: a common word this search finds on this page for this reader (dossierSearchExample.js), else none.
   const example = useMemo(() => searchExampleFor(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }),
@@ -94,7 +96,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
         role="searchbox"
         aria-label="Search this dossier"
         aria-controls={SEARCH_RESULTS_ID}
-        placeholder={example && !narrow ? `Search this dossier: ${example}` : 'Search this dossier'} // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3); the example found where it is shown (WORDS 3 unit 3)
+        placeholder={narrowest ? 'Search' : example && !narrow ? `Search this dossier: ${example}` : 'Search this dossier'} // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3); the example found where it is shown (WORDS 3 unit 3)
         autoComplete="off"
       />
       {query && <Button type="button" variant="ghost" className="lk-chrome-clear" style={AS_WORDS} aria-label="Clear search"

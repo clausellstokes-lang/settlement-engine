@@ -32,7 +32,7 @@ const birth = (seed) => {
 };
 const IRREGULAR = /irregular pay/;
 const WELL_PAID = /well paid,? (?:and )?well equipped/;
-const UNDERFUNDED = /chronically underfunded: poor equipment|so underfunded that they are barely maintained/;
+const UNDERFUNDED = /present but short of money: poor equipment|because so little is spent on them/;
 /** @param {any} t */ const guard = (t) => String(t.economicState?.safetyProfile?.guardEffectivenessDesc ?? '');
 /** @param {any} t */ const reasons = (t) => (t.structuralViolations ?? []).map((/** @type {any} */ v) => String(v?.reason ?? '')).join(' | ');
 /** @param {any} t */ const gate = (t) => t.defenseProfile?.economicGates?.military;

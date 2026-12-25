@@ -28,9 +28,10 @@
    at the desk), under the row here and in the box beside its links (below); the line's own sheet (actionLine.css) is unchanged. */
 .lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { font-size: var(--oc-type-uiL); }
 
-/* NARROWER THAN 60rem: THE DOCKED ROW. At its right one control, "Actions", a word (no list there: the owner's word of 2026-12-25),
-   which unfolds every action beneath the row. */
+/* NARROWER THAN 60rem: THE DOCKED ROW. At its right two controls, each a word: "Jump to", which unfolds the page's sections beneath the row, and
+   "Actions", which unfolds every action there (the owner's words of 2026-12-25: "on the same row as action"). */
 .lk-dr-row__more { flex: none; margin-left: auto; }
+.lk-dr-row__more ~ .lk-dr-row__more { margin-left: 0; }
 .lk-dr-row__ctl {
   list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
   font-family: var(--_sans); font-size: var(--oc-type-uiL); font-weight: 700; color: var(--_ink-strong);
@@ -40,8 +41,7 @@
 /* ITS MARK AT THE LINE'S RIGHT END (CURES LOOK 1, unit (6); X-8 point 6 (6)): the control is the kit's section fold by its two
    classes (organic/DossierRail.jsx), so the ruled pair stands after the word as it stands everywhere else (organicDevices.css,
    `.lk-secfold__summary::after`, never copied here): open the down-pointing triangle, folded the up-pointing one. The fold's own
-   rule and room are taken off; a room of 1.25rem parts the control from the "Jump to" field, whose own mark stands at the
-   field's right end and no longer reads as a mark before "Actions". */
+   rule and room are taken off; a room of 1.25rem parts the two controls from each other and from the field before them. */
 .lk-dr-row__more.lk-secfold { padding: 0 0 0 1.25rem; border: 0; }
 .lk-dr-row__ctl::after { margin-left: 0.35em; font-weight: 400; }
 /* AS WIDE AS ITS WORDS AND ITS MARK (EDIT TABS 8, unit (P45); the owner's picture 45): Edit mode's room for the marks' column at a
@@ -55,7 +55,12 @@
   margin: 0 clamp(1rem, 4cqi, 2.5rem); padding: 0 0 0.5rem; border-bottom: 1px solid var(--_hairline);
   scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row)); scroll-margin-bottom: calc(var(--sf-bottom-nav-h, 0px) + var(--sf-footer-inset, 0px) + 1rem);
 }
-.lk-dr-row__menu > .lk-dr__verbs { flex-flow: row wrap; justify-content: flex-end; align-items: center; column-gap: 1.75rem; }
+.lk-dr-row__menu > .lk-dr__verbs, .lk-dr-row__list { flex-flow: row wrap; justify-content: flex-end; align-items: center; column-gap: 1.75rem; }
+/* THE SECTIONS UNDER THE ROW: the bookmark's own lines, each with a finger's room; the section the reader comes from in the names' ink, bold */
+.lk-dr-row__list { list-style: none; margin: 0; padding: 0; display: flex; }
+.lk-dr-row__list a { display: block; font-family: var(--_sans); font-size: var(--oc-type-uiL); line-height: 2.75rem; color: var(--_ink-body); text-decoration: none; }
+.lk-dr-row__list a:hover { text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.2em; }
+.lk-dr-row__list a[aria-current] { color: var(--_ink); font-weight: 700; }
 .lk-dr-row__menu .lk-dr__act:has(> [data-question]) { flex: 1 0 100%; }
 .lk-dr-row__menu .lk-dr__act--apart { margin: 0 0 0 1.25rem; }
 /* UNDER A HEADING (townPages/SaveLine.jsx, `RowLines`): inside the page's own margins; brought into view from a row docked far below, they stand so that
@@ -64,7 +69,7 @@
 /* NARROWER THAN 30rem: one beneath the other, from the row's own left edge, their hairline as long as the row's. */
 @container lkdr (max-width: 29.99rem) {
   .lk-dr-row__menu { margin: 0; padding: 0.25rem clamp(1rem, 4cqi, 2.5rem) 0.5rem; }
-  .lk-dr-row__menu > .lk-dr__verbs { flex-flow: column nowrap; align-items: flex-start; }
+  .lk-dr-row__menu > .lk-dr__verbs, .lk-dr-row__list { flex-flow: column nowrap; align-items: flex-start; }
   .lk-dr-row__menu .lk-dr__act--apart { margin: 0.7rem 0 0; }
 }
 

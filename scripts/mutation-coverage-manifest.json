@@ -827,6 +827,11 @@
     "tests/data/sampleSettlements.test.js": {
       "kind": "uncovered"
     },
+    "tests/data/sampleWords.test.js": {
+      "kind": "rationale",
+      "rationale": "WHAT IS WRITTEN FOR A SAMPLE CHANGES ITS WORDS AND NO FACT, AND IS LEFT OUT AS SOON AS IT IS NO LONGER TRUE (SAMPLE WORDS, 2026-12-25). Its catching power was EXECUTED red-first twice against src/lib/sampleWords.js: with `needs` ignored six cases red (an institution removed, one in ruins, a person renamed or gone, a row that moved up, time passed, a text without its needs); with `was` ignored one reds (a sentence the forge says otherwise now). The guard's thirty refusals are plants of their own, each a faulty file read by the same reader that passes the good one. WHY A RATIONALE RATHER THAN A STANDING SWEEP PLANT: the other half of the subject is the forge itself, which the three files are held against at every run.",
+      "kindNote": "rationale rather than a standing sweep plant: the forge and the three written files are the subject; the red-firsts are recorded here."
+    },
     "tests/data/stressTypeRegistration.test.js": {
       "kind": "uncovered"
     },

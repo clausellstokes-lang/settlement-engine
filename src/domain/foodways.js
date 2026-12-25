@@ -52,19 +52,19 @@ const FRAMES = Object.freeze({
   // BAR3-PLACES-2 (C36357's measure, 2026-11-15): a place's one source of its own is not "most meals" nor what "the table
   // rests on" where its own food is under half (19 and 19 of the census's 720: a besieged fishing thorp at 29%, a metropolis
   // fed 54% by magic): the frame says only that the source is the place's own food (the frame's index kept).
-  one: Object.freeze(['Its own food is {A}.', 'What it puts on the table itself is {A}.']),
+  one: Object.freeze(['Its own food is {A}.', 'It puts {A} on its own table.']),
   // BAR4-HOUSES (the chair's ruling FW1 of 2026-11-16, REVIEW-BAR-4 C33207; vetoable by the owner): the one-source frame
   // where a house of the roster says its households till holdings for their own table and the food record names no grain
   // (`tilledOneFrame`, read where the line prints): it names both, the holdings' own table and the source (the frame's
   // index kept). Never drawn: a print-time reading of the drawn 'one' frame.
-  oneTilled: Object.freeze(['Each holding grows for its own table, and beyond that its food is {A}.', 'What each holding grows goes to its own table; beyond that, what it puts on the table itself is {A}.']),
+  oneTilled: Object.freeze(['Each holding grows for its own table, and beyond that its food is {A}.', 'Each holding eats what it grows, and beyond that the place has {A}.']),
   // BAR5-FOOD (LAW 3's `L3.foodModel`; the chair's standing ruling: the food ledger's figures are not opened, the wording
   // is made true; vetoable by the owner): the one-source frame where a live farmland house of the roster sells its grain
   // and the food record names no grain (`farmedOneFrame`, read where the line prints): it names the fields' grain first
   // (the frame's index kept). Never drawn: a print-time reading of the drawn 'one' frame.
-  oneFarmed: Object.freeze(['Its own fields give it grain, and beyond that its food is {A}.', 'Its own fields give it grain; beyond that, what it puts on the table itself is {A}.']),
-  two: Object.freeze(['{A} and {B} anchor the table.', 'The table is {A}, with {B} beside it.']),
-  more: Object.freeze(['{A} and {B} anchor the table; {C} fills the winter.', 'The table is {A} and {B}, and {C} carries it through the lean months.']),
+  oneFarmed: Object.freeze(['Its own fields give it grain, and beyond that its food is {A}.', 'Its own fields give it grain, and it puts {A} on the table as well.']),
+  two: Object.freeze(['People here live on {A} and {B}.', 'The table is {A}, with {B} beside it.']),
+  more: Object.freeze(['People here live on {A} and {B}, and in winter on {C}.', 'The table is {A} and {B}, with {C} for the lean months.']),
 });
 
 /** Words that claim a source, for reading the culture's own sentence (and the dossier text). */
@@ -278,8 +278,8 @@ export function foodwaysLineOf(settlement) {
  * no staple stored, prints nothing new. It names no food source, so no source word of the line's own is claimed.
  */
 export const KINDS_LINES = Object.freeze({
-  short: 'Its table lacks variety for a place of its size.',
-  lean: 'Its table is lean.',
+  short: 'It has few kinds of food for a place of its size.',
+  lean: 'Its food does not vary much.',
 });
 /** @param {unknown} staple the food record's `staple` @returns {string} */
 function kindsLineOf(staple) {
@@ -374,7 +374,7 @@ function farmedOneFrame(line, handed) {
   }
   // the two- and three-source frames ("{A} and {B} anchor the table", "The table is {A}, with {B} beside it"): the same
   // claim of the whole table, named without the fields' grain; the line keeps its words after the fields' clause.
-  if (!/ anchor the table\b|^The table is /.test(line) || sourcesNamedIn(line).some((src) => stoppedBy('grain').includes(src))) return line;
+  if (!/ anchor the table\b|^People here live on |^The table is /.test(line) || sourcesNamedIn(line).some((src) => stoppedBy('grain').includes(src))) return line;
   if (!liveInstitutions(s).some((inst) => FARMING_HOUSE.test(nativeSemanticName(/** @type {object} */ (inst)).toLowerCase()))) return line;
   return `${FARMED_CLAUSE}${line.charAt(0).toLowerCase()}${line.slice(1)}`;
 }

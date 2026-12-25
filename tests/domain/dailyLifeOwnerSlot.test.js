@@ -279,12 +279,12 @@ describe('the chair\'s crime70 line K70_4 (B3 F1)', () => {
 
 describe('the chair\'s crime55 lines K55_0 to K55_3 (B3 F2)', () => {
   const K55 = Object.freeze([
-    { id: 'K55_0', text: 'Commoners resent the smugglers who pay no tax while honest carts queue.', needs: ['house: smuggling', 'gate', 'route open'] },
+    { id: 'K55_0', text: 'The smugglers pay no tax while honest carts queue, and people resent it.', needs: ['house: smuggling', 'gate', 'route open'] },
     { id: 'K55_1', text: 'Commoners resent the smugglers who slip goods past while honest traders pay their dues.', needs: ['house: smuggling', 'market'] },
     { id: 'K55_2', text: 'People grumble that smuggled goods undercut honest sellers at the market.', needs: ['house: smuggling', 'market'] },
-    { id: 'K55_3', text: 'Honest carriers resent waiting their turn while smugglers come and go as they please.', needs: ['house: smuggling', 'route open'] },
+    { id: 'K55_3', text: 'Honest carriers have to wait their turn while smugglers come and go as they please.', needs: ['house: smuggling', 'route open'] },
   ]);
-  it('K55_0 to K55_3 are in the crime55 pool with LINES-2b § 6\'s texts and needs, each beside house: smuggling', async () => {
+  it('K55_0 to K55_3 are in the crime55 pool with LINES-2b § 6\'s needs and their approved texts, each beside house: smuggling', async () => {
     const { COMMONER_RESENTMENTS_DM } = await import('../../src/data/dailyLife/commonerResentmentsDm.js');
     for (const want of K55) {
       const line = COMMONER_RESENTMENTS_DM.crime55.find((l) => l.id === want.id);

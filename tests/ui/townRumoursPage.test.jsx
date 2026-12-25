@@ -106,7 +106,7 @@ const quillsOf = (/** @type {HTMLElement} */ c) => within(c).queryAllByRole('but
 const quillOf = (c, telling) => /** @type {HTMLElement} */ (quillsOf(c).find((q) => telling && curly(String(q.closest('[data-testid="town-rumor"]')?.textContent)).includes(curly(telling))));
 /** The page's lines, and a press on "Yes" under "Delete". @param {HTMLElement} page */
 const wordsLine = (page) => /** @type {HTMLTextAreaElement} */ (within(page).getByRole('textbox', { name: 'What people say' }));
-const truthLine = (/** @type {HTMLElement} */ page) => /** @type {HTMLTextAreaElement} */ (within(page).getByRole('textbox', { name: 'DM truth' }));
+const truthLine = (/** @type {HTMLElement} */ page) => /** @type {HTMLTextAreaElement} */ (within(page).getByRole('textbox', { name: 'Off the record' })); // was 'DM truth' (the owner's words of 2026-12-25: "replace anything that says DM secret only or such immersion breaking language")
 const heardLine = (/** @type {HTMLElement} */ page) => /** @type {HTMLInputElement} */ (within(page).getByRole('textbox', { name: 'Heard at' }));
 const readyOn = (/** @type {HTMLElement} */ page) => [...page.querySelectorAll('.tp-list #tp-rumour-ready .ek-ready__item')].map((li) => {
   const press = /** @type {HTMLElement} */ (li.querySelector('button'));
@@ -160,7 +160,7 @@ describe('the Rumours page', () => {
     expect([wordsLine(page).value, truthLine(page).value]).toEqual([curly(told.telling), curly(`${told.kind}. ${told.so}`)]);
     expect([page.querySelector('.ek-page__state')?.textContent, page.querySelector('h2')?.textContent, page.getAttribute('aria-label')]).toEqual(['Editing', 'Rumour', 'Editing rumour']);
     const parts = [...page.querySelectorAll('[data-lk-mark]')].map((e) => e.getAttribute('data-lk-mark'));
-    expect(parts, 'no list of names on the page; the suggestions under the lines').toEqual(['What people say', 'Heard at', 'DM truth', 'Suggestions', 'Delete']);
+    expect(parts, 'no list of names on the page; the suggestions under the lines').toEqual(['What people say', 'Heard at', 'Off the record', 'Suggestions', 'Delete']);
     expect([...page.querySelectorAll('.tp-list [data-lk-mark]')].at(-1)?.getAttribute('data-lk-mark')).toBe('Delete');
     fireEvent.change(wordsLine(page), { target: { value: 'The well runs sweet again.' } });
     expect(truthLine(page).value, 'the truth that stands goes on standing beside the maker\'s words').toBe(curly(`${told.kind}. ${told.so}`));

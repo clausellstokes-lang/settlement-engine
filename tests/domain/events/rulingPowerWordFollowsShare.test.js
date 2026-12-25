@@ -68,8 +68,8 @@ const walks = [];
 /** @type {Array<{ size: string, target: string, before: any, back: any }>} */
 const undone = [];
 // claimStanding.js's clergy lines, as the births write them (domain/factions/clergyLines.js)
-const CLERGY_AT_MARGINS = 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.';
-const CLERGY_WITH_WEIGHT = 'The faith holds no office in the hall, but its moral authority is real and its word carries political weight here.';
+const CLERGY_AT_MARGINS = 'The clergy stand at the margins of civic life; people respect them, but they have little say in politics.';
+const CLERGY_WITH_WEIGHT = 'The faith holds no office in the hall, but people respect it, and its word counts in politics here.';
 const RANK = /** @type {Record<string, number>} */ ({ Suppressed: 0, Minor: 1, Significant: 2, Strong: 3, Dominant: 4 });
 /**
  * The players' relabel's rule, written out (ENGINE-CURE 21): floor(w*100/S), the rest by the largest remainder w*100 mod S,

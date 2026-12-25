@@ -23,7 +23,7 @@ function tensionHits(relType) {
   let hits = 0;
   for (let i = 0; i < 12; i++) {
     const rc = gen(relType, `p3-${i}`).powerStructure?.recentConflict;
-    if (rc && rc.includes('Relations with Grimhold have soured')) hits++;
+    if (rc && rc.includes('Everyone here knows that relations with Grimhold have soured.')) hits++;
   }
   return hits;
 }

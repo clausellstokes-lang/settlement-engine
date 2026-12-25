@@ -414,10 +414,10 @@ describe('S-D PROSPERITY: the purse lines declare the Economic Survival atoms th
   test('each purse line declares the survival atom, and none the prosperity rung', () => {
     // the survival atoms only (a pair also names the house its branch guarantees: `mercenary`, `garrison`)
     const decl = (/** @type {any} */ l) => (l ? atomsOf(declarationOf(l)).filter((x) => /nothing laid by|deep reserves/.test(x)) : null);
-    const got = [/coin to keep it runs short/, /coin for bounties runs short/, /paid to keep the peace/, /as far as the purse runs/, /when the purse allows/]
+    const got = [/hardly the coin to keep it/, /coin for bounties runs short/, /paid to keep the peace/, /as far as the purse runs/, /when the purse allows/]
       .map((re) => { const l = byText(re); return [re.source, decl(l), decl(Object.values(SAFETY_LINE_SIBLINGS).find((s) => s[0] === l)?.[1])]; });
     expect(got).toEqual([
-      ['coin to keep it runs short', ['nothing laid by'], ['no nothing laid by']],
+      ['hardly the coin to keep it', ['nothing laid by'], ['no nothing laid by']],
       ['coin for bounties runs short', ['nothing laid by'], ['no nothing laid by']],
       ['paid to keep the peace', ['no nothing laid by'], ['nothing laid by']],
       ['as far as the purse runs', ['no deep reserves'], ['deep reserves']],

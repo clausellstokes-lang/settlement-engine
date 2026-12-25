@@ -30,8 +30,8 @@ import { powerNameWithArticle, powerPossessive, powerSentenceName, powerVerb } f
  * A POWER IN A SENTENCE TAKES ITS ARTICLE (NAMES-1, the seventh chair's ruling CN1 of 2026-11-20, vetoable by the owner):
  * every line below names a power (the ruler, the power a patron lends to, the criminal power an agent answers to) through
  * the one leaf's article form, "the Elder Council" inside a sentence and "The Elder Council" at its head; its possessive is
- * that form with the leaf's own ending ("the Merchant Guilds'", "the Elder Council's"). The title `rulingHeadOf` is a
- * heading and keeps the roster's spelling. @param {unknown} name @param {boolean} [start] @returns {string}
+ * that form with the leaf's own ending ("the Merchant Guilds'", "the Elder Council's").
+ * @param {unknown} name @param {boolean} [start] @returns {string}
  */
 const the = (name, start = false) => powerNameWithArticle(name, start);
 /** @param {unknown} name @param {boolean} [start] @returns {string} the article form's possessive */
@@ -76,6 +76,13 @@ export function patronPlace(rank, ruler) {
   return `steward of ${the(ruler)} while ${agree(ruler, 'its', 'their')} seat stands empty`; // NAMES-3 (CV7 (ii))
 }
 
+/**
+ * The place of the one who keeps an empty seat, for a row that gives them their title already ("Carthach MacEvoy, Acting Wizard, who keeps
+ * the Arcane's empty seat"): the title is the seat row's own (domain/people/seatKeeper.js), so no second word for the office stands beside it.
+ * @param {string} ruler
+ */
+export const keeperPlace = (ruler) => `who keeps ${theOwn(ruler)} empty seat`;
+
 /** A share in plain words: "a half share". @param {number} share */
 export function shareWords(share) {
   const x = Number(share) || 0;
@@ -91,21 +98,6 @@ export function shareWords(share) {
 export function pointWords(n) {
   const x = Math.round((Number(n) || 0) * 10) / 10;
   return Number.isInteger(x) ? String(x) : x.toFixed(1);
-}
-
-/**
- * THE RULING THREE'S TITLE, READ AT ITS PRINT SITE (COHERENCE-POWERS-5, N5; REVIEW-POWERS-2 at e86d069be): the title
- * names as many as it heads — "The ruling three of X" over three names, "The ruling two of X" over two, "Who leads X"
- * over one, "No one stands at the head of X" over none. It reads the number of names the block prints (the view's
- * ranked faces) and the ruling power's name. The Power tab's DM panel and the PDF's DM chapter print it.
- * @param {number} count the names the block heads @param {string} ruler the ruling power's name
- * @returns {string}
- */
-export function rulingHeadOf(count, ruler) {
-  if (count >= 3) return `The ruling three of ${the(ruler)}`;
-  if (count === 2) return `The ruling two of ${the(ruler)}`;
-  if (count === 1) return `Who leads ${the(ruler)}`;
-  return `No one stands at the head of ${the(ruler)}`;
 }
 
 /** The ruling three's places in rank words. @param {1 | 2 | 3} rank */
@@ -268,7 +260,7 @@ export const CAPTURE_LINES = Object.freeze({
     (f) => (f.agents.length
       ? `${namedAnswerClause(f)}. ${byRank(f)[0].name} can slow what ${the(f.ruler)} ${agree(f.ruler, 'decides', 'decide')} against ${criminalsOf(f)}, but cannot stop it alone.`
       : `${the(f.ruler, true)} ${agree(f.ruler, 'knows', 'know')} what ${criminalsOf(f)} ${crimAgree(f, 'does', 'do')} and ${agree(f.ruler, 'lets', 'let')} most of it go. ${cap(criminalsOf(f))} ${crimAgree(f, 'keeps its', 'keep their')} business quiet enough to be let go.`),
-    (f) => ((f) => `${f.ruler} still rules, and ${criminalsOf(f)} still works the streets. The two have settled on what each will put up with from the other.`)({ ...f, ruler: the(f.ruler, true) }), // NAMES-2 (CN1): the article rides in the value ("The Elder Council" opens the line), so the banked line reads as it did
+    (f) => `${the(f.ruler, true)} and ${criminalsOf(f)} have settled on what each will put up with from the other. One rules, and the other goes about its business.`,
   ]),
   // an agent head; or the second and the third; or a criminal ruling power, with or without an agent
   corrupted: Object.freeze([
@@ -286,7 +278,7 @@ export const CAPTURE_LINES = Object.freeze({
   capture: Object.freeze([
     (f) => `${answerClause(f)}. ${the(f.ruler, true)} ${agree(f.ruler, 'keeps its name and its seal', 'keep their name and their seal')}, and ${criminalsOf(f)} ${crimAgree(f, 'gives', 'give')} the orders.`,
     (f) => `${namedAnswerClause(f)}. What ${criminalsOf(f)} ${crimAgree(f, 'wants', 'want')}, ${the(f.ruler)} now ${agree(f.ruler, 'decides', 'decide')}.`,
-    (f) => `${the(f.ruler, true)} ${agree(f.ruler, 'rules', 'rule')} for ${criminalsOf(f)} now. Anyone who brings a complaint against ${criminalsOf(f)} brings it to the very people who answer to ${crimAgree(f, 'it', 'them')}.`,
+    (f) => `${the(f.ruler, true)} ${agree(f.ruler, 'rules', 'rule')} for ${criminalsOf(f)} now. Anyone who brings a complaint against ${criminalsOf(f)} brings it to people who answer to ${crimAgree(f, 'it', 'them')}.`,
   ]),
 });
 

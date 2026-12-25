@@ -64,13 +64,13 @@ const plain = (id, text) => line({ id, text, colour: true });
 export const ACT_LEADS = Object.freeze({
   feast: Object.freeze([
     line({ id: 'LEAD.feast.1', text: 'A common feast', excludes: NOT_HUNGRY }),
-    line({ id: 'LEAD.feast.2', text: 'A feast eaten in common', excludes: NOT_HUNGRY }),
+    line({ id: 'LEAD.feast.2', text: 'A feast eaten together', excludes: NOT_HUNGRY }),
     line({ id: 'LEAD.feast.3', text: 'A feast at long tables', excludes: NOT_HUNGRY }),
     line({ id: 'LEAD.feast.4', text: 'A feast shared among neighbours', excludes: NOT_HUNGRY }),
     line({ id: 'LEAD.feast.5', text: 'A feast day', twinOf: 'A common feast', crisis: ANY }),
-    line({ id: 'LEAD.feast.6', text: 'A feast day kept by custom', twinOf: 'A feast eaten in common', crisis: ANY }),
-    line({ id: 'LEAD.feast.7', text: 'A feast kept as of old', twinOf: 'A feast at long tables', crisis: ANY }),
-    line({ id: 'LEAD.feast.8', text: 'A feast day kept as of old', twinOf: 'A feast shared among neighbours', crisis: ANY }),
+    line({ id: 'LEAD.feast.6', text: 'A feast day kept by custom', twinOf: 'A feast eaten together', crisis: ANY }),
+    line({ id: 'LEAD.feast.7', text: 'A feast kept the old way', twinOf: 'A feast at long tables', crisis: ANY }),
+    line({ id: 'LEAD.feast.8', text: 'A feast day kept the old way', twinOf: 'A feast shared among neighbours', crisis: ANY }),
   ]),
   procession: Object.freeze([
     plain('LEAD.procession.1', 'A procession'), plain('LEAD.procession.2', 'A walking procession'),
@@ -90,11 +90,11 @@ export const ACT_LEADS = Object.freeze({
     line({ id: 'LEAD.fair.3', text: 'A fair with traders from outside', excludes: NOT_THREATENED }),
     line({ id: 'LEAD.fair.4', text: 'A fair day', crisis: ANY }),
     line({ id: 'LEAD.fair.5', text: 'A fair kept by custom', twinOf: 'A fair of stalls and trading', crisis: ANY }),
-    line({ id: 'LEAD.fair.6', text: 'A fair kept as of old', twinOf: 'A fair with traders from outside', crisis: ANY }),
+    line({ id: 'LEAD.fair.6', text: 'A fair kept the old way', twinOf: 'A fair with traders from outside', crisis: ANY }),
   ]),
   offering: Object.freeze([
     plain('LEAD.offering.1', 'A day of offerings'), plain('LEAD.offering.2', 'An offering'),
-    plain('LEAD.offering.3', 'An offering made in common'), plain('LEAD.offering.4', 'A day of small offerings'),
+    plain('LEAD.offering.3', 'An offering made together'), plain('LEAD.offering.4', 'A day of small offerings'),
   ]),
 });
 /** The act pools that opted into the crisis dimension (silence reads as calm). */
@@ -115,7 +115,7 @@ export const ELEMENT_GLOSS = Object.freeze({
     line({ id: 'GLOSS.first-landing.3', text: 'honours the first boats to come ashore', needs: Object.freeze(['navigable']) }),
   ]),
   charter: Object.freeze([plain('GLOSS.charter.1', 'honours the charter'), plain('GLOSS.charter.2', 'marks the granting of the charter'), plain('GLOSS.charter.3', 'remembers the charter')]),
-  hearth: Object.freeze([plain('GLOSS.hearth.1', 'honours hearth and household'), plain('GLOSS.hearth.2', 'blesses hearth and home'), plain('GLOSS.hearth.3', 'honours home and family')]),
+  hearth: Object.freeze([plain('GLOSS.hearth.1', 'honours the hearth'), plain('GLOSS.hearth.2', 'blesses hearth and home'), plain('GLOSS.hearth.3', 'is held for home and family')]),
   harvest: Object.freeze([
     line({ id: 'GLOSS.harvest.1', text: 'gives thanks for the harvest', excludes: NOT_HUNGRY }),
     line({ id: 'GLOSS.harvest.2', text: 'is held for the harvest', twinOf: 'gives thanks for the harvest', crisis: ANY }),
@@ -125,9 +125,9 @@ export const ELEMENT_GLOSS = Object.freeze({
   ]),
   river: Object.freeze([
     line({ id: 'GLOSS.river.1', text: 'honours the river', needs: Object.freeze(['river']) }), line({ id: 'GLOSS.river.2', text: 'blesses the river', needs: Object.freeze(['river']) }),
-    line({ id: 'GLOSS.river.3', text: 'honours the river and its waters', needs: Object.freeze(['river']) }),
+    line({ id: 'GLOSS.river.3', text: 'is held for the river', needs: Object.freeze(['river']) }),
   ]),
-  stone: Object.freeze([plain('GLOSS.stone.1', 'honours the standing stones'), plain('GLOSS.stone.2', 'honours the old standing stones'), plain('GLOSS.stone.3', 'stays true to the standing stones')]),
+  stone: Object.freeze([plain('GLOSS.stone.1', 'honours the standing stones'), plain('GLOSS.stone.2', 'honours the old standing stones'), plain('GLOSS.stone.3', 'is held for the standing stones')]),
   'the-dead': Object.freeze([plain('GLOSS.the-dead.1', 'remembers the dead'), plain('GLOSS.the-dead.2', 'honours the dead'), plain('GLOSS.the-dead.3', 'remembers those who came before')]),
   field: Object.freeze([plain('GLOSS.field.1', 'blesses the fields'), plain('GLOSS.field.2', 'honours the fields'), plain('GLOSS.field.3', 'blesses the furrows')]),
   forge: Object.freeze([
@@ -195,19 +195,19 @@ export const KEEPER_HOUSES = Object.freeze({
  * blacksmiths") and no house rule says which, so every frame reads alike for one house or many (the same for an owner).
  */
 export const HOUSE_FRAMES = Object.freeze({
-  body: Object.freeze([plain('HOUSE.body.1', 'It is kept by {house}.'), plain('HOUSE.body.2', 'Its keeping falls to {house}.'), plain('HOUSE.body.3', 'It is in the keeping of {house}.')]),
+  body: Object.freeze([plain('HOUSE.body.1', 'It is kept by {house}.'), plain('HOUSE.body.2', 'It is run by {house}.'), plain('HOUSE.body.3', 'It is in the hands of {house}.')]),
   bodyPerson: Object.freeze([
-    plain('HOUSE.bodyPerson.1', 'It is kept by {house}, and {person}, {title}, presides.'), plain('HOUSE.bodyPerson.2', 'Its keeping falls to {house}; {person}, {title}, presides.'),
-    plain('HOUSE.bodyPerson.3', 'It is in the keeping of {house}, with {person}, {title}, presiding.'),
+    plain('HOUSE.bodyPerson.1', 'It is kept by {house}, and {person}, {title}, presides.'), plain('HOUSE.bodyPerson.2', 'It is run by {house}, and {person}, {title}, presides.'),
+    plain('HOUSE.bodyPerson.3', 'It is in the hands of {house}, with {person}, {title}, presiding.'),
   ]),
   place: Object.freeze([plain('HOUSE.place.1', 'It is held at {house}.'), plain('HOUSE.place.2', 'It is kept at {house}.'), plain('HOUSE.place.3', 'It takes place at {house}.')]),
   placePerson: Object.freeze([
-    plain('HOUSE.placePerson.1', 'It is held at {house}, where {person}, {title}, presides.'), plain('HOUSE.placePerson.2', 'It is kept at {house}, where {person}, {title}, presides.'),
+    plain('HOUSE.placePerson.1', 'It is held at {house}, where {person}, {title}, presides.'), plain('HOUSE.placePerson.2', 'It is kept at {house}, and {person}, {title}, presides.'),
     plain('HOUSE.placePerson.3', 'It takes place at {house}, with {person}, {title}, presiding.'),
   ]),
   placePower: Object.freeze([
-    plain('HOUSE.placePower.1', 'It is held at {house}, in the keeping of {power}.'), plain('HOUSE.placePower.2', 'It is kept at {house} and falls to {power}.'),
-    plain('HOUSE.placePower.3', 'It takes place at {house}; it falls to {power}.'),
+    plain('HOUSE.placePower.1', 'It is held at {house} and run by {power}.'), plain('HOUSE.placePower.2', 'It is kept at {house} by {power}.'),
+    plain('HOUSE.placePower.3', 'It takes place at {house}, under {power}.'),
   ]),
 });
 
@@ -218,9 +218,9 @@ export const HOUSE_FRAMES = Object.freeze({
  * Merchant Guilds oversee it".
  */
 export const POWER_FRAMES = Object.freeze({
-  seat: Object.freeze([plain('POWER.seat.1', 'It is overseen by {power}.'), plain('POWER.seat.2', 'It falls to {power}.'), plain('POWER.seat.3', '{Power} {oversees} it.')]),
-  religious: Object.freeze([plain('POWER.religious.1', 'It falls to {power}.'), plain('POWER.religious.2', 'It is in the keeping of {power}.'), plain('POWER.religious.3', '{Power} {keeps} it.')]),
-  merchantry: Object.freeze([plain('POWER.merchantry.1', 'Its cost is met by {power}.'), plain('POWER.merchantry.2', 'It is paid for by {power}.'), plain('POWER.merchantry.3', '{Power} {meets} its cost.')]),
+  seat: Object.freeze([plain('POWER.seat.1', 'It is overseen by {power}.'), plain('POWER.seat.2', 'It is run by {power}.'), plain('POWER.seat.3', '{Power} {oversees} it.')]),
+  religious: Object.freeze([plain('POWER.religious.1', 'It is run by {power}.'), plain('POWER.religious.2', 'It is in the hands of {power}.'), plain('POWER.religious.3', '{Power} {keeps} it.')]),
+  merchantry: Object.freeze([plain('POWER.merchantry.1', 'The bill goes to {power}.'), plain('POWER.merchantry.2', 'It is paid for by {power}.'), plain('POWER.merchantry.3', '{Power} {meets} the cost.')]),
 });
 /** A power's verb slot in POWER_FRAMES: its singular form, then its plural (powerVerb's `one`, `many`). */
 export const POWER_FRAME_VERBS = Object.freeze({
@@ -231,7 +231,7 @@ export const POWER_FRAME_VERBS = Object.freeze({
 
 /** S2, WHO KEEPS IT, in play: the record's own owner (ownerKind, ownerLabel), and nothing beside it; never the subject
  *  of a verb (a house or a power may be plural: HOUSE_FRAMES). */
-export const OWNER_FRAMES = Object.freeze([plain('OWNER.owner.1', 'It is kept now by {owner}.'), plain('OWNER.owner.2', 'Its keeping falls now to {owner}.'), plain('OWNER.owner.3', 'It is in the keeping of {owner} now.')]);
+export const OWNER_FRAMES = Object.freeze([plain('OWNER.owner.1', 'It is kept by {owner} now.'), plain('OWNER.owner.2', 'It is now run by {owner}.'), plain('OWNER.owner.3', 'It is in the hands of {owner} now.')]);
 
 /**
  * S2, WHO KEEPS IT, AGAIN (TRAD-4 unit 10; the chair's ruling of 17:55 UTC, vetoable by the owner): for each keeper frame
@@ -243,17 +243,17 @@ export const OWNER_FRAMES = Object.freeze([plain('OWNER.owner.1', 'It is kept no
  * sentence is left out.
  */
 export const KEEPER_FRAMES_TOO = Object.freeze({
-  body: Object.freeze([plain('TOO.body.1', 'It too is in the keeping of {house}.'), plain('TOO.body.2', 'This one, too, is kept by {house}.')]),
-  bodyPerson: Object.freeze([plain('TOO.bodyPerson.1', 'Its keeping, too, falls to {house}.'), plain('TOO.bodyPerson.2', 'It, too, is kept by {house}.')]),
+  body: Object.freeze([plain('TOO.body.1', 'It too is run by {house}.'), plain('TOO.body.2', 'This one, too, is kept by {house}.')]),
+  bodyPerson: Object.freeze([plain('TOO.bodyPerson.1', 'It too is in the hands of {house}.'), plain('TOO.bodyPerson.2', 'It is kept by {house} as well.')]),
   place: Object.freeze([plain('TOO.place.1', 'It too is held at {house}.'), plain('TOO.place.2', 'This one, too, is kept at {house}.')]),
   placePerson: Object.freeze([plain('TOO.placePerson.1', 'It too takes place at {house}.'), plain('TOO.placePerson.2', 'This one, too, is held at {house}.')]),
   placePower: Object.freeze([
-    plain('TOO.placePower.1', 'It too is held at {house}, in the keeping of {power}.'), plain('TOO.placePower.2', 'This one, too, is kept at {house} and falls to {power}.'),
+    plain('TOO.placePower.1', 'It too is held at {house} and run by {power}.'), plain('TOO.placePower.2', 'This one, too, is kept at {house} by {power}.'),
   ]),
-  seat: Object.freeze([plain('TOO.seat.1', 'It too falls to {power}.'), plain('TOO.seat.2', '{Power} {oversees} this one as well.')]),
-  religious: Object.freeze([plain('TOO.religious.1', 'It too is in the keeping of {power}.'), plain('TOO.religious.2', '{Power} {keeps} this one as well.')]),
-  merchantry: Object.freeze([plain('TOO.merchantry.1', 'Its cost too is met by {power}.'), plain('TOO.merchantry.2', '{Power} {meets} the cost of this one as well.')]),
-  owner: Object.freeze([plain('TOO.owner.1', 'It too is kept now by {owner}.'), plain('TOO.owner.2', 'This one, too, falls now to {owner}.')]),
+  seat: Object.freeze([plain('TOO.seat.1', 'It too is run by {power}.'), plain('TOO.seat.2', '{Power} {oversees} this one as well.')]),
+  religious: Object.freeze([plain('TOO.religious.1', 'It too is in the hands of {power}.'), plain('TOO.religious.2', '{Power} {keeps} this one as well.')]),
+  merchantry: Object.freeze([plain('TOO.merchantry.1', 'The bill for this one goes to {power} too.'), plain('TOO.merchantry.2', '{Power} {meets} the cost of this one as well.')]),
+  owner: Object.freeze([plain('TOO.owner.1', 'It too is now kept by {owner}.'), plain('TOO.owner.2', 'This one, too, is now run by {owner}.')]),
 });
 
 /** S3, WHERE IT COMES FROM: the only frames that assert a cause (CTR2). */
@@ -271,7 +271,7 @@ export const CAUSE_FRAMES = Object.freeze({
   dead: Object.freeze([
     plain('CAUSE.dead.1', 'It is kept in memory of {event}, {when}.'),
     plain('CAUSE.dead.2', '{Town} keeps it in memory of {event}, {when}.'),
-    plain('CAUSE.dead.3', 'It has been kept in memory of {event} since then, {when}.'),
+    plain('CAUSE.dead.3', 'It has been kept ever since {event}, {when}.'),
   ]),
 });
 

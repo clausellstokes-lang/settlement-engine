@@ -65,7 +65,7 @@ async function visitorPage(shareDm) {
 const words = (els) => [...els].map((e) => e.textContent.trim()).filter(Boolean);
 /** Every verb a page draws: the kit's verbs (the bar's and the rail's) and every button. */
 const verbsOf = (c) => words(c.querySelectorAll('.lk-verb, button'));
-/** The owner's verbs: every verb the frame's parts draw on the owner's page (the bar's and the rail's, the row's menu's). */
+/** The owner's verbs: every verb the frame's parts draw on the owner's page (the bar's and the rail's, the row's "Actions"'s). */
 // the box's actions are lines since S3 (organic/ActionLine.jsx, `.lk-act__press`); the bar's verbs are the kit's
 const ownerVerbsOf = (c) => words(c.querySelectorAll('.lk-db .lk-verb, .lk-dr .lk-act__press, .lk-dr-row__menu .lk-act__press'));
 /** The content's own region: the element that holds the tab's panel and the overlay over it. */
@@ -97,7 +97,10 @@ describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', 
       expect(c.querySelectorAll('.lk-db')).toHaveLength(1);
       expect(c.querySelectorAll('.lk-dr-frame')).toHaveLength(1);
       expect(c.querySelector('.lk-dr-frame [role="tabpanel"]')).not.toBeNull();
-      expect(c.querySelector('.lk-dr__verbs, .lk-dr-row__more, .lk-dr-row__menu, .lk-db__steps, [aria-label^="Rename "]')).toBeNull();
+      expect(c.querySelector('.lk-dr__verbs, .lk-dr-row__more[data-part="actions"], .lk-dr-row__menu[aria-label="Actions"], .lk-db__steps, [aria-label^="Rename "]')).toBeNull();
+      // RE-AIMED (the owner's words of 2026-12-25: "bring the jump to dropdown ... for each page in the dossier"): the row stands with "Jump to" alone. Was: no row.
+      expect([...c.querySelectorAll('.lk-sl-jump > *')].map((el) => [el.getAttribute('data-part'), el.textContent])).toEqual([['sections', 'Jump to']]);
+      expect([...c.querySelectorAll('.lk-dr-row__menu')].map((el) => [el.getAttribute('aria-label'), el.hidden])).toEqual([['Jump to', true]]);
       expect(verbsOf(c).filter((w) => owner.has(w))).toEqual([]);
     }, 120000);
   }

@@ -84,9 +84,9 @@ describe('the spine card as rendered', () => {
     expect(strain).toBeTruthy();
     // BEFORE (live site): body was "Strained by under Siege, infiltrated."
     expect(strain.body)
-      .toBe('an active siege and quiet penetration by an outside interest.');
+      .toBe('an active siege and outsiders who have worked their way in unnoticed.');
     expect(`${strain.label} ${strain.body}`)
-      .toBe('It is currently strained by an active siege and quiet penetration by an outside interest.');
+      .toBe('It is currently strained by an active siege and outsiders who have worked their way in unnoticed.');
 
     const fear = rows.find(r => r.label === 'Its people fear');
     expect(fear).toBeTruthy();
@@ -94,7 +94,7 @@ describe('the spine card as rendered', () => {
     // under active siege. Every resource decision is a military decision. The
     // debate is no longer about policy - it is about survival.."
     expect(fear.body)
-      .toBe('the wall coming down before any relief arrives and learning at last who has been listening.');
+      .toBe('the wall coming down before any relief arrives and finding out who has been listening.');
   });
 
   test('no rendered row repeats its own label, on any settlement', () => {

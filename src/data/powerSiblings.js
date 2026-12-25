@@ -27,9 +27,9 @@ export const BASELINE_CONFLICT_SIBLINGS = Object.freeze({
   // BAR5-THINGS (the chair's LD1, 2026-11-16: `governanceNarrative.js:479` is this seat's, that one line and its declaration):
   // the register's `court` word now reads "civilian courts" (REVIEW-BAR-5 C31780), so the line declares the court it names;
   // its twin names the disputes, not a court, where the roster holds none
-  'The military commanders are pushing for expanded authority over civilian courts, and the council is losing ground.': Object.freeze([
-    Object.freeze({ text: 'The military commanders are pushing for expanded authority over civilian courts, and the council is losing ground.', needs: Object.freeze(['court', 'guardPresence']) }), // the commanders: the site's own gate (a military house)
-    Object.freeze({ text: "The military commanders are pushing for expanded authority over the town's disputes, and the council is losing ground.", twinOf: 'The military commanders are pushing for expanded authority over civilian courts, and the council is losing ground.', needs: Object.freeze(['guardPresence']), excludes: Object.freeze(['court']) }),
+  'The military commanders want more power over the civilian courts, and the council is losing ground.': Object.freeze([
+    Object.freeze({ text: 'The military commanders want more power over the civilian courts, and the council is losing ground.', needs: Object.freeze(['court', 'guardPresence']) }), // the commanders: the site's own gate (a military house)
+    Object.freeze({ text: "The military commanders want more power over the town's disputes, and the council is losing ground.", twinOf: 'The military commanders want more power over the civilian courts, and the council is losing ground.', needs: Object.freeze(['guardPresence']), excludes: Object.freeze(['court']) }),
   ]),
   'The village militia captain is pushing for authority over disputes that the reeve used to handle.': Object.freeze([
     Object.freeze({ text: 'The village militia captain is pushing for authority over disputes that the reeve used to handle.', needs: Object.freeze(['militia']) }),
@@ -47,9 +47,9 @@ export const BASELINE_CONFLICT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Two households have been undercutting each other on market day for months. Last week someone's cart was damaged. No one saw anything.", needs: Object.freeze(['market']) }),
     Object.freeze({ text: "Two households have been undercutting each other on every sale for months. Last week someone's cart was damaged. No one saw anything.", twinOf: "Two households have been undercutting each other on market day for months. Last week someone's cart was damaged. No one saw anything.", excludes: Object.freeze(['market']) }),
   ]),
-  'The church wants approval rights over market day activities. The village reeve disagrees.': Object.freeze([
-    Object.freeze({ text: 'The church wants approval rights over market day activities. The village reeve disagrees.', needs: Object.freeze(['market']) }),
-    Object.freeze({ text: 'The most devout households want a say over who may trade and when, and not everyone here agrees.', twinOf: 'The church wants approval rights over market day activities. The village reeve disagrees.', excludes: Object.freeze(['market']) }),
+  'The church wants to decide what may be done on market day. The village reeve disagrees.': Object.freeze([
+    Object.freeze({ text: 'The church wants to decide what may be done on market day. The village reeve disagrees.', needs: Object.freeze(['market']) }),
+    Object.freeze({ text: 'The most devout households want a say over who may trade and when, and not everyone here agrees.', twinOf: 'The church wants to decide what may be done on market day. The village reeve disagrees.', excludes: Object.freeze(['market']) }),
   ]),
   // TAIL-POWERS-4 (B02464; 20987, 00170): a thorp holds no "families on each side", a hamlet or a village no "three
   // estates" (the site's facts carry the tier); each twin claims what the smaller place bears.
@@ -61,9 +61,9 @@ export const BASELINE_CONFLICT_SIBLINGS = Object.freeze({
   // cascade's last fallback (`governanceNarrative.js :: deriveBaselineConflict`) is the grazing quarrel above, true of most
   // small places (every hamlet and village of the census holds grazing). A place with NO grazing at all takes, before the set
   // resolves, the quarrel over the ground it does have (`noGrazingQuarrelOf`, below the table).
-  'The merchant class is outbuying noble landholdings. Three estates have changed hands in the last decade. The families that lost them have not forgotten.': Object.freeze([
-    Object.freeze({ text: 'The merchant class is outbuying noble landholdings. Three estates have changed hands in the last decade. The families that lost them have not forgotten.', needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: 'A merchant has bought land the old landholding family once held, and the family has not forgotten.', twinOf: 'The merchant class is outbuying noble landholdings. Three estates have changed hands in the last decade. The families that lost them have not forgotten.', excludes: Object.freeze(['tier: ≥ town']) }),
+  'The merchants are buying up noble land. Three estates have changed hands in the last decade, and the families that lost them still resent it.': Object.freeze([
+    Object.freeze({ text: 'The merchants are buying up noble land. Three estates have changed hands in the last decade, and the families that lost them still resent it.', needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: 'A merchant has bought land that the old landholding family once held, and the family still resents it.', twinOf: 'The merchants are buying up noble land. Three estates have changed hands in the last decade, and the families that lost them still resent it.', excludes: Object.freeze(['tier: ≥ town']) }),
   ]),
 });
 
@@ -198,9 +198,9 @@ export const CRISIS_BODY_SIBLINGS = Object.freeze({
     Object.freeze({ text: "The creditor's agent has blocked the money for repairs.", needs: Object.freeze(['crisis body: indebted']) }),
     Object.freeze({ text: 'Word from the creditor has blocked the money for repairs.', twinOf: "The creditor's agent has blocked the money for repairs.", excludes: Object.freeze(['crisis body: indebted']) }),
   ]),
-  'In public they talk of prudence; in private they point to a clause in the loan.': Object.freeze([
-    Object.freeze({ text: 'In public they talk of prudence; in private they point to a clause in the loan.', needs: Object.freeze(['crisis body: indebted']) }),
-    Object.freeze({ text: 'In public those in charge talk of prudence; in private they point to a clause in the loan.', twinOf: 'In public they talk of prudence; in private they point to a clause in the loan.', excludes: Object.freeze(['crisis body: indebted']) }),
+  'They call it prudence, but in private they point to a clause in the loan.': Object.freeze([
+    Object.freeze({ text: 'They call it prudence, but in private they point to a clause in the loan.', needs: Object.freeze(['crisis body: indebted']) }),
+    Object.freeze({ text: 'Those in charge call it prudence, but in private they point to a clause in the loan.', twinOf: 'They call it prudence, but in private they point to a clause in the loan.', excludes: Object.freeze(['crisis body: indebted']) }),
   ]),
   'The split is now open: two priests, two congregations, two registers of births, deaths and marriages.': Object.freeze([
     Object.freeze({ text: 'The split is now open: two priests, two congregations, two registers of births, deaths and marriages.', needs: Object.freeze(['crisis body: religious_conversion', 'church']) }), // "two priests" presumes the clergy (the registered word `clergy`, declared on the line): a church (the tenth chair's G25)

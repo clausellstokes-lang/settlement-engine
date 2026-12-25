@@ -7,7 +7,7 @@
  *     no heading of its own (OWNER-WORDS-DOSSIER item 3)
  *   - The powers: each one's name, whether it holds the seat, its share and its band in one line (row 1505), then its description,
  *     crisis note, modifiers and groups. No bar stands over them (row 1504)
- *   - (tensions and conflicts print in History / Relationships since 2026-10-30, X-4)
+ *   - (the tensions print in History since 2026-10-30, X-4; the conflicts in the Overview)
  */
 import CardVoice from '../primitives/CardVoice.jsx';
 import PowerSays, { powerSaysRowsOf } from '../primitives/PowerSays.jsx';
@@ -101,9 +101,8 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
         <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} says={says} settlement={settlement} />
       ))}
 
-      {/* Current tensions and active conflicts print in the History and Relationships
-          chapters (UX consolidation 2026-10-30, RULINGS-CROSS X-4, RULINGS-T2 T2-19), and their
-          hooks in the Plot Hooks chapter (X-2), so this chapter carries neither. */}
+      {/* The current tensions print in the History chapter (UX consolidation 2026-10-30, RULINGS-CROSS X-4), the active
+          conflicts in the Overview, and the hooks of both in the Plot Hooks chapter (X-2). */}
 
       {/* ── Rule & Succession (self-gating: regime lineage / conquest) ──── */}
       <RuleAndSuccession lineage={p.lineage} occupied={vm?.liveWorld?.occupied || null} />
@@ -190,7 +189,7 @@ function descriptionBesideRows(settlement, faction) {
   const row = (settlement?.powerStructure?.factions || []).find((f) => (f?.faction || f?.name) === faction.name);
   if (!row || typeof row.desc !== 'string' || isMakersWords(settlement, row.desc)) return faction.description;
   // the notes are found in the forge's own words, before a culture's words take their place
-  return powerDescShownOf(settlement, row, row.desc) === faction.description ? powerDescShownOf(settlement, row, withoutRivalNotes(row.desc)) : withoutRivalNotes(faction.description);
+  return powerDescShownOf(settlement, row, row.desc) === faction.description ? powerDescShownOf(settlement, { ...row, desc: withoutRivalNotes(row.desc) }, withoutRivalNotes(row.desc)) : withoutRivalNotes(faction.description);
 }
 
 function FactionCard({ faction, index, entityIndex, voices = null, says = null, settlement = null }) {

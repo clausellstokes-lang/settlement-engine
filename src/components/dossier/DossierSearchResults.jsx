@@ -46,7 +46,8 @@ import { Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
 import { PowerRow, SeatFound, rosterRowsOf, noShareOf, seatPowersOf } from '../new/tabs/PowerTab.jsx';
 import { seatListNamed } from '../new/tabs/powerView.js';
 import { useSaysOf } from '../new/tabs/power/PowerSays.jsx';
-import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
+import { NeighbourEntry, TieEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
+import { ConflictEntry, conflictsHeldBy } from '../new/tabs/power/PowerConflicts.jsx';
 import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
 import { TraditionRow } from '../new/tabs/TraditionsTab.jsx';
 import { PlotHookCard } from '../new/tabs/PlotHooksTab.jsx';
@@ -171,8 +172,8 @@ const RENDERERS = Object.freeze({
       };
     },
   },
-  // THE RESULTS WITHOUT BOXES: the Relationships page's own entries (RelationshipsTab.jsx :: NeighbourEntry, TieEntry,
-  // ConflictEntry), each handed what that page hands it, under the page's own class.
+  // THE RESULTS WITHOUT BOXES: the Relationships page's own entries (RelationshipsTab.jsx :: NeighbourEntry, TieEntry), each
+  // handed what that page hands it, under the page's own class.
   neighbour: {
     Component: NeighbourEntry, page: 'lk-relationships-page',
     props: (o, ctx) => {
@@ -188,10 +189,11 @@ const RENDERERS = Object.freeze({
       return rel ? { rel, settlement: ctx.page.record, reader: ctx.page.reader } : null;
     },
   },
+  // the Power page's own entry of a conflict (power/PowerConflicts.jsx)
   conflict: {
-    Component: ConflictEntry, page: 'lk-relationships-page',
+    Component: ConflictEntry, page: 'lk-power-page',
     props: (o, ctx) => {
-      const conflict = pageConflictOf(ctx.page.relationships.page?.conflicts, o.raw);
+      const conflict = pageConflictOf(conflictsHeldBy(ctx.page.record), o.raw);
       return conflict ? { conflict, settlement: ctx.page.record, reader: ctx.page.reader } : null;
     },
   },

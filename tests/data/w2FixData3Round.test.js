@@ -46,25 +46,34 @@ describe('W2-FIX-DATA-3: the round\'s high lines in this lane\'s files', () => {
 
   test('rows of craftspeople, a row to each trade, stand only where a market does (rw3-thorp-calm-1)', async () => {
     const { ARRIVAL_PEOPLE } = await import('../../src/data/arrivalProse.js');
-    const ROWS = 'Craftspeople sit in rows, each row a different trade, each worker deep in their own work.';
+    const ROWS = 'Craftspeople sit working in rows, a different trade to each row.';
     const row = ARRIVAL_PEOPLE.mesoamerican.find((l) => (typeof l === 'function' ? l() : typeof l.text === 'function' ? l.text() : l.text) === ROWS);
     expect(declarationOf(row).needs).toContain('market');
     const town = born('rw3-thorp-calm-1');
     expect(town.institutions.some((/** @type {any} */ i) => /market/i.test(i.name)), 'the thorp has no market').toBe(false);
     expect(String(town.arrivalScene)).toMatch(/\S/);
-    expect([String(town.arrivalScene)].filter((t) => t.includes('Craftspeople sit in rows'))).toEqual([]);
+    expect([String(town.arrivalScene)].filter((t) => t.includes('Craftspeople sit working in rows'))).toEqual([]);
   }, 60_000);
 
   test('a place of one forge does not "live by its forges"; a town of many still may (rw3-hamlet-plague_onset-1)', async () => {
     const { ARRIVAL_SENSES } = await import('../../src/data/arrivalProse.js');
     const smiths = ARRIVAL_SENSES.find((s) => s.key === 'smiths');
+    // three lines have a twin for a place of one forge since: it names the one smithy, and a town or larger refuses it
+    const small = (smiths?.dominant || []).filter((/** @type {any} */ l) => (l.excludes || []).includes('tier: ≥ town'));
+    expect(small).toHaveLength(3);
     for (const line of smiths?.dominant || []) {
-      for (const tier of ['thorp', 'hamlet', 'village']) expect(refusedAt(line, tier), tier).toBe(true);
-      for (const tier of ['town', 'city', 'metropolis']) expect(refusedAt(line, tier), tier).toBe(false);
+      const ofOne = small.includes(line);
+      for (const tier of ['thorp', 'hamlet', 'village']) expect(refusedAt(line, tier), tier).toBe(!ofOne);
+      for (const tier of ['town', 'city', 'metropolis']) expect(refusedAt(line, tier), tier).toBe(ofOne);
+    }
+    for (const line of small) {
+      const said = String(typeof line.text === 'function' ? line.text('Here') : line.text);
+      expect(said).toMatch(/\bsmithy\b/);
+      expect(said).not.toMatch(/forges|smithies/); // anchored: the same line is shown directly above to name the one smithy
     }
     const hamlet = born('rw3-hamlet-plague_onset-1');
     expect(hamlet.institutions.some((/** @type {any} */ i) => i.name === 'Resident smith (part-time)'), 'its one smith').toBe(true);
     expect(String(hamlet.arrivalScene)).toMatch(/Drumgorm/);
-    expect([String(hamlet.arrivalScene)].filter((t) => /lives by its forges|forge smoke hangs over everything|racks of new ironwork/i.test(t))).toEqual([]);
+    expect([String(hamlet.arrivalScene)].filter((t) => /lives by its forges|forge smoke lies over the whole place|racks of new ironwork/i.test(t))).toEqual([]);
   }, 60_000);
 });

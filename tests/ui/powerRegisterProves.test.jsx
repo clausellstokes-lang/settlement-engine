@@ -19,7 +19,7 @@
  *     owner's colons its PENDING line names (E-124 point 4, ruled for this guard at 02:02 UTC on 2026-12-13).
  * (b) THE ORDER: every figure in the page's order, less the figures E-66 leaves unprinted (each a NAMED line); the seat's
  *     powers, the roster, the web's kinds, each kind's ties, the ladder's powers and each power's rungs, the houses behind
- *     each power and the owner's panel's lists, as the live page holds them SET IN THE OWNER'S ORDER (inRuledOrder, below;
+ *     each power, as the live page holds them SET IN THE OWNER'S ORDER (inRuledOrder, below;
  *     LOOK HOUSES 8, on E-80 point 7 (c)).
  * (c) EVERY ATTRIBUTE on every page that is not the owner's, every fold open, less the register's constants, each named.
  * (d) THE TRACKED READS: the register reads no field the live tab does not read in the same state.
@@ -63,7 +63,8 @@ import { dmPowerViewOf } from '../../src/domain/people/patronage.js';
 import { orderByName } from '../../src/design/organic/lookOrder.js';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
 import PowerRegister from '../../src/components/new/tabs/PowerTab.jsx'; // the register is the Power tab since TABS SWITCH F 1
-import { rosterShownOf, ladderShownOf, panelShownOf } from '../../src/components/new/tabs/powerView.js';
+import { rosterShownOf, ladderShownOf } from '../../src/components/new/tabs/powerView.js';
+import { whoRunsShownOf } from '../../src/domain/display/whoRunsShown.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 import {
@@ -313,44 +314,19 @@ function liveListsOf(c) {
   [...(seat?.body?.querySelectorAll('[id^="power-card-"][id$="-detail"]') || [])].forEach((d, n) => {
     lists[`the houses behind card ${n + 1}`] = [...(d.children[1]?.children || [])].flatMap((g) => [...(g.children[1]?.children || [])].map((h) => `${words(g.children[0])} / ${words(h)}`));
   });
-  // the owner's panel (WhoRunsThisTownPanel): "also ... in", the guilds, their handlers and agents, the fronts, the boosts
-  const three = [...c.querySelectorAll('[data-testid="dm-ruling-face"]')];
-  if (three.length) lists['the ruling three, by rank'] = three.map((f) => words(f.firstElementChild).split(' · ')[0]);
-  three.forEach((f, n) => {
-    const also = [...f.querySelectorAll('span')].map(words).find((t) => t.startsWith('· also ')) || '';
-    if (also) lists[`also of ruling face ${n + 1}`] = orderByName(also.slice('· also '.length).split(', '), (it) => it.replace(ALSO_RANK, ''));
-  });
-  const guilds = [...c.querySelectorAll('[data-testid="dm-answers-group"]')];
-  if (guilds.length) lists['the panel\'s guilds'] = guilds.map((g) => words(g.firstElementChild?.querySelector('strong')));
-  for (const g of guilds) {
-    const handlers = [...g.children].slice(1);
-    lists[`the handlers of ${words(g.firstElementChild?.querySelector('strong'))}`] = handlers.map((h) => words(h.firstElementChild));
-    for (const h of handlers) lists[`the agents of ${words(h.firstElementChild)}`] = [...h.children].slice(1).map(words);
-  }
-  const fronts = liveFrontsOf(c);
-  if (fronts.length) lists['the fronts'] = fronts.map(words);
-  const boosts = [...c.querySelectorAll('[data-testid="dm-boost"]')];
-  if (boosts.length) lists['the boosts'] = boosts.map((b) => words(b.querySelector('strong')));
   return lists;
 }
-/** A ruling face's "also ... in" item, read for its power's name: the rank word and "in" before it. */
-const ALSO_RANK = /^(?:(?:first|second|third) )?in /;
-/** The live panel's fronts: each a row whose own words say "fronts for". */
-const liveFrontsOf = (c) => [...c.querySelectorAll('div')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.startsWith(' · fronts for ')));
-
 /**
  * THE OWNER'S ORDER (his words of 2026-12-12; E-71 point 2 as E-73 point 2 amends it; the chair's rulings of Power's rows,
  * E-80 point 7 (c)): what the register owes is the LIVE page's members in the ruled order. So the live page is read with
  * each list's members SET IN THAT ORDER, each moved whole by its top node under the members' common parent (its figures
  * and its kept detail with it), and put back as they stood. Each key is the one the live page prints on the face that is
- * looking: a roster row's share as the row prints it, a name as the page prints it. A list the page keeps in a string (a
- * ruling face's "also ... in") is ordered where it is read (liveListsOf). THE ROWS: the seat's list, the ruler first and the
+ * looking: a roster row's share as the row prints it, a name as the page prints it. THE ROWS: the seat's list, the ruler first and the
  * contenders A to Z by name; the roster by the figure each row prints, largest first, equal figures A to Z, and A to Z
  * whole on a page where any row prints none; the ladder's powers as the roster; the web's kinds A to Z by label, the
  * kind of no type ("other") a catch-all last, and inside a kind the ties A to Z by the first name, then the second; the
- * houses behind a power A to Z inside each group, the groups as they stand; the owner's panel's guilds, handlers, agents
- * and boosts A to Z, its fronts by the house's printed label, then the face's name; the ruling three and what a face
- * lends as they stand.
+ * houses behind a power A to Z inside each group, the groups as they stand. The owner's part "Who really runs this town" has
+ * an order of its own and its own proofs (tests/domain/display/whoRunsShown.test.js, tests/components/whoRunsThisTownPanel.test.jsx).
  */
 const CATCH_ALL_KINDS = new Set(['other', 'Other']);
 function inRuledOrder(c, rec, read) {
@@ -403,23 +379,6 @@ function inRuledOrder(c, rec, read) {
     const party = (n) => (t) => words(t.firstElementChild?.children?.[n]);
     place([...(g.children[1]?.children || [])], (els) => orderByName(orderByName(els, party(2)), party(0)));
   }
-  // the owner's panel: each live row stands at its place in the panel's view (dmPowerViewOf), so its name is the view's
-  const view = dmPowerViewOf(rec);
-  if (view) {
-    const guilds = [...c.querySelectorAll('[data-testid="dm-answers-group"]')];
-    guilds.forEach((g, i) => {
-      const handlers = [...g.children].slice(1);
-      const hv = view.answers[i]?.handlers || [];
-      handlers.forEach((h, j) => { const agents = [...h.children].slice(1); place(agents, (els) => orderByName(els, keyed(agents, (hv[j]?.agents || []).map((a) => a.name)))); });
-      place(handlers, (els) => orderByName(els, keyed(handlers, hv.map((h) => h.name))));
-    });
-    place(guilds, (els) => orderByName(els, keyed(guilds, view.answers.map((g) => g.guild))));
-    const fronts = liveFrontsOf(c);
-    const faceOf = keyed(fronts, view.fronts.map((f) => f.name));
-    place(fronts, (els) => orderByName(orderByName(els, faceOf), (el) => words(el.querySelector('strong'))));
-    const boosts = [...c.querySelectorAll('[data-testid="dm-boost"]')];
-    place(boosts, (els) => orderByName(els, keyed(boosts, view.boosts.map((b) => b.powerName))));
-  }
   const out = read();
   for (const [parent, kids] of touched) for (const n of kids) parent.appendChild(n);
   return out;
@@ -442,28 +401,6 @@ function twinListsOf(c) {
   [...c.querySelectorAll('.lk-power-seat .lk-power-at')].filter((at) => at.querySelector('.lk-power-basis') && at.querySelector(':scope > .lk-fold--open')).forEach((at, n) => {
     lists[`the houses behind card ${n + 1}`] = [...at.querySelectorAll('.lk-power-basis')].flatMap((g) => [...g.querySelectorAll('.lk-roll__item')].map((h) => `${words(g.querySelector('.lk-power-why'))} / ${words(h)}`));
   });
-  // the owner's panel, read by the group label each part stands under
-  let part = ''; let face = 0; const boosts = []; const fronts = []; const guilds = [];
-  for (const el of c.querySelector('.lk-power-dm')?.children || []) {
-    if (el.classList.contains('lk-group')) { part = words(el); continue; }
-    if (part === 'Who answers to whom' && el.tagName === 'DIV') guilds.push(el);
-    else if (part === 'The fronts' && el.tagName === 'P') fronts.push(el);
-    else if (part === 'The boosts' && el.tagName === 'DIV') boosts.push(el);
-    else if (el.tagName === 'DIV' && part && !guilds.length && !fronts.length && !boosts.length && part !== 'The hall') {
-      face++;
-      (lists['the ruling three, by rank'] ||= []).push(words(el.firstElementChild).split(' · ')[0]);
-      const also = [...el.firstElementChild.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue.replace(/\s+/g, ' ').trim()).find((t) => t.startsWith('· also ')) || '';
-      if (also) lists[`also of ruling face ${face}`] = also.slice('· also '.length).split(', ');
-    }
-  }
-  if (guilds.length) lists['the panel\'s guilds'] = guilds.map((g) => words(g.firstElementChild?.querySelector('strong')));
-  for (const g of guilds) {
-    const hs = [...g.children].slice(1);
-    lists[`the handlers of ${words(g.firstElementChild?.querySelector('strong'))}`] = hs.map((h) => words(h.firstElementChild));
-    for (const h of hs) lists[`the agents of ${words(h.firstElementChild)}`] = [...h.children].slice(1).map(words);
-  }
-  if (fronts.length) lists['the fronts'] = fronts.map(words);
-  if (boosts.length) lists['the boosts'] = boosts.map((b) => words(b.querySelector('strong')));
   return lists;
 }
 
@@ -983,7 +920,7 @@ describe('(k) THE CONTROLS\' NAMES: each open card\'s line names its power and n
 });
 
 /**
- * (l) THE PRINTED NAME SORTS (JOIN CURES 11, unit 2; N-143 point 4 (c)): the roster and the owner's panel's fronts print each
+ * (l) THE PRINTED NAME SORTS (JOIN CURES 11, unit 2; N-143 point 4 (c)): the roster and the owner's fronts print each
  * house through the door (InstitutionLink; `institutionHouseLabelShownIn`), so each sorts by the name it prints, as the
  * houses behind a power do since JOIN CURES 10's unit 2. A town of the Arabic-inspired culture, where the door prints
  * "Grove Circle" for the Druid Circle and "Foreign merchants' hall" for the International trade center: the stored labels
@@ -1000,7 +937,7 @@ describe('(l) THE PRINTED NAME SORTS: the roster, the ladder and the owner\'s fr
     expect(ladder.map((r) => r.f.faction)).toEqual(['International trade center', 'Druid Circle']);
   });
   test('the owner\'s fronts by the printed name of the house', () => {
-    const view = { rulingThree: [], answers: [], boosts: [], fronts: [{ house: 'Druid Circle', name: 'Ada' }, { house: 'International trade center', name: 'Bel' }] };
-    expect(panelShownOf(view, record).fronts.map((f) => f.house)).toEqual(['International trade center', 'Druid Circle']);
+    const view = { tierNoun: 'town', ruler: 'Town Council', hall: { label: '', line: '' }, rulingThree: [], answers: [], boosts: [], fronts: [{ id: 'a', house: 'Druid Circle', name: 'Ada', guild: 'Thieves\' Guild' }, { id: 'b', house: 'International trade center', name: 'Bel', guild: 'Thieves\' Guild' }] };
+    expect(whoRunsShownOf(view, record).fronts.map((f) => f.house)).toEqual(['International trade center', 'Druid Circle']);
   });
 });

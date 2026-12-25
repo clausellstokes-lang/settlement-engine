@@ -1703,6 +1703,13 @@ export default defineConfig({
           // edge of a ring of seven chunks and the built site did not start. It rides `data` with its readers.
           if (id.includes('/src/data/governmentWhyLines.js'))
             return 'data-lazy';
+          // SAMPLE WORDS (2026-12-25): what is written for a sample settlement is a chunk of its own, one per sample, fetched by a visit to that
+          // sample alone; the list of the written ones rides with its one reader (lib/sampleWordsLoad.js). By the rule below all four
+          // would ride data-lazy, and the home page's button would fetch it whole.
+          // @guarded-by tests/build/sampleWordsChunk.test.js
+          const written = /\/src\/data\/samples\/([\w-]+)\.words\.json/.exec(id);
+          if (written) return `sample-words-${written[1]}`;
+          if (id.includes('/src/data/samples/written.js')) return undefined;
           if (id.includes('/src/data/'))
             return dataChunkOf(id);
         },

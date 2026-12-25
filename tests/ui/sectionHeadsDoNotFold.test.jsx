@@ -13,7 +13,7 @@
  *     first paint, and no section's head is a control.
  * (3) The sheets draw no fold's mark and no pointer on a plain head: the kit's mark, its pointer and its target stand on a
  *     disclosure alone, and the pointer's underline rule names the disclosure's head alone.
- * (4) The bookmark's own two folds ("Jump to" and "Actions") stay disclosures with the kit's mark, shut and open.
+ * (4) The bookmark's own two folds ("Jump to" and "Actions"), in its box and in its row, stay disclosures with the kit's mark, shut and open.
  */
 import React from 'react';
 import { readFileSync } from 'node:fs';
@@ -142,7 +142,9 @@ describe('(4) the bookmark\'s own two folds stay', () => {
     const rail = read('src/components/organic/DossierRail.jsx');
     expect(rail).toMatch(/<details className="lk-dr__head lk-secfold"[^>]*>\s*<summary className="lk-secfold__summary"/);
     // RE-AIMED (RUN 13, 2026-12-23, d276726373): the head counts its press, so attributes may follow its classes
-    expect(rail).toMatch(/<details className="lk-dr-row__more lk-secfold"[^>]*>\s*<summary className="lk-dr-row__ctl lk-secfold__summary"[ >]/);
+    // the row's two are drawn by one component (the owner's words of 2026-12-25, "on the same row as action"); its handler holds a ">", so the tag is read to its line's end
+    expect(rail).toMatch(/<details className="lk-dr-row__more lk-secfold" data-part=\{part\}[^\n]*>\n\s*<summary className="lk-dr-row__ctl lk-secfold__summary"[ >]/);
+    expect([...rail.matchAll(/<RowPress words=\{(\w+)\} part="(\w+)"/g)].map((m) => [m[1], m[2]]).sort()).toEqual([['ACTIONS', 'actions'], ['JUMP', 'sections']]);
     const KIT = read('src/styles/organicDevices.css');
     expect(KIT).toMatch(/\ndetails\.lk-secfold > \.lk-secfold__summary::after \{ content: '▴'; font-family: var\(--_sans\); font-size: var\(--lk-t5\); color: var\(--_ink-secondary\); \}/);
     expect(KIT).toMatch(/\ndetails\.lk-secfold\[open\] > \.lk-secfold__summary::after \{ content: '▾'; \}/);

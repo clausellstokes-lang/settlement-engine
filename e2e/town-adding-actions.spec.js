@@ -33,10 +33,10 @@ const PHONE = { width: 390, height: 844 };
 /** The bookmark's actions where they stand: the box's own list, or the docked row's menu opened. */
 async function actions(page) {
   await page.mouse.move(0, 0);
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if (await more.isVisible()) {
     if (!(await more.evaluate((d) => d.open))) await more.locator('summary').click();
-    return page.locator('.lk-dr-row__menu'); // RE-AIMED (2026-12-24): under the row in the page's flow, no longer inside its press
+    return page.locator('.lk-dr-row__menu[aria-label="Actions"]'); // RE-AIMED (2026-12-24): under the row in the page's flow, no longer inside its press
   }
   return page.locator('aside.lk-dr .lk-dr__actions');
 }
@@ -50,7 +50,7 @@ async function forge(page, viewport, user = MAKER) {
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 60_000 });
 }
 async function save(page) {
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
   await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 15_000 });

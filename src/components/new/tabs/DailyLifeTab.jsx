@@ -12,6 +12,7 @@ import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weav
 import { MentionText } from '../../ProseParagraph.jsx';
 import { foodWordShown } from '../../../domain/display/foodWordShown.js'; // the food label's one home (ROUND THREE item 2b)
 import { anchorFactsOf, foodLabelOf, formatDailyLifeResult, printable } from './dailyLifeView.js';
+import { CLERKS_INFERENCE } from '../../../copy/offTheRecord.js';
 
 /**
  * tabs/DailyLifeTab.jsx: THE DAILY LIFE TAB, SET IN THE KIT'S DEVICES (LOOK WORLD A 2, 2026-12-15; the owner's order of
@@ -56,8 +57,8 @@ const ENGINE_SLOTS = DAILY_LIFE_PAGE_SLOTS; // the one home of the order (domain
 const RESENTMENT_SLOT = 'commoner_resentments';
 const OWNER_ONLY_SLOT = 'commoner_resentments_dm';
 
-export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = false, playerView = false }) {
-  const aiDailyLife = useLiveDailyLife(publicDossier || playerView); // N-16: a reader's page draws from the record it is handed
+export function DailyLifeTab({ settlement: r, _aiSettlement, narratedDay = null, publicDossier = false, playerView = false }) {
+  const aiDailyLife = useLiveDailyLife(publicDossier || playerView) ?? narratedDay; // N-16: a reader's page draws from the record it is handed
   // THE OWNER'S OWN READ (never `publicDossier`, never `playerView`): the one read that carries the owner-only line.
   const ownerRead = !publicDossier && !playerView;
   // The page's slots, derived once from the settlement THIS PAGE IS HANDED (a shared read is handed the shared
@@ -125,13 +126,13 @@ export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = fal
           (each sentence names its own subject); where every line is empty the column is absent. Each
           public line is a `p` of the column. THE OWNER-ONLY LINE, on the owner's read alone, stands
           right after the public resentment's place in the dossier's owner-only mark (`data-layer="dm"`,
-          "For the DM only.", the caption the rebuilt Power tab prints over its owner-only block): a
+          the clerk's own inference, the caption the Power tab prints over its owner-only block): a
           `div`, so the column's `p` lines stay the public lines the PDF chapter prints. */}
       {engineLines.length > 0 && (
         <div data-testid="daily-life-engine" className="lk-prose lk-dailylife-lines">
           {engineLines.map((line) => (line.ownerOnly ? (
             <div key={line.key} data-testid="daily-life-owner-only" data-layer="dm" className="lk-dailylife-dm">
-              <div className="lk-dailylife-caption">For the DM only. Readers never see it.</div>
+              <div className="lk-dailylife-caption">{CLERKS_INFERENCE}</div>
               <div className="lk-dailylife-line"><MentionText text={line.sentence} /></div>
             </div>
           ) : (

@@ -13,7 +13,7 @@
  *     (criminal opportunity forced to 100 through a pass-through mock of `causalState.js`, as
  *     `tests/pdf/dailyLifeChapterLines.test.jsx` (b) forces it), the owner's read does not print it ONCE, in the engine
  *     box, DIRECTLY AFTER the public resentment's line (or where that line would be), inside the dossier's owner-only
- *     mark (`data-layer="dm"` and its "For the DM only." line, `tabs/WhoRunsThisTownPanel.jsx`'s); or its text appears
+ *     mark (`data-layer="dm"` and the clerk's line over it, `copy/offTheRecord.js`; it was "For the DM only."); or its text appears
  *     anywhere in the page on `publicDossier` or on `playerView` (each handed the owner's own record, the hardest case);
  *     or no place carried it (the arm's non-vacuous half).
  *   (c) The PDF chapter's lines equal the tab's `p` lines on every born place: `tests/pdf/dailyLifeChapterLines.test.jsx`
@@ -68,7 +68,7 @@ const E110 = ['outsider_impressions', 'dawn_work', 'food_culture', 'gathering_pl
 /** The three the page printed before this unit. */
 const OLD_THREE = ['dawn_work', 'gathering_places', 'child_warnings'];
 const OWNER_SLOT = 'commoner_resentments_dm';
-const MARK = 'For the DM only.';
+const MARK = 'The clerk’s own inference, kept out of the record.'; // RE-AIMED (the owner's words of 2026-12-25: "replace anything that says DM secret only or such immersion breaking language"): was 'For the DM only.'
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const N = 5;

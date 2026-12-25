@@ -17,8 +17,8 @@ import { bootHarness, renderSurfaces } from '../../scripts/audit/soak-review/ren
 /** @param {Record<string, unknown>} safetyProfile */
 const place = (safetyProfile) => ({ name: 'Tarkhanbulag', tier: 'hamlet', institutions: [], powerStructure: { factions: [] }, economicState: { safetyProfile } });
 const PATTERNS = [
-  { type: 'religious fraud', desc: 'False conversion declarations sold or arranged for a fee.' },
-  { type: 'informant networks', desc: 'Enforcement authorities paying for information about non-compliant households.' },
+  { type: 'religious fraud', desc: 'False declarations of conversion are sold, and so are forged certificates.' },
+  { type: 'informant networks', desc: 'Those in charge pay for word of households that break the new rules.' },
 ];
 const DENIAL = /books record no gang, guild or racket|goes wrong one thing at a time and belongs to whoever did it|who runs things on the quiet and you get blank looks|No organized criminal infrastructure detected/;
 

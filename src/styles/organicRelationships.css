@@ -6,11 +6,7 @@
    eager: the tab's own lazy chunk imports it. The forms are the kit's: entries under section folds.
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* A section that never folded: the same room as a section fold's. */
-.lk-relationships-page .lk-relationships-section { margin: 0 0 1rem; }
-.lk-relationships-page .lk-secfold + .lk-secfold,
-.lk-relationships-page .lk-secfold + .lk-relationships-section,
-.lk-relationships-page .lk-relationships-section + .lk-secfold { margin-top: 0.6rem; }
+.lk-relationships-page .lk-secfold + .lk-secfold { margin-top: 0.6rem; }
 /* The rule parts two sections: none over the page's first heading, one over each later one, as on History. */
 .lk-relationships-page > .lk-secfold:first-child { border-top: 0; }
 

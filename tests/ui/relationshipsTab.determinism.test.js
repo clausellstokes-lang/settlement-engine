@@ -19,6 +19,7 @@ import React from 'react';
 import { describe, test, expect, afterEach } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import { RelationshipsTab } from '../../src/components/new/tabs/RelationshipsTab.jsx';
+import PowerConflicts from '../../src/components/new/tabs/power/PowerConflicts.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 // The tab's section heads print in the kit's case (LOOK WORLD A 3, 2026-12-15: deviceChoices :: headIn).
 import { headIn } from '../../src/design/organic/deviceChoices.js';
@@ -69,8 +70,10 @@ describe('RelationshipsTab — live conflict determinism (F10)', () => {
  * THE CONSOLIDATED PAGE (chair rulings X-2, X-6, R2-R8, 2026-10-30). One page: the
  * neighbours half and the internal half render together whatever route mounts it; each
  * cross-settlement row prints once (its own section, never again inside the neighbour
- * card); the explainer intros and the slider sentence are gone; the conflict head carries
- * the issue, the template sentence and the conflict's plot hooks are gone.
+ * card); the explainer intros and the slider sentence are gone. RE-AIMED (the owner's words of
+ * 2026-12-25): the conflicts between the powers stand on the Power page alone (tabs/power/
+ * PowerConflicts.jsx); there the head carries the issue, and the template sentence and the
+ * conflict's plot hooks are gone.
  */
 describe('RelationshipsTab — the consolidated page', () => {
   const CONTACT = 'Mugain keeps a standing line to Felix across the river.';
@@ -96,7 +99,7 @@ describe('RelationshipsTab — the consolidated page', () => {
     ],
     factions: [{ name: 'The Guild', dominantCategory: 'economy', members: [{ id: 'm', name: 'Mugain', role: 'Clerk' }] }],
     conflicts: [{
-      parties: ['The Guild', 'The Wardens'], issue: 'Control of the toll bridge', stakes: 'Commercial supremacy',
+      parties: ['The Guild', 'The Wardens'], issue: 'Control of the toll bridge', stakes: 'The licensing of market stalls',
       intensity: 'high', desc: DESC, plotHooks: [HOOK],
     }],
   });
@@ -134,22 +137,24 @@ describe('RelationshipsTab — the consolidated page', () => {
     ]) expectAbsentWithAnchor(text, gone, anchor, 'R3-R6 explainer copy');
   });
 
-  test('the Factions section is cut: the conflicts name their factions, the page lists no groups (GS-2)', () => {
+  test('the Factions section is cut, and no conflict between two powers stands here (GS-2)', () => {
     // GS-2 (ODQ §934.101): the groups were tie-components wearing minted names. The power
     // factions are the factions, the NPCs tab owns membership, so this page lists none.
     const text = render(e(RelationshipsTab, { settlement: town() })).container.textContent;
-    const anchor = headIn('Active Conflicts (1)');
+    const anchor = headIn('NPC Relationships (2)');
     expect(text).toContain(anchor);
+    for (const gone of ['Active conflicts', 'Active Conflicts', 'Control of the toll bridge', 'The licensing of market stalls']) expectAbsentWithAnchor(text, gone, anchor, 'the conflicts stand on the Power page alone');
     expectAbsentWithAnchor(text, 'Factions (1)', anchor, 'GS-2: the Factions section');
     // The member chip the section printed ("Mugain (Clerk)") is gone with it.
     expectAbsentWithAnchor(text, 'Mugain (Clerk)', anchor, 'GS-2: the group member chip');
   });
 
   test('the conflict card: "A against B · issue", stakes kept, template and plot hooks cut', () => {
-    const text = render(e(RelationshipsTab, { settlement: town() })).container.textContent;
+    const text = render(e(PowerConflicts, { settlement: town(), reader: false })).container.textContent;
     const head = 'The Guild against The Wardens · Control of the toll bridge';
+    expect(text).toContain('Active conflicts (1)');
     expect(text).toContain(head);
-    expect(text).toContain('Commercial supremacy');
+    expect(text).toContain('The licensing of market stalls');
     expectAbsentWithAnchor(text, DESC, head, 'the desc template');
     expectAbsentWithAnchor(text, HOOK, head, 'the conflict plot hook (X-2)');
   });
@@ -158,7 +163,6 @@ describe('RelationshipsTab — the consolidated page', () => {
     const text = render(e(RelationshipsTab, { settlement: town(), neighboursOnly: true })).container.textContent;
     expect(text).toContain(headIn('Neighbours (1)'));
     expect(text).toContain(headIn('NPC Relationships (2)'));
-    expect(text).toContain(headIn('Active Conflicts (1)'));
   });
 });
 

@@ -34,14 +34,14 @@ describe('the cold list\'s towns with crime and no thieves\' guild, born as the 
       expect(names.some((n) => /thie|criminal guild/i.test(String(n))), `${seed}: no power is a thieves' guild`).toBe(false);
       const secrets = (s.npcs || []).map((/** @type {any} */ n) => String(n?.secret?.what || ''));
       expect(secrets.filter((t) => /thieves['’]? guild/i.test(t)), `${seed}: no secret names a thieves' guild the town lacks`).toEqual([]);
-      if (informant) expect(secrets.some((t) => /^On the payroll of (?:the local underworld|a powerful outside interest) as a silent informant$/.test(t)), `${seed}: the informant secret prints`).toBe(true);
+      if (informant) expect(secrets.some((t) => /^On the payroll of (?:the local underworld|a powerful outside interest), and tells (?:it|them) what they hear$/.test(t)), `${seed}: the informant secret prints`).toBe(true);
     }), 'no secret names a thieves\' guild the town lacks');
   });
 });
 
 describe('a secret names merchants only where the roster holds a market (R2-CODE-A-7)', () => {
   const cards = () => [
-    { role: 'the priest', secret: { what: "Runs a protection scheme targeting the very merchants they're supposed to serve", stakes: 'Civil and criminal liability; the merchants have been keeping records' } },
+    { role: 'the priest', secret: { what: "Takes money for protection from the very merchants they're supposed to serve", stakes: 'They could be put on trial, and the merchants have been keeping records' } },
     { role: 'the dairy farmer', secret: { what: 'Waters the milk before it goes to market and has done so for years', stakes: 'x' } },
     { role: 'the master of the hunt', secret: { what: 'Has been hunting on land that belongs to someone else and selling the game in the market', stakes: 'x' } },
   ];
@@ -52,7 +52,7 @@ describe('a secret names merchants only where the roster holds a market (R2-CODE
     const out = merged([{ name: 'Access to parish church' }], 'hamlet');
     expect(out.map((/** @type {any} */ n) => `${n.secret.what} | ${n.secret.stakes}`).filter((t) => /merchant/i.test(t))).toEqual([]);
     expect(out.slice(1).map((/** @type {any} */ n) => n.secret)).toEqual(cards().slice(1).map((c) => c.secret));
-    expect(out[0].secret.what).toBe("Runs a protection scheme targeting the very households they're supposed to serve");
+    expect(out[0].secret.what).toBe("Takes money for protection from the very households they're supposed to serve");
   });
   it('with a market they stand as dealt', () => {
     const out = merged([{ name: 'Weekly market' }], 'village');
@@ -73,7 +73,7 @@ describe('a secret names merchants only where the roster holds a market (R2-CODE
     }), 'guard town (no market): no secret names merchants');
   });
   it('the plague quarantine secret\'s merchant (`market`, R2-CODE-A-7 item 5): guard town r2s-plague_onset-village-0 (no market); r2s-plague_onset-town-0 keeps it', () => {
-    /** @param {string} seed */ const quarantine = (seed) => (born(seed).npcs || []).some((/** @type {any} */ n) => /shipments from a specific merchant/.test(n?.secret?.what || ''));
+    /** @param {string} seed */ const quarantine = (seed) => (born(seed).npcs || []).some((/** @type {any} */ n) => /lets through the shipments of a merchant they do business with/.test(n?.secret?.what || ''));
     expect(quarantine('r2s-plague_onset-village-0')).toBe(false);
     expect(quarantine('r2s-plague_onset-town-0')).toBe(true);
   });
@@ -81,6 +81,6 @@ describe('a secret names merchants only where the roster holds a market (R2-CODE
   // misfit (a clergy face; the row's tag admits office, military and other), and S9's post-pass gave him his next admitted
   // line; the magistrate of r2r-town-53 holds it as dealt, beside a market. The assertion is as it was.
   it('r2r-town-53 (a market) keeps the protection scheme on its merchants', () => {
-    expect((born('r2r-town-53').npcs || []).some((/** @type {any} */ n) => /targeting the very merchants/.test(n?.secret?.what || ''))).toBe(true);
+    expect((born('r2r-town-53').npcs || []).some((/** @type {any} */ n) => /Takes money for protection from the very merchants/.test(n?.secret?.what || ''))).toBe(true);
   });
 });

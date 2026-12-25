@@ -19,7 +19,7 @@ async function savedPage(page, who, viewport) {
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
   await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
@@ -32,7 +32,7 @@ async function savedPage(page, who, viewport) {
 
 /** Opens the docked row's menu where the box stands as a row, so its lines are drawn. */
 async function openActions(page) {
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if (await more.isVisible() && !(await more.evaluate((d) => d.open))) await more.locator('summary').click();
 }
 

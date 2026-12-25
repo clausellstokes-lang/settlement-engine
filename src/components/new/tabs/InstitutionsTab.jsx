@@ -251,7 +251,7 @@ export function housesPageOf(settlement, { publicDossier = false, playerView = f
 }
 
 /** The fabric's printed label (InstitutionsTab, X-46 car 3). */
-const FABRIC_LABEL = 'The fabric of the settlement';
+const FABRIC_LABEL = 'Everyday needs';
 
 /**
  * The page. The live tab's props, and the live tab's reads in its order.

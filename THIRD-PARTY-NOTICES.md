@@ -5,16 +5,13 @@ what we ship, who holds the copyright in it, and under which terms it reaches
 you. It is the authoritative copy; `public/third-party-notices.html` renders the
 same content as a served page at `/third-party-notices.html`.
 
-**Verified:** 2026-08-21, against the build branch `claude/composite-r4` at
-`2cdb87fa`. Every licence identifier below was read out of the artefact in this
-repository — a file header, a bundled licence file, a package's own
-`package.json`, or a font's embedded name table. None was taken on trust from an
-upstream project page, and none was invented. The two production-dependency
-elections in §3.3 were added later, on 2026-08-22 at `19b799ce`, and the
-packages they name were re-read at that commit rather than carried over from the
-verification above.
+**Verified:** 2026-08-21, against commit `2cdb87fa`. Every licence identifier
+below was read out of the files in this repository: a file header, a bundled
+licence file, a package's own `package.json`, or a font's embedded name table.
+The two production-dependency elections in §3.3 were added on 2026-08-22 at
+`19b799ce`, and the packages they name were read again at that commit.
 
-**What this covers.** Four populations of third-party code and data reach a
+**What this covers.** Four kinds of third-party code and data reach a
 browser from our origins:
 
 1. the vendored Fantasy Map Generator fork under `public/map/`, served from
@@ -23,24 +20,17 @@ browser from our origins:
 2. the web fonts under `public/fonts/`, served from the app origin (§2);
 3. the application's own production dependency tree, whose modules the Vite
    build may include in the shipped bundle (§3);
-4. the art and media served from the app origin — page paintings, videos,
+4. the art and media served from the app origin: page paintings, videos,
    exhibit plates and generated textures (§6).
-
-The fourth population was added on 2026-08-24. Populations 1 and 4 had never
-been inventoried: §1.1 booked the whole of the vendored map as MIT, which
-covers Azgaar's software and not art bundled with it, and art served from the
-app origin was outside the stated scope entirely. Correcting that removed two
-directories from the payload; §1.7 records what and why.
 
 **What this does not cover.** Development-only tooling (test runners, linters,
 build plugins) is not distributed and is out of scope. The Deno edge functions
 under `supabase/functions/` execute server-side and convey nothing to a browser;
 their imports are tracked separately in `deno.lock`.
 
-**What this does not decide.** Section 1.4 reports TinyMCE exactly as it ships
-today. The disposition of that component is an open owner and counsel matter
-recorded in the decision queue at §254.5.5 and §295; this page reports the
-present state and settles nothing about it.
+**What this does not decide.** Section 1.4 reports TinyMCE as it ships today.
+What becomes of it is an open owner and counsel matter, recorded in the
+decision queue at §254.5.5 and §295.
 
 ---
 
@@ -88,29 +78,22 @@ SOFTWARE.
 
 The two paragraphs beginning "You can produce, without restrictions" are not
 part of the standard MIT text. They are the upstream project's own widening of
-the grant, and they are quoted above so a reader can see the licence we actually
-received rather than a template.
+the grant.
 
-**A third-party-within-third-party note.** The upstream project's road builder
-computes an Urquhart graph, and that utility carries an upstream provenance
-comment showing it was copied in from an Observable notebook rather than
-authored by the project. The permissive top-level grant above does not reach
-code the project itself copied in from elsewhere, so the provenance of that
-utility is a separate open question, docketed at §253.2. In our tree the routine
-survives inside the fork's built bundle
+**Code the upstream project copied in.** The upstream project's road builder
+computes an Urquhart graph, and a comment in its source shows that this utility
+was copied in from an Observable notebook. The permissive top-level grant above
+does not reach code the project itself copied in from elsewhere, so the
+provenance of that utility is a separate open question, docketed at §253.2. In
+our tree the routine survives inside the fork's built bundle
 (`public/map/index-Bp79q281.js`, as `calculateUrquhartEdges`); minification has
-stripped the comment, so the provenance is recorded here rather than in the
-shipped bytes. We have adopted none of that code into the application: our own
+stripped the comment, so the provenance is recorded here. We have adopted none of that code into the application: our own
 generators are written from scratch.
 
-**Code adopted from the fork into the application (W-CAP, 2026-08-29).** The
-sentence above — "we have adopted none of that code" — was true of the Urquhart
-utility and remains true of it, but it is no longer true of the fork as a whole,
-so the exception is recorded here rather than left to contradict the paragraph
-above it. The FMG grant quoted above is MIT and reaches these adoptions; they are
-noted because §1.8 of the integration program requires every substantive copy to
-be named in this file in the same landing act, not because their licence is in
-doubt.
+**Code adopted from the fork into the application (W-CAP, 2026-08-29).** Nothing
+of the Urquhart utility is in the application, but these parts of the fork are.
+The FMG grant quoted above is MIT and reaches them. §1.8 of the integration
+program requires every substantive copy to be named in this file.
 
 | Adopted into | What was taken | Upstream site (fork) |
 |---|---|---|
@@ -118,14 +101,11 @@ doubt.
 | `src/domain/spatial/spatialDigest.js` | the climate band cuts: the glacier temperature (−5 °C), the hot-desert predicate (≥25 °C with moisture <8), the moisture-band-0 edge (5), and the temperate/taiga knee the mild band uses | `Biomes.getId` and its `biomesMatrix` |
 | `src/domain/spatial/waterBodies.js` | the lake water budget **in substance**: the surface-elevation delta (0.1), the shoreline-median temperature rule, the shoreline precipitation sum, the Penman-shaped evaporation line, the frozen cut (−3 °C) and the dry ratio (×4) | `Lakes.getHeight`, `defineClimateData`, and the lake branch of `defineGroups` |
 
-Two clarifications the table cannot carry. First, the evaporation line is the
-only one of these that is a formula rather than a threshold, and it is
-reimplemented rather than pasted — same arithmetic, our own naming, with FMG's
-`heightExponent` DOM input replaced by an explicit parameter. Second, we
-deliberately did **not** adopt FMG's `salt` lake group: its rule tests whether a
-river flows *out* of the lake, and our captured pack cannot distinguish an inlet
-from an outlet, so emitting that verdict would assert something the inputs do not
-support. `waterBodies.js` records that refusal at its head.
+Only the evaporation line is a formula. It was written again with the same
+arithmetic and our own names, and FMG's `heightExponent` DOM input is an explicit
+parameter in it. FMG's `salt` lake group was **not** adopted: its rule tests
+whether a river flows *out* of the lake, and our captured pack cannot tell an
+inlet from an outlet. `waterBodies.js` says so at its head.
 
 ### 1.2 Libraries vendored inside the fork (`public/map/libs/`)
 
@@ -139,32 +119,31 @@ present in **our** copy of the file, which is the copy a browser receives.
 |---|---|---|---|
 | `alea.min.js` | not declared | MIT, and BSD for the derivative | "©2010 Johannes Baagøe, MIT license; Derivative ©2017-2020 W. Mac McMeans, BSD license." |
 | `d3.min.js` | 5.8.0 | ISC upstream | Header names the project and "Copyright 2019 Mike Bostock"; no licence word in our copy |
-| `delaunator.min.js` | not declared | ISC upstream | None — see §1.5 |
-| `dropbox-sdk.min.js` | not declared | MIT upstream | None — see §1.5 |
-| `flatqueue.js` | not declared | ISC upstream | None — see §1.5 |
-| `indexedDB.js` | not declared | not determinable from our copy | None — see §1.5 |
+| `delaunator.min.js` | not declared | ISC upstream | None (see §1.5) |
+| `dropbox-sdk.min.js` | not declared | MIT upstream | None (see §1.5) |
+| `flatqueue.js` | not declared | ISC upstream | None (see §1.5) |
+| `indexedDB.js` | not declared | not determinable from our copy | None (see §1.5) |
 | `jquery-3.1.1.min.js` | 3.1.1 | MIT | "jQuery v3.1.1 \| (c) jQuery Foundation \| jquery.org/license" |
 | `jquery-ui.css` | 1.12.1 | MIT | "Copyright jQuery Foundation and other contributors; Licensed MIT" |
-| `jquery-ui.min.js` | 1.12.1 | MIT upstream | None — see §1.5 |
-| `jquery.ui.touch-punch.min.js` | 0.2.3 | **MIT or GPL-2.0, at our election — see §1.3** | "Copyright 2011-2014, Dave Furfero / Dual licensed under the MIT or GPL Version 2 licenses." |
-| `jszip.min.js` | 3.6.0 | **MIT or GPL-3.0, at our election — see §1.3** | "(c) 2009-2016 Stuart Knightley / Dual licenced under the MIT license or GPLv3." |
+| `jquery-ui.min.js` | 1.12.1 | MIT upstream | None (see §1.5) |
+| `jquery.ui.touch-punch.min.js` | 0.2.3 | **MIT or GPL-2.0, at our election (see §1.3)** | "Copyright 2011-2014, Dave Furfero / Dual licensed under the MIT or GPL Version 2 licenses." |
+| `jszip.min.js` | 3.6.0 | **MIT or GPL-3.0, at our election (see §1.3)** | "(c) 2009-2016 Stuart Knightley / Dual licenced under the MIT license or GPLv3." |
 | `loopsubdivison.min.js` | not declared | MIT | "@license MIT - Copyright (c) 2022 Stephens Nunnally" |
-| `mapControls.min.js` | not declared | MIT upstream (a three.js example) | None — see §1.5 |
-| `objexporter.min.js` | not declared | MIT upstream (a three.js example) | None — see §1.5 |
-| `openwidget.min.js` | not declared | not determinable from our copy | None — see §1.6 |
-| `orbitControls.min.js` | not declared | MIT upstream (a three.js example) | None — see §1.5 |
-| `polylabel.min.js` | not declared | ISC upstream | None — see §1.5 |
+| `mapControls.min.js` | not declared | MIT upstream (a three.js example) | None (see §1.5) |
+| `objexporter.min.js` | not declared | MIT upstream (a three.js example) | None (see §1.5) |
+| `openwidget.min.js` | not declared | not determinable from our copy | None (see §1.6) |
+| `orbitControls.min.js` | not declared | MIT upstream (a three.js example) | None (see §1.5) |
+| `polylabel.min.js` | not declared | ISC upstream | None (see §1.5) |
 | `rgbquant.min.js` | not declared | MIT | "© 2015, Leon Sorokin, MIT" |
 | `simplify.js` | not declared | BSD-2-Clause upstream | "(c) 2017, Vladimir Agafonkin"; no licence word in our copy |
 | `three.min.js` | r140 | MIT | "@license Copyright 2010-2022 Three.js Authors  SPDX-License-Identifier: MIT" |
-| `tinymce/**` (123 files) | 7.1.0 | **GPL-2.0-or-later — see §1.4** | `tinymce/license.md`, reproduced in §1.4 |
+| `tinymce/**` (123 files) | 7.1.0 | **GPL-2.0-or-later (see §1.4)** | `tinymce/license.md`, reproduced in §1.4 |
 
 ### 1.3 The two dual-licence elections
 
 Two vendored libraries are offered under a choice of terms. **We elect the MIT
-licence for both.** The elections are recorded here so a recipient knows which
-grant we distribute under, and so the question is settled on the record rather
-than left to inference:
+licence for both.** The elections are recorded here so that a recipient knows
+which licence we distribute under:
 
 | Component | Offered under | **Our election** |
 |---|---|---|
@@ -202,13 +181,13 @@ The facts, each read from this tree:
   is pinned by SHA-256 in `public/map/libs/VENDOR-MANIFEST.json`, and the build
   gate compares those pins against the bytes on disk.
 - The map fork's notes editor loads TinyMCE from that local copy, not from any
-  remote host, and its initialisation call sets `license_key: "gpl"` — the
+  remote host, and its initialisation call sets `license_key: "gpl"`, the
   editor's own switch for GPL-mode use.
 - What we distribute is the minified build plus the licence text above. We ship
   no corresponding source and no written offer for it.
 
 Whether that is sufficient, and what should change, is an owner and counsel
-question open at §254.5.5 and §295. This page does not answer it.
+question open at §254.5.5 and §295.
 
 ### 1.5 Libraries we distribute without a notice
 
@@ -218,8 +197,8 @@ copy: `delaunator.min.js`, `dropbox-sdk.min.js`, `flatqueue.js`,
 `orbitControls.min.js` and `polylabel.min.js`. Upstream each is permissive, and
 the licence column in §1.2 records that upstream position; but the artefact we
 serve carries nothing, so a recipient of our bytes alone receives no notice.
-Recording that gap here is the interim measure. Restoring the per-file headers,
-or shipping the upstream licence files alongside them, is tracked work.
+This file records the gap until the per-file headers are restored or the
+upstream licence files are shipped alongside them.
 
 ### 1.6 openwidget
 
@@ -230,31 +209,31 @@ fork patch that disabled it records that the identifier is the upstream
 author's, so any chat opened through it would route to him rather than to us. On
 this branch the only reference to the file sits below an unconditional `return;`
 added by that patch, and the map origin's content-security policy names no
-third-party script host, so the widget does not load. The file is nevertheless
-still served, which is why it is listed. Removing it is tracked work.
+third-party script host, so the widget does not load. The file is
+still served and is to be removed.
 
 ### 1.7 Art bundled inside the fork
 
-The fork ships images as well as code, and until 2026-08-24 this document said
-nothing about any of them — §1.1 booked the whole of `public/map/` as MIT, and
-the MIT grant reaches Azgaar's software, not the provenance of art he bundled
-from elsewhere. The principle was already stated in §1.1's note about a
-copied-in graph utility: the permissive top-level grant does not reach material
-the project itself copied in from elsewhere. It is applied here too.
+The fork ships images as well as code. Until 2026-08-24 this document said
+nothing about any of them: §1.1 booked the whole of `public/map/` as MIT, but
+the MIT grant covers Azgaar's software and not art he bundled from elsewhere.
+§1.1 states the principle in its note about a copied-in graph utility: the
+permissive top-level grant does not reach material the project itself copied
+in from elsewhere. It applies here too.
 
-**Heightmaps (`public/map/heightmaps/`, 23 PNG + 1 text file, 1,224,885 bytes) —
-attribution owed, and given below.** The directory documents its own method. Its
-24th file, `import-rules.txt`, records that these are renders from the Tangrams
-Heightmapper (`https://tangrams.github.io/heightmapper`) with auto-exposure off
-and the elevation range set to −500…2000 m. That tool's elevation source is
-Mapzen/Tilezen Terrain Tiles, which are a composite of many public elevation
-datasets. The composite carries no share-alike and no non-commercial term, and
-commercial use is permitted throughout — but several constituents require
-attribution, and one of them terminates automatically if it is not given. The
-credit is therefore:
+**Heightmaps (`public/map/heightmaps/`, 23 PNG + 1 text file, 1,224,885
+bytes): attribution owed, and given below.** The directory documents its own
+method. Its 24th file, `import-rules.txt`, records that these are renders from
+the Tangrams Heightmapper (`https://tangrams.github.io/heightmapper`) with
+auto-exposure off and the elevation range set to −500…2000 m. That tool's
+elevation source is Mapzen/Tilezen Terrain Tiles, which are a composite of
+many public elevation datasets. The composite carries no share-alike and no
+non-commercial term, and commercial use is permitted throughout, but several
+constituents require attribution, and one of them terminates automatically if
+it is not given. The credit is therefore:
 
 > Elevation renders in `public/map/heightmaps/` were produced with the Tangrams
-> Heightmapper over Mapzen/Tilezen Terrain Tiles, and are **modified** — rendered
+> Heightmapper over Mapzen/Tilezen Terrain Tiles, and are **modified**: rendered
 > to greyscale at a fixed −500…2000 m exposure and rescaled. Terrain Tiles are
 > assembled from, among others: ETOPO1 (NOAA, US public domain); GMTED2010,
 > SRTM and 3DEP (USGS, US public domain); **EU-DEM, produced using Copernicus
@@ -273,48 +252,46 @@ per-file. The extents most likely to touch the attribution-mandatory sources are
 `greenland.png`; the list above should not be pruned on the assumption that it is
 all US public domain. Neither we nor upstream previously carried this credit.
 
-**A surgical removal on 2026-08-24, recorded here so neither what went nor what
-stayed is silent.** The first pass deleted both directories wholesale; the licence
-census then showed that would have thrown away 104 clean files, so the removal was
-narrowed to exactly the material the product cannot lawfully carry.
+**What was removed on 2026-08-24.** The first pass deleted both directories.
+The licence census then showed that 104 of the files were clean, so the removal
+was narrowed to the material the product cannot lawfully carry.
 
 | Removed | Files | Bytes | Why |
 |---|---|---|---|
-| `public/map/charges/` — 234 of 338 | 234 | 2,814,361 | **179 declared CC BY-NC-SA 3.0, a non-commercial licence.** 37 more CC BY-SA 2.5/3.0/4.0, 10 GFDL 1.3 and 1 Free Art Licence are share-alike copyleft, which a proprietary product cannot honour. 4 declared CC BY but the credit had never been carried. 1 carried the literal placeholder `licenseDescURL`, and 2 (`arbalest.svg`, `plaice.svg`) declared nothing at all — unlabelled is unknown, and unknown is not permission |
-| `public/map/images/textures/` — all 23 | 23 | 11,646,263 | Metadata stripped; provenance recorded nowhere upstream or here. The terms of the likeliest origin forbid redistribution in a texture pack, modified or not, with no attribution cure |
+| `public/map/charges/`, 234 of 338 | 234 | 2,814,361 | **179 declared CC BY-NC-SA 3.0, a non-commercial licence.** 37 more CC BY-SA 2.5/3.0/4.0, 10 GFDL 1.3 and 1 Free Art Licence are share-alike copyleft, which a proprietary product cannot honour. 4 declared CC BY but the credit had never been carried. 1 carried the literal placeholder `licenseDescURL`, and 2 (`arbalest.svg`, `plaice.svg`) declared nothing at all, which gives no permission |
+| `public/map/images/textures/`, all 23 | 23 | 11,646,263 | Metadata stripped; provenance recorded nowhere upstream or here. The terms of the likeliest origin forbid redistribution in a texture pack, modified or not, with no attribution cure |
 
-**Kept, and stated positively: the 104 CC0 charges.** Every surviving file in
-`public/map/charges/` carries `license="https://creativecommons.org/publicdomain/zero/1.0"`
-in its own `<metadata>` element — a public-domain dedication with no attribution
-requirement and no restriction on commercial use or redistribution. 72 name Azgaar,
-the fork's own author, as the author; 30 come from `commons.wikimedia.org`, one from
-`en.wikipedia.org` and one from `freesvg.org`. They are named here because a
-compliance document should say what it is entitled to ship, not only what it removed.
-`tests/lint/shippedAssetLicence.test.js` holds that line: it refuses any charge whose
-declared licence is anything other than CC0.
+**What was kept: the 104 CC0 charges.** Every surviving file in
+`public/map/charges/` carries
+`license="https://creativecommons.org/publicdomain/zero/1.0"` in its own
+`<metadata>` element. That is a public-domain dedication with no attribution
+requirement and no restriction on commercial use or redistribution. 72 name
+Azgaar, the fork's own author, as the author; 30 come from
+`commons.wikimedia.org`, one from `en.wikipedia.org` and one from
+`freesvg.org`. `tests/lint/shippedAssetLicence.test.js` refuses any charge
+whose declared licence is anything other than CC0.
 
 **Replacing the textures with our own.** `public/map/images/textures/` now contains two
-estate-authored tiles, `paper-grain-light.png` and `paper-grain-dim.png`, copied from
+tiles, `paper-grain-light.png` and `paper-grain-dim.png`, copied from
 `public/textures/` where `scripts/gen-paper-grain.mjs` bakes them from a fixed seed.
 The fork's twelve style presets, its layer default in `modules/io/load.js` and its
 texture dropdown were all repointed at them.
 
-**And the fork was patched so it stops asking for what it no longer has.** Deleting art
-is only safe if nothing still requests it. The emblem generator picks from a weighted
-table inside its hashed bundle: measured against the surviving 104 charges, the
-unpatched table made **22,285 of 40,000 draws** request a file that is not there. The
-fork swallows that failure — `fetchCharge` catches, logs, and returns nothing, so an
-emblem renders silently incomplete rather than visibly broken. The table was pruned to
-the charges that ship, and the three categories it emptied (`beastHeads`, `birds`,
-`fishes`) had their selection weight set to zero so the generator cannot draw an empty
-category. After the patch, 40,000 draws request an absent file zero times.
+**The fork was patched to match.** The emblem generator picks from a weighted
+table inside its hashed bundle. Measured against the surviving 104 charges,
+the unpatched table made **22,285 of 40,000 draws** request a file that is not
+there. The fork does not stop at that failure: `fetchCharge` catches it, logs
+it and returns nothing, and the emblem is drawn incomplete. The table was
+pruned to the charges that ship, and the three categories it emptied
+(`beastHeads`, `birds`, `fishes`) had their selection weight set to zero, so
+the generator cannot draw an empty category. After the patch, 40,000 draws
+request an absent file zero times.
 
-**Art still bundled in the fork whose origin the record does not state.** Listed
-because an honest inventory names its own gaps:
+**Art still bundled in the fork whose origin the record does not state:**
 
 | Files | Bytes | What the record says |
 |---|---|---|
-| `images/Discord.png`, `Facebook.png`, `Pinterest.png`, `Reddit.png`, `Twitter.png` | 2,518 | **Nothing.** These reproduce third-party marks, which is a trademark question distinct from copyright. They came with the fork and link to the upstream author's own social pages, not ours. Removing them is tracked work |
+| `images/Discord.png`, `Facebook.png`, `Pinterest.png`, `Reddit.png`, `Twitter.png` | 2,518 | **Nothing.** These reproduce third-party marks, which is a trademark question distinct from copyright. They came with the fork and link to the upstream author's own social pages. They are to be removed |
 | `images/pattern1.png` … `pattern6.png`, `images/kiwiroo.png` | 34,980 | **Nothing.** No embedded metadata, no upstream statement |
 | `images/preview.png`, `images/icons/*` | 290,255 | Rendered output of the generator itself, which the fork's own derivative-works clause covers. Inferred from the imagery, not stated upstream |
 
@@ -336,8 +313,8 @@ The Nunito faces name their licence URL in the font itself
 (`https://scripts.sil.org/OFL`); the Lora faces carry the copyright with the
 Reserved Font Name wording but no licence URL field.
 
-**Both families are shipped MODIFIED, and until 2026-08-24 this section said the
-opposite.** The correction, and what it does and does not settle:
+**Both families are shipped modified. Until 2026-08-24 this section said that
+they were not.**
 
 - **What was changed.** Both families were re-cut in June 2026 to remove the
   `liga` ligature feature, because the `fi`/`fl`/`ff` ligature glyphs rendered as
@@ -352,26 +329,24 @@ opposite.** The correction, and what it does and does not settle:
   as any derivative made by "adding to, deleting, or substituting — in part or in
   whole — any of the components of the Original Version". Deleting a GSUB feature
   is deleting a component, so both families as we ship them are Modified Versions.
-- **The Lora Reserved Font Name is an open question, docketed.** `Lora-Regular.ttf`
-  declares `Reserved Font Name "Lora"` in its copyright field and still presents
-  the primary family name `Lora`, both in its own name table and in
-  `Font.register({ family: 'Lora' })`. Clause 3 of the licence restricts use of a
-  Reserved Font Name on a Modified Version. Renaming the modified faces is the
-  route the licence itself provides, and it has not been done. This section states
-  the position rather than resolving it; the disposition is an owner and counsel
-  matter.
+- **The Lora Reserved Font Name is an open question.** `Lora-Regular.ttf`
+  declares `Reserved Font Name "Lora"` in its copyright field and still
+  presents the primary family name `Lora`, both in its own name table and in
+  `Font.register({ family: 'Lora' })`. Clause 3 of the licence restricts use
+  of a Reserved Font Name on a Modified Version. Renaming the modified faces
+  is the route the licence itself provides, and it has not been done. What to
+  do about it is a matter for the owner and counsel.
 - **Nunito is not affected by clause 3.** It declares no Reserved Font Name, so
   only the accuracy of the "unmodified" statement was wrong there.
-- **One further consequence of the re-cut, recorded for completeness.** The Lora
-  faces carried `https://scripts.sil.org/OFL` in name ID 14 before the re-cut and
-  do not carry it now. The licence text still reaches every recipient through
-  `public/fonts/OFL.txt`, served beside the fonts, so nothing is withheld; but the
-  reason Lora has "no licence URL field" is that our own re-cut dropped it, not
-  that upstream omitted it.
+- **One more consequence of the re-cut.** The Lora faces carried
+  `https://scripts.sil.org/OFL` in name ID 14 before the re-cut and do not
+  carry it now. The licence text still reaches every recipient through
+  `public/fonts/OFL.txt`, served beside the fonts. Lora has "no licence URL
+  field" because our own re-cut dropped it.
 
 | File | What it is | State |
 |---|---|---|
-| `public/fonts/OFL.txt` | the notice file served alongside the fonts: both families' copyright and Reserved Font Name lines, read out of the TTF name tables, followed by the verbatim body of the SIL Open Font License 1.1 | **complete — copyright notices and licence body both present** |
+| `public/fonts/OFL.txt` | the notice file served alongside the fonts: both families' copyright and Reserved Font Name lines, read out of the TTF name tables, followed by the verbatim body of the SIL Open Font License 1.1 | **complete, with the copyright notices and the licence body** |
 
 **The Open Font Licence asks that its text accompany the fonts, and it does.**
 `public/fonts/OFL.txt` carries both families' copyright notices and Reserved
@@ -380,9 +355,9 @@ body of the licence, so a recipient of the fonts receives the terms with them.
 The body is reproduced from the `OFL.txt` that Google Fonts distributes with
 these two families: the copy shipped with Lora and the copy shipped with Nunito
 are byte-identical below their FAQ-pointer line, differing only in the scheme of
-that pointer, and the https form is the one kept. No part of it was written from
-memory — the font binaries themselves carry none of it, every face having an
-empty `name` ID 13, the License Description field.
+that pointer, and the https form is the one kept. The font binaries
+carry none of the licence text: every face has an empty `name` ID 13, the License
+Description field.
 
 ---
 
@@ -409,8 +384,8 @@ needs a different version, and each is listed at its own version.
 | ISC | 5 |
 | MIT and Zlib (combined) | 2 |
 | Apache-2.0 | 1 |
-| MPL-2.0 or Apache-2.0 — Apache-2.0 elected (see §3.3) | 1 |
-| MIT or an alternative offered by the author — MIT elected (see §3.3) | 1 |
+| MPL-2.0 or Apache-2.0; Apache-2.0 elected (see §3.3) | 1 |
+| MIT or an alternative offered by the author; MIT elected (see §3.3) | 1 |
 | 0BSD | 1 |
 | No identifier in `package.json` (see the note under the table) | 1 |
 
@@ -466,7 +441,7 @@ MIT on the strength of the file it distributes.
 | `core-js` | 3.49.0 | MIT | Copyright (c) 2013–2025 Denis Pushkarev (zloirock.ru) |
 | `css-line-break` | 2.1.0 | MIT | Copyright (c) 2017 Niklas von Hertzen |
 | `dfa` | 1.2.0 | MIT | not stated in the distributed package |
-| `dompurify` | 3.4.12 | (MPL-2.0 OR Apache-2.0) — **Apache-2.0 at our election, see §3.3** | not stated in the distributed package |
+| `dompurify` | 3.4.12 | (MPL-2.0 OR Apache-2.0); **Apache-2.0 at our election, see §3.3** | not stated in the distributed package |
 | `emoji-regex-xs` | 1.0.0 | MIT | Copyright (c) 2024 Steven Levithan |
 | `events` | 3.3.0 | MIT | Copyright Joyent, Inc. and other Node contributors. |
 | `fast-deep-equal` | 3.1.3 | MIT | Copyright (c) 2017 Evgeny Poberezkin |
@@ -507,7 +482,7 @@ MIT on the strength of the file it distributes.
 | `regenerator-runtime` | 0.13.11 | MIT | Copyright (c) 2014-present, Facebook, Inc. |
 | `require-from-string` | 2.0.2 | MIT | Copyright (c) Vsevolod Strukchinsky <floatdrop@gmail.com> (github.com/floatdrop) |
 | `restructure` | 3.0.2 | MIT | Copyright (c) 2015-present Devon Govett |
-| `rgbcolor` | 1.0.1 | MIT OR SEE LICENSE IN FEEL-FREE.md — **MIT at our election, see §3.3** | Copyright (c) 2016 Stoyan Stefanov, http://phpied.com/ |
+| `rgbcolor` | 1.0.1 | MIT OR SEE LICENSE IN FEEL-FREE.md; **MIT at our election, see §3.3** | Copyright (c) 2016 Stoyan Stefanov, http://phpied.com/ |
 | `safe-buffer` | 5.2.1 | MIT | Copyright (c) Feross Aboukhadijeh |
 | `scheduler` | 0.27.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. |
 | `seedrandom` | 3.0.5 | MIT | Copyright 2019 David Bau. |
@@ -532,22 +507,17 @@ MIT on the strength of the file it distributes.
 
 ### 3.3 The two production-dependency elections
 
-Two production packages are offered under a choice of terms, and both choices
-are now recorded. **We elect Apache-2.0 for `dompurify` and the MIT licence for
-`rgbcolor`.** The elections are recorded here so a recipient knows which grant
-we distribute under, and so the question is settled on the record rather than
-left to inference:
+Two production packages are offered under a choice of terms. **We elect
+Apache-2.0 for `dompurify` and the MIT licence for `rgbcolor`.** The elections
+are recorded here so that a recipient knows which licence we distribute under:
 
 | Package | Version | Offered under | **Our election** |
 |---|---|---|---|
 | `dompurify` | 3.4.12 | the Mozilla Public Licence 2.0 **or** Apache-2.0 (it ships both `LICENSE` and `LICENSE-MPL`) | **Apache-2.0** |
 | `rgbcolor` | 1.0.1 | the MIT licence **or** the alternative terms in the package's own `FEEL-FREE.md` | **MIT** |
 
-The two rows in §1.3 were the earlier half of the same question, and these two
-follow the same standard: where a permissive option is offered beside a
-copyleft or bespoke one, the permissive option is the one we take. The
-disposition is the project owner's, taken on the record; nothing here was
-decided quietly.
+As in §1.3, where a permissive option is offered beside a copyleft or bespoke
+one, we take the permissive one. The choice is the project owner's.
 
 Under those elections:
 
@@ -577,8 +547,9 @@ package.
 
 ### 4.1 The MIT licence
 
-Reproduced verbatim from `node_modules/react/LICENSE`, less its copyright line —
-the copyright lines this text applies to are the ones in the tables above.
+Reproduced verbatim from `node_modules/react/LICENSE`, less its copyright
+line. The copyright lines this text applies to are the ones in the tables
+above.
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -650,7 +621,7 @@ PERFORMANCE OF THIS SOFTWARE.
   package unchanged so a recipient can see the option we passed over.
 - **SIL Open Font License 1.1** applies to the Lora and Nunito families (§2).
   The Nunito faces carry `https://scripts.sil.org/OFL` in their own metadata,
-  and `public/fonts/OFL.txt` is served alongside the fonts — carrying their
+  and `public/fonts/OFL.txt` is served alongside the fonts, with their
   copyright notices and the verbatim body of the licence (§2).
 - **Zlib**, combined with MIT, applies to `pako`; the package ships both texts.
 
@@ -662,50 +633,42 @@ This file is maintained by hand, like the status page. When a dependency is
 added, removed or upgraded, or when anything under `public/map/libs/`,
 `public/fonts/`, or any shipped art directory changes, this file and
 `public/third-party-notices.html` are updated together in the same change.
-`tests/lint/shippedAssetLicence.test.js` walks every shipped asset directory and
-refuses a file whose own embedded metadata declares a non-commercial or
-share-alike licence, so the §1.7 class cannot re-enter the payload unnoticed;
-what it cannot see is art that carries no metadata at all, which is why the
-unattributed rows in §1.7 and §6 are written down rather than machine-checked.
-`tests/build/thirdPartyNoticesPage.test.js` holds the two in agreement and
-checks that the entries that matter most are still named, so the surface cannot
-rot silently. It cannot tell whether a new dependency was added without a row,
-which is a matter of habit rather than of automation.
+`tests/lint/shippedAssetLicence.test.js` walks every shipped asset directory
+and refuses a file whose own embedded metadata declares a non-commercial or
+share-alike licence. It cannot see art that carries no metadata at all, so the
+unattributed rows in §1.7 and §6 are kept by hand.
+`tests/build/thirdPartyNoticesPage.test.js` compares the two files and checks
+that the entries that matter most are still named. It cannot tell whether a
+new dependency was added without a row.
 
 ---
 
 ## 6. Art and media served from the app origin
 
-This section was added on 2026-08-24. Until then this document's scope sentence
-named three populations of third-party material, all of them code, and the art
-the product serves was outside it by construction. Most of that art is the
-estate's own, but "most" is not an inventory, so here is the inventory —
-including the part of it we cannot account for.
+This section lists the art the product serves, including the part whose origin
+we do not know. It was added on 2026-08-24; until then this document left the
+art out.
 
 | Group | Files | Bytes | Origin | What states it |
 |---|---|---|---|---|
-| `landing-maps/**` | 80 | 68,558,483 | **ours** — procedurally generated | built by `scripts/generate-k*.mjs` and `scripts/generate-landing-map-plates.mjs` from in-repo kernels, with double-build byte-identity asserted |
+| `landing-maps/**` | 80 | 68,558,483 | **ours**, procedurally generated | built by `scripts/generate-k*.mjs` and `scripts/generate-landing-map-plates.mjs` from in-repo kernels, with double-build byte-identity asserted |
 | `videos/realm-journey.mp4` | 1 | 20,715,193 | **AI-generated**, BytePlus ModelArk `dreamina-seedance-2-0` | a C2PA manifest signed by Byteplus Pte. Ltd. is intact in the shipped file |
 | `media/journey-legs/**` | 13 | 44,601,456 | **AI-generated**, same upstream, then re-encoded with ffmpeg | the commit trail; the re-encode **stripped the C2PA**, so the shipped bytes no longer carry it |
-| `backgrounds/**` — the documented cohort | 32 | 8,014,616 | **AI-generated** via Google AI through Higgsfield | the out-of-repo masters carry `photoshop:Credit="Made with Google AI"`, an IPTC digital-source-type of trained algorithmic media, and a Google-signed C2PA manifest. **The shipped web-optimised JPEGs carry none of that** — the optimiser stripped it |
-| `backgrounds/**` — **the undocumented cohort** | 17 + 6 `.orig.jpg` | **7,413,151** | **UNKNOWN** | **Nothing.** They entered on 2026-06-05 with no statement in the commit, no embedded metadata, and no notice. `public/BACKGROUND.md` documents which page shows which painting and says nothing about where any of them came from |
+| `backgrounds/**`, the documented cohort | 32 | 8,014,616 | **AI-generated** via Google AI through Higgsfield | the out-of-repo masters carry `photoshop:Credit="Made with Google AI"`, an IPTC digital-source-type of trained algorithmic media, and a Google-signed C2PA manifest. **The shipped web-optimised JPEGs carry none of that**: the optimiser stripped it |
+| `backgrounds/**`, **the undocumented cohort** | 17 + 6 `.orig.jpg` | **7,413,151** | **UNKNOWN** | **Nothing.** They entered on 2026-06-05 with no statement in the commit, no embedded metadata, and no notice. `public/BACKGROUND.md` documents which page shows which painting and says nothing about where any of them came from |
 | `evolution/*.jpg` | 6 | 837,563 | **AI-generated** | five of the six carry a Google credit string in the file itself; `village.jpg` carries none |
-| `textures/paper-grain-*.png` | 2 | 6,019 | **ours** — seeded generator | `scripts/gen-paper-grain.mjs`, deterministic noise |
-| `signin/google-g.webp` | 1 | 7,336 | **Google LLC** — its "G" logo, a trademark | Google's published logo file for its sign-in button, at half its size and otherwise unchanged; used only to mark "Sign in with Google". Discord's symbol beside "Sign in with Discord" is drawn in the page itself from Discord's published file, a trademark of Discord Inc., used only for that |
-| `public/` root — icons, OG images, sitemap, robots, and the status and notices pages | 12 | 213,273 | **ours** | `scripts/gen-organic-logo.mjs` (byte-goldened) for the imagery; the rest is authored here |
+| `textures/paper-grain-*.png` | 2 | 6,019 | **ours**, from a seeded generator | `scripts/gen-paper-grain.mjs`, deterministic noise |
+| `signin/google-g.webp` | 1 | 7,336 | **Google LLC**: its "G" logo, a trademark | Google's published logo file for its sign-in button, at half its size and otherwise unchanged; used only to mark "Sign in with Google". Discord's symbol beside "Sign in with Discord" is drawn in the page itself from Discord's published file, a trademark of Discord Inc., used only for that |
+| `public/` root: icons, OG images, sitemap, robots, and the status and notices pages | 12 | 213,273 | **ours** | `scripts/gen-organic-logo.mjs` (byte-goldened) for the imagery; the rest is authored here |
 
-**The gap this section exists to state plainly.** 7,413,151 bytes of page
-paintings are served publicly from a commercial origin and the estate cannot say
-where they came from. They are display-only: no raster reaches a generated PDF,
-and nothing in this group enters a paid artifact. But display-only is not the
-same as accounted-for, and this document should not imply otherwise. Establishing
-their origin needs the owner's own records rather than an engineer's search, and
-that is where the question sits.
+**Origin not known.** 7,413,151 bytes of page paintings are served publicly
+from a commercial origin, and we cannot say where they came from. They are
+only displayed: none of them reaches a generated PDF or a paid artefact. To
+establish their origin we need the owner's own records.
 
-**A second gap, named because it is ours.** For the AI-generated groups, this
-section records the generating vendor. Whether those vendors' terms of service
-permit commercial use of the output, and whether the estate can assert rights in
-it, are separate questions this document does not answer and no lane has yet
+**The vendors' terms.** For the AI-generated groups, this section records the
+generating vendor. Whether those vendors' terms of service permit commercial
+use of the output, and whether we can assert rights in it, has not been
 examined.
 
 ---
@@ -713,8 +676,7 @@ examined.
 ## 7. AI-generated media
 
 Some of the imagery this application serves was generated by an AI model. This
-section says which, and by what, because a reader should not have to guess and
-because no licence in this document compels the answer.
+section says which, and by what.
 
 **The growth film and the journey legs.** `public/videos/realm-journey.mp4`,
 the six `public/media/journey-legs/bg/leg-*.mp4` clips and the still frames cut
@@ -725,28 +687,25 @@ the `seedance_2_0` video model, which runs on BytePlus ModelArk's
 **The page paintings and the tier plates.** The paintings behind the per-view
 backdrops in `public/backgrounds/` and the six plates in `public/evolution/`
 were generated on the same day through the same service, using a Google image
-model. Ten of the source plates carry a Higgsfield job identifier and no Google
-attribution; which model produced those ten is not established, and this
-section does not claim one.
+model. Ten of the source plates carry a Higgsfield job identifier and no
+Google attribution; which model produced those ten is not established.
 
-**Not all of it, and we say so.** Several paintings in `public/backgrounds/`
-predate that work and their origin is not recorded. They are listed in
-`scripts/ai-media-provenance.json` with the origin `unrecorded`, and nothing
-here asserts a generator for them.
+**Origin not recorded.** Several paintings in `public/backgrounds/` are older
+than that work. They are listed in `scripts/ai-media-provenance.json` with the
+origin `unrecorded`.
 
-**Provenance markings.** These generators embed machine-readable credentials in
-their output — a C2PA Content Credentials manifest, an IPTC
+**Provenance markings.** These generators embed machine-readable credentials
+in their output: a C2PA Content Credentials manifest, an IPTC
 `DigitalSourceType` tag and a `Made with Google AI` credit. An image
 optimisation pass in July 2026 re-encoded most of the shipped derivatives and
 removed those markings without intending to. The pipelines now preserve
 metadata, and `scripts/ai-media-provenance.json` records file by file what is
 carried today. **A C2PA manifest is cryptographically signed and binds to the
 exact bytes it was issued for**, so a resized copy cannot carry a valid one,
-whatever the copy is derived from. Where a credit is put back it is a credit;
-this project will not describe it as a restored manifest.
+whatever the copy is derived from. Where a credit is put back, it is a credit
+and not a restored manifest.
 
-This section states what was generated and how. It settles nothing about
-authorship, and it claims no ownership the generators' own terms decline to
-grant.
+This section settles nothing about authorship and claims no ownership that the
+generators' own terms do not grant.
 
 Corrections and questions: `support@settlementforge.com`.

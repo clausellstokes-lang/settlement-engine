@@ -309,7 +309,7 @@ describe('the declared sibling sets stand beside their tables', () => {
 describe('THORP_PRESSURES and the slave-revolt cells (CENSUS-2d)', () => {
   it('the thorp fallback\'s miller line needs a mill (inline, through textOf)', () => {
     const found = declaredLiteralsOf('src/data/smallPlacePressures.js'); // QUILLS 2: the seven lines moved there letter for letter
-    expect(found.get("The question of who tends the shared fields when the miller's household falls ill has never been properly settled.")).toEqual([{ needs: ['institution: mill'], excludes: [], crisis: [] }]);
+    expect(found.get("Nobody has ever settled who tends the shared fields when the miller's household falls ill.")).toEqual([{ needs: ['institution: mill'], excludes: [], crisis: [] }]);
   });
   it('no slave-revolt cell names a slave market (R-U; "needs a home")', () => {
     expect(Object.values(STRESS_TYPE_MAP.slave_revolt).filter((v) => typeof v === 'string' && /slave market/i.test(v))).toEqual([]);

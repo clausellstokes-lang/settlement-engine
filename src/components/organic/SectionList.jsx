@@ -26,9 +26,10 @@ import './sectionList.css';
  *     of the column. The list pins nothing of its own.
  *  R4 the current entry is marked as the reader scrolls, in the names' ink, bold; WHICH entry is `markOf`, the sample's one
  *     pure function, rule for rule (its guard runs the sample's own characters beside this over the same layouts).
- *  R5 narrower: NO LIST (the owner's word of 2026-12-25 on the field "Jump to": "remove it"). In the rail one row stands at the head of the
- *     tab where the page has actions: it holds the rail's one control "Actions" at its right (`more`), whose lines unfold under the row
- *     (`below`); it docks under the site's header, and a head lands below it.
+ *  R5 narrower: ONE ROW at the head of the tab, two presses at its right: "Jump to" (`row`; the owner's words of 2026-12-25: "bring the
+ *     jump to dropdown (on the same row as action) for each page in the dossier"; the field that named the section on show stays gone, by
+ *     their word of the same day) and "Actions" (`more`). Each unfolds its lines under the row, "Jump to" this list; the row docks under
+ *     the site's header, and a head lands below it.
  *  R6 each entry is a real link to the head's address; a pick opens a shut fold and moves focus to the head.
  *  R7 a named nav, aria-current on the current entry.  R8 not printed.
  *  R9 THE RULE OF FOUR: four section heads or more; else four group labels or more; else the houses' category runs where
@@ -218,10 +219,11 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
  * The list and the row round a tab's page. In the rail (organic/DossierRail.jsx, its only user) it is handed two more: `rail`,
  * which draws the margin round the list (handed the list, or null where none stands), and `more`, the row's control at its
  * right, whose presence makes the rail and the row stand though no list does (R9); with it `below`, what that control unfolds,
- * drawn after the row in the page's flow (it scrolls away under the docked row).
+ * drawn after the row in the page's flow (it scrolls away under the docked row). `row`, the narrow row's "Jump to": its press, what draws the
+ * list it unfolds, its fold (run before a pick is gone to, so that the page is measured without the unfolded list) and whether it is open.
  * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, below?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, pages?: boolean, place?: string|null, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, below = null, tail = null, after = null, few = false, dossier = false, pages = true, onPages = null, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, below = null, tail = null, after = null, few = false, dossier = false, pages = true, onPages = null, row = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
@@ -236,6 +238,9 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   const stands = listed || !!more;
   const ids = entries.map((e) => e.id);
   const idsRef = useRef(ids);
+  // the row's list stands at the page's head: while it is unfolded the mark stays on the section the reader came from
+  const rowOpen = useRef(false);
+  useLayoutEffect(() => { rowOpen.current = !!row?.open; });
   useLayoutEffect(() => { idsRef.current = ids; });
   const idsKey = ids.join('\n');
 
@@ -314,7 +319,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     const onScroll = () => {
       if (s.ticking) return;
       s.ticking = true;
-      frame = requestAnimationFrame(() => { s.ticking = false; settle(); setMarked(current()); });
+      frame = requestAnimationFrame(() => { s.ticking = false; if (rowOpen.current) return; settle(); setMarked(current()); });
     };
     const onEnd = () => { if (s.pick > -1 && s.rest === null) s.rest = window.scrollY; };
     const onHash = () => { const id = window.location.hash.slice(1); if (idsRef.current.includes(id)) go(id, false); };
@@ -379,22 +384,24 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   const onTail = (e) => { e.preventDefault(); usedTool('bookmark', 'below'); toTail(); };
 
   const at = Math.min(marked, Math.max(0, entries.length - 1));
-  const list = listed ? (
-    <nav className="lk-sl-list" aria-label={name}>
-      <ol className="lk-sl-list__entries">
-        {pages && <li className="lk-sl-list__top"><a href={TOP_HREF} onClick={onTop}>{TOP_LABEL}</a></li>}
-        {entries.map((h, i) => (
-          <li key={h.id}><a href={`#${h.id}`} aria-current={i === at ? 'location' : undefined} onClick={() => onEntry(h.id)}>{h.words}</a></li>
-        ))}
-        {tail && <li className="lk-sl-list__tail"><a href={tail.href} onClick={onTail}>{tail.words}</a></li>}
-      </ol>
-    </nav>
-  ) : null;
+  /** The entries, in the bookmark and under the row alike; `first` is run before a pick is gone to (the row folds). @param {(() => void) | null} [first] */
+  const lines = (first = null) => (
+    <>
+      {pages && <li className="lk-sl-list__top"><a href={TOP_HREF} onClick={(e) => { first?.(); onTop(e); }}>{TOP_LABEL}</a></li>}
+      {entries.map((h, i) => (
+        <li key={h.id}><a href={`#${h.id}`} aria-current={i === at ? 'location' : undefined} onClick={() => { first?.(); onEntry(h.id); }}>{h.words}</a></li>
+      ))}
+      {tail && <li className="lk-sl-list__tail"><a href={tail.href} onClick={(e) => { first?.(); onTail(e); }}>{tail.words}</a></li>}
+    </>
+  );
+  const list = listed ? <nav className="lk-sl-list" aria-label={name}><ol className="lk-sl-list__entries">{lines()}</ol></nav> : null;
+  const jump = listed ? row : null;
   return (
     <Surface className="lk-sl">
       <div className="lk-sl-sheet" ref={rootRef}>
         {rail ? (stands && rail(list)) : list}
-        {more && <div className="lk-sl-jump">{more}</div>}
+        {(jump || more) && <div className="lk-sl-jump">{jump?.press}{more}</div>}
+        {jump?.menu(jump.open ? <nav aria-label={name}><ol className="lk-dr-row__list">{lines(jump.fold)}</ol></nav> : null)}
         {more && below}
         <div className="lk-sl-column" ref={pageRef}>{children}{after}</div>
       </div>

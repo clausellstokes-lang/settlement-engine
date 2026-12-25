@@ -549,7 +549,7 @@ describe('the felling line: a wild stand is felled and sawn only where a wood ho
       // no wood house works the stand and no timber is sold from it, so the page does not bear a timber row out.
       expect(s.economicState.primaryExports.filter((x) => /timber|lumber|plank/i.test(String(x))), `${seed}: anchored, no timber sold`).toEqual([]);
       expect(s.economicState.incomeSources.filter((e) => e.source === 'Timber Trade'), seed).toEqual([]);
-      expect(s.economicState.incomeSources.filter((e) => /felling|sawmilling/.test(String(e.desc))), seed).toEqual([]);
+      expect(s.economicState.incomeSources.filter((e) => /felled every year|felling|sawmilling/.test(String(e.desc))), seed).toEqual([]);
     }), 'a stand nobody works is felled and sawn');
   });
 });

@@ -11,7 +11,7 @@ import { headWords, namesInLine, PLACE, plainWords, QUOTED } from '../../domain/
 
 const BLOCKS = new Set(['P', 'DIV', 'SECTION', 'ARTICLE', 'HEADER', 'FOOTER', 'FIGURE', 'FIGCAPTION', 'UL', 'OL', 'LI', 'DL', 'DT', 'DD', 'H1', 'H2', 'H3', 'H4', 'H5', 'BLOCKQUOTE', 'DETAILS', 'SUMMARY', 'TABLE', 'TBODY', 'THEAD', 'TR', 'TD', 'TH', 'CAPTION', 'BR', 'HR']);
 /** The lines that explain a page to its reader and say nothing of the settlement: whom a part is for, what the marks and the descriptions mean. */
-const EXPLAINS = '.lk-dailylife-caption, [data-layer="dm"] .lk-power-caption, .lk-defense-caption, .lk-services-hint, .lk-houses-line.lk-i, [data-testid$="-ordinary-times"], [data-testid="substrate-conditions-note"], .lk-key';
+const EXPLAINS = '.lk-dailylife-caption, [data-layer="dm"] .lk-power-caption, [data-testid="war-beliefs"] > .lk-war-note, .lk-defense-caption, .lk-services-hint, .lk-houses-line.lk-i, [data-testid$="-ordinary-times"], [data-testid="substrate-conditions-note"], .lk-key';
 /** No picture (a line of years drawn beside the events that say them is one), no mark, no press and its help, nothing said to a screen reader alone. */
 const LEFT_OUT = `svg, img, canvas, script, style, template, .ek-marks, .ek-room, .sr-only, .lk-visually-hidden, .lk-verbline, .lk-verb, .lk-verb__hint, .lk-ledger-filters, .lk-ledger-filter, .lk-mark, .lk-account__unit, .lk-timeline, .lk-outlook-fix__mark, [hidden], ${EXPLAINS}`;
 const NAMES = '.lk-entry__name, .lk-crisis-event';

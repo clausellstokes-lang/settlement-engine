@@ -26,7 +26,7 @@ export const STRESS_TYPE_META = {
   under_siege: {
     label: 'Under Siege',
     historyColour: 'military',
-    viabilityNote: 'Trade by road, gate and water has stopped, and only part of the usual food is still produced here. Everything now turns on how long the food and water last.',
+    viabilityNote: 'Trade by road, gate and water has stopped, and only part of the usual food is still produced here. The settlement can hold out as long as food and water last.',
   },
   famine: {
     label: 'Famine',
@@ -41,7 +41,7 @@ export const STRESS_TYPE_META = {
   politically_fractured: {
     label: 'Politically Fractured',
     historyColour: 'political',
-    viabilityNote: 'Nothing gets decided, repairs are put off, and every problem is left for later.',
+    viabilityNote: 'Nothing gets decided, so repairs are put off and problems are left for later.',
   },
   indebted: {
     label: 'Indebted to Outside Power',
@@ -56,12 +56,12 @@ export const STRESS_TYPE_META = {
   infiltrated: {
     label: 'Infiltrated',
     historyColour: 'political',
-    viabilityNote: 'Nothing is being taken yet; whoever has got inside wants influence, not money, for now.',
+    viabilityNote: 'Whoever has got inside is after influence, and has taken nothing yet.',
   },
   plague_onset: {
     label: 'Disease Outbreak',
     historyColour: 'disaster',
-    viabilityNote: 'Fewer people come to market, travel is discouraged, and some goods stop arriving.',
+    viabilityNote: 'Fewer people come to market. Travel is discouraged, and some goods stop arriving.',
   },
   succession_void: {
     label: 'Succession Void',
@@ -71,12 +71,12 @@ export const STRESS_TYPE_META = {
   monster_pressure: {
     label: 'Beast & Raider Threat',
     historyColour: 'military',
-    viabilityNote: 'Trade suffers as carts stop coming, more is spent on defence, and people grow afraid.',
+    viabilityNote: 'Trade suffers as carts stop coming. People are afraid, and more is spent on defence.',
   },
   insurgency: {
     label: 'Insurgency',
     historyColour: 'political',
-    viabilityNote: 'Taxes are disputed, some households no longer pay at all, and the government runs on habit.', // TAIL-HISTORY batch 1 (the chair's Y2, Y7): the full map's reword, word for word
+    viabilityNote: 'Taxes are disputed, and some households no longer pay at all. The government keeps going out of habit.', // TAIL-HISTORY batch 1 (the chair's Y2, Y7): the full map's reword, word for word
   },
   religious_conversion: {
     label: 'Religious Conversion',
@@ -91,7 +91,7 @@ export const STRESS_TYPE_META = {
   wartime: {
     label: 'Wartime',
     historyColour: 'military',
-    viabilityNote: 'The war takes most of the money: trade suffers, a few grow rich on army contracts, and the fields are short of the men called up.',
+    viabilityNote: 'The war takes most of the money. Trade suffers, though a few grow rich on army contracts, and the fields are short of the men called up.',
   },
   mass_migration: {
     label: 'Mass Migration',
@@ -102,9 +102,9 @@ export const STRESS_TYPE_META = {
     // (W5 HIS, WAVE-RULINGS item 9, 2026-11-07), so this pure-data mirror reads the direction too.
     // MERGE-WAVE (2026-11-08, brief §0.4): W5's per-direction halves take W4 PEOPLE's new note (0f41f075a), split
     // exactly as src/data/stressTypes.js derives them (MIGRATION_VIABILITY_NOTE at the cut, first letter raised).
-    viabilityNote: 'If people arrive: food will run short, there will not be work for everyone, and some newcomers will take what they cannot earn. If people leave: taxes will fall short, offices will stand empty, and the fields will lack the hands to work them.',
+    viabilityNote: 'If people arrive: food will run short. There will not be work for everyone, and some newcomers will steal. If people leave: taxes will fall short, offices will stand empty, and the fields will lack the hands to work them.',
     viabilityNoteByDirection: {
-      arrivals: 'Food will run short, there will not be work for everyone, and some newcomers will take what they cannot earn.',
+      arrivals: 'Food will run short. There will not be work for everyone, and some newcomers will steal.',
       departures: 'Taxes will fall short, offices will stand empty, and the fields will lack the hands to work them.',
     },
   },

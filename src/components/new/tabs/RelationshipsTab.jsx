@@ -4,7 +4,7 @@ import '../../../styles/organicRelationships.css';
 import { relColor } from '../../../domain/display/relationshipColors.js';
 import { Surface } from '../../organic/Manuscript.jsx';
 import FilterChoice from '../../organic/FilterChoice.jsx';
-import { SectionFold, SectionHead, Entry, ClerksWord, Unfolded, labelWords } from '../../organic/Devices.jsx';
+import { SectionFold, Entry, ClerksWord, Unfolded, labelWords } from '../../organic/Devices.jsx';
 import { useLiveCampaigns, useLiveSaves } from '../../dossier/pastPage.js';
 import { NEIGHBOUR_MIRROR_HEADING, neighbourMirrorLines } from '../../../domain/display/neighbourMirror.js';
 import { relationshipsDeskLists } from '../../../domain/display/stateProse/relationshipsDeskRead.js'; // DS-REL-1 · the two lists, assembled ONCE
@@ -21,10 +21,10 @@ import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
 import { tieKindShown } from '../../../domain/relationships/cardTies.js';
 import {
   REL_TYPES, relationshipsPageOf, filteredTiesOf, typeFilterCountOf, contactWordOf, engagementWordOf,
-  neighbourWordsOf, connectionLinesOf, tieRoleLineOf, tieHasBody, conflictWordOf,
-  byKindThenName, conflictsWorstFirst,
+  neighbourWordsOf, connectionLinesOf, tieRoleLineOf, tieHasBody,
+  byKindThenName,
 } from './relationshipsView.js';
-// EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (2), by the kit's recipe): each tie's and each conflict's eye, and a tie's
+// EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (2), by the kit's recipe): each tie's eye, and a tie's
 // quill and its words through the kit; inert on every other page (editKit/EditKitContext.jsx).
 import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx';
 import { useEditKit } from '../../editKit/EditKitContext.jsx';
@@ -37,16 +37,15 @@ import { cardPartAddress } from '../../../domain/editKit/partFields.js';
  * derivations moved unchanged into relationshipsView.js; it prints the words it printed.
  *
  * THE FORMS: each section a section fold (open at first paint, as the live sections were) whose head carries its address
- * for the bookmarks, the neighbours' head with its "?"; the active conflicts a section head (that section never folded).
- * A neighbour, a contact, an engagement, a tie and a conflict are each an entry: the name the lead-in, the kind the clerk's
- * word, where the live card printed it (a conflict's before its parties, a contact's under its sentence). A neighbour's and
+ * for the bookmarks, the neighbours' head with its "?". A neighbour, a contact, an engagement and a tie are each an entry:
+ * the name the lead-in, the kind the clerk's word, where the live card printed it (a contact's under its sentence). THE CONFLICTS
+ * BETWEEN THE POWERS STAND ON THE POWER PAGE ALONE (the owner's words of 2026-12-25; tabs/power/PowerConflicts.jsx). A neighbour's and
  * a tie's body is always shown under its lead, no control (NO FOLDS 1; the owner's words of 2026-12-21: "Remember there are
  * no collapsible in the dossier."). The filters are the kit's verbs, one of a selection pressed. A contact's and an
  * engagement's colour is the one palette's (relationshipColors.js), handed to the entry as the live card's colour, so the
  * owner's accent choice decides whether it is drawn.
  *
- * THE THREE CARD PARTS THE SEARCH ALSO MOUNTS (npcComponents.jsx :: NPCRelCard2, ConflictCard; neighbourComponents.jsx ::
- * NeighbourLinkCard) are not changed: each is drawn here from the kit, reading what the part read.
+ * THE CARD PARTS (npcComponents.jsx :: NPCRelCard2; neighbourComponents.jsx :: NeighbourLinkCard) are not changed: each is drawn here from the kit, reading what the part read.
  *
  * WHAT A READER'S PAGE IS SHOWN IS NOT CHANGED: a reader's page reads no saved town (N-16), the tie's town is none there,
  * and no campaign's ledger reaches a shared page.
@@ -172,26 +171,7 @@ export function TieEntry({ rel, settlement, reader }) {
 }
 
 /**
- * A CONFLICT (ConflictCard's reads, drawn from the kit). ONE CARD, EACH FACT ONCE (chair ruling 2026-10-30): the head
- * carries the issue; a record with no issue still shows its description. The conflict's plot hooks live on the Plot
- * Hooks page (X-2).
- */
-export function ConflictEntry({ conflict: c, settlement = null, reader = false }) { // settlement, reader: the record the page is handed, for the line that names who stands for each power
-  // THE CONFLICT'S PART: its eye by the veil's own address (`card:conflict:<veil id>`), and its quill (QUILLS 1): its issue, its stakes, its hooks.
-  const stands = useFieldStands();
-  const address = cardPartAddress('conflict', c);
-  return (
-    <Entry className="lk-relationships-conflict"
-      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> against <MentionText text={c.parties?.[1]} structural/>{c.issue && stands(address, ['issue']) ? <>{' · '}<FieldWords part={address} field={['issue']}>{c.issue}</FieldWords></> : ''}
-        {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} against ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye quill={!!c.issue || !!c.stakes} />}</>}>
-      {!c.issue && (c.desc || c.description) && <p><MentionText text={c.desc || c.description}/></p>}<PointPeopleLine settlement={settlement} conflict={c} reader={reader} />
-      {c.stakes && stands(address, ['stakes']) && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <FieldWords part={address} field={['stakes']}><MentionText text={c.stakes}/></FieldWords></p>}
-    </Entry>
-  );
-}
-
-/**
- * WHAT THE PAGE HANDS ITS NEIGHBOURS', TIES' AND CONFLICTS' ENTRIES, for one record: the desk's two lists through their one
+ * WHAT THE PAGE HANDS ITS NEIGHBOURS' AND TIES' ENTRIES, for one record: the desk's two lists through their one
  * assembler, and the page's lists over them. The one function the page and the dossier search's results both call, so that
  * a thing found by the search is drawn exactly as this page draws it (the owner's word of about 02:08 UTC on 2026-12-20).
  * @param {any} r
@@ -242,19 +222,12 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 
   if (!r) return null;
 
-  const { rels, npcContacts, conflicts, allSettlements, npcSettlement, hasAny } = entries.page;
+  const { rels, npcContacts, allSettlements, npcSettlement, hasAny } = entries.page;
   const filteredRels = filteredTiesOf(rels, npcSettlement, typeFilter, fromFilter);
   const reader = playerView || publicDossier;
 
   return (
     <Surface as="article" className="lk-page lk-relationships-page">
-
-      {/* What is alive today stands before the long lists, as on History. */}
-      {/* Active Conflicts (a section that never folded) */}
-      {conflicts.length>0&&<section className="lk-relationships-section">
-        <SectionHead id="relationships-conflicts">{`Active Conflicts (${conflicts.length})`}</SectionHead>
-        {conflictsWorstFirst(conflicts).map((c,i)=><ConflictEntry key={i} conflict={c} settlement={r} reader={reader}/>)}
-      </section>}
 
       {/* Neighbours */}
       {neighbours.length>0&&<SectionFold id="relationships-neighbours" head={`Neighbours (${neighbours.length})`}>
@@ -310,18 +283,18 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
             <FilterChoice key={name} onPick={()=>{ if (fromFilter!==name) usedTool('page_filter', 'settlements'); setFromFilter(name); }} chosen={fromFilter===name}>{name==='all'?'All settlements':name}</FilterChoice>
           ))}
         </p>}
-        {byKindThenName(filteredRels,{kindOf:rel=>rel.typeName||rel.type,nameOf:rel=>rel.npc1Name,thenOf:rel=>rel.npc2Name}).map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
+        {byKindThenName(filteredRels,{kindOf:rel=>tieKindShown(rel.typeName||rel.type),nameOf:rel=>rel.npc1Name,thenOf:rel=>rel.npc2Name}).map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
       </SectionFold>}
 
       {/* GS-2 (ODQ §934.101): the "Factions" section is CUT. Its groups were tie-components
           wearing minted names; the power factions are the factions now, the NPCs tab owns
-          membership, and the conflicts below name power factions directly. */}
+          membership, and the Power page the conflicts between the powers. */}
       {/* The neighbour mirror reads the campaign's own ledger, so it is campaign-only and closes
           the page (the block law, X-16 rung 6). */}
       {mirrorLines.length>0&&<SectionFold id="relationships-mirror" head={NEIGHBOUR_MIRROR_HEADING}>
         {orderByName(mirrorLines,l=>l.counterpartName).map(l=><div key={l.counterpartId} className="lk-relationships-mirror">
           <p>{l.line}</p>
-          {l.basis&&l.basis.length>0&&<Unfolded summary="DM truth"><p className="lk-relationships-detail">Built from {l.basis.join('; ')}.</p></Unfolded>}
+          {l.basis&&l.basis.length>0&&<Unfolded summary={HOW_THE_CLERK_KNOWS}><p className="lk-relationships-detail">Built from {l.basis.join('; ')}.</p></Unfolded>}
         </div>)}
       </SectionFold>}
 
@@ -338,4 +311,4 @@ export default React.memo(RelationshipsTab);
 import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { contactDescriptionAsHeld } from '../../../domain/relationships/neighbourBackLink.js'; // 127-40 N4: the stored contact sentence, as the card prints its two people
 import { peopleShownOf } from '../../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
-import PointPeopleLine from './PointPeopleLine.jsx'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
+import { HOW_THE_CLERK_KNOWS } from '../../../copy/offTheRecord.js'; // at the end of the file, so no cited line moves

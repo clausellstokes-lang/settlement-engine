@@ -67,7 +67,7 @@ test('one kind of service has one name', () => {
 });
 
 describe('a house the siege has stopped: the mark, then the line of ordinary times', () => {
-  const CALM = 'A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. Minor but steady revenue.';
+  const CALM = 'A bridge with a toll house. The keeper collects passage fees and performs basic maintenance. It is small money, but steady.';
   const town = { id: 's', name: 'Mirefield', tier: 'town', config: {}, stress: [{ type: 'under_siege' }], npcs: [], powerStructure: { factions: [] }, economicState: {},
     institutions: [{ name: 'Toll bridge', category: 'Infrastructure', desc: CALM }, { name: 'Customs house', category: 'Government', desc: 'Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.' }] };
   const record = printRecordOf(town, { audience: 'owner' });
@@ -83,13 +83,13 @@ describe('a house the siege has stopped: the mark, then the line of ordinary tim
   });
   test('a line the late table holds gives way too, and one a culture words its own way', () => {
     const city = { ...town, tier: 'metropolis', population: 40000, config: { culture: 'mesoamerican' }, institutions: [
-      { name: 'Brewery', category: 'Crafts', desc: 'Commercial-scale ale and beer production for the taverns; while the siege holds the roads none of it goes further. Major grain consumer and employer.' },
-      { name: 'Great cathedral', category: 'Religious', desc: 'Metropolitan cathedral. Seat of the highest regional religious authority. Its pilgrims cannot reach it while the siege holds.' },
+      { name: 'Brewery', category: 'Crafts', desc: 'Brews ale and beer on a commercial scale for the taverns; while the siege holds the roads none of it goes further. It uses a great deal of grain and employs many people.' },
+      { name: 'Great cathedral', category: 'Religious', desc: 'Metropolitan cathedral. The region\'s highest religious authority has its seat here, and its pilgrims cannot reach it while the siege holds.' },
       { name: 'Tavern', category: 'Economy', desc: 'Ale and talk.' }] };
     for (const audience of ['owner', 'reader']) {
       const [brewery, cathedral] = printRecordOf(city, { audience }).institutions;
       expect(brewery.desc).toContain('while the siege holds the roads');
-      expect(brewery.descOrdinary).toBe('Commercial-scale ale and beer production supplying taverns and regional distribution. Major grain consumer and employer.');
+      expect(brewery.descOrdinary).toBe('Brews ale and beer on a commercial scale for the taverns and for sale across the region. It uses a great deal of grain and employs many people.');
       expect(cathedral.descOrdinary ?? cathedral.desc).not.toMatch(/siege|cathedral/i); // anchored: the next line reads the owner's words
       if (audience === 'owner') expect(cathedral.descOrdinary).toBe('The chief temple of the region, and the seat of its highest priest. Pilgrims come to it.');
     }

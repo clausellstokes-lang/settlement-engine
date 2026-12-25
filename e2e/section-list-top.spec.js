@@ -2,7 +2,7 @@
  * "TOP", THE SECTION LIST'S FIRST ENTRY (the owner's words of 2026-12-15, X-2 point 3 (b) (ii); DRAFT ACTIONS 7, unit (a)). ITS WORDS
  * READ "Pages" (EDIT TABS 3, unit J5, the owner's word of 2026-12-19, "Tabs should be renamed to pages"; was "Top"): the three
  * pins of its words below are re-aimed; nothing else of the file changed.
- * The list gains a first entry, "Top", in the box, drawn as the other entries. Pressed, the page
+ * The list gains a first entry, "Top", in the box and under the narrow row's "Jump to", drawn as the other entries. Pressed, the page
  * goes to its very top as the list's own jumps move, and the keyboard's focus goes to the selected tab; it is never the current
  * entry (the mark and the menu's value stay on a section). Where no list is drawn, none is added (held by
  * tests/ui/sectionListLive.test.jsx, unchanged).
@@ -78,24 +78,40 @@ test.describe('"Top", the section list\'s first entry (X-2 point 3 (b) (ii))', (
     await expect(list.locator('a[aria-current]')).toHaveCount(1);
   });
 
-  // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): a phone has no list and no field, so no
-  // "Pages"; what stands there is "Actions", at the end of the search's line at rest and docked under the site's header as one reads on
-  test('at 390 there is no list and no field; "Actions" stands on the search\'s line and stays in reach while the page scrolls', async ({ page }) => {
+  // RE-AIMED (the owner's words of 2026-12-25: "bring the jump to dropdown (on the same row as action) for each page in the dossier"): "Jump to" and
+  // "Actions" stand at the end of the search's line at rest, docked under the site's header as one reads on; there is no field. Was: "Actions" alone, no "Pages"
+  test('at 390 "Jump to" and "Actions" stand on the search\'s line and stay in reach while the page scrolls; "Jump to" opens with "Pages", which leads to the index of pages', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await madeDraftWithList(page);
     await expect(page.locator('.lk-sl-jump select')).toHaveCount(0);
-    await expect(page.locator('nav.lk-sl-list')).toBeHidden();
-    const actions = page.locator('.lk-sl-jump .lk-dr-row__ctl');
+    await expect(page.locator('nav.lk-sl-list'), 'the box\'s own list').toBeHidden();
+    const jump = page.locator('.lk-sl-jump .lk-dr-row__more[data-part="sections"] > .lk-dr-row__ctl');
+    const actions = page.locator('.lk-sl-jump .lk-dr-row__more[data-part="actions"] > .lk-dr-row__ctl');
+    await expect(page.locator('.lk-sl-jump .lk-dr-row__ctl')).toHaveText(['Jump to', 'Actions']);
+    await expect(jump).toBeVisible();
     await expect(actions).toBeVisible();
     await expect(page.getByRole('searchbox', { name: 'Search this dossier' })).toBeVisible({ timeout: 20_000 }); // its code comes after the page's
-    const middles = () => page.evaluate(() => ['.lk-sl-jump .lk-dr-row__ctl', '[role="search"] input'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return (r.top + r.bottom) / 2; }));
-    await expect.poll(async () => { const [a, field] = await middles(); return Math.abs(a - field); }, 'on the line of the search').toBeLessThanOrEqual(3);
+    const middles = () => page.evaluate(() => ['.lk-sl-jump .lk-dr-row__more[data-part="sections"] > .lk-dr-row__ctl', '.lk-sl-jump .lk-dr-row__more[data-part="actions"] > .lk-dr-row__ctl', '[role="search"] input'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return (r.top + r.bottom) / 2; }));
+    await expect.poll(async () => { const [j, a, field] = await middles(); return Math.max(Math.abs(j - field), Math.abs(a - field)); }, 'on the line of the search').toBeLessThanOrEqual(3);
     await page.evaluate(() => window.scrollTo(0, 1500));
     await expect.poll(async () => (await indexAt(page)).under, 'positive control: read on, the index has left the window').toBeLessThan(-100);
     const under = await page.evaluate(() => document.querySelector('.lk-sl-jump').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom);
     expect(Math.abs(under), 'docked under the site\'s header').toBeLessThanOrEqual(12);
     await expect(page.locator('.lk-sl-jump')).toHaveAttribute('data-docked', '');
     await actions.click();
-    await expect(page.locator('.lk-dr-row__menu .lk-act__press').first(), 'its lines unfold in view').toBeInViewport();
+    await expect(page.locator('.lk-dr-row__menu[aria-label="Actions"] .lk-act__press').first(), 'its lines unfold in view').toBeInViewport();
+    // "Jump to" opens in the place of "Actions": "Pages" first, then the sections, one of them current
+    await jump.click();
+    await expect(page.locator('.lk-dr-row__menu[aria-label="Actions"]'), 'the one that opens shuts the other').toBeHidden();
+    const entries = page.locator('.lk-dr-row__menu[aria-label="Jump to"] .lk-dr-row__list a');
+    await expect(entries.first()).toHaveText('Pages');
+    await expect(entries.first(), 'its lines unfold in view').toBeInViewport();
+    expect(await entries.count(), '"Pages" and the sections').toBeGreaterThan(4);
+    await expect(entries.and(page.locator('[aria-current="location"]'))).toHaveCount(1);
+    await expect(entries.first()).not.toHaveAttribute('aria-current', /.*/);
+    await entries.first().click();
+    await expect(entries, 'pressed, the list is folded').toHaveCount(0);
+    await expect.poll(() => indexAt(page), { timeout: 5_000 }).toEqual({ under: 0, seen: true });
+    expect(await focusIsSelectedTab(page)).toBe(true);
   });
 });

@@ -134,7 +134,7 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   const editIndex = () => (town ? uniqueIndexOf(town.npcs, npcId) : -1);
   const authorEditMode = canAuthorNpc && editMode;
   const canEditSecret = authorEditMode && editIndex() >= 0;
-  const secretText = typeof npc.secret === 'string' ? npc.secret : (npc.secret?.what || '');
+  const secretText = typeof npc.secret === 'string' ? npc.secret : (npc.secret?.what && writtenFor(npc.secret, 'what')) || npc.secret?.what || '';
   const secretIsEdited = isEdited(npc, 'secret.what');
   const secretOriginal = getOriginalValue(npc, 'secret.what');
   const shownCategory = cardCategoryShownOf(npc, reader);
@@ -156,7 +156,8 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   const goalText = NPC_GOALS.includes(goalFacet) ? humanizeNpcFacet(goalFacet) : (npcGoalShownOf(page, npc).goal?.short || goalFacet || '');
   const interiority = npcInteriority({ npc: npcGoalShownOf(page, npc) });
   const readWants = (interiority?.wants || []).map((value) => (NPC_GOALS.includes(value) ? humanizeNpcFacet(value) : value));
-  const wants = readWants.length > 0 ? readWants : (goalText ? [goalText] : []);
+  const toldGoal = npcGoalShownOf(page, npc).goal?.short; // SAMPLE WORDS: a text written for the goal stands where the goal is printed
+  const wants = (readWants.length > 0 ? readWants : (goalText ? [goalText] : [])).map((w) => (toldGoal && w === toldGoal ? writtenFor(npc.goal, 'short') ?? w : w));
   const disposition = interiority?.disposition || [];
   const firstOf = cardFirstOfWeights(npc, page);
   const dealing = dealingShown(npc, page);
@@ -197,3 +198,4 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
 
 /** Ties by the kind printed, A to Z (those of no kind last), then by the other person's name. @param {any[]} ties */
 const tiesInOrder = (ties) => orderByGroup(ties, { nameOf: (t) => t.withName, groupOf: (t) => t.kind || 'Tie', catchAll: ['Tie'] }).flatMap((g) => g.members);
+import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

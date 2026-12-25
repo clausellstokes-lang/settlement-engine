@@ -119,51 +119,51 @@ const LICENCE_LINES = Object.freeze([
   (a, b, issue) => `${a.name} ${has(a)} begun issuing ${its(a)} own papers over ${issue}, and ${b.name} ${is(b)} refusing to honour them.`,
   (a, b, issue) => `A clerk who holds the only complete record of ${issue} has stopped coming to work, and both ${a.name} and ${b.name} have sent someone to find them.`,
   (a, b, issue) => `${b.name} ${has(b)} offered to drop ${its(b)} claim on ${issue} in exchange for something ${it(b)} will not put in writing, and ${a.name} ${is(a)} tempted.`,
-  (a, b, issue) => `Two sets of papers covering ${issue} are in circulation, one sealed by ${a.name} and one by ${b.name}, and nobody outside either camp can tell which is binding.`,
-  (a, b, issue) => `${a.name} ${has(a)} quietly stopped enforcing ${issue} against anyone who pays ${b.name} instead, and the arrangement is about to become public.`,
+  (a, b, issue) => `There are two sets of papers for ${issue}, one sealed by ${a.name} and one by ${b.name}, and nobody else can tell which is binding.`,
+  (a, b, issue) => `${a.name} ${has(a)} stopped enforcing ${issue} against anyone who pays ${b.name} instead, and people are about to find out.`,
 ]);
 
 /** @type {ReadonlyArray<HookLine>} */
 const JURISDICTION_LINES = Object.freeze([
   (a, b, issue) => `${a.name} ${has(a)} taken someone into custody over ${issue}, and ${b.name} ${has(b)} sent people to take them back.`,
-  (a, b, issue) => `A ruling on ${issue} went ${of(a)} way, and ${b.name} ${has(b)} simply carried on as though it did not.`,
+  (a, b, issue) => `A ruling on ${issue} went ${of(a)} way, and ${b.name} ${has(b)} ignored it.`,
   (a, b, issue) => `${b.name} ${has(b)} started keeping ${its(b)} own account of ${issue}, and ${it(b)} no longer ${verb(b, 'agrees', 'agree')} with ${of(a)} about what happened.`,
   (a, b, issue) => `Somebody acting for ${a.name} overstepped badly over ${issue}, and ${b.name} ${is(b)} holding the proof back for a better moment.`,
-  (a, b, issue) => `${a.name} and ${b.name} have both claimed the right to settle ${issue}, and the people who must live with the answer are being asked to choose.`,
+  (a, b, issue) => `${a.name} and ${b.name} have both claimed the right to settle ${issue}, and people are being asked to choose between them.`,
 ]);
 
 /** @type {ReadonlyArray<HookLine>} */
 const PROPERTY_LINES = Object.freeze([
   { text: (a, b, issue) => `${a.name} ${has(a)} posted guards on what ${it(a)} ${verb(a, 'says', 'say')} is ${its(a)} own, and ${b.name} ${verb(b, 'says', 'say')} ${issue} was never ${of(a)} to hold.`, needs: ['guardPresence'] }, // CENSUS-2c: the rulings §3's composite
   (a, b, issue) => `An inventory of ${issue} came up short, and ${a.name} and ${b.name} each say the other took the difference.`,
-  (a, b, issue) => `${b.name} ${has(b)} produced an old deed bearing on ${issue}; it is good enough for ${a.name} to take seriously and old enough for ${a.name} to doubt.`,
+  (a, b, issue) => `${b.name} ${has(b)} produced an old deed bearing on ${issue}. It looks good enough to worry ${a.name}, but so old that ${a.name} can still doubt it.`,
   (a, b, issue) => `Someone has been moving what ${issue} covers out of the building at night, and both ${a.name} and ${b.name} assume the other arranged it.`,
   (a, b, issue) => `${a.name} ${has(a)} offered to split ${issue} down the middle, and ${b.name} ${has(b)} not yet said whether ${it(b)} will take it.`, // BAR6-POWERS (LAW 6 › 6d-members' class, LAW 5W office): no members presumed of a power that may be one person
 ]);
 
 /** @type {ReadonlyArray<HookLine>} */
 const REVENUE_LINES = Object.freeze([
-  (a, b, issue) => `${a.name} ${has(a)} stopped paying what ${b.name} ${verb(b, 'says', 'say')} ${it(a)} ${verb(a, 'owes', 'owe')} on ${issue}, and the stoppage is costing a third party money.`,
-  (a, b, issue) => `A clerk's ledger covering ${issue} is missing a season, and ${a.name} ${verb(a, 'benefits', 'benefit')} from its absence more than ${b.name} ${verb(b, 'does', 'do')}.`,
+  (a, b, issue) => `${a.name} ${has(a)} stopped paying what ${b.name} ${verb(b, 'says', 'say')} ${it(a)} ${verb(a, 'owes', 'owe')} on ${issue}, and somebody else is losing money by it.`,
+  (a, b, issue) => `A season is missing from the clerk's accounts of ${issue}, and ${a.name} ${verb(a, 'benefits', 'benefit')} from that more than ${b.name} ${verb(b, 'does', 'do')}.`,
   (a, b, issue) => `${b.name} ${has(b)} undercut ${a.name} on ${issue} at a price that cannot be honest, and nobody has worked out yet where the difference comes from.`,
-  (a, b, issue) => `${a.name} ${has(a)} begun turning away anyone who deals with ${b.name} over ${issue}, and the refusals are starting to bite the wrong people.`,
+  (a, b, issue) => `${a.name} ${has(a)} begun turning away anyone who deals with ${b.name} over ${issue}, and people who have no part in the quarrel are starting to suffer for it.`,
   (a, b, issue) => `Both ${a.name} and ${b.name} have promised the same share of ${issue} to the same outsider, who has now arrived to collect.`,
 ]);
 
 /** @type {ReadonlyArray<HookLine>} */
 const PEOPLE_LINES = Object.freeze([
-  (a, b, issue) => `${a.name} ${has(a)} drawn up names under ${issue}, and ${b.name} ${has(b)} been quietly telling people how to keep off the list.`,
+  (a, b, issue) => `${a.name} ${has(a)} drawn up names under ${issue}, and ${b.name} ${has(b)} been telling people how to keep off the list.`,
   (a, b, issue) => `A family caught between ${a.name} and ${b.name} over ${issue} has asked for someone from outside to speak for them.`,
   (a, b, issue) => `${b.name} ${has(b)} taken on people ${a.name} had already claimed under ${issue}, and neither will release them.`,
-  (a, b, issue) => `Someone has been paid to swear to a version of ${issue} that suits ${a.name}, and ${b.name} ${verb(b, 'knows', 'know')} who paid and not yet who swore.`,
+  (a, b, issue) => `Someone has been paid to swear to a version of ${issue} that suits ${a.name}, and ${b.name} ${verb(b, 'knows', 'know')} who paid but not yet who took the money.`,
   (a, b, issue) => `${a.name} and ${b.name} have each offered protection over ${issue} to the same households, on terms that cannot both be kept.`,
 ]);
 
 /** @type {ReadonlyArray<HookLine>} */
 const SEAT_LINES = Object.freeze([
-  (a, b, issue) => `${a.name} ${has(a)} a candidate for ${issue} and ${b.name} ${has(b)} a reason the candidate cannot stand, and the reason is true.`,
+  (a, b, issue) => `${a.name} ${has(a)} a candidate for ${issue}, and ${b.name} ${has(b)} a good reason why the candidate cannot stand.`,
   (a, b, issue) => `A vote on ${issue} has been postponed three times, each time by whichever of ${a.name} or ${b.name} would have lost it.`,
-  (a, b, issue) => `${b.name} ${has(b)} let it be known ${it(b)} will accept ${of(a)} answer to ${issue} if one of ${its(b)} own people is kept on, and the condition is the real dispute.`,
+  (a, b, issue) => `${b.name} ${has(b)} let it be known ${it(b)} will accept ${of(a)} answer to ${issue} if one of ${its(b)} own people is kept on.`,
   (a, b, issue) => `Two people are already acting as though ${issue} is settled in their favour, one backed by ${a.name} and one by ${b.name}.`,
   (a, b, issue) => `Someone with no part in ${a.name} or ${b.name} has been promised ${issue} by both of them, and has told neither about the other.`,
 ]);
@@ -172,9 +172,9 @@ const SEAT_LINES = Object.freeze([
 const STANDING_LINES = Object.freeze([
   (a, b, issue) => `${a.name} ${has(a)} stopped speaking to ${b.name} about ${issue} and started speaking about it to everybody else.`,
   (a, b, issue) => `A go-between who carried messages on ${issue} between ${a.name} and ${b.name} has been caught keeping copies.`,
-  (a, b, issue) => `${b.name} ${is(b)} waiting for ${a.name} to overreach on ${issue}, and ${has(b)} arranged for it to be witnessed when it happens.`,
+  (a, b, issue) => `${b.name} ${is(b)} waiting for ${a.name} to go too far over ${issue}, and ${has(b)} arranged for someone to be there to see it.`,
   (a, b, issue) => `An old debt between ${a.name} and ${b.name} has been called in over ${issue}, years after both sides had stopped mentioning it.`,
-  (a, b, issue) => `Someone has been feeding ${a.name} and ${b.name} the same warning about each other over ${issue}, and neither has asked who.`,
+  (a, b, issue) => `Someone has been giving ${a.name} and ${b.name} the same warning about each other over ${issue}, and neither has asked who is behind it.`,
   (a, b, issue) => `${a.name} ${has(a)} offered ${b.name} better terms on ${issue} than ${b.name} expected, and ${b.name} ${is(b)} looking for the catch before ${it(b)} ${verb(b, 'answers', 'answer')}.`,
 ]);
 
@@ -199,12 +199,12 @@ const CONFLICT_LINES = Object.freeze({
  * @type {ReadonlyArray<string | { text: string, needs?: string[], excludes?: string[] }>} a line, or the declared form around one (CENSUS-2c)
  */
 const FOOD_GAP_LINES = Object.freeze([
-  { text: 'Grain is coming in, and the people bringing it have worked out exactly how much that is worth. The price has moved twice this month.', needs: ['dear food'], excludes: ['crisis: under_siege'] },
+  { text: 'The people who bring the grain in know how badly it is needed, and have put the price up twice this month.', needs: ['dear food'], excludes: ['crisis: under_siege'] },
   { text: 'Enough food arrives to keep the place fed, and whoever runs the carts has started asking favours in return.', excludes: ['starving', 'famine', 'crisis: famine', 'crisis: under_siege'] },
-  'A supplier who has carried the shortfall for years wants the arrangement put on paper now, and the terms have changed.',
-  { text: 'The last two deliveries were short by the same amount; the supplier blames the scales, and nobody has checked the supplier.', excludes: ['crisis: under_siege'] },
-  { text: 'Somebody has begun buying grain forward at prices nobody local can match, and will not say who it is for.', needs: ['market'] },
-  'A merchant has offered to cover the whole gap from one source, which would solve this season and hand them next season.',
+  'A supplier who has made up the shortfall for years now wants the arrangement put on paper, on new terms.',
+  { text: 'The last two deliveries were short by the same amount. The supplier blames the scales, and nobody has looked into it.', excludes: ['crisis: under_siege'] },
+  { text: 'Somebody has begun buying grain in advance, at prices nobody here can match, and will not say who it is for.', needs: ['market'] },
+  'A merchant has offered to make up the whole shortfall this season, and by the next would be the only one left to buy from.',
 ]);
 
 /**

@@ -23,7 +23,7 @@ export const QUARREL_HOOK_FAMILIES = Object.freeze({
     'An unpaid debt between the two powers', 'A loan called in early', 'Tithes owed on trade', 'Protection money taken from traders',
     'Payment for spellwork done and disputed', 'The cost of keeping the guard', 'Rents and dues owed on land', 'An account of public money',
     'The keeping of a fund the two hold in common', 'Wages held back from hired hands', 'A gaming debt that one side will not honour',
-    'Repairs to the walls, and who must pay for them', 'The upkeep of the roads',
+    'The cost of repairs to the walls', 'The upkeep of the roads',
   ]),
   place: Object.freeze([
     'Church land claims on guild property', 'Ownership of a disputed building', 'A boundary between their holdings',
@@ -31,20 +31,20 @@ export const QUARREL_HOOK_FAMILIES = Object.freeze({
   ]),
   trade: Object.freeze([
     'Weights and measures used in trade', 'Prices set on everyday goods', 'Who buys the raw materials first',
-    'Rules of the trade, and who has broken them', 'Goods sold below the agreed price', 'Stolen goods sold openly',
+    'The breaking of trade rules', 'Goods sold below the agreed price', 'Stolen goods sold openly',
     'Debased coin passed in trade', 'A craft secret carried from one shop to the other', 'Spoiled goods sold as sound',
     'Hoarding against a rise in price', "A maker's mark copied",
   ]),
   person: Object.freeze([
-    'Jurisdiction over a disputed arrest', 'Punishment of a member who struck a local man', 'A member held by the other side',
+    'Jurisdiction in a disputed arrest', 'Punishment of a member who struck a local man', 'A member held by the other side',
     'Sanctuary given to a wanted person',
   ]),
   paper: Object.freeze([
-    'Control of the market licensing process', 'A mercenary contract being disputed by both parties', 'Who keeps the register of births and deaths',
+    'The licensing of market stalls', 'The mercenary contract', 'Who keeps the register of births and deaths',
     'An account of public money', 'A ruling that one power refuses to obey', 'A contract awarded without open bidding',
     'A bequest left to both and worded badly', 'An inheritance with two claimants', 'A privilege that one side says has lapsed',
-    'Rights to a lucrative war supply contract', 'Authority over military conscription lists',
-    'Control of the documentation and registration process for new arrivals',
+    'The contract for war supplies', 'The conscription list',
+    'The registration of new arrivals',
   ]),
   honour: Object.freeze([
     'Blame for a costly failure last season', 'Precedence at public gatherings', 'A broken promise of support', 'Who speaks for the place to outsiders',
@@ -53,12 +53,12 @@ export const QUARREL_HOOK_FAMILIES = Object.freeze({
   ]),
   arms: Object.freeze([
     'Who commands when danger comes', 'Arms kept by those with no right to bear them', 'Who holds the keys to the gate at night',
-    'A curfew, and who is exempt from it',
+    'Exemption from the curfew',
   ]),
   faith: Object.freeze([
     'Church land claims on guild property', 'Trading on holy days', 'A preacher who denounces the other power', 'Rites refused to members of the other power',
-    'The keeping of a holy thing', 'A burial ground that is nearly full', "Custody of the settlement's religious records and property",
-    'Whether the governing authority should formally declare a religious allegiance',
+    'The keeping of a holy thing', 'A burial ground that is nearly full', "The settlement's religious records and property",
+    'An official faith for the settlement',
   ]),
 });
 
