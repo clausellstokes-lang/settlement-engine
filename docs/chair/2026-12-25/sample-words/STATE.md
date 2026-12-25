@@ -1,43 +1,58 @@
 # SAMPLE WORDS: the three samples can carry finished prose, and each stands in the Gallery
 
-Branch lane/sample-words-2026-12-25, cut from lane/join-7-2026-12-25 at dab53c80d9; that lane is in at 3b47c1b1e5. No pull request, by the order.
+Branch lane/sample-words-2026-12-25, cut from lane/join-7-2026-12-25 at dab53c80d9; that lane is in at d62a5540f6, with lane/chair-small-2026-12-25 at 496d04eb15 and lane/power-says-2026-12-25 at 33842d5b13. No pull request, by the order.
 
-Parts A to H gave the samples room for written words; part I put them in the Gallery. The three files of words ship empty: every proof of them is made with words written inside the tests.
+Parts A to H gave the samples room for written words; part I put them in the Gallery; part K cured what the second reading of part I found and made room for what the powers say. The three files of words ship empty: every proof of them is made with words written inside the tests.
+
+## Part K: what stands
+
+- K1, ABOUT, "Built from causes": the last sentence says that the same rules built Cnocby too (sentence 22). Nothing else of About changed.
+- K2, AN ADDRESS THAT ANOTHER ACCOUNT HOLDS (src/lib/samplesInGallery.js): the settlement this press has shared is taken out of the Gallery again, the line says "Cnocby: in the Gallery, from another account", and the press goes on to the next example. The settlement stays in the Library of whoever pressed; the next press finds the same one and makes no second. Where the sharing cannot be stopped the old line stands, for it is true then: shared, but not at its own address.
+- K3, THE HOME PAGE'S STRIP leaves out the examples by their addresses. A stranger's "Mossgate" stands in it.
+- K4, THE STAFF'S PANEL: its lines stand at 14 px on a desk.
+- K5, TWO LANES ARE IN. The one clash (src/components/OutputContainer.jsx) is settled as ordered. The three records and the search's list came out of the merge as they were.
+- K6, ONE WAY BACK: my hook (src/hooks/useVisitPlace.js) is gone; src/lib/pagePlace.js alone brings the reader back. All my cases for Back stand without it at 1440, 820 and 390 (the home page's small dossier and its strip, About's two, the first page of Forge, the empty Library, with a server and without), to within 3 px of where the press was. pagePlace.js was not touched. The hook had no unit test of its own.
+- K7, A FINISHED TEXT MAY STAND FOR WHAT A POWER SAYS: the part `powers` of a words file, { the power that speaks: { whom it speaks of: { was, text } } }. A power goes by its name in the record; "self" is itself and "place" the settlement; `was` is the row's own text. The text stands on the page Power and in its search, on the maker's own page and on the Gallery's of an example with its secrets shown, only while the row says `was` letter for letter and everything the text needs still stands. "Simulated" shows the row's own text. The book keeps the rows' own. (This takes the place of the shape by cell, which part I had kept room for.)
+- K8, THE LEFT-OVERS: the three rows of the packet manifest are retired and `validate:packets` is green; 269 and 270 each have a wave in scripts/ops/migrationRehearsalCore.mjs; ARCHITECTURE.md and CURRENT_STATE.md count 270; no comment in refusalReasons.js, tierFacts.js, SettlementsPanel.jsx or configSlice.js speaks of a fork of a sample any more.
+
+## Part K: four things to know
+
+1. A SHORTER TRUTH FOR K2, if the chair wants it: "Cnocby: another account holds its address". "In the Gallery" is not quite so when that account has stopped sharing.
+2. src/data/samples/listing.js has 11 rows without a place in the register of presumed things (mill, common grazing, docks, temple, mines): the cards' own words in a new file. They are true of the one settlement they describe, and the walker cannot know that. `node scripts/presumed-things-door.mjs --check` lists 76 such rows on this tree; the other 65, and the 27 stale ones, are other lanes'. The register of presumption classes misses 4 more of the same file (`node scripts/presumption-classes-door.mjs --check`). Both tests were red before by other lanes' lines, and my record of part I did not say that this file adds to them. A row by hand needs the chair's ruling, so I banked none. For About I took the old sentence's row out; the new sentence needs none.
+3. If the powers' lines are the only thing written in a file, and every one of their rows has changed since, the pair "Narrated" and "Simulated" still stands in the bar and changes nothing. With a thesis or any other text in the file it cannot happen.
+4. The guard now knows the plain words of the powers' own lines, so a text may open with "Somebody's" or "Nobody's" (in every part, not only in this one).
 
 ## Part I: what stands
 
 - I1, THE RECORDS: src/data/samples/<name>.record.json, one a sample, as the site stores one that is forged and saved. `node scripts/sample-records.mjs` writes them, `--check` holds them against a fresh forge. They are the one truth: of the words files, of the page, of the staff's press. Each is a chunk of its own, never in the first load.
 - I2, THE ADDRESSES: /gallery/cnocby, /gallery/mossgate, /gallery/black-crag (src/data/samples/names.js, `slug`). The site map lists them, and a link to one shows its own card.
-- I3, "VISIT" LEADS THERE from every place: the home page's small dossier and its strip of three, About twice, the first page of Forge, an empty Library, and the site's search, whose three rows "Visit ..." say "Gallery" now. It is a real link in the look of today's button (src/components/primitives/VisitSample.jsx). Nothing is forged. Work not saved on Create is asked about first; Back leads to the press (src/hooks/useVisitPlace.js); the page opens at its top on the Overview.
+- I3, "VISIT" LEADS THERE from every place: the home page's small dossier and its strip of three, About twice, the first page of Forge, an empty Library, and the site's search, whose three rows "Visit ..." say "Gallery" now. It is a real link in the look of today's button (src/components/primitives/VisitSample.jsx). Nothing is forged. Work not saved on Create is asked about first; Back leads to the press (src/lib/pagePlace.js since K6); the page opens at its top on the Overview.
 - I4, THE PAGE NEVER FAILS (src/lib/sampleDossier.js): the server's row first; where there is none, or it refuses, fails or is silent for 4 seconds, the page is drawn from the record, without votes, comments, views, date, report, import and maker. Both roads say the same on every page, line for line (tests/security/sampleBothRoads.pglite.test.jsx).
 - I5, THE ROWS BY ONE PRESS: the staff's page, "Accounts and support", "Examples" (src/components/admin/AdminExamplesPanel.jsx, src/lib/samplesInGallery.js). The site's own calls one after the other, and at the end the address, by migration 270, supabase/migrations/270_an_example_keeps_its_address.sql. A second press lays the record over the same settlement: comments, votes and what was hidden by hand stay. A press that breaks off is finished by the next, with no second settlement. An example another account has put there is left alone.
 - I6, THE LISTING: src/data/samples/listing.js, by address: `summary` (160 signs at most), `description`, `tags`, `picture`, `pictureAlt`. The press, the page without a row and the card of a link all read it. Today it holds the cards' own teaser and tags.
 - I7, A SETTLEMENT SHARED WHOLE SPEAKS: where the maker shows the secrets, the townspeople's lines are heard on the shared page. With the secrets hidden, on a private link and in the players' view nobody is heard.
 - I8, WHAT NOBODY REACHES IS GONE: hooks/useSampleFork.js, lib/generationIntent.js, lib/anonForkSalt.js, the exemptions in the forge's gates, the marks and the pair on Create. A settlement saved from an older visit keeps its place, its words and its line in the Chronicle.
 - I9, THE SENTENCES: listed below, 5 to 21.
-- ROOM FOR WHAT A POWER SAYS: each words file has a part `powers`, { the power that speaks: { the power spoken of: { the cell: text } } }, each named as the `from` of a line names it on lane/power-says-2026-12-25 (speaker, of, cell; where `of` is null, "rest"). It stays empty, and the guard refuses a text there, until a page reads it.
 
-## Part I: seven things to know
+## Part I: five things to know
 
 1. THE EXAMPLES ARE NOT IN THE GALLERY'S LIST until the staff press the button on the live site, and the press needs migration 270 there first. Until then their pages open from the record. A press before the migration shares them and then says that the address is missing; the next press gives it.
-2. MIGRATIONS 269 AND 270 HAVE NO WAVE YET in the rehearsal's list (scripts/ops/migrationRehearsalCore.mjs ends at 268), and ARCHITECTURE.md and CURRENT_STATE.md count 268. 269 is not mine, and the list goes in order, so both were left to the join. docs/DEPLOY.md names 270 as the head. 270 adds one function and touches no row.
-3. THREE ROWS OF docs/implementation/PACKET_MANIFEST.json have to be retired (EM-B3a, requiredSymbols 13, 14 and 15: GENERATION_INTENT_SAMPLE_FORK, forkConfigFor, forkSeedFor), each by a `retiredBy` that cites a section, as the account's lane did. I could not commit them: the hook refuses the file as long as EM-P0, requiredSymbols 13 (generateConflicts, whose signature changed on the join lane) is red. That row is not mine.
-4. THE HOME PAGE'S SMALL DOSSIER IS OLDER THAN THE FORGE and names another want for its first person than the page "Visit Cnocby" opens. Make the fixture anew; tests/ui/homeLanding.test.jsx ("the exact village") then turns green.
-5. WHAT A SHARED PAGE'S VOICES LEAVE OUT, found on the way: a townsperson may whisper one of the settlement's rumours, with the maker's note on what is so. A shared page keeps both back until the maker shows a rumour, so nobody whispers there. No line stands on somebody's age, which no shared page serves, and none on a tradition, whose row there has no card.
-6. WHERE THE TWO ROADS' RECORDS DIFFER, printed nowhere: in Black Crag, whose houses of crime are withheld, the server sets a few flags of the kinds of crime to false and leaves the bare shape of a withheld house on a person's card. The test lists both.
-7. The comment in supabase/functions/engine-generate/index.ts still speaks of forks of the samples. Only a comment; it was left because that function is the owner's to deploy.
+2. THE HOME PAGE'S SMALL DOSSIER IS OLDER THAN THE FORGE and names another want for its first person than the page "Visit Cnocby" opens. Make the fixture anew; tests/ui/homeLanding.test.jsx ("the exact village") then turns green.
+3. WHAT A SHARED PAGE'S VOICES LEAVE OUT, found on the way: a townsperson may whisper one of the settlement's rumours, with the maker's note on what is so. A shared page keeps both back until the maker shows a rumour, so nobody whispers there. No line stands on somebody's age, which no shared page serves, and none on a tradition, whose row there has no card.
+4. WHERE THE TWO ROADS' RECORDS DIFFER, printed nowhere: in Black Crag, whose houses of crime are withheld, the server sets a few flags of the kinds of crime to false and leaves the bare shape of a withheld house on a person's card. The test lists both.
+5. The comment in supabase/functions/engine-generate/index.ts still speaks of forks of the samples. Only a comment; it was left because that function is the owner's to deploy.
 
 ## What stands
 
 - THE FILES: src/data/samples/{cnocby,mossgate,black-crag}.words.json, and src/data/samples/written.js, the list of the samples something is written for (none). A sample that is not in the list is never fetched and never waited for.
 - LAYING THEM ON: src/lib/sampleWords.js. A text stands only while its `was` is letter for letter what the record says there and everything it needs still stands.
-- THE SCRIPT: scripts/sample-words.mjs reads each sample's record, works out `needs`, writes the list; `--check` writes nothing and ends with 1 at any fault; `--fields <name>` lists the fields.
+- THE SCRIPT: scripts/sample-words.mjs reads each sample's record, works out `needs`, writes the list; `--check` writes nothing and ends with 1 at any fault; `--fields <name>` lists the fields and, after them, the lines the powers say.
 - THE GUARD: tests/helpers/sampleWordsGuard.js, read by the script and by tests/data/sampleWords.test.js.
 - THE PAGES: src/components/dossier/useSampleWords.js (the words of an opening, the wait of 0.7 seconds at the most, the choice), SampleTextPair.jsx (the pair in the black bar, on the page of a saved one and in the Gallery).
 - THE HOME PAGE: scripts/generate-landing-fixture.mjs lays cnocby.words.json over the village's own sentences and writes `town.narrated: true` where one of them is a written one; the card then carries the word "Narrated". About prints the village's name and size and no sentence of it, so nothing was to do there.
 - THE GALLERY'S PAGE (H): src/components/gallery/GalleryDetail.jsx says `sample`, and a sample shared with its secrets shown stands with its written words and the pair, "Narrated" first. Nowhere else for a reader: not with the secrets hidden, not on a private link, not in "Preview as reader". It is display alone: what is stored, shared and sent keeps the forge's own text.
 - THE LISTS (H): in src/data/sampleSettlements.js SAMPLES_WITHOUT_CARD (empty) and EVERY_SAMPLE, which holds both lists. What draws cards reads SAMPLE_SETTLEMENTS. src/data/samples/names.js holds the names alone, for the home page; the script writes it.
-- THE HOME PAGE'S STRIP (H): a row of the Gallery with the name of a sample is neither counted nor drawn, and as many rows more are asked for as there are samples.
+- THE HOME PAGE'S STRIP (H, K3): a row of the Gallery at the address of an example is neither counted nor drawn, and as many rows more are asked for as there are samples.
 
 ## Five things to know
 
@@ -69,18 +84,19 @@ So of 59, 86 and 91 places a file may fill, 58, 84 and 86 stand on the Gallery's
 2. `node scripts/sample-words.mjs` fills `needs` and written.js and says every fault. Then `node scripts/sample-words.mjs --check` and `npx vitest run tests/data/sampleWords.test.js` must be green.
 3. Then the home page: `node scripts/generate-landing-fixture.mjs --seed lf-033 --emit`. It is to be done on the last forge in any case (see "red" below).
 4. The shapes: `thesis` one text, a blank line parts its paragraphs. `notes` by page: economics, services, power, defense, npcs, history, resources, viability (plot_hooks is taken by the guard and printed on no page). `dailyLife`: dawn, morning, midday, evening, night. `identityMarkers`: ["..."]. `frictionPoints`: [{ "who", "what" }]. `connectionsMap`: [{ "from", "to", "via", "nature" }], `via` may be "". `dmCompass`: { "hooks": three at the most, "redFlags": two at the most, "twist": "..." }.
-5. The caps: 280 signs for a want, a secret, a tension, a conflict and every line of the last four parts; 900 for all else.
-6. The signs: curly quotes and apostrophes (a person's name too: O'Leary with the curly mark), no long dash, no exclamation mark. A text keeps every name and figure of its `was` and brings none that stands nowhere in the settlement.
-7. WHERE A FIELD IS PRINTED. Overview: arrivalScene, pressureSentence, settlementReason, historicalCharacter (History too), prominentRelationship.phrasing, the current tensions (History too), a conflict's issue. Relationships: a conflict's issue and stakes. Power: a power's desc, recentConflict. Defence: the guard, the public order, the kinds of crime, and the institutions that defend. Economics: economicDragDesc. History: the founding, the past events. Institutions: desc. NPCs: goal.short, secret.what.
-8. PRINTED NOWHERE TODAY, so not worth a word: economicViability.summary in all three; recentConflict in Mossgate and Black Crag; economicDragDesc in Black Crag.
-9. ONE SENTENCE IN TWO FIELDS: Cnocby's pressureSentence and powerStructure.recentConflict are the same sentence on two pages. Write both. The notable connection's sentence also stands on Relationships as the tie's own, in the forge's words, which no file can change; the Traditions page says who founded the place in the forge's words too.
-10. The service rewrites the first 20 institutions and the first 15 NPCs of a settlement, so a file may too: all of Cnocby, 20 of 39 and 15 of 31 in Mossgate, 20 of 64 and 15 of 56 in Black Crag.
-11. A person who removes an institution moves the rows after it up, and a text written for a row stands only while that row is in its place: the later institutions then show the forge's own text.
-12. `needs` is wide on purpose: "the mill" needs the Mill, "village" the size, a figure of the population that figure, two people named together their tie, "the timber" the wood in the state it is in. A text that names less stands longer.
+5. WHAT THE POWERS SAY: `powers`: { "Elders": { "self": { "was", "text" }, "place": { "was", "text" }, "Military": { "was", "text" } } }. `--fields` lists every row with `speaker`, `of` and `was`: copy the three, write `text`. 4 to 40 words, without quotation marks, for the page sets those itself; no streets in a village. A power's name, not the government's.
+6. The caps: 280 signs for a want, a secret, a tension, a conflict and every line of the last four parts; 900 for all else.
+7. The signs: curly quotes and apostrophes (a person's name too: O'Leary with the curly mark), no long dash, no exclamation mark. A text keeps every name and figure of its `was` and brings none that stands nowhere in the settlement.
+8. WHERE A FIELD IS PRINTED. Overview: arrivalScene, pressureSentence, settlementReason, historicalCharacter (History too), prominentRelationship.phrasing, the current tensions (History too), a conflict's issue. Relationships: a conflict's issue and stakes. Power: a power's desc, recentConflict. Defence: the guard, the public order, the kinds of crime, and the institutions that defend. Economics: economicDragDesc. History: the founding, the past events. Institutions: desc. NPCs: goal.short, secret.what.
+9. PRINTED NOWHERE TODAY, so not worth a word: economicViability.summary in all three; recentConflict in Mossgate and Black Crag; economicDragDesc in Black Crag.
+10. ONE SENTENCE IN TWO FIELDS: Cnocby's pressureSentence and powerStructure.recentConflict are the same sentence on two pages. Write both. The notable connection's sentence also stands on Relationships as the tie's own, in the forge's words, which no file can change; the Traditions page says who founded the place in the forge's words too.
+11. The service rewrites the first 20 institutions and the first 15 NPCs of a settlement, so a file may too: all of Cnocby, 20 of 39 and 15 of 31 in Mossgate, 20 of 64 and 15 of 56 in Black Crag.
+12. A person who removes an institution moves the rows after it up, and a text written for a row stands only while that row is in its place: the later institutions then show the forge's own text.
+13. `needs` is wide on purpose: "the mill" needs the Mill, "village" the size, a figure of the population that figure, two people named together their tie, "the timber" the wood in the state it is in. A text that names less stands longer.
 
 ## Every sentence a reader can meet
 
-1 to 4 are the site's own words, in new places. 5 to 21 are new, by part I. The words of "Visit" itself did not change.
+1 to 4 are the site's own words, in new places. 5 to 21 are new, by part I, and 22 by part K. The words of "Visit" itself did not change.
 
 1. "Narrated": in the black bar of a sample settlement (saved, and in the Gallery shared with its secrets shown), left of 2; on the home page over the card's sentences.
 2. "Simulated": in the black bar, right of 1.
@@ -107,7 +123,7 @@ The staff's page, "Accounts and support":
 11. "Cnocby: in the Gallery"
 12. "Cnocby: not in the Gallery yet"
 13. "Cnocby: being put in the Gallery"
-14. "Cnocby: in the Gallery, from another account"
+14. "Cnocby: in the Gallery, from another account" (since K2 also where that account only holds the address)
 15. "Cnocby: the Gallery did not answer. Reload the page."
 16. "Cnocby: its record did not load. Press again."
 17. "Cnocby: it was not saved. Press again."
@@ -119,9 +135,20 @@ The Gallery, the page Description and the card of a link, until the chair writes
 
 21. The teaser and the tags of each example's card, letter for letter (src/data/samples/listing.js).
 
+About, "Built from causes":
+
+22. "They built Cnocby too, a small mountain village. You need no account to visit it." (was: "This button forges a small mountain village, the same one for everyone. You need no account.")
+
 Gone with the forgings: "A forging from a sample is counted on Overview, not here." (the staff's page, Balance).
 
 ## How to run the proof again
+
+Part K:
+
+- `npx vitest run tests/ui/samplePowerSays.test.jsx tests/data/sampleWords.test.js tests/ui/sampleWordsPages.test.jsx` (K7: the page Power and its search, the guard, every row of all three examples)
+- `npx vitest run tests/security/examplesInGallery.pglite.test.jsx tests/ui/adminExamplesPanel.test.jsx tests/ui/homeLanding.test.jsx` (K2, K3)
+- `npx vitest run tests/ops/migrationRehearsal.test.js tests/docs/architectureFreshness.test.js tests/docs/docCounts.test.js` and `npm run validate:packets` (K8)
+- THE BROWSER: `npx playwright test visit-samples back-keeps-the-place sample-words --project chromium --trace off` (K6, K7). The edge bundles first, as below.
 
 Part I:
 
@@ -145,6 +172,14 @@ Parts A to H:
 
 ## What was run, and what it showed
 
+Part K:
+
+- 119 named test files, those of the powers among them: 2,144 cases, 16 red. 15 are old or the join's: homeLanding (2, the fixture), historyTab (1), usageCodes (1) and houseDescEyeClosed (1), each red on the join lane alone at d62a5540f6 too, and the censuses under "red". The sixteenth, powerSaysLazy, read an older build of mine and is green over today's.
+- refusalNotice, sampleWordsPages, sampleBothRoads, voicesSharedWhole, examplesInGallery: green. The fence is green, its number unmoved.
+- Two faults planted for K7, to see the tests catch them: `was` not compared (1 red), the search not told (1 red).
+- The browser: visit-samples and back-keeps-the-place, 29 green, on the code of K6; sample-words, 10 green with the powers' lines added to three of them, at 1440, 820 and 390; town-opens-at-top and the search's row of a sample, 9 green. I looked at the page Power at 1440 and 390.
+- The build, the boot check (827 of 827 chunks), the types, the strict types and the lint are green; none of the files changed since part I stands in a ring of modules. The first load is 1,145,203 bytes, 54 more than at the end of part I, the two lanes' lines with it.
+
 Part I:
 
 - This lane's own tests, 20 files, 217 cases: green. The fence (tests/property/espionageRiderDormancyFence.test.js) is green, its number unmoved.
@@ -166,7 +201,7 @@ Parts A to H:
 
 ## What is next, for the chair
 
-1. The waves and the counts of migrations 269 and 270; the three rows of the packet manifest; the home page's fixture anew.
+1. The home page's fixture anew, on the last forge.
 2. The words of src/data/samples/listing.js. Then the words files: steps 1 and 2 under "What a writer of the files has to know".
 3. On the live site: migration 270, the page, then the staff's press.
 4. Nothing of the builder's is open.
@@ -180,13 +215,11 @@ Both are green on this lane (run three times side by side: 30 of 30). Nothing is
 
 ## What is red and why
 
-By part I, and only to be cured at the join:
+Only to be cured at the join:
 
-- tests/ops/migrationRehearsal, tests/docs/architectureFreshness, tests/docs/docCounts: no wave and no count for 269 and 270 yet.
-- `validate:packets`: the three rows of EM-B3a (above), beside EM-P0, which is the join lane's.
 - tests/ui/homeLanding.test.jsx, "the exact village" (2): the home page's fixture is older than the forge. These cases were red before, as "the exact forge".
 
-Red on the join lane alone too, and none of them mine: createAdvancedCensus, editDeclarations, entropyRootCensus, generationForkRegistry, heldKeyWriterCensus, oneList, proseDrawnAnchors, appVoice, mutationCoverageManifest (its other files), implementationPackets, sovereigntyLightingContract, servedFormerNames, voicePlan (6), powerKindNameReads, organicHousesTowns, organicPeopleTowns, storedTitleHonorific127, dossierWordsHold, importCures, sourceCitationIntegrity, dossier.smoke, newCampaignSwitch, safetyReaderBytes, shareSheetClosesServed, goodNamesPrinted, corpusEcoTailGuards (13), nameListColumns (2); of the build's tests: domainGeneratorsBoundary, generationWorkerLazy, landingChronicleTagCategory, landingFixtureFreshness, vendorPdfLazy (4).
+Red on the join lane alone too, and none of them mine but the rows of listing.js in the two that name them: createAdvancedCensus, editDeclarations, entropyRootCensus, generationForkRegistry, heldKeyWriterCensus, oneList, proseDrawnAnchors, appVoice, mutationCoverageManifest (its other files), sovereigntyLightingContract, servedFormerNames, historyTab (1), usageCodes (1), houseDescEyeClosed (1), presumedThings and presumptionClasses (with the rows of listing.js named above), voicePlan (6), powerKindNameReads, organicHousesTowns, organicPeopleTowns, storedTitleHonorific127, dossierWordsHold, importCures, sourceCitationIntegrity, dossier.smoke, newCampaignSwitch, safetyReaderBytes, shareSheetClosesServed, goodNamesPrinted, corpusEcoTailGuards (13), nameListColumns (2); of the build's tests: domainGeneratorsBoundary, generationWorkerLazy, landingChronicleTagCategory, landingFixtureFreshness, vendorPdfLazy (4).
 
 From parts A to H:
 
@@ -200,6 +233,10 @@ From parts A to H:
 2. In the bar of a Gallery page that names its maker, the count of comments ran out of the bar on a phone. It folds under the day now (src/components/organic/dossierBar.css).
 
 ## Slips of this session
+
+Part K:
+
+i. The first run of the browser case for the powers' lines was red by my test, not by the page: the page sets curly apostrophes and the test asked for straight ones.
 
 Part I:
 
