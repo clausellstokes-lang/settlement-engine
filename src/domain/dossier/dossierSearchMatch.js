@@ -88,28 +88,39 @@ export function pluralOf(w) {
   return `${w}s`;
 }
 
+/** The forms a typed word stands for, the longest first: itself, in the singular and in the plural. @param {string} word @returns {string[]} */
+function formsOf(word) {
+  const bare = word.replace(/'s?$/, '');
+  if (!/^[a-z0-9]{2,}$/.test(bare)) return [word];
+  if (bare.length < 3 || NOT_PLURAL.has(bare)) return [bare];
+  const one = singularOf(bare);
+  return [...new Set([bare, one, pluralOf(one)])].sort((a, b) => b.length - a.length);
+}
 /** A typed word as a pattern: in both numbers, with a possessive mark or without. @param {string} word @returns {string} */
 function wordPattern(word) {
-  const bare = word.replace(/'s?$/, '');
-  if (!/^[a-z0-9]{2,}$/.test(bare)) return escapeRegExp(word);
-  if (bare.length < 3 || NOT_PLURAL.has(bare)) return `${escapeRegExp(bare)}(?:'s?)?`;
-  const one = singularOf(bare);
-  const forms = [...new Set([bare, one, pluralOf(one)])].sort((a, b) => b.length - a.length);
-  return `(?:${forms.map(escapeRegExp).join('|')})(?:'s?)?`;
+  const forms = formsOf(word);
+  return `(?:${forms.map(escapeRegExp).join('|')})${/[a-z0-9]$/.test(forms[0]) ? "(?:'s?)?" : ''}`;
+}
+/** The letters all the forms of a word begin with: a string without them holds none of the forms, so no pattern is asked. @param {string} word @returns {string} */
+function stemOf(word) {
+  const [first, ...rest] = [...formsOf(word), word];
+  let n = first.length;
+  for (const f of rest) while (!f.startsWith(first.slice(0, n))) n -= 1;
+  return first.slice(0, n);
 }
 
 /**
  * Words that stand at the end of longer words and are no part of a compound there ("rest" in "forest", "stable" in
  * "constable", "city" in "scarcity"), found by walking every name the catalogue and forty-eight born settlements print.
  */
-const NO_COMPOUND = new Set(('able acts adel aged ages ally anger bride hide ride seer silo wife arch city corn count cultural cure dance dies ease edge ended enters entry former grim gate guard '
+const NO_COMPOUND = new Set(('able acted acts adel aged ages ally anger bride hide ride seer silo wife arch city corn count cultural cure dance dies ease edge ended enters entry former grim gate guard '
   + 'iron late lies line lion list lock love lower mage marking mist ness node older ones order oven pact patch pest planar pose position press racks rage '
   + 'rate ration rent rest ritual rope round ruin ruins sage sale sell served sent shed sight site sits stable stall story structure sure table tack tale '
-  + 'tend tent test then ties tile tiles time trial used using vent very vice vine vision visions ward well wine work').split(' '));
+  + 'hold side hard part fall owed band use axe wide image form born borne air soon break house ground tend tent test then ties tile tiles time trial used using vent very vice vine vision visions ward well wine work').split(' '));
 /** Two ends that make a compound after these beginnings alone: an airship is a ship and a stewardship is none. */
 const COMPOUND_AFTER = Object.freeze(/** @type {Record<string, string>} */ ({ ship: 'air|sky|war|flag|long|sail', port: 'sea|sky|air|new|river|free' }));
 
-/** @typedef {{ q: string, whole: RegExp, begin: RegExp, only: RegExp, end: RegExp, part: RegExp, tail: RegExp | null }} Pattern */
+/** @typedef {{ q: string, stem: string, whole: RegExp, begin: RegExp, only: RegExp, end: RegExp, part: RegExp, tail: RegExp | null }} Pattern */
 /** @type {Map<string, Pattern>} the patterns of the words typed or listed, each made once */
 const patterns = new Map();
 
@@ -124,6 +135,7 @@ export function patternOf(q) {
   const single = words.length === 1 && /^[a-z]{4,}$/.test(q) && !/^[a-z]{1,4}ings?$/.test(q) && !NO_COMPOUND.has(q) && !NO_COMPOUND.has(singularOf(q));
   const made = {
     q,
+    stem: stemOf(words[0]),
     whole: new RegExp(`(?:^|[^a-z0-9])${whole}(?![a-z0-9])`),
     begin: new RegExp(`^(?:the )?${whole}(?![a-z0-9])`),
     only: new RegExp(`^(?:the )?${whole}$`),
@@ -148,7 +160,7 @@ export const FAMILY_NOUNS = Object.freeze(/** @type {Record<string, ReadonlyArra
   rumour: ['Rumour'], good: ['Trade'], force: ['Defence'], crisis: ['Crisis'], seat: ['Government'],
 }));
 
-/** @typedef {{ names: string[], kinds: string[], nouns: string[], label: string, text: string }} FoldedObject */
+/** @typedef {{ names: string[], kinds: string[], nouns: string[], label: string, text: string }} FoldedObject  `label`: its names, kinds and nouns in one string */
 /** @type {WeakMap<object, FoldedObject>} each found object's words, folded once for all the queries over it */
 const foldedObjects = new WeakMap();
 /** What stands between two strings of one thing: no query holds it, so no phrase runs over two of them. */
@@ -179,6 +191,8 @@ export function matchScore(object, q) {
   if (!q) return MATCH.NONE;
   const p = patternOf(q);
   const f = foldedOf(object);
+  const labelled = f.label.includes(p.stem);
+  if (!labelled) return !f.text.includes(p.stem) ? MATCH.NONE : p.whole.test(f.text) ? MATCH.TEXT : p.part.test(f.text) ? STEP.TEXT_PART : MATCH.NONE;
   const party = !object.type || NAMED_TYPES.has(object.type);
   let best = /** @type {number} */ (MATCH.NONE);
   for (const n of f.names) {
@@ -225,25 +239,17 @@ export function wholeWordsTier(s, w) {
  * @param {OwnWords} own @returns {number}
  */
 export function ownWordScore(object, own) {
-  if (!own.words.length) return MATCH.NONE;
   const f = foldedOf(object);
-  if (own.any.test(f.label)) {
-    for (let i = 0; i < own.words.length; i += 1) {
-      if (patternOf(own.words[i]).whole.test(f.label)) return (object.type && MENTIONS[object.type] ? STEP.OWN_MENTION : STEP.OWN) - Math.min(i, 90) * 0.004;
-    }
-  }
-  if (own.any.test(f.text)) {
-    for (let i = 0; i < own.words.length; i += 1) {
-      if (patternOf(own.words[i]).whole.test(f.text)) return STEP.OWN_TEXT - Math.min(i, 90) * 0.004;
-    }
-  }
-  return MATCH.NONE;
+  const at = own.patterns.findIndex((p) => f.label.includes(p.stem) && p.whole.test(f.label));
+  if (at >= 0) return (object.type && MENTIONS[object.type] ? STEP.OWN_MENTION : STEP.OWN) - Math.min(at, 90) * 0.004;
+  const said = own.patterns.findIndex((p) => f.text.includes(p.stem) && p.whole.test(f.text));
+  return said >= 0 ? STEP.OWN_TEXT - Math.min(said, 90) * 0.004 : MATCH.NONE;
 }
 
-/** @typedef {{ words: string[], any: RegExp }} OwnWords  a list of folded own words, and one test for all of them */
+/** @typedef {{ patterns: Pattern[] }} OwnWords  a list of folded own words as patterns, the best answer first */
 /** @param {string[]} words folded own words, the best answer first @returns {OwnWords} */
 export function ownWordsOf(words) {
-  return { words, any: new RegExp(words.length ? words.map((w) => patternOf(w).whole.source).join('|') : '(?!)') };
+  return { patterns: words.map(patternOf) };
 }
 
 // -- WHAT A QUESTION ASKS FOR ------------------------------------------------------------------------------------------

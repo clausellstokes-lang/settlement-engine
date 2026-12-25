@@ -13,7 +13,7 @@
  * Pure: no React, no store, no writes. Read by the search's lazy chunk alone.
  *
  * @enforced-by tests/domain/dossier/dossierSearchPages.test.js
- * @enforced-by tests/security/dossierSearchPages.test.js
+ * @enforced-by tests/security/dossierSearchPages.test.jsx
  */
 import { seatHeadOf } from './seatHead.js';
 import { rulingChainOf } from './powerStrata.js';
@@ -27,7 +27,7 @@ import { goodNamePrinted } from '../display/goodNamesPrinted.js';
 import { neededNamesOf } from '../display/criticalImportsShown.js';
 import { printedName } from '../display/printedNames.js';
 import { deriveArmedForces } from '../display/defenseDisplay.js';
-import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
+import { institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
 import { institutionDescShown } from '../display/institutionDescShown.js';
 import { composeCrisisPage } from '../crisis/crisisPage.js';
 import { crisisHookFor } from '../crisis/crisisHooks.js';
@@ -120,7 +120,10 @@ function crisesOf(view, reader) {
   if (!reader) {
     return composeCrisisPage(view).map((/** @type {any} */ section, i) => ({
       type: 'crisis', key: `crisis:${i}`, tab: 'crisis', id: section.id || null, names: [section.label, section.line],
-      text: [section.summary, ...fieldsOf(section.cast, ['roleLabel', 'name', 'reason']), ...fieldsOf(section.levers, ['institution', 'holderName']),
+      text: [section.summary, ...fieldsOf(section.cast, ['roleLabel', 'reason']), ...fieldsOf(section.levers, ['holderName']),
+        // a house by the name the page prints for it, a person by their own
+        ...(section.cast || []).map((r) => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, view) : r.name)),
+        ...(section.levers || []).map((l) => institutionHouseLabelShownIn(l.institution, view)),
         ...fieldsOf(section.seeFirst, ['label', 'text']), section.ifNothingIsDone, section.hook],
       prominence: 0, raw: section, meta: { at: entityAnchor('crisis', { id: section.id }) },
     }));

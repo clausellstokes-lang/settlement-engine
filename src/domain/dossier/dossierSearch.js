@@ -355,7 +355,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     if (!evt) return;
     push({
       type: 'event', key: `event:${i}`, tab: 'history', id: eventId(evt),
-      names: [evt.name, tokenWords(evt.type)],
+      names: [evt.name, dmFieldsSearchable ? tokenWords(evt.type) : null], // the stored kind is printed nowhere: a reader's page is not searched by it
       text: [evt.description, ...asList(evt.lastingEffects)],
       prominence: severityRank(evt.severity),
       raw: evt, meta: {},
@@ -366,7 +366,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     if (!tension) return;
     push({
       type: 'tension', key: `tension:${i}`, tab: 'history', id: null,
-      names: [tensionNameOf(tension.type), tokenWords(tension.type)],
+      names: [tensionNameOf(tension.type), dmFieldsSearchable ? tokenWords(tension.type) : null],
       text: [tension.description],
       prominence: 0,
       raw: tension, meta: {},
@@ -382,7 +382,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'tradition', key: `tradition:${asText(rec.id) || i}:${i}`, tab: 'traditions', id: null,
       names: [rec.name],
       text: found.shared ? [rec.chip, description]
-        : [tokenWords(motif.element), tokenWords(motif.act), asRecord(rec.expression)?.epithet, description],
+        : [tokenWords(motif.element), tokenWords(motif.act), found.preview && !rec.custom ? null : asRecord(rec.expression)?.epithet, description], // the epithet where the page prints it (traditionsView.js)
       kinds: found.shared ? [rec.chip] : [tokenWords(motif.act), tokenWords(motif.element)],
       prominence: 0,
       raw: rec, meta: { preview: found.preview, description, calendarLine: found.calendarLine },
