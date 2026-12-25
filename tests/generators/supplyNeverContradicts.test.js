@@ -14,7 +14,7 @@ import { tradeAtWorkOf } from '../../src/domain/facts/tradeAtWork.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 import { institutionMatchesProcessor } from '../../src/domain/institutions/processorMatch.js';
 import { goodsAccountOf } from '../../src/domain/supply/goodsAccount.js';
-import { goodsTownOf } from '../../src/domain/supply/goodsTownInputs.js';
+import { finishedGoodsTownOf } from '../../src/domain/supply/settlePrices.js';
 import { forgedTown } from '../helpers/forgedForPrices.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
@@ -50,7 +50,7 @@ describe('what is said of a good', () => {
   it('nothing is short of a good that is there in full', () => {
     let seen = 0;
     expectNoSeedFailures(collectSeedFailures(towns, ({ seed, town }) => {
-      const { goods } = goodsAccountOf(goodsTownOf(town, town.economicState.foodSecurity));
+      const { goods } = goodsAccountOf(finishedGoodsTownOf(town, town.economicState.foodSecurity)); // ROUND 1, wealth (2026-12-25): the marks are laid by the finished account, which counts what is laid by under a siege
       const rows = [...town.economicState.supplyMarks, ...town.economicState.activeChains.flatMap((/** @type {any} */ c) => c.supply ?? [])].filter(lacks);
       seen += rows.length;
       for (const { house, wares } of rows) expect(wares.filter((/** @type {string} */ w) => goods[w].there >= FULL), `${seed} ${house}`).toEqual([]);
