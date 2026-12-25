@@ -73,6 +73,8 @@ export function tensionDescriptionShown(settlement, tension) {
   // RULING 122-A-3: A DM's OWN WORDS ARE NEVER RE-ANSWERED. The description is a field the DM can edit
   // (userEdits.js :: EDITABLE_FIELDS.currentTension); one the tension's ledger marks edited prints as the DM typed it.
   if (isEdited(/** @type {Parameters<typeof isEdited>[0]} */ (tension), 'description')) return description;
+  // a settlement saved with "openly and widely questioned" where most accept the rule reads its twin (`data/legitimacyHeld.js`)
+  if (Object.hasOwn(LEGITIMACY_HELD_TWINS, description) && ruleIsAccepted(/** @type {{ powerStructure?: { publicLegitimacy?: any } | null } | null | undefined} */ (settlement)?.powerStructure?.publicLegitimacy)) return withStop(LEGITIMACY_HELD_TWINS[/** @type {keyof typeof LEGITIMACY_HELD_TWINS} */ (description)]);
   if (!STORED.has(description)) { // NEW WORDS 6, row 495: a sentence ends in its stop; one the checks wrote is read through the Outlook's own table
     const said = checkSentenceShown(description);
     const houses = /** @type {{ institutions?: unknown } | null | undefined} */ (settlement)?.institutions;
@@ -86,3 +88,4 @@ export function tensionDescriptionShown(settlement, tension) {
 }
 import { goodIsDear, pricedText } from './priceLines.js'; // the prices asked, on the stored prices
 import { writtenFor } from './writtenWords.js';
+import { LEGITIMACY_HELD_TWINS, ruleIsAccepted } from '../../data/legitimacyHeld.js';

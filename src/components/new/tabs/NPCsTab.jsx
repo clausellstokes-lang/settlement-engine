@@ -184,7 +184,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
               {t.withId ? <EntityLink id={t.withId} type="npc" fallback={t.withName} style={LOOK_LINK_STYLE} /> : t.withName}{t.kind ? ` holds a tie to them: ${tieKindShown(t.kind)}` : ' holds a tie to them'}
             </p>
           )))}</div>}
-          {npc.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={npc.structuralPosition} selfId={selfId} /></p>}
+          {npc.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={cardPlaceShown(npc, settlement)} selfId={selfId} /></p>}
           {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={npc.activeConstraint} selfId={selfId} /></FieldWords></Line>}
           {c.wants.length > 0 && (
             <Line label="Wants">{c.wants.map((want, i) => <Fragment key={`${want}-${i}`}>{i > 0 ? ' · ' : ''}<PeopleProse text={want} selfId={selfId} /></Fragment>)}</Line>
@@ -288,3 +288,4 @@ import { orderByName } from '../../../design/organic/lookOrder.js'; import { nam
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { curlyNode } from '../../organic/curlyNode.js'; import { withStop } from '../../../domain/display/townText.js';
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { cardPlaceShown } from '../../../domain/people/cardPlaceShown.js'; // the place as it is so beside the rest of the record

@@ -517,7 +517,7 @@ export function NPCInlineCard({
             </div>
           )}
           {npc.structuralPosition && (
-            <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag3,margin:'4px 0',lineHeight:1.4,fontStyle:'italic'}}><MentionText text={npc.structuralPosition} selfId={entityIdFor('npc', npc)}/></p>
+            <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag3,margin:'4px 0',lineHeight:1.4,fontStyle:'italic'}}><MentionText text={cardPlaceShown(npc, settlement)} selfId={entityIdFor('npc', npc)}/></p>
           )}
           {npc.activeConstraint && (
             <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.danger,margin:'4px 0',lineHeight:1.4}}>
@@ -592,3 +592,4 @@ export function NPCInlineCard({
   );
 }
 import { ConstraintWords, TieFieldWords } from './tabs/personFieldWords.jsx'; // EDIT TABS 1 (G-T7): a person's constraint and a tie's words through the kit; at the end of the file, so no cited line moves
+import { cardPlaceShown } from '../../domain/people/cardPlaceShown.js';

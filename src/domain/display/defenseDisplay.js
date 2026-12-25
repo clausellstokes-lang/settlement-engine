@@ -154,7 +154,7 @@ export function deriveDefenseVulnerabilities(settlement) {
 export function criminalOpNote(name) {
   const n = String(name || '').toLowerCase();
   if (n.includes("thieves' guild") || n.includes('thieves guild'))
-    return 'It rules the other criminals here, and chance thieves leave alone whoever pays it. It has a hand in a good deal else.';
+    return 'Chance thieves leave alone whoever pays it, and it has a hand in a good deal else.';
   if (n.includes('black market'))
     return 'It sells smuggled and stolen goods, and services that have no licence, and takes trade from the honest merchants.';
   if (n.includes('smuggling')) // presumes no bribed official, by the ring notes' law below (W2-A-LEAVES-2): most towns with this house hold none

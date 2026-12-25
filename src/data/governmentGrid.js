@@ -78,7 +78,7 @@ const box = (b) => Object.freeze({ key: `${b.power}.${b.band}.${b.way}`, ...b })
 /** Every open box, one row a name. @type {ReadonlyArray<Readonly<GovernmentBox>>} */
 export const GOVERNMENT_BOXES = Object.freeze([
   // nobility: the Nobility, the Gentry of a town, the Manor of a hamlet or village
-  box({ power: 'nobility', way: 'crown', band: 'small', tiers: ['hamlet', 'village'], name: 'Lord of the Manor', femaleName: 'Lady of the Manor', ruler: 'Lord', femaleRuler: 'Lady', line: 'One family has owned the land for generations, and its head rules everyone who lives on it.' }),
+  box({ power: 'nobility', way: 'crown', band: 'small', tiers: ['hamlet', 'village'], name: 'Lord of the Manor', femaleName: 'Lady of the Manor', ruler: 'Lord', femaleRuler: 'Lady', line: 'One family owns the land, and its head rules everyone who lives on it.' }),
   box({ power: 'nobility', way: 'crown', band: 'town', tiers: ['town'], name: 'Ruling Lord', femaleName: 'Ruling Lady', ruler: 'Lord', femaleRuler: 'Lady', line: 'One landed family rules the town, and its heir will rule it next.' }),
   box({ power: 'nobility', way: 'crown', band: 'large', tiers: ['city', 'metropolis'], name: 'Royal Authority', ruler: 'King', femaleRuler: 'Queen', houses: ['Royal seat'], line: 'A king or queen rules from this city, and the crown passes from parent to child.' }),
   box({ power: 'nobility', way: 'office', band: 'town', tiers: ['town'], name: 'Noble Governorship', ruler: 'Governor', houses: ["Lord's appointee"], line: 'A lord appointed one noble to govern the town, and can dismiss that noble again.' }),

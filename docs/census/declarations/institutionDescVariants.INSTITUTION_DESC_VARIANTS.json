@@ -3154,7 +3154,7 @@
     },
     {
       "id": "town|Government|Town council#1",
-      "text": "The town's notables gather, unelected, and settle its common business by consensus. They are steady at it.",
+      "text": "The town's notables gather, unelected, and settle its common business by consensus.",
       "needs": [],
       "excludes": [],
       "crisis": [],

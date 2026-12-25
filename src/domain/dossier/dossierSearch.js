@@ -38,6 +38,7 @@
  *
  * Pure: no React, no store, no writes. Lazy by construction (only the search view imports it).
  */
+import { cardPlaceShown } from '../people/cardPlaceShown.js';
 import { tensionNameOf } from '../display/historyKindNames.js';
 import { buildDossierEntityIndex, neighbourIdFor, slugifyEntity } from './entityLinks.js';
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
@@ -240,7 +241,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'npc', key: `npc:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
       text: [
-        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
+        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), cardPlaceShown(npc, view), // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? toldTrait(npc, t.value) : '')),
         ...(dmFieldsSearchable ? [npc.activeConstraint, toldTrait(npc, asRecord(npcGoalShownOf(view, npc).goal)?.short), textsOf(npcGoalShownOf(view, npc).goal).map((t) => toldTrait(npc, t))] : []), // FAITH-CURE D-3b
       ],

@@ -3,8 +3,8 @@
   "stamp": {
     "files": {
       "src/domain/display/stateProse/generalStateProse.js": "606bc8d3b0e5113d38808ea36a5b76ee2efa5c281b1b8c91a0517189b7806418",
-      "src/domain/display/stateProse/powerStateProse.js": "86b51b017085251aeb94778e4d5d23fc564c2bb5275971560d31007c1caa74b9",
-      "src/domain/display/stateProse/economyStateProse.js": "0e42cf0d36795c10b65e2491674737105cbe966d523b5ca2eb93248dc3f9f83d",
+      "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
+      "src/domain/display/stateProse/economyStateProse.js": "5dd84403e69b5a4bee79535ee63ab4f16d9148dc6270da03bed33ac2b0e2ab65",
       "src/domain/display/stateProse/defenseStateProse.js": "df8b59035e8731050c432994d3c5776cecc4f0314ec386549d4e0893b7f26524",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,12 +18,12 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1840
+    "producerIndexFiles": 1859
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3205,
+    "variants": 3212,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
@@ -35006,8 +35006,8 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 6,
-      "grammars": 4,
+      "variants": 7,
+      "grammars": 5,
       "predicate": [
         {
           "field": "label (via RISK_POOL_OF in powerStateProse.js)",
@@ -35058,7 +35058,7 @@
         "no unrest": 1,
         "no uprising": 1,
         "succession open": 2,
-        "succession settled": 4,
+        "succession settled": 5,
         "unrest": 1
       },
       "undeclared": 0,
@@ -35080,7 +35080,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 6,
+      "variants": 9,
       "grammars": 6,
       "predicate": [
         {
@@ -35605,7 +35605,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 6,
+      "variants": 8,
       "grammars": 3,
       "predicate": [],
       "branchReads": [
@@ -35656,8 +35656,8 @@
       "lineDeclares": {
         "crisis: occupied": 1,
         "crisis: succession": 1,
-        "no crisis: occupied": 2,
-        "no crisis: succession": 5
+        "no crisis: occupied": 4,
+        "no crisis: succession": 7
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -35788,7 +35788,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 4,
+      "variants": 5,
       "grammars": 3,
       "predicate": [],
       "branchReads": [],
@@ -54957,7 +54957,7 @@
       "name": "CAST_REASONS",
       "drawKind": "T",
       "drawSite": "crisisCast.js:461-701 (src/domain/crisis/crisisCast.js)",
-      "lines": 52,
+      "lines": 53,
       "declares": [],
       "lineDeclares": {
         "crisis: hunger": 1,
@@ -54969,7 +54969,7 @@
         "no walls": 1,
         "walls": 1
       },
-      "undeclared": 44,
+      "undeclared": 45,
       "crisisScoped": false
     },
     {
@@ -55020,7 +55020,7 @@
       "name": "INSTITUTION_DESC_VARIANTS",
       "drawKind": "H",
       "drawSite": "assembleInstitutions.js:65 shipFreeDesc + :1004 kernel/proseHash.js pickVariant over [catalogDesc, ...variants]",
-      "lines": 1156,
+      "lines": 1162,
       "declares": [],
       "lineDeclares": {
         "church": 2,
@@ -55028,7 +55028,7 @@
         "colour": 714,
         "crisis: famine": 3,
         "crisis: occupied": 1,
-        "crisis: under_siege": 25,
+        "crisis: under_siege": 29,
         "garrison": 6,
         "gate": 4,
         "guild": 25,
@@ -55036,8 +55036,8 @@
         "institution: docks": 6,
         "institution: mine": 6,
         "institution: smith": 6,
-        "institution: tavern": 6,
-        "magic": 4,
+        "institution: tavern": 14,
+        "magic": 6,
         "market": 23,
         "mercenary": 10,
         "navigable": 8,
@@ -55046,12 +55046,12 @@
         "no coast": 4,
         "no crisis: famine": 3,
         "no crisis: occupied": 1,
-        "no crisis: under_siege": 37,
+        "no crisis: under_siege": 41,
         "no garrison": 2,
         "no institution: bank": 6,
         "no institution: docks": 6,
         "no institution: tavern": 4,
-        "no magic": 4,
+        "no magic": 6,
         "no navigable": 6,
         "no need not brought in: silk": 4,
         "no need not brought in: spice": 4,
@@ -55074,7 +55074,7 @@
         "walls": 8,
         "watch": 7
       },
-      "undeclared": 126,
+      "undeclared": 120,
       "crisisScoped": false
     },
     {
@@ -56403,8 +56403,8 @@
         "DS-POW-4 :: riskLabel: Contested",
         "DS-POW-4 :: riskLabel: Critical. The seat could fall"
       ],
-      "variants": 19,
-      "grammars": 17,
+      "variants": 23,
+      "grammars": 18,
       "blocks": [
         "DS-POW-4"
       ]
@@ -72368,7 +72368,7 @@
         "label (via RISK_POOL_OF in powerStateProse.js)"
       ],
       "readingFunction": "RISK_POOL_OF",
-      "count": "6 variant(s) · 4 grammar(s) · slots {seat, settlement}"
+      "count": "7 variant(s) · 5 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72378,7 +72378,7 @@
         "label (via RISK_POOL_OF in powerStateProse.js)"
       ],
       "readingFunction": "RISK_POOL_OF",
-      "count": "6 variant(s) · 6 grammar(s) · slots {faction, seat, settlement}"
+      "count": "9 variant(s) · 6 grammar(s) · slots {faction, seat, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72450,7 +72450,7 @@
       "subject": "autocrat",
       "fields": [],
       "readingFunction": "politicsPresencePoolKey",
-      "count": "6 variant(s) · 3 grammar(s) · slots {seat, settlement}"
+      "count": "8 variant(s) · 3 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72474,7 +72474,7 @@
       "subject": "merchant_league",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "4 variant(s) · 3 grammar(s) · slots {seat, settlement}"
+      "count": "5 variant(s) · 3 grammar(s) · slots {seat, settlement}"
     },
     {
       "tier": "COVERED",

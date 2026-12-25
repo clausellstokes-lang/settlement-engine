@@ -34,6 +34,7 @@ import { magicPractitioners } from '../../domain/magicReliance.js';
 import { powerOfRow, rowOfKind } from '../../domain/seat/majorPowers.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { WORTH_BUYING_WITHIN } from './factionStanding.js';
 import { ARCANE_WITHOUT_PRACTITIONERS, inSeatWords, littleSayOf, settleClaimsToFinalLabel, settleShadowsToWord } from './claimStanding.js';
 import { NO_PATROL_LINE } from './militaryForceLine.js';
 import { HOLDER_LINES } from './seatedRoster.js';
@@ -46,6 +47,15 @@ const READY = Object.freeze({
 });
 /** The words of strength beside which "little weight" is not so. */
 const OF_WEIGHT = new Set(['Significant', 'Strong', 'Dominant']);
+/**
+ * Does a power weigh too much for a line of little say? By its word; and by its share where it stands near the ruler, or within half
+ * of the strongest, where the card's own sentence may say that its support is worth buying (SLIPS POWER). @param {Rec} row @param {Rec[]} rows
+ */
+const carriesWeight = (row, rows) => {
+  const share = (/** @type {Rec | undefined} */ r) => Number(r?.power) || 0;
+  return OF_WEIGHT.has(String(row.powerLabel)) || share(row) >= share(rows.find((r) => r?.isGoverning === true)) * 0.85
+    || share(row) * WORTH_BUYING_WITHIN >= Math.max(...rows.map(share));
+};
 /** The words beside which "genuine political weight" is not. */
 const OF_LITTLE_WEIGHT = new Set(['Minor', 'Suppressed']);
 const SMALL = Object.freeze(['thorp', 'hamlet', 'village']);
@@ -143,7 +153,7 @@ function untrueLineOf(row, rows, trouble, here, small) {
   // the ruler's line is its own; it goes only where it speaks of people who do not stand here
   if (missing || row.isGoverning === true) return missing ?? (!here.clergy && desc.startsWith(HOLDER_LINES.religion) ? HOLDER_LINES.religion : null);
   return Object.values(HOLDER_LINES).find((line) => desc.startsWith(line))
-    ?? (OF_WEIGHT.has(String(row.powerLabel)) && !(trouble && desc.startsWith(WHEN_TROUBLE_COMES)) ? littleSayOf(desc) : null)
+    ?? (carriesWeight(row, rows) && !(trouble && desc.startsWith(WHEN_TROUBLE_COMES)) ? littleSayOf(desc) : null)
     ?? (desc.startsWith(LORDS_HOUSEHOLD) && rows.every((r) => r === row || !(Number(r.power) > Number(row.power))) ? LORDS_HOUSEHOLD : null)
     ?? RESTS_ON.map(([line, so]) => (so(here, row, small) ? null : line.exec(desc)?.[0])).find(Boolean) ?? null;
 }

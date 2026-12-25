@@ -1081,7 +1081,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { name: 'City administration', face: 'the chief administrator', exclusiveGroup: 'government', desc: 'An apparatus of officials, clerks, and ward officers carries out the city\'s business, whoever sits above it. It works, mostly out of habit.', tags: ['civic'], priorityCategory: 'government' },
       at: {
         village: { face: 'the reeve', name: 'Village reeve', baseChance: 0.92, desc: 'Elected from the peasantry. Sees that the labour owed is done, mediates disputes, and represents the village to outside authority.' },
-        town: { face: 'the first councillor', name: 'Town council', baseChance: 0.45, desc: 'A council of prominent citizens sees to the town\'s common affairs. They are steady, though an elected council would answer to more people.' },
+        town: { face: 'the first councillor', name: 'Town council', baseChance: 0.45, desc: 'A council of prominent citizens sees to the town\'s common affairs. An elected council would answer to more people.' },
         city: { baseChance: 0.92 },
         metropolis: { baseChance: 0.92 },
       },

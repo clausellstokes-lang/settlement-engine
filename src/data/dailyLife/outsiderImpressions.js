@@ -81,7 +81,7 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
     { id: 'V2', text: 'Several powers carry weight here, and it is hard to tell which of them matters most.', needs: [] },
     { id: 'V3', text: 'You will have to knock on more than one door before anything is decided here.', needs: [] },
     { id: 'V4', text: 'Power here does not sit in one pair of hands, and it is best to ask around.', needs: [] },
-    { id: 'V5', text: 'With no single master here, getting anything done means winning over several sides.', needs: [] },
+    { id: 'V5', text: 'Getting anything done here means winning over several sides.', needs: [] },
   ]),
   /** a Leadership-void condition (`dominant_npc_removed`) raised as an unrest threat. */
   'threat.unrest.void': frozen([
