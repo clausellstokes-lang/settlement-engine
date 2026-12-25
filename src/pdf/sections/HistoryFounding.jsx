@@ -14,7 +14,7 @@ import { withStop } from '../../domain/display/townText.js'; import { statusCase
 import CardVoice from '../primitives/CardVoice.jsx';
 import { tensionCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import {
   ChapterBand, ChapterHeadline, HairRule, Tag,
 } from '../primitives/Dense.jsx';
@@ -94,9 +94,11 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
       {/* ── Founding ──────────────────────────────────────────── */}
       {(hasFoundingSummary || hasFoundingDetail) && (
         <View style={{ marginBottom: space.sm }}>
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Founding
-          </Text>
+          <GroupHead>
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+              Founding
+            </Text>
+          </GroupHead>
           {hasFoundingSummary && (
             <Callout tone="gold" kicker="Summary">
               <EditableProse
@@ -144,10 +146,12 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
       {/* ── Events ───────────────────────────────────────────── */}
       {events.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Past events ({events.length})
-          </Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+              Past events ({events.length})
+            </Text>
+          </GroupHead>
           <Timeline events={events} age={h.age} />
           {events.map((ev, i) => (
             <EventRow key={`ev-${i}`} ev={ev} idx={i} />
@@ -158,10 +162,12 @@ export function HistoryFounding({ settlement, chapter = null, narrativeMode, vm,
       {/* ── Current tensions ────────────────────────────────────── */}
       {h.tensions?.length > 0 && (
         <View>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            Current tensions ({h.tensions.length})
-          </Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
+              Current tensions ({h.tensions.length})
+            </Text>
+          </GroupHead>
           {/* each with its own voice's card first, found by place in the record; then A to Z (LISTS 214) */}
           {orderByName(tensions.map((t, i) => ({ t, cardId: tensionCardId((settlement?.history?.currentTensions || [])[i]) })), ({ t }) => humanize(t.label || 'Tension')).map(({ t, cardId }, i) => (
             <TensionRow key={`t-${i}`} tension={t} idx={i} voices={voices} cardId={cardId} />

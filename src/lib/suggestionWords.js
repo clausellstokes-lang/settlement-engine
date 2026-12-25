@@ -32,18 +32,21 @@ const tieLines = (kind, rows, turn, force) => rows.map((row) => ['desc', 'tensio
 /** Each field's tables. @type {ReadonlyArray<() => Promise<Record<string, any>>>} */
 const TABLES = Object.freeze([
   async () => {
-    const [{ HISTORICAL_EVENTS_DATA: rows, EVENT_TYPE_NAMES }, { HISTORY_DESC_VARIANTS }, { EVENT_TELLING_LINES }, { EVENT_EFFECT_LINES }, { EVENT_HOOK_LINES }, { TENSION_LINES, TENSION_HOOK_LINES }, { TROUBLE_HOOKS }, scarcity, { TERRAIN_DATA }, { RESOURCE_CHAINS }] = await Promise.all([
+    const [{ HISTORICAL_EVENTS_DATA: rows, EVENT_TYPE_NAMES }, { HISTORY_DESC_VARIANTS }, { EVENT_TELLING_LINES }, { EVENT_EFFECT_LINES }, { EVENT_HOOK_LINES }, { TENSION_LINES, TENSION_HOOK_LINES }, { TROUBLE_HOOKS }, scarcity, { TERRAIN_DATA }, { RESOURCE_CHAINS }, { STANDING_EFFECTS }, { eventAsPrinted }] = await Promise.all([
       import('../data/historyData.js'), import('../data/historyDescVariants.js'), import('../data/readyLines/eventTellings.js'), import('../data/readyLines/eventEffects.js'), import('../data/readyLines/eventHooks.js'), import('../data/readyLines/tensions.js'), import('../data/troubleHooks.js'),
-      import('../domain/display/tensionDescriptionShown.js'), import('../data/geographyData.js'), import('../data/goods/chains.js')]);
+      import('../domain/display/tensionDescriptionShown.js'), import('../data/geographyData.js'), import('../data/goods/chains.js'), import('../data/historySaidOfToday.js'), import('../domain/display/historyShown.js')]);
     /** An event is shown with its name before its telling. @param {any} table by kind */
     const told = (table) => Object.entries(table).flatMap(([type, lines]) => rows.filter((r) => r.type === type).flatMap((r) => linesUnder(lines).map((line) => `${/** @type {any} */ (r).name || /** @type {any} */ (EVENT_TYPE_NAMES)[type]}: ${withStop(line)}`)));
+    /** What the editing page offers of an event is told as the pages print it (`editKit/ready/event.js`): an old one, and one of these years. */
+    const printed = [90, 5].flatMap((yearsAgo) => rows.map((/** @type {any} */ r) => eventAsPrinted({ yearsAgo, description: '', lastingEffects: [], plotHooks: linesUnder(r.plotHooks || []) }, null).plotHooks));
+    const printedTold = [90, 5].flatMap((yearsAgo) => rows.flatMap((/** @type {any} */ r) => [r.description, ...(/** @type {any} */ (HISTORY_DESC_VARIANTS)[r.type] || [])].map((description) => ({ [r.type]: [eventAsPrinted({ yearsAgo, description, lastingEffects: [], plotHooks: [] }, null).description] }))));
     /** The shortage told with the good the place is short of: each good a place can be short of, as the page's own reader writes it. */
     const goods = [...new Set([...Object.values(TERRAIN_DATA).flatMap((/** @type {any} */ t) => t.mustImport || []), ...Object.values(RESOURCE_CHAINS).map((/** @type {any} */ c) => c.rawResource)])];
     const shortOf = goods.flatMap((good) => [scarcity.SCARCITY_STORED_PAST, scarcity.SCARCITY_STORED_LIVE].map((description) => String(scarcity.tensionDescriptionShown(
       { resourceAnalysis: { imports: { critical: [good], reasons: { [good]: 'This terrain cannot produce this locally' } } } }, { description }))));
     return {
-      event_name: [partOf(rows, 'name'), EVENT_TYPE_NAMES], event_description: [told(EVENT_TELLING_LINES), told(Object.fromEntries(rows.map((r) => [r.type, r.description]))), told(HISTORY_DESC_VARIANTS)],
-      event_lasting_effects: [EVENT_EFFECT_LINES, partOf(rows, 'lastingEffects')], event_plot_hooks: [EVENT_HOOK_LINES, partOf(rows, 'plotHooks')],
+      event_name: [partOf(rows, 'name'), EVENT_TYPE_NAMES], event_description: [told(EVENT_TELLING_LINES), told(Object.fromEntries(rows.map((r) => [r.type, r.description]))), told(HISTORY_DESC_VARIANTS), printedTold.map(told)],
+      event_lasting_effects: [EVENT_EFFECT_LINES, partOf(rows, 'lastingEffects'), STANDING_EFFECTS.map((r) => r.habit)], event_plot_hooks: [EVENT_HOOK_LINES, partOf(rows, 'plotHooks'), printed],
       tension_description: [TENSION_LINES, partOf(rows, 'description'), HISTORY_DESC_VARIANTS, shortOf], tension_plot_hooks: [TENSION_HOOK_LINES, TROUBLE_HOOKS],
     };
   },

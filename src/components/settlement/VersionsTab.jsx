@@ -27,6 +27,7 @@ import FilterChoice from '../organic/FilterChoice.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import { chosenBefore, enterVersion } from './versionPreview.js';
 import { formatTs, nameOf } from './versionsView.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 
 /** @typedef {import('./versionPreview.js').Version} Version */
 const KEEPS_UNDO = Object.freeze({ keepsUndo: true });
@@ -79,7 +80,7 @@ function VersionsOf({ saveId }) {
       usedTool('versions', 'preview');
       enterVersion({ saveId, version, copy, state });
       showPreview(saveId, 'version');
-    } catch { refused('preview', VERSION_REFUSALS.not_opened); }
+    } catch (error) { refused('preview', VERSION_REFUSALS.not_opened); tellBroken('edit.version', error); }
   }, [version, saveId, refused, showPreview]);
   const take = useCallback(async () => {
     setBusy('taking');
@@ -94,7 +95,7 @@ function VersionsOf({ saveId }) {
       setChosen(taken.id);
       setUnread(false);
       setBusy(null);
-    } catch (error) { refused('take', VERSION_REFUSALS[refusalOf(error) ?? 'not_taken']); }
+    } catch (error) { refused('take', VERSION_REFUSALS[refusalOf(error) ?? 'not_taken']); if (!refusalOf(error)) tellBroken('edit.version', error); }
   }, [saveId, refused]);
   const acts = useMemo(() => {
     // "Preview" comes with the first version: where there is none to look at, the page's own sentence says so and no dead button stands

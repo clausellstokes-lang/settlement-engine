@@ -25,6 +25,7 @@ import { MentionText } from '../ProseParagraph.jsx';
 import { OFF_THE_RECORD } from '../../copy/offTheRecord.js';
 import { townPrinted } from '../../domain/display/townPrinted.js';
 import { createContext, useContext, useEffect, useState } from 'react';
+import { loadOnce } from '../../lib/loadOnce.js';
 
 /** @typedef {{ audience: string, settlement?: unknown, customTraditions?: unknown, shared?: boolean }} VoicesAudienceValue `shared`: the page is one its maker shared: nobody whispers a rumour there */
 /** THE AUDIENCE OF A PAGE'S VOICES: 'owner' alone hears them (the maker, and whoever the maker shows the secrets to). Default: a reader (fail-closed). */
@@ -36,12 +37,7 @@ export function VoicesAudience({ value, children }) {
 
 /** @typedef {typeof import('../../domain/voices/voicePlan.js')} VoicesModule */
 /** @type {VoicesModule | null} */ let loaded = null;
-/** @type {Promise<VoicesModule> | null} */ let pending = null;
-/** @returns {Promise<VoicesModule>} */
-export function loadVoices() {
-  if (!pending) pending = import('../../domain/voices/voicePlan.js').then((m) => { loaded = m; return m; });
-  return pending;
-}
+export const loadVoices = loadOnce(() => import('../../domain/voices/voicePlan.js').then((m) => { loaded = m; return m; }));
 
 /** The plan module, once loaded (null before; loading begins when `active`). @param {boolean} active */
 export function useVoicesModule(active) {
@@ -49,7 +45,7 @@ export function useVoicesModule(active) {
   useEffect(() => {
     if (!active || mod) return undefined;
     let live = true;
-    loadVoices().then((m) => { if (live) setMod(m); });
+    loadVoices().then((m) => { if (live) setMod(m); }, () => { /* the page stands without its voices */ });
     return () => { live = false; };
   }, [active, mod]);
   return mod;

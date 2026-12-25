@@ -72,6 +72,17 @@ export function flowCountWords(states) {
 
 // ── 4 · the flows' cards, filters and counts (EconomicsTab :: EconomicFlowsSection) ──
 /**
+ * THE ONE FILTER A CARD STANDS UNDER, by the word it prints: every card has one and no card two, so the filters' figures add up to the list's.
+ * @param {{ state: string | null, word: string, mark?: string | null }} card @returns {'impaired' | 'bought' | 'productive' | 'entrepot' | 'sustained'}
+ */
+export function flowFilterOf({ state, word, mark = null }) {
+  if (state === ONE_WORDS.bought) return 'bought';
+  if (word === SUPPLY_WORDS.entrepot) return 'entrepot';
+  if (word === SUPPLY_WORDS.magically_sustained) return 'sustained';
+  return word === SUPPLY_WORDS.running || (state === null && !mark && !word) ? 'productive' : 'impaired';
+}
+
+/**
  * The cards as printed, each with its word or its mark (`supplyShown.js :: chainLineShown`), the counts and the filter words, for one filter.
  * @param {{ chains: any[], institutionalServices: any[], incomeSources: any[], town: any, flowFilter: string }} a
  */
@@ -83,20 +94,18 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
   const drawn = (test) => ({ chains: lines.filter(test).map((line) => line.chain), services: services.filter(test).map(({ svc }) => svc) });
   const sets = {
     all: drawn(() => true),
-    impaired: drawn(({ state }) => state !== null && state !== 'active' && state !== ONE_WORDS.bought),
-    bought: drawn(({ state }) => state === ONE_WORDS.bought),
-    productive: drawn(({ word }) => word === SUPPLY_WORDS.running),
-    entrepot: drawn(({ word }) => word === SUPPLY_WORDS.entrepot),
+    impaired: drawn((card) => flowFilterOf(card) === 'impaired'), bought: drawn((card) => flowFilterOf(card) === 'bought'), productive: drawn((card) => flowFilterOf(card) === 'productive'),
+    entrepot: drawn((card) => flowFilterOf(card) === 'entrepot'), sustained: drawn((card) => flowFilterOf(card) === 'sustained'),
     services: drawn(({ svc }) => !!svc),
   };
   const words = /** @type {Record<string, string>} */ ({
-    impaired: 'Stopped or short', bought: SUPPLY_WORDS.bought, productive: SUPPLY_WORDS.running, entrepot: 'Transit', services: SERVICE_ECONOMY,
+    impaired: 'Stopped or short', bought: SUPPLY_WORDS.bought, productive: SUPPLY_WORDS.running, entrepot: SUPPLY_WORDS.entrepot, sustained: SUPPLY_WORDS.magically_sustained, services: SERVICE_ECONOMY,
   });
   const count = (/** @type {{ chains: any[], services: any[] }} */ set) => set.chains.length + set.services.length;
   // All first, then the words A to Z
   const filters = [{ key: 'all', label: `All (${count(sets.all)})` }, ...orderByName(
     Object.entries(words).map(([key, word]) => ({ key, word, n: count(sets[/** @type {keyof typeof sets} */ (key)]) })).filter(({ n }) => n > 0)
-      .map(({ key, word, n }) => ({ key, label: `${word} (${n})` })), (f) => f.label)];
+      .map(({ key, word, n }) => ({ key, label: key === 'services' ? word : `${word} (${n})` })), (f) => f.label)]; // the services are counted by their states already: the figures add up to "All"'s
   const chosen = sets[/** @type {keyof typeof sets} */ (flowFilter)] ?? sets.all;
   return {
     safeIncome, chains: sets.all.chains, lineOf: new Map(lines.map((line) => [line.chain, line])), filtered: chosen.chains, services: chosen.services, filters,

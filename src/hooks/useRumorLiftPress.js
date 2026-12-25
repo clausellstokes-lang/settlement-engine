@@ -15,6 +15,7 @@ import { gatherAfter } from '../store/lineAfter.js';
 import { wayOf } from '../components/gallery/shareWay.js';
 import { SHARING as W } from '../copy/sharing.js';
 import { shareErrorWords, SHARE_SETTINGS } from '../copy/shareSettings.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 
 /**
  * @param {{ saveId: string | null, save: any, settlement: any }} args
@@ -45,14 +46,15 @@ export default function useRumorLiftPress({ saveId, save, settlement }) {
       const hideAll = typeof save.gallery_share_dm === 'boolean' ? !save.gallery_share_dm : null;
       gatherAfter(useStore.getState, saveId, (m) => m.eyePressed(settlement, address, closing, { overrides: save.gallery_member_overrides, hideAll }, { overrides: patch.gallery_member_overrides, hideAll }, way));
       if (closing && settlement && way !== 'none') {
-        try { await updateSharedPage(saveId); } catch {
+        try { await updateSharedPage(saveId); } catch (e) {
+          tellBroken('share.update', e, settlement?._seed);
           if (live.current) { setStale(true); setError(W.updateFailed); }
         }
       }
       usedTool('eyes', closing ? 'hide' : 'show', { part: 'rumour' });
     } catch (e) {
       usedTool('eyes', 'failed', { part: 'rumour' });
-      if (live.current) setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+      if (live.current) setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed, settlement?._seed));
     } finally {
       if (live.current) setLifting(false);
     }

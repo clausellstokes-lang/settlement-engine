@@ -983,7 +983,8 @@ during an incident.
 
 ## Where to look when it breaks
 
-- **Client-side errors**: browser console + Vercel function logs
+- **Client-side errors**: the staff page, "What's wrong" (a production build sends them to `log-client-error` of its own
+  `VITE_SUPABASE_URL`; `VITE_ERROR_REPORT_URL` overrides the address), then the browser console and the Vercel function logs
 - **Edge-function errors**: Supabase dashboard → Functions → Logs
 - **Database errors**: Supabase dashboard → Database → Logs
 - **Stripe webhook errors**: Stripe dashboard → Developers → Webhooks →

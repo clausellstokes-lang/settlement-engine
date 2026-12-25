@@ -83,10 +83,11 @@ export function tensionDescriptionShown(settlement, tension) {
   const imports = /** @type {{ resourceAnalysis?: { imports?: unknown } | null } | null | undefined} */ (settlement)?.resourceAnalysis?.imports;
   const good = criticalImportRow(/** @type {Parameters<typeof criticalImportRow>[0]} */ (imports), shortestGoodOf(settlement))?.good;
   if (!good || storesHold(settlement, good)) return withStop(pricedText(description, settlement));
+  if (goodIsShort(slashInProse(good), settlement) === false) return `There is talk that ${slashInProse(good)} will run short, and some have begun to put a little by.`; // it costs no more than usual, and nobody is marked short of it
   // the sentence names one good, so its words on the price are that good's: not said where it costs no more than usual
   return withStop(`A critical resource, ${slashInProse(good)}, ${pricedText(description, settlement, { dear: goodIsDear(slashInProse(good), settlement) }).slice(LEAD.length)}`);
 }
-import { goodIsDear, pricedText } from './priceLines.js'; // the prices asked, on the stored prices
+import { goodIsDear, goodIsShort, pricedText } from './priceLines.js'; // the prices asked, on the stored prices
 import { writtenFor } from './writtenWords.js';
 import { LEGITIMACY_HELD_TWINS, ruleIsAccepted } from '../../data/legitimacyHeld.js';
 import { shortestGoodOf } from './shortestGood.js';

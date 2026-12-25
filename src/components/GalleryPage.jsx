@@ -5,7 +5,7 @@
  * components handle the browsing list, dossier reader, comments, and reports.
  */
 
-import { lazy, Suspense, useState } from 'react';
+import { Suspense, useState } from 'react'; import { lazyAgain as lazy } from '../lib/lazyAgain.js';
 import { t as tr } from '../copy/index.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import GalleryCampaigns from './gallery/GalleryCampaigns.jsx';
@@ -150,7 +150,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
     return (
       <FeatureErrorBoundary
         label="GalleryPage.maker"
-        kind="react.render.gallery"
+        kind="gallery.maker"
         fallbackTitle={tr('errors.galleryCollection')}
         resetKeys={[routeMaker]}
       >
@@ -165,7 +165,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
     return (
       <FeatureErrorBoundary
         label="GalleryPage.hub"
-        kind="react.render.gallery"
+        kind="gallery.hub"
         fallbackTitle={tr('errors.galleryCollection')}
         resetKeys={[routeHub.facet, routeHub.value]}
       >
@@ -190,7 +190,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
       return (
         <FeatureErrorBoundary
           label="GalleryPage.campaignPlayer"
-          kind="react.render.gallery"
+          kind="gallery.campaign"
           fallbackTitle={tr('errors.galleryDossier')}
           resetKeys={[activeSlug]}
         >
@@ -203,7 +203,8 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
     return (
       <FeatureErrorBoundary
         label="GalleryPage.detail"
-        kind="react.render.gallery"
+        kind="dossier.shared"
+        seed={null}
         fallbackTitle={tr('errors.galleryDossier')}
         resetKeys={[activeSlug]}
       >
@@ -247,7 +248,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
             resetKey is the active tab so toggling tabs clears a stale error. */}
         <FeatureErrorBoundary
           label="GalleryPage.list"
-          kind="react.render.gallery"
+          kind="gallery.list"
           fallbackTitle={tr('errors.galleryView')}
           resetKeys={[tab]}
         >

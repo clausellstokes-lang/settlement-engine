@@ -4,13 +4,13 @@
  * while one changes tabs. "Refresh" raises the stamp and everything is asked for anew.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { readUsageReport } from '../../../lib/usageReports.js';
+import { callAdmin, readUsageReport } from '../../../lib/usageReports.js';
 
 /**
  * @typedef {import('../../../lib/usageReports.js').UsageChoice} UsageChoice
  * @typedef {import('../../../lib/usageReports.js').UsageAnswer} UsageAnswer
  * @typedef {{ loading: boolean, error: string|null, rows: UsageAnswer['rows'], before: UsageAnswer['before'], refreshedAt: string|null }} ReportState
- * @typedef {{ choice: UsageChoice, stamp: number, read: (report: string, choice: UsageChoice) => Promise<UsageAnswer> }} UsageValue
+ * @typedef {{ choice: UsageChoice, stamp: number, read: (report: string, choice: UsageChoice) => Promise<UsageAnswer>, answer: () => Promise<any> }} UsageValue
  */
 const UsageContext = createContext(/** @type {UsageValue|null} */ (null));
 const NO_ROWS = /** @type {UsageAnswer['rows']} */ ([]);
@@ -27,7 +27,15 @@ export function UsageProvider({ choice, stamp, children }) {
     asking.catch(() => { kept.current.delete(key); }); // a failed read is tried again the next time
     return asking;
   }, [stamp]);
-  const value = useMemo(() => ({ choice, stamp, read }), [choice, stamp, read]);
+  const asked = useRef(/** @type {{ stamp: number, asking: Promise<any> }|null} */ (null));
+  const answer = useCallback(() => {
+    if (asked.current?.stamp === stamp) return asked.current.asking;
+    const asking = callAdmin({ action: 'get_client_error_dashboard' });
+    asked.current = { stamp, asking };
+    asking.catch(() => { asked.current = null; });
+    return asking;
+  }, [stamp]);
+  const value = useMemo(() => ({ choice, stamp, read, answer }), [choice, stamp, read, answer]);
   return <UsageContext.Provider value={value}>{children}</UsageContext.Provider>;
 }
 
@@ -57,6 +65,12 @@ export function useAsked(key, ask) {
   }, [key]);
   if (held?.key !== key) return { loading: true, error: null, data: null };
   return { loading: false, error: held.error, data: held.data };
+}
+
+/** The errors' own answer (get_client_error_dashboard), asked for once for the line above the tabs and the table of "What's wrong". */
+export function useErrorAnswer() {
+  const { stamp, answer } = useUsage();
+  return useAsked(`errors ${stamp}`, answer);
 }
 
 /**

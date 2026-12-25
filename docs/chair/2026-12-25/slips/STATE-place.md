@@ -1,6 +1,6 @@
 # SLIPS PLACE: STATE
 
-Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e43b (the lists on top: ccb8a3b1) and joined with it again at dbfc1785, and for the second round at d64e82af. The list is place.md beside this file.
+Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e43b (the lists on top: ccb8a3b1) and joined with it again at dbfc1785, for the second round at d64e82af, and for the four points at a8a84699. The list is place.md beside this file.
 Numbers 16, 29, 31, 40 and 43 are lines of "What they say" and belong to another builder.
 
 ## What stands
@@ -13,6 +13,7 @@ Nearly every cure is at the print step: no recorded settlement moves, no draw mo
 4. The house of worship: `src/domain/display/churchWordCultures.js :: worshipHouseWords`; one door for the lines, the services, the constraint and the needs.
 5. One house or many: `src/domain/display/oneHouseOrMany.js`, `src/domain/summary/foodStoresWords.js`, `src/domain/display/defenseDisplay.js`.
 6. The corpus (`docs/content/RECEIPT_POOLS_DOSSIER_STATE.md`): lines that fitted no reading are said otherwise in their own place, each with its row in the generator's list of corrections.
+7. The four points: `src/data/historySaidOfToday.js`, `src/domain/display/{standsToday,moodOfPlace}.js` (the section "The four points").
 
 ## Every number of the list
 - 7 cured: the line says that people fear for the trade, as the tension does (`src/data/dailyLife/unspokenTopics.js`).
@@ -308,6 +309,164 @@ Not touched: the feast names of genesis.js, and the two names one institution ca
 Proof of the second round, on the joined copy at d64e82af: the named tests hold no red that is not red there too. `presumedThings.walker` and `presumptionClasses.walker` are
 red there and carry a few rows of this round (the reworded lines of points 3 and 7, the two offices' names); their registers are closed by the chair. Types 167, strict types 1113, lint, build and
 smoke are green; the dormancy fence is green and its number unmoved. The settlements of the list were forged and printed again, and every number still reads as its row says.
+
+## The four points
+Four classes, found through one place, each searched over every pool, size, people, land, crisis and age, and over what a settlement saved before prints. One sweep holds them:
+`tests/domain/coherence/fourPointsSweep.test.js`, births as the Forge button sends them, of every size, and with each crisis chosen. It is red in four places without the cures.
+Nothing stored moves and no draw moves; what a maker wrote is printed as written.
+
+L1. What the past left.
+- The class: a lasting effect says that an office, a council, a court, an archive, a force, a law or a guild of today came out of an event, and no other page has it.
+- Where it stood: the lasting effects of every kind of event (`historyData.js`), those of the events of the ground (`historyGenerator.js`), the small places' twins of both, the
+  same lines as they stood before the wording pass, the effects of a tension of today, the note on what an event left, which quotes its first effect (`legacyGenerator.js`), two of
+  that note's own endings, the few words a crisis that ended in play leaves (walls, a temple, a militia), the events the editing page offers, the sentence of character (rules on magic, a court's precedents), and one line of the History desk (rules written after an event).
+- How it is closed: `src/data/historySaidOfToday.js :: STANDING_EFFECTS` holds each such line with what it asks of the record and a habit of the people that no page can deny.
+  `src/domain/display/standsToday.js` answers from the settlement (a court that sits, a guild, an archive a service opens, a granary, guards, walls, a holy house, a debt), over what no maker
+  can hide. What no record can hold (an office of security, a regency council, a licence for spells) is never said. A new effect that names such a thing without a row is red
+  (`tests/domain/display/historyOfToday.test.js`). What the editing page offers is what the page would print, since a text once laid is the maker's own.
+- Left as they are: seizures and a parcel of land that "remain" unsettled by law. They claim no house and no force.
+
+L2. An event at its own moment.
+- The class: a past event's sentence tells the news before it, the years after it, or today, while its name and its years say when it was.
+- Where it stood: every telling of the Occupation (the years after it), the Migration (the quarrels after it), the Siege where no sentence tells the siege (the news of it) and the
+  Arcane Incident (the argument, and no incident); single tellings of the Uprising, the Tyranny, the Wild Magic, the Succession Crisis, the Debt Crisis and the Mandate ("the current
+  authority" of another day); a crash or a compact that counted a generation when none had passed; and the hooks that go on with an event long over. The older words of a saved settlement too.
+- How it is closed: `historySaidOfToday.js :: EVENTS_RETOLD` tells each at the event, `historyBesideItself.js :: HOOKS_TOLD_LATER` tells the hooks as past from the third year on.
+  All the other tellings were read against their names, years, effects and hooks, and stand. A tension of today keeps its own words for today.
+
+L3. One place, one side.
+- The class: two lines on what the ear, the eye or a stranger meets are drawn each alone, and one says loud, busy, clean, open or strange where the other says quiet, slow, foul, closed or ordinary.
+- Where it stood: the arrival scene within itself (its people against its law, its danger and its trades) and against Daily life's visitors, the sentence of character, the size of the
+  place, its live crisis, the crowd of Daily life's own warning to children, and seven lines of the desks that gave a mood as the reason for a fact.
+- How it is closed: `src/domain/display/moodOfPlace.js`. Each line that speaks of such a sense has its side. What a crisis, the law or a trade brings about stands; a line of colour gives way to
+  another of its own table, by no draw. Daily life reads the side of the arrival scene, and has one line without a side for a place where all others are on the wrong one.
+  Two topics Daily life said nobody speaks of, while the tension of the same kind is fought in the open, are said otherwise.
+- One-offs, by the search: a feast called quiet, or a vigil, in a loud place (it speaks of its own day); a person's own manner; the words a person says.
+
+L4. A faith divided today.
+- The class: the same as L1, for the faith: two congregations, a second observance, pilgrims who still come.
+- Where it stood: one lasting effect and its small place's twin, three lines of the arrival scene, two sentences of character, one line of the History desk (altars).
+- How it is closed: two congregations are said only where the record has more than one house of worship and a quarrel over the faith today; pilgrims and a repainted shrine only
+  where a holy house stands. A hook that speaks of a relic is a lead for the game master, not a claim of the page, and stands.
+
+New sentences, letter for letter, with where they stand (a full stop is added where the page adds one):
+136. (what the past left: always) "People here like it settled early who will lead next"
+137. (what the past left: always) "People here still ask what others are paid before they agree a wage"
+138. (what the past left: always) "Richer families and poorer ones here still keep apart"
+139. (what the past left: where the record has no two congregations) "Some families here still know which side the others took"
+140. (what the past left: always) "People here still think twice before they argue about religion with a stranger"
+141. (what the past left: where the record has no guild) "People in the trades here still ask a newcomer who taught them"
+142. (what the past left: where the record has no guild) "People in the trades here are still slow to trust one another's word"
+143. (what the past left: where the record has no granary) "Households that can still put grain by against a lean year"
+144. (what the past left: where the record has no fixed prices) "When something runs short here, people are quick to ask who is hoarding it"
+145. (what the past left: always) "Many people here still bar their doors at night"
+146. (what the past left: always) "Some people here would still rather deal with a thief themselves"
+147. (what the past left: always) "Some people here are still uneasy around magic"
+148. Withdrawn: the place of the disputed spell keeps the words lane/slips-defence gave it.
+149. (what the past left: always) "The old and the young here still like to do things their own way"
+150. (what the past left: always) "Older people here still ask the young what they think before they change anything"
+151. (what the past left: always) "People here still like to see the accounts of anyone who handles public money"
+152. (what the past left: always) "People here are still wary of borrowing from outsiders"
+153. (what the past left: always) "Some people here still wonder who informed on whom"
+154. (what the past left: where the record has no archive) "Some families here are still known by what they were accused of then"
+155. (what the past left: where the record has no court) "Both sides still keep their papers for the land"
+156. (what the past left: always) "People here still ask where a newcomer comes from before they sell them a house"
+157. (what the past left: always) "The families of the claimants still do not quite trust one another"
+158. (what the past left: always) "The families who ran the place in those years still expect to be asked"
+159. (what the past left: always) "Before a spell is cast, people here still want to know who will answer for it"
+160. (what the past left: always) "The quarrymen's families are still listened to when anything is built here"
+161. (what the past left: always) "Farmers here still quote its prices when they argue over grain"
+162. (what the past left: always) "The families who signed it still expect to be asked first when there is grain to sell"
+163. (a past event; {...} stands for the words the birth put there) "An outside force took the settlement and held it, and some people here helped it while others fought it"
+164. (a past event; {...} stands for the words the birth put there) "The settlement was held by an outside power, and some people here worked with it while others resisted"
+165. (a past event; {...} stands for the words the birth put there) "Occupiers held the settlement for a time, and the people who helped them lived beside the people who fought them"
+166. (a past event; {...} stands for the words the birth put there) "Other occupiers held the settlement for a time, and the people who helped them lived beside the people who fought them"
+167. (a past event; {...} stands for the words the birth put there) "Newcomers arrived in numbers, and they and {...} fell into quarrels over small things"
+168. (a past event; {...} stands for the words the birth put there) "Many newcomers settled here, and they and {...} disliked each other, though it did not come to blows"
+169. (a past event; {...} stands for the words the birth put there) "Newcomers came to live here, and there was steady friction with {...}, though it was rarely violent"
+170. (a past event; {...} stands for the words the birth put there) "An enemy laid siege to the settlement, and people here argued about what to do"
+171. (a past event; {...} stands for the words the birth put there) "An enemy laid siege to the settlement, and people could not agree whether to fight or make terms"
+172. (a past event; {...} stands for the words the birth put there) "An enemy laid siege to the settlement, and people quarrelled over how to meet it"
+173. (a past event; {...} stands for the words the birth put there) "A spell cast here did harm, and people were divided over the place of magic and the rules for it"
+174. (a past event; {...} stands for the words the birth put there) "After a spell cast here did harm, how much magic should be allowed became the great argument, and neighbours took sides"
+175. (a past event; {...} stands for the words the birth put there) "A spell cast here did harm, and neighbours fell out over magic and where its limits should be"
+176. (a past event; {...} stands for the words the birth put there) "The common people rose against their rulers over {...}, and the matter has never been fully settled"
+177. (a past event; {...} stands for the words the birth put there) "A revolt over {...} set the common people against the ruling powers, and the two have not trusted each other since"
+178. (a past event; {...} stands for the words the birth put there) "One person took power by {...} and did as they pleased, and the {...} has been careful about its rulers since"
+179. (a past event; {...} stands for the words the birth put there) "Magic broke loose over {...} and the people who lived there, and there are still traces of it"
+180. (a past event; {...} stands for the words the birth put there) "Rivals fought over who should take over from a leader in poor health"
+181. (a past event; {...} stands for the words the birth put there) "The ruler of the time was ageing or ill, and several people fought over who should come next"
+182. (a past event; {...} stands for the words the birth put there) "When the ruler fell ill, more than one person claimed the right to come next"
+183. (a past event; {...} stands for the words the birth put there) "The settlement owed a heavy debt to an outside power, which came to collect it"
+184. (a past event; {...} stands for the words the birth put there) "People openly questioned the right of those then in charge to rule, and could not agree on who had a better one"
+185. (the note on what an event left, where magic is no force) "people here still keep some of the habits of that time."
+186. (the sentence of character) "Outsiders see one side of this place. The people who live here know a good deal more about it"
+187. (the sentence of character) "Ask about magic here and you will get a long answer, most of it about the {event}"
+188. (the sentence of character) "The {event} split the faith here for a time, and its house of worship came through it"
+189. (the sentence of character) "People will still tell you which of them were quarrelled over in the {event}"
+190. (the sentence of character) "People here like to settle a quarrel the way the last one was settled"
+191. (the hook of an event some years past) "a reformer was found hanged in their own house, and their papers have never been found"
+192. (the hook of an event some years past) "a merchant paid both the reformers and the people trying to stop them"
+193. (the hook of an event some years past) "the reformist leader was blackmailed into silence"
+194. (the hook of an event some years past) "the miracles on one side were staged, and whoever paid for them was never named"
+195. (the hook of an event some years past) "someone sabotaged both guilds to upset the market for a third party"
+196. (the hook of an event some years past) "the threat was exaggerated by someone who profited from wartime contracts"
+197. (the hook of an event some years past) "the war party hid a way to talk to the enemy"
+198. (the hook of an event some years past) "the enemy had an agent inside the settlement, who was never found"
+199. (the hook of an event some years past) "a store of the scarce goods was kept off the market on purpose"
+200. (the hook of an event some years past) "the goods could be had elsewhere, and someone kept it quiet"
+201. (the hook of an event some years past) "the crime wave was coordinated by someone who needed a pretext"
+202. (the hook of an event some years past) "the vigilantes punished innocent people on bad information"
+203. (the hook of an event some years past) "the investigator who uncovered the corruption received a death threat, and never learned who sent it"
+204. (the hook of an event some years past) "the corruption went higher than anyone suspected, and the people who tried to expose it were used"
+205. (the hook of an event some years past) "a creditor's agent once came here to find out what there was to seize"
+206. (the hook of an event some years past) "the debt was obtained through fraud, and nobody could prove it at the time"
+207. (the hook of an event some years past) "one of the loudest voices warning about infiltration was an agent"
+208. (the hook of an event some years past) "something of value was found on the disputed land, which is why the claim was suddenly pressed"
+209. (the hook of an event some years past) "whatever the newcomers fled from sent agents after them"
+210. (the hook of an event some years past) "newcomers kept having accidents, and it was all put down to chance"
+211. (the hook of an event some years past) "an old family stirred up trouble to drive out a newcomer who knew something"
+212. (the hook of an event some years past) "one claimant faked proof of a mandate"
+213. (the hook of an event some years past) "an outside power did well while nobody was firmly in charge, and made sure that it stayed so"
+214. (the hook of an event some years past) "those in power paid people to speak for them at the gatherings, because no one would do it for free"
+215. (the hook of an event some years past) "a third party kept the question open on purpose, because an unsettled claim is easier to bargain with"
+216. (the hook of an event some years past) "the relief meant for the newcomers was skimmed, and the shortfall was blamed on the newcomers"
+217. (the hook of an event some years past) "an old family bought the properties the departed left behind, before anyone could return to claim them"
+218. (the hook of an event some years past) "the dispute was kept alive by someone who profited from the uncertainty on both sides"
+219. (the hook of an event some years past) "a contract clause that could have ended the dispute was deliberately misfiled"
+220. (the hook of an event some years past) "the partner settlement applied pressure through a debt no one here wants to acknowledge"
+221. (the arrival scene) "People argue in the open, loudly, and seem to enjoy it."
+222. (the arrival scene) "Nobody is hammering today."
+223. (the arrival scene) "People live in {settlement} and work and argue and sleep."
+224. (the arrival scene) "Someone points out two houses whose families once fell out over the faith."
+225. (the arrival scene) "The sign of another observance still shows through the paint on an old door."
+226. (Daily life, what outsiders notice) "A visitor needs a day or two here to learn who is who."
+227. (Daily life, what is not spoken of) "Strangers are not told how bad things have become between the people and those in charge."
+228. (Daily life, what is not spoken of) "Whether a household is for the people or for those in charge is not something to ask here."
+229. (the corpus) "The watch at {settlement} does its rounds and has little to report."
+230. (the corpus) "The market at {settlement} is full, and most of what is on sale was grown nearby."
+231. (the corpus) "The stalls that live off the roads stand empty, so market days end early."
+232. (the corpus) "You find that many houses in {settlement} are short of a pair of hands, because so many people are away with the army."
+233. (the corpus) "The trades in {settlement} argue and still deliver; nobody here takes the quarrel for a real threat."
+234. (the corpus) "The faithful in {settlement} tell the faith's own account of {event}."
+235. (the corpus) "People in {settlement} are still careful in ways they learned from {event}, and can seldom say why."
+236. (what a crisis that ended in play left, for "damaged walls") "houses still under repair"
+237. (what a crisis that ended in play left, for "broken defenses") "doors still barred at night"
+238. (what a crisis that ended in play left, for "temple debt") "prayers still argued over"
+239. (what a crisis that ended in play left, for "militia burden") "nights still spent on watch"
+240. (what a crisis that ended in play left, for "guard corruption") "bribes still talked about"
+241. (what a crisis that ended in play left, for "security overreach") "arrests still remembered"
+
+Tests whose ground was changed on purpose: `historyShown.test.js` and `historyBesideItself.test.js` hold the Migration as it is told now.
+
+What moves in the registers the chair keeps, by name: `presumedThings.walker`, new rows for `src/data/historySaidOfToday.js` (the occupation, the two quarters: mostly the old lines it looks
+up), `historyBesideItself.js` (the hooks told as past, the house of worship) and `moodOfPlace.js` (a shrine); `presumptionClasses.walker`, one line each of `historySaidOfToday.js` and
+`moodOfPlace.js` and one matcher; `stablePickIds.walker`, the two lines on the uprising in `unspokenTopics.js`; `sovereigntyLightingContract.walker` counts the new test files. Each of the
+four is red on the joined copy too.
+
+Proof of the four points, on the joined copy at a8a84699: the named tests hold no red that is not red there too. Types 167, strict types 1113, lint, build and smoke are green;
+the dormancy fence is green and its number unmoved; no golden was recorded again. `vite.config.js` has two names more beside `churchLinesElsewhere.js`, so that the new readers load late.
+To run it again: `npx vitest run tests/domain/coherence/fourPointsSweep.test.js tests/domain/display/historyOfToday.test.js tests/domain/display/moodOfPlace.test.js` (half a minute).
 
 ## What is next
 Nothing is open on this lane.

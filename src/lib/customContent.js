@@ -8,18 +8,11 @@
  */
 
 import { isConfigured } from './supabase.js';
+import { loadOnce } from './loadOnce.js';
 
 export { EMPTY_CUSTOM_CONTENT } from './customContentEmpty.js';
 
-/** @type {Promise<typeof import('./customContentServiceRuntime.js')>|null} */
-let runtimePromise = null;
-
-function loadRuntime() {
-  if (!runtimePromise) {
-    runtimePromise = import('./customContentServiceRuntime.js');
-  }
-  return runtimePromise;
-}
+const loadRuntime = loadOnce(() => import('./customContentServiceRuntime.js'));
 
 /**
  * @param {string} method

@@ -16,11 +16,10 @@
  */
 
 import {
-  lazy,
   Suspense,
   useEffect,
   useMemo,
-} from 'react';
+} from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { useStore } from '../../store/index.js';
 import { npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
 import { nameTakenLine } from '../edit/personNameRefusal.js'; // CUT-3: the one wording of a refused name

@@ -7,6 +7,7 @@ import { saves } from '../../lib/saves.js';
 import { writeShareVeil } from '../../domain/display/galleryVeil.js';
 import { closeCardEyes } from '../editKit/editKitState.js';
 import { renameSaveCheck, writingsOf } from './renameHides.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 
 /**
  * A FIELD HIDE (the chair's ruling on S1) is carried as a hide of its whole card, so the card is closed at its new addresses (it hides
@@ -35,7 +36,8 @@ export async function carryHides(get, saveId, due) {
     // THE RECORD HAS LANDED: the cards stand at these addresses now, so nothing this carry closed is asked open again
     await closeCardEyes(saveId, check.close, late,
       { takeBack: false, onAnswer: (answer) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer }); } });
-  } catch {
+  } catch (error) {
+    tellBroken('share.hides', error, due.steps?.at(-1)?.town?.settlement?._seed);
     return false;
   }
   return true;

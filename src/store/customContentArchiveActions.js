@@ -9,17 +9,10 @@
  */
 
 import { customContentService } from '../lib/customContent.js';
+import { loadOnce } from '../lib/loadOnce.js';
 
 const MIGRATED_FLAG_PREFIX = 'sf_custom_content_migrated:';
-/** @type {Promise<typeof import('../lib/customContentCutover.js')>|null} */
-let cutoverPolicyPromise = null;
-
-function loadCutoverPolicy() {
-  if (!cutoverPolicyPromise) {
-    cutoverPolicyPromise = import('../lib/customContentCutover.js');
-  }
-  return cutoverPolicyPromise;
-}
+const loadCutoverPolicy = loadOnce(() => import('../lib/customContentCutover.js'));
 
 /** @param {string} ownerId */
 function migrationFlag(ownerId) {

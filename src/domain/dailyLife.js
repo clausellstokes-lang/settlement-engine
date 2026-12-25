@@ -51,7 +51,7 @@ import { CHILD_WARNINGS, CHILD_WARNINGS_DOES } from '../data/dailyLife/childWarn
 import { COMMONER_RESENTMENTS_DM, COMMONER_RESENTMENTS_DM_DOES } from '../data/dailyLife/commonerResentmentsDm.js';
 import { COMMONER_RESENTMENTS, COMMONER_RESENTMENTS_DOES } from '../data/dailyLife/commonerResentments.js';
 import { FOOD_CULTURE, FOOD_CULTURE_DOES } from '../data/dailyLife/foodCulture.js';
-import { OUTSIDER_IMPRESSIONS, OUTSIDER_IMPRESSIONS_DOES } from '../data/dailyLife/outsiderImpressions.js';
+import { OUTSIDER_IMPRESSIONS, OUTSIDER_IMPRESSIONS_DOES } from '../data/dailyLife/outsiderImpressions.js'; import { linesOnItsSide } from './display/moodOfPlace.js';
 import { UNSPOKEN_TOPICS, UNSPOKEN_TOPICS_DOES } from '../data/dailyLife/unspokenTopics.js';
 import { RECENT_CHANGES, RECENT_CHANGES_DOES } from '../data/dailyLife/recentChanges.js';
 import { filterDeclared } from './facts/drawDeclared.js';
@@ -120,6 +120,7 @@ import { pickRendezvous } from '../kernel/proseHash.js'; import { pickKeyOf } fr
  * @property {CapacityState} capacities
  * @property {CausalState} causal
  * @property {{recentDisruption?: HistoryBeatLike|null, unresolvedWound?: HistoryBeatLike|null}} history
+ * @property {string} [heard] what the slots derived so far say, for the side they are on (`display/moodOfPlace.js`)
  * @property {Set<string>} [stated] the conditions the slots derived so far have STATED (D4C-1; `composePublic`)
  */
 
@@ -762,7 +763,7 @@ function outsiderParts(s, ctx, stated) {
   const facts = factsFor(s);
   const house = houseFinder(s);
   /** @param {keyof typeof OUTSIDER_IMPRESSIONS} branch @returns {ReadonlyArray<{ id: string, text: string }>} the branch's admitted lines */
-  const admitted = (branch) => filterDeclared(OUTSIDER_IMPRESSIONS[branch], { facts, poolId: `dailyLife.outsider_impressions.${branch}`, surface: 'dailyLife' });
+  const admitted = (branch) => linesOnItsSide(filterDeclared(OUTSIDER_IMPRESSIONS[branch], { facts, poolId: `dailyLife.outsider_impressions.${branch}`, surface: 'dailyLife' }), branch, /** @type {never} */ (s), ctx.heard); // the side the arrival scene and the other slots are on
   /** @param {keyof typeof OUTSIDER_IMPRESSIONS} branch @param {ReadonlyArray<{ id: string, text: string }>} lines @returns {OutsiderPart} */
   const say = (branch, lines) => {
     /** @type {SlotReference[]} */
@@ -1071,6 +1072,7 @@ function composePublic(settlement, ctx) {
   /** @type {Record<string, DailyLifeSlot>} */
   const derived = {};
   for (const key of DAILY_LIFE_SLOTS) if (key !== 'outsider_impressions') derived[key] = DERIVERS[key](settlement, ctx);
+  ctx.heard = DAILY_LIFE_SLOTS.map((key) => derived[key]?.text ?? '').join(' ');
   derived.outsider_impressions = DERIVERS.outsider_impressions(settlement, ctx);
   /** @type {Record<string, DailyLifeSlot>} */
   const slots = {};

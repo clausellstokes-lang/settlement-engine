@@ -1229,7 +1229,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "minor"
           ],
-          "text": "The trades in {settlement} argue loudly and still deliver; nobody here takes the shouting for a real threat.",
+          "text": "The trades in {settlement} argue and still deliver; nobody here takes the quarrel for a real threat.",
           "slots": [
             "settlement"
           ],
@@ -3069,7 +3069,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "tier: >= village"
           ],
-          "text": "The watch at {settlement} does its rounds and has little to report, because the streets are quiet.",
+          "text": "The watch at {settlement} does its rounds and has little to report.",
           "slots": [
             "settlement"
           ],
@@ -3478,7 +3478,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "no crisis: hunger",
             "crisis: any"
           ],
-          "text": "The market at {settlement} is full and unhurried, and most of what is on sale was grown nearby.",
+          "text": "The market at {settlement} is full, and most of what is on sale was grown nearby.",
           "slots": [
             "settlement"
           ],
@@ -7383,7 +7383,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "At {settlement}'s altars they tell the faith's own account of {event}.",
+          "text": "The faithful in {settlement} tell the faith's own account of {event}.",
           "slots": [
             "settlement",
             "event"
@@ -7446,7 +7446,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           "marks": [
             "anchored"
           ],
-          "text": "{settlement} still keeps rules written after {event}, and they read as if whoever wrote them had been there.",
+          "text": "People in {settlement} are still careful in ways they learned from {event}, and can seldom say why.",
           "slots": [
             "settlement",
             "event"

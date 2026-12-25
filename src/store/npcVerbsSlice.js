@@ -24,12 +24,10 @@
  * @see src/store/operationRegistry.js — assignNpc / killNpc / pardonNpc / undoLastNpcVerb
  */
 
-/** @type {Promise<any>|null} */
-let _bodyPromise = null;
-function loadNpcVerbs() {
-  if (!_bodyPromise) _bodyPromise = import('./npcVerbsBody.js');
-  return _bodyPromise;
-}
+import { loadOnce } from '../lib/loadOnce.js';
+
+/** @type {() => Promise<any>} */
+const loadNpcVerbs = loadOnce(() => import('./npcVerbsBody.js'));
 
 /** The refusal a guarded verb returns, shaped like every other verb result. */
 const ADVANCE_REFUSAL = Object.freeze({

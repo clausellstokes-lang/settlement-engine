@@ -4,6 +4,6 @@
  * CREATE) finds it already open and draws at once, with no "Opening the settlement…" between the two. The chunk stays out of first paint
  * (tests/build/vendorPdfLazy.test.js).
  */
-import { lazy } from 'react';
+import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 
 export const OutputContainer = lazy(() => import('../OutputContainer.jsx'));

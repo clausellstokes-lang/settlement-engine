@@ -86,16 +86,18 @@ describe('(a) red first, by name: no shortage line where the page prints Secure'
 
 describe('(b) the controls: a printed "Pressured" keeps its shortage line (R24a (a))', () => {
   // RE-KEYED 2026-12-25: V dp-metropolis-57 -> -7, why: 57 is not Pressured now (the same harvests); the lowest of its family that is and says so
-  it('V dp-metropolis-7 prints Pressured, and its fare still says people go short', () => {
-    const s = birth('dp-metropolis-7', 'V');
+  // RE-KEYED 2026-12-25: -7 -> -70, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest of its family that is Pressured and says so
+  it('V dp-metropolis-70 prints Pressured, and its fare still says people go short', () => {
+    const s = birth('dp-metropolis-70', 'V');
     expect(atomHolds('food: = pressured', factsOf(s))).toBe(true);
     expect(shortageSaid(s).some((w) => w.startsWith('food_culture.'))).toBe(true);
   }, 120000);
   // RE-KEYED 2026-12-25: dm24-hamlet-1 -> V dp-hamlet-78 (the same config), why: its production reads adequate now (ea2fd379b6, befb22eda6), so its fare is not short, nor is one of dm24-hamlet-0 to -199;
   // the lowest V hamlet of 400 that prints Pressured over a strained production
-  it('a hamlet of the visitor\'s config, V dp-hamlet-78 (was the twin of dm24-hamlet-1), prints Pressured, and keeps it', () => {
-    const s = birth('dp-hamlet-78', 'V');
-    expect(s.name).toBe('Navako');
+  // RE-KEYED 2026-12-25: -78 -> -603, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest V hamlet that is Pressured and says so
+  it('a hamlet of the visitor\'s config, V dp-hamlet-603 (was the twin of dm24-hamlet-1), prints Pressured, and keeps it', () => {
+    const s = birth('dp-hamlet-603', 'V');
+    expect(s.name).toBe('Haugkam');
     expect(atomHolds('food: = pressured', factsOf(s))).toBe(true);
     expect(shortageSaid(s).some((w) => w.startsWith('food_culture.'))).toBe(true);
   }, 120000);
@@ -108,15 +110,16 @@ describe('(c) the bound (R24d): the printed band bounds the fare, production pla
     ['dp-town-36', 'deficit', 'collapsed', 'critical'],
     ['dp-city-81', 'deficit', 'adequate', 'strained'],
     ['dp-village-52', 'famine', 'strained', 'critical'],
-    ['dp-village-5', 'pressured', 'surplus', 'adequate'],
-    ['dp-metropolis-32', 'pressured', 'critical', 'strained'],
+    // RE-KEYED 2026-12-25: dp-village-5 -> -44, dp-metropolis-32 -> V dp-city-55, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest C village of the cell, and the one place of the cell in the two families
+    ['dp-village-44', 'pressured', 'surplus', 'adequate'],
+    ['V dp-city-55', 'pressured', 'critical', 'strained'],
     // RE-KEYED 2026-12-25: dp-thorp-2 -> dp-village-0, why: a place with much over reads the surplus fare since 7277e8227d (Daily life agrees with the pages beside it), and every thorp has; the lowest of C that does not
     ['dp-village-0', 'secure', 'adequate', 'adequate'], // inside its bound: unchanged
     ['dp-village-51', 'famine', 'adequate', 'critical'], // THE MIRROR (R24d): held at A2 ('adequate'), now inside its bound
   ]);
   for (const [seed, printed, production, branch] of CELLS) {
-    it(`C ${seed}: printed ${printed} over production ${production} reads the ${branch} fare`, () => {
-      const s = birth(seed, 'C');
+    it(`${seed.startsWith('V ') ? '' : 'C '}${seed}: printed ${printed} over production ${production} reads the ${branch} fare`, () => {
+      const s = seed.startsWith('V ') ? birth(seed.slice(2), 'V') : birth(seed, 'C');
       expect(atomHolds(`food: = ${printed}`, factsOf(s)), seed).toBe(true);
       expect(fareBranch(s), seed).toBe(branch);
     }, 120000);
@@ -129,7 +132,8 @@ describe('(d) G6 #8: under a printed "Pressured" no fare line says nobody goes h
   // point 4 (d)): V dp-village-31 printed Pressured; the kinds term (5 points of gap a missing kind) now prints it
   // Import-Dependent, the next band below, and its fare holds no "nobody goes short" line there either.
   // RE-KEYED 2026-12-25: C dp-city-73 -> -5, why: 73 is not Pressured now; the lowest of its family that is, over an adequate production
-  for (const [corpus, seed, band] of [['C', 'dp-city-5', 'pressured'], ['V', 'dp-hamlet-144', 'pressured'], ['V', 'dp-village-31', 'importDependent']]) {
+  // RE-KEYED 2026-12-25: C dp-city-5 -> -10, V dp-hamlet-144 -> -116, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the lowest of each family that is Pressured over an adequate fare
+  for (const [corpus, seed, band] of [['C', 'dp-city-10', 'pressured'], ['V', 'dp-hamlet-116', 'pressured'], ['V', 'dp-village-31', 'importDependent']]) {
     it(`${corpus} ${seed}`, () => {
       const s = birth(seed, /** @type {any} */ (corpus));
       expect(atomHolds(`food: = ${band}`, factsOf(s))).toBe(true);
@@ -149,7 +153,8 @@ describe('(e) CURE-118 (3): every line of the "nobody goes short" claim refuses 
   it('every line of the claim excludes `food: = pressured`', () => {
     for (const id of CLAIM) expect(FOOD_CULTURE.adequate.find((l) => l.id === id)?.excludes, id).toContain('food: = pressured');
   });
-  for (const i of [26, 51]) {
+  // RE-KEYED 2026-12-25: soak1k-26 and -51 -> -0 and -9, why: a gap of five parts in a hundred of the need or less is no gap now (facts/foodGap.js); the two lowest that print Pressured over an adequate fare
+  for (const i of [0, 9]) {
     it(`soak1k-${i}`, async () => {
       await ensureLaws();
       const s = soakBirth(i).settlement;

@@ -57,7 +57,7 @@ test('the quarrel over a named good speaks of that good\'s price alone', () => {
   const town = { name: 'Mirefield', tier: 'town', resourceAnalysis: { imports: { critical: ['iron ore'], reasons: { 'iron ore': 'Required by Blacksmith but not available locally' } } } };
   const said = (wares) => tensionDescriptionShown(pricedTown(town, { wares }), { type: 'resource_scarcity', description: SCARCITY_STORED_LIVE });
   expect(said({ iron_ore: 'double' })).toMatch(/^A critical resource, iron ore, .*price/);
-  expect(said({ bread: 'double' })).toMatch(/^A critical resource, iron ore, /);
+  expect(said({ bread: 'double' })).toMatch(/^There is talk that iron ore will run short, /); // 2026-12-25: iron ore costs no more than usual there and nobody is short of it (wantingLines.js)
   expect(said({ bread: 'double' })).toBe(said({}));
 });
 
