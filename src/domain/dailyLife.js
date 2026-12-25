@@ -1072,7 +1072,7 @@ function composePublic(settlement, ctx) {
   /** @type {Record<string, DailyLifeSlot>} */
   const derived = {};
   for (const key of DAILY_LIFE_SLOTS) if (key !== 'outsider_impressions') derived[key] = DERIVERS[key](settlement, ctx);
-  ctx.heard = Object.values(derived).map((d) => d?.text ?? '').join(' ');
+  ctx.heard = DAILY_LIFE_SLOTS.map((key) => derived[key]?.text ?? '').join(' ');
   derived.outsider_impressions = DERIVERS.outsider_impressions(settlement, ctx);
   /** @type {Record<string, DailyLifeSlot>} */
   const slots = {};

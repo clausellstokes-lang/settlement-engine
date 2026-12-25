@@ -12,6 +12,7 @@
  * owes) holds only in that direction, so no reader of the type is told the wrong end.
  */
 import { STRESS_ECONOMIC_EFFECTS, pairSharesTrade } from '../../data/npcData.js';
+import { yearsBetween } from '../../data/people/workOf.js';
 import { TIE_WIDENS } from '../../data/people/widenedTieLines.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { pairOfOneHouse } from '../../domain/facts/pairPlace.js';
@@ -53,10 +54,11 @@ export const WIDENED_TIE_FACTS = Object.freeze({
       && (powerOf(a) > powerOf(b) ? standsAsPatron(a, b) : standsAsPatron(b, a)),
     leads: (/** @type {Card} */ a, /** @type {Card} */ b) => powerOf(a) > powerOf(b),
   }),
-  // K2, "Trusted Counsel" (its stored key stays): one of the two holds a better open place in a power than the other, and is named first
+  // K2, "Trusted Counsel" (its stored key stays): one of the two holds a better open place in a power than the other. The older of them
+  // gives the counsel and is named first (R1 TIES; `domain/people/linesThatFit.js` says a stored one so too); of two of an age, the better placed
   elder_counsel: Object.freeze({
     holds: (/** @type {Card} */ a, /** @type {Card} */ b) => bestPlaceOf(a) !== bestPlaceOf(b),
-    leads: (/** @type {Card} */ a, /** @type {Card} */ b) => bestPlaceOf(a) < bestPlaceOf(b),
+    leads: (/** @type {Card} */ a, /** @type {Card} */ b) => { const by = yearsBetween(a, b); return by ? by > 0 : bestPlaceOf(a) < bestPlaceOf(b); },
   }),
   // K3: they share a trade (the store's own rule, `npcData.js :: pairSharesTrade`); written as drawn
   shared_calling: Object.freeze({

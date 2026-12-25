@@ -60,7 +60,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-4)
   ['r2r-hamlet-1', "Isidor Miroslavov has hired away Egor Tverdislavov's best assistant."], // the draw is not moved: the same index's tension
   // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): the lowest r2r-hamlet that prints it now (was r2r-hamlet-1, the same two)
-  ['r2r-hamlet-3', 'Dietmar and Egilbert Sigimars will both put a plan before the next council session, which can take only one.'], // likewise
+  // RE-AIMED 2026-12-25 (R1 TIES: a plan goes before the council from those who sit in it): the same tie at the same index, its second saying
+  ['r2r-hamlet-3', 'Dietmar and Egilbert Sigimars will both ask for the same thing this season, and only one of them can have it.'], // likewise
 ]);
 
 /** @type {Record<string, string>} */

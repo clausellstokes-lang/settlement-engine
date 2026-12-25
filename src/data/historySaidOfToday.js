@@ -13,7 +13,7 @@
  * Pure data. Imports nothing. The wording is the owner's to veto.
  */
 
-/** What a line may ask of the record. @typedef {'court' | 'guild' | 'archive' | 'granary' | 'fixed prices' | 'two congregations' | 'mage' | 'guard' | 'debt'} Standing */
+/** What a line may ask of the record. @typedef {'court' | 'guild' | 'archive' | 'granary' | 'fixed prices' | 'two congregations' | 'guard' | 'debt' | 'walls' | 'holy place'} Standing */
 /** @typedef {Readonly<{ said: ReadonlyArray<string>, before: ReadonlyArray<string>, asks: Standing | null, habit: string }>} StandingEffect */
 
 /**
@@ -38,7 +38,7 @@ export const STANDING_EFFECTS = Object.freeze([
   row(['An expanded watch and a night curfew survive from the crackdown'], null, 'Many people here still bar their doors at night'),
   row(['Some of the vigilante bands are still active'], null, 'Some people here would still rather deal with a thief themselves', ['Vigilante bands never fully disbanded and still operate quietly']),
   row(['Spellcasting now requires a licence from the local authority'], null, 'Some people here are still uneasy around magic'),
-  row(['The place where the disputed spell was cast is still closed off and warded'], 'mage', 'People still keep away from the place where the disputed spell was cast', ['The site of the disputed working remains cordoned and warded']),
+  row(['The site of the disputed working remains cordoned and warded'], null, 'The place where the disputed spell was cast is still closed off'),
   row(['Offices in the hall are now split between the old guard and the young', 'The old families and the young still quarrel over who speaks for the place'], null, 'The old and the young here still like to do things their own way', ['Council seats now formally split between the old guard and the young']),
   row(['The young won an assembly that still has to be consulted'], null, 'Older people here still ask the young what they think before they change anything', ['A youth assembly won a permanent advisory voice in the aftermath']),
   row(['An oversight office was established to audit officials afterwards', 'Since then, whoever handles the common purse has had to show the accounts to the heads of the families'], null, 'People here still like to see the accounts of anyone who handles public money'),
@@ -56,6 +56,22 @@ export const STANDING_EFFECTS = Object.freeze([
   row(['Some of its rules on the price of grain are still in force'], null, 'Farmers here still quote its prices when they argue over grain', ['Grain price regulation persists in modified form']),
   row(['The families who signed it still have first call on the grain sales'], null, 'The families who signed it still expect to be asked first when there is grain to sell', ["Compact signatories' families still hold first call on the grain sales"]),
 ]);
+
+/**
+ * What a crisis that ended in play is said to have left (`worldPulse/stressorAftermath.js`: a few words each, in the event's list and in its
+ * sentence): the ones that name walls, a temple or a force, with what they ask of the record and the words for a place without.
+ * @type {ReadonlyArray<readonly [string, Standing | null, string]>}
+ */
+export const RESIDUES = Object.freeze([
+  ['damaged walls', 'walls', 'houses still under repair'],
+  ['broken defenses', null, 'doors still barred at night'],
+  ['temple debt', 'holy place', 'prayers still argued over'],
+  ['militia burden', 'guard', 'nights still spent on watch'],
+  ['guard corruption', 'guard', 'bribes still talked about'],
+  ['security overreach', null, 'arrests still remembered'],
+]);
+/** The sentence that holds them. */
+export const RESIDUE_SENTENCE = / gripped the settlement not long ago and has passed into memory, and (?=.+ linger\.?$)/;
 
 /** A telling as its writer stored it, whole but for a stop @param {string} source @returns {RegExp} */
 const whole = (source) => new RegExp(`^${source}(?=\\.?$)`);

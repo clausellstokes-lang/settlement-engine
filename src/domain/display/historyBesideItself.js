@@ -10,7 +10,7 @@
  *
  * @enforced-by tests/domain/display/historyBesideItself.test.js, tests/domain/display/historyOfToday.test.js
  */
-import { EVENTS_RETOLD, FOR_A_GENERATION, STANDING_EFFECTS } from '../../data/historySaidOfToday.js';
+import { EVENTS_RETOLD, FOR_A_GENERATION, RESIDUES, RESIDUE_SENTENCE, STANDING_EFFECTS } from '../../data/historySaidOfToday.js';
 /** @typedef {{ name?: unknown, type?: unknown, templateType?: unknown, yearsAgo?: unknown, lastingEffects?: unknown }} EventRow */
 /** @typedef {{ age?: unknown, historicalEvents?: unknown, founding?: unknown }} HistoryRow */
 
@@ -68,6 +68,8 @@ const STANDING = new Map(STANDING_EFFECTS.flatMap((row) => [...row.said, ...row.
 export function effectBeside(line, event, holds = () => false) {
   // slip 52: the event says that its outcome decides who holds the iron
   if (line === 'The papers still do not agree on who holds the rights to the iron' || line === 'Iron production rights still legally contested in some records') return 'Some old papers still name the losing side as the owner of the iron';
+  const residue = RESIDUES.find(([words]) => words === line);
+  if (residue) return residue[1] && holds(residue[1]) ? line : residue[2];
   const standing = STANDING.get(asWritten(line));
   if (standing) {
     const twin = standing.said.indexOf(asWritten(line)) > 0;
@@ -82,9 +84,10 @@ const GENERATION_YEARS = 25;
 
 /**
  * A past event's sentence, told at the event: its name and its years say when it was, so the sentence says what happened then.
- * @param {string} line @param {EventRow} event @returns {string}
+ * @param {string} line @param {EventRow} event @param {Parameters<typeof effectBeside>[2]} [holds] @returns {string}
  */
-export function eventAtItsMoment(line, event) {
+export function eventAtItsMoment(line, event, holds = () => false) {
+  if (RESIDUE_SENTENCE.test(line)) return RESIDUES.reduce((out, [words, asks, said]) => (asks && holds(asks) ? out : out.replace(words, said)), line);
   for (const [re, said] of EVENTS_RETOLD) if (re.test(line)) return line.replace(re, said);
   return years(event.yearsAgo) < GENERATION_YEARS ? line.replace(FOR_A_GENERATION, '') : line;
 }
@@ -161,7 +164,7 @@ export const HOOKS_TOLD_LATER = Object.freeze([
   [10, /\bthe ailing ruler wants a final errand completed before naming a successor\b/i, 'the last errand of a dying ruler was never finished, and someone here still wants it done'],
   [10, /\bsomeone who hopes to lead next wants an errand done quietly before people choose\b/i, 'someone who hoped to lead wanted an errand done quietly, and it was never finished'],
   [A_FEW, /\bsomeone is poisoning the ruler slowly, and someone in the household knows\b/i, 'the ruler was being poisoned slowly, and someone in the household knew'],
-  [A_FEW, /\ba forged document is about to be introduced as evidence; someone knows it's fake\b/i, 'a forged document was used as evidence, and someone knew it was forged'],
+  [A_FEW, /\ba forged [d]ocument is about to be introduced as evidence; someone knows it.s fake\b/i, 'a forged document was used as evidence, and someone knew it was forged'],
   [A_FEW, /\ban innocent person has been identified as a spy and is about to be executed\b/i, 'an innocent person was taken for a spy and executed'],
   [15, /\ba recent magical accident was covered up and the victims silenced\b/i, 'a magical accident was covered up and the victims silenced'],
   [15, /\bthe old property boundaries washed away, and the new map favours whoever drew it\b/i, 'the old property boundaries washed away, and the map made afterwards favours whoever drew it'],

@@ -54,7 +54,7 @@ const STANDS = Object.freeze([
   [/\bHooves and wheels fill the road\b|\bPilgrims caught here by the siege crowd the stalls\b/, ['busy']],
   [/\bDownwind of the tanning pits the air turns sharp\b|\bYou smell the tannery long before\b|\bHides are drying on frames, and they stink\b|\bA sour reek drifts over the rooftops\b|\bThe reek of the tanning pits hangs\b|\beverything smells of the pits\b/, ['foul']],
   [/\bThe lane is all hoofprints and dung\b|\band the pens stink\b|\bA fine grey dust from the workings settles on every doorstep\b|\bthe dust of fired clay is on everything\b/, ['foul']],
-  [/\bAn upper window glows faintly\b|\bA lamp that burns without oil\b|\bdone here that the air prickles\b|\bMagic is a trade in\b|\bMagic is still a trade in\b|\bSigils are scratched into door frames\b|\bwalk round a chalked circle\b|\btalk about spells as plainly\b/, ['strange']],
+  [/\bAn upper [w]indow glows faintly\b|\bA lamp that burns without oil\b|\bdone here that the air prickles\b|\bMagic is a trade in\b|\bMagic is still a trade in\b|\bSigils are scratched into door frames\b|\bwalk round a chalked circle\b|\btalk about spells as plainly\b/, ['strange']],
   [/\bThings still grow wrong on one patch\b|\bolder stones shimmer faintly\b|\ba tree twisted out of all shape\b/, ['strange']],
   // the law and the danger
   [/\band people stop talking near them\b|\bread aloud to a silent crowd\b|\bkeep their eyes down and speak low\b/, ['hushed']],
@@ -63,7 +63,7 @@ const STANDS = Object.freeze([
   // the market a mother speaks of, in Daily life
   [/\bin the crowd at\b/, ['busy']],
   // the sentence of character
-  [/\bpeople here still watch strangers and mind what they say\b/, ['closed', 'hushed']],
+  [/\bpeople here still watch strangers and mind what they say\b/, ['closed']],
   [/\bVisitors find the people here too cautious\b|\boutsiders take it for coldness\b/, ['closed']],
 ]);
 
@@ -77,7 +77,7 @@ export const GIVES_WAY = Object.freeze([
   [/Pilgrims crowd the road in, and every second stall sells candles, tokens or someone's blessing\./, ['busy'], 'Someone has left fresh flowers at a small shrine set into a wall.'],
   // the people, by culture
   [/People argue in the open, loudly, and seem to enjoy it\./, ['voices'], 'Two men shake hands on a bargain and then, to be sure, have it written down.'],
-  [/People call greetings across the lane and ask after each other's families\./, ['voices', 'open'], 'Two neighbours clasp hands on a promise at the roadside, in front of a witness.'],
+  [/People call greetings across the lane and ask after each other's families\./, ['voices'], 'Two neighbours clasp hands on a promise at the roadside, in front of a witness.'],
   [/A household is feeding passing travellers at its door, where everyone can see\./, ['open'], 'Two neighbours clasp hands on a promise at the roadside, in front of a witness.'],
   [/Travellers are offered water before anyone asks their business\./, ['open'], 'Two partners go over their accounts in a courtyard with a mediator sitting between them.'],
   [/People argue law in the open as freely as they trade\./, ['voices'], 'Several neighbours are up on a roof together, mending it.'],

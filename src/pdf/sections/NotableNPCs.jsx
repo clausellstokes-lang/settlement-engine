@@ -14,7 +14,7 @@ import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { hou
 import { influenceGroups } from '../../domain/people/cardPowers.js';
 import { personCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import { ChapterBand, ChapterHeadline, KeyValRow, HairRule, Tag } from '../primitives/Dense.jsx';
 import { npcsHeadline } from '../lib/headlines.js'; import { BORN_OPENS_LINE } from '../../domain/seat/rulerTitleShown.js';
 import { Pill } from '../primitives/Pill.jsx';
@@ -77,9 +77,11 @@ export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voi
 
       {major.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            The most influential
-          </Text>
+          <GroupHead>
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+              The most influential
+            </Text>
+          </GroupHead>
           {major.map((npc, i) => (
             <FullCard key={`maj-${i}`} npc={npc} index={index} voices={voices} lines={lines} town={settlement} />
           ))}
@@ -88,20 +90,24 @@ export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voi
 
       {notable.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Others with influence
-          </Text>
+          <GroupHead ahead={130}>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+              Others with influence
+            </Text>
+          </GroupHead>
           <CompactGrid items={notable} index={index} voices={voices} lines={lines} />
         </View>
       )}
 
       {other.length > 0 && (
         <View>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
-            Everyone else
-          </Text>
+          <GroupHead ahead={110}>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
+              Everyone else
+            </Text>
+          </GroupHead>
           <OtherNamesGrid items={other} index={index} />
         </View>
       )}
@@ -207,9 +213,11 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
       {/* Relationships */}
       {npc.relationships?.length > 0 && (
         <View style={{ marginTop: 3 }}>
-          <Text style={{ ...type.label, color: palette.muted, fontSize: pt['7.5'], marginBottom: 1 }}>
-            Relationships
-          </Text>
+          <GroupHead ahead={24}>
+            <Text style={{ ...type.label, color: palette.muted, fontSize: pt['7.5'], marginBottom: 1 }}>
+              Relationships
+            </Text>
+          </GroupHead>
           {/* ⛔ B4 (2026-11-09): the tie's sentence prints once, in Relationships (14); the card names the person and the tie. */}
           {npc.relationships.map((r, ri) => (
             <Text key={`rel-${ri}`} style={{ ...type.caption, color: palette.second, fontSize: pt['8'] }}>
