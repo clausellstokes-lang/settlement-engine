@@ -27,7 +27,7 @@ import '../styles/siteGrammar.css';
 import '../styles/siteWash.css';
 import '../styles/wash/wash-create.css';
 import '../styles/createForms.css';
-import { INK, MUTED, BORDER, CARD, sans, serif_, SP, FS, PAGE_MAX, CHROME, HEADER_H } from './theme.js';
+import { INK, MUTED, BORDER, CARD, sans, serif_, SP, FS, CHROME, HEADER_H } from './theme.js'; import { DOSSIER_MAX } from './dossier/dossierMax.js';
 import { t } from '../copy/index.js';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
 import { raisedHere, REFUSAL_REASONS, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
@@ -598,12 +598,12 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           {/* THE SHEET'S PLACE (FIRST SCREEN 4; the chair's T-35 point 4 (b)): the bar, the notice line and the dossier stand in one
               wrapper, which takes the sheet's one place and width beside the bookmarks (`.lk-sheet-place`, the bookmarks' own sheet),
               so the bar and the card line up at every state; the flex column's gap is kept inside it, and the bar keeps its sticky box. */}
-          <div className="lk-sheet-place" style={{ '--lk-sheet-cap': `${PAGE_MAX}px`, display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="lk-sheet-place" style={{ '--lk-sheet-cap': DOSSIER_MAX, display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* ── Back navigation toolbar ──────────────────────────── */}
           <WizardOutputToolbar
             settlement={settlement}
             isMobile={isMobile}
-            maxWidth={PAGE_MAX}
+            maxWidth={DOSSIER_MAX}
           />
 
           {/* ⛔ THE FOURTH REGENERATE WAS A DEAD CLICK (REVIEW-P F3, ODQ §934.24(c)).
@@ -615,8 +615,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               above the dossier it would have replaced, on the same parchment ground
               the re-roll error line uses; the toolbar's own box is the dark arrow
               band, where a clerk's note (ink on no wash) would not be readable. */}
-          <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? lastRefusal : null} style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }} />
-          {leaveQuestion && <div className="lk-question-on-sheet" style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }}>{leaveQuestion}</div>}
+          <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? lastRefusal : null} style={{ maxWidth: DOSSIER_MAX, margin: '0 auto', width: '100%' }} />
+          {leaveQuestion && <div className="lk-question-on-sheet" style={{ maxWidth: DOSSIER_MAX, margin: '0 auto', width: '100%' }}>{leaveQuestion}</div>}
 
           <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>Opening the settlement…</div>}>
             {/* P139 — cap the dossier body to the shared page width so it
@@ -637,7 +637,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
                 the dossier side. Holds on scroll (the sticky bar reserves its flow
                 box) and on mobile (the auto-hiding bar keeps its reserved space). */}
             {/* No will-change here: it would frame every fixed layer the dossier opens (organic.css, THE ARRIVAL). */}
-            <div className="oc-arrival" style={{ maxWidth: PAGE_MAX, margin: '0 auto', marginTop: -16, width: '100%' }}>
+            <div className="oc-arrival" style={{ maxWidth: DOSSIER_MAX, margin: '0 auto', marginTop: -16, width: '100%' }}>
               <OutputContainer hideHeader draft={{ settlement, canSave, isMobile, saveId: activeSaveId, onSignIn, onNavigate, handleGenerate, generating, handleNewSettlement, handleBack: wizardMode ? handleBack : undefined }} />
             </div>
           </Suspense>

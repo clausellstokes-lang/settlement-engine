@@ -91,7 +91,7 @@ import {
 } from './dossier/dossierLazyTabs.js';
 import { CRISIS_TONE } from './new/tabs/tabPalette.js';
 // A settlement's page stands on the wash (VIEW_GROUNDS): its sheet and the dossier's own outline load with the dossier.
-import '../styles/siteWash.css';
+import '../styles/siteWash.css'; import '../styles/dossierFrame.css';
 import '../styles/wash/wash-dossier.css'; import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 2 (ii): on this line, so no line moves
 
 

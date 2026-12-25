@@ -3,7 +3,7 @@ import React from 'react'; import { usedTool } from '../../lib/usage.js';
 import { terrainPrinted } from '../../domain/display/printedNames.js';
 import { t } from '../../copy/index.js';
 import {
-  BODY, FS, MUTED, PAGE_MAX, SP, sans } from '../theme.js';
+  BODY, FS, MUTED, PAGE_MAX, SP, sans } from '../theme.js'; import { DOSSIER_MAX } from '../dossier/dossierMax.js';
 import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
 import { tagWords } from './listingWords.js';
 import { useStore } from '../../store/index.js';
@@ -286,7 +286,7 @@ export default function GalleryDetail({
     <div className="gv-page">
       <style>{GALLERY_RESPONSIVE_CSS}</style>
       <div className="gv-ground" aria-hidden="true" style={ground ? { backgroundImage: `url("${String(ground).replace(/"/g, '%22')}")` } : undefined} />
-      <div className="gv-body" style={{ maxWidth: PAGE_MAX }}>
+      <div className="gv-body" style={{ maxWidth: `calc(${DOSSIER_MAX} + 2rem)` }}>
         <section style={{ minWidth: 0 }}>
           <React.Suspense fallback={<p style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the settlement…</p>}>
             <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} />

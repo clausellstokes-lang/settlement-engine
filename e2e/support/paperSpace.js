@@ -36,10 +36,19 @@ export function shortLines(paperSel) {
       while (b && /^inline$/.test(getComputedStyle(b).display)) b = b.parentElement;
       if (!b || seen.has(b)) continue;
       seen.add(b);
-      const words = document.createRange();
-      words.selectNodeContents(b);
-      const lines = new Set([...words.getClientRects()].filter((q) => q.width > 1).map((q) => Math.round(q.bottom / 6)));
-      if (lines.size < 2) continue;
+      // the rows its words stand in: the boxes of the letters alone, two boxes that share half their height being one row
+      /** @type {DOMRect[]} */
+      const rows = [];
+      const walk = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (!n.nodeValue.trim() || n.parentElement.closest('.ek-marks')) continue;
+        const run = document.createRange();
+        run.selectNodeContents(n);
+        for (const q of run.getClientRects()) {
+          if (q.width > 1 && !rows.some((o) => Math.min(o.bottom, q.bottom) - Math.max(o.top, q.top) > Math.min(o.height, q.height) / 2)) rows.push(q);
+        }
+      }
+      if (rows.length < 2) continue;
       const cs = getComputedStyle(b);
       if (cs.textAlign === 'center') continue;
       const r = b.getBoundingClientRect();
@@ -48,6 +57,11 @@ export function shortLines(paperSel) {
       for (const l of leaves) {
         if (b.contains(l.el) || l.el.contains(b)) continue;
         if (l.r.left >= inner - 2 && Math.min(l.r.bottom, r.bottom) - Math.max(l.r.top, r.top) > 4) limit = Math.min(limit, l.r.left);
+      }
+      // Edit mode's marks stand in one column at the right of the part they belong to: it is beside every line of that part
+      for (let part = b; part && part !== paper; part = part.parentElement) {
+        const own = [...part.querySelectorAll('.ek-marks')].filter((m) => m.closest('.lk-entry, .lk-sechead, .ek-part, .lk-account') === part && vis(m));
+        for (const m of own) { const at = m.getBoundingClientRect(); if (at.width > 1 && at.left >= inner - 40) limit = Math.min(limit, at.left); }
       }
       if (limit - inner <= 60) continue;
       const name = `${b.tagName.toLowerCase()}.${b.getAttribute('class') || ''}`.slice(0, 80);

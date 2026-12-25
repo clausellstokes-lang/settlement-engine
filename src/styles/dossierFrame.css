@@ -1,0 +1,22 @@
+/* dossierFrame.css: THE DOSSIER USES THE SCREEN IT IS SHOWN ON (the owner's words of 2026-12-25: "it should scale with either zoom,
+   screen dimensions, etc so that on any device all of it (every page, every layout, everything) should efficiently and effectively use
+   the space").
+
+   ONE NUMBER CARRIES IT: `--dossier-size`, the size of the page's root letter while a dossier stands on it. Every length of the dossier
+   is written in rem (its letters, its paper, the bookmark, the right column of an editing page, the room between them), so one number
+   grows them together, and a wide screen shows the same dossier seen nearer. Up to a window of 1440 px it is the reader's own size
+   (100%: what the browser is set to), then it grows with the window to seven sixths of that at 2560 px and stays there. The reading text
+   is 18 px on a desk and 21 at 2560, the paper at most 1480 px.
+
+   The site's header and the strip at the window's foot are drawn in px and stay as they are on every page. A page without a dossier does
+   not read this sheet's number, even after a dossier has loaded it, and neither does paper: the print keeps its own sizes. */
+:root { --dossier-max: 79.25rem; } /* the paper's most: 1268 px at 16, 1480 at 18.67; narrower where the bookmark's bands ask it (organic/dossierRail.css) */
+@media screen {
+  :root:has(.lk-dossier-card) {
+    --dossier-size: clamp(100%, 78.59% + 0.2378vw, 116.67%);
+    font-size: var(--dossier-size);
+  }
+  /* what is typed grows with the rest: the site holds every field at 16 px (index.css, so that a phone does not zoom in on it), which is this
+     size up to 1440 px and its floor everywhere */
+  .lk-dossier-card :is(input, select, textarea) { font-size: max(16px, 1rem) !important; }
+}
