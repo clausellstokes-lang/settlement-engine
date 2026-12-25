@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { partCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
-import { useEditKit } from './EditKitContext.jsx';
+import { useEditKit } from './EditKitContext.jsx'; import { useTelling } from '../dossier/useSampleWords.js';
 import EditingField from './EditingField.jsx';
 import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } from './toolMarks.jsx';
 import { INKS } from './PartMarks.jsx';
@@ -114,7 +114,7 @@ export default function EditingPage({ address, saveId = null }) {
   // A TIE'S PEOPLE AND KIND, AND A CONFLICT'S POWERS AND KIND, ARE THE MAKER'S TO CHOOSE (townPages/usePairChoice.js): once one is, the page reads the
   // card as it will stand, in the working copy; the maker's saved words are still those of the card the page was opened on
   const tie = usePairChoice({ saveId, address, record: kit.record });
-  const record = tie?.town ?? kit.record;
+  const record = useTelling(tie?.town ?? kit.record); // SAMPLE WORDS: the words that stand on the page
   const place = tie?.address ?? address;
   const frame = useMemo(() => partFrame(record, place), [record, place]);
   const fields = useMemo(() => printedFields(record, place), [record, place]);

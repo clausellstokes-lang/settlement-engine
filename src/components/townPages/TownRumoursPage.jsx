@@ -186,7 +186,8 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
 
   const teller = useTeller();
   const hash = useHashNames(base, teller);
-  const explain = useCallback((/** @type {string} */ key) => nameTold(base, key), [base]);
+  const telling = useTelling(base); // SAMPLE WORDS: a name is told in the words its own page prints
+  const explain = useCallback((/** @type {string} */ key) => nameTold(telling, key), [telling]);
   const rowNow = () => (Array.isArray(get().savedSettlements) ? get().savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || row;
   // a rumour with no words is no rumour: Save waits for them
   const saveLive = (moved || recordOwed || !!owed) && (gone || !moved || !!str(words));
@@ -315,3 +316,4 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
     </Surface>
   );
 }
+import { useTelling } from '../dossier/useSampleWords.js';

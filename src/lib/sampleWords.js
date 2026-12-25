@@ -8,7 +8,7 @@
  *
  * A VISITOR'S SETTLEMENT IS THEIRS TO CHANGE, so a text is laid on only while it is still true of what stands: its `was` is letter for letter
  * what the record says at that place, and every thing it needs still stands. What speaks of something that has gone is left out.
- * The record is never touched, and the copy is for the page alone: no rule reads it (domain/simulatedRecord.js), nothing stores or sends it.
+ * The record is never touched, nothing written is stored or sent, and no rule reads it.
  *
  * What a file may hold is held by tests/data/sampleWords.test.js. Pure, and without an import: the script, the tests and the page read it.
  */
@@ -113,46 +113,75 @@ export function thingsOf(record) {
   return out;
 }
 
+/** Whether the maker typed the words that stand at `path` themselves (`_userEdits`, domain/userEdits.js): theirs stand, whatever they say. @param {any} record @param {string} path */
+function typedByTheMaker(record, path) {
+  const keys = path.split('.');
+  let at = record;
+  for (let i = 0; i < keys.length && at && typeof at === 'object'; i += 1) {
+    if (isObject(at._userEdits) && Object.hasOwn(at._userEdits, keys.slice(i).join('.'))) return true;
+    at = at[keys[i]];
+  }
+  return false;
+}
+
 /**
- * The narrated copy: the whole record again, with every text that is still true of it laid on. The hours stand on it as `narratedDay`,
- * the notes as `narrativeNotes`, the other parts by the names the pages read. Null where nothing is left to lay on.
+ * The other places of a record that hold the same field of the same thing: an institution stands in the defence profile too, a conflict of the
+ * powers in the settlement's own list. A text written for the one stands in both. @param {any} record @param {string} path @returns {string[]}
+ */
+function twinsOf(record, path) {
+  const [, home, i, key] = /^(institutions|powerStructure\.conflicts)\.(\d+)\.(\w+)$/.exec(path) || [];
+  if (!home) return [];
+  const row = (home === 'institutions' ? record.institutions : record.powerStructure.conflicts)[Number(i)];
+  const lists = home === 'institutions' ? Object.entries(record.defenseProfile?.institutions || {}).map(([kind, rows]) => [`defenseProfile.institutions.${kind}`, rows]) : [['conflicts', record.conflicts]];
+  const same = (/** @type {any} */ x) => x?.[key] === row[key] && (home === 'institutions' ? nameOf(x) === nameOf(row) : String(x?.parties) === String(row.parties));
+  return lists.flatMap(([at, rows]) => list(rows).flatMap((x, n) => (same(x) ? [`${at}.${n}.${key}`] : [])));
+}
+
+/**
+ * What of a words file is still true of a settlement: the places where a text stands instead of the forge's own, and the parts beside
+ * them by the names the pages read (`thesis`, `narrativeNotes`, `identityMarkers`, `frictionPoints`, `connectionsMap`, `dmCompass`, and
+ * the hours as `narratedDay`), only those that hold something. Null where nothing is left.
+ * @param {any} record @param {any} words @returns {{ places: { path: string, text: string }[], parts: Record<string, any> } | null}
+ */
+export function standingWords(record, words) {
+  if (!record || typeof record !== 'object' || !hasSampleWords(words)) return null;
+  const things = thingsOf(record);
+  const written = new Set(textsOf(words).map(({ key }) => key).filter((key) => {
+    const needs = Object.hasOwn(words.needs || {}, key) ? words.needs[key] : null;
+    return Array.isArray(needs) && needs.every((thing) => things.has(thing));
+  }));
+  const rows = (/** @type {string} */ part, /** @type {unknown} */ v) => list(v).filter((_, i) => written.has(`${part}.${i}`));
+  const under = (/** @type {string} */ part, /** @type {any} */ v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k]) => written.has(`${part}.${k}`)));
+
+  const places = list(words.words).filter(({ path, was }) => written.has(`words.${path}`) && textAt(record, path)?.text === was && !typedByTheMaker(record, path))
+    .flatMap(({ path, text }) => [path, ...twinsOf(record, path)].map((at) => ({ path: at, text })));
+  const compass = {
+    hooks: rows('dmCompass.hooks', words.dmCompass?.hooks),
+    redFlags: rows('dmCompass.redFlags', words.dmCompass?.redFlags),
+    twist: written.has('dmCompass.twist') ? words.dmCompass.twist : '',
+  };
+  const parts = Object.fromEntries(Object.entries({
+    thesis: written.has('thesis') ? words.thesis : '',
+    narrativeNotes: under('notes', words.notes),
+    narratedDay: under('dailyLife', words.dailyLife),
+    identityMarkers: rows('identityMarkers', words.identityMarkers),
+    frictionPoints: rows('frictionPoints', words.frictionPoints),
+    connectionsMap: rows('connectionsMap', words.connectionsMap),
+    dmCompass: compass.hooks.length || compass.redFlags.length || compass.twist ? compass : '',
+  }).filter(([, part]) => Object.keys(part).length > 0));
+  return places.length || Object.keys(parts).length ? { places, parts } : null;
+}
+
+/**
+ * The narrated copy: the whole record again with everything that is still true of it laid on, as the narration service would hand it
+ * back. For the home page's fixture, the script and the tests; the dossier's pages keep the record itself and read the texts beside it
+ * (domain/display/writtenWords.js), so that no rule is ever handed this copy. Null where nothing is left to lay on.
  * @param {any} record @param {any} words @returns {any}
  */
 export function narratedSample(record, words) {
-  if (!record || typeof record !== 'object' || !hasSampleWords(words)) return null;
-  const things = thingsOf(record);
-  const stands = (/** @type {string} */ key) => {
-    const needs = Object.hasOwn(words.needs || {}, key) ? words.needs[key] : null;
-    return Array.isArray(needs) && needs.every((thing) => things.has(thing));
-  };
-  const written = new Set(textsOf(words).map(({ key }) => key).filter(stands));
-  const kept = (/** @type {string} */ part, /** @type {any} */ v) => (Array.isArray(v)
-    ? v.filter((_, i) => written.has(`${part}.${i}`))
-    : Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k]) => written.has(`${part}.${k}`))));
-
+  const standing = standingWords(record, words);
+  if (!standing) return null;
   const copy = structuredClone(record);
-  let laid = 0;
-  for (const { path, was, text } of list(words.words)) {
-    const at = written.has(`words.${path}`) ? textAt(copy, path) : null;
-    if (at && at.text === was && textAt(record, path)?.text === was) { at.holder[at.key] = text; laid += 1; }
-  }
-  /** @type {Record<string, any>} */
-  const parts = {
-    thesis: written.has('thesis') ? words.thesis : '',
-    narrativeNotes: kept('notes', words.notes),
-    narratedDay: kept('dailyLife', words.dailyLife),
-    identityMarkers: kept('identityMarkers', list(words.identityMarkers)),
-    frictionPoints: kept('frictionPoints', list(words.frictionPoints)),
-    connectionsMap: kept('connectionsMap', list(words.connectionsMap)),
-  };
-  const compass = {
-    hooks: kept('dmCompass.hooks', list(words.dmCompass?.hooks)),
-    redFlags: kept('dmCompass.redFlags', list(words.dmCompass?.redFlags)),
-    twist: written.has('dmCompass.twist') ? words.dmCompass.twist : '',
-  };
-  if (compass.hooks.length || compass.redFlags.length || compass.twist) parts.dmCompass = compass;
-  for (const [key, part] of Object.entries(parts)) {
-    if (key === 'dmCompass' || (typeof part === 'string' ? part : Object.keys(part).length)) { copy[key] = part; laid += 1; }
-  }
-  return laid > 0 ? copy : null;
+  for (const { path, text } of standing.places) { const at = textAt(copy, path); if (at) at.holder[at.key] = text; }
+  return Object.assign(copy, structuredClone(standing.parts));
 }

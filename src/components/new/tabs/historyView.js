@@ -66,7 +66,7 @@ export function tensionOf(t, settlement) {
   const sevArr = Array.isArray(t.severity)?t.severity:[t.severity].filter(Boolean);
   const sevWords = [...new Set(sevArr.filter(Boolean))];
   const sevOne = sevWords.length===1&&SEV_COLORS[sevWords[0]] ? sevWords[0] : null;
-  const text = typeof t==='object'?tensionDescriptionShown(settlement,t)||t.issue||t.type:String(t);
+  const text = typeof t==='object'?writtenFor(t,'description')||tensionDescriptionShown(settlement,t)||t.issue||t.type:String(t);
   return { label: tm.label, sevOne, text };
 }
 
@@ -75,7 +75,7 @@ export function eventOf(evt, h) {
   const sev = typeof evt.severity==='string'&&evt.severity.length>2 ? evt.severity : null;
   const {label:typeLabel, name, desc} = eventTitle(evt);
   return {
-    name, sentence: withStop(desc), sev,
+    name, sentence: writtenFor(evt, 'description') ?? withStop(desc), sev,
     typeLabel: !String(name||'').toLowerCase().includes(String(typeLabel||'').toLowerCase()) ? typeLabel : null,
     open: eventHasOpenThread(evt, h),
     when: yearsAgoWords(evt.yearsAgo),
@@ -109,3 +109,4 @@ export function timelineOf(h) {
 export function paragraphOf(lines, settlementName, tier) {
   return weaveBlock(lines, { settlementName, tierNoun: tierNounFor(tier) }).paragraph || null;
 }
+import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

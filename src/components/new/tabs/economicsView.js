@@ -111,7 +111,7 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
 export function shadowOf(s) {
   const sp = s?.economicState?.safetyProfile;
   const bmc = shadowCaptureShown(sp) ?? 0;
-  const dragDesc = sp?.economicDragDesc;
+  const dragDesc = writtenFor(sp, 'economicDragDesc') ?? sp?.economicDragDesc;
   const crimChains = (s?.economicState?.activeChains || []).filter(c => c.needKey === 'criminal_economy');
   if (!sp || !bmc) return null;
   const scaleNote = bmc >= 30
@@ -193,3 +193,4 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
     granary: deriveGranaryOutlook(s), treasury: deriveTreasuryGlance(s),
   };
 }
+import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

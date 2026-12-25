@@ -1,0 +1,170 @@
+/**
+ * scripts/sample-words.mjs: WHAT THE WRITTEN WORDS OF THE THREE SAMPLES NEED (SAMPLE WORDS, 2026-12-25).
+ *
+ *   node scripts/sample-words.mjs            forges each sample as "Visit <name>" does, works out `needs` for every text of its file and writes it back
+ *   node scripts/sample-words.mjs --check    writes nothing; exit 1 where a file is not what this script gives, or the guard finds a fault
+ *   node scripts/sample-words.mjs --fields cnocby   lists the fields that may carry a text, each with its cap and the forge's own words, as JSON entries
+ *
+ * `needs` says which THINGS of the settlement a text speaks of, by their stored names (lib/sampleWords.js :: thingsOf). A thing is found by its stored
+ * name and by the names the site prints it under; a person by any part of their name; an institution also by the telling words of its name ("militia"
+ * for "Citizen militia"); a tie where both its people are named. A need too many leaves a text out sooner; one too few would tell a reader of what is gone.
+ *
+ * It also writes src/data/samples/written.js, the list of the samples something is written for: no other file is ever fetched.
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { SAMPLE_SETTLEMENTS } from '../src/data/sampleSettlements.js';
+import { visitOf } from '../src/lib/sampleVisit.js';
+import { FORK_PRIORITIES_ROLLED } from '../src/lib/generationIntent.js';
+import { DEFAULT_CONFIG } from '../src/store/configSlice.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { hasSampleWords, rowOf, textAt, textsOf, thingsOf } from '../src/lib/sampleWords.js';
+import { institutionDisplayName, institutionHouseLabel } from '../src/domain/display/institutionDisplayName.js';
+import { houseNameShownIn } from '../src/domain/display/churchLinesElsewhere.js';
+import { resourceDisplayName, resourceSentenceNoun } from '../src/domain/display/resourceDisplayName.js';
+import { goodNamePrinted } from '../src/domain/display/goodNamesPrinted.js';
+import { ownNameLabel } from '../src/domain/display/powerOwnName.js';
+import { crisisNamePrinted } from '../src/domain/display/crisisNamePrinted.js';
+import { capFor, faultsOf, figuresIn, rewrittenPaths } from '../tests/helpers/sampleWordsGuard.js';
+
+await loadGenerationLawPayloads(); // the create boundary's async edge, before the first birth, as the store's lane awaits it
+
+const HERE = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'samples');
+/** The file's name of a sample: its own name in small letters. @param {{ name: string }} sample */
+export const slugOf = (sample) => sample.name.toLowerCase().replaceAll(' ', '-');
+export const fileOf = (/** @type {{ name: string }} */ sample) => join(HERE, `${slugOf(sample)}.words.json`);
+const WRITTEN_FILE = join(HERE, 'written.js');
+
+/** The settlement "Visit <name>" opens, on the site's own road. @param {any} sample @returns {any} */
+export function forgeSample(sample) {
+  const { seed, options } = visitOf(sample);
+  const forged = generateSettlementPipeline(
+    birthConfig({ ...DEFAULT_CONFIG, ...options.config, ...(options.forkPriorities === FORK_PRIORITIES_ROLLED ? { _randomizePriorities: true } : {}) }),
+    null,
+    { seed, customContent: {} },
+  );
+  return JSON.parse(JSON.stringify(forged)); // as it is kept: a list that stands in two places is two lists
+}
+
+const list = (/** @type {any} */ v) => (Array.isArray(v) ? v : []);
+const nameOf = (/** @type {any} */ x) => (typeof x === 'string' ? x : x?.name ?? x?.faction ?? x?.good ?? '');
+/** Words that tell of no one institution. */
+const PLAIN = new Set(['multiple', 'common', 'major', 'annual', 'weekly', 'daily', 'resident', 'local', 'small', 'large', 'established', 'official', 'professional', 'commercial', 'specialized',
+  'workers', 'district', 'districts', 'quarter', 'house', 'houses', 'households', 'facilities', 'office', 'craft', 'parish', 'citizen', 'sources']);
+
+/** A name in every form a text may take: without its figures and its bracket, and each side of a stroke or an "or". @param {unknown} name @returns {string[]} */
+function formsOf(name) {
+  const bare = String(name ?? '').replace(/\s*\([^)]*\)/g, '').trim();
+  return [...new Set([String(name ?? ''), bare, ...bare.split(/\s*\/\s*|\s+or\s+/)])].filter((n) => n.length > 1);
+}
+/** The words of an institution's name that tell which one it is. @param {string} name */
+const tellingWords = (name) => formsOf(name).flatMap((n) => n.split(/[^\p{L}'\u2019]+/u)).filter((w) => w.length > 4 && !PLAIN.has(w.toLowerCase()));
+/** The parts of a person's name, without its small words. @param {string} name */
+const partsOfName = (name) => [name, ...name.split(/\s+/).filter((w) => w.length > 2 && /^\p{Lu}/u.test(w) && !['The', 'Junge'].includes(w))];
+
+const flat = (/** @type {string} */ text) => text.normalize('NFC').replaceAll('\u2019', "'").replaceAll('\u2018', "'").toLowerCase();
+/** Whether a text says a name, whole words, in the singular or the plural. @param {string} text already flat @param {string} name */
+function says(text, name) {
+  const n = flat(name).replace(/^the /, '').trim();
+  if (n.length < 2) return false;
+  const one = n.replace(/ies$/, 'y').replace(/(?<=[^s])s$/, '');
+  const any = [...new Set([n, one])].map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${any})(?:e?s)?(?![\\p{L}\\p{N}])`, 'u').test(text);
+}
+
+/** Every thing of a settlement with the names a text may call it by. @param {any} record @returns {{ thing: string, names: string[] }[]} */
+export function namedThings(record) {
+  /** @type {{ thing: string, names: string[] }[]} */
+  const out = [];
+  const add = (/** @type {string} */ kind, /** @type {unknown} */ name, /** @type {unknown[]} */ names) => { out.push({ thing: `${kind}:${name}`, names: names.filter((n) => typeof n === 'string' && n).map(String) }); };
+  add('settlement', record.name, [record.name]);
+  add('tier', record.tier, [record.tier]);
+  for (const i of list(record.institutions)) add('institution', i.name, [...[i.name, institutionDisplayName(i), institutionHouseLabel(i), houseNameShownIn(i, record)].flatMap(formsOf), ...tellingWords(i.name)]);
+  for (const p of list(record.npcs)) {
+    add('person', p.name, partsOfName(p.name));
+    if (p.role) add('role', `${p.name}, ${p.role}`, [p.role]);
+  }
+  for (const f of list(record.powerStructure?.factions)) { const name = f.faction ?? f.name; add('power', name, [name, ownNameLabel(record, name)]); }
+  for (const c of list(record.resourceAnalysis?.resourceConditions)) {
+    const printed = String(resourceDisplayName(c.key));
+    add('resource', `${c.key}, ${c.condition}`, [String(c.key).replaceAll('_', ' '), c.label, printed, resourceSentenceNoun(c.key), printed.split(' ').at(-1)]);
+  }
+  const economy = record.economicState || {};
+  const goods = (/** @type {string} */ kind, /** @type {any} */ rows) => { for (const g of list(rows)) add(kind, nameOf(g), [nameOf(g), goodNamePrinted(nameOf(g))].flatMap(formsOf)); };
+  goods('export', economy.primaryExports);
+  goods('import', [...list(economy.primaryImports), ...list(economy.necessityImports)]);
+  goods('product', economy.localProduction);
+  for (const rows of Object.values(record.availableServices || {})) for (const s of list(rows)) add('service', nameOf(s), [nameOf(s), institutionDisplayName(nameOf(s))].flatMap(formsOf));
+  for (const n of [record.neighborRelationship, ...list(record.neighbourNetwork)]) { const name = n?.name ?? n?.neighbourName; if (name) add('neighbour', name, [name]); }
+  for (const c of [record.stress].flat()) { const name = c?.label ?? c?.type; if (name) add('crisis', name, [name, crisisNamePrinted(name)]); }
+  return out;
+}
+
+/** What one text needs, in the order the things stand in the settlement. @param {any} record @param {{ text: string, path?: string }} said @returns {string[]} */
+export function needsOf(record, { text, path }) {
+  const spoken = flat(text);
+  const wanted = new Set();
+  const people = new Set();
+  for (const { thing, names } of namedThings(record)) {
+    // an office is spoken of as "the miller"; the word alone may be the trade
+    const hit = thing.startsWith('role:') ? names.some((n) => spoken.includes(flat(n)) && says(spoken, n)) : names.some((n) => says(spoken, n));
+    if (!hit) continue;
+    wanted.add(thing);
+    if (thing.startsWith('person:')) people.add(thing.slice('person:'.length));
+  }
+  if (figuresIn(text).has(record.population)) wanted.add(`population:${record.population}`);
+  for (const t of list(record.relationships)) if (people.has(t.npc1Name) && people.has(t.npc2Name)) wanted.add(`tie:${t.npc1Name} and ${t.npc2Name}, ${t.typeName ?? t.type}`);
+  const row = path ? rowOf(record, path) : null;
+  if (row) wanted.add(row);
+  return [...thingsOf(record)].filter((thing) => wanted.has(thing));
+}
+
+/** The file as this script gives it: its `needs` worked out anew. @param {any} record @param {any} file */
+export const withNeeds = (record, file) => ({ ...file, needs: Object.fromEntries(textsOf(file).map((said) => [said.key, needsOf(record, said)])) });
+
+/** Every fault of a file: the guard's, and a `needs` that is not what this script gives. @param {any} record @param {any} file @returns {string[]} */
+export function faultsOfFile(record, file) {
+  const faults = faultsOf(record, file);
+  if (Array.isArray(file.words) && JSON.stringify(file.needs) !== JSON.stringify(withNeeds(record, file).needs)) faults.push('needs: not what scripts/sample-words.mjs gives; run it');
+  return faults;
+}
+
+const asText = (/** @type {any} */ file) => `${JSON.stringify(file, null, 2)}\n`;
+const writtenModule = (/** @type {string[]} */ ids) => readFileSync(WRITTEN_FILE, 'utf8').replace(/\(\[[^\]]*\]\)/, `([${ids.map((id) => `'${id}'`).join(', ')}])`);
+
+function main() {
+  const [flag, only] = process.argv.slice(2);
+  if (flag === '--fields') {
+    const sample = SAMPLE_SETTLEMENTS.find((s) => slugOf(s) === only);
+    if (!sample) { console.error(`which one: ${SAMPLE_SETTLEMENTS.map(slugOf).join(', ')}`); process.exit(2); }
+    const record = forgeSample(sample);
+    process.stdout.write(asText([...rewrittenPaths(record)].map((path) => ({ path, was: textAt(record, path)?.text, holds: capFor(record, path) }))));
+    return;
+  }
+  const check = flag === '--check';
+  let wrong = 0;
+  const written = [];
+  for (const sample of SAMPLE_SETTLEMENTS) {
+    const name = `${slugOf(sample)}.words.json`;
+    const text = readFileSync(fileOf(sample), 'utf8');
+    const file = JSON.parse(text);
+    if (hasSampleWords(file)) written.push(sample.id);
+    const record = forgeSample(sample);
+    const given = check || !Array.isArray(file.words) ? file : withNeeds(record, file);
+    const faults = faultsOfFile(record, given);
+    if (check && text !== asText(file)) faults.push('not set as this script sets it; run it');
+    if (!check && asText(given) !== text) writeFileSync(fileOf(sample), asText(given));
+    faults.forEach((fault) => console.error(`${name}: ${fault}`));
+    wrong += faults.length;
+    if (!faults.length) console.log(`${name}: ${textsOf(given).length} texts, no fault`);
+  }
+  const module = writtenModule(written);
+  if (module !== readFileSync(WRITTEN_FILE, 'utf8')) {
+    if (check) { console.error('written.js: not what this script gives; run it'); wrong += 1; } else writeFileSync(WRITTEN_FILE, module);
+  }
+  process.exit(wrong ? 1 : 0);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

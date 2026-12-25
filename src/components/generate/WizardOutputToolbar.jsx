@@ -17,6 +17,8 @@
 import { INK, INK_DEEP, serif_, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { emblem } from '../../design/organic/ornament/compose.js';
+import { usePairTold } from '../dossier/useSampleWords.js';
+import SampleTextPair from '../dossier/SampleTextPair.jsx';
 
 const BAR_GROUND = `linear-gradient(to right, ${INK}, ${INK_DEEP})`;
 
@@ -63,6 +65,7 @@ export function WizardOutputToolbar({
   settlement,
   maxWidth,
 }) {
+  const pair = usePairTold(); // SAMPLE WORDS: a visited sample's choice of text, told by the dossier under this bar
   return (
     <div
       // THE DARK BAR'S HOOK (FIRST SCREEN 4): the dossier's bookmarks pin under the foot of a pinned bar that carries it.
@@ -110,7 +113,7 @@ export function WizardOutputToolbar({
             dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />
         </div>
       </div>
-
+      <SampleTextPair pair={pair} />
     </div>
   );
 }

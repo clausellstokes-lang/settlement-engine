@@ -46,7 +46,7 @@ import {
   SLATE_DEEP, RED, GREEN, AMBER, AMBER_DEEP,
   FS, SP, sans, serif_,
 } from '../theme.js';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { askForWords, CNOCBY } from '../../lib/sampleWordsLoad.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import { raisedHere, REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../lib/refusalReasons.js';
 import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../lib/generationIntent.js';
@@ -158,7 +158,7 @@ function ForgeExactButton({ onNavigate }) {
     // feature:'fixture_forge' via the SM-5-pattern lazy helper (the seed is the
     // fixture's constant — provenance, not user data).
     trackLandingFixtureForge({ seed: fixture.seed });
-    setForging(true);
+    setForging(true); void askForWords(CNOCBY); // SAMPLE WORDS: what is written for it comes while it is forged
     try {
       // Replay EVERY recorded generation input as this one forge's argument, so the
       // button's output can never disagree with the frozen artifact, and the reader's

@@ -219,7 +219,7 @@ export function composeTonightSheet(settlement) {
   const crisis = crisisOf(source);
   return {
     crisis,
-    opening: thorpePrinted(crisis ? crisis.line : sentence(clean(source.pressureSentence))),
+    opening: thorpePrinted(crisis ? crisis.line : sentence(clean(toldOf(source, 'pressureSentence')))),
     people: peopleOf(source).map((p) => ({ ...p, line: thorpePrinted(p.line) })),
     facts: [foodFact(source), defenceFact(source)].filter(/** @returns {f is TonightFact} */ (f) => f !== null).map((f) => ({ ...f, text: thorpePrinted(f.text) })),
     hooks: hooksOf(source).map((h) => ({ ...h, text: thorpePrinted(h.text) })),
@@ -393,9 +393,10 @@ function temperamentOf(npc) {
  */
 export function voicedLineOf(npc, options = {}) {
   const goal = clean(typeof npc?.goal === 'object' && npc.goal ? (npc.goal.short || npc.goal.long) : npc?.goal);
-  if (goal && isVoiceableWant(goal)) return { says: 'want', text: wantOf(npc) };
+  const told = goal && writtenFor(npc.goal, 'short'); // SAMPLE WORDS: a written goal is read out where it reads after "Wants to"
+  if (goal && isVoiceableWant(goal)) return { says: 'want', text: wantOf(told && isVoiceableWant(told) ? { ...npc, goal: { short: told } } : npc) };
   const secret = npc && !options.withholdSecret ? secretOf(npc) : '';
-  if (secret) return { says: 'secret', text: secret };
+  if (secret) return { says: 'secret', text: clean(writtenFor(npc.secret, 'what')) || secret };
   const temper = npc ? temperamentOf(npc) : '';
   if (temper) return { says: 'temperament', text: temper };
   return { says: 'want', text: '' };
@@ -512,7 +513,7 @@ function peopleOf(source) {
       return !!s && !castVoiced && !targets.has(clean(/** @type {{ id?: unknown }} */ (npc).id) || clean(npc.name)) && patterns.some((re) => re.test(s));
     })
     : undefined;
-  if (keeper) add(keeper, 'secret', sentence(secretOf(keeper.npc)));
+  if (keeper) add(keeper, 'secret', sentence(clean(writtenFor(keeper.npc.secret, 'what')) || secretOf(keeper.npc)));
 
   const cleric = npcs.find(({ npc }) => npc.category === 'religious' && !out.some((p) => p.name === clean(npc.name)));
   if (cleric) { const own = ownLineOf(cleric.npc, { withholdSecret: withholdSecret(cleric.npc) }); add(cleric, 'cleric', own.line, undefined, own.says); }
@@ -677,3 +678,4 @@ import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE
 import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the cast's role word; at the end, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js'; import { thorpePrinted } from '../display/thorpePrinted.js'; import { crisisNamePrinted } from '../display/crisisNamePrinted.js'; import { statusCase } from '../display/labelCase.js'; // rows 1497, 1463
+import { toldOf, writtenFor } from '../display/writtenWords.js'; // SAMPLE WORDS
