@@ -49,7 +49,7 @@ export function readRules(css) {
       const end = src.indexOf('}', i);
       const body = src.slice(i + 1, end);
       rules.push({
-        selectors: prelude.split(',').map((s) => s.trim()).filter(Boolean),
+        selectors: prelude.split(/,(?![^()]*\))/).map((s) => s.trim()).filter(Boolean), // a comma inside :is() or :not() parts no selector
         media: stack.filter((p) => p.startsWith('@media')),
         decls: body.split(';').map((d) => d.trim()).filter(Boolean).map((d) => {
           const k = d.indexOf(':');
@@ -122,6 +122,7 @@ describe('the checker binds (control strings)', () => {
     expect(rules).toHaveLength(2);
     expect(rules[1].media).toEqual(['@media (max-width: 600px)']);
     expect(rules[1].decls).toEqual([{ prop: 'font-size', value: '28px' }]);
+    expect(readRules('.sg :is(.a, .b) p:not(li, dd), .c{margin:0}')[0].selectors, 'a comma inside a bracket parts no selector; one outside does').toEqual(['.sg :is(.a, .b) p:not(li, dd)', '.c']);
   });
   it('names each breach', () => {
     expect(breaches('.sg a{color:#fff}', '.sg')).toEqual(['colour literal #fff in color']);

@@ -173,6 +173,8 @@
 @media (min-width: 601px) {
   .gv-gone__wash { --gone-dl: calc(var(--wash-dl) + 240px); --gone-dr: calc(var(--wash-dr) + 240px); }
 }
+/* AND IT ENDS WITH ITS TEXT (the owner's order of 2026-12-25), its foot begun inside the sheet's own foot room as every reading page's is (siteWash.css, --foot-lap) */
+@media (min-width: 601px) { .gv-gone__wash::before { bottom: calc(52px - var(--wash-db)); } }
 /* PAPER 9, unit (10): at a phone's width the picture spans the window, and the paper that dissolves it stood 12 px in from each side (main's
    side padding), so the picture's outer 12 px stayed unveiled and met the paper's side as a straight line. The paper's layer goes
    outward by what lies between its box and the window's edge (derived, not copied: half of the window's width less the box's), its
