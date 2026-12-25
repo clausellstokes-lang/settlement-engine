@@ -93,7 +93,8 @@ export function resolveLength(value, W, defs, depth = 0) {
   return sumOf(v, W, defs, depth);
 }
 function sumOf(e, W, defs, depth) {
-  const toks = e.trim().replace(/\s+([+-])\s+/g, ' $1 ').split(' ').filter(Boolean);
+  // `calc(0.875 * var(--sg-text))`: a share of the text that grows with the paper (2026-12-25), its product one part however it is spaced
+  const toks = e.trim().replace(/\s*\*\s*/g, '*').replace(/\s+([+-])\s+/g, ' $1 ').split(' ').filter(Boolean);
   let total = 0; let sign = 1;
   for (const t of toks) {
     if (t === '+') { sign = 1; continue; }

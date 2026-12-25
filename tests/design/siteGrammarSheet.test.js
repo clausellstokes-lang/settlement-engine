@@ -78,11 +78,12 @@ export function colourLiterals(prop, value) {
   return out;
 }
 
-/** A font size in px, from px or rem (16 px root); null for any other unit or a keyword. */
-// THE RUNNING TEXT GROWS WITH THE PAPER (the owner, 2026-12-25): `--sg-text`, or a multiple of it, is read at its least, 16 px; `1em` as the text it stands in.
+/** A font size in px, from px or rem (16 px root), or from the running text, `var(--sg-text)` and a multiple of it, at its least, 16 px
+ *  (THE LAW OF SPACE, 2026-12-25: the letters grow with the paper; the least is held below), or `1em`, the running text's size kept; null for
+ *  any other unit or a keyword. */
 export function pxOf(value) {
-  const text = /^(?:1em|var\(--sg-text\)|calc\(([\d.]+) \* var\(--sg-text\)\))$/.exec(value.trim());
-  if (text) return 16 * (text[1] ? +text[1] : 1);
+  const grown = /^(?:calc\(([\d.]+) \* var\(--sg-text\)\)|var\(--sg-text\)|1em)$/.exec(value.trim());
+  if (grown) return 16 * Number(grown[1] ?? 1);
   const m = /^(-?[\d.]+)(px|rem)$/.exec(value.trim());
   if (!m) return null;
   return m[2] === 'rem' ? +m[1] * 16 : +m[1];
