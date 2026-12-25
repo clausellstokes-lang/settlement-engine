@@ -96,6 +96,7 @@
 .tp-page[data-town-page='person'] .tp-list > .tp-class,
 .tp-page[data-town-page='new-person'] .tp-list > .tp-class,
 .tp-page[data-town-page='rumours'] .tp-list > .tp-class { margin: 0 0 1.75rem; }
+.tp-page[data-town-page] .tp-list > .tp-class:last-child { margin-bottom: 0; } /* the paper ends with the text (siteWash.css's foot); a stacked column stands above the list */
 
 /* THE MAKER'S OWN WORDS ((PT), the owner's word of about 17:39 UTC on 2026-12-19): ONE LINE per part, on paper with no box: the
    page's serif in the body ink, a hairline under it as a ruled line, the line growing with its words; focus darkens the rule */

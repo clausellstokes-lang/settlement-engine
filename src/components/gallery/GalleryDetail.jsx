@@ -33,6 +33,7 @@ import ReadersSay from './ReadersSay.jsx';
 import GalleryReportDialog from './GalleryReportDialog.jsx';
 import './galleryVisit.css';
 import '../../styles/wash/wash-gallery.css';
+import '../../styles/wash/wash-dossier.css'; // the page where a settlement does not open keeps the footer's torn head too, though no dossier loads there
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 

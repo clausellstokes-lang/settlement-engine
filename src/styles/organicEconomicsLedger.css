@@ -21,6 +21,7 @@
 /* Lines in a block, and the desk's paragraphs between blocks. */
 .lk-ledger-line { font-size: var(--lk-t4); color: var(--_ink-body); max-width: var(--lk-measure); margin-top: 0.35rem !important; }
 .lk-ledger-desk { font-size: var(--lk-t3); font-style: italic; color: var(--_ink-body); max-width: var(--lk-measure); margin: 0 0 1rem !important; }
+.lk-ledger-page > .lk-ledger-desk:last-child { margin-bottom: 0 !important; } /* the paper ends with the text (siteWash.css's foot) */
 
 /* Trade: the two lists side by side at desk width, stacked on a phone; the parts after them ruled off. */
 .lk-ledger-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 2rem; }
