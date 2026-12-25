@@ -23,7 +23,7 @@
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3215,
+    "variants": 3216,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
@@ -14848,8 +14848,8 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 6,
-      "grammars": 2,
+      "variants": 7,
+      "grammars": 3,
       "predicate": [],
       "branchReads": [],
       "fieldsRead": [],
@@ -69762,7 +69762,7 @@
       "subject": "POOR",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "6 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "7 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
