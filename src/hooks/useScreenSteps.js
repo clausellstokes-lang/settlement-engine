@@ -9,12 +9,13 @@
  *   the page's own move       go(at, {replace: true}),  writes over the entry it stands on
  *                             or `at` changed by itself
  *   a screen closed           back(at)                  leaves the entry the screen added (Save, Cancel, "Back to messages")
- *   a link to a part          the browser's own entry, which holds nothing: the screen is written into it
+ *   a link to a part          the browser's own entry, which holds nothing: the screen is written into it; pressed again, no entry (sameAddress.js)
  *
  * A TOWN FORGED ON CREATE is a screen as well (the owner's order of 2026-12-25): its entries carry `history.state.town`, and the entry
  * before the first of them is the forge page, or the form, that it was forged from (generate/useLeavingCreate.js).
  */
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import { keepSameAddress } from './sameAddress.js';
 
 /** What marks ONE entry for its own keeper (NotesLeaveGuard.jsx, EditingPage.jsx, useTownPlace.js): never carried into the next entry. */
 const ONE_ENTRY = ['notesUnsaved', 'editKitPage', 'depth', 'townPlace'];
@@ -133,6 +134,7 @@ export function useScreenSteps(slot, { at, show, of = '', live = true, kept = tr
       if (p.holds?.(() => window.history.back())) { s.n += 1; write('pushState', slot, { of: p.of, at: from, n: s.n }); return; }
       put(here.at, true);
     };
+    keepSameAddress();
     // before the page's other listeners, which then find the entry's screen written
     window.addEventListener('popstate', onPop, true);
     return () => window.removeEventListener('popstate', onPop, true);

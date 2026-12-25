@@ -142,9 +142,10 @@
 .sg .cx-plain { display: block; padding: var(--space-2) 0; }
 .sg .cx-anchor { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 .sg .cx-facts { margin: 0; }
-.sg .cx-facts > div { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: var(--space-4); padding: 2px 0; }
+/* the label and its value's first line stand on one baseline: the value grows with the paper, the label keeps its 14 px */
+.sg .cx-facts > div { display: grid; grid-template-columns: 9.5rem 1fr; align-items: baseline; column-gap: var(--space-4); padding: 2px 0; }
 .sg .cx-facts dt { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-  color: var(--oc-rubric); padding-top: 0.15em; }
+  color: var(--oc-rubric); }
 .sg .cx-facts dd { margin: 0; font-size: 1em; color: var(--oc-ink-body); }
 @media (max-width: 600px) {
   .sg .cx-facts > div { grid-template-columns: 1fr; }
