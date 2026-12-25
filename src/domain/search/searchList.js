@@ -320,7 +320,8 @@ function askOnce(list, words, cut, keep, relate) {
   // "A random village": the place itself, where nothing else is called by the words.
   if (!thing) for (const w of words) if (PLACE.has(w) && !telling.includes(w)) {
     const size = one(w);
-    for (const t of list.things) if ((t.holds ? t.kinds || [] : t.names).some((n) => plainKey(n) === size)) lend(t, 0.35);
+    // of a reader's own settlements only where the question says one thing more at most: "a village afraid of the forest" is not every village
+    for (const t of list.things) if (!(t.holds && telling.length > 1) && (t.holds ? t.kinds || [] : t.names).some((n) => plainKey(n) === size)) lend(t, 0.35);
   }
   for (const [t, worth] of lent) if (worth >= LEAST) relate(t, RELATED * worth);
 }

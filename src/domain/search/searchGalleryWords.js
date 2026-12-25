@@ -13,7 +13,7 @@
  */
 import { foldSearchText, singularOf, stemsOf } from '../dossier/dossierSearchMatch.js';
 import { SEARCH_HELD_ROWS, SEARCH_WORD_GROUPS } from '../dossier/dossierSearchWords.js';
-import { isListAsked, isPlaceWord, tellingWords, wordsAsked, wordsMeant } from './searchList.js';
+import { isListAsked, tellingWords, wordsAsked, wordsMeant } from './searchList.js';
 import { SEARCH_LIST_GROUPS } from './searchListWords.js';
 import { loadThemes, wordsOfIdeas } from './searchIdeas.js';
 import { searchQueryTwins } from './searchTable.js';
