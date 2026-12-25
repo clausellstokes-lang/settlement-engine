@@ -4,10 +4,10 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 
 THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are import-cures 2e9fa6c185, old-reds-forge-2 cd47ef2a36, slips-power 3ee045d0f9,
 slips-economy 4663e8aa4a and slips-place 39368a12d9. Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (829 chunks, 14761 edges), the fence with its
-number unmoved, gen:site-search --check, validate:packets, the migrations (270, contiguous). The tests these five touched are read: 77 files, no new red but what is cured below or named
-under "What is red". Of the wider list, the files that name what they changed, 7 of 12 parts are read; the rest and slips-place's own are running.
+number unmoved, gen:site-search --check, validate:packets, the migrations (270, contiguous). The tests these five touched are read, and so are the
+files that name what they changed, 399 of them on 4d0642ebc6 itself: no new red stands but those named under "What is red".
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 (slips-place).
 
 ## The lanes that are in
 
