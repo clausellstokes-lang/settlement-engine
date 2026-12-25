@@ -30,7 +30,8 @@ beforeAll(async () => {
     SAMPLE.push({ group: [`family:${ruleFormOf(nameOf(governingFactionOf(town)))?.family ?? 'unplaced'}`], town });
   }
   const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
-  for (const crisis of CRISES) for (const tier of TIERS.slice(TIERS.indexOf(/** @type {any} */ (STRESS_TYPE_MAP)[crisis].requiresTier || 'thorp'))) for (let n = 0; n < 3; n += 1) {
+  // RE-KEYED 2026-12-25: three of a size -> four, for every crisis: three births of a size are too few in a succession void (600 births: 39.3 with, 41.0 without)
+  for (const crisis of CRISES) for (const tier of TIERS.slice(TIERS.indexOf(/** @type {any} */ (STRESS_TYPE_MAP)[crisis].requiresTier || 'thorp'))) for (let n = 0; n < 4; n += 1) {
     const town = make(tier, `pl-${crisis}-${tier}-${n}`, { selectedStressesRandom: false, selectedStresses: [crisis] });
     SAMPLE.push({ group: [`crisis:${crisis}`], town });
   }
