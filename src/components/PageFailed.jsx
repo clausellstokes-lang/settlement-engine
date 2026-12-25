@@ -23,7 +23,8 @@ import { useEffect } from 'react';
 import Button from './primitives/Button.jsx';
 import { PAGE_FAILED_COPY } from './pageFailedCopy.js';
 
-// (ii) The reading sheet's measures (styles/siteGrammar.css): the 666 px box, 56 px at its sides, its head's 36 px Lora.
+// (ii) The reading sheet's measures (styles/siteGrammar.css): the 666 px box, 56 px at its sides, its head's 32 px Lora (28 px up to a
+// 600 px window: the clamp turns there, since no sheet and so no media query can be counted on).
 const SHEET = {
   margin: '0 auto', maxWidth: 666, boxSizing: 'border-box',
   padding: 'var(--space-8, 40px) clamp(20px, 5vw, 56px) var(--space-9, 48px)',
@@ -33,7 +34,7 @@ const SHEET = {
 };
 const HEAD = {
   margin: '0 0 var(--space-6, 24px)', color: 'var(--oc-ink-deepest, #1B1408)',
-  fontFamily: "'Lora', Georgia, serif", fontSize: 'clamp(28px, 4vw, 36px)', fontWeight: 700, lineHeight: 1.2,
+  fontFamily: "'Lora', Georgia, serif", fontSize: 'clamp(28px, (100vw - 600px) * 100, 32px)', fontWeight: 700, lineHeight: 1.2,
 };
 
 /** The two presses: `primary` is the main action's gold blot, `secondary` the sepia (primitives/Button.jsx BLOTS). */

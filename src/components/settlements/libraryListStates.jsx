@@ -45,5 +45,5 @@ export function AddressNotHeld({ routeId, signedIn, saves, loading }) {
   const authLoading = useStore(s => !!s.auth.loading);
   const listCame = useStore(s => s.savedSettlementsLoaded === true);
   if (!routeId || authLoading || loading || !listCame || saves.some(s => String(s.id) === String(routeId))) return null;
-  return <p role="status" style={{ margin:0, fontFamily:sans, fontSize:FS.md, lineHeight:1.5, color:INK, maxWidth:PROSE_MAX }}>{signedIn ? ADDRESS_NOT_HELD : ADDRESS_SIGNED_OUT}</p>;
+  return <p role="status" style={{ margin:0, fontFamily:sans, fontSize:FS['14'], lineHeight:1.5, color:INK, maxWidth:PROSE_MAX }}>{signedIn ? ADDRESS_NOT_HELD : ADDRESS_SIGNED_OUT}</p>;
 }
