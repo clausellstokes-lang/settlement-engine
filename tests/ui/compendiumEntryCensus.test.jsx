@@ -77,7 +77,11 @@ const RENAMED = Object.freeze({ 'op-generatesettlement': 'Forge a settlement', '
   'system-convergence': 'Intervention', 'system-lifecycle': 'New & lost steadings', 'system-distancepricednews': 'News and distance',
   'system-spatialconsequence': 'Where harm falls', 'system-provenance': 'Causes on record', 'system-urbanfabric': 'Quarters with a past',
   'system-npcgrowth': 'People who change', 'system-npcladder': 'Rivals for rank', 'system-traditions': 'Feasts and customs',
-  'system-roads': 'Travellers on the roads' });
+  'system-roads': 'Travellers on the roads',
+  // the wording pass of 2026-12-25: seven turns a crisis takes, each under its plain name (the address stands)
+  'turn-crime-fills-the-vacuum': 'Crime in charge', 'turn-crusader-synthesis': 'Faith and arms', 'turn-magic-fills-the-void': 'Mages in place of priests',
+  'turn-magic-militarized': 'Mages under orders', 'turn-merchant-criminal-blur': 'Merchant crime', 'turn-secular-brutalism': 'Rule by force',
+  'turn-theocratic-economy': 'Temple economy' });
 // Entries the second pass takes off the pages (rows 1321, 1358), and those it writes under another address or adds
 // (rows 1364, 1372, 1374), each where it stands in the index.
 const GONE = new Set(['arcane-magic-suppression', 'arcane-arcane-criminal-ecosystem', 'arcane-religion-governance',

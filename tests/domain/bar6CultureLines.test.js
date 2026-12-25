@@ -87,8 +87,8 @@ beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
 
 describe('BAR6-CULTURE: positive controls (the wide read\'s real rows, built as records)', () => {
   test('10g-span (C133674): the detector fires on a plague told for 2 seasons and for three; the tension copies its own length', () => {
-    const events = [{ name: 'The Plague Years', templateType: 'plague_years', type: 'disaster', description: 'For 2 seasons a sickness worked through the settlement, emptying households and straining every institution past what it was built to bear' }];
-    const tensions = [{ type: 'plague_years', description: 'A sickness moved through the settlement for three seasons, thinning families and testing every institution to its limit' }];
+    const events = [{ name: 'The Plague Years', templateType: 'plague_years', type: 'disaster', description: 'A sickness went from house to house for 2 seasons and left many of them empty' }];
+    const tensions = [{ type: 'plague_years', description: 'A sickness went through the settlement for three seasons and killed a good many people' }];
     const record = { history: { historicalEvents: events, currentTensions: tensions } };
     const tabs = { 'World/History': [events[0].description, tensions[0].description] };
     expect(law10g({ record, tabs, town: 'C133674' }).map((x) => x.rule), 'POSITIVE CONTROL: the base\'s two lengths are the rule\'s instance').toEqual(['10g-span']);
@@ -178,7 +178,7 @@ const admitsScoped = (v, s) => declarationAdmits(variantFactDeclaration(v), fact
 const townNounBanded = (v) => !/\bthe town\b/.test(v.text) || (v.marks || []).some((m) => /^tier: (≥|>=) ?(town|city|metropolis)$/.test(m));
 /** the role rows of the catalogue that declare the sovereign */
 const SOVEREIGN_ROLES = new Set(Object.values(POWER_ROLES_BY_CATEGORY).flat().filter((r) => (/** @type {any} */ (r).needs || []).includes('sovereign')).map((r) => r.role));
-const MAIZE = /** @type {any} */ (CULTURE_PROFILES.mesoamerican.foodways.find((d) => typeof d === 'object' && /dense populations/.test(d.text)));
+const MAIZE = /** @type {any} */ (CULTURE_PROFILES.mesoamerican.foodways.find((d) => typeof d === 'object' && /maize and other grain are grown/.test(d.text)));
 
 /** Over the census's 720 (called from the sweep above, on the same births). @param {string} seed @param {any} s */
 function seamCultureChecks(seed, s) {
