@@ -2,10 +2,10 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-THE HEAD THAT STANDS before this one: 148fa09c80 (hook green), with chair-late dfc6d4ff0a, guide d894a2c292, economics-true a0859fa4bf, import-cures 45e8538559,
-search-ideas 540ad4c881 and conflict-people 01b5382cea. On top of it, in the commit this line stands in: chair-words b9b0c80d16.
+THE HEAD THAT STANDS: 3b47c1b1e5 (hook green), with every lane of the table below in it; the newest is chair-words b9b0c80d16.
+After it only this record changed. Its build is green, boot-smoke PASS, 817 chunks and 14837 edges without a ring; typecheck 167, domain-strict 1113, lint 0 errors; the fence green, its number unmoved.
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn) and e27ef4f742 (conflict-people's second turn).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn).
 
 ## The lanes that are in
 
@@ -162,6 +162,11 @@ institutions as they stand at rest, pixel for pixel; once the Forge page has its
 
 ## What is red and why
 
+- The run over the files that name a town by its seed, 333 files in nine parts at ad7bff3717, is read to its end: what it found beside the old reds is cured, but for supplyAtSeam below.
+- tests/generators/supplyAtSeam.test.js, 9 of 15; 7 of them red at e604dbd5d4 too (words-forge names them). It asks the account's input at the end of powerEconomyReconcilePass and holds it to
+  the finished record. One part differs, the goods the export list names: the list has its last word where the prices are laid (six cases are green when asked there), and the goods that pass
+  through ("(transit)") join it after every step (three cases: the two new ones, which economics-true made places of transit, and a metropolis). Nothing but this test asks supplyInputAtSeam.
+  Not weakened and not moved; whether the seam is asked later, or the test goes with its function, is the chair's.
 - 35 more of the recorded forgings move by economics-true's second turn (isEntrepot in 34, the income in 1): the chair renews every record once, at the very end.
 - tests/domain/rumors/rumourNames.test.js, "a rumour of two": the chair aims it anew in chair-late.
 - The recorded settlements that economics-true's one draw moves, red over the start commit already, the chair's to record at the very end:
