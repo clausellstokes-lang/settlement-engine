@@ -52,19 +52,20 @@ export const ARCHETYPES = [
 ];
 
 // What a settlement can turn into where its priorities combine (`generators/priorityHelpers.js`): nobody chooses these.
+// `address`: the end of its page's address where its name has changed since, so an old link still opens it; every other is made from its name.
 export const PRIORITY_TURNS_LINE = 'Where two priorities are strong, or one is strong and another weak, a settlement can take one or more of these turns. The right institutions must stand there, and none is certain.';
 export const PRIORITY_TURNS = [
   { name: 'Arcane black market', desc: 'Strong magic and strong crime. Charms and stolen scrolls are sold under the counter.' },
-  { name: 'Crime fills the vacuum', desc: 'Strong crime and weak arms, with no garrison and no walls. The gang bosses’ word is the only law.' },
-  { name: 'Crusader synthesis', desc: 'Arms and faith both strong. The temple has the garrison at its side.' },
+  { name: 'Crime in charge', address: 'crime-fills-the-vacuum', desc: 'Strong crime and weak arms, with no garrison and no walls. The gang bosses run the place.' },
+  { name: 'Faith and arms', address: 'crusader-synthesis', desc: 'Arms and faith both strong. The temple has the garrison at its side.' },
   { name: 'Heresy suppression', desc: 'Strong faith and weak magic. The temple preaches that magic is heresy, and can hunt those who work it.' },
   { name: 'Mage theocracy', desc: 'Magic and faith both strong. Priests and mages share the authority.' },
-  { name: 'Magic fills the void', desc: 'Strong magic, little faith and little trade. With no temple, people take their troubles to the mages.' },
-  { name: 'Magic militarized', desc: 'Strong arms and strong magic. Soldiers command the mages.' },
+  { name: 'Mages in place of priests', address: 'magic-fills-the-void', desc: 'Strong magic, little faith and little trade. With no temple, people take their troubles to the mages.' },
+  { name: 'Mages under orders', address: 'magic-militarized', desc: 'Strong arms and strong magic. Soldiers command the mages.' },
   { name: 'Merchant army', desc: 'Strong trade and weak arms. The trading houses’ private army keeps order.' },
-  { name: 'Merchant-criminal blur', desc: 'Strong trade and strong crime. The richest merchants and the criminal bosses are often the same people.' },
+  { name: 'Merchant crime', address: 'merchant-criminal-blur', desc: 'Strong trade and strong crime. The richest merchants and the criminal bosses are often the same people.' },
   { name: 'Religious fraud', desc: 'Strong faith and strong crime. Some of the clergy work with thieves, and relics are sold twice.' },
-  { name: 'Secular brutalism', desc: 'Strong arms and hardly any faith. Soldiers rule by force, and no priest stands between the people and punishment.' },
+  { name: 'Rule by force', address: 'secular-brutalism', desc: 'Strong arms and hardly any faith. The soldiers rule, with no priest to plead for mercy.' },
   { name: 'State crime', desc: 'Strong arms and weak trade. The garrison keeps the place quiet, and takes its own cut for doing it.' },
-  { name: 'Theocratic economy', desc: 'Strong faith and weak trade. The clergy have the last word on trade.' },
+  { name: 'Temple economy', address: 'theocratic-economy', desc: 'Strong faith and weak trade. The clergy have the last word on trade.' },
 ];

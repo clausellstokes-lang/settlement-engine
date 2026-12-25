@@ -6,7 +6,7 @@
  * One reader (`domain/display/threatAssessment.js :: buildThreatAssessment`) writes the sentence under each threat bar:
  * the Defense tab prints it when its row is opened, the PDF's Defence chapter prints it under "THREAT ASSESSMENT"
  * (through `defenseDisplay.js :: deriveDefenseReadiness`). Two of its sentences were false:
- * - "Clergy provide basic wound care…" where the town's only sacred row is "Access to parish church" (a neighbour's
+ * - "Clergy dress wounds here…" where the town's only sacred row is "Access to parish church" (a neighbour's
  *   church) or a wayside shrine: no house with clergy stands on the live roster (r2r-thorp-0, r2r-hamlet-0 under siege,
  *   r2s-famine-thorp-0 in famine). Its guard: r2s-under_siege-village-0, whose own parish church keeps the line.
  * - "The defenders are already paid late…" where no force stands (r2r-thorp-0, r2r-thorp-14): its twin "Money is already
@@ -83,7 +83,7 @@ const tabRows = (town) => {
 /** Both surfaces of a town, row by row. @param {string} seed */
 const surfaces = (seed) => { const town = birth720(seed); return { town, tab: tabRows(town), pdf: pdfRows(town) }; };
 
-const CLERGY = 'Clergy provide basic wound care';
+const CLERGY = 'Clergy dress wounds here';
 const PAID_LATE = 'The defenders are already paid late';
 const TWIN = 'Money is already short; a long crisis would empty the reserves.';
 

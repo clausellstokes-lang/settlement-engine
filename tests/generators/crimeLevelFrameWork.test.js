@@ -24,7 +24,7 @@ const LAST = ['Ashford', 'Blackwood', 'Coldwater', 'Dunmere'];
 /** @param {number} n @param {string} salt */
 const roster = (n, salt = '') => Array.from({ length: n }, (_, i) => ({ name: `${FIRST[i % FIRST.length]} ${LAST[Math.floor(i / FIRST.length) % LAST.length]}${salt}` }));
 /** M held secrets that name roster members, as the rest of a real roster carries them. */
-const heldOf = (npcs, m) => Array.from({ length: m }, (_, i) => `Knows something about ${npcs[(i * 7) % npcs.length].name} that ${npcs[(i * 7) % npcs.length].name} believes no one else knows, and has been deciding for months whether to use it ${i}`);
+const heldOf = (npcs, m) => Array.from({ length: m }, (_, i) => `Knows something about ${npcs[(i * 7) % npcs.length].name} that ${npcs[(i * 7) % npcs.length].name} believes no one else knows, and cannot decide whether to use it ${i}`);
 
 /** Every person takes the 25% branch: the stream's rolls all read 0.1. */
 const branchStream = () => ({ random: () => 0.1, seed: 'gen-speed-pin' });

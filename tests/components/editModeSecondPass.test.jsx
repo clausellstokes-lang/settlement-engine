@@ -19,7 +19,7 @@ const tension = { type: 'resource_scarcity', description: SCARCITY_STORED_LIVE }
 const tie = { id: 'r1', npc1Id: 'a', npc2Id: 'b', npc1Name: 'Asha', npc2Name: 'Kavya', type: 'mentor', description: "The senior abbess made Kavya Varma's career, and rarely says so.", tension: 'The abbot owes the abbess a favour.' };
 const town = {
   config: { culture: 'south_asian' },
-  arrivalScene: 'The road climbs. A stone cathedral anchors the high ground.',
+  arrivalScene: 'The road climbs. A stone cathedral stands on the high ground.',
   resourceAnalysis: { imports: { critical: ['stone'], reasons: { stone: 'The terrain cannot produce this locally' } } },
   history: { currentTensions: [tension] },
   relationships: [tie],

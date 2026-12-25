@@ -16,7 +16,7 @@ const BESIDE = [{ name: 'Mercenary company', category: 'Defense' }, { name: 'Gar
 describe('the guard assessment after the merchant-army lead', () => {
   test('RED-FIRST F5: a merchant army leads, so hired swords do not "back the garrison"', () => {
     // the lead as the safety writer's merchant-army branch prints it (safetyProfile.js, `stress.merchantArmy`)
-    const lead = 'Public law enforcement is largely a formality. The merchant guilds maintain their own mercenary companies: real protection exists, but only for those with the right associations.';
+    const lead = 'Public law enforcement is largely a formality. The merchant guilds maintain their own mercenary companies: they protect only people with the right connections.';
     expect(lead, 'anchored: the merchant-army lead').toMatch(/^Public law enforcement is largely a formality\./);
     for (const label of ['Struggling', 'Poor', 'Moderate', 'Comfortable', 'Prosperous', 'Wealthy']) {
       expect(keptGuardLine(lead, BESIDE, label, []), label).toBe(lead);

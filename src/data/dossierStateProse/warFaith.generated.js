@@ -4737,13 +4737,13 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
       "live: false": [
         {
           "angle": "ledger",
-          "text": "The faith here has only just taken root. What share it holds, how firmly, and which way devotion is running are all questions the years have not answered.",
+          "text": "The faith here has only just taken root, and it is too early to say how many keep it or how firmly.",
           "slots": [],
           "vid": 1
         },
         {
           "angle": "visitor",
-          "text": "{settlement} has a patron and no history with it. The rite is established, the following is not yet measurable.",
+          "text": "{settlement} has a patron and no history with it yet. The rites are kept, but nobody could say by how many.",
           "slots": [
             "settlement"
           ],
@@ -4751,7 +4751,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The creed is new to this town, and nobody yet knows how deep it will take root.",
+          "text": "The creed is new to this town, and nobody knows yet how far it will take hold.",
           "slots": [],
           "vid": 3
         }
@@ -6492,7 +6492,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
             "garrison",
             "institution: temple"
           ],
-          "text": "In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and an offence against the faith is answered by armed men sworn to defend it.",
+          "text": "In {settlement} the temple has the garrison at its side. Soldiers keep the feast days, priests stand at the musters, and anyone who offends against the faith answers to armed men sworn to it.",
           "slots": [
             "settlement"
           ],
@@ -6504,7 +6504,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
             "garrison",
             "institution: temple"
           ],
-          "text": "Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the priests' word carries the weight of the garrison behind it.",
+          "text": "Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the garrison sees that the priests are obeyed.",
           "slots": [
             "settlement"
           ],
@@ -6529,7 +6529,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
             "institution: temple",
             "magic"
           ],
-          "text": "The temple in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring armed men to the door in the faith's name.",
+          "text": "A charm sold in the street or a spell worked behind a shutter can bring armed men to the door in {settlement}, because the temple is watching for heresy.",
           "slots": [
             "settlement"
           ],
@@ -6562,7 +6562,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "The faithful of {settlement} treat magic as heresy and hunt it as such: a suspicion is enough to bring the neighbours to the door.",
+          "text": "The faithful of {settlement} treat magic as heresy and hunt it as such, and a suspicion is enough to bring the neighbours to the door.",
           "slots": [
             "settlement"
           ],
@@ -6634,7 +6634,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "Some of {settlement}'s clergy work with its thieves: relics are sold twice, alms go missing, and no one in office asks where the money went. The fraud trades on the faith of ordinary folk.",
+          "text": "Some of {settlement}'s clergy work with its thieves. Relics are sold twice, alms go missing, and no one in office asks where the money went.",
           "slots": [
             "settlement"
           ],
@@ -6645,7 +6645,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "Folk in {settlement} pay for blessings and relics they half suspect are a fraud. The temple and the town's thieves share what their faith pays.",
+          "text": "Folk in {settlement} half suspect the blessings and relics they pay for are a fraud. The temple and the town's thieves share the money.",
           "slots": [
             "settlement"
           ],
@@ -6671,7 +6671,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
             "institution: temple",
             "magic"
           ],
-          "text": "In {settlement} the priests and the mages are hard to tell apart: the faith's rites use spellcraft, and the mages keep the feast days.",
+          "text": "The faith's rites in {settlement} use spellcraft and the mages keep its feast days, so it is hard to tell priests from mages.",
           "slots": [
             "settlement"
           ],

@@ -65,7 +65,7 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
     name:    'Cnocby',
     tier:    'village',
     terrain: 'mountain',
-    teaser:  'A mountain village on a through road, where the good timber has been cut faster than it can grow back, and the farms, the common grazing and the mill keep the place.',
+    teaser:  'A mountain village on a through road. The good timber was cut faster than it could grow back, and the village lives by its farms, common grazing and mill.',
     tags:    ['Mountain road', 'Exhausted timber', 'Farms and grazing'],
     config: {
       settType:         'village',
@@ -103,7 +103,7 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
     // are both among the three strongest powers in 100, "Iron" stands among what is bought in in 100, and none has any
     // iron of its own. Bars of iron are not promised: about one town in seven has a Smelter that works bought ore. The tag
     // "Merchant guilds" left: the guild house of that name stands in 78 of 100 and the power's name is "Merchants".
-    teaser:  'A harbour town with docks and a harbour master, where the merchants and the church hold power and all the iron comes from elsewhere.',
+    teaser:  'The merchants and the church hold power in this harbour town. It has docks and a harbour master, and all its iron comes from elsewhere.',
     tags:    ['Coastal trade', 'Merchants and church', 'Imported iron'],
     config: {
       settType:         'town',

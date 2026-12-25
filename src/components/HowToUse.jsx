@@ -192,7 +192,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
   { group: 'world', label: 'World', tabs: [
     ['npcs', 'NPCs', 'Everyone of note, with their place in a power, what they want and what they hide.'],
     ['relationships', 'Relationships', 'Who is tied to whom, and what is at stake in each conflict.'],
-    ['daily_life', 'Daily life', 'An ordinary day here, from the work before dawn to what nobody says aloud.'],
+    ['daily_life', 'Daily life', 'An ordinary day here, and what people will not talk about.'],
     ['traditions', 'Traditions', 'Festivals and rites: when each is kept, and why.'],
     ['history', 'History', 'The founding and what has happened since, down to the tensions of today.'],
     ['rumors', 'Rumours', 'What is being said. Only you are told whether it is true.'],
@@ -255,7 +255,7 @@ function ChangeSettlement() {
         <p>Under <Q>Notes</Q>, the <Q>Chronicle</Q> lists every change you have made, with what stood there before.</p>
         <p>Every day at 9 a.m. Eastern, a version is kept if the settlement has changed. Each one stays for 30 days. You find them on the <Q>Versions</Q> page, beside the <Q>Chronicle</Q>. To keep one yourself, press <Q>Take a snapshot</Q> under <Q>Actions</Q> there.</p>
         <p>Choose a version and press <Q>Preview</Q> to walk through the settlement as it was. <Q>Restore</Q> brings it back: every page, every person and your own words. Your notes stay as they are. If the settlement is shared, what comes back may be hidden from readers until you show it.</p>
-        <p>Changed your mind? <Q>Undo</Q> takes a restore back like any other change.</p>
+        <p><Q>Undo</Q> takes a restore back like any other change.</p>
       </div>
       <div className="guide-group">
         <SubHead id="change-a-text">Change a text</SubHead>
@@ -549,7 +549,7 @@ export default function HowToUse() {
   // literal header prop token in JSX) never sees it. Object keys use a colon.
   const header = {
     title: voiced ? VOICED_HEADER.title : 'Guide',
-    subtitle: voiced ? VOICED_HEADER.subtitleLead : 'What to press, from your first settlement to the night you run it.',
+    subtitle: voiced ? VOICED_HEADER.subtitleLead : 'How to forge a settlement, change it, share it and take it to the table.',
   };
 
   return (

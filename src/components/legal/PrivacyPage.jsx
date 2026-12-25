@@ -28,7 +28,7 @@ export default function PrivacyPage() {
     >
       <LegalSection heading="Your account and your work" short="Account and work" id="privacy-collect">
         <LegalP>
-          We collect little, on purpose, and we tell you what. If you create an account, we keep:
+          We deliberately collect little. If you create an account, we keep:
         </LegalP>
         <LegalList items={[
           'Your email address and your account settings.',

@@ -29,7 +29,7 @@ const { T } = await import(/* @vite-ignore */ `data:text/javascript;base64,${Buf
  * the writer composes it (B1c: [the T row's own line, ...the data pool]). @param {string} key @param {unknown} text */
 const memberOf = (key, text) => [{ text: T[key].position }, ...POSITION_VARIANTS[key]].some((r) => new RegExp(`^${r.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{(?:house|export|import)\\\}/g, '.+')}$`).test(String(text).replace(/ Still .+ as well\.$/, '')));
 /** PEOPLE-1 B1: the contested rows' own words, as the contested pools say them (`data/npcStructureVariants.js`): the anchor is the first that prints. @param {string} printed */
-const contestedWords = (printed) => ['many doubt', 'many question its right', "the seat's right is in doubt"].find((w) => printed.includes(w)) ?? 'many doubt';
+const contestedWords = (printed) => ['many doubt', 'many openly question its right', 'the seat they doubt'].find((w) => printed.includes(w)) ?? 'many doubt';
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
@@ -56,10 +56,10 @@ describe('TAIL-TIES-3 batch 1', () => {
     // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): the three hamlets hold a trade power now, so they are read
     // under the older law; r2r-hamlet-24 is the lowest hamlet of today with a trade's card and no power of the trade
     const NOT = [
-      ['r2r-hamlet-24', 'Runs a smaller house behind the leading one in the trade while the seat fails', 'disorder that lets the house get ahead'],
-      ['r2r-hamlet-57@law2', 'Runs a smaller house behind the leading one in quiet times', 'Growing into the leading house'],
-      ['r2r-hamlet-9@law2', 'Runs a smaller house behind the leading one in the trade while the seat fails', 'disorder that lets the house get ahead'],
-      ['r2r-hamlet-2@law2', 'bigger houses take more of the trade', 'big houses leave alone'],
+      ['r2r-hamlet-24', 'Runs a smaller house behind the leading one in the trade while the seat fails', 'Whatever the house wins in the disorder it can lose again'],
+      ['r2r-hamlet-57@law2', 'Runs a smaller house behind the leading one in quiet times', 'The leading house will not let a smaller one grow into its trade'],
+      ['r2r-hamlet-9@law2', 'Runs a smaller house behind the leading one in the trade while the seat fails', 'Whatever the house wins in the disorder it can lose again'],
+      ['r2r-hamlet-2@law2', 'losing trade to the bigger ones', 'big houses leave alone'],
     ];
     const failures = collectSeedFailures(NOT, ([seed, position, constraint]) => {
       const s = town(/** @type {string} */ (seed));
@@ -100,7 +100,7 @@ describe('TAIL-TIES-3 batch 1', () => {
     // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same faith's card anew, one name alone (was Palnatoke Andersson)
     expect(memberOf('religious__contested__dominant', card('r2r-village-47', 'Sulhana son of Domba').structuralPosition), 'the faith\'s contested row').toBe(true); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the row is pooled
     // RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second lane met, N-96 (a)): the Greek-inspired row names the same card, npc_gambling_den, anew (was Nikesipolis Angelos)
-    expect(card('r2r-town-113', 'Binhild Kämmererin').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
+    expect(card('r2r-town-113', 'Binhild Kämmererin').structuralPosition).toBe("Heads the crew while those who keep order are busy with the doubts about the seat."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
   });
 
   it('INSTEAD (b): the contested seat-holder still holds the seat on the card, in the condition\'s words', () => {

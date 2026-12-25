@@ -18,7 +18,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "COMBINATION C1: a high rung on a working approach": [
         {
           "angle": "visitor",
-          "text": "A {complexity} keeps everyone at {settlement} busy. Nobody here is waiting for work.",
+          "text": "A {complexity} keeps everyone at {settlement} in work.",
           "slots": [
             "complexity",
             "settlement"
@@ -47,7 +47,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no hunger",
             "prices steady"
           ],
-          "text": "Nobody here talks about the price of bread. The town is well off, and the talk is about what to build next.",
+          "text": "The town is well off, and people talk about what to build next. Nobody here talks about the price of bread.",
           "slots": [],
           "vid": 3
         },
@@ -69,7 +69,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: indebted",
             "no crisis: under_siege"
           ],
-          "text": "{settlement} is neither out of the way nor poor: its approach serves it, and the place does well on it.",
+          "text": "{settlement} does well out of being easy enough to reach.",
           "slots": [
             "settlement"
           ],
@@ -81,7 +81,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "no crisis: indebted"
           ],
-          "text": "{settlement} does well enough that a lean year would cost it comfort, not bread.",
+          "text": "In a lean year {settlement} would give up a few comforts and still have its bread.",
           "slots": [
             "settlement"
           ],
@@ -96,7 +96,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: threat",
             "no crisis: hunger"
           ],
-          "text": "{settlement} goes on doing well, and nobody there counts the margin closely.",
+          "text": "{settlement} is still doing well, and nobody there looks very hard at the accounts.",
           "slots": [
             "settlement"
           ],
@@ -109,7 +109,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "stores: >= 6"
           ],
-          "text": "{settlement} is richer than its road suggests. Nothing reaches it easily, yet its stores are deep and its halls are finished.",
+          "text": "Nothing reaches {settlement} easily, but its stores are deep and its halls are finished.",
           "slots": [
             "settlement"
           ],
@@ -132,7 +132,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "A narrow way in has not kept {settlement} poor. Little comes in by the road, and the people there are comfortable all the same.",
+          "text": "People in {settlement} live comfortably, though little comes in by the road.",
           "slots": [
             "settlement"
           ],
@@ -146,7 +146,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "no place debt"
           ],
-          "text": "With a little left over each year, {settlement} gets by on a {complexity}, and every year people argue over how to spend it.",
+          "text": "With a little left over each year for people to argue about, {settlement} gets by on a {complexity}.",
           "slots": [
             "settlement",
             "complexity"
@@ -170,10 +170,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis",
             "market"
           ],
-          "text": "Nothing about {settlement} looks rich or poor: the {access} is busy enough, the market is open, and nobody is building or selling up.",
+          "text": "The {access} at {settlement} is busy enough and the market is open. Nobody is building or selling up.",
           "slots": [
-            "settlement",
-            "access"
+            "access",
+            "settlement"
           ],
           "vid": 3
         },
@@ -195,7 +195,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "place debt"
           ],
-          "text": "{settlement} earns a middling living, and what is left at the year's end goes to pay what it owes.",
+          "text": "Each year {settlement} earns a middling living and puts what is left of it towards what it owes.",
           "slots": [
             "settlement"
           ],
@@ -236,7 +236,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: threat",
             "no crisis: plague_onset"
           ],
-          "text": "{settlement}'s {access} is busy, and the town is poor all the same, and so are the traders at its market.",
+          "text": "{settlement}'s {access} is busy, but the town and the traders at its market are poor.",
           "slots": [
             "settlement",
             "access"
@@ -248,7 +248,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "With the siege closing the roads, {settlement} has lost what passing trade used to leave behind, and the town feels the loss.",
+          "text": "With the siege closing the roads, {settlement} has lost what passing trade used to leave behind.",
           "slots": [
             "settlement"
           ],
@@ -259,7 +259,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "The siege has stopped {settlement}'s trade moving at all, and the money that trade brought in has stopped with it.",
+          "text": "The siege has stopped {settlement}'s trade and the money it brought in.",
           "slots": [
             "settlement"
           ],
@@ -298,7 +298,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "no crisis: plague_onset"
           ],
-          "text": "{settlement} is poor, and being well placed for trade has not changed that.",
+          "text": "{settlement} is well placed for trade, but it is still poor.",
           "slots": [
             "settlement"
           ],
@@ -323,7 +323,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "food: ≥ secure",
             "no crisis: under_siege"
           ],
-          "text": "{settlement} lives on a {complexity} that feeds it and no more, and the road in is too poor to bring anything extra.",
+          "text": "The road into {settlement} is too poor to bring anything extra. The town lives on a {complexity} that feeds it and no more.",
           "slots": [
             "settlement",
             "complexity"
@@ -332,7 +332,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
-          "text": "{settlement} is poor and hard to reach, and nobody here expects either to change.",
+          "text": "{settlement} is poor and hard to reach, and people here expect it to stay that way.",
           "slots": [
             "settlement"
           ],
@@ -460,7 +460,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "{settlement} does not grow enough to eat. Food comes in from outside every week, and the town pays for it every week.",
+          "text": "{settlement} does not grow enough to eat. Every week it pays for food from outside.",
           "slots": [
             "settlement"
           ],
@@ -472,7 +472,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "grain",
             "no crisis: under_siege"
           ],
-          "text": "Bread here is bought, not simply had. The fields do not cover the town and everyone knows which day the carts come.",
+          "text": "Bread here is bought. The fields do not cover the town, and everyone knows which day the carts come.",
           "slots": [],
           "vid": 2
         },
@@ -482,7 +482,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "institution: granary",
             "grain"
           ],
-          "text": "The granary at {settlement} is filled from carts, not from the town's own fields.",
+          "text": "The town's own fields do not keep the granary at {settlement} full.",
           "slots": [
             "settlement"
           ],
@@ -504,7 +504,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "The gap between what {settlement} raises and what it eats is there every day, and every day it has to be filled.",
+          "text": "Every day {settlement} eats more than it raises and has to find the rest.",
           "slots": [
             "settlement"
           ],
@@ -517,7 +517,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no hunger"
           ],
-          "text": "{settlement} eats well below what it raises. The excess is counted, stored, and argued over rather than needed.",
+          "text": "{settlement} eats well below what it raises. The excess goes into store, and people argue over it.",
           "slots": [
             "settlement"
           ],
@@ -529,7 +529,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "grain",
             "no hunger"
           ],
-          "text": "The talk about food here is about price, not about enough. The fields have been good to the town and the stores show it.",
+          "text": "When people here talk about food, they talk about its price. The fields have been good to the town and the stores show it.",
           "slots": [],
           "vid": 2
         },
@@ -593,7 +593,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no hunger"
           ],
-          "text": "{settlement} does more than feed itself: what it raises leaves something over.",
+          "text": "{settlement} feeds itself and has something over.",
           "slots": [
             "settlement"
           ],
@@ -617,7 +617,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: any"
           ],
-          "text": "What {settlement} raises and what {settlement} eats come out level. There is no shortfall to cover and nothing spare to sell.",
+          "text": "What {settlement} raises and what {settlement} eats come out level, so none is left to sell.",
           "slots": [
             "settlement"
           ],
@@ -628,7 +628,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no hunger"
           ],
-          "text": "Food is not a subject here. The town feeds itself, and it feeds itself exactly.",
+          "text": "The town feeds itself with nothing left over. Nobody here talks much about food.",
           "slots": [],
           "vid": 2
         },
@@ -638,7 +638,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "grain",
             "crisis: any"
           ],
-          "text": "{settlement} sits level on food. The fields answer the town and no further, so a single failure would be felt at once and a good season would not be noticed.",
+          "text": "{settlement} grows just as much food as it eats, so a single failure would be felt at once.",
           "slots": [
             "settlement"
           ],
@@ -649,7 +649,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "hunger"
           ],
-          "text": "{settlement}'s fields and its mouths came out level before the hunger. Now the stores make up the difference, and the stores are being drawn down.",
+          "text": "Before the hunger {settlement}'s fields fed the town and no more. Now the difference comes out of the stores.",
           "slots": [
             "settlement"
           ],
@@ -663,7 +663,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "institution: granary",
             "crisis: any"
           ],
-          "text": "The granary stands near its capacity going into {season}. The stores reach past the turn of the year with room to spare.",
+          "text": "There is little room left in the granary this {season}.",
           "slots": [
             "season"
           ],
@@ -675,10 +675,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "institution: granary",
             "no hunger"
           ],
-          "text": "Nobody is counting sacks in {settlement} this {season}. The granary is full and the argument is about the overflow.",
+          "text": "With the granary full this {season}, people in {settlement} argue about what to do with the rest.",
           "slots": [
-            "settlement",
-            "season"
+            "season",
+            "settlement"
           ],
           "vid": 2
         },
@@ -714,7 +714,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no institution: granary",
             "stores: ≥ 3"
           ],
-          "text": "The stores go into {season} deep, and they reach past the turn of the year with room to spare.",
+          "text": "The stores go into {season} deep, with more in them than the season needs.",
           "slots": [
             "season"
           ],
@@ -740,7 +740,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: granary"
           ],
-          "text": "The granary holds a working reserve into {season}: enough to carry the town through, not enough to lend.",
+          "text": "The granary holds enough to carry the town through {season}, but none to lend.",
           "slots": [
             "season"
           ],
@@ -751,10 +751,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: granary"
           ],
-          "text": "The stores will do. That is the whole of what {settlement} says about its granary this {season}.",
+          "text": "Asked about the granary this {season}, people in {settlement} say that it will do.",
           "slots": [
-            "settlement",
-            "season"
+            "season",
+            "settlement"
           ],
           "vid": 2
         },
@@ -775,7 +775,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no institution: granary"
           ],
-          "text": "The stores hold a working reserve into {season}: enough to carry the town through, not enough to lend.",
+          "text": "The stores hold enough to carry the town through {season}, but none to lend.",
           "slots": [
             "season"
           ],
@@ -788,7 +788,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: granary"
           ],
-          "text": "{settlement}'s granary runs thin this {season}. The granary's tally is checked every week now, and it shows weeks of food left, not seasons.",
+          "text": "{settlement}'s granary runs thin this {season}. It is counted every week, because there are only weeks of food left.",
           "slots": [
             "settlement",
             "season"
@@ -800,7 +800,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: granary"
           ],
-          "text": "People in {settlement} have begun asking when the granary was last this low. Nobody yet asks what happens when it is empty.",
+          "text": "People in {settlement} have started asking when the granary was last this low.",
           "slots": [
             "settlement"
           ],
@@ -823,7 +823,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no institution: granary"
           ],
-          "text": "The stores run thin this {season}. What is left is measured in weeks rather than seasons.",
+          "text": "The stores run thin this {season}, with only weeks of food left in them.",
           "slots": [
             "season"
           ],
@@ -854,7 +854,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: granary"
           ],
-          "text": "Ask about the stores in {settlement} and you get a short answer and a changed subject. The granary is all but empty and {season} has not turned.",
+          "text": "People in {settlement} would rather not talk about the stores. The granary is all but empty and {season} has not turned.",
           "slots": [
             "settlement",
             "season"
@@ -1031,7 +1031,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "The roads have gone quiet. Little reaches the markets, and what the town depends on is not arriving.",
+          "text": "Little reaches the markets by road, and what the town depends on is not arriving.",
           "slots": [],
           "vid": 0
         },
@@ -1040,7 +1040,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "gate"
           ],
-          "text": "Fewer carts reach {settlement}'s gate than the town has paid for, and what is missing is what the town cannot make for itself.",
+          "text": "Carts that {settlement} has paid for are not reaching its gate, and the town cannot make what they carry.",
           "slots": [
             "settlement"
           ],
@@ -1051,7 +1051,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "Market days are quiet and short. The stalls that depend on the roads are the ones standing empty.",
+          "text": "The stalls that live off the roads stand empty, so market days are quiet and short.",
           "slots": [],
           "vid": 2
         },
@@ -1073,7 +1073,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "Little moves on {settlement}'s roads and the books barely register it. The town buys and sells almost nothing beyond its own walls.",
+          "text": "Little moves on {settlement}'s roads. It hardly matters, because the town buys and sells almost nothing beyond its own walls.",
           "slots": [
             "settlement"
           ],
@@ -1084,7 +1084,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "grain"
           ],
-          "text": "The roads are quiet. {settlement} lives off its own fields, so what it misses is news and company, not food.",
+          "text": "The roads are quiet. {settlement} lives off its own fields and misses only the news and the company.",
           "slots": [
             "settlement"
           ],
@@ -1106,7 +1106,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "Little moves on {settlement}'s roads and the books barely register it. The town buys and sells almost nothing beyond its own bounds.",
+          "text": "Little moves on {settlement}'s roads. It hardly matters, because the town buys and sells almost nothing beyond its own bounds.",
           "slots": [
             "settlement"
           ],
@@ -1119,7 +1119,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Caravans keep to their rounds. Trade moves at its accustomed pace.",
+          "text": "Caravans keep to their rounds, much as they always have.",
           "slots": [],
           "vid": 0
         },
@@ -1129,7 +1129,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "no crisis: under_siege"
           ],
-          "text": "The traffic through {settlement} matches what the ledgers expect of it. Arrivals and departures come out even, week on week.",
+          "text": "As much leaves {settlement} as arrives, week on week, which is about what the ledgers expect.",
           "slots": [
             "settlement"
           ],
@@ -1140,7 +1140,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: threat"
           ],
-          "text": "The carts come when the carts come. Nobody is watching the road for them.",
+          "text": "Nobody watches the road for the carts, which come when they come.",
           "slots": [],
           "vid": 2
         },
@@ -1175,14 +1175,15 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "market",
             "no crisis: under_siege"
           ],
-          "text": "The roads are busy. Caravans arrive thick and depart laden, and the markets are well-fed.",
+          "text": "Caravans crowd the roads both ways, and the markets are busy.",
           "slots": [],
           "vid": 0
         },
         {
           "angle": "ledger",
           "marks": [
-            "market"
+            "market",
+            "no crisis: famine"
           ],
           "text": "More is moving through {settlement} than the town's own trade accounts for. Everything the market depends on arrives ahead of its need.",
           "slots": [
@@ -1193,9 +1194,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "market"
+            "market",
+            "no crisis: famine"
           ],
-          "text": "The yard is full most mornings and the market is fat on it. What the town cannot make, the town can simply buy.",
+          "text": "The yard is full most mornings and the market does well out of it. What the town cannot make, it can buy.",
           "slots": [],
           "vid": 2
         },
@@ -1237,7 +1239,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "The traffic on these roads outruns the market. What arrives is mostly going somewhere else.",
+          "text": "More comes along these roads than the market can use, mostly on its way somewhere else.",
           "slots": [],
           "vid": 3
         }
@@ -1358,7 +1360,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "What this market talks about is the cost of {good}. It is dear, it has been dear, and the crier says so before he says anything else.",
+          "text": "This market talks about little but the cost of {good}. It has been dear for a while, and the crier calls it first.",
           "slots": [
             "good"
           ],
@@ -1407,7 +1409,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Anyone selling {good} in {settlement} is selling it badly. There is too much of it and the price says so.",
+          "text": "There is so much {good} in {settlement} that those who sell it get little for it.",
           "slots": [
             "good",
             "settlement"
@@ -1444,7 +1446,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "Nothing in {settlement}'s market is priced out of the ordinary. Every good the town trades sits within its accustomed reckoning.",
+          "text": "Every good the town trades is at its usual price in {settlement}'s market.",
           "slots": [
             "settlement"
           ],
@@ -1455,7 +1457,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "The crier has nothing to make a noise about. Prices here are what prices here usually are.",
+          "text": "The crier has little to shout about, with prices here what they usually are.",
           "slots": [],
           "vid": 2
         },
@@ -1499,7 +1501,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "Sellers here are doing well and so are buyers, which is not the ordinary shape of a market and is the first thing a trader will remark on.",
+          "text": "Sellers here are doing well and so are buyers, which is the first thing a trader will remark on.",
           "slots": [],
           "vid": 2
         },
@@ -1611,7 +1613,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "IMPAIRED (canonical scarce), with a named dependency": [
         {
           "angle": "ledger",
-          "text": "The {chain} is running below what it should. It wants {resource} the town cannot supply, and the shortfall reaches the services that draw on it.",
+          "text": "The {chain} is running below what it should, for want of {resource} the town cannot supply, and the services that draw on it run short too.",
           "slots": [
             "chain",
             "resource"
@@ -1620,7 +1622,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "{institution} is still open and still short. What it needs has not been coming, and the work it cannot do is felt further down.",
+          "text": "{institution} is still open, but what it needs has not been coming. The trades that wait on its work feel it.",
           "slots": [
             "institution"
           ],
@@ -1640,7 +1642,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "VULNERABLE (canonical strained)": [
         {
           "angle": "ledger",
-          "text": "The {chain} runs, and it runs on no margin. Every input it needs is arriving and none of it is arriving spare.",
+          "text": "The {chain} gets everything it needs and nothing over.",
           "slots": [
             "chain"
           ],
@@ -1648,7 +1650,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
-          "text": "The {chain} is intact and exposed at once. It works while everything holds and has nothing behind it if one link gives.",
+          "text": "The {chain} works as long as everything holds. There is nothing behind it if one link gives.",
           "slots": [
             "chain"
           ],
@@ -1656,7 +1658,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The people working the {chain} are not idle and are not comfortable. One bad month upstream would put them down.",
+          "text": "The people working the {chain} have enough to do for now. One bad month upstream would put them out of work.",
           "slots": [
             "chain"
           ],
@@ -1666,10 +1668,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "RUNNING (canonical stable): draw only with the note fields empty (R-DST-F)": [
         {
           "angle": "ledger",
-          "text": "The {chain} runs whole. {institution} has what it needs, the outputs come off as expected, and nothing in the line is being covered for.",
+          "text": "{institution} has what it needs for the {chain} to turn out what it should.",
           "slots": [
-            "chain",
-            "institution"
+            "institution",
+            "chain"
           ],
           "vid": 1
         },
@@ -1686,7 +1688,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Nobody talks about the {chain}. It works, it has worked, and the town's attention is elsewhere.",
+          "text": "Nobody talks about the {chain}, because it works.",
           "slots": [
             "chain"
           ],
@@ -1696,7 +1698,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "ENTREPÔT": [
         {
           "angle": "ledger",
-          "text": "{settlement} does not make {good}; it handles it. The goods enter, change hands and leave, and the town's earnings are in the handling.",
+          "text": "{settlement} makes no {good} of its own. The goods enter, change hands and leave, and the town is paid for the handling.",
           "slots": [
             "settlement",
             "good"
@@ -1705,13 +1707,13 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "What passes through here does not stay long enough to be made into anything. The warehouses are full and the workshops are not.",
+          "text": "What passes through here fills the warehouses and does not stay long enough to be made into anything.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "street",
-          "text": "The trade belongs to other places. {settlement}'s part of it is the road, the yard and the cut.",
+          "text": "The trade belongs to other places. {settlement} provides the road and the yard, and takes its cut.",
           "slots": [
             "settlement"
           ],
@@ -1721,7 +1723,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "MAGICALLY SUSTAINED: a small prop (low magicRecovery)": [
         {
           "angle": "ledger",
-          "text": "The {chain} is held up by a working rather than by its own supply, and the working covers a corner of what the line needs.",
+          "text": "The {chain} leans on a working that covers only a corner of what the line needs.",
           "slots": [
             "chain"
           ],
@@ -1729,7 +1731,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
-          "text": "The {chain} is standing on a prop. The prop is real and it is small. Most of what the line lacks, it still lacks.",
+          "text": "A small working props up the {chain}, though most of what the line lacks is still missing.",
           "slots": [
             "chain"
           ],
@@ -1737,7 +1739,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The {chain} runs on {institution}'s craft and everyone knows the craft is not enough. It buys time; it does not buy supply.",
+          "text": "The {chain} runs on {institution}'s craft, which everyone knows is not enough.",
           "slots": [
             "chain",
             "institution"
@@ -1748,7 +1750,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "MAGICALLY SUSTAINED: a large prop (high magicRecovery)": [
         {
           "angle": "ledger",
-          "text": "{settlement}'s {chain} runs almost as it should, but on a working, not on its own supply.",
+          "text": "{settlement}'s {chain} runs almost as it should, with a working in place of its own supply.",
           "slots": [
             "settlement",
             "chain"
@@ -1766,7 +1768,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "counterforce",
-          "text": "The {chain} should have failed and has not. What it lost is being made good by a working strong enough to stand in for nearly all of it.",
+          "text": "The {chain} should have failed by now. A working strong enough to stand in for nearly all of its supply keeps it going.",
           "slots": [
             "chain"
           ],
@@ -1776,7 +1778,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "OPERATIONAL: the service economy (no line of supply behind it)": [
         {
           "angle": "ledger",
-          "text": "{institution} sells work rather than goods. There is no line of supply to break. The service stands as long as the house stands.",
+          "text": "{institution} sells work, so there is no line of supply to break. The service lasts as long as the house does.",
           "slots": [
             "institution"
           ],
@@ -1784,7 +1786,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "What {institution} offers, {settlement} has. It is not a trade with a road attached.",
+          "text": "What {institution} offers {settlement} does not depend on the roads.",
           "slots": [
             "institution",
             "settlement"
@@ -1793,7 +1795,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "Some of what this town earns has no cargo at all. {institution} answers people, and people come.",
+          "text": "This town also earns without selling goods: people come to {institution} and pay for its work.",
           "slots": [
             "institution"
           ],
@@ -1939,10 +1941,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "gate"
           ],
-          "text": "Follow {resource} through {settlement} and it does not stop anywhere. It goes into {institution} raw and comes out of the gates as {good}.",
+          "text": "At {settlement} {resource} goes into {institution} raw and comes out of the gates as {good}.",
           "slots": [
-            "resource",
             "settlement",
+            "resource",
             "institution",
             "good"
           ],
@@ -1964,7 +1966,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "A PROCESSING HOUSE MISSING FROM THE ROSTER": [
         {
           "angle": "ledger",
-          "text": "{settlement} has the {resource} and not the {institution}. The line ends where the working should begin, and the raw goods go out raw or not at all.",
+          "text": "{settlement} has the {resource} but no {institution} to work it, so the goods go out raw or not at all.",
           "slots": [
             "settlement",
             "resource",
@@ -1983,7 +1985,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The step that would make {resource} into {good} is not here. It has to be sent for, or done without.",
+          "text": "Nobody here makes {resource} into {good}. The town sends for it or does without.",
           "slots": [
             "resource",
             "good"
@@ -1994,7 +1996,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "UPSTREAM LINK COVERED BY AN IMPORT": [
         {
           "angle": "ledger",
-          "text": "{settlement} does not raise the {resource} its {chain} runs on. It buys it, and the line works exactly as long as the buying does.",
+          "text": "{settlement} buys the {resource} its {chain} runs on. If the buying stopped, so would the work.",
           "slots": [
             "settlement",
             "resource",
@@ -2017,7 +2019,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "What goes into the {chain} comes from elsewhere. The work is local; the material is not.",
+          "text": "The {chain} is worked here, with material that comes from elsewhere.",
           "slots": [
             "chain"
           ],
@@ -2027,7 +2029,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "RESOURCE DEPLETED": [
         {
           "angle": "ledger",
-          "text": "The {resource} is worked out. The line above {institution} is still drawn on the rolls and there is nothing coming down it.",
+          "text": "The {resource} is worked out. The rolls still show it feeding {institution}, but nothing comes.",
           "slots": [
             "resource",
             "institution"
@@ -2036,7 +2038,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "elder",
-          "text": "‹needs a dated depletion› {settlement}'s {resource} gave out {timeband_since} and the town has not found another. The workings are still there; what was in them is not.",
+          "text": "‹needs a dated depletion› {settlement}'s {resource} gave out {timeband_since} and the town has not found another. The workings stand empty.",
           "slots": [
             "settlement",
             "resource",
@@ -2046,7 +2048,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "What {institution} still works, it works on what is left. The {resource} is exhausted and the line is running down the last of it.",
+          "text": "{institution} is working through the last of the {resource}, now that the source is exhausted.",
           "slots": [
             "institution",
             "resource"
@@ -2072,7 +2074,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "Follow {good} through {settlement} and you find no workshop at all: only a yard, a clerk, and the next road.",
+          "text": "There is no workshop for {good} at {settlement}, only a yard and a clerk and the road onward.",
           "slots": [
             "good",
             "settlement"
@@ -2084,7 +2086,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "The town does not make it and does not use it. The town moves it.",
+          "text": "The town only moves it on. Nobody here makes it or uses it.",
           "slots": [],
           "vid": 3
         }
@@ -2101,7 +2103,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "The workings above {settlement} sit idle. It is not that there is nothing in them; it is that nothing can be got away from them.",
+          "text": "The workings above {settlement} sit idle, since nothing from them can be got away.",
           "slots": [
             "settlement"
           ],
@@ -2109,7 +2111,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The town has the {resource} and no use for it. Without a road out, the ground might as well be empty.",
+          "text": "The town has the {resource} and no road to send it out by, so it stays in the ground.",
           "slots": [
             "resource"
           ],
@@ -2226,7 +2228,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "colour"
           ],
-          "text": "A large share of what {settlement} earns is earned out of sight, and none of it by accident.",
+          "text": "A large share of what {settlement} earns is earned out of sight.",
           "slots": [
             "settlement"
           ],
@@ -2238,7 +2240,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "colour"
           ],
-          "text": "A good share of the business of this town is done quietly, and the quiet part is not hiding especially hard.",
+          "text": "A good share of this town's business goes unrecorded. Nobody takes much trouble to hide it.",
           "slots": [],
           "vid": 2
         },
@@ -2261,7 +2263,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "guild"
           ],
-          "text": "The guilds are losing their grip a little further each season. Anyone can undercut a guild price by simply not being in the guild.",
+          "text": "The guilds are losing their grip a little further each season, since anyone outside them can sell for less.",
           "slots": [],
           "vid": 4
         }
@@ -2305,7 +2307,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "market"
           ],
-          "text": "The prices in this market do not quite add up for a stranger who assumes everyone is paying the same fees. They are not.",
+          "text": "The prices in this market puzzle strangers, who assume that everyone is paying the same fees.",
           "slots": [],
           "vid": 3
         },
@@ -2338,7 +2340,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "Ask how to bring goods into {settlement} cheaply and somebody will tell you, with a nod towards the quieter way in.",
+          "text": "It is easy to find out at {settlement} how to bring goods in cheaply and unseen.",
           "slots": [
             "settlement"
           ],
@@ -2349,7 +2351,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no market"
           ],
-          "text": "Much of what changes hands at {settlement} changes hands quietly, between people who would rather nobody counted it.",
+          "text": "Much of the trade at {settlement} is done in private, between people who would rather not record it.",
           "slots": [
             "settlement"
           ],
@@ -2360,7 +2362,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "With the siege on, what still changes hands inside {settlement} changes hands quietly, and nobody writes any of it down.",
+          "text": "With the siege on, whatever trade is left inside {settlement} is done in private and goes unrecorded.",
           "slots": [
             "settlement"
           ],
@@ -2375,7 +2377,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: famine",
             "no crisis: under_siege"
           ],
-          "text": "Some petty theft goes on here, and some trading without a licence. It is a nuisance, nothing more.",
+          "text": "Some petty theft goes on here, and some trading without a licence.",
           "slots": [],
           "vid": 0
         },
@@ -2407,7 +2409,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "no organised crime"
           ],
-          "text": "What passes for a shadow economy here has never grown into one. There is unlicensed trade and nothing organized behind it.",
+          "text": "People who trade without a licence here each do it on their own.",
           "slots": [],
           "vid": 3
         },
@@ -2427,7 +2429,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "organised crime"
           ],
-          "text": "The shadow trade at {settlement} is small, but it is not casual: somebody organizes it.",
+          "text": "The shadow trade at {settlement} is small, but somebody organizes it.",
           "slots": [
             "settlement"
           ],
@@ -2453,7 +2455,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "colour"
           ],
-          "text": "Ask the right person at {settlement} for a charm or a rare reagent and it can be had by nightfall, with no licence and no question about where it came from.",
+          "text": "The right person at {settlement} can get a charm or a rare reagent by nightfall, with no licence and no word of where it came from.",
           "slots": [
             "settlement"
           ],
@@ -2477,7 +2479,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "colour"
           ],
-          "text": "At {settlement} the faith comes before trade. The religious houses carry more weight in the town's business than its merchants do, and much of that business is done on their terms.",
+          "text": "Much of {settlement}'s business is done on the terms of its religious houses, which carry more weight in it than the merchants do.",
           "slots": [
             "settlement"
           ],
@@ -2501,7 +2503,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "colour"
           ],
-          "text": "A merchant arriving at {settlement} soon learns that the religious house has the last word on who trades here and on what terms.",
+          "text": "At {settlement} the religious house has the last word on who trades and on what terms.",
           "slots": [
             "settlement"
           ],
@@ -2837,7 +2839,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "SUBSISTENCE": [
         {
           "angle": "street",
-          "text": "{settlement} eats what it raises and keeps almost nothing back. A year here is measured by whether it was got through.",
+          "text": "{settlement} eats what it raises and keeps almost nothing back. People here call it a good year if they get through it.",
           "slots": [
             "settlement"
           ],
@@ -2845,13 +2847,13 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "There is no spare anything in this town: no spare grain, no spare coin, no spare hands. What it has is what it is using.",
+          "text": "This town has no spare grain, coin or hands.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "ledger",
-          "text": "The accounts run to survival and stop. Nothing is set aside because there is nothing to set aside.",
+          "text": "The town earns enough to stay alive but never anything to set aside.",
           "slots": [],
           "vid": 3
         }
@@ -2862,7 +2864,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} is short more often than not. Some needs are met and some are postponed, and which is which changes month to month.",
+          "text": "{settlement} is short more often than not. Some needs are met and others put off, not always the same ones.",
           "slots": [
             "settlement"
           ],
@@ -2883,7 +2885,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "market",
             "no crisis: hunger"
           ],
-          "text": "The shortage at {settlement} shows in small things: a repair not made, a stall not restocked, a hall not heated.",
+          "text": "At {settlement} repairs are put off, halls go unheated, and some stalls have not been restocked.",
           "slots": [
             "settlement"
           ],
@@ -2927,7 +2929,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "A newcomer to {settlement} soon learns that most people here are owed money and owe some too.",
+          "text": "Most people at {settlement} owe money and are owed some too.",
           "slots": [
             "settlement"
           ],
@@ -2942,7 +2944,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "food: ≥ secure",
             "no need not brought in: any"
           ],
-          "text": "{settlement} covers what it must and nothing beyond. Every essential is accounted for and there is no line for anything else.",
+          "text": "{settlement} can pay for the essentials and nothing more.",
           "slots": [
             "settlement"
           ],
@@ -2975,7 +2977,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: any"
           ],
-          "text": "Money is short in {settlement}, and most households spend what they earn as soon as it comes in.",
+          "text": "Most households in {settlement} spend what they earn as soon as it comes in, because money is short.",
           "slots": [
             "settlement"
           ],
@@ -2987,7 +2989,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "food: = pressured"
           ],
-          "text": "{settlement} pays for what it must and nothing beyond, and it does not raise all the food it eats.",
+          "text": "{settlement} pays only for what it must, and it does not raise all the food it eats.",
           "slots": [
             "settlement"
           ],
@@ -3000,7 +3002,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "food: ≥ secure",
             "need not brought in: any"
           ],
-          "text": "{settlement} feeds itself and has nothing to spare. Some of what its work needs does not reach it, and there is no line for anything else.",
+          "text": "{settlement} feeds itself and has nothing to spare. Some of what its work needs does not reach it, and there is no money for anything else.",
           "slots": [
             "settlement"
           ],
@@ -3014,7 +3016,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "no place debt"
           ],
-          "text": "{settlement}'s treasury takes in a little more than it pays out each year. It is enough, and no more.",
+          "text": "{settlement}'s treasury takes in a little more than it pays out each year, which is just enough.",
           "slots": [
             "settlement"
           ],
@@ -3025,7 +3027,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis"
           ],
-          "text": "Money at {settlement} is neither comfortable nor tight, and that is what people here expect of it.",
+          "text": "Money at {settlement} is neither comfortable nor tight, as people here expect.",
           "slots": [
             "settlement"
           ],
@@ -3038,7 +3040,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no place debt",
             "no nothing laid by"
           ],
-          "text": "Nothing about {settlement}'s condition asks to be remarked on. The town pays its own way and has a little in hand.",
+          "text": "{settlement} pays its own way and has a little in hand.",
           "slots": [
             "settlement"
           ],
@@ -3051,7 +3053,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "no place debt"
           ],
-          "text": "{settlement}'s accounts still balance, and that is the one thing about the town the crisis has not yet reached.",
+          "text": "Even with the crisis on, {settlement}'s accounts still balance.",
           "slots": [
             "settlement"
           ],
@@ -3063,7 +3065,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "place debt"
           ],
-          "text": "{settlement}'s treasury meets the year's costs. It does not meet the debt.",
+          "text": "{settlement}'s treasury can meet the year's costs but not the debt.",
           "slots": [
             "settlement"
           ],
@@ -3078,7 +3080,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no place debt",
             "no nothing laid by"
           ],
-          "text": "{settlement}'s purse closes every year ahead. The margin is not large but it is dependable, and there is money laid by behind it.",
+          "text": "{settlement}'s purse closes every year ahead. The margin is small but dependable, and there is money laid by.",
           "slots": [
             "settlement"
           ],
@@ -3090,7 +3092,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no place debt",
             "no nothing laid by"
           ],
-          "text": "People here put things by, and can. That is the difference between this town and a poorer one.",
+          "text": "People here can afford to put things by.",
           "slots": [],
           "vid": 2
         },
@@ -3100,7 +3102,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "food: ≥ secure",
             "stores: ≥ 3"
           ],
-          "text": "The town is plainly comfortable. The buildings are finished rather than patched, and the stores are more than the season needs.",
+          "text": "The town is comfortable enough to finish its buildings well, and the stores are more than the season needs.",
           "slots": [],
           "vid": 3
         },
@@ -3151,7 +3153,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "{settlement} is visibly well off. The halls, the walls and the roads are all better than a town this size strictly requires.",
+          "text": "{settlement} is visibly well off, with better halls, walls and roads than a town this size needs.",
           "slots": [
             "settlement"
           ],
@@ -3163,7 +3165,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no place debt",
             "no nothing laid by"
           ],
-          "text": "There is money here and it goes into the town. Nobody argues about whether a thing can be afforded, only about whether it should be done.",
+          "text": "There is money here and it goes into the town. When people argue over what should be done, the cost hardly comes into it.",
           "slots": [],
           "vid": 3
         },
@@ -3172,7 +3174,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "{settlement} is visibly well off. The halls, the houses and the roads are all better than a town this size strictly requires.",
+          "text": "{settlement} is visibly well off, with better halls, houses and roads than a town this size needs.",
           "slots": [
             "settlement"
           ],
@@ -3195,7 +3197,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} is well past getting by and short of the deepest wealth: it spends freely on itself, and keeps no great hoard.",
+          "text": "{settlement} spends freely on itself and keeps no great hoard.",
           "slots": [
             "settlement"
           ],
@@ -3236,7 +3238,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "market",
             "crisis: any"
           ],
-          "text": "The wealth here is not the kind a stranger has to look for. It is in the scale of everything at once: the gates, the halls, the goods on ordinary stalls.",
+          "text": "A stranger sees the wealth here straight away, in the size of the gates and the halls and in the goods on ordinary stalls.",
           "slots": [],
           "vid": 2
         },
@@ -3246,7 +3248,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no place debt",
             "no nothing laid by"
           ],
-          "text": "The town is rich and behaves like it. What would be a crisis elsewhere is an expense here.",
+          "text": "The town is rich and behaves like it. Most of its troubles can be settled with money.",
           "slots": [],
           "vid": 3
         },
@@ -3281,7 +3283,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Food is what holds {settlement} back. However its trades do, the town cannot grow richer while it cannot feed itself.",
+          "text": "{settlement} cannot grow richer while it cannot feed itself, however well its trades do.",
           "slots": [
             "settlement"
           ],
@@ -3303,7 +3305,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} will stay poor for as long as it stays hungry; the next good harvest matters more to its fortunes than any trade.",
+          "text": "{settlement}'s fortunes will not mend for as long as it stays hungry; the next good harvest matters more to them than any trade.",
           "slots": [
             "settlement"
           ],
@@ -3316,7 +3318,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "Feeding {settlement} costs it. The money spent bringing food in or making up the shortfall is money the town does not keep.",
+          "text": "{settlement} is the poorer for what it spends on bringing food in or making up the shortfall.",
           "slots": [
             "settlement"
           ],
@@ -3338,7 +3340,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "As long as food costs {settlement} this much, the town's fortunes will sit a step lower than its work deserves.",
+          "text": "{settlement} will not do as well as its work deserves for as long as food costs it this much.",
           "slots": [
             "settlement"
           ],
@@ -3353,7 +3355,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "food surplus",
             "no crisis: famine"
           ],
-          "text": "Full stores help {settlement}'s fortunes. With food to spare and a granary to keep it in, the town has more to trade and less to fear from a bad year.",
+          "text": "With food to spare and a granary to keep it in, {settlement} has more to trade and less to fear from a bad year.",
           "slots": [
             "settlement"
           ],
@@ -3364,7 +3366,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: granary"
           ],
-          "text": "Nobody at {settlement} worries much about the next meal, and the spare food in the granary is part of why the town does as well as it does.",
+          "text": "{settlement} does as well as it does partly because there is spare food in the granary.",
           "slots": [
             "settlement"
           ],
@@ -3400,7 +3402,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: famine",
             "no crisis: under_siege"
           ],
-          "text": "A lean month at {settlement} is something people talk about, not something they live through, and the full larders are part of why the place does well.",
+          "text": "People at {settlement} hardly feel a lean month. The full larders are part of why the place does well.",
           "slots": [
             "settlement"
           ],
@@ -3646,7 +3648,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "grain",
             "no hunger"
           ],
-          "text": "Food is the least of it here. The fields have been generous and the stores can take a failure without anyone going short.",
+          "text": "The fields have been generous, so the stores can take a failure without anyone going short.",
           "slots": [],
           "vid": 2
         },
@@ -3655,7 +3657,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no hunger"
           ],
-          "text": "Visitors to {settlement} are fed generously, and nobody local thinks it worth remarking.",
+          "text": "Visitors to {settlement} are fed generously.",
           "slots": [
             "settlement"
           ],
@@ -3691,7 +3693,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no hunger",
             "no crisis"
           ],
-          "text": "The town eats. It is not a subject anyone raises unprompted.",
+          "text": "There is enough food here. It is not a subject anyone raises unprompted.",
           "slots": [],
           "vid": 2
         },
@@ -3712,7 +3714,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "hunger"
           ],
-          "text": "The town ate well enough until the hunger came, and the margin it had is the first thing the hunger has spent.",
+          "text": "The town ate well enough until the hunger came. What it had over went first.",
           "slots": [],
           "vid": 4
         },
@@ -3721,7 +3723,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "hunger"
           ],
-          "text": "{settlement}'s counts came out ahead before the hunger; they do not now, and nobody at {settlement} calls the town fed.",
+          "text": "{settlement}'s counts came out ahead until the hunger. Now they do not, and {settlement} no longer calls itself well fed.",
           "slots": [
             "settlement"
           ],
@@ -3756,7 +3758,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no hunger"
           ],
-          "text": "Nothing on {settlement}'s tables suggests to a visitor that food is a worry here.",
+          "text": "Food is no worry at {settlement}, as any visitor can tell from the tables.",
           "slots": [
             "settlement"
           ],
@@ -3767,7 +3769,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no hunger"
           ],
-          "text": "Food is not what keeps {settlement}'s people awake: whether the place grows it or buys it, the need is met.",
+          "text": "Whether {settlement} grows its food or buys it, there is as much as it needs.",
           "slots": [
             "settlement"
           ],
@@ -3778,7 +3780,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no hunger"
           ],
-          "text": "Food reaches {settlement}'s tables as fast as it is eaten, and nobody has to think about the pace.",
+          "text": "Food reaches {settlement}'s tables as fast as it is eaten.",
           "slots": [
             "settlement"
           ],
@@ -3815,7 +3817,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no hunger",
             "stores: < 3"
           ],
-          "text": "{settlement} is not hungry and has no cushion. A shock to the fields or the road would be felt inside a season.",
+          "text": "{settlement} does not go hungry, but any trouble with the fields or the road would be felt inside a season.",
           "slots": [
             "settlement"
           ],
@@ -3826,7 +3828,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "hunger"
           ],
-          "text": "The food counts were short by a little before the hunger. Under it the shortfall comes out of the stores, and the stores are being drawn down.",
+          "text": "The food counts were a little short before the hunger. Now the difference comes out of the stores, which are going down.",
           "slots": [],
           "vid": 4
         }
@@ -3851,7 +3853,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "crisis: any",
             "no crisis: under_siege"
           ],
-          "text": "The carts feed this town as much as the fields do. Everybody knows what day they come and what it means if they do not.",
+          "text": "The carts feed this town as much as the fields do. When one is late, everybody knows.",
           "slots": [],
           "vid": 2
         },
@@ -3873,7 +3875,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "hunger",
             "no crisis: under_siege"
           ],
-          "text": "A substantial part of what {settlement} eats is bought, and under the hunger the bought part comes short. The stores cover the gap and are drawn down to do it.",
+          "text": "{settlement} buys a substantial part of what it eats. Less has come in since the hunger began, so the stores cover the gap while they last.",
           "slots": [
             "settlement"
           ],
@@ -3895,7 +3897,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "The trade that fed {settlement} is shut out by the siege, and the town is finding out what it can live without.",
+          "text": "With the trade that fed it shut out by the siege, {settlement} is learning to do without.",
           "slots": [
             "settlement"
           ],
@@ -3919,13 +3921,13 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "There is not enough here and there has not been for a while. What comes in helps and does not close the gap.",
+          "text": "There is not enough here and there has not been for a while. What comes in helps, but it is too little.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "unfolding",
-          "text": "What the town raises falls far short of what it needs, and the difference is being taken out of the stores rather than made up from anywhere.",
+          "text": "What the town raises falls far short of what it needs. The rest is coming out of the stores.",
           "slots": [],
           "vid": 3
         },
@@ -3945,7 +3947,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "Nothing has come into {settlement} since the siege closed the roads, and what the town can still grow is not near enough.",
+          "text": "Nothing has come into {settlement} by road since the siege began, and what the town can still grow is not near enough.",
           "slots": [
             "settlement"
           ],
@@ -3963,13 +3965,13 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The town is hungry. Not short, not pressed: hungry, and the ordinary answers have already been tried.",
+          "text": "The town is hungry. Everything that usually helps has been tried already.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "visitor",
-          "text": "A stranger is not fed here now. Whatever {settlement} has left is not being offered to anyone who does not belong to it.",
+          "text": "Strangers are not fed here now. {settlement} is keeping whatever it has left for its own people.",
           "slots": [
             "settlement"
           ],
@@ -3982,7 +3984,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "The stores are sealed off from the road. What is inside the walls is what the town has, and no count is being added to it.",
+          "text": "The stores are sealed off from the road. The town has to live on what is inside the walls.",
           "slots": [],
           "vid": 1
         },
@@ -3991,7 +3993,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: granary"
           ],
-          "text": "Nothing is coming in. Everyone in {settlement} talks about the granary and how many weeks it holds.",
+          "text": "Nothing is coming in by road. Everyone in {settlement} talks about the granary and how many weeks it holds.",
           "slots": [
             "settlement"
           ],
@@ -4002,7 +4004,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "grain"
           ],
-          "text": "{settlement} is cut off from its supply and eating down what it holds. The stores are answering the siege in place of the fields.",
+          "text": "{settlement} is cut off from its supply and eating down its stores, with nothing coming in from the fields.",
           "slots": [
             "settlement"
           ],
@@ -4013,7 +4015,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "The stores are sealed off, and the road brings nothing more to them. What is already in the town is what the town has, and no count is being added to it.",
+          "text": "The stores are sealed off, and the road brings nothing more to them. The town has to live on what was already in it.",
           "slots": [],
           "vid": 4
         }
@@ -4024,7 +4026,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} is cut off and is still being fed. Something is getting past the line, not much of it, and enough to keep the counts from collapsing.",
+          "text": "{settlement} is cut off, but some food is still getting past the line, enough to keep the counts from collapsing.",
           "slots": [
             "settlement"
           ],
@@ -4045,7 +4047,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "The town is meant to be shut and the market is not empty. Nobody local will explain that, and everybody local has noticed it.",
+          "text": "The town is meant to be shut, but the market is not empty. People here have noticed and will not say why.",
           "slots": [],
           "vid": 3
         }
@@ -4132,7 +4134,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: plague_onset",
             "no crisis: under_siege"
           ],
-          "text": "Food comes into {settlement} most days, and it matters: a good part of what the town eats is grown elsewhere and brought in.",
+          "text": "Food comes into {settlement} most days, since a good part of what the town eats is grown elsewhere.",
           "slots": [
             "settlement"
           ],
@@ -4181,7 +4183,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Not all of {settlement}'s food is grown or bought: some of what the town eats is provided by spell or by prayer, and the town would go shorter without it.",
+          "text": "{settlement} would go shorter without the food that comes to it by spell or by prayer.",
           "slots": [
             "settlement"
           ],
@@ -4192,7 +4194,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Part of {settlement}'s food is neither grown nor bought, and the table would be thinner without it.",
+          "text": "Spells or prayers provide part of {settlement}'s food, and meals would be smaller without them.",
           "slots": [
             "settlement"
           ],
@@ -4203,7 +4205,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "A visitor may not see it, but some of the food on {settlement}'s tables was never grown or bought: it came by spell or by prayer.",
+          "text": "A visitor would not know it, but some of the food on {settlement}'s tables came by spell or by prayer.",
           "slots": [
             "settlement"
           ],
@@ -4245,10 +4247,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no source spent",
             "no own plots"
           ],
-          "text": "{settlement} leans first on its {good} for its food, so a bad season for the {good} is felt at every table.",
+          "text": "A bad season for the {good} is felt at every table in {settlement}, which leans first on its {good} for food.",
           "slots": [
-            "settlement",
-            "good"
+            "good",
+            "settlement"
           ],
           "vid": 3
         },
@@ -4257,7 +4259,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "source spent"
           ],
-          "text": "{settlement}'s own food once came first from its {good}, and the grounds are worked out: what the town still raises for itself is the less for it.",
+          "text": "{settlement}'s own food once came first from its {good}. Now that the grounds are worked out, the town raises less for itself.",
           "slots": [
             "settlement",
             "good"
@@ -4269,7 +4271,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "source spent"
           ],
-          "text": "{settlement} has worked out the grounds of its {good}, and there is less of its own food on every table for it.",
+          "text": "There is less of {settlement}'s own food on every table since the grounds of its {good} were worked out.",
           "slots": [
             "settlement",
             "good"
@@ -4327,7 +4329,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "food: ≥ secure",
             "no source spent"
           ],
-          "text": "The {good} feeds {settlement} first, but not alone; when one source has a lean year, the others carry it.",
+          "text": "The {good} feeds {settlement} first. When one source has a lean year, the others carry it.",
           "slots": [
             "good",
             "settlement"
@@ -4353,7 +4355,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: famine"
           ],
-          "text": "{settlement}'s food comes from more than one source, and this year that has not been enough: the town is hungry all the same.",
+          "text": "{settlement} has more than one source of food but is hungry this year all the same.",
           "slots": [
             "settlement"
           ],
@@ -4379,10 +4381,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "food: ≤ deficit",
             "no source spent"
           ],
-          "text": "{settlement}'s food comes from more than one source, the {good} most of all, and this year all of them together fall short of what the town eats.",
+          "text": "This year the {good} and {settlement}'s smaller sources together give less food than the town eats.",
           "slots": [
-            "settlement",
-            "good"
+            "good",
+            "settlement"
           ],
           "vid": 6
         },
@@ -4393,7 +4395,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: famine",
             "no source spent"
           ],
-          "text": "{settlement}'s food comes from more than one source, the {good} most of all, and with the siege on, what they give and what is stored is all the town has to eat.",
+          "text": "With the siege on, {settlement} has only what its own sources give, the {good} most of all, and what is stored.",
           "slots": [
             "settlement",
             "good"
@@ -4422,7 +4424,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "food: ≤ pressured",
             "no source spent"
           ],
-          "text": "{settlement}'s food comes from more than one source, the {good} most of all, and together they do not quite cover what the town eats.",
+          "text": "{settlement} eats a little more than the {good} and its lesser sources of food can give.",
           "slots": [
             "settlement",
             "good"
@@ -4460,7 +4462,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} draws its food from so many sources that a failure in the {good} or any other would be a hardship, not a hunger.",
+          "text": "{settlement} has so many sources of food that the {good} or any other could fail without people going hungry.",
           "slots": [
             "settlement",
             "good"
@@ -4774,7 +4776,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "STABLE": [
         {
           "angle": "ledger",
-          "text": "The line holds. Every input the {chain} needs is present, and nothing in it is being covered for.",
+          "text": "The {chain} has every input it needs.",
           "slots": [
             "chain"
           ],
@@ -4782,7 +4784,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The {chain} works. There is no story in it this season.",
+          "text": "This season the {chain} is working as it should.",
           "slots": [
             "chain"
           ],
@@ -4801,7 +4803,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "STRAINED": [
         {
           "angle": "ledger",
-          "text": "The {chain} is meeting its needs and meeting them exactly. There is no slack anywhere in the line.",
+          "text": "The {chain} gets just enough of what it needs, with nothing over.",
           "slots": [
             "chain"
           ],
@@ -4809,7 +4811,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
-          "text": "The {chain} runs under weight. It has not failed and it has nothing left to absorb a failure with.",
+          "text": "The {chain} has not failed, but it has nothing left to absorb a failure.",
           "slots": [
             "chain"
           ],
@@ -4817,7 +4819,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The people working the {chain} are keeping up. Keeping up is all they are doing.",
+          "text": "The people working the {chain} are only just keeping up.",
           "slots": [
             "chain"
           ],
@@ -4827,7 +4829,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "SCARCE": [
         {
           "angle": "ledger",
-          "text": "The {chain} is producing below what it should. The line is intact and the volume coming off it is not.",
+          "text": "The {chain} makes less than it should, though nothing in the line is broken.",
           "slots": [
             "chain"
           ],
@@ -4835,13 +4837,13 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "The workshops on this line are open and half-busy. What they turn out is short of what they are built to turn out.",
+          "text": "The workshops on this line are only half-busy and turn out less than they could.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "unfolding",
-          "text": "{settlement}'s {chain} is slowing, not stopping, and it delivers a little less the longer the shortage lasts.",
+          "text": "{settlement}'s {chain} delivers a little less the longer the shortage lasts.",
           "slots": [
             "settlement",
             "chain"
@@ -4852,7 +4854,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "BLOCKED": [
         {
           "angle": "ledger",
-          "text": "The {chain} is off. Something above it failed hard enough that nothing reaches the line at all.",
+          "text": "The {chain} has stopped, because something above it failed and nothing reaches the line now.",
           "slots": [
             "chain"
           ],
@@ -4860,7 +4862,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The {chain} is not running. Not slowly. Not at all.",
+          "text": "The {chain} is not running at all.",
           "slots": [
             "chain"
           ],
@@ -4882,7 +4884,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "dm-only"
           ],
-          "text": "The {chain} still runs and no longer runs for the town. {faction} takes its cut at the point everything must pass, and the cut is an arrangement rather than a theft.",
+          "text": "The {chain} still runs, but no longer for the town. {faction} takes an agreed cut at the point everything must pass.",
           "slots": [
             "chain",
             "faction"
@@ -4919,7 +4921,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "The {chain} runs on something other than its own supply. The output is real; the line beneath it is not the line that should be there.",
+          "text": "The {chain} is running on something other than its own supply.",
           "slots": [
             "chain"
           ],
@@ -4930,7 +4932,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "magic"
           ],
-          "text": "What holds the {chain} up is a working, not a road. Take the working away and the line is what it actually is.",
+          "text": "Without the working that holds it up, the {chain} would fail.",
           "slots": [
             "chain"
           ],
@@ -4941,7 +4943,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "The {chain} keeps producing and nobody local mistakes that for health.",
+          "text": "The {chain} keeps producing, though nobody local thinks it is sound.",
           "slots": [
             "chain"
           ],
@@ -4951,7 +4953,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "COLLAPSING": [
         {
           "angle": "ledger",
-          "text": "The {chain} is failing from several directions at once. No single break explains it and none of them are being answered.",
+          "text": "The {chain} is failing in several places at once. Nothing is being done about any of them.",
           "slots": [
             "chain"
           ],
@@ -4959,7 +4961,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "The {chain} is coming apart rather than stopping. Each pressure makes the next bite harder, and the line shortens as it goes.",
+          "text": "The {chain} is coming apart. Each pressure makes the next one worse, and the line is getting shorter.",
           "slots": [
             "chain"
           ],
@@ -4967,7 +4969,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "People are leaving the {chain}'s trades. That is usually the last thing that happens, not the first.",
+          "text": "People are leaving the {chain}'s trades, which is usually the last thing to happen.",
           "slots": [
             "chain"
           ],
@@ -4980,7 +4982,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Some of {settlement}'s work draws on its {chain}, which is in trouble itself, so the work that depends on it is at risk too.",
+          "text": "Some of {settlement}'s work draws on its {chain}, which is in trouble.",
           "slots": [
             "settlement",
             "chain"
@@ -5004,7 +5006,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "A visitor asking after {settlement}'s trades hears the {chain} named as the worry.",
+          "text": "Of all the trades at {settlement}, the {chain} is the one people worry about.",
           "slots": [
             "settlement",
             "chain"
@@ -5028,7 +5030,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "The fault is not in {settlement}'s own work: it lies upstream, in the {chain} that work draws on.",
+          "text": "The work at {settlement} suffers from trouble that starts in the {chain}.",
           "slots": [
             "settlement",
             "chain"
@@ -5040,7 +5042,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Some of {settlement}'s work is still going, and it goes only as long as its {chain} can keep feeding it.",
+          "text": "Some of {settlement}'s work is still going, for as long as its {chain} can keep feeding it.",
           "slots": [
             "settlement",
             "chain"
@@ -5193,7 +5195,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: occupied"
           ],
-          "text": "{settlement} sells nothing outward. What the town makes, the town uses, and the accounts have no export column at all.",
+          "text": "{settlement} sells nothing outward. What the town makes, the town uses.",
           "slots": [
             "settlement"
           ],
@@ -5204,7 +5206,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "Nothing leaves {settlement} for trade. A merchant who came to buy in quantity has come to the wrong place.",
+          "text": "Nothing leaves {settlement} for trade. A merchant who wants to buy in quantity has to go elsewhere.",
           "slots": [
             "settlement"
           ],
@@ -5237,7 +5239,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "{settlement} exports one thing. The whole of the town's outward trade rests on {good} and there is nothing behind it.",
+          "text": "{settlement} exports only {good}, and has nothing else to sell if that stops.",
           "slots": [
             "settlement",
             "good"
@@ -5249,7 +5251,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "The outward trade is single-stranded: {good} goes out, and if {good} stops the column is empty.",
+          "text": "Only {good} goes out from here, so without {good} there would be no outward trade at all.",
           "slots": [
             "good"
           ],
@@ -5260,7 +5262,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "Ask what this town sells and you get one answer, given without hesitation and without a second item.",
+          "text": "This town has one thing to sell, and people here name it without stopping to think.",
           "slots": [],
           "vid": 3
         },
@@ -5283,7 +5285,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "{settlement} has goods to sell and no dependable way to move them. The exports are real and the road they leave by is not.",
+          "text": "There are goods to sell at {settlement} but no dependable way to move them.",
           "slots": [
             "settlement"
           ],
@@ -5294,7 +5296,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "What the town makes has to get out over the {access}, and the {access} is not the kind of road a trader counts on.",
+          "text": "What the town makes has to go out over the {access}, though traders do not trust the {access}.",
           "slots": [
             "access"
           ],
@@ -5305,7 +5307,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "{settlement} has goods to sell, but the way out is unreliable, and a trader never knows whether a load will get through.",
+          "text": "{settlement} has goods to sell, but the way out is unreliable. A trader never knows whether a load will get through.",
           "slots": [
             "settlement"
           ],
@@ -5332,7 +5334,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: occupied",
             "no crisis: plague_onset"
           ],
-          "text": "The trade here is in the moving of things, and the town's yards are as busy as its workshops.",
+          "text": "Part of the trade here is moving other people's goods, and the town's yards are as busy as its workshops.",
           "slots": [],
           "vid": 2
         },
@@ -5342,7 +5344,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "no crisis: plague_onset"
           ],
-          "text": "Goods come and go through the town, and the town takes its part of both.",
+          "text": "Goods come and go through the town, which takes its share both ways.",
           "slots": [],
           "vid": 3
         },
@@ -5372,7 +5374,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "POSTURE: import_dependent": [
         {
           "angle": "ledger",
-          "text": "{settlement} buys more than it sells, and the imbalance is structural rather than seasonal. What the town needs, the town does not make.",
+          "text": "{settlement} buys more than it sells in every season, because the town does not make what it needs.",
           "slots": [
             "settlement"
           ],
@@ -5380,7 +5382,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "More arrives here than leaves. That is simply how the town is arranged and everyone trades around it.",
+          "text": "Everyone here is used to more arriving than leaving.",
           "slots": [],
           "vid": 2
         },
@@ -5411,7 +5413,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: famine",
             "no crisis: plague_onset"
           ],
-          "text": "The yards here are full of goods bound out and no two of them are the same. This is a town that sells.",
+          "text": "The yards here are full of goods of many kinds, all bound out.",
           "slots": [],
           "vid": 2
         },
@@ -5433,7 +5435,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: famine",
             "no crisis: plague_onset"
           ],
-          "text": "The carts that leave {settlement} carry several kinds of goods, not one.",
+          "text": "The carts that leave {settlement} carry several kinds of goods.",
           "slots": [
             "settlement"
           ],
@@ -5470,7 +5472,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "{settlement} had several trades selling outward before the siege, and none of them can reach a buyer now.",
+          "text": "{settlement} had several trades selling outward before the siege, but none of them can reach a buyer now.",
           "slots": [
             "settlement"
           ],
@@ -5494,7 +5496,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "crisis: famine",
             "no crisis: under_siege"
           ],
-          "text": "With the famine on, every trade {settlement} sells outward is judged by one thing: what it can bring back to eat.",
+          "text": "With the famine on, every trade {settlement} sells outward is judged by the food it can bring back.",
           "slots": [
             "settlement"
           ],
@@ -5545,7 +5547,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{good} sits at its accustomed level in the stores, and its price sits with it.",
+          "text": "{good} is at its usual level in the stores and at its usual price.",
           "slots": [
             "good"
           ],
@@ -5556,7 +5558,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{good} costs what {good} costs. There is nothing to say about it.",
+          "text": "{good} costs what {good} usually costs.",
           "slots": [
             "good"
           ],
@@ -5592,7 +5594,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "market"
           ],
-          "text": "There is {good} everywhere in this market, and it is going cheap because there is {good} everywhere.",
+          "text": "This market is so full of {good} that {good} is going cheap.",
           "slots": [
             "good"
           ],
@@ -5831,7 +5833,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "coast"
           ],
-          "text": "{settlement} keeps its back to the land and its face to the water, and everything the town is good at begins at the tideline.",
+          "text": "{settlement} faces the water, and everything the town is good at begins on the shore.",
           "slots": [
             "settlement"
           ],
@@ -5842,7 +5844,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "fish"
           ],
-          "text": "The ground here gives less than the water does; what {settlement} counts as its own produce comes off boats more often than out of fields.",
+          "text": "More of what {settlement} produces comes off boats than out of fields.",
           "slots": [
             "settlement"
           ],
@@ -5853,7 +5855,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "coast"
           ],
-          "text": "The weather that matters in this town is the weather out at sea, and everybody watches it whether or not they sail.",
+          "text": "Everybody in this town watches the weather out at sea, whether or not they sail.",
           "slots": [],
           "vid": 3
         }
@@ -5875,7 +5877,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "The country around {settlement} is open in every direction: good for a plough, good for a cart, and good for anything else that wants to reach the town.",
+          "text": "The country around {settlement} is open in every direction, good for ploughs and carts, and for anything else that wants to reach the town.",
           "slots": [
             "settlement"
           ],
@@ -5897,7 +5899,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "No hill or ridge gives {settlement} a shape it must work around, and nothing in the lie of the land decides where the place ends.",
+          "text": "{settlement} has no hill or ridge to build around, so the place can spread in any direction.",
           "slots": [
             "settlement"
           ],
@@ -5911,7 +5913,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "game",
             "grain"
           ],
-          "text": "The timber and what lives in it are {settlement}'s standing wealth; the fields here are clearings rather than country.",
+          "text": "{settlement} lives off the timber and the game. Its fields are only clearings.",
           "slots": [
             "settlement"
           ],
@@ -5933,7 +5935,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Everything in this town is made of what grows around it, and the making is the trade.",
+          "text": "Everything in this town is made of what grows around it.",
           "slots": [],
           "vid": 3
         }
@@ -5944,7 +5946,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "grain"
           ],
-          "text": "{settlement} works ground that rises: small fields, hard carting, and whatever the slopes hold that the flat land does not.",
+          "text": "{settlement}'s fields are small and steep and the carting is hard, but the slopes hold things that flat land does not.",
           "slots": [
             "settlement"
           ],
@@ -5955,7 +5957,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Nothing at {settlement} is level, and the town has made a virtue of it. The approaches are slow and the sightlines are long.",
+          "text": "Nothing at {settlement} is level. It is slow to walk up to, and you can be seen coming a long way off.",
           "slots": [
             "settlement"
           ],
@@ -5976,7 +5978,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "TERRAIN: Mountains": [
         {
           "angle": "ledger",
-          "text": "What {settlement} lives on comes out of the rock rather than off the ground, and the season is short at both ends.",
+          "text": "What {settlement} lives on comes out of the rock, and the season is short at both ends.",
           "slots": [
             "settlement"
           ],
@@ -5992,7 +5994,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Everything this town does not dig out of the mountain, it carries up to itself.",
+          "text": "What this town does not dig out of the mountain has to be carried up to it.",
           "slots": [],
           "vid": 3
         }
@@ -6028,7 +6030,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "river",
             "navigable"
           ],
-          "text": "The river decides what this town can move and when, and nobody here treats that as a hardship.",
+          "text": "People here are used to the river deciding what the town can move and when.",
           "slots": [],
           "vid": 3
         }
@@ -6052,7 +6054,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Nothing grows here without being made to, and everybody in the town knows exactly what the making costs.",
+          "text": "Nothing grows here without being made to, and the whole town knows how much work that takes.",
           "slots": [],
           "vid": 3
         }
@@ -6076,7 +6078,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The marsh gives a living only to those who know it, and the people of {settlement} sell that knowledge as guides and gatherers.",
+          "text": "The people of {settlement} make a living as guides and gatherers because they know the marsh.",
           "slots": [
             "settlement"
           ],
@@ -6094,7 +6096,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "{settlement} is built against the cold rather than against anybody, and the building shows in every wall a stranger passes.",
+          "text": "{settlement} is built against the cold, as a stranger can see from every wall.",
           "slots": [
             "settlement"
           ],
@@ -6102,7 +6104,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The town spends the good months preparing for the others, and does not think of that as pessimism.",
+          "text": "The town spends the good months preparing for the others.",
           "slots": [],
           "vid": 3
         }
@@ -6110,7 +6112,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "TERRAIN: anything else (the default accent)": [
         {
           "angle": "ledger",
-          "text": "The country around {settlement} is ordinary country, and what the town earns it earns by working it rather than by being anywhere in particular.",
+          "text": "The country around {settlement} is ordinary, and the town earns its money by working it.",
           "slots": [
             "settlement"
           ],
@@ -6118,7 +6120,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "There is nothing special about the ground around {settlement}; the town has made its living by work, not by luck of place.",
+          "text": "The town has made its living by work, since there is nothing special about the ground around {settlement}.",
           "slots": [
             "settlement"
           ],
@@ -6126,7 +6128,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The ground here is what it is. The town has never had cause to describe it further.",
+          "text": "Nobody in the town has much to say about the ground here.",
           "slots": [],
           "vid": 3
         }
@@ -6134,7 +6136,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "ECONOMIC STRENGTHS: the roster is populated": [
         {
           "angle": "ledger",
-          "text": "{settlement} has more than one thing it is good at, and the list is short enough that everybody here could recite it.",
+          "text": "Everybody here could list the things {settlement} is good at.",
           "slots": [
             "settlement"
           ],
@@ -6142,13 +6144,13 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Ask what this town does well and you get two or three answers, all of them the same two or three answers.",
+          "text": "The town does two or three things well, and people here all name the same ones.",
           "slots": [],
           "vid": 2
         },
         {
           "angle": "visitor",
-          "text": "What {settlement} is for is legible within a day, because the town does a small number of things and does them visibly.",
+          "text": "A day is enough to see the few things that {settlement} does.",
           "slots": [
             "settlement"
           ],
@@ -6159,7 +6161,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} does not live by plain work alone; it has strengths of its own, and the place leans on them.",
+          "text": "{settlement} has strengths of its own to lean on.",
           "slots": [
             "settlement"
           ],
@@ -6170,7 +6172,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Each of {settlement}'s strengths stands on something its own country or its approach supplies, and holds for as long as that does.",
+          "text": "Each of {settlement}'s strengths depends on the country around it or on the way in, and lasts only as long as that does.",
           "slots": [
             "settlement"
           ],
@@ -6181,7 +6183,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement}'s strengths are in daily use, worked by the place's own hands and not kept as a boast.",
+          "text": "{settlement}'s strengths are in daily use, worked by its own people.",
           "slots": [
             "settlement"
           ],
@@ -6191,7 +6193,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "ECONOMIC STRENGTHS: none recorded": [
         {
           "angle": "ledger",
-          "text": "Nothing about {settlement}'s ground or its trades stands out as a strength. The town works, and works at nothing in particular.",
+          "text": "Nothing about {settlement}'s ground or trades stands out as a strength.",
           "slots": [
             "settlement"
           ],
@@ -6242,7 +6244,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "A newcomer to {settlement} soon hears what its ground is worth to the powers around it, and how little of that worth stays in the town.",
+          "text": "The powers around {settlement} know what its ground is worth. Little of that worth stays in the town.",
           "slots": [
             "settlement"
           ],
@@ -6253,7 +6255,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "For as long as others value {settlement}'s position, the town will have to reckon with who wants it and what they will offer for it.",
+          "text": "As long as others value {settlement}'s position, the town will have to deal with them and their offers.",
           "slots": [
             "settlement"
           ],
@@ -6264,7 +6266,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement}'s position is worth watching over: whoever holds the ground holds what the assessment below names.",
+          "text": "{settlement}'s position is worth watching over, since whoever holds it holds what others want.",
           "slots": [
             "settlement"
           ],
@@ -6292,7 +6294,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Everybody in this town can point at the {resource}, and nobody in this town is selling it outside.",
+          "text": "Everybody in this town can point at the {resource}, but it is not sold outside.",
           "slots": [
             "resource"
           ],
@@ -6300,7 +6302,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
-          "text": "{settlement} has the {resource}; to make a trade of it, it lacks one {institution}.",
+          "text": "{settlement} has the {resource} but would need one {institution} to make a trade of it.",
           "slots": [
             "settlement",
             "resource",
@@ -6312,7 +6314,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "EXPLOITATION: unexploited, exportValue: medium or low": [
         {
           "angle": "ledger",
-          "text": "{settlement} sells none of its {resource} beyond the town. It would fetch barely enough to pay for the work.",
+          "text": "{settlement} sells none of its {resource} beyond the town, since it would not fetch much there.",
           "slots": [
             "settlement",
             "resource"
@@ -6321,7 +6323,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "There is {resource} out there and nobody has ever thought it worth selling beyond the town, which is the town's considered opinion rather than an oversight.",
+          "text": "People here have never thought it worth finding buyers elsewhere for the {resource}.",
           "slots": [
             "resource"
           ],
@@ -6343,7 +6345,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "{settlement} works part of the line that {resource} could support: the raw material moves, and it moves before it has been made into anything worth more.",
+          "text": "{settlement} does part of the work its {resource} could support, then sells the raw material on.",
           "slots": [
             "settlement",
             "resource"
@@ -6355,7 +6357,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "{settlement} sends its {resource} out half-finished, and nobody in the town is troubled by it.",
+          "text": "{settlement} sends its {resource} out half-finished.",
           "slots": [
             "settlement",
             "resource"
@@ -6364,7 +6366,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "threshold",
-          "text": "The {chain} between {resource} and {good} is begun and not finished here; what stands between the two is one {institution} the town does not have.",
+          "text": "The {chain} from {resource} to {good} is begun here and not finished, for want of one {institution}.",
           "slots": [
             "chain",
             "resource",
@@ -6401,7 +6403,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "{settlement} works part of the line that {resource} could support, and none of it is sold beyond the town now.",
+          "text": "{settlement} does part of the work that its {resource} could support, but sells none of it beyond the town now.",
           "slots": [
             "settlement",
             "resource"
@@ -6477,7 +6479,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "One of {settlement}'s trades is carried through here from start to finish, from what the country gives to the finished thing.",
+          "text": "One of {settlement}'s trades is done here from start to finish, raw material and all.",
           "slots": [
             "settlement"
           ],
@@ -6500,7 +6502,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege"
           ],
-          "text": "With the siege on, none of {settlement}'s {resource} can go out to buyers; whatever the town works, the town must use.",
+          "text": "With the siege on, none of {settlement}'s {resource} can go out to buyers, and the town has to use whatever it works.",
           "slots": [
             "settlement",
             "resource"
@@ -6514,7 +6516,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "{settlement} has worked out its {resource}. Left alone, the ground will come back in time; until it does, the town buys what it used to take, or goes without.",
+          "text": "{settlement} has worked out its {resource}. There will be more in time if nothing is taken; until then the town buys what it used to take, or goes without.",
           "slots": [
             "settlement",
             "resource"
@@ -6538,7 +6540,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "A visitor finds little being taken from the {resource} around {settlement}: what was there has been worked out.",
+          "text": "What was worth taking from the {resource} around {settlement} has been taken.",
           "slots": [
             "resource",
             "settlement"
@@ -6550,7 +6552,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Little is being taken from the {resource} at {settlement} now, and what was taken is coming back on its own, in its own time.",
+          "text": "Little is being taken from the {resource} at {settlement} now, and what was taken is coming back on its own.",
           "slots": [
             "resource",
             "settlement"
@@ -6562,10 +6564,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Nobody at {settlement} needs to spend labour or money to bring the {resource} back; left alone, it returns.",
+          "text": "The {resource} at {settlement} can be left to come back without anyone's labour or money.",
           "slots": [
-            "settlement",
-            "resource"
+            "resource",
+            "settlement"
           ],
           "vid": 5
         },
@@ -6574,7 +6576,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "There is nothing left to sell from the {resource} at {settlement} for the present, but not for good; given time, there will be something to sell again.",
+          "text": "There is nothing left to sell from the {resource} at {settlement} for the present. Given time there will be again.",
           "slots": [
             "resource",
             "settlement"
@@ -6588,7 +6590,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} has worked out its {resource}, and it will not come back on its own: someone has to put labour and money into it before it yields again.",
+          "text": "{settlement} has worked out its {resource}. There will be no more until someone puts in labour and money.",
           "slots": [
             "settlement",
             "resource"
@@ -6973,7 +6975,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "More than half of what {settlement} earns comes from a single source, and most households depend on it one way or another.",
+          "text": "Half or more of what {settlement} earns comes from a single source. Most households depend on it one way or another.",
           "slots": [
             "settlement"
           ],
@@ -6984,7 +6986,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Almost everyone's living at {settlement} depends on one source of income, whether or not they earn from it directly.",
+          "text": "Almost everyone at {settlement} lives off one source of income, directly or not.",
           "slots": [
             "settlement"
           ],
@@ -7007,7 +7009,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "A visitor to {settlement} can tell within a day what the place lives on, because so much of it turns on the one thing.",
+          "text": "It takes a visitor to {settlement} less than a day to see what the place lives on.",
           "slots": [
             "settlement"
           ],
@@ -7018,7 +7020,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} does not spread its living across many trades: one carries the place, and the rest are small beside it.",
+          "text": "One source of income carries {settlement}, and the rest are small beside it.",
           "slots": [
             "settlement"
           ],
@@ -7029,7 +7031,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Whatever the one source brings in at {settlement} passes from hand to hand through the place, and most of what people earn there began as that.",
+          "text": "Most of what people earn at {settlement} comes in the end from the one source, passed from hand to hand.",
           "slots": [
             "settlement"
           ],
@@ -7040,7 +7042,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Ask at {settlement} what the place lives on and everyone gives the same answer.",
+          "text": "Asked what the place lives on, everyone at {settlement} gives the same answer.",
           "slots": [
             "settlement"
           ],
@@ -7069,7 +7071,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Ask what {settlement} lives on and you will hear more than one trade named.",
+          "text": "{settlement} lives on more than one trade.",
           "slots": [
             "settlement"
           ],
@@ -7098,7 +7100,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "{settlement} is not known for any one trade; it lives on many small ones.",
+          "text": "Many small trades keep {settlement} going, though it is not known for any of them.",
           "slots": [
             "settlement"
           ],
@@ -7193,7 +7195,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} sends {good} out and takes other goods in, and the two columns are the whole of the town's dealings with the world.",
+          "text": "{settlement} sends {good} out and takes other goods in.",
           "slots": [
             "settlement",
             "good"
@@ -7225,7 +7227,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "What {settlement} sends out and what it brings in both show in its dealings, and neither side of the account stands empty.",
+          "text": "Trade at {settlement} goes both ways, out and in.",
           "slots": [
             "settlement"
           ],
@@ -7236,7 +7238,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} is not a place that only buys or only sells: things go out of it and things come into it, and it lives by both.",
+          "text": "{settlement} lives by selling as well as by buying.",
           "slots": [
             "settlement"
           ],
@@ -7247,7 +7249,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "A visitor at {settlement} soon sees that the place both sells to the world beyond it and buys from it.",
+          "text": "{settlement} does business with the world beyond it, both buying and selling.",
           "slots": [
             "settlement"
           ],
@@ -7269,7 +7271,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "People at {settlement} speak of trade as give and take: something goes out of the place, and something comes back for it.",
+          "text": "People at {settlement} sell their goods elsewhere and buy other goods with the money.",
           "slots": [
             "settlement"
           ],
@@ -7279,7 +7281,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "TRADE PROFILE: no significant exports": [
         {
           "angle": "ledger",
-          "text": "{settlement} sends nothing out worth recording. What the town makes, the town uses.",
+          "text": "{settlement} uses what it makes and sends out nothing worth recording.",
           "slots": [
             "settlement"
           ],
@@ -7296,7 +7298,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no food: ≤ deficit"
           ],
-          "text": "{settlement} produces enough to feed and clothe itself and sells none of it, which is a decision the town has never had to revisit.",
+          "text": "{settlement} produces enough to feed and clothe itself and sells none of it.",
           "slots": [
             "settlement"
           ],
@@ -7306,7 +7308,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "TRADE PROFILE: imports only, nothing outward": [
         {
           "angle": "ledger",
-          "text": "More arrives at {settlement} than leaves it, and what pays for the difference is not in the trade columns.",
+          "text": "More arrives at {settlement} than leaves it, and something other than trade pays for the difference.",
           "slots": [
             "settlement"
           ],
@@ -7320,7 +7322,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "This town takes delivery and does not dispatch, and everybody here can name what the difference is bought with.",
+          "text": "This town takes goods in and sends none out, and everybody here knows what pays for them.",
           "slots": [],
           "vid": 3
         }
@@ -7331,7 +7333,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "walls"
           ],
-          "text": "A good portion of what {settlement} consumes is made inside its own walls, and never appears in either trade column.",
+          "text": "A good portion of what {settlement} consumes is made inside its own walls.",
           "slots": [
             "settlement"
           ],
@@ -7364,7 +7366,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no walls"
           ],
-          "text": "A good portion of what {settlement} consumes is made within its own bounds, and never appears in either trade column.",
+          "text": "A good portion of what {settlement} consumes is made within its own bounds.",
           "slots": [
             "settlement"
           ],
@@ -7382,7 +7384,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "The export list at {settlement} is longer than the town's own trades would explain, and the difference is what passes through.",
+          "text": "{settlement} exports more than its own trades could make. The difference is only passing through.",
           "slots": [
             "settlement"
           ],
@@ -7390,7 +7392,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Half of what goes out of this town came into it the same season, and the town's part of the business is the yard and the road.",
+          "text": "Part of what goes out of this town came into it the same season, and the town is paid for the yard and the road.",
           "slots": [],
           "vid": 3
         }
@@ -7464,10 +7466,10 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "No amount of work in the country around {settlement} brings up enough {good} for what the place does with it: the shortfall is in the land, not in the hands.",
+          "text": "No amount of work brings enough {good} out of the country around {settlement} for what the place does with it.",
           "slots": [
-            "settlement",
-            "good"
+            "good",
+            "settlement"
           ],
           "vid": 6
         },
@@ -7476,7 +7478,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "Some of {settlement}'s work goes only as far as its {good} goes, and the country around the place cannot make it go far enough.",
+          "text": "Some of {settlement}'s work stops when its {good} runs out, since too little comes from nearby.",
           "slots": [
             "settlement",
             "good"
@@ -7502,7 +7504,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "critical import brought in"
           ],
-          "text": "{settlement}'s accounts carry {good} as a standing purchase: the work needs it, and the land around the place does not give it.",
+          "text": "{settlement} buys {good} as a matter of course, since its work needs it and the land around does not give it.",
           "slots": [
             "settlement",
             "good"
@@ -7541,7 +7543,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "no imports",
             "no crisis: under_siege"
           ],
-          "text": "The country around {settlement} does not give the town enough {good}, so the town must look elsewhere for the rest.",
+          "text": "{settlement}'s own country does not give enough {good}, so the town must look elsewhere for the rest.",
           "slots": [
             "settlement",
             "good"
@@ -7553,7 +7555,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "A visitor who asks at {settlement} about {good} is told that the country around never yields enough.",
+          "text": "People at {settlement} say that the country around never yields enough {good}.",
           "slots": [
             "settlement",
             "good"
@@ -7577,7 +7579,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "{settlement} is short of {good} by its own land alone; whether the place goes short in fact depends on what it brings in.",
+          "text": "How far {settlement} goes short of {good} depends on what it brings in, because its own land gives too little.",
           "slots": [
             "settlement",
             "good"
@@ -7604,7 +7606,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "sacredHouse",
             "tier: ≥ village"
           ],
-          "text": "Faith carries real weight at {settlement}: what the religious houses say is heard in the town's dealings, whatever their own share of its money.",
+          "text": "At {settlement} the religious houses are listened to in trade, whatever their own share of its money.",
           "slots": [
             "settlement"
           ],
@@ -7653,7 +7655,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Magic carries real weight at {settlement}: what it can do is reckoned with in the town's dealings, whatever its own share of the town's money.",
+          "text": "Magic carries real weight at {settlement}. The town's dealings take account of what it can do.",
           "slots": [
             "settlement"
           ],
@@ -7675,7 +7677,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "A visitor trading at {settlement} soon finds that the place's dealers take magic into account as a matter of course.",
+          "text": "Dealers at {settlement} take magic into account as a matter of course.",
           "slots": [
             "settlement"
           ],
@@ -7697,7 +7699,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "Magic's weight at {settlement} lies in what it can do, not in what it earns, and the place's dealings would look different without it.",
+          "text": "{settlement} would do business very differently without magic.",
           "slots": [
             "settlement"
           ],
@@ -7708,7 +7710,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "In {settlement}'s dealings, the question of what magic can do comes up again with each new bargain.",
+          "text": "Sooner or later most bargains at {settlement} come round to what magic can do.",
           "slots": [
             "settlement"
           ],
@@ -8006,7 +8008,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} offers everything a place its size is expected to offer, without gaps and without anything remarkable in either direction.",
+          "text": "{settlement} offers everything a place its size is expected to offer, and no more than that.",
           "slots": [
             "settlement"
           ],
@@ -8017,7 +8019,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: tavern"
           ],
-          "text": "Anyone arriving at {settlement} with an ordinary need (a bed, a meal, a mended strap) finds all three without asking twice.",
+          "text": "Anyone arriving at {settlement} can find a bed, a meal or a mended strap without asking twice.",
           "slots": [
             "settlement"
           ],
@@ -8028,7 +8030,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "The town can answer what a town this size ought to answer, and does not think about it further.",
+          "text": "The town can do what a town this size ought to do.",
           "slots": [],
           "vid": 3
         }
@@ -8073,7 +8075,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "This town is bigger than the things it can do for you, and the people here are used to going elsewhere for several of them.",
+          "text": "People here are used to going elsewhere for several things you would expect in a town this size.",
           "slots": [],
           "vid": 2
         },
@@ -8103,7 +8105,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "THE HEALING GAP": [
         {
           "angle": "ledger",
-          "text": "{settlement} keeps no house of healing at a size where one is assumed; what is done for the badly hurt here is done by whoever is nearest.",
+          "text": "{settlement} has no house of healing, though most places its size have one. The badly hurt are seen to by whoever is nearest.",
           "slots": [
             "settlement"
           ],
@@ -8111,7 +8113,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The sick in this town are tended at home, and everybody knows how far the nearest better answer is.",
+          "text": "The sick in this town are tended at home, and everybody knows how far it is to better help.",
           "slots": [],
           "vid": 2
         },
@@ -8127,7 +8129,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
       "THE FOOD GAP": [
         {
           "angle": "ledger",
-          "text": "There is nowhere in {settlement} that sells a meal, which is unusual at any size and worth a stranger knowing before dark.",
+          "text": "Nowhere in {settlement} sells a meal, as a stranger had better find out before dark.",
           "slots": [
             "settlement"
           ],
@@ -8143,7 +8145,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Nobody here sells food to a stranger, because nobody here has ever had enough strangers to make it a living.",
+          "text": "There have never been enough strangers here for anybody to make a living by selling them food.",
           "slots": [],
           "vid": 3
         }
@@ -8160,7 +8162,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The house is still there and cannot do half of what it is known for, and the town has adjusted its expectations quietly.",
+          "text": "The house is still there, but it cannot do half of what it is known for.",
           "slots": [],
           "vid": 2
         },
@@ -8235,7 +8237,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "Whatever a stranger wants at {settlement}, the answer is that somebody here does it, and the only question is which quarter.",
+          "text": "Whatever a stranger wants at {settlement}, somebody here does it; the only question is which quarter to ask in.",
           "slots": [
             "settlement"
           ],

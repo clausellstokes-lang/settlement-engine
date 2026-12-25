@@ -501,7 +501,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
               </ol>
             )}
             <h1>{section ? section.label : 'Compendium'}</h1>
-            {!section && <p className="sg-deck">How a settlement is forged, what it is made of, and how it runs.</p>}
+            {!section && <p className="sg-deck">What a settlement is forged from, and what the words on its pages mean.</p>}
           </header>
           {section && !customOpen ? (
             <>
@@ -530,7 +530,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       ) : (
         <PageHeader
           title="Compendium"
-          subtitle="How a settlement is forged, what it is made of, and how it runs."
+          subtitle="What a settlement is forged from, and what the words on its pages mean."
         />
       )}
       {panel}

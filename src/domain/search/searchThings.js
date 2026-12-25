@@ -9,6 +9,7 @@
  * @enforced-by tests/domain/search/searchList.test.js
  */
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
+import { resolveServiceCatalogKey } from '../../data/serviceCatalogKey.js';
 import { INSTITUTION_FAMILIES, familyNamesByTier } from '../../data/institutionalCatalog.js';
 import { goodNamePrinted } from '../display/goodNamesPrinted.js';
 import { earlierPrintedNames, institutionDisplayName, institutionHouseLabel } from '../display/institutionDisplayName.js';
@@ -16,10 +17,10 @@ import { institutionSupply } from '../supply/institutionSupply.js';
 
 /** @typedef {import('./searchList.js').ListThing} ListThing */
 
-/** The services the catalogue gives an institution, by their own names. @param {string} name @returns {string[]} */
+/** The services the catalogue gives an institution, by their own names, read by the key the forge resolves (as `institutionFacts.js` does). @param {string} name @returns {string[]} */
 export function servicesOfInstitution(name) {
-  const menu = /** @type {Record<string, Record<string, unknown>>} */ (/** @type {unknown} */ (INSTITUTION_SERVICES))[name] || {};
-  return Object.keys(menu);
+  const key = name ? resolveServiceCatalogKey(name) : null;
+  return key ? Object.keys(/** @type {Record<string, Record<string, unknown>>} */ (/** @type {unknown} */ (INSTITUTION_SERVICES))[key] || {}) : [];
 }
 /** @param {string} name a stored name @returns {string[]} */
 const houseNames = (name) => [String(institutionHouseLabel({ name })), String(institutionDisplayName({ name })), name, ...earlierPrintedNames(name)];

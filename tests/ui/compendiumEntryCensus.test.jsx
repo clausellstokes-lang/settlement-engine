@@ -92,6 +92,15 @@ const REPLACED = Object.freeze({
   'arcane-magic-as-economic-buffer': [row('arcane-what-magic-can-make-up-for', 'What magic can make up for', 'magic-and-religion')],
   'xset-npc-contacts': [row('xset-contacts', 'Contacts', 'neighbours'), row('xset-conflicts', 'Conflicts', 'neighbours'),
     row('xset-renaming', 'Renaming', 'neighbours'), row('xset-ending-a-link', 'Ending a link', 'neighbours')],
+  // the wording pass of 2026-12-25: seven turns under their plain names.
+  // The chair, the same day: each keeps its old address (catalogData.js, `address`), so an old link still opens it
+  'turn-crime-fills-the-vacuum': [row('turn-crime-fills-the-vacuum', 'Crime in charge', 'powers')],
+  'turn-crusader-synthesis': [row('turn-crusader-synthesis', 'Faith and arms', 'powers')],
+  'turn-magic-fills-the-void': [row('turn-magic-fills-the-void', 'Mages in place of priests', 'powers')],
+  'turn-magic-militarized': [row('turn-magic-militarized', 'Mages under orders', 'powers')],
+  'turn-merchant-criminal-blur': [row('turn-merchant-criminal-blur', 'Merchant crime', 'powers')],
+  'turn-secular-brutalism': [row('turn-secular-brutalism', 'Rule by force', 'powers')],
+  'turn-theocratic-economy': [row('turn-theocratic-economy', 'Temple economy', 'powers')],
 });
 const ADDED_AFTER = Object.freeze({ 'rel-neutral': [row('rel-vassal', 'Vassal', 'neighbours'), row('rel-criminal-network', 'Criminal network', 'neighbours')] });
 const kept = BASE.entries.filter((e) => !SHUT.has(e.id));

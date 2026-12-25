@@ -23,7 +23,7 @@ const cfgFor = (seed) => {
   return birthConfig({ ...DEFAULT_CONFIG, settType: m[2], selectedStresses: m[1] === 'calm' ? [] : m[1].split('+'), selectedStressesRandom: false });
 };
 const birth = (seed) => generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
-const DENSE = 'support dense populations';
+const DENSE = 'So many people can be fed because maize and other grain are grown intensively';
 const foodwaysOf = (s) => String(s.economicState?.foodSecurity?.foodRecord?.foodwaysLine ?? '');
 
 describe('step 2(a): a culture\'s foodways line is kept only where its declaration holds', () => {

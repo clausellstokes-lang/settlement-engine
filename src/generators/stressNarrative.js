@@ -144,7 +144,7 @@ const RENDERERS = {
   // `atomHolds`; where the record grows none, the twin says what the famine is. No draw; an unread record
   // (no facts, or the atom unanswered) keeps the line as it always read.
   famine: (name, _roll, facts) => {
-    const rest = ' Rationing has begun, the wealthy are hoarding, and the children are visibly hungry.';
+    const rest = ' Rationing has begun. The wealthy are hoarding, and the children are visibly hungry.';
     const noGrain = facts ? atomHolds('grain', facts) === false : false;
     return noGrain
       ? `${name} has gone short of food for a second season.${rest}`
@@ -161,13 +161,13 @@ const RENDERERS = {
     `${name} owes an outside power more than it can ever repay, and the debt now decides what it can and cannot do.`,
 
   recently_betrayed: (name) =>
-    `Someone trusted in ${name} sold something important, not long ago. Everyone knows it happened; nobody yet knows who, or how much was lost.`,
+    `Someone trusted in ${name} sold something important, not long ago. Everyone knows, but nobody can say who it was or how much was lost.`,
 
   infiltrated: (name) =>
     `Agents of an outside power have worked their way into ${name}, close to the people who decide things, and nobody there knows it.`,
 
   plague_onset: (name) =>
-    `Something is spreading in ${name}. It is not yet a plague, but it will be if nothing changes. ${PLAGUE_HEALERS} The origin is disputed. Quarantine measures are being resisted.`,
+    `A sickness is spreading in ${name}. It is not yet a plague, but it will be if nothing changes. ${PLAGUE_HEALERS} People disagree about where the sickness came from, and some resist the quarantine.`,
 
   succession_void: (name) =>
     `${name}'s last strong leader died recently with no clear heir, and several people are racing to take the seat first.`,
@@ -181,7 +181,7 @@ const RENDERERS = {
     const place = name || 'the settlement';
     const noTrade = facts ? atomHolds('imports', facts) === false : false;
     const undefended = facts ? MONSTER_DEFENCES.every((a) => atomHolds(a, facts) === false) : false;
-    return `Something in the country around ${place} has grown bolder: ${noTrade ? 'beasts go missing from the fields' : 'caravans go missing'}, and a farmstead was lost to fire last week. ${undefended ? 'It has nothing built or kept to hold such things off.' : 'Its defences were built for quieter times.'}`;
+    return `Something in the country around ${place} has grown bolder: ${noTrade ? 'beasts go missing from the fields' : 'caravans go missing'}, and a farmstead was lost to fire last week. ${undefended ? 'Nothing is built or kept here to hold such things off.' : 'The defences here were built for quieter times.'}`;
   },
 
   // insurgency: the old closure branched on `typeof getInstFlags == 'function'`
@@ -225,11 +225,11 @@ const RENDERERS = {
   // TAIL-CRISIS (READ-ALL 28958): "Whole work gangs" in a thorp or a hamlet (the vocabulary's `tier` band; every thorp
   // and hamlet revolt of the census's 24 is below a village) presumes a workforce the place has not; there the twin.
   slave_revolt: (name, _roll, facts) =>
-    "The enslaved population of " +
+    "The enslaved people of " +
     (name || "the settlement") +
-    " has organized. What began as work stoppages and passive resistance has moved into open defiance. " +
+    " have organized. It began with work stoppages and passive resistance, and now they openly refuse to obey. " +
     (facts && atomHolds('tier: ≥ village', facts) === false ? "Those set to work have downed tools and will not take them up again." : "Whole work gangs have downed tools and will not take them up again.") +
-    " The governing authority's first response was inadequate. Its second response is still being decided.",
+    " The governing authority's first answer failed, and it has not yet decided what to do next.",
 
   // wartime: the profit text names no garrison (lane DEFENSE-2, 2026-11-03). It is rendered from
   // the stress type and the place's name alone, with no roster in reach, so it says only what
@@ -277,18 +277,18 @@ const RENDERERS = {
     if (direction === "departures") {
       return (
         l +
-        " is losing people faster than it can replace them. Households leave by the season, and those who go are the ones who could afford to. Fields, shops and offices are worked by fewer hands than they were built for."
+        " is losing people faster than it can replace them. Every season more households leave, mostly those who can afford to, and the fields, shops and offices are short of hands."
       );
     }
     return (
       l +
-      " is taking in more people than it has houses or work for. " + MIGRATION_FOOD + " The old residents and the new ones keep apart."
+      " is overcrowded. " + MIGRATION_FOOD + " The old residents and the new ones keep apart."
     );
   },
 };
 
 /** wartime (loss)'s sacrifice sentence where the place is isolated: no contract reaches it (TAIL-CRISIS, READ-ALL 20648). */
-const WARTIME_SACRIFICE_ISOLATED = 'The governing authority is demanding sacrifice, and not every household gives it in equal measure.';
+const WARTIME_SACRIFICE_ISOLATED = 'The governing authority asks every household for sacrifices, and some give less than others.';
 
 /** The defences whose absence, every one, makes monster_pressure's "Its defences were built for quieter times" false. */
 const MONSTER_DEFENCES = Object.freeze(['walls', 'palisade', 'watch', 'militia', 'garrison']);
@@ -351,9 +351,9 @@ function WARTIME_VARIANTS(s, isolated = false, fedIsolated = false) {
     // BAR3-PLACES-2 (C36830, 2026-11-15): the profit text claims no merchants: where the war's economy is weak the merchant
     // power's own description says requisition is "hurting the bottom line" (stressFactions.js), and the line printed beside
     // it (r2s-wartime-village-0, bar0-city-wartime-rand-14): those with the right friends, true wherever it prints.
-    { id: 'profit', text: s + " is at war and doing well out of it: army contracts pay, prices are high, and those with the right friends are getting rich. The bill will come later." },
+    { id: 'profit', text: s + " is at war and doing well out of it. Army contracts pay, prices are high, and those with the right friends are getting rich." },
     // TAIL-CRISIS (READ-ALL 20648): no army contract reaches an isolated place (the same route fact as the caravans').
-    { id: 'loss', text: s + " is fighting a war it may not win. Conscription has taken a third of the working-age men. " + (isolated ? '' : WARTIME_CARAVANS) + (fedIsolated ? '' : WARTIME_PRICES + ' ') + (isolated ? WARTIME_SACRIFICE_ISOLATED : "The governing authority is demanding sacrifice while certain families are quietly thriving on contracts.") },
+    { id: 'loss', text: s + " is fighting a war it may not win. Conscription has taken a third of the working-age men. " + (isolated ? '' : WARTIME_CARAVANS) + (fedIsolated ? '' : WARTIME_PRICES + ' ') + (isolated ? WARTIME_SACRIFICE_ISOLATED : "The governing authority is demanding sacrifice while certain families make money from contracts.") },
   ];
 }
 
@@ -367,8 +367,8 @@ function WARTIME_VARIANTS(s, isolated = false, fedIsolated = false) {
 function RELIGIOUS_CONVERSION_VARIANTS(s) {
   return [
     { id: 0, needs: ['institution: temple'], text: "A new faith is gaining ground in " + s + ". The old house keeps its buildings and its records, but each week its priest preaches to fewer people." },
-    { id: 1, needs: ['institution: temple'], text: "The religious community of " + s + " has fractured. Both sides claim the legitimate succession. Both hold services. Both have a priest who will not acknowledge the other. The congregation has been forced to choose, and some of them have chosen neither." },
-    { id: 2, text: "An outside authority is requiring " + s + " to convert. The governing power has formally complied. The population's compliance is more varied, more private, and more complicated than the official record shows." },
+    { id: 1, needs: ['institution: temple'], text: "The religious community of " + s + " has fractured. Both sides claim the legitimate succession and hold services, and neither priest will acknowledge the other. The congregation has been forced to choose, and some have chosen neither." },
+    { id: 2, text: "An outside authority is requiring " + s + " to convert. The governing power has formally complied. Not all of the people have, and some only pretend to, whatever the official record shows." },
   ];
 }
 
@@ -385,8 +385,8 @@ function RELIGIOUS_CONVERSION_NO_HOUSE(s) {
 function insurgencyLinesOf(name) {
   const h = name || "the settlement";
   return {
-    strong: "A strong power in " + h + " has stopped obeying the government. Its people stall, its taxes go unpaid, and it waits.",
-    plain: "Some in " + h + " have stopped obeying the government. They stall, their taxes go unpaid, and they wait.",
+    strong: "A strong power in " + h + " has stopped obeying the government. Its taxes go unpaid, and its people stall and wait.",
+    plain: "Some in " + h + " have stopped obeying the government. They pay no taxes and stall over every order.",
   };
 }
 

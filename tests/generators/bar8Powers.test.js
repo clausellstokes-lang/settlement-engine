@@ -5,7 +5,7 @@
 //   13g  where the guild has bought the seat (the record's relation rows say "corrupted"), no power's card calls the tie to
 //        the guild a war of arrests (C21547); where the tie is a contest (adversarial), the card still says so;
 //   14a  a rival minted on a doubled niche does not print its host's one-body description (C14226); a description general
-//        to its kind ("Clergy are present but operate at the margins") is still the rival's as the host's;
+//        to its kind ("The clergy stand at the margins of civic life") is still the rival's as the host's;
 //   14d  the Elected Reeve's line names a noble only where one stands (C44634); with a noble house, it still does;
 //   15b  the stock grazing quarrel is not the quarrel of a place with no grazing (C31732); a place with a foraging or a
 //        hunting ground (C30951, C31349) and a hamlet with common grazing (C16138) keep it.
@@ -156,7 +156,7 @@ describe('BAR8-K-POWERS: a power\'s own words are true of that power and of the 
     expectNoSeedFailures(failures, 'no one-body description on a second body');
     // NEGATIVE beside it: a description general to its kind is still the rival's as the host's
     const [[seed, clergy]] = townsOf('14a-');
-    expect(copiedOneBody(clergy).map(({ host }) => String(host.desc)).filter((d) => /^Clergy are present but operate at the margins/.test(d)).length, `${seed}: the general line is still shared`).toBe(1);
+    expect(copiedOneBody(clergy).map(({ host }) => String(host.desc)).filter((d) => /^The clergy stand at the margins of civic life/.test(d)).length, `${seed}: the general line is still shared`).toBe(1);
   });
 
   // BAR8-K-WATCH-2 (the chair's BR30 (2), vetoable wording): the occupation's twin said "a second body sent in from outside",

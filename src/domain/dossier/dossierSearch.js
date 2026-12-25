@@ -330,8 +330,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'tie', key: `tie:${i}`, tab: 'relationships', id: null,
       names: [rel.npc1Name, rel.npc2Name],
-      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, ...[[rel.from, rel.npc1Name, rel.npc1Role], [rel.to, rel.npc2Name, rel.npc2Role]].flatMap(([id, name, role]) => { const shown = copiedRoleAsHeld(titled, { id, name }, role); return titledAs(titled, id, name) ? [shown] : [shown, role]; })], // 127-35 (5): printed, and stored
-      kinds: [rel.typeName || tokenWords(rel.type)],
+      text: [rel.typeName || tokenWords(rel.type), tieKindShown(rel.typeName), rel.description, rel.tension, ...[[rel.from, rel.npc1Name, rel.npc1Role], [rel.to, rel.npc2Name, rel.npc2Role]].flatMap(([id, name, role]) => { const shown = copiedRoleAsHeld(titled, { id, name }, role); return titledAs(titled, id, name) ? [shown] : [shown, role]; })], // 127-35 (5): printed, and stored
+      kinds: [rel.typeName || tokenWords(rel.type), tieKindShown(rel.typeName)],
       prominence: 0,
       raw: rel, meta: { tieType: asText(rel.type) },
     });
@@ -679,6 +679,7 @@ function baseNameTwinOf(name) {
 }
 import { peopleShownOf, personShownOf } from '../seat/rulerTitleShown.js';
 import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // R90: the ruler by the official title, never by the trade
+import { tieKindShown } from '../relationships/cardTies.js'; // a tie is found by its printed kind as well as its stored one
 import { pointLineOf } from '../display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
 
 // SAMPLE WORDS (2026-12-25): a search finds the text that stands on the page. At the end of the file, so no line above moves.

@@ -50,14 +50,14 @@ export const buildConflictPlotHooks = (factionA, factionB, conflict, instFlags, 
     );
   if (stressFlags.stateCrime)
     flagHooks.push(
-      "One power has been using official authority to harass the other's members. The harassment is technically legal."
+      "One power has been using official authority to harass the other's members. It is careful to stay within the law."
     );
   // The offer has two wordings, the same thought, so one sentence does not stand in every
   // place where crime runs deep: the quarrel's hash chooses, without a roll.
   if (instFlags.criminalEffective > 55)
     flagHooks.push(
       (seedHash >>> 16) % 2 === 0
-        ? 'Someone is offering to resolve the conflict "permanently" for a price. Both powers have received the offer. Neither has refused yet.'
+        ? 'Someone is offering to resolve the conflict "permanently" for a price. Both powers have had the offer, and neither has turned it down.'
         : 'Each side has been told, in secret, that the other can be made to go away for good. The price is the same for both.'
     );
   const own = Array.isArray(conflict?.hooks) ? conflict.hooks : [];

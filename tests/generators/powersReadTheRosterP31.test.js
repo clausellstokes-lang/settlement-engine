@@ -32,10 +32,10 @@ function born(seed) {
     : { ...DEFAULT_CONFIG, ...DIALS, settType: forced?.[2], selectedStresses: [forced?.[1]], selectedStressesRandom: false };
   return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
 }
-const CLERGY = 'Clergy are present but operate at the margins of civic life';
-const CLERGY_TWIN = 'The faith holds no office in the hall, but its moral authority is real and its word carries political weight here.';
+const CLERGY = 'The clergy stand at the margins of civic life';
+const CLERGY_TWIN = 'The faith holds no office in the hall, but people respect it, and its word counts in politics here.';
 const DIG = 'dug clay from land that belongs to someone else';
-const POTS = 'Has been selling pots bought in from another workshop as their own throwing, at their own prices';
+const POTS = 'Buys pots from another workshop and sells them as their own work';
 const WAR_MERCH = 'Trade disruption and requisition are hurting the bottom line.';
 /** [census town, the text that must NOT print in it, the text that prints instead] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
@@ -47,14 +47,14 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED 2026-12-25 (the owner's word: a conflict stems from people at odds, the higher ranked first; the pairs of powers that become a conflict are
   // chosen by their people's places): the two lowest r2r-towns of 600 whose conflicts hold the Merchants and the Artisans at HIGH are town-17 and
   // town-21 (were town-30, red before this, and town-428)
-  ['r2r-town-17', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over control of the market licensing process, and fight over who keeps the profit of the trade.'], // RE-PICKED 2026-12-22 (was town-29, by the powers' older names)
+  ['r2r-town-17', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans fight over who keeps the profit of the trade, and they are at odds over the licensing of market stalls.'], // RE-PICKED 2026-12-22 (was town-29, by the powers' older names)
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit); THE SEAT LANE'S ROW (its FLIP-LIST's born fixtures): r2r-town-34's HIGH quarrel lit is the Guild Council's
   // with the Craft Guilds, not the merchants', so the pair votes together; the lowest r2r-town after town-29 whose conflicts hold
   // the merchants and the craft guilds at HIGH is town-30 (29 30 40 54 125 168 of 200 print "at odds over")
   // RE-PICKED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-30's quarrels (the Merchants and the
   // Artisans now at moderate); the lowest r2r-town of 200 but town-29 whose conflicts hold the Merchants and the Artisans at HIGH is
   // town-48 (was town-30, "The Merchant Guilds and the Craft Guilds ... control of the market licensing process")
-  ['r2r-town-21', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over control of a key trade route checkpoint'],
+  ['r2r-town-21', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans fight over who keeps the profit of the trade, and they are at odds over the toll post on the trade route'],
   // (4) not three level: a Significant power over Minor ones; or five level, said so
   ['r2r-city-7', 'Three powers stand almost level here', 'They are always at the table, but cannot set their own terms.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-metropolis-39's roster lit holds three level, all Minor (16, 15,

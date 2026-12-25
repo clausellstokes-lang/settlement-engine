@@ -268,7 +268,7 @@ export const CAPTURE_LINES = Object.freeze({
     (f) => (f.agents.length
       ? `${namedAnswerClause(f)}. ${byRank(f)[0].name} can slow what ${the(f.ruler)} ${agree(f.ruler, 'decides', 'decide')} against ${criminalsOf(f)}, but cannot stop it alone.`
       : `${the(f.ruler, true)} ${agree(f.ruler, 'knows', 'know')} what ${criminalsOf(f)} ${crimAgree(f, 'does', 'do')} and ${agree(f.ruler, 'lets', 'let')} most of it go. ${cap(criminalsOf(f))} ${crimAgree(f, 'keeps its', 'keep their')} business quiet enough to be let go.`),
-    (f) => ((f) => `${f.ruler} still rules, and ${criminalsOf(f)} still works the streets. The two have settled on what each will put up with from the other.`)({ ...f, ruler: the(f.ruler, true) }), // NAMES-2 (CN1): the article rides in the value ("The Elder Council" opens the line), so the banked line reads as it did
+    (f) => ((f) => `${f.ruler} and ${criminalsOf(f)} have settled on what each will put up with from the other: one rules, and the other works the streets.`)({ ...f, ruler: the(f.ruler, true) }), // NAMES-2 (CN1): the article rides in the value ("The Elder Council" opens the line), so the banked line reads as it did
   ]),
   // an agent head; or the second and the third; or a criminal ruling power, with or without an agent
   corrupted: Object.freeze([
@@ -286,7 +286,7 @@ export const CAPTURE_LINES = Object.freeze({
   capture: Object.freeze([
     (f) => `${answerClause(f)}. ${the(f.ruler, true)} ${agree(f.ruler, 'keeps its name and its seal', 'keep their name and their seal')}, and ${criminalsOf(f)} ${crimAgree(f, 'gives', 'give')} the orders.`,
     (f) => `${namedAnswerClause(f)}. What ${criminalsOf(f)} ${crimAgree(f, 'wants', 'want')}, ${the(f.ruler)} now ${agree(f.ruler, 'decides', 'decide')}.`,
-    (f) => `${the(f.ruler, true)} ${agree(f.ruler, 'rules', 'rule')} for ${criminalsOf(f)} now. Anyone who brings a complaint against ${criminalsOf(f)} brings it to the very people who answer to ${crimAgree(f, 'it', 'them')}.`,
+    (f) => `${the(f.ruler, true)} ${agree(f.ruler, 'rules', 'rule')} for ${criminalsOf(f)} now. Anyone who brings a complaint against ${criminalsOf(f)} brings it to people who answer to ${crimAgree(f, 'it', 'them')}.`,
   ]),
 });
 

@@ -44,7 +44,7 @@ import { deriveLegacyAnnotations } from '../legacyGenerator.js'; import { drawDe
  * in their own substream (generateCoherence does).
  */
 export const buildStressProfile = (events, _tier, _config, facts) => resolveSiblingSentences(stressProfileDrawn(events, facts), POLITICAL_FLAVOR_SIBLINGS, { facts, poolId: 'narrativeText:POLITICAL_FLAVOR_SIBLINGS', surface: 'history', drawKind: 'T' }); const stressProfileDrawn = (events, facts) => { // F11, CENSUS-1c: a wall sentence the place cannot speak resolves to its declared sibling (narrativeText.js :: POLITICAL_FLAVOR_SIBLINGS), after the draw
-  if (!events || events.length === 0) return 'recently established and still finding its character';
+  if (!events || events.length === 0) return 'A young place, and little has happened here so far';
 
   const disasters = events.filter(e => e.type === 'disaster').length;
   const political = events.filter(e => e.type === 'political').length;

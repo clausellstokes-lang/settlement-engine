@@ -88,7 +88,7 @@ describe('a crisis tells one story', () => {
       expect(s.powerStructure.recentConflict).toMatch(TOLD[at]);
       expect(saidOfPowers(s).recentConflict).toBe(s.powerStructure.recentConflict);
       // the seat that gave the order to convert has declared itself; in the two other stories it has not
-      expect(/Has so far avoided doing so/.test(String(s.powerStructure.seat.desc)), s.stress.summary).toBe(at !== 2);
+      expect(/It has not done so yet/.test(String(s.powerStructure.seat.desc)), s.stress.summary).toBe(at !== 2);
       seen.add(at);
     }
     expect([...seen].sort()).toEqual([0, 1, 2]);
@@ -172,7 +172,7 @@ describe('the quarrel over the levies', () => {
     expect(s.pressureSentence).toBe(s.powerStructure.recentConflict);
     expect(s.pressureSentence).toContain('The smaller traders say the rich ones');
   });
-  const said = 'The Town Mayor has been debating market levies for three months. The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.';
+  const said = 'The Town Mayor has been debating market levies for three months. The merchants have stopped attending the sessions. Each side behaves as if it had already won.';
   const at = (type, direction = 'stable') => [{ pair: ['Officials', 'Merchants'], type, direction }];
   test('the merchants stay away, argue, or rule themselves: each has its own sentence, there and back', () => {
     const settled = boycottReadsRelation(said, at('dependent'), 'Officials', 'Merchants');

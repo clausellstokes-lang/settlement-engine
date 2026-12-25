@@ -54,7 +54,7 @@ const labelPhrase = (label) => new RegExp(`\\b${label.replace(/[.*+?^${}()|[\]\\
 /** @type {ReadonlyArray<PhraseTwin>} each writer's phrase, in the order a line is read */
 export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   // the income row (generators/economy/economicState.js, its label through domain/display/incomeDisplayName.js)
-  phrase(/\bTithes, offerings, and fees for burial and sacramental services collected by resident clergy\./g, 'Offerings, gifts, and fees for funeral and other rites, received by the resident priests.', ['priest'], 'Offerings, gifts, and fees for funeral and other rites.'),
+  phrase(/\bTithes, offerings, and fees for burial(?: and sacramental services collected by resident|s and sacraments, taken by the) clergy(?: here)?\./g, 'Offerings, gifts, and fees for funeral and other rites, received by the resident priests.', ['priest'], 'Offerings, gifts, and fees for funeral and other rites.'),
   phrase(/\bMandatory tithes, and rents from land the faith owns\./g, 'Fixed offerings, and rents from land the faith owns.'),
   // the labels, longest first (a label inside another is read after it): "Temple Tithes" reads "Temple Offerings", its twin
   // "Offerings" where no temple stands
@@ -65,7 +65,7 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   // the services (data/institutionServices.js; generators/servicesGenerator.js)
   phrase(/\bEvery parish served\./g, 'Every quarter served.'),
   phrase(/\bsaid by the parish priest\b/g, 'said by the priest', ['priest'], 'said by an officiant'),
-  phrase(/\bFormal church forgiveness, delivered by clergy with flexible interpretations of canon\./g, 'Formal absolution, delivered by priests with flexible readings of the sacred law.', ['priest'], 'Formal absolution, sold with flexible readings of the sacred law.'),
+  phrase(/\bFormal church forgiveness, (?:delivered by clergy with flexible interpretations of canon|sold by clergy who read their canon loosely)\./g, 'Formal absolution, sold by priests who read the sacred law loosely.', ['priest'], 'Formal absolution, sold on a loose reading of the sacred law.'),
   phrase(/^Druidic consultation$/g, 'Counsel on the land'),
   // the crisis stake (domain/crisis/crisisCast.js)
   phrase(/\bthe church gains while the seat struggles\b/g, 'the temple gains while the seat struggles', ['church'], 'the faith gains while the seat struggles'),
@@ -82,10 +82,10 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   // the religious conversion (data/stressTypes.js)
   phrase(/\bThe tithe is split\b/g, 'The offerings are split'),
   // the arrival scene (generators/structuralValidator.js)
-  phrase(/\bA stone cathedral anchors the high ground\./g, 'A stone temple anchors the high ground.', ['church'], 'The high ground is built up in stone.'),
+  phrase(/\bA stone cathedral (?:anchors|stands on) the high ground\./g, 'A stone temple stands on the high ground.', ['church'], 'The high ground is built up in stone.'),
   phrase(/\bThe cathedral bell tower is the first thing visible\b/g, 'The great temple\'s tower is the first thing visible', ['church'], 'A tower is the first thing visible'),
   // the crime and the plot hook (generators/safetyProfile.js)
-  phrase(/\bThe church's moral authority provides cover for sophisticated fraud\. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity\./g, 'The temple\'s moral authority provides cover for sophisticated fraud. Fake relics, forged grants, and corrupt priests who treat their position as a commercial opportunity.', ['church', 'priest'], 'Religious authority provides cover for sophisticated fraud: fake relics, forged grants, and sellers of blessings who treat the faith as a commercial opportunity.'),
+  phrase(/\b(?:People's trust in the church is cover for fraud: fake relics, forged dispensations, and corrupt clergy who are in it for the money|The church's moral authority provides cover for sophisticated fraud\. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity)\./g, 'People\'s trust in the temple is cover for fraud: fake relics, forged grants, and corrupt priests who are in it for the money.', ['church', 'priest'], 'People\'s faith is cover for fraud: fake relics, forged grants, and sellers of blessings who are in it for the money.'),
   Object.freeze({ re: /\bThe garrison chaplain and the commander are the same person, who is authorizing\b/g, lines: Object.freeze([
     Object.freeze({ text: 'The garrison\'s priest also leads it, and is authorizing', needs: ['garrison', 'priest'] }),
     Object.freeze({ text: 'The one who keeps the rites also gives the orders, and is authorizing', twinOf: 'The garrison\'s priest also leads it, and is authorizing' }),

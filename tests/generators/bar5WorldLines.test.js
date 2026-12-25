@@ -57,7 +57,7 @@ const born = (seed) => {
 /** The origin row the Overview prints (the record's `settlementReason`, its first sentence). @param {any} s */
 const originOf = (s) => String((Array.isArray(s.settlementReason) ? s.settlementReason[0] : s.settlementReason) || '');
 
-const ROADSIDE = 'It stands roadside, where the day is measured in traffic: what arrives before noon, what leaves before dusk, and what stops for the night.';
+const ROADSIDE = 'It stands beside the road. Carts come and go all day, and some stop for the night.';
 /** The towns the founding detector fired in at the base (600b7683a; the audit's runner over PAGE-COPY renders). */
 const FOUNDING_FIRED_AT_BASE = Object.freeze([
   'bar0-metropolis-calm-rand-36', 'bar0-village-famine-rand-23', 'bar0-village-famine-rand-25',
@@ -67,7 +67,7 @@ describe('BAR5-WORLD (a): the founding is told once, by the History', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   it('the detector fires on the read row, constructed (the positive control)', () => {
-    const reason = 'grew because the local soil produces something that cannot easily be grown elsewhere';
+    const reason = 'grew because the soil here bears a crop that is hard to raise anywhere else';
     const tabs = {
       'Summary/Overview': ['Settlement Origin▲', 'Founded roadside, where the day is measured in traffic: what arrives before noon, what leaves before dusk, and what stops for the night.'],
       'World/History': [`Origin: · ${reason}`],
@@ -135,8 +135,8 @@ describe('BAR5-WORLD (c): a town in want is not told its bread is plentiful', ()
 
 describe('BAR5-WORLD (d): no caravan brings staples to a besieged town (WS1)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  const ORIGINAL = 'Water access and preservation skill determine the balance between local produce and caravan-borne staples.';
-  const TWIN = 'Water access and preservation skill decide how long local produce must last while no caravan can come.';
+  const ORIGINAL = 'Where water is short, or food will not keep, more has to come by caravan.';
+  const TWIN = 'While no caravan can come, people live on what is grown here and what they have preserved.';
 
   it('the besieged towns print the twin; a calm town keeps the line (every town; red at the base)', () => {
     const cases = /** @type {Array<[string, string]>} */ ([['r2s-under_siege-metropolis-2', TWIN], ['r2r-thorp-58', TWIN], ['r2r-thorp-9', ORIGINAL]]);

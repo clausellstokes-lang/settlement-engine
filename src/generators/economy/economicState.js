@@ -73,14 +73,14 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild = [];
   ['thorp', 'hamlet', 'village'].includes(tier)
     ? incomeBuild.push(hasInst("lord's steward", "lord's reeve") // TAIL-DEFECON-2 (D10): rents and tenants only where a lord's man stands
-      ? { source: 'Agricultural Rents', percentage: 65, desc: 'Payments in kind or coin from tenant farmers; the primary revenue at this scale.' }
+      ? { source: 'Agricultural Rents', percentage: 65, desc: 'Payments in kind or coin from tenant farmers, the main income of a place this small.' }
       : { source: 'Harvest', percentage: 65, desc: OWN_HARVEST_LINE })
     : tier === 'town' &&
       !hasInst('market square', 'weekly market', 'daily market') &&
       incomeBuild.push({
         source: 'Agricultural Rents',
         percentage: 30,
-        desc: 'Rural hinterland rents remain significant without large market infrastructure.',
+        desc: 'Rents from farms in the country around. With no large market here, they still count for a lot.',
       });
   const isIsolated = isTradeRouteDisconnected(tradeRoute);
   const isolatedMagicTrade = isIsolated && hasTeleportationInfra(institutions, config);
@@ -97,23 +97,23 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild.push({
       source: isolatedMagicTrade ? 'Magical Trade Revenue' : 'Market Taxes',
       percentage: Math.round(45 * magicRevenueScale),
-      desc: 'District-level duties on specialized goods; a major civic revenue stream across the urban districts.',
+      desc: 'Duties on goods sold in each district, one of the largest sources of public money.',
     });
   } else if (!trulyIsolated && hasMarketHome && hasInst('daily market')) {
     incomeBuild.push({
       source: isolatedMagicTrade ? 'Magical Trade Revenue' : 'Market Taxes',
       percentage: Math.round(35 * magicRevenueScale),
       desc: isolatedMagicTrade
-        ? 'Trade flowing through teleportation channels generates modest fees and arcane duties.'
-        : 'Daily market tolls, stall fees, and weights-and-measures inspections.',
+        ? 'Goods come and go by teleportation, and each load pays a small fee and an arcane duty.'
+        : 'Tolls and stall fees at the daily market, and charges for checking weights and measures.',
     });
   } else if (!trulyIsolated && hasMarketHome && hasInst('market square', 'weekly market', 'annual fair')) {
     incomeBuild.push({
       source: isolatedMagicTrade ? 'Magical Trade Revenue' : 'Market Taxes',
       percentage: Math.round(22 * magicRevenueScale),
       desc: isolatedMagicTrade
-        ? 'Magical trade conduits generate modest fees and arcane duties on transported goods.'
-        : 'Market day stall fees and toll collection on goods entering the market.',
+        ? 'Small fees and arcane duties on goods moved by magic.'
+        : 'Market day stall fees, and a toll on goods brought into the market.',
     });
   }
 
@@ -122,13 +122,13 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild.push({
       source: 'Guild Licensing',
       percentage: 28,
-      desc: 'Charter fees, quality inspection levies, and licensing of all trades and crafts.',
+      desc: 'Every trade and craft needs a licence, and guilds pay for charters and inspections as well.',
     });
   } else if (!trulyIsolated && hasInst('guild')) {
     incomeBuild.push({
       source: 'Guild Fees',
       percentage: 18,
-      desc: 'Annual licensing fees and fines levied by guild oversight.',
+      desc: 'Licence fees paid once a year, and fines for breaking guild rules.',
     });
   }
 
@@ -144,7 +144,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild.push({
       source: 'Port Duties',
       percentage: 35,
-      desc: 'Import and export taxes, anchorage fees, and customs inspection on all cargo.',
+      desc: 'Ships pay to anchor, and everything landed or loaded is inspected and taxed.',
     });
   } else if (
     generationWorldLaw.supportsRiverTrade()
@@ -162,13 +162,13 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild.push({
       source: 'Financial Services',
       percentage: 22,
-      desc: 'Civic taxes on banking operations, letters of credit, and financial transaction fees.',
+      desc: 'Taxes on the banks, and on the payments and letters of credit that pass through them.',
     });
   } else if (hasInst('banking house', 'money changer')) {
     incomeBuild.push({
       source: 'Banking Fees',
       percentage: 14,
-      desc: 'Interest income, currency exchange commissions, and safe deposit charges.',
+      desc: 'Interest on loans, commission on money changed, and charges for safekeeping.',
     });
   }
 
@@ -178,7 +178,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild.push({
       source: 'Property Rents',
       percentage: propertyRentPct,
-      desc: `Ground rents on civic-owned buildings, stalls, and residential plots ${defenseFactsOf({ institutions }).hasWalls ? 'within the walls' : `in the ${tier}`}.`, // F1: walls only where they stand
+      desc: `Ground rents on public buildings, stalls, and house plots ${defenseFactsOf({ institutions }).hasWalls ? 'within the walls' : `in the ${tier}`}.`, // F1: walls only where they stand
     });
   }
   // ── Court fees & fines ──
@@ -187,7 +187,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild.push({
       source: 'Court Fees & Fines',
       percentage: 10,
-      desc: 'Filing fees, fines levied on offenders, and fees for notarial and legal certification services.',
+      desc: 'Fines, and fees for bringing a case or having a document drawn up and certified.',
     });
   }
 
@@ -197,7 +197,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild.push({
       source: 'Toll Revenue',
       percentage: 20,
-      desc: 'Tolls taken on the roads that meet here at the crossroads.',
+      desc: 'Tolls taken on the roads that cross here.',
     });
   } else if (!trulyIsolated && tradeRoute === 'road' && defenceHome.hasTollGate) {
     incomeBuild.push({
@@ -213,12 +213,12 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
       ? {
           source: 'Military Extraction',
           percentage: 20,
-          desc: 'Forced contributions and confiscations collected by the garrison, not formally a tax.',
+          desc: 'Money and goods the garrison takes from people by force. It is not called a tax.',
         }
       : {
           source: 'Military Levy',
           percentage: 12,
-          desc: 'Emergency and standing levies on the population to fund garrison upkeep.',
+          desc: 'People pay a regular levy to keep the garrison, and more in an emergency.',
         };
     incomeBuild.push(militaryLevy);
   }
@@ -240,20 +240,20 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
       incomeBuild.push({
         source: 'Church Tithes & Rents',
         percentage: Math.round(ecoInstFlags.religionInfluence / 4),
-        desc: 'Mandatory tithes plus rent income from church-owned land dominating the local economy.',
+        desc: 'Mandatory tithes, and rents from land the faith owns. No other income here is larger.',
       });
     } else {
       incomeBuild.push({
         source: 'Church Tithes',
         percentage: Math.round(ecoInstFlags.religionInfluence / 5),
-        desc: 'Tithes, offerings, and fees for burial and sacramental services collected by resident clergy.',
+        desc: 'Tithes, offerings, and fees for burials and sacraments, taken by the clergy here.',
       });
     }
     if (ecoInstFlags.religionInfluence > 68 && (tradeRoute === 'crossroads' || tradeRoute === 'road') && hasInst(...PILGRIM_HOUSE_WORDS)) { // D14: pilgrims come to a house of pilgrimage
       incomeBuild.push({
         source: 'Pilgrim Trade',
         percentage: Math.round(ecoInstFlags.religionInfluence / 9),
-        desc: 'Offerings, hospitality fees, relic sales, and incidental commerce from visiting pilgrims.',
+        desc: 'Offerings from pilgrims, and what they spend here on lodging, relics, and other goods.',
       });
     }
   }
@@ -298,8 +298,8 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
         percentage: pct,
         desc:
           magPri < 60
-            ? 'Fees for identification, minor enchanting, and divination. Adventurers and merchants both pay well for reliable magical services.'
-            : 'A busy market for spell services. Identification, augury, message sending, and contract-grade enchanting bring steady coin.', // #11426: four services, "bring"
+            ? 'Fees for identification, divination, and small enchantments. Adventurers and merchants both pay well for magic they can rely on.'
+            : 'A busy market for spell services. People pay for identification, augury, messages sent by magic, and enchanting to order.', // #11426: four services, "bring"
       });
     }
 
@@ -311,7 +311,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
         source: ecoStressFlags.magicFillsVoid ? 'Arcane Economy' : 'Arcane Industry',
         percentage: pct,
         desc: ecoStressFlags.magicFillsVoid
-          ? 'Magic has absorbed functions normally provided by conventional trade, government, and religion. Arcane licences, guild dues, and service fees constitute the primary revenue base.'
+          ? 'Magic does much of what trade, government, and religion do elsewhere. It pays through arcane licences, guild dues, and fees for spells.'
           : arcaneIndustryLineOf(hasInst), // UPKEEP-12 (#115): the guild's sentence only where a guild or an academy stands
       });
       // Bonus: enchanting multiplier boosts metalwork/crafts income when present
@@ -320,7 +320,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
         incomeBuild.push({
           source: 'Enchanted Goods Premium',
           percentage: Math.round(magPri / 18),
-          desc: 'Weapons, armour, and jewellery command a premium once enchanted. The local arcanists increase the margin on craft exports.',
+          desc: 'Weapons, armour, and jewellery enchanted by the arcanists here, which sell for more than plain work.',
         });
       }
     }
@@ -335,7 +335,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild.push({
       source: 'Security Contracts',
       percentage: 12,
-      desc: 'Guild-funded private security surcharges: effectively a privatized protection tax on trade.',
+      desc: 'The guilds hire private guards and charge traders for them. In effect it is a tax on trade, paid for protection.',
     });
   }
   if (safetyProfile.blackMarketCapture > 10) {
@@ -374,7 +374,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild.push({
       source: 'Subsistence Production',
       percentage: 100,
-      desc: 'Barter and in-kind exchange; no significant monetary income. Survival is the economy.',
+      desc: 'People barter what they make and grow, and hardly any coin changes hands.',
     });
   }
   if (!isSubsistenceOnly) {
@@ -524,7 +524,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     const ownGoodLine = (/** @type {string} */ good) => ({
       source: good + ' Trade',
       percentage: Math.max(5, Math.round(ecoInstFlags.economyOutput / 12)),
-      desc: 'Revenue from locally produced ' + good.toLowerCase() + ' sold to merchants and neighbouring settlements.',
+      desc: 'Money from the sale of local ' + good.toLowerCase() + ' to merchants and nearby settlements.',
     });
     const earnsAlready = (/** @type {string} */ good) => incomeBuild.some((entry) => (entry.source || '').toLowerCase().includes(good.toLowerCase()));
     // Custom goods the caller has force-toggled on — one income line each.
@@ -613,12 +613,12 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
           isCaptiveSource = stressList.includes('occupied') || criminalEff > 65,
           slaveTradeLabel =
             isSlaveMarket && isCaptiveSource
-              ? 'Slave trade: transit market for human trafficking; imported labour and exported captives'
+              ? 'Slave trade: human trafficking, with captives sold on and people brought in as labour'
               : isSlaveMarket
-                ? 'Slave labour: purchased workforce for agricultural estates, mines, and domestic service'
+                ? 'Slave labour: people bought to work on estates, in mines, and in households'
                 : isCaptiveSource
-                  ? 'Captive trade: war captives and debtors sold through established trafficking networks'
-                  : 'Slave trade: human trafficking and forced labour; legally tolerated or actively regulated';
+                  ? 'Captive trade: war captives and debtors sold through trafficking networks'
+                  : 'Slave trade: human trafficking and forced labour, legal here';
         primaryExports.push(slaveTradeLabel);
         stage5PushedExports.push(slaveTradeLabel);
         if (
@@ -627,7 +627,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
             return imp.toLowerCase().includes('slave');
           })
         ) {
-          const slaveImportLabel = 'Enslaved labour: purchased from regional trafficking networks';
+          const slaveImportLabel = 'Enslaved labour: people bought from trafficking networks in the region';
           primaryImports.push(slaveImportLabel);
           stage5PushedImports.push(slaveImportLabel);
         }
@@ -892,7 +892,7 @@ import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js'; // at t
 // UPKEEP-12 (#115, the chair's step 3): an income line that names a house reads the roster. The Arcane Industry gate
 // admits a wizard's tower alone; the line's second sentence (the guild's) prints only where a mages' guild or an academy
 // stands, and a tower alone prints the first sentence of the same line. At the END of the file so no cited line moves.
-const ARCANE_INDUSTRY_LINE = "Enchanting contracts, magical research commissions, and the licensing of spellcasting practitioners. The mages' guild contributes meaningfully to civic revenue.";
+const ARCANE_INDUSTRY_LINE = "Enchanting contracts, paid magical research, and licences for practitioners. The mages' guild pays into the public purse.";
 /** @param {(...names: string[]) => boolean} hasInst the roster's own name test @returns {string} */
 function arcaneIndustryLineOf(hasInst) {
   return arcaneGuildHouseStands(hasInst) // TAIL-CLOSE-SRC-3: the magic home's arcane houses (`facts/magic.js`)

@@ -79,8 +79,8 @@ export function sectionSearch(tab, search, heads, printed, as = '') {
     on, has,
     /** Rows a search keeps, the best first; at rest all of them as they came. @template T @param {ReadonlyArray<T>} rows @param {(row: T) => string} idOf @returns {T[]} */
     rows: (rows, idOf) => (on ? rows.filter((r) => at.has(idOf(r))).sort((a, b) => /** @type {number} */ (at.get(idOf(a))) - /** @type {number} */ (at.get(idOf(b)))) : [...rows]),
-    /** Whether a scale is kept, which stands whole: by its own word or by one of its levels. @param {{ id: string, levels: ReadonlyArray<{ name: string }> }} l */
-    scale: (l) => has(`ladder-${slug(l.id)}`) || l.levels.some((v) => has(`level-${slug(l.id)}-${slug(v.name)}`)),
+    /** Whether a scale is kept, which stands whole: by its own word or by one of its levels. @param {{ id: string, levels: ReadonlyArray<{ name: string }>, after?: ReadonlyArray<{ name: string }> }} l */
+    scale: (l) => has(`ladder-${slug(l.id)}`) || [...l.levels, ...(l.after || [])].some((v) => has(`level-${slug(l.id)}-${slug(v.name)}`)),
     /** The few entries that only belong to the words. */
     related: relatedShown(found.related.filter((h) => !h.thing.raw.head)).map((h) => h.thing.raw),
   };

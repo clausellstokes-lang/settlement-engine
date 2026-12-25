@@ -83,7 +83,7 @@
   "rows": [
     {
       "id": "thorp|Economy|Subsistence farming#0",
-      "text": "Every household works just enough land to stay alive, and no more.",
+      "text": "Every household works just enough land to stay alive.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -99,7 +99,7 @@
     },
     {
       "id": "thorp|Economy|Communal root cellar#0",
-      "text": "A shared cellar for grain, roots, and preserved food. It is what stands between the thorp and a failed harvest.",
+      "text": "A shared cellar where the thorp keeps grain, roots, and preserved food in case a harvest fails.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -107,7 +107,7 @@
     },
     {
       "id": "thorp|Economy|Communal root cellar#1",
-      "text": "Grain, roots, and preserves kept in a common underground store. The settlement's guard against a bad year.",
+      "text": "Grain, roots, and preserves, kept in a common underground store for a bad year.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -139,7 +139,7 @@
     },
     {
       "id": "thorp|Economy|Shepherd collective#1",
-      "text": "One shared flock, tended together. The grazing seasons set the rhythm of the place.",
+      "text": "One shared flock, tended together. The work follows the grazing seasons.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -188,7 +188,7 @@
     },
     {
       "id": "thorp|Religious|Wayside shrine#1",
-      "text": "Plain wayside shrine for prayer. Unstaffed.",
+      "text": "Plain wayside shrine for prayer. It has no clergy.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -247,7 +247,7 @@
     },
     {
       "id": "thorp|Government|Head-of-household consensus#0",
-      "text": "Every head of household has an equal say in shared concerns. Slower to decide, but the fairer for it.",
+      "text": "Every head of household has an equal say in shared concerns, and deciding anything takes a while.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -255,7 +255,7 @@
     },
     {
       "id": "thorp|Government|Head-of-household consensus#1",
-      "text": "Common matters are settled by all the family heads together, each voice equal. It is unhurried, and the more egalitarian for that.",
+      "text": "The family heads settle common matters together, slowly, and each voice counts the same.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -263,7 +263,7 @@
     },
     {
       "id": "thorp|Government|Lord's reeve#0",
-      "text": "A distant lord's officer, set here to watch the settlement and remit what it owes. The writ is legitimate; the welcome is not.",
+      "text": "A distant lord's officer, set here to watch the settlement and remit what it owes. The writ is lawful, though the officer is not welcome.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -271,7 +271,7 @@
     },
     {
       "id": "thorp|Government|Lord's reeve#1",
-      "text": "Placed by a lord who never visits, this officer holds official charge of the settlement. The paperwork backs the office. The neighbours do not.",
+      "text": "Placed by a lord who never visits, this officer holds official charge of the settlement. The neighbours dislike the arrangement.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -279,14 +279,14 @@
     },
     {
       "id": "thorp|Government|Household elder#0",
-      "text": "A single household head speaks for the settlement without ever being chosen to. No office, no title, no vote. Simply the door people knock on when a thing has to be settled.",
+      "text": "A single household head speaks for the settlement without ever being chosen, and holds no office or title. People knock at that door when a thing has to be settled.",
       "needs": [],
       "excludes": [],
       "crisis": []
     },
     {
       "id": "thorp|Government|Household elder#1",
-      "text": "One head of household carries the settlement's voice by common habit, with no appointment behind it. Nobody named them to it; everybody defers to it anyway.",
+      "text": "By common habit, one head of household speaks for the settlement. Nobody named them to it, but the rest go along.",
       "needs": [],
       "excludes": [],
       "crisis": []
@@ -317,7 +317,7 @@
     },
     {
       "id": "thorp|Infrastructure|Water source#1",
-      "text": "Water from a well or spring, barely a bucketful per person each day.",
+      "text": "Water from a well or spring, a bucketful or more for each person a day.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -325,7 +325,7 @@
     },
     {
       "id": "thorp|Defense|Palisade#0",
-      "text": "A ring of sharpened stakes around the settlement. Little real defence, but enough to turn away an idle raider.",
+      "text": "A ring of sharpened stakes around the settlement, enough to turn away an idle raider.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -333,7 +333,7 @@
     },
     {
       "id": "thorp|Defense|Palisade#1",
-      "text": "Pointed stakes driven in a rough circle. They stop nothing determined, yet enough to discourage the casual thief.",
+      "text": "Pointed stakes driven in a rough circle. They put off a casual thief, but nobody who is determined.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -357,7 +357,7 @@
     },
     {
       "id": "thorp|Criminal|Local fence#0",
-      "text": "Someone here takes goods and never asks their history. The name is common knowledge. It is simply not spoken aloud.",
+      "text": "Someone here takes in goods and asks nothing about them. The name is common knowledge, but nobody says it aloud.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -365,7 +365,7 @@
     },
     {
       "id": "thorp|Criminal|Local fence#1",
-      "text": "There is a person who pays for things and skips the question of where they came from. Everyone can point to the house. No one points out loud.",
+      "text": "There is a person here who pays for things without asking where they came from. Any neighbour could point out the house.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -373,7 +373,7 @@
     },
     {
       "id": "thorp|Criminal|Outlaw shelter#0",
-      "text": "Someone here will hide a person who needs to vanish. A barn, a cellar, a bargain no one speaks of.",
+      "text": "Someone here will hide a person who needs to vanish, in a barn or a cellar, and say nothing about it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -381,7 +381,7 @@
     },
     {
       "id": "thorp|Criminal|Outlaw shelter#1",
-      "text": "There is cover here for those who must disappear: a loft, a cellar, an understanding that stays unspoken.",
+      "text": "Those who must disappear can find a loft or a cellar here, on the understanding that it is never mentioned.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -421,7 +421,7 @@
     },
     {
       "id": "hamlet|Economy|Fisher's landing#0",
-      "text": "A crude landing hung with racks for drying and salting the catch. Near water, and whenever fish can be had, it is the chief source of protein.",
+      "text": "A crude landing hung with racks for drying and salting the catch. People here eat more fish than meat, whenever fish can be had.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -439,7 +439,7 @@
     },
     {
       "id": "hamlet|Economy|Shepherd#0",
-      "text": "Keeps flocks of sheep for wool and mutton, driving them by season between the low winter pastures and the high summer grazing. Wool is what the flocks are chiefly kept for.",
+      "text": "Keeps sheep for mutton and, above all, wool. The flocks winter on the low pastures and go up to the high grazing in summer.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -448,7 +448,7 @@
     },
     {
       "id": "hamlet|Economy|Shepherd#1",
-      "text": "Runs sheep for their wool and meat, moving the flocks with the seasons: down to the lowland in winter, up to the hills in summer. Wool is the first of what the flocks yield.",
+      "text": "Moves sheep down to the lowland in winter and up to the hills in summer. They are kept for wool first and meat second.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -466,7 +466,7 @@
     },
     {
       "id": "hamlet|Economy|Dairy farmer#1",
-      "text": "A dairy for milk, butter, and cheese, from a herd of cattle or goats, whenever livestock can be had. Seasonal work, cresting in the summer months.",
+      "text": "A dairy for milk, butter, and cheese, from a herd of cattle or goats, whenever livestock can be had. Summer is the busy time.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -491,7 +491,7 @@
     },
     {
       "id": "hamlet|Economy|Charcoal burner#0",
-      "text": "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn. The necessary link between forest and forge.",
+      "text": "Tends kilns out in the nearby woods, supplying the fuel that smiths and bakers burn.",
       "needs": [
         "terrain: forest"
       ],
@@ -501,7 +501,7 @@
     },
     {
       "id": "hamlet|Economy|Charcoal burner#1",
-      "text": "Works kilns in the woodland close by, turning timber into the fuel that burns hottest. Without the kilns nothing gets from the trees to the fire.",
+      "text": "Works kilns in the woodland close by. What comes out of them burns hotter than any wood.",
       "needs": [
         "terrain: forest"
       ],
@@ -511,7 +511,7 @@
     },
     {
       "id": "hamlet|Economy|Peat cutter#0",
-      "text": "Cuts peat from the marsh nearby and dries it into blocks for the hearth. Seasonal work: what it sells is winter warmth.",
+      "text": "Cuts peat from the marsh nearby and dries it into blocks for the winter hearth. The work is seasonal.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -520,7 +520,7 @@
     },
     {
       "id": "hamlet|Economy|Peat cutter#1",
-      "text": "Digs and dries peat blocks from the neighbouring marshland to burn at home. The trade is seasonal, and the thing sold is warmth against the winter.",
+      "text": "Digs peat from the neighbouring marshland while the season lasts, and sells it in dried blocks for the winter's fires.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -529,7 +529,7 @@
     },
     {
       "id": "hamlet|Economy|Mine (open cast)#0",
-      "text": "A shallow working or shaft sunk for iron ore, coal, or stone. It takes on the poorest hands, and the work is dangerous, filthy, and indispensable.",
+      "text": "A shallow working or shaft sunk for iron ore, coal, or stone. It takes on the poorest hands, and the work is filthy and dangerous.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -537,7 +537,7 @@
     },
     {
       "id": "hamlet|Economy|Mine (open cast)#1",
-      "text": "Iron ore, coal, or stone dug from a shallow pit or shaft. The labour falls to the poorest, and it is perilous, grimy, and needed all the same.",
+      "text": "Iron ore, coal, or stone, dug from a shallow pit or shaft by people too poor to turn down dangerous work.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -545,7 +545,7 @@
     },
     {
       "id": "hamlet|Economy|Stone quarry#0",
-      "text": "A stone quarry, its blocks cut and dressed by a gang of quarrymen with picks and wedges. Slow going, and the only proper building material the place has had.",
+      "text": "A stone quarry, its blocks cut and dressed by a gang of quarrymen with picks and wedges. It goes slowly, but the place has had no other proper building material.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -553,7 +553,7 @@
     },
     {
       "id": "hamlet|Economy|Stone quarry#1",
-      "text": "A quarry opened with picks and wedges, its stone cut and dressed for building by hand. Slow work, and the only real building stone the place has known.",
+      "text": "A quarry opened with picks and wedges, its stone slowly cut and dressed for building by hand. No other real building stone is known here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -561,7 +561,7 @@
     },
     {
       "id": "hamlet|Economy|Salt works#0",
-      "text": "Boils or dries saline brine whenever brine can be had, yielding the raw salt that preserves food. It works best where workable brine lies close by.",
+      "text": "Boils or dries brine whenever brine can be had, for the raw salt that preserves food. It works best with good brine close by.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -570,7 +570,7 @@
     },
     {
       "id": "hamlet|Economy|Salt works#1",
-      "text": "Evaporates brine, whenever brine can be had, to leave salt behind: the raw mineral used to preserve nearly everything. A strong brine source close by serves it best.",
+      "text": "Evaporates brine, whenever brine can be had, to leave the raw salt that nearly everything is preserved with. A strong brine source close by serves it best.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -579,7 +579,7 @@
     },
     {
       "id": "hamlet|Economy|Hunter's lodge#0",
-      "text": "Hunters share what they know, dress their game, and sell the pelts. Among them they keep the routes, the seasons, and the beasts worth avoiding.",
+      "text": "Hunters share what they know here, dress their game, and sell the pelts. They can say which routes suit which season, and which beasts to avoid.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -587,7 +587,7 @@
     },
     {
       "id": "hamlet|Economy|Hunter's lodge#1",
-      "text": "A gathering of hunters who trade knowledge, butcher game, and deal in furs, keeping account of trails, seasons, and which animals mean harm.",
+      "text": "Hunters meet here to trade what they know of trails, seasons, and dangerous animals. They also butcher game and deal in furs.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -595,7 +595,7 @@
     },
     {
       "id": "hamlet|Economy|Periodic market#0",
-      "text": "A trading day held monthly or by season. There is no charter behind it, only habit, nearness, and a flat patch of ground.",
+      "text": "A trading day held monthly or by season, on a flat patch of ground near enough for everyone. There is no charter.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -603,7 +603,7 @@
     },
     {
       "id": "hamlet|Economy|Periodic market#1",
-      "text": "Monthly or seasonal, the market gathers without any charter to sanction it. Sustained by custom, by convenience, and by a level piece of earth.",
+      "text": "A monthly or seasonal market on a level piece of ground. No charter sanctions it, but it is the custom and it is convenient.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -619,7 +619,7 @@
     },
     {
       "id": "hamlet|Economy|Pawnbroker#1",
-      "text": "Money advanced on pawned goods, dear in interest and incurious as to origin. The one source of credit a peasant or a minor craftsman can reach.",
+      "text": "Lends money on pawned goods at high interest, without asking where they came from. Peasants and small craftsmen can borrow nowhere else.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -627,7 +627,7 @@
     },
     {
       "id": "hamlet|Economy|Wayside inn#0",
-      "text": "A room over the stable and a shared meal for whoever the road brings through. It exists because the road does.",
+      "text": "A room over the stable and a shared meal for whoever the road brings through.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -636,7 +636,7 @@
     },
     {
       "id": "hamlet|Economy|Wayside inn#1",
-      "text": "Lodging above the stable and a common table for passing travellers. Were there no road, there would be no inn.",
+      "text": "Lodging above the stable and a common table for passing travellers. Without the road there would be no inn.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -645,7 +645,7 @@
     },
     {
       "id": "hamlet|Economy|Alehouse#0",
-      "text": "Ale brewed at home and sold out of a back room. It doubles as the hamlet's common room. Every rumour, quarrel, and bargain passes through it.",
+      "text": "Ale brewed at home and sold out of a back room, which is also the hamlet's common room. People trade rumours, quarrel, and strike bargains here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -653,7 +653,7 @@
     },
     {
       "id": "hamlet|Economy|Alehouse#1",
-      "text": "Somebody's back room, a barrel of home brew, and a bench. It is where the hamlet hears its news, airs its grievances, and strikes its deals.",
+      "text": "Somebody's back room, a barrel of home brew, and a bench. The hamlet comes here to hear the news, complain, and make deals.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -661,7 +661,7 @@
     },
     {
       "id": "hamlet|Economy|Caravanserai#0",
-      "text": "A walled waystation offering merchants, their beasts, and their goods a safe night's rest. It is the hinge of the desert trade (water, fodder, and protection, all for a fee), and without it no caravan crosses the country around in safety.",
+      "text": "A walled waystation where merchants, their beasts, and their goods can spend a night in safety. Water, fodder, and protection all cost a fee, and no caravan crosses the country around safely without stopping here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -669,7 +669,7 @@
     },
     {
       "id": "hamlet|Economy|Caravanserai#1",
-      "text": "Behind its walls, merchants shelter their animals and cargo overnight in security. Water, fodder, and guard are had here for payment, and it stands at the heart of the desert trade; lacking one, no caravan can safely make the surrounding passage.",
+      "text": "Behind its walls, merchants shelter their animals and cargo overnight, and pay for water, fodder, and guard. The country around is too dangerous to cross without such a stop.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -685,7 +685,7 @@
     },
     {
       "id": "hamlet|Economy|Pack animal trader#1",
-      "text": "Buys and sells mules, donkeys, and draught horses, and rents them to whoever on the road wants carrying power. Traveller or merchant alike.",
+      "text": "Trades in mules, donkeys, and draught horses. A traveller or a merchant can rent one for the road.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -747,7 +747,7 @@
     },
     {
       "id": "hamlet|Crafts|Resident smith (part-time)#0",
-      "text": "Mends tools, shoes horses. Also works a plot.",
+      "text": "Mends tools and shoes horses, and works a plot besides.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -771,7 +771,7 @@
     },
     {
       "id": "hamlet|Crafts|Carpenter (part-time)#1",
-      "text": "Raises and repairs both structures and tools.",
+      "text": "Mends buildings and tools, and makes new ones.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -788,7 +788,7 @@
     },
     {
       "id": "hamlet|Religious|Wayside shrine#1",
-      "text": "Modest prayer marker. Unattended.",
+      "text": "A modest prayer marker, with nobody in charge of it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -813,7 +813,7 @@
     },
     {
       "id": "hamlet|Religious|Burial ground#0",
-      "text": "A walled plot gated against livestock, kept by the households in turn. The rite waits for a priest passing through; the burial does not.",
+      "text": "A walled plot gated against livestock, kept by the households in turn. Burials do not wait for a priest, and the rite is said when one next passes through.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -822,7 +822,7 @@
     },
     {
       "id": "hamlet|Religious|Burial ground#1",
-      "text": "A gated ground at the settlement edge, tended household by household. Families lie in rows by house, whatever their standing; that is custom here, not want.",
+      "text": "A gated ground at the settlement edge, tended household by household. By custom the families lie in rows by house, whatever their standing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -856,7 +856,7 @@
     },
     {
       "id": "hamlet|Government|Lord's steward#1",
-      "text": "The office acts for the lord: it administers the land, takes in rent, and imposes the noble's will.",
+      "text": "The office acts for the lord. It administers the land and takes in rent, and sees that the noble's will is done.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -864,7 +864,7 @@
     },
     {
       "id": "hamlet|Government|Village headman#0",
-      "text": "One well-regarded resident holds sway without a mandate. Nobody voted, nobody appointed, everybody accepts it. What gets decided is practical, never ceremonial.",
+      "text": "One well-regarded resident decides the practical matters, without a vote or an appointment, and people accept it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -872,7 +872,7 @@
     },
     {
       "id": "hamlet|Government|Village headman#1",
-      "text": "A single trusted figure runs things by common agreement, holding no office. The rulings are matters of sense, not procedure.",
+      "text": "One trusted person runs things by general agreement, without holding an office. The rulings go by common sense.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -912,7 +912,7 @@
     },
     {
       "id": "hamlet|Defense|Palisade or earthworks#0",
-      "text": "A plain wooden palisade, or a bank of earth. Enough to slow a raid or a wandering beast, no more.",
+      "text": "A plain wooden palisade, or a bank of earth, that will slow a raid or a wandering beast.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -952,7 +952,7 @@
     },
     {
       "id": "hamlet|Magic|Traveling hedge wizard#1",
-      "text": "Comes by on occasion. The smallest magic and no higher.",
+      "text": "Comes by on occasion, and casts only the smallest spells.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -960,7 +960,7 @@
     },
     {
       "id": "hamlet|Adventuring|Adventurers' charter hall#0",
-      "text": "A plain hall held under a regional adventurers' charter. It posts bounties, houses monster hunters, and takes up the local defence no garrison is here to keep. You find them along dangerous frontiers.",
+      "text": "A plain hall held under a regional adventurers' charter, as halls along dangerous frontiers often are. It posts bounties, houses monster hunters, and takes up the local defence no garrison is here to keep.",
       "needs": [],
       "excludes": [
         "garrison"
@@ -970,7 +970,7 @@
     },
     {
       "id": "hamlet|Adventuring|Adventurers' charter hall#1",
-      "text": "Chartered by the region's adventuring order and little more than a rough hall for it. Bounties go up on its board, monster hunters bed down inside, and with no garrison to call on it musters the defence. A frontier fixture where the country is dangerous.",
+      "text": "Chartered by the region's adventuring order and little more than a rough hall for it. Bounties go up on its board, monster hunters bed down inside, and with no garrison to call on it musters the defence. Such halls are common where the country is dangerous.",
       "needs": [],
       "excludes": [
         "garrison"
@@ -980,7 +980,7 @@
     },
     {
       "id": "hamlet|Criminal|Fence (word of mouth)#0",
-      "text": "Stolen property passes through the hamlet without fuss. You would know the go-between by sight, never by name.",
+      "text": "Stolen property passes through the hamlet without fuss. People know the go-between by sight but not by name.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -988,7 +988,7 @@
     },
     {
       "id": "hamlet|Criminal|Fence (word of mouth)#1",
-      "text": "Lifted goods change hands here discreetly. The contact has a face people recognize and a name they don't use.",
+      "text": "Lifted goods change hands here discreetly. People would recognize the contact, though they avoid the name.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1004,7 +1004,7 @@
     },
     {
       "id": "hamlet|Criminal|Bandit affiliate#1",
-      "text": "Somewhere among these homes are people bound to the road-bandits nearby. What flows between them (word, refuge, supply) flows both ways.",
+      "text": "Some of the people here are bound to the bandits on the roads nearby. Each side takes the other in when it must, and they share news and supplies.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1012,7 +1012,7 @@
     },
     {
       "id": "hamlet|Criminal|Smuggling waypoint#0",
-      "text": "Goods route through the hamlet to slip past the toll roads and customs posts. It is paid for the service in kind, and glad of it.",
+      "text": "Goods are taken through the hamlet to slip past the toll roads and customs posts. The hamlet is paid for it in kind.",
       "needs": [
         "tier: ≤ hamlet"
       ],
@@ -1022,7 +1022,7 @@
     },
     {
       "id": "hamlet|Criminal|Smuggling waypoint#1",
-      "text": "Contraband moves through here, skirting the tolls and the customs checks. The hamlet takes its cut in goods, not coin.",
+      "text": "Contraband moves through here, skirting the tolls and the customs checks. The hamlet takes its cut in goods.",
       "needs": [
         "tier: ≤ hamlet"
       ],
@@ -1072,7 +1072,7 @@
     },
     {
       "id": "village|Economy|Fishmonger#1",
-      "text": "Deals in fish, whenever fish can be had: bought, salted, and sold. It bridges the fisherman and the eater. Near water the stock is fresh, further inland dried or salted.",
+      "text": "Deals in fish whenever fish can be had, buying it, salting it, and selling it on. Near water the stock is fresh, and further inland dried or salted.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1090,7 +1090,7 @@
     },
     {
       "id": "village|Economy|Fish market#1",
-      "text": "Where the day's catch is sold, from an open stall or a small covered market. Prices sink fast. Fish will not wait.",
+      "text": "Where the day's catch is sold, from an open stall or a small covered market. The price drops as the day goes on.",
       "needs": [
         "navigable"
       ],
@@ -1120,7 +1120,7 @@
     },
     {
       "id": "village|Economy|Beekeeper#0",
-      "text": "Keeps hives for their honey and wax. The honey sweetens; the beeswax goes to candles, seals, and polish.",
+      "text": "Keeps hives for their honey, and for the wax, which makes candles, seals, and polish.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1128,7 +1128,7 @@
     },
     {
       "id": "village|Economy|Beekeeper#1",
-      "text": "Tends bees for honey and beeswax alike. One to sweeten food, the other for candles, wax seals, and polish.",
+      "text": "Tends bees, for honey to sweeten food and beeswax for candles, wax seals, and polish.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1136,7 +1136,7 @@
     },
     {
       "id": "village|Economy|Wildfowler#0",
-      "text": "Takes waterfowl and game birds with nets, traps, and trained hunting birds, bringing ducks, geese, and pigeons to market.",
+      "text": "Takes waterfowl and game birds with nets, traps, and trained hunting birds, and sells the ducks, geese, and pigeons.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1144,7 +1144,7 @@
     },
     {
       "id": "village|Economy|Wildfowler#1",
-      "text": "Catches wildfowl (using snares, nets, and trained birds) to stock the market with duck, goose, and pigeon.",
+      "text": "Nets and snares wildfowl, or takes them with trained birds, and stocks the market with duck, goose, and pigeon.",
       "needs": [
         "market"
       ],
@@ -1154,7 +1154,7 @@
     },
     {
       "id": "village|Economy|Charcoal burner#0",
-      "text": "Works kilns out in the surrounding woods, producing the fuel for smiths, bakers, and hearths. Where timber runs plentiful, no fuel source is steadier.",
+      "text": "Works kilns out in the surrounding woods, making fuel for smiths, bakers, and hearths. The supply is steady as long as timber is plentiful.",
       "needs": [
         "terrain: forest"
       ],
@@ -1164,7 +1164,7 @@
     },
     {
       "id": "village|Economy|Charcoal burner#1",
-      "text": "Tends charcoal kilns in the nearby woodland to feed the forge, the oven, and the fire. When timber is abundant, it is the settlement's surest supply of fuel.",
+      "text": "Tends charcoal kilns in the nearby woodland for the forge, the oven, and the hearth. With plenty of timber it is the settlement's surest fuel.",
       "needs": [
         "terrain: forest"
       ],
@@ -1174,7 +1174,7 @@
     },
     {
       "id": "village|Economy|Mine#0",
-      "text": "A shaft or working dug for iron ore, coal, or stone. It demands capital and order beyond a thorp's means, though a village on good deposits can bear it. The labour falls to the poorest.",
+      "text": "A shaft or working dug for iron ore, coal, or stone. It takes a good deal of money and organization to run, and the poorest do the digging.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "village|Economy|Mine#1",
-      "text": "Ore, coal, or stone is won from a shaft or open cut here. The capital and organization are more than a thorp could carry, but a village near the seams manages it, working its poorest hands.",
+      "text": "Ore, coal, or stone is won from a shaft or open cut here. The capital and organization are more than a thorp could carry, but a village near the seams can. Its poorest hands do the work.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1200,7 +1200,7 @@
     },
     {
       "id": "village|Economy|Stone quarry#1",
-      "text": "A quarry for building stone, opened with method. Set on the right ground, a village can meet half a region's need for it. Something the quarry master never forgets.",
+      "text": "A quarry for building stone, opened with method. On good ground a village can supply half a region.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1216,7 +1216,7 @@
     },
     {
       "id": "village|Economy|Salt works#1",
-      "text": "Broad evaporation pans, where salt is won from brine whenever brine can be had. Salt is a necessity in every home.",
+      "text": "Broad evaporation pans, where salt is won from brine whenever brine can be had.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1224,7 +1224,7 @@
     },
     {
       "id": "village|Economy|Hunter's lodge#0",
-      "text": "Musters hunting parties across the lands about the settlement, selling venison, pelts, and game at market. It is also where the wilderness is known best: which trails are safe and which are not.",
+      "text": "Musters hunting parties across the lands about the settlement, selling venison, pelts, and game at market. Nobody knows the wilderness and its safe trails better than the hunters here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1232,7 +1232,7 @@
     },
     {
       "id": "village|Economy|Hunter's lodge#1",
-      "text": "Whenever game can be had, it sends out hunting parties over the surrounding country and brings back venison, pelts, and game to sell. It doubles as the local authority on the wilds, the safe trails and the treacherous ones.",
+      "text": "Whenever game can be had, it sends out hunting parties over the surrounding country and brings back venison, pelts, and game to sell. The hunters know the safe trails and the treacherous ones.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1265,7 +1265,7 @@
     },
     {
       "id": "village|Economy|Travelers' inn#1",
-      "text": "A lone inn catering to whoever the road brings: merchants, pilgrims, travellers. It offers a room, stabling, and the common meal.",
+      "text": "A lone inn catering to whoever the road brings, merchants and pilgrims among them. There are rooms and stabling, and a common meal.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1289,7 +1289,7 @@
     },
     {
       "id": "village|Economy|Caravanserai#0",
-      "text": "A large walled compound built for desert traders: camel stabling, storage under lock, a well, and beds for fifty. Where caravans come, it is the desert settlement's economic heart.",
+      "text": "A large walled compound built for desert traders: camel stabling, storage under lock, a well, and beds for fifty. Where caravans come, most of the settlement's trade goes on in here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1297,7 +1297,7 @@
     },
     {
       "id": "village|Economy|Caravanserai#1",
-      "text": "A stout walled enclosure for the desert merchant, with stabling for camels, locked stores, a well, and sleeping room for fifty. Any desert settlement on a caravan route turns about it.",
+      "text": "A stout walled enclosure for desert merchants, with stabling for camels, locked stores, a well, and sleeping room for fifty.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1305,7 +1305,7 @@
     },
     {
       "id": "village|Economy|Waystation#0",
-      "text": "A fortified halt for the night, with stabling, a well, and plain provisions. It serves merchant caravans and travellers going far. Unlike the inn, it is made for beasts and loaded wagons, not for comfort.",
+      "text": "A fortified halt for the night, with stabling, a well, and plain provisions for merchant caravans and travellers going far. It is made for beasts and loaded wagons more than for comfort.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1313,7 +1313,7 @@
     },
     {
       "id": "village|Economy|Waystation#1",
-      "text": "An overnight stop behind walls, offering stabling, a well, and basic supplies to caravans and long-haul travellers. Where the inn sees to comfort, this sees to the animals and the laden wagons.",
+      "text": "An overnight stop behind walls for caravans and long-haul travellers, with stabling, a well, and basic supplies. There is room for the animals and the laden wagons, and not much comfort.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1322,7 +1322,7 @@
     },
     {
       "id": "village|Economy|Carriers' hiring hall#0",
-      "text": "A yard where carters, teamsters, and pack-drivers take on road work. Drivers back from the road trade news of the way and of bandits over ale. A matter of hire, not of guild.",
+      "text": "A yard where carters, teamsters, and pack-drivers take on road work. They have no guild. Drivers back from the road trade news of the way and of bandits over ale.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1330,7 +1330,7 @@
     },
     {
       "id": "village|Economy|Carriers' hiring hall#1",
-      "text": "Here one hires carters, teamsters, and pack-drivers for a journey. Those lately returned swap road conditions and bandit sightings over a cup. Transactional, never institutional.",
+      "text": "Here one hires carters, teamsters, and pack-drivers for a journey. Those lately returned swap road conditions and bandit sightings over a cup.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1347,7 +1347,7 @@
     },
     {
       "id": "village|Economy|Stable master#1",
-      "text": "Maintains stabling and trains horses for the saddle and the traces. Indispensable wherever a road runs through.",
+      "text": "Maintains stabling and trains horses for the saddle and the traces.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1386,7 +1386,7 @@
     },
     {
       "id": "village|Economy|River boatyard#1",
-      "text": "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.",
+      "text": "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. A shallow hull that flexes, with parts that can be swapped out, is a specialist's work.",
       "needs": [
         "river"
       ],
@@ -1396,7 +1396,7 @@
     },
     {
       "id": "village|Economy|Toll bridge#0",
-      "text": "A bridge with a toll house upon it. The keeper takes the passage fees and sees to simple upkeep. The income is small but never fails.",
+      "text": "A bridge with a toll house upon it. The keeper takes the passage fees, which are small but regular, and sees to simple upkeep.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1405,7 +1405,7 @@
     },
     {
       "id": "village|Economy|Toll bridge#1",
-      "text": "A toll house guards this bridge; its keeper gathers the crossing fees and handles the basic repairs. Modest revenue, but steady.",
+      "text": "A toll house guards this bridge. Its keeper gathers the crossing fees, never much but always something, and handles the basic repairs.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1414,7 +1414,7 @@
     },
     {
       "id": "village|Crafts|Mill#0",
-      "text": "Water or wind drives the grindstones, and with them goes the sole right to grind. Whoever keeps them tends to be the richest in the village, and the least loved.",
+      "text": "Water or wind drives the grindstones, and with them goes the sole right to grind. Whoever keeps them tends to be the richest in the village, and is seldom liked.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1422,7 +1422,7 @@
     },
     {
       "id": "village|Crafts|Mill#1",
-      "text": "Milling here is a monopoly, water or wind powered. Its keeper is usually the wealthiest villager and, for that reason, the most begrudged.",
+      "text": "Milling here is a monopoly, water or wind powered. Whoever holds it is usually the wealthiest villager, and is resented for it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1430,7 +1430,7 @@
     },
     {
       "id": "village|Crafts|Blacksmith#0",
-      "text": "A full-time smith. Indispensable for tools and shoeing.",
+      "text": "A full-time smith, for tools and shoeing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1454,7 +1454,7 @@
     },
     {
       "id": "village|Crafts|Carpenter#1",
-      "text": "Raises houses, builds carts, makes furniture.",
+      "text": "Puts up houses, and makes carts and furniture.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1494,7 +1494,7 @@
     },
     {
       "id": "village|Crafts|Apothecary#0",
-      "text": "Herbal medicines, poultices, and everyday remedies for sale. Nothing magical here, no acid flasks. The proprietor knows the roots that break a fever and the mushrooms that end a life. Herbalism supplies on hand.",
+      "text": "Herbal medicines, poultices, and everyday remedies for sale, with herbalism supplies on hand. There is nothing magical here and no acid flasks. The proprietor knows the roots for a fever, and which mushrooms not to eat.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "village|Crafts|Bowyer & fletcher#0",
-      "text": "Bows, crossbows, and arrows all made here. Finished ammunition sells off the shelf, and custom bows are made to order. Any adventurer with an empty quiver comes here first.",
+      "text": "Bows, crossbows, and arrows. Ammunition is sold off the shelf, and bows are made to order. Adventurers come here first when they run out of arrows.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1518,7 +1518,7 @@
     },
     {
       "id": "village|Crafts|Bowyer & fletcher#1",
-      "text": "Turns out bows, crossbows, and arrows, selling ready-made ammunition and taking commissions for bespoke bows. The first door an adventurer knocks on when the quiver runs dry.",
+      "text": "Turns out bows, crossbows, and arrows, selling ready-made ammunition and taking commissions for bespoke bows.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1553,7 +1553,7 @@
     },
     {
       "id": "village|Crafts|Brewer#1",
-      "text": "Makes ale in bulk from malted grain. The second-greatest draw on the grain supply after bread. Alehouses and households alike are stocked from here.",
+      "text": "Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. Alehouses and households are stocked from here.",
       "needs": [
         "institution: tavern"
       ],
@@ -1564,7 +1564,7 @@
     },
     {
       "id": "village|Crafts|Tannery#0",
-      "text": "Turns hides to leather with oak bark, whenever hides can be had. The stink of it keeps it downstream. Without it there are no shoes, no harness, no straps.",
+      "text": "Turns hides to leather with oak bark, whenever hides can be had, for shoes, harness, and straps. The stink of it keeps it downstream.",
       "needs": [
         "river"
       ],
@@ -1574,7 +1574,7 @@
     },
     {
       "id": "village|Crafts|Tannery#1",
-      "text": "Hides become leather here whenever hides can be had, cured with oak bark. It reeks, and so it sits downstream, but shoes, harness, and straps all depend on it.",
+      "text": "Hides become leather here whenever hides can be had, cured with oak bark. It reeks, and so it sits downstream. People need the leather for shoes, harness, and straps.",
       "needs": [
         "river"
       ],
@@ -1584,7 +1584,7 @@
     },
     {
       "id": "village|Crafts|Fuller#0",
-      "text": "Finishes woven cloth, cleaning and thickening it, the work often driven by water. Raw weave leaves as hard-wearing textile.",
+      "text": "Woven cloth is cleaned and thickened here, often by water power, and comes out hard-wearing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1592,7 +1592,7 @@
     },
     {
       "id": "village|Crafts|Fuller#1",
-      "text": "Cleans and felts fresh-woven cloth to finish it, frequently by water power, turning loose weave into a durable fabric.",
+      "text": "Cleans and felts fresh-woven cloth, often by water power, so that it wears well.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1600,7 +1600,7 @@
     },
     {
       "id": "village|Crafts|Dyer#0",
-      "text": "Colours cloth, whether raw fibre or finished weave. Without it there is nothing but undyed grey wool.",
+      "text": "Dyes raw fibre and woven cloth. Wool that has not been through here is grey.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1608,7 +1608,7 @@
     },
     {
       "id": "village|Crafts|Dyer#1",
-      "text": "Puts colour into wool and cloth, raw or woven. Anything beyond plain grey wool depends on the work.",
+      "text": "Puts colour into wool and cloth, raw or woven.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1624,7 +1624,7 @@
     },
     {
       "id": "village|Crafts|Potter#1",
-      "text": "A wheel and a modest kiln for domestic ware: plates, jugs, and storage jars, made whenever clay can be had.",
+      "text": "Plates, jugs, and storage jars, made with a wheel and a modest kiln whenever clay can be had.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1632,7 +1632,7 @@
     },
     {
       "id": "village|Crafts|Brickmaker#0",
-      "text": "Shapes and fires clay into bricks for building, whenever clay can be had. With them, structures can be made to last. Clay and fuel are needed.",
+      "text": "Shapes and fires clay into bricks, whenever clay can be had, for buildings that are meant to last. The kiln needs fuel too.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1640,7 +1640,7 @@
     },
     {
       "id": "village|Crafts|Brickmaker#1",
-      "text": "Moulds and a kiln for building brick, fired whenever clay can be had; brick allows sturdier, more lasting construction. The work depends on clay and fuel.",
+      "text": "Moulds and a kiln for building brick, fired whenever clay can be had. It takes fuel as well. Brick makes for sturdier buildings.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1648,7 +1648,7 @@
     },
     {
       "id": "village|Crafts|Cobbler#0",
-      "text": "Makes and mends shoes and boots. Everyone needs something on their feet, which keeps this among the steadiest trades going.",
+      "text": "Makes and mends shoes and boots. It is a reliable trade, since everyone needs something on their feet.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1657,7 +1657,7 @@
     },
     {
       "id": "village|Crafts|Cobbler#1",
-      "text": "Cuts and repairs footwear of every kind. Since no one goes unshod, the work never dries up.",
+      "text": "Cuts and repairs footwear of every kind, and always has work.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1666,7 +1666,7 @@
     },
     {
       "id": "village|Crafts|Tailor#0",
-      "text": "Cuts and stitches finished cloth into clothes, filling the middle ground between the home seamstress and the master clothier.",
+      "text": "Cuts and stitches finished cloth into clothes, for people who can pay for more than home sewing but not for a master clothier.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1674,7 +1674,7 @@
     },
     {
       "id": "village|Crafts|Tailor#1",
-      "text": "Makes garments from finished cloth, serving those above the household seamstress but below the master clothier.",
+      "text": "Makes garments from finished cloth, for customers of the middling sort.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1682,7 +1682,7 @@
     },
     {
       "id": "village|Crafts|Midwife#0",
-      "text": "Attends births, handles the hard labours, and gives what women's care there is. No medical service in a settlement is called upon more.",
+      "text": "Attends births, handles the hard labours, and gives what women's care there is.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1690,7 +1690,7 @@
     },
     {
       "id": "village|Crafts|Midwife#1",
-      "text": "Sees mothers through childbirth, works the difficult deliveries, and tends the ordinary complaints of women. The most-used healer anywhere.",
+      "text": "Sees mothers through childbirth and difficult deliveries, and tends the ordinary complaints of women.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1698,7 +1698,7 @@
     },
     {
       "id": "village|Crafts|Woodcarver#0",
-      "text": "Works wood into the useful and the ornamental alike (tool handles, holy figures, inlay for furniture) and makes the sacred images and reliquaries the church requires.",
+      "text": "Carves tool handles, holy figures, and inlay for furniture, and makes the sacred images and reliquaries the church requires.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1724,7 +1724,7 @@
     },
     {
       "id": "village|Crafts|Village scribe#1",
-      "text": "Literate where most are not: copying correspondence, drawing up simple contracts, and reading papers aloud for the unlettered. As often as not the priest's assistant or a monastery-taught layman.",
+      "text": "Reads papers aloud for the unlettered, copies their correspondence, and draws up simple contracts. As often as not the priest's assistant or a monastery-taught layman.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1741,7 +1741,7 @@
     },
     {
       "id": "village|Crafts|Cartographer's workshop#1",
-      "text": "Here a craftsman renders and sells maps: regional roads, land surveys, and crude wilderness charts drawn from what travellers report. Few enough exist that the average village has none.",
+      "text": "Here a craftsman draws and sells maps: regional roads, land surveys, and crude wilderness charts made from what travellers report.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1766,7 +1766,7 @@
     },
     {
       "id": "village|Religious|Parish church#0",
-      "text": "The hub of village life. Built in stone. Tithes are compulsory.",
+      "text": "Built in stone. Most of village life goes on in it or around it, and tithes are compulsory.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1774,7 +1774,7 @@
     },
     {
       "id": "village|Religious|Parish church#1",
-      "text": "Stone-built and central to everything. Tithing is not optional.",
+      "text": "Stone-built, and in the middle of everything. Tithing is not optional.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1824,7 +1824,7 @@
     },
     {
       "id": "village|Religious|Druid Circle#1",
-      "text": "Druids gathered in a circle and rooted to the country around them, ordering the seasons, mediating quarrels with wild creatures, and knowing the clean streams from the foul. Forested and remote places suit them best, yet they bend to circumstance. A few keep city gardens or concealed urban groves.",
+      "text": "Druids gathered in a circle. They order the seasons, mediate quarrels with wild creatures, and know the clean streams from the foul. They prefer forests and remote places, but a few keep gardens or hidden groves in cities.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1841,7 +1841,7 @@
     },
     {
       "id": "village|Government|Informal elder consensus#1",
-      "text": "No reeve, no steward. The village's old families meet as elders and settle common affairs between them.",
+      "text": "The elders of the old families settle the village's affairs between them, with no reeve or steward over them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1882,7 +1882,7 @@
     },
     {
       "id": "village|Government|Village elder#0",
-      "text": "The oldest or most respected villager steers the decisions on standing alone, holds no office, and is heeded all the same.",
+      "text": "The oldest or most respected villager has no office but steers the decisions, and the others go along.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1891,7 +1891,7 @@
     },
     {
       "id": "village|Government|Village elder#1",
-      "text": "The eldest or best-regarded resident guides what the village decides: an authority of regard, not of office.",
+      "text": "The eldest or best-regarded resident guides what the village decides, without holding any office.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1940,7 +1940,7 @@
     },
     {
       "id": "village|Defense|Palisade or earthworks#1",
-      "text": "Perimeter stakes or a raised bank of earth, set to control the ways in and blunt an assault.",
+      "text": "A ring of stakes or a raised bank of earth, set to control the ways in and blunt an assault.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1956,7 +1956,7 @@
     },
     {
       "id": "village|Defense|Citizen militia#1",
-      "text": "Organized local defence, mustered against raiders and monsters alike. Steadier than the levies a hamlet can raise.",
+      "text": "Local people, organized to defend the place. They muster against raiders and monsters.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1972,7 +1972,7 @@
     },
     {
       "id": "village|Defense|Veteran's lodge#1",
-      "text": "Where retired soldiers and sellswords do their drinking. Security of a sort, the occasional brawl, and, from time to time, a job for anyone needing hired blades.",
+      "text": "Where retired soldiers and sellswords do their drinking. They keep a sort of order, though it sometimes comes to blows, and anyone who needs to hire blades asks here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1988,7 +1988,7 @@
     },
     {
       "id": "village|Magic|Hedge wizard#1",
-      "text": "A minor caster who lives here. Minor spells and no greater.",
+      "text": "A minor caster who lives here and knows only small spells.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2012,7 +2012,7 @@
     },
     {
       "id": "village|Adventuring|Adventurers' charter hall#0",
-      "text": "A licensed hall that posts bounties, coordinates the hunting of monsters, and musters armed help in emergencies across the surrounding land. Commoner out on the frontier.",
+      "text": "A licensed hall, of a kind commoner out on the frontier. It posts bounties, coordinates the hunting of monsters, and musters armed help in emergencies across the surrounding land.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2020,7 +2020,7 @@
     },
     {
       "id": "village|Adventuring|Adventurers' charter hall#1",
-      "text": "Chartered under licence, the hall sets bounties, organizes monster-hunts, and answers armed emergencies for the territory about it. Found more often in frontier country.",
+      "text": "The hall is licensed to set bounties, organize monster-hunts, and answer armed emergencies for the territory about it. Frontier country has more of them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2060,7 +2060,7 @@
     },
     {
       "id": "village|Entertainment|Village musician#0",
-      "text": "A singer, fiddler, or piper who lives here, playing the festivals and the weddings, and in song keeping the local history alive.",
+      "text": "A singer, fiddler, or piper who lives here and plays at the festivals and the weddings. The local history is kept in the songs.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2110,7 +2110,7 @@
     },
     {
       "id": "town|Economy|Charcoal burner#1",
-      "text": "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens. At this pace of metalwork, a forest lasts a generation.",
+      "text": "Charcoal from woodland kilns feeds the smelters, the smithies, and the bake ovens, which get through a great deal of it.",
       "needs": [
         "terrain: forest"
       ],
@@ -2152,7 +2152,7 @@
     },
     {
       "id": "town|Economy|Weekly market#0",
-      "text": "Held by charter. The heart of the town's trade.",
+      "text": "Held by charter. Much of what the town buys and sells changes hands here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2160,7 +2160,7 @@
     },
     {
       "id": "town|Economy|Weekly market#1",
-      "text": "Requires a market charter. A principal source of the town's trade.",
+      "text": "Requires a market charter. It accounts for a good part of the town's trade.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2216,7 +2216,7 @@
     },
     {
       "id": "town|Economy|Money changers#0",
-      "text": "Foreign coin exchanged. The first stirrings of banking.",
+      "text": "Foreign coin is changed here, and some money lent.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2225,7 +2225,7 @@
     },
     {
       "id": "town|Economy|Money changers#1",
-      "text": "They change coin from abroad. Banking in its infancy.",
+      "text": "They change coin from abroad, and do some simple banking.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2234,7 +2234,7 @@
     },
     {
       "id": "town|Economy|Pawnbroker#0",
-      "text": "Takes pledges and lends at steep interest, no questions asked. It is the only credit for labourers, journeymen, and whoever the banks refuse.",
+      "text": "Takes pledges and lends at steep interest, no questions asked. The customers are labourers, journeymen, and others the banks refuse.",
       "needs": [
         "institution: bank"
       ],
@@ -2272,7 +2272,7 @@
     },
     {
       "id": "town|Economy|Taverns (5-20)#0",
-      "text": "Houses for drink. And for company.",
+      "text": "Houses for drink and for company.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2288,7 +2288,7 @@
     },
     {
       "id": "town|Economy|Coaching inn#0",
-      "text": "Built for the road: relay stabling, coaches on a schedule, meals at set hours, and a room for waiting passengers. Horses are changed here, not merely rested.",
+      "text": "Relay stabling, coaches on a schedule, meals at set hours, and a room for waiting passengers. A tired team is left here and a fresh one taken on.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2296,7 +2296,7 @@
     },
     {
       "id": "town|Economy|Coaching inn#1",
-      "text": "A house made for travellers by coach: fresh horses stabled, departures timed, fixed mealtimes, and a passengers' waiting room. The teams are swapped out, not just given a rest.",
+      "text": "A house made for travellers by coach: fresh horses stabled, departures timed, fixed mealtimes, and a passengers' waiting room.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2304,7 +2304,7 @@
     },
     {
       "id": "town|Economy|Caravaneer's post#0",
-      "text": "Coordinates caravan assembly, departure times, and word of the roads. Merchants register cargo, take on guards, and pool ventures here.",
+      "text": "The post puts caravans together and times their departure, and has word of the roads. Merchants register cargo here, take on guards, and pool ventures.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2312,7 +2312,7 @@
     },
     {
       "id": "town|Economy|Caravaneer's post#1",
-      "text": "Where regional caravans are mustered, scheduled, and briefed on their routes. Traders enrol their goods, hire escorts, and strike joint ventures.",
+      "text": "Regional caravans are mustered here, and told when to leave and by what road. Traders enrol their goods and hire escorts, and some go shares in a venture.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2320,7 +2320,7 @@
     },
     {
       "id": "town|Economy|Carriers' guild#0",
-      "text": "A guild of carters, teamsters, and pack-drivers who haul goods overland for pay. They know every road, every toll, and every road shut by season, and price their work by it.",
+      "text": "A guild of carters, teamsters, and pack-drivers who haul goods overland for pay. They know every road and toll, and which roads the season shuts.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2328,7 +2328,7 @@
     },
     {
       "id": "town|Economy|Carriers' guild#1",
-      "text": "Professional carters and teamsters, organized, moving cargo across country for hire. Every route, levy, and winter closure is known to them, and billed for.",
+      "text": "Professional carters and teamsters, organized, moving cargo across country for hire. They know the routes and the levies, and which roads close in winter, and charge for it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2336,7 +2336,7 @@
     },
     {
       "id": "town|Economy|Stable district#0",
-      "text": "Stabling, horse-dealing, and farriery gathered in one quarter, serving merchants, soldiers, and travellers in want of a fresh mount.",
+      "text": "Stabling, horse-dealing, and farriery, all in one quarter. Merchants, soldiers, and travellers look here for a fresh mount.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2344,7 +2344,7 @@
     },
     {
       "id": "town|Economy|Stable district#1",
-      "text": "A district given to stables, horse-trade, and the farrier's craft, for any merchant, soldier, or traveller needing a new mount.",
+      "text": "A district of stables and horse dealers, with farriers among them. Anyone who needs a new mount can find one here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2368,7 +2368,7 @@
     },
     {
       "id": "town|Economy|Post relay station#0",
-      "text": "Keeps relay horses at the coaching inn for fast message riders. Letters and small parcels move far faster than anyone on foot.",
+      "text": "Keeps relay horses at the coaching inn for the message riders, who take letters and small parcels.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2376,7 +2376,7 @@
     },
     {
       "id": "town|Economy|Post relay station#1",
-      "text": "A relay of fresh horses stabled at the coaching inn carries letters and small packages far faster than foot traffic could.",
+      "text": "A relay of fresh horses stabled at the coaching inn carries letters and small packages far faster than a messenger on foot could.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2384,7 +2384,7 @@
     },
     {
       "id": "town|Economy|Shipyard#0",
-      "text": "Builds and mends ocean-going merchantmen. It wants a steady supply of timber, iron fittings, and skilled shipwrights. A great employer, and a heavy investment of capital.",
+      "text": "Builds and mends ocean-going merchantmen. It employs a great many people, and needs timber, iron fittings, skilled shipwrights, and a lot of capital.",
       "needs": [
         "coast"
       ],
@@ -2394,7 +2394,7 @@
     },
     {
       "id": "town|Economy|Shipyard#1",
-      "text": "Sea-going trade vessels are built and repaired here, on a footing of constant timber, iron fittings, and specialist labour. It employs many and ties up much capital.",
+      "text": "Sea-going trade vessels are built and repaired here. It takes a constant supply of timber and iron fittings, many specialist hands, and much capital.",
       "needs": [
         "coast"
       ],
@@ -2404,7 +2404,7 @@
     },
     {
       "id": "town|Economy|Barge and river transport company#0",
-      "text": "A fleet of river barges working scheduled and commissioned runs. It carries bulk cargo, passengers, and military supply along the river network.",
+      "text": "Passengers, bulk cargo, and army supplies go by its fleet of river barges, on regular runs or on commission.",
       "needs": [
         "river"
       ],
@@ -2414,7 +2414,7 @@
     },
     {
       "id": "town|Economy|Barge and river transport company#1",
-      "text": "River barges run in fleet, some to a schedule and some to order. Bulk freight, passengers, and army supply all move on them through the river network.",
+      "text": "River barges, some running to a schedule and some to order. They take bulk freight and passengers, and supply the army up and down the river.",
       "needs": [
         "river"
       ],
@@ -2424,7 +2424,7 @@
     },
     {
       "id": "town|Economy|Docks/port facilities#0",
-      "text": "A dock on river or coast. Bulk trade and river carriage depend on it.",
+      "text": "A dock on river or coast, for bulk trade and river carriage.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2432,7 +2432,7 @@
     },
     {
       "id": "town|Economy|Docks/port facilities#1",
-      "text": "Coastal or riverside wharfage, without which no heavy water-borne trade moves.",
+      "text": "Coastal or riverside wharfage for the heavy trade that goes by water.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2449,7 +2449,7 @@
     },
     {
       "id": "town|Economy|Harbour master's office#1",
-      "text": "Traffic is regulated here, anchorage fees collected, berths handed out, and sea-law enforced.",
+      "text": "Berths are given out here and anchorage fees taken. The same office keeps the traffic in order and enforces sea-law.",
       "needs": [
         "coast"
       ],
@@ -2492,7 +2492,7 @@
     },
     {
       "id": "town|Economy|Town granary#1",
-      "text": "Grain kept in common, a hedge against lean harvests and hunger.",
+      "text": "Grain kept in common against a lean harvest.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2500,7 +2500,7 @@
     },
     {
       "id": "town|Economy|Merchant warehouses#0",
-      "text": "Storage for merchants' goods held back for sale, transit, or the season's distribution. No trade-route settlement does without it.",
+      "text": "Storage for merchants' goods held back for sale, transit, or the season's distribution.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2508,7 +2508,7 @@
     },
     {
       "id": "town|Economy|Merchant warehouses#1",
-      "text": "Warehouses where traders keep stock awaiting sale, shipment, or seasonal release. Indispensable to any town on a trade route.",
+      "text": "Warehouses where traders keep stock awaiting sale, shipment, or seasonal release.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2516,7 +2516,7 @@
     },
     {
       "id": "town|Economy|Public bathhouse#0",
-      "text": "Heated water for communal bathing. Some places treat it as a gathering-house, others eye it as a den of vice, but nowhere in town carries more rumour and news.",
+      "text": "Heated water for communal bathing. It is a gathering-house or a den of vice, depending on who is asked, and nowhere in town carries more rumour and news.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2524,7 +2524,7 @@
     },
     {
       "id": "town|Economy|Public bathhouse#1",
-      "text": "A shared bath fed with heated water, prized as a social hub in one culture and mistrusted as a haunt of vice in another. Whichever it is, it is where the town's talk collects.",
+      "text": "A shared bath fed with heated water, where the town's talk collects. Some mistrust it as a haunt of vice.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2532,7 +2532,7 @@
     },
     {
       "id": "town|Economy|Slave market#0",
-      "text": "Enslaved people sold at public auction. Taken in war, ruined by debt, condemned by court, or trafficked. Where the law permits slavery, this counts as civic commerce.",
+      "text": "Enslaved people are sold here at public auction: taken in war, ruined by debt, condemned by a court, or trafficked. Where the law permits slavery, nobody hides it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2540,7 +2540,7 @@
     },
     {
       "id": "town|Economy|Slave market#1",
-      "text": "A public sale of the enslaved: war captives, debtors, convicts, and the trafficked. In places where slavery is lawful, it stands as ordinary commercial infrastructure.",
+      "text": "A public sale of the enslaved: war captives, debtors, convicts, and the trafficked. Where slavery is lawful, it is a sale like any other.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2556,7 +2556,7 @@
     },
     {
       "id": "town|Economy|Auction house#1",
-      "text": "The recognized venue for high-value lots, be they estates, ships, livestock, art, or on occasion a debtor's whole house. Both buyer and seller pay its premium.",
+      "text": "Costly lots are sold here: estates, ships, livestock, art, and on occasion a debtor's whole house. Buyer and seller both pay a premium.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2564,7 +2564,7 @@
     },
     {
       "id": "town|Economy|Assay office#0",
-      "text": "Tests the purity of precious metals brought in. Infrastructure without which banking and minting cannot work. It charges by the assay.",
+      "text": "Tests the purity of precious metals brought in, and charges by the assay. Banks and mints rely on it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2572,7 +2572,7 @@
     },
     {
       "id": "town|Economy|Assay office#1",
-      "text": "Precious metals are proved here for their fineness, a necessity for any bank or mint. A fee is taken on each test.",
+      "text": "Precious metals are proved here for their fineness, and a fee is taken on each test.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2588,7 +2588,7 @@
     },
     {
       "id": "town|Economy|Mint#1",
-      "text": "Coin of uniform standard struck from refined precious metal. A noble or royal charter is required, and the grant brings its holder considerable revenue.",
+      "text": "Under a noble or royal charter, coin of one standard is struck here from refined precious metal. The grant is worth a good deal to whoever holds it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2596,7 +2596,7 @@
     },
     {
       "id": "town|Economy|Listening post#0",
-      "text": "A small licensed register office among much larger trades. It pays for arrivals and writes them down: who, from where, and carrying word of what.",
+      "text": "A small licensed register office. It pays for word of arrivals and writes it down: who they are, where they came from, and what news they carry.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2654,7 +2654,7 @@
     },
     {
       "id": "town|Crafts|Jeweller#1",
-      "text": "Rings, necklaces, seals, and finery, worked from gold and gemstone. Orders are taken, stones appraised, and the occasional purchase from a discreet seller is not refused.",
+      "text": "Rings, necklaces, seals, and finery, worked from gold and gemstone. Orders are taken and stones appraised, and now and then a piece is bought from a discreet seller.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2670,7 +2670,7 @@
     },
     {
       "id": "town|Crafts|Carpenters (5-15)#1",
-      "text": "They raise buildings and craft furniture both.",
+      "text": "They put up buildings and make furniture.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2678,7 +2678,7 @@
     },
     {
       "id": "town|Crafts|Apothecary (established)#0",
-      "text": "A proper shop kept by a trained herbalist, its shelves stocked and a back room set aside for consultations. It sells herbalism kit supplies, common antidotes, medicinal herbs, and basic surgical dressings. A few of its keepers also work as chirurgeons.",
+      "text": "A proper shop kept by a trained herbalist, its shelves stocked and a back room set aside for consultations. It sells herbalism kit supplies, common antidotes, medicinal herbs, and basic surgical dressings. Some of these herbalists also work as chirurgeons.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2702,7 +2702,7 @@
     },
     {
       "id": "town|Crafts|Bowyers & fletchers (guild)#1",
-      "text": "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. Enough to resupply the caravans and outfit their guards.",
+      "text": "A guild of bowyers and fletchers. It sells standard arrows by the sheaf and special broadheads, and makes composite bows on commission. The caravans resupply here and outfit their guards.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2711,7 +2711,7 @@
     },
     {
       "id": "town|Crafts|Sawmill (commercial)#0",
-      "text": "A mill driven by water or ox, cutting planks and beams for builders. Sited near timber, it can meet a whole region's building needs. The crew is permanent.",
+      "text": "A mill driven by water or ox, with a permanent crew, cutting planks and beams for builders. Sited near timber, it can supply a whole region.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2720,7 +2720,7 @@
     },
     {
       "id": "town|Crafts|Sawmill (commercial)#1",
-      "text": "Water or ox power turns logs into planks and beams for the construction trade. A town with timber to hand supplies the region's building work, and keeps a standing crew to do it.",
+      "text": "Water or ox power turns logs into planks and beams for the building trade. A town with timber to hand supplies the whole region, and keeps a standing crew to do it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2738,7 +2738,7 @@
     },
     {
       "id": "town|Crafts|Brewery#1",
-      "text": "A brewery working at commercial scale. It keeps the taverns stocked, and stands among the larger buyers of grain and employers in the town.",
+      "text": "A brewery working at commercial scale. It keeps the taverns stocked, and few in the town buy more grain or employ more hands.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2781,7 +2781,7 @@
     },
     {
       "id": "town|Crafts|Tanner (established)#0",
-      "text": "A full tannery of many vats and a guild-trained workforce, turning out fine leather for shoes, armour, and saddlery.",
+      "text": "A full tannery of many vats, where guild-trained hands turn out fine leather for shoes, armour, and saddlery.",
       "needs": [
         "guild"
       ],
@@ -2791,7 +2791,7 @@
     },
     {
       "id": "town|Crafts|Tanner (established)#1",
-      "text": "Multiple vats, trained hands from the guild. A proper tannery whose leather is good enough for footwear, armour, and saddlery.",
+      "text": "A proper tannery with many vats and guild-trained hands, whose leather is good enough for footwear, armour, and saddlery.",
       "needs": [
         "guild"
       ],
@@ -2817,7 +2817,7 @@
     },
     {
       "id": "town|Crafts|Cobbler's guild#0",
-      "text": "A guild of shoemakers turning out boots, shoes, and sandals for the townsfolk. Its quality is strictly regulated.",
+      "text": "A guild of shoemakers turning out boots, shoes, and sandals for the townsfolk. It is strict about quality.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2825,7 +2825,7 @@
     },
     {
       "id": "town|Crafts|Cobbler's guild#1",
-      "text": "Organized cobblers who shoe the town in boots, shoes, and sandals, with quality kept under strict regulation.",
+      "text": "Organized cobblers who shoe the town in boots, shoes, and sandals, with strict rules on quality.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2833,7 +2833,7 @@
     },
     {
       "id": "town|Crafts|Tailor's guild#0",
-      "text": "Master clothiers cutting garments from finished cloth, working clothes and household livery alike.",
+      "text": "Master clothiers cutting garments from finished cloth. They make livery for great households, and working clothes too.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2885,7 +2885,7 @@
     },
     {
       "id": "town|Crafts|Smelter#0",
-      "text": "Charcoal furnaces reduce raw ore to refined metal. It stands between the mine and the smithy.",
+      "text": "Charcoal furnaces reduce raw ore to refined metal. The mine sends its ore here, and the smithy buys the metal.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2893,7 +2893,7 @@
     },
     {
       "id": "town|Crafts|Smelter#1",
-      "text": "Refines crude ore into workable metal over charcoal fire. The industrial step from what the mine yields to what the smith uses.",
+      "text": "Takes crude ore from the mine and refines it over charcoal fire into metal the smith can work.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2925,7 +2925,7 @@
     },
     {
       "id": "town|Crafts|Glassblower#1",
-      "text": "A modest glassworks for bottles, panes, and goblets, dependent on silica sand, potash, and a practised furnace operator.",
+      "text": "A modest glassworks for bottles, panes, and goblets. It uses silica sand and potash, and the work takes practice.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2933,7 +2933,7 @@
     },
     {
       "id": "town|Crafts|Ropemaker#0",
-      "text": "Spins hemp, flax, and other plant fibres into rope and cordage. Ships, building work, and farming all depend on it.",
+      "text": "Spins hemp, flax, and other plant fibres into rope and cordage. People buy it for ships, for building, and for work on the land.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2941,7 +2941,7 @@
     },
     {
       "id": "town|Crafts|Ropemaker#1",
-      "text": "Rope and cordage twisted from hemp, flax, or whatever plant fibre comes to hand. Nothing sails, rises, or is harvested without it.",
+      "text": "Rope and cordage twisted from hemp, flax, or whatever plant fibre comes to hand.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2949,7 +2949,7 @@
     },
     {
       "id": "town|Crafts|Printing house#0",
-      "text": "Books and broadsheets, where the technology has arrived.",
+      "text": "Books and broadsheets, printed on a press.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2975,7 +2975,7 @@
     },
     {
       "id": "town|Crafts|Cartographer's workshop#1",
-      "text": "Road maps, regional surveys, and coastal charts for sale; estate surveys and dungeon sketches to order; a reference shelf of older maps to consult. A usual call for anyone who travels with purpose: adventurer, merchant, or scout.",
+      "text": "Road maps, regional surveys, and coastal charts for sale; estate surveys and dungeon sketches to order; a reference shelf of older maps to consult. Merchants and scouts use it as much as adventurers do.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3049,7 +3049,7 @@
     },
     {
       "id": "town|Religious|Monastery or friary#0",
-      "text": "A community of the religious. Sometimes runs a hospital or school.",
+      "text": "A community of the religious, who pray, work and eat together.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3057,7 +3057,7 @@
     },
     {
       "id": "town|Religious|Monastery or friary#1",
-      "text": "An order living in common. It may keep a hospital or a school.",
+      "text": "An order living in common, by its own rule and its own hours.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3081,7 +3081,7 @@
     },
     {
       "id": "town|Religious|Almshouse#0",
-      "text": "A charity house sheltering the destitute poor, the aged, and the disabled who cannot work. Church endowment and wealthy donors pay for it. Board and lodging are given; prayers for the benefactors are returned.",
+      "text": "A charity house sheltering the destitute poor, the aged, and the disabled who cannot work. Church endowment and wealthy donors pay for it. Residents get board and lodging, and say prayers for the benefactors.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3105,7 +3105,7 @@
     },
     {
       "id": "town|Religious|Foundling home#1",
-      "text": "Abandoned babies and young children are received here and given plain care until apprenticeship, a family placement, or a childhood spent in the house itself. Generally a church foundation. The wheel in the wall admits a child by night, no name asked.",
+      "text": "Abandoned babies and young children are received here and given plain care until they are apprenticed or a family takes them, or else they grow up in the house itself. Generally a church foundation. The wheel in the wall admits a child by night, no name asked.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3121,7 +3121,7 @@
     },
     {
       "id": "town|Religious|Elder Grove Council#1",
-      "text": "A council of elder druids charged with their circle's standing in the town: sometimes tending a concealed grove below the streets, sometimes mediating between expansion and wild ground, sometimes counselling those in power on ecological matters.",
+      "text": "A council of elder druids who answer for their circle's standing in the town. They may tend a hidden grove below the streets, mediate where the town spreads into wild ground, or advise those in power on the land.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3154,7 +3154,7 @@
     },
     {
       "id": "town|Government|Town council#1",
-      "text": "The town's notables gather and settle its common business by consensus. Less answerable than an elected body, but steady.",
+      "text": "The town's notables gather, unelected, and settle its common business by consensus. They are steady at it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3309,7 +3309,7 @@
     },
     {
       "id": "town|Infrastructure|Workhouse#0",
-      "text": "The able-bodied poor are given shelter and food, and made to earn it at compulsory labour: textile work, grinding, construction. It is not a prison, though the distinction is thin. It thins the ranks of vagrants and turns out goods besides, and its conditions are kept harsh on purpose, so that none grow too content to leave.",
+      "text": "The able-bodied poor are given shelter and food, and made to earn it at compulsory labour: textile work, grinding, construction. It is not a prison, but it is run much like one. There are fewer vagrants because of it, and it turns out goods besides. Conditions are harsh on purpose, so that nobody settles in.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3317,7 +3317,7 @@
     },
     {
       "id": "town|Infrastructure|Workhouse#1",
-      "text": "In return for a roof and a meal, the able-bodied poor are set to forced work: textiles, milling, construction. Not quite a gaol, but the line blurs. It cuts vagrancy and yields product, and the deliberately grim conditions are the point: dependency is meant to sting.",
+      "text": "The able-bodied poor get a roof and a meal here in return for forced work at textiles, milling, or construction. It is not quite a gaol, though it is kept grim on purpose so that people would sooner stay away. It cuts vagrancy and yields goods.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3325,7 +3325,7 @@
     },
     {
       "id": "town|Defense|Town walls#0",
-      "text": "Gated stone defences. Costly to raise and no cheaper to keep up.",
+      "text": "Gated stone defences, dear to raise and no cheaper to keep up.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3333,7 +3333,7 @@
     },
     {
       "id": "town|Defense|Town walls#1",
-      "text": "Masonry walls pierced by gates. Dear to build, dearer to maintain.",
+      "text": "Masonry walls pierced by gates. The upkeep costs more than the building did.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3411,7 +3411,7 @@
     },
     {
       "id": "town|Defense|Free company hall#0",
-      "text": "A billet and hiring office for professional soldiers idle between campaigns. Caravan escort, garrison work, and short-term hire go at day-wages here. Cheaper than a standing army and steadier than a mob. These are salaried men who fight in formation, not for plunder.",
+      "text": "A billet and hiring office for professional soldiers idle between campaigns. Caravan escort, garrison work, and short-term hire go at day-wages here, which costs less than a standing army. They are salaried and fight in formation.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3420,7 +3420,7 @@
     },
     {
       "id": "town|Defense|Free company hall#1",
-      "text": "Where a band of soldiers lodges and takes contracts between wars. They hire out by the day for escort, garrison duty, and brief campaigns: less costly than keeping an army, more dependable than a rabble. They form up for a wage, not for treasure.",
+      "text": "Where a band of soldiers lodges and takes contracts between wars. They hire out by the day for escort, garrison duty, and brief campaigns, and cost less than keeping an army. They work for a wage and can be depended on.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3437,7 +3437,7 @@
     },
     {
       "id": "town|Defense|Warden's Lodge#1",
-      "text": "Rangers keep this lodge, minding the wilderness about the town, tending its trails, and marking where the beasts migrate. When trouble comes they scout and track for the town.",
+      "text": "Rangers lodge here when they are not out on the trails, which are theirs to keep up. They know where the beasts migrate, and when trouble comes they scout and track for the town.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3497,7 +3497,7 @@
     },
     {
       "id": "town|Magic|Teleportation circle#0",
-      "text": "A permanent circle, and a rare one. Dear to build and dearer to keep, calling for magical skill past what a town usually commands.",
+      "text": "A rare permanent circle. It is dear to build and to keep, and calls for more magical skill than a town usually commands.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3506,7 +3506,7 @@
     },
     {
       "id": "town|Magic|Teleportation circle#1",
-      "text": "Rarely seen: a fixed teleportation circle whose construction and upkeep cost enormously, and which demands expertise beyond the ordinary town's means.",
+      "text": "A fixed teleportation circle, which is a rare thing. Building and upkeep cost enormous sums, and an ordinary town has nobody with the skill for it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3515,7 +3515,7 @@
     },
     {
       "id": "town|Adventuring|Adventurers' charter hall#0",
-      "text": "A chartered hall that serves as the region's chief adventuring hub. It posts contracts, grades the monster threats, keeps gear in repair, and runs the large operations no militia could handle.",
+      "text": "Held under charter, this is the chief adventuring hall in the region. It posts contracts, grades the monster threats, keeps gear in repair, and runs the large operations no militia could handle.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3523,7 +3523,7 @@
     },
     {
       "id": "town|Adventuring|Adventurers' charter hall#1",
-      "text": "The region's principal adventuring hub, working under charter. Contracts are posted here, monster threats graded, equipment maintained, and the great operations beyond any militia coordinated from its floor.",
+      "text": "The region's principal adventuring hall, working under charter. Contracts are posted here and monster threats graded, and gear is looked after. Operations beyond any militia are run from here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3531,7 +3531,7 @@
     },
     {
       "id": "town|Adventuring|Hireling hall#0",
-      "text": "A board where torchbearers and porters sign on by the session at a day labourer's wage.",
+      "text": "A board where torchbearers and porters sign on at a day labourer's wage.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3539,7 +3539,7 @@
     },
     {
       "id": "town|Adventuring|Hireling hall#1",
-      "text": "Torchbearers and porters take work here by the session, paid what a day labourer earns.",
+      "text": "Torchbearers and porters take work here, and are paid what a day labourer earns.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3555,7 +3555,7 @@
     },
     {
       "id": "town|Adventuring|Hired blades#1",
-      "text": "Fighters for private hire, singly or in small groups: bodyguarding, debt-collection, and the discreet removal of problems.",
+      "text": "Fighters for private hire, singly or in small groups. They guard people and collect debts, and will make a problem go away.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3595,7 +3595,7 @@
     },
     {
       "id": "town|Criminal|Front businesses#0",
-      "text": "Honest-looking trades that mask the dishonest kind.",
+      "text": "Honest-looking trades with criminals behind them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3619,7 +3619,7 @@
     },
     {
       "id": "town|Criminal|Underground network#1",
-      "text": "A network of excavated passages joining cellars and yards to the town's edge. None of it on any map.",
+      "text": "A network of excavated passages, on no map, joining cellars and yards to the town's edge.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3674,7 +3674,7 @@
     },
     {
       "id": "town|Entertainment|Theaters#1",
-      "text": "Standing venues for the stage.",
+      "text": "Permanent buildings, put up for plays.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3730,7 +3730,7 @@
     },
     {
       "id": "town|Entertainment|Gladiatorial school#0",
-      "text": "Trains fighters for the crowd's amusement, drawn from prisoners, debtors, and volunteers. It supplies the arena circuit.",
+      "text": "Trains fighters for the crowd's amusement, drawn from prisoners, debtors, and volunteers. It supplies the arenas.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3762,7 +3762,7 @@
     },
     {
       "id": "city|Economy|Furrier's district#0",
-      "text": "Fur processors, traders, and retailers gathered into one quarter. It is high-value work, for good fur is a luxury good.",
+      "text": "Furriers and fur dealers gathered into one quarter. There is money in it, since good fur is a luxury.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3770,7 +3770,7 @@
     },
     {
       "id": "city|Economy|Furrier's district#1",
-      "text": "Those who dress, trade, and sell fur, all pressed into one district. The trade runs high, quality pelts being luxuries.",
+      "text": "Those who dress, trade, and sell fur, all pressed into one district.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3778,7 +3778,7 @@
     },
     {
       "id": "city|Economy|Daily markets#0",
-      "text": "Trade that never closes, spread across several sites.",
+      "text": "Trade goes on every day, at several sites.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3842,7 +3842,7 @@
     },
     {
       "id": "city|Economy|Banking houses#0",
-      "text": "Loans, coin exchange, and letters of credit. The beginnings of banking.",
+      "text": "Loans, coin exchange, and letters of credit.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3851,7 +3851,7 @@
     },
     {
       "id": "city|Economy|Banking houses#1",
-      "text": "Lending, currency exchange, and credit by letter. Rudimentary banking.",
+      "text": "They lend, change money, and give credit by letter, which is banking of a simple kind.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3868,7 +3868,7 @@
     },
     {
       "id": "city|Economy|Inns and taverns (district)#1",
-      "text": "More than one quarter of inns, serving the merchant, the traveller, and the lingering guest.",
+      "text": "More than one quarter of inns, for merchants, travellers, and guests who stay on.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3876,7 +3876,7 @@
     },
     {
       "id": "city|Economy|Caravan masters' exchange#0",
-      "text": "Permanent offices where caravan masters, merchants, and armed escorts do business. It handles bonded freight, route intelligence, the assembly of armed convoys, and the settling of commercial disputes.",
+      "text": "Permanent offices where caravan masters, merchants, and armed escorts do business: bonded freight, armed convoys, news of the routes. Commercial disputes are heard here as well.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3884,7 +3884,7 @@
     },
     {
       "id": "city|Economy|Caravan masters' exchange#1",
-      "text": "A city-scale exchange with standing offices, where caravan masters meet merchants and armed escorts to transact. Bonded freight, route intelligence, armed convoy assembly, and commercial dispute resolution are all conducted here.",
+      "text": "A city-scale exchange with standing offices, where caravan masters meet merchants and armed escorts. They arrange bonded freight and armed convoys, trade word of the routes, and have their disputes settled.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3892,7 +3892,7 @@
     },
     {
       "id": "city|Economy|Shipyard#0",
-      "text": "A city-scale yard building large merchant ships and warships alike. It holds several dry docks, a ropewalk, a sail loft, and its own ironworks. It employs many, and matters to the state's defence.",
+      "text": "A city-scale yard building large merchant ships and warships. It holds several dry docks, a ropewalk, a sail loft, and its own ironworks. It employs many, and matters to the state's defence.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3901,7 +3901,7 @@
     },
     {
       "id": "city|Economy|Shipyard#1",
-      "text": "Here large merchant and war vessels are built at city scale, across multiple dry docks, with ropewalk, sail loft, and dedicated ironworks besides. A major employer, and a strategic military asset.",
+      "text": "Here large merchant and war vessels are built at city scale, across several dry docks, with a ropewalk, a sail loft, and an ironworks besides. It employs a great many, and the state counts on it in war.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3910,7 +3910,7 @@
     },
     {
       "id": "city|Economy|Docks/port facilities#0",
-      "text": "Where there is coast or river to reach. Bulk trade cannot do without them.",
+      "text": "Landings on the coast or the river, where cargo is handled in bulk.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3919,7 +3919,7 @@
     },
     {
       "id": "city|Economy|Docks/port facilities#1",
-      "text": "Present only with sea or river access, and indispensable to trade in bulk.",
+      "text": "The place for trade in bulk, by sea or by river.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3960,7 +3960,7 @@
     },
     {
       "id": "city|Economy|Public bathhouse#0",
-      "text": "Heated communal baths. Some cultures make them a social hub, others suspect them of vice; either way they are the district's best place for rumour and news.",
+      "text": "Heated communal baths. Some call them a meeting place and some a den of vice, and either way they are the district's best place for rumour and news.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3968,7 +3968,7 @@
     },
     {
       "id": "city|Economy|Public bathhouse#1",
-      "text": "A public bathhouse with hot water, a gathering place in some cultures and a suspected den of vice in others. Nowhere in the district hears more news.",
+      "text": "A public bathhouse with hot water. People talk of vice and go there all the same, and nowhere in the district hears more news.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3976,7 +3976,7 @@
     },
     {
       "id": "city|Economy|Slave market#0",
-      "text": "A settled auction block with holding pens, registered brokers, and papers of provenance. Commerce in persons, sanctioned by law, taxed and regulated and woven into the city's economy.",
+      "text": "A settled auction block with holding pens, registered brokers, and papers of provenance. The trade in persons is lawful here, taxed and regulated, and the city's economy leans on it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3984,7 +3984,7 @@
     },
     {
       "id": "city|Economy|Slave market#1",
-      "text": "An established block for the sale of persons, with holding facilities, licensed brokers, and provenance documents. The law permits it; it is taxed, regulated, and set deep in the city economy.",
+      "text": "A permanent block where persons are held and sold. The brokers are licensed and keep the papers of provenance, and the sales are taxed.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3992,7 +3992,7 @@
     },
     {
       "id": "city|Economy|Slave market district#0",
-      "text": "A standing, licensed quarter for the trade in persons: auction halls, holding compounds, broker offices, and the legal and financial apparatus around them. It works at a scale no single market block could reach.",
+      "text": "A standing, licensed quarter for the trade in persons: auction halls, holding compounds, broker offices, and the legal and lending offices around them. No single market block could hold it all.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4000,7 +4000,7 @@
     },
     {
       "id": "city|Economy|Slave market district#1",
-      "text": "A permanent district, licensed for commerce in persons, with auction halls, holding compounds, broker offices, and the attendant legal and financial infrastructure. The scale runs well beyond one market block.",
+      "text": "A permanent district, licensed for commerce in persons, with auction halls, holding compounds, broker offices, and the clerks and lenders to serve them. It takes up far more than one market block.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4008,7 +4008,7 @@
     },
     {
       "id": "city|Economy|Assay office#0",
-      "text": "Tests precious metal brought to market for purity, charging by the assay. Banking and minting depend on it.",
+      "text": "Tests precious metal brought to market for purity, charging by the assay.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4016,7 +4016,7 @@
     },
     {
       "id": "city|Economy|Assay office#1",
-      "text": "An office that assays the purity of gold and silver brought to market, for a fee each time. Minting and banking cannot work without it.",
+      "text": "An office that assays the purity of gold and silver brought to market, for a fee each time. Banks and mints send theirs here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4032,7 +4032,7 @@
     },
     {
       "id": "city|Economy|Mint (official)#1",
-      "text": "Chartered by state or noble to make coin, it standardizes the region's currency and yields significant ongoing revenue by seigniorage.",
+      "text": "Makes coin under a charter from state or noble. The coin is the region's standard, and the seigniorage on it is a large and steady revenue.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4040,7 +4040,7 @@
     },
     {
       "id": "city|Economy|Chroniclers' exchange#0",
-      "text": "A guild house of the listening trade. Correspondents kept on several roads, an archive that sets one report against another, and a fixed price for an answer in writing. Costly, and the only counter that grades a claim before selling it.",
+      "text": "A guild house that deals in news. It keeps correspondents on several roads, checks one report against another in its archive, and sells an answer in writing at a fixed price. It is costly, but no other counter grades a claim before selling it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4100,7 +4100,7 @@
     },
     {
       "id": "city|Crafts|Specialized metalworkers#1",
-      "text": "Swordsmiths, armourers, jewellers. The trades kept to separate guilds.",
+      "text": "Swordsmiths, armourers, and jewellers, kept to separate guilds.",
       "needs": [
         "guild"
       ],
@@ -4202,7 +4202,7 @@
     },
     {
       "id": "city|Crafts|Brewery#0",
-      "text": "Brews ale and beer at commercial scale for the taverns and for regional sale. A major employer and a heavy buyer of grain.",
+      "text": "Brews ale and beer at commercial scale for the taverns and for regional sale. It employs a lot of people and buys a lot of grain.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4211,7 +4211,7 @@
     },
     {
       "id": "city|Crafts|Brewery#1",
-      "text": "Commercial brewing of ale and beer supplies the taverns and ships across the region, employing many and consuming grain in bulk.",
+      "text": "Ale and beer, brewed in bulk for the taverns and for sale across the region. Many people work here, and it takes grain by the cartload.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4264,7 +4264,7 @@
     },
     {
       "id": "city|Crafts|Glassmakers#1",
-      "text": "Glass for windows, vessels, and mirrors. Expert work, not casual.",
+      "text": "Glass for windows, vessels, and mirrors, made by experts.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4281,7 +4281,7 @@
     },
     {
       "id": "city|Crafts|Cartographer's guild#1",
-      "text": "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.",
+      "text": "Professional cartographers, guild-organized, whose maps are the most accurate in the region. They make regional maps, sea charts, property surveys, and reconnaissance maps for the army, some to sell off the shelf and some to order.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4290,7 +4290,7 @@
     },
     {
       "id": "city|Crafts|Craft guilds (30-80)#0",
-      "text": "Specialization carried to an extreme, down to gold-beaters and mirror-makers.",
+      "text": "The crafts divide as far as they will go, down to gold-beaters and mirror-makers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4381,7 +4381,7 @@
     },
     {
       "id": "city|Religious|Cathedral (10,000+ only)#0",
-      "text": "The bishop's seat, and its presence marks a city as a major one.",
+      "text": "The bishop's seat, which few cities have.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4390,7 +4390,7 @@
     },
     {
       "id": "city|Religious|Cathedral (10,000+ only)#1",
-      "text": "Seat of a bishop, and the mark of a first-rank city.",
+      "text": "Seat of a bishop, in a city of the first rank.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4431,7 +4431,7 @@
     },
     {
       "id": "city|Government|City administration#0",
-      "text": "Officials, clerks, and ward officers do the city's daily business between them, whoever gives the orders. It runs by the momentum of its own paperwork.",
+      "text": "Officials, clerks, and ward officers do the city's daily business between them, whoever gives the orders.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4439,7 +4439,7 @@
     },
     {
       "id": "city|Government|City administration#1",
-      "text": "A standing body of officials, clerks, and ward officers carries out the city's administration, functional whatever rules above it. What moves it is bureaucratic inertia.",
+      "text": "A standing body of officials, clerks, and ward officers runs the city's administration, and stays in place when its rulers change.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4447,7 +4447,7 @@
     },
     {
       "id": "city|Government|Mayor and council#0",
-      "text": "A civic council backed by a complete administrative staff.",
+      "text": "A civic council with a full staff of officials.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4455,7 +4455,7 @@
     },
     {
       "id": "city|Government|Mayor and council#1",
-      "text": "A civic council with the full apparatus of office beneath it.",
+      "text": "The city is governed by a civic council, with a full set of offices beneath it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4463,7 +4463,7 @@
     },
     {
       "id": "city|Government|Guild consortium#0",
-      "text": "Effective power over the city sits with a consortium of guild masters.",
+      "text": "The city is run, in all but name, by a consortium of guild masters.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4479,7 +4479,7 @@
     },
     {
       "id": "city|Government|City-state government#0",
-      "text": "The settlement rules itself and the land around it as a sovereign polity, answering to no higher lord and holding no external charter.",
+      "text": "The settlement rules itself and the land around it. There is no external charter, and it answers to no higher lord.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4487,7 +4487,7 @@
     },
     {
       "id": "city|Government|City-state government#1",
-      "text": "An independent state in its own right, governing both itself and its hinterland. No overlord above it, no charter granted from outside.",
+      "text": "With no overlord above it and no charter from outside, this is an independent state, and it governs its hinterland too.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4503,7 +4503,7 @@
     },
     {
       "id": "city|Government|Democratic assembly#1",
-      "text": "A citizens' assembly wields the formal authority, its eligible voters debating and settling the larger ordinances and the appointments to office.",
+      "text": "A citizens' assembly wields the formal authority. In it, the voters debate and settle the larger ordinances and the appointments to office.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4511,7 +4511,7 @@
     },
     {
       "id": "city|Government|Royal seat#0",
-      "text": "The crown governs the city from here, in person or through a royal governor. The standing is high, and so is the scrutiny.",
+      "text": "The crown governs the city from here, in person or through a royal governor. The city gains standing by it, and is watched closely.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4519,7 +4519,7 @@
     },
     {
       "id": "city|Government|Royal seat#1",
-      "text": "The crown governs here at first hand, whether the monarch sits in it or a viceroy does. Great prestige, and no less watchfulness.",
+      "text": "The crown governs here at first hand, and watches closely. Whether a monarch or a viceroy holds it, the place has standing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4579,7 +4579,7 @@
     },
     {
       "id": "city|Infrastructure|City hall#0",
-      "text": "A commanding seat of civic government.",
+      "text": "A seat of civic government, made to impress.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4611,7 +4611,7 @@
     },
     {
       "id": "city|Infrastructure|Large prison#0",
-      "text": "Holds debtors, criminals, and political prisoners alike.",
+      "text": "Debtors and criminals are kept here, and political prisoners with them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4619,7 +4619,7 @@
     },
     {
       "id": "city|Infrastructure|Large prison#1",
-      "text": "For debtors, for criminals, and for the politically inconvenient.",
+      "text": "Keeps debtors and criminals, and anyone locked up for politics.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4627,7 +4627,7 @@
     },
     {
       "id": "city|Infrastructure|Sewage system#0",
-      "text": "Drains laid underground. Uncommon, and vital to public health.",
+      "text": "Drains laid underground, which is uncommon. There is less sickness because of them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4635,7 +4635,7 @@
     },
     {
       "id": "city|Infrastructure|Sewage system#1",
-      "text": "Buried drainage. A rarity, and one the city's health depends on.",
+      "text": "Buried drainage, a rare thing, and good for the city's health.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4749,7 +4749,7 @@
     },
     {
       "id": "city|Magic|Teleportation circle#0",
-      "text": "A permanent teleportation circle. Its use is restricted and its upkeep dear, but any settlement fortunate enough to hold one is transformed by it.",
+      "text": "A permanent teleportation circle. Its use is restricted and its upkeep dear, but any settlement would want one.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4757,7 +4757,7 @@
     },
     {
       "id": "city|Magic|Teleportation circle#1",
-      "text": "A fixed teleportation circle, guarded in its access and costly to keep. For the rare settlement that has one, it changes everything.",
+      "text": "A fixed teleportation circle, guarded and costly to keep. The few settlements that have one are nothing like what they were before it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4765,7 +4765,7 @@
     },
     {
       "id": "city|Adventuring|Multiple adventurers' guilds#0",
-      "text": "Rival organizations.",
+      "text": "Rival guilds.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4889,7 +4889,7 @@
     },
     {
       "id": "city|Criminal|Underground network#1",
-      "text": "Excavated ways running under walls and wards alike; whole shipments pass below the city without touching a street.",
+      "text": "Excavated ways under walls and wards. Whole shipments pass below the city without touching a street.",
       "needs": [
         "walls"
       ],
@@ -4907,7 +4907,7 @@
     },
     {
       "id": "city|Criminal|Whisper market#1",
-      "text": "A hidden guild of information brokers. They sell by the piece, grade what they sell, and take commissions to put a story into circulation. Always sited among the fences and the houses that keep late hours.",
+      "text": "A hidden guild of information brokers. They sell by the piece, grade what they sell, and take commissions to put a story into circulation. It is always found among the fences and the houses that keep late hours.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4931,7 +4931,7 @@
     },
     {
       "id": "city|Criminal|Contract killer#0",
-      "text": "A lone hand or small cell with no assassins guild behind it. Work comes through criminal go-betweens: less dependable, but deniable.",
+      "text": "A lone hand or small cell with no assassins guild behind it. Work comes through criminal go-betweens. The job is not always done, but nothing leads back to whoever paid.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4940,7 +4940,7 @@
     },
     {
       "id": "city|Criminal|Contract killer#1",
-      "text": "One killer, or a handful, answering to no assassins guild. Contracts arrive by way of criminal intermediaries, less reliable and for that reason harder to trace back.",
+      "text": "One killer, or a handful, answering to no assassins guild. Contracts arrive by way of criminal intermediaries, which makes them hard to trace. The work is less reliable than a guild's.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4958,7 +4958,7 @@
     },
     {
       "id": "city|Criminal|Kidnapping ring#1",
-      "text": "Free persons are taken and passed into slavery through counterfeit provenance documents. With no lawful market to lean on, it moves them through its own apparatus.",
+      "text": "Free persons are taken and passed into slavery through counterfeit provenance documents. With no lawful market to lean on, it holds and moves them itself.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4967,7 +4967,7 @@
     },
     {
       "id": "city|Criminal|Human trafficking network#0",
-      "text": "A wholly hidden operation that moves persons across borders outside any legal channel. It runs its own logistics, its own safe houses, and its own bought border officials.",
+      "text": "A wholly hidden operation that moves persons across borders outside any legal channel. It has its own routes and safe houses, and border officials in its pay.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4976,7 +4976,7 @@
     },
     {
       "id": "city|Criminal|Human trafficking network#1",
-      "text": "An entirely clandestine trade in persons, carried across jurisdictions beyond the reach of law. Separate logistics, safe houses, and corrupted border infrastructure hold it together.",
+      "text": "A secret trade in persons, carried across jurisdictions beyond the reach of law. Safe houses, carriers of its own, and bribed border guards keep it going.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5060,7 +5060,7 @@
     },
     {
       "id": "city|Exotic|Golem workforce#1",
-      "text": "Servants made, not born, if magic permits it.",
+      "text": "Servants that somebody built.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5093,7 +5093,7 @@
     },
     {
       "id": "metropolis|Economy|District markets (5-10)#1",
-      "text": "Five to ten permanent quarters given over to markets, sorted by ware: grain, livestock, cloth, metals, and the exotic.",
+      "text": "Grain, livestock, cloth, metals, and exotic wares each have a permanent market quarter. There are five to ten of them in all.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5101,7 +5101,7 @@
     },
     {
       "id": "metropolis|Economy|International trade center#0",
-      "text": "Where foreign merchant agents gather, trade disputes are arbitrated, and commodities change hands.",
+      "text": "Foreign merchant agents meet here to deal in commodities. Trade disputes are arbitrated here too.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5109,7 +5109,7 @@
     },
     {
       "id": "metropolis|Economy|International trade center#1",
-      "text": "A centre for overseas trade representatives, the settling of commercial disputes, and dealing in commodities.",
+      "text": "A centre for overseas trade, where representatives deal in commodities and have their disputes settled.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5133,7 +5133,7 @@
     },
     {
       "id": "metropolis|Economy|Banking district#0",
-      "text": "A whole quarter given to money: banking across borders, credit by letter, and speculation in coin at scale.",
+      "text": "A whole quarter given to money. Its banks lend across borders, give credit by letter, and gamble on the price of foreign coin.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5141,7 +5141,7 @@
     },
     {
       "id": "metropolis|Economy|Banking district#1",
-      "text": "The city's finance gathered into one district: international houses, letters of credit, and currency dealing on a grand scale.",
+      "text": "The city's finance, gathered into one district. The houses here do business in many lands by letter of credit, and deal in large sums of foreign currency.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5149,7 +5149,7 @@
     },
     {
       "id": "metropolis|Economy|State granary complex#0",
-      "text": "A network of granaries run by the state, holding reserves against emergency.",
+      "text": "Several granaries run by the state, with a reserve kept for an emergency.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5157,7 +5157,7 @@
     },
     {
       "id": "metropolis|Economy|State granary complex#1",
-      "text": "State-managed grain stores, kept as a strategic reserve.",
+      "text": "Grain stores run by the state and held in reserve.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5165,7 +5165,7 @@
     },
     {
       "id": "metropolis|Crafts|Craft guilds (100-150+)#0",
-      "text": "More than a hundred separate craft specializations, each with a guild. No trade goes unrepresented.",
+      "text": "More than a hundred separate craft specializations, each with a guild.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5181,7 +5181,7 @@
     },
     {
       "id": "metropolis|Religious|Parish churches (50-100+)#0",
-      "text": "Parishes by the score, anywhere from fifty to past a hundred. No street of the city is far from the faith.",
+      "text": "Parishes by the score, anywhere from fifty to past a hundred, and no street is far from one.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5189,7 +5189,7 @@
     },
     {
       "id": "metropolis|Religious|Parish churches (50-100+)#1",
-      "text": "Every quarter keeps its own parish, so that faith runs through every part of the city.",
+      "text": "Every quarter keeps its own parish.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5216,7 +5216,7 @@
     },
     {
       "id": "metropolis|Religious|Major monasteries (5-10)#0",
-      "text": "Between five and ten great monastic houses, each given to scholarship, contemplation, and charity at scale.",
+      "text": "Between five and ten great monastic houses, each given to scholarship, contemplation, and charity.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5224,7 +5224,7 @@
     },
     {
       "id": "metropolis|Religious|Major monasteries (5-10)#1",
-      "text": "Five to ten major monasteries, their scholarly, contemplative, and charitable work carried out on a grand scale.",
+      "text": "Five to ten major monasteries. There is study and prayer in all of them, and their charity reaches a great many people.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5250,7 +5250,7 @@
     },
     {
       "id": "metropolis|Religious|Hospital network#0",
-      "text": "Hospitals and infirmaries across the districts, medical care organized for a city's numbers.",
+      "text": "Hospitals and infirmaries across the districts, run as one to look after a whole city's sick.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5258,7 +5258,7 @@
     },
     {
       "id": "metropolis|Religious|Hospital network#1",
-      "text": "A spread of hospitals and infirmaries throughout the quarters, ordered medical care at population scale.",
+      "text": "Hospitals and infirmaries throughout the quarters, enough for so large a population.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5286,7 +5286,7 @@
     },
     {
       "id": "metropolis|Infrastructure|Advanced water infrastructure#0",
-      "text": "Aqueducts, cisterns, and fountains throughout. Water managed across the whole city at scale.",
+      "text": "Aqueducts, cisterns, and fountains throughout the city.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5294,7 +5294,7 @@
     },
     {
       "id": "metropolis|Infrastructure|Advanced water infrastructure#1",
-      "text": "Several aqueducts feed cisterns and fountains spread across the districts, a water system built for a city's size.",
+      "text": "Several aqueducts feed cisterns and fountains spread across the districts, enough for a city of this size.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5302,7 +5302,7 @@
     },
     {
       "id": "metropolis|Infrastructure|Palace/government complex#0",
-      "text": "The heart of metropolitan or state rule. A palace with its ministries, audience halls, and clerks' bureaux.",
+      "text": "A palace with its ministries, audience halls, and clerks' bureaux, from which the metropolis or the state is ruled.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5358,7 +5358,7 @@
     },
     {
       "id": "metropolis|Infrastructure|Great library#1",
-      "text": "No larger collection of knowledge exists in the region: thousands of books, a map archive, and the histories.",
+      "text": "Thousands of books, a map archive, and the histories. No other collection in the region is as large.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5434,7 +5434,7 @@
     },
     {
       "id": "metropolis|Magic|Planar embassy#0",
-      "text": "A formal legation from a power of another plane. It trades, it gathers word, and now and then it intervenes.",
+      "text": "A formal legation from a power of another plane. It is here for trade and for news, and has been known to intervene.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5442,7 +5442,7 @@
     },
     {
       "id": "metropolis|Magic|Planar embassy#1",
-      "text": "The standing diplomatic mission of a planar power: commerce, intelligence, and the occasional intervention.",
+      "text": "The standing diplomatic mission of a planar power. Most of its business is trade and news, though it does intervene now and then.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5466,7 +5466,7 @@
     },
     {
       "id": "metropolis|Criminal|Underground city#0",
-      "text": "Miles of tunnel and catacomb turned to shelter for criminals and refugees alike.",
+      "text": "Miles of tunnel and catacomb turned to shelter for criminals and refugees.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5474,7 +5474,7 @@
     },
     {
       "id": "metropolis|Criminal|Underground city#1",
-      "text": "An old warren of catacombs and passages, repurposed as a sanctuary for the hunted and the hiding.",
+      "text": "An old warren of catacombs and passages, where people who are hunted go to hide.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5506,7 +5506,7 @@
     },
     {
       "id": "metropolis|Criminal|Assassins' guild#1",
-      "text": "A professional trade in murder, screened behind cutouts and admitted by no one.",
+      "text": "Professional murderers, who deal with their customers through middlemen. No one will admit they are here.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5514,7 +5514,7 @@
     },
     {
       "id": "metropolis|Entertainment|Multiple theaters#0",
-      "text": "Standing venues, worked by professional companies.",
+      "text": "Standing playhouses, worked by professional companies.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5530,7 +5530,7 @@
     },
     {
       "id": "metropolis|Entertainment|Opera house#0",
-      "text": "High culture, kept by elite patrons.",
+      "text": "High culture, paid for by rich patrons.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5538,7 +5538,7 @@
     },
     {
       "id": "metropolis|Entertainment|Opera house#1",
-      "text": "A house of high art, sustained by the patronage of the elite.",
+      "text": "A house of high art. It lives on the favour of the rich.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5555,7 +5555,7 @@
     },
     {
       "id": "metropolis|Entertainment|Gambling district#1",
-      "text": "A concentration of gaming houses, with compelled truth to enforce fair play.",
+      "text": "A great many gaming houses, with compelled truth to enforce fair play.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5612,7 +5612,7 @@
     },
     {
       "id": "metropolis|Exotic|Dream parlors (high magic)#0",
-      "text": "Experiences worked by dream-walking magic: lucid dreams shared between minds, and speech within them.",
+      "text": "Lucid dreams worked by dream-walking magic. Several people can share one and speak in it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5620,7 +5620,7 @@
     },
     {
       "id": "metropolis|Exotic|Dream parlors (high magic)#1",
-      "text": "Dream-walking magic sold as experience, offering shared lucid dreaming and communication through it.",
+      "text": "Dream-walking magic for sale. Those who buy it share a lucid dream, and can talk to each other in it.",
       "needs": [],
       "excludes": [],
       "crisis": [],

@@ -145,7 +145,7 @@ export function OperationsHub({ search = '' }) {
 // printed them. UNDER A SEARCH the rows it finds, the best first, and a class's head where a row shows or the head is found
 // (compendiumSearchList.js :: sectionSearch).
 const PRESSURE_HEAD = 'Pressures';
-const PRESSURE_BODY = 'The strains that push a settlement to act, each with its own causes.';
+const PRESSURE_BODY = 'What pushes a settlement to act.';
 const SYSTEMS_HEAD = 'Systems';
 const PRESETS_HEAD = 'Presets';
 const LIFECYCLE_HEAD = 'Birth and death';

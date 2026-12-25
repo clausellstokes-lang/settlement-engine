@@ -30,7 +30,7 @@ const STRESSES = [
 // The chair's STOP #2 ruling keeps the arm at FULL reach: guard, patrol, watch or rota. "There is no watch"
 // is the reader's own statement of the absence, so a watch is counted only as a force that acts ("the watch …").
 // THE VERB EXEMPTION MADE EXACT (STYLE-2-MERGE at SW-B6's point; the chair's ruling on STOP 2, 16:5x): by grammar, not by a named line.
-const FORCE_NOUN = /\bguards\b(?!\s+(?:its|their|his|her|our|your|the|a|an|each|every|nobody|no one|it|them|him|what|whoever)\b)|\b(?:patrols?|watchm[ae]n|rotas?)\b|\b(?:a|the|every|hungry|standing) guard\b|\b(?:the|its|their) watch\b/i;
+const FORCE_NOUN = /\bguards\b(?!\s+(?:its|their|his|her|our|your|the|a|an|each|every|nobody|no one|it|them|him|what|whoever|only)\b)|\b(?:patrols?|watchm[ae]n|rotas?)\b|\b(?:a|the|every|hungry|standing) guard\b|\b(?:the|its|their) watch\b/i;
 
 /** Open every closed disclosure, so a line inside a fold is read too. */
 function expandAll(container) {
@@ -83,7 +83,7 @@ describe('one reader of the watch fact on the Defense tab', () => {
     // "the neighbours", "the heads of households"), which opens on the same absence; those forms are members.
     const partyFree = (/** @type {string} */ m) => guardLineUnderTheLaw(m, { history: { currentTensions: [] } });
     // RE-KEYED BY IDENTITY 2026-12-23 (RUN 22): under an occupation the third vantage prints its declared twin (`safetyLineTruth.js ::
-    // NO_WATCH_OCCUPIED`: "No one of the place is paid to keep order; the occupiers keep their own"), which says the same absence; it is a
+    // NO_WATCH_OCCUPIED`: "Nobody from here is paid to keep order; the occupiers see to that themselves"), which says the same absence; it is a
     // member as the other twins are. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
     const members = [...new Set([...NO_WATCH_SMALL, NO_WATCH_OCCUPIED].flatMap((member) => [member, quarrelUnderViolence(member, 'Dangerous')]).flatMap((m) => [m, ...twinsOf(m)]).flatMap((m) => [m, partyFree(m)]))];
     const saying = TABS.filter(({ text }) => members.some((member) => text.includes(member))).length;

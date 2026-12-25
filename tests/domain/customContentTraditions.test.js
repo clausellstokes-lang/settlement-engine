@@ -30,7 +30,7 @@ describe('validateTradition — the write-time gate (validateDeity template)', (
     expect(validateTradition({ name: 'X', motifElement: null, motifAct: undefined }).ok).toBe(true);
   });
   it('caps the epithet and requires it be free text', () => {
-    expect(validateTradition({ name: 'X', epithet: 'a custom older than the walls' }).ok).toBe(true);
+    expect(validateTradition({ name: 'X', epithet: 'a very old custom' }).ok).toBe(true);
     expect(validateTradition({ name: 'X', epithet: 42 }).ok).toBe(false);
     expect(validateTradition({ name: 'X', epithet: 'a'.repeat(TRADITION_EPITHET_MAX_LENGTH + 1) }).ok).toBe(false);
   });

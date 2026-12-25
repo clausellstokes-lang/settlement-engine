@@ -5,7 +5,7 @@
  * Crisis tab saying "the children are visibly hungry").
  *
  * The Food Security sentence's shortage words looked to a bad season AHEAD in every town. Where a famine is in force
- * (`facts/famine.js :: famineOf`, the famine's one home) the bad season is here: the words say "hunger is already here",
+ * (`facts/famine.js :: famineOf`, the famine's one home) the bad season is here: the words say "hunger is already here", "people are hungry" or "are hungry",
  * the clause the sentence already used for the worst share. Elsewhere the words are unchanged.
  */
 import React from 'react';
@@ -44,7 +44,7 @@ const tabText = (town) => {
   return text;
 };
 const AHEAD = /a bad season would (?:bring real hunger|leave more of them hungry)/;
-const HERE = /households (?:still )?go short, and hunger is already here\./;
+const HERE = /households (?:(?:still )?go short, and (?:hunger is already here|people are hungry)|still go short and are hungry)\./;
 
 afterEach(cleanup);
 

@@ -12,7 +12,7 @@ import { SectionIndex, RollGroup, RollRow, RollFacts, NamedList, RelatedRows, cl
 import {
   CRISES, CROSS_HEAD, CROSS_SYSTEMS, CULTURE_HEAD, EXPORTS_IMPORTS, GODS_HEAD, GOODS_AND_SERVICES, PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD,
   RESOURCES_TEXT, SIZE_READING, THREATS, TIES_OF_PEOPLE, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, landName,
-  DEFENSIVE_POSTURE, MAGICAL_CAPABILITY,
+  CRISES_HEAD, CRISES_LINE, DEFENSIVE_POSTURE, MAGICAL_CAPABILITY, POWERS_AFTER, POWERS_HEAD, SHADOW_ECONOMY, TERRAIN_HEAD, TERRAIN_LINE, TRADE_ROUTES_HEAD, TIES_OF_POWERS, TIES_OF_POWERS_AFTER, TIES_OF_POWERS_HEAD, TIES_OF_POWERS_NOTE,
   sizeName, sizePeople,
 } from '../../domain/compendium/sectionLists.js';
 import { REALM_LADDERS } from '../../domain/compendium/searchIndex.js';
@@ -41,17 +41,17 @@ const laddersFor = (tab) => (CD.bandLadders || []).filter((l) => l.tab === tab);
 // every section page uses, the room above it the roll's); the words as the page printed them. An index of its four parts, as every
 // page with parts has (the owner, 2026-12-25). UNDER A SEARCH the rows it finds, best first; a part whose own word is asked for
 // stands whole; the index offers no part that is not there.
-const LAND_PARTS = [{ id: 'head-sizes', name: 'Sizes' }, { id: 'head-routes', name: 'Trade routes' }, { id: 'head-threat', name: 'Regional threat' }, { id: 'head-terrain', name: 'Terrain' }];
+const LAND_PARTS = [{ id: 'head-sizes', name: 'Sizes' }, { id: 'head-threat', name: 'Regional threat' }];
 export function TiersTab({ search='' }) {
   const find = sectionSearch('tiers', search, LAND_PARTS);
   const parts = [
     // P19 (2026-12-06): each tier row is its own landing, as each institution row is,
     // so /compendium/tier-village opens on the Village row (searchIndex.js anchors here).
     { id: 'sizes', entry: 'head-sizes', head: 'Sizes', rows: CD.tiers.map((t) => ({ key: t.id, id: `tier-${t.id}`, find: `tier-${slug(t.label)}`, name: sizeName(t), under: `population ${sizePeople(t)}`, reading: SIZE_READING[t.id] || '' })) },
-    { id: 'trade-routes', entry: 'head-routes', head: 'Trade routes', rows: TRADE_ROUTES.map(([name, reading]) => ({ key: name, find: `route-${slug(name)}`, name, reading })) },
+    { id: 'trade-routes', entry: 'size-trade-routes', head: TRADE_ROUTES_HEAD, rows: TRADE_ROUTES.map(([name, reading]) => ({ key: name, find: `route-${slug(name)}`, name, reading })) },
     { id: 'threat', entry: 'head-threat', head: 'Regional threat', note: 'How dangerous the country around a settlement is. More danger makes walls, a militia and a siege more likely.',
       rows: THREATS.map(([name, reading]) => ({ key: name, find: `threat-${slug(name)}`, name, reading })) },
-    { id: 'terrain', entry: 'head-terrain', head: 'Terrain', note: 'Terrain shapes which resources lie near, which institutions are likely, and how much food must be brought in.',
+    { id: 'terrain', entry: 'size-terrain', head: TERRAIN_HEAD, note: TERRAIN_LINE,
       rows: orderByName(CD.terrain, landName).map((t) => ({ key: t.id, find: `terrain-${slug(t.id)}`, name: landName(t), reading: t.reading })) },
   ].map((k) => {
     const rows = find.rows(k.rows, (r) => r.find);
@@ -90,10 +90,11 @@ export function EconomyTab({ search = '' }) {
   // The parts A to Z by heading, one list for the index and the page (LISTS 100). The states of a supply chain are kinds and no
   // scale: A to Z too (LISTS 101); every other ladder keeps its steps.
   const parts = orderByName([
-    ...ladders.map((l) => ({ word: l.concept, text: l.blurb, levels: l.id === 'chain-status' ? orderByName(l.levels, (v) => v.name) : l.levels })),
+    ...ladders.map((l) => ({ word: l.concept, text: l.blurb, levels: [...(l.id === 'chain-status' ? orderByName(l.levels, (v) => v.name) : l.levels), ...(l.after || [])] })),
     ...(find.has('econ-exports-imports') ? [{ word: eiHead, text: eiText, levels: null }] : []),
     ...(find.has('econ-goods-services') ? [{ word: gsHead, text: gsTexts, levels: null }] : []),
     ...(find.has('econ-prices') || PRICE_MOVERS.some(([name]) => find.has(`price-${slug(name)}`)) ? [{ word: PRICES_HEAD, text: PRICES_TEXT, levels: PRICE_MOVERS.map(([name, reading]) => ({ name, reading })) }] : []),
+    ...(find.has('econ-shadow-economy') ? [{ word: SHADOW_ECONOMY[0], text: SHADOW_ECONOMY[1], levels: null }] : []),
     ...(resources.length || find.has('econ-resources') ? [{ word: RESOURCES_HEAD, text: RESOURCES_TEXT, levels: resources }] : []),
   ], (k) => k.word);
   return <>
@@ -123,19 +124,20 @@ export function EconomyTab({ search = '' }) {
 const waysOf = (row) => [...orderByName(row.ways, (w) => w.way).map((w) => [w.way, w.names.map((n) => `${curly(n.name)} (${sizeSpan(n)})`).join(', ')]),
   ...(row.crisis || []).map((c) => [c.name, c.when])];
 const waysText = (row) => waysOf(row).map(([way, names]) => `${way}${names}`).join('');
-const named = (entries, of) => entries.map((a) => ({ label: a.name, reading: a.desc, id: `${of}-${slug(a.name)}` }));
+const named = (entries, of) => entries.map((a) => ({ label: a.name, reading: a.desc, id: `${of}-${a.address || slug(a.name)}` }));
 const labelled = (rows, of) => rows.map((r) => ({ ...r, id: `${of}-${slug(r.label)}` }));
 const POWER_LISTS = () => [
   { head: 'Archetypes', id: 'archetypes', rows: named(CD.archetypes.entries, 'arch'), note: CD.archetypes.note },
   { head: 'When priorities combine', rows: named(CD.priorityTurns.entries, 'turn'), note: CD.priorityTurns.note },
-  { head: 'The powers', id: 'factions', rows: labelled(CD.powers.rows, 'power'), note: CD.powers.note },
+  { head: POWERS_HEAD, entry: 'powers-all', id: 'factions', rows: labelled(CD.powers.rows, 'power'), after: labelled(POWERS_AFTER, 'power'), note: CD.powers.note },
   { head: 'Governments', rows: CD.governments.rows.map((r) => ({ ...r, id: `government-${slug(r.id)}`, reading: waysText(r), facts: waysOf(r) })), note: CD.governments.note },
   { head: PLACES_OF_PEOPLE[0], entry: 'people-places', rows: [], note: PLACES_OF_PEOPLE[1] },
-  { head: TIES_OF_PEOPLE[0], entry: 'people-ties', rows: labelled(CD.ties, 'tie'), note: TIES_OF_PEOPLE[1] },
+  { head: TIES_OF_PEOPLE[0], entry: 'people-ties', rows: CD.ties.map((t) => ({ ...t, id: `tie-${t.address}` })), note: TIES_OF_PEOPLE[1] },
+  { head: TIES_OF_POWERS_HEAD, entry: 'powers-ties', rows: labelled(TIES_OF_POWERS, 'powers-tie'), after: labelled(TIES_OF_POWERS_AFTER, 'powers-tie'), note: TIES_OF_POWERS_NOTE },
   { head: 'Stability', rows: labelled(CD.governance.labels, 'governance'), note: CD.governance.note },
   { head: 'How corruption moves', rows: labelled(CD.corruption.vectors, 'corruption'), note: CD.corruption.note },
   { head: 'How power changes hands', last: true, rows: CD.powerStructure.transferCauses.map((r) => ({ ...r, id: `transfer-${slug(r.id)}` })), note: CD.powerStructure.note, doors: [DOOR.REALM] },
-].map((g) => ({ ...g, rows: orderByName(g.rows, (r) => r.label) }));
+].map((g) => ({ ...g, rows: [...orderByName(g.rows, (r) => r.label), ...(g.after || [])] }));
 
 export function PowerTab_({ search='' }) {
   const all = useMemo(() => POWER_LISTS().map((g) => ({ ...g, entry: g.entry || `head-${slug(g.head)}` })), []);
@@ -197,20 +199,27 @@ function LadderClass({ l, doors, own, children }) {
         {l.levels.map((v) => (
           <RollRow key={v.name} name={v.name}>{v.reading}</RollRow>))}
       </ul>
+      {/* one block, so that the panel's in-place filter keeps the scale whole */}
+      {l.after && (<div>
+        {l.afterHead && <h3>{l.afterHead}</h3>}
+        <ul className="cx-roll">
+          {l.after.map((v) => <RollRow key={v.name} name={v.name}>{v.reading}</RollRow>)}
+        </ul>
+      </div>)}
       {children}
     </section>
   );
 }
 export function ArcaneTab({ search='' }) {
   const faith = CD.faith;
-  const find = sectionSearch('arcane', search, [{ id: 'head-gods', name: GODS_HEAD, text: faith.authorship }, { id: 'head-cultures', name: CULTURE_HEAD }]);
+  const find = sectionSearch('arcane', search);
   const axes = find.rows(faith.axes, (a) => `axis-${slug(a.id)}`);
-  const showFaith = axes.length > 0 || find.has('head-gods');
+  const showFaith = axes.length > 0 || find.has('arcane-gods');
   const ladders = (id) => laddersFor('arcane').filter((l) => l.id === id && find.scale(l));
   const showMagic = find.has(`arcane-${slug(WORKS_HEAD)}`);
   // A to Z by the name printed; "Mixed", which is none of them, last.
   const cultures = find.rows([...orderByName(CD.cultures.values.filter((c) => c.id !== 'mixed'), (c) => c.label), ...CD.cultures.values.filter((c) => c.id === 'mixed')], (c) => `culture-${slug(c.id)}`);
-  const showCultures = cultures.length > 0 || find.has('head-cultures');
+  const showCultures = cultures.length > 0 || find.has('arcane-cultures');
   const ladderPart = (l, doors) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length, body: <LadderClass key={l.id} l={l} doors={doors} own /> });
   // The parts in an order that means something: what stands in every settlement first, the gods, which wait on a closed door, last.
   const parts = [
@@ -263,12 +272,10 @@ export function ArcaneTab({ search='' }) {
 // heading, its line and its levels. "Foundations" holds the five marks a settlement's Foundations page prints and, after them, the
 // sixteen things themselves (second pass, rows 1272 and 1354), read from the list the engine keeps. UNDER A SEARCH a crisis and a
 // measure are shown by their own text, a scale whole by its text.
-const CRISES_LINE = 'A settlement in two crises at once bears the losses of both.';
-const CRISES_HEAD = 'Crises';
 export function StressTab({ search='' }) {
-  const find = sectionSearch('stress', search, [{ id: 'head-crises', name: CRISES_HEAD, text: CRISES_LINE }]);
+  const find = sectionSearch('stress', search);
   const shown = find.rows(CRISES, (c) => `stress-${slug(c.id)}`);
-  const showCrises = shown.length > 0 || find.has('head-crises');
+  const showCrises = shown.length > 0 || find.has('stress-crises');
   const measures = find.rows(orderByName(CD.causal.variableEntries, (v) => v.label), (v) => `measure-${slug(v.id)}`);
   // The parts A to Z by heading, one list for the index and the page (LISTS 114).
   const parts = orderByName([
@@ -289,7 +296,7 @@ export function StressTab({ search='' }) {
       </section>) }] : []),
     ...laddersFor('stress').filter((l) => find.scale(l) || (l.id === 'strain' && measures.length > 0)).map((l) => {
       const things = l.id === 'strain' ? measures : [];
-      return { id: classAnchor(l.concept), word: l.concept, count: l.levels.length + things.length, body: (
+      return { id: classAnchor(l.concept), word: l.concept, count: l.levels.length + (l.after || []).length + things.length, body: (
         <LadderClass key={l.id} l={l} doors={REALM_LADDERS.includes(l.id) ? DOOR.REALM : undefined}>
           {things.length > 0 && (
             <ul className="cx-roll">
@@ -354,7 +361,14 @@ const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) |
 // "Hamlet to village"), and the fold's first fact line "People" prints the population a row asks, where it asks one.
 /** The catalogue entry's name as an IDENTITY (a size lookup, a React key), never a printed word: the file's one raw read (the label seam's census). */
 const nameOf = (inst) => inst.name;
-const spanOf = (inst) => { const s = institutionSizes(nameOf(inst)); return s ? sizeSpan(s) : tierLabel(institutionFacts(inst).size); };
+/** Its sizes, and beside them the ones at which it is Core, where that is not every one: "Village to town, Core in a town". */
+const spanOf = (inst) => {
+  const s = institutionSizes(nameOf(inst));
+  const { size, core } = institutionFacts(inst);
+  if (!s) return tierLabel(size);
+  const inSome = core && core.length < s.sizes.length ? `, Core in a ${core.map((c) => tierLabel(c).toLowerCase()).join(' and a ')}` : '';
+  return `${sizeSpan(s)}${inSome}`;
+};
 const peopleOf = (inst) => { const n = institutionSizes(nameOf(inst))?.population; return typeof n === 'number' ? peopleValue(n) : null; };
 /** The filter's sizes, smallest first; null keeps every size. */
 const FILTER_SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -444,7 +458,7 @@ export function InstitutionsTab({ _config, search }) {
     {/* C3, ONE ORDER ON EVERY SECTION PAGE (CURES AFTER 14): the opening line, then the count line (the load-bearing
         fact, its number bold), then the index by class, then the filter directly above its list. */}
     <div className="sg-prose cx-note">
-      <p>A Core institution stands in almost every settlement of its size. Where a priority is named, raising it makes the institution likelier.</p>
+      <p>A Core institution stands in almost every settlement of its size. Only a mill can be missing, where people live on fish, game, their herds or maize. Where a priority is named, raising it makes the institution likelier.</p>
     </div>
     {/* Where only related entries stand no "0 results" is said over them (SEARCH IDEAS). */}
     {!(find.on && shown.length === 0 && related.length > 0) && <div className="sg-prose cx-lead" data-filter-keep="">

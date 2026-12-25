@@ -14,10 +14,10 @@ import { searchesNow } from '../fixtures/searchIdeas/askNow.js';
 
 /** Of a hundred: a right answer first, and one among the first three. A floor only ever rises. */
 const FLOOR = {
-  site: [68, 79], compendium: [68, 78], houses: [76, 83], services: [78, 83], goods: [60, 69], addHouses: [76, 83], addGoods: [65, 71], library: [63, 65], gallery: [54, 65],
+  site: [75, 87], compendium: [78, 87], houses: [87, 91], services: [88, 93], goods: [69, 75], addHouses: [88, 92], addGoods: [70, 76], library: [74, 75], gallery: [58, 71],
 };
 /** Of a hundred: nothing at all though the thing is there, over all searches together. (Fewer is easy to have by showing more under "Related"; what stands there must make sense to a reader first.) */
-const NOTHING_MOST = 10;
+const NOTHING_MOST = 7;
 
 /** @type {ReturnType<typeof judge>} */
 let sums;

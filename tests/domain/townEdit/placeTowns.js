@@ -38,5 +38,5 @@ export function newFindings(before, now) {
   const past = JSON.stringify(now.history);
   const seen = new Set(recordBatteryFindings(before).map((f) => JSON.stringify(f)));
   return recordBatteryFindings(now).filter((f) => !seen.has(JSON.stringify(f)) && f.path !== 'battery.tier-noun' && !/^The records of that time say:/.test(f.evidence)
-    && !/^Walls, a palisade, or a citadel are not optional/.test(f.evidence) && !past.includes(f.evidence));
+    && !/^Creatures press in all the time, and the defenders have no wall or palisade/.test(f.evidence) && !past.includes(f.evidence));
 }

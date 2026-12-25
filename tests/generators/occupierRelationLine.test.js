@@ -1,7 +1,7 @@
 /**
  * R3-CODE-C (round three's cut, ROUND-3-CUT #1074, HIGH): the Power tab's relation between the governing power and the
  * occupier. In rr2s-city-occupied-rand-1 the page printed "Merchant Guild Council gives the orders and Occupation
- * Authority carries them out; each needs the other to stay strong." beside the crisis's own summary ("its own officials
+ * Authority carries them out, and both are stronger for it." beside the crisis's own summary ("its own officials
  * take their orders") and the History tab ("Now foreign officers give the orders"). The occupation brings its power
  * onto the roster (stressFactions.js; data/stressPowerFaces.js's appointed row) under the military category, so the
  * Governing ↔ Military row read the occupier as the town's own soldiers and banded it by power: every band but one
@@ -37,7 +37,7 @@ describe('the occupier is never written as the hall\'s soldiers (ROUND-3-CUT #10
       { faction: 'Military Council', category: 'military', power: 20 },
     ], 'city', {}, {}, [], null).find((r) => r.pair.includes('Military Council'));
     expect(row.type).toBe('symbiotic');
-    expect(row.narrative).toBe('The Merchant Guild Council gives the orders and the Military Council carries them out; each needs the other to stay strong.'); // NAMES-1 (CN1): the article
+    expect(row.narrative).toBe('The Merchant Guild Council gives the orders and the Military Council carries them out, and both are stronger for it.'); // NAMES-1 (CN1): the article
   });
 });
 
@@ -52,7 +52,7 @@ describe('a relation row says only what the powers\' strengths hold', () => {
     const religious = { faction: 'Religious Authorities', category: 'religious', power: 47 };
     expect(row([church, guard, religious], 'Church Council', 'Military/Guard')).toBe('The Guard no longer takes orders from the Church Council.'); // NAMES-1 (CN1): the article
     expect(row([church, guard], 'Church Council', 'Military/Guard'))
-      .toBe('The Guard no longer takes orders from the Church Council. The Church Council keeps the title; the Guard makes the decisions that matter.'); // NAMES-1 (CN1): the article
+      .toBe('The Guard no longer takes orders from the Church Council. The Church Council keeps the title, but the Guard decides.'); // NAMES-1 (CN1): the article
     const royal = { faction: 'Royal Authority', category: 'government', isGoverning: true, power: 40 };
     const nobles = { faction: 'Noble Families', category: 'noble', power: 10 };
     const craft = { faction: 'Craft Guilds', category: 'economy', power: 7 };
