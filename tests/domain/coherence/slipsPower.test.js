@@ -79,7 +79,7 @@ const PAIRS = [
   ['233: a smaller house, at the head of its power', (p) => firstOf(p).find((n) => /smaller house/.test(n.structuralPosition || ''))?.structuralPosition],
   ['156: leaves judging to the court, and judges', (p) => p.s.npcs.find((n) => /leaves judging to the court/.test(n.structuralPosition || '') && p.s.relationships.some((r) => String(r.tension).startsWith(`${n.name} has been appointed to judge`)))?.name],
   ['24: little weight, and a support worth buying', (p) => p.texts.find((t) => /little weight|little say/.test(t) && /support is worth buying/.test(t))],
-  ['24: worth buying, at less than half of the first', (p) => { const f = p.s.powerStructure.factions.find((x) => /support is worth buying/.test(x.desc || '')); return f && f.power * 2 < Math.max(...p.s.powerStructure.factions.map((x) => x.power)) && `${f.faction} ${f.power}`; }],
+  ['24: worth buying, at less than half of the first', (p) => { const f = p.s.powerStructure.factions.find((x) => /support is worth buying/.test(x.desc || '')); return f && f.power * 2 <= Math.max(...p.s.powerStructure.factions.map((x) => x.power)) && `${f.faction} ${f.power}`; }],
   ['127: about as strong as the ruler, and a lesser power', (p) => p.ties.filter((t) => /about as strong as/.test(t.narrative || '')).flatMap((t) => t.pair.filter((n) => n !== p.seat.faction))
     .find((n) => { const f = p.others.find((x) => x.faction === n); return f && f.power >= p.seat.power * 0.85 && powerWeightHere(p.s, n) === 'one of the lesser powers here'; })],
   ['97, 131: the houses behind a power, in two lists', (p) => {

@@ -6,7 +6,7 @@
  *   - "a smaller house behind the leading one", of the person who stands first of the Artisans or the Merchants;
  *   - "its word counts for little beyond the trade", of the head of one of the two strongest powers, or of one near the ruler;
  *   - "leaves judging to the court", of a ruler whom a tie has appointed to judge.
- * Another line of the same table, or one of the three below, takes its place, always the same one for a person. No draw.
+ * Another line of the same table, or one of those below, takes its place, always the same one for a person. No draw.
  *
  * ONE READER for the birth's last word (`npcStructure.js :: settleCardPlacesToRecord`) and, through `display/npcInteriorityRead.js ::
  * npcOnImportsOf`, for every page of a settlement saved before.
@@ -14,7 +14,8 @@
  * @enforced-by tests/domain/people/cardPlaceShown.test.js
  */
 import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
-import { fnv1a32 } from '../../kernel/proseHash.js';
+import { pickVariantMixed } from '../../kernel/proseHash.js';
+import { pickKeyOf } from '../display/pickKey.js';
 import { sharesOf } from '../seat/seatState.js';
 import { lineSaidAnew } from '../display/linesSaidAnew.js';
 
@@ -26,6 +27,9 @@ export const FIRST_OF_A_TRADE_LINES = Object.freeze([
   'Leads {power} and still has a trade to run.',
   'Speaks for {power} when those who govern want an answer.',
   'Is the one {power} turn to when something must be decided.',
+  'Leads {power}, and is the first asked when their work is wanted.',
+  'Answers for {power} when one of them has done wrong.',
+  'Settles most of the arguments among {power}.',
 ]);
 /** The heads whose word counts for little, each with the line of its table that says nothing of its weight. */
 const OF_LITTLE_WORD = Object.freeze(/** @type {Record<string, string>} */ ({
@@ -60,7 +64,9 @@ export function cardPlaceShown(card, settlement) {
   const said = lineSaidAnew(line);
   const power = firstOf(c);
   if (power && SMALLER_HOUSE.test(said)) {
-    const own = FIRST_OF_A_TRADE_LINES[(fnv1a32(`${String(c.id ?? c.name ?? '')}::${power}::place`) >>> 0) % FIRST_OF_A_TRADE_LINES.length];
+    // a trade's head bears one id in most places, so the settlement's own key tells the places apart
+    const key = String(pickKeyOf(settlement, /** @type {{ _seed?: unknown } | null} */ (settlement)?._seed ?? ''));
+    const own = pickVariantMixed(FIRST_OF_A_TRADE_LINES, `${key}::cardPlace::${String(c.id ?? c.name ?? '')}`);
     return own.replace('{power}', () => powerNameWithArticle(power));
   }
   if (power && Object.hasOwn(OF_LITTLE_WORD, said) && weighs(settlement, power)) return OF_LITTLE_WORD[said];

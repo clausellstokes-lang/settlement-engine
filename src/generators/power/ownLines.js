@@ -28,7 +28,7 @@ import { activeCrisisTypes } from '../../domain/facts/crisisKind.js';
 import { defenceOf } from '../../domain/facts/defence.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { liveInstitutionNames } from '../../domain/facts/liveInstitutionNames.js';
-import { settleClergyAfterTransfer } from '../../domain/factions/clergyLines.js';
+import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT, settleClergyAfterTransfer } from '../../domain/factions/clergyLines.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
 import { powerOfRow, rowOfKind } from '../../domain/seat/majorPowers.js';
@@ -53,8 +53,9 @@ const OF_WEIGHT = new Set(['Significant', 'Strong', 'Dominant']);
  */
 const carriesWeight = (row, rows) => {
   const share = (/** @type {Rec | undefined} */ r) => Number(r?.power) || 0;
-  return OF_WEIGHT.has(String(row.powerLabel)) || share(row) >= share(rows.find((r) => r?.isGoverning === true)) * 0.85
-    || share(row) * WORTH_BUYING_WITHIN >= Math.max(...rows.map(share));
+  // the clergy's two lines have a settler of their own, both ways (`domain/factions/clergyLines.js`)
+  return OF_WEIGHT.has(String(row.powerLabel)) || ![CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT].some((line) => String(row.desc).startsWith(line)) && (share(row) >= share(rows.find((r) => r?.isGoverning === true)) * 0.85
+    || share(row) * WORTH_BUYING_WITHIN > Math.max(...rows.map(share)));
 };
 /** The words beside which "genuine political weight" is not. */
 const OF_LITTLE_WEIGHT = new Set(['Minor', 'Suppressed']);

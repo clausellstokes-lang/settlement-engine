@@ -106,7 +106,7 @@ export const LADDER = Object.freeze({
   fewMatters: Object.freeze(['They have a say on only a few matters; on everything else they side with whoever will deal with them that week.']),
 });
 
-/** A third power is close to the two above it only within this part of the first: 10 beside 68 is not (SLIPS POWER). */
+/** A third power is close to the two above it only above the half of the first: 10 beside 68 is not (SLIPS POWER). */
 export const WORTH_BUYING_WITHIN = 2;
 
 /** The rank lines that say how a power gets its way; the others say how near it stands to the first. */
@@ -218,7 +218,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
               ? (standing = topTwoGap <= 5 && levelCount >= 3
                   ? `${LADDER.level[0]}${namedCouncil(factions) ? 'council vote' : 'decision'}${LADDER.level[1]}`.replace(/^Three/, LEVEL_COUNT_WORDS[Math.min(levelCount, LEVEL_COUNT_WORDS.length - 1)]) // TAIL-POWERS-B: a vote only where a council sits; TAIL-POWERS-B-4: their number
                   : LADDER.atTable[0])
-              : gapAbove <= 10 && power * WORTH_BUYING_WITHIN >= topPower
+              : gapAbove <= 10 && power * WORTH_BUYING_WITHIN > topPower
                 ? (standing =
                     LADDER.worthBuying[0] +
                     (higherNeighbor ? powerNameWithArticle(higherNeighbor.faction) : 'the second power') +

@@ -55,7 +55,8 @@ const LABEL = /Military\/Guard|Monster Hunters \/ Adventurers|\((?:Senior Line|R
 /** seed -> what the town printed at 30b03024f with the label: [goal, quarrel, quarrel hook, standing, crisis note] lines. */
 const TOWNS = {
   // RE-AIMED 2026-12-24 (RANKS: the quarrels and the goals follow the places): was r2r-town-39, whose quarrel no longer names the Guard; the lowest that shows all three
-  'r2r-town-15': 'goal, quarrel, standing',
+  // RE-AIMED 2026-12-25 (SLIPS POWER: a support is worth buying only above half of the first): was r2r-town-15; the lowest whose standing still names the Guard
+  'r2r-town-28': 'goal, quarrel, standing',
   'r2s-wartime-metropolis-2': 'goal, quarrel, quarrel hook, standing (a war)',
   // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening), each the lowest of its family whose sentences name the power: was
   // r2r-metropolis-8, goal and quarrel in one town; no r2r-metropolis of 0 to 199 holds claimants now, so the family is the one born
@@ -145,7 +146,7 @@ const writtenAgain = (seed, born, s) => {
     setActiveRng(prev);
   }
 };
-const WRITTEN_AGAIN = new Set(['r2r-town-15']);
+const WRITTEN_AGAIN = new Set(['r2r-town-28']);
 
 /** @type {Record<string, any>} */
 const births = {};
@@ -204,8 +205,8 @@ describe('the births: every sentence of this lane names its power in the prose f
       expect(lines.filter((t) => forms.some((f) => t.toLowerCase().includes(f))).length, 'kept: the sentences still name the power').toBeGreaterThan(0);
     });
   }
-  it('the witness written again (r2r-town-15): its goal, quarrel and standing each name the Guard', () => {
-    const s = births['r2r-town-15'];
+  it('the witness written again (r2r-town-28): its goal, quarrel and standing each name the Guard', () => {
+    const s = births['r2r-town-28'];
     const kinds = {
       goal: (s.npcs || []).flatMap((/** @type {any} */ n) => [n.goal?.short, n.goal?.long]),
       quarrel: (s.powerStructure.conflicts || []).map((/** @type {any} */ c) => c.desc),

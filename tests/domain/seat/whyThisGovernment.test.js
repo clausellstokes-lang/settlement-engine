@@ -114,7 +114,7 @@ describe('a reason the record denies is not said', () => {
   test('the strength of the ruler, where another power has grown past it', () => {
     expect(whyLineOf(place({ others: [['Religion', 45]] }))).toBe('The Merchants rule because the town is used to it, though Religion is stronger. They rule as a council, as merchants like it.');
     expect(whyLineOf(place({ others: [['Religion', 45]], why: { seat: 'good_name', way: [{ key: 'near_equal' }] } })))
-      .toBe('The Merchants rule because the town still trusts them, though Religion is stronger. They rule as a council because a power that strong cannot be left out.');
+      .toBe('The Merchants rule because the town still trusts them, though Religion is stronger. They rule as a council because Religion is too strong to ignore.'); // SLIPS POWER 2026-12-25: the strong power is named
   });
   const far = { way: [{ key: 'far_ahead' }] };
   test('the printed shares', () => {

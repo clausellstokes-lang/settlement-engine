@@ -76,7 +76,7 @@ People, their place:
 32. Heads the leading house in the trade, though its word counts for little beyond the trade.
 33. Leads the Artisans and still has a trade to run.
 34. Speaks for the Artisans when those who govern want an answer.
-35. Is the one the Artisans turn to when something must be decided.
+35. Is the one the Artisans turn to when something must be decided. / Leads the Artisans, and is the first asked when their work is wanted. / Answers for the Artisans when one of them has done wrong. / Settles most of the arguments among the Artisans.
 People, their limits, wants and standing:
 36. Nothing large is done here until enough of the council agrees.
 37. Has few paid hands, so nothing large is done unless the neighbours are willing.

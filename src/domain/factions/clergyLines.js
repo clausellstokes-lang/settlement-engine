@@ -13,6 +13,13 @@ export const CLERGY_WITH_WEIGHT = 'The faith holds no office in the hall, but pe
 export const LABEL_RANK = Object.freeze({ Suppressed: 0, Minor: 1, Significant: 2, Strong: 3, Dominant: 4 });
 
 /**
+ * Does the faith weigh too much for the margins line? By its word, or level with the seat: from the part of the seat's share at which a tie
+ * calls a power about as strong (SLIPS POWER: "little say in politics" stood beside a faith two points behind the ruler).
+ * @param {Record<string, unknown>} f @param {Record<string, unknown> | undefined} seat
+ */
+const weighsWithTheSeat = (f, seat) => (LABEL_RANK[String(f.powerLabel)] ?? 0) >= LABEL_RANK.Significant || (!!seat && Number(f.power || 0) >= Number(seat.power || 0) * 0.85);
+
+/**
  * THE CLERGY'S MARGINS ON THE FINAL ROSTER (TAIL-POWERS-B-4, P31 (1)): the margins line is written at the power step, and the
  * density law resizes the roster after it; read once on the final roster (beside keepOneDominant), a non-governing card that
  * stands at or above the seat's power, or holds a label of Significant or above, takes CLERGY_WITH_WEIGHT. Draw-free; mutates
@@ -24,7 +31,7 @@ export function settleClergyToFinalRoster(factions) {
   const seat = factions.find((x) => x?.isGoverning);
   for (const f of factions) {
     if (!f || f.isGoverning || typeof f.desc !== 'string' || !f.desc.includes(CLERGY_AT_MARGINS)) continue;
-    const weighty = (LABEL_RANK[String(f.powerLabel)] ?? 0) >= LABEL_RANK.Significant || (!!seat && Number(f.power || 0) >= Number(seat.power || 0));
+    const weighty = weighsWithTheSeat(f, seat);
     if (weighty) f.desc = f.desc.replace(CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT);
   }
 }
@@ -46,7 +53,7 @@ export function settleClergyAfterTransfer(factions, moved, holder) {
   const seat = factions.find((x) => x?.isGoverning);
   for (const f of factions) {
     if (!moved.has(f) || f.isGoverning || typeof f.desc !== 'string' || !f.desc.includes(CLERGY_WITH_WEIGHT)) continue;
-    const weighty = (LABEL_RANK[String(f.powerLabel)] ?? 0) >= LABEL_RANK.Significant || (!!seat && Number(f.power || 0) >= Number(seat.power || 0));
+    const weighty = weighsWithTheSeat(f, seat);
     if (!weighty) f.desc = f.desc.replace(CLERGY_WITH_WEIGHT, CLERGY_AT_MARGINS);
   }
   for (const f of factions) {
