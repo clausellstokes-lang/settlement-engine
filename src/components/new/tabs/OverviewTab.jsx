@@ -376,7 +376,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           {/* worst first by the word this page prints, then A to Z by the first party */}
           {conflictsWorstFirst(r.conflicts||[], (c)=>(c.intensity==='high'?0:1)).map((c,i)=>(
             <Entry key={`c${i}`} name={conflictHead(c)} word={c.intensity==='high'?'High tension':'Moderate tension'}>
-              {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{thorpePrinted(c.issue)}</FieldWords></p>:null}
+              {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{thorpePrinted(c.issue)}</FieldWords></p>:null}<PointPeopleLine settlement={r} conflict={c} reader={publicDossier||playerView} />
             </Entry>
           ))}
         </SectionFold>
@@ -461,3 +461,4 @@ import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mar
 import { orderByName } from '../../../design/organic/lookOrder.js'; import { conflictsWorstFirst } from './relationshipsView.js'; // LISTS 2, Part 4; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { READERS_CRISIS_PLACE } from '../../../domain/dossier/searchPlaces.js'; // where a reader's search opens this page at the crisis; at the end of the file, so no cited line moves
+import PointPeopleLine from './PointPeopleLine.jsx'; // who stands for each power in a conflict; at the end of the file, so no cited line moves

@@ -341,7 +341,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     if (!conflict) return;
     push({
       type: 'conflict', key: `conflict:${i}`, tab: 'relationships', id: null,
-      names: asList(conflict.parties),
+      names: [...asList(conflict.parties), ...(pointLineOf(view, conflict, { reader: !dmFieldsSearchable })?.sides.map((side) => side.name) ?? [])], // and by who stands for each power, as its entry prints them for this reader
       text: [conflict.issue, conflict.stakes, conflict.issue ? '' : conflict.desc],
       prominence: rankOf(INTENSITY_RANK, conflict.intensity),
       raw: conflict, meta: {},
@@ -765,3 +765,4 @@ function baseNameTwinOf(name) {
 }
 import { peopleShownOf, personShownOf } from '../seat/rulerTitleShown.js';
 import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // R90: the ruler by the official title, never by the trade
+import { pointLineOf } from '../display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves

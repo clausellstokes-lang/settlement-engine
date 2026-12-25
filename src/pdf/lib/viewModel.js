@@ -372,7 +372,7 @@ function overviewSlice(active, ai, useAi) {
     stakes: c?.stakes,
     intensity: normSeverity(c?.intensity),
     description: c?.description,
-    hooks: cleanHooks(c?.plotHooks),
+    hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c)), // who stands for each power, read as it is printed; nothing of it is stored
   }));
   const ec = s?.economicState || {};
   const dp = s?.defenseProfile || {};
@@ -542,7 +542,7 @@ function powerSlice(active) {
     stakes: c?.stakes,
     intensity: normSeverity(c?.intensity),
     description: c?.description,
-    hooks: cleanHooks(c?.plotHooks),
+    hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c)), // who stands for each power, read as it is printed; nothing of it is stored
   }));
 
   return {
@@ -1063,3 +1063,4 @@ function tiesInOrder(ties) {
 import { pricedText } from '../../domain/display/priceLines.js'; // at the end, so no cited line moves
 import { dealingShown } from '../../domain/display/dealingShown.js';
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
+import { pointLineOf, pointLineWords } from '../../domain/display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
