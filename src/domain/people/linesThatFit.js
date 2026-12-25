@@ -19,7 +19,7 @@
  * @enforced-by tests/domain/coherence/slipsPeople.test.js
  */
 import {
-  HANDLER_TIE_ARCHETYPES, NPC_CRIMINAL_SECRETS_BY_HOLDER, NPC_FACTION_LOYALTY, NPC_FEATURES, REVERSED_TIE,
+  HANDLER_TIE_ARCHETYPES, NPC_CRIMINAL_SECRETS_BY_HOLDER, NPC_FACTION_LOYALTY, NPC_FEATURES, NPC_PLOT_HOOKS, REVERSED_TIE,
   SECRETS_DENIED_BY_TEMPERAMENT, STRESS_ECONOMIC_EFFECTS, tieIndexOf,
 } from '../../data/npcData.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
@@ -372,6 +372,39 @@ function looksThatFit(card, features) {
   return { ...card, physical: { ...card.physical, feature: next } };
 }
 
+/** The first looks a person may have by their kind of work, each with its kind and its manner (`npcData.js :: NPC_PLOT_HOOKS`). */
+const FIRST_LOOKS = Object.entries(NPC_PLOT_HOOKS).flatMap(([kind, rows]) => rows.map((r) => ({ kind, manner: r.disposition, line: r.impression })));
+/** Those that are said of a kind of work, and so of nobody else: an office, a trade, people who deal with strangers, a crime. */
+const LOOKS_OF_A_WORK = /their office suggests|good for business|doing sums|as their work requires|deal with strangers all day|not to be noticed|what they want for it|where you're from|^Looks much like everybody/;
+/**
+ * The first looks given out in turn: a look that somebody before them has already is said as the next of the same manner, of
+ * their own kind of work and then of anybody's, so that one stands on two cards only where every other true one is used.
+ * @param {Rec} s @param {Rec[]} cards @returns {Rec[]}
+ */
+function looksInTurn(s, cards) {
+  const ownLook = (/** @type {Rec} */ card) => heldCardLine(text(card.presentation?.impression));
+  /** @type {Map<string, number>} on how many cards each stands */ const said = new Map();
+  const times = (/** @type {string} */ line) => said.get(line) || 0;
+  for (const card of cards) said.set(ownLook(card), times(ownLook(card)) + 1);
+  const first = new Set();
+  return cards.map((card) => {
+    const stored = card.presentation?.impression;
+    const own = ownLook(card);
+    const at = FIRST_LOOKS.findIndex((r) => r.line === own);
+    let line = own;
+    if (at >= 0 && first.has(own) && !isMakersWords(s, stored) && !isEdited(/** @type {never} */ (card), 'presentation')) {
+      const { kind, manner } = FIRST_LOOKS[at];
+      const next = [...FIRST_LOOKS.slice(at), ...FIRST_LOOKS.slice(0, at)].filter((r) => r.manner === manner);
+      const fitting = [...next.filter((r) => r.kind === kind), ...next.filter((r) => r.kind !== kind && !LOOKS_OF_A_WORK.test(r.line))].map((r) => r.line);
+      const least = Math.min(...fitting.map(times));
+      if (times(own) > least + 1) line = /** @type {string} */ (fitting.find((x) => times(x) === least));
+    }
+    if (line !== own) { said.set(own, times(own) - 1); said.set(line, times(line) + 1); }
+    first.add(line);
+    return line === own ? card : boundReflexives({ ...card, presentation: { ...card.presentation, impression: line } });
+  });
+}
+
 /** The wants that name somebody or something, each as the words it is found by. */
 const WANTS_BEFORE = LINES_SAID_BEFORE.wantsOfSomebody.map(([was, now]) => ({
   found: new RegExp(`^${was.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\w+)\}/g, '(?<$1>.+?)')}$`), now,
@@ -428,7 +461,7 @@ export function peopleLinesThatFit(settlement, options = {}) {
   const { ties, said } = tiesThatFit(s, f, facts, narrated);
   const features = new Set(s.npcs.map((/** @type {Rec} */ c) => text(c?.physical?.feature)));
   const whole = s.npcs.every((/** @type {unknown} */ c) => c && typeof c === 'object');
-  const npcs = whole ? hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(s, looksThatFit(c, features), f)) : s.npcs;
+  const npcs = whole ? looksInTurn(s, hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(s, looksThatFit(c, features), f))) : s.npcs;
   const peopleMoved = npcs.some((/** @type {Rec} */ c, /** @type {number} */ i) => c !== s.npcs[i]);
   /** @type {any} */ let out = s;
   if (peopleMoved || ties !== s.relationships) {
