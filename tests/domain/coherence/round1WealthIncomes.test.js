@@ -58,7 +58,8 @@ describe('an income is borne out by what the finished page sells', () => {
     }
   });
   test('a finished settlement is settled already', () => {
-    for (const town of TOWNS) { const again = copy(town); settleIncomesToRecord(again); expect(again.economicState.incomeSources, town._seed).toEqual(town.economicState.incomeSources); }
+    const again = TOWNS.map((town) => { const one = copy(town); settleIncomesToRecord(one); return [town._seed, one.economicState.incomeSources]; });
+    expect(again).toEqual(TOWNS.map((town) => [town._seed, town.economicState.incomeSources]));
   });
 });
 
@@ -81,7 +82,8 @@ describe('the grain in store under a siege', () => {
     }
   });
   test('where there is no siege it moves nothing', () => {
-    for (const town of TOWNS.filter((t) => !t.config.stressTypes?.includes('under_siege'))) expect(worked(town, 12), town._seed).toEqual(worked(town, 0));
+    const calm = TOWNS.filter((t) => !t.config.stressTypes?.includes('under_siege'));
+    expect(calm.map((town) => [town._seed, worked(town, 12)])).toEqual(calm.map((town) => [town._seed, worked(town, 0)]));
   });
 });
 

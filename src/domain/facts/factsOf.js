@@ -115,6 +115,11 @@ export function factsOf(record, options = {}) {
     get foodBroughtIn() { return foodBroughtInOf(record); },
     /** a crisis in force has lowered the word for prosperity (`display/prosperityInCrisis.js`) */
     get loweredByCrisis() { return loweredByCrisisOf(record); },
+    /** how the work goes by the marks (`workHeldUp.js`), theft for want of food (`theftForWant.js`), a famine that failed a lesser source (`foodByYield.js`) */
+    get workHeldUp() { return workHeldUpOf(record); },
+    get handsIdle() { return handsIdleOf(record); },
+    get theftForWant() { return theftForWantOf(record); },
+    get minorSourceFailed() { return minorSourceFailedOf(record); },
     /** fact 3: walls / gate / watch / militia / garrison / hospital / healer */
     get defence() { return defenceOf(record); },
     /** the ONE composite (the vocabulary rulings §3): watch ∨ garrison ∨ militia ∨ hired company */
@@ -324,3 +329,4 @@ import { nothingLaidByShown, deepReservesShown } from './nothingLaidBy.js';
 export { withSurvivalBand } from './nothingLaidBy.js'; // S-D: re-exported for the guard assessment's purse lines (safetyProfile.js) // SURVEY S-B (S-B-1): at the END, no line above moves
 import { foodBroughtInOf } from './foodBroughtIn.js'; // at the END, no line above moves
 import { loweredByCrisisOf } from '../display/prosperityInCrisis.js'; // at the END, no line above moves
+import { handsIdleOf, workHeldUpOf } from './workHeldUp.js'; import { theftForWantOf } from './theftForWant.js'; import { minorSourceFailedOf } from './foodByYield.js';

@@ -14,6 +14,7 @@
  * @enforced-by tests/domain/bar6ScenesGoods.test.js
  */
 import { canonExports } from '../canonicalAccessors.js';
+import { siegeInForceOf } from './needNotBroughtIn.js';
 
 /** The goods a scene of goods leaving shows, and the words an export names each by. */
 export const EXPORTED_GOODS = Object.freeze({
@@ -37,6 +38,7 @@ export function goodExportedOf(record, key) {
   if (!record || typeof record !== 'object') return undefined;
   const words = Object.prototype.hasOwnProperty.call(EXPORTED_GOODS, key) ? /** @type {Record<string, RegExp>} */ (EXPORTED_GOODS)[key] : undefined;
   if (!words) return undefined;
+  if (siegeInForceOf(record)) return false; // ROUND 2, wealth: no cart leaves under a siege, so nothing goes out however long the list
   const list = canonExports(/** @type {Parameters<typeof canonExports>[0]} */ (record));
   return (Array.isArray(list) ? list : []).some((x) => words.test(itemText(x)));
 }

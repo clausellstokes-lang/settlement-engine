@@ -31,8 +31,8 @@
  * no randomness, no clock, no write.
  * @enforced-by tests/generators/faultsNeed.test.js
  */
-import { goodsMarked } from './accountMarks.js';
-import { FAMILY_WORDS, familiesOf, meets, wordsOf } from './criticalImportBroughtIn.js';
+import { accountMarksOf, goodsMarked } from './accountMarks.js';
+import { FAMILY_WORDS, LUXURY_NEED, familiesOf, meets, wordsOf } from './criticalImportBroughtIn.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { idOfHouse, impliedGroundsOf, ventureOnPage } from './supplyStory.js'; // NEED-ATOM: two more of its names (no new module)
 import { chainPrintName } from '../display/chainPrintName.js';
@@ -245,11 +245,15 @@ export const FAILED_FOOD_COPY = Object.freeze({
  * EQUAL to `crisisOf`'s answer on every town it births and on a constructed record for each crisis kind and for none.
  * @param {unknown} record @returns {boolean}
  */
-export function famineInForceOf(record) {
+export const famineInForceOf = (record) => inForce(record, 'famine');
+/** Whether a siege holds the settlement. @param {unknown} record @returns {boolean} */
+export const siegeInForceOf = (record) => inForce(record, 'under_siege');
+/** A kind of crisis in force, by the stress container alone. @param {unknown} record @param {'famine' | 'under_siege'} kind @returns {boolean} */
+function inForce(record, kind) {
   const s = /** @type {{ stressors?: unknown, stress?: unknown, stresses?: unknown }} */ (record || {});
   const container = Array.isArray(s.stressors) ? s.stressors : Array.isArray(s.stress) ? s.stress : Array.isArray(s.stresses) ? s.stresses
     : s.stressors && typeof s.stressors === 'object' ? [s.stressors] : s.stress && typeof s.stress === 'object' ? [s.stress] : [];
-  return arr(container).some((e) => !!e && typeof e === 'object' && /** @type {{ type?: unknown }} */ (e).type === 'famine');
+  return arr(container).some((e) => !!e && typeof e === 'object' && /** @type {{ type?: unknown }} */ (e).type === kind);
 }
 
 /**
@@ -286,10 +290,43 @@ export function needListOf(record) {
   const gapGoods = goodsMarked(r, ['bought']) ?? importedByGapRow(gaps);
   const dealt = dealtInHere(r, gaps, critical, eco);
   const own = ownCommodities(r, eco);
-  return keptOnImports(terrain, r, eco.primaryExports).filter((x) => !fromTrade.has(x)
+  const land = keptOnImports(terrain, r, eco.primaryExports).filter((x) => !fromTrade.has(x)
     && !arriving.some((imp) => meets(x, imp)) && !made.some((m) => meets(x, m))
     && !gapGoods.some((g) => meets(x, g)) && !dealt.some((g) => meets(x, g)) && !own.some((c) => meets(x, c)));
+  return withHouseWants(houseWantsOf(r, arriving), land);
 }
+
+/**
+ * WHAT THE INSTITUTIONS THAT STAND ARE SHORT OF, AND NOTHING BRINGS IN (ROUND 2, wealth): the goods their marks name (`accountMarks.js`, short or
+ * stopped), those that most of them lack first. A good that an import brings, however little of it, is not among them, nor one that is sold here or that
+ * a chain at work makes; where a siege stops the trade, nothing arrives. Both readers of the need list (this leaf and `tradeListDisplay.js`) ask it here.
+ * @param {unknown} record @param {ReadonlyArray<string>} arriving the record's imports as both readers keep them @returns {string[]}
+ */
+export function houseWantsOf(record, arriving) {
+  const r = /** @type {NeedRecord} */ (record);
+  /** @type {Map<string, number>} */ const by = new Map();
+  for (const { state, nouns } of accountMarksOf(record) ?? []) if (state !== 'bought') for (const noun of nouns) by.set(noun, (by.get(noun) ?? 0) + 1);
+  if (!by.size) return [];
+  const eco = /** @type {Record<string, unknown>} */ (r.economicState && typeof r.economicState === 'object' ? r.economicState : {});
+  const chains = /** @type {Array<{ status?: unknown, outputs?: unknown, entrepot?: unknown }>} */ (arr(eco.activeChains).filter((c) => c && typeof c === 'object'));
+  const had = [...(inForce(record, 'under_siege') ? [] : arriving), ...strings(eco.primaryExports).filter((x) => !/\(transit\)/i.test(x)),
+    ...chains.filter((c) => WORKING_CHAIN_STATUSES_COPY.includes(String(c.status)) && !c.entrepot).flatMap((c) => strings(c.outputs))];
+  // the staple stands on the page's imports where a part of the food comes from outside, whatever the record's list says (`tradeListDisplay.js`)
+  const food = /** @type {{ importCoverage?: unknown, dailyNeed?: unknown } | undefined} */ (eco.foodSecurity);
+  if (!inForce(record, 'under_siege') && ![...arriving, ...takenOffImports(record)].some((x) => /\b(?:grain|flour|rice|maize)\b/i.test(x)) && Number(food?.importCoverage) >= 0.05 * Number(food?.dailyNeed) && Number(food?.dailyNeed) > 0) had.push('grain');
+  const names = (/** @type {string} */ label, /** @type {string} */ noun) => { const words = wordsOf(label); return wordsOf(noun).every((w) => words.includes(w)) && (!words.includes('ore') || wordsOf(noun).includes('ore')); };
+  return [...by].sort((a, b) => b[1] - a[1]).map(([noun]) => noun).filter((noun) => !had.some((label) => names(label, noun)));
+}
+
+/** The lines the maker took off the imports (`passingHere.js :: struckFrom`, whose tables stay off the first page). @param {unknown} record @returns {string[]} */
+function takenOffImports(record) {
+  const own = /** @type {{ config?: { customTradeGoods?: Record<string, unknown> | null } | null }} */ (record).config?.customTradeGoods ?? {};
+  const [sold, bought] = [strings(own.removedExports).map(fold), strings(own.removedImports).map(fold)];
+  return strings(own.removed).filter((x) => bought.includes(fold(x)) || !sold.includes(fold(x)));
+}
+
+/** The wants of the institutions first, then the land's, each good once. @param {ReadonlyArray<string>} wants @param {ReadonlyArray<string>} land @returns {string[]} */
+export const withHouseWants = (wants, land) => [...wants, ...land.filter((x) => !wants.some((w) => fold(w) === fold(x).replace(/_/g, ' ') || (meets(x, w) && !LUXURY_NEED.some((l) => wordsOf(x).includes(l)))))];
 
 /**
  * THE KEYS of `need not brought in` (the families the lines of this round declare; FR2): the luxuries and the quarter's goods
@@ -333,6 +370,9 @@ export function goodNeededNotBroughtIn(record, good, list) {
   return goodsNeededNotBroughtIn(record, good, list).length > 0;
 }
 
+/** A good worked further than the raw one: who lives on grain does not want flour, nor the tanner leather (ROUND 2, wealth). */
+const WORKED_FURTHER = Object.freeze(['flour', 'leather', 'cloth', 'linen']);
+
 /**
  * LAST-VARIETY (the chair's ruling LR6 (5), 2026-11-18): THE GOODS themselves, the needs of the list a good names or meets,
  * in the list's order and words, so a line that says what a house lacks names what the page prints under "Needed, and not
@@ -344,5 +384,6 @@ export function goodNeededNotBroughtIn(record, good, list) {
 export function goodsNeededNotBroughtIn(record, good, list) {
   const g = typeof good === 'string' ? good.trim() : '';
   if (!g) return [];
-  return (list ?? needListOf(record)).filter((need) => fold(need) === fold(g) || meets(need, g));
+  const words = wordsOf(g);
+  return (list ?? needListOf(record)).filter((need) => fold(need) === fold(g) || (meets(need, g) && !WORKED_FURTHER.some((w) => wordsOf(need).includes(w) && !words.includes(w))));
 }

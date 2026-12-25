@@ -64,7 +64,8 @@ const KEEP = [
   // record is Secure but the page prints its food word as Pressured (`foodWordShown.js`, a daily gap), the state the sixth
   // read's C41011 stood on: the line now declares `food: ≥ secure · no hunger` and is refused there, as it should be.
   // RE-AIMED 2026-12-23 (d55ba39def: a new settlement is born under the grid of governments): r2s-politically_fractured-town-2 reads Pressured now; -22 is the lowest isolated one that reads Secure
-  { batch: 2, seed: 'r2s-politically_fractured-town-22', pool: 'DS-DEF-12::CAPACITY: ample', vid: 3, why: 'an isolated town with ample paths and a secure food record: more than enough for a hard year' },
+  // RE-AIMED 2026-12-25 (ROUND 2, wealth: the line is not said where more than a third of the institutions are held up, as they are in -22): -2 reads Secure again, and works
+  { batch: 2, seed: 'r2s-politically_fractured-town-2', pool: 'DS-DEF-12::CAPACITY: ample', vid: 3, why: 'an isolated town with ample paths and a secure food record: more than enough for a hard year' },
   { batch: 2, seed: 'r2r-town-17', pool: 'DS-POW-5::autocrat', vid: 1, why: 'a Feudal Appointee at peace, its seat settled: one person decides' },
   { batch: 3, seed: 'r2r-village-23', pool: 'DS-POW-4::riskLabel: Contested', vid: 4, why: 'a contested seat, no siege: visitors are warned to stay polite to the challenger' },
   { batch: 3, seed: 'r2r-city-44', pool: 'DS-POW-4::riskLabel: Critical. The seat could fall', vid: 3, why: 'an ungated seat, no occupation: no move on the hall yet' }, // title reworded (TAIL-CLOSE-TESTS-C): it quoted DS-POW-4's own words

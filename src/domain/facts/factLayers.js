@@ -145,6 +145,10 @@ export const LEAVES = Object.freeze({
   storesMonths: home('storesMonths', 2, ['economicState']),
   foodBroughtIn: home('foodBroughtIn', 2, ['economicState']), // the food record's pounds from outside
   loweredByCrisis: home('loweredByCrisis', 2, ['economicState', 'stress', 'stressors']), // the two words for prosperity, and the crises in force
+  workHeldUp: home('workHeldUp', 2, ['activeConditions', 'economicState', 'institutions', 'stress', 'stressors']), // the marks of the account of goods, and what a siege stops
+  handsIdle: home('handsIdle', 4, ['activeConditions', 'economicState', 'institutions', 'resourceAnalysis', 'stress', 'stressors']), // the same, and the grounds given up
+  theftForWant: home('theftForWant', 4, ['economicState.safetyProfile']), // the kinds of crime the record holds
+  minorSourceFailed: home('minorSourceFailed', 2, ['economicState']), // the source a famine failed, beside the one that gives most
   growsMoreThanEats: home('growsMoreThanEats', 2, ['economicState']), // BAR6-DEFDESK (9c.nothing-over): the food record's flag
   imports: home('imports', 2, ['economicState']),
   exports: home('exports', 2, ['economicState']),
@@ -168,7 +172,7 @@ export const LEAVES = Object.freeze({
   // BAR4-SCENES-2 (HW1): a trade the scene shows is at work (`tradeAtWork.js`, on `houseInputAtHand.js :: housesShortOf`)
   tradeAtWork: home('tradeAtWork', 4, ['institutions', 'resourceAnalysis', 'economicViability', 'config', '_config', 'economicState', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }), // `_config`: the law's marker, asked with the used-up ground of a mine. layer 4: it reads the resource analysis's gaps (layer 3); and the viability (layer 3, CLOSE-SWEEP S2)
   // BAR6-SCENES (6b): the goods of a scene of goods leaving are on the export list (`goodExported.js`)
-  goodExported: home('goodExported', 2, ['economicState'], { call: 'factsCall' }),
+  goodExported: home('goodExported', 2, ['economicState', 'stress', 'stressors'], { call: 'factsCall' }),
   // TAIL-CLOSE-SRC-2 (the chair's SR2): what the place can keep up (`keep.js :: keepOf`, d7d7f7787), read off the prosperity label
   keep: home('keep', 2, ['economicState']),
   magicDependents: leaf({ layer: 2, module: 'domain/magicReliance.js', exported: 'magicDependents', call: 'record', reads: ['economicState'] }),

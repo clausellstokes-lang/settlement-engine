@@ -4,7 +4,7 @@
     "files": {
       "src/domain/display/stateProse/generalStateProse.js": "3cd3072d3f710a48bdba195378abcda33f50c64e54d3e86472c4e402353003ed",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
-      "src/domain/display/stateProse/economyStateProse.js": "505d6c50cebff414ce0cdcb2c8f9554acac1d1a9580560a33f72329eb80f18eb",
+      "src/domain/display/stateProse/economyStateProse.js": "905f1436bde90c4490b3a417cf1cd40f44ec8625750ce6f9ff60fff727aeca02",
       "src/domain/display/stateProse/defenseStateProse.js": "06b4a479508d2870f12b288803883008ae1ddaadebc059eb6e6070f7a2c80e2a",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -18,12 +18,12 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1898
+    "producerIndexFiles": 1903
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3216,
+    "variants": 3221,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
@@ -37,8 +37,8 @@
     "syntheticTableFields": 178,
     "tiers": {
       "MISSING": 35,
-      "THIN": 615,
-      "COVERED": 246,
+      "THIN": 614,
+      "COVERED": 247,
       "MISSING-AT-TIER": 45
     },
     "tierSilences": 352,
@@ -11216,7 +11216,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 11,
+      "variants": 12,
       "grammars": 1,
       "predicate": [
         {
@@ -11289,13 +11289,15 @@
         "crisis: hunger": 3,
         "food: pressured": 4,
         "food: ≤ importDependent": 1,
-        "food: ≥ secure": 6,
-        "no crisis: hunger": 3,
+        "food: ≥ secure": 7,
+        "no crisis: hunger": 4,
         "no food brought in": 1,
+        "no work held up": 5,
         "stores: < 1": 2,
         "stores: ≥ 1": 3,
         "stores: ≥ 2": 1,
-        "stores: ≥ 3": 2
+        "stores: ≥ 3": 2,
+        "work held up": 1
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -12025,8 +12027,10 @@
         "no crisis: threat": 2,
         "no crisis: under_siege": 1,
         "no crisis: unrest": 2,
+        "no hands idle": 1,
         "no hunger": 1,
         "no place debt": 2,
+        "no work held up": 1,
         "prices steady": 1,
         "prosperity: ≥ comfortable": 1
       },
@@ -12476,7 +12480,8 @@
       "lineDeclares": {
         "grain": 1,
         "hunger": 3,
-        "no hunger": 6
+        "no hunger": 6,
+        "no theft for want": 1
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -14848,7 +14853,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 7,
+      "variants": 8,
       "grammars": 3,
       "predicate": [],
       "branchReads": [],
@@ -14883,14 +14888,17 @@
       },
       "declares": [],
       "lineDeclares": {
-        "crisis: any": 6,
+        "crisis: any": 7,
+        "food surplus": 1,
         "food: = pressured": 1,
-        "food: ≥ secure": 3,
+        "food: ≥ secure": 4,
         "hunger": 1,
-        "need not brought in: any": 1,
+        "need not brought in: any": 2,
+        "no food surplus": 1,
         "no hunger": 1,
         "no lowered by crisis": 2,
         "no need not brought in: any": 1,
+        "no theft for want": 1,
         "no trade at work: building": 1,
         "nothing laid by": 1
       },
@@ -15927,7 +15935,8 @@
         "foodRecord",
         "foodRecord.band",
         "foodRecord.failedSource",
-        "foodRecord.famineCutPct"
+        "foodRecord.famineCutPct",
+        "minor"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -15993,8 +16002,8 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 3,
-      "grammars": 1,
+      "variants": 4,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "foodRecord",
@@ -16005,7 +16014,8 @@
         "foodRecord",
         "foodRecord.band",
         "foodRecord.failedSource",
-        "foodRecord.famineCutPct"
+        "foodRecord.famineCutPct",
+        "minor"
       ],
       "status": "RESOLVED",
       "reason": "",
@@ -16050,7 +16060,9 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 3
+        "colour": 1,
+        "minor source failed": 1,
+        "no minor source failed": 2
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -23407,7 +23419,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 3,
+      "variants": 4,
       "grammars": 1,
       "predicate": [
         {
@@ -23462,11 +23474,13 @@
       },
       "declares": [],
       "lineDeclares": {
-        "crisis: any": 3,
+        "crisis: any": 4,
         "market": 1,
         "no crisis: hunger": 2,
         "no crisis: indebted": 2,
-        "prices steady": 1
+        "no work held up": 2,
+        "prices steady": 1,
+        "work held up": 1
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -24487,7 +24501,7 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 4,
+      "variants": 5,
       "grammars": 1,
       "predicate": [
         {
@@ -24540,9 +24554,11 @@
       },
       "declares": [],
       "lineDeclares": {
-        "crisis: any": 4,
+        "crisis: any": 5,
         "no crisis: hunger": 1,
-        "no crisis: threat": 1
+        "no crisis: threat": 1,
+        "no work held up": 2,
+        "work held up": 1
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -25063,7 +25079,8 @@
         "crisis: any": 4,
         "institution: granary": 1,
         "market": 1,
-        "no crisis: hunger": 3
+        "no crisis: hunger": 3,
+        "no theft for want": 1
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -25130,7 +25147,8 @@
       ],
       "lineDeclares": {
         "crisis: any": 4,
-        "no crisis: hunger": 3
+        "no crisis: hunger": 3,
+        "no theft for want": 1
       },
       "undeclared": 0,
       "crisisScoped": true
@@ -54785,6 +54803,7 @@
         "no crisis: under_siege": 29,
         "no crisis: unrest": 1,
         "no enchanting": 1,
+        "no exported: cloth": 1,
         "no failed: livestock": 5,
         "no iron at hand": 1,
         "no market": 1,
@@ -55075,7 +55094,7 @@
       "name": "INSTITUTION_DESC_VARIANTS",
       "drawKind": "H",
       "drawSite": "assembleInstitutions.js:65 shipFreeDesc + :1004 kernel/proseHash.js pickVariant over [catalogDesc, ...variants]",
-      "lines": 1162,
+      "lines": 1166,
       "declares": [],
       "lineDeclares": {
         "church": 2,
@@ -55084,13 +55103,14 @@
         "crisis: famine": 3,
         "crisis: occupied": 1,
         "crisis: under_siege": 29,
+        "exported: ale": 4,
         "garrison": 6,
         "gate": 4,
         "guild": 25,
         "institution: bank": 6,
         "institution: docks": 6,
         "institution: smith": 6,
-        "institution: tavern": 14,
+        "institution: tavern": 18,
         "magic": 6,
         "market": 23,
         "mercenary": 10,
@@ -55959,7 +55979,7 @@
         "DS-GEN-3 :: scores.magical: WEAK",
         "DS-GEN-3 :: scores.magical: CRITICAL"
       ],
-      "variants": 65,
+      "variants": 66,
       "grammars": 28,
       "blocks": [
         "DS-GEN-3"
@@ -56660,7 +56680,7 @@
         "DS-GEN-3 :: economicViability.viable: true",
         "DS-GEN-3 :: economicViability.viable: false"
       ],
-      "variants": 8,
+      "variants": 9,
       "grammars": 2,
       "blocks": [
         "DS-GEN-3"
@@ -56920,7 +56940,7 @@
         "DS-DEF-12 :: CAPACITY: enough",
         "DS-DEF-12 :: CAPACITY: short"
       ],
-      "variants": 18,
+      "variants": 19,
       "grammars": 3,
       "blocks": [
         "DS-DEF-12"
@@ -64954,11 +64974,11 @@
         ],
         [
           -2,
-          14
+          16
         ],
         [
           -1,
-          39
+          37
         ],
         [
           0,
@@ -64997,7 +65017,7 @@
         "DS-SUP-2",
         "DS-WAR-3"
       ],
-      "readPaths": 1159,
+      "readPaths": 1161,
       "modifierEligibleFactsByTab": [
         [
           "economics",
@@ -69304,7 +69324,7 @@
         "settlement.isolationSupport.capacity"
       ],
       "readingFunction": "isolationSupportPoolKey",
-      "count": "11 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "12 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69762,7 +69782,7 @@
       "subject": "POOR",
       "fields": [],
       "readingFunction": "(unresolved)",
-      "count": "7 variant(s) · 3 grammar(s) · slots {settlement}"
+      "count": "8 variant(s) · 3 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -69903,12 +69923,12 @@
       "count": "3 variant(s) · 1 grammar(s) · slots {good, settlement}"
     },
     {
-      "tier": "THIN",
+      "tier": "COVERED",
       "block": "DS-ECO-9",
       "subject": "ACTIVE FAMINE: the failed source, part of the harvest",
       "fields": [],
       "readingFunction": "famineSourcePoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {good, settlement}"
+      "count": "4 variant(s) · 2 grammar(s) · slots {good, settlement}"
     },
     {
       "tier": "THIN",
@@ -70904,7 +70924,7 @@
         "axis"
       ],
       "readingFunction": "systemsHealthScorePoolKey",
-      "count": "3 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -71064,7 +71084,7 @@
         "readings.viable"
       ],
       "readingFunction": "viabilityPoolKey",
-      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "5 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",

@@ -551,7 +551,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // facts/crisisKind.js is NOT pinned here since 2026-12-22: the seat's passage (seat/changeOfRuler.js, which the store reaches through
   // rulingPower.js and crisisLifecycle.js) reads it, so the first load holds it and it rides engine-core with its readers.
   '/src/domain/facts/defence.js',
-  '/src/domain/facts/factsOf.js',
+  '/src/domain/facts/factsOf.js', '/src/domain/facts/workHeldUp.js', '/src/domain/facts/theftForWant.js', // ROUND 2, wealth: two new leaves of factsOf.js, read by it and by lazy display modules alone, so they ride with it
   '/src/domain/facts/famine.js',
   '/src/domain/facts/guild.js',
   '/src/domain/facts/institutions.js',

@@ -192,7 +192,8 @@ describe('the chair\'s lines of B3 F1: A4, A12, T9, C5 and F0', () => {
       expect(line?.needs, `${slot}.${branch} ${id}`).toEqual(needs);
       // the tenth chair's G45 (8) (CURE-118 (3)): A4's "every household has enough" refuses a printed Pressured, A7's claim; A4
       // ALONE carries that exclusion, exactly; A12, T9, C5 and F0 carry none
-      if (slot === 'food_culture' && branch === 'adequate' && id === 'A4') expect(line?.excludes, `${slot}.${branch} ${id}`).toEqual(['food: = pressured']);
+      // ROUND 2, wealth: nor is it said beside theft of food for want of it, and "not much left over" not beside a surplus
+      if (slot === 'food_culture' && branch === 'adequate' && id === 'A4') expect(line?.excludes, `${slot}.${branch} ${id}`).toEqual(['theft for want', 'food surplus', 'food: = pressured']);
       else expect(line?.excludes, `${slot}.${branch} ${id}`).toBeUndefined();
     }
   });

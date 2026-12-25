@@ -17,7 +17,7 @@ import { tradeStoppedHere } from './chainStateShown.js';
 import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture
 import { upperFirst } from './labelCase.js';
 import { famineOf } from '../facts/famine.js';
-import { storesMonthsOf } from '../facts/storesMonths.js';
+import { storesMonthsOf } from '../facts/storesMonths.js'; import { theftForWantOf } from '../facts/theftForWant.js';
 
 /** F2 SHOWN A3: the food account's unit, printed once in its head (as Income sources prints "%"). */
 export const FOOD_UNIT = 'lbs/day';
@@ -33,8 +33,8 @@ const MAGIC_BANDS = Object.freeze([[GROWN_BANDS[0][0], 'a very small part'], ...
 const OVER_BOUNDS = Object.freeze({ little: 0.1, more: 0.3 });
 /** @type {ReadonlyArray<readonly [number, string]>} */
 const BROUGHT_BANDS = GROWN_BANDS.map(([under, w]) => [under, w === 'about half' ? 'about half the rest' : `${w} of the rest`]);
-/** @param {number} pct @param {boolean} [famine] @param {unknown} [band] @returns {string} */
-const shortWords = (pct, famine = false, band = null) => (pct <= 0 ? 'Between them, nobody goes short.' : band === 'secure' ? (famine ? 'Between them, nearly every household is fed for now.' : 'Between them, nearly every household is fed, and a bad season would leave some of them short.')
+/** @param {number} pct @param {boolean} [famine] @param {unknown} [band] @param {boolean} [thieves] the crime page tells of theft of food for want @returns {string} */
+const shortWords = (pct, famine = false, band = null, thieves = false) => (pct <= 0 ? (thieves ? 'Between them, nearly every household is fed.' : 'Between them, nobody goes short.') : band === 'secure' ? (famine ? 'Between them, nearly every household is fed for now.' : 'Between them, nearly every household is fed, and a bad season would leave some of them short.')
   : pct <= 5 ? (famine ? 'A few households still go short and are hungry.' : 'A few households still go short, and a bad season would leave more of them hungry.')
   : pct <= 15 ? (famine ? 'Some households still go short, and hunger is already here.' : 'Some households still go short, and a bad season would leave more of them hungry.')
   : pct <= 35 ? (famine ? 'Many households go short, and hunger is already here.' : 'Many households go short, and a bad season would bring real hunger.')
@@ -55,7 +55,7 @@ export function foodSentenceOf(s, eco, fb, fbal, foodBar, foodDeficit, foodSurpl
     const over = fb.surplus / Math.max(1, fb.dailyNeed);
     return `${name} grows ${over < OVER_BOUNDS.little ? 'a little more than it eats' : over < OVER_BOUNDS.more ? 'more than it eats' : 'far more than it eats'}${storesHeld(s) ? ', with some to put by against a bad year.' : ', though little of it is kept for a bad year.'}`;
   }
-  const short = shortWords(fbal.deficitPct, famineOf(s).famine || tradeStoppedHere(s), eco?.foodSecurity?.foodRecord?.band);
+  const short = shortWords(fbal.deficitPct, famineOf(s).famine || tradeStoppedHere(s), eco?.foodSecurity?.foodRecord?.band, theftForWantOf(s) === true); // ROUND 2, wealth: not "nobody" beside theft of food for want of it
   if (!(fb.importCoverage > 0) || !carriers) return `No food comes into ${name} by trade.${magic} ${short}`;
   const grown = shareWords(fb.dailyProduction / Math.max(1, fb.dailyNeed), GROWN_BANDS, 'nearly all');
   const brought = shareWords(fb.importCoverage / (fb.rawDeficit || fb.importCoverage), BROUGHT_BANDS, 'nearly all the rest');

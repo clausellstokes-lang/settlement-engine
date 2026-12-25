@@ -14,9 +14,12 @@
 import { CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js';
 export { CLOTH_SHORT_LINE, CLOTH_WORKED_LINE, LOCAL_COAL_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, METAL_SHORT_LINE, METAL_FORGE_IDLE_LINE, TIMBER_PLAIN_LINE, TIMBER_SAWN_LINE, TIMBER_SHORT_LINE, FORGE_HOUSE_WORDS, ordinaryIncomeLineOf };
 
+// ROUND 2, wealth: the lines that say a good is sold away, and their twins, are held beside the one reader that asks the exports of them
+import { GRAIN_SURPLUS_LINE, ALCHEMY_TRADE_LINE, ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, QUARRY_LINE, QUARRY_OWN_LINE, GRAIN_SOLD_HERE_LINE, TIMBER_SOLD_HERE_LINE, soldAwayLine } from '../../domain/display/incomeSoldAway.js';
+export { GRAIN_SURPLUS_LINE, ALCHEMY_TRADE_LINE, ALCHEMIST_SUPPLEMENTS_LINE, REMEDIES_LINE, WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE, FISH_EXPORT_LINE, FISH_LANDED_LINE, QUARRY_LINE, QUARRY_OWN_LINE, GRAIN_SOLD_HERE_LINE, TIMBER_SOLD_HERE_LINE };
+
 /** The grain line that sells a surplus, and its twin for a town whose own fields do not cover what it eats. */
 
-export const GRAIN_SURPLUS_LINE = 'Surplus from local harvest, sold to nearby settlements and passing merchants. How much there is depends on the season.';
 export const GRAIN_OWN_FIELDS_LINE = 'Grain from local fields, all sold here. The settlement eats more than it grows, so none is left to sell elsewhere.';
 
 /** Its twin where the roster holds no forge house (COHERENCE-AGREE-8, REVIEW-AGREE-3 T3). UPKEEP-10 (the row banked at
@@ -30,6 +33,7 @@ export const INCOME_LINE_SIBLINGS = Object.freeze({
   [GRAIN_SURPLUS_LINE]: Object.freeze([
     Object.freeze({ text: GRAIN_SURPLUS_LINE, needs: Object.freeze(['grain']), excludes: Object.freeze(['famine']) }),
     Object.freeze({ text: GRAIN_OWN_FIELDS_LINE, twinOf: GRAIN_SURPLUS_LINE, needs: Object.freeze(['grain']) }),
+    Object.freeze({ text: GRAIN_SOLD_HERE_LINE, twinOf: GRAIN_SURPLUS_LINE, needs: Object.freeze(['grain']) }),
   ]),
   // F13 (REVIEW-AGREE): cure 7's coal line, declared from its birth at last. It says the iron is bought in, so
   // it needs the town's imports; the coal gate is the site's (the agreement arm reads the town's resources).
@@ -50,17 +54,10 @@ export const INCOME_LINE_SIBLINGS = Object.freeze({
 // where no true line is held (the row prints its source and share alone: silence is not a false sentence).
 // BAR4-CORPUS-ECO (REVIEW-BAR-4 C38176, WEAK: one word): "thriving" said of the smallest income share in every one of the 70
 // towns of the census's 720 that print the line (8aef8e7d4): the degree word goes, the trade and its customers stay.
-export const ALCHEMY_TRADE_LINE = 'Reagents, remedies, and healing potions. People come from nearby settlements to buy them.';
-export const ALCHEMIST_SUPPLEMENTS_LINE = 'Herbal remedies and a few potions, made and sold by the local alchemist.';
 export const ALCHEMY_UNDER_SIEGE_LINE = 'Remedies and healing potions, sold only to the people inside while the siege keeps others out.';
-export const REMEDIES_LINE = 'A small trade in remedies and simple preparations, made here.';
 export const REMEDIES_SHORT_LINE = 'Herbs and reagents are running short, so few remedies are made here.';
 export const GRAIN_BOUGHT_LINE = 'Grain bought in farming country, to be sold again or made into other goods here. It earns only while supplies keep coming.';
-export const WOOL_LOCAL_LINE = 'Local flocks give the wool. Weavers and fullers here turn it into cloth that sells across the region.';
-export const WOOL_LOCAL_WORKED_LINE = 'Local flocks provide raw wool, and some of it is worked into cloth here.';
 export const WOOL_BOUGHT_LINE = 'Cloth made here from wool that is bought in sheep country. The work stops when the wool does not come.';
-export const FISH_EXPORT_LINE = 'Catch landed and sold fresh or preserved. Much of the salt fish goes to other settlements in the region.';
-export const FISH_LANDED_LINE = 'Catch landed here and sold fresh or preserved.';
 export const FISH_SOLD_LINE = 'Fish is sold here, fresh or preserved.';
 /** The fish lines' twin where every fishery near the place is fished out and salted fish is bought in (D5; #77). */
 export const FISH_BOUGHT_LINE = 'The fishery here is fished out; the fish sold now is salted and bought in.';
@@ -71,9 +68,7 @@ export const FISH_RITES_LINE = 'The waters here are worked thin; rites keep the 
  * stands (TAIL-DEFECON-3, #07231, X9 29522): goods still pass through the crossroads; no house collects a duty on them. */
 export const ENTREPOT_LINE = 'Duties and warehouse fees on goods passing through the crossroads, and the profit on those sold on.';
 export const ENTREPOT_PLAIN_LINE = 'Goods passing through the crossroads, and what their traders spend while they stop.';
-export const QUARRY_LINE = 'Local quarry provides dressed stone to builders nearby, and the income is steady.';
 /** The quarry line's twin where the place sells no stone (TAIL-DEFECON-3, #18655): the quarry stands, its stone stays. */
-export const QUARRY_OWN_LINE = 'Stone is quarried here for the place\'s own building.';
 export const MASONS_LINE = 'Masons here work stone brought in from elsewhere and are paid for the work alone.';
 /** The tithes line declared on its own text (it names the faith's house), then its constant. */
 const TITHES_RENTS_SET = Object.freeze([
@@ -107,6 +102,7 @@ export const INCOME_STATE_SIBLINGS = Object.freeze({
     Object.freeze({ text: ALCHEMY_TRADE_LINE, excludes: Object.freeze([SIEGE]) }),
     Object.freeze({ text: ALCHEMY_UNDER_SIEGE_LINE, twinOf: ALCHEMY_TRADE_LINE, needs: Object.freeze([SIEGE]) }),
     Object.freeze({ text: REMEDIES_LINE, twinOf: ALCHEMY_TRADE_LINE }),
+    Object.freeze({ text: ALCHEMIST_SUPPLEMENTS_LINE, twinOf: ALCHEMY_TRADE_LINE }), // ROUND 2, wealth: none of it is sold away
     Object.freeze({ text: REMEDIES_SHORT_LINE, twinOf: ALCHEMY_TRADE_LINE }),
   ]),
   [ALCHEMIST_SUPPLEMENTS_LINE]: Object.freeze([Object.freeze({ text: ALCHEMIST_SUPPLEMENTS_LINE })]),
@@ -152,6 +148,7 @@ export const INCOME_STATE_SIBLINGS = Object.freeze({
     Object.freeze({ text: TIMBER_LINE }),
     Object.freeze({ text: TIMBER_MANAGED_LINE, twinOf: TIMBER_LINE }),
     Object.freeze({ text: TIMBER_PLAIN_LINE, twinOf: TIMBER_LINE }),
+    Object.freeze({ text: TIMBER_SOLD_HERE_LINE, twinOf: TIMBER_LINE }),
     Object.freeze({ text: TIMBER_SAWN_LINE, twinOf: TIMBER_LINE }),
     Object.freeze({ text: TIMBER_SHORT_LINE, twinOf: TIMBER_LINE }), // BAR7-ECON: the timber chain impaired
   ]),
@@ -176,6 +173,11 @@ const METAL_CHAINS = Object.freeze(['iron', 'smelting']);
 const IRON_WARES = Object.freeze(['bar_iron', 'iron_ore']);
 const TIMBER_CHAINS = Object.freeze(['timber', 'mountain_timber_harvest']);
 export function trueIncomeDesc(desc, f) {
+  return /** @type {string} */ (soldAwayLine(borneOutDesc(desc, f), f)); // ROUND 2, wealth: a line that says the good is sold away asks the exports
+}
+
+/** @param {string} desc @param {Parameters<typeof trueIncomeDesc>[1]} f @returns {string} */
+function borneOutDesc(desc, f) {
   const has = (/** @type {RegExp} */ re) => f.roster.some((n) => re.test(n));
   const forge = FORGE_HOUSE_WORDS.some((w) => f.roster.some((n) => n.includes(w)));
   // the first ten only: the economy's reconcile pass caps the import list at ten after this (steps/economyReconcilePass.js)

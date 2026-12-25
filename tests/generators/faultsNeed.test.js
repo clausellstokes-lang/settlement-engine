@@ -409,7 +409,7 @@ describe('FAULTS-NEED item 2 (11e.wantBuy): a dependency goal presumes a supply 
 describe('FAULTS-NEED item 4 (12d, as amended): DS-ECO-8 POOR v1 is refused wherever the need list is not empty; its twin v6 there', () => {
   const block = /** @type {any} */ (DOSSIER_STATE_PROSE_ECONOMY)['DS-ECO-8'];
   const vid = (/** @type {number} */ n) => block.pools.POOR.find((/** @type {any} */ v) => v.vid === n);
-  const v1 = vid(1); const v6 = vid(6);
+  const v1 = vid(1); const v6 = vid(6); const v8 = vid(8); // v8, ROUND 2, wealth: v6's twin where the food record has a surplus
   const scoped = block.poolMeta?.POOR?.crisisScoped === true;
   const admits = (/** @type {any} */ v, /** @type {any} */ f) => declarationAdmits(variantFactDeclaration(v), f, { crisisScoped: scoped }).admitted;
   /** the town's own facts, the need atom's answer replaced @param {any} facts @param {Record<string, boolean> | undefined} need */
@@ -419,10 +419,12 @@ describe('FAULTS-NEED item 4 (12d, as amended): DS-ECO-8 POOR v1 is refused wher
     expect(v1.text).toMatch(/^\{settlement\} can pay for the essentials and nothing more\./);
     expect(v1.marks).toEqual(['crisis: any', 'food: ≥ secure', 'no need not brought in: any', 'no lowered by crisis', 'nothing laid by']); // ROUND 1, wealth (2026-12-25): "and nothing more" is said where nothing is laid by, and not of a place a crisis has lowered
     expect(v6.angle).toBe(v1.angle);
-    expect(v6.marks).toEqual(['crisis: any', 'food: ≥ secure', 'need not brought in: any']);
+    expect(v6.marks).toEqual(['crisis: any', 'food: ≥ secure', 'no food surplus', 'need not brought in: any']); // ROUND 2, wealth: "nothing to spare" is not said beside a surplus
+    expect(v8.marks).toEqual(['crisis: any', 'food: ≥ secure', 'food surplus', 'need not brought in: any']);
+    expect(v8.text).toBe('{settlement} feeds itself and has no money to spare. Some of what its work needs does not reach it.');
     expect(/essential/i.test(v6.text), 'v6 says nothing of every essential').toBe(false);
     expect(/essential/i.test(v1.text), 'the anchor: v1 does').toBe(true);
-    expect(block.pools.POOR.map((/** @type {any} */ v) => v.vid)).toEqual([1, 2, 3, 4, 5, 6, 7]); // v7, ROUND 1, wealth: while people go hungry
+    expect(block.pools.POOR.map((/** @type {any} */ v) => v.vid)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]); // v7, ROUND 1, wealth: while people go hungry
   });
   it('the towns: v1 refused and v6 admitted where the list holds a need; the same facts with the list empty, v1 and not v6', () => {
     expectNoSeedFailures(collectSeedFailures(seedsOf('poor'), (seed) => {
@@ -430,10 +432,11 @@ describe('FAULTS-NEED item 4 (12d, as amended): DS-ECO-8 POOR v1 is refused wher
       const facts = factsOf(s);
       expect(needListOf(s).length, `${seed} still holds a need`).toBeGreaterThan(0);
       expect(admits(v1, facts), `${seed}: v1 refused`).toBe(false);
-      expect(admits(v6, facts), `${seed}: v6 admitted`).toBe(true);
+      const said = atomHolds('food surplus', facts) === true ? v8 : v6;
+      expect([v6, v8].filter((v) => admits(v, facts)), `${seed}: v6, or v8 beside a surplus`).toEqual([said]);
       // ROUND 1, wealth (2026-12-25): v1's two new marks are held still, so the need alone is asked
       expect(admits(v1, Object.create(withNeed(facts, none), { loweredByCrisis: { value: false }, nothingLaidBy: { value: true } })), `${seed}: v1 admitted where nothing is needed (the food band holds)`).toBe(true);
-      expect(admits(v6, withNeed(facts, none)), `${seed}: v6 refused there`).toBe(false);
+      expect(admits(said, withNeed(facts, none)), `${seed}: neither is said there`).toBe(false);
     }));
   });
 });

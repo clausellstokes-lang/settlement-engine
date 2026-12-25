@@ -177,13 +177,13 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
   const foodwaysLine = foodwaysLineOf(s ? { ...s, economicState: eco } : { economicState: eco });
   const { fb, food } = foodAccountOf(s, eco);
   const trade = tradeListsAsPrinted({ ...s, economicState: eco }, { audience: offerAudience });
-  const { exports: shownExports, arriving: shownImports, needed: unmetNeeds, local: shownLocal } = trade;
-  const terrainCriticals = [...terrainCriticalsOf(s), ...rawGoodsWonHereToo(shownImports, shownLocal)]; // a good of the ground on both lists: the ground gives too little of it
+  const { exports: shownExports, arriving: shownImports, needed: unmetNeeds, wanted: houseWants, local: shownLocal, won } = trade;
+  const terrainCriticals = [...terrainCriticalsOf(s), ...rawGoodsWonHereToo(shownImports, won)]; // a good of the ground on both lists: the ground gives too little of it
   return {
     eco, food, storesLine, foodwaysLine, terrainCriticals,
     // BY GROUP, THEN A TO Z (the owner's word of 2026-12-12): each roll A to Z by the word it prints.
     shownExports: orderByName(shownExports, (e) => goodNamePrinted(tradePillWord(e, 'exports'))), shownImports: orderByName(shownImports, (imp) => goodNamePrinted(tradePillWord(imp, 'imports'))),
-    unmetNeeds, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(goodNamePrinted(String(p).replace(/_/g, ' '))))),
+    unmetNeeds, houseWants, shownLocal: orderByName(shownLocal, (p) => upperFirst(String(goodNamePrinted(String(p).replace(/_/g, ' '))))),
     exportMarks: tradeMarksOnPage(shownExports),
     shownCriticals: shownCriticalsOf(terrainCriticals, shownImports),
     tradeStopped: tradeStoppedHere(s),
