@@ -8,6 +8,9 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { pricedText } from '../../src/domain/display/priceLines.js';
+import { PEACE_IRON_HOOKS } from '../../src/generators/economy/outlookHookSiblings.js';
+import { pricedTown } from '../helpers/pricedTown.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-20 -> r2r-town-113, r2r-town-17 -> r2r-town-31, r2r-town-49 -> r2r-town-64
 
@@ -49,9 +52,9 @@ const stands = (/** @type {any} */ s, /** @type {RegExp} */ re) => (s.institutio
 const PEACE = /** the hooks are peacetime's, and ride on iron bought in */ (/** @type {any} */ s) => [s.stress || []].flat().every((/** @type {any} */ e) => !/^(wartime|under_siege|occupied)$/.test(e?.type)) && (s.economicState?.primaryImports || []).some((/** @type {string} */ x) => /^iron\b/i.test(x));
 /** what each re-keyed seed must hold for its row to ask anything, asserted first @type {Record<string, [string, (s: any) => boolean]>} */
 const PREMISE = {
-  'r2r-town-2': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
+  'r2r-city-115': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
   'r2r-town-15': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
-  'r2r-town-1': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
+  'r2r-town-188': ['peace, iron bought in, a smith stands', (s) => PEACE(s) && stands(s, /smith/i)],
   'r2r-city-181': ['peace, iron bought in, no smith stands', (s) => PEACE(s) && !stands(s, /smith/i)],
   'r2r-city-8': ['peace, iron bought in, no smith stands', (s) => PEACE(s) && !stands(s, /smith/i)],
 };
@@ -63,10 +66,13 @@ const FALSE = [
   // iron hook prints only where the import list holds iron) r2r-hamlet-35 and r2r-hamlet-30 import only salt and incense, so no
   // iron hook prints there at all. The same two lines are read where they print: r2r-town-20 (the doubled line, iron ore
   // imported) and r2r-town-1 (the rations line, iron imported).
-  ['r2r-town-2', 'The iron merchants have doubled their price this season, and the smiths', 'Iron has doubled in price this season, and tools are being mended with scrap.'], // 20908
+  // RE-AIMED 2026-12-25: a stored line that states a price prints only where the settlement's own prices bear it (b6e5e3277d); else the late carts stand for it.
+  // r2r-town-2 -> r2r-city-115, the lowest where iron costs double; r2r-town-1 -> r2r-town-188, the lowest where the toll's line stands; r2r-city-181 buys iron at a fair
+  // price and reads the late carts, and its own line is read on a made price below (no birth of 1,000 without a smith pays double for iron)
+  ['r2r-city-115', 'The iron merchants have doubled their price this season, and the smiths', 'Iron costs at least double this season, and tools are being mended with scrap.'], // 20908
   ['r2r-town-15', 'The smiths are rationing what they have', 'What iron there is will not last long, and after that no tool gets mended.'], // 22079
-  ['r2r-town-1', 'The smiths blame whoever set it', 'People blame whoever set it, and the tools still need mending.'], // 22080
-  ['r2r-city-181', 'The iron merchants have doubled their price this season, and iron for tools', 'Iron has doubled in price this season, and metal for tools and repairs is hard to come by.'], // the twin, same fault
+  ['r2r-town-188', 'The smiths blame whoever set it', 'People blame whoever set it, and the tools still need mending.'], // 22080
+  ['r2r-city-181', 'The iron merchants have doubled their price this season, and iron for tools', 'The iron carts are three weeks late and the carters will not say why. Broken tools stay broken, and work waits.'], // the twin, same fault
 ];
 
 /** [seed, a true sibling that must still print] */
@@ -84,6 +90,12 @@ describe('TAIL-CRISIS K9/K17: the peacetime iron hooks name no smiths, forge or 
     });
     expectNoSeedFailures(failures, 'each FALSE town prints no false words, and the reworded line in their place');
   }, 300000);
+  it('where no smith stands and iron costs double, the twin of the doubled price says so and names no merchants', () => {
+    const twin = PEACE_IRON_HOOKS[0][1];
+    const said = pricedText(twin, pricedTown(birth('r2r-city-181'), { wares: { bar_iron: 'double' } }));
+    expect(said).toContain('Iron costs at least double this season, and metal for tools and repairs is hard to come by.');
+    expect(said).not.toMatch(/smith|merchant/i); // anchored: the line above reads the same text
+  });
   it('every KEEP sibling still prints', () => {
     const failures = collectSeedFailures(KEEP, ([seed, kept]) => { held(seed, birth(seed)); expect(hooks(birth(seed)), seed).toContain(kept); });
     expectNoSeedFailures(failures, 'every KEEP sibling still prints');
