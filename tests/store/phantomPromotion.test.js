@@ -442,12 +442,16 @@ describe('EM-F2 — one path: the generation action, and no second writer', () =
     const COMPOSER_REL = 'src/components/new/publicProseCompose.js';
     expect(rowBlobWrites(readFileSync(join(ROOT, COMPOSER_REL), 'utf8')),
       'the public prose composer writes no saved row\'s blob').toEqual([]);
+    // The fifth, by the chair's grant of 2026-12-25: the search of the whole site lists a reader's settlements and asks the same
+    // predicate, so that one off the stage is found nowhere. It writes no row.
+    const SEARCH_REL = 'src/lib/siteSearch/siteIndex.js';
+    expect(rowBlobWrites(readFileSync(join(ROOT, SEARCH_REL), 'utf8')), 'the search writes no saved row\'s blob').toEqual([]);
     expect([...importers].sort(),
-      'the phantom discriminant is read in EXACTLY four places: the library shelf, which hides a'
+      'the phantom discriminant is read in EXACTLY five places: the library shelf, which hides a'
       + ' phantom row, the generation lane, which promotes one, the editor\'s mint, which'
-      + ' founds one and rosters the rest, and the public prose composer, which stamps none. A fifth reader is a second opinion about what a'
+      + ' founds one and rosters the rest, the public prose composer, which stamps none, and the site\'s search, which lists none. A sixth reader is a second opinion about what a'
       + ' phantom is; a missing one means a reader was lost')
-      .toEqual([SHELF_REL, LANE_REL, DOOR_REL, COMPOSER_REL].sort());
+      .toEqual([SHELF_REL, LANE_REL, DOOR_REL, COMPOSER_REL, SEARCH_REL].sort());
 
     // ⛔ AND THE THIRD READER IS NOT A SECOND PROMOTION WRITER, which is the claim the two arms
     // below make about the shelf and the lane. It writes a save row of its OWN through the save

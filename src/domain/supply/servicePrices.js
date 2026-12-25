@@ -15,7 +15,7 @@
  */
 import { crisesActOn, crisisActOn } from '../../data/crisisServices.js';
 import { GOODS_NUMBERS as NUM, GOODS_TABLE, SERVICE_MIDDLES } from '../../data/goodsTable.js';
-import { GOOD_SHARE_ELSE, MEAL_OF_ONE, PRICED_AS, SERVICE_GOODS, SERVICE_NEEDS, SERVICE_SHARES } from '../../data/serviceInputs.js';
+import { GOOD_SHARE_ELSE, MEAL_OF_ONE, PRICED_AS, SERVICE_GOODS, SERVICE_NEEDS, SERVICE_NEEDS_STRUCK, SERVICE_SHARES } from '../../data/serviceInputs.js';
 import { housePaysFor, nobodyPaysFor, SERVICE_KINDS, serviceKindOf } from '../../data/serviceKinds.js';
 import { detPow } from '../../kernel/detPow.js';
 import { NO_PRICE } from '../display/priceWords.js';
@@ -83,6 +83,18 @@ function linesOf(name, kind, parts) {
   return (SERVICE_SHARES[kind]?.needs || []).map((good) => wareOfUse(good)).filter((use) => use && parts[use] !== undefined && !(use === 'ale' && parts.bread !== undefined)).map((use) => [...waresOfUse(use || '')]);
 }
 
+/**
+ * What more an entry can't be done without where the maker took a ware off the imports, or what is made of it is lost: its own lines
+ * (data/serviceInputs.js :: SERVICE_NEEDS_STRUCK), and for a good its institution makes, what goes into it of what the institution lacks. A potter without
+ * clay sells no brick, though the place has bricks from elsewhere. None in a birth.
+ * @param {GoodsAccount} account @param {string} name @param {ReadonlyArray<string>} sold the wares the entry is @param {ReadonlyArray<string>} lacks @returns {string[][]}
+ */
+function linesCut({ goods }, name, sold, lacks) {
+  const own = Object.hasOwn(SERVICE_NEEDS_STRUCK, name) ? SERVICE_NEEDS_STRUCK[name].map((line) => line.flatMap((good) => waresOfUse(wareOfUse(good) ?? '')).filter(Boolean)) : [];
+  const into = sold.flatMap((w) => (GOODS_TABLE[w].of || []).map(({ any }) => [...any])).filter((any) => any.some((w) => lacks.includes(w)));
+  return [...own, ...into].filter((line) => line.some((w) => goods[w].cut));
+}
+
 /** The part of what a service asks of a ware that it gets: of food as much as anybody, of the rest what is left to whoever isn't first. @param {GoodsAccount} account @param {string} w */
 const hadOf = ({ goods }, w) => (GOODS_TABLE[w].food ? goods[w].there : goods[w].given ?? goods[w].there);
 
@@ -116,15 +128,15 @@ function partEquipped(account, lines, idle, lacks, parts = {}) {
 /**
  * Whether an entry goes on at an institution that has none of some ware: somebody pays for it, no crisis stops it, and what it can't be done without is
  * here. A good that the institution makes itself is part of the work that has stopped.
- * @param {GoodsAccount} account @param {string} name @param {string} house @param {ReadonlySet<string>} made the wares the institution makes
+ * @param {GoodsAccount} account @param {string} name @param {string} house @param {ReadonlySet<string>} made the wares the institution makes @param {ReadonlyArray<string>} [lacks] the wares it lacks
  */
-export function goesOnWithout(account, name, house, made) {
+export function goesOnWithout(account, name, house, made, lacks = []) {
   const row = serviceKindOf(name, house);
   if (!row || nobodyPaysFor(name, house) || housePaysFor(name, house) || !(cutOff(account.plan) || account.plan.barred?.size)) return false;
   const { kind, entry } = row;
   if (crisesActOn(account.plan.crises, name, house, account.plan.direction).stops) return false;
   const gone = (/** @type {string} */ w) => hadOf(account, w) < NUM.gone;
-  if (linesOf(name, kind, goodsInPrice(kind, entry)).some((line) => line.every(gone))) return false;
+  if ([...linesOf(name, kind, goodsInPrice(kind, entry)), ...linesCut(account, name, kind === 'goods' ? waresSold(entry) : [], lacks)].some((line) => line.every(gone))) return false;
   return kind !== 'goods' || !waresSold(entry).some((w) => made.has(w) || gone(w));
 }
 
@@ -167,6 +179,20 @@ function waresSold({ ware }) {
   return (ware && PRICED_AS[ware]) || (own ? [own] : []);
 }
 
+/**
+ * The reason of a good that is short, by the ware the mark of its institution names, where the maker took a ware off the imports; else as it is.
+ * @param {GoodsAccount} account @param {string | null} why @param {string} ware @param {ReadonlyArray<string>} lacks
+ */
+function asMarked({ goods, plan }, why, ware, lacks) {
+  if (!plan.barred?.size || !lacks.length || !why) return why;
+  const goesInto = (/** @type {string} */ w) => (GOODS_TABLE[w].of || []).flatMap(({ any }) => any);
+  if (why === 'makers') { const lost = goesInto(ware).find((w) => lacks.includes(w) && goods[w].cut); return lost ? `short:${lost}` : why; }
+  if (why !== 'short' && !why.startsWith('short:')) return why;
+  const near = [ware, ...goesInto(ware)];
+  const named = [...near, ...near.flatMap(goesInto)].find((w) => lacks.includes(w));
+  return named ? (named === ware ? 'short' : `short:${named}`) : why;
+}
+
 /** The price of an entry against its usual one. @param {GoodsAccount} account @param {string} name @param {string} house */
 export const servicePriceOf = (account, name, house) => pricedService(account, name, house)?.price ?? null;
 
@@ -183,12 +209,12 @@ export function pricedService(account, name, house, lacks = []) {
   const { plan, goods } = account;
   if (kind === 'goods') {
     const wares = waresSold(entry);
-    const { part, why } = partEquipped(account, linesOf(name, kind, {}), false, lacks);
+    const { part, why } = partEquipped(account, [...linesOf(name, kind, {}), ...linesCut(account, name, wares, lacks)], false, lacks);
     if (why && 1 / part > wares.reduce((most, w) => Math.max(most, goods[w].price), 1)) return { price: Math.min(NUM.dearest, 1 / part), why };
     if (!wares.length) return { price: 1, why: null };
     const price = wares.reduce((sum, w) => sum + goods[w].price, 0) / wares.length;
     const moves = farthest(account, wares, price > 1);
-    return { price, why: whyOfWare(goods[moves]), ware: moves };
+    return { price, why: asMarked(account, whyOfWare(goods[moves]), moves, lacks), ware: moves };
   }
   const act = crisesActOn(plan.crises, name, house, plan.direction);
   if (act.stops) return null;
@@ -202,7 +228,7 @@ export function pricedService(account, name, house, lacks = []) {
   const parts = goodsInPrice(kind, entry);
   let dearer = Object.entries(parts).reduce((sum, [use, part]) => sum + part * (priceOfUse(account, use) - 1), 0);
   if (act.want < act.hands) dearer = Math.min(0, dearer);
-  const equipped = partEquipped(account, linesOf(name, kind, parts), act.want < act.hands, lacks, parts);
+  const equipped = partEquipped(account, [...linesOf(name, kind, parts), ...linesCut(account, name, [], lacks)], act.want < act.hands, lacks, parts);
   const price = Math.min(NUM.dearest, Math.max(NUM.cheapest, act.want / (act.hands * (hands * equipped.part)) * (1 + dearer)));
   const moved = (/** @type {'want' | 'hands'} */ what) => crisisThatMoves(plan, name, house, what, act[what] > 1);
   const pushes = pushesOf([

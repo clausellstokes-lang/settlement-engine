@@ -41,16 +41,22 @@ const put = (names, before, after = '') => {
 const NAMES = [{ name: 'Ben Cole', group: 'NPCs' }, { name: 'Cass', group: 'NPCs' }, { name: 'Old Mill', group: 'Institutions' }, { name: 'Grain', group: 'Trade goods', words: 'grain' }];
 
 test('a rumour of two: the NPC whose name gives way leaves the card and the new one stands there; one named twice is named once', () => {
-  const r = /** @type {any} */ (townRumorsOf(town).find((x) => x.matter === 'debt'));
-  const all = [...rumorFactsOf(town).people].map(([id, n]) => ({ id, name: String(n.name) }));
-  const telling = /** @type {any} */ (tellingOf(town, r.id)).telling;
-  const [a, b] = all.filter((n) => telling.includes(n.name)).sort((x, y) => telling.indexOf(x.name) - telling.indexOf(y.name));
-  const c = /** @type {any} */ (all.find((n) => !telling.includes(n.name)));
-  expect([a.id === b.id, c.id === a.id]).toEqual([false, false]);
-  const now = written(town, r.id, telling.replace(a.name, c.name));
-  expect(rumourNamesOf(now, r.id)?.people).toEqual([c.id, b.id]);
-  expect(tellingOf(now, r.id)?.card).toEqual({ tab: 'NPCs', name: `${c.name}, ${b.name}` });
-  expect(rumourNamesOf(written(town, r.id, telling.replace(a.name, b.name)), r.id)?.people).toEqual([b.id]);
+  // looked for in the field, not pinned to one town by its seed: which NPCs a debt is told of moves with the forge
+  let met = 0;
+  for (const s of field) for (const r of townRumorsOf(s).filter((/** @type {any} */ x) => x.matter === 'debt')) {
+    const all = [...rumorFactsOf(s).people].map(([id, n]) => ({ id, name: String(n.name) }));
+    const telling = /** @type {any} */ (tellingOf(s, r.id)).telling;
+    const [a, b, more] = all.filter((n) => telling.includes(n.name)).sort((x, y) => telling.indexOf(x.name) - telling.indexOf(y.name));
+    if (!b || more) continue;
+    met += 1;
+    const c = /** @type {any} */ (all.find((n) => !telling.includes(n.name)));
+    expect([a.id === b.id, c.id === a.id]).toEqual([false, false]);
+    const now = written(s, r.id, telling.replace(a.name, c.name));
+    expect(rumourNamesOf(now, r.id)?.people).toEqual([c.id, b.id]);
+    expect(tellingOf(now, r.id)?.card).toEqual({ tab: 'NPCs', name: `${c.name}, ${b.name}` });
+    expect(rumourNamesOf(written(s, r.id, telling.replace(a.name, b.name)), r.id)?.people).toEqual([b.id]);
+  }
+  expect(met, 'NOT VACUOUS: the field tells of a debt between two').toBeGreaterThan(0);
 });
 
 test('elsewhere the name goes in where the "#" stands and the words are the maker\'s own; a house or a power too, which is no NPC of the card', () => {
