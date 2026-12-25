@@ -86,7 +86,7 @@ describe('MIRRORED AT THE RIGHT', () => {
   test('the sheet: the column whole, the pin and the box at the right; the box\'s edge mirrored, no hidden form; the sheet centred between equal bands; the box ends short of the corner', () => {
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr-pin \{ justify-self: end; --_bm-floor: 11\.5rem; \}/);
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{\s*right: auto; left: 1px;/);
-    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*max-height: calc\(100vh - max\(var\(--_bm-spot\), var\(--lk-dr-top, 0px\)\) - var\(--_bm-floor\)\);/);
+    expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*max-height: calc\(100vh - max\(var\(--_bm-stay\), var\(--lk-dr-top, var\(--_bm-spot\)\)\) - var\(--_bm-floor\)\);/); // RE-AIMED (the owner's word of 2026-12-25): the box rises to the place it keeps, and its room with it
     // RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit): the hidden form and its ribbon are gone, at the right as at the left
     expect(RAIL_CSS).not.toMatch(/lk-dr__ribbon|\.lk-dr:has\(> details:not\(\[open\]\)\)/); // anchored: the same sheet is found to hold the right-hand rules above
     expect(RAIL_CSS).toMatch(/\.lk-dr-frame--right \.lk-dr \{[^}]*border-image: var\(--wash-box-r\) 0 fill \/ 0 \/ var\(--wash-box-dt\) var\(--wash-box-dr\) var\(--wash-box-db\) 0;/);

@@ -226,6 +226,7 @@ function placeUnderBar(frame, rail) {
     if (list) { list.style.maxHeight = ''; list.style.removeProperty('--lk-sl-fade'); list.removeAttribute('data-more'); }
     return;
   }
+  rail.removeAttribute('data-tight'); rail.removeAttribute('data-scrolls'); // every size below is the box's own, not a low window's
   const rest = column.getBoundingClientRect().top + onPage;
   const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
   const cardTop = card ? card.getBoundingClientRect().top + onPage : 0;
@@ -285,8 +286,23 @@ function placeUnderBar(frame, rail) {
   // not fit under the band (a short window), the one spot's rule lifts it as before
   const least = whole - listH + Math.min(listH, 4.5 * rem);
   frame.style.setProperty('--lk-bm-least', `${least}px`);
-  rail.toggleAttribute('data-scrolls', !rail.querySelector('.lk-sl-list') && whole > (parseFloat(getComputedStyle(rail).maxHeight) || Infinity) + 0.5);
-  holdWholeLines(rail, rem);
+  // A LOW WINDOW (LAST CHECKS 1): where that least height does not fit at the box's spot, the box gives up its spare room first
+  // (`data-tight`, dossierRail.css), so that the actions stay whole and the list scrolls; where a line of the list still does not
+  // fit, the body scrolls whole, list and actions in one scroll, and nothing runs out of the box. The tight form is told by the
+  // room at rest, the least the box has, so that it does not change as the box rises.
+  const room = () => (parseFloat(getComputedStyle(rail).maxHeight) || Infinity) + 0.5;
+  if (listEl) {
+    const risen = frame.hasAttribute('data-risen');
+    frame.removeAttribute('data-risen');
+    rail.toggleAttribute('data-tight', least > room());
+    frame.toggleAttribute('data-risen', risen);
+  }
+  rail.style.maxHeight = 'none';
+  const needs = rail.offsetHeight - (listEl ? Math.max(0, listEl.offsetHeight - 2 * rem) : 0);
+  rail.style.maxHeight = '';
+  rail.toggleAttribute('data-scrolls', needs > room());
+  if (listEl && rail.hasAttribute('data-scrolls')) listEl.removeAttribute('data-more');
+  else holdWholeLines(rail, rem);
 }
 
 /**

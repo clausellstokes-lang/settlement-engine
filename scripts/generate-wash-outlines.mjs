@@ -158,6 +158,12 @@ export const SETTINGS = Object.freeze({
     // 224 and 257 px straight by the paper lane's measure; each takes the n-th deal of its outline's number, the first that
     // reads under 200 (123 and 173 px). Its inward reach keeps its own number; the other two sheets keep theirs.
     dealt: Object.freeze({ forge: 3, commons: 2 }),
+    // A FOOT OF ITS OWN (LAST CHECKS 1): the outline's noise lies from the sheet's head, so the sheet's height, which its words
+    // make, picks the stretch its foot falls on: the fourth sheet's foot read 160 to 276 px by the height alone, and no deal of
+    // eight stayed under 200 at every height. Its foot is measured up from the paper's own foot by the n-th deal of a number of
+    // its own (src/design/paperEdge.js, `foot`), the 6th, which reads 117 px at the most, at every height; its head and sides
+    // keep their number.
+    footOf: Object.freeze({ commons: 6 }),
   }),
   // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2): the four strips of edge, one a side, written into every page's file
   // (`every`) as `--paper-strip-l`, `-r`, `-t` and `-b`, from the one recipe. A page shifts each along its side by its own
@@ -298,7 +304,7 @@ function sheetVars(c, p) {
     const pick = ([a, b]) => Math.round(a + (b - a) * r());
     const bands = { l: p.dl + pick(c.inward.side), r: p.dr + pick(c.inward.side), t: p.dt + pick(c.inward.head), b: p.db + pick(c.inward.foot) };
     const dealt = c.dealt?.[scene] ? `${key}:${c.dealt[scene]}` : key;
-    return `\n  --paper-${scene}: ${paperUrl(paperParams(dealt, bands))};`;
+    return `\n  --paper-${scene}: ${paperUrl({ ...paperParams(dealt, bands), ...(c.footOf?.[scene] ? { foot: paperParams(`${key}:foot:${c.footOf[scene]}`, {}) } : null) })};`;
   }).join('');
 }
 

@@ -8,7 +8,7 @@
  *     holds a depth past the page's end at its end).
  * (2) ON A SHORT WINDOW the box sits just high enough to fit whole between the header's foot (and the foot of any dark bar pinned
  *     under it) and the footer strip's top, rising to the same place; where even that does not fit, its
- *     own list scrolls inside it, its actions stay whole, and the page gains no second scroll bar. Every control of the box is the
+ *     own list scrolls inside it (in a window as low as 360 px the box gives up its spare room for that), its actions stay whole, and the page gains no second scroll bar. Every control of the box is the
  *     topmost element at its own centre.
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`), as
  * e2e/dossier-bookmarks-box.spec.js reaches both faces; what that file proves of the box (outside the sheet, the sheet's width open

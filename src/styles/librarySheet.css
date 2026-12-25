@@ -48,7 +48,10 @@
    width; under it, or where the line has no room for it, that row stands above the pair, far enough from it that two blots never meet. */
 .sg .lib-acts { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-4); }
 .sg .lib-acts__row { display: flex; align-items: center; gap: var(--space-4); }
-.sg .lib-acts__row > .sf-btn { min-width: 72px; }
+.sg .lib-acts__row > .sf-btn, .sg .lib-pair > .sf-btn { min-width: 72px; }
+/* the two of one size by their columns, never by their letters: each as wide as the wider word asks (LAST CHECKS 1; on a tablet
+   "Delete" was as wide as the least width allowed, and with a wider letter wider than "Visit") */
+.sg .lib-pair { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-4); }
 .sg .lib-acts--many { flex-direction: column; align-items: flex-end; }
 @media (max-width: 1100px) { .sg .lib-acts { flex-direction: column; align-items: flex-end; } }
 
@@ -56,9 +59,9 @@
 @media (max-width: 1000px) {
   .sg .lib-table td, .sg .lib-table th { padding-left: 14px; }
   .sg .lib-size > span, .sg .lib-health > span { min-width: 0; }
-  .sg .lib-acts__row { gap: var(--space-3); }
+  .sg .lib-acts__row, .sg .lib-pair { gap: var(--space-3); }
   .sg .lib-acts__row--changes { flex-wrap: wrap; justify-content: flex-end; }
-  .sg .lib-acts__row > .sf-btn { min-width: 62px; }
+  .sg .lib-acts__row > .sf-btn, .sg .lib-pair > .sf-btn { min-width: 62px; }
 }
 
 .sg .lib-flush { margin-left: -9px; } /* a press drawn as words stands with its words on the edge of the lines it belongs to */
@@ -102,5 +105,6 @@
   .sg .lib-words h3 { font-size: 17px; } /* one step under the desk's 18, so that a name of twenty letters keeps its one line beside the picture */
   .sg .lib-acts { flex-flow: row wrap; justify-content: flex-start; margin-top: var(--space-3); }
   .sg .lib-acts__row { display: contents; } /* every press of the line in one row that wraps */
-  .sg .lib-acts__row > .sf-btn { min-width: 76px; }
+  .sg .lib-acts__row > .sf-btn, .sg .lib-pair > .sf-btn { min-width: 76px; }
+  .sg .lib-pair { gap: var(--space-4); }
 }

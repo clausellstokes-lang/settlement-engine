@@ -195,6 +195,20 @@ for (const canon of [true, false]) {
   });
 }
 
+// ONE SIZE WHATEVER THE LETTERS (LAST CHECKS 1): on a tablet "Delete" is as wide as its own letters ask, a hair past the least width;
+// where a machine draws them wider, it was wider than "Visit". The letters are set wider here, so the case reads the same anywhere.
+test('with wider letters too "Visit" and "Delete" are of one size, at every width', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await seat(page, many(true), CAMPAIGNS);
+  await page.addStyleTag({ content: '.lib-table .sf-btn { letter-spacing: 0.6px !important; }' });
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 1000 });
+    const { pairs } = await page.evaluate(readLines);
+    expect(pairs.length, `${width}: positive control: the pairs`).toBe(4);
+    for (const pair of pairs) expect([pair.same, pair.row], `${width}: ${pair.name}`).toEqual([true, true]);
+  }
+});
+
 test('the picture: the maker\'s own where there is one, else the painting of the size; in its place before it has come, never broken', async ({ page }) => {
   // a red square of 4 by 4 stands for the maker's picture; the other settlement's cannot be loaded
   const red = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGM4IScHRwzEcQCxYxBBO0tjggAAAABJRU5ErkJggg==', 'base64');

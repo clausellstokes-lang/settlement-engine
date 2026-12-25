@@ -342,8 +342,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           {changes.length > 0 && <div className="lib-acts__row lib-acts__row--changes">{changes}</div>}
           <div className="lib-acts__row">
             {!tight && editPress}
-            {active && <Button variant="secondary" size="sm" onClick={(e) => { if (e.detail > 1) return; usedTool('library', 'visit'); onView(s); }} aria-label={`Visit ${s.name}`}>Visit</Button>}
-            {deletePress}
+            <span className="lib-pair">
+              {active && <Button variant="secondary" size="sm" onClick={(e) => { if (e.detail > 1) return; usedTool('library', 'visit'); onView(s); }} aria-label={`Visit ${s.name}`}>Visit</Button>}
+              {deletePress}
+            </span>
           </div>
         </>
       )}

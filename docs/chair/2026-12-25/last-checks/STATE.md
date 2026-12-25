@@ -3,22 +3,50 @@
 Branch: lane/last-checks-2026-12-25. Start commit: e604dbd528. No pull request, by the order.
 
 ## Stands
-Nothing yet: the order is read, the dependencies are installed.
+1. LOW WINDOW. The saved page's bookmark at 1440 by 360 is whole in its box. Where the box with three lines of its list does not fit
+   at its spot, it gives up its spare room (`data-tight`); where a line of the list still does not fit (about 340 px high and less), list
+   and actions scroll in one scroll and nothing runs out. src/components/organic/DossierRail.jsx, dossierRail.css.
+   e2e/bookmarks-one-spot.spec.js: case 3 (the Power tab's long list) had its first turn and is green.
+2. e2e/top-picture.spec.js: nine turns, the bar as it was; the Gallery case run with the server on 5174. All seven green.
+3. e2e/dossier-bookmarks-box.spec.js: nine of nine green as it stood. It reads the box's place nowhere, so no rule moved; its head
+   comment says where that place is held. Two pins of the sheet's text (tests/ui/dossierBookmarks.test.jsx, dossierBookmarksSide.test.jsx)
+   were red since d39f2321bb and are set to the new place.
+4. and 5. NEW e2e/pulled-page-keeps-its-places.spec.js: a pull at the top with a resize and an animationend in its middle, on a made
+   draft, on "Change settlement" (the right column) and on the Gallery's page of a shared settlement, in four windows; afterwards all
+   stands where it stood, at the top and further down, 48 px under the header. With the pull left out of the reading (the old fault) it
+   is red in every window.
+7. "Export dossier  At launch" on the left edge of "Save to Library" at 1280, 1366, 1440, 1536 and 1920, with the words and without
+   them. Its wrapper centred a line wider than its room. Where the words do not fit beside it they stand under it, the rule of the
+   house's action line. src/components/generate/ExportDraftButton.jsx; the case is in the new file above.
+8. "Visit" and "Delete" of one size by their columns, no longer by their letters: "Delete" was 62.03 px against a least width of 62, so
+   a machine with wider letters read them unlike. src/styles/librarySheet.css, SettlementCard.jsx; a case with wider letters.
+9. THE FOURTH SHEET'S FOOT. The outline's noise lies from the sheet's head, so the sheet's height picked the stretch its foot fell on (160 to
+   276 px by the height alone; the height itself was 544 and 555 px in two runs here). The foot is drawn by itself now, measured from
+   the paper's own foot, the 6th deal: 116, 93 and 104 px at every height and width read. Its head and sides are as they were; the three other
+   outlines are the same to the byte. src/design/paperEdge.js, scripts/generate-wash-outlines.mjs, src/styles/wash/wash-home.css.
 
-## Next, in this order
-1. Low window (360 px): the saved page's bookmark 13 px too tall for its box; then case 3 of e2e/bookmarks-one-spot.spec.js.
-2. e2e/top-picture.spec.js: nine turns; the Gallery case on port 5174.
-3. e2e/dossier-bookmarks-box.spec.js run and set to the new place.
-4. A case: resize and animationend in the middle of a pull.
-5. The Gallery's page of a shared settlement: pull, bookmark, right column.
-6. scripts/.observed-shape-readers-baseline.json by its own door, if moved.
-7. "Export dossier  At launch" on the left edge of the other lines.
-8. The Library at 601 px: "Visit" and "Delete" one size.
-9. The home page's fourth sheet, its foot.
-10. The two sentences for docs/BRAND_AND_STYLE.md, here.
+## Next
+6. scripts/.observed-shape-readers-baseline.json by its own door. The looks at all four windows. The type gates by the push.
+
+## 10. FOR docs/BRAND_AND_STYLE.md (another builder's)
+- THE PULL AT THE TOP: At the top of a page that stands on the painting, a pull (the wheel, or a finger) slides the page's sheet down
+  ever faster until it has left the window and the picture stands whole and clear, and on letting go the sheet glides back within a
+  second; the header and the footer stand still, and with reduced motion nothing moves.
+- THE BOOKMARK'S PLACE: The dossier's bookmark opens on the search line's line, rises with the first scroll and stops 48 px under the
+  header, never flush with the arrow, and stays there to the page's end; the right column of a page that changes a settlement stops at the
+  same height.
 
 ## Red, and why
-Nothing run yet.
+- Old, the same over the start commit: 16 tests of 147 neighbouring files, among them tests/lint/writerReach.walker (its register),
+  tests/copy/wordsBuildC.pins, tests/lint/oneList.walker, tests/ui/libraryLivingSurface.
+- supabase/functions/_shared/engineBundle.js is older than the function that imports it, so the browser tests' engine server does not start
+  from a fresh checkout. Here it was built locally (npm run build:edge-shared) to start the server, and the built files put back; none
+  of them is in this branch.
 
 ## How to run the proof again
-npx playwright test e2e/<file> --project=chromium --trace off, one file at a time.
+npm run build:edge-shared (put the files back afterwards), then one file at a time:
+npx playwright test e2e/<file> --project=chromium --trace off, for bookmarks-one-spot, pulled-page-keeps-its-places, top-picture,
+dossier-bookmarks-box, library-lines and paper-edge-straightness.
+npx vitest run tests/ui/dossierBookmarks.test.jsx tests/ui/dossierBookmarksSide.test.jsx tests/ui/dossierRailLive.test.jsx
+tests/build/paperEdge.test.js tests/lib/topPicture.test.js tests/components/exportDraftButton.test.jsx
+tests/components/draftActionsInTheBox.test.jsx tests/components/exportLaunchTeaser.test.jsx

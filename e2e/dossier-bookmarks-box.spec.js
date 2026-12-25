@@ -11,6 +11,8 @@
  *     the top of a page and no longer at its end, src/lib/topPicture.js; it faded there before);
  * (6) FOLDED (BOX FOLDS 1, in place of the ribbon, which is gone): each part its one line under the kit's down mark, the box still
  *     outside the sheet, painted, and as short as its lines; open, the down mark (the chair's correction of 18:41 UTC).
+ * THE BOX'S HEIGHT ON THE PAGE is not held here: since the owner's word of 2026-12-25 it rises with the first scroll and stays 48 px
+ * under the header (e2e/bookmarks-one-spot.spec.js); this file's own rules hold at that place unchanged (read again that day).
  * RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit): "Hide", the ribbon and the key `sf:dossier:rail` are gone.
  * The real app through the repository's own browser seam, as e2e/dossier-bookmarks.spec.js reaches the maker's page.
  */

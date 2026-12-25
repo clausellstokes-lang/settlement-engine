@@ -105,6 +105,7 @@
       position: sticky; top: calc(var(--_bm-rest) - var(--_bm-spot) + var(--_bm-stay)); z-index: 2;
     }
     .lk-dr[data-scrolls] > .lk-dr__body { overflow-y: auto; }
+    .lk-dr[data-scrolls] > .lk-dr__body > .lk-sl-list { flex: none; overflow: visible; }
     .lk-dr {
       display: flex; flex-direction: column; position: absolute; top: calc(var(--_bm-spot) - var(--_bm-rest)); right: 1px; width: var(--lk-bm-w, var(--lk-bm-box)); box-sizing: border-box;
       max-height: calc(100vh - var(--_bm-floor) - var(--_bm-spot)); padding: 0 var(--lk-sl-gutter) 0.25rem;
@@ -139,6 +140,12 @@
     .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
     .lk-dr__actions > .lk-dr__head > summary { min-height: 1.5rem; margin: 0 0 0.25rem; }
     .lk-dr__actions:has(> .lk-dr__head:not([open])) { padding-bottom: 0; }
+    /* A LOW WINDOW (LAST CHECKS 1): where the box, its list at three lines, does not fit at its spot, it gives up its spare room (the
+       part says so, `data-tight`), and the actions stand whole under a list that scrolls. */
+    .lk-dr[data-tight] { --lk-dr-pad: 0.25rem; padding-bottom: 0; }
+    .lk-dr[data-tight] > .lk-dr__head > summary { min-height: 1.75rem; }
+    .lk-dr[data-tight] .lk-dr__actions { padding-bottom: 0.25rem; }
+    .lk-dr[data-tight] .lk-dr__actions > .lk-dr__head > summary { margin-bottom: 0; }
 
     /* AT THE PAGE'S END THE BOX STAYS (the owner's order of 2026-12-23, in place of T-26 point 2 (e)'s fade over the last 9rem of
        scroll): the picture is seen at the top of a page now, and there the box goes with its dossier (lib/topPicture.js). */

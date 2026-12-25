@@ -87,9 +87,10 @@ test('the desk: a pull at the top takes the sheet out of the window and shows th
 
 test('the desk: from the last turn of the wheel to rest is under a second, by the page\'s own clock', async ({ browser }) => {
   const { ctx, page } = await open(browser, DESK, '/terms');
+  // nine turns: the pull grows ever faster (the owner's order of 2026-12-25), and six of them move the sheet 63 px
   const took = await page.evaluate(() => new Promise((done) => {
     const m = document.querySelector('main#main-content');
-    for (let i = 0; i < 6; i += 1) m.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));
+    for (let i = 0; i < 9; i += 1) m.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));
     const t0 = performance.now(); let moved = 0;
     const step = () => { moved = Math.max(moved, parseFloat((m.style.translate || '0 0').split(' ')[1]) || 0); if (moved > 0 && !m.style.translate) done({ ms: performance.now() - t0, moved }); else requestAnimationFrame(step); };
     requestAnimationFrame(step);

@@ -218,14 +218,17 @@ test('two Compendium pages (one kind, one outline before each page took its numb
   expect(differ, 'the two left sides part by more than 2 px along a quarter of their first 400 rows').toBeGreaterThan(100);
 });
 
-// THE THREE PAPERS THAT STILL READ STRAIGHT (PAPER 8, (5); the twenty-third chair's Z-34 point 8, ordered again by the
+// THE THREE PAPERS THAT READ STRAIGHT (PAPER 8, (5); the twenty-third chair's Z-34 point 8, ordered again by the
 // twenty-fourth chair on 2026-12-19): by the last contact sheet's inker (PAPER 7, (4)) the landing's first and fourth sheets
 // read 224 and 257 px at their foot and the Guide's page sheet 234 px at its head, on merge 19 and on the lane's tip. Each is
 // read here as that inker reads it: the one paper's layer alone, black on white, at 1,440; per side the contour at 15, 50 and
 // 85 per cent strength from outside, the corners' 12 per cent of the paper's own box left out; every side in the window read.
 const THREE = [
   { name: 'the landing\'s first sheet', path: '/home', sel: '.sf-home-sheet', nth: 0, h: 1200, sides: ['head', 'foot', 'left', 'right'] },
-  { name: 'the landing\'s fourth sheet', path: '/home', sel: '.sf-home-sheet', nth: 3, h: 1200, sides: ['head', 'foot', 'left', 'right'] },
+  { name: 'the landing\'s fourth sheet, as tall as its words', path: '/home', sel: '.sf-home-sheet', nth: 3, h: 1200, sides: ['head', 'foot', 'left', 'right'] },
+  // THE SAME SHEET AT OTHER HEIGHTS (LAST CHECKS 1): its words make its height, and by the height alone its foot read 160 to 276 px;
+  // its foot is measured from the paper's own foot since, so it reads alike at each
+  ...[480, 570, 620].map((tall) => ({ name: `the landing\'s fourth sheet, ${tall} px tall`, path: '/home', sel: '.sf-home-sheet', nth: 3, h: 1200, sides: ['foot'], tall })),
   // the Guide's sheet runs past a 2,000 px window, its foot below it and its sides' fade past its edges: its head is read
   { name: 'the Guide\'s page sheet', path: '/about/guide', sel: 'main#main-content .sg:not(.sg .sg)', nth: 0, h: 2000, sides: ['head'] },
 ];
@@ -239,6 +242,7 @@ for (const P of THREE) {
     await page.goto(P.path, { waitUntil: 'load', timeout: 45_000 });
     await settle(page);
     await page.waitForFunction(([sel, n]) => document.querySelectorAll(sel).length > n, [P.sel, P.nth], { timeout: 30_000 }).catch(() => {});
+    if (P.tall) await page.addStyleTag({ content: `#commons .sf-home-sheet { height: ${P.tall}px !important; overflow: visible; }` });
     const found = await page.evaluate(([sel, n]) => {
       const e = document.querySelectorAll(sel)[n];
       if (!e) return false;
