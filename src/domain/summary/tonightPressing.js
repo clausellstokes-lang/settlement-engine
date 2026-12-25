@@ -32,6 +32,7 @@ import { TENSION_NAMES, tensionNameOf } from '../display/historyKindNames.js';
 import { churchLineShown, houseNameShownIn } from '../display/churchLinesElsewhere.js';
 import { thorpePrinted } from '../display/thorpePrinted.js';
 import { withStop } from '../display/townText.js';
+import { powerKindOf } from '../facts/powerKind.js';
 import { isCriminalSeat } from '../crimeSignal.js';
 import { CRISIS_NOUN } from '../crisis/crisisNoun.js';
 import { houseInProse } from '../crisis/crisisHooks.js';
@@ -122,21 +123,27 @@ export function tensionsShownOf(settlement) {
       text: thorpePrinted(clean(tensionDescriptionShown(settlement, t))),
       sides: listOf(row.factions).map(clean).filter(Boolean).map((side) => thorpePrinted(side)),
     };
-  }).filter((t) => t.text);
+  }).filter((t) => t.text || t.sides.length);
 }
 
-/** The words of the force that keeps order, by the side that names it: the office or the house must bear them. @type {Readonly<Record<string, RegExp>>} */
-const FORCE_WORDS = Object.freeze({ 'The garrison': /\bgarrison\b/i, 'The watch': /\bwatch\b/i, 'The militia': /\bmilitia\b/i });
+/** The force that keeps order, by the side that names it. @type {Readonly<Record<string, string>>} */
+const FORCES = Object.freeze({ 'The garrison': 'garrison', 'The watch': 'watch', 'The militia': 'militia' });
+/** Is this person of that force: found in its house, or its officer by their office ("the watch captain"; never "the watch-maker")? @param {Person} npc @param {string} force @returns {boolean} */
+const isOfForce = (npc, force) => new RegExp(`\\b${force}s?\\b(?!-)`, 'i').test(cardInstitutionOf(npc)?.name || '')
+  || [npc.title, npc.role].some((office) => new RegExp(`\\b${force}\\s+(captain|commander|sergeant|marshal|warden|lieutenant|officer|master)\\b|\\bof the ${force}\\b`, 'i').test(clean(office)));
 
-/** The people a side stands for where no power of its kind is on the roster. @type {Readonly<Record<string, (npc: Person) => boolean>>} */
-const PEOPLE_OF_NO_POWER = Object.freeze({ 'criminal power': isCriminalSeat });
+/**
+ * The people a side stands for where no power of its kind is on the roster: only one whose card is held whole, with its office
+ * or house and its own secret. The mark alone names nobody.
+ * @type {Readonly<Record<string, (npc: Person) => boolean>>} */
+const PEOPLE_OF_NO_POWER = Object.freeze({ 'criminal power': (npc) => isCriminalSeat(npc) && !!(clean(npc.title) || clean(npc.role) || cardInstitutionOf(npc)) && !!clean(typeof npc.secret === 'object' ? npc.secret?.what : npc.secret) });
 
 /** The one power of a kind the settlement holds, or null (none, two or more: nobody is named). @param {unknown} settlement @param {string} means @returns {Record<string, unknown> | null} */
 function solePowerOf(settlement, means) {
   const powers = powersOf(settlement);
   if (means === 'ruler') return powers.find((p) => p.isGoverning === true) || null;
   /** @param {Record<string, unknown>} p @returns {boolean} */
-  const craft = (p) => bornNameOf(powerNameOf(p)) === 'Craft Guilds';
+  const craft = (p) => powerKindOf(p)?.craftPower ?? bornNameOf(powerNameOf(p)) === 'Craft Guilds'; // a power the maker renamed keeps its kind
   /** @type {Record<string, (p: Record<string, unknown>) => boolean>} */
   const KIND = {
     'craft power': craft,
@@ -147,6 +154,16 @@ function solePowerOf(settlement, means) {
   };
   const hits = KIND[means] ? powers.filter(KIND[means]) : [];
   return hits.length === 1 ? hits[0] : null;
+}
+
+/**
+ * The table's row for a side; a side that holds a renamed power's new name is read by its former one, as the table wrote it.
+ * @param {unknown} settlement @param {string} side
+ */
+function meaningOf(settlement, side) {
+  const born = powersOf(settlement).flatMap((p) => listOf(p.formerNames).map((was) => side.replace(powerNameOf(p), String(was))));
+  const words = [side, ...born].find((s) => Object.hasOwn(TENSION_SIDE_MEANINGS, s));
+  return words === undefined ? null : TENSION_SIDE_MEANINGS[words];
 }
 
 /**
@@ -162,7 +179,7 @@ export function sidePeopleOf(settlement, people) {
     const it = tensionInSentence(tension.type);
     for (const side of listOf(tension.factions).map(clean).filter(Boolean)) {
       const own = powersOf(settlement).find((p) => powerNameOf(p) === side);
-      const row = Object.hasOwn(TENSION_SIDE_MEANINGS, side) ? TENSION_SIDE_MEANINGS[side] : null;
+      const row = meaningOf(settlement, side);
       const power = own || (row && (row.named || row.standsFor) ? solePowerOf(settlement, row.means) : null);
       if (power) {
         const name = powerNameOf(power);
@@ -171,10 +188,10 @@ export function sidePeopleOf(settlement, people) {
         if (first) out.push({ row: first, reason: reasonOf(rankIn(first.npc, name) === 1 ? 'leads' : 'belongs', { x: powerNameWithArticle(name), it }), power: powerAnchorOf(settlement, power, it) });
         continue;
       }
-      const force = FORCE_WORDS[side];
+      const force = Object.hasOwn(FORCES, side) ? FORCES[side] : '';
       const theirs = row?.standsFor && Object.hasOwn(PEOPLE_OF_NO_POWER, row.means) ? PEOPLE_OF_NO_POWER[row.means] : null;
       const first = theirs ? people.find((p) => theirs(p.npc))
-        : force ? people.find((p) => [p.npc.title, p.npc.role, cardInstitutionOf(p.npc)?.name].some((v) => force.test(String(v ?? '')))) : undefined;
+        : force ? people.find((p) => isOfForce(p.npc, force)) : undefined;
       if (first) out.push({ row: first, reason: reasonOf('stands', { x: side.replace(/^The /, 'the '), it }), power: null });
     }
   }
@@ -212,32 +229,43 @@ const wholeName = (name) => new RegExp(`(?<![\\p{L}\\p{N}])${plain(name).replace
 
 /**
  * The form by which these words name this, '' where they do not. Whole and in its own letters; a longer name of the
- * settlement's that holds this one is taken out first, so the short name is never read inside it.
+ * settlement's that holds this one is taken out first, so the short name is never read inside it. NOTHING IS GUESSED of a name
+ * that is a common word too: one word at the head of a sentence, whose capital proves nothing ("Hope is all they have"), a word
+ * after "a" or "the" ("a Rose") and one before another capital ("Rose Hill") are no name of theirs.
  * @param {string} text @param {Anchor} anchor @param {ReadonlyArray<string>} names every person's and power's name
+ * @param {boolean} [headCounts] true where the sentence is one that opens on people's names (the pressure sentence)
  * @returns {string}
  */
-export function namedIn(text, anchor, names) {
+export function namedIn(text, anchor, names, headCounts = false) {
   if (!text) return '';
   return anchor.forms.find((form) => {
     let said = plain(text);
     for (const longer of names) if (longer.length > form.length && longer.includes(form) && !anchor.forms.includes(longer)) said = said.replace(wholeName(longer), ' ');
-    return wholeName(form).test(said);
+    return [...said.matchAll(wholeName(form))].some((hit) => {
+      const before = said.slice(0, hit.index);
+      if (/^\s+\p{Lu}/u.test(said.slice(hit.index + hit[0].length))) return false;
+      if (anchor.kind === 'person' && /(?<![\p{L}\p{N}])(?:an?|the)\s+$/iu.test(before)) return false;
+      return headCounts || /\s|^\P{Lu}/u.test(form) || !/(?:^|[.!?:]\s+)$/.test(before);
+    });
   }) || '';
 }
+
+/** The mark these words are written with: a name in the reason takes the apostrophe of the line under it. @param {string} text @param {string} name @returns {string} */
+const asWritten = (text, name) => (text.includes('\u2019') ? name : plain(name));
 
 /** What the reason says of an anchor: a person and a house by their name; a power as these words call it, so the reason and the words agree ("the Noble Governorship" of a want about the seat). @param {string} text @param {Anchor} anchor @param {string} form @returns {string} */
 const saidOf = (text, anchor, form) => (anchor.kind !== 'power' ? anchor.said : /^the /i.test(form) || !wholeName(`the ${form}`).test(plain(text)) ? form : `the ${form}`);
 
-/** @param {unknown} settlement @param {PersonRow[]} people @returns {string[]} every person's and power's name */
-const namesOf = (settlement, people) => [...people.map((p) => clean(p.npc.name)), ...powersOf(settlement).map((p) => clean(powerNameOf(p)))].filter(Boolean).map(plain);
+/** @param {unknown} settlement @returns {string[]} every person's and power's name, whoever may stand on the page */
+const namesOf = (settlement) => [...listOf(recordOf(settlement).npcs).map((n) => clean(recordOf(n).name)), ...powersOf(settlement).map((p) => clean(powerNameOf(p)))].filter(Boolean).map(plain);
 
 /**
  * Whoever the pressure sentence names, the strongest first. @param {unknown} settlement @param {PersonRow[]} people @returns {PersonRow[]}
  */
 export function namedPeopleOf(settlement, people) {
   const said = clean(recordOf(settlement).pressureSentence);
-  const names = namesOf(settlement, people);
-  return people.filter((row) => namedIn(said, { kind: 'person', forms: [clean(row.npc.name)], said: '' }, names));
+  const names = namesOf(settlement);
+  return people.filter((row) => namedIn(said, { kind: 'person', forms: [clean(row.npc.name)], said: '' }, names, true));
 }
 
 /** @typedef {'want' | 'secret' | 'life' | 'tie' | 'hook'} TieKind */
@@ -259,7 +287,7 @@ export function tiedPeopleOf(settlement, people, pressing, wordsOf) {
   const held = new Set(pressing.map((p) => p.row.npc));
   const near = pressing.flatMap((p) => personAnchorsOf(settlement, p.row));
   const far = pressing.flatMap((p) => (p.power ? [p.power] : []));
-  const names = namesOf(settlement, people);
+  const names = namesOf(settlement);
   const ties = listOf(recordOf(settlement).relationships).map(recordOf);
   /** @type {Array<TiedPerson & { at: number }>} */
   const out = [];
@@ -283,10 +311,10 @@ export function tiedPeopleOf(settlement, people, pressing, wordsOf) {
  * @param {Person} npc @param {TieKind} kind @param {Anchor} anchor @param {string} holding the record's words that hold the tie @param {ReadonlyArray<string>} names @returns {string}
  */
 function tieReasonOf(npc, kind, anchor, holding, names) {
-  if (kind === 'tie') return namedIn(holding, anchor, names) ? withStop(holding) : reasonOf('tie', { x: anchor.said });
+  if (kind === 'tie') return namedIn(holding, anchor, names, true) ? withStop(holding) : reasonOf('tie', { x: anchor.said });
   const own = anchor.name && (kind === 'want' || kind === 'life') ? rankIn(npc, anchor.name) : undefined;
   if (own !== undefined) return reasonOf(own === 1 ? 'leads' : 'belongs', { x: anchor.said, it: anchor.it });
-  return reasonOf(kind, { x: saidOf(holding, anchor, namedIn(holding, anchor, names)) });
+  return reasonOf(kind, { x: asWritten(holding, saidOf(holding, anchor, namedIn(holding, anchor, names))) });
 }
 
 /**

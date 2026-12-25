@@ -54,11 +54,12 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
       ) : null}
 
       {urgent ? (
-        <View style={{ marginBottom: space.sm }} wrap={false}>
+        <View style={{ marginBottom: space.sm }}>
           <Eyebrow color={palette.bad}>{urgent.head}</Eyebrow>
           {urgent.tensions.map((t) => (
-            <View key={`${t.name}|${t.text}`} style={{ marginBottom: 4 }}>
-              <Text style={{ ...lead, fontSize: pt['9'] }}>{t.name ? `${t.name}: ${t.text}` : t.text}</Text>
+            // a tension and its sides are never cut; many of them may run on to the next page
+            <View key={`${t.name}|${t.text}`} style={{ marginBottom: 4 }} wrap={false}>
+              <Text style={{ ...lead, fontSize: pt['9'] }}>{[t.name, t.text].filter(Boolean).join(': ')}</Text>
               {t.sides.length ? <Text style={small}>{`${TONIGHT_COPY.sides}: ${t.sides.join(' · ')}`}</Text> : null}
             </View>
           ))}
@@ -131,10 +132,10 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
       {/* The two facts print once, on this sheet: the crisis page drops its copy (B4). */}
       <CrisisSections settlement={settlement} narrated={vm?.narrativeMode ? vm.active : null} printedFacts={sheet.facts} />
 
-      {/* the rule and the notes field stand whole on one page */}
+      {/* the rule and the notes field stand whole on one page; more crises, fewer lines of notes */}
       <View wrap={false}>
         <GoldRule />
-        <NotesField name="tonight.scratch" lines={crisis && crisis.head === TONIGHT_COPY.crises ? 4 : 6} label="Notes for tonight" />
+        <NotesField name="tonight.scratch" lines={[6, 6, 4][sheet.crisis?.count ?? 0] ?? 2} label="Notes for tonight" />
       </View>
     </PageChrome>
   );

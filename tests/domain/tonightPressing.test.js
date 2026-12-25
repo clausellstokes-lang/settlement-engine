@@ -55,7 +55,7 @@ describe('T1: what is urgent', () => {
 
 describe('T2: the people of what presses', () => {
   const captain = person('c', 'Five Movement', { role: 'Watch captain', goal: { short: 'Get enough on Ten Lizard to hold them' }, structuralPosition: null });
-  const boss = person('b', 'Ten Lizard', { role: 'Gang boss', category: 'criminal', power: 6 });
+  const boss = person('b', 'Ten Lizard', { role: 'Gang boss', category: 'criminal', power: 6, secret: { what: 'Owes the harbour a favour' } }); // a card held whole: the mark alone names nobody
   const commander = person('m', 'Thirteen Reed', { role: 'Garrison commander', category: 'military', memberships: member('Military') });
 
   test('the first person of the power a side names; the criminal network is the criminals; a crowd names nobody', () => {
@@ -105,8 +105,43 @@ describe('T2: the people of what presses', () => {
   });
 
   test('a house that only says the office again is not printed', () => {
-    const { people } = composeTonightSheet(town([person('b', 'Ten Lizard', { role: 'the brewer', category: 'criminal', institution: { kind: 'house', key: 'Brewer' } })]), OWNER);
+    const { people } = composeTonightSheet(town([person('b', 'Ten Lizard', { role: 'the brewer', category: 'criminal', secret: { what: 'Waters the beer' }, institution: { kind: 'house', key: 'Brewer' } })]), OWNER);
     expect([people[0].role, people[0].house]).toEqual(['the brewer', undefined]);
+  });
+
+  test('nobody dead, exiled, jailed or removed is there to be voiced; a missing one may walk back in', () => {
+    const at = (status) => names(composeTonightSheet(town([{ ...commander, status }, captain]), OWNER)).includes('Thirteen Reed');
+    expect(['dead', 'exiled', 'jailed', 'removed', 'missing', 'active', undefined].map(at)).toEqual([false, false, false, false, true, true, true]);
+  });
+
+  test('a power the maker renamed keeps its people, and the side that holds its new name is read by its old one', () => {
+    const s = town([person('g', 'Ten Reed', { memberships: member('Copper Hand') })], {
+      powerStructure: { factions: [{ faction: 'Copper Hand', formerNames: ['Artisans'], kind: { families: false, craftPower: true }, category: 'economy', power: 5 }, { faction: 'Traders', formerNames: ['Merchants'], category: 'economy', power: 4 }] },
+      history: { currentTensions: [{ type: 'guild_conflict', description: 'A quarrel.', factions: ['Guild members'] }, { type: 'population_friction', description: 'A second.', factions: ['Traders who benefit from cheap newcomer labour'] }] },
+    });
+    expect(reasonFor(composeTonightSheet(s, OWNER), 'Ten Reed')).toBe('Leads the Copper Hand, one side in the guild conflict.');
+    s.npcs.push(person('m', 'Two Reed', { memberships: member('Traders') }));
+    expect(reasonFor(composeTonightSheet(s, OWNER), 'Two Reed')).toBe('Leads the Traders, one side in the population friction.');
+  });
+
+  test('the force that keeps order is its house and its officers, not every trade with the word in it', () => {
+    const wave = { history: { currentTensions: [{ type: 'crime_wave', description: 'Crime is rising.', factions: ['The watch'] }] } };
+    const of = (role, more = {}) => names(composeTonightSheet(town([person('w', 'One Reed', { role, ...more })], wave), OWNER));
+    expect([of('the watch-maker'), of('the watch captain'), of('Captain of the watch'), of('Sergeant', { institution: { kind: 'house', key: 'Town watch' } })]).toEqual([[], ['One Reed'], ['One Reed'], ['One Reed']]);
+  });
+
+  test('the mark alone names nobody; the senior of a faith power is the senior cleric; a part no vocabulary holds brings nobody', () => {
+    const bare = person('b', 'Ten Lizard', { category: 'criminal', role: '', title: '' });
+    expect(names(composeTonightSheet(town([bare]), OWNER))).toEqual([]);
+    const faith = town([person('p', 'Six Rain', { category: undefined, memberships: member('Religion') })], { powerStructure: { factions: [{ faction: 'Religion', category: 'religious', power: 3 }] } });
+    expect(reasonFor(composeTonightSheet(faith, OWNER), 'Six Rain')).toBe('Is the senior cleric.');
+    const cast = { nature: 'natural', rank: 0, roles: [{ role: 'no_such_part', kind: 'npc', id: 'x', name: 'One Wind' }], stakes: [], levers: [] };
+    expect(names(composeTonightSheet(town([person('x', 'One Wind')], { stress: { type: 'famine', label: 'Famine', cast } }), OWNER))).toEqual([]);
+  });
+
+  test('a tension with no sentence keeps its name and its sides', () => {
+    const { urgent } = urgentOf(composeTonightSheet(town([], { history: { currentTensions: [{ type: 'crime_wave', factions: ['Military'] }] } }), OWNER));
+    expect(urgent.tensions).toEqual([{ name: 'Crime wave', text: '', sides: ['Military'] }]);
   });
 
   test('a name is matched whole, in its own letters, and never inside a longer name', () => {
@@ -116,6 +151,10 @@ describe('T2: the people of what presses', () => {
     const reed = { kind: 'person', forms: ['Reed'], said: 'Reed' };
     expect(namedIn('Outlast Thirteen Reed', reed, ['Thirteen Reed', 'Reed'])).toBe('');
     expect(namedIn('Reeds by the river', reed, [])).toBe('');
+    // a name that is a common word too: the head of a sentence, after an article, before another capital
+    const rose = { kind: 'person', forms: ['Rose'], said: 'Rose' };
+    expect(['Rose is all they have', 'See a Rose bloom', 'Once courted Rose Hill', 'Owes Rose a debt'].map((t) => namedIn(t, rose, []))).toEqual(['', '', '', 'Rose']);
+    expect(namedIn('Rose has said no', rose, [], true)).toBe('Rose');
     expect(namedIn("Pay O'Hart\u2019s debt", { kind: 'person', forms: ["O'Hart"], said: '' }, [])).toBe("O'Hart");
   });
 
@@ -146,7 +185,7 @@ describe('T2: the people of what presses', () => {
 describe('T4: the hooks', () => {
   test('those of what presses first, each under its source; none that already stands with a person; eight at most', () => {
     const hook = 'A letter for Ten Lizard came to the wrong door.';
-    const s = town([person('b', 'Ten Lizard', { category: 'criminal', plotHooks: ['Two of their people have asked to leave.'], power: 2 }), person('h', 'Seven Deer', { plotHooks: [hook] }),
+    const s = town([person('b', 'Ten Lizard', { category: 'criminal', secret: { what: 'Owes the harbour a favour' }, plotHooks: ['Two of their people have asked to leave.'], power: 2 }), person('h', 'Seven Deer', { plotHooks: [hook] }),
       ...Array.from({ length: 9 }, (_, i) => person(`o${i}`, `Other ${'ABCDEFGHI'[i]}`, { power: 10, plotHooks: [`Hook number ${i + 1} of the rest.`] }))]);
     const { hooks } = composeTonightSheet(s, OWNER);
     expect(hooks).toHaveLength(8);

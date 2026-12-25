@@ -70,7 +70,7 @@ export default function TonightSheet({ sheet, palette, form = 'today' }) {
           {urgent.tensions.map((t) => (
             <div key={`${t.name}|${t.text}`} data-tonight-tension="" style={{ marginBottom: 8 }}>
               {t.name && <div style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: palette.ink }}>{t.name}</div>}
-              <div style={lead}>{t.text}</div>
+              {t.text && <div style={lead}>{t.text}</div>}
               {t.sides.length > 0 && (
                 <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.45 }}>
                   <span style={{ fontWeight: 800 }}>{TONIGHT_COPY.sides}</span> {t.sides.join(' · ')}

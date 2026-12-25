@@ -50,8 +50,9 @@ import { CRISIS_NOUN, LINE_ROLE_CLAUSE } from '../crisis/crisisHooks.js';
 import { CAST_WANTS, castWantFactsOf, castWantOf } from '../crisis/castWants.js';
 export { CAST_WANTS, castWantFactsOf, castWantOf };
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
+import { NPC_UNAVAILABLE_STATUSES } from '../entities/npcs.js'; import { powerNameOf, powersOf } from '../people/cardPowers.js';
 import { keeperFormOf, seatKeeperOf } from '../people/seatKeeper.js';
-import { crisisInSentence, housePrintedOf, namedPeopleOf, reasonOf, sidePeopleOf, tensionsShownOf, tiedPeopleOf } from './tonightPressing.js';
+import { crisisInSentence, housePrintedOf, namedPeopleOf, reasonOf, sidePeopleOf, tensionsShownOf, tiedPeopleOf, TONIGHT_REASONS } from './tonightPressing.js';
 import { tensionNameOf } from '../display/historyKindNames.js'; import { safetyShownOf } from '../display/safetyShown.js'; import { veilGroupingsOf } from '../display/galleryVeil.js';
 
 /**
@@ -218,6 +219,7 @@ const PRESSING_COUNT = 8;
  * @property {unknown} [category]
  * @property {unknown} [power]
  * @property {unknown} [ousted]
+ * @property {unknown} [status]
  * @property {{ short?: unknown, long?: unknown } | string | null} [goal]
  * @property {{ what?: unknown } | string | null} [secret]
  *
@@ -500,12 +502,12 @@ function crisisSecretPatterns(source) {
 /**
  * What every person on the sheet is voiced by: who may stand on it (the strongest first), the office a person is printed
  * by, the crises' casts, and the rule on a target's secret.
- * @param {TonightSource} source
+ * @param {TonightSource} source @param {(npc: TonightNpc) => boolean} [here] a narrower rule on who may stand (the maker's own page)
  */
-function voicesOf(source) {
+function voicesOf(source, here = (/** @type {TonightNpc} */ _npc) => true) {
   const npcs = (Array.isArray(source.npcs) ? source.npcs : [])
     .map((npc, index) => ({ npc: npcGoalShownOf(source, npc), index })) // FAITH-CURE D-3b
-    .filter(({ npc }) => !!npc && typeof npc === 'object' && clean(npc.name) && !npc.ousted)
+    .filter(({ npc }) => !!npc && typeof npc === 'object' && clean(npc.name) && !npc.ousted && here(npc))
     .sort((a, b) => (powerOf(b.npc) - powerOf(a.npc)) || (a.index - b.index));
   // R2-CODE-B round 3 (the increment's #pf-84 #pf-720, the chair's ruling): the keeper of an EMPTY seat is styled as the
   // Power tab styles it ("Acting First Magnate"), from the one home the powers lane holds (people/seatKeeper.js), never by
@@ -604,6 +606,9 @@ function peopleOf(source) {
   return wantsOnce(out);
 }
 
+/** Nobody dead, exiled, jailed or removed is there to be voiced (the one list: `entities/npcs.js`). @param {TonightNpc} npc @returns {boolean} */
+const isHere = (npc) => !(/** @type {readonly string[]} */ (NPC_UNAVAILABLE_STATUSES)).includes(clean(npc.status).toLowerCase());
+
 /**
  * THE PEOPLE OF WHAT PRESSES, each once, up to eight, the nearest first: each crisis's cast (the one its line names, then
  * the design's slots, then whoever else holds a part), the first person of each power a tension's side names, whoever the pressure sentence names, the keeper of a crisis's own secret, whoever
@@ -612,9 +617,10 @@ function peopleOf(source) {
  * @param {TonightSource} source @param {ReturnType<typeof plotHooksOf>} hooks every hook of the record @returns {TonightPerson[]}
  */
 function pressingPeopleOf(source, hooks) {
-  const { npcs, roleOf, casts, withholdSecret, castHolderOf, keeperOf, seat } = voicesOf(source);
+  const { npcs, roleOf, casts, withholdSecret, castHolderOf, keeperOf, seat } = voicesOf(source, isHere);
   /** @type {Array<TonightPerson & { row: typeof npcs[number] }>} */
   const out = [];
+  const faithPowers = new Set(powersOf(source).filter((p) => p.category === 'religious').map(powerNameOf));
   /** @param {TonightNpc} npc @returns {boolean} */
   const stands = (npc) => out.some((p) => p.name === clean(npc.name));
   /** @param {typeof npcs[number]} row @param {TonightPerson['why']} why @param {string} reason @param {Partial<TonightPerson>} [more] */
@@ -631,6 +637,7 @@ function pressingPeopleOf(source, hooks) {
   for (const of of casts) {
     const line = (LINE_ROLES[of.cast.nature] || []).find((role) => castHolderOf(of, role));
     for (const role of new Set([...(line ? [line] : []), ...VOICE_SLOTS.flat(), ...of.cast.roles.map((r) => r.role)])) {
+      if (!Object.hasOwn(TONIGHT_REASONS, String(role))) continue; // a part the vocabulary does not hold has no sentence
       const held = castHolderOf(of, role);
       if (held) add(held.hit, 'cast', reasonOf(role, { it: crisisInSentence(of.kind) }), { castLabel: CRISIS_ROLE_LABEL[role], castId: held.castId, castKind: held.castKind, line: held.own.line, says: held.own.says });
     }
@@ -641,12 +648,13 @@ function pressingPeopleOf(source, hooks) {
     add(side.row, 'side', side.reason);
     pressing.push(side);
   }
-  const senior = npcs.find(({ npc }) => npc.category === 'religious');
-  const kept = [seat, ...(casts.length && out.length >= VOICE_SLOTS.length ? [] : [senior])].filter((row) => !!row && !stands(row.npc));
-  const places = PRESSING_COUNT - (casts.length && out.length >= VOICE_SLOTS.length ? 0 : kept.length);
-  for (const row of namedPeopleOf(source, npcs)) if (row !== seat && row !== senior && out.length < places) add(/** @type {typeof npcs[number]} */ (row), 'named', reasonOf('named')); // the pressure sentence, just above
+  const senior = npcs.find(({ npc }) => npc.category === 'religious') || npcs.find(({ npc }) => faithPowers.has(clean(firstRankMembershipOf(/** @type {never} */ (npc), [])?.power)));
+  const crowded = casts.length > 0 && out.length >= VOICE_SLOTS.length;
+  /** The places a tie may take: the seat's and the senior cleric's are kept while they do not stand yet. */
+  const places = () => PRESSING_COUNT - (crowded ? 0 : [seat, senior].filter((row, i, all) => !!row && !stands(row.npc) && all.indexOf(row) === i).length);
+  for (const row of namedPeopleOf(source, npcs)) if (row !== seat && row !== senior && out.length < places()) add(/** @type {typeof npcs[number]} */ (row), 'named', reasonOf('named')); // the pressure sentence, just above
   const keeper = keeperOf(stands);
-  if (keeper && out.length < places) add(keeper, 'secret', reasonOf('keeper', { it: crisisInSentence(keeperKindOf(source, keeper.npc)) }), { line: sentence(secretOf(keeper.npc)), says: 'secret' });
+  if (keeper && out.length < places()) add(keeper, 'secret', reasonOf('keeper', { it: crisisInSentence(keeperKindOf(source, keeper.npc)) }), { line: sentence(secretOf(keeper.npc)), says: 'secret' });
   const theirs = (/** @type {TonightNpc} */ npc) => ({
     want: [clean(typeof npc.goal === 'object' ? npc.goal?.short : npc.goal)],
     secret: [secretOf(npc)],
@@ -654,7 +662,7 @@ function pressingPeopleOf(source, hooks) {
     hook: hooks.filter((h) => personOfHook(h) === (clean(npc.id) || clean(npc.name))).map((h) => clean(h.text)),
   });
   for (const tied of tiedPeopleOf(source, npcs, pressing, theirs)) {
-    if (out.length >= places) break;
+    if (out.length >= places()) break;
     const row = /** @type {typeof npcs[number]} */ (tied.row);
     if (row === seat || row === senior) continue; // they stand in their own places below
     add(row, 'tied', tied.reason, tiedWordsOf(row.npc, tied));
@@ -828,7 +836,8 @@ const personOfHook = (hook) => { const party = hook.class === 'person' ? hook.pa
 
 /**
  * The hooks of what presses first: the crises', each tension's in the tensions' order, the people's on the page in their
- * order; then the highest of the rest. None twice, and none that already stands with a person above.
+ * order; then the highest of the rest. None twice, none that already stands with a person above, and no crisis's hook that
+ * says a person's part and their power and nothing more: the page's first line and their reason have said it.
  * @param {TonightSource} source @param {TonightPerson[]} people @param {ReturnType<typeof plotHooksOf>} hooks @returns {TonightHook[]}
  */
 function pressingHooksOf(source, people, hooks) {
@@ -842,11 +851,17 @@ function pressingHooksOf(source, people, hooks) {
     ...hooks,
   ];
   const said = new Set(people.flatMap((p) => [p.line, p.secret, p.hook, p.tie].filter(Boolean)));
+  const cast = people.filter((p) => p.why === 'cast');
+  /** @param {string} text @returns {boolean} */
+  const partSaid = (text) => cast.some((p) => Object.values(LINE_ROLE_CLAUSE).some((clause) => {
+    const [before, after] = clause('|').split('|').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return new RegExp(`^In the [^,]+, ${before}${p.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?: of [^,]+)?${after}\\.$`).test(text);
+  }));
   /** @type {TonightHook[]} */
   const out = [];
   for (const h of ranked) {
     const text = sentence(clean(h.text));
-    if (!text || said.has(text) || out.length >= PRESSING_COUNT) continue;
+    if (!text || said.has(text) || out.length >= PRESSING_COUNT || (h.crisis && partSaid(text))) continue;
     said.add(text);
     out.push({ text, source: clean(h.source) });
   }

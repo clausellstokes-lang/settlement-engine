@@ -162,7 +162,7 @@ function foundationsPage(record) {
 function tonightPage(settlement, audience) {
   const sheet = composeTonightSheet(settlement, { audience });
   const { crisis, urgent } = urgentOf(sheet);
-  const tensionLine = (t) => `- ${t.name ? `**${esc(t.name)}**: ` : ''}${esc(t.text)}${t.sides.length ? ` ${TONIGHT_COPY.sides}: ${t.sides.map(esc).join(' · ')}.` : ''}`;
+  const tensionLine = (t) => `- ${[t.name ? `**${esc(t.name)}**` : '', esc(t.text)].filter(Boolean).join(': ')}${t.sides.length ? ` ${TONIGHT_COPY.sides}: ${t.sides.map(esc).join(' · ')}.` : ''}`;
   const more = (p) => moreLinesOf(p).map(l => ` ${l.label} ${esc(l.text)}`).join('');
   // THE OWNER'S VETO 3 (no connective lines): each hook prints its own text here, as it does on the
   // Plot Hooks page; no line points from one page to the other.

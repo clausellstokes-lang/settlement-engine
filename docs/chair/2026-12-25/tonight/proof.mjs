@@ -106,7 +106,7 @@ for (let i = 0; i < Number(c); i += 1) {
     else if ((m = r.match(/^Has ties to (.+)\.$/))) { const o = by(m[1]); ok = !!o && near.includes(o) && (s.relationships || []).some((x) => (x.from === n.id && x.to === o.id) || (x.to === n.id && x.from === o.id)) && !!p.tie; }
     else if (r === 'Is named above.') ok = plain(s.pressureSentence).includes(plain(n.name)) && all.includes(plain(s.pressureSentence).slice(1, -1));
     else if (r === 'Holds the seat.') ok = rulingChainOf(s).npc?.name === n.name;
-    else if (r === 'Is the senior cleric.') ok = n.category === 'religious' && !s.npcs.some((x) => x.category === 'religious' && !x.ousted && (x.power || 0) > (n.power || 0));
+    else if (r === 'Is the senior cleric.') ok = (n.category === 'religious' || (n.memberships || []).some((x) => (s.powerStructure?.factions || []).some((f) => f.faction === x.power && f.category === 'religious'))) && !s.npcs.some((x) => x.category === 'religious' && !x.ousted && (x.power || 0) > (n.power || 0));
     else if (/^Is hiding something about /.test(r)) ok = p.says === 'secret' && !!n.secret?.what && roles.length + [s.stress].flat().filter(Boolean).length > 0;
     const label = kind || (tie ? 'the tie, in its own sentence' : r.replace(/^(Leads|Belongs|Stands with|Is hiding|Has (?:plans|hopes|a secret|a plot hook|ties)) .*/, '$1'));
     out.kinds[label] = (out.kinds[label] || 0) + 1;

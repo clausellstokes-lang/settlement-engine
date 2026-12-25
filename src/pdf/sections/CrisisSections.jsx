@@ -24,9 +24,9 @@ function Label({ children }) {
   return <Text minPresenceAhead={24} style={{ ...type.label, color: palette.bad, fontSize: pt['8.5'], marginTop: 3 }}>{children}</Text>;
 }
 
-/** @param {{ children: import('react').ReactNode }} props */
-function Line({ children }) {
-  return <Text style={{ ...type.body, color: palette.second, fontSize: pt['9'], lineHeight: 1.3 }}>{children}</Text>;
+/** `tight`: three columns stand side by side. @param {{ children: import('react').ReactNode, tight?: boolean }} props */
+function Line({ children, tight = false }) {
+  return <Text style={{ ...type.body, color: palette.second, fontSize: tight ? pt['8.5'] : pt['9'], lineHeight: tight ? 1.2 : 1.3 }}>{children}</Text>;
 }
 
 /** `narrated`: the narrated record, on a narrated copy: each crisis prints the paragraph written for it, as the page does (row 1457). */
@@ -34,25 +34,31 @@ export function CrisisSections({ settlement: record, narrated = null, printedFac
   const settlement = narrated || record;
   const sections = composeCrisisPage(settlement);
   if (!sections.length) return null;
-  // Two crises stand side by side, so the chapter keeps to two pages (TONIGHT T6, 2026-12-25); every line is the same.
-  const beside = sections.length === 2;
+  // Two crises stand in two columns and three or more in three, so the chapter keeps to two pages (TONIGHT T6, 2026-12-25); every line is the same.
+  const rows = sections.map((s) => ({ s, stakes: stakeLines(s.stakes), seeFirst: unprintedFacts(s.seeFirst, printedFacts) }));
+  const columns = [0, 1, 2].map((c) => rows.filter((_, i) => i % 3 === c)).filter((column) => column.length);
+  const tight = columns.length > 2;
   return (
-    <View style={{ marginBottom: space.sm, ...(beside ? { flexDirection: 'row' } : {}) }}>
-      {sections.map((s) => ({ s, stakes: stakeLines(s.stakes), seeFirst: unprintedFacts(s.seeFirst, printedFacts) })).map(({ s, stakes, seeFirst }, i) => (
-        <View key={s.id} style={{ marginBottom: space.sm, ...(beside ? { width: '50%', [i === 0 ? 'paddingRight' : 'paddingLeft']: 8 } : {}) }}>
-          <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['10.5'] }}>{s.line}</Text>
-          {s.summary ? <Line>{safe(proseToPlainText(s.summary))}</Line> : null}
-          <Label>{CRISIS_PAGE_COPY.cast}</Label>
-          {s.cast.length ? castByRole(s.cast, (r) => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)).map((r) => <Line key={`${r.role}-${r.id}`}>{`${cap(r.roleLabel)}: ${r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name} · ${r.reason}`}</Line>) : <Line>{CRISIS_PAGE_COPY.nobody}</Line>}
-          {s.stakes.length ? <Label>{CRISIS_PAGE_COPY.stakes}</Label> : null}
-          {stakeRowsOf(stakes.rows).map((r) => <Line key={r.names[0]}>{`${andList(r.names)} ${CRISIS_PAGE_COPY.stake[r.stake]} · ${r.reason}`}</Line>)}
-          {stakes.untouched ? <Line>{stakes.untouched}</Line> : null}
-          {s.castHeld || s.levers.length ? <Label>{CRISIS_PAGE_COPY.levers}</Label> : null}
-          {s.levers.length ? orderByName(s.levers, (l) => institutionHouseLabelShownIn(l.institution, settlement)).map((l) => <Line key={l.institution}>{l.holderName ? `${institutionHouseLabelShownIn(l.institution, settlement)}, held by ${l.holderName}.` : `${institutionHouseLabelShownIn(l.institution, settlement)}.`}</Line>) : s.castHeld ? <Line>{CRISIS_PAGE_COPY.noLevers}</Line> : null}
-          {seeFirst.length ? <Label>{CRISIS_PAGE_COPY.seeFirst}</Label> : null}
-          {seeFirst.map((f) => <Line key={f.id}>{`${f.label}: ${f.text}`}</Line>)}
-          {s.ifNothingIsDone ? <Label>{CRISIS_PAGE_COPY.ifNothing}</Label> : null}
-          {s.ifNothingIsDone ? <Line>{s.ifNothingIsDone}</Line> : null}
+    <View style={{ marginBottom: space.sm, ...(columns.length > 1 ? { flexDirection: 'row' } : {}) }}>
+      {columns.map((column, i) => (
+        <View key={column[0].s.id} style={{ width: `${100 / columns.length}%`, paddingLeft: i === 0 ? 0 : 8, paddingRight: i === columns.length - 1 ? 0 : 8 }}>
+          {column.map(({ s, stakes, seeFirst }) => (
+            <View key={s.id} style={{ marginBottom: space.sm }}>
+              <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['10.5'] }}>{s.line}</Text>
+              {s.summary ? <Line tight={tight}>{safe(proseToPlainText(s.summary))}</Line> : null}
+              <Label>{CRISIS_PAGE_COPY.cast}</Label>
+              {s.cast.length ? castByRole(s.cast, (r) => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name)).map((r) => <Line tight={tight} key={`${r.role}-${r.id}`}>{`${cap(r.roleLabel)}: ${r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, settlement) : r.name} · ${r.reason}`}</Line>) : <Line tight={tight}>{CRISIS_PAGE_COPY.nobody}</Line>}
+              {s.stakes.length ? <Label>{CRISIS_PAGE_COPY.stakes}</Label> : null}
+              {stakeRowsOf(stakes.rows).map((r) => <Line tight={tight} key={r.names[0]}>{`${andList(r.names)} ${CRISIS_PAGE_COPY.stake[r.stake]} · ${r.reason}`}</Line>)}
+              {stakes.untouched ? <Line tight={tight}>{stakes.untouched}</Line> : null}
+              {s.castHeld || s.levers.length ? <Label>{CRISIS_PAGE_COPY.levers}</Label> : null}
+              {s.levers.length ? orderByName(s.levers, (l) => institutionHouseLabelShownIn(l.institution, settlement)).map((l) => <Line tight={tight} key={l.institution}>{l.holderName ? `${institutionHouseLabelShownIn(l.institution, settlement)}, held by ${l.holderName}.` : `${institutionHouseLabelShownIn(l.institution, settlement)}.`}</Line>) : s.castHeld ? <Line tight={tight}>{CRISIS_PAGE_COPY.noLevers}</Line> : null}
+              {seeFirst.length ? <Label>{CRISIS_PAGE_COPY.seeFirst}</Label> : null}
+              {seeFirst.map((f) => <Line tight={tight} key={f.id}>{`${f.label}: ${f.text}`}</Line>)}
+              {s.ifNothingIsDone ? <Label>{CRISIS_PAGE_COPY.ifNothing}</Label> : null}
+              {s.ifNothingIsDone ? <Line tight={tight}>{s.ifNothingIsDone}</Line> : null}
+            </View>
+          ))}
         </View>
       ))}
     </View>
