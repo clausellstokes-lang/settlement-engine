@@ -281,7 +281,7 @@ export default function SearchPage() {
           {asked && groups.length === 0 && (
             <p className="sp-none">
               {fill(W.none, { words })}{' '}
-              <a className="sp-more" href={viewToPath('feedback')} onClick={(e) => { if (plainClick(e)) { e.preventDefault(); open(viewToPath('feedback')); } }}>{W.support}</a>
+              <a className="sp-more" href={viewToPath('feedback')} onClick={(e) => { if (plainClick(e)) { e.preventDefault(); open(viewToPath('feedback')); } }}>{W.askHelp}</a>
             </p>
           )}
           {asked && unread && <p className="sp-none">{W.unread}</p>}

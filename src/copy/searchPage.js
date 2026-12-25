@@ -21,7 +21,7 @@ export const SEARCH_PAGE = Object.freeze({
   showAll: 'Show all {count}',
   gallery: 'Search the Gallery for “{words}”',
   none: 'Nothing here matches “{words}”.',
-  support: 'Ask Support',
+  askHelp: 'Ask Support',
   /** While a sample settlement opens, as its button says elsewhere. */
   opening: 'Opening…',
   unread: 'Your settlements did not load, so they are not searched.',
