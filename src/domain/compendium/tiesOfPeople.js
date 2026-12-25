@@ -6,6 +6,7 @@
  */
 import { STRESS_ECONOMIC_EFFECTS } from '../../data/npcData.js';
 import { orderByName } from '../display/nameOrder.js';
+import { slugify } from '../../kernel/slugify.js';
 import { tieKindShown } from '../relationships/cardTies.js';
 
 /** @type {Readonly<Record<string, string>>} by the engine's key */
@@ -39,8 +40,11 @@ export const TIE_READINGS = Object.freeze({
   bitter_history: 'They fell out long ago, and neither has forgiven it.',
 });
 
-/** Every kind, A to Z by its printed name. @returns {Array<{ id: string, label: string, reading: string }>} */
+/**
+ * Every kind, A to Z by its printed name. `address`: the end of its page's address, from the engine's own name for the kind, so a kind
+ * that is printed under another name keeps the address it had. @returns {Array<{ id: string, label: string, address: string, reading: string }>}
+ */
 export const tieRows = () => orderByName(
-  Object.entries(/** @type {Record<string, { label: string }>} */ (STRESS_ECONOMIC_EFFECTS)).map(([id, { label }]) => ({ id, label: tieKindShown(label), reading: TIE_READINGS[id] })),
+  Object.entries(/** @type {Record<string, { label: string }>} */ (STRESS_ECONOMIC_EFFECTS)).map(([id, { label }]) => ({ id, label: tieKindShown(label), address: slugify(label), reading: TIE_READINGS[id] })),
   (row) => row.label,
 );

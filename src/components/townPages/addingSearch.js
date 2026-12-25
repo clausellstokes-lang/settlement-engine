@@ -1,5 +1,6 @@
 import { rankDossierObjects, isSearchActive, matchScore, foldSearchText, searchQueryTwins, MATCH } from '../../domain/dossier/dossierSearch.js';
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
+import { resolveServiceCatalogKey } from '../../data/serviceCatalogKey.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { SEARCH_HELD_ROWS } from '../../domain/dossier/dossierSearchWords.js';
 import { compareNames } from '../../design/organic/lookOrder.js';
@@ -43,8 +44,8 @@ export function rankAddingRows(rows, query, namesOf, textOf = () => [], held = (
   return hits.map((h) => h.raw);
 }
 
-/** The services the catalogue gives an institution, by their own names. @param {string} name @returns {string[]} */
+/** The services the catalogue gives an institution, by their own names, read by the key the forge resolves (as `institutionFacts.js` does). @param {string} name @returns {string[]} */
 export function servicesOfInstitution(name) {
-  const menu = /** @type {Record<string, unknown>} */ (/** @type {any} */ (INSTITUTION_SERVICES)[name] || {});
-  return Object.keys(menu);
+  const key = name ? resolveServiceCatalogKey(name) : null;
+  return key ? Object.keys(/** @type {Record<string, object>} */ (INSTITUTION_SERVICES)[key] || {}) : [];
 }

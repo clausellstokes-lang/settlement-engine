@@ -523,7 +523,7 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-allies-out-of-need</loc>
+    <loc>https://settlementforge.com/compendium/tie-pragmatic-alliance</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -533,7 +533,7 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-borrowed-money</loc>
+    <loc>https://settlementforge.com/compendium/tie-financial-dependence</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -543,12 +543,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-crooked-trade</loc>
+    <loc>https://settlementforge.com/compendium/tie-commercial-complicity</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-family-trouble</loc>
+    <loc>https://settlementforge.com/compendium/tie-family-complication</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -558,12 +558,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-hidden-money</loc>
+    <loc>https://settlementforge.com/compendium/tie-institutional-cover</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-a-hold-on-each-other</loc>
+    <loc>https://settlementforge.com/compendium/tie-mutual-leverage</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -583,7 +583,7 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-old-quarrel</loc>
+    <loc>https://settlementforge.com/compendium/tie-unresolved-history</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -593,7 +593,7 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-paid-to-look-away</loc>
+    <loc>https://settlementforge.com/compendium/tie-corrupt-arrangement</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -608,12 +608,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-protection-money</loc>
+    <loc>https://settlementforge.com/compendium/tie-protection-arrangement</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/tie-quarrel-over-orders</loc>
+    <loc>https://settlementforge.com/compendium/tie-jurisdictional-tension</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -783,12 +783,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-crime-in-charge</loc>
+    <loc>https://settlementforge.com/compendium/turn-crime-fills-the-vacuum</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-faith-and-arms</loc>
+    <loc>https://settlementforge.com/compendium/turn-crusader-synthesis</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -803,12 +803,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-mages-in-place-of-priests</loc>
+    <loc>https://settlementforge.com/compendium/turn-magic-fills-the-void</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-mages-under-orders</loc>
+    <loc>https://settlementforge.com/compendium/turn-magic-militarized</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -818,7 +818,7 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-merchant-crime</loc>
+    <loc>https://settlementforge.com/compendium/turn-merchant-criminal-blur</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -828,7 +828,7 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-rule-by-force</loc>
+    <loc>https://settlementforge.com/compendium/turn-secular-brutalism</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -838,7 +838,7 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/turn-temple-economy</loc>
+    <loc>https://settlementforge.com/compendium/turn-theocratic-economy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>

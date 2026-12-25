@@ -142,7 +142,7 @@ describe('(1) NO SURFACE PRINTS THE OLD WORD FOR A LINE\'S STATE, on any town of
   test('the Compendium lists the states a chain can print, A to Z, each with its reading', () => {
     const ladder = COMPENDIUM_DATA.bandLadders.find((l) => l.id === 'chain-status');
     expect(ladder.levels.map((l) => l.name)).toEqual(['Magically sustained', 'Running', 'Short of a good', 'Stopped for lack of a good', 'Trade dependent', 'Transit']);
-    expect(ladder.levels.filter((l) => !/^[A-Z][^.]+\.( [A-Z][^.]+\.)?$/.test(l.reading))).toEqual([]);
+    expect(ladder.levels.filter((l) => !(l.name === 'Transit' ? /^[A-Z][^.]+\. [A-Z][^.]+\.$/ : /^[A-Z][^.]+\.$/).test(l.reading))).toEqual([]); // Transit alone has two sentences
   });
   test('a house\'s mark: Institutions\' tag and the Services rows (the search draws the same row and card)', async () => {
     const faults = [];

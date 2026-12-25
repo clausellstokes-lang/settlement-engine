@@ -188,7 +188,7 @@ export const MAGICAL_CAPABILITY = Object.freeze(/** @type {const} */ ([
   'How much magic the settlement can call on. It follows from the magic in the world, its own institutions of magic, and what its land holds. A thorpe, hamlet or village without such an institution is Very weak.',
 ]));
 export const WORKS_HEAD = 'What magic can make up for';
-export const WORKS_TEXT = 'Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and timber, temples some food and medicine, and mages a little food and timber. Where the magic level is High, mages also make up part of what worn-out mines and quarries no longer give. Where no road leads or a siege closes the roads, a teleportation circle still brings food in. So does an airship, but only half as much in a siege.';
+export const WORKS_TEXT = 'Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and timber, temples some food and medicine, and mages a little food and timber. In a town or larger where the magic level is High, mages also make up part of what worn-out mines and quarries no longer give. Where no road leads or a siege closes the roads, a teleportation circle still brings food in. So does an airship, but only half as much in a siege.';
 export const CULTURE_HEAD = 'Cultural tradition';
 export const GODS_HEAD = 'Gods';
 

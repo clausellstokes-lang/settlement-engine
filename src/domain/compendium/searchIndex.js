@@ -111,11 +111,11 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
   // Powers and people
   entry('power', 'people-places', PLACES_OF_PEOPLE[0], SECTION_LABELS.power, PLACES_OF_PEOPLE[1], { anchor: classAnchor(PLACES_OF_PEOPLE[0]) }),
   entry('power', 'people-ties', TIES_OF_PEOPLE[0], SECTION_LABELS.power, TIES_OF_PEOPLE[1], { anchor: classAnchor(TIES_OF_PEOPLE[0]) }),
-  ...CD.ties.map((t) => entry('power', `tie-${slug(t.label)}`, t.label, TIES_OF_PEOPLE[0], t.reading, { part: classAnchor(TIES_OF_PEOPLE[0]) })),
+  ...CD.ties.map((t) => entry('power', `tie-${t.address}`, t.label, TIES_OF_PEOPLE[0], t.reading, { part: classAnchor(TIES_OF_PEOPLE[0]) })),
   entry('power', 'powers-ties', TIES_OF_POWERS_HEAD, SECTION_LABELS.power, TIES_OF_POWERS_NOTE, { anchor: classAnchor(TIES_OF_POWERS_HEAD) }),
   ...[...TIES_OF_POWERS, ...TIES_OF_POWERS_AFTER].map((t) => entry('power', `powers-tie-${slug(t.label)}`, t.label, TIES_OF_POWERS_HEAD, t.reading, { part: classAnchor(TIES_OF_POWERS_HEAD) })),
   ...CD.archetypes.entries.map((a) => entry('power', `arch-${slug(a.name)}`, a.name, 'Archetype', a.desc, { part: 'archetypes' })),
-  ...CD.priorityTurns.entries.map((a) => entry('power', `turn-${slug(a.name)}`, a.name, 'When priorities combine', a.desc, { part: 'class-when-priorities-combine' })),
+  ...CD.priorityTurns.entries.map((a) => entry('power', `turn-${a.address || slug(a.name)}`, a.name, 'When priorities combine', a.desc, { part: 'class-when-priorities-combine' })),
   entry('power', 'powers-all', POWERS_HEAD, SECTION_LABELS.power, CD.powers.note, { anchor: 'factions' }),
   ...[...CD.powers.rows, ...POWERS_AFTER].map((r) => entry('power', `power-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading, { part: 'factions' })),
   ...CD.governments.rows.map((r) => entry('power', `government-${slug(r.id)}`, r.label, 'Governments', CD.governments.note, { part: 'class-governments', also: [...r.ways.flatMap((w) => w.names.map((n) => n.name)), ...(r.crisis || []).map((c) => c.name)] })),

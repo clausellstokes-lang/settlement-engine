@@ -36,6 +36,7 @@ All 42 points, with their tests. The sentences are listed at the end, letter for
 - src/domain/display/institutionDescPlain.js: the open pit and the druids, each with its two variants. The stored texts do not move, so no
   row of the two registers of what a line presumes moves for them.
 - src/data/institutionDescVariants.js: three pairs for the Gambling district, "needs magic" and its twin, as the outfitter's are.
+- src/components/townPages/addingSearch.js: the adding page finds an institution by the same services as its entry here.
 - src/components/new/tabs/NPCsTab.jsx: a person's own tie by its printed name.
 - Tests: tests/domain/compendium/compendiumTrueLists.test.js (new) holds each figure and list to the code that decides it.
 
@@ -50,11 +51,16 @@ CompendiumPanel.jsx, searchIndex.js, the prerender, the site map and the tests, 
 leads there and none of its kinds is named; all comes back with it. "The Great Calamity" stays among the systems of Living world: it leads
 to that page and names no kind.
 
+## The old addresses
+An address was made from the printed name, so the words pass moved seventeen: seven turns of "When priorities combine" and ten ties between
+people (every site map in the history was compared; no other name of these two lists changed). Each keeps its old address now: a turn by the
+"address" beside its name in catalogData.js, a tie by the engine's own name for its kind (tiesOfPeople.js). Held by a test, one by one.
+
 ## For the merge
 - With lane/wide-compendium-2026-12-25 (CatalogTabs.jsx): each place is the same function there.
   LadderClass: the block "l.after" goes after the first list. EconomyTab: "l.after" behind the levels, and the part Shadow economy.
   POWER_LISTS: "after" on The powers, the list Ties between powers. StressTab: the count adds "l.after". catalogText and spanOf as here.
-  Its TiersTab writes the line on Terrain itself; it is TERRAIN_LINE here. Its count of a part is countLeft(rows). It changes the row
+  Its TiersTab writes two headings and the line on Terrain itself; here they are TRADE_ROUTES_HEAD, TERRAIN_HEAD and TERRAIN_LINE. Its count of a part is countLeft(rows). It changes the row
   "None" and the line of Magic level beside the two rows changed here: take both.
   institutionSearchEntries.js: only the word beside a name. CatalogHubs.jsx is not touched.
 - With lane/search-ideas-2026-12-25: the word beside an institution can be "Institution, town", so KINDS in compendiumSearchList.js must read
@@ -67,10 +73,8 @@ to that page and names no kind.
 ## Red, and why
 358 files that read these lists were run here, after the merge of lane/words-pages-2026-12-25 at a550740d4a, and those that failed also at
 that head. No failing case is this lane's alone. What is red here is red there, by the same name: the words lane's own list (its STATE).
-Of the Compendium's own tests two: tests/copy/compendiumWordsBritish.test.js (it quotes two sentences the words pass changed) and
-tests/ui/compendiumEntryCensus.test.jsx, red at 8d432dad76 with the same seven rows. FOR THE WORDS LANE: its last commit says of seven names
-under "When priorities combine" that the address stands. It does not: searchIndex.js makes the address from the name
-(turn-<name>), so the seven old addresses open the front page now. The cure is a fixed id beside each name in catalogData.js.
+Of the Compendium's own tests one: tests/copy/compendiumWordsBritish.test.js (it quotes two sentences the words pass changed).
+tests/ui/compendiumEntryCensus.test.jsx, red on the words lane, is green here: see "The old addresses".
 tests/property/generatorGoldenMaster.test.js is red there as well; its one signing takes in the Gambling district's text without magic.
 tests/property/espionageRiderDormancyFence.test.js is green, its number unmoved. Merged once more at 8d432dad76 (tests alone).
 Two walkers were compared by their lists as well, since they are red on both sides:
@@ -124,7 +128,7 @@ Institutions (/compendium/institutions)
 18. Beside the size: "Village to town, Core in a town" (Weekly market), "Thorpe to hamlet, Core in a hamlet" (Access to a house of worship).
 Powers and people (/compendium/powers)
 19. Ties between people, last: "Two powers can come into conflict where some of their people are at odds. The higher those people stand in their powers, the higher the tension."
-20. The powers, last: "Such a power can press for the seat but never holds it. If it wins, the power it leans on takes the seat, such as the Merchants for the Grain Holders."
+20. The powers, last: "Such a power can press for the seat but never holds it, unless it is the Occupiers. If it wins, the power it leans on takes the seat, such as the Merchants for the Grain Holders."
 21. Paid to look away: "One takes a criminal's money to leave the business alone." War Council: "During a siege or a war, unless it rules by a crown". Quarantine Council: "During a disease outbreak, unless it rules by a crown".
 22. Nobility: "The families who own the land: the Manor in a village or smaller, the Gentry in a town." Stability, Tense: "It holds, but something presses on it, such as monsters, a war, a hostile neighbour, a quarrel over the creed, or doubt about who has the right to rule."
 Crises and safety (/compendium/stress)
@@ -152,7 +156,7 @@ Economy, new
 Magic and religion (/compendium/magic-and-religion)
 35. Medium: "Magic priority up to 65. Most cities have somebody who works magic, and most smaller places have nobody." High: "Magic priority above 65. Almost every town and city has somebody who works magic, and some smaller places do too."
 36. Cultural tradition, last: "Mixed joins two of them, and makes no institution likelier."
-37. What magic can make up for, last: "Where the magic level is High, mages also make up part of what worn-out mines and quarries no longer give. Where no road leads or a siege closes the roads, a teleportation circle still brings food in. So does an airship, but only half as much in a siege."
+37. What magic can make up for, last: "In a town or larger where the magic level is High, mages also make up part of what worn-out mines and quarries no longer give. Where no road leads or a siege closes the roads, a teleportation circle still brings food in. So does an airship, but only half as much in a siege."
 38. Availability: "How easy magic is to come by. From hardest to easiest: Rare, Limited, Moderate, Common, Broad, Pervasive." Risk: "How dangerous magic is. From least to most: Low, Moderate, Elevated, High."
     Religion, last: ""Outside the faith's own houses" means that its own houses work magic, and it mistrusts the rest." Uses of magic: "How much magic is used in the economy, defence, healing and infrastructure. From least to most: Absent, Occasional, Common, Integral."
 39. Magic in a settlement: "Five parts of a settlement's Magic page."

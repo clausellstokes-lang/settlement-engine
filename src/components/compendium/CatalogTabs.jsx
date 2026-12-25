@@ -12,7 +12,7 @@ import { SectionIndex, RollGroup, RollRow, RollFacts, NamedList, classAnchor, se
 import {
   CRISES, CROSS_HEAD, CROSS_SYSTEMS, CULTURE_HEAD, EXPORTS_IMPORTS, GODS_HEAD, GOODS_AND_SERVICES, PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD,
   RESOURCES_TEXT, SIZE_READING, THREATS, TIES_OF_PEOPLE, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, landName,
-  CRISES_HEAD, CRISES_LINE, DEFENSIVE_POSTURE, MAGICAL_CAPABILITY, POWERS_AFTER, POWERS_HEAD, SHADOW_ECONOMY, TIES_OF_POWERS, TIES_OF_POWERS_AFTER, TIES_OF_POWERS_HEAD, TIES_OF_POWERS_NOTE,
+  CRISES_HEAD, CRISES_LINE, DEFENSIVE_POSTURE, MAGICAL_CAPABILITY, POWERS_AFTER, POWERS_HEAD, SHADOW_ECONOMY, TERRAIN_HEAD, TERRAIN_LINE, TRADE_ROUTES_HEAD, TIES_OF_POWERS, TIES_OF_POWERS_AFTER, TIES_OF_POWERS_HEAD, TIES_OF_POWERS_NOTE,
   sizeName, sizePeople,
 } from '../../domain/compendium/sectionLists.js';
 import { REALM_LADDERS } from '../../domain/compendium/searchIndex.js';
@@ -50,7 +50,7 @@ export function TiersTab({ _search='' }) {
       {CD.tiers.map((t) => (
         <div key={t.id} id={`tier-${t.id}`}><dt>{sizeName(t)}<span className="cx-pop">population {sizePeople(t)}</span></dt><dd>{SIZE_READING[t.id] || ''}</dd></div>))}
     </dl>
-    <h2 id="trade-routes">Trade routes</h2>
+    <h2 id="trade-routes">{TRADE_ROUTES_HEAD}</h2>
     <dl className="sg-fields cx-side">
       {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
@@ -59,8 +59,8 @@ export function TiersTab({ _search='' }) {
     <dl className="sg-fields cx-side">
       {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
-    <h2 id="terrain">Terrain</h2>
-    <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, which institutions are likely, and how much food must be brought in.</p></div>
+    <h2 id="terrain">{TERRAIN_HEAD}</h2>
+    <div className="sg-prose cx-note"><p>{TERRAIN_LINE}</p></div>
     <dl className="sg-fields cx-side">
       {orderByName(CD.terrain, landName).map((t)=>(<div key={t.id}><dt>{landName(t)}</dt><dd>{t.reading}</dd></div>))}
     </dl>

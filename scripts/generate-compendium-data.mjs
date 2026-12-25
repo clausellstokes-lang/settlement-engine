@@ -230,7 +230,7 @@ const THE_POWERS = [
   { label: 'Organized Crime', reading: 'The gangs and the criminal houses.' },
   { label: 'Religion', reading: 'The temples and their clergy.' },
 ];
-const POWERS_NOTE = 'Nine powers can hold the seat. The strongest often does, but not always. Whoever held it before may keep it even when another has grown stronger, because people are used to them or still trust them. A crisis can raise a power of its own while it lasts, such as the Grain Holders in a famine. Such a power can press for the seat but never holds it. If it wins, the power it leans on takes the seat, such as the Merchants for the Grain Holders.';
+const POWERS_NOTE = 'Nine powers can hold the seat. The strongest often does, but not always. Whoever held it before may keep it even when another has grown stronger, because people are used to them or still trust them. A crisis can raise a power of its own while it lasts, such as the Grain Holders in a famine. Such a power can press for the seat but never holds it, unless it is the Occupiers. If it wins, the power it leans on takes the seat, such as the Merchants for the Grain Holders.';
 const GOVERNANCE_LABELS = [
   { label: 'Anxious', reading: 'People fear the sickness more than they heed orders.' },
   { label: 'Critical', reading: 'Under siege.' },
@@ -588,7 +588,7 @@ export function buildCompendiumDataObject() {
       note: ARCHETYPES_LINE,
       entries: ARCHETYPES.map((a) => ({ name: a.name, desc: a.desc })),
     },
-    priorityTurns: { note: PRIORITY_TURNS_LINE, entries: PRIORITY_TURNS.map((a) => ({ name: a.name, desc: a.desc })) },
+    priorityTurns: { note: PRIORITY_TURNS_LINE, entries: PRIORITY_TURNS.map((a) => ({ name: a.name, desc: a.desc, ...(a.address ? { address: a.address } : {}) })) },
 
     relationships: {
       count: REL_TYPES.length,

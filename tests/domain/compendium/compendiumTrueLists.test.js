@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { kindLabelOf, directionWordOf } from '../../../src/components/new/tabs/powerView.js';
+import { servicesOfInstitution } from '../../../src/components/townPages/addingSearch.js';
 import { compendiumGlobalSearchIndex, distinctInstitutions } from '../../../src/components/compendium/institutionSearchEntries.js';
 import { COMPENDIUM_DATA as CD } from '../../../src/domain/compendium/generated/compendiumData.generated.js';
 import { institutionFacts } from '../../../src/domain/compendium/institutionFacts.js';
@@ -159,6 +160,29 @@ describe('the institutions', () => {
     const some = rows.filter((i) => { const { core } = institutionFacts(i); return core && core.length < institutionSizes(i.name).sizes.length; });
     expect(some.map((i) => [i.name, institutionFacts(i).core])).toEqual([['Weekly market', ['town']], ['Access to parish church', ['hamlet']]]);
     for (const inst of rows.filter((i) => i.required)) expect(institutionFacts(inst).core, inst.name).toEqual([...institutionSizes(inst.name).sizes]);
+  });
+});
+
+describe('an address outlives the name it was made from', () => {
+  // The wording pass of 2026-12-25 renamed seven turns of "When priorities combine" and ten ties between people.
+  const OLD = {
+    'turn-crime-fills-the-vacuum': 'Crime in charge', 'turn-crusader-synthesis': 'Faith and arms', 'turn-magic-fills-the-void': 'Mages in place of priests',
+    'turn-magic-militarized': 'Mages under orders', 'turn-merchant-criminal-blur': 'Merchant crime', 'turn-secular-brutalism': 'Rule by force', 'turn-theocratic-economy': 'Temple economy',
+    'tie-commercial-complicity': 'Crooked trade', 'tie-corrupt-arrangement': 'Paid to look away', 'tie-family-complication': 'Family trouble', 'tie-financial-dependence': 'Borrowed money',
+    'tie-institutional-cover': 'Hidden money', 'tie-jurisdictional-tension': 'Quarrel over orders', 'tie-mutual-leverage': 'A hold on each other', 'tie-pragmatic-alliance': 'Allies out of need',
+    'tie-protection-arrangement': 'Protection money', 'tie-unresolved-history': 'Old quarrel',
+  };
+  it('each of the seventeen opens the row of its new name', () => {
+    expect(Object.keys(OLD)).toHaveLength(17);
+    for (const [id, term] of Object.entries(OLD)) expect(COMPENDIUM_INDEX.filter((e) => e.id === id).map((e) => [e.term, e.tab]), id).toEqual([[term, 'power']]);
+  });
+});
+
+describe('the page that adds an institution', () => {
+  it('finds each by the services its entry here prints', () => {
+    for (const inst of distinctInstitutions()) expect(servicesOfInstitution(inst.name), inst.name).toEqual(institutionFacts(inst).services ?? []);
+    expect(servicesOfInstitution('Wayside inn')).toContain('Lodging');
+    expect(servicesOfInstitution('Alehouse')).toContain('Meals and drink');
   });
 });
 
