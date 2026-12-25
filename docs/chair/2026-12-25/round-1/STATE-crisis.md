@@ -35,7 +35,8 @@ Lane lane/r1-crisis-2026-12-25, cut from 686072c3. The list is crisis.md beside 
 11. Cured. `tensionSidesHere.js`. The two lasting effects of the old alarm have words for a small place.
 12. Cured. `hookLines.js`: the line names the power that holds the food as the side that has it. The quarrel, its powers and its people are not touched, and the draw
     reads what it read.
-13. Cured. `castWants.js`, by the power that the ruler can decide nothing without (`crisisCurb.js :: curbOf`); the newcomers' description.
+13. Cured. `castWants.js`, by the power that the ruler can decide nothing without (`crisisCurb.js :: curbOf`); the newcomers' description. A wish that is already
+    saved stays as it is written on the person.
 14. Cured. `fortuneMeritLines.js`, `fortuneLastingLines.js`, `governanceAccount.js`.
 15. Cured. `dailyLife.js :: ownTroubleAsAnothers`, by `conditionPromotion.js`'s own map. People who arrive were driven from elsewhere, so that line stands.
 16. Cured. `stressTypes.js`; `crisisHooks.js :: crisisNoteFor` where the food record grows nothing. The second copy of the note stays: its file may import
@@ -100,6 +101,11 @@ The named tests of the touched files against the start commit, the join, the bui
 ## What is red and why
 
 Being read.
+
+## A slip of this lane's own
+
+Three searches for the names of tests to run, made with grep, read the nine closed files too: an exclusion that stands before an `--include` is overridden by it. They
+gave back file names and nothing else. None of the nine was run or changed. The exclusion stands last now, and the runner refuses a list that names one of the nine.
 
 ## How to run the proof again
 
