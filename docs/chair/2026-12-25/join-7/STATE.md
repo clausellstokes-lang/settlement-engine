@@ -27,6 +27,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | wide-dossier | dd12a60da0 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column |
 | chair-cures | 8faf307069 | topPicture.js, draftActionsInTheBox, five Compendium tests | the wheel reads the page's place at each turn, and lets go when half of a flick is gone; its export rule in the bookmark tests |
 | chair-late | 3210715798 | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account |
+| economics-true | e9df6d86eb | nothing | |
 
 ## Cures that are the join's own
 
@@ -43,6 +44,8 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
   is asked about and gone once it is left (leaving-create).
 - i. scripts/ops/migrationRehearsalCore.mjs has 267's own wave.
 - c. The Account's line is the chair's; "import data", "backup" and "json" lead to the Privacy page's part on a copy, no longer to the Account.
+- h. About's drawn page: "Food" where it said "Food security", no "Stabling" at the taverns, and "Baked goods" at the mills, as the forged town's own
+  Economics prints them now. tests/ui/aboutTown.test.jsx, red over the start commit, is green.
 - f. "Designer mode": the search held it as a typed word; it has "builder" and "builder mode" in its place.
 - docs/BRAND_AND_STYLE.md and its test stand as the guidelines lane left them (the chair's word): the guide is set right in lane/guide-2026-12-25.
 
@@ -63,7 +66,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 
 ## What is next
 
-The lanes of point 15 as each ends: economics-true, conflict-people, trait-choices, then search-words last; cures h and j; then the wording pass.
+The lanes of point 15 as each ends: conflict-people, trait-choices, import-cures, then search-words last; cure j; then the wording pass.
 Also named by the chair: import-cures ("IMPORT CURES END:"); search-ideas and
 sample-words after search-words; words-registers at "WORDS REGISTERS END AGAIN:"; at the very end compendium-true and guide. After words-registers AND
 compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm run gen:site-search` once more.
