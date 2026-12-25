@@ -29,7 +29,9 @@ import { isEdited } from '../userEdits.js'; import { isMakersWords } from './mak
 
 /** The two plural names, and the name each prints by. @type {Readonly<Record<string, string>>} */
 export const EVENT_NAMES_SHOWN = Object.freeze({ 'The Plague Years': 'The Plague', 'The Heresy Trials': 'The Heresy Trial' });
-const NAMES_RE = /\b(Plague) Years\b|\b(Heresy Trial)s\b/g;
+/** The name, and the verb after it, which a line that knows the name for a plural has said so (`facts/shapingEvent.js :: isOrAre`). */
+const NAMES_RE = /\b(?:(Plague) Years|(Heresy Trial)s)\b(?: (are|were|have)\b)?/g;
+const OF_ONE = Object.freeze({ are: 'is', were: 'was', have: 'has' });
 
 /** The forged lines in another spelling, each by enough of its words to be that line and no other. */
 /** @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -49,7 +51,7 @@ const SMALL_NUMBERS = Object.freeze(['', 'one', 'two', 'three', 'four', 'five', 
 
 /** @param {string} line @returns {string} the line spelled as the site spells, an event by its one name */
 function spelled(line) {
-  let out = line.replace(NAMES_RE, (_, plague, trial) => plague || trial);
+  let out = line.replace(NAMES_RE, (_, plague, trial, verb) => (plague || trial) + (verb ? ` ${OF_ONE[/** @type {keyof typeof OF_ONE} */ (verb)]}` : ''));
   for (const [from, to] of SPELLINGS) out = out.replace(from, to);
   return out.replace(/\b(for|lingered) ([1-9]) seasons\b/gi, (_, lead, n) => `${lead} ${SMALL_NUMBERS[Number(n)]} season${n === '1' ? '' : 's'}`);
 }

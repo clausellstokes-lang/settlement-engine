@@ -15,8 +15,8 @@ Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b
   things beside words follow the cures: the waverer of a crisis may be another person, and a trouble's hook may be another line of its table.
 
 ## The second round (2026-12-25)
-Each point as its class: the rule that failed, where its members stand, how it is closed. ONE sweep for all: `tests/domain/coherence/slipsPowerSecond.test.js`, seventy-two births as the
-Forge button sends them, a third under a chosen crisis; nineteen of its twenty-one rules are red at 14e1cbe8, without the cure. The other two (a hall that stands stable and could be lost, and the
+Each point as its class: the rule that failed, where its members stand, how it is closed. ONE sweep for all: `tests/domain/coherence/slipsPowerSecond.test.js`, seventy-four births as the
+Forge button sends them, a third under a chosen crisis; nineteen of its first twenty-one rules are red at 14e1cbe8, without the cure, and the last is red at d86fb4d2. The other two (a hall that stands stable and could be lost, and the
 two lists of houses) met no birth of the sweep; settlements made for them hold them in `seatLineDisqualifiers.test.js` and `slipsPowerSaved.test.js`. What concerns a settlement saved before is held by
 `slipsPowerSaved.test.js` beside it and by the test of each module.
 - W1. CLASS: a power's own line says how big, how settled, how rich or poor it is, or that nobody leads it, and never asked its people, its institutions and its share. MEMBERS: twenty-two
@@ -51,6 +51,9 @@ two lists of houses) met no birth of the sweep; settlements made for them hold t
 - THE BUILD. CLASS: a module that a generator reads rides `engine-shared-lazy`, and when it reads a module pinned to `coherence-lazy` the two chunks wait for each other and the built site does not
   start. MEMBERS: `seat/ownLineHolds.js` alone; the commits 270e81b7, 813f7c3d and d84c1be1 of this lane carry the fault, so none of them is to be built. CLOSED: it is pinned beside
   `powerStrata.js` (`vite.config.js`), the built site boots, and `tests/architecture/engineCoreLazyEdge.test.js` has a case that sees the class from the source, without a build.
+- EVENTS WITH A PLURAL NAME. CLASS: the page prints the Plague Years and the Heresy Trials by a name of one (`historyShown.js`, the place's own cure), and the verb after the name stayed one of many.
+  MEMBERS: the line on what lives in memory and the settlement's character; every other line that names an event reads the shown name, so the reason of a standing on Power says "The Plague is" and
+  "through it" as it stands. CLOSED in `historyShown.js :: spelled`, name and verb together; no line needed `isOrAre`.
 Left, with the reason:
 - `conflicts.js :: carryBornQuarrels` compares causes by their stored text, so a conflict saved under an old text could stand beside its new one after a forging again; that file is not this lane's.
 - "Trade is brisk, and the coffers fill steadily" (`economy/prosperity.js`) may stand beside a dispute over trade in the quick guide; the line and its readers are the economy's.

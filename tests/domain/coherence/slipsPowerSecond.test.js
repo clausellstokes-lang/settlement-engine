@@ -1,7 +1,7 @@
 /**
  * slipsPowerSecond.test.js: THE SECOND SWEEP OF THE LINES ON WHO RULES AND THE POWERS (SLIPS POWER, the second round, 2026-12-25).
  *
- * Seventy-two births of every size, forged as the Forge button sends them (every setting left to chance, or one crisis chosen). Each case is one
+ * Seventy-four births of every size, forged as the Forge button sends them (every setting left to chance, or one crisis chosen). Each case is one
  * RULE and not one line: what a power's own line claims is asked of its people, its institutions and its share; who is stronger is asked of the figures
  * the page prints; and whatever claims a calm is asked of the troubles of today.
  */
@@ -14,6 +14,7 @@ import { powerDescShownOf } from '../../../src/domain/dossier/powerStrata.js';
 import { defenceOf } from '../../../src/domain/facts/defence.js';
 import { cardStandingLine } from '../../../src/domain/display/cardStandingRead.js';
 import { npcOnImportsOf } from '../../../src/domain/display/npcInteriorityRead.js';
+import { withHistoryShown } from '../../../src/domain/display/historyShown.js';
 import { whyLineOf } from '../../../src/domain/seat/whyThisGovernment.js';
 
 vi.unmock('../../../src/domain/display/townPrinted.js');
@@ -38,13 +39,14 @@ const TOWNS = Object.freeze([
   ['city', 'p2c-city-0', 'under_siege'], ['city', 'p2c-city-1', 'famine'], ['city', 'p2c-city-2', 'occupied'], ['city', 'p2c-city-10', 'insurgency'],
   ['metropolis', 'p2-metropolis-3'], ['metropolis', 'p2-metropolis-4'], ['metropolis', 'p2-metropolis-13'], ['metropolis', 'p2-metropolis-15'],
   ['metropolis', 'p2-metropolis-18'], ['metropolis', 'p2-metropolis-31'], ['metropolis', 'p2-metropolis-32'], ['metropolis', 'p2-metropolis-36'],
+  ['village', 'p2-village-19'], ['metropolis', 'p2-metropolis-0'], // two that hold an event with a plural name
   ['metropolis', 'p2c-metropolis-0', 'under_siege'], ['metropolis', 'p2c-metropolis-1', 'famine'], ['metropolis', 'p2c-metropolis-2', 'occupied'], ['metropolis', 'p2c-metropolis-3', 'politically_fractured'],
 ]);
 const asTheButton = (settType, crisis) => ({ settType, tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', contentProfile: 'grounded', settlementAgeMode: 'auto', settlementAgeYears: 0,
   priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, _randomizePriorities: true, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null,
   nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: crisis ? [crisis] : [], selectedStressesRandom: !crisis, customInstitutions: [], customResources: [], customTradeRoutes: [] });
 
-/** @typedef {{ seed: string, s: any, rows: any[], seat: any, most: number, powers: Array<{ row: any, desc: string, people: any[], first: any }>, cards: Array<{ who: any, place: string, limit: string, want: string, standing: string }>, lines: string[], names: string[], troubles: string[] }} Page */
+/** @typedef {{ seed: string, s: any, rows: any[], seat: any, most: number, powers: Array<{ row: any, desc: string, people: any[], first: any }>, cards: Array<{ who: any, place: string, limit: string, want: string, standing: string }>, lines: string[], names: string[], past: string[], troubles: string[] }} Page */
 /** @type {Page[]} */ let pages = [];
 /** @returns {Page} */
 function pageOf(tier, seed, crisis) {
@@ -59,6 +61,7 @@ function pageOf(tier, seed, crisis) {
     powers: rows.map((row) => { const people = s.npcs.filter((n) => rankIn(n, row.faction) !== undefined); return { row, desc: plain(powerDescShownOf(s, row, row.desc)), people, first: people.find((n) => rankIn(n, row.faction) === 1) }; }),
     cards: s.npcs.map((who) => { const shown = npcOnImportsOf(s, who); return { who, place: plain(shown.structuralPosition), limit: plain(shown.activeConstraint), want: plain(who.goal?.short), standing: String(cardStandingLine(who, s) || '') }; }),
     lines: [desk.successionRisk?.sentence, desk.rulingStructure?.sentence, desk.stabilityHeader?.sentence, desk.legitimacyBanner?.sentence, governanceAccountRead(s)?.text, whyLineOf(s)].map(plain),
+    past: [...JSON.stringify(withHistoryShown(s).history).split('"'), governanceAccountRead(withHistoryShown(s))?.text, whyLineOf(withHistoryShown(s))].map(plain),
     names: s.institutions.map((i) => String(i.name)), troubles: (s.history.currentTensions || []).map((t) => t.type),
   };
 }
@@ -108,9 +111,10 @@ const RULES = [
     const houses = new Set([...institutionBackers(p.s)].flatMap(([name, list]) => list.map((power) => `${name}|${power}`)));
     return [...powers].find((e) => !houses.has(e)) || [...houses].find((e) => !powers.has(e));
   }],
+  ['the plague and the heresy trial: a verb or a pronoun of many after a name of one, or the reverse', (p) => p.past.find((t) => /\b(?:Plague|Heresy Trial) (?:are|were|have)\b|\b(?:Plague Years|Heresy Trials)\b|\b(?:Plague|Heresy Trial) .{0,80}\bthrough them\b/.test(t))],
 ];
 
-test('seventy-two settlements of every size were born, a third of them under a crisis of the maker\'s choice', () => {
+test('seventy-four settlements of every size were born, a third of them under a crisis of the maker\'s choice', () => {
   expect(pages.length).toBeGreaterThanOrEqual(60);
   expect(new Set(TOWNS.map(([tier]) => tier)).size).toBe(6);
   expect(TOWNS.filter(([, , crisis]) => crisis).length).toBeGreaterThanOrEqual(15);
