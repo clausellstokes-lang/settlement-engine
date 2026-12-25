@@ -220,7 +220,7 @@ export const HOOKS_TOLD_LATER = Object.freeze([
   [A_DECADE, /\bthe agents. handler is someone the \w+ trusts\b/i, "the agents' handler was someone people trusted, and was never named"],
   [TWO_GENERATIONS, /\bthe original charter is held in a private archive whose owner has gone missing\b/i, 'the original charter was held in a private archive, whose owner disappeared'],
   [TWO_GENERATIONS, /\ba private archive holds proof of which charter is older, and its owner has gone missing\b/i, 'a private archive held proof of which charter was older, and its owner disappeared'],
-  [A_DECADE, /\bthe departed leader left a sealed document designating a successor, and someone wants it destroyed before it.s read\b/i, 'the departed leader left a sealed document naming a successor, and it was never read'],
+  [A_DECADE, /\bthe departed leader left a sealed [d]ocument designating a successor, and someone wants it destroyed before it.s read\b/i, 'the departed leader left a sealed paper naming a successor, and it was never read'],
   [TWO_GENERATIONS, /\ba ruined family blames a rival for engineering the panic, and wants proof\b/i, 'a family ruined in the panic blamed a rival for it, and its descendants still want proof'],
   [BEYOND_MEMORY, /\bthe fire took exactly the houses that one power wanted cleared, and few people believe it was chance\b/i, 'the fire took exactly the houses that one power wanted cleared, and few people believed that it was chance'],
   [A_DECADE, /\ba healer who profited enormously during the plague is being asked how they stayed untouched\b/i, 'a healer who profited enormously during the plague was asked how they stayed untouched, and never answered'],
@@ -228,7 +228,7 @@ export const HOOKS_TOLD_LATER = Object.freeze([
   [A_DECADE, /\bthere is an ordinary explanation for the miracle, and the person who could give it is being kept quiet\b/i, 'there was an ordinary explanation for the miracle, and the person who could have given it was kept quiet'],
   [TWO_GENERATIONS, /\bsomebody outside paid for the uprising, and has come back to collect\b/i, 'somebody outside paid for the uprising, and their heirs have come to collect'],
   [TWO_GENERATIONS, /\bsomething won in the revolt is being taken back bit by bit, and people are angry again\b/i, 'something won in the revolt was taken back bit by bit, and people here have not forgotten it'],
-  [A_DECADE, /\ba document that would settle the question of legitimacy exists, and both sides would rather it stayed lost\b/i, 'there was a document that would have settled the question of legitimacy, and both sides preferred it lost'],
+  [A_DECADE, /\ba [d]ocument that would settle the question of legitimacy exists, and both sides would rather it stayed lost\b/i, 'there was a paper that would have settled the question of legitimacy, and both sides preferred it lost'],
   [A_FEW, /\bwhat the newcomers fled from has followed them here\b/i, 'what the newcomers fled from followed them here'],
 ]);
 
@@ -242,6 +242,8 @@ export const HOOKS_OF_ANY_DAY = Object.freeze([
 
 /** An officer of the last occupiers comes back in disguise only where no occupier rules (round 2, again-place.md class 2). */
 const OFFICER_RETURNED = /\ba former occupier officer has returned under a false identity\b/i;
+/** Occupiers of the past are other ones while an occupier rules, and once none does they are the only ones (round 2, again-place.md class 2). @param {string} line @param {boolean} occupied @returns {string} */
+export const occupiersBeside = (line, occupied) => line.replace(/^(?:Other occupiers|Occupiers) held the settlement for a time\b/, `${occupied ? 'Other occupiers' : 'Occupiers'} held the settlement for a time`);
 /** @param {string} words a hook of an event or of a trouble of today @param {boolean} occupied whether an occupier rules now @returns {string} */
 export const officerBeside = (words, occupied) => (occupied ? words.replace(OFFICER_RETURNED, (was) => (/^\p{Lu}/u.test(was) ? 'P' : 'p') + 'apers left by the earlier occupiers name the people who helped them') : words);
 

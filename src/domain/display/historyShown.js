@@ -21,8 +21,9 @@ import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
-import { characterBeside, effectBeside, eventAtItsMoment, eventHookBeside, eventLineBeside, legacyNoteBeside, officerBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
+import { characterBeside, effectBeside, eventAtItsMoment, eventHookBeside, eventLineBeside, legacyNoteBeside, occupiersBeside, officerBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
 import { placeLineShown } from './churchLinesElsewhere.js';
+import { historyLineToday } from './historySiblingsShown.js';
 import { founderBeside, originBeside } from './foundingBesideItself.js';
 import { dangerBeside, sidesBeside, tensionHookBeside } from './tensionOfToday.js';
 import { effectOfToday } from './effectsOfToday.js';
@@ -190,9 +191,9 @@ function mapped(rows, each) {
 function eventShown(event, h, s) {
   const row = turned(event, (line, key) => {
     if (isMakersWords(s, line)) return line;
-    const said = spelled(line);
+    const said = spelled(key === 'lastingEffects' || key === 'description' ? historyLineToday(line, s) : line);
     if (key === 'lastingEffects') return effectOfToday(effectBeside(said, event, standsToday(s)), s);
-    return key === 'description' ? eventAtItsMoment(eventLineBeside(EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said, event, h), event, standsToday(s)) : said;
+    return key === 'description' ? occupiersBeside(eventAtItsMoment(eventLineBeside(EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said, event, h), event, standsToday(s)), stressTypesOf(s).has('occupied')) : said;
   }, (key) => isEdited(/** @type {never} */ (event), key));
   return row.name === event.name ? row : { ...row, id: eventIdFor(/** @type {never} */ (event)) };
 }
