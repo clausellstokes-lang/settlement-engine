@@ -28,7 +28,7 @@ import { activeCrisisTypes } from '../../domain/facts/crisisKind.js';
 import { defenceOf } from '../../domain/facts/defence.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { liveInstitutionNames } from '../../domain/facts/liveInstitutionNames.js';
-import { settleClergyAfterTransfer } from '../../domain/factions/clergyLines.js';
+import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT, oneOfTheThree, settleClergyAfterTransfer } from '../../domain/factions/clergyLines.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
 import { powerOfRow, rowOfKind } from '../../domain/seat/majorPowers.js';
@@ -46,6 +46,19 @@ const READY = Object.freeze({
 });
 /** The words of strength beside which "little weight" is not so. */
 const OF_WEIGHT = new Set(['Significant', 'Strong', 'Dominant']);
+/** The words that deny a power weight, beside a share that gives it some: an advisory line denies none. */
+const DENIES_WEIGHT = /\blittle (?:weight|say)\b|\bseldom about anything else\b|\bseldom beyond them\b/;
+/**
+ * Does a power weigh too much for a line of little say? By its word; and by its share where it stands near the ruler, or is one of
+ * the three strongest and above half of the first, where the card's own sentence may say that its support is worth buying (SLIPS POWER).
+ * The clergy's two lines have a settler of their own, both ways (`domain/factions/clergyLines.js`). @param {Rec} row @param {Rec[]} rows
+ */
+const carriesWeight = (row, rows) => {
+  if (OF_WEIGHT.has(String(row.powerLabel))) return true;
+  const desc = String(row.desc);
+  if (!DENIES_WEIGHT.test(desc) || [CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT].some((line) => desc.startsWith(line))) return false;
+  return (Number(row.power) || 0) >= (Number(rows.find((r) => r?.isGoverning === true)?.power) || 0) * 0.85 || oneOfTheThree(row, rows);
+};
 /** The words beside which "genuine political weight" is not. */
 const OF_LITTLE_WEIGHT = new Set(['Minor', 'Suppressed']);
 const SMALL = Object.freeze(['thorp', 'hamlet', 'village']);
@@ -143,7 +156,7 @@ function untrueLineOf(row, rows, trouble, here, small) {
   // the ruler's line is its own; it goes only where it speaks of people who do not stand here
   if (missing || row.isGoverning === true) return missing ?? (!here.clergy && desc.startsWith(HOLDER_LINES.religion) ? HOLDER_LINES.religion : null);
   return Object.values(HOLDER_LINES).find((line) => desc.startsWith(line))
-    ?? (OF_WEIGHT.has(String(row.powerLabel)) && !(trouble && desc.startsWith(WHEN_TROUBLE_COMES)) ? littleSayOf(desc) : null)
+    ?? (carriesWeight(row, rows) && !(trouble && desc.startsWith(WHEN_TROUBLE_COMES)) ? littleSayOf(desc) : null)
     ?? (desc.startsWith(LORDS_HOUSEHOLD) && rows.every((r) => r === row || !(Number(r.power) > Number(row.power))) ? LORDS_HOUSEHOLD : null)
     ?? RESTS_ON.map(([line, so]) => (so(here, row, small) ? null : line.exec(desc)?.[0])).find(Boolean) ?? null;
 }

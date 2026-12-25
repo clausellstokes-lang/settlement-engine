@@ -115,6 +115,8 @@ const NEXT_IN_LINE_SUFFIX = `; ${CAST_REASONS.nextInLine}`;
 
 /** The gaining power's reason as settlements saved long ago hold it: "its" was read as the crisis's own. */
 const GAINS_AS_ONCE_STORED = 'its power gains from the crisis';
+/** The one who would treat, as stored before: said of the Artisans too, who are no merchants. */
+const TREATER_AS_ONCE_STORED = "a member of the merchants' power, with the seat itself in dispute";
 
 /**
  * A stored cast reason as it prints: the next-in-line note dropped, an old wording in today's; anything else (a non-string included) passes through.
@@ -122,7 +124,7 @@ const GAINS_AS_ONCE_STORED = 'its power gains from the crisis';
  */
 export function castReasonShown(reason) {
   const said = typeof reason === 'string' && reason.endsWith(NEXT_IN_LINE_SUFFIX) ? reason.slice(0, -NEXT_IN_LINE_SUFFIX.length) : reason;
-  return /** @type {T} */ (said === GAINS_AS_ONCE_STORED ? CAST_REASONS.instigatorGains : said);
+  return /** @type {T} */ (said === GAINS_AS_ONCE_STORED ? CAST_REASONS.instigatorGains : said === TREATER_AS_ONCE_STORED ? CAST_REASONS.treaterMerchantMember : said);
 }
 
 /**

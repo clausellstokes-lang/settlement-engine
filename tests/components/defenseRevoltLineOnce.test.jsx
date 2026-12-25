@@ -10,6 +10,7 @@ import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const TIERS = ['village', 'town', 'city', 'metropolis'];
 const CULTURES = ['germanic', 'mediterranean', 'norse', 'celtic', 'slavic'];
@@ -62,6 +63,6 @@ describe('X-50: the Defense revolt line prints once', () => {
   });
   test('under "Crime and public order" the crisis\'s own sentence stands alone, with no second line on the same matter', () => {
     expect(DEFENSE.length).toBe(REVOLT.length);
-    for (const { seed, order } of DEFENSE) expect(order.length, `${seed}: ${order.join(' / ')}`).toBe(1);
+    expectNoSeedFailures(collectSeedFailures(DEFENSE, ({ seed, order }) => { expect(order.length, `${seed}: ${order.join(' / ')}`).toBe(1); }), 'the crisis\'s own sentence stands alone in every town');
   });
 });

@@ -20,7 +20,7 @@
  *
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
-import { churchNameHeld, churchWordsHeld, inWorshipWords, worshipHouseWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; // QUILLS 1: a maker's own words as written
+import { churchNameHeld, churchWordsHeld, inWorshipWords, worshipHouseWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; import { LINES_SAID_ANEW, lineSaidAnew } from './linesSaidAnew.js'; // QUILLS 1: a maker's own words as written
 import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -138,18 +138,22 @@ const CATHEDRAL_PHRASES = Object.freeze(CHURCH_PHRASES_ELSEWHERE.filter((p) => /
 /** The lines of a person's constraint that name a church, whole (`data/npcStructureVariants.js`). */
 const CONSTRAINT_PHRASES = Object.freeze(CHURCH_PHRASES_ELSEWHERE.filter((p) => /poor box|can only ask/.test(p.re.source)));
 
+/** The writers' own whole lines that `linesSaidAnew.js` says again. */
+const WHOLE_LINES_SAID_ANEW = new Set(LINES_SAID_ANEW.map(([was]) => was));
+
 /**
- * A person's constraint as this town prints it. Only the writer's own two lines that name a church are said again, each matched whole: a
- * constraint typed on the person's page carries no mark of its maker, and not a letter of it may move.
+ * A person's constraint as this town prints it. Only a line that is, whole, one of the writers' own is said again (the two that name a
+ * church, and those of `linesSaidAnew.js`): a constraint typed on the person's page carries no mark of its maker, and not a letter of it
+ * may move.
  * @template T @param {T} line @param {Parameters<typeof churchWordsHeld>[0]} record @returns {T}
  */
-export const constraintShown = (line, record) => (typeof line === 'string' && CONSTRAINT_PHRASES.some((p) => { p.re.lastIndex = 0; return p.re.test(line); }) ? churchLineShown(line, record) : line);
+export const constraintShown = (line, record) => (typeof line === 'string' && (WHOLE_LINES_SAID_ANEW.has(line) || CONSTRAINT_PHRASES.some((p) => { p.re.lastIndex = 0; return p.re.test(line); })) ? churchLineShown(line, record) : line);
 
 /**
  * A line read for the words of its place alone (`data/placeLines.js`), in every culture: the hooks of the history, which name no house of
  * worship. @template T @param {T} line @param {unknown} record @returns {T}
  */
-export const placeLineShown = (line, record) => (typeof line !== 'string' || !line || isMakersWords(record, line) ? line : /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(PLACE_LINES, line, record, PLACE_POOL))));
+export const placeLineShown = (line, record) => (typeof line !== 'string' || !line || isMakersWords(record, line) ? line : /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(PLACE_LINES, WHOLE_LINES_SAID_ANEW.has(line) ? String(lineSaidAnew(line)) : line, record, PLACE_POOL))));
 
 /**
  * The rows whose temple stands in a compound ("Temple offerings", "temple sway"): said of a prayer hall, a shrine or an enclosure they are no
@@ -203,8 +207,9 @@ const namesCellOf = (set, key) => (key != null && Object.hasOwn(set, key) ? set[
  */
 export function churchLineShown(line, record) {
   if (typeof line !== 'string' || !line || isMakersWords(record, line)) return line;
+  const said = String(lineSaidAnew(line)); // a stored line another line of the same settlement denied (SLIPS POWER)
   const key = namesKeyOf(record);
-  const placed = phrasesShownIn([...PLACE_LINES, ...(namesCellOf(HOUSES_BY_CULTURE, key) || [])], line, record, PLACE_POOL);
+  const placed = phrasesShownIn([...PLACE_LINES, ...(namesCellOf(HOUSES_BY_CULTURE, key) || [])], said, record, PLACE_POOL);
   const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, key);
   const named = houseLines ? phrasesShownIn(houseLines, placed, record, HOUSE_LINES_POOL) : placed;
   const rows = !churchWordsHeld(record) ? CHURCH_PHRASES_ELSEWHERE : !churchNameHeld(record) ? CHURCH_HOUSE_PHRASES
@@ -286,7 +291,9 @@ function houseNameInCulture(instOrName, record) {
 }
 
 /** @type {Readonly<Record<string, readonly string[]>>} a house's culture cells as they read before their capitals changed */
-const EARLIER_CELL_FORMS = Object.freeze({ 'Druid Circle': Object.freeze(['Grove Circle']) });
+const EARLIER_CELL_FORMS = Object.freeze({ 'Druid Circle': Object.freeze(['Grove Circle']),
+  // the halls that were a governor's or an overseer's where neither rules (SLIPS POWER)
+  'Town hall': Object.freeze(["Governor's hall", "Overseer's hall"]), 'City hall': Object.freeze(["Governor's palace", "Governor's hall"]) });
 
 /** Every culture key a town can carry: the six, the five, the chosen (CULTURES WIRE 1), and the blend. */
 const EVERY_CULTURE = Object.freeze([...CHURCH_WORD_CULTURES, 'arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'west_african', 'east_african', 'mixed']); // CULTURES WIRE 1

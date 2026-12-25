@@ -236,6 +236,7 @@ The second round: the house of worship (`src/domain/display/institutionDescChurc
 132. people here do not forget it
 133. Sanctuary repairs here depend on stone brought in ...
 134. Newcomers and the first families are always quarrelling over small things
+135. Someone who hoped to lead wanted an errand done quietly, and it was never finished
 
 Said shorter, with no new word: the trader in pack animals ("Trades in mules, donkeys, and draught horses.", "Buys and sells mules, donkeys, and draught horses.",
 "Deals in mules, donkeys, and draught horses, buying and selling."); the first line of the smallest Germanic places ("built in timber", as their houses are).
@@ -292,7 +293,7 @@ Fifteen points of the chair, each cured with a test that is red on the first rou
     Open: a house's own description is still indexed as it is stored. Reading it by its card's line (`houseDescriptionLine.js`) is one change in one place, but it is a new
     row of `tests/security/houseDescReadCensus.test.js`, whose total (16) is a figure the owner signs; this lane did not move it.
 11. Cured, both holes, and the two names. A service and a house of the maker's own making are printed as written. A constraint is said again only where it is, whole, one of
-    the writer's two lines that name a church. Every place where this lane says a line again was looked at for a third hole, and there was one kind: a fragment of three to
+    the writers' own (the two that name a church, and those the power lane says again in `linesSaidAnew.js`). Every place where this lane says a line again was looked at for a third hole, and there was one kind: a fragment of three to
     five words could stand in a maker's own sentence (a hook, a past event, a description). Every fragment of `placeLines.js` and `historyBesideItself.js`, and those of
     `churchLinesElsewhere.js` this lane opened to four more cultures, is now the writer's whole clause. A maker who types one of the writer's own sentences letter for letter
     on a person's page gets it as the page prints it, for the record keeps no mark of who wrote it.

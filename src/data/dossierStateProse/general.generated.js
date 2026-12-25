@@ -10107,7 +10107,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "market",
             "guild"
           ],
-          "text": "The guilds are a power at {settlement}, and anyone trading at its market reckons with them.",
+          "text": "Those who make and sell things are a power at {settlement}, and anyone trading at its market reckons with them.",
           "slots": [
             "settlement"
           ],
@@ -10153,6 +10153,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
+            "grain",
             "no crisis: under_siege",
             "no crisis: famine"
           ],
@@ -10311,7 +10312,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           3,
           4
         ],
-        "readsCount": 2,
+        "readsCount": 3,
         "attach": []
       },
       "COMMERCE: a merchant guild, no bank": {
@@ -10329,7 +10330,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           3,
           4
         ],
-        "readsCount": 4,
+        "readsCount": 5,
         "attach": []
       },
       "COMMERCE: craft guilds, no merchant guild": {
@@ -10347,7 +10348,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           3,
           4
         ],
-        "readsCount": 4,
+        "readsCount": 5,
         "attach": []
       },
       "COMMERCE: a market, no guild": {
@@ -10369,7 +10370,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
           5,
           6
         ],
-        "readsCount": 5,
+        "readsCount": 6,
         "attach": []
       },
       "WAREHOUSES": {
@@ -12117,7 +12118,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "tier: ≥ village",
             "no crisis: under_siege"
           ],
-          "text": "Much of the work in {settlement}'s workshops begins with unloading a cart.",
+          "text": "Some of the work in {settlement}'s workshops begins with unloading a cart.",
           "slots": [
             "settlement"
           ],

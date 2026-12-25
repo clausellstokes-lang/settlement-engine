@@ -7,7 +7,7 @@
  * `tests/lint/factLayers.poolTable.json` gives every corpus pool its layer. This walker holds both to the
  * source:
  *   - every vocabulary dimension's home, and every getter of `factsOf`, has a leaf row;
- *   - every leaf's declared reads are EXACTLY what it touches on a fixed grid of sixteen births (six sizes,
+ *   - every leaf's declared reads are EXACTLY what it touches on a fixed grid of seventeen births (six sizes,
  *     calm and under crises), traced by a proxy; a stored field no stratum places is red;
  *   - every corpus pool has a row, and no row outlives its pool.
  * THE LAW, three arms, each against the shrink-only register `tests/lint/factLayers.register.json`:

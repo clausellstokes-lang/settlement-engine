@@ -133,7 +133,8 @@ function pattern(body) {
 /** @param {string} text @returns {{ full: string, cuts: string[] }} the template sources of one text */
 function formsOf(text) {
   const body = text.trim().replace(/[.!?]$/, '');
-  const cuts = [...body.matchAll(/[,;:] /g)].map((m) => pattern(body.slice(0, m.index)))
+  // 2026-12-25: a cut that ends inside an "If" clause ("If {settlement} were cut off") is no sentence and no page prints it so; as a template it read the working pool's "... if it were cut off." for the failing pool's
+  const cuts = [...body.matchAll(/[,;:] /g)].filter((m) => !/(?:^|[.!?] )If [^.!?]*$/.test(body.slice(0, m.index))).map((m) => pattern(body.slice(0, m.index)))
     .filter((p) => p.literalWords >= 4).map((p) => `${p.source}\\.`);
   return { full: pattern(body).source, cuts };
 }

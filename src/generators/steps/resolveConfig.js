@@ -417,8 +417,8 @@ import { atomHolds, declarationOf } from '../../domain/facts/factVocabulary.js';
  * route is still one draw.
  * @param {string[]} pool the routes the land offers @param {string} tier @returns {string[]}
  */
-function hubsCountedAgain(pool, tier) {
-  const hubs = pool.filter(r => r === 'port' || r === 'river' || r === 'crossroads');
+function hubsCountedAgain(pool, tier) { // HUB_ROUTES stands at the file's end
+  const hubs = pool.filter(r => HUB_ROUTES.has(r));
   const times = tier === 'metropolis' ? 3 : tier === 'city' ? 1 : 0;
   return [...pool, ...Array.from({ length: times }, () => hubs).flat()];
 }
@@ -434,3 +434,6 @@ export function cultureLeftToChance(u) {
   const part = (slot % 1) * (CULTURES.length + CHOSEN_ONLY_CULTURES.length) - CULTURES.length;
   return part < 0 ? CULTURES[Math.floor(slot)] : CHOSEN_ONLY_CULTURES[Math.floor(part)];
 }
+
+/** The routes that meet at a hub: where goods change hands on their way. */
+const HUB_ROUTES = new Set(['port', 'river', 'crossroads']);

@@ -82,7 +82,8 @@ const CALM_TOWNS = ['r2r-village-3', 'bar0-town-calm-rand-1'];
 // r2r-metropolis-0; in each today no Religion power stands below half the power in the seat with its voice printed
 // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): r2s-occupied-town-3 and rr3-town-under_siege-rand-11 hold no faith below half the
 // seat with its voice printed; the lowest of each family that does is -0 and -5
-const FAITH_TOWNS = ['bar0-town-calm-rand-24', 'r2r-village-47', 'r2r-village-15', 'r2s-occupied-town-0', 'rr3-town-under_siege-rand-5', 'rr3-city-under_siege-rand-2', 'r2r-metropolis-60'];
+// RE-KEYED 2026-12-25: r2r-metropolis-60 -> -6, why: no faith stands below half its seat there now; the lowest of its family where one does with its voice printed
+const FAITH_TOWNS = ['bar0-town-calm-rand-24', 'r2r-village-47', 'r2r-village-15', 'r2s-occupied-town-0', 'rr3-town-under_siege-rand-5', 'rr3-city-under_siege-rand-2', 'r2r-metropolis-6'];
 const NO_SAY = 'have no say in the hall';
 /** The beer towns: grain rows with no brewer standing (an occupied town among them), and towns whose brewer stands. */
 const NO_BREWER_TOWNS = ['r2r-town-24', 'r2r-town-2', 'r2s-occupied-town-1', 'rr3-town-wartime-rand-5', 'rr3p-city-calm-rand-0'];
@@ -111,7 +112,8 @@ const BREWER_TOWNS = ['r2r-town-39', 'r2r-city-1', 'r2r-metropolis-3'];
 // the hall is that rung is -38 (38 83 105 113 of 0..113)
 // RE-AIMED 2026-12-23 (the forge's figures set for the opening): r2r-town-38's hall leaves its underworld alone and r2r-metropolis-11's is bought by it; the
 // lowest whose hall hunts at that rung, its only quarrel, are r2r-town-8 and r2r-metropolis-2
-const HUNTED_TOWNS = ['bar0-metropolis-calm-rand-4', 'r2r-town-8', 'r2r-city-16', 'r2r-metropolis-2'];
+// RE-KEYED 2026-12-25: bar0-metropolis-calm-rand-4 -> -31, r2r-city-16 -> -22, why: the first's hall hunts no underworld now, the second's has a second quarrel of its own; the lowest of its family whose hall does, its only quarrel
+const HUNTED_TOWNS = ['bar0-metropolis-calm-rand-31', 'r2r-town-8', 'r2r-city-22', 'r2r-metropolis-2'];
 const HOLD_ALONE = /can no longer enforce (?:its orders|them|it) alone/;
 /** @param {any} s */
 const brewerStands = (s) => (s.institutions || []).some((/** @type {any} */ i) => /^brew/i.test(String(i?.name || '')));

@@ -94,7 +94,7 @@ describe('PEOPLE-1 B1 · the pools, canonical at zero', () => {
       });
       const cards = rank === 'dominant' ? [head(category, 1, 'a'), head(category, 3, 'b'), head(category, 3, 'c')] : [head(category, 3, 'a'), head(category, 3, 'b'), head(category, 1, 'c')];
       const pool = composedOf(POSITION_POOL_OF[key] || key);
-      const canon = new Set([pool[0].text, 'Heads the leading house in the trade in quiet times, though its word counts for little beyond the trade.', 'Heads the casters, whose spells are in demand in quiet times but whose word counts for little beyond them.']);
+      const canon = new Set([pool[0].text, 'Heads the leading house in the trade, though its word counts for little beyond the trade.', 'Heads the casters, whose spells are in demand but whose word counts for little beyond them.']);
       for (const c of enrichNPCsWithStructure(cards, place(undefined))) {
         const p = String(c.structuralPosition || '').replace(HOUSE_TAIL, '');
         if (!p) continue;

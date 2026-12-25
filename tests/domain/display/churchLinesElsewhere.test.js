@@ -83,6 +83,8 @@ const STORED = Object.freeze([
   'A cathedral stands over the settlement, larger than anything else in it.',
 ]);
 
+/** RE-AIMED 2026-12-25: the two ties' lines are found by their words, not by their place in the list, which moved when a line joined it (1eff59dd9). */
+const storedLine = (/** @type {string} */ opens) => String(STORED.find((l) => l.startsWith(opens)));
 // SET TO THE NEW TRUTH 2026-12-25 (the slips about the place): in every culture the cathedral's own row prints "Great temple" ("Great sanctuary" in the Celtic-inspired), so no line beside it says
 // "cathedral"; and in four of the six the house of worship prints by another word (a basilica, a stave hall, a temple), so no line beside it says "church".
 /** @type {Readonly<Record<string, string>>} */
@@ -141,11 +143,11 @@ describe('U1: every traced line prints its plain word in a town of the five, and
   });
   test('a record that names no culture prints as stored; a template keeps its names', () => {
     expect(STORED.map((l) => churchLineShown(l, {}))).toEqual([...STORED]);
-    expect(churchLineShown(STORED[13], town('south_asian'))).toBe("Asha Rao stood witness at the naming of Vikram Iyer's eldest child. The tie was made before their careers set them against each other.");
+    expect(churchLineShown(storedLine('Asha Rao is godparent'), town('south_asian'))).toBe("Asha Rao stood witness at the naming of Vikram Iyer's eldest child. The tie was made before their careers set them against each other.");
   });
   test('U1b (2), the confession tie (E-157 point 4 (a)): the one who hears keeps the other\'s secrets', () => {
     for (const culture of FIVE) {
-      expect(churchLineShown(STORED[14], town(culture))).toBe("Asha Rao hears Vikram Iyer's troubles each week and keeps Vikram Iyer's accounts each month. Neither duty is written down.");
+      expect(churchLineShown(storedLine('Asha Rao hears'), town(culture))).toBe("Asha Rao hears Vikram Iyer's troubles each week and keeps Vikram Iyer's accounts each month. Neither duty is written down.");
     }
   });
   test('every phrase of the table is used by a traced line (no phrase stands for nothing)', () => {

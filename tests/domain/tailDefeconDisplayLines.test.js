@@ -36,7 +36,8 @@ function displayText(s) {
 /** [row, seed, the sentence that must NOT print, what prints instead] */
 const GONE = [
   // RE-AIMED 2026-12-22 (the grid's law): B00162 was r2s-occupied-town-1 (KEEP r2r-town-7), B11428 r2s-plague_onset-village-3 (KEEP r2r-town-35)
-  ['00585', 'r2r-thorp-27', 'buying in some of what its own land and trades do not provide', // VIABILITY-TRUE (G61): the twin's words take "some of"
+  // RE-KEYED 2026-12-25: r2r-thorp-27 -> -9, why: 27 buys goods in now (ea2fd379b6, what a place sells and buys), so the refused words are true there; the lowest r2r-thorp to which nothing comes
+  ['00585', 'r2r-thorp-9', 'buying in some of what its own land and trades do not provide', // VIABILITY-TRUE (G61): the twin's words take "some of"
     'gets through the year on its own land and trades, and goes without what they do not provide.'],
   // D13 STABLE-PICKS (point 120): each viability row below sits on a place that DRAWS the line it guards under the rendezvous
   // (DC2 for #00628; DC4 for #14073, #14072, #14075; DC3 out-hashing the rest but refused for #01134), so the old words red it

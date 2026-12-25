@@ -20,8 +20,9 @@ const texts = JSON.stringify([HISTORICAL_EVENTS_DATA, HISTORY_DESC_VARIANTS]);
 
 describe('W2-FIX-DATA: a history hook prints only where it is true', () => {
   it('a guard captain only where a watch stands, not a household levy (c04)', () => {
-    expect(admits(hook('A guard captain'), town(['Household levy']))).toBe(false);
-    expect(admits(hook('A guard captain'), town(['Town watch']))).toBe(true);
+    // SLIPS POWER 2026-12-25: the bought one is one of the watch, not its one captain
+    expect(admits(hook('One of the watch'), town(['Household levy']))).toBe(false);
+    expect(admits(hook('One of the watch'), town(['Town watch']))).toBe(true);
   });
   it('a journeyman denied mastership, and a guild master\'s records, only where a guild stands (c10)', () => {
     for (const start of ['A journeyman denied mastership', "A guild master's records"]) {

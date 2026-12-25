@@ -1,5 +1,7 @@
 # Settlement editor / EM-B2a1 — THE DM LAYER'S LEAF: a pure `src/domain/edit/dmLayer.js` that reads an override, applies an op to a layer and mints a deterministic DM id, with a unit battery that convicts a wrong leaf before anything imports it
 
+> HISTORICAL (a landed packet, a record of its day): its file and line addresses are of the tree it was built on.
+
 - **Status:** `LANDED`
   ⚠ The status value above stands ALONE on its line because `parsePacketHeader`
   (`scripts/implementation-packets.mjs:295-314`) anchors the status row at end-of-line and takes

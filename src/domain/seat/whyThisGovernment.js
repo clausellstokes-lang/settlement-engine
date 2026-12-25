@@ -29,6 +29,7 @@ import { prosperityLabelOf } from '../prosperityRank.js';
 import { KIND_OF_POWER } from '../../data/governmentGrid.js';
 import { eventOfReason } from './pastReasons.js';
 import { oldOrderOf, whyOnTheList } from './seatContest.js';
+import { sharesOf } from './seatState.js';
 import { MAKEUP_BOUNDS } from './wayOfRuling.js'; // the rule's own bounds, so that the reason a page gives never drifts from it
 
 /** A reason is named only where it added at least this much to the odds of the way that was drawn. */
@@ -70,26 +71,6 @@ const placeWord = (s) => ([...SMALL, 'town', 'city', 'metropolis'].includes(tier
 function wordsKeyOf(s, kind) {
   if (Object.hasOwn(WAY_WHY_LINES, kind)) return kind;
   return SMALL.includes(tierOf(s)) ? 'folkSmall' : 'folkLarge';
-}
-
-/**
- * The powers and their printed shares: the seat's own (the crisis's part aside), and the others, strongest first.
- * Blocs and movements lean on a power and are not counted. `held` is the stored seat itself, read here and handed on.
- * @param {any} s @returns {{ held: any, seat: { name: string, share: number }|null, others: Array<{ name: string, share: number }> }}
- */
-function sharesOf(s) {
-  const rows = /** @type {PowerRow[]} */ (Array.isArray(s?.powerStructure?.factions) ? s.powerStructure.factions : []);
-  const nameOf = (/** @type {PowerRow} */ r) => String(r.faction ?? r.name ?? '').trim();
-  const row = rows.find((r) => r?.isGoverning);
-  const held = s?.powerStructure?.seat;
-  const part = Number(held?.crisis?.part) || 0;
-  return {
-    held,
-    seat: row && nameOf(row) ? { name: nameOf(row), share: (Number(row.power) || 0) * (1 - part) } : null,
-    others: rows.filter((r) => r && !r.isGoverning && !r.of && nameOf(r))
-      .map((r) => ({ name: nameOf(r), share: Number(r.power) || 0 }))
-      .sort((a, b) => b.share - a.share || (a.name < b.name ? -1 : 1)),
-  };
 }
 
 /** The mages' houses the roll reads, by the catalogue's own names: the great ones, and the one that stands alone. */
@@ -193,7 +174,9 @@ function reasonWords(s, reasons) {
     if ((r.key === 'walls' || r.key === 'garrison') && wallsAndSoldiers) line = REASON_LINES.walls_garrison;
     if (r.key === 'monsters' && raided(s)) line = REASON_LINES.monsters_raids;
     if ((r.key === 'port' || r.key === 'crossroads') && besieged(s)) line = REASON_LINES[`${/** @type {'port' | 'crossroads'} */ (r.key)}_shut`];
-    if (r.key === 'near_equal' && (others[0]?.share ?? 0) > (seat?.share ?? 0)) line = REASON_LINES.near_equal_over;
+    const over = (others[0]?.share ?? 0) > (seat?.share ?? 0);
+    if (r.key === 'near_equal' && over) line = REASON_LINES.near_equal_over;
+    if (r.key === 'many_small' && over) line = REASON_LINES.many_small_over; // the sentence before has just named the stronger power
     if (!line) continue;
     const event = r.key === 'magic_disaster' ? eventOfReason(s?.history?.historicalEvents, r) : null;
     const words = lay(line, {

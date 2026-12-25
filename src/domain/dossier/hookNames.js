@@ -39,6 +39,10 @@ export const NAME_SLOT = '{name}';
 
 /** @param {string} named @param {NamedWho} [who] @returns {NamedHookForm} */
 const form = (named, who = 'any') => Object.freeze({ named, who });
+/** A line that sets the two against each other: nobody the holder has a friendly tie with is named by it. @param {string} line */
+const setsApart = (line) => /\bquarrel\b|wishes them ill|\brival\b|moved a fence|\bpunished\b|spoke against/.test(line);
+/** The ties that already set two people apart. */
+const APART = new Set(['rival', 'enemy']);
 
 /**
  * THE NAMED FORMS: the stored line, letter for letter, and the form it takes with a name. Only a line whose sentence
@@ -93,6 +97,7 @@ const SHARE = 2;
 const SHARE_OF = 3;
 
 /** @typedef {{ id?: unknown, name?: unknown, category?: unknown, influence?: unknown, plotHooks?: unknown }} PersonCard */
+/** @typedef {{ from?: unknown, to?: unknown, type?: unknown }} PersonTie */
 
 /** @param {PersonCard} card @returns {string} the card's id, '' where it has none */
 const idOf = (card) => (typeof card?.id === 'string' || typeof card?.id === 'number' ? String(card.id) : '');
@@ -106,7 +111,7 @@ const first = (a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0);
 
 /**
  * The named forms of one town, drawn from the maker's own whole record.
- * @param {{ _seed?: unknown, npcs?: ReadonlyArray<PersonCard> } | null | undefined} settlement the maker's own record
+ * @param {{ _seed?: unknown, npcs?: ReadonlyArray<PersonCard>, relationships?: unknown } | null | undefined} settlement the maker's own record
  * @returns {(personId: unknown, line: unknown) => string | null} for a person of the town and the line shown for them:
  *   the named form, or null where the line stands as it is
  */
@@ -117,6 +122,8 @@ export function hookNamesOf(settlement) {
     const seed = String(settlement?._seed ?? '');
     const cards = (Array.isArray(settlement?.npcs) ? settlement.npcs : []).filter((c) => c && typeof c === 'object' && idOf(c) !== '' && nameOf(c) !== '');
     for (const card of cards) if (!people.has(idOf(card))) people.set(idOf(card), card);
+    const together = new Set((Array.isArray(settlement?.relationships) ? /** @type {PersonTie[]} */ (settlement.relationships) : [])
+      .filter((t) => t && typeof t === 'object' && !APART.has(String(t.type))).flatMap((t) => [`${t.from}|${t.to}`, `${t.to}|${t.from}`]));
     /** each holder's wish: the first of its ranking @type {Array<{ holder: string, line: string, target: string, rank: [number, string] }>} */
     const wishes = [];
     for (const [holder, card] of people) {
@@ -125,7 +132,7 @@ export function hookNamesOf(settlement) {
       if (!shape || key(`${seed}::${holder}::named`) % SHARE_OF >= SHARE) continue;
       /** @type {[number, string] | null} */ let best = null;
       for (const [other, their] of people) {
-        if (other === holder || nameOf(their) === nameOf(card) || !admits(their, shape.who)) continue;
+        if (other === holder || nameOf(their) === nameOf(card) || !admits(their, shape.who) || (setsApart(line) && together.has(`${holder}|${other}`))) continue;
         /** @type {[number, string]} */ const at = [key(`${seed}::${holder}::names::${other}`), other];
         if (best === null || first(at, best) < 0) best = at;
       }

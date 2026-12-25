@@ -104,6 +104,7 @@ export function hookWithPapers(words, events) {
 export const HOOKS_TOLD_LATER = Object.freeze([
   [1, /\ba would-be heir approaches outsiders to investigate a rival's past\b/i, 'a family passed over in the succession wants outsiders to find out how it was decided'],
   [10, /\bthe ailing ruler wants a final errand completed before naming a successor\b/i, 'the last errand of a dying ruler was never finished, and someone here still wants it done'],
+  [10, /\bsomeone who hopes to lead next wants an errand done quietly before people choose\b/i, 'someone who hoped to lead wanted an errand done quietly, and it was never finished'],
   [LAST_CENTURY, /\bsomeone is poisoning the ruler slowly, and someone in the household knows\b/i, 'the ruler was being poisoned slowly, and someone in the household knew'],
   [LAST_CENTURY, /\ba forged document is about to be introduced as evidence; someone knows it's fake\b/i, 'a forged document was used as evidence, and someone knew it was forged'],
   [LAST_CENTURY, /\ban innocent person has been identified as a spy and is about to be executed\b/i, 'an innocent person was taken for a spy and executed'],

@@ -118,7 +118,8 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
 
   test('(c) the positive controls: each real row\'s stored line fires; the printed line is its twin', () => {
     // C131929 / C143085 (9a.structure): the stored Safe line's "limited foothold" beside an organised syndicate
-    const m36 = town('bar0-metropolis-calm-rand-36');
+    // RE-KEYED 2026-12-25: rand-36 -> rand-2, why: 36 draws another of the pool's lines now; the lowest of its family with one ring that draws this one
+    const m36 = town('bar0-metropolis-calm-rand-2');
     expect(criminalStructureKeyOf(m36)).toBe('organized');
     expect(m36.economicState.safetyProfile.safetyDesc, 'C131929: the draw is not moved').toMatch(LIMITED_ORG);
     expect(deriveSafetyLine(m36, { audience: 'owner' })).toContain('organized crime answers to one ring.');
@@ -142,7 +143,8 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     expect(deriveGuardAssessment(v28, { audience: 'owner' })).toMatch(/^The local watch is thinly kept\b/);
     // C199950 (9a.militia): the Safe line beside a militia alone
     // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-village-calm-rand-27, which draws another line now; the lowest of its family with a militia alone that draws it
-    const v27 = town('bar0-village-calm-rand-24');
+    // RE-KEYED 2026-12-25: rand-24 -> rand-31, why: 24 draws another line now; the lowest of its family with a militia alone that draws it
+    const v27 = town('bar0-village-calm-rand-31');
     expect(v27.economicState.safetyProfile.safetyDesc).toMatch(MILITIA_PRESENT);
     expect(deriveSafetyLine(v27, { audience: 'owner' })).toContain(MILITIA_TURNS_OUT);
     // C51048 (9a.pay, 10e-pay): "well paid" beside the commander's own pay cut

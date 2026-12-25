@@ -306,12 +306,12 @@ export function deriveViability(settlement) {
     const said = pick(goods
       ? [
         ['DG1', `${town} can stand, but only while ${goods} ${many ? 'keep' : 'keeps'} arriving and the routes that bring ${many ? 'them' : 'it'} stay open.`],
-        ['DG2', `${town}'s trades run on ${goods} brought in from elsewhere; if that supply stopped, they would stop with it.`],
+        ['DG2', `Some of ${town}'s trades run on ${goods} brought in from elsewhere; if that supply stopped, they would stop with it.`],
         ['DG3', `${town} works well enough, as long as nobody cuts it off from the ${goods} it buys in.`],
       ]
       : [
         ['DN1', `${town} can stand, but only while the goods it buys in keep arriving and the routes that bring them stay open.`],
-        ['DN2', `${town}'s trades run on goods brought in from elsewhere; if that supply stopped, they would stop with it.`],
+        ['DN2', `Some of ${town}'s trades run on goods brought in from elsewhere; if that supply stopped, they would stop with it.`],
       ]);
     return {
       viable: true, verdict: 'dependent', label: VIABILITY_LABEL.dependent,

@@ -52,7 +52,7 @@ describe('the houses\' moves in a crisis, on every road a reader takes', () => {
     expect(t).toEqual({ kinds: JSON.parse(JSON.stringify(unsaid.MOVE_KINDS)), powers: JSON.parse(JSON.stringify(unsaid.CRISIS_POWERS)) });
   });
 
-  it('with nothing closed every move stands on every road; the houses that hold back, and what the settlement remembers of its seats, are on none, the whole share among them', async () => {
+  it('with nothing closed the moves stand whole on each road; the houses that hold back, and what the settlement remembers of its seats, are on none, the whole share among them', async () => {
     const remembers = { ...siege, townPlaces: { ...siege.townPlaces, seats: [{ power: 'Religion', id: null }] } };
     const pass = async (/** @type {boolean} */ full) => {
       const all = await sent(remembers, [], full);

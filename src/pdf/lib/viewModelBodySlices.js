@@ -405,7 +405,7 @@ export function resourcesSlice(active) {
     availableCommodities: commoditiesListed(s).map((c) => c.label), // the raw commodities, as the tab lists them
     // resourceAnalysis emits exports/gaps/priorityNotes (resourceGenerator); the
     // old exportPotential/structuralGaps/v.priorityNotes reads never resolved.
-    exportPotential:    ra?.exports || ra?.exportPotential || s?.exportPotential || [],
+    exportPotential:    (ra?.exports ? exportPotentialShown(s) : null) || ra?.exportPotential || s?.exportPotential || [],
     // READER-R1 (the chair's rulings 1 and 3): the DM document prints the record-read gap
     // lines, in the house voice, and neither the generator's raw gap rows nor its priority
     // notes (the sliders' text); the web tab reads the same helper.
@@ -490,3 +490,4 @@ function exploitationEntriesOf(s) {
   }), (e) => e.name));
 }
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
+import { exportPotentialShown } from '../../domain/display/exportPotentialShown.js';
