@@ -122,7 +122,7 @@ What was said before these six is looked up in src/data/people/linesSaidBefore.j
 
 ## The second readers
 
-CURES OF THE SECOND READERS: HEAD_PLACE
+CURES OF THE SECOND READERS: DONE at fcd5f54b1
 
 1. A line the maker chose is the line that is printed. The person's page offers only what fits (`whatFitsIn` in linesThatFit.js, asked by the
    listers of src/domain/townEdit/personAttribute.js), and a line chosen, dealt by the die or typed there is marked on the card as the maker's
