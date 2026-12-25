@@ -127,7 +127,7 @@ describe('BAR7-SCENES item 3 (9g.margin, the chair\'s PM1): the war\'s requisiti
       expect(t, p).toContain('requisition order');
       for (const denial of ['cannot afford', 'running thin']) expectAbsentWithAnchor(t, denial, 'signed a requisition order last week', p);
     }
-    for (const p of ['Moderate', 'Poor', 'Struggling']) expect(String(losing(p).text), p).toMatch(/cannot afford and could not refuse[^]*running thin/);
+    for (const p of ['Moderate', 'Poor', 'Struggling']) expect(String(losing(p).text), p).toMatch(/could not be refused, and that the place cannot afford[^]*running thin/) /* 2026-12-25: "it" is not said of the one who governs */;
     expect(declarationOf(losing('Comfortable')).excludes).toContain('legitimacy crisis'); // the row keeps its declaration
   });
 });

@@ -5,7 +5,7 @@
  *
  * Every sample settlement as it is visited (the Library's own cards, forked), and each again with magic switched off on the form, is
  * read whole: every page of its dossier as the page census walks it, the PDF, the Foundry journal of the site's own export and the one
- * the standalone module makes; and the reason the adding pages give for a house that needs magic. No line speaks of magic and of the world at once. The choice on the form ("Magic in the world") is the
+ * the standalone module makes; and the reason the adding pages give for a house that needs magic. No line speaks of magic and of the world at once. The choice on the form ("Magic") is the
  * game master's own and stays (tests/components/createWorkflowRail.test.jsx, ConfigurationPanel.jsx).
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';

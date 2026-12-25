@@ -2,15 +2,15 @@
 /**
  * track-voice-overhaul.mjs — progress tracker for the Voice & Tone overhaul.
  *
- * A separate workstream is rewriting every user-facing string to the
- * `docs/VOICE_AND_TONE.md` bible (calm campaign archivist: ONE idea per sentence,
- * ZERO em dashes, no exclamation points in copy, state-don't-sell). That pass
+ * A separate workstream was rewriting every user-facing string to the voice of
+ * its day; what the site's words follow now is docs/BRAND_AND_STYLE.md, part two
+ * (one idea to a sentence, no long dash, no exclamation mark). That pass
  * stashes/resets the working tree, so structural UI work must wait until it
  * reaches a logical checkpoint. This tool measures that progress objectively and
  * tells us (and a poller) when it's safe to begin.
  *
- * PRIMARY METRIC: em dashes inside STRING / TEMPLATE literals (the bible's single
- * hardest, most-violated rule — "zero em dashes in any user-facing string"). Code
+ * PRIMARY METRIC: em dashes inside STRING / TEMPLATE literals (the guide's
+ * section 18: "No long dash"). Code
  * comments are explicitly out of scope, so we tokenize and only count dashes that
  * sit inside a quoted string, never in a // or /* *\/ comment.
  * SECONDARY: exclamation points inside string literals (also banned in copy).

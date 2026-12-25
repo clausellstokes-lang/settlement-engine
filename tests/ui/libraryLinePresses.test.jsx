@@ -96,11 +96,11 @@ describe('"Visit" opens the dossier exactly as the name does', () => {
     it(`at ${width}: the same act with the same settlement, from "Visit", from the name and from the line itself; once a press`, () => {
       M.width = width;
       const p = line(DRAFT);
-      const visit = screen.getByRole('button', { name: 'Visit Greenhollow' });
+      const visit = screen.getAllByRole('button', { name: 'Visit Greenhollow' })[1];
       expect(visit.textContent.trim()).toBe('Visit');
       expect(inkOf(visit), 'the sepia press').toBe(kindInk('secondary'));
       fireEvent.click(visit);
-      fireEvent.click(screen.getByRole('button', { name: 'Open Greenhollow' }));
+      fireEvent.click(screen.getAllByRole('button', { name: 'Visit Greenhollow' })[0]);
       fireEvent.click(screen.getByTestId('settlement-card'));
       expect(p.onView.mock.calls).toEqual([[DRAFT], [DRAFT], [DRAFT]]);
     });

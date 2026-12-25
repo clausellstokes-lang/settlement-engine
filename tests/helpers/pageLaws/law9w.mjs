@@ -60,7 +60,7 @@ const FOOD_PLENTY = /\b(more than enough to get through a hard year|keeps itself
 const FOOD_SOFT = /\b(nobody looks hungry|eats well enough and does not talk about it|nobody goes hungry|never goes hungry)\b/;
 // (d) the money margin (C15153; negatives C12371 C27960), against the page's own lines that the purse is thin
 const MONEY_UP = /\b(closes every year ahead|there are reserves behind it|ends each year with money to spare|has reserves deep enough to ride out|With a little left over each year|pays its own way and has a little in hand|treasury takes in a little more than it pays out)\b/;
-const MONEY_DOWN = /\b(It is also running thin|signed a requisition order [^.]*that it cannot afford|chronically underfunded\)|holds no reserve at all|treasury borrowed [^.]*every year since|cannot pay (?:its|the) (?:garrison|watch|soldiers))\b/;
+const MONEY_DOWN = /\b(It is also running thin|signed a requisition order [^.]*that (?:it|the place) cannot afford|chronically underfunded\)|holds no reserve at all|treasury borrowed [^.]*every year since|cannot pay (?:its|the) (?:garrison|watch|soldiers))\b/;
 const MONEY_WAR = /\bThe war takes most of the money\b/;
 const MONEY_RECONCILED = /\b(had money laid by (?:before|when))\b/;
 // (e) the first food source (C41850), against the page's own source line

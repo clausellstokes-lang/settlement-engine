@@ -263,7 +263,7 @@ function SummaryTab({ settlement:r }) {
               return <div key={i} style={{display:'flex',alignItems:'flex-start',gap:8,padding:'6px 8px',background:swatch['#FAF8F4'],borderLeft:`3px solid ${iHigh?'#8b1a1a':'#a0762a'}`}}>
                 <div style={{flex:1,minWidth:0}}>
                   <span style={{fontSize:FS.sm,fontWeight:700,color:ink}}>{c.parties?.[0]}</span>
-                  <span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted}}> vs </span>
+                  <span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted}}> against </span>
                   <span style={{fontSize:FS.sm,fontWeight:700,color:ink}}>{c.parties?.[1]}</span>
                   <span style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:iHigh?'#8b1a1a':'#a0762a',background:iHigh?'#fdf0f0':'#faf4e8',padding:'0 4px',marginLeft:6}}>{iHigh?'HIGH':'MOD'}</span>
                   {c.issue&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),color:second,margin:'2px 0 0',lineHeight:1.3}}>{c.issue}</p>}

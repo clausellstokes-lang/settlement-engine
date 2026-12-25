@@ -365,7 +365,7 @@ function DesignNext() {
           <Step>Press its row until it reads <Q>Forced</Q> or <Q>Excluded</Q>. <Q>Allowed</Q> leaves it to chance.</Step>
         </ol>
         <p>A forced institution is placed whatever the size, even beside one it usually rules out. In a settlement too small for it, the rest of the dossier may not mention it.</p>
-        <p>Two things overrule you. A shipyard needs the sea, and no magical institution is placed while <Q>Magic in the world</Q>, the last choice under <Q>Foundations</Q>, is at <Q>No</Q>.</p>
+        <p>Two things overrule you. A shipyard needs the sea, and no magical institution is placed while <Q>Magic</Q>, the last choice under <Q>Foundations</Q>, is at <Q>No</Q>.</p>
         <p>An excluded institution takes its services with it: without a tanner, no one sells tanned leather.</p>
         <p><Q>Services</Q> and <Q>Exports</Q> work the same way. For a service such as curse removal, force it and the institution it is listed under.</p>
         <p>Your choices stay set, and shape every settlement you forge after this one. <Q>Clear all</Q> lifts what you have forced or excluded.</p>

@@ -124,7 +124,7 @@ export const en = Object.freeze({
       eyebrow:    'Welcome back',
       titleTpl:   'It’s been {days} days, {name}.',
       bodyTpl:    'How did your session in {settlementName} go?',
-      openCta:    'Open {settlementName}',
+      openCta:    'Visit {settlementName}',
       followUp:   'Forge a follow-up',
       streakTpl:  '{count} sessions in {weeks} weeks. Cartographer pays for itself in two.',
       streakLink: 'see what it unlocks →',
@@ -840,7 +840,7 @@ export const en = Object.freeze({
         body: 'Set how near the monsters are. In a safe heartland they are rumours; on an active frontier patrols are out; in an embattled region the militia matters most and doors are locked at dusk.',
       },
       magicLevel: {
-        title: 'Magic in the world',
+        title: 'Magic',
         body: 'Yes: magic shapes which institutions stand and who lives there. No: a historical settlement with no magic.',
       },
       tier: {
@@ -1226,7 +1226,7 @@ export const en = Object.freeze({
     // string, never a person, and the copy has to sound like that is true.
     civilityName:        'That name cannot be used. If this is wrong, write to Support.',
     civilityComment:     'That comment cannot be posted. If this is wrong, write to Support.',
-    civilityShareText:   'Some of that wording can’t be published. If this is wrong, write to Support.',
+    civilityShareText:   'Some of that wording cannot be published. If this is wrong, write to Support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
     // burn-down correction: the identity section shipped its own failures as raw
     // literals and reddened the error-copy ratchet. The WORDING here is the

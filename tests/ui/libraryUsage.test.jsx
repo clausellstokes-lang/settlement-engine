@@ -52,12 +52,13 @@ async function library() {
 /** What was sent of the Library's own acts, in order, and of the other two events. */
 const acts = () => M.sent.filter(([e, p]) => e === 'TOOL_USED' && p.tool === 'library').map(([, p]) => p.act);
 const events = (name) => M.sent.filter(([e]) => e === name);
-const line = (name) => screen.getByRole('button', { name: `Open ${name}` }).closest('tr');
+// the name and the button beside it are both spoken "Visit" and the name (docs/BRAND_AND_STYLE.md, 16): the name stands first
+const line = (name) => screen.getAllByRole('button', { name: `Visit ${name}` })[0].closest('tr');
 
 describe('what opens a settlement', () => {
   for (const [how, code, press] of [
-    ['"Visit"', 'visit', () => fireEvent.click(screen.getByRole('button', { name: 'Visit Hearthfell' }))],
-    ['its name', 'picture', () => fireEvent.click(screen.getByRole('button', { name: 'Open Hearthfell' }))],
+    ['"Visit"', 'visit', () => fireEvent.click(screen.getAllByRole('button', { name: 'Visit Hearthfell' })[1])],
+    ['its name', 'picture', () => fireEvent.click(screen.getAllByRole('button', { name: 'Visit Hearthfell' })[0])],
     ['its picture', 'picture', () => fireEvent.click(line('Hearthfell').querySelector('img'))],
   ]) {
     test(`${how}: one act, and the settlement told as opened again once`, async () => {
@@ -97,7 +98,7 @@ describe('"Delete" and its question', () => {
     await yes();
     expect(acts()).toEqual(['delete']);
     expect(events('SETTLEMENT_DELETED')).toHaveLength(1);
-    expect(screen.queryByRole('button', { name: 'Open Hearthfell' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Visit Hearthfell' })).toBeNull();
   });
 
   test('for several: chosen, asked, kept, asked and answered yes: one deletion told for each', async () => {
@@ -160,7 +161,7 @@ test('what is sent of the Library holds the tool and the act and nothing else: n
   fireEvent.click(screen.getByRole('button', { name: 'Select' }));
   fireEvent.click(screen.getByRole('button', { name: 'Delete Ashford' }));
   fireEvent.click(screen.getByRole('button', { name: 'Keep' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Visit Hearthfell' }));
+  fireEvent.click(screen.getAllByRole('button', { name: 'Visit Hearthfell' })[1]);
   await settle();
   const sent = events('TOOL_USED').filter(([, p]) => p.tool === 'library').map(([, p]) => p);
   expect(sent).toEqual([{ tool: 'library', act: 'several' }, { tool: 'library', act: 'delete' }, { tool: 'library', act: 'delete_kept' }, { tool: 'library', act: 'visit' }]);
