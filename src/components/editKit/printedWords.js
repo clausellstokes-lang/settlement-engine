@@ -1,6 +1,6 @@
 import { partAt, partFields } from '../../domain/editKit/partFields.js';
 import { hookPlace } from '../../domain/editKit/hookSlots.js';
-import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
+import { churchLineShown, constraintShown } from '../../domain/display/churchLinesElsewhere.js';
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js';
 import { tieLineShown } from '../../domain/display/tieLineShown.js';
 import { deriveGuardAssessment, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
@@ -32,7 +32,7 @@ const SAID = Object.freeze({
   'guard.guardEffectivenessDesc': (_words, _part, s) => deriveGuardAssessment(s, { audience: 'owner' }),
   'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }),
   'crimePattern.desc': (words, _part, s) => churchLineShown(words, s),
-  'person.activeConstraint': (words, part, s) => churchLineShown(npcOnImportsOf(s, { ...part, activeConstraint: words }).activeConstraint || words, s),
+  'person.activeConstraint': (words, part, s) => constraintShown(npcOnImportsOf(s, { ...part, activeConstraint: words }).activeConstraint || words, s),
   'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf),
 });
 const HOOKS = new Set(['plotHooks', 'hook', 'line']);

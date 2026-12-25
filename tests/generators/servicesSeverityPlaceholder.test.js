@@ -42,7 +42,8 @@ for (const settType of ['village', 'town', 'city', 'metropolis']) {
 }
 // RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lawless service opens in none of the 160 now; the floor (one place) stands and the
 // sample takes a further seed of the city family, the lowest of sev-<size>-40..239 where it opens
-SWEEP.push({ ...SWEEP[80], _seed: 'sev-city-203' });
+// RE-KEYED 2026-12-25: sev-city-203 -> sev-village-59, the lowest of sev-<size>-0..129 where it opens now
+SWEEP.push({ ...SWEEP[0], _seed: 'sev-village-59' });
 
 describe('services — SEVERITY placeholder is retired', () => {
   it('no generated service description contains the raw SEVERITY placeholder', () => {

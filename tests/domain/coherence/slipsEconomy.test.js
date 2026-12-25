@@ -14,12 +14,19 @@ import { magicNoteStanding } from '../../../src/domain/display/magicProvisionSho
 import { npcGoalShownOf } from '../../../src/domain/display/npcInteriorityRead.js';
 import { outputInWords } from '../../../src/domain/display/outputInWords.js';
 import { pricesSaidOf } from '../../../src/domain/display/priceShown.js';
-import { supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
+import { chainLineShown, supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
 import { importsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { resourceGapLines } from '../../../src/domain/display/validationOnPage.js';
 import { WARE_NAMES } from '../../../src/domain/display/wareNames.js';
 import { foodwaysLineOf } from '../../../src/domain/foodways.js';
 import { waresBroughtBy } from '../../../src/domain/supply/goodsTownInputs.js';
+import { waresSold } from '../../../src/domain/supply/waresSold.js';
+import { serviceKindOf } from '../../../src/data/serviceKinds.js';
+import { OUTSIDER_IMPRESSIONS } from '../../../src/data/dailyLife/outsiderImpressions.js';
+import { deriveCausalState } from '../../../src/domain/causalState.js';
+import { deriveDailyLife } from '../../../src/domain/dailyLife.js';
+import { foundationBandShown } from '../../../src/domain/display/foundationBandShown.js';
+import { housesShortOf } from '../../../src/domain/facts/houseInputAtHand.js';
 import { GOODS_TABLE } from '../../../src/data/goodsTable.js';
 import { buildJournalPages } from '../../../src/foundry/journalPages.js';
 import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
@@ -120,9 +127,41 @@ describe('who makes what, and of what', () => {
   });
 });
 
+describe('magic and healing', () => {
+  /** @param {string} seed @param {string} size @param {any} [dials] */
+  const born = (seed, size, dials = {}) => JSON.parse(JSON.stringify(generateSettlementPipeline(birthConfig({ settType: size, ...dials }), null, { seed, customContent: {} })));
+  test('strong magic on worked-out ground: the mark, the scene, the resources and the chain of a mine or a quarry say one thing', () => {
+    const grounds = ['stone_quarry', 'marshlands', 'iron_deposits', 'coal_deposits'];
+    const dials = { magicExists: true, priorityMagic: 90, selectedStresses: [], selectedStressesRandom: false, nearbyResourcesRandom: false, nearbyResources: [...grounds, 'grain_fields'], nearbyResourcesState: Object.fromEntries(grounds.map((g) => [g, 'depleted'])), terrainOverride: 'river' };
+    let helped = 0; const wrong = [];
+    for (const [size, n] of [['village', 0], ['village', 17], ['town', 1], ['town', 4], ['city', 0], ['city', 11]]) {
+      const s = born(`mg-${size}-${n}`, size, dials), gaps = resourceGapLines(s).map((l) => l.impact);
+      for (const { name } of s.institutions.filter((/** @type {any} */ i) => /^(Mine|Stone quarry|Peat cutter)/.test(i.name))) {
+        const word = supplyOfHouse(s, name)?.words ?? '', own = s.economicState.activeChains.filter((/** @type {any} */ c) => c.processingInstitutions.includes(name) && c.resourceDepleted);
+        const magic = own.some((/** @type {any} */ c) => c.magicNote); if (magic) helped += 1;
+        const told = gaps.some((g) => g.startsWith('The ') && g.toLowerCase().includes(name.toLowerCase().replace(/ \(.*/, '')));
+        if (/^Stopped/.test(word) === magic || housesShortOf(s).has(name) !== /^(Stopped|Short)/.test(word) || told !== /^Stopped/.test(word)) wrong.push(`${s.name}: ${name} "${word}", magic ${magic}, scene ${housesShortOf(s).has(name)}, resources ${told}`);
+      }
+      for (const c of chainsOnPage(s)) if (magicNoteStanding(c, s) && c.resourceDepleted && /^Stopped/.test(chainLineShown(s, c).word)) wrong.push(`${s.name}: ${c.chainId} ${chainLineShown(s, c).word}`);
+    }
+    expect(helped).toBeGreaterThan(3);
+    expect(wrong).toEqual([]);
+  });
+  test('a traveller finds the sick ill cared for only where the page says that healing falls short', () => {
+    const lines = OUTSIDER_IMPRESSIONS['services.healing'].map((l) => l.text);
+    const towns = [...TOWNS.map(({ s }) => s), born('ec-city-3', 'city'), born('ec-city-4', 'city'), born('ec-city-14', 'city')]; // three that the page calls adequate
+    const told = towns.map((s) => ({ s, line: lines.find((l) => String(deriveDailyLife(s).outsider_impressions?.text ?? JSON.stringify(deriveDailyLife(s))).includes(l)), band: foundationBandShown(s, 'healing_capacity', deriveCausalState(s).bands.healing_capacity) }));
+    expect(told.filter(({ line }) => line).length).toBeGreaterThan(0);
+    expect(told.filter(({ line, band }) => line && ['adequate', 'surplus'].includes(band)).map(({ s, line }) => `${s.name}: ${line}`)).toEqual([]);
+  });
+});
+
 describe('what comes from outside', () => {
   test('"Trade dependent" stands where an import names what is bought in', () => {
     expect(where(({ s }) => list(s.economicState.supplyMarks).filter((m) => supplyOfHouse(s, m.house)?.state === 'bought' && !m.wares.some((/** @type {string} */ w) => brought(s, w))).map((m) => `${m.house}: ${m.wares}`))).toEqual([]);
+  });
+  test('an entry that is itself a good is said to come from outside only where an import names it', () => {
+    expect(where(({ s }) => entriesOf(s).flatMap(({ row, price }) => { const wares = waresSold(serviceKindOf(row.name, row.institution)?.entry ?? {}); return /Some of it has to come from outside/.test(price?.line ?? '') && wares.length && !wares.some((w) => brought(s, w, 0)) ? [row.name] : []; }))).toEqual([]);
   });
   test('a price that names a ware from outside names one the imports have', () => {
     const wareOf = new Map(Object.entries(WARE_NAMES).map(([w, noun]) => [noun, w]));

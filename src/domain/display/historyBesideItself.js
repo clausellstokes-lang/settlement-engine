@@ -27,11 +27,11 @@ const BEYOND_MEMORY = 60;
 /** From here the page says "two generations" (generalStateProse.js :: yearBand). */
 const TWO_GENERATIONS = 40;
 
-/** @type {ReadonlyArray<readonly [RegExp, string]>} */
+/** The writer's five sentences, each matched whole: a maker's own sentence of newcomers is no line of this table. @type {ReadonlyArray<readonly [RegExp, string]>} */
 const FIRST_FAMILIES = Object.freeze([
-  [/\bNewcomers and the old population fell\b/, 'Newcomers and the first families fell'],
-  [/\bNewcomers and long-settled residents (disliked?)\b/, 'Newcomers and the first families $1'],
-  [/\bbetween the newcomers and the old population\b/, 'between the newcomers and the first families'],
+  [/^Newcomers and the old population (fell into small quarrels that went on for years|are always quarrelling over small things)(?=\.?$)/, 'Newcomers and the first families $1'],
+  [/^Newcomers and long-settled residents (disliked each other for years without coming to blows|dislike each other, though it has not come to blows)(?=\.?$)/, 'Newcomers and the first families $1'],
+  [/^There was steady friction between the newcomers and the old population, though it was rarely violent(?=\.?$)/, 'There was steady friction between the newcomers and the first families, though it was rarely violent'],
 ]);
 
 /**
@@ -39,7 +39,7 @@ const FIRST_FAMILIES = Object.freeze([
  * @param {string} line @param {EventRow} event @param {HistoryRow} history @returns {string}
  */
 export function eventLineBeside(line, event, history) {
-  let out = line.replace(/\btrade that had built the settlement failed\b/, 'trade that the settlement lived by failed');
+  let out = line.replace(/\btrade that had built the settlement failed, and within a few hard years the money was gone(?=\.?$)/, 'trade that the settlement lived by failed, and within a few hard years the money was gone');
   const then = years(history.age) - years(event.yearsAgo); // a tension of today has no years: the place as old as it is
   if (years(history.age) > 0 && then <= FIRST_FAMILIES_YEARS) for (const [re, said] of FIRST_FAMILIES) out = out.replace(re, said);
   return out;
@@ -104,6 +104,7 @@ export function hookWithPapers(words, events) {
 export const HOOKS_TOLD_LATER = Object.freeze([
   [1, /\ba would-be heir approaches outsiders to investigate a rival's past\b/i, 'a family passed over in the succession wants outsiders to find out how it was decided'],
   [10, /\bthe ailing ruler wants a final errand completed before naming a successor\b/i, 'the last errand of a dying ruler was never finished, and someone here still wants it done'],
+  [10, /\bsomeone who hopes to lead next wants an errand done quietly before people choose\b/i, 'someone who hoped to lead wanted an errand done quietly, and it was never finished'],
   [LAST_CENTURY, /\bsomeone is poisoning the ruler slowly, and someone in the household knows\b/i, 'the ruler was being poisoned slowly, and someone in the household knew'],
   [LAST_CENTURY, /\ba forged document is about to be introduced as evidence; someone knows it's fake\b/i, 'a forged document was used as evidence, and someone knew it was forged'],
   [LAST_CENTURY, /\ban innocent person has been identified as a spy and is about to be executed\b/i, 'an innocent person was taken for a spy and executed'],
@@ -112,8 +113,8 @@ export const HOOKS_TOLD_LATER = Object.freeze([
   [BEYOND_MEMORY, /\bthe quarantine was used to settle old scores, and the survivors remember exactly who\b/i, 'the quarantine was used to settle old scores, and some families still know whose'],
   [BEYOND_MEMORY, /\ba confession was extracted from a scapegoat; the real arsonist still lives in town\b/i, 'a confession was extracted from a scapegoat; the real arsonist was never named'],
   [BEYOND_MEMORY, /\ba caravan master swears the collapse was arranged, and kept the correspondence to prove it\b/i, 'a caravan master swore the collapse was arranged, and the letters that prove it still exist'],
-  [TWO_GENERATIONS, /\bit names people still in office\b/i, 'it names families still in office'],
-  [TWO_GENERATIONS, /\bkept records that would expose people still in power\b/i, 'kept records that would expose families still in power'],
+  [TWO_GENERATIONS, /\ba list of everyone who informed on the rebels survived, and it names people still in office\b/i, 'a list of everyone who informed on the rebels survived, and it names families still in office'],
+  [TWO_GENERATIONS, /\bresistance fighters kept records that would expose people still in power\b/i, 'resistance fighters kept records that would expose families still in power'],
 ]);
 
 /**

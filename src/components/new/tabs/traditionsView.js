@@ -6,6 +6,7 @@
  */
 import { orderByName } from '../../../design/organic/lookOrder.js';
 import { calendarLineOf, motifChipOf, mutationCausePrinted } from '../../../domain/traditions/shownTraditions.js';
+import { epithetShown } from '../../../domain/traditions/epithetShown.js';
 
 export const OUTCOME_LABEL = {
   triumph: 'a triumph', good: 'well kept', modest: 'modestly kept',
@@ -30,7 +31,7 @@ export function traditionRowOf(rec, preview, sameWindowAs = null, calendarLine =
   // restating "founding" (chair ruling 2026-10-30).
   const provenance = log.length > 0
     ? `${log.length} ${log.length === 1 ? 'change' : 'changes'} recorded: ${recentCauses.join('; ')}`
-    : ((preview && !rec.custom) ? null : (rec.expression?.epithet || null));
+    : ((preview && !rec.custom) ? null : epithetShown(rec));
   // The motif chip names the ELEMENT; the act is printed only when the name does not
   // already end in it (every generated name does; an authored one may not).
   // A shared-page row (CTR9) carries its chip as the owner's save drew it.

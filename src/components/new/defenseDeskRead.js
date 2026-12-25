@@ -82,7 +82,7 @@ export function defenseDeskRead(settlement, options = {}) {
   // ⛔ EVERY GATE IS IN ITS READ'S OWN STATEMENT (ARM 3), the economy desk's idiom verbatim.
   const state = options.publicDossier ? publicLens(r, 'state') : defenseStateProse(r, deskOpts);
   const threat = options.publicDossier ? publicLens(r, 'threat') : defenseThreatProse(r, deskOpts);
-  const forces = eachSaidOfMany(options.publicDossier ? publicLens(r, 'forces') : defenseForcesProse(r, deskOpts), r); // the one charter hall, or a city's several guilds
+  const forces = options.publicDossier ? eachSaidOfMany(publicLens(r, 'forces'), r) : defenseForcesProse(r, deskOpts); // a shared copy saved before may hold the one charter hall of a city's several guilds
   const posture = options.publicDossier ? publicLens(r, 'posture') : defensePostureProse(r, deskOpts);
   const status = options.publicDossier ? publicLens(r, 'status') : defenseMilitaryStatusProse(r, deskOpts);
   const wall = options.publicDossier ? publicLens(r, 'wall') : wallAfterBeasts(defenseWallRationaleProse(r, deskOpts), threat?.beasts); // G6 #9: one no-wall line
