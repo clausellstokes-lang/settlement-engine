@@ -16,7 +16,7 @@
 const row = (typed, to) => Object.freeze({ typed: Object.freeze(typed), to: Object.freeze(to) });
 
 const GUIDE = '/about/guide';
-/** Every sample a reader may visit (siteIndex.js :: samplePlaces): no address, for its press opens it. */
+/** Every sample a reader may visit (siteIndex.js :: samplePlaces), whichever its address: the mark by which a row below leads to them all. */
 export const VISITS = 'visit:';
 const part = (/** @type {string} */ id) => `/account?section=${id}`;
 

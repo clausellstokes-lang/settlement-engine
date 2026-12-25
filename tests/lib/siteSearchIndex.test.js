@@ -102,12 +102,13 @@ describe('the finding', () => {
 });
 
 describe('THE SAMPLES ARE FOUND', () => {
-  test('each by its name, by its size and by the words for an example, with its own line and no address', () => {
+  test('each by its name, by its size and by the words for an example, with its own line and the address of its page', () => {
     const found = (/** @type {string} */ typed) => find(typed).flatMap((g) => g.hits).filter((h) => h.place.sample).map((h) => h.place.name);
     expect(samplePlaces().map((p) => p.name)).toEqual(SAMPLES.map((s) => `Visit ${s.name}`));
     for (const s of SAMPLES) {
       const [first] = find(s.name)[0].hits;
-      expect([first.place.name, first.place.where, first.place.lines]).toEqual([`Visit ${s.name}`, 'Forge', [s.teaser]]);
+      // RE-AIMED 2026-12-25 (SAMPLE WORDS I): a visit leads to the sample's page in the Gallery; it had no address and opened on Forge
+      expect([first.place.name, first.place.where, first.place.lines, first.place.href]).toEqual([`Visit ${s.name}`, 'Gallery', [s.teaser], `/gallery/${s.name.toLowerCase().replaceAll(' ', '-')}`]);
       expect(found(`visit ${s.name}`)[0]).toBe(`Visit ${s.name}`);
       expect(found(s.tier), s.tier).toContain(`Visit ${s.name}`);
     }

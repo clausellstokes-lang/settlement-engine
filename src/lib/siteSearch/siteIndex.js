@@ -35,17 +35,18 @@ import { DOOR } from '../underDevelopment.js';
 import { HEADING, answersInName, askedAs, askedWords, lineFor, singular, wordsOf } from './siteMatch.js';
 import { SITE_SECTIONS } from './siteSections.generated.js';
 import { standsNow } from './siteSwitches.js';
+import { sampleNamed } from '../sampleAddress.js';
 import { SITE_WORDS, VISITS } from './siteWords.js';
 
 /**
  * @typedef {Object} SitePlace  one thing that can be found
- * @property {string} href      the address it opens at (a sample's is its own mark, and no address)
+ * @property {string} href      the address it opens at
  * @property {string} name      its name, as its page prints it
  * @property {string} where     where it stands, in quiet words
  * @property {ReadonlyArray<string>} lines  its text
  * @property {ReadonlyArray<string>} [doors]  the doors its mark names (components/UnderDevelopmentMark.jsx)
  * @property {'signed-out'} [only]  a page that only a signed-out reader is shown
- * @property {any} [sample]  a sample settlement, which its press visits
+ * @property {any} [sample]  a sample settlement of the site
  */
 
 /** The groups, in the order the page prints them where two hold an equally good answer. */
@@ -79,8 +80,8 @@ const SIGNED_OUT_PAGES = new Set(['signin', 'register', 'reset-password']);
 const DOOR_OF_PAGE = Object.freeze({ realm: [DOOR.REALM] });
 const nameOfView = (/** @type {string} */ view) => NAV.find((n) => n.id === view)?.label || routeLabelForView(view) || '';
 
-/** The sample settlements, each by the words of its own button, "Visit <name>"; its press visits it (hooks/useSampleFork.js), so it has no address. @returns {SitePlace[]} */
-export const samplePlaces = () => SAMPLES.map((s) => place({ href: `${VISITS}${s.id}`, name: `Visit ${s.name}`, where: nameOfView('generate'), lines: [s.teaser], sample: s }));
+/** The sample settlements, each by the words of its own button, "Visit <name>"; it leads where that button does, to the sample's page in the Gallery. @returns {SitePlace[]} */
+export const samplePlaces = () => SAMPLES.map((s) => place({ href: viewToPath('gallery', { slug: sampleNamed(s.name)?.slug }), name: `Visit ${s.name}`, where: nameOfView('gallery'), lines: [s.teaser], sample: s }));
 
 /** A view that is forwarded elsewhere, or whose time is over, is no page now. @param {string} view */
 const isPageNow = (view) => !redirectForView(view) && (view !== 'first-hundred' || firstHundredShown());

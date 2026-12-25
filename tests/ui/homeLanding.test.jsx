@@ -511,8 +511,9 @@ describe('HomeLanding — scrollable landing', () => {
     expect(screen.getByText('1 like')).toBeTruthy();
     expect(screen.queryByText('1 likes')).toBeNull();
     expect(screen.getByText('Population: 1,840')).toBeTruthy();
-    // The row's word is "Visit", the word of every door into a settlement (docs/BRAND_AND_STYLE.md, 16): the three rows and the page's own sample.
-    expect(screen.getAllByRole('button', { name: /^Visit / })).toHaveLength(4);
+    // The row's word is "Visit", the word of every door into a settlement (docs/BRAND_AND_STYLE.md, 16): the three rows; the page's own sample is a link since SAMPLE WORDS I.
+    expect(screen.getAllByRole('button', { name: /^Visit / })).toHaveLength(3);
+    expect(screen.getAllByRole('link', { name: /^Visit / }).map((a) => a.textContent)).toEqual([`Visit ${fixture.town.name}`]);
     expect(screen.queryByRole('button', { name: /^Open / })).toBeNull();
     for (const row of galleryRows.items) {
       expect(screen.getByRole('button', { name: `Visit ${row.name}` })).toBeTruthy();
@@ -531,14 +532,14 @@ describe('HomeLanding — scrollable landing', () => {
     galleryRows.items = [...own, ...others.slice(0, 2)];
     const { unmount } = renderLanding();
     expect(await sampleButtons()).toHaveLength(3);
-    expect(screen.queryAllByRole('button', { name: /^Open / })).toHaveLength(0);
+    expect(screen.queryAllByRole('button', { name: /^Visit / })).toHaveLength(0);
     unmount();
     // three of them: those three stand, and none of the site's own beside them; of seven, six
     for (const [there, stand] of /** @type {const} */ ([[3, 3], [7, 6]])) {
       galleryRows.items = [...own, ...others.slice(0, there)];
       const view = renderLanding();
       await screen.findByText('Ashford');
-      expect(screen.getAllByRole('button', { name: /^Open / }).map((b) => b.textContent)).toEqual(others.slice(0, stand).map((r) => `Open ${r.name}`));
+      expect(screen.getAllByRole('button', { name: /^Visit / }).map((b) => b.textContent)).toEqual(others.slice(0, stand).map((r) => `Visit ${r.name}`));
       view.unmount();
     }
     expect(galleryRows.asked.at(-1).pageSize, 'as many rows more as there are samples').toBe(6 + SAMPLE_SETTLEMENTS.length);
