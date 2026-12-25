@@ -39,7 +39,7 @@ Lists and recorded pages this lane moves, left for the chair: presumptionClasses
 voice baselines, generator-golden-master (words of the cards of a force that is not paid).
 
 Set to the new truth, each with its reason beside it: bar5LawBandFloor, bar5SafetyLawBand, defenseStateProseDesk (DS-DEF-8), engineChunkLazy (the path of the stress rank), dossierBarLive, dossierBarOneRow,
-galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRowsTrueUnderBand (one line), beastsGradeOneReader.walker (one row), crisisBlindDossierProse (it can set who is paid).
+galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRowsTrueUnderBand (one line), beastsGradeOneReader.walker (one row), crisisBlindDossierProse (it can set who is paid), proseWaveGate.walker (eight lines in one pool; the eighth is of slips-defence).
 
 ## The built site
 
