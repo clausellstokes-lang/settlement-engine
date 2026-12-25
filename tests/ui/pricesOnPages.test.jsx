@@ -30,6 +30,7 @@ const GIVEN = {
 let plain; let town; let siege;
 beforeAll(async () => {
   plain = await forgedTown();
+  plain.economicState.primaryImports = [...plain.economicState.primaryImports, 'Alchemical reagents']; // a reason names a ware from outside where an import does (the slips list, 49)
   town = pricedTown(plain, GIVEN);
   siege = pricedTown(await forgedTown('goods3-town-0', { selectedStresses: ['under_siege'] }), { services: [{ name: 'Fresh bread', step: 'quarter_more', why: 'want:under_siege' }, { name: 'Accommodation', step: 'triple' }] });
 }, 60_000);

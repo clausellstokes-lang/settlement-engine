@@ -313,7 +313,6 @@ const ALLOWED = Object.freeze([
   Object.freeze({
     why: "the stall is described with its own doubt, whenever fish can be had",
     lines: Object.freeze([
-      "data/institutionDescVariants.js :: A covered fish market under the market wardens. Salted, smoked and dried fish come in by cart whenever fish can be had, sold by weight and inspected for rot.",
     ]),
   }),
   Object.freeze({
