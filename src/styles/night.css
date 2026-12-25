@@ -7,7 +7,7 @@
    HOW IT HOLDS: every colour of the site has a name (design/tokens.js :: named, components/theme.js, organicVars.css), and this sheet gives the
    names their night values; by day it says nothing. The tokens' names are written on the root element itself (tokens.js ::
    emitCssTokens), which a sheet outranks by `!important` alone: that is its one use here.
-   It stands under `data-night` on the root (public/look.js, lib/look.js), which the reader's choice or their device sets. Print never has it. */
+   It stands under `data-night` on the root (public/look.js, lib/look.js), which the reader's choice or the clock sets. Print never has it. */
 :root {
   /* THE COLOURS THAT STAY, dark by day and by night, and the letters on them (components/theme.js :: STAYS) */
   --stay-dark: #1B1408;

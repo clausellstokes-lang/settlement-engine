@@ -5,15 +5,15 @@
  *      short list of those that stay as they are by day;
  *  (2) what is read is read: letters on every paper tone at 4.5 to 1, the words of every ink blot on its ink too, a strong line at 3 to 1;
  *  (3) by day the sheet says nothing: every night value stands under `data-night`, on a screen alone, so the light look and the print are what they were;
- *  (4) the page opens in its look: public/look.js runs before anything of the site is loaded, from this site alone, and does what was chosen here, what the
- *      device is set to where nothing was, and never falls over where a browser keeps nothing or cannot be asked.
+ *  (4) the page opens in its look: public/look.js runs before anything of the site is loaded, from this site alone, and does what was chosen here; where
+ *      nothing was, it goes by the device's clock, dark from eight in the evening to seven in the morning, and never turns a page under a reader's eyes.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import * as theme from '../../src/components/theme.js';
 import { swatch as DAY_SWATCH, named, seenThrough } from '../../src/design/tokens.js';
-import { chooseLook, lookChosen, LOOKS } from '../../src/lib/look.js';
+import { chooseLook, lookChosen, LOOKS, pageTurned } from '../../src/lib/look.js';
 import { TOWN_PAGE_WORDS } from '../../src/copy/townPages.js';
 import { BAND_COLOR } from '../../src/domain/state/bands.js';
 import { BAND_INK } from '../../src/components/settlements/livingWorldSignals.js';
@@ -112,34 +112,54 @@ describe('(3) by day the sheet says nothing', () => {
 describe('(4) the page opens in its look', () => {
   const START = read('public/look.js');
   const root = document.documentElement; const nightStands = () => root.hasAttribute('data-night');
-  let heard; let dark; let gone;
+  let gone; let device; let driven; let path;
   /** The file as the page runs it; its ears are written down, so that no case hears the one before. */
-  const start = () => new Function('window', START)({ get matchMedia() { return globalThis.matchMedia; }, get localStorage() { return window.localStorage; }, addEventListener: (type, f) => { gone.push([type, f]); window.addEventListener(type, f); } });
-  beforeEach(() => { gone = []; localStorage.clear(); root.removeAttribute('data-night'); heard = []; dark = false; vi.stubGlobal('matchMedia', () => ({ get matches() { return dark; }, addEventListener: (_t, f) => heard.push(f) })); });
-  afterEach(() => { for (const [type, f] of gone) window.removeEventListener(type, f); vi.restoreAllMocks(); vi.unstubAllGlobals(); root.removeAttribute('data-night'); localStorage.clear(); });
+  const start = () => new Function('window', 'document', START)(
+    { get matchMedia() { return globalThis.matchMedia; }, get localStorage() { return window.localStorage; }, get navigator() { return { webdriver: driven }; }, get location() { return { pathname: path }; },
+      addEventListener: (type, f) => { gone.push([window, type, f]); window.addEventListener(type, f); } },
+    { documentElement: root, get visibilityState() { return document.visibilityState; }, addEventListener: (type, f) => { gone.push([document, type, f]); document.addEventListener(type, f); } });
+  const at = (/** @type {number} */ hour, minute = 0, day = 25) => vi.setSystemTime(new Date(2026, 11, day, hour, minute));
+  const hear = (/** @type {string} */ type) => window.dispatchEvent(new Event(type));
+  beforeEach(() => { gone = []; device = false; driven = false; path = '/home'; localStorage.clear(); root.removeAttribute('data-night'); vi.useFakeTimers({ toFake: ['Date'] }); at(12); vi.stubGlobal('matchMedia', () => ({ get matches() { return device; }, addEventListener() {} })); });
+  afterEach(() => { for (const [who, type, f] of gone) who.removeEventListener(type, f); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); root.removeAttribute('data-night'); localStorage.clear(); });
 
   test('index.html asks for it before the site itself, as a file of this site', () => {
-    const html = read('index.html'); const at = html.indexOf('<script src="/look.js"></script>');
-    expect(at).toBeGreaterThan(-1); expect(at).toBeLessThan(html.indexOf('</head>')); expect(at).toBeLessThan(html.indexOf('type="module"'));
+    const html = read('index.html'); const where = html.indexOf('<script src="/look.js"></script>');
+    expect(where).toBeGreaterThan(-1); expect(where).toBeLessThan(html.indexOf('</head>')); expect(where).toBeLessThan(html.indexOf('type="module"'));
   });
-  test('nothing chosen: as the device is set, and it follows when the device changes', () => {
-    start(); expect(nightStands()).toBe(false); dark = true; for (const f of heard) f(); expect(nightStands()).toBe(true); dark = false; for (const f of heard) f(); expect(nightStands()).toBe(false);
+  test('nothing chosen: dark from eight in the evening to seven in the morning, by the clock of the device', () => {
+    const night = [[19, 59], [20, 0], [23, 59], [0, 0], [6, 59], [7, 0], [12, 0]].map(([h, m]) => { at(h, m); start(); return nightStands(); });
+    expect(night).toEqual([false, true, true, true, true, false, false]);
   });
-  test('chosen on this device: it stands against the device', () => {
-    localStorage.setItem('sf_look', 'dark'); start(); expect(nightStands()).toBe(true); localStorage.setItem('sf_look', 'light'); dark = true; for (const f of heard) f(); expect(nightStands()).toBe(false);
+  test('how the device itself is set says nothing: Automatic is the clock', () => {
+    device = true; at(12); start(); expect(nightStands()).toBe(false); device = false; at(22); start(); expect(nightStands()).toBe(true);
+  });
+  test('the hour strikes while somebody reads: the page stands, and turns with the next one or when it is come back to', () => {
+    at(19, 58); start(); at(20, 1); hear('sf:navigate'); hear('scroll'); hear('focus'); expect(nightStands(), 'the same address written once more is no other page').toBe(false);
+    path = '/about/guide'; hear('sf:navigate'); expect(nightStands(), 'another page').toBe(true);
+    at(7, 1, 26); expect(nightStands()).toBe(true); pageTurned(); expect(nightStands(), 'another page of the settlement').toBe(false);
+    at(20, 1, 26); hear('popstate'); expect(nightStands(), 'Back').toBe(true);
+    at(9, 0, 27); document.dispatchEvent(new Event('visibilitychange')); expect(nightStands(), 'come back to').toBe(false);
+  });
+  test('chosen on this device: it stands at every hour', () => {
+    localStorage.setItem('sf_look', 'dark'); at(12); start(); expect(nightStands()).toBe(true); path = '/gallery'; hear('sf:navigate'); expect(nightStands()).toBe(true);
+    localStorage.setItem('sf_look', 'light'); at(23); start(); expect(nightStands()).toBe(false); hear('popstate'); expect(nightStands()).toBe(false);
   });
   test('the three choices of the Account page turn the page at once and are kept', () => {
-    start(); expect(LOOKS).toEqual(['light', 'dark', 'device']); expect(lookChosen()).toBe('device');
+    start(); expect(LOOKS).toEqual(['light', 'dark', 'auto']); expect(lookChosen()).toBe('auto');
     chooseLook('dark'); expect([nightStands(), lookChosen(), localStorage.getItem('sf_look')]).toEqual([true, 'dark', 'dark']);
     chooseLook('light'); expect([nightStands(), lookChosen()]).toEqual([false, 'light']);
-    dark = true; chooseLook('device'); expect([nightStands(), lookChosen(), localStorage.getItem('sf_look')]).toEqual([true, 'device', null]);
+    at(21); chooseLook('auto'); expect([nightStands(), lookChosen(), localStorage.getItem('sf_look')]).toEqual([true, 'auto', null]);
+    at(8, 0, 26); chooseLook('auto'); expect(nightStands()).toBe(false);
   });
   test('chosen in another tab: this one turns too', () => {
     start(); localStorage.setItem('sf_look', 'dark'); window.dispatchEvent(new StorageEvent('storage', { key: 'sf_look' })); expect(nightStands()).toBe(true);
   });
-  test('a browser that keeps nothing holds the choice until the page is left; one that cannot be asked stays light', () => {
+  test('a browser that keeps nothing holds the choice until the page is left', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('no'); }); vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('no'); });
-    start(); expect(nightStands()).toBe(false); chooseLook('dark'); expect(nightStands()).toBe(true); expect(lookChosen()).toBe('device');
-    vi.stubGlobal('matchMedia', undefined); root.removeAttribute('data-night'); start(); expect(nightStands()).toBe(false);
+    start(); expect(nightStands()).toBe(false); chooseLook('dark'); expect(nightStands()).toBe(true); expect(lookChosen()).toBe('auto');
+  });
+  test('a browser that a program drives reads by day, so a test says the same at every hour; a look it has chosen stands', () => {
+    driven = true; at(23); start(); expect(nightStands()).toBe(false); chooseLook('dark'); expect(nightStands()).toBe(true);
   });
 });

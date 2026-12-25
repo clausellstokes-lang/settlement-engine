@@ -401,9 +401,11 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 The dark look is the same book read by candlelight. The paper turns dark, the letters take the tone the paper had, gold stays
 gold and red ink gets lighter. No size, no space, no word and no picture changes.
 
-**Who chooses.** The reader does, on the account page under Preferences: "Light", "Dark" or "Same as my device". Until they
-choose, the site follows the device. The choice is kept on the device and sent nowhere. `public/look.js` sets the look before
-the first line is drawn, so no page opens in one look and turns into the other.
+**Who chooses.** The reader does, on the account page under Preferences: "Light", "Dark" or "Automatic". Everyone starts on
+Automatic: dark from 8 pm to 7 am, by the clock of the reader's own device, so by the hour of the place they are in. The choice
+is kept on the device and sent nowhere. `public/look.js` sets the look before the first line is drawn, so no page opens in one
+look and turns into the other. Where the hour strikes while somebody reads, the page stands as it is. It turns when they open
+another page or come back to this one.
 
 **What stays as it is by day**
 
@@ -1452,8 +1454,8 @@ not. The good way to print a settlement is its PDF, in section 9.
 site. Their few colours and the two fonts are written into them by hand: paper, inks, hairline and ring as in this guide.
 They hold one short text each, so they have a narrow paper and sizes that do not grow: the only two pages that stand outside
 the law of space. There is no arrow, no painting and no blot; a button there is a plain gold box. If a colour moves here,
-move it there too. They have a dark look of their own, written in by hand as well: the first follows the device alone, since it
-loads no script, the second reads the choice kept on the device (`public/look.js`).
+move it there too. They have a dark look of their own, written in by hand as well: the first follows the device's own
+setting, since it loads no script and cannot ask the clock, the second is set by `public/look.js` like the site.
 
 | What | Value | Rule | File |
 |---|---|---|---|

@@ -93,7 +93,7 @@ export const USAGE_CODES = Object.freeze({
         name_saved: 'Display name changed', public_name_saved: 'Public name changed', picture_saved: 'Profile image changed', picture_removed: 'Profile image removed',
         password_changed: 'Password changed', reset_link_sent: 'Reset link sent', way_link_begun: 'Began to link a sign-in method', way_unlinked: 'Sign-in method unlinked',
         signed_out_everywhere: 'Signed out everywhere', questions_saved: 'Recovery questions saved', email_on: 'Kind of email turned on', email_off: 'Kind of email turned off',
-        bookmarks_side: 'Side of the bookmarks chosen', look_light: 'Light chosen', look_dark: 'Dark chosen', look_device: 'Same as the device chosen', id_copied: 'Account ID copied', deletion_asked: 'Asked for the account’s deletion', all_settlements_deleted: 'All settlements deleted',
+        bookmarks_side: 'Side of the bookmarks chosen', look_light: 'Light chosen', look_dark: 'Dark chosen', look_auto: 'Automatic chosen', id_copied: 'Account ID copied', deletion_asked: 'Asked for the account’s deletion', all_settlements_deleted: 'All settlements deleted',
         refused: 'Was refused', failed: 'Was not carried out',
       },
     },

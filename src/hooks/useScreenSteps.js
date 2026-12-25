@@ -15,6 +15,7 @@
  * before the first of them is the forge page, or the form, that it was forged from (generate/useLeavingCreate.js).
  */
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import { pageTurned } from '../lib/look.js';
 import { keepSameAddress } from './sameAddress.js';
 
 /** What marks ONE entry for its own keeper (NotesLeaveGuard.jsx, EditingPage.jsx, useTownPlace.js, lib/pagePlace.js): never carried into the next entry. */
@@ -144,6 +145,7 @@ export function useScreenSteps(slot, { at, show, of = '', live = true, kept = tr
     const s = step.current;
     const p = page.current;
     if (next === stands()) return;
+    if (!replace) pageTurned();
     if (p.live) {
       if (!replace) s.n += 1;
       write(replace ? 'replaceState' : 'pushState', slot, { of: p.of, at: next, n: s.n });
