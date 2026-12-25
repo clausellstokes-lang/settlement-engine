@@ -145,7 +145,7 @@ export const TIE_LINE_ASKS = Object.freeze({
     4: all(bothLongHere, elder(4)), 5: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 6: all(bothLongHere, elder(4)), 7: all(bothLongHere, elder(4)), 9: all(bothLongHere, elder(4)),
   }),
   old_debt: Object.freeze({
-    1: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 4: bothLongHere, 5: bothLongHere, 6: bothLongHere, 7: all((r, _s, f) => !f.bornToIt(r)), 9: bothLongHere,
+    1: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 4: bothLongHere, 5: bothLongHere, 6: bothLongHere, 7: all((r, _s, f) => !f.bornToIt(r)), 9: all(bothLongHere, (r) => keepsWord(r)),
   }),
   family_complication: Object.freeze({
     0: namesApart,
@@ -160,11 +160,11 @@ export const TIE_LINE_ASKS = Object.freeze({
   wary_alliance: Object.freeze({ 1: loneTie, 9: loneTie, 2: bothLongHere, 5: bothLongHere, 6: all((r, s, f) => !f.rules(r) && !f.rules(s) && r.category !== 'criminal' && s.category !== 'criminal') }),
   genuine_respect: Object.freeze({ 2: all((r, s) => keepsWord(r) && keepsWord(s)), 4: bothLongHere, 7: all((_r, s) => keepsWord(s)) }),
   patron_favour: Object.freeze({ 1: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 5: bothLongHere }),
-  elder_counsel: Object.freeze({ 1: all(elder(4), bothLongHere), 4: all((r, _s, f) => !f.isNew(r)), 7: all((r, s, f) => f.bestPlace(r) < f.bestPlace(s)) }),
+  elder_counsel: Object.freeze({ 0: all((r) => keepsWord(r)), 1: all(elder(4), bothLongHere), 3: all((r) => keepsWord(r)), 4: all((r, _s, f) => !f.isNew(r)), 7: all((r, s, f) => f.bestPlace(r) < f.bestPlace(s)) }),
   shared_allegiance: Object.freeze({ 4: bothLongHere }),
   precedence_rivals: Object.freeze({ 6: all(placeExpected, placeAbove) }),
   long_acquaintance: Object.freeze({ 0: bothLongHere, 1: all(bothLongHere, (r, s) => Math.abs(yearsBetween(r, s) ?? 0) <= 8), 3: bothLongHere, 4: bothLongHere, 7: bothLongHere }),
-  conscience_counsel: Object.freeze({ 3: bothLongHere, 6: bothLongHere }),
+  conscience_counsel: Object.freeze({ 3: bothLongHere, 4: loneTie, 6: bothLongHere, 7: all((r) => keepsWord(r)) }),
   money_on_account: Object.freeze({ 0: bothLongHere, 3: bothLongHere }),
   mil_crim_corruption: Object.freeze({ 4: bothLongHere }),
   mil_crim_suppression: Object.freeze({ 7: bothLongHere }),

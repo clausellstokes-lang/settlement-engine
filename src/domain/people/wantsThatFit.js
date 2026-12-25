@@ -137,10 +137,10 @@ const TRUCE_LINES = new Set([
 ]);
 
 /**
- * Each person's wants, true beside the record.
- * @param {Rec} s the settlement, its ties as they are said now @param {Rec[]} cards its people @param {() => any} facts @returns {Rec[]}
+ * What a want is asked, over one settlement: whether a line of a list can stand for a person, and what the tie of two makes each to the other.
+ * @param {Rec} s the settlement, its ties as they are said now @param {Rec[]} cards its people @param {() => any} facts
  */
-export function wantsThatFit(s, cards, facts) {
+function asksOf(s, cards, facts) {
   const byId = new Map(cards.map((c) => [String(c.id), c]));
   const cardOf = (/** @type {string} */ id) => byId.get(id);
   const ties = list(s.relationships).filter((t) => t.covert !== true && t.handler !== true);
@@ -164,6 +164,27 @@ export function wantsThatFit(s, cards, facts) {
     if (family === 'TIES' && (kind === 'debtor' || kind === 'creditor')) { const debts = tiesOf(card, target?.id).filter((t) => t.type === 'debtor_creditor'); return !debts.length || debts.some((t) => kindOnTie(t, card) === kind); }
     return true;
   };
+  return { stands, ties, cardOf, kindOnTie };
+}
+
+/**
+ * Whether a want offered to a maker would stand on the page as it is offered: asked before it is offered, so that what is chosen is what is said.
+ * @param {Rec} s @param {Rec[]} cards @param {() => any} facts @returns {(card: Rec, v: Vantage, want: string, intent: Rec) => boolean}
+ */
+export function wantStandsOn(s, cards, facts) {
+  const { stands } = asksOf(s, cards, facts);
+  return (card, v, want, intent) => {
+    const row = cellOf(text(intent.family), text(intent.kind), v).find((r) => patternOf(lineOf(r)).re.test(heldCardLine(want)));
+    return !row || stands(card, text(intent.family), text(intent.kind), lineOf(row), intent.target ?? null);
+  };
+}
+
+/**
+ * Each person's wants, true beside the record.
+ * @param {Rec} s the settlement, its ties as they are said now @param {Rec[]} cards its people @param {() => any} facts @returns {Rec[]}
+ */
+export function wantsThatFit(s, cards, facts) {
+  const { stands, ties, cardOf, kindOnTie } = asksOf(s, cards, facts);
   const admitted = (/** @type {any} */ row) => typeof row === 'string' || declarationAdmits(declarationOf({ needs: row.needs || [], excludes: row.excludes || [] }), facts()).admitted;
   /** The list's line a stored want is, by its intent. @param {any} c @param {Vantage} v */
   const lineHeld = (c, v) => { const [was, it] = [heldCardLine(text(c?.goal?.[v])), c?.goal?.intent?.[v]]; return was && it ? cellOf(text(it.family), text(it.kind), v).map(lineOf).find((line) => patternOf(line).re.test(was)) ?? null : null; };

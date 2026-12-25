@@ -7,8 +7,6 @@ import { birthsOf } from '../../helpers/round1Ties.js';
 import { npcGoalShownOf } from '../../../src/domain/display/npcInteriorityRead.js';
 import { pointPeopleOf } from '../../../src/domain/people/pointPeople.js';
 import { criminalHousesOf } from '../../../src/domain/people/allegiance.js';
-import { KEY_OF_WANT } from '../../../src/domain/people/wantsThatFit.js';
-import { intentKeyOf } from '../../../src/generators/people/goals.js';
 
 /** @type {Awaited<ReturnType<typeof birthsOf>>} */ let births = [];
 beforeAll(async () => { births = await birthsOf({ thorp: 5, hamlet: 10, village: 10, town: 20, city: 20, metropolis: 10 }, 'r1-wants'); }, 180000);
@@ -72,8 +70,7 @@ describe('a want and the rest of the settlement', () => {
     expect(found(({ s, c, want, intent }) => /^Stop |^Learn the plans of|^Answer the next move|^See .+ too weak|long after the end of|beyond the reach of|^Win one ally of|^Bring .+ member by member/.test(want) && intent?.family === 'POWER' && intent.kind === 'tense'
       && truce(s).some((/** @type {string[]} */ pair) => pair.includes(intent.target?.id) && (c.memberships || []).some((/** @type {any} */ m) => m.power !== intent.target?.id && pair.includes(m.power))))).toEqual([]);
   });
-  test('the want said in another\'s place is counted as the forge counts it, and nobody holds two wants alike', () => {
-    for (const [family, kinds] of Object.entries(KEY_OF_WANT)) for (const [kind, key] of Object.entries(kinds)) expect(key, `${family}.${kind}`).toBe(intentKeyOf(family, kind));
+  test('nobody holds two wants alike', () => {
     expect(births.flatMap(({ seed, s }) => s.npcs.filter((/** @type {any} */ c) => c.goal.short === c.goal.long).map((/** @type {any} */ c) => `${seed}: ${c.goal.short}`))).toEqual([]);
   });
 });

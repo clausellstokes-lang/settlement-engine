@@ -67,7 +67,7 @@ describe('a tie and the rest of the settlement', () => {
   });
   test('no tie swears by a word that the card says is not kept', () => {
     const loose = (/** @type {any} */ c) => /usually misses the date|usually late|as little as the deal allows|least that the bargain requires/.test(c.presentation?.behaviour || '') || /deceitful|mendacious|dishonest|unreliable/.test(String(c.personality?.flaw || ''));
-    expect(found(({ a, b, said }) => (/never broken their word to each other|but they keep their word/.test(said) && (loose(a) || loose(b))) || (/has never broken it/.test(said) && loose(b)))).toEqual([]);
+    expect(found(({ a, b, said }) => (/never broken their word to each other|but they keep their word/.test(said) && (loose(a) || loose(b))) || (/has never broken it/.test(said) && loose(b)) || (/ answers plainly and charges nothing|tells .+ the truth and has nothing to gain|has kept every term since|trusts .+ to say what is right/.test(said) && loose(a)))).toEqual([]);
   });
 });
 

@@ -54,7 +54,7 @@ import { onStream } from '../../generators/people/representatives.js';
 import { genRelNarrative } from '../../generators/powerGenerator.js';
 import { generatePressureSentence } from '../../generators/narrativeGenerator.js';
 import { allegianceOf } from '../people/allegiance.js';
-import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js'; import { debtorFirst } from '../../data/people/debtorOf.js';
+import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js'; import { debtorFirst } from '../../data/people/debtorOf.js'; import { wantStandsOn } from '../people/wantsThatFit.js';
 import { wholeNameTest } from './wholeName.js';
 import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, drawPoolName, isPoolName } from './typedWords.js';
 // the name's pool, under this module's name as before
@@ -168,6 +168,7 @@ function goalCandidates(settlement, card, part, shortFamily) {
   const keep = new Set(cards.filter((p) => p.id !== card.id).map((p) => String(p.id)));
   /** @type {{ text: string, intent: Rec, crisisNote: string | null }[]} */
   const out = [];
+  const standsOn = wantStandsOn(settlement, cards, ctx.facts); // what the page would say otherwise is not offered
   for (const family of DRAWN_FAMILIES) {
     if (family === notFamily) continue;
     for (const c of by[family] || []) {
@@ -175,6 +176,7 @@ function goalCandidates(settlement, card, part, shortFamily) {
       const written = c.selfText ? c.selfText(reflexiveOf(card)) : c.text;
       if (!written || held.has(heldGoal(written)) || out.some((o) => o.text === written)) continue;
       const intent = { family: c.family, kind: c.kind, key: intentKeyOf(c.family, c.kind), target: c.target };
+      if (!standsOn(card, part, written, intent)) continue;
       if (c.family === 'PERSONALITY' && GOAL_SECRET_REFUSED_CLUSTERS.includes(c.kind)) {
         const trial = cards.map((p) => (p.id === card.id ? { ...p, goal: { ...goal, [part]: written, intent: { ...rec(goal.intent), [part]: intent } } } : p));
         if (refuseWantsBesideSecrets(settlement, trial, ties, { keep }) !== trial) continue;
