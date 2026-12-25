@@ -511,17 +511,17 @@ test('focusing footer controls mid-page never scrolls the document', async ({ pa
     scrollY: window.scrollY,
   })));
   await record();
-  for (let i = 0; i < 5; i += 1) {
+  for (let i = 0; i < 6; i += 1) {
     await page.keyboard.press('Tab');
     await raf(page);
     await record();
   }
   // RE-AIMED: the row stands A to Z (rows 151 to 160, afc52aedbd): Guide · Pricing · Privacy · Roadmap · Support · Terms; OLD Pricing first and
-  // Guide fifth. Five Tabs from its first link end on its last, and what this arm measures, that focusing a band control
+  // Guide fifth. RE-AIMED: "Search" joined the row (the owner, 2026-12-25). Six Tabs from its first link end on its last, and what this arm measures, that focusing a band control
   // never scrolls, is unchanged.
   expect(seen.map((s) => s.active), 'presence control: focus walked the whole footer')
-    .toEqual(['Guide', 'Pricing', 'Privacy', 'Roadmap', 'Support', 'Terms']);
-  expect(seen.map((s) => s.scrollY)).toEqual([2000, 2000, 2000, 2000, 2000, 2000]);
+    .toEqual(['Guide', 'Pricing', 'Privacy', 'Roadmap', 'Search', 'Support', 'Terms']);
+  expect(seen.map((s) => s.scrollY)).toEqual([2000, 2000, 2000, 2000, 2000, 2000, 2000]);
 });
 
 test('a mouse press on the home button does not hold the footer open (keyed on :focus-visible)', async ({ page }) => {

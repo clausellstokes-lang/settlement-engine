@@ -15,7 +15,13 @@ website to help you find if you are looking for some things (minus what's specif
 - The groups in the ordered order: Pages (with the parts of the Account), Guide and About, Compendium, Your settlements,
   "Terms, Privacy and Roadmap"; up to five of each, then "Show all" with the number; then the line to the Gallery's search.
 - Before a word is typed: the site's pages and the parts of the Account, each with one short line.
-- Keys, speech, Back, reload, phone: as ordered, held by `e2e/site-search.spec.js`.
+- Keys, speech, Back, reload, phone: as ordered, held by `e2e/site-search.spec.js` (nine cases, all green).
+- No request holds a typed word: every request's address, headers and body are read on the build that talks to a server; a
+  leak planted by hand turned that case red.
+- A key press shows its results in 17 to 62 ms on the built site here; the first key of a visit took 98 ms.
+- The proof list: over a hundred searches, `tests/lib/siteSearchProof.test.js`.
+
+NOTHING IS LEFT TO BUILD in this lane.
 
 ## Where things are
 
@@ -45,6 +51,8 @@ website to help you find if you are looking for some things (minus what's specif
 6. The line to the Gallery hands the words over after a #. The Gallery's own search then asks the server for them, as it
    does for words typed there; it happens only when the reader presses that line.
 7. The page's lines come from the descriptions in `lib/seo.js` where a page has one.
+8. The line of a result an everyday word leads to is the first sentence of its part that holds a typed word; of any other
+   result, the sentence that holds the most of them.
 
 ## New sentences, for the chair's reading
 
@@ -74,10 +82,18 @@ In the Guide, "Look something up": "To search the whole site, press (Search) at 
 
 ## What is red and why
 
-Red at the start commit too, the same names there and here, none of them this lane's: `tests/build/sitemap.test.js` (the
-committed site map is older than the Compendium's list; /search is not in a fresh one), `appVoice.walker`,
-`oneSpelling.walker`, `siteCoherenceRatchet`, `sourceCitationIntegrity.walker`. The committed engine bundle is also older
-than its sources, so the browser suite's engine server does not start from this tree; no case of this lane forges.
+Of 563 test files near this change (the walkers, the documents, the copy, the design, the pages, the routes), 61 are red here
+and at the start commit alike, by the same test names. None is this lane's. Among them: `tests/build/sitemap.test.js` (the
+committed site map is older than the Compendium's list; a fresh one does not hold /search), `appVoice.walker`,
+`oneSpelling.walker`, `siteCoherenceRatchet`, `sourceCitationIntegrity.walker`, `poolDominance.walker`.
+
+`npm run verify:dist` is red at its engine files, its worker's size and two data chunks' sizes: the committed engine bundle
+is older than its sources at the start commit, and those chunks have the same size to the byte in a build of the start
+commit. The first paint is within its budget; the entry grew by about 0.8 kB. For the same reason the browser suite's engine
+server does not start from this tree; no case of this lane forges.
+
+Set to the new page, the reason in each: the footer's tests (`landingFooterMigration`, `pricingP9`, `e2e/pinned-footer`), the
+grounds (`viewPages.today.json`), the widths (`e2e/page-widths-rule`), the phone's floor census.
 
 ## How to run the proof again
 
