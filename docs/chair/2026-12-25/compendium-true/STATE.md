@@ -67,8 +67,10 @@ to that page and names no kind.
 ## Red, and why
 358 files that read these lists were run here, after the merge of lane/words-pages-2026-12-25 at a550740d4a, and those that failed also at
 that head. No failing case is this lane's alone. What is red here is red there, by the same name: the words lane's own list (its STATE).
-Of the Compendium's own tests these two: tests/ui/compendiumEntryCensus.test.jsx (seven names of "When priorities combine" the words pass
-changed) and tests/copy/compendiumWordsBritish.test.js. Two walkers were compared by their lists as well, since they are red on both sides:
+Of the Compendium's own tests one: tests/copy/compendiumWordsBritish.test.js (it quotes two sentences the words pass changed).
+tests/property/generatorGoldenMaster.test.js is red there as well; its one signing takes in the Gambling district's text without magic.
+tests/property/espionageRiderDormancyFence.test.js is green, its number unmoved. Merged once more at 8d432dad76 (tests alone).
+Two walkers were compared by their lists as well, since they are red on both sides:
 
 THE TWO REGISTERS OF WHAT A LINE PRESUMES. Nothing is banked here: both forbid a builder to add a row, and the words pass alone leaves
 1033 undeclared lines and 1150 stale rows for the chair's one door run. This lane adds to the first (presumedThings):
