@@ -87,8 +87,8 @@ const RELIANCE = [
 ];
 // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2r-town-56 and r2r-city-5 lean on one thing now;
 // the first r2r town and the first r2r city of two or more.
-// round 1, magic (the chair's word): Integral is a weight, not a count of kinds; a village and a town whose food or income rests on magic
-const RELIANCE_KEEP = [['r2r-village-8', 'Integral'], ['r2r-town-20', 'Integral']]; // were: the trade and the food; a marsh note and the food
+// round 1, magic (the chair's word): Integral is a weight, not a count of kinds; a town and a city that magic feeds through a famine
+const RELIANCE_KEEP = [['r2s-famine-town-7', 'Integral'], ['r2s-famine-city-2', 'Integral']]; // were: the trade and the food; a marsh note and the food
 const FOUNDATIONS = [
   ['r2r-thorp-4', 'Healing capacityAdequate', 'Healing capacityStrained'],
   ['r2r-hamlet-1', 'Healing capacityAdequate', 'Healing capacityStrained'],

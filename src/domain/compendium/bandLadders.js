@@ -277,7 +277,7 @@ const MAGIC_RELIANCE_LEVELS = Object.freeze([
   { name: 'None',        reading: 'No mage works here, and nothing depends on magic.' },
   { name: 'Present',     reading: 'Somebody works magic, but nothing depends on it.' },
   { name: 'Relied upon', reading: 'Something depends on magic, such as the magical services or part of the food.' },
-  { name: 'Integral',    reading: `Somebody works magic, and it makes ${Math.round(MAGIC_WEIGHS_FROM * 100)}% or more of the food or of the income, or it is the only healing here.` },
+  { name: 'Integral',    reading: `Somebody works magic, and it makes ${Math.round(MAGIC_WEIGHS_FROM * 100)}% or more of the food or of the income.` },
 ]);
 
 /** The least share, in whole points, that carries a word: read from the one ladder of the engine (factions/powerBands.js). @param {string} word */

@@ -19,7 +19,6 @@ import { withPeopleShown } from '../../../src/domain/people/linesThatFit.js';
 import { outlookOf } from '../../../src/components/new/tabs/viabilityView.js';
 import { foodMagicShare, practisingInstitutions } from '../../../src/domain/magicReliance.js';
 import { heresyStanceOf } from '../../../src/domain/facts/heresyStance.js';
-import { liveInstitutions } from '../../../src/domain/institutions/institutionRoster.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** What the Forge button sends, with one thing changed. @param {string} settType @param {Record<string, unknown>} [more] */
@@ -152,7 +151,8 @@ describe('one reading of the magic at hand', () => {
   test('integral is said by the weight of what leans on magic, and then of the whole place', () => {
     const income = (/** @type {any} */ p) => p.s.economicState.incomeSources.filter((/** @type {any} */ i) => /alchem|magic|arcane|enchant|spell/i.test(i.source)).reduce((/** @type {number} */ n, /** @type {any} */ i) => n + i.percentage, 0);
     const integral = (/** @type {any} */ p) => p.works && p.m.reliance?.word === 'Integral';
-    expect(failing((p) => foodMagicShare(p.s) < 0.15 && income(p) < 15 && liveInstitutions(p.s).some((i) => /hospital|herbalist|apothecary|physician|barber/i.test(String(i.name))), integral)).toEqual([]);
+    expect(PAGES.filter(integral).length).toBeGreaterThan(0);
+    expect(failing((p) => foodMagicShare(p.s) < 0.15 && income(p) < 15, integral)).toEqual([]);
     expect(failing((p) => /would yield less than it does now|part of the town's work/.test(p.leans), integral)).toEqual([]);
   });
 });

@@ -13,7 +13,7 @@ arrival scene takes the next line of its own table.
 | --- | --- | --- |
 | 1. Who works the magic is counted | cured | One person at one house is one caster. A card's own link to its house decides it (magicReliance.js, practisingPeople); the Defence row, the supply of the Magic page and the count all read it. A wizard's tower is "most of" the defence against magic, and nobody counts "a few practitioners". A crime of magic names several only where several work it (src/domain/crimeOfMagic.js), at the birth and at the print. |
 | 2. Who governs magic | cured | Where mages hold the seat, Control is "Guild" and the law one step freer, never forbidden or restricted. In a thorp or a hamlet where nobody works magic, Control is "None" and the law lets it be, unless the faith there hunts magic as heresy: such a hunt is a rule, and the words stay as they were. Both words are derived, so a saved settlement prints them too (magicProfile.js). |
-| 3. One reading of the magic at hand | cured | Availability, the four uses, the visitor's line, the arrival scene, the faith's view and the clergy's prayer ask the one reader. "Integral" needs a weight: 15% of the food or of the income, or the only healing here; under it the line speaks of the whole place and not of one trade. |
+| 3. One reading of the magic at hand | cured | Availability, the four uses, the visitor's line, the arrival scene, the faith's view and the clergy's prayer ask the one reader. "Integral" needs a weight: 15% of the food or of the income (the only healing of a place is no part of the rule: no field says which house heals without magic, and a hospital may be the faith's); under it the line speaks of the whole place and not of one trade. |
 | 4. Magic that is possible is not magic at hand | cured | A new fact, `caster` (somebody who is no healer works magic here), is asked by the gaming houses and the outfitter. The line of the learned asks for a tower, a school, a guild of mages or a scribe of spells; a library with a lone hedge wizard beside it is none, since the line calls magic a trained trade. |
 | 5. Magic in the trade of a place with none | cured | By the one reader: a use is said only where something on the record serves it, and "Common" in trade or defence only where somebody works magic. |
 
@@ -46,7 +46,7 @@ Left, with the reason:
 4. "When {settlement} is threatened, it calls on whoever works magic there." [DS-DEF-5, ARCANE: practitioners 1]
 5. "Whoever works magic at {settlement} counts among its defenders, though nobody is bound to stay." [DS-DEF-5, ARCANE: practitioners 2]
 6. "Spellwork is a trained trade at {settlement}, which few towns its size can afford." [DS-GEN-17, LETTERED 1]
-7. "Somebody works magic, and it makes 15% or more of the food or of the income, or it is the only healing here." [the Compendium, Reliance on magic, Integral; the figure is read]
+7. "Somebody works magic, and it makes 15% or more of the food or of the income." [the Compendium, Reliance on magic, Integral; the figure is read]
 8. "After it, nobody could cast spells here without a licence" [History, a lasting effect; historyBesideItself.js]
 9. "Magic runs strong here, but a {size} is too small for an arcane house, and nobody lives by it." [Outlook; outlookShown.js]
 10. "A visitor after arcane goods finds them here more easily than they should: the town's thieves do business with whoever works magic." [DS-ECO-6, arcaneBlackMarket 3]
@@ -54,7 +54,7 @@ Left, with the reason:
 11. "No sign in {name} offers enchanting by the hour." [an arrival line where nobody works magic; arrivalProse.js, the first half of the line beside it]
 12. "A single sign offers enchanting by the hour." [an arrival line where magic is worked and there is not much of it; arrivalProse.js, as 13 to 15]
 13. "Now and then a window lights up in a colour no lamp gives."
-14. "Somebody has scrubbed a chalked circle off the ground, and you can still see where it was."
+14. "Somebody has scrubbed a chalked circle off the ground, but the outline still shows."
 15. "Talk stops for a moment when somebody mentions a spell."
 
 ## What my lane moves

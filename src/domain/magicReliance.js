@@ -28,7 +28,7 @@
  *   - present      someone practises; nothing depends on them.
  *   - relied-upon  something depends on magic.
  *   - integral     a practitioner AND a dependent, and the dependence weighs (`relianceWeighs`): a
- *                  share of the food or of the income that would be missed, or the only healing here.
+ *                  share of the food or of the income that would be missed.
  *                  Neither the number of dependents nor the slider says integral, and the
  *                  siege/famine/plague flag never enters at all.
  *
@@ -41,7 +41,6 @@ import { liveInstitutions } from './institutions/institutionRoster.js';
 import { nativeSemanticName } from './content/customContentSemanticAuthority.js';
 import { magicLedger } from './magicLedger.js';
 import { magicWorksAt } from './worldPulse/magicWorksAt.js';
-import { HEALING_INSTITUTION_PATTERN } from './healingLedger.js';
 
 // The world's one "does magic work here" answer, re-exported beside the reading it gates so the
 // dossier view model reads both from one leaf.
@@ -265,19 +264,12 @@ export function incomeByMagicShare(record) {
 export const MAGIC_WEIGHS_FROM = 0.15;
 
 /**
- * WHETHER THE PLACE WOULD MISS ITS MAGIC: it makes `MAGIC_WEIGHS_FROM` of the food or of the income, or the healing here needs it and
- * no healer's house stands that works without it. A count of the kinds of thing that lean on magic says nothing of how much they are.
+ * WHETHER THE PLACE WOULD MISS ITS MAGIC: it makes `MAGIC_WEIGHS_FROM` of the food or of the income. A count of the kinds of thing that
+ * lean on magic says nothing of how much they are.
  * @param {MagicRelianceSource | null | undefined} settlement
  * @returns {boolean}
  */
-export function relianceWeighs(settlement) {
-  if (foodMagicShare(settlement) >= MAGIC_WEIGHS_FROM || incomeByMagicShare(settlement) >= MAGIC_WEIGHS_FROM) return true;
-  const chains = settlement?.economicState?.activeChains;
-  if (!(Array.isArray(chains) ? chains : []).some((c) => chainNeedsMagic(c) && /heal/i.test(str(asRecord(c).chainId)))) return false;
-  const byMagic = new Set(practisingInstitutions(settlement));
-  return !liveInstitutions(settlement).some((inst) => !byMagic.has(asRecord(inst)) && inst.category !== 'Religious'
-    && HEALING_INSTITUTION_PATTERN.test(nativeSemanticName(inst)));
-}
+export const relianceWeighs = (settlement) => foodMagicShare(settlement) >= MAGIC_WEIGHS_FROM || incomeByMagicShare(settlement) >= MAGIC_WEIGHS_FROM;
 
 /**
  * THE ONE READING.
