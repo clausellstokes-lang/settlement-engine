@@ -134,7 +134,8 @@ none (`round1CrisisAfter.test.js`). They hold as they were built; the sweep is r
 
 ## What is next
 
-Tests that pin a settlement without naming a file of this lane are being read, for the quarrels are dealt anew. For the chair: the recorded surfaces and the closed lists below, and the figure of class 19.
+Nothing is open on this lane. For the chair: the recorded surfaces and the closed lists below, the figure of class 19, and the engine bundle, which is made anew at the joining.
+A settlement that is already saved keeps the people a crisis cast, the wants that were written for them, and its quarrels, until a change deals them again.
 
 ## What is red and why
 
@@ -142,6 +143,11 @@ Every test file that names a touched file was run on the joined tree, and every 
 defence lane without this lane's work. The failing names were laid side by side, and their messages too. No name is red here that is not red there. Three files ran out of
 time while many ran at once (`joins/ordering`, `ui/townPagesAddingActions`, `ui/whatChangesFollows`), and two more failed once under the same load
 (`ui/mapOverlayTransformContract`, `ui/chronicleSnapshotShape`); each is green alone.
+
+Because a quarrel is dealt anew at a birth, the tests that make a settlement and speak of quarrels, crises, wants or stress were run too where they name no file of this
+lane; what is red there is red in the same words on the second tree. All this was on the joined copy at 5a4a0a8f. After the last merge (be706a27) these were run again: the
+sweeps, tests/domain/coherence and tests/domain/townEdit whole, the spies' fence, the tests this lane set, the tests of crises, quarrels, hooks, history, daily life and defence, the types, the
+strict types, the lint, the build and its boot. The rest of the list was not run a second time after that merge.
 
 Recorded surfaces that move by the cured words, red before this lane too and not recorded again: `generatorGoldenMaster`, `generationForkCensus`,
 `goldenViewModel`, `editCorpusRatchet`, `espionageDormancyFence` (its recorded hash), `dmLayerGoldenIsolation`, `safetyReaderBytes`, `dossierWordsHold`. Births of every
@@ -158,7 +164,7 @@ Closed lists, with the rows this lane moves. None of them was edited:
   first words of two lines of the war, by which the table names them.
 - tests/lint/presumptionClasses.register.json. New: defenceLineDisqualifiers.js, the first words "Fresh repairs show on".
 - scripts/census/pool-dominance.register.json. FOR THE CHAIR: `record:conflicts.plotHooks`, the five commonest hooks of a quarrel, stands over its ceiling. A matter that asks both
-  sides is offered to fewer pairs, so the hooks that remain come up more often; no line repeats within a settlement for it. The ceiling can move, or matters
+  sides is offered to fewer pairs, so the hooks that remain come up more often. The ceiling can move, or matters
   can be added for the pairs that have few. Lower than its row now: the stress lines' sibling set. Gone: the line roles' `target`.
 
 ## A slip of this lane's own
