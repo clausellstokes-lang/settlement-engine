@@ -10,20 +10,20 @@ afterEach(cleanup);
 const city = SAMPLE_SETTLEMENTS.find((s) => s.id === 'sample-blackcrag');
 
 describe('Black Crag on the Library', () => {
-  test('for a visitor: "Sign in to forge Black Crag", and the press opens the sign-in, forging nothing', () => {
+  test('for a visitor: "Sign in to visit Black Crag", and the press opens the sign-in and no settlement', () => {
     const open = vi.fn();
     useStore.setState((st) => ({ auth: { ...st.auth, tier: 'anon', role: null }, setAuthModalOpen: open }));
     const onFork = vi.fn();
     render(<SampleCard sample={city} onFork={onFork} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Sign in to forge Black Crag' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in to visit Black Crag' }));
     expect(open).toHaveBeenCalledWith(true);
     expect(onFork).not.toHaveBeenCalled();
   });
-  test('signed in: the old words and the forge', () => {
+  test('signed in: "Visit Black Crag", and the visit', () => {
     useStore.setState((st) => ({ auth: { ...st.auth, tier: 'free' } }));
     const onFork = vi.fn();
     render(<SampleCard sample={city} onFork={onFork} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Forge your own Black Crag' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Visit Black Crag' }));
     expect(onFork).toHaveBeenCalledWith(city);
   });
 });

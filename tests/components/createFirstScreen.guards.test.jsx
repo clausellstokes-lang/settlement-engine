@@ -9,7 +9,7 @@
  *    scroll buttons) are outside this render and are not counted. A visitor and a member each.
  *
  * 2. THE ACT. A press of each "Visit <name>" hands the fork that sample's identity, its
- *    configuration and its seed (salted by who forks), with the sample-fork intent and the surface
+ *    configuration and its seed (the same for everybody, the owner, 2026-12-25; was salted by who forks), with the sample-fork intent and the surface
  *    it was pressed on; then, and only on a town made, it navigates to the generator. The same
  *    values on every mount that draws the cards (the list below).
  *
@@ -18,10 +18,11 @@
  *    out of it: its rendered markup, idle and with a refusal shown, is held in a file beside this
  *    test, recorded at the base.
  *    RE-RECORDED 2026-12-22 (RUN 2), old beside new token by token; only these moved: the plate's line on forking left, and each card's verb
- *    is "Forge your own <name>" (the plain rows of the Forge page, 21b4b8658d; rows 4 and 9); the notice of a refused size (row 1034) and
+ *    was "Forge your own <name>" (the plain rows of the Forge page, 21b4b8658d; rows 4 and 9); the notice of a refused size (row 1034) and
  *    its red edge; a word is never under 12 px, a button's never under 14 (the words' floor); the button wears the blot (BLOT EACH 1, B1).
  *    RE-RECORDED 2026-12-23 (the owner's order of that day: Cnocby, Mossgate and Black Crag forged again), old beside new token by token;
  *    four places moved in each file, words alone: Mossgate's line and its tags (two became three), Black Crag's line and its three tags.
+ *    RE-RECORDED 2026-12-25, old beside new: each card's button alone, "Visit <name>" (the owner's word; was "Forge your own <name>").
  */
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -47,19 +48,18 @@ import FoundingWorlds from '../../src/components/generate/FoundingWorlds.jsx';
 import FoundingWorldsCards from '../../src/components/generate/FoundingWorldsCards.jsx';
 import { CARD } from '../../src/components/theme.js';
 import { resolveViewBackground, VIEW_GROUNDS } from '../../src/config/pageBackgrounds.js';
-import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
-import { forkIdentity } from '../../src/lib/anonForkSalt.js';
+import { SAMPLE_SETTLEMENTS, forkConfigFor } from '../../src/data/sampleSettlements.js';
+import { fixture } from '../../src/components/home/landingFixture.js';
 import { migrateSettlementConfig } from '../../src/lib/settlementConfigMigration.js';
-import { GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
+import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
 import { REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../src/lib/refusalReasons.js';
 
 /** The mounts that draw the sample towns' cards and run their act. */
-// Each mount with the word its button prints: Create's cards say "Forge your own <name>"; the landing's
-// old component says "Forge your own <name>" (RE-AIMED, CURES AFTER 2, L14: the chair's ruling on the strict pass's
-// unit A, row 33, built at 371316b30; was "Visit").
+// Each mount with the word its button prints: "Visit <name>" on both (RE-AIMED 2026-12-25,
+// the owner's word; was "Forge your own <name>").
 const CARD_MOUNTS = [
-  ['generate/FoundingWorlds.jsx (the landing\'s commons fallback)', FoundingWorlds, 'Forge your own'],
-  ['generate/FoundingWorldsCards.jsx (Create\'s first screen)', FoundingWorldsCards, 'Forge your own'],
+  ['generate/FoundingWorlds.jsx (the landing\'s commons fallback)', FoundingWorlds, 'Visit'],
+  ['generate/FoundingWorldsCards.jsx (Create\'s first screen)', FoundingWorldsCards, 'Visit'],
 ];
 
 function state({ tier, user }) {
@@ -122,7 +122,7 @@ describe('the census of the first screen\'s controls, by name', () => {
     expect(controlNames(container)).toEqual([
       'Forge a settlement',
       'sign in',
-      ...SAMPLE_SETTLEMENTS.map((s) => `Forge your own ${s.name}`),
+      ...SAMPLE_SETTLEMENTS.map((s) => `Visit ${s.name}`),
     ]);
   });
 
@@ -136,14 +136,14 @@ describe('the census of the first screen\'s controls, by name', () => {
     // The owner's word of 2026-12-09 (SITE-PAGE CREATE FIRST 6): the two modes are one control that opens the form
     // in Basic; the form's own switch chooses the mode (tests/components/createFirstOneControl.test.jsx).
     expect(names.slice(7, 8)).toEqual(['Builder mode']);
-    expect(names.slice(8)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Forge your own ${s.name}`));
+    expect(names.slice(8)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Visit ${s.name}`));
   });
 });
 
 describe.each(CARD_MOUNTS)('the act of "<verb> <name>" on %s', (_label, Cards, VERB) => {
   for (const who of [VISITOR, MEMBER]) {
     for (const sample of SAMPLE_SETTLEMENTS) {
-      test(`${who.tier}: "${VERB} ${sample.name}" forks that sample's identity, configuration and seed, then navigates`, async () => {
+      test(`${who.tier}: "${VERB} ${sample.name}" opens that sample's own settlement by its seed and settings, then navigates`, async () => {
         S.state = state(who);
         const onNavigate = vi.fn();
         const { getByRole } = render(<Cards onNavigate={onNavigate} />);
@@ -152,11 +152,14 @@ describe.each(CARD_MOUNTS)('the act of "<verb> <name>" on %s', (_label, Cards, V
         expect(S.state.clearRefusal).toHaveBeenCalled();
         // RE-AIMED (MEND 2 (A)): OLD the configuration was a patch of the stored form; NEW the forge's own argument.
         expect(S.state.updateConfig).not.toHaveBeenCalled();
-        const config = { ...migrateSettlementConfig(forkConfigFor(sample)), _forkedFromSample: sample.id };
+        // RE-AIMED 2026-12-25 (the owner, 2026-12-25: a sample is visited, the same one for everybody): was a seed salted by who presses.
+        // Cnocby is the village of the home page: that page's seed, its recorded settings and its birth's own mode.
+        const home = sample.name === fixture.town.name;
+        const config = { ...(home ? fixture.forge.config : migrateSettlementConfig(forkConfigFor(sample))), _forkedFromSample: sample.id };
         expect(S.state.generateSettlement).toHaveBeenCalledTimes(1);
         expect(S.state.generateSettlement).toHaveBeenCalledWith(
-          forkSeedFor(sample, forkIdentity(who.user?.id)),
-          { intent: GENERATION_INTENT_SAMPLE_FORK, config, at: REFUSAL_SURFACES.FOUNDING_WORLDS },
+          home ? fixture.seed : sample.config.seed,
+          { intent: GENERATION_INTENT_SAMPLE_FORK, config, ...(home ? { forkPriorities: FORK_PRIORITIES_ROLLED } : {}), at: REFUSAL_SURFACES.FOUNDING_WORLDS },
         );
         expect(onNavigate).toHaveBeenCalledTimes(1);
       });
@@ -307,7 +310,7 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
       const { visited, boxes } = boxesOverWords(root);
       // RE-AIMED (CURES AFTER 2, L14): a visitor's one forge is the title's button (unit (27)); a member's is "Forge a town".
       const must = ['A save was interrupted', 'Restore', 'Discard', who === MEMBER ? 'Forge a town' : 'Forge a settlement', 'Sample settlements',
-        ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Forge your own ${s.name}`])];
+        ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Visit ${s.name}`])];
       // "Set the details yourself." is no longer printed (the owner struck it, 2026-12-16; CURES LOOK B 1 unit (26)).
       if (who === MEMBER) must.push('Builder mode');
       for (const word of must) expect(visited, `the walk never reached "${word}"`).toContain(word);

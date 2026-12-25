@@ -3,7 +3,7 @@
  * CURES AFTER 17, item (31), SECURITY CLASS (the twenty-third chair's ruling): A SETTLEMENT SAVED DURING A VISIT REACHES ITS OWN
  * PAGE, WITH ITS COMMUNITY TAB AND ITS SHARING PAGE, WITHOUT LEAVING THE PAGE.
  *
- * Right after a fresh save's stamp, the three places that stamp one (generate/SaveToLibraryButton.jsx, SettlementsPanel.jsx,
+ * Right after a fresh save's stamp, the places that stamp one (generate/SaveToLibraryButton.jsx,
  * BuyThisDossier.jsx) load `src/store/freshSaveListRead.js`, which does the Library's own read and hands the server's rows to
  * the store. The page here reads the store as the settlement's own page does (SettlementDetail.jsx: the listed row of the
  * save's id, handed to `makerCommunityPages`). Where the store's owner of the list is not the reader, the Library's boundary
@@ -91,10 +91,10 @@ describe('(31): a fresh save reaches its own page with its Sharing page, without
     expect(useStore.getState().savedSettlements).toEqual([]);
   });
 
-  test('each of the three places that stamp a fresh save calls the read right after the stamp', () => {
+  // RE-AIMED 2026-12-25: the Library stamps none any more, a visit to a sample saves nothing (hooks/useSampleFork.js).
+  test('each of the two places that stamp a fresh save calls the read right after the stamp', () => {
     const places = [
       ['src/components/generate/SaveToLibraryButton.jsx', 'saveId', '../../store/freshSaveListRead.js'],
-      ['src/components/SettlementsPanel.jsx', 'newSaveId', '../store/freshSaveListRead.js'],
       ['src/components/BuyThisDossier.jsx', 'newSaveId', '../store/freshSaveListRead.js'],
     ];
     for (const [file, id, path] of places) {

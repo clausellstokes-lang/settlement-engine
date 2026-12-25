@@ -4,7 +4,7 @@
  * from that page's own recorded settings, so one name is one place wherever its button stands.
  */
 import { fixture } from '../components/home/landingFixture.js';
-import { forkConfigFor } from '../data/sampleSettlements.js';
+import { SAMPLE_SETTLEMENTS, forkConfigFor } from '../data/sampleSettlements.js';
 import { FORK_PRIORITIES_ROLLED } from './generationIntent.js';
 import { migrateSettlementConfig } from './settlementConfigMigration.js';
 
@@ -18,4 +18,17 @@ export function visitOf(sample) {
     return { seed: fixture.seed, options: { config: { ...fixture.forge.config, ...mark }, ...(fixture.forge.randomSliderMode === true ? { forkPriorities: FORK_PRIORITIES_ROLLED } : {}) } };
   }
   return { seed: sample.config.seed, options: { config: { ...migrateSettlementConfig(forkConfigFor(sample)), ...mark } } };
+}
+
+/**
+ * The sample a settlement is, or null: so its Chronicle can say so whichever button opened it and whichever way it was saved. ITS SEED TELLS:
+ * a visit's own seed is no other settlement's (the buttons of the home page and of About lay no mark). THE MARK ALONE IS NOT BELIEVED: an
+ * older visit wrote it into the form's stored settings, where it outlived that visit; it counts only beside a seed grown from the same
+ * sample's, as before 2026-12-25, when each presser had a seed of their own.
+ * @param {{ _seed?: unknown, _config?: Record<string, any> | null } | null | undefined} settlement
+ */
+export function sampleOf(settlement) {
+  const seed = String(settlement?._seed ?? '');
+  const mark = settlement?._config?._forkedFromSample;
+  return SAMPLE_SETTLEMENTS.find((s) => seed === visitOf(s).seed || (mark === s.id && seed.startsWith(`${s.config.seed}-`))) || null;
 }

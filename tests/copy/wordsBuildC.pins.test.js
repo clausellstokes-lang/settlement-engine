@@ -75,7 +75,7 @@ export const ROWS = [
   // V5's control left with the note it dismissed (the chair's N-136 point 2 (f)): no ruled line stands; the old one stays out.
   ['RULED-7', 'V5', 'src/components/settlements/SampleDashboard.jsx', 'Dismiss the library note', null],
   ['RULED-7', 'V6', 'src/components/settlements/SampleDashboard.jsx', 'Or roll your own', 'Samples\n'],
-  ['RULED-7', 'V7', 'src/components/settlements/SampleDashboard.jsx', 'hand-picked seeds', "{isAnon ? 'Forge your own from a sample.' : 'Save a settlement you forge, or forge your own from a sample.'}"],
+  ['RULED-7', 'V7', 'src/components/settlements/SampleDashboard.jsx', 'hand-picked seeds', "{isAnon ? 'Visit a sample, or forge your own.' : 'Save a settlement you forge, or visit a sample.'}"],
   // RULED-4 section 5 (the Account page's head, errors and Data), T-1, DS4.
   // Re-aimed by ACCOUNT SHEET 1 (the page on the grammar's sheet): the same title and the same line, in the grammar's head.
   ['RULED-4', 'A1', 'src/components/AccountPage.jsx', 'eyebrow="Your account"', '          <h1>Account</h1>\n          <p className="sg-deck">{auth.user.email}</p>'],

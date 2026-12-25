@@ -80,7 +80,7 @@ export const landing = {
     // settlement") is DELETED rather than left unrendered — an unused copy key
     // is the rot this same act cured in `realm.whyTraceTag`. Forging is still
     // one click away from here: the hero CTA, the closer CTA, and the brief
-    // card's own "Forge this exact town". What replaces it is the narrative
+    // card's own "Visit Cnocby". What replaces it is the narrative
     // hand-off to the next stop, in the estate's caps-link idiom.
     // THE LIMIT, SAID BEFORE IT IS MET (ruled line 11): store/authSlice.js TIER_GATE.anon is a Town alone
     // (minTier and maxTier 'town') with no pre-forge options; a free account has every size and every option.
@@ -259,7 +259,7 @@ export const landing = {
   // Owner amendment W-L2/3: real published gallery settlements render here
   // (fetched on below-fold mount, ranked by the strongest signal gallery.js
   // actually tracks). Below three real rows the strip shows the three curated
-  // Founding Worlds instead — the Create page's own samples, forkable, real.
+  // Founding Worlds instead — the Create page's own samples, real.
   commons: {
     waypoint: 'The Gallery',
     // Owner amendment: was 'Towns other DMs have forged.' — softened to not
@@ -286,7 +286,7 @@ export const landing = {
     // three curated Founding Worlds the Create page already offers (real generations,
     // forkable, single-sourced from src/data/sampleSettlements.js). No slot is ever
     // filled with fiction, so no 'fork' chip copy is needed either — the fallback
-    // carries the Create page's real 'Fork this sample' button.
+    // carries the Create page's real "Visit" buttons.
   },
 
   // ── 06 · Set out (closer) ────────────────────────────────────────────────────

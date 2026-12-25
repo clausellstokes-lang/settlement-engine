@@ -1,4 +1,4 @@
-import { powerNameHeldBy } from '../domain/powerNameHeld.js'; import { sendReason } from '../lib/usageReasons.js'; import { endedAction } from '../lib/usage.js';
+import { powerNameHeldBy } from '../domain/powerNameHeld.js';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 
 import { track, EVENTS } from '../lib/analytics.js';
@@ -77,11 +77,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const authUser = useStore(s => s.auth.user);
   const applyCosmeticRename = useStore(s => s.applyCosmeticRename);
   const clearLoadedFromSave = useStore(s => s.clearLoadedFromSave);
-  // The lane records WHY it refused; this surface only renders it (and, for the ONE
-  // reason that has a purchase door, opens that door as well).
-  // The fork door's half of the create chokepoint (ODQ §934.14). Read the same
-  // way the three sibling doors read it (BuyThisDossier, SaveToLibraryButton,
-  // ConstructionPanel) so there is one access pattern to recognise.
 
   // Campaign store
   const campaigns = useStore(s => s.campaigns);

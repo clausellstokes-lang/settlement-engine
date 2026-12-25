@@ -13,7 +13,7 @@
  *   - 'view'          — the Welcome landing mounted. Deduped once per session
  *                       (the Funnel.homepageView sessionStorage idiom) so a
  *                       scroll-away-and-back never double-counts.
- *   - 'fixture_forge' — the "Forge this exact town" determinism control was
+ *   - 'fixture_forge' — the home page's "Visit Cnocby" was
  *                       clicked. Carries the fixture's CONSTANT seed (the same
  *                       value for every visitor — provenance, not user data).
  *   - 'journey_stop'  — the viewer reached a stop of the Welcome travel-and-stop

@@ -267,16 +267,16 @@ describe('SaveQuotaMeter — reads the cap passed in, never hardcodes 3', async 
 describe('SampleDashboard — the fork destination matches the tier', async () => {
   const { SampleDashboard } = await import('../../src/components/settlements/SampleDashboard.jsx');
 
-  test('anon → forks into a draft, never "your own saves"', () => {
+  test('anon: a visit, never "your own saves"', () => {
     render(<SampleDashboard onFork={() => {}} tier="anon" />);
-    // RE-AIMED BY STRICT F 1 (rows 24, 25): a visitor is told to forge from a sample, never to save.
-    expect(screen.getByText(/^Forge your own from a sample\.$/)).toBeTruthy();
+    // RE-AIMED BY STRICT F 1 (rows 24, 25): a visitor is told to visit a sample or forge, never to save.
+    expect(screen.getByText(/^Visit a sample, or forge your own\.$/)).toBeTruthy();
     expect(screen.queryByText(/save a settlement|your own saves/i)).toBeNull();
   });
 
-  test('a signed-in keeper still forks into their own saves', () => {
+  test('a signed-in keeper saves what they forge, and visits a sample', () => {
     render(<SampleDashboard onFork={() => {}} tier="free" />);
-    expect(screen.getByText(/^Save a settlement you forge, or forge your own from a sample\.$/)).toBeTruthy();
+    expect(screen.getByText(/^Save a settlement you forge, or visit a sample\.$/)).toBeTruthy();
   });
 });
 
