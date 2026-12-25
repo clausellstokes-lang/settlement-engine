@@ -78,6 +78,18 @@ room over and under the sheet, which came after "the paper ends with its text"; 
 - Part 2 of 8 of the browser run was cut off on GitHub at its limit of 45 minutes, second tries of three reds among them; how long it takes with
   none red was not measured there.
 
+## The second turn, after the second reading
+
+The join lane is in once more, at 14e1cbe8. Three checks ask more, each seen red over a fault planted on purpose and green without it:
+- phone-reads-pages, the adding page: the settlement's own people (npc cards), seen at 601 before the press, are gone at 390. Its last check before could not
+  fail. Red with the settlement's page drawn beside the adding page at a phone's width (9 cards).
+- paper-ends-with-its-text: no paper in the whole document under the Realm's door again; of the home page its own ground alone is asked. Red with the door on
+  paper; the same for the home page is still to be shown.
+- top-picture, wholePull: one more pull at the most, and only after a gap. Red after one pull where a pull needs twice its way; with every gap 200 ms it was
+  made twice and then red.
+
+STILL RUNNING: the three files whole, twice; then the other files that hold the twenty; then the build and the boot check.
+
 ## What is next
 
 Nothing in this lane.
