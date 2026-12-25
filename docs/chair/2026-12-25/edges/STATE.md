@@ -9,16 +9,19 @@ shared settlement keeps its own; only the picked edge is drawn; every edge measu
   combinations go round and two loads 1 to 11 seconds apart part in all four kinds. Nothing on the device, nothing from a server. Turn 0 is the
   edge as it was; the test builds stand at 0 unless a test sets `window.__sfEdgeTurn` (a number, a number a kind, or 'live').
 - A SETTLEMENT: a fresh one takes the load's turn. A saved one (/settlements/<id>, its previews with it) and a shared one (/gallery/<slug>,
-  ?slug=) take numbers made from the id or the slug. One saved from a draft keeps the draft's edge until the next load, in the Library too.
+  ?slug=) take numbers made from the id or the slug. One saved from a draft keeps the draft's edge until the next load, in the Library too;
+  one opened from the Library wears its own under Forge's address as well.
 - THE PAGES' PAPER, src/design/paperNumber.js: a turned side is dealt from the address and the turn inside the measured room of its strip
   (src/design/paperRooms.js). The two side strips read nowhere straight; the head strip in one stretch, the foot strip in one, at some depths
-  alone. So no table of addresses is carried and every address is covered, those of saved settlements and new pages too.
+  alone. So no table of addresses is carried and every address is covered, those of saved settlements and new pages too. The heads and the feet of
+  one address stand evenly apart, one in each eleventh of the room.
 - THE DARK BAND, THE HOME PAGE'S FOUR SHEETS AND ITS FOG, THE FORGING SCREEN'S PAPER: the seeds in the image's own text are moved by a measured
   number (src/lib/edgeSeeds.js, src/design/edgeSalts.js) in the step that first draws the element. A turned dark head has three waves a tile where
   the first has two: with two, every head that did not read straight was the same picture.
 - THE RIBBON (and the home page's little bar, by the same rule): one image, drawn wider and moved 390 px a turn; CSS alone, no cost in the trace.
-- THE POP-UPS on paper (go to, account, how it was made) and the page of a shared settlement that is gone: the page's turn, by their own names.
-  The sign-in pop-up wears no paper (the owner's word of 2026-12-19, "the only place it's allowed to be geometric"), so nothing turns there.
+- THE POP-UPS on paper (go to, how it was made) and the page of a shared settlement that is gone: the page's turn, by their own names.
+  The sign-in pop-up wears no paper (the owner's word of 2026-12-19, "the only place it's allowed to be geometric"), so nothing turns there. THE ACCOUNT MENU KEEPS ITS FIRST EDGE at every load: its bands (32 px, 6 at its head) are
+  thinner than any the strips were measured at.
 - THE RECORD, scripts/generate-edge-turns.mjs: writes the two generated files; --check (no browser; tests/build/edgeTurns.test.js) reads every
   address of the site at eleven turns and every width from 320 to 3,840 px; --measure opens a browser and measures every image anew (one minute).
 
@@ -42,7 +45,7 @@ shared settlement keeps its own; only the picked edge is drawn; every edge measu
 - On the built site: a shared sample wears one edge at four loads, and every element one image from its first frame.
 - Looked at, at five turns: Terms, the Compendium's Economy, the home page, a settlement's Overview with its bookmark and the ribbon, at 1,440, 1,920, 820
   and 402 (the home page's lower part does not stand on a phone). twelve-dossier-heads.jpg, twelve-page-heads.jpg.
-- The first page: 1,145,455 bytes of script before, 1,146,666 after (375,392 and 375,993 packed); no file more; its styles as they were. The home
+- The first page: 1,145,455 bytes of script before, 1,146,819 after (375,392 and 376,191 packed); no file more; its styles as they were. The home
   page's painting, by the browser's trace, as before (6.8 to 7.9 s of drawing work over a whole scroll, 7.7 to 8.1 before); memory within 0.3 MB.
 - Types 167, strict types 1113, lint, the build, boot-smoke.
 
@@ -53,9 +56,28 @@ shared settlement keeps its own; only the picked edge is drawn; every edge measu
 - The rest of the reds in the files that name what this lane changed stand over the start commit (tests/lint/observedShapeReaders among them).
 
 ## Known, and left as it was
-- The compendium's and the guide's heads are shallow, so their twelve lie within 395 px of the strip: they part less than other pages' do.
+- The compendium's and the guide's heads are shallow, so their twelve lie within 395 px of the strip, 34 px apart at the least; other pages' 123.
 - In the middle of every dark band's foot, where its two tiles meet, a bare arch some 60 px wide stands at every number, the first one too.
 - The first edges read as before, the straight ones too (the dark head's run of 390 px): turn 0 was to stay exactly as it was. So one load in
   twelve, and one settlement in twelve, wears it.
 - The page's own turn is the same again when two loads lie a whole number of twelves of seconds apart; another kind parts then.
 - A preview of a saved settlement wears that settlement's edge (it had one of its own address before).
+
+## CURES OF THE SECOND READERS: DONE at 094fa1e1
+1. The bar's dark, whatever stands between it and the card. The card finds the bar by its mark, not as its nearest sibling; it reads its lift again
+   as a question or a notice comes or goes; and where a card stands and no band was laid the sheet of style draws the first edge.
+   e2e/edges-turn.spec.js (f), at the first edge and at a turned one: the question open as the card is mounted, the refusal's notice open as it is
+   mounted, no band laid at all: the band is there, the bar's middle is painted dark, and once the question or the notice has gone the card begins
+   at the bar's top. Red over 9ec9b825 at its first step (no band).
+2. A settlement keeps the draft's edge only where a draft was saved here (store/settlementSliceHelpers.js, where every save of a draft lands). One
+   opened from the Library wears its own under Forge's address, its paper, bookmark and dark band. e2e/edges-turn.spec.js (c), "no draft here":
+   Library, Forge, Back (Forge's form has a step of its own, so Back twice): the same at each. Red over 9ec9b825 under Forge's address.
+   tests/build/edgeTurns.test.js holds the same without a browser.
+3. The heads and the feet of an address stand evenly apart: two turned heads 34 px at the least on the Compendium and the Guide, 123 elsewhere; a
+   turned one half of that from the first. --check names any two that lie closer (tests/build/edgeTurns.test.js: none of 467 addresses, and the
+   Guide's old 981 and 983 are named). Turn 0 as it was. e2e/edges-twelve.spec.js, the pages' four cases, green on the new places.
+4. The home page's 22 images: all taken off, the styles worked out once, all read, then all written, one listener; at the first edge nothing at all
+   (tests/ui/edgeSeeds.test.jsx).
+5. The account menu keeps its first edge (above). The strips are measured at the other pop-ups' 80 px now.
+Run once more: edges-turn, paper-edge-straightness, dossier-sheet-head, footer-strip-fade, saved-on-create: 53 of 53. 182 test files that name what was
+changed: no red that does not stand over 9ec9b825 too. The entry is 1,364 bytes larger than before the lane (799 packed).
