@@ -48,7 +48,7 @@ describe('S4: each thing of the pages, by its own words', () => {
       for (const o of goods) {
         const moved = o.raw.heads.some((h) => h === TRADE_HEADS.imports || h === TRADE_HEADS.exports);
         expect(o.raw.route, `${t.name}: ${o.raw.good}`).toBe(moved ? route : '');
-        if (moved) travels += 1; else stays += 1;
+        if (moved) { travels += 1; expect(o.text, `${t.name}: ${o.raw.good} is found by its trade route`).toContain(route); } else stays += 1;
         expect(o.meta.at).toBe(TRADE_PLACE);
         expect(hitsOf(page, o.names[0]).some((x) => x.key === o.key), `${t.name}: ${o.names[0]}`).toBe(true);
       }

@@ -95,6 +95,7 @@ describe('S1: a player\'s question, and the reach of the table', () => {
     expect(readingsOf('who can heal us').phrases).toContain('heal');
     expect(readingsOf('where in ashford can we buy a horse', new Set(['ashford'])).phrases).toContain('horse');
     expect(readingsOf('sell stolen goods').phrases[0]).toBe('sell stolen goods'); // as typed first
+    for (const said of ['who is in charge of the guard', 'who is the head of the guard', 'who leads the guard', 'where does the guard come from', 'leader of the guard']) expect(readingsOf(said).phrases, said).toContain('guard');
     expect(stemsOf('gambling')).toContain('gamble');
     expect(stemsOf('robbed')).toContain('rob');
   });

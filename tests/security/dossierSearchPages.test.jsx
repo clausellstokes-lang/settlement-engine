@@ -9,7 +9,8 @@
  *       word of the table names on that page; and the past and the tensions are found by what the History page prints of them;
  *   (4) two records that differ only in what is withheld answer every query alike, result for result.
  *   (5) who rules is answered by the very head the Power page prints for that reader, under every veil;
- *   (6) a figure no page prints orders nothing.
+ *   (6) a figure no page prints orders nothing;
+ *   (7) on a shared page the one who rules is named, titled and drawn as the People page has them, whatever the share hides more.
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -152,6 +153,27 @@ describe('the seat, as the Power page has it for that reader', () => {
       expect(top[0], `${town.t.name}, ${r.who}`).toBe(head.ruler ? 'npc' : 'seat');
     }
     expect(asked).toBeGreaterThan(50); expect(plain, 'NOT VACUOUS: a page that names no power in the seat').toBeGreaterThan(0);
+  }, 300_000);
+
+  it('(7) on a shared page the one who rules is found and drawn as the People page prints them, and the power as the Power page does, whatever the share hides more', () => {
+    const strays = new Set(); let titles = 0; let cards = 0;
+    for (const town of TOWNS) for (const reader of readersOf(town).filter((r) => r.viewer.publicDossier)) {
+      const pages = { npc: printedBy('npcs', reader), faction: printedBy('power', reader) };
+      const page = enumerateDossierObjects(reader.record, reader.viewer);
+      const ruler = seatHeadOf(page.settlement, { reader: true })?.ruler?.name;
+      for (const o of page.objects) if (o.type === 'npc' && o.names[0] === ruler) for (const s of o.kinds) {
+        titles += 1;
+        if (!pages.npc.includes(plain(s).replace(/^the /, ''))) strays.add(`${town.t.name}, ${reader.who}: ${ruler} is found as "${s}"`);
+      }
+      const { container, unmount } = render(<DossierSearchResults settlement={reader.record} query="who rules" tabs={TABS} publicDossier playerView={!!reader.viewer.playerView} onOpenTab={() => {}} />);
+      for (const type of ['npc', 'faction']) for (const el of container.querySelectorAll(`[data-search-object="${type}"]`)) {
+        cards += 1;
+        for (const w of plain([...el.querySelectorAll('*')].flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3)).map((n) => n.textContent).join(' ')).split(' ')) if (w && !` ${pages[type]} `.includes(` ${w} `)) strays.add(`${town.t.name}, ${reader.who}: the ${type} draws "${w}"`);
+      }
+      unmount();
+    }
+    expect([...strays]).toEqual([]);
+    expect(titles).toBeGreaterThan(30); expect(cards).toBeGreaterThan(40);
   }, 300_000);
 });
 

@@ -294,7 +294,7 @@ const ASKING_WORDS = new Set(('buy buying sell sells selling sold hire hiring fi
   + 'come comes came coming charge head leader make makes making made run runs lead leads own owns work works live lives give gives offer offers know knows here now around nearby near nearest closest best good cheap '
   + 'cheapest local town towns city village settlement place hamlet').split(' '));
 /** The verbs and the places that name nothing beside the thing they stand with, question or no question ("sell armour", "town guard"). */
-const BESIDE_WORDS = new Set(('buy buying sell selling hire hiring find finding get rent need want visit see hear look looking call send learn remove report cast head charge '
+const BESIDE_WORDS = new Set(('buy buying sell selling hire hiring find finding get rent need want visit see hear look looking call send learn remove report cast head leader charge '
   + 'nearest closest best good cheap cheapest local town towns city village settlement place somewhere').split(' '));
 
 /** @param {string} q @returns {string[]} the words of a folded query, their marks taken off */

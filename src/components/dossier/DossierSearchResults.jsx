@@ -335,7 +335,7 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
   );
   const baseCtx = useMemo(() => renderContext(enumeration.settlement), [enumeration.settlement]);
   const canAuthor = !!npcProps.canAuthorNpc; // the Institutions page is handed the same word (OutputContainer :: npcAuthoringAllowed)
-  // A RESULT IS ITS PAGE'S OWN ENTRY, COMPUTED FROM THE COPY THE SEARCH SEARCHED: where the search projects (the player flag),
+  // A RESULT IS ITS PAGE'S OWN ENTRY, COMPUTED FROM THE COPY THE SEARCH SEARCHED: where the search projects (the player view alone),
   // every kind's entry is computed from the search's own copy, never from the record the results were handed.
   const pageRecord = playerView ? enumeration.settlement : settlement;
   const page = useMemo(() => pageContext(pageRecord, { publicDossier, playerView, canAuthor }), [pageRecord, publicDossier, playerView, canAuthor]);

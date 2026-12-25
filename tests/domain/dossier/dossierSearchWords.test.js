@@ -132,6 +132,8 @@ describe('SEARCH 1 (W3): the order of relevance, step for step, on a town where 
     expect(searchOwnWordsFor('doctor').length).toBeGreaterThan(0);
     for (const q of ['fo', 'for', 'forg', 'pu', 'lodg', 'sorcer', 'new', 'pres']) expect(searchOwnWordsFor(q), q).toEqual([]);
     expect(searchOwnWordsFor('news').length).toBeGreaterThan(0);
+    expect(searchOwnWordsFor('hire')).not.toContain('plot hook'); // to hire is no plot hook; "work" and "quest" are
+    expect(searchOwnWordsFor('quest')).toContain('plot hook');
     expect(searchOwnWordsFor('press').length).toBeGreaterThan(0);
     expect(searchOwnWordsFor('pub').length).toBeGreaterThan(0);
   });
