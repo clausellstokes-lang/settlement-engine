@@ -9,7 +9,7 @@
  *             atom `critical import brought in` (`facts/criticalImportBroughtIn.js`); v4 its twin where none is brought in.
  *             The atom's leaf is a second home of the page's reading, held EQUAL here to the desk's row and the need list's
  *             matching on every town this file births.
- *   item 5    the brewer's secret "Thins the ale … charges the taverns" needs `institution: tavern`.
+ *   item 5    the brewer's secret "Thins the ale … charges for full strength" needs `institution: tavern`.
  *   item 6    DS-GEN-3 Import-Dependent: the lines that say the food is bought or brought in declare it (`food: =
  *             importDependent`), the two by road no siege; v7 the twin where nothing comes in. v4 STANDS IN ITS PLACE, never
  *             admitted (`food: ≥ secure`): restored 2026-11-18 by BAR8-DESKS-2 under the chair's ruling BR28 (2).
@@ -220,7 +220,8 @@ describe('BAR8-DESKS-ECO · 11c: `critical import brought in`, one reading with 
 });
 
 describe('BAR8-DESKS-ECO · item 5: the brewer\'s tavern secret', () => {
-  const SECRET = 'Thins the ale with water after it is sold by the barrel and charges the taverns for full strength';
+  // 2026-12-25: said without the taverns (a brewer sells to anyone with a cellar); its declaration stands
+  const SECRET = 'Thins the ale with water after it is sold by the barrel and charges for full strength';
   it('needs a tavern-kind house: refused where none stands, admitted where one does', () => {
     const d = TITLE_LINE_DECLARATIONS.secret[SECRET];
     expect(d, 'the secret declares').toBeTruthy();
