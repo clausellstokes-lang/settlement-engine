@@ -1577,7 +1577,7 @@ export function arcaneDefensePoolKey(forces, magicWorks) {
   return forces.magicDef.present ? 'arcane defense PRESENT' : 'arcane defense ABSENT';
 }
 
-/** The desk's answers with the occupation left out of the record they are read from. @param {any} settlement @param {object} options */
+/** The desk's answers with the occupation left out of the record they are read from. @template {object} T @param {any} settlement @param {T} options */
 function hiresAnswered(settlement, options) {
   const read = { ...settlement, ...Object.fromEntries(['stress', 'stressors', 'stresses'].filter((k) => settlement?.[k]).map((k) => [k, [settlement[k]].flat().filter((/** @type {any} */ e) => e?.type !== 'occupied')])) };
   return factsAnswered(read, crisisAnswered(read, wallsAnswered(read, options)));
