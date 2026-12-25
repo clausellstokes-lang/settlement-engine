@@ -33,7 +33,7 @@ describe('the daily-life lines read as sentences (C-L4)', () => {
       { id: 'faction.merchants', name: 'Merchant Guilds', faction: 'Merchant Guilds', power: 60 },
       { id: 'faction.council', name: 'Town Council', faction: 'Town Council', power: 30 },
     ] } });
-    expect(planted.some((l) => /the mark of the Merchant Guilds on every door/.test(l))).toBe(true);
+    expect(planted.some((l) => /the mark of the Merchant Guilds is on every door that matters/i.test(l))).toBe(true);
     expect(planted.filter((l) => /Merchant Guilds'/.test(l))).toEqual([]);
     expect([...lines, ...planted].filter((l) => /(?:ies|[bcdfghjklmnpqrtvwxyz]s)'s mark/.test(l))).toEqual([]);
   });
