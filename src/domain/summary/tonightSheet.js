@@ -713,7 +713,7 @@ function keeperKindOf(source, npc) {
  * @param {TonightNpc} npc @param {import('./tonightPressing.js').TiedPerson} tied @returns {Partial<TonightPerson>}
  */
 function tiedWordsOf(npc, { kind, words, reason }) {
-  if (kind === 'want') { const own = ownLineOf(npc); return { line: own.says === 'want' ? own.text : wantOf(npc), says: 'want' }; }
+  if (kind === 'want') { const own = ownLineOf(npc); return { line: own.says === 'want' ? own.line : wantOf(npc), says: 'want' }; }
   if (kind === 'tie' && reason === withStop(words)) return {}; // the tie's own sentence is the reason
   if (kind !== 'secret') return { [kind]: sentence(words) };
   return ownLineOf(npc).says === 'secret' ? {} : { secret: sentence(clean(writtenFor(npc.secret, 'what')) || words) };
