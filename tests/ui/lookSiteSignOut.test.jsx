@@ -29,7 +29,7 @@ const storeState = {
   },
   creditBalance: 0, isElevated: () => false, isDeveloper: () => false, savedSettlements: [], campaigns: [],
   maxSaves: () => 3, canSave: () => true, authSignOut: vi.fn(), removeSavedSettlement: vi.fn(),
-  clearSavedSettlements: vi.fn(), deleteCampaign: vi.fn(), importAccountData: vi.fn(), productPrefs: {},
+  clearSavedSettlements: vi.fn(), deleteCampaign: vi.fn(), productPrefs: {},
   setProductPref: vi.fn(), setAuth: vi.fn(),
 };
 

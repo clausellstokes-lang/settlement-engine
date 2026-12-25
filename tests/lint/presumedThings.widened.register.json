@@ -42,7 +42,8 @@
   "after-base: join-cause-2026-12": "a cause's own word, written after the instrument's base: the line is keyed by a crisis and names that crisis (a siege's line says the siege, a famine's the hunger), so it prints where the thing is; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5, on DIAL 4's entry 4), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
   "after-base: join-probe-2026-12": "a line about one settlement of a known seed, written after the instrument's base and held true by a test that forges it (data/foundingSeeds.probe, data/sampleSettlements, landingFixtureFreshness); banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
   "after-base: join-staff-page-2026-12": "the staff page's own sentences, written after the instrument's base: a list of what the usage reports say, printed whole on a developer's page and drawn from no pool; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-7, point 5)",
-  "after-base: words-3-2026-12": "a line of the site's own words, written after the instrument's base by the wording pass of 2026-12-24: it prints on a page about the site (the Guide, About, the Compendium) or in the site's chrome and in no settlement's text, or stands in a table of names under its own key; the word is an example, a page's name, a name's own part or the site's own verb. Banked BY HAND, as the lines of About and the Guide, against the letter of the door's base rule."
+  "after-base: words-3-2026-12": "a line of the site's own words, written after the instrument's base by the wording pass of 2026-12-24: it prints on a page about the site (the Guide, About, the Compendium) or in the site's chrome and in no settlement's text, or stands in a table of names under its own key; the word is an example, a page's name, a name's own part or the site's own verb. Banked BY HAND, as the lines of About and the Guide, against the letter of the door's base rule.",
+  "after-base: tonight-2026-12": "a line of the Tonight page (the chair's order of 2026-12-25), written after the instrument's base: why a person stands on the page, said of a person only where the record gives them that very part (the occupier's local face of a crisis's cast; the first cleric of the roster), so it prints only where its thing stands; held by tests/domain/tonightPressing.test.js and by the lane's proof (docs/chair/2026-12-25/tonight/proof.mjs)"
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -220,13 +221,13 @@
     "smith",
     "after-base: site-verb-2026-12",
     "SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ",
-    "cbb6390a1936348d"
+    "3482cec664182267"
    ],
    [
     "market",
     "after-base: words-2026-12",
     "Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shar",
-    "cd8bdd71fcd9fb49"
+    "913a5e6bafc44506"
    ]
   ],
   "src/components/ShareToGallery.jsx": [
@@ -289,30 +290,6 @@
     "after-base: site-library-2026-12",
     " The settlements in them stay in your Library.",
     "91bcd9571c79f9cb"
-   ],
-   [
-    "house: library",
-    "after-base: site-library-2026-12",
-    "The import did not finish. Check your Library before you try again.",
-    "548ce1b13f578ee8"
-   ],
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "Your Library is full, so no settlement is imported.",
-    "efae43f62433d462"
-   ],
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "Your Library has room for 1 more, so only the first is imported.",
-    "8f869880fdd27745"
-   ],
-   [
-    "house: library",
-    "family",
-    "Your Library has room for ",
-    "33f0cad1b83ed62d"
    ],
    [
     "house: library",
@@ -815,14 +792,14 @@
    [
     "market",
     "after-base: words-2026-12",
-    "“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, ",
-    "588712edbe277de5"
+    "“Market research” is on until you turn it off. Combined, anonymous statistics on which kinds of settlement people make, ",
+    "8d9a4d113ea0156a"
    ],
    [
     "smith",
     "after-base: long-pages-3-2026-12",
-    "“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to ",
-    "516b686eb8195fc7"
+    "“Forge research” is on until you turn it off. It records the structure of settlements you forge, each with its seed, to ",
+    "e97c6cdab1adf885"
    ],
    [
     "smith",
@@ -1475,20 +1452,6 @@
     "after-base: site-verb-2026-12",
     "Save a settlement you forge, or forge your own from a sample.",
     "70a1cb6456e5c3de"
-   ]
-  ],
-  "src/components/settlements/StructuredCampaignReconciliation.jsx": [
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "[library] the export file could not be read:",
-    "b5b340fef103209d"
-   ],
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "Compare with your Library",
-    "dbf6f55d73de6aee"
    ]
   ],
   "src/components/settlements/libraryListStates.jsx": [
@@ -9416,6 +9379,80 @@
     "96b707237fe4d19d"
    ]
   ],
+  "src/data/powerPlaceNotes.js": [
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.",
+    "998e0b113396a418"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.",
+    "9a98dc37cf6c862e"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.",
+    "f94a63035004ee1a"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through counc",
+    "81182b9f6b565447"
+   ],
+   [
+    "house: craft guild",
+    "after-base: whole-copy-2026-12",
+    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than",
+    "a72187e3a3dc0d48"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.",
+    "0e4bbc701a50478d"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and",
+    "147cc86821907fc5"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is her",
+    "7cf125d697d770b6"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ",
+    "5062953470005b03"
+   ],
+   [
+    "armedForce",
+    "after-base: whole-copy-2026-12",
+    "They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation c",
+    "e8f5e2c5cf41d602"
+   ],
+   [
+    "clergy",
+    "after-base: whole-copy-2026-12",
+    "The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.",
+    "3e0e998558f8c788"
+   ],
+   [
+    "house: merchant guild",
+    "after-base: whole-copy-2026-12",
+    "The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; othe",
+    "d45122adafa6d45a"
+   ]
+  ],
   "src/data/powerSiblings.js": [
    [
     "watch",
@@ -13008,12 +13045,6 @@
     "5c93cebb6e5348dd"
    ],
    [
-    "house: library",
-    "after-base: site-library-2026-12",
-    "Saves one imported campaign whole, and adds it to the library only after the save is confirmed.",
-    "1cbd0c030a268c49"
-   ],
-   [
     "smith",
     "after-base: site-verb-2026-12",
     "Update the forge's settings",
@@ -13384,8 +13415,8 @@
    [
     "resource: defended_pass",
     "after-base: whole-copy-2026-12",
-    "Exports are what a settlement makes beyond its own needs; imports are what it lacks and must bring in. The trade route d",
-    "24c6e362e4114e56"
+    "Exports are what a settlement makes beyond its own needs; imports are what it lacks and brings in. The trade route decid",
+    "fc6ac22eb159960f"
    ],
    [
     "temple",
@@ -25954,78 +25985,6 @@
     "after-base: whole-copy-2026-12",
     "The criminal network is stronger than they are. The clergy preach against it loudly, and few people listen.",
     "b09b26af58c459d9"
-   ],
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.",
-    "998e0b113396a418"
-   ],
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.",
-    "9a98dc37cf6c862e"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.",
-    "f94a63035004ee1a"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through counc",
-    "81182b9f6b565447"
-   ],
-   [
-    "house: craft guild",
-    "after-base: whole-copy-2026-12",
-    "The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than",
-    "a72187e3a3dc0d48"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.",
-    "0e4bbc701a50478d"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and",
-    "147cc86821907fc5"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is her",
-    "7cf125d697d770b6"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ",
-    "5062953470005b03"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation c",
-    "e8f5e2c5cf41d602"
-   ],
-   [
-    "house: merchant guild",
-    "after-base: whole-copy-2026-12",
-    "The criminal network reaches further than the merchant guilds right now\\. Some merchants are paying for protection; othe",
-    "d45122adafa6d45a"
-   ],
-   [
-    "clergy",
-    "after-base: whole-copy-2026-12",
-    "The criminal network is stronger than they are\\. The clergy preach against it loudly, and few people listen\\.",
-    "3e0e998558f8c788"
    ]
   ],
   "src/domain/seat/seatTable.js": [
@@ -26110,6 +26069,20 @@
     "root",
     "a harbour with no counterpart across the water",
     "0599d93cce8e3eb9"
+   ]
+  ],
+  "src/domain/summary/foodStoresWords.js": [
+   [
+    "granary",
+    "root",
+    "Stores: a granary of ",
+    "828920517fc736eb"
+   ],
+   [
+    "granary",
+    "root",
+    "Stores: a granary, ",
+    "5e42deadb696f612"
    ]
   ],
   "src/domain/summary/settlementQuickGuide.js": [
@@ -26288,18 +26261,18 @@
     "9749afa9e71395a6"
    ]
   ],
-  "src/domain/summary/tonightSheet.js": [
+  "src/domain/summary/tonightPressing.js": [
    [
-    "granary",
-    "root",
-    "Stores: a granary of ",
-    "828920517fc736eb"
+    "occupation",
+    "after-base: tonight-2026-12",
+    "Passes on the occupier's orders.",
+    "4e38ee8b531e7da6"
    ],
    [
-    "granary",
-    "root",
-    "Stores: a granary, ",
-    "5e42deadb696f612"
+    "clergy",
+    "after-base: tonight-2026-12",
+    "Is the senior cleric.",
+    "b78770eaffe04cb4"
    ]
   ],
   "src/domain/supplyChainState.js": [
@@ -32757,12 +32730,17 @@
   ],
   [
    "src/components/TonightSheet.jsx",
+   "moreLinesOf(p)",
+   "not-a-draw"
+  ],
+  [
+   "src/components/TonightSheet.jsx",
    "sheet.facts",
    "not-a-draw"
   ],
   [
    "src/components/TonightSheet.jsx",
-   "sheet.hooks",
+   "urgent.tensions",
    "not-a-draw"
   ],
   [
@@ -33152,7 +33130,22 @@
   ],
   [
    "src/domain/summary/tonightSheet.js",
-   "[...collectPlotHooks(/** @type {Parameters<typeof collectPlotHooks>[0]} */ (source))] .sort((a, b) =",
+   "hooks",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/summary/tonightSheet.js",
+   "hooks.filter((h) => personOfHook(h) === (clean(npc.id) || clean(npc.name)))",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/summary/tonightSheet.js",
+   "plotHooksOf(source) .slice(0, HOOK_COUNT)",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/summary/tonightSheet.js",
+   "ranked",
    "not-a-draw"
   ],
   [
@@ -33173,6 +33166,11 @@
   [
    "src/foundry/journalPages.js",
    "key",
+   "not-a-draw"
+  ],
+  [
+   "src/foundry/journalPages.js",
+   "moreLinesOf(p)",
    "not-a-draw"
   ],
   [
@@ -33203,6 +33201,11 @@
   [
    "src/foundry/journalPages.js",
    "sheet.hooks",
+   "not-a-draw"
+  ],
+  [
+   "src/foundry/journalPages.js",
+   "urgent.tensions",
    "not-a-draw"
   ],
   [
@@ -33378,12 +33381,17 @@
   ],
   [
    "src/pdf/sections/TonightAtTheTable.jsx",
+   "moreLinesOf(p)",
+   "not-a-draw"
+  ],
+  [
+   "src/pdf/sections/TonightAtTheTable.jsx",
    "sheet.facts",
    "not-a-draw"
   ],
   [
    "src/pdf/sections/TonightAtTheTable.jsx",
-   "sheet.hooks",
+   "urgent.tensions",
    "not-a-draw"
   ],
   [

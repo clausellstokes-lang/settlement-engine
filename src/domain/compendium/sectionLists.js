@@ -87,7 +87,7 @@ export const landName = (t) => /** @type {Record<string, string>} */ (LAND_NAMES
 /** @type {readonly [string, string]} */
 export const EXPORTS_IMPORTS = Object.freeze(/** @type {const} */ ([
   'Exports and imports',
-  'Exports are what a settlement makes beyond its own needs; imports are what it lacks and must bring in. The trade route decides how much food can come from outside. A port brings the most, then a crossroads, a river, a road and a mountain pass. With no route, the least comes in.',
+  'Exports are what a settlement makes beyond its own needs; imports are what it lacks and brings in. The trade route decides how much food can come from outside. A port brings the most, then a crossroads, a river, a road and a mountain pass. With no route, the least comes in.',
 ]));
 
 /** What a settlement makes, needs and trades, in two paragraphs. @type {readonly [string, ReadonlyArray<string>]} */
@@ -95,7 +95,7 @@ export const GOODS_AND_SERVICES = Object.freeze(/** @type {const} */ ([
   'Goods and services',
   Object.freeze([
     'What a settlement needs follows its size and its institutions, and what it makes follows its institutions and its land. Its institutions turn one good into another: grain into flour, flour into bread. Where a good runs short, another can stand in for it, and several can add up: a smithy without charcoal burns coal. What is still missing comes in from outside if the trade route allows, and what is left over is sold.',
-    'A crisis can change what there is and what people ask for.',
+    'A crisis can change what there is and what people ask for. An import you take off no longer comes, and an export you take off is no longer sold.',
   ]),
 ]));
 
@@ -148,7 +148,7 @@ export const TIES_OF_PEOPLE = Object.freeze(/** @type {const} */ ([
 /** The one word for a magical settlement's reach, on its Overview (generators/priorityHelpers.js). @type {readonly [string, string]} */
 export const MAGICAL_CAPABILITY = Object.freeze(/** @type {const} */ ([
   'Magical capability',
-  'How much magic the settlement can call on. It follows from the magic in the world, its own institutions of magic, and what its land holds. A thorpe, hamlet or village without such an institution is Very weak.',
+  'How much magic the settlement can call on. It follows from the magic level, its own institutions of magic, and what its land holds. A thorpe, hamlet or village without such an institution is Very weak.',
 ]));
 export const WORKS_HEAD = 'What magic can make up for';
 export const WORKS_TEXT = 'Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and timber, temples some food and medicine, and mages a little food and timber. Under a siege a teleportation circle still brings food in, and an airship half as much.';

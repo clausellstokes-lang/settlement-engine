@@ -2,7 +2,7 @@
 
 > **BANKED 2026-07-26 (THE BANKING FOLD).** Everything this document describes as
 > "uncommitted integration" is now committed on claude/composite-r4 as 12 lane
-> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 266 at
+> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 268 at
 > HEAD. Governance home: the ledger branch (review-fixes-2026-07-08) — owner
 > decisions live in ONE surface, `docs/OWNER_DECISION_QUEUE.md` there; the
 > 2026-07-26 ledger rows carry the pivot ratification, the golden-regen
@@ -76,14 +76,14 @@ evidence must be checked independently.
 
 ## Current release blockers
 
-1. **Migration train.** Working-tree migration head 266 is 62 migrations ahead
+1. **Migration train.** Working-tree migration head 268 is 64 migrations ahead
    of the live-verified production head 204 (`supabase/applied-head.json`; the
    owner applied 122–200 to production on 2026-09-16, 201–203 on 2026-09-20, and
    204 on 2026-12-02: 204 is master's ledger-leak cure,
    `204_bare_user_edit_ledgers_public.sql`: a served record carries each DM edit
    as the bare fact, and a stored gallery snapshot is never wider than its row's
    switch). THE CLOSE (2026-12-02) moved the working line's own migrations from
-   204–212 to 205–213 (the thirteenth chair's ruling, OWNER-REQUEST step 4). Sixty-two
+   204–212 to 205–213 (the thirteenth chair's ruling, OWNER-REQUEST step 4). Sixty-four
    wait on the owner's `supabase db push`, in order: 205 (ENGINE-5's
    `report_engine_generations`), 206 (the public sanitizer drops the people car's
    three retired keys, FIX-EXPORT-KEYS) and 207 (the public sanitizer reads the
@@ -117,10 +117,13 @@ evidence must be checked independently.
    site's people, and the staff's reading of a reported one); 264, a wave of its own (the prices and
    the wants a settlement stores by house follow the houses a reader is told of); 265, a wave of its
    own (the Chronicle's own table: every change a maker made to a settlement, read by the maker alone);
-   and 266, a wave of its own (a settlement's versions: one on every day it changed and one for each
-   snapshot, each for 30 days, read by the maker alone, and the one call that restores one).
-   Both figures are derived by the freshness pin rather than kept by hand. The twenty-two pending
-   waves (205 to 266) need clone rehearsal, wave receipts, rollback practice, and then
+   266, a wave of its own (a settlement's versions: one on every day it changed and one for each
+   snapshot, each for 30 days, read by the maker alone, and the one call that restores one); 267,
+   a wave of its own (a new account starts with all three switches on; no existing row is rewritten);
+   and 268, a wave of its own (a message to Support can carry four pictures: a private bucket, the table
+   of which picture goes with which message, and the calls that write both as one).
+   Both figures are derived by the freshness pin rather than kept by hand. The twenty-four pending
+   waves (205 to 268) need clone rehearsal, wave receipts, rollback practice, and then
    an authorized deployment.
    <!-- @enforced-by tests/docs/architectureFreshness.test.js (both migration figures derived from the filesystem) -->
 2. **Live-service proof.** Local code cannot prove production Stripe, Supabase,

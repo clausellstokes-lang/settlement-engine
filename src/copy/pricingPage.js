@@ -177,7 +177,7 @@ export const pricingPage = {
         q: 'What happens to my settlements if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
-        a: 'When the period you paid for ends, your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are deleted. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.',
+        a: 'When the period you paid for ends, your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported as a PDF for {retentionMonths} months, then are deleted. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.',
       },
       {
         q: 'What if an AI task fails?',

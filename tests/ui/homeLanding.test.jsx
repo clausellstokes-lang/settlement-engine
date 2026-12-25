@@ -10,7 +10,7 @@
  *   - the anon ceiling string appears EXACTLY once across the page;
  *   - decorative chips (Save to Library / Fork / Advance time) stay plain
  *     spans, never buttons (§3.8) — while the ONE interactive artifact control
- *     ("Forge this exact town") renders as a real button;
+ *     ("Visit Cnocby") renders as a real button;
  *   - the hero primary CTA label equals landing.hero.cta for an anon visitor;
  *   - FIXTURE SHAPE: the frozen module carries non-empty derived artifacts
  *     (brief town + hooks, voice receipts + narration, why-trace deltas, the
@@ -42,6 +42,10 @@ import { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { curly } from '../../src/domain/display/townText.js';
 import { BOTTOM_NAV_H, FOOTER_INSET, FS, SP } from '../../src/components/theme.js';
+
+/** A sample card's button on the road. The page's own "Visit Cnocby" stands in the brief (RE-AIMED 2026-12-25: both say "Visit" now), so the cards' are read in their section. */
+const SAMPLE_BUTTON = /^Visit /;
+const sampleButtons = async () => within(await screen.findByRole('region', { name: 'Sample settlements' }, { timeout: 10_000 })).getAllByRole('button', { name: SAMPLE_BUTTON });
 
 // Analytics is fire-and-forget (landing_funnel_used via the SM-5-pattern lazy
 // helper — lib/landingFunnelAnalytics.js imports track + EVENTS from this
@@ -206,7 +210,7 @@ describe('HomeLanding — scrollable landing', () => {
 
   // RE-AIMED by CURES LOOK 4 (h1)(c): the samples' dummy buttons ("Save to Library" with "Free account", "Advance time") are gone,
   // so no control-shaped thing on the road does nothing; the real controls stay real buttons.
-  test('the samples carry no dummy button; the forge-exact control is a real button', async () => {
+  test('the samples carry no dummy button; "Visit Cnocby" is a real button', async () => {
     renderLanding();
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     expect(screen.queryByText(landing.brief.save)).toBeNull();
@@ -217,15 +221,16 @@ describe('HomeLanding — scrollable landing', () => {
     // the same pin: they are REAL buttons, because they really forge (the Create
     // page's own action). §3.8 forbids decorative chips that look like controls,
     // not controls that work.
-    // RE-AIMED 2026-12-22 (RUN 2, row 280): the sample above a visitor's sizes says to sign in; the others forge. Every sample has its one control.
-    const forks = await screen.findAllByRole('button', { name: /^(Forge your own|Sign in to forge) / });
-    expect(forks.map((b) => b.textContent)).toEqual(SAMPLE_SETTLEMENTS.map((x) => `${x.tier === 'city' ? 'Sign in to forge' : 'Forge your own'} ${x.name}`));
+    // Every sample has its one control, and a visitor is asked for no account (RE-AIMED 2026-12-25, the owner; from 2026-12-22 the city asked for one).
+    const forks = await sampleButtons();
+    expect(forks.map((b) => b.textContent)).toEqual(SAMPLE_SETTLEMENTS.map((x) => `Visit ${x.name}`));
 
     // The ONE interactive artifact control (owner addition W-L2/5).
-    // It names the sample's own size (the strict pass, ruled line 14): "Forge this exact village".
-    const forgeExact = screen.getByRole('button', { name: new RegExp(tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD })) });
-    expect(forgeExact.tagName).toBe('BUTTON');
-    expect(forgeExact.textContent).toBe(`Forge this exact ${fixture.town.tier}`);
+    // RE-AIMED 2026-12-25 (the owner: "it should be a visit cnocby instead"): was "Forge this exact village".
+    const [visit, ...others] = screen.getAllByRole('button', { name: 'Visit Cnocby' }).filter((b) => !forks.includes(b));
+    expect(others).toEqual([]);
+    expect(visit.tagName).toBe('BUTTON');
+    expect(visit.textContent).toBe(`Visit ${fixture.town.name}`);
   });
 
   test('the hero primary CTA label matches landing.hero.cta for anon', () => {
@@ -477,7 +482,7 @@ describe('HomeLanding — scrollable landing', () => {
     // The curated strip's own buttons are the one text unique to the strip; a sample's
     // NAME is not (the owner's 2026-10-30 reorder put Cnocby first, and the fixture town
     // is named elsewhere on the landing), so the absence is read on the buttons.
-    expect(screen.queryAllByRole('button', { name: /^Forge your own / })).toHaveLength(0);
+    expect(within(document.getElementById('commons')).queryAllByRole('button', { name: SAMPLE_BUTTON })).toHaveLength(0);
 
     // Settled (empty) — now, and only now, the curated strip is reached for.
     release();
@@ -630,7 +635,7 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
     expect(hero.style.paddingBottom).toBe(`calc(${SP.xxl}px + ${BOTTOM_NAV_H})`);
     cleanup();
     const desk = renderLanding({ isMobile: false }).container.querySelector('section[aria-labelledby="sf-hero-title"]');
-    expect([desk.style.minHeight, desk.style.paddingBottom], 'a tablet and a desk as before').toEqual([`calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`, '48px']);
+    expect([desk.style.minHeight, desk.style.paddingBottom], 'a tablet and a desk: the foot\'s room holds the line "Scroll down to see Forge" (48px until 2026-12-25)').toEqual([`calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`, '84px']);
   });
 
   test('TABLET AND DESKTOP ARE UNCHANGED: the below fold still mounts', async () => {
@@ -693,16 +698,14 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
   // kept no shadow or rounded corner for their own sake. Was: the dot's shadow `0 1px 3px rgba(27,20,8,0.08)`, the label's
   // corner 999px, each card's corner 8px. Now: the dot round without its shadow; no rounded box and no shadow; and still
   // no paper plate on the closer (the cards' own translucent grounds and edges).
-  test("desk: the closer's tier cards and its marker: the base's drawing, round points without shadow, no rounded box", async () => {
+  test("desk: the closer's tier cards and its marker: the base's drawing, no line and no point over it, no rounded box", async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     const closer = container.querySelector('#closer');
-    const [segment, dot, row] = closer.firstElementChild.children;
-    expect(segment.style.background).toBe('linear-gradient(rgba(244, 234, 208, 0), rgba(244, 234, 208, 0.55))');
-    expect(dot.style.border).toBe('2px solid rgba(251, 245, 230, 0.9)');
-    expect(dot.style.borderRadius).toBe('999px');
-    expect(dot.style.boxShadow || 'none', 'the road\'s point without its shadow').toBe('none');
-    const pill = row.firstElementChild;
+    // RE-AIMED (the owner, 2026-12-25: "remove these lines and dots"): the marker is its label alone. Was: the road's line,
+    // its round point, then the label.
+    expect(closer.firstElementChild.children, 'the marker is its label alone').toHaveLength(1);
+    const pill = closer.firstElementChild.firstElementChild.firstElementChild;
     expect(pill.textContent).toBe(tl('closer.waypoint'));
     expect(pill.style.color).toBe('rgba(244, 234, 208, 0.85)');
     expect(pill.style.background).toBe('transparent');
@@ -757,14 +760,13 @@ describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-
   test('desk, signed out: the gold fill is on the two "Forge your first settlement" buttons and nothing else', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
+    await sampleButtons();
     const gold = [...container.querySelectorAll('*')].filter((el) => el.textContent.trim() && goldFilled(el));
     expect(gold.map((el) => el.textContent)).toEqual([landing.hero.cta, landing.closer.cta]);
   });
-  // RE-AIMED 2026-12-22 (RUN 2, row 280): the third, the city's, says "Sign in to forge" to a visitor and wears the same face
   test('desk: the three samples\' buttons (was "Visit") wear the plain face ("Advance time" left with (h1)(c))', async () => {
     renderLanding({ isMobile: false });
-    const visits = await screen.findAllByRole('button', { name: /^(Forge your own|Sign in to forge) / }, { timeout: 10_000 });
+    const visits = await sampleButtons();
     expect(visits).toHaveLength(3);
     // RE-AIMED (CURES AFTER 14, item (27), the chair's ruling of 08:55 UTC on 2026-12-19): f06cdb496 (BLOT EACH 1 (B1)) carries a blot
     // button's colour in --blot-ink; the case reads --blot-ink, the token letter for letter. Before, it read --sf-btn-bg.
@@ -777,7 +779,7 @@ describe('HomeLanding: pale text on paper takes the secondary ink (site-page lan
   test('desk: no text of the road is set in the chrome-only MUTED (#9C8068); the notes are the secondary ink', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
+    await sampleButtons();
     const els = [...container.querySelectorAll('#forge, #voice, #realm, #commons, #closer')].flatMap((s) => [...s.querySelectorAll('*')]);
     const muted = els.filter((el) => /^(#9c8068|rgb\(156, 128, 104\))$/i.test(el.style.color)).map((el) => el.textContent.slice(0, 30));
     expect(muted).toEqual([]);
@@ -798,7 +800,7 @@ describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the ph
   test('desk: every inline size on the landing is 14 px or more, a label 12 or more', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
+    await sampleButtons();
     const small = [...container.querySelectorAll('*')].filter(underFloor)
       .map((el) => `${el.style.fontSize} "${el.textContent.slice(0, 30)}"`);
     expect(small).toEqual([]);
@@ -861,7 +863,7 @@ describe("HomeLanding: the closing heading is today's (the owner's veto of 2026-
     // The base 6fbd84e61's style, and nothing more: no text-wrap of step 7.
     // anchored: the same heading's style is asserted on the next line, size, weight and leading
     expect(h2.getAttribute('style')).not.toMatch(/text-wrap/);
-    expect([h2.style.fontSize, h2.style.fontWeight, h2.style.lineHeight]).toEqual(['44px', '600', '1.15']);
+    expect([h2.style.fontSize, h2.style.fontWeight, h2.style.lineHeight]).toEqual(['max(44px, calc(2.6 * var(--sg-text)))', '600', '1.15']); // 44 px as it was, growing with a wide window (the owner, 2026-12-25)
   });
 });
 
@@ -904,7 +906,7 @@ describe("HomeLanding: the free line after its link left (ruling 4, site-page la
 });
 
 // ── THE EXACT FORGE, ON THE LANDING AND ON THE GUIDE (the chair's ruling of 10:24 UTC on 2026-12-14) ──
-// The promise under the frozen sample, "Forge this exact settlement": FOR A VISITOR WITH NO ACCOUNT AND FOR A
+// The promise under the frozen sample, "Visit Cnocby": FOR A VISITOR WITH NO ACCOUNT AND FOR A
 // SIGNED-IN READER ALIKE, THE BUTTON'S OUTPUT EQUALS THE FROZEN ARTIFACT, OR THE BUTTON SAYS WHY NOT; THE
 // GUIDE'S DEMO (howto/ForgeExactDemo.jsx) ALIKE. Both replay `fixture.forge` whole as a curated fork, and
 // say from the fixture's own recorded mode that its frozen birth rolled its priorities (lib/generationIntent.js),
@@ -926,10 +928,10 @@ describe('the exact forge, on the landing and on the Guide: the frozen artifact 
       return npc ? `${n} · goal: ${npc.goal.short.replace(/\.$/, '').replace(/^./, (ch) => ch.toLowerCase())}.` : `${n}: not among the forged town's people`;
     }),
   });
-  // The landing's button names the sample's size (the strict pass, ruled line 14); the Guide's demo prints the same (the long pages, 2026-12-21).
+  // Both print "Visit Cnocby" (the owner, 2026-12-25).
   const SURFACE_NAMES = {
-    'the landing\'s button': tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD }),
-    'the Guide\'s demo': tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD }),
+    'the landing\'s button': tl('brief.visit', { name: fixture.town.name }),
+    'the Guide\'s demo': tl('brief.visit', { name: fixture.town.name }),
   };
   const SURFACES = [
     ['the landing\'s button', async () => (await import('../../src/components/home/LandingArtifacts.jsx')).MiniDossierCard],
@@ -967,15 +969,21 @@ describe('the exact forge, on the landing and on the Guide: the frozen artifact 
 // RE-AIMED (the strict pass, unit A): the cue to scroll is gone whole (ruled line 6), the pointer to prices with
 // the free line's link (ruled line 5), and the forge stop's "No account needed" (ruled line 11). Was: "the scroll cue
 // is its words alone", "signed in ... the pointer to prices stays", "signed out, both lines are drawn".
+// RE-AIMED (the owner, 2026-12-25): a cue stands again at the foot of the opening picture, with its arrow
+// (home/ScrollCue.jsx; every paper's is held below). Was: "no cue to scroll and no drawn mark in the hero".
 describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the strict pass leaves them', () => {
-  test('desk: no cue to scroll and no drawn mark in the hero', () => {
+  test('desk: one cue in the hero, with its arrow, and no other drawn mark', () => {
     const { container } = renderLanding({ isMobile: false });
     expect(within(container.querySelector('.sf-landing-hero')).getByRole('button', { name: landing.hero.cta })).toBeTruthy();
-    expect(container.querySelector('a[href="#forge"]')).toBeNull();
+    const cue = container.querySelector('.sf-landing-hero a[href="#forge"]');
+    expect(cue.textContent).toBe(landing.scrollCue.forge);
     // anchored: the hero's button is asserted in the same hero two lines above
     expect(container.querySelector('.sf-landing-hero').textContent).not.toMatch(/follow the road/i);
     expect(landing.hero.scrollCue).toBeUndefined();
-    expect(container.querySelector('.sf-landing-hero svg')).toBeNull();
+    const drawn = [...container.querySelectorAll('.sf-landing-hero svg')];
+    expect(drawn).toHaveLength(1);
+    expect(cue.contains(drawn[0]), 'the arrow is the cue\'s own').toBe(true);
+    expect(drawn[0].getAttribute('aria-hidden')).toBe('true');
   });
   for (const isMobile of [false, true]) {
     test(`${isMobile ? 'phone' : 'desk'}: signed in, "No account needed" is not drawn and the pointer to prices stays`, async () => {
@@ -1061,6 +1069,7 @@ describe('HomeLanding: the Gallery\'s copy line stands over the published rows a
 // at 15; the narrated passage at 16 beside the sample's italic prose at 15; the hero's line at 18 beside the sections'
 // prose at 17.
 describe('HomeLanding: one size for one job (the kit\'s steps)', () => {
+  // RE-AIMED to the owner's order of 2026-12-25 (the words grow with the paper): 17 and 15 px at 1440, by `--sg-text` (styles/siteLate.css).
   test('desk: no line at 14.5; the hero\'s line at 17 as the sections\' prose; the event lines at 15', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
@@ -1071,9 +1080,42 @@ describe('HomeLanding: one size for one job (the kit\'s steps)', () => {
     // anchored: sizes is asserted above to hold more than ten
     expect(sizes, 'the narrated passage is card prose, as the sample\'s').not.toContain('16px');
     expect(screen.getByText(landing.hero.sub).style.fontSize).toBe('17px');
-    expect(screen.getByText(landing.forge.body).style.fontSize).toBe('17px');
+    expect(screen.getByText(landing.forge.body).style.fontSize).toBe('var(--sg-text)');
     const events = [...container.querySelectorAll('#realm span')].filter((el) => el.style.fontFamily && el.children.length === 0 && el.style.lineHeight === '1.5');
     expect(events.length).toBeGreaterThan(3);
-    for (const el of events) expect(el.style.fontSize, el.textContent.slice(0, 30)).toBe('15px');
+    for (const el of events) expect(el.style.fontSize, el.textContent.slice(0, 30)).toBe('calc(0.9 * var(--sg-text))');
+  });
+});
+
+// ── EVERY PAPER BUT THE LAST SAYS WHAT COMES NEXT (the owner, 2026-12-25; home/ScrollCue.jsx) ──
+// Its boxes, its press and its lettering are read in a browser: e2e/home-scroll-cue.spec.js.
+describe('HomeLanding: every paper but the last ends with "Scroll down" and the name of the next', () => {
+  test('desk: five lines in the papers\' own order, each to the paper that follows, each the last thing on its paper', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    // the opening picture, then the stops (the Gallery's strip draws a section of its own, with no id)
+    const papers = [container.querySelector('.sf-landing-hero'), ...container.querySelectorAll('section[id]')];
+    const ids = ['forge', 'voice', 'realm', 'commons', 'closer'];
+    expect(papers.map((p) => p.id).slice(1), 'the papers after the opening picture').toEqual(ids);
+    papers.slice(0, -1).forEach((paper, i) => {
+      const cues = [...paper.querySelectorAll('.sf-landing-cue')];
+      expect(cues, `one line on paper ${i + 1}`).toHaveLength(1);
+      expect(cues[0].getAttribute('href')).toBe(`#${ids[i]}`);
+      expect(cues[0].textContent).toBe(landing.scrollCue[ids[i]]);
+      expect(cues[0].parentElement.lastElementChild, 'the last thing on its paper').toBe(cues[0]);
+      // one lettering: the name of the next paper is no element of its own
+      expect([...cues[0].children].map((c) => c.tagName.toLowerCase())).toEqual(['svg']);
+    });
+    expect(papers.at(-1).querySelectorAll('.sf-landing-cue'), 'the last paper has none').toHaveLength(0);
+    // the name a line gives is the next paper's own label
+    for (const id of ids.slice(0, 4)) {
+      expect(landing.scrollCue[id].toLowerCase().endsWith(landing[id].waypoint.toLowerCase()), id).toBe(true);
+    }
+    expect(landing.scrollCue.closer.toLowerCase()).toContain(landing.closer.waypoint.toLowerCase());
+  });
+  test('phone: the opening picture alone, and no such line', () => {
+    const { container } = renderLanding({ isMobile: true });
+    expect(container.querySelectorAll('section')).toHaveLength(1);
+    expect(container.querySelector('.sf-landing-cue')).toBeNull();
   });
 });

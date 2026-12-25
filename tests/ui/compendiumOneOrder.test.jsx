@@ -12,7 +12,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 // (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
 // This file reads the section drawn: the build's switch is set on before the modules load (the search index is built at
 // load), and again before each case where the file clears its stubs; every assertion is as it was.
-vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
 import { render, cleanup } from '@testing-library/react';
 
 const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');
@@ -24,7 +24,7 @@ const page = (slug) => render(<CompendiumPanel standalone routeSection={slug} />
 const parts = (c) => [...c.querySelector('[data-compendium-filter-root]').children].map((el) => {
   if (el.matches('.cx-note')) return 'note';
   if (el.matches('.cx-lead')) return 'count';
-  if (el.matches('nav.sg-index')) return 'index';
+  if (el.matches('nav.sg-jump')) return 'index'; // RE-AIMED (2026-12-25): the index is the row "Jump to" (nav/JumpTo.jsx)
   if (el.matches('.cx-filters')) return 'filter';
   if (el.matches('section')) return 'list';
   if (el.matches('.cx-anchor, [id]') && !el.children.length) return null;

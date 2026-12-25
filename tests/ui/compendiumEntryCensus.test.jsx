@@ -18,7 +18,8 @@ import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 // (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
 // This file reads the section drawn: the build's switch is set on before the modules load (the search index is built at
 // load), and again before each case where the file clears its stubs; every assertion is as it was.
-vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
+// The Calamity section is hidden in the same way since 2026-12-25 (compendiumCalamityShown): it is read here drawn, by the same switch.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
 import { render, cleanup } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -27,7 +28,7 @@ import { fileURLToPath } from 'node:url';
 // THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
 // button and page"): this file holds what is drawn when the build shows that page, its assertions as they were; the hidden
 // branch is held by tests/ui/compendiumCustomHidden.test.jsx and tests/components/eventComposerAuthorDeityHidden.test.jsx.
-beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
 afterEach(() => { vi.unstubAllEnvs(); });
 
 const storeState = {
@@ -83,7 +84,9 @@ const GONE = new Set(['arcane-magic-suppression', 'arcane-arcane-criminal-ecosys
   'arcane-magic-faith-unified', 'system-corruption', 'system-infostatecraft', 'xset-cross-settlement-conflicts',
   'xset-bidirectional-cascade', 'xset-delink-cleanup',
   // the store takes and undoes no snapshot any more: a settlement's versions stand on the server (Versions, 266)
-  'op-recordsnapshot', 'op-reverttosnapshot']);
+  'op-recordsnapshot', 'op-reverttosnapshot',
+  // the account's file is gone, and the four operations that read it (2026-12-25)
+  'op-importaccountdata', 'op-executeimportreconciliationdraft', 'op-importcustomcontentarchive', 'op-createimportedcampaign']);
 const row = (id, term, section) => ({ id, term, section });
 const REPLACED = Object.freeze({
   'arcane-magic-as-economic-buffer': [row('arcane-what-magic-can-make-up-for', 'What magic can make up for', 'magic-and-religion')],

@@ -1,15 +1,14 @@
 import { INK, SECOND, BORDER, sans, serif_, FS, BODY, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
-import useSignInFirst from '../../hooks/useSignInFirst.js';
 
 // ⛔ THE LIBRARY'S EMPTY STATE SHOWED THREE TEXT PLATES (owner order ODQ
 // §934.32). This is the first screen an account with no saves ever sees, and it
 // was the one place in the product where a settlement was offered with no
 // picture of any kind. The tier's stock painting is the default until the owner
-// replaces it; the height is fixed for the same reason as on /create — a card
+// replaces it; the height is the window's alone for the same reason as on /create — a card
 // whose height rides an aspect ratio cannot be reserved against.
-const SAMPLE_CARD_IMAGE_H = 96;
+const SAMPLE_CARD_IMAGE_H = 'clamp(96px, 6.7vw, 160px)'; // it grows with the paper (96 px at 1440)
 
 // ── Sample dashboard ────────────────────────────────────────────────────────
 // Rendered in the saves empty state. Three teaser cards seed expectations
@@ -17,8 +16,6 @@ const SAMPLE_CARD_IMAGE_H = 96;
 // loads the sample's config into the wizard with a user-suffixed seed.
 
 export function SampleCard({ sample, onFork, forking }) {
-  const { signInFirst: needsSignIn, openSignIn } = useSignInFirst();
-  const signInFirst = needsSignIn(sample);
   return (
     <article style={{
       // Single-elevation surface: the 1px perimeter contains the card; the boxShadow is
@@ -41,7 +38,7 @@ export function SampleCard({ sample, onFork, forking }) {
       )}
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
         <h4 style={{
-          margin: 0, fontFamily: serif_, fontSize: FS['16'], fontWeight: 600,
+          margin: 0, fontFamily: serif_, fontSize: 'var(--sg-text)', fontWeight: 600,
           color: INK, lineHeight: 1.2,
         }}>
           {sample.name}
@@ -58,7 +55,8 @@ export function SampleCard({ sample, onFork, forking }) {
       </div>
       <p style={{
         // THE READING FLOOR AT A PHONE (CURES LOOK B 3, the consistency pass): 14 px there, size only.
-        margin: 0, fontSize: FS['14'], color: BODY, // FIXES 7, i-1: 14 px at every width (a phone had it already; a desk had 12.5)
+        // The sentence grows with the paper (the owner, 2026-12-25): 14 px on a phone, 15 at 1440, 19 at 2560.
+        margin: 0, fontSize: 'calc(0.9 * var(--sg-text))', color: BODY,
         fontFamily: serif_, fontStyle: 'italic', lineHeight: 1.5,
       }}>
         {sample.teaser}
@@ -72,11 +70,11 @@ export function SampleCard({ sample, onFork, forking }) {
       <Button
         variant="gold"
         size="sm"
-        onClick={() => (signInFirst ? openSignIn() : onFork(sample))}
+        onClick={() => onFork(sample)}
         busy={forking}
         style={{ alignSelf: 'flex-start', marginTop: 4 }}
       >
-        {forking ? 'Opening…' : signInFirst ? `Sign in to visit ${sample.name}` : `Visit ${sample.name}`}
+        {forking ? 'Opening…' : `Visit ${sample.name}`}
       </Button>
     </article>
   );

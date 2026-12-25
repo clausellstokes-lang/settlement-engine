@@ -57,16 +57,20 @@ p:has(.ek-marks--after)::before { content: ''; float: right; inline-size: 3rem; 
   :is(.ek-part, .lk-sechead) { --ek-head: 0px; }
 }
 .ek-marks--edit > :is(.ek-mark, .ek-room) { inline-size: 2.25rem; }
-/* A PARAGRAPH WITH MARKS OF ITS OWN keeps the prose's measure for its words (the editing page's, 38.25rem), and its marks stand in the page's one column */
+/* A PARAGRAPH WITH MARKS OF ITS OWN runs to the column its marks stand in, and one without marks to the page's edge (the owner's word of 2026-12-25: a line runs
+   the paper's full length unless something stands beside it) */
 [data-edit-kit="on"] :is(.lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block):has(> .ek-part) { max-width: none; }
-[data-edit-kit="on"] :is(.lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose):has(> .ek-part) > p { max-width: 38.25rem; }
-[data-edit-kit="on"] :is(.lk-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { max-width: none; padding-right: max(5rem, calc(100% - 38.25rem)); }
+[data-edit-kit="on"] :is(.lk-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { max-width: none; padding-right: 5rem; }
 [data-edit-kit="on"] .lk-entry__body:has(> .lk-entry__desc > p.ek-part) { max-width: none; }
 [data-edit-kit="on"] .lk-entry__desc > p.ek-part { margin-right: -5rem; }
+/* THE ROOM STANDS WHERE THE MARKS STAND (the same word): an entry or a part that holds no mark keeps none, and an entry whose marks are its own
+   paragraphs' leaves it to those paragraphs, so the lines beside no mark run to the page's edge */
+[data-edit-kit="on"] :is(.lk-entry, .ek-part):not(:has(.ek-marks)) { padding-right: 0; }
+[data-edit-kit="on"] .lk-entry:not(.ek-part):has(.lk-entry__desc > p.ek-part):not(:has(.ek-marks:not(p.ek-part .ek-marks))) { padding-right: 0; }
+[data-edit-kit="on"] .lk-entry:not(.ek-part):has(.lk-entry__desc > p.ek-part):not(:has(.ek-marks:not(p.ek-part .ek-marks))) .lk-entry__desc > p.ek-part { margin-right: 0; }
 .ek-taken { min-block-size: 2.75rem; }
-/* in an account the marks stand past the figure, at their own row's height, in the page's one column; the account keeps its measure */
-[data-edit-kit="on"] .lk-account:has(.ek-marks--edit) { position: relative; max-width: none; padding-right: 3.5rem; }
-[data-edit-kit="on"] .lk-account:has(.ek-marks--edit) > .lk-account__table { max-width: 46rem; }
+/* in an account the marks stand past the figure, at their own row's height, in the page's one column */
+[data-edit-kit="on"] .lk-account:has(.ek-marks--edit) { position: relative; padding-right: 3.5rem; }
 [data-edit-kit="on"] .lk-account:has(.ek-marks--edit) .lk-account__item { position: static; }
 .lk-account .ek-marks--edit { top: auto; margin-top: -0.5rem; }
 

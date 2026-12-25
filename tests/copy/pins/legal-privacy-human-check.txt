@@ -1,7 +1,7 @@
 Legal
 Privacy policy
 What SettlementForge keeps about you and why, what it leaves out, and how you change or end it.
-Last updated 2 August 2026. Version 2, a draft not yet reviewed by a lawyer.
+Last updated 25 December 2026. Version 3, a draft not yet reviewed by a lawyer.
 Your account and your work
 We collect little, on purpose, and we tell you what. If you create an account, we keep:
 Your email address and your account settings.
@@ -13,6 +13,7 @@ Your public name is seen by everyone: on what you share, on your comments, and o
 The first hundred accounts are also shown to every visitor, by public name and picture, on the page called “The First Hundred”.
 What you save to your account is stored so that you can open it again. What you share leaves out a settlement’s seed, the code it was forged from, and its private settings.
 We also keep versions of each settlement you save, and its Chronicle. A version is a copy. One is made every day at 9 a.m. Eastern if the settlement has changed since the last one, and one each time you take a snapshot. Each is deleted after 30 days. The Chronicle lists every change you make, with what stood there before, for as long as the settlement does. So what you remove from a settlement stays in them. On the site, only you can open them.
+Pictures you send to Support are kept with your ticket until your account is deleted. Only you and Support can open them. If a message fails to send, its pictures are deleted after about a day.
 How you use the site
 We record which features are used and where people get stuck. That includes which pages you open and for how many seconds each is in sight, how long a step takes, and whether it works. Each such record is a usage event; together they keep the site working and let us find and fix problems.
 Each event is tied to a random code kept in your browser. When you are signed in, it may also be tied to an ID that is linked to your account without naming you.
@@ -24,10 +25,11 @@ Usage events are deleted after 90 days. The totals made from them are kept: they
 Your IP address is used to limit abuse. It is kept for that for about a month at most, and is not stored with the events.
 Separately, we count the views of each shared settlement, one a day for each visitor. To tell a second look from a new visitor, we keep a note for that day: your account or, without one, a one-way code made from your IP address. It is deleted the next day.
 What you can turn on and off
-Three switches on your Account page, under “Data and privacy”, control these events and our research. You can change them whenever you like, once you are signed in. Without an account, your browser’s Do Not Track signal turns the events off.
+Three switches on your Account page, under “Data and privacy”, control these events and our research. You can change them whenever you like, once you are signed in. Without an account, your browser’s Do Not Track signal turns the events off, and neither research runs.
 “Product analytics” is on until you turn it off. It records the usage events above.
-“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to help us improve the simulator. These records are kept under the same ID as the events, and never hold your own names, prose or secrets.
-“Market research” is off until you turn it on. Combined, anonymous statistics on which kinds of settlement people make, and which settings they choose, may then be shared with the worldbuilding market or licensed to it. They never hold your names, prose, seeds or campaign content, or anything tied to you.
+“Forge research” is on until you turn it off. It records the structure of settlements you forge, each with its seed, to help us improve the simulator. These records are kept under the same ID as the events, and never hold your own names, prose or secrets.
+“Market research” is on until you turn it off. Combined, anonymous statistics on which kinds of settlement people make, and which settings they choose, may be shared with the worldbuilding market or licensed to it. They never hold your names, prose, seeds or campaign content, or anything tied to you.
+On an account older than version 3 of this policy, both kinds of research are off until you turn them on.
 If your browser sends a Do Not Track signal, we honour it in full: no usage events and no research, whatever the switches say.
 Your choices are remembered. When you are signed in, your account keeps them too, so that an opt-out follows you to your other devices.
 Your account also keeps each change you make to these switches, as your consent history: which switch, its old and new setting, and the time. It is a lasting record, kept with your account, so that what you chose can be shown and checked without relying on analytics.
@@ -66,21 +68,22 @@ Our analytics use no cookies. The site keeps these in your browser:
 Your sign-in, so that you stay signed in.
 Your settings, such as your choices on usage and research, and the notices you have already seen.
 The time of your last visit and, without an account, how often you forged that day.
-Without an account, also a note that you have forged here before, and a code that makes what you forge from a sample settlement differ from what others get.
-Work you have not saved to an account, for up to 24 hours.
+Without an account, also a note that you have forged here before.
+Without an account, a settlement you have not saved, until you leave its page or close the tab.
+A settlement whose saving was interrupted, for up to 24 hours.
 Changes to your saved work that have not reached our server yet, until they do, even after you sign out.
 Your campaigns, which stay there after you sign out, until you clear this site’s data in your browser.
 A dossier you are buying without an account: for up to 24 hours before you pay, and once paid until you move on from the page you return to. The proof of purchase stays for 14 days.
 The random code, and the usage events waiting to be sent.
 Until you close the tab, the ID of your visit, and what you were about to do when you were asked to sign in or pay.
-Exporting and deleting your data
-You can export your saved work on your Account page, under “Data and privacy”. The export also holds the Chronicle of each settlement, our messages to you with their receipts, your private messages, the people you have blocked and your consent history. It leaves out versions.
+A copy of your data, and deleting it
+If you want a copy of the data we keep about you, email Support from your account’s address. You get it within a month, at no charge.
 At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. A shared map or campaign comes down on your Account page. What you delete or take down closes at once. The versions and the Chronicle of a settlement are deleted with it.
 The preview that other sites and apps show under its link, with its name, your public name, its picture and a few words about it, may stay for up to two days more, and longer where an app keeps a copy of its own. A copy you let others import stays theirs. The file of a picture you uploaded for a map stays in our storage until you ask Support to remove it.
 Deleting your account
 Your saved settlements, maps and campaigns are not deleted with your account, and what you have shared stays shared under your public name. Delete them, and stop the sharing, first. If you do not want your public name and picture to stay as they are, change them too, under “Profile”.
 Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support. Private messages stop, both ways, as soon as you ask on your Account page or Support has recorded your request.
-After 7 days, billing stops, and your sign-in, email address and display name are removed. The notices sent to you alone, your message receipts, your consent history, the versions and Chronicles of your settlements, and the usage events tied to your account go too. The totals made from those events stay. The profile is locked, and can never be signed in to or changed again.
+After 7 days, billing stops, and your sign-in, email address and display name are removed. The notices sent to you alone, your message receipts, your consent history, the versions and Chronicles of your settlements, the pictures you sent to Support, and the usage events tied to your account go too. The totals made from those events stay. The profile is locked, and can never be signed in to or changed again.
 Every private conversation you had is deleted as well, for the other person too, and so is each copy of your messages that someone forwarded.
 Some things stay, among them:
 On the locked profile, the other names and the picture you entered or your sign-in provider passed on, and your account ID.
@@ -90,7 +93,7 @@ The record of your purchases and credits, and the codes made from your recovery 
 The notices sent to everyone, as shared records with no receipt tied to you.
 Some records needed to meet legal or tax obligations, such as payment receipts, which may be kept for the period the law requires.
 If a paid plan ends
-Every settlement you have saved is then frozen, and you can reactivate up to 3 of them. The rest are kept for 3 months: export them in that time, or subscribe again to keep them. After that they are permanently deleted, except a settlement whose PDF you bought, which is kept. Your campaigns are frozen as well, and are deleted after the same 3 months unless you subscribe again.
+Every settlement you have saved is then frozen, and you can reactivate up to 3 of them. The rest are kept for 3 months: export each as a PDF in that time, or subscribe again to keep them. After that they are permanently deleted, except a settlement whose PDF you bought, which is kept. Your campaigns are frozen as well, and are deleted after the same 3 months unless you subscribe again.
 What may change
 We may update this policy as the site changes. A change of substance raises the version number at the top of this page.
 Questions

@@ -12,6 +12,7 @@
  * at its right edge at a desk and beginning at its left on a phone.
  */
 import { test, expect } from '@playwright/test';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 const FREE = {
   user: { id: 'mock-one-row', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -33,7 +34,7 @@ async function savedPage(page) {
   const more = page.locator('.lk-dr-row__more');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
   const town = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}));
   expect(town.id, 'positive control: the town was saved').toBeTruthy();
   // A CALM TOWN, whichever the forge dealt: a threat or a crisis prints its own word in the bar, and on a phone two such words

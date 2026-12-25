@@ -237,7 +237,7 @@ describe('Settlement threat pill text legibility (WCAG AA 4.5:1)', () => {
   const pairs = [
     ['frontier', swatch['#8C6F32']], // gold-700 text
     ['embattled', swatch['#A0492F']], // darkened terracotta text (NOT #C87060)
-    ['plagued',   swatch['#A23434']], // red-600 text
+    ['plagued',   swatch['#A23434']], // the old red, on the closed realm map
   ];
   for (const [name, fg] of pairs) {
     test(`${name}: ${fg} on card >= ${AA_TEXT}:1`, () => {
@@ -334,8 +334,8 @@ describe('Organic ink ramp text legibility (WCAG AA 4.5:1 on the darkest ground)
 // ── THE RUBRIC (law §3) — one reserved accent, AA as text ────────────────────
 // Rubric tones ("the interface speaking") are used for section labels / do-this
 // instructions / the current entry, so they carry text and owe AA on the darkest
-// paper tone. The oxblood is deliberately distinct from the destructive red-600
-// (that hue owns errors); both channels stay legible and separate.
+// paper tone. The oxblood is the site's one red: the destructive red-600 is the
+// same ink (docs/BRAND_AND_STYLE.md, section 3).
 describe('Organic rubric text legibility (WCAG AA 4.5:1)', () => {
   for (const [role, hex] of Object.entries(RUBRIC)) {
     test(`rubric.${role} (${hex}) on parchment-100 >= ${AA_TEXT}:1`, () => {
@@ -343,8 +343,8 @@ describe('Organic rubric text legibility (WCAG AA 4.5:1)', () => {
       expect(ratio(hex, CARD)).toBeGreaterThanOrEqual(AA_TEXT);
     });
   }
-  test('rubric oxblood is a distinct hue from the destructive red-600', () => {
-    expect(RUBRIC.rubric).not.toBe(RED);
+  test('rubric oxblood and the destructive red-600 are one red', () => {
+    expect(RUBRIC.rubric).toBe(RED);
   });
 });
 

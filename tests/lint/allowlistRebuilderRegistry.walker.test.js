@@ -1028,12 +1028,6 @@ const CLASS_ROSTER = Object.freeze([
       + ' unnamed mapState key is lost AT SAVE. A real door; no producer rule declared yet.',
   }),
   Object.freeze({
-    module: 'src/store/importReconciliationCommandTransaction.js', fn: 'remote', status: 'not-a-rebuilder',
-    reason: 'the argument bag for commitImportReconciliationCommand(), assembled from four'
-      + ' different branches of the command (targets, expected, correlation, params). A'
-      + ' multi-source call shape with no single prior record behind it.',
-  }),
-  Object.freeze({
     module: 'src/store/instantWorldBody.js', fn: 'saveEntry', status: 'unpaired',
     reason: '⚠ A REAL DOOR on the IMPORT path: this is the record handed to savesService.save()'
       + ' for each bundled settlement, so a bundle-entry field it does not name never reaches'

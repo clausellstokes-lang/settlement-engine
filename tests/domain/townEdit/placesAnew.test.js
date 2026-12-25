@@ -105,6 +105,7 @@ describe('taken out and put back, everybody stands where they stood', () => {
 
   test('a tie given another kind and its own again', () => {
     let done = 0;
+    let peace = 0;
     for (const s of TOWNS) for (const tie of s.relationships.filter((t) => !t.covert).slice(0, 6)) {
       const may = tieChoices(s, tieId(tie));
       const other = may?.kinds.find((k) => k.fits && k.key !== tie.archetypeKey);
@@ -115,10 +116,19 @@ describe('taken out and put back, everybody stands where they stood', () => {
       const again = back?.s.relationships.find((t) => t.from === tie.from && t.archetypeKey === tie.archetypeKey);
       if (!again || again.strength !== tie.strength) continue; // the tie's writer deals the strength
       const others = (x) => ({ ...standing(x), ties: x.relationships.filter((t) => t.from !== tie.from) });
+      // SET TO THE NEW TRUTH (the owner's word of 2026-12-25, peace ends a conflict): a tie made friendly may end the conflict its two stood for; an
+      // ended conflict does not begin again when the tie is made its own again, so there the places need not be the same, and the conflict stays ended
+      if (out.s.conflicts.length < s.conflicts.length) {
+        expect(out.delta.some((l) => l.op === 'remove' && l.thing.kind === 'quarrel' && l.cause === 'peace_made'), `${s._seed} ${tie.id}`).toBe(true);
+        expect(back.s.conflicts, `${s._seed} ${tie.id}`).toEqual(out.s.conflicts);
+        peace += 1;
+        continue;
+      }
       expect(others(back.s), `${s._seed} ${tie.id}`).toEqual(others(s));
       done += 1;
     }
     expect(done, 'NOT VACUOUS').toBeGreaterThan(5);
+    expect(peace, 'NOT VACUOUS: a tie made friendly ended a conflict').toBeGreaterThan(0);
   }, 110_000);
 });
 

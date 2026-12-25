@@ -7627,7 +7627,8 @@
         },
         {
           "action": "MODIFY",
-          "path": "tests/lib/accountContentPortability.test.js"
+          "path": "tests/lib/accountContentPortability.test.js",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "action": "TEST",
@@ -7661,7 +7662,8 @@
         },
         {
           "path": "tests/lib/accountContentPortability.test.js",
-          "symbol": "inferSupplyChains"
+          "symbol": "inferSupplyChains",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "tests/lint/testRatchet.test.js",
@@ -24846,7 +24848,8 @@
         },
         {
           "path": "src/lib/consent.js",
-          "symbol": "research: false, ai_prose: false, market: MARKET_INSIGHTS_DEFAULT"
+          "symbol": "research: false, ai_prose: false, market: MARKET_INSIGHTS_DEFAULT",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): all three switches start on for an account (consent model v4), and the case was re-aimed in the same file"
         },
         {
           "path": "supabase/migrations/197_consent_person_adjacent_default.sql",
@@ -24862,11 +24865,13 @@
         },
         {
           "path": "tests/lib/consent.test.js",
-          "symbol": "consent model v3 — the person-adjacent split"
+          "symbol": "consent model v3 — the person-adjacent split",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): all three switches start on for an account (consent model v4), and the case was re-aimed in the same file"
         },
         {
           "path": "tests/lib/consent.test.js",
-          "symbol": "honors an explicit research opt-IN verbatim — a v2-era grant SURVIVES the v3 flip"
+          "symbol": "honors an explicit research opt-IN verbatim — a v2-era grant SURVIVES the v3 flip",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): all three switches start on for an account (consent model v4), and the case was re-aimed in the same file"
         },
         {
           "path": "tests/lib/consent.test.js",
@@ -25159,11 +25164,13 @@
       "changeManifest": [
         {
           "action": "MODIFY",
-          "path": "src/lib/accountImport.js"
+          "path": "src/lib/accountImport.js",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "action": "MODIFY",
-          "path": "src/store/accountImportBody.js"
+          "path": "src/store/accountImportBody.js",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "action": "MODIFY",
@@ -25171,11 +25178,13 @@
         },
         {
           "action": "TEST",
-          "path": "tests/lib/accountImport.test.js"
+          "path": "tests/lib/accountImport.test.js",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "action": "TEST",
-          "path": "tests/store/accountImportSlice.test.js"
+          "path": "tests/store/accountImportSlice.test.js",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "action": "TEST",
@@ -25185,43 +25194,53 @@
       "requiredSymbols": [
         {
           "path": "src/lib/accountImport.js",
-          "symbol": "export function admitRestoredLifecycle"
+          "symbol": "export function admitRestoredLifecycle",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/accountImport.js",
-          "symbol": "export function restoreIntraEnvelopeWiring"
+          "symbol": "export function restoreIntraEnvelopeWiring",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/accountImport.js",
-          "symbol": "export function importedNeighbourLinkId"
+          "symbol": "export function importedNeighbourLinkId",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/accountImport.js",
-          "symbol": "meta.restoreLifecycle === true"
+          "symbol": "meta.restoreLifecycle === true",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/store/accountImportBody.js",
-          "symbol": "settlementRestoreNotices"
+          "symbol": "settlementRestoreNotices",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/components/account/AccountDataPrivacySection.jsx",
-          "symbol": "importResult.settlementRestoreNotices"
+          "symbol": "importResult.settlementRestoreNotices",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "tests/lib/accountImport.test.js",
-          "symbol": "keeps the gallery importer on the distrust reset, both keys"
+          "symbol": "keeps the gallery importer on the distrust reset, both keys",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "tests/lib/accountImport.test.js",
-          "symbol": "defaults to the distrust reset, so the reconciliation caller is unmoved"
+          "symbol": "defaults to the distrust reset, so the reconciliation caller is unmoved",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "tests/store/accountImportSlice.test.js",
-          "symbol": "survives the SECOND lifecycle path: import, re-export, import again"
+          "symbol": "survives the SECOND lifecycle path: import, re-export, import again",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "tests/store/accountImportSlice.test.js",
-          "symbol": "restores neighbour wiring only when both endpoints came from this file"
+          "symbol": "restores neighbour wiring only when both endpoints came from this file",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         }
       ],
       "acceptanceCases": [
@@ -30425,11 +30444,13 @@
         },
         {
           "path": "src/lib/accountData.js",
-          "symbol": "export function preflightAccountExport"
+          "symbol": "export function preflightAccountExport",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/accountData.js",
-          "symbol": "export function buildAccountExport"
+          "symbol": "export function buildAccountExport",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/saves.js",
@@ -31016,7 +31037,7 @@
         {
           "_note": "CHOOSER 4 — draws three times. Its home is power/conflicts.js, not powerGenerator.js.",
           "path": "src/generators/power/conflicts.js",
-          "symbol": "export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null, seat = null, relations = []) => {",
+          "symbol": "export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null, seat = null, relations = [], placed = null) => {",
           "_reKeyed": "2026-11-07, MERGE-234 (the union of lanes 3 and 4): PEOPLE-3 HOOKS re-pointed the chooser to pair over the POWERS with each person's home read from its memberships (the `powers` and `npcs` parameters); the same function in the same file, re-keyed to the live signature so the manifest PEOPLE-4 TIES stages validates, as that lane re-keyed renderStressSummary. 2026-11-16, BAR4-CLOSE-SWEEP: re-keyed again to the live signature: BAR4-SAFETY 2ee6f3a05 (SF1 (b), the chair's grant, DECLARED in its hand-back) added the trailing `defenseProfile = null` (the guard's pay, for the unpaid-guard hook's twin); the same function in the same file, its three draws unmoved"
         },
         {
@@ -32174,8 +32195,8 @@
         },
         {
           "path": "scripts/mutation-coverage-manifest.json",
-          "symbol": "\"uncoveredBaseline\": 186",
-          "_note": "⭐ NEW in version 2. Quoted WITH its value: this packet adds one `mutation` row and must leave the uncovered baseline exactly where it is. A raise would be the first in the register's life."
+          "symbol": "\"uncoveredBaseline\"",
+          "_note": "⭐ NEW in version 2. Quoted without its value since 2026-12-25, when it fell to 185 with a test of the account's export (docs/chair/2026-12-25/account/STATE.md); before, it was quoted WITH its value, 186: this packet adds one `mutation` row and must leave the uncovered baseline exactly where it is. A raise would be the first in the register's life."
         }
       ],
       "retiredSymbols": [],
@@ -33207,7 +33228,8 @@
         {
           "action": "MODIFY",
           "path": "src/lib/accountImport.js",
-          "_note": "NET ZERO LINES, two changed: the single-line import at :58 gains the third name, and `const settlement = scrubImportedTreasury({` at :617 becomes `const settlement = scrubImportedEditState(scrubImportedTreasury({` with the extra parenthesis closed on the existing `});` line. This one seam also carries the reconciliation session (importReconciliationAdmission.js:684) and accountImportBody.js:414, so all three account-side doors inherit the strip. WEB-5's four requiredSymbols rows, including the literal `meta.restoreLifecycle === true` (:639), survive verbatim."
+          "_note": "NET ZERO LINES, two changed: the single-line import at :58 gains the third name, and `const settlement = scrubImportedTreasury({` at :617 becomes `const settlement = scrubImportedEditState(scrubImportedTreasury({` with the extra parenthesis closed on the existing `});` line. This one seam also carries the reconciliation session (importReconciliationAdmission.js:684) and accountImportBody.js:414, so all three account-side doors inherit the strip. WEB-5's four requiredSymbols rows, including the literal `meta.restoreLifecycle === true` (:639), survive verbatim.",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "action": "TEST",
@@ -33243,7 +33265,8 @@
         },
         {
           "path": "src/lib/accountImport.js",
-          "symbol": "export function prepareSettlementEntry"
+          "symbol": "export function prepareSettlementEntry",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/domain/normalizeSettlement.js",
@@ -33259,11 +33282,13 @@
         },
         {
           "path": "tests/lib/importScrub.test.js",
-          "symbol": "ALL THREE import paths call it — the one-path-only shape store-4 was"
+          "symbol": "ALL THREE import paths call it — the one-path-only shape store-4 was",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "tests/lib/editTravel.test.js",
-          "symbol": "A7 — the three travel surfaces, executed end to end"
+          "symbol": "A7 — the three travel surfaces, executed end to end",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         }
       ],
       "retiredSymbols": [],
@@ -34805,7 +34830,8 @@
         {
           "action": "MODIFY",
           "path": "src/lib/accountImport.js",
-          "_note": "ONE new MODULE-PRIVATE pure helper `scrubRestoredHistoryEditState` placed after `restoreIntraEnvelopeWiring` and before `prepareSettlementEntry`'s docblock (+14 eff), plus EXACTLY ONE CHANGED LINE and ZERO ADDED LINES in the entry literal at :654 — `versionHistory: lifecycle.versionHistory,` becomes `versionHistory: scrubRestoredHistoryEditState(lifecycle.versionHistory),`. The helper reuses the file's own `isPlainRecord` (:267) and reads each element's `settlement` by DESTRUCTURE, never `element.settlement`: measured against `scanReaders`' own rule, the contracted spelling's only counted property read is `Array.isArray`, so the observed-shape register moves by ZERO rows (EM-B3e.evidence.md E-SPELL, with a failing control). The import brace at :58 is NOT touched — `scrubImportedEditState` is already bound there by EM-B3d. WEB-5's four requiredSymbols rows, including the literal `meta.restoreLifecycle === true` (:639), survive verbatim."
+          "_note": "ONE new MODULE-PRIVATE pure helper `scrubRestoredHistoryEditState` placed after `restoreIntraEnvelopeWiring` and before `prepareSettlementEntry`'s docblock (+14 eff), plus EXACTLY ONE CHANGED LINE and ZERO ADDED LINES in the entry literal at :654 — `versionHistory: lifecycle.versionHistory,` becomes `versionHistory: scrubRestoredHistoryEditState(lifecycle.versionHistory),`. The helper reuses the file's own `isPlainRecord` (:267) and reads each element's `settlement` by DESTRUCTURE, never `element.settlement`: measured against `scanReaders`' own rule, the contracted spelling's only counted property read is `Array.isArray`, so the observed-shape register moves by ZERO rows (EM-B3e.evidence.md E-SPELL, with a failing control). The import brace at :58 is NOT touched — `scrubImportedEditState` is already bound there by EM-B3d. WEB-5's four requiredSymbols rows, including the literal `meta.restoreLifecycle === true` (:639), survive verbatim.",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "action": "MODIFY",
@@ -34825,30 +34851,36 @@
         {
           "action": "MODIFY",
           "path": "src/lib/importReconciliationAdmission.js",
-          "_note": "VERSION 2, THE CHAIR'S RULING ON EM-B3d's ANSWERED Q2 (judgment 85: EM-B3e carries the re-address). AN ADDRESSES-ONLY CITATION ROW (EM-PREAMBLE §P2 row 14: outside the standard's cap of three modified logic files; it is not a logic home). TWO COMMENT ADDRESSES AND NOTHING ELSE: `:442` `importScrub.js:115-121` -> `importScrub.js:116-122`, and `:549` `importScrub.js:158-166` -> `importScrub.js:159-167`. +0 effective lines, 2 changed comment lines, 0 added, 0 removed. ⛔ The action value is MODIFY because `PACKET_ACTIONS` (scripts/implementation-packets.mjs:31-37) is frozen at CREATE|DOC|MODIFY|REGISTER|TEST and `:836` refuses any other string: `CITATION` is the ROW CLASS in §7's prose and the §P2 row 14 budget exemption, never an action value — measured at 429141e2d, with the landed precedent EM-R0d's `src/domain/prose/holderTable.js` spelled MODIFY. The drift is EXACTLY ONE LINE and was proven against the parent commit (429141e2d~1): the cited paragraph and the cited destructure both moved down by EM-B3d's one-line docblock amendment. No logic byte, no call shape, no symbol: `requiredSymbols` gains nothing here and `retiredSymbols` stays empty."
+          "_note": "VERSION 2, THE CHAIR'S RULING ON EM-B3d's ANSWERED Q2 (judgment 85: EM-B3e carries the re-address). AN ADDRESSES-ONLY CITATION ROW (EM-PREAMBLE §P2 row 14: outside the standard's cap of three modified logic files; it is not a logic home). TWO COMMENT ADDRESSES AND NOTHING ELSE: `:442` `importScrub.js:115-121` -> `importScrub.js:116-122`, and `:549` `importScrub.js:158-166` -> `importScrub.js:159-167`. +0 effective lines, 2 changed comment lines, 0 added, 0 removed. ⛔ The action value is MODIFY because `PACKET_ACTIONS` (scripts/implementation-packets.mjs:31-37) is frozen at CREATE|DOC|MODIFY|REGISTER|TEST and `:836` refuses any other string: `CITATION` is the ROW CLASS in §7's prose and the §P2 row 14 budget exemption, never an action value — measured at 429141e2d, with the landed precedent EM-R0d's `src/domain/prose/holderTable.js` spelled MODIFY. The drift is EXACTLY ONE LINE and was proven against the parent commit (429141e2d~1): the cited paragraph and the cited destructure both moved down by EM-B3d's one-line docblock amendment. No logic byte, no call shape, no symbol: `requiredSymbols` gains nothing here and `retiredSymbols` stays empty.",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "action": "TEST",
           "path": "tests/lib/importReconciliation.test.js",
-          "_note": "VERSION 2, the third and last drifted citation, comment-only: `:604` `importScrub.js:115-121` -> `importScrub.js:116-122`. ZERO literal-titled `it`s, zero acceptance cases homed here, zero titles: the lighting delta stays +5. ⛔ This file carries FROZEN_UNANCHORED_NEGATIVES['tests/lib/importReconciliation.test.js'] = 1 (negativeAssertionAnchor.walker.test.js:624) — a FILE-keyed ceiling that reds on a SHRINK: no assertion in this file is touched, added, anchored or removed. No register addresses this path BY LINE (interim rule 13, re-measured at 429141e2d for both new paths)."
+          "_note": "VERSION 2, the third and last drifted citation, comment-only: `:604` `importScrub.js:115-121` -> `importScrub.js:116-122`. ZERO literal-titled `it`s, zero acceptance cases homed here, zero titles: the lighting delta stays +5. ⛔ This file carries FROZEN_UNANCHORED_NEGATIVES['tests/lib/importReconciliation.test.js'] = 1 (negativeAssertionAnchor.walker.test.js:624) — a FILE-keyed ceiling that reds on a SHRINK: no assertion in this file is touched, added, anchored or removed. No register addresses this path BY LINE (interim rule 13, re-measured at 429141e2d for both new paths).",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         }
       ],
       "requiredSymbols": [
         {
           "path": "src/lib/accountImport.js",
-          "symbol": "export function prepareSettlementEntry"
+          "symbol": "export function prepareSettlementEntry",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/accountImport.js",
-          "symbol": "export function admitRestoredLifecycle"
+          "symbol": "export function admitRestoredLifecycle",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/accountImport.js",
-          "symbol": "meta.restoreLifecycle === true"
+          "symbol": "meta.restoreLifecycle === true",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/accountImport.js",
-          "symbol": "function isPlainRecord(value)"
+          "symbol": "function isPlainRecord(value)",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/importScrub.js",
@@ -34856,15 +34888,18 @@
         },
         {
           "path": "src/lib/accountData.js",
-          "symbol": "export function preflightAccountExport"
+          "symbol": "export function preflightAccountExport",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/accountData.js",
-          "symbol": "function withoutEditState(entry)"
+          "symbol": "function withoutEditState(entry)",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "tests/lib/editTravel.test.js",
-          "symbol": "A7 — the three travel surfaces, executed end to end"
+          "symbol": "A7 — the three travel surfaces, executed end to end",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "tests/lib/importScrub.test.js",
@@ -36025,11 +36060,13 @@
       "requiredSymbols": [
         {
           "path": "src/lib/accountData.js",
-          "symbol": "export function preflightAccountExport"
+          "symbol": "export function preflightAccountExport",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         },
         {
           "path": "src/lib/accountData.js",
-          "symbol": "function withoutEditState(entry)"
+          "symbol": "function withoutEditState(entry)",
+          "retiredBy": "§731, by the owner's word of 2026-12-25 (docs/chair/2026-12-25/account/STATE.md): the account's file and every way back in were taken out completely"
         }
       ],
       "_pendingRequiredSymbols": [

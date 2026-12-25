@@ -71,7 +71,7 @@ test('the Compendium: "forger" finds the scribes, in its own field and in its se
 test('Create, Builder mode: a list finds a house by another word, and the count is of the matches alone', async ({ page }) => {
   await signIn(page, AUTH.paid);
   await page.goto('/create');
-  await page.getByRole('button', { name: 'Designer mode', exact: true }).click(LONG);
+  await page.getByRole('button', { name: 'Builder mode', exact: true }).click(LONG);
   await page.getByRole('button', { name: 'Advanced', exact: true }).click(LONG);
   const section = page.locator('section[aria-labelledby="cr-constraints"]');
   await section.getByRole('textbox', { name: 'Search this section' }).fill('pub');
@@ -152,7 +152,7 @@ test('Create and the Library, signed in, send no typed word either', async ({ pa
   await page.getByRole('searchbox').or(page.getByRole('textbox', { name: /search/i })).first().click();
   await page.keyboard.type('quizzaciously', { delay: 20 });
   await page.goto('/create');
-  await page.getByRole('button', { name: 'Designer mode', exact: true }).click(LONG);
+  await page.getByRole('button', { name: 'Builder mode', exact: true }).click(LONG);
   await page.getByRole('button', { name: 'Advanced', exact: true }).click(LONG);
   await page.locator('section[aria-labelledby="cr-constraints"]').getByRole('textbox', { name: 'Search this section' }).click();
   await page.keyboard.type('quizzaciously', { delay: 20 });

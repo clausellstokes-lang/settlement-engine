@@ -11,7 +11,8 @@
  * It stands under `_config.placeWas`, which no page reads and no share carries (lib/gallery.js takes `_config` out whole). Pure.
  *
  * A CRISIS THAT COMES AND GOES in a settlement forged before today's seat law leaves by the same way back (`_config.crisisWas`, houseCrisis.js):
- * such a record holds no seat, so what the crisis moved of its ranks could not be told again.
+ * such a record holds no seat, so what the crisis moved of its ranks could not be told again. A good that is taken off a trade list and put back,
+ * or put there and taken off, leaves likewise (`_config.goodsWas`, houseGoods.js).
  */
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { THING_KINDS } from './delta.js';
@@ -27,8 +28,11 @@ export const PLACE_WAS = 'placeWas';
 /** The memory of a settlement without a crisis. */
 export const CRISIS_WAS = 'crisisWas';
 
+/** The memory of the goods before the maker first changed them. */
+export const GOODS_WAS = 'goodsWas';
+
 /** What a rename keeps for good, and the narration: no change of the settlement. */
-const UNSEALED = new Set([OWNER_NAME_MARK, 'customName', 'aiOverlays', PLACE_WAS, CRISIS_WAS]);
+const UNSEALED = new Set([OWNER_NAME_MARK, 'customName', 'aiOverlays', PLACE_WAS, CRISIS_WAS, GOODS_WAS]);
 
 /** @param {unknown} v @returns {boolean} */
 const isBag = (v) => v !== null && typeof v === 'object';

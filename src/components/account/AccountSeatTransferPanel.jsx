@@ -20,8 +20,8 @@ import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
-import { INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
-import { LINE_FIELD } from './accountTheme.js';
+import { INK, BODY, MUTED, BORDER, SP, swatch } from '../theme.js';
+import { FS, LINE_FIELD } from './accountTheme.js';
 import { t } from '../../copy/index.js';
 
 const INCOMING_ACTIONABLE = ['initiated', 'nominee_verified', 'awaiting_payment'];

@@ -16,6 +16,7 @@ import GalleryList from './gallery/GalleryList.jsx';
 // A person's settlements by their public name (MAKERS 1, (c)): its own chunk, fetched when that address is opened.
 const GalleryMakerPage = lazy(() => import('./gallery/GalleryMakerPage.jsx'));
 import GalleryMaps from './gallery/GalleryMaps.jsx';
+import useLibraryPlace from '../hooks/useLibraryPlace.js';
 import { useGalleryPageState } from '../hooks/useGalleryPageState.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import { galleryMapsCampaignsShown } from '../lib/launchGate.js';
@@ -138,6 +139,8 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
     importDossier,
     setDossierCommentCount,
   } = useGalleryPageState(routeSlug);
+  // a settlement opened from the list, then Back: the list stands at the same place (hooks/useLibraryPlace.js)
+  useLibraryPlace(!routeMaker && !routeHub && !activeSlug && items.length > 0, true);
 
   // Facet-hub landing (GALLERY-2 phase 2): /gallery/terrain/:kind etc. A hub
   // is its own crawlable page — it renders INSTEAD of the tabbed index (and a

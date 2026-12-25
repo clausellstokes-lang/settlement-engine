@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 
 const preferenceMocks = vi.hoisted(() => ({
   get: vi.fn(),
@@ -30,6 +30,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import AccountEmailPreferencesSection from '../../src/components/account/AccountEmailPreferencesSection.jsx';
+import { drawn, flip, isOn } from '../helpers/onOff.js';
 
 beforeEach(() => {
   storeState.auth = {
@@ -52,7 +53,7 @@ describe('Account email preferences', () => {
     render(<AccountEmailPreferencesSection />);
 
     expect((await screen.findByRole('alert')).textContent).toMatch(/Email preferences did not load\./);
-    expect(screen.queryByRole('checkbox', { name: 'Product updates' })).toBeNull();
+    expect(drawn('Product updates')).toBe(false); // anchored: the page says why, just above
     expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
   });
 
@@ -62,10 +63,10 @@ describe('Account email preferences', () => {
       .mockImplementationOnce(() => new Promise(resolve => { releaseFirst = resolve; }))
       .mockResolvedValueOnce(undefined);
     render(<AccountEmailPreferencesSection />);
-    const productUpdates = await screen.findByRole('checkbox', { name: 'Product updates' });
+    await screen.findByRole('group', { name: 'Product updates' });
 
-    fireEvent.click(productUpdates); // true -> false
-    fireEvent.click(productUpdates); // false -> true
+    flip('Product updates'); // true -> false
+    flip('Product updates'); // false -> true
     await waitFor(() => expect(preferenceMocks.set).toHaveBeenCalledTimes(1));
     expect(preferenceMocks.set).toHaveBeenNthCalledWith(1, 'product_updates', false, 'user-1');
 
@@ -80,9 +81,9 @@ describe('Account email preferences', () => {
       .mockImplementationOnce(() => new Promise(resolve => { releaseFirst = resolve; }))
       .mockResolvedValueOnce(undefined);
     const view = render(<AccountEmailPreferencesSection />);
-    const productUpdates = await screen.findByRole('checkbox', { name: 'Product updates' });
-    fireEvent.click(productUpdates);
-    fireEvent.click(productUpdates);
+    await screen.findByRole('group', { name: 'Product updates' });
+    flip('Product updates');
+    flip('Product updates');
     await waitFor(() => expect(preferenceMocks.set).toHaveBeenCalledTimes(1));
 
     storeState.auth = {
@@ -95,8 +96,8 @@ describe('Account email preferences', () => {
 
     let releaseThird;
     preferenceMocks.set.mockImplementationOnce(() => new Promise(resolve => { releaseThird = resolve; }));
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Product updates' }));
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Product updates' }));
+    flip('Product updates');
+    flip('Product updates');
     await waitFor(() => expect(preferenceMocks.set).toHaveBeenCalledTimes(3));
     preferenceMocks.get.mockResolvedValueOnce({
       product_updates: false, referral: true, lifecycle: true,
@@ -107,7 +108,7 @@ describe('Account email preferences', () => {
     };
     view.rerender(<AccountEmailPreferencesSection />);
     releaseThird();
-    await waitFor(() => expect(screen.getByRole('checkbox', { name: 'Product updates' }).checked).toBe(false));
+    await waitFor(() => expect(isOn('Product updates')).toBe(false));
     expect(preferenceMocks.set).toHaveBeenCalledTimes(3);
   });
 });

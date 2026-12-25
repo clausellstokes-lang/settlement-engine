@@ -6,8 +6,8 @@
  * class too (one class more), because in a build the grammar's sheet may load after this one.
  *
  * What no device of the grammar serves, and so stands here:
- *   - the plate narrowed to the form's column: 460 px (layout.form, the grammar's `.sg-field`) in a box of
- *     460 + 2 x 56 = 572 px at the desk, centred; edge to edge on a phone (the grammar's own phone sheet);
+ *   - the form's column: in the pop-up 460 px (layout.form); on the three pages the paper's whole width, as every page's (THE LAW OF
+ *     SPACE, siteGrammar.css), where each field, a short answer, is 460 px at the most and stands in the middle with its words;
  *   - the name line: the kicker's place and ink, the brand never respelled (no capitals);
  *   - a text field the full column, 16 px, 44 px tall (the grammar draws `select` only);
  *   - the checkbox's row, the reveal button's place in the password field;
@@ -16,10 +16,9 @@
  *   - the closing line, as prose.
  */
 
-/* the plate: the form's column; no padding above the name line (the painting's band above the sheet is the
+/* the plate: no padding above the name line (the painting's band above the sheet is the
    grammar's and stays), so every control whole on today's first screen stays whole (SITE-PAGE SIGNIN 3, unit (1)) */
-.sg .sg-sheet.sg-signin-sheet { max-width: 35.75rem; padding-top: 0; }   /* 572 px: 460 + 2 x 56 */
-@media (max-width: 600px) { .sg .sg-sheet.sg-signin-sheet { max-width: none; } }
+.sg .sg-sheet.sg-signin-sheet { padding-top: 0; }
 
 /* the head: the name line, then the title; the deck follows where the form prints it */
 .sg .sg-head.sg-signin-head { margin: 0 0 var(--space-2); }
@@ -33,8 +32,11 @@
 .sg .sg-signin-form .sg-notice { margin: 0; }
 .sg .sg-signin-sheet > .sg-notice { margin: var(--space-2) 0 var(--space-2); }
 
+/* on the three pages the lines run on, and a field stands in the middle */
+.sg .sg-signin-sheet .sg-signin-form { max-width: none; }
+.sg .sg-signin-sheet .sg-signin-field { width: 100%; max-width: 28.75rem; margin-inline: auto; }
+
 /* the field: the full column, 16 px, 44 px tall */
-.sg .sg-field.sg-signin-field { max-width: none; }
 .sg .sg-field.sg-signin-field .sg-field-label { margin-bottom: var(--space-1); }
 .sg .sg-signin-input {
   display: block; width: 100%; min-height: 44px;
@@ -62,7 +64,7 @@
   display: flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer;
   font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong);
 }
-.sg .sg-signin-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--color-gold-500); cursor: pointer; }
+.sg .sg-signin-check input { cursor: pointer; } /* its size, its room and its ink: styles/a11y.css */
 
 /* a plain action at its own width, at the column's start */
 .sg .sg-signin-aside { display: flex; justify-content: flex-start; }

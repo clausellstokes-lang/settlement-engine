@@ -2,7 +2,7 @@
  * e2e/create-search-echo.spec.js: EVERY KEY'S ECHO COMES FIRST, in a real browser (SITE-PAGE CREATE P, unit 1,
  * 2026-12-11; the chair's ruling E-16 point 3).
  *
- * In Create's "Institutions, services and exports" (Designer mode, at a desk), a text in "Search institutions, services
+ * In Create's "Institutions, services and exports" (Builder mode, at a desk), a text in "Search institutions, services
  * and goods" opens every Institutions category and every Available Services house that holds a match (commit 4), and
  * Trade's two lists where they hold one (SITE-PAGE CREATE S, cure (b): its groups are read with the others). The
  * ruling: a key paints its letter, the folds' counts and the folds' own state first; the groups open after that paint
@@ -57,8 +57,8 @@ async function settle(page) {
   });
 }
 
-/** Create, Designer mode, as a member, at 1440 x 900. */
-async function openDesigner(page) {
+/** Create, Builder mode, as a member, at 1440 x 900. */
+async function openBuilder(page) {
   await page.addInitScript((a) => {
     if (!sessionStorage.getItem('__echo_init')) {
       sessionStorage.setItem('__echo_init', '1');
@@ -69,9 +69,9 @@ async function openDesigner(page) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/create', { waitUntil: 'domcontentloaded' });
   await settle(page);
-  // RE-AIMED (CURES BROWSER 1): the road the Guide gives (STRICT I 1): "press Designer mode on Forge, then Advanced" (the
-  // owner's name "Designer mode", SITE-PAGE CREATE FIRST 6 unit 1); the first screen no longer draws an "Advanced" of its own
-  await page.getByRole('button', { name: 'Designer mode', exact: true }).click({ timeout: 15000 });
+  // RE-AIMED (CURES BROWSER 1): the road the Guide gives (STRICT I 1): "press Builder mode on Forge, then Advanced" (the
+  // owner's name "Builder mode", SITE-PAGE CREATE FIRST 6 unit 1); the first screen no longer draws an "Advanced" of its own
+  await page.getByRole('button', { name: 'Builder mode', exact: true }).click({ timeout: 15000 });
   await page.getByRole('button', { name: 'Advanced', exact: true }).click({ timeout: 15000 });
   await settle(page);
   await page.evaluate(() => Promise.race([
@@ -148,7 +148,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
   // SET TO THE NEW TRUTH 2026-12-25 (SEARCH IDEAS): one letter asks nothing yet, as in every search of the site, so the key read in (1) is the
   // second ("t", then "e"), (2) types "ma" and "mar" where it typed "a" and "ab", and (3) reads from the second letter on.
   test('(1) from rest, the key paints its letter, the folds and their counts before any group opens; then every group drawn opens with no further act', async ({ page }) => {
-    await openDesigner(page);
+    await openBuilder(page);
     await page.getByRole('textbox', { name: FIELD }).click();
     await page.keyboard.press('t');
     await settle(page);
@@ -170,7 +170,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
   });
 
   test('(2) a stale text opens nothing: "ma" then "r" 80 ms apart, and "r" after "ma"\'s groups stand open', async ({ page }) => {
-    await openDesigner(page);
+    await openBuilder(page);
     const field = page.getByRole('textbox', { name: FIELD });
     const cdp = await page.context().newCDPSession(page);
     const key = (k) => { // a real key, sent without waiting on the page
@@ -226,7 +226,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
   // "guild"; SITE-PAGE CREATE U, E-133 point 3 (a), the second reader's probe): in EVERY frame while the field holds a
   // text, every one of them that the frame draws (a group drawn under a text holds a match) stands open.
   test('(3) groups opened by hand that hold a match stand open in every frame while a text stands, past the first letter and back', async ({ page }) => {
-    await openDesigner(page);
+    await openBuilder(page);
     for (const id of ['institutions', 'services', 'trade']) {
       await page.locator(`${SECTION} [data-section-id="${id}"] .sheet-fold-head`).click();
       await settle(page);
@@ -267,7 +267,7 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
   // arm of the page's own move is retired by that ruling (the head of this file).
   test('(4) what matches is in the window: typed from three depths of a long open list, and never moved where a match stands in it', async ({ page }) => {
     const TEXT = 'temple';
-    await openDesigner(page);
+    await openBuilder(page);
     await page.locator(`${SECTION} [data-section-id="services"] .sheet-fold-head`).click();
     await settle(page);
     await page.locator(`${SECTION} [data-section-id="services"]`).getByRole('button', { name: /Expand all/ }).first().click();

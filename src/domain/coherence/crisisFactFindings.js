@@ -202,7 +202,7 @@ export function crisisCastSenseFindings(settlement, surfaces = {}) {
   };
 
   if (entries.length) {
-    const sheet = composeTonightSheet(settlement);
+    const sheet = composeTonightSheet(settlement, { audience: 'owner' }); // the maker's own page: the whole cast is voiced there
     // want_not_own / want_not_role: every cast-voiced person's want. ROUND THREE (the chair's ruling: one home for what
     // a person wants, the card's own goal): a person whose card carries a goal wants that goal, never a role's line
     // (want_not_own); a person with none wants their role's line, re-derived through the writer's own fill (the role,

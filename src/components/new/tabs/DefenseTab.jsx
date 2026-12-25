@@ -361,7 +361,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
         <p className="lk-defense-posture__word"><Rating word={statusCase(readiness.label)} /></p>
         {(guardAssessment||own(DEFENSE_GUARD, ['guardEffectivenessDesc']))&&(editing||stands(DEFENSE_GUARD, ['guardEffectivenessDesc']))&&<>
           <p className="ek-part"><span className="lk-fields__label">{labelWords('Guard assessment')}</span><PartMarks address={DEFENSE_GUARD} eyeAddress="block:defense.guard" label="the guard assessment" quill /></p>
-          {stands(DEFENSE_GUARD, ['guardEffectivenessDesc'])&&<p className="lk-prose"><FieldWords part={DEFENSE_GUARD} field={['guardEffectivenessDesc']}><MentionText text={guardAssessment} /></FieldWords></p>}
+          {stands(DEFENSE_GUARD, ['guardEffectivenessDesc'])&&<p className="lk-prose"><FieldWords part={DEFENSE_GUARD} field={['guardEffectivenessDesc']}><MentionText text={writtenFor(sp, 'guardEffectivenessDesc') ?? guardAssessment} /></FieldWords></p>}
         </>}
         {postureLines.length>0&&<SystemsLines lines={postureLines.map(organizedShown)} settlementName={r.name} tier={r.tier} className="lk-defense-desk lk-i"/>}
       </div>
@@ -443,7 +443,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                 {/* THE DM'S FIELD, rendered exactly as before and BY IDENTITY. The corpus line sits
                     BESIDE it and never in its place. */}
                 {sp.safetyDesc&&(stands(DEFENSE_ORDER, ['safetyDesc'])
-                  ? <p className="ek-part"><FieldWords part={DEFENSE_ORDER} field={['safetyDesc']}><MentionText text={safetyLine} /></FieldWords><PartMarks {...orderMarks} /></p>
+                  ? <p className="ek-part"><FieldWords part={DEFENSE_ORDER} field={['safetyDesc']}><MentionText text={writtenFor(sp, 'safetyDesc') ?? safetyLine} /></FieldWords><PartMarks {...orderMarks} /></p>
                   : <TakenOut heading="Public order" {...orderMarks} />)}
                 {orderBeside&&<p className="lk-i lk-secondary"><MentionText text={organizedShown(orderBeside)} /></p>}
               </div>
@@ -504,7 +504,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               const described = own(at, ['desc']) ? stands(at, ['desc']) : !!desc;
               return (
                 <Entry key={i} name={<><MentionText text={crimeKindShown(ct.type)} />{ct.desc&&at&&<PartMarks address={at} label={ct.type} quill />}</>}>
-                  {described&&<p><FieldWords part={at} field={['desc']}><MentionText text={wholeSentencesWithin(desc, 200)} /></FieldWords></p>}
+                  {described&&<p><FieldWords part={at} field={['desc']}><MentionText text={writtenFor(ct, 'desc') ?? wholeSentencesWithin(desc, 200)} /></FieldWords></p>}
                 </Entry>
               );
             })}
@@ -644,3 +644,4 @@ export function ForceGroup({ label, members, settlement, audience, at, onOpen = 
   return <div className="lk-defense-group" id={at}><GroupLabel>{label}</GroupLabel>{cards}</div>;
 }
 import { forceAddressOf } from '../../../domain/dossier/searchPlaces.js'; // the addresses the search opens this page at
+import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

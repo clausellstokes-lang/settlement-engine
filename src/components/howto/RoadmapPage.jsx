@@ -8,10 +8,10 @@
  *
  * THE SITE GRAMMAR (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08; the roadmap's
  * 4.I4): a reading page on the wash, composed as the legal frame is: the root `.sg`, the
- * reading sheet, the grammar's head, then the states in the ledger's order, each a
- * section under the grammar's rule (no heading of its own: the state's word stands beside
- * each item's title, in italics), and its line in the reading prose. The product's gold Button is the page's one
- * action, in the grammar's action row. It ceased to use primitives/Page and PageHeader.
+ * sheet, the grammar's head, the row of ways to the states, then the states in the ledger's order, each a
+ * section under the grammar's rule and its own word (the owner, 2026-12-25: a row of ways to each section, so
+ * each has a heading to lead to), its items under it, each a title over its line in the reading prose. The product's
+ * gold Button is the page's one action, in the grammar's action row. It ceased to use primitives/Page and PageHeader.
  *
  * ZERO EAGER. Lazy route (AppViews registers it via lazy()); the ledger is a pure data
  * import. Nothing here touches the first-paint graph.
@@ -22,27 +22,16 @@ import { Fragment } from 'react';
 import '../../styles/siteGrammar.css';
 import '../../styles/siteWash.css';
 import '../../styles/wash/wash-roadmap.css';
-import Button from '../primitives/Button.jsx';
+import { ANCHOR_OFFSET } from '../theme.js';
 import useAboutHashScroll from '../about/useAboutHashScroll.js';
+import JumpTo from '../nav/JumpTo.jsx';
+import Button from '../primitives/Button.jsx';
 import { orderedRoadmap, ROADMAP_STATUS_LABELS } from '../../data/roadmapLedger.js';
-
-/** An entry's state, said in plain italic words in the page's ink, as the marks of About and the Guide stand: no tint, no box,
- *  no colour of its own (the chair, 2026-12-22). */
-function StatusMark({ status }) {
-  return (
-    <span data-roadmap-state="" style={{ fontStyle: 'italic', whiteSpace: 'nowrap' }}>
-      {ROADMAP_STATUS_LABELS[status] || status}
-    </span>
-  );
-}
 
 function RoadmapRow({ entry }) {
   return (
     <div className="sg-block">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16 }}>
-        <h2 id={entry.id}>{entry.title}</h2>
-        <StatusMark status={entry.status} />
-      </div>
+      <h3 id={entry.id} style={{ scrollMarginTop: ANCHOR_OFFSET }}>{entry.title}</h3>
       <p>{entry.summary}</p>
     </div>
   );
@@ -60,22 +49,25 @@ function byState(list) {
 }
 
 export default function RoadmapPage({ onNavigate }) {
-  // A link to an entry (/roadmap#world-map) lands on it; its id is the ledger's own.
+  // An address with a state's name (/roadmap#exploring) opens at that state, one with an entry's (/roadmap#world-map) at that entry; its id is the
+  // ledger's own.
   useAboutHashScroll();
   const groups = byState(orderedRoadmap());
 
   return (
     <div className="sg">
-      <div className="sg-sheet sg-sheet--reading">
+      <div className="sg-sheet">
         <div className="sg-head">
           <h1>Roadmap</h1>
           <p className="sg-deck">What is here today, what opens at launch with purchases, what is being built and, marked “Exploring”, what is only a thought. What is still to come has no date.</p>
         </div>
+        <JumpTo items={groups.map(({ status }) => ({ id: status, word: ROADMAP_STATUS_LABELS[status] }))} />
 
         {groups.map(({ status, entries }) => (
           <Fragment key={status}>
             <hr className="sg-rule" />
-            <section className="sg-prose">
+            <section id={status} className="sg-prose" style={{ scrollMarginTop: ANCHOR_OFFSET }}>
+              <h2>{ROADMAP_STATUS_LABELS[status]}</h2>
               {entries.map((entry) => <RoadmapRow key={entry.id} entry={entry} />)}
             </section>
           </Fragment>

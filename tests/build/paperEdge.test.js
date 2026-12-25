@@ -32,6 +32,15 @@ describe('the landing\'s four sheets, each its own edge', () => {
     expect(late).toContain('var(--sheet-mask, var(--wash-mask)) 0 0');
   });
 
+  // LAST CHECKS 1: the noise lies from an outline's head, so a sheet's height (its words') picked the stretch its foot fell on; the
+  // fourth sheet's foot is measured up from the paper's own foot (e2e/paper-edge-straightness.spec.js reads it at four heights).
+  // The first and the second sheets' feet too, since the join at the one paper's widths (2026-12-25): they ran 207 and 261 px straight at 2560.
+  it('the first, second and fourth sheets\' feet are drawn by themselves, from the paper\'s own foot; the third has none of its own', () => {
+    expect(Object.keys(SETTINGS['home-paper'].footOf)).toEqual(['forge', 'voice', 'commons']);
+    const own = SCENES.map((s) => { const svg = decodeURIComponent(image(s)); const b = /<linearGradient id="b"[^>]* y2="-([\d.]+)"/.exec(svg)[1]; return svg.includes(`<filter id="h" filterUnits="userSpaceOnUse" x="0" y="-${b}" width="100%" height="${b}"`) && svg.includes(`<svg y="100%" overflow="visible"><g filter="url(#h)">`); });
+    expect(own).toEqual([true, true, false, true]);
+  });
+
   it('the same key gives the same outline; another key another', () => {
     const b = { l: 120, r: 120, t: 90, b: 120 };
     expect(paperSvg(paperParams('home:sheet:forge', b))).toBe(paperSvg(paperParams('home:sheet:forge', b)));
@@ -284,7 +293,8 @@ describe('the papers inside pages, each its own edge', () => {
   it('the gone page draws its sides over the long fade and cuts its paper by the four strips', () => {
     const gone = readFileSync(join(OUT_DIR, '..', '..', 'components', 'gallery', 'galleryVisit.css'), 'utf8');
     expect(gone).toMatch(/\.gv-gone__wash::before \{[^}]*mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
-    expect(gone).toMatch(/--gone-dl: calc\(var\(--wash-dl\) \+ 240px\);/);
+    // as every page's since the one wide paper (2026-12-25; before: 240 px wider whatever the window left beside it)
+    for (const s of ['l', 'r']) expect(gone).toContain(`--gone-d${s}: calc(var(--wash-d${s}) + clamp(0px, (100vw - var(--frame-max)) / 2 - var(--wash-d${s}) - 24px, 160px));`);
   });
 });
 
@@ -374,6 +384,19 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
   // PAPER 5: a layer reaching past the box's foot made the box overflow itself (a second scroll inside it; red in
   // e2e/bookmarks-one-spot.spec.js, the Power tab with a long list). The layer ends at the box's foot; its own border image
   // paints the foot's band, which adds no scroll (a shadow would break the sheet's law); the mask reaches past the box over it.
+  // THE SIDE TOWARD THE SHEET (2026-12-25): a sheet ends with its last line and the bookmark stays, so at a long page's end, and beside a page
+  // shorter than it, the box hangs past the sheet's foot; that side is torn outward too, by the strip of its own side, in the box's tone.
+  it('the box\'s side toward the sheet is torn as well, outward, under the box\'s head', () => {
+    const u = unit();
+    const left = /\.page-wash\[data-paper\] \.lk-dr::after \{([^}]*)\}/.exec(u)?.[1] || '';
+    const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::after \{([^}]*)\}/.exec(u)?.[1] || '';
+    expect(left).toMatch(/\n {4}top: 2rem;\n {4}bottom: 0;\n {4}left: 100%;\n {4}width: var\(--wash-box-dr\);/);
+    expect(right).toMatch(/\n {4}left: auto;\n {4}right: 100%;\n {4}width: var\(--wash-box-dl\);/);
+    expect(left).toMatch(/var\(--paper-strip-r\), var\(--paper-strip-b\);/);
+    expect(right).toMatch(/var\(--paper-strip-l\), var\(--paper-strip-b\);/);
+    expect(left, 'the same tone as its other bands').toMatch(/--box-foot-tone: color-mix\(in srgb, var\(--sem-page-bg\) 99%, var\(--oc-ink-body\)\);/);
+    expect(left, 'no control under it is covered').toMatch(/pointer-events: none;/);
+  });
   it('the box\'s layer ends at the box\'s foot, its foot\'s band its own border image, the mask reaching past the box', () => {
     const u = unit();
     const left = /\.page-wash\[data-paper\] \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';

@@ -3,7 +3,7 @@
  * curatedForgeOwnChoices.test.jsx: A CURATED FORGE READS NOTHING OF THE READER'S AND LEAVES NOTHING BEHIND
  * (MEND 2 (A) and (B)).
  *
- * The samples and "Forge this exact village" wrote their config into the stored form, which is
+ * The samples and "Visit Cnocby" wrote their config into the stored form, which is
  * persisted: every later forge was a "Cnocby" on a mountain road, a second sample kept the first
  * one's resources, and the reader's forced and excluded institutions travelled into a forge that
  * promised the exact settlement. These cases press the real doors over the real store and lane.
@@ -57,7 +57,7 @@ async function press(/** @type {any} */ sample) {
 }
 async function pressExact() {
   render(<ForgeExactDemo />);
-  fireEvent.click(screen.getByRole('button', { name: 'Forge this exact village' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Visit Cnocby' }));
   await waitFor(() => expect(useStore.getState().settlement).toBeTruthy(), { timeout: LONG });
   cleanup();
   return clone(useStore.getState().settlement);

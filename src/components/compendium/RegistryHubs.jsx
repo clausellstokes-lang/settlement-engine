@@ -13,7 +13,7 @@
 import { useState, useMemo } from 'react';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
-import { SectionIndex, RelatedRows, RollRow, NamedList, classAnchor } from './CompendiumRoll.jsx';
+import { SectionIndex, RelatedRows, RollRow, NamedList, classAnchor, countLeft } from './CompendiumRoll.jsx';
 import { sectionSearch } from './compendiumSearchList.js';
 import { useSearchIdeas } from '../../hooks/useSearchIdeas.js';
 import Button from '../primitives/Button.jsx';
@@ -215,7 +215,7 @@ export function SystemsHub({ search = '' }) {
               </RollRow>))}
           </ul>)}
       </section>) }] : []),
-    ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: remnants.length, body: (
+    ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: countLeft(remnants), body: (
       <section key="lifecycle" data-filter-keep="">
         <h2 id="lifecycle">{LIFECYCLE_HEAD}</h2>
         <p>{CD.lifecycle.satellites}</p>
@@ -224,7 +224,7 @@ export function SystemsHub({ search = '' }) {
             {remnants.map((r) => <RollRow key={r.label} name={r.label} open={open}>{r.reading}</RollRow>)}
           </ul>)}
       </section>) }] : []),
-    ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: goals.length, body: (
+    ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: countLeft(goals), body: (
       <section key="npc-goals" data-filter-keep="">
         <h2 id="npc-goals">{GOALS_HEAD}</h2>
         <p>{CD.npcGoals.note}</p>

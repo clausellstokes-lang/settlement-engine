@@ -58,11 +58,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://settlementforge.com/compendium/calamity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://settlementforge.com/compendium/neighbours</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -2114,41 +2109,6 @@
   </url>
   <url>
     <loc>https://settlementforge.com/compendium/xset-renaming</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-flood</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-fire</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-quake</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-storm</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-severity-minor</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-severity-moderate</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://settlementforge.com/compendium/calamity-severity-severe</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>

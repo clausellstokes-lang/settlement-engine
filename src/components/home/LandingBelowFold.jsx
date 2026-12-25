@@ -27,10 +27,11 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import AvailableAtLaunchMark from '../pricing/AvailableAtLaunchMark.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
-import { fontFamily, radius } from '../../design/tokens.js';
+import ScrollCue from './ScrollCue.jsx';
+import { fontFamily } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, GOLD, GOLD_TXT,
-  PARCH, PARCH_100, BORDER, CARD,
+  INK, SECOND, BODY, GOLD_TXT,
+  PARCH, PARCH_100,
   FS, SP, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
@@ -62,7 +63,7 @@ import { fetchPublicGallery } from '../../lib/gallery.js';
 import { isConfigured as galleryBackendConfigured } from '../../lib/supabase.js';
 // The commons fallback IS the Create page's Founding Worlds strip — the same
 // component, so the heading, the lead-in, the three curated samples and the
-// 'Fork this sample' wiring are single-sourced rather than restated here.
+// "Visit" wiring are single-sourced rather than restated here.
 //
 // ⛔ LAZY, NOT STATIC, AND THE MODULE'S OWN HEADER IS THE REASON. FoundingWorlds
 // documents itself as a create-surface component on the LAZY CREATE CHUNK, and it
@@ -83,15 +84,16 @@ import { settlementCardImage, tierStockImage } from '../../domain/display/tierSt
 const MONO = fontFamily.mono;
 // The house's secondary ink (#6B5340, src/styles/organicVars.css), for ink type on paper plates.
 const SECONDARY_INK = 'var(--oc-ink-secondary)';
-const CONTENT_MAX = 1080; // spec §4 content column
+// THE PAPERS' WORDS (the owner, 2026-12-25; styles/siteGrammar.css, THE LAW OF SPACE): a paper's content fills it, and its running text
+// and headings grow with it. `--sg-text` is written for this page in styles/siteLate.css: 17 px at 1440, 21 at 2560.
 
 // THE SCENE'S ONE SHEET (CURES LOOK 4, (h1)(a)): the text stands on the scene's sheet of paper (`.sf-home-sheet`,
 // siteLate.css), never on a plate of its own: no card, frame, fill or shadow inside a sheet.
 const SHEET = 'sf-home-sheet';
 
 // ── Shared style fragments ───────────────────────────────────────────────────
-const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['26'] : FS['34'], fontWeight: 600, lineHeight: 1.15, color: INK });
-const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.xl, lineHeight: 1.65, color: BODY };
+const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['26'] : 'calc(2 * var(--sg-text))', fontWeight: 600, lineHeight: 1.15, color: INK });
+const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: 'var(--sg-text)', lineHeight: 1.65, color: BODY };
 const panelStyle = {};
 // ORDER 7 (the chair, on the sample's second pass): each sentence of a two-sentence heading
 // starts its own line, and a sentence that wraps is balanced, so no word stands alone on a
@@ -118,33 +120,22 @@ const capsLink = {
 // ⛔ ONE ASK AT THE TOP, ONE AT THE END (owner, 2026-09-19). The two "Read on" links that
 // carried the reader between stops were cut as signposts (RULED-1 L7, 2026-12-08): the
 // section label below each stop already says where the reader is. Forging, pricing and the
-// gallery stay reachable: the hero and closer CTAs, the brief card's "Forge this exact town",
+// gallery stay reachable: the hero and closer CTAs, the brief card's "Visit Cnocby",
 // the hero's `voice.pricingLink` (beside the free line since 2026-12-08), `closer.fullPricing`,
 // and each commons row's own 'Open' button.
 
 // The track minimum is capped at the column's own width: on a 390px phone the stop's
 // content box is 366px, and a bare 380px minimum pushed the page 2px sideways.
-const twoColGrid = (gap = 28) => ({ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap, alignItems: 'center' });
+const twoColGrid = (gap = 28) => ({ margin: `${SP.xl}px 0 0`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap, alignItems: 'center' });
 
-// ── The salt-road waypoint spine (spec §4) ───────────────────────────────────
-// `dark` is the closer's marker alone, and it keeps the base's drawing (6fbd84e61): the round
-// pill on the dark ground, its round dot and its fading road segment. The owner struck the
-// square marker on the closer on 2026-12-09; the four stops before it keep theirs.
+// ── The stop's label ─────────────────────────────────────────────────────────
+// The road's line and its square over every label are gone (the owner, 2026-12-25: "remove these lines and dots"); the label is
+// the paper's first line. `dark` is the closer's marker alone, on the dark picture: its word stands in a thin frame.
 function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = false }) {
   return (
-    // The road's line, its dot and the stop's labels are hidden from speech; the door's mark is not (the strict pass,
-    // unit A, row D2: it is the one line of the stop that says the Realm is closed).
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <div aria-hidden="true" style={{
-        width: 1, height: 56,
-        background: dark ? 'linear-gradient(rgba(244,234,208,0), rgba(244,234,208,0.55))' : BORDER,
-      }} />
-      <div aria-hidden="true" style={{
-        width: 11, height: 11, background: GOLD,
-        border: dark ? '2px solid rgba(251,245,230,0.9)' : `2px solid ${CARD}`,
-        ...(dark ? { borderRadius: radius.button } : null), // the road's points round, without their shadow (LOOK SITE 1 unit 4; the chair's ruling of 02:56 UTC on 2026-12-16)
-        margin: `${SP.sm}px 0`,
-      }} />
+    // The stop's labels are hidden from speech; the door's mark is not (the strict pass, unit A, row D2: it is the one line of
+    // the stop that says the Realm is closed).
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', ...(dark ? { paddingTop: 40 } : { marginBottom: SP.lg }) }}>
       {/* The stop's label and its gold mark are words in spaced capitals, never pills (LOOK SITE 1, unit 4). */}
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span aria-hidden="true" style={{
@@ -157,9 +148,9 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = f
           {pill}
         </span>
         {goldPill && (
-          // The Cartographer mark is words, no pill (CURES LOOK 4, (h1)(d)): spaced capitals, 12 px, weight 700, the secondary ink.
+          // The Cartographer mark is words, no pill (CURES LOOK 4, (h1)(d)): spaced capitals, 14 px, weight 700, the secondary ink.
           <span aria-hidden="true" data-label-words="" style={{
-            fontFamily: sans, fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.1em',
+            fontFamily: sans, fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.1em',
             textTransform: 'uppercase', color: 'var(--oc-ink-secondary)',
             padding: '4px 0', whiteSpace: 'nowrap', lineHeight: 1.4,
           }}>
@@ -238,7 +229,7 @@ const creamTail = (isMobile) => ({ '--sf-tail': `${sectionTail(isMobile)}px` });
 //   • THREE OR MORE real published rows → render the real rows, up to six;
 //   • fewer than three → render the Create page's three curated Founding Worlds
 //     (Mossgate / Black Crag / Cnocby), with its heading, its copy and its
-//     real 'Fork this sample' action. They are real generations from real seeds,
+//     real "Visit" buttons. They are real generations from real seeds,
 //     so the fallback offers the visitor something true to do instead of
 //     something false to look at.
 // The threshold is three because a one- or two-card grid reads as a broken strip;
@@ -252,8 +243,8 @@ const COMMONS_MIN_REAL = 3;   // below this the curated trio shows instead
 const COMMONS_ROW_H = 150 + 52 + 2;
 
 // ⛔ THE FALLBACK'S RESERVE IS THE FALLBACK'S OWN SHAPE, NOT THE ROW GRID'S, AND IT
-// IS NOT A PINNED NUMBER. FoundingWorlds is a <section> at maxWidth 960 with
-// SP.lg/SP.md padding, an h2, a lead-in paragraph and a 3-up grid whose track is
+// IS NOT A PINNED NUMBER. FoundingWorlds is a <section> as wide as its paper with
+// SP.lg padding above and below, an h2, a lead-in paragraph and a 3-up grid whose track is
 // `minmax(min(100%, 280px), 1fr)` — so under about 768px it collapses to ONE column
 // and the strip's height roughly triples. Reserving the row grid's 204px was wrong at
 // both widths (a jump on desktop, a far bigger one on a phone), and TWO pinned
@@ -307,7 +298,7 @@ const EXPECT_THIN_GALLERY = !galleryBackendConfigured;
 function FoundingWorldsReserve({ testId }) {
   return (
     <div data-testid={testId} data-reserve="curated" aria-hidden="true" style={{
-      maxWidth: 960, margin: '0 auto', width: '100%', padding: `${SP.lg}px ${SP.md}px`,
+      width: '100%', padding: `${SP.lg}px 0`,
     }}>
       <div style={{ height: SAMPLE_HEAD_H, marginBottom: SP.xs }} />
       <div style={{ height: SAMPLE_LEAD_H, marginBottom: SP.md }} />
@@ -333,7 +324,7 @@ function FoundingWorldsReserve({ testId }) {
 // src/domain/display/tierStockImage.js, which the other three now read too.
 
 // The copy line's box: the column the heading stands in, the prose's own face.
-const COPY_LINE_STYLE = { ...proseStyle, maxWidth: 640, margin: '0 auto', textAlign: 'center' };
+const COPY_LINE_STYLE = { ...proseStyle, margin: 0, textAlign: 'center' };
 
 /**
  * A row's votes in the Gallery's own words and figure (gallery/galleryUtils.js voteCountLabel: no lower than 0,
@@ -378,7 +369,7 @@ function GalleryCards({ onNavigate }) {
         // The rows' reserve holds the copy line's footprint too (unread: hidden and out of the tree's speech).
         <div data-testid="commons-awaiting-gallery" data-reserve="rows" aria-hidden="true">
           {purchasesOpen() && <p style={{ ...COPY_LINE_STYLE, visibility: 'hidden' }}>{tl('commons.body')}</p>}
-          <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, minHeight: COMMONS_ROW_H }} />
+          <div style={{ margin: `${SP.xl}px 0 0`, minHeight: COMMONS_ROW_H }} />
         </div>
       );
   }
@@ -403,8 +394,9 @@ function GalleryCards({ onNavigate }) {
     {/* Importing opens with purchases, so its line waits for the same switch; the words stay in the registry. */}
     {purchasesOpen() && <p data-testid="commons-copy-line" style={COPY_LINE_STYLE}>{tl('commons.body')}</p>}
     <div style={{
-      maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18,
+      margin: `${SP.xl}px 0 0`, display: 'grid',
+      // three across at the most, however wide the paper is
+      gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, (100% - 36px) / 3), 1fr))', gap: 18,
     }}>
       {real.map((tile) => (
         <div key={tile.slug} style={{ overflow: 'hidden' }}>
@@ -525,12 +517,12 @@ function TierStrip() {
     <div style={{
       // Owner order (2026-07-22): a TWO-BY-TWO grid (Wanderer + Cartographer on
       // row 1, Surveyor + Founder on row 2, reading order preserved) — not the
-      // 3+1 that orphaned Founder on its own row. maxWidth 680 + a 300px column
-      // min holds exactly two columns on desktop (2*300+gap fits the cap, three
-      // never do) while auto-fit still collapses to a single column on mobile —
-      // the existing responsive behaviour, preserved.
-      maxWidth: 680, margin: `${SP.xxl * 2}px auto 0`, display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: SP.md,
+      // 3+1 that orphaned Founder on its own row. A column's floor of half the
+      // strip holds exactly two columns however wide the strip is (the papers' own
+      // width since 2026-12-25), while auto-fit still collapses to a single column
+      // where two of 300 px do not fit.
+      maxWidth: 'var(--frame-max)', margin: `${SP.xxl * 2}px auto 0`, display: 'grid',
+      gridTemplateColumns: `repeat(auto-fit, minmax(max(300px, (100% - ${SP.md}px) / 2), 1fr))`, gap: SP.md,
     }}>
       {tiers.map((tier) => (
         <div key={tier.name} style={{
@@ -608,8 +600,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         className="sf-landing-scene-cream"
         style={{ ...pad, ...tail }}
       >
-        <Waypoint pill={tl('forge.waypoint')} />
         <div className={SHEET}>
+          <Waypoint pill={tl('forge.waypoint')} />
         <div style={{ ...twoColGrid(28), marginTop: 0 }}>
           <div style={panelStyle}>
             <h2 id="sf-forge-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('forge.h2'), true)}</h2>
@@ -637,6 +629,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
               is now "The visual". */}
           <MiniDossierCard onNavigate={onNavigate} />
         </div>
+        <ScrollCue to="voice" />
         </div>
       </section>
 
@@ -657,7 +650,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
 
         {/* leg 3 · hamlet → village */}
         <div className="sf-welcome-leg" data-welcome-leg="2" aria-hidden="true" />
-        {/* ══ 03 · The voice — plain parchment (#F7F0E4), hairline borders (stop 3 · village) ══ */}
+        {/* ══ 03 · The voice — plain parchment (#FBF5E6), hairline borders (stop 3 · village) ══ */}
       <section
         id="voice"
         aria-labelledby="sf-voice-title"
@@ -665,9 +658,9 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         // The two hairlines keep their pixel and draw nothing: the head is fog, not a line (THE FADED TAIL, above).
         style={{ ...pad, ...tail, borderTop: '1px solid transparent', borderBottom: '1px solid transparent' }}
       >
-        <Waypoint pill={tl('voice.waypoint')} atLaunch />
         <div className={SHEET}>
-          <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
+          <Waypoint pill={tl('voice.waypoint')} atLaunch />
+          <div style={{ textAlign: 'center' }}>
             <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2', { size: SAMPLE_SIZE_WORD })}</h2>
             {/* AI disclosure: upfront, deliberately understated (owner). Its words are held for the owner (ruled line 20). */}
             <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
@@ -686,6 +679,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
                 store and notice imports, so this section gains no module of its own. */}
             <VoiceNarrateButton onNavigate={onNavigate} />
           </div>}
+          <ScrollCue to="realm" />
         </div>
       </section>
 
@@ -698,8 +692,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         className="sf-landing-scene-cream"
         style={{ ...pad, ...tail }}
       >
-        <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} markDoors={REALM_STOP_DOORS} />
         <div className={SHEET}>
+          <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} markDoors={REALM_STOP_DOORS} />
         <div style={{ ...twoColGrid(28), marginTop: 0 }}>
           <div style={panelStyle}>
             <h2 id="sf-realm-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('realm.h2'), true)}</h2>
@@ -732,6 +726,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
           <AdvanceTimeCard />
         </div>
         <RealmMapCard />
+        <ScrollCue to="commons" />
         </div>
       </section>
 
@@ -742,12 +737,13 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
 
       {/* ══ 05 · The commons — translucent cream (item 10) ══ */}
       <section id="commons" aria-labelledby="sf-commons-title" className="sf-landing-scene-cream" style={{ ...pad, ...tail }}>
-        <Waypoint pill={tl('commons.waypoint')} />
         <div className={SHEET}>
-          <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
+          <Waypoint pill={tl('commons.waypoint')} />
+          <div style={{ textAlign: 'center' }}>
             <h2 id="sf-commons-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('commons.h2')}</h2>
           </div>
           <GalleryCards onNavigate={onNavigate} />
+          <ScrollCue to="closer" />
         </div>
       </section>
 
@@ -766,9 +762,9 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         style={{ padding: isMobile ? `0 ${SP.md}px ${SP.xxl * 2}px` : `0 ${SP.xxl}px ${SP.xxl * 2}px`, '--sf-scene': SCENE('create') }}
       >
         <Waypoint pill={tl('closer.waypoint')} dark />
-        <div style={{ maxWidth: 880, margin: `${SP.xxl * 2}px auto 0`, textAlign: 'center' }}>
+        <div style={{ margin: `${SP.xxl * 2}px 0 0`, textAlign: 'center' }}>
           <h2 id="sf-closer-title" style={{
-            margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : FS['44'],
+            margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : 'max(44px, calc(2.6 * var(--sg-text)))',
             fontWeight: 600, lineHeight: 1.15, color: PARCH,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>

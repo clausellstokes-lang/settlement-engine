@@ -12,6 +12,9 @@
  *      (data null/undefined + a non-null error) must yield 429 with ZERO
  *      service-role writes, not sail through as "under rate" and upsert.
  *
+ *   4. Research and market are clamped to the signed-in account's own row: a
+ *      visitor's batch, and an account whose row does not say so, store neither.
+ *
  * Deno test (runs under the `deno-tests` CI job / `deno task test:edge`, NOT
  * vitest). The 413 path returns BEFORE any Supabase client work, so a stub URL
  * + key satisfy the config gate without network. The limiter test injects a
@@ -471,4 +474,70 @@ scopedEnv.test('a count that fails does not fail the batch', async () => {
     const sent = await sendBatch({ events: homeViews(1) }, lost);
     assertEquals([sent.status, sent.body.accepted.events, sent.told.length], [202, 1, 1]);
   }
+});
+
+/** One batch that asks for research and market, sent by a person with this row of consent, or by nobody (undefined). */
+/** The snapshot's columns that the browser fills under research alone (src/lib/researchCapture.js, hotColumns). */
+const DEEP = {
+  seed: 's', food_resilience: 42, legitimacy: 61, defense_military: 7, defense_monster: 6, defense_internal: 5, defense_economic: 4,
+  defense_magical: 3, condition_archetypes: ['plague'], schema_version: '1', generator_version: '2',
+};
+async function sendAsking(consentRow: unknown, ask: Record<string, unknown> = { consent: 'research', market: true }) {
+  const admin = makeLimiterAdmin({ data: true });
+  const stored: Record<string, Array<Record<string, unknown>>> = {};
+  const { from } = admin.client;
+  admin.client.from = (name: string) => ({
+    ...from(name),
+    ...(name === 'profiles' ? { select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: consentRow === null ? null : { telemetry_consent: consentRow } }) }) }) } : {}),
+    ...(name === 'analytics_user_links' ? { select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { actor_id: '22222222-2222-4222-8222-222222222222' }, error: null }) }) }) } : {}),
+    upsert: (list: Array<Record<string, unknown>>) => { (stored[name] ??= []).push(...list); return Promise.resolve({ error: null }); },
+  });
+  const signedIn = consentRow !== undefined;
+  admin.client.auth = { getUser: () => Promise.resolve({ data: { user: signedIn ? { id: '33333333-3333-4333-8333-333333333333' } : null } }) };
+  __setSupabaseFactory(() => admin.client);
+  const settlementUuid = '44444444-4444-4444-8444-444444444444';
+  try {
+    const res = await handleIngestEvents(new Request('https://edge/ingest-events', {
+      method: 'POST',
+      headers: { ...UA, Authorization: 'Bearer a.b.c' },
+      body: JSON.stringify({
+        deviceToken: 'dev-abc', ...ask,
+        events: [{ event: 'homepage_view', seq: 0 }, { event: 'settlement_fingerprint_captured', seq: 1 }],
+        edits: [{ seq: 1000, kind: 'rename', settlementUuid }],
+        snapshots: [{ seq: 2000, settlementUuid, capturePoint: 'saved', fingerprintHash: 'abc', hot: { tier: 'town', ...DEEP }, structural: { any: 1 } }],
+        pulseEffects: [{ seq: 3000, settlement_uuid: settlementUuid }],
+      }),
+    }));
+    await res.text();
+    const events = stored.analytics_events ?? [];
+    return {
+      status: res.status,
+      market: [...new Set(events.map((r) => r.market_opt_in))],
+      tier: [...new Set(events.map((r) => r.consent_tier))],
+      research: events.some((r) => r.event === 'settlement_fingerprint_captured') || 'edit_events' in stored || 'world_pulse_effects' in stored
+        || stored.settlement_snapshots?.some((r) => Object.keys(DEEP).some((k) => r[k] !== null) || Object.keys(r.structural as object).length > 0) === true,
+    };
+  } finally {
+    __setSupabaseFactory(null);
+  }
+}
+const OFF = { status: 202, market: [false], tier: ['product'], research: false };
+
+scopedEnv.test('without an account there is no research and no market, whatever the batch asks', async () => {
+  assertEquals(await sendAsking(undefined), OFF);
+});
+
+scopedEnv.test('research and market are stored only where the account\'s own row says so, each for itself', async () => {
+  const on = { essential: true, research: true, ai_prose: false, market: true };
+  assertEquals(await sendAsking(on), { status: 202, market: [true], tier: ['research'], research: true });
+  assertEquals(await sendAsking({ v: 4, ...on, research: false }), { ...OFF, market: [true] });
+  assertEquals(await sendAsking({ v: 4, ...on, market: false }), { status: 202, market: [false], tier: ['research'], research: true });
+  // The row of an account opened before migration 267, one that names no market, words for flags, and none at all.
+  for (const row of [{ essential: true, research: false, ai_prose: false }, { research: 'true', market: 'true' }, null]) {
+    assertEquals(await sendAsking(row), OFF);
+  }
+});
+
+scopedEnv.test('a row that says on adds nothing the batch did not ask for', async () => {
+  assertEquals(await sendAsking({ essential: true, research: true, market: true }, { consent: 'product' }), OFF);
 });

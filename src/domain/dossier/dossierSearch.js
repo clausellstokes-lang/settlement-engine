@@ -241,8 +241,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       names: [entry.currentName],
       text: [
         npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
-        ...traits.map((t) => (t ? t.value : '')),
-        ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npcGoalShownOf(view, npc).goal)?.short, npcGoalShownOf(view, npc).goal] : []), // FAITH-CURE D-3b
+        ...traits.map((t) => (t ? toldTrait(npc, t.value) : '')),
+        ...(dmFieldsSearchable ? [npc.activeConstraint, toldTrait(npc, asRecord(npcGoalShownOf(view, npc).goal)?.short), textsOf(npcGoalShownOf(view, npc).goal).map((t) => toldTrait(npc, t))] : []), // FAITH-CURE D-3b
       ],
       kinds: [npc.title, officeAsHeld(npc), npc.role],
       prominence: dmFieldsSearchable ? rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power) : 0, // no page prints either to a reader, so their order tells neither
@@ -271,7 +271,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'institution', key: `institution:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [nameMarkPrinted(houseNameShownIn(inst, /** @type {never} */ (source))), institutionDisplayName(inst), inst.name, ...earlierPrintedNames(asText(inst.name))], // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as printed first
-      text: [tokenWords(inst.category), inst.desc, ...services.flatMap((s) => [institutionDisplayName(s.name), s.desc])], // a service's own name, no house's (NAMES BUILD 5)
+      text: [tokenWords(inst.category), toldOf(inst, 'desc'), ...services.flatMap((s) => [institutionDisplayName(s.name), s.desc])], // a service's own name, no house's (NAMES BUILD 5)
       kinds: [tokenWords(inst.category)],
       prominence: isLiveInstitution(inst) ? services.length : -1,
       raw: inst, meta: {},
@@ -301,7 +301,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
-      text: [faction.desc, faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
+      text: [toldOf(faction, 'desc'), faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
       kinds: [tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null)],
       prominence: dmFieldsSearchable ? asNumber(faction.power) : 0,
       raw: faction, meta: {},
@@ -341,8 +341,8 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     if (!conflict) return;
     push({
       type: 'conflict', key: `conflict:${i}`, tab: 'relationships', id: null,
-      names: asList(conflict.parties),
-      text: [conflict.issue, conflict.stakes, conflict.issue ? '' : conflict.desc],
+      names: [...asList(conflict.parties), ...(pointLineOf(view, conflict, { reader: !dmFieldsSearchable })?.sides.map((side) => side.name) ?? [])], // and by who stands for each power, as its entry prints them for this reader
+      text: [toldOf(conflict, 'issue'), toldOf(conflict, 'stakes'), conflict.issue ? '' : conflict.desc],
       prominence: rankOf(INTENSITY_RANK, conflict.intensity),
       raw: conflict, meta: {},
     });
@@ -356,7 +356,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'event', key: `event:${i}`, tab: 'history', id: eventId(evt),
       names: [evt.name, dmFieldsSearchable ? tokenWords(evt.type) : null], // the stored kind is printed nowhere: a reader's page is not searched by it
-      text: [evt.description, ...asList(evt.lastingEffects)],
+      text: [toldOf(evt, 'description'), ...asList(evt.lastingEffects)],
       prominence: severityRank(evt.severity),
       raw: evt, meta: {},
     });
@@ -367,7 +367,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'tension', key: `tension:${i}`, tab: 'history', id: null,
       names: [tensionNameOf(tension.type), dmFieldsSearchable ? tokenWords(tension.type) : null],
-      text: [tension.description],
+      text: [toldOf(tension, 'description')],
       prominence: 0,
       raw: tension, meta: {},
     });
@@ -679,3 +679,13 @@ function baseNameTwinOf(name) {
 }
 import { peopleShownOf, personShownOf } from '../seat/rulerTitleShown.js';
 import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // R90: the ruler by the official title, never by the trade
+import { pointLineOf } from '../display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
+
+// SAMPLE WORDS (2026-12-25): a search finds the text that stands on the page. At the end of the file, so no line above moves.
+import { toldOf } from '../display/writtenWords.js';
+/** A line of a person's card as the page prints it: the text written for their goal or their secret in its place. @param {Record<string, unknown>} npc @param {unknown} value @returns {unknown} */
+function toldTrait(npc, value) {
+  if (!value) return value;
+  if (value === asRecord(npc.goal)?.short) return toldOf(npc.goal, 'short');
+  return value === asRecord(npc.secret)?.what ? toldOf(npc.secret, 'what') : value;
+}

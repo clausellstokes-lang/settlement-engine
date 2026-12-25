@@ -98,7 +98,7 @@ export function NeighbourLinkCard({link,settlement,styleFor}) {
         </div>}
         {link.tradeGoods?.length>0&&<div style={{marginTop:8}}>
           <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch.inkMag3,marginBottom:5}}>Trade goods:</div>
-          <div style={{display:'flex',flexWrap:'wrap',gap:4}}>{link.tradeGoods.map((g,i)=><Tag key={i} color="#1c1409">{g}</Tag>)}</div>
+          <div style={{display:'flex',flexWrap:'wrap',gap:4}}>{link.tradeGoods.map((g,i)=><Tag key={i} color="#1b1408">{g}</Tag>)}</div>
         </div>}
         {link.plotHooks?.length>0&&<div style={{marginTop:8}}>
           {link.plotHooks.map((h,i)=><PlotHook key={i} text={typeof h==='string'?h:Ti(h)}/>)}

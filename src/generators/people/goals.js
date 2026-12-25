@@ -662,7 +662,7 @@ export function familyCandidates(card, cards, ctx, vantage, held, opts = {}) {
 
   // PERSONALITY (always): the cluster of the flaw, else the temperament, else the modifier
   const p = rec(card.personality);
-  const cluster = [p.flaw, p.dominant, p.modifier].map((w) => /** @type {Rec} */ (PERSONALITY_CLUSTER_OF)[str(w).toLowerCase()]).find(Boolean);
+  const cluster = [p.flaw, p.dominant, p.modifier].flatMap(traitWords).map((w) => /** @type {Rec} */ (PERSONALITY_CLUSTER_OF)[w]).find(Boolean);
   // GOALS-1 item 6 is NOT read here (GOALS-2, the chair's ruling of 12:05 UTC): the want refused beside the card's own secret is
   // a post-pass after the deal (`refuseWantsBesideSecrets`), so no other card's draw moves
   if (cluster) push(cellCandidates('PERSONALITY', cluster, vantage, {}, ctx, held));
@@ -1188,7 +1188,7 @@ function uncannyCandidates(kind, ctx, held) {
 /** The floor's cluster: the card's own (flaw, dominant, modifier), a refused one skipped where `refuse`, else `caution`. @param {Rec} card @param {boolean} refuse */
 const floorClusterOf = (card, refuse) => {
   const p = rec(card.personality);
-  return [p.flaw, p.dominant, p.modifier].map((w) => /** @type {Rec} */ (PERSONALITY_CLUSTER_OF)[str(w).toLowerCase()]).find((c) => c && !(refuse && refusedCluster(c))) || 'caution';
+  return [p.flaw, p.dominant, p.modifier].flatMap(traitWords).map((w) => /** @type {Rec} */ (PERSONALITY_CLUSTER_OF)[w]).find((c) => c && !(refuse && refusedCluster(c))) || 'caution';
 };
 
 /**
@@ -1219,3 +1219,4 @@ function personalityFloor(card, vantage, refuse = false, printed = null) {
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

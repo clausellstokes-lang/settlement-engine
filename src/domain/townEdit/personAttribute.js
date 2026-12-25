@@ -39,7 +39,7 @@ import { inOneOrder, sameJson } from '../../kernel/sameJson.js';
 import { familyOfInstitution } from '../../data/institutionalCatalog.js';
 import { hookPoolFor, poolFor, settleTitleLines, titleLinesFor } from '../../generators/people/poolMap.js';
 import { faceOfRole } from '../../data/holderTitleForms.js';
-import { NPC_PERSONALITY_TRAITS, NPC_PLOT_HOOKS, NPC_PRESENTATION_MODES, criminalSecretsForHolder, dealingLineFor, temperamentAdmitting, temperamentYieldsToSecret } from '../../data/npcData.js';
+import { NPC_PERSONALITY_TRAITS, NPC_PLOT_HOOKS, NPC_PRESENTATION_MODES, DEALING_TRAIT_FAMILY, criminalSecretsForHolder, dealingLineFor, temperamentYieldsToSecret } from '../../data/npcData.js';
 import { admitsSecretRow, withoutMarketWords } from '../../generators/npc/factionLeaderSecret.js';
 import { classOfRole } from '../roles/roleClass.js';
 import { getStressHistory } from '../../generators/npcGenerator.js';
@@ -367,33 +367,39 @@ export function secretRows(settlement, card) {
 /** A temperament's two printed parts and the personality key each holds; the modifier is printed nowhere. */
 const TEMPERAMENT_PARTS = Object.freeze(/** @type {Record<string, 'dominant' | 'flaw'>} */ ({ temperament: 'dominant', flaw: 'flaw' }));
 
-/** Whether a temperament stands beside a flaw and a secret as the simulator leaves it (its two draw-free yields). @param {string} t @param {string | null} flaw @param {unknown} secret */
-function temperamentStands(t, flaw, secret) {
-  if (temperamentAdmitting(t, flaw) !== t) return false;
-  const scratch = { personality: { dominant: t, flaw }, secret: /** @type {{ what?: string } | null} */ (secret && typeof secret === 'object' ? secret : null) };
-  if (temperamentYieldsToSecret(scratch).personality.dominant !== t) return false;
-  // nor one beside which the town's misfit settle would move the secret (`admitsSecretRow`'s temperament reading)
-  return admitsSecretRow({ secret: text(rec(secret).what) }, null, t);
+/** Whether a temperament stands beside a secret as the simulator leaves it: one that yields to it, or beside which the town's misfit settle would move it
+ * (`admitsSecretRow`'s temperament reading), does not. @param {string} t @param {unknown} secret */
+function besideSecret(t, secret) {
+  const what = text(rec(secret).what);
+  return temperamentYieldsToSecret({ personality: { dominant: t }, secret: { what } }).personality.dominant === t && admitsSecretRow({ secret: what }, null, t);
 }
 
 /**
- * THE TEMPERAMENT'S OPTIONS, by part. 'temperament': the birth's pool (`NPC_PERSONALITY_TRAITS.positive`, drawn by
- * `npcGenerator.js :: generateReligionType`) less any the simulator would make yield: to the flaw (`temperamentAdmitting`)
- * or to the secret (`temperamentYieldsToSecret`, and the misfit settle's reading). 'flaw': the birth's pool
- * (`.negative`), every one (the temperament yields to the flaw, never the flaw to it). The person's own left out.
+ * THE TEMPERAMENT'S OPTIONS, by part (TRAIT CHOICES; the owner's words of 2026-12-25: several may stand on one line, and "it must not show the
+ * antithetical of a temperament amongst the suggested to the flaw and vice versa"): the birth's pool (`NPC_PERSONALITY_TRAITS.positive`, or `.negative`
+ * for the flaw), less the words that stand on the line, less every one contrary to a word of either line (`contraryTraits.js`), less one that finds no
+ * room on the line; and a temperament that the secret denies.
  * @param {Rec} _settlement @param {Rec} card @param {Rec} [opts] @returns {string[]}
  */
 function temperamentOptions(_settlement, card, opts = {}) {
   const p = rec(card.personality);
-  const part = String(opts.part);
-  const own = text(p[TEMPERAMENT_PARTS[part]]);
-  if (part === 'flaw') return NPC_PERSONALITY_TRAITS.negative.filter((f) => f !== own);
-  const flaw = text(p.flaw) || null;
-  return NPC_PERSONALITY_TRAITS.positive.filter((t) => t !== own && temperamentStands(t, flaw, card.secret));
+  const flaw = opts.part === 'flaw';
+  const line = text(p[TEMPERAMENT_PARTS[String(opts.part)]]);
+  const words = traitWords(line).filter(Boolean);
+  const all = [...words, ...traitWords(p[flaw ? 'dominant' : 'flaw'])];
+  const room = typedBound(flaw ? 'flaw' : 'temperament') - (line ? line.length + 2 : 0);
+  return (flaw ? NPC_PERSONALITY_TRAITS.negative : NPC_PERSONALITY_TRAITS.positive)
+    .filter((t) => !words.includes(t) && !contraryToAny(t, all) && t.length <= room && (flaw || besideSecret(t, card.secret)));
 }
 
-/** The personality's goal cluster, as the deal reads it: the flaw's, else the temperament's, else the modifier's. @param {Rec} p */
-const clusterOf = (p) => [p.flaw, p.dominant, p.modifier].map((w) => /** @type {Record<string, string>} */ (PERSONALITY_CLUSTER_OF)[text(w).toLowerCase()]).find(Boolean) ?? null;
+/** The goal clusters of the words chosen on the two lines, in the order the deal reads them: the flaw's, then the temperament's. @param {Rec} p @returns {string[]} */
+const clustersOf = (p) => [p.flaw, p.dominant].flatMap(traitWords).map((w) => /** @type {Record<string, string>} */ (PERSONALITY_CLUSTER_OF)[w]).filter(Boolean);
+/** The words chosen on the two lines that name a way of dealing, one of each. @param {Rec} p @returns {string[]} */
+const dealers = (p) => {
+  const family = (/** @type {string} */ w) => /** @type {Record<string, string>} */ (DEALING_TRAIT_FAMILY)[w];
+  const words = [p.flaw, p.dominant].flatMap(traitWords).filter(family);
+  return words.filter((w, i) => words.findIndex((x) => family(x) === family(w)) === i);
+};
 
 /**
  * The "How they deal" line an untitled face's category row takes from the traits handed (`dealingLineFor`, then the town's
@@ -561,8 +567,8 @@ function currentOf(attribute, card, opts, settlement) {
  * for one, `drawNameOption` draws one.
  * @param {Rec} settlement the town's record @param {unknown} id @param {unknown} attribute
  * @param {{ part?: unknown }} [opts] for the goal, its part ('short' when absent, or 'long'); for the temperament, its
- *   part ('temperament' when absent, or 'flaw')
- * @returns {{ ok: true, options: string[], current: string | null, rows?: Array<PresentationRow | SecretRow>, pool?: string, holderClass?: string | null, none?: boolean } | { ok: false, code: string }}
+ *   part ('temperament' when absent, or 'flaw'); a temperament's answer names the forge's own words that stand on its line (`chosen`)
+ * @returns {{ ok: true, options: string[], current: string | null, rows?: Array<PresentationRow | SecretRow>, pool?: string, holderClass?: string | null, none?: boolean, chosen?: string[] } | { ok: false, code: string }}
  */
 export function personAttributeOptions(settlement, id, attribute, opts = {}) {
   const word = typeof attribute === 'string' ? attribute : '';
@@ -586,7 +592,86 @@ export function personAttributeOptions(settlement, id, attribute, opts = {}) {
     const { pool, holderClass, rows } = secretRows(rec(settlement), card);
     return { ok: true, options: rows.map((r) => r.what), current: currentOf(word, card, o, rec(settlement)), rows, pool, holderClass };
   }
+  if (word === 'temperament') {
+    const pool = part === 'flaw' ? NPC_PERSONALITY_TRAITS.negative : NPC_PERSONALITY_TRAITS.positive;
+    const chosen = traitWords(rec(card.personality)[TEMPERAMENT_PARTS[String(part)]]).filter((w, i, all) => pool.includes(w) && all.indexOf(w) === i);
+    return { ok: true, options: temperamentOptions(rec(settlement), card, o), current: currentOf(word, card, o, rec(settlement)), chosen };
+  }
   return { ok: true, options: lister(rec(settlement), card, o), current: currentOf(word, card, o, rec(settlement)), ...(word === 'tie' ? { none: tieIsOpen(rec(settlement), card) } : {}) };
+}
+
+/**
+ * A very rare secret one no longer holds by the writer's own reading (rareSecrets.js) is listed, not dealt again (no writer deals one card's rare secret
+ * alone). @param {Rec} settlement as the change leaves it @param {string[]} asked whose is asked @param {(id: string) => ReturnType<typeof rareRowOf>} rowOf the row each held
+ * @returns {LeftLine[]}
+ */
+function rareLeft(settlement, asked, rowOf) {
+  /** @type {LeftLine[]} */
+  const left = [];
+  for (const who of asked) {
+    const row = rowOf(who);
+    if (!row) continue;
+    const standing = rareRowsStandingFor(settlement, list(settlement.npcs), list(settlement.relationships), who, { seed: String(settlement._seed ?? settlement.id), worldLaw: resolveGenerationWorldLaw(null, rec(settlement.config)) });
+    if (!standing[row.family].some((r) => r.key === row.row.key)) left.push({ thing: { kind: 'person', id: who }, cause: 'secret_unfit' });
+  }
+  return left;
+}
+
+/**
+ * A TRAIT'S LINE WRITTEN WHOLE (TRAIT CHOICES), the words chosen and the maker's own alike, under the guard typed words pass; an empty line empties it.
+ * THE OTHER LINE IS NEVER TOUCHED, whatever stands on it. A SECOND WORD MOVES NOTHING THAT STILL FITS: the "How they deal" line and a want of the
+ * personality's family are dealt again, by their own writers, only where they fit none of the words chosen on the two lines any more, the flaw's words
+ * read before the temperament's; where no chosen word speaks of them they stand.
+ * @param {Rec} settlement @param {Rec} change @param {string} id @param {string} raw @param {ReturnType<typeof createPRNG>} base the change's stream
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: number }}
+ */
+function writeTraits(settlement, change, id, raw, base) {
+  const part = change.part === 'flaw' ? 'flaw' : 'temperament';
+  // the room is counted in words and commas alone, so that a line written without spaces is never too long once it is laid
+  const guarded = typedWords(raw.replace(/ *, */g, ','), typedBound(part));
+  if ('code' in guarded) return 'detail' in guarded ? { ok: false, code: guarded.code, detail: guarded.detail } : { ok: false, code: guarded.code };
+  const line = traitLine(guarded.words);
+  const people = list(settlement.npcs);
+  const card = /** @type {Rec} */ (people.find((p) => String(p.id) === id));
+  const thing = { kind: 'person', id };
+  const before = rec(card.personality);
+  const personality = { ...before, [TEMPERAMENT_PARTS[part]]: line };
+  if (!line) delete personality[TEMPERAMENT_PARTS[part]];
+  const pool = part === 'flaw' ? NPC_PERSONALITY_TRAITS.negative : NPC_PERSONALITY_TRAITS.positive;
+  /** @type {DeltaLine[]} */
+  const delta = [{ op: 'change', thing, field: 'personality', cause: line && traitWords(line).every((w) => pool.includes(w)) ? 'attribute_set' : 'attribute_typed' }];
+  /** @type {LeftLine[]} */
+  const left = [];
+  const now = dealers(personality);
+  const stands = text(rec(card.presentation).behaviour);
+  const says = (/** @type {Rec} */ p) => traitDealingOf(settlement, card, p);
+  const saidBy = (/** @type {string[]} */ words) => words.some((w) => says({ flaw: w }) === stands);
+  // the line is the traits' where one of the words says it, or, where none of them names a way of dealing, what lies under them
+  const again = now.length && stands && (saidBy(dealers(before)) || says(before) === stands) && !saidBy(now) ? says(personality) : null;
+  card.personality = personality;
+  if (again && again !== stands) {
+    card.presentation = { ...rec(card.presentation), behaviour: again };
+    delta.push({ op: 'change', thing, field: 'presentation', cause: 'temperament_dealing_redealt' });
+  }
+  // the short first, then a long that came to share the short's family by it
+  const clusters = clustersOf(personality);
+  const noteBefore = card.stressNote;
+  const key = base.fork(`line-${part}-${line}`);
+  let shortAnew = false;
+  for (const gp of clusters.length ? GOAL_PARTS : []) {
+    const intent = rec(rec(card.goal).intent);
+    const it = rec(intent[gp]);
+    const clash = shortAnew && text(it.family) && text(it.family) === text(rec(intent.short).family);
+    if (!clash && !(it.family === 'PERSONALITY' && !clusters.includes(text(it.kind)))) continue;
+    if (dealGoalPart(settlement, card, /** @type {'short' | 'long'} */ (gp), key.fork(`goal-${gp}`))) {
+      delta.push({ op: 'change', thing, field: 'goal', cause: 'temperament_goal_redealt' });
+      shortAnew = true;
+    } else left.push({ thing, cause: 'goal_unfit' });
+  }
+  // the crisis note the deal writes beside a crisis short dealt again (dealGoalPart), listed where it moved
+  if (card.stressNote !== noteBefore) delta.push({ op: 'change', thing, field: 'stressNote', cause: 'temperament_goal_redealt' });
+  left.push(...rareLeft(settlement, [id], () => rareRowOf(card.secret)));
+  return { ok: true, settlement, delta, left };
 }
 
 /**
@@ -603,9 +688,12 @@ function apply(settlement, change) {
   const options = 'options' in listed ? listed.options : [];
   // HOW THEY DEAL (the second pass's row 434): the line a maker reads and types is the row's `behaviour`, the one the card prints
   const dealingRows = attribute === 'presentation' && 'rows' in listed && listed.rows ? /** @type {PresentationRow[]} */ (listed.rows) : null;
+  const ask = Number.isInteger(change.ask) && Number(change.ask) >= 0 ? Number(change.ask) : 0;
+  const base = createPRNG(String(seed)).fork('town-edit').fork('attribute').fork(attribute).fork(id);
   if (change.typed !== undefined) {
     if (!TYPED_ATTRIBUTES.includes(attribute)) return { ok: false, code: 'not_an_option' };
     const raw = typeof change.typed === 'string' ? change.typed : '';
+    if (attribute === 'temperament') return writeTraits(settlement, change, id, raw, base);
     const asOption = raw.trim().replace(/ {2,}/g, ' ');
     // a pool option left as chosen stays the engine's own option
     const asRow = dealingRows ? dealingRows.find((r) => r.behaviour === asOption)?.impression : options.includes(asOption) ? asOption : undefined;
@@ -616,8 +704,6 @@ function apply(settlement, change) {
     const lines = dealingRows ? dealingRows.map((r) => r.behaviour) : options;
     return writeTyped(settlement, change, attribute, id, typedBound(lineOf(attribute, change.part), lines), raw);
   }
-  const ask = Number.isInteger(change.ask) && Number(change.ask) >= 0 ? Number(change.ask) : 0;
-  const base = createPRNG(String(seed)).fork('town-edit').fork('attribute').fork(attribute).fork(id);
   let value;
   if (change.value !== undefined) {
     value = text(change.value);
@@ -639,6 +725,7 @@ function apply(settlement, change) {
     if (!drawn) return { ok: false, code: 'no_option' };
     value = drawn;
   }
+  if (attribute === 'temperament') return writeTraits(settlement, change, id, value, base);
   const people = list(settlement.npcs);
   const card = /** @type {Rec} */ (people.find((p) => String(p.id) === id));
   /** @type {DeltaLine[]} */
@@ -732,48 +819,6 @@ function apply(settlement, change) {
     delta.push(...renamed.delta);
     left.push(...renamed.left);
   }
-  if (attribute === 'temperament') {
-    const part = change.part === 'flaw' ? 'flaw' : 'temperament';
-    const before = rec(card.personality);
-    /** @type {Rec} */
-    const personality = { ...before, [TEMPERAMENT_PARTS[part]]: value };
-    delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'personality', cause: 'attribute_set' });
-    if (part === 'flaw') {
-      // below the flaw: the temperament yields to it, then to the secret, by the simulator's own two draw-free writers
-      const was = typeof before.dominant === 'string' ? before.dominant : null;
-      const scratch = { personality: { ...personality, dominant: temperamentAdmitting(was, value) }, secret: /** @type {{ what?: string } | null} */ (card.secret && typeof card.secret === 'object' ? card.secret : null) };
-      temperamentYieldsToSecret(scratch);
-      if (scratch.personality.dominant !== was) {
-        personality.dominant = scratch.personality.dominant;
-        delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'personality', cause: 'temperament_yields' });
-      }
-      // a temperament beside which the misfit settle would move the secret: no writer moves one card's secret alone here
-      if (personality.dominant !== was && !admitsSecretRow({ secret: text(rec(card.secret).what) }, null, /** @type {string | null} */ (personality.dominant ?? null))) left.push({ thing: { kind: 'person', id }, cause: 'secret_misfit' });
-    }
-    // below the traits: the "How they deal" line an untitled face's row takes from them, written again by its writer
-    const dealtBefore = traitDealingOf(settlement, card, before);
-    const dealtNow = dealtBefore != null && dealtBefore === text(rec(card.presentation).behaviour) ? traitDealingOf(settlement, card, personality) : null;
-    card.personality = personality;
-    if (dealtNow && dealtNow !== dealtBefore) {
-      card.presentation = { ...rec(card.presentation), behaviour: dealtNow };
-      delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'presentation', cause: 'temperament_dealing_redealt' });
-    }
-    // below the traits: a goal of the personality's family that no longer stands under the person's cluster, dealt again
-    // from that part's own options on the change's stream, the short first, then a long sharing the short's family
-    const cluster = clusterOf(personality);
-    const noteBefore = card.stressNote;
-    const key = base.fork(change.value !== undefined ? `value-${part}-${value}` : `ask-${part}-${ask}`);
-    for (const gp of /** @type {const} */ (['short', 'long'])) {
-      const intent = rec(rec(card.goal).intent);
-      const it = rec(intent[gp]);
-      const clash = gp === 'long' && text(it.family) && text(it.family) === text(rec(intent.short).family);
-      if (!clash && !(it.family === 'PERSONALITY' && text(it.kind) !== cluster)) continue;
-      if (dealGoalPart(settlement, card, gp, key.fork(`goal-${gp}`))) delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'temperament_goal_redealt' });
-      else left.push({ thing: { kind: 'person', id }, cause: 'goal_unfit' });
-    }
-    // the crisis note the deal writes beside a crisis short dealt again (dealGoalPart), listed where it moved
-    if (card.stressNote !== noteBefore) delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'stressNote', cause: 'temperament_goal_redealt' });
-  }
   if (attribute === 'tie') {
     // the tie drawn again by its writer with the person alone its source and the chosen person its only target, on the
     // change's stream: its kind, strength and words the writer's; it stands where the old tie stood
@@ -799,15 +844,7 @@ function apply(settlement, change) {
     delta.push(...told.delta);
     left.push(...told.left);
   }
-  // a very rare secret one no longer holds by the writer's own reading is listed, not dealt again (no writer deals one
-  // card's rare secret alone)
-  for (const who of asked) {
-    const holder = people.find((p) => String(p.id) === who);
-    const row = who === id ? rare : rareRowOf(rec(holder).secret);
-    if (!row) continue;
-    const standing = rareRowsStandingFor(settlement, people, list(settlement.relationships), who, { seed: String(seed), worldLaw: resolveGenerationWorldLaw(null, rec(settlement.config)) });
-    if (!standing[row.family].some((r) => r.key === row.row.key)) left.push({ thing: { kind: 'person', id: who }, cause: 'secret_unfit' });
-  }
+  left.push(...rareLeft(settlement, asked, (who) => (who === id ? rare : rareRowOf(rec(people.find((p) => String(p.id) === who)).secret))));
   return { ok: true, settlement, delta, left };
 }
 
@@ -871,11 +908,10 @@ export function takeTie(settlement, tie, id, stream) {
 }
 
 /** A line's key in TYPED_BOUNDS. @param {string} attribute @param {unknown} part */
-const lineOf = (attribute, part) => (attribute === 'temperament' ? (part === 'flaw' ? 'flaw' : 'temperament') : attribute === 'goal' ? (part === 'long' ? 'goal-long' : 'goal-short') : attribute);
+const lineOf = (attribute, part) => (attribute === 'goal' ? (part === 'long' ? 'goal-long' : 'goal-short') : attribute);
 
 /**
- * THE MAKER'S WORDS WRITTEN ((PT)): each at the place its attribute's option is stored (the temperament and the flaw in the
- * personality, a goal's part in the goal with that part's intent taken away, the secret's words with nothing beside them, the
+ * THE MAKER'S WORDS WRITTEN ((PT)): each at the place its attribute's option is stored (a trait's line is `writeTraits`; a goal's part in the goal with that part's intent taken away, the secret's words with nothing beside them, the
  * presentation's first line, the one hook, the post's limit); nothing below is dealt again. Empty words empty the place.
  * @param {Rec} settlement @param {Rec} change @param {string} attribute @param {string} id @param {number} bound @param {string} raw
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: number }}
@@ -887,13 +923,7 @@ function writeTyped(settlement, change, attribute, id, bound, raw) {
   const card = /** @type {Rec} */ (list(settlement.npcs).find((p) => String(p.id) === id));
   /** @type {string} */
   let field = attribute;
-  if (attribute === 'temperament') {
-    field = 'personality';
-    const key = TEMPERAMENT_PARTS[change.part === 'flaw' ? 'flaw' : 'temperament'];
-    const personality = { ...rec(card.personality), [key]: words };
-    if (!words) delete personality[key];
-    card.personality = personality;
-  } else if (attribute === 'goal') {
+  if (attribute === 'goal') {
     const part = change.part === 'long' ? 'long' : 'short';
     const intent = { ...rec(rec(card.goal).intent) };
     delete intent[part];
@@ -938,3 +968,4 @@ export default { kind: SET_PERSON_ATTRIBUTE, apply, leftOnRow };
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN SECOND 1, T9: a ruined house does not count for a new person (the chair's ruling of 05:25 UTC on 2026-12-20); at the end of the file, so no cited line moves
 import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { makersTie } from './placesMade.js'; // the maker's own tie stays as they made it; at the end, so no cited line moves
+import { traitLine, traitWords } from '../../data/people/traitWords.js'; import { contraryToAny } from '../../data/people/contraryTraits.js'; // TRAIT CHOICES; at the end, so no cited line moves

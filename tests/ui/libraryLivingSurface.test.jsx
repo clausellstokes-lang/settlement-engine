@@ -172,28 +172,25 @@ describe('useLibraryBulkSelect — canonize gates to active drafts', () => {
 describe('BulkActionBar — free tier hides the campaign actions', () => {
   const makeBulk = () => ({
     selectedIds: new Set(['a', 'b']),
-    exportError: '', deleteConfirm: false,
+    deleteConfirm: false,
     setDeleteConfirm: () => {}, clear: () => {},
     addToCampaignBulk: () => {}, canonizeBulk: () => {},
-    exportBulk: () => {}, confirmDelete: () => {},
+    confirmDelete: () => {},
   });
 
-  test('canManageCampaigns=false → no Add-to-campaign / Canonize, but Export + Delete + count', async () => {
+  test('canManageCampaigns=false → no Add-to-campaign / Canonize, but Delete + count', async () => {
     const BulkActionBar = (await import('../../src/components/settlements/BulkActionBar.jsx')).default;
     render(<BulkActionBar bulk={makeBulk()} campaigns={[]} canManageCampaigns={false} />);
     expect(screen.getByText('2 selected')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /add to campaign/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /canonize/i })).toBeNull();
     expect(screen.getByRole('button', { name: /delete/i })).toBeTruthy();
-    // RE-AIMED 2026-12-22 (RUN 2, the owner's word of 2026-12-18, "For now we can hide the purple buttons because that's for launch"; row 776):
-    // Export opens at launch and is not drawn before; with the launch controls shown it stands here, on the free plan as well
-    expect(screen.queryByRole('button', { name: /export/i })).toBeNull();
-    cleanup();
+    // RE-AIMED (the owner's word of 2026-12-25): the file of the chosen settlements is gone, with the launch controls shown as well.
     vi.stubEnv('VITE_LAUNCH_CONTROLS_SHOWN', 'true');
     try {
+      cleanup();
       render(<BulkActionBar bulk={makeBulk()} campaigns={[]} canManageCampaigns={false} />);
-      expect(screen.getByRole('button', { name: /export settlements/i })).toBeTruthy();
-      expect(screen.queryByRole('button', { name: /add to campaign/i })).toBeNull();
+      expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Delete', 'Done']);
     } finally { vi.unstubAllEnvs(); }
   });
 
@@ -267,16 +264,16 @@ describe('SaveQuotaMeter — reads the cap passed in, never hardcodes 3', async 
 describe('SampleDashboard — the fork destination matches the tier', async () => {
   const { SampleDashboard } = await import('../../src/components/settlements/SampleDashboard.jsx');
 
-  test('anon → forks into a draft, never "your own saves"', () => {
+  test('anon: a visit, never "your own saves"', () => {
     render(<SampleDashboard onFork={() => {}} tier="anon" />);
-    // RE-AIMED BY STRICT F 1 (rows 24, 25): a visitor is told to forge from a sample, never to save.
-    expect(screen.getByText(/^Forge your own from a sample\.$/)).toBeTruthy();
+    // RE-AIMED BY STRICT F 1 (rows 24, 25): a visitor is told to visit a sample or forge, never to save.
+    expect(screen.getByText(/^Visit a sample, or forge your own\.$/)).toBeTruthy();
     expect(screen.queryByText(/save a settlement|your own saves/i)).toBeNull();
   });
 
-  test('a signed-in keeper still forks into their own saves', () => {
+  test('a signed-in keeper saves what they forge, and visits a sample', () => {
     render(<SampleDashboard onFork={() => {}} tier="free" />);
-    expect(screen.getByText(/^Save a settlement you forge, or forge your own from a sample\.$/)).toBeTruthy();
+    expect(screen.getByText(/^Save a settlement you forge, or visit a sample\.$/)).toBeTruthy();
   });
 });
 

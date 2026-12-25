@@ -8,6 +8,7 @@
  *
  * It asks the site as this build shows it: a signed-out reader, every switch as it ships.
  */
+import { compendiumCalamityShown } from '../../src/lib/compendiumOperationsGate.js';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { loadThemes } from '../../src/domain/search/searchIdeas.js';
 import { SEARCH_PAGE } from '../../src/copy/searchPage.js';
@@ -43,8 +44,8 @@ const PROOF = [
   // making and changing a settlement
   ['town generator', '/forge', 1], ['create a town', '/forge', 1], ['my saved towns', '/settlements', 1], ['undo', `${G}take-back-a-change`, 1],
   ['restore an older version', `${G}take-back-a-change`, 1], ['rename a town', `${G}change-an-npc`, 1], ['add npc', `${G}add-an-npc`, 1],
-  ['delete a settlement', `${G}delete-a-settlement`, 3], ['backup', `${G}keep-a-copy`, 3], ['add a tavern', `${G}change-institutions-and-goods`, 1],
-  ['population', `${G}change-the-size-or-land`, 1], ['designer mode', `${G}power-user`, 1], ['edit text', `${G}change-a-text`, 1],
+  ['delete a settlement', `${G}delete-a-settlement`, 3], ['backup', '/privacy#privacy-export', 3], ['add a tavern', `${G}change-institutions-and-goods`, 1],
+  ['population', `${G}change-the-size-or-land`, 1], ['designer mode', `${G}power-user`, 1], ['builder mode', `${G}power-user`, 1], ['edit text', `${G}change-a-text`, 1],
   // sharing
   ['players link', `${G}share-a-settlement`, 1], ['players’ link', `${G}share-a-settlement`, 1], ['hide a secret', `${G}choose-what-readers-see`, 1],
   ['spoilers', `${G}choose-what-readers-see`, 1], ['stop sharing', `${G}update-or-stop-sharing`, 1], ['unpublish', `${G}update-or-stop-sharing`, 1],
@@ -60,8 +61,10 @@ const PROOF = [
   // the Compendium
   ['pub', `${I}alehouse`, 3], ['cult', `${C}level-pantheon-rank-cult`, 1], ['jail', `${I}small-prison-stocks`, 3], ['doctor', `${I}healer-divine-1st-level`, 3],
   ['church', `${I}parish-church`, 3], ['police', `${I}town-watch`, 3], ['hotel', `${I}wayside-inn`, 3], ['plague', `${C}stress-plague-onset`, 3],
-  ['famine', `${C}stress-famine`, 3], ['starvation', `${C}stress-famine`, 1], ['rebellion', `${C}stress-insurgency`, 1], ['war', `${C}stress-wartime`, 8],
-  ['blacksmith', `${I}blacksmith`, 3], ['thieves guild', `${I}thieves-guild-chapter`, 3], ['king', `${I}royal-seat`, 1], ['earthquake', `${C}system-calamity`, 3],
+  ['famine', `${C}stress-famine`, 3], ['starvation', `${C}stress-famine`, 1], ['rebellion', `${C}stress-insurgency`, 1], ['war', `${C}stress-wartime`, 5],
+  ['blacksmith', `${I}blacksmith`, 3], ['thieves guild', `${I}thieves-guild-chapter`, 3], ['king', `${I}royal-seat`, 1],
+  // the Compendium's Calamity page is hidden (the owner, 2026-12-25), so the word leads to what the Compendium still says of a calamity
+  ['earthquake', compendiumCalamityShown() ? `${C}calamity-quake` : `${C}system-calamity`, 3],
   ['village', `${C}tier-village`, 3], ['neighbours', `${C}neighbours`, 3], ['black market', `${I}black-market`, 1],
   // slips of the finger, capitals, accents, plurals
   ['refumd', '/terms#terms-refunds', 3], ['pasword', `${A}security`, 1], ['priavcy', '/privacy', 1], ['compendum', '/compendium', 1], ['blaksmith', `${I}blacksmith`, 3],
@@ -79,6 +82,19 @@ describe('THE PROOF LIST: everyday words lead to the right place', () => {
   });
   test.each(PROOF)('%s: %s stands among the first %i', (typed, href, at) => {
     expect(printed(typed).slice(0, at)).toContain(href);
+  });
+  test('the hidden Calamity page is never found, nor an entry of it', () => {
+    if (compendiumCalamityShown()) return;
+    const every = [...sitePages(), ...site.list.things.map((t) => t.raw.place)].map((p) => p.href);
+    expect(every.length).toBeGreaterThan(300);
+    expect(every.filter((href) => /^\/compendium\/calamit/.test(href))).toEqual([]);
+    for (const typed of ['calamity', 'earthquake', 'great quake', 'great flood', 'disaster']) {
+      expect(searchSite(site, typed).flatMap((g) => [...g.hits, ...g.related].map((h) => h.place.href)).filter((h) => /^\/compendium\/calamit/.test(h)), typed).toEqual([]);
+    }
+  });
+  test('the Account\'s import and export are gone, and the search says neither (2026-12-25)', () => {
+    for (const typed of ['import data', 'export data', 'json', 'backup', 'download data']) expect(printed(typed), typed).not.toContain(`${A}data`);
+    expect(JSON.stringify(SITE_SECTIONS)).not.toMatch(/Download JSON|Choose export file/);
   });
   test('the field’s own example finds what it says', () => {
     const example = SEARCH_PAGE.temporary.split(': ')[1];

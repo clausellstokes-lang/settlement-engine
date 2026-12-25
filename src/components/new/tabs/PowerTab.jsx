@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react'; import { bringTo } from '../../dossier/bringTo.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPowerRegister.css';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -285,7 +285,7 @@ export const seatPowersOf = (powers, noShare) => (noShare ? powers.filter((p) =>
 /** The roster row's jump: to the power's own card on this page. */
 const jumpToPower = (name) => {
   const el = typeof document !== 'undefined' ? document.getElementById(cardAnchorOf(name)) : null;
-  el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  bringTo(el);
 };
 
 const NOTHING_SHOWN = Object.freeze(/** @type {string[]} */ ([]));
@@ -504,7 +504,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   useEffect(() => {
     const at = toHead ? headRef.current : focusIndex < 0 ? null : rowRefs.current[focusIndex];
     if (!at) return;
-    at.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    bringTo(at);
   }, [focusedEntity?.ts, focusIndex, toHead]);
 
   if (!r) return <Surface as="article" className="lk-page lk-power-page"><p className="lk-power-caption">No powers recorded.</p></Surface>;
@@ -551,7 +551,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
           leg && (drawnBanner?.sentence || drawnLens?.sentence) && <RegisterLines lines={[drawnBanner?.sentence, drawnLens?.sentence]} settlementName={s?.name} tier={s?.tier} />,
           ...standing,
           drawnStab?.sentence && <RegisterLines lines={[drawnStab.sentence]} settlementName={s?.name} tier={s?.tier} />,
-          (accountShown || governanceAccount?.conflict) && <TheAccount key="account" account={accountShown} conflict={governanceAccount.conflict || ''} />,
+          (accountShown || governanceAccount?.conflict) && <TheAccount key="account" account={accountShown} conflict={(governanceAccount.conflict && writtenFor(r, 'recentConflict')) || governanceAccount.conflict || ''} />,
         ]} />
       </div>
       <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} />
@@ -573,3 +573,4 @@ import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/P
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { statusCase } from '../../../domain/display/labelCase.js'; import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
+import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

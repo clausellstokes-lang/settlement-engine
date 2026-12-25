@@ -30,7 +30,7 @@ export function lineAfter(landed, get, saveId, act, said = {}) {
  * @param {import('../components/changeLog/createdLines.js').Source} from @param {any} [settlement] as it was saved @param {string} [name] the sample's, or the maker's @returns {void}
  */
 export function createdAfter(get, saveId, from, settlement, name) {
-  tellWriter(get, { do: 'created', saveId: String(saveId), from, settlement: settlement && { _config: settlement._config }, name, at: new Date().toISOString() });
+  tellWriter(get, { do: 'created', saveId: String(saveId), from, settlement: settlement && { _config: settlement._config, _seed: settlement._seed }, name, at: new Date().toISOString() });
 }
 /** The presses of the eyes and of the sharing page, one after another. */
 let quick = Promise.resolve();

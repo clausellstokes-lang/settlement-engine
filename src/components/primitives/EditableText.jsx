@@ -32,7 +32,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
 const COLORS = Object.freeze({
-  inkDeep:    '#1c1409',
+  inkDeep:    '#1b1408',
   muted:      '#9c8068',
   border:     '#d2bd96',
   edited:     '#5a2a8a',

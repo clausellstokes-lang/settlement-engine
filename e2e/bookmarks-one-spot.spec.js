@@ -8,13 +8,14 @@
  *     holds a depth past the page's end at its end).
  * (2) ON A SHORT WINDOW the box sits just high enough to fit whole between the header's foot (and the foot of any dark bar pinned
  *     under it) and the footer strip's top, rising to the same place; where even that does not fit, its
- *     own list scrolls inside it, its actions stay whole, and the page gains no second scroll bar. Every control of the box is the
+ *     own list scrolls inside it (in a window as low as 360 px the box gives up its spare room for that), its actions stay whole, and the page gains no second scroll bar. Every control of the box is the
  *     topmost element at its own centre.
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`), as
  * e2e/dossier-bookmarks-box.spec.js reaches both faces; what that file proves of the box (outside the sheet, the sheet's width open
  * and hidden, the side, the fade at the page's foot, no line between box and sheet) is proved there, unchanged.
  */
 import { test, expect } from '@playwright/test';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MOCK_FREE_AUTH = {
   user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
@@ -23,8 +24,8 @@ const MOCK_FREE_AUTH = {
 };
 const DEPTHS = [0, 60, 120, 240, 520, 1400];
 /** Where the box stands at a depth: up with the page from its place at rest, to 48 px under the header's foot (or a pinned bar's), and no further. */
-const STAY = 48;
-const spotAt = (rest, m) => Math.max(Math.min(rest.top, m.ceiling + STAY), rest.top - m.y);
+// RE-AIMED (2026-12-25): the 48 px are 3rem, and the dossier's rem grows with a window over 1440 px (src/styles/dossierFrame.css), so each reading brings its own
+const spotAt = (rest, m) => Math.max(Math.min(rest.top, m.ceiling + m.stay), rest.top - m.y);
 
 /** A made draft on Create, the box standing; `toSaved` then saves it and opens its saved page. */
 async function madeDraft(page) {
@@ -38,7 +39,7 @@ async function madeDraft(page) {
 }
 async function toSaved(page) {
   await page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
   expect(id).toBeTruthy();
   await page.goto(`/settlements/${encodeURIComponent(id)}`);
@@ -104,7 +105,7 @@ function read() {
     // its middle (DOSSIER GROUND 9, unit C3 (iii))
     boxRule: s.bottom - (parseFloat(getComputedStyle(aside.querySelector('summary')).borderBottomWidth) || 0) / 2,
     searchRule: (() => { const i = document.querySelector('[role="search"] input'); return i ? i.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(i).borderBottomWidth) || 0) / 2 : null; })(),
-    ceiling, floor, buried,
+    ceiling, floor, buried, stay: 3 * parseFloat(getComputedStyle(document.documentElement).fontSize),
     scrolls: scroller.scrollHeight > scroller.clientHeight + 1, hasList: !!list,
     actionsBottom: actions ? actions.getBoundingClientRect().bottom : null,
     spills: aside.scrollHeight > aside.clientHeight + 1, sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth,

@@ -3,7 +3,7 @@
  * stress type (siege, occupation, famine, insurgency, wartime, …): reweighting
  * existing factions and injecting the crisis-specific ones.
  */
-import { bornNameOf, oldNamesOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
+import { basePowerNameAtBirth, bornNameOf, oldNamesOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { random as _rng } from '../../kernel/rngContext.js';
 import { getInstFlags } from '../helpers.js';
 import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js'; // F1
@@ -11,6 +11,7 @@ import { FACTION_DESCRIPTORS, FACTION_DESCRIPTORS_EXTRA, FACTION_NAME_SIBLINGS }
 import { noteDeclared } from '../../domain/facts/drawDeclared.js'; // CENSUS-1f
 import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js'; // WIRING-W0 (R-W7 e)
 import { nameBlocs, namesBlocsAnew } from '../../domain/seat/blocRows.js';
+import { powerOfRow } from '../../domain/seat/majorPowers.js';
 import { isCriminalOrThievesPower } from '../../domain/crimeSignal.js'; // TAIL-CLOSE-SRC-4
 
 /** A roster name compared loosely: case and a leading article set aside. */
@@ -52,6 +53,11 @@ const pushPoolNamed = (factions, category, power, desc, extra = {}) => {
   const faction = firstUnusedPoolName(factions, category);
   if (faction !== null) factions.push({ faction, power, desc, category, ...extra });
 };
+
+/** Are these the criminals, by the crime home's reader (TAIL-CLOSE-SRC-4) or by their kind on the grid? @param {{ faction: string }} row */
+const areCriminals = (row) => isCriminalOrThievesPower(row) || powerOfRow({ faction: basePowerNameAtBirth(row.faction) }) === 'crime';
+/** The trade a power speaks for, by its kind and never by a "guild" in its name: the merchants', the artisans', or none. @param {{ faction: string }} row @returns {'merchants' | 'artisans' | null} */
+const tradeOf = (row) => { const power = powerOfRow({ faction: basePowerNameAtBirth(row.faction) }); return power === 'merchants' || power === 'artisans' ? power : null; };
 
 /** The migration arms' damp on the governing faction's power (exodus and influx: one dial; RUNG2-F13 f7127dd20, ODQ §934.105). */
 const MIGRATION_GOVERNING_DAMP = 0.85;
@@ -279,7 +285,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                   " The institution's charitable work among new arrivals has dramatically expanded its community standing.")),
                 (bornNameOf(he.faction).toLowerCase().includes('craft') || bornNameOf(he.faction).toLowerCase().includes('guild')) &&
                   ((he.power = Math.round(he.power * 0.85)),
-                  (he.desc =
+                  tradeOf(he) === 'artisans' && (he.desc = // the chapters are the crafts' own: neither the merchants nor the criminals hold any
                     (he.desc || '') +
                     ' The arrival of skilled workers outside guild structures is an existential concern being discussed at every chapter meeting.')));
             }))
@@ -323,7 +329,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             (bornNameOf(he.faction).toLowerCase().includes('merchant') || bornNameOf(he.faction).toLowerCase().includes('guild')) &&
               (ye
                 ? ((he.power = Math.round(he.power * 1.2)),
-                  (he.desc =
+                  !areCriminals(he) && (he.desc = // a trade's trouble, and theirs is none
                     (he.desc || '') +
                     ' War contracts have made the well-connected wealthy. The power is divided between those profiting and those whose trade routes are severed.'))
                 : ((he.power = Math.round(he.power * 0.8)),
@@ -331,7 +337,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                     (he.desc || '') +
                     // TAIL-POWERS-B-4 (the chair's P31 (6), vetoable by the owner): 'guild' matches the Thieves' Guild, whose crisis
                     // stake is a gain; a criminal power is not said to lobby for compensation: it takes its twin, true of it
-                    (isCriminalOrThievesPower(he) // the crime home's reader (TAIL-CLOSE-SRC-4)
+                    (areCriminals(he)
                       ? ' Shortage and requisition have pushed trade into the black market, where they take their cut.'
                       : ' Trade disruption and requisition are hurting the bottom line. The power is lobbying for compensation and receiving promises.')))),
             (bornNameOf(he.faction).toLowerCase().includes('religious') || governmentMatchName(he.faction).toLowerCase().includes('church')) &&
@@ -435,7 +441,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                   ` Fully deployed for containment. ${force.members[0].toUpperCase()}${force.members.slice(1)} are being asked to do things that will complicate their relationship with the civilian population.`)),
               (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&
                 ((N.power = Math.round(N.power * 0.85)),
-                (N.desc =
+                tradeOf(N) && (N.desc = // the criminals' born name holds "guild": the figure moves by it, the sentence is the trades' alone
                   (N.desc || '') +
                   ' The revolt has disrupted labour supply and market operations. The power is divided between those demanding immediate suppression and those quietly calculating whether a negotiated settlement might be cheaper.')),
               (bornNameOf(N.faction).toLowerCase().includes('religious') || governmentMatchName(N.faction).toLowerCase().includes('church')) &&

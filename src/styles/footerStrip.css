@@ -1,0 +1,22 @@
+/* THE RIBBON'S HEAD IS ONE ON EVERY PAGE (the owner, 2026-12-25, on the home page's: it "is different from those of other pages. it
+   should not be"). A page that stands on its paper draws the ribbon's torn head by its own outline (siteWash.css, THE FOOTER'S STRIP
+   FADES AT ITS HEAD); a page with no paper of its own, the home page first, draws the same head by this rule, over the line across the
+   ribbon. Its mask is generated beside it, never typed. App.jsx marks such a page's footer `page-strip`. Loaded with the shell's
+   lazy floating cluster (FloatingAffordances.jsx), so it adds nothing to the render-blocking sheet. */
+@import './footerStripMask.css';
+
+.page-strip::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: calc(var(--wash-strip-dt) + 1px);
+  pointer-events: none;
+  background: var(--dark-strip-ground);
+  -webkit-mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+  mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+}
+@media print {
+  .page-strip::before { content: none; }
+}

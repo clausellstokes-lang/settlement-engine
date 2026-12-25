@@ -122,7 +122,7 @@ export function reasonSentence(reason, ctx) {
     }
     case 'excluded-by': return `Cannot stand beside ${joinWords(aToZ(reason.institutions.map((n) => inst(n, ctx.record))), 'or')}.`;
     case 'group-seat-held': return `${ctx.townName} has ${inst(reason.holder, ctx.record)} instead.`;
-    case 'magic-absent': return 'Magic does not work in this world.';
+    case 'magic-absent': return 'There is no magic here.';
     case 'sea-needed': return 'Needs the sea.';
     case 'theme': return `Outside ${ctx.townName}’s themes.`;
     case 'never-offered':

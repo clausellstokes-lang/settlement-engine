@@ -7,7 +7,7 @@
  * What a visitor is promised, held on the page as it renders, in its three states (no answer from the server,
  * as the local build and the undeployed site; an answer with no chair held; a fixture of three chairs held):
  *   (a) the page's root is the grammar's, with the Hall's own hook (`.sg.sg-hall`: the Hall takes no wash, so
- *       its one reading sheet is flat paper of its own), holding one reading sheet;
+ *       its one sheet is flat paper of its own), holding one sheet;
  *   (b) its head is the grammar's head: the house seal, the kicker it prints today, the title (its deck went in PLAIN REST 1);
  *   (c) every word of the page's own stands in a device of the grammar (the head, prose, a section's heading,
  *       the ruled list and its group head, the action row), and no element of the page's own carries a style
@@ -116,13 +116,13 @@ describe.each([
   ['an empty answer', []],
   ['three chairs held (the fixture)', HELD_THREE],
 ])('the Founders\' Hall in the grammar: %s', (_label, answer) => {
-  test('(a) the root is the grammar\'s with the Hall\'s hook, with one reading sheet', async () => {
+  test('(a) the root is the grammar\'s with the Hall\'s hook, with one sheet', async () => {
     const { container } = await renderHall(answer);
     const root = container.firstElementChild;
     expect(root.className).toBe('sg sg-hall');
     const sheets = root.querySelectorAll('.sg-sheet');
     expect(sheets.length).toBe(1);
-    expect(sheets[0].classList.contains('sg-sheet--reading')).toBe(true);
+    expect(sheets[0].className.split(/\s+/).filter((c) => c.startsWith('sg-sheet'))).toEqual(['sg-sheet']); // one paper for every page (the owner, 2026-12-25)
   });
 
   test('(b) the head is the grammar\'s: the seal and the title (the kicker gone: the strict pass, unit H, row 56)', async () => {

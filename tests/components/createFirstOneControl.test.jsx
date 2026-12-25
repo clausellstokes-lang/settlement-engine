@@ -4,7 +4,7 @@
  * 2026-12-09: "we are replacing the two options of basic and advance to one option since we now have a toggle option
  * on the actual page").
  *
- * (i)   A member's first screen holds exactly one control in the place of the old mode picker, "Designer mode", and
+ * (i)   A member's first screen holds exactly one control in the place of the old mode picker, "Builder mode", and
  *       no button named "Basic" or "Advanced" (and no word of the screen names either; the owner's words, 2026-12-09). A visitor's first screen holds none (who sees it is as before).
  * (ii)  Pressing it makes exactly what the old "Basic" button made: the same store, the same form (its switch on
  *       Basic), and for one fixed set of choices the same request to the engine, free and paid.
@@ -128,10 +128,10 @@ function controlNames(root) {
 }
 
 /** The form as a reader meets it: its controls, the switch's chosen mode, the intro's words, the panel's sections. */
-/** The form's mode switch: the group the visible words "Designer mode" name (generate/ChangeModeBar.jsx, SITE-PAGE CREATE I). */
+/** The form's mode switch: the group the visible words "Builder mode" name (generate/ChangeModeBar.jsx, SITE-PAGE CREATE I). */
 function modeSwitch(container) {
   return [...container.querySelectorAll('[role="group"][aria-labelledby]')]
-    .find((g) => container.querySelector(`[id="${g.getAttribute('aria-labelledby')}"]`)?.textContent.trim() === 'Designer mode') ?? null;
+    .find((g) => container.querySelector(`[id="${g.getAttribute('aria-labelledby')}"]`)?.textContent.trim() === 'Builder mode') ?? null;
 }
 
 function form(container) {
@@ -165,26 +165,26 @@ afterEach(() => { cleanup(); });
 
 describe('(i) a member\'s first screen holds one control in the old picker\'s place', () => {
   for (const [tier, who] of TIERS) {
-    test(`${who}: "Designer mode" stands alone between "Forge a town" and the sample towns; no "Basic", no "Advanced"`, () => {
+    test(`${who}: "Builder mode" stands alone between "Forge a town" and the sample towns; no "Basic", no "Advanced"`, () => {
       S.api = makeStore(tier);
       const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
       const names = controlNames(container);
       const forge = names.indexOf('Forge a town');
-      const firstVisit = names.findIndex((n) => n.startsWith('Forge your own '));
+      const firstVisit = names.findIndex((n) => n.startsWith('Visit '));
       expect(forge, 'the hero\'s action is drawn').toBeGreaterThan(-1);
       expect(firstVisit, 'the sample towns are drawn').toBeGreaterThan(forge);
-      expect(names.slice(forge + 1, firstVisit)).toEqual(['Designer mode']);
+      expect(names.slice(forge + 1, firstVisit)).toEqual(['Builder mode']);
       // THE SAME LEVEL (the owner's order of 2026-12-16, CURES LOOK B 1 unit (26)): the two stand on one row, side by
       // side, with no rule drawn between them.
       const forgeBtn = button(container, 'Forge a town');
       const row = forgeBtn.parentElement;
-      expect(button(container, 'Designer mode').parentElement, 'the two buttons share one row').toBe(row);
+      expect(button(container, 'Builder mode').parentElement, 'the two buttons share one row').toBe(row);
       expect(row.style.display, 'the row is a row').toBe('flex');
       expect(container.querySelector('section[aria-label="Forge a settlement"] hr'), 'no rule between them').toBeNull();
       for (const old of ['Basic', 'Advanced']) {
         expect([...container.querySelectorAll('button')].some((b) => (b.getAttribute('aria-label') || b.textContent).trim().startsWith(old)), `a button named "${old}"`).toBe(false);
       }
-      const ctl = button(container, 'Designer mode');
+      const ctl = button(container, 'Builder mode');
       expect(ctl.classList.contains('sf-btn'), 'the product\'s Button').toBe(true);
       const plain = render(<Button variant="secondary">x</Button>).container.querySelector('button');
       expect(ctl.style.getPropertyValue('--sf-btn-bg').trim(), 'the plain face, not the gold')
@@ -203,14 +203,14 @@ describe('(i) a member\'s first screen holds one control in the old picker\'s pl
     });
   }
 
-  test('a visitor: no "Designer mode" (who sees the control is as before)', () => {
+  test('a visitor: no "Builder mode" (who sees the control is as before)', () => {
     S.api = makeStore('anon');
     S.api.setState((s) => { s.auth.user = null; s.auth.displayName = undefined; });
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
     // RE-AIMED (CURES AFTER 7): signed out, the first screen's one gold button is "Forge a settlement" (CURES LOOK 1 unit (27),
     // accepted: no size and no "Forge a town" for a visitor); was 'Forge a town'.
     expect(controlNames(container)).toContain('Forge a settlement');
-    expect(button(container, 'Designer mode')).toBeUndefined();
+    expect(button(container, 'Builder mode')).toBeUndefined();
   });
 });
 
@@ -220,7 +220,7 @@ describe('(ii) the press makes what "Basic" made: the store, the form, the reque
       S.api = makeStore(tier);
       const before = data(S.api.getState());
       const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
-      const name = BASE ? 'Basic' : 'Designer mode';
+      const name = BASE ? 'Basic' : 'Builder mode';
       const ctl = button(container, name);
       expect(ctl, `the first screen draws "${name}"`).toBeTruthy();
       fireEvent.click(ctl);
@@ -247,7 +247,7 @@ describe('(iii) the form\'s "Advanced" makes what the first screen\'s "Advanced"
       if (BASE) {
         fireEvent.click(button(container, 'Advanced'));
       } else {
-        fireEvent.click(button(container, 'Designer mode'));
+        fireEvent.click(button(container, 'Builder mode'));
         const sw = modeSwitch(container);
         const adv = [...sw.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Advanced');
         fireEvent.click(adv);

@@ -6,6 +6,8 @@
    The forms are the look's History sample's (samples/look/look-history.css).
    ───────────────────────────────────────────────────────────────────────────── */
 
+/* The years stand in a column as wide as the founding's labels, so the page's words begin on one line. */
+.lk-history-page { --lk-key: var(--lk-label); }
 .lk-history-page .lk-history-empty { font-size: var(--lk-t4); line-height: 1.5; font-style: italic; color: var(--_ink-body); margin: 0.4rem 0; }
 
 /* The head's quoted character: a reading line, not a detail line. */

@@ -8,7 +8,8 @@
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`), at 1,440 by 900.
  * RE-AIMED BY POP-UPS 2 (the owner's words of 19:43 UTC on 2026-12-20; the chair's M-ACT (1), "Change settings" its addition): the
  * line, "Forge again" and "Start over" leave a made town's Actions, from either road, and nothing stands in their place. The way back
- * with the settings kept is the site bar's Forge (M-ACT (3)): asked first, then the form, opened again, keeps its settings.
+ * with the settings kept is the site bar's Forge (M-ACT (3)): asked first, then the form, opened again, keeps its settings. Since 2026-12-25 the question is "Leave without saving?", its one
+ * answer "Discard" (generate/LeaveQuestion.jsx).
  */
 import { test, expect } from '@playwright/test';
 
@@ -30,10 +31,10 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
 
   test('a draft made from the form: no "Change settings", no "Forge again", no "Start over"; the site bar\'s Forge, confirmed, keeps the settings', async ({ page }) => {
     await page.goto('/create');
-    // RE-AIMED (CURES BROWSER 3): Create's first screen draws no "Basic" now; its one way to the form is "Designer mode", which opens
+    // RE-AIMED (CURES BROWSER 3): Create's first screen draws no "Basic" now; its one way to the form is "Builder mode", which opens
     // the form in Basic, the old "Basic" button's act (SITE-PAGE CREATE FIRST 6, unit 1; WizardEmptyState.jsx), as
     // e2e/create-search-held.spec.js was re-aimed
-    await page.getByRole('button', { name: 'Designer mode', exact: true }).click();
+    await page.getByRole('button', { name: 'Builder mode', exact: true }).click();
     // THE SETTINGS: an archetype, a size, a name
     await page.getByRole('button', { name: 'Mining colony', exact: true }).click();
     // RE-AIMED (2026-12-22, FORM 1; the owner's "not dropdowns but selections"): the size is a pressed choice of its group
@@ -53,11 +54,11 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
     // THE WAY BACK (M-ACT (3)): the site bar's Forge asks first (an unsaved draft of a signed-in maker); confirmed, the draft is
     // gone, and the form, opened again, stands with its settings kept
     await page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Forge', exact: true }).filter({ visible: true }).first().click();
-    await expect(page.locator('[data-question]').getByText('Leave this draft?')).toBeVisible();
+    await expect(page.locator('[data-question]').getByText('Leave without saving?')).toBeVisible();
     await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft')).toHaveCount(1);
-    await page.getByRole('button', { name: 'Discard draft' }).click();
+    await page.getByRole('button', { name: 'Discard', exact: true }).click();
     await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(0, { timeout: 15_000 });
-    await page.getByRole('button', { name: 'Designer mode', exact: true }).click();
+    await page.getByRole('button', { name: 'Builder mode', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Mining colony', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(size).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('textbox', { name: /^Name$/ })).toHaveValue('Hollowmere');

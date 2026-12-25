@@ -91,9 +91,8 @@ export default function TermsPage({ scrollToId = null } = {}) {
           projects.
         </LegalP>
         <LegalP>
-          On your <LegalLink href="/account">Account page</LegalLink>, under “Data and privacy”, you can export
-          your saved work as one file, and import such a file within your plan’s limits. There you can also
-          delete your saved work.
+          You can delete your saved work, in your Library or on your{' '}
+          <LegalLink href="/account">Account page</LegalLink> under “Data and privacy”.
         </LegalP>
       </LegalSection>
 
@@ -113,7 +112,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="What is not allowed" id="terms-use">
+      <LegalSection heading="What is not allowed" short="Not allowed" id="terms-use">
         <LegalP>
           You may not:
         </LegalP>
@@ -237,7 +236,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Our liability and your rights" id="terms-liability">
+      <LegalSection heading="Our liability and your rights" short="Liability and rights" id="terms-liability">
         <LegalP>
           SettlementForge is an independently run project, provided on a best-effort basis. The service is
           provided as is, without warranties of any kind.

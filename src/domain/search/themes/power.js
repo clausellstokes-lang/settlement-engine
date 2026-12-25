@@ -230,7 +230,7 @@ export const THEMES = Object.freeze([
   row('pestilence|infected', 'Disease outbreak|Disease|Quarantine|Healing capacity|City hospitals|Healer|Small hospital|Fever and illness|Apothecary', 'plague|sick|fever|healers|masks'),
   row('plague doctors|sealed gates|sealed city|infected quarter|isolation ward', 'Quarantine|Disease outbreak|Gate control|Town gates|Curfew enforcement|Major hospital|Fever and illness|Medicines and compounds', 'sealed|masks|infected|barred|bells'),
   row('mass grave|many deaths|death toll|gravedigger|gravediggers|too many dead', 'Burial grounds and charnel house|Outer cemeteries|Register of the dead|Burial|Graveyard|Burial of the poor|Lifting and ossuary|Disease outbreak|Funeral procession', 'graves|dead|carts|mourning|bones'),
-  row('disasters|devastation|calamitous', 'The Great Calamity|Great Flood|Great Fire|Great Quake|Great Storm|Where harm falls|Survive a crisis', 'disaster|flood|fire|rubble|survivors'),
+  row('disasters|devastation|calamitous', 'The Great Calamity|Where harm falls|Survive a crisis', 'disaster|flood|fire|rubble|survivors'),
   row('crisis|crises|emergency|emergencies|trouble|troubled|in trouble|crisis management', 'Survive a crisis|Critical|Severity|Famine|Under siege|Disease outbreak|Wartime|Strained', 'crisis|danger|worried|urgent|failing'),
   row('doomed|desperation|grim|no future|dire|no hope', 'Desperate|Not viable|Critical|Collapsed|Famine|Besieged holdout|Struggling', 'doomed|grim|despair|dying|bleak'),
   row('resilient|resilience|survivor|survivors|survival|endure|enduring|hardy', 'Survive a crisis|Recovery and boom|Viable|Besieged holdout|Stable', 'survivors|hardy|stubborn|tough|endure'),

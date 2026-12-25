@@ -18,7 +18,7 @@
 .sg .cx-back { margin: 0 0 var(--space-5); }
 
 /* ---- B. THE SEARCH FIELD: device 8's edge and size, placeholder in ink-secondary ---- */
-.sg .cx-search { display: block; width: 100%; max-width: 34.5rem; min-height: 44px; margin: 0;
+.sg .cx-search { display: block; width: 100%; min-height: 44px; margin: 0;
   padding: var(--space-2) var(--space-3);
   font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong);
   background: var(--sem-page-bg); border: 1px solid var(--oc-btn-border); border-radius: 0; }
@@ -26,8 +26,10 @@
 .sg .cx-hubsearch { margin: 0 0 var(--space-6); }
 /* A field's label stands above it and stays while the reader types (T-49 point 3 (g)). */
 .sg .cx-field-label { display: block; margin: 0 0 var(--space-2); }
+/* THE LAW OF SPACE (siteGrammar.css; the owner, 2026-12-25): the field, a note, a roll and an entry's text run the paper's full
+   length, in one column; no rule of this sheet caps a line, and an entry's words grow with the paper as the page's do. */
 /* the field with its clear control and (on the front page) its drop list */
-.sg .cx-field { position: relative; max-width: 34.5rem; }
+.sg .cx-field { position: relative; }
 .sg .cx-field .cx-search:not(:placeholder-shown) { padding-right: var(--space-9); } /* the room for the clear control is taken only while it is drawn */
 .sg .cx-search:placeholder-shown { text-overflow: ellipsis; } /* temporary text that does not fit ends in an ellipsis, never a hard cut */
 .sg .cx-clear { position: absolute; top: 0; right: var(--space-1); height: 44px; display: flex; align-items: center; }
@@ -61,7 +63,8 @@
 .sg .cx-hub-groups > section { grid-column: span 4; }
 .sg .cx-hub-groups > section.cx-half { grid-column: span 2; }
 .sg .cx-hub-groups > section.cx-half .cx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.sg .cx-hub-groups .cx-nohead { padding-top: calc(14px * 1.3 + var(--space-3)); }
+/* level with the group beside it, whose head stands over its tiles; with no group beside it, no room for a head */
+.sg .cx-hub-groups > .cx-half + .cx-nohead { padding-top: calc(14px * 1.3 + var(--space-3)); }
 /* a half-row group of ONE tile takes one column, so no empty column stands between it and the next group (CURES AFTER 16,
    item (32): with the Operations tile hidden, "How it works" holds "Living world" alone) */
 @media (min-width: 901px) {
@@ -75,8 +78,8 @@
   .sg .cx-hub-groups > section.cx-half:has(.cx-tiles > li:only-child) { grid-column: span 1; order: 1; }
   .sg .cx-hub-groups > section.cx-half:has(.cx-tiles > li:only-child) .cx-tiles { grid-template-columns: minmax(0, 1fr); }
   .sg .cx-tiles, .sg .cx-hub-groups > section.cx-half .cx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
-  .sg .cx-hub-groups .cx-nohead { padding-top: 0; }
-  .sg .cx-hub-groups .cx-nohead:has(.cx-tiles > li:only-child) { padding-top: calc(14px * 1.3 + var(--space-3)); }
+  .sg .cx-hub-groups > .cx-half + .cx-nohead { padding-top: 0; }
+  .sg .cx-hub-groups > .cx-half + .cx-nohead:has(.cx-tiles > li:only-child) { padding-top: calc(14px * 1.3 + var(--space-3)); }
 }
 @media (max-width: 600px) {
   .sg .cx-group { font-size: 14px; } /* the floor of writing (the roadmap's item 5): 14 px at every width */
@@ -85,23 +88,19 @@
 }
 
 /* ---- the front page's tail ---- */
-.sg .cx-hub .sg-head { max-width: none; margin-bottom: var(--space-5); }
+.sg .cx-hub .sg-head { margin-bottom: var(--space-5); }
 @media (min-width: 901px) { .sg .cx-hub .cx-hub-groups { row-gap: var(--space-5); } .sg .cx-hub .cx-tiles { row-gap: var(--space-4); } }
 
 /* ---- C. THE FOLDED ROLL (the sample's rule C): a section's entries as rows of a ruled roll, each row
    folding the entry's own text; the index by class above. Built by `compendium/CompendiumRoll.jsx`.
-   The row carries one fact (the size) under the roll's head; the index carries each class's count.
+   The row carries one fact (the size) under the roll's head, in a column of its own on a wide paper; the index carries each class's count.
    THE FOLD'S MARK (TOWN FIT 4, unit F; the site's rule for folds): the kit's pair (organicDevices.css,
    .lk-secfold__summary::after), up while folded and down while open, at the right end of the row's head in a slot of
    one width, so a roll's facts stand in one column under its head word; the browser's own marker is not drawn. ---- */
 .sg .cx-lead { margin: 0 0 var(--space-6); }
 .sg .cx-lead p { margin: 0 0 var(--space-2); }
-.sg .cx-ix { display: inline-flex; align-items: center; min-height: 32px; }
-.sg .cx-count { font-family: 'Nunito', system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; color: var(--oc-ink-secondary); margin-left: 0.4em; }
-.sg .cx-roll { list-style: none; margin: 0 0 var(--space-7); padding: 0; max-width: 44rem; }
+.sg .cx-roll { list-style: none; margin: 0 0 var(--space-7); padding: 0; }
 .sg .cx-roll > li { border-bottom: 1px solid var(--oc-ink-hairline); scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
-.sg .cx-body, .sg .cx-body p, .sg section:has(> .cx-roll) > p { text-wrap: pretty; } /* no word alone on a text's last line */
-.sg .cx-facts dd { text-wrap: balance; } /* nor on a run of names, too short for the line above to help */
 .sg .cx-roll > li:first-child { border-top: 1px solid var(--oc-ink-hairline); }
 .sg .cx-roll > li.cx-rollhead { border-top: 0; text-align: right; padding: 0 0 var(--space-1); padding-right: 1.5rem; color: var(--oc-ink-secondary); }
 .sg .cx-fold > summary { display: flex; align-items: baseline; list-style: none; cursor: pointer; padding: var(--space-2) 0; min-height: 44px; color: var(--oc-ink-strong); }
@@ -109,40 +108,45 @@
 .sg .cx-fold > summary::after { content: '▴'; flex: 0 0 1.5rem; margin-left: auto; text-align: right; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
 .sg .cx-fold[open] > summary::after { content: '▾'; }
 .sg .cx-row { display: flex; flex: 1 1 auto; min-width: 0; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
-.sg .cx-fact { flex-shrink: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-body); }
-.sg .cx-name { font-family: 'Lora', Georgia, serif; font-size: 16px; font-weight: 700; color: var(--oc-ink-deepest); }
+.sg .cx-fact { flex-shrink: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 1em; color: var(--oc-ink-body); }
+/* On a wide paper the fact stands in a column of its own beside the names, its head word over it: at the paper's far end it would
+   stand 700 px and more from the name it belongs to. The longest name fills 19 em of the 22. */
+@media (min-width: 901px) {
+  .sg .cx-row { display: grid; grid-template-columns: 22em minmax(0, 1fr); }
+  .sg .cx-roll > li.cx-rollhead { text-align: left; padding-left: calc(22em + var(--space-4)); }
+}
+.sg .cx-name { font-family: 'Lora', Georgia, serif; font-size: 1em; font-weight: 700; color: var(--oc-ink-deepest); }
 .sg .cx-core { margin-left: 0.6em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; color: var(--oc-ink-secondary); }
 .sg .cx-body { padding: 0 0 var(--space-4); }
-.sg .cx-body p { margin: 0 0 var(--space-2); font-size: 16px; }
+.sg .cx-body p { margin: 0 0 var(--space-2); font-size: 1em; }
 /* a row of options: 30 px between options side by side, the smallest gap at which no two neighbours' blots share a pixel with
    any option chosen and the pointer on its neighbour; 18 px between wrapped lines, the smallest at which no pixel is shared
    above and below (CURES AFTER 15, unit (5b), measured on the built site; the chair's ruling of 11:49 UTC on 2026-12-19) */
 .sg .cx-filters { display: flex; flex-wrap: wrap; gap: 18px 30px; margin: 0 0 var(--space-4); }
-/* a row of seven options (the Institutions page's sizes, the Powers page's categories) cannot hold one line at 1440 once every letter
-   stands on the ink (CURES AFTER 16, unit (5c); the chair's words of 12:15, 12:32 and 13:02 UTC on 2026-12-19: the letters win): it
-   wraps evenly, four options above three, no option alone on a line. 340 px holds four of either row and not five (measured on the
-   built site: four need 322.9 and 325.5 px, five 397.1 and 404.6); at 390 the row is 350 px and wraps the same. */
-.sg .cx-filters:has(> :nth-child(7):last-child) { max-width: 340px; }
-/* AN ENTRY WITH ITS TEXT BESIDE IT (second pass, rows 1248 and 1296): every roll but the institutions' prints as Size and region's
-   lists do, by the same measures (device 6, `.sg-fields`): the name in the label's voice and column, the text in the other; the name
-   above the text on a phone. Nothing to press. */
-.sg .cx-pair { display: grid; grid-template-columns: 11rem 1fr; column-gap: var(--space-6); padding: var(--space-3) 0; }
-.sg .cx-pair .cx-name { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--oc-rubric); }
-.sg .cx-pair .cx-body { padding: 0; font-size: 16px; color: var(--oc-ink-body); }
+/* a row of seven options (the Institutions page's sizes) is 572 px long: it holds one line on the paper from a tablet up. On a
+   narrower one it wraps evenly, four options above three, no option alone on a line: 340 px holds four of them and not five
+   (measured on the built site: four need 322.9 px, five 397.1). */
+@media (max-width: 767px) { .sg .cx-filters:has(> :nth-child(7):last-child) { max-width: 340px; } }
+/* AN ENTRY: ITS NAME ABOVE ITS TEXT, the text over the paper's full length, at every width (the owner's law of space, 2026-12-25; it stood
+   beside its text in a column of its own). The name keeps the label's voice and grows in step with the text, never under 14 px.
+   Nothing to press. */
+.sg .cx-pair { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); padding: var(--space-3) 0; }
+.sg .cx-pair .cx-name, .sg .sg-fields.cx-side dt { font-family: 'Nunito', system-ui, sans-serif; font-size: calc(0.875 * var(--sg-text)); letter-spacing: 0.04em; text-transform: uppercase; color: var(--oc-rubric); }
+.sg .cx-pair .cx-body { padding: 0; font-size: 1em; color: var(--oc-ink-body); }
 .sg .cx-pair .cx-body > p:last-child { margin-bottom: 0; }
-@media (max-width: 600px) { .sg .cx-pair { grid-template-columns: 1fr; row-gap: var(--space-1); } }
 /* The A to Z in two columns, as an index in a book (row 1263); one on a phone. A name does not break across the columns. */
 @media (min-width: 901px) {
-  .sg .cx-roll--index { max-width: none; columns: 2; column-gap: var(--space-7); }
+  .sg .cx-roll--index { columns: 2; column-gap: var(--space-7); }
   .sg .cx-roll--index > li { break-inside: avoid; }
 }
 .sg .cx-plain { display: block; padding: var(--space-2) 0; }
 .sg .cx-anchor { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 .sg .cx-facts { margin: 0; }
-.sg .cx-facts > div { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: var(--space-4); padding: 2px 0; }
+/* the label and its value's first line stand on one baseline: the value grows with the paper, the label keeps its 14 px */
+.sg .cx-facts > div { display: grid; grid-template-columns: 9.5rem 1fr; align-items: baseline; column-gap: var(--space-4); padding: 2px 0; }
 .sg .cx-facts dt { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-  color: var(--oc-rubric); padding-top: 0.15em; }
-.sg .cx-facts dd { margin: 0; font-size: 16px; color: var(--oc-ink-body); }
+  color: var(--oc-rubric); }
+.sg .cx-facts dd { margin: 0; font-size: 1em; color: var(--oc-ink-body); }
 @media (max-width: 600px) {
   .sg .cx-facts > div { grid-template-columns: 1fr; }
   .sg .cx-facts dt { font-size: 14px; } /* the floor of writing: 14 px at every width */
@@ -152,7 +156,7 @@
    label, in the label's own column; the page's notes and headings; each tier row a landing clear of the header ---- */
 .sg .cx-pop { display: block; margin-top: 2px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400;
   letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary); font-variant-numeric: tabular-nums lining-nums; }
-.sg .cx-note { margin: 0 0 var(--space-4); max-width: 34.5rem; }
+.sg .cx-note { margin: 0 0 var(--space-4); }
 /* A roll of names with no text of their own (the cultural traditions): three columns on a desk, two on a phone. */
 .sg .cx-roll.cx-names { columns: 3; column-gap: var(--space-5); }
 .sg .cx-roll.cx-names > li { break-inside: avoid; }
@@ -162,10 +166,10 @@
 /* the same room above every heading, also one that follows a closing line (row 1368) */
 .sg [data-compendium-filter-root] h2 { margin-top: var(--space-7); }
 .sg .sg-fields.cx-side > div { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
-/* at 390 each name stands above its text, in all four lists (row 1403) */
-@media (max-width: 600px) {
-  .sg .sg-fields.cx-side > div { grid-template-columns: 1fr; row-gap: var(--space-1); }
-}
+/* Size and region's four lists as every other roll: the name above its text (AN ENTRY, above) */
+.sg .sg-fields.cx-side > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
+.sg .sg-fields.cx-side dt { padding-top: 0; }
+.sg .sg-fields.cx-side dd { font-size: 1em; }
 
 /* the quiet word over what only belongs to the words typed: in the drop list and on a section's page */
 .sg .cx-related { margin: var(--space-5) 0 var(--space-2); }

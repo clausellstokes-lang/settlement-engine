@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
@@ -6,10 +6,15 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
-import { offeredPointsOf } from '../../domain/townEdit/pushedPowers.js';
-import SaveLine from './SaveLine.jsx';
+import { offeredPointsOf, withPowersNamed } from '../../domain/townEdit/pushedPowers.js';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import { moveShare } from './backsSliders.js';
-import { backsProjection } from './backsProjection.js'; import { measureSaved } from './pickedNames.js';
+import { toldWhole } from './toldWhole.js'; import { summary } from './changeSummary.js'; import { tellTogether } from './tellTogether.js';
+import WhatChanges from './WhatChanges.jsx';
+import { Told } from './AddingNames.jsx';
+import { useTeller } from './useTeller.js';
+import { foundKey, nameTold } from './nameTold.js';
+import { measureSaved } from './pickedNames.js';
 import { applyTownChange } from '../../domain/townEdit/door.js';
 import { getEditRecord } from '../../domain/userEdits.js';
 import { powerNameListed } from '../../domain/display/powerOwnName.js';
@@ -72,14 +77,22 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   // THE PROJECTION (TOWN SECOND 6, unit 5): what Save would change among the town's powers. While a slider has moved, from the working
   // town to the pure door's answer for the held split (nothing stored, nothing sent); after a step (As recorded), from the saved town to
   // the working town. Nothing before a change.
+  // WHAT FOLLOWS FROM IT (the owner's words of 2026-12-25): the same two settlements read as every page's column reads them (followsTold.js), the projection among
+  // the rest. It comes after the slider's own move is drawn, so that a drag is never kept waiting
+  const at = useDeferredValue(moved ? draft : null);
+  const waits = moved && at !== draft;
   const projected = useMemo(() => {
-    if (!town || !row) return null;
-    if (moved) {
-      const answer = applyTownChange({ ...row, settlement: town }, { kind: 'set-backs', house: name, split: offered.map((n, i) => [n, shown[i]]) });
-      return answer.ok ? backsProjection(town, answer.town.settlement) : null;
-    }
-    return count && base ? backsProjection(base, town) : null;
-  }, [town, row, moved, name, offered, shown, count, base]);
+    if (!town || !row || !base) return null;
+    const moves = at && at.at === town && read ? at.points : null;
+    const answer = moves ? applyTownChange({ ...row, settlement: town }, { kind: 'set-backs', house: name, split: read.listed.map((n, i) => [n, moves[i]]) }) : null;
+    if (answer ? !answer.ok : !count) return null;
+    const after = answer?.ok ? answer.town.settlement : town;
+    const laid = [...steps, ...(answer?.ok ? [answer] : [])];
+    return toldWhole(tellTogether(/** @type {any} */ (laid)), () => false, base, after, summary, { ofPowers: true });
+  }, [town, row, read, name, at, count, steps, base]);
+  const teller = useTeller();
+  const told = useTelling(town); // SAMPLE WORDS: a power is told in the words its own page prints
+  const explain = useCallback((/** @type {string} */ who) => nameTold(told && withPowersNamed(told, new Set([who.toLowerCase()])), foundKey({ group: 'Powers', name: who })), [told]);
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
@@ -148,23 +161,28 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   ], [asking, saving, saveOff, working, count, held, blocked, moved, shown]);
   const inRail = useHandRailActions(acts);
 
+  /** What a slider's row tells of its power: the mouse on it, the keyboard on its slider, a tap. @param {string} who */
+  const tellsOf = (who) => {
+    const { says } = teller;
+    return { onPointerEnter: (/** @type {any} */ e) => says.enter(e, who), onPointerLeave: (/** @type {any} */ e) => says.leave(e, who), onFocus: () => says.focus(who), onBlur: () => says.blur(who), onClick: () => says.press(who) };
+  };
   const heading = house ? nameMarkPrinted(houseNameShownIn(house, town)) : name;
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={`${W.editing} ${heading}`} data-town-page="backs">
       <div className="ek-page__top">
         {!blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} lead={W.savePlaceSliders} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (
-        <div className="tp-body">
+        <div className="tp-body tp-body--names">
           <div className="tp-list">
             <section id="tp-backs-powers" data-lk-mark="Backs" className="tp-class">
               <h3 className="tp-class__head" id="tp-backs-head">Backs</h3>
               <div className="cr-sliders tp-sliders" role="group" aria-labelledby="tp-backs-head">
                 {offered.map((who, i) => (
-                  <div key={who} className="cr-slider" data-town-choice={who}>
+                  <div key={who} className="cr-slider" data-town-choice={who} {...tellsOf(who)}>
                     <span>{powerNameListed(town, who)}</span>
                     <input type="range" className="ink-slider" style={{ '--at': shown[i] / 100 }} aria-label={powerNameListed(town, who)} aria-valuetext={`${shown[i]}%`} min={0} max={100} step={1} value={shown[i]}
                       disabled={working} onChange={(e) => move(i, Number(e.target.value))} />
@@ -175,14 +193,15 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
               {authored && <p className="tp-act"><Button variant="secondary" size="sm" data-town-backs-recorded="" disabled={working} onClick={asRecorded}>Put back the original</Button></p>}
             </section>
           </div>
-          <aside className="tp-pick" aria-live="polite">
-            {refused && <p className="tp-line" role="status" data-town-refusal={refused}>{refusalLine(refused, townName)}</p>}
-            {projected && (
-              <div className="tp-changes" data-town-projection="">
-                <p className="tp-changes__head">{W.changes}</p>
-                <ul className="tp-changes__list">{projected.map((w) => <li key={w}>{w}</li>)}</ul>
-              </div>
-            )}
+          <aside className="tp-pick">
+            <Told teller={teller} explain={explain} />
+            <div className="tp-follows" aria-live="polite">
+              <p className="tp-changes__head">{W.changes}</p>
+              {refused && <p className="tp-line" role="status" data-town-refusal={refused}>{refusalLine(refused, townName)}</p>}
+              {waits && !projected && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+              {!projected && !refused && !waits && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
+              {projected && <div data-town-projection=""><WhatChanges told={projected} /></div>}
+            </div>
           </aside>
         </div>
       )}
@@ -190,3 +209,4 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     </Surface>
   );
 }
+import { useTelling } from '../dossier/useSampleWords.js';

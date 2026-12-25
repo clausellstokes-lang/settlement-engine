@@ -71,7 +71,7 @@ describe("Create, Basic: the census of the form's controls (36; 42 unfolded)", (
         seat({ tier });
         const { container } = render(<GenerateWizard isMobile={mobile} />);
         const rows = census(container);
-        // RE-AIMED (POP-UPS 8, the small list's point (5); PHONE VIEW 1, GenerateWizard.jsx: at a phone's width Designer mode is
+        // RE-AIMED (POP-UPS 8, the small list's point (5); PHONE VIEW 1, GenerateWizard.jsx: at a phone's width Builder mode is
         // not drawn, the pick of a size and the one button stay): was the same 30 and 36 rows as the desk; on the phone no row of
         // Basic's form is drawn and nothing unfolds, and the six sizes stand.
         if (mobile) {

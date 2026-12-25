@@ -20,9 +20,10 @@ export const FORMAT_CLASS = /\p{Cf}/u;
 /**
  * THE MAKER'S OWN WORDS ((PT), the twenty-third chair's ruling of 17:05 UTC, re-ruled on the owner's word of about 17:39 UTC
  * on 2026-12-19): the bound of each line, in visible characters, passed at 17:25 UTC. A BOUND NEVER CUTS A POOL OPTION: the
- * line's bound is the larger of this and the longest option offered there (`typedBound`).
+ * line's bound is the larger of this and the longest option offered there (`typedBound`). A temperament's and a flaw's line holds
+ * several (TRAIT CHOICES): 120 is eight of the longest words the forge gives, their commas with them.
  */
-export const TYPED_BOUNDS = Object.freeze(/** @type {Record<string, number>} */ ({ role: 40, temperament: 30, flaw: 30, 'goal-short': 160, 'goal-long': 160, secret: 200, presentation: 160, hook: 180, constraint: 180 }));
+export const TYPED_BOUNDS = Object.freeze(/** @type {Record<string, number>} */ ({ role: 40, temperament: 120, flaw: 120, 'goal-short': 160, 'goal-long': 160, secret: 200, presentation: 160, hook: 180, constraint: 180 }));
 /** @param {string} line a line's key (TYPED_BOUNDS) @param {unknown[]} [options] the options offered on it @returns {number} */
 export function typedBound(line, options = []) {
   return Math.max(TYPED_BOUNDS[line] || 0, ...options.map((o) => [...String(o)].length));

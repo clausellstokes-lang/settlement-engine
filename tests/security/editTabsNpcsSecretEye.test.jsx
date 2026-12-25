@@ -95,6 +95,7 @@ const PLACES = Object.freeze({
   'src/components/settlement/eventComposer/editSeed.js': 'the event composer\'s own field (an event\'s, not a person\'s card)',
   'src/components/settlement/eventComposer/buildEvent.js': 'the event composer\'s own field (an event\'s, not a person\'s card)',
   'src/components/editKit/editKitState.js': 'the kit\'s switch as drawn: which people hold a secret, read to draw "Hide all secrets"; prints nothing',
+  'src/components/townPages/followsTold.js': '"What changes" on the maker\'s own change pages (WHAT CHANGES, 2026-12-25): whether a secret came, moved or went, told as the word "Secret" by the NPC\'s name; no word of it is printed',
   'src/components/townPages/TownPersonPage.jsx': 'a person\'s editing page: the secret\'s line, the maker\'s own saved page alone (drawn only where the adding pages\' door stands, in Edit mode), THE CHAIR\'s yes of 17:47 UTC on 2026-12-19',
 });
 

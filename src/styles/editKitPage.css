@@ -4,9 +4,9 @@
    no rounded corner, no shadow. Every colour by the house's name; no text under 14 px on a desk or under 12 px on a phone.
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* THE PAGE: in the dossier's own column, the paper at least the window's height. It rises from where its quill stood to its
+/* THE PAGE: in the dossier's own column, and it ends with its last line, however tall the window. It rises from where its quill stood to its
    place on the house's settle time and curve, and its ink comes up on the ink time; place and opacity alone. */
-.ek-page { min-height: 100vh; animation: ek-rise var(--oc-motion-settle) var(--oc-ease-settle) both; }
+.ek-page { animation: ek-rise var(--oc-motion-settle) var(--oc-ease-settle) both; }
 @keyframes ek-rise {
   from { opacity: 0; transform: translateY(var(--ek-rise, 0px)); }
   to { opacity: 1; transform: translateY(0); }
@@ -14,6 +14,10 @@
 @media (prefers-reduced-motion: reduce) {
   .ek-page { animation: none; }
 }
+/* the last thing on the page brings no margin of its own, nor its last thing's last thing: the paper ends with the text (as siteGrammar.css, 1) */
+.lk-page.ek-page[class] :is(.tp-list, .ek-page__words) > :last-child,
+.lk-page.ek-page[class] :is(.tp-list, .ek-page__words) > :last-child > :last-child,
+.lk-page.ek-page[class] :is(.tp-list, .ek-page__words) > :last-child > :last-child > :last-child { margin-bottom: 0; }
 
 /* THE TOP ROW, THE HEADING AND THE TOOLS stand on the page's own paper, as every page's title does: no ground of their own, so not held at the top. */
 .ek-page__top { position: static; background-color: transparent; padding-bottom: 0.2rem; }
@@ -22,6 +26,8 @@
 .ek-page__acts { display: inline-flex; align-items: center; gap: 0.75rem; }
 .ek-page__refused { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 0.2rem 0 0; }
 .ek-page__heading { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0.8rem 0 0.4rem; }
+/* "Actions" at the heading's right end (a window under 80rem; organic/DossierRail.jsx): the heading leaves it its room */
+.lk-sl-jump[data-lifted] ~ .lk-sl-column .ek-page__heading { padding-right: 5.5rem; }
 /* WHERE SAVE STANDS (townPages/SaveLine.jsx): a quiet line under the heading, in the page's note form */
 .ek-page .ek-page__save-line { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0.25rem 0 0.75rem; max-width: none; }
 
@@ -44,8 +50,11 @@
 /* the colour in use can be seen on its black blot: a thin ring of the paper's colour round its dot (row 1220) */
 [aria-checked="true"] .ek-dot { box-shadow: 0 0 0 1px var(--_ground); }
 
-/* THE FIELDS: the words' column at the dossier's own measure, and beside it the names found while one writes. */
-.ek-page__body { display: grid; grid-template-columns: minmax(0, 38.25rem) minmax(0, 14rem); justify-content: space-between; gap: 2rem 3.5rem; padding-top: 2.125rem; } /* the gap holds the circle arrow */
+/* THE FIELDS: the words run the page's full length (the owner's words of 2026-12-25: "unless stopped by a column ... or something already there
+   using that space"); what a change does and the names found while one writes stand beside them, and only while something stands there do the words stop for it. */
+.ek-page__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3.5rem; padding-top: 2.125rem; }
+.ek-page__body:has(> .ek-page__side:not(:empty)) { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); }
+.ek-page__side:empty { display: none; }
 /* THE PAGE'S PARTS UNDER AND BESIDE THE WORDS (QUILLS 1): a name over each, as the adding pages have; the ready texts in the words' own
    face at the small size, a hairline between two of them */
 .ek-page__sub { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); margin: 0 0 0.5rem; }
@@ -56,15 +65,14 @@
 .ek-page #ek-kind, .ek-page #ek-kind + #ek-words { margin-top: 2.25rem; }
 .ek-page #ek-people .tp-line-edit { font-size: var(--lk-t3); }
 .ek-page__body .tp-key { font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 0.75rem; }
-.ek-page .ek-told { margin-top: 1.25rem; }
 .ek-page :is(#ek-people, #ek-kind, #ek-words, .ek-ready, .ek-delete) { scroll-margin-top: calc(var(--sf-header-h, 0px) + 9rem); }
-.ek-delete .tp-changes__head { margin-top: 1.25rem; }
 /* A NAME IN A FIELD THAT WILL BE A LINK wears the link's own thin line (nameMarks.js; lookLink.js holds the same form for the page) */
 ::highlight(ek-name) { text-decoration: underline 1px solid var(--_ink-secondary, currentcolor); text-underline-offset: 0.18em; }
 /* A NAME FOUND WHILE ONE WRITES (useHashNames.jsx): how, in one line under the words; the names at the top of the right column, over the ready
    texts, each group's word near its names. The column goes with the page, so the names stand in view beside whichever field is written in */
 .ek-page .ek-hint { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.75rem 0 0; max-width: none; }
-.ek-page__side { position: sticky; top: calc(var(--sf-header-h, 0px) + 9.5rem); align-self: start; }
+/* (what follows from the page's changes stands under them, as on the "Change" pages; a column taller than the window scrolls on its own) */
+.ek-page__side.tp-pick { align-self: start; max-height: calc(100vh - var(--_tp-stay) - 6rem); overflow-y: auto; }
 .ek-page .ek-found { margin: 0 0 1.75rem; }
 .ek-found__group { display: flex; flex-direction: column; align-items: flex-start; }
 .ek-found__group + .ek-found__group { margin-top: 0.625rem; }
@@ -83,6 +91,7 @@
 .ek-ready--under .ek-ready__head { min-block-size: 2.25rem; }
 .ek-page .ek-ready--under .ek-page__sub { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
 .ek-ready--short .ek-ready__list { display: flex; flex-wrap: wrap; column-gap: 0.25rem; }
+.ek-ready--short .ek-ready__list[data-blot-each] { column-gap: 0.75rem; } /* several may stand chosen side by side: each its own blot */
 .ek-ready--short .ek-ready__item, .ek-ready--short .ek-ready__item + .ek-ready__item { border-top: 0; padding: 0; }
 /* what a ready text brings beside its words (a secret's stakes), flush with them */
 .ek-page .ek-ready__note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.125rem 0 0.375rem; padding-left: calc(0.5rem + 1px); }
@@ -93,7 +102,7 @@
 .ek-field__words { display: block; font-family: var(--_serif); font-size: var(--lk-t3); line-height: 1.55; padding-bottom: 0.4375rem;
   border-bottom: 1px solid var(--_hairline); outline: none; min-block-size: 1.55em; }
 .ek-field__words p { margin: 0; }
-.ek-field__back { position: absolute; right: -3rem; bottom: 0; }
+.ek-field__back { position: absolute; right: max(-2.5rem, -4cqi); bottom: 0; } /* in the page's own margin, off the words' end */
 .ek-field__limit { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.2rem 0 0; }
 
 /* ON A PHONE: the inks in a row of their own, the ready texts under the words, the circle arrow inside the column at the hairline's end. */
@@ -102,10 +111,11 @@
 @media (max-width: 40rem) {
   .ek-page__state { font-size: 0.75rem; }
 }
+@container lkpage (max-width: 58rem) { .ek-field__words { padding-right: 0.6rem; } } /* the margin is narrower there than the arrow */
 @container lkpage (max-width: 40rem) {
   .ek-tools__set { flex-basis: 100%; }
-  .ek-page__body { grid-template-columns: minmax(0, 1fr); }
-  .ek-page__side { position: static; }
+  .ek-page__body, .ek-page__body:has(> .ek-page__side:not(:empty)) { grid-template-columns: minmax(0, 1fr); }
+  .ek-page__side.tp-pick { max-height: none; }
   .ek-field__words { padding-right: 2.75rem; }
   .ek-field__back { right: 0; }
 }

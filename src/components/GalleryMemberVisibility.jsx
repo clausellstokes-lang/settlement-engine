@@ -83,7 +83,7 @@ export default function GalleryMemberVisibility({ settlement, shareDm, importabl
                     checked={reveal}
                     aria-label={`Reveal DM content for ${npc.name || 'this member'}`}
                     onChange={e => setFlag(key, 'revealDm', e.target.checked, shareDm)}
-                    style={{ accentColor: swatch.danger, cursor: 'pointer' }}
+                    style={{ cursor: 'pointer' }}
                   />
                   Reveal DM
                 </label>

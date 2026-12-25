@@ -4,6 +4,7 @@ import { ActionLine, textOf } from './ActionLine.jsx';
 import { SaveToLibraryButton } from '../generate/SaveToLibraryButton.jsx';
 import BuyThisDossier from '../BuyThisDossier.jsx';
 import { BUY_THIS_DOSSIER_ON } from '../../config/buyThisDossier.js';
+import { exportLineShown } from '../../config/bookmarkLines.js';
 import ExportDraftButton from '../generate/ExportDraftButton.jsx';
 import { hostDraftActions } from '../generate/draftActionsLead.js';
 import { useStore } from '../../store/index.js';
@@ -134,8 +135,9 @@ export default function DraftActions({ draft, reveal }) {
           <BuyThisDossier settlement={settlement} saveId={saveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" as={BoxVerb} besideTheSave />
         </li>
       )}
-      {/* AT A PHONE'S WIDTH NO "Export dossier", as the saved page has it (the owner's order of 2026-12-21; organic/DossierRail.jsx) */}
-      {!phone && (
+      {/* NO "Export dossier" BEFORE LAUNCH (the owner's order of 2026-12-25; config/bookmarkLines.js), and none at a phone's width, as the
+          saved page has it (the owner's order of 2026-12-21; organic/DossierRail.jsx) */}
+      {!phone && exportLineShown() && (
         <li className="lk-dr__act lk-dr__act--draft" data-draft-action="export">
           <ExportDraftButton as={BoxVerb} />
         </li>

@@ -54,6 +54,7 @@ export const OTHER_SHAPES = Object.freeze({
   'src/domain/worldPulse/gratitudeBonds.js': 'the ladder ledger', 'src/domain/worldPulse/npcLadderKernel.js': 'the ladder ledger',
   'src/domain/worldPulse/warPeaceDecision.js': 'the ladder ledger',
   // RUN 8 (2026-12-23): five files read, none reads the grouping: a tension's names, or `powers = settlement.powerStructure`
+  'src/domain/summary/tonightPressing.js': 'a tension\'s sides (TONIGHT, 2026-12-25: what the Overview prints under it)',
   'src/domain/seat/readerFace.js': 'a tension\'s names (d92fcf67bc, 0da22468ed)', 'src/domain/voices/cardsOf.js:427': 'a tension\'s names',
   'src/generators/power/crisisBonds.js': 'powers = powerStructure (81215189b0)', 'src/generators/power/rosterText.js': 'a tension\'s names',
   'src/foundry/journalPages.js': 'vm.power', 'src/generators/aiLayer.js': 'power labels',

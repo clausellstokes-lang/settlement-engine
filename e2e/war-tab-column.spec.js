@@ -9,6 +9,7 @@
  */
 import { test, expect } from '@playwright/test';
 import { WAR_TAB_SHOWN } from '../src/config/dossierWorldTabs.js';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 // RE-AIMED TO THE TAB'S SWITCH (CURES BROWSER 3), as the session view's spec was re-aimed to its switch (Y-3): the War tab is held off
 // a settlement's page while `WAR_TAB_SHOWN` is false (CURES LOOK 2, unit (29), the owner's word of about 03:03 UTC on 2026-12-16:
@@ -58,7 +59,7 @@ test.describe('THE WAR TAB BEGINS ITS TEXT 36 PX INSIDE THE SHEET', () => {
     const save = page.getByRole('button', { name: /^Save to Library$/ });
     await expect(save).toBeVisible({ timeout: 30_000 });
     await save.click();
-    await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+    await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
     const id = await page.evaluate((key) => String(JSON.parse(localStorage.getItem(key) || '[]')[0]?.id ?? ''), SAVES_KEY);
     expect(id).toBeTruthy();
     const found = [];

@@ -18,7 +18,7 @@
 
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
-import { SectionIndex, RelatedRows, RollRow, classAnchor } from './CompendiumRoll.jsx';
+import { SectionIndex, RelatedRows, RollRow, classAnchor, countLeft } from './CompendiumRoll.jsx';
 import { sectionSearch } from './compendiumSearchList.js';
 import { orderByName } from '../../design/organic/lookOrder.js'; import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx'; import { DOOR } from '../../lib/underDevelopment.js';
 import { CALAMITY_SEVERITY, CALAMITY_SEVERITY_HEAD, CALAMITY_STRIKES, cap } from '../../domain/compendium/sectionLists.js';
@@ -48,7 +48,7 @@ export function CalamityHub({ search = '' }) {
         {/* only the Realm brings one */}
         <UnderDevelopmentMark doors={DOOR.REALM} block />
       </div>
-      <SectionIndex items={classes.map((k) => ({ id: k.id, word: k.head, count: k.rows.length }))} />
+      <SectionIndex items={classes.map((k) => ({ id: k.id, word: k.head, count: k.note ? countLeft(k.rows) : k.rows.length }))} />
       {classes.map((k) => (
         <section key={k.id} data-filter-keep="">
           <h2 id={k.id}>{k.head}</h2>

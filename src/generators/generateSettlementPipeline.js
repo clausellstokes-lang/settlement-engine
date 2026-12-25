@@ -1,7 +1,8 @@
 import { withConflictRelations } from './factionDynamics.js'; import { powersAtTheEnd } from './power/tiesToday.js'; import { wordsAtFinalShares } from './density/applyDensityLaw.js'; import { settleInsurgencyToRecord } from './stressNarrative.js'; import { settleSeatWhyToRecord } from '../domain/seat/whyThisGovernment.js'; // P19; the powers' words after the last move of a share
-import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; import { withTrueOwnLines } from './power/ownLines.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
+import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
 import { settleConstraintsToRecord } from './npcStructure.js'; import { settleTroubleHooksToRecord } from './history/troubleHooksOf.js'; import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
 import { settleStandingToRoster, standingForceOf, standingRosterOf } from './power/rosterText.js'; import { settleCrisisMoves } from './power/crisisBonds.js';
+import { seatPassingWares } from './computeActiveChains.js';
 import { weighedProsperityOf, weighFinalRecord, withoutForcedToggles } from './weightPass.js'; // TOWN WEIGHT 2: the rule of weight on the final record
 /**
  * generateSettlementPipeline.js — Pipeline-based settlement generation.
@@ -22,7 +23,7 @@ import { generateRepresentatives, onStream } from './people/representatives.js';
 import { dealGoals, refuseWantsBesideSecrets } from './people/goals.js'; // GOALS-2: the want refused beside the secret, a post-pass (twice)
 import { dealRareSecrets } from './people/rareSecrets.js'; // SECRETS-1: the very rare secrets, beside the goals
 import { generateConflicts, genRelNarrative } from './powerGenerator.js';
-import { carryBornQuarrels } from './power/conflicts.js';
+import { carryBornQuarrels, placesForChoice } from './power/conflicts.js';
 import { generateHistory } from './historyGenerator.js';
 import { enrichNpcCoherence, withHallCapture } from './narrativeGenerator.js'; // MERGE-CAR: CENSUS-4 R12's fitFactionRoster retired (the chair's SC-1 ruling: superseded by construction — memberships born by rank)
 import { enrichHistoryCoherence } from './narrative/historyCoherence.js';
@@ -219,7 +220,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   }
   wordsAtFinalShares(finalCtx.settlement); settleInsurgencyToRecord(finalCtx.settlement); settleCastToFinalShares(finalCtx.settlement); // the insurgency's summary on those words; ENGINE-CURE 18, after the last move of a share: each power's word is the band of its share as stored (RECORD-MEASURE-2 G1: one Dominant)
   settleClergyToFinalRoster(finalCtx.settlement?.powerStructure?.factions); // TAIL-POWERS-B-4 (P31 (1)): the margins line reads the final roster
-  settleArcaneToPractitioners(finalCtx.settlement?.powerStructure?.factions, finalCtx.settlement); if (finalCtx.settlement?.powerStructure?.seat && !Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) finalCtx.settlement.powerStructure.factions = withTrueOwnLines(finalCtx.settlement, finalCtx.settlement.powerStructure.factions); // TAIL-CONTENT-CLOSE-1: practitioners named only where one works magic; then every own line on the finished figures (power/ownLines.js)
+  settleArcaneToPractitioners(finalCtx.settlement?.powerStructure?.factions, finalCtx.settlement); // TAIL-CONTENT-CLOSE-1: practitioners named only where one works magic; every own line is laid on the finished figures at the end (powersAtTheEnd)
   if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) { mintedLordsAtStanding(finalCtx.settlement); settleConstraintsToRecord(finalCtx.settlement); } // the grid's law: a minted lord at the settled standing; a held cast stays as held
   settleTroubleHooksToRecord(finalCtx.settlement); // a trouble's hooks on the final list of powers
   settleSeatHolderToRecord(finalCtx.settlement); // SEAT-10 U6 (E65): the holder known only on the final record (R2) holds the office in its rows; before withConflictRelations reads them
@@ -230,6 +231,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   if (conflictBefore && finalCtx.settlement.pressureSentence === conflictBefore) finalCtx.settlement.pressureSentence = finalCtx.settlement.powerStructure.recentConflict; // a pressure line that is the recent conflict follows it
   settleCastsToRecord(finalCtx.settlement); if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) layCrisisWants(finalCtx.settlement); // who a crisis touches, and that crisis in what they want, on the finished record
   settlePriceLines(finalCtx.settlement); // the stored sentences that state a price, on the stored prices; after the prices are worked
+  seatPassingWares(finalCtx.settlement?.economicState, finalCtx.settlement?.config, finalCtx.goodsToggles); // what passes through, last of all: nothing counts it, and the maker can take it off
   if (typeof options.onComplete === 'function') {
     try { options.onComplete(finalCtx); } catch (e) { console.warn('[pipeline] onComplete threw:', e); }
   }
@@ -640,7 +642,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
       // pairs take the generator's own twin below (withConflictRelations): every echo names a quarrel the record holds.
       ({ conflicts, drawn: drawnQuarrels } = carryBornQuarrels(
         settlement.conflicts,
-        generateConflicts(settlement.powerStructure?.factions || [], relationships, config, settlement.institutions || [], people, null, null, settlement.powerStructure?.factionRelationships || []),
+        generateConflicts(settlement.powerStructure?.factions || [], relationships, config, settlement.institutions || [], people, null, null, settlement.powerStructure?.factionRelationships || [], placesForChoice(view, people, relationships)),
       ));
       made = { npcs: people, relationships, conflicts, kept: new Set(preserved.map((p) => String(p.id))), redraw: (cards, sources) => tiesOf(cards, { sources }) };
       return made;

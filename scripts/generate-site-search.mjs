@@ -97,11 +97,11 @@ const LINES = new Set(['P', 'LI', 'FIGCAPTION', 'BLOCKQUOTE', 'H2', 'H3', 'H4'])
 // a drawn figure is an example of what the site makes: its caption says what it is, and what is drawn in it is no text of the page
 const NEVER = 'figure > :not(figcaption), nav, svg, button, .sg-actions, .sg-head, .sg-notice, script, style, img';
 
-/** One drawn page as its parts: `{ id, name, under, lines, doors, state }`, in page order. A line above the first part is no part's. */
+/** One drawn page as its parts: `{ id, name, under, lines, doors }`, in page order. A line above the first part is no part's. */
 function partsOf(body) {
   const parts = [];
-  const open = (id, name, under, more = {}) => {
-    const part = { id, name: squash(name), under, lines: [], doors: [], ...more };
+  const open = (id, name, under) => {
+    const part = { id, name: squash(name), under, lines: [], doors: [] };
     parts.push(part);
     return part;
   };
@@ -115,8 +115,7 @@ function partsOf(body) {
         walk(child, open(child.id, child.querySelector('h1, h2')?.textContent || '', null));
       } else if ((child.tagName === 'H2' || child.tagName === 'H3') && child.id) {
         const under = child.tagName === 'H3' && part ? part.under || part.id : null;
-        const state = child.parentElement.querySelector('[data-roadmap-state]')?.textContent;
-        part = open(child.id, child.textContent, under, state ? { state: squash(state) } : {});
+        part = open(child.id, child.textContent, under);
       } else if (child.id && child.parentElement.classList.contains('guide-rows')) {
         const [label, ...rest] = child.children;
         open(child.id, label.textContent, part.under || part.id).lines.push(squash(rest.map((r) => r.textContent).join(' ')));
@@ -203,13 +202,16 @@ export async function buildSiteSections() {
           }
         }
       }
+      for (const p of parts) p.name ||= named(view, p.id);
+      // A part with no line of its own and parts under it is only their heading (the Roadmap's states): it is no result, and its name
+      // goes with each of them as `state`.
+      const headings = new Map(parts.filter((p) => p.name && !p.lines.length && parts.some((q) => q.under === p.id)).map((p) => [p.id, p.name]));
       for (const p of parts) {
-        p.name ||= named(view, p.id);
+        if (headings.has(p.id)) continue;
         if (!p.id || !p.name) throw new Error(`generate-site-search: a part of ${view} has no ${p.id ? 'heading' : 'id'} (${p.id || p.name})`);
         out.push({
           view, id: p.id, name: p.name,
-          ...(p.under ? { under: p.under } : {}),
-          ...(p.state ? { state: p.state } : {}),
+          ...(headings.has(p.under) ? { state: headings.get(p.under) } : p.under ? { under: p.under } : {}),
           ...(p.doors.length ? { doors: p.doors } : {}),
           ...(p.when.length ? { when: p.when } : {}),
           lines: p.lines.map((l) => (l.when.length ? [l.text, ...l.when] : l.text)),

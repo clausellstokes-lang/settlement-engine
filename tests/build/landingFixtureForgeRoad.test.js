@@ -5,7 +5,7 @@
  *
  * ── THE FAULT THIS CLOSES ──────────────────────────────────────────────────────
  * `scripts/generate-landing-fixture.mjs` births the landing's town with
- * `generateSettlementPipeline(forgeConfigFor(st), …)`. The landing's "Forge this exact town"
+ * `generateSettlementPipeline(forgeConfigFor(st), …)`. The landing's "Visit Cnocby"
  * button replays the fixture's recorded `{ seed, config }` through the store's generation lane
  * (`src/store/settlementGenerateAction.js :: generateSettlementAction`), which births THROUGH
  * `birthConfig`. A script that skipped the create boundary drew the same town while every law

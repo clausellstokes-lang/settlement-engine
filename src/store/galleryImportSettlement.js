@@ -59,9 +59,7 @@ export async function importGallerySettlementImpl(get, set, slug, maker = '') {
     // embedded in settlement.config — so an imported copy can NEVER regenerate the
     // unsanitized original via the deterministic engine.
     //
-    // normalizeSettlement wraps the built clone — parity with the account-file
-    // import (accountImport.js normalizes the exact same shape); the gallery path
-    // was the omission. This canonicalizes BOTH the persisted row and the
+    // normalizeSettlement wraps the built clone. This canonicalizes BOTH the persisted row and the
     // in-memory savedSettlements push below.
     // …and the W-COIN state coin ledger goes with it (A1.8): an import arrives
     // COINLESS, because a foreign balance is coin no tick of THIS campaign ever

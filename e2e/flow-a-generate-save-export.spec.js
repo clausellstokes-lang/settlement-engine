@@ -170,7 +170,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
     await expect(forge, 'the top bar\'s Forge stands').toBeVisible();
     // M-ACT (3): pressed on the made town, it asks first (the visitor's draft would be lost too); confirmed, a fresh state
     await forge.click();
-    await page.getByRole('button', { name: 'Discard draft' }).click();
+    await page.getByRole('button', { name: 'Discard', exact: true }).click();
     await waitForHero(page);
   });
 

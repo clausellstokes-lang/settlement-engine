@@ -191,7 +191,7 @@ const RENDERERS = Object.freeze({
     Component: ConflictEntry, page: 'lk-relationships-page',
     props: (o, ctx) => {
       const conflict = pageConflictOf(ctx.page.relationships.page?.conflicts, o.raw);
-      return conflict ? { conflict } : null;
+      return conflict ? { conflict, settlement: ctx.page.record, reader: ctx.page.reader } : null;
     },
   },
   event: {

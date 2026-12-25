@@ -30,8 +30,8 @@ import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
 import Button from '../primitives/Button.jsx';
 import { HALL_BIO_MIN, HALL_BIO_MAX, validateChairBio, HALL_CIVILITY_GUARD } from '../../lib/foundersHall.js';
-import { MUTED, SECOND, SP, FS, serif_ } from '../theme.js';
-import { LINE_FIELD, PART_NAME } from './accountTheme.js';
+import { MUTED, SECOND, SP, serif_ } from '../theme.js';
+import { FS, LINE_FIELD, PART_NAME } from './accountTheme.js';
 
 /** Why a band-failed bio was refused — plainly, without moralizing or echoing. */
 function refusal(reason) {
@@ -105,7 +105,7 @@ export default function FounderChairBio({ civilityGuard = HALL_CIVILITY_GUARD })
       >
         Your line in the Founders&rsquo; Hall
         <span style={{ fontSize: FS['14'], fontWeight: 400, color: MUTED }}>
-          It appears on your chair&rsquo;s plate while “Show your public name as a founder” is ticked.
+          It appears on your chair&rsquo;s plate while “Show your public name as a founder” is on.
         </span>
         <textarea
           id={fieldId}
@@ -122,7 +122,7 @@ export default function FounderChairBio({ civilityGuard = HALL_CIVILITY_GUARD })
       {error && <span role="alert" style={{ fontSize: FS['14'], color: SECOND }}>{error}</span>}
       <Button
         variant="secondary"
-        size="sm"
+        size="md"
         onClick={onSave}
         busy={saving}
         style={{ alignSelf: 'flex-start' }}

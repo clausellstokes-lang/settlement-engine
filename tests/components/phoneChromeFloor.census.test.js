@@ -403,10 +403,10 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-06, SITE-DEFECTS B (the sixteenth chair's ruling): the first-visit teaching cards' file
   // (dossier/FirstDossierCallouts.jsx, row T) left the tree with its one `chromeFontSize(FS.micro, mobile)` site:
   // `floored` -1 on the three, 625 -> 624, 870 -> 869, 670 -> 669; `bare` unmoved; re-measured by this census.
-  '/forge':                 { roots: 1, files: 162, floored: 196, ruled: 3, bare: 97, owner: 'lane 28 — the create page + the tier picker' }, // 198 -> 196 (VERSIONS, 2026-12-24: the workbench's own undo left); 203 -> 198 (GOODS 3: `serviceComponents.jsx` left); 240 -> 203 (RUN 2, 2026-12-22); 292 -> 240 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '/forge':                 { roots: 1, files: 162, floored: 202, ruled: 3, bare: 97, owner: 'lane 28 — the create page + the tier picker' }, // 194 -> 202 (SAVED ON CREATE, 2026-12-25: Create draws the saved settlement's own page, whose files it now reaches); 196 -> 194 (2026-12-25: AnonTierTeaser's label and a note's label (generate/ClerkNote.jsx) draw at 14 px); 198 -> 196 (VERSIONS, 2026-12-24: the workbench's own undo left); 203 -> 198 (GOODS 3: `serviceComponents.jsx` left); 240 -> 203 (RUN 2, 2026-12-22); 292 -> 240 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
   // /home ruled 4 -> 2 (SITE-PAGE LANDING 3, 2026-12-08): the landing stopped drawing the shared StateBadge and Badge.
   // /home floored 8 -> 7 (the same seat, step 6): the hero's scroll cue (desk only) is set at 14, no longer floored.
-  '/home':                  { roots: 1, files: 19, floored: 5, ruled: 1, bare: 19, owner: 'lane 28 — the landing' },
+  '/home':                  { roots: 1, files: 19, floored: 4, ruled: 1, bare: 19, owner: 'lane 28 — the landing' }, // 5 -> 4 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk)
   // The Realm lazily mounts the create flow's ClerkNote for its one advisory
   // line, so lane 28's file lands on a route it does not own. One site.
   // ⭐ RE-MEASURED AT THE TRAIN TIP (2026-09-23, the chair; U25): /realm and /map floored 484 -> 485 —
@@ -425,8 +425,8 @@ const ROUTE_BASELINE = Object.freeze({
   // routes: the campaign share option's sentence that visitors of a shared map do not see the houses a settlement
   // hides by default (MapShareEditor.jsx). Master recorded the same +1 on its own row (493 -> 494, e6f51cc11).
   // `bare` holds at 0 on both rows.
-  '/realm':                 { roots: 3, files: 153, floored: 475, ruled: 2, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' }, // 482 -> 475 (the Library's toolbar, 2026-12-24: its search and its sort take the sheet's sizes); 496 -> 482 (RUN 2, 2026-12-22)
-  '/map':                   { roots: 3, files: 153, floored: 475, ruled: 2, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' }, // 482 -> 475 (the Library's toolbar, 2026-12-24: its search and its sort take the sheet's sizes); 496 -> 482 (RUN 2, 2026-12-22)
+  '/realm':                 { roots: 3, files: 153, floored: 474, ruled: 2, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' }, // 475 -> 474 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk); 482 -> 475 (the Library's toolbar, 2026-12-24: its search and its sort take the sheet's sizes); 496 -> 482 (RUN 2, 2026-12-22)
+  '/map':                   { roots: 3, files: 153, floored: 474, ruled: 2, bare: 0, owner: 'lane 28 — generate/ClerkNote.jsx, mounted here' }, // 475 -> 474 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk); 482 -> 475 (the Library's toolbar, 2026-12-24: its search and its sort take the sheet's sizes); 496 -> 482 (RUN 2, 2026-12-22)
 
   // floored 991 -> 992 (review wave 2 car 3, 2026-09-19): the Library's sample fork used to
   // answer EVERY null with the purchase modal, so it now renders the estate's refusal notice
@@ -478,7 +478,7 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-02, JOIN B (rulings JB-3 and the start file: re-measured ONCE on the final joined tree, never summed): 124e's
   // refusal sentence under the library's Edit Names field (124e-19, SettlementDetailEditNames.jsx) +1 and 124d's own +1 —
   // `floored` 866 -> 868 (each point's own tip reads 867 against the line's 866); `bare` holds at 0.
-  '/settlements':           { roots: 1, files: 206, floored: 267, ruled: 3, bare: 0 }, // 286 -> 267 (the Library's lines, its Select bar and its search in the Gallery's form, 2026-12-24: the sizes are the sheet's, 14 px and more, styles/librarySheet.css); 288 -> 286 (VERSIONS, 2026-12-24: the workbench's own undo left); 293 -> 288 (GOODS 3: `serviceComponents.jsx` left); 348 -> 293 (RUN 2, 2026-12-22); 480 -> 348 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose);  481 -> 480: the Library detail's line under "Apply Saved Configuration & Regenerate" left with its button (CURES AFTER 11, C5; the owner, 2026-12-19)
+  '/settlements':           { roots: 1, files: 206, floored: 245, ruled: 3, bare: 0 }, // 265 -> 245 (2026-12-25: the panel that laid an export file beside a campaign left with "Import data", its twenty floored lines with it); 267 -> 265 (2026-12-25: SampleDashboard's label and a note's label (generate/ClerkNote.jsx) draw at 14 px); 286 -> 267 (the Library's lines, its Select bar and its search in the Gallery's form, 2026-12-24: the sizes are the sheet's, 14 px and more, styles/librarySheet.css); 288 -> 286 (VERSIONS, 2026-12-24: the workbench's own undo left); 293 -> 288 (GOODS 3: `serviceComponents.jsx` left); 348 -> 293 (RUN 2, 2026-12-22); 480 -> 348 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose);  481 -> 480: the Library detail's line under "Apply Saved Configuration & Regenerate" left with its button (CURES AFTER 11, C5; the owner, 2026-12-19)
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal
@@ -503,14 +503,14 @@ const ROUTE_BASELINE = Object.freeze({
   // for the grammar's field list and the page's stylesheet. A fall, said here.
   '/compendium':            { roots: 1, files: 50, floored: 123, ruled: 2, bare: 0 }, // 154 -> 123 (RUN 2, 2026-12-22); 157 -> 156, SITE-PAGE COMPENDIUM 13: the A to Z's one floored size (an entry's kind) left for the roll's form; 172 -> 157, SITE-PAGE COMPENDIUM 13: the Living World section's fifteen floored sizes (the keys, the variables', pressures' and systems' readings, the lit lines, the default mark, the presets' summaries and lines, the remnants, the satellites, the goals and their note) left with the old cards and rows for the roll's form; 179 -> 172, SITE-PAGE COMPENDIUM 13: the Operations section's seven floored sizes (the tally, the exempt count, the legend's lines, the scope line, the key, the description, the chips' line) left with the old cards and count line for the roll's form; 180 -> 179, SITE-PAGE COMPENDIUM 13: the Neighbours section's one floored size (the relationship chip) left for the roll's form; 182 -> 180, SITE-PAGE COMPENDIUM 12: the Calamity section's two floored sizes (a flavour's key, the severity note) left for the roll's form; 184 -> 182, SITE-PAGE COMPENDIUM 12: the Stress section's two floored sizes (the boxed lead's label, the table line) left for the roll's form; 186 -> 184, SITE-PAGE COMPENDIUM 12: the Magic and Religion section's two floored sizes (the temper note, the culture chips) left for the roll's form; 192 -> 186, SITE-PAGE COMPENDIUM 12: the Powers section's six floored sizes (an archetype's condition and text, the three lists' notes, the corruption note) left with the old cards and notes for the roll's form; 193 -> 192, SITE-PAGE COMPENDIUM 11: the Economy section's lead line left its floored chrome size for the deck
   // RULED-2/RULED-4 on About (the words pass): floored 7 -> 6, one floored site left the page with its cut words; re-measured by this census.
-  '/about/what-this-is':    { roots: 1, files: 16, floored: 1, ruled: 0, bare: 0 },
+  '/about/what-this-is':    { roots: 1, files: 16, floored: 0, ruled: 0, bare: 0 }, // 1 -> 0 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk)
   // RULED-1 to RULED-3 and RULED-10 on the Guide (the words pass): floored 13 -> 9, floored sites left the page with its cut words; re-measured by this census.
   '/about/guide':           { roots: 1, files: 12, floored: 0, ruled: 0, bare: 0 },
-  '/account':               { roots: 1, files: 46, floored: 6, ruled: 4, bare: 0 }, // 4 -> 6 (MESSAGES 2, 2026-12-23: Messages writes with the site's own editor, whose two floored lines /account now reaches). 10 -> 4 (RUN 2, 2026-12-22); 11 -> 10 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '/account':               { roots: 1, files: 46, floored: 5, ruled: 4, bare: 0 }, // 6 -> 5 (2026-12-25: the note under the Account's own switch left with the switch, account/OnOff.jsx); 4 -> 6 (MESSAGES 2, 2026-12-23: Messages writes with the site's own editor, whose two floored lines /account now reaches). 10 -> 4 (RUN 2, 2026-12-22); 11 -> 10 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
   // floored 86 -> 87 (GREEN-BASE, 2026-11-08, re-measured; red at the base 262e8b255 and on every wave lane): ENGINE-5's
   // engine-cost dashboard line (4b2310b44, AdminAnalyticsPanel.jsx, one floored site, 0 bare).
   // floored 87 -> 68 (telemetry, 2026-12-23): the older Analytics, Client errors and Trends panels are gone; the tables in their place use one size.
-  '/admin':                 { roots: 2, files: 29, floored: 71, ruled: 0, bare: 0 }, // 69 -> 71: the words (2026-12-24), a reported thing's ID beside its name and the line that a reading is recorded; 68 -> 69: MESSAGES 1 (2026-12-23), the small line of a reported message in the staff's queue
+  '/admin':                 { roots: 2, files: 29, floored: 70, ruled: 0, bare: 0 }, // 71 -> 70 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk); 69 -> 71: the words (2026-12-24), a reported thing's ID beside its name and the line that a reading is recorded; 68 -> 69: MESSAGES 1 (2026-12-23), the small line of a reported message in the staff's queue
   // floored 655 → 657 (2026-11-02, X-45): the same two floored lines of the Institutions card. 659 -> 657 (2026-11-07): see /create.
   // floored 655 → 657 (2026-11-02, X-45): the same two floored lines of the Institutions card.
   // 2026-11-07, PEOPLE-6 LINKS: the Institutions card's face row (one `proseFontSize` site, 0 bare) — +1; the
@@ -545,13 +545,13 @@ const ROUTE_BASELINE = Object.freeze({
     // ⭐ floored 4 -> 5 on 2026-09-20 (REVIEW-P F10): the sign-in surface now raises the
     // guarded route's reason through primitives/RefusalNotice.jsx, and ClerkNote's rubric
     // is a chrome line that takes the phone floor. A NEW floored line, not a cured bare one.
-  '/signin':                { roots: 1, files: 11, floored: 5, ruled: 1, bare: 0 },
-  '/register':              { roots: 1, files: 11, floored: 5, ruled: 1, bare: 0 },
-  '/reset-password':        { roots: 1, files: 11, floored: 5, ruled: 1, bare: 0 },
-  '/set-new-password':      { roots: 1, files: 7, floored: 4, ruled: 0, bare: 0 },
-  '/verify-email':          { roots: 1, files: 7, floored: 1, ruled: 0, bare: 0 },
-  '/confirm-email':         { roots: 1, files: 7, floored: 1, ruled: 0, bare: 0 },
-  '/checkout/success':      { roots: 1, files: 6, floored: 4, ruled: 0, bare: 0 },
+  '/signin':                { roots: 1, files: 11, floored: 4, ruled: 1, bare: 0 }, // 5 -> 4 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk)
+  '/register':              { roots: 1, files: 11, floored: 4, ruled: 1, bare: 0 }, // 5 -> 4 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk)
+  '/reset-password':        { roots: 1, files: 11, floored: 4, ruled: 1, bare: 0 }, // 5 -> 4 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk)
+  '/set-new-password':      { roots: 1, files: 7, floored: 3, ruled: 0, bare: 0 }, // 4 -> 3 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk)
+  '/verify-email':          { roots: 1, files: 7, floored: 0, ruled: 0, bare: 0 }, // 1 -> 0 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk)
+  '/confirm-email':         { roots: 1, files: 7, floored: 0, ruled: 0, bare: 0 }, // 1 -> 0 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk)
+  '/checkout/success':      { roots: 1, files: 6, floored: 0, ruled: 0, bare: 0 }, // 4 -> 0 (2026-12-25: its small lines draw at 14 px at every width, above the floor)
 
   // The retired redirect surfaces. Their ROUTES entries exist so old links still
   // resolve (lib/routes.js `redirectForView`), and AppViews renders nothing for
@@ -605,7 +605,7 @@ const ROUTE_BASELINE = Object.freeze({
   // (shell) floored 128 -> 135 (W2-SURVEYOR, the chair's ruling: the Interview keeps a way in
   // BY PHRASE, so the door mounts InterviewPanel again and its SEVEN floored sites return; the
   // U1 note's "eight" counted the shell's retired route hint with them). `bare` holds.
-  '(shell)':                { roots: 1, files: 327, floored: 298, ruled: 3, bare: 0 }, // 328 -> 327 and 303 -> 298 (GOODS 3: `serviceComponents.jsx` left); 305 -> 303 (the merge of VERSIONS, 2026-12-24: the workbench's own undo left); 107 -> 305 and ruled 2 -> 3 (CHRONICLE 2, 2026-12-24): the frame hands the Chronicle the reader of the dossier's pages, which draws them where nobody sees them; no new line of the shell's own. 108 -> 107 (MESSAGES 2, 2026-12-23: the red circle of the unread number is gone, its sized line with it). 127 -> 108 (RUN 2, 2026-12-22); 130 -> 127 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '(shell)':                { roots: 1, files: 327, floored: 297, ruled: 3, bare: 0 }, // 298 -> 297 (ONE LOOK, 2026-12-25: a note's label (generate/ClerkNote.jsx) is 14 px at a desk); 328 -> 327 and 303 -> 298 (GOODS 3: `serviceComponents.jsx` left); 305 -> 303 (the merge of VERSIONS, 2026-12-24: the workbench's own undo left); 107 -> 305 and ruled 2 -> 3 (CHRONICLE 2, 2026-12-24): the frame hands the Chronicle the reader of the dossier's pages, which draws them where nobody sees them; no new line of the shell's own. 108 -> 107 (MESSAGES 2, 2026-12-23: the red circle of the unread number is gone, its sized line with it). 127 -> 108 (RUN 2, 2026-12-22); 130 -> 127 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
 });
 
 /**
@@ -660,7 +660,7 @@ describe('THE PHONE CHROME FLOOR — a census of the source, on every route the 
     expect(
       CENSUS.chrome.length + CENSUS.prose.length + CENSUS.bare.length + CENSUS.ruled.length,
       'the walk judged almost no sub-floor sizes — the `fontSize` shape it looks for has changed',
-    ).toBeGreaterThanOrEqual(1015); // 1034 -> 1015 (the Library's lines, its Select bar and its search, 2026-12-24: their sizes are the sheet's now, none under 14 px); 1039 -> 1034 (GOODS 3, 2026-12-24: `serviceComponents.jsx` left with its five sizes); 1058 -> 1039 (telemetry, 2026-12-23: the older admin panels are gone, /admin's 19 floored lines with them). 1192 -> 1058 (signed by the twenty-fifth chair, 2026-12-22: rows of the sheets took lines away; RUN 2). 1340 -> 1192 (FIX 1, re-banked on join 27 with the five route rows below; no bare rose). 2000 -> 1341, the live count (CURES AFTER 6, Z-7 point 5 (g); Y-17 point 2 (d)): the inline sizes that left for style sheets are judged by tests/design/routeSheetFloors.test.js. 1341 -> 1340: the Library detail's one sized line left with its button (CURES AFTER 11, C5)
+    ).toBeGreaterThanOrEqual(987); // 1008 -> 987 (2026-12-25: "Import data" and the Account's own switch left with their twenty-one sizes); 1015 -> 1008 (2026-12-25: a note's label (generate/ClerkNote.jsx), and labels of 14 px at every width in AnonTierTeaser, SampleDashboard and the page after a payment, above the floor); 1034 -> 1015 (the Library's lines, its Select bar and its search, 2026-12-24: their sizes are the sheet's now, none under 14 px); 1039 -> 1034 (GOODS 3, 2026-12-24: `serviceComponents.jsx` left with its five sizes); 1058 -> 1039 (telemetry, 2026-12-23: the older admin panels are gone, /admin's 19 floored lines with them). 1192 -> 1058 (signed by the twenty-fifth chair, 2026-12-22: rows of the sheets took lines away; RUN 2). 1340 -> 1192 (FIX 1, re-banked on join 27 with the five route rows below; no bare rose). 2000 -> 1341, the live count (CURES AFTER 6, Z-7 point 5 (g); Y-17 point 2 (d)): the inline sizes that left for style sheets are judged by tests/design/routeSheetFloors.test.js. 1341 -> 1340: the Library detail's one sized line left with its button (CURES AFTER 11, C5)
   });
 
   test('every route the router declares carries a registry row, by path', () => {

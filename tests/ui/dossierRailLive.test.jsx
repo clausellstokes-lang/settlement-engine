@@ -29,7 +29,8 @@ import { SPILL_KEY, clearSpill } from '../../src/lib/analyticsQueueState.js';
 // THE BOOKMARK'S TWO SWITCHES (EDIT PAGE 6, (A); config/bookmarkLines.js, closed for release): OPENED here, so that every case
 // below holds the lines as before; both branches of each switch are held in tests/ui/bookmarkLinesSwitch.test.jsx.
 const BL = vi.hoisted(() => ({ canonize: true, fullEditor: true }));
-vi.mock('../../src/config/bookmarkLines.js', () => ({
+vi.mock('../../src/config/bookmarkLines.js', async (original) => ({
+  exportLineShown: (await original()).exportLineShown, // the export's line keeps its own rule: launch alone brings it
   get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; },
 }));
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
@@ -159,9 +160,11 @@ const goneOf = (r) => {
  * export's launch teaser) and, while purchases are not switched on, "Narrate with AI". Each returns by itself when the switch turns on.
  * RE-AIMED, row by row, from "the box draws every live row" (old) to this (new): the live rows are still read, whole; the box's are
  * held equal to them less exactly these.
+ * RE-AIMED 2026-12-25 (the owner: "the export dossier needs to be hidden from all bookmarks"): "Export dossier" waits for purchases for every reader, the staff
+ * included, whose line stood before.
  * @param {{ purchases: boolean }} k  the kind
  */
-const shownNow = (k) => (r) => r.state !== 'At launch' && !(r.words === 'Narrate with AI' && !k.purchases);
+const shownNow = (k) => (r) => r.state !== 'At launch' && !((r.words === 'Narrate with AI' || r.words === 'Export dossier') && !k.purchases);
 
 beforeAll(async () => { shim(); await loadPart(); });
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
@@ -312,7 +315,9 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
     // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): a visitor's tab with no list prints no part (was three heads, which now list)
     // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part; was: no rail and no row
     const short = await mount(partOf(P, kind({ save: null, heads: 0 }), handlersOf(kind())));
-    expect(short.container.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'a visitor\'s tab that prints no part: the rail and the row').toBe(2);
+    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the row holds "Actions" alone, so a visitor with none has the rail and no row
+    expect(short.container.querySelectorAll('.lk-dr').length, 'a visitor\'s tab that prints no part: the rail').toBe(1);
+    expect(short.container.querySelectorAll('.lk-sl-jump').length, 'and no row').toBe(0);
     expect([...short.container.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
   }, 120000);
 });
@@ -365,7 +370,7 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
   }, 120000);
   // RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit; old beside new in its STATE): the one head line with "Hide"
   // is gone; each part of the box has its own head line, "Jump to" over the list and "Actions" over the actions (THE FOLDS, below).
-  test('THE HEAD LINES: "Jump to" over the list and "Actions" over the actions, each a native disclosure (or "Actions" alone where no list stands); THE ROW: "Jump to" and one control "Actions"', async () => {
+  test('THE HEAD LINES: "Jump to" over the list and "Actions" over the actions, each a native disclosure (or "Actions" alone where no list stands); THE ROW: one control, "Actions"', async () => {
     const P = await loadPart();
     // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): a page of three heads lists them; "Actions" alone stands on a page that prints no part (was three heads)
     // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part ("Actions" alone stood on a page of no part)
@@ -376,7 +381,7 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       expect([...container.querySelectorAll('.lk-dr details[data-part] > summary')].map((s) => s.textContent), `${heads} heads: the head lines`).toEqual(labels);
       const row = container.querySelector('.lk-sl-jump');
       expect(row, `${heads} heads: the row`).toBeTruthy();
-      expect(row.querySelectorAll('select').length, `${heads} heads: the select`).toBe(1);
+      expect(row.children.length, `${heads} heads: nothing beside it`).toBe(1); // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it")
       expect(row.querySelector('details > summary.lk-dr-row__ctl').textContent).toBe('Actions');
       cleanup();
     }
@@ -409,11 +414,12 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
     expect(IMPORTS_THE_PART.test("const L = lazy(() => import('./organic/DossierRail'));"), 'the pattern finds a dynamic import').toBe(true);
     expect(IMPORTS_THE_PART.test("  'Actions': ['src/components/organic/DossierRail.jsx'],"), 'a path named as data is no import').toBe(false);
     // RE-AIMED (the chair's word of 12:14 UTC): importing the bookmark's hook by name alone is no mount; the part, its sheet and every other name are the page's alone
-    // (and its second hook, which says whether it stands as the row: townPages/SaveLine.jsx, 2026-12-23)
-    const HOOK_ALONE = /\bimport\s*\{\s*(?:useHandRailActions|useRailAsRow)\s*\}\s*from\s*['"][^'"\n]*\/DossierRail(?:\.jsx)?['"]/g;
+    // (and its second hook, which says whether it stands as the row: townPages/SaveLine.jsx, 2026-12-23; and its third there, which says where a page has the lines of "Actions" drawn, 2026-12-25)
+    const HOOK_ALONE = /\bimport\s*\{\s*(?:useHandRailActions|useRailAsRow|useRowLinesPlace)(?:\s*,\s*(?:useHandRailActions|useRailAsRow|useRowLinesPlace))*\s*\}\s*from\s*['"][^'"\n]*\/DossierRail(?:\.jsx)?['"]/g;
     const importsPart = (src) => IMPORTS_THE_PART.test(src.replace(HOOK_ALONE, ''));
     expect(importsPart("import { useHandRailActions } from '../organic/DossierRail.jsx';"), 'the named hook alone is no import of the part').toBe(false);
     expect(importsPart("import { useRailAsRow } from '../organic/DossierRail.jsx';"), 'nor is its second hook alone').toBe(false);
+    expect(importsPart("import { useRailAsRow, useRowLinesPlace } from '../organic/DossierRail.jsx';"), 'nor are two of its hooks').toBe(false);
     expect(importsPart("import DossierRail, { useRailAsRow } from './organic/DossierRail.jsx';"), 'the part with that hook is an import of the part').toBe(true);
     expect(importsPart("import DossierRail, { useHandRailActions } from './organic/DossierRail.jsx';"), 'the part with the hook is an import of the part').toBe(true);
     expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && importsPart(readFileSync(p, 'utf-8')))).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);

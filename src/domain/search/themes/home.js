@@ -203,6 +203,6 @@ export const THEMES = Object.freeze([
   row('witch|village witch|hedge witch|love potion|everyday magic|household magic|folk magic', 'Hedge wizard|Hedge medicine|Minor spells|Travelling hedge wizard|Potion brewing|Curse removal|Fortune telling|Herbal remedies|Minor spells for hire|Utility enchantments', 'cauldron|herbs|spells|charms|coven'),
   row('potion|potions|elixir|healing potion|tonic|vial|potion shop|potion maker', 'Alchemist shop|Potion brewing|Potions and elixirs|Alchemist quarter|Potion production|Alchemical products', 'alchemy|brew|reagents|bubbling|flask'),
   row('veteran|veterans|old soldier|retired soldier|war stories|coming home from war', 'Veteran\'s lodge|Veteran expertise|Combat instruction', 'scars|soldiers|war|drinking|comrades'),
-  row('house fire|fire|burning|firefighter|firefighters', 'Great Fire|Water against fires', 'flames|smoke|ashes|charred|rebuilt'),
+  row('house fire|fire|burning|firefighter|firefighters', 'Water against fires', 'flames|smoke|ashes|charred|rebuilt'),
   row('missing child|lost something', 'Missing persons|Lost property|Professional city watch|Rescue operations|Town crier|Crime reporting', 'vanished|search|watch|disappeared|clue'),
 ]);

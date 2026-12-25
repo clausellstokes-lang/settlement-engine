@@ -3,8 +3,8 @@
  * 2026-12-16, "and other related pages as well").
  *
  * ONE SCREEN, TWO PLACES.
- * (i) The route's boundary in App.jsx: the page failed and the shell stands. The reading sheet in About's grammar
- *     (`.sg` > `.sg-sheet.sg-sheet--reading` > `.sg-head`), below the header strip with the room every sheet page has:
+ * (i) The route's boundary in App.jsx: the page failed and the shell stands. The one sheet in About's grammar
+ *     (`.sg` > `.sg-sheet` > `.sg-head`), below the header strip with the room every sheet page has:
  *     its heading, then its gold "Reload" and its sepia "Try again" (`onRetry`); no second line (the chair's ruling of
  *     13:11 UTC on 2026-12-16). App lays it on About's painting and paper outline while it shows (`onShown`), as the
  *     page not found; the grammar's and the wash's sheets are asked for here, since the failed page's own chunk (which
@@ -12,7 +12,7 @@
  *     on the veiled painting.
  * (ii) The root boundary in main.jsx (`ground`): the app around it failed. The same heading, set as (i) on the plain
  *     paper ground, without painting or header, with the one gold "Reload". ITS LOOK DEPENDS ON NOTHING THE FAILED APP
- *     WOULD HAVE MOUNTED: no sheet is asked for; its box, type and room are written here, the reading sheet's measures
+ *     WOULD HAVE MOUNTED: no sheet is asked for; its box, type and room are written here, the sheet's measures
  *     (styles/siteGrammar.css, sections 0 to 2) copied as values.
  * The buttons are the shared Button, eager already: a plain box of their ink until the blot's late sheet arrives. The
  * words are PAGE_FAILED_COPY's (literals: see components/pageFailedCopy.js).
@@ -23,17 +23,18 @@ import { useEffect } from 'react';
 import Button from './primitives/Button.jsx';
 import { PAGE_FAILED_COPY } from './pageFailedCopy.js';
 
-// (ii) The reading sheet's measures (styles/siteGrammar.css): the 666 px box, 56 px at its sides, its head's 36 px Lora.
+// (ii) The one paper's measures (styles/siteWash.css `--frame-max`, styles/siteGrammar.css `--sg-text`), copied as values: its width, 40 px at
+// its sides, its head twice the running text.
 const SHEET = {
-  margin: '0 auto', maxWidth: 666, boxSizing: 'border-box',
-  padding: 'var(--space-8, 40px) clamp(20px, 5vw, 56px) var(--space-9, 48px)',
-  color: 'var(--oc-ink-body, #4A3B22)', fontFamily: "'Lora', Georgia, serif", fontSize: 16, lineHeight: 1.5,
+  margin: '0 auto', maxWidth: 'clamp(1040px, 64vw, 1480px)', boxSizing: 'border-box',
+  padding: 'var(--space-8, 40px) clamp(20px, 5vw, 40px) var(--space-9, 48px)',
+  color: 'var(--oc-ink-body, #4A3B22)', fontFamily: "'Lora', Georgia, serif", fontSize: 'clamp(1rem, 0.741rem + 0.357vw, 1.3125rem)', lineHeight: 1.5,
   // ONE MOMENT, ONE THING TO DO: centred, as the page not found (CURES LOOK B 3, the consistency pass, rule (B))
   textAlign: 'center',
 };
 const HEAD = {
   margin: '0 0 var(--space-6, 24px)', color: 'var(--oc-ink-deepest, #1B1408)',
-  fontFamily: "'Lora', Georgia, serif", fontSize: 'clamp(28px, 4vw, 36px)', fontWeight: 700, lineHeight: 1.2,
+  fontFamily: "'Lora', Georgia, serif", fontSize: 'clamp(28px, 1.482rem + 0.714vw, 42px)', fontWeight: 700, lineHeight: 1.2,
 };
 
 /** The two presses: `primary` is the main action's gold blot, `secondary` the sepia (primitives/Button.jsx BLOTS). */
@@ -67,7 +68,7 @@ export default function PageFailed({ onRetry, onShown, ground = false, reload, c
   if (!ground) {
     return (
       <div role="alert" data-page-failed="" className="sg">
-        <div className="sg-sheet sg-sheet--reading">
+        <div className="sg-sheet">
           <div className="sg-head"><h1>{PAGE_FAILED_COPY.heading}</h1></div>
           <p className="sg-actions"><Presses reload={reload} onRetry={onRetry} /></p>
           {children}
