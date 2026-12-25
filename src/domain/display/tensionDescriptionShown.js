@@ -68,6 +68,7 @@ const STORED = new Set([SCARCITY_STORED_PAST, SCARCITY_STORED_LIVE]);
  */
 export function tensionDescriptionShown(settlement, tension) {
   const description = /** @type {{ description?: unknown } | null | undefined} */ (tension)?.description;
+  const written = typeof description === 'string' && writtenFor(tension, 'description'); if (written) return written; // SAMPLE WORDS: a text written for this tension is printed as written
   if (typeof description !== 'string' || isMakersWords(settlement, description)) return description;
   // RULING 122-A-3: A DM's OWN WORDS ARE NEVER RE-ANSWERED. The description is a field the DM can edit
   // (userEdits.js :: EDITABLE_FIELDS.currentTension); one the tension's ledger marks edited prints as the DM typed it.
@@ -84,3 +85,4 @@ export function tensionDescriptionShown(settlement, tension) {
   return withStop(`A critical resource, ${slashInProse(good)}, ${pricedText(description, settlement, { dear: goodIsDear(slashInProse(good), settlement) }).slice(LEAD.length)}`);
 }
 import { goodIsDear, pricedText } from './priceLines.js'; // the prices asked, on the stored prices
+import { writtenFor } from './writtenWords.js';

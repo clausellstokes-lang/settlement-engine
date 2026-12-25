@@ -178,7 +178,7 @@ function AddingPage({ kind, saveId, onClose }) {
   const teller = useTeller();
   const closedRef = useRef(false);
 
-  const base = row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null;
+  const base = useTelling(row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null); // SAMPLE WORDS: a held name is told in the words its own page prints
   const town = base?.name || '';
   const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
   const size = sizePressed !== undefined ? sizePressed : SIZES.includes(String(base?.tier)) ? String(base?.tier) : null;
@@ -378,3 +378,4 @@ function AddingPage({ kind, saveId, onClose }) {
     </Surface>
   );
 }
+import { useTelling } from '../dossier/useSampleWords.js';

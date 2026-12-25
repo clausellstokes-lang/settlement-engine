@@ -220,7 +220,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const pressureMarks = { address: PRESSURE, eyeAddress: 'block:overview.pressure', label: 'the pressure line', quill: true };
   /** The pressure line as either of its two places prints it. @param {Record<string, unknown>} props */
   const pressure = (props) => (stands(PRESSURE, ['pressureSentence'])
-    ? <p {...props} className={`${props.className || ''} ek-part`.trim()}><FieldWords part={PRESSURE} field={['pressureSentence']}><OverviewMentions text={pressureLine} /></FieldWords><PartMarks {...pressureMarks} /></p>
+    ? <p {...props} className={`${props.className || ''} ek-part`.trim()}><FieldWords part={PRESSURE} field={['pressureSentence']}><OverviewMentions text={writtenFor(r, 'pressureSentence') ?? pressureLine} /></FieldWords><PartMarks {...pressureMarks} /></p>
     : <TakenOut heading="Pressure" {...pressureMarks} />);
   // THE NOTABLE CONNECTION IS A TIE SAID AGAIN: it takes that tie's own marks, and leaves with words the maker reworded
   const phrasing = r?.prominentRelationship?.phrasing;
@@ -264,7 +264,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {/* THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner, 2026-11-01, X-37); `spatialLayout` stays in the record. */}
       {/* the town's character in the kit's curly marks (FIXES 6, (T7) (b)), as the History tab's quotation prints them */}
       {hist.historicalCharacter&&(stands(CHARACTER, ['historicalCharacter'])
-        ? <p className="lk-head__line lk-i ek-part">{'\u201C'}<FieldWords part={CHARACTER} field={['historicalCharacter']}>{withStop(thorpePrinted(hist.historicalCharacter))}</FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
+        ? <p className="lk-head__line lk-i ek-part">{'\u201C'}<FieldWords part={CHARACTER} field={['historicalCharacter']}>{writtenFor(hist, 'historicalCharacter') ?? withStop(thorpePrinted(hist.historicalCharacter))}</FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
         : <TakenOut heading="Character" {...CHARACTER_MARKS} />)}
       {!terrainInHead&&ra.terrain&&<CommaLine items={[terrainPrinted(ra.terrain)]} />}
     </>
@@ -323,7 +323,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <section className="lk-block" data-testid="overview-place">
           <SectionHead id="overview-place">{<>{headIn('Arrival scene', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="Arrival scene" spoken="the arrival scene" eyeAddress="block:overview.arrival" eyeSpoken="the arrival scene" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
           {stands(ARRIVAL, ['arrivalScene'])&&<div className="lk-prose">
-            <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{thorpePrinted(churchLineShown(r.arrivalScene, r))}</FieldWords></p>
+            <p className={/^[A-Za-z]\s/.test(writtenFor(r, 'arrivalScene') ?? r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{writtenFor(r, 'arrivalScene') ?? thorpePrinted(churchLineShown(r.arrivalScene, r))}</FieldWords></p>
           </div>}
         </section>
       )}
@@ -376,7 +376,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           {/* worst first by the word this page prints, then A to Z by the first party */}
           {conflictsWorstFirst(r.conflicts||[]).map((c,i)=>(
             <Entry key={`c${i}`} name={conflictHead(c)} word={conflictWordOf(c)}>
-              {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{thorpePrinted(c.issue)}</FieldWords></p>:null}<PointPeopleLine settlement={r} conflict={c} reader={publicDossier||playerView} />
+              {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{writtenFor(c, 'issue') ?? thorpePrinted(c.issue)}</FieldWords></p>:null}<PointPeopleLine settlement={r} conflict={c} reader={publicDossier||playerView} />
             </Entry>
           ))}
         </SectionFold>
@@ -393,10 +393,10 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {r.settlementReason&&(
         <SectionFold head={<>{headIn('Settlement Origin', DEVICE_CHOICES.headCase)}<PartMarks address={ORIGIN} label="Settlement Origin" spoken="settlement origin" eyeAddress="block:overview.origin" eyeSpoken="settlement origin" quill={Array.isArray(r.settlementReason) || typeof r.settlementReason === 'string'} /></>} id="overview-origin">
           <Quotation lines={Array.isArray(r.settlementReason)
-            ? r.settlementReason.map((line, j) => ({ line, j })).filter(({ j }) => stands(ORIGIN, ['settlementReason', j])).map(({ line, j }) => <FieldWords key={j} part={ORIGIN} field={['settlementReason', j]}>{line}</FieldWords>)
+            ? r.settlementReason.map((line, j) => ({ line, j })).filter(({ j }) => stands(ORIGIN, ['settlementReason', j])).map(({ line, j }) => <FieldWords key={j} part={ORIGIN} field={['settlementReason', j]}>{writtenFor(r.settlementReason, j) ?? line}</FieldWords>)
             : typeof r.settlementReason === 'string'
-              ? (stands(ORIGIN, ['settlementReason']) ? [<FieldWords key="o" part={ORIGIN} field={['settlementReason']}>{Ti(r.settlementReason)}</FieldWords>] : [])
-              : [Ti(r.settlementReason?.primary||r.settlementReason)]} />
+              ? (stands(ORIGIN, ['settlementReason']) ? [<FieldWords key="o" part={ORIGIN} field={['settlementReason']}>{writtenFor(r, 'settlementReason') ?? Ti(r.settlementReason)}</FieldWords>] : [])
+              : [writtenFor(r.settlementReason, 'primary') ?? Ti(r.settlementReason?.primary||r.settlementReason)]} />
         </SectionFold>
       )}
 
@@ -405,7 +405,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {connection&&(
         <section className="lk-block">
           <SectionHead id="overview-connection"><>{headIn('Notable connection', DEVICE_CHOICES.headCase)}{saidTieAt && <PartMarks address={saidTieAt} label={`${saidTie.npc1Name} and ${saidTie.npc2Name}`} eye quill />}</></SectionHead>
-          <p className="lk-overview-prose lk-i"><OverviewMentions text={phrasing} /></p>
+          <p className="lk-overview-prose lk-i"><OverviewMentions text={writtenFor(r.prominentRelationship, 'phrasing') ?? phrasing} /></p>
           {onNavigateTab&&<p className="lk-overview-verbs"><Verb onAction={()=>onNavigateTab('relationships')}>Go to Relationships</Verb></p>}
         </section>
       )}
@@ -419,10 +419,10 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <section className="lk-block">
           <SectionHead id="overview-coherence">What the facts leave out</SectionHead>
           {r.coherenceNotes?.filter(n=>n.severity==='contradiction').map((note,i)=>(
-            <Entry key={`x${i}`} name={null} todayStripe={swatch['#8B3A1A']}>{coherenceNotePrinted(note.note||Ti(note))}</Entry>
+            <Entry key={`x${i}`} name={null} todayStripe={swatch['#8B3A1A']}>{writtenFor(note, 'note') ?? coherenceNotePrinted(note.note||Ti(note))}</Entry>
           ))}
           {r.coherenceNotes?.filter(n=>n.severity!=='contradiction').map((note,i)=>(
-            <Entry key={`n${i}`} name={null} todayStripe={swatch['#1A3A8B']}>{coherenceNotePrinted(note.note||Ti(note))}</Entry>
+            <Entry key={`n${i}`} name={null} todayStripe={swatch['#1A3A8B']}>{writtenFor(note, 'note') ?? coherenceNotePrinted(note.note||Ti(note))}</Entry>
           ))}
         </section>
       )}
@@ -462,3 +462,4 @@ import { orderByName } from '../../../design/organic/lookOrder.js'; import { con
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { READERS_CRISIS_PLACE } from '../../../domain/dossier/searchPlaces.js'; // where a reader's search opens this page at the crisis; at the end of the file, so no cited line moves
 import PointPeopleLine from './PointPeopleLine.jsx'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
+import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

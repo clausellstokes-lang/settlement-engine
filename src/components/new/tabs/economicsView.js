@@ -111,7 +111,7 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
 export function shadowOf(s) {
   const sp = s?.economicState?.safetyProfile;
   const bmc = shadowCaptureShown(sp) ?? 0;
-  const dragDesc = sp?.economicDragDesc;
+  const dragDesc = writtenFor(sp, 'economicDragDesc') ?? sp?.economicDragDesc;
   const crimChains = chainsOnPage(s).filter(c => c.needKey === 'criminal_economy');
   if (!sp || !bmc) return null;
   const scaleNote = bmc >= 30
@@ -197,3 +197,4 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
 export const neighbourLinksShown = (links, s, audience) => (links || []).filter((l) => l.direction === 'import' || magicalGoodOfferedHere(l.good, s, { audience }));
 import { chainsOnPage } from '../../../domain/display/chainsOnPage.js';
 import { magicalGoodOfferedHere } from '../../../domain/display/tradeListDisplay.js';
+import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

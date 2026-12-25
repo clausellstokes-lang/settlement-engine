@@ -182,10 +182,10 @@ export function ConflictEntry({ conflict: c, settlement = null, reader = false }
   const address = cardPartAddress('conflict', c);
   return (
     <Entry className="lk-relationships-conflict"
-      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> against <MentionText text={c.parties?.[1]} structural/>{c.issue && stands(address, ['issue']) ? <>{' · '}<FieldWords part={address} field={['issue']}>{c.issue}</FieldWords></> : ''}
+      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> against <MentionText text={c.parties?.[1]} structural/>{c.issue && stands(address, ['issue']) ? <>{' · '}<FieldWords part={address} field={['issue']}>{writtenFor(c, 'issue') ?? c.issue}</FieldWords></> : ''}
         {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} against ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye quill={!!c.issue || !!c.stakes} />}</>}>
       {!c.issue && (c.desc || c.description) && <p><MentionText text={c.desc || c.description}/></p>}<PointPeopleLine settlement={settlement} conflict={c} reader={reader} />
-      {c.stakes && stands(address, ['stakes']) && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <FieldWords part={address} field={['stakes']}><MentionText text={c.stakes}/></FieldWords></p>}
+      {c.stakes && stands(address, ['stakes']) && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <FieldWords part={address} field={['stakes']}><MentionText text={writtenFor(c, 'stakes') ?? c.stakes}/></FieldWords></p>}
     </Entry>
   );
 }
@@ -339,3 +339,4 @@ import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // CULTURE
 import { contactDescriptionAsHeld } from '../../../domain/relationships/neighbourBackLink.js'; // 127-40 N4: the stored contact sentence, as the card prints its two people
 import { peopleShownOf } from '../../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import PointPeopleLine from './PointPeopleLine.jsx'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
+import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

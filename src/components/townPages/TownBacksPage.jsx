@@ -91,7 +91,8 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     return toldWhole(tellTogether(/** @type {any} */ (laid)), () => false, base, after, summary, { ofPowers: true });
   }, [town, row, read, name, at, count, steps, base]);
   const teller = useTeller();
-  const explain = useCallback((/** @type {string} */ who) => nameTold(town && withPowersNamed(town, new Set([who.toLowerCase()])), foundKey({ group: 'Powers', name: who })), [town]);
+  const told = useTelling(town); // SAMPLE WORDS: a power is told in the words its own page prints
+  const explain = useCallback((/** @type {string} */ who) => nameTold(told && withPowersNamed(told, new Set([who.toLowerCase()])), foundKey({ group: 'Powers', name: who })), [told]);
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
@@ -208,3 +209,4 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     </Surface>
   );
 }
+import { useTelling } from '../dossier/useSampleWords.js';

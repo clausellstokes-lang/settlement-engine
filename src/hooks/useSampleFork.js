@@ -23,6 +23,7 @@ import { useStore } from '../store/index.js';
 import { GENERATION_INTENT_SAMPLE_FORK } from '../lib/generationIntent.js';
 import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import { noteVisited, visitOf } from '../lib/sampleVisit.js';
+import { askForWords } from '../lib/sampleWordsLoad.js';
 
 /**
  * @param {{ onNavigate?: (view: string) => void }} props
@@ -40,7 +41,7 @@ export default function useSampleFork({ onNavigate }) {
     clearRefusal?.();
     setBusyId(sample.id);
     try {
-      const { seed, options } = visitOf(sample);
+      const { seed, options } = visitOf(sample); void askForWords(sample.id); // what is written for it comes while it is forged
       // `at` names WHERE the reader pressed: one record is painted by every set of cards on a page, and only this surface says it.
       const forged = await generate(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, ...options, at: REFUSAL_SURFACES.FOUNDING_WORLDS });
       // A refusal is already recorded by the gate that made it; rendering it is all
