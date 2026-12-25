@@ -186,7 +186,7 @@ describe('the site bar\'s Forge on the saved page', () => {
     act(() => { through = sendForgeFromBar(); });
     expect(through).toBe(true);
     await waitFor(() => expect(useStore.getState().settlement).toBeNull());
-    expect(screen.queryByText('Leave this draft?')).toBeNull();
+    expect(screen.queryByText('Leave without saving?')).toBeNull();
     expect(screen.queryByTestId('page')).toBeNull();
   });
 

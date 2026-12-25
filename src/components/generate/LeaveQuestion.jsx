@@ -10,7 +10,7 @@ import { PAGE_MAX } from '../theme.js';
 
 /** The town's own page, and the bookmark in it, whose lines hold the save and so leave the question standing. */
 const TOWN = '.lk-dossier-card';
-const BOOKMARK = '.lk-dr, .lk-dr-row';
+const BOOKMARK = '.lk-dr, .lk-dr-row__more, .lk-dr-row__menu';
 const TAB_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End']);
 
 /** Whether this is the person going on in the town: a page of it opened, a control of it pressed, words typed into it. @param {Event} e */

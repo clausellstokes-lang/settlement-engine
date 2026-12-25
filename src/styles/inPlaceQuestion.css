@@ -5,7 +5,7 @@
 .lk-question__title { margin: 0; color: var(--oc-ink-strong); font-size: inherit; font-weight: 700; line-height: 1.3; }
 .lk-question__body { margin: 0; color: var(--oc-ink-body); font-size: 0.9em; line-height: 1.45; }
 .lk-question__answers { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.15rem; }
-/* A question that stands over a dossier, outside its card ("Leave this draft?"): on the edges of the dossier's text, the sheet's own
+/* A question that stands over a dossier, outside its card ("Leave without saving?"): on the edges of the dossier's text, the sheet's own
    side room (organicDevices.css `.lk-page`) within the card's 1 px of border, measured as there by the sheet's width. */
 .lk-question-on-sheet { container-type: inline-size; }
 .lk-question-on-sheet > .lk-question { padding-left: calc(clamp(1rem, 4cqi, 2.5rem) + 1px); padding-right: calc(clamp(1rem, 4cqi, 2.5rem) + 1px); }
