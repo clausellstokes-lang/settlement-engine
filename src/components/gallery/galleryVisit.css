@@ -5,7 +5,7 @@
  * and the maker's other settlements are the dossier's last tab, "Community" (unit (53)).
  */
 
-.gv-page { position: relative; isolation: isolate; min-height: 100vh; }
+.gv-page { position: relative; isolation: isolate; } /* no floor of its own: main keeps one, and a short page scrolled past its foot over the picture alone (2026-12-25) */
 
 /* THE GROUND: the picture fills the window behind the page; the veil keeps a clear band at the top and lays the paper over the
    rest, so that no word stands on the picture itself. */

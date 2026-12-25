@@ -635,6 +635,12 @@
    than the window (`--wash-fband`, the footer's own torn head over its lower part), then the footer. No page's paper runs on under the
    footer any more. The last thing on a sheet brings no margin of its own (siteGrammar.css, 1), so the rule holds for each page.
    A phone's ground is the paper's own tone: there the text ends, and 40 px lower the footer begins (4 and 6 above). */
+/* A PAGE SHORTER THAN ITS BOOKMARK is as long as the bookmark: the box hangs on the sheet's side, and past the sheet's foot that side of it
+   would stand bare and straight on the picture. The three numbers are the bookmark's own (organic/DossierRail.jsx: where the box and the
+   tab begin on the page at rest, and the box's height); they are there only while the box stands. */
+@media (min-width: 80rem) {
+  .page-wash[data-sheet="dossier"] .lk-dr-frame .lk-sl-sheet { min-height: calc(min(var(--lk-bm-at) + var(--lk-bm-h), 100vh - var(--sf-footer-inset, 0px)) - var(--lk-bm-rest)); }
+}
 /* ON A SETTLEMENT'S PAGE LIKEWISE: whatever stands last on a tab, as deep as it lies, keeps none of the room it holds against what would
    follow it (a block's, a fold's, an entry's, the sharing form's), so every tab's paper ends the same length under its last line. */
 .page-wash[data-sheet="dossier"] .lk-page > :last-child,
