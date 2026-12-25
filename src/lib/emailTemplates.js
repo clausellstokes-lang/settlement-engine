@@ -6,10 +6,10 @@
  * (supabase/functions/send-email) renders them through `renderTemplate`
  * below by name + payload.
  *
- * Voice: matches the simulation-first identity established in Tier
- * 7.12-7.13. Emails never say "AI-generated"; settlement work is
- * "simulated", narrative work is "refined". Tone is parchment-formal,
- * never enthusiastic-app-default.
+ * Voice: part two of docs/BRAND_AND_STYLE.md, chapter 17, "Mail": the subject
+ * says what has happened or what will, the first line is the matter itself,
+ * and there is one matter to a mail. How a mail looks: section 9 of the
+ * same guide.
  *
  * Templates here are also imported by the unit tests so renders are
  * verified without round-tripping through Supabase.

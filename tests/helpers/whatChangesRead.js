@@ -17,6 +17,7 @@ import { quarrelChoices } from '../../src/domain/townEdit/setQuarrel.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { unityOf } from '../../src/generators/people/unity.js';
 import { statusCase } from '../../src/domain/display/labelCase.js';
+import { tieKindShown } from '../../src/domain/relationships/cardTies.js';
 import { powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
 
 export const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
@@ -128,10 +129,16 @@ const rolesOf = (s) => list([s.stress].flat()).map((c) => [c.type, new Map(), c]
  * WHO STANDS FOR EACH POWER IN A CONFLICT, read here with none of the code under test (CONFLICT PEOPLE, 2026-12-25): a person is on the side of the
  * power they lead, else of the power their institution gives most to; two are at odds by an open tie of type enemy or rival, or of a tense kind;
  * the best pair is the one whose worse place is best, then the two places together, enemies and rivals before a tense tie, then the roster. Where
- * no two stand at odds, the first in rank of each side. @param {any} s @param {any} c @returns {{ people: Array<string | null>, atOdds: boolean }}
+ * no two stand at odds, the first in rank of each side. @param {any} s @param {any} c @returns {{ people: Array<string | null>, atOdds: boolean, pairs: string[][] }}
  */
+// set to the chair's ruling of 2026-12-25: an old debt and money on account are no strain
+const TENSE = ['gov_mil_friction', 'mutual_leverage', 'secret_between', 'econ_crim_exploitation', 'gov_econ_dependence', 'family_complication'];
+const TENSE_NAMES = ['Jurisdictional Tension', 'Mutual Leverage', 'A Secret Between Them', 'Protection Arrangement', 'Financial Dependence', 'Family Complication'];
+/** Is this tie a tense one? Never an enemy's or a rival's, never a covert one. @param {any} t */
+const tenseTie = (t) => t.covert !== true && !['enemy', 'rival'].includes(t.type) && (TENSE.includes(t.archetypeKey) || (t.archetypeKey == null && TENSE_NAMES.includes(t.typeName)));
+/** Does this tie set its two at odds? @param {any} t */
+const oddsTie = (t) => t.covert !== true && (['enemy', 'rival'].includes(t.type) || tenseTie(t));
 function standFor(s, c) {
-  const TENSE = ['gov_mil_friction', 'mutual_leverage', 'secret_between', 'econ_crim_exploitation', 'gov_econ_dependence', 'old_debt', 'money_on_account', 'family_complication'];
   const [A, B] = c.parties;
   const roster = list(s.npcs).filter((p) => p.id != null && p.ousted !== true);
   const ms = (p) => list(p.memberships).filter((m) => typeof m.power === 'string');
@@ -142,7 +149,7 @@ function standFor(s, c) {
   const at = new Map(roster.map((p, i) => [String(p.id), i]));
   const pairs = [];
   for (const t of list(s.relationships)) {
-    const tense = t.covert !== true && !['enemy', 'rival'].includes(t.type) && (TENSE.includes(t.archetypeKey) || (t.archetypeKey == null && ['Jurisdictional Tension', 'Mutual Leverage', 'A Secret Between Them', 'Protection Arrangement', 'Financial Dependence', 'Outstanding Debt', 'Money on Account', 'Family Complication'].includes(t.typeName)));
+    const tense = tenseTie(t);
     if (t.covert === true || (!['enemy', 'rival'].includes(t.type) && !tense)) continue;
     const [x, y] = [roster[at.get(String(t.from))], roster[at.get(String(t.to))]];
     if (!x || !y || x === y || !side(x) || !side(y) || side(x) === side(y)) continue;
@@ -150,13 +157,15 @@ function standFor(s, c) {
     pairs.push({ p, q, worse: Math.max(place(p, A), place(q, B)), both: place(p, A) + place(q, B), soft: tense ? 1 : 0 });
   }
   pairs.sort((u, v) => (u.worse - v.worse) || (u.both - v.both) || (u.soft - v.soft) || (at.get(String(u.p.id)) - at.get(String(v.p.id))) || (at.get(String(u.q.id)) - at.get(String(v.q.id))));
-  if (pairs.length) return { people: [String(pairs[0].p.id), String(pairs[0].q.id)], atOdds: true };
-  const first = (power, other, not) => roster.filter((p) => p !== not && ms(p).some((m) => m.power === power))
+  const all = pairs.map(({ p, q }) => [String(p.id), String(q.id)]);
+  if (pairs.length) return { people: [String(pairs[0].p.id), String(pairs[0].q.id)], atOdds: true, pairs: all };
+  // whoever is on the other side stands for it, never for this one (the chair's ruling of 2026-12-25)
+  const first = (power, other, not) => roster.filter((p) => p !== not && side(p) !== other && ms(p).some((m) => m.power === power))
     .map((p) => ({ p, own: side(p) === power ? 0 : 1, place: place(p, power), i: at.get(String(p.id)) }))
     .sort((u, v) => (u.own - v.own) || (u.place - v.place) || (u.i - v.i))[0]?.p ?? null;
   const one = first(A, B, null);
   const two = first(B, A, one);
-  return { people: [one ? String(one.id) : null, two ? String(two.id) : null], atOdds: false };
+  return { people: [one ? String(one.id) : null, two ? String(two.id) : null], atOdds: false, pairs: all };
 }
 /** A power as a sentence names it, for the names the settlements of this proof hold. @param {string} power */
 const inSentence = (power) => powerNameWithArticle(power);
@@ -170,16 +179,16 @@ export function movedBetween(stood, b) {
   const people = (s) => new Map(list(s.npcs).map((p) => [String(p.id), p]));
   const [was, now] = [people(a), people(b)];
   const nameOf = (id) => (now.get(String(id)) ?? was.get(String(id))).name;
-  const ties = betweenBoth(a, b, (s) => list(s.relationships).map((t) => [String(t.from), String(t.to), statusCase(t.typeName || t.type)]), (x, y, k) => `${nameOf(x)} and ${nameOf(y)}: ${k}`);
+  const ties = betweenBoth(a, b, (s) => list(s.relationships).map((t) => [String(t.from), String(t.to), tieKindShown(t.typeName || t.type)]), (x, y, k) => `${nameOf(x)} and ${nameOf(y)}: ${k}`);
   // a tie that keeps its two and its kind and is told in other words; one whose words only took a new name, of a person or of a power, is not
   const given = new Set([...[...anew].map((pair) => pair.join(' ')), ...[...was].filter(([id, p]) => now.has(id) && now.get(id).name !== p.name).flatMap(([id, p]) => `${p.name} ${now.get(id).name}`)].flatMap((names) => names.toLowerCase().split(/[\s'\u2019,.;:-]+/)));
   /** two sentences less every word of a name that was given or lost */
   const less = (said) => said.split(/[\s'\u2019,.;:-]+/).filter((w) => !given.has(w.toLowerCase())).join(' ');
   const saysOther = (x, y) => (given.size ? less(x) !== less(y) : x !== y);
-  const keyOf = (t) => [t.from, t.to, statusCase(t.typeName || t.type)].join('>');
+  const keyOf = (t) => [t.from, t.to, tieKindShown(t.typeName || t.type)].join('>');
   const said = (t) => [words(t.description), words(t.tension)].join(' | ');
   const otherWords = list(b.relationships).filter((t) => { const old = list(a.relationships).find((o) => keyOf(o) === keyOf(t)); return old && saysOther(said(old), said(t)); })
-    .map((t) => `${nameOf(t.from)} and ${nameOf(t.to)}: ${statusCase(t.typeName || t.type)}`);
+    .map((t) => `${nameOf(t.from)} and ${nameOf(t.to)}: ${tieKindShown(t.typeName || t.type)}`);
   const fights = betweenBoth(a, b, (s) => list(s.conflicts).filter((c) => !c.parties.some((x) => hidden.has(x))).map((c) => [words(c.parties[0]), words(c.parties[1]), words(c.issue)]), (x, y, k) => `${x} against ${y}: ${k}`);
   const at = (s, name) => list(s.npcs).filter((p) => p.institution?.kind === 'house' && p.institution.key === name).length;
   const place = (p, power) => { const m = list(p?.memberships).find((x) => x.power === power); return m ? m.rank ?? 0 : null; };
@@ -194,10 +203,14 @@ export function movedBetween(stood, b) {
   return {
     tiesNew: ties.came, tiesEnded: ties.went, tiesChanged: [...ties.moved, ...otherWords].sort(),
     conflictsNew: fights.came,
-    // a conflict that went with nobody left at odds across its two powers, where two were, is told as ended in peace
+    // a conflict that went where two who stood at odds across its two powers have no tie at odds left, everybody who stood at odds still there, is told
+    // as ended in peace (set to the chair's ruling of 2026-12-25: whoever the places laid anew set at odds, it ended)
     conflictsEnded: fights.went.map((line) => {
       const c = told(a).find((x) => `${words(x.parties[0])} against ${words(x.parties[1])}: ${words(x.issue)}` === line);
-      return c && standFor(a, c).atOdds && !standFor(b, c).atOdds ? `The conflict between ${inSentence(c.parties[0])} and ${inSentence(c.parties[1])} ends.` : line;
+      const stood = c ? standFor(a, c).pairs : [];
+      const here = new Set(list(b.npcs).filter((p) => p.id != null && p.ousted !== true).map((p) => String(p.id)));
+      const still = ([x, y]) => list(b.relationships).some((t) => oddsTie(t) && [String(t.from), String(t.to)].sort().join('>') === [x, y].sort().join('>'));
+      return stood.length && stood.every(([x, y]) => here.has(x) && here.has(y)) && !stood.every(still) ? `The conflict between ${inSentence(c.parties[0])} and ${inSentence(c.parties[1])} ends.` : line;
     }).sort(),
     // who stands for a power in a conflict that stands on both sides, where it is another now
     conflictsChanged: [...told(b).filter((c) => told(a).some((x) => JSON.stringify([x.parties, x.issue]) === JSON.stringify([c.parties, c.issue]))).flatMap((c) => {

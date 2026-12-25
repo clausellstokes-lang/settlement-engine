@@ -38,7 +38,8 @@ const GONE = [
   ['B07357', 'r2r-hamlet-10', 'Catch landed here and sold fresh or preserved', SILENT],
   ['B07361', 'r2r-town-3', 'Fish is sold here, fresh or preserved', 'The fishery here is fished out; the fish sold now is salted and bought in.'],
   ['18655', 'r2s-succession_void-hamlet-0', 'provides dressed stone to builders nearby', "Stone Quarrying :: Stone is quarried here for the place's own building."],
-  ['07231', 'r2r-village-9', 'Duties and warehouse fees on goods passing through', 'Entrepôt Trade :: Goods passing through the crossroads, and what their traders spend while they stop.'],
+  // RE-KEYED BY IDENTITY 2026-12-25 (the income line is filed only where a ware passes): the first village of the family with the line; nothing passes at r2r-village-9
+  ['07231', 'r2r-village-15', 'Duties and warehouse fees on goods passing through', 'Entrepôt Trade :: Goods passing through the crossroads, and what their traders spend while they stop.'],
   ['11808', 'r2s-under_siege-metropolis-1', 'all from trade with other lands', 'International Commerce :: '],
   // RE-KEYED BY IDENTITY 2026-11-18 (LEFT-KEYS K1, R8): the supply rule (BIRTH-3, BR4/BR5) has r2r-hamlet-30 and r2r-city-36
   // buy their ore in ("Iron ore" on the import list), so the hook is true there now. The same claim on the 720's towns that

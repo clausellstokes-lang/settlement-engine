@@ -22,6 +22,8 @@ export const SEARCH_PAGE = Object.freeze({
   gallery: 'Search the Gallery for “{words}”',
   none: 'Nothing here matches “{words}”.',
   support: 'Ask Support',
+  /** While a sample settlement opens, as its button says elsewhere. */
+  opening: 'Opening…',
   unread: 'Your settlements did not load, so they are not searched.',
   spokenOne: '1 result',
   spokenMany: '{count} results',
@@ -46,10 +48,13 @@ export const accountLines = Object.freeze({
   data: 'What we record, and how to delete your work or your account.',
   messages: 'What other people and SettlementForge write to you.',
   preferences: 'The side the bookmark is on, and the email about new features.',
-  security: 'Your password, your recovery questions and the devices signed in.',
+  security: 'Your password, your recovery questions and where you are signed in.',
   subscription: 'Your plan, your credits and your receipts.',
   support: 'Your tickets, and the answers to them.',
 });
 
 /** @param {string} line @param {Record<string, string | number>} vars */
 export const fill = (line, vars) => line.replace(/\{(\w+)\}/g, (whole, name) => (Object.hasOwn(vars, name) ? String(vars[name]) : whole));
+
+/** The quiet word over what only belongs to the words typed, the same in every search of the site. */
+export const RELATED_WORD = 'Related';

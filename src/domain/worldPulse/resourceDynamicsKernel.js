@@ -44,6 +44,7 @@
 
 import { clamp01 } from '../../kernel/math.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { passingRootOf } from '../facts/passingHere.js';
 import { slugify } from '../../kernel/slugify.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { RETIRED_CHAIN_ALIASES } from '../../data/goods/chains.js';
@@ -524,11 +525,11 @@ export function reconcileProductionAfterResourceChange(economicState, ctx) {
   const tier = String(settlement?.tier || 'village');
   const route = routeOf(settlement, config);
   const magic = config.magicExists === false ? 0 : (Number.isFinite(config.priorityMagic) ? Number(config.priorityMagic) : 50);
-  const seed = /** @type {{ _seed?: string | null } | null | undefined} */ (/** @type {unknown} */ (settlement))?._seed ?? null; // what passes through is the settlement's own draw
+  const passing = passingRootOf(settlement); // what passes through is the settlement's own draw, or what a record without a seed holds
   // tradeDependencies=[] — it only ENRICHES chain status, never which chains are
   // active, so the active-chain SET (and thus the delta) is independent of it.
-  const before = /** @type {RDChain[]} */ (/** @type {unknown} */ (computeActiveChains(institutions, oldResources, tier, route, [], oldDepleted, magic, [], seed)));
-  const after = /** @type {RDChain[]} */ (/** @type {unknown} */ (computeActiveChains(institutions, newResources, tier, route, [], newDepleted, magic, [], seed)));
+  const before = /** @type {RDChain[]} */ (/** @type {unknown} */ (computeActiveChains(institutions, oldResources, tier, route, [], oldDepleted, magic, [], passing)));
+  const after = /** @type {RDChain[]} */ (/** @type {unknown} */ (computeActiveChains(institutions, newResources, tier, route, [], newDepleted, magic, [], passing)));
   /** @param {RDChain} c */
   const cidOf = (c) => `${c.needKey}.${c.chainId}`;
   const beforeIds = new Set(before.map(cidOf));

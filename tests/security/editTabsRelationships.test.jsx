@@ -3,8 +3,8 @@
  * editTabsRelationships.test.jsx: EDIT TABS 1's GUARANTEES ON THE RELATIONSHIPS TAB (security class by guarantee; the start file's
  * G-T1 to G-T5, the chair's rule (m) and G-T7).
  *   G-T1: with the kit inert the tab carries no trace of the kit, and its markup equals the tab with the kit's parts taken away.
- *   G-T2: in Edit mode every tie and every conflict carries its eye by its veil address, on its lead line; nothing else carries a
- *     mark; a tie with words of its own carries its quill; a conflict never takes one.
+ *   G-T2: in Edit mode every tie carries its eye by its veil address, on its lead line; nothing else carries a mark; a tie with words
+ *     of its own carries its quill. (A conflict between two powers stands on the Power page alone: editTabsPower.test.jsx.)
  *   G-T3: every press of a mark goes through the kit's one door; nothing else is written; no fold or filter moves.
  *   G-T4: nothing of how a person looks, talks or fidgets is printed, in or out of Edit mode.
  *   G-T5: a tie whose words are all deleted keeps its marks.
@@ -35,10 +35,9 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const town = editTabsTown();
 const TIES = town.relationships.map((t) => `card:relationship:${CARD_KINDS.relationship.idOf(t)}`);
-const CONFLICTS = town.conflicts.map((c) => `card:conflict:${CARD_KINDS.conflict.idOf(c)}`);
-const ALL = [...TIES, ...CONFLICTS];
+const ALL = [...TIES];
 /** The ties with words of their own (the quill's census). */
-const QUILLED = [...(town.relationships.filter((t) => t.description || t.tension).map((t) => `card:relationship:${CARD_KINDS.relationship.idOf(t)}`)), ...CONFLICTS]; // QUILLS 1: a quarrel's own quill
+const QUILLED = town.relationships.filter((t) => t.description || t.tension).map((t) => `card:relationship:${CARD_KINDS.relationship.idOf(t)}`);
 const kitOf = (over = {}) => ({ ...INERT_KIT, owner: true, hasPart: (a) => partAt(town, a) !== null, toggleHide: vi.fn(),
   openPart: vi.fn(), ...over });
 const draw = (kit, props = {}) => render(kit
@@ -100,7 +99,7 @@ describe('G-T1: nothing of the kit unless the maker\'s own page turned it on', (
   });
 });
 
-describe('G-T2: every tie and conflict carries its eye, a tie with words and a conflict its quill, and nothing else carries a mark', () => {
+describe('G-T2: every tie carries its eye, a tie with words its quill, and nothing else carries a mark', () => {
   it('a census over the tab\'s parts', () => {
     const { container } = draw(kitOf({ editing: true }));
     const parts = [...container.querySelectorAll('[data-edit-kit-part]')].map((el) => el.getAttribute('data-edit-kit-part'));
@@ -109,11 +108,9 @@ describe('G-T2: every tie and conflict carries its eye, a tie with words and a c
     expect(container.querySelectorAll('[data-mark="open-eye"]').length).toBe(ALL.length);
     for (const a of ALL) expect(container.querySelectorAll(`[data-edit-kit-part="${a}"] [data-mark="quill"]`).length).toBe(QUILLED.includes(a) ? 1 : 0);
     expect(container.querySelectorAll('[data-mark="quill"]').length).toBe(QUILLED.length);
-    expect(QUILLED.length).toBe(2 + CONFLICTS.length);
+    expect(QUILLED.length).toBe(2);
     for (const el of container.querySelectorAll('[data-edit-kit-part]')) expect(el.closest('.lk-entry__lead')).not.toBeNull();
     expect(container.querySelector('[aria-label="Hide Alda Reeve and Bran Smith"]')).not.toBeNull();
-    // the conflict named by its own head as the tab prints it (the chair's word of 21:16 UTC, point 5)
-    expect(container.querySelector('[aria-label="Hide Moderate tension Council against Guild · Who sets the ford toll"]')).not.toBeNull();
   });
   it('in Edit mode a tie\'s marks stand first in its lead line (a phone floats them at the right of its FIRST line); out of it, last', () => {
     const on = draw(kitOf({ editing: true }));
@@ -126,13 +123,11 @@ describe('G-T2: every tie and conflict carries its eye, a tie with words and a c
     expect(after.closest('.lk-entry__parts')).not.toBeNull();
     expect(after.nextElementSibling).toBeNull();
   });
-  it('the kind: a tie is a card of the veil\'s `relationship` in the town\'s ties; its fields its two stored sentences; a quarrel its own kind', () => {
+  it('the kind: a tie is a card of the veil\'s `relationship` in the town\'s ties; its fields its two stored sentences', () => {
     expect(PART_KINDS.tie).toEqual({ card: 'relationship', lists: [['relationships']], heading: 'NPC Relationships',
       fields: [['description', null], ['tension', null]] });
     expect(partFields(town, TIES[0]).map((f) => f.field.join('.'))).toEqual(['description', 'tension']);
     expect(partFields(town, TIES[2])).toEqual([]);
-    expect(Object.values(PART_KINDS).filter((k) => k.card === 'conflict').map((k) => k.fields.map(([f]) => f))).toEqual([['issue', 'stakes', 'plotHooks']]);
-    expect(partAt(town, CONFLICTS[0])?.kind).toBe('quarrel');
   });
 });
 

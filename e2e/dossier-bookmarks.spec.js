@@ -2,8 +2,8 @@
  * THE BOOKMARKS OF THE DOSSIER, IN A REAL BROWSER, STEP 1: THE FUNCTION (FIRST SCREEN 2, the twentieth chair, 2026-12-14; the
  * owner's words ruled in T-26 point 2). On the maker's saved page at windows 1,366 by 768 and 1,920 by 1,080: (a) NO PART OF THE
  * BOOKMARKS MEETS THE PAGE'S COLUMN, open or hidden, and none stands over a letter of it; (b) UNDER THE PANEL NOTHING IN THE MARGIN
- * PAINTS PAPER: the margin there is the same, pixel for pixel, with the dossier's card not drawn at all; (c) FROZEN: at the page's
- * top the panel stands at the column's top, and scrolled it stands at the site's header at two depths; (f) HIDDEN, THE COLUMN
+ * PAINTS PAPER: the margin there is the same, pixel for pixel, with the dossier's card not drawn at all; (c) at the page's
+ * top the panel stands at the column's top, and scrolled it stands 48 px under the site's header at two depths; (f) HIDDEN, THE COLUMN
  * TAKES THE ROOM. And (g) a signed-out visitor's draft, which has nothing to show, keeps no margin; (h) below the frame's floor,
  * the row and no panel. Its jsdom half is tests/ui/dossierBookmarks.test.jsx. The real app through the repository's own browser
  * seam: the e2e dev server's local data, a signed-in free account by the mock key (flow-c's way) for the maker's page.
@@ -63,7 +63,7 @@ async function makerPage(page) {
   // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): in the box, or under the docked row's
   // "Actions" where the box does not stand.
   await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
-  if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+  if (await page.locator('.lk-dr-row__more[data-part="actions"]').isVisible()) await page.locator('.lk-dr-row__more[data-part="actions"] > summary').click();
   const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
   await expect(save).toBeVisible({ timeout: 40_000 });
   await save.click();
@@ -107,14 +107,17 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
       });
       if (rules.search === null) faults.push(`${at} top: no search line`);
       else if (Math.abs(rules.box - rules.search) > 1) faults.push(`${at} top: the box's first rule ${rules.box.toFixed(1)}, the search line's ${rules.search.toFixed(1)}`);
-      // (c) frozen: scrolled to two depths of the dossier past where the panel meets the site's header, it stands there
+      // (c) scrolled to two depths of the dossier past where the panel meets its place, it stands there. RE-AIMED (the owner's words of about 01:17 UTC on
+      // 2026-12-25: "it should travel up to the top with the initial scroll down but not all the way to where it is flush with the arrow ... and there it will
+      // find its place to stay"): was its spot at rest. The rule at every depth: e2e/bookmarks-one-spot.spec.js
+      const stay = await page.evaluate(() => (document.querySelector('header').getBoundingClientRect().bottom || 0) + 3 * parseFloat(getComputedStyle(document.documentElement).fontSize));
       const meet = m.column.top - m.dock;
       const last = Math.min(m.column.top + m.column.height - m.rail.height - m.dock, await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight));
       if (width === 1366 && last - meet < 200) faults.push(`${at}: the page does not scroll far enough to read the pin (${meet} to ${last})`);
       for (const depth of last - meet >= 200 ? [0.25, 0.75] : []) {
         await scrollTo(page, Math.round(meet + (last - meet) * depth));
         const d = await page.evaluate(measure);
-        if (Math.abs(d.rail.top - m.rail.top) > 1) faults.push(`${at} at ${depth}: the panel's top ${d.rail.top}, its spot ${m.rail.top}`);
+        if (Math.abs(d.rail.top - stay) > 1) faults.push(`${at} at ${depth}: the panel's top ${d.rail.top}, its place ${stay}`);
         if (d.under.length) faults.push(`${at} at ${depth}: under the bookmarks: ${d.under.join('; ')}`);
       }
       // (b) under the panel nothing paints paper: RE-AIMED BY FIRST SCREEN 5 to the box form (T-34 point 2 (b): "as short as what it

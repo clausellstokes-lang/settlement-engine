@@ -1,11 +1,11 @@
 /**
  * tabs/relationshipsView.js: THE RELATIONSHIPS TAB'S DERIVATIONS (LOOK WORLD A 3, 2026-12-15; LOOK-ALL-COMMON point B),
- * moved UNCHANGED from the tab (RelationshipsTab.jsx) and from the three card parts it drew (npcComponents.jsx ::
- * NPCRelCard2, ConflictCard; neighbourComponents.jsx :: NeighbourLinkCard), which the dossier search still mounts and
+ * moved UNCHANGED from the tab (RelationshipsTab.jsx) and from the two card parts it drew (npcComponents.jsx ::
+ * NPCRelCard2; neighbourComponents.jsx :: NeighbourLinkCard), which the dossier search still mounts and
  * which are not changed: the tab reads what it read, through the same helpers, field by field, and draws it with the
  * kit. Pure: no store, no hook, no write.
  */
-import { compareNames, orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
+import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js';
 import { seatKeeperOf, keeperFormOf } from '../../../domain/people/seatKeeper.js';
 import { titleShownIn } from '../../../domain/display/churchLinesElsewhere.js';
@@ -24,15 +24,14 @@ export const REL_TYPES = Object.freeze([
 ]);
 
 /**
- * The page's lists, as the tab read them: the ties, the contacts (the inter-settlement rows with no type), the conflicts,
- * the settlements of the "From" filter and each person's settlement.
+ * The page's lists, as the tab read them: the ties, the contacts (the inter-settlement rows with no type), the settlements of the
+ * "From" filter and each person's settlement. The conflicts between the powers stand on the Power page (tabs/power/PowerConflicts.jsx).
  * @param {any} r the page's record @param {ReadonlyArray<any>} neighbours the desk's neighbour list
  */
 export function relationshipsPageOf(r, neighbours) {
   const rels = (Array.isArray(r.relationships) ? r.relationships : []);
   const interSettlementRels = r.interSettlementRelationships || [];
   const npcContacts = interSettlementRels.filter((x) => !x.type);
-  const conflicts = Array.isArray(r.conflicts) ? r.conflicts : [];
 
   // Settlement names for "From" filter
   const settlementName = r.name || '';
@@ -50,8 +49,8 @@ export function relationshipsPageOf(r, neighbours) {
     });
   });
 
-  const hasAny = neighbours.length > 0 || rels.length > 0 || conflicts.length > 0;
-  return { rels, npcContacts, conflicts, allSettlements, npcSettlement, hasAny };
+  const hasAny = neighbours.length > 0 || rels.length > 0;
+  return { rels, npcContacts, allSettlements, npcSettlement, hasAny };
 }
 
 /** The ties the two filters let through, as the tab filtered them. */
@@ -122,12 +121,6 @@ export function tieRoleLineOf(rel, settlement, reader) {
 
 /** CL-5: a tie served without its sentences opens to nothing, so it offers nothing to open. */
 export const tieHasBody = (rel) => !!(rel.description || rel.tension);
-
-/** ConflictCard's intensity word (npcComponents.jsx), unchanged. */
-export function conflictWordOf(c) {
-  const intStyle = { high: { label: 'High tension' }, moderate: { label: 'Moderate tension' }, low: { label: 'Low tension' } };
-  return (intStyle[c.intensity] || intStyle.moderate).label;
-}
 import { peopleShownOf } from '../../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 
 /**
@@ -140,20 +133,4 @@ import { peopleShownOf } from '../../../domain/seat/rulerTitleShown.js'; // R90:
  */
 export function byKindThenName(list, { kindOf, nameOf, thenOf }) {
   return orderByGroup(thenOf ? orderByName(list, thenOf) : list, { nameOf, groupOf: kindOf }).flatMap((g) => g.members);
-}
-
-/** The step of a conflict by the word printed: High, Moderate (also what a conflict of no known word prints), Low. */
-const CONFLICT_STEP = Object.freeze({ high: 0, low: 2 });
-/** @param {any} c @returns {number} */
-export const conflictStepOf = (c) => CONFLICT_STEP[c.intensity] ?? 1;
-
-/**
- * Conflicts worst first by the step of the word a page prints, then A to Z by the first party.
- * @template T
- * @param {readonly T[]} conflicts @param {(c: T) => number} [stepOf]
- * @returns {T[]}
- */
-export function conflictsWorstFirst(conflicts, stepOf = conflictStepOf) {
-  const first = (/** @type {any} */ c) => c.parties?.[0];
-  return [...conflicts].sort((a, b) => stepOf(a) - stepOf(b) || compareNames(first(a), first(b)));
 }

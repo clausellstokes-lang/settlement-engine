@@ -314,13 +314,12 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
     // border longhands (the shorthand/longhand law), so `style.borderLeft` is non-empty on
     // all five and jsdom normalises the 'none' ones to its own spelling. What separates the
     // ruled cell is the BAR RULE itself — a 1px line — so that is what is matched.
-    // the five destinations (CURES LOOK 1, unit (22) item 1: the back-to-top arrow is the phone bar's sixth, last seat;
-    // its name was "Scroll to top" until the corner took one button, 2026-12-25)
-    const seats = (root) => [...root.querySelectorAll('nav[aria-label="Primary"] button:not([aria-label="Back to top"])')];
+    // every button of the bar (RE-AIMED, the owner's words of 2026-12-25: the arrow "Back to top" floats in the corner, no seat of the bar)
+    const seats = (root) => [...root.querySelectorAll('nav[aria-label="Primary"] button')];
     const isRuled = (b) => /\b1px\s+solid\b/.test(b.style.borderLeft || '');
     const phone = render(<App />);
     expect(seats(phone.container).length, 'presence control: the phone bar drew its seats').toBe(5);
-    expect(phone.container.querySelector('nav[aria-label="Primary"] button:last-child').getAttribute('aria-label'), 'the arrow\'s seat stands last').toBe('Back to top');
+    expect(seats(phone.container).at(-1).textContent.trim(), 'a destination stands last, not the arrow').toBe('About');
     expect(seats(phone.container).map(isRuled), 'exactly one hairline, and it opens the reference run')
       .toEqual([false, false, true, false, false]);
     expect(seats(phone.container).filter(isRuled).map((b) => b.textContent.trim())).toEqual(['Compendium']);
@@ -443,9 +442,9 @@ describe('every chrome button speaks its name (§767.3(i) prevention)', () => {
 });
 
 /**
- * THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28, Y-17 point 2 (c)). The back-to-top seat (CURES LOOK 1, unit (22)
- * item 1) wrote a second raw button beside the five destinations and pushed the raw-button debt over its ceiling
- * (tests/lint/rawButtonBaseline.test.js). The cure draws every seat through App.jsx's PhoneBarSeat, one raw button,
+ * THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28, Y-17 point 2 (c)). A sixth seat, "Back to top" (gone since 2026-12-25:
+ * the arrow floats in the corner), wrote a second raw button beside the five destinations and pushed the raw-button debt over
+ * its ceiling (tests/lint/rawButtonBaseline.test.js). The cure draws every seat through App.jsx's PhoneBarSeat, one raw button,
  * and leaves the bar's markup as it was: measured, the phone and tablet bars' rendered markup is byte-equal before
  * and after. These arms hold the two halves: the one component, and each seat's element and attributes in order.
  */
@@ -464,15 +463,14 @@ describe("THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)", () => {
     H.isMobile = true;
     const phone = render(<App />);
     const seats = [...phone.container.querySelectorAll('nav[aria-label="Primary"] > *')];
-    expect(seats.map((b) => b.tagName), 'six seats, each a button').toEqual(Array(6).fill('BUTTON'));
+    expect(seats.map((b) => b.tagName), 'five seats, each a button').toEqual(Array(5).fill('BUTTON'));
     // the route is /forge: the first seat is the page's own, so it alone carries aria-current. FIXES 1's row v-3 gave it the
     // site's blot class; the chair's ruling of 16:01 UTC on 2026-12-19 (FIXES 3, unit (L), (B)) marks the current seat by its
     // word alone, so the class is gone again and the pin stands as it stood at merge 18; the others are as they always were
-    expect(seats.slice(0, 5).map(attrs)).toEqual([
+    expect(seats.map(attrs)).toEqual([
       ['type', 'aria-current', 'style'],
       ['type', 'style'], ['type', 'style'], ['type', 'style'], ['type', 'style'],
     ]);
-    expect(attrs(seats[5]), 'the arrow\'s seat').toEqual(['type', 'aria-label', 'style']);
     expect(seats.every((b) => b.getAttribute('type') === 'button')).toBe(true);
     phone.unmount();
 
@@ -480,7 +478,7 @@ describe("THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)", () => {
     H.narrow = true;
     const tablet = render(<App />);
     const tabletSeats = [...tablet.container.querySelectorAll('nav[aria-label="Primary"] > *')];
-    expect(tabletSeats.map((b) => b.tagName), 'six destinations and no arrow on the tablet').toEqual(Array(6).fill('BUTTON'));
+    expect(tabletSeats.map((b) => b.tagName), 'six destinations on the tablet').toEqual(Array(6).fill('BUTTON'));
     expect(tabletSeats.map(attrs).slice(1)).toEqual(Array(5).fill(['type', 'style']));
   });
 

@@ -370,7 +370,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <SectionFold head="Tensions & Conflicts" id="overview-tensions">
           {hist.currentTensions?.map((t,i)=>isNameOnlyCard('tension', t) ? <NameOnlyCard key={`t${i}`} kind="tension" card={t} /> : (
             <Entry key={`t${i}`} name={tensionHead(t)}>
-              {t.factions?.length>0?<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {t.factions.map((f,j)=><React.Fragment key={j}>{j>0&&' · '}<OverviewMentions text={f} structural/></React.Fragment>)}</p>:null}
+              {t.factions?.length>0?<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {t.factions.map((f,j)=><React.Fragment key={j}>{j>0&&' · '}<OverviewMentions text={sideShown(f)} structural/></React.Fragment>)}</p>:null}
             </Entry>
           ))}
           {/* worst first by the word this page prints, then A to Z by the first party */}
@@ -458,8 +458,9 @@ import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/P
 import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import { crisesInOneSentence } from '../../../domain/summary/tonightSheet.js'; import { coherenceNotePrinted } from '../../../domain/display/coherenceNotePrinted.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js'; import { withStop, foodWordPrinted } from '../../../domain/display/townText.js'; import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
-import { orderByName } from '../../../design/organic/lookOrder.js'; import { conflictsWorstFirst, conflictWordOf } from './relationshipsView.js'; // LISTS 2, Part 4; at the end of the file, so no cited line moves
+import { orderByName } from '../../../design/organic/lookOrder.js'; import { conflictsWorstFirst, conflictWordOf } from './power/conflictsView.js'; // LISTS 2, Part 4; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { READERS_CRISIS_PLACE } from '../../../domain/dossier/searchPlaces.js'; // where a reader's search opens this page at the crisis; at the end of the file, so no cited line moves
 import PointPeopleLine from './PointPeopleLine.jsx'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
+import { sideShown } from '../../../domain/display/sideShown.js'; // each side's first letter raised; at the end of the file, so no cited line moves

@@ -515,7 +515,7 @@ export function npcsHeadline(npcs) {
 // ── Hooks ──────────────────────────────────────────────────────────────────
 /** The group a reader knows, by the page the chapter prints the hook under (plotHooks.js :: PLOT_HOOK_SOURCE_PAGES). */
 const HOOK_GROUP_PLAIN = Object.freeze({
-  npcs: 'the people', relationships: 'the settlement’s ties', history: 'its history and its tensions',
+  npcs: 'the people', power: 'the conflicts between its powers', history: 'its history and its tensions',
   traditions: 'its traditions', viability: 'its outlook', defense: 'its defence', crisis: 'the crisis',
 });
 export function hooksHeadline(hooks) {

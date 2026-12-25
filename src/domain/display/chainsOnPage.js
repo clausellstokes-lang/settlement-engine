@@ -15,6 +15,7 @@
  */
 import { chainStandingOf, passingWaresShown } from './tradeListDisplay.js';
 import { chainCarrierOf } from '../facts/chainCarrier.js';
+import { chainHousesOf } from './chainHouses.js';
 import { passingTradeOf } from '../facts/passingHere.js';
 import { PASSING_TRADE } from '../../data/passingTrade.js';
 
@@ -51,6 +52,13 @@ export function chainsOnPage(town) {
   return recorded(town).map((chain) => onPage(chain, town)).filter((chain) => chain !== null);
 }
 
+/**
+ * THE ONE QUESTION A PAGE ASKS BEFORE IT CALLS A SETTLEMENT A PLACE OF PASSING GOODS: does a trade of the passing table pass here? A chain on the page
+ * is marked Transit exactly there. (The record's own `isEntrepot` is the same answer as the economy was made; the world may have moved since.)
+ * @param {unknown} town @returns {boolean}
+ */
+export const waresPassHere = (town) => chainsOnPage(town).some((chain) => chain.passes === true);
+
 /** The settlement with the chains a page prints in the record's place, for a reader that takes the settlement whole. @template T @param {T} town @returns {T} */
 export function townWithChainsOnPage(town) {
   const s = /** @type {{ economicState?: { activeChains?: unknown } | null } | null | undefined} */ (/** @type {unknown} */ (town));
@@ -70,7 +78,10 @@ export function incomeSharesOnPage(town, incomes, shareOf) {
   const own = new Map(shown.map((c) => [idOf(c), shareOf(c, incomes)]));
   const told = new Set(own.values()), standing = new Set(own.keys());
   /** @type {Map<string, S[]>} */ const taken = new Map();
-  const housesOf = (/** @type {ChainRow} */ c) => (Array.isArray(c.processingInstitutions) ? c.processingInstitutions : []).map((h) => String(h).toLowerCase().slice(0, 12));
+  // two chains share an institution where the roster gives both the same one, never where two names begin alike
+  const institutions = /** @type {{ institutions?: unknown } | null | undefined} */ (town)?.institutions;
+  const roster = (Array.isArray(institutions) ? institutions : []).map((i) => i?.name).filter(Boolean);
+  const housesOf = (/** @type {ChainRow} */ c) => chainHousesOf(Array.isArray(c.processingInstitutions) ? c.processingInstitutions : [], roster).map((h) => h.name);
   for (const gone of recorded(town).filter((c) => !standing.has(idOf(c)))) {
     const share = shareOf(gone, incomes);
     if (!share || told.has(share)) continue;

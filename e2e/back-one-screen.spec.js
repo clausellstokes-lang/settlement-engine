@@ -31,7 +31,7 @@ async function forge(page) {
 /** Forges a town, keeps it, and opens it from the Library's own page, so that one page stands behind it. */
 async function savedTown(page) {
   await forge(page);
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
   await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 30_000 });

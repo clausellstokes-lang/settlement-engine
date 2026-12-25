@@ -98,7 +98,7 @@ export const GOODS_AND_SERVICES = Object.freeze(/** @type {const} */ ([
   'Goods and services',
   Object.freeze([
     'What a settlement needs follows its size and its institutions, and what it makes follows its institutions and its land. Its institutions turn one good into another: grain into flour, flour into bread. Where a good runs short, another can stand in for it, and several can add up: a smithy without charcoal burns coal. What is still missing comes in from outside if the trade route allows, and what is left over is sold.',
-    'A crisis can change what there is and what people ask for. An import you take off no longer comes, and an export you take off is no longer sold.',
+    'A crisis can change what there is and what people ask for. An export you take off is no longer sold.',
   ]),
 ]));
 
@@ -247,8 +247,8 @@ export const CALAMITY_SEVERITY_HEAD = 'Severity';
 export const CROSS_SYSTEMS = Object.freeze(/** @type {const} */ ([
   ['Conflicts', 'Quarrels between the two, over markets, borders or spies.'],
   ['Contacts', 'People of the two settlements who deal with each other.'],
-  ['Ending a link', 'Its contacts and conflicts leave both settlements.'],
-  ['Renaming', 'A person or a power that is renamed carries the new name in every linked settlement.'],
+  ['Ending a link', 'Delete one of the two settlements, and the contacts and conflicts between them leave the other.'],
+  ['Renaming', 'A person or a power that is renamed carries the new name in its own settlement only. A linked settlement keeps the old one.'],
 ]));
 /** The heading over them. */
 export const CROSS_HEAD = 'Between linked settlements';

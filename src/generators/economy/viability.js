@@ -9,6 +9,7 @@ import { INDUSTRY_WATER_NEEDS } from '../../data/goods/chains.js';
 import { TERRAIN_DATA } from '../../data/geographyData.js';
 import { getPriorities, getTradeRouteFeatures, hasTeleportationInfra, evaluateWaterDependency } from '../helpers.js';
 import { priorityToCategory } from './prosperity.js';
+import { namesTakenOff } from '../../domain/supply/goodsTownInputs.js';
 import { deriveFoodBalanceAnalysis, deriveSupplyRiskAnalysis } from './foodBalance.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { buildViabilitySummary } from '../../domain/viabilitySummary.js';
@@ -523,7 +524,7 @@ export const generateEconomicViability = (settlement, terrainType = null, nearby
     const siegeWide = isSieged || (cfg.intendedStressTypes || []).includes('under_siege')
       || (insts || []).some((i) => nativeSemanticName(i).toLowerCase().includes('siege'));
     const critical = tradeDeps.filter((d) => d.severity === 'critical');
-    const vulnerable = tradeDeps.filter((d) => d.severity === 'vulnerable');
+    const vulnerable = tradeDeps.filter((d) => d.severity === 'vulnerable' && !namesTakenOff(String(d.resource ?? ''), cfg, economicState?.primaryImports)); // what the maker took off is imported no more
     const hasMagicTradeInst = hasTeleportationInfra(insts || [], cfg);
     if (critical.length > 0 && !hasMagicTradeInst)
       // magic trade = not really on stockpiles

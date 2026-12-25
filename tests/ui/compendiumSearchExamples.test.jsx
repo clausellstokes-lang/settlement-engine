@@ -10,7 +10,8 @@ vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 import { render, cleanup } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import CompendiumPanel from '../../src/components/CompendiumPanel.jsx';
-import CompendiumGlobalSearch, { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
+import CompendiumGlobalSearch from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
+import { matchCompendium } from '../../src/components/compendium/compendiumSearchList.js';
 import { compendiumGlobalSearchIndex } from '../../src/components/compendium/institutionSearchEntries.js';
 
 afterEach(() => cleanup());

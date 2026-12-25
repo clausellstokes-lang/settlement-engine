@@ -79,7 +79,7 @@ test.describe('NOTHING TO SHOW, NO MARGIN; THE PANEL AT REST OVER NO LETTER, PIN
     // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): in the box, or under the docked row's
     // "Actions" where the box does not stand.
     await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
-    if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+    if (await page.locator('.lk-dr-row__more[data-part="actions"]').isVisible()) await page.locator('.lk-dr-row__more[data-part="actions"] > summary').click();
     const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
     await expect(save).toBeVisible({ timeout: 40_000 });
     await save.click();
@@ -92,18 +92,21 @@ test.describe('NOTHING TO SHOW, NO MARGIN; THE PANEL AT REST OVER NO LETTER, PIN
     await expect(page.locator('aside.lk-dr')).toHaveCount(1);
     const faults = [];
     await check(page, 'the maker\'s page', faults, false);
-    // THE PANEL IS PINNED UNDER THE SITE'S HEADER: open at rest, and the page scrolled, its top stays at the header's foot.
+    // THE PANEL IS PINNED UNDER THE SITE'S HEADER: open at rest; with the scroll it rises from its line and stays 48 px under the header's foot.
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(page.locator('.lk-dr > details')).toHaveJSProperty('open', true);
     // its spot is its own top at scroll 0 (RE-AIMED BY CURES REDS 1: DOSSIER GROUND 9, unit C3 (iii), the twenty-first chair's ruling
     // C3, set the spot on the search line's rule, as e2e/bookmarks-one-spot.spec.js reads it; it replaced the dark bar's foot of
-    // X-2 point 3 (b)); scrolled, the box holds that spot
+    // X-2 point 3 (b)). RE-AIMED 2026-12-25 (the owner's word, last-checks): it opens on the search line's line, rises with the first scroll and finds its place there
     const dock = await page.evaluate(() => document.querySelector('.lk-dr').getBoundingClientRect().top);
     await page.evaluate(() => window.scrollTo(0, 700));
     await page.waitForTimeout(400);
-    const top = await page.evaluate(() => document.querySelector('.lk-dr').getBoundingClientRect().top);
-    if (Math.abs(top - dock) > 1) faults.push(`the panel scrolled 700: its top ${Math.round(top)}, its spot at rest ${Math.round(dock)}`);
+    const placed = () => page.evaluate(() => ({ top: document.querySelector('.lk-dr').getBoundingClientRect().top, head: document.querySelector('header').getBoundingClientRect().bottom }));
+    const [first, further] = [await placed(), await page.evaluate(() => window.scrollTo(0, 1100)).then(() => page.waitForTimeout(400)).then(placed)];
+    if (first.top > dock) faults.push(`the panel scrolled 700: its top ${Math.round(first.top)}, under its spot at rest ${Math.round(dock)}`);
+    if (Math.abs(first.top - (first.head + 48)) > 1) faults.push(`the panel scrolled 700: its top ${Math.round(first.top)}, the header's foot ${Math.round(first.head)}`);
+    if (Math.abs(further.top - first.top) > 1) faults.push(`the panel scrolled on: its top ${Math.round(further.top)}, before ${Math.round(first.top)}`);
     expect(faults).toEqual([]);
   });
 });

@@ -9,6 +9,7 @@
 
 import { SHARING } from './sharing.js';
 import { formatCount } from '../domain/formatNumber.js';
+import { OFF_THE_RECORD } from './offTheRecord.js';
 
 /** THE GOVERNMENT A MAKER CHOOSES (R82), under a crisis's own. @param {string} crisis the crisis government's name */
 export const comesBackLine = (crisis) => `The ${crisis} rules for now. What you choose here is the government that comes back after it.`;
@@ -122,7 +123,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   rumourSaid: 'What people say',
   rumourHeard: 'Heard at',
   nowhere: 'Nowhere in particular', // where a rumour is heard, while no institution is chosen
-  rumourTruth: 'DM truth',
+  rumourTruth: OFF_THE_RECORD, // what is so, as the page of rumours marks it
   added: 'Added',
   changed: 'Changed',
   removed: 'Removed',
@@ -398,6 +399,7 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'history_held': return { left: `The past events of ${town} stay.` };
     case 'not_redealt': return { left: `The other NPCs of ${town} stay.` };
     case 'words_name_gone': return { left: thing ? `Some words on ${thing} still mention what you removed.` : 'Some words still mention what you removed.' };
+    case 'words_name_ended': return { left: thing ? `Some words on ${thing} still mention what is gone.` : 'Some words still mention what is gone.' }; // a conflict that ended by itself (peaceEnds.js): nobody removed it
     case 'makers_words_on_removed': return { removed: `Your own words on ${thing || 'it'}` };
     case 'hide_on_removed': return { left: `What you hid of ${thing} stays hidden.` };
     case 'maker_mark_on_removed': return { left: /^(?:_userEdits|userCanon)\b/.test(where) ? `Your own words on ${thing} stay as you wrote them.` : `What you hid of ${thing} stays hidden.` };

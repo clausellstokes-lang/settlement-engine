@@ -106,28 +106,37 @@ test.describe('nothing inside the bookmark draws an ink blot', () => {
     await noBlotInside(page, 'the Sharing page');
   });
 
-  test('on a phone: a made draft, its actions menu open', async ({ page }) => {
+  test('on a phone: a made draft, its actions open, then its "Jump to"', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 390, height: 844 });
     await madeDraft(page);
-    await page.locator('.lk-dr-row__more > summary').click();
+    await page.locator('.lk-dr-row__more[data-part="actions"] > summary').click();
     await page.waitForTimeout(400);
-    await expect(page.locator('.lk-dr-row__menu .lk-act__press').first(), 'positive control: the menu\'s actions shown').toBeVisible();
-    // the section link the field names is current inside the box, which a phone does not draw; the row's presses are read
+    await expect(page.locator('.lk-dr-row__menu[aria-label="Actions"] .lk-act__press').first(), 'positive control: the menu\'s actions shown').toBeVisible();
     expect(await blots(page), 'the phone: at rest').toEqual([]);
-    expect(await page.locator('.lk-dr-frame .lk-dr-row__menu').evaluate((el) => { const s = getComputedStyle(el); return [s.position, s.backgroundColor, s.backgroundImage, s.boxShadow]; }),
+    expect(await page.locator('.lk-dr-frame .lk-dr-row__menu[aria-label="Actions"]').evaluate((el) => { const s = getComputedStyle(el); return [s.position, s.backgroundColor, s.backgroundImage, s.boxShadow]; }),
       'its lines stand on the page\'s own paper').toEqual(['static', 'rgba(0, 0, 0, 0)', 'none', 'none']);
     const presses = page.locator('.lk-dr-frame :is(.lk-sl-jump, .lk-dr-row__menu)').locator(PRESSES).filter({ visible: true });
     const n = await presses.count();
     // RE-AIMED (32eb9749fc: a new settlement's Actions on a phone offer no Share, as the saved page): was "more than 2" with "Share" among
-    // them; the row's presses are "Actions" and the one line it unfolds, each read below
-    expect(await presses.evaluateAll((els) => els.map((el) => (el.textContent || '').trim())), 'positive control: the presses in the phone row').toEqual(['Actions', 'Save to Library']);
+    // them; the row's presses are "Jump to", "Actions" and the one line it unfolds, each read below
+    expect(await presses.evaluateAll((els) => els.map((el) => (el.textContent || '').trim())), 'positive control: the presses in the phone row').toEqual(['Jump to', 'Actions', 'Save to Library']);
     for (let i = 0; i < n; i++) {
       const press = presses.nth(i);
       const words = ((await press.textContent()) || '').trim().slice(0, 24);
       await press.hover();
       await page.waitForTimeout(300);
       expect(await blots(page), `the phone: the pointer on "${words}"`).toEqual([]);
+    }
+    // "Jump to" in its place (the owner's words of 2026-12-25): its section links, the current one among them, draw no blot either
+    await page.locator('.lk-dr-row__more[data-part="sections"] > summary').click();
+    const links = page.locator('.lk-dr-row__menu[aria-label="Jump to"] .lk-dr-row__list a');
+    await expect(links.first(), 'positive control: the list shown').toHaveText('Pages');
+    await expect(links.and(page.locator('[aria-current="location"]')), 'positive control: a current section link').toHaveCount(1);
+    for (const link of await links.all()) {
+      await link.hover();
+      await page.waitForTimeout(300);
+      expect(await blots(page), `the phone: the pointer on "${await link.textContent()}"`).toEqual([]);
     }
   });
 

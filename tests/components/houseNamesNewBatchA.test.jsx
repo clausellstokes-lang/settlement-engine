@@ -12,7 +12,8 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 
-vi.mock('../../src/domain/people/patronage.js', () => ({
+vi.mock('../../src/domain/people/patronage.js', async (importOriginal) => ({
+  ...(/** @type {object} */ (await importOriginal())),
   dmPowerViewOf: () => ({
     tierNoun: 'town', ruler: null, rulingThree: [], hall: { label: 'The hall', line: 'A line.' }, boosts: [],
     answers: [{ guild: 'The Guild', boss: null, handlers: [{ id: 'npc.h', name: 'Hal', house: 'Druid Circle', agents: [{ id: 'npc.a', name: 'Ada', house: 'Druid Circle', brings: 'news' }] }] }],
@@ -23,12 +24,12 @@ vi.mock('../../src/domain/people/patronage.js', () => ({
 window.matchMedia = window.matchMedia || ((q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 
 const { Service } = await import('../../src/components/new/tabs/ServicesTab.jsx');
-const { default: WhoRunsThisTownPanel } = await import('../../src/components/new/tabs/WhoRunsThisTownPanel.jsx');
+const { PowerTab } = await import('../../src/components/new/tabs/PowerTab.jsx'); // the maker's part of the page Power, the one place that prints it
 
 afterEach(cleanup);
 
 /** @param {string | null} culture */
-const townOf = (culture) => ({ ...(culture ? { config: { culture } } : {}), institutions: [{ name: 'Druid Circle', category: 'Religious' }] });
+const townOf = (culture) => ({ name: 'Testford', tier: 'town', npcs: [], factions: [], ...(culture ? { config: { culture } } : {}), institutions: [{ name: 'Druid Circle', category: 'Religious' }] });
 // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (COMMON point 16 (a), N-96): the Germanic-inspired "Druid Circle" row is built (N-39 point 3 (e)), so a town of it prints "Grove Circle": the pin moved by exactly its ruled cell.
 // RE-AIMED 2026-12-22 (RUN 2, row 392): the house prints in sentence case, "Grove circle" and "Druid circle"; the stored name is unchanged, and the word that may not print is refused in either case.
 const CASES = /** @type {const} */ ([['south_asian', 'Grove circle', 'Druid circle'], ['east_asian', 'Grove circle', 'Druid circle'], ['mixed', 'Grove circle', 'Druid circle'], ['germanic', 'Grove circle', 'Druid circle'], [null, 'Druid circle', 'Grove circle']]);
@@ -44,7 +45,8 @@ describe('unit 2, src/components/new (a): a house\'s name through the door', () 
   });
 
   test.each(CASES)('the DM panel\'s three houses, in a town of culture %s, print "%s" and never "%s"', (culture, word, not) => {
-    const { container } = render(<WhoRunsThisTownPanel settlement={townOf(culture)} />);
+    const { container } = render(<PowerTab powerStructure={{ factions: [] }} settlement={townOf(culture)} />);
+    expect(container.querySelector('[data-testid="who-runs-this-town"]')).not.toBeNull();
     expect(count(container.textContent || '', word)).toBe(3);
     // anchored: the line above proves the same text holds the door's word three times, so the collection is the live print
     expect(container.textContent).not.toMatch(new RegExp(not, 'i'));

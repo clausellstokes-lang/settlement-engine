@@ -1,7 +1,7 @@
 /**
- * THE SEARCH AND "Actions" ON A PHONE'S SHARING PAGE (until 2026-12-25 the "Jump to" field) (EDIT TABS 8, unit (P45); the owner's picture 45): at 390 by 844 on a maker's
- * saved town, the Community tab, its Sharing page, the row's "Actions" CLOSED, the field shows its chosen section's words whole,
- * and the closed "Actions" control is as wide as its words and its mark. The cause measured: Edit mode, always on for the maker,
+ * THE SEARCH, "Jump to" AND "Actions" ON A PHONE'S SHARING PAGE (until 2026-12-25 "Jump to" was a field) (EDIT TABS 8, unit (P45); the owner's picture 45): at 390 by 844 on a maker's
+ * saved town, the Community tab, its Sharing page, the row's two presses CLOSED, the search's own words stand whole,
+ * and each closed press is as wide as its words and its mark. The cause measured: Edit mode, always on for the maker,
  * gives every section fold's summary a room of 6.5rem at its right for the marks' column (styles/editKit.css), and the row's
  * "Actions" is a section fold by its two classes, so it took about twice its words' width and the field kept 93 px of 364.
  * The cure is one rule of the row's own sheet (organic/dossierRail.css). RE-AIMED (2d17f23a96, PHONE VIEW 1: a phone reads, so Edit
@@ -17,9 +17,9 @@ const FREE = {
   tier: 'free', role: 'user', displayName: 'Maker', isFounder: false, needsVerification: false, emailNotifications: true,
 };
 
-// RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the field is gone; what is read is that the
-// search's own words stand whole beside "Actions", which now stands on the search's line, and that the control is as wide as its words and its mark
-test('at 390 and 620 on the Sharing page the search\'s words stand whole beside the closed "Actions", which is as wide as its words and mark', async ({ page }, testInfo) => {
+// RE-AIMED (the owner's words of 2026-12-25: "bring the jump to dropdown (on the same row as action)"): the field is gone; what is read is that the
+// search's own words stand whole beside "Jump to" and "Actions", which stand on the search's line, and that each is as wide as its words and its mark
+test('at 390 and 620 on the Sharing page the search\'s words stand whole beside the closed "Jump to" and "Actions", each as wide as its words and mark', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'mobile-safari', 'the window is set by the case itself');
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -38,30 +38,36 @@ test('at 390 and 620 on the Sharing page the search\'s words stand whole beside 
   await page.getByRole('tab', { name: 'Community', exact: true }).click({ timeout: 30_000 });
   await page.getByRole('tab', { name: 'Sharing', exact: true }).click();
   await expect(page.locator('[data-sharing-form]')).toBeVisible({ timeout: 30_000 });
-  const ctl = page.locator('.lk-sl-jump .lk-dr-row__more > summary.lk-dr-row__ctl');
-  await expect(ctl, 'positive control: the row\'s "Actions" stands').toHaveCount(1);
-  await expect(page.locator('.lk-sl-jump .lk-dr-row__more'), 'the control closed').not.toHaveAttribute('open', /.*/);
+  await expect(page.locator('.lk-sl-jump .lk-dr-row__more > summary.lk-dr-row__ctl'), 'positive control: the row\'s two presses stand').toHaveText(['Jump to', 'Actions']);
+  await expect(page.locator('.lk-sl-jump .lk-dr-row__more[open]'), 'both closed').toHaveCount(0);
   await expect(page.locator('[data-edit-kit="on"]'), `positive control: Edit mode at ${width}`).toHaveCount(kit);
   await page.waitForTimeout(800);
 
   const m = await page.evaluate(() => {
     const field = document.querySelector('[role="search"] input');
-    const ctlEl = document.querySelector('.lk-sl-jump .lk-dr-row__more > summary.lk-dr-row__ctl');
     const cs = getComputedStyle(field);
     const ctx = document.createElement('canvas').getContext('2d');
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const range = document.createRange(); range.selectNodeContents(ctlEl);
     const f = field.getBoundingClientRect();
     return {
-      field: document.querySelectorAll('.lk-sl-jump select').length, words: range.getBoundingClientRect().width, hint: field.placeholder,
-      ends: f.left + parseFloat(cs.paddingLeft) + ctx.measureText(field.placeholder).width, at: ctlEl.getBoundingClientRect().left,
-      ctl: ctlEl.getBoundingClientRect().width, mark: getComputedStyle(ctlEl, '::after').content, markRoom: parseFloat(getComputedStyle(ctlEl).fontSize) * 1.5,
+      field: document.querySelectorAll('.lk-sl-jump select').length, hint: field.placeholder,
+      ends: f.left + parseFloat(cs.paddingLeft) + ctx.measureText(field.placeholder).width,
+      presses: [...document.querySelectorAll('.lk-sl-jump .lk-dr-row__more > summary.lk-dr-row__ctl')].map((el) => {
+        const range = document.createRange(); range.selectNodeContents(el);
+        const r = el.getBoundingClientRect();
+        return { name: el.textContent, words: range.getBoundingClientRect().width, left: r.left, right: r.right, width: r.width,
+          mark: getComputedStyle(el, '::after').content, markRoom: parseFloat(getComputedStyle(el).fontSize) * 1.5 };
+      }),
     };
   });
-  expect(m.field, 'no field beside "Actions"').toBe(0);
+  expect(m.field, 'no field in the row').toBe(0);
   expect(m.hint, 'positive control: the search has its words').toMatch(/^Search this dossier/);
-  expect(m.mark, 'positive control: the closed mark stands after the word').not.toBe('none');
-  expect(m.ends, `"${m.hint}" ends before "Actions"`).toBeLessThanOrEqual(m.at);
-  expect(m.ctl, `the closed "Actions" is as wide as its words (${Math.round(m.words)} px) and its mark`).toBeLessThanOrEqual(Math.max(m.words + m.markRoom, 44));
+  const [jump, actions] = m.presses;
+  expect(m.ends, `"${m.hint}" ends before "Jump to"`).toBeLessThanOrEqual(jump.left);
+  expect(jump.right, '"Jump to" ends before "Actions"').toBeLessThanOrEqual(actions.left);
+  for (const press of m.presses) {
+    expect(press.mark, `positive control: the closed mark stands after "${press.name}"`).not.toBe('none');
+    expect(press.width, `the closed "${press.name}" is as wide as its words (${Math.round(press.words)} px) and its mark`).toBeLessThanOrEqual(Math.max(press.words + press.markRoom, 44));
+  }
   }
 });

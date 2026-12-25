@@ -1,6 +1,7 @@
-import { useRef } from 'react';
+import { Fragment, useRef } from 'react';
 
 import { t } from '../../copy/index.js';
+import { RELATED_WORD } from '../../copy/searchPage.js';
 import Button from '../primitives/Button.jsx';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import { activeFilterCount, wholeListKey } from './galleryUtils.js';
@@ -166,9 +167,12 @@ export default function GalleryList({
               )}
             </div>
           )}
-          {items.length > 0 && (
-            <ul className="sg-cards">
-              {items.map(item => (
+          {/* What only belongs to the words typed stands after the rest, under the site's one quiet word for it (SEARCH IDEAS). */}
+          {[items.filter(item => !item.related), items.filter(item => item.related)].map((run, only) => run.length > 0 && (
+            <Fragment key={only ? 'related' : 'found'}>
+            {only === 1 && <p id="gallery-related" className="sg-label gx-related">{RELATED_WORD}</p>}
+            <ul className="sg-cards" aria-labelledby={only ? 'gallery-related' : undefined}>
+              {run.map(item => (
                 <GalleryListCard
                   key={item.slug}
                   item={item}
@@ -179,7 +183,8 @@ export default function GalleryList({
                 />
               ))}
             </ul>
-          )}
+            </Fragment>
+          ))}
           {/* No line of its own while more listings load (STRICT D, D68): the count line, the one live region, says it.
               A next page that failed says so here, beside the press that asks for it again. */}
           {hasMore && (

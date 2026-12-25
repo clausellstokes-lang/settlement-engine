@@ -36,6 +36,7 @@ import { shareIncomeRows } from './incomeLineSiblings.js';
 import { detLn } from '../../kernel/detMath.js';
 import { detPow } from '../../kernel/detPow.js';
 import { weighedRecord } from '../../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
+import { withoutPassingWares } from '../../domain/facts/passingHere.js';
 import { SMUGGLING_TUNING } from '../../data/criminalPowerTuning.js';
 
 /** A row lifted to the floor is laid this much above it, so that the rounding does not take it under again. */
@@ -134,7 +135,7 @@ export function chainGrade(source, town) {
   const raw = chains.some((c) => c.resourceActive === true);
   const worked = houses.length > 0;
   const missing = chains.some((c) => Array.isArray(c.upstreamMissing) && c.upstreamMissing.length > 0);
-  const exportsList = /** @type {any[]} */ (town?.economicState?.primaryExports || []).map((x) => (typeof x === 'object' && x ? String(x.product || x.chain || '') : String(x)));
+  const exportsList = /** @type {any[]} */ (town?.economicState?.primaryExports || []).map((x) => (typeof x === 'object' && x ? String(x.product || x.chain || '') : String(x))).filter((x) => !/\(transit\)/i.test(x)); // a ware that only passes through is no craft's sale
   const sold = chains.some((c) => c.exportable) && exportsList.some((x) => spec.sold.test(x));
   const imported = worked && (!raw || missing);
   return { grade: !worked ? 'raw' : imported ? 'worked' : sold ? 'sold' : 'whole', imported, houses };
@@ -191,7 +192,9 @@ export function reckonIncomeShares(town, given = {}) {
   const ownSum = rows.filter((r) => r?.institution && !r?.isCriminal).reduce((a, r) => a + (Number(r.percentage) || 0), 0);
   const cut = at.siege || at.roadPoor;
   const n = (/** @type {unknown} */ a) => (Array.isArray(a) ? a.length : 0);
-  const passing = n(town?.economicState?.primaryExports) + n(town?.economicState?.primaryImports);
+  // the wares that only pass through are seated after the making weighs its income, so a record weighed again counts none of them either
+  const eco = town?.economicState, sold = Array.isArray(eco?.primaryExports) ? withoutPassingWares(eco.primaryExports, eco, town?.config) : [];
+  const passing = n(sold) + n(eco?.primaryImports);
   const middle = /** @type {Record<string, number>} */ (s.tradeMiddle)[tier] || 16;
   const tradeFactor = Math.min(s.tradeHigh, Math.max(s.tradeLow, detPow(passing / middle, s.tradeBend)));
   const backs = houseBacksOf(town);

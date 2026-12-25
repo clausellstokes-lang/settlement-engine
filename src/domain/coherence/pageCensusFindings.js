@@ -67,7 +67,7 @@ export const PAGE_CENSUS_ROWS = Object.freeze({
   F4: ['F4 an income line naming a working the roster lacks', 'CROSS'],
   P13: ['13 "… and go on." doubled', 'GLANCE'],
   P14: ['14 size words in small places', 'SECOND'],
-  P16three: ['16a "the ruling three" over fewer', 'GLANCE'],
+  P16three: ['16a a title that counts the rulers', 'GLANCE'],
   P16powers: ['16b two "The Powers (n)" counts', 'GLANCE'],
   P17: ['17 non-goods produced locally', 'GLANCE'],
   P18: ['18 catalogue count ranges printed as names', 'GLANCE'],
@@ -357,16 +357,11 @@ export function pageCensusFindings(settlement, views) {
     const districts = all.find((l) => l !== OV[1] && /\bdistricts?\b|whole quarters/i.test(l) && !/\(district\)/.test(l));
     return words || districts ? [words || districts, `tier ${s(rec.tier)}`] : null;
   });
+  // The list of the powers says who the first three are, and nothing else on the page counts them (the owner's words of 2026-12-25: each
+  // fact once). A title over the rulers ("The ruling three of ...") had stood over fewer names than it said.
   run('P16three', () => {
-    const at = PW.findIndex((l) => /^The ruling three of/.test(l));
-    if (at < 0) return null;
-    // a face's own lines (what they lend the ruler, WhoRunsThisTownPanel.jsx :: f.lends) may stand between it and the next, so
-    // each face is looked for in the panel's part, down to the next head, in the order of the ranks
-    const end = PW.findIndex((l, i) => i > at && /^(?:Who answers to whom|The fronts|The hall)$/.test(l));
-    const part = PW.slice(at + 1, end < 0 ? undefined : end);
-    let from = 0; let n = 0;
-    for (const h of ['Head ·', 'Second ·', 'Third ·']) { const i = part.findIndex((l, k) => k >= from && l.startsWith(h)); if (i < 0) break; from = i + 1; n += 1; }
-    return n < 3 ? [PW[at], part.slice(0, 4).join(' | ')] : null;
+    const at = PW.findIndex((l) => /^(?:The ruling (?:three|two) of|Who leads|No one stands at the head of) /.test(l));
+    return at < 0 ? null : [PW[at], PW.slice(at + 1, at + 5).join(' | ')];
   });
   run('P16powers', () => {
     const counts = PW.filter((l) => /^The Powers \(\d+\)/.test(l));

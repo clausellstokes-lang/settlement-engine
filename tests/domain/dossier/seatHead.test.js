@@ -10,6 +10,7 @@ import { buildDossierEntityIndex } from '../../../src/domain/dossier/entityLinks
 import { searchDossier } from '../../../src/domain/dossier/dossierSearch.js';
 import { derivePowerStrata } from '../../../src/domain/dossier/powerStrata.js';
 import { factionIdFromName } from '../../../src/lib/entities.js';
+import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 
 const folk = governmentOfBox(boxFor({ kind: 'folk', tier: 'city', way: 'council' }));
 const SEATED = { from: 'born', sex: null, officePart: 0.4, crisis: null, standing: null, folk, why: null, vacant: false, captureState: null, verdicts: null };
@@ -79,6 +80,24 @@ describe('the government, the seat, the ruler', () => {
     const reader = seatHeadOf(s, { reader: true });
     expect(reader).toMatchObject({ government: folk.name, seat: null, line: '', modifier: '', why: '' });
     expect(JSON.stringify(reader)).not.toMatch(/Organized Crime|Syndics/); // anchored: the plain government, the line above
+    // the ruler as a shared copy names them, and nobody where they are gone: no other member of the veiled power stands in
+    expect(reader.ruler).toEqual(seatHeadOf(toPublicSafe(s), { reader: true }).ruler);
+    expect(reader.ruler.title).toBe('First Councillor');
+    const gone = { ...s, npcs: [{ ...s.npcs[0], id: 'n2', name: 'Tosti', memberships: [{ power: 'Organized Crime', rank: 2, share: 1, veiled: true }] }] };
+    expect(seatHeadOf(gone, { reader: true })).toMatchObject({ ruler: null, absence: 'No one is named to the seat.' });
+  });
+  test('a record that names no seat is told to a reader as a shared copy of it is: the government, the ruler and what stands in their place', () => {
+    const old = (/** @type {any[]} */ npcs) => ({ tier: 'town', name: 'Old Ford', npcs, powerStructure: { government: 'Council of Notables', governingName: 'Council of Notables',
+      factions: [{ faction: 'Council of Notables', category: 'criminal', power: 60, isGoverning: true, modifier: 'corruption-riddled' }, { faction: 'Religion', category: 'religious', power: 40 }] } });
+    const ada = { id: 'npc_a', name: 'Ada', role: 'the council\'s fixer', title: 'the council\'s fixer', category: 'criminal', institution: { kind: 'power', key: 'Council of Notables', title: 'the council\'s fixer', veiled: true }, memberships: [{ power: 'Council of Notables', rank: 1, share: 1, veiled: true }] };
+    for (const s of [old([ada]), old([])]) {
+      const reader = seatHeadOf(s, { reader: true });
+      const shared = seatHeadOf(toPublicSafe(s), { reader: true });
+      expect(reader).toEqual({ ...shared, modifier: '', line: '', seat: null, why: '' });
+      expect(reader.government).toBe('Town Council');
+      expect(JSON.stringify(reader)).not.toMatch(/Notables|fixer/i); // anchored: the maker's own head, below
+    }
+    expect(seatHeadOf(old([ada]))).toMatchObject({ government: 'Council of Notables', ruler: { name: 'Ada', title: 'the council\'s fixer' } });
   });
   test('a record that names no seat is read as before: its government, and the power only where it is known apart', () => {
     const s = { tier: 'town', npcs: [], powerStructure: { government: 'Merchant oligarchy', factions: [{ faction: 'Merchant oligarchy', category: 'economy', power: 60, isGoverning: true }, { faction: 'Religion', category: 'religious', power: 40 }] } };

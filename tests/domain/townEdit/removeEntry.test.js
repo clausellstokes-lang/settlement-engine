@@ -14,6 +14,8 @@ import { eventOfReason } from '../../../src/domain/seat/pastReasons.js';
 import { tieIsOpen } from '../../../src/domain/townEdit/personAttribute.js';
 import { writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
 import { withConflictRelations } from '../../../src/generators/factionDynamics.js';
+import { quarrelIdOf } from '../../../src/domain/townEdit/peaceEnds.js';
+import { saidOfPowers } from '../../../src/generators/power/tiesToday.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -106,7 +108,7 @@ describe('each kind, on every size', () => {
   }, 60_000);
 
   test('a tie goes; neither line of the Overview repeats it, also where the other person\'s own tie back stands; no figure and no other tie moves', () => {
-    let retold = 0; let asNone = 0;
+    let retold = 0; let asNone = 0; let peace = 0;
     for (const s of settlements) {
       const said = JSON.stringify([s.prominentRelationship, s.pressureSentence]);
       const ties = s.relationships.filter((t, k) => k % 7 === 0 || said.includes(JSON.stringify(t.tension).slice(1, -1)));
@@ -131,22 +133,29 @@ describe('each kind, on every size', () => {
         }
         // in a crisis the institutions weigh their people's ties (R129): what they hold back for them may follow, as the figures do, and whom it falls on (crisisCastsAnew.js)
         const FOLLOW = ['npcs', 'relationships', 'prominentRelationship', 'pressureSentence', 'powerStructure', 'townPlaces', 'crisisHolds', 'stress', 'stressors'];
-        expect(without(after, ...FOLLOW)).toBe(without(s, ...FOLLOW));
+        // peace ends a conflict (conflict-people, 2026-12-25): one that stood between the powers of these two may go with their tie, and then the change says so by name
+        const ended = new Set(done.delta.filter((l) => l.op === 'remove' && l.thing.kind === 'quarrel' && l.cause === 'peace_made').map((l) => l.thing.id));
+        const ofBoth = (c) => c.parties.every((power) => [tie.from, tie.to].some((id) => s.npcs.find((p) => p.id === id).memberships.some((m) => m.power === power)));
+        const inPeace = (x) => ({ ...x, conflicts: (x.conflicts ?? []).filter((c) => !ended.has(quarrelIdOf(c))), powerStructure: { ...x.powerStructure, conflicts: (x.powerStructure.conflicts ?? []).filter((c) => !ended.has(quarrelIdOf(c))) } });
+        for (const c of (s.conflicts ?? []).filter((q) => ended.has(quarrelIdOf(q)))) { expect(ofBoth(c), `${s.name}: ${c.issue}`).toBe(true); peace += 1; }
+        expect(after.conflicts ?? []).toEqual(inPeace(s).conflicts);
+        expect(without(after, 'conflicts', ...FOLLOW)).toBe(without(s, 'conflicts', ...FOLLOW));
         expect(crises(after)).toBe(crises(s));
-        if (!s.stress) expect(butFigures(after)).toEqual(butFigures(s));
+        if (!s.stress) expect(butFigures(after)).toEqual(butFigures(inPeace(s)));
         // in a crisis the figures move by more than the unity: which powers stand, who rules and what is fought over do not
         const stand = (x) => [x.powerStructure.factions.map((f) => [f.faction, f.isGoverning === true]).sort(), x.powerStructure.seat.name, x.powerStructure.conflicts];
-        expect(stand(after)).toEqual(stand(s));
+        expect(stand(after)).toEqual(stand(inPeace(s)));
         // a goal that rested on the tie, of the two it held; of any other person, their place and what reads it
         for (const [k, p] of after.npcs.entries()) {
           if ([tie.from, tie.to].includes(p.id)) continue;
           const fields = Object.keys(p).filter((f) => JSON.stringify(p[f]) !== JSON.stringify(s.npcs[k][f]));
-          expect(fields.filter((f) => !['memberships', 'importance', 'structuralRank'].includes(f) && !(f === 'goal' && s.npcs[k].goal.intent && ['short', 'long'].some((v) => s.npcs[k].goal.intent[v]?.family === 'RANK'))), p.name).toEqual([]);
+          expect(fields.filter((f) => !['memberships', 'importance', 'structuralRank'].includes(f) && !(f === 'goal' && s.npcs[k].goal.intent && ['short', 'long'].some((v) => s.npcs[k].goal.intent[v]?.family === 'RANK')) && !(f === 'goal' && ended.size && ['short', 'long'].some((v) => s.npcs[k].goal?.intent?.[v]?.kind === 'conflict'))), p.name).toEqual([]); // a goal that spoke of a conflict that ended in peace is dealt again
         }
       }
     }
     expect(retold, 'NOT VACUOUS').toBeGreaterThan(0);
     expect(asNone, 'NOT VACUOUS: "None" too').toBeGreaterThan(0);
+    expect(peace, 'NOT VACUOUS: a conflict ended in peace').toBeGreaterThan(0);
   }, 120_000);
 
   test('a quarrel goes from both its homes and from the note of its two powers alone, which reads as it did before the quarrel', () => {
@@ -157,18 +166,21 @@ describe('each kind, on every size', () => {
       expect([after.conflicts, after.powerStructure.conflicts]).toEqual([s.conflicts, s.powerStructure.conflicts].map((l) => l.filter((c) => JSON.stringify(c) !== JSON.stringify(quarrel))));
       const notes = (x) => x.powerStructure.factionRelationships;
       // a small place's powers stand on the list since 2026-12-23 (81215189b0, R126), and two that quarrel there may have no note between them
-      expect(notes(after).length).toBe(notes(s).length);
+      // conflict-people, 2026-12-25: without the quarrel the ranks and so the figures move further, and the writer of the notes, asked of today's, may have none for a pair whose figures moved
+      const [was, now] = [s, after].map((x) => new Map(x.powerStructure.factions.map((f) => [f.faction, f.power])));
+      const today = saidOfPowers(after).ties;
+      const kept = notes(s).filter((row) => notes(after).some((n) => String(n.pair) === String(row.pair)) || !(row.pair.some((power) => was.get(power) !== now.get(power)) && !today.some((n) => String(n.pair) === String(row.pair))));
+      expect(notes(after).map((n) => String(n.pair))).toEqual(kept.map((n) => String(n.pair)));
       if (notes(s).length) met.places += 1;
       expect(JSON.stringify(notes(after)).toLowerCase()).not.toContain(JSON.stringify(quarrel.issue.toLowerCase()).slice(1, -1)); // anchored: as many notes stand as before the removal on the line above, and places with some are counted
-      const [was, now] = [s, after].map((x) => new Map(x.powerStructure.factions.map((f) => [f.faction, f.power])));
       notes(after).forEach((row, k) => {
-        if (JSON.stringify(row) === JSON.stringify(notes(s)[k])) return;
+        if (JSON.stringify(row) === JSON.stringify(kept[k])) return;
         // in a crisis the institutions of both powers answer anew (R129), so the figures may follow, and with them how a pair compares
-        if (row.pair.some((power) => was.get(power) !== now.get(power)) && JSON.stringify({ ...row, ratio: null }) === JSON.stringify({ ...notes(s)[k], ratio: null })) return;
+        if (row.pair.some((power) => was.get(power) !== now.get(power)) && (JSON.stringify({ ...row, ratio: null }) === JSON.stringify({ ...kept[k], ratio: null }) || today.some((n) => JSON.stringify(n) === JSON.stringify(row)))) return;
         met.notes += 1;
         expect([...row.pair].sort()).toEqual([...quarrel.parties].sort());
         // the birth's own writer, asked again with the quarrel, writes the note that stood
-        expect({ ...withConflictRelations({ seat: s.powerStructure.seat, factionRelationships: [row] }, s.conflicts).factionRelationships[0], ratio: null }).toEqual({ ...notes(s)[k], ratio: null });
+        expect({ ...withConflictRelations({ seat: s.powerStructure.seat, factionRelationships: [row] }, s.conflicts).factionRelationships[0], ratio: null }).toEqual({ ...kept[k], ratio: null });
       });
       met.told += done.left.filter((l) => l.cause === 'words_name_gone').length;
       // a conflict is read by the ranks of whoever serves both its powers (RANKS B), and in a crisis by the institutions of both (R129): those may follow, and what reads them

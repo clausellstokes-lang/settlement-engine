@@ -12,10 +12,12 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 import { compendiumGlobalSearchIndex } from './institutionSearchEntries.js';
-import { matchCompendium } from './CompendiumGlobalSearch.jsx';
+import { askCompendium } from './compendiumSearchList.js';
+import { useSearchIdeas } from '../../hooks/useSearchIdeas.js';
+import { isListAsked } from '../../domain/search/searchList.js';
 import { sectionSlugForTab } from '../../lib/compendiumSections.js';
 import { compareNames, orderByGroup, orderByName } from '../../design/organic/lookOrder.js';
-import { SectionIndex, RollRow, classAnchor } from './CompendiumRoll.jsx';
+import { RelatedRows, SectionIndex, RollRow, classAnchor } from './CompendiumRoll.jsx';
 
 // Real, crawlable URL for a hub/entry — the A–Z is an HTML sitemap, so its links
 // are true hrefs (SEO + open-in-new-tab); onClick does the smooth in-page nav.
@@ -95,19 +97,21 @@ const letterOf = (term) => LETTERS.filter((l) => compareNames(l, term) <= 0).pop
 // The A to Z (SITE-PAGE COMPENDIUM 13; second pass, rows 1259 to 1264): the one list of names the front page's search reads
 // (`compendiumGlobalSearchIndex`), so every name the Compendium explains stands here. An index of its letters; each letter a head
 // and a roll in two columns, as an index in a book (one on a phone); each entry a plain row whose name is its link, the word beside
-// it what it is, and its mark where it waits on a closed door. UNDER A SEARCH the names that match stay, by the front page's own
-// rule (`matchCompendium`), so the panel's in-place filter leaves the list to it.
+// it what it is, and its mark where it waits on a closed door. UNDER A SEARCH the names it finds stay under their letters, the best of
+// each letter first, by the front page's own rule (`askCompendium`), and the few that only belong to the words stand last.
 export function AtoZIndex({ onNavigate, search = '' }) {
-  const groups = useMemo(() => {
+  const ideas = useSearchIdeas(isListAsked(search));
+  const { groups, related } = useMemo(() => {
     const byLetter = new Map();
-    const all = compendiumGlobalSearchIndex();
-    for (const e of orderByName(String(search || '').trim() ? matchCompendium(search, all) : all, (x) => x.term)) {
+    const found = isListAsked(search) ? askCompendium(search) : { direct: null, related: [] };
+    for (const e of found.direct || orderByName(compendiumGlobalSearchIndex(), (x) => x.term)) {
       const key = letterOf(e.term);
       if (!byLetter.has(key)) byLetter.set(key, []);
       byLetter.get(key).push(e);
     }
-    return [...byLetter.entries()];
-  }, [search]);
+    return { groups: [...byLetter.entries()].sort(([a], [b]) => (a < b ? -1 : 1)), related: found.related };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `ideas`: asked anew once the table of themes is there
+  }, [search, ideas]);
   return <>
     {/* The letters' index stands before `#az`: every link under `#az` is an entry's section address. */}
     <SectionIndex items={groups.map(([letter]) => ({ id: classAnchor(letter), word: letter }))} />
@@ -124,5 +128,6 @@ export function AtoZIndex({ onNavigate, search = '' }) {
         </section>
       ))}
     </div>
+    <RelatedRows entries={related.map((e) => ({ ...e, text: e.category }))} />
   </>;
 }

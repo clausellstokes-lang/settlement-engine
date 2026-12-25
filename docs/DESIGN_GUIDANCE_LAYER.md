@@ -1,4 +1,7 @@
 # DESIGN — THE GUIDANCE LAYER (the world teaches; the software whispers)
+
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 ## Fable 5 architecture, 2026-07-15 — owner-commissioned as the final scope item, under THE IMMERSION LAW (owner, verbatim intent: "coherent and cohesive with the UX... seamlessly integrate... provide immersion rather than dissociation"). Grounded by a 3-slice read-only recon: the complete fragment census (~40 fragments + ~340 native title= tooltips), the design-system/voice substrate, the teaching organs + persistence/analytics seams.
 ### THE CORPUS'S FINAL DOCUMENT. Builds as W-GUIDE-1/2 in the display lane; voice-alignment pass at Surveyor S1.
 

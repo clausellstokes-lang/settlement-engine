@@ -41,11 +41,11 @@ const pushed = (page) => page.evaluate(() => {
 /** The row, its lines and the page's words beneath: where each stands in the window. */
 const read = (page) => page.evaluate(() => {
   const at = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: r.height }; };
-  const lines = document.querySelector('.lk-dr-row__menu');
+  const lines = document.querySelector('.lk-dr-row__menu[aria-label="Actions"]');
   const s = getComputedStyle(lines);
   const bar = document.querySelector('[data-sf-bottom-nav]')?.getBoundingClientRect();
   return {
-    row: at('.lk-sl-jump'), lines: at('.lk-dr-row__menu'), words: at('.lk-sl-column'), y: window.scrollY,
+    row: at('.lk-sl-jump'), lines: at('.lk-dr-row__menu[aria-label="Actions"]'), words: at('.lk-sl-column'), y: window.scrollY,
     foot: bar && bar.height > 0 ? bar.top : window.innerHeight,
     drawn: [s.position, s.backgroundColor, s.backgroundImage, s.boxShadow, s.borderLeftWidth, s.borderRightWidth, s.borderTopWidth],
     covered: [...lines.querySelectorAll('.lk-act__press')].filter((b) => { const r = b.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(hit && b.contains(hit)); }).map((b) => b.textContent.trim()),
@@ -58,11 +58,11 @@ for (const width of [...ROW, ...BOX]) {
     test.setTimeout(120_000);
     await dossier(page, width);
     expect(await pushed(page), 'at rest').toEqual([0, 0]);
-    const press = page.locator('.lk-dr-row__more > summary');
+    const press = page.locator('.lk-dr-row__more[data-part="actions"] > summary');
     if (!ROW.includes(width)) { await expect(press, 'the box stands here, and no row').toBeHidden(); return; }
     const before = await read(page);
     await press.click();
-    await expect(page.locator('.lk-dr-row__menu')).toBeVisible();
+    await expect(page.locator('.lk-dr-row__menu[aria-label="Actions"]')).toBeVisible();
     expect(await pushed(page), 'unfolded').toEqual([0, 0]);
     const open = await read(page);
     expect(open.count, 'positive control: it holds its lines').toBeGreaterThan(0);
@@ -72,7 +72,7 @@ for (const width of [...ROW, ...BOX]) {
     expect(open.covered, 'each line is topmost where it stands').toEqual([]);
     expect(open.drawn, 'no layer, no ground, no frame').toEqual(['static', 'rgba(0, 0, 0, 0)', 'none', 'none', '0px', '0px', '0px']);
     await press.click();
-    await expect(page.locator('.lk-dr-row__menu')).toBeHidden();
+    await expect(page.locator('.lk-dr-row__menu[aria-label="Actions"]')).toBeHidden();
     const shut = await read(page);
     expect(Math.abs((shut.words.top + shut.y) - (before.words.top + before.y)), 'and take it back').toBeLessThanOrEqual(1);
   });
@@ -86,15 +86,15 @@ for (const width of [390, 820]) {
     await page.waitForTimeout(400);
     const deep = await read(page);
     expect(deep.words.top, 'positive control: the words run on far above the window').toBeLessThan(-300);
-    const press = page.locator('.lk-dr-row__more > summary');
+    const press = page.locator('.lk-dr-row__more[data-part="actions"] > summary');
     await press.click();
-    await expect(page.locator('.lk-dr-row__menu')).toBeVisible();
+    await expect(page.locator('.lk-dr-row__menu[aria-label="Actions"]')).toBeVisible();
     const open = await read(page);
     expect(open.lines.top, 'their first line under the docked row').toBeGreaterThanOrEqual(open.row.bottom - 1);
     expect(open.lines.bottom, 'their last line above the window\'s foot').toBeLessThanOrEqual(open.foot);
     expect(open.covered).toEqual([]);
     await press.click();
-    await expect(page.locator('.lk-dr-row__menu')).toBeHidden();
+    await expect(page.locator('.lk-dr-row__menu[aria-label="Actions"]')).toBeHidden();
     expect(Math.abs((await read(page)).y - deep.y), 'back at the words that were being read').toBeLessThanOrEqual(1);
   });
 }

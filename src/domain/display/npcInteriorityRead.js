@@ -40,6 +40,7 @@ import { getSpatialLedger, hasSpatialLedger } from '../spatial/distanceRead.js';
 import { strongestBond, bondedPeersAbove } from '../worldPulse/npcLadderState.js';
 import { npcCredibilityScoreOf, hasNpcCredibilityLedger } from '../worldPulse/npcCredibility.js';
 import { wantOnPrices } from './priceLines.js';
+import { waresBroughtBy } from '../supply/goodsTownInputs.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
 
 // ⛔ NO STANDING WORD FROM `influence` (PAGE-1 CARD, F4, 2026-11-20). "commanding", "established" and "marginal" were
@@ -335,6 +336,35 @@ export function npcGoalShownOf(settlement, npc) {
   const shown = { ...goal, short };
   for (const k of withheld ?? []) shown[k] = '';
   return /** @type {T} */ ({ ...card, goal: shown });
+}
+
+/** The constraints that name a good which must be bought in, and the half of a position that does (data/npcStructureVariants.js); beside today's words the older ones, which a saved settlement still holds. */
+const BUYS_IN = /^Must (?:still )?buy in (.+?)(?:(?:, and that comes first,)? before any repair or relief|(?: like everyone else,)? at prices set somewhere else)\.$/;
+const HOLDS_AND_BUYS_IN = /(?:(?<=^Holds the seat while money is short),? and (.+?)) must still be bought in(?: at whatever it costs)?\./;
+/** Whether a line of the imports still brings what a sentence names. @param {string} good @param {unknown} settlement */
+function comesIn(good, settlement) {
+  const imports = asRecord(asRecord(settlement).economicState).primaryImports;
+  if (!Array.isArray(imports)) return true;
+  const plain = (/** @type {unknown} */ v) => String(v ?? '').replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
+  const wares = waresBroughtBy(good);
+  return imports.some((label) => plain(label) === plain(good) || waresBroughtBy(String(label)).some((w) => wares.includes(w)));
+}
+
+/**
+ * A person's position and constraint on the imports of the day: people stay as they are stored, and once nothing brings a good in any more no card says
+ * that it must be bought in. The constraint goes; of the position the half that names the good.
+ * @template T @param {unknown} settlement @param {T} npc @returns {T} the card itself where nothing is left out
+ */
+export function npcOnImportsOf(settlement, npc) {
+  const card = /** @type {Record<string, unknown> | null} */ (npc && typeof npc === 'object' ? npc : null);
+  const [position, constraint] = [card?.structuralPosition, card?.activeConstraint];
+  const half = typeof position === 'string' ? HOLDS_AND_BUYS_IN.exec(position) : null;
+  const whole = typeof constraint === 'string' ? BUYS_IN.exec(constraint) : null;
+  /** @type {Record<string, unknown>} */
+  const over = {};
+  if (half && !comesIn(half[1], settlement)) over.structuralPosition = String(position).replace(HOLDS_AND_BUYS_IN, '.');
+  if (whole && !comesIn(whole[1], settlement)) over.activeConstraint = '';
+  return Object.keys(over).length ? /** @type {T} */ ({ ...card, ...over }) : npc;
 }
 
 /** @type {WeakMap<object, Map<string, Set<'short' | 'long'>>>} */

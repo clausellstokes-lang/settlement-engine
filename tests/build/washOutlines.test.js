@@ -271,6 +271,22 @@ describe('the seamless fade: every outline eases its alpha after the clamp, by o
     // the generator's own row says the same
     expect(SETTINGS.forging).toMatchObject({ slope: c.slope, amp: c.amp, oct: c.oct, side: c.side, head: c.head, foot: c.foot });
   });
+  // AT A PHONE (the owner, 2026-12-25: "Can you better center the paper? This is from my phone"): both side bands alike and named in the
+  // phone's own block, so that the sheet can be laid whole inside the window; half the wander, in waves too short to lean the whole sheet
+  it('forging at a phone: its two side bands are equal and named there, its wander half as far, in waves at least twice as short', () => {
+    const { phoneMask, params: p } = outline('forging'), own = SETTINGS.forging.phone;
+    const css = readFileSync(join(OUT_DIR, 'wash-forging.css'), 'utf8');
+    const block = css.slice(css.indexOf('@media (max-width: 600px)'));
+    expect(block).toContain(`--wash-dl: ${own.side}px; --wash-dr: ${own.side}px;`);
+    expect(css).toContain(phoneMask);
+    expect(own.amp).toBe(OWN_PROFILE.forging.amp / 2);
+    const [fx, fy] = /baseFrequency="([\d.]+) ([\d.]+)"/.exec(body(phoneMask)).slice(1).map(Number);
+    expect(fx).toBe(own.f); expect(fy).toBe(own.f);
+    expect(Math.min(fx / p.fx, fy / p.fy)).toBeGreaterThan(2);
+    // the presence control: a page's paper names no side bands of its own for a phone
+    const other = readFileSync(join(OUT_DIR, 'wash-terms.css'), 'utf8');
+    expect(other.slice(other.indexOf('@media (max-width: 600px)'))).not.toContain('--wash-dl: 40px');
+  });
   it('the names with a profile of their own are exactly `forging`: a second one reds here', () => {
     const own = WASH_NAMES.filter((n) => { const p = outline(n).params; return p.slope !== 0.7 || p.amp !== 0.9; });
     expect(own).toEqual(Object.keys(OWN_PROFILE));

@@ -5,10 +5,12 @@
  * that area", where it fades back; and it stands in the dossier too.
  *
  * It is drawn once a page has been scrolled, and begins hidden each time. A mouse sees it when it comes within NEAR of it, until it
- * goes away or leaves the window (or the window loses the focus); the keyboard when it is focused; where there is no mouse it stands as it is (styles/cornerButtons.css). A phone's is the bottom bar's last seat (src/App.jsx). It rides
- * the lazy floating cluster (FloatingAffordances.jsx), so it adds nothing to first paint.
+ * goes away or leaves the window (or the window loses the focus); the keyboard when it is focused; where there is no mouse it stands as it is (styles/cornerButtons.css). On a phone it floats at the bottom right, over the bottom
+ * bar (the owner, 2026-12-25: "the phone view gets the back to the top floating arrow in the bottom right"; until then the bar's last seat). It
+ * rides the lazy floating cluster (FloatingAffordances.jsx), so it adds nothing to first paint.
  */
 import { useEffect, useRef, useState } from 'react';
+import useIsMobile from '../../hooks/useIsMobile.js';
 import Button from '../primitives/Button.jsx';
 import { FS, SP, aboveBottomNav, aboveFooter } from '../theme.js';
 import { goToTop } from '../../lib/calmScroll.js';
@@ -24,6 +26,7 @@ export function isNear(at, box) {
 /** The button while it is drawn: it is made anew each time, so no nearness is left over from the last. */
 function CornerButton() {
   const seat = useRef(null);
+  const phone = useIsMobile();
   const [near, setNear] = useState(false);
   useEffect(() => {
     const onMove = (e) => { if (seat.current && e.pointerType !== 'touch') setNear(isNear(e, seat.current.getBoundingClientRect())); };
@@ -41,7 +44,7 @@ function CornerButton() {
   }, []);
   return (
     <div ref={seat} className="sf-back-to-top" data-near={near || undefined}
-      style={{ position: 'fixed', bottom: aboveFooter(aboveBottomNav(SP.lg + 56)), right: SP.lg, zIndex: 200 }}>
+      style={{ position: 'fixed', bottom: aboveFooter(aboveBottomNav(phone ? SP.lg : SP.lg + 56)), right: SP.lg, zIndex: 200 }}>
       {/* the shared button's own ordinary blot, 44 by 44, a finger's room on a tablet */}
       <Button onClick={goToTop} aria-label="Back to top"
         style={{ width: 44, height: 44, minHeight: 44, fontSize: FS['16'] }}>↑</Button>

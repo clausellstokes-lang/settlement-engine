@@ -22,7 +22,8 @@ import '../../styles/inPlaceQuestion.css';
  * Pinned in tests/ui/questionsInPlace.test.jsx.
  *
  * @param {{ title: any, body?: any, cancelLabel?: string, confirmLabel?: string, tone?: string, confirmDisabled?: boolean,
- *   onCancel?: () => void, onConfirm?: () => void, restoreId?: string }} props
+ *   onCancel?: () => void, onConfirm?: () => void, restoreId?: string }} props `tone`: `danger`, red, for what is
+ *   lost for good; `plain`, brown, for an act that can be taken back; any other, gold.
  */
 // A QUESTION PUT AWAY UNANSWERED HANDS ON WHAT HELD THE MARK (POP-UPS 3, unit (a)): when another question takes its place (a
 // second Back while the first stands), the answer it took the mark from has left the page, so the new question would remember
@@ -30,6 +31,9 @@ import '../../styles/inPlaceQuestion.css';
 // the same turn, for the same line.
 /** @type {null | { restoreId?: string, el: HTMLElement }} */
 let handedOn = null;
+
+/** The other answer's ink, by the question's tone. @type {Record<string, 'danger' | 'secondary'>} */
+const ACT_OF = Object.freeze({ danger: 'danger', plain: 'secondary' });
 
 export default function InPlaceQuestion({
   title, body = null, cancelLabel = 'Cancel', confirmLabel = 'Confirm', tone = 'danger', confirmDisabled = false,
@@ -108,7 +112,7 @@ export default function InPlaceQuestion({
       {body && <p id={one ? `${id}-b` : undefined} className="lk-question__body">{body}</p>}
       <div className="lk-question__answers">
         {!one && <Button ref={firstRef} variant="secondary" onClick={keep}>{cancelLabel}</Button>}
-        <Button ref={one ? firstRef : undefined} variant={tone === 'danger' ? 'danger' : 'primary'} onClick={go} disabled={confirmDisabled} aria-describedby={one && body ? `${id}-b` : undefined}>{confirmLabel}</Button>
+        <Button ref={one ? firstRef : undefined} variant={ACT_OF[tone] ?? 'primary'} onClick={go} disabled={confirmDisabled} aria-describedby={one && body ? `${id}-b` : undefined}>{confirmLabel}</Button>
       </div>
     </div>
   );

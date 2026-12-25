@@ -101,6 +101,43 @@ describe('useGalleryPageState — search debounce', () => {
   });
 });
 
+describe('useGalleryPageState: the words that came too late for the first answer (SEARCH IDEAS, 2026-12-25)', () => {
+  const answer = (name, later) => ({ items: [{ slug: name, name }], total: 1, hasMore: false, ...(later ? { later } : {}) });
+  const settle = () => act(async () => { for (let i = 0; i < 6; i += 1) await Promise.resolve(); });
+  test('the same words are asked once more when the table is there, and the first answer stands until then', async () => {
+    let come;
+    const { result } = renderHook(() => useGalleryPageState());
+    await settle();
+    mocks.gallery.fetchPublicGallery.mockResolvedValueOnce(answer('typed alone', new Promise((ok) => { come = ok; }))).mockResolvedValueOnce(answer('with the words'));
+    act(() => { result.current.setSearch('heist'); });
+    act(() => { vi.advanceTimersByTime(300); });
+    await settle();
+    const asked = mocks.gallery.fetchPublicGallery.mock.calls.length;
+    expect(result.current.items.map((i) => i.name)).toEqual(['typed alone']);
+    come(true);
+    await settle();
+    expect(mocks.gallery.fetchPublicGallery).toHaveBeenCalledTimes(asked + 1);
+    expect(mocks.gallery.fetchPublicGallery.mock.calls.at(-1)[0].search).toBe('heist');
+    expect(result.current.items.map((i) => i.name)).toEqual(['with the words']);
+  });
+  test('nothing is asked again once other words are typed', async () => {
+    let come;
+    const { result } = renderHook(() => useGalleryPageState());
+    await settle();
+    mocks.gallery.fetchPublicGallery.mockResolvedValueOnce(answer('heist alone', new Promise((ok) => { come = ok; })));
+    act(() => { result.current.setSearch('heist'); });
+    act(() => { vi.advanceTimersByTime(300); });
+    await settle();
+    act(() => { result.current.setSearch('harbour'); });
+    act(() => { vi.advanceTimersByTime(300); });
+    await settle();
+    const asked = mocks.gallery.fetchPublicGallery.mock.calls.length;
+    come(true);
+    await settle();
+    expect(mocks.gallery.fetchPublicGallery).toHaveBeenCalledTimes(asked);
+  });
+});
+
 describe('useGalleryPageState — card click does not double-fetch the dossier', () => {
   test('an initial hard deep link fetches its dossier exactly once', async () => {
     const dossier = { id: 'd-deep', slug: 'fen-hollow' };

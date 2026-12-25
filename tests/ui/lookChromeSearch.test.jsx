@@ -35,8 +35,9 @@ import { resolve } from 'node:path';
 
 const sheet = readFileSync(resolve(process.cwd(), 'src/styles/organicChrome.css'), 'utf-8');
 
-function installMatchMedia(matches) {
-  window.matchMedia = vi.fn((query) => ({ media: query, matches, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }));
+/** A window of this width; `phone`, what every question but the width's is answered. */
+function installMatchMedia({ phone, width }) {
+  window.matchMedia = vi.fn((query) => ({ media: query, matches: /^\(max-width: \d+px\)$/.test(query) ? width <= parseInt(query.slice(12), 10) : phone, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }));
 }
 async function loadOutput() {
   vi.resetModules();
@@ -47,13 +48,14 @@ const town = () => generateSettlementPipeline({ settType: 'town' }, null, { seed
 afterEach(() => { cleanup(); });
 
 const FACES = [
-  { name: "the maker's page at a desk", phone: false, props: {} },
-  { name: "a shared reader's page at a desk", phone: false, props: { readOnly: true } },
-  { name: "the players' page on a phone", phone: true, props: { readOnly: true, playerView: true } },
+  { name: "the maker's page at a desk", phone: false, width: 1440, props: {} },
+  { name: "a shared reader's page at a desk", phone: false, width: 1440, props: { readOnly: true } },
+  { name: "the players' page on a phone", phone: true, width: 390, props: { readOnly: true, playerView: true } },
+  { name: "the players' page on the narrowest phone", phone: true, width: 360, props: { readOnly: true, playerView: true } },
 ];
 
 async function mount(face) {
-  installMatchMedia(face.phone);
+  installMatchMedia(face);
   const OutputContainer = await loadOutput();
   const s = town();
   const view = render(<OutputContainer settlement={s} {...face.props} />);
@@ -74,8 +76,11 @@ describe.each(FACES)('the search on $name', (face) => {
     // RE-AIMED AGAIN (WORDS 3 unit 3, 2026-12-21): the example is a common word of the search's table found on this page
     // (tests/ui/dossierSearchExampleFinds.test.jsx proves it finds), or the field's name alone.
     const placeholder = field.getAttribute('placeholder');
+    // RE-AIMED (2026-12-25): "Jump to" and "Actions" stand at the line's end on a phone, so under 480 px the hint has no example, and under 389 px
+    // it is its first word; the field's spoken name, by which it is found, is the same at every width. Was: the desk's hint at every width.
+    if (face.phone) { expect(placeholder).toBe(face.width < 389 ? 'Search' : 'Search this dossier'); }
     const example = placeholder.startsWith('Search this dossier: ') ? placeholder.slice('Search this dossier: '.length) : null;
-    expect(example === null ? placeholder : 'Search this dossier').toBe('Search this dossier');
+    if (!face.phone) expect(example === null ? placeholder : 'Search this dossier').toBe('Search this dossier');
     if (example !== null) expect(SEARCH_WORD_GROUPS.some((g) => g.common.includes(example)), example).toBe(true);
     const region = field.closest('[role="search"]');
     expect(region).not.toBeNull();

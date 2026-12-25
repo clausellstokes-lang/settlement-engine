@@ -5,7 +5,7 @@
  *     black marketeer (rr2s-city-under_siege+famine-rand-1): the card names the handler only where the record puts the
  *     handler in the house or power the person answers to (the handler's own house, or a standing in that power);
  *   - the copied text of the card's badge and line, and of a conflict card's pill and parties, keeps them apart
- *     ("Hidden allegianceanswers to …", "Moderate tensionMilitary Council vs …").
+ *     ("Hidden allegianceanswers to …", "Moderate tensionMilitary Council against …").
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -40,7 +40,7 @@ describe('ROUND THREE · the hidden allegiance names a handler of that house onl
   });
   test('a conflict card\'s pill and its parties print apart in the copied text', () => {
     const { container } = render(<ConflictCard conflict={{ intensity: 'moderate', parties: ['Military Council', 'Merchant Guilds'], issue: 'A ruling one power refuses to obey' }} />);
-    expect((container.textContent || '').replace(/\s+/g, ' ')).toContain('Moderate tension Military Council vs Merchant Guilds');
+    expect((container.textContent || '').replace(/\s+/g, ' ')).toContain('Moderate tension Military Council against Merchant Guilds');
   });
 });
 

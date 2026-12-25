@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 /**
  * conflictPointPeople.test.jsx: THE LINE THAT NAMES WHO STANDS FOR EACH POWER IN A CONFLICT, wherever a conflict is printed with its two
- * powers: Relationships, Overview, the dossier's search, the PDF and Foundry, on generated settlements. On the maker's pages every
+ * powers: Power, Overview, the dossier's search, the PDF and Foundry, on generated settlements. On the maker's pages every
  * conflict names its people, each name a door by id; a reader's page, drawn from the record the reader is served, names the maker's own
  * pair or nobody.
  */
@@ -20,7 +20,7 @@ import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js
 import { mentionScopeFor } from '../../src/domain/dossier/linkMentions.js';
 import { searchDossier } from '../../src/domain/dossier/dossierSearch.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
-import { RelationshipsTab } from '../../src/components/new/tabs/RelationshipsTab.jsx';
+import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { Overview } from '../../src/pdf/sections/Overview.jsx';
@@ -53,9 +53,9 @@ describe('the maker\'s pages', () => {
     expect(all.length).toBeGreaterThan(5);
     expect(all.filter((found) => found.people[0] && found.people[1]).length).toBeGreaterThan(all.length / 2);
   });
-  test('Relationships: every conflict names its people, each name a door to that person by id', () => {
+  test('Power: every conflict names its people, each name a door to that person by id', () => {
     for (const s of TOWNS) {
-      const root = makers(s, <RelationshipsTab settlement={s} />);
+      const root = makers(s, <PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
       const want = s.conflicts.map((/** @type {any} */ c) => pointLineWords(pointLineOf(s, c))).filter(Boolean).sort();
       expect(lines(root).map((p) => squeeze(p.textContent)).sort()).toEqual(want);
       const doors = lines(root).flatMap((p) => [...p.querySelectorAll('[data-entity-type="npc"]')].map((a) => squeeze(a.textContent))).sort();
@@ -78,7 +78,7 @@ describe('the maker\'s pages', () => {
     const [id] = pointPeopleOf(s, conflict).people;
     const before = JSON.stringify(s.conflicts);
     s.npcs.find((/** @type {any} */ n) => n.id === id).name = 'Quillon Renamed';
-    const root = makers(s, <RelationshipsTab settlement={s} />);
+    const root = makers(s, <PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
     expect(lines(root).some((p) => squeeze(p.textContent).includes('Quillon Renamed for '))).toBe(true);
     expect(JSON.stringify(s.conflicts)).toBe(before);
     for (const c of [...s.conflicts, ...s.powerStructure.conflicts]) {
@@ -179,7 +179,7 @@ describe('a reader\'s page', () => {
     let named = 0;
     for (const s of TOWNS) {
       const served = JSON.parse(JSON.stringify(playersRecordAtRest(s)));
-      const root = render(<RelationshipsTab settlement={served} publicDossier />).container;
+      const root = render(<PowerTab powerStructure={served.powerStructure} settlement={served} narrativeNote={null} publicDossier />).container;
       const want = served.conflicts.map((/** @type {any} */ c) => pointLineWords(pointLineOf(served, c, { reader: true }))).filter(Boolean).sort();
       expect(lines(root).map((p) => squeeze(p.textContent)).sort()).toEqual(want);
       for (const c of served.conflicts) {
@@ -194,6 +194,6 @@ describe('a reader\'s page', () => {
       expect(lines(overview).map((p) => squeeze(p.textContent)).sort()).toEqual(want);
       cleanup();
     }
-    expect(named).toBeGreaterThanOrEqual(0);
+    expect(named).toBeGreaterThan(0);
   });
 });

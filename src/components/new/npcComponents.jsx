@@ -18,7 +18,7 @@ import { isEdited, getOriginalValue } from '../../domain/userEdits.js';
 import { entityAnchor, entityIdFor, normalizeNpcTraits } from '../../domain/dossier/entityLinks.js';
 import { useEntityFocus } from '../dossier/useEntityFocus.js';
 import { describeCompromiseConjunction } from '../../domain/display/causeConjunctionContent.js';
-import { npcGoalShownOf, npcInteriority } from '../../domain/display/npcInteriorityRead.js';
+import { npcGoalShownOf, npcInteriority, npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
 import { cardStandingLine } from '../../domain/display/cardStandingRead.js';
 // the card's house prints through churchLinesElsewhere.js :: houseNameShownIn (SOUTH ASIAN BUILD 2, U1b (3)); one line, so no cited line moves
 import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereaboutsDisplay.js';
@@ -189,10 +189,10 @@ export function ConflictCard({conflict:c}) {
     <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8c0c0',borderLeft:'3px solid #8b1a1a',padding:'12px 14px',marginBottom:10}}>
       <div style={{display:'flex',alignItems:'baseline',gap:8,marginBottom:6}}>
         <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:d.color,background:`${d.color}18`,padding:'1px 6px',letterSpacing:'0.05em'}}>{d.label}</span>
-        {/* ROUND THREE (the cut's #389 "Moderate tensionMilitary Council vs …"): a space the copied text keeps between the
+        {/* ROUND THREE (the cut's #389 "Moderate tensionMilitary Council against …"): a space the copied text keeps between the
             pill and the parties; a whitespace text node between flex items does not move the layout. */}
         {' '}
-        <span style={{...serif,fontSize: FS['14'],fontWeight:600,color:swatch.inkMag}}><MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue?` · ${c.issue}`:''}</span>
+        <span style={{...serif,fontSize: FS['14'],fontWeight:600,color:swatch.inkMag}}><MentionText text={c.parties?.[0]} structural/> against <MentionText text={c.parties?.[1]} structural/>{c.issue?` · ${c.issue}`:''}</span>
       </div>
       {!c.issue&&(c.desc||c.description)&&<p style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.5,margin:'0 0 6px'}}><MentionText text={c.desc||c.description}/></p>}
       {c.stakes&&<div style={{fontSize:proseFontSize(FS.xs,mobile),color:MUTED}}><strong>At stake:</strong> <MentionText text={c.stakes}/></div>}
@@ -286,6 +286,7 @@ export function NPCInlineCard({
   // misread at birth (88.6% of the chair's 300 towns' cards one dot). The Standing row below says the record's fact.
   const mobile = useIsMobile();
   const shownCategory = cardCategoryShownOf(npc, reader), color = catColor(shownCategory); // AR-4: the category as the page may print it (none where the card withholds its role)
+  const onImports = npcOnImportsOf(placeSettlement || settlement, npc); // their position and their constraint, with no good that nothing brings in any more
   const traits = normalizeNpcTraits(npcGoalShownOf(placeSettlement || settlement, npc)); // FAITH-CURE D-3b: the Goal trait through the one goal door
   // Bank edits declare a role archetype and goal facet. Preserve the NPC's richer
   // authored office/title while making the declared archetype visible, and only
@@ -516,12 +517,12 @@ export function NPCInlineCard({
               ))}
             </div>
           )}
-          {npc.structuralPosition && (
-            <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag3,margin:'4px 0',lineHeight:1.4,fontStyle:'italic'}}><MentionText text={npc.structuralPosition} selfId={entityIdFor('npc', npc)}/></p>
+          {onImports.structuralPosition && (
+            <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag3,margin:'4px 0',lineHeight:1.4,fontStyle:'italic'}}><MentionText text={onImports.structuralPosition} selfId={entityIdFor('npc', npc)}/></p>
           )}
           {npc.activeConstraint && (
             <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.danger,margin:'4px 0',lineHeight:1.4}}>
-              <ConstraintWords npc={npc} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={npc.activeConstraint} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
+              <ConstraintWords npc={npc} stand={!!onImports.activeConstraint} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={npc.activeConstraint} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
             </p>
           )}
           {(wants.length > 0 || disposition.length > 0 || standingWord || dealing) && (

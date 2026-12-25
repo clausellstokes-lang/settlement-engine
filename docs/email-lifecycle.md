@@ -8,8 +8,8 @@ verified sender domain.
 ## What ships in code
 
 - `src/lib/emailTemplates.js` — Six lifecycle templates with subject +
-  plain-text body, parchment-formal voice, "simulated not AI-generated"
-  framing.
+  plain-text body. How a mail is worded stands in part two of
+  [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md), how it looks in section 9.
 - `src/lib/emailLifecycle.js` — Fire-and-forget client helpers
   (`notifyWelcome`, `notifySaved`, `notifyExported`, `notifyCreditLow`,
   `notifyFounderThankYou`, `notifyCapWarning`).

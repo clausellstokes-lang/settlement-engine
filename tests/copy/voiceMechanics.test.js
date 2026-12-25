@@ -421,6 +421,11 @@ const AUTHORED_VOCABULARY_ALLOWLIST = Object.freeze({
     'Unstable — criminal governance': { count: 1, why: 'ORDER: transcribes src/generators/power/governanceNarrative.js; the stored band the reader\'s face takes away.' },
     'Dangerous — Criminal Governance': { count: 1, why: 'SAFETY_LABEL: transcribes src/generators/safetyProfile.js; the stored band the reader\'s face takes away.' },
   }),
+  'src/data/townOffers.js': Object.freeze({
+    'Military services — garrison contracts and armed escort': { count: 2, why: 'the KEY of an export label as src/generators/economy writes it and saved settlements hold it: matched against the export list, never printed from here (2026-12-25).' },
+    'Mercenary services — trained companies available for hire': { count: 1, why: 'the KEY of an export label as src/generators/economy writes it and saved settlements hold it: matched against the export list, never printed from here (2026-12-25).' },
+    'Military services — standing army leasing, siege engineering, garrison contracts': { count: 1, why: 'the KEY of an export label as src/generators/economy writes it and saved settlements hold it: matched against the export list, never printed from here (2026-12-25).' },
+  }),
 });
 
 /**

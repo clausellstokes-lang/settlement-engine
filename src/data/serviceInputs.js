@@ -241,13 +241,13 @@ export const SERVICE_SHARES = frozen({
  * WHAT A SERVICE CAN'T BE DONE WITHOUT, by its name, where its kind holds both sorts: lines of goods, any one of which serves. An entry named here is
  * read by its own lines and not by its kind's `needs`. The question asked of each was whether a person in
  * that trade could still do it by hand with what is left. So whoever works on what the customer brings goes on (his horse is stabled, his beast healed,
- * his cloth fulled, his coin weighed, his cargo stored), and so do advice, an introduction and a word of the authorities. An entry in neither place
+ * his cloth fulled, his coin weighed or kept, his cargo stored), and so do advice, an introduction and a word of the authorities. An entry in neither place
  * goes on too. A share in the price is another matter: these lines move no price while their goods are there.
  * @type {Readonly<Record<string, ReadonlyArray<ReadonlyArray<string>>>>}
  */
 export const SERVICE_NEEDS = frozen({
   // coin and bullion
-  ...lines([['precious_metals']], ['Money changing', 'Coin exchange', 'Currency exchange', 'Coin production', 'Bullion exchange', 'Loans', 'Large loans', 'Commercial loans', 'Small loans', 'Loans (secured)', 'Deposit accounts', 'Safekeeping', 'Investment pooling', 'Investment']),
+  ...lines([['precious_metals']], ['Money changing', 'Coin exchange', 'Currency exchange', 'Coin production', 'Bullion exchange', 'Loans', 'Large loans', 'Commercial loans', 'Small loans', 'Loans (secured)', 'Investment pooling', 'Investment']),
   ...lines([['precious_metals'], ['paper']], ['Letters of credit', 'Credit letters']),
   ...lines([['grain']], ['Grain loans']),
   // what is written: papers, deeds, letters, contracts, permits, maps
@@ -270,7 +270,7 @@ export const SERVICE_NEEDS = frozen({
   ...lines([['cut_stone', 'stone']], ['Memorial inscription']),
   ...lines([['reeds']], ['Thatching']),
   ...lines([['bar_iron'], ['charcoal']], ['Tool repair', 'Horseshoeing', 'Armour repair', 'Repairs', 'Basic smithing', 'Specialty repairs', 'Commission work', 'Precision metalwork', 'Metalworking training']),
-  ...lines([['yew_wood']], ['Custom orders', 'Apprenticeship']),
+  ...lines([['yew_wood']], ['Custom orders']),
   ...lines([['finished_cloth', 'cloth']], ['Custom garments', 'Tailoring (bespoke)']),
   ...lines([['wool', 'flax']], ['Custom weaving']),
   ...lines([['leather']], ['Boot repair', 'Shoe repair', 'Custom boots', 'Custom footwear']),
@@ -281,6 +281,16 @@ export const SERVICE_NEEDS = frozen({
   ...lines([['salt'], ['meat', 'fish']], ['Salting and preservation']),
   ...lines([['firewood']], ['Batch baking']),
   ...lines([['reagents']], ['Teleportation', 'Long-distance teleportation', 'Planar transit', 'Emergency extraction']),
+});
+
+/**
+ * What more a service can't be done without where the maker took one of these very wares off the imports: lines read beside SERVICE_NEEDS. In a birth, a
+ * siege among them, it is done with what lies about the yard. @type {Readonly<Record<string, ReadonlyArray<ReadonlyArray<string>>>>}
+ */
+export const SERVICE_NEEDS_STRUCK = frozen({
+  ...lines([['bar_iron'], ['rope']], ['Repair and refit', 'Dry dock']),
+  ...lines([['raw_hides']], ['Hide processing']),
+  ...lines([['foreign_luxuries']], ['High-end retail', 'Exotic imports', 'Exotic goods']),
 });
 
 /** The part of a good that no row names, and of the one thing served where a meal is drink or bread alone. */

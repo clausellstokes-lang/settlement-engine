@@ -8,7 +8,7 @@
  *   1. THE TWO LINES: every person card the Canon Dossier prints carries the roots' line and the bond's line the maker's
  *      page prints for that person (`rootsLineOf`, `bondLineOf`), letter for letter, or none.
  *   2. THE CHAPTER OF RUMORS: every rumor the maker's tab shows (`townRumorWordsOf`) stands in the chapter headed
- *      "Rumors in <town>", in the tab's order, with its telling, where it is heard, and the tab's fold: "DM truth",
+ *      "Rumors in <town>", in the tab's order, with its telling, where it is heard, and the tab's label "Off the record" (it was "DM truth"),
  *      "<kind>. <what is so>", "<tab>: <card>"; the contents carry the same head; a town with none has no chapter.
  *   3. THE VARIANTS: the Timeline Packet and the Campaign State print no such line and no rumor.
  *   4. THE WORKER CARRIES NO TABLE: the render worker's closure reaches neither line's module and nothing of the rumors.
@@ -114,7 +114,7 @@ describe('the printed dossier: the two lines of a person card', () => {
       expect(texts(doc).filter((t) => t === head).length, `${seed}: the head in the contents and on the chapter`).toBeGreaterThanOrEqual(2);
       let at = 0;
       for (const w of words) {
-        for (const part of [w.telling, w.heard, 'DM truth', `${w.kind}. ${w.so}`, `${w.card.tab}: ${w.card.name}`]) {
+        for (const part of [w.telling, w.heard, 'Off the record', `${w.kind}. ${w.so}`, `${w.card.tab}: ${w.card.name}`]) {
           const i = said.indexOf(curlyMarks(part), at);
           expect(i, `${seed}: "${part}" in its place`).toBeGreaterThanOrEqual(0);
           at = i + part.length;
@@ -135,7 +135,7 @@ describe('the printed dossier: the two lines of a person card', () => {
     expect(at).toBeGreaterThanOrEqual(0);
     const rest = said.slice(at + 1).map((t) => t.trim());
     // the page's own foot follows the last rumour, and nothing of the rumour's
-    expect(rest.slice(1)).toEqual(['DM truth', 'A dog, in truth.', 'SettlementForge']);
+    expect(rest.slice(1)).toEqual(['Off the record', 'A dog, in truth.', 'SettlementForge']); // RE-AIMED (the owner's words of 2026-12-25: "replace anything that says DM secret only or such immersion breaking language"): was 'DM truth'
   }, 120_000);
 
   it('3. the Timeline Packet and the Campaign State print no roots\' line, no bond\'s line and no rumor', async () => {

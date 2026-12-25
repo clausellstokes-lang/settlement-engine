@@ -2,6 +2,7 @@
  * economy/prosperity.js — prosperity model, economic-situation narrative, prosperity labelling, complexity classification, and priority-to-category mapping.
  */
 
+import { grainTakenOff } from '../../domain/supply/goodsTownInputs.js';
 import { random as _rng } from '../../kernel/rngContext.js';
 import { getInstFlags, getStressFlags, getTradeRouteFeatures, hasTeleportationInfra } from '../helpers.js';
 import { generateFoodSecurity } from '../foodGenerator.js';
@@ -136,6 +137,7 @@ const situationDescOf = (config, _tier, institutions, foodSecurity, prosperityLa
   // the band cuts it (a private 25 before), and said as what it is.
   const foodGapPct = Number(foodSecurity?.foodRecord?.gapPct ?? foodSecurity?.deficitPct) || 0;
   if (foodGapPct > FOOD_SECURITY_CUTS.importDependent) {
+    if (grainTakenOff(config)) return `People here go short of ${foodGapPct > FOOD_SECURITY_CUTS.deficit ? 'much of' : 'part of'} the food they need each day. None is brought in, and the settlement has to share out what it grows.`;
     return `Even with what is brought in, people here go short of ${foodGapPct > FOOD_SECURITY_CUTS.deficit ? 'much of' : 'part of'} the food they need each day. The settlement has to ration and buy from outside, and no other trade it has can make that up.`;
   }
 

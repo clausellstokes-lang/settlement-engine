@@ -3,7 +3,7 @@ import { powerOrderOf } from '../../domain/people/membership.js';
 import { listedPowersOf } from '../../domain/dossier/powerSupport.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY } from '../../domain/crisis/crisisPage.js';
 import { tieKindShown } from '../../domain/relationships/cardTies.js';
-import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
+import { npcGoalShownOf, npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
 import { dealingShown } from '../../domain/display/dealingShown.js';
 import { upperFirst } from '../../domain/display/labelCase.js';
 import { throughRenames } from '../../domain/townEdit/backsFeed.js';
@@ -18,7 +18,7 @@ import { instName } from './changeSummary.js';
 import {
   betweenMoved, conflictEndsLine, conflictLine, nowReads, heldInCrisisLine, newPersonLine, partInCrisisLine, peopleInLine, personPartLine, placeInPower, PROJECTION_WORDS, standsNowLine, tieLine, TOWN_PAGE_WORDS as W, unityLine,
 } from '../../copy/townPages.js';
-import { pointPeopleOf } from '../../domain/people/pointPeople.js';
+import { peaceMadeIn, pointPeopleOf } from '../../domain/people/pointPeople.js';
 
 /**
  * townPages/followsTold.js: WHAT A CHANGE OF THE PEOPLE BRINGS WITH IT (WHAT CHANGES; the owner's words of 2026-12-25: "every add or edit page should
@@ -27,7 +27,7 @@ import { pointPeopleOf } from '../../domain/people/pointPeople.js';
  *
  * EVERY LINE IS A DIFFERENCE OF TWO READINGS of the record: the settlement as it stands and the settlement as the change leaves it, which the
  * page has from the one door (domain/townEdit/door.js). Each is read by what the settlement's own pages read it by: a card's parts as the NPCs page
- * prints them, the ties and the conflicts by the words the Relationships page prints, who stands for a power in a conflict by the reading that page
+ * prints them, the ties and the conflicts by the words their pages print, who stands for a power in a conflict by the reading the Power page
  * prints (domain/people/pointPeople.js), the places in the powers as a card prints them, the powers by the
  * projection of "Backs" (backsProjection.js), their unity by the forge's own measure (generators/people/unity.js), who has a part in a crisis as the
  * Crisis page prints it. Nothing is reckoned here, and what does not move is not told. It writes nothing.
@@ -56,7 +56,7 @@ const CARD_PARTS = Object.freeze([
   [W.secretHead, (p) => words(typeof p.secret === 'string' ? p.secret : p.secret?.what)],
   [W.dealing, (p, town) => words(dealingShown(p, town))],
   [W.hook, (p) => (Array.isArray(p.plotHooks) ? p.plotHooks.map(words).filter(Boolean).join('\n') : '')],
-  [W.constraint, (p) => words(p.activeConstraint)],
+  [W.constraint, (p, town) => words(npcOnImportsOf(town, p).activeConstraint)],
 ]);
 /** Said of one who comes or goes in the same breath as their name. */
 const IN_THE_NAME = new Set([W.name, W.role]);
@@ -117,7 +117,7 @@ const tiesOf = (town, nameOf) => list(town?.relationships).map((t) => {
   const kind = tieKindShown(t.typeName || t.type);
   return { ends: [String(t.from ?? t.npc1Name), String(t.to ?? t.npc2Name)], part: kind, line: tieLine(nameOf(t.from, t.npc1Name), nameOf(t.to, t.npc2Name), kind), own: [t.description, t.tension].map(words).join('\n') };
 });
-/** The conflicts between the powers, each by its two and what it is about, as the Relationships page heads it. @param {any} town @param {Set<string>} hidden @returns {Between[]} */
+/** The conflicts between the powers, each by its two and what it is about, as the Power page heads it. @param {any} town @param {Set<string>} hidden @returns {Between[]} */
 const conflictsOf = (town, hidden) => list(town?.conflicts).filter((c) => !(Array.isArray(c.parties) ? c.parties : []).some((/** @type {unknown} */ name) => hidden.has(String(name)))).map((c) => {
   const [one, other, part] = [words(c.parties?.[0]), words(c.parties?.[1]), words(c.issue)];
   return { ends: [one, other], part, line: conflictLine(one, other, part) };
@@ -144,8 +144,8 @@ function betweenTold(was, now, alike) {
 
 /**
  * WHO STANDS FOR A POWER IN A CONFLICT (domain/people/pointPeople.js, the reading the conflict's own entry prints): for a conflict that stands
- * before and after, a line for each side whose person is another now; and which of the conflicts that went ended in peace, nobody standing at odds
- * across its two powers any more, by the line that says a conflict went.
+ * before and after, a line for each side whose person is another now; and which of the conflicts that went ended in peace, the people who stood
+ * at odds across its two powers at odds no more (domain/people/pointPeople.js :: peaceMadeIn), by the line that says a conflict went.
  * A conflict with a power no page names is not told, as with the conflicts themselves.
  * @param {any} before @param {any} after @param {(id: unknown) => string} nameOf @param {ReadonlySet<string>} hidden the powers no page names
  * @returns {{ passed: string[], atPeace: Map<string, string> }}
@@ -166,7 +166,7 @@ function conflictPeopleTold(before, after, nameOf, hidden) {
   /** @type {Map<string, string>} */
   const atPeace = new Map();
   for (const c of stood.values()) {
-    if (stands.has(keyOf(c)) || !pointPeopleOf(before, c).standing || pointPeopleOf(after, c).standing) continue;
+    if (stands.has(keyOf(c)) || !peaceMadeIn(before, after, c)) continue; // whoever the places laid anew set at odds, it ended in peace
     atPeace.set(conflictLine(words(c.parties?.[0]), words(c.parties?.[1]), words(c.issue)), conflictEndsLine(powerNameWithArticle(c.parties[0]), powerNameWithArticle(c.parties[1])));
   }
   return { passed: orderByName(passed, (w) => w), atPeace };

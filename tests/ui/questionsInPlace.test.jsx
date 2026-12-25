@@ -264,13 +264,13 @@ describe('the pins owed from the second reading (cures 1, 2 and 8)', () => {
     sheet.textContent = '.lk-dr { display: none; }'; // the box does not stand: the docked row is the page's actions (below 80rem)
     document.head.appendChild(sheet);
     const { field } = await openFlood();
-    const menu = document.querySelector('details.lk-dr-row__more');
+    const menu = document.querySelector('details.lk-dr-row__more[data-part="actions"]');
     expect(menu, 'the docked row\'s "Actions"').toBeTruthy();
     expect(menu.open, 'the menu shut').toBe(false);
     field('Description').focus();
     await back();
     expect(menu.open, 'the held move opened the menu').toBe(true);
-    const q = document.querySelector('.lk-dr-row__menu [data-question]');
+    const q = document.querySelector('.lk-dr-row__menu[aria-label="Actions"] [data-question]');
     expect(q, 'the question in the row\'s menu').toBeTruthy();
     expect(document.activeElement, 'the mark on its first answer').toBe(within(q).getByRole('button', { name: 'Keep editing' }));
   });
@@ -280,7 +280,7 @@ describe('the pins owed from the second reading (cures 1, 2 and 8)', () => {
     sheet.textContent = '.lk-dr { display: none; }'; // the box does not stand: the docked row is the page's actions (below 80rem)
     document.head.appendChild(sheet);
     const { field } = await openFlood();
-    const menu = document.querySelector('details.lk-dr-row__more');
+    const menu = document.querySelector('details.lk-dr-row__more[data-part="actions"]');
     field('Description').focus();
     await back();
     expect(menu.open, 'the held move opened the menu').toBe(true);
@@ -453,5 +453,22 @@ describe('the regenerate question is put away (cures 9 and 10)', () => {
     await act(async () => { rerender(draw(h, false, false)); });
     expect(rail().querySelector('[data-question]'), 'not back after').toBeNull();
     expect(h.onRegenerateAi).not.toHaveBeenCalled();
+  });
+});
+
+describe('the ink of the act a question asks about (docs/BRAND_AND_STYLE.md, 6)', () => {
+  const inkOf = (name) => screen.getByRole('button', { name }).style.getPropertyValue('--blot-ink');
+  test('red is for what is lost for good; an act that can be taken back is brown, as "Cancel" beside it', async () => {
+    const { default: InPlaceQuestion } = await import('../../src/components/primitives/InPlaceQuestion.jsx');
+    await mount(<InPlaceQuestion title="Delete it?" confirmLabel="Delete" />);
+    expect(inkOf('Delete')).toBe('var(--oc-btn-blotred)');
+    cleanup();
+    await mount(<InPlaceQuestion title="Block Wren?" tone="plain" confirmLabel="Block" />);
+    expect(inkOf('Block')).toBe('var(--oc-btn-blotsepia)');
+    expect(inkOf('Block')).toBe(inkOf('Cancel'));
+  });
+  test('"Block" in a conversation asks without red', async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(readFileSync('src/components/account/mail/MailConversation.jsx', 'utf8')).toMatch(/<InPlaceQuestion [^>]*tone="plain" \{\.\.\.blockWords/);
   });
 });

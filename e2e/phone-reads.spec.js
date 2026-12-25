@@ -176,7 +176,7 @@ test.describe('at a phone\'s width a fresh town is not rolled again', () => {
       expect(await rolls(), `the rolls of an unsaved town at ${vp.width}`).toBe(vp.width <= 600 ? 0 : 2);
       // "Save to Library" stays at every width.
       // RE-AIMED (fad1f6f10a, MEND 2 (G)): old, the rolls read after the save as before it; new, once saved a town draws none at any width
-      const more = page.locator('.lk-dr-row__more');
+      const more = page.locator('.lk-dr-row__more[data-part="actions"]');
       if (await more.isVisible() && !(await more.evaluate((d) => d.open))) await more.locator('summary').click();
       await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
       await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 15_000 });

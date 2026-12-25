@@ -1,5 +1,7 @@
 # DESIGN — THE LIVING MINIATURE (LD-1, fully architected)
 
+How the site looks and how it speaks is decided by [`BRAND_AND_STYLE.md`](BRAND_AND_STYLE.md). Where this file says otherwise, the guide is right.
+
 ## Fable 5 architecture, 2026-08-01 (owner order: "architect it!"). Implementation =
 ## the external implementer. Supersedes the LD-1 sketch in FIRST_CONTACT_BACKLOG.md
 ## (which now points here). ⚠️ THE TREE IS TWO-WRITER (the implementer is live in

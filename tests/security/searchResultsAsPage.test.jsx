@@ -226,7 +226,7 @@ const KINDS = {
     cap: 4,
     names: (rec) => (rec.conflicts || []).map((c) => c?.parties?.[0]).filter((p) => typeof p === 'string' && p),
     witnessNames: (rec) => (rec.conflicts || []).flatMap((c) => c?.parties || []).filter((p) => typeof p === 'string' && p),
-    page: (f) => { const { container, unmount } = render(<RelationshipsTab settlement={f.page} playerView={f.playerView} publicDossier={f.publicDossier} />); const t = texts(container, '.lk-relationships-conflict'); unmount(); return t; },
+    page: (f) => { const { container, unmount } = render(<PowerTab powerStructure={f.page.powerStructure} settlement={f.page} narrativeNote={null} publicDossier={f.publicDossier} playerView={f.playerView} />); const t = texts(container, '.lk-power-conflict'); unmount(); return t; }, // the conflicts stand on the Power page alone (2026-12-25)
   },
   // (SP): a power is found by its name; the page's own rows are the roster's (each row, or a power served by its name alone)
   power: {

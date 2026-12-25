@@ -54,7 +54,7 @@ describe('unit 3: a house\'s name through the door on the new look\'s pages', ()
     const town = townOf(culture);
     const { container } = render(<PowerRegister powerStructure={{ factions: [] }} settlement={town} />);
     const text = String(container.textContent);
-    expect(text).toContain('handled by');
+    expect(text).toContain('through Hal');
     expect(count(text, word)).toBe(3);
     expect(count(text, not)).toBe(0);
   });

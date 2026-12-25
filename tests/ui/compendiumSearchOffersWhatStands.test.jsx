@@ -23,6 +23,9 @@ import { sectionSlugForTab } from '../../src/lib/compendiumSections.js';
 
 afterEach(cleanup);
 
+/** What stands under a search whatever it finds. 2026-12-25 (SEARCH IDEAS): each section draws only the parts its search finds, so a part's heading counts. */
+const ASIDE = 'nav, .cx-lead, .cx-filters, [data-related]';
+
 /** The names of one section that, held by its own field, leave nothing of the name standing on the page. */
 async function emptyIn(/** @type {string} */ tab, /** @type {any[]} */ entries) {
   const { container } = render(<CompendiumPanel standalone routeSection={sectionSlugForTab(tab)} />);
@@ -32,9 +35,9 @@ async function emptyIn(/** @type {string} */ tab, /** @type {any[]} */ entries) 
   for (const e of entries) {
     await act(async () => { fireEvent.change(field, { target: { value: e.term } }); });
     const q = e.term.toLowerCase();
-    const stands = [...root.querySelectorAll('*')].some((el) => el !== field && !el.closest('[data-filter-hidden]') && (!el.closest('[data-filter-keep]') || !!el.closest('[data-filter-entry]'))
+    const stands = [...root.querySelectorAll('*')].some((el) => el !== field && !el.closest('[data-filter-hidden]') && !el.closest(ASIDE)
       && !el.closest('[role="status"]') && [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent || '').toLowerCase().includes(q))) // the element's own words: a name may hold its mark inside it
-      || [...root.querySelectorAll('[id]')].some((el) => !el.closest('[data-filter-hidden]') && (!el.closest('[data-filter-keep]') || !!el.closest('[data-filter-entry]')) && el.id === e.anchor && (el.textContent || '').toLowerCase().includes(q));
+      || [...root.querySelectorAll('[id]')].some((el) => !el.closest('[data-filter-hidden]') && !el.closest(ASIDE) && el.id === e.anchor && (el.textContent || '').toLowerCase().includes(q));
     if (!stands) out.push(e.term);
   }
   cleanup();

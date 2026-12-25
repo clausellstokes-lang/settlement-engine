@@ -2,7 +2,7 @@
  * THE CORNER'S ONE BUTTON, "Back to top" (components/nav/BackToTop.jsx, styles/cornerButtons.css; the owner, 2026-12-25).
  * One button stands at the bottom right of every page that has been scrolled, in the dossier too, and none points down. Where there
  * is a mouse it is unseen until the mouse comes near, then it fades in, and away again when the mouse leaves; reached by the
- * keyboard it shows; on a touch screen it stands as it is; a phone's is the bottom bar's last seat. A press goes to the top.
+ * keyboard it shows; on a touch screen it stands as it is; on a phone it stands over the bottom bar, no seat of it. A press goes to the top.
  * RE-AIMED (2026-12-25): until that day two buttons stood here ("Scroll to top", "Scroll to bottom"), always seen, and neither was
  * drawn beside the dossier's bookmarks (NEXT STEPS 2, unit R7). The rule of nearness at its edges: tests/components/backToTop.test.jsx.
  *
@@ -111,17 +111,33 @@ test.describe('THE CORNER HAS ONE BUTTON, "Back to top"', () => {
       await pressGoesUp(page);
     });
 
-    test(`at 390, ${what}: the bottom bar's last seat is the one button, and leads to the top`, async ({ page }) => {
+    // RE-AIMED (the owner's words of 2026-12-25: "the phone view gets the back to the top floating arrow in the bottom right"): it was the bar's last seat
+    test(`at 390, ${what}: the one button floats at the bottom right over the bottom bar, which keeps its five seats, and leads to the top`, async ({ browser }) => {
+      const context = await browser.newContext({ viewport: PHONE, hasTouch: true, isMobile: true });
+      const page = await context.newPage();
       await reach(page, PHONE);
       expect(await boxStands(page), 'at a phone the docked row, not the box').toBe(false);
+      await scrollTo(page, 0);
+      await expect(up(page), 'nothing to go back up to at the head').toHaveCount(0);
       await scrollTo(page, 'end');
       await expect(up(page)).toHaveCount(1);
-      await expect(up(page)).toBeVisible();
-      await expect(page.locator('nav[aria-label="Primary"] button').last()).toHaveAttribute('aria-label', 'Back to top');
-      await expect(seat(page), 'no floating button on a phone').toHaveCount(0);
+      await expect(seat(page).locator('button'), 'the floating button is the one').toHaveCount(1);
+      expect(await opacity(page), 'a finger has no nearness: it stands as it is').toBe(1);
+      await expect(page.locator('nav[aria-label="Primary"] button')).toHaveText(['Forge', 'Library', 'Compendium', 'Gallery', 'About']);
+      const at = await up(page).evaluate((b) => {
+        const r = b.getBoundingClientRect();
+        return { right: document.documentElement.clientWidth - r.right, over: document.querySelector('nav[aria-label="Primary"]').getBoundingClientRect().top - r.bottom,
+          topmost: b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)) };
+      });
+      expect(at.right, 'at the right').toBeGreaterThanOrEqual(0);
+      expect(at.right, 'at the right').toBeLessThanOrEqual(40);
+      expect(at.over, 'over the bar').toBeGreaterThanOrEqual(0);
+      expect(at.over, 'and close to it').toBeLessThanOrEqual(40);
+      expect(at.topmost, 'nothing lies over it').toBe(true);
       expect(await pointsDown(page)).toEqual([]);
-      await up(page).click();
+      await up(page).tap();
       await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 }).toBe(0);
+      await context.close();
     });
   }
 
@@ -181,7 +197,7 @@ test.describe('THE CORNER HAS ONE BUTTON, "Back to top"', () => {
     await expect.poll(() => opacity(page)).toBe(0);
   });
 
-  for (const [what, viewport] of [['the corner\'s button', DESK], ['the phone bar\'s last seat', PHONE]]) {
+  for (const [what, viewport] of [['the corner\'s button at a desk', DESK], ['the corner\'s button on a phone', PHONE]]) {
     test(`${what}: a press moves the page smoothly, and at once where less motion is asked for`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await openPage(page, '/terms');

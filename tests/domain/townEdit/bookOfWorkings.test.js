@@ -64,14 +64,16 @@ describe('the book of workings', () => {
   it('a conflict its maker changed stays while its crisis goes on, whatever power leaves with the institution', () => {
     // the book keeps what a working says of the crises: without it every crisis read as ended, and the conflict left with its power
     const must = (/** @type {any} */ s, /** @type {any} */ change) => { const done = /** @type {any} */ (applyTownChange({ settlement: s }, change)); expect([change.kind, done.ok]).toEqual([change.kind, true]); return wire(done.town.settlement); };
-    const famine = must(bornAs({ settType: 'hamlet' }, 'tq-0'), { kind: 'add-crisis', type: 'famine' });
+    // RE-AIMED 2026-12-25 (CONFLICT PEOPLE: the pairs of powers that come into conflict are chosen by their people's places): tq-19 is the lowest
+    // hamlet of its family whose one conflict under a famine has a party that leaves with an institution (was tq-0 and the charcoal burner)
+    const famine = must(bornAs({ settType: 'hamlet' }, 'tq-19'), { kind: 'add-crisis', type: 'famine' });
     const id = CARD_KINDS.conflict.idOf(famine.powerStructure.conflicts[0]);
     const may = /** @type {any} */ (quarrelChoices(famine, id));
     const about = may.kinds.find((/** @type {any} */ k) => k.fits && k.key !== may.about).key;
     const theirs = must(famine, { kind: 'set-quarrel', id, from: may.from, to: may.to, about });
     const parties = theirs.powerStructure.conflicts.map((/** @type {any} */ c) => c.parties);
     expect(parties, 'the premise: one conflict, and a party of it leaves with the institution').toEqual([[expect.any(String), 'Artisans']]);
-    const [save, change] = [savedRow(theirs), { kind: 'remove-institution', name: 'Charcoal burner' }];
+    const [save, change] = [savedRow(theirs), { kind: 'remove-institution', name: 'Carpenter (part-time)' }];
     const own = /** @type {any} */ (applyTownChange(save, change));
     const { conflicts, factions } = own.town.settlement.powerStructure;
     expect(factions.map((/** @type {any} */ f) => f.faction)).not.toContain('Artisans'); // anchored: a party of the conflict that stands

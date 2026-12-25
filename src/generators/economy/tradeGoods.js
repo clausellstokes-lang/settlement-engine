@@ -89,8 +89,8 @@ const deriveNecessityImports = (tier, route, localProduction, institutions = [],
 };
 
 
-// deriveIsEntrepot
-const deriveIsEntrepot = (route, institutions = []) => {
+// standsOnHubRoute: whether the settlement can buy salt cheaply enough to sell what is preserved in it. What passes through is asked of the chains.
+const standsOnHubRoute = (route, institutions = []) => {
   const instNames = nativeSemanticNames(institutions)
     .map(name => name.toLowerCase());
   return (
@@ -112,7 +112,7 @@ const SALT_PRESERVATIVES = ['preserv', 'salted', 'pickled', 'cured', 'smoked', '
 
 
 // generateTradeIncomeStreams
-export const generateTradeIncomeStreams = (tier, institutions = [], route = 'road', goodsToggles = {}, config = {}) => {
+export const generateTradeIncomeStreams = (tier, institutions = [], route = 'road', goodsToggles = {}, config = {}, passesHere = false) => {
   const nativeResources = availableNativeResourceKeys(config);
   const localProduction = deriveLocalCommodities(nativeResources, institutions);
   const necessityImports = deriveNecessityImports(
@@ -123,13 +123,14 @@ export const generateTradeIncomeStreams = (tier, institutions = [], route = 'roa
     nativeResources,
     stapleOfLand(tier, institutions, config, route).need, // STAPLE BUILD 1 U3: the staple's need, read of the land as the food writer reads it
   );
-  const isEntrepot = deriveIsEntrepot(route, institutions);
+  const onHub = standsOnHubRoute(route, institutions);
+  const isEntrepot = passesHere; // E7: a trade of the passing table passes here (`computeActiveChains.js :: tradePassesAtForge`)
   const hasSaltLocal = necessityImports.some((i) => i.toLowerCase() === 'salt');
   const exports = getGoodsModifiers(tier, institutions, goodsToggles)
     .filter((item) => !necessityImports.includes(item.name))
     .filter((item) => {
       const name = typeof item === 'string' ? item : item?.name || '';
-      return !(hasSaltLocal && !isEntrepot && hasEconomicKeyword(name));
+      return !(hasSaltLocal && !onHub && hasEconomicKeyword(name));
     });
   // Tier-connectivity: is this settlement plugged into a higher-tier trading
   // partner? True when a bound imported neighbour outranks it, or when it sits
@@ -163,7 +164,7 @@ export const generateTradeIncomeStreams = (tier, institutions = [], route = 'roa
     exports,
     imports,
     isEntrepot,
-    transit: isEntrepot ? imports.filter((i) => !necessityImports.includes(i)).slice(0, 4) : [],
+    transit: onHub && isEntrepot ? imports.filter((i) => !necessityImports.includes(i)).slice(0, 4) : [],
     incomeBonuses: bonuses,
     localProduction,
     necessityImports,

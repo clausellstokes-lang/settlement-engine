@@ -104,15 +104,15 @@ describe('A PAGE WITH NOTHING TO SHOW KEEPS NO MARGIN (T-20 point 7 (b) (i)): th
 });
 
 describe('ON EVERY FACE (the four faces of the page)', () => {
-  // RE-AIMED (2026-12-24, "it creates a box"): beside the panel and the column stands what the row's "Actions" unfolds, between the row and
-  // the column in the page's flow, folded at rest; it stood inside the row's press, over the page.
-  test('THE MAKER\'S SAVED PAGE: one floating panel, the actions in it; under the row its own actions, folded; then the column', async () => {
+  // RE-AIMED (2026-12-24, "it creates a box"): beside the panel and the column stands what the row's presses unfold, between the row and
+  // the column in the page's flow, folded at rest. RE-AIMED (the owner's words of 2026-12-25): two presses, "Jump to" and "Actions"; was "Actions" alone.
+  test('THE MAKER\'S SAVED PAGE: one floating panel, the actions in it; under the row its sections and its actions, folded; then the column', async () => {
     const c = await makerPage();
     const sheet = c.querySelector('.lk-dr-frame .lk-sl-sheet');
     expect(sheet.querySelectorAll(':scope > .lk-dr-pin > aside.lk-dr')).toHaveLength(1);
     expect(c.querySelectorAll('.lk-dr-pin .lk-dr__actions .lk-act__press').length).toBeGreaterThan(0);
-    expect([...sheet.children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-jump', 'lk-dr-row__menu', 'lk-sl-column']);
-    expect(sheet.querySelector(':scope > .lk-dr-row__menu').hidden).toBe(true);
+    expect([...sheet.children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-jump', 'lk-dr-row__menu', 'lk-dr-row__menu', 'lk-sl-column']);
+    expect([...sheet.querySelectorAll(':scope > .lk-dr-row__menu')].map((m) => [m.getAttribute('aria-label'), m.hidden])).toEqual([['Jump to', true], ['Actions', true]]);
   }, 120000);
   for (const [face, open] of [['THE MAKER\'S PLAYER VIEW', () => readerPage(false)], ['A SHARED PAGE', () => readerPage(true)], ['A SIGNED-OUT VISITOR\'S DRAFT', draftPage]]) {
     test(`${face}: a tab that prints no part and a page that hands no action: the panel holds "Pages" alone, no action`, async () => {
@@ -132,8 +132,9 @@ describe('ON EVERY FACE (the four faces of the page)', () => {
       const sheet = c.querySelector('.lk-dr-frame .lk-sl-sheet');
       expect(sheet, 'the frame stands').not.toBeNull();
       // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part; was: the column alone in the sheet and no panel
-      // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): with no action there is no row
-      expect([...sheet.children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-column']);
+      // RE-AIMED (the owner's words of 2026-12-25: "for each page in the dossier"): with no action the row stands with "Jump to" alone
+      expect([...sheet.children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-jump', 'lk-dr-row__menu', 'lk-sl-column']);
+      expect(sheet.querySelector(':scope > .lk-sl-jump').textContent).toBe('Jump to');
       expect([...c.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
       expect(c.querySelector('.lk-dr__actions')).toBeNull();
     }, 120000);
@@ -168,7 +169,8 @@ describe('OPEN AT REST, WITH "Hide" (T-26 point 2 (f)); ONE PANEL; NOTHING TO SH
     const c = await mount(rail({ owner: false, n: 0 }));
     expect([...c.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
     expect(c.querySelector('.lk-dr__actions')).toBeNull();
-    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): with no action there is no row
-    expect([...c.querySelector('.lk-sl-sheet').children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-column']);
+    // RE-AIMED (the owner's words of 2026-12-25: "for each page in the dossier"): with no action the row stands with "Jump to" alone
+    expect([...c.querySelector('.lk-sl-sheet').children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-jump', 'lk-dr-row__menu', 'lk-sl-column']);
+    expect(c.querySelector('.lk-sl-jump').textContent).toBe('Jump to');
   });
 });

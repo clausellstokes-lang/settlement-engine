@@ -133,6 +133,8 @@ const audienceOf = (span) => {
     },
     'src/components/CompendiumPanel.jsx': { LANDING_META: [1, 'page copy'] },
     'src/components/InstitutionalGrid.jsx': { def: [5, 'a catalogue definition (the generator\'s picker)'], instDef: [2, 'a catalogue definition'] },
+    // SEARCH IDEAS (2026-12-25): the reads of the three panels' searches, moved out of them into the one file that matches
+    'src/components/generate/searchWords.js': { def: [2, 'a catalogue definition, to be found by; nothing is printed'], d: [4, 'a service definition, the same'], g: [2, 'a trade good, the same'] },
     'src/components/ServicesTogglePanel.jsx': { d: [2, 'a service definition'], def: [2, 'a service definition'] },
     'src/components/TradeDynamicsPanel.jsx': { g: [2, 'a trade good'], good: [2, 'a trade good'] },
     'src/components/compendium/CatalogTabs.jsx': { a: [2, 'a catalogue entry'], i: [1, 'a catalogue entry (the compendium search)'], inst: [2, 'a catalogue house (the compendium, no town)'], meta: [1, 'page copy'], s: [2, 'a catalogue stress or service'] },
@@ -144,8 +146,8 @@ const audienceOf = (span) => {
     'src/components/new/tabs/EconomicsTab.jsx': { r: [1, 'a revenue row'], src: [1, 'an income line: whether it has words to change; they print through incomeDescShown'] },
     // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the live tab's classification for the same read).
     'src/components/organic/proving/EconomicsLedger.jsx': { r: [1, 'a revenue row (EconomicsTab.jsx\'s read, in its proving twin)'] },
-    // THE REBUILT RELATIONSHIPS TAB (LOOK WORLD A 3, 2026-12-15) draws ConflictCard's reads from the kit: npcComponents.jsx's classification for the same read.
-    'src/components/new/tabs/RelationshipsTab.jsx': { c: [2, 'a conflict (ConflictCard\'s read, in the tab that draws it from the kit)'] },
+    // THE POWER PAGE'S CONFLICTS (from RelationshipsTab.jsx, 2026-12-25) draw ConflictCard's reads from the kit: npcComponents.jsx's classification for the same read.
+    'src/components/new/tabs/power/PowerConflicts.jsx': { c: [2, 'a conflict (ConflictCard\'s read, in the tab that draws it from the kit)'] },
     'src/components/new/tabs/InstitutionsTab.jsx': { inst: [3, 'the reader\'s own fallback (no record) and the card\'s presence tests; the line prints through institutionDescShown'] },
     'src/components/new/tabs/ServicesTab.jsx': { svc: [2, 'a service row'] },
     'src/components/new/tabs/power/PowerStrata.jsx': { f: [3, 'a power'] },

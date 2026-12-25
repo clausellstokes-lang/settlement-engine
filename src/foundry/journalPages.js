@@ -233,7 +233,7 @@ function notableNpcPage(n, record) {
     ...temperLines(n.personality),
     n.blurb ? md('', esc(n.blurb)) : null,
     n.motivation ? md('', '## Wants', esc(resourceKeysInLine(n.motivation))) : null, // PDF-CURE AR-25a: a raw resource key prints as its label
-    n.secrets.length ? md('', '## Secrets (DM only)', n.secrets.map(s =>
+    n.secrets.length ? md('', '## Secrets', n.secrets.map(s =>
       bullet(typeof s === 'string' ? s : (s.text || s.description || s.what || '')))) : null,
     // ⛔ An NPC's hooks print on the Plot Hooks page only, under People (the PDF's VERIFIER N6 rule
     // and STYLE-0 §3's keep-on rule; STYLE-RULINGS-2 B4, 2026-11-09).
@@ -704,7 +704,8 @@ import { fullCardWordUnderSiege } from '../domain/display/economicsCrisisMarks.j
 import { deriveSafetyLine, foodEnduranceLine } from '../domain/display/defenseDisplay.js';
 import { safetyLineSaidOnce } from '../domain/display/guardLineUnderTheLaw.js';
 import { threatPrinted } from '../domain/display/threatAssessment.js';
-import { boostWords, rulingHeadOf } from '../data/people/dmPowerLines.js';
+import { WHO_RUNS_HEADS, agentWords, whoRunsShownOf } from '../domain/display/whoRunsShown.js';
+import { CLERKS_INFERENCE, OFF_THE_RECORD } from '../copy/offTheRecord.js';
 import { townRumorWordsOf } from '../domain/rumors/rumorWords.js';
 
 // ── the rows' small readers (PRINT 3) ────────────────────────────────────────
@@ -818,40 +819,31 @@ function crimeLines(d, settlement) {
   return lines.length ? md('', '## Crime & public order', lines) : null;
 }
 
-const PLACE = Object.freeze({ 1: 'Head', 2: 'Second', 3: 'Third', steward: 'Steward' });
-const RANK_WORD = Object.freeze({ 1: 'first', 2: 'second', 3: 'third' });
-
 /**
- * WHO REALLY RUNS THIS TOWN, for the DM only: the blocks of the book's chapter (`pdf/sections/WhoRunsThisTown.jsx`) from the
- * same rows. Built only where the caller asked for the DM's layer (`vm.dm`). @param {any} dm @param {any} settlement
+ * WHO REALLY RUNS THIS TOWN: the blocks of the page and of the book's chapter (`pdf/sections/WhoRunsThisTown.jsx`), each fact once, through
+ * their one function (`domain/display/whoRunsShown.js`). Built only where the caller asked for the owner's layer (`vm.dm`).
+ * @param {any} dm @param {any} settlement
  */
 function whoRunsLines(dm, settlement) {
-  if (!dm) return null;
-  const named = (/** @type {any} */ face) => {
+  const shown = whoRunsShownOf(dm ?? null, settlement);
+  if (!shown) return null;
+  const housed = (/** @type {any} */ face, place = '') => {
     const held = String(face?.name || '').toLowerCase(); const title = String(face?.title || '');
-    return `${face?.name || ''}${title && !held.includes(title.toLowerCase()) ? `, ${title}` : ''}`;
+    return `${face?.name || ''}${title && !held.includes(title.toLowerCase()) ? `, ${title}` : ''}${place ? `, ${place}` : ''}${face?.house ? ` (${institutionHouseLabelShownIn(face.house, settlement)})` : ''}`;
   };
-  const housed = (/** @type {any} */ face) => `${named(face)}${face.house ? ` (${institutionHouseLabelShownIn(face.house, settlement)})` : ''}`;
+  const headed = (/** @type {string} */ power, /** @type {string} */ strength) => `${power}${strength ? ` · ${strength}` : ''}`;
   return md(
-    '', '## For the DM only', '', `### Who really runs this ${esc(dm.tierNoun)}`,
-    '', `**${esc(rulingHeadOf(dm.rulingThree.length, dm.ruler))}**`, '',
-    dm.rulingThree.map((/** @type {any} */ f) => md(
-      `- ${esc([
-        `${f.place || /** @type {any} */ (PLACE)[f.rank]} · ${named(f)}`,
-        f.openPowers.length ? `also ${f.openPowers.map((/** @type {any} */ m) => (m.rank ? `${/** @type {any} */ (RANK_WORD)[m.rank]} in ${powerNameWithArticle(m.powerName)}` : `in ${powerNameWithArticle(m.powerName)}`)).join(', ')}` : '',
-        f.answersTo ? `answers to ${powerNameWithArticle(f.answersTo.guild)}${f.answersTo.handler ? ` through ${f.answersTo.handler}` : ''}` : '',
-      ].filter(Boolean).join(' · '))}`,
-      f.lends.map((/** @type {any} */ l) => `  - ${esc(l.line)}`))),
-    dm.answers.length ? md('', '**Who answers to whom**', '', dm.answers.map((/** @type {any} */ g) => md(
-      `- ${esc(`${g.guild}${g.boss ? ` · led by ${named(g.boss)}` : ''}`)}`,
-      g.handlers.map((/** @type {any} */ h) => md(
-        `  - ${esc(`handled by ${housed(h)}`)}`,
-        h.agents.map((/** @type {any} */ a) => `    - ${esc(`${housed(a)} · brings ${a.brings}${a.tie ? ` · ${a.tie}` : ''}`)}`)))))) : null,
-    dm.fronts.length ? md('', '**The fronts**', '', dm.fronts.map((/** @type {any} */ f) =>
-      bullet(`${institutionHouseLabelShownIn(f.house, settlement)} · ${f.name} · fronts for ${powerNameWithArticle(f.guild)}${f.handler ? ` · handled by ${f.handler}` : ''}`))) : null,
-    '', '**The hall and the criminals**', '', bullet(`${dm.hall.label}. ${dm.hall.line}`),
-    dm.boosts.length ? md('', '**Borrowed strength**', '', dm.boosts.map((/** @type {any} */ b) => md(
-      `- ${esc(`${b.powerName} · ${boostWords(b.base, b.boost, b.powerName)}`)}`, `  - ${esc(b.line)}`))) : null,
+    '', `## Who really runs this ${esc(shown.tierNoun)}`, '', `*${CLERKS_INFERENCE}*`,
+    '', `**${WHO_RUNS_HEADS.hall}**`, '', bullet(`${shown.hall.label}. ${shown.hall.line}`),
+    shown.answers.length ? md('', `**${WHO_RUNS_HEADS.answers}**`, '', shown.answers.map((g) => md(
+      `- ${esc(headed(g.guild, g.strength))}`,
+      g.handled.map((h) => md(
+        h.through ? `  - ${esc(`through ${housed(h.through)}`)}` : null,
+        h.agents.map((a) => `${h.through ? '    ' : '  '}- ${esc(`${housed(a, a.place)}${agentWords(a)}`)}`)))))) : null,
+    shown.fronts.length ? md('', `**${WHO_RUNS_HEADS.fronts}**`, '', shown.fronts.map((f) =>
+      bullet(`${institutionHouseLabelShownIn(f.house, settlement)} · ${f.name} · fronts for ${powerNameWithArticle(f.guild)}`))) : null,
+    shown.serves.length ? md('', `**${WHO_RUNS_HEADS.serves}**`, '', shown.serves.map((s) => md(
+      `- ${esc(headed(s.powerName, s.strength))}`, s.lines.map((line) => `  - ${esc(line)}`)))) : null,
   );
 }
 
@@ -859,7 +851,7 @@ function whoRunsLines(dm, settlement) {
 function rumoursPage(settlement) {
   return townRumorWordsOf(settlement).map(r => md(
     `- **${esc(r.telling)}** ${esc(r.heard)}`,
-    `  - **DM truth:** ${esc(fullStop(r.kind))} ${esc(r.so)} *(${esc(`${r.card.tab}: ${r.card.name}`)})*`,
+    `  - **${OFF_THE_RECORD}:** ${esc(fullStop(r.kind))} ${esc(r.so)} *(${esc(`${r.card.tab}: ${r.card.name}`)})*`,
   )).join('\n') || null;
 }
 
