@@ -27,7 +27,7 @@ import useCustomContentCloudSync from './hooks/useCustomContentCloudSync.js';
 import useChromeInsets from './hooks/useChromeInsets.js';
 import { useStore } from './store/index.js'; import { isSaveActive } from './lib/saveAccess.js';
 import { initOutbox } from './store/campaignSliceShared.js';
-import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
+import { useRoute, navigate, replacePath } from './hooks/useRoute.js'; import { saveWaitsForSignIn, signInTripStands, spendSignInTrip } from './store/tabDraft.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, authReturnRefusal, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
@@ -45,6 +45,7 @@ import FeatureErrorBoundary from './components/FeatureErrorBoundary.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
+import { goToTop } from './lib/calmScroll.js';
 import { isSupportRole } from './lib/staffEntitlements.js';
 import { onCheckAgain, paidReturn, startPaidReturn, tellPaidReturn } from './lib/paidReturn.js';
 import { IconBlotContext } from './components/primitives/IconButton.jsx';
@@ -235,7 +236,10 @@ export default function App() {
         // A refusal stands in this address alone: it is read before the address is rewritten.
         const refused = authReturnRefusal();
         if (refused) setAuthReturn(refused);
-        replacePath('/home');
+        // A SIGN-IN IS NO LEAVING: a visitor's town that waited for one, done, refused or given up, stands on Create again (store/tabDraft.js)
+        const waits = (signInTripStands() || saveWaitsForSignIn()) && !!useStore.getState().settlement;
+        spendSignInTrip();
+        replacePath(waits ? viewToPath('generate') : '/home');
       }
     } catch { /* private mode → fall through to the default */ }
   }, [authLoading, authTier, view]);
@@ -799,7 +803,7 @@ export default function App() {
                 floating arrow's own. Measured: at 360 the five seats and this one fit with no seat cut. ITS ROOM IS KEPT AT ALL TIMES (the chair, 02:41
                 UTC): no seat moves; the arrow fades within it, hidden from sight, press and reading order while it does not show (a11y.css
                 collapses the fade under reduced motion). */}
-            {isMobile && <PhoneBarSeat onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</PhoneBarSeat>}
+            {isMobile && <PhoneBarSeat onClick={goToTop} aria-label="Back to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</PhoneBarSeat>}
           </nav>
         )}
 
@@ -828,7 +832,9 @@ export default function App() {
           // indicator would silently eat the page's last control. It is now the MAXIMUM of
           // that reserve and the bar's own measured height plus its safe-area inset, so it
           // can never be smaller than the chrome it clears and never shrinks from today.
-          paddingBottom: isMobile ? `max(${CHROME.mainPadMobile}px, ${BOTTOM_NAV_H})` : `${SP.lg}px`,
+          // ON THE WASH A PHONE'S PAGE KEEPS NO SUCH RESERVE (the owner, 2026-12-25, "the bottom of the paper should only be as low as the
+          // text"): the footer follows the last line and clears the bar with its own; a settlement's page alone still kept it.
+          paddingBottom: isMobile ? (pageBg.ground === 'wash' ? 0 : `max(${CHROME.mainPadMobile}px, ${BOTTOM_NAV_H})`) : `${SP.lg}px`,
           // Under the wash main has no padding of its own: styles/siteWash.css owns the room around the page; on a
           // settlement's page (the sheet `dossier`) main keeps its own, so the dossier's box does not move.
           paddingLeft: `${isMobile ? SP.md : SP.xxl}px`, ...(pageBg.ground === 'wash' && pageBg.width !== 'dossier' && { paddingTop: undefined, paddingRight: undefined, paddingBottom: undefined, paddingLeft: undefined }),

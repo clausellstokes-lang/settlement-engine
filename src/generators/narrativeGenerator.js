@@ -264,11 +264,11 @@ export const genArrivalDetail = (
   if (commodity) {
     const COMMODITY_HOOKS = {
       timber: [
-        'grew from a single logging operation whose owner refused to leave when the contract ended',
-        'was founded when foresters discovered that the surrounding woodland was three times richer than the maps showed',
+        'grew from a single logging camp whose owner would not leave when the contract ended',
+        'was founded when foresters discovered three times as much timber here as the maps showed',
       ],
       grain: [
-        'began when a failed soldier received a land grant and discovered the soil was worth more than any battlefield',
+        'began when a failed soldier received a land grant and the soil turned out to be good',
         'was established on farmland that three generations of the same family refused to sell, and eventually others settled around them',
       ],
       fish: terrain === 'riverside'
@@ -278,15 +278,15 @@ export const genArrivalDetail = (
           ]
         : [
             'started as a seasonal camp for deep-water fishers who stopped bothering to go home between seasons',
-            'grew around a natural harbour that fish seemed to prefer. Nobody knows why, and nobody questions it',
+            'grew around a natural harbour that fish seemed to prefer, though nobody knows why',
           ],
       iron: [
         'was founded the week someone hit iron three feet below the surface and word reached the nearest city',
-        'grew around a smithing operation that discovered the local ore was unusually pure and refused to share the location',
+        'grew around a company of iron-workers who found unusually pure ore nearby and would not say where',
       ],
       stone: [
-        'began when quarry workers sent to extract stone for a distant cathedral decided the site was worth keeping for themselves',
-        "was established because the local stone cuts cleanly and doesn't crack in frost: a property worth more than it sounds",
+        'began when quarry workers sent to cut stone for a distant cathedral decided to keep the site for themselves',
+        "was established because the local stone cuts cleanly and doesn't crack in frost",
       ],
       gems: [
         "was founded the day a shepherd's child found a stone in a streambed that turned out to be worth more than the flock",
@@ -294,23 +294,23 @@ export const genArrivalDetail = (
       ],
       wool: [
         'began when a merchant realized the local sheep produced finer wool than anything available on the open market',
-        'grew around a sheep run whose owner had the rare good sense to also build a mill and a market',
+        'grew around a sheep run whose owner built a mill and a market as well',
       ],
       livestock: [
         'developed where two droving roads crossed, because animals needed water and drovers needed ale',
-        'began as a seasonal gathering point for cattle traders that became permanent when someone built an inn',
+        'grew around the inn that someone built where cattle traders met in the season',
       ],
       salt: [
-        'was established to control a salt deposit that the local lord considered more valuable than the surrounding farmland combined',
-        'grew around salt workings that made everything they touched last longer: including the settlement itself',
+        'was established to control a salt deposit that the local lord thought worth more than all the farmland round it',
+        'grew around salt workings',
       ],
       alchemy: [
-        "attracted practitioners seeking ingredients found nowhere else within three days' travel",
-        'began when a wandering alchemist settled here specifically because of what grows along the river margins',
+        "grew because ingredients for alchemy were found here and nowhere else within three days' travel",
+        'began when a wandering alchemist settled here for the plants that grow along the river',
       ],
       crafts: [
-        'was founded when a group of skilled artisans pooled resources to build a permanent workshop district away from guild restrictions',
-        "grew because the local clay and water made the finest ceramic work in the region: a reputation that preceded the settlement's name",
+        'was founded when a group of skilled artisans pooled their money to build a workshop district out of reach of the guilds',
+        "grew because the clay and water here made the finest ceramic work in the region, known before the settlement had a name",
       ],
     };
     const commodityHooks = COMMODITY_HOOKS[commodity] || [];
@@ -323,39 +323,39 @@ export const genArrivalDetail = (
       'a single extended family who came and never left',
       'a pair of siblings who disagreed about which direction to keep walking',
       'a discharged soldier who liked the view and had nowhere better to be',
-      'a healer who stopped to treat a traveller and found the location too useful to leave',
+      'a healer who stopped to treat a traveller and stayed',
     ],
     hamlet: [
       'three or four families who agreed to try wintering together and never stopped',
       // R2-CODE-A-3 (the increment's ww-53): it read "a miller who built a mill and found customers before they found customers", garbled, in hamlets that hold no mill; the founder is picked with no roster in reach, so the line names no house
-      'a household that settled first and found others following it in',
-      'a retired tradesperson whose skills attracted dependants',
-      'a small religious community whose members drifted into secular life over two generations',
+      'a household that settled here first and was followed by others',
+      'a retired tradesperson whose skills other people came for',
+      'a small religious community whose members gave up the religious life within two generations',
     ],
     village: [
-      'a group of settlers seeking new opportunities',
-      'refugees fleeing war or persecution who found the location defensible',
-      'a noble granted lands by the crown and obligated to populate them',
-      'escaped serfs seeking a place beyond the reach of their former masters',
-      'a community of tradespeople who left a larger settlement under contested circumstances',
+      'a group of settlers looking for a better living',
+      'refugees from war or persecution, who thought the place could be defended',
+      'a noble given land by the crown on condition of settling it',
+      'escaped serfs who wanted to be out of their masters\' reach',
+      'a community of tradespeople who left a larger settlement after a dispute',
     ],
     town: [
-      'merchants recognizing economic potential before anyone else did',
-      'a noble granted lands by the crown with the resources to develop them',
-      'military veterans given land grants who brought their skills with them',
-      'a merchant consortium that needed a waypoint and decided to own it',
-      'religious authorities who wanted a centre for their regional operations',
+      'merchants who saw before anyone else that there was money to be made here',
+      'a noble given land by the crown, with the money to build on it',
+      'military veterans who were granted land here and brought their skills with them',
+      'a merchant consortium that needed a stopping place of its own',
+      'religious authorities, as a centre for the region',
     ],
     city: [
-      'a powerful noble house that needed a commercial base independent of rivals',
-      'a merchant coalition that grew too large for the town they started in',
-      'a military command that built fortifications and found civilians followed',
-      'royal decree and a century of forced investment',
+      'a powerful noble house that wanted to trade without going through its rivals',
+      'an alliance of merchants that had grown too large for the town it started in',
+      'a military command that built fortifications here and was followed by civilians',
+      'royal decree, and a century of money forced into the place',
     ],
     metropolis: [
-      'imperial decree and the systematic forced relocation of skilled populations',
-      'a dynastic decision that this crossroads would anchor the realm',
-      'the slow accretion of three smaller settlements that eventually merged under a single administration',
+      'imperial decree, which moved skilled people here by force',
+      'a dynasty that chose this crossroads as the centre of its realm',
+      'three smaller settlements that slowly grew together and came under a single administration',
       'a great trade house that outgrew every other settlement in the region',
     ],
   };
@@ -371,25 +371,25 @@ export const genArrivalDetail = (
     river: [
       'seasonal flooding that destroyed early buildings',
       'disputes over water rights',
-      'navigation hazards upriver',
+      'dangerous water upriver',
       'river bandits',
     ],
     crossroads: [
       'rival claimants to the toll rights',
       'competition from nearby markets',
-      'bandit activity on all four roads',
-      'political pressure from surrounding lords',
+      'bandits on all four roads',
+      'pressure from the neighbouring lords',
     ],
     road: [
-      'hostile local inhabitants',
+      'local people who did not want them there',
       'rival claimants to the land',
       'harassment by a nearby lord',
       'poor early harvests',
     ],
     isolated: [
-      'harsh environmental conditions',
-      'lack of outside resources',
-      'dangerous wildlife in the surrounding terrain',
+      'a harsh climate',
+      'the want of goods from outside',
+      'dangerous animals all around',
       'disease and hardship in the early winters',
     ],
   };
@@ -398,23 +398,23 @@ export const genArrivalDetail = (
   // How it was overcome
   const OVERCOMING_BY_PROSPERITY = {
     Wealthy: [
-      'through ruthless commercial efficiency',
-      'by securing an exclusive charter before competitors could react',
+      'by ruthless trading',
+      'by getting an exclusive charter before its rivals could',
       'by outlasting every rival',
     ],
     Prosperous: [
-      'through sustained effort and reliable governance',
+      'by hard work and sound government',
       'by attracting the right people at the right time',
-      'through good fortune and good decisions in roughly equal measure',
+      'partly by good decisions and partly by luck',
     ],
     Moderate: [
-      'through determination and cooperation',
-      'by making enough right decisions to survive the wrong ones',
-      'with help from external allies at a critical moment',
+      'by sticking at it and helping one another',
+      'by getting more things right than wrong',
+      'with help from allies when it was most needed',
     ],
     Poor: [
-      'at significant cost',
-      'though the founding was harder than anyone admitted at the time',
+      'at a high cost',
+      'with more trouble than anyone admitted at the time',
       'by giving up more than the founders intended',
     ],
   };
@@ -847,8 +847,8 @@ export const generateSettlementReason = (tier, route, neighbor, _config = {}, fo
   } else if (tier === 'city') {
     lines.push(
       hasFoodDeficit
-        ? 'Large enough that its appetites outrun its fields. What the city consumes, it cannot fully produce.'
-        : (siegeInForce ? 'Large enough to feed itself; in ordinary times its trade brings extras, not the essentials.' : 'Large enough to feed itself; its trade brings extras, not the essentials.'),
+        ? 'Larger than its own fields can feed.'
+        : (siegeInForce ? 'It feeds itself, and in ordinary times what its trade brings in is extra.' : 'It feeds itself, and what its trade brings in is extra.'),
     );
   } else if (['thorp', 'hamlet'].includes(tier)) {
     const seed = typeof _config._seed === 'string' ? _config._seed.trim() : '';

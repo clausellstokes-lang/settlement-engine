@@ -27,7 +27,7 @@ export const NO_PATROL_LINE = 'No watch or patrol stands here; those who would t
 export const NO_PATROL_ARMED_LINE = 'No watch or patrol stands here; those who have taken up arms speak for the settlement\'s defence.';
 const ARMS_TAKEN_UP = Object.freeze(['under_siege', 'monster_pressure', 'wartime']);
 /** "Significant military force / presence …" where no force of any kind stands. */
-export const NO_FORCE_LINE = 'No standing force is kept here, and the question of raising one comes up whenever civic business is discussed.';
+export const NO_FORCE_LINE = 'No standing force is kept here, but people often talk of raising one.';
 
 /** @type {ReadonlyArray<keyof ForceFacts>} */
 const ANY_FORCE = Object.freeze(/** @type {const} */ (['garrison', 'militia', 'watch', 'mercenary']));

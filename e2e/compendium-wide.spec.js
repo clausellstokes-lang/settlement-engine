@@ -137,3 +137,56 @@ for (const [name, viewport] of [['a desk', { width: 1440, height: 900 }], ['a ph
     await expect.poll(where).toBe('/compendium/tier-town');
   });
 }
+
+/** Chromium keeps an entry's state where a link to the page's own address replaces the entry; by the standard, and in Firefox, it is lost. */
+const byTheStandard = (page) => page.addInitScript(() => {
+  let at = window.location.href;
+  window.addEventListener('popstate', (e) => {
+    if (e.state === null && window.location.href === at) window.history.replaceState(null, '');
+    at = window.location.href;
+  }, true);
+});
+
+test('the same "Jump to" button pressed twice adds no step: the page\'s button, and Back from the next part, go where they say', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await byTheStandard(page);
+  const where = () => { const u = new URL(page.url()); return u.pathname + u.hash; };
+  const jump = (word) => page.locator('nav.sg-jump a', { hasText: word }).click();
+  const y = () => page.evaluate(() => Math.round(window.scrollY));
+  const entries = () => page.evaluate(() => window.history.length);
+  for (const more of [false, true]) {
+    await open(page, '/about');
+    await open(page, '/compendium');
+    await page.locator('main a[href="/compendium/tiers"]').click();
+    await expect.poll(where).toBe('/compendium/tiers');
+    await jump('Sizes');
+    await expect.poll(where).toBe('/compendium/tiers#sizes');
+    const [landed, count] = [await y(), await entries()];
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await jump('Sizes');
+    await expect.poll(async () => Math.abs((await y()) - landed), 'the second press goes to the part again').toBeLessThan(3);
+    expect(await entries()).toBe(count);
+    if (more) {
+      await jump('Terrain');
+      await expect.poll(where).toBe('/compendium/tiers#terrain');
+      await page.evaluate(() => window.history.back());
+      await expect.poll(where).toBe('/compendium/tiers#sizes');
+    }
+    await page.getByRole('button', { name: 'Back to the Compendium' }).click();
+    await expect.poll(where).toBe('/compendium');
+    await expect(page.locator('h1')).toHaveText('Compendium');
+  }
+});
+
+test('an entry\'s facts: a label and its value stand on one baseline, however large the value', async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [2560, 1440]]) {
+    await page.setViewportSize({ width, height });
+    await open(page, '/compendium/stress');
+    const off = await page.evaluate(() => {
+      const base = (el) => { const mark = document.createElement('span'); mark.style.cssText = 'display:inline-block;width:0;height:0'; el.prepend(mark); const { bottom } = mark.getBoundingClientRect(); mark.remove(); return bottom; };
+      return [...document.querySelectorAll('.cx-facts > div')].map((row) => Math.abs(base(row.querySelector('dt')) - base(row.querySelector('dd'))));
+    });
+    expect(off.length, 'positive control: there are facts').toBeGreaterThan(10);
+    expect(Math.max(...off), `${width} px`).toBeLessThan(0.6);
+  }
+});

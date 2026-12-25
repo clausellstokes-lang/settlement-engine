@@ -123,9 +123,6 @@ guided flow.
   hashes, and returns the exact mapping used to rebuild settlements and campaign
   bindings. Replay, browser-ledger merge, and compatible lineage
   fast-forwarding are explicit operations; divergence fails closed.
-- Account import lands the constitutional archive before saves. It uses the
-  confirmed archive receipt to rebuild settlement provenance plus campaign
-  binding/history identities, rather than copying foreign account ids.
 - The repository cutover protocol snapshots the anonymous and signed-in browser
   authorities, merges them into one dependency namespace, imports once, and
   clears both local authorities only after a confirmed cloud receipt and one
@@ -1220,8 +1217,7 @@ Full-platform promotion requires all repository gates in
 - migration, vanilla reset, and rollback are reviewable and recoverable;
 - pack tunables actually reach their bounded runtime consumers;
 - revision history and archived definitions are manageable in the product;
-- constitutional backup/restore preserves the complete immutable graph and
-  account import truthfully remaps dependent settlement and campaign evidence;
+- constitutional backup/restore preserves the complete immutable graph;
 - the local-to-cloud protocol proves upload before an all-source snapshot clear;
 - durable cloud schema through migration 188 and its policies are rehearsed and
   deployed;
@@ -1247,7 +1243,6 @@ The current promotion ledger is:
 | `CC-COMMAND` | implemented | every mutation uses a fingerprinted command lane and confirmed receipt |
 | `CC-PACK-V2` | implemented | bounded, hashed, dependency-aware portability for authorable buckets only |
 | `CC-ARCHIVE-PORTABILITY` | implemented | full constitutional graph, deterministic remap, replay, merge, and compatible fast-forward |
-| `CC-ACCOUNT-PORTABILITY` | implemented | archive-first restore rebuilds settlement provenance and campaign bindings in the destination namespace |
 | `CC-CUTOVER-PROTOCOL` | implemented in repository | confirmed upload precedes one all-source local snapshot CAS clear |
 | `CC-VISUAL-BOUNDARY` | implemented registered subset | no arbitrary geometry or shaders |
 | `CC-SUPPLY-CHAIN-ACTIVATION` | implemented | reviewed chains activate only from final tier/materialization evidence; only active endpoints trade |
@@ -1375,17 +1370,8 @@ The following are not prerequisites and remain prohibited or deferred:
 - `src/lib/customContentCutover.js` and
   `src/store/customContentArchiveActions.js` — local-to-cloud merge, confirmed
   import, all-source CAS clear, hydration, and safe retry policy.
-- `src/lib/accountContentReferenceInspection.js`,
-  `src/lib/accountContentPortability.js`,
-  `src/lib/accountSettlementContentPortability.js`, and
-  `src/store/accountImportBody.js` — read-only export reference proof,
-  archive-first account restore, and exact campaign/settlement identity and
-  provenance rebuilding.
-- `src/store/campaignImportedCreation.js` — final-envelope-first imported
-  campaign creation with one awaited persistence receipt.
-- `src/lib/accountData.js` and `src/lib/accountImport.js` — v3 account-envelope
-  export preflight, constitutional-archive requirement, duplicate-key rejection,
-  byte bounds, and one-authority admission.
+- `src/store/campaignImportedCreation.js` — the shape of a new campaign. (The
+  account's import and export went on 2026-12-25, with their files.)
 - `src/lib/contentPacks.js` — strict portable pack format.
 - `src/store/customContentSlice.js` — active projections and command routing.
 - `src/store/campaignSlice.js` — canonical saved-map binding migration and
@@ -1417,13 +1403,8 @@ The following are not prerequisites and remain prohibited or deferred:
   aggregate-limit failures, final receipt-slot enforcement, durable replay,
   deterministic server remap verification, owner fencing, and entitlement
   enforcement.
-- `tests/lib/accountContentPortability.test.js`,
-  `tests/lib/accountSettlementContentPortability.test.js`, and
-  `tests/store/customContentCutover.test.js` — campaign/settlement remap and
-  local-to-cloud snapshot-clear recovery evidence.
-- `tests/lib/accountData.test.js` and `tests/lib/accountImport.test.js` —
-  archive-required account export plus hostile envelope and duplicate-key
-  admission evidence.
+- `tests/store/customContentCutover.test.js` — local-to-cloud snapshot-clear
+  recovery evidence.
 - `src/components/contentStudio/` — shared review and sample presentation.
 - `src/components/surveyor/CustomContentPanel.jsx` — guided authoring.
 - `src/components/compendium/CustomContent.jsx` — typed manual authoring.

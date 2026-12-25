@@ -17,6 +17,7 @@ import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
 import {
   CALAMITY_SEVERITY, CALAMITY_SEVERITY_HEAD, CALAMITY_STRIKES, CRISES, CROSS_HEAD, CROSS_SYSTEMS, EXPORTS_IMPORTS, GOODS_AND_SERVICES,
   PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD, RESOURCES_TEXT, TIES_OF_PEOPLE,
+  CRISES_HEAD, CRISES_LINE, CULTURE_HEAD, GODS_HEAD, POWERS_AFTER, POWERS_HEAD, SHADOW_ECONOMY, TERRAIN_HEAD, TERRAIN_LINE, TIES_OF_POWERS, TIES_OF_POWERS_AFTER, TIES_OF_POWERS_HEAD, TIES_OF_POWERS_NOTE, TRADE_ROUTES_HEAD,
   DEFENSIVE_POSTURE, MAGICAL_CAPABILITY, SECTION_LABELS, SIZE_READING, THREATS, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, classAnchor, landName, sizeName, sizePeople,
 } from './sectionLists.js';
 import { compareCodepoint } from '../deterministicSort.js';
@@ -69,13 +70,16 @@ export const REALM_LADDERS = Object.freeze(['severity', 'magnitude']);
 /** The scale of a god's rank waits as the gods do; its own part prints the mark (CatalogTabs.jsx). */
 const MARKED_LADDERS = [...REALM_LADDERS, 'pantheon-rank'];
 
+/** The word beside a level where the scale's own name is another scale's too. @type {Readonly<Record<string, string>>} */
+const LEVEL_WORDS = { severity: 'Severity of a crisis' };
+
 /** Each scale under its heading, and each of its levels under the scale's name. */
 const LADDER_ENTRIES = CD.bandLadders.flatMap((l) => {
   const doors = MARKED_LADDERS.includes(l.id) ? { doors: REALM } : {};
   const part = classAnchor(l.concept);
   return [
     entry(l.tab, `ladder-${slug(l.id)}`, l.concept, SECTION_LABELS[l.tab], l.blurb, { anchor: part, ...doors }),
-    ...l.levels.map((v) => entry(l.tab, `level-${slug(l.id)}-${slug(v.name)}`, v.name, l.concept, v.reading, { part, ...doors })),
+    ...[...l.levels, ...(l.after || [])].map((v) => entry(l.tab, `level-${slug(l.id)}-${slug(v.name)}`, v.name, LEVEL_WORDS[l.id] || l.concept, v.reading, { part, ...doors })),
   ];
 });
 
@@ -92,33 +96,42 @@ export const operationEntries = () => (compendiumOperationsShown() ? shownOperat
 export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ ([
   // Size and region. The address of a size keeps the artifact's label (tier-thorp); the reader sees SIZE_LABEL (P38).
   ...CD.tiers.map((t) => entry('tiers', `tier-${slug(t.label)}`, sizeName(t), 'Size', `population ${sizePeople(t)}. ${SIZE_READING[t.id] || ''}`.trim(), { anchor: `tier-${t.id}` })),
+  entry('tiers', 'size-trade-routes', TRADE_ROUTES_HEAD, SECTION_LABELS.tiers, '', { anchor: 'trade-routes' }),
   ...TRADE_ROUTES.map(([name, text]) => entry('tiers', `route-${slug(name)}`, name, 'Trade route', text, { part: 'trade-routes' })),
   ...THREATS.map(([name, text]) => entry('tiers', `threat-${slug(name)}`, name, 'Regional threat', text, { part: 'threat' })),
+  entry('tiers', 'size-terrain', TERRAIN_HEAD, SECTION_LABELS.tiers, TERRAIN_LINE, { anchor: 'terrain' }),
   ...CD.terrain.map((t) => entry('tiers', `terrain-${slug(t.id)}`, landName(t), SECTION_LABELS.tiers, t.reading, { part: 'terrain' })),
   entry('economy', 'econ-exports-imports', EXPORTS_IMPORTS[0], SECTION_LABELS.economy, EXPORTS_IMPORTS[1], { anchor: classAnchor(EXPORTS_IMPORTS[0]) }),
   entry('economy', 'econ-goods-services', GOODS_AND_SERVICES[0], SECTION_LABELS.economy, GOODS_AND_SERVICES[1].join(' '), { anchor: classAnchor(GOODS_AND_SERVICES[0]) }),
   entry('economy', 'econ-prices', PRICES_HEAD, SECTION_LABELS.economy, PRICES_TEXT, { anchor: classAnchor(PRICES_HEAD) }),
   ...PRICE_MOVERS.map(([name, text]) => entry('economy', `price-${slug(name)}`, name, PRICES_HEAD, text, { part: classAnchor(PRICES_HEAD) })),
+  entry('economy', 'econ-shadow-economy', SHADOW_ECONOMY[0], SECTION_LABELS.economy, SHADOW_ECONOMY[1], { anchor: classAnchor(SHADOW_ECONOMY[0]) }),
   entry('economy', 'econ-resources', RESOURCES_HEAD, SECTION_LABELS.economy, RESOURCES_TEXT, { anchor: classAnchor(RESOURCES_HEAD) }),
   ...RESOURCES.map((r) => entry('economy', r.id, r.name, 'Resource', r.desc)),
   // Powers and people
   entry('power', 'people-places', PLACES_OF_PEOPLE[0], SECTION_LABELS.power, PLACES_OF_PEOPLE[1], { anchor: classAnchor(PLACES_OF_PEOPLE[0]) }),
   entry('power', 'people-ties', TIES_OF_PEOPLE[0], SECTION_LABELS.power, TIES_OF_PEOPLE[1], { anchor: classAnchor(TIES_OF_PEOPLE[0]) }),
-  ...CD.ties.map((t) => entry('power', `tie-${slug(t.label)}`, t.label, TIES_OF_PEOPLE[0], t.reading, { part: classAnchor(TIES_OF_PEOPLE[0]) })),
+  ...CD.ties.map((t) => entry('power', `tie-${t.address}`, t.label, TIES_OF_PEOPLE[0], t.reading, { part: classAnchor(TIES_OF_PEOPLE[0]) })),
+  entry('power', 'powers-ties', TIES_OF_POWERS_HEAD, SECTION_LABELS.power, TIES_OF_POWERS_NOTE, { anchor: classAnchor(TIES_OF_POWERS_HEAD) }),
+  ...[...TIES_OF_POWERS, ...TIES_OF_POWERS_AFTER].map((t) => entry('power', `powers-tie-${slug(t.label)}`, t.label, TIES_OF_POWERS_HEAD, t.reading, { part: classAnchor(TIES_OF_POWERS_HEAD) })),
   ...CD.archetypes.entries.map((a) => entry('power', `arch-${slug(a.name)}`, a.name, 'Archetype', a.desc, { part: 'archetypes' })),
-  ...CD.priorityTurns.entries.map((a) => entry('power', `turn-${slug(a.name)}`, a.name, 'When priorities combine', a.desc, { part: 'class-when-priorities-combine' })),
-  ...CD.powers.rows.map((r) => entry('power', `power-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading, { part: 'factions' })),
+  ...CD.priorityTurns.entries.map((a) => entry('power', `turn-${a.address || slug(a.name)}`, a.name, 'When priorities combine', a.desc, { part: 'class-when-priorities-combine' })),
+  entry('power', 'powers-all', POWERS_HEAD, SECTION_LABELS.power, CD.powers.note, { anchor: 'factions' }),
+  ...[...CD.powers.rows, ...POWERS_AFTER].map((r) => entry('power', `power-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading, { part: 'factions' })),
   ...CD.governments.rows.map((r) => entry('power', `government-${slug(r.id)}`, r.label, 'Governments', CD.governments.note, { part: 'class-governments', also: [...r.ways.flatMap((w) => w.names.map((n) => n.name)), ...(r.crisis || []).map((c) => c.name)] })),
   ...CD.governance.labels.map((r) => entry('power', `governance-${slug(r.label)}`, r.label, 'Stability', r.reading, { part: classAnchor('Stability') })),
   ...CD.powerStructure.transferCauses.map((r) => entry('power', `transfer-${slug(r.id)}`, r.label, SECTION_LABELS.power, r.reading, { doors: REALM })),
   ...CD.corruption.vectors.map((r) => entry('power', `corruption-${slug(r.label)}`, r.label, SECTION_LABELS.power, r.reading)),
   // Magic and religion
   entry('arcane', `arcane-${slug(WORKS_HEAD)}`, WORKS_HEAD, SECTION_LABELS.arcane, WORKS_TEXT, { anchor: 'magic' }),
+  entry('arcane', 'arcane-cultures', CULTURE_HEAD, SECTION_LABELS.arcane, CD.cultures.note, { anchor: 'cultures' }),
   ...CD.cultures.values.map((c) => entry('arcane', `culture-${slug(c.id)}`, c.label, SECTION_LABELS.arcane, CD.cultures.note, { part: 'cultures' })),
+  entry('arcane', 'arcane-gods', GODS_HEAD, SECTION_LABELS.arcane, CD.faith.authorship, { anchor: 'faith', doors: GODS }),
   ...CD.faith.axes.map((a) => entry('arcane', `axis-${slug(a.id)}`, a.label, SECTION_LABELS.arcane, a.lines.join(' '), { part: 'faith', doors: GODS })),
   entry('arcane', 'arcane-magical-capability', MAGICAL_CAPABILITY[0], SECTION_LABELS.arcane, MAGICAL_CAPABILITY[1], { anchor: classAnchor(MAGICAL_CAPABILITY[0]) }),
   // Crises and safety
   entry('stress', 'stress-defensive-posture', DEFENSIVE_POSTURE[0], SECTION_LABELS.stress, DEFENSIVE_POSTURE[1], { anchor: classAnchor(DEFENSIVE_POSTURE[0]) }),
+  entry('stress', 'stress-crises', CRISES_HEAD, SECTION_LABELS.stress, CRISES_LINE, { anchor: 'stress' }),
   ...CRISES.map((c) => entry('stress', `stress-${slug(c.id)}`, c.name, 'Crisis', `${c.note} At the table: ${c.table}`, { part: 'stress' })),
   ...CD.causal.variableEntries.map((v) => entry('stress', `measure-${slug(v.id)}`, v.label, foundationsWord(), v.description, { part: classAnchor(foundationsWord()) })),
   // The scales, each on its own section
@@ -136,7 +149,7 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
   // Calamity: none is found or has an address while the build hides its section (compendiumCalamityShown)
   ...(!compendiumCalamityShown() ? [] : [
   ...CD.calamity.flavors.map((f) => entry('calamity', `calamity-${slug(f.key)}`, f.title, 'Calamity', CALAMITY_STRIKES[f.key], { doors: REALM })),
-  ...CD.calamity.severityBands.map((b) => entry('calamity', `calamity-severity-${slug(b.key)}`, cap(b.key), CALAMITY_SEVERITY_HEAD, CALAMITY_SEVERITY[b.key], { part: classAnchor(CALAMITY_SEVERITY_HEAD), doors: REALM })),
+  ...CD.calamity.severityBands.map((b) => entry('calamity', `calamity-severity-${slug(b.key)}`, cap(b.key), `${CALAMITY_SEVERITY_HEAD} of a calamity`, CALAMITY_SEVERITY[b.key], { part: classAnchor(CALAMITY_SEVERITY_HEAD), doors: REALM })),
   ]),
 ].map(Object.freeze)));
 

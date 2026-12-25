@@ -60,7 +60,7 @@ describe('under a siege in force the arrival hears no market trading', () => {
       const s = born(seed);
       expect(stressTypes(s), `${seed}: a siege in force`).toContain('under_siege');
       const scene = String(s.arrivalScene);
-      expect(scene, `${seed}: the row, reworded`).toContain(`From outside, ${s.name} still seems itself: smoke from cookfires, a murmur from the square. It is the gate that gives it away: shut fast`);
+      expect(scene, `${seed}: the row, reworded`).toContain(`From outside, ${s.name} still seems itself: smoke from cookfires, a murmur from the square. But the gate is shut fast`);
       expect(scene, `${seed}: no market heard`).not.toMatch(MARKET_TRADING); // anchored: the line above asserts this scene is the reworded row; red at the base text (4 of 4)
     }), 'the towns that drew the row hear no market');
   });

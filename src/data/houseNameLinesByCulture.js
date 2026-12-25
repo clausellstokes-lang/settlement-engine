@@ -23,11 +23,11 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Weekly market
     twin(/\ba weekly sale of local goods\b/g, 'a sale of local goods every fifth day'),
     twin(/\bA weekly sale of local goods\b/g, 'A sale of local goods every fifth day'),
-    twin(/\beconomic heartbeat of the week\b/g, 'economic heartbeat of the five-day round'),
-    twin(/\bEconomic heartbeat of the week\b/g, 'Economic heartbeat of the five-day round'),
+    twin(/\bbusiest day of the week\b/g, 'busiest day of the five-day round'),
+    twin(/\bBusiest day of the week\b/g, 'Busiest day of the five-day round'),
     // International trade center
     twin(/\binternational merchant representatives\b/g, 'foreign merchants\' representatives'),
-    twin(/\bInternational merchant representatives\b/g, 'Foreign merchants\' representatives'),
+    twin(/^Hub for foreign merchants' representatives, trade arbitration, and commodity exchange\.$/g, 'Where merchants of many lands keep their agents, settle their disputes, and trade in bulk.'),
     // Taverns (5-20)
     twin(/\bmost taverns\b/g, 'most wine houses'),
     twin(/\bMost taverns\b/g, 'Most wine houses'),
@@ -96,18 +96,18 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/^royal audiences$/g, 'audiences at court'),
     twin(/^Royal audiences$/g, 'Audiences at court'),
     // Citizen militia
-    twin(/\barmed citizen response\b/g, 'armed villagers\' response'),
-    twin(/\bArmed citizen response\b/g, 'Armed villagers\' response'),
+    twin(/\bcitizens who take up arms\b/g, 'villagers who take up arms'),
+    twin(/\bCitizens who take up arms\b/g, 'Villagers who take up arms'),
     // Parish churches (2-5)
-    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed temple records'),
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
+    twin(/\bthe congregations' records\b/g, 'the temples\' records'),
+    twin(/\bThe congregations' records\b/g, 'The temples\' records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
   ]),
   south_asian: Object.freeze([
     // International trade center
-    twin(/\binternational merchant representatives\b/g, 'foreign merchants\' representatives'),
+    twin(/^Hub for international merchant representatives, trade arbitration, and commodity exchange\.$/g, 'Where merchants of many lands keep their agents, settle their disputes, and trade in bulk.'),
     // Wayside inn
     twin(/\bthere would be no inn\b/g, 'there would be no rest house'),
     // Travelers' inn
@@ -119,22 +119,22 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Mayor and council
     twin(/\bA mayor and council\b/g, 'A council of five'),
     // Citizen militia
-    twin(/\bArmed citizen response\b/g, 'Armed villagers\' response'),
+    twin(/\bCitizens who take up arms\b/g, 'Villagers who take up arms'),
     // Advanced water infrastructure
-    twin(/\bMultiple aqueducts, cisterns, and distributed fountains\b/g, 'Stepwells, great tanks, and channels to every quarter'),
+    twin(/^Multiple aqueducts, cisterns, and distributed fountains\. City-wide water management at scale\.$/g, 'Stepwells, great tanks, and channels to every quarter.'),
     twin(/\bAqueducts, cisterns, and fountains throughout\b/g, 'Stepwells, tanks, and channels throughout'),
     twin(/\bSeveral aqueducts feed cisterns and fountains\b/g, 'Several great tanks feed channels and stepwells'),
     // Parish churches (2-5)
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
+    twin(/\bThe congregations' records\b/g, 'The temples\' records'),
     // Parish churches (50-100+)
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
     // Burial ground
     twin(/\bA corner of the holding left out of the plough, banked with turf and marked with fieldstones\. No clergy lives near enough to speak over anyone, so the words are said by whoever knew the dead best\. The oldest markers have lost their names to the weather and are kept clear anyway\./g, 'A corner of the holding left out of the plough, banked with turf, its pyre-stones blackened by old fires. No clergy lives near enough to speak over anyone, so the words are said by whoever knew the dead best. The oldest memorial stones have lost their names to the weather and are kept clear anyway.'),
     twin(/\bA turf-banked corner of the holding, kept out of the plough and marked with fieldstones\. No clergy is near enough to speak, so the words fall to whoever knew the dead best\./g, 'A turf-banked corner of the holding, kept out of the plough, its pyre-stones blackened. No clergy is near enough to speak, so the words fall to whoever knew the dead best.'),
     twin(/\bFieldstones on a low bank at the edge of the ploughland\. The rites are said by neighbours because there is nobody else to say them, and the weathered markers are kept clear regardless\./g, 'A pyre-place on a low bank at the edge of the ploughland. The rites are said by neighbours because there is nobody else to say them, and the weathered memorial stones are kept clear regardless.'),
-    twin(/\bA walled plot at the edge of the settlement, gated against livestock and kept by the households in turn\. The rite is held when a priest comes through, and the burial itself does not wait for one\. Families lie in rows by household, whatever their standing\. That is the custom here, and has nothing to do with being poor\./g, 'A walled ground at the edge of the settlement, gated against livestock and kept by the households in turn. The rite is held when a priest comes through, and the burning itself does not wait for one. Each household keeps its memorial stones in a row, whatever its standing. That is the custom here, and has nothing to do with being poor.'),
-    twin(/\bA walled plot gated against livestock, kept by the households in turn\. The rite waits for a priest passing through; the burial does not\./g, 'A walled ground gated against livestock, kept by the households in turn. The rite waits for a priest passing through; the burning does not.'),
-    twin(/\bA gated ground at the settlement edge, tended household by household\. Families lie in rows by house, whatever their standing; that is custom here, not want\./g, 'A gated ground at the settlement edge, tended household by household. Each house keeps its stones in a row, whatever its standing; that is custom here, not want.'),
+    twin(/\bA walled plot at the edge of the settlement, gated against livestock and kept by the households in turn\. The rite is held when a priest comes through, and the burial itself does not wait for one\. Families lie in rows by household, whatever their standing, as is the custom here\./g, 'A walled ground at the edge of the settlement, gated against livestock and kept by the households in turn. The rite is held when a priest comes through, and the burning itself does not wait for one. Each household keeps its memorial stones in a row, whatever its standing, as is the custom here.'),
+    twin(/\bA walled plot gated against livestock, kept by the households in turn\. Burials do not wait for a priest, and the rite is said when one next passes through\./g, 'A walled ground gated against livestock, kept by the households in turn. Burnings do not wait for a priest, and the rite is said when one next passes through.'),
+    twin(/\bA gated ground at the settlement edge, tended household by household\. By custom the families lie in rows by house, whatever their standing\./g, 'A gated ground at the settlement edge, tended household by household. By custom each house keeps its stones in a row, whatever its standing.'),
     twin(/\bDig, inter and close the grave\. Rites where there is someone at hand to say them\./g, 'Build the pyre, burn the dead and gather the ashes. Rites where there is someone at hand to say them.'),
     twin(/^Grave marking$/g, 'Memorial stone'),
     // Cemetery network
@@ -144,7 +144,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bEach congregation keeps its own burial ground, and one that has filled its ground buries beyond the town's edge instead\. The sexton holds the register of who lies where, which is the town's longest unbroken record and the one it reaches for in an inheritance dispute\. Guilds buy plots together so their members lie among their trade\./g, 'Each congregation keeps its own burning ground, and one that has outgrown its ground burns beyond the town\'s edge instead. The keeper of the ground holds the register of who was burned and when, which is the town\'s longest unbroken record and the one it reaches for in an inheritance dispute. Guilds buy memorial places together so their members are remembered among their trade.'),
     twin(/\bA ground for each congregation, and burial out beyond the houses where a ground has filled\. The sexton's register of who lies where is the town's longest unbroken record\./g, 'A ground for each congregation, and pyres out beyond the houses where a ground has filled. The keeper\'s register of who was burned and when is the town\'s longest unbroken record.'),
     twin(/\bInterment in the congregation's ground, with the rite that congregation keeps\./g, 'Cremation in the congregation\'s ground, with the rite that congregation keeps.'),
-    twin(/\bThe sexton records who lies where\. Consulted in inheritance disputes as often as in mourning\./g, 'The keeper of the ground records who was burned and when. Consulted in inheritance disputes as often as in mourning.'),
+    twin(/\bThe sexton records who lies where, and is often asked when an inheritance is disputed\./g, 'The keeper of the ground records who was burned and when, and is often asked when an inheritance is disputed.'),
     twin(/^Guild plot$/g, 'Guild memorial'),
     twin(/\bA block of ground held by a trade for its members and their households\./g, 'A row of memorial places held by a trade for its members and their households.'),
     twin(/\bEach congregation buries its own, and the sexton keeps\b/g, 'Each congregation burns its own, and the keeper of the ground keeps'),
@@ -153,9 +153,9 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Graveyard
     twin(/\bHallowed ground about the church\./g, 'Hallowed burning ground.'),
     twin(/\bConsecrated earth ringing the church\./g, 'Consecrated earth about the pyre-place.'),
-    twin(/\bPrepare and inter the dead\. Religious rites included where applicable\./g, 'Prepare and burn the dead. Religious rites included where applicable.'),
+    twin(/\bPrepare and bury the dead, with the rites of the faith where they are wanted\./g, 'Prepare and burn the dead, with the rites of the faith where they are wanted.'),
     twin(/\bGrave markers and carved memorial stones\./g, 'Carved memorial stones.'),
-    twin(/\bOngoing care of family plots\. Purchased in advance\./g, 'Ongoing care of a family\'s memorial place. Purchased in advance.'),
+    twin(/\bLook after family plots, paid for in advance\./g, 'Look after a family\'s memorial place, paid for in advance.'),
     twin(/\bto close it\./g, 'to lead the rite at the pyre.'),
     twin(/\bThe ground nearest the wall is spoken for generations ahead, and everyone here can say who holds it\./g, 'The memorial places nearest the wall are spoken for generations ahead, and everyone here can say who holds them.'),
     // Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network
@@ -240,16 +240,16 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bStocks to shame them\b/g, 'A parade through the streets to shame them'),
     // Advanced water infrastructure
     twin(/\b(Multiple|Several) aqueducts\b/g, '$1 water channels'),
-    twin(/\baqueducts, cisterns\b/g, 'water channels, cisterns'),
+    twin(/^Multiple water channels, cisterns, and distributed fountains\. City-wide water management at scale\.$/g, 'Several water channels, with cisterns and fountains in many quarters.'),
     twin(/\bAqueducts, cisterns\b/g, 'Water channels, cisterns'),
     twin(/\bstandpipes\b/g, 'fountains'),
     twin(/\bStandpipes\b/g, 'Fountains'),
     // International trade center
     twin(/\binternational merchant representatives\b/g, 'foreign merchant representatives'),
-    twin(/\bInternational merchant representatives\b/g, 'Foreign merchant representatives'),
+    twin(/^Hub for foreign merchant representatives, trade arbitration, and commodity exchange\.$/g, 'Where merchants of many lands keep their agents, settle their disputes, and trade in bulk.'),
     // Parish churches (2-5)
-    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed prayer-hall records'),
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed prayer-hall records'),
+    twin(/\bthe congregations' records\b/g, 'the prayer halls\' records'),
+    twin(/\bThe congregations' records\b/g, 'The prayer halls\' records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own prayer hall'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own prayer hall'),
@@ -310,11 +310,12 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // International trade center
     twin(/\binternational merchant\b/g, 'far-travelling merchant'),
     twin(/\bInternational merchant\b/g, 'Far-travelling merchant'),
+    twin(/^Hub for far-travelling merchant representatives, trade arbitration, and commodity exchange\.$/g, 'Where far-travelling merchants keep their agents, settle their disputes, and trade in bulk.'),
     // Public bathhouse
     twin(/\bfed with heated water\b/g, 'heated by hot stones'),
     twin(/\bFed with heated water\b/g, 'Heated by hot stones'),
     twin(/\bwith heated water\b/g, 'with steam from heated stones'),
-    twin(/\bWith heated water\b/g, 'With steam from heated stones'),
+    twin(/^Communal bathing facility with steam from heated stones\. In some cultures a social hub; in others suspect as a venue for vice\. Either way, the best place in the (\w+) to hear rumour and news\.$/g, 'A public sweat bath. Some people come to meet their friends, and others suspect the place of vice. Nowhere in the $1 is better for rumour and news.'),
     twin(/\bhot and cold baths\b/g, 'steam and cold baths'),
     twin(/\bHot and cold baths\b/g, 'Steam and cold baths'),
     twin(/\bin the bathhouse\b/g, 'in the sweat bath'),
@@ -323,8 +324,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bHeated communal baths\b/g, 'Communal sweat baths'),
     twin(/\bA public bathhouse with hot water\b/g, 'A public sweat bath'),
     // Barge and river transport company
-    twin(/\briver barges\b/g, 'river canoes'),
-    twin(/\bRiver barges\b/g, 'River canoes'),
+    twin(/\b([Rr])iver barges\b/g, '$1iver canoes'),
+    twin(/^Operates a fleet of river canoes on scheduled and commissioned runs\. Carries bulk cargo, passengers, and military supply along the river network\.$/g, 'A fleet of river canoes, some on fixed runs and some for hire. They carry heavy goods, passengers, and supplies for the army.'),
     twin(/\bpassenger barges\b/g, 'passenger canoes'),
     // Cobbler
     twin(/\bshoes and boots\b/g, 'sandals'),
@@ -335,7 +336,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bCustom boots\b/g, 'Custom sandals'),
     // Cobbler's guild
     twin(/\bshoemakers producing boots, shoes, and sandals\b/g, 'sandal-makers producing sandals of hide and fibre'),
-    twin(/\bShoemakers producing boots, shoes, and sandals\b/g, 'Sandal-makers producing sandals of hide and fibre'),
+    twin(/^Organi[sz]ed sandal-makers producing sandals of hide and fibre for the urban population\. Strictly regulated quality\.$/g, 'Sandal-makers working in hide and fibre, to a standard the guild enforces.'),
     twin(/\bshoemakers\b/g, 'sandal-makers'),
     twin(/\bShoemakers\b/g, 'Sandal-makers'),
     twin(/\bboots, shoes, and sandals\b/g, 'sandals of hide and fibre'),
@@ -345,16 +346,16 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bmonastic herb gardens\b/g, 'the priests\' herb gardens'),
     twin(/\bMonastic herb gardens\b/g, 'The priests\' herb gardens'),
     // Multiple monasteries
-    twin(/\bMultiple religious orders\b/g, 'The priesthoods of several temples'),
+    twin(/\bSeveral religious orders\b/g, 'The priesthoods of several temples'),
     twin(/\bDifferent religious orders\b/g, 'Priesthoods of different temples'),
     twin(/\bMonastic schools\b/g, 'The priests\' schools'),
-    twin(/\bMonasteries communicate\b/g, 'The priests\' schools communicate'),
+    twin(/\bThe monasteries write to one another\b/g, 'The priests\' schools write to one another'),
     twin(/\beach of a different order\b/g, 'each of a different temple'),
     twin(/\bEach of a different order\b/g, 'Each of a different temple'),
     twin(/\bMore than one monastery, and no two of the same order\b/g, 'More than one priests\' school, and no two of the same temple'),
     // Major monasteries (5-10)
     twin(/\bmajor monastic houses\b/g, 'great priests\' schools'),
-    twin(/\bMajor monastic houses\b/g, 'Great priests\' schools'),
+    twin(/^Five to ten great priests' schools: scholarly, contemplative, and charitable functions at scale\.$/g, 'Five to ten great schools of the priests, given to learning, prayer, and charity.'),
     twin(/\bvenerated relics\b/g, 'sacred bundles'),
     twin(/\bVenerated relics\b/g, 'Sacred bundles'),
     twin(/\bsenior clerics\b/g, 'senior priests'),
@@ -365,14 +366,14 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bMajor monasteries\b/g, 'Major priests\' schools'),
     twin(/\bheld by the monasteries\b/g, 'held by the priests\' schools'),
     twin(/\bHeld by the monasteries\b/g, 'Held by the priests\' schools'),
-    twin(/\bacross multiple scriptoria\b/g, 'across the schools\' painting rooms'),
-    twin(/\bAcross multiple scriptoria\b/g, 'Across the schools\' painting rooms'),
+    twin(/\bin several scriptoria\b/g, 'in the schools\' painting rooms'),
+    twin(/\bIn several scriptoria\b/g, 'In the schools\' painting rooms'),
     // Black market bazaar
     twin(/\bunderground bazaar\b/g, 'underground market'),
     twin(/\bUnderground bazaar\b/g, 'Underground market'),
     // Parish churches (2-5)
-    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed temple records'),
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
+    twin(/\bthe congregations' records\b/g, 'the temples\' records'),
+    twin(/\bThe congregations' records\b/g, 'The temples\' records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
@@ -430,8 +431,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Democratic assembly
     twin(/\ba citizen assembly\b/g, 'the assembly of the clans'),
     twin(/\bA citizen assembly\b/g, 'The assembly of the clans'),
-    twin(/\beligible voters\b/g, 'the clans\' heads'),
-    twin(/\bEligible voters\b/g, 'The clans\' heads'),
+    twin(/\bthe voters debate\b/g, 'the clans\' heads debate'),
+    twin(/\bThe voters debate\b/g, 'The clans\' heads debate'),
     twin(/\beligible citizens\b/g, 'the clans\' heads'),
     twin(/\bEligible citizens\b/g, 'The clans\' heads'),
     twin(/\bcitizen grievances\b/g, 'the clans\' grievances'),
@@ -482,13 +483,13 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bA viceroy\b/g, 'A governor'),
     // Advanced water infrastructure
     twin(/\b(Multiple|Several) aqueducts\b/g, '$1 canals'),
-    twin(/\baqueducts, cisterns\b/g, 'canals, cisterns'),
+    twin(/^Multiple canals, cisterns, and distributed fountains\. City-wide water management at scale\.$/g, 'Several canals, with cisterns and fountains in many quarters.'),
     twin(/\bAqueducts, cisterns\b/g, 'Canals, cisterns'),
     twin(/\bstandpipes\b/g, 'cisterns'),
     twin(/\bStandpipes\b/g, 'Cisterns'),
     // International trade center
     twin(/\binternational merchant representatives\b/g, 'foreign merchant representatives'),
-    twin(/\bInternational merchant representatives\b/g, 'Foreign merchant representatives'),
+    twin(/^Hub for foreign merchant representatives, trade arbitration, and commodity exchange\.$/g, 'Where merchants of many lands keep their agents, settle their disputes, and trade in bulk.'),
     // Wayside shrine
     twin(/\bat the parish edge\b/g, 'at the settlement\'s edge'),
     twin(/\bAt the parish edge\b/g, 'At the settlement\'s edge'),
@@ -502,8 +503,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bwayside shrine\b/g, 'wayside cairn'),
     twin(/\bWayside shrine\b/g, 'Wayside cairn'),
     // Parish churches (2-5)
-    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed records of the houses of worship'),
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed records of the houses of worship'),
+    twin(/\bthe congregations' records\b/g, 'the records of the houses of worship'),
+    twin(/\bThe congregations' records\b/g, 'The records of the houses of worship'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own house of worship'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own house of worship'),
@@ -518,15 +519,15 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bA barrel of home brew, and a bench\b/g, 'A jar of wine, and a bench'),
     // Ale house
     twin(/\bAle brewed in the house and sold from it\b/g, 'Wine kept in the house and sold from it'),
-    twin(/\bale brewed in the house and sold from it\b/g, 'wine kept in the house and sold from it'),
+    twin(/^Home-based\. Wine kept in the house and sold from it\.$/g, 'Wine kept in the house and sold from it.'),
     twin(/\bAle is brewed and sold under the same roof\b/g, 'Wine is kept and sold under the same roof'),
     twin(/\bale is brewed and sold under the same roof\b/g, 'wine is kept and sold under the same roof'),
     twin(/\bThe ale is brewed at home and sold there\b/g, 'The wine is kept at home and sold there'),
     twin(/\bthe ale is brewed at home and sold there\b/g, 'the wine is kept at home and sold there'),
     twin(/\bAle, cider, and common spirits\. Often home-brewed\b/g, 'Wine and common spirits. Often the house\'s own'),
     twin(/\bale, cider, and common spirits\. Often home-brewed\b/g, 'wine and common spirits. Often the house\'s own'),
-    twin(/\bInformation flows freely with the ale\b/g, 'Information flows freely with the wine'),
-    twin(/\binformation flows freely with the ale\b/g, 'information flows freely with the wine'),
+    twin(/\bafter the second ale\b/g, 'after the second cup of wine'),
+    twin(/\bAfter the second ale\b/g, 'After the second cup of wine'),
     // Coaching inn
     twin(/\bscheduled coach departures\b/g, 'scheduled carriage departures'),
     twin(/\bScheduled coach departures\b/g, 'Scheduled carriage departures'),
@@ -542,16 +543,16 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Public bathhouse
     twin(/\bA public bathhouse with hot water\b/g, 'Public baths with hot water'),
     twin(/\ba public bathhouse with hot water\b/g, 'public baths with hot water'),
-    twin(/\bconversations conducted in the bathhouse\b/g, 'conversations conducted in the baths'),
-    twin(/\bConversations conducted in the bathhouse\b/g, 'Conversations conducted in the baths'),
+    twin(/\bmeet in the bathhouse\b/g, 'meet in the baths'),
+    twin(/\bMeet in the bathhouse\b/g, 'Meet in the baths'),
     // Cartographer's guild
     twin(/\bA guild of professional cartographers\b/g, 'A guild of professional surveyors'),
     twin(/\ba guild of professional cartographers\b/g, 'a guild of professional surveyors'),
     twin(/\bProfessional cartographers, guild-organi[sz]ed\b/g, 'Professional surveyors, guild-organized'),
     twin(/\bprofessional cartographers, guild-organi[sz]ed\b/g, 'professional surveyors, guild-organized'),
     // Parish churches (2-5)
-    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed temple records'),
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
+    twin(/\bthe congregations' records\b/g, 'the temples\' records'),
+    twin(/\bThe congregations' records\b/g, 'The temples\' records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
@@ -597,26 +598,20 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bAlong the coaching route\b/g, 'Along the relay road'),
     twin(/\balong the coaching route\b/g, 'along the relay road'),
     // Caravanserai
-    twin(/\bThe centre of desert trade\b/g, 'The centre of overland trade'),
-    twin(/\bthe centre of desert trade\b/g, 'the centre of overland trade'),
+    twin(/\bOf the desert trade\b/g, 'Of the overland trade'),
+    twin(/\bof the desert trade\b/g, 'of the overland trade'),
     twin(/\bWithout one, caravans cannot safely cross\b/g, 'Without one, wagon trains cannot safely cross'),
     twin(/\bwithout one, caravans cannot safely cross\b/g, 'without one, wagon trains cannot safely cross'),
-    twin(/\bThe hinge of the desert trade\b/g, 'The hinge of the overland trade'),
-    twin(/\bthe hinge of the desert trade\b/g, 'the hinge of the overland trade'),
-    twin(/\bWithout it no caravan crosses\b/g, 'Without it no wagon train crosses'),
-    twin(/\bwithout it no caravan crosses\b/g, 'without it no wagon train crosses'),
-    twin(/\bAt the heart of the desert trade; lacking one, no caravan can safely\b/g, 'At the heart of the overland trade; lacking one, no wagon train can safely'),
-    twin(/\bat the heart of the desert trade; lacking one, no caravan can safely\b/g, 'at the heart of the overland trade; lacking one, no wagon train can safely'),
+    twin(/\bNo caravan crosses\b/g, 'No wagon train crosses'),
+    twin(/\bno caravan crosses\b/g, 'no wagon train crosses'),
     twin(/\bFor desert merchants: stabling for camels\b/g, 'For overland merchants: stabling for horses and mules'),
     twin(/\bfor desert merchants: stabling for camels\b/g, 'for overland merchants: stabling for horses and mules'),
-    twin(/\bThe economic hub of any desert settlement that sees caravan\b/g, 'The economic hub of any settlement that sees wagon-train'),
-    twin(/\bthe economic hub of any desert settlement that sees caravan\b/g, 'the economic hub of any settlement that sees wagon-train'),
     twin(/\bBuilt for desert traders: camel stabling\b/g, 'Built for overland merchants: horse and mule stabling'),
     twin(/\bbuilt for desert traders: camel stabling\b/g, 'built for overland merchants: horse and mule stabling'),
-    twin(/\bWhere caravans come, it is the desert settlement's economic heart\b/g, 'Where wagon trains come, it is the settlement\'s economic heart'),
-    twin(/\bwhere caravans come, it is the desert settlement's economic heart\b/g, 'where wagon trains come, it is the settlement\'s economic heart'),
-    twin(/\bFor the desert merchant, with stabling for camels\b/g, 'For the overland merchant, with stabling for horses and mules'),
-    twin(/\bfor the desert merchant, with stabling for camels\b/g, 'for the overland merchant, with stabling for horses and mules'),
+    twin(/\bWhere caravans come\b/g, 'Where wagon trains come'),
+    twin(/\bwhere caravans come\b/g, 'where wagon trains come'),
+    twin(/\bFor desert merchants, with stabling for camels\b/g, 'For overland merchants, with stabling for horses and mules'),
+    twin(/\bfor desert merchants, with stabling for camels\b/g, 'for overland merchants, with stabling for horses and mules'),
     twin(/\bAny desert settlement on a caravan route\b/g, 'Any settlement on a wagon-train route'),
     twin(/\bany desert settlement on a caravan route\b/g, 'any settlement on a wagon-train route'),
     // Druid Circle
@@ -642,13 +637,13 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bwithin city-state territory\b/g, 'within the free city\'s territory'),
     // Advanced water infrastructure
     twin(/\bMultiple aqueducts, cisterns\b/g, 'Multiple conduits, cisterns'),
-    twin(/\bmultiple aqueducts, cisterns\b/g, 'multiple conduits, cisterns'),
+    twin(/^Multiple conduits, cisterns, and distributed fountains\. City-wide water management at scale\.$/g, 'Several conduits, with cisterns and fountains in many quarters.'),
     twin(/\bAqueducts, cisterns, and fountains throughout\b/g, 'Conduits, cisterns, and fountains throughout'),
     twin(/\baqueducts, cisterns, and fountains throughout\b/g, 'conduits, cisterns, and fountains throughout'),
     twin(/\bSeveral aqueducts feed cisterns\b/g, 'Several conduits feed cisterns'),
     twin(/\bseveral aqueducts feed cisterns\b/g, 'several conduits feed cisterns'),
     // Palace/government complex
-    twin(/\bPalace, ministries, audience halls\b/g, 'Palace, the chancery\'s offices, audience halls'),
+    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'The seat of the city\'s government or the state\'s: a palace, the chancery\'s offices, and audience halls.'),
     twin(/\bpalace, ministries, audience halls\b/g, 'palace, the chancery\'s offices, audience halls'),
     twin(/\bA palace with its ministries, audience halls\b/g, 'A palace with the chancery\'s offices, audience halls'),
     twin(/\ba palace with its ministries, audience halls\b/g, 'a palace with the chancery\'s offices, audience halls'),
@@ -688,19 +683,19 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/^Royal audience$/g, 'The sovereign\'s audience'),
     // Advanced water infrastructure
     twin(/\bMultiple aqueducts, cisterns\b/g, 'Multiple water channels, cisterns'),
-    twin(/\bmultiple aqueducts, cisterns\b/g, 'multiple water channels, cisterns'),
+    twin(/^Multiple water channels, cisterns, and distributed fountains\. City-wide water management at scale\.$/g, 'Several water channels, with cisterns and fountains in many quarters.'),
     twin(/\bAqueducts, cisterns, and fountains throughout\b/g, 'Water channels, cisterns, and fountains throughout'),
     twin(/\baqueducts, cisterns, and fountains throughout\b/g, 'water channels, cisterns, and fountains throughout'),
     twin(/\bSeveral aqueducts feed cisterns\b/g, 'Several water channels feed cisterns'),
     twin(/\bseveral aqueducts feed cisterns\b/g, 'several water channels feed cisterns'),
     // Multiple garrisons
-    twin(/\bGarrison forces distributed\b/g, 'Retinue forces distributed'),
-    twin(/\bgarrison forces distributed\b/g, 'retinue forces distributed'),
+    twin(/\bGarrison forces are spread\b/g, 'Retinue forces are spread'),
+    twin(/\bgarrison forces are spread\b/g, 'retinue forces are spread'),
     twin(/\bGarrisons spread through the quarters\b/g, 'Retinues spread through the quarters'),
     twin(/\bgarrisons spread through the quarters\b/g, 'retinues spread through the quarters'),
     twin(/\bfar too large for one garrison\b/g, 'far too large for one retinue'),
-    twin(/\bMultiple garrison points\b/g, 'Multiple retinue points'),
-    twin(/\bmultiple garrison points\b/g, 'multiple retinue points'),
+    twin(/\bGarrisons in several places\b/g, 'Retinues in several places'),
+    twin(/\bgarrisons in several places\b/g, 'retinues in several places'),
     twin(/\bGarrison facilities used\b/g, 'Retinue facilities used'),
     twin(/\bgarrison facilities used\b/g, 'retinue facilities used'),
     // Bardic college
@@ -722,20 +717,20 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bA barrel of home brew, and a bench\b/g, 'A jar of wine, and a bench'),
     // Ale house
     twin(/\bAle brewed in the house and sold from it\b/g, 'Wine kept in the house and sold from it'),
-    twin(/\bale brewed in the house and sold from it\b/g, 'wine kept in the house and sold from it'),
+    twin(/^Home-based\. Wine kept in the house and sold from it\.$/g, 'Wine kept in the house and sold from it.'),
     twin(/\bAle is brewed and sold under the same roof\b/g, 'Wine is kept and sold under the same roof'),
     twin(/\bale is brewed and sold under the same roof\b/g, 'wine is kept and sold under the same roof'),
     twin(/\bThe ale is brewed at home and sold there\b/g, 'The wine is kept at home and sold there'),
     twin(/\bthe ale is brewed at home and sold there\b/g, 'the wine is kept at home and sold there'),
     twin(/\bAle, cider, and common spirits\. Often home-brewed\b/g, 'Wine and common spirits. Often the house\'s own'),
     twin(/\bale, cider, and common spirits\. Often home-brewed\b/g, 'wine and common spirits. Often the house\'s own'),
-    twin(/\bInformation flows freely with the ale\b/g, 'Information flows freely with the wine'),
-    twin(/\binformation flows freely with the ale\b/g, 'information flows freely with the wine'),
+    twin(/\bafter the second ale\b/g, 'after the second cup of wine'),
+    twin(/\bAfter the second ale\b/g, 'After the second cup of wine'),
     // Printing house
     twin(/^Books and broadsheets\.$/g, 'Books, copied by hand for sale.'),
     // Parish churches (2-5)
-    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed temple records'),
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
+    twin(/\bthe congregations' records\b/g, 'the temples\' records'),
+    twin(/\bThe congregations' records\b/g, 'The temples\' records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
@@ -769,7 +764,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\brent trained gladiators for arena performances\b/g, 'rent trained wrestlers for arena performances'),
     // Colosseum/arena
     twin(/\bGladiatorial games or monster fights\b/g, 'Armed bouts or monster fights'),
-    twin(/\bgladiatorial games or monster fights\b/g, 'armed bouts or monster fights'),
+    twin(/^Armed bouts or monster fights\. Massive scale\.$/g, 'Armed bouts, or fights with monsters, before a vast crowd.'),
     twin(/\bGladiators, or beasts set to fight\b/g, 'Armed fighters, or beasts set to fight'),
     twin(/\bgladiators, or beasts set to fight\b/g, 'armed fighters, or beasts set to fight'),
     twin(/\bGames of the arena, gladiatorial bouts or monster fights\b/g, 'Games of the great arena, armed bouts or monster fights'),
@@ -782,10 +777,10 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
   norse: Object.freeze([
     // International trade center
     twin(/\bHub for international merchant representatives\b/g, 'Hub for merchants\' representatives'),
-    twin(/\bhub for international merchant representatives\b/g, 'hub for merchants\' representatives'),
+    twin(/^Hub for merchants' representatives, trade arbitration, and commodity exchange\.$/g, 'Where merchants of many lands keep their agents, settle their disputes, and trade in bulk.'),
     // Docks/port facilities
     twin(/\bRiver or coastal dock\b/g, 'River or coastal landing'),
-    twin(/\briver or coastal dock\b/g, 'river or coastal landing'),
+    twin(/^River or coastal landing\. Essential for bulk water trade and river transport\.$/g, 'Landing places on a river or the coast, where heavy goods are loaded and unloaded.'),
     twin(/\bA dock on river or coast\b/g, 'A landing on river or coast'),
     twin(/\ba dock on river or coast\b/g, 'a landing on river or coast'),
     twin(/\bCoastal or riverside wharfage\b/g, 'Coastal or riverside landing'),
@@ -793,8 +788,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bBerth assignment and dock fees\b/g, 'Berth assignment and landing fees'),
     twin(/\bberth assignment and dock fees\b/g, 'berth assignment and landing fees'),
     // Parish churches (2-5)
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
-    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed temple records'),
+    twin(/\bThe congregations' records\b/g, 'The temples\' records'),
+    twin(/\bthe congregations' records\b/g, 'the temples\' records'),
     // Parish churches (50-100+)
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
@@ -842,17 +837,17 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bAs a noble's fief\b/g, 'As the realm\'s land'),
     twin(/\bas a noble's fief\b/g, 'as the realm\'s land'),
     // Mayor and council
-    twin(/^Elected or appointed town leadership\.$/g, 'Town leadership, chosen at the assembly or appointed.'),
+    twin(/^Elected or appointed town leadership\.$/g, 'The town\'s leaders, chosen at the assembly or appointed.'),
     twin(/\bWhether elected or named to office\b/g, 'Whether chosen at the assembly or named to office'),
     twin(/\bwhether elected or named to office\b/g, 'whether chosen at the assembly or named to office'),
     twin(/\bA mayor and council, come to office\b/g, 'A chieftain and an assembly, come to office'),
     twin(/\ba mayor and council, come to office\b/g, 'a chieftain and an assembly, come to office'),
-    twin(/\bCivic council with full administrative apparatus\b/g, 'Civic assembly with full administrative apparatus'),
-    twin(/\bcivic council with full administrative apparatus\b/g, 'civic assembly with full administrative apparatus'),
-    twin(/\bA civic council backed by a complete administrative staff\b/g, 'A civic assembly backed by a complete administrative staff'),
-    twin(/\ba civic council backed by a complete administrative staff\b/g, 'a civic assembly backed by a complete administrative staff'),
-    twin(/\bA civic council with the full apparatus of office\b/g, 'A civic assembly with the full apparatus of office'),
-    twin(/\ba civic council with the full apparatus of office\b/g, 'a civic assembly with the full apparatus of office'),
+    twin(/\bA civic council, with clerks and officers for all its business\b/g, 'A civic assembly, with clerks and officers for all its business'),
+    twin(/\ba civic council, with clerks and officers for all its business\b/g, 'a civic assembly, with clerks and officers for all its business'),
+    twin(/\bA civic council with a full staff of officials\b/g, 'A civic assembly with a full staff of officials'),
+    twin(/\ba civic council with a full staff of officials\b/g, 'a civic assembly with a full staff of officials'),
+    twin(/\bA civic council, with a full set of offices\b/g, 'A civic assembly, with a full set of offices'),
+    twin(/\ba civic council, with a full set of offices\b/g, 'a civic assembly, with a full set of offices'),
     // Guild consortium
     twin(/\bA consortium of guild masters\b/g, 'A council of guild masters'),
     twin(/\ba consortium of guild masters\b/g, 'a council of guild masters'),
@@ -862,12 +857,12 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bWithin city-state territory\b/g, 'Within the free city\'s territory'),
     twin(/\bwithin city-state territory\b/g, 'within the free city\'s territory'),
     // Democratic assembly
-    twin(/\bEligible voters debate and vote on major ordinances\b/g, 'The householders debate and vote on major laws'),
-    twin(/\beligible voters debate and vote on major ordinances\b/g, 'the householders debate and vote on major laws'),
+    twin(/\bThe voters debate and decide major ordinances\b/g, 'The householders debate and decide major laws'),
+    twin(/\bthe voters debate and decide major ordinances\b/g, 'the householders debate and decide major laws'),
     twin(/\bThose entitled to vote argue and decide the major ordinances\b/g, 'Those entitled to vote argue and decide the major laws'),
     twin(/\bthose entitled to vote argue and decide the major ordinances\b/g, 'those entitled to vote argue and decide the major laws'),
-    twin(/\bIts eligible voters debating and settling the larger ordinances\b/g, 'Its householders debating and settling the larger laws'),
-    twin(/\bits eligible voters debating and settling the larger ordinances\b/g, 'its householders debating and settling the larger laws'),
+    twin(/\bIn it, the voters debate and settle the larger ordinances\b/g, 'In it, the householders debate and settle the larger laws'),
+    twin(/\bin it, the voters debate and settle the larger ordinances\b/g, 'in it, the householders debate and settle the larger laws'),
     // Royal seat
     twin(/\bThe crown's own seat\b/g, 'The king\'s own seat'),
     twin(/\bthe crown's own seat\b/g, 'the king\'s own seat'),
@@ -877,7 +872,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bthe crown governs\b/g, 'the king governs'),
     // Advanced water infrastructure
     twin(/\bMultiple aqueducts, cisterns, and distributed fountains\b/g, 'Multiple wells, cisterns, and troughs'),
-    twin(/\bmultiple aqueducts, cisterns, and distributed fountains\b/g, 'multiple wells, cisterns, and troughs'),
+    twin(/^Multiple wells, cisterns, and troughs\. City-wide water management at scale\.$/g, 'Wells, cisterns, and troughs in many quarters.'),
     twin(/\bAqueducts, cisterns, and fountains throughout\b/g, 'Wells, cisterns, and troughs throughout'),
     twin(/\baqueducts, cisterns, and fountains throughout\b/g, 'wells, cisterns, and troughs throughout'),
     twin(/\bSeveral aqueducts feed cisterns and fountains spread across the districts\b/g, 'Wells, cisterns, and troughs spread across the districts'),
@@ -885,9 +880,9 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Town hall
     twin(/^Meeting place and administrative cent(?:er|re)\.$/g, 'Meeting place, and the seat of the assembly\'s business.'),
     // City hall
-    twin(/^Impressive civic building\.$/g, 'An impressive assembly hall.'),
+    twin(/^Impressive civic building\.$/g, 'A grand assembly hall, where the city\'s affairs are run.'),
     // Palace/government complex
-    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'Seat of metropolitan or state government: the great hall, its audience halls, and the hall\'s household.'),
+    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'The seat of the city\'s government or the state\'s: a great hall, with its audience halls and the hall\'s household.'),
     twin(/\bA palace with its ministries, audience halls, and clerks' bureaux\b/g, 'A great hall with its audience halls and the hall\'s household'),
     twin(/\ba palace with its ministries, audience halls, and clerks' bureaux\b/g, 'a great hall with its audience halls and the hall\'s household'),
     twin(/\bPalace, ministries, halls of audience, and offices without number\b/g, 'The great hall, its halls of audience, and the hall\'s household'),
@@ -906,8 +901,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\btowered stone walls\. Several gatehouses\b/g, 'earth and timber ramparts. Several gatehouses'),
     twin(/\bMasonry ramparts studded with towers and pierced by many gates\b/g, 'Earth and timber ramparts pierced by many gates'),
     twin(/\bmasonry ramparts studded with towers and pierced by many gates\b/g, 'earth and timber ramparts pierced by many gates'),
-    twin(/\bManned towers and wall walks patrol for threats\b/g, 'Manned gates and rampart walks patrol for threats'),
-    twin(/\bmanned towers and wall walks patrol for threats\b/g, 'manned gates and rampart walks patrol for threats'),
+    twin(/\bManned towers, and patrols along the wall walk\b/g, 'Manned gates, and patrols along the rampart'),
+    twin(/\bmanned towers, and patrols along the wall walk\b/g, 'manned gates, and patrols along the rampart'),
     // Massive walls and fortifications
     twin(/\bLayered wall systems: an outer wall and an inner wall\b/g, 'Layered ramparts: an outer rampart and an inner rampart'),
     twin(/\blayered wall systems: an outer wall and an inner wall\b/g, 'layered ramparts: an outer rampart and an inner rampart'),
@@ -923,14 +918,14 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bLodging for guardsmen, or a modest garrison\b/g, 'Lodging for guardsmen, or a modest warband'),
     twin(/\blodging for guardsmen, or a modest garrison\b/g, 'lodging for guardsmen, or a modest warband'),
     // Multiple garrisons
-    twin(/\bGarrison forces distributed across quarters\. No single barracks can secure\b/g, 'Warbands distributed across quarters. No single warriors\' hall can secure'),
-    twin(/\bgarrison forces distributed across quarters\. No single barracks can secure\b/g, 'warbands distributed across quarters. No single warriors\' hall can secure'),
+    twin(/\bGarrison forces are spread over the quarters\. No single barracks can secure\b/g, 'Warbands are spread over the quarters. No single warriors\' hall can secure'),
+    twin(/\bgarrison forces are spread over the quarters\. No single barracks can secure\b/g, 'warbands are spread over the quarters. No single warriors\' hall can secure'),
     twin(/\bGarrisons spread through the quarters; no single barracks could secure\b/g, 'Warbands spread through the quarters; no single warriors\' hall could secure'),
     twin(/\bgarrisons spread through the quarters; no single barracks could secure\b/g, 'warbands spread through the quarters; no single warriors\' hall could secure'),
     twin(/\bFar too large for one garrison\b/g, 'Far too large for one warband'),
     twin(/\bfar too large for one garrison\b/g, 'far too large for one warband'),
-    twin(/\bMultiple garrison points\b/g, 'Multiple warband posts'),
-    twin(/\bmultiple garrison points\b/g, 'multiple warband posts'),
+    twin(/\bGarrisons in several places\b/g, 'Warbands in several places'),
+    twin(/\bgarrisons in several places\b/g, 'warbands in several places'),
     twin(/\bGarrison facilities used\b/g, 'Warband halls used'),
     twin(/\bgarrison facilities used\b/g, 'warband halls used'),
     // Hedge wizard
@@ -947,7 +942,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\brent trained gladiators for arena performances\b/g, 'rent trained fighters for arena performances'),
     // Colosseum/arena
     twin(/\bGladiatorial games or monster fights\b/g, 'Armed bouts or monster fights'),
-    twin(/\bgladiatorial games or monster fights\b/g, 'armed bouts or monster fights'),
+    twin(/^Armed bouts or monster fights\. Massive scale\.$/g, 'Armed bouts, or fights with monsters, before a vast crowd.'),
     twin(/\bGladiators, or beasts set to fight\b/g, 'Armed fighters, or beasts set to fight'),
     twin(/\bgladiators, or beasts set to fight\b/g, 'armed fighters, or beasts set to fight'),
     twin(/\bGames of the arena, gladiatorial bouts or monster fights\b/g, 'Games of the great arena, armed bouts or monster fights'),
@@ -960,7 +955,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
   celtic: Object.freeze([
     // International trade center
     twin(/\binternational merchant representatives\b/g, 'foreign merchants\' representatives'),
-    twin(/\bInternational merchant representatives\b/g, 'Foreign merchants\' representatives'),
+    twin(/^Hub for foreign merchants' representatives, trade arbitration, and commodity exchange\.$/g, 'Where merchants of many lands keep their agents, settle their disputes, and trade in bulk.'),
     // Wayside inn
     twin(/\bthere would be no inn\b/g, 'there would be no hostel'),
     twin(/\bThere would be no inn\b/g, 'There would be no hostel'),
@@ -983,8 +978,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bon the road\. Costs nothing\b/g, 'at the well. Costs nothing'),
     twin(/^Wayside blessing$/g, 'Blessing at the well'),
     // Parish churches (2-5)
-    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed sanctuary records'),
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed sanctuary records'),
+    twin(/\bthe congregations' records\b/g, 'the sanctuaries\' records'),
+    twin(/\bThe congregations' records\b/g, 'The sanctuaries\' records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own sacred enclosure'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own sacred enclosure'),
@@ -1005,7 +1000,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bthe sexton records who lies where\b/g, 'the keeper of the graves records who lies where'),
     // Mayor and council
     twin(/\bElected or appointed town leadership\b/g, 'Chosen or appointed town leadership'),
-    twin(/\belected or appointed town leadership\b/g, 'chosen or appointed town leadership'),
+    twin(/^Chosen or appointed town leadership\.$/g, 'The town\'s leaders, chosen or appointed.'),
     twin(/\bwhether elected or named to office\b/g, 'whether chosen or named to office'),
     twin(/\bWhether elected or named to office\b/g, 'Whether chosen or named to office'),
     twin(/\bA mayor and council, come to office\b/g, 'A council and the first of the council, come to office'),
@@ -1019,15 +1014,15 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bwithin city-state territory\b/g, 'within the free city\'s territory'),
     twin(/\bWithin city-state territory\b/g, 'Within the free city\'s territory'),
     // Democratic assembly
-    twin(/\beligible voters debate and vote on major ordinances\b/g, 'the householders debate and vote on major laws'),
-    twin(/\bEligible voters debate and vote on major ordinances\b/g, 'The householders debate and vote on major laws'),
+    twin(/\bthe voters debate and decide major ordinances\b/g, 'the householders debate and decide major laws'),
+    twin(/\bThe voters debate and decide major ordinances\b/g, 'The householders debate and decide major laws'),
     twin(/\bthose entitled to vote argue and decide the major ordinances\b/g, 'those entitled to vote argue and decide the major laws'),
     twin(/\bThose entitled to vote argue and decide the major ordinances\b/g, 'Those entitled to vote argue and decide the major laws'),
-    twin(/\bits eligible voters debating and settling the larger ordinances\b/g, 'its householders debating and settling the larger laws'),
-    twin(/\bIts eligible voters debating and settling the larger ordinances\b/g, 'Its householders debating and settling the larger laws'),
+    twin(/\bin it, the voters debate and settle the larger ordinances\b/g, 'in it, the householders debate and settle the larger laws'),
+    twin(/\bIn it, the voters debate and settle the larger ordinances\b/g, 'In it, the householders debate and settle the larger laws'),
     // Advanced water infrastructure
     twin(/\bMultiple aqueducts, cisterns, and distributed fountains\b/g, 'Multiple wells, cisterns, and distributed troughs'),
-    twin(/\bmultiple aqueducts, cisterns, and distributed fountains\b/g, 'multiple wells, cisterns, and distributed troughs'),
+    twin(/^Multiple wells, cisterns, and distributed troughs\. City-wide water management at scale\.$/g, 'Wells, cisterns, and troughs in many quarters.'),
     twin(/\bAqueducts, cisterns, and fountains throughout\b/g, 'Wells, cisterns, and troughs throughout'),
     twin(/\baqueducts, cisterns, and fountains throughout\b/g, 'wells, cisterns, and troughs throughout'),
     twin(/\bSeveral aqueducts feed cisterns and fountains\b/g, 'Several wells feed cisterns and troughs'),
@@ -1037,10 +1032,10 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bmeeting place and administrative cent(?:er|re)\b/g, 'meeting place of the assembly'),
     // City hall
     twin(/\bImpressive civic building\b/g, 'Impressive assembly hall'),
-    twin(/\bimpressive civic building\b/g, 'impressive assembly hall'),
+    twin(/^Impressive assembly hall\.$/g, 'A grand assembly hall, where the city\'s affairs are run.'),
     // Palace/government complex
     twin(/\bpalace, ministries, audience halls, administrative bureaux\b/g, 'the great hall, its audience halls, and the hall\'s household'),
-    twin(/\bPalace, ministries, audience halls, administrative bureaux\b/g, 'The great hall, its audience halls, and the hall\'s household'),
+    twin(/^Seat of metropolitan or state government: the great hall, its audience halls, and the hall's household\.$/g, 'The seat of the city\'s government or the state\'s: a great hall, with its audience halls and the hall\'s household.'),
     twin(/\bA palace with its ministries, audience halls, and clerks' bureaux\b/g, 'A great hall with its audience halls and the hall\'s household'),
     twin(/\ba palace with its ministries, audience halls, and clerks' bureaux\b/g, 'a great hall with its audience halls and the hall\'s household'),
     twin(/\bpalace, ministries, halls of audience, and offices without number\b/g, 'the great hall, its halls of audience, and the hall\'s household'),
@@ -1059,8 +1054,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\btowered stone walls\b/g, 'banked and ditched ramparts'),
     twin(/\bMasonry ramparts studded with towers and pierced\b/g, 'Earthen ramparts pierced'),
     twin(/\bmasonry ramparts studded with towers and pierced\b/g, 'earthen ramparts pierced'),
-    twin(/\bManned towers and wall walks\b/g, 'Manned ramparts and wall walks'),
-    twin(/\bmanned towers and wall walks\b/g, 'manned ramparts and wall walks'),
+    twin(/\bManned towers, and patrols\b/g, 'Manned ramparts, and patrols'),
+    twin(/\bmanned towers, and patrols\b/g, 'manned ramparts, and patrols'),
     // Massive walls and fortifications
     twin(/\bLayered wall systems: an outer wall and an inner wall\b/g, 'Layered ramparts: an outer rampart and an inner rampart'),
     twin(/\blayered wall systems: an outer wall and an inner wall\b/g, 'layered ramparts: an outer rampart and an inner rampart'),
@@ -1084,8 +1079,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bgarrisons spread\b/g, 'warbands spread'),
     twin(/\bfor one garrison\b/g, 'for one warband'),
     twin(/\bFor one garrison\b/g, 'For one warband'),
-    twin(/\bMultiple garrison points\b/g, 'Multiple warband points'),
-    twin(/\bmultiple garrison points\b/g, 'multiple warband points'),
+    twin(/\bGarrisons in several places\b/g, 'Warbands in several places'),
+    twin(/\bgarrisons in several places\b/g, 'warbands in several places'),
     twin(/\bGarrison facilities\b/g, 'Warband facilities'),
     twin(/\bgarrison facilities\b/g, 'warband facilities'),
     // Opera house
@@ -1095,8 +1090,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
   // CULTURES WIRE 1: the West-African-inspired culture's renamed houses (the faith's, printed "Shrine"), their lines
   west_african: Object.freeze([
     // Parish churches (2-5)
-    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed shrine records'),
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed shrine records'),
+    twin(/\bthe congregations' records\b/g, 'the shrines\' records'),
+    twin(/\bThe congregations' records\b/g, 'The shrines\' records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own shrine'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own shrine'),
@@ -1104,8 +1099,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
   // CULTURES WIRE 1: the East-African-inspired culture's faith's houses, the same lines
   east_african: Object.freeze([
     // Parish churches (2-5)
-    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed shrine records'),
-    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed shrine records'),
+    twin(/\bthe congregations' records\b/g, 'the shrines\' records'),
+    twin(/\bThe congregations' records\b/g, 'The shrines\' records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own shrine'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own shrine'),

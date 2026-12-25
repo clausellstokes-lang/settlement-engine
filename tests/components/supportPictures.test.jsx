@@ -34,7 +34,7 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 import FeedbackWidget from '../../src/components/FeedbackWidget.jsx';
 import AccountTickets from '../../src/components/account/AccountTickets.jsx';
 import SupportQueuePanel from '../../src/components/admin/SupportQueuePanel.jsx';
-import { fittedSize, remakePicture, uploadPictures } from '../../src/lib/supportPictures.js';
+import { fittedSize, nothingWritten, remakePicture, uploadPictures } from '../../src/lib/supportPictures.js';
 
 const file = (name, type = 'image/png') => new File(['x'], name, { type });
 let drawn;
@@ -98,24 +98,42 @@ describe('the pictures go up', () => {
 
   it("into the signed-in account's own folder, in their order, over nothing", async () => {
     expect(await uploadPictures(two)).toEqual([`${USER}/one.jpg`, `${USER}/two.jpg`]);
-    expect(mocks.uploads.map(({ bucket, name, options }) => [bucket, name, options.contentType, options.upsert])).toEqual([
-      ['support-pictures', `${USER}/one.jpg`, 'image/jpeg', false], ['support-pictures', `${USER}/two.jpg`, 'image/jpeg', false]]);
+    expect(mocks.uploads.map(({ bucket, name, options }) => [bucket, name, options.contentType, options.upsert, options.cacheControl])).toEqual([
+      ['support-pictures', `${USER}/one.jpg`, 'image/jpeg', false, '60'], ['support-pictures', `${USER}/two.jpg`, 'image/jpeg', false, '60']]);
   });
 
   it('one that is there from an earlier try is there; any other refusal fails the whole', async () => {
     mocks.uploadError = { statusCode: '409', message: 'The resource already exists' };
     expect(await uploadPictures(two)).toHaveLength(2);
     mocks.uploadError = { statusCode: '403', message: 'new row violates row-level security policy' };
-    await expect(uploadPictures(two)).rejects.toMatchObject({ statusCode: '403' });
+    await expect(uploadPictures(two)).rejects.toMatchObject({ dayFull: false, cause: { statusCode: '403' } });
     mocks.session = null;
     await expect(uploadPictures(two)).rejects.toThrow('nobody is signed in');
+  });
+
+  it("the rule's refusal of an account that stands is the day's limit; of one that does not, or where that is not known, it is not", async () => {
+    mocks.uploadError = { statusCode: '403', message: 'new row violates row-level security policy' };
+    for (const [answer, full] of [[{ data: true }, true], [{ data: false }, false], [{ data: null, error: {} }, false]]) {
+      mocks.rpc.mockResolvedValue(answer);
+      await expect(uploadPictures(two)).rejects.toMatchObject({ dayFull: full });
+    }
+    expect(mocks.rpc).toHaveBeenLastCalledWith('account_is_active', { p_uid: USER });
+    mocks.rpc.mockResolvedValue({ data: true });
+    mocks.uploadError = { statusCode: '404', message: 'Bucket not found' };
+    await expect(uploadPictures(two)).rejects.toMatchObject({ dayFull: false });
+  });
+
+  it('nothing was written where the server answered so, and only there', () => {
+    const http = (status) => ({ context: { status } });
+    for (const error of [http(429), http(422), http(403), { code: '42501' }, { code: 'P0001' }, { code: 'PGRST202' }]) expect(nothingWritten(error), JSON.stringify(error)).toBe(true);
+    for (const error of [http(500), http(504), http(408), { code: '' }, { code: '23505' }, { code: '22023' }, new Error('no answer'), undefined]) expect(nothingWritten(error)).toBe(false);
   });
 });
 
 describe('the Support page', () => {
   it('adds one quiet line and nothing else; signed out there is none', () => {
     render(<FeedbackWidget />);
-    expect(screen.getByRole('button', { name: 'Add pictures' }).getAttribute('aria-describedby')).toBe(screen.getByText('Optional, up to four. You can also drop or paste them here.').id);
+    expect(screen.getByRole('button', { name: 'Add pictures' }).getAttribute('aria-describedby')).toBe(screen.getByText('Optional, up to four.').id);
     expect(screen.queryByRole('list')).toBeNull();
     expect(chooser().accept).toBe('image/png,image/jpeg,image/webp');
     cleanup();
@@ -214,7 +232,43 @@ describe('the Support page', () => {
     expect(mocks.rpc).toHaveBeenCalledTimes(1);
   });
 
-  it('a message that was not written: all of it stands, and the next try is under new names', async () => {
+  it('a day that is full is told as one', async () => {
+    render(<FeedbackWidget />);
+    write('It broke.');
+    await choose(file('a.png'));
+    mocks.uploadError = { statusCode: '403', message: 'new row violates row-level security policy' };
+    mocks.rpc.mockResolvedValue({ data: true });
+    await press('Send');
+    expect(screen.getByRole('alert').textContent).toBe('Nothing was sent: too many pictures for one day. Remove them, or try again tomorrow.');
+    expect(chosen()).toEqual(['Picture 1, a.png']);
+  });
+
+  it('a message the server refused: the next try is under the same names', async () => {
+    render(<FeedbackWidget />);
+    write('It broke.');
+    await choose(file('a.png'));
+    mocks.rpc.mockResolvedValueOnce({ data: null, error: { code: 'P0001', message: 'Too many support messages just now.' } });
+    await press('Send');
+    expect(screen.getByRole('alert').textContent).toBe('The message was not sent. Try again.');
+    await press('Send');
+    expect(mocks.rpc.mock.calls[1][1].p_pictures).toEqual(mocks.rpc.mock.calls[0][1].p_pictures);
+  });
+
+  it('a picture pasted while the message is on its way stays in the row; only those that went leave it', async () => {
+    let answer;
+    mocks.rpc.mockImplementationOnce(() => new Promise((done) => { answer = () => done({ data: 'id', error: null }); }));
+    render(<FeedbackWidget />);
+    write('It broke.');
+    await choose(file('a.png'));
+    await press('Send');
+    await act(async () => { fireEvent.paste(screen.getByLabelText('Message'), { clipboardData: { types: ['Files'], files: [file('late.png')] } }); });
+    await act(async () => answer());
+    await press('Send another');
+    expect(chosen()).toEqual(['Picture 1, late.png']);
+    expect([mocks.uploads.length, URL.revokeObjectURL.mock.calls]).toEqual([1, [['blob:1']]]);
+  });
+
+  it('a message no answer came for: all of it stands, and the next try is under new names', async () => {
     render(<FeedbackWidget />);
     write('It broke.');
     await choose(file('a.png'));

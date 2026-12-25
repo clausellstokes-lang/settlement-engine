@@ -8,7 +8,7 @@
  * X-19b withdrew the popup list of rows a combobox announces (and a dossier's only combobox is
  * an authoring lever, tests/components/npcAuthoringScope.test.jsx). Escape clears, which returns the reader to
  * the tab they were on, because the tab state was never touched; Enter opens the best result's
- * owning tab and lands on that object's card when it is an indexed entity.
+ * owning tab and lands on that object's card when it is an indexed entity, or at its place where it has one there (openPageAt.js).
  *
  * Controlled: OutputContainer owns the query (its tab setter clears it, so opening any tab ends
  * the search). Lazy, like the palette's body: the container imports this file through
@@ -23,12 +23,13 @@ import { useMemo } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
 import { Surface } from '../organic/Manuscript.jsx';
-import Button from '../primitives/Button.jsx';
+import Button from '../primitives/Button.jsx'; import useIsMobile from '../../hooks/useIsMobile.js';
 import InkMark from '../primitives/InkMark.jsx';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { searchDossier, isSearchActive, SEARCH_RESULTS_ID } from '../../domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
+import { openPageAt, placeOf } from './openPageAt.js';
 import { searchExampleFor } from '../../domain/dossier/dossierSearchExample.js';
 
 /** A control as plain marks (the rebuilt Services tab's AS_WORDS): a box round a mark is a pill. */
@@ -51,6 +52,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
   const { laid } = useEditKit(); // QUILLS 1: the maker's own words are what their search reads
   const customTraditions = useStore(shownCustomTraditions);
   const active = isSearchActive(query);
+  const narrow = useIsMobile(432); // under 432 px the longest example does not fit beside "Actions": the hint is printed whole, without it
   const tabIds = (tabs || []).map((t) => t.id).join(' ');
   // The example: a common word this search finds on this page for this reader (dossierSearchExample.js), else none.
   const example = useMemo(() => searchExampleFor(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }),
@@ -66,7 +68,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
     usedTool('dossier_search', best ? 'found' : 'nothing_found'); if (!best) return;
     const entry = best.id ? index?.resolve?.(best.id) : null;
     if (entry && entry.tab === best.tab && entry.identity?.interactive !== false) navigateToEntity(best.id);
-    else onOpenTab(best.tab);
+    else openPageAt(onOpenTab, best.tab, placeOf(best)); // a rumour, a good, a force, the crisis, the seat: at its place
   };
 
   const onKeyDown = (e) => {
@@ -92,7 +94,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
         role="searchbox"
         aria-label="Search this dossier"
         aria-controls={SEARCH_RESULTS_ID}
-        placeholder={example ? `Search this dossier: ${example}` : 'Search this dossier'} // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3); the example found where it is shown (WORDS 3 unit 3)
+        placeholder={example && !narrow ? `Search this dossier: ${example}` : 'Search this dossier'} // the owner's words of about 05:29 and 05:38 UTC on 2026-12-20 (AA-9 point 3); the example found where it is shown (WORDS 3 unit 3)
         autoComplete="off"
       />
       {query && <Button type="button" variant="ghost" className="lk-chrome-clear" style={AS_WORDS} aria-label="Clear search"

@@ -99,12 +99,12 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
       factions.push({
         faction: 'Occupation Authority',
         power: 20,
-        desc: 'External administrative body; all significant decisions require approval or reversal. Locally hated. ' + (soldiersStand ? 'Their actual power depends on how many soldiers they have here, which varies.' : 'Their actual power depends on how much force they can bring here, which varies.'),
+        desc: 'External administrative body; all significant decisions require approval or reversal. People here hate them. ' + (soldiersStand ? 'How much they can really do depends on how many soldiers they have here, which varies.' : 'How much they can really do depends on how much force they can bring here, which varies.'),
       }),
       factions.push({
         faction: 'Resistance Network',
         power: 8,
-        desc: 'Distributed cells operating through existing social structures; no formal hierarchy. Currently cautious.',
+        desc: 'Small groups of people who already knew one another, with nobody over them all. For now they are careful.',
       })),
     ke('politically_fractured') &&
       (factions.forEach((N) => {
@@ -136,7 +136,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
         desc:
           P && P.includes('Royal Authority') && S
             ? "A coalition of noble houses that hold the crown's debt. They are owed money, military obligations, and political appointments. They are in no hurry to be repaid."
-            : anew ? 'They hold the debt and live elsewhere. Their agent sits in wherever money is decided: formally to watch, in practice with a veto on what is spent.' : 'Resident agent of the external creditor; formally an observer, in practice a veto on fiscal decisions.',
+            : anew ? 'They hold the debt and live elsewhere. Their agent sits in wherever money is decided, officially only to watch, but can forbid any spending.' : 'Resident agent of the external creditor; formally an observer, in practice a veto on fiscal decisions.',
       }),
       factions.forEach((N) => {
         ((bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&
@@ -242,7 +242,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                 ((De.power = Math.round(De.power * 1.15)),
                 (De.desc =
                   (De.desc || '') +
-                  ' Currently under pressure from both sides to publicly endorse the legitimate authority.')));
+                  ' Both sides want the faith to say in public who has the right to rule.')));
           }));
         const he = ye
           ? P && P.includes('Royal Authority')
@@ -259,8 +259,8 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           faction: he,
           power: ye ? 18 : 22,
           desc: ye
-            ? "Organized common-population movement challenging the governing authority's legitimacy. Growing quickly. No unified leadership yet, which makes negotiation impossible."
-            : 'A group of the well-off who have concluded the current governing arrangement is no longer viable. Pursuing institutional change through strategic non-cooperation, coalition-building, and selective pressure.',
+            ? "Organized common-population movement challenging the governing authority's legitimacy. It is growing fast, and with no single leader yet there is nobody to negotiate with."
+            : 'A group of the well-off who have concluded the current governing arrangement is no longer viable. They hold back their help where it will be felt, look for allies and put pressure on the people who matter.',
         });
       })(),
     ke('mass_migration') &&
@@ -273,7 +273,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           ? (factions.push({
               faction: "Newcomers' Settlement",
               power: 12,
-              desc: 'The incoming population has begun self-organizing. Informal leadership, mutual aid networks, collective negotiation with landlords and employers. Not yet a formal political force, but cohesive enough to matter.',
+              desc: 'The incoming population has begun self-organizing. They have leaders of a sort, help one another and bargain together with landlords and employers. They have no place in politics yet, but they stick together well enough to count.',
             }),
             factions.forEach(function (he) {
               ((bornNameOf(he.faction).toLowerCase().includes('religious') ||
@@ -282,12 +282,12 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                 ((he.power = Math.round(he.power * 1.3)),
                 (he.desc =
                   (he.desc || '') +
-                  " The institution's charitable work among new arrivals has dramatically expanded its community standing.")),
+                  " Charity among the new arrivals has won the faith a good deal of respect.")),
                 (bornNameOf(he.faction).toLowerCase().includes('craft') || bornNameOf(he.faction).toLowerCase().includes('guild')) &&
                   ((he.power = Math.round(he.power * 0.85)),
                   tradeOf(he) === 'artisans' && (he.desc = // the chapters are the crafts' own: neither the merchants nor the criminals hold any
                     (he.desc || '') +
-                    ' The arrival of skilled workers outside guild structures is an existential concern being discussed at every chapter meeting.')));
+                    ' The arrival of skilled workers outside guild structures could be the end of the guilds, and it comes up at every chapter meeting.')));
             }))
           // RUNG2-F13 (soak1k-0, soak1k-4204): the weak-economy arm minted an emigration under an
           // influx; same power, same governing ×0.85. MERGE-R2 (the chair's ruling 1): W0's test above
@@ -303,7 +303,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                 ((he.power = Math.round(he.power * MIGRATION_GOVERNING_DAMP)),
                 (he.desc =
                   (he.desc || '') +
-                  ' Tells people the departures are nothing to worry about, while it struggles to run the place with fewer hands.'));
+                  ' The government tells people the departures are nothing to worry about, while it struggles to run the place with fewer hands.'));
             }));
       })(),
     ke('wartime') &&
@@ -325,13 +325,13 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             ((he.power = Math.round(he.power * 1.5)),
             (he.desc =
               (he.desc || '') +
-              (sovereign ? WARTIME_SOVEREIGN_MILITARY.text : ' Wartime has turned this power from a civic institution into an arm of the war. Crown authority over the war flows through military channels now.'))), // BAR3-POWERS (C9941): no rank the final roster may deny ("a primary power centre" printed beside a Minor power)
+              (sovereign ? WARTIME_SOVEREIGN_MILITARY.text : ' In wartime the military serves the war first, and the crown sends it orders directly.'))), // BAR3-POWERS (C9941): no rank the final roster may deny ("a primary power centre" printed beside a Minor power)
             (bornNameOf(he.faction).toLowerCase().includes('merchant') || bornNameOf(he.faction).toLowerCase().includes('guild')) &&
               (ye
                 ? ((he.power = Math.round(he.power * 1.2)),
                   !areCriminals(he) && (he.desc = // a trade's trouble, and theirs is none
                     (he.desc || '') +
-                    ' War contracts have made the well-connected wealthy. The power is divided between those profiting and those whose trade routes are severed.'))
+                    ' War contracts have made the well-connected wealthy. Others have had their trade routes cut, and the two groups are at odds.'))
                 : ((he.power = Math.round(he.power * 0.8)),
                   (he.desc =
                     (he.desc || '') +
@@ -339,12 +339,12 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                     // stake is a gain; a criminal power is not said to lobby for compensation: it takes its twin, true of it
                     (areCriminals(he)
                       ? ' Shortage and requisition have pushed trade into the black market, where they take their cut.'
-                      : ' Trade disruption and requisition are hurting the bottom line. The power is lobbying for compensation and receiving promises.')))),
+                      : ' Trade disruption and requisition are hurting the bottom line. They ask for compensation and get promises.')))),
             (bornNameOf(he.faction).toLowerCase().includes('religious') || governmentMatchName(he.faction).toLowerCase().includes('church')) &&
               ((he.power = Math.round(he.power * 1.2)),
               (he.desc =
                 (he.desc || '') +
-                (soldiersStand ? " The pastoral burden of wartime (soldiers praying before departure, families grieving) has made the institution indispensable in a way it wasn't before." : " The pastoral burden of wartime (the called-up praying before departure, families grieving) has made the institution indispensable in a way it wasn't before."))));
+                (soldiersStand ? " The pastoral burden of wartime is heavy: soldiers pray before they leave, families grieve, and people need the faith more than they did before." : " The pastoral burden of wartime is heavy: the called-up pray before they leave, families grieve, and people need the faith more than they did before."))));
         }),
           // Siege pushes its own 'War Council' first (see the under_siege block);
           // siege AND wartime together minted TWO War Councils in one roster.
@@ -382,16 +382,16 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             (he.desc =
               (he.desc || '') +
               (ye === 0
-                ? ' Losing congregation to the new faith faster than leadership acknowledges publicly.'
+                ? ' The old faith is losing people to the new one faster than its leaders admit.'
                 : ye === 1
-                  ? ' One of two rival sides, each claiming to be the true faith: the legal standing of their records is contested.'
-                  : ' Formally compliant with the conversion order. Actual compliance among the congregation is harder to assess.'))),
+                  ? ' This is one of two rival sides, each claiming to be the true faith, and it is not settled whose records are valid.'
+                  : ' On paper the order to convert has been obeyed. How many of the congregation have really converted is harder to say.'))),
             he.isGoverning &&
               ((he.power = Math.round(he.power * 0.88)),
               ye !== 2 && // the seat that gave the order to convert has declared itself
                 (he.desc =
                   (he.desc || '') +
-                  ' Under pressure from both sides of the faith to make a formal declaration of support. Has so far avoided doing so.')),
+                  ' Both sides of the faith are pressing the government to declare for them. It has not done so yet.')),
             (bornNameOf(he.faction).toLowerCase().includes('thieves') || bornNameOf(he.faction).toLowerCase().includes('criminal')) &&
               (he.power = Math.round(he.power * 1.25)));
         }),
@@ -399,13 +399,13 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             ? factions.push({
                 faction: 'New Faith Community',
                 power: 14,
-                desc: 'Growing movement without formal institutions. Meeting in homes, sharing resources, organizing mutual aid. Politically naive but numerically significant and increasingly confident.',
+                desc: 'Growing movement without formal institutions. Its people meet in homes, share what they have and help one another. They know little of politics, but there are many of them and they are growing more confident.',
               })
             : ye === 1
               ? factions.push({
                   faction: 'Reform Congregation',
                   power: 16,
-                  desc: 'The breakaway side in the religious schism. Claims doctrinal legitimacy and holds parallel services. Legal standing of its records and sacraments is disputed by the established institution.',
+                  desc: 'The breakaway side in the religious schism. It says it has the true teaching and holds services of its own. The established faith does not accept its records or its sacraments.',
                 })
               : (factions.push({
                   faction: 'Conversion Enforcement Office',
@@ -415,7 +415,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                 factions.push({
                   faction: 'Underground Old Faith',
                   power: 7,
-                  desc: "Not officially a power: officially it doesn't exist. In practice it is the most cohesive social network in the settlement. Its membership overlaps with several other powers in ways nobody discusses.",
+                  desc: "Officially it does not exist. No other group in the settlement holds together as well, and its people belong to several other powers without saying so.",
                 })));
       })(),
     ke('slave_revolt') &&
@@ -431,24 +431,24 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
               (N.modifiers = [...(N.modifiers || []), 'authority contested']),
               (N.desc =
                 (N.desc || '') +
-                ' Says in public that the revolt is under control; in private it can barely keep it from spreading.')),
+                ' The government says it has the revolt under control, but can barely stop it from spreading.')),
               (bornNameOf(N.faction).toLowerCase().includes('military') ||
                 bornNameOf(N.faction).toLowerCase().includes('guard') ||
                 bornNameOf(N.faction).toLowerCase().includes('garrison')) &&
                 ((N.power = Math.round(N.power * 1.5)),
                 (N.desc =
                   (N.desc || '') +
-                  ` Fully deployed for containment. ${force.members[0].toUpperCase()}${force.members.slice(1)} are being asked to do things that will complicate their relationship with the civilian population.`)),
+                  ` It is fully taken up with containing the revolt. ${force.members[0].toUpperCase()}${force.members.slice(1)} are being asked to do things that people here will hold against them.`)),
               (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&
                 ((N.power = Math.round(N.power * 0.85)),
                 tradeOf(N) && (N.desc = // the criminals' born name holds "guild": the figure moves by it, the sentence is the trades' alone
                   (N.desc || '') +
-                  ' The revolt has disrupted labour supply and market operations. The power is divided between those demanding immediate suppression and those quietly calculating whether a negotiated settlement might be cheaper.')),
+                  ' The revolt has disrupted labour supply and the markets. Some of them want it put down at once, and others are working out whether it would be cheaper to negotiate.')),
               (bornNameOf(N.faction).toLowerCase().includes('religious') || governmentMatchName(N.faction).toLowerCase().includes('church')) &&
                 ((N.power = Math.round(N.power * 1.2)),
                 (N.desc =
                   (N.desc || '') +
-                  ' Under pressure from both sides to publicly declare the revolt either just or sacrilegious. Has so far avoided a direct statement.')));
+                  ' Under pressure from both sides to publicly declare the revolt either just or sacrilegious. So far there has been no clear answer.')));
           }),
           factions.push({
             faction: 'Revolt Leadership',
@@ -470,7 +470,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
  * declares the crisis it names. Kept at the file's end so no cited line above it moves.
  */
 const WARTIME_SOVEREIGN_MILITARY = Object.freeze({
-  text: ' Wartime has turned this power from a civic institution into an arm of the war. Authority over the war flows through military channels now.', // BAR3-POWERS (C9941): no rank
+  text: ' In wartime the military serves the war first, and orders about the war go through it.', // BAR3-POWERS (C9941): no rank
   needs: Object.freeze(['crisis: wartime']),
 });
 

@@ -162,15 +162,20 @@ describe('the eleven rules, each over a hand-built town', () => {
 
   it('rule 11, by the crisis\'s kind and the power\'s: the newcomers threaten the trades and a war needs the faith, whatever their cards say', () => {
     const rows = [['Officials', 40, 'government'], ['Merchants', 14, 'economy'], ['Artisans', 12, 'economy'], ['Religion', 11, 'religious'], ['Arcane', 9, 'magic'], ['Gentry', 8, 'noble']];
-    const reasons = (kind, { desc = () => 'Its own line.', entry = undefined, rename = null } = {}) => {
+    const GUILD = { name: 'Merchant guilds (3-8)', category: 'Economy', tags: ['guild'] };
+    const reasons = (kind, { desc = () => 'Its own line.', entry = undefined, rename = null, institutions = [GUILD] } = {}) => {
       const factions = rows.map(([faction, power, category], i) => ({ faction, power, category, isGoverning: i === 0, desc: desc(faction) }));
       if (rename) Object.assign(factions.find((f) => f.faction === rename), { faction: 'The Quill Table', formerNames: [rename] });
-      const s = { tier: 'town', npcs: [], institutions: [], powerStructure: { governingName: 'Officials', publicLegitimacy: { isTolerated: true }, factions } };
+      const s = { tier: 'town', npcs: [], institutions, powerStructure: { governingName: 'Officials', publicLegitimacy: { isTolerated: true }, factions } };
       return Object.fromEntries(deriveStakes(s, kind, entry).map((k) => [k.factionId, k.reason]));
     };
     const { guildsThreatened, warNeedsIt, untouched } = STAKE_REASONS;
     expect(reasons('mass_migration')).toMatchObject({ Merchants: guildsThreatened, Artisans: guildsThreatened, Arcane: untouched, Gentry: untouched });
-    expect(reasons('wartime')).toMatchObject({ Religion: warNeedsIt, Arcane: untouched });
+    // a guild is named only where one stands: elsewhere nobody works outside the guilds, whoever else has a house
+    for (const institutions of [[], [{ name: 'Weekly market', category: 'Economy' }], [{ name: "Thieves' guild chapter", category: 'Criminal' }]]) {
+      expect(reasons('mass_migration', { institutions })).toMatchObject({ Merchants: untouched, Artisans: untouched });
+    }
+    expect(reasons('wartime', { institutions: [] })).toMatchObject({ Religion: warNeedsIt, Arcane: untouched });
     // a power its maker renamed is of its kind still; the one that rules answers for the crisis
     expect(reasons('mass_migration', { rename: 'Merchants' })['The Quill Table']).toBe(guildsThreatened);
     // where people leave there are no newcomers

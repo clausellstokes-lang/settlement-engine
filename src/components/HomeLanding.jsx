@@ -119,7 +119,9 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           position: 'relative', zIndex: 1,
           display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
           textAlign: 'center',
-          paddingTop: `calc(${isMobile ? SP.xxl * 2 : 72}px + ${HEADER_H})`, paddingRight: `${isMobile ? SP.lg : 24}px`,
+          // A LOW WINDOW (a zoomed page is one): the room above the words, the title and the gaps under it give way with the
+          // window's height, so that "Scroll down" and its arrow stay clear of the footer's torn head. From 800 px up nothing moves.
+          paddingTop: `calc(${isMobile ? `${SP.xxl * 2}px` : 'clamp(8px, 23vh - 112px, 72px)'} + ${HEADER_H})`, paddingRight: `${isMobile ? SP.lg : 24}px`,
           paddingBottom: isMobile ? `calc(${SP.xxl}px + ${BOTTOM_NAV_H})` : '84px', paddingLeft: `${isMobile ? SP.lg : 24}px`,
         }}
       >
@@ -127,14 +129,14 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           {/* the site's notices, at the head of the hero, in the light ink (POP-UPS 6, unit (7); components/SiteNotices.jsx) */}
           <NoticeHead light />
           <h1 id="sf-hero-title" style={{
-            margin: `0 0 ${SP.xl}px`, fontFamily: serif_, fontSize: isMobile ? FS['34'] : FS['58'],
+            margin: isMobile ? `0 0 ${SP.xl}px` : `0 0 min(${SP.xl}px, 3vh)`, fontFamily: serif_, fontSize: isMobile ? FS['34'] : `min(${FS['58']}px, 9.5vh)`,
             fontWeight: 600, lineHeight: 1.12, color: PARCH, textWrap: 'balance',
             textShadow: '0 2px 12px rgba(0,0,0,0.55)',
           }}>
             {tl('hero.h1a')}
           </h1>
           <p style={{
-            margin: `0 0 ${SP.xl + SP.sm}px`, maxWidth: 640, fontFamily: serif_, fontStyle: 'italic',
+            margin: isMobile ? `0 0 ${SP.xl + SP.sm}px` : `0 0 min(${SP.xl + SP.sm}px, 4vh)`, maxWidth: 640, fontFamily: serif_, fontStyle: 'italic',
             fontSize: FS.xl, lineHeight: 1.6, color: 'rgba(251,245,230,0.88)',
             textShadow: '0 1px 6px rgba(0,0,0,0.5)',
           }}>

@@ -5,9 +5,10 @@
  *
  * Each entry of a section's page holds `history.state.compendiumUp`: how many entries behind it the front page stands; 0 where it
  * does not (a page opened by its address, or from elsewhere on the site). A link to a part of the page makes the browser's own
- * entry, which holds nothing: it is one further. @enforced-by e2e/compendium-wide.spec.js
+ * entry, which holds nothing: it is one further. The same link pressed again makes none (hooks/sameAddress.js). @enforced-by e2e/compendium-wide.spec.js
  */
 import { useCallback, useEffect, useRef } from 'react';
+import { keepSameAddress } from '../../hooks/sameAddress.js';
 
 const held = () => window.history.state?.compendiumUp;
 const hold = (up) => { try { window.history.replaceState({ ...window.history.state, compendiumUp: up }, ''); } catch { /* the browser's own limit */ } };
@@ -27,6 +28,7 @@ export function useFrontPageBehind(live) {
   useEffect(() => {
     if (!live) return undefined;
     read();
+    keepSameAddress();
     window.addEventListener('popstate', read);
     return () => window.removeEventListener('popstate', read);
   }, [live, read]);

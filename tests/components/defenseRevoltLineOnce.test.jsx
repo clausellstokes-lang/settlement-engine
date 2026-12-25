@@ -18,7 +18,7 @@ const REVOLT = Array.from({ length: 8 }, (_, i) => ({
   config: { settType: TIERS[i % TIERS.length], culture: CULTURES[i % CULTURES.length], stressTypes: ['slave_revolt'] },
 }));
 
-const REVOLT_LINE = 'Active armed conflict between revolt participants and security forces in contested districts.';
+const REVOLT_LINE = 'Rebels and the forces sent against them are fighting in the contested districts.';
 
 /** @param {string} hay @param {string} needle */
 const countOf = (hay, needle) => hay.split(needle).length - 1;

@@ -554,7 +554,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/facts/terrain.js',
   '/src/domain/facts/warState.js',
   '/src/domain/facts/water.js',
-  '/src/domain/institutions/institutionCategory.js', '/src/domain/institutions/processorMatch.js', // FIRST PAINT 1 (2026-12-14): processorMatch.js rides with institutionCategory.js (the note at this file's foot; both rows on the one line)
+  '/src/domain/institutions/institutionCategory.js', '/src/domain/institutions/processorMatch.js', '/src/domain/facts/passingHere.js', /* what passes through rides with the matching it reads */ // FIRST PAINT 1 (2026-12-14): processorMatch.js rides with institutionCategory.js (the note at this file's foot; both rows on the one line)
   '/src/domain/resolveCulture.js', '/src/domain/display/churchWordCultures.js', '/src/domain/display/churchLinesElsewhere.js', '/src/domain/display/institutionDisplayNameShown.js', // FIRST PAINT 2 (2026-12-14): the three ride with resolveCulture.js and factsOf.js, the modules they read (the note at this file's foot; the rows on the one line)
   '/src/domain/roles/roleClass.js',
   '/src/domain/worldPulse/warFrontReads.js',
@@ -1177,8 +1177,8 @@ export default defineConfig({
           // depending on Rollup's grouping the closure counted ~+200 B (stub) or
           // ~+30 kB (whole closure). Pin the two modules into their own small
           // lazy chunk instead. This is safe by construction:
-          //   • The eager save/import modules (lib/saves.js, lib/accountImport.js)
-          //     DYNAMIC-import normalizeSettlement (memoized loaders), so no eager
+          //   • The eager save module (lib/saves.js)
+          //     DYNAMIC-imports normalizeSettlement (a memoized loader), so no eager
           //     chunk statically edges into this one.
           //   • assembleSettlement reaches it from the lazy `engine` chunk
           //     (engine → settlement-normalize is lazy → lazy).

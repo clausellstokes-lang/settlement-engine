@@ -65,12 +65,15 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-hamlet-27's Guard lit stands "about as strong as" the hall, so no relation line names it the decider;
   // the lowest r2r-hamlet whose governing note carries the claim and whose relation line names the Guard as the decider is
   // hamlet-128 (of 200; 143 and 167 print the line with no claim on the note)
-  ['r2r-hamlet-128', 'Holds the title; the decisions that matter are made by Military.', 'The Free Elder Council keeps the title; the Military makes the decisions that matter.'], // NAMES-1 (CN1): the article
+  ['r2r-hamlet-128', 'Holds the title; the decisions that matter are made by Military.', 'The Free Elder Council keeps the title, but the Military decides.'], // NAMES-1 (CN1): the article
   // PP9
-  ['r2r-hamlet-26', 'Sells ore by the cart; hires workers by the week.', 'Sells ore by the cart, from what the workings still give; hires workers by the week.'],
+  ['r2r-hamlet-26', 'Sells ore by the cart; hires workers by the week.', 'Sells ore by the cart, from what the workings still give, and hires by the week.'],
   ['r2r-hamlet-32', 'Has been sending miners into a gallery they know is unsafe, because the ore there is the richest', 'Has sent miners into a gallery they knew was unsafe, because the ore there was the richest'],
   // PP10: the siege twin (C3525's town); the occupier's own line (C28193's town; a thorp's "gap is narrow")
-  ['bar0-city-under_siege+famine-rand-34', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.', 'The toll post has stood idle since the road closed, and two sets of men each claim the right to collect when it opens.'],
+  // RE-PICKED 2026-12-25 (the owner's word: a conflict stems from people at odds, the higher ranked first; the pairs of powers that become a conflict are
+  // chosen by their people's places, and a conflict's hook moves with its pair): the lowest seed of the same family that holds the row's own rule:
+  // bar0-city-under_siege+famine-rand-34 -> rand-68, and below r2r-city-288 -> r2r-city-5
+  ['bar0-city-under_siege+famine-rand-68', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.', 'The toll post has stood idle since the road closed, and two sets of men each claim the right to collect when it opens.'],
   ['bar0-town-occupied-rand-3', 'so they get their way through petitions and procedure instead.', 'It does not bargain for its way: the Merchant Council carries out what it decides, whatever its numbers.'], // NAMES-1 (CN1): the article
   ['r2r-thorp-27', 'The gap between them and the governing council is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions.', 'It does not bargain for its way: the Household Council carries out what it decides, whatever its numbers.'], // NAMES-1 (CN1): the article
 ]);
@@ -81,7 +84,7 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-thorp-25's governing note lit carries no claim; the lowest r2r-thorp whose note carries it, with the
   // People's Council the decider and no relation row of the pair, is thorp-264 (alone of 0..799)
   ['r2r-village-26', "Holds the title; the decisions that matter are made by the People's Council."], // no relation row of the pair: the note stays its home
-  ['r2r-city-288', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.'], // no siege
+  ['r2r-city-5', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.'], // no siege
   ['r2r-hamlet-3', 'so they get their way through petitions and procedure instead.'], // the Guard, no occupier: the ladder's line stands
 ]);
 

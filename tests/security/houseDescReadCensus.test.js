@@ -40,7 +40,9 @@ const CENSUS = Object.freeze({
   'src/components/new/tabs/DefenseTab.jsx BARE': { count: 2, why: 'the same row: the gate on the copy\'s own line' },
   'src/domain/display/printRecord.js institutionDescShown': { count: 2, why: 'the whole-document record (the PDF, the owner\'s search) re-answers stored lines; the PDF has no players\' version' },
   'src/pdf/lib/viewModelBodySlices.js BARE': { count: 1, why: 'the PDF, the owner\'s document, which has no players\' version' },
-  'src/components/compendium/CatalogTabs.jsx BARE': { count: 2, why: 'the compendium prints the catalogue\'s entries, not a settlement\'s house; it has no share' },
+  'src/components/compendium/CatalogTabs.jsx BARE': { count: 1, why: 'the compendium prints the catalogue\'s entries, not a settlement\'s house; it has no share' },
+  // the same reading, moved out of CatalogTabs.jsx so that the site's search reads the line its row prints (SITE SEARCH, 2026-12-25); the total stands
+  'src/components/compendium/institutionSearchEntries.js BARE': { count: 1, why: 'the compendium\'s own line of a catalogue entry, not a settlement\'s house; it has no share' },
   'src/components/settlement/CatalogPicker.jsx BARE': { count: 1, why: 'the catalogue picker\'s search filter, before a settlement exists; it prints nothing of a house' },
   // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11), authorised by the eighteenth chair's E-21 ──
   'src/components/new/tabs/institutionsView.js institutionDescription': { count: 1, why: 'the live Institutions tab\'s own view, which builds each house of the roll by the tab\'s wrapper of the shared reader, handed in by the tab, with the page\'s audience (the row `InstitutionsTab.jsx institutionDescription`)' },

@@ -24,10 +24,8 @@
  *   WORD       the word "seed" set against a hole on the segment surface
  *              (`seed {String(x)}`), whatever the value is called.
  *
- * The files a person downloads are the other place a seed could be "shown": the two
- * export writers are held by their own executed arm, tests/lib/exportCarriesNoSeed.test.js
- * (point 129, unit 2), because a writer that spreads a whole row cannot be read
- * statically.
+ * The files a person downloads were the other place a seed could be "shown"; the two
+ * writers that spread a whole row went with the account's file (2026-12-25).
  *
  * WHAT THIS CANNOT CATCH, said plainly: a seed reached through an alias with no seed
  * in its name (`const x = s._seed; … {x}`), a seed composed in a non-component module

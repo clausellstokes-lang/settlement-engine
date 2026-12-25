@@ -8,16 +8,15 @@
  * A POWER ITS MAKER RENAMED is of its kind still, and the writers know a kind by the forge's name: the cards are laid under the forge's
  * names and take the maker's by the renaming's own rule (makersNames.js), so a renaming moves nothing on a card but the name.
  *
- * A CLAIM STAYS WITH ITS WORD: a step works the powers anew on figures that may dip on the way; where a power's word of strength, the seat and
- * the crises are at the end what they were before, a claim of its ladder that the step let fall is on the card again, if it is still so.
+ * A CLAIM STAYS WITH ITS WORD: a step works the powers anew on figures that may dip on the way; where a power's word of strength, the seat,
+ * the crises and the place itself (its size, road, land and resources) are at the end what they were before, a claim of its ladder that the step let fall is on the card again, if it is still so.
  *
  * Under the grid's law alone, where the marked row is a power. A description its maker wrote stays, and so does every card where the step
- * moved no power, no word of strength, no seat and nothing the lines rest on (ownLines.js :: standsHere). Pure and draw-free; the same record where nothing moves.
+ * moved no power, no word of strength, no seat and nothing a card rests on (cardsToday.js :: groundsOf). Pure and draw-free; the same record where nothing moves.
  * @enforced-by tests/domain/townEdit/powerCards.test.js
  */
-import { cardStays, cardsToday, ownLineOf } from '../../generators/power/cardsToday.js';
+import { cardStays, cardsToday, groundsOf, ownLineOf } from '../../generators/power/cardsToday.js';
 import { opensWithClaim } from '../../generators/power/claimStanding.js';
-import { standsHere } from '../../generators/power/ownLines.js';
 import { activeCrisisTypes } from '../facts/crisisKind.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { powerOfRow } from '../seat/majorPowers.js';
@@ -32,7 +31,7 @@ const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x
 const nameIn = (/** @type {Rec} */ row) => String(row.faction || row.name || '').trim();
 const rowsOf = (/** @type {Rec} */ s) => list(s?.powerStructure?.factions);
 /** What the cards are read from. @param {Rec} s */
-const readsOf = (s) => JSON.stringify([rowsOf(s).map((f) => [nameIn(f), f.power, f.powerLabel, f.isGoverning === true, f.desc]), s?.powerStructure?.seat?.kind, s?.powerStructure?.seat?.way, s?.powerStructure?.publicLegitimacy?.score, s?.powerStructure?.criminalCaptureState, s && standsHere(s)]);
+const readsOf = (s) => JSON.stringify([rowsOf(s).map((f) => [nameIn(f), f.power, f.powerLabel, f.isGoverning === true, f.desc]), groundsOf(s)]);
 
 /** Every power's card today, under the maker's names. @param {Rec} s @param {Rec[]} rows its powers @returns {Rec[]} */
 function cardsUnderTheirNames(s, rows) {
@@ -47,11 +46,13 @@ function cardsUnderTheirNames(s, rows) {
 
 /** The claims that speak of houses no reader of a card asks after (warehouses, a port's houses, those of magic): where a step let one fall, it stays so. @param {Rec} row */
 const speaksOfHouses = (row) => powerOfRow(row) === 'mages' || ['International merchant houses', 'Maritime traders'].some((opening) => row.desc.startsWith(opening)) || row.desc.includes('warehousing');
+/** The place itself: its size, its road, its land and what the land gives. A claim can rest on any of them. @param {Rec} s */
+const placeOf = (s) => [s.tier, ...['tradeRouteAccess', 'tradeRoute', 'terrainType', 'terrainOverride', 'nearbyResources', 'nearbyResourcesDepleted'].map((key) => s.config?.[key] ?? null)];
 /** The powers after a step, each with the claim it had before where its word stands as it did (see the head). @param {Rec} before @param {Rec} after @returns {Rec[]} */
 function withClaimsKept(before, after) {
   const same = (/** @type {(s: Rec) => unknown} */ read) => JSON.stringify(read(before) ?? null) === JSON.stringify(read(after) ?? null);
   const rows = rowsOf(after);
-  if (!before?.powerStructure || !same((s) => s.powerStructure.seat?.kind) || !same((s) => [...activeCrisisTypes(s)].sort())) return rows;
+  if (!before?.powerStructure || !same((s) => s.powerStructure.seat?.kind) || !same((s) => [...activeCrisisTypes(s)].sort()) || !same(placeOf)) return rows;
   const then = new Map(rowsOf(before).map((row) => [nameIn(row), row]));
   return rows.map((row) => {
     const old = then.get(nameIn(row));

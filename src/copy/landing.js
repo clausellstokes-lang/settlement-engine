@@ -74,7 +74,7 @@ export const landing = {
     // 2026-10-31 derives a quarrel again, voice.receipts.conflict, which §02 names.
     // Re-grounded 2026-11-04 at the rung-1 landing: the travellers' inn gave way to a blacksmith
     // lifted by the nearby resources and terrain. An OWNER VETO POINT.)
-    body:  'The rest follows from the place: where the road runs, who holds power, what was cut down and never grew back.',
+    body:  'The rest follows from the place: its road, who holds power there and how much timber is left.',
     // ⛔ THE SECTION-LEVEL ASK IS GONE (owner, 2026-09-19, taking the draft's
     // recommendation): ONE ask at the top and ONE at the end. `cta` ("Forge a
     // settlement") is DELETED rather than left unrendered — an unused copy key
@@ -194,7 +194,7 @@ export const landing = {
     // "let the world RUN" describes a machine starting; "let the world HAPPEN TO
     // IT" keeps Cnocby the subject, which is what the card beside it now shows.
     h2:    'Then let the world happen to it.',
-    body1: 'It keeps a chronicle. Advance time and it answers.',
+    body1: 'Advance time, and its Chronicle says what changed.',
     // ⚑ FIXTURE-GROUNDED, EVENT BY EVENT. Every beat in this sentence is one row
     // of realm.advance — the same six records the card beside it renders, in the
     // same order, at the same weeks (4 the faiths' split over · 5 war footing · 9 capture
@@ -244,7 +244,7 @@ export const landing = {
     // the 09-18 walk found four of. The slot carries the SEASON instead, derived
     // from the fixture (realm.advance[].season, via the advance report's own
     // tickCalendarLabel) — a fact, so it needs no copy key at all.
-    derivedLine:   'Every change carries its cause.',
+    derivedLine:   'Each entry gives the reason.',
     clockLabel: 'Realm clock',
     clockValue: 'Week {week}, year 1',
     chronicleTitle: 'The Chronicle',
@@ -292,7 +292,7 @@ export const landing = {
   // ── 06 · Set out (closer) ────────────────────────────────────────────────────
   closer: {
     waypoint: 'Set out',
-    h2:       'The world holds together. Yours can too.',
+    h2:       'Make one of your own.',
     // ⚑ The closer is the one place the page may say what it just did. The week
     // count is fixture.weeks; "before the kettle boils" is the best line in the
     // old closer and is kept whole.

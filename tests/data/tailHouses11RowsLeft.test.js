@@ -17,6 +17,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { DESC_LATE_SIBLINGS } from '../../src/data/institutionDescVariants.js';
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
@@ -45,10 +46,6 @@ const RED = [
   ['r2r-village-124', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
   ['r2r-town-34', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
   ['r2s-famine-town-1', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
-  ['r2r-town-849', CH, 'by the main roads', 'entering and leaving by road.'],
-  ['r2r-city-48', CH, 'by the main roads', 'entering and leaving by road.'],
-  ['r2r-metropolis-54', CH, 'by the main roads', 'entering and leaving by road.'],
-  ['r2r-metropolis-44', CH, 'along the main roads', 'passing along the road.'],
 ];
 
 /** [seed, house, the words its text still names]: a road town keeps its main roads; green before and after. */
@@ -70,6 +67,21 @@ describe("TAIL-HOUSES-5 batch 11: the Hunter's lodge's hedge and the customs hou
       expectAbsentWithAnchor(String(text), old, now, `${seed} ${house}: the old words out, the cure's words in the same slot`);
     }), 'no hunting party or main road the record denies');
   }, 600_000);
+
+  // SET TO THE NEW TRUTH 2026-12-25 (it stood so before the pass over every sentence): no birth holds a customs house where no road comes, so the
+  // cure is read in the table that holds it, and the four towns it was read in are shown to hold no such house
+  test('no customs house stands where no road comes; the cure waits in its table', () => {
+    expectNoSeedFailures(collectSeedFailures(['r2r-town-849', 'r2r-city-48', 'r2r-metropolis-54', 'r2r-metropolis-44'], (seed) => {
+      const t = bornCensus(seed);
+      expect(t.config.tradeRouteAccess, `${seed}: no road comes`).toBe('isolated');
+      expect(t.institutions.length, `${seed}: its houses stand`).toBeGreaterThan(5);
+      expect(textOf(t, CH), `${seed}: no customs house`).toBeUndefined();
+    }), 'no road, no customs house');
+    const cures = Object.entries(DESC_LATE_SIBLINGS).filter(([text]) => /^(?:Levies duties|Duties are taken here).+ the main roads/.test(text)).flatMap(([text, rows]) => rows.filter((/** @type {any} */ r) => r.twinOf === text).map((/** @type {any} */ r) => r.text));
+    expect(cures.length).toBe(2);
+    for (const words of ['entering and leaving by road.', 'passing along the road.']) expect(cures.join('\n')).toContain(words);
+    expect(cures.join('\n')).not.toContain('main road'); // anchored: both cures are shown on the line above
+  }, 300_000);
 
   test('KEEP: a road town keeps its main roads', () => {
     expectNoSeedFailures(collectSeedFailures(KEEP.map((r) => r.join('|')), (key) => {

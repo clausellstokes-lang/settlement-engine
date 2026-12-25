@@ -1,6 +1,10 @@
 /**
  * power/conflicts.js — the standing quarrels between power factions, grounded in
- * the rival and enemy ties that cross them, plus the per-conflict plot-hook builder.
+ * the people at odds across them, plus the per-conflict plot-hook builder.
+ *
+ * HOW MANY: as ever, from the rival and enemy ties that cross two powers. WHICH PAIRS OF POWERS (the owner's word of 2026-12-25: a
+ * conflict stems from people at odds, the higher ranked first): every pair of powers with people at odds, as
+ * domain/people/pointPeople.js reads them, the best places at odds first. HOW GRAVE: by the places of the two at odds.
  */
 import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { getInstFlags, getStressFlags, pick, randInt } from '../helpers.js';
@@ -46,14 +50,14 @@ export const buildConflictPlotHooks = (factionA, factionB, conflict, instFlags, 
     );
   if (stressFlags.stateCrime)
     flagHooks.push(
-      "One power has been using official authority to harass the other's members. The harassment is technically legal."
+      "One power has been using official authority to harass the other's members. It is careful to stay within the law."
     );
   // The offer has two wordings, the same thought, so one sentence does not stand in every
   // place where crime runs deep: the quarrel's hash chooses, without a roll.
   if (instFlags.criminalEffective > 55)
     flagHooks.push(
       (seedHash >>> 16) % 2 === 0
-        ? 'Someone is offering to resolve the conflict "permanently" for a price. Both powers have received the offer. Neither has refused yet.'
+        ? 'Someone is offering to resolve the conflict "permanently" for a price. Both powers have had the offer, and neither has turned it down.'
         : 'Each side has been told, in secret, that the other can be made to go away for good. The price is the same for both.'
     );
   const own = Array.isArray(conflict?.hooks) ? conflict.hooks : [];
@@ -149,11 +153,76 @@ const crossFactionRivalPairs = (powers, relationships, npcs, relations = []) => 
     || rank.get(p.factionB) - rank.get(q.factionB));
 };
 
+/**
+ * THE PLACES A CONFLICT IS CHOSEN BY: the people's places laid by the one sum (people/standing.js :: layPlaces) on a copy of the
+ * record that holds no conflict, so that a birth, a remaking of the people and a later working of the settlement choose by one rule,
+ * and the circle (the final places read the conflicts) is cut. The record and its people are not written. Draw-free.
+ * @param {Record<string, any> | null | undefined} settlement @param {ReadonlyArray<Record<string, any>> | null | undefined} people @param {ReadonlyArray<Record<string, any>> | null | undefined} ties
+ * @returns {Array<Record<string, any>>} copies of the people, each with their place in their powers
+ */
+export function placesForChoice(settlement, people, ties) {
+  const copies = (Array.isArray(people) ? people : []).filter((card) => card && typeof card === 'object').map((card) => ({ ...card }));
+  const powerStructure = settlement?.powerStructure ? { ...settlement.powerStructure, conflicts: [] } : settlement?.powerStructure;
+  layPlaces({ ...settlement, conflicts: [], powerStructure }, copies, Array.isArray(ties) ? ties : []);
+  return copies;
+}
+
+/**
+ * WHICH PAIRS OF POWERS FILL THE PLACES, in order: every pair of powers with people at odds (enemies, rivals or a tense tie, one person
+ * a side: domain/people/pointPeople.js :: pairsAtOdds), first by the best places at odds (the worse place of the two, then the two
+ * together), then in the order the pairs were always taken in (the printed relation, the count of rival and enemy ties, the roster).
+ * After them, so that the count stands as it was decided, a pair that a rival or enemy tie crosses by its people's homes while no two
+ * of them stand on opposite sides. Pure: no draw.
+ * @param {Array<{ name: string }>} powers in roster order @param {ReadonlyArray<Record<string, any>>} relationships
+ * @param {ReadonlyArray<Record<string, any>>} placed the people with the places the choice is made by
+ * @param {Array<{ factionA: { name: string }, factionB: { name: string }, ties: number }>} rivalPairs the pairs as they were always taken, in their order
+ * @returns {Array<{ factionA: { name: string }, factionB: { name: string }, ties: number, best: import('../../domain/people/pointPeople.js').PairAtOdds | null, count: number }>}
+ */
+const pairsToFill = (powers, relationships, placed, rivalPairs) => {
+  const keyOf = (/** @type {{ name: string }} */ a, /** @type {{ name: string }} */ b) => `${a.name}\u0000${b.name}`;
+  const always = new Map(rivalPairs.map((pair, at) => [keyOf(pair.factionA, pair.factionB), { pair, at }]));
+  const atOdds = [];
+  for (let i = 0; i < powers.length; i += 1) {
+    for (let j = i + 1; j < powers.length; j += 1) {
+      const pairs = pairsAtOdds(placed, relationships, powers[i].name, powers[j].name);
+      if (!pairs.length) continue;
+      const stood = always.get(keyOf(powers[i], powers[j]));
+      atOdds.push({ factionA: powers[i], factionB: powers[j], ties: stood?.pair.ties ?? 0, best: pairs[0], count: pairs.length, at: stood ? stood.at : rivalPairs.length + atOdds.length });
+    }
+  }
+  const worse = (/** @type {{ best: { ranks: number[] } }} */ p) => Math.max(...p.best.ranks);
+  const both = (/** @type {{ best: { ranks: number[] } }} */ p) => p.best.ranks[0] + p.best.ranks[1];
+  atOdds.sort((p, q) => (worse(p) - worse(q)) || (both(p) - both(q)) || (p.at - q.at));
+  const taken = new Set(atOdds.map((p) => keyOf(p.factionA, p.factionB)));
+  return [
+    ...atOdds.map(({ at: _at, ...pair }) => pair),
+    ...rivalPairs.filter((pair) => !taken.has(keyOf(pair.factionA, pair.factionB))).map((pair) => ({ ...pair, best: null, count: 0 })),
+  ];
+};
+
+/** The steps of a conflict's gravity, the lightest first. */
+const GRAVITY = Object.freeze(['low', 'moderate', 'high']);
+
+/**
+ * HOW GRAVE A CONFLICT IS, laid when it is made: high where the two at odds lead their powers; moderate where both are among the first
+ * three of theirs; low where a minor figure stands on a side; one step up where the two are enemies or more than one pair stands at
+ * odds, never above high. A pair of powers that no two people stand at odds across by their places keeps the old reading (high for more
+ * than one rival or enemy tie). It then stays as it was laid: whoever steps in inherits the quarrel as it stands.
+ * @param {{ ties: number, best: import('../../domain/people/pointPeople.js').PairAtOdds | null, count: number }} pair @returns {string}
+ */
+export const gravityOf = ({ ties, best, count }) => {
+  if (!best) return ties > 1 ? 'high' : 'moderate';
+  const worse = Math.max(...best.ranks);
+  const step = worse === 1 ? 2 : worse < MINOR_PLACE ? 1 : 0;
+  return GRAVITY[Math.min(GRAVITY.length - 1, step + (best.standing === 'enemies' || count > 1 ? 1 : 0))];
+};
+
 // generateConflicts — the standing quarrels between POWERS (GS-2, ODQ §934.101).
-// A conflict is two powers a rival or enemy tie crosses; its intensity is the count of
-// those ties. A town where no such tie crosses two powers has no conflict row, honestly: the
-// old pairing put adjacent tie-components against each other with no rivalry at all four times
-// in ten. Draws (on the caller's stream): the count, then one issue pick per conflict.
+// HOW MANY: from the pairs of powers a rival or enemy tie crosses, as ever; a town where no such tie crosses two powers
+// has no conflict row, honestly: the old pairing put adjacent tie-components against each other with no rivalry at all
+// four times in ten. WHICH PAIRS: the pairs of powers with people at odds, the best places first (pairsToFill); HOW GRAVE:
+// by those places (gravityOf). Draws (on the caller's stream): the count, then one issue pick per conflict.
+//   placed: the people with the places the choice is made by (placesForChoice); without it, the places the people hold.
 //   powers (powerStructure.factions rows), relationships, config, institutions, npcs (the cast:
 //   each person's home power is read from its memberships — PEOPLE-3 HOOKS, never the grouping)
 /** @param {any} c @returns {string|null} the quarrel's pair, unordered */
@@ -253,12 +322,13 @@ export const quarrelSentence = (named, factionA, factionB, chosen, intensity) =>
   return `${powerNameWithArticle(factionA.name, true)} and ${powerNameWithArticle(factionB.name)} are in ${intensity} conflict over ${chosen.issue.toLowerCase()}. The stakes are ${chosen.stakes.toLowerCase()}.${touched ? ` It reaches ${powerNameWithArticle(touched.name)} too, who are not a party to it.` : ''}`;
 };
 
-export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null, seat = null, relations = []) => { // seat: the grid's law, `powerStructure.seat`: whose seat it is and whether a body rules, which a power's own name does not say
+export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null, seat = null, relations = [], placed = null) => { // seat: the grid's law, `powerStructure.seat`: whose seat it is and whether a body rules, which a power's own name does not say
   // BAR4-SAFETY (SF1 b): the defence profile, for the guard's pay
   const named = quarrelPowersOf(powers, seat);
   if (named.length < 2) return [];
   const rivalPairs = crossFactionRivalPairs(named, relationships, npcs, relations);
   if (!rivalPairs.length) return [];
+  const chosenPairs = pairsToFill(named, relationships || [], placed || npcs || [], rivalPairs);
   const worldLaw = createGenerationWorldLaw(config, {
     tradeRoute: config.tradeRouteAccess,
     terrainType: config.terrainType,
@@ -277,7 +347,7 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
     facts = () => factsOf({ institutions, config, stress: stressTypes.map((type) => ({ type })), powerStructure: { factions: powers }, defenseProfile }),
     pay = guardPayOf({ institutions, defenseProfile }); // BAR4-SAFETY (F1, SF1 b): how the guard is paid, read off the same record
   for (let i = 0; i < conflictCount; i++) {
-    const { factionA, factionB, ties } = rivalPairs[i];
+    const { factionA, factionB } = chosenPairs[i];
     const { applicableTemplates, offered } = issuesOpenTo(factionA, factionB, { issueTemplates, stressFlags, worldLaw }),
       seedPairKey = `${getActiveRng()?.seed ?? ''}::${factionA.name}>${factionB.name}::conflict-issue`, // the draw's own key: the seed and the pair
       issueDraw = { facts, poolId: 'conflicts:ISSUES', surface: 'power', keepRefused: true },
@@ -295,7 +365,7 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
           .map(({ row }) => row)
           .find((row) => drawDeclared([row], { facts, key: seedPairKey, poolId: issueDraw.poolId, surface: issueDraw.surface, draw: () => row, drawKind: 'H' }).line === row)
           || null, /** @type {any} */ (null)) || picked,
-      intensity = ties > 1 ? 'high' : 'moderate';
+      intensity = gravityOf(chosenPairs[i]);
     takenCauses.add(chosen.id);
     conflicts.push({
       parties: [factionA.name, factionB.name],
@@ -310,4 +380,5 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
 };
 
 import { governmentMatchName } from '../../data/governmentNameAliases.js';
-import { homePlaceOf } from '../people/standing.js';
+import { homePlaceOf, layPlaces } from '../people/standing.js';
+import { MINOR_PLACE, pairsAtOdds } from '../../domain/people/pointPeople.js';

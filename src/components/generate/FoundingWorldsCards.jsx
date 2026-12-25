@@ -29,7 +29,6 @@ import { CARD } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import useSampleFork from '../../hooks/useSampleFork.js';
-import useSignInFirst from '../../hooks/useSignInFirst.js';
 import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
 
@@ -38,7 +37,6 @@ const SAMPLE_PLATE_IMAGE_H = 120;
 
 export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
   const { forkSample, busyId, refusal } = useSampleFork({ onNavigate });
-  const { signInFirst, openSignIn } = useSignInFirst();
 
   if (!SAMPLE_SETTLEMENTS.length) return null;
 
@@ -69,8 +67,8 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
                 {sample.tags.map((tag) => <li key={tag}>{tag}</li>)}
               </ul>
               <div className="sg-fw-foot">
-                <Button variant="secondary" size="sm" busy={busyId === sample.id} onClick={signInFirst(sample) ? openSignIn : forkSample(sample)}>
-                  {busyId === sample.id ? 'Opening…' : signInFirst(sample) ? `Sign in to visit ${sample.name}` : `Visit ${sample.name}`}
+                <Button variant="secondary" size="sm" busy={busyId === sample.id} onClick={forkSample(sample)}>
+                  {busyId === sample.id ? 'Opening…' : `Visit ${sample.name}`}
                 </Button>
               </div>
             </article>

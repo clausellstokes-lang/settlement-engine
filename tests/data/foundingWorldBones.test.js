@@ -84,23 +84,23 @@ const goodNames = (s, list) => (s.economicState?.[list] || []).map((/** @type {a
  */
 const PROMISES = {
   'sample-cnocby': {
-    teaser: 'A mountain village on a through road, where the good timber has been cut faster than it can grow back, and the farms, the common grazing and the mill keep the place.',
+    teaser: 'A mountain village on a through road. The good timber was cut faster than it could grow back, and the village lives by its farms, common grazing and mill.',
     tags: ['Mountain road', 'Exhausted timber', 'Farms and grazing'],
     promises: [
       { clause: 'a mountain village on a through road · tag Mountain road', holds: (s) => s.tier === 'village' && s.config.terrainType === 'mountain' && s.config.tradeRouteAccess === 'road' },
-      { clause: 'the good timber has been cut faster than it can grow back · tag Exhausted timber', holds: (s) => conditionOf(s, 'mountain_timber') === 'depleted' },
-      { clause: 'the farms, the common grazing and the mill keep the place · tag Farms and grazing', holds: (s) => hasInstitution(s, /^Farmland$/) && hasInstitution(s, /^Common grazing land$/) && hasInstitution(s, /^Mill$/) },
+      { clause: 'the good timber was cut faster than it could grow back · tag Exhausted timber', holds: (s) => conditionOf(s, 'mountain_timber') === 'depleted' },
+      { clause: 'the village lives by its farms, common grazing and mill · tag Farms and grazing', holds: (s) => hasInstitution(s, /^Farmland$/) && hasInstitution(s, /^Common grazing land$/) && hasInstitution(s, /^Mill$/) },
     ],
   },
   'sample-mossgate': {
-    teaser: 'A harbour town with docks and a harbour master, where the merchants and the church hold power and all the iron comes from elsewhere.',
+    teaser: 'The merchants and the church hold power in this harbour town. It has docks and a harbour master, and all its iron comes from elsewhere.',
     tags: ['Coastal trade', 'Merchants and church', 'Imported iron'],
     promises: [
       { clause: 'a harbour town · tag Coastal trade', holds: (s) => s.tier === 'town' && s.config.terrainType === 'coastal' && s.config.tradeRouteAccess === 'port' },
-      { clause: 'with docks and a harbour master', holds: (s) => hasInstitution(s, /^Docks\/port facilities$/) && hasInstitution(s, /^Harbour master's office$/) },
+      { clause: 'it has docks and a harbour master', holds: (s) => hasInstitution(s, /^Docks\/port facilities$/) && hasInstitution(s, /^Harbour master's office$/) },
       { clause: 'the merchants and the church hold power (both among the three strongest) · tag Merchants and church', holds: (s) => ['Merchants', 'Religion'].every((name) => strongest(s, 3).includes(name)) && hasInstitution(s, /^Parish churches/) },
       // RE-AIMED 2026-12-24 (the account of goods): a town whose smith smelts for himself buys the ore and no iron, and that is iron from elsewhere too.
-      { clause: 'all the iron comes from elsewhere (Iron or Iron ore among the imports, no deposit, no ore or iron among its own goods) · tag Imported iron', holds: (s) => goodNames(s, 'primaryImports').some((name) => /^Iron(?: ore)?$/.test(name)) && conditionOf(s, 'iron_deposits') == null && !goodNames(s, 'localProduction').some((name) => /\b(?:iron|ore)\b/i.test(name)) },
+      { clause: 'all its iron comes from elsewhere (Iron or Iron ore among the imports, no deposit, no ore or iron among its own goods) · tag Imported iron', holds: (s) => goodNames(s, 'primaryImports').some((name) => /^Iron(?: ore)?$/.test(name)) && conditionOf(s, 'iron_deposits') == null && !goodNames(s, 'localProduction').some((name) => /\b(?:iron|ore)\b/i.test(name)) },
     ],
   },
   'sample-blackcrag': {

@@ -211,7 +211,7 @@ export function goodsNotHad(T) {
 function goodsHad(T) {
   const res = T.tabs['Systems/Resources'] || [], eco = T.tabs['Systems/Economics'] || [];
   const after = (L, head) => { const i = L.indexOf(head); return i >= 0 ? (L[i + 1] || '') : ''; };
-  const lists = [after(res, 'Raw commodities'), after(eco, 'Produced locally')];
+  const lists = [after(res, 'Raw commodities:'), after(eco, 'Produced locally')];
   if (!T.crises.has('under_siege')) lists.push(after(eco, 'Imports'));
   const had = new Set();
   for (const l of lists) for (const item of l.split(' · ')) for (const k of goodOf(item)) had.add(k);
@@ -344,7 +344,7 @@ export function law8(T, town) {
       if (reach) push('8d.export', { tab: 'Systems/Economics', i: r.i, line: r.line, rowLines: r.rowLines }, { tab: reach.tab, i: reach.i, line: reach.text }, `the page says no export can reach a buyer under the siege; the service economy prints ${r.name} as an operating export`, { thing: r.name });
       else if (dropped) push('8d.export', { tab: 'Systems/Economics', i: r.i, line: r.line, rowLines: r.rowLines }, { tab: 'Systems/Economics', i: ex + 1, line: `Exports / ${exLine}` }, `under the siege the page's own export list leaves out ${label}; the service economy prints ${r.name} as an operating export`, { thing: r.name });
     }
-    const road = T.all.find((x) => /Since the siege closed the road|nothing comes in by road|Trade by road, gate and water has stopped|they let nobody through/.test(x.text));
+    const road = T.all.find((x) => /Since the siege closed the road|by road since the siege began|nothing comes in by road|Trade by road, gate and water has stopped|they let nobody through/.test(x.text));
     if (road) {
       const svc = T.tabs['Systems/Services'] || [];
       const catOf = (i) => { for (let k = i; k >= 0; k--) { const m = svc[k].match(/^(.+?) · \(\d+\)/); if (m) return m[1]; } return ''; };

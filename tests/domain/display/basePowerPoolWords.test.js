@@ -33,13 +33,13 @@ function factionVariants(/** @type {string} */ block, /** @type {string} */ pool
   return /** @type {any} */ (DOSSIER_STATE_PROSE_GENERAL)[block].pools[pool].filter((/** @type {any} */ v) => /\{faction\}/.test(v.text));
 }
 
-/** The template as a pattern: each faction slot its expected words, every other slot any words. */
+/** The template as a pattern: each faction slot its expected words (its capital form where it opens a sentence, the first or a later one), every other slot any words. */
 function templatePattern(/** @type {string} */ template, /** @type {Record<string, [string, string]>} */ forms) {
   const parts = template.split(/(\{\w+\})/).filter(Boolean);
   return new RegExp(parts.map((part, i) => {
     const slot = /^\{(\w+)\}$/.exec(part)?.[1];
     if (!slot) return esc(part.replace(/\.$/, ''));
-    if (forms[slot]) return esc(forms[slot][i === 0 ? 1 : 0]);
+    if (forms[slot]) return esc(forms[slot][i === 0 || /[.!?]\s+$/.test(parts[i - 1]) ? 1 : 0]);
     return '.+?';
   }).join(''));
 }

@@ -172,28 +172,25 @@ describe('useLibraryBulkSelect — canonize gates to active drafts', () => {
 describe('BulkActionBar — free tier hides the campaign actions', () => {
   const makeBulk = () => ({
     selectedIds: new Set(['a', 'b']),
-    exportError: '', deleteConfirm: false,
+    deleteConfirm: false,
     setDeleteConfirm: () => {}, clear: () => {},
     addToCampaignBulk: () => {}, canonizeBulk: () => {},
-    exportBulk: () => {}, confirmDelete: () => {},
+    confirmDelete: () => {},
   });
 
-  test('canManageCampaigns=false → no Add-to-campaign / Canonize, but Export + Delete + count', async () => {
+  test('canManageCampaigns=false → no Add-to-campaign / Canonize, but Delete + count', async () => {
     const BulkActionBar = (await import('../../src/components/settlements/BulkActionBar.jsx')).default;
     render(<BulkActionBar bulk={makeBulk()} campaigns={[]} canManageCampaigns={false} />);
     expect(screen.getByText('2 selected')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /add to campaign/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /canonize/i })).toBeNull();
     expect(screen.getByRole('button', { name: /delete/i })).toBeTruthy();
-    // RE-AIMED 2026-12-22 (RUN 2, the owner's word of 2026-12-18, "For now we can hide the purple buttons because that's for launch"; row 776):
-    // Export opens at launch and is not drawn before; with the launch controls shown it stands here, on the free plan as well
-    expect(screen.queryByRole('button', { name: /export/i })).toBeNull();
-    cleanup();
+    // RE-AIMED (the owner's word of 2026-12-25): the file of the chosen settlements is gone, with the launch controls shown as well.
     vi.stubEnv('VITE_LAUNCH_CONTROLS_SHOWN', 'true');
     try {
+      cleanup();
       render(<BulkActionBar bulk={makeBulk()} campaigns={[]} canManageCampaigns={false} />);
-      expect(screen.getByRole('button', { name: /export settlements/i })).toBeTruthy();
-      expect(screen.queryByRole('button', { name: /add to campaign/i })).toBeNull();
+      expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Delete', 'Done']);
     } finally { vi.unstubAllEnvs(); }
   });
 

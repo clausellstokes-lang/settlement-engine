@@ -7,7 +7,7 @@
 
 .tp-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 2.5rem; padding-top: 1.5rem; align-items: start; }
 /* (T3, STEP 5) with nothing picked the list takes the sheet's width, as the dossier's own lists do; a pick stands beside it */
-.tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr); }
+.tp-body:has(> .tp-pick:empty), .tp-body:not(:has(> .tp-pick)) { grid-template-columns: minmax(0, 1fr); }
 .tp-body > .tp-pick:empty { display: none; }
 /* THE ADDING PAGES' TWO PARTS (LISTS 1): the names to press, and the narrower column that explains, there from the start */
 .tp-body--names { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); gap: 2rem; }
@@ -27,6 +27,10 @@
 .tp-name { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); }
 /* THE NAMES OF AN ADDING PAGE (LISTS 1; the owner's words of 2026-12-22): presses in columns, each in the middle of its own */
 .tp-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr)); gap: 0.125rem 0.5rem; justify-items: center; align-items: center; }
+/* THREE at a desk, as they were, on a page that edits words (a tie's kinds, a conflict's), however wide its line is now: no extra columns (the owner's words of
+   2026-12-25) */
+.ek-page__body .tp-names { grid-template-columns: repeat(auto-fill, minmax(max(9.25rem, (100% - 1rem) / 3), 1fr)); }
+@container lkpage (40.01rem <= width < 46.25rem) { .ek-page__body .tp-names { grid-template-columns: repeat(auto-fill, minmax(max(9.25rem, (100% - 0.5rem) / 2), 1fr)); } } /* two on a tablet, as they were */
 /* the one line at their head: what the red ink means, only its own two words in it */
 /* (each rule names the page's part: the page's own `.lk-page p` and `.lk-page section` take the plain margins away) */
 .tp-body--names .tp-key { font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 1.25rem; }
@@ -96,6 +100,7 @@
 .tp-page[data-town-page='person'] .tp-list > .tp-class,
 .tp-page[data-town-page='new-person'] .tp-list > .tp-class,
 .tp-page[data-town-page='rumours'] .tp-list > .tp-class { margin: 0 0 1.75rem; }
+.tp-page[data-town-page] .tp-list > .tp-class:last-child { margin-bottom: 0; } /* the paper ends with the text (siteWash.css's foot); a stacked column stands above the list */
 
 /* THE MAKER'S OWN WORDS ((PT), the owner's word of about 17:39 UTC on 2026-12-19): ONE LINE per part, on paper with no box: the
    page's serif in the body ink, a hairline under it as a ruled line, the line growing with its words; focus darkens the rule */
@@ -133,7 +138,7 @@
    (the kit's `.lk-search`), its label printed above; the temporary text in the site's second ink at full strength. */
 .tp-find { margin-bottom: 1.25rem; }
 .tp-find__field { display: block; }
-.tp-find__input { display: block; width: 100%; max-width: 32rem; }
+.tp-find__input { display: block; width: 100%; }
 .tp-find__input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
 
 /* THE SLIDERS on the page of who a house backs (TOWN SECOND 5, unit 3; the chair's ruling of 14:57 UTC on 2026-12-20, point 5): the
@@ -141,7 +146,7 @@
    src/styles/createForms.css (`.sg .cr-slider`), which this page does not load: no new look. The columns are the chair's (16:19 UTC):
    11rem for a power's name, which still wraps where longer, the slider, 3rem for the share. */
 .tp-page .cr-slider { display: grid; grid-template-columns: 11rem 1fr 3rem; align-items: center; gap: var(--space-4); min-height: 32px; }
-.tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
+.tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-strong); }
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 
 /* each line of what follows is a sentence that may take two rows: a little room parts one from the next */
@@ -149,6 +154,10 @@
 /* THE NAMES FOUND WHILE ONE WRITES STAND OVER WHAT CHANGES (an NPC's page and a rumour's): room about them, so that no blot is cut where the column scrolls */
 .tp-pick > .ek-found > [role="listbox"] { padding-inline: 0.625rem; }
 
+/* THE COLUMN STANDS ONLY WHILE SOMETHING STANDS IN IT: until then the lines run the page's full length (the owner's words of 2026-12-25). A part that
+   speaks to a screen reader and is empty is nothing that stands there. "What changes" is drawn from the first moment on, so on these pages the
+   column is there from the start and no line breaks anew as a name is found. */
+.tp-body--names:not(:has(> .tp-pick > :not([aria-live]:empty))) { grid-template-columns: minmax(0, 1fr); gap: 0; }
 @container lkpage (max-width: 40rem) {
   .tp-page .tp-sheet > .tp-class { grid-template-columns: minmax(0, 1fr); padding: 0.5rem 0; }
 }

@@ -45,25 +45,33 @@ describe('the paper\'s recipe and the material law', () => {
   });
 });
 
-/* P5 (PAPER 2; the chair's order of 06:44 UTC on 2026-12-19): EVERY NARROW READING PAGE TAKES THE LONG FADE. At the desk the
-   reading sheet's sides are drawn over a band at least 200 px wider than its outline's own (about 90 to 100 px), so its
-   four strips of edge fade over that band, outward of where the words stand (the sheet's inner side does not move). The
-   browser's own floor on what is painted: e2e/paper-edge-straightness.spec.js. */
-describe('the long fade on the reading pages', () => {
+/* P5 (PAPER 2; the owner's order of 2026-12-19, "every paper ... seamlessly, not rushed"; every page since 2026-12-25): THE
+   LONG FADE. At the desk a page's sheet has its sides drawn over a band wider than its outline's own (about 90 to 100 px), by
+   the room the window leaves beside the paper and by 160 px at most, outward of where the words stand (the sheet's inner
+   side does not move). The browser's own floor on what is painted: e2e/paper-edge-straightness.spec.js. */
+describe('the long fade on every paper', () => {
   const wash = readFileSync(join(ROOT, 'src', 'styles', 'siteWash.css'), 'utf8');
-  const rule = /@media \(min-width: 601px\) \{\s*\.page-wash\[data-paper\]\[data-sheet="reading"\] main#main-content \.sg:not\(\.sg \.sg\)::before \{([^}]*)\}/.exec(wash);
-  it('the reading sheet at the desk widens both side bands by at least 200 px', () => {
-    expect(rule, 'the reading sheet\'s rule at the desk').not.toBeNull();
+  const PAPER = String.raw`\.page-wash\[data-paper\]:not\(\[data-sheet="dossier"\]\) main#main-content \.sg:not\(\.sg \.sg\)::before`;
+  // main draws the paper while a notice stands at a page's head (POP-UPS 6), so it takes the same bands (2026-12-25: there the short ones came back)
+  const UNDER_A_NOTICE = String.raw`\.page-wash\[data-paper\]:not\(\[data-sheet="dossier"\]\) main#main-content::before`;
+  const rule = new RegExp(`@media \\(min-width: 601px\\) \\{\\s*${UNDER_A_NOTICE},\\s*${PAPER} \\{([^}]*--paper-dl:[^}]*)\\}`).exec(wash);
+  it('at the desk both side bands take the room beside the paper, by 160 px at most', () => {
+    expect(rule, 'the paper\'s rule at the desk').not.toBeNull();
     for (const side of ['l', 'r']) {
-      const m = new RegExp(`--paper-d${side}: calc\\(var\\(--wash-d${side}\\) \\+ (\\d+)px\\)`).exec(rule[1]);
-      expect(m, `--paper-d${side}`).not.toBeNull();
-      expect(Number(m[1])).toBeGreaterThanOrEqual(200);
+      expect(rule[1]).toContain(`--paper-d${side}: calc(var(--wash-d${side}) + clamp(0px, (100vw - var(--frame-max)) / 2 - var(--wash-d${side}) - 24px, 160px));`);
     }
+    expect(/--paper-d[lr]:[^;]*%/.test(rule[1]), 'a percentage would read one length in the box and another in its mask').toBe(false);
   });
   it('the sheet, its inner side fixed, and the strips are all drawn on the wider bands', () => {
     expect(rule[1]).toContain('left: calc(50% - var(--core-half) - var(--paper-dl));');
     expect(rule[1]).toContain('width: calc(2 * var(--core-half) + var(--paper-dl) + var(--paper-dr));');
     expect(rule[1]).toMatch(/mask-size: 100% 100%, var\(--paper-dl\) var\(--paper-strip-len\), var\(--paper-dr\) var\(--paper-strip-len\)/);
     expect(rule[1]).toMatch(/mask-position: 0 0, left 0 top calc\(0px - var\(--paper-ol\)\), right 0 top calc\(0px - var\(--paper-or\)\)/);
+  });
+  it('no other rule of a page\'s sheet at the desk draws its sides over the short bands again', () => {
+    const later = wash.slice(wash.indexOf(rule[0]) + rule[0].length);
+    const sheets = [...later.matchAll(/([^{}]*main#main-content \.sg:not\(\.sg \.sg\)::before[^{}]*)\{([^}]*)\}/g)].filter((m) => /mask-size/.test(m[2]));
+    expect(sheets.length, 'presence control: the Forge\'s head is found').toBeGreaterThan(0);
+    for (const m of sheets) expect(m[2], m[1].trim()).not.toMatch(/mask-size:[^;]*var\(--wash-d[lr]\)/);
   });
 });

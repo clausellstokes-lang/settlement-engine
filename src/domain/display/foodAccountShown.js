@@ -35,10 +35,10 @@ const OVER_BOUNDS = Object.freeze({ little: 0.1, more: 0.3 });
 const BROUGHT_BANDS = GROWN_BANDS.map(([under, w]) => [under, w === 'about half' ? 'about half the rest' : `${w} of the rest`]);
 /** @param {number} pct @param {boolean} [famine] @param {unknown} [band] @returns {string} */
 const shortWords = (pct, famine = false, band = null) => (pct <= 0 ? 'Between them, nobody goes short.' : band === 'secure' ? (famine ? 'Between them, nearly every household is fed for now.' : 'Between them, nearly every household is fed, and a bad season would leave some of them short.')
-  : pct <= 5 ? (famine ? 'A few households still go short, and hunger is already here.' : 'A few households still go short, and a bad season would leave more of them hungry.')
+  : pct <= 5 ? (famine ? 'A few households still go short and are hungry.' : 'A few households still go short, and a bad season would leave more of them hungry.')
   : pct <= 15 ? (famine ? 'Some households still go short, and hunger is already here.' : 'Some households still go short, and a bad season would leave more of them hungry.')
   : pct <= 35 ? (famine ? 'Many households go short, and hunger is already here.' : 'Many households go short, and a bad season would bring real hunger.')
-  : 'Most households go short, and hunger is already here.');
+  : 'Most households go short, and people are hungry.');
 /** @param {unknown} s @returns {boolean} */
 function storesHeld(s) { const m = storesMonthsOf(s); return typeof m === 'number' && m >= 3; }
 /**

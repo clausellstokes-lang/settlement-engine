@@ -11,7 +11,7 @@ import { rumourEditsOf, EDIT_RUMOURS, OWN_RUMOUR_PREFIX, RUMOUR_WORDS_MAX, RUMOU
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
 import { curly } from '../../domain/display/townText.js';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import { ToldPart } from './WhatChanges.jsx';
 import { Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
@@ -264,7 +264,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={fresh ? heading : `${W.editing} ${heading.toLowerCase()}`} data-town-page="rumours">
       <div className="ek-page__top">
         {!fresh && stands && !blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
@@ -296,10 +296,10 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
               </>
             )}
           </div>
-          <aside className="tp-pick">
-            {hash.list}
-            <Told teller={teller} explain={explain} />
-            {stands && (
+          {stands && ( // a rumour that is not here changes nothing: no column stands beside that one line
+            <aside className="tp-pick">
+              {hash.list}
+              <Told teller={teller} explain={explain} />
               <div className="tp-follows" aria-live="polite">
                 <p className="tp-changes__head">{W.changes}</p>
                 {no && <p className="tp-line" role="status" data-town-refusal={no.code}>{refusalLine(no.code, townName, no.detail)}</p>}
@@ -308,8 +308,8 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
                 {told?.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-now={label} />)}
                 {told && <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>}
               </div>
-            )}
-          </aside>
+            </aside>
+          )}
         </div>
       )}
       {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}

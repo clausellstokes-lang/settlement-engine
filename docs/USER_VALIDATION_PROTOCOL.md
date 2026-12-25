@@ -99,13 +99,9 @@ Freeze and checksum:
 1. one generated settlement with a meaningful condition and inspectable cause;
 2. one realm containing at least 24 settlements, a deterministic lead-three
    attention oracle, one pending decision, one lapsed order, one quiet
-   settlement, and a 640-record history;
-3. one structured SettlementForge account export containing:
-   - a settlement that should be created;
-   - an exact provenance match already in the target campaign;
-   - an exact match attached exclusively to another campaign;
-   - relationships and chronicle data that the current importer must disclose
-     as visible but unapplied.
+   settlement, and a 640-record history.
+
+(A third, an account export to import, went on 2026-12-25 with the account's file.)
 
 The fixture must contain no customer content. Its checksum and expected
 attention/import oracle live beside the round receipt. A changed fixture starts
@@ -132,23 +128,14 @@ Ask the participant to:
    it;
 9. produce an artifact they would use to prepare the next session;
 10. return 3–7 days later, explain what changed while away, and continue the
-    campaign without a tour;
-11. import the supplied structured account export into the target campaign,
-    decide create/reuse/rehome/defer or skip for every settlement, explain what
-    will move or be created and what will remain unapplied, preview before
-    committing, and recover the reviewed plan after a page reopen by reuploading
-    the same export.
+    campaign without a tour.
+
+(Task 11, the import of an account export, went on 2026-12-25 with the account's file.)
 
 For task 7, run the Game Grade five-second orientation subtest with the same
 frozen active-save fixture and scoring language in
 `docs/GAME_GRADE_PROGRAM.md`. The timer starts when the settled view becomes
 visible, not while the page is loading.
-
-For task 11, the observer may simulate an interrupted browser response only in
-the designated recovery build. The participant must use the visible journal
-check/reupload path; the observer must not encourage a blind retry. The task
-does not imply support for prose, third-party formats, relationships, maps,
-chronicles, or version-history import.
 
 ## 7. Scoring
 
@@ -198,9 +185,6 @@ The build passes the uncoached comprehension round only when all are true:
   and no more than one interaction;
 - at least 8 of 10 or more returning participants complete task 10 without a
   renewed tour;
-- at least 9 of 12 correctly predict the create/reuse/exclusive-rehome and
-  unapplied-data boundaries in task 11 before commit, and at least 10 of 12
-  recover without a blind duplicate apply;
 - at least 9 of 12 produce an artifact they say they would use, and at least 6
   complete the timed preparation comparison;
 - every required keyboard, screen-reader, zoom/reflow, touch, iOS, and Android

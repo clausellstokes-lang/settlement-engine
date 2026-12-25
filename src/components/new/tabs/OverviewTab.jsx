@@ -332,7 +332,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             player or public view, so there the record's own summary and hook stay here. "Hook:" prints only over a hook
             (STYLE-RULINGS-2 B10(a)). The condition's direction and the pressure sentence close the block, each once. ── */}
       {stresses.length>0&&(
-        <section className="lk-block lk-overview-crisis">
+        <section id={READERS_CRISIS_PLACE} className="lk-block lk-overview-crisis">
           <DeviceRule variant="rubric" />
           <p className="lk-overview-crisis-line" data-testid="overview-crisis-pointer">
             <ClerksWord>{stresses.length > 1 ? 'Active crises' : 'Active crisis'}</ClerksWord>
@@ -374,9 +374,9 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             </Entry>
           ))}
           {/* worst first by the word this page prints, then A to Z by the first party */}
-          {conflictsWorstFirst(r.conflicts||[], (c)=>(c.intensity==='high'?0:1)).map((c,i)=>(
-            <Entry key={`c${i}`} name={conflictHead(c)} word={c.intensity==='high'?'High tension':'Moderate tension'}>
-              {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{writtenFor(c, 'issue') ?? thorpePrinted(c.issue)}</FieldWords></p>:null}
+          {conflictsWorstFirst(r.conflicts||[]).map((c,i)=>(
+            <Entry key={`c${i}`} name={conflictHead(c)} word={conflictWordOf(c)}>
+              {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{writtenFor(c, 'issue') ?? thorpePrinted(c.issue)}</FieldWords></p>:null}<PointPeopleLine settlement={r} conflict={c} reader={publicDossier||playerView} />
             </Entry>
           ))}
         </SectionFold>
@@ -458,6 +458,8 @@ import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/P
 import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import { crisesInOneSentence } from '../../../domain/summary/tonightSheet.js'; import { coherenceNotePrinted } from '../../../domain/display/coherenceNotePrinted.js'; import { crisisNamePrinted } from '../../../domain/display/crisisNamePrinted.js'; import { withStop, foodWordPrinted } from '../../../domain/display/townText.js'; import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
-import { orderByName } from '../../../design/organic/lookOrder.js'; import { conflictsWorstFirst } from './relationshipsView.js'; // LISTS 2, Part 4; at the end of the file, so no cited line moves
+import { orderByName } from '../../../design/organic/lookOrder.js'; import { conflictsWorstFirst, conflictWordOf } from './relationshipsView.js'; // LISTS 2, Part 4; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { READERS_CRISIS_PLACE } from '../../../domain/dossier/searchPlaces.js'; // where a reader's search opens this page at the crisis; at the end of the file, so no cited line moves
+import PointPeopleLine from './PointPeopleLine.jsx'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

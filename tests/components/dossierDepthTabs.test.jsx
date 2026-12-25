@@ -77,7 +77,7 @@ describe('FaithTab — the constitutional gate (free/anon see NO deity names)', 
     // THE non-negotiable guarantee: no latent deity / cult name reaches the DOM.
     expect(container.textContent).not.toContain(LATENT_NAME);
     expect(container.textContent).not.toContain('Whispering Ash');
-    expect(container.textContent).toMatch(/no single creed holds sway/i);
+    expect(container.textContent).toMatch(/They share no creed, and no god is named here/);
   });
 
   it('FREE + a latent-pantheon town also shows only the teaser (never the latent name)', () => {
@@ -105,8 +105,8 @@ describe('FaithTab — the constitutional gate (free/anon see NO deity names)', 
     const { container } = render(<FaithTab settlement={{ name: 'Quietford', config: {} }} />);
     expect(screen.queryByTestId('faith-section')).toBeNull();
     // LANE FAITH (2026-11-03): the line is read off the one faith reading; a town with
-    // nothing of a church keeps the quiet-observances line.
-    expect(screen.getByTestId('faith-line').textContent).toMatch(/quiet observances/);
+    // nothing of a church keeps the own-way line (the words of 2026-12-25).
+    expect(screen.getByTestId('faith-line').textContent).toMatch(/People here worship in their own way\. They share no creed/);
     expect(screen.queryByTestId('faith-desk-teaser')).toBeNull(); // anchored: the faith line above is on this page, printed once
     expect(screen.queryByTestId('faith-upsell')).toBeNull(); // anchored: the same teaser rendered its line above
     expect(container.textContent.length).toBeGreaterThan(0);
@@ -652,7 +652,7 @@ describe('MagicTab — 10-facet posture + magic-free dormancy', () => {
     expect(screen.getByTestId('magic-tab')).toBeTruthy();
     // Dormancy law: no fabricated envelope for a dead-magic world.
     expect(container.querySelectorAll('[data-facet]').length).toBe(0);
-    expect(container.textContent).toMatch(/There is no magic in this world\./);
+    expect(container.textContent).toMatch(/There is no magic here\./); // the settlement's own, never the world's (the owner, 2026-12-25)
   });
 
   it('surfaces the deity⇄magic-legality coupling when a MAJOR deity regulates', () => {

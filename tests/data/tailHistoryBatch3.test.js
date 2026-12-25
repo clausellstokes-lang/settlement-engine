@@ -35,23 +35,25 @@ const bornCensus = (/** @type {string} */ seed) => {
  * @type {Record<string, { past: RegExp, live: RegExp }>}
  */
 const WORDS = {
-  crime_wave: { past: /overwhelmed the authorities|vigilantes began to form|"Vigilantes"|The vigilantes have begun/, live: /Crime is rising faster than those in charge can answer it/ },
+  crime_wave: { past: /Vigilantes began to form bands|more crime than the authorities could stop|"Vigilantes"|The vigilantes have begun/, live: /Crime is rising faster than those in charge can answer it/ },
   resource_scarcity: { past: /became scarce, causing hoarding|Price regulators/, live: /A critical resource is running short/ },
   guild_conflict: { past: /Rival guilds fought|Established guilds|Upstart guilds|sabotaging both guilds/, live: /Guild and non-guild traders are fighting/ },
   legitimacy_crisis: { past: /was openly and widely questioned, and no one could agree/, live: /is openly and widely questioned, and no one can agree/ },
-  outside_debt: { past: /settlement owed a significant debt|was preparing to collect|profited and escaped/, live: /owes a heavy debt to an outside power/ },
-  external_threat: { past: /approaching danger divided the community/, live: /approaching danger divides the community/ },
+  outside_debt: { past: /settlement owed a heavy debt|was preparing to collect|profited and escaped/, live: /owes a heavy debt to an outside power/ },
+  external_threat: { past: /approaching danger set people arguing/, live: /There is news of approaching danger, and people disagree/ },
   leadership_vacuum: { past: /The last strong leader died or left|The departed leader left|Multiple weak claimants/, live: /No one holds a firm grip on the leadership/ },
-  succession_crisis: { past: /The ruler of the time was aging or ill|heirs jockeyed for position/, live: /Who will lead next is the quarrel of the day/ },
-  magical_controversy: { past: /regulation of magic divided the community/, live: /regulation of magic divides the community/ },
-  trade_dispute: { past: /soured into something that touched|Merchants tied to the old partner/, live: /is souring, and it touches every merchant/ },
-  population_friction: { past: /population fell into sustained/, live: /are locked in sustained, low-level conflict/ },
-  religious_tension: { past: /interpretations competed for influence/, live: /interpretations compete for influence/ },
-  infiltration_fear: { past: /caused suspicion and denunciations/, live: /are stirring suspicion and denunciations/ },
+  succession_crisis: { past: /The ruler of the time was ageing or ill|several people hoped to come next/, live: /People are arguing about who will lead next/ },
+  magical_controversy: { past: /People here were divided over the place of magic/, live: /There is a quarrel over the place of magic here/ },
+  trade_dispute: { past: /terms of trade turned bad|Merchants tied to the old partner/, live: /terms of trade is getting worse and costing everyone here money/ },
+  population_friction: { past: /old population fell into small quarrels/, live: /old population are always quarrelling over small things/ },
+  religious_tension: { past: /ways of keeping one, competed for influence/, live: /ways of keeping one, compete for influence/ },
+  infiltration_fear: { past: /There were rumours of enemy agents in the settlement/, live: /There are rumours of enemy agents in the settlement/ },
 };
 
 // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
 // each seed is the lowest of its family that holds the row's premise and prints its words. Moved: crime_wave r2r-metropolis-8 -> r2r-metropolis-0; resource_scarcity r2r-thorp-59 -> r2r-thorp-4; resource_scarcity r2r-metropolis-6 -> r2r-metropolis-8; guild_conflict r2r-town-0 -> r2r-town-2; guild_conflict r2s-religious_conversion-metropolis-3 -> r2s-religious_conversion-metropolis-6; outside_debt r2s-indebted-metropolis-1 -> r2s-indebted-metropolis-0; external_threat r2r-metropolis-1 -> r2r-metropolis-4; magical_controversy r2r-thorp-0 -> r2r-thorp-53; magical_controversy r2r-city-16 -> r2r-city-12; trade_dispute r2r-village-11 -> r2r-village-45; trade_dispute r2r-metropolis-13 -> r2r-metropolis-43; population_friction r2r-thorp-42 -> r2r-thorp-14; religious_tension r2r-city-24 -> r2r-city-0; infiltration_fear r2r-thorp-12 -> r2r-thorp-20; infiltration_fear r2s-under_siege-city-1 -> r2s-under_siege-city-31.
+// RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): each by the rule above, the lowest of its family: resource_scarcity r2r-thorp-4 -> 117
+// and r2r-metropolis-8 -> 23; in KEEP religious_tension r2r-hamlet-232 -> 188.
 /** [seed, type]: the smallest and the largest census town holding the type's tension with no event of it on the timeline */
 const UNANCHORED = [
   // 2026-12-22: today's settlements (the seat law 3 and the names re-dealt the draw): guild_conflict's two and
@@ -59,7 +61,7 @@ const UNANCHORED = [
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-thorp-16 lit holds no crime_wave;
   // the smallest census town (by size, then population) holding it unanchored, lit, is r2r-thorp-8. The largest is kept.
   ['r2r-thorp-8', 'crime_wave'], ['r2r-metropolis-0', 'crime_wave'],
-  ['r2r-thorp-4', 'resource_scarcity'], ['r2r-metropolis-8', 'resource_scarcity'],
+  ['r2r-thorp-117', 'resource_scarcity'], ['r2r-metropolis-23', 'resource_scarcity'],
   ['r2r-town-2', 'guild_conflict'], ['r2s-religious_conversion-metropolis-6', 'guild_conflict'],
   ['r2s-insurgency-thorp-2', 'legitimacy_crisis'], ['r2s-slave_revolt-metropolis-2', 'legitimacy_crisis'],
   ['r2s-indebted-thorp-2', 'outside_debt'], ['r2s-indebted-metropolis-0', 'outside_debt'],
@@ -77,7 +79,7 @@ const UNANCHORED = [
 // smallest census town holding it WITH its own event on the timeline, lit, is r2r-town-28.
 // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
 // each seed is the lowest of its family that holds the row's premise and prints its words. Moved: resource_scarcity r2r-thorp-57 -> r2r-thorp-46; guild_conflict r2r-town-28 -> r2r-town-73; outside_debt r2r-hamlet-23 -> r2r-hamlet-212; leadership_vacuum r2r-town-30 -> r2r-town-113; magical_controversy r2r-hamlet-1 -> r2r-hamlet-46; population_friction r2r-thorp-13 -> r2r-thorp-205; religious_tension r2r-hamlet-55 -> r2r-hamlet-232; infiltration_fear r2r-thorp-36 -> r2r-thorp-95.
-const KEEP = [['r2r-thorp-46', 'resource_scarcity'], ['r2r-town-73', 'guild_conflict'], ['r2r-hamlet-212', 'outside_debt'], ['r2r-thorp-16', 'external_threat'], ['r2r-town-113', 'leadership_vacuum'], ['r2r-village-9', 'succession_crisis'], ['r2r-hamlet-46', 'magical_controversy'], ['r2r-thorp-205', 'population_friction'], ['r2r-hamlet-232', 'religious_tension'], ['r2r-thorp-95', 'infiltration_fear']];
+const KEEP = [['r2r-thorp-46', 'resource_scarcity'], ['r2r-town-73', 'guild_conflict'], ['r2r-hamlet-212', 'outside_debt'], ['r2r-thorp-16', 'external_threat'], ['r2r-town-113', 'leadership_vacuum'], ['r2r-village-9', 'succession_crisis'], ['r2r-hamlet-46', 'magical_controversy'], ['r2r-thorp-205', 'population_friction'], ['r2r-hamlet-188', 'religious_tension'], ['r2r-thorp-95', 'infiltration_fear']];
 
 /** @param {any} town @param {string} type */
 const tensionOf = (town, type) => (town.history?.currentTensions || []).find((/** @type {any} */ t) => t.type === type);

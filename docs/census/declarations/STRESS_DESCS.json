@@ -21,7 +21,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.under_siege[0]",
-     "text": "The gates of {name} are closed. There are people on the walls. This is not the relaxed watch of a settlement going about its day. These are people watching the treeline. A face shows at the grille of the small side gate, sees your group, and is gone.",
+     "text": "The gates of {name} are closed. There are people on the walls. They are watching the treeline. A face shows at the grille of the small side gate, looks you over, and is gone.",
      "needs": [
       "gate",
       "walls"
@@ -35,7 +35,7 @@
     },
     {
      "lineId": "STRESS_DESCS.under_siege[1]",
-     "text": "{name}'s gates are shut and barred. The guards on them are professional about it, which makes it worse: nobody comes near without being challenged, and nothing is let through. Professional means they expect this to last.",
+     "text": "{name}'s gates are shut and barred. The guards challenge anyone who comes near and let nothing through, and they look as if they expect this to last.",
      "needs": [
       "gate"
      ],
@@ -50,7 +50,7 @@
     },
     {
      "lineId": "STRESS_DESCS.under_siege[2]",
-     "text": "From outside, {name} still seems itself: smoke from cookfires, a murmur from the square. It is the gate that gives it away: shut fast, the guards' faces set, their talk stopping dead when strangers come in sight.",
+     "text": "From outside, {name} still seems itself: smoke from cookfires, a murmur from the square. But the gate is shut fast, and the guards stop talking when strangers come in sight.",
      "needs": [
       "gate",
       "market",
@@ -67,7 +67,7 @@
     },
     {
      "lineId": "STRESS_DESCS.under_siege[3]",
-     "text": "The approach to {name} is quieter than it should be for a settlement this size. The outlying farms are empty. The road has not been maintained recently. The settlement itself is intact, but everything around it has been abandoned to the walls.",
+     "text": "The approach to {name} is quieter than it should be. The farms outside are empty and the road has not been mended lately. The settlement itself is intact, but everyone from around it has gone behind the walls.",
      "needs": [
       "walls"
      ],
@@ -80,7 +80,7 @@
     },
     {
      "lineId": "STRESS_DESCS.under_siege[4]",
-     "text": "The fields around {name} were harvested early and badly: stubble cut in haste, carts gone. Whatever the walls are waiting for, the granaries inside are already keeping its schedule.",
+     "text": "The fields around {name} were harvested early and in haste, and the carts are gone. Behind the walls, what is in the granaries is already being counted.",
      "needs": [
       "walls",
       "institution: granary"
@@ -94,7 +94,7 @@
     },
     {
      "lineId": "STRESS_DESCS.under_siege[5]",
-     "text": "A thrown stone sits half-buried a hundred paces short of {name}'s wall, left where it landed. Nobody has hauled it away. There are fresher things to attend to.",
+     "text": "A thrown stone sits half-buried a hundred paces short of {name}'s wall. Nobody has had time to haul it away.",
      "needs": [
       "walls"
      ],
@@ -120,7 +120,7 @@
     },
     {
      "lineId": "STRESS_DESCS.under_siege[7]",
-     "text": "There are campfires on the hill above {name}, and they are not {name}'s. The people inside keep their own fires low and their voices lower, and they count the strangers' fires every night.",
+     "text": "There are campfires on the hill above {name}, and they are not {name}'s. The people inside keep their own fires low and their voices down, and they count the strangers' fires every night.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -163,7 +163,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.famine[0]",
-     "text": "{name} looks prosperous in the merchant quarter: new paint, loaded carts, a market stall with produce. It is only when you walk further in that the other version of the settlement appears: shuttered houses, people sitting on doorsteps with no particular purpose.",
+     "text": "The merchant quarter of {name} looks prosperous, with new paint, loaded carts and produce on a market stall. When you walk further in, the houses are shuttered and people sit on their doorsteps with nothing to do.",
      "needs": [
       "market",
       "population: ≥ middling"
@@ -179,7 +179,7 @@
     },
     {
      "lineId": "STRESS_DESCS.famine[1]",
-     "text": "{name} is functional. The market is open, the streets are swept, the guards are at their posts. Something is wrong anyway. It takes a moment to identify: there are no children playing in the street.",
+     "text": "The market in {name} is open, the streets are swept and the guards are at their posts. It takes a moment to notice that no children are playing outside.",
      "needs": [
       "market"
      ],
@@ -194,7 +194,7 @@
     },
     {
      "lineId": "STRESS_DESCS.famine[2]",
-     "text": "The queue at the granary gate is the first thing you see in {name}. Not a market queue, not a water queue: the organized, patient, daily queue of people who are waiting to receive what they are owed and are not certain they will receive it.",
+     "text": "The first thing you see in {name} is a queue at the granary gate, and it is not a market queue. People wait there every day for what they are owed, and are not certain they will get it.",
      "needs": [
       "institution: granary"
      ],
@@ -209,7 +209,7 @@
     },
     {
      "lineId": "STRESS_DESCS.famine[3]",
-     "text": "{name} is orderly in the way that a settlement is orderly when order is being enforced. The streets are clear. The rationing markers are painted on the doors. A guard patrol passes and everyone steps aside.",
+     "text": "The streets of {name} are clear, and rationing markers are painted on the doors. A guard patrol passes and everyone steps aside.",
      "needs": [
       "tier: ≥ village"
      ],
@@ -224,7 +224,7 @@
     },
     {
      "lineId": "STRESS_DESCS.famine[4]",
-     "text": "The dogs of {name} are gone. It takes a while to notice and longer to stop noticing, and nobody in the settlement will discuss it with a stranger.",
+     "text": "There are no dogs in {name} any more, and nobody in the settlement will talk about it.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -237,7 +237,7 @@
     },
     {
      "lineId": "STRESS_DESCS.famine[5]",
-     "text": "Prices chalked outside {name}'s market gate have been rubbed out and rewritten so often the board has gone grey. The numbers on it now are polite fictions; the real trading happens in back rooms, in kind.",
+     "text": "The prices chalked outside {name}'s market gate have been rubbed out and rewritten so often that the board has gone grey. Nobody pays them. The real trading is done in back rooms, in kind.",
      "needs": [
       "market"
      ],
@@ -282,7 +282,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.occupied[0]",
-     "text": "The flags above {name}'s gatehouse are not the settlement's own. Two soldiers at the gate. Their uniform is not local. They look at your papers with the particular expression of people who have been told to look at papers.",
+     "text": "The flags above {name}'s gatehouse are not the settlement's own, and neither is the uniform of the two soldiers at the gate. They look at your papers because they have been told to look at papers.",
      "needs": [
       "gate"
      ],
@@ -297,7 +297,7 @@
     },
     {
      "lineId": "STRESS_DESCS.occupied[1]",
-     "text": "{name} looks normal from the approach. It is only at the gate that the nature of normal becomes apparent: the guard asks where you are from, writes it down, and asks how long you intend to stay. This is not the usual question.",
+     "text": "{name} looks normal until you reach the gate, where the guard asks where you are from, writes it down, and asks how long you intend to stay.",
      "needs": [
       "gate"
      ],
@@ -312,7 +312,7 @@
     },
     {
      "lineId": "STRESS_DESCS.occupied[2]",
-     "text": "The approach to {name} looks like any other settlement. There is graffiti on the wall near the gate that someone has attempted to scrub off. The symbol is still readable.",
+     "text": "Someone has tried to scrub a symbol off the wall near the gate of {name}, but it can still be read.",
      "needs": [
       "gate"
      ],
@@ -327,7 +327,7 @@
     },
     {
      "lineId": "STRESS_DESCS.occupied[3]",
-     "text": "{name} is going about its business. The market is open, the streets are orderly, the gates are attended by soldiers whose armour is not local. Everyone is doing what they are supposed to be doing, which is the point.",
+     "text": "The streets of {name} are orderly and the market is open. The soldiers at the gates wear armour that is not local, and everyone does what they are supposed to.",
      "needs": [
       "tier: ≥ village",
       "market",
@@ -344,7 +344,7 @@
     },
     {
      "lineId": "STRESS_DESCS.occupied[4]",
-     "text": "{name}'s notices are posted in two languages now, the local one second. The new lettering is neat, official, and on every door that matters, which is how you learn the occupation intends to stay.",
+     "text": "{name}'s notices are posted in two languages now, the local one second. The new lettering is neat and official and on every door that matters, because the occupation intends to stay.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -433,7 +433,7 @@
     },
     {
      "lineId": "STRESS_DESCS.politically_fractured[2]",
-     "text": "The road into {name} has been marked. Symbols painted on fence posts and milestone stones: the same symbol, repeated, belonging to one power or another. Someone has been doing this recently; the paint is fresh.",
+     "text": "The same symbol has been painted on fence posts and milestones along the road into {name}. It belongs to one power or another, and the paint is fresh.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -446,7 +446,7 @@
     },
     {
      "lineId": "STRESS_DESCS.politically_fractured[3]",
-     "text": "{name} is quieter than it should be. Not the quiet of a sleeping town or a working one: the particular quiet of a place where people have learned to be careful about what they say in earshot of strangers.",
+     "text": "{name} is quieter than it should be. People here have learned to be careful what they say when strangers can hear.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -459,7 +459,7 @@
     },
     {
      "lineId": "STRESS_DESCS.politically_fractured[4]",
-     "text": "Two tax collectors work {name}'s market: different sashes, different ledgers, studiously ignoring one another. Traders pay one, or the other, or both, according to calculations a visitor is not equipped to make.",
+     "text": "Two tax collectors work {name}'s market, in different sashes and with different ledgers, and ignore each other. Some traders pay one, some the other, some both, and it is hard to see why.",
      "needs": [
       "market"
      ],
@@ -472,7 +472,7 @@
     },
     {
      "lineId": "STRESS_DESCS.politically_fractured[5]",
-     "text": "The council hall of {name} is dark; the business of governing has moved to two different taverns at opposite ends of town. Which one you drink in has become a declaration.",
+     "text": "The council hall of {name} is dark; the business of governing has moved to two different taverns at opposite ends of town. People notice which one you drink in.",
      "needs": [
       "institution: tavern"
      ],
@@ -504,7 +504,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.indebted[0]",
-     "text": "{name} is in reasonable shape. The walls are standing, the market is functioning, the main street is paved. The paving needs repair. The wall has a section of new brick that doesn't quite match the old. The repairs that needed doing five years ago are still waiting.",
+     "text": "{name} is in reasonable shape. The walls are standing, though one section is new brick that doesn't match the old. The market is open and the main street is paved, but the paving needed repair five years ago and still does.",
      "needs": [
       "tier: ≥ village",
       "walls",
@@ -548,7 +548,7 @@
     },
     {
      "lineId": "STRESS_DESCS.indebted[3]",
-     "text": "The merchant district of {name} looks prosperous. The rest of the settlement, visible further in, looks like it has been waiting for the merchant district's prosperity to reach it for some years.",
+     "text": "The merchant district of {name} looks prosperous. The rest of the settlement, further in, has been waiting some years for its share.",
      "needs": [
       "market",
       "population: ≥ middling"
@@ -564,7 +564,7 @@
     },
     {
      "lineId": "STRESS_DESCS.indebted[4]",
-     "text": "The finest building in {name} is new, stone-built, and belongs to nobody local: a counting house, its brass plate polished daily by a clerk who arrived with the ledgers. It is what everything else in town is working to pay for.",
+     "text": "The finest building in {name} is a new stone counting house that belongs to nobody local. A clerk who arrived with the ledgers polishes its brass plate every day, and everything else in town is working to pay for it.",
      "needs": [
       "institution: bank"
      ],
@@ -579,7 +579,7 @@
     },
     {
      "lineId": "STRESS_DESCS.indebted[5]",
-     "text": "{name} holds a market day that has quietly become a collection day: the stalls pay their pitch fees to a factor before they sell a thing, and the factor's book has more names in it than the market has stalls.",
+     "text": "On market day in {name} the stalls pay their pitch fees to a factor before they sell a thing. The factor's book has more names in it than the market has stalls.",
      "needs": [
       "market"
      ],
@@ -592,7 +592,7 @@
     },
     {
      "lineId": "STRESS_DESCS.indebted[6]",
-     "text": "The best-kept street of {name} looks prosperous. The rest of the settlement, visible further in, looks like it has been waiting for that street's prosperity to reach it for some years.",
+     "text": "The best-kept street of {name} looks prosperous. The rest of the settlement, further in, has been waiting some years for its share.",
      "needs": [
       "population: ≥ middling"
      ],
@@ -624,7 +624,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.recently_betrayed[0]",
-     "text": "The guard at {name}'s gate is polite, thorough, and writes down more than guards usually write down. You are asked your business three times, by three different people, in the space of five minutes.",
+     "text": "The guard at {name}'s gate is polite and writes down more than guards usually do. In the space of five minutes three different people ask you your business.",
      "needs": [
       "gate"
      ],
@@ -639,7 +639,7 @@
     },
     {
      "lineId": "STRESS_DESCS.recently_betrayed[1]",
-     "text": "Something has happened in {name} lately. Conversations drop to a murmur as you pass, and people watch the street from their doorways.",
+     "text": "Something has happened in {name} lately. People watch the street from their doorways and lower their voices as you pass.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -652,7 +652,7 @@
     },
     {
      "lineId": "STRESS_DESCS.recently_betrayed[2]",
-     "text": "There are notices posted at the gate of {name}. You take a moment to read one: it is asking for information about a specific event, with a contact at the council offices. The date on the notice is recent.",
+     "text": "A notice at the gate of {name} asks for information about one event, and names somebody at the council offices to tell. The date on it is recent.",
      "needs": [
       "gate"
      ],
@@ -667,7 +667,7 @@
     },
     {
      "lineId": "STRESS_DESCS.recently_betrayed[3]",
-     "text": "{name} looks ordinary from the approach. It is only in the expressions of the people at the gate (watchful in a specific, tired way) that something registers.",
+     "text": "{name} looks ordinary from the road, but the people at the gate look tired and watch everybody closely.",
      "needs": [
       "gate"
      ],
@@ -680,7 +680,7 @@
     },
     {
      "lineId": "STRESS_DESCS.recently_betrayed[4]",
-     "text": "{name} has new locks. You can see the bright hasps on doors and shutters as you walk in: ironmongery bought all at once, recently, by people who used not to need it.",
+     "text": "There are new locks all over {name}. You can see the bright hasps on doors and shutters as you walk in, bought all at once by people who used not to need them.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -693,7 +693,7 @@
     },
     {
      "lineId": "STRESS_DESCS.recently_betrayed[5]",
-     "text": "Conversation in {name}'s common room stops at the creak of the door-hinge, resumes a beat later, carefully general. Whatever happened here, everyone has already said everything they intend to say about it.",
+     "text": "Conversation in {name}'s common room stops when the door opens, then starts again about nothing in particular. Nobody means to say any more about what happened here.",
      "needs": [
       "institution: tavern"
      ],
@@ -723,7 +723,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.infiltrated[0]",
-     "text": "{name} looks exactly like it should. The gate is attended, the market sounds busy, there is nothing remarkable about the approach. Everything is as it should be.",
+     "text": "The gate of {name} is attended, the market sounds busy, and there is nothing odd about the place at all.",
      "needs": [
       "gate",
       "market"
@@ -742,7 +742,7 @@
     },
     {
      "lineId": "STRESS_DESCS.infiltrated[1]",
-     "text": "The approach to {name} is unremarkable in every respect. Gate, road, market noise, smoke, the usual questions from the guard. Nothing to note.",
+     "text": "Gate, road, market noise, smoke, the usual questions from the guard: there is nothing about {name} worth writing down.",
      "needs": [
       "gate",
       "market"
@@ -763,7 +763,7 @@
     },
     {
      "lineId": "STRESS_DESCS.infiltrated[2]",
-     "text": "{name} looks normal. There is a moment at the gate (a guard glancing at another guard after you answer a question) that is probably nothing.",
+     "text": "When you answer a question at the gate of {name}, one guard glances at another. It is probably nothing.",
      "needs": [
       "gate"
      ],
@@ -778,7 +778,7 @@
     },
     {
      "lineId": "STRESS_DESCS.infiltrated[3]",
-     "text": "{name} is functioning well. Clean streets, busy market, maintained walls. If you were looking for problems, you would not find them from the outside.",
+     "text": "{name}'s streets are clean, its market busy and its walls in good repair. If there are problems, they do not show from the outside.",
      "needs": [
       "tier: ≥ village",
       "market",
@@ -798,7 +798,7 @@
     },
     {
      "lineId": "STRESS_DESCS.infiltrated[4]",
-     "text": "Nothing in {name} is out of place. The watch changes on the hour, the market closes at dusk, the innkeeper remembers your name on the second morning. It is all exactly as a well-run town should be.",
+     "text": "The watch in {name} changes on the hour, the market closes at dusk, and the innkeeper remembers your name on the second morning.",
      "needs": [
       "watch",
       "market",
@@ -818,7 +818,7 @@
     },
     {
      "lineId": "STRESS_DESCS.infiltrated[5]",
-     "text": "{name} welcomes travellers with practised ease: a good inn, fair prices, incurious guards. A week later you would struggle to say why the ease sat strangely. It was practised.",
+     "text": "{name} has a good inn, fair prices and guards who ask you nothing. It is a week before it strikes you that the welcome was practised.",
      "needs": [
       "institution: tavern"
      ],
@@ -848,7 +848,7 @@
     },
     {
      "lineId": "STRESS_DESCS.infiltrated[7]",
-     "text": "{name} runs smoothly, almost too smoothly. Quarrels that should be loud are settled quietly and fast, and nobody can quite tell you who settled them.",
+     "text": "Quarrels in {name} are over faster than they should be, and nobody can tell you who settled them.",
      "needs": [],
      "excludes": [
       "crisis: unrest"
@@ -861,7 +861,7 @@
     },
     {
      "lineId": "STRESS_DESCS.infiltrated[8]",
-     "text": "In {name} the same stranger seems to turn up wherever you go: at the well, on the road, at the edge of every conversation. He never says much. He never needs to.",
+     "text": "In {name} the same stranger turns up wherever you go, at the well, on the road, at the edge of a conversation. He never says much.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -891,7 +891,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.plague_onset[0]",
-     "text": "The approach to {name} is interrupted by a checkpoint a quarter mile from the gates: a temporary structure, manned by people wearing cloth over their faces. They want to know where you came from and when.",
+     "text": "A quarter mile from the gates of {name} you are stopped at a makeshift checkpoint by people with cloth over their faces. They want to know where you came from and when.",
      "needs": [
       "gate"
      ],
@@ -904,7 +904,7 @@
     },
     {
      "lineId": "STRESS_DESCS.plague_onset[1]",
-     "text": "{name}'s gate is open, the market is running, and there are people in the street. People are giving each other slightly more space than usual. A cart passes with barrels marked with an unfamiliar symbol. You have seen that symbol once before, on a quarantine notice.",
+     "text": "The gate of {name} is open and the market is running, but people in the street keep further apart than usual. A cart passes with a symbol on its barrels that you have seen once before, on a quarantine notice.",
      "needs": [
       "gate",
       "market"
@@ -918,7 +918,7 @@
     },
     {
      "lineId": "STRESS_DESCS.plague_onset[2]",
-     "text": "Near the gate of {name} there is a temporary shelter: a healer's station, by the look of it, with two attendants and a queue. The queue is not yet long. That is either good or early.",
+     "text": "Near the gate of {name} a healer has set up in a temporary shelter, with two attendants and a queue that is not long yet.",
      "needs": [
       "gate",
       "healer"
@@ -932,7 +932,7 @@
     },
     {
      "lineId": "STRESS_DESCS.plague_onset[3]",
-     "text": "Some of {name}'s market stalls are closed. Not all, not most, but several, in a pattern that isn't about the day of the week. The ones that are open are busy; the ones that are closed have been for a while.",
+     "text": "Several of {name}'s market stalls are closed and have been for a while. The others are busy.",
      "needs": [
       "market"
      ],
@@ -945,7 +945,7 @@
     },
     {
      "lineId": "STRESS_DESCS.plague_onset[4]",
-     "text": "{name}'s gate stands open, but the gatekeeper waves you through from a distance, and the well just inside has been roped off under a painted sign too weathered to read from horseback.",
+     "text": "{name}'s gate stands open, but the gatekeeper waves you through from a distance, and the well just inside has been roped off under a painted sign that you can't make out from horseback.",
      "needs": [
       "gate"
      ],
@@ -958,7 +958,7 @@
     },
     {
      "lineId": "STRESS_DESCS.plague_onset[5]",
-     "text": "Smoke rises from {name} at midday: not cookfires but something being burned deliberately, bedding or clothes, in a yard behind the healer's house. The street watches it burn and says nothing.",
+     "text": "At midday someone in {name} is burning bedding or clothes in a yard behind the healer's house. The street watches and says nothing.",
      "needs": [
       "healer"
      ],
@@ -1001,7 +1001,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.succession_void[0]",
-     "text": "There are two sets of pennants above {name}'s main gate: different colours, same height. Someone made a decision to hang them both and has committed to maintaining the ambiguity.",
+     "text": "Two sets of pennants hang above {name}'s main gate, in different colours and at exactly the same height.",
      "needs": [
       "gate"
      ],
@@ -1014,7 +1014,7 @@
     },
     {
      "lineId": "STRESS_DESCS.succession_void[1]",
-     "text": "{name} has the specific quality of a settlement waiting for news. People are going about their business, but there is a particular alertness to the street: people checking who is talking to whom.",
+     "text": "{name} is waiting for news. People go about their business, but they keep an eye on who is talking to whom.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -1027,7 +1027,7 @@
     },
     {
      "lineId": "STRESS_DESCS.succession_void[2]",
-     "text": "The road into {name} has been busy recently. You can tell by the wheel ruts, the quality of the mud, the number of horses at the inn you pass on the approach. Something is happening that requires people to arrive quickly.",
+     "text": "The road into {name} is muddy and rutted, and there are a great many horses at the inn you pass. People have been arriving in a hurry.",
      "needs": [
       "institution: tavern"
      ],
@@ -1040,7 +1040,7 @@
     },
     {
      "lineId": "STRESS_DESCS.succession_void[3]",
-     "text": "{name} functions, after a fashion. The market is open, the gates are attended. The flagpole above the council building is empty. Someone removed the standard and hasn't replaced it yet.",
+     "text": "The flagpole above the council building in {name} is empty. The market is open and the gates are attended, but someone took the standard down and hasn't put up another.",
      "needs": [
       "market",
       "gate"
@@ -1056,7 +1056,7 @@
     },
     {
      "lineId": "STRESS_DESCS.succession_void[4]",
-     "text": "Building has stopped mid-job across {name}; scaffolding stands empty on dressed stone. Work that fine waits on a patron, and the town is not currently sure who that is.",
+     "text": "Building has stopped all over {name}, and scaffolding stands empty against the dressed stone. Nobody is sure any more who is paying for it.",
      "needs": [
       "tier: ≥ town"
      ],
@@ -1071,7 +1071,7 @@
     },
     {
      "lineId": "STRESS_DESCS.succession_void[5]",
-     "text": "In {name}'s taproom the toast is to \"the settlement\": a formulation everyone has adopted at once, smooth as furniture, since naming anyone more specific has become a wager.",
+     "text": "In {name}'s taproom they drink to \"the settlement\", because naming anybody in particular has become a risk.",
      "needs": [
       "institution: tavern"
      ],
@@ -1101,7 +1101,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.monster_pressure[0]",
-     "text": "{name} is more fortified than its size suggests. The walls are new (or newly repaired), the mortar still pale. There are more torches at the gate than a settlement like this would normally need.",
+     "text": "The walls of {name} are new or newly repaired, with the mortar still pale, and there are more torches at the gate than a settlement this size needs.",
      "needs": [
       "walls",
       "gate"
@@ -1115,7 +1115,7 @@
     },
     {
      "lineId": "STRESS_DESCS.monster_pressure[1]",
-     "text": "The farms outside {name} are partially abandoned. You count three sets of buildings that have not been worked recently: the fields untended, the doors standing open. The settlement's wall is a quarter mile closer than it would have been three months ago.",
+     "text": "Outside {name}'s wall you count three farms that have not been worked lately, the fields untended and the doors standing open.",
      "needs": [
       "walls"
      ],
@@ -1128,7 +1128,7 @@
     },
     {
      "lineId": "STRESS_DESCS.monster_pressure[2]",
-     "text": "{name}'s gate is attended by its usual guards and, less usually, by several people in road-worn equipment who are clearly not local and clearly not merchants. The settlement is paying for help.",
+     "text": "Beside the usual guards at {name}'s gate stand several people in road-worn equipment who are clearly neither local nor merchants. The settlement is paying for help.",
      "needs": [
       "gate"
      ],
@@ -1144,7 +1144,7 @@
     },
     {
      "lineId": "STRESS_DESCS.monster_pressure[3]",
-     "text": "{name} is going about its business, but the business includes people you wouldn't normally see on a market day: hunters checking arrows, a blacksmith working past dark, a group of militia running a drill in the square visible from the gate.",
+     "text": "Even on a market day in {name}, hunters check their arrows, militia drill in the square within sight of the gate, and the blacksmith works past dark.",
      "needs": [
       "market",
       "institution: smith",
@@ -1160,7 +1160,7 @@
     },
     {
      "lineId": "STRESS_DESCS.monster_pressure[4]",
-     "text": "The road into {name} runs its last mile between new watchtowers: timber, hasty, manned. Whatever they watch for, the fields between them have been let go to seed.",
+     "text": "The last mile of road into {name} runs between new timber watchtowers, put up in a hurry and manned. The fields between them have gone to seed.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -1173,7 +1173,7 @@
     },
     {
      "lineId": "STRESS_DESCS.monster_pressure[5]",
-     "text": "{name} buys arrows. The fletcher's is the busiest shop in the settlement, and the militia board outside the gate lists a standing bounty in terms that carefully avoid naming what it is for.",
+     "text": "The fletcher's is the busiest shop in {name}. The militia board outside the gate offers a standing bounty and does not say what for.",
      "needs": [
       "militia",
       "gate"
@@ -1202,7 +1202,7 @@
     },
     {
      "lineId": "STRESS_DESCS.monster_pressure[7]",
-     "text": "Every household in {name} keeps a spear by the door, and the children know which way to run. Nobody says what they would be running from. They say it is the woods.",
+     "text": "Every household in {name} keeps a spear by the door, and the children know which way to run. If anyone asks what from, people say the woods.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -1245,7 +1245,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.insurgency[0]",
-     "text": "The approach to {name} is ordinary until you notice what is missing: no toll-keeper at the gate, no one collecting the road tax a settlement this size always collects. The guards are present, but they are watching the town, not the road.",
+     "text": "There is no toll-keeper at the gate of {name}, and nobody collecting the road tax that a settlement this size always collects. The guards are there, but they are watching the town.",
      "needs": [
       "gate"
      ],
@@ -1260,7 +1260,7 @@
     },
     {
      "lineId": "STRESS_DESCS.insurgency[1]",
-     "text": "{name}'s gate stands open and unmanned. Further in, two different sets of notices are posted on the same wall: one in the formal hand of the authorities, one hand-lettered and torn at the corner. Someone tears down the second kind. Someone keeps putting them back.",
+     "text": "{name}'s gate stands open and unmanned. Further in there are two kinds of notice on the same wall, the official ones and hand-lettered ones that somebody keeps tearing down and somebody else keeps putting back.",
      "needs": [
       "gate"
      ],
@@ -1275,7 +1275,7 @@
     },
     {
      "lineId": "STRESS_DESCS.insurgency[2]",
-     "text": "There are soldiers on {name}'s streets, but they move in pairs and do not linger. The people watch them pass with the particular blankness of a place that has already decided which side it is on and is waiting to be asked.",
+     "text": "The soldiers on {name}'s streets move in pairs and do not stop. People watch them pass without any expression, having already picked a side.",
      "needs": [
       "tier: ≥ village"
      ],
@@ -1290,7 +1290,7 @@
     },
     {
      "lineId": "STRESS_DESCS.insurgency[3]",
-     "text": "{name} looks governed, and is not, quite. The market runs, the watch patrols, the council building is occupied. But the orders that leave that building are not always the orders that get followed, and everyone in the street knows which is which.",
+     "text": "Not every order that leaves the council building in {name} is followed, and people in the street know which. The watch patrols and the market runs all the same.",
      "needs": [
       "market",
       "watch"
@@ -1306,7 +1306,7 @@
     },
     {
      "lineId": "STRESS_DESCS.insurgency[4]",
-     "text": "The garrison of {name} patrols in daylight only, and along routes a stranger could predict by the third day. After dark the town belongs to whoever it belongs to.",
+     "text": "The garrison of {name} patrols only by daylight, and by the third day its route is easy to predict. After dark somebody else has the town.",
      "needs": [
       "garrison"
      ],
@@ -1319,7 +1319,7 @@
     },
     {
      "lineId": "STRESS_DESCS.insurgency[5]",
-     "text": "Someone has been chalking a sign on {name}'s walls faster than the watch can scrub it. By now the scrubbed patches themselves mark every corner. The censorship has become the graffiti.",
+     "text": "Someone has been chalking a sign on {name}'s walls faster than the watch can scrub it off, and by now there is a scrubbed patch on every corner.",
      "needs": [
       "walls",
       "watch"
@@ -1333,7 +1333,7 @@
     },
     {
      "lineId": "STRESS_DESCS.insurgency[6]",
-     "text": "Slogans have been scratched into the doors of {name} overnight and half scrubbed away by morning. People read them on the way past without stopping, which is how you know they agree.",
+     "text": "Slogans are scratched into the doors of {name} overnight and half scrubbed away by morning. People on their way past read them without stopping, and most agree with them.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -1363,7 +1363,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.mass_migration[0]",
-     "text": "The road into {name} is crowded: not with merchants but with families, carts piled with household goods, people who are clearly not from here and clearly not passing through. The gate guard has stopped checking papers. There are too many.",
+     "text": "The road into {name} is crowded with families and carts piled with household goods. They are not from here and they are not passing through, and the gate guard has stopped checking papers because there are too many.",
      "needs": [
       "migration: influx",
       "gate"
@@ -1379,7 +1379,7 @@
     },
     {
      "lineId": "STRESS_DESCS.mass_migration[1]",
-     "text": "{name} has grown a second settlement outside its walls: tents and lean-tos and cookfires on the ground that used to be common pasture. The people there watch you approach with the wariness of those who arrived too late to get inside.",
+     "text": "There are tents and lean-tos and cookfires outside the walls of {name}, on what used to be common pasture. The people there arrived too late to get inside, and they watch you warily.",
      "needs": [
       "migration: influx",
       "walls"
@@ -1393,7 +1393,7 @@
     },
     {
      "lineId": "STRESS_DESCS.mass_migration[2]",
-     "text": "Half of {name} seems to have arrived this year. You pass loaded wagons on the road heading in, and inside the walls every spare room has a family in it. Those who were here first have the look of people deciding how much more they can give.",
+     "text": "Half of {name} seems to have arrived this year. You pass loaded wagons on the road heading in, and inside the walls every spare room has a family in it. The people who were here first are wondering how much more they can give.",
      "needs": [
       "migration: influx",
       "walls"
@@ -1407,7 +1407,7 @@
     },
     {
      "lineId": "STRESS_DESCS.mass_migration[3]",
-     "text": "{name}'s market speaks three languages you can pick out and more you cannot. The old families and the newcomers trade at the same stalls and do not quite look at each other. Everyone is doing business. No one is comfortable.",
+     "text": "You can pick out three languages in {name}'s market, and there are more. The old families and the newcomers trade at the same stalls and avoid each other's eyes.",
      "needs": [
       "migration: influx",
       "market"
@@ -1421,7 +1421,7 @@
     },
     {
      "lineId": "STRESS_DESCS.mass_migration[4]",
-     "text": "The road to {name} has acquired a verge of graves: recent, orderly, unmarked but tended. People arrived here in numbers, and not all of them finished the journey.",
+     "text": "Recent graves lie along the road to {name} in neat rows, unmarked but tended. A great many people set out for this place, and not all of them arrived.",
      "needs": [
       "migration: influx"
      ],
@@ -1434,7 +1434,7 @@
     },
     {
      "lineId": "STRESS_DESCS.mass_migration[5]",
-     "text": "{name}'s smithy has a queue for wheel-rims and none for ploughshares. A town where the carts outnumber the fields is a town still filling with people who came here with everything they own.",
+     "text": "The queue at {name}'s smithy is for wheel-rims, and nobody is asking for ploughshares. The people still coming in have brought everything they own with them.",
      "needs": [
       "migration: influx",
       "institution: smith"
@@ -1465,7 +1465,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.wartime[0]",
-     "text": "The road to {name} has been rutted deep by heavy wagons moving in one direction: towards the settlement loaded, away from it loaded differently. At the gate a clerk with an army seal records what comes and goes. This is a war's traffic, not trade's.",
+     "text": "Heavy army wagons have rutted the road to {name} deep. At the gate a clerk with an army seal records what comes and goes.",
      "needs": [
       "gate"
      ],
@@ -1481,7 +1481,7 @@
     },
     {
      "lineId": "STRESS_DESCS.wartime[1]",
-     "text": "{name}'s young men are not in {name}. You notice it at the gate and it holds true inside: the people working the stalls and the fields are the old, the very young, and the women. A recruiting notice is nailed to the gatepost, its edges soft with weather.",
+     "text": "{name}'s young men have left. The stalls and the fields of {name} are worked by the old, the very young and the women, and the recruiting notice at the gate has gone soft with weather.",
      "needs": [
       "gate",
       "market"
@@ -1511,7 +1511,7 @@
     },
     {
      "lineId": "STRESS_DESCS.wartime[3]",
-     "text": "{name} is busy in a way that feels wrong. The forge fires burn past dark, the coin is moving, and all of it points one direction, towards a war that is not fought here but is paid for here.",
+     "text": "The forge fires in {name} burn past dark and the coin is moving, and all of it goes on a war that is not being fought here.",
      "needs": [
       "institution: smith",
       "prosperity: ≥ moderate"
@@ -1531,7 +1531,7 @@
     },
     {
      "lineId": "STRESS_DESCS.wartime[4]",
-     "text": "{name}'s noticeboard is a wall of requisition orders, each stamped, each superseding the last. At its foot, a smaller paper, hand-lettered: prayers offered nightly, all welcome.",
+     "text": "{name}'s noticeboard is a wall of stamped requisition orders, each replacing the one before. Somebody has pinned a small hand-lettered paper underneath: prayers offered nightly, all welcome.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -1557,7 +1557,7 @@
     },
     {
      "lineId": "STRESS_DESCS.wartime[6]",
-     "text": "{name} is busy in a way that feels wrong for a place this poor. The forge fires burn past dark, but the coin they earn leaves with the carts, and all of it points one direction, towards a war that is not fought here but is paid for here.",
+     "text": "The forge fires in {name} burn past dark, but the place is as poor as ever. The coin they earn leaves with the carts, and all of it goes on a war that is not being fought here.",
      "needs": [
       "institution: smith"
      ],
@@ -1592,7 +1592,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.religious_conversion[0]",
-     "text": "Two temples face each other across {name}'s central square, and only one has a queue. The other's doors are open but its steps are swept too clean, walked on too little. Something has moved from one building to the other, and it was not only worshippers.",
+     "text": "Two temples face each other across {name}'s central square, and only one has a queue. The other's doors are open, but hardly anyone walks up its steps.",
      "needs": [
       "institution: temple",
       "market"
@@ -1608,7 +1608,7 @@
     },
     {
      "lineId": "STRESS_DESCS.religious_conversion[1]",
-     "text": "The shrine at {name}'s gate has been recently altered: one symbol chiselled away, another set in its place, the old outline still faintly visible beneath the new. Someone did this carefully. Someone else has been scratching at the replacement.",
+     "text": "At the shrine by {name}'s gate one symbol has been chiselled away and another set in its place, though the outline of the old one still shows. Someone has been scratching at the new one.",
      "needs": [
       "institution: temple",
       "gate"
@@ -1622,7 +1622,7 @@
     },
     {
      "lineId": "STRESS_DESCS.religious_conversion[2]",
-     "text": "{name} is observing a holy day, and you cannot tell which one. Some shops are shut and draped; others are pointedly open. Two processions are forming at opposite ends of the settlement, and the people watching each are counting who watches the other.",
+     "text": "It is a holy day in {name}, and you can't tell which one. Some shops are shut and draped and others are pointedly open, and two processions are forming at opposite ends of the settlement.",
      "needs": [
       "population: ≥ middling"
      ],
@@ -1653,7 +1653,7 @@
     },
     {
      "lineId": "STRESS_DESCS.religious_conversion[4]",
-     "text": "The busiest work in {name} is on its holy symbols: one set coming down, another going up, and the same three workmen paid for both. They no longer joke about it.",
+     "text": "The busiest people in {name} are the three workmen paid to take one set of holy symbols down and put another up, and they have stopped joking about it.",
      "needs": [
       "sacredHouse"
      ],
@@ -1668,7 +1668,7 @@
     },
     {
      "lineId": "STRESS_DESCS.religious_conversion[5]",
-     "text": "The dead of {name} are buried in two rows now, the old faith's and the new, and the town's grief is learning to sort itself accordingly. Whoever digs the graves digs both, and is the most carefully neutral soul alive.",
+     "text": "The dead of {name} are buried in two rows now, the old faith's and the new. Whoever digs the graves digs both, and is careful not to say which they prefer.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -1698,7 +1698,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.slave_revolt[0]",
-     "text": "{name}'s gates are shut in daylight, which is wrong for a settlement of its size. There is smoke inside: not cookfire smoke, too much and too dark. On the wall, the guards face inward, towards their own streets, not out towards you.",
+     "text": "{name}'s gates are shut in daylight, and the smoke inside is too thick and too dark to be from cookfires. The guards on the wall are facing inward, towards their own streets.",
      "needs": [
       "tier: ≥ village",
       "gate",
@@ -1715,7 +1715,7 @@
     },
     {
      "lineId": "STRESS_DESCS.slave_revolt[1]",
-     "text": "The approach to {name} is blocked by a hasty checkpoint: overturned carts, armed men who are not the regular watch, a hard question about your business before you are allowed within sight of the gate. Whatever is happening inside, they have decided strangers are a risk.",
+     "text": "Overturned carts block the road to {name}, and armed men who are not the regular watch want to know your business before they let you within sight of the gate.",
      "needs": [
       "gate",
       "watch"
@@ -1729,7 +1729,7 @@
     },
     {
      "lineId": "STRESS_DESCS.slave_revolt[2]",
-     "text": "{name} is quiet in the way a held breath is quiet. The slave market at its heart (you can see the empty auction platform from the gate) stands deserted, ringed by guards. The chains are still there. The people who wore them are not.",
+     "text": "From the gate of {name} you can see the slave market, deserted and ringed by guards, and the empty auction platform. The chains are still there, but nobody is in them.",
      "needs": [
       "market",
       "gate"
@@ -1746,7 +1746,7 @@
     },
     {
      "lineId": "STRESS_DESCS.slave_revolt[3]",
-     "text": "There are bodies being carried through {name}'s streets under cloth, and the people carrying them are not mourners but labourers doing grim, fast work. The rising that did this is not finished; you can hear it, somewhere in the lower districts, still going on.",
+     "text": "Labourers are carrying bodies through {name}'s streets under cloth, as fast as they can. The rising is not over. You can hear it, somewhere in the lower districts.",
      "needs": [
       "tier: ≥ village",
       "population: ≥ middling"
@@ -1762,7 +1762,7 @@
     },
     {
      "lineId": "STRESS_DESCS.slave_revolt[4]",
-     "text": "One building in {name} is shuttered and scorched, the only burned one in sight, which tells you the fire was a statement, not an accident.",
+     "text": "One building in {name} is shuttered and scorched, and nothing around it has burned. Somebody set that fire on purpose.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -1773,7 +1773,7 @@
     },
     {
      "lineId": "STRESS_DESCS.slave_revolt[5]",
-     "text": "{name}'s field hands work without overseers today, or the overseers have dressed like the hands. From the road you cannot tell which, and that is the whole story of the settlement this season.",
+     "text": "{name}'s field hands work without overseers today, or the overseers have dressed like the hands. From the road you cannot tell which.",
      "needs": [],
      "excludes": [],
      "crisis": [

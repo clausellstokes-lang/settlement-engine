@@ -28,7 +28,7 @@ describe('ENGINE-CURE 19: the claims read again on the words the conservation mo
   it('a moved word that denies its claim takes the rung for that word; the coda is kept', () => {
     const { roster, seat, church } = conserved();
     settleClaimsToFinalLabel(roster, new Set([seat, church]), 'city', []);
-    expect(church.desc).toBe('Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited. They answer to the council.');
+    expect(church.desc).toBe('The clergy stand at the margins of civic life; people respect them, but they have little say in politics. They answer to the council.');
   });
   it('a row whose word did not move is not read, though its claim stands beside a low word', () => {
     const { roster, seat, church, arcane } = conserved();

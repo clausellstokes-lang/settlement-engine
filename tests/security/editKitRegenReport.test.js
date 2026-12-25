@@ -87,7 +87,7 @@ describe('the block drawn on the card that says what a regeneration changed', ()
     expect(html).toContain('Your hidden parts and edits (7)');
     for (const line of ['Still hidden: Anselm, new here', 'Still hidden: Ada and Bram, a new tie', 'Still hidden: The toll, a new conflict',
       'Still hidden: The Long Flood, regenerated', 'No longer shown: Ada&#x27;s secret', 'Your edit kept: Founding',
-      'Your edit waits: The Fire is gone. It returns if it does.']) expect(html).toContain(line);
+      'Your edit waits: The Fire is gone. If it comes back, so does your edit.']) expect(html).toContain(line);
   });
   it('shown only where a list holds a thing; the rest of the card is as it was', async () => {
     const delta = { preservedCanon: [{ type: 'npc', label: 'Bram' }] };

@@ -51,25 +51,25 @@ const MARKED = [
   // RE-KEYED BY IDENTITY (FIX 1): at join 27 (9dfdb81e1, the powers and the economy) r2s-under_siege-metropolis-0 and -3 no longer
   // print these quarry rows, nor r2s-famine-city-2 its pastries; the same claims (the row prints, marked) on -4, -6 and city-3
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-metropolis-4; its row says the siege and the short stone together; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2s-under_siege-metropolis-11', 'Dressed stone blocks for construction. Consistency and size matter for fortifications.', SIEGE], // C13957 (the quarry beyond the walls)
+  ['r2s-under_siege-metropolis-11', 'Dressed stone blocks for building. Fortifications need them large and all of a size.', SIEGE], // C13957 (the quarry beyond the walls)
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-metropolis-6; it sells no rubble now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2s-under_siege-metropolis-11', 'Rough stone for road beds and fill. Bulk sale, low value per unit.', SIEGE], // C13957's rubble
-  ['r2s-under_siege-city-0', 'Major performances, competitions, and public spectacles.', SIEGE], // C3997 (the fairs stopped)
-  ['r2s-famine-city-3', 'Pies, tarts, and pastries. More expensive, available to those who can afford it.', FAMINE], // C4138 (the grain failed)
-  ['r2s-under_siege-town-0', 'Fish sold daily from the morning catch. Selection varies by season.', SIEGE], // the fish market under a siege
+  ['r2s-under_siege-metropolis-11', 'Rough stone for road beds and fill, sold cheaply in bulk.', SIEGE], // C13957's rubble
+  ['r2s-under_siege-city-0', 'Great shows, contests, and public pageants.', SIEGE], // C3997 (the fairs stopped)
+  ['r2s-famine-city-3', 'Pies, tarts, and pastries, for those who can afford them.', FAMINE], // C4138 (the grain failed)
+  ['r2s-under_siege-town-0', 'Fish sold daily from the morning catch. What there is depends on the season.', SIEGE], // the fish market under a siege
   ['r2s-plague_onset-town-2', "Read the day's register of arrivals and what each of them reported.", OUTBREAK], // the listening post's arrivals
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-famine-metropolis-2; its butchers sell no offal row now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2s-famine-metropolis-18', 'Tripe, tallow, bone, hide. Nothing wasted. By-products sold to chandlers and tanners.', FAMINE], // the butchers' livestock
-  ['r2r-town-54', 'Assemble merchants with compatible routes into shared caravans for safety and economy.', 'Short of camels.'], // C31592 ("No camels reach the caravanserai.")
+  ['r2s-famine-metropolis-18', 'Tripe, tallow, bone, hide. What nobody eats goes to the chandlers and tanners.', FAMINE], // the butchers' livestock
+  ['r2r-town-54', 'Join merchants going the same way into one caravan, for safety and to save money.', 'Short of camels.'], // C31592 ("No camels reach the caravanserai.")
   // SV6 (batch 2, the chair's ruling of 2026-11-15): a house on a ground the page prints as depleted is short of it
   // RE-KEYED BY IDENTITY 2026-11-18 (LEFT-KEYS K5, R8): r2r-town-45's Mine works a live gemstone seam beside its spent iron, and a
   // mine is worked out only when every ground of its own is spent (supplyStory.js, BIRTH-3's AMENDMENT 2 (A), LEFT-MARKS M5), so it
   // is at work and its row prints bare, true. The same claim on r2r-town-12: its one seam, iron, spent; "Iron ore (local iron
   // mines exhausted)" bought in for its Blacksmiths and Smelter, not the crews.
   ['r2r-town-12', 'Ore cut underground by the crews and brought out by cart for sorting.', 'Short of iron ore.'], // C10682 (iron ore deposits depleted; the import feeds the smiths, not the crews)
-  ['r2r-town-12', 'Reforge broken tools, re-edge blades, mend ironwork. Often more valuable than new.', 'Short of iron and charcoal.'], // re-aimed (the owner's number 124, 2026-12-24): no road serves the town, so the smiths are short
-  ['r2r-village-45', 'Fish sold daily from the morning catch. Selection varies by season.', 'Short of fish.'], // C23813, C8434 (fishing grounds depleted) // RE-KEYED 2026-11-17 (BAR8-FISH-ROWS, ruling BR24, R8): r2r-village-11's fish is bought in ("Salted fish (local sea fisheries exhausted)"), so its market sells "Preserved fish" and the catch row prints no more; the same claim on r2r-village-45, a village whose fishing grounds are spent and which brings in no fish (IDLE: the row and its mark kept)
-  ['r2r-city-18', 'Dressed stone blocks for construction. Consistency and size matter for fortifications.', 'Short of stone.'], // the quarry's face exhausted
+  ['r2r-town-12', 'Broken tools reforged, blades re-edged, ironwork mended.', 'Short of iron and charcoal.'], // re-aimed (the owner's number 124, 2026-12-24): no road serves the town, so the smiths are short
+  ['r2r-village-45', 'Fish sold daily from the morning catch. What there is depends on the season.', 'Short of fish.'], // C23813, C8434 (fishing grounds depleted) // RE-KEYED 2026-11-17 (BAR8-FISH-ROWS, ruling BR24, R8): r2r-village-11's fish is bought in ("Salted fish (local sea fisheries exhausted)"), so its market sells "Preserved fish" and the catch row prints no more; the same claim on r2r-village-45, a village whose fishing grounds are spent and which brings in no fish (IDLE: the row and its mark kept)
+  ['r2r-city-18', 'Dressed stone blocks for building. Fortifications need them large and all of a size.', 'Short of stone.'], // the quarry's face exhausted
   ['r2r-hamlet-10', 'Catch of the day. Buy and cook same-day.', 'Short of fish.'], // the landing's grounds depleted
 ];
 /** SV1 keep pairs: (seed, a row its house's mark does not reach: it prints unmarked). */
@@ -77,9 +77,9 @@ const KEEP = [
   // (BAR3-SERVICES, 2026-11-15: the chroniclers' archive under a siege moved to bar3ServicesRows.test.jsx's MARKED, by the
   // chair's direction S3: its house is stopped and its rows print the same mark)
   // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2s-under_siege-city-0; its inns offer no entertainment now; the lowest of the family that shows it
-  ['r2s-under_siege-city-5', 'Performers, games, and live music at multiple venues nightly.'], // the inns' own music
-  ['r2r-town-54', 'Experienced route planners select roads based on threat, season, and cargo type.'], // the planners, not the camels
-  ['r2s-under_siege-town-1', 'Custom maps to order. Accurate, legible, and durably produced.'], // the cartographer's bench
+  ['r2s-under_siege-city-5', 'Performers, games, and live music, every night of the week.'], // the inns' own music
+  ['r2r-town-54', 'Experienced planners choose the road by its dangers, the season, and the cargo.'], // the planners, not the camels
+  ['r2s-under_siege-town-1', 'Accurate maps drawn to order, easy to read and made to last.'], // the cartographer's bench
 ];
 /** SV2, SV3: (seed, the old words that must not print, the words that print instead). */
 const REWORDED = [

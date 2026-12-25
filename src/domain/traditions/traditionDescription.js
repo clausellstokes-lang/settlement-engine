@@ -634,11 +634,13 @@ function compose(recIn, settlementIn, audience, taken, face) {
       const rank = incomes.findIndex((i) => str(i.source) === fit.source);
       if (rank < 0 || rank >= ECONOMY_RANKS.length || (crisis.has('famine') && /harvest/i.test(`${fit.source} ${fit.prose}`))) continue;
       const band = incomes.length === 1 ? 'only' : ECONOMY_RANKS[rank];
+      // an earlier rite of the set has named this income already: this one says nothing of it
+      if (taken?.has(`income:${fit.source}`)) break;
       // every payer wording taken by the set's earlier rites: the sentence is left out (TRAD-4 unit 10)
       const paid = drawTurn(ECONOMY_BY_BAND[band] || [], seed, `${id}#economy`, `economy.${band}`, facts, (x) => fill(x, {
         income: fit.prose, Income: cap(fit.prose), is: fit.plural ? 'are' : 'is', brings: fit.plural ? 'bring' : 'brings', town, Town: town,
       }), taken, true);
-      if (paid !== null) { s3 = paid; parts.origin = 'economy'; }
+      if (paid !== null) { s3 = paid; parts.origin = 'economy'; taken?.add(`income:${fit.source}`); }
       break;
     }
   }

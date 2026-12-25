@@ -26,7 +26,7 @@ const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 const birth = (seed) => generateSettlementPipeline(
   birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), null, { seed, customContent: {} });
 const textOf = (row) => (row && typeof row.sentence === 'string' ? row.sentence : null);
-const NOBODY = /nobody (?:on them|to put on them|to stand on them|on it)|meet nobody|no line and no force|NO force|no organi[sz]ed defen[cs]e/i;
+const NOBODY = /nobody (?:on them|to put on them|to stand on them|on it)|people admit that nobody does|meet nobody|no line and no force|NO force|no organi[sz]ed defen[cs]e/i;
 
 const WALLED = ['r2r-village-40', 'r2r-town-0', 'r2r-town-1'];
 const UNWALLED = ['r2r-village-25', 'r2r-village-45', 'r2r-town-2'];

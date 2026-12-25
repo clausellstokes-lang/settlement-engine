@@ -234,7 +234,7 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
   for (const [face, side] of [['saved', 'left'], ['made', 'left'], ['saved', 'right'], ['made', 'right']]) {
     test(`the sheet's width open and folded, and the folds, at five widths: ${face}${side === 'right' ? ', the right side' : ''}`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
-      const toRight = async () => { await page.goto('/account?section=preferences'); await page.getByRole('radio', { name: 'Right side' }).check(); };
+      const toRight = async () => { await page.goto('/account?section=preferences'); await page.getByRole('button', { name: 'Right side', exact: true }).click(); };
       if (face === 'saved') {
         await makerPage(page);
         if (side === 'right') { const town = page.url(); await toRight(); await page.goto(town); await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 }); }
@@ -303,7 +303,7 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
   for (const face of ['saved', 'made']) {
     test(`the right side, mirrored and clear of the window's lower right corner: ${face}`, async ({ page }) => {
       await page.setViewportSize({ width: WINDOWS[0][0], height: WINDOWS[0][1] });
-      const right = async () => { await page.goto('/account?section=preferences'); await page.getByRole('radio', { name: 'Right side' }).check(); };
+      const right = async () => { await page.goto('/account?section=preferences'); await page.getByRole('button', { name: 'Right side', exact: true }).click(); };
       if (face === 'saved') {
         await makerPage(page);
         const town = page.url();

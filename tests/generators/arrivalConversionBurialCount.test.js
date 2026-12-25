@@ -47,7 +47,7 @@ describe('under a conversion the arrival counts no burial houses the roster does
       const { arrivalScene, name } = born(seed);
       const scene = String(arrivalScene);
       expect(scene.startsWith(`The dead of ${name} are buried`), `${seed}: the town by its whole name (it may be of two words)`).toBe(true);
-      expect(scene.replace(name, 'Q'), `${seed}: the twin`).toMatch(/^The dead of \S+ are buried in two rows now, the old faith's and the new, and the \w+'s grief/);
+      expect(scene.replace(name, 'Q'), `${seed}: the twin`).toMatch(/^The dead of \S+ are buried in two rows now, the old faith's and the new\. Whoever digs the graves digs both/);
       expect(scene, `${seed}: no count of houses`).not.toMatch(COUNTED_HOUSES); // anchored: the line above asserts the twin prints here; red at e6b636fd7 (3 of 3)
     }), 'the towns that drew the row');
   });

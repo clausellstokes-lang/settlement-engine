@@ -49,7 +49,6 @@ import { GENERATION_INTENT_SAMPLE_FORK, forkPrioritiesRolled, intentOf } from '.
 import { isChunkLoadError } from '../lib/staleDeploy.js';
 import { DEFAULT_CONFIG } from './configSlice.js';
 import { userContentTunableIntentForPatch } from '../domain/content/userContentTunableIntent.js';
-import { anonDraftExpired } from './persistMerge.js';
 
 /**
  * The DISPLAY label for a size token, and the ceiling label for an account tier.
@@ -121,7 +120,7 @@ import {
 // settlementSlice.js's dynamic import, so importing the boundary here keeps it
 // on the lazy side with its callers (MEASURED, lane L-MAT: closure 239 -> 238).
 import { birthConfig, loadGenerationLawPayloads } from '../domain/density/densityCreateBoundary.js';
-import { activateFaithIfEntitled, resetSettlementIdentity, retiringDraftOf } from './settlementLifecycleHelpers.js';
+import { activateFaithIfEntitled, resetSettlementIdentity } from './settlementLifecycleHelpers.js';
 // ⛔ THE DISCRIMINANT IS READ WHERE IT IS SPELLED, AND NOWHERE ELSE. EM-F1 put the
 // phantom's `kind` in ONE place so the shelf's hiding, the registry's badge and the
 // apply-time policy can never disagree; a promotion that re-typed the word here would be
@@ -236,19 +235,6 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // A refusal from a PREVIOUS attempt must not outlive this one: the reader clicked
   // again, and whatever they read before is now either cured or about to be re-raised.
   set(state => { state.lastRefusal = null; });
-  // ⛔ A LONG-OPEN TAB AGREES WITH A FRESH BOOT (chair ruling, 2026-10-30). An unsaved
-  // anonymous draft past its 24 hours is gone after a reload (persistMerge.js), so it is
-  // dropped here too before anything reads it: this forge is then a FIRST forge, not a
-  // reroll of a world the device no longer holds. Only a draft BORN anonymous with nobody
-  // signed in is asked; a signed-in keeper's world of any age is left exactly as it is.
-  // It leaves through `clearSettlement`, the chokepoint, so the device slot retires with it.
-  {
-    const before = get();
-    if (before.draftOrigin === 'anon' && before.auth?.user == null && before.settlement
-      && anonDraftExpired(before.generatedAt, Date.now())) {
-      before.clearSettlement?.();
-    }
-  }
   // ⛔ SAMPLE FORKS ARE EXEMPT FROM THE ANONYMOUS DAILY CAP (owner ruling, ODQ
   // §934.24(b)) — and from nothing else. `intentOf` fails CLOSED: anything it does not
   // recognise reads as an ordinary generation, so the exemption must be asked for by
@@ -382,13 +368,11 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
 
   // Tier gate check
   const settType = config.settType;
-  // ⛔ A CURATED FORK PASSES THE FLOOR, NEVER THE CEILING (chair ruling, 2026-10-30). The
-  // anonymous range is Town alone, so the floor would refuse Cnocby, a curated village; a
-  // fixed-seed showcase at or under the ceiling forges at its own tier, and Black Crag (a
-  // city, over the ceiling) still meets the ceiling's refusal and its sign-in door. Asked
-  // by the same fail-closed intent as the cap exemption, so a free-form forge cannot borrow it.
-  const curatedUnderCeiling = isSampleFork && belowFloor(state, settType);
-  if (settType && settType !== 'random' && settType !== 'custom' && !curatedUnderCeiling) {
+  // ⛔ A VISIT TO A SAMPLE MEETS NO SIZE (the owner, 2026-12-25: "remove the requirement for black crag needing an
+  // account to visit"; from 2026-10-30 to that day it passed the floor alone). A visitor's own forge is a Town, but
+  // the samples are the site's own settlements, the same for everybody: Cnocby a village, Black Crag a city, open to
+  // all. Asked by the same fail-closed intent as the cap exemption, so a free-form forge cannot borrow it.
+  if (settType && settType !== 'random' && settType !== 'custom' && !isSampleFork) {
     if (!state.isTierAllowed(settType)) {
       console.warn(`Tier "${settType}" not allowed for current user tier.`);
       // …and SAY so where the reader clicked. The sentence names the size asked for
@@ -498,9 +482,9 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // `seedOverride` here would let one mistyped argument mint a DIFFERENT world onto the
   // row and still call it the same settlement.
   //
-  // ⛔ AND A PHANTOM WITH NO SEED IS FORGED FROM A MINTED ONE (point 129, ruling 129-S9). An
-  // imported phantom arrives without its seed (lib/importScrub.js :: scrubImportedPhantomSeed),
-  // so no seed a file names reaches this forge; `String(undefined)` would have forged every such
+  // ⛔ AND A PHANTOM WITH NO SEED IS FORGED FROM A MINTED ONE (point 129, ruling 129-S9). A
+  // phantom that came in from an account file, while there was such an import (until 2026-12-25), stands
+  // without its seed, so no seed a file named reaches this forge; `String(undefined)` would have forged every such
   // phantom from one fixed literal, so the engine mints, and the caller's argument is still
   // never read for a promotion.
   const { seed: phantomSeed } = /** @type {{ seed?: unknown }} */ (phantom || {});
@@ -798,10 +782,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       // pendingSuccession, generationId, …), then set this
       // run's own lifecycle fields below. Without this, the prior settlement's
       // queued edits / successor prompt survived onto the new town.
-      // The retiring identity is read HERE, before the swap below installs the new
-      // world, so the device can retire a slot still holding the world this
-      // generation replaces (store/persistProjection.js).
-      resetSettlementIdentity(state, { retiring: retiringDraftOf(state) });
+      resetSettlementIdentity(state);
       // LOCKS ENGINE Phase B — rewrite the map to the world that now exists:
       // each locked NPC id becomes the id its subject inherited in the carry
       // above, an id nothing preserved is pruned, and every other key is kept

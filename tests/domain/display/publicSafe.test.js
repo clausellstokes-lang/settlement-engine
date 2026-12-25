@@ -597,7 +597,7 @@ describe('galleryVeil — the one default set (X-21c / X-21d, W2-VEIL-A U2)', ()
     availableServices: {
       equipment: [{ name: 'Graded purchase', desc: "Buy a piece of knowledge with the seller's own grade attached to it.", institution: 'Whisper market' }],
       healing: [{ name: 'Weekly rite', desc: 'The weekly service.', institution: 'Parish churches (10-30)' }],
-      criminal: [{ name: 'Contraband goods', desc: 'Restricted, stolen, or untaxed goods.', institution: 'Black market' }],
+      criminal: [{ name: 'Contraband goods', desc: 'Restricted, stolen, or untaxed goods, priced for the risk.', institution: 'Black market' }],
     },
     powerStructure: {
       factions: [
@@ -642,7 +642,7 @@ describe('galleryVeil — the one default set (X-21c / X-21d, W2-VEIL-A U2)', ()
   });
   // seed ux-audit-v2-2026-10-30-15, Roccavilla: the LICENSED listening post (catalog tag 'legal').
   const listeningPost = { name: 'Listening post', category: 'Economy', priorityCategory: 'economy', catalogId: 'listening_post',
-    desc: 'A small licensed register office among much larger trades.', tags: ['legal', 'information', 'brokerage'],
+    desc: 'A small licensed register office.', tags: ['legal', 'information', 'brokerage'],
     serviceKeys: ['info_calibration', 'info_query'] };
 
   const rowsOf = (s, cls) => defaultVeilFor(s).filter(d => d.cls === cls).map(d => d.address);
@@ -688,7 +688,7 @@ describe('galleryVeil — the one default set (X-21c / X-21d, W2-VEIL-A U2)', ()
     expect(isHideable('card:institution:listening-post', { institutions: [listeningPost] })).toBe(false);
     const withPost = { ...temurpolis(), institutions: [listeningPost] };
     expect(rowsOf(withPost, 'covert-brokerage')).toEqual([]);
-    expect(project(withPost).institutions[0].desc).toBe('A small licensed register office among much larger trades.');
+    expect(project(withPost).institutions[0].desc).toBe('A small licensed register office.');
   });
 
   it('criminal faction: members, goals, conflicts and description hidden; name, category and standing stay', () => {

@@ -30,7 +30,7 @@
     },
     {
       "id": "#2",
-      "text": "touches a specific piece of jewellery when stressed",
+      "text": "touches the same piece of jewellery when worried",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -46,7 +46,7 @@
     },
     {
       "id": "#4",
-      "text": "keeps meticulous written records of every meeting",
+      "text": "writes down what was said at every meeting",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -62,7 +62,7 @@
     },
     {
       "id": "#6",
-      "text": "laughs loudly at their own jokes, silently at others'",
+      "text": "laughs loudest at their own jokes",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -78,7 +78,7 @@
     },
     {
       "id": "#8",
-      "text": "addresses everyone by full name, never shortened",
+      "text": "calls everyone by their full name",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -86,7 +86,7 @@
     },
     {
       "id": "#9",
-      "text": "pauses for exactly three seconds before answering any question",
+      "text": "always pauses before answering a question",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -94,7 +94,7 @@
     },
     {
       "id": "#10",
-      "text": "carries food or sweets, offers them as social lubricant",
+      "text": "carries food or sweets and offers them round",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -102,7 +102,7 @@
     },
     {
       "id": "#11",
-      "text": "unconsciously mimics the posture of whoever they're speaking to",
+      "text": "sits or stands just as the other person does, without noticing",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -134,7 +134,7 @@
     },
     {
       "id": "#15",
-      "text": "never volunteers information, only answers what is asked",
+      "text": "answers only what is asked",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -150,7 +150,7 @@
     },
     {
       "id": "#17",
-      "text": "checks exits in every new room before speaking",
+      "text": "looks for the way out of any new room before speaking",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -158,7 +158,7 @@
     },
     {
       "id": "#18",
-      "text": "maintains an unnervingly fixed smile during conflict",
+      "text": "keeps smiling through an argument",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -190,7 +190,7 @@
     },
     {
       "id": "#22",
-      "text": "uses elaborate, florid greetings regardless of context",
+      "text": "greets everyone at length and in flowery words",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -198,7 +198,7 @@
     },
     {
       "id": "#23",
-      "text": "deflects personal questions with a counter-question",
+      "text": "answers a personal question by asking one back",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -214,7 +214,7 @@
     },
     {
       "id": "#25",
-      "text": "always arrives fifteen minutes early, and comments when others do not",
+      "text": "arrives early and remarks on it when others do not",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -222,7 +222,7 @@
     },
     {
       "id": "#26",
-      "text": "repeats the last word of a sentence spoken to them before responding",
+      "text": "repeats the last word said to them before they answer",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -238,7 +238,7 @@
     },
     {
       "id": "#28",
-      "text": "flinches slightly at raised voices even when calm",
+      "text": "flinches at raised voices",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -246,7 +246,7 @@
     },
     {
       "id": "#29",
-      "text": "makes deliberate, theatrical eye contact to assert dominance",
+      "text": "stares people down",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -366,7 +366,7 @@
     },
     {
       "id": "#44",
-      "text": "clears their throat before every lie, and before a good many truths",
+      "text": "clears their throat before telling a lie",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -486,7 +486,7 @@
     },
     {
       "id": "#59",
-      "text": "keeps their voice level and lets their hands do the shouting",
+      "text": "speaks evenly and waves their hands about when angry",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -510,7 +510,7 @@
     },
     {
       "id": "#62",
-      "text": "yawns when nervous, not when tired",
+      "text": "yawns when nervous",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -598,7 +598,7 @@
     },
     {
       "id": "#73",
-      "text": "goes on nodding a little after the other person has stopped speaking",
+      "text": "goes on nodding after the other person has stopped speaking",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -614,7 +614,7 @@
     },
     {
       "id": "#75",
-      "text": "points with the whole hand, never one finger",
+      "text": "points with the whole hand",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -662,7 +662,7 @@
     },
     {
       "id": "#81",
-      "text": "looks at the ceiling when remembering and at the floor when inventing",
+      "text": "looks at the floor when making something up",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -678,7 +678,7 @@
     },
     {
       "id": "#83",
-      "text": "stops whatever their hands are doing when a certain name is spoken",
+      "text": "stops whatever their hands are doing when spoken to",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -710,7 +710,7 @@
     },
     {
       "id": "#87",
-      "text": "turns their back to think and turns round again with the answer",
+      "text": "turns their back on people while thinking",
       "needs": [],
       "excludes": [],
       "crisis": [],

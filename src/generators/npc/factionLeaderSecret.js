@@ -34,8 +34,8 @@ const STRESS_SECRET_BOOSTS = Object.freeze({
 });
 
 const SAFE_SECRET_FALLBACK = Object.freeze({
-  secret: 'Has quietly concealed a costly personal failure from their allies',
-  stakes: 'Exposure would damage the trust on which their present authority depends',
+  secret: 'Has hidden a costly personal failure from their allies',
+  stakes: 'Exposure would damage the trust their authority depends on',
 });
 
 /**
@@ -165,7 +165,7 @@ export function admitsSecretRow(row, holderClass, temperament) {
   const text = String(row?.secret ?? '');
   const tag = Object.hasOwn(CRIMINAL_SECRET_HOLDER_TAGS, text) ? CRIMINAL_SECRET_HOLDER_TAGS[text] : null;
   if (tag && holderClass != null && !tag.includes(holderClass)) return false;
-  return !(temperament === 'principled' && SECRETS_DENIED_BY_TEMPERAMENT.incorruptible.test(text));
+  return !(traitWords(temperament).includes('principled') && SECRETS_DENIED_BY_TEMPERAMENT.incorruptible.test(text));
 }
 
 /**
@@ -266,3 +266,4 @@ export function settleMisfitSecrets(cards, options = {}) {
  * @template T @param {T} text @returns {T}
  */
 export const withoutMarketWords = (text) => /** @type {T} */ (/** @type {unknown} */ (typeof text !== 'string' ? text : text.replace("the very merchants they're supposed to serve", "the very households they're supposed to serve").replace('the merchants have been keeping records', 'the households have been keeping records')));
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

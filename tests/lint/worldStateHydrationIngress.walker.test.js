@@ -160,15 +160,6 @@ describe('persisted world hydration — production ingress contracts', () => {
     expect(strictWorld).toBeLessThan(migration);
   });
 
-  test('the structured-import RPC projection crosses the same strict world boundary', () => {
-    const transaction = executable(
-      read('src/store/importReconciliationCommandTransaction.js'),
-    );
-    expect(transaction).toMatch(
-      /campaignAdmission\.entries\.map\(hydratePersistedCampaignWorld\)/,
-    );
-  });
-
   test('all current raw campaign service/admission call sites are represented above', () => {
     // Control the derivation before trusting the census: an alias walker that
     // resolved nothing would report an empty set as a clean bill of health.
@@ -204,9 +195,6 @@ describe('persisted world hydration — production ingress contracts', () => {
       + 'disabled guard, not a clean tree; the alias derivation above has rotted',
     ).toBeGreaterThan(0);
     expect(rawServiceCallers).toEqual([INGRESS]);
-    expect(supabaseAdmissionSites).toEqual([
-      'src/lib/campaigns.js',
-      'src/store/importReconciliationCommandTransaction.js',
-    ]);
+    expect(supabaseAdmissionSites).toEqual(['src/lib/campaigns.js']);
   });
 });

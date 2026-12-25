@@ -120,12 +120,14 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     expect(sectionsOf(container)).toContain('Constraint');
 
     const flaws = await comeTo(container, 'flaw');
-    const flaw = flaws[0].textContent;
-    fireEvent.click(flaws[0]);
+    // RE-AIMED (TRAIT CHOICES, the owner's words of 2026-12-25: several at once): a flaw pressed stands behind the ones there, one line written whole
+    const another = flaws.find((b) => b.getAttribute('aria-pressed') === 'false');
+    const flaw = another.textContent;
+    fireEvent.click(another);
     await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(2), { timeout: 60_000 });
     expect(watch.calls.map((c) => c.change)).toEqual([
       { kind: 'set-person-attribute', id: person.id, attribute: 'hook', value: hook },
-      { kind: 'set-person-attribute', id: person.id, attribute: 'temperament', part: 'flaw', value: flaw },
+      { kind: 'set-person-attribute', id: person.id, attribute: 'temperament', part: 'flaw', typed: [person.personality?.flaw, flaw].filter(Boolean).join(', ') },
     ]);
     // "WHAT CHANGES" NAMES THE PERSON AND THE PART, never a part's words (the twenty-third chair, 12:11 UTC, (4))
     const longs = await comeTo(container, 'goal-long');
@@ -135,10 +137,9 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     const goal = valueOf(2);
     expect(curly(goal)).toBe(goalSaid);
     const changes = container.querySelector('.tp-changes');
-    // RE-AIMED (WHAT CHANGES, 2026-12-25): a person's parts are one line, in the order of their page, and it tells what a choice moved beside them (a flaw, how they deal)
+    // RE-AIMED (WHAT CHANGES, 2026-12-25): a person's parts are one line, in the order of their page
     const items = linesOf(changes);
-    const mine = items.filter((line) => line.startsWith(`${person.name}: `)).join(', ');
-    for (const part of ['Hook', 'Flaw', 'Wants in life']) expect(mine).toContain(part);
+    expect(items.filter((line) => line.startsWith(`${person.name}: `))).toEqual([`${person.name}: Flaw, Wants in life, Hook`]);
     expect(items).not.toContain('NPCs'); // anchored: the same list is found to hold the three parts on the line above
     for (const words of [hook, flaw, goal]) expect(changes.textContent).not.toContain(words); // anchored: the same list is found to hold the three parts above
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
@@ -151,7 +152,7 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     expect(watch.persisted).toHaveLength(1);
     const saved = watch.writes[0].partial.settlement.npcs.find((p) => p.id === person.id);
     expect(saved.plotHooks[0]).toBe(hook);
-    expect(saved.personality.flaw).toBe(flaw);
+    expect(saved.personality.flaw).toBe([person.personality?.flaw, flaw].filter(Boolean).join(', '));
     expect(saved.goal.long).toBe(goal);
     expect(openPart).not.toHaveBeenCalled();
     expect(watch.store.getState().townEdit).toBeNull();
@@ -254,7 +255,7 @@ describe('(PT) one line per part, on paper: a pool option is written into it, an
     expect(linesOf(container)).toContain(`${person.name}: Hook`);
     expect(container.querySelector('.tp-changes').textContent).not.toContain('toll keeper'); // anchored: the same list is found to hold the hook line on the line above
     // words past the bound are held at the line (its limit the larger of the bound and the longest option)
-    expect(line('flaw').maxLength).toBe(30);
+    expect(line('flaw').maxLength).toBe(120); // (TRAIT CHOICES) room for eight of the longest words
     // the guard's refusal is printed in its words
     fireEvent.change(line('flaw'), { target: { value: 'un\u200Bseen' } });
     fireEvent.keyDown(line('flaw'), { key: 'Enter' });

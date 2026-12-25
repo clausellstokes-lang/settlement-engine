@@ -18,8 +18,8 @@
  *     first-party storage.
  *
  * Consent + privacy:
- *   - Three-tier consent (consent.js): research-class events are dropped unless
- *     research consent is granted; an essential opt-out / DNT silences all.
+ *   - The switches (consent.js): research-class events are dropped while research is
+ *     off, and always without an account; an essential opt-out / DNT silences all.
  *   - No PII. Coarse props only (enums, bands, counts) — never names/prose.
  *   - User id is hashed (sha-256 → 16 chars) before any third-party send.
  *   - DNT respected client-side regardless of provider.

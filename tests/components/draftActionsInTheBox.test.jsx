@@ -86,7 +86,7 @@ async function rowControls(k) {
     <div>
       <SaveToLibraryButton settlement={d.settlement} canSave={d.canSave} isMobile={d.isMobile} onSignIn={d.onSignIn} />
       <BuyThisDossier settlement={d.settlement} saveId={d.saveId} onSignIn={d.onSignIn} onNavigate={d.onNavigate} size="lg" />
-      <ExportDraftButton />
+      <div data-row="export"><ExportDraftButton /></div>
     </div>,
   );
   const out = [...container.querySelectorAll('button')].map((b) => ({
@@ -142,7 +142,11 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
       const box = boxControls(container);
       // THE WAITING LINE (the chair's T-39 point 5 (b)): in the box, where a save is possible, the purchase control's "save it first"
       // line is not drawn, since the save above it is the same act; the row drew it. Every other state: the row's controls as drawn.
-      const expected = (k.tier === 'free' && !k.saveId && k.canSave ? row.filter((c) => c.words !== WAITING) : row).map(asLine(k));
+      // RE-AIMED 2026-12-25 (the owner: "the export dossier needs to be hidden from all bookmarks"): the row's export
+      // control is no line of the box until purchases open, for any tier, the staff included; then it is back as the row drew it.
+      const stands = k.purchases ? row : row.filter((c) => c.words !== 'Export dossier');
+      const expected = (k.tier === 'free' && !k.saveId && k.canSave ? stands.filter((c) => c.words !== WAITING) : stands).map(asLine(k));
+      expect(box.some((b) => b.words === 'Export dossier'), 'the export, where the reader may export and purchases are open').toBe(!!(k.exportRight && k.purchases));
       expect(box.map(({ words, help, disabled, launch }) => ({ words, help, disabled, launch }))).toEqual(expected);
       // RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): a title that is not held is absent from the page, words and mark; a line with no held explanation draws no "?", no "About" button and no tooltip. Was: the title equal to the words behind the line's "?".
       const page = textOf(container);

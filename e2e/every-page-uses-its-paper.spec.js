@@ -37,7 +37,7 @@ const PAGES = [
   '/settlements', '/first-hundred', '/founders',
 ].filter((p, i, all) => all.indexOf(p) === i);
 /** On the site with a backend, its Gallery answered from fixed data. */
-const GALLERY = ['/gallery', ...paths(galleryHubUrls()), '/gallery/by/Wren%20of%20the%20Vale', '/gallery/no-such-town'];
+const GALLERY = ['/gallery', ...paths(galleryHubUrls()), '/gallery/by/MarrowQuill', '/gallery/no-such-town'];
 /** Signed in: the Library with nothing saved, with six settlements and at an address it does not hold, and the Account. */
 const SIGNED_IN = [['/settlements', []], ['/settlements', ['Ashford', 'Brindle', 'Coldwater', 'Dunmere', 'Eastmere', 'Fallowby']],
   ['/settlements/not-held-here', ['Ashford', 'Brindle']], ['/account', []]];
@@ -124,6 +124,13 @@ test.describe('every page uses its paper', () => {
       expect(await faults(page, path)).toEqual([]);
     });
   }
+  test('/create, the first screen after the day\'s free town', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.addInitScript(() => localStorage.setItem('sf.anon.gens', JSON.stringify({ date: new Date().toISOString().slice(0, 10), full: 1, reroll: 2 })));
+    await open(page, '/create');
+    await expect(page.getByRole('heading', { name: 'Plans' }).or(page.getByText('Plans', { exact: true })).first(), 'presence control: the two plans stand there').toBeVisible();
+    expect(await faults(page, '/create at the day\'s cap')).toEqual([]);
+  });
   // the Compendium's entries, one after another inside the open site, a part of the list to a case
   const PART = 40;
   const entries = ENTRIES.filter((p) => !beingFitted(p));
@@ -144,6 +151,7 @@ test.describe('every page of the Gallery uses its paper', () => {
       test.setTimeout(120_000);
       await stubGalleryBackend(page, {});
       await open(page, path);
+      if (path.startsWith('/gallery/by/')) await expect(page.getByRole('heading', { name: 'Settlements by MarrowQuill', exact: true }), 'presence control: the maker has a page').toBeVisible({ timeout: 20_000 });
       expect(await faults(page, path)).toEqual([]);
     });
   }
@@ -177,7 +185,8 @@ function painted(sel) {
   return null;
 }
 test.describe('the painted paper lies about its sheet: its torn sides run past the box and end there', () => {
-  // an ordinary page, and the Library's list at an address it does not hold, whose ground is a settlement's; a torn side is 130 px at the most
+  // an ordinary page, the Library's list, and the list at an address it does not hold. A torn head or foot is 130 px at the most; a side fades slowly and long
+  // since the chair's cure of 2026-12-25 (siteWash.css: up to 160 px more, and never nearer the window's edge than 24 px)
   for (const path of ['/pricing', '/settlements', '/settlements/not-held-here']) {
     test(path, async ({ page }) => {
       test.setTimeout(120_000);
@@ -189,7 +198,8 @@ test.describe('the painted paper lies about its sheet: its torn sides run past t
         await expect.poll(() => page.evaluate(painted, PAPER), { message: `${path} at ${width}: a paper is painted` }).not.toBeNull();
         for (const [side, past] of Object.entries(await page.evaluate(painted, PAPER))) {
           expect(past, `${path} at ${width}: past the sheet's ${side}`).toBeGreaterThan(0);
-          expect(past, `${path} at ${width}: past the sheet's ${side}`).toBeLessThanOrEqual(130);
+          const most = side === 'left' || side === 'right' ? Math.max(130, Math.min(290, (width - paperWidth(width)) / 2 - 24 + 1)) : 130;
+          expect(past, `${path} at ${width}: past the sheet's ${side}`).toBeLessThanOrEqual(most);
         }
       }
     });
@@ -215,6 +225,12 @@ function reach(tiles) {
   const q = (arr, f) => (arr.length ? Math.round(arr[Math.min(arr.length - 1, Math.floor(arr.length * f))]) : null);
   return [q(L, 0.02), q(R, 0.98)];
 }
+/** In the page: whether any text of it runs to a second line, and where the room of each ends. */
+function textRooms() {
+  const texts = [...document.querySelectorAll('main :is(p, dd)')].filter((el) => el.innerText.trim() && !el.querySelector('p, dd, ul, dl') && el.getBoundingClientRect().width > 1);
+  const rows = (el) => { const g = document.createRange(); g.selectNodeContents(el); const r = [...g.getClientRects()].filter((c) => c.width > 1); return r.some((c) => c.top > r[0].bottom - 2); };
+  return { runs: texts.some(rows), rooms: texts.map((el) => Math.round(el.getBoundingClientRect().right)) };
+}
 async function fills(page, path) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page, path);
@@ -222,6 +238,13 @@ async function fills(page, path) {
   const [from, to] = await page.evaluate(reach, path === '/compendium');
   // the paper stands from 200 to 1240, its words' room from 240 to 1200
   expect(from, `${path}: its words start at the paper's left`).toBeLessThanOrEqual(256);
+  // a page whose every text ends on its first line reaches only as far as its longest line: there the room each text stands in is read, which a longer one would fill
+  const { runs, rooms } = await page.evaluate(textRooms);
+  if (to < 1144 && !runs) {
+    expect(rooms.length, `${path}: control, its texts are read`).toBeGreaterThan(5);
+    expect(Math.min(...rooms), `${path}: a text's room ends short of the paper`).toBeGreaterThanOrEqual(1144);
+    return;
+  }
   expect(to, `${path}: its words reach the paper's right`).toBeGreaterThanOrEqual(1144);
 }
 test.describe('a worked page, and a page that is read, fills its paper from edge to edge, at 1440', () => {

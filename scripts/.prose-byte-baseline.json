@@ -55,38 +55,38 @@
   },
   "leaves": {
     "src/data/dossierStateProse/defense.generated.js": {
-      "raw": 303907,
-      "gzip": 40209,
+      "raw": 301745,
+      "gzip": 39237,
       "ceilingRaw": 488168,
       "ceilingGzip": 108482
     },
     "src/data/dossierStateProse/economy.generated.js": {
-      "raw": 217320,
-      "gzip": 29311,
+      "raw": 212475,
+      "gzip": 27074,
       "ceilingRaw": 393810,
       "ceilingGzip": 87513
     },
     "src/data/dossierStateProse/general.generated.js": {
-      "raw": 312611,
-      "gzip": 39518,
+      "raw": 308490,
+      "gzip": 37762,
       "ceilingRaw": 796761,
       "ceilingGzip": 177058
     },
     "src/data/dossierStateProse/power.generated.js": {
-      "raw": 140146,
-      "gzip": 19241,
+      "raw": 138306,
+      "gzip": 18755,
       "ceilingRaw": 357097,
       "ceilingGzip": 79355
     },
     "src/data/dossierStateProse/stressors.generated.js": {
-      "raw": 149242,
-      "gzip": 21034,
+      "raw": 144623,
+      "gzip": 19524,
       "ceilingRaw": 258858,
       "ceilingGzip": 57524
     },
     "src/data/dossierStateProse/warFaith.generated.js": {
-      "raw": 182103,
-      "gzip": 25318,
+      "raw": 181954,
+      "gzip": 25267,
       "ceilingRaw": 505306,
       "ceilingGzip": 112290
     },

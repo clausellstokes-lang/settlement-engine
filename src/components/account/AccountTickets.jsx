@@ -21,7 +21,6 @@ import { useScreenSteps } from '../../hooks/useScreenSteps.js';
 import { supabase } from '../../lib/supabase.js';
 import { t, tOptional } from '../../copy/index.js';
 import { SUPPORT_EMAIL, supportMailto } from '../../copy/support.js';
-import { PICTURE_WORDS } from '../../copy/supportPictures.js';
 import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
 import PictureField from '../support/PictureField.jsx';
@@ -70,7 +69,7 @@ const logged = (what, e) => console.error(`Support tickets, ${what}:`, e);
 /** Whether the server refused a ticket or a reply for its hour's limit (account-actions, 429): "Try again." would fail for an hour. */
 const tooMany = (e) => e?.context?.status === 429;
 /** The line of a message that did not go: its pictures, the hour's limit, or the rest. */
-const failure = (e, limit, other) => (e?.pictures ? PICTURE_WORDS.notSent : t(tooMany(e) ? limit : other));
+const failure = (e, limit, other) => (e?.pictures ?? t(tooMany(e) ? limit : other));
 /** As the box draws them: General first (the starting choice), A to Z by the words printed, Other last (LISTS 156). */
 const CATEGORIES_DRAWN = ['general', ...orderByName(CATEGORIES.filter((c) => c !== 'general' && c !== 'other'), (c) => CATEGORY_LABEL[c]), 'other'];
 
@@ -272,11 +271,11 @@ export default function AccountTickets({ operatorMessage = null }) {
         </span>
         {view === 'list' && (
           <>
-            <Button variant="ghost" size="sm" onClick={loadTickets}>
+            <Button variant="secondary" size="md" onClick={loadTickets}>
               Reload
             </Button>
             {/* "New ticket" is this part's one gold blot (the shared button's main action). */}
-            <Button variant="primary" size="sm" onClick={() => {
+            <Button variant="primary" size="md" onClick={() => {
               setError(null); setLinkedOperatorMessageId(null);
               setSubject(''); setMessage(''); setCategory('general'); setPriority('normal'); setSettlementId(''); newPictures.clear();
               goToScreen('create');
@@ -296,7 +295,7 @@ export default function AccountTickets({ operatorMessage = null }) {
 
       <div style={{ fontSize: FS['14'], color: SECOND, lineHeight: 1.5 }}>
         Support answers here, and an email tells you when it has. You can also write to{' '}
-        <a href={supportMailto()} style={{ color: GOLD_TXT, fontWeight: 600 }}>
+        <a href={supportMailto()} style={{ color: 'inherit', textDecoration: 'underline' }}>
           {SUPPORT_EMAIL}
         </a>.
       </div>
@@ -375,7 +374,7 @@ export default function AccountTickets({ operatorMessage = null }) {
           <Named name="Link to the settlement (optional)">
             {(id) => <input aria-labelledby={id} type="text" value={settlementId} onChange={(e) => setSettlementId(e.target.value)} style={inputStyle} />}
           </Named>
-          <Button variant="primary" size="lg" busy={creating} style={{ alignSelf: 'flex-start' }}
+          <Button variant="primary" size="md" busy={creating} style={{ alignSelf: 'flex-start' }}
             onClick={submitCreate} disabled={creating || newPictures.reading || !subject.trim() || !message.trim()}>
             {creating ? 'Creating your ticket…' : 'Create ticket'}
           </Button>
@@ -429,7 +428,7 @@ export default function AccountTickets({ operatorMessage = null }) {
               </Named>
               <PictureField held={replyPictures} busy={replying} />
             </div>
-            <Button variant="gold" size="md" busy={replying} fullWidth={isMobile}
+            <Button variant="primary" size="md" busy={replying} fullWidth={isMobile}
               onClick={submitReply} disabled={replying || replyPictures.reading || !replyBody.trim()}>
               Reply
             </Button>

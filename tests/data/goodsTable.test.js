@@ -8,7 +8,7 @@ import { TIER_ORDER } from '../../src/data/constants.js';
 import { catalogIdForName, institutionalCatalog, INSTITUTION_TIERS } from '../../src/data/institutionalCatalog.js';
 import { CRISIS_SERVICES } from '../../src/data/crisisServices.js';
 import { CRISIS_GOODS, DUG_GROUNDS, GOODS_NUMBERS, GOODS_TABLE, MAGIC_TRADE, MANY_CRAFTS, SERVICE_MIDDLES, SMUGGLERS } from '../../src/data/goodsTable.js';
-import { PRICED_AS, SERVICE_GOODS, SERVICE_INPUTS, SERVICE_INPUTS_BESIDES, SERVICE_SHARES, SERVICE_WORTH } from '../../src/data/serviceInputs.js';
+import { PRICED_AS, SERVICE_GOODS, SERVICE_INPUTS, SERVICE_INPUTS_BESIDES, SERVICE_NEEDS, SERVICE_SHARES, SERVICE_WORTH } from '../../src/data/serviceInputs.js';
 import { SERVICE_KINDS } from '../../src/data/serviceKinds.js';
 import { CARRIED_KINDS, SUPPLY_GOODS } from '../../src/data/supplyGoods.js';
 import { SUPPLY_GROUNDS, SUPPLY_RECIPES } from '../../src/data/supplyRecipes.js';
@@ -72,5 +72,12 @@ describe('goodsTable and serviceInputs: every name they use is one the site know
     const shared = Object.values(SERVICE_SHARES).flatMap((s) => [...Object.keys(s.shares || {}), ...Object.keys(s.always || {}), ...Object.keys(s.besides || {}), ...(s.needs || [])]);
     const used = Object.values(SERVICE_KINDS).filter((k) => k.priced).flatMap((k) => [...k.uses, ...Object.values(k.services).flat().flatMap((e) => e.uses || [])]);
     expect([...new Set([...shared, ...used])].filter((good) => !known(good))).toEqual([]);
+  });
+  it('what a service can\'t be done without: entries that somebody pays for, and lines of goods that are counted', () => {
+    const paid = Object.values(SERVICE_KINDS).filter((k) => k.priced).flatMap((k) => Object.keys(k.services));
+    expect(Object.keys(SERVICE_NEEDS).filter((name) => !paid.includes(name))).toEqual([]);
+    const needed = Object.values(SERVICE_NEEDS).flat();
+    expect(needed.filter((line) => !line.length)).toEqual([]);
+    expect([...new Set(needed.flat())].filter((good) => !COUNTED.includes(SERVICE_GOODS[good] ?? good) && !['warmth', 'fire'].includes(/** @type {string} */ (SERVICE_GOODS[good])))).toEqual([]);
   });
 });

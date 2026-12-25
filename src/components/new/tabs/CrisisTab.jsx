@@ -44,7 +44,7 @@ import EntityLink from '../../primitives/EntityLink.jsx';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { slugify } from '../../../kernel/slugify.js';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionHead, GroupLabel, DeviceRule, labelWords } from '../../organic/Devices.jsx';
+import { SectionHead, GroupLabel, DeviceRule, Verb, labelWords } from '../../organic/Devices.jsx';
 import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { entityAnchor } from '../../../domain/dossier/entityLinks.js';
 import { composeCrisisPage, CRISIS_PAGE_COPY, stakeRowsOf } from '../../../domain/crisis/crisisPage.js';
@@ -109,7 +109,7 @@ function CastEditor({ section, roster, onDone, onRevert, onClose }) {
 }
 
 /** One crisis: the event, the cast, the stakes, the levers, what is seen first, the escalation. */
-export function CrisisSection({ section, canAuthor = false, roster = [], settlement = null }) {
+export function CrisisSection({ section, canAuthor = false, roster = [], settlement = null, onOpen = null }) { // `onOpen`: among the search's results its event line is the way to this page
   const { ref } = useEntityFocus(section.id);
   const editMode = useStore((s) => s.editMode);
   const applyUserEditAction = useStore((s) => s.applyUserEditAction);
@@ -120,7 +120,8 @@ export function CrisisSection({ section, canAuthor = false, roster = [], settlem
     <section ref={ref} id={entityAnchor('crisis', { id: section.id })} data-testid="crisis-section" data-crisis={section.type}
       className="lk-block lk-crisis-section">
       <DeviceRule variant="rubric" />
-      <SectionHead id={headAddressOf(section)}><span data-testid="crisis-event" className="lk-crisis-event">{section.line}</span></SectionHead>
+      {onOpen ? <p className="lk-entry__lead"><span className="lk-entry__name lk-crisis-event"><Verb onAction={onOpen}>{section.line}</Verb></span></p>
+        : <SectionHead id={headAddressOf(section)}><span data-testid="crisis-event" className="lk-crisis-event">{section.line}</span></SectionHead>}
       {section.summary && <p className="lk-crisis-prose">{section.summary}</p>}
       {/* THE CARD'S ONE QUOTE (S-G1; ruling 8: the crisis card is ranked first): under the summary */}
       <CardVoice kind="crisis" id={crisisCardId(section)} />

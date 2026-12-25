@@ -11,7 +11,7 @@
  * Library" stands on the settlement's page, as for any other.
  *
  * IT IS A CURATED SEED, NOT A FREE GENERATION: `intent: 'sampleFork'` skips the visitor's daily cap and leaves the day's allowance
- * unspent. The size gate still applies (a city is beyond a visit without an account: hooks/useSignInFirst.js).
+ * unspent, and no size is refused: every sample is open to a visitor without an account, the city too (the owner, 2026-12-25).
  *
  * AND NO REFUSAL IS SILENT: every way out without a settlement leaves the lane's registered reason, which the cards render through
  * primitives/RefusalNotice.jsx (the `refusal` this hook returns), above the cards, and a refusal never navigates.
@@ -22,7 +22,7 @@ import { useState } from 'react'; import { usedTool } from '../lib/usage.js';
 import { useStore } from '../store/index.js';
 import { GENERATION_INTENT_SAMPLE_FORK } from '../lib/generationIntent.js';
 import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
-import { visitOf } from '../lib/sampleVisit.js';
+import { noteVisited, visitOf } from '../lib/sampleVisit.js';
 import { askForWords } from '../lib/sampleWordsLoad.js';
 
 /**
@@ -46,7 +46,7 @@ export default function useSampleFork({ onNavigate }) {
       const forged = await generate(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, ...options, at: REFUSAL_SURFACES.FOUNDING_WORLDS });
       // A refusal is already recorded by the gate that made it; rendering it is all
       // that is left, and NAVIGATING AWAY FROM IT is what left the reader with nothing.
-      if (!forged) return; usedTool('founding_worlds', 'visit');
+      if (!forged) return; noteVisited(forged); usedTool('founding_worlds', 'visit');
       onNavigate?.('generate');
     } catch {
       // The lane records the reason before it re-throws; the cards' notice renders it.

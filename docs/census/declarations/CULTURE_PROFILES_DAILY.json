@@ -19,7 +19,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.germanic.builtForm[0]",
-     "text": "Timber-framed street houses cluster around a central green, with stone kept for the larger halls.",
+     "text": "Timber-framed houses stand round a central green, and only the larger halls are stone.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -30,7 +30,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.germanic.builtForm[1]",
-     "text": "Farmsteads and craft yards form compact wards around a hall, church, or fortified manor.",
+     "text": "Farmsteads and craft yards are packed close round a hall, a church, or a fortified manor.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -56,7 +56,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.germanic.civicPattern[0]",
-     "text": "Household heads, landed patrons, and craft associations negotiate authority through customary rights.",
+     "text": "Household heads, landowners, and the crafts settle between them who decides what, by old custom.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -66,7 +66,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.germanic.civicPattern[1]",
-     "text": "A lordly court shares practical administration with guild officers and sworn neighbourhood representatives.",
+     "text": "A lordly court runs the place together with guild officers and people sworn in from each neighbourhood.",
      "needs": [
       "ruler: lord"
      ],
@@ -94,7 +94,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.germanic.exchangePattern[0]",
-     "text": "Guild-regulated craft production and overland fairs organize exchange.",
+     "text": "The guilds set the rules for what is made, and much of it is sold at fairs.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -105,7 +105,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.germanic.exchangePattern[1]",
-     "text": "Estate dues, pedlars, and merchant associations connect farms to specialist workshops.",
+     "text": "What the farms grow reaches the workshops as dues, in pedlars' packs, and through the merchants.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -131,7 +131,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.germanic.foodways[0]",
-     "text": "Grain, orchard produce, preserved meat, dairy, and ale anchor the local table.",
+     "text": "Meals are grain, orchard fruit, preserved meat, and dairy, with ale to drink.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -141,7 +141,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.germanic.foodways[1]",
-     "text": "Rye or barley breads, pottage, smoked foods, and seasonal livestock products dominate ordinary meals.",
+     "text": "An ordinary meal is rye or barley bread, pottage, smoked food, and whatever the livestock give that season.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -168,7 +168,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.germanic.sacredLife[0]",
-     "text": "Parish observance coexists with household customs, saints, oath sites, and seasonal rites.",
+     "text": "Alongside the parish feasts there are household customs, saints, oath sites, and seasonal rites.",
      "needs": [
       "institution: temple"
      ],
@@ -181,7 +181,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.germanic.sacredLife[1]",
-     "text": "The sacred calendar is public and institutional, while wells, groves, and family memorials retain local weight.",
+     "text": "The holy days are public, but people still go to their own wells, groves, and family memorials.",
      "needs": [
       "institution: temple"
      ],
@@ -219,7 +219,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.germanic.defensePattern[0]",
-     "text": "Defence starts with earthworks and timber palisades and turns to gated stone only as wealth and threat increase.",
+     "text": "Defence starts with earthworks and timber palisades. Gated stone comes later, once there is the money for it and the need.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -257,7 +257,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.germanic.socialTexture[0]",
-     "text": "Household, guild, parish, and estate obligations overlap; authority is visible through office and reciprocal duty.",
+     "text": "A person owes duties to household, guild, parish, and estate all at once, and is owed some in return.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -268,7 +268,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.germanic.socialTexture[1]",
-     "text": "Craft reputation and customary rights matter almost as much as formal rank in daily disputes.",
+     "text": "In everyday disputes a good name in the craft and an old right count for almost as much as rank.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -292,7 +292,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.latin.builtForm[0]",
-     "text": "Masonry courtyard buildings and tiled roofs gather around public squares and processional streets.",
+     "text": "Stone houses with tiled roofs and courtyards face the public squares and processional streets.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -302,7 +302,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.latin.builtForm[1]",
-     "text": "Dense street blocks open into arcades, fountains, markets, and reused monumental precincts.",
+     "text": "The close-built lanes open onto arcades, fountains, markets, and old monuments put to new use.",
      "needs": [
       "market"
      ],
@@ -330,7 +330,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.latin.civicPattern[0]",
-     "text": "Councils, magistrates, patrons, and legal corporations compete through offices, charters, and public works.",
+     "text": "Councils, magistrates, patrons, and corporations try to outdo one another with offices, charters, and public works.",
      "needs": [
       "court",
       "court sits"
@@ -343,7 +343,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.latin.civicPattern[1]",
-     "text": "Civic office and private patronage are intertwined; public generosity is a recognized route to influence.",
+     "text": "Most people in office have a patron behind them, and paying for something public is a known way to gain influence.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -367,7 +367,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.latin.exchangePattern[0]",
-     "text": "Contract, warehousing, tolls, and notarial practice support long-distance commerce.",
+     "text": "Long-distance trade runs on written contracts, warehousing, tolls, and sealed papers.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -377,7 +377,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.latin.exchangePattern[1]",
-     "text": "Urban markets aggregate agricultural estates, workshops, and regional shipping into a documented tax base.",
+     "text": "Farm goods, workshop goods, and cargoes all come to market, where they are written down and taxed.",
      "needs": [
       "market",
       "navigable"
@@ -417,7 +417,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.latin.foodways[0]",
-     "text": "Bread grains, pulses, garden produce, oil or rendered fats, wine, and preserved fish form the staple pattern.",
+     "text": "Bread, pulses, garden produce, oil or rendered fat, wine, and preserved fish are everyday food.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -427,7 +427,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.latin.foodways[1]",
-     "text": "Market vendors and shared dining customs make food distribution visibly civic.",
+     "text": "Food is sold at the market, and meals are eaten together.",
      "needs": [
       "market"
      ],
@@ -456,7 +456,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.latin.sacredLife[0]",
-     "text": "Shrines, processions, confraternities, and formal priesthoods share the public religious calendar.",
+     "text": "Shrines, confraternities, and priesthoods each have their days in the public calendar, and their processions.",
      "needs": [
       "institution: temple"
      ],
@@ -468,7 +468,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.latin.sacredLife[1]",
-     "text": "Household devotion and civic cult practice overlap in festivals, memorials, and patronage.",
+     "text": "The same festivals and memorials are kept at home and in public, and a patron often pays.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -494,7 +494,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.latin.defensePattern[0]",
-     "text": "Where a place can pay for them, masonry defences, watch posts, and road gates are kept as civic infrastructure.",
+     "text": "Where a place can pay for them, stone defences, watch posts, and road gates are maintained out of the public purse.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -503,7 +503,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.latin.defensePattern[1]",
-     "text": "Professional guards supplement levy forces organized by district and patron.",
+     "text": "Paid guards stand beside a levy called up by district and by patron.",
      "needs": [
       "militia"
      ],
@@ -533,7 +533,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.latin.socialTexture[0]",
-     "text": "Public standing is negotiated through family networks, office, clientage, law, and visible contribution to civic life.",
+     "text": "Standing comes from family, office, a good patron, the law, and what a person has done for the public.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -541,7 +541,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.latin.socialTexture[1]",
-     "text": "Squares and courts make politics unusually public even when decisions are settled through private patronage.",
+     "text": "Politics is argued out in the squares and courts, though a patron has often settled the matter beforehand.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -567,7 +567,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.celtic.builtForm[0]",
-     "text": "Older round or oval compounds sit among later rectangular halls, linked by winding lanes with no set grid.",
+     "text": "The older compounds are round or oval and the later halls square-built, with lanes winding between them.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -575,7 +575,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.celtic.builtForm[1]",
-     "text": "A dispersed settlement has grown inward around an assembly green, defended height, or sacred enclosure.",
+     "text": "What began as scattered houses has filled in round an assembly green, a defended height, or a sacred enclosure.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -601,7 +601,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.celtic.civicPattern[0]",
-     "text": "Kin groups, oath relationships, learned mediators, and an assembly divide political authority.",
+     "text": "Power is split between the kin groups and an assembly, held together by oaths and by learned mediators.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -611,7 +611,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.celtic.civicPattern[1]",
-     "text": "Leadership depends on hospitality, judgement, and alliance maintenance as much as coercive office.",
+     "text": "A leader gets as far by hospitality, fair judgement, and keeping allies as by holding office.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -635,7 +635,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.celtic.exchangePattern[0]",
-     "text": "Pastoral wealth, seasonal fairs, metalwork, and gift exchange connect dispersed households.",
+     "text": "Households are scattered, and meet at seasonal fairs to trade animals, metalwork, and gifts.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -646,7 +646,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.celtic.exchangePattern[1]",
-     "text": "Buying and selling go on beside tribute, fosterage, and reciprocal obligations between kin groups.",
+     "text": "Kin groups buy and sell, but they also pay tribute, foster one another's children, and owe each other favours.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -670,7 +670,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.celtic.foodways[0]",
-     "text": "Oats or barley, dairy, cattle products, woodland foods, fish, and seasonal preserves shape the table.",
+     "text": "Meals are oats or barley with dairy, meat from the cattle, fish, woodland food, and preserves in their season.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -680,7 +680,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.celtic.foodways[1]",
-     "text": "Herds and field grain set a strongly seasonal food calendar.",
+     "text": "The herds and the field grain decide what is eaten in each season.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -707,7 +707,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.celtic.sacredLife[0]",
-     "text": "Sacred enclosures, wells, groves, learned keepers, and household observances form a layered ritual landscape.",
+     "text": "People go to wells, groves, and sacred enclosures, each with its keeper, and keep their own rites at home.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -717,7 +717,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.celtic.sacredLife[1]",
-     "text": "Ritual authority is distributed among formal sanctuaries, seasonal gatherings, and place-based customs.",
+     "text": "Sanctuaries, seasonal gatherings, and old local customs each have a say in how the rites are kept.",
      "needs": [
       "institution: temple"
      ],
@@ -757,7 +757,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.celtic.defensePattern[1]",
-     "text": "War bands and kin levies assemble around a smaller retinue of experienced fighters.",
+     "text": "A few experienced fighters make up the retinue, and war bands and kin levies gather round them.",
      "needs": [
       "militia"
      ],
@@ -795,7 +795,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.celtic.socialTexture[0]",
-     "text": "Kinship and neighbourhood obligations carry legal force, while poets, judges, and mediators preserve public memory.",
+     "text": "What people owe their kin and neighbours is law here, and poets, judges, and mediators remember who owes what.",
      "needs": [
       "court",
       "court sits"
@@ -808,7 +808,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.celtic.socialTexture[1]",
-     "text": "Status is made visible through generosity, oath keeping, and the ability to mobilize relatives and clients.",
+     "text": "A person of standing gives freely, keeps oaths, and can call out relatives and clients.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -832,7 +832,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.arabic.builtForm[0]",
-     "text": "Shaded lanes connect inward-looking courtyard buildings, arcades, gardens, and managed water points.",
+     "text": "The houses open onto courtyards inside, and shaded lanes lead on to arcades, gardens, and water.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -840,7 +840,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.arabic.builtForm[1]",
-     "text": "Dense masonry quarters open onto caravan yards, covered lanes, and planted courtyards.",
+     "text": "Between the close-built stone houses are caravan yards, covered lanes, and planted courtyards.",
      "needs": [],
      "excludes": [
       "crisis: threat"
@@ -879,7 +879,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.arabic.civicPattern[0]",
-     "text": "Judges, endowed institutions, leading households, and merchant notables share administration.",
+     "text": "The judges, the endowments, the leading households, and the great merchants run the place between them.",
      "needs": [
       "court",
       "court sits"
@@ -892,7 +892,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.arabic.civicPattern[1]",
-     "text": "Formal law and charitable endowment sit beside neighbourhood mediation and courtly patronage.",
+     "text": "People turn to the law, to an endowment, to a mediator they know, or to a patron at court.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -918,7 +918,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.arabic.exchangePattern[0]",
-     "text": "Caravan organization, brokerage, credit, warehousing, and inspected weights sustain regional exchange.",
+     "text": "Caravans, brokers, and lenders keep the region's trade going, with warehousing and inspected weights.",
      "needs": [],
      "excludes": [
       "crisis: threat"
@@ -930,7 +930,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.arabic.exchangePattern[1]",
-     "text": "Merchant partnerships and route intelligence connect local workshops to long-distance trade.",
+     "text": "Merchants go into partnership, share news of the routes, and sell the workshops' goods far away.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -956,7 +956,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.arabic.foodways[0]",
-     "text": "Flatbreads, grains, pulses, dates or orchard fruits, dairy, spices, and irrigated garden produce anchor meals.",
+     "text": "A meal is flatbread with grains, pulses, dairy, spices, dates or orchard fruit, and what the watered gardens give.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -966,7 +966,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.arabic.foodways[1]",
-     "text": "Water access and preservation skill determine the balance between local produce and caravan-borne staples.",
+     "text": "Where water is short, or food will not keep, more has to come by caravan.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -993,7 +993,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.arabic.sacredLife[0]",
-     "text": "Daily observance, schools, charitable endowments, pilgrimage traffic, and neighbourhood shrines organize sacred life.",
+     "text": "Prayers, schools, charities, neighbourhood shrines, and passing pilgrims make faith a part of every day.",
      "needs": [
       "institution: school"
      ],
@@ -1008,7 +1008,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.arabic.sacredLife[1]",
-     "text": "Religious institutions also support law, education, hospitality, water, and relief for travellers.",
+     "text": "The houses of the faith also teach, settle disputes, look after the water, and take in travellers.",
      "needs": [
       "institution: temple"
      ],
@@ -1046,7 +1046,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.arabic.defensePattern[0]",
-     "text": "Controlled gates, towers, citadels, and protected water infrastructure define strategic defence.",
+     "text": "Defence means guarded gates, towers, citadels, and a protected water supply.",
      "needs": [
       "gate"
      ],
@@ -1058,7 +1058,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.arabic.defensePattern[1]",
-     "text": "Mounted patrols and household troops reinforce ward-based watches.",
+     "text": "Each ward has its watch, backed by mounted patrols and household troops.",
      "needs": [
       "watch"
      ],
@@ -1097,7 +1097,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.arabic.socialTexture[0]",
-     "text": "Neighbourhood, household, legal, charitable, and commercial obligations intersect in streets and courtyards.",
+     "text": "In any one courtyard people may be neighbours, kin, business partners, and parties to the same lawsuit.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1105,7 +1105,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.arabic.socialTexture[1]",
-     "text": "Hospitality, reputation, contract, and access to mediation are practical forms of social capital.",
+     "text": "It pays to be known as a good host, to keep a contract, and to have someone who will mediate for you.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1141,7 +1141,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.norse.builtForm[1]",
-     "text": "A compact hall-centred settlement stretches along the best shoreline, roadstead, or defensible ridge.",
+     "text": "The houses keep close to the hall and run along the best of the shore or the ridge.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1167,7 +1167,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.norse.civicPattern[0]",
-     "text": "Household leaders and law speakers bargain in assembly beneath a chieftain or royal representative.",
+     "text": "Household leaders and law speakers bargain in the assembly, under a chieftain or a royal officer.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1177,7 +1177,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.norse.civicPattern[1]",
-     "text": "Authority depends on followings, ships, land, judgements, and the public distribution of wealth.",
+     "text": "A leader is judged by followers, ships, land, verdicts, and how much is given away in public.",
      "needs": [
       "navigable"
      ],
@@ -1205,7 +1205,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.norse.exchangePattern[0]",
-     "text": "Maritime trade, seasonal voyaging, fishing, pastoral production, and portable wealth drive exchange.",
+     "text": "People trade by sea, go on voyages in season, fish, keep animals, and carry their wealth with them.",
      "needs": [
       "coast"
      ],
@@ -1217,7 +1217,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.norse.exchangePattern[1]",
-     "text": "Halls serve as trading places before specialized commercial institutions emerge.",
+     "text": "Trading is done in the halls until there is somewhere better for it.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1252,7 +1252,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.norse.foodways[0]",
-     "text": "Barley, dairy, preserved fish or meat, hardy greens, and seasonal livestock products dominate.",
+     "text": "Barley, dairy, hardy greens, and preserved fish or meat are usual, and more from the livestock in season.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1263,7 +1263,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.norse.foodways[1]",
-     "text": "Smoking, drying, fermenting, and winter storage are central household technologies.",
+     "text": "Every household smokes, dries, ferments, and stores food for the winter.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1289,7 +1289,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.norse.sacredLife[0]",
-     "text": "Household rites, oath sites, burial memory, feast days, and formal sanctuaries overlap.",
+     "text": "Rites are kept at home, at the oath sites, by the graves, on feast days, and in the sanctuaries.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1299,7 +1299,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.norse.sacredLife[1]",
-     "text": "Religious authority remains distributed between local ritual specialists and powerful patrons.",
+     "text": "The say over the rites is shared by those who know them and the patrons who pay for them.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1323,7 +1323,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.norse.defensePattern[0]",
-     "text": "Readily mobilized crews come first; ringworks, earth banks, and beacon systems follow where a place can man them.",
+     "text": "The crews are the first defence. Ringworks, earth banks, and beacons come where there are people to man them.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1332,7 +1332,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.norse.defensePattern[1]",
-     "text": "A warrior following provides the permanent core around which levy and ship crews assemble.",
+     "text": "A warrior following is kept all year, and the levy and the ships' crews gather round it.",
      "needs": [
       "navigable"
      ],
@@ -1361,7 +1361,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.norse.socialTexture[0]",
-     "text": "Law, household reputation, reciprocal gifts, and access to ships or land structure public standing.",
+     "text": "What counts is the law, a household's good name, gifts given and returned, and a share in ships or land.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1370,7 +1370,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.norse.socialTexture[1]",
-     "text": "Seasonal scarcity makes storage, mutual aid, and dependable leadership visibly political.",
+     "text": "In the hard season people remember who stored enough, who shared, and who kept their word.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1396,7 +1396,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.slavic.builtForm[0]",
-     "text": "Timber compounds, kitchen gardens, workshops, and communal greens spread along a riverbank or defensible rise.",
+     "text": "Timber compounds, kitchen gardens, workshops, and communal greens spread along a riverbank or up a rise that is easy to defend.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1405,7 +1405,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.slavic.builtForm[1]",
-     "text": "A tight older core is surrounded by farm lanes, yards, sheds, and newer streets.",
+     "text": "Farm lanes, yards, sheds, and newer streets have grown up round a tight old centre.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1429,7 +1429,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.slavic.civicPattern[0]",
-     "text": "Communal assemblies, household elders, service elites, and princely or appointed officers share authority.",
+     "text": "The assembly and the elders share power with the families that serve the court and the officers it sends.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1439,7 +1439,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.slavic.civicPattern[1]",
-     "text": "Collective land and labour customs coexist with tribute, estate, and court obligations.",
+     "text": "Land and work are shared by custom, and tribute, estate dues, and service at court are owed on top.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1463,7 +1463,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.slavic.exchangePattern[0]",
-     "text": "River trade, forest products, grain, wax, furs, and seasonal fairs connect households to wider routes.",
+     "text": "Grain, wax, furs, and forest goods go by river or to the seasonal fairs.",
      "needs": [
       "river",
       "exports"
@@ -1478,7 +1478,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.slavic.exchangePattern[1]",
-     "text": "Communal production and itinerant merchants precede more formal guild and warehouse systems.",
+     "text": "People make things together and sell to travelling merchants. Guilds and warehouses come later.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1502,7 +1502,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.slavic.foodways[0]",
-     "text": "Rye, millet, cabbage, mushrooms, river fish, dairy, and preserved forest foods form the staple pattern.",
+     "text": "Rye, millet, cabbage, and mushrooms are daily food, and so are river fish, dairy, and preserves from the forest.",
      "needs": [
       "river"
      ],
@@ -1514,7 +1514,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.slavic.foodways[1]",
-     "text": "Fermentation, pickling, and drying stretch the harvest through winter.",
+     "text": "Much of the harvest is pickled, fermented, or dried to last the winter.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1541,7 +1541,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.slavic.sacredLife[0]",
-     "text": "Formal temples or churches coexist with ancestor customs, seasonal festivals, springs, and household rites.",
+     "text": "People go to temple or church, and also honour the ancestors and the springs, and keep the season's festivals and rites at home.",
      "needs": [
       "institution: temple"
      ],
@@ -1551,7 +1551,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.slavic.sacredLife[1]",
-     "text": "Sacred life follows both an institutional calendar and the agricultural year.",
+     "text": "Some holy days are fixed by the calendar and some by the fields.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1575,7 +1575,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.slavic.defensePattern[0]",
-     "text": "Palisades, ditches, river barriers, and fortified compounds provide layered defence.",
+     "text": "An attacker has the river, the ditches, and the palisade to get past, and then the fortified compounds.",
      "needs": [
       "palisade",
       "river"
@@ -1613,7 +1613,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.slavic.socialTexture[0]",
-     "text": "Household and communal labour obligations are enforced through reputation, assembly, and local office.",
+     "text": "Anyone who skips their share of the common work hears of it from the neighbours, the assembly, and the officers.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1621,7 +1621,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.slavic.socialTexture[1]",
-     "text": "Shared water and seasonal work make private life unusually communal.",
+     "text": "With shared water and shared work in season, people have little private life.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1646,7 +1646,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.east_asian.builtForm[0]",
-     "text": "Walled compounds, tiled roofs, axial streets, shop houses, and garden courts organize distinct wards.",
+     "text": "Each ward is laid out on straight streets, with shop houses, walled compounds, tiled roofs, and garden courts.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1657,7 +1657,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.east_asian.builtForm[1]",
-     "text": "A planned civic axis runs straight to the administrative compound, with wards laid out on either side.",
+     "text": "One straight street runs to the administrative compound, with the wards laid out on either side.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1684,7 +1684,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.east_asian.civicPattern[0]",
-     "text": "Administrative officers, lineage organizations, neighbourhood heads, guilds, and landed patrons overlap.",
+     "text": "Officials, lineages, neighbourhood heads, guilds, and landowners all decide things, and often the same things.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1695,7 +1695,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.east_asian.civicPattern[1]",
-     "text": "Written office and examination or appointment coexist with household, temple, and merchant authority.",
+     "text": "Officials are examined or appointed, but households, temples, and merchants have authority of their own.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1721,7 +1721,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.east_asian.exchangePattern[0]",
-     "text": "Guild brokerage, regulated weights and prices, roads or canals, and standardized records support exchange.",
+     "text": "Weights and prices are regulated, guilds act as brokers, and what moves by road or canal is written down.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1731,7 +1731,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.east_asian.exchangePattern[1]",
-     "text": "Merchant associations connect specialist craft wards to agricultural hinterlands and long routes.",
+     "text": "Merchant associations buy from the craft wards and the farms, and send the goods a long way.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1757,7 +1757,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.east_asian.foodways[0]",
-     "text": "Rice or millet, wheat foods, soy or pulse products, vegetables, tea, fish, and preserved condiments vary by ecology.",
+     "text": "The usual foods are rice or millet, wheat, soy or pulses, vegetables, and fish, with tea and pickles.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1767,7 +1767,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.east_asian.foodways[1]",
-     "text": "Fermentation, careful use of water, and intensive garden plots shape the food supply.",
+     "text": "Small garden plots are carefully watered, and much of what they give is fermented.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1791,7 +1791,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.east_asian.sacredLife[0]",
-     "text": "Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional centre.",
+     "text": "There are temples, shrines, household rites, ancestors, philosophers, and rites of state, with none above the rest.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1799,7 +1799,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.east_asian.sacredLife[1]",
-     "text": "Ritual calendars connect family memorials, neighbourhood festivals, pilgrimage, and civic legitimacy.",
+     "text": "The calendar has days for family memorials, neighbourhood festivals, pilgrimage, and the rites of government.",
      "needs": [],
      "excludes": [
       "crisis: threat"
@@ -1836,7 +1836,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.east_asian.defensePattern[1]",
-     "text": "Any armed service, levied or paid, is organized through districts and administrative chains.",
+     "text": "Anyone who serves under arms, levied or paid, is enrolled by district.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1862,7 +1862,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.east_asian.socialTexture[0]",
-     "text": "Office, household seniority, lineage, guild membership, education, and neighbourhood duty create intersecting hierarchies.",
+     "text": "A person may rank high by office, age, lineage, or guild, and lower by learning or neighbourhood duty.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1872,7 +1872,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.east_asian.socialTexture[1]",
-     "text": "Disputes often move through family, guild, or official intermediaries before becoming public contests.",
+     "text": "A dispute often goes to the family, the guild, or an official before it becomes public.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1896,7 +1896,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.builtForm[0]",
-     "text": "Residential compounds and gardens radiate from a raised civic-ritual precinct and broad market plaza.",
+     "text": "Houses and gardens spread out from a raised ceremonial precinct and a broad market plaza.",
      "needs": [
       "market"
      ],
@@ -1908,7 +1908,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.builtForm[1]",
-     "text": "Causeways, terraces, canals or reservoirs connect dense neighbourhoods to monumental public space.",
+     "text": "Crowded neighbourhoods are joined to the great plazas by causeways, terraces, and canals or reservoirs.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1935,7 +1935,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.civicPattern[0]",
-     "text": "Ward leaders, tribute officers, priestly institutions, military societies, and dynastic households divide authority.",
+     "text": "The ward leaders, the tribute officers, the priestly houses, the warrior societies, and the ruling families share power.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1946,7 +1946,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.civicPattern[1]",
-     "text": "Markets and neighbourhood organizations operate inside a wider system of civic labour and tribute.",
+     "text": "The market and the neighbourhoods run their own affairs, but everyone owes labour and tribute.",
      "needs": [
       "market"
      ],
@@ -1972,7 +1972,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.exchangePattern[0]",
-     "text": "Professional merchants, tribute redistribution, and specialist craft production drive exchange.",
+     "text": "Merchants and specialist crafts do the trading, and tribute is gathered in and shared out again.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1980,7 +1980,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.exchangePattern[1]",
-     "text": "Porters, canoe traffic where possible, and managed causeways move staple and prestige goods.",
+     "text": "Food and fine goods travel on people's backs, along the causeways, and by canoe where there is water.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2005,7 +2005,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.foodways[0]",
-     "text": "Maize, beans, squash, chile, tomatoes, greens, cacao, and locally available fish or game form the staple pattern.",
+     "text": "Maize, beans, and squash come first, then chillies, tomatoes, greens, cacao, and any fish or game there is.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2015,7 +2015,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.foodways[1]",
-     "text": "Maize and other grain, grown intensively and redistributed through tribute, support dense populations.",
+     "text": "So many people can be fed because maize and other grain are grown intensively and shared out through tribute.",
      "needs": [
       "population: >= middling"
      ],
@@ -2042,7 +2042,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.sacredLife[0]",
-     "text": "Calendar rites, neighbourhood temples, household offerings, pilgrimage, and civic ceremony are materially intertwined.",
+     "text": "Offerings are made at home and in the neighbourhood temples, and the calendar sets the pilgrimages and public rites.",
      "needs": [
       "institution: temple"
      ],
@@ -2056,7 +2056,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.sacredLife[1]",
-     "text": "Ritual specialists track agricultural, dynastic, and communal obligations through a public festival cycle.",
+     "text": "Those who keep the calendar say when the rites for the fields, the ruling house, and the people fall due.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2082,7 +2082,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.defensePattern[0]",
-     "text": "Terraces, causeways, controlled approaches, fortified heights, and organized military orders shape defence.",
+     "text": "The defence is made of terraces, causeways, guarded approaches, fortified heights, and military orders.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2123,7 +2123,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.socialTexture[0]",
-     "text": "Ward membership, craft specialization, craft standing, tribute duty, and ritual office structure public life.",
+     "text": "People are known by their ward, their craft, the tribute they owe, and any part they have in the rites.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2131,7 +2131,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.socialTexture[1]",
-     "text": "Civic labour and festival obligations make the settlement a visibly collective project.",
+     "text": "Everyone takes a turn at the common work and at the festivals.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2155,7 +2155,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.south_asian.builtForm[0]",
-     "text": "Dense bazaar streets, occupational quarters, courtyard homes, shrines, tanks, and shaded arcades interlock.",
+     "text": "Bazaars, shrines, tanks, and shaded arcades are packed in among courtyard houses, with a quarter for each trade.",
      "needs": [
       "market"
      ],
@@ -2167,7 +2167,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.south_asian.builtForm[1]",
-     "text": "A large central compound anchors neighbourhoods organized around wells and workshops.",
+     "text": "The neighbourhoods lie round a large central compound, each with its wells and workshops.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2203,7 +2203,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.south_asian.civicPattern[0]",
-     "text": "Court officers, councils, merchant and craft corporations, religious endowments, and neighbourhood leaders overlap.",
+     "text": "Court officers, councils, merchant and craft corporations, religious endowments, and neighbourhood leaders all have a say.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2214,7 +2214,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.south_asian.civicPattern[1]",
-     "text": "Local assemblies and guild institutions negotiate tax, water, ritual, and occupational obligations with rulers.",
+     "text": "The assemblies and guilds bargain with the rulers over tax, water, rites, and who may do which work.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2238,7 +2238,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.south_asian.exchangePattern[0]",
-     "text": "Bazaars, merchant houses, craft corporations, credit, pilgrimage, and caravan or maritime routes support exchange.",
+     "text": "Goods pass through bazaars, merchant houses, and craft corporations, on credit, by caravan or sea, and with the pilgrims.",
      "needs": [
       "market"
      ],
@@ -2252,7 +2252,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.south_asian.exchangePattern[1]",
-     "text": "Occupational specialization links rural production to dense networks of processing and resale.",
+     "text": "What the countryside grows is worked and sold on, each step by people who do nothing else.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2276,7 +2276,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.south_asian.foodways[0]",
-     "text": "Rice, wheat or millet, pulses, vegetables, dairy, oils, spices, and regional fruits vary with climate and water.",
+     "text": "Rice, wheat or millet is eaten with pulses, vegetables, dairy, oil, spices, and whatever fruit the region grows.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2287,7 +2287,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.south_asian.foodways[1]",
-     "text": "Irrigation, tanks, street kitchens, preservation, and ritual food rules shape supply and consumption.",
+     "text": "Tanks hold the water, street kitchens cook, much food is preserved, and faith rules what may be eaten.",
      "needs": [
       "tier: ≥ village"
      ],
@@ -2315,7 +2315,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.south_asian.sacredLife[0]",
-     "text": "Temple, monastery, shrine, household, philosophical, and pilgrimage traditions share a crowded sacred landscape.",
+     "text": "Temples, monasteries, shrines, philosophers, and pilgrims are all found close together, and rites are kept at home too.",
      "needs": [
       "institution: temple"
      ],
@@ -2330,7 +2330,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.south_asian.sacredLife[1]",
-     "text": "Festival patronage, feeding, waterworks, education, and ritual service make sacred institutions civic actors.",
+     "text": "The sanctuaries pay for festivals, feed people, teach, and look after the water, as well as holding the rites.",
      "needs": [
       "institution: temple"
      ],
@@ -2367,7 +2367,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.south_asian.defensePattern[0]",
-     "text": "Fortified precincts, gates, watch towers, protected tanks, and elephant or cavalry yards support strategic defence.",
+     "text": "The defence has gates, watch towers, fortified precincts, guarded water tanks, and yards for elephants or cavalry.",
      "needs": [
       "gate"
      ],
@@ -2381,7 +2381,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.south_asian.defensePattern[1]",
-     "text": "Professional retainers and district levies answer through layered patrons and offices.",
+     "text": "Paid retainers and district levies each answer to a patron, who answers to someone higher.",
      "needs": [
       "militia"
      ],
@@ -2419,7 +2419,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.south_asian.socialTexture[0]",
-     "text": "Occupation, neighbourhood, household, guild, patronage, and religious affiliation create multiple routes to belonging.",
+     "text": "A person belongs by trade, neighbourhood, household, guild, patron, or faith, and usually by several at once.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2427,7 +2427,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.south_asian.socialTexture[1]",
-     "text": "Water access, trade standing, ritual service, and credit relationships are everyday political facts.",
+     "text": "People argue every day over water, the rank of a trade, who serves at the rites, and who owes whom.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2451,7 +2451,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.steppe.builtForm[0]",
-     "text": "Permanent halls, corrals, storehouses, and workshops stand beside seasonal encampment space.",
+     "text": "Halls, corrals, storehouses, and workshops stay up all year, beside ground kept for the seasonal camp.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2461,7 +2461,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.steppe.builtForm[1]",
-     "text": "A fortified trade station or river town acts as the settled hinge of a much wider mobile hinterland.",
+     "text": "A fortified trade station or river town is a settled place in a wide country of people on the move.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2487,7 +2487,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.steppe.civicPattern[0]",
-     "text": "Clan leaders, assemblies, military followings, trade brokers, and appointed governors negotiate authority.",
+     "text": "Clan leaders, assemblies, war followings, trade brokers, and appointed governors bargain over who commands.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2497,7 +2497,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.steppe.civicPattern[1]",
-     "text": "Political power depends on pasture access, herds, mobility, marriage alliances, and control of caravan corridors.",
+     "text": "Power goes to whoever has pasture, herds, fast riders, good marriages, and a hold on the caravan routes.",
      "needs": [
       "livestock"
      ],
@@ -2527,7 +2527,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.steppe.exchangePattern[0]",
-     "text": "Livestock, horses, felt, leather, transport, tribute, and caravan brokerage dominate exchange.",
+     "text": "Trade here is livestock, horses, felt, leather, and carrying, with tribute and caravan brokerage besides.",
      "needs": [
       "livestock"
      ],
@@ -2541,7 +2541,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.steppe.exchangePattern[1]",
-     "text": "Seasonal markets connect mobile producers to settled grain, metalwork, textiles, and administration.",
+     "text": "At the seasonal markets the herding families trade for grain, metalwork, and textiles, and deal with officials.",
      "needs": [
       "market"
      ],
@@ -2569,7 +2569,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.steppe.foodways[0]",
-     "text": "Meat, dairy, fermented drinks, traded grain, hardy vegetables, and preserved travel foods form the staple pattern.",
+     "text": "The staples are meat, milk, fermented drinks, hardy vegetables, food that keeps on the road, and traded grain.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2580,7 +2580,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.steppe.foodways[1]",
-     "text": "Herd cycles and winter fodder matter as much as harvests to food security.",
+     "text": "The herds and their winter fodder matter as much for food as the harvest does.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2606,7 +2606,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.steppe.sacredLife[0]",
-     "text": "Household, ancestor, sky, land, shrine, and adopted institutional traditions coexist across mobile and settled life.",
+     "text": "Settled or on the move, people honour household, ancestors, sky, land, shrines, and faiths taken over from others.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2614,7 +2614,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.steppe.sacredLife[1]",
-     "text": "Ritual authority often travels with households even when major sanctuaries anchor regional gatherings.",
+     "text": "The great sanctuaries draw people together, but most rites travel with the household.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2638,7 +2638,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.steppe.defensePattern[0]",
-     "text": "Mounted patrols, mobile musters, earthworks, corrals, and signal systems protect people and herds.",
+     "text": "Riders patrol, signals call the muster, and earthworks and corrals shelter people and herds.",
      "needs": [
       "militia",
       "livestock"
@@ -2652,7 +2652,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.steppe.defensePattern[1]",
-     "text": "A small permanent guard relies on rapid reinforcement from a dispersed mounted population.",
+     "text": "The standing guard is small and counts on riders coming in fast from the country around.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2689,7 +2689,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.steppe.socialTexture[0]",
-     "text": "Clan, household, herd ownership, alliance, military following, and hospitality obligations organize public standing.",
+     "text": "People are ranked by clan, household, herd, allies, and followers, and by how they treat a guest.",
      "needs": [
       "livestock"
      ],
@@ -2701,7 +2701,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.steppe.socialTexture[1]",
-     "text": "The settlement is where mobile and settled ways of life meet, and much of the society lives beyond it.",
+     "text": "Many of the people who belong here live out in the open country and only come in from time to time.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2725,7 +2725,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.greek.builtForm[0]",
-     "text": "Stone and plaster courtyard houses rise around an agora, stoas, shrines, and steep connecting lanes.",
+     "text": "Stone and plaster houses with courtyards climb steep lanes round an agora, its stoas, and its shrines.",
      "needs": [
       "market",
       "tier: ≥ town"
@@ -2737,7 +2737,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.greek.builtForm[1]",
-     "text": "A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.",
+     "text": "A fortified high precinct looks down on the market, the theatre, and the workshops.",
      "needs": [
       "market",
       "tier: ≥ town"
@@ -2778,7 +2778,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.greek.civicPattern[0]",
-     "text": "Assemblies, magistrates, councils, patrons, sanctuaries, and civic associations compete through public office.",
+     "text": "Assemblies, magistrates, councils, patrons, sanctuaries, and associations all want their own people in office.",
      "needs": [
       "court",
       "court sits"
@@ -2791,7 +2791,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.greek.civicPattern[1]",
-     "text": "Citizenship institutions coexist with oligarchic wealth, household patronage, and resident outsider communities.",
+     "text": "Citizens have their rights, rich families have more say than most, and many who live here came from elsewhere.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2817,7 +2817,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.greek.exchangePattern[0]",
-     "text": "Maritime or regional trade, workshops, contracts, coin exchange, and public markets support the civic economy.",
+     "text": "Trade by sea or land, the workshops, contracts, coin exchange, and the public market keep the place going.",
      "needs": [
       "market"
      ],
@@ -2829,7 +2829,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.greek.exchangePattern[1]",
-     "text": "Goods from near and far meet through brokers, associations, and tax-farming offices.",
+     "text": "Goods from near and far pass through brokers, associations, and the offices that farm the taxes.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2865,7 +2865,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.greek.foodways[0]",
-     "text": "Grain, pulses, olives or other oil crops, wine, vegetables, cheese, and fish vary with terrain and trade.",
+     "text": "On most tables there is grain, pulses, olive or some other oil, wine, vegetables, cheese, and fish.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2875,7 +2875,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.greek.foodways[1]",
-     "text": "Market supply and imported grain become politically charged as population grows.",
+     "text": "As the place grows, people argue more about the market and the grain bought in.",
      "needs": [
       "market"
      ],
@@ -2903,7 +2903,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.greek.sacredLife[0]",
-     "text": "Household rites, civic festivals, sanctuaries, mystery associations, oracles, and patron cults overlap.",
+     "text": "Rites at home, public festivals, sanctuaries, mysteries, oracles, and patron cults all have their followers.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2913,7 +2913,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.greek.sacredLife[1]",
-     "text": "Sacred offices and festival funding are inseparable from civic status and public memory.",
+     "text": "Holding a priesthood or paying for a festival is how a family gets its name remembered.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2937,7 +2937,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.greek.defensePattern[0]",
-     "text": "Citizen or district levies provide defence; stone enclosures, towers, fortified heights, and naval assets where relevant follow as a place grows.",
+     "text": "The defence is a levy of citizens or districts, and stone enclosures, towers, and fortified heights come as a place grows.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2973,7 +2973,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.greek.socialTexture[0]",
-     "text": "Household, citizenship, association, patronage, public rhetoric, and military service define competing forms of status.",
+     "text": "A person can rise by birth, citizenship, an association, a patron, a good speech, or service in war.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2983,7 +2983,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.greek.socialTexture[1]",
-     "text": "The market and assembly make disagreement public, while wealth and networks shape who is heard.",
+     "text": "People disagree openly in the market and the assembly, and the rich and well connected are heard most.",
      "needs": [
       "market"
      ],

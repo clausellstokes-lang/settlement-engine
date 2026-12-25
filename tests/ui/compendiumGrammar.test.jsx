@@ -33,7 +33,7 @@ import { formatCount } from '../../src/domain/formatNumber.js';
 import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
 import { compendiumGlobalSearchIndex } from '../../src/components/compendium/institutionSearchEntries.js';
 import {
-  CRISES, GOODS_AND_SERVICES, PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD, TIES_OF_PEOPLE,
+  CRISES, GOODS_AND_SERVICES, PLACES_OF_PEOPLE, POWERS_AFTER, TIES_OF_POWERS, TIES_OF_POWERS_AFTER, TIES_OF_POWERS_HEAD, TIES_OF_POWERS_NOTE, WORKS_TEXT, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD, TIES_OF_PEOPLE,
 } from '../../src/domain/compendium/sectionLists.js';
 
 // THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
@@ -75,7 +75,7 @@ describe('the Compendium front page in the grammar', () => {
     expect(sheet, 'the page\'s root is .sg > .sg-sheet').toBeTruthy();
     expect(sheet.querySelector('.sg-head .sg-kicker'), 'the kicker is struck (STRICT E row 3)').toBeNull();
     expect(sheet.querySelector('.sg-head h1')?.textContent).toBe('Compendium');
-    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('How a settlement is forged, what it is made of, and how it runs.');
+    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('What a settlement is forged from, and what the words on its pages mean.');
   });
 
   it('its one search is the page\'s field, labelled as today', () => {
@@ -144,7 +144,7 @@ describe('the Institutions section in the sample\'s form', () => {
     expect(sheet, 'the sheet').toBeTruthy();
     expect(sheet.querySelector('.sg-head .sg-deck')).toBeNull();
     expect(sheet.querySelector('[data-compendium-filter-root] > .cx-note')?.textContent)
-      .toBe('Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others.');
+      .toBe('Every institution a settlement can hold, with the powers it backs, the services it can offer, and what it needs and makes.');
   });
 
   it('has an index by class whose every link lands on its class heading', () => {
@@ -235,17 +235,18 @@ describe('the Institutions section in the sample\'s form', () => {
     const pinned = JSON.parse(readFileSync('tests/ui/compendiumInstitutionsSearch.base.json', 'utf8')).rows;
     // Second pass, rows 1299 and 1306 to 1315: a text in new words holds a word it did not hold, or no longer holds one.
     // What an institution needs, makes and flows into finds it as well since 2026-12-24 ("trade access", "Shepherd", "Craft guilds").
+    // 2026-12-25 (every sentence said plainly): the cobbler, the commercial sawmill and the docks no longer say "trade", the bandits do; the cobbler no longer holds "rel"; the ropemaker holds "farm".
     const MOVED = {
-      trade: { gone: ['inst-salt-works', 'inst-craft-guilds-100-150', 'inst-black-market'],
-        come: ['inst-smuggling-waypoint', 'inst-annual-fair', 'inst-carriers-guild', 'inst-carriers-hiring-hall', 'inst-chroniclers-exchange', 'inst-common-grazing-land', 'inst-customs-house', 'inst-district-markets-5-10', 'inst-farmland', 'inst-harbour-master-s-office', 'inst-listening-post', 'inst-major-annual-fairs', 'inst-shepherd-collective', 'inst-slave-market-district', 'inst-stable-master', 'inst-subsistence-farming', 'inst-warehouse-district', 'inst-waystation', 'inst-multiple-court-buildings'] },
-      Rel: { gone: [],
+      trade: { gone: ['inst-salt-works', 'inst-craft-guilds-100-150', 'inst-black-market', 'inst-cobbler', 'inst-sawmill-commercial', 'inst-docks-port-facilities'],
+        come: ['inst-smuggling-waypoint', 'inst-annual-fair', 'inst-carriers-guild', 'inst-carriers-hiring-hall', 'inst-chroniclers-exchange', 'inst-common-grazing-land', 'inst-customs-house', 'inst-district-markets-5-10', 'inst-farmland', 'inst-harbour-master-s-office', 'inst-listening-post', 'inst-major-annual-fairs', 'inst-shepherd-collective', 'inst-slave-market-district', 'inst-stable-master', 'inst-subsistence-farming', 'inst-warehouse-district', 'inst-waystation', 'inst-multiple-court-buildings', 'inst-bandit-affiliate'] },
+      Rel: { gone: ['inst-cobbler'],
         come: ['inst-common-grazing-land', 'inst-farmland', 'inst-shepherd', 'inst-shepherd-collective', 'inst-stable-master', 'inst-subsistence-farming', 'inst-fighting-pits', 'inst-multiple-courthouses'] },
       Magic: { gone: [],
         come: ['inst-sage-s-quarter', 'inst-alchemist-quarter', 'inst-printing-house', 'inst-gambling-district', 'inst-major-monasteries-5-10', 'inst-multiple-monasteries', 'inst-monastery-or-friary'] },
       Guild: { gone: ['inst-furrier-s-district'],
         come: ['inst-sage-s-quarter', 'inst-glassblower', 'inst-glassmakers', 'inst-printing-house', 'inst-smelter', 'inst-carriers-hiring-hall', 'inst-mine', 'inst-mine-open-cast', 'inst-major-monasteries-5-10', 'inst-multiple-monasteries', 'inst-monastery-or-friary'] },
       farm: { gone: [],
-        come: ['inst-common-grazing-land', 'inst-shepherd', 'inst-shepherd-collective'] },
+        come: ['inst-common-grazing-land', 'inst-shepherd', 'inst-shepherd-collective', 'inst-ropemaker'] },
       // two lines that named a village are said for the settlement
       Village: { gone: ['inst-underground-network', 'inst-multiple-water-sources'], come: [] },
     };
@@ -253,8 +254,22 @@ describe('the Institutions section in the sample\'s form', () => {
       for (const id of gone) expect(pinned[q], `${q}: ${id}`).toContain(id);
       pinned[q] = [...pinned[q].filter((id) => !gone.includes(id)), ...come];
     }
+    // COMPENDIUM TRUE (2026-12-25): the shepherds make no feed and no dairy, one that flows into another shares a size with it, and the
+    // fish market speaks of a village: the rows that hold a word by those lines alone move with them.
+    const TRUE = {
+      trade: { gone: ['inst-shepherd-collective'], come: [] },
+      Rel: { gone: ['inst-common-grazing-land', 'inst-farmland', 'inst-shepherd', 'inst-shepherd-collective', 'inst-stable-master', 'inst-subsistence-farming'], come: [] },
+      Magic: { gone: ['inst-multiple-monasteries', 'inst-monastery-or-friary'], come: [] },
+      Guild: { gone: ['inst-glassblower', 'inst-mine-open-cast', 'inst-major-monasteries-5-10'], come: ['inst-dungeon-delving-supply-district', 'inst-apothecary-district', 'inst-tanners'] },
+      farm: { gone: ['inst-shepherd-collective'], come: [] },
+      Village: { gone: [], come: ['inst-fish-market'] },
+    };
+    for (const [q, { gone, come }] of Object.entries(TRUE)) {
+      for (const id of gone) expect(pinned[q], `${q}: ${id}`).toContain(id);
+      pinned[q] = [...pinned[q].filter((id) => !gone.includes(id)), ...come];
+    }
     expect(Object.keys(pinned)).toEqual(expect.arrayContaining(['trade', 'Rel', 'Magic', 'Guild', 'Economy', 'farm']));
-    expect(pinned.trade).toHaveLength(46);
+    expect(pinned.trade).toHaveLength(43);
     const c = page();
     const field = c.querySelector('input.cx-search');
     // LISTS 110: the pinned rows, each class A to Z by the name printed: in the order they stand in at rest (held below).
@@ -379,13 +394,15 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
   // LISTS 98 and 99: the routes and the lands A to Z, no word moved: the sha moves. The length 2,135 stood already on the ground
   // cb1d721e76, where this pin was red (old 2,134 and 20c63e48..., the ground f914ff80...).
   // The second pass (rows 1390 to 1401) rewrote the page's words: 2,135 characters became 2,100.
-  it('prints the words the pass ruled, to the character (2,100 characters)', () => {
+  // 2026-12-25 (every sentence said plainly): the page's words moved and the length stood; the sha moves with them (old 71795a1a...).
+  // COMPENDIUM TRUE (2026-12-25): the threat and three lands say what the forge does: 2,101 characters (old 2,100 and 5df72d08...).
+  it('prints the words the pass ruled, to the character (2,101 characters)', () => {
     // The row "Jump to" (2026-12-25) is read above, in the case of the lists; every other word stands as it was, in its order.
     const root = entry().querySelector('[data-compendium-filter-root]');
     root.querySelector('nav.sg-jump').remove();
     const t = root.textContent;
-    expect(t.length).toBe(2100);
-    expect(createHash('sha256').update(t).digest('hex')).toBe('71795a1a273ff2268a152e87a45fc5fc24a847e52133d046def83d5729d248df');
+    expect(t.length).toBe(2101);
+    expect(createHash('sha256').update(t).digest('hex')).toBe('c802ba1cdfe7dafdd214e90b953b47db806688fe03bbbcbda2a11c5523294f8d');
   });
 
   it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {
@@ -423,10 +440,10 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
   const page = () => render(<CompendiumPanel standalone routeSection="economy" />).container;
   // LISTS 100: the parts A to Z by heading; 101: the states of a supply chain A to Z, every other ladder in its steps.
   const LADDERS = orderByName(CD.bandLadders.filter((l) => l.tab === 'economy'), (l) => l.concept)
-    .map((l) => (l.id === 'chain-status' ? { ...l, levels: orderByName(l.levels, (v) => v.name) } : l));
+    .map((l) => ({ ...l, levels: [...(l.id === 'chain-status' ? orderByName(l.levels, (v) => v.name) : l.levels), ...(l.after || [])] })); // the rows behind the steps, 2026-12-25
   // The goods, their prices and the resources joined on 2026-12-24.
   const ROLLS = { ...Object.fromEntries(LADDERS.map((l) => [l.concept, l.levels.length])), [PRICES_HEAD]: PRICE_MOVERS.length, [RESOURCES_HEAD]: RESOURCES.length };
-  const CLASSES = orderByName([...LADDERS.map((l) => l.concept), 'Exports and imports', GOODS_AND_SERVICES[0], PRICES_HEAD, RESOURCES_HEAD], (w) => w);
+  const CLASSES = orderByName([...LADDERS.map((l) => l.concept), 'Exports and imports', GOODS_AND_SERVICES[0], PRICES_HEAD, RESOURCES_HEAD, 'Shadow economy'], (w) => w);
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
 
   it('stands on the sheet with its line as the deck, an index of its classes, a head and a roll a class', () => {
@@ -452,7 +469,7 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
       expect(rows.map((d) => d.querySelector('.cx-name').textContent), l.id).toEqual(l.levels.map((v) => v.name));
       expect(rows.map((d) => d.querySelector('.cx-body').textContent), l.id).toEqual(l.levels.map((v) => v.reading));
     });
-    expect(heads.find((h) => h.textContent === 'Exports and imports').parentElement.querySelector('p')?.textContent).toMatch(/^Exports are what a settlement makes beyond its own needs; imports are what it lacks/);
+    expect(heads.find((h) => h.textContent === 'Exports and imports').parentElement.querySelector('p')?.textContent).toMatch(/^Exports are what a settlement sells: what it makes beyond its own needs, and goods that only pass through\. Imports are what it lacks/);
     const part = (word) => heads.find((h) => h.textContent === word).parentElement;
     expect([...part(GOODS_AND_SERVICES[0]).querySelectorAll('p')].map((p) => p.textContent)).toEqual([...GOODS_AND_SERVICES[1]]);
     expect(part(PRICES_HEAD).querySelector('p').textContent).toBe(PRICES_TEXT);
@@ -466,12 +483,12 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows the classes the page showed before its rebuild, each whole, its counts equal to its rows', () => {
     const before = {
-      trade: ['Exports and imports', 'Food security', 'Goods and services', 'Prosperity', 'Resources', 'Supply chains'],
+      trade: ['Exports and imports', 'Food security', 'Goods and services', 'Prosperity', 'Resource exploitation', 'Resources', 'Shadow economy', 'Supply chains'],
       food: ['Exports and imports', 'Food security', 'Prosperity', 'Resource exploitation', 'Resources'],
       chain: ['Supply chains'],
       surplus: ['Food security', 'Prosperity'],
       stock: ['Resources'], // livestock
-      import: ['Exports and imports', 'Food security'],
+      import: ['Exports and imports', 'Food security', 'Goods and services'], // the last since import-cures: what follows where an import is taken off
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
@@ -513,9 +530,10 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
   const SORTED = [
     ...orderByName([
       ...LADDERS.map((l) => ({ head: l.concept, note: l.blurb, rows: l.levels.map((v) => ({ label: v.name, reading: v.reading })) })),
+      { head: TIES_OF_POWERS_HEAD, note: TIES_OF_POWERS_NOTE, rows: [...byLabel(TIES_OF_POWERS), ...TIES_OF_POWERS_AFTER] }, // 2026-12-25
       { head: 'Archetypes', note: CD.archetypes.note, rows: byLabel(named(CD.archetypes.entries)) },
       { head: 'When priorities combine', note: CD.priorityTurns.note, rows: byLabel(named(CD.priorityTurns.entries)) },
-      { head: 'The powers', note: CD.powers.note, rows: byLabel(CD.powers.rows) },
+      { head: 'The powers', note: CD.powers.note, rows: [...byLabel(CD.powers.rows), ...POWERS_AFTER] },
       { head: 'Governments', note: CD.governments.note, rows: byLabel(CD.governments.rows), governments: true },
       { head: 'Stability', note: CD.governance.note, rows: byLabel(CD.governance.labels) },
       { head: 'How corruption moves', note: CD.corruption.note, rows: byLabel(CD.corruption.vectors) },
@@ -574,12 +592,12 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {
     const before = {
-      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Commercial complicity', 'Magic fills the void', 'Merchant army', 'Merchant-criminal blur', 'State crime', 'Theocratic economy'],
+      trade: ['Criminal haven', 'Devout community', 'Mage city', 'Merchants\u2019 haven', 'Mining colony', 'Safe province capital', 'Trade crossroads', 'Merchants', 'Crooked trade', 'Rivals', 'Mages in place of priests', 'Merchant army', 'Merchant crime', 'State crime', 'Temple economy'],
       military: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Military fortress', 'Military', 'Military', 'Ordered'],
-      crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Contender', 'Could contend', 'Unstable', 'Arcane black market', 'Crime fills the vacuum', 'Merchant-criminal blur', 'Religious fraud', 'State crime'],
+      crime: ['Very low', 'Low', 'Medium', 'High', 'Very high', 'Criminal haven', 'Holy sanctuary', 'Lawless frontier', 'Not in criminal hands', 'Fighting the criminals', 'Living with the criminals', 'Partly in criminal hands', 'Run by the criminals', 'Organized Crime', 'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis', 'Contender', 'Could contend', 'Unstable', 'Arcane black market', 'Crime in charge', 'Merchant crime', 'Religious fraud', 'State crime'],
       coup: ['Coup'],
       legitimacy: ['Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis'],
-      faith: ['Beset by creatures', 'Besieged holdout', 'Crusader chapter', 'Devout community', 'Holy sanctuary', 'Merchants\u2019 haven', 'Religion', 'Crusader synthesis', 'Heresy suppression', 'Mage theocracy', 'Magic fills the void', 'Religious fraud', 'Secular brutalism', 'Theocratic economy'],
+      faith: ['Beset by creatures', 'Besieged holdout', 'Crusader chapter', 'Devout community', 'Holy sanctuary', 'Merchants\u2019 haven', 'Religion', 'Powers of a crisis', 'Faith and arms', 'Heresy suppression', 'Mage theocracy', 'Mages in place of priests', 'Religious fraud', 'Rule by force', 'Temple economy'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
@@ -642,7 +660,7 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
       expect(rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), id)
         .toEqual(L(id).levels.map((v) => [v.name, v.reading]));
     });
-    expect(magic.parentElement.querySelector('p').textContent).toBe('Where a settlement runs short of food, timber or medicine, magic can supply part of it. Druids supply the most food and timber, temples some food and medicine, and mages a little food and timber. Under a siege a teleportation circle still brings food in, and an airship half as much.');
+    expect(magic.parentElement.querySelector('p').textContent).toBe(WORKS_TEXT);
     expect(cultures.parentElement.querySelector('p').textContent).toBe(CD.cultures.note);
     expect(names(cultures)).toEqual([...orderByName(CD.cultures.values.map((v) => v.label).filter((w) => w !== 'Mixed'), (w) => w), 'Mixed']);
     expect(ownInlineBreaches(root)).toEqual([]);
@@ -652,7 +670,7 @@ describe('the Magic and Religion section on the Institutions page\'s pattern', (
     const LEVEL = ['None', 'Low', 'Medium', 'High'];
     const LEGAL = ['Forbidden', 'Restricted', 'Regulated', 'Tolerated', 'Celebrated'];
     // RE-AIMED (rows 1358 to 1365): every value of the same query, against the words the page prints now.
-    const ROWS = ['Availability', 'Control', 'Religion', 'Risk'];
+    const ROWS = ['Availability', 'Control', 'Religion', 'Risk', 'Uses of magic'];
     const RELIANCE = ['None', 'Present', 'Relied upon', 'Integral'];
     const ALL = [...LEVEL, ...ROWS, ...LEGAL, ...RELIANCE];
     const RANKS = ['Cult', 'Minor', 'Major'];
@@ -692,7 +710,7 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
   const page = () => render(<CompendiumPanel standalone routeSection="stress" />).container;
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
   const LADDERS = CD.bandLadders.filter((l) => l.tab === 'stress');
-  const rowsUnder = (h) => [...h.parentElement.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
+  const rowsUnder = (h) => [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
 
   it('an index of its parts; the crises a head, its line and a roll; the scales beside them; the sixteen things under Foundations', () => {
     const c = page();
@@ -701,11 +719,12 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
     const ix = root.querySelector('nav.sg-jump');
     // LISTS 114: one run of parts A to Z by heading, the crises among them; no heading stands over the scales.
     const CLASSES = orderByName(['Crises', 'Defensive posture', ...LADDERS.map((l) => l.concept)], (w) => w);
-    expect(CLASSES).toEqual(['Crises', 'Defence', 'Defensive posture', 'Foundations', 'Grain relief', 'Health', 'Safety', 'Severity']);
+    expect(CLASSES).toEqual(['Criminal structure', 'Crises', 'Defence', 'Defensive posture', 'Foundations', 'Grain relief', 'Health', 'Safety', 'Severity']);
     expect(linksOf(root).map(wordOf)).toEqual(CLASSES);
     const targets = [...root.querySelectorAll('section > h2')];
     expect(targets.map((h) => h.textContent)).toEqual(CLASSES);
-    expect(root.querySelectorAll('h3')).toHaveLength(0);
+    // RE-AIMED (COMPENDIUM TRUE, 2026-12-25): one heading stands under a scale, over the words a crisis puts in place of the five.
+    expect([...root.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['In a crisis']);
     const by = (word) => targets.find((h) => h.textContent === word);
     const crises = by('Crises');
     expect(crises.id).toBe('stress');
@@ -724,16 +743,16 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
       expect(line.textContent, l.id).toBe(realm ? `${l.blurb}Under development` : l.blurb);
       expect(line.querySelectorAll('[data-under-development-mark]'), l.id).toHaveLength(realm ? 1 : 0);
       expect(rowsUnder(by(l.concept)).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), l.id)
-        .toEqual([...l.levels.map((v) => [v.name, v.reading]), ...(l.id === 'strain' ? MEASURES : [])]);
+        .toEqual([...[...l.levels, ...(l.after || [])].map((v) => [v.name, v.reading]), ...(l.id === 'strain' ? MEASURES : [])]);
     });
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
   it('under a search, shows the rows that hold the word, its counts equal to its rows', () => {
     const MARKS = ['Strong', 'Adequate', 'Strained', 'Critical', 'Collapsed'];
-    const SAFETY = ['Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'];
+    const SAFETY = ['Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous', 'Tense', 'Strained', 'Suspicious', 'Volatile', 'Desperate', 'Restricted', 'Quarantined', 'Critical', 'Controlled'];
     const before = {
-      siege: ['Under siege'], // the measures say what rows 1317 and 1324 say: none names a siege now
+      siege: ['Under siege', ...SAFETY], // "Desperate" is a siege's word; the measures say what rows 1317 and 1324 say: none names a siege now
       food: ['Famine', 'Mass migration', 'Under siege', ...MARKS, 'Food security', 'Stable', 'Strained', 'Vulnerable', 'Critical'], // the Library's word for health weighs food, and its sentence says so
       trade: ['Beast and raider threat', 'Religious conversion', 'Under siege', 'Wartime', ...MARKS, 'Economic capacity', 'Trade connectivity'],
       safety: SAFETY,
@@ -775,7 +794,7 @@ describe('the Calamity section on the Institutions page\'s pattern', () => {
     expect(c.querySelector('.sg > .sg-sheet'), 'the sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelectorAll('[id="calamity"]')).toHaveLength(1);
-    expect(root.querySelector('.sg-prose p').textContent).toBe('A calamity is a rare disaster. It ruins a few of a settlement’s lesser institutions, kills some of its people, and drives others away. The land decides its kind, which changes only the telling: a flood and a fire do the same harm.');
+    expect(root.querySelector('.sg-prose p').textContent).toBe('A calamity is a rare disaster. It ruins a few of a settlement’s lesser institutions, kills some of its people, and drives others away. The land decides its kind, but a flood and a fire do the same harm.');
     const ix = root.querySelector('nav.sg-jump');
     expect(linksOf(root).map(wordOf)).toEqual(CLASSES);
     const heads = [...root.querySelectorAll('section > h2')];
@@ -914,11 +933,13 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     const c = page();
     const field = c.querySelector('input.cx-search');
     const before = {
+      // RE-AIMED 2026-12-25: the account's file is gone, and three rows with it (op-importaccountdata, op-executeimportreconciliationdraft,
+      // op-createimportedcampaign): macro 14 to 12, undo 78 to 75, save 19 to 17, the 60 to 59, settlement 38 to 37, with the keys save 44 to 42 and receipt 78 to 75
       // RE-AIMED 2026-12-24 (VERSIONS): the store's own snapshots left the registry, two rows with them (op-recordsnapshot, op-reverttosnapshot): canon 10 to 8,
       // undo 80 to 78, save 20 to 19, the 62 to 60, settlement 40 to 38, with the keys save 46 to 44 and receipt 80 to 78; "can be undone" 17 to 15 (the first, and a commit, which claims none)
       // RE-AIMED 2026-12-22 (RUN 2, 6cc78bf585, "Hide marks"): op-setdossiermarks joins: undo 79 to 80, the 61 to 62, settlement 39 to 40, receipt with the keys 79 to 80
-      canon: 8, macro: 14, event: 6, undo: 78, 'can be undone': 15, // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
-      save: 19, receipt: 0, applyevent: 0, the: 60, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 38, /* 37 to 38, the same entry ("a settlement's page"); 38 to 39, part 8 row 199's label "Save an edit to the open settlement" */
+      canon: 8, macro: 12, event: 6, undo: 75, 'can be undone': 15, // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
+      save: 17, receipt: 0, applyevent: 0, the: 59, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 37, /* 37 to 38, the same entry ("a settlement's page"); 38 to 39, part 8 row 199's label "Save an edit to the open settlement" */
     };
     const check = (want, q) => {
       const root = c.querySelector('[data-compendium-filter-root]');
@@ -933,7 +954,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     for (const [q, want] of Object.entries(before)) { fireEvent.change(field, { target: { value: q } }); check(want, q); }
     fireEvent.change(field, { target: { value: '' } });
     fireEvent.click([...c.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
-    for (const [q, want] of Object.entries({ event: 7, save: 44, receipt: 78 /* STRICT E 2: 78 to 79, op-setbookmarksside's row prints its keys */, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
+    for (const [q, want] of Object.entries({ event: 7, save: 42, receipt: 75 /* STRICT E 2: 78 to 79, op-setbookmarksside's row prints its keys */, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
       fireEvent.change(field, { target: { value: q } }); check(want, `keys shown, ${q}`);
     }
   });
@@ -998,7 +1019,7 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     };
     // RE-AIMED (rows 1316 to 1355): every value of the same query, against the words the page prints now.
     check('food', P); // the pressures' block holds "food": all nine (the sixteen measures moved, row 1354)
-    check('strains', P); // the pressures' line opens "The strains that push"
+    check('pushes', P); // the pressures' line says "What pushes a settlement to act." (2026-12-25; it opened "The strains that push")
     check('ruin', ['New & lost steadings', 'The Great Calamity', 'Relic ruin']);
     check('seat', ['Secure office']);
     check('band', ['Abandoned site']);

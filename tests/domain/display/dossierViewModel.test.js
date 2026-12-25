@@ -117,8 +117,9 @@ describe('deriveMagicPosture (Wave 7 — MagicProfile surfaced)', () => {
     expect(m.legality).toBe('regulated');
     expect(m.cost).toBe('costly');
     expect(m.risk).toBeTruthy();
-    // The posture WORD since the UX consolidation (T2-26): the four facets live in the envelope.
-    expect(m.display).toBe('Medium'); // BAR2-LABELS LB1 (2026-11-15): the headline is the record's own level band, the availability in the envelope
+    // RE-AIMED 2026-12-25 (the owner: "it is not for us to decide magic in the world at large just for the settlement"): the headline
+    // word was the world's level; a settlement with magic has no line of its own, its facets speak for it.
+    expect(m.display).toBeNull();
   });
 
   it('emits the four role lines', () => {
@@ -134,7 +135,7 @@ describe('deriveMagicPosture (Wave 7 — MagicProfile surfaced)', () => {
     expect(m.availability).toBe('absent');
     expect(m.cost).toBe('absent');
     expect(m.risk).toBe('absent');
-    expect(m.display).toBe('There is no magic in this world.');
+    expect(m.display).toBe('There is no magic here.');
     expect(m.roles).toEqual({
       economic: 'absent', military: 'absent', medical: 'absent', infrastructure: 'absent',
     });

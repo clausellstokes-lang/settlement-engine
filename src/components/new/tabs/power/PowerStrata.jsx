@@ -22,7 +22,7 @@
  */
 
 import { useState } from 'react'; import { churchLineShown, houseNameShownIn } from '../../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
-import { FS, MUTED, BORDER, swatch } from '../../../theme.js';
+import { FS, MUTED, BORDER, swatch } from '../../../theme.js'; import { bringTo } from '../../../dossier/bringTo.js';
 import { Section } from '../../Primitives.jsx';
 import { FACTION_COLORS } from '../../tabConstants.js';
 import Button from '../../../primitives/Button.jsx';
@@ -277,7 +277,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
 
   const jumpToPower = (name) => {
     const el = typeof document !== 'undefined' ? document.getElementById(powerCardAnchorId(name)) : null;
-    el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    bringTo(el);
   };
 
   return (

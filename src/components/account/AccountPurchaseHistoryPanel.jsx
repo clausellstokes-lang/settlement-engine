@@ -146,7 +146,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
           })}
           {hasMore && (
             <div style={{ marginTop: SP.md }}>
-              <Button variant="secondary" size="sm" onClick={showEarlier} disabled={loadingMore}>
+              <Button variant="secondary" size="md" onClick={showEarlier} disabled={loadingMore}>
                 {loadingMore ? 'Loading earlier purchases…' : 'Show earlier purchases'}
               </Button>
               {failed && <div role="alert" style={{ marginTop: SP.sm, fontSize: FS['14'], color: swatch.danger }}>Your purchases did not load. Reload the page.</div>}

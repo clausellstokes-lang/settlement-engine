@@ -82,37 +82,37 @@ export const TRAD_HOOKS = Object.freeze({
   // lastOutcome === 'failure' — a botched festival breeds blame + discontent.
   failure: Object.freeze([
     (x) => `${x.name} failed badly this year, and the townsfolk are looking for someone to blame.`, // canonical
-    (x) => `The failure of ${x.name} has soured the mood in ${x.town}; muttered blame is hardening into sides.`,
+    (x) => `Since ${x.name} failed this year, people in ${x.town} are blaming each other and taking sides.`,
     (x) => `${x.name} came apart this year. Someone profited from the disgrace, or arranged it.`,
   ]),
   // lastOutcome === 'cancelled' — a rite set aside reads as an omen to the anxious.
   cancelled: Object.freeze([
     (x) => `${x.town} set aside ${x.name} this year, and the older folk call it an ill omen.`, // canonical
-    (x) => `For the first time in memory, ${x.name} went unheld in ${x.town}, and people are uneasy about what it means.`,
-    (x) => `The setting-aside of ${x.name} has emboldened those who always resented it and alarmed those who need it kept.`,
+    (x) => `For the first time anyone remembers, ${x.town} did not hold ${x.name}, and people worry about what will come of it.`,
+    (x) => `${x.name} was not held this year. Those who always resented it now want it gone for good, and others need it kept.`,
   ]),
   // lastOutcome === 'triumph' — a great festival draws envy, crowds, and opportunists.
   triumph: Object.freeze([
-    (x) => `${x.name} was a triumph this year, and ${x.town} is thick with visitors, coin, and the cut-purses who follow both.`, // canonical
-    (x) => `The triumph of ${x.name} has made ${x.town} the envy of its neighbours; someone means to spoil it.`,
+    (x) => `${x.name} was a triumph this year, and ${x.town} is full of visitors with money to spend, and of cut-purses.`, // canonical
+    (x) => `${x.name} was such a triumph that the neighbours of ${x.town} are jealous, and someone means to spoil it.`,
     (x) => `On the strength of ${x.name}'s triumph, a bold claim is being made in ${x.town}. A rival is already moving to answer it.`,
   ]),
   // suppressedBy — a rite traded away under an overlord smoulders as resistance.
   suppressed: Object.freeze([
     (x) => `${x.name} was traded away under the overlord and now survives only in secret.`, // canonical
     (x) => `The banned rite of ${x.name} is still kept behind closed doors in ${x.town}, and word of it has reached the wrong ears.`,
-    (x) => `Since ${x.name} was forced under, a quiet resistance has gathered around its memory in ${x.town}. The overlord wants names.`,
+    (x) => `Since ${x.name} was banned, the people in ${x.town} who miss it have been resisting in secret. The overlord wants names.`,
   ]),
   // a recent 'restoration' mutationLog entry — a liberated rite returns, and reckonings with it.
   restored: Object.freeze([
     (x) => `With the occupation ended, ${x.town} keeps ${x.name} openly again for the first time in years. Old scores are being settled under cover of the celebration.`, // canonical
-    (x) => `${x.name} has returned to ${x.town} now the overlord is gone, but the first free keeping stirs up who collaborated and who resisted.`,
-    (x) => `The restored rite of ${x.name} brings home exiles, and old grudges with them; in ${x.town} some want to forgive and some want to settle scores.`,
+    (x) => `${x.name} is back in ${x.town} now the overlord is gone, and it has people asking who collaborated and who resisted.`,
+    (x) => `Exiles have come home to ${x.town} now that ${x.name} is kept again. Some want to forgive, and some want to settle scores.`,
   ]),
   // adoptedFrom — a transplanted rite frays against the older custom.
   adopted: Object.freeze([
-    (x) => `${x.name}, brought by newcomers, has taken root in ${x.town}, and it chafes against the older custom.`, // canonical
+    (x) => `Newcomers brought ${x.name} to ${x.town}, and those who keep the older custom do not like it.`, // canonical
     (x) => `The settlers' rite of ${x.name} has grown too large for the old families of ${x.town} to ignore.`,
-    (x) => `${x.name} arrived with the newcomers and now rivals the town's own observances; someone in ${x.town} means to see it gone, and someone else to see it crowned.`,
+    (x) => `${x.name} came with the newcomers and now rivals the town's own rites. Someone in ${x.town} wants it stopped, and someone else wants it to come first.`,
   ]),
 });

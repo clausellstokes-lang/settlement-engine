@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react'; import { bringTo } from '../../dossier/bringTo.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPowerRegister.css';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -119,6 +119,25 @@ function WhoRuns({ parts }) {
     if (Array.isArray(last)) last.push(part); else lists.push([part]);
   }
   return lists.map((list, i) => (Array.isArray(list) ? <FieldList key={i} rows={list} /> : <div key={i} className="lk-power-prose">{list}</div>));
+}
+
+/** The head's own parts: its rows, the government's line, and why it rules, as the page and the search's result of the seat print them. */
+const headPartsOf = (head, settlement, reader) => [
+  ...headRowsOf(head, settlement, reader),
+  head?.line && <p className="lk-power-account" data-testid="ruling-chain-line"><RegisterMentions text={head.line} /></p>,
+  head?.why && <p className="lk-power-account" data-testid="ruling-chain-why"><RegisterMentions text={head.why} /></p>,
+];
+/**
+ * WHO RULES, as the dossier's search draws the seat it found (DossierSearchResults.jsx): the head of this page and its parts, no
+ * more; its name is the way to this page.
+ * @param {{ head: any, settlement: any, reader: boolean, onOpen: () => void }} props
+ */
+export function SeatFound({ head, settlement, reader, onOpen }) {
+  return (
+    <Entry testId="seat-found" className="lk-power-found" name={<Verb onAction={onOpen}>Who runs this settlement</Verb>}>
+      <WhoRuns parts={headPartsOf(head, settlement, reader)} />
+    </Entry>
+  );
 }
 
 /**
@@ -266,7 +285,7 @@ export const seatPowersOf = (powers, noShare) => (noShare ? powers.filter((p) =>
 /** The roster row's jump: to the power's own card on this page. */
 const jumpToPower = (name) => {
   const el = typeof document !== 'undefined' ? document.getElementById(cardAnchorOf(name)) : null;
-  el?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  bringTo(el);
 };
 
 const NOTHING_SHOWN = Object.freeze(/** @type {string[]} */ ([]));
@@ -485,7 +504,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   useEffect(() => {
     const at = toHead ? headRef.current : focusIndex < 0 ? null : rowRefs.current[focusIndex];
     if (!at) return;
-    at.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    bringTo(at);
   }, [focusedEntity?.ts, focusIndex, toHead]);
 
   if (!r) return <Surface as="article" className="lk-page lk-power-page"><p className="lk-power-caption">No powers recorded.</p></Surface>;
@@ -527,9 +546,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       <div className="lk-power-chain" data-testid="ruling-chain" ref={headRef}>
         {head && <SectionHead id="power-rulers">Who runs this settlement</SectionHead>}
         <WhoRuns parts={[
-          ...headRowsOf(head, s, reader),
-          head?.line && <p className="lk-power-account" data-testid="ruling-chain-line"><RegisterMentions text={head.line} /></p>,
-          head?.why && <p className="lk-power-account" data-testid="ruling-chain-why"><RegisterMentions text={head.why} /></p>,
+          ...headPartsOf(head, s, reader),
           leg && { label: 'Public legitimacy', value: <Rating word={statusCase(leg.label)} level={leg.score} /> },
           leg && (drawnBanner?.sentence || drawnLens?.sentence) && <RegisterLines lines={[drawnBanner?.sentence, drawnLens?.sentence]} settlementName={s?.name} tier={s?.tier} />,
           ...standing,
@@ -540,7 +557,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
       <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} />
       <TheFactions settlement={s} roster={roster} reader={reader} rowRefs={rowRefs} noShare={noShare} seatHead={seatListNamed(seatPowers)} />
       <TheWeb groups={groups} />
-      <DeskBlock id="power-shape" head="The shape of authority" lines={structureLines} settlement={s} />
+      <DeskBlock id="power-shape" head="How it is governed" lines={structureLines} settlement={s} />
       <DeskBlock id="power-succession" head="Rule and succession" lines={successionLines} settlement={s} />
       <DeskBlock id="power-underside" head="Crime and the hall" lines={undersideLines} settlement={s} />
       {!publicDossier && !playerView && <WhoRunsThisTown settlement={s} />}

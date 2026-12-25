@@ -49,7 +49,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.under_siege.crisisHook",
-          "text": "The settlement is surrounded. Someone in the leadership is considering terms. Someone else is considering a desperate sortie.",
+          "text": "The settlement is surrounded. Someone in the leadership is considering terms. Someone else would rather risk a sortie.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -134,7 +134,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.famine.crisisHook",
-          "text": "A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but their price is not money.",
+          "text": "A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but not for money.",
           "needs": [
             "institution: mill"
           ],
@@ -222,7 +222,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.occupied.crisisHook",
-          "text": "A resistance cell needs outside help: people who aren't known faces.",
+          "text": "A resistance cell needs outside help, from people who aren't known faces.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -306,7 +306,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.politically_fractured.crisisHook",
-          "text": "Something important (a resource, a prisoner, a decision) falls into the contested space between the powers.",
+          "text": "Something important (a resource, a prisoner, a decision) is claimed by more than one power at once.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -334,7 +334,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.politically_fractured.viabilityNote",
-          "text": "Nothing gets decided, repairs are put off, and every problem is left for later.",
+          "text": "Nothing gets decided, so repairs are put off and problems are left for later.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -390,7 +390,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.indebted.crisisHook",
-          "text": "The creditor has sent someone to collect, not money but something particular, and the locals are split between handing it over and refusing.",
+          "text": "The creditor has sent someone for one particular thing in place of money, and the locals cannot agree whether to hand it over.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -474,7 +474,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.recently_betrayed.crisisHook",
-          "text": "The betrayal had consequences that are still unfolding. The betrayer may still be here.",
+          "text": "The harm from the betrayal is not over, and whoever did it may still be here.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -558,7 +558,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.infiltrated.crisisHook",
-          "text": "Something is slightly wrong: a decision that doesn't make sense, a face seen in too many places, a piece of information that reached the wrong hands.",
+          "text": "One decision made no sense. The same person is seen in too many places, and a piece of information has reached the wrong hands.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -586,7 +586,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.infiltrated.viabilityNote",
-          "text": "Nothing is being taken yet; whoever has got inside wants influence, not money, for now.",
+          "text": "Whoever has got inside is after influence, and has taken nothing yet.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -642,7 +642,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.plague_onset.crisisHook",
-          "text": "The healer who identified the outbreak first has gone quiet. Their last message suggested the disease is not natural. Accessing them means navigating a quarantine that is not being enforced consistently.",
+          "text": "The healer who identified the outbreak first has gone quiet. Their last message suggested the disease is not natural, and the way to them lies through a quarantine that is badly kept.",
           "needs": [
             "healer"
           ],
@@ -656,7 +656,7 @@
       ],
       "twins": [
         {
-          "text": "The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural. Reaching them means crossing a quarantine that is not being enforced consistently.",
+          "text": "The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural, and the way to them lies through a quarantine that is badly kept.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -683,7 +683,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.plague_onset.viabilityNote",
-          "text": "Fewer people come to market, travel is discouraged, and some goods stop arriving.",
+          "text": "Fewer people come to market. Travel is discouraged, and some goods stop arriving.",
           "needs": [
             "market"
           ],
@@ -836,7 +836,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.monster_pressure.crisisHook",
-          "text": "The attacks are following a pattern that suggests coordination, not desperation. Someone is directing this (whether a rival lord, a beast of unusual cunning, or something stranger). The evidence is there for anyone who looks carefully.",
+          "text": "The attacks follow a pattern, so someone must be directing them. It may be a rival lord or a beast of unusual cunning, or something stranger. Anyone who looks carefully will find the evidence.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -866,7 +866,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.monster_pressure.viabilityNote",
-          "text": "Trade suffers as carts stop coming, more is spent on defence, and people grow afraid.",
+          "text": "Trade suffers as carts stop coming. People are afraid, and more is spent on defence.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -922,7 +922,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.insurgency.crisisHook",
-          "text": "The governing power knows what is happening but cannot admit it publicly without legitimizing the insurgency. They need something done that cannot be official.",
+          "text": "The governing power knows what is happening but cannot admit it in public without legitimizing the insurgency. They need something done but cannot openly ask.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -1006,7 +1006,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.religious_conversion.crisisHook",
-          "text": "The contested religious authority has left a gap in the institutions that depended on it: records, oaths, property, sanctuary. Someone is about to exploit that gap.",
+          "text": "Records, oaths, property and sanctuary all depended on the religious authority, which is now contested. Someone is about to exploit that.",
           "needs": [
             "institution: temple"
           ],
@@ -1110,7 +1110,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.slave_revolt.crisisHook",
-          "text": "The revolt's leadership has demands. Some of them are negotiable. The governing power has not admitted this publicly, and one of them is attempting to open a back channel.",
+          "text": "The leaders of the revolt have demands, some of them negotiable. The governing power has not said so in public, but one of its people is trying to open secret talks.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -1197,7 +1197,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.wartime.crisisHook",
-          "text": "An army requisition officer has arrived with orders that will strip the settlement of something it cannot spare. The governing power must decide whether to comply, negotiate, or find a third option.",
+          "text": "An army requisition officer has arrived with orders to take something the settlement cannot spare. The governing power must hand it over, bargain, or find some other way out.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -1227,7 +1227,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.wartime.viabilityNote",
-          "text": "The war takes most of the money: trade suffers, a few grow rich on army contracts, and the fields are short of the men called up.",
+          "text": "The war takes most of the money. Trade suffers, though a few grow rich on army contracts, and the fields are short of the men called up.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -1319,7 +1319,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.mass_migration.viabilityNote",
-          "text": "If people arrive: food will run short, there will not be work for everyone, and some newcomers will take what they cannot earn. If people leave: taxes will fall short, offices will stand empty, and the fields will lack the hands to work them.",
+          "text": "If people arrive: food will run short. There will not be work for everyone, and some newcomers will steal. If people leave: taxes will fall short, offices will stand empty, and the fields will lack the hands to work them.",
           "needs": [],
           "excludes": [],
           "crisis": [

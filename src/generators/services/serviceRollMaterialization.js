@@ -82,7 +82,7 @@ export function hasCriminalInstitution(institutions) {
 // THE LAWLESS ROW'S DESCRIPTION (BAR8-K-WATCH-2, BR29: moved here from `servicesGenerator.js`; the row's NAME stays there,
 // spelled once beside the overlay's two push sites, which write `{ name, ...lawlessRow(...), institution }`: the same keys in
 // the same order).
-export const THERE_IS_NO_OFFICIAL_RECOURSE_HERE_DISPUTES_END_WITH_WHOEVER_CAN_APPLY_MORE_VIOLENCE_OR_PAY_MORE_FOR_PROTECTION = 'The law here is slow and easily outbid. Disputes end with whoever can apply more violence or pay more for protection.';
+export const THERE_IS_NO_OFFICIAL_RECOURSE_HERE_DISPUTES_END_WITH_WHOEVER_CAN_APPLY_MORE_VIOLENCE_OR_PAY_MORE_FOR_PROTECTION = 'The law here is slow and easily outbid. A quarrel goes to whoever can hit harder or pay more for protection.';
 // BAR6-CRIME (BRIEF-BAR6 (e), LAW 9's 9a.lawless; the wide read's C172465; vetoable by the owner): "easily outbid" and
 // "disputes end with whoever can apply more violence" are false where the town keeps its own court and its own gaol (the
 // defence home's `court` and `prison`, `facts/defence.js`), beside "A functioning court and prison mean crimes carry real

@@ -164,9 +164,9 @@ const ADMITTED_WAVE_POOL = 'recentChanges.js:RECENT_CHANGES.';
 function crimeWaveReadThroughTheAudience() {
   const floor = JSON.stringify([...TENSION_IDENTITY]) === JSON.stringify([...CARD_KINDS.tension.floor])
     && TENSION_IDENTITY.every((f) => !isHideable(`class:tension:${f}`) && !isHideable(`field:tension:t1:${f}`));
-  const shown = { name: 'Plant', history: { currentTensions: [{ id: 't1', type: 'crime_wave', name: 'Crime wave', description: 'x', plotHooks: ['The crime wave is coordinated.'] }] } };
+  const shown = { name: 'Plant', history: { currentTensions: [{ id: 't1', type: 'crime_wave', name: 'Crime wave', description: 'x', plotHooks: ['The crime wave is coordinated by someone who needs a pretext'] }] } };
   // a wave that rests only on hideable fields (its description and hook say it, its type does not): the gate must not see it
-  const veiled = { name: 'Plant', history: { currentTensions: [{ id: 't1', type: 'unrest', name: 'Trouble', description: 'a crime wave', plotHooks: ['The crime wave is coordinated.'], lastingEffects: ['crime_wave'] }] } };
+  const veiled = { name: 'Plant', history: { currentTensions: [{ id: 't1', type: 'unrest', name: 'Trouble', description: 'a crime wave', plotHooks: ['The crime wave is coordinated by someone who needs a pretext'], lastingEffects: ['crime_wave'] }] } };
   const hideAll = writeShareVeil({}, Object.keys(CARD_KINDS.tension.fields).map((f) => ({ address: `class:tension:${f}`, hidden: true })));
   const share = projectShareVeil(toPublicSafe(structuredClone(shown)), hideAll);
   const seen = crimeWaveOnTheFloor(shown) && crimeWaveOnTheFloor(toPublicSafe(structuredClone(shown))) && crimeWaveOnTheFloor(share);

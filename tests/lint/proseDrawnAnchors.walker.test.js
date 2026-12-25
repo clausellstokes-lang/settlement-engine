@@ -167,12 +167,12 @@ const FIXTURE_INPUT_FILES = Object.freeze([
  *     against DS-STR-2 ORIGIN: temple_putsch vid 3. The lane did not run tests/lint; the row is the card's
  *     data, not drawn prose, so computing it through drawnProse.js would assert the wrong thing. A false
  *     positive, carried with its reason.
+ *   treatyVoiceCure:157 and envoyKindPools:55 — RETIRED on 2026-12-25: the pass over every sentence reworded the variant
+ *     both aligned with (DS-ECO-11 partiallyExploited vid 3), and the scan finds neither.
  */
 const FROZEN_LITERAL_ANCHORS = Object.freeze({
   'tests/domain/demographicReading.test.js': 1,
   'tests/domain/settlementLifecycleFirstClass.test.js': 1,
-  'tests/domain/treatyVoiceCure.test.js': 1,
-  'tests/lint/envoyKindPools.walker.test.js': 1,
   'tests/lint/economyReadModelCoverage.walker.test.js': 1,
   // Two HEADINGS of a page that happen to match drawn prose, no sentence of it (the twenty-sixth chair, 2026-12-23):
   'tests/components/whoRunsThisTownPanel.test.jsx': 1, // "The hall and the criminals"

@@ -4,8 +4,9 @@
  * an animation's end heard in the middle of a pull (a list opened then, a phone turned) once gave it the place of the page as it
  * stood pulled, and it kept that. So: a pull at the top, and in its middle a `resize` and an `animationend`; once the page is back
  * at rest the bookmark, and the right column of a page that changes a settlement, stand where they stood, at the top and further
- * down (48 px under the header), in four desk windows, and at 768 and 390 px wide, where the bookmark is the row "Jump to ... Actions"; on a made draft, on a saved page's "Change settlement" and on the Gallery's page
+ * down (the bookmark 48 px under the header, the column 8 px lower, its first line on the bookmark's), in four desk windows, and at 768 and 390 px wide, where the bookmark is the row "Jump to ... Actions"; on a made draft, on a saved page's "Change settlement" and on the Gallery's page
  * of a shared settlement.
+ * In the lowest windows the bookmark's list and actions scroll in one scroll inside its box: nothing runs out, the last action is reached.
  * THE PAUSE AT THE TOP (the owner's order of the same day): a page just scrolled to its top stands before a pull begins, and one that has
  * stood there that long follows at once; so each pull here waits it out first.
  * The browser seams are the neighbours': e2e/bookmarks-one-spot.spec.js (a maker by `settlement_mock_auth`), e2e/top-picture.spec.js
@@ -26,6 +27,8 @@ const BOX_FROM = 1280;
 const DOWN = 600;
 /** How far under the header's foot the bookmark stays as the page goes up (sectionList.css, `--lk-stay`). */
 const STAY = 48;
+/** The right column's own place under it (townPages.css, `--_tp-stay`: the same and half a rem, so that the two first lines are level). */
+const COLUMN_STAY = STAY + 8;
 
 test.beforeEach(async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'mobile-safari', 'the windows are set by the case itself');
@@ -46,12 +49,16 @@ async function madeDraft(page, tier = 'free') {
   await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
   await expect(page.locator('aside.lk-dr')).toHaveCount(1);
 }
-async function changePage(page) {
+async function savedPage(page) {
   await madeDraft(page);
   await page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ }).click();
   await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
   await page.goto(`/settlements/${encodeURIComponent(id)}`);
+  await expect(page.locator('aside.lk-dr').getByRole('button', { name: 'Change settlement' })).toHaveCount(1, { timeout: 40_000 }); // a cold load, as above
+}
+async function changePage(page) {
+  await savedPage(page);
   await page.locator('aside.lk-dr').getByRole('button', { name: 'Change settlement' }).click();
   await expect(page.locator('.tp-pick').first()).toBeVisible();
 }
@@ -69,7 +76,7 @@ const read = (page) => page.evaluate(() => {
   return {
     box: at(document.querySelector('aside.lk-dr')), row: at(document.querySelector('.lk-sl-jump')), pick: at(pick), y: Math.round(window.scrollY),
     placed: Object.fromEntries([...frame.style].filter((p) => p.startsWith('--lk-bm-')).map((p) => [p, Math.round(parseFloat(frame.style.getPropertyValue(p)))])),
-    pulled: document.querySelectorAll('[data-top-pull], .wash-clear').length, header: Math.round(document.querySelector('header').getBoundingClientRect().bottom),
+    rem: parseFloat(getComputedStyle(document.documentElement).fontSize), pulled: document.querySelectorAll('[data-top-pull], .wash-clear').length, header: Math.round(document.querySelector('header').getBoundingClientRect().bottom),
   };
 });
 /** The same reading four times, 200 ms apart: a page just made still lays a late line. */
@@ -121,9 +128,42 @@ for (const [face, open, column] of [['a made draft', madeDraft, false], ['"Chang
       await scrollTo(page, DOWN);
       const again = await settled(page);
       if (JSON.stringify(again) !== JSON.stringify(down)) faults.push(`${width} by ${height}, further down: ${JSON.stringify(again)}, before the pull ${JSON.stringify(down)}`);
-      if (boxed && Math.abs(down.box[1] - down.header - STAY) > 1) faults.push(`${width} by ${height}: the bookmark ${down.box[1] - down.header} px under the header, its place ${STAY}`);
+      // both places are written in rem, and a dossier on a wide screen is drawn larger (styles/dossierFrame.css): 48 px at 1440 are 51 at 1920
+      const [stay, columnStay] = [STAY, COLUMN_STAY].map((n) => Math.round(n * down.rem / 16));
+      if (boxed && Math.abs(down.box[1] - down.header - stay) > 1) faults.push(`${width} by ${height}: the bookmark ${down.box[1] - down.header} px under the header, its place ${stay}`);
+      if (boxed && column && Math.abs(down.pick[1] - down.header - columnStay) > 1) faults.push(`${width} by ${height}: the right column ${down.pick[1] - down.header} px under the header, its place ${columnStay}`);
       await scrollTo(page, 0);
     }
     expect(faults).toEqual([]);
   });
 }
+
+test('the lowest window, 1280 by 330: the bookmark\'s list and actions scroll inside its box, nothing runs out of it, and the last action is reached', async ({ page }) => {
+  await savedPage(page); // its bookmark holds two actions; a made draft's one fits even here
+  await page.setViewportSize({ width: 1280, height: 330 });
+  const box = page.locator('aside.lk-dr');
+  const last = box.locator('.lk-dr__actions button').last();
+  const look = () => box.evaluate((el) => {
+    const body = el.querySelector('.lk-dr__body'); const b = el.getBoundingClientRect(); const v = body.getBoundingClientRect();
+    const buttons = el.querySelectorAll('.lk-dr__actions button'); const a = buttons[buttons.length - 1].getBoundingClientRect();
+    const top = document.elementFromPoint(a.left + 10, a.top + a.height / 2);
+    const inset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sf-footer-inset')) || 0;
+    return { scrolls: el.hasAttribute('data-scrolls') && getComputedStyle(body).overflowY === 'auto' && body.scrollHeight > body.clientHeight + 1,
+      spills: el.scrollHeight > el.clientHeight + 1 || v.bottom > b.bottom + 1, past: Math.max(0, b.bottom - (innerHeight - inset) - 1),
+      reached: a.top >= v.top - 0.5 && a.bottom <= v.bottom + 0.5 && !!top && buttons[buttons.length - 1].contains(top) };
+  });
+  for (const [where, y] of [['at the top', 0], ['further down', DOWN]]) {
+    await scrollTo(page, y);
+    await settled(page);
+    const now = await look();
+    expect([now.spills, now.past], `${where}: nothing runs out of the box, nor the box out of the window`).toEqual([false, 0]);
+    // at the top the box has its least room; risen, it has more, and its list alone may scroll
+    if (y === 0) expect([now.scrolls, now.reached], `${where}: positive control: one scroll inside the box, the last action still below`).toEqual([true, false]);
+    const b = await box.locator('.lk-dr__body').boundingBox();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.wheel(0, 2000); // the wheel over the box, as a reader's hand turns it
+    await expect.poll(async () => (await look()).reached, `${where}: the last action reached by the box's own scroll`).toBe(true);
+    await last.click({ trial: true });
+    await box.locator('.lk-dr__body').evaluate((el) => { el.scrollTop = 0; });
+  }
+});

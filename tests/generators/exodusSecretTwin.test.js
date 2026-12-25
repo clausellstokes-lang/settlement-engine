@@ -22,7 +22,7 @@ describe('the exodus twin of the relief secret (answer 5)', () => {
     const r = drawDeclared(pool, { draw: drawRelief, facts: placeOf('exodus'), poolId: 'stressInstitutionEffects:STRESS_INSTITUTION_EFFECTS' });
     expect(r.resolvedBy).toBe('twin');
     expect(r.line.secret).toMatch(/^Diverted the coin meant to keep the departing families here/);
-    expect(r.line.stakes).toBe('More households go every week for want of it. The blame is holding, for now');
+    expect(r.line.stakes).toBe('More households go every week for want of it, and so far the lie is believed');
   });
   it('under an influx the original is kept, and the twin is outside the draw', () => {
     const seen = [];

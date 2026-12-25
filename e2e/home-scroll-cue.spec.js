@@ -106,6 +106,41 @@ for (const [width, height] of [[1440, 900], [768, 1024]]) {
   });
 }
 
+// A LOW WINDOW, and a page zoomed far in, is one: the words of the opening picture give way, and the line with its arrow stays clear of
+// the footer's torn head (1,024 px and up) or of the bottom bar (below), and under the words.
+for (const [width, height] of [[1440, 520], [1280, 480], [960, 527], [720, 395]]) {
+  test(`at ${width} by ${height}: the opening picture's line and arrow stand clear of what lies under them`, async ({ page }) => {
+    test.setTimeout(60_000);
+    await home(page, width, height);
+    const [hero] = await page.evaluate(readCues);
+    expect(hero).toMatchObject({ paper: 'hero', lines: 1, arrowUnder: true, underTheText: true, inside: true });
+    const read = await page.evaluate(() => {
+      const cue = document.querySelector('.sf-landing-hero .sf-landing-cue').getBoundingClientRect();
+      const foot = document.querySelector('footer').getBoundingClientRect().top;
+      const bar = [...document.querySelectorAll('nav')].map((n) => n.getBoundingClientRect()).filter((r) => r.height > 0 && r.bottom >= window.innerHeight - 1).map((r) => r.top);
+      return { cue: cue.bottom, under: Math.min(foot, window.innerHeight, ...bar), title: document.querySelector('#sf-hero-title').getBoundingClientRect().top };
+    });
+    // the torn head reaches some 28 px above the footer's own box
+    expect(read.under - read.cue, 'room under the arrow').toBeGreaterThanOrEqual(36);
+    expect(read.title, 'the title stands under the header').toBeGreaterThan(48);
+  });
+}
+
+for (const [width, height] of [[844, 390], [1440, 520]]) {
+  test(`in a low window, ${width} by ${height}, the line on the opening picture keeps clear of the words over it`, async ({ page }) => {
+    await home(page, width, height);
+    const m = await page.evaluate(() => {
+      const hero = document.querySelector('.sf-landing-hero');
+      const cue = hero.querySelector('.sf-landing-cue').getBoundingClientRect();
+      const words = [...hero.querySelectorAll('h1, p, button, div')].filter((el) => el.textContent.trim() && !el.closest('.sf-landing-cue'));
+      return { gap: cue.top - Math.max(...words.map((el) => el.getBoundingClientRect().bottom)), room: hero.getBoundingClientRect().bottom - cue.bottom, tall: hero.getBoundingClientRect().height > window.innerHeight * 0.8 };
+    });
+    expect(m.tall, 'control: the picture is there').toBe(true);
+    expect(m.gap, 'at least 16 px between the words and the line').toBeGreaterThanOrEqual(16);
+    expect(m.room, 'and the line stays on the picture').toBeGreaterThanOrEqual(40);
+  });
+}
+
 test('on a phone the home page is the opening picture alone, with no such line', async ({ page }) => {
   await home(page, 390, 844);
   await page.waitForTimeout(1500); // the parts below would have come by now

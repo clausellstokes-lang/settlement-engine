@@ -47,7 +47,7 @@ describe('a mentor tie names its teacher first and reads no age', () => {
         if (years(teacher) < years(pupil)) younger++;
         // the line opens on a name of the pair; where it opens on one, it is the teacher's
         const opens = [teacher.name, pupil.name].filter((n) => tie.description.startsWith(n));
-        if (opens.length === 1 && !/^(?:.+) (?:owes their place|learned the work at|spent (?:seven )?years at|still uses|still keeps)/.test(tie.description)) {
+        if (opens.length === 1 && !/^(?:.+) (?:rose with|worked at|spent years at|still keeps)/.test(tie.description)) {
           expect(opens[0], `${s}: ${tie.description}`).toBe(teacher.name);
         }
       }

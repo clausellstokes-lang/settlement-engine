@@ -19,8 +19,8 @@ describe('the Mill services carry their conditions as declarations (item 2)', ()
     expect(leaked).toEqual([]);
   });
   it('the water mill and the saw mill declare what the parentheticals said', () => {
-    expect(mill['Fulling cloth']).toMatchObject({ desc: 'Textile processing', needs: ['institution: mill', 'river'] });
-    expect(mill['Sawing timber']).toMatchObject({ desc: 'Lumber production', needs: ['institution: mill'] });
+    expect(mill['Fulling cloth']).toMatchObject({ desc: 'Thicken woven cloth', needs: ['institution: mill', 'river'] });
+    expect(mill['Sawing timber']).toMatchObject({ desc: 'Cut logs into planks', needs: ['institution: mill'] });
     for (const a of [...mill['Fulling cloth'].needs, ...mill['Sawing timber'].needs]) expect(assertDeclarable(a)).toBeTruthy();
   });
 });

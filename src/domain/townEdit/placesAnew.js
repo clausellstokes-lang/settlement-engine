@@ -39,8 +39,9 @@ import { weighedInCrisis } from './crisisWeighed.js';
 import { landingOf } from './houseCrisis.js';
 import { ownPowerOfDeposed, rememberSeat } from './seatKept.js';
 import { goalsAnew } from './wordsAnew.js';
+import { endAtPeace, peaceLines, wordedQuarrelsOf } from './peaceEnds.js';
 
-export { withoutUnity };
+export { withoutUnity, wordedQuarrelsOf };
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -142,11 +143,11 @@ const goalStands = (/** @type {Rec} */ card, /** @type {Rec} */ intent, /** @typ
 
 /**
  * @param {Rec} before the record at the step's start, its figures without the unity @param {Rec} after the record the step leaves, figures likewise
- * @param {{ own?: ReadonlySet<string>, stream?: string, laid?: boolean, work?: boolean }} [opts] `own`: the ties the maker wrote words on; `stream`: the step's word;
+ * @param {{ own?: ReadonlySet<string>, ownQuarrels?: ReadonlySet<string>, stream?: string, laid?: boolean, work?: boolean }} [opts] `own`: the ties the maker wrote words on; `ownQuarrels`: the conflicts likewise; `stream`: the step's word;
  *   `laid`: the record held a unity when the step began, which the door laid aside; `work`: the step is one the forge works (crisisWeighed.js)
  * @returns {Rec} the record with everybody in their place; its figures with the unity
  */
-export function placesAnew(before, after, { own = new Set(), stream = '', laid = false, work = false } = {}) {
+export function placesAnew(before, after, { own = new Set(), ownQuarrels = new Set(), stream = '', laid = false, work = false } = {}) {
   if (!Array.isArray(after?.npcs)) return after;
   const s = { ...after };
   if (!same(readsOf(before), readsOf(after))) {
@@ -154,8 +155,16 @@ export function placesAnew(before, after, { own = new Set(), stream = '', laid =
     rememberSeat(before, s);
     landingsMoved(before, s);
     sharesAsLanded(before, s);
-    const { ties, places } = settleStanding(s, s.npcs, list(s.relationships), { own });
+    let { ties, places } = settleStanding(s, s.npcs, list(s.relationships), { own });
     if (Array.isArray(s.relationships)) s.relationships = ties;
+    // PEACE ENDS A CONFLICT (peaceEnds.js): where the step left nobody at odds across two powers that had people at odds, the conflict
+    // goes; the places, which read the conflicts, are laid once more without it, and no further
+    const peace = endAtPeace(before, s, { worded: ownQuarrels, stream, settle: (town) => {
+      const again = settleStanding(town, town.npcs, list(town.relationships), { own });
+      if (Array.isArray(town.relationships)) town.relationships = again.ties;
+      return again.places;
+    } });
+    if (peace.ended.length) places = new Set([...places, ...peace.places]);
     weighedInCrisis(before, s, work);
     titleAsHeld(s);
     bandsFollow(before, s);
@@ -224,6 +233,7 @@ export function withPlaceLines(stored, ended, placed, lines) {
   const tell = (/** @type {DeltaLine} */ line) => { if (!told.has(keyOf(line))) { told.add(keyOf(line)); out.push(line); } };
   const added = new Set(out.filter((l) => l.op === 'add').map((l) => JSON.stringify(l.thing)));
   const change = (/** @type {import('./delta.js').DeltaThing} */ thing, /** @type {string | null} */ field, /** @type {string} */ cause) => { if (!added.has(JSON.stringify(thing))) tell({ op: 'change', thing, ...(field ? { field } : {}), cause }); };
+  peaceLines(ended, placed).forEach(tell);
   const people = new Map(list(ended.npcs).map((p) => [String(p.id), p]));
   for (const p of list(placed.npcs)) {
     const old = people.get(String(p.id));

@@ -72,7 +72,7 @@ const DESK_LINES = /** @type {Array<[string, string, string, string, number, num
   ['L8 · eats well enough', 'general', 'DS-GEN-3', 'prosperity: Moderate / Modest', 3, 4, { famine: { band: 'secure', shownBand: 'secure' } }, { famine: { band: 'pressured', shownBand: 'pressured' } }],
   // BAR8-DESKS-ECO (item 6, 2026-11-17; READ-LEFT-LINES's MED-2): v4 ("eats well, but on food grown elsewhere") is RETIRED BY
   // NAME (its `food: ≥ secure` is a band this key never holds: dead by construction), and the row is RE-KEYED BY IDENTITY to the
-  // pool's surviving line of the same claim, v6 ("eats on food grown elsewhere"), which now declares the food brought in
+  // pool's surviving line of the same claim, v6 ("eats food grown elsewhere"), which now declares the food brought in
   // (`food: = importDependent`); its twin v7 says nothing comes in. The positive anchor is a state a birth produces (the key's
   // band with food brought in), the negative the key's band with none (the page prints Deficit: bar0-hamlet-under_siege-rand-34)
   // 2026-11-18 (BAR8-DESKS-2, ruling BR28 (2)): v4 is NOT retired after all: it went back exactly as it stood on the line (law

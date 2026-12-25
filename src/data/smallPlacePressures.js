@@ -4,11 +4,11 @@
  * declaration is honoured after the forge's one draw.
  */
 export const SMALL_PLACE_PRESSURES = Object.freeze([
-  { text: 'A dispute over grazing rights and water access has been running for two seasons without resolution.', needs: ['livestock'], excludes: ['grain'] }, // WORDS-2 E3 (RULING G16): only where herding leads (foodSources [grain, livestock, …]: the herds first iff herds and no grain), the fact noGrazingQuarrelOf reads
-  { text: 'The harvest was thin this year. Everyone knows it. Nobody is saying it directly.', excludes: ['food: ≥ secure'] }, // WORDS-2 E3 (RULING G13 (3)): never beside a printed Secure
-  'A family moved away last spring. The reason is not discussed, but it affected the dynamics here.',
-  { text: "The question of who tends the shared fields when the miller's household falls ill has never been properly settled.", needs: ['institution: mill'] },
-  'Two families have been in a quiet feud over a boundary marker for longer than anyone can clearly remember.',
-  { text: 'The last frost came late and damaged the seedstock. Recovery is possible but the margin is narrow.', excludes: ['food: ≥ secure'] }, // WORDS-2 E3 (G13 (3))
-  'Someone passed through a month ago and asked questions nobody found comfortable.',
+  { text: 'A dispute over grazing rights and water access has been running for two seasons now.', needs: ['livestock'], excludes: ['grain'] }, // WORDS-2 E3 (RULING G16): only where herding leads (foodSources [grain, livestock, …]: the herds first iff herds and no grain), the fact noGrazingQuarrelOf reads
+  { text: 'The harvest was thin this year, and people avoid the subject.', excludes: ['food: ≥ secure'] }, // WORDS-2 E3 (RULING G13 (3)): never beside a printed Secure
+  'A family moved away last spring. People here will not say why, and things have been different since.',
+  { text: "Nobody has ever settled who tends the shared fields when the miller's household falls ill.", needs: ['institution: mill'] },
+  'Two families have been feuding over a boundary marker for longer than anyone can remember.',
+  { text: 'The last frost came late and damaged the seedstock. The settlement may get over it, but only just.', excludes: ['food: ≥ secure'] }, // WORDS-2 E3 (G13 (3))
+  'Someone passed through a month ago and asked questions that made people uneasy.',
 ]);

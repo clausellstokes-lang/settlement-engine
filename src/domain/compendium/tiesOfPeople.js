@@ -6,6 +6,7 @@
  */
 import { STRESS_ECONOMIC_EFFECTS } from '../../data/npcData.js';
 import { orderByName } from '../display/nameOrder.js';
+import { slugify } from '../../kernel/slugify.js';
 import { tieKindShown } from '../relationships/cardTies.js';
 
 /** @type {Readonly<Record<string, string>>} by the engine's key */
@@ -14,7 +15,7 @@ export const TIE_READINGS = Object.freeze({
   mil_crim_suppression: 'One is out to break the other’s criminal business, and the other fights back.',
   mag_crim_market: 'One makes magical goods and false papers in secret, for a criminal business.',
   econ_crim_blur: 'An honest trader lends a criminal a good name, and both profit.',
-  mil_crim_corruption: 'One is paid to look away.',
+  mil_crim_corruption: 'One takes a criminal’s money to leave the business alone.',
   conscience_counsel: 'One asks the other what is right.',
   family_complication: 'They are family, and it suits neither of them.',
   gov_econ_dependence: 'One governs on money borrowed from the other, and can’t cross them.',
@@ -28,7 +29,7 @@ export const TIE_READINGS = Object.freeze({
   old_debt: 'One owes the other a great deal, in favours or in coin.',
   patron_favour: 'One does the favours, and the other owes loyalty for them.',
   wary_alliance: 'They work together because fighting would cost both more.',
-  peer_rivalry: 'They want the same thing, and compete for it.',
+  peer_rivalry: 'They compete for the same thing.',
   econ_crim_exploitation: 'One pays the other to be left alone.',
   precedence_rivals: 'Both want the higher place in the same power.',
   rel_mil_crusader: 'One preaches, and the other enforces it.',
@@ -39,8 +40,11 @@ export const TIE_READINGS = Object.freeze({
   bitter_history: 'They fell out long ago, and neither has forgiven it.',
 });
 
-/** Every kind, A to Z by its printed name. @returns {Array<{ id: string, label: string, reading: string }>} */
+/**
+ * Every kind, A to Z by its printed name. `address`: the end of its page's address, from the engine's own name for the kind, so a kind
+ * that is printed under another name keeps the address it had. @returns {Array<{ id: string, label: string, address: string, reading: string }>}
+ */
 export const tieRows = () => orderByName(
-  Object.entries(/** @type {Record<string, { label: string }>} */ (STRESS_ECONOMIC_EFFECTS)).map(([id, { label }]) => ({ id, label: tieKindShown(label), reading: TIE_READINGS[id] })),
+  Object.entries(/** @type {Record<string, { label: string }>} */ (STRESS_ECONOMIC_EFFECTS)).map(([id, { label }]) => ({ id, label: tieKindShown(label), address: slugify(label), reading: TIE_READINGS[id] })),
   (row) => row.label,
 );

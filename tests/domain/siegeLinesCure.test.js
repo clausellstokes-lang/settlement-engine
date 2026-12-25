@@ -83,11 +83,11 @@ function toldIn(declared, crisis) {
 /** @type {ReadonlyArray<readonly [string, any, string, string]>} the table, its exports, words of the line, the crisis that makes it false */
 const LINES = Object.freeze([
   ['the dawn lines', dawnWork, 'Stalls go up at {market} at first light', 'under_siege'],
-  ['the gathering places', gatheringPlaces, 'By midday people are gathered on the steps', 'under_siege'],
-  ['the gathering places', gatheringPlaces, 'By midday people are gathered on the steps', 'plague_onset'],
+  ['the gathering places', gatheringPlaces, 'By midday there are people talking on the steps', 'under_siege'],
+  ['the gathering places', gatheringPlaces, 'By midday there are people talking on the steps', 'plague_onset'],
   ['the warnings to children', childWarnings, 'the road past sundown', 'under_siege'],
   ['the resentments', commonerResentments, 'The common people have demands of {gov}', 'occupied'],
-  ['the resentments the owner reads', commonerResentmentsDm, 'Commoners resent the smugglers who pay no tax', 'under_siege'],
+  ['the resentments the owner reads', commonerResentmentsDm, 'The smugglers pay no tax while honest carts queue', 'under_siege'],
   ['the topics left unspoken', unspokenTopics, 'Nobody here talks openly about whether to stand', 'under_siege'],
   ['the outsider\'s impressions', outsiderImpressions, 'Every traveller who arrives here', 'under_siege'],
   ['the recent changes', recentChanges, 'is overrun with beasts', 'under_siege'],
@@ -95,13 +95,13 @@ const LINES = Object.freeze([
   ['the trouble hooks', troubleHooks, 'A carter offers to fetch what is short', 'plague_onset'],
   ['the history\'s tensions', historyData, 'The route could be reopened', 'under_siege'],
   ['the quarrels', conflictIssues, 'Mooring rights at the quay', 'under_siege'],
-  ['the arrival lines', arrivalProse, 'A poet holds a small crowd by the well', 'plague_onset'],
-  ['the wants', goalFamilies, 'Find a new supply for the work at {house}', 'under_siege'],
+  ['the arrival lines', arrivalProse, 'A poet is telling a long story to a small crowd by the well', 'plague_onset'],
+  ['the wants', goalFamilies, 'Find a new supply for {house} before the season is out', 'under_siege'],
   ['the loyalty hooks', npcData, 'Someone under their command has been selling duty rosters', 'under_siege'],
   ['the title hooks', personHooksByTitle, 'The takings at the toll have risen', 'under_siege'],
   ['the powers\' cards', powerSiblings.FACTION_DESC_SIBLINGS, 'A small group of traders who come on market days', 'under_siege'],
   ['the Outlook\'s hooks', outlookHookSiblings, 'The timber rafts are a month late', 'under_siege'],
-  ['the foodways', foodwaysPrintSiblings.FOODWAYS_PRINT_SIBLINGS, 'Meat, dairy, fermented drinks, traded grain', 'under_siege'],
+  ['the foodways', foodwaysPrintSiblings.FOODWAYS_PRINT_SIBLINGS, 'The staples are meat, milk, fermented drinks', 'under_siege'],
   ['the institutions\' descriptions', institutionDescVariants.DESC_VARIANT_SIBLINGS, 'Controlled entry points with gatekeepers.', 'under_siege'],
 ]);
 
@@ -139,7 +139,7 @@ describe('a line of the tables is told in quiet times and not in the crisis that
   });
   test('a place held from afar tells no traffic of rents or orders, in any time', () => {
     const words = JSON.stringify(governmentGrid.GOVERNMENT_BOXES);
-    expect(words).toContain("in the lord's name"); expect(words).toContain("in the army's name");
+    expect(words).toContain("in the lord's name"); expect(words).toContain('An army based elsewhere owns the town');
     expect(words).not.toMatch(/sends the (?:rents|supplies) on/); // anchored: the line above
   });
 });
@@ -181,7 +181,7 @@ describe('a sentence built in code reads the crisis', () => {
 /** What no page of a besieged settlement says: people or goods coming in openly, or a trade told as running. */
 const NEVER_UNDER_SIEGE = Object.freeze([
   /any ship can sail in/, /come on market days/, /the (?:port brings|crossroads brings) in/, /The timber (?:rafts|carts) stopped coming a month ago/,
-  /The road trade is steady/, /Port trade is strong/, /sustained by strong \w+ trade/, /Whether the trade the settlement lives on is about to fail/, /the place lives by being far away/, /held only by townsfolk who would/,
+  /The road trade is steady/, /Port trade is strong/, /sustained by strong \w+ trade/, /the trade the settlement lives on is about to fail/, /the place lives by being far away/, /held only by townsfolk who would/,
   /Mooring rights at the quay/, /The upkeep of the roads/, /International merchants\. Letters of credit accepted\./, /Merchants from abroad\. Letters of credit are honoured\./, /works? well enough: order kept and its own way paid/,
 ]);
 

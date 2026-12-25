@@ -782,6 +782,7 @@ describe('bounded migration rehearsal plan', () => {
       ['a-house-unsaid-has-no-price', 264, 264],
       ['settlement-changes', 265, 265],
       ['settlement-versions', 266, 266],
+      ['consent-all-on-default', 267, 267],
       ['support-pictures', 268, 268],
     ]);
     // ⭐⭐ THE LEDGER'S OWN HEAD IS ASSERTED RELATIONALLY AND MUST NEVER BE A LITERAL AGAIN.

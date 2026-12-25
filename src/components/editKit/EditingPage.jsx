@@ -16,7 +16,7 @@ import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { useHashNames, HashHint } from './useHashNames.jsx';
 import { visible } from './ownEdit.js';
 import DeleteChoice from '../townPages/DeleteChoice.jsx';
-import SaveLine from '../townPages/SaveLine.jsx';
+import SaveLine, { RowLines } from '../townPages/SaveLine.jsx';
 import WhatChanges, { ToldPart } from '../townPages/WhatChanges.jsx';
 import { Told } from '../townPages/AddingNames.jsx';
 import { useTeller } from '../townPages/useTeller.js';
@@ -391,6 +391,7 @@ export default function EditingPage({ address, saveId = null }) {
     return () => clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the new name, and only that
   }, [nameNow, kit.record, address]);
+  const resting = followed.of !== nameNow; // another name is written, and where it is said is not read yet
   // a tool: the pointer keeps the live selection; the keyboard puts it back in the active field first
   const tool = (command) => ({
     onMouseDown: (e) => { e.preventDefault(); exec(command); refs.current[active]?.emit(); },
@@ -446,7 +447,7 @@ export default function EditingPage({ address, saveId = null }) {
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
         {[whole?.refused, tie?.refused].map((no, i) => no && <p key={i} className="ek-page__refused" role="status">{refusalLine(no.code, String(record?.name || ''), no.detail)}</p>)}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
-        <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2>
+        <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} />
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">
@@ -518,14 +519,14 @@ export default function EditingPage({ address, saveId = null }) {
           {/* WHAT FOLLOWS (the owner's words of 2026-12-25), at the right as on every page: the deletion's own, or a tie's and a conflict's choice, and which of the words change */}
           <div className="tp-follows" aria-live="polite">
             <p className="tp-changes__head">{W.changes}</p>
-            {(working || whole?.working) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
-            {!changed && !working && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
-            {whole?.yes ? whole.told && <WhatChanges told={whole.told} alone /> : (
+            {(working || whole?.working || resting) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+            {!changed && !working && !resting && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
+            {whole?.yes ? whole.told && <WhatChanges told={whole.told} alone /> : !resting && (
               <>
                 {wordsMoved.map(([label, names]) => <ToldPart key={label} label={label} run={names} data-town-words={label} />)}
                 {tie?.told && <WhatChanges told={tie.told} alone={!wordsMoved.length && !tie.working} />}
-                {followed.of === nameNow && <ToldPart label={W.newNameOn} run={followed.pages} data-town-name-on="" />}
-                {changed && !tie?.told && followed.of === nameNow && !followed.pages.length && !working && <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>}
+                <ToldPart label={W.newNameOn} run={followed.pages} data-town-name-on="" />
+                {changed && !tie?.told && !followed.pages.length && !working && <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>}
               </>
             )}
           </div>

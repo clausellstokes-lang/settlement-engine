@@ -24,7 +24,7 @@ const { onStream } = await import('../../../src/generators/people/representative
 const { createPRNG } = await import('../../../src/kernel/prng.js');
 
 /** The overlay's frame that names another person (generateCrimeLevel's first branch). */
-const FRAME = /^(Knows something about (.+?) that |Was present when (.+?) did something |Owes (.+?) a debt |Has been reading (.+?)'s correspondence)/;
+const FRAME = /^(Knows something about (.+?) that |Was (?:present|there) when (.+?) did something |Owes (.+?) a debt |Reads (.+?)'s letters through a go-between)/;
 const MODES = new Set(['dangerous_presents_safe', 'compromised_presents_professional', 'significant_presents_ordinary']
   .flatMap((k) => /** @type {Record<string, any[]>} */ (NPC_PRESENTATION_MODES)[k]).map((p) => p.behaviour));
 

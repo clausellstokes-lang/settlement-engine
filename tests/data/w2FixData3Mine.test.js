@@ -16,7 +16,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
-const SURFACE = /Surface-level ore extraction/;
+const SURFACE = /Ore dug from the surface/;
 
 /** The Mine's raw-extraction line in a census birth. */
 const extraction = (/** @type {string} */ seed, /** @type {string} */ tier) => {

@@ -157,12 +157,12 @@ export const TRADITION_TRAPPINGS = Object.freeze({
  * @type {ReadonlyArray<string>}
  */
 export const TRADITION_EPITHETS = Object.freeze([
-  'a custom older than the walls',
-  'the day the whole quarter shutters its doors',
+  'a very old custom',
+  'the day every door is kept shut',
   'kept since the first stone was laid',
-  'older than any charter the town can show',
-  'the one day the roads all lead home',
-  'remembered when little else is',
+  'older than any charter kept here',
+  'the day everyone comes home for',
+  'a day people here do not forget',
 ]);
 
 /**

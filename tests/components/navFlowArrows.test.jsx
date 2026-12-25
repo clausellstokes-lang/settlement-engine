@@ -386,7 +386,8 @@ describe('ABOUT APPEARS ONCE PER SURFACE (§934.26 addendum)', () => {
       const labels = [...view.container.querySelectorAll('nav[aria-label="Footer"] a, nav[aria-label="Footer"] button')]
         .map((b) => b.textContent.trim());
       expect(labels, `the footer row emptied at ${mobile ? 375 : 1440}`)
-        .toEqual(['Guide', 'Pricing', 'Privacy', 'Roadmap', 'Support', 'Terms']);
+        // "Search" since 2026-12-25: the search of the whole site stands in the foot of every page
+        .toEqual(['Guide', 'Pricing', 'Privacy', 'Roadmap', 'Search', 'Support', 'Terms']);
       view.unmount();
     }
   });

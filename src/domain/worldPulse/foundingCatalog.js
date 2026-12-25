@@ -74,7 +74,7 @@ export const FOUNDING_INSTITUTIONS = Object.freeze(/** @type {ReadonlyArray<Foun
     set: 'benevolent',
     lean: { cruelty: -0.7, disorder: -0.2 }, // consistent with orderly charity (almshouse coding)
     tags: ['religious', 'charity', 'children'],
-    desc: 'A house that takes in parentless children and raises them until they can be apprenticed or placed. Order and mercy, kept by the temple.',
+    desc: 'A house that takes in parentless children and raises them until they can be apprenticed or placed. The temple runs it.',
   },
   {
     name: 'House of healing',
@@ -82,7 +82,7 @@ export const FOUNDING_INSTITUTIONS = Object.freeze(/** @type {ReadonlyArray<Foun
     set: 'benevolent',
     lean: { cruelty: -0.6, disorder: -0.1 }, // consistent with sanctuary/hospice mercy pole
     tags: ['religious', 'healing', 'charity'],
-    desc: 'A free infirmary that tends the sick and injured poor without fee, staffed by the patron\'s healers. Mercy made into a standing institution.',
+    desc: 'An infirmary that tends the sick and injured poor without a fee.',
   },
   // ── exploitative pole (cruel/disorderly planes raise these) ──────────────────
   {
@@ -91,7 +91,7 @@ export const FOUNDING_INSTITUTIONS = Object.freeze(/** @type {ReadonlyArray<Foun
     set: 'exploitative',
     lean: { cruelty: 0.6, disorder: -0.6 }, // consistent with frozen leaf debtor's-prison (harsh + ordered)
     tags: ['economy', 'law_enforcement'],
-    desc: 'A walled yard where those who cannot pay are set to labour until their debt is cleared. Sanctioned harshness, orderly and profitable.',
+    desc: 'A walled yard where those who cannot pay are worked until their debt is cleared. The law allows it, and it turns a profit.',
   },
   {
     name: 'Fighting pit',
@@ -99,7 +99,7 @@ export const FOUNDING_INSTITUTIONS = Object.freeze(/** @type {ReadonlyArray<Foun
     set: 'exploitative',
     lean: { cruelty: 0.55, disorder: 0.85 }, // == frozen leaf `fighting\s*pit` regex
     tags: ['entertainment', 'military'],
-    desc: 'A ring where the desperate and the enslaved fight for a paying crowd. Blood for coin, rowdy and cruel.',
+    desc: 'A rowdy, cruel ring where the desperate and the enslaved fight for a paying crowd.',
   },
 ]));
 

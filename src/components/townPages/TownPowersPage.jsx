@@ -15,7 +15,7 @@ import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
 import { saves } from '../../lib/saves.js';
 import { isCanonSave } from '../../domain/campaign/canon.js';
 import { retryOutboxPersist, saveWriteWaiting } from '../../store/campaignSliceShared.js';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import { renameSaveCheck } from './renameHides.js';
 import { carryHides } from './carryHides.js';
 import { CHOOSE_GOVERNMENT, chosenGovernmentOf, governmentChoicesOf } from '../../domain/townEdit/governmentChoose.js';
@@ -25,7 +25,10 @@ import { governmentOwnLabel, ownNameLabel, powerNameListed } from '../../domain/
 import { InkKey, Names, Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js'; import { countPicked, measureSaved } from './pickedNames.js';
 import { useAsked } from './useAsked.js';
-import { TOWN_PAGE_WORDS as W, refusalLine, comesBackLine, nowReads } from '../../copy/townPages.js';
+import { followsTold } from './followsTold.js';
+import WhatChanges, { ToldPart } from './WhatChanges.jsx';
+import { throughRenames } from '../../domain/townEdit/backsFeed.js';
+import { TOWN_PAGE_WORDS as W, PROJECTION_WORDS, refusalLine, comesBackLine, nowReads } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -79,6 +82,16 @@ function whatMoves(was, next, from, to) {
     [W.whoRules, from && powerNameListed(was, from), to && powerNameListed(next, to)], [W.governmentLabel, old.government, now.government], [W.rulerLabel, ruler(old), ruler(now)],
     [W.legitimacyLabel, word ? old.leg?.label : old.leg?.score, word ? now.leg?.label : now.leg?.score],
   ].filter(([, a, b]) => b !== undefined && b !== null && b !== '' && a !== b).map(([label, a, b]) => [label, nowReads(String(a ?? ''), String(b))]));
+}
+
+/** The power in the seat of a settlement, as the choice has it. @param {any} s */
+const seatedIn = (s) => (s?.powerStructure?.seat ? rulerChoicesOf(s).find((c) => c.on)?.id ?? null : null);
+const LEGITIMACY = Object.freeze([PROJECTION_WORDS.legitimacyRises, PROJECTION_WORDS.legitimacyFalls]);
+/** What follows from a choice among the people and the powers (followsTold.js), but for the legitimacy, which the page tells by its figures. @param {any} was @param {any} now @returns {import('./WhatChanges.jsx').Told} */
+function followsChoice(was, now) {
+  const follows = followsTold(was, now);
+  const parts = follows.parts.map((p) => (p.id === 'powers' ? { ...p, lines: p.lines.filter((l) => !LEGITIMACY.some((word) => l.startsWith(word))) } : p)).filter((p) => p.lines.length);
+  return { added: [], changed: [], removed: [], left: [], warn: [], rulers: [], prices: [], follows: { ...follows, parts } };
 }
 
 /** @param {{ kind: string, saveId: string | number, onClose: () => void }} props */
@@ -315,11 +328,19 @@ export default function TownPowersPage({ saveId, onClose }) {
   const inRail = useHandRailActions(acts);
 
   const heading = W.actPowers;
-  const changed = after ? whatMoves(town, after, seated, pickedRuler ?? seated) : [];
+  // "WHAT CHANGES" (the owner's words of 2026-12-25): the saved settlement, its powers under the names typed and taken since, held against the one the choices leave; and the names
+  const taken = useMemo(() => steps.flatMap((s) => (s.change?.kind === 'rename-powers' && Array.isArray(s.change.renames) ? s.change.renames.map((/** @type {[string, string]} */ [from, to]) => /** @type {[string, string]} */ ([from, settled(to)])) : [])), [steps]);
+  const standing = after ?? (count ? town : null);
+  const told = useMemo(() => {
+    if (!standing || !base) return null;
+    const was = taken.length ? throughRenames(base, taken) : base;
+    return { rows: was.powerStructure?.seat && standing.powerStructure?.seat ? whatMoves(was, standing, seatedIn(was), seatedIn(standing)) : [], follows: followsChoice(was, standing) };
+  }, [standing, base, taken]);
+  const renamed = [...taken, ...renames.map(([from, to]) => [from, settled(to)]), ...(ruleMoved ? [[ruleNow, settled(String(typedRule))]] : [])].filter(([, to]) => to).map(([from, to]) => nowReads(from, to));
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="powers">
       <div className="ek-page__top">
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
@@ -358,18 +379,14 @@ export default function TownPowersPage({ saveId, onClose }) {
           </div>
           <aside className="tp-pick" aria-live="polite">
             {rule && <Told teller={teller} explain={explain} />}
-            {(waits || after) && (
-              <div className="tp-changes" data-town-changes="">
-                <p className="tp-changes__head">{W.changes}</p>
-                {waits && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
-                {changed.map(([label, line]) => (
-                  <div key={label} className="tp-changes__part">
-                    <p className="tp-changes__label">{label}</p>
-                    <p className="tp-changes__run">{line}</p>
-                  </div>
-                ))}
-              </div>
-            )}
+            <div className="tp-changes" data-town-changes="">
+              <p className="tp-changes__head">{W.changes}</p>
+              {waits && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+              {!waits && !told && !renamed.length && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
+              {!waits && told?.rows.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-now={label} />)}
+              {!waits && <ToldPart label={W.namesHeading} lines={renamed} data-town-now={W.namesHeading} />}
+              {!waits && told && <WhatChanges told={told.follows} />}
+            </div>
             {refused && !refused.at && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.code === 'server_version' ? moved || count > 0 : refused.detail)}</p>}
           </aside>
         </div>

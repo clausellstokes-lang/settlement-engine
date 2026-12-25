@@ -41,7 +41,7 @@ const PROOF = [
   // making and changing a settlement
   ['town generator', '/forge', 1], ['create a town', '/forge', 1], ['my saved towns', '/settlements', 1], ['undo', `${G}take-back-a-change`, 1],
   ['restore an older version', `${G}take-back-a-change`, 1], ['rename a town', `${G}change-an-npc`, 1], ['add npc', `${G}add-an-npc`, 1],
-  ['delete a settlement', `${G}delete-a-settlement`, 3], ['backup', `${G}keep-a-copy`, 3], ['add a tavern', `${G}change-institutions-and-goods`, 1],
+  ['delete a settlement', `${G}delete-a-settlement`, 3], ['backup', '/privacy#privacy-export', 3], ['add a tavern', `${G}change-institutions-and-goods`, 1],
   ['population', `${G}change-the-size-or-land`, 1], ['designer mode', `${G}power-user`, 1], ['edit text', `${G}change-a-text`, 1],
   // sharing
   ['players link', `${G}share-a-settlement`, 1], ['players’ link', `${G}share-a-settlement`, 1], ['hide a secret', `${G}choose-what-readers-see`, 1],
@@ -87,6 +87,10 @@ describe('THE PROOF LIST: everyday words lead to the right place', () => {
     for (const typed of ['calamity', 'earthquake', 'great quake', 'great flood', 'disaster']) {
       expect(searchSite(site, typed).flatMap((g) => g.hits.map((h) => h.place.href)).filter((h) => /^\/compendium\/calamit/.test(h)), typed).toEqual([]);
     }
+  });
+  test('the Account\'s import and export are gone, and the search says neither (2026-12-25)', () => {
+    for (const typed of ['import data', 'export data', 'json', 'backup', 'download data']) expect(printed(typed), typed).not.toContain(`${A}data`);
+    expect(JSON.stringify(SITE_SECTIONS)).not.toMatch(/Download JSON|Choose export file/);
   });
   test('the field’s own example finds what it says', () => {
     const example = SEARCH_PAGE.temporary.split(': ')[1];

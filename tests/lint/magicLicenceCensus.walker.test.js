@@ -655,7 +655,7 @@ describe('MF-CH2a — the magic licence is declared, single-vocabulary and inert
       // act, so leaving it here would have guarded a string no world can any longer draw.
       "Consecrated ground beside the church, on the parish's own plot, with a resident priest to close it. The rite keeps to the day of the death rather than waiting on a clergyman who comes through, and the parish has begun keeping the names in the same book as the baptisms. The ground nearest the church wall is spoken for generations ahead, and everyone here can say who holds it.",
       'Dramatic but meaningless predictions. Occasionally accidentally accurate.',
-      'A claimed miracle or relic drew pilgrims in numbers the settlement was never built to hold',
+      'A claimed miracle or relic drew more pilgrims than the settlement could hold',
       'The faith lends the ruler a measure of divine mandate.',
     ]) expect(textAssertsFunctionalMagic(custom), custom).toBe(false);
     // THE CHARLATAN ROWS, which are the sharpest control in the estate: they are AUTHORED

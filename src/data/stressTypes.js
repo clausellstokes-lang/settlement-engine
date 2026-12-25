@@ -15,7 +15,7 @@
 const MIGRATION_ARRIVE = "If people arrive: ";
 const MIGRATION_LEAVE = " If people leave: ";
 const MIGRATION_VIABILITY_NOTE =
-  "If people arrive: food will run short, there will not be work for everyone, and some newcomers will take what they cannot earn. If people leave: taxes will fall short, offices will stand empty, and the fields will lack the hands to work them.";
+  "If people arrive: food will run short. There will not be work for everyone, and some newcomers will steal. If people leave: taxes will fall short, offices will stand empty, and the fields will lack the hands to work them.";
 const MIGRATION_NOTE_CUT = MIGRATION_VIABILITY_NOTE.indexOf(MIGRATION_LEAVE);
 /** @param {string} half @returns {string} the half with its first letter raised */
 const sentenceOf = (half) => half.charAt(0).toUpperCase() + half.slice(1);
@@ -27,11 +27,11 @@ export const STRESS_TYPE_MAP = {
     probability: 0.025,
     requiresTier: null,
     crisisHook:
-      "The settlement is surrounded. Someone in the leadership is considering terms. Someone else is considering a desperate sortie.",
+      "The settlement is surrounded. Someone in the leadership is considering terms. Someone else would rather risk a sortie.",
     // BAR3-PLACES-3 (the chair, 2026-11-15): "Field work and trade have stopped" in every siege town, where the food record still grows
     // 14 to 43 in a hundred of the food (SIEGE_PRODUCTION_KEPT) in all 31 of the 720: trade by road, gate and water stops; a part is still produced (VETOABLE wording)
     viabilityNote:
-      "Trade by road, gate and water has stopped, and only part of the usual food is still produced here. Everything now turns on how long the food and water last.",
+      "Trade by road, gate and water has stopped, and only part of the usual food is still produced here. The settlement can hold out as long as food and water last.",
     historyColour: "military",
   },
   famine: {
@@ -43,7 +43,7 @@ export const STRESS_TYPE_MAP = {
     // 21 mill towns, the miller, an elder, a reeve), and where the fishery is the source that failed, "has food" was read
     // as the failed good itself: the hook names no good, only a store laid in before the shortage (true of every holder).
     crisisHook:
-      "A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but their price is not money.",
+      "A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but not for money.",
     viabilityNote: "No one can earn a normal living while the famine lasts, and every coin goes on food.",
     historyColour: "economic",
   },
@@ -53,7 +53,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.021,
     requiresTier: null,
     crisisHook:
-      "A resistance cell needs outside help: people who aren't known faces.",
+      "A resistance cell needs outside help, from people who aren't known faces.",
     viabilityNote: "The occupiers take the revenue, and local offices work only under their eye.",
     historyColour: "political",
   },
@@ -63,9 +63,9 @@ export const STRESS_TYPE_MAP = {
     probability: 0.034,
     requiresTier: null,
     crisisHook:
-      "Something important (a resource, a prisoner, a decision) falls into the contested space between the powers.",
+      "Something important (a resource, a prisoner, a decision) is claimed by more than one power at once.",
     viabilityNote:
-      "Nothing gets decided, repairs are put off, and every problem is left for later.",
+      "Nothing gets decided, so repairs are put off and problems are left for later.",
     historyColour: "political",
   },
   indebted: {
@@ -74,7 +74,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.036,
     requiresTier: null,
     crisisHook:
-      "The creditor has sent someone to collect, not money but something particular, and the locals are split between handing it over and refusing.",
+      "The creditor has sent someone for one particular thing in place of money, and the locals cannot agree whether to hand it over.",
     viabilityNote:
       "Much of what is earned here goes straight to the creditor, and nothing is left to build with.",
     historyColour: "economic",
@@ -85,7 +85,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.027,
     requiresTier: null,
     crisisHook:
-      "The betrayal had consequences that are still unfolding. The betrayer may still be here.",
+      "The harm from the betrayal is not over, and whoever did it may still be here.",
     viabilityNote: "People no longer trust those in charge, and some of the work that depends on that trust has stopped.",
     historyColour: "political",
   },
@@ -95,8 +95,8 @@ export const STRESS_TYPE_MAP = {
     probability: 0.023,
     requiresTier: null,
     crisisHook:
-      "Something is slightly wrong: a decision that doesn't make sense, a face seen in too many places, a piece of information that reached the wrong hands.",
-    viabilityNote: "Nothing is being taken yet; whoever has got inside wants influence, not money, for now.",
+      "One decision made no sense. The same person is seen in too many places, and a piece of information has reached the wrong hands.",
+    viabilityNote: "Whoever has got inside is after influence, and has taken nothing yet.",
     historyColour: "political",
   },
   plague_onset: {
@@ -105,8 +105,8 @@ export const STRESS_TYPE_MAP = {
     probability: 0.027,
     requiresTier: null,
     crisisHook:
-      "The healer who identified the outbreak first has gone quiet. Their last message suggested the disease is not natural. Accessing them means navigating a quarantine that is not being enforced consistently.",
-    viabilityNote: "Fewer people come to market, travel is discouraged, and some goods stop arriving.",
+      "The healer who identified the outbreak first has gone quiet. Their last message suggested the disease is not natural, and the way to them lies through a quarantine that is badly kept.",
+    viabilityNote: "Fewer people come to market. Travel is discouraged, and some goods stop arriving.",
     historyColour: "disaster",
   },
   succession_void: {
@@ -118,7 +118,7 @@ export const STRESS_TYPE_MAP = {
       // TAIL-HISTORY batch 1 (the chair's Y2; READ-ALL 00169 HIGH, 04385): "three different powers" and "each office"
       // printed in a thorp of one power and no office; the words now claim no plurality of powers and no office (no
       // atom counts the powers or the offices: a reword, no draw). VETOABLE wording (the owner's).
-      "The would-be successors each believe theirs is the legitimate or best claim. Each of them is partly right.",
+      "The would-be successors each believe theirs is the legitimate or best claim, and all of them have a point.",
     viabilityNote: "Big decisions wait for a new leader, and in the meantime the place gets by on old habit.",
     historyColour: "political",
   },
@@ -128,9 +128,9 @@ export const STRESS_TYPE_MAP = {
     probability: 0.03,
     requiresTier: null,
     crisisHook:
-      "The attacks are following a pattern that suggests coordination, not desperation. Someone is directing this (whether a rival lord, a beast of unusual cunning, or something stranger). The evidence is there for anyone who looks carefully.",
+      "The attacks follow a pattern, so someone must be directing them. It may be a rival lord or a beast of unusual cunning, or something stranger. Anyone who looks carefully will find the evidence.",
     viabilityNote:
-      "Trade suffers as carts stop coming, more is spent on defence, and people grow afraid.",
+      "Trade suffers as carts stop coming. People are afraid, and more is spent on defence.",
     historyColour: "military",
   },
   insurgency: {
@@ -139,11 +139,11 @@ export const STRESS_TYPE_MAP = {
     probability: 0.029,
     requiresTier: null,
     crisisHook:
-      "The governing power knows what is happening but cannot admit it publicly without legitimizing the insurgency. They need something done that cannot be official.",
+      "The governing power knows what is happening but cannot admit it in public without legitimizing the insurgency. They need something done but cannot openly ask.",
     // TAIL-HISTORY batch 1 (the chair's Y2; READ-ALL 18890): "some offices" printed in a hamlet of one headman; the
     // households pay or refuse in every place. VETOABLE wording (the owner's).
     viabilityNote:
-      "Taxes are disputed, some households no longer pay at all, and the government runs on habit.",
+      "Taxes are disputed, and some households no longer pay at all. The government keeps going out of habit.",
     historyColour: "political",
   },
   religious_conversion: {
@@ -152,7 +152,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.023,
     requiresTier: null,
     crisisHook:
-      "The contested religious authority has left a gap in the institutions that depended on it: records, oaths, property, sanctuary. Someone is about to exploit that gap.",
+      "Records, oaths, property and sanctuary all depended on the religious authority, which is now contested. Someone is about to exploit that.",
     viabilityNote:
       "The tithe is split, feast days and fairs are held twice over, the old house's property has no clear owner, and trade across the faiths is harder.",
     historyColour: "religious",
@@ -163,7 +163,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.012,
     requiresTier: "town",
     crisisHook:
-      "The revolt's leadership has demands. Some of them are negotiable. The governing power has not admitted this publicly, and one of them is attempting to open a back channel.",
+      "The leaders of the revolt have demands, some of them negotiable. The governing power has not said so in public, but one of its people is trying to open secret talks.",
     // R-U (CENSUS-2d; the chair's answer 2 to CENSUS-2c): presumes only the enslaved and their revolt.
     // "The slave market's commercial operations are suspended." presumed a slave market, which has
     // no fact home (`institution: slave market` is listed under "needs a home"). W2-FIX-DATA-13 (the chair's 13:01, R3C-REVOLTNOTE):
@@ -180,9 +180,9 @@ export const STRESS_TYPE_MAP = {
     requiresTier: null,
     // BAR3-PLACES (H2, 2026-11-15): no crown, no kingdom: a city-state at war answers to no higher lord, so the line names the war's own officers (true wherever it prints).
     crisisHook:
-      "An army requisition officer has arrived with orders that will strip the settlement of something it cannot spare. The governing power must decide whether to comply, negotiate, or find a third option.",
+      "An army requisition officer has arrived with orders to take something the settlement cannot spare. The governing power must hand it over, bargain, or find some other way out.",
     viabilityNote:
-      "The war takes most of the money: trade suffers, a few grow rich on army contracts, and the fields are short of the men called up.",
+      "The war takes most of the money. Trade suffers, though a few grow rich on army contracts, and the fields are short of the men called up.",
     historyColour: "military",
   },
   mass_migration: {
@@ -225,7 +225,7 @@ export const STRESS_TYPE_SIBLINGS = Object.freeze({
   // a siege from the land leaves a port its sea: a little still comes in by water
   [STRESS_TYPE_MAP.under_siege.viabilityNote]: Object.freeze([
     Object.freeze({ text: STRESS_TYPE_MAP.under_siege.viabilityNote, excludes: ['route: port'] }),
-    Object.freeze({ text: 'Trade by road and gate has stopped, little comes in by sea, and only part of the usual food is still produced here. Everything now turns on how long the food and water last.', twinOf: STRESS_TYPE_MAP.under_siege.viabilityNote, needs: ['route: port'] }),
+    Object.freeze({ text: 'Trade by road and gate has stopped, little comes in by sea, and only part of the usual food is still produced here. The settlement can hold out as long as food and water last.', twinOf: STRESS_TYPE_MAP.under_siege.viabilityNote, needs: ['route: port'] }),
   ]),
   // W2-FIX-DATA-7 (2026-11-13; CENSUS-2 kind a, the famine's grain merchant in 25 census towns, every one a thorp or a
   // hamlet): the hook's "A grain merchant" is the slot `crisisHooks.js :: CRISIS_HOOK_SLOTS` fills with the lever's holder,
@@ -235,11 +235,11 @@ export const STRESS_TYPE_SIBLINGS = Object.freeze({
   // with a mill. VETOABLE wording (the owner's).
   [STRESS_TYPE_MAP.famine.crisisHook]: Object.freeze([
     Object.freeze({ text: STRESS_TYPE_MAP.famine.crisisHook, needs: ['institution: mill'] }),
-    Object.freeze({ text: 'Someone here still has food put by, enough to matter. They will sell it, but their price is not money.', twinOf: STRESS_TYPE_MAP.famine.crisisHook, excludes: ['institution: mill'] }),
+    Object.freeze({ text: 'Someone here still has food put by, enough to matter. They will sell it, but not for money.', twinOf: STRESS_TYPE_MAP.famine.crisisHook, excludes: ['institution: mill'] }),
   ]),
   [STRESS_TYPE_MAP.plague_onset.crisisHook]: Object.freeze([
     Object.freeze({ text: STRESS_TYPE_MAP.plague_onset.crisisHook, needs: ['healer'] }),
-    Object.freeze({ text: 'The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural. Reaching them means crossing a quarantine that is not being enforced consistently.', twinOf: STRESS_TYPE_MAP.plague_onset.crisisHook, excludes: ['healer'] }),
+    Object.freeze({ text: 'The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural, and the way to them lies through a quarantine that is badly kept.', twinOf: STRESS_TYPE_MAP.plague_onset.crisisHook, excludes: ['healer'] }),
   ]),
   [STRESS_TYPE_MAP.plague_onset.viabilityNote]: Object.freeze([
     Object.freeze({ text: STRESS_TYPE_MAP.plague_onset.viabilityNote, needs: ['market'] }),

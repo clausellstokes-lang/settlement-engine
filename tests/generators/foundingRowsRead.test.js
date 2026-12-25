@@ -54,8 +54,8 @@ describe('the founding rows read the record', () => {
 
   it('A2: the false Origin row is gone and the row in its place is admitted (every row)', () => {
     expectNoSeedFailures(collectSeedFailures([
-      ['rr2s-town-under_siege-rand-1', /the local soil produces something/, 'grew as an agricultural market centre'], // #488: no crop of its own
-      ['rr2s-town-plague_onset-rand-1', /salt deposit/, 'was founded to exploit rich mineral deposits'], // #594: no salt near
+      ['rr2s-town-under_siege-rand-1', /the soil here bears a crop that is hard to raise/, 'grew as an agricultural market centre'], // #488: no crop of its own
+      ['rr2s-town-plague_onset-rand-1', /salt deposit/, 'was founded to work the rich mineral deposits here'], // #594: no salt near
       ['rr2s-village-famine-rand-29', /sacred grove/, 'grew from a logging camp'], // #845: no grove near (re-keyed by identity, R2-CODE-A-9: after the line's merge rr2s-city-famine-rand-1 holds an ancient grove, so the row is true there; this famine birth draws the row with none near)
       ['rww-thorp-plague_onset-1', /mill rights/, 'started as a seasonal camp beside a dependable river fishery'], // ww-890: no mill of its own
       ['rww-hamlet-mass_migration-1', /riverside mill settlement/, 'started as a seasonal camp beside a dependable river fishery'], // ww-915: no mill of its own
@@ -71,7 +71,7 @@ describe('the founding rows read the record', () => {
 
   it('A2: the founder is no miller who found customers (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(['rww-hamlet-famine-1', 'rww-hamlet-succession_void-1', 'rww-hamlet-mass_migration-1'], (seed) => {
-      expect(born(seed).history.founding.foundedBy, `${seed}: the founder is no miller who found customers`).toBe('a household that settled first and found others following it in');
+      expect(born(seed).history.founding.foundedBy, `${seed}: the founder is no miller who found customers`).toBe('a household that settled here first and was followed by others');
     }), 'A2: the founder is no miller who found customers');
   });
 
@@ -79,9 +79,9 @@ describe('the founding rows read the record', () => {
     expectNoSeedFailures(collectSeedFailures([
       // guard towns: the record makes the row false, so it does not print (third: what the Origin row prints instead; null: it is silent)
       ['r2r-thorp-59', /coastal trading port/, 'started as a seasonal camp for deep-water fishers'], // a river route on the coast: not a port by its route
-      ['r2r-hamlet-4', /maritime hub/, 'was established to exploit the natural harbour'], // a port hamlet: no hub
+      ['r2r-hamlet-4', /maritime hub/, 'was established for the sake of its natural harbour'], // a port hamlet: no hub
       ['r2r-thorp-8', /agricultural market centre/, null], // a thorp with no market
-      ['r2r-thorp-29', /logging operation/, 'grew along a major overland trade route'], // sacred wood sold, no timber near
+      ['r2r-thorp-29', /logging camp/, 'grew along a major overland trade route'], // sacred wood sold, no timber near
       ['r2r-hamlet-6', /riverside mill settlement/, 'developed around an important river ford'], // no mill of its own
     ], ([seed, gone, prints]) => {
       const reason = born(seed).history.founding.reason;
@@ -99,8 +99,8 @@ describe('the founding rows read the record', () => {
     const river = { ...port, facts: { ...port.facts, route: 'river' } };
     expect(FOUNDING_REASON_ADMITS['was founded as a coastal trading port'](river)).toBe(false);
     const grove = { facts: {}, resources: new Set(['ancient_grove']) };
-    expect(FOUNDING_REASON_ADMITS['developed around a sacred grove that attracted religious settlement'](grove)).toBe(true);
-    expect(FOUNDING_REASON_ADMITS['developed around a sacred grove that attracted religious settlement']({ facts: {}, resources: new Set() })).toBe(false);
+    expect(FOUNDING_REASON_ADMITS['developed around a sacred grove where the faithful came to live'](grove)).toBe(true);
+    expect(FOUNDING_REASON_ADMITS['developed around a sacred grove where the faithful came to live']({ facts: {}, resources: new Set() })).toBe(false);
   });
 
   it('A4: a caller with no roster in reach keeps the drawn row', () => {
@@ -120,17 +120,17 @@ describe('the founding rows read the record', () => {
     const NAMED = [
       TERRAIN_NARRATIVE_HOOKS.plains[1], TERRAIN_NARRATIVE_HOOKS.forest[3], TERRAIN_NARRATIVE_HOOKS.forest[5],
       TERRAIN_NARRATIVE_HOOKS.crossroads[4], TERRAIN_NARRATIVE_HOOKS.isolated[5],
-      'grew from a single logging operation whose owner refused to leave when the contract ended',
-      'was founded when foresters discovered that the surrounding woodland was three times richer than the maps showed',
-      'began when a failed soldier received a land grant and discovered the soil was worth more than any battlefield',
+      'grew from a single logging camp whose owner would not leave when the contract ended',
+      'was founded when foresters discovered three times as much timber here as the maps showed',
+      'began when a failed soldier received a land grant and the soil turned out to be good',
       'was established on farmland that three generations of the same family refused to sell, and eventually others settled around them',
-      'grew around a smithing operation that discovered the local ore was unusually pure and refused to share the location',
-      'began when quarry workers sent to extract stone for a distant cathedral decided the site was worth keeping for themselves',
+      'grew around a company of iron-workers who found unusually pure ore nearby and would not say where',
+      'began when quarry workers sent to cut stone for a distant cathedral decided to keep the site for themselves',
       'began when a merchant realized the local sheep produced finer wool than anything available on the open market',
-      'grew around a sheep run whose owner had the rare good sense to also build a mill and a market',
-      'was established to control a salt deposit that the local lord considered more valuable than the surrounding farmland combined',
-      'began when a wandering alchemist settled here specifically because of what grows along the river margins',
-      'was founded when a group of skilled artisans pooled resources to build a permanent workshop district away from guild restrictions',
+      'grew around a sheep run whose owner built a mill and a market as well',
+      'was established to control a salt deposit that the local lord thought worth more than all the farmland round it',
+      'began when a wandering alchemist settled here for the plants that grow along the river',
+      'was founded when a group of skilled artisans pooled their money to build a workshop district out of reach of the guilds',
     ];
     for (const r of NAMED) expect(rows.includes(r), r).toBe(true);
     expect(new Set([...rows.filter((r) => SHAPE.test(r)), ...NAMED])).toEqual(new Set(NAMES_A_FOUNDER));
@@ -161,6 +161,6 @@ describe('the founding rows read the record', () => {
   // R2-CODE-A-13 (ruling (4)): re-keyed by identity — a founder row DRAWN as such still prints, now where it agrees with
   // the "Founded by:" row (r2r-city-16's navigator beside a noble house is two founders; tests/generators/foundingOneFounder.test.js)
   it('A5: guard town r2r-thorp-17 — a founder row DRAWN as such still prints', () => {
-    expect(born('r2r-thorp-17').history.founding.reason).toBe('grew from a single household that others joined over decades until it became permanent');
+    expect(born('r2r-thorp-17').history.founding.reason).toBe('grew from a single household that others joined over the decades');
   });
 });

@@ -95,13 +95,13 @@ const FIRED_FRESH = Object.freeze([
 const CASTERS_LOW = Object.freeze(['r2r-city-5', 'r2r-city-15', 'r2r-city-20', 'r2r-city-27', 'r2r-city-28', 'r2r-city-48', 'r2r-city-49', 'r2r-city-58', 'r2r-metropolis-13']);
 /** The read's rows: [row, town, the refused opening, what prints in its place] (each red at 600b7683a) */
 const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
-  ['C33631', 'bar0-town-calm-rand-25', 'Clergy and church institutions exercise meaningful civic influence', 'Clergy are present but operate at the margins of civic life'],
+  ['C33631', 'bar0-town-calm-rand-25', 'Clergy and church institutions exercise meaningful civic influence', 'The clergy stand at the margins of civic life; people respect them, but they have little say in politics'],
   // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the trade's calm head row is pooled; what
   // prints in the low-standing head's slot is its twin or a pooled wording that claims no secure hold ('@<pool>': the member the
   // town prints, never index 0)
   // RE-AIMED 2026-12-22 (the grid's law): was bar0-town-calm-rand-26, which seats no head of the trade now
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-town-calm-rand-2; the lowest of its family whose trade head stands low and prints a member of the pool
-  ['C35627', 'bar0-town-calm-rand-0', 'its hold is secure and its say is real', '@economy__stable__dominant'],
+  ['C35627', 'bar0-town-calm-rand-0', 'with a secure hold and a real say', '@economy__stable__dominant'],
 ]);
 /* THE NAMED EXCLUSION `AWAITS_THE_LATE_KEY` ('1c-force/roster') IS LIFTED (BAR6-POWERS, 2026-11-16): the force line reads the
  * SETTLED roster only, handed by the late replay (`projection.forces`; R-Q / R-U, tests/generators/census5cMilitiaReword.test.js),
@@ -139,7 +139,7 @@ describe('BAR5-POWERS · 1c and 1d (detector: law1c, law1d over the record\'s pr
   });
   it('(a) the class: no head of low standing is told its place is secure (the casters\' row, the trade\'s row)', () => {
     const failures = collectSeedFailures([...CASTERS_LOW, ...FIRED_720, ...FIRED_FRESH], (seed) => {
-      const secure = (towns[seed].npcs || []).filter((/** @type {any} */ n) => n.influence === 'low' && /(?:its hold|their place) is secure/.test(String(n.structuralPosition || '')));
+      const secure = (towns[seed].npcs || []).filter((/** @type {any} */ n) => n.influence === 'low' && /(?:its hold|their place) is secure|with a secure hold/.test(String(n.structuralPosition || '')));
       expect(secure.map((/** @type {any} */ n) => n.name), seed).toEqual([]);
     });
     expectNoSeedFailures(failures, 'the class: a low standing claims no secure hold');
@@ -156,21 +156,21 @@ describe('BAR5-POWERS · 1c and 1d (detector: law1c, law1d over the record\'s pr
         factions: [
           { faction: 'Church Council', powerLabel: 'Significant', isGoverning: true, desc: 'The church governs.' },
           { faction: 'Religious Authorities', powerLabel: 'Suppressed', desc: 'Clergy and church institutions exercise meaningful civic influence through moral authority, land ownership, and popular trust.' },
-          { faction: 'Military Party', powerLabel: 'Strong', desc: "Armed patrol of able-bodied residents; the settlement's primary recourse when disputes turn physical." },
+          { faction: 'Military Party', powerLabel: 'Strong', desc: "Armed patrol of able-bodied residents; they are the first to be called when a quarrel turns violent." },
         ],
       },
     };
     const tabs = {
       'Systems/Power': [...record.powerStructure.factions.map((f) => f.desc),
         String(noRival).replace('{seat}', 'Church Council').replace('{settlement}', 'Pratonovum').replace('{faction}', 'Church Council')],
-      'Summary/People': ['Ada Vintner ●', 'Heads the leading house in the trade in quiet times; its hold is secure and its say is real.', 'Standing marginal'],
+      'Summary/People': ['Ada Vintner ●', 'Heads the leading house in the trade in quiet times, with a secure hold and a real say.', 'Standing marginal'],
       'World/Daily life': [String(upLine).replace('{settlement}', 'Pratonovum')],
     };
     const laws = [...law1c({ record, tabs, town: 'control' }), ...law1d({ record, tabs, town: 'control' })].map((x) => x.law).sort();
     expect(laws).toEqual(['1c-force/roster', '1c-norival/outranked', '1c-npc/marginal', '1c-weight/Suppressed', '1d-up/underfunded']);
   });
   it('(b) the leaves: a force line keeps its words where the force stands and takes its twin where none does', () => {
-    const patrol = "Armed patrol of able-bodied residents; the settlement's primary recourse when disputes turn physical.";
+    const patrol = "Armed patrol of able-bodied residents; they are the first to be called when a quarrel turns violent.";
     expect(forceLineOf(patrol, { militia: true })).toBe(patrol);
     expect(forceLineOf(patrol, null)).toBe(patrol); // R-Q: without the settled atoms the step's own choice prints
     expectAbsentWithAnchor([forceLineOf(patrol, { garrison: true })], patrol, NO_PATROL_LINE, 'no militia and no watch: no patrol of residents');

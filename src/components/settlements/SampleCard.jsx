@@ -1,7 +1,6 @@
 import { INK, SECOND, BORDER, sans, serif_, FS, BODY, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
-import useSignInFirst from '../../hooks/useSignInFirst.js';
 
 // ⛔ THE LIBRARY'S EMPTY STATE SHOWED THREE TEXT PLATES (owner order ODQ
 // §934.32). This is the first screen an account with no saves ever sees, and it
@@ -17,8 +16,6 @@ const SAMPLE_CARD_IMAGE_H = 'clamp(96px, 6.7vw, 160px)'; // it grows with the pa
 // loads the sample's config into the wizard with a user-suffixed seed.
 
 export function SampleCard({ sample, onFork, forking }) {
-  const { signInFirst: needsSignIn, openSignIn } = useSignInFirst();
-  const signInFirst = needsSignIn(sample);
   return (
     <article style={{
       // Single-elevation surface: the 1px perimeter contains the card; the boxShadow is
@@ -73,11 +70,11 @@ export function SampleCard({ sample, onFork, forking }) {
       <Button
         variant="gold"
         size="sm"
-        onClick={() => (signInFirst ? openSignIn() : onFork(sample))}
+        onClick={() => onFork(sample)}
         busy={forking}
         style={{ alignSelf: 'flex-start', marginTop: 4 }}
       >
-        {forking ? 'Opening…' : signInFirst ? `Sign in to visit ${sample.name}` : `Visit ${sample.name}`}
+        {forking ? 'Opening…' : `Visit ${sample.name}`}
       </Button>
     </article>
   );

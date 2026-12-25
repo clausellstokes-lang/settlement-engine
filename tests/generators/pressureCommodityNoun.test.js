@@ -15,7 +15,7 @@ import { PRESSURE_SENTENCES } from '../../src/generators/narrativeText.js';
 describe('the war levy names what the town has', () => {
   it('with no commodity, the levy is of the food the record keeps', () => {
     const line = PRESSURE_SENTENCES.wartime({ name: 'X', foodRecord: { hasGranary: false, foodSources: ['fish'] }, compound: { militaryEffective: 30, economyOutput: 30 } })[1];
-    expect(line).toMatch(/levies of men, of food, of coin/);
+    expect(line).toMatch(/is demands, for men, for food and for coin, and none of them can be refused/);
   });
 });
 
@@ -28,6 +28,6 @@ describe("the reader's indebted port, born as the app births it", () => {
     expect(s.economicState.primaryExports[0]).toBe('Recovered artefacts');
     // anchored: the next line asserts the same sentence printed its debt clause
     expect(s.pressureSentence).not.toMatch(/\bthe recovered\b/);
-    expect(s.pressureSentence).toMatch(/outpaces what the trade can bring in/);
+    expect(s.pressureSentence).toMatch(/has grown past what the trade can bring in/);
   });
 });

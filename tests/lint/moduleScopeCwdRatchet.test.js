@@ -95,10 +95,10 @@ const GUARDED_DIRS = Object.freeze(['tests/build', 'tests/lint']);
 // 2026-12-01, point 129 U5: tests/build 30 -> 29 — tests/build/worldPageLazy.test.js (a working-directory root)
 // left with the retired /world page; measured on U5's tree, whose parent is the as-of sha below.
 const POPULATION_CEILING = Object.freeze({
-  'tests/build': 29,
+  'tests/build': 28, // 29 until 2026-12-25: accountImportLazy.test.js went with the account's file
   'tests/lint': 17,
 });
-const CEILING_AS_OF_SHA = '984a680414366615d384b8fd966f81f888659389';
+const CEILING_AS_OF_SHA = '7857f2ee59e7a0012d666b02133e6a18033b967a';
 
 /**
  * The anti-vacuity floor on the WALK itself, well below the 244 files scanned at the as-of

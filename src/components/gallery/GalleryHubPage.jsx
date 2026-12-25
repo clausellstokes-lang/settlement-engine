@@ -34,6 +34,7 @@ import { GALLERY_HUBS, resolveHub } from '../../lib/galleryHubs.js';
 import { fetchPublicGallery } from '../../lib/gallery.js';
 import { setGalleryHubMeta } from '../../lib/seoDossier.js';
 import { setViewStateNotFound, setViewStateTitle } from '../../lib/seo.js';
+import useLibraryPlace from '../../hooks/useLibraryPlace.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { t } from '../../copy/index.js';
 import { useGalleryCardVote } from '../../hooks/useGalleryCardVote.js';
@@ -123,6 +124,7 @@ function GalleryHubContent({ hub }) {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- the first page's fetch begins the loading phase
   useEffect(() => { void load(0); }, [load]);
 
+  useLibraryPlace(items.length > 0, true);
   const openDossier = useCallback((slug) => {
     if (slug) navigate('gallery', { params: { slug } });
   }, []);

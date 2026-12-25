@@ -24,8 +24,8 @@ const MOCK_FREE_AUTH = {
 };
 const DEPTHS = [0, 60, 120, 240, 520, 1400];
 /** Where the box stands at a depth: up with the page from its place at rest, to 48 px under the header's foot (or a pinned bar's), and no further. */
-const STAY = 48;
-const spotAt = (rest, m) => Math.max(Math.min(rest.top, m.ceiling + STAY), rest.top - m.y);
+// RE-AIMED (2026-12-25): the 48 px are 3rem, and the dossier's rem grows with a window over 1440 px (src/styles/dossierFrame.css), so each reading brings its own
+const spotAt = (rest, m) => Math.max(Math.min(rest.top, m.ceiling + m.stay), rest.top - m.y);
 
 /** A made draft on Create, the box standing; `toSaved` then saves it and opens its saved page. */
 async function madeDraft(page) {
@@ -105,7 +105,7 @@ function read() {
     // its middle (DOSSIER GROUND 9, unit C3 (iii))
     boxRule: s.bottom - (parseFloat(getComputedStyle(aside.querySelector('summary')).borderBottomWidth) || 0) / 2,
     searchRule: (() => { const i = document.querySelector('[role="search"] input'); return i ? i.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(i).borderBottomWidth) || 0) / 2 : null; })(),
-    ceiling, floor, buried,
+    ceiling, floor, buried, stay: 3 * parseFloat(getComputedStyle(document.documentElement).fontSize),
     scrolls: scroller.scrollHeight > scroller.clientHeight + 1, hasList: !!list,
     actionsBottom: actions ? actions.getBoundingClientRect().bottom : null,
     spills: aside.scrollHeight > aside.clientHeight + 1, sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth,
