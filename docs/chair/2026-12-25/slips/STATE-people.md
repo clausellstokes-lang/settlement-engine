@@ -43,6 +43,8 @@ Tests set to the new truth, each with its reason on the line:
 - tests/generators/tailTiesBatch2.test.js: the captain's file is a line of the criminals, read on another town.
 - tests/domain/bar8DesksEco.test.js: the brewer's secret as it is now said; its declaration stands.
 - tests/generators/bar3PeopleTies.test.js: a trade is taught to one of the same work, so one witness moved.
+- tests/generators/pdfCureMentorElderFirst.test.js: see "For the chair to weigh" below.
+- tests/lint/boundCardLinesReaders.walker.test.js: linesThatFit.js is one more reader through the helper it asks for.
 - tests/domain/bar4PeopleKinds.test.js: a teacher's line is written the elder first, so one row says it the other way round and one witness moved.
 - tests/lint/personMentionCase.walker.test.js: the "them" of sentence "never charges them for the answer" is classed by hand.
 
@@ -63,6 +65,14 @@ For the chair to close, the lane has not touched them:
 - tests/lint/tuningRegister.walker.test.js: one named number more, POSTED_AT in src/domain/voices/roots.js, and the numbers of roots.js and bonds.js have one more dependent.
 - tests/lint/presumedThings.widened.register.json holds two old lines (the go-between of the hamlet, the brewer's taverns).
 - The generation worker's file is past its ceiling, as on the join lane; the lane adds about one part in a hundred. What the first page loads is no larger.
+
+## For the chair to weigh
+
+The order that nobody's age is shown or said, and that the age stays in the record, stands whole: no line of this lane says an age. The lane
+that carried it out also stopped the mentor's tie from reading the age, and wrote the tie as it was drawn. Numbers 33, 75 and 202 of this list
+ask the other thing, that nobody was taught everything by one years younger. The elder of the two is named as the teacher again where the
+record puts four years or more between them. To take it back: the two lines over `pairReversed` in
+src/generators/power/relationshipArchetypes.js, `elder(...)` in src/domain/people/linesThatFit.js, and the test named above.
 
 ## Every number of the list
 
