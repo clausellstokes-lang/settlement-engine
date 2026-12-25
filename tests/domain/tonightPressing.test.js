@@ -133,10 +133,26 @@ describe('T2: the people of what presses', () => {
   test('the mark alone names nobody; the senior of a faith power is the senior cleric; a part no vocabulary holds brings nobody', () => {
     const bare = person('b', 'Ten Lizard', { category: 'criminal', role: '', title: '' });
     expect(names(composeTonightSheet(town([bare]), OWNER))).toEqual([]);
-    const faith = town([person('p', 'Six Rain', { category: undefined, memberships: member('Religion') })], { powerStructure: { factions: [{ faction: 'Religion', category: 'religious', power: 3 }] } });
-    expect(reasonFor(composeTonightSheet(faith, OWNER), 'Six Rain')).toBe('Is the senior cleric.');
+    const faith = town([person('w', 'Two Rain', { role: 'the midwife', power: 9, category: undefined, memberships: member('Religion') }), person('p', 'Six Rain', { role: 'High Priestess', category: undefined, memberships: member('Religion') })], { powerStructure: { factions: [{ faction: 'Religion', category: 'religious', power: 3 }] } });
+    expect(composeTonightSheet(faith, OWNER).people.map((p) => [p.name, p.reason]), 'a midwife of the faith is no cleric').toEqual([['Six Rain', 'Is the senior cleric.']]);
     const cast = { nature: 'natural', rank: 0, roles: [{ role: 'no_such_part', kind: 'npc', id: 'x', name: 'One Wind' }], stakes: [], levers: [] };
     expect(names(composeTonightSheet(town([person('x', 'One Wind')], { stress: { type: 'famine', label: 'Famine', cast } }), OWNER))).toEqual([]);
+  });
+
+  test('the holder of the seat and the senior cleric say their tie where they have one, and their place in the line under the name', () => {
+    const seat = person('r', 'Eleven Flower', { role: 'Mayor', power: 9, memberships: member('Merchants'), isRuler: true, goal: { short: 'Warn Ten Lizard of any trouble' } });
+    const cleric = person('f', 'Two Monkey', { role: 'Priest', category: 'religious', goal: { short: 'Win over one of the friends of Ten Lizard' } });
+    const { people } = composeTonightSheet(town([boss, cleric, seat]), OWNER);
+    const of = (name) => people.find((p) => p.name === name);
+    expect([of('Two Monkey').reason, personTagOf(of('Two Monkey'))]).toEqual(['Has plans that involve Ten Lizard.', 'Priest · Senior cleric']);
+    expect([of('Eleven Flower').reason, personTagOf(of('Eleven Flower'))]).toEqual(['Has plans that involve Ten Lizard.', 'Mayor · Holds the seat']);
+  });
+
+  test('a crisis\'s hook that says a part and a power and no more is not said again; the same words of another crisis are', () => {
+    const cast = (nature) => ({ nature, rank: 0, roles: [{ role: 'defender', kind: 'npc', id: 'm', name: 'Thirteen Reed', reason: 'leads the military' }], stakes: [], levers: [] });
+    const { hooks, people } = composeTonightSheet(town([commander], { stress: { type: 'under_siege', label: 'Under Siege', cast: cast('external') } }), OWNER);
+    expect(people[0].reason).toBe('Leads the defence in the siege.');
+    expect(hooks.map((h) => h.text).filter((t) => /leads the defence\.$/.test(t))).toEqual([]);
   });
 
   test('a tension with no sentence keeps its name and its sides', () => {

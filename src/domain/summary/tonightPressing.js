@@ -143,7 +143,7 @@ function solePowerOf(settlement, means) {
   const powers = powersOf(settlement);
   if (means === 'ruler') return powers.find((p) => p.isGoverning === true) || null;
   /** @param {Record<string, unknown>} p @returns {boolean} */
-  const craft = (p) => powerKindOf(p)?.craftPower ?? bornNameOf(powerNameOf(p)) === 'Craft Guilds'; // a power the maker renamed keeps its kind
+  const craft = (p) => powerKindOf(p)?.craftPower ?? [powerNameOf(p), ...listOf(p.formerNames).map(String)].some((name) => bornNameOf(name) === 'Craft Guilds'); // a power the maker renamed keeps its kind
   /** @type {Record<string, (p: Record<string, unknown>) => boolean>} */
   const KIND = {
     'craft power': craft,

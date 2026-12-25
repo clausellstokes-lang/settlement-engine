@@ -36,7 +36,13 @@ export function CrisisSections({ settlement: record, narrated = null, printedFac
   if (!sections.length) return null;
   // Two crises stand in two columns and three or more in three, so the chapter keeps to two pages (TONIGHT T6, 2026-12-25); every line is the same.
   const rows = sections.map((s) => ({ s, stakes: stakeLines(s.stakes), seeFirst: unprintedFacts(s.seeFirst, printedFacts) }));
-  const columns = [0, 1, 2].map((c) => rows.filter((_, i) => i % 3 === c)).filter((column) => column.length);
+  /** How much a crisis prints, roughly: its words. */
+  const lengthOf = (row) => JSON.stringify([row.s.line, row.s.summary, row.s.cast.map((c) => [c.name, c.reason]), row.stakes, row.s.levers, row.s.ifNothingIsDone]).length;
+  const columns = rows.reduce((/** @type {Array<{ of: typeof rows, length: number }>} */ out, row) => {
+    const at = out.length < 3 ? null : out.reduce((a, b) => (b.length < a.length ? b : a)); // a fourth stands under the shortest
+    if (at) { at.of.push(row); at.length += lengthOf(row); } else out.push({ of: [row], length: lengthOf(row) });
+    return out;
+  }, []).map((column) => column.of);
   const tight = columns.length > 2;
   return (
     <View style={{ marginBottom: space.sm, ...(columns.length > 1 ? { flexDirection: 'row' } : {}) }}>

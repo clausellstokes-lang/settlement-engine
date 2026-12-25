@@ -49,7 +49,7 @@ import { factsOf } from '../facts/factsOf.js';
 import { CRISIS_NOUN, LINE_ROLE_CLAUSE } from '../crisis/crisisHooks.js';
 import { CAST_WANTS, castWantFactsOf, castWantOf } from '../crisis/castWants.js';
 export { CAST_WANTS, castWantFactsOf, castWantOf };
-import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
+import { firstRankMembershipOf, powerOrderOf, rankIn } from '../people/membership.js';
 import { NPC_UNAVAILABLE_STATUSES } from '../entities/npcs.js'; import { powerNameOf, powersOf } from '../people/cardPowers.js';
 import { keeperFormOf, seatKeeperOf } from '../people/seatKeeper.js';
 import { crisisInSentence, housePrintedOf, namedPeopleOf, reasonOf, sidePeopleOf, tensionsShownOf, tiedPeopleOf, TONIGHT_REASONS } from './tonightPressing.js';
@@ -185,6 +185,7 @@ const PRESSING_COUNT = 8;
  * @property {string=} house        the institution where they are found, as the People page prints it (the maker's own page)
  * @property {string=} reason       why they stand here, one sentence (tonightPressing.js :: TONIGHT_REASONS)
  * @property {boolean=} seated      they also hold the seat, where another reason brought them here first
+ * @property {boolean=} senior      they are also the senior cleric, where another reason brought them here first
  * @property {string=} tie          the tie that brought them here, in the record's own sentence
  * @property {string=} life         the want in life that brought them here, beside the nearer want of `line`
  * @property {string=} secret       the secret that brought them here, where `line` is not that secret
@@ -620,9 +621,12 @@ function pressingPeopleOf(source, hooks) {
   const { npcs, roleOf, casts, withholdSecret, castHolderOf, keeperOf, seat } = voicesOf(source, isHere);
   /** @type {Array<TonightPerson & { row: typeof npcs[number] }>} */
   const out = [];
-  const faithPowers = new Set(powersOf(source).filter((p) => p.category === 'religious').map(powerNameOf));
+  const faithPowers = powersOf(source).filter((p) => p.category === 'religious').map(powerNameOf);
   /** @param {TonightNpc} npc @returns {boolean} */
   const stands = (npc) => out.some((p) => p.name === clean(npc.name));
+  const inOrders = (/** @type {TonightNpc} */ npc) => CLERGY.test(roleOf(npc));
+  const senior = npcs.find(({ npc }) => npc.category === 'religious' && inOrders(npc)) || npcs.find(({ npc }) => npc.category === 'religious')
+    || npcs.find(({ npc }) => inOrders(npc) && faithPowers.some((power) => rankIn(npc, power) === 1)); // a small place's cleric, whose card has no category: the first of the faith, by office a cleric
   /** @param {typeof npcs[number]} row @param {TonightPerson['why']} why @param {string} reason @param {Partial<TonightPerson>} [more] */
   const add = (row, why, reason, more = {}) => {
     if (stands(row.npc) || out.length >= PRESSING_COUNT) return;
@@ -631,7 +635,7 @@ function pressingPeopleOf(source, hooks) {
     const house = found.toLowerCase() === role.replace(/^the /i, '').toLowerCase() ? '' : found; // one word for one thing: "the brewer", found at "Brewer"
     out.push({
       row, name: clean(row.npc.name), role, why, line: own.line, says: own.says, reason, ...(house ? { house } : {}),
-      ...(why !== 'seat' && row === seat ? { seated: true } : {}), sourcePath: `npcs[${row.index}]`, ...more,
+      ...(why !== 'seat' && row === seat ? { seated: true } : {}), ...(why !== 'cleric' && row === senior ? { senior: true } : {}), sourcePath: `npcs[${row.index}]`, ...more,
     });
   };
   for (const of of casts) {
@@ -648,11 +652,10 @@ function pressingPeopleOf(source, hooks) {
     add(side.row, 'side', side.reason);
     pressing.push(side);
   }
-  const senior = npcs.find(({ npc }) => npc.category === 'religious') || npcs.find(({ npc }) => faithPowers.has(clean(firstRankMembershipOf(/** @type {never} */ (npc), [])?.power)));
   const crowded = casts.length > 0 && out.length >= VOICE_SLOTS.length;
   /** The places a tie may take: the seat's and the senior cleric's are kept while they do not stand yet. */
   const places = () => PRESSING_COUNT - (crowded ? 0 : [seat, senior].filter((row, i, all) => !!row && !stands(row.npc) && all.indexOf(row) === i).length);
-  for (const row of namedPeopleOf(source, npcs)) if (row !== seat && row !== senior && out.length < places()) add(/** @type {typeof npcs[number]} */ (row), 'named', reasonOf('named')); // the pressure sentence, just above
+  for (const row of namedPeopleOf(source, npcs)) if (out.length < places() || row === seat || row === senior) add(/** @type {typeof npcs[number]} */ (row), 'named', reasonOf('named')); // the pressure sentence, just above
   const keeper = keeperOf(stands);
   if (keeper && out.length < places()) add(keeper, 'secret', reasonOf('keeper', { it: crisisInSentence(keeperKindOf(source, keeper.npc)) }), { line: sentence(secretOf(keeper.npc)), says: 'secret' });
   const theirs = (/** @type {TonightNpc} */ npc) => ({
@@ -662,9 +665,8 @@ function pressingPeopleOf(source, hooks) {
     hook: hooks.filter((h) => personOfHook(h) === (clean(npc.id) || clean(npc.name))).map((h) => clean(h.text)),
   });
   for (const tied of tiedPeopleOf(source, npcs, pressing, theirs)) {
-    if (out.length >= places()) break;
     const row = /** @type {typeof npcs[number]} */ (tied.row);
-    if (row === seat || row === senior) continue; // they stand in their own places below
+    if (out.length >= places() && row !== seat && row !== senior) continue; // the seat's and the cleric's own places stand open to them
     add(row, 'tied', tied.reason, tiedWordsOf(row.npc, tied));
   }
   if (seat) add(seat, 'seat', reasonOf('seat'));
@@ -738,15 +740,18 @@ export function hookGroupsOf(hooks) {
  * office itself already names a senior cleric ("the senior priest", "High Priestess", "Archbishop"), and kept beside
  * any other office ("Priest", "temple scribe"), where it says more.
  * On the maker's own page the reason has a line of its own, so the tag says where the person is found: the office, the house,
- * and the seat where another reason brought its holder here.
- * @param {{ role?: string, why?: string, castLabel?: string, reason?: string, house?: string, seated?: boolean }} p @returns {string}
+ * and the seat, or the senior cleric's place, where another reason brought its holder here.
+ * @param {{ role?: string, why?: string, castLabel?: string, reason?: string, house?: string, seated?: boolean, senior?: boolean }} p @returns {string}
  */
 export function personTagOf(p) {
-  if (p.reason) return [p.role, p.house, p.seated ? TONIGHT_COPY.seat : ''].filter(Boolean).join(' · ');
+  if (p.reason) return [p.role, p.house, p.seated ? TONIGHT_COPY.seat : '', p.senior && !namesSeniorCleric(p.role) ? TONIGHT_COPY.cleric : ''].filter(Boolean).join(' · ');
   const why = { seat: TONIGHT_COPY.seat, secret: TONIGHT_COPY.secret, cleric: TONIGHT_COPY.cleric };
   const second = p.castLabel || (p.why === 'cleric' && namesSeniorCleric(p.role) ? '' : /** @type {Record<string, string>} */ (why)[p.why ?? '']);
   return [p.role, second].filter(Boolean).join(' · ');
 }
+
+/** An office of the clergy. */
+const CLERGY = /(priest|cleric|clergy|abbot|abbess|bishop|prelate|vicar|chaplain|monk|nun\b)/i;
 
 /** Does an office already say "senior cleric": a word of rank beside a word of the clergy, or an arch- office? */
 function namesSeniorCleric(/** @type {string | undefined} */ role) {
@@ -853,7 +858,7 @@ function pressingHooksOf(source, people, hooks) {
   const said = new Set(people.flatMap((p) => [p.line, p.secret, p.hook, p.tie].filter(Boolean)));
   const cast = people.filter((p) => p.why === 'cast');
   /** @param {string} text @returns {boolean} */
-  const partSaid = (text) => cast.some((p) => Object.values(LINE_ROLE_CLAUSE).some((clause) => {
+  const partSaid = (text, /** @type {unknown} */ kind) => cast.some((p) => p.castKind === kind && Object.values(LINE_ROLE_CLAUSE).some((clause) => {
     const [before, after] = clause('|').split('|').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     return new RegExp(`^In the [^,]+, ${before}${p.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?: of [^,]+)?${after}\\.$`).test(text);
   }));
@@ -861,7 +866,7 @@ function pressingHooksOf(source, people, hooks) {
   const out = [];
   for (const h of ranked) {
     const text = sentence(clean(h.text));
-    if (!text || said.has(text) || out.length >= PRESSING_COUNT || (h.crisis && partSaid(text))) continue;
+    if (!text || said.has(text) || out.length >= PRESSING_COUNT || (h.crisis && partSaid(text, h.crisis))) continue;
     said.add(text);
     out.push({ text, source: clean(h.source) });
   }
