@@ -55,6 +55,8 @@ The work: eight cures of what a second reader found in "an import taken off is f
 6. "Holds the seat while money is short." (an NPC's position, what is left of a longer sentence; point 5 of the second turn)
 7. "[place] grows less than it eats, and no food comes in by trade to make up the difference." and "[place]'s own land does not grow enough, and no food
    reaches it from outside." (the Outlook and the Overview's verdict, where grain was taken off; they stand for "little food")
+8. "Stopped for lack of iron: Blacksmiths (3-10), Smelter" and "No longer stopped for lack of iron: Blacksmiths (3-10), Smelter" ("What changes", under
+   Institutions; the words are those of each mark)
 
 ## Known, and left
 - An institution whose recipe does not name a ware has no mark for it, though one of its services costs three times as much for want of it: a
@@ -121,6 +123,14 @@ Where an older line above says otherwise, this section holds. What passes throug
 5. The outlook says that no food comes, and not "little", where grain was taken off (dossierViewModel.js :: deriveViability).
 6. A person's position is read through npcOnImportsOf in the panel of one entry (SettlementWorkbench.jsx) and in what the narrator is handed
    (aiGrounding.js). npcProfile.js keeps the stored words; no page prints them.
+
+7. Without substitution. Where one line of a recipe takes either of several wares, a stand-in for the one that was taken off counts only where the settlement has it:
+   its own ground gives it, somebody here makes it of what is here or is listed, or a line that still stands on the imports names it (goodsAccount.js :: sidesOf,
+   `absent`; goodsTownInputs.js :: serving, asked by the account, the marks and the prices). The rule holds for the lines that ask for the ware that is off, and no
+   price of the stand-in moves by it. Where the two are the same stuff a step apart (ore and iron, timber and sawn timber), the one that is not here goes with
+   the other. A butcher with game of his own ground works on without livestock. tests/domain/townEdit/importPairs.test.js asks it of every pair that comes up.
+8. "What changes" names under "Institutions" every institution that goes short or stops, and every one that lacks nothing any more, one line for each mark
+   (townPages/followsTold.js :: lacksTold). One whose mark a crisis takes the place of is told by neither.
 
 ## What is next
 Nothing of the order is open.
@@ -242,4 +252,4 @@ touched. (Only the tests that name a file this lane changed, and the walkers tha
 - of tests/build: the committed bundle of the engine, the size of the worker, the landing page's fixture
 
 ## How to run the proof again
-npx vitest run tests/domain/facts/foodBroughtIn.test.js tests/domain/townEdit/importCures.test.js tests/domain/townEdit/importTakenOff.test.js tests/domain/townEdit/importCuresPassing.test.js tests/domain/supply tests/data/goodsTable.test.js
+npx vitest run tests/domain/facts/foodBroughtIn.test.js tests/domain/townEdit/importCures.test.js tests/domain/townEdit/importTakenOff.test.js tests/domain/townEdit/importCuresPassing.test.js tests/domain/townEdit/importPairs.test.js tests/ui/whatChangesFollows.test.js tests/domain/supply tests/data/goodsTable.test.js

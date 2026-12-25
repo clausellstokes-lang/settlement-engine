@@ -16,9 +16,10 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { backsProjection } from './backsProjection.js';
 import { instName } from './changeSummary.js';
 import {
-  betweenMoved, conflictEndsLine, conflictLine, nowReads, heldInCrisisLine, newPersonLine, partInCrisisLine, peopleInLine, personPartLine, placeInPower, PROJECTION_WORDS, standsNowLine, tieLine, TOWN_PAGE_WORDS as W, unityLine,
+  betweenMoved, conflictEndsLine, conflictLine, nowReads, heldInCrisisLine, lackingLine, lackingNoMoreLine, newPersonLine, partInCrisisLine, peopleInLine, personPartLine, placeInPower, PROJECTION_WORDS, standsNowLine, tieLine, TOWN_PAGE_WORDS as W, unityLine,
 } from '../../copy/townPages.js';
 import { peaceMadeIn, pointPeopleOf } from '../../domain/people/pointPeople.js';
+import { rowMarkText, supplyOfHouse } from '../../domain/display/supplyShown.js';
 
 /**
  * townPages/followsTold.js: WHAT A CHANGE OF THE PEOPLE BRINGS WITH IT (WHAT CHANGES; the owner's words of 2026-12-25: "every add or edit page should
@@ -28,7 +29,7 @@ import { peaceMadeIn, pointPeopleOf } from '../../domain/people/pointPeople.js';
  * EVERY LINE IS A DIFFERENCE OF TWO READINGS of the record: the settlement as it stands and the settlement as the change leaves it, which the
  * page has from the one door (domain/townEdit/door.js). Each is read by what the settlement's own pages read it by: a card's parts as the NPCs page
  * prints them, the ties and the conflicts by the words their pages print, who stands for a power in a conflict by the reading the Power page
- * prints (domain/people/pointPeople.js), the places in the powers as a card prints them, the powers by the
+ * prints (domain/people/pointPeople.js), what an institution lacks by its own mark (domain/display/supplyShown.js), the places in the powers as a card prints them, the powers by the
  * projection of "Backs" (backsProjection.js), their unity by the forge's own measure (generators/people/unity.js), who has a part in a crisis as the
  * Crisis page prints it. Nothing is reckoned here, and what does not move is not told. It writes nothing.
  *
@@ -185,6 +186,28 @@ function institutionsTold(before, after) {
   return { names: moved.map(([name]) => name), lines: orderByName(moved.map(([name, n]) => peopleInLine(instName(name, after), Number(was.get(name)), n)), (w) => w) };
 }
 
+/**
+ * What the institutions that stand before and after lack now, and what they lack no longer, each mark in its own words with the institutions that carry it. One
+ * whose mark a crisis takes the place of is told by neither. @param {any} before @param {any} after @returns {string[]}
+ */
+function lacksTold(before, after) {
+  const lackOf = (/** @type {any} */ town, /** @type {string} */ name) => { const lack = supplyOfHouse(town, name); return lack && lack.state !== 'bought' ? lack.words : ''; };
+  const stood = new Set(list(before?.institutions).map((i) => String(i.name)));
+  /** @type {Array<Map<string, string[]>>} */
+  const [comes, goes] = [new Map(), new Map()];
+  for (const inst of list(after?.institutions).filter((i) => stood.has(String(i.name)))) {
+    const [was, now] = [before, after].map((town) => lackOf(town, String(inst.name)));
+    if (was === now || (!now && rowMarkText(after, 'house', inst))) continue;
+    const by = now ? comes : goes;
+    by.set(now || was, [...(by.get(now || was) ?? []), instName(inst.name, after)]);
+  }
+  const lines = (/** @type {Map<string, string[]>} */ by, /** @type {(words: string, houses: string) => string} */ line) => orderByName([...by].map(([words, houses]) => {
+    const names = orderByName([...new Set(houses)], (w) => w);
+    return line(words, names.join(`${names.some((name) => name.includes(',')) ? ';' : ','} `));
+  }), (w) => w);
+  return [...lines(comes, lackingLine), ...lines(goes, lackingNoMoreLine)];
+}
+
 /** Where everybody stands in the powers, by person and power, as a card prints it. @param {any} town @param {Set<string>} hidden @returns {Map<string, Map<string, string>>} */
 function placesOf(town, hidden) {
   const order = powerOrderOf(town);
@@ -298,6 +321,8 @@ export function followsTold(stood, after, { ofPowers = false, called = new Map()
   if (!figures.some((line) => / influence from /.test(line)) && moves) powers.unshift(W.sameInfluence);
   else if (!powers.length && ofPowers) powers.push(PROJECTION_WORDS.nothing);
   powers.push(...calledAnew.map(([old, name]) => nowReads(old, name)));
+  // what they lack moves no power, so it is laid beside their people only here
+  among.find((part) => part.id === 'institutions')?.lines.push(...lacksTold(before, after));
   const crises = crisesTold(before, after, nameOf, alike);
   const { came, ...cards } = cardsTold(before, after, nameOf, alike);
   return { came, cards: { ...cards, changed: orderByName([...cards.changed, ...crises.changed], (w) => w) }, parts: [...among, { id: 'powers', label: W.powersLabel, lines: powers }, ...crises.parts].filter((part) => part.lines.length),

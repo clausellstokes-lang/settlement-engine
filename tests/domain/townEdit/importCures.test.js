@@ -13,6 +13,7 @@ import { EXPORTS_IMPORTS, GOODS_AND_SERVICES } from '../../../src/domain/compend
 import { chainNeedLine } from '../../../src/domain/display/chainNeedShown.js';
 import { CONSTRAINT_VARIANTS, POSITION_VARIANTS } from '../../../src/data/npcStructureVariants.js';
 import { UNLOADED } from '../../../src/generators/narrative/arrivalScene.js';
+import { followsTold } from '../../../src/components/townPages/followsTold.js';
 import { chainsOnPage } from '../../../src/domain/display/chainsOnPage.js';
 import { importsTakenOff } from '../../../src/domain/display/crisisStoppedRow.js';
 import { npcGoalShownOf, npcOnImportsOf } from '../../../src/domain/display/npcInteriorityRead.js';
@@ -401,4 +402,14 @@ describe('the third reading', () => {
     expect(importsTakenOff(place('Rice and dried provisions', []))).toContain('grain');
     expect(importsTakenOff({ config: { customTradeGoods: { removed: ['Grain'], removedExports: ['Grain'] } } })).toEqual([]);
   });
+  it('"What changes" names the institutions that stop or go short, and those that work again, in the words of their mark', () => {
+    const without = off(city, 'Iron');
+    const lines = (a, b) => followsTold(a, b).parts.find((part) => part.id === 'institutions')?.lines ?? [];
+    const marks = (s) => s.economicState.supplyMarks.filter((m) => m.state !== 'bought').map((m) => rowMarkText(s, 'house', { name: m.house })).filter(Boolean);
+    const told = lines(city, without);
+    expect(told.some((line) => /^(?:Stopped for lack of|Short of) .*iron.*: .*[Bb]lacksmiths/.test(line))).toBe(true);
+    for (const line of told) expect([line, marks(without)]).toEqual([line, expect.arrayContaining([`${line.slice(0, line.indexOf(': '))}.`])]);
+    expect(lines(without, back(without, 'Iron')).filter((line) => /^No longer (?:stopped for lack of|short of) .*iron.*: .*[Bb]lacksmiths/.test(line))).toHaveLength(1);
+    expect(lines(city, city)).toEqual([]);
+  }, 120_000);
 });
