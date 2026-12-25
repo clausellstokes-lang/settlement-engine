@@ -29,7 +29,7 @@ const rowsOf = (seed) => Object.fromEntries(buildThreatAssessment(generateSettle
 // [seed, row, the sentence that must not print, what that row prints instead]
 const CURED = [
   ['r2s-plague_onset-thorp-0', 'Disasters & Famine', 'a plague would run until it burned out', 'The outbreak has come, and no house here is kept to treat the sick.'],
-  ['r2s-plague_onset-town-1', 'Disasters & Famine', 'keep an outbreak from spreading', 'The outbreak has come. The sick can be isolated in the hospital.'],
+  ['r2s-plague_onset-town-1', 'Disasters & Famine', 'keep an outbreak from spreading', 'The outbreak has come. The sick can be isolated in the healing temple.'], // SLIPS (2026-12-25): the house by the name Institutions gives it
   // RE-KEYED 2026-12-23 (3d53e4737e, what stands where): was city-0, which keeps a hospital now
   // RE-KEYED 2026-12-25: was city-10, which keeps no infirmary now; the lowest of its family whose row names one
   ['r2s-plague_onset-city-11', 'Disasters & Famine', 'could not keep up with an outbreak', 'The outbreak has come, and the monastic infirmary treats the sick one at a time.'],
@@ -37,14 +37,14 @@ const CURED = [
   // r2s-famine-town-2's Legal row reads "None" (its town hall holds no court), so the court-without-gaol claim stands on
   // r2s-famine-town-0 ("Court only"), the same shape and crisis
   // RE-KEYED 2026-12-23 (3d53e4737e, what stands where): was -0, where no courthouse stands now; -1 is the lowest whose Legal row reads "Court only"
-  ['r2s-famine-town-1', 'Internal Security', 'There is a court', 'Cases are heard here, but there is almost nowhere to hold anyone.'],
+  ['r2s-famine-town-1', 'Internal Security', 'There is a court', 'Cases are heard here, but there is nowhere to hold anyone.'],
   // AR-6 (2026-12-04): the line's lead-in moves with its declared wording, "Internal security: " -> "Safety: "
-  ['r2s-plague_onset-thorp-0', 'Internal Security', 'organized crime', 'Safety: Dangerous. No court and no gaol'],
+  ['r2s-plague_onset-thorp-0', 'Internal Security', 'organized crime', 'Safety: Dangerous. There is no court and no gaol'],
   ['r2s-occupied-thorp-1', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country. The danger now is from armed men.'],
   ['r2s-under_siege-town-0', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country. The danger now is from armed men.'],
   ['r2s-under_siege-town-2', 'Beasts & Monsters', 'The defences kept here are enough for them.', 'Few creatures trouble this country. The danger now is from armed men.'],
-  ['r2s-plague_onset-town-3', 'Economic Survival', 'a long siege', 'Money enough for a short crisis, laid by before the outbreak; a long one would start eating the reserves within months.'],
-  ['r2s-famine-town-3', 'Economic Survival', 'a long siege', 'Money enough for a short crisis, laid by before the famine; a long one would start eating the reserves within months.'],
+  ['r2s-plague_onset-town-3', 'Economic Survival', 'a long siege', 'Money enough for a short crisis, laid by before the outbreak; a long one would use up the reserves within months.'],
+  ['r2s-famine-town-3', 'Economic Survival', 'a long siege', 'Money enough for a short crisis, laid by before the famine; a long one would use up the reserves within months.'],
 ];
 // [seed, row, a true sibling that must still print]
 const KEPT = [

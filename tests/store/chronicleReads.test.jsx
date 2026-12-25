@@ -149,6 +149,15 @@ const PLACES = [
   { size: 'town', crises: [], kinds: ['change-resource'] },
   { size: 'town', crises: ['under_siege'], kinds: ['remove-crisis', 'rename-powers'] },
 ];
+it('a conflict is one name to the eye of these cases, whichever side stands first and wherever a link parts it; one that ends or changes a side is seen', () => {
+  const page = (/** @type {string[]} */ ...pieces) => new Map([['overview', pieces]]);
+  const missing = (/** @type {any} */ a, /** @type {any} */ b) => missingFrom(a, b, () => '');
+  expect(missing(page('Merchants against', 'Military'), page('Military against', 'Merchants'))).toEqual([]);
+  expect(missing(page('Merchants', 'against Military'), page('Military against Merchants'))).toEqual([]);
+  expect(missing(page('Merchants against', 'Military', 'Origin'), page('Origin'))).toEqual(['overview was: merchants against military']);
+  expect(missing(page('Merchants against', 'Military'), page('Merchants against', 'Religion'))).toEqual(['overview was: merchants against military', 'overview now: merchants against religion']);
+});
+
 describe.each(PLACES)('$size, in $crises.length crises', ({ size, crises, kinds, back }) => {
   it('each change is told in full, as a reader would tell it', async () => {
     const settlement = await forged(size, `chronicle-reads-${size}${crises.includes('under_siege') ? '-siege' : ''}`, crises);

@@ -69,7 +69,7 @@ export const POWER_WEIGHT = [
 export const STRONG_WEIGHT = [/\bsubstantial temporal power\b/i, /\bcarries decisive weight\b/i, /\bgenuine political weight\b/i, /\bhold direct temporal power\b/i];
 /** 1c · a power's description that asserts a FORCE, with the roster it needs (C39734 C43925). */
 export const FORCE_CLAIMS = [
-  { re: /\bArmed patrol of able-bodied residents\b/i, needs: ['militia', 'watch'] },
+  { re: /\b(?:Armed patrol of able-bodied residents|Able-bodied residents who take up arms)\b/i, needs: ['militia', 'watch'] },
   { re: /\bSignificant military force\b/i, needs: ['garrison', 'militia', 'watch', 'mercenary'] },
   { re: /\bSignificant military presence\b/i, needs: ['garrison', 'militia', 'watch', 'mercenary'] },
   { re: /\bStanding army with genuine political weight\b/i, needs: ['garrison'] },

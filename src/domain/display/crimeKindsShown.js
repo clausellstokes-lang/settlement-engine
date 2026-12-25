@@ -44,6 +44,10 @@ export function wholeSentencesWithin(text, maxChars) {
   return last ? t.slice(0, last.index + last[0].length) : t;
 }
 
+/** SLIPS (181): beside a ring that puts down chance violence, the line of the petty crime names none; a record born before 2026-12-25 holds the older words. @param {unknown} desc @returns {unknown} */
+const chanceViolenceSaidNow = (desc) => (typeof desc === 'string'
+  ? desc.replace(/^Petty theft, small frauds and chance violence (go on all the time, mostly the work of)/, 'Petty theft and small frauds $1') : desc);
+
 /** The longest a kind's lines run, in letters: whole sentences up to it. */
 const LINES_WITHIN = 200;
 
@@ -59,6 +63,6 @@ export function crimeKindsShown(settlement, orderLine) {
     ?.economicState?.safetyProfile?.crimeTypes;
   return orderByName((Array.isArray(kinds) ? kinds : []).filter((k) => k && typeof k === 'object').map((k) => ({
     type: crimeKindShown(k.type),
-    said: wholeSentencesWithin(sentencesNotIn(organizedShown(churchLineShown(k.desc, /** @type {never} */ (settlement))), orderLine), LINES_WITHIN),
+    said: wholeSentencesWithin(sentencesNotIn(organizedShown(churchLineShown(chanceViolenceSaidNow(k.desc), /** @type {never} */ (settlement))), orderLine), LINES_WITHIN),
   })), (k) => k.type);
 }

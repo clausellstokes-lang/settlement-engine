@@ -59,7 +59,8 @@ describe('a chain card states its need in one sentence (item 6)', () => {
     expect(liveInstitutionNames(town), 'anchored: the watch stands').toContain(garrison.dependency.institution);
     const t = tabText(town);
     for (const gone of ['· affects:', 'Needs Iron + fuel', 'Needs Timber']) expectAbsentWithAnchor(t, gone, ' here depend on ', 'the need box prints its sentence');
-    expect(t).toContain('Law enforcement, patrol and investigation here depend on iron brought in');
+    // SLIPS (2026-12-25): a round needs neither iron nor fuel; the arms and gear of the watch need iron
+    expect(t).toContain('The arms and gear of the watch here depend on iron brought in');
     expect(t).toContain('Construction, furniture and barrel making here depend on timber brought in');
     expect(t.split(', which a siege, a closed road or a blockade would cut off').length - 1, 'the shared clause once (X-50)').toBe(1);
   }, 60000);
@@ -69,7 +70,7 @@ describe('a chain card states its need in one sentence (item 6)', () => {
     expect(chainOf(town, 'garrison')?.dependency?.resource, 'anchored').toBe('Iron + fuel');
     const t = tabText(town);
     expectAbsentWithAnchor(t, '· affects:', 'which the siege has cut off', 'the need box under a siege');
-    expect(t).toContain('Law enforcement, patrol and investigation here depend on iron and fuel from outside, which the siege has cut off.');
+    expect(t).toContain('The arms and gear of the watch here depend on iron from outside, which the siege has cut off.');
     expectAbsentWithAnchor(t, 'brought in, which a siege', 'which the siege has cut off', 'no present "brought in" under a siege');
   }, 60000);
 
@@ -79,7 +80,7 @@ describe('a chain card states its need in one sentence (item 6)', () => {
     city.economicState.activeChains.push({ ...structuredClone(garrison), chainId: 'garrison_two', label: 'Second Garrison' });
     const page = tabText(city);
     expect(page, 'anchored: both cards stand').toContain('Second Garrison');
-    expect(page.split('Law enforcement, patrol and investigation here depend on').length - 1).toBe(1);
+    expect(page.split('The arms and gear of the watch here depend on').length - 1).toBe(1);
 
     const besieged = birthApp('rr2s-city-under_siege+famine-rand-1');
     const need = chainOf(besieged, 'garrison');

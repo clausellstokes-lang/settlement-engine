@@ -35,6 +35,7 @@ const NAMES_RE = /\b(Plague) Years\b|\b(Heresy Trial)s\b/g;
 /** @type {ReadonlyArray<readonly [RegExp, string]>} */
 const SPELLINGS = Object.freeze([
   [/\brivals maneuvered quietly\b/g, 'rivals manoeuvred quietly'],
+  [/\bis still closed off and warded\b/g, 'is still closed off'], // SLIPS (145): nobody here can keep a ward; the line's own words today
   [/\bcommon laborers\b/g, 'common labourers'],
   [/\blegal maneuvering\b/g, 'legal manoeuvring'],
   [/\brest stop for traveling\b/g, 'rest stop for travelling'],

@@ -89,7 +89,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     const question = await ask(page);
     const found = await question.evaluate(readQuestion);
     expect(found.drawn, `${width}: the question's block draws no border, no ground and no shadow`).toEqual([]);
-    expect(found.ink, `${width}: the question stands in the danger ink`).toBe('rgb(139, 26, 26)');
+    expect(found.ink, `${width}: the question stands in the danger ink`).toBe('rgb(139, 46, 46)'); // RE-AIMED (one red, 2026-12-25): it was 139, 26, 26
     expect(found.underInk, `${width}: the line under it stands in the body ink`).toBe('rgb(107, 83, 64)');
     expect(found.contrast, `${width}: the danger ink on the paper meets the text floor`).toBeGreaterThanOrEqual(4.5);
     expect(found.answers, `${width}: the two answers, the act's first`).toEqual(['Delete', 'Keep']);
