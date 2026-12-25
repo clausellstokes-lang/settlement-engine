@@ -132,7 +132,7 @@ export function Chip({ rubric = false, children, style }) {
   return <span data-label-words="" style={{ ...LABEL_WORDS, ...(rubric ? { color: 'var(--oc-rubric)' } : null), ...style }}>{children}</span>;
 }
 
-// ── The one interactive artifact control: Forge this exact town ─────────────
+// ── The one interactive artifact control: "Visit Cnocby" ─────────────
 // Replays fixture.forge.config + fixture.seed through the store's ONE forge
 // entry point, as a curated fork (the chair's ruling of 2026-12-14): the lane's
 // sample fork exemptions apply (no daily count, the floor passed, the ceiling
@@ -190,7 +190,7 @@ function ForgeExactButton({ onNavigate }) {
     // the button the reader pressed, never on another page.
     <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: SP.sm }}>
       <Button variant="secondary" size="sm" style={{ fontSize: FS['14'] }} busy={forging} onClick={forgeExact}>
-        {tl('brief.forgeExact', { size: SAMPLE_SIZE_WORD })}
+        {tl('brief.visit', { name: fixture.town.name })}
       </Button>
       <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.LANDING_ARTIFACTS) ? lastRefusal : null} />
     </span>

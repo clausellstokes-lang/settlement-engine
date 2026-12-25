@@ -1,32 +1,20 @@
 /**
- * useSampleFork.js: THE ACT OF "Visit <name>", ONE HOOK FOR EVERY CARD OF THE SAMPLE TOWNS.
+ * useSampleFork.js: THE ACT OF "Visit <name>", ONE HOOK FOR EVERY CARD OF THE SAMPLE SETTLEMENTS.
  *
- * The same three sample towns (Mossgate / Black Crag / Cnocby, src/data/sampleSettlements.js) are
- * drawn by more than one set of cards: generate/FoundingWorlds.jsx (the landing's commons fallback,
- * mounted lazily by home/LandingBelowFold.jsx) and generate/FoundingWorldsCards.jsx (Create's first
- * screen, in the site grammar). A press of "Visit <name>" must do the SAME thing on each, so the act
- * lives here and the cards only draw (the seventeenth chair's ruling 1, 2026-12-08). It moved out of
- * FoundingWorlds.jsx unchanged; the history below is that file's, kept with the code it explains.
+ * The three samples (src/data/sampleSettlements.js) are drawn by three sets of cards: generate/FoundingWorlds.jsx (the home page),
+ * generate/FoundingWorldsCards.jsx (the Forge page) and settlements/SampleCard.jsx (an empty Library). A press of "Visit <name>"
+ * does the same on each, so the act lives here and the cards only draw.
  *
- * 'Visit <name>' (the owner's copy, 2026-10-30; was 'Fork this sample') drives the SAME fork wiring
- * as the Library (SettlementsPanel.forkSample): load the sample's config with a user-suffixed seed,
- * generate, and open the dossier. (Walk W1, owner order 2026-07-21, ledger 13da1e95.)
+ * A VISIT OPENS THE SAMPLE'S OWN SETTLEMENT, THE SAME ONE FOR EVERYBODY (the owner, 2026-12-25: "cnocby, mossgate and black crag
+ * should be Visit instead of forge your own"; before, each press forged a new settlement under the presser's own seed). The seed is
+ * the sample's own (lib/sampleVisit.js), Cnocby's the home page's, so one name is one place. Nothing is saved by a visit: "Save to
+ * Library" stands on the settlement's page, as for any other.
  *
- * ⛔ A FORK IS A CURATED SEED, NOT A FREE GENERATION (owner ruling, ODQ §934.24(b)).
- * It passes `intent: 'sampleFork'`, which the generation lane reads to skip the
- * anonymous daily cap AND to leave the day's allowance unspent. The TIER gate still
- * applies (a City sample is still beyond an account-less visit) and every real
- * generation still spends and is still bound by the cap.
+ * IT IS A CURATED SEED, NOT A FREE GENERATION: `intent: 'sampleFork'` skips the visitor's daily cap and leaves the day's allowance
+ * unspent. The size gate still applies (a city is beyond a visit without an account: hooks/useSignInFirst.js).
  *
- * ⛔ AND NO REFUSAL IS SILENT (ODQ §934.24(c)). This action had THREE silent exits and
- * the 2026-09-19 walk found all of them at once: the cap check called
- * `onNavigate('generate')`, which on /create (where the strip renders) is a
- * navigation to the page the reader is already looking at; the null return from a
- * tier-gated generation was DISCARDED and it navigated anyway, with nothing forged;
- * and a throw had no catch at all, escaping as an unhandled rejection while `finally`
- * cleared the spinner as if the work had finished. Every one of them now raises the
- * lane's registered reason, which the cards render through primitives/RefusalNotice.jsx
- * (the `refusal` this hook returns), above the cards, and a refusal NEVER navigates.
+ * AND NO REFUSAL IS SILENT: every way out without a settlement leaves the lane's registered reason, which the cards render through
+ * primitives/RefusalNotice.jsx (the `refusal` this hook returns), above the cards, and a refusal never navigates.
  *
  * @enforced-by tests/components/createFirstScreen.guards.test.jsx (the act, on every mount)
  */
@@ -34,16 +22,7 @@ import { useState } from 'react'; import { usedTool } from '../lib/usage.js';
 import { useStore } from '../store/index.js';
 import { GENERATION_INTENT_SAMPLE_FORK } from '../lib/generationIntent.js';
 import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
-import { forkIdentity } from '../lib/anonForkSalt.js';
-import { forkConfigFor, forkSeedFor } from '../data/sampleSettlements.js';
-
-// MG-3f (leak L8): this act used to INLINE the Library's migrateConfig verbatim, for a
-// real reason it recorded: importing settlements/helpers.js dragged the whole saves-panel
-// helper set into this lazy create-surface chunk and pushed bytes toward the first-paint
-// closure (the recorded shared-chunk hazard). The rule now lives in a dependency-free leaf
-// that carries NOTHING else, so the import costs two statements instead of a helper set
-// and the fork's justification is dissolved rather than tolerated.
-import { migrateSettlementConfig as normalizeConfig } from '../lib/settlementConfigMigration.js';
+import { visitOf } from '../lib/sampleVisit.js';
 
 /**
  * @param {{ onNavigate?: (view: string) => void }} props
@@ -51,41 +30,22 @@ import { migrateSettlementConfig as normalizeConfig } from '../lib/settlementCon
  */
 export default function useSampleFork({ onNavigate }) {
   const generate = useStore((s) => s.generateSettlement);
-  const authUserId = useStore((s) => s.auth.user?.id);
   // The lane records WHY it refused; the cards only render it.
   const lastRefusal = useStore((s) => s.lastRefusal);
   const clearRefusal = useStore((s) => s.clearRefusal);
   const [busyId, setBusyId] = useState(null);
 
-  // Identical wiring to the Library's SettlementsPanel.forkSample: hand over the sample's
-  // config minus its seed (forkConfigFor), run the engine with a seed suffixed by WHO IS
-  // FORKING (so two people forking the same sample get mechanically-different towns), and
-  // reveal the dossier.
-  // ⛔ THE SUFFIX GOES THROUGH forkIdentity, AND A BARE auth id IS THE BUG IT CURES.
-  // A signed-out reader has no id, and this door used to let forkSeedFor fall back to
-  // the constant 'anon' (one constant in every browser on earth), so two anonymous
-  // visitors forking Cnocby were handed the same seed and byte-identically the same
-  // town, while the lead-in promised "no two the same" (REVIEW-P F1; the claim was cut, RULED-1 L10).
-  // The auto-save-to-Library and purchase-modal branches are Library-dashboard concerns
-  // and do not apply to these cards; a tier-gated null result still routes to the
-  // wizard where the existing upgrade path lives.
   const forkSample = (sample) => async () => {
     if (busyId) return;
     clearRefusal?.();
     setBusyId(sample.id);
     try {
-      const seed = forkSeedFor(sample, forkIdentity(authUserId));
-      // The seed, the INTENT and the sample's own config are all arguments of this one
-      // forge (MEND 2 (A)): the stored form is persisted, so anything written there would
-      // outlive the fork and name every later settlement after the sample.
-      const config = { ...normalizeConfig(forkConfigFor(sample)), _forkedFromSample: sample.id };
-      // `at` names WHERE the reader clicked (REVIEW-P F12): the cards render beside
-      // the hero on /create and beside the hero AND §02 on /home, and all three used to
-      // paint the same record. The gate stamps it; only this surface says it.
-      const forged = await generate(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, config, at: REFUSAL_SURFACES.FOUNDING_WORLDS });
+      const { seed, options } = visitOf(sample);
+      // `at` names WHERE the reader pressed: one record is painted by every set of cards on a page, and only this surface says it.
+      const forged = await generate(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, ...options, at: REFUSAL_SURFACES.FOUNDING_WORLDS });
       // A refusal is already recorded by the gate that made it; rendering it is all
       // that is left, and NAVIGATING AWAY FROM IT is what left the reader with nothing.
-      if (!forged) return; usedTool('founding_worlds', 'forged');
+      if (!forged) return; usedTool('founding_worlds', 'visit');
       onNavigate?.('generate');
     } catch {
       // The lane records the reason before it re-throws; the cards' notice renders it.

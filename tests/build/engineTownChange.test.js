@@ -5,10 +5,12 @@
  * repository's own loader, e2e/support/engineFunction.js): for each kind of change that works a settlement over, its answer to a
  * `townChange` is `applyTownChange`'s own (`src/domain/townEdit/door.js`, run here) after a JSON round trip of the record: the same
  * record, the same lines, the same refusal. It is held at every size and with everything forced on (engineTownChangeForced.test.js), with
- * no book of workings and with a book that is cut after every single working. A change takes up to five workings, and three more for each
- * smaller institution an added one takes in.
+ * no book of workings and with a book that is cut after every single working. A change takes up to five workings, three more for each
+ * smaller institution an added one takes in, and one at the end while a crisis stands (crisisWeighed.js).
  */
 import { beforeAll, describe, expect, it } from 'vitest';
+import { standingCrises } from '../../src/domain/institutions/crisisMoves.js';
+import { WORKING_KINDS } from '../../src/domain/townEdit/crimeRule.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { ADDS_THAT_TAKE_IN, bornAs, changesOf, everyKind, savedRow, takesIn, underAnotherRuler } from '../helpers/townChangeRuns.js';
@@ -21,7 +23,7 @@ describe('the server\'s answer to a change is the browser\'s door\'s own', () =>
     const failures = [];
     // seed-loop: collected; every kind runs at every size, and the roster is asserted once below
     const runs = ['thorp', 'town', 'city', 'metropolis'].flatMap((settType) => everyKind(bornAs({ settType }, `town-change-${settType}`)).map((run) => /** @type {const} */ ([settType, ...run])));
-    expect(runs).toHaveLength(40);
+    expect(runs).toHaveLength(4 * WORKING_KINDS.size);
     for (const [settType, settlement, change] of runs) {
       const save = savedRow(settlement);
       const own = doorAnswer(save, change);
@@ -35,11 +37,12 @@ describe('the server\'s answer to a change is the browser\'s door\'s own', () =>
     expect(failures).toEqual([]);
   }, 240_000);
 
-  it('an oversized institution that takes in none, under a ruler of the maker\'s own choice: five workings', async () => {
+  it('an oversized institution that takes in none, under a ruler of the maker\'s own choice: five workings, and one more while a crisis stands', async () => {
     const save = savedRow(underAnotherRuler(bornAs({ settType: 'village' }, 'town-change-ruler')));
     const change = changesOf(save.settlement)[0];
     const cut = await serverAnswer(save, change, { cut: true });
-    expect([cut.answer.ok, cut.requests, JSON.stringify(cut.answer) === doorAnswer(save, change)]).toEqual([true, 5, true]);
+    const workings = 5 + (standingCrises(save.settlement.stress).length ? 1 : 0);
+    expect([cut.answer.ok, cut.requests, JSON.stringify(cut.answer) === doorAnswer(save, change)]).toEqual([true, workings, true]);
   }, 60_000);
 
   it('an institution that takes in smaller ones, one or more: three more workings for each, whole and cut after every working', async () => {
