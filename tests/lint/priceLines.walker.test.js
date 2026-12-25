@@ -48,11 +48,12 @@ const ALLOWED_PLACES = Object.freeze({
   'src/data/dossierCausalProse.generated.js': 'the Realm: one settlement\'s news in another',
   'src/data/dossierStateProse/warFaith.generated.js': 'the Realm\'s wars',
   'src/data/readyLines/': 'lines the maker chooses from, said of any settlement',
-  'src/domain/search/themes/': 'the words a reader looks for and the entries they lead to ("Dearer" is an entry\'s name): no sentence of a settlement (2026-12-25)',
+  'src/domain/search/themes/': 'the word tables of the searches: what a typed word leads to, printed on no page',
 });
 
 /** Single sentences, by a piece of their text. */
 const ALLOWED_LINES = Object.freeze({
+  'what is made from it grows dearer or is no longer sold': 'the rule itself, told in the Compendium of every settlement',
   'Buy almost anything. Price is low.': 'what a fence pays, one house\'s own price',
   'fetch a high price': 'what the best furs are worth in any season',
   'its upkeep dear': 'what the house costs to keep, not a good',

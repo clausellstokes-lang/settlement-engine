@@ -114,6 +114,7 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   // page. The key stays the identifier every table joins on; a saved world renders the new label
   // at read, by this seam's own law (the chair's acceptance of the plan, 05:4x).
   'Multiple criminal factions': 'Rival gangs',
+  'Faction information':        'Gang information', // a SERVICE of the gangs' house, by the same word of 2026-11-09
   // SPELLING 2, group (A) (the owner's word of 2026-12-19, "British spelling everywhere"; the chair's ruling of 01:49 UTC
   // on 2026-12-20): the British spelling is printed; the key, every saved world and every matcher keep the stored one.
   'Theaters':                   'Theatres',
@@ -133,7 +134,6 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   // the seam their rows already print through; no house bears any of the four names, the service tables keep their keys
   'Theater':                    'Theatre',
   'Dream Parlor':               'Dream Parlour',
-  'Faction information':        'Gang information', // what the rival gangs sell; "faction" is a retired word (the style law)
   'Gray market goods':          'Grey market goods',
   'Apprenticeship programs':    'Apprenticeship programmes',
   // Second pass, row 335: the other services' names, read by the one spelling's table.

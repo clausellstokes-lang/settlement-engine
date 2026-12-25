@@ -21,8 +21,9 @@
  * any other by its name as first given. So the maker's page and a shared one choose alike, and a new name changes no word. It goes
  * through the rendezvous rank (`kernel/proseHash.js`): no draw, no place in a list, so an edit that leaves a cell alone leaves
  * its words alone. NO SENTENCE STANDS TWICE ON A PAGE: the powers are asked in the record's order, a second group after them all,
- * and each takes the first line of its rank that nobody has said. Where a cell has nothing left, the next cell that is as true
- * is asked (`LOOSER`).
+ * and each takes the first line of its rank that nobody has said. A line that names what this place does not have is passed over
+ * (`powerSaysNeeds.js`: the door and the roof of the faithful, where no house of worship stands, and streets in a small place).
+ * Where a cell has nothing left, the next cell that is as true is asked (`LOOSER`).
  *
  * Pure: no randomness, no clock, no write, no import of the generators.
  * @enforced-by tests/domain/display/powerSays.test.js
@@ -38,6 +39,7 @@ import { migrationDirectionOfStress } from '../migrationDirection.js';
 import { prosperityLabelOf } from '../prosperityRank.js';
 import { powerOfRow } from '../seat/majorPowers.js';
 import { stabilityBandOf } from './labelBands.js';
+import { mayBeSaidIn } from './powerSaysNeeds.js';
 import { thorpePrinted } from './thorpePrinted.js';
 
 /** @typedef {Readonly<Record<string, ReadonlyArray<string>>>} Cells */
@@ -174,7 +176,8 @@ export function cellsAbout(me, them, settlement) {
   const pair = (/** @type {string} */ of) => {
     const seat = them.rules ? 'they' : me.rules ? 'we' : 'none';
     const tie = tieBetween(settlement, me.name, them.name);
-    return [...new Set([tie, 'none'])].map((each) => ({ of, cell: `${seat}.${weight}.${each}` })); // LOOSER: a tie left unsaid is no untruth
+    // LOOSER: a tie left unsaid is no untruth, and what is said of any power that counts for more, or for less, is true of this one
+    return [...[...new Set([tie, 'none'])].map((each) => ({ of, cell: `${seat}.${weight}.${each}` })), ...(of === 'anyone' ? [] : [{ of: null, cell: `other.${weight}` }])];
   };
   if (me.kind === 'general') return pair('anyone');
   if (me.kind === them.kind) return [{ of: null, cell: me.second && !(them.second && me.at < them.at) ? 'own.second' : 'own.first' }];
@@ -211,6 +214,7 @@ export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
   const key = str(settlement.id) || str(settlement.name);
   const size = isSmall(settlement) ? 'small' : 'large';
   const standing = standingOf(settlement);
+  const mayBeSaid = mayBeSaidIn(settlement, size === 'small');
   const crises = crisesOf(settlement);
   const place = (/** @type {Power} */ p) => { const at = order.indexOf(p.name); return at < 0 ? powers.length + p.at : at; };
   const listed = [...powers].sort((a, b) => place(a) - place(b));
@@ -226,7 +230,7 @@ export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
     for (const { of, cell } of cells) {
       const from = of === null ? speaker?.rest : speaker?.pairs?.[of];
       const pool = from && Object.hasOwn(from, cell) ? from[cell] : [];
-      const ranked = rankRendezvous(pool, `${key}::${me.born}::${about}`, (line) => line).map((line) => line.replaceAll('{place}', word));
+      const ranked = rankRendezvous(pool, `${key}::${me.born}::${about}`, (line) => line).filter((line) => mayBeSaid(me.kind, of, line)).map((line) => line.replaceAll('{place}', word));
       const free = ranked.filter((line) => !said.has(line));
       onAsk?.(me.kind, of, cell, free.length);
       const chosen = { speaker: me.kind, of, cell, situation: cells[0].cell };
