@@ -6,6 +6,9 @@ import { describe, expect, test } from 'vitest';
 import { ACT_LEADS, LEADS_OVER_TWO_WEEKS } from '../../src/data/traditionDescriptionTable.js';
 import { deriveFoundingTraditions } from '../../src/domain/traditions/genesis.js';
 import { describeTraditions } from '../../src/domain/traditions/traditionDescription.js';
+import { epithetShown } from '../../src/domain/traditions/epithetShown.js';
+import { traditionRowOf } from '../../src/components/new/tabs/traditionsView.js';
+import { TRADITION_EPITHETS } from '../../src/data/traditionCorpus.js';
 
 const A_DAY_OR_A_NIGHT = /^A (?:[a-z]+ )?(?:day|night)\b|^A night's\b|through the night/;
 const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
@@ -30,6 +33,18 @@ describe('a rite of two weeks', () => {
       });
     }
     expect(long).toBeGreaterThan(40); expect(shortDays).toBeGreaterThan(20);
+  });
+
+  test('the line under a rite of two weeks calls it no day either; a rite of one week and a maker\'s own keep theirs', () => {
+    const rite = (epithet, weeks, more = {}) => ({ id: 'r', name: 'The Fair', window: { startWeekOfYear: 4, weeks }, expression: { epithet }, ...more });
+    const said = { 'the day every door is kept shut': 'kept behind shut doors', 'the day everyone comes home for': 'when everyone comes home', 'a day people here do not forget': 'people here do not forget it' };
+    expect(TRADITION_EPITHETS.filter((e) => /\bday\b/.test(e)).sort()).toEqual(Object.keys(said).sort());
+    for (const [day, weeks] of Object.entries(said)) {
+      expect(epithetShown(rite(day, 2))).toBe(weeks); expect(epithetShown(rite(day, 1))).toBe(day);
+      expect(epithetShown(rite(day, 2, { custom: true }))).toBe(day); expect(epithetShown(rite(day, 2, { id: 'custom:x' }))).toBe(day);
+      expect(traditionRowOf(rite(day, 2), false).provenance).toBe(weeks);
+    }
+    expect(epithetShown(rite('a very old custom', 2))).toBe('a very old custom');
   });
 
   test('frost is named in the cold half of the year, and the monsoon in summer and autumn', () => {

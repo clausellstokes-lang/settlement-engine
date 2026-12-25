@@ -63,10 +63,16 @@ export const houseLineHeld = (id, line, record) => (/cathedral/i.test(id) ? chur
 export function inWorshipWords(line, record) {
   const words = worshipHouseWords(record);
   if (!words || words.one === 'temple') return line;
-  const great = GREAT_HOUSE?.[String(resolveSettlementCulture(record))]?.split(' ').pop();
+  const great = greatHouseOwnWord(record);
   return line.replace(/(\b(?:great|grand|chief|stone) )?\b(t)emple(s?)\b/gi, (was, size, t, s) => {
     if (size) return great ? `${size}${great}${s}` : was;
     const word = s ? words.several : words.one;
     return t === 'T' ? word[0].toUpperCase() + word.slice(1) : word;
-  });
+  }).replace(/\benclosure's roof\b/g, 'enclosure\'s upkeep'); // an enclosure has no roof
 }
+
+/** The great house's own word where the names' table has one. @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string | undefined} */
+const greatHouseOwnWord = (record) => GREAT_HOUSE?.[String(resolveSettlementCulture(record))]?.split(' ').pop();
+
+/** What the great house of this place is called: a temple, or the table's own word (the Celtic sanctuary). @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string} */
+export const greatHouseWord = (record) => greatHouseOwnWord(record) ?? 'temple';

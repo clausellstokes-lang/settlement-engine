@@ -5,7 +5,7 @@
       "src/domain/display/stateProse/generalStateProse.js": "778418cb7eb37987f3f14863fda8b43dffcef24b2e3c6e91b60b5a8fd4bc7f25",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
       "src/domain/display/stateProse/economyStateProse.js": "5dd84403e69b5a4bee79535ee63ab4f16d9148dc6270da03bed33ac2b0e2ab65",
-      "src/domain/display/stateProse/defenseStateProse.js": "df8b59035e8731050c432994d3c5776cecc4f0314ec386549d4e0893b7f26524",
+      "src/domain/display/stateProse/defenseStateProse.js": "84e2208780288391ad118d3d84caf2a0040720b2542eb59326d1cb2df91b3d63",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
       "src/domain/display/stateProse/dossierMounts.js": "66dc430305a530d9ea275c83aec18acd3ba0a7512bc687363369144fbcbed1ad"
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1892
+    "producerIndexFiles": 1893
   },
   "totals": {
     "pools": 861,
