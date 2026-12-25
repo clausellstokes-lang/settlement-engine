@@ -37,7 +37,6 @@ import { CRIMINAL_INCOME_LABELS } from '../../src/domain/worldPulse/treasury.js'
 import { rowStoppedBy, stoppedRowMark, SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
 import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
 import { serviceLinePrinted } from '../../src/domain/display/serviceLinePrinted.js';
-import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
@@ -73,7 +72,8 @@ const MARKED = [
   // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-under_siege-thorp-1 offers no bed now
   ['r2s-under_siege-thorp-0', 'services', 'A bed by the hearth and a place at a shared table, for a traveller who asks.', SIEGE], // 02383
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-thorp-1; no priest is sent for there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2s-under_siege-thorp-23', 'services', 'Funeral rites, said by the parish priest, who comes or is sent for.', SIEGE], // 09525
+  // 2026-12-25 (a slip about the place): this thorp's house of worship is no church, so its line names no parish priest
+  ['r2s-under_siege-thorp-23', 'services', 'Funeral rites, said by an officiant, who comes or is sent for.', SIEGE], // 09525
   ['r2s-under_siege-thorp-1', 'institutions', 'Services mean a walk of a few miles to the village house of worship.', SIEGE], // HOUSES 17675
   ['r2s-plague_onset-city-0', 'services', 'The biggest trading days of the year, with merchants from distant regions.', OUTBREAK], // B19912
   ['r2s-plague_onset-city-0', 'services', 'Great shows, contests, and public pageants.', OUTBREAK], // B12194
@@ -162,8 +162,9 @@ const BATCH2 = [
   ['r2s-plague_onset-hamlet-3', 'services', `${OUTBREAK} The rite that admits a person to the faith. Required for most civil recognition.`, null],
   ['r2s-under_siege-city-0', 'services', `${SIEGE} Interment outside the gates. The bearers and the cart are found by the ground.`, null], // 11805, 06145
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-city-0; it prints no such row now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-city-1', 'services', 'Every parish served. The rites are open to all.', 'Every district has a temple.'], // B06916, 10717
-  ['r2s-under_siege-city-1', 'services', 'Every parish served. The rites are open to all.', 'Every district has a temple.'],
+  // 2026-12-25: neither city's houses of worship are churches, so neither has a parish
+  ['r2r-city-1', 'services', 'Every quarter served. The rites are open to all.', 'Every district has a temple.'], // B06916, 10717
+  ['r2s-under_siege-city-1', 'services', 'Every quarter served. The rites are open to all.', 'Every district has a temple.'],
   ['r2r-village-0', 'services', 'Shoes for cart horses and any other working horse', 'Essential for transport and cavalry'], // 07253
   // RE-KEYED 2026-12-24 (GOODS 2: every service is rolled on its own key, orders 103, 109 to 118): was r2r-thorp-50; its fishers sell none in bulk now; the lowest of the family that shows it
   ['r2r-thorp-30', 'services', 'Bulk purchase by households and institutions.', 'Bulk purchase by taverns'], // 04603, 31188 (no tavern stands); BAR2-SERVICES SV2 (2026-11-15): the twin re-keyed by its text, it names no inland trader
@@ -244,8 +245,7 @@ describe('TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on
     for (const [seed, tab, stored, mark] of MARKED) {
       // SPELLING 3 (B), the chair's ruling of 01:49 UTC on 2026-12-20: a house's description prints through the one spelling's
       // print step at the one reader; the table keeps the stored line, letter for letter
-      // 2026-12-25 (the slips about the place): and a service's line says no "parish" where the town's own house of worship is no church
-      const desc = tab === 'institutions' ? descPrintedBritish(stored) : churchLineShown(stored, town(seed));
+      const desc = tab === 'institutions' ? descPrintedBritish(stored) : stored;
       const text = await tabText(seed, tab);
       if (!text.includes(desc)) { failures.push(`${seed} ${tab}: the row does not print (${desc})`); continue; }
       if (!text.includes(`${mark} ${desc}`)) failures.push(`${seed} ${tab}: "${desc}" prints without "${mark}"`);
@@ -385,8 +385,7 @@ describe('TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on
     const failures = [];
     for (const [seed, tab, prints, not] of BATCH2) {
       const text = await tabText(seed, tab);
-      // 2026-12-25: a service's line in the words of the town's own house of worship
-      if (!text.includes(tab === 'services' ? churchLineShown(prints, town(seed)) : prints)) failures.push(`${seed} ${tab}: does not print "${prints}"`);
+      if (!text.includes(prints)) failures.push(`${seed} ${tab}: does not print "${prints}"`);
       if (not && text.includes(not)) failures.push(`${seed} ${tab}: still prints "${not}"`);
     }
     expect(failures).toEqual([]);
