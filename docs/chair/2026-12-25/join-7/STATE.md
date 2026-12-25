@@ -21,7 +21,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | cards-true | a6b6760730 | nothing | |
 | saved-on-create | dcfa0894cd | GenerateWizard, DossierRail, freshSaveSharingPage, phoneChromeFloor | both: a new town opens at its top, and the change to the saved page moves nothing; /forge 202 lines, for it reaches the saved page's files |
 | last-checks (more commits) | 09438fcfc4 | nothing | |
-| leaving-create | 0b17468c9b | GenerateWizard.jsx, LeaveQuestion.jsx, InPlaceQuestion.jsx, sampleVisit.js, createFirstScreen.guards | its form of the rule that a town opens at its top; the question as wide as the dossier (wide-dossier), its one press without a height of its own (account) |
+| leaving-create | d5e2ac1756 | GenerateWizard.jsx, LeaveQuestion.jsx, InPlaceQuestion.jsx, sampleVisit.js, createFirstScreen.guards | its form of the rule that a town opens at its top; the question as wide as the dossier (wide-dossier), its one press without a height of its own (account) |
 | tonight | 2d353a052c | nothing | |
 | account | 2be9c2fbf7 | 32 files: the account's sections, the Guide, the Privacy page and its pins, the numbers of the migrations | account's presses and words with wide-forms' sizes and short fields; change 267's wave beside 268's; the Guide's rows keep their lasting ids, "Keep a copy" is gone |
 | wide-dossier | dd12a60da0 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column |
@@ -89,8 +89,8 @@ compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm ru
 - e2e/saved-on-create.spec.js, "saved: the page stands in the draft's place", moves 23 px on some settlements, over the start commit too. Written down, not chased.
 - The reds that stood before are in docs/chair/2026-12-25/guidelines/OLD_REDS.txt. Beside them, red at e604dbd5d4 too:
   tests/design/organicHousesTowns (2), organicPeopleTowns (2), organicSamples (1), the sample settlements the chair renews at the end.
-- A wider run, 688 files that name a file two lanes changed, in ten parts: six are read. What it found is cured (the search in the table of doors) or was
-  chair-cures' to set; tests/domain/display/offerStepsServed is an old red whose case account renamed. The other four parts are running.
+- A wider run, 688 files that name a file two lanes changed, in ten parts: seven are read. What it found is cured (the search in the table of doors) or was
+  chair-cures' to set; tests/domain/display/offerStepsServed is an old red whose case account renamed. The other three parts are running.
 - Browser tests of the lanes that came after the first half are queued behind it.
 
 ## For the chair
