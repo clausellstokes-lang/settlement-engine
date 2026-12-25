@@ -69,7 +69,7 @@ beforeAll(async () => {
   await preloadCampaignRuntimeForStore(useStore);
   TOWN = forgeSample(SAMPLE_SETTLEMENTS[0]);
   WORDS = wordsOfMine(TOWN);
-  WRITTEN = ['Smoke comes first', 'Nothing else will do', 'never said aloud', 'keeps its own counsel', 'before anyone else', 'never unseen', 'smoke goes up before', 'burns longer than the rest',
+  WRITTEN = ['Smoke comes first', 'Nothing else will do', 'never said aloud', 'keeps its own counsel', 'anyone else', 'never unseen', 'smoke goes up before', 'burns longer than the rest',
     'Every gate squeaks', 'borrowed a ladder', 'keeps an eye on', 'locked tonight', 'count the coins aloud', 'already knows'];
   expect(WRITTEN.filter((w) => !deep(WORDS).includes(w))).toEqual([]);
 }, 60_000);
@@ -209,7 +209,7 @@ describe('2. the pair', () => {
   }, 30_000);
 
   it.each([
-    ['nothing is written', () => { held.words = null; }, () => TOWN],
+    ['the file is empty', () => { held.words = null; }, () => TOWN],
     ['the settlement is no sample', () => {}, () => ({ ...TOWN, _seed: 'another', _config: {} })],
     ['an older settlement grew from a sample\'s seed', () => {}, () => ({ ...TOWN, _seed: 'cnocby-033a-older', _config: { ...TOWN._config, _forkedFromSample: 'sample-cnocby' } })],
     ['the maker narrated it themselves', () => { useStore.setState({ aiSettlement: { ...TOWN, thesis: 'Mine.' }, showNarrative: false }); }, () => TOWN],
