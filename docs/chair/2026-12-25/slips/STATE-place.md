@@ -4,18 +4,23 @@ Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e
 Numbers 16, 29, 31, 40 and 43 are lines of "What they say" and belong to another builder.
 
 ## What stands
-1. Feasts (87, 167, 204, 211, 251): a rite kept for two weeks takes the lead of its own pool that says no length
-   (`src/data/traditionDescriptionTable.js :: LEADS_OVER_TWO_WEEKS`, read in `src/domain/traditions/traditionDescription.js`); a culture's word for a
-   season's weather keeps to that season (`src/domain/traditions/genesis.js :: inSeason`). No draw moves. Test: `tests/domain/traditionTwoWeeks.test.js`.
+Nearly every cure is at the print step, so no recorded settlement moves by it: what is saved comes out new when it is opened.
+1. Feasts (87, 167, 204, 211, 251): `src/data/traditionDescriptionTable.js :: LEADS_OVER_TWO_WEEKS`, `src/domain/traditions/{traditionDescription,genesis}.js`.
+2. History beside itself (14, 35, 36, 37, 52, 64, 65, 88, 116, 216, 217, 250, 272, 273): `src/domain/display/historyBesideItself.js`, read by
+   `historyShown.js` and by `src/domain/dossier/plotHooks.js`; one line of the corpus (`docs/content/RECEIPT_POOLS_DOSSIER_STATE.md`).
+3. The houses beside the culture's first line (11, 44, 95, 141, 159, 206): `src/data/houseNameLinesByCulture.js :: HOUSES`, `src/domain/summary/settlementQuickGuide.js`.
+4. The words of a size and wordings left open (45, 59, 70, 73, 89, 118, 151, 152, 275, 279): `src/data/placeLines.js`, read by the one door
+   `src/domain/display/churchLinesElsewhere.js :: churchLineShown`; `houseNameShownIn` says "Headman" and "Militia" where the place is no village;
+   `src/data/townOffers.js :: descAt`; `src/domain/display/institutionDescShown.js :: asOffered`; `src/data/faceHonorifics.js`; the corpus.
+5. The house of worship (10, 70, 166, 205, 215, 248): `src/domain/display/churchWordCultures.js :: worshipHouseWords`, `src/data/rumors/rumorLineDeclarations.js`, the corpus.
+6. One house or many (180, 247): `src/domain/display/oneHouseOrMany.js`, `src/domain/summary/foodStoresWords.js`, `defenseDisplay.js`, the corpus.
 
 ## What is next
-The words of a size, the houses beside the culture's first line, history, the house of worship, one house or many, a house beside its services; then the sweep.
+The named tests of the touched files against the start commit, the merge of the joined copy, the last reading of the list's settlements.
 
 ## Red, and why
-Nothing known.
-
-## New sentences
-1. "A feast kept by custom" (the lead of a feast of two weeks, Traditions)
+Being measured.
 
 ## How to run the proof again
-`npx vitest run tests/domain/traditionTwoWeeks.test.js`
+`npx vitest run tests/domain/coherence/slipsPlace.test.js tests/domain/display/historyBesideItself.test.js tests/domain/display/placeLines.test.js tests/domain/traditionTwoWeeks.test.js`
+The sweep prints thirty settlements in about twenty seconds; it is red in ten places on the start commit.

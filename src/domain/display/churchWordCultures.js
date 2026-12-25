@@ -7,6 +7,7 @@
  * Pure: no randomness, no clock, no write.
  */
 import { resolveSettlementCulture } from '../resolveCulture.js';
+import { HOUSE_NAMES_BY_CULTURE } from '../../data/houseNamesByCulture.js';
 
 /** The cultures whose own words the church words are. */
 export const CHURCH_WORD_CULTURES = Object.freeze(['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek']);
@@ -18,4 +19,45 @@ export const CHURCH_WORD_CULTURES = Object.freeze(['germanic', 'latin', 'celtic'
 export function churchWordsHeld(record) {
   const culture = resolveSettlementCulture(record);
   return culture == null || CHURCH_WORD_CULTURES.includes(culture);
+}
+
+/** The one row of the names' table a village's house of worship prints by, and the row of a town's several. */
+const ONE_HOUSE = HOUSE_NAMES_BY_CULTURE['Parish church'], SEVERAL_HOUSES = HOUSE_NAMES_BY_CULTURE['Parish churches (2-5)'];
+/** The great house, where the table names it anew (the Celtic sanctuary); elsewhere it prints as a temple. */
+const GREAT_HOUSE = HOUSE_NAMES_BY_CULTURE['Great cathedral'];
+
+/**
+ * A HOUSE OF WORSHIP HAS ONE NAME IN A PLACE (slips 166, 205, 215 and 248 of 2026-12-25). The names' table gave four of the six their own
+ * word since (a Latin, a Greek and a Norse place its temples, a Celtic one its sacred enclosures), while the lines beside the house went on
+ * saying "the church". The word those lines take: the table's own cell, in a sentence's case. Null where the table names none (the
+ * Germanic, the Slavic and the steppe place print "House of worship", which a church and a temple both are), and for a record that names
+ * no culture.
+ * @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {{ one: string, several: string } | null}
+ */
+export function worshipHouseWords(record) {
+  const culture = resolveSettlementCulture(record);
+  const one = culture == null ? undefined : ONE_HOUSE?.[culture], several = culture == null ? undefined : SEVERAL_HOUSES?.[culture];
+  return one && several ? { one: one.toLowerCase(), several: several.toLowerCase() } : null;
+}
+
+/**
+ * Does this town say "church" of its house of worship? The six, less the four whose houses the names' table calls by another word.
+ * @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {boolean}
+ */
+export const churchNameHeld = (record) => churchWordsHeld(record) && worshipHouseWords(record) === null;
+
+/**
+ * A line said in the temple's word, in the place's own: "the temple" is the shrine, the prayer hall or the sacred enclosure where the
+ * house prints so. The great house keeps its own name (its cell of the same table), so a great, a grand and a chief temple stand.
+ * @param {string} line @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string}
+ */
+export function inWorshipWords(line, record) {
+  const words = worshipHouseWords(record);
+  if (!words || words.one === 'temple') return line;
+  const great = GREAT_HOUSE?.[String(resolveSettlementCulture(record))]?.split(' ').pop();
+  return line.replace(/(\b(?:great|grand|chief|stone) )?\b(t)emple(s?)\b/gi, (was, size, t, s) => {
+    if (size) return great ? `${size}${great}${s}` : was;
+    const word = s ? words.several : words.one;
+    return t === 'T' ? word[0].toUpperCase() + word.slice(1) : word;
+  });
 }

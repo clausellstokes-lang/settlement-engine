@@ -18,7 +18,7 @@ import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { personCardId } from '../../../domain/voices/cardIds.js';
 import { entityAnchor, entityIdFor } from '../../../domain/dossier/entityLinks.js';
-import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js';
+import { churchLineShown, houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js';
 import { tieKindShown } from '../../../domain/relationships/cardTies.js';
 import { slugify } from '../../../kernel/slugify.js';
 import { durableIdOf, groupsOf, personOf, uniqueIndexOf } from './peopleView.js';
@@ -185,7 +185,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
             </p>
           )))}</div>}
           {npc.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={npc.structuralPosition} selfId={selfId} /></p>}
-          {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={npc.activeConstraint} selfId={selfId} /></FieldWords></Line>}
+          {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={churchLineShown(npc.activeConstraint, settlement)} selfId={selfId} /></FieldWords></Line>}
           {c.wants.length > 0 && (
             <Line label="Wants">{c.wants.map((want, i) => <Fragment key={`${want}-${i}`}>{i > 0 ? ' · ' : ''}<PeopleProse text={want} selfId={selfId} /></Fragment>)}</Line>
           )}

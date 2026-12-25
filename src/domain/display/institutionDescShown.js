@@ -30,8 +30,8 @@ import { lineText, resolveDeclared, resolveSibling } from '../facts/drawDeclared
 import { walkUserEdits } from '../userEdits.js';
 import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { tierNounFor } from './stateProse/weaveBlock.js';
-import { traditionFloorOf } from '../traditions/traditionFloor.js';
-import { churchWordsHeld } from './churchWordCultures.js';
+import { traditionFloorOf } from '../traditions/traditionFloor.js'; import { resolveSettlementCulture } from '../resolveCulture.js';
+import { churchNameHeld, churchWordsHeld, inWorshipWords } from './churchWordCultures.js';
 import { DESC_CHURCH_TWIN_SETS, twinIdentityOf, twinPresumingNothing } from './institutionDescChurchTwins.js';
 
 /**
@@ -44,15 +44,17 @@ import { DESC_CHURCH_TWIN_SETS, twinIdentityOf, twinPresumingNothing } from './i
  * @param {Readonly<Record<string, ReadonlyArray<any>>>} [sets] the declared sets, or those of ordinary times @returns {string}
  */
 const cultureWordsOf = (line, settlement, audience, sets = DESC_CHURCH_TWIN_SETS) => {
-  if (churchWordsHeld(/** @type {never} */ (settlement))) return line;
   const id = twinIdentityOf(line);
   if (id === null) return line;
+  // the great house prints "Great temple" in every culture that has a name for itself (institutionDisplayName.js), so its lines say no cathedral there
+  const held = /cathedral/i.test(id) ? churchWordsHeld(/** @type {never} */ (settlement)) && resolveSettlementCulture(/** @type {never} */ (settlement)) == null : churchNameHeld(/** @type {never} */ (settlement)) || (churchWordsHeld(/** @type {never} */ (settlement)) && !/church|parish/i.test(line));
+  if (held) return line;
   if (audience === 'reader') return twinPresumingNothing(id) ?? line;
   const shown = resolveSibling(id, sets, {
     facts: () => factsOf(/** @type {never} */ (settlement)),
     poolId: 'institutionDescChurchTwins:DESC_CHURCH_TWIN_SETS', surface: 'institutions', drawKind: 'H',
   });
-  return typeof shown === 'string' && shown !== id ? shown : line;
+  return typeof shown === 'string' && shown !== id ? inWorshipWords(speakTierNoun(shown, tierNounFor(/** @type {never} */ (/** @type {{ tier?: unknown }} */ (settlement).tier))), /** @type {never} */ (settlement)) : line;
 };
 
 /**
@@ -81,13 +83,27 @@ export function institutionDescShown(inst, settlement, options = {}) {
   const line0 = asThePoolsSpell(own), set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(line0); // THE POOLS' SPELLING: a line stored in the older spelling is the same line
   if (!set) { // SPELLING 3 (B): the one spelling printed for a line the tables know; a custom house's words print as stored
     const line = churchLineShown(cultureWordsOf(isKnownDescLine(own, noun) ? line0 : own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
-    return isKnownDescLine(own, noun) ? descPrintedBritish(line, noun) : line;
+    return isKnownDescLine(own, noun) ? asOffered(descPrintedBritish(line, noun), /** @type {{ name?: unknown } | null} */ (inst), settlement) : line;
   }
   // S-E-2 (the chair's ruling of 19:55 UTC): a READER's description is re-answered on the FLOOR (`traditionFloorOf`: the
   // record less every hideable house, each less its function eye), which no veil state moves; the owner's on the record
   const shown = lineOnFinal(line0, { siblings: { [line0]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
     () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
   return descPrintedBritish(churchLineShown(cultureWordsOf(typeof shown === 'string' ? shown.trim() : line0, settlement, audience), /** @type {never} */ (settlement)), noun); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
+}
+
+/** The three lines' words for letting an animal out. */
+const LETS_ANIMALS = / Rents animals to travellers and merchants with a load to carry\.$|, and hires them out to travellers and merchants who need something to carry a load down the road(?=\.$)| A traveller or a merchant can rent one for the road\.$/;
+/**
+ * A HOUSE BESIDE ITS SERVICES (slip 73 of 2026-12-25): the trader in pack animals lets one out only where the settlement's services say so.
+ * A record that keeps no services is not asked. @param {string} line @param {{ name?: unknown } | null | undefined} inst @param {object} settlement @returns {string}
+ */
+function asOffered(line, inst, settlement) {
+  if (inst?.name !== 'Pack animal trader' || !LETS_ANIMALS.test(line)) return line;
+  const kept = /** @type {{ availableServices?: unknown }} */ (settlement).availableServices;
+  if (!kept || typeof kept !== 'object') return line;
+  const rows = /** @type {Array<{ name?: unknown, institution?: unknown } | null>} */ (Array.isArray(kept) ? kept : Object.values(kept).flat());
+  return rows.some((r) => r?.institution === 'Pack animal trader' && r.name === 'Pack animal hire') ? line : line.replace(LETS_ANIMALS, '');
 }
 
 /** Does this member of a sibling set speak of the siege itself? @param {any} l @returns {boolean} */

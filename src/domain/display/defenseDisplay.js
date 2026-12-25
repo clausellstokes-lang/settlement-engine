@@ -647,7 +647,7 @@ export function foodEnduranceLine(settlement) {
   const held = end.storesHeld ? `, but ${HELD_STORES_WORDS} it` : '';
   if (end.fullRationMonths === null) {
     before = `${lead}, but what the ${noun} still grows ${would ? 'would feed' : 'feeds'} it at full rations; `;
-    door = end.hasGranary ? 'the granary' : 'its household stores';
+    door = end.hasGranary ? 'the stored grain' : 'its household stores'; // one granary in a town, several in a city (slip 180)
     const stand = would ? 'would stand' : end.hasGranary ? 'stands' : 'stand'; // the line's verb (W2-A-LEAVES), read by this lane's `would`
     after = end.hasGranary ? ` ${stand} in reserve${held}.` : ` ${stand} in reserve.`;
   } else {
@@ -658,7 +658,7 @@ export function foodEnduranceLine(settlement) {
     const stretched = end.keptShare > 0 && end.halfRationMonths !== null
       ? `, and what is still harvested ${would ? 'would stretch' : 'stretches'} ${them} further` : '';
     before = `${lead}; `;
-    door = end.hasGranary ? 'the granary' : 'household stores';
+    door = end.hasGranary ? 'the stored grain' : 'household stores';
     const carries = end.storesHeld || would ? 'would carry' : end.hasGranary ? 'carries' : 'carry';
     after = ` ${carries} the ${noun} for ${spanInWords(end.storedMonths)} at full rations${half}${stretched}${held}.`;
   }
