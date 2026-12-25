@@ -36,7 +36,9 @@ describe('one of two wares taken off', () => {
       const gone = new Set(struckLines(without.config, without.economicState.primaryImports).flatMap((line) => line.wares));
       if (!gone.size) continue;
       const [was, now] = [s, without].map((x) => tradeListsAsPrinted(x, { audience: 'owner' }));
-      for (const list of ['exports', 'imports', 'needed', 'local']) expect([label, now[list].filter((row) => !was[list].includes(row))]).toEqual([label, []]);
+      // a line the page left out beside the one taken off ("Incense" beside "Incense and votive candles") is no new one: it stood on the record, and is still brought in (2026-12-25, slips-economy)
+      const stood = new Set(s.economicState.primaryImports);
+      for (const list of ['exports', 'imports', 'needed', 'local']) expect([label, now[list].filter((row) => !was[list].includes(row) && !(list === 'imports' && stood.has(row)))]).toEqual([label, []]);
       const town = goodsTownOf(without, without.economicState.foodSecurity);
       const plan = goodsPlanOf(town, { calm: true });
       const { goods } = goodsAccountOf(town);
