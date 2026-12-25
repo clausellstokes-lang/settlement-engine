@@ -270,7 +270,7 @@ export const DERIVED_OFFERS = Object.freeze([
     category: 'magic', family: 'spellcasting', bearers: namesOf({ "Wizard's tower": 1 }), needsMagic: true,
   }),
   Object.freeze({
-    key: 'illusion_shows', name: 'Illusion shows', desc: 'Performances with illusion and conjured light.',
+    key: 'illusion_shows', name: 'Illusion shows', desc: 'Stage illusions, and tricks of the light.',
     category: 'entertainment', family: 'magical_entertainment', bearers: namesOf({ 'Multiple theaters': 1, 'Theaters': 1, 'Bardic college': 1 }), needsMagic: true, // BH-8 (BARDS, the fifteenth chair, 2026-12-05): the college, LAST
   }),
   // HIRE: a person the house can spare, at a house that is itself many (the catalogue's own scale names).

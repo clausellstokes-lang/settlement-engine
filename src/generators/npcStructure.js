@@ -269,7 +269,7 @@ reg('military','stable',
   { tags: CALM_ONLY, position:  'Commands those under arms, whose work is keeping trouble from starting.',
     goal:      'Keep the drills, the patrols and the pay going, and the old hands in charge of them.',
     constraint:'Cannot get the coin or the say that worse trouble would call for.' }, // BAR2-PEOPLE (PP7): no 'nothing threatening' beside a constant monster threat (15 of 74 towns)
-  { tags: CALM_ONLY, position:  'Leads a squad on routine work in quiet times.',
+  { tags: CALM_ONLY, position:  'Leads a squad on routine work.',
     goal:      'Get their squad noticed for doing the dull work well, and earn a patron by it.',
     constraint:'Nobody gets ahead here without a crisis or a patron.' }
 );
@@ -423,7 +423,7 @@ reg('criminal','contested',
 reg('criminal','stable',
   { tags: CALM_ONLY, position:  'Heads the crew, which works only where those who keep order choose not to look.',
     goal:      'Keep the rackets small and steady, so that the law never takes an interest.',
-    constraint:'A crew that is never caught makes some people curious.' },
+    constraint:'A crew that is seldom caught makes some people curious.' },
   { tags: CALM_ONLY, position:  'Holds a place in a crew that must be careful, since order is well kept.',
     goal:      'Prove to the boss they can be trusted with more, without the law learning their name.',
     constraint:'Cannot show the boss much without being noticed by the law.' }

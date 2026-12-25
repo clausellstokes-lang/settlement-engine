@@ -196,19 +196,19 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   /** the defence lens strained: its own three lines, then the ORDER lines (LINES-2b § 3, folded in from the retired
    * `threat.unrest.order`, said only here). */
   'services.defense': frozen([
-    { id: 'D0', text: 'The watch is stretched thin.', needs: ['watch'] },
+    { id: 'D0', text: 'The watch has little time to spare.', needs: ['watch'] },
     { id: 'D1', text: 'Nobody stands guard here, and a visitor walks in unchallenged.', needs: [], excludes: ['guardPresence', 'crisis: under_siege', 'crisis: occupied', 'crisis: plague_onset'] },
     { id: 'D2', text: 'The defences here are thin, and little stands ready.', needs: [] },
-    { id: 'D3', text: 'Any visitor can see how little there is here to keep order.', needs: [] },
-    { id: 'D4', text: 'The peace here is kept more by goodwill than by force.', needs: [] },
-    { id: 'D6', text: 'Order here depends on people keeping it among themselves.', needs: [] },
-    { id: 'D7', text: 'The means of keeping order here are slight.', needs: [] },
+    { id: 'D3', text: 'Any visitor can see how little there is here to keep order.', needs: [], excludes: ['patrol'] },
+    { id: 'D4', text: 'The peace here is kept more by goodwill than by force.', needs: [], excludes: ['patrol'] },
+    { id: 'D6', text: 'Order here depends on people keeping it among themselves.', needs: [], excludes: ['patrol'] },
+    { id: 'D7', text: 'The means of keeping order here are slight.', needs: [], excludes: ['patrol'] },
     { id: 'D10', text: 'A visitor sees no one whose task it is to keep order.', needs: [], excludes: ['guardPresence'] },
     { id: 'D11', text: 'Nobody here is paid to keep the peace.', needs: [], excludes: ['guardPresence'] },
     { id: 'D12', text: 'The watch is small for the ground it has to cover.', needs: ['watch'] },
-    { id: 'D13', text: 'Few of the watch are about, hardly enough to keep order.', needs: ['watch'] },
-    { id: 'D14', text: 'Those who keep order here are spread thin.', needs: ['guardPresence'] },
-    { id: 'D15', text: 'Not much here would stop trouble once it started.', needs: [] },
+    { id: 'D13', text: 'The watch is kept busy here, and looks it.', needs: ['watch'] },
+    { id: 'D14', text: 'Those who keep order here have their hands full.', needs: ['guardPresence'] },
+    { id: 'D15', text: 'Not much here would stop trouble once it started.', needs: [], excludes: ['patrol'] },
   ]),
   /** the magical lens strained. */
   'services.magical': frozen([

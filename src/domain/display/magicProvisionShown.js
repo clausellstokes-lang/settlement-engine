@@ -310,11 +310,11 @@ export function magicRoleBandShown(record, role, band) {
  */
 export function magicRoleHeld(record, role) {
   const notes = notesShown(record);
-  if (role === 'economic') return economyShowsMagic(record) || magicServiceMade(record) || notes.length > 0 || foodMagicShare(record) > 0 || magicPractitioners(/** @type {never} */ (record)).length > 0;
+  if (role === 'economic') return economyShowsMagic(record) || magicServiceMade(record) || notes.length > 0 || foodMagicShare(record) > 0 || arcaneWorkers(record).length > 0;
   if (role === 'military') return magicAmongDefences(record);
   if (role === 'medical') return activeChainsOf(record).some((c) => chainNeedsMagic(c) && /heal/i.test(String(c.chainId ?? '')))
     || notes.some((n) => MEDICAL_NOTES.has(n)) || healingByMagicShown(record);
-  if (role === 'infrastructure') return notes.some((n) => WORKS_NOTES.has(n)) || practisingInstitutions(/** @type {never} */ (record)).length > 0;
+  if (role === 'infrastructure') return notes.some((n) => WORKS_NOTES.has(n)) || practisingInstitutions(/** @type {never} */ (record)).some((i) => !healsAlone(i));
   return false;
 }
 
@@ -355,5 +355,26 @@ export function religiousAcceptanceShown(record, word) {
   const supplying = new Set(magicSourceOf(record).houses);
   const religious = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))
     .some((inst) => supplying.has(String(/** @type {{ name?: unknown }} */ (inst).name ?? '')) && /** @type {{ category?: unknown }} */ (inst).category === 'Religious');
-  return religious ? `${word} outside the faith’s own houses` : word;
+  return religious || faithHealsByMagic(record) ? `${word} outside the faith’s own houses` : word;
+}
+
+// ── SLIPS (2026-12-25; docs/chair/2026-12-25/slips/defence.md 47, 68, 69) ──
+/** A healer's own house, or a house of the faith: its magic heals, and works no trade and no building. */
+const HEALING_ONLY = /heal|priest|temple|church|monaster|friary|cathedral|worship|shrine/i;
+/** @param {unknown} inst @returns {boolean} */
+const healsAlone = (inst) => HEALING_ONLY.test(String(/** @type {{ name?: unknown } | null} */ (inst)?.name ?? inst ?? ''));
+/** Those who practise and are no healers: the magic a trade could use (68). @param {unknown} record @returns {unknown[]} */
+const arcaneWorkers = (record) => magicPractitioners(/** @type {never} */ (record)).filter((p) => !healsAlone(p));
+
+/**
+ * WHETHER THE FAITH'S OWN PEOPLE HEAL BY MAGIC HERE (47, 69): a healing row Services prints whose words name magic, the divine or a
+ * spell, sold by a house of the faith on the live roster ("Priest (resident)": "Divine healing magic for the sick and injured.").
+ * @param {unknown} record @returns {boolean}
+ */
+function faithHealsByMagic(record) {
+  const rows = /** @type {{ availableServices?: { healing?: unknown } }} */ (record ?? {}).availableServices?.healing;
+  const faith = new Set(liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))
+    .filter((i) => /** @type {{ category?: unknown }} */ (i).category === 'Religious').map((i) => String(/** @type {{ name?: unknown }} */ (i).name ?? '')));
+  return Array.isArray(rows) && rows.some((r) => r && typeof r === 'object' && r.custom !== true && r.source !== 'custom'
+    && HEALS_BY_MAGIC.test(`${r.name ?? ''} ${r.desc ?? ''}`) && faith.has(String(r.institution ?? '')));
 }

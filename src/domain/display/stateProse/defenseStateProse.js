@@ -101,7 +101,7 @@ import { magicDialAbsent } from '../../magicReliance.js'; import { relianceShown
 import { SMALL_TIERS, TOWN_PLUS_TIERS } from '../../../data/constants.js';
 import { scoreBand } from '../defenseScoreBands.js';
 import { readinessBandOf } from '../../../data/bandLadders.js';
-import { DEFENSE_STRESS_STATUS } from '../defenseDisplay.js';
+import { DEFENSE_STRESS_STATUS, crimeAnswersToOneHead } from '../defenseDisplay.js';
 import { migrationDirectionOfEntry, migrationDirectionOfStress } from '../../migrationDirection.js';
 import { DOSSIER_STATE_PROSE_DEFENSE } from '../../../data/dossierStateProse/defense.generated.js';
 import { arcaneHousesBackNoForce } from './magicFlagTruth.js'; // BAR6-DEFDESK (9e.military): the arcane houses' backing
@@ -1144,7 +1144,7 @@ export function defenseCriminalProse(settlement, structureKey, options = {}) {
 
   // W2-A-LEAVES-2 (REVIEW-W2A F3): the capture lens's lines that deny a bought official are struck where the cast
   // holds one (`crimeLineDisqualifiers.js`, enforced at the draw).
-  const corpus4 = corpusAdmittingCrimeLines(CORPUS, 'DS-DEF-4', crimeLineFactsOf(settlement, options.audience));
+  const corpus4 = corpusAdmittingCrimeLines(CORPUS, 'DS-DEF-4', { ...crimeLineFactsOf(settlement, options.audience), oneHead: crimeAnswersToOneHead(settlement) });
   /** @param {string|null} poolKey */
   const line = (poolKey) => (poolKey
     ? withPossessiveTurnedLine(composeStateProse(corpus4, 'DS-DEF-4', {

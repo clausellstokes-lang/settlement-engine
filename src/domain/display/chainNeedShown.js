@@ -106,10 +106,11 @@ export function chainNeedLine(chain, record, first = true) {
     .filter((x) => defenceKeepsService(/** @type {Parameters<typeof defenceKeepsService>[0]} */ (record), x))
     .map((x) => chainServiceShown(x, /** @type {Parameters<typeof chainServiceShown>[1]} */ (record))); // CL-2
   if (services.length === 0) return '';
-  const goods = goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record)), account ? house : null); // the arrivals alone: a page asks this once a card, and the needs are dear
+  const force = forceOfRounds(house, dep.affectedServices);
+  const goods = ((/** @type {string[]} */ g) => (force ? g.filter((x) => x !== 'fuel') : g))(goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record)), account ? house : null)); // the arrivals alone: a page asks this once a card, and the needs are dear
   if (goods.length === 0) return '';
   // Row 568: a service that already joins two ("bread and pastry") is opened before the list is joined, so it says "and" once.
-  const svcs = listed(services.flatMap((x) => (services.length > 1 ? x.split(/ and /) : x)), 'and'), Svcs = svcs.charAt(0).toUpperCase() + svcs.slice(1);
+  const svcs = force ? `the arms and gear of the ${force}` : listed(services.flatMap((x) => (services.length > 1 ? x.split(/ and /) : x)), 'and'), Svcs = svcs.charAt(0).toUpperCase() + svcs.slice(1);
   const r = /** @type {{ name?: unknown, economicState?: { tradeAccess?: unknown } | null }} */ (record);
   const name = typeof r.name === 'string' && r.name ? r.name : 'the town';
   if (tradeStoppedHere(record)) {
@@ -143,6 +144,16 @@ export function chainNeedLine(chain, record, first = true) {
   const calm = foodBroughtIn(record) ? goods : goods.filter((g) => !FOOD_GOOD.test(g));
   if (calm.length === 0) return '';
   return `${Svcs} here depend on ${listed(calm, 'and')} brought in${first ? ', which a siege, a closed road or a blockade would cut off' : ''}.`;
+}
+
+/**
+ * SLIPS (195, 299): WHAT A ROUND NEEDS. A watch or a militia walks its rounds without iron or fuel; what comes in for it is the
+ * iron of its arms and gear, so the sentence names those, and fuel for a forge somewhere else is not said of it.
+ * @param {string} house @param {unknown} services the house's own service keys @returns {'watch' | 'militia' | null}
+ */
+function forceOfRounds(house, services) {
+  if (!(Array.isArray(services) ? services : []).some((x) => /patrol|law enforcement|investigation/i.test(String(x)))) return null;
+  return /watch/i.test(house) ? 'watch' : /militia|levy/i.test(house) ? 'militia' : null;
 }
 
 /** The need's goods that are food (the census's 720: "grain", "livestock or game"). */

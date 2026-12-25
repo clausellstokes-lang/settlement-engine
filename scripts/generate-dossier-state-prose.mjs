@@ -731,6 +731,9 @@ const WORD_CORRECTIONS = Object.freeze([
   { pool: 'DS-GEN-7 :: stress_economic: siege against trade income', vid: 2, from: '34e9bfe65e6d0c42f69d544a1f81bbb7af0792127cb9b3a89ba3d3bf6cf7f1a5', to: '04fc59094c161ede5abcbb5d3fe44178203e42b755c56b5d07fc90b8104d6f62', ruling: 'SIEGE-1, the twenty-fifth chair, 2026-12-22' },
   { pool: 'DS-GEN-18 :: STALLED', vid: 4, from: 'dc4a4dce8f04113058d7fb8d5ed619f58fbf88d4a3cfe3d6eec075b74c2377e6', to: '662040ae0e980b72bbeb949c86b6e65fd637c7d234b34ab91b245c00c0850e6b', ruling: 'SIEGE-1, the twenty-fifth chair, 2026-12-22' },
   { pool: 'DS-GEN-18 :: BOUGHT-IN', vid: 7, from: 'd967c5f3c1c1ab45cf76b9b9c13e44db0dd22e075071d70ad674f3ee0210f839', to: 'bcce0333a5b1e35d00a7319ceb577ac3947c044560f0361ef0f0d1a70128c5dd', ruling: 'SIEGE-1, the twenty-fifth chair, 2026-12-22' },
+  // SLIPS (2026-12-25): the law row says that nothing is written down, and no longer who keeps order (the safety lines say that)
+  { pool: 'DS-DEF-2 :: Internal Security: no legal infrastructure', vid: 1, from: '935839f362f460040aed4055f4e6e305f0c77a1628d02bec782dd6aa7cb769c2', to: 'e261706944af3eb123803952fea91dcf6d0ccb79710cbb7a592aead01847982b', ruling: 'SLIPS defence' },
+  { pool: 'DS-DEF-2 :: Invasion & War: neither walls nor force', vid: 2, from: 'bbb8b0b8f927c8ebb793b2c8361889120c5a0b2864a843cadede216faa9e71a3', to: 'be4596a208627beee5b861c1e69d10e1826ed3b9974be28b008ee94895f2152f', ruling: 'SLIPS defence' }, // the row beside it says that raiders can be turned away
 ]);
 
 async function readNumberingBaseline() {
