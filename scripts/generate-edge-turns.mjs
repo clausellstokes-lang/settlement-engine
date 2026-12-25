@@ -53,10 +53,10 @@ export const SALTS = Object.freeze({
   DARK_SALTS: [0, [9097, 3129], [4268, 3382], [23136, 770], [29748, 248], [123, 508], [7217, 3209], [26769, 2054], [10731, 2628], [1726, 2465], [2649, 3470], [3713, 3525]],
   DARK_PHONE_SALTS: [0, [7970, 1555], [8304, 2870], [10598, 736], [8113, 131], [10828, 3160], [2281, 692], [604, 2824], [8406, 967], [2423, 2657], [1471, 1784], [9358, 1795]],
   HOME_SALTS: {
-    forge: [0, 1, 6, 7, 10, 12, 15, 16, 17, 18, 22, 30],
-    voice: [0, 2, 3, 4, 8, 10, 16, 23, 28, 29, 32, 33],
-    realm: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 14],
-    commons: [0, 1, 3, 5, 8, 9, 10, 12, 14, 15, 16, 18],
+    forge: [0, 1, 7, 15, 28, 78, 82, 83, 88, 92, 93, 107],
+    voice: [0, 26, 46, 49, 55, 75, 76, 117, 120, 138, 152, 157],
+    realm: [0, 3, 17, 20, 21, 23, 28, 29, 31, 51, 57, 63],
+    commons: [0, 1, 8, 18, 19, 32, 35, 37, 39, 42, 45, 55],
   },
   FORGING_SALTS: [0, 47, 11, 49, 16, 25, 28, 23, 37, 35, 41, 29],
   // the home page's fog, one number for all its images. Fog is long waves and no paper: its first edge keeps runs of 307 px, and no turn's is
@@ -238,7 +238,9 @@ async function measure() {
     const c = LEVELS.map((v) => contour(wide, ribbon, v, s));
     record.runs.ribbon = Array.from({ length: TURNS }, (_, t) => Math.max(...c.map((k) => longest(k.slice(t * RIBBON_STEP, t * RIBBON_STEP + 3840)))));
   });
-  // the home page's sheets, at the sizes their words give them at 1,440, 1,920, 2,560 and 820 px; the corners' 12 per cent left out
+  // the home page's sheets, at the sizes their words give them at 1,440, 1,920, 2,560 and 820 px, each thinned at its foot over its scene's tail as
+  // the page thins it (src/styles/siteLate.css, THE SHEET'S PAPER IN THE TAIL); the corners' 12 per cent left out
+  const TAIL = 84;
   const SIZES = { forge: [[992, 792], [1229, 793], [1480, 795], [772, 915]], voice: [[992, 451], [1229, 443], [1480, 458], [772, 541]], realm: [[992, 1187], [1229, 1224], [1480, 1245], [772, 1289]], commons: [[992, 697], [1229, 711], [1480, 728], [772, 1379]] };
   const turned = (text, salt) => (salt ? decodeURIComponent(turnSeeds(encodeURIComponent(text), salt)) : text);
   const sides = (s, w, h, [x0, x1, y0, y1]) => Math.max(...LEVELS.flatMap((v) => [
@@ -250,7 +252,7 @@ async function measure() {
     jobs.push(async (paint) => { for (const salt of salts) {
       let most = 0;
       for (const [w0, h0] of SIZES[scene]) {
-        const w = w0 + hp.dl + hp.dr, h = h0 + hp.dt + hp.db, s = await paint(`;mask:${url(turned(all[`home:${scene}`], salt))} 0 0 / 100% 100%`, w, h);
+        const w = w0 + hp.dl + hp.dr, h = h0 + hp.dt + hp.db, s = await paint(`;mask:${url(turned(all[`home:${scene}`], salt))} 0 0 / 100% 100%, linear-gradient(#000 calc(100% - ${hp.db}px), transparent calc(100% - ${hp.db - TAIL}px));mask-composite:intersect`, w, h);
         most = Math.max(most, sides(s, w, h, [Math.round(w * 0.12), Math.round(w * 0.88), Math.round(h * 0.12), Math.round(h * 0.88)]));
       }
       record.runs[`home:${scene}`].push(most);

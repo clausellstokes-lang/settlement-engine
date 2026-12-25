@@ -19,6 +19,8 @@ import { SETTINGS } from '../scripts/generate-wash-outlines.mjs';
 const TURNS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const { above: ABOVE, below: BELOW } = SETTINGS.dossier.darkFoot;
 const SHEET = 'main#main-content .sg:not(.sg .sg)';
+/** The paper's layer: the sheet's own at a desk, main's on a phone (src/styles/siteWash.css). In the page: `layerOf(SHEET)`. */
+const LAYER = `window.layerOf = (sel) => { const sg = document.querySelector(sel); return getComputedStyle(sg, '::before').content !== 'none' ? sg : document.querySelector('main#main-content'); };`;
 const INK = `html, body, .page-wash, main#main-content { background: #fff !important; } body * { visibility: hidden !important; }
   .page-wash ${SHEET}::before, .page-wash main#main-content::before { visibility: visible !important; background: #000 !important; }`;
 
@@ -28,6 +30,7 @@ async function at(browser, turn, row, { width, height }) {
   const page = await ctx.newPage(), st = await makeSettlement(process.cwd());
   await prepare(page, { server: 'e2e', ...row }, st, `edges@${row.path}@${turn}`);
   await standAt(page, turn);
+  await page.addInitScript(LAYER);
   await page.goto(row.path, { waitUntil: 'load', timeout: 45_000 });
   await settle(page);
   return { ctx, page };
@@ -43,9 +46,10 @@ for (const [path, width] of /** @type {const} */ ([['/terms', 1440], ['/compendi
     const faults = [], offsets = new Set(), { ctx, page } = await at(browser, 1, { path }, { width, height: width < 600 ? 874 : 1600 });
     for (const turn of TURNS) {
       await standAt(page, turn); // the last one laid is the one that holds
-      if (turn > 1) { await page.goto(path, { waitUntil: 'load' }); await settle(page); }
+      // (by way of an empty page: a load again of the same address goes back to the place the last one was left at)
+      if (turn > 1) { await page.goto('about:blank'); await page.goto(path, { waitUntil: 'load' }); await settle(page); }
       const g = await page.evaluate((sel) => {
-        const wrap = /** @type {HTMLElement} */ (document.querySelector('.page-wash')), sg = /** @type {Element} */ (document.querySelector(sel));
+        const wrap = /** @type {HTMLElement} */ (document.querySelector('.page-wash')), sg = /** @type {any} */ (window).layerOf(sel);
         const b = sg.getBoundingClientRect(), cs = getComputedStyle(sg, '::before'), px = (/** @type {string} */ v) => parseFloat(v) || 0;
         const strips = cs.maskSize.split(',').map((s) => s.trim().split(/\s+/).map(px)), l = b.left + px(cs.left), t = b.top + px(cs.top);
         return { of: ['ol', 'or', 'ot', 'ob'].map((k) => wrap.style.getPropertyValue(`--paper-${k}`)).join(' '), l, t, r: l + px(cs.width), b: t + px(cs.height),
@@ -59,21 +63,23 @@ for (const [path, width] of /** @type {const} */ ([['/terms', 1440], ['/compendi
       const head = edge(x1 - x0, Math.ceil(g.dt), (i, d) => dark(x0 + i, top + d));
       expect(head.read, `presence control: ${path} turn ${turn}: the head is read along most of its length`).toBeGreaterThan((x1 - x0) * 0.8);
       straight(faults, `turn ${turn} head`, head);
+      expect(head.wander, `presence control: turn ${turn}: the head's middle contour is read`).toBeGreaterThan(4);
       if (width >= 600) {
         straight(faults, `turn ${turn} left`, edge(y1 - y0, Math.ceil(g.dl), (i, d) => dark(left + d, y0 + i)));
         straight(faults, `turn ${turn} right`, edge(y1 - y0, Math.ceil(g.dr), (i, d) => dark(right - d, y0 + i)));
       }
       // the paper's foot, from the page's end
       await page.evaluate(() => window.scrollTo(0, 1e6)); await page.waitForTimeout(200);
-      const foot = await page.evaluate((sel) => { const e = /** @type {Element} */ (document.querySelector(sel)), cs = getComputedStyle(e, '::before'); return e.getBoundingClientRect().top + (parseFloat(cs.top) || 0) + (parseFloat(cs.height) || 0); }, SHEET);
-      const f = await drop(`${INK} footer, footer * { display: none !important; }`), up = (/** @type {number} */ x, /** @type {number} */ y) => (y < 0 || y >= f.height ? 0 : 1 - f.g(x, y) / 255);
+      const foot = await page.evaluate((sel) => { const e = /** @type {any} */ (window).layerOf(sel), cs = getComputedStyle(e, '::before'); return e.getBoundingClientRect().top + (parseFloat(cs.top) || 0) + (parseFloat(cs.height) || 0); }, SHEET);
+      const f = await drop(INK), up = (/** @type {number} */ x, /** @type {number} */ y) => (y < 0 || y >= f.height ? 0 : 1 - f.g(x, y) / 255);
       if (width >= 600 && foot < f.height) straight(faults, `turn ${turn} foot`, edge(x1 - x0, Math.ceil(g.db), (i, d) => up(x0 + i, Math.ceil(foot) - 1 - d)));
       if (path === '/terms') {
         const box = await page.evaluate(() => { const r = /** @type {Element} */ (document.querySelector('.page-wash > footer')).getBoundingClientRect(); return { t: r.top, h: r.height }; });
         const r = await drop('body { background: #fff !important; } body * { visibility: hidden !important; } footer { visibility: visible !important; }');
-        const full = 255 - r.g(5, Math.min(r.height - 1, Math.round(box.t + 12)));
-        expect(full, 'presence control: the ribbon is dark').toBeGreaterThan(200);
-        const e = edge(r.width, 40, (i, d) => (255 - r.g(i, Math.max(0, Math.round(box.t) - 36 + d))) / full);
+        // the ribbon's dark turns a little from end to end: each column against its own
+        const full = (/** @type {number} */ x) => 255 - r.g(x, Math.min(r.height - 1, Math.round(box.t + 12)));
+        expect(Math.min(full(5), full(r.width - 5)), 'presence control: the ribbon is dark').toBeGreaterThan(200);
+        const e = edge(r.width, 40, (i, d) => (255 - r.g(i, Math.max(0, Math.round(box.t) - 36 + d))) / full(i));
         expect(e.read, 'presence control: the ribbon\'s head is read across the window').toBeGreaterThan(r.width * 0.95);
         straight(faults, `turn ${turn} ribbon`, e, 10);
       }
@@ -90,10 +96,12 @@ for (const [face, width] of /** @type {const} */ ([['saved', 1440], ['saved', 19
     test.setTimeout(300_000);
     const phone = width < 600, faults = [], seeds = new Set();
     const row = face === 'made' ? { path: '/create' } : { path: '/settlements/proof-save-1', who: 'free', seed: ['save'] };
-    const { ctx, page } = await at(browser, 1, row, { width, height: phone ? 874 : 900 });
+    let { ctx, page } = await at(browser, 1, row, { width, height: phone ? 874 : 900 });
     for (const turn of TURNS) {
       await standAt(page, turn);
-      if (turn > 1) { await page.goto(row.path, { waitUntil: 'load' }); await settle(page); }
+      // a visitor who is not signed in forges once a day: each made draft is another visitor's
+      if (turn > 1 && face === 'made') { await ctx.close(); ({ ctx, page } = await at(browser, turn, row, { width, height: 874 })); }
+      else if (turn > 1) { await page.goto(row.path, { waitUntil: 'load' }); await settle(page); }
       if (face === 'made') await ACTIONS.forgeTown(page);
       await page.locator('[role="tabpanel"][id^="sf-panel-"]').first().waitFor({ timeout: 40_000 });
       await settle(page); await atRest(page);
