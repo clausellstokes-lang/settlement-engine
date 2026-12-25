@@ -139,9 +139,12 @@ const POWER_LISTS = () => [
   { head: 'How power changes hands', last: true, rows: CD.powerStructure.transferCauses.map((r) => ({ ...r, id: `transfer-${slug(r.id)}` })), note: CD.powerStructure.note, doors: [DOOR.REALM] },
 ].map((g) => ({ ...g, rows: [...orderByName(g.rows, (r) => r.label), ...(g.after || [])] }));
 
+/** What a government's row prints besides its names: each way of ruling, the sizes it holds for and when a crisis brings it. */
+const GOVERNMENT_PRINTED = new Map(CD.governments.rows.map((r) => [`government-${slug(r.id)}`, waysOf(r).flat()]));
+
 export function PowerTab_({ search='' }) {
   const all = useMemo(() => POWER_LISTS().map((g) => ({ ...g, entry: g.entry || `head-${slug(g.head)}` })), []);
-  const find = sectionSearch('power', search, all.filter((g) => g.entry.startsWith('head-')).map((g) => ({ id: g.entry, name: g.head, text: g.note })));
+  const find = sectionSearch('power', search, all.filter((g) => g.entry.startsWith('head-')).map((g) => ({ id: g.entry, name: g.head, text: g.note })), GOVERNMENT_PRINTED);
   const ladders = laddersFor('power').filter(find.scale);
   const lists = all.map((g) => ({ ...g, id: g.id || classAnchor(g.head), rows: find.rows(g.rows, (r) => r.id) }))
     .filter((g) => g.rows.length || find.has(g.entry));

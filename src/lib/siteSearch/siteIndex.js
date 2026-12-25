@@ -238,14 +238,14 @@ export function searchSite(site, query) {
   for (const h of related) if (!ofSite || groupOf(h) !== WORLD) put(h, 'related');
   const worth = (/** @type {SiteGroup} */ g) => (g.hits[0] || g.related[0])?.score || 0;
   const groups = [...by.values()].sort((a, b) => Number(!a.hits.length) - Number(!b.hits.length) || worth(b) - worth(a) || SITE_GROUPS.indexOf(a.id) - SITE_GROUPS.indexOf(b.id));
-  // Where the thing itself is found, the parts that only mention the words wait behind "Show all" (one of each group stands), so the
-  // answer is near the top.
+  const answers = groups.filter((g) => g.hits.length);
+  // Where the thing itself is found, the parts that only mention the words wait behind "Show all" (one of each group stands), so that the
+  // next group's answer is near the top. Under the last group nothing waits its turn: it shows its first few.
   for (const g of groups) {
-    const near = best >= ITSELF ? Math.max(1, g.hits.filter((h) => h.score >= ITSELF).length) : g.hits.length;
+    const near = best >= ITSELF && g !== answers[answers.length - 1] ? Math.max(1, g.hits.filter((h) => h.score >= ITSELF).length) : g.hits.length;
     g.first = Math.min(FIRST_SHOWN, near, g.hits.length);
   }
   // What is only related never stands before an answer: not before the next group's, nor over one that waits behind "Show all".
-  const answers = groups.filter((g) => g.hits.length);
   for (const g of answers) if (g !== answers[answers.length - 1] || g.hits.length > g.first) g.related = [];
   return groups;
 }
