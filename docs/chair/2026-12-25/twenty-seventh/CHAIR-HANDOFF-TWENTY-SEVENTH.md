@@ -118,7 +118,7 @@
 7. NEXT: PICK-UP-HERE.md, "In this order".
 
 
-## AD-5 (12:25 UTC, 2026-12-25). Three second turns joined; the pages of a settlement read against each other; the whole run read whole
+## AD-5 (12:17 UTC, 2026-12-25). Three second turns joined; the pages of a settlement read against each other; the whole run read whole
 
 1. THE JOIN stands at e27ef4f742. In it since AD-4: `chair-late` (dfc6d4ff0a), `guide`, `economics-true` (a0859fa4bf) and the second turns of `import-cures` (45e8538559),
    `search-ideas` (540ad4c881) and `conflict-people` (01b5382cea), which have ended for good. A second reader goes over `economics-true` and `import-cures` together on it.

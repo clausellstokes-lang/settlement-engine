@@ -1,4 +1,4 @@
-# Pick up here: the twenty-seventh chair's page (12:25 UTC on 2026-12-25)
+# Pick up here: the twenty-seventh chair's page (12:17 UTC on 2026-12-25)
 
 Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-SEVENTH.md` beside this file. What is private is with the owner and
 is never pushed. The page of the chair before stands at `docs/chair/2026-12-23/twenty-sixth/PICK-UP-HERE.md`.
@@ -10,7 +10,7 @@ what is red and why. It ends with "JOIN 7 ENDS:".
 The tip the older lanes are cut from: `lane/coherence-2026-12-24` (= `lane/join-6-2026-12-24`, e604dbd5d4). Every lane keeps a page of its own,
 `docs/chair/2026-12-25/<name>/STATE.md`.
 
-| Lane (`-2026-12-25` unless said) | What it does | State at 12:25 UTC |
+| Lane (`-2026-12-25` unless said) | What it does | State at 12:17 UTC |
 |---|---|---|
 | `chair-words` | the last sentences of the Guide and the Compendium, two cures of the reader's face, database change 268 | the chair's; pushed once its tests are read |
 | `power-says` | what every power says of every other, of itself and of the place; its lines are written | its last look, "POWER SAYS ENDS:" |
