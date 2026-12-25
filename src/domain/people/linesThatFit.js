@@ -28,6 +28,7 @@ import { traitWords } from '../../data/people/traitWords.js';
 import { TITLE_LINE_DECLARATIONS, TITLE_SECRET_INSTEAD, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
 import { hasCustomers, holdsPost, isOfWork, leastYearsOf, makesThings, sellsWares, servesOffice, workKnown, yearsBetween } from '../../data/people/workOf.js';
 import { LINES_SAID_BEFORE } from '../../data/people/linesSaidBefore.js';
+import { boundReflexives, heldCardLine } from '../../data/people/personMention.js';
 import { tiePairPool } from '../../data/people/tiePairPool.js';
 import { defenseFactsOf, forceWordsOf } from '../defense/defenseFacts.js';
 import { powerNameWithArticle, powerVerb } from '../display/powerSentenceName.js';
@@ -311,9 +312,9 @@ const declared = (d, facts) => !d || (!d.topic && declarationAdmits(declarationO
  */
 function secretsThatFit(s, cards, f, facts) {
   const before = /** @type {Readonly<Record<string, string>>} */ (LINES_SAID_BEFORE.secrets);
-  const held = new Set(cards.map((c) => text(c.secret?.what)).filter(Boolean));
+  const held = new Set(cards.map((c) => heldCardLine(text(c.secret?.what))).filter(Boolean));
   return cards.map((card) => {
-    const what = text(card.secret?.what);
+    const what = heldCardLine(text(card.secret?.what)); // as its list has it: a final card says "herself" where the list says "themselves"
     if (!what || isMakersWords(s, card.secret.what) || isEdited(/** @type {never} */ (card), 'secret')) return card;
     const title = text(card.title);
     const trade = TITLE_SECRETS[/** @type {keyof typeof TITLE_SECRETS} */ (title)] || [];
@@ -326,7 +327,7 @@ function secretsThatFit(s, cards, f, facts) {
       if (own && !held.has(own)) { held.add(own); return { ...card, secret: { ...card.secret, what: own } }; }
     }
     const said = tradeAt >= 0 ? trade[tradeAt].secret : what;
-    if (!TRADE_NEWS.test(what) && !refusedByTown && secretFits(said, card, f)) return said === what ? card : { ...card, secret: { ...card.secret, what: said, stakes: trade[tradeAt].stakes } };
+    if (!TRADE_NEWS.test(what) && !refusedByTown && secretFits(said, card, f)) return said === what ? card : boundReflexives({ ...card, secret: { ...card.secret, what: said, stakes: trade[tradeAt].stakes } });
     const home = SECRET_LISTS.find((rows) => rows.some((/** @type {any} */ r) => r.secret === what || (TRADE_NEWS.test(what) && /^Sold commercial information/.test(r.secret))));
     if (!home && tradeAt < 0) return card;
     const at = home ? home.findIndex((/** @type {any} */ r) => r.secret === what || /^Sold commercial information/.test(r.secret)) : -1;
@@ -342,7 +343,7 @@ function secretsThatFit(s, cards, f, facts) {
       && (!row.direction || row.needs) && !row.twinOf && filterDeclared([row], { facts: facts(), ctx: { npc: cards.indexOf(card) }, poolId: 'linesThatFit:secrets', surface: 'npcs', drawKind: 'A' }).length === 1);
     if (!next) return card;
     held.add(next.secret);
-    return { ...card, secret: { ...card.secret, what: next.secret, stakes: next.stakes } };
+    return boundReflexives({ ...card, secret: { ...card.secret, what: next.secret, stakes: next.stakes } });
   });
 }
 
@@ -362,14 +363,14 @@ function looksThatFit(card, features) {
 function wordsSaidAnew(card, f) {
   /** @type {Rec} */ let out = card;
   for (const end of ['short', 'long']) {
-    const was = text(card.goal?.[end]);
+    const was = heldCardLine(text(card.goal?.[end]));
     const named = LINES_SAID_BEFORE.wantsOfSomebody.find(([before, after]) => was.startsWith(before) && was.endsWith(after));
     const said = named ? `${named[2]}${was.slice(named[0].length, -named[1].length)}${named[3]}` : LINES_SAID_BEFORE.wants[was];
     if (said) out = { ...out, goal: { ...out.goal, [end]: said } };
   }
-  const deals = LINES_SAID_BEFORE.dealings[text(card.presentation?.behaviour)];
+  const deals = LINES_SAID_BEFORE.dealings[heldCardLine(text(card.presentation?.behaviour))];
   if (deals) out = { ...out, presentation: { ...out.presentation, behaviour: deals } };
-  const look = LINES_SAID_BEFORE.looks[text(card.presentation?.impression)];
+  const look = LINES_SAID_BEFORE.looks[heldCardLine(text(card.presentation?.impression))];
   if (look) out = { ...out, presentation: { ...out.presentation, impression: look } };
   if (!f.guildStands) {
     for (const key of ['structuralPosition', 'activeConstraint']) {
@@ -377,7 +378,7 @@ function wordsSaidAnew(card, f) {
       if (said && !isEdited(/** @type {never} */ (card), key)) out = { ...out, [key]: said };
     }
   }
-  return out;
+  return out === card ? card : boundReflexives(out);
 }
 
 // ── THE DOOR ─────────────────────────────────────────────────────────────────────────────────────────────────────────

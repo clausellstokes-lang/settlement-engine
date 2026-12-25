@@ -116,6 +116,16 @@ describe('a person\'s own lines fit them', () => {
     expect(one({ ...cobbler, secret: { what: 'Sold commercial information that Religion considers confidential to a foreign merchant house, to cover an interest payment', stakes: 'x' } }).secret.what)
       .toBe('Sold commercial information that the Artisans consider confidential to a foreign merchant house, to cover an interest payment');
   });
+  test('a secret a final card says of "herself" is read as its list has it', () => {
+    const newcomer = (own) => ({ what: `Is ${own} a newcomer, arrived a decade ago under a false history that the current upheaval is threatening to expose`, stakes: 'x' });
+    const young = { physical: { age: 'early twenties', feature: 'bitten fingernails' } };
+    for (const own of ['themselves', 'herself']) {
+      const said = one({ ...young, secret: newcomer(own) }).secret.what;
+      expect(said).toMatch(/^[A-Z]/);
+      expect(said).not.toMatch(/a newcomer/); // anchored: the same card, ten years older, keeps it on the next line
+      expect(one({ secret: newcomer(own) }).secret.what).toBe(newcomer(own).what);
+    }
+  });
   test('looks, and the guild where none stands', () => {
     expect(one({ physical: { age: 'early sixties', feature: 'a full beard, very neatly trimmed' } }).physical.feature).not.toMatch(/beard/); // anchored: it holds another feature
     expect(one({ physical: { age: 'early sixties', feature: 'a full beard, very neatly trimmed' } }).physical.feature).toBeTruthy();
