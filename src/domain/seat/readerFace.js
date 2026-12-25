@@ -673,7 +673,7 @@ const tradeTie = (t, rulerId) => isRec(t) && (t.from === rulerId || t.to === rul
 function leadLeaves(s, ruler) {
   const lead = s.prominentRelationship;
   const id = ruler ? str(ruler.id) : '';
-  return !!id && isRec(lead) && !!str(lead.npc1) && listOf(s.relationships).some((t) => tradeTie(t, id)
+  return !!id && isRec(lead) && !!str(lead.npc1) && listOf(s.relationships).some((t) => isRec(t) && tradeTie(t, id)
     && str(t.npc1Name) === str(lead.npc1) && str(t.npc2Name) === str(lead.npc2) && str(t.typeName) === str(lead.type));
 }
 
