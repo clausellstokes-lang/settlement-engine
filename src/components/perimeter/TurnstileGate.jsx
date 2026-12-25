@@ -11,6 +11,7 @@
  * service that gets the token is what checks it. docs/PERIMETER_RUNBOOK.md.
  */
 import { useEffect, useRef, useState } from 'react';
+import { nightStands } from '../../lib/look.js';
 
 const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 /** How long the check may take to answer before the form says that it is blocked. */
@@ -85,6 +86,7 @@ export default function TurnstileGate({ action, onState, resetRef, onGone, attem
         sitekey: import.meta.env.VITE_TURNSTILE_SITE_KEY,
         action,
         appearance: 'interaction-only',
+        theme: nightStands() ? 'dark' : 'light', // the page's own look, not the device's: they can differ
         size: width < WIDGET_WIDTH ? 'compact' : 'normal',
         'refresh-expired': 'auto',
         callback: (token) => { stopClock(); say('ready', token); },

@@ -37,7 +37,7 @@
    scenes were dropped for the film read-through, so this is now a flat translucent tone
    applied to 01/02/03/04/06 alike.) */
 .sf-landing-scene-cream {
-  background-color: rgba(251, 245, 230, 0.9);
+  background-color: color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 90%, transparent);
 }
 
 /* Closer 06 · Set out — dark scrim over the create scene, attachment scroll. */
@@ -106,16 +106,16 @@
    the page (card copy is dense) and lifts on the active card to reveal more
    of the scene. */
 .mode-card-bg {
-  background-color: #FFFBF5;
+  background-color: var(--flat-card, #FFFBF5);
   background-image:
-    linear-gradient(rgba(247, 240, 228, 0.65), rgba(247, 240, 228, 0.72)),
+    linear-gradient(color-mix(in srgb, var(--flat-card-warm, #F7F0E4) 65%, transparent), color-mix(in srgb, var(--flat-card-warm, #F7F0E4) 72%, transparent)),
     var(--card-bg, none);
   background-size: cover;
   background-position: center;
 }
 .mode-card-bg.is-active {
   background-image:
-    linear-gradient(rgba(247, 240, 228, 0.43), rgba(247, 240, 228, 0.50)),
+    linear-gradient(color-mix(in srgb, var(--flat-card-warm, #F7F0E4) 43%, transparent), color-mix(in srgb, var(--flat-card-warm, #F7F0E4) 50%, transparent)),
     var(--card-bg, none);
 }
 
@@ -124,8 +124,8 @@
    have a paper surface instead of relying on whatever part of the image
    happens to sit behind it. */
 .sf-readable-surface {
-  background: rgba(255, 251, 245, 0.96);
-  border: 1px solid rgba(216, 192, 144, 0.78);
+  background: color-mix(in srgb, var(--flat-card, #FFFBF5) 96%, transparent);
+  border: 1px solid color-mix(in srgb, var(--flat-border-warm, #D8C090) 78%, transparent);
   border-radius: 8px;
   box-shadow: 0 2px 10px rgba(27, 20, 8, 0.08);
 }
@@ -134,8 +134,8 @@
   display: inline-block;
   max-width: min(100%, 760px);
   padding: 6px 12px;
-  background: rgba(255, 251, 245, 0.92);
-  border: 1px solid rgba(216, 192, 144, 0.72);
+  background: color-mix(in srgb, var(--flat-card, #FFFBF5) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--flat-border-warm, #D8C090) 72%, transparent);
   border-radius: 8px;
   box-shadow: 0 1px 6px rgba(27, 20, 8, 0.06);
 }
@@ -323,7 +323,7 @@
    own, as a chosen button has it (lib/blotDeal.js), so no side of it is cut straight; a plain bar where masks are not to be had;
    the name in Lora in the lighter gold; the tabs' chosen one a three-sided box standing on the row's rule, as a settlement's page
    draws its main row. */
-.sf-home-mini-bar { position: relative; isolation: isolate; padding: 14px 18px; margin-bottom: 28px; background: var(--oc-ink-deepest); }
+.sf-home-mini-bar { position: relative; isolation: isolate; padding: 14px 18px; margin-bottom: 28px; background: var(--stay-dark); }
 @supports ((mask-image: none) or (-webkit-mask-image: none)) {
   @media not (forced-colors: active) {
     .sf-home-mini-bar { background: none; }
@@ -333,14 +333,14 @@
       inset: -10px -17px;
       z-index: -1;
       pointer-events: none;
-      background: var(--oc-ink-deepest);
+      background: var(--stay-dark);
       -webkit-mask: var(--blot-own-calm) 0 0 / 100% 100% no-repeat;
               mask: var(--blot-own-calm) 0 0 / 100% 100% no-repeat;
     }
   }
 }
 .sf-home-mini-name { font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--oc-field-entry); }
-.sf-home-mini-tabs { display: flex; gap: 0 4px; border-bottom: 1px solid var(--oc-ink-strong); }
+.sf-home-mini-tabs { display: flex; gap: 0 4px; border-bottom: 1px solid var(--oc-rule, var(--oc-ink-strong)); }
 .sf-home-mini-tabs > span {
   margin-bottom: -1px;
   padding: 8px 12px;
@@ -353,7 +353,7 @@
   text-transform: uppercase;
   color: var(--oc-ink-secondary);
 }
-.sf-home-mini-tabs > span.is-on { color: var(--oc-ink-deepest); border-color: var(--oc-ink-strong); background: var(--sem-page-bg); }
+.sf-home-mini-tabs > span.is-on { color: var(--oc-ink-deepest); border-color: var(--oc-rule, var(--oc-ink-strong)); background: var(--sem-page-bg); }
 /* (h1)(e) THE VOICE: the two texts side by side on the paper, a hairline between them; one under the other, the hairline between
    them, where the sheet is too narrow for two. */
 .sf-home-sheet { container-type: inline-size; }
@@ -424,7 +424,7 @@
 .page-wash[data-wash="home"] .sf-landing-scene-cream::before {
   top: calc(0px - var(--fog-bank) - var(--fog-slack));
   bottom: calc(0px - var(--fog-bank));
-  background-color: rgba(251, 245, 230, 0.9);
+  background-color: color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 90%, transparent);
   -webkit-mask-image: var(--fog-head), linear-gradient(#000, #000), var(--fog-foot);
           mask-image: var(--fog-head), linear-gradient(#000, #000), var(--fog-foot);
   -webkit-mask-size: 100% var(--fog-bank), 100% calc(100% - 2 * var(--fog-bank) - var(--sf-tail, 84px) + var(--fog-slack) + 2px), 100% calc(var(--fog-bank) + var(--sf-tail, 84px) - var(--fog-slack));
@@ -436,7 +436,7 @@
 .page-wash[data-wash="home"] .sf-landing-scene-cream::after {
   top: calc(0px - var(--fog-wisp));
   bottom: calc(0px - var(--fog-wisp));
-  background-color: rgba(251, 245, 230, 0.6);
+  background-color: color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 60%, transparent);
   -webkit-mask-image: var(--fog-head-wisp), var(--fog-foot-wisp);
           mask-image: var(--fog-head-wisp), var(--fog-foot-wisp);
   -webkit-mask-size: 100% var(--fog-wisp);
@@ -563,7 +563,7 @@
     var(--sem-page-bg);
 }
 @media print {
-  .page-wash[data-wash="home"] .sf-landing-scene-cream { background-color: rgba(251, 245, 230, 0.9); }
+  .page-wash[data-wash="home"] .sf-landing-scene-cream { background-color: color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 90%, transparent); }
   .page-wash[data-wash="home"] .sf-landing-scene-cream::before,
   .page-wash[data-wash="home"] .sf-landing-scene-cream::after,
   .page-wash[data-wash="home"] .sf-landing-scene-dark::before,

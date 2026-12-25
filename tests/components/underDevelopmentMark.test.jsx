@@ -26,10 +26,11 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 import { GOLD_B, GOLD_TXT_PAINTED } from '../../src/components/theme.js';
 import { color } from '../../src/design/tokens.js';
 import { t } from '../../src/copy/index.js';
+import { dayOf } from '../helpers/dayColour.js';
 
 /** A hex token as jsdom reports a computed colour. */
 function rgb(hex) {
-  const n = parseInt(hex.slice(1), 16);
+  const n = parseInt(dayOf(hex).slice(1), 16);
   return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
 }
 
@@ -53,7 +54,7 @@ describe('the mark, door closed', () => {
     expect(mark.style.fontSize).toBe('inherit');
     expect(mark.style.fontFamily).toBe('inherit');
     expect(mark.style.textTransform).toBe('none');
-    expect(GOLD_TXT_PAINTED).toBe(color['gold-900']);
+    expect(dayOf(GOLD_TXT_PAINTED)).toBe(color['gold-900']);
     expect(mark.style.color).toBe(rgb(GOLD_TXT_PAINTED));
     expect(mark.getAttribute('aria-hidden')).toBeNull();
     expect(mark.querySelector('a,button,svg,img,[title]')).toBeNull();
@@ -62,7 +63,7 @@ describe('the mark, door closed', () => {
 
   test('dark ground: gold-400', () => {
     const { mark } = markIn(<UnderDevelopmentMark doors={DOOR.REALM} ground="dark" />);
-    expect(GOLD_B).toBe(color['gold-400']);
+    expect(dayOf(GOLD_B)).toBe(color['gold-400']);
     expect(mark.style.color).toBe(rgb(GOLD_B));
   });
 

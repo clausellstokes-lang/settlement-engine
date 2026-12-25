@@ -61,7 +61,8 @@ describe('(ii) the whole-site screen', () => {
     const reload = vi.fn();
     const { container } = render(<PageFailed ground reload={reload} />);
     const root = container.querySelector('.root-error-boundary');
-    expect(root.style.background).toContain('--sem-page-bg');
+    expect(root.style.background).toBe('rgb(251, 245, 230)'); // the page's ground by day; its name, which the night sets, is read in the source on the next line
+    expect(readFileSync(resolve(process.cwd(), 'src/components/PageFailed.jsx'), 'utf8')).toContain("background: 'var(--sem-page-bg, #FBF5E6)'");
     expect(root.querySelector('h1').textContent).toBe(PAGE_FAILED_COPY.heading);
     // anchored: the heading is asserted in this same root on the line above
     expect(root.textContent).not.toContain('Reload the page'); // no second line; the heading above is the control

@@ -38,6 +38,7 @@ export function organicCssVars() {
   for (const [k, v] of Object.entries(INK)) vars[`--oc-ink-${k}`] = v;
   for (const [k, v] of Object.entries(FIELD_INK)) vars[`--oc-field-${k}`] = v;
   vars['--oc-rubric'] = RUBRIC.rubric;
+  vars['--oc-red'] = RUBRIC.rubric; // red words that warn or refuse: by day the rubric itself, by night a red beside its amber (styles/night.css)
   vars['--oc-entry'] = RUBRIC.entry;
   vars['--oc-field-rubric'] = FIELD_RUBRIC.rubric;
   vars['--oc-field-entry'] = FIELD_RUBRIC.entry;

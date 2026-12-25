@@ -174,7 +174,7 @@ describe('several chosen', () => {
     expectAbsentWithAnchor(c.textContent, MAY, 'What changes');
     await say(c, red, true);
     expect(column(c).split(MAY)).toHaveLength(2);
-    expect(entry(c, red).style.color, 'on the blot its words take the paper\'s colour').not.toBe('var(--_rubric)');
+    expect(entry(c, red).style.color, 'on the blot its words take the paper\'s colour').not.toBe('var(--_red)');
     const side = (words) => fireEvent.click([...c.querySelectorAll('.tp-sizes button')].find((x) => x.textContent === words));
     side('Imports');
     expect(entry(c, red)).toBeUndefined();

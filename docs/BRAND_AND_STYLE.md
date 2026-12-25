@@ -165,7 +165,8 @@ Wax seals a finished settlement. Nothing pretends to be glass, plastic or light.
 
 ## 3 Colours
 
-There is one theme, on light paper. There is no dark theme. The tokens are in `src/design/tokens.js` (`--color-*`,
+The site has two looks, light and dark, and one set of names for both. The tables of this chapter give the light look. "The
+dark look", further down, says what the names stand for by night. The tokens are in `src/design/tokens.js` (`--color-*`,
 `--sem-*`), the inks in `src/design/organic/ink.js` and the button inks in `src/design/organic/instruments.js`. The
 last two are written out to `src/styles/organicVars.css` and `src/styles/blot-inks.css` by
 `scripts/gen-organic-vars.mjs`.
@@ -394,6 +395,99 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 | `--oc-field-faint` | `--oc-field-ground` | 5.19 | all words |
 | `--color-gold-500` | `--color-ink-900` | 7.61 | all words |
 | `--color-parchment-100` | `--color-ink-900` | 15.23 | all words |
+
+### The dark look
+
+The dark look is the same book read by candlelight. The paper turns dark, the letters take the tone the paper had, gold stays
+gold and red ink gets lighter. No size, no space, no word and no picture changes.
+
+**Who chooses.** The reader does, on the account page under Preferences: "Light", "Dark" or "Automatic". Everyone starts on
+Automatic: dark from 8 pm to 7 am, by the clock of the reader's own device, so by the hour of the place they are in. The choice
+is kept on the device and sent nowhere. `public/look.js` sets the look before the first line is drawn, so no page opens in one
+look and turns into the other. Where the hour strikes while somebody reads, the page stands as it is. It turns when they open
+another page or come back to this one.
+
+**What stays as it is by day**
+
+- A painting. Only the veil over it takes the tone of the paper.
+- What is dark or brass by day already: the arrow at the head, the dark bar over a settlement, the foot of the page, a gold blot.
+- The marks.
+- Whatever leaves the screen: a printed page, a PDF, a mail, the card of a shared link.
+
+**What is chosen.** On dark paper a black blot cannot be seen. By night it has the tone the paper has by day, with dark
+letters, and thins to grey under the mouse as the black one does. Every other blot keeps its meaning: gold is the main action,
+brown another, red a loss, grey what the settlement had. What can be chosen and is not keeps its faint outline. By night it is a
+shade lighter than the paper, by day a shade darker, and in both looks nobody sees it who does not look for it.
+
+**How it is built.** Every colour has a name, and `src/styles/night.css` gives the names their values by night. By day that
+file says nothing.
+
+- A part never writes a colour of its own. It takes a name of this chapter, or one of `src/components/theme.js`, and is right
+  in both looks without another line.
+- A tone that lets the ground through is made with `seenThrough` in `src/design/tokens.js`. Two more figures behind a name do
+  not work.
+- A colour that must be the same by day and by night comes from `STAYS` in `src/components/theme.js`.
+- A new colour gets its value by night in the same commit. `tests/design/nightLook.test.js` fails without it.
+- Nothing asks the device by itself. The look stands on the root of the page as `data-night`, and there alone.
+- No part has a rule of its own for the night. Where one seems to be needed, the part uses the wrong name.
+
+| Name in the code | By night | What it is |
+|---|---|---|
+| `--sem-page-bg` | `#2A2217` | The paper of every page. |
+| `--parchment-step-card` | `#352C1D` | The second step: a card on the paper. |
+| `--sem-card-hover` | `#352C1D` | The same tone, for a row under the mouse. |
+| `--parchment-step-nested` | `#453A27` | The third step. |
+| `--oc-ink-deepest` | `#ECE0C6` | Headings and names. |
+| `--oc-ink-strong` | `#E2D4B6` | Field labels, row heads, what you typed. |
+| `--oc-ink-body` | `#D8C8A8` | Running text. |
+| `--oc-ink-secondary` | `#C0AE8A` | Column heads, dates, notes. The palest ink for words. |
+| `--oc-ink-hairline` | `#5A4E38` | Thin lines. Never words. |
+| `--oc-rule` | `#907E56` | A line that holds two things apart. |
+| `--oc-rubric` | `#E8A860` | Labels of a fact, group heads, "What changes". |
+| `--oc-red` | `#E8937F` | A name in red, a warning, an error. |
+| `--color-red-600` | `#E8937F` | The same red. |
+| `--color-red-100` | `#46251D` | Its ground. |
+| `--oc-entry` | `#D9B566` | Gold ink for words. |
+| `--color-gold-900` | `#D9B566` | The same gold, for "Under development". |
+| `--sf-focus` | `#D9B566` | The ring. |
+| `--oc-btn-blotsepia` | `#5F4A32` | A brown blot. |
+| `--oc-btn-blotsepiaink` | `#F0E4CA` | Words on it. |
+| `--oc-btn-blotchosen` | `#E2D4B6` | What is chosen. What the mouse is on. |
+| `--oc-btn-blotchosenink` | `#1B1408` | Words on it. |
+| `--oc-btn-blotgrey` | `#A89C84` | What the settlement had. |
+| `--oc-btn-blotgreyink` | `#1B1408` | Words on it. |
+| `--oc-btn-blotwash` | `#3D3322` | Thin ink: cannot be pressed now. |
+| `--oc-btn-blotwashink` | `#C0AE8A` | Words on it. |
+| `--oc-btn-blotred` | `#9A3A33` | A red blot. |
+| `--color-green-600` | `#9CC088` | Something went well. |
+| `--color-amber-700` | `#E8A860` | Take care, in words. |
+| `--color-slate-700` | `#B4C5D4` | Words of a passage written by AI. |
+| `--color-slate-100` | `#31373C` | Its ground. |
+| `--sem-info` | `#A9B8E8` | A notice that only tells. |
+
+| Text | On | By night | Good for |
+|---|---|---|---|
+| `--oc-ink-deepest` | `--sem-page-bg` | 11.97 | all words |
+| `--oc-ink-strong` | `--sem-page-bg` | 10.69 | all words |
+| `--oc-ink-body` | `--sem-page-bg` | 9.51 | all words |
+| `--oc-ink-secondary` | `--sem-page-bg` | 7.21 | all words |
+| `--oc-rubric` | `--sem-page-bg` | 7.61 | all words |
+| `--oc-red` | `--sem-page-bg` | 6.65 | all words |
+| `--oc-entry` | `--sem-page-bg` | 8.02 | all words |
+| `--color-green-600` | `--sem-page-bg` | 7.69 | all words |
+| `--color-amber-700` | `--sem-page-bg` | 7.61 | all words |
+| `--color-slate-700` | `--sem-page-bg` | 8.86 | all words |
+| `--sem-info` | `--sem-page-bg` | 7.99 | all words |
+| `--oc-ink-body` | `--parchment-step-card` | 8.33 | all words |
+| `--oc-ink-secondary` | `--parchment-step-card` | 6.31 | all words |
+| `--oc-red` | `--parchment-step-card` | 5.82 | all words |
+| `--oc-rule` | `--sem-page-bg` | 3.95 | the line |
+| `--sf-focus` | `--sem-page-bg` | 8.02 | the ring |
+| `--oc-ink-hairline` | `--sem-page-bg` | 1.92 | decoration only |
+| `--oc-btn-blotsepiaink` | `--oc-btn-blotsepia` | 6.62 | all words |
+| `--oc-btn-blotchosenink` | `--oc-btn-blotchosen` | 12.45 | all words |
+| `--oc-btn-blotgreyink` | `--oc-btn-blotgrey` | 6.74 | all words |
+| `--oc-btn-blotwashink` | `--oc-btn-blotwash` | 5.70 | all words |
 
 ### What the colours mean
 
@@ -685,9 +779,9 @@ A line parts or carries something. It never frames a paragraph.
 | Under a table row | 1 px, hairline | `.sg .sg-table td` `border-bottom: 1px solid var(--oc-ink-hairline)` | `src/styles/siteGrammar.css` |
 | Under a field | 1 px, brown gold | `.sg.sg .sg-field select` `border: 0; border-bottom: 1px solid var(--oc-btn-border)` | `src/styles/siteGrammar.css` |
 | Round a card | 1 px, hairline | `.sg .sg-card` `border: 1px solid var(--oc-ink-hairline)` | `src/styles/siteGrammar.css` |
-| Over a section of a dossier | 1 px, strong ink | `.lk-block` `border-top: 1px solid var(--_ink-strong)` | `src/styles/organicDevices.css` |
-| Under a dossier's head | 3 px, double | `.lk-head` `border-bottom: 3px double var(--_ink-strong)` | `src/styles/organicDevices.css` |
-| Over a sum | 3 px, double | `.lk-account__fig--total` `border-top: 3px double var(--_ink-strong)` | `src/styles/organicDevices.css` |
+| Over a section of a dossier | 1 px, strong ink | `.lk-block` `border-top: 1px solid var(--_rule)` | `src/styles/organicDevices.css` |
+| Under a dossier's head | 3 px, double | `.lk-head` `border-bottom: 3px double var(--_rule)` | `src/styles/organicDevices.css` |
+| Over a sum | 3 px, double | `.lk-account__fig--total` `border-top: 3px double var(--_rule)` | `src/styles/organicDevices.css` |
 | Over a crisis | 2 px, red ink | `.lk-entry--crisis` `border-top: 2px solid var(--_rubric)` | `src/styles/organicDevices.css` |
 | Left of an entry that belongs to a group | 3 px | `.lk-entry--striped` `border-left: 3px solid var(--lk-stripe)` | `src/styles/organicDevices.css` |
 | Round what the keyboard is on | 3 px, 2 px away | `outline: 3px solid var(--sf-focus)` `--sf-focus-ring-offset: 2px` | `src/styles/a11y.css` |
@@ -828,8 +922,8 @@ beside the words. What the words are stands in section 17.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Darker under the mouse | 8 % | `color-mix(in srgb, var(--blot-ink), var(--oc-ink-deepest) 8%)` | `src/styles/blot.css` |
-| Darker while its question is open | 32 % | `color-mix(in srgb, var(--blot-ink), var(--oc-ink-deepest) 32%)` | `src/styles/blot.css` |
+| Darker under the mouse | 8 % | `color-mix(in srgb, var(--blot-ink), var(--stay-dark) 8%)` | `src/styles/blot.css` |
+| Darker while its question is open | 32 % | `color-mix(in srgb, var(--blot-ink), var(--stay-dark) 32%)` | `src/styles/blot.css` |
 | A blot under a button, past its box | 17 px at the sides, 10 px above and below | `--blot-calm-rx: 17px` `--blot-calm-ry: 10px` | `src/styles/blot/blot-outlines.css` |
 | The same beside another, and on a phone | 8 px and 9 px | `--blot-tight-rx: 8px` `--blot-tight-ry: 9px` | `src/styles/blot/blot-outlines.css` |
 
@@ -846,7 +940,8 @@ other never look stamped. A button keeps its outline.
 
 ### Black and grey
 
-1. **Black is chosen.** In a set where one thing holds, one is black. Where several may hold, each is.
+1. **Black is chosen.** In a set where one thing holds, one is black. Where several may hold, each is. (In the dark look
+   the black has the tone of the paper: section 3.)
 2. **Black under the mouse** says "this can be pressed". On a touch screen it does not appear, since it would stay after the
    tap and look chosen.
 3. **While the mouse is on another choice of the set, the chosen one turns grey.** So there is one black at a time. When
@@ -874,7 +969,7 @@ for more contrast, and it is not printed.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| At rest in a text | Body ink, underlined 1 px, 0.15 em below | `.sg a:not(.sg-btn)` `color: var(--oc-ink-body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em` | `src/styles/siteGrammar.css` |
+| At rest in a text | Body ink, underlined 1 px, 0.15 em below | `.sg a:not(.sg-btn, .sf-btn)` `color: var(--oc-ink-body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em` | `src/styles/siteGrammar.css` |
 | Under the mouse | Full ink, 0.025 em bolder, 120 ms | `-webkit-text-stroke: 0.025em var(--sf-link-ink)` `transition: color 120ms ease-out` | `src/styles/a11y.css` |
 
 A link in a sentence is always underlined, and so is a name that opens something: a settlement in the Library, a chapter of the
@@ -972,7 +1067,7 @@ gaps under it shrink with the window's height, and the words keep clear of the l
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Cream over the film | 0.9 of the paper's colour | `.sf-landing-scene-cream` `background-color: rgba(251, 245, 230, 0.9)` | `src/styles/siteLate.css` |
+| Cream over the film | 90 % of the paper's colour | `.sf-landing-scene-cream` `background-color: color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 90%, transparent)` | `src/styles/siteLate.css` |
 | Room inside a paper | 32 px above and below, 36 px at the sides | `.sf-home-sheet` `padding: 32px 36px` | `src/styles/siteLate.css` |
 | The line to the next paper | 16 px, 700, 40 px under the text | `.sf-landing-cue` `font-size: 16px; font-weight: 700; margin: 40px auto 0` | `src/styles/siteLate.css` |
 | Its arrow | 20 px, a line 2 px thick | `width="20" height="20"` `strokeWidth="2"` | `src/components/home/ScrollCue.jsx` |
@@ -1344,12 +1439,12 @@ the page's last line, above the bar at the foot of the window.
 | What | Value | Rule | File |
 |---|---|---|---|
 | Height of the torn edge | 34 px | `.page-strip` `--wash-strip-dt: 34px` | `src/styles/footerStripMask.css` |
-| The band's ink | The dark bar's, a shade lighter to the right | `linear-gradient(to right, ${INK}, ${INK_DEEP})` | `src/App.jsx` |
+| The band's ink | The dark bar's, a shade lighter to the right | `linear-gradient(to right, ${STAYS.INK}, ${STAYS.INK_DEEP})` | `src/App.jsx` |
 | Room for the phone's bar under it | 88 px | `${SP.lg}px ${SP.xl}px 88px` | `src/App.jsx` |
 
 ### A page on paper
 
-Printed from the browser, a page keeps its words and tables and loses the painting, the veil, the edge of the paper, the
+Paper is light, whatever look the site stands in. Printed from the browser, a page keeps its words and tables and loses the painting, the veil, the edge of the paper, the
 faint outlines and the bookmark. The arrow, the search, the tabs and the marks for editing still print, which they should
 not. The good way to print a settlement is its PDF, in section 9.
 
@@ -1359,7 +1454,8 @@ not. The good way to print a settlement is its PDF, in section 9.
 site. Their few colours and the two fonts are written into them by hand: paper, inks, hairline and ring as in this guide.
 They hold one short text each, so they have a narrow paper and sizes that do not grow: the only two pages that stand outside
 the law of space. There is no arrow, no painting and no blot; a button there is a plain gold box. If a colour moves here,
-move it there too.
+move it there too. They have a dark look of their own, written in by hand as well: the first follows the device's own
+setting, since it loads no script and cannot ask the clock, the second is set by `public/look.js` like the site.
 
 | What | Value | Rule | File |
 |---|---|---|---|

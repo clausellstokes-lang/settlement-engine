@@ -145,6 +145,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import App from '../../src/App.jsx';
 import { navigate } from '../../src/hooks/useRoute.js';
+import { dayOf } from '../helpers/dayColour.js';
 
 const ROOT = process.cwd();
 const WIDTH = 1440;
@@ -355,7 +356,7 @@ describe('(e) the two-tone ring, and the hover glow', () => {
     const all = controls(container);
     expect(all.length, 'home, six words and the plate').toBe(8);
     for (const b of all) {
-      expect(b.style.getPropertyValue('--sf-focus')).toBe(INK);
+      expect(b.style.getPropertyValue('--sf-focus')).toBe(dayOf(INK)); // the value itself, no name: the wood under it is the same by night
       expect(b.style.getPropertyValue('--sf-btn-hover-bg')).toBe('transparent');
       expect(b.style.outline).toBeFalsy();
       expect(b.style.borderRadius).toBe('0px');
@@ -390,7 +391,7 @@ describe('(e) the two-tone ring, and the hover glow', () => {
     expect(plate.querySelector('[data-sf-arrow-glow]')).not.toBeNull();
     // The glow is a radial light through the house color-mix idiom (jsdom drops gradients, so
     // the spelling is read from the export the control spends).
-    expect(ARROW_GLOW).toBe(`radial-gradient(closest-side, color-mix(in srgb, ${PARCH_100} 34%, transparent), transparent)`);
+    expect(ARROW_GLOW).toBe(`radial-gradient(closest-side, color-mix(in srgb, ${dayOf(PARCH_100)} 34%, transparent), transparent)`);
     expect(renderToStaticMarkup(<span style={{ background: ARROW_GLOW }} />)).toContain('radial-gradient(closest-side');
   });
 
@@ -673,6 +674,6 @@ describe('(i) the first frame', () => {
 
 /** '#rrggbb' to the rgb() spelling jsdom normalises colours to. */
 function hexToRgb(hex) {
-  const n = parseInt(hex.slice(1), 16);
+  const n = parseInt(dayOf(hex).slice(1), 16);
   return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
 }

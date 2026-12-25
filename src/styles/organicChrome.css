@@ -26,7 +26,7 @@
    one. The glass stands over the field's own room at its left, so that one line runs beneath both and a press on it writes in the
    field. No box; its height is what it was. */
 .lk-chrome-search .lk-search {
-  flex: 1 1 auto; min-width: 0; padding-left: 1.75rem; border-bottom-color: var(--_ink-body);
+  flex: 1 1 auto; min-width: 0; padding-left: 1.75rem; border-bottom-color: var(--oc-rule, var(--_ink-body));
   font-family: var(--_sans); font-style: normal; line-height: 1.25; color: var(--_ink-strong);
 }
 .lk-chrome-search .lk-search::placeholder { color: var(--_ink-body); }

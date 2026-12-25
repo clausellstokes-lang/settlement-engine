@@ -32,8 +32,8 @@ import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, authReturnRefusal, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
-  GOLD, INK, INK_DEEP, PARCH_100, BODY, sans, SP, FS, CHROME, FOOTER_TUCKED_BOTTOM,
-  ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR,
+  BODY, sans, SP, FS, CHROME, FOOTER_TUCKED_BOTTOM,
+  ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, STAYS,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
 import { edgeStyle } from './lib/edgeTurn.js';
@@ -718,7 +718,7 @@ export default function App() {
         {narrow && (
           <nav aria-label="Primary" {...{ [BOTTOM_NAV_ATTR]: '' }} style={{
             position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 100,
-            background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
+            background: `linear-gradient(to right, ${STAYS.INK}, ${STAYS.INK_DEEP})`,
             borderTop: BAR_RULE,
             display: 'flex',
             boxShadow: '0 -4px 20px rgba(0,0,0,0.4)',
@@ -767,7 +767,7 @@ export default function App() {
                     borderBottom: 'none',
                     borderLeft: opensReference ? BAR_RULE : 'none',
                     cursor: 'pointer',
-                    color: active ? GOLD : PARCH_100,
+                    color: active ? STAYS.GOLD : STAYS.PARCH_100,
                     // ⭐ THE CHROME FLOOR REACHES THE PRIMARY NAV (ODQ §934.22 item 2).
                     // Below 1024px the painted words leave the header and THIS bar is the
                     // whole of the primary nav — and it drew its destinations at 10px, the
@@ -904,7 +904,7 @@ export default function App() {
         <footer ref={footerRef} className={pageBg.ground === 'wash' ? undefined : 'page-strip'} style={{
           // THE STRIP'S HEAD FADES on a page that stands on the picture (DOSSIER GROUND 5; styles/siteWash.css): the
           // sheet draws this ground upward past the strip, dissolving, and over the line across its head.
-          '--dark-strip-ground': `linear-gradient(to right, ${INK}, ${INK_DEEP})`, background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
+          '--dark-strip-ground': `linear-gradient(to right, ${STAYS.INK}, ${STAYS.INK_DEEP})`, background: `linear-gradient(to right, ${STAYS.INK}, ${STAYS.INK_DEEP})`,
           borderTop: '1px solid rgba(160,118,42,0.25)',
           padding: isMobile ? `${SP.lg}px ${SP.xl}px 88px` : `${SP.lg}px ${SP.xxl}px`, position: narrow ? 'relative' : 'sticky', bottom: FOOTER_TUCKED_BOTTOM, zIndex: narrow ? 2 : 50,
         }}>

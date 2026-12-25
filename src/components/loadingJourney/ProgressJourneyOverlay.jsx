@@ -44,7 +44,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { INK_DEEP } from '../theme.js';
+import { STAYS } from '../theme.js';
 import { JOURNEY_VIDEO_SRC } from './journeyProgress.js';
 import { useJourneyVideoAsset, probeJourneyVideo } from './useJourneyVideoAsset.js';
 import { computeChaseStep, CHASE } from './progressChase.js';
@@ -205,7 +205,7 @@ export default function ProgressJourneyOverlay({
         inset: 0,
         overflow: 'hidden',
         pointerEvents: 'none',
-        background: INK_DEEP,
+        background: STAYS.INK_DEEP,
         zIndex,
         opacity: phase === 'fading' ? 0 : 1,
         transition: `opacity ${FADE_MS}ms ease-out`,

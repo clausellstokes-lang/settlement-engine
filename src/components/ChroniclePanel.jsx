@@ -17,7 +17,7 @@
  */
 
 import { useState } from 'react';
-import { FS, swatch, SECOND } from './theme.js';
+import { FS, swatch, SECOND, seenThrough } from './theme.js';
 import { INK as OINK } from '../design/organic/ink.js';
 import { BookOpen, History, RotateCcw, Sparkles, Zap, X } from 'lucide-react';
 import Button from './primitives/Button.jsx';
@@ -109,8 +109,8 @@ function Chip({ color, Icon, children, filled = false, title }) {
       padding: '2px 8px', fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800,
       fontFamily: 'Nunito, sans-serif', letterSpacing: '0.06em', textTransform: 'uppercase',
       color: filled ? '#fff' : color,
-      background: filled ? color : `${color}18`,
-      border: `1px solid ${color}60`,
+      background: filled ? color : seenThrough(color, '18'),
+      border: `1px solid ${seenThrough(color, '60')}`,
       whiteSpace: 'nowrap',
     }}>
       {Icon && <Icon size={9} />}
@@ -198,7 +198,7 @@ function FullEntryModal({ entry, onClose }) {
         {/* Header */}
         <div style={{
           padding: '12px 18px', background: 'linear-gradient(135deg, #1b1408 0%, #2d1f0e 100%)',
-          display: 'flex', alignItems: 'center', gap: 10, borderBottom: `1px solid ${swatch['#C49A3C']}33`,
+          display: 'flex', alignItems: 'center', gap: 10, borderBottom: `1px solid ${seenThrough(swatch['#C49A3C'], '33')}`,
         }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontFamily: 'Crimson Text, Georgia, serif', fontSize: FS['18'], fontWeight: 600, color: swatch['#C49A3C'] }}>

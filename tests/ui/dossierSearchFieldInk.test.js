@@ -15,12 +15,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { INK } from '../../src/design/organic/ink.js';
 import { PARCH_100 } from '../../src/components/theme.js';
+import { dayOf } from '../helpers/dayColour.js';
 
 const SHEET = readFileSync(join(process.cwd(), 'src/styles/organicDevices.css'), 'utf8');
 const ruleOf = (selector) => (SHEET.match(new RegExp(`${selector.replace(/[.:]/g, (c) => `\\${c}`)}\\s*\\{([^}]*)\\}`)) || [])[1] || null;
 
 function channel(c) { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }
-function luminance(hex) { const n = parseInt(/^#([0-9a-f]{6})$/i.exec(hex.trim())[1], 16); return 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255); }
+function luminance(hex) { const n = parseInt(/^#([0-9a-f]{6})$/i.exec(dayOf(hex).trim())[1], 16); return 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255); }
 const ratio = (a, b) => { const [x, y] = [luminance(a), luminance(b)]; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
 describe("a settlement's search field: its temporary text in the second ink", () => {
@@ -51,7 +52,7 @@ describe("the dossier's own search line", () => {
 
   test('upright, in the site\'s sans; its waiting words, its glass and the line beneath them in one ink', () => {
     expect([field['font-style'], field['font-family']]).toEqual(['normal', 'var(--_sans)']);
-    expect([waiting.color, glass.color, field['border-bottom-color']]).toEqual(['var(--_ink-body)', 'var(--_ink-body)', 'var(--_ink-body)']);
+    expect([waiting.color, glass.color, field['border-bottom-color']]).toEqual(['var(--_ink-body)', 'var(--_ink-body)', 'var(--oc-rule, var(--_ink-body))']); // by day the one ink; by night a strong line has a tone of its own (styles/night.css)
     expect(field.color, 'what is typed stands a step darker').toBe('var(--_ink-strong)');
   });
   test('TRUTH: that ink on the darkest paper token passes 7 to 1', () => {

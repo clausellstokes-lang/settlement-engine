@@ -37,10 +37,10 @@
  */
 import { useState } from 'react';
 import Button from '../primitives/Button.jsx';
-import { INK, PARCH_100, houseBloom } from '../theme.js';
+import { houseBloom, STAYS } from '../theme.js';
 
 /** The hover glow: PARCH_100 light at the centre of the glow box, none at its edge. */
-export const ARROW_GLOW = houseBloom(PARCH_100);
+export const ARROW_GLOW = houseBloom(STAYS.PARCH_100);
 
 /** True where the primary pointer really hovers (so never after a tap on a touch screen). */
 export const hovers = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function'
@@ -99,7 +99,7 @@ export default function ArrowControl({ rect, glow, paintedH, children, style, on
         padding: 0,
         border: 0,
         borderRadius: 0,
-        '--sf-focus': INK,
+        '--sf-focus': STAYS.INK,
         '--sf-btn-hover-bg': 'transparent',
         ...style,
       }}
@@ -121,7 +121,7 @@ export default function ArrowControl({ rect, glow, paintedH, children, style, on
           data-sf-arrow-ring=""
           style={{
             position: 'absolute', left: 3, right: 3, top: 3, height: px(ringH), pointerEvents: 'none',
-            outline: `2px solid ${PARCH_100}`, outlineOffset: -2,
+            outline: `2px solid ${STAYS.PARCH_100}`, outlineOffset: -2,
           }}
         />
       )}

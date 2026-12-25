@@ -25,7 +25,7 @@ import {
 import { causalBandWord } from '../../domain/causalState.js';
 import { buildChronicleGrounding } from '../../domain/worldPulse/chronicle.js';
 import { tickCalendarDetailLabel } from '../../domain/display/humanizeEngineTokens.js';
-import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GOLD_BG, INK, MUTED, RED, SECOND, SP, sans } from '../theme.js';
+import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GOLD_BG, INK, MUTED, RED, SECOND, SP, sans, STAYS } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 
 // Advance-scaling Stage 4: interval → its real one-week tick count, so the
@@ -282,7 +282,7 @@ export default function ChronicleScrollback({ campaign, nameFor, causalByTick })
                 minWidth: 24, minHeight: undefined, padding: '2px 6px',
                 border: `1px solid ${i === safeIndex ? GOLD : BORDER2}`,
                 background: i === safeIndex ? GOLD : CARD,
-                color: i === safeIndex ? INK : SECOND,
+                color: i === safeIndex ? STAYS.INK : SECOND,
                 fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 850,
               }}
             >

@@ -38,7 +38,7 @@ import '../styles/siteLate.css'; // the lazy pages' shell rules, loaded with the
 import { lazy, Suspense, useEffect } from 'react';
 import Button from './primitives/Button.jsx';
 import ScrollCue from './home/ScrollCue.jsx';
-import { PARCH, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
+import { FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H, STAYS } from './theme.js';
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
 import { requestForgeAtOnce } from '../lib/forgeAtOnce.js';
@@ -130,7 +130,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           <NoticeHead light />
           <h1 id="sf-hero-title" style={{
             margin: isMobile ? `0 0 ${SP.xl}px` : `0 0 min(${SP.xl}px, 3vh)`, fontFamily: serif_, fontSize: isMobile ? FS['34'] : `min(${FS['58']}px, 9.5vh)`,
-            fontWeight: 600, lineHeight: 1.12, color: PARCH, textWrap: 'balance',
+            fontWeight: 600, lineHeight: 1.12, color: STAYS.PARCH, textWrap: 'balance',
             textShadow: '0 2px 12px rgba(0,0,0,0.55)',
           }}>
             {tl('hero.h1a')}

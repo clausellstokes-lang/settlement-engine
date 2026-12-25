@@ -165,7 +165,7 @@ body {
   font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
   /* Flat parchment fallback. The painting now lives per-view on the
      .page-bg wrapper (see below), set from App.jsx by the current view. */
-  background-color: #fbf5e6;
+  background-color: var(--sem-page-bg, #fbf5e6);
 }
 
 input, select, textarea {
@@ -249,9 +249,9 @@ button {
    over any painting. `is-flow` (during a generation flow) lightens the
    overlay so the chosen settlement scene reads through more strongly. */
 .page-bg {
-  background-color: #fbf5e6;
+  background-color: var(--sem-page-bg, #fbf5e6);
   background-image:
-    linear-gradient(rgba(251, 245, 230, 0.54), rgba(251, 245, 230, 0.59)),
+    linear-gradient(color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 54%, transparent), color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 59%, transparent)),
     var(--page-bg, none);
   background-size: cover;
   background-position: center top;
@@ -260,7 +260,7 @@ button {
 }
 .page-bg.is-flow {
   background-image:
-    linear-gradient(rgba(251, 245, 230, 0.49), rgba(251, 245, 230, 0.56)),
+    linear-gradient(color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 49%, transparent), color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 56%, transparent)),
     var(--page-bg, none);
 }
 
@@ -272,12 +272,12 @@ button {
    class; the profile tunes how much cream to hold based on the per-image
    art-direction (busy = strongest cream, dark = show more, calm = hold high). */
 .page-painted {
-  background-color: #fbf5e6;
+  background-color: var(--sem-page-bg, #fbf5e6);
   background-image:
     linear-gradient(to bottom,
-      rgba(251, 245, 230, 0.97) 0,
-      rgba(251, 245, 230, 0.80) 200px,
-      rgba(251, 245, 230, 0.62) 460px),
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 97%, transparent) 0,
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 80%, transparent) 200px,
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 62%, transparent) 460px),
     var(--page-bg, none);
   background-size: cover;
   background-position: center top;
@@ -287,25 +287,25 @@ button {
 .page-painted.scrim-busy {
   background-image:
     linear-gradient(to bottom,
-      rgba(251, 245, 230, 0.98) 0,
-      rgba(251, 245, 230, 0.88) 220px,
-      rgba(251, 245, 230, 0.74) 520px),
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 98%, transparent) 0,
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 88%, transparent) 220px,
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 74%, transparent) 520px),
     var(--page-bg, none);
 }
 .page-painted.scrim-dark {
   background-image:
     linear-gradient(to bottom,
-      rgba(251, 245, 230, 0.95) 0,
-      rgba(251, 245, 230, 0.72) 200px,
-      rgba(251, 245, 230, 0.52) 460px),
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 95%, transparent) 0,
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 72%, transparent) 200px,
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 52%, transparent) 460px),
     var(--page-bg, none);
 }
 .page-painted.scrim-calm {
   background-image:
     linear-gradient(to bottom,
-      rgba(251, 245, 230, 0.98) 0,
-      rgba(251, 245, 230, 0.86) 220px,
-      rgba(251, 245, 230, 0.70) 500px),
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 98%, transparent) 0,
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 86%, transparent) 220px,
+      color-mix(in srgb, var(--sem-page-bg, #fbf5e6) 70%, transparent) 500px),
     var(--page-bg, none);
 }
 
@@ -330,7 +330,7 @@ button {
 /* Scrollbar styling */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #c8b89a; border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--oc-ink-hairline, #c8b89a); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #a0762a; }
 
 /* §14 — sparkling gold shimmer for custom-content dossier rows (GOLD_TINT) */

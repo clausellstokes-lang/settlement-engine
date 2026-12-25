@@ -39,7 +39,7 @@ import { purchasesOpen } from '../lib/launchGate.js';
 import { viewToPath, SIGNIN_ADDRESS_MODE } from '../lib/routes.js';
 import { t } from '../copy/index.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { sans, FS, RED, BODY, INK, PARCH } from './theme.js';
+import { sans, FS, RED, BODY, STAYS } from './theme.js';
 import Button from './primitives/Button.jsx';
 import AvailableAtLaunchPill from './primitives/AvailableAtLaunchPill.jsx';
 import DossierLadderModal from './dossier/DossierLadderModal.jsx';
@@ -380,6 +380,6 @@ const pillStyle = (mobile) => ({
   // Its one consumer is an inline <span> carrying role="tooltip" — which a source
   // scanner cannot see from a detached factory, so it reads the box as a block card.
   // phone-floor: an inline tooltip chip, not a card; it keeps the chrome floor.
-  background: INK, color: PARCH, fontSize: chromeFontSize(FS.xs, mobile), fontFamily: sans, lineHeight: 1.4,
+  background: STAYS.INK, color: STAYS.PARCH, fontSize: chromeFontSize(FS.xs, mobile), fontFamily: sans, lineHeight: 1.4,
   pointerEvents: 'none', transition: 'opacity 0.15s ease', zIndex: 5,
 });

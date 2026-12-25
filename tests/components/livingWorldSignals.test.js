@@ -17,6 +17,7 @@ import {
   faithPip,
   aggressionChip,
 } from '../../src/components/settlements/livingWorldSignals.js';
+import { dayOf } from '../helpers/dayColour.js';
 
 // A plausibly-peaceful, deity-free town with a stable economy.
 const peacefulTown = {
@@ -137,7 +138,8 @@ describe('settlementSignals — self-gating', () => {
 
 describe('faithPip — alignment color + rank', () => {
   it('reads alignmentAxis / rankAxis (never legacy tier/alignment)', () => {
-    expect(faithPip({ config: { primaryDeitySnapshot: warlikeDeity } })).toMatchObject({
+    const pip = faithPip({ config: { primaryDeitySnapshot: warlikeDeity } });
+    expect({ ...pip, color: dayOf(pip.color) }).toMatchObject({
       name: 'Karthok', rank: 'major', color: '#8b2e2e', // the site's one red (LAST LOOKS; '#8b1a1a' before)
     });
   });

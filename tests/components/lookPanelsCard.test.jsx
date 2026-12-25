@@ -12,7 +12,7 @@ import Card from '../../src/components/primitives/Card.jsx';
 
 afterEach(cleanup);
 
-const ROOT_INK = /^var\(--oc-(ink-deepest|ink-strong|ink-body|ink-secondary|rubric|entry)\)$/;
+const ROOT_INK = /^var\(--oc-(ink-deepest|ink-strong|ink-body|ink-secondary|rubric|entry|red)\)$/;
 
 describe('the shared card is an entry in the new look', () => {
   for (const variant of ['default', 'suggestion', 'danger', 'info']) {

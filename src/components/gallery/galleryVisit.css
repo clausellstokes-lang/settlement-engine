@@ -58,7 +58,7 @@
 @media (max-width: 900px) { .gv-community .gv-cards .sg-cards { grid-template-columns: 1fr; gap: var(--space-7); } }
 .gv-community .gv-more { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 1rem; }
 /* what failed, said beside it: a plain line in the alert lines' house ink (makerSharing.css :: .ms-error) */
-.gv-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-rubric); }
+.gv-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-red); }
 .gv-told { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-body, #4A3B22); }
 
 /* THE COMMENTS, STRAIGHT ON THE PAPER: no box round the list or a comment; a hairline between two comments. */
@@ -83,7 +83,7 @@
 .gv-comments__left { justify-self: end; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-secondary, #6B5340); font-variant-numeric: tabular-nums; }
 /* what a press came to, beside it, with no box (row 256): a failure in the alert lines' red, a result in the page's ink */
 .gv-said { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; line-height: 1.45; color: var(--oc-ink-body, #4A3B22); }
-.gv-said--bad { color: var(--oc-rubric); }
+.gv-said--bad { color: var(--oc-red); }
 .gv-comments__list { list-style: none; margin: 0; padding: 0; }
 .gv-comment { padding: 0.9rem 0; }
 .gv-comment + .gv-comment { border-top: 1px solid var(--oc-ink-hairline, #C8B89A); }

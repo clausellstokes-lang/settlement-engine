@@ -76,7 +76,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   yes: 'Yes',
   no: 'No',
   // THE NAMES IN RED, said once at the head of a page's names (LISTS 1); only the middle words are in red
-  inkKey: 'A black ink blot marks what {town} has, a grey one what it had.', // the owner's words of about 05:05 UTC on 2026-12-24
+  inkKey: 'An ink blot marks what {town} has, a grey one what it had.', // the owner's words of about 05:05 UTC on 2026-12-24; without "black" since the site has a dark look too (2026-12-25)
   redKeyBefore: ' Names ',
   redKeyRed: 'in red',
   redKeyAfter: ' would not normally be here.',

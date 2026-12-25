@@ -91,7 +91,7 @@ describe('a page that changes its kind', () => {
     // RE-AIMED (the owner's order of 2026-12-23): was nothing under the heading; the one line that says where Save stands is there now
     expect(page.q('h2').nextElementSibling.textContent).toBe('Press a name to add or remove it. When you\u2019re done, press Save in the bookmark.');
     expect(page.q('h2').nextElementSibling.nextElementSibling).toBeNull();
-    expect(page.q('[data-town-red-key]').textContent).toBe(`A black ink blot marks what ${town.name} has, a grey one what it had. Names in red would not normally be here.`);
+    expect(page.q('[data-town-red-key]').textContent).toBe(`An ink blot marks what ${town.name} has, a grey one what it had. Names in red would not normally be here.`);
     expect(black(page).sort()).toEqual(own);
     expect(page.names().length).toBeGreaterThan(own.length);
     expect(page.act('Save').disabled).toBe(true);
