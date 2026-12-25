@@ -1,7 +1,7 @@
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { refusalLine } from '../../copy/townPages.js';
-import SaveLine from './SaveLine.jsx'; import { RowLines } from '../organic/DossierRail.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';

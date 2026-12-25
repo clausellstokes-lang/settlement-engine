@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { townPageCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
-import { useHandRailActions, RowLines } from '../organic/DossierRail.jsx';
+import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
@@ -11,7 +11,7 @@ import { rumourEditsOf, EDIT_RUMOURS, OWN_RUMOUR_PREFIX, RUMOUR_WORDS_MAX, RUMOU
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
 import { curly } from '../../domain/display/townText.js';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import DeleteChoice from './DeleteChoice.jsx';
 import NameField from './NameField.jsx';
 import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally } from '../editKit/useSuggestionTally.js';

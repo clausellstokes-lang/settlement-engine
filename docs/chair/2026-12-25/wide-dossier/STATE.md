@@ -34,7 +34,7 @@ stand, and the nine cures of the second reading (below).
 1. The foot: `.ek-page` no longer holds the paper to the window's height, the last thing on such a page brings no margin of its own, and
    `.gv-page` lost its height too (on a phone it drew some 210 px of bare paper, at a desk it made the page longer than the window).
 2. The columns: point 6 above.
-3. "Actions" on an editing page unfolds right under the word (`RowLines` in `DossierRail.jsx`, a place each such page keeps under its
+3. "Actions" on an editing page unfolds right under the word (`RowLines` in `townPages/SaveLine.jsx`, a place each such page keeps under its
    heading); the word and the heading stay where they are, at the head and after a scroll.
 4. The link to the comments brings the index of pages under the row. The same fault stood in two more places, both cured: between 961 and
    1279 px a heading gone to landed behind the row, and a pressed name brought its card to the window's very top, behind the header, at

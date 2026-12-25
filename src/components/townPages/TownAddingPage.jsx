@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { townPageCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
-import { useHandRailActions, RowLines } from '../organic/DossierRail.jsx';
+import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
@@ -22,7 +22,7 @@ import { TOWN_PAGE_WORDS as W, goodTells, refusalLine, mayStopLine, goneAlready 
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import TownPersonPage from './TownPersonPage.jsx';
 import TownBacksPage from './TownBacksPage.jsx';
 import TownPowersPage from './TownPowersPage.jsx';

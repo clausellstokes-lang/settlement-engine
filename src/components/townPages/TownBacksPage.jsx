@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
-import { useHandRailActions, RowLines } from '../organic/DossierRail.jsx';
+import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { offeredPointsOf } from '../../domain/townEdit/pushedPowers.js';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import { moveShare } from './backsSliders.js';
 import { backsProjection } from './backsProjection.js'; import { measureSaved } from './pickedNames.js';
 import { applyTownChange } from '../../domain/townEdit/door.js';

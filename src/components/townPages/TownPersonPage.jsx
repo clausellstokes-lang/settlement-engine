@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { townPageCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
-import { useHandRailActions, RowLines } from '../organic/DossierRail.jsx';
+import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
@@ -23,7 +23,7 @@ import { faceOfInstitution, FACE_SEAT } from '../../data/institutionalCatalog.js
 import DieMark from './DieMark.jsx';
 import { takeSection } from './openAtSection.js';
 import DeleteChoice from './DeleteChoice.jsx';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import NameField from './NameField.jsx';
 import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally } from '../editKit/useSuggestionTally.js'; import { asCode } from '../../lib/suggestionTally.js';
 import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';

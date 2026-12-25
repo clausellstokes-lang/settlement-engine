@@ -53,7 +53,7 @@
 .lk-dr-row__menu > .lk-dr__verbs { flex-flow: row wrap; justify-content: flex-end; align-items: center; column-gap: 1.75rem; }
 .lk-dr-row__menu .lk-dr__act:has(> [data-question]) { flex: 1 0 100%; }
 .lk-dr-row__menu .lk-dr__act--apart { margin: 0 0 0 1.25rem; }
-/* UNDER A HEADING (organic/DossierRail.jsx, `RowLines`): inside the page's own margins; brought into view from a row docked far below, they stand so that
+/* UNDER A HEADING (townPages/SaveLine.jsx, `RowLines`): inside the page's own margins; brought into view from a row docked far below, they stand so that
    the row is still docked, and the word stays under the hand that pressed it */
 .lk-sl .lk-sl-sheet > .lk-sl-column .lk-dr-row__place > .lk-dr-row__menu { margin: 0 0 0.75rem; scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) - 0.75rem); }
 /* NARROWER THAN 30rem: one beneath the other, from the row's own left edge, their hairline as long as the row's. */

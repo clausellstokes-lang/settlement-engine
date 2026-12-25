@@ -102,17 +102,9 @@ export function useHandRailActions(acts, undo = null, { keepsUndo = false } = {}
 /** Whether the bookmark stands as the row of "Actions" (a phone, a narrow window), as it says to the page inside it (townPages/SaveLine.jsx). */
 const RailAsRow = createContext(false);
 export const useRailAsRow = () => useContext(RailAsRow);
-/** Where a page that edits, adds or changes has the lines of "Actions" drawn. */
+/** Where a page that edits, adds or changes has the lines of "Actions" drawn (townPages/SaveLine.jsx, `RowLines`); null where the bookmark is the box. */
 const RowLinesPlace = createContext(/** @type {null | ((el: HTMLElement | null) => void)} */ (null));
-/**
- * THE LINES RIGHT UNDER THE WORD (the chair's word of 2026-12-25): on a page that edits, adds or changes, the row's "Actions" stands on the line of
- * the heading (`liftRow`), so the page keeps this place right under that line and the lines unfold there; the heading and the word stay
- * where they are. Outside the bookmark the page draws nothing here.
- */
-export function RowLines() {
-  const place = useContext(RowLinesPlace);
-  return place ? <div className="lk-dr-row__place" ref={place} /> : null;
-}
+export const useRowLinesPlace = () => useContext(RowLinesPlace);
 
 /** "Regenerate the narrative?", its words and its two answers as the shared dialog printed them (POP-UPS 1, unit (2)). */
 const REGEN_ASK = (price, onConfirm, onCancel) => ({
@@ -672,7 +664,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     </details>
   ) : null;
   // WHAT THE ROW'S "ACTIONS" UNFOLDS stands in the page's flow, under the list of pages, or under the heading where the page keeps a place there
-  // (`RowLines`); no box, no layer over the words
+  // (townPages/SaveLine.jsx, `RowLines`); no box, no layer over the words
   const [linesPlace, setLinesPlace] = useState(/** @type {HTMLElement | null} */ (null));
   const lines = has ? (
     <div className="lk-dr-row__menu" id={rowId} ref={listRef} role="group" aria-label={ACTIONS} hidden={!rowOpen}>
@@ -685,7 +677,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} data-page-acts={handed ? '' : undefined} ref={frameEl}>
       <HandRailActs.Provider value={setHanded}>
       <RailAsRow.Provider value={box === false}>
-      <RowLinesPlace.Provider value={setLinesPlace}>
+      <RowLinesPlace.Provider value={box === false ? setLinesPlace : null}>
       <SectionList name={name} names={names} rail={rail} more={more} below={below} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare}>{children}</SectionList>
       </RowLinesPlace.Provider>
       </RailAsRow.Provider>
