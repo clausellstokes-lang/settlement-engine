@@ -688,7 +688,7 @@ A line parts or carries something. It never frames a paragraph.
 | Round what the keyboard is on | 3 px, 2 px away | `outline: 3px solid var(--sf-focus)` `--sf-focus-ring-offset: 2px` | `src/styles/a11y.css` |
 
 There are no vertical lines in a table and no line at the side of a warning. A dashed line stands round the place where a
-picture is dropped, and a dotted one in the drawing on About. New work has neither.
+picture is dropped, and a dotted one in the drawing on About and over a forwarded message. New work has neither.
 
 The line under a field is `--oc-btn-border`: it reaches 3 to 1, which a hairline does not. The search in a dossier has a
 darker one (`--oc-ink-body`), and the fields of the change pages and the notes still have the hairline. For new work take
@@ -1081,6 +1081,8 @@ than fit, the row fades at its end and can be pushed.
 | Gallery | Two in a row: picture, name, then size, land and people in one line, its summary or the first three lines of its description, its tags, and under a hairline its likes, views and comments and "Share". No box. |
 | Compendium | The hub shows pictures with an underlined name, each picture with a hairline round it. Inside, lists under headings. An entry's name stands above its text, and both run the full line. Where a list is long, each entry is a fold with its size in a column beside the name. The counts stand in "Jump to". |
 | Account | A menu at the left, sections at the right, a hairline between two sections. Under 900 px the menu stands above the section. |
+| Messages | Who wrote, the subject with the first words under it, the date at the right. An unread one is bold. A box to tick before each, a hairline between two. An opened conversation stands in the place of the list. |
+| Comments on a shared settlement | The name and the date, "Maker" beside the name of the one who shared it, the words, then like, "Reply" and "Report" as plain words. A hairline between two; an answer is set in under its comment by a thin line. |
 | Search | The name underlined, under it where it stands, its line at the right. The whole row is the link. |
 
 | What | Value | Rule | File |
