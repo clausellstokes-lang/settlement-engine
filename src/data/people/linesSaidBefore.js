@@ -36,7 +36,7 @@ export const LINES_SAID_BEFORE = Object.freeze({
   hooks: Object.freeze({
     'Each time they measure, something in the settlement is drawing in more magic.': 'Each time they measure, something in their own house is drawing in more magic.',
   }),
-  /** the trade secrets that were given a condition of the place when this list was made @type {ReadonlyArray<string>} */
+  /** the trade secrets that were given a condition of the place when this list was made; read by nobody since every secret is asked of its own row (linesThatFit.js :: stillBorne) @type {ReadonlyArray<string>} */
   newlyDeclared: Object.freeze([
     'Buys cheap iron and sells the work as good steel', // ROUND 2, trade 15
     "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once",

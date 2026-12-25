@@ -36,8 +36,23 @@ Lane `lane/r2-after-2026-12-25`, cut from the joined copy at 72c291af. The list 
   is large enough again. It does not take the mark of a hand (forcedByToggle), which would move the seat and the weights. Outlook and the book print the rows by
   `outlookShown.js`: choicesShown, and name four or more in one row for each sentence.
 
-## What is next
-Class 10, then the joined copy and the lanes that have ended, then the whole proof on the merged tree.
+- CLASS 10, the sweep is written: `tests/ui/importTakenOffPages1.test.jsx` to `importTakenOffPages5.test.jsx`, by `tests/helpers/importTakenOffSweep.jsx`. Sixty settlements,
+  one import that houses live on taken off each, with no substitute, and every page printed. Held: a stopped house says so first and marks its services, the card of
+  whoever keeps it says so, a stopped income brings in nothing, the good comes in on no list, nobody has a line that the settlement refuses, the past and the ties stand,
+  and with the good put back everybody says again what they said.
+  Waiting for the lanes that hold the cure (the first three are written in the sweep already, in its list WAITING: take the line out with the cure):
+  - Economics, "... keeps everyone at ... in work." beside a stopped trade: r1-wealth, class 2 of again-wealth.md.
+  - Plot hooks, "Iron costs at least double this season ...", "Iron costs more than usual since a new toll ..." and "The timber rafts are a month late ..." where none of
+    the good comes and its houses have stopped: slips-economy, class 2 of again-economy.md.
+  - Economics, "Needed, and not brought in" without the good that is gone: r1-wealth, class 3 of again-wealth.md.
+  - Defence, "well paid, well equipped" and "its defences are in good order" beside a watch short of arms: r1-crisis, class 1 of again-crisis.md. Not merged here.
+
+## Merged in
+join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people comes with it) and conflict-people. Where they met this lane:
+- `src/domain/people/linesThatFit.js`: a way of dealing is asked twice, of the settlement (waysStillBorne) and then of the person's own flaw (dealingsThatFit, r2-persons).
+  Each looks for the next line with the other's question too. r2-trade's reader of the same name is gone: a trade at a stand is one more need, and stillBorne asks it.
+- `src/data/people/linesSaidBefore.js`: newlyDeclared is no longer asked by the secrets: every secret is asked of its own row, those among them.
+- r2-persons asks `blocOfTheSplitStands` at every print, so the end of a change writes nothing for it. The tie grounds of r2-road are read by `factsOf`; nothing to add here.
 
 ## More than words (for the owner to strike)
 - A line a maker CHOOSES on a person's page (not only one they write) is marked in `townPlaces.chosen`, so that no later change deals it again. Until now nothing told
