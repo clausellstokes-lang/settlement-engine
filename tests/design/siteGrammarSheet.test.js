@@ -78,8 +78,12 @@ export function colourLiterals(prop, value) {
   return out;
 }
 
-/** A font size in px, from px or rem (16 px root); null for any other unit or a keyword. */
+/** A font size in px, from px or rem (16 px root), or from the running text, `var(--sg-text)` and a multiple of it, at its least, 16 px
+ *  (THE LAW OF SPACE, 2026-12-25: the letters grow with the paper; the least is held below), or `1em`, the running text's size kept; null for
+ *  any other unit or a keyword. */
 export function pxOf(value) {
+  const grown = /^(?:calc\(([\d.]+) \* var\(--sg-text\)\)|var\(--sg-text\)|1em)$/.exec(value.trim());
+  if (grown) return 16 * Number(grown[1] ?? 1);
   const m = /^(-?[\d.]+)(px|rem)$/.exec(value.trim());
   if (!m) return null;
   return m[2] === 'rem' ? +m[1] * 16 : +m[1];
@@ -133,6 +137,8 @@ describe('the checker binds (control strings)', () => {
     expect(breaches('.sgx a{color:var(--x)}', '.sg')).toEqual(['selector outside .sg: .sgx a']);
     expect(breaches('main .sg a{color:var(--x)}', '.sg')).toEqual(['selector outside .sg: main .sg a']);
     expect(breaches('.sg p{font-size:13px}', '.sg')).toEqual(['text under 14 px: .sg p 13px']);
+    expect(breaches('.sg p{font-size:calc(0.8 * var(--sg-text))}', '.sg')).toEqual(['text under 14 px: .sg p calc(0.8 * var(--sg-text))']);
+    expect(breaches('.sg p{font-size:0.9em}', '.sg')).toEqual(['font-size not in px or rem: 0.9em']);
     expect(breaches('@media (max-width: 600px){.sg p{font-size:12px}}', '.sg')).toEqual([]);
     expect(breaches('@media (max-width: 600px){.sg p{font-size:11px}}', '.sg')).toEqual(['text under 12 px: .sg p 11px']);
   });
@@ -153,17 +159,17 @@ describe('src/styles/siteGrammar.css: the grammar under one root class, at the h
     expect(breaches(css, '.sg')).toEqual([]);
   });
 
-  it('the three widths are the three decided (1040 px box, 666 px box, 552 px line)', () => {
+  // RE-AIMED (the owner, 2026-12-25: every page on the wider paper, and a line runs its full length): one box, and no cap on a line.
+  it('the one box is the paper\'s width, no text in it is capped, and the running text is never under 16 px', () => {
     const css = readFileSync(GRAMMAR, 'utf8');
-    expect(rootVar(css, '--sg-sheet-work')).toBe('1040px');
-    expect(rootVar(css, '--sg-sheet-read')).toBe('666px');
-    expect(pxOf(rootVar(css, '--sg-read') ?? '')).toBe(552);
+    expect(rootVar(css, '--sg-text')).toMatch(/^clamp\(1rem, /);
     const rules = readRules(css);
     const maxOf = (sel) => rules.filter((r) => r.selectors.includes(sel) && !isPhone(r))
       .flatMap((r) => r.decls).filter((d) => d.prop === 'max-width').map((d) => d.value);
-    expect(maxOf('.sg .sg-sheet')).toEqual(['var(--sg-sheet-work)']);
-    expect(maxOf('.sg .sg-sheet--reading')).toEqual(['var(--sg-sheet-read)']);
-    expect(maxOf('.sg .sg-prose')).toEqual(['var(--sg-read)']);
+    expect(maxOf('.sg .sg-sheet')).toEqual(['var(--frame-max)']);
+    const text = rules.filter((r) => r.selectors.some((s) => /\.sg-(prose|head|deck|notice|roll|fields|table)\b|\bh[1-3]\b/.test(s)));
+    expect(text.length, 'the rules of the text were read').toBeGreaterThan(20);
+    expect(text.filter((r) => r.decls.some((d) => /^(max-width|columns|column-count)$/.test(d.prop))).map((r) => r.selectors.join(', '))).toEqual([]);
   });
 
   it('device 1, the sheet, has no paper and no hairline of its own (the wash is the paper)', () => {
@@ -234,12 +240,10 @@ describe('src/styles/siteWash.css: the wash, keyed on the painted wrapper\'s cla
     expect(breaches(css, '.page-wash')).toEqual([]);
   });
 
-  it.runIf(existsSync(WASH))('the clearing\'s two widths are the grammar\'s two sheet boxes', () => {
-    const rules = readRules(readFileSync(WASH, 'utf8'));
-    const frame = (sel) => rules.find((r) => r.selectors.includes(sel))?.decls.find((d) => d.prop === '--frame-max')?.value;
-    const g = readFileSync(GRAMMAR, 'utf8');
-    expect(frame('.page-wash[data-sheet="reading"]')).toBe(rootVar(g, '--sg-sheet-read'));
-    expect(frame('.page-wash[data-sheet="working"]')).toBe(rootVar(g, '--sg-sheet-work'));
+  // RE-AIMED (the owner, 2026-12-25: every page on the wider paper): the clearing has the one width, said once.
+  it.runIf(existsSync(WASH))('the clearing\'s one width grows from 1040 px to 1480 px, and is said once', () => {
+    const said = readRules(readFileSync(WASH, 'utf8')).flatMap((r) => r.decls.filter((d) => d.prop === '--frame-max').map((d) => [r.selectors, d.value]));
+    expect(said).toEqual([[['.page-wash'], 'clamp(1040px, 64vw, 1480px)']]);
   });
 
   it.runIf(existsSync(WASH))('the veil\'s strength is one named value, 0.62, declared once and read through the page tone\'s token', () => {

@@ -68,13 +68,23 @@ function rgbOf(hex) {
   return probe.style.color;
 }
 
+/** The page without its row of ways to the sections (nav/JumpTo.jsx, 2026-12-25): buttons, not a word of the legal text. Their words are held
+ *  by tests/components/jumpTo.test.jsx. */
+const legalText = (container) => {
+  const rows = container.querySelectorAll('nav.sg-jump');
+  expect(rows.length, 'one row of ways').toBe(1);
+  rows[0].remove();
+  return container.textContent;
+};
+
 describe('P1: links on the legal pages are the body ink, underlined', () => {
   afterEach(() => cleanup());
 
   for (const [name, Page] of PAGES) {
     it(`${name}: every link draws in the body ink with an underline`, () => {
       const { container } = render(<Page />);
-      const links = [...container.querySelectorAll('a[href]')];
+      // the buttons of the row "Jump to" (2026-12-25) are not links in running text: they carry the ink blot's own colours
+      const links = [...container.querySelectorAll('a[href]:not(.sg-jump a)')];
       expect(links.length).toBeGreaterThan(0);
       for (const a of links) {
         expect(a.style.color, a.textContent).toBe(rgbOf(BODY));
@@ -86,7 +96,7 @@ describe('P1: links on the legal pages are the body ink, underlined', () => {
   for (const [name, Page, hash] of PAGES) {
     it(`${name}: not one character of the legal text changes`, () => {
       const { container } = render(<Page />);
-      const digest = createHash('sha256').update(container.textContent, 'utf8').digest('hex');
+      const digest = createHash('sha256').update(legalText(container), 'utf8').digest('hex');
       expect(digest).toBe(hash);
     });
   }

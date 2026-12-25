@@ -5,12 +5,12 @@
  * A rebuilt page stands on THE WASH (its own painting under one even veil of the paper's tone, rising to flat paper
  * under the content along an outline seeded by the page's name); every other page keeps TODAY'S GROUND, BYTE FOR
  * BYTE. `src/config/pageBackgrounds.js` says which: `VIEW_GROUNDS` (view -> the wash's name and the sheet's width,
- * reading or working) and `WASH_NAMES` (the ONE list of outline names the generator writes). This file holds:
+ * working or dossier) and `WASH_NAMES` (the ONE list of outline names the generator writes). This file holds:
  *
  *   1. every view NOT listed resolves exactly as it did on the base (58358e2b8b): the painting, the flow, the clean
  *      and painted-below-header flags and the scrim profile, read off the base into TODAY below; and its ground is
  *      today's, with no wash name and no width (so App.jsx gives its wrapper no class and no attribute more);
- *   2. every listed view names a wash in WASH_NAMES and a width that is reading or working, and keeps today's
+ *   2. every listed view names a wash in WASH_NAMES and a width that is working or dossier, and keeps today's
  *      painting fields (the wash veils its painting; it never changes which painting);
  *   3. WASH_NAMES are outline names the generator can seed (letters, digits, dashes) and each has its generated
  *      stylesheet (the generator's own `--check` is held in tests/build/washOutlines.test.js).
@@ -84,8 +84,8 @@ describe('a view that is not listed keeps today\'s ground', () => {
 });
 
 describe('a listed view stands on the wash', () => {
-  it('the widths are the three decided (the two sheets, and a settlement\'s page, whose paper is the dossier\'s own)', () => {
-    expect([...WASH_WIDTHS].sort()).toEqual(['dossier', 'reading', 'working']);
+  it('the widths are the two decided (the one wide paper, 2026-12-25, and a settlement\'s page, whose paper is the dossier\'s own)', () => {
+    expect([...WASH_WIDTHS].sort()).toEqual(['dossier', 'working']);
   });
 
   for (const [key, page] of Object.entries(LISTED_DOSSIER)) {

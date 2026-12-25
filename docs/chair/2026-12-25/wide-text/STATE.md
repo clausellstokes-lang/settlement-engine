@@ -15,13 +15,35 @@ settlement is the dossier's.)
 5. About's page of a dossier grows with the text; at 320 px its last tab is no longer cut off.
 6. The Guide's lists of a name and its line: the name's column grows with the letters.
 
+7. Looked at in pictures and measured at 320, 360, 390, 600, 768, 820, 1024, 1280, 1440, 1920, 2560, 3440 and at a zoom of 200 percent: no
+   text ends short of the paper, nothing is cut off, no page scrolls sideways. The Guide's section "The living world", behind the closed door
+   of the Realm, was looked at too, at 390, 768, 1440 and 2560; it needed no cure.
+8. A press on "Jump to" lands on its section with the heading clear of the bar, writes the address, and the keyboard goes on from there; Back
+   returns to the row. It is the browser's own work: no script was needed.
+9. Tests: tests/components/jumpTo.test.jsx and e2e/jump-to.spec.js are new (thirteen pages, 320, 768, 1440 and 3440, every link). With an id
+   taken away and a heading's room taken away the browser test goes red, as it should. e2e/about-schematics-phone.spec.js holds the drawing's
+   size. The tests that named the two old widths are set to the one paper. The legal texts are held by the same pins as before: not one
+   character moved; the tests read the page without its row of buttons.
+
 ## What is next
 
-The tests that name the old widths; tests/components/jumpTo.test.jsx; e2e/jump-to.spec.js; every page looked at again at every width.
+Nothing on these pages. At the join:
+- e2e/page-widths-rule.spec.js: lane/wide-site-2026-12-25 names it as its own too. If it is set there, take that one.
+- The Compendium's row stands after the search field and the opening text, not under the title: that is lane/wide-compendium-2026-12-25's page.
+- src/config/pageBackgrounds.js, the comment over WASH_WIDTHS, still says that a page that is read sets its text in columns. It does not.
 
 ## What is red and why
 
-The unit tests that name the narrow sheet and the old place of the row are not yet set to the new law.
+- e2e/page-widths-rule.spec.js, four pages of other lanes, whose words or box do not fill the paper yet: /compendium/institutions,
+  /compendium/economy, /compendium/tier-thorp (the Compendium's lane) and /verify-email (the forms' lane). Its two Gallery cases were not run
+  here: they need the second server.
+- e2e/phone-horizontal-overflow.spec.js, NEGATIVE CONTROL 2: red at 95145dedf6 too. It waits for a button of the old corner.
+- Unit tests red at 95145dedf6 too, by name, and not touched: tests/components/createFirstScreen.guards, kindClaimNotFlat and
+  lookSiteLibraryFinds; tests/copy/wordsBuildC.pins; tests/design/deepCraftKillList; tests/lint/appVoice, oneList, partyPlacingLines and
+  sourceCitationIntegrity; tests/ui/aboutManifesto (it looks for the button's old words), aboutTown, dossierPagesEntry, dossierRailLive and
+  newCampaignSwitch.
+- Of these, tests/ui/aboutTown is about what a reader sees: About's page of a dossier prints "Food security", and the real "Economics" page of
+  the same town no longer has it in that place. The drawing's words were not changed here.
 
 ## New words a reader sees (letter for letter)
 
@@ -60,8 +82,10 @@ The Roadmap: no new word. "Available", "Available at launch", "Under development
 
 - src/styles/siteGrammar.css: the word "Jump to" on a phone's fold is 14 px, the floor of a word that is pressed.
 - src/lib/aboutMapping.js: `short`, a section's name on its button.
+- tests/design/siteGrammarSheet.test.js: it reads a size given as a multiple of the running text, and holds the one width; no line is capped.
 
 ## How to run the proof
 
 npx vite --port 5191 --mode e2e, then
-E2E_BASE_URL=http://localhost:5191 npx playwright test e2e/jump-to.spec.js --trace off
+E2E_BASE_URL=http://localhost:5191 npx playwright test jump-to about-schematics-phone --project chromium --trace off
+npx vitest run tests/components/jumpTo.test.jsx tests/components/aboutSplit.test.jsx tests/components/guideGrammar.test.jsx tests/components/washWrapper.test.jsx tests/config/viewGrounds.test.js tests/config/viewPages.test.js tests/design/roadmapGrammar.test.jsx tests/design/aboutGrammar.test.jsx tests/design/siteGrammarSheet.test.js tests/design/legalLinkInk.test.jsx tests/copy/legalTextPin.test.jsx
