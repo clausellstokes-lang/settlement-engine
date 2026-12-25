@@ -30,6 +30,7 @@ import { castsToday, crisesStanding } from '../../generators/people/crisisCastTo
 import { rememberNames } from './makersNames.js';
 import { seatAFirst } from './rulerChoose.js';
 import { wholeNameTest } from './wholeName.js';
+import { isEdited } from '../userEdits.js';
 
 /** @typedef {import('./heldSeat.js').Rec} Rec */
 
@@ -91,7 +92,7 @@ function powersWithout(settlement, before, gone) {
   if (rowsOf(settlement).some((row) => says(row.desc))) {
     const settled = rowsOf({ powerStructure: settleStandingToRoster({ ...ps, factions: rowsOf(settlement) }, standingRosterOf(rowsOf(before)), standingForceOf(liveInstitutions(settlement))) });
     ps.factions = rowsOf(settlement).map((row, i) => {
-      if (!says(row.desc)) return row;
+      if (!says(row.desc) || isEdited(row, 'desc')) return row; // what its maker wrote stays, whoever it names
       // a sentence that is not the forge's word on a standing goes by itself
       const desc = String(settled[i].desc ?? '').split(/(?<=[.!?])\s+/).filter((line) => !says(line)).join(' ');
       return { ...row, desc };

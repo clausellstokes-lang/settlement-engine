@@ -8,12 +8,17 @@
  * A POWER ITS MAKER RENAMED is of its kind still, and the writers know a kind by the forge's name: the cards are laid under the forge's
  * names and take the maker's by the renaming's own rule (makersNames.js), so a renaming moves nothing on a card but the name.
  *
+ * A CLAIM STAYS WITH ITS WORD: a step works the powers anew on figures that may dip on the way; where a power's word of strength, the seat and
+ * the crises are at the end what they were before, a claim of its ladder that the step let fall is on the card again, if it is still so.
+ *
  * Under the grid's law alone, where the marked row is a power. A description its maker wrote stays, and so does every card where the step
  * moved no power, no word of strength, no seat and nothing the lines rest on (ownLines.js :: standsHere). Pure and draw-free; the same record where nothing moves.
  * @enforced-by tests/domain/townEdit/powerCards.test.js
  */
 import { cardStays, cardsToday, ownLineOf } from '../../generators/power/cardsToday.js';
+import { opensWithClaim } from '../../generators/power/claimStanding.js';
 import { standsHere } from '../../generators/power/ownLines.js';
+import { activeCrisisTypes } from '../facts/crisisKind.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { nameOf } from '../rulingPower.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
@@ -39,6 +44,21 @@ function cardsUnderTheirNames(s, rows) {
   return rows.map((row, i) => { const { desc } = laid.powerStructure.factions[i]; return cardStays(row) || desc === row.desc ? row : { ...row, desc }; });
 }
 
+/** The claims that speak of houses no reader of a card asks after (warehouses, a port's houses, those of magic): where a step let one fall, it stays so. */
+const OF_HOUSES = /^(?:Wizard towers|Arcane institutions|Mages and arcane|International merchant houses|Maritime traders)|warehousing/;
+/** The powers after a step, each with the claim it had before where its word stands as it did (see the head). @param {Rec} before @param {Rec} after @returns {Rec[]} */
+function withClaimsKept(before, after) {
+  const same = (/** @type {(s: Rec) => unknown} */ read) => JSON.stringify(read(before) ?? null) === JSON.stringify(read(after) ?? null);
+  const rows = rowsOf(after);
+  if (!before?.powerStructure || !same((s) => s.powerStructure.seat?.kind) || !same((s) => [...activeCrisisTypes(s)].sort())) return rows;
+  const then = new Map(rowsOf(before).map((row) => [nameOf(/** @type {any} */ (row)), row]));
+  return rows.map((row) => {
+    const old = then.get(nameOf(/** @type {any} */ (row)));
+    const keeps = old && !cardStays(row) && !cardStays(old) && row.isGoverning !== true && old.isGoverning !== true && old.powerLabel === row.powerLabel && opensWithClaim(old.desc) && !OF_HOUSES.test(old.desc) && !opensWithClaim(row.desc);
+    return keeps ? { ...row, desc: old.desc } : row;
+  });
+}
+
 /**
  * @template {Rec} T @param {Rec} before the record at the step's start @param {T} after the record the step leaves, everybody in their place
  * @returns {T} the record with every power's card as it stands today
@@ -46,6 +66,7 @@ function cardsUnderTheirNames(s, rows) {
 export function powerCardsAnew(before, after) {
   const rows = rowsOf(after);
   if (!ruledByTheGrid(after) || !after.powerStructure?.seat || !rows.length || readsOf(before) === readsOf(after)) return after;
-  const told = cardsUnderTheirNames(after, rows);
+  const kept = withClaimsKept(before, after);
+  const told = cardsUnderTheirNames({ ...after, powerStructure: { ...after.powerStructure, factions: kept } }, kept).map((row, i) => (row.desc === rows[i].desc ? rows[i] : row));
   return told.every((row, i) => row === rows[i]) ? after : { ...after, powerStructure: { ...after.powerStructure, factions: told } };
 }

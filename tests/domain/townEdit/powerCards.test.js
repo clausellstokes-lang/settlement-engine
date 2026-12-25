@@ -111,6 +111,20 @@ describe('one answer for a birth and a change', () => {
   });
 });
 
+describe('a step that leaves a power where it was', () => {
+  test('a claim of its ladder that the step let fall is on the card again, only where word, seat and crises are what they were', () => {
+    const CLAIM = 'Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence the seat cannot easily override.';
+    const LOWER = 'Noble families with hereditary land rights and traditional privileges; active in local politics.';
+    const at = (desc, powerLabel, more = {}) => ({ ...copy(CITY), institutions: [], ...more, powerStructure: { ...copy(CITY).powerStructure, factions: [{ faction: 'Merchants', power: 40, powerLabel: 'Strong', isGoverning: true, desc: '' }, { faction: 'Nobility', power: 18, powerLabel, desc }] } });
+    const own = (before, after) => ownLineOf(rowOf(powerCardsAnew(before, after), 'Nobility').desc);
+    expect(own(at(CLAIM, 'Significant'), at(LOWER, 'Significant'))).toBe(CLAIM);
+    expect(own(at(CLAIM, 'Significant'), at(LOWER, 'Minor'))).toBe(LOWER);
+    expect(own(at(LOWER, 'Significant'), at(LOWER, 'Significant', { institutions: [{ name: 'Garrison' }] }))).toBe(LOWER);
+    const crisis = { stress: { type: 'famine' }, config: { ...copy(CITY).config, stressTypes: ['famine'], stressType: 'famine' } };
+    expect(own(at(CLAIM, 'Significant'), at(LOWER, 'Significant', crisis))).toBe(LOWER);
+  });
+});
+
 describe('a power its maker renamed', () => {
   const NEW = 'The Quill Table';
   const cards = (r) => r.powerStructure.factions.map((f) => [f.faction, f.desc]);
@@ -233,6 +247,14 @@ describe('any other change', () => {
     for (const step of [{ kind: 'choose-ruler', power: 'Merchants' }, { kind: 'remove-institution', name: liveInstitutions(s)[3].name }, { kind: 'add-crisis', type: crisis }]) {
       expect(rowOf(change(s, step).town.settlement, 'Merchants').desc, step.kind).toBe('They own the bridge, and everybody knows it.');
     }
+  });
+  test('what a maker wrote of a power that names another stays when that other leaves the list', () => {
+    const words = 'They keep the bridge, and Arcane hate them for it.';
+    const s = forgeIn('town', 'occupied', 'third-look-9', { priorityReligion: 30, priorityMagic: 96, priorityEconomy: 15, tradeRouteAccess: 'isolated' });
+    applyUserEdit(rowOf(s, 'Merchants'), 'desc', words);
+    const there = change(s, { kind: 'rename-powers', renames: [['Merchants', 'The Quill Table']] }).town.settlement;
+    expect(rowOf(there, 'The Quill Table').desc).toBe(words);
+    expect(rowOf(change(there, { kind: 'rename-powers', renames: [['The Quill Table', 'Merchants']] }).town.settlement, 'Merchants').desc).toBe(words);
   });
   test('a step that moves no power touches no card, and an older law has none of this', () => {
     expect(powerCardsAnew(TOWN, TOWN)).toBe(TOWN);

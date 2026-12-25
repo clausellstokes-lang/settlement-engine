@@ -372,6 +372,9 @@ const formsAsLeft = (claim) => [...new Set([claim, SEAT_WORDS.reduce((d, [said, 
   .flatMap((c) => [c, c.replace('they set prices, control warehousing, and fund', 'they set prices and fund')])
   .flatMap((c) => [c, withoutSeatAccess(c)]))];
 
+/** Does a power's own line open with a claim of its ladder, in any form the power step leaves it in? @param {unknown} desc @returns {boolean} */
+export const opensWithClaim = (desc) => typeof desc === 'string' && CLAIM_RUNGS.some(({ claim }) => (typeof claim === 'string' ? formsAsLeft(claim).some((form) => desc.startsWith(form)) : claim.test(desc)));
+
 /**
  * THE CLAIMS READ AGAIN AFTER THE CONSERVATION (ENGINE-CURE 19; the nineteenth chair's N-58 point 1: every stored sentence
  * settled to a power's word is settled to the word the town stores). The density law's seat-power conservation
