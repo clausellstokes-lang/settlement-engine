@@ -25,7 +25,7 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | tonight | 2d353a052c | nothing | |
 | account | 2be9c2fbf7 | 32 files: the account's sections, the Guide, the Privacy page and its pins, the numbers of the migrations | account's presses and words with wide-forms' sizes and short fields; change 267's wave beside 268's; the Guide's rows keep their lasting ids, "Keep a copy" is gone |
 | wide-dossier | dd12a60da0 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column |
-| chair-cures | bc8c1d2d09 | topPicture.js, draftActionsInTheBox, five Compendium tests | the wheel reads the page's place at each turn, and lets go when half of a flick is gone; its export rule in the bookmark tests |
+| chair-cures | 8faf307069 | topPicture.js, draftActionsInTheBox, five Compendium tests | the wheel reads the page's place at each turn, and lets go when half of a flick is gone; its export rule in the bookmark tests |
 
 ## Cures that are the join's own
 
