@@ -552,6 +552,20 @@ export function serviceStopped(settlement, row, crises = stoppingCrisesOf(settle
  * @returns {string | null}
  */
 export function rowStoppedBy(settlement, kind, row, crises = stoppingCrisesOf(settlement)) {
+  const by = crisisOver(settlement, kind, row, crises);
+  // where the siege only curtails an institution that by the account of goods has nothing left to work with, the lack is said: it stands still
+  return by === PARTLY_STOPPED_KIND.under_siege && (kind === 'house' || kind === 'service') && hasGoodsAccount(settlement)
+    && storedStopped(settlement, houseOfRow(kind, rec(row))) ? null : by;
+}
+
+/** Whether the settlement stores of this institution that it is stopped for lack of a good. @param {unknown} settlement @param {unknown} name */
+export function storedStopped(settlement, name) {
+  const marks = rec(rec(settlement).economicState).supplyMarks;
+  return Array.isArray(marks) && marks.some((m) => m?.house === name && m.state === 'stopped');
+}
+
+/** The crisis alone, before the institution's lack is asked. @type {typeof rowStoppedBy} */
+function crisisOver(settlement, kind, row, crises = stoppingCrisesOf(settlement)) {
   if (!row || typeof row !== 'object' || isCustom(row) || crises.length === 0) return null;
   const read = Object.prototype.hasOwnProperty.call(DEPENDENCE_OF, kind) ? DEPENDENCE_OF[kind] : null;
   if (!read) return null;

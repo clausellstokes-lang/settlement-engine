@@ -48,7 +48,7 @@ import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent } from './houseWo
 import { unitLines } from './houseLines.js';
 import { heldSeatOf } from './heldSeat.js';
 import { asAtFirst, GOODS_WAS, linesBetween, withoutMemory, withTheWayBack } from './firstPlace.js';
-import { namesOnly, struckLines } from '../supply/goodsTownInputs.js';
+import { namesOnly, struckByLabel, struckLines } from '../supply/goodsTownInputs.js';
 import { sameJson } from '../../kernel/sameJson.js';
 import { exactGoodId, GOOD_CATALOG } from '../region/goodsCatalog.js';
 import { goodsUniverse } from './goodFit.js'; import { tradeListsAsPrinted, tradeMarkOf } from '../display/tradeListDisplay.js';
@@ -274,10 +274,16 @@ function applyGood(spec, settlement, change, saved = settlement) {
   const struck = new Set(labels(rec(rec(changed.config)[GOODS]).removed).map(low));
   const back = !spec.add ? [] : [...wentOf(settlement).filter((l) => low(l.label) !== key && !struck.has(low(l.label))), wentOf(settlement).find((l) => l.list === spec.list && low(l.label) === key) ?? { list: spec.list, label, at: held[spec.list].length }];
   const offered = withLines(held, back);
-  const first = workTown(settlement, roster, { holdTradeLists: moves ? held : true, holdSeat, reads: GOODS_PARTS });
-  // the good itself stands in no list of the second working, or the shares of income would follow which of several was taken off last
+  // The good itself stands in no list of the second working, or the shares of income, which count the lines, would follow which of several was taken off last.
+  // But a line that cut nothing (another still brings its ware, or it names none) is counted in both workings: taking it off moves nothing.
+  const gone = [...wentOf(settlement), ...held.primaryImports.map((l, at) => ({ list: /** @type {const} */ ('primaryImports'), label: l, at }))];
+  const counted = (/** @type {Lists} */ lists, /** @type {Rec} */ of) => {
+    const still = new Set(struckByLabel(rec(of.config), lists.primaryImports).filter(({ side, wares }) => side === 'imports' && !wares.length).map(({ label: l }) => low(l)));
+    return withLines(lists, gone.filter((l, i) => l.list === 'primaryImports' && still.has(low(l.label)) && gone.findIndex((x) => x.list === l.list && low(x.label) === low(l.label)) === i));
+  };
   const without = spec.add ? offered : { ...offered, [spec.list]: offered[spec.list].filter((l) => low(l) !== key) };
-  const second = workTown(changed, roster, { holdTradeLists: moves ? without : true, holdSeat, reads: GOODS_PARTS });
+  const first = workTown(settlement, roster, { holdTradeLists: moves ? counted(held, settlement) : true, holdSeat, reads: GOODS_PARTS });
+  const second = workTown(changed, roster, { holdTradeLists: moves ? counted(without, changed) : true, holdSeat, reads: GOODS_PARTS });
   const barred = new Set(struckLines(rec(changed.config), offered.primaryImports).filter(({ side }) => side !== 'exports').flatMap(({ wares }) => wares));
   const lists = moves ? listsAfter(held, offered, listsOf(first.economicState), listsOf(second.economicState), barred, { list: spec.list, key, add: spec.add }) : null;
   const { parts, units } = takeUnits(settlement, first, second, first, GOODS_PARTS);

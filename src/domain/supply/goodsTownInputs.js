@@ -97,6 +97,8 @@ const NEED_WARES = Object.freeze({
 });
 /** @param {string} label @returns {ReadonlyArray<string>} */
 const wantedAs = (label) => (Object.hasOwn(SUPPLY_FACTION_WANTS, label) ? SUPPLY_FACTION_WANTS[label] : []);
+/** @param {string} words @returns {ReadonlyArray<string>} */
+const neededAs = (words) => (Object.hasOwn(NEED_WARES, words) ? NEED_WARES[words] : []);
 /**
  * The wares a line of the imports brings, a culture's own label read as the want it stands for (data/supplyGoods.js :: SUPPLY_FACTION_WANTS): "Salt slabs" is
  * salt. Read where a line is taken off, and where a page asks what comes in; never by the account at large.
@@ -104,25 +106,26 @@ const wantedAs = (label) => (Object.hasOwn(SUPPLY_FACTION_WANTS, label) ? SUPPLY
  */
 export function waresBroughtBy(label) {
   const own = waresOfLabel(label);
-  return own.length ? own : [...new Set([...(NEED_WARES[label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()] || []), ...waresOf(wantedAs(label))])];
+  return own.length ? own : [...new Set([...neededAs(label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()), ...waresOf(wantedAs(label))])];
 }
 /** What is made of a ware in one step and serves whoever asks for it. Tools do not serve a smith who asks for iron. @type {Readonly<Record<string, string>>} */
 const SERVES_AS = Object.freeze({ grain: 'flour', stone: 'cut_stone', timber: 'sawn_timber' });
+/** The one cloth whose name says what it is of: it brings the wool that weavers ask for. */
+const WOOLLEN = /\bwool cloth\b/i;
 /**
- * Whether an import brings what a part of a filed need asks for: a ware of the need, or only what is made of it in one step. An import whose own words
- * name no ware of the table does where it has the part's word in it, whole: "wool" in "Quality wool cloth", but never "stone" in "Gemstones".
+ * Whether an import brings what a part of a filed need asks for: a ware of the need, or only what is made of it in one step. No word is matched: "stone" is not
+ * in "Gemstones", nor iron in "Shield-boards and iron rims".
  * A smith who takes iron or its ore, whichever there is, is served by the ore too.
  * @param {string} need "iron", "wool / flax" @param {string} imported a line of the imports @param {string} house whose need it is, by its catalogue name
  * @returns {boolean | null} null: the need names no ware
  */
 export function bringsWareOf(need, imported, house) {
-  const own = NEED_WARES[need.trim().toLowerCase()] || waresOfLabel(need);
+  const words = neededAs(need.trim().toLowerCase());
+  const own = words.length ? words : waresOfLabel(need);
   if (!own.length) return null;
   const asked = own.includes('bar_iron') && takesOre(catalogIdForName(house) ?? '') ? [...own, 'iron_ore'] : own;
   const wares = waresBroughtBy(imported);
-  if (wares.some((w) => asked.includes(w)) || (wares.length > 0 && wares.every((w) => asked.some((from) => SERVES_AS[from] === w)))) return true;
-  const words = (/** @type {string} */ label) => ` ${label.toLowerCase().split(/[^a-z]+/).filter(Boolean).join(' ')} `;
-  return !waresOfLabel(imported).length && need.split('/').some((one) => words(imported).includes(words(one)));
+  return wares.some((w) => asked.includes(w)) || (wares.length > 0 && wares.every((w) => asked.some((from) => SERVES_AS[from] === w))) || (asked.includes('wool') && WOOLLEN.test(imported));
 }
 /** Whether a line names wares, and all of them are among these; the line of luxuries names none that somebody lacks. @param {string} label @param {ReadonlySet<string> | undefined} among */
 export function namesOnly(label, among) {
@@ -267,17 +270,23 @@ function townGrounds(record, config) {
  * @param {{ customTradeGoods?: Record<string, unknown> | null, _importsHeld?: unknown } | null | undefined} config @param {unknown} [imports] the imports as they stand;
  *   a working of the maker's change hands the lists the record holds (townEdit/houseWorking.js), which go before them @returns {StruckLine[]}
  */
-export function struckLines(config, imports) {
+export const struckLines = (config, imports) => struckByLabel(config, imports).flatMap(({ wares, side }) => (wares.length ? [{ wares, side }] : []));
+
+/**
+ * The same with each label, also one that cuts nothing: its words name no ware, or another line still brings it.
+ * @param {Parameters<typeof struckLines>[0]} config @param {unknown} [imports] @returns {Array<StruckLine & { label: string }>}
+ */
+export function struckByLabel(config, imports) {
   const { removed, removedImports, removedExports, imports: added } = config?.customTradeGoods || {};
-  const named = (/** @type {unknown} */ labels) => arr(labels).filter((label) => typeof label === 'string' && label !== LUXURIES);
+  const named = (/** @type {unknown} */ labels) => arr(labels).filter((label) => typeof label === 'string');
   const holds = (/** @type {unknown} */ labels, /** @type {string} */ label) => named(labels).some((l) => l.toLowerCase() === label.toLowerCase());
-  const asked = new Set(named(added).flatMap(waresOfLabel));
-  const stays = new Set(named(config?._importsHeld ?? imports).filter((label) => !holds(removed, label) || (holds(removedExports, label) && !holds(removedImports, label))).flatMap(waresBroughtBy));
-  return named(removed).flatMap((label) => {
+  const asked = new Set(named(added).filter((label) => label !== LUXURIES).flatMap(waresOfLabel));
+  const stays = new Set(named(config?._importsHeld ?? imports).filter((label) => !holds(removed, label) || (holds(removedExports, label) && !holds(removedImports, label))).filter((label) => label !== LUXURIES).flatMap(waresBroughtBy));
+  return named(removed).map((label) => {
     const side = holds(removedImports, label) ? 'imports' : holds(removedExports, label) ? 'exports' : null;
-    const own = waresOfLabel(label);
-    const wares = (own.length || side === 'exports' ? own : waresBroughtBy(label).slice(0, 1)).filter((w) => !asked.has(w) && (side === 'exports' || !stays.has(w))).sort(byCode);
-    return wares.length ? [{ wares, side: /** @type {StruckLine['side']} */ (side) }] : [];
+    const own = label === LUXURIES ? [] : waresOfLabel(label);
+    const wares = (label === LUXURIES || own.length || side === 'exports' ? own : waresBroughtBy(label).slice(0, 1)).filter((w) => !asked.has(w) && (side === 'exports' || !stays.has(w))).sort(byCode);
+    return { label, wares, side: /** @type {StruckLine['side']} */ (side) };
   });
 }
 

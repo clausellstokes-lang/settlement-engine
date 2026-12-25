@@ -25,7 +25,7 @@ import { lacksByHouse, settleLineSupply, supplyMarksOf, waresMadeBy } from './su
 
 /**
  * The steps of the entries a page may derive.
- * @param {GoodsAccount} account @param {any} record @param {(house: string) => boolean} lacking
+ * @param {GoodsAccount} account @param {any} record @param {(house: string) => string[]} lacking
  * @returns {Array<{ name: string, institution: string, step: string, why?: string }>}
  */
 function offerStepsOf(account, record, lacking) {
@@ -62,7 +62,7 @@ export function settlePrices(record, quietFood) {
   const town = goodsTownOf(record, quietFood);
   const account = goodsAccountOf(town);
   const lacks = lacksByHouse(account, town);
-  const lacking = (/** @type {string} */ house) => (lacks.get(house) || []).some(({ state }) => state !== 'bought');
+  const lacking = (/** @type {string} */ house) => (lacks.get(house) || []).flatMap(({ state, ware }) => (state === 'bought' ? [] : [ware]));
   for (const rows of Object.values(record.availableServices || {})) {
     if (!Array.isArray(rows)) continue;
     rows.forEach((row, i) => {

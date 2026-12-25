@@ -13,7 +13,7 @@ import { EXPORTS_IMPORTS, GOODS_AND_SERVICES } from '../../../src/domain/compend
 import { chainNeedLine } from '../../../src/domain/display/chainNeedShown.js';
 import { npcGoalShownOf } from '../../../src/domain/display/npcInteriorityRead.js';
 import { pricesSaidOf } from '../../../src/domain/display/priceShown.js';
-import { supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
+import { rowMarkText, supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
 import { goodsPlanOf, bringsWareOf, struckLines, waresOfLabel } from '../../../src/domain/supply/goodsTownInputs.js';
 import { goesOnWithout, storedPriceOf } from '../../../src/domain/supply/servicePrices.js';
@@ -26,7 +26,7 @@ import { drawnTowns, quietGoods, wareAt } from '../../helpers/goodsTowns.js';
 
 const wire = (v) => JSON.parse(JSON.stringify(v));
 /** A settlement as the Forge button bears one. */
-const born = (settType, seed) => wire(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} }));
+const born = (settType, seed, more = {}) => wire(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, ...more }), null, { seed, customContent: {} }));
 const off = (s, label) => {
   const r = applyTownChange({ id: 'save-1', settlement: s }, { kind: 'remove-import', label });
   if (!r.ok) throw new Error(`${label}: ${r.code}`);
@@ -80,6 +80,17 @@ describe('a service that can\'t be done without the ware', () => {
     expect(stopped).toBeGreaterThan(3);
   }, 600_000);
 
+  it('a besieged institution with nothing left to work with says so, sells nothing, and no card says what its goods depend on', () => {
+    const s = born('city', 'sx403', { tradeRouteAccess: 'road', selectedStresses: ['under_siege'], selectedStressesRandom: false });
+    const still = s.economicState.supplyMarks.filter((m) => m.state === 'stopped').map((m) => m.house);
+    expect(still).toEqual(expect.arrayContaining(['Blacksmiths (3-10)', 'Smelter', 'Glassmakers']));
+    for (const house of still) {
+      expect([house, rowMarkText(s, 'house', { name: house })]).toEqual([house, expect.stringMatching(/^Stopped (?:for lack of|by the siege)/)]);
+      for (const e of entries(s).filter((x) => x.house === house)) expect([house, e.name, e.said]).toEqual([house, e.name, null]);
+      for (const c of s.economicState.activeChains.filter((x) => x.dependency?.institution === house)) expect([house, chainNeedLine(c, s)]).toEqual([house, '']);
+    }
+  });
+
   /** An account in which nothing brings this ware any more. */
   const none = (ware, more = {}) => {
     const a = quietGoods([], more);
@@ -112,6 +123,15 @@ describe('a service that can\'t be done without the ware', () => {
     expect(supplyMarksOf(lacks, record)).toEqual([{ house: 'Mint', state: 'stopped', wares: ['precious_metals'] }]);
     expect(supplyMarksOf(lacks, record, () => true)).toEqual([{ house: 'Mint', state: 'short', wares: ['paper', 'precious_metals'] }]);
   });
+  it('names the ware as its institution\'s mark names it', () => {
+    const a = quietGoods([]);
+    a.plan.barred = new Set(['bar_iron', 'charcoal', 'coal']);
+    for (const w of ['bar_iron', 'charcoal', 'coal']) a.goods[w] = { ...wareAt(3, 0), root: w === 'bar_iron' ? 'iron_ore' : 'firewood', cut: true };
+    const why = (...lacks) => storedPriceOf(a, 'Horseshoeing', 'Blacksmith', lacks).why;
+    expect([why(), why('bar_iron')]).toEqual(['short:bar_iron', 'short:bar_iron']);
+    a.goods.bar_iron = { ...wareAt(1), root: 'bar_iron' };
+    expect([why('coal'), why('charcoal')]).toEqual(['short:coal', 'short:charcoal']);
+  });
   it('the same in a siege and where no road leads, however few ask; and nothing of it while the ware is here', () => {
     for (const plan of [{ open: 0, crises: [] }, { open: 0, crises: ['under_siege'] }, { open: 0.6, crises: [], offRoad: true }]) {
       const a = quietGoods(plan.crises, { plan: { ...quietGoods([]).plan, ...plan } });
@@ -130,7 +150,7 @@ describe('what a chain\'s card says is brought in', () => {
     const met = (need, imported) => bringsWareOf(need, imported, 'Mint');
     for (const [need, others] of Object.entries({
       'Precious metals': ['Iron', 'Iron ore', 'Copper ore', 'Refined iron', 'Precious stones and gems'], 'Metal ore': ['Precious metals', 'Iron'], fuel: ['Precious metals'], Herbs: ['Iron ore'], metals: ['Iron ore'],
-      Stone: ['Gemstones', 'Sulfur', 'Ritual metals and gemstones'], Timber: ['Cordage, tar, timber fittings, and bulk vessel supplies', 'Charcoal'], 'Medicinal herbs': ['Mineral salts'], Grain: ['Ale'],
+      Stone: ['Gemstones', 'Sulfur', 'Ritual metals and gemstones'], Timber: ['Cordage, tar, timber fittings, and bulk vessel supplies', 'Charcoal'], 'Medicinal herbs': ['Mineral salts'], Grain: ['Ale'], Iron: ['Shield-boards and iron rims', 'Quality iron tools', 'Iron ore'],
     })) for (const other of others) expect([need, other, met(need, other)]).toEqual([need, other, false]);
     for (const [need, own] of [['Grain', 'Flour'], ['Stone', 'Cut stone'], ['Stone', 'Cut stone and masonry'], ['Timber', 'Sawn timber'], ['Wool / flax', 'Quality wool cloth'], ['Precious metals', 'Silver and hack-silver'], ['Paper materials', 'Paper'], ['fuel', 'Coal']]) expect([need, own, met(need, own)]).toEqual([need, own, true]);
     expect(met('Luxury materials', 'Iron')).toBeNull();
@@ -159,6 +179,40 @@ describe('two lines that name one ware', () => {
     expect(both.economicState.priceSteps.find((r) => r.ware === 'salt')?.step).toBe('triple');
     expect(goodsSaid(both)).toEqual(goodsSaid(other));
     expect(back(back(both, 'Salt'), 'Salt slabs')).toEqual(saltTown);
+  });
+  it('of any two such lines only the one taken off leaves, what stays brings the ware, and both orders end the same', () => {
+    for (const [size, seed, ware, names] of [
+      ['village', 'rv-9', 'incense', ['Incense', 'Incense and votive candles']], ['city', 'rv-6', 'herbs', ['Medicinal herbs', 'Ritual wood and herbs (ancient grove damaged)']],
+      ['metropolis', 'rv-10', 'herbs', ['Medicinal herbs', 'Reeds, peat, and marsh herbs (local wetlands exhausted)']], ['city', 'rv-11', 'herbs', ['Herbs', 'Medicinal herbs']],
+    ]) {
+      const s = born(size, seed);
+      const step = (x) => x.economicState.priceSteps.find((r) => r.ware === ware)?.step;
+      const ends = [names, [...names].reverse()].map(([one, two]) => {
+        const first = off(s, one);
+        expect([seed, first.economicState.primaryImports]).toEqual([seed, s.economicState.primaryImports.filter((l) => l !== one)]);
+        expect([seed, one, step(first)]).toEqual([seed, one, step(s)]);
+        return off(first, two);
+      });
+      expect([seed, step(ends[0])]).toEqual([seed, 'triple']);
+      expect(ends[0].economicState).toEqual(ends[1].economicState);
+      expect(goodsSaid(ends[0])).toEqual(goodsSaid(ends[1]));
+    }
+  }, 120_000);
+  it('a line that cuts nothing moves nothing at all but itself: a twin, or words that name no ware', () => {
+    for (const [size, seed, culture, tradeRouteAccess, names] of [['village', 'tw18', 'west_african', 'crossroads', ['Salt', 'Salt slabs']], ['metropolis', 'tw19', 'east_asian', 'port', ['Luxury materials']]]) {
+      const s = born(size, seed, { culture, tradeRouteAccess });
+      const inert = s.economicState.primaryImports.filter((l) => !struckLines({ customTradeGoods: { removed: [l], removedImports: [l] } }, s.economicState.primaryImports).length);
+      expect(inert).toEqual(expect.arrayContaining(names));
+      for (const label of inert) {
+        const { economicState: now } = off(s, label);
+        const { economicState: was } = s;
+        expect([seed, label, now]).toEqual([seed, label, { ...was, primaryImports: was.primaryImports.filter((l) => l !== label) }]);
+      }
+    }
+  }, 120_000);
+  it('a label spelled as a word of the language is a label', () => {
+    expect(bringsWareOf('constructor', 'Constructor', 'Mint')).toBeNull();
+    expect(struckLines({ customTradeGoods: { removed: ['Constructor'], removedImports: ['Constructor'] } }, ['toString'])).toEqual([]);
   });
   it('a culture\'s own word is read as the first ware it is wanted for, only where it is taken off or stays', () => {
     const lines = (removed, imports) => struckLines({ customTradeGoods: { removed, removedImports: removed } }, imports).flatMap(({ wares }) => wares);
@@ -190,11 +244,13 @@ describe('what follows on other pages', () => {
     }
   });
   it('the shares of income don\'t follow the order in which several goods were taken off', () => {
-    const labels = shareTown.economicState.primaryImports.slice(0, 5);
-    const one = labels.reduce(off, shareTown);
-    const other = [...labels].reverse().reduce(off, shareTown);
-    expect(other.economicState.incomeSources).toEqual(one.economicState.incomeSources);
-    expect(goodsSaid(other)).toEqual(goodsSaid(one));
+    for (const s of [shareTown, born('city', 'rv-3')]) {
+      const labels = s.economicState.primaryImports.slice(0, 5);
+      const one = labels.reduce(off, s);
+      const other = [...labels].reverse().reduce(off, s);
+      expect(other.economicState.incomeSources).toEqual(one.economicState.incomeSources);
+      expect(goodsSaid(other)).toEqual(goodsSaid(one));
+    }
   }, 120_000);
   it('the Compendium and the Guide say it', () => {
     expect(EXPORTS_IMPORTS[1]).toContain('imports are what it lacks and brings in.');

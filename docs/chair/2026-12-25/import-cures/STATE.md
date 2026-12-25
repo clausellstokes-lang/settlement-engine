@@ -9,11 +9,14 @@ The work: eight cures of what a second reader found in "an import taken off is f
    Each service has its own need where its kind holds both sorts. With none of the ware here it costs three times the usual and names the ware.
    An institution of which something still goes on is "Short of ...". One of which nothing goes on is "Stopped for lack of ...", and the page of
    Services then shows that mark on each of its entries and no price. The line of supply it works keeps its true state either way, so no income,
-   no crime and no garrison moves by the softer mark.
+   no crime and no garrison moves by the softer mark. A besieged institution with nothing left to work with says "Stopped for lack of ..." in place
+   of "Curtailed by the siege." (crisisStoppedRow.js :: rowStoppedBy). The reason after a price names the ware as the institution's mark names it.
    goodsAccount.js holds beside each ware what whoever is not first gets of it (`given`): people warm their houses before a smith gets charcoal.
 2. The sentence of consequence on a chain's card (display/chainNeedShown.js, goodsTownInputs.js :: bringsWareOf): by wares and not by words, and
    none at a stopped institution.
-3. Two lines that name one ware (goodsTownInputs.js :: struckLines, waresBroughtBy; townEdit/houseWorking.js hands the imports the record holds).
+3. Lines that name one ware (goodsTownInputs.js :: struckLines, waresBroughtBy; townEdit/houseWorking.js hands the imports the record holds). For every
+   label, a culture's or not: a ware is cut only when no line left on the imports brings it, only the line the maker takes off leaves, and both
+   orders end the same. A line that cuts nothing moves nothing but itself, the shares of income included.
 4. A person's wish to buy at a fair price is said over at print (display/priceLines.js :: wantOnPrices, npcInteriorityRead.js :: npcGoalShownOf).
 5. The income sentences on bought fish and timber (economy/incomeLineSiblings.js :: trueIncomeDesc).
 6. The words, below.
@@ -32,11 +35,10 @@ The work: eight cures of what a second reader found in "an import taken off is f
   and grinding what the customer brings; mending clothes and splicing rope; restringing a bow; looking over a roof; a guild's mark of quality;
   a ship's clearance; a ruling of the faith; a market's stalls and tolls; an appraisal.
 - Where a poor road or a besieged harbour still brings a little, a service whose price does not count its ware is dearer by what is missing.
-- Two lines of the imports that both name a ware in the ordinary words are read as two names of it as well: while one stays, the ware comes.
 - A culture's own word that names two goods is read as the first it is wanted for when it is taken off.
 - "Paper materials" is paper.
 - Of what is made from a ware in one step, only flour, cut stone and sawn timber are taken for the ware itself: tools do not serve a smith who
-  asks for iron. A smith who can take the ore is served by the ore.
+  asks for iron. A smith who can take the ore is served by the ore. No word is matched, but for wool in "Quality wool cloth".
 - The income sentence on timber leaves only where timber itself was taken off: some small places are born with it while their short list of
   imports has no room for the timber, and no birth in calm times may move.
 
@@ -47,12 +49,23 @@ The work: eight cures of what a second reader found in "an import taken off is f
 3. "Take off an import, and what is made from it costs three times as much or is not sold, unless it can be had another way." (the Guide, on
    changing institutions, trade goods, resources and crises)
 
+## Known, and left
+- An institution whose recipe does not name a ware has no mark for it, though one of its services costs three times as much for want of it: a
+  pawnbroker's loans, a council's licences, an inn's change of horses. The marks have always said what an institution needs for its own work, and
+  the lack behind a service beside is in the price.
+- A good keeps the price of its ware, so that Economics and Services agree: a smith short of charcoal may ask three times as much for a repair and
+  less for a tool, of which others are brought in.
+- Old, and outside this order: goods put back in another order after a crisis came in between can leave one income sentence and the list of what is
+  made here otherwise than one change at a time would; a guild of alchemists that its maker renames can read "stopped" where it read "short".
+- The committed bundle of the engine is not built anew in a lane.
+
 ## What is next
-The type gates, the wider tests of the goods, a reading of the diff by somebody who has not seen it.
+Nothing of the order is open.
 
 ## What is red, and why
-Red at the start commit too, by the same names: tests/lint/priceLines.walker.test.js (a sentence of the Compendium on prices) and
-tests/lint/presumedThings.walker.test.js.
+Red at the start commit too, by the same names: tests/lint/priceLines.walker.test.js (a sentence of the Compendium on prices),
+tests/lint/presumedThings.walker.test.js, tests/lint/ruinFilterRoster.walker.test.js, tests/generators/bar8Income.test.js (the need list), and of
+tests/build the boundary between domain and generators, the size of the worker and the landing page's fixture.
 
 ## How to run the proof again
 npx vitest run tests/domain/townEdit/importCures.test.js tests/domain/townEdit/importTakenOff.test.js tests/domain/supply tests/data/goodsTable.test.js

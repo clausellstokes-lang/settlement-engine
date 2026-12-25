@@ -94,9 +94,11 @@ const cutOff = (plan) => plan.open <= 0 || plan.offRoad === true || plan.crises.
  * open, or where a crisis leaves more hands than work, the same of what nothing brings any more (goodsAccount.js :: cut): what the road brings is at
  * worst dear, and what nobody can work with is dear however few ask for it. Where only a poor road leads, or the sea in a siege, also of a good that
  * the price doesn't count, or nothing in it would say what is short. So little that an institution is stopped for want of it is nothing.
- * @param {GoodsAccount} account @param {string[][]} lines @param {boolean} idle more hands than work @param {Record<string, number>} [parts] the goods the price counts
+ * The ware is named as the mark of the institution names it, where one of the line stands there.
+ * @param {GoodsAccount} account @param {string[][]} lines @param {boolean} idle more hands than work @param {ReadonlyArray<string>} lacks the wares its institution lacks
+ * @param {Record<string, number>} [parts] the goods the price counts
  */
-function partEquipped(account, lines, idle, parts = {}) {
+function partEquipped(account, lines, idle, lacks, parts = {}) {
   const { goods, plan } = account;
   let part = 1;
   /** @type {string | null} */ let ware = null;
@@ -106,7 +108,7 @@ function partEquipped(account, lines, idle, parts = {}) {
     const none = had < NUM.gone && (goods[shortest].cut || cutOff(plan));
     const there = none ? NUM.leastWork : had;
     const told = plan.open > 0 && Object.keys(parts).some((use) => waresOfUse(use).some((w) => line.includes(w)));
-    if ((none || goods[shortest].cut || (cutOff(plan) && !idle && !told)) && there < part) { part = there; ware = shortest; }
+    if ((none || goods[shortest].cut || (cutOff(plan) && !idle && !told)) && there < part) { part = there; ware = line.find((w) => lacks.includes(w)) ?? shortest; }
   }
   return { part: Math.max(NUM.leastWork, part), ware };
 }
@@ -170,10 +172,10 @@ export const servicePriceOf = (account, name, house) => pricedService(account, n
 
 /**
  * The price of an entry against its usual one, and its reason.
- * @param {GoodsAccount} account @param {string} name @param {string} house the institution that offers it
+ * @param {GoodsAccount} account @param {string} name @param {string} house the institution that offers it @param {ReadonlyArray<string>} [lacks] the wares it lacks
  * @returns {{ price: number, why: string | null, ware?: string } | null} `ware`: the entry's own; null: it can't be had, nobody pays for it, or the institution pays
  */
-export function pricedService(account, name, house) {
+export function pricedService(account, name, house, lacks = []) {
   const row = serviceKindOf(name, house);
   if (!row) return { price: 1, why: null }; // a maker's own
   const { kind, entry } = row;
@@ -181,8 +183,8 @@ export function pricedService(account, name, house) {
   const { plan, goods } = account;
   if (kind === 'goods') {
     const wares = waresSold(entry);
-    const { part, ware } = partEquipped(account, linesOf(name, kind, {}), false);
-    if (ware && 1 / part > wares.reduce((most, w) => Math.max(most, goods[w].price), 1)) return { price: Math.min(NUM.dearest, 1 / part), why: `short:${goods[ware].root}` };
+    const { part, ware } = partEquipped(account, linesOf(name, kind, {}), false, lacks);
+    if (ware && 1 / part > wares.reduce((most, w) => Math.max(most, goods[w].price), 1)) return { price: Math.min(NUM.dearest, 1 / part), why: `short:${ware}` };
     if (!wares.length) return { price: 1, why: null };
     const price = wares.reduce((sum, w) => sum + goods[w].price, 0) / wares.length;
     const moves = farthest(account, wares, price > 1);
@@ -200,11 +202,11 @@ export function pricedService(account, name, house) {
   const parts = goodsInPrice(kind, entry);
   let dearer = Object.entries(parts).reduce((sum, [use, part]) => sum + part * (priceOfUse(account, use) - 1), 0);
   if (act.want < act.hands) dearer = Math.min(0, dearer);
-  const equipped = partEquipped(account, linesOf(name, kind, parts), act.want < act.hands, parts);
+  const equipped = partEquipped(account, linesOf(name, kind, parts), act.want < act.hands, lacks, parts);
   const price = Math.min(NUM.dearest, Math.max(NUM.cheapest, act.want / (act.hands * (hands * equipped.part)) * (1 + dearer)));
   const moved = (/** @type {'want' | 'hands'} */ what) => crisisThatMoves(plan, name, house, what, act[what] > 1);
   const pushes = pushesOf([
-    [equipped.ware && `short:${goods[equipped.ware].root}`, 1 / equipped.part],
+    [equipped.ware && `short:${equipped.ware}`, 1 / equipped.part],
     [whyOfGoods(account, parts, dearer), 1 + dearer],
     [[hands < 1 ? 'few' : 'many', kind].join(':'), 1 / hands],
     [[act.want > 1 ? 'want' : 'idle', moved('want')].join(':'), act.want],
@@ -216,14 +218,14 @@ export function pricedService(account, name, house) {
 /**
  * What a row stores of its price and of its reason (display/priceWords.js).
  * @param {GoodsAccount} account @param {string} name @param {string} house
- * @param {boolean} [lacks] whether its institution is short of something: "more of it than needed" then names what it means
+ * @param {ReadonlyArray<string>} [lacks] the wares its institution is short of: "more of it than needed" then names what it means
  * @returns {{ price: import('../display/priceWords.js').PriceStep | 'none', why?: string } | null} null: nothing is stored, the price is the usual one or there is none to tell
  */
-export function storedPriceOf(account, name, house, lacks = false) {
+export function storedPriceOf(account, name, house, lacks = []) {
   if (nobodyPaysFor(name, house) || housePaysFor(name, house)) return { price: NO_PRICE };
-  const priced = pricedService(account, name, house);
+  const priced = pricedService(account, name, house, lacks);
   const step = priced ? stepOfPrice(priced.price) : 'usual';
   if (!priced || step === 'usual') return null;
-  const why = lacks && priced.why === 'much' && priced.ware ? toldOf(priced.why, priced.ware) : priced.why;
+  const why = lacks.length && priced.why === 'much' && priced.ware ? toldOf(priced.why, priced.ware) : priced.why;
   return { price: step, ...(why ? { why } : {}) };
 }

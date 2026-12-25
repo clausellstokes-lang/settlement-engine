@@ -37,7 +37,8 @@ import { defenceKeepsService } from '../facts/defence.js';
 import { churchWordsHeld } from './churchWordCultures.js';
 import { liveHouseOf } from '../facts/presence.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
-import { rowMarkText, supplyOfHouse } from './supplyShown.js';
+import { rowMarkText } from './supplyShown.js';
+import { storedStopped } from './crisisStoppedRow.js';
 import { bringsWareOf } from '../supply/goodsTownInputs.js';
 
 /**
@@ -97,7 +98,7 @@ export function chainNeedLine(chain, record, first = true) {
   if (!house || ACCESS_ONLY.test(house) || !liveInstitutionNames(/** @type {Parameters<typeof liveInstitutionNames>[0]} */ (record)).includes(house)) return '';
   if (!houseDoesChainsWork(c, house)) return '';
   const account = hasGoodsAccount(/** @type {object} */ (record));
-  if (account && supplyOfHouse(record, house)?.state === 'stopped') return ''; // nothing it needs comes in: its mark says so
+  if (account && storedStopped(record, house)) return ''; // nothing it needs comes in: its mark says so
   // TAIL-DISPLAY-ECON-2 (12560, 12562): a service the town has no house for is not named: "gate control" only where a
   // gate stands; the watch's other work stays. TAIL-CLOSE-SRC-2: the home answers it (`facts/defence.js ::
   // defenceKeepsService`, over the one reader of the defence atoms), and its gate is the law: a palisade alone keeps none.
