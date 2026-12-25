@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
-import { useHandRailActions } from '../organic/DossierRail.jsx';
+import { useHandRailActions, RowLines } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
@@ -319,7 +319,7 @@ export default function TownPowersPage({ saveId, onClose }) {
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="powers">
       <div className="ek-page__top">
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>

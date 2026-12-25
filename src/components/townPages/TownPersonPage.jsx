@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { townPageCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
-import { useHandRailActions } from '../organic/DossierRail.jsx';
+import { useHandRailActions, RowLines } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
@@ -538,7 +538,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={fresh ? heading : `${W.editing} ${heading}`.trim()} data-town-page={fresh ? 'new-person' : 'person'}>
       <div className="ek-page__top">
         {!fresh && !blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         {!fresh && !blocked && engine && (engine.title || engine.standing) && <p className="tp-lead" data-town-standing="">{[engine.title, engine.standing].filter(Boolean).map(withStop).join(' ')}</p>}
         <SaveLine inRail={inRail} acts={acts} lead={fresh && !card ? W.savePlaceAdd : null} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}

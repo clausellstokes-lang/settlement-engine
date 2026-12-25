@@ -160,7 +160,7 @@ function QuickStart() {
       <p>No account is needed until you save. If you create one then, the settlement waits, and is saved once you are signed in.</p>
       <ol className="guide-steps">
         <Step>Open <Q>Forge</Q> and press <Q>Forge a settlement</Q>. Signed in, choose a size first: the button then reads <Q>Forge a town</Q>, or whatever size you chose.</Step>
-        <Step>When the settlement opens, press <Q>Save to Library</Q> under <Q>Actions</Q>: beside the page or, on a smaller screen, under the list of pages.</Step>
+        <Step>When the settlement opens, press <Q>Save to Library</Q> under <Q>Actions</Q>: beside the page or, on a smaller screen, beside the search.</Step>
       </ol>
       <p>Without an account you forge {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, its conditions left to chance, and this browser keeps it for {DRAFT_HOURS} hours. The <Q>Sample settlements</Q> do not count.</p>
       <p>With an account you can forge one after another, but only what you save is kept: save a settlement before you leave its page.</p>

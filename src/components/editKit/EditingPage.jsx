@@ -32,7 +32,7 @@ import { setLeaveGuard } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
-import { useHandRailActions } from '../organic/DossierRail.jsx';
+import { useHandRailActions, RowLines } from '../organic/DossierRail.jsx';
 import '../townPages/townPages.css';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css'; import { nextEntry } from '../../hooks/useScreenSteps.js';
@@ -420,7 +420,7 @@ export default function EditingPage({ address, saveId = null }) {
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
         {[whole?.refused, tie?.refused].map((no, i) => no && <p key={i} className="ek-page__refused" role="status">{refusalLine(no.code, String(record?.name || ''), no.detail)}</p>)}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
-        <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2>
+        <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} />
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { townPageCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
-import { useHandRailActions } from '../organic/DossierRail.jsx';
+import { useHandRailActions, RowLines } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
@@ -329,7 +329,7 @@ function AddingPage({ kind, saveId, onClose }) {
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
       <div className="ek-page__top">
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} lead={W.savePlaceNames} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, town)}</p>}
       </div>

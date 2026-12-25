@@ -51,7 +51,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
   const { laid } = useEditKit(); // QUILLS 1: the maker's own words are what their search reads
   const customTraditions = useStore(shownCustomTraditions);
   const active = isSearchActive(query);
-  const narrow = useIsMobile(360); // under 360 px "Actions" stands at the line's end, and the hint is printed whole without its example
+  const narrow = useIsMobile(432); // under 432 px the longest example does not fit beside "Actions": the hint is printed whole, without it
   const tabIds = (tabs || []).map((t) => t.id).join(' ');
   // The example: a common word this search finds on this page for this reader (dossierSearchExample.js), else none.
   const example = useMemo(() => searchExampleFor(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }),

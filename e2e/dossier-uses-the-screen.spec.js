@@ -90,9 +90,9 @@ for (const size of SIZES) {
       }
       expect(read, 'control: the pages of the dossier were read').toBeGreaterThanOrEqual(19);
       if (size.width < 1280) expect(withActions, 'control: "Actions" was read').toBeGreaterThan(5);
-      // the measure sees: a line held short is found (at a phone's width no line can be held that short)
-      await page.locator('[role="tabpanel"] .lk-page').first().evaluate((el) => { const p = document.createElement('p'); p.textContent = 'one word and another '.repeat(12); p.style.width = '14em'; p.style.maxWidth = '14em'; el.append(p); });
-      expect((await page.evaluate(shortLines, PAGE)).length, 'control: a short line is found').toBeGreaterThan(size.width < 400 ? -1 : 0);
+      // the measure sees: a line held short is found
+      await page.locator('[role="tabpanel"] .lk-page').first().evaluate((el) => { const p = document.createElement('p'); p.textContent = 'one word and another '.repeat(12); p.style.width = '9em'; p.style.maxWidth = '9em'; el.append(p); });
+      expect((await page.evaluate(shortLines, PAGE)).length, 'control: a short line is found').toBeGreaterThan(0);
     });
   });
 }

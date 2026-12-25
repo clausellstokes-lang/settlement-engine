@@ -27,6 +27,10 @@
 .tp-name { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); }
 /* THE NAMES OF AN ADDING PAGE (LISTS 1; the owner's words of 2026-12-22): presses in columns, each in the middle of its own */
 .tp-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr)); gap: 0.125rem 0.5rem; justify-items: center; align-items: center; }
+/* THREE at a desk, as they were, on a page that edits words (a tie's kinds, a conflict's), however wide its line is now: no extra columns (the owner's words of
+   2026-12-25) */
+.ek-page__body .tp-names { grid-template-columns: repeat(auto-fill, minmax(max(9.25rem, (100% - 1rem) / 3), 1fr)); }
+@container lkpage (40.01rem <= width < 46.25rem) { .ek-page__body .tp-names { grid-template-columns: repeat(auto-fill, minmax(max(9.25rem, (100% - 0.5rem) / 2), 1fr)); } } /* two on a tablet, as they were */
 /* the one line at their head: what the red ink means, only its own two words in it */
 /* (each rule names the page's part: the page's own `.lk-page p` and `.lk-page section` take the plain margins away) */
 .tp-body--names .tp-key { font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 1.25rem; }
