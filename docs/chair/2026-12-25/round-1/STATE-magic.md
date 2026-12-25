@@ -70,6 +70,8 @@ Left, with the reason:
 - For the chair's registers: presumedThings holds two new texts of mine (sentences 3 and 5) and five rows of lines that are gone (DS-DEF-5
   ARCANE: wizard's tower 2 and ARCANE: practitioners 1 and 2; DS-GEN-17 LETTERED 1). Two new words of the fact vocabulary, vetoable by the
   owner: `caster`, and `magic at hand` with its four steps.
+- vite.config.js pins magicAtHand.js and crimeOfMagic.js beside the facts they read. Without the two rows two lazy chunks wait for each other and
+  the built site does not start (scripts/boot-smoke.mjs shows it). magicReliance.js imports nothing of src/domain/facts for the same reason.
 - The two bundles of supabase/functions/_shared are not built again here, as the lanes before this one left them.
 
 Tests set to the new truth, each with its reason beside it: slipsDefenceLines, wardedWeaponsNeedMagic, compendiumTrueLists, sheet10OutlookLines,

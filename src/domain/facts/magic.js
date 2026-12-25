@@ -15,6 +15,7 @@
  */
 import { magicLedger } from '../magicLedger.js';
 import { magicWorksAt } from '../worldPulse/magicWorksAt.js';
+import { MAGIC_ECONOMY } from '../magicReliance.js'; // the economy's words for magic, beside the share of the income they name
 import { withoutCrownTitles } from '../seat/seatOffice.js'; // a crown's title names no mage (GOVERNMENT ONE 7)
 
 /** @typedef {import('../magicLedger.js').MagicLedgerSource} MagicSource */
@@ -122,11 +123,6 @@ export function defenceHoldsDruidic(record) {
   return defenceTraditionsOf(record)?.hasDruid === true;
 }
 
-/** The economy's words for magic's goods and income (the record's export and income names: "Alchemical trade (potions,
- * reagents)", "Potions and elixirs", "Alchemical reagents", "Arcane reagents", "Apothecary & Alchemy", "Arcane Industry",
- * "Spellcasting Services"). */
-const MAGIC_ECONOMY = /alchem|\bmagic|\barcane|enchant|\bspell|potion|elixir|\bscroll/i;
-
 /**
  * WHETHER THE ECONOMY SPEAKS OF MAGIC'S ECONOMIC ROLE (W2-C-LEAVES-SIDE item 7, 2026-11-13; the cut's #1086: "Economic
  * role: absent" on the Magic tab beside an alchemical export and an Alchemist quarter). The chair's ruling: a role row
@@ -147,19 +143,6 @@ export function economyShowsMagic(record) {
       const source = /** @type {{ source?: unknown } | null} */ (x)?.source;
       return typeof source === 'string' && MAGIC_ECONOMY.test(source);
     });
-}
-
-/**
- * HOW MUCH OF THE INCOME COMES BY MAGIC, as a share of one: the income rows whose own words name it (`economicState.incomeSources`).
- * @param {unknown} record the settlement record
- * @returns {number}
- */
-export function incomeByMagicShare(record) {
-  const rows = /** @type {{ economicState?: { incomeSources?: unknown } | null } | null | undefined} */ (record)?.economicState?.incomeSources;
-  return (Array.isArray(rows) ? rows : []).reduce((sum, row) => {
-    const { source, percentage } = /** @type {{ source?: unknown, percentage?: unknown }} */ (row ?? {});
-    return typeof source === 'string' && MAGIC_ECONOMY.test(source) && Number(percentage) > 0 ? sum + Number(percentage) / 100 : sum;
-  }, 0);
 }
 
 /**
