@@ -3,17 +3,21 @@
 Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586. The lane has ended. In it: lane/join-7-2026-12-25 at 148fa09c80,
 lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b11aaaa10. No pull request, by the order.
 
+## After the second reader, by the chair
+
+- Seven lines were reworded (the four with "a stranger", and the three too grand for a small place).
+- Who rules, and who came with a crisis, now sees that crisis from the inside (`cellsOfToday` in src/domain/display/powerSays.js):
+  - the Occupiers have lines of their own about the settlement they hold, in every crisis and in a forced quiet; those who resist them keep the lines of the held;
+  - each power that a crisis raises (the Grain Holders, the Creditors, the Newcomers, the new, the breakaway and the old faith, the Rebels, the risen of an insurgency) has lines of its own about
+    that crisis, whosever turn it is, also under a new name;
+  - in a dispute over who rules, and where nobody has been chosen, the power in the seat has lines of its own, one pair for each of the ten speakers and each of the two crises;
+  - where people leave, nobody speaks of newcomers.
+- 69 new lines, so 3458 stand. Tests: "who rules and who came with a crisis see it from the inside" in tests/domain/display/powerSays.test.js; the helper powerSaysStandIn.js knows the new cells.
+
 ## For the chair
 
-1. Four lines use "a stranger", which the style law strikes (tests/lint/styleLaw, red before this lane, names them now). No line was changed here:
-   - elders, merchants we.less.friends: "When a stranger wants to sell here they bring him round to us first."
-   - merchants, nobility we.less.friends: "They sit next to us in the good coat when a stranger wants to see who runs the {place}."
-   - military, crisis.wartime: "Every time a stranger comes up the road, somebody's mother runs out to ask."
-   - nobility, crisis.indebted: "The rents come in, and a stranger counts them before we do."
-2. Every line with {place} that a small place can draw was read with "thorpe" and with "hamlet" in it. No line reads "an hamlet". Three sound too grand for so small a place:
-   - merchants, nobility we.more.none: "We sent them the {place}'s bill like everybody else, and we've never liked to ask if they got it."
-   - merchants, crime we.more.none: "There's a line in the {place}'s accounts that we've agreed not to ask about."
-   - nobility, place.rich: "Half the {place} is sitting for its portrait. Our grandfather's looking rather dusty."
+1. Answered: the four lines with "a stranger" are reworded by the chair, and tests/lint/styleLaw names no line of this lane any more.
+2. Answered: the three lines too grand for a small place are reworded by the chair.
 3. The smallest size prints "thorpe", not "thorp": the site prints it so everywhere, on that page too ("Thorpe"). placeWordOf answers "thorp"; the site's own print step makes it "thorpe".
 4. The first page weighs 39 bytes more (22 when packed), about the length of the late file's name, which the built site lists so that it can fetch it. The lines are not in it.
 5. tests/lint/priceLines: four spoken lines are allowed there singly, each with its reason (three remarks of the merchants on prices, and "yes, dear").
@@ -57,15 +61,15 @@ lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b
 2. "Their own place": the label of the line a power says of itself, there too.
 3. "The thorpe", "The hamlet", "The village", "The town", "The city": the label of the line about the settlement, there too.
 4. "Could contend, bound to the Artisans": in the seat's list and in the power's row; the name is the ruler's.
-5. The 3389 lines of src/data/powerSays/, written on their own lane.
+5. The 3458 lines of src/data/powerSays/: 3389 written on their own lane, 69 by the chair after the second reader.
 
 ## The proof
 
-- The files: 3389 lines, each once; every cell that can be asked holds one and none stands that is never asked; 4 to 24 words, a full stop or a question mark, no slot but {place}, no
+- The files: 3458 lines, each once; every cell that can be asked holds one and none stands that is never asked; 4 to 24 words, a full stop or a question mark, no slot but {place}, no
   exclamation mark, long dash, figure or curly mark, and no name of a power, house, god or office.
 - 300 forged settlements of six sizes, over the real lines and a stand-in: every power has its rows, no sentence twice on a page, none that a conflict, a tie or a description
   says there, nothing written into the record, and the same choice on a copy shared with its secrets.
-- All 3389 lines were searched for what a small place may lack. None names a hall, a gate, a town wall, a market square, a watch house, a guild, a bridge, a harbour, an inn or a mill.
+- All 3458 lines are searched for what a small place may lack. None names a hall, a gate, a town wall, a market square, a watch house, a guild, a bridge, a harbour, an inn or a mill.
   Nineteen cells hold lines that name streets; two of them were cells a small place could draw.
 - 90 forged thorpes, hamlets and villages: no line names the house of the faithful where none stands, none names streets, every row has its words, nothing is said twice; and where a
   house stands those lines are still drawn.
@@ -75,14 +79,14 @@ lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b
   own. Nothing cut, no sideways scroll. Read whole by eye: Black Crag, the village and the metropolis; the print of a metropolis. The Chronicle was read by test, not by eye.
 - After looking: the words stand upright, for a column of italics under the card's quote read as one long quote; the print keeps a power's card whole, for a card once broke
   with an empty frame at the foot of a page.
-- The built site: first page 1145226 bytes (371357 packed) against join-7's 1145187 (371335). The lines are a file of their own, 291283 bytes (88161 packed). boot-smoke passes.
+- The built site: first page 1145226 bytes (371357 packed) against join-7's 1145187 (371335). The lines are a file of their own, 297769 bytes (89326 packed). boot-smoke passes.
 - tests/property/espionageRiderDormancyFence: its number has not moved.
 
 ## What is red and why
 
-No test is red that is not red in join-7 without this lane. After the last merge, tests/lint and tests/architecture (277 files, each run alone, here and over join-7 at 148fa09c80): the
+No test is red that is not red in join-7 without this lane. On the last tree, tests/lint and tests/architecture (277 files, each run alone, here and over join-7 at 148fa09c80): the
 same 112 failing tests in the same 56 files on both sides. tests/lint/poolDominance.walker did not end within 200 seconds on either side, so it says nothing here. Before that merge 513 test files were run here and there (every file that names a changed one, and those two), and before that
-tests/build, design, docs and content. The one list that still holds something of this lane is styleLaw's, point 1 above.
+tests/build, design, docs and content. styleLaw is red in join-7 too, and names no file of this lane.
 Red in join-7 itself: tests/build/generationWorkerLazy once the site is built, the generation worker over its ceiling.
 
 ## The proof, run again

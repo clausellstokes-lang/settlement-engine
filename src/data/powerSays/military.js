@@ -521,6 +521,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "Everybody's giving orders at once, and not one of them can say who's paying.",
       "They all want us standing behind them. There's only so many of us.",
     ],
+    'crisis.politically_fractured.rules': [
+      "We give an order and get asked whose side it's for.",
+      "There's roads here we used to walk down without thinking, and now we send word first.",
+    ],
     'crisis.indebted': [
       "When somebody comes to collect, are we meant to stop them or help them load?",
       "We're paid last now. We know, because we carry the box out to them.",
@@ -541,6 +545,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "Nobody's left to give orders, so we're still carrying out the last ones.",
       "We're guarding an empty room, all night, in turns.",
     ],
+    'crisis.succession_void.rules': [
+      "We're keeping the {place} for whoever's next. Nobody can tell us who to look out for.",
+      "Everybody who wants the job has asked us to stand behind them. We've said we're busy standing here.",
+    ],
     'crisis.monster_pressure': [
       "Whatever's out there has stopped being scared of the fire.",
       "If you've got to go past the last field, keep shouting back to us.",
@@ -556,7 +564,7 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.slave_revolt': ["We've all seen how they were kept. Not many of us would drag them back."],
     'crisis.wartime': [
       "The young ones ask what it'll be like. We tell them to pack socks.",
-      "Every time a stranger comes up the road, somebody's mother runs out to ask.",
+      "Every time a man comes up the road, somebody's mother runs out to ask.",
     ],
     'crisis.mass_migration': [
       "We've given up our beds to some of them. They sleep with their boots on, same as us.",

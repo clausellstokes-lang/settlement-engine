@@ -16,7 +16,7 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       'we.more.none': ["We've been meaning to have a word about their prices for a good few winters."],
       'we.less.friends': [
         "They come to us before they've unhitched, and they save the bad news till we've eaten.",
-        "When a stranger wants to sell here they bring him round to us first.",
+        "When somebody new wants to sell here they bring him round to us first.",
         "They'd sooner lose a sale than go against us.",
         "They'll keep something back for whoever we say has had a bad year.",
         "All those roads, and they come home and ask us about a fence.",
@@ -313,6 +313,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     ],
     'crisis.occupied': ["You have to get off the road for them now. Some of us need a hand to do it."],
     'crisis.politically_fractured': ["There's a meeting in every kitchen, and we've been asked to all of them."],
+    'crisis.politically_fractured.rules': [
+      "We settle a thing in the morning, and by dinner there's another lot settling it again.",
+      "They can't agree whether we're in charge, so they all come and argue about it at ours.",
+    ],
     'crisis.indebted': [
       "Somebody must have shaken hands on all this money. None of us remembers being there.",
       "We were brought up to be ashamed of owing a neighbour an egg. What do you do about all this?",
@@ -326,6 +330,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.succession_void': [
       "We remember who it was promised to. The trouble is we each remember somebody different.",
       "People keep coming to ask us who they should ask.",
+    ],
+    'crisis.succession_void.rules': [
+      "We said we'd carry on till somebody's picked, and none of us is getting any younger.",
+      "Name anybody and somebody's aunt stops speaking to us. So we haven't named anybody.",
     ],
     'crisis.monster_pressure': ["The far fields have gone back to weeds, and it's always somebody else's turn to go out there."],
     'crisis.insurgency': [

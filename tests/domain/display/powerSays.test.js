@@ -4,7 +4,7 @@
  */
 import { describe, expect, test } from 'vitest';
 import { CRISIS_KINDS } from '../../../src/domain/facts/crisisKind.js';
-import { SPEAKERS, cellsAbout, placeCellOf, placeWordOf, powerSaysOf, speakerOf, standingOf, tieBetween } from '../../../src/domain/display/powerSays.js';
+import { INSIDE, RULE_CRISES, SPEAKERS, cellsAbout, placeCellOf, placeWordOf, powerSaysOf, speakerOf, standingOf, tieBetween } from '../../../src/domain/display/powerSays.js';
 import { saysLabelOf } from '../../../src/lib/powerSays.js';
 import { PAIR_CELLS, restCellsOf, spokenOfBy, standInLines } from '../../helpers/powerSaysStandIn.js';
 
@@ -21,6 +21,12 @@ const saysOf = (settlement, options) => powerSaysOf(settlement, LINES, options);
 const textOf = (says, name, of) => says.get(name)?.find((r) => r.of === of)?.text;
 const selfOf = (says, name) => says.get(name)?.find((r) => r.about === 'self')?.text;
 const placeOf = (says, name) => says.get(name)?.find((r) => r.about === 'place')?.text;
+/** The powers a crisis raises, by the names they are born with today: the crisis and the lines each is given of it. */
+const RAISED = [
+  ['The Grain Holders', 'famine', 'own'], ['The Creditors', 'indebted', 'own'], ['The Newcomers', 'mass_migration', 'own'], ['The Rebels', 'slave_revolt', 'own'],
+  ['The New Faith', 'religious_conversion', 'new'], ['The Breakaway Faith', 'religious_conversion', 'breakaway'], ['The Old Faith', 'religious_conversion', 'old'],
+  ...["The People's Cause", 'Reform Movement', 'The Commons for Reform', "Journeymen's League", 'Loyalist Noble Opposition', 'The Reforming Landholders'].map((name) => [name, 'insurgency', 'own']),
+];
 
 describe('every combination gives a line', () => {
   const words = (of) => ({ merchants: 'Merchants', artisans: 'Artisans', religion: 'Religion', military: 'Military', nobility: 'Nobility', mages: 'Arcane', crime: 'Organized Crime', elders: 'Elders', officials: 'Officials', general: 'The Newcomers' }[of]);
@@ -54,11 +60,13 @@ describe('every combination gives a line', () => {
         }
         for (const legitimacy of ['Endorsed', 'Tolerated', 'Contested']) for (const isGoverning of [true, false]) ask(place({ tier, legitimacy, factions: [row(words(speaker), 20, { isGoverning }), row(other, 19, { isGoverning: !isGoverning })] }));
         for (const [prosperity, stability] of [['Poor', 'Stable'], ['Wealthy', 'Stable'], ['Moderate', 'Tense (x)'], ['Moderate', 'Rigid'], ['Moderate', 'Stable']]) ask(place({ tier, prosperity, stability, factions: [row(words(speaker), 20)] }));
-        for (const type of CRISIS_KINDS) ask(place({ tier, stress: [{ type }], factions: [row(words(speaker), 20)] }));
+        for (const type of CRISIS_KINDS) for (const isGoverning of [true, false]) ask(place({ tier, stress: [{ type }], factions: [row(speaker === 'general' ? 'The Lamplighters' : words(speaker), 20, { isGoverning }), row(other, 19, { isGoverning: !isGoverning })] }));
         for (const power of [10, 30]) ask(place({ tier, factions: [row(words(speaker), 20), row('The Newcomers', power), row('The Occupiers', 5)] }));
         ask(place({ tier, factions: [row(words(speaker), 20), row('The Second Ones', 5, { contestsNiche: words(speaker), of: { merchants: 'merchant', artisans: 'craft', religion: 'religious', military: 'military', nobility: 'noble', mages: 'arcane', crime: 'criminal' }[speaker] })] }));
       }
     }
+    for (const [name, type] of RAISED) ask(place({ stress: [{ type }], factions: [row('Merchants', 20, { isGoverning: true }), row(name, 12)] }));
+    ask(place({ stress: [{ type: 'occupied' }], factions: [row('The Occupiers', 30, { isGoverning: true }), row('Merchants', 20)] }));
     expect(all).toEqual([]);
     expect(SPEAKERS.flatMap((speaker) => restCellsOf(speaker).map((cell) => `${speaker} ${cell}`)).filter((cell) => !reached.has(cell))).toEqual([]);
   });
@@ -157,7 +165,7 @@ describe('the settlement as it is today', () => {
     expect(CRISIS_KINDS).toHaveLength(15);
     for (const type of CRISIS_KINDS) {
       const says = saysOf(place({ factions: THREE, prosperity: 'Poor', stability: 'Tense', stress: [{ type }] }));
-      expect([...says.keys()].map((name) => placeOf(says, name))).toEqual([expect.stringContaining(`artisans crisis.${type} `), expect.stringContaining(`merchants crisis.${type} `), expect.stringContaining(`crime crisis.${type} `)]);
+      expect([...says.keys()].map((name) => placeOf(says, name))).toEqual([expect.stringContaining(`artisans crisis.${type}${RULE_CRISES.includes(type) ? '.rules' : ''} `), expect.stringContaining(`merchants crisis.${type} `), expect.stringContaining(`crime crisis.${type} `)]);
     }
   });
   test('two crises: the powers take turns in the order of the page', () => {
@@ -166,6 +174,45 @@ describe('the settlement as it is today', () => {
   });
   test('a crisis of the maker\'s own is no kind of ours: they speak of the day', () => {
     expect(placeOf(saysOf(place({ factions: THREE, stress: [{ type: 'the_long_night' }] })), 'Merchants')).toContain('place.quiet');
+  });
+});
+
+describe('who rules and who came with a crisis see it from the inside', () => {
+  const named = { merchants: 'Merchants', artisans: 'Artisans', religion: 'Religion', military: 'Military', nobility: 'Nobility', mages: 'Arcane', crime: 'Organized Crime', elders: 'Elders', officials: 'Officials', general: 'The Lamplighters' };
+  test('nobody chosen to rule, or nobody agreed on: each of the ten in the seat has lines of its own, and the others the plain ones', () => {
+    for (const type of RULE_CRISES) for (const speaker of SPEAKERS) {
+      const other = speaker === 'merchants' ? 'Artisans' : 'Merchants'; const tier = speaker === 'elders' ? 'village' : 'town';
+      const says = saysOf(place({ tier, stress: [{ type }], factions: [row(named[speaker], 20, { isGoverning: true }), row(other, 30)] }));
+      expect(placeOf(says, named[speaker]), `${speaker} in the seat`).toMatch(new RegExp(`^${speaker} crisis\\.${type}\\.rules \\d`));
+      expect(placeOf(says, other), `${other} beside ${speaker}`).toMatch(new RegExp(`^${other.toLowerCase()} crisis\\.${type} \\d`));
+    }
+  });
+  test('each power a crisis raised speaks of that crisis as its own, whatever else stands and whosever turn it is', () => {
+    expect(RAISED.map(([, type, cell]) => `crisis.${type}.${cell}`).filter((cell, at, all) => all.indexOf(cell) === at).sort()).toEqual([...new Set(Object.values(INSIDE))].sort());
+    for (const [name, type, cell] of RAISED) {
+      for (const stress of [[{ type }], [{ type: 'wartime' }, { type }], [{ type }, { type: 'wartime' }]]) {
+        for (const factions of [[...THREE, row(name, 12)], [row(name, 40, { isGoverning: true }), ...THREE.map((r) => ({ ...r, isGoverning: false }))]]) {
+          expect(placeOf(saysOf(place({ factions, stress })), name), `${name}, ${JSON.stringify(stress)}`).toMatch(new RegExp(`^general crisis\\.${type}\\.${cell} \\d`));
+        }
+      }
+      const renamed = saysOf(place({ factions: [...THREE, row('The Eel Party', 12, { formerNames: [name] })], stress: [{ type }] }));
+      expect(placeOf(renamed, 'The Eel Party'), `${name} under a new name`).toMatch(new RegExp(`^general crisis\\.${type}\\.${cell} \\d`));
+      expect(placeOf(saysOf(place({ factions: [...THREE, row(name, 12)] })), name), `${name} when it is over`).toMatch(/^general place\.quiet/);
+      expect(placeOf(saysOf(place({ factions: [...THREE, row(name, 12)], stress: [{ type: 'wartime' }] })), name), `${name} in another crisis`).toMatch(/^general crisis\.wartime \d/);
+    }
+  });
+  test('the occupiers speak of the settlement they hold, in every crisis and in a forced quiet; those who resist them speak as the held', () => {
+    for (const more of [{}, { stability: 'Enforced Order' }, { prosperity: 'Poor' }, { stress: [{ type: 'occupied' }] }, { stress: [{ type: 'occupied' }, { type: 'famine' }] }, { stress: [{ type: 'famine' }, { type: 'occupied' }] }]) {
+      const says = saysOf(place({ factions: [row('The Occupiers', 40, { isGoverning: true }), row('Resistance Network', 8), row('Merchants', 20)], ...more }));
+      expect(placeOf(says, 'The Occupiers'), JSON.stringify(more)).toMatch(/^general place\.occupiers \d/);
+    }
+    const held = saysOf(place({ factions: [row('The Occupiers', 40, { isGoverning: true }), row('Resistance Network', 8), row('Merchants', 20)], stress: [{ type: 'occupied' }] }));
+    expect(placeOf(held, 'Resistance Network')).toMatch(/^general crisis\.occupied \d/); expect(placeOf(held, 'Merchants')).toMatch(/^merchants crisis\.occupied \d/);
+  });
+  test('people who leave are not the newcomers the lines speak of', () => {
+    const says = (direction) => saysOf(place({ factions: THREE, stress: [{ type: 'mass_migration', direction }] }));
+    expect(placeOf(says('arrivals'), 'Merchants')).toContain('crisis.mass_migration'); expect(placeOf(says(undefined), 'Merchants')).toContain('crisis.mass_migration');
+    expect(placeOf(says('departures'), 'Merchants')).toContain('place.quiet');
   });
 });
 

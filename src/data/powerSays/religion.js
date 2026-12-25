@@ -557,6 +557,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "Nobody agrees who decides, so they ask us, and then they don't agree with us either.",
       "Everyone who says they're in charge wants our blessing. We've told them to agree first.",
     ],
+    'crisis.politically_fractured.rules': [
+      "We tell everybody what we've decided, and some of them go off to ask somebody else.",
+      "Half the {place} does as we say. The other half's praying we'll see sense.",
+    ],
     'crisis.indebted': [
       "People are working off a debt they never saw, and asking us whose fault it was.",
       "There are babies born here already owing money to somebody they'll never meet.",
@@ -576,6 +580,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.succession_void': [
       "Quarrels that used to go up there come to us now, mostly at supper.",
       "We pray for whoever runs things, and then we stop, because there's nobody to name.",
+    ],
+    'crisis.succession_void.rules': [
+      "We said we'd look after things till somebody was chosen, and forgot to ask how long that takes.",
+      "The ones who'd like to be next have all started coming to prayers.",
     ],
     'crisis.monster_pressure': [
       "People stop at our door before they go out to the fields, and again when they're back.",

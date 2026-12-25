@@ -489,6 +489,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     ],
     'crisis.occupied': ["The ones who took the {place} stand behind you while you mend their boots."],
     'crisis.politically_fractured': ["We've had three different orders about one door. Somebody wants it bricked up."],
+    'crisis.politically_fractured.rules': [
+      "Nobody'll hold the other end of anything till they've heard whose idea it was.",
+      "We said the road wants mending, and now it's a question of whose road.",
+    ],
     'crisis.indebted': [
       "It's an hour longer every day till the debt's paid off. We've seen the sum.",
       "You could sell every tool in the {place} and it wouldn't cover what's owed.",
@@ -502,6 +506,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.succession_void': [
       "More than one person's been in to ask what a big chair costs.",
       "Who do we send the bill to? We're quite serious.",
+    ],
+    'crisis.succession_void.rules': [
+      "There's an empty chair at the top of the table, and we keep hanging our coats on it.",
+      "Somebody's got to be next. We've all got something that needs finishing first.",
     ],
     'crisis.monster_pressure': ["Everyone who works out in the fields wants a longer handle on things."],
     'crisis.insurgency': [
