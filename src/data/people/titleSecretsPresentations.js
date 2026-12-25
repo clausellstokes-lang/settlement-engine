@@ -2148,7 +2148,7 @@ const ROWS = [
       "The buyers believe nothing was written down"),
   ], [
     P("cautious", "Ordinary and quiet, with eyes that never stop moving.",
-      "Will not be seen talking to a stranger."),
+      "Will not be seen talking to anyone new."),
     P("transactional", "Cold and exact. Talks about people as cargo.",
       "Anything can be arranged, for a price paid first."),
     P("dismissive", "Uninterested in anyone who is not buying or selling.",

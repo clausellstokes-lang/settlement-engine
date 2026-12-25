@@ -873,7 +873,7 @@
     },
     {
       "id": "economy__stable__dominant.goal",
-      "text": "Turn their hold on the trade into a charter, a monopoly or a say in how the place is run.",
+      "text": "Turn their hold on the trade into a charter, a monopoly or a say in government.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1165,7 +1165,7 @@
     },
     {
       "id": "crafts__stable__dominant.goal",
-      "text": "Turn their hold on the trade into a charter, a monopoly or a say in how the place is run.",
+      "text": "Turn their hold on the trade into a charter, a monopoly or a say in government.",
       "needs": [],
       "excludes": [],
       "crisis": [],

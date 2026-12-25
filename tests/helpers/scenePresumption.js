@@ -160,7 +160,8 @@ const LONG_PRESENCE = 'it shows the long presence of the trade, not the work of 
 /** NAMED EXCLUSIONS: a (line, presumption) the detector finds and judges TRUE, with its reason; `line` is the template (`{name}` for the settlement). */
 export const EXCLUDED = Object.freeze(/** @type {ReadonlyArray<{ line: string, presumes: string, why: string }>} */ ([
   { line: 'Soot from the forges has darkened the house fronts of {name} nearest the smithies.', presumes: 'house at work', why: LONG_PRESENCE },
-  { line: 'More than one person you pass has the burn-scarred hands of someone who works at a forge.', presumes: 'house at work', why: LONG_PRESENCE },
+  // 5645ad2bd6 put this line in the place of the burn-scarred hands, which stood here with the same judgement; the list had not followed it
+  { line: 'Years of cinders from the forges are trodden into the lanes outside their doors.', presumes: 'house at work', why: LONG_PRESENCE },
   { line: 'Old horseshoes and broken tools lie in a pile behind a smithy, waiting to go back into the fire.', presumes: 'house at work', why: LONG_PRESENCE },
   { line: 'The lane is all hoofprints and dung, and you have to watch where you step.', presumes: 'house at work', why: 'a few animals leave as much, and a house short of livestock keeps some' },
 ]));

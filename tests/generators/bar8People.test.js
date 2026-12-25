@@ -59,6 +59,9 @@ const HELD_ROWS = Object.entries(STRESS_INSTITUTION_EFFECTS).flatMap(([crisis, r
 /** The holder-tested row a card's secret was dealt from, or null. @param {any} card */
 const heldRowOf = (card) => { const what = String(card?.secret?.what || ''); return HELD_ROWS.find((h) => what.startsWith(h.head)) || null; };
 
+/** The card as the holder test reads it once the seat is given: who bears the seat's own title is the settlement's head. @param {any} s @param {any} card */
+const asSeated = (s, card) => (card?.role && card.role === s?.powerStructure?.seat?.title ? { ...card, role: 'Headman' } : card);
+
 describe('BAR8 K-PEOPLE (14f) · a crisis secret of command is dealt only to its holder', () => {
   it('the ten rows that presume a command or an office carry a holder test, in the very rare rows\' keys; every pool keeps three rows for anyone', () => {
     expect(HELD_ROWS.length).toBe(10);
@@ -90,10 +93,22 @@ describe('BAR8 K-PEOPLE (14f) · a crisis secret of command is dealt only to its
     const failures = collectSeedFailures(SEEDS, (seed) => {
       for (const n of born(seed).npcs || []) {
         const h = heldRowOf(n);
-        if (h) expect(crisisHolderAdmits(h.row.holder, n), `${seed}: ${n.name}, ${n.role} (${n.category}) holds "${h.head}"`).toBe(true);
+        // 2026-12-25: the secret is dealt before the seat is given; a card that bears the seat's own title is the settlement's head, whatever it was called
+        if (h) expect(crisisHolderAdmits(h.row.holder, asSeated(born(seed), n)), `${seed}: ${n.name}, ${n.role} (${n.category}) holds "${h.head}"`).toBe(true);
       }
     });
     expectNoSeedFailures(failures, 'a crisis secret of command on its holder');
+  });
+
+  it('the governor of r2s-famine-town-1 may have sold its stores, though the title is the culture\'s own; no other house of the town takes that from the seat', () => {
+    const s = born('r2s-famine-town-1');
+    const row = HELD_ROWS.find((h) => /emergency stores/.test(h.head))?.row.holder;
+    const head = s.npcs.find((/** @type {any} */ n) => n.role === s.powerStructure.seat.title);
+    expect(head?.name, 'someone bears the title of the seat').toBeTruthy();
+    expect(crisisHolderAdmits(row, asSeated(s, head))).toBe(true);
+    const others = s.npcs.filter((/** @type {any} */ n) => n !== head && !crisisHolderAdmits(row, n));
+    expect(others.length, 'the rest of the town').toBeGreaterThan(5);
+    expect(others.filter((/** @type {any} */ n) => crisisHolderAdmits(row, asSeated(s, n)))).toEqual([]);
   });
 
   it('THE POSITIVE: the watch captain\'s sortie and the granary reeve\'s stores are still dealt', () => {

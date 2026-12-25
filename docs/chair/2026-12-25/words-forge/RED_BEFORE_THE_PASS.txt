@@ -1,5 +1,5 @@
 RED AT THE END OF WORDS FORGE AND RED AT e604dbd5d4 TOO, BEFORE THE PASS (run there; not in OLD_REDS.txt)
-200 cases in 114 files. The towns moved or a number did, not the words. Paths are under tests/.
+198 cases in 113 files. The towns moved or a number did, not the words. Paths are under tests/.
 
 data/sampleSettlements.test.js  (1)
     the fork doors ? the forker is resolved, never assumed guard-the-guard: the scan actually finds the fork doors
@@ -45,9 +45,6 @@ generators/bar3PowersLines.test.js  (2)
     BAR3-POWERS ? a power line claims no more than the record bears (P3) C21481 r2r-town-54: "Each props up the other." refused; "but the two are now at odds over" prints instead
     BAR3-POWERS ? a power line claims no more than the record bears (P3) C51168 r2r-town-86: "and both are stronger for it. ?" refused; "Even so, the two are now at odds over" prints instead
 
-generators/bar4ScenePresumption.test.js  (1)
-    kind A1: no arrival or overview line shows what the town's present state denies the detector finds no instance in any of the 720 (a finding names the line, its presumption and the state)
-
 generators/bar6RecordGuards.test.js  (2)
     BAR6-RECORD (a): what a house can make (6c-arms) a part-time smith or a lone village blacksmith makes no fine arms on any list; Blacksmiths (3-10) do
     BAR6-RECORD (b): the pair lines are one fact each (6c-unsold, 6c-halfway) raw sand leaves only beside a glasshouse; charcoal only beside a charcoal burner
@@ -58,9 +55,8 @@ generators/bar7Lines.test.js  (1)
 generators/bar8Income.test.js  (1)
     BAR8 J-INCOME items 3 and 4: the need list reads the gap rows and the houses that deal in a good the towns of the sample: no need the record's own gap rows or service rows say is brought in or dealt in
 
-generators/bar8People.test.js  (2)
+generators/bar8People.test.js  (1)
     BAR8 K-PEOPLE (13b) ? a tie that holds someone inside stands where a prison does THE POSITIVE: a town with a prison keeps the held friend (r2r-city-61)
-    BAR8 K-PEOPLE (14f) ? a crisis secret of command is dealt only to its holder no card of these towns carries a holder-tested secret it fails
 
 generators/bar8Scenes.test.js  (1)
     BAR8-SCENES item 1a (11e.stalls): a house the siege leaves bare with every chain Impaired is not at work C5157, bar0-city-under_siege+famine-rand-47: the Wizard's tower, every reagent chain Impaired: no stalls of reagents

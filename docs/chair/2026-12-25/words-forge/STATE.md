@@ -18,28 +18,42 @@ tests/data, tests/joins, tests/build (texts only), tests/simulation. The list: r
 - The whole of the five folders at 1da3ac0ccf: 7429 tests, 233 red (356 at the second push), sorted below.
 
 ## What is next
-- Nothing of the words is left open here but the two sentences below. The joining takes the bundle, the landing fixture and the goldens.
+- Nothing of the words is left open here. The joining takes the bundle, the landing fixture and the goldens.
 
-## What is red and why (233)
-- 3 are of the pass: the two sentences below (their tests stay red till the sentences are settled), and
-  tests/simulation/presetLightingWitness.test.js, a recorded bit witness of whole worlds, whose record belongs to the joining.
-- Beside the 233, 6 files of tests/build (engineGenerateRefusalLog, BodyRead, CallerBucket, RecordOpsRest, engineTownChange, engineTownChangeForced) do
-  not load: engineBundle.js has no applyTownChange. Of the 233: landingFixtureFreshness (2) and sitemap (1). One of the six files and
-  these three cases were run at e604dbd5d4 and are red there; the other five fail by the same missing export.
+## What is red and why (229: the 233 of the whole run at 1da3ac0ccf, less the four cured since; the touched files were run again)
+- 1 is of the pass: tests/simulation/presetLightingWitness.test.js, a recorded bit witness of whole worlds, for the joining.
+- Beside the 229, 6 files of tests/build (engineGenerateRefusalLog, BodyRead, CallerBucket, RecordOpsRest, engineTownChange,
+  engineTownChangeForced) do not load: engineBundle.js has no applyTownChange. One of them was run at e604dbd5d4 and fails there too.
+- 3 of tests/build: landingFixtureFreshness (2) and sitemap (1), red at e604dbd5d4 too.
 - 27 stand in OLD_REDS.txt.
-- 200 stand in RED_BEFORE_THE_PASS.txt beside this file. The list of the chair calls them new, but they are red at e604dbd5d4 as
-  well, one by one: the towns had moved before the pass, or a count, a golden or a hash. They were left as they are. Three things in
-  them may be more than an old seed: bar4ScenePresumption (cinders "from the forges" in three towns whose smiths stand idle),
-  bar8People (the crisis secret of command), faultsWatch (the lawless row and the court's ties).
+- 198 stand in RED_BEFORE_THE_PASS.txt beside this file, red at e604dbd5d4 one by one.
 
-## Sentences of the pass held to be wrong (no sentence was changed)
-1. src/generators/npcStructure.js, economy__stable__dominant: "Turn their hold on the trade into a charter, a monopoly or a say in how
-   the place is run." It has 20 words, and a goal that is said aloud (tonightSheet.js, WANT_MAX_WORDS 18) may not: the evening
-   sheet and the quick guide pass over it and print the person's secret instead. Proposed: "Turn their hold on the trade into a
-   charter, a monopoly or a say in the rule." Keeps red on purpose: tests/generators/npcStructureWantsVoiceable.test.js.
-2. src/data/people/titleSecretsPresentations.js, the trafficker, first row: "Will not be seen talking to a stranger." "a stranger" is on
-   the struck list of that table's own test. Proposed: "Will not be seen talking to anyone new." Keeps red on purpose:
-   tests/data/titleSecretsPresentations.test.js.
+## The two sentences, settled by the chair and laid
+- npcStructure.js, economy__stable__dominant: "Turn their hold on the trade into a charter, a monopoly or a say in government."
+- titleSecretsPresentations.js, the trafficker: "Will not be seen talking to anyone new." Both tests are green.
+
+## The three that might have been more than an old seed
+Read over 6500 forged settlements (r2r: 500 of each size, 400 of the largest; r2s: 40 of each size under each of 15 crises), as they
+are now and as they were at e604dbd5d4: the counts are the same in both. No rule and no birth was changed.
+1. bar4ScenePresumption. The page says "Years of cinders from the forges are trodden into the lanes outside their doors." It stood in 301
+   settlements, in 15 of them while every smith was short of iron or charcoal. It is TRUE there: it tells of years, not of
+   today. Since 5645ad2bd6, which put it in the place of the burn-scarred hands; the list of lines judged true still named the old
+   line. The list names the new one now, and a case of its own holds every line of that list to the pool. Green.
+2. bar8People. The page says that Hou Li, governor of r2s-famine-town-1, sold off the emergency stores. It is TRUE there: the holder is
+   the settlement's head. The secret is dealt before the seat is given, and the card then takes the culture's title (Shiling), which
+   the test did not know for a head's. 1043 such secrets of command were dealt: 1038 to a holder by the card, 5 to the holder of the
+   seat, none to anyone else. The test reads the seat's title now, with a case of its own. The file's other red (the held friend, r2r-city-61) is an
+   old seed: 268 such ties stood, none without a prison.
+3. faultsWatch: four old seeds, left as they are. "easily outbid" stood 63 times, never where a court sits and a gaol holds; the slow court 4
+   times, always with both; the judge 1150 times and the magistrate 137 times, never without a court; "(land, courts, levies)" 269 times, never
+   without a court. The shorter "(land, levies)" stood 325 times, 32 of them where a town hall hears cases: it says less, nothing false.
+
+## Found beside them, NOT cured: for the chair
+- In 30 of the same 6500 settlements the arrival shows a trade at work while the page marks every house of it short. Older than the pass
+  (the same 30 at e604dbd5d4), and in none of the 720 that the test reads. Six are "A smith tests a new blade against a post ...", five the
+  hammering or the forges of the war, the rest carts of cloth or hides, casks and malt, horses and harness, herbs. The lines ask for the
+  house or the export, not that the trade is at work. A cure needs that condition and, for most, a twin sentence for the slot, so it
+  waits for a word. It would change the arrival's text in those places alone if every line had its twin.
 
 ## Conditions that the pass lost
 - src/generators/power/ownLines.js, RESTS_ON: a power's line is known there by the words it opens with, and three lines were
