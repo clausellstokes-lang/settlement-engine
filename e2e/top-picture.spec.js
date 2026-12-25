@@ -79,8 +79,8 @@ test('the desk: a pull at the top takes the sheet out of the window and shows th
   await watch(page);
   await wheelUp(page);
   await expect.poll(async () => (await far(page)).clear).toBeGreaterThan(0.99);
-  const w = await far(page);
-  expect(w.slide, 'the sheet\'s head at the window\'s foot').toBeGreaterThan(DESK.viewport.height - 5);
+  // the picture is all but clear some pixels before the sheet has gone its whole way: that end is waited for too
+  await expect.poll(async () => (await far(page)).slide, 'the sheet\'s head at the window\'s foot').toBeGreaterThan(DESK.viewport.height - 5);
   await expect.poll(() => read(page), { timeout: 5000, intervals: [100] }).toEqual(before);
   const end = await far(page);
   expect([end.foot, end.head, end.tall], 'the footer, the header and the page\'s length stand still').toEqual([0, 0, 0]);
@@ -192,7 +192,7 @@ test('the desk: a Gallery settlement\'s page slides over its own picture, also w
   const held = await at();
   await expect.poll(async () => (await far(page)).clear).toBeGreaterThan(0.99);
   expect(held.ground, 'the picture stands').toEqual(before.ground);
-  expect((await far(page)).slide).toBeGreaterThan(DESK.viewport.height - 5);
+  await expect.poll(async () => (await far(page)).slide).toBeGreaterThan(DESK.viewport.height - 5);
   await expect.poll(at, { timeout: 5000, intervals: [100] }).toEqual(before);
   await ctx.close();
 });

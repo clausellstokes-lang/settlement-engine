@@ -24,14 +24,33 @@ The full run the order speaks of stood on bc09b96a62; a few of its reds were cur
 
 ## Reds outside the list
 
-Part 2 of 8 of that run was cut off at its limit of 45 minutes, with three reds before it: delete-question-on-paper at 390 and 1440 (test: the
-one red of 2026-12-25, 139, 46, 46) and dossier-bookmarks, the saved page (cured by the join before this lane began).
+Part 2 of 8 of that run was cut off at its limit of 45 minutes, with three reds before it. Run here whole, 130 cases:
+- delete-question-on-paper at 390 and 1440: test, the one red of 2026-12-25 (139, 46, 46).
+- dossier-bookmarks, the saved page: cured by the join before this lane began.
+- dossier-bar-box-joint, made at 1440 with the bookmark at the right, one run in five: test, a race. The page's late sheets move the search line by
+  1.4 px and the bookmark follows; in twelve towns of twelve both end on one line. The case waits until both stand still.
+- dossier-sheet-head, shared at 390: red once on a full machine, green eight times of eight alone. Known as unsteady before (chair-cures); not changed.
+
+In the whole run of the files touched here, three more:
+- compendium-wide, the row "Jump to" under a search: PAGE, red over 96e5bc3c21 too. Crises and safety prints "bread" among what a famine makes dearer, and
+  "Search this section" did not find it: a crisis's prices are printed by its row and stand in no entry. They are handed to the search now, as an operation's
+  lines are (compendium/CatalogTabs.jsx).
+- signin-one-container, "Sign in" pressed on the Library (three cases): test, a race, red over 96e5bc3c21 too. The first case to open the Library waits for its code.
+- top-picture, two pulls at a desk: test, a race. The picture is 0.99 clear some 7 px before the sheet has gone its whole way; the case waits for that end too.
+
+e2e/support/paperEnd.js counted the room of the bar at the window's foot (640 to 1023 px) as page, so it never knew a short page there as held to the
+window; it leaves that room out now.
 
 ## How to run it again
 
 `npm ci`; `npm run build:edge-shared` (its output is not committed: put the files back afterwards with git); then one file at a time:
 `npx playwright test --project=chromium --trace off e2e/<file>`.
 
+## For the chair
+
+On a tall window a short page of a settlement has much empty paper: "Change crises" at 2560 by 1440 runs 700 px on under its last name. That is the equal
+room over and under the sheet, which came after "the paper ends with its text"; the case follows the newer order.
+
 ## What is next
 
-The files of e2e/ changed since e604dbd5d4 that are in no list; the twenty twice in a row over the newest join.
+The proof: the twenty and every file touched, twice in a row; the other files of e2e/ changed since e604dbd5d4; the named unit tests; the build.

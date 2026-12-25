@@ -543,6 +543,8 @@ test('SIGNIN 14 P6: /reset-password, the sent step\'s "Back to sign in" shows th
 // road restored). G2 (the Compendium's) is behind the closed Custom Content door: its arm is a component arm
 // (tests/components/signinRoadsInPlace.test.jsx).
 const pathOf = (page) => new URL(page.url()).pathname;
+/** The Library's own part has come: the first case to open it here waits for its code, which a cold server hands out slowly. */
+const libraryIn = (page) => page.waitForFunction(() => document.querySelector('main .lib-sheet') && !document.querySelector('[data-sf-route-loading]'), null, { timeout: 30_000 });
 
 // RE-AIMED (LINK REACH 1, unit (35); the owner's word of 2026-12-16): the Library's own "Sign in" went; the header's SIGN IN,
 // pressed while on the Library, opens the pop-up over the Library, which is what these cases hold.
@@ -552,6 +554,7 @@ test.describe('SIGNIN 15 P7 G3: the header\'s "Sign in", pressed on the Library,
       await page.setViewportSize({ width: W, height: H }); await wireSession(page);
       await page.goto('/settlements');
       const meter = page.getByTestId('save-quota-meter');
+      await libraryIn(page);
       await expect(meter, 'the Library stands').toBeVisible();
       await headerSignIn(page).click();
       const d = page.getByRole('dialog');
@@ -570,6 +573,7 @@ test.describe('SIGNIN 15 P7 G3: the header\'s "Sign in", pressed on the Library,
   test('a password sign-in made in that pop-up leaves the reader in the Library, signed in', async ({ page }) => {
     await wireSession(page);
     await page.goto('/settlements');
+    await libraryIn(page);
     await expect(page.getByTestId('save-quota-meter'), 'the Library stands').toBeVisible();
     await headerSignIn(page).click();
     const d = page.getByRole('dialog');

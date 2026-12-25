@@ -267,13 +267,16 @@ export function ArcaneTab({ search='' }) {
   </>;
 }
 
+/** What a crisis's row prints of its prices, which its entry does not hold: "bread" finds the famine that makes it dearer. */
+const CRISIS_PRICES = new Map(CRISES.map((c) => [`stress-${slug(c.id)}`, (CD.crisisPrices[c.id] || []).map(([, what]) => what)]));
+
 // The Crises and safety page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 12; `CompendiumRoll.jsx`): an index of its
 // parts, A to Z by heading; "Crises" (anchor `stress`), its line and a roll of the crises, each with its two sentences; each scale a
 // heading, its line and its levels. "Foundations" holds the five marks a settlement's Foundations page prints and, after them, the
 // sixteen things themselves (second pass, rows 1272 and 1354), read from the list the engine keeps. UNDER A SEARCH a crisis and a
 // measure are shown by their own text, a scale whole by its text.
 export function StressTab({ search='' }) {
-  const find = sectionSearch('stress', search);
+  const find = sectionSearch('stress', search, undefined, CRISIS_PRICES);
   const shown = find.rows(CRISES, (c) => `stress-${slug(c.id)}`);
   const showCrises = shown.length > 0 || find.has('stress-crises');
   const measures = find.rows(orderByName(CD.causal.variableEntries, (v) => v.label), (v) => `measure-${slug(v.id)}`);
