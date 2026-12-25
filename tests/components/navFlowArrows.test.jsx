@@ -314,12 +314,13 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
     // border longhands (the shorthand/longhand law), so `style.borderLeft` is non-empty on
     // all five and jsdom normalises the 'none' ones to its own spelling. What separates the
     // ruled cell is the BAR RULE itself — a 1px line — so that is what is matched.
-    // the five destinations (CURES LOOK 1, unit (22) item 1: the back-to-top arrow is the phone bar's sixth, last seat)
-    const seats = (root) => [...root.querySelectorAll('nav[aria-label="Primary"] button:not([aria-label="Scroll to top"])')];
+    // the five destinations (CURES LOOK 1, unit (22) item 1: the back-to-top arrow is the phone bar's sixth, last seat;
+    // its name was "Scroll to top" until the corner took one button, 2026-12-25)
+    const seats = (root) => [...root.querySelectorAll('nav[aria-label="Primary"] button:not([aria-label="Back to top"])')];
     const isRuled = (b) => /\b1px\s+solid\b/.test(b.style.borderLeft || '');
     const phone = render(<App />);
     expect(seats(phone.container).length, 'presence control: the phone bar drew its seats').toBe(5);
-    expect(phone.container.querySelector('nav[aria-label="Primary"] button:last-child').getAttribute('aria-label'), 'the arrow\'s seat stands last').toBe('Scroll to top');
+    expect(phone.container.querySelector('nav[aria-label="Primary"] button:last-child').getAttribute('aria-label'), 'the arrow\'s seat stands last').toBe('Back to top');
     expect(seats(phone.container).map(isRuled), 'exactly one hairline, and it opens the reference run')
       .toEqual([false, false, true, false, false]);
     expect(seats(phone.container).filter(isRuled).map((b) => b.textContent.trim())).toEqual(['Compendium']);
@@ -369,7 +370,7 @@ describe('ABOUT APPEARS ONCE PER SURFACE (§934.26 addendum)', () => {
     H.isMobile = true;
     const { container } = render(<App />);
     // Positive control: the phone bar drew its five seats.
-    expect(container.querySelectorAll('nav[aria-label="Primary"] button:not([aria-label="Scroll to top"])')).toHaveLength(5);
+    expect(container.querySelectorAll('nav[aria-label="Primary"] button:not([aria-label="Back to top"])')).toHaveLength(5);
 
     const abouts = aboutControls(container);
     expect(abouts).toHaveLength(1);

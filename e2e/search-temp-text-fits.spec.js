@@ -62,7 +62,7 @@ test.describe('at 390 by 844', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await context.close();
   });
-  test('the Forge page\'s Designer field (not drawn on a phone: at the desk, 1440 by 900) fits whole', async ({ browser }) => {
+  test('the Forge page\'s Builder mode field (not drawn on a phone: at the desk, 1440 by 900) fits whole', async ({ browser }) => {
     test.setTimeout(120_000);
     const { context, page } = await open(browser, '/create', 'body');
     await page.setViewportSize({ width: 1440, height: 900 });

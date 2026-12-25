@@ -630,7 +630,7 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
     expect(hero.style.paddingBottom).toBe(`calc(${SP.xxl}px + ${BOTTOM_NAV_H})`);
     cleanup();
     const desk = renderLanding({ isMobile: false }).container.querySelector('section[aria-labelledby="sf-hero-title"]');
-    expect([desk.style.minHeight, desk.style.paddingBottom], 'a tablet and a desk as before').toEqual([`calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`, '48px']);
+    expect([desk.style.minHeight, desk.style.paddingBottom], 'a tablet and a desk: the foot\'s room holds the line "Scroll down to see Forge" (48px until 2026-12-25)').toEqual([`calc(100vh - ${FOOTER_INSET} - ${BOTTOM_NAV_H})`, '84px']);
   });
 
   test('TABLET AND DESKTOP ARE UNCHANGED: the below fold still mounts', async () => {
@@ -693,16 +693,14 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
   // kept no shadow or rounded corner for their own sake. Was: the dot's shadow `0 1px 3px rgba(27,20,8,0.08)`, the label's
   // corner 999px, each card's corner 8px. Now: the dot round without its shadow; no rounded box and no shadow; and still
   // no paper plate on the closer (the cards' own translucent grounds and edges).
-  test("desk: the closer's tier cards and its marker: the base's drawing, round points without shadow, no rounded box", async () => {
+  test("desk: the closer's tier cards and its marker: the base's drawing, no line and no point over it, no rounded box", async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     const closer = container.querySelector('#closer');
-    const [segment, dot, row] = closer.firstElementChild.children;
-    expect(segment.style.background).toBe('linear-gradient(rgba(244, 234, 208, 0), rgba(244, 234, 208, 0.55))');
-    expect(dot.style.border).toBe('2px solid rgba(251, 245, 230, 0.9)');
-    expect(dot.style.borderRadius).toBe('999px');
-    expect(dot.style.boxShadow || 'none', 'the road\'s point without its shadow').toBe('none');
-    const pill = row.firstElementChild;
+    // RE-AIMED (the owner, 2026-12-25: "remove these lines and dots"): the marker is its label alone. Was: the road's line,
+    // its round point, then the label.
+    expect(closer.firstElementChild.children, 'the marker is its label alone').toHaveLength(1);
+    const pill = closer.firstElementChild.firstElementChild.firstElementChild;
     expect(pill.textContent).toBe(tl('closer.waypoint'));
     expect(pill.style.color).toBe('rgba(244, 234, 208, 0.85)');
     expect(pill.style.background).toBe('transparent');
@@ -967,15 +965,21 @@ describe('the exact forge, on the landing and on the Guide: the frozen artifact 
 // RE-AIMED (the strict pass, unit A): the cue to scroll is gone whole (ruled line 6), the pointer to prices with
 // the free line's link (ruled line 5), and the forge stop's "No account needed" (ruled line 11). Was: "the scroll cue
 // is its words alone", "signed in ... the pointer to prices stays", "signed out, both lines are drawn".
+// RE-AIMED (the owner, 2026-12-25): a cue stands again at the foot of the opening picture, with its arrow
+// (home/ScrollCue.jsx; every paper's is held below). Was: "no cue to scroll and no drawn mark in the hero".
 describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the strict pass leaves them', () => {
-  test('desk: no cue to scroll and no drawn mark in the hero', () => {
+  test('desk: one cue in the hero, with its arrow, and no other drawn mark', () => {
     const { container } = renderLanding({ isMobile: false });
     expect(within(container.querySelector('.sf-landing-hero')).getByRole('button', { name: landing.hero.cta })).toBeTruthy();
-    expect(container.querySelector('a[href="#forge"]')).toBeNull();
+    const cue = container.querySelector('.sf-landing-hero a[href="#forge"]');
+    expect(cue.textContent).toBe(landing.scrollCue.forge);
     // anchored: the hero's button is asserted in the same hero two lines above
     expect(container.querySelector('.sf-landing-hero').textContent).not.toMatch(/follow the road/i);
     expect(landing.hero.scrollCue).toBeUndefined();
-    expect(container.querySelector('.sf-landing-hero svg')).toBeNull();
+    const drawn = [...container.querySelectorAll('.sf-landing-hero svg')];
+    expect(drawn).toHaveLength(1);
+    expect(cue.contains(drawn[0]), 'the arrow is the cue\'s own').toBe(true);
+    expect(drawn[0].getAttribute('aria-hidden')).toBe('true');
   });
   for (const isMobile of [false, true]) {
     test(`${isMobile ? 'phone' : 'desk'}: signed in, "No account needed" is not drawn and the pointer to prices stays`, async () => {
@@ -1075,5 +1079,38 @@ describe('HomeLanding: one size for one job (the kit\'s steps)', () => {
     const events = [...container.querySelectorAll('#realm span')].filter((el) => el.style.fontFamily && el.children.length === 0 && el.style.lineHeight === '1.5');
     expect(events.length).toBeGreaterThan(3);
     for (const el of events) expect(el.style.fontSize, el.textContent.slice(0, 30)).toBe('15px');
+  });
+});
+
+// ── EVERY PAPER BUT THE LAST SAYS WHAT COMES NEXT (the owner, 2026-12-25; home/ScrollCue.jsx) ──
+// Its boxes, its press and its lettering are read in a browser: e2e/home-scroll-cue.spec.js.
+describe('HomeLanding: every paper but the last ends with "Scroll down" and the name of the next', () => {
+  test('desk: five lines in the papers\' own order, each to the paper that follows, each the last thing on its paper', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    // the opening picture, then the stops (the Gallery's strip draws a section of its own, with no id)
+    const papers = [container.querySelector('.sf-landing-hero'), ...container.querySelectorAll('section[id]')];
+    const ids = ['forge', 'voice', 'realm', 'commons', 'closer'];
+    expect(papers.map((p) => p.id).slice(1), 'the papers after the opening picture').toEqual(ids);
+    papers.slice(0, -1).forEach((paper, i) => {
+      const cues = [...paper.querySelectorAll('.sf-landing-cue')];
+      expect(cues, `one line on paper ${i + 1}`).toHaveLength(1);
+      expect(cues[0].getAttribute('href')).toBe(`#${ids[i]}`);
+      expect(cues[0].textContent).toBe(landing.scrollCue[ids[i]]);
+      expect(cues[0].parentElement.lastElementChild, 'the last thing on its paper').toBe(cues[0]);
+      // one lettering: the name of the next paper is no element of its own
+      expect([...cues[0].children].map((c) => c.tagName.toLowerCase())).toEqual(['svg']);
+    });
+    expect(papers.at(-1).querySelectorAll('.sf-landing-cue'), 'the last paper has none').toHaveLength(0);
+    // the name a line gives is the next paper's own label
+    for (const id of ids.slice(0, 4)) {
+      expect(landing.scrollCue[id].toLowerCase().endsWith(landing[id].waypoint.toLowerCase()), id).toBe(true);
+    }
+    expect(landing.scrollCue.closer.toLowerCase()).toContain(landing.closer.waypoint.toLowerCase());
+  });
+  test('phone: the opening picture alone, and no such line', () => {
+    const { container } = renderLanding({ isMobile: true });
+    expect(container.querySelectorAll('section')).toHaveLength(1);
+    expect(container.querySelector('.sf-landing-cue')).toBeNull();
   });
 });

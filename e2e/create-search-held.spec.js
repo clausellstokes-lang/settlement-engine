@@ -63,7 +63,7 @@ async function settle(page) {
 }
 
 /** Create, Builder mode, as a member, at the given size, at scroll 0. */
-async function openDesigner(page, width, height) {
+async function openBuilder(page, width, height) {
   await page.addInitScript((a) => {
     if (!sessionStorage.getItem('__held_init')) {
       sessionStorage.setItem('__held_init', '1');
@@ -117,7 +117,7 @@ function readStep() {
       if (!el || !wrap.contains(el)) lost.push({ x: Math.round(x), y: Math.round(y), hit: el ? `${el.tagName}.${el.className}` : 'none' });
     }
   }
-  // no point of the header's band, nor of the floating scroll buttons, is the field's
+  // no point of the header's band, nor of the corner's one button ("Back to top"; two until 2026-12-25), is the field's
   const over = [];
   for (const fx of [0.02, 0.15, 0.3, 0.5, 0.7, 0.85, 0.98]) {
     const x = f.left + (f.right - f.left) * fx;
@@ -126,7 +126,7 @@ function readStep() {
       if (el && wrap.contains(el)) over.push({ where: 'header', x: Math.round(x), y: Math.round(y) });
     }
   }
-  for (const b of document.querySelectorAll('[aria-label="Scroll to top"], [aria-label="Scroll to bottom"]')) {
+  for (const b of document.querySelectorAll('[aria-label="Back to top"]')) {
     const r = b.getBoundingClientRect();
     const el = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
     if (el && wrap.contains(el)) over.push({ where: b.getAttribute('aria-label') });
@@ -141,7 +141,7 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
   test.use({ reducedMotion: 'reduce' });
 
   test('(1) (2) (3) held while the folds run on, inside its section, never over the header or the scroll buttons, nothing through it', async ({ page }) => {
-    await openDesigner(page, 1440, 900);
+    await openBuilder(page, 1440, 900);
     await openLongFold(page);
     const hb = await headerBottom(page);
     const span = await page.evaluate((sel) => {
@@ -187,7 +187,7 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
   });
 
   test('(3) a row reached by the keyboard, forward or backward, never comes to rest under the held field', async ({ page }) => {
-    await openDesigner(page, 1440, 900);
+    await openBuilder(page, 1440, 900);
     await openLongFold(page);
     const hb = await headerBottom(page);
     const field = page.getByRole('textbox', { name: FIELD });
@@ -216,7 +216,7 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
   });
 
   test('(4) at rest every box of the section is where the base drew it, and the keyboard order is the same', async ({ page }) => {
-    await openDesigner(page, 1440, 900);
+    await openBuilder(page, 1440, 900);
     const rest = await page.evaluate((sel) => {
       const sec = document.querySelector(sel);
       const r2 = (v) => Math.round(v * 100) / 100;
@@ -252,7 +252,7 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
   });
 
   test('(5) on a narrow screen the notice stands word for word and no field is drawn; on a phone no Builder mode either', async ({ page }) => {
-    await openDesigner(page, 620, 900);
+    await openBuilder(page, 620, 900);
     const gate = page.locator('[data-testid="deep-constraints-mobile-gate"]');
     await expect(gate).toBeVisible();
     expect((await gate.textContent()).trim()).toBe(PHONE_NOTICE);

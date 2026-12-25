@@ -1,7 +1,7 @@
 /**
  * NO "?" AND NO NOTE (re-aimed on 2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"; before it,
  * POP-UPS 1's unit (3): a note unfolded in place). At 1440 by 900 and at 820 by 1180: in the Library, a kept town's health word
- * is plain text with no "?" and no glossary note; on Create's Designer form no "?" stands beside a label. No layer anywhere.
+ * is plain text with no "?" and no glossary note; on Create's Builder mode form no "?" stands beside a label. No layer anywhere.
  */
 import { test, expect } from '@playwright/test';
 
@@ -42,7 +42,7 @@ for (const viewport of [DESK, TABLET]) {
 }
 
 // N4, RE-AIMED (2026-12-21, POP-UPS 4; the owner's order "Remove the ? And their associated text"): OLD a config field's "?" on
-// Create's Designer form unfolded its Compendium note under its label; NEW no "?" stands beside any label and no note is drawn.
+// Create's Builder mode form unfolded its Compendium note under its label; NEW no "?" stands beside any label and no note is drawn.
 for (const viewport of [DESK, TABLET]) {
   test(`at ${viewport.width} by ${viewport.height}: no "?" stands beside a config field's label, and no note`, async ({ page }) => {
     await page.setViewportSize(viewport);

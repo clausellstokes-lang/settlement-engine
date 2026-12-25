@@ -177,7 +177,7 @@ test('a desk: the page that adds an institution: Back closes it; with a choice n
   await history(page, -1); await panel(page, 'overview');
 });
 
-test('a desk: Forge\'s first screen and the Designer form: Back returns to the first screen, Forward to the form; the bar\'s Forge on a draft leaves no tabs behind', async ({ page }) => {
+test('a desk: Forge\'s first screen and the Builder mode form: Back returns to the first screen, Forward to the form; the bar\'s Forge on a draft leaves no tabs behind', async ({ page }) => {
   await signIn(page, DESK);
   await page.goto('/compendium');
   await page.goto('/create');
