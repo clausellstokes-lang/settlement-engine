@@ -2,22 +2,30 @@
  * THE RIBBON AT THE FOOT IS ONE ON EVERY PAGE (the owner, 2026-12-25: the home page's "is different from those of other pages. it
  * should not be"; src/styles/footerStrip.css, src/styles/siteWash.css, App.jsx).
  *
- * On the home page, the Compendium, the Forge, Pricing, About, the Gallery and Terms, at 390 and at 1440, read at the page's end: the
+ * On the home page, the Compendium, the Forge, Pricing, About, the Gallery, Terms, the Library, a settlement's page and the Realm's
+ * closed page, at 390, 768, 1024 and 1440, read at the page's end: the
  * ribbon has one height, one ground and line, the same links in the same order, size and ink, the same torn head (its depth, its
  * place, its drawing but for the seed each page draws by), and it begins where the page ends. The paper's own foot stands the same
  * way above it on every page with a paper; the home page's last part is a picture with no paper, which runs down to the ribbon.
  */
 import { test, expect } from '@playwright/test';
+import { makeSettlement, prepare } from './support/pageProof.js';
 
 test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Measured in Chromium; the windows are set by the case itself');
 
-const PAGES = ['/home', '/compendium', '/forge', '/pricing', '/about', '/gallery', '/terms'];
+const TOWN = '/settlements/proof-save-1';
+/** The home page's last part is a picture, the Realm's closed page a dark panel, and a settlement's paper is its card's own. */
+const PAPERLESS = ['/home', '/realm', TOWN];
+const PAGES = ['/home', '/compendium', '/forge', '/pricing', '/about', '/gallery', '/terms', '/settlements', TOWN, '/realm'];
 
 async function atTheEnd(page, path) {
   await page.goto(path, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => {
     const main = document.querySelector('main#main-content');
-    return !document.querySelector('[data-sf-route-loading]') && !!main && main.innerText.trim().length > 40;
+    if (!main || document.querySelector('[data-sf-route-loading]')) return false;
+    const at = window.location.pathname;
+    if (at === '/realm') return !!main.querySelector('[data-under-development]'); // its two words are drawn, not text
+    return at.includes('proof-save') ? !!main.querySelector('[role="tabpanel"]') : main.innerText.trim().length > 40;
   }, null, { timeout: 30_000 });
   // the torn head's sheet is a late one, on the home page above all
   await page.waitForFunction(() => getComputedStyle(document.querySelector('.parchment-bg > footer'), '::before').maskImage.startsWith('url('), null, { timeout: 15_000 });
@@ -37,6 +45,7 @@ const readRibbon = () => {
   // a page's paper is main's own on a phone and its sheet's from a tablet on (siteWash.css, 2 and (65))
   const paper = [main, main.querySelector('.sg:not(.sg .sg)')].filter(Boolean).map((el) => getComputedStyle(el, '::before'))
     .find((s) => s.content !== 'none' && s.position === 'absolute' && s.maskImage !== 'none');
+  const card = main.querySelector('.dossier-ground');
   const drawing = decodeURIComponent(head.maskImage);
   return {
     ribbon: {
@@ -56,13 +65,16 @@ const readRibbon = () => {
     },
     seeds: (drawing.match(/seed="\d+"/g) || []).length,
     paper: paper ? paper.bottom : null,
+    // a settlement's paper hangs from its card (siteWash.css, 6): how far over the ribbon it ends
+    card: card ? box.top - card.getBoundingClientRect().bottom + parseFloat(getComputedStyle(card, '::after').bottom) : null,
   };
 };
 
-for (const [width, height] of [[390, 844], [1440, 900]]) {
-  test(`at ${width}, the ribbon is the same on the home page and on six others`, async ({ page }) => {
+for (const [width, height] of [[390, 844], [768, 1024], [1024, 768], [1440, 900]]) {
+  test(`at ${width}, the ribbon is the same on the home page and on nine others`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width, height });
+    await prepare(page, { who: 'paid', seed: ['save'] }, await makeSettlement(process.cwd()), 'ribbon-one');
     const read = {};
     for (const path of PAGES) {
       await atTheEnd(page, path);
@@ -75,10 +87,13 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
       expect(read[path].ribbon, path).toEqual(one.ribbon);
       expect(read[path].ribbon.gap, `${path}: the ribbon begins where the page ends`).toBe(0);
     }
-    // the paper's foot over the ribbon: one distance on every page that has a paper
-    expect(read['/home'].paper, 'the home page\'s last part has no paper').toBeNull();
-    const papers = PAGES.filter((p) => p !== '/home').map((p) => read[p].paper);
+    // the paper's foot over the ribbon: one distance on every page that has a sheet of paper
+    for (const path of PAPERLESS) expect(read[path].paper, `${path} has no such sheet at its foot`).toBeNull();
+    const papers = PAGES.filter((p) => !PAPERLESS.includes(p)).map((p) => read[p].paper);
     expect(papers.every((p) => /^\d/.test(p)), JSON.stringify(papers)).toBe(true);
     expect(new Set(papers).size, JSON.stringify(papers)).toBe(1);
+    // a settlement's paper ends clear of the ribbon too; on a phone the page's ground is the paper itself
+    expect(read[TOWN].card, 'presence control: the settlement\'s card').not.toBeNull();
+    if (width > 600) expect(read[TOWN].card).toBeGreaterThanOrEqual(39.5);
   });
 }

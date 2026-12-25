@@ -8,13 +8,14 @@
 import { ArrowDown } from 'lucide-react';
 
 import { tl } from '../../copy/landing.js';
+import { calmScroll } from '../../lib/calmScroll.js';
 
 /** The page moves to the named stop, at once where the reader asked for less motion. @param {MouseEvent} e @param {string} to */
 function goTo(e, to) {
   const stop = document.getElementById(to);
   if (!stop) return;
   e.preventDefault();
-  stop.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  stop.scrollIntoView({ behavior: calmScroll() });
 }
 
 /** @param {{ to: 'forge'|'voice'|'realm'|'commons'|'closer', light?: boolean }} props `to`: the next stop's id; `light`: on the dark picture */
