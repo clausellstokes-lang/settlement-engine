@@ -312,9 +312,9 @@ describe('(5) the page not found keeps its address and is a page of its own (NOT
     // Create is not drawn under it, and neither the header nor the bar lights a place.
     expect(screen.queryByTestId('generate-view')).toBeNull();
     expect(container.querySelector('[aria-current="page"]')).toBeNull();
-    // About's painting and paper outline at the reading width; the site's own title.
+    // About's painting and paper outline at the one width; the site's own title.
     const wrapper = container.querySelector('.parchment-bg');
-    expect([wrapper.getAttribute('data-wash'), wrapper.getAttribute('data-sheet')]).toEqual(['about', 'reading']);
+    expect([wrapper.getAttribute('data-wash'), wrapper.getAttribute('data-sheet')]).toEqual(['about', 'working']); // one paper for every page (the owner, 2026-12-25)
     expect(document.title).toBe('Page not found · SettlementForge');
   });
 

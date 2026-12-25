@@ -403,7 +403,7 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-06, SITE-DEFECTS B (the sixteenth chair's ruling): the first-visit teaching cards' file
   // (dossier/FirstDossierCallouts.jsx, row T) left the tree with its one `chromeFontSize(FS.micro, mobile)` site:
   // `floored` -1 on the three, 625 -> 624, 870 -> 869, 670 -> 669; `bare` unmoved; re-measured by this census.
-  '/forge':                 { roots: 1, files: 162, floored: 196, ruled: 3, bare: 97, owner: 'lane 28 — the create page + the tier picker' }, // 198 -> 196 (VERSIONS, 2026-12-24: the workbench's own undo left); 203 -> 198 (GOODS 3: `serviceComponents.jsx` left); 240 -> 203 (RUN 2, 2026-12-22); 292 -> 240 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '/forge':                 { roots: 1, files: 162, floored: 195, ruled: 3, bare: 97, owner: 'lane 28 — the create page + the tier picker' }, // 196 -> 195 (2026-12-25: AnonTierTeaser's label draws at 14 px at every width); 198 -> 196 (VERSIONS, 2026-12-24: the workbench's own undo left); 203 -> 198 (GOODS 3: `serviceComponents.jsx` left); 240 -> 203 (RUN 2, 2026-12-22); 292 -> 240 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
   // /home ruled 4 -> 2 (SITE-PAGE LANDING 3, 2026-12-08): the landing stopped drawing the shared StateBadge and Badge.
   // /home floored 8 -> 7 (the same seat, step 6): the hero's scroll cue (desk only) is set at 14, no longer floored.
   '/home':                  { roots: 1, files: 19, floored: 5, ruled: 1, bare: 19, owner: 'lane 28 — the landing' },
@@ -478,7 +478,7 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-02, JOIN B (rulings JB-3 and the start file: re-measured ONCE on the final joined tree, never summed): 124e's
   // refusal sentence under the library's Edit Names field (124e-19, SettlementDetailEditNames.jsx) +1 and 124d's own +1 —
   // `floored` 866 -> 868 (each point's own tip reads 867 against the line's 866); `bare` holds at 0.
-  '/settlements':           { roots: 1, files: 206, floored: 267, ruled: 3, bare: 0 }, // 286 -> 267 (the Library's lines, its Select bar and its search in the Gallery's form, 2026-12-24: the sizes are the sheet's, 14 px and more, styles/librarySheet.css); 288 -> 286 (VERSIONS, 2026-12-24: the workbench's own undo left); 293 -> 288 (GOODS 3: `serviceComponents.jsx` left); 348 -> 293 (RUN 2, 2026-12-22); 480 -> 348 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose);  481 -> 480: the Library detail's line under "Apply Saved Configuration & Regenerate" left with its button (CURES AFTER 11, C5; the owner, 2026-12-19)
+  '/settlements':           { roots: 1, files: 206, floored: 266, ruled: 3, bare: 0 }, // 267 -> 266 (2026-12-25: SampleDashboard's label draws at 14 px at every width); 286 -> 267 (the Library's lines, its Select bar and its search in the Gallery's form, 2026-12-24: the sizes are the sheet's, 14 px and more, styles/librarySheet.css); 288 -> 286 (VERSIONS, 2026-12-24: the workbench's own undo left); 293 -> 288 (GOODS 3: `serviceComponents.jsx` left); 348 -> 293 (RUN 2, 2026-12-22); 480 -> 348 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose);  481 -> 480: the Library detail's line under "Apply Saved Configuration & Regenerate" left with its button (CURES AFTER 11, C5; the owner, 2026-12-19)
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal
@@ -550,7 +550,7 @@ const ROUTE_BASELINE = Object.freeze({
   '/set-new-password':      { roots: 1, files: 7, floored: 4, ruled: 0, bare: 0 },
   '/verify-email':          { roots: 1, files: 7, floored: 1, ruled: 0, bare: 0 },
   '/confirm-email':         { roots: 1, files: 7, floored: 1, ruled: 0, bare: 0 },
-  '/checkout/success':      { roots: 1, files: 6, floored: 4, ruled: 0, bare: 0 },
+  '/checkout/success':      { roots: 1, files: 6, floored: 0, ruled: 0, bare: 0 }, // 4 -> 0 (2026-12-25: its small lines draw at 14 px at every width, above the floor)
 
   // The retired redirect surfaces. Their ROUTES entries exist so old links still
   // resolve (lib/routes.js `redirectForView`), and AppViews renders nothing for
@@ -659,7 +659,7 @@ describe('THE PHONE CHROME FLOOR — a census of the source, on every route the 
     expect(
       CENSUS.chrome.length + CENSUS.prose.length + CENSUS.bare.length + CENSUS.ruled.length,
       'the walk judged almost no sub-floor sizes — the `fontSize` shape it looks for has changed',
-    ).toBeGreaterThanOrEqual(1015); // 1034 -> 1015 (the Library's lines, its Select bar and its search, 2026-12-24: their sizes are the sheet's now, none under 14 px); 1039 -> 1034 (GOODS 3, 2026-12-24: `serviceComponents.jsx` left with its five sizes); 1058 -> 1039 (telemetry, 2026-12-23: the older admin panels are gone, /admin's 19 floored lines with them). 1192 -> 1058 (signed by the twenty-fifth chair, 2026-12-22: rows of the sheets took lines away; RUN 2). 1340 -> 1192 (FIX 1, re-banked on join 27 with the five route rows below; no bare rose). 2000 -> 1341, the live count (CURES AFTER 6, Z-7 point 5 (g); Y-17 point 2 (d)): the inline sizes that left for style sheets are judged by tests/design/routeSheetFloors.test.js. 1341 -> 1340: the Library detail's one sized line left with its button (CURES AFTER 11, C5)
+    ).toBeGreaterThanOrEqual(1009); // 1015 -> 1009 (the owner, 2026-12-25: labels of 14 px at every width in AnonTierTeaser, SampleDashboard and the page after a payment, above the floor); 1034 -> 1015 (the Library's lines, its Select bar and its search, 2026-12-24: their sizes are the sheet's now, none under 14 px); 1039 -> 1034 (GOODS 3, 2026-12-24: `serviceComponents.jsx` left with its five sizes); 1058 -> 1039 (telemetry, 2026-12-23: the older admin panels are gone, /admin's 19 floored lines with them). 1192 -> 1058 (signed by the twenty-fifth chair, 2026-12-22: rows of the sheets took lines away; RUN 2). 1340 -> 1192 (FIX 1, re-banked on join 27 with the five route rows below; no bare rose). 2000 -> 1341, the live count (CURES AFTER 6, Z-7 point 5 (g); Y-17 point 2 (d)): the inline sizes that left for style sheets are judged by tests/design/routeSheetFloors.test.js. 1341 -> 1340: the Library detail's one sized line left with its button (CURES AFTER 11, C5)
   });
 
   test('every route the router declares carries a registry row, by path', () => {

@@ -1,0 +1,196 @@
+/**
+ * e2e/every-page-uses-its-paper.spec.js: THE LAW OF SPACE, HELD ON THE SITE (src/styles/siteWash.css `--frame-max`; siteGrammar.css, THE
+ * LAW OF SPACE; src/config/pageBackgrounds.js, WASH_WIDTHS). The owner, 2026-12-25: "I want every page to have that wider paper view
+ * (with the exception of the dossier which is appropriate for its tasks)"; "it should scale with either zoom, screen dimensions, etc".
+ *
+ * Every public address of the site (the site map's own list, scripts/generate-sitemap.mjs), the pages the site map leaves out that stand
+ * on the paper, and the Library and Account signed in by the site's mock, at 320, 768, 1440 and 2560 px:
+ * - THE PAPER is the law's: 1040 px, or 64 hundredths of a wider window, 1480 px at the most; in a window narrower than that, the
+ *   window less 24 px on each side; at a phone's width the whole window;
+ * - NO SIDEWAYS SCROLL;
+ * - EVERY LINE GOES TO THE PAPER'S END: no text of two lines or more ends short of it with nothing beside it (support/paperSpace.js).
+ * A settlement's page is not here: its paper is the dossier's own.
+ *
+ * IT STANDS IN PLACE OF e2e/page-widths-rule.spec.js, which held the rule of 2026-12-19 of two widths (a reading sheet of 666 px, a
+ * working sheet of 1040): every address of its two lists is in this file's, its narrow pages now on the one paper; and its measure of a
+ * worked page, whose words fill the paper from edge to edge at 1440, is kept as it was (FILLED).
+ */
+import { test, expect } from '@playwright/test';
+import { staticUrls, galleryHubUrls, compendiumEntryUrls } from '../scripts/generate-sitemap.mjs';
+import { AUTH, stubGalleryBackend } from './support/pageProof.js';
+import { shortLines } from './support/paperSpace.js';
+
+const WIDTHS = [[320, 568], [768, 1024], [1440, 900], [2560, 1440]];
+const PAPER = '.sg-sheet, .sf-home-sheet';
+
+/** Pages other builders are still fitting, each with its reason. The list is emptied when their work is joined. */
+const STILL_BEING_FITTED = [
+];
+const beingFitted = (path) => STILL_BEING_FITTED.some(([page]) => page.test(path));
+
+const paths = (urls) => urls.map((u) => new URL(u.loc).pathname);
+const ENTRIES = paths(compendiumEntryUrls());
+/** On the local site: the site map's pages, then what it leaves out. */
+const PAGES = [
+  ...paths(staticUrls()).filter((p) => !p.startsWith('/gallery')),
+  '/create?mode=basic', '/create?mode=advanced', '/refunds', '/feedback', '/verify-email', '/checkout/success', '/screen', '/no-such-page-here',
+  '/settlements', '/first-hundred', '/founders',
+].filter((p, i, all) => all.indexOf(p) === i);
+/** On the site with a backend, its Gallery answered from fixed data. */
+const GALLERY = ['/gallery', ...paths(galleryHubUrls()), '/gallery/no-such-town'];
+/** Signed in: the Library with nothing saved, with six settlements and at an address it does not hold, and the Account. */
+const SIGNED_IN = [['/settlements', []], ['/settlements', ['Ashford', 'Brindle', 'Coldwater', 'Dunmere', 'Eastmere', 'Fallowby']],
+  ['/settlements/not-held-here', ['Ashford', 'Brindle']], ['/account', []]];
+/** The worked pages whose words fill the paper at 1440 (the measure of the rule before). */
+const FILLED = [['/create'], ['/create?mode=basic'], ['/create?mode=advanced'], ['/settlements', AUTH.paid], ['/pricing'], ['/account', AUTH.paid], ['/compendium']];
+const FILLED_GALLERY = ['/gallery', '/gallery/tier/village'];
+
+const paperWidth = (w) => (w <= 600 ? w : Math.min(Math.max(1040, Math.min(0.64 * w, 1480)), w - 48));
+const saved = (names) => names.map((name, i) => ({
+  id: `s${i}`, name, tier: 'town', timestamp: '2026-11-01T00:00:00.000Z',
+  settlement: { id: `s${i}`, name, tier: 'town', population: 1500, config: {}, institutions: [], powerStructure: { factions: [], conflicts: [] }, npcs: [],
+    economicState: { prosperity: 'Comfortable', primaryExports: [], primaryImports: [], activeChains: [] }, activeConditions: [], neighbourNetwork: [] },
+  campaignState: { phase: 'draft', eventLog: [], locks: {} },
+}));
+
+async function signIn(page, auth, names = []) {
+  await page.addInitScript(([a, s]) => {
+    try { localStorage.setItem('settlement_mock_auth', a); localStorage.setItem('dnd_settlement_saves', s); } catch { /* none */ }
+  }, [JSON.stringify(auth), JSON.stringify(saved(names))]);
+}
+
+/** Wait for the page itself: its code, its faces, and a height that holds. */
+async function arrive(page) {
+  await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]') && (document.querySelector('main')?.innerText || '').trim().length > 0, null, { timeout: 60_000 });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    let last = -1;
+    for (let i = 0, still = 0; i < 120 && still < 5; i += 1) {
+      await new Promise((r) => requestAnimationFrame(r));
+      const h = document.documentElement.scrollHeight; still = h === last ? still + 1 : 0; last = h;
+    }
+  });
+}
+/** A page at its address: opened, or reached inside the site already open. */
+async function open(page, path, inside) {
+  if (inside) await page.evaluate((to) => { history.pushState({}, '', to); dispatchEvent(new PopStateEvent('popstate')); }, path);
+  else await page.goto(path);
+  await arrive(page);
+}
+
+const read = (sel) => ({
+  over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  papers: [...document.querySelectorAll(sel)].filter((p) => !p.parentElement.closest(sel)).map((p) => Math.round(p.getBoundingClientRect().width)),
+});
+
+/** What is wrong with the page that is open, at every width. `bare`: a width at which it has no paper. */
+async function faults(page, path) {
+  const out = [];
+  for (const [width, height] of WIDTHS) {
+    await page.setViewportSize({ width, height });
+    // the home page on a phone is its opening picture alone
+    const bare = path === '/' && width < 640;
+    if (!bare) await page.locator(PAPER).first().waitFor({ state: 'visible', timeout: 20_000 }).catch(() => {});
+    await arrive(page);
+    const at = `${path} at ${width}`;
+    const r = await page.evaluate(read, PAPER);
+    if (r.over > 0) out.push(`${at}: scrolls sideways by ${r.over} px`);
+    if (bare) continue;
+    if (!r.papers.length) out.push(`${at}: no paper`);
+    for (const w of r.papers) if (Math.abs(w - paperWidth(width)) > 2) out.push(`${at}: the paper is ${w} px wide, not ${Math.round(paperWidth(width))}`);
+    for (const l of await page.evaluate(shortLines, PAPER)) out.push(`${at}: "${l.t}" is ${l.w} px wide of ${l.free} (${l.c}; max-width ${l.mw})`);
+  }
+  return out;
+}
+
+test.beforeEach(({ page: _page }, testInfo) => { test.skip(testInfo.project.name === 'mobile-safari', 'the width is set by the case'); });
+
+test.describe('every page uses its paper', () => {
+  for (const path of PAGES.filter((p) => !beingFitted(p))) {
+    test(path, async ({ page }) => {
+      test.setTimeout(120_000);
+      await open(page, path);
+      expect(await faults(page, path)).toEqual([]);
+    });
+  }
+  for (const [path, names] of SIGNED_IN.filter(([p]) => !beingFitted(p))) {
+    test(`${path}, signed in${names.length ? `, ${names.length} settlements saved` : ''}`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await signIn(page, AUTH.paid, names);
+      await open(page, path);
+      if (names.length) await expect(page.getByRole('button', { name: /^Open / })).toHaveCount(names.length);
+      expect(await faults(page, path)).toEqual([]);
+    });
+  }
+  // the Compendium's entries, one after another inside the open site, a part of the list to a case
+  const PART = 40;
+  const entries = ENTRIES.filter((p) => !beingFitted(p));
+  for (let i = 0; i < entries.length; i += PART) {
+    test(`the Compendium's entries ${i + 1} to ${Math.min(i + PART, entries.length)}`, async ({ page }) => {
+      test.setTimeout(300_000);
+      const out = [];
+      for (const [n, path] of entries.slice(i, i + PART).entries()) { await open(page, path, n > 0); out.push(...await faults(page, path)); }
+      expect(out).toEqual([]);
+    });
+  }
+});
+
+test.describe('every page of the Gallery uses its paper', () => {
+  test.use({ baseURL: 'http://localhost:5174' });
+  for (const path of GALLERY.filter((p) => !beingFitted(p))) {
+    test(path, async ({ page }) => {
+      test.setTimeout(120_000);
+      await stubGalleryBackend(page, {});
+      await open(page, path);
+      expect(await faults(page, path)).toEqual([]);
+    });
+  }
+});
+
+/** In the page: how far its words reach, the outermost fiftieth each side left out; `tiles`: a tile reaches as far as its picture. */
+function reach(tiles) {
+  const main = document.querySelector('main') || document.body;
+  const L = []; const R = [];
+  const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  let n;
+  while ((n = w.nextNode())) {
+    if (!n.textContent.trim()) continue;
+    const el = n.parentElement;
+    if (!el || el.closest('header,footer,nav[aria-label="Main"],[aria-hidden="true"]')) continue;
+    range.selectNodeContents(n);
+    for (const rc of range.getClientRects()) { if (rc.width < 1 || rc.height < 1) continue; L.push(rc.left); R.push(rc.right); }
+  }
+  if (tiles) for (const p of main.querySelectorAll('a > img')) { const rc = p.getBoundingClientRect(); if (rc.width > 1) { L.push(rc.left); R.push(rc.right); } }
+  L.sort((a, b) => a - b); R.sort((a, b) => a - b);
+  const q = (arr, f) => (arr.length ? Math.round(arr[Math.min(arr.length - 1, Math.floor(arr.length * f))]) : null);
+  return [q(L, 0.02), q(R, 0.98)];
+}
+async function fills(page, path) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, path);
+  await page.locator(PAPER).first().waitFor();
+  const [from, to] = await page.evaluate(reach, path === '/compendium');
+  // the paper stands from 200 to 1240, its words' room from 240 to 1200
+  expect(from, `${path}: its words start at the paper's left`).toBeLessThanOrEqual(256);
+  expect(to, `${path}: its words reach the paper's right`).toBeGreaterThanOrEqual(1144);
+}
+test.describe('a worked page fills its paper from edge to edge, at 1440', () => {
+  for (const [path, auth] of FILLED.filter(([p]) => !beingFitted(p))) {
+    test(`${path}${auth ? ', signed in' : ''}`, async ({ page }) => {
+      test.setTimeout(120_000);
+      if (auth) await signIn(page, auth);
+      await fills(page, path);
+    });
+  }
+});
+test.describe('the Gallery, with tiles, fills its paper from edge to edge, at 1440', () => {
+  test.use({ baseURL: 'http://localhost:5174' });
+  for (const path of FILLED_GALLERY) {
+    test(path, async ({ page }) => {
+      test.setTimeout(120_000);
+      await stubGalleryBackend(page, {});
+      await fills(page, path);
+    });
+  }
+});

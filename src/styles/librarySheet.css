@@ -108,4 +108,5 @@
 /* THE LIST AT A SETTLEMENT'S ADDRESS stands on a settlement's ground, which draws no paper of its own (siteWash.css, section 6): the
    sheet carries that ground's paper itself, so that no word stands on the painting, and is as wide as the paper of every page. */
 .sg .sg-sheet.lib-sheet__paper { border: 1px solid transparent; background: var(--dossier-ground-paint, var(--sem-page-bg)); margin-bottom: var(--space-9); }
+@media (max-width: 600px) { .sg .sg-sheet.lib-sheet__paper { margin-inline: calc((100% - 100vw) / 2); } } /* the whole window, as every page's paper on a phone */
 @media (min-width: 640px) { .sg.lib-sheet:has(> .lib-sheet__paper) { padding-inline: 0; } }

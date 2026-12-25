@@ -113,7 +113,7 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
               <h3 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: desk14(FS.md), fontWeight: 900 }}>{sample.name}</h3>
               <span style={{ color: noteInk, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), textTransform: 'capitalize', ...deskType }}>{sample.tier} · {sample.terrain}</span>
             </div>
-            <p style={{ margin: 0, color: BODY, fontFamily: serif_, fontStyle: 'italic', fontSize: onLanding ? 'calc(0.9 * var(--sg-text))' : proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>{sample.teaser}</p>
+            <p style={{ margin: 0, color: BODY, fontFamily: serif_, fontStyle: 'italic', fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5, ...(onLanding ? { fontSize: 'calc(0.9 * var(--sg-text))' } : null) }}>{sample.teaser}</p>
             <ul style={{
               margin: 0, padding: `0 0 0 ${SP.md}px`, color: noteInk, fontFamily: sans,
               // phone-floor: the tags are two- and three-word CHIPS glanced at beside the teaser, not a passage — chrome, though the 1.5 line-height reads as prose to the census's shape heuristic.

@@ -93,16 +93,27 @@ export function resolveLength(value, W, defs, depth = 0) {
   return sumOf(v, W, defs, depth);
 }
 function sumOf(e, W, defs, depth) {
-  const toks = e.trim().replace(/\s+([+-])\s+/g, ' $1 ').split(' ').filter(Boolean);
+  // parted at the spaces outside every bracket, a product kept whole: `2 * var(--sg-text)` is one part (THE LAW OF SPACE, 2026-12-25)
+  const toks = []; let cur = ''; let deep = 0;
+  for (const ch of e.trim().replace(/\s*\*\s*/g, '*')) {
+    if (ch === '(') deep++; if (ch === ')') deep--;
+    if (/\s/.test(ch) && deep === 0) { if (cur) toks.push(cur); cur = ''; } else cur += ch;
+  }
+  if (cur) toks.push(cur);
   let total = 0; let sign = 1;
   for (const t of toks) {
     if (t === '+') { sign = 1; continue; }
     if (t === '-') { sign = -1; continue; }
     let val = 1;
-    for (const p of t.split('*')) { const x = atomOf(p, W, defs, depth); if (x == null) return null; val *= x; }
+    for (const p of factorsOf(t)) { const x = atomOf(p, W, defs, depth); if (x == null) return null; val *= x; }
     total += sign * val;
   }
   return total;
+}
+function factorsOf(t) {
+  const out = ['']; let deep = 0;
+  for (const ch of t) { if (ch === '(') deep++; if (ch === ')') deep--; if (ch === '*' && deep === 0) out.push(''); else out[out.length - 1] += ch; }
+  return out;
 }
 function atomOf(a, W, defs, depth) {
   const t = a.trim(); let m;

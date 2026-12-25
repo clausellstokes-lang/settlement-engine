@@ -764,8 +764,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         <Waypoint pill={tl('closer.waypoint')} dark />
         <div style={{ margin: `${SP.xxl * 2}px 0 0`, textAlign: 'center' }}>
           <h2 id="sf-closer-title" style={{
-            margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : 'calc(2.6 * var(--sg-text))',
-            fontWeight: 600, lineHeight: 1.15, color: PARCH, ...BALANCED,
+            margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : 'max(44px, calc(2.6 * var(--sg-text)))',
+            fontWeight: 600, lineHeight: 1.15, color: PARCH,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => { if (!signedIn) requestForgeAtOnce(); onNavigate('generate'); }}>{tl(signedIn ? 'hero.ctaMember' : 'closer.cta')}</Button>

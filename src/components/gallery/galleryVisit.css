@@ -180,9 +180,9 @@
 @media (max-width: 600px) {
   .gv-gone__wash { --gone-dx: calc((100vw - 100%) / 2); }
   /* the page's own box (which clips the paper's side bands, siteGrammar.css `.sg.gv-gone`) stood inside main's side padding, so it clipped
-     the paper at 12 px in from each side: it spans the window now, its padding holding every word where it stood (both derived from the
-     width main's content leaves, copying no number) */
-  .sg.gv-gone { margin-inline: calc((100% - 100vw) / 2); padding-inline: calc((100vw - 100%) / 2); }
+     the paper at 12 px in from each side: it spans the window now (derived from the width main's content leaves, copying no number), and
+     its words start as far from the window's edge as every other page's (the owner, 2026-12-25) */
+  .sg.gv-gone { margin-inline: calc((100% - 100vw) / 2); padding-inline: 0; }
 }
 /* THE ONE PAPER'S WIDTH in a window narrower than the paper (the owner, 2026-12-25): this box stood inside main's side room and the
    grammar's own, so the paper was twice as far from the window's edge as every other page's. It takes main's room (24 px, App.jsx) for its own. */

@@ -861,7 +861,7 @@ describe("HomeLanding: the closing heading is today's (the owner's veto of 2026-
     // The base 6fbd84e61's style, and nothing more: no text-wrap of step 7.
     // anchored: the same heading's style is asserted on the next line, size, weight and leading
     expect(h2.getAttribute('style')).not.toMatch(/text-wrap/);
-    expect([h2.style.fontSize, h2.style.fontWeight, h2.style.lineHeight]).toEqual(['44px', '600', '1.15']);
+    expect([h2.style.fontSize, h2.style.fontWeight, h2.style.lineHeight]).toEqual(['max(44px, calc(2.6 * var(--sg-text)))', '600', '1.15']); // 44 px as it was, growing with a wide window (the owner, 2026-12-25)
   });
 });
 
@@ -1061,6 +1061,7 @@ describe('HomeLanding: the Gallery\'s copy line stands over the published rows a
 // at 15; the narrated passage at 16 beside the sample's italic prose at 15; the hero's line at 18 beside the sections'
 // prose at 17.
 describe('HomeLanding: one size for one job (the kit\'s steps)', () => {
+  // RE-AIMED to the owner's order of 2026-12-25 (the words grow with the paper): 17 and 15 px at 1440, by `--sg-text` (styles/siteLate.css).
   test('desk: no line at 14.5; the hero\'s line at 17 as the sections\' prose; the event lines at 15', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
@@ -1071,9 +1072,9 @@ describe('HomeLanding: one size for one job (the kit\'s steps)', () => {
     // anchored: sizes is asserted above to hold more than ten
     expect(sizes, 'the narrated passage is card prose, as the sample\'s').not.toContain('16px');
     expect(screen.getByText(landing.hero.sub).style.fontSize).toBe('17px');
-    expect(screen.getByText(landing.forge.body).style.fontSize).toBe('17px');
+    expect(screen.getByText(landing.forge.body).style.fontSize).toBe('var(--sg-text)');
     const events = [...container.querySelectorAll('#realm span')].filter((el) => el.style.fontFamily && el.children.length === 0 && el.style.lineHeight === '1.5');
     expect(events.length).toBeGreaterThan(3);
-    for (const el of events) expect(el.style.fontSize, el.textContent.slice(0, 30)).toBe('15px');
+    for (const el of events) expect(el.style.fontSize, el.textContent.slice(0, 30)).toBe('calc(0.9 * var(--sg-text))');
   });
 });
