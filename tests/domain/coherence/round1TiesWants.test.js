@@ -3,13 +3,13 @@
  * button's road, read as their pages print them.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
-import { birthsOf } from '../../helpers/round1Ties.js';
+import { round1Births } from '../../helpers/round1Ties.js';
 import { npcGoalShownOf } from '../../../src/domain/display/npcInteriorityRead.js';
 import { pointPeopleOf } from '../../../src/domain/people/pointPeople.js';
 import { criminalHousesOf } from '../../../src/domain/people/allegiance.js';
 
-/** @type {Awaited<ReturnType<typeof birthsOf>>} */ let births = [];
-beforeAll(async () => { births = await birthsOf({ thorp: 5, hamlet: 10, village: 10, town: 20, city: 20, metropolis: 10 }, 'r1-wants'); }, 180000);
+/** @type {Awaited<ReturnType<typeof round1Births>>} */ let births = [];
+beforeAll(async () => { births = await round1Births(); }, 180000);
 
 /** Every want of every person, as printed. @returns {Array<{ seed: string, s: any, c: any, card: (id: unknown) => any, want: string, intent: any }>} */
 const wants = () => births.flatMap(({ seed, s, card }) => s.npcs.flatMap((/** @type {any} */ c) => { const goal = /** @type {any} */ (npcGoalShownOf(s, c)).goal; return ['short', 'long'].map((v) => ({ seed, s, c, card, want: String(goal?.[v] || ''), intent: goal?.intent?.[v] })); }));

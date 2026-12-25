@@ -3,16 +3,17 @@
  * powers does together; and which way a debt runs. Fresh births of every size, on the button's road, read as their pages print them.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
-import { birthsOf, inLineOrder, sitsInCouncil } from '../../helpers/round1Ties.js';
+import { inLineOrder, round1Births, sitsInCouncil } from '../../helpers/round1Ties.js';
 import { townRumorsOf } from '../../../src/domain/rumors/townRumors.js';
 import { rumourTruthOf } from '../../../src/domain/rumors/rumourEdits.js';
 import { personGroundsOf } from '../../../src/domain/voices/personGrounds.js';
+import { CAST_REASONS } from '../../../src/domain/crisis/crisisCast.js';
 import { lineSaidAnew } from '../../../src/domain/display/linesSaidAnew.js';
 import { rulerTitleOn } from '../../../src/domain/seat/rulerTitleShown.js';
 import { leastYearsOf } from '../../../src/data/people/workOf.js';
 
-/** @type {Awaited<ReturnType<typeof birthsOf>>} */ let births = [];
-beforeAll(async () => { births = await birthsOf({ thorp: 5, hamlet: 5, village: 10, town: 20, city: 20, metropolis: 10 }, 'r1-ties'); }, 180000);
+/** @type {Awaited<ReturnType<typeof round1Births>>} */ let births = [];
+beforeAll(async () => { births = await round1Births(); }, 180000);
 
 /** Every open tie of every birth, in the order its line names the two. @returns {Array<{ seed: string, s: any, t: any, a: any, b: any, said: string }>} */
 const ties = () => births.flatMap(({ seed, s, card }) => s.relationships.filter((/** @type {any} */ t) => card(t.from) && card(t.to)).map((/** @type {any} */ t) => {
@@ -40,6 +41,11 @@ describe('a tie and the rest of the settlement', () => {
   test('no two powers are told to vote together', () => {
     expect(births.flatMap(({ seed, s }) => (s.powerStructure.factionRelationships || []).filter((/** @type {any} */ r) => /\bvote\b/.test(r.narrative || '')).map((/** @type {any} */ r) => `${seed}: ${r.narrative}`))).toEqual([]);
     expect(births.flatMap(({ seed, s }) => s.powerStructure.factions.filter((/** @type {any} */ f) => /outvote/.test(lineSaidAnew(f.desc || ''))).map((/** @type {any} */ f) => `${seed}: ${f.desc}`))).toEqual([]);
+  });
+  test('the only one named of a power that loses is not said to be the only one of all that lose, in a stored cast either', () => {
+    expect(CAST_REASONS.bruntOnly).toBe('the only one named here of their own power, which loses by the crisis');
+    expect(lineSaidAnew('the only one named here of a power that loses by the crisis')).toBe(CAST_REASONS.bruntOnly);
+    expect(births.filter(({ s }) => /the only one named here of a power/.test(JSON.stringify(s.stress ?? null))).map(({ seed }) => seed)).toEqual([]);
   });
   test('the place\'s own debt is told of one who rules it', () => {
     const governing = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning)?.faction;
@@ -85,7 +91,7 @@ describe('who owes is one answer everywhere', () => {
         read += 1;
         const other = debtor === card(t.from) ? card(t.to) : card(t.from);
         const truth = rumourTruthOf(s, 'debt', { person: String(debtor.id), other: String(other.id) }, 'RUM.tell.debt.1');
-        if (truth?.kind === 'false') wrong.push(`${seed}: ${said}`);
+        if (truth?.kind === 'false' || /back|half\.debt|is-owed/.test(truth?.so || '')) wrong.push(`${seed}: ${said}`);
         for (const r of townRumorsOf(s)) if (r.matter === 'debt' && r.kind === 'true' && String(r.tie) === String(t.id) && String(r.person) !== String(debtor.id)) wrong.push(`${seed}: rumour: ${said}`);
         const page = { order: [], seatNames: new Set(), seatState: null, npcs: s.npcs };
         const ground = personGroundsOf(s, debtor, /** @type {any} */ (page), { pools: [], fill: {} }).find((g) => g.ground === 'debt' && g.tie === String(t.id));

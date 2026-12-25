@@ -33,6 +33,9 @@ export async function birthsOf(sizes, name) {
   }));
 }
 
+/** The births both sweeps read: among them, on the commit these sweeps were written against, at least one for every class. */
+export const round1Births = () => birthsOf({ thorp: 12, hamlet: 16, village: 14, town: 14, city: 14, metropolis: 8 }, 'r1-wants');
+
 /** The one a tie's line names first, and the other, by the number the tie stores. @param {any} t @param {(id: unknown) => any} card */
 export const inLineOrder = (t, card) => {
   const [a, b] = Number(t.proseVariant) >= 65536 ? [card(t.to), card(t.from)] : [card(t.from), card(t.to)];
