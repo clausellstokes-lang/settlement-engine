@@ -243,11 +243,6 @@ export const STRESS_TYPE_SIBLINGS = Object.freeze({
     Object.freeze({ text: STRESS_TYPE_MAP.under_siege.viabilityNote, needs: ['gate', 'navigable'], excludes: ['route: port'] }),
     ...siegeNotesFor(STRESS_TYPE_MAP.under_siege.viabilityNote),
   ]),
-  // the port's own line as it was stored before: a port with no gate reads the line that names none
-  [SIEGE_AT_A_PORT]: Object.freeze([
-    Object.freeze({ text: SIEGE_AT_A_PORT, needs: ['route: port', 'gate'] }),
-    ...siegeNotesFor(SIEGE_AT_A_PORT).filter((row) => row.text !== SIEGE_AT_A_PORT),
-  ]),
   // W2-FIX-DATA-7 (2026-11-13; CENSUS-2 kind a, the famine's grain merchant in 25 census towns, every one a thorp or a
   // hamlet): the hook's "A grain merchant" is the slot `crisisHooks.js :: CRISIS_HOOK_SLOTS` fills with the lever's holder,
   // and the lever is a person only where a mill stands (the miller, or a market's trader); where none stands it is the
@@ -285,6 +280,11 @@ export const STRESS_TYPE_SIBLINGS = Object.freeze({
  */
 export const STRESS_TYPE_PRINT_SIBLINGS = Object.freeze({
   ...STRESS_TYPE_SIBLINGS,
+  // the port's own line as it was stored before: a port with no gate reads the line that names none
+  [SIEGE_AT_A_PORT]: Object.freeze([
+    Object.freeze({ text: SIEGE_AT_A_PORT, needs: ['route: port', 'gate'] }),
+    ...siegeNotesFor(SIEGE_AT_A_PORT).filter((row) => row.text !== SIEGE_AT_A_PORT),
+  ]),
   [STRESS_TYPE_MAP.religious_conversion.crisisHook]: Object.freeze([
     ...STRESS_TYPE_SIBLINGS[STRESS_TYPE_MAP.religious_conversion.crisisHook],
     Object.freeze({ text: 'With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. Someone is about to exploit that.', twinOf: STRESS_TYPE_MAP.religious_conversion.crisisHook, excludes: ['institution: temple'] }),
