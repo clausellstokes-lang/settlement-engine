@@ -1,4 +1,4 @@
-import { compareCodepoint } from '../deterministicSort.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { compareCodepoint } from '../deterministicSort.js'; import { churchLineShown, placeLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { orderByName } from '../display/nameOrder.js';
 import { hookPartyRosterOf, hookPartyViolations, hookTruthViolations, settlementHookFacts, speakHookTruthfully } from '../coherence/hookTruth.js';
 import { traditionHook } from '../traditions/prose.js';
@@ -584,7 +584,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   (settlement.history?.currentTensions || []).forEach((tension, index) => {
     // SW-6 CRISIS-SURFACES (B3): a type the table lacks is said in words, never its raw key ("corruption_scandal").
     const label = tensionNameOf(tension.type) || 'Tension';
-    (tension.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'tension', index, line }, plotHookText(hook), (words) => withStop(String(churchLineShown(String(words ?? ''), /** @type {never} */ (settlement)))), {
+    (tension.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'tension', index, line }, plotHookText(hook), (words) => withStop(String(placeLineShown(String(words ?? ''), /** @type {never} */ (settlement)))), {
       source: label,
       // Full description — tension prose runs ~95 chars and the role renders
       // small/muted; a hard slice left mid-word fragments ('…resist investi').
@@ -625,7 +625,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
 
   (settlement.history?.historicalEvents || []).forEach((event, index) => {
     const label = (typeof event.name === 'string' && event.name.trim()) || EVENT_KIND_NAMES[String(event.type)] || EVENT_KIND_NAMES.political;
-    (event.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'event', index, line }, plotHookText(hook), (words) => { const final = onFinal(words, { kind: 'event', type: event.type }); return withStop(/** @type {string} */ (typeof final === 'string' ? churchLineShown(eventHookBeside(final, event), /** @type {never} */ (settlement)) : final)); }, {
+    (event.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'event', index, line }, plotHookText(hook), (words) => { const final = onFinal(words, { kind: 'event', type: event.type }); return withStop(/** @type {string} */ (typeof final === 'string' ? placeLineShown(eventHookBeside(final, event), /** @type {never} */ (settlement)) : final)); }, {
       source: label,
       role: event.yearsAgo ? `${event.yearsAgo}y ago` : '',
       sub: event.anchored ? 'Still affecting this settlement' : null,

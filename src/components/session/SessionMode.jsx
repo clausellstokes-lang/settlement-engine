@@ -47,7 +47,7 @@ import { settlementOccupation, occupierHoldings } from '../../domain/display/occ
 import FaithSection from '../settlement/FaithSection.jsx';
 import { faithPanelModel } from '../settlement/faithPanelModel.js';
 import { faithReadingOf } from '../../domain/dossier/faithReading.js';
-import { shownTraditionsOf, motifChipOf } from '../../domain/traditions/shownTraditions.js';
+import { shownTraditionsOf, motifChipOf } from '../../domain/traditions/shownTraditions.js'; import { epithetShown } from '../../domain/traditions/epithetShown.js';
 import { TIER_LABELS } from '../new/design.js';
 import { CATEGORY_BY_KEY } from '../compendium/customCategoryDefs.js';
 import { Entry, Rating, SectionHead, SheetHead, Verb } from '../organic/Devices.jsx';
@@ -340,7 +340,7 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
                   name={<span data-testid="session-dm-rite-name">{rec.name}</span>}
                   particulars={motifChipOf(rec)}
                 >
-                  {rec.expression?.epithet ? <span className="lk-i">{rec.expression.epithet}</span> : null}
+                  {epithetShown(rec) ? <span className="lk-i">{epithetShown(rec)}</span> : null}
                 </Entry>
               ))}
             </section>

@@ -22,8 +22,9 @@ const place = (/** @type {string} */ culture, /** @type {string} */ tier = 'town
 
 describe('the words of a size', () => {
   test('every row finds a line that some writer still holds, or one its test below names', () => {
-    const texts = JSON.stringify([institutionalCatalog, INSTITUTION_DESC_VARIANTS, INSTITUTION_SERVICES]);
-    const found = PLACE_LINES.filter((r) => { r.re.lastIndex = 0; return r.re.test(texts); });
+    /** @param {unknown} v @returns {string[]} */ const lines = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(lines) : []);
+    const texts = lines([institutionalCatalog, INSTITUTION_DESC_VARIANTS, INSTITUTION_SERVICES]); // each line whole: a row takes its writer's whole clause
+    const found = PLACE_LINES.filter((r) => texts.some((l) => { r.re.lastIndex = 0; return r.re.test(l); }));
     expect(found.length).toBeGreaterThan(8);
   });
   test.each([
