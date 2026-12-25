@@ -20,11 +20,16 @@ function read(town, id) {
   const names = told ? rumourNamesOf(town, id) : null;
   if (!told || !names) return null;
   // WHOM IT NAMES IS READ FROM ITS WORDS: what the record keeps beside a rumour also holds whom the truth is about, which nobody says
-  const named = (/** @type {unknown[]} */ all, /** @type {(name: string) => string} */ inWords = (n) => n) => all.map((x) => String(x ?? '')).filter((name) => name && wholeNameTest(curly(inWords(name)))?.test(curly(told.telling)));
-  const run = (/** @type {string[]} */ all) => orderByName([...new Set(all.filter(Boolean))], (n) => n).join(', ');
+  // The longest name first, and what it stands in is read no further, so that a name that begins another's is not read out of it
+  const powers = (town.powerStructure?.factions ?? []).filter((/** @type {any} */ f) => f && f.hidden !== true).map((/** @type {any} */ f) => ({ of: 'powers', name: String(nameOf(f) ?? '') }));
+  const people = (Array.isArray(town.npcs) ? town.npcs : []).map((/** @type {any} */ p) => ({ of: 'people', name: String(p?.name ?? '') }));
+  let rest = curly(told.telling);
+  const named = [...people, ...powers].map((one) => ({ ...one, said: curly(one.of === 'powers' ? powerNameAfterArticle(one.name) : one.name) })).sort((a, b) => b.said.length - a.said.length)
+    .filter(({ said }) => { const test = wholeNameTest(said); if (!test?.test(rest)) return false; rest = rest.replace(new RegExp(test.source, 'gu'), '\n'); return true; });
+  const run = (/** @type {string} */ of) => orderByName([...new Set(named.filter((one) => one.of === of).map((one) => one.name))], (n) => n).join(', ');
   return {
     words: told.telling, truth: [told.kind, told.so].filter(Boolean).join('\n'), place: names.place ? String(houseNameShownIn(names.place, town)) : '',
-    people: run(named((Array.isArray(town.npcs) ? town.npcs : []).map((/** @type {any} */ p) => p?.name))), powers: run(named((town.powerStructure?.factions ?? []).filter((/** @type {any} */ f) => f && f.hidden !== true).map(nameOf), powerNameAfterArticle)),
+    people: run('people'), powers: run('powers'),
   };
 }
 

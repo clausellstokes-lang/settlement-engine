@@ -315,7 +315,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const take = async (key) => {
     const words = written.current[key];
     if (words === undefined) return true;
-    if (plain(words) === plain(standingOf(key))) { drop(key); return true; }
+    if (plain(words) === plain(standingOf(key))) { drop(key); setRefused(null); return true; } // what was refused is written no more
     const result = await write(key, words);
     if (result && written.current[key] === words) drop(key);
     return !!result;
@@ -351,7 +351,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const carried = new Set((Array.isArray(town.npcs) ? town.npcs : []).map((p) => p && p.name).filter(Boolean));
     const name = domain.drawNew(town, {}, nameAsks, (n) => !carried.has(n) && !shownNames.current.has(n));
     setNameAsks(nameAsks + 1);
-    if (!name) { setRefused({ code: 'no_option' }); return; }
+    if (!name) { setRefused({ code: 'no_option', of: wish }); return; }
     setRefused(null);
     shownNames.current.add(name);
     setTyped(name); usedTool('town_page', 'name_rolled');
@@ -418,10 +418,16 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     if (!laid || !before || !after) return null;
     // who comes and who is deleted here is told by the page itself
     const itself = (/** @type {any} */ l) => l.thing?.kind === 'person' && (l.op === 'add' || (l.op === 'remove' && String(l.thing.id) === String(card?.id)));
-    const follows = followsTold(before, after, { called: aside && card ? new Map([[String(card.id), String(card.name)]]) : undefined });
+    // a constraint written anew takes the place of the older words that stand over it (olderWords.js), which are what the card prints today
+    const over = rewritten && !aside ? olderConstraintOf(row, address) : null;
+    const stood = over === null ? before : { ...before, npcs: before.npcs.map((/** @type {any} */ p) => (p === savedCard ? { ...p, activeConstraint: over } : p)) };
+    const follows = followsTold(stood, after, { called: aside && card ? new Map([[String(card.id), String(card.name)]]) : undefined });
     const all = { ...toldOf(saidOnce(tellTogether(/** @type {any} */ (laid)), follows), itself, before, after, summarize), follows };
+    // who is deleted goes by the name the page has them by
+    const [old, called] = [String(savedCard?.name ?? ''), String(card?.name ?? '')];
+    if (aside && old && old !== called) all.rulers = all.rulers.map(([label, line]) => [label, label === W.rulerLabel && line.startsWith(old) ? `${called}${line.slice(old.length)}` : line]);
     return anyDrawn(all) ? all : null; // a change put back is no change
-  }, [count, steps, base, town, foretold, summarize, card, aside]);
+  }, [count, steps, base, town, foretold, summarize, card, aside, rewritten, row, address, savedCard]);
   // a refusal of a new NPC stands while the lines are those that were refused
   const no = (refused && (card || refused.of === wish) ? refused : null) ?? foretoldNo;
   const heading = fresh ? W.addPerson : (card?.name || '');

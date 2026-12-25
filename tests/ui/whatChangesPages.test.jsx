@@ -31,6 +31,7 @@ import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import { pagesThatFollow } from '../../src/components/townPages/partTold.js';
 import { followsTold } from '../../src/components/townPages/followsTold.js';
 import { personLine, personSaid } from '../../src/components/townPages/nameTold.js';
+import { seatCandidatesOf } from '../../src/domain/dossier/seatHolder.js';
 import { faceOfInstitution, FACE_SEAT } from '../../src/data/institutionalCatalog.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { rumourTold } from '../../src/components/townPages/rumourTold.js';
@@ -159,6 +160,24 @@ describe('one NPC, several steps', () => {
     await waitFor(() => expect(page.lines('[data-town-cards="changed"]')).toContain('Bo Peep: Name'), { timeout: 30_000 });
     await name(who.name, 2);
     await quiet(page);
+    // a name that is taken, then what stood: nothing of the refusal is left
+    const line = () => lineOf(page.c, 'name');
+    fireEvent.change(line(), { target: { value: town.npcs.find((/** @type {any} */ p) => p !== who).name } });
+    fireEvent.keyDown(line(), { key: 'Enter' });
+    await waitFor(() => expect(page.q('[data-town-refusal="name_taken"]')).not.toBeNull(), { timeout: 30_000 });
+    fireEvent.change(line(), { target: { value: who.name } });
+    fireEvent.keyDown(line(), { key: 'Enter' });
+    await quiet(page);
+  }, 90_000);
+  test('the ruler, given another name and deleted: the ruler\'s line and every other by that name', async () => {
+    const ruler = seatCandidatesOf(town)[0];
+    const page = open(`person:${galleryMemberKey(town.npcs.find((/** @type {any} */ p) => p.id === ruler.id))}`);
+    await waitFor(() => expect(lineOf(page.c, 'hook')?.disabled).toBe(false), { timeout: 30_000 });
+    fireEvent.change(lineOf(page.c, 'name'), { target: { value: 'Bo Peep' } });
+    fireEvent.keyDown(lineOf(page.c, 'name'), { key: 'Enter' });
+    await waitFor(() => expect(page.steps()).toHaveLength(1), { timeout: 30_000 });
+    fireEvent.click(page.c.querySelectorAll('[data-town-delete] button')[0]);
+    await waitFor(() => expect(page.lines('[data-town-ruler-now="Ruler"]')[0]).toMatch(/^Bo Peep, .+, now \S/), { timeout: 30_000 });
   }, 90_000);
 });
 
@@ -171,6 +190,9 @@ describe('a rumour', () => {
     const at = (/** @type {string} */ said) => withRumour({ id, words: said });
     const told = Object.fromEntries(rumourTold(town, at(`${one.name} and ${two.name} robbed ${powerNameWithArticle(power)}.`), id));
     expect([told.NPCs.split(', ').sort(), told.Powers]).toEqual([[one.name, two.name].sort(), power]);
+    // a name that begins another's is not read out of it
+    const longer = { ...town, npcs: [...town.npcs, { ...one, id: 'npc_x', name: `${one.name} son of Odo` }] };
+    expect(Object.fromEntries(rumourTold(longer, { ...longer, dmNotes: at(`${one.name} son of Odo waters the beer.`).dmNotes }, id)).NPCs).toBe(`${one.name} son of Odo`);
     expect(Object.fromEntries(rumourTold(at(`${one.name} is a thief.`), at('Somebody is a thief.'), id))).toEqual({ Changed: 'What people say', NPCs: `${one.name}, now nobody` });
   });
 

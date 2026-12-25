@@ -153,21 +153,23 @@ function unityTold(before, after) {
 
 /**
  * Who has another part in a crisis that stands before and after, a part for each crisis, under its name; and which of its own words move with it.
- * @param {any} before @param {any} after @returns {{ parts: Follows['parts'], changed: string[], emptied: string[] }} `emptied`: the causes of what nobody has any more
+ * @param {any} before @param {any} after @param {(id: unknown, stored: unknown) => string} nameOf @returns {{ parts: Follows['parts'], changed: string[], emptied: string[] }} `emptied`: the causes of what nobody has any more
  */
-function crisesTold(before, after) {
+function crisesTold(before, after, nameOf) {
   /** @type {string[]} */
   const [changed, emptied] = [[], []];
   const was = new Map(composeCrisisPage(before).map((c) => [c.type, c]));
+  /** A person a crisis names, by the one name they have on both sides. @param {any} town @param {unknown} stored */
+  const calledNow = (town, stored) => nameOf(list(town?.npcs).find((p) => p.name === stored)?.id, stored);
   /** @param {any} section @param {any} town */
   const rolesOf = (section, town) => {
     /** @type {Map<string, Array<{ id: string, name: string }>>} */
     const by = new Map();
-    for (const r of section.cast) by.set(r.roleLabel, [...(by.get(r.roleLabel) ?? []), { id: `${r.kind}:${r.id}`, name: r.kind === 'institution' ? instName(r.name, town) : String(r.name) }]);
+    for (const r of section.cast) by.set(r.roleLabel, [...(by.get(r.roleLabel) ?? []), { id: `${r.kind}:${r.id}`, name: r.kind === 'institution' ? instName(r.name, town) : r.kind === 'npc' ? calledNow(town, r.name) : String(r.name) }]);
     return new Map([...by].map(([role, who]) => [role, orderByName(who, (n) => n.name)]));
   };
   /** @param {any} section @param {any} town */
-  const heldOf = (section, town) => new Map(section.levers.map((/** @type {any} */ l) => [instName(l.institution, town), l.holderName ? [{ id: String(l.holderDoorId || l.holderName), name: words(l.holderName) }] : []]));
+  const heldOf = (section, town) => new Map(section.levers.map((/** @type {any} */ l) => [instName(l.institution, town), l.holderName ? [{ id: String(l.holderDoorId || l.holderName), name: calledNow(town, words(l.holderName)) }] : []]));
   const said = (/** @type {Array<{ name: string }>} */ who) => who.map((n) => n.name).join(', ');
   const same = (/** @type {Array<{ id: string }>} */ a, /** @type {Array<{ id: string }>} */ b) => a.map((n) => n.id).sort().join('\n') === b.map((n) => n.id).sort().join('\n'); // one by another name is the same one
   /** @param {Map<string, any[]>} a @param {Map<string, any[]>} b @param {(part: string, was: string, now: string) => string} say */
@@ -228,7 +230,7 @@ export function followsTold(before, after, { ofPowers = false, called = new Map(
   const moves = among.some((part) => part.lines.length);
   if (!figures.some((line) => / influence from /.test(line)) && moves) powers.unshift(W.sameInfluence);
   else if (!powers.length && ofPowers) powers.push(PROJECTION_WORDS.nothing);
-  const crises = crisesTold(before, after);
+  const crises = crisesTold(before, after, nameOf);
   const cards = cardsTold(before, after, nameOf);
   return { cards: { ...cards, changed: orderByName([...cards.changed, ...crises.changed], (w) => w) }, parts: [...among, { id: 'powers', label: W.powersLabel, lines: powers }, ...crises.parts].filter((part) => part.lines.length),
     said: { powers: figures.flatMap((line) => / influence from 0 to | influence from \d+ to 0$/.test(line) ? [line.slice(0, line.lastIndexOf(': influence from '))] : []), causes: ['no_face', ...crises.emptied] } };
