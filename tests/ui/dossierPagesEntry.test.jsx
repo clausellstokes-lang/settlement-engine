@@ -5,7 +5,7 @@
  * the index itself to the top of the window, close under the site's header (organic/SectionList.jsx `toPages`; the index's own scroll
  * margin in styles/organicChrome.css), and the keyboard's focus to its chosen tab.
  *
- * Held here on the whole dossier: from the box's list and from the docked row's menu; the address stays, the press is counted once;
+ * Held here on the whole dossier: from the box's list; the address stays, the press is counted once;
  * while a search stands, whose results take the index's place, the search ends first and the index is gone to once it stands again.
  * And on the rail alone: a page with no index goes to its very top.
  * What jsdom cannot see, where the index comes to stand, is e2e/section-list-top.spec.js's.
@@ -67,7 +67,7 @@ const chosenTab = (c) => c.querySelector('.lk-chrome-index [role="tab"][aria-sel
 describe('the whole dossier', () => {
   const WAYS = {
     'the box\'s list': (c) => fireEvent.click(c.querySelector('.lk-dr nav.lk-sl-list a')),
-    'the docked row\'s menu': (c) => fireEvent.change(c.querySelector('.lk-sl-jump select'), { target: { value: '#top' } }),
+    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): a small window has no list and no way of its own to "Pages"; the box's list is the one way
   };
   test.each(Object.keys(WAYS))('from %s: the index comes to the window\'s top, the focus to its chosen tab', async (way) => {
     const { container } = await dossier();
