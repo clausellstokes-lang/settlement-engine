@@ -70,17 +70,19 @@ export function struckFrom(goods, side) {
 
 /** A good's name without the marks a trade list writes after it, in small letters. @param {unknown} label */
 const bare = (label) => String(label).replace(/(?:\s*\((?:transit|naval route only|taxed by occupation)\))+\s*$/i, '').trim().toLowerCase();
-/** Whether a chain of the record is a ware on its way through: a trade that runs, on no ground of the settlement's own. @param {any} c */
+/** @typedef {{ chainId?: unknown, entrepot?: unknown, substituteActive?: unknown, resourceKey?: unknown, resourceCondition?: unknown, outputs?: unknown } | null | undefined} HeldChain */
+/** Whether a chain of the record is a ware on its way through: a trade that runs, on no ground of the settlement's own. @param {HeldChain} c */
 export const passesOnly = (c) => c?.entrepot === true && Object.prototype.hasOwnProperty.call(PASSING_TRADE, String(c.chainId)) && !c.substituteActive && (!c.resourceKey || c.resourceCondition === 'absent');
 /**
  * THE EXPORTS THAT ARE THE SETTLEMENT'S OWN: the list without the wares that only pass through on a chain's account. What the maker put there to pass
  * stays. Asked by the writer of the passing wares, and by the weighing of the income, which counts what the place sells and buys.
- * @param {ReadonlyArray<unknown>} exports @param {any} economicState its chains @param {any} config the settlement's @returns {any[]}
+ * @template T @param {ReadonlyArray<T>} exports @param {{ activeChains?: unknown } | null | undefined} economicState its chains
+ * @param {{ customTradeGoods?: { transit?: unknown } | null } | null | undefined} config the settlement's @returns {T[]}
  */
 export function withoutPassingWares(exports, economicState, config) {
-  const chains = (Array.isArray(economicState?.activeChains) ? economicState.activeChains : []).filter(passesOnly);
+  const chains = /** @type {HeldChain[]} */ (Array.isArray(economicState?.activeChains) ? economicState.activeChains : []).filter(passesOnly);
   if (chains.length === 0) return [...exports];
-  const lines = new Set(chains.flatMap((/** @type {any} */ c) => [...PASSING_TRADE[c.chainId].wares, ...(Array.isArray(c.outputs) ? c.outputs : [])]).map(bare));
+  const lines = new Set(chains.flatMap((c) => [...PASSING_TRADE[String(c?.chainId)].wares, ...labelsOf(c?.outputs)]).map(bare));
   const added = new Set(labelsOf(config?.customTradeGoods?.transit).map(bare));
   return exports.filter((x) => !TRANSIT_MARK.test(String(x)) || !lines.has(bare(x)) || added.has(bare(x)));
 }

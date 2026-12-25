@@ -67,8 +67,9 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   ['economy:daily_life', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
   // THE GENERAL DESK, one site per host group (generalDeskRead.js is its one caller). The
   // Overview states no tier, exactly as OverviewTab's call does.
-  ['general:overview', (s, publicDossier) => generalDeskLines(s, {
-    publicDossier, playerView: true, stresses: overviewStressesOf(s),
+  // The market's line asks whether wares pass through: of the SERVED record, so a trade only hidden institutions carry is not told.
+  ['general:overview', (s, publicDossier, ctx) => generalDeskLines(s, {
+    publicDossier, playerView: true, importsFrom: ctx?.servedRecord, stresses: overviewStressesOf(s),
     populationTrend: populationTrendBand(s?.populationHistory),
   }).overview],
   ['general:history', (s, publicDossier) => generalDeskLines(s, { publicDossier, playerView: true, tier: s?.tier }).history],

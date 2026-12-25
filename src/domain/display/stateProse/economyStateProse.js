@@ -1151,7 +1151,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   const tradeKey = tradeProfilePoolKey(eco);
   const shadowKey = shadowEconomyPoolKey(eco.safetyProfile);
   const flowKey = tradeFlowPoolKey(readings.flowDrift);
-  const exportKey = entrepotUnderNoImport(exportPosturePoolKey(readings.exportPosture), settlement, readings.exportPosture); // BAR7-DESKS (9h.entrepot)
+  const exportKey = entrepotUnderNoImport(exportPosturePoolKey(readings.exportPosture), readings.exportsFrom ?? settlement, readings.exportPosture); // BAR7-DESKS (9h.entrepot); on the players' page of what that page serves: a trade its hidden institutions carry is not told by this line
 
   // ── DS-ECO-11, the ground and its workings ─────────────────────────────────────────
   // The TOKEN routes and the DISPLAY NAME gates. `config.terrainType` is the canonical

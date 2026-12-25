@@ -23,6 +23,9 @@ import { economyDeskRead } from '../../src/components/new/economyDeskRead.js';
 import { marketPoolKey } from '../../src/domain/display/stateProse/generalStateProse.js';
 import { entrepotUnderNoImport } from '../../src/domain/display/stateProse/economyStateProse.js';
 import { heldEntries } from '../../src/components/townPages/heldNames.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { PASSING_TRADE } from '../../src/data/passingTrade.js';
 
 const forge = (size, i) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, tradeRouteAccess: 'crossroads' }), null, { seed: `held-${size}-${i}`, customContent: {} });
@@ -100,6 +103,18 @@ describe('a place of passing goods', () => {
       expect(entrepotUnderNoImport('POSTURE: entrepot', town, {}), town._seed).toBe('POSTURE: entrepot');
       expect(marketPoolKey({ institutions: town.institutions, tradeRouteAccess: 'crossroads', isEntrepot: true }), town._seed).toBe('ENTREPOT');
     }
+  });
+});
+
+describe('the players\' page', () => {
+  it('does not tell of a trade that only institutions it hides carry', () => {
+    const town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'village' }), null, { seed: 'look-twins-village-8', customContent: {} });
+    const served = projectShareVeil(toPublicSafe(town), writeShareVeil({}, []));
+    expect(passing(town), 'contraband passes (the ground of the test)').toEqual(['smuggling']);
+    expect(passing(served), 'and the page the players open holds none of its institutions').toEqual([]);
+    const told = /come and go through|only passing through|what leaves the \w+ entered it/i;
+    expect(JSON.stringify([generalDeskLines(town, { tier: town.tier }), economyDeskRead(town, { tier: town.tier })]), 'its owner reads of it').toMatch(told);
+    expect(JSON.stringify(composePublicProse(town))).not.toMatch(told);
   });
 });
 

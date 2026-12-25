@@ -114,7 +114,8 @@ const GONE = [
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 8 -> [8, 2], the cured words still not drawn
   { seed: 'r2s-under_siege-city-0', pool: 'DS-ECO-6::TIER: significant off-book activity (≥15)', gone: /the trade that plainly goes on there/, prints: [8, 2], why: 'a siege: "the trade that plainly goes on there" where nothing comes in by road (20457; v5 + `no crisis: under_siege`; re-keyed by batch 5: v4, its inheritor, is false under a siege too, C13, and the siege twin v8 draws)' },
   { seed: 'r2s-plague_onset-metropolis-2', pool: 'DS-ECO-10::POSTURE: established', gone: /always something going out/, prints: 1, why: 'a plague: "There is always something going out" where travel is discouraged and goods stop (22618; v2-v6 + `no crisis: plague_onset`)' },
-  { seed: 'r2s-plague_onset-metropolis-0', pool: 'DS-ECO-10::POSTURE: established', gone: /Buyers from outside come/, prints: 1, why: 'a plague: "Buyers from outside come to X for more than one thing" (04637)' },
+  // RE-KEYED BY IDENTITY 2026-12-25 (a place through which a ware passes is an entrepôt, whatever its route): wares pass at r2s-plague_onset-metropolis-0; the lowest of its family that still reads the pool
+  { seed: 'r2s-plague_onset-metropolis-2', pool: 'DS-ECO-10::POSTURE: established', gone: /Buyers from outside come/, prints: 1, why: 'a plague: "Buyers from outside come to X for more than one thing" (04637)' },
   { seed: 'r2s-plague_onset-hamlet-1', pool: 'DS-ECO-10::POSTURE: established', gone: /The carts that leave/, prints: 1, why: 'a plague: "The carts that leave X carry several kinds of goods" (20138)' },
   { seed: 'r2s-famine-thorp-0', pool: 'DS-ECO-9::HOW THE NEED IS MET: much of it brought in', gone: /the rest comes in/, prints: 3, why: 'a famine: "the rest comes in from the farms around it and from trade" where the deficit stays uncovered (00639 22223; v2 + `no crisis: famine`)' },
   { seed: 'r2s-plague_onset-city-0', pool: 'DS-ECO-10::POSTURE: entrepot', gone: /Goods come, goods go/, prints: 1, why: 'a plague: "Goods come, goods go" as ordinary trade (09715; v3 + `no crisis: plague_onset`)' },
@@ -291,7 +292,8 @@ const KEEP = [
   { seed: 'r2r-metropolis-8', pool: 'DS-ECO-6::TIER: significant off-book activity (≥15)', keep: 5, text: /plainly goes on there/, why: 'no siege' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v3 no longer draws at r2r-metropolis-39; r2r-metropolis-19 is the first town of its case where it does
   // RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-metropolis-19; the lowest metropolis that draws the member. The reason in the row is the old town's reading, kept
-  { seed: 'r2r-metropolis-23', pool: 'DS-ECO-10::POSTURE: established', keep: 3, text: /always something going out/, why: 'no plague' },
+  // RE-KEYED BY IDENTITY 2026-12-25 (a place through which a ware passes is an entrepôt, whatever its route): wares pass at r2r-metropolis-23; the lowest of its family that still reads the pool
+  { seed: 'r2r-metropolis-36', pool: 'DS-ECO-10::POSTURE: established', keep: 3, text: /always something going out/, why: 'no plague' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v2 no longer draws at r2r-metropolis-7; r2r-metropolis-1 is the first town of its case where it does
   { seed: 'r2r-metropolis-1', pool: 'DS-ECO-9::HOW THE NEED IS MET: much of it brought in', keep: 2, text: /the rest comes in/, why: 'no famine' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v3 no longer draws at r2r-metropolis-7; r2r-metropolis-21 is the first town of its case where it does

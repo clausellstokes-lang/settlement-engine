@@ -119,7 +119,7 @@ const EXEMPT = Object.freeze({
   // 2026-12-22, two files newer than this list, each read opened:
   'src/domain/townEdit/goodFit.js': [5, 'the goods a maker picks from: the CATALOGUE\'s chains in the abstract, their labels and resources read to group and to search the goods; `entry.label` is the good\'s own name. No town\'s chain is named: a reason carries a chain\'s id, and its sentence says the settlement does not produce the good'],
   'src/generators/economy/incomeShares.js': [2, 'not a chain: `h.name` is a HOUSE of an income line (`chainGrade` answers the live houses of a chain by name), read to weigh the line; it prints nothing'],
-  'src/generators/computeActiveChains.js': [6, 'the record\'s writer: it sets the catalogue\'s strings the chair\'s ruling keeps'],
+  'src/generators/computeActiveChains.js': [7, 'the record\'s writer: it sets the catalogue\'s strings the chair\'s ruling keeps; and one logic read (`allows(c.label)`, 2026-12-25), the world\'s law asked of a chain before its ware passes'],
   'src/generators/economy/economicState.js': [1, 'a logic read (`allowsGeneratedContent(label)`)'],
   'src/generators/economy/viability.js': [4, 'a logic read (the resource against the analysis\'s resource names)'],
   'src/domain/coherence/pageCensusFindings.js': [3, 'the page census instrument (W2-A-LEAVES b84d3ab76): it renders nothing; it reads the record\'s chains to test the printed words (rows P11 and P3source), so no chain name it reads is printed. Admitted BY NAME, not by directory, at STYLE-2-MERGE point 48 (the chair\'s ruling on STOP 48b, 2026-11-13): COMPOSED, green at the lane\'s tip and on the line, red only together'],

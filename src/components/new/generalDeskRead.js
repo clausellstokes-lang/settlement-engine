@@ -222,7 +222,7 @@ function recordCleanOf(r) {
  *   populationTrend?: {band?: unknown, window?: unknown}|null, importsFrom?: object|null}} [options]
  *   `importsFrom` (PDF-CURE ROUTES 4, the fifteenth chair's ruling, 2026-12-05): the record whose PRINTED imports
  *   (`tradeListDisplay.js :: tradeListsAsPrinted(...).imports`: what trade brings, none where a siege cuts it) DS-GEN-18's
- *   bought-in reading keys on and names. The public composition hands it the SERVED page's record (D-13's rule); absent,
+ *   bought-in reading keys on and names, and of which it is asked whether wares pass through here. The public composition hands it the SERVED page's record (D-13's rule); absent,
  *   the settlement's own.
  *   `stresses` is the caller's OWN normalized stress list — DS-GEN-5 suppresses itself where
  *   a primary stress resolves, and it must key on the SAME ladder the arrival scene above it
@@ -256,7 +256,7 @@ export function generalDeskLines(settlement, options = {}) {
       terrainType: r.config?.terrainType,
       institutions: r.institutions,
       tradeRouteAccess: r.config?.tradeRouteAccess,
-      isEntrepot: waresPassHere(r), // the one question: does a ware pass through here
+      isEntrepot: waresPassHere(options.importsFrom ?? r), // the one question: does a ware pass through here (on the players' page: by what that page serves)
       // ⚠ THE INSTITUTION BOOLEANS LIVE AT `economicState.compound.inst`, NOT at
       // `settlement.compound.inst`. The corpus title abbreviates the path, and a reader that
       // believed the abbreviation would resolve BARE on every settlement ever generated.
