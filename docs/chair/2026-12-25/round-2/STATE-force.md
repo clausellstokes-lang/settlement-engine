@@ -1,6 +1,6 @@
 # Round 2, force: STATE
 
-Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-2026-12-25 at dbe67cf7, lane/slips-power-2026-12-25 at 270e81b7 and lane/join-7-2026-12-25 at 5a4a0a8f, each its last commit when this was written. The list is force.md beside this file.
+Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: lane/slips-defence-2026-12-25 at c316e8af, lane/slips-power-2026-12-25 at d84c1be1 (each its last commit when this was written) and, through them, the join as they had it. The join's own later commits (r1-ties, r1-wealth, slips-place, slips-economy) are not in: they meet this lane in npcData.js, economicsCrisisMarks.js, linesSaidAnew.js, npcInteriorityRead.js, threatAssessment.js, tradeListDisplay.js, linesThatFit.js and generateSettlementPipeline.js. Keep the meaning of both sides there. The list is force.md beside this file.
 
 ## What stands
 
@@ -30,16 +30,18 @@ Nothing of the list. What is left, and why:
 
 Compared by name with the start commit 72c291af. Red there too, and not touched by this lane: bar5SafetyLawBand (b), powerKindNameReads (its two rows: seatState.js, ownLineHolds.js, factionDynamics.js),
 stateProseKernel (the counts of pools by size), worldFactRederive A7, tailTies3Batch1 KEEP (a), tailExportsPdf2Batch2 (one row of coal), groveCircleSixSurfaces, storedHookShown (three).
-Red by a line of slips-defence, green at the start commit: threatAssessmentTwoSurfaces ("Sickness is the weak point: nobody here ..."), houseChosenClausesOnPlayersPage (a gate by the water; what a player reads
-is the house-free line, so nothing hidden is told).
+Red there too, in the wider lists: cultureTrueGrid.owner, proseComposed.walker, proseDrawnAnchors.walker, proseWaveGate.walker (the count of units), finalRecordCensus, corpusCureGuards (five towns of the economy
+desk), changeLogMakerAlone, presumedThings.walker, proseMoveGrammar.walker, dossierWordsHold, organicPeopleTowns, observedShapeReaders.walker, goldenViewModel, magicAudience, magicMeasuresApart,
+dossierStateProseProjection (the pinned measures of the corpus), fortuneLawSafety, presumptionClasses.walker, proseWiringCensus.walker, samenessHideable.walker, usageCodes.walker, safetyReaderBytes,
+dossierPhoneFloorAllViews, governingModifierSurfaces, pageCensus.walker, pdfCureIncomeMixServed, titleKeyDoor127, labelJoins, searchResultsAsPage, aboutTown, sampleWordsShown, sessionNoticesReadThePage.
+They were compared by name; where such a test pins a count or a print of the page, this lane's lines move the figure further.
 factLayers.walker, POOLS and READERS: shrink-only lists. This lane adds to POOLS the pools DS-DEF-11 WALLED-STRAINED (force: paid, force: volunteers) and DS-DEF-5 garrison PRESENT (danger coming).
-The proof over the rest of the touched files is being read; what it finds comes here.
 
 Lists and recorded pages this lane moves, left for the chair: presumptionClasses.register.json and presumedThings.widened.register.json, dossier-prose-manifest-golden.json, goldenViewModel's snapshot, the
 voice baselines, generator-golden-master (words of the cards of a force that is not paid).
 
 Set to the new truth, each with its reason beside it: bar5LawBandFloor, bar5SafetyLawBand, defenseStateProseDesk (DS-DEF-8), engineChunkLazy (the path of the stress rank), dossierBarLive, dossierBarOneRow,
-galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRowsTrueUnderBand (one line), beastsGradeOneReader.walker (one row), crisisBlindDossierProse (it can set who is paid), proseWaveGate.walker (eight lines in one pool; the eighth is of slips-defence).
+galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRowsTrueUnderBand (one line), beastsGradeOneReader.walker (one row), crisisBlindDossierProse (it can set who is paid), dossierStateProseProjection (one block more that asks for a threat), samenessHideable.houseReadings.json (one row less: a line asks for volunteers now, not for a militia).
 
 ## The built site
 

@@ -26,7 +26,6 @@
   {"pool":"DS-DEF-10::posture UNDER TRIBUTE (indebted)","vid":1,"house":"garrison"},
   {"pool":"DS-DEF-10::posture UNDER TRIBUTE (indebted)","vid":3,"house":"walls"},
   {"pool":"DS-DEF-11::WALLED-STRAINED","vid":1,"house":"watch"},
-  {"pool":"DS-DEF-11::WALLED-STRAINED","vid":2,"house":"militia"},
   {"pool":"DS-DEF-11::WALLED-STRAINED","vid":7,"house":"guardPresence"},
   {"pool":"DS-DEF-11::WALLED-STRAINED","vid":8,"house":"guardPresence"},
   {"pool":"DS-DEF-1::readiness CRITICAL","vid":4,"house":"guardPresence"},
