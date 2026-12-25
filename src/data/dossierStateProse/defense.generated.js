@@ -5616,7 +5616,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: occupied",
             "no crisis: wartime"
           ],
-          "text": "Nobody stops you walking {settlement} late, but the watchmen make sure you know you are watched.",
+          "text": "If you walk {settlement} late, the watchmen make sure you know you are watched.",
           "slots": [
             "settlement"
           ],

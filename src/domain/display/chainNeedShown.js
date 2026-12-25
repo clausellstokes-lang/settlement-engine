@@ -107,7 +107,7 @@ export function chainNeedLine(chain, record, first = true) {
     .map((x) => chainServiceShown(x, /** @type {Parameters<typeof chainServiceShown>[1]} */ (record))); // CL-2
   if (services.length === 0) return '';
   const force = forceOfRounds(house, dep.affectedServices);
-  const goods = ((/** @type {string[]} */ g) => (force ? g.filter((x) => x !== 'fuel') : g))(goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record)), account ? house : null)); // the arrivals alone: a page asks this once a card, and the needs are dear
+  const goods = ((/** @type {string[]} */ g) => (FORCE_HOUSE.test(house) ? g.filter((x) => x !== 'fuel') : g))(goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record)), account ? house : null)); // the arrivals alone: a page asks this once a card, and the needs are dear
   if (goods.length === 0) return '';
   // Row 568: a service that already joins two ("bread and pastry") is opened before the list is joined, so it says "and" once.
   const svcs = force ? `the arms and gear of the ${force}` : listed(services.flatMap((x) => (services.length > 1 ? x.split(/ and /) : x)), 'and'), Svcs = svcs.charAt(0).toUpperCase() + svcs.slice(1);
@@ -155,6 +155,9 @@ function forceOfRounds(house, services) {
   if (!(Array.isArray(services) ? services : []).some((x) => /patrol|law enforcement|investigation/i.test(String(x)))) return null;
   return /watch/i.test(house) ? 'watch' : /militia|levy/i.test(house) ? 'militia' : null;
 }
+
+/** The houses of people under arms: a forge burns fuel, and they do not. */
+const FORCE_HOUSE = /watch|militia|levy|garrison|barracks|citadel/i;
 
 /** The need's goods that are food (the census's 720: "grain", "livestock or game"). */
 const FOOD_GOOD = /^(?:grain|livestock|game|fish|flour|meat)\b/;

@@ -3505,7 +3505,7 @@ may not say the contract is failing unless the economic arm supplies that.
 **watch PRESENT**
 1. `[ledger · colour]` {settlement} keeps a watch. It deals with trouble inside the town, and it was never meant for war.
 2. `[street · gate · no crisis: under_siege · no crisis: plague_onset]` At night there are people out keeping watch at {settlement}, and that matters more to the town than anything at the gate.
-3. `[visitor · watch · no crisis: occupied · no crisis: wartime]` Nobody stops you walking {settlement} late, but the watchmen make sure you know you are watched.
+3. `[visitor · watch · no crisis: occupied · no crisis: wartime]` If you walk {settlement} late, the watchmen make sure you know you are watched.
 
 **NO organized force at all** {colour}
 1. `[ledger · no crisis: under_siege · no crisis: wartime · no crisis: occupied]` {settlement} has no organized force, only armed citizens with no training and nobody in command.
