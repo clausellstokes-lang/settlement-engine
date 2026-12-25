@@ -10,7 +10,9 @@ import { VERSIONS as W, VERSION_REFUSALS } from '../../copy/versions.js';
 import { usedTool } from '../../lib/usage.js';
 import { rememberChange } from '../../store/lastChange.js';
 import PastDossier from '../dossier/PastDossier.jsx';
+import WholeDossier from '../dossier/WholeDossier.jsx';
 import { wordsOf } from './versionsView.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 
 const set = (/** @type {(draft: any) => void} */ fn) => useStore.setState(fn);
 
@@ -34,7 +36,7 @@ export default function VersionPreview({ shown, hookNames, onExit }) {
       try {
         const [{ layWholeState }, { layVersion }] = await Promise.all([import('../../store/wholeStateWrite.js'), import('../../domain/versions/layVersion.js')]);
         done = await layWholeState(useStore.getState, set, saveId, (row) => layVersion(copy, row), { landed: onExit });
-      } catch { /* the road did not load: nothing was written */ }
+      } catch (error) { tellBroken('edit.version', error, past.settlement?._seed); /* the road did not load: nothing was written */ }
       if (done.told === 'done') {
         rememberChange(useStore.getState, set, saveId, { road: 'version', before: done.before, after: done.after, version: { at: version.at, name: version.name, kind: version.kind } });
         usedTool('versions', 'restored');
@@ -48,11 +50,11 @@ export default function VersionPreview({ shown, hookNames, onExit }) {
     };
     const leave = { id: 'version-exit', words: W.exit, onAction: () => { usedTool('versions', 'preview_end'); onExit(); }, disabled: busy };
     return phone ? [leave] : [leave, { id: 'version-restore', words: busy ? W.restoring : W.restore, onAction: restore, disabled: busy, reason: refusal, answersHere: true }];
-  }, [phone, busy, refusal, onExit, saveId, copy, version]);
+  }, [phone, busy, refusal, onExit, saveId, copy, version, past]);
 
   return (
     <div data-version-preview="">
-      <PastDossier state={past} acts={acts} word={`${W.preview} · ${wordsOf(version)}`} />
+      <WholeDossier settlement={past.settlement}><PastDossier state={past} acts={acts} word={`${W.preview} · ${wordsOf(version)}`} /></WholeDossier>
     </div>
   );
 }

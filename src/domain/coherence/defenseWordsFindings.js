@@ -78,17 +78,28 @@ const ROOM_WALLS_AFTER = /^\s+are\s+covered\s+with\s+(?:charts|maps|papers|notes
 const HOUSE_WALLS_AFTER = /^\s+brighten\s+(?:\w+\s+){0,3}houses\b/i;
 /** A COMPOUND'S WALLS: the walls round a household's own yards. "compound walls of red earth enclose shaded yards". */
 const COMPOUND_BEFORE = /\bcompound\s+$/i;
+/** WALLS OF BRICKS OR OF HOUSES: what a kiln's bricks are built into, and the walls of the houses themselves. "Fires bricks short to save fuel, and the walls built with them crumble", "a tidemark on the lower walls of the oldest houses". */
+const BRICK_WALLS_AFTER = /^\s+built\s+with\s+them\b/i;
+/** A HOUSE'S OWN WALLS: a waystation's, where merchants shelter their animals, and a foundling home's. "Behind its walls, merchants shelter their animals and cargo overnight", "An overnight stop behind walls for caravans", "or raised on within its walls". */
+const HOUSE_OWN_BEFORE = /\braised\s+on\s+within\s+its\s+$/i;
+const HOUSE_OWN_AFTER = /^,\s+merchants\s+shelter\b|^\s+for\s+caravans\b/i;
+/** FALSE WALLS: what a smuggler hides goods behind. "Conceal goods in false walls, underground caches, and decoy shipments." */
+const FALSE_BEFORE = /\bfalse\s+$/i;
+const BRICKS_IN_SENTENCE = /\bbricks\b/i;
+const WALLS_OF_HOUSES_AFTER = /^\s+of\s+the\s+(?:\w+\s+)?houses\b/i;
 /** A SOLDIER'S PAST: a discharged, failed, former or retired soldier is a person's history, not a force here. "a discharged soldier who liked the view", "a failed soldier received a land grant", "Where retired soldiers and sellswords do their drinking." */
 const SOLDIER_PAST_BEFORE = /\b(?:discharged|failed|former|retired)\s+$/i;
+/** SOLDIERS PAST SERVICE: those a drinking hall is for. "A drinking hall for old soldiers and mercenaries put out to pasture." */
+const SOLDIER_RETIRED_AFTER = /^\s+(?:and\s+\w+\s+)?put\s+out\s+to\s+pasture\b/i;
 /** A SOLDIER'S DRESS: a person dressed the soldier's way. "soldier's practical dress with officer's insignia". */
-const SOLDIER_DRESS_AFTER = /^'s\s+(?:\w+\s+)?(?:dress|clothes|clothing|garb)\b/i;
+const SOLDIER_DRESS_AFTER = /^['’]s\s+(?:\w+\s+)?(?:dress|clothes|clothing|garb|handshake)\b/i;
 /** CLOTHING FOR SOLDIERS: goods sold for a trade. "Practical clothing for soldiers and servants." */
 const GOODS_FOR_BEFORE = /\b(?:clothing|clothes|dress|garb)\s+for\s+$/i;
 /** A SOLDIER AMONG CUSTOMERS: a soldier listed between a merchant and a traveller, someone a trade serves. "for any merchant, soldier, or traveller needing a new mount", "serving merchants, soldiers, and travellers". */
 const CUSTOMER_BEFORE = /\bmerchants?,\s+$/i;
 const CUSTOMER_AFTER = /^,?\s+(?:and|or)\s+travell?ers?\b/i;
 /** GARRISON DUTY HIRED OUT: garrison duty or contracts as work a hired company sells. "Hire trained soldiers for military campaigns, garrison duty, and escorts.", "Offers caravan escort, garrison contracts, and short-term military hire". */
-const GARRISON_WORK_AFTER = /^\s+(?:duty|contracts?)\b/i;
+const GARRISON_WORK_AFTER = /^\s+(?:duty|contracts?|work)\b/i;
 const HIRE_IN_SENTENCE = /\bhire\b/i;
 // No hospital reading (the chair's ruling of 18:46): "May operate hospital/school." and "It may keep a hospital or a
 // school." where no hospital stands are a real fault, cured in the data rows (WORDING-CURE), never excused here.
@@ -103,14 +114,16 @@ const ONE_SOLDIER_WORD = /^soldier$/i;
  * @type {Readonly<Record<string, (before: string, word: string, after: string, sentence: string) => boolean>>}
  */
 const NOT_A_CLAIM = Object.freeze({
-  walls: (before, word, after) => (
+  walls: (before, word, after, sentence) => (
     WALLED_WORD.test(word) && (WALLED_THING_AFTER.test(after) || WALLED_APART_AFTER.test(after))
     || WALLS_WORD.test(word) && LOW_BEFORE.test(before) && DIVIDE_AFTER.test(after)
     || WALLS_WORD.test(word) && ROOM_WALLS_AFTER.test(after)
     || WALLS_WORD.test(word) && (HOUSE_WALLS_AFTER.test(after) || COMPOUND_BEFORE.test(before))
+    || WALLS_WORD.test(word) && (WALLS_OF_HOUSES_AFTER.test(after) || BRICK_WALLS_AFTER.test(after) && BRICKS_IN_SENTENCE.test(sentence))
+    || WALLS_WORD.test(word) && (HOUSE_OWN_BEFORE.test(before) || HOUSE_OWN_AFTER.test(after) || FALSE_BEFORE.test(before))
   ),
   soldiers: (before, word, after) => (
-    SOLDIER_PAST_BEFORE.test(before)
+    SOLDIER_PAST_BEFORE.test(before) || SOLDIER_RETIRED_AFTER.test(after)
     || ONE_SOLDIER_WORD.test(word) && SOLDIER_DRESS_AFTER.test(after)
     || GOODS_FOR_BEFORE.test(before)
     || CUSTOMER_BEFORE.test(before) && CUSTOMER_AFTER.test(after)

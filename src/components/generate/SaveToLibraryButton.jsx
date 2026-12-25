@@ -114,7 +114,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           recordSaveMomentForActiveSave({ saveId, settlement, store: useStore }))
         .catch(() => { /* never block the save */ });
     } catch (e) {
-      console.error('Save failed:', e);
+      console.error('Save failed:', e); tellBroken('save.first', e, settlement._seed);
       const max = typeof maxSaves === 'function' ? maxSaves() : Infinity;
       const full = (Number.isFinite(max) && activeSaveCount(savedSettlements) >= max)
         || /save limit reached/i.test(String(e?.message || ''));
@@ -167,7 +167,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           Funnel.track(EVENTS.SAVE_SIGNUP_INTENT_OPENED, { tier: settlement.tier });
         }).catch(() => { /* analytics must never affect auth */ });
       } catch (error) {
-        console.error('Could not prepare save-after-sign-in:', error);
+        console.error('Could not prepare save-after-sign-in:', error); tellBroken('save.first', error, settlement._seed);
         setSaveError(t('errors.saveFailed'));
       } finally {
         savingRef.current = false;
@@ -227,3 +227,4 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   );
 }
 import { thorpePrinted } from '../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { tellBroken } from '../../lib/brokenDossier.js';

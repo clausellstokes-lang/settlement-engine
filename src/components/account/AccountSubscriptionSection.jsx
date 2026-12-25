@@ -8,7 +8,8 @@
  * props, but for the two readings the section owes itself: whether a Founder's
  * subscription still runs, and the settlements it counts.
  */
-import { lazy as _lazy, Suspense as _Suspense, useEffect, useState } from 'react';
+import { Suspense as _Suspense, useEffect, useState } from 'react';
+import { lazyAgain as _lazy } from '../../lib/lazyAgain.js';
 import { getTierDisplayName } from '../../config/pricing.js';
 import { isConfigured, supabase } from '../../lib/supabase.js';
 import { CREDITS_UNREAD } from '../../store/creditsSlice.js';

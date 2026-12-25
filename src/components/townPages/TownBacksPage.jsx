@@ -6,6 +6,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 import { offeredPointsOf, withPowersNamed } from '../../domain/townEdit/pushedPowers.js';
 import SaveLine, { RowLines } from './SaveLine.jsx';
 import { moveShare } from './backsSliders.js';
@@ -116,9 +117,12 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     if (working) return;
     setWorking(true);
     setRefused(null);
-    const result = await applyTownEditChange(get, set, change);
-    setWorking(false);
-    if (!result.ok) setRefused(result.code);
+    try {
+      const result = await applyTownEditChange(get, set, change);
+      if (!result.ok) setRefused(result.code);
+    } catch (error) {
+      setRefused('refused'); tellBroken('edit.page', error, base?._seed);
+    } finally { setWorking(false); }
   };
   const move = (/** @type {number} */ at, /** @type {number} */ value) => { if (!moved) usedTool('backing', 'moved'); setDraft({ at: town, points: moveShare(shown, at, value) }); };
   const asRecorded = () => step({ kind: 'set-backs', house: name, recorded: true });
@@ -129,18 +133,21 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     setSaving(true);
     setSaveFault(null);
     setRefused(null);
-    if (moved) {
-      const taken = await applyTownEditChange(get, set, { kind: 'set-backs', house: name, split: offered.map((n, i) => [n, shown[i]]), at: new Date().toISOString() });
-      if (!taken.ok) { setWorking(false); setSaving(false); setRefused(taken.code); return; }
-      setDraft(null);
-    }
-    const result = await saveTownEdit(get, set);
-    setWorking(false);
-    setSaving(false);
-    if (!result.ok) { setSaveFault(result.code); return; }
-    clearGuard.current(); usedTool('town_page', 'save', { part: 'backs' }); usedTool('backing', 'saved'); measureSaved(get(), saveId);
-    closedRef.current = true;
-    onClose();
+    try {
+      if (moved) {
+        const taken = await applyTownEditChange(get, set, { kind: 'set-backs', house: name, split: offered.map((n, i) => [n, shown[i]]), at: new Date().toISOString() });
+        if (!taken.ok) { setRefused(taken.code); return; }
+        setDraft(null);
+      }
+      const result = await saveTownEdit(get, set);
+      if (!result.ok) { setSaveFault(result.code); return; }
+      clearGuard.current();
+      closedRef.current = true;
+      onClose();
+      usedTool('town_page', 'save', { part: 'backs' }); usedTool('backing', 'saved'); measureSaved(get(), saveId);
+    } catch (error) {
+      setSaveFault('save_failed'); tellBroken('edit.page', error, base?._seed);
+    } finally { setWorking(false); setSaving(false); }
   };
   const onCancel = () => { usedTool('town_page', 'cancel', { part: 'backs' }); if (count || moved) setAsking(() => close); else close(); };
 

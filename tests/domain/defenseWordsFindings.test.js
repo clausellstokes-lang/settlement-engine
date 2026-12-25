@@ -192,10 +192,13 @@ describe('the Defense tab says only what the place has', () => {
   // stands at the identity. Re-scanned defense-thorp-0..199 lit for the case's own predicate (a palisade its one defence, and
   // the purse short, keepOfRecord(...).funded under 1): 35 144 154 168; 35 is the first (Moderate; was defense-thorp-20)
   it('a palisade never pays "garrison pay": the note names the palisade', () => {
-    const thorp20 = born('thorp', 35);
-    const row = deriveDefenseReadiness(thorp20).find((r) => r.label === 'Invasion & War');
-    expect(defenseFactsOf(thorp20).defenceNames, 'anchored: the palisade is its one defence').toEqual(['Palisade']);
-    expect(row.fundingNote).toMatch(/^Money is short: the palisade gets \d+% of its upkeep\.$/);
+    // ROUND 1, wealth (2026-12-25): the lead "Money is short" is said below Moderate alone, so the case is thorp 71 (Poor); 35 keeps the note without it
+    for (const [i, note] of /** @type {Array<[number, RegExp]>} */ ([[71, /^Money is short: the palisade gets \d+% of its upkeep\.$/], [35, /^The palisade gets \d+% of its upkeep\.$/]])) {
+      const thorp = born('thorp', i);
+      const row = deriveDefenseReadiness(thorp).find((r) => r.label === 'Invasion & War');
+      expect(defenseFactsOf(thorp).defenceNames, 'anchored: the palisade is its one defence').toEqual(['Palisade']);
+      expect(row.fundingNote).toMatch(note);
+    }
   });
 
   it('"Hospital present" only with a real hospital; a healer is named as a healer', () => {
@@ -306,16 +309,16 @@ describe('MATCHER · a defence term is a finding only as a claim about this plac
     ['walls', 'H', 'history.legacyAnnotations[].annotation', 1, "What it left behind (the merchant quarter and the labourers' quarter remain walled apart) is still part of the place."],
   ];
   /**
-   * The measured sentences the rule does NOT excuse (they stay findings): the foundling home's "within its walls" is
-   * the building's own wall only because it stands in the building's own description, a thing the sentence alone does
-   * not say; the same words of the place ("Its walls are kept by the households in turn.") are a claim. The monastery's
-   * hospital lines are a REAL fault where no hospital stands (the chair's ruling of 18:46): cured in the data rows by a
-   * later unit (WORDING-CURE), never excused by the checker.
+   * The measured sentences the rule does NOT excuse (they stay findings): the monastery's hospital lines are a REAL
+   * fault where no hospital stands (the chair's ruling of 18:46): cured in the data rows by a later unit (WORDING-CURE),
+   * never excused by the checker. The foundling home's "raised on within its walls" stood here too until 2026-12-25: the
+   * children raised on there say whose walls they are, soakDefenceReach.test.js (F11) already read it so, and the staff's
+   * page of broken settlements counts what is found. The same words of the place ("Its walls are kept by the households in
+   * turn.") are a claim still.
    */
   const UNEXCUSED = new Set([
     'May operate hospital/school.',
     'It may keep a hospital or a school.',
-    'Takes in abandoned infants and small children and keeps them in basic care until they are apprenticed, placed with families, or raised on within its walls.',
   ]);
 
   it('the measured set: 38 rows, 26 distinct sentences, 127 findings; every row\'s facts lack its term', () => {
@@ -333,22 +336,22 @@ describe('MATCHER · a defence term is a finding only as a claim about this plac
 
   // One registered test per half (a loop of `it` would park this file in the sovereignty walker's census); each
   // failing row is named in the list the assertion prints.
-  it('(a) every measured row the rule excuses is quiet (31 rows, 23 distinct sentences, 119 findings)', () => {
+  it('(a) every measured row the rule excuses is quiet (32 rows, 24 distinct sentences, 120 findings)', () => {
     const excused = MEASURED.filter((row) => !UNEXCUSED.has(row[4]));
-    expect(excused).toHaveLength(31);
-    expect(new Set(excused.map((row) => row[4])).size).toBe(23);
-    expect(excused.reduce((n, row) => n + row[3], 0)).toBe(119);
+    expect(excused).toHaveLength(32);
+    expect(new Set(excused.map((row) => row[4])).size).toBe(24);
+    expect(excused.reduce((n, row) => n + row[3], 0)).toBe(120);
     const stillFound = excused
       .filter(([, key, , , sentence]) => defenseWordsFindings(stubOf(key), sentence).length > 0)
       .map(([term, key, field, , sentence]) => `[${term} · ${key} · ${field}] ${sentence}`);
     expect(stillFound).toEqual([]);
   });
 
-  it('(a) the measured rows the rule does not excuse stay findings (7 rows, 3 distinct sentences, 8 findings: the foundling home\'s "within its walls", the monastery\'s two hospital lines)', () => {
+  it('(a) the measured rows the rule does not excuse stay findings (6 rows, 2 distinct sentences, 7 findings: the monastery\'s two hospital lines)', () => {
     const unexcused = MEASURED.filter((row) => UNEXCUSED.has(row[4]));
-    expect(unexcused).toHaveLength(7);
-    expect(new Set(unexcused.map((row) => row[4])).size).toBe(3);
-    expect(unexcused.reduce((n, row) => n + row[3], 0)).toBe(8);
+    expect(unexcused).toHaveLength(6);
+    expect(new Set(unexcused.map((row) => row[4])).size).toBe(2);
+    expect(unexcused.reduce((n, row) => n + row[3], 0)).toBe(7);
     for (const [term, key, , , sentence] of unexcused) {
       expect(defenseWordsFindings(stubOf(key), sentence).map((f) => f.term)).toEqual([term]);
     }
@@ -396,6 +399,27 @@ describe('MATCHER · a defence term is a finding only as a claim about this plac
     ['hospital', 'The village keeps a hospital for the sick.'],
   ];
   const BARE = { institutions: [] };
+
+  /**
+   * 2026-12-25: what fresh settlements of every size still raised, and what a reading of every stored line of the houses adds: not one of
+   * them says that this place has walls, soldiers or a garrison. Each has a claim beside it, close to its own words, that must stay a finding.
+   */
+  /** @type {ReadonlyArray<[string, string, string]>} [term, what claims nothing, what claims it] */
+  const NAMED_LATER = [
+    ['soldiers', 'A drinking hall for old soldiers and mercenaries put out to pasture.', 'Old soldiers and mercenaries hold the gate.'],
+    ['soldiers', "Broad and scarred, with a soldier's handshake and a cup ready for anyone who has served.", "A soldier's hand is on every gate."],
+    ['walls', 'Fires bricks short to save fuel, and the walls built with them crumble in a few hard winters', 'The walls built with them still keep raiders out.'],
+    ['walls', 'The flood left a tidemark on the lower walls of the oldest houses.', 'The flood left a tidemark on the lower walls of the village.'],
+    ['walls', 'Behind its walls, merchants shelter their animals and cargo overnight, and pay for water, fodder, and guard.', 'Behind its walls, the village waits.'],
+    ['walls', 'An overnight stop behind walls for caravans and long-haul travellers, with stabling, a well, and basic supplies.', 'The village sleeps behind walls.'],
+    ['walls', 'Conceal goods in false walls, underground caches, and decoy shipments.', 'Goods pass the walls in decoy shipments.'],
+    ['garrison', 'Caravan escort, garrison work, and short-term hire go at day-wages here, which costs less than a standing army.', 'Garrison work falls to the young men of the village.'],
+  ];
+
+  it('(c) eight sentences that claim nothing are quiet, and the claim beside each is found', () => {
+    expect(NAMED_LATER.filter(([, quiet]) => defenseWordsFindings(BARE, quiet).length > 0).map(([, quiet]) => quiet)).toEqual([]);
+    expect(NAMED_LATER.filter(([term, , claim]) => !defenseWordsFindings(BARE, claim).some((f) => f.term === term)).map(([, , claim]) => claim)).toEqual([]);
+  });
 
   it('(b) the battery\'s own claiming sentences stay findings on a bare roster', () => {
     const quiet = BATTERY_CONTROLS.filter(([term, sentence]) => !defenseWordsFindings(BARE, sentence).some((f) => f.term === term));

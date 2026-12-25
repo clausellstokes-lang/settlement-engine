@@ -6,12 +6,12 @@
  * "Exit preview" and the bar's one word "Preview": no prop, context or read of the maker's save. No Community group, nothing that
  * edits or acts but "Exit preview" (PartyLinkView draws no report here).
  */
-import React from 'react';
+import React from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { PREVIEW_WORD, EXIT_PREVIEW } from '../../copy/sharing.js';
 import { FS, MUTED, sans } from '../theme.js';
 
-const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
-const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
+const PublicDossierView = lazy(() => import('../PublicDossierView.jsx'));
+const PartyLinkView = lazy(() => import('../PartyLinkView.jsx'));
 
 /** @param {{ way: 'gallery' | 'link', dossier: any, onExit: () => void }} props */
 export default function ReaderPreview({ way, dossier, onExit }) {

@@ -17,6 +17,7 @@ const RECORD_TEXT_SKIPPED_KEYS = new Set([
   'goneInstitutions',
   'simulationTrace',
   'townPlaces',
+  'suggestedFixes', // what a warning says to ADD is what does not stand here, and outlookShown.js prints words of its own for it
 ]);
 const BATTERY_QUOTE_MAX = 160;
 // The receipt runs recordBattery.js's checks: every battery check but hook-truth-page,
@@ -28,6 +29,8 @@ export { RECORD_BATTERY_CHECKS };
  * (single tokens are ids and enum values, not prose), walked in key order. `all` is every
  * such string; `town` is only those that say "town", for the tier-noun instrument, whose
  * kept-span pass is costly over long text. Keys starting with '_' are bookkeeping.
+ * A reason in a crisis's cast ("it holds the debt the town owes", "the town already has one") is never `town`: every page,
+ * book and export says it in the place's own size (crisisPage.js :: composeCrisisPage, `speak`).
  * @returns {{ all: string, town: string }}
  */
 export function recordTextSurfaces(settlement) {
@@ -37,22 +40,22 @@ export function recordTextSurfaces(settlement) {
   // URBAN-FIX C-1: the path `culturalIdentity.foodways` is SUPERSEDED where the food record carries its line
   // (the line the page prints; a record stored before the one-home cure kept the culture's raw sentence there).
   const superseded = foodwaysLineOf(settlement) ? settlement.culturalIdentity : null;
-  const walk = (value) => {
+  const walk = (value, inCast = false, sizeSaid = false) => {
     if (typeof value === 'string') {
       if (!/\s/.test(value.trim())) return;
-      if (/town/i.test(value)) town.add(value);
+      if (!sizeSaid && /town/i.test(value)) town.add(value);
       else rest.push(value);
       return;
     }
     if (value == null || typeof value !== 'object' || seen.has(value)) return;
     seen.add(value);
     if (Array.isArray(value)) {
-      for (const entry of value) walk(entry);
+      for (const entry of value) walk(entry, inCast);
       return;
     }
     for (const [key, entry] of Object.entries(value)) {
       if (key.startsWith('_') || RECORD_TEXT_SKIPPED_KEYS.has(key) || (key === 'foodways' && value === superseded)) continue;
-      walk(entry);
+      walk(entry, inCast || key === 'cast', inCast && key === 'reason');
     }
   };
   walk(settlement);

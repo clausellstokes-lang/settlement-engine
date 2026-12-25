@@ -1,5 +1,5 @@
 import { orderByName } from '../../design/organic/lookOrder.js';
-import { lazy, Suspense, useState } from 'react';
+import { Suspense, useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { RELATIONSHIP_CHOICES } from '../../domain/relationships/canonicalRelationship.js';
 import '../../styles/organicDevices.css';
 import '../../styles/organicEditStack.css';

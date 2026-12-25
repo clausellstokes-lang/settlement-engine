@@ -298,7 +298,7 @@ function deriveFoodCulture(s, ctx) {
   /** @type {SlotReference[]} */
   const refs = [];
   const band = fareBandOf(s, ctx); // R24-A2: the band the page prints, where it prints the place fed
-  const wanting = ctx.threats.some((t) => t.type === 'famine' || t.type === 'siege');
+  const wanting = ctx.threats.some((t) => t.type === 'famine' || t.type === 'siege') || goodsRunShort(s);
   /** @type {keyof typeof FOOD_CULTURE} */
   const branch = band === 'surplus' ? (wanting ? 'surplus.wanting' : 'surplus')
     : band === 'adequate' || band === 'strained' || band === 'critical' ? band
@@ -1072,7 +1072,7 @@ function composePublic(settlement, ctx) {
   /** @type {Record<string, DailyLifeSlot>} */
   const derived = {};
   for (const key of DAILY_LIFE_SLOTS) if (key !== 'outsider_impressions') derived[key] = DERIVERS[key](settlement, ctx);
-  ctx.heard = Object.values(derived).map((d) => d?.text ?? '').join(' ');
+  ctx.heard = DAILY_LIFE_SLOTS.map((key) => derived[key]?.text ?? '').join(' ');
   derived.outsider_impressions = DERIVERS.outsider_impressions(settlement, ctx);
   /** @type {Record<string, DailyLifeSlot>} */
   const slots = {};
@@ -1204,3 +1204,14 @@ function withCrimeWaveOnTheFloor(facts, s) {
   return /** @type {FactsLike} */ (out);
 }
 import { crimeWaveOnTheFloor } from './display/verySafeLineShown.js'; // SURVEY JOIN ruling E: at the END, so no cited line moves
+
+/**
+ * WHETHER THE PLACE QUARRELS OVER WHAT RUNS SHORT (ROUND 1, wealth): its scarcity stands among the tensions of today ("hoarders", "price regulators"), or
+ * the people of a migration are coming or going. There no line says that food is plenty and nobody counts it: the food is there, and people are careful.
+ * @param {DailyLifeSettlement} s @returns {boolean}
+ */
+function goodsRunShort(s) {
+  const tensions = /** @type {{ history?: { currentTensions?: unknown } | null }} */ (/** @type {unknown} */ (s))?.history?.currentTensions;
+  return (Array.isArray(tensions) && tensions.some((t) => t?.type === 'resource_scarcity')) || activeCrisisTypes(s).some((type) => crisisKindOf(type) === 'mass_migration');
+}
+import { activeCrisisTypes, crisisKindOf } from './facts/crisisKind.js'; // at the END, so no cited line moves

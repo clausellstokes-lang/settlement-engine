@@ -9,7 +9,7 @@
  *
  * Pass `color` to override (e.g. the narrated slate for narrative-only headings).
  *
- * A heading never ends a page (row 1471): it asks for room for its first lines after it.
+ * A heading never ends a page (row 1471): it asks for room for its first lines after it (`GroupHead`).
  */
 import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { type, palette, space } from '../theme.js';
@@ -18,6 +18,16 @@ import { oneCapital } from '../lib/format.js';
 /** The room, in points, a heading keeps under it before the page may end. */
 export const HEADING_AHEAD = 48;
 
+/**
+ * What opens a group: under it `ahead` points must be free, else it goes to the next page with what follows. The renderer moves a piece only
+ * where another stands before it among its siblings, and a heading is mostly the first of its own group: the empty view is that other. The
+ * first row under it is never put in one piece with it: such a piece, moved, lost its words off the page.
+ * @param {{ children: any, ahead?: number, style?: any }} props `ahead`: about the height of what may not be torn from it
+ */
+export function GroupHead({ children, ahead = HEADING_AHEAD, style = undefined }) {
+  return (<><View /><View minPresenceAhead={ahead} wrap={false} style={style}>{children}</View></>);
+}
+
 const LEVELS = {
   1: type.page_head,
   2: type.section,
@@ -25,16 +35,16 @@ const LEVELS = {
   4: type.sub_alt,
 };
 
-export function Heading({ level = 2, children, color, eyebrow, marginTop = space.md, marginBottom = space.sm }) {
+export function Heading({ level = 2, children, color, eyebrow, marginTop = space.md, marginBottom = space.sm, ahead = HEADING_AHEAD }) {
   const baseStyle = LEVELS[level] || type.section;
   const style = color ? { ...baseStyle, color } : baseStyle;
   return (
-    <View minPresenceAhead={HEADING_AHEAD} wrap={false} style={{ marginTop, marginBottom }}>
+    <GroupHead ahead={ahead} style={{ marginTop, marginBottom }}>
       {eyebrow && (
         <Text style={{ ...type.sub_alt, color: palette.muted, marginBottom: 2 }}>{eyebrow}</Text>
       )}
       <Text style={style}>{typeof children === 'string' ? oneCapital(children) : children}</Text>
-    </View>
+    </GroupHead>
   );
 }
 

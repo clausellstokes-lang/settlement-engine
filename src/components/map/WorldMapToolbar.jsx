@@ -19,7 +19,7 @@
  * the component is wrapped in React.memo.
  */
 
-import { memo, Suspense, lazy, useState, useRef, useEffect } from 'react';
+import { memo, Suspense, useState, useRef, useEffect } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import {
   FolderOpen, Save, Trash2, RefreshCw, Layers, Loader, Map as MapIcon, Globe,
   SlidersHorizontal, Zap, HelpCircle, Image as ImageIcon, X as XIcon, Share2, Undo2,

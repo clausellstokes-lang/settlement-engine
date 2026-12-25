@@ -1,5 +1,6 @@
 import { LAST_CHANGE_KEY, lastChangeOf, writeLine } from '../../store/lastChange.js'; import { usedTool } from '../../lib/usage.js';
 import { noteStood } from '../../store/stoodBefore.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 
 /**
  * THE PRESS: "Undo", then "Redo". The line is not pressable while it is written; a press that could not be written leaves the change
@@ -17,7 +18,7 @@ export async function pressLastChange(get, set) {
   try {
     const { layOtherSide } = await import('./takeBack.js');
     told = await layOtherSide(get, set, change);
-  } catch { /* the chunk or a writer failed: nothing has moved */ }
+  } catch (error) { tellBroken('edit.undo', error); /* the chunk or a writer failed: nothing has moved */ }
   if (told === 'done') usedTool('last_change', change.undone ? 'redo' : 'undo'); else usedTool('last_change', 'failed');
   set((draft) => {
     const held = mine(draft);

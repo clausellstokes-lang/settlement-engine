@@ -9,7 +9,7 @@
  *   - viability.contradiction.<i>
  */
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import {
   ChapterBand, ChapterHeadline, BulletList, HairRule,
 } from '../primitives/Dense.jsx';
@@ -70,10 +70,12 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
       {/* ── Reliance on magic: only where a chain is named or a paragraph speaks of it (row 1570) ── */}
       {(magicChains || magicProse) && (
         <View style={{ marginBottom: space.sm }} wrap={false}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Reliance on magic
-          </Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+              Reliance on magic
+            </Text>
+          </GroupHead>
           {magicChains ? (
             <Text style={{ ...type.body, fontSize: pt['9.5'] }}>{`Supply chains that run on magic: ${magicChains}.`}</Text>
           ) : null}
@@ -89,9 +91,11 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
           non-campaign / dead-magic export is byte-identical. */}
       {vm?.liveWorld && v.magicProfile?.exists && v.magicProfile.lines.length > 0 && (
         <View style={{ marginBottom: space.sm }} wrap={false}>
-          <Text style={{ ...type.label, color: palette.cool, fontSize: pt['8'], marginBottom: 2 }}>
-            Magic legality
-          </Text>
+          <GroupHead>
+            <Text style={{ ...type.label, color: palette.cool, fontSize: pt['8'], marginBottom: 2 }}>
+              Magic legality
+            </Text>
+          </GroupHead>
           {v.magicProfile.lines.map((line, i) => (
             <Text key={`mag-${i}`} style={{ ...type.body, fontSize: pt['9'], color: palette.ink, lineHeight: 1.4 }}>
               {line}
@@ -103,10 +107,12 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
       {/* ── By-design contradictions ───────────────────────── */}
       {contradictions.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            Unusual by choice
-          </Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
+              Unusual by choice
+            </Text>
+          </GroupHead>
           {/* T2-16: the coaching intro is cut in print as on screen. */}
           {contradictions.map((c, i) => (
             <View
@@ -130,10 +136,12 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
       {/* ── Issues: the page's two headings, so no word before a name (row 1573) ── */}
       {[['Critical issues', issues.filter(isCritical)], ['Issues', issues.filter((iss) => !isCritical(iss))]].map(([head, rows]) => (rows.length > 0 ? (
         <View key={head} style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label_plain, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
-            {`${head} (${rows.length})`}
-          </Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label_plain, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
+              {`${head} (${rows.length})`}
+            </Text>
+          </GroupHead>
           {orderByName(rows, (iss) => String(iss?.title || '')).map((iss, i) => (
             <IssueRow key={`iss-${i}`} iss={iss} idx={i} lead={viabilityHeadline(v)} />
           ))}
@@ -179,10 +187,12 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
           screen's "Active Stress Effects". */}
       {stressCons.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
-            Crisis effects
-          </Text>
+          <GroupHead>
+            <HairRule />
+            <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
+              Crisis effects
+            </Text>
+          </GroupHead>
           {/* each effect with its own sentence under its name, as on the page (row 1571) */}
           {stressCons.map((c, i) => (
             <View key={`sc-${i}`} style={{ marginBottom: 4 }} wrap={false}>

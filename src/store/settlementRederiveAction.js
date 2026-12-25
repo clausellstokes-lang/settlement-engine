@@ -25,6 +25,9 @@
 import { rederive } from '../domain/edit/dmLayer.js';
 import { REFUSAL_REASONS, refusalOf } from '../lib/refusalReasons.js';
 import { sectionRerollRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
+import { loadOnce } from '../lib/loadOnce.js';
+import { tellBroken } from '../lib/brokenDossier.js';
+import { forgeFault } from '../lib/forgeFailure.js';
 
 /**
  * WHAT A REFUSED RE-DERIVATION SAYS (ENGINE-CURE 16, unit B; the second reader's row S1). The
@@ -47,23 +50,21 @@ export function sayRederiveRefusal(error, get, set) {
     get().evictSession?.();
     return;
   }
+  const fault = forgeFault(error, 'run');
+  if (fault) tellBroken('edit.change', error, undefined, ['worked_out_again', `forge_${fault}`]);
   if (sectionRerollRefusalOf(error).reason !== REFUSAL_REASONS.ACCOUNT_INACTIVE_REROLL) return;
   set((s) => { s.lastRefusal = refusalOf(REFUSAL_REASONS.ACCOUNT_INACTIVE_REROLL); });
 }
 
-/** @type {?Promise<{ run: Function, getStepMeta: Function }>} */
-let _enginePromise = null;
-
 /**
- * The engine handle, memoized exactly as the slice memoizes its own.
- * @returns {Promise<{ run: Function, getStepMeta: Function }>}
+ * The engine handle, asked for once and kept.
+ * @type {() => Promise<{ run: Function, getStepMeta: Function }>}
  */
-function loadEngine() {
-  if (_enginePromise) return _enginePromise;
+const loadEngine = loadOnce(() => {
   // Both engine modules through the local engine seam's pipeline door (lib/localPipeline.js),
   // which a VITE_ENGINE_REMOTE build leaves out (ENGINE-3 unit 2): there a re-derivation
   // refuses with the typed `engine_local_absent` instead of carrying the generator.
-  _enginePromise = import('../lib/localPipeline.js').then((seam) => Promise.all([
+  return import('../lib/localPipeline.js').then((seam) => Promise.all([
     seam.loadLocalPipeline(),
     seam.loadPipelineRegistry(),
     import('../domain/density/densityCreateBoundary.js'),
@@ -82,8 +83,7 @@ function loadEngine() {
       getStepMeta: runner.getStepMeta,
     };
   });
-  return _enginePromise;
-}
+});
 
 /**
  * The engine service's build flag, `engineRemote.js :: engineRemoteOpen`'s rule (closed unless
