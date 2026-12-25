@@ -19,9 +19,12 @@
  */
 import { membershipIn, membershipsOf } from './membership.js';
 
-/** @typedef {Record<string, any>} Rec */
+/** @typedef {{ id?: unknown, ousted?: unknown, memberships?: unknown }} Card a person's card, as far as it is read here */
+/** @typedef {{ from?: unknown, to?: unknown, type?: unknown, covert?: unknown, archetypeKey?: unknown, typeName?: unknown }} Tie */
+/** @typedef {{ npcs?: unknown, relationships?: unknown }} Town the record a page is handed */
+/** @typedef {{ parties?: unknown }} Quarrel a conflict: its two powers */
 /** @typedef {'enemies' | 'rivals' | 'tense'} Standing */
-/** @typedef {{ a: Rec, b: Rec, ranks: [number, number], standing: Standing, at: [number, number] }} PairAtOdds */
+/** @typedef {{ a: Card, b: Card, ranks: [number, number], standing: Standing, at: [number, number] }} PairAtOdds */
 
 /**
  * THE KINDS OF TIE WHOSE OWN NAME STATES A STRAIN between the two, beside enemies and rivals: the political kinds, the kinds of debt, and
@@ -43,11 +46,12 @@ const TENSE_NAMES = new Set(/** @type {string[]} */ (Object.values(TENSE_KINDS))
 /** A place that is none of the first three. */
 export const MINOR_PLACE = 4;
 
-const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+/** @template T @param {unknown} v @returns {T[]} the objects of a list */
+const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 
 /**
  * How one tie sets its two people at odds, or null: a covert tie never does.
- * @param {Rec | null | undefined} tie @returns {Standing | null}
+ * @param {Tie | null | undefined} tie @returns {Standing | null}
  */
 export function oddsOfTie(tie) {
   if (!tie || tie.covert === true) return null;
@@ -57,12 +61,12 @@ export function oddsOfTie(tie) {
   return tense ? 'tense' : null;
 }
 
-/** May this person stand for a power at all? Not one who was ousted. @param {Rec | null | undefined} card */
+/** May this person stand for a power at all? Not one who was ousted. @param {Card | null | undefined} card */
 const stands = (card) => !!card && card.id != null && card.ousted !== true;
 
-/** A person's home, by name: the first of the highest shares. @param {Rec} card @returns {string | null} */
+/** A person's home, by name: the first of the highest shares. @param {Card} card @returns {string | null} */
 function homeOf(card) {
-  /** @type {Rec | null} */
+  /** @type {import('./membership.js').Membership | null} */
   let best = null;
   for (const m of membershipsOf(card)) if (best === null || (Number(m.share) || 0) > (Number(best.share) || 0)) best = m;
   return best ? String(best.power) : null;
@@ -70,7 +74,7 @@ function homeOf(card) {
 
 /**
  * The side a person is on between two powers: the one they lead, else their home where it is one of the two; else none.
- * @param {Rec} card @param {string} powerA @param {string} powerB @returns {string | null}
+ * @param {Card} card @param {string} powerA @param {string} powerB @returns {string | null}
  */
 export function sideOf(card, powerA, powerB) {
   const leadsA = membershipIn(card, powerA)?.rank === 1;
@@ -80,7 +84,7 @@ export function sideOf(card, powerA, powerB) {
   return home === powerA || home === powerB ? home : null;
 }
 
-/** A person's place inside a power: 1, 2, 3, or MINOR_PLACE. @param {Rec} card @param {string} power */
+/** A person's place inside a power: 1, 2, 3, or MINOR_PLACE. @param {Card} card @param {string} power */
 const placeOf = (card, power) => { const rank = membershipIn(card, power)?.rank; return Number.isInteger(rank) && /** @type {number} */ (rank) >= 1 && /** @type {number} */ (rank) < MINOR_PLACE ? /** @type {number} */ (rank) : MINOR_PLACE; };
 
 const STRENGTH = Object.freeze({ enemies: 0, rivals: 1, tense: 2 });
@@ -89,21 +93,21 @@ const classOf = (standing) => (standing === 'tense' ? 1 : 0);
 
 /**
  * EVERY PAIR AT ODDS across two powers, the best first: one person of each side, and how they stand (the strongest of their ties).
- * @param {ReadonlyArray<Rec> | null | undefined} people the roster, in its order @param {ReadonlyArray<Rec> | null | undefined} ties
+ * @param {unknown} people the roster, in its order @param {unknown} ties
  * @param {string} powerA @param {string} powerB
  * @returns {PairAtOdds[]}
  */
 export function pairsAtOdds(people, ties, powerA, powerB) {
   if (typeof powerA !== 'string' || typeof powerB !== 'string' || !powerA || !powerB || powerA === powerB) return [];
-  const roster = list(people);
-  /** @type {Map<string, { card: Rec, at: number, side: string | null }>} */
+  const roster = /** @type {Card[]} */ (list(people));
+  /** @type {Map<string, { card: Card, at: number, side: string | null }>} */
   const byId = new Map();
   roster.forEach((card, at) => {
     if (stands(card) && !byId.has(String(card.id))) byId.set(String(card.id), { card, at, side: sideOf(card, powerA, powerB) });
   });
   /** @type {Map<string, PairAtOdds>} */
   const pairs = new Map();
-  for (const tie of list(ties)) {
+  for (const tie of /** @type {Tie[]} */ (list(ties))) {
     const standing = oddsOfTie(tie);
     if (!standing || tie.from == null || tie.to == null) continue;
     const x = byId.get(String(tie.from)), y = byId.get(String(tie.to));
@@ -122,21 +126,21 @@ export function pairsAtOdds(people, ties, powerA, powerB) {
 
 /**
  * The first in rank of a power among those who may stand for it: its own side's people before a member whose side is elsewhere.
- * @param {ReadonlyArray<Rec>} roster @param {string} power @param {string} other @param {Rec | null} [not] a person already standing
- * @returns {Rec | null}
+ * @param {ReadonlyArray<Card>} roster @param {string} power @param {string} other @param {Card | null} [not] a person already standing
+ * @returns {Card | null}
  */
 function firstOf(roster, power, other, not = null) {
-  /** @type {{ card: Rec, own: number, place: number, at: number } | null} */
+  /** @type {{ card: Card, own: number, place: number, at: number } | null} */
   let best = null;
   roster.forEach((card, at) => {
     if (!stands(card) || card === not || !membershipIn(card, power)) return;
     const row = { card, own: sideOf(card, power, other) === power ? 0 : 1, place: placeOf(card, power), at };
     if (best === null || (row.own - best.own || row.place - best.place || row.at - best.at) < 0) best = row;
   });
-  return best ? /** @type {{ card: Rec }} */ (best).card : null;
+  return best ? /** @type {{ card: Card }} */ (best).card : null;
 }
 
-/** The two powers of a conflict, or null. @param {Rec | null | undefined} conflict @returns {[string, string] | null} */
+/** The two powers of a conflict, or null. @param {Quarrel | null | undefined} conflict @returns {[string, string] | null} */
 export function partiesOf(conflict) {
   const parties = conflict?.parties;
   return Array.isArray(parties) && parties.length === 2 && parties.every((p) => typeof p === 'string' && p) && parties[0] !== parties[1]
@@ -145,14 +149,14 @@ export function partiesOf(conflict) {
 
 /**
  * THE POINT PEOPLE OF A CONFLICT: one person a side, by id, in the order of the conflict's parties, and how they stand.
- * @param {Rec | null | undefined} record the settlement as it is handed: `npcs`, `relationships`
- * @param {Rec | null | undefined} conflict `parties`: the two powers
+ * @param {Town | null | undefined} record the settlement as it is handed: `npcs`, `relationships`
+ * @param {Quarrel | null | undefined} conflict `parties`: the two powers
  * @returns {{ people: [string | null, string | null], standing: Standing | null, pairs: number }} `pairs`: how many pairs at odds stand between the two
  */
 export function pointPeopleOf(record, conflict) {
   const parties = partiesOf(conflict);
   if (!parties) return { people: [null, null], standing: null, pairs: 0 };
-  const roster = list(record?.npcs);
+  const roster = /** @type {Card[]} */ (list(record?.npcs));
   const pairs = pairsAtOdds(roster, record?.relationships, parties[0], parties[1]);
   if (pairs.length) return { people: [String(pairs[0].a.id), String(pairs[0].b.id)], standing: pairs[0].standing, pairs: pairs.length };
   const a = firstOf(roster, parties[0], parties[1]);
@@ -165,7 +169,7 @@ export function pointPeopleOf(record, conflict) {
  * stand before: the two who lead the two powers, at odds by a tie the served record shows. A served record does not say what it leaves
  * out, so of any lesser pair the page could not know that it is the maker's own; then the two powers stand alone. The first-in-rank
  * rule is the maker's alone.
- * @param {Rec | null | undefined} served the record the reader is served @param {Rec | null | undefined} conflict
+ * @param {Town | null | undefined} served the record the reader is served @param {Quarrel | null | undefined} conflict
  * @returns {{ people: [string | null, string | null], standing: Standing | null, pairs: number }}
  */
 export function readerPointPeopleOf(served, conflict) {

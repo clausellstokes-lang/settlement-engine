@@ -57,6 +57,18 @@ test holds the table against the store (tests/domain/people/pointPeople.test.js)
    where no other pair could stand before it, that is, where the two lead the two powers and are at odds by a tie the served record
    shows. Every lesser pair prints nothing, and the two powers stand alone as before. The reading is the same code (`pairsAtOdds`).
    One limit left: a served record does not carry the mark "ousted", so it cannot leave such a person out.
+2. THE MAKER'S CHOICE. The design: never end a conflict that carries the maker's choice. A conflict whose powers or cause the maker
+   chose leaves no mark on the record or on the saved row (only the maker's words do), and no new field was to be added. What is held:
+   a conflict the maker wrote words on never ends; a conflict with nobody at odds across its powers before the step never ends, which
+   is the chosen conflict the design names. A chosen conflict between powers whose people are at odds ends like any other when the
+   maker makes peace between them; "What changes" says so before the step is taken, and the step can be taken back.
+3. THE END AND THE PLACES. The design: if one ended, the ranks are laid once more, then stop. The places read the conflicts, so laid
+   without the conflict they can set two other people at odds across the same two powers. Then the conflict would have ended with
+   people at odds standing across it. So the end is asked once more by the places laid without it: only if nobody stands at odds by
+   those either does the conflict end; else it stands as it stood. Each conflict is asked once; no loop.
+4. A STEP TAKEN AND TAKEN BACK. A tie made friendly and then made its own again does not bring an ended conflict back: no conflict is
+   born from a maker's tie (the order did not ask for that). tests/domain/townEdit/placesAnew.test.js says so now.
+5. A GOAL IN THE MAKER'S OWN WORDS that names the issue of a conflict that ended stays as typed: the maker's words are never rewritten.
 
 ## STEPS 4 AND 5, AS BUILT (src/generators/power/conflicts.js)
 
@@ -78,19 +90,52 @@ test holds the table against the store (tests/domain/people/pointPeople.test.js)
   moderate one, and domain/institutions/crisisAnswers.js as a lesser one; both left as they are. The stable chip, the powers' ties
   and the ruler's support read "high" alone.
 
+## STEP 6, AS BUILT: PEACE ENDS A CONFLICT (src/domain/townEdit/peaceEnds.js, asked once by placesAnew.js)
+
+- Where: in placesAnew.js, after the places are laid (settleStanding) and before a crisis is weighed (weighedInCrisis).
+- A conflict ends where: it stood before the step and after it; two people stood at odds across its powers before the step; nobody does
+  after it; everybody who stood at odds is still there; and two of them have no tie at odds left. Then the note between the two powers
+  is taken back first (factionDynamics.js :: withoutQuarrel), the conflict leaves both homes, and the goals that spoke of it are dealt
+  again by setQuarrel.js's own following (`goalsOfQuarrelGone`), on a stream of the step's own.
+- The door's lines: `{ op: 'remove', thing: { kind: 'quarrel', id }, cause: 'peace_made' }`, and the two lists as changed parts.
+- Never ended: a conflict the maker wrote words on (read from the saved row, as for a tie); one with nobody at odds before the step;
+  one whose people at odds were taken away or ousted (it passes on, by the function of step 1 alone); one whose people changed sides
+  while their tie stands; anything in a settlement with no seed.
+- A person removed never ends one: tests/domain/townEdit/removePerson.test.js stands as it stood.
+
+## STEP 7, AS BUILT: "WHAT CHANGES" (src/components/townPages/followsTold.js, src/copy/townPages.js)
+
+- Under "Changed conflicts", before that part's own lines: for a conflict that stands before and after, one line for each side whose
+  person is another now. It is the difference of two readings by the function of step 1, like every line of the column.
+- Under "Ended conflicts": a conflict that went with nobody left at odds across its two powers, where two were, is said in the sentence
+  of the order in place of the line "{power} against {power}: {issue}", so it is said once. A conflict its maker deletes keeps that line.
+- The column's own test reads both with a second reader that shares no code with the column or with step 1
+  (tests/helpers/whatChangesRead.js :: standFor).
+
+## WHERE THE CHOICE WAS NOT ONE RULE, AND IS NOW
+
+At a working (the pipeline run again with the people held) the settlement has not yet been handed its seed at the moment the conflicts
+are made, and the places break a tie between equals by a key of the seed. So a working laid other first places than the birth did and
+chose other pairs: a crisis that came and left again left a conflict behind. The choice is handed the seed now
+(src/generators/steps/assembleSettlement.js). Measured over births of all six sizes: a working chooses as the birth did in every one.
+
 ## WHAT IS NEXT
 
-1. Peace ends a conflict; "What changes" says who now stands for a power and which conflict ends.
-2. The proof over generated settlements, the remaining pictures (the player view, the search, a page of the PDF), the type gates, the
-   six merges once more.
+1. The proof over generated settlements (a to c), the remaining pictures (the player view, the search, a page of the PDF).
+2. The walkers compared by name once more, the type gates, the six merges once more, the last commit.
 
 ## RED AND WHY
 
 Named tests, run over this lane and over the start commit (the six merges) in a second worktree, the failing names compared:
 - Red on the start commit too, the same names, not of this lane: tests/domain/generalStateProseDesk.test.js (2),
-  tests/domain/powerProseNameInSentences.test.js (4), tests/generators/conflictRelationsTwin.test.js (3), tests/store/pairSave.test.js (1).
+  tests/domain/powerProseNameInSentences.test.js (4), tests/generators/conflictRelationsTwin.test.js (3).
 - tests/joins/conflictsSeam.test.js had two red on the start commit (a hand-made cast with no shares); both are green now.
-- tests/lint (the walkers, but the one that is not to be run): being compared by name with the start commit. To be filled in here.
+- tests/domain/townEdit/setQuarrel.test.js, "a goal aimed at the other side follows the conflict": red on the start commit too, the
+  same name; not of this lane.
+- tests/lint (the walkers, but the one that is not to be run): after steps 1 to 3 the failing names were the same as on the start
+  commit, name for name. Inside two walkers that are red on the start commit this lane had added rows of its own (any-holes in two new
+  files; one unruled list): both are cured, and the count of any-holes is the start commit's again, file for file. To be compared
+  once more at the end.
 - Expected red because of this lane, and left for the final join: every golden record that holds a settlement's conflicts or a line
   made from them (both masters, the 360 fence, the world-fact digests, the engine bundle, the landing fixture, the censuses), and
   the PDF view model's golden record, which also holds the new field `pointPeople`. To be listed by name here.
@@ -103,10 +148,18 @@ Named tests, run over this lane and over the start commit (the six merges) in a 
   tie count" is "the best places first, the gravity from the places"; one case more for the steps of the gravity.
 - tests/generators/conflictTouched.test.js: the two at odds lead their powers, so the sentence says high where it said moderate.
 - tests/generators/conflictRulingIssue.test.js: aimed again at the lowest seed of 400 that draws the cause with its own hook.
+- tests/store/pairSave.test.js: aimed again at the lowest seed of its family on which its premise holds (it was red on the start
+  commit at that premise; green now).
+- tests/domain/townEdit/placesAnew.test.js, "a tie given another kind and its own again": where the first step ended a conflict in
+  peace, the conflict stays ended and the places need not be the same.
+- tests/domain/townEdit/setTie.test.js, "another NPC at either end": the addresses a step takes away may hold the address of a conflict
+  that ended in peace, beside the tie's.
+- tests/helpers/whatChangesRead.js: the second reader of "What changes" reads who stands for a power, and peace.
+- tests/lint/nameListColumns.walker.test.js: one ruling more, for the new line's two names.
 
 ## HOW TO RUN THE PROOF AGAIN
 
-GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=2 tests/domain/people/pointPeople.test.js tests/ui/conflictPointPeople.test.jsx tests/joins/conflictsSeam.test.js tests/generators/conflictTouched.test.js tests/generators/conflictRulingIssue.test.js
+GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=2 tests/domain/people/pointPeople.test.js tests/ui/conflictPointPeople.test.jsx tests/joins/conflictsSeam.test.js tests/generators/conflictTouched.test.js tests/generators/conflictRulingIssue.test.js tests/domain/townEdit/peaceEnds.test.js tests/domain/townEdit/placesAnew.test.js tests/domain/townEdit/setTie.test.js tests/store/pairSave.test.js tests/ui/whatChangesFollows.test.js tests/ui/whatChangesPages.test.jsx
 
 ## EVERY NEW SENTENCE FOR A READER
 
@@ -118,3 +171,10 @@ are values of the record; a power takes its article as in every sentence ("the M
 3. "{person} for {power}, {person} for {power}. They are rivals."
 4. "{person} for {power}, {person} for {power}. There is tension between them."
 5. "{person} for {power}." (one side has nobody)
+
+Under "What changes" (the right column of the pages that add or edit):
+
+6. "{person} now stands for {power} in the conflict over {issue}." (under "Changed conflicts"; the issue with a small first letter)
+7. "The conflict between {power} and {power} ends." (under "Ended conflicts")
+
+A word that stood already and stands in a new place: "Low tension" on the Overview, for a conflict that is low.

@@ -306,6 +306,10 @@ export const betweenMoved = (was, now, part, turned) => nowReads(was, turned || 
 export const tieLine = (one, other, kind) => `${one} and ${other}: ${kind || TOWN_PAGE_WORDS.tie}`;
 /** Two powers and what they fight over. @param {string} one @param {string} other @param {string} issue */
 export const conflictLine = (one, other, issue) => `${one} against ${other}${issue ? `: ${issue}` : ''}`;
+/** Who stands for a power in a conflict now, where another did or nobody. @param {string} name @param {string} power with its article @param {string} issue as a sentence goes on with it */
+export const standsNowLine = (name, power, issue) => `${name} now stands for ${power} in the conflict over ${issue}.`;
+/** A conflict that ends because nobody stands at odds across its two powers any more. @param {string} one with its article @param {string} other likewise */
+export const conflictEndsLine = (one, other) => `The conflict between ${one} and ${other} ends.`;
 /** How many of the NPCs an institution has. @param {string} house @param {number} a @param {number} b */
 export const peopleInLine = (house, a, b) => `${house}: from ${a} to ${b}`;
 /** A place in a power ("first", "second", "third", or none of them). @param {string} word */

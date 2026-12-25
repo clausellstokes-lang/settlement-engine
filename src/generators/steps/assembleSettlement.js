@@ -342,7 +342,7 @@ registerStep('assembleSettlement', {
   const conflictsOf = (/** @type {any[]} */ ties, /** @type {any[]} */ npcs) => inAssemblySubstream(
     rng,
     'faction-conflicts',
-    () => generateConflicts(settlement.powerStructure?.factions || [], ties, effectiveConfig, settlement.institutions || [], npcs, settlement.defenseProfile, settlement.powerStructure?.seat ?? null, settlement.powerStructure?.factionRelationships || [], placesForChoice(settlement, npcs, ties)),
+    () => generateConflicts(settlement.powerStructure?.factions || [], ties, effectiveConfig, settlement.institutions || [], npcs, settlement.defenseProfile, settlement.powerStructure?.seat ?? null, settlement.powerStructure?.factionRelationships || [], placesForChoice({ ...settlement, _seed: settlement._seed ?? ctx._seed }, npcs, ties)), // the seed, which assembly attaches below, orders equals: the same at a birth and at a working
   );
   /** @type {any[] | null} */
   let conflictsMade = null;

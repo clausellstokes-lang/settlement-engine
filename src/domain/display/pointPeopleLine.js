@@ -20,19 +20,21 @@ export const STANDING_SENTENCES = Object.freeze({
 /**
  * The line's parts for one conflict, or null where nobody is named: each side that has a person (their id, their name as the record
  * holds it now, the power they stand for), and the closing sentence where two people stand at odds.
- * @param {Record<string, any> | null | undefined} record the record the page is handed @param {Record<string, any> | null | undefined} conflict
+ * @param {{ npcs?: unknown, relationships?: unknown } | null | undefined} record the record the page is handed @param {{ parties?: unknown } | null | undefined} conflict
  * @param {{ reader?: boolean }} [opts] `reader`: the record is the one a reader is served
  * @returns {PointLine | null}
  */
 export function pointLineOf(record, conflict, { reader = false } = {}) {
   const found = (reader ? readerPointPeopleOf : pointPeopleOf)(record, conflict);
+  /** @type {Array<{ id?: unknown, name?: unknown } | null>} */
   const people = Array.isArray(record?.npcs) ? record.npcs : [];
+  const parties = Array.isArray(conflict?.parties) ? conflict.parties : [];
   /** @type {PointSide[]} */
   const sides = [];
   found.people.forEach((id, i) => {
     if (id == null) return;
-    const card = people.find((/** @type {any} */ c) => c && String(c.id) === id);
-    if (card && typeof card.name === 'string' && card.name) sides.push({ id, name: card.name, power: String(conflict?.parties?.[i]) });
+    const card = people.find((c) => !!c && typeof c === 'object' && String(c.id) === id);
+    if (card && typeof card.name === 'string' && card.name) sides.push({ id, name: card.name, power: String(parties[i]) });
   });
   if (!sides.length) return null;
   return { sides, closing: sides.length === 2 && found.standing ? STANDING_SENTENCES[found.standing] : '' };

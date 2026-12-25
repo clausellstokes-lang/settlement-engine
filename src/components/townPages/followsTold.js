@@ -13,8 +13,9 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { backsProjection } from './backsProjection.js';
 import { instName } from './changeSummary.js';
 import {
-  betweenMoved, conflictLine, heldInCrisisLine, newPersonLine, partInCrisisLine, peopleInLine, personPartLine, placeInPower, PROJECTION_WORDS, tieLine, TOWN_PAGE_WORDS as W, unityLine,
+  betweenMoved, conflictEndsLine, conflictLine, heldInCrisisLine, newPersonLine, partInCrisisLine, peopleInLine, personPartLine, placeInPower, PROJECTION_WORDS, standsNowLine, tieLine, TOWN_PAGE_WORDS as W, unityLine,
 } from '../../copy/townPages.js';
+import { pointPeopleOf } from '../../domain/people/pointPeople.js';
 
 /**
  * townPages/followsTold.js: WHAT A CHANGE OF THE PEOPLE BRINGS WITH IT (WHAT CHANGES; the owner's words of 2026-12-25: "every add or edit page should
@@ -23,7 +24,8 @@ import {
  *
  * EVERY LINE IS A DIFFERENCE OF TWO READINGS of the record: the settlement as it stands and the settlement as the change leaves it, which the
  * page has from the one door (domain/townEdit/door.js). Each is read by what the settlement's own pages read it by: a card's parts as the NPCs page
- * prints them, the ties and the conflicts by the words the Relationships page prints, the places in the powers as a card prints them, the powers by the
+ * prints them, the ties and the conflicts by the words the Relationships page prints, who stands for a power in a conflict by the reading that page
+ * prints (domain/people/pointPeople.js), the places in the powers as a card prints them, the powers by the
  * projection of "Backs" (backsProjection.js), their unity by the forge's own measure (generators/people/unity.js), who has a part in a crisis as the
  * Crisis page prints it. Nothing is reckoned here, and what does not move is not told. It writes nothing.
  *
@@ -111,6 +113,33 @@ function betweenTold(was, now) {
   }
   const inOrder = (/** @type {string[]} */ lines) => orderByName(lines, (w) => w);
   return { came: inOrder(came), went: inOrder(went.map((b) => b.line)), moved: inOrder(moved) };
+}
+
+/**
+ * WHO STANDS FOR A POWER IN A CONFLICT (domain/people/pointPeople.js, the reading the conflict's own entry prints): for a conflict that stands
+ * before and after, a line for each side whose person is another now; and which of the conflicts that went ended in peace, nobody standing at odds
+ * across its two powers any more, by the line that says a conflict went.
+ * @param {any} before @param {any} after @param {(id: unknown) => string} nameOf @returns {{ passed: string[], atPeace: Map<string, string> }}
+ */
+function conflictPeopleTold(before, after, nameOf) {
+  const keyOf = (/** @type {any} */ c) => JSON.stringify([c.parties, c.issue]);
+  const small = (/** @type {unknown} */ issue) => { const t = words(issue); return t.charAt(0).toLowerCase() + t.slice(1); };
+  const stood = new Map(list(before?.conflicts).map((c) => [keyOf(c), c]));
+  const stands = new Set(list(after?.conflicts).map(keyOf));
+  /** @type {string[]} */
+  const passed = [];
+  for (const c of list(after?.conflicts)) {
+    if (!stood.has(keyOf(c))) continue;
+    const [was, now] = [pointPeopleOf(before, c).people, pointPeopleOf(after, c).people];
+    now.forEach((id, i) => { if (id && id !== was[i]) passed.push(standsNowLine(nameOf(id), powerNameWithArticle(c.parties[i]), small(c.issue))); });
+  }
+  /** @type {Map<string, string>} */
+  const atPeace = new Map();
+  for (const c of stood.values()) {
+    if (stands.has(keyOf(c)) || !pointPeopleOf(before, c).standing || pointPeopleOf(after, c).standing) continue;
+    atPeace.set(conflictLine(words(c.parties?.[0]), words(c.parties?.[1]), words(c.issue)), conflictEndsLine(powerNameWithArticle(c.parties[0]), powerNameWithArticle(c.parties[1])));
+  }
+  return { passed: orderByName(passed, (w) => w), atPeace };
 }
 
 /** How many people each institution has that stands before and after. @param {any} before @param {any} after @returns {string[]} */
@@ -214,13 +243,14 @@ export function followsTold(before, after, { ofPowers = false, called = new Map(
   const [was, now] = [peopleOf(before), peopleOf(after)];
   const nameOf = (/** @type {unknown} */ id, /** @type {unknown} */ stored = '') => called.get(String(id)) || words(now.get(String(id))?.name) || words(was.get(String(id))?.name) || words(stored);
   const [ties, conflicts] = [betweenTold(tiesOf(before, nameOf), tiesOf(after, nameOf)), betweenTold(conflictsOf(before), conflictsOf(after))];
+  const people = conflictPeopleTold(before, after, nameOf);
   const among = [
     { id: 'ties-new', label: W.newTies, lines: ties.came },
     { id: 'ties-ended', label: W.endedTies, lines: ties.went },
     { id: 'ties-changed', label: W.changedTies, lines: ties.moved },
     { id: 'conflicts-new', label: W.newConflicts, lines: conflicts.came },
-    { id: 'conflicts-ended', label: W.endedConflicts, lines: conflicts.went },
-    { id: 'conflicts-changed', label: W.changedConflicts, lines: conflicts.moved },
+    { id: 'conflicts-ended', label: W.endedConflicts, lines: conflicts.went.map((line) => people.atPeace.get(line) ?? line) },
+    { id: 'conflicts-changed', label: W.changedConflicts, lines: [...people.passed, ...conflicts.moved] },
     { id: 'institutions', label: W.inInstitutions, lines: institutionsTold(before, after) },
     { id: 'places', label: W.placesInPowers, lines: placesTold(before, after, nameOf) },
   ];

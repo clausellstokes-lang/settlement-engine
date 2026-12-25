@@ -10,7 +10,11 @@ import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { forged } from '../helpers/forgedTown.js';
 import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
-import { pointPeopleOf, readerPointPeopleOf } from '../../src/domain/people/pointPeople.js';
+import { oddsOfTie, pairsAtOdds, pointPeopleOf, readerPointPeopleOf } from '../../src/domain/people/pointPeople.js';
+import { applyTownChange } from '../../src/domain/townEdit/door.js';
+import { quarrelIdOf } from '../../src/domain/townEdit/peaceEnds.js';
+import { followsTold } from '../../src/components/townPages/followsTold.js';
+import { powerNameWithArticle } from '../../src/domain/display/powerSentenceName.js';
 import { pointLineOf, pointLineWords } from '../../src/domain/display/pointPeopleLine.js';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { mentionScopeFor } from '../../src/domain/dossier/linkMentions.js';
@@ -108,6 +112,65 @@ describe('the maker\'s pages', () => {
         expect(squeeze(power)).toContain(line);
       }
     }
+  });
+});
+
+describe('"What changes" tells it, people first', () => {
+  const part = (/** @type {any} */ told, /** @type {string} */ id) => told.parts.find((/** @type {any} */ p) => p.id === id)?.lines ?? [];
+  test('a point person taken away: who stands for the power now', () => {
+    let told = 0;
+    for (const s of TOWNS) {
+      for (const c of s.conflicts) {
+        const was = pointPeopleOf(s, c).people;
+        if (!was[0]) continue;
+        const done = applyTownChange({ id: 'x', settlement: structuredClone(s) }, { kind: 'remove-person', id: was[0] });
+        if (!done.ok) continue;
+        const after = /** @type {any} */ (done.town.settlement);
+        const now = pointPeopleOf(after, c).people;
+        const lines = part(followsTold(s, after), 'conflicts-changed');
+        const issue = c.issue.charAt(0).toLowerCase() + c.issue.slice(1);
+        now.forEach((id, i) => {
+          if (!id || id === was[i]) return;
+          const name = after.npcs.find((/** @type {any} */ n) => n.id === id).name;
+          expect(lines, `${s.name}: ${c.parties.join(' against ')}`).toContain(`${name} now stands for ${powerNameWithArticle(c.parties[i])} in the conflict over ${issue}.`);
+          told += 1;
+        });
+        if (!now[0]) expect(lines.filter((/** @type {string} */ l) => l.includes(` now stands for ${powerNameWithArticle(c.parties[0])} in the conflict over ${issue}.`))).toEqual([]);
+      }
+    }
+    expect(told).toBeGreaterThan(3);
+  });
+  test('peace made between the last two at odds: the conflict ends, said in one sentence and once', () => {
+    let ended = 0;
+    for (const s of TOWNS) {
+      for (const c of s.conflicts) {
+        let row = { id: 'x', settlement: structuredClone(s) };
+        for (let step = 0; step < 30; step += 1) {
+          const before = row.settlement;
+          const [best] = pairsAtOdds(before.npcs, before.relationships, c.parties[0], c.parties[1]);
+          if (!best) break;
+          const tie = before.relationships.find((/** @type {any} */ t) => oddsOfTie(t) && [String(t.from), String(t.to)].sort().join() === [String(best.a.id), String(best.b.id)].sort().join());
+          const done = applyTownChange(row, { kind: 'remove-tie', id: String(tie.id) });
+          if (!done.ok) break;
+          const after = /** @type {any} */ (done.town.settlement);
+          if (after.conflicts.length < before.conflicts.length) {
+            const lines = part(followsTold(before, after), 'conflicts-ended');
+            expect(lines, `${s.name}: ${c.parties.join(' against ')}`).toEqual([`The conflict between ${powerNameWithArticle(c.parties[0])} and ${powerNameWithArticle(c.parties[1])} ends.`]);
+            ended += 1;
+            break;
+          }
+          row = /** @type {any} */ (done.town);
+        }
+      }
+    }
+    expect(ended).toBeGreaterThan(3);
+  });
+  test('a conflict its maker deletes is told as before, by its two powers and what it is about', () => {
+    const s = TOWNS.find((town) => town.conflicts.length);
+    const [c] = s.conflicts;
+    const done = applyTownChange({ id: 'x', settlement: structuredClone(s) }, { kind: 'remove-quarrel', id: quarrelIdOf(c) });
+    expect(done.ok).toBe(true);
+    expect(part(followsTold(s, /** @type {any} */ (done).town.settlement), 'conflicts-ended')).toEqual([`${c.parties[0]} against ${c.parties[1]}: ${c.issue}`]);
   });
 });
 
