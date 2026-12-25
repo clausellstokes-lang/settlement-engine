@@ -207,6 +207,19 @@ describe('several temperaments and several flaws at once', () => {
     expect(said(foundIn(container))).toEqual([]);
   }, 180_000);
 
+  test('a suggestion pressed while matches stand closes them: none goes on standing beside a word it is contrary to', async () => {
+    const { s, person } = townWith('', '');
+    const { container } = draw(s, person);
+    await comeWithFocus(container, 'flaw');
+    while (!said(readyOf(container, 'flaw')).includes('cowardly')) die(container);
+    type(lineOf(container, 'flaw'), 're');
+    expect(said(foundIn(container))).toContain('reckless');
+    press(container, 'flaw', 'cowardly');
+    expect(foundIn(container)).toEqual([]);
+    expect(lineOf(container, 'flaw').value).toBe('re, cowardly');
+    await atRest(container);
+  }, 180_000);
+
   test('by the keyboard alone: the arrows and Enter take a match, the presses are buttons one can reach, Enter alone takes what is written', async () => {
     const { s, person } = townWith('', '');
     const { container } = draw(s, person);

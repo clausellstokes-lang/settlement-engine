@@ -332,7 +332,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const writeTrait = (/** @type {typeof TRAITS[number]} */ key, /** @type {string} */ words, settled = false) => {
     setDealt((d) => ({ ...d, ...Object.fromEntries(TRAITS.map((k) => [k, keepHand(handOfWords(traits[k].offered, traits[k].chosen, d[k]), d[k])])) }));
     lay((d) => ({ ...d, [key]: words }));
-    if (settled) take(key);
+    if (settled) { hash.close(); take(key); } // the matches were found beside the words before
   };
   /** A suggestion pressed: put behind the words of the line, or, chosen already, taken out. One that ends the word being typed takes its place. */
   const pressTrait = (/** @type {typeof TRAITS[number]} */ key, /** @type {string} */ word) => {
