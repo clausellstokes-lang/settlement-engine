@@ -58,6 +58,7 @@ import { DOSSIER_STATE_PROSE_DEFENSE } from '../../src/data/dossierStateProse/de
 import { DOSSIER_MOUNTS, UNMOUNTED_BLOCKS, sentenceMountForBlock } from '../../src/domain/display/stateProse/dossierMounts.js';
 import { parseSlotShapes, mergeSlotShapes } from '../../scripts/lib/dossier-slot-shapes.mjs';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { orderLineStandsBeside } from '../../src/domain/display/stateProse/orderLineBeside.js';
 
 /**
  * THE LIVENESS ANCHOR for every "this block is not in the dark half" assertion below,
@@ -254,6 +255,16 @@ describe('the defense desk — ⭐ THE DM\'S PEN, first production use', () => {
     // A settlement with no safety profile says nothing at all, and does not crash.
     expect(defenseStateProse({ name: 'Thornwall' }).publicOrder).toBeNull();
     expect(defenseStateProse(undefined).firstSurvey).toBeNull();
+  });
+
+  it('beside a crisis\'s own sentence the desk\'s line does not stand; in ordinary times, and beside an empty field, it does', () => {
+    const stands = (s) => orderLineStandsBeside(s.economicState.safetyProfile);
+    for (const label of COMPOUND_LABELS) {
+      expect(stands(town(label)), label).toBe(false);
+      expect(stands(town(label, '')), label).toBe(true);
+    }
+    for (const label of CLEAN_LABELS) expect(stands(town(label)), label).toBe(true);
+    expect(orderLineStandsBeside(undefined)).toBe(true);
   });
 
   it('⭐ the desk returns PROJECTIONS, not bare rungs — a composer has nowhere to put a write', () => {

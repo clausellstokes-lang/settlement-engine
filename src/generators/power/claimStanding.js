@@ -45,6 +45,8 @@ const SEAT_WORDS = Object.freeze([
   ['and fund the council.', 'and fund the hall.'],
   ['and the council knows it.', 'and the hall knows it.'],
   ['the council works alongside them, not over them.', 'the hall works alongside them, not over them.'],
+  ['and reports to the council.', 'and reports to the hall.'],
+  ['present in council discussions through intermediaries', "present in the hall's discussions through intermediaries"],
   ['expect council access in return.', 'expect access to the hall in return.'],
 ]);
 /** The seat's words in a power's line as the way of ruling has them: "the council" where a council or an assembly sits, "the hall" anywhere else. @param {string} desc @param {boolean} council @returns {string} */
@@ -116,10 +118,10 @@ const merchantRung = (_tier, ctx) => !MERCHANT_POWER.test(ctx.governing)
 /** A noble claim's Minor rung: "merchant capital" only where a merchant power stands (ahead of a town's gentry). @param {string} tier @param {RungContext} ctx */
 const nobleMinorRung = (tier, ctx) => tier === 'town'
   ? (merchantsBeside(ctx).some((m) => Number(m.power || 0) > Number(ctx.self.power || 0))
-    ? 'Gentry families with local landholdings; active in civic politics but outpaced by merchant capital in raw financial leverage.'
+    ? 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.'
     : LESSER_LANDED)
   : (merchantsBeside(ctx).length
-    ? 'Noble families with hereditary land rights and traditional privileges; active in civic politics and competitive with merchant capital.'
+    ? 'Noble families with hereditary land rights and traditional privileges; active in local politics.'
     : LESSER_LANDED);
 /** The seat's respect lines and their twins under a legitimacy crisis (P4). @type {ReadonlyArray<readonly [string | RegExp, string]>} */
 const SEAT_UNDER_CRISIS = Object.freeze([

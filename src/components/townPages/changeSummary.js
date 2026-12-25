@@ -1,4 +1,5 @@
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // the one print door of a person's office
 import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
 import { tradeMarkOf } from '../../domain/display/tradeListDisplay.js';
@@ -8,6 +9,7 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
 import { onlyPricesMoved } from '../../domain/display/priceMoves.js';
+import { calledAnewBetween } from '../../domain/seat/majorPowers.js';
 import { tensionOf } from '../new/tabs/historyView.js';
 import { exportLine, importLine, kindSaid, leftPlace, namedPage, namesEnd, newPersonLine, partPage, powerGoneLine } from '../../copy/townPages.js';
 
@@ -99,16 +101,17 @@ export function summary(step, before, after, options = {}) {
   const comes = (thing) => {
     const words = named(thing);
     if (!words) return words;
-    const role = options.withRole && thing.kind === 'person' ? roleOf(personOfId(thing.id)?.role) : '';
+    const role = options.withRole && thing.kind === 'person' ? roleOf(officeAsHeld(personOfId(thing.id))) : '';
     return role ? newPersonLine(words, role) : words;
   };
   const lists = { add: [], change: [], remove: [] };
   /** The powers and the goods that come and go, by their kind (row 395). @type {Record<string, Record<'power' | 'export' | 'import', string[]>>} */
   const kinds = { add: { power: [], export: [], import: [] }, remove: { power: [], export: [], import: [] } };
   let ties = false;
-  // WHAT STANDS THE SAME BEFORE AND AFTER is neither added nor removed (row 378)
+  // WHAT STANDS THE SAME BEFORE AND AFTER is neither added nor removed (row 378), nor is a power that another size calls by another name (the Manor, the Gentry)
   const ids = (op) => new Set(step.delta.filter((l) => l.op === op && l.thing?.kind !== 'part').map((l) => identityOf(l.thing)));
   const [came, went] = [ids('add'), ids('remove')];
+  const calledAnew = new Set(calledAnewBetween(before, after).flat());
   /** @type {Array<{ op: string, words: string, name: string }>} */
   const houses = [];
   const samePage = onlyPricesMoved(before, after);
@@ -116,8 +119,9 @@ export function summary(step, before, after, options = {}) {
     if (line.thing?.kind === 'tie') { ties = true; continue; }
     if (isPriceAlone(line, samePage)) continue;
     const changed = line.thing?.kind === 'part' || line.op === 'change';
-    if (!changed && came.has(identityOf(line.thing)) && went.has(identityOf(line.thing))) {
-      const page = isGood(line.thing) ? pageOf(line.thing) : null;
+    const samePower = line.thing?.kind === 'power' && calledAnew.has(line.thing.name);
+    if (!changed && (samePower || (came.has(identityOf(line.thing)) && went.has(identityOf(line.thing))))) {
+      const page = samePower || isGood(line.thing) ? pageOf(line.thing) : null;
       if (page && !lists.change.includes(page)) lists.change.push(page);
       continue;
     }

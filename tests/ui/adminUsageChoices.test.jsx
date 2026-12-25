@@ -177,12 +177,12 @@ describe('"Balance"', () => {
   test('a table for each field in its order, the values from low to high, with their share', async () => {
     answers = { ...ANSWERS, balance: STANDS };
     await open('Balance');
-    expect(screen.getByTestId('usage-tab-balance').textContent).toMatch(/^How the settlements people forge and change turn out\. Each forging and each Save of a change counts once under every heading\./);
-    expect(screen.getAllByRole('table').map((t) => t.getAttribute('aria-label'))).toEqual(['Prices above the usual', 'Its people’s unity', 'Conflicts between powers']);
-    expect(cells('Prices above the usual')).toEqual([['Under 10%', '2', '25%'], ['Half or more', '5', '63%'], ['Other', '1', '13%']]);
+    expect(screen.getByTestId('usage-tab-balance').textContent).toMatch(/^How the settlements people forge and change turn out\. Each forging and each Save on a “Change” page counts once under every heading\. A forging from a sample is counted on Overview, not here\./);
+    expect(screen.getAllByRole('table').map((t) => t.getAttribute('aria-label'))).toEqual(['Share of prices above the usual', 'Its people’s unity', 'Conflicts between powers']);
+    expect(cells('Share of prices above the usual')).toEqual([['Under 10%', '2', '25%'], ['Half or more', '5', '63%'], ['Other', '1', '13%']]);
     expect(cells('Its people’s unity')).toEqual([['Loses by it', '5', '63%'], ['Gains by it', '3', '38%']]);
     expect(cells('Conflicts between powers')).toEqual([['None', '6', '75%'], ['6 or more', '2', '25%']]);
-    expect(screen.getAllByText((t) => t.startsWith(NO_DEVICE) && t.includes('fewer than three people'))).toHaveLength(1);
+    expect(screen.getAllByText((t) => t.startsWith('The device and version filters do not reach these tables.') && t.includes('fewer than three people'))).toHaveLength(1);
   });
 
   test('its three choices, in words, reach the report alone; the bar\'s device and version do not', async () => {

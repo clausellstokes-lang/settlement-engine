@@ -105,6 +105,10 @@ function pageMissesOf(s, key) {
     const el = list.querySelector(`[id="${entityAnchor('npc', card)}"]`);
     if (!el) { if (card.name === name) out.push(`${key}: the holder ${name} has no card on the people list`); continue; }
     const text = el.textContent || '';
+    // the label says whose the words are: "Standing" the person's place, "Their power" the power's weight alone
+    for (const line of [...el.querySelectorAll('p')].map((d) => d.textContent || '')) {
+      if (/^Standing: (?!first of )|^Their power: first of /.test(line)) out.push(`${key}: ${card.name}'s card gives the power's weight to the person: "${line}"`);
+    }
     if (card.name === name) {
       if (!HOLDS.test(text)) out.push(`${key}: the holder ${name}'s card does not say they hold the seat`);
       // COHERENCE-POWERS-6 (item 4; G1): read EVERY structural line, not the first matching paragraph
@@ -113,9 +117,9 @@ function pageMissesOf(s, key) {
       // TABS SWITCH A 1 (FORM, T-19 point 2 (c)): the card's Standing line is the kit's entry line, its label in the owner's
       // colon; a card says a thing once (E-70 point 7 (d)), so where its lead says "first of" the power, Standing says the weight
       const lead = el.querySelector('.lk-people-standing')?.textContent || '';
-      const line = [...el.querySelectorAll('p')].map((d) => d.textContent || '').find((t) => /^Standing: /.test(t)) || '';
+      const line = [...el.querySelectorAll('p')].map((d) => d.textContent || '').find((t) => /^(Standing|Their power): /.test(t)) || '';
       const standing = `${lead} | ${line}`;
-      const stands = line.includes(`first of ${powerNameWithArticle(seatPower)}, `) || (lead.includes(`first of ${powerNameWithArticle(seatPower)}`) && /^Standing: \S/.test(line));
+      const stands = line.includes(`first of ${powerNameWithArticle(seatPower)}, `) || (lead.includes(`first of ${powerNameWithArticle(seatPower)}`) && /^(Standing|Their power): \S/.test(line));
       if (seatPower && !stands) out.push(`${key}: the holder ${name}'s card does not stand first of the seat's power ${seatPower}: "${standing}"`);
     } else if (HOLDS.test(text)) {
       out.push(`${key}: ${card.name} (${card.role}) is not the seat's holder (${name ?? 'none'}) and says it holds the seat`);

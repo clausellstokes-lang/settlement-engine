@@ -190,7 +190,7 @@ function standingSentence(label, causes, place, ruler, pick, said) {
     case 'Tolerated':
       if (!causes.length) return `${place} tolerates ${ruler}, and no more.`;
       return a === 0
-        ? `${by} ${one ? 'keeps' : 'keep'} ${place} from more than tolerating ${ruler}.`
+        ? `Because of ${listOf(causes)}, ${place} does no more than tolerate ${ruler}.`
         : `${place} tolerates ${ruler} and no more. ${by} ${one ? 'is' : 'are'} the reason.`;
     case 'Approved':
       if (!causes.length) return `${place} approves of ${ruler}.`;
@@ -502,15 +502,17 @@ export function governanceAccountOf(settlement, opts = {}) {
     `The hall has to bargain with ${lowerFirst(trade.names)} over taxes.`,
   ][pick('trade', 2)]);
   const gravest = estranged[0]?.tie;
+  // where the merchants' taxes stand between, "them" would be read as the merchants: the power is named again
+  const withWhom = tense && trade ? lowerFirst(tense.names) : 'them';
   /** @type {Record<string, string[]>} */
   const CONSEQUENCE = {
     capture: [
       'The hall keeps its title and its meetings, but not its decisions.',
-      'Its decisions are no longer the hall\'s, though it keeps its title and its meetings.',
+      'Decisions are no longer the hall\'s, though it keeps its title and its meetings.',
     ],
     corrupted: [
       'The hall still sits, but its arrests and its offices are no longer its own to give.',
-      'Its arrests and its offices are no longer the hall\'s own to give, though it still sits.',
+      'Arrests and offices are no longer the hall\'s own to give, though it still sits.',
     ],
     competitive: [
       'The hall still gives its orders, but it can no longer make them hold alone.',
@@ -518,12 +520,12 @@ export function governanceAccountOf(settlement, opts = {}) {
       'Alone, the hall can no longer make its orders hold, though it still gives them.',
     ],
     tense: [
-      'Nothing large is settled in the hall without bargaining with them first.',
-      'The hall settles nothing large without bargaining with them first.',
-      'Without bargaining with them first, the hall settles nothing large.',
+      `Nothing large is settled in the hall without bargaining with ${withWhom} first.`,
+      `The hall settles nothing large without bargaining with ${withWhom} first.`,
+      `Without bargaining with ${withWhom} first, the hall settles nothing large.`,
     ],
     trade: [
-      'The hall can ask for money, but it cannot simply order it paid.',
+      'The hall can ask for money, but it cannot order them to pay.',
       'No tax is raised here until they have agreed to it.',
     ],
   };

@@ -113,12 +113,16 @@ const str = (v) => (typeof v === 'string' ? v : '');
  */
 const NEXT_IN_LINE_SUFFIX = `; ${CAST_REASONS.nextInLine}`;
 
+/** The gaining power's reason as settlements saved long ago hold it: "its" was read as the crisis's own. */
+const GAINS_AS_ONCE_STORED = 'its power gains from the crisis';
+
 /**
- * A stored cast reason as it prints: the next-in-line note dropped; anything else (a non-string included) passes through.
+ * A stored cast reason as it prints: the next-in-line note dropped, an old wording in today's; anything else (a non-string included) passes through.
  * @template T @param {T} reason @returns {T}
  */
 export function castReasonShown(reason) {
-  return /** @type {T} */ (typeof reason === 'string' && reason.endsWith(NEXT_IN_LINE_SUFFIX) ? reason.slice(0, -NEXT_IN_LINE_SUFFIX.length) : reason);
+  const said = typeof reason === 'string' && reason.endsWith(NEXT_IN_LINE_SUFFIX) ? reason.slice(0, -NEXT_IN_LINE_SUFFIX.length) : reason;
+  return /** @type {T} */ (said === GAINS_AS_ONCE_STORED ? CAST_REASONS.instigatorGains : said);
 }
 
 /**
@@ -154,14 +158,14 @@ function holderWords(s, row) {
 function inHolderNumber(said, holder) {
   if (holder.kind !== 'faction' || !pluralPowerName(holder.name)) return said;
   let out = said;
-  for (const [one, many] of HOLDER_VERBS) out = withPowerVerb(out, holder.name, one, many);
+  for (const [one, many] of HOLDER_VERBS) out = withPowerVerb(out, holder.name, one, many).replace(new RegExp(`(, which .*, )${one}\\b`), `$1${many}`); // beside the name, or after what is said of it
   for (const [one, many] of HOLDER_REASON_VERBS) out = out.replace(one, many);
   return out.replace(/(: )(its|the hunger falls first on its)\b/, (_m, head, words) => `${head}${words.replace('its', 'their')}`);
 }
 /** The clauses' verbs in both numbers. @type {ReadonlyArray<readonly [string, string]>} */
 const HOLDER_VERBS = Object.freeze([['takes', 'take'], ['holds', 'hold'], ['is stirring', 'are stirring'], ['leads', 'lead'], ['is the one who', 'are the ones who']]);
 /** The reasons said of the holder in a relative clause, in both numbers. @type {ReadonlyArray<readonly [string, string]>} */
-const HOLDER_REASON_VERBS = Object.freeze([['which already carries', 'which already carry'], ['and gains as the seat', 'and gain as the seat'], ['which holds', 'which hold']]);
+const HOLDER_REASON_VERBS = Object.freeze([['which already carries', 'which already carry'], ['and gains as the seat', 'and gain as the seat'], ['which holds', 'which hold'], ['which stands to gain', 'which stand to gain']]);
 
 /**
  * ROUND THREE item 4, ruling (c) (the third seat's named twin: "the houses of worship is stirring it"): every
@@ -218,7 +222,7 @@ const castSentence = (noun, clause, reason) => (CLAUSE_SAYS.has(reason) ? `In th
  * never after a colon. The other reasons are a noun or a whole clause, which a colon can hold. No draw; no new words.
  * @type {ReadonlySet<string>}
  */
-const PREDICATE_REASONS = new Set(['leverRuns', 'instigatorRival', 'instigatorBacked', 'targetSeat', 'targetSeatContested', 'scapegoatSeat',
+const PREDICATE_REASONS = new Set(['leverRuns', 'instigatorRival', 'instigatorBacked', 'instigatorGains', 'targetSeat', 'targetSeatContested', 'scapegoatSeat',
   'scapegoatLever', 'defenderMilitary', 'defenderOffice', 'treaterSeat', 'face'].map((k) => /** @type {Record<string, unknown>} */ (CAST_REASONS)[k]).filter((r) => typeof r === 'string'));
 
 /**
@@ -230,8 +234,8 @@ function castSentenceOf(noun, clauseOf, words, holder) {
   const reason = str(castReasonShown(holder.reason));
   if (CLAUSE_SAYS.has(reason) || !PREDICATE_REASONS.has(reason)) return castSentence(noun, clauseOf(words), reason);
   // TAIL-CRISIS-3 (batch 3's inheritors read): the rival's reason is its POWER's standing ("already carries more weight than
-  // whoever holds the seat"), never the person's, so the clause is said of the person's power
-  const who = holder.kind !== 'npc' ? 'which' : reason === CAST_REASONS.instigatorRival ? 'whose power' : 'who';
+  // whoever holds the seat", "stands to gain from the crisis"), never the person's, so the clause is said of the person's power
+  const who = holder.kind !== 'npc' ? 'which' : reason === CAST_REASONS.instigatorRival || reason === CAST_REASONS.instigatorGains ? 'whose power' : 'who';
   return `In the ${noun}, ${clauseOf(`${words}, ${who} ${reason},`)}.`.replace(/,\.$/, '.');
 }
 

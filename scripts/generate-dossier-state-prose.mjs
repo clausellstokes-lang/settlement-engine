@@ -592,6 +592,7 @@ const sha256 = (text) => createHash('sha256').update(text).digest('hex');
  * @type {ReadonlyArray<{pool: string, vid: number, from: string, to: string, ruling: string}>}
  */
 const WORD_CORRECTIONS = Object.freeze([
+  { pool: 'DS-SUP-3 :: ONE EXPECTED CATEGORY MISSING', vid: 1, from: '2c1d41e0535160ed32cfb23b7c636009fa2c4a1d866f737eebc61d4872d64315', to: 'a7f54658a56c33315498743ea698b539c0f0e2e7ccfde6d839e6ecafbc437430', ruling: 'the order on the words of 2026-12-24: a clause a reader took for a yearly event is gone' },
   // the words of 2026-12-24: a depleted resource still gives a quarter of the usual at most, so nothing is left to sell, not to take
   { pool: 'DS-ECO-11 :: RESOURCE CONDITION: worked out, recovers in time', vid: 6, from: '380eb0312783557f003986a31072e8bd7ea0566e8e4d343f00464e683cebdf29', to: '49862d51a9d14481c57f167edbdda5869517589f43f52c4aaff41518f1e096a2', ruling: 'the order on the words of 2026-12-24: a depleted resource gives a quarter at most, and nothing to sell' },
   { pool: 'DS-ECO-11 :: RESOURCE CONDITION: worked out, recovers only with work', vid: 2, from: 'a9d5b47cb071eb6e9a144487a232d96c4ae3ce24b116ce6decc2d57883e0030f', to: '5a3ddcc70543f67f381b51c28b8ac5e4ec2e4928de1d512ef45df1109d22ddf8', ruling: 'the order on the words of 2026-12-24: a depleted resource gives a quarter at most, and nothing to sell' },

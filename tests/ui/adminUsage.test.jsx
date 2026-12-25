@@ -13,7 +13,7 @@ vi.mock('../../src/store/index.js', () => ({ useStore: Object.assign((pick) => p
 vi.mock('../../src/lib/usageCodes.js', () => ({
   USAGE_CODES: {
     tools: {
-      bookmark: { name: 'The bookmark', acts: { open: 'Opened', undo: 'Undo', marks: 'Marks', other: 'Another line' } },
+      bookmark: { name: 'The bookmark', acts: { open: 'Opened', undo: 'Undo', marks: 'Marks', refused: 'Was refused', other: 'Another line' } },
       dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Found' }, closedActs: ['found'] },
       editing_page: { name: 'Editing page', acts: { open: 'Opened', save: 'Saved' }, parts: { power: 'Power' } },
       realm: { name: 'The Realm', closed: true, acts: { open: 'Opened' } },

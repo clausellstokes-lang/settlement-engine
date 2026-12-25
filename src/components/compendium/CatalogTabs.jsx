@@ -12,6 +12,7 @@ import { SectionIndex, RollGroup, RollRow, RollFacts, NamedList, classAnchor, se
 import {
   CRISES, CROSS_HEAD, CROSS_SYSTEMS, CULTURE_HEAD, EXPORTS_IMPORTS, GODS_HEAD, GOODS_AND_SERVICES, PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD,
   RESOURCES_TEXT, SIZE_READING, THREATS, TIES_OF_PEOPLE, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, landName,
+  DEFENSIVE_POSTURE, MAGICAL_CAPABILITY,
   sizeName, sizePeople,
 } from '../../domain/compendium/sectionLists.js';
 import { REALM_LADDERS } from '../../domain/compendium/searchIndex.js';
@@ -22,7 +23,7 @@ import { institutionDisplayName, institutionHouseLabel, nameMarkPrinted, earlier
 import { descPrintedBritish } from '../../domain/display/institutionDescBritish.js';
 import { descForEveryCulture } from '../../domain/display/institutionDescPlain.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
-import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
+import { institutionFacts, backingNames } from '../../domain/compendium/institutionFacts.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
@@ -141,7 +142,7 @@ export function PowerTab_({ search='' }) {
   ], (g) => g.head);
   const parts = [...sorted.filter(isFirst), ...sorted.filter((g) => !isFirst(g)), ...lists.filter((g) => g.last)];
   return <>
-    <div className="sg-prose cx-note"><p>A power’s strength comes from the institutions that back it. It rises or falls with how the people see whoever rules, and a little with how well its own people stand together.</p></div>
+    <div className="sg-prose cx-note"><p>A power’s strength comes from the institutions that back it. It rises or falls with how the people see whoever rules, and a little with how well its own people stand together. In most crises some institutions turn part of their backing to another power, such as the Military in a siege.</p></div>
     <SectionIndex label="Powers by class" items={parts.map((g) => ({ id: g.id, word: g.head, count: g.rows.length || null }))} />
     {/* id="power" stands on the ladder of crime and the hall, so the glossary's capture-rung lifeline lands on the ladder itself. */}
     {parts.map((g) => (
@@ -205,7 +206,14 @@ export function ArcaneTab({ search='' }) {
   // The parts in an order that means something: what stands in every settlement first, the gods, which wait on a closed door, last.
   const parts = [
     ...ladders('magic-level').map((l) => ladderPart(l)),
+    ...ladders('magic-rows').map((l) => ladderPart(l)),
     ...ladders('magic-legality').map((l) => ladderPart(l)),
+    ...ladders('magic-reliance').map((l) => ladderPart(l)),
+    ...(holds(MAGICAL_CAPABILITY.join('')) ? [{ id: classAnchor(MAGICAL_CAPABILITY[0]), word: MAGICAL_CAPABILITY[0], count: null, body: (
+      <section key="capability">
+        <h2 id={classAnchor(MAGICAL_CAPABILITY[0])}>{MAGICAL_CAPABILITY[0]}</h2>
+        <p>{MAGICAL_CAPABILITY[1]}</p>
+      </section>) }] : []),
     ...(showMagic ? [{ id: 'magic', word: WORKS_HEAD, count: null, body: (
       <section key="magic">
         <h2 id="magic">{WORKS_HEAD}</h2>
@@ -245,7 +253,7 @@ export function ArcaneTab({ search='' }) {
 // heading, its line and its levels. "Foundations" holds the five marks a settlement's Foundations page prints and, after them, the
 // sixteen things themselves (second pass, rows 1272 and 1354), read from the list the engine keeps. UNDER A SEARCH a crisis and a
 // measure are shown by their own text, a scale whole by its text.
-const CRISES_LINE = 'Crises make each other worse. When a settlement is both politically fractured and in famine, its powers fight over the food.';
+const CRISES_LINE = 'A settlement in two crises at once bears the losses of both.';
 const CRISES_HEAD = 'Crises';
 export function StressTab({ search='' }) {
   const holds = searchHolder(search);
@@ -263,6 +271,11 @@ export function StressTab({ search='' }) {
             {shown.map((c) => (
               <RollRow key={c.id} name={c.name}><p>{c.note}</p><p>At the table: {c.table}</p><RollFacts rows={CD.crisisPrices[c.id]} /></RollRow>))}
           </ul>)}
+      </section>) }] : []),
+    ...(holds(DEFENSIVE_POSTURE.join('')) ? [{ id: classAnchor(DEFENSIVE_POSTURE[0]), word: DEFENSIVE_POSTURE[0], count: null, body: (
+      <section key="posture">
+        <h2 id={classAnchor(DEFENSIVE_POSTURE[0])}>{DEFENSIVE_POSTURE[0]}</h2>
+        <p>{DEFENSIVE_POSTURE[1]}</p>
       </section>) }] : []),
     ...laddersFor('stress').filter((l) => holds(ladderText(l)) || (l.id === 'strain' && measures.length > 0)).map((l) => {
       const things = l.id === 'strain' ? measures : [];
@@ -326,7 +339,7 @@ const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) |
 // The facts as the field list of the entry's fold (CompendiumRoll.jsx `RollFacts`), in today's order.
 // The size is printed once, on the row under the roll's head "Size" (`RollRow`'s `fact`), not here.
 // An institution's text (its description) as the page prints it: for every culture, in plain words and the one spelling.
-const catalogText = (i) => descPrintedBritish(descForEveryCulture(i.desc || ''));
+const catalogText = (i) => curly(descPrintedBritish(descForEveryCulture(i.desc || '')));
 // TOWN FIT 1 (F4, the chair's ruling of 20:19 UTC on 2026-12-18): the row's "Size" prints the institution's span of
 // sizes from the catalogue (`institutionSizes`, worded by `copy/townFit.js :: sizeSpan`: "Village", "Town and larger",
 // "Hamlet to village"), and the fold's first fact line "People" prints the population a row asks, where it asks one.
@@ -345,7 +358,7 @@ function printedCardText(inst) {
     ['Size', spanOf(inst)],
     [PEOPLE_LABEL, peopleOf(inst)],
     ['Priority', f.priority],
-    ['Backs', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
+    ['Backs', f.backing && backingNames(f.backing).join(', ')],
     ['Services', f.services && f.services.map((n) => institutionDisplayName(n)).join(', ')],
     ['Needs', f.needs],
     ['Makes', f.makes],
@@ -369,7 +382,7 @@ function InstitutionFacts({ inst, addressOf }) {
     ['Priority', f.priority && cap(f.priority)],
     // The powers named, no figures (the owner, X-45: "just simply saying which ones they back in that row is plenty enough"); no
     // share is printed, so each run stands A to Z by the word printed (LISTS 1, rows 9 to 11)
-    ['Backs', f.backing && orderByName(f.backing.map((b) => cap(b.archetype)), (w) => w).join(', ')],
+    ['Backs', f.backing && backingNames(f.backing).join(', ')],
     ['Services', f.services && f.services.length > 0 && <NamedList names={orderByName(f.services.map((n) => institutionDisplayName(n)), (w) => w)} addressOf={(n) => addressOf(n, inst)} />],
     ['Needs', f.needs],
     ['Makes', f.makes],

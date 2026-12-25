@@ -73,7 +73,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 const ALLOWED = new Set([
   'cheat sheet',   // the quick guide's own meta tag (the ladder leaves meta tags alone)
   // row 1086: how a tie is going, after the two names of its head ("the Arcane and the Merchants - tension rising"); read since RUN 2
-  'stable', 'tension rising', 'tension easing',
+  'tension rising',
 ]);
 
 /** Towns chosen to light different branches; every one is a FRESH generation. */

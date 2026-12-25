@@ -33,7 +33,7 @@ const offerStepsOf = (record) => {
 };
 
 /** What the prints say once, under the title of Services: there a price stands only where it is not the usual one. */
-export const USUAL_UNLESS_GIVEN = 'Everything costs its usual price unless a price is given.';
+export const USUAL_UNLESS_GIVEN = 'A price is given only where it is not the usual one.';
 
 /**
  * What an entry says of its price.

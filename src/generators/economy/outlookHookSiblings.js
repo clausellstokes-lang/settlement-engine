@@ -44,7 +44,7 @@ export { WAR_IRON_HOOK };
 /** The war states a peacetime event refuses (domain/facts/warState.js :: WAR_STATES, less the peace). */
 const WAR_STATES_REFUSED = Object.freeze(['war: front', 'war: aggressor', 'war: at war']);
 /** COHERENCE-AGREE: the timber line's second event (foodBalance.js prints it), so no one line carries the pool. */
-export const TIMBER_RAFT_HOOK = 'The timber rafts stopped coming a month ago, and the shipwrights and builders have only what is left in the yards.';
+export const TIMBER_RAFT_HOOK = 'The timber rafts are a month late, and the builders have only what is left in the yards.';
 // BAR4-CORPUS-ECO (C47622, left by BAR3-DEFECON-2): "a price the settlement cannot pay in coin" beside a Strong economic resilience
 // (5 of the 31 towns of the census's 720 that print the twin at 8aef8e7d4 score 72 to 100): the price is still not coin, which
 // is the hook; whether the town could pay coin is no longer said.
@@ -72,7 +72,7 @@ export const OUTLOOK_HOOK_SIBLINGS = Object.freeze({
   // under a siege the timber stopped with everything else, and the line says so
   [TIMBER_RAFT_HOOK]: Object.freeze([
     Object.freeze({ text: TIMBER_RAFT_HOOK, needs: Object.freeze(['navigable']), excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: 'The timber carts stopped coming a month ago, and the builders have only what is left in the yards.', twinOf: TIMBER_RAFT_HOOK, excludes: Object.freeze(['navigable', 'crisis: under_siege']) }),
+    Object.freeze({ text: 'The timber carts are a month late, and the builders have only what is left in the yards.', twinOf: TIMBER_RAFT_HOOK, excludes: Object.freeze(['navigable', 'crisis: under_siege']) }),
     Object.freeze({ text: 'The siege has cut off the timber, and the builders are bidding against each other for what is left in the yards.', needs: Object.freeze(['crisis: under_siege']) }),
   ]),
   // In peace the iron line opens an event of its own (a price, a late cart, a toll), drawn by the
@@ -119,6 +119,6 @@ export const STARVING_SHUT_TWIN = OUTLOOK_HOOK_SIBLINGS[STARVING_HOOK][2].text;
  * slot keeps its draw (`pick`, no roll) and prints this twin, which names no carts and no rafts. Measured on the census's
  * 720 at 7a4b48a84: the carts 18 of 30 false, the rafts 1 of 16; the forest line prints in none.
  */
-export const TIMBER_SHORT_HOOK = 'Timber is short this season, and the builders have only what is left in the yards.';
+export const TIMBER_SHORT_HOOK = 'Nobody knows where the next load of timber will come from, and the builders have only what is in the yards.';
 /** A timber import on the record's import list ("Timber", "Lumber", "Shipbuilding wood"…). */
 export const TIMBER_IMPORT = /timber|lumber|\bwood\b/i;

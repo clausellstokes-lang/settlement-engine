@@ -133,6 +133,10 @@ describe('the registry of codes', () => {
     expect(names.length).toBeGreaterThan(200);
     expect(names.filter((name) => !name || name.length > 44 || /[\u2013\u2014]/.test(name))).toEqual([]);
   });
+  test('what nobody can press today is marked closed', () => {
+    expect(USAGE_CODES.tools.bookmark.closedActs).toEqual(expect.arrayContaining(['save', 'canonize', 'polish', 'export', 'gv_import']));
+    expect(USAGE_CODES.tools.gallery.closedActs).toEqual(['import']);
+  });
   test('a closed act is an act of its tool', () => {
     for (const tool of Object.values(USAGE_CODES.tools)) expect(Object.keys(tool.acts)).toEqual(expect.arrayContaining([...(tool.closedActs ?? [])]));
   });

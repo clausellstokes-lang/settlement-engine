@@ -125,10 +125,7 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
             {/* The foot strip: its fill only on /create; on the landing the hairline above it alone. */}
             <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, ...(onLanding ? null : { background: CARD }) }}>
               <Button variant={onLanding ? 'secondary' : 'primary'} size="sm" style={deskType || undefined} busy={busyId === sample.id} onClick={signInFirst(sample) ? openSignIn : forkSample(sample)}>
-                {/* THE CONTROL NAMES ITS ACT (the chair's ruling on the strict pass's unit A, row 33, 2026-12-15): it
-                    forges a new draft from the sample's settings under the presser's own seed, named as the sample. One
-                    word on both faces. Was "Visit <name>". */}
-                {busyId === sample.id ? 'Forging…' : signInFirst(sample) ? `Sign in to forge ${sample.name}` : `Forge your own ${sample.name}`}
+                {busyId === sample.id ? 'Opening…' : signInFirst(sample) ? `Sign in to visit ${sample.name}` : `Visit ${sample.name}`}
               </Button>
             </div>
           </article>

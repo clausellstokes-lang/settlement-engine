@@ -537,8 +537,8 @@ export const generatePowerStructure = (
                       ? tier === 'metropolis'
                         ? 'Hereditary great families with land grants, court appointments, and dynastic marriage networks; structurally embedded in governance even when not formally in power.'
                         : tier === 'city'
-                          ? 'Noble families with hereditary land rights and traditional privileges; active in civic politics and competitive with merchant capital.'
-                          : 'Gentry families with local landholdings; active in civic politics but outpaced by merchant capital in raw financial leverage.'
+                          ? 'Noble families with hereditary land rights and traditional privileges; active in local politics.'
+                          : 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.'
                       : 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
     factions.push({
       faction: nobleLabel,
@@ -606,7 +606,7 @@ export const generatePowerStructure = (
                 ? ['city', 'metropolis'].includes(tier)
                   ? (defenseFactsOf({ institutions: nativeInstitutions }).hasHospital ? 'Major church institutions hold structural influence. Land grants, hospital networks, and moral authority give them leverage across multiple civic domains.' : 'Major church institutions hold structural influence. Land grants, charity, and moral authority give them leverage across multiple civic domains.')
                   : ['hamlet', 'village'].includes(tier)
-                    ? 'The village priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.'
+                    ? 'The village priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.'.replace('village', tier) // a hamlet's is the hamlet's
                     : 'Church institutions are well-embedded in civic life; their opinion on appointments, taxation, and law is sought and usually influential.'
                 : religiousPower > 10
                   ? ['hamlet', 'village', 'thorp'].includes(tier)
@@ -724,7 +724,7 @@ export const generatePowerStructure = (
   // Apply multipliers before relationship computation (relationships use final powers)
   applyLegitimacyMultipliers(factions, publicLegitimacy, tier, { seatWeighed: grid }); // the grid's law: legitimacy is in the contest already
   settleClaimsToLabel(factions, tier, lowerInstNames, publicLegitimacy, seatHolderApartOf(factions, config)?.holder.faction ?? null, grid ? { council: seat?.way === 'council' || seat?.way === 'assembly' } : null); // SEAT-10 U6 (CS12, condition 4): the holder's own row; COHERENCE-POWERS-8 (POWERS-11: the roster read): no claim the label denies
-  annotateFactionStanding(factions, standingForce, { publicLegitimacy, config }); // SEAT-10 U6 (fault c): the born config, so the coup reading reads the world's seat law; SW-B1 (P51): on the power order the cards print, after the multipliers' re-sort; BAR4-HISTORY C14176 (FS2): the seat's legitimacy, for its coup reading
+  annotateFactionStanding(factions, standingForce, { publicLegitimacy, config, way: seat?.way }); // SEAT-10 U6 (fault c): the born config, so the coup reading reads the world's seat law; SW-B1 (P51): on the power order the cards print, after the multipliers' re-sort; BAR4-HISTORY C14176 (FS2): the seat's legitimacy, for its coup reading
 
   const safetyRatio = safetyRatioOf(instFlags);
   // ALLEGIANCE-CAR2 (2026-11-08, the allegiance design §3.4, J-13 — ONE writer): the hall-capture state is

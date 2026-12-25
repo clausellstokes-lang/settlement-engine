@@ -7,7 +7,6 @@ import { useReport } from './UsageData.jsx';
 import UsageTable, { StateLine } from './UsageTable.jsx';
 import { OneOf } from './UsageFilterBar.jsx';
 import { FEW_NAME, fmtShare, isFew, num, share } from './usageMath.js';
-import { NO_DEVICE } from './notes.js';
 import { BALANCE_NAMES, valueName } from './valueNames.js';
 
 /** @param {string} field @param {readonly string[]} values */
@@ -26,13 +25,13 @@ export default function BalanceTab() {
   const tables = Object.keys(BALANCE_NAMES).map((field) => ({ field, rows: stands.rows.filter((r) => r.field === field) })).filter((t) => t.rows.length);
   return (
     <div>
-      <p style={line}>How the settlements people forge and change turn out. Each forging and each Save of a change counts once under every heading.</p>
+      <p style={line}>How the settlements people forge and change turn out. Each forging and each Save on a “Change” page counts once under every heading. A forging from a sample is counted on Overview, not here.</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.md, margin: `0 0 ${SP.sm}px` }}>
         <OneOf label="Size" all="All sizes" options={SIZES} value={asked.size} onChange={(size) => setAsked({ ...asked, size })} />
         <OneOf label="Crisis" all="Any" options={CRISES} value={asked.crisis} onChange={(crisis) => setAsked({ ...asked, crisis })} />
         <OneOf label="When" all="Forged and changed" options={MOMENTS} value={asked.moment} onChange={(moment) => setAsked({ ...asked, moment })} />
       </div>
-      <p style={line}>{NO_DEVICE}{under}</p>
+      <p style={line}>The device and version filters do not reach these tables.{under}</p>
       <StateLine loading={stands.loading} error={stands.error} empty={!tables.length} />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', columnGap: 24 }}>
         {tables.map(({ field, rows }) => {
@@ -40,7 +39,7 @@ export default function BalanceTab() {
           return (
             <UsageTable key={field} id={`balance-${field}`} heading={BALANCE_NAMES[field]} rows={[...rows].sort((a, b) => rank(field, a.value) - rank(field, b.value))} rowKey={(r) => String(r.value)}
               columns={[
-                { key: 'value', head: 'Value', wide: true, value: (r) => valueName(field, r.value), show: (r) => valueName(field, r.value) }, { key: 'n', head: 'Settlements', num: true },
+                { key: 'value', head: 'Value', wide: true, value: (r) => valueName(field, r.value), show: (r) => valueName(field, r.value) }, { key: 'n', head: 'Times', num: true },
                 { key: 'share', head: 'Share', num: true, value: (r) => share(r.n, all), show: (r) => fmtShare(share(r.n, all)) },
               ]} />
           );

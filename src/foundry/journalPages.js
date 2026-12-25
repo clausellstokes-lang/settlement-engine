@@ -109,12 +109,8 @@ const inCrisisRow = (v) => (has(v) ? `  - ${esc(v)}` : null);
 /** The italic section lede — emitted only when the headline has something to say. */
 const lede = (headline) => (headline ? `*${esc(headline)}*` : null);
 
-// NotableNPCs tiering rule (mirrors src/pdf/sections/NotableNPCs.jsx): the
-// top 3 by power, plus anyone at power ≥ 80, get their own page.
-const NOTABLE_POWER_FLOOR = 80;
-function notableNpcs(sorted) {
-  return sorted.filter((n, i) => i < 3 || (n?.power || 0) >= NOTABLE_POWER_FLOOR);
-}
+// The people the book calls the most influential get their own page: its one grouping, `influenceGroups`.
+const notableNpcs = (sorted) => influenceGroups(sorted).most;
 
 // ── page builders (each: vm → markdown string or null) ──────────────────────
 
@@ -209,11 +205,11 @@ function npcQuickRefPage(vm, record = vm.raw) {
   return md(
     lede(npcsHeadline(callingsShown(vm.npcs, record))),
     '',
-    '| Name | Role | Member of | Influence |',
-    '| --- | --- | --- | --- |',
+    '| Name | Role | Member of |',
+    '| --- | --- | --- |',
     // E5 (TAIL-EXPORTS-JOURNAL batch 2): a person who holds no power prints no empty "Member of" cell, which read as a
     // label cut from its value; the journal's own mark for an empty cell (the Exploitation table's) says there is none.
-    npcs.map(n => `| ${esc(n.name)} | ${esc(callingOf(n, record) || '')} | ${n.factionLabel ? esc(n.factionLabel) : 'None'} | ${esc(n.power || 0)} |`),
+    npcs.map(n => `| ${esc(n.name)} | ${esc(callingOf(n, record) || '')} | ${n.factionLabel ? esc(n.factionLabel) : 'None'} |`),
   );
 }
 
@@ -229,7 +225,6 @@ function notableNpcPage(n, record) {
     n.house && n.houseMark ? `  - *${esc(n.houseMark)}*` : null,
     // The power the person stands first of and its weight here are one fact, said once (row 1596).
     kv('Standing', standingOnce(n)),
-    kv('Influence', n.power),
     ...temperLines(n.personality),
     n.blurb ? md('', esc(n.blurb)) : null,
     n.motivation ? md('', '## Wants', esc(resourceKeysInLine(n.motivation))) : null, // PDF-CURE AR-25a: a raw resource key prints as its label
@@ -625,7 +620,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   if (inc('tonightAtTheTable'))   push(CRISIS_PAGE_COPY.tab, crisisJournalPage(vm.narrativeMode && vm.active ? vm.active : settlement)); // row 1457: the narrated paragraph, as the settlement's page Crisis prints it
   if (inc('npcQuickRef'))         push('NPC quick reference', narrated('npcs', npcQuickRefPage(vm, settlement)));
   if (inc('notableNpcs')) {
-    for (const n of notableNpcs(vm.npcs.sorted || [])) {
+    for (const n of /** @type {any[]} */ (notableNpcs(vm.npcs.sorted || []))) {
       push(n.name, notableNpcPage(n, settlement));
     }
   }
@@ -871,3 +866,4 @@ import { tokenizeProse } from '../lib/entityRefTokenizer.js'; // row 1456
 import { criminalHouseNameShown } from '../domain/display/criminalHouseNameShown.js'; // row 1452
 import { arrivalPassage, narratedPassage } from './heldPassages.js'; // rows 1458, 1488
 import { keepAsTyped, townPrinted } from '../domain/display/townPrinted.js'; // rows 472, 480: the pages' last step
+import { influenceGroups } from '../domain/people/cardPowers.js'; // the book's groups of people

@@ -1,7 +1,8 @@
 /**
  * ownLines.test.js: WHAT A POWER'S CARD SAYS IS SO WHERE THE POWER STANDS, at a birth under the grid's law. The power that rules says what it
  * is as the ruler, whatever its share, and nothing that only a power without the seat has; no other card says the ruler's line, nor that the
- * ruler is outpaced or in its shadow; no power of weight is told that it has little.
+ * ruler is outpaced or in its shadow; no power of weight is told that it has little. No card speaks of a watch, a church, a priest or a guild
+ * that does not stand there.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -10,6 +11,9 @@ import { HOLDER_LINES } from '../../../src/generators/power/seatedRoster.js';
 import { settleClaimsToLabel } from '../../../src/generators/power/claimStanding.js';
 import { withTrueOwnLines } from '../../../src/generators/power/ownLines.js';
 import { GRID_POWER_OF_ROW, rowOfKind } from '../../../src/domain/seat/majorPowers.js';
+import { liveInstitutions } from '../../../src/domain/institutions/institutionRoster.js';
+import { defenceOf } from '../../../src/domain/facts/defence.js';
+import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { POWER_DESCRIPTION_LINES } from '../../../src/data/powerDescriptionLines.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -18,7 +22,8 @@ const BESIDE_THE_SEAT = /cannot set their own terms|their support is worth buyin
 const FORCE = { body: 'watch' };
 const row = (faction, power, extra = {}) => ({ faction, power, desc: '', powerLabel: '', ...extra });
 const said = (rows, name) => { const list = rows.map((r) => ({ ...r })); annotateFactionStanding(list, FORCE); return list.find((r) => r.faction === name).desc; };
-let BORN;
+let BORN; let BORN_DEVOUT;
+beforeAll(() => { BORN_DEVOUT = Array.from({ length: 12 }, (_, i) => JSON.parse(JSON.stringify(generateSettlementPipeline({ settType: SIZES[i % 4], priorityReligion: 90, _seatLawVersion: 3 }, null, { seed: `own-line-devout-${i}`, customContent: {} })))); }, 120000);
 beforeAll(() => { BORN = Array.from({ length: 30 }, (_, i) => JSON.parse(JSON.stringify(generateSettlementPipeline({ settType: SIZES[i % 6], _seatLawVersion: 3 }, null, { seed: `own-line-${i}`, customContent: {} })))); }, 120000);
 
 describe('at a birth', () => {
@@ -58,6 +63,16 @@ describe('the sentences on a power\'s place', () => {
     const crime = (ruler) => said([row('Military', 40), row('Organized Crime', 20), row('Gentry', 10)].map((r) => ({ ...r, isGoverning: r.faction === ruler })), 'Military');
     expect(crime('Gentry')).toContain('enough to keep them down');
     expect(crime('Organized Crime')).toBe('');
+  });
+  test('no guard deals with bodies where nobody armed stands', () => {
+    const at = (body) => { const list = [row('Religion', 20, { isGoverning: true }), row('Military', 14)]; annotateFactionStanding(list, { body }); return list[1].desc; };
+    expect(at('watch')).toContain('The watch deals with bodies and the clergy with minds');
+    expect(at('guard')).not.toMatch(/deals with bodies|both keep people in line/);
+    // and no birth says it
+    for (const s of BORN) {
+      const { watch, garrison, militia, mercenary } = defenceOf(s);
+      if (!(watch || garrison || militia || mercenary)) for (const f of s.powerStructure.factions) expect(f.desc, s.name).not.toMatch(/deals with bodies/);
+    }
   });
   test('the ruler\'s own line is no claim that a small share lowers; the same line on another power is', () => {
     const rows = (governs) => [row('Merchants', 15, { powerLabel: 'Minor', isGoverning: governs, desc: HOLDER_LINES.merchants }), row('Religion', 40, { powerLabel: 'Dominant', isGoverning: !governs })];
@@ -105,6 +120,46 @@ describe('an own line that is not so gives way to a ready line of the power\'s k
       const craft = s.powerStructure.factions.find((f) => f.faction === 'Artisans' && !f.isGoverning);
       if (craft && !guilds) expect(craft.desc, s.name).not.toMatch(/\b(?:craft|artisan) guilds\b/i);
     }
+  });
+  test('a watch, and "no watch or patrol", are said only where it is so', () => {
+    const at = (desc, ...names) => settled([row('Military', 14, { powerLabel: 'Minor', desc: `${desc} Behind Religion.` }), row('Religion', 40, { isGoverning: true })], { institutions: names.map((name) => ({ name, category: 'Defense' })) })[0].desc;
+    const gaveWay = (said) => { expect(said.endsWith(' Behind Religion.')).toBe(true); expect(POWER_DESCRIPTION_LINES.Military).toContain(said.slice(0, -' Behind Religion.'.length)); };
+    for (const line of ['Town watch; it enforces ordinances, manages disorder, and reports to the council.', 'Town watch; it enforces ordinances, manages disorder, and reports to the hall.',
+      'City watch; it answers for keeping order and is growing more sure of its own authority.', 'City watch; law enforcement and external defence, stretched between multiple responsibilities.']) {
+      for (const none of [[], ['Citizen militia'], ['Garrison'], ['Watchtower']]) gaveWay(at(line, ...none));
+      for (const watch of ['Town watch', 'Professional city watch']) expect(at(line, watch)).toBe(`${line} Behind Religion.`);
+    }
+    for (const line of ["No watch or patrol stands here; those who would take up arms if trouble came speak for the settlement's defence.", "No watch or patrol stands here; those who have taken up arms speak for the settlement's defence."]) {
+      expect(at(line, 'Parish church')).toBe(`${line} Behind Religion.`);
+      for (const armed of ['Garrison', 'Mercenary company HQ', 'Village watch', 'Citizen militia']) gaveWay(at(line, armed));
+    }
+  });
+  test('the church and the priest are spoken of only where they stand', () => {
+    const at = (desc, names, npcs = []) => settled([row('Religion', 20, { powerLabel: 'Minor', desc: `${desc} Behind the Merchants.` }), row('Merchants', 40, { isGoverning: true })], { institutions: names.map((name) => ({ name, category: 'Religious' })), npcs })[0].desc;
+    const gaveWay = (said) => { expect(said.endsWith(' Behind the Merchants.')).toBe(true); expect(POWER_DESCRIPTION_LINES.Religion).toContain(said.slice(0, -' Behind the Merchants.'.length)); };
+    const priests = [[['Parish church']], [['Priest (resident)']], [[], [{ name: 'Ana', role: 'Priest' }]]];
+    for (const line of ['The village priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.', 'The hamlet priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.',
+      'The local clergy serve a real pastoral role; their moral authority has limited political reach but is genuinely respected.', 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.']) {
+      gaveWay(at(line, ['Wayside shrine', 'Access to parish church']));
+      for (const [names, npcs] of priests) expect(at(line, names, npcs)).toBe(`${line} Behind the Merchants.`);
+    }
+    for (const line of ['Church institutions are well-embedded in civic life; their opinion on appointments, taxation, and law is sought and usually influential.', "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight.",
+      'Major church institutions hold structural influence. Land grants, charity, and moral authority give them leverage across multiple civic domains.', 'Clergy and church institutions exercise meaningful civic influence through moral authority, land ownership, and popular trust.']) {
+      gaveWay(at(line, ['Priest (resident)', 'Access to parish church']));
+      expect(at(line, ['Parish churches (2-5)'])).toBe(`${line} Behind the Merchants.`);
+    }
+  });
+  test('no birth speaks of a watch, a church or a priest that does not stand there, nor calls a hamlet a village', () => {
+    let read = 0;
+    for (const s of [...BORN, ...BORN_DEVOUT]) for (const f of s.powerStructure.factions.filter((x) => !x.isGoverning)) {
+      const { faith } = factsOf(s);
+      const said = [/^(?:Town|City) watch;/, /^The \w+ priest is/, /^(?:Major c|C)hurch (?:institutions|holds)/].map((line) => line.test(f.desc));
+      if (said[0]) expect(defenceOf(s).watch, `${s.name}: ${f.desc}`).toBe(true);
+      if (said[1]) { expect(faith.hasChurch || faith.seniorCleric !== null || liveInstitutions(s).some((i) => i.name === 'Priest (resident)'), `${s.name}: ${f.desc}`).toBe(true); expect(f.desc.startsWith(`The ${s.tier} priest`)).toBe(true); }
+      if (said[2]) expect(faith.hasChurch, `${s.name}: ${f.desc}`).toBe(true);
+      read += said.filter(Boolean).length;
+    }
+    expect(read, 'such lines are said').toBeGreaterThan(5);
   });
   test('the same settlement gives the same line, a renamed power has its kind\'s, and an older law moves nothing', () => {
     const rows = [row('The Silver Hand', 30, { formerNames: ['Merchants'], desc: HOLDER_LINES.merchants }), row('Religion', 40, { isGoverning: true })];

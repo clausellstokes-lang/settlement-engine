@@ -2,6 +2,7 @@
  * tests/domain/compendium/compendiumEngineRows.test.js: what the engine holds has its row in the Compendium, read from the engine's own
  * tables, and the figures its sentences state are those tables' own. (The institutions' rows: tests/domain/supply/institutionSupply.test.js.)
  */
+import { tieKindShown } from '../../../src/domain/relationships/cardTies.js';
 import { describe, expect, it } from 'vitest';
 import { COMPENDIUM_DATA as CD } from '../../../src/domain/compendium/generated/compendiumData.generated.js';
 import { COMPENDIUM_INDEX, entryAt, searchCompendium } from '../../../src/domain/compendium/searchIndex.js';
@@ -64,7 +65,7 @@ describe('ties between people', () => {
     expect(Object.keys(TIE_READINGS).sort()).toEqual(kinds);
     expect(CD.ties.map((t) => t.id).sort()).toEqual(kinds);
     for (const { id, label, reading } of CD.ties) {
-      expect(label, id).toBe(STRESS_ECONOMIC_EFFECTS[id].label);
+      expect(label, id).toBe(tieKindShown(STRESS_ECONOMIC_EFFECTS[id].label));
       expect(reading, id).toMatch(/^[A-Z].*\.$/);
       expect(COMPENDIUM_INDEX.filter((e) => e.tab === 'power' && e.term === label), id).toHaveLength(1);
     }

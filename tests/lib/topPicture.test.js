@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * tests/lib/topPicture.test.js: THE PICTURE AT THE TOP OF A PAGE (the owner's order of 2026-12-23; src/lib/topPicture.js).
+ * tests/lib/topPicture.test.js: THE PICTURE AT THE TOP OF A PAGE (the owner's orders of 2026-12-23 and 2026-12-25; src/lib/topPicture.js).
  * The law of the slide, what may never start it, and that nothing it hears is ever cancelled. The painted page itself is
  * read by e2e/top-picture.spec.js.
  */
@@ -39,35 +39,53 @@ const touch = (type, sel, x, y, n = 1) => {
 const slide = () => parseFloat(($('main').style.translate || '0 0').split(' ')[1]);
 
 describe('the law of the slide', () => {
-  it('starts at nothing, grows with a phone\'s resistance and never reaches its end', () => {
-    const d = 630;
-    expect([slideFor(0, d), slideFor(-40, d), slideFor(100, 0)]).toEqual([0, 0, 0]);
-    expect(slideFor(100, d)).toBeCloseTo((1 - 1 / ((100 * 0.55) / d + 1)) * d, 9);
-    expect(slideFor(200, d) - slideFor(100, d)).toBeLessThan(slideFor(100, d));
-    expect(slideFor(1e7, d)).toBeLessThan(d);
-    expect(slideFor(1e7, d)).toBeGreaterThan(d * 0.99);
+  const d = 790; const whole = 948;
+  it('starts at nothing and gently, each equal piece of the pull carries the sheet further by the same factor, and the last one takes it out whole', () => {
+    expect([slideFor(0, d, whole), slideFor(-40, d, whole), slideFor(100, 0, whole)]).toEqual([0, 0, 0]);
+    const at = Array.from({ length: 11 }, (_, i) => slideFor((whole * i) / 10, d, whole));
+    const steps = at.slice(1).map((v, i) => v - at[i]);
+    expect(steps[0]).toBeLessThan(d / 50);
+    for (let i = 1; i < steps.length; i += 1) expect(steps[i] / steps[i - 1]).toBeCloseTo(Math.exp(0.35), 9);
+    expect(at[10]).toBeCloseTo(d, 9);
+    expect(slideFor(whole * 5, d, whole)).toBeCloseTo(d, 9); // and never further
   });
   it('its inverse gives the pull that holds the sheet where it is', () => {
-    for (const p of [1, 80, 573, 4000]) expect(pullFor(slideFor(p, 630), 630)).toBeCloseTo(p, 5);
-    expect(pullFor(0, 630)).toBe(0);
+    for (const p of [1, 80, 573, 948]) expect(pullFor(slideFor(p, d, whole), d, whole)).toBeCloseTo(p, 5);
+    expect([pullFor(0, d, whole), pullFor(d * 2, d, whole)]).toEqual([0, whole]);
   });
-  it('the picture is wholly clear at a third of the way', () => {
-    expect([clearFor(0, 630), clearFor(105, 630), clearFor(210, 630), clearFor(400, 630)]).toEqual([0, 0.5, 1, 1]);
+  it('the picture is wholly clear when the sheet is gone, and not before', () => {
+    expect([clearFor(0, d), clearFor(395, d), clearFor(789, d) < 1, clearFor(790, d), clearFor(900, d)]).toEqual([0, 0.5, true, 1, 1]);
   });
 });
 
 describe('a pull at the top', () => {
-  it('slides the sheet, clears the picture, fades the box, and leaves nothing behind', () => {
-    for (let i = 0; i < 8; i += 1) { wheel('#words', { deltaY: -100 }); run(16); }
+  it('takes the sheet out of the window, the bookmark with it and never faded, shows the picture whole, and leaves nothing behind', () => {
+    for (let i = 0; i < 14; i += 1) { wheel('#words', { deltaY: -100 }); run(16); }
     run(96);
-    expect(slide()).toBeGreaterThan(150);
-    expect(+$('.wash-clear').style.opacity).toBeGreaterThan(0.7);
+    expect(slide()).toBeGreaterThan(innerHeight - 2);
+    expect(slide()).toBeLessThanOrEqual(innerHeight);
+    expect(+$('.wash-clear').style.opacity).toBeGreaterThan(0.99);
     expect($('.wash-clear').nextElementSibling.tagName).toBe('MAIN');
-    expect(+$('.lk-dr').style.opacity).toBeCloseTo(1 - +$('.wash-clear').style.opacity, 2);
+    expect($('.lk-dr').getAttribute('style') || '').toBe('');
     run(700);
     expect($('main').getAttribute('style') || '').toBe('');
     expect($('.lk-dr').getAttribute('style') || '').toBe('');
     expect([$('.wash-clear'), $('.page-wash').hasAttribute('data-top-pull'), queue.length]).toEqual([null, false, 0]);
+  });
+  it('at a phone\'s width the picture grows from the size it has at the head to the one that fills the window, its veil lifting', () => {
+    vi.stubGlobal('innerWidth', 390); vi.stubGlobal('innerHeight', 844);
+    touch('touchstart', '#words', 100, 100); touch('touchmove', '#words', 100, 130); run(240);
+    const first = $('.wash-clear').style;
+    const least = 390 / ((844 * 1.15 * 16) / 9);
+    expect([+first.scale, +first.getPropertyValue('--wash-lifted')].map((v) => Math.round(v * 20) / 20)).toEqual([Math.round(least * 20) / 20, 0]);
+    expect(parseFloat(first.width) / parseFloat(first.height)).toBeCloseTo(16 / 9, 3);
+    for (let y = 170; y <= 650; y += 40) { touch('touchmove', '#words', 100, y); run(16); }
+    run(600);
+    const s = $('.wash-clear').style;
+    expect([slide(), +s.scale, +s.opacity, +s.getPropertyValue('--wash-lifted')]).toEqual([844, 1, 1, 1]);
+    expect(parseFloat(s.height) * (1 - 0.13)).toBeGreaterThanOrEqual(844 * 0.999); // what dissolves at its foot lies below the window
+    touch('touchend', '#words'); run(700);
+    expect($('.wash-clear')).toBe(null);
   });
   it('stands on whole pixels of the screen at every frame (a fraction draws hairlines at the papers\' seams)', () => {
     for (const ratio of [1, 2, 2.625]) {
@@ -111,20 +129,21 @@ describe('a pull at the top', () => {
   });
 });
 
-describe('one even slide, whatever the pause between the hand\'s words', () => {
+describe('one even slide, whatever the pause between the hand\'s words: the page follows the hand\'s own pace, and the law makes that ever faster', () => {
   beforeEach(() => { vi.stubGlobal('devicePixelRatio', 64); }); // so fine a screen that whole pixels hide no step
+  const followed = (part) => pullFor(slide(), innerHeight, innerHeight * part);
   const evenFrom = (list) => { const all = list.map((v, i) => v - (list[i - 1] ?? v)).slice(1); const mean = all.reduce((a, b) => a + b, 0) / all.length; return [Math.min(...all) / mean, Math.max(...all) / mean]; };
   it('touch moves that come only every 200 ms (Chrome on Android, once its own gesture runs)', () => {
     touch('touchstart', '#words', 100, 100);
     const at = [];
-    for (let y = 130; y <= 370; y += 20) { touch('touchmove', '#words', 100, y); for (let t = 0; t < 200; t += 16) { run(16); at.push(slide()); } }
+    for (let y = 130; y <= 370; y += 20) { touch('touchmove', '#words', 100, y); for (let t = 0; t < 200; t += 16) { run(16); at.push(followed(0.5)); } }
     const [least, most] = evenFrom(at.slice(26)); // past the first two moves, from which it learns the pause
     expect(least).toBeGreaterThan(0.5);
     expect(most).toBeLessThan(1.6);
   });
   it('a mouse\'s notches, one in 96 ms', () => {
     const at = [];
-    for (let i = 0; i < 12; i += 1) { wheel('#words', { deltaY: -40 }); for (let t = 0; t < 96; t += 16) { run(16); at.push(slide()); } }
+    for (let i = 0; i < 12; i += 1) { wheel('#words', { deltaY: -40 }); for (let t = 0; t < 96; t += 16) { run(16); at.push(followed(1.2)); } }
     const [least, most] = evenFrom(at.slice(12));
     expect(least).toBeGreaterThan(0.4);
     expect(most).toBeLessThan(1.8);
@@ -135,7 +154,7 @@ describe('a Gallery settlement\'s page keeps a picture of its own, pinned inside
   it('its body slides over a copy of that picture, also with the pointer beside the body; the picture itself is not touched', () => {
     $('main').innerHTML = '<div class="gv-page"><div class="gv-ground" style="position:fixed;background-image:url(&quot;a.webp&quot;)"></div><div class="gv-body"><p id="town">town</p></div></div>';
     const kept = $('.gv-ground').outerHTML;
-    for (let i = 0; i < 8; i += 1) { wheel('.gv-ground', { deltaY: -100 }); run(16); }
+    for (let i = 0; i < 14; i += 1) { wheel('.gv-ground', { deltaY: -100 }); run(16); }
     run(96);
     const copy = $('.wash-clear');
     expect(copy.nextElementSibling).toBe($('.gv-body'));

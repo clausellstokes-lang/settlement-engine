@@ -24,6 +24,7 @@ import { institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { lineText } from '../facts/drawDeclared.js'; import { asThePoolsSpell } from './poolSpelling.js';
 import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { twinIdentityOf } from './institutionDescChurchTwins.js';
+import { DESC_PLAIN } from './institutionDescPlain.js';
 
 // the print step itself, which carries no table
 export { DESC_BRITISH_WORDS, descPrintedBritish } from './descWordsBritish.js';
@@ -49,7 +50,8 @@ const KNOWN = new Map();
 export function isKnownDescLine(own, noun) {
   if (typeof own !== 'string' || !own.trim()) return false;
   let known = KNOWN.get(noun);
-  if (!known) { known = new Set(tableLines().map((l) => speakTierNoun(l, noun).trim())); KNOWN.set(noun, known); }
+  // the plain table's keys too: a catalogue line since replaced by its plain form is still stored in older saves
+  if (!known) { known = new Set([...tableLines(), ...DESC_PLAIN.map(([stored]) => stored)].map((l) => speakTierNoun(l, noun).trim())); KNOWN.set(noun, known); }
   return known.has(asThePoolsSpell(own.trim())) || twinIdentityOf(own) !== null;
 }
 

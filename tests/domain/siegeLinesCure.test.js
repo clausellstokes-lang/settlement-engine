@@ -100,7 +100,7 @@ const LINES = Object.freeze([
   ['the loyalty hooks', npcData, 'Someone under their command has been selling duty rosters', 'under_siege'],
   ['the title hooks', personHooksByTitle, 'The takings at the toll have risen', 'under_siege'],
   ['the powers\' cards', powerSiblings.FACTION_DESC_SIBLINGS, 'A small group of traders who come on market days', 'under_siege'],
-  ['the Outlook\'s hooks', outlookHookSiblings, 'The timber rafts stopped coming a month ago', 'under_siege'],
+  ['the Outlook\'s hooks', outlookHookSiblings, 'The timber rafts are a month late', 'under_siege'],
   ['the foodways', foodwaysPrintSiblings.FOODWAYS_PRINT_SIBLINGS, 'Meat, dairy, fermented drinks, traded grain', 'under_siege'],
   ['the institutions\' descriptions', institutionDescVariants.DESC_VARIANT_SIBLINGS, 'Controlled entry points with gatekeepers.', 'under_siege'],
 ]);

@@ -393,7 +393,7 @@ describe('AdminUsersPanel — refusals and claims (T7 survey)', () => {
     const Panel = await importPanel();
     render(<Panel />);
     fireEvent.click(screen.getByRole('button', { name: /search/i }));
-    expect((await screen.findByRole('alert')).textContent).toMatch(/insufficient privileges/i);
+    expect((await screen.findByRole('alert')).textContent).toContain('The search did not finish. Try again.');
     expect(screen.queryByRole('table', { name: /search results/i })).toBeNull();
   });
 
@@ -407,7 +407,7 @@ describe('AdminUsersPanel — refusals and claims (T7 survey)', () => {
     await openAlice();
     fireEvent.click(screen.getByRole('button', { name: /add note/i }));
     await fillDialog(/note/i, 'saw a thing', /^add note$/i);
-    expect((await screen.findByRole('alert')).textContent).toMatch(/admin action failed/i);
+    expect((await screen.findByRole('alert')).textContent).toContain('That did not finish. Open the account again before you try again.');
     expect(screen.queryByText('Note added.')).toBeNull();
   });
 
@@ -438,6 +438,9 @@ describe('AdminUsersPanel — refusals and claims (T7 survey)', () => {
     await openAlice();
     fireEvent.click(screen.getByRole('button', { name: /review billing/i }));
     expect(await screen.findByText('cus_***42')).toBeTruthy();
+    // the plan by the one name every page gives it, never its stored code
+    expect(screen.getByText('Plan').parentElement.textContent).toContain('Cartographer');
+    expect(screen.queryByText('premium')).toBeNull(); // anchored: the plan's name is found a line above
     expect(invoke).toHaveBeenCalledWith('admin-actions', { body: { action: 'review_billing', userId: 'user-123' } });
   });
 

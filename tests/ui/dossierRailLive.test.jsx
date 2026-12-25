@@ -393,7 +393,7 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
     expect(rules).toMatch(/@container lkdr \(min-width: 60rem\)/);
     // anchored: the two lines above prove rules holds the rail's container query
     expect([...new Set(rules.match(/@media[^{]*width[^{]*/g))].map((m) => m.trim())).toEqual(['@media (max-width: 79.99rem)', '@media (min-width: 80rem)']);
-    expect(rules).toMatch(/position: sticky; top: var\(--_bm-rest\);/); // the pin, moved from the list to the rail; at the box's rest top (T-51)
+    expect(rules).toMatch(/position: sticky; top: calc\(var\(--_bm-rest\) - var\(--_bm-spot\) \+ var\(--_bm-stay\)\);/); // the pin: up with the first scroll, then its one place (the owner, 2026-12-25)
     // anchored: the line above proves rules holds the rail's pin
     expect(rules).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|box-shadow|border-radius: (?!0)|url\(/i);
   });

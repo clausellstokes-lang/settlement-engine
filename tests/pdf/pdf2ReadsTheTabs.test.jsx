@@ -223,8 +223,8 @@ describe('PDF-2 item 5: a PDF chain card prints the outputs of the chain the tab
         const printed = tokens(card.lines);
         for (const o of withheld) if (printed.has(o)) bad.push(`${card.kind} ${rec.chainId}: "${o}" the tab's card withholds`);
         if (onTab.size > 0) {
-          const tabRefused = chainYieldRefused(T);
-          if (tabRefused) refusedCards++;
+          if (chainYieldRefused(T)) refusedCards++;
+          const tabRefused = chainYieldRefused(T) && chainLineShown(x.t, rec).state === 'stopped'; // a card that works says "Outputs"
           if (card.lines.some((l) => l.includes('Normally yields')) !== tabRefused) bad.push(`${card.kind} ${rec.chainId}: the tab's card says ${tabRefused ? '"Normally yields"' : '"Outputs"'}`);
         }
       }

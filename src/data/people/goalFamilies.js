@@ -472,7 +472,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         { line: 'Buy {resource} at the market in bulk this season, while the price is still fair.', needs: ['market'], excludes: ['crisis: siege', 'crisis: famine', 'crisis: plague_onset'] },
         'Learn who controls the supply of {resource}, and get on good terms with them.',
         { line: 'Keep {house} working through the season even if the supply of {resource} should fail.', excludes: ['crisis: siege'] },
-        { line: 'Keep {house} working for as long as there is any {resource} left.', needs: ['crisis: under_siege'] },
+        { line: 'Keep {house} working with whatever {resource} can be found.', needs: ['crisis: under_siege'] },
         'Find a way to make do with a smaller supply of {resource} at {house}.',
       ]),
       long: cell([

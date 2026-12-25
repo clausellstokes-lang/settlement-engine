@@ -55,6 +55,7 @@ import {
   defenseMilitaryStatusProse, defensePostureProse, defenseStateProse,
   defenseSupportingProse, defenseThreatProse, defenseWallRationaleProse,
 } from '../../src/domain/display/stateProse/defenseStateProse.js';
+import { orderLineStandsBeside } from '../../src/domain/display/stateProse/orderLineBeside.js';
 import { powerStateProse } from '../../src/domain/display/stateProse/powerStateProse.js';
 import { stressorsStateProse } from '../../src/domain/display/stateProse/stressorsStateProse.js';
 import { deriveCriminalStructure } from '../../src/domain/display/defenseDisplay.js';
@@ -247,7 +248,8 @@ function screenProse(s, faithUnlocked = false) {
   set('defense.postureHeader', screenWeave(s, ['posture'].map(
     (k) => (drawnAtMount('defense.postureHeader', posture[k]?.rung)?.sentence ? posture[k].beside : null))));
   set('defense.publicOrder', screenWeave(s, [
-    drawnAtMount('defense.publicOrder', order.publicOrder?.rung)?.sentence ? order.publicOrder.beside : null,
+    // a crisis's own sentence stands alone
+    orderLineStandsBeside(s.economicState?.safetyProfile) && drawnAtMount('defense.publicOrder', order.publicOrder?.rung)?.sentence ? order.publicOrder.beside : null,
     // T2-22: the first-survey beside line is not drawn on screen.
   ]));
   set('defense.threatAssessment', screenParagraph(s, 'defense.threatAssessment',

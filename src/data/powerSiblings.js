@@ -114,6 +114,10 @@ const declaredSet = (text, needs, twin) => Object.freeze([
 /** The market-day traders while a siege stands: the same people, without their days. */
 export const TRADERS_UNDER_SIEGE = 'A few traders; they speak up in small disputes but carry little weight beyond them.';
 
+const TOWN_WATCH = 'Town watch; it enforces ordinances, manages disorder, and reports to the council.';
+/** The same line where no council or assembly governs (generators/power/claimStanding.js :: SEAT_WORDS). */
+const TOWN_WATCH_NO_COUNCIL = TOWN_WATCH.replace('the council', 'the hall');
+
 /**
  * DECLARED SIBLINGS, CARRIED (CENSUS-5b unit 2, 2026-11-05; the chair's ruling R-C): the base
  * roster's descriptions that presume a force or a market their branch does not guarantee (the
@@ -136,8 +140,8 @@ export const TRADERS_UNDER_SIEGE = 'A few traders; they speak up in small disput
  * so the atom would refuse a true line; they wait for a council-presence atom (the lane doc).
  */
 export const FACTION_DESC_SIBLINGS = Object.freeze({
-  'Town watch; it enforces ordinances, manages disorder, and reports to the council.': declaredSet(
-    'Town watch; it enforces ordinances, manages disorder, and reports to the council.', ['watch']),
+  [TOWN_WATCH]: declaredSet(TOWN_WATCH, ['watch']),
+  [TOWN_WATCH_NO_COUNCIL]: declaredSet(TOWN_WATCH_NO_COUNCIL, ['watch']),
   // BAR2-PEOPLE (PP6, the chair's rulings PP6 and PT3 of 2026-11-15, vetoable by the owner): was "Well-funded city watch; it
   // keeps order reliably ...", false in 57 of the 101 towns that printed it (a coordinated crime wave or irregular pay beside
   // it); the power step cannot read the safety profile, so the line claims neither the funding nor the order, and keeps `watch`

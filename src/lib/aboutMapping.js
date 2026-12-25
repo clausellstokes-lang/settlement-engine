@@ -62,16 +62,18 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
   // ── The "What this is" collapsible — the manifesto's six bands ──────────────
   { id: 'hero', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'what-this-is', heading: 'What this is' },
+  // THE OWNER, 21:23 UTC on 2026-12-24: "remove the AI section. Add a short who we are section to it". The band on the AI left with its
+  // address, #where-the-ai-fits: an old link lands on the page's head.
+  { id: 'who', source: 'added', legacyTab: '', view: ABOUT_WHAT_VIEW,
+    anchor: 'who-we-are', heading: 'Who we are' },
   { id: 'premise', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'the-premise', heading: 'Built from causes' },
   { id: 'mechanism', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'how-it-works', heading: 'How a settlement is forged' },
-  { id: 'ai', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'where-the-ai-fits', heading: 'Where the AI fits' },
   // ── ADDED AFTER THE SPLIT (ABOUT-CURRENT A1, 2026-11-10) — not a pre-split unit,
   // so `source` names that and it has no legacy ?tab=. THE OWNER: "Treat
   // Settlementforge as both canvas and world to explore for everyone at the table."
-  // The section sits after the band on the AI since the long pages (2026-12-21), which brought 'time' with them.
+  // The section sits after the band on how a settlement is forged since the long pages (2026-12-21), which brought 'time' with them.
   { id: 'table', source: 'added', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'for-everyone-at-the-table', heading: 'Yours to keep and to change' },
   { id: 'time', source: 'added', legacyTab: '', view: ABOUT_WHAT_VIEW,

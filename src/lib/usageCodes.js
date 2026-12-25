@@ -49,7 +49,7 @@ export const USAGE_CODES = Object.freeze({
         gv_import: 'Import', gv_vote: 'Like', gv_copy: 'Share, on a shared page', other: 'Another line',
       },
       parts: { sections: 'Jump to', actions: 'Actions' },
-      closedActs: Object.freeze(['send_to_realm', 'apply_event', 'open_realm', 'session', 'edit', 'edit_generate', 'edit_regenerate', 'edit_stop', 'edit_revert', 'edit_phase', 'edit_session', 'edit_export', 'edit_buy', 'gv_import']),
+      closedActs: Object.freeze(['save', 'canonize', 'polish', 'export', 'send_to_realm', 'apply_event', 'open_realm', 'session', 'edit', 'edit_generate', 'edit_regenerate', 'edit_stop', 'edit_revert', 'edit_phase', 'edit_session', 'edit_export', 'edit_buy', 'gv_import']),
     },
     eyes: { name: 'Eyes', acts: { hide: 'Hid a part', show: 'Showed a part', failed: 'Was not carried out' }, parts: { ...PARTS, rumour: 'Rumour' } },
     marks: { name: 'Marks', acts: { hide: 'Hide marks', show: 'Show marks' } },
@@ -90,7 +90,7 @@ export const USAGE_CODES = Object.freeze({
     account: {
       name: 'Account',
       acts: {
-        name_saved: 'Name changed', public_name_saved: 'Public name changed', picture_saved: 'Profile image changed', picture_removed: 'Profile image removed',
+        name_saved: 'Display name changed', public_name_saved: 'Public name changed', picture_saved: 'Profile image changed', picture_removed: 'Profile image removed',
         password_changed: 'Password changed', reset_link_sent: 'Reset link sent', way_link_begun: 'Began to link a sign-in method', way_unlinked: 'Sign-in method unlinked',
         signed_out_everywhere: 'Signed out everywhere', questions_saved: 'Recovery questions saved', email_on: 'Kind of email turned on', email_off: 'Kind of email turned off',
         bookmarks_side: 'Side of the bookmarks chosen', id_copied: 'Account ID copied', deletion_asked: 'Asked for the account’s deletion', all_settlements_deleted: 'All settlements deleted',
@@ -98,7 +98,7 @@ export const USAGE_CODES = Object.freeze({
       },
     },
     page_filter: { name: 'Filters on a page of a settlement', acts: { relationships: 'Kinds of relationship', settlements: 'Other settlements', trade: 'Trade and services' } },
-    founding_worlds: { name: 'Founding Worlds', acts: { forged: 'Forged your own from one' } },
+    founding_worlds: { name: 'Sample settlements', acts: { visit: 'Visited one' } },
     support: { name: 'Support', acts: { message_sent: 'Message sent', ticket_opened: 'Ticket opened', ticket_answered: 'Ticket answered', failed: 'Was not carried out' } },
     last_change: { name: 'Undo and Redo', acts: { undo: 'Undo', redo: 'Redo', failed: 'Was not carried out' } },
     dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Opened the best result', nothing_found: 'Nothing found' } },
@@ -116,12 +116,12 @@ export const USAGE_CODES = Object.freeze({
       },
     },
     sharing: { name: 'Sharing', acts: { private_link: 'Made a private link', public_link: 'Shared in the Gallery', updated: 'Updated the shared page', new_link: 'New link', stopped: 'Stop sharing' } },
-    gallery: { name: 'Gallery', acts: { search: 'Searched', sort: 'Sorted', filter: 'Filtered', open: 'Opened a settlement', import: 'Imported a settlement' } },
+    gallery: { name: 'Gallery', acts: { search: 'Searched', sort: 'Sorted', filter: 'Filtered', open: 'Opened a settlement', import: 'Imported a settlement' }, closedActs: Object.freeze(['import']) },
     library: {
       name: 'Library',
       acts: {
         visit: 'Visit', picture: 'Opened by the picture or the name', delete: 'Delete', delete_kept: 'Kept after all',
-        search: 'Searched', sort: 'Sorted', filter: 'Filtered', several: 'Chose several', move: 'Moved to a campaign or folder',
+        search: 'Searched', sort: 'Sorted', filter: 'Filtered', several: 'Chose several', move: 'Added to a campaign',
       },
     },
     forge_form: {

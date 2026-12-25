@@ -8,6 +8,8 @@ import { boycottReadsRelation, withConflictRelations } from '../../../src/genera
 import { stabilityAsItStands } from '../../../src/generators/power/stabilityUnderLegitimacy.js';
 import { faithStoryTold } from '../../../src/generators/stressNarrative.js';
 import { keepsTies, powersAtTheEnd, saidOfPowers, tiesOf } from '../../../src/generators/power/tiesToday.js';
+import { standingToday } from '../../../src/generators/power/rosterText.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { GRID_POWER_OF_ROW, powerOfRow } from '../../../src/domain/seat/majorPowers.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -45,6 +47,21 @@ describe('at a birth', () => {
   });
 });
 
+describe('a card and a tie of the same two powers say the same', () => {
+  test('soldiers whom the criminals have bought hunt nobody, on the card as in the tie', async () => {
+    await loadGenerationLawPayloads();
+    const HUNTS = /enough to keep them down|A slow war with the criminals|roughly even with the military/;
+    for (const seed of ['bought-24', 'bought-57', 'bought-69']) {
+      const s = copy(generateSettlementPipeline({ ...birthConfig({ settType: 'town', selectedStresses: [], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed, customContent: {} }));
+      const ps = s.powerStructure;
+      expect(tie(ps.factionRelationships, 'Military', 'Organized Crime').narrative, seed).toMatch(/have a working arrangement/);
+      // on the ties of a hall that nobody bought, the same powers would be at odds
+      expect(ps.factions.map((f) => standingToday({ ...ps, factionRelationships: [] }, s.institutions, f.faction)).join(' '), seed).toMatch(HUNTS);
+      for (const f of ps.factions) expect(f.desc, `${seed}: ${f.faction}`).not.toMatch(HUNTS);
+    }
+  });
+});
+
 describe('a crisis tells one story', () => {
   const born = (type, settType, seed) => copy(generateSettlementPipeline({ settType, _seatLawVersion: 3, selectedStresses: [type], selectedStressesRandom: false }, null, { seed, customContent: {} }));
   const FAITH = [/^A new faith is gaining ground/, /has fractured|are split in two/, /^An outside authority is requiring/];
@@ -57,6 +74,8 @@ describe('a crisis tells one story', () => {
       expect(faithStoryTold(s.stress), s.stress.summary).toBe(at);
       expect(s.powerStructure.recentConflict).toMatch(TOLD[at]);
       expect(saidOfPowers(s).recentConflict).toBe(s.powerStructure.recentConflict);
+      // the seat that gave the order to convert has declared itself; in the two other stories it has not
+      expect(/Has so far avoided doing so/.test(String(s.powerStructure.seat.desc)), s.stress.summary).toBe(at !== 2);
       seen.add(at);
     }
     expect([...seen].sort()).toEqual([0, 1, 2]);
@@ -134,13 +153,19 @@ describe('the word for stability', () => {
 });
 
 describe('the quarrel over the levies', () => {
+  test('a pressure line that is the recent conflict is settled with it: the merchants do not stay away from their own sessions', () => {
+    const s = generateSettlementPipeline({ settType: 'town', _seatLawVersion: 3, _randomizePriorities: true }, null, { seed: 'levy-181', customContent: {} });
+    expect(rulerOf(s).faction).toBe('Merchants');
+    expect(s.pressureSentence).toBe(s.powerStructure.recentConflict);
+    expect(s.pressureSentence).toContain('The smaller traders say the rich ones');
+  });
   const said = 'The Town Mayor has been debating market levies for three months. The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.';
   const at = (type, direction = 'stable') => [{ pair: ['Officials', 'Merchants'], type, direction }];
   test('the merchants stay away, argue, or rule themselves: each has its own sentence, there and back', () => {
     const settled = boycottReadsRelation(said, at('dependent'), 'Officials', 'Merchants');
     const theirs = boycottReadsRelation(said, [], 'Merchants', 'Merchants');
     expect(settled).toContain('have argued against every one of them');
-    expect(theirs).toContain('The smaller traders say the rich ones are sparing themselves');
+    expect(theirs).toContain('The smaller traders say the rich ones mean to pay the least');
     for (const line of [said, settled, theirs]) {
       expect(boycottReadsRelation(line, at('competitive', 'escalating'), 'Officials', 'Merchants')).toBe(said);
       expect(boycottReadsRelation(line, at('dependent'), 'Officials', 'Merchants')).toBe(settled);

@@ -1014,7 +1014,7 @@ export function trustInTheContest(publicLegitimacy, crises, economicState, defen
 const LEVY_SENTENCES = Object.freeze(/** @type {const} */ ([
   'The merchants have stopped attending the sessions. Both sides are now acting as if the other has already lost.',
   'The merchants have argued against every one of them, and nothing has been settled yet.',
-  'The smaller traders say the rich ones are sparing themselves, and nothing has been settled yet.',
+  'The smaller traders say the rich ones mean to pay the least, and nothing has been settled yet.',
 ]));
 
 /**

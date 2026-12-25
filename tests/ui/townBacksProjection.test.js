@@ -13,6 +13,7 @@ import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { derivePowerStrata, powersAboveRulerOf } from '../../src/domain/dossier/powerStrata.js';
 import { listedPowersOf } from '../../src/domain/dossier/powerSupport.js';
 import { rulerRiskOf } from '../../src/components/new/tabs/power/PowerStrata.jsx';
+import { seatRiskLine } from '../../src/copy/townPages.js';
 import { moveShare } from '../../src/components/townPages/backsSliders.js';
 
 const make = (settType, i) => generateSettlementPipeline({ settType, culture: 'germanic', monsterThreat: 'moderate' }, null, { seed: `ts5-${settType}-${i}`, customContent: {} });
@@ -63,7 +64,7 @@ describe('the projection', () => {
       'Elder Council: influence from 40 to 51, now dominant',
       'Religion: influence from 48 to 37, now strong',
       'Most influence: Elder Council',
-      'The seat: now holding',
+      'The seat: now held',
       'Legitimacy rises, now approved',
     ]);
   });
@@ -84,6 +85,10 @@ describe('the projection', () => {
     ]);
   });
 
+  test('the marks on the seat are said as a sentence says them', () => {
+    expect(['Holding', 'Critical', 'Contested'].map(seatRiskLine)).toEqual(['The seat: now held', 'The seat: could now be lost', 'The seat: now contested']);
+  });
+
   test('each line is a difference of the Power page\'s own readings', () => {
     for (const town of TOWNS) {
       const { after } = pushRulerHouse(town);
@@ -95,7 +100,7 @@ describe('the projection', () => {
         return `${n}: influence from ${was.power} to ${r.power}${was.powerLabel !== r.powerLabel && r.powerLabel ? `, now ${r.powerLabel.toLowerCase()}` : ''}`;
       }));
       const ra = rulerRiskOf(town)?.label; const rb = rulerRiskOf(after)?.label;
-      expect(lines.includes(`The seat: now ${String(rb).toLowerCase()}`)).toBe(!!ra && !!rb && ra !== rb);
+      expect(lines.includes(seatRiskLine(rb))).toBe(!!ra && !!rb && ra !== rb);
       const va = powersAboveRulerOf(town); const vb = powersAboveRulerOf(after);
       expect(lines.filter((l) => l.endsWith(': now above the ruler'))).toEqual(
         orderByName([...b.keys()].filter((n) => vb.includes(n) && !va.includes(n)), (n) => n).map((n) => `${n}: now above the ruler`),
