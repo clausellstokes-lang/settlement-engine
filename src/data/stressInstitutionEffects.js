@@ -104,8 +104,8 @@ export const STRESS_INSTITUTION_EFFECTS = {
     },
     {
       secret:
-        "Sold off the settlement's emergency stores three months ago and reported them destroyed in a flood",
-      stakes: "The flood was real, but the reserves were already gone. One date is missing from the paperwork",
+        "Sold off the settlement's emergency stores three months ago and reported them lost to the damp",
+      stakes: "The damp was real, but the reserves were already gone. One date is missing from the paperwork",
       holder: Object.freeze({ roles: Object.freeze([...HEAD_WORDS, 'granary', 'granaries', 'warehouse', 'quartermaster']), notRoles: NOT_HEAD }), // BAR8 K-PEOPLE (14f): the settlement's stores are its head's or their keeper's
     },
     {
