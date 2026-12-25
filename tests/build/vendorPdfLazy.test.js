@@ -1909,8 +1909,12 @@ function proseLeafFingerprint(rel) {
     .map((m) => m[1])
     .filter((t) => safe.test(t));
   texts.sort((a, b) => (b.length - a.length) || (a < b ? -1 : 1));
-  return texts.length ? texts[0] : null;
+  // a sentence that only the leaf says (2026-12-25): one that a page's own code says too is found in that page's chunk, and tells nothing of the leaf
+  const others = proseLeafOthers ??= goodsSrcFiles().map((file) => [file, readFileSync(resolve(process.cwd(), file), 'utf-8')]);
+  return texts.find((t) => !others.some(([file, text]) => file !== rel && text.includes(t))) ?? null;
 }
+/** Every source file with its text, read once. @type {Array<[string, string]> | null} */
+let proseLeafOthers = null;
 
 describe('ARCH car 2 — the prose corpus is ABSENT from the first-paint module graph', () => {
   const srcFiles = goodsSrcFiles();

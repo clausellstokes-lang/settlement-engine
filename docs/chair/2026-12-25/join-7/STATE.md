@@ -2,8 +2,8 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-The whole copy with sample-words: 4c59e06211. With the words lanes: 94e40af359, then bc09b96a62 (hook green each time). chair-late ebd97cc014 and guide
-d894a2c292 stand on top of it.
+The whole copy with sample-words: 4c59e06211. With the words lanes: 94e40af359, then bc09b96a62 (hook green each time). On top of it stand chair-late 12aae5b55b,
+guide d894a2c292 and economics-true a0859fa4bf.
 
 ## The lanes that are in
 
@@ -29,8 +29,8 @@ d894a2c292 stand on top of it.
 | account | 2be9c2fbf7 | 32 files: the account's sections, the Guide, the Privacy page and its pins, the numbers of the migrations | account's presses and words with wide-forms' sizes and short fields; change 267's wave beside 268's; the Guide's rows keep their lasting ids, "Keep a copy" is gone |
 | wide-dossier | 46bf1e6360 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column. Its last head: "Actions" on a page that edits unfolds under the heading; the bookmark keeps its own line after a press too |
 | chair-cures | 8faf307069 | topPicture.js, draftActionsInTheBox, five Compendium tests | the wheel reads the page's place at each turn, and lets go when half of a flick is gone; its export rule in the bookmark tests |
-| chair-late | ebd97cc014 (three turns) | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account. Its last head: the paper ends with its last line beside a longer bookmark too, so the least height in siteWash.css is gone, as you said; and a short page of a settlement has as much painting under its paper as over it |
-| economics-true | e9df6d86eb | nothing | |
+| chair-late | 12aae5b55b (four turns) | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account. Its last head: the paper ends with its last line beside a longer bookmark too, so the least height in siteWash.css is gone, as you said; and a short page of a settlement has as much painting under its paper as over it |
+| economics-true | e9df6d86eb, then a0859fa4bf | nothing; tailDefeconBatch3Lines.test.js | . Second turn: the village its row takes now, with the new words of its line; and nothing begins to pass at a removal (below) |
 | import-cures | fc1510df45 | nothing | the site's search made anew with its sentences |
 | trait-choices | 50606ede07 | TownPersonPage.jsx, crisisCast.js | a line of Temperament or Flaw counts as written by its words, and what follows is told while it is written (what-changes); a refusal goes with the next letter |
 | conflict-people | edbf1beca9 | nothing (its own last merges had settled followsTold.js) | a conflict of a power its maker hid is told by nobody, as what-changes has it. The search guard's planted good stands now where an institution trades it (economics-true) |
@@ -95,8 +95,9 @@ d894a2c292 stand on top of it.
   Search, Support, sign-in, page not found, Create (visitor, member, after the day's town, the long form), Library, Account (Profile, Data and
   privacy, Support), a forged town, saved, its Overview, NPCs, Economics, Services and Power, "Add NPC" and "Change institutions". Nothing cut, nothing over
   another thing, no sideways scroll. The Gallery was looked at afterwards at the four sizes; a shared settlement, one that is gone
-  and a maker who is not there at 1440, 820 and 390. "Add NPC" and "Change institutions" at 820 were seen later, after chair-late's
-  third turn. NOT seen: those three Gallery pages at 2560, and a maker's page that has settlements (the browser test alone reads it).
+  and a maker who is not there at 1440, 820 and 390. Seen later, with the words
+  and chair-late's third turn: "Add NPC" and "Change institutions" at 820, and at 2560 and 820 a shared settlement, one that is gone, a maker's page with
+  settlements and one of nobody.
 
 ## After the words lanes
 
@@ -116,20 +117,32 @@ d894a2c292 stand on top of it.
   - editKit/readyTexts, the pressure line: no fault. That village is told no pressure line at all, its page prints none, and nothing is offered. Held by a test.
   - goodNamesPrinted (e) and voiceMechanics: a row each, with its reason.
   - tests/security/dossierSearchPages (3) and dossierSearchWords, "long night": wait for search-ideas' second end.
+- NOTHING BEGINS TO PASS AT A REMOVAL (the chair's ruling on economics-true's open point). The clause lies in src/domain/display/tradeListDisplay.js ::
+  madeOfGoodsBroughtIn, which passingTradeOf's readers ask: goods the maker took off the imports count there as if they still came. No birth can move by it: a birth
+  has no goods taken off. tests/domain/townEdit/importTakenOff.test.js, 24 of 24, with a case for Wine and for Fine metalwork and jewelry, on the maker's page and on the
+  players'. 1224 removals over 120 settlements (village to metropolis, half at a crossroads, some in a crisis): no new row on any list of goods or chains.
 - Not the join's, seen on the way: 20 of the 42 phrases by which src/domain/coherence/crisisBlindFindings.js knows a line that denies a crisis stand in no
   sentence of the site any more, on e604dbd5d4 already. That page law is blind there.
+
+- Proof of the tree with chair-late's third turn and the guide (1541c8b4d4): npm run build green; boot-smoke PASS; no ring among 810 chunks and 14277 edges;
+  typecheck 167 of 167, domain-strict 1113 of 1113, lint 0 errors; 91 test files of the two lanes, no red that is new. tests/build/vendorPdfLazy, red on that build, was
+  its gauge: the sentence it knew the economy's prose by is one that the page's own code says too, since the pass shortened the longer ones. It takes a
+  sentence now that only the leaf holds.
 
 ## What is next
 
 By the chair's word, as each is cleared: search-ideas ("SEARCH IDEAS END AGAIN:"; merged on trial beside this branch, its clashes are known), conflict-people's
-cures ("CONFLICT PEOPLE END AGAIN:"), import-cures' second turn, economics-true's second turn, power-says, sample-words' next part. After search-ideas:
-`npm run gen:site-search` once more, the names of its tables follow the wording pass, and the page /search is set in one column. Where import-cures' second turn
-meets economics-true: no chain whose own import was taken off is made here or passes (Fine metalwork and jewelry, Wine). Cure j stands open.
+cures ("CONFLICT PEOPLE END AGAIN:"), import-cures' second turn, power-says, sample-words' parts H and I. After search-ideas:
+`npm run gen:site-search` once more, the names of its tables follow the wording pass, and the page /search is set in one column. Cure j stands open.
 tests/domain/tailCrisisBatch7 (1) and tailCrisisBatch8 (1) name two towns that moved with the quarrels; they are aimed again in the last sweep, after
 conflict-people's cures, so they move once.
 
 ## What is red and why
 
+- 35 more of the recorded forgings move by economics-true's second turn (isEntrepot in 34, the income in 1): the chair renews every record once, at the very end.
+- tests/domain/rumors/rumourNames.test.js, "a rumour of two": the chair aims it anew in chair-late.
+- tests/domain/tailCrisisBatch7 (1), tailCrisisBatch8 (1): see "What is next".
+- tests/security/dossierSearchPages (3) and tests/domain/dossier/dossierSearchWords, "long night": wait for search-ideas' second end.
 - The recorded settlements that economics-true's one draw moves, red over the start commit already, the chair's to record at the very end:
   tests/fixtures/generator-golden-master.json, generator-golden-master-lit.json and dossier-prose-manifest-golden.json,
   tests/pdf/__snapshots__/goldenViewModel.test.js.snap, tests/generators/generationForkCensus.test.js, tests/property/espionageDormancyFence.test.js.
@@ -168,6 +181,11 @@ conflict-people's cures, so they move once.
    Settled by the chair: the first half of the second is gone; it reads "An export you take off is no longer sold."
 6. The trafficker's way with people (titleSecretsPresentations.js). words-registers: "Will not be seen talking to strangers." words-forge, later:
    "Will not be seen talking to anyone new." The later one stands.
+
+## Questions for the chair
+
+- "Grapes and must" taken off the imports is felt by nobody: the account of goods holds wine and not grapes, so the vintner is not short, and "Wine" goes on being
+  sold as made here. Precious metals taken off are felt (the metalworkers are short). For import-cures' second turn, or left.
 
 ## Sentences proposed to the chair
 
