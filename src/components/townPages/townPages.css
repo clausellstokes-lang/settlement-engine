@@ -79,11 +79,13 @@
 /* THE PLUS on the page it adds to: the kit's mark, at the head of the page */
 .ek-mark--add { color: var(--_ink-secondary); }
 
-/* ON A PHONE: one column, what a pick changes above the list */
+/* ON A NARROW PAGE (a small window, or a laptop zoomed to twice): one column, what a pick changes under the list */
 @container lkpage (max-width: 40rem) {
   .tp-page .ek-page__top { position: static; }
   .tp-body { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .tp-pick, .tp-body--names > .tp-pick { position: static; max-height: none; order: -1; scroll-margin-top: calc(var(--sf-header-h, 0px) + 4rem); }
+  .tp-pick, .tp-body--names > .tp-pick { position: static; max-height: none; scroll-margin-top: calc(var(--sf-header-h, 0px) + 4rem); }
+  /* the names found while one writes stay over the lines one writes in */
+  .tp-page:is([data-town-page='person'], [data-town-page='new-person'], [data-town-page='rumours']) .tp-pick { order: -1; }
   .tp-pick:empty { display: none; }
   .tp-facts > div { flex-direction: column; }
 }
@@ -159,6 +161,8 @@
 
 /* THE SETTLEMENT ITSELF AND ITS RESOURCES (the owner's orders 98, 99 and 126 of 2026-12-24): the number of people on the page's own line, its die beside
    it; the two states of a chosen resource under its name, in the middle of its column */
+/* the settlement's own name, a short answer, is as long as what it holds needs, its die beside it (THE LAW OF SPACE, styles/siteGrammar.css) */
+.tp-page[data-town-page='place'] .tp-namerow > .tp-line-edit:not(.tp-people) { max-width: 28.75rem; }
 .tp-page .tp-namerow > .tp-people { flex: 0 0 9rem; -webkit-appearance: textfield; appearance: textfield; font-variant-numeric: tabular-nums lining-nums; }
 .tp-people::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 .tp-page[data-town-page='resources'] .tp-names { align-items: start; }

@@ -41,9 +41,9 @@ import Button from '../primitives/Button.jsx';
 import AccountModelPreferenceField from './AccountModelPreferenceField.jsx';
 import { captureSavedSettlementsHydration } from '../../store/savedSettlementsHydration.js';
 import {
-  INK, BODY, SP, FS, swatch,
+  INK, BODY, SP, swatch,
 } from '../theme.js';
-import { GHOST_LINE } from './accountTheme.js';
+import { FS, GHOST_LINE } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 import AccountDeleteAccount from './AccountDeleteAccount.jsx';
 import AccountShareTakeDown from './AccountShareTakeDown.jsx';

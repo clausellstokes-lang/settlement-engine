@@ -16,11 +16,11 @@ import { useId } from 'react';
 import { SECURITY_QUESTIONS } from '../../data/securityQuestions.js';
 import { FS, SECOND, SP, sans } from '../theme.js';
 import { t } from '../../copy/index.js';
-import { LINE_FIELD } from '../account/accountTheme.js';
+import { LINE_FIELD, SHORT_FIELD } from '../account/accountTheme.js';
 
 // THE FOUR FIELDS ARE THE LINE TO WRITE ON (NEW WORDS 13, row 1005): these questions are set on the Account page alone, and
 // every field there has this one drawing. The sign-in's own boxes (authUI.jsx, sheetControls.jsx) are as they were.
-const FIELD = { ...LINE_FIELD, width: '100%' };
+const FIELD = { ...LINE_FIELD, ...SHORT_FIELD, width: '100%' };
 
 function Select({ value, onChange, ariaLabel, children }) {
   return (

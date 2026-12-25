@@ -25,8 +25,8 @@ import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
-  GOLD_TXT, INK, SECOND, BODY, RED, sans, FS, SP, swatch } from '../theme.js';
-import { BLOT_CLEAR, LINE_FIELD, PART_NAME } from './accountTheme.js';
+  GOLD_TXT, INK, SECOND, BODY, RED, sans, SP, swatch } from '../theme.js';
+import { BLOT_CLEAR, FS, LINE_FIELD, PART_NAME } from './accountTheme.js';
 
 const CATEGORIES = ['general', 'billing', 'bug', 'account', 'gallery', 'feature', 'other'];
 const PRIORITIES = ['low', 'normal', 'high', 'urgent'];
@@ -338,14 +338,14 @@ export default function AccountTickets({ operatorMessage = null }) {
             </div>
           )}
           <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: SP.sm }}>
-            <label htmlFor="ticket-category" style={{ flex: 1, fontSize: FS['14'], color: BODY, fontFamily: sans }}>
+            <label htmlFor="ticket-category" style={{ flex: 1, maxWidth: isMobile ? 'none' : '16rem', fontSize: FS['14'], color: BODY, fontFamily: sans }}>
               Category
               <select id="ticket-category" value={category} onChange={(e) => setCategory(e.target.value)}
                 style={{ ...inputStyle, marginTop: 2 }}>
                 {CATEGORIES_DRAWN.map((c) => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
               </select>
             </label>
-            <label htmlFor="ticket-priority" style={{ flex: 1, fontSize: FS['14'], color: BODY, fontFamily: sans }}>
+            <label htmlFor="ticket-priority" style={{ flex: 1, maxWidth: isMobile ? 'none' : '16rem', fontSize: FS['14'], color: BODY, fontFamily: sans }}>
               Priority
               <select id="ticket-priority" value={priority} onChange={(e) => setPriority(e.target.value)}
                 style={{ ...inputStyle, marginTop: 2 }}>

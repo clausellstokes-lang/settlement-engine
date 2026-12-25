@@ -12,8 +12,8 @@
  * Styling uses this tree's theme vocabulary — no new raw colors.
  */
 import { useEffect, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
-import { GOLD, INK, BODY, MUTED, SP, FS, swatch } from '../theme.js';
-import { BLOT_CLEAR } from './accountTheme.js';
+import { GOLD, INK, BODY, MUTED, SP, swatch } from '../theme.js';
+import { BLOT_CLEAR, FS } from './accountTheme.js';
 import { EMAIL_CATEGORIES, getMyEmailPreferences, setMyEmailPreference } from '../../lib/emailPreferences.js';
 import { authSessionIdentity, captureAuthSessionFence, isAuthSessionFenceCurrent } from '../../lib/authSessionFence.js';
 import { useStore } from '../../store/index.js';

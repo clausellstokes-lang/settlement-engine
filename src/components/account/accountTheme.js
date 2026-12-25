@@ -1,4 +1,4 @@
-import { INK, FS, SP, sans } from '../theme.js';
+import { INK, FS as SIZES, SP, sans } from '../theme.js';
 
 /**
  * accountTheme.js — the forms Account's sections share (the name of a part, the line to write on, where a press
@@ -14,6 +14,14 @@ import { INK, FS, SP, sans } from '../theme.js';
  * (the sanctioned pattern, matching SettlementDetail.jsx / tabConstants.js).
  */
 
+/**
+ * THE SIZES OF ACCOUNT'S WORDS: the theme's, but that the 14 px its lines are written in grow with the paper, as every page's running text
+ * does (THE LAW OF SPACE, styles/siteGrammar.css): 14 px to a small desk, 15 at 1440, 18 at 2560. Never under 14.
+ * @type {typeof SIZES}
+ */
+export const FS = { ...SIZES, 14: /** @type {any} */ ('max(14px, calc(0.875 * var(--sg-text, 16px)))') };
+/** A SHORT ANSWER'S FIELD (a name, a password, a code) is as wide as what it holds needs, never the whole paper: 460 px (layout.form). */
+export const SHORT_FIELD = Object.freeze({ maxWidth: '28.75rem' });
 /** Translucent gold surface tint (pills, referral chip background). */
 export const TINT_GOLD = 'rgba(201,162,76,0.12)';
 /** THE NAME OF A PART inside a section, one form everywhere (NEW WORDS 13, row 1002): that of "Password". */

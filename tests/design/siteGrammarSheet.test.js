@@ -16,8 +16,8 @@
  *   - no `!important`;
  *   - no text under 14 px in the desk rules nor under 12 px in the phone rules (the floors, §934.24
  *     and the roadmap's item 5);
- *   - the one paper is as wide as the wash says, and no line of text in it is capped (THE LAW OF SPACE; the owner, 2026-12-25; it was
- *     three widths: 1040, 666 and a line of 552);
+ *   - there is ONE sheet, as wide as the page's paper (`--frame-max`, siteWash.css), its text grows with it, and no line of text, no
+ *     field and no filter is capped (THE LAW OF SPACE; the owner, 2026-12-25; it was three widths: 1040, 666 and a line of 552);
  *   - the render-blocking stylesheet of a build never carries the grammar or the wash (they reach the
  *     browser with the first page that imports them, never with the landing's first paint).
  *
@@ -79,9 +79,18 @@ export function colourLiterals(prop, value) {
   return out;
 }
 
-/** A font size in px, from px or rem (16 px root); null for any other unit or a keyword. */
+/**
+ * A font size in px, from px or rem (16 px root); null for any other unit or a keyword. A size that grows with the paper (2026-12-25: a share of
+ * `--sg-text`, or the larger of that and a floor) is read at its LEAST, `--sg-text`'s own floor of 16 px.
+ */
 export function pxOf(value) {
-  const m = /^(-?[\d.]+)(px|rem)$/.exec(value.trim());
+  const v = value.trim();
+  if (v === 'var(--sg-text)' || v === '1em') return 16; // `1em`: its parent's own size, the running text's
+  const share = /^calc\(([\d.]+) \* var\(--sg-text\)\)$/.exec(v);
+  if (share) return +share[1] * 16;
+  const larger = /^max\(([\d.]+px), (.+)\)$/.exec(v);
+  if (larger) { const grown = pxOf(larger[2]); return grown === null ? null : Math.max(parseFloat(larger[1]), grown); }
+  const m = /^(-?[\d.]+)(px|rem)$/.exec(v);
   if (!m) return null;
   return m[2] === 'rem' ? +m[1] * 16 : +m[1];
 }
@@ -142,7 +151,8 @@ describe('the checker binds (control strings)', () => {
     expect(breaches('@media (max-width: 600px){.sg p{font-size:12px}}', '.sg')).toEqual([]);
     expect(breaches('@media (max-width: 600px){.sg p{font-size:11px}}', '.sg')).toEqual(['text under 12 px: .sg p 11px']);
   });
-  it('reads a size that grows with the paper at its smallest', () => {
+  it('reads a size that grows with the paper at its least, and names one that could fall under the floor', () => {
+    expect(['var(--sg-text)', 'calc(0.875 * var(--sg-text))', 'max(15px, calc(0.9 * var(--sg-text)))', '1em', '2em', 'calc(2vw)'].map(pxOf)).toEqual([16, 14, 15, 16, null, null]);
     expect(breaches('.sg p{font-size:calc(0.9 * var(--sg-text))}', '.sg')).toEqual([]);
     expect(breaches('.sg p{font-size:calc(0.8 * var(--sg-text))}', '.sg')).toEqual(['text under 14 px: .sg p calc(0.8 * var(--sg-text))']);
     expect(breaches('.sg p{font-size:0.9em}', '.sg')).toEqual(['font-size that cannot be read: 0.9em']);
@@ -166,7 +176,7 @@ describe('src/styles/siteGrammar.css: the grammar under one root class, at the h
 
   // RE-AIMED to the owner's order of 2026-12-25 (one wider paper, every line its whole length): it held three widths, a working sheet of
   // 1040 px, a reading sheet of 666 and a line of 552.
-  it('one sheet as wide as the paper, its text growing with it, and no line of text capped', () => {
+  it('one sheet as wide as the paper, its text growing with it from 16 px; no text, no field and no filter is capped or set in columns', () => {
     const css = readFileSync(GRAMMAR, 'utf8');
     for (const gone of ['--sg-sheet-work', '--sg-sheet-read', '--sg-read']) expect(css, gone).not.toContain(`${gone}:`);
     expect(rootVar(css, '--sg-text')).toBe('clamp(1rem, 0.741rem + 0.357vw, 1.3125rem)');
@@ -174,9 +184,12 @@ describe('src/styles/siteGrammar.css: the grammar under one root class, at the h
     const maxOf = (sel) => rules.filter((r) => r.selectors.includes(sel) && !isPhone(r))
       .flatMap((r) => r.decls).filter((d) => d.prop === 'max-width').map((d) => d.value);
     expect(maxOf('.sg .sg-sheet')).toEqual(['var(--frame-max)']);
-    // what is still capped is a field or the filters, each a control at the size it is used at
-    const capped = rules.filter((r) => r.decls.some((d) => d.prop === 'max-width' && d.value !== 'none')).flatMap((r) => r.selectors);
-    expect(capped.sort()).toEqual(['.sg .sg-field', '.sg .sg-filters', '.sg .sg-sheet']);
+    const capped = rules.filter((r) => !r.selectors.includes('.sg .sg-sheet')).flatMap((r) => r.decls
+      .filter((d) => d.prop === 'max-width' && !['none', '100%'].includes(d.value)).map((d) => `${r.selectors[0]} ${d.value}`));
+    expect(capped).toEqual([]);
+    const text = rules.filter((r) => r.selectors.some((s) => /\.sg-(prose|head|deck|notice|roll|fields|table)\b|\bh[1-3]\b/.test(s)));
+    expect(text.length, 'the rules of the text were read').toBeGreaterThan(20);
+    expect(text.filter((r) => r.decls.some((d) => /^(max-width|columns|column-count)$/.test(d.prop))).map((r) => r.selectors.join(', '))).toEqual([]);
   });
 
   it('device 1, the sheet, has no paper and no hairline of its own (the wash is the paper)', () => {

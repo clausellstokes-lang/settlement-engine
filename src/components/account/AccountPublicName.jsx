@@ -10,8 +10,8 @@ import Button from '../primitives/Button.jsx';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import { changePublicName, readOwnPublicName } from '../../lib/publicName.js';
-import { INK, SP, FS, serif_, swatch } from '../theme.js';
-import { LINE_FIELD, PART_NAME } from './accountTheme.js';
+import { INK, SP, serif_, swatch } from '../theme.js';
+import { FS, LINE_FIELD, PART_NAME, SHORT_FIELD } from './accountTheme.js';
 
 export default function AccountPublicName() {
   const userId = useStore((s) => s.auth?.user?.id || null);
@@ -46,7 +46,7 @@ export default function AccountPublicName() {
   return (
     <div style={{ display: 'grid', gap: SP.xs, marginTop: SP.xs }}>
       <span style={PART_NAME}>{t('account.publicName')}</span>
-      <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.sm }}>
         {editing ? (
           <>
             <input
@@ -57,7 +57,7 @@ export default function AccountPublicName() {
               onChange={(e) => setTyped(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && save()}
               style={{
-                ...LINE_FIELD, flex: '1 1 0', width: 0, minWidth: 0,
+                ...LINE_FIELD, ...SHORT_FIELD, flex: '1 1 7rem', width: 0, minWidth: 0,
                 fontSize: FS.lg, fontFamily: serif_, fontWeight: 600,
               }}
               // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline name editor when it opens, as the display name's does

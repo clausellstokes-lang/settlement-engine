@@ -317,7 +317,7 @@ export default function AuthPanel({
                 border: 'none',
                 borderBottom: mode === id ? `2px solid ${GOLD}` : '2px solid transparent',
                 cursor: 'pointer',
-                fontSize: FS.sm, fontWeight: mode === id ? 700 : 500,
+                fontSize: FS['14'], fontWeight: mode === id ? 700 : 500,
                 // THE TABS' INK (the chair's word of 12:29 UTC on 2026-12-19): the current tab's letters in the tokens' active
                 // gold (gold-700), the other tab's in the samples' ink; the rule under the current tab stays the gold.
                 color: mode === id ? GOLD_DEEP : swatch['#6B5340'], fontFamily: sans,

@@ -1,5 +1,5 @@
 import { useId } from 'react'; import { usedTool } from '../../lib/usage.js';
-import { GOLD, INK, BODY, SP, FS, swatch } from '../theme.js';
+import { GOLD, INK, BODY, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import useIsMobile from '../../hooks/useIsMobile.js';

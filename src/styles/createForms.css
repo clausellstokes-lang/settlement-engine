@@ -17,8 +17,9 @@
 /* TRUE COLUMNS (the owner, 2026-12-21: "all of the choosable options should be aligned as though they were in the same
    column and centered"): every list of choices on the form stands in the same columns of one width, each choice centred on
    its own, so the first of every group stands on one line down the page, and so on. A choice wider than its column stays
-   centred on it. */
-.sg .cr-chips { display: grid; grid-template-columns: repeat(auto-fill, 10.5rem); justify-items: center; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+   centred on it. The columns share the paper's whole width, and are never more than the five they always were at a desk: a wider paper
+   makes them wider, not more (THE LAW OF SPACE, siteGrammar.css). */
+.sg .cr-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(10.5rem, (100% - 4 * var(--space-2)) / 5 - 0.5px), 1fr)); justify-items: center; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; list-style: none; }
 
 /* The two-voice line under the one gold action. */
 .sg .cr-body { display: flex; flex-direction: column; gap: var(--space-7); margin: 0 0 var(--space-7); }
@@ -40,8 +41,7 @@
 
 /* THE FIELDS (SITE-PAGE CREATE D, 2026-12-08), from the sample's extra.css B and C.
    B. THE FIELD GRID: two columns at a desk, one on a phone; a wide field (the name, a note, an unfolded choice) spans both. */
-.sg .cr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); max-width: 58.875rem; }
-.sg .cr-grid .sg-field { max-width: none; }
+.sg .cr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); }
 .sg .cr-wide { grid-column: 1 / -1; }
 @media (max-width: 600px) { .sg .cr-grid { grid-template-columns: 1fr; } }
 /* The field's label row holds the "?" mark (drawn as Create draws it); the row keeps the mark's height. */
@@ -58,7 +58,9 @@
 }
 .sg .sg-field input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
 /* the name's line with the die at its right end (townPages/DieMark.jsx), the die's outline meeting the line's end (dieMark.css) */
-.sg .cr-name { position: relative; }
+/* A SHORT ANSWER'S LINE IS AS LONG AS WHAT IT HOLDS: a name, a number, a choice from a list (siteGrammar.css, device 8); its words run on */
+.sg .cr-name { position: relative; max-width: 28.75rem; }
+.sg .sg-field input[type="number"] { max-width: 9rem; }
 .sg .cr-name input[type="text"] { padding-right: 2.75rem; }
 .sg .cr-name > .ek-mark--die { position: absolute; right: calc(-0.75rem - 1.25rem * 2.5 / 24); top: 0; }
 .sg .cr-fixed { margin: 0 0 var(--space-4); font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong); }
@@ -66,7 +68,7 @@
 /* ADVANCED AT A DESK (SITE-PAGE CREATE G, 2026-12-09), from the sample's extra.css E.
    E. ONE HUE FOR THE FIVE SLIDERS: the ink of the instruments, in place of five accents (decision 7). While Random
    rolls (`data-muted`) the tracks alone are dimmed; the words stay at full ink. */
-.sg .cr-sliders { max-width: 44rem; margin: var(--space-2) 0 0; }
+.sg .cr-sliders { margin: var(--space-2) 0 0; }
 .sg .cr-sliders > .sg-label { margin: 0 0 var(--space-2); }
 .sg .cr-sliders > .sg-help-line { margin: 0 0 var(--space-3); }
 .sg .cr-slider { display: grid; grid-template-columns: 7rem 1fr 8rem; align-items: center; gap: var(--space-4); min-height: 32px; }
@@ -121,10 +123,9 @@
 .sg .cr-line-tools > .sg-help-line { margin: 0; }
 .sg .cr-clear { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .sg .cr-clear > .sg-help-line { margin: 0; }
-.sg .cr-folds { max-width: 58.875rem; }
 /* THE ONE SEARCH (SITE-PAGE CREATE M, commit 2b): the strip's own field (a line, 14 px, `.cr-strip-search` below) on the
    section's line, above the three folds and as wide as they are. */
-.sg .cr-search { max-width: 58.875rem; margin: 0 0 var(--space-4); }
+.sg .cr-search { margin: 0 0 var(--space-4); }
 /* THE FIELD HELD IN VIEW (SITE-PAGE CREATE N, commit 3): while the section's folds run on below it, the field holds
    at the header's bottom on the paper's own colour, above the rows that pass under it (z 1; the header's layers, the
    floating buttons and the hang stand higher); it is the section's child, so it leaves with the section. At rest it
@@ -169,7 +170,7 @@
 .sg .cr-goods-list { max-height: 360px; overflow-y: auto; border-top: 1px solid var(--oc-ink-hairline); }
 .sg .cr-goods-none { padding: var(--space-3) 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-style: italic; color: var(--oc-ink-secondary); }
 .sg .cr-good { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--oc-ink-hairline);
-  cursor: pointer; user-select: none; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
+  cursor: pointer; user-select: none; font-family: 'Nunito', system-ui, sans-serif; font-size: max(14px, calc(0.875 * var(--sg-text))); color: var(--oc-ink-body); }
 .sg .cr-good-main { flex: 1; min-width: 0; }
 .sg .cr-good-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 .sg .cr-good-name { font-weight: 600; color: var(--oc-ink-strong); }
@@ -199,7 +200,7 @@
 .sg .cr-h2-hint { display: flex; align-items: baseline; gap: var(--space-3); }
 .sg .cr-h2-note { margin-left: auto; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; color: var(--oc-ink-secondary); }
 .sg .sg-field > .sg-help-line { display: block; }
-.sg .cr-place-outcome { margin: var(--space-5) 0 0; max-width: 51.25rem; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); }
+.sg .cr-place-outcome { margin: var(--space-5) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); }
 .sg .cr-place-outcome strong { color: var(--oc-ink-strong); }
 .sg .cr-closeout { margin: 0; }
 .sg .cr-closeout-focal { font-family: 'Lora', Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--oc-ink-deepest); }

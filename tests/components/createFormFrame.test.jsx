@@ -232,6 +232,8 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
     test(`advanced, desk, ${tier}: the panel is the sheet's four sections; every fold opened, no card, band, corner, shadow or text under 14 px`, () => {
       M.mobile = false;
       seatTier(tier);
+      // Set to the new truth (8305b15db3, 2026-12-24: the Library's "New campaign" is hidden): the section is drawn for a member who HAS a campaign.
+      if (tier === 'premium') useStore.setState({ campaigns: [{ id: 'c1', name: 'The Marches' }] });
       const { container } = render(<GenerateWizard isMobile={false} />);
       const parts = partsOf(container);
       expect(parts.length, 'four parts').toBe(4);
@@ -555,6 +557,9 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         expect(window.location.pathname, 'its act: the Pricing page').toBe('/pricing');
         return;
       }
+      // Set to the new truth (8305b15db3, 2026-12-24): while "New campaign" is hidden, a member with no campaign has nothing to choose and sees nothing
+      expect(part().children.length, 'a member with no campaign sees nothing while "New campaign" is hidden').toBe(0);
+      act(() => { useStore.setState({ campaigns: [{ id: 'c1', name: 'The Marches' }] }); });
       const section = card();
       expect(section.matches('.sg-sheet section.cr-section'), 'Place in Region is a section of the sheet').toBe(true);
       expect(section.parentElement, 'the panel\'s fourth part holds it alone').toBe(part());
@@ -569,11 +574,12 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         return [sel.id, field.querySelector(':scope > .sg-field-label')?.textContent];
       });
       expect(fields(section)).toEqual([['place-campaign', 'Campaign']]);
-      expect(section.querySelector('.sg-field > .sg-help-line')?.textContent).toBe('No campaigns yet. Create one in the Library.');
+      expect([...section.querySelectorAll('option')].map((o) => o.textContent)).toEqual(['None', 'The Marches']);
+      expect(section.querySelector('.sg-field > .sg-help-line'), 'a campaign to choose: no line says there is none').toBeNull();
       expect(section.querySelector('button'), 'no button: "Forge a settlement" is the one gold action').toBeNull();
       drawsNothing(part(), 'Place in Region');
       // a campaign chosen: the outcome line is drawn, on the paper
-      act(() => { useStore.setState({ campaigns: [{ id: 'c1', name: 'The Marches' }] }); useStore.getState().updateConfig({ targetCampaignId: 'c1' }); });
+      act(() => { useStore.getState().updateConfig({ targetCampaignId: 'c1' }); });
       expect(card().querySelector('.cr-place-outcome')?.textContent).toBe('Once saved, this settlement joins The Marches.');
       drawsNothing(part(), 'Place in Region, a campaign chosen');
       // the pages opened: the patron's field joins the grid, drawn the same way

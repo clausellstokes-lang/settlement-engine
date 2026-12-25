@@ -10,9 +10,9 @@
  */
 import { AI_MODEL_OPTIONS, getAiCostForModel } from '../../config/pricing.js';
 import Button from '../primitives/Button.jsx';
-import { BODY, SP, FS, swatch } from '../theme.js';
+import { BODY, SP, swatch } from '../theme.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
-import { LINE_FIELD, PART_NAME } from './accountTheme.js';
+import { FS, LINE_FIELD, PART_NAME } from './accountTheme.js';
 
 export default function AccountModelPreferenceField({
   modelPreference, setModelPreference,
@@ -27,7 +27,7 @@ export default function AccountModelPreferenceField({
           id="account-model-preference"
           value={modelPreference}
           onChange={e => setModelPreference(e.target.value)}
-          style={LINE_FIELD}
+          style={{ ...LINE_FIELD, alignSelf: 'flex-start', maxWidth: '100%' }}
         >
           {AI_MODEL_OPTIONS.map(option => (
             <option key={option.key} value={option.key}>{`${option.label}: ${getAiCostForModel('narrative', option.key)} credits a narration`}</option>
