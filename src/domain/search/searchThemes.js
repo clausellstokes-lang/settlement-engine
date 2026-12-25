@@ -17,5 +17,9 @@ import { THEMES as home } from './themes/home.js';
 import { THEMES as land } from './themes/land.js';
 import { THEMES as power } from './themes/power.js';
 import { THEMES as wonder } from './themes/wonder.js';
+import { THEMES as scenes } from './themes/scenes.js';
+import { THEMES as scenes2 } from './themes/scenes2.js';
 
-export const SEARCH_THEMES = Object.freeze([...crime, ...home, ...land, ...power, ...wonder]);
+/** @typedef {{ said: ReadonlyArray<string>, to: ReadonlyArray<string>, words: ReadonlyArray<string> }} Theme */
+/** @type {ReadonlyArray<Theme>} */
+export const SEARCH_THEMES = Object.freeze([...crime, ...home, ...land, ...power, ...wonder, ...scenes, ...scenes2]);

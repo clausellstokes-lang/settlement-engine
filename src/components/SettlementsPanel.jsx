@@ -26,6 +26,7 @@ import useLinesLeave from '../hooks/useLinesLeave.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { useLibraryLiveWorld } from '../hooks/useLibraryLiveWorld.js';
 import { RELATED_WORD } from '../copy/searchPage.js';
+import { useSearchIdeas } from '../hooks/useSearchIdeas.js';
 import LibraryToolbar, { applyLibraryFilters as _applyLibraryFilters } from './library/LibraryToolbar.jsx';
 import SettlementDetail from './SettlementDetail';
 import useSampleFork from '../hooks/useSampleFork.js';
@@ -569,9 +570,11 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     }, filterContext);
   }, [saves, fewSaves, libraryQuery, librarySort, libraryFilters, filterContext]);
   // The few that only belong to what is typed (SEARCH IDEAS): under the others, whatever folder they are in.
+  const searchIdeas = useSearchIdeas(!!libraryQuery.trim());
   const relatedSaves = useMemo(() => (fewSaves || !libraryQuery.trim() ? [] : _applyLibraryFilters(saves, {
     query: libraryQuery, sort: librarySort, filters: libraryFilters, related: true,
-  }, filterContext)), [saves, fewSaves, libraryQuery, librarySort, libraryFilters, filterContext]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `searchIdeas`: asked anew once the table of themes is there
+  }, filterContext)), [searchIdeas, saves, fewSaves, libraryQuery, librarySort, libraryFilters, filterContext]);
   // Row 787: every settlement here is saved, so Status is drawn only when a listed one is canon or destroyed.
   const showStatus = useMemo(() => shelfSaves.some(s => canonPhaseOf(s) === 'canon' || s.settlement?.status === 'destroyed'), [shelfSaves]);
 

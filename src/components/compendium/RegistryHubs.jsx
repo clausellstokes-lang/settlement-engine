@@ -13,13 +13,14 @@
 import { useState, useMemo } from 'react';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
-import { SectionIndex, RollRow, NamedList, classAnchor, searchHolder } from './CompendiumRoll.jsx';
+import { SectionIndex, RelatedRows, RollRow, NamedList, classAnchor } from './CompendiumRoll.jsx';
+import { sectionSearch } from './compendiumSearchList.js';
+import { useSearchIdeas } from '../../hooks/useSearchIdeas.js';
 import Button from '../primitives/Button.jsx';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
-import { searchLetters } from '../../lib/searchLetters.js';
 
 const KLASS_MEANING = {
   canon: 'changes your canon',
@@ -53,15 +54,8 @@ function ShowKeysToggle({ on, onChange }) {
 // two lines as notes; the count line as the lead; the class buttons, the legend and the keys' toggle kept; an index of
 // its classes (each class word with its count, which the count line's tally carried); each class (canon, macro,
 // mechanical) a head and a roll of its operations, each row at its address (`op-<key>`) folding its description, its
-// keys when shown, and whether it can be undone. The words as the page printed them. UNDER A SEARCH the rows shown are
-// the rows the page showed before its rebuild: an operation when the text its card printed (its label, its class, its
-// key when shown, its description, its scope and receipt when shown, then "reversible" or "one-way", joined as the
-// browser joined them) holds the typed string, as the panel's in-place filter kept or hid each card.
-const opPrinted = (o, keys) => [
-  o.label, o.klass, keys ? o.opType : '', o.description,
-  keys ? `scope: ${o.targetScope}` : '', keys ? (o.receiptRef ? `receipt: ${o.receiptRef}` : 'no receipt') : '',
-  o.undoToken ? 'Can be undone' : 'Cannot be undone',
-].join('');
+// keys when shown, and whether it can be undone. The words as the page printed them. UNDER A SEARCH the operations it finds, the best first
+// (compendiumSearchList.js :: sectionSearch).
 export function OperationsHub({ search = '' }) {
   // WHILE A DOOR IS SHUT ITS OPERATIONS DO NOT PRINT (N-122 point 5 (b)): the rows, the count and the class counts
   // read the operations that print; they come back with the door (lib/underDevelopmentOperations.js).
@@ -73,13 +67,15 @@ export function OperationsHub({ search = '' }) {
   const [klass, setKlass] = useState('all');
   const [showKeys, setShowKeys] = useState(false);
   const filters = ['all', 'canon', 'macro', 'mechanical'];
-  const q = searchLetters(search).trim();
+  const ideas = useSearchIdeas(!!search);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `ideas`: asked anew once the table of themes is there
+  const find = useMemo(() => sectionSearch('operations', search), [search, ideas]);
   const shown = useMemo(
-    () => ops.entries.filter((o) => (klass === 'all' || o.klass === klass) && (!q || searchLetters(opPrinted(o, showKeys)).includes(q))),
-    [ops.entries, klass, q, showKeys],
+    () => find.rows(ops.entries.filter((o) => klass === 'all' || o.klass === klass), (o) => `op-${slug(o.opType)}`),
+    [ops.entries, klass, find],
   );
-  const classes = Object.keys(ops.byKlass).map((k) => ({ word: k, id: classAnchor(k), rows: orderByName(shown.filter((o) => o.klass === k), (o) => o.label) })).filter((k) => k.rows.length);
-  const open = !!q;
+  const classes = Object.keys(ops.byKlass).map((k) => ({ word: k, id: classAnchor(k), rows: find.on ? shown.filter((o) => o.klass === k) : orderByName(shown.filter((o) => o.klass === k), (o) => o.label) })).filter((k) => k.rows.length);
+  const open = find.on;
   return <>
     <div id="operations" className="cx-anchor" />
     <div className="sg-prose cx-note">
@@ -118,7 +114,7 @@ export function OperationsHub({ search = '' }) {
     </div>
     <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
     {classes.map((k) => (
-      <section key={k.id}>
+      <section key={k.id} data-filter-keep="">
         <h2 id={k.id}>{klassWord(k.word)}</h2>
         <ul className="cx-roll">
           {k.rows.map((o) => (
@@ -131,6 +127,7 @@ export function OperationsHub({ search = '' }) {
             </RollRow>))}
         </ul>
       </section>))}
+    <RelatedRows entries={find.related} />
   </>;
 }
 
@@ -139,10 +136,8 @@ export function OperationsHub({ search = '' }) {
 // lead as a note (its Realm mark kept) and the keys' toggle; an index of its classes; each class (the
 // pressures, the endgame systems, the presets, birth and death, NPC goals) a head (its anchor kept), its
 // paragraph and a roll, each row folding its own words and its key when the keys are shown. The words as the page
-// printed them. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild: a system, a
-// preset, a remnant and a goal each by the text its card or row printed (joined as the browser joined it, the key in it
-// when shown); the pressures all or none, by the text of their block (its card and every pressure), as the panel's
-// in-place filter kept or hid that block whole.
+// printed them. UNDER A SEARCH the rows it finds, the best first, and a class's head where a row shows or the head is found
+// (compendiumSearchList.js :: sectionSearch).
 const PRESSURE_HEAD = 'Pressures';
 const PRESSURE_BODY = 'The strains that push a settlement to act, each with its own causes.';
 const SYSTEMS_HEAD = 'Systems';
@@ -157,35 +152,38 @@ const presetLines = (p) => [`How eventful the realm is: ${p.intensityLabel}`, `W
 const presetLabel = (k) => (CD.presets.find((p) => p.id === k) || {}).label || k;
 export function SystemsHub({ search = '' }) {
   const { pressures, systems, presets } = CD;
-  const holds = searchHolder(search);
-  const open = !!search;
+  const find = sectionSearch('living', search, [
+    { id: 'head-pressures', name: PRESSURE_HEAD, text: PRESSURE_BODY }, { id: 'head-systems', name: SYSTEMS_HEAD }, { id: 'head-presets', name: PRESETS_HEAD },
+    { id: 'head-lifecycle', name: LIFECYCLE_HEAD, text: CD.lifecycle.satellites }, { id: 'head-goals', name: GOALS_HEAD, text: CD.npcGoals.note },
+  ]);
+  const open = find.on;
   // Every list A to Z by the name printed (LISTS 123 to 125).
-  const pressBlock = `${PRESSURE_HEAD}${PRESSURE_BODY}${pressures.entries.map((p) => `${p.label}${p.description}`).join('')}`;
-  const press = holds(pressBlock) ? orderByName(pressures.entries, (p) => p.label) : [];
-  const sys = orderByName(systems, (x) => x.label).filter((x) => holds(`${x.label}${x.blurb}${litLine(x)}`));
-  const showSystems = sys.length > 0 || holds(SYSTEMS_HEAD);
-  const pres = orderByName(presets, (p) => p.label).filter((p) => holds(`${presetName(p)}${p.summary}${presetLines(p).join('')}`));
-  const showPresets = pres.length > 0 || holds(PRESETS_HEAD);
-  const remnants = orderByName(CD.lifecycle.remnants, (r) => r.label).filter((r) => holds(`${r.label}${r.reading}`));
-  const showLifecycle = remnants.length > 0 || holds(`${LIFECYCLE_HEAD}${CD.lifecycle.satellites}`);
-  const goals = orderByName(CD.npcGoals.entries, (g) => g.label).filter((g) => holds(`${g.label}. ${g.reading}`));
-  const showGoals = goals.length > 0 || holds(`${GOALS_HEAD}${CD.npcGoals.note}`);
+  const press = find.rows(orderByName(pressures.entries, (p) => p.label), (p) => `pressure-${slug(p.id)}`);
+  const showPressures = press.length > 0 || find.has('head-pressures');
+  const sys = find.rows(orderByName(systems, (x) => x.label), (x) => `system-${slug(x.id)}`);
+  const showSystems = sys.length > 0 || find.has('head-systems');
+  const pres = find.rows(orderByName(presets, (p) => p.label), (p) => `preset-${slug(p.id)}`);
+  const showPresets = pres.length > 0 || find.has('head-presets');
+  const remnants = find.rows(orderByName(CD.lifecycle.remnants, (r) => r.label), (r) => `remnant-${slug(r.label)}`);
+  const showLifecycle = remnants.length > 0 || find.has('head-lifecycle');
+  const goals = find.rows(orderByName(CD.npcGoals.entries, (g) => g.label), (g) => `goal-${slug(g.id)}`);
+  const showGoals = goals.length > 0 || find.has('head-goals');
   const presetKeys = new Set(presets.map((p) => p.id));
   const presetIdByLabel = new Map(presets.map((p) => [p.label, p.id]));
   const presetAddress = (name) => { const k = presetIdByLabel.get(name) || name; return presetKeys.has(k) ? `preset-${slug(k)}` : null; };
   // The parts A to Z by heading, one list for the index and the page (LISTS 122).
   const parts = orderByName([
-    ...(press.length > 0 ? [{ id: 'pressures', word: PRESSURE_HEAD, count: press.length, body: (
-      <section key="pressures">
+    ...(showPressures ? [{ id: 'pressures', word: PRESSURE_HEAD, count: press.length, body: (
+      <section key="pressures" data-filter-keep="">
         <h2 id="pressures">{PRESSURE_HEAD}</h2>
         <p>{PRESSURE_BODY}</p>
-        <ul className="cx-roll">
+        {press.length > 0 && <ul className="cx-roll">
           {press.map((p) => (
             <RollRow key={p.id} name={p.label} open={open}><p>{p.description}</p></RollRow>))}
-        </ul>
+        </ul>}
       </section>) }] : []),
     ...(showSystems ? [{ id: 'systems', word: SYSTEMS_HEAD, count: sys.length, body: (
-      <section key="systems">
+      <section key="systems" data-filter-keep="">
         <h2 id="systems">{SYSTEMS_HEAD}</h2>
         {sys.length > 0 && (
           <ul className="cx-roll">
@@ -198,7 +196,7 @@ export function SystemsHub({ search = '' }) {
           </ul>)}
       </section>) }] : []),
     ...(showPresets ? [{ id: 'presets', word: PRESETS_HEAD, count: pres.length, body: (
-      <section key="presets">
+      <section key="presets" data-filter-keep="">
         <h2 id="presets">{PRESETS_HEAD}</h2>
         {pres.length > 0 && (
           <ul className="cx-roll">
@@ -211,7 +209,7 @@ export function SystemsHub({ search = '' }) {
           </ul>)}
       </section>) }] : []),
     ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: remnants.length, body: (
-      <section key="lifecycle">
+      <section key="lifecycle" data-filter-keep="">
         <h2 id="lifecycle">{LIFECYCLE_HEAD}</h2>
         <p>{CD.lifecycle.satellites}</p>
         {remnants.length > 0 && (
@@ -220,7 +218,7 @@ export function SystemsHub({ search = '' }) {
           </ul>)}
       </section>) }] : []),
     ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: goals.length, body: (
-      <section key="npc-goals">
+      <section key="npc-goals" data-filter-keep="">
         <h2 id="npc-goals">{GOALS_HEAD}</h2>
         <p>{CD.npcGoals.note}</p>
         {goals.length > 0 && (
@@ -238,5 +236,6 @@ export function SystemsHub({ search = '' }) {
     </div>
     <SectionIndex items={parts.map(({ id, word, count }) => ({ id, word, count }))} />
     {parts.map((k) => k.body)}
+    <RelatedRows entries={find.related} />
   </>;
 }

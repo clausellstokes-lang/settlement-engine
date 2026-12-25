@@ -12,6 +12,7 @@ import { classifyService } from '../generators/services/serviceClassifier.js';
 // so a toggle keyed by that menu never reached the generator.
 import { resolveServiceCatalogKey } from '../generators/services/institutionServices.js';
 import { serviceLabel } from '../domain/display/servicesDisplay.js';
+import { useSearchIdeas } from '../hooks/useSearchIdeas.js';
 import { useFoldState } from './generate/foldState.js';
 import { RELATED_WORD, bestFirst, menusFound, servicesFound } from './generate/searchWords.js';
 // A house's head on the sheet (SITE-PAGE CREATE P, unit 3): the shared group head (SITE-PAGE CREATE U, (e3), moved out
@@ -127,6 +128,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   const [expanded, setExpanded] = useFoldState('expanded', {});
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
+  const ideas = useSearchIdeas(!!search); // SEARCH IDEAS: asked anew once the table of themes is there
   const [filterMode, setFilterMode] = useFoldState('filterMode', 'all');
   // SITE-PAGE CREATE O, commit 4: while a text stands every house drawn holds a match and stands open, unless a person's
   // hand (a press, Expand All, Collapse All) shut it while the text stands; those choices live here, apart from
@@ -141,7 +143,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   // once, shut; the text OPENS them a render later, by React's deferred value (an empty text when the panel mounts),
   // and only a house the settled text also matches: a text the field no longer holds opens nothing.
   const settled = useDeferredValue(search, '');
-  const openedBy = useMemo(() => new Set(settled ? [servicesMatching, servicesRelated].flatMap((of) => Object.keys(of(instServiceMap, settled))) : []), [instServiceMap, settled]);
+  const openedBy = useMemo(() => new Set(settled ? [servicesMatching, servicesRelated].flatMap((of) => Object.keys(of(instServiceMap, settled))) : []), [instServiceMap, settled, ideas]);
 
   const toggleKey = (instName, svcName) => `${instName}_service_${svcName}`;
 

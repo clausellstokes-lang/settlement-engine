@@ -112,3 +112,6 @@
   .sg .gx-find > .gx-phonefilters > summary { display: flex; width: max-content; margin-left: auto; }
   .sg .gx-find > .gx-phonefilters[open] > summary { margin-bottom: calc(var(--space-6) + var(--space-5)); }
 }
+
+/* the quiet word over what only belongs to the words typed */
+.sg .gx-related { margin: var(--space-6) 0 var(--space-3); }

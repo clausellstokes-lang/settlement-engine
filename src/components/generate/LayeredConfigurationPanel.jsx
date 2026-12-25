@@ -46,6 +46,7 @@ import { StripSearch } from '../ControlsStrip.jsx';
 import CharacterPresetCard from './CharacterPresetCard.jsx';
 import { FoldState, heldSetter } from './foldState.js';
 import { RELATED_WORD, searchText } from './searchWords.js';
+import { useSearchIdeas } from '../../hooks/useSearchIdeas.js';
 import ResetConstraintsButton from './ResetConstraintsButton.jsx';
 import PlaceInRegionCard from './PlaceInRegionCard.jsx';
 import Disclosure from '../primitives/Disclosure.jsx';
@@ -136,6 +137,7 @@ function ConstraintFolds() {
   // SITE-PAGE CREATE R, cures (f) and (j): the field keeps what was typed; the folds, their counts and the panels read it
   // as the search reads it, its words joined by one space (no spaces at its ends; a text of spaces is no text).
   const query = searchText(typed);
+  useSearchIdeas(!!query); // the folds are drawn anew once the table of themes is there
   const [restOpen, setRestOpen] = useState({});
   const [queryOpen, setQueryOpen] = useState({});
   // Each fold's panel's insides (cure (a)), by fold id; in memory only.

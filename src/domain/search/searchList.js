@@ -19,9 +19,9 @@
  *
  * @enforced-by tests/domain/search/searchList.test.js
  */
-import { MATCH, STEP, foldSearchText, foldedOf, matchScore, namedWords, readingsOf, singularOf, stemsOf, wordsOfQuery } from '../dossier/dossierSearchMatch.js';
+import { MATCH, STEP, foldSearchText, foldedOf, matchScore, namedWords, ownWordScore, readingsOf, singularOf, stemsOf, wordsOfQuery } from '../dossier/dossierSearchMatch.js';
 import { heldBack, knownWords, listWordsFor, searchQueryTwins, unitOf as tableUnit, unitScore } from './searchTable.js';
-import { ideasFor, ideaWords } from './searchIdeas.js';
+import { ideasFor, ideaWords, themesVersion } from './searchIdeas.js';
 import { nearestWords, vocabularyOf } from './searchSlips.js';
 
 /** How many related things stand in one group. */
@@ -46,9 +46,11 @@ const PLACE = new Set('town towns village villages city cities settlement settle
  * @property {string[]} names    what it is called: as printed first, then as stored and as it was called before
  * @property {string[]} [kinds]  what it is, whole: its kind, its size, its crisis
  * @property {string[]} [text]   what is said of it
+ * @property {string[]} [holds]  what it holds, whole, that a theme may name: a power of a settlement
  * @property {string[]} [near]   what belongs to it and is not said of it: a good for the house that makes it
  * @property {ReadonlyArray<{ words: ReadonlyArray<string>, at: number }>} [led]  the site's own words that lead to it, `at` its place in their row
  * @property {string} [type]     'institution', 'service', 'good' where the held rows may name it
+ * @property {boolean} [scale]  a level of a scale ("Stable"), found by its very word
  * @property {boolean} [held]    found by its own name alone
  * @property {string} [key]      an address the themes may name it by
  * @property {any} [raw]         what the caller asked for
@@ -62,7 +64,11 @@ const plainKey = (/** @type {string} */ s) => foldSearchText(s).replace(/'/g, ''
 
 /** @type {ReturnType<typeof vocabularyOf> | null} the words of the table and of the themes, read once for every list */
 let shared = null;
-const sharedWords = () => (shared ??= vocabularyOf([...knownWords(), ...ideaWords()]));
+let sharedAt = -1;
+function sharedWords() {
+  if (!shared || sharedAt !== themesVersion()) { sharedAt = themesVersion(); shared = vocabularyOf([...knownWords(), ...ideaWords()]); }
+  return shared;
+}
 
 /** @param {ReadonlyArray<ListThing>} given @returns {SearchList} */
 export function makeSearchList(given) {
@@ -71,14 +77,17 @@ export function makeSearchList(given) {
   const byName = new Map();
   const words = new Set();
   for (const t of things) {
-    for (const n of new Set([...t.names, ...(t.kinds || []), ...(t.key ? [t.key] : [])].map(plainKey))) {
+    for (const n of new Set([...t.names, ...(t.kinds || []), ...(t.holds || []), ...(t.key ? [t.key] : [])].map(plainKey))) {
       if (byName.has(n)) /** @type {ListThing[]} */ (byName.get(n)).push(t); else byName.set(n, [t]);
     }
     const f = foldedOf(/** @type {any} */ (t));
     for (const w of `${f.label} ${f.text}`.split(/[^a-z0-9]+/)) if (w.length > 1) words.add(w);
     for (const p of t.led || []) for (const w of p.words) words.add(w);
   }
-  return { things, byName, vocabulary: vocabularyOf(words, sharedWords()) };
+  /** @type {ReturnType<typeof vocabularyOf> | null} */
+  let vocabulary = null;
+  let at = -1;
+  return { things, byName, get vocabulary() { if (!vocabulary || at !== themesVersion()) { at = themesVersion(); vocabulary = vocabularyOf(words, sharedWords()); } return vocabulary; } };
 }
 
 /** The words asked, folded, with every sign but the apostrophe read as a space. @param {unknown} query @returns {string[]} */
@@ -86,7 +95,11 @@ export const wordsAsked = (query) => wordsOfQuery(foldSearchText(query).replace(
 /** Whether enough is typed for an answer: from the second letter on. @param {unknown} query */
 export const isListAsked = (query) => wordsAsked(query).join('').replace(/'/g, '').length >= 2;
 
-/** Whether a word is one that exists, or the beginning of one. @param {SearchList} list @param {string} w */
+/** Whether a word only names a settlement's size or says "place". @param {string} w */
+export const isPlaceWord = (w) => PLACE.has(w);
+/** The words as they were meant, by the words every list shares alone. @param {string[]} typed @returns {string[]} */
+export const wordsMeant = (typed) => typed.map((w) => (isKnown({ vocabulary: sharedWords() }, w) ? w : nearestWords(w.replace(/'/g, ''), sharedWords())[0] || w));
+/** Whether a word is one that exists, or the beginning of one. @param {{ vocabulary: SearchList['vocabulary'] }} list @param {string} w */
 function isKnown(list, w) {
   const v = list.vocabulary;
   const bare = w.replace(/'s?$/, '').replace(/'/g, '');
@@ -133,8 +146,9 @@ function ledScore(thing, asked, whole, open) {
   for (const p of thing.led || []) {
     const n = p.words.length;
     const all = p.words.every((w) => whole.includes(w));
-    if (all && (n === whole.length || n === asked.length)) best = Math.max(best, LED.PHRASE - p.at * 5);
-    else if (all && n > 1) best = Math.max(best, LED.WITHIN + n * 20 - p.at * 5);
+    // the very phrase, or all of the question that says what is looked for
+    if (all && (n >= whole.length || (asked.every((w) => p.words.includes(w)) && !asked.every((w) => FILLER.has(w) || PLACE.has(w))))) best = Math.max(best, LED.PHRASE - p.at * 5);
+    else if (all && p.words.some((w) => asked.includes(w)) && n > 1) best = Math.max(best, LED.WITHIN + n * 20 - p.at * 5);
     else if (open && whole.length <= n && whole.slice(0, -1).every((w, i) => p.words[i] === w)) {
       const last = whole[whole.length - 1];
       if (last.length >= 3 && p.words[whole.length - 1].startsWith(last)) best = Math.max(best, LED.TYPED - p.at * 5);
@@ -177,6 +191,10 @@ function askOnce(list, words, cut, keep, relate) {
   const q = words.join(' ');
   const reading = readingsOf(q);
   const telling = tellingWords(words);
+  // Where the one word that told anything is lost, the small ones left say nothing.
+  if (cut && telling.every((w) => FILLER.has(w) || PLACE.has(w))) return;
+  // A question that says much more than the words it is looked for by is not answered by a text that only holds them.
+  const mention = namedWords(words).length - telling.length < 2;
   const one = (/** @type {string} */ w) => singularOf(w.replace(/'s?$/, '').replace(/'/g, ''));
   const whole = namedWords(words).map(one);
   /** @type {Map<ListThing, number>} what each thing is lent by everything that belongs to the question, between 0 and 1 */
@@ -185,12 +203,23 @@ function askOnce(list, words, cut, keep, relate) {
   let thing = false; // whether a thing was found by its name, its kind or another word for it
   const found = (/** @type {ListThing} */ t, /** @type {number} */ score) => {
     if (score <= MATCH.NONE) return;
+    if (score < CALLED && !mention) { lend(t, 0.3); return; }
     if (score >= MATCH.NAME) thing = true;
     keep(t, score);
   };
-  const scoreOf = (/** @type {ListThing} */ t, /** @type {ReturnType<typeof unitOf>} */ unit) => {
-    if (!t.held && !heldBack(/** @type {any} */ (t))) return unitScore(/** @type {any} */ (t), unit);
-    return Math.max(...unit.typed.map((x) => matchScore({ type: t.type, names: t.names, text: [] }, x)));
+  const last = words[words.length - 1];
+  /** How well a thing answers a word or a phrase; `begun`: whether its last word may still be being typed. */
+  const scoreOf = (/** @type {ListThing} */ t, /** @type {ReturnType<typeof unitOf>} */ unit, begun = true) => {
+    if (t.held || heldBack(/** @type {any} */ (t))) return Math.max(...unit.typed.map((x) => matchScore({ type: t.type, names: t.names, text: [] }, x)));
+    const score = unitScore(/** @type {any} */ (t), unit);
+    if (t.scale && score === STEP.NUMBER) return MATCH.TEXT; // "stables" asks for no settlement that is stable
+    if (score !== STEP.PART && score !== STEP.OFFICE_PART && score !== STEP.TEXT_PART) return score;
+    // THE BEGINNING OF A WORD answers a word still being typed. One that is a word already ("cut", "pub") is no beginning of "cutter" or
+    // "public" inside a question, nor, of three letters, alone; else such a beginning stands after everything the word itself finds.
+    const word = unit.typed[0].slice(unit.typed[0].lastIndexOf(' ') + 1);
+    if (!list.vocabulary.whole.has(word)) return begun ? score : MATCH.NONE;
+    const own = ownWordScore(/** @type {any} */ (t), unit.own);
+    return own || (begun && words.length === 1 && word.length > 3 ? (score === STEP.TEXT_PART ? MATCH.NONE : STEP.TEXT_PART) : MATCH.NONE);
   };
   for (const t of list.things) if (t.led && !t.held) found(t, ledScore(t, telling.map(one), whole, !cut));
   // Two sizes asked of together ("village or town") are each an answer.
@@ -205,12 +234,12 @@ function askOnce(list, words, cut, keep, relate) {
   /** @type {number[][] | null} */
   let grid = null;
   if (!thing && units.length > 1) {
-    grid = list.things.map((t) => units.map((u) => scoreOf(t, u)));
+    grid = list.things.map((t) => units.map((u, j) => scoreOf(t, u, telling[j] === last)));
     list.things.forEach((t, i) => {
       const row = /** @type {number[][]} */ (grid)[i];
       const least = Math.min(...row);
       if (least >= CALLED) { found(t, Math.min(STEP.OWN, least)); return; }
-      if (least > MATCH.NONE && (row.some((x) => x >= CALLED) || oneSentence(t, units))) { keep(t, Math.min(MATCH.TEXT, least)); return; }
+      if (least > MATCH.NONE && (row.some((x) => x >= CALLED) || oneSentence(t, units))) { found(t, Math.min(MATCH.TEXT, least)); return; }
     });
   }
   // WHAT BELONGS TO IT: the themes the words name, then what stands near the thing that is named.
@@ -229,7 +258,7 @@ function askOnce(list, words, cut, keep, relate) {
     });
   }
   // "A random village": the place itself, where nothing else is called by the words.
-  if (!thing) for (const w of words) if (PLACE.has(w) && !telling.includes(w)) { const unit = unitOf(w); for (const t of list.things) if (scoreOf(t, unit) >= STEP.NUMBER) lend(t, 0.35); }
+  if (!thing) for (const w of words) if (PLACE.has(w) && !telling.includes(w)) for (const t of list.byName.get(one(w)) || []) if (!t.held) lend(t, 0.35);
   for (const [t, worth] of lent) relate(t, RELATED * worth);
 }
 /** From here on a thing is called by the word: by its name, its kind or another word for it, not by a mention. */

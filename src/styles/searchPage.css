@@ -28,3 +28,6 @@
   .sg .sp-roll--two { grid-template-columns: minmax(0, 1fr); }
   .sg a.sp-place:not(.sg-btn), .sg a.sp-place:not(.sg-btn):visited { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
 }
+
+/* the quiet word over what only belongs to the words typed */
+.sg .sp-related { margin: var(--space-4) 0 var(--space-2); }

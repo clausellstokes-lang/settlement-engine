@@ -6,21 +6,30 @@
 // The look is `src/styles/compendiumPage.css` (rule C); no element here carries a style of its own.
 import { Fragment } from 'react';
 import { classAnchor } from '../../domain/compendium/sectionLists.js';
-import { foldNameMarks } from '../../domain/display/nameMarks.js';
-import { searchLetters } from '../../lib/searchLetters.js';
 import { entryAt } from '../../domain/compendium/searchIndex.js';
+import { RELATED_WORD } from '../../copy/searchPage.js';
 //
-// SEARCH: the panel's in-place filter (CompendiumPanel.jsx, `data-compendium-filter-root`) keeps or hides
-// each child of the page whole. A class is a `section` (its h2 and its roll: two children), so a search
-// for a class's own word keeps the whole class, as today's cards each printing their class did; a row is
-// a `data-filter-entry`, shown whole or hidden whole.
+// SEARCH: each section keeps its own rows by the one list search (compendiumSearchList.js :: sectionSearch), the best first, and marks what it
+// has kept with `data-filter-keep`; the panel (CompendiumPanel.jsx) then hides the notes that no longer speak of what is asked. A row is a
+// `data-filter-entry`.
 
 export { classAnchor };
 
-/** Whether a text holds the typed words: case folded, a marked letter by its plain one, either apostrophe read as one (row 1243). No words: every text. @param {unknown} search */
-export function searchHolder(search) {
-  const q = foldNameMarks(searchLetters(search)).trim();
-  return (text) => !q || foldNameMarks(searchLetters(text)).includes(q);
+/**
+ * What only BELONGS to the words typed in "Search this section" (SEARCH IDEAS, 2026-12-25): at most five entries of the page, last, under the
+ * site's one quiet word for them, each with its text as a row of the page has it.
+ * @param {{ entries: ReadonlyArray<{ id: string, term: string, text: string }> }} p
+ */
+export function RelatedRows({ entries }) {
+  if (!entries.length) return null;
+  return (
+    <section data-filter-keep="" data-related="">
+      <p className="sg-label cx-related">{RELATED_WORD}</p>
+      <ul className="cx-roll">
+        {entries.map((e) => <RollRow key={e.id} name={e.term}>{e.text || null}</RollRow>)}
+      </ul>
+    </section>
+  );
 }
 
 /**

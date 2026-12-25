@@ -166,3 +166,7 @@
 @media (max-width: 600px) {
   .sg .sg-fields.cx-side > div { grid-template-columns: 1fr; row-gap: var(--space-1); }
 }
+
+/* the quiet word over what only belongs to the words typed: in the drop list and on a section's page */
+.sg .cx-related { margin: var(--space-5) 0 var(--space-2); }
+.sg .cx-drop .cx-related { margin: 0; padding: var(--space-3) var(--space-3) var(--space-1); border-top: 1px solid var(--oc-ink-hairline); }

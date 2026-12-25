@@ -14,6 +14,7 @@ import { searchLetters } from '../../lib/searchLetters.js';
 
 import { foldNameMarks } from '../../domain/display/nameMarks.js'; // a curled mark and a straight one are one (row 336)
 import { askSearchList, makeSearchList, relatedShown } from '../../domain/search/searchList.js';
+import { themesVersion } from '../../domain/search/searchIdeas.js';
 import { goodThing, institutionThing } from '../../domain/search/searchThings.js';
 import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { houseNamePrinted, linePrinted, serviceNamePrinted } from './formNames.js';
@@ -47,13 +48,14 @@ export function rowsFound(kind, things, text) {
     held = { list: makeSearchList(things), asked: new Map() };
     lists.set(of, held);
   }
-  const had = held.asked.get(text);
+  const at = `${themesVersion()}|${text}`; // asked anew once the table of themes is there
+  const had = held.asked.get(at);
   if (had) return had;
   const { direct, related } = askSearchList(held.list, text);
   const placed = (hits) => new Map(hits.map((h, i) => [h.thing.key, i]));
   const found = { matches: placed(direct), related: placed(relatedShown(related)) };
   if (held.asked.size > 40) held.asked.clear();
-  held.asked.set(text, found);
+  held.asked.set(at, found);
   return found;
 }
 

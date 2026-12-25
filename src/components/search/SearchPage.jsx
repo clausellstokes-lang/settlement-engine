@@ -4,7 +4,8 @@
  * are looking for some things (minus what's specifically in a dossier)"). Linked from the footer of every page.
  *
  * The field stands at the top in the Compendium search's own look and label form (styles/compendiumPage.css), ready to type in.
- * From the second letter on, what answers stands under it, group by group (lib/siteSearch/siteIndex.js). Before that the page lists
+ * From the second letter on, what answers stands under it, group by group, the group of the best answer first (lib/siteSearch/siteIndex.js);
+ * what only belongs to the words stands after the rest of its group under "Related". Before that the page lists
  * the site's pages, each with one short line.
  *
  * WHAT IS TYPED STAYS HERE: no request holds it and nothing counts it. It is kept in the address after the # (lib/searchHash.js), so
@@ -22,9 +23,10 @@ import '../../styles/siteWash.css';
 import '../../styles/wash/wash-terms.css';
 import '../../styles/compendiumPage.css';
 import '../../styles/searchPage.css';
-import { SEARCH_PAGE as W, fill } from '../../copy/searchPage.js';
+import { RELATED_WORD, SEARCH_PAGE as W, fill } from '../../copy/searchPage.js';
 import { useEnsureSavedSettlementsLoaded } from '../../hooks/useOwnerScopedSaves.js';
 import { navigatePath } from '../../hooks/useRoute.js';
+import { useSearchIdeas } from '../../hooks/useSearchIdeas.js';
 import { viewToPath } from '../../lib/routes.js';
 import { hashOfWords, wordsInHash } from '../../lib/searchHash.js';
 import { accountParts, isAsked, makeSite, searchSite, sitePages } from '../../lib/siteSearch/siteIndex.js';
@@ -110,9 +112,11 @@ export default function SearchPage() {
   const results = useRef(/** @type {HTMLDivElement | null} */ (null));
   const held = useRef(query); // the words the address held when this page last read or wrote it
 
-  const groups = useMemo(() => searchSite(site, query), [site, query]);
+  const ideas = useSearchIdeas(true);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `ideas`: asked anew once the table of themes is there
+  const groups = useMemo(() => searchSite(site, query), [site, query, ideas]);
   const asked = isAsked(query);
-  const count = groups.reduce((n, g) => n + g.hits.length, 0);
+  const count = groups.reduce((n, g) => n + g.hits.length + g.related.length, 0);
   const words = query.trim();
 
   const type = (next) => { setQuery(next); setOpened([]); };
@@ -159,7 +163,7 @@ export default function SearchPage() {
     }
     const inField = e.target === field.current;
     if (inField && e.key === 'Enter') {
-      const first = groups[0]?.hits[0];
+      const first = groups[0]?.hits[0] || groups[0]?.related[0];
       if (first) { e.preventDefault(); open(first.place.href); }
       return;
     }
@@ -216,16 +220,25 @@ export default function SearchPage() {
             return (
               <section key={g.id} className="sp-group" aria-labelledby={`sp-${g.id}`}>
                 <h2 id={`sp-${g.id}`}>{W.groups[g.id]}</h2>
-                <ul className="sp-roll">
+                {g.hits.length > 0 && <ul className="sp-roll">
                   {(whole ? g.hits : g.hits.slice(0, g.first)).map((h) => (
                     <Place key={h.place.href} place={h.place} line={h.line} asked={h.asked} onOpen={open} />
                   ))}
-                </ul>
+                </ul>}
                 {!whole && (
                   <Button variant="ghost" size="sm" className="sp-all" style={{ paddingLeft: 0 }} aria-label={`${fill(W.showAll, { count: g.hits.length })}: ${W.groups[g.id]}`}
                     onClick={() => setOpened((was) => [...was, g.id])}>
                     {fill(W.showAll, { count: g.hits.length })}
                   </Button>
+                )}
+                {/* what only belongs to the words: after the rest of its group, under one quiet word */}
+                {g.related.length > 0 && (
+                  <>
+                    <p id={`sp-${g.id}-related`} className="sg-label sp-related">{RELATED_WORD}</p>
+                    <ul className="sp-roll" aria-labelledby={`sp-${g.id}-related`}>
+                      {g.related.map((h) => <Place key={h.place.href} place={h.place} line={h.line} asked={h.asked} onOpen={open} />)}
+                    </ul>
+                  </>
                 )}
               </section>
             );

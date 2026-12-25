@@ -91,7 +91,7 @@ export function searchQueryTwins(q) {
   return out;
 }
 
-/** @typedef {{ typed: string[], own: import('./dossierSearchMatch.js').OwnWords, asked: boolean }} Unit  one phrase or word of a query, as it is matched */
+/** @typedef {{ typed: string[], own: import('../dossier/dossierSearchMatch.js').OwnWords, asked: boolean }} Unit  one phrase or word of a query, as it is matched */
 /**
  * One phrase of a query: itself in both spellings, and the own words of the rows it names.
  * @param {string} phrase  folded @param {string[]} [more]  folded strings it also stands for here

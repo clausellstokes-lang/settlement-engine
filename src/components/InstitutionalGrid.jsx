@@ -367,6 +367,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   const catalogGetter = isManualTier ? getFullCatalogWithTierMeta : getInstitutionalCatalog;
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
+  const ideas = useSearchIdeas(!!search); // SEARCH IDEAS: every answer below is asked anew once the table of themes is there
   // SITE-PAGE CREATE Q, cure (a): the filter and the bulk collapse are held by the fold, so they outlive a shut fold.
   const [filterMode, setFilterMode] = useFoldState('filterMode', 'all'); // all | forced | excluded
   const [allCollapsed, setAllCollapsed] = useFoldState('allCollapsed', false);
@@ -387,10 +388,10 @@ export default function InstitutionalGrid({ query = '' } = {}) {
     // over-invalidating (any config field changing busts the cache) but
     // correct. Future: extract just the magic-relevant fields if this
     // becomes a perf concern.
-  }, [catalog, search, filterMode, toggles, tier, config]);
+  }, [catalog, search, filterMode, toggles, tier, config, ideas]);
   // SEARCH IDEAS (2026-12-25): the rows that only belong to the text, and the order a search found its rows in.
-  const relatedCatalog = useMemo(() => institutionsRelated(filterCatalogForMagic(catalog || {}, config), search, filterMode, toggles, tier), [catalog, search, filterMode, toggles, tier, config]);
-  const places = useMemo(() => (search ? housesFound(filterCatalogForMagic(catalog || {}, config), search) : null), [catalog, search, config]);
+  const relatedCatalog = useMemo(() => institutionsRelated(filterCatalogForMagic(catalog || {}, config), search, filterMode, toggles, tier), [catalog, search, filterMode, toggles, tier, config, ideas]);
+  const places = useMemo(() => (search ? housesFound(filterCatalogForMagic(catalog || {}, config), search) : null), [catalog, search, config, ideas]);
   // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the houses the
   // grid shows (`filteredCatalog`, a shut category counting as shown; a required house skipped by the action as today);
   // at rest on the whole tier's catalog, as before.
@@ -417,7 +418,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   const settled = useDeferredValue(search, '');
   const openedBy = useMemo(() => new Set(settled
     ? [institutionsMatching, institutionsRelated].flatMap((of) => Object.keys(of(filterCatalogForMagic(catalog || {}, config), settled, filterMode, toggles, tier)))
-    : []), [catalog, config, settled, filterMode, toggles, tier]);
+    : []), [catalog, config, settled, filterMode, toggles, tier, ideas]);
 
   const { forced: forcedTotal, excluded: excludedTotal } = useMemo(() => standingCounts(toggles, tier), [toggles, tier]);
 
@@ -538,21 +539,23 @@ function institutionsOf(magicFiltered, found, filterMode, toggles, tier) {
 // How many institutions the grid shows for a text and its filter (the fold's count while the section's search stands;
 // SITE-PAGE CREATE Q, cure (c): of what the fold then shows, the grid's filter with the text; "All" when none is given).
 export function useInstitutionsMatchCount(query, filterMode = 'all') {
+  const ideas = useSearchIdeas(!!query);
   const tier = useStore(selectTierForGrid);
   const catalog = useStore(selectCurrentCatalog);
   const toggles = useStore(s => s.institutionToggles);
   const config = useStore(s => s.config);
   return useMemo(() => Object.values(institutionsMatching(filterCatalogForMagic(catalog || {}, config), query, filterMode, toggles, tier))
-    .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier]);
+    .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier, ideas]);
 }
 // Whether the fold holds a related row for a text (its line and its opening while no row matches).
 export function useInstitutionsRelatedCount(query, filterMode = 'all') {
+  const ideas = useSearchIdeas(!!query);
   const tier = useStore(selectTierForGrid);
   const catalog = useStore(selectCurrentCatalog);
   const toggles = useStore(s => s.institutionToggles);
   const config = useStore(s => s.config);
   return useMemo(() => Object.values(institutionsRelated(filterCatalogForMagic(catalog || {}, config), query, filterMode, toggles, tier))
-    .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier]);
+    .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier, ideas]);
 }
 import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
 import { standingChoice, standingCounts, forcesElsewhere } from './generate/institutionStanding.js'; // second pass, row 323: at the foot so no line above moves (proseNumerics' exact identity)
@@ -568,3 +571,4 @@ function rowsInOrder(entries, places) {
   const related = bestFirst(az.filter(([n]) => !places.matches.has(n)), places.related, ([n]) => n);
   return [...matches, ...related.map(([n, def], i) => [n, def, i === 0])];
 }
+import { useSearchIdeas } from '../hooks/useSearchIdeas.js';

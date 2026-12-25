@@ -3,16 +3,29 @@
  * The table of common words says what is ANOTHER WORD for a thing; the table of themes (searchThemes.js) says what belongs to what people
  * think in: a heist, a hard winter, a trial. What is found this way alone is only ever RELATED (searchList.js).
  *
- * Pure. Read by the searches' lazy chunks alone, never by first paint.
+ * THE TABLE IS LARGE AND COMES LATE: `loadThemes` fetches it once, when a field is first entered or typed in (hooks/useSearchIdeas.js). Until
+ * then a search answers by names, other words and texts, and the related things follow in the moment the table is there (`themesVersion`).
+ *
+ * Pure but for the one held table. Read by the searches' lazy chunks alone, never by first paint.
  *
  * @enforced-by tests/domain/search/searchIdeas.test.js
  */
+import { detLn } from '../../kernel/detMath.js';
 import { foldSearchText, singularOf } from '../dossier/dossierSearchMatch.js';
-import { SEARCH_THEMES } from './searchThemes.js';
 
-/** @typedef {{ words: string[], row: number }} Said */
-/** @type {Map<string, Said[]> | null} each first word of what is said to the phrases that begin with it */
-let saidBy = null;
+/** @type {ReadonlyArray<import('./searchThemes.js').Theme>} */
+let SEARCH_THEMES = [];
+let version = 0;
+/** @type {Promise<number> | null} */
+let coming = null;
+/** 0 while the table has not come; what is kept of an answer is asked anew when it moves. */
+export const themesVersion = () => version;
+/** Fetches the table of themes once; a fetch that failed may be tried again. @returns {Promise<number>} */
+export function loadThemes() {
+  coming ??= import('./searchThemes.js').then((m) => { SEARCH_THEMES = m.SEARCH_THEMES; made = null; version = 1; return version; }, () => { coming = null; return version; });
+  return coming;
+}
+
 /** A word as the themes compare it: in the singular, and a verb by what all its forms begin with ("mourn", "mourning"; "hide", "hiding"). @param {string} w @returns {string} */
 export function rootOf(w) {
   const s = singularOf(w);
@@ -21,44 +34,79 @@ export function rootOf(w) {
   return base.length > 4 ? base.replace(/e$/, '') : base;
 }
 
+/** @typedef {{ words: string[], row: number, weight: number, less?: number }} Said one phrase of a row, by its roots, and what they weigh together */
+/** @typedef {{ by: Map<string, Said[]>, weigh: (w: string) => number }} Table */
+/** @type {Table | null} each root to the phrases that hold it */
+let made = null;
+
 function table() {
-  if (saidBy) return saidBy;
-  saidBy = new Map();
+  if (made) return made;
+  /** @type {Map<string, Said[]>} */
+  const by = new Map();
+  /** @type {Map<string, Set<number>>} */
+  const rowsOf = new Map();
+  /** @type {Said[]} */
+  const all = [];
   SEARCH_THEMES.forEach((r, row) => {
     for (const s of r.said) {
-      const words = foldSearchText(s).split(' ').map(rootOf);
-      const at = /** @type {Map<string, Said[]>} */ (saidBy);
-      if (at.has(words[0])) /** @type {Said[]} */ (at.get(words[0])).push({ words, row }); else at.set(words[0], [{ words, row }]);
+      const said = { words: [...new Set(foldSearchText(s).split(' ').map(rootOf))], row, weight: 0 };
+      all.push(said);
+      for (const w of said.words) {
+        if (by.has(w)) /** @type {Said[]} */ (by.get(w)).push(said); else by.set(w, [said]);
+        if (rowsOf.has(w)) /** @type {Set<number>} */ (rowsOf.get(w)).add(row); else rowsOf.set(w, new Set([row]));
+      }
     }
   });
-  return saidBy;
+  // The words people write where the idea lives say it too, but less than what is said for it.
+  SEARCH_THEMES.forEach((r, row) => {
+    for (const w of new Set(r.words.map((x) => rootOf(foldSearchText(x))))) {
+      const said = { words: [w], row, weight: 0, less: 0.55 };
+      if (by.has(w)) /** @type {Said[]} */ (by.get(w)).push(said); else by.set(w, [said]);
+      all.push(said);
+    }
+  });
+  // A word that stands in few rows tells much, one that stands in many tells little; one that stands in none, as much as the rarest.
+  const weigh = (/** @type {string} */ w) => detLn(1 + SEARCH_THEMES.length / (rowsOf.get(w)?.size || 1));
+  for (const s of all) s.weight = s.words.reduce((n, w) => n + weigh(w), 0);
+  made = { by, weigh };
+  return made;
 }
 /** Every word the themes are asked by. @returns {string[]} */
 export const ideaWords = () => [...new Set(SEARCH_THEMES.flatMap((r) => r.said).flatMap((s) => foldSearchText(s).split(' ')))].filter((w) => w.length > 1);
 
-/** What one row lends of its worth: all of it where it is the whole question, less where it is a part of one. */
-const WHOLE = 1;
-const PHRASE = 0.85;
-const WORD = 0.6;
+/** Under this a row shares too little with the question to belong to it. */
+const LEAST = 0.3;
+/** How many rows a question asks at the most. */
+const ROWS = 14;
 
 /**
- * The rows a question names, each with what it is worth.
+ * The rows a question names, the closest first, each with what it is worth between 0 and 1: how much of what the question and the row's
+ * phrase say is said by both. The very phrase is worth 1.
  * @param {string[]} words every word of the question, in the singular @param {string[]} telling those that say what is looked for
- * @returns {Map<number, number>}
+ * @returns {[number, number][]}
  */
 function rowsFor(words, telling) {
+  const { by, weigh } = table();
   const have = new Set(words.map(rootOf));
-  const tells = new Set(telling.map(rootOf));
+  const tells = [...new Set(telling.map(rootOf))];
+  const asked = tells.reduce((n, w) => n + weigh(w), 0);
+  if (!asked) return [];
   /** @type {Map<number, number>} */
   const rows = new Map();
-  for (const w of have) for (const s of table().get(w) || []) {
-    if (!s.words.every((x) => have.has(x))) continue;
-    const n = s.words.length;
-    if (n === 1 && !tells.has(w)) continue;
-    const worth = n >= telling.length ? WHOLE : n > 1 ? PHRASE : WORD * Math.max(0.5, 1.5 / telling.length);
-    if (worth > (rows.get(s.row) || 0)) rows.set(s.row, worth);
+  const seen = new Set();
+  for (const w of tells) for (const s of by.get(w) || []) {
+    if (seen.has(s)) continue;
+    seen.add(s);
+    let both = 0;
+    let told = 0;
+    for (const x of s.words) if (have.has(x)) { const n = weigh(x); both += n; if (tells.includes(x)) told += n; }
+    // the small words a phrase holds count for it where the question has them too, and never against the question
+    const worth = ((told + both) / (asked + s.weight)) * (s.less || 1);
+    if (worth < LEAST) continue;
+    const had = rows.get(s.row) || 0;
+    rows.set(s.row, Math.max(had, worth) + 0.1 * Math.min(had, worth));
   }
-  return rows;
+  return [...rows].map(([row, n]) => /** @type {[number, number]} */ ([row, Math.min(1, n)])).sort((a, b) => b[1] - a[1]).slice(0, ROWS);
 }
 
 /**
@@ -71,7 +119,7 @@ export function ideasFor(words, telling) {
   const out = new Map();
   for (const [row, worth] of rowsFor(words, telling)) {
     SEARCH_THEMES[row].to.forEach((name, i) => {
-      const lent = worth * 0.8 * (1 - Math.min(i, 16) * 0.035);
+      const lent = worth * worth * 0.85 * (1 - Math.min(i, 14) * 0.045);
       out.set(name, 1 - (1 - (out.get(name) || 0)) * (1 - lent));
     });
   }
@@ -83,6 +131,8 @@ export function ideasFor(words, telling) {
  * @param {string[]} words @param {string[]} telling @returns {string[]}
  */
 export function wordsOfIdeas(words, telling) {
-  return [...rowsFor(words, telling)].sort((a, b) => b[1] - a[1]).flatMap(([row]) => SEARCH_THEMES[row].words)
-    .filter((w, i, all) => all.indexOf(w) === i);
+  /** @type {Map<string, number>} */
+  const out = new Map();
+  for (const [row, worth] of rowsFor(words, telling)) SEARCH_THEMES[row].words.forEach((w, i) => out.set(w, (out.get(w) || 0) + worth * worth * (1 - i * 0.05)));
+  return [...out].sort((a, b) => b[1] - a[1]).map(([w]) => w);
 }

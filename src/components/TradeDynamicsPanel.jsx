@@ -4,6 +4,7 @@ import { useStore } from '../store/index.js';
 import { selectTierForGrid } from '../store/selectors.js';
 import {GOODS_MODIFIERS_BY_TIER} from '../data/tradeGoodsData';
 import {TIER_ORDER} from '../generators/helpers';
+import { useSearchIdeas } from '../hooks/useSearchIdeas.js';
 import { useFoldState } from './generate/foldState.js';
 import { RELATED_WORD, bestFirst, goodsFound } from './generate/searchWords.js';
 import { allowsGeneratedContent, resolveGenerationContentProfile } from '../domain/generationContentProfile.js';
@@ -182,6 +183,7 @@ function GoodsPanel({ query = '' } = {}) {
   const [showExport, setShowExport] = useFoldState('showExport', false);
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
+  const ideas = useSearchIdeas(!!search); // SEARCH IDEAS: asked anew once the table of themes is there
   const [filterMode, setFilterMode] = useFoldState('filterMode', 'all');
 
   const goods = useGoodsOffered(tier);
@@ -233,7 +235,7 @@ function GoodsPanel({ query = '' } = {}) {
   if (searching !== !!search) { setSearching(!!search); setHandOpen({}); }
   const settled = useDeferredValue(search, '');
   const openedBy = useMemo(() => !!settled && [goodsMatching, goodsRelated].some((of) => goodsShown(goods, settled, filterMode, goodsToggles, tier, of).length > 0),
-    [goods, settled, filterMode, goodsToggles, tier]);
+    [goods, settled, filterMode, goodsToggles, tier, ideas]);
   // SITE-PAGE CREATE S, cure (d): a list that stood open and holds a match (a good it shows under the text) stays open
   // through the key, from the key's own frame; a shut one opens a render later (openedBy), as before.
   const exportOpen = search ? (handOpen.export ?? (openedBy || (showExport && sorted.length + related.length > 0))) : showExport;

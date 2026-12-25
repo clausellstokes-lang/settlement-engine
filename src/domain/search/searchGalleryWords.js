@@ -13,9 +13,9 @@
  */
 import { foldSearchText, singularOf, stemsOf } from '../dossier/dossierSearchMatch.js';
 import { SEARCH_HELD_ROWS, SEARCH_WORD_GROUPS } from '../dossier/dossierSearchWords.js';
-import { isListAsked, tellingWords, wordsAsked } from './searchList.js';
+import { isListAsked, isPlaceWord, tellingWords, wordsAsked, wordsMeant } from './searchList.js';
 import { SEARCH_LIST_GROUPS } from './searchListWords.js';
-import { wordsOfIdeas } from './searchIdeas.js';
+import { loadThemes, wordsOfIdeas } from './searchIdeas.js';
 import { searchQueryTwins } from './searchTable.js';
 
 /** How many go with one search, and how long each may be: the database reads no more. */
@@ -24,6 +24,8 @@ export const GALLERY_WORD_LENGTH = 40;
 /** How many of the twelve are kept for what only belongs to the words. */
 const RELATED_MOST = 6;
 
+/** The sizes, as the database keeps them. */
+const SIZES = new Set(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 /** Words every settlement's text holds, or that say nothing alone. */
 const EVERYWHERE = new Set('town village city settlement place people person thing house man woman good service trade small big old new the and'.split(' '));
 const plain = (/** @type {string} */ w) => foldSearchText(w).replace(/[^\p{L}\p{N}' ]+/gu, ' ').trim();
@@ -37,7 +39,9 @@ function sameAs(w) {
   if (!rowsBy) {
     rowsBy = new Map();
     for (const g of [...SEARCH_WORD_GROUPS, ...SEARCH_LIST_GROUPS]) {
-      const of = [...g.own.slice(0, 2), ...g.common, ...g.own.slice(2, 5)].map(plain);
+      // single words first: other people wrote plain words, not the site's full names
+      const all = [...g.common, ...g.own.slice(0, 6)].map(plain);
+      const of = [...all.filter((w) => !w.includes(' ')), ...all.filter((w) => w.includes(' '))];
       for (const c of g.common) { const key = singularOf(plain(c)); rowsBy.set(key, [...(rowsBy.get(key) || []), of]); }
     }
   }
@@ -51,25 +55,52 @@ function sameAs(w) {
  */
 export function galleryWordsFor(query) {
   if (!isListAsked(query)) return { words: [], related: [] };
-  const typed = wordsAsked(query);
+  const written = wordsAsked(query);
+  const typed = wordsMeant(written); // a slip of the finger is read as the word it meant
+  const one = (/** @type {string} */ w) => singularOf(w.replace(/'s?$/, ''));
   const telling = tellingWords(typed).map((w) => w.replace(/'s?$/, ''));
-  const said = plain(typed.join(' '));
+  const said = plain(written.join(' '));
   const taken = new Set([said]);
   const take = (/** @type {string[]} */ from, /** @type {number} */ most) => from.map(plain).filter((w) => {
     if (taken.has(w) || taken.has(singularOf(w)) || !fits(w) || HELD.test(w)) return false;
     taken.add(w); taken.add(singularOf(w));
     return true;
   }).slice(0, Math.max(0, most));
-  const own = telling.length > 1 || typed.length > 1 ? telling : [];
+  const own = telling.length > 1 || typed.join(' ') !== said || typed.length > 1 ? telling : [];
+  // a size asked for beside another word counts as the size alone (the database looks for it in no text)
+  const sizes = typed.map(one).filter((w) => isPlaceWord(w) && !telling.includes(w) && SIZES.has(w));
   const twins = telling.flatMap((w) => searchQueryTwins(w).slice(1));
   const same = telling.length > 1 ? telling.map(sameAs) : [sameAs(said), ...telling.map(sameAs)];
   // a word of each telling word in turn, so that a question of two things keeps both
   const inTurn = Array.from({ length: Math.max(0, ...same.map((s) => s.length)) }, (_, i) => same.map((s) => s[i]).filter(Boolean)).flat();
   // the ideas of what is typed, and where it names none, those of another word for it
-  const one = (/** @type {string} */ w) => singularOf(w.replace(/'s?$/, ''));
   let ideas = wordsOfIdeas(typed.map(one), telling.map(one));
   if (ideas.length < RELATED_MOST) ideas = [...ideas, ...inTurn.map(plain).filter((w) => w && !w.includes(' ')).slice(0, 6).flatMap((w) => wordsOfIdeas([one(w)], [one(w)]).slice(0, 4))];
-  const words = take([...own, ...twins, ...inTurn], ideas.length ? GALLERY_WORDS_MOST - RELATED_MOST : GALLERY_WORDS_MOST);
+  const words = [...take([...own, ...twins, ...inTurn], (ideas.length ? GALLERY_WORDS_MOST - RELATED_MOST : GALLERY_WORDS_MOST) - sizes.length), ...sizes];
   const related = take(ideas, GALLERY_WORDS_MOST - words.length);
   return { words, related };
+}
+
+/** The same, once the table of themes is there. @param {unknown} query */
+export async function galleryWordsSoon(query) {
+  await loadThemes();
+  return galleryWordsFor(query);
+}
+
+/** A text as the database reads it beside the words of the table: small plain letters, every sign a space. @param {unknown} text */
+const read = (text) => ` ${foldSearchText(String(text ?? '').replace(/<[^>]*>/g, ' ')).replace(/[^\p{L}\p{N}']+/gu, ' ').trim()} `;
+/** @param {string} text @param {string} w */
+const holds = (text, w) => text.includes(w.length < 4 ? ` ${w} ` : ` ${w}`) || text.includes(` ${w}s `);
+/**
+ * Whether a listed settlement holds neither the typed words nor another word for them, so that it stands there for an idea alone: the rule of
+ * migration 269, read over what its card prints.
+ * @param {{ name?: string, description?: string, tags?: ReadonlyArray<string>, tier?: string, terrain?: string }} item @param {string} search @param {ReadonlyArray<string>} [words]
+ */
+export function onlyRelated(item, search, words = []) {
+  const typed = foldSearchText(search);
+  const tags = item.tags || [];
+  if ([item.name, item.description, ...tags].some((t) => foldSearchText(t || '').includes(typed))) return false;
+  const label = read([item.name, ...tags, item.tier, item.terrain].join(' | '));
+  const said = read(item.description);
+  return !words.map((w) => read(w).trim()).some((w) => holds(label, w) || (!SIZES.has(w) && holds(said, w)));
 }

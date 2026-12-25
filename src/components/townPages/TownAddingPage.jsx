@@ -38,6 +38,7 @@ import { reconcileTradeLists } from '../../domain/region/goodsCatalog.js';
 import { useChosenSteps, tellTogether } from './useChosenSteps.js';
 import { findAddingRows, goodThing, institutionThing, isHeldRow } from './addingSearch.js';
 import { RELATED_WORD } from '../../copy/searchPage.js';
+import { useSearchIdeas } from '../../hooks/useSearchIdeas.js';
 import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { institutionFit } from '../../domain/townEdit/institutionFit.js';
 import { heldEntries, heldTold } from './heldNames.js'; import { countPicked, measureSaved } from './pickedNames.js'; // REMOVING 1
@@ -217,8 +218,10 @@ function AddingPage({ kind, saveId, onClose }) {
   const heading = HEADINGS[/** @type {keyof typeof HEADINGS} */ (kind)] || HEADINGS.institution;
   // THE SEARCH FIELD (TOWN SECOND 2, STEP 2, R5): what is listed, the best match first, black and red alike; never what may be added
   const listable = useMemo(() => (kind === 'trade' ? entries.filter((e) => e.side === side) : entries), [entries, kind, side]);
+  const ideas = useSearchIdeas(!!query);
+  // `ideas`: asked anew once the table of themes is there
   const found = useMemo(() => (kind === 'institution' ? findAddingRows(listable, query, (e) => institutionThing(e.row.name, { names: [e.name], kinds: [e.category].filter(Boolean).map(printedGroupingOf) }), (e) => isHeldRow(e.row.name))
-    : kind === 'trade' ? findAddingRows(listable, query, (e) => goodThing(e.label || e.name, { names: [e.name] })) : null), [kind, listable, query]);
+    : kind === 'trade' ? findAddingRows(listable, query, (e) => goodThing(e.label || e.name, { names: [e.name] })) : null), [kind, listable, query, ideas]);
   /** THE GROUPS AS DRAWN (addingGroups.js): a search's one run has no word over it (what only belongs to the words typed stands after it under the site's one word for that), nor have the crises. */
   const groups = useMemo(() => (found ? [{ id: '', word: '', entries: found.rows }, ...(found.related.length ? [{ id: 'related', word: RELATED_WORD, entries: found.related }] : [])]
     : kind === 'trade' ? goodGroups(listable)

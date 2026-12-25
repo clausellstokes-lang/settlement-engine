@@ -24,10 +24,11 @@ const names = (/** @type {unknown} */ rows, /** @type {(row: any) => unknown} */
 function thingOf(save) {
   const size = save?.tier || save?.settlement?.tier;
   const route = save?.settlement?.config?.tradeRouteAccess;
+  const powers = names(save?.settlement?.powerStructure?.factions, (f) => f?.faction || f?.name, 20);
   return {
     names: names([save?.name, save?.settlement?.name], (n) => n, 2),
     kinds: names([SIZE_LABEL[size], size, route, route && displayLabel('tradeRouteAccess', route), ...crisesOf(save)], (n) => n, 12),
-    text: [...names(save?.settlement?.npcs, (n) => n?.name, 50), ...names(save?.settlement?.powerStructure?.factions, (f) => f?.faction || f?.name, 20)],
+    text: [...names(save?.settlement?.npcs, (n) => n?.name, 50), ...powers], holds: powers,
     raw: save,
   };
 }
