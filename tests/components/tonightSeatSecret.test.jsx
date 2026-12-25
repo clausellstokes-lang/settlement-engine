@@ -68,7 +68,9 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): 33, 43 and 45 are no longer seams (the seat voices its own want). The nine
 // that still hold are kept; the next three seam settlements in corpus order whose
 // seat's own line is a voiceable want overridden by the crisis secret, 31, 38 and 79, join them. Was [0, 3, 33, 36, 42, 43, 45, 67, 72, 90, 97, 114].
-const SEAM_SEEDS = [0, 3, 31, 36, 38, 42, 67, 72, 79, 90, 97, 114];
+// RE-KEYED 2026-12-25 (the wording pass): the own want of 3's seat-holder is said as a want now ("Get the last word in the next big argument."), so the seat voices it and 3 is
+// no longer a seam. The eleven that still hold are kept; the first seam settlement in corpus order not in the set, 45, joins them. Was [0, 3, 31, 36, 38, 42, 67, 72, 79, 90, 97, 114].
+const SEAM_SEEDS = [0, 31, 36, 38, 42, 45, 67, 72, 79, 90, 97, 114];
 const FOUNDRY_SEED = 0;
 /** @type {Record<number, any>} */
 const born = {};
