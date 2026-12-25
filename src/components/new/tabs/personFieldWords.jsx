@@ -7,12 +7,13 @@ import { cardPartAddress } from '../../../domain/editKit/partFields.js';
  * can stand on in Edit mode prints it). The old person card (`NPCInlineCard`, which the dossier's search results draw) hands
  * its lead and its generated words here: on the maker's own page where the constraint holds an edit, the maker's words; where
  * they are all deleted, nothing, lead and all; on every other page the lead and the generated words, unchanged.
- * @param {{ npc: unknown, lead: React.ReactNode, children: React.ReactNode }} props
+ * `stand`: false where the generated words name a good that nothing brings in any more (npcInteriorityRead.js :: npcOnImportsOf); the maker's own stay.
+ * @param {{ npc: unknown, lead: React.ReactNode, children: React.ReactNode, stand?: boolean }} props
  */
-export function ConstraintWords({ npc, lead, children }) {
+export function ConstraintWords({ npc, lead, children, stand = true }) {
   const address = cardPartAddress('npc', npc);
   const stands = useFieldStands();
-  if (address && !stands(address, ['activeConstraint'])) return null;
+  if (address ? !stands(address, ['activeConstraint'], stand) : !stand) return null;
   return <>{lead}{address ? <FieldWords part={address} field={['activeConstraint']}>{children}</FieldWords> : children}</>;
 }
 

@@ -136,13 +136,13 @@ export function FieldWords({ part, field, children = null, as: Tag = 'span', sel
 /** The id a card's name is linked by: the last part of its address. @param {unknown} part */
 const ownIdOf = (part) => (typeof part === 'string' && part.startsWith('card:') ? part.slice(part.indexOf(':', 5) + 1) : null);
 
-/** Whether a field drawn through FieldWords stands at all (an edit whose words are all deleted leaves its line out). */
+/** Whether a field drawn through FieldWords stands at all (an edit whose words are all deleted leaves its line out). `generated`: false where the page leaves the generated words out. */
 export function useFieldStands() {
   const kit = useEditKit();
   const own = useOwnWords();
-  return (/** @type {string} */ part, /** @type {Array<string|number>} */ field) => {
+  return (/** @type {string} */ part, /** @type {Array<string|number>} */ field, generated = true) => {
     const edit = editFor(kit, own, part, field);
-    return edit ? !!visible(edit.html) : !leftWith(kit, part, field);
+    return edit ? !!visible(edit.html) : generated && !leftWith(kit, part, field);
   };
 }
 

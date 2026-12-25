@@ -9,7 +9,7 @@
 /** @type {Readonly<Record<string, string>>} */
 export const WARE_NAMES = Object.freeze({
   grain: 'grain', livestock: 'livestock', wool: 'wool', flax: 'flax', hops: 'hops', animal_feed: 'animal feed', raw_hides: 'raw hides',
-  tallow: 'tallow', beeswax: 'beeswax', honey: 'honey', furs: 'furs', feathers: 'feathers', fish: 'fish', herbs: 'herbs', dates: 'dates',
+  tallow: 'tallow', beeswax: 'beeswax', honey: 'honey', furs: 'furs', feathers: 'feathers', fish: 'fish', herbs: 'herbs', grapes: 'grapes', foreign_luxuries: 'luxury goods', dates: 'dates',
   camels: 'camels', pack_animals: 'pack animals', timber: 'timber', firewood: 'firewood', peat: 'peat', coal: 'coal', charcoal: 'charcoal',
   clay: 'clay', stone: 'stone', glass_sand: 'glass sand', iron_ore: 'iron ore', precious_ore: 'precious ore', gems: 'gemstones', salt: 'salt',
   yew_wood: 'yew wood', reeds: 'reeds', sacred_wood: 'sacred wood', ritual_components: 'ritual components',
