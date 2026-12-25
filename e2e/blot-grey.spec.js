@@ -12,7 +12,7 @@
  *   (4) a coloured blot under the pointer keeps its colour (G6: it deepens a step, never black or grey);
  *   (5) where nothing can hover (a touch device) nothing changes under a moved pointer;
  *   (6) the painted top bar takes none of it;
- *   (7) the fade is the site's ink time, and none where less motion is asked.
+ *   (7) the ink's fade is the site's ink time, beside the wave's own settling, and neither where less motion is asked.
  */
 import { test, expect } from '@playwright/test';
 
@@ -139,10 +139,13 @@ test.describe('the grey blot', () => {
     const other = page.locator('.sf-gauge-station[aria-pressed="false"]').first();
     await expect(other).toBeVisible({ timeout: 30_000 });
     await page.waitForFunction(() => [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => /blotgrey/.test(r.cssText)); } catch { return false; } }), null, { timeout: 20_000 });
-    const fade = () => other.evaluate((el) => getComputedStyle(el, '::before').transitionDuration);
-    expect(await fade()).toBe('0.18s');
+    /** How long each thing that fades in the patch takes, by its name. */
+    const fades = () => other.evaluate((el) => { const s = getComputedStyle(el, '::before'); const t = s.transitionDuration.split(', ');
+      return Object.fromEntries(s.transitionProperty.split(', ').map((name, i) => [name, parseFloat(t[i % t.length])])); });
+    // RE-AIMED (THE WAVE IS THEIRS TOO, 2026-12-24): old, the ink's fade was the patch's only one; new, the wave's settling (0.6 s) stands beside it
+    expect(await fades()).toEqual({ '--sf-wave-reach': 0.6, 'background-color': 0.18 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect(parseFloat(await fade())).toBeLessThanOrEqual(0.001);
+    for (const [name, seconds] of Object.entries(await fades())) expect(seconds, name).toBeLessThanOrEqual(0.001);
   });
 });
 
