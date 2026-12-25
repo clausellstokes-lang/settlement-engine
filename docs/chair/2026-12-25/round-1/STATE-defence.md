@@ -118,7 +118,8 @@ Closed registers, not edited. What this round moves in them, for the chair:
 
 ## What is next
 
-Nothing of the order is open on this lane.
+Nothing of the order is open on this lane. The last run was made on the joined tree at the join's 666032f1: the sweeps, tests/domain/coherence, every test file that names a touched
+file, the build and the boot smoke, and the three gates of the push. The sweep is red on the start commit and green here.
 
 ## How to run the proof again
 
