@@ -14,7 +14,7 @@ import { supabase, isConfigured } from './supabase.js';
 import { ACTIVE_SAVE_STATE, activeSaveCount, isSaveActive } from './saveAccess.js';
 import { loadSettlementDoor } from './settlementDoor.js';
 import { loadOnce } from './loadOnce.js';
-import { tellBroken } from './brokenDossier.js';
+import { tellLate as tellBroken } from './tellLate.js';
 
 const LOCAL_KEY = 'dnd_settlement_saves';
 

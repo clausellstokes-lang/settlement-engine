@@ -14,7 +14,7 @@ import {
   captureCampaignSession,
   isCurrentCampaignSession,
 } from './campaignSliceShared.js';
-import { tellBroken } from '../lib/brokenDossier.js';
+import { tellLate as tellBroken } from '../lib/tellLate.js';
 
 const authChangedBeforeCommit = () => ({
   ok: false,

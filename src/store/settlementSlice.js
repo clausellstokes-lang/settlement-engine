@@ -36,7 +36,7 @@ const loadGenerateLane = loadOnce(() => import('./settlementGenerateAction.js'))
 /** Section regeneration's own lazy chunk. */
 const loadRegenLane = loadOnce(() => import('./settlementRegenAction.js'));
 
-import { loadOnce } from '../lib/loadOnce.js'; import { tellBroken } from '../lib/brokenDossier.js';
+import { loadOnce } from '../lib/loadOnce.js'; import { tellLate as tellBroken } from '../lib/tellLate.js';
 import { deriveSystemState } from '../domain/state/deriveSystemState.js';
 import { previewEvent as domainPreviewEvent } from '../domain/events/previewEvent.js';
 import { eventStalenessKey } from '../domain/events/stalenessKey.js';

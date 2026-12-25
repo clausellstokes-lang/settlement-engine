@@ -109,7 +109,10 @@ export function usePairChoice({ saveId, address, record }) {
   const save = useCallback(async (press) => {
     const to = /** @type {string} */ (held.current.address);
     lay({ ...held.current, working: true, refused: null });
-    const done = await savePairChoice(get, set, { from: address, to, ...press });
+    const done = await savePairChoice(get, set, { from: address, to, ...press }).catch((error) => {
+      tellBroken('edit.page', error, get()[TOWN_EDIT_KEY]?.base?.settlement?._seed);
+      return { ok: /** @type {const} */ (false), code: 'save_failed' };
+    });
     if (done.ok) { ours.current = false; lay({ ...held.current, working: false }); return { ok: /** @type {const} */ (true), address: to }; }
     lay({ ...held.current, working: false, refused: done.code ? { code: done.code } : null });
     // the save may have closed the working copy before it had to lay the record back: the choice is worked again, so that Save can be pressed again

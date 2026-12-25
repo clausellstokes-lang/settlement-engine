@@ -23,7 +23,7 @@ import { canonRelationshipTargetFor } from '../domain/events/canonRelationshipLi
 import { twinDirectiveForEvent } from '../domain/crisisLifecycle.js';
 import { saveEnvelopeFor, visibleSettlementIdsForCampaign } from './settlementSliceHelpers.js';
 import { forgetEvictedSave } from './evictedSaveMemory.js';
-import { tellBroken } from '../lib/brokenDossier.js';
+import { tellLate as tellBroken } from '../lib/tellLate.js';
 
 /**
  * Coarse SystemState summary for an ActionResult before/after slice — the four

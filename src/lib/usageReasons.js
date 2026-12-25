@@ -31,7 +31,7 @@ export const partCode = (kind) => oneOf(PARTS, asCode(kind));
 export const eyeCode = (read) => partCode(read?.kind ?? read?.type);
 
 /** The pages that add to a settlement or change it. */
-const TOWN_PAGES = Object.freeze(['institution', 'trade', 'crisis', 'person_new', 'person', 'rumour_new', 'rumour', 'powers', 'backs', 'place', 'resources', 'other']);
+export const TOWN_PAGES = Object.freeze(['institution', 'trade', 'crisis', 'person_new', 'person', 'rumour_new', 'rumour', 'powers', 'backs', 'place', 'resources', 'other']);
 /** @param {string} kind the page's key (townPages/TownAddingPage.jsx) */
 export function townPageCode(kind) {
   const key = String(kind);
@@ -67,7 +67,7 @@ const ROUTE_PAGES = Object.freeze(['generate', 'home', 'settlements', 'realm', '
 /** @param {string} view */
 export const routeCode = (view) => oneOf(ROUTE_PAGES, asCode(view));
 /** The pages of a settlement, by their tabs (components/OutputContainer.jsx). */
-const DOSSIER_PAGES = Object.freeze(['overview', 'crisis', 'substrate', 'plot_hooks', 'dm_compass', 'institutions', 'services', 'economics', 'resources',
+export const DOSSIER_PAGES = Object.freeze(['overview', 'crisis', 'substrate', 'plot_hooks', 'dm_compass', 'institutions', 'services', 'economics', 'resources',
   'power', 'defense', 'magic', 'viability', 'npcs', 'relationships', 'daily_life', 'traditions', 'history', 'rumors', 'war', 'faith', 'chronicle',
   'dm_notes', 'ai_notes', 'versions', 'community_sharing', 'community_comments', 'community_description', 'community_maker', 'other'].map((id) => `dossier_${id}`));
 /** @param {string} tab */
@@ -126,7 +126,7 @@ const CHANGE_REASONS = Object.freeze(['no_edit', 'change_in_flight', 'saved_town
 /** @param {string|undefined} code */
 export const changeReason = (code) => oneOf(CHANGE_REASONS, asCode(code));
 
-/** Each function's whole list. */
+/** Each function's whole list, for the tests alone: the site takes the one list it needs, so that the first page does not carry them all. */
 export const CODES_OF = Object.freeze({
   lineCode: LINES, partCode: PARTS, eyeCode: PARTS, townPageCode: TOWN_PAGES, choiceCode: CHOICES, routeCode: ROUTE_PAGES, dossierCode: DOSSIER_PAGES,
   chronicleKindCode: CHRONICLE_KINDS,

@@ -5,7 +5,7 @@
  * The kinds that begin with 'dossier.' are the ones "Broken settlements" shows (components/admin/usage/WrongTab.jsx). Nothing the site
  * itself runs on imports this list: a caller writes its kind out.
  */
-import { CODES_OF } from './usageReasons.js';
+import { DOSSIER_PAGES, TOWN_PAGES } from './usageReasons.js';
 
 /** What breaks, less its page. @type {Readonly<Record<string, string>>} */
 export const REPORT_KINDS = Object.freeze({
@@ -56,9 +56,9 @@ export const REPORT_KINDS = Object.freeze({
 
 /** The kinds that end with the page they are about, and the closed list of those pages. */
 export const PAGED_KINDS = Object.freeze({
-  'dossier.page': { name: 'A page', pages: CODES_OF.dossierCode.map((code) => code.slice('dossier_'.length)) },
-  'dossier.past': { name: 'A page of an earlier state', pages: CODES_OF.dossierCode.map((code) => code.slice('dossier_'.length)) },
-  'dossier.change_page': { name: 'A page that changes a settlement', pages: CODES_OF.townPageCode },
+  'dossier.page': { name: 'A page', pages: DOSSIER_PAGES.map((code) => code.slice('dossier_'.length)) },
+  'dossier.past': { name: 'A page of an earlier state', pages: DOSSIER_PAGES.map((code) => code.slice('dossier_'.length)) },
+  'dossier.change_page': { name: 'A page that changes a settlement', pages: TOWN_PAGES },
 });
 
 /** Every kind there is. */
