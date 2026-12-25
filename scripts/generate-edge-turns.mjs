@@ -198,7 +198,7 @@ async function measure() {
     await page.setContent(`<body style="margin:0;background:#fff"><div id="s" style="width:${w}px;height:${h}px;background:#000"></div>`);
     await page.evaluate((c) => { document.getElementById('s').style.cssText += c; }, css);
     await page.waitForTimeout(60);
-    const { data, info } = await sharp(await page.screenshot()).raw().toBuffer({ resolveWithObject: true });
+    const { data, info } = await sharp(await page.screenshot()).keepMetadata().raw().toBuffer({ resolveWithObject: true });
     return (x, y) => 1 - data[(y * info.width + x) * info.channels] / 255;
   };
   const url = (text) => `url("data:image/svg+xml,${encodeURIComponent(text)}")`;
@@ -292,7 +292,7 @@ async function measure() {
         const text = await page.evaluate(() => getComputedStyle(document.getElementById('b')).getPropertyValue('--wash-dark').trim());
         await page.evaluate((t) => document.getElementById('b').style.setProperty('--dark-turned', t), salt ? turnSeeds(text, salt) : text);
         await page.waitForTimeout(60);
-        const { data, info } = await sharp(await page.screenshot()).raw().toBuffer({ resolveWithObject: true });
+        const { data, info } = await sharp(await page.screenshot()).keepMetadata().raw().toBuffer({ resolveWithObject: true });
         const full = 255 - data[(90 * info.width + (vw >> 1)) * info.channels], s = (x, y) => (255 - data[(y * info.width + x) * info.channels]) / full;
         const x0 = (vw - card) / 2 + 8, n = card - 16;
         for (const v of LEVELS) { head = Math.max(head, longest(contour(n, 60, v, (i, k) => s(x0 + i, 8 + k)))); foot = Math.max(foot, longest(contour(n, 40, v, (i, k) => s(x0 + i, 150 - k)))); }

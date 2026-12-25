@@ -203,6 +203,12 @@ const SHARP_SCRIPTS = {
       + 'sharp call that lived in e2e/ instead would be undeclared by accident rather than by '
       + 'decision, which is what this roster exists to prevent',
   },
+  'generate-edge-turns.mjs': {
+    mode: 'reencode',
+    reason:
+      'reads the pixels of screenshots it takes of its own masks, black on white, to measure the '
+      + 'papers\' edges (EDGES 1); it writes no picture, only the figures',
+  },
   'derive-brand-marks.mjs': {
     mode: 'reencode',
     reason:

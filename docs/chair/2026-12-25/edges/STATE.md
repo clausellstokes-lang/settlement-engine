@@ -32,5 +32,30 @@ shared settlement keeps its own; only the picked edge is drawn; every edge measu
 - npx playwright test edges-turn edges-twelve --project=chromium --trace off, the engine server on 5180 as playwright.config.js starts it. Reloading
   specs want a machine that is not full.
 
-## Next
-- The specs of the first edge at turn 0, the pictures, the size of the first page, the merge of join-7's newest head.
+## Proved
+- At turn 0 the edge is the one it was: paper-edge-straightness, dossier-bar-box-joint, dossier-sheet-head, dossier-box-outline,
+  dossier-bookmarks-box, footer-strip-fade, paper-ends-with-its-text, every-page-uses-its-paper, corner-buttons-box, saved-head-strip,
+  signin-boxes, gallery-card-foot, landing-fog, ribbon-one-on-every-page: green (five were red on a full machine and are green alone).
+- e2e/edges-turn.spec.js (another load, another edge; the same after scrolling, another page and Back; a saved settlement at ten loads and on a
+  phone; a shared one; a fresh one saved, opened from the Library and loaded again; nothing on the device; one image from the first frame): 9 of 9.
+- e2e/edges-twelve.spec.js (the measures at the eleven other turns; eleven cases, about ten minutes at two workers, each kind by itself 1 to 2).
+- On the built site: a shared sample wears one edge at four loads, and every element one image from its first frame.
+- Looked at, at five turns: Terms, the Compendium's Economy, the home page, a settlement's Overview with its bookmark and the ribbon, at 1,440, 1,920, 820
+  and 402 (the home page's lower part does not stand on a phone). twelve-dossier-heads.jpg, twelve-page-heads.jpg.
+- The first page: 1,145,455 bytes of script before, 1,146,666 after (375,392 and 375,993 packed); no file more; its styles as they were. The home
+  page's painting, by the browser's trace, as before (6.8 to 7.9 s of drawing work over a whole scroll, 7.7 to 8.1 before); memory within 0.3 MB.
+- Types 167, strict types 1113, lint, the build, boot-smoke.
+
+## Red, and why
+- e2e/pinned-footer.spec.js, "a nearest-aligned scroll" (2): red over the start commit too.
+- tests/security/sessionNoticesReadThePage.test.jsx, the full face: red now and then, over join-7's own head too: the powers' "What they say" is
+  fetched by the first page drawn, and the test does not wait for it as it does for the voices.
+- The rest of the reds in the files that name what this lane changed stand over the start commit (tests/lint/observedShapeReaders among them).
+
+## Known, and left as it was
+- The compendium's and the guide's heads are shallow, so their twelve lie within 395 px of the strip: they part less than other pages' do.
+- In the middle of every dark band's foot, where its two tiles meet, a bare arch some 60 px wide stands at every number, the first one too.
+- The first edges read as before, the straight ones too (the dark head's run of 390 px): turn 0 was to stay exactly as it was. So one load in
+  twelve, and one settlement in twelve, wears it.
+- The page's own turn is the same again when two loads lie a whole number of twelves of seconds apart; another kind parts then.
+- A preview of a saved settlement wears that settlement's edge (it had one of its own address before).
