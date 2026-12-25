@@ -225,8 +225,6 @@ export const PHRASE_IDS = Object.freeze(PHRASES.map((p) => p.id));
  */
 export const ALLOW = Object.freeze({
   'src/domain/display/institutionDisplayName.js': Object.freeze({ faction: Object.freeze(['Multiple criminal factions']) }),
-  // the search's table (2026-12-25): a word a player TYPES for a power, read and never printed
-  'src/domain/dossier/dossierSearchWords.js': Object.freeze({ faction: Object.freeze(['faction']) }),
   'src/copy/en.js': Object.freeze({
     'the-engine': Object.freeze([
       'guidance.notes.realm.empty.a',

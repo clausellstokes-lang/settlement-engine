@@ -98,6 +98,7 @@ function formsOf(word) {
   if (!/^[a-z0-9]{2,}$/.test(bare)) return [word];
   if (bare.length < 3 || NOT_PLURAL.has(bare)) return [bare];
   const one = singularOf(bare);
+  if (one === 'work') return [bare]; // "looking for work" asks for no works: a salt works is a place, and "work" stays its beginning
   return [...new Set([bare, one, pluralOf(one)])].sort((a, b) => b.length - a.length);
 }
 /** A typed word as a pattern: in both numbers, with a possessive mark or without. @param {string} word @returns {string} */

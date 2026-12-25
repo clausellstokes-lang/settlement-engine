@@ -17,6 +17,7 @@
  * common word (the chair's ruling of 00:16 UTC on 2026-12-20, point 1).
  */
 import { describe, it, expect } from 'vitest';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { enumerateDossierObjects, rankDossierObjects, matchScore, foldSearchText, searchOwnWordsFor, searchQueryTwins, wholeWordsTier, MATCH } from '../../src/domain/dossier/dossierSearch.js';
 import { SEARCH_WORD_GROUPS, SEARCH_HELD_ROWS, SEARCH_SEAT_WORDS } from '../../src/domain/dossier/dossierSearchWords.js';
@@ -29,8 +30,10 @@ import { INSTITUTION_SERVICES } from '../../src/data/institutionServices.js';
 import { SUPPLY_GOODS } from '../../src/data/supplyGoods.js';
 import { serviceEntriesOf } from '../../src/components/new/tabs/ServicesTab.jsx';
 
+// born as the Forge button bears a settlement: under the laws of a birth, their content loaded once
+await loadGenerationLawPayloads();
 const born = (settType, culture, seed) => generateSettlementPipeline(
-  { settType, culture, terrainOverride: 'auto', tradeRouteAccess: 'random_trade', monsterThreat: 'civilized' },
+  birthConfig({ settType, culture, terrainOverride: 'auto', tradeRouteAccess: 'random_trade', monsterThreat: 'civilized' }),
   null, { seed, customContent: {} },
 );
 /** the party link's served document, under the default veil */

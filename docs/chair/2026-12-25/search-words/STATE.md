@@ -4,20 +4,27 @@ Lane: lane/search-words-2026-12-25, on base e604dbd5d4 (lane/coherence-2026-12-2
 green but for what "Red and why" names, none of it of this lane. The breaking agent's findings stand at the end.
 
 ## What a game master has now
-Type the player's word into the dossier's search line. Measured on 72 settlements that were NOT used for tuning (seed last-unseen, turn 9:
-six sizes, all thirteen cultures, 33 under a crisis), 637 player's words with a hand-written right answer, 45864 askings, in 33989 of them the
-thing is there:
+Type the player's word into the dossier's search line. Measured on 72 settlements that were not used for tuning (seed unseen-real, turn 4:
+six sizes, all thirteen cultures, 28 under a crisis), each BORN AS THE FORGE BUTTON BEARS IT (`birthConfig` after `loadGenerationLawPayloads`),
+637 player's words with a hand-written right answer, 45864 askings, in 34263 of them the thing is there:
 
 | | base e604dbd5d4 | now |
 |---|---|---|
-| a right thing found | 12491 (37 in 100) | 33411 (98 in 100) |
-| nothing found though it is there | 18800 (55 in 100) | 352 (1 in 100) |
-| a wrong thing first, or no right one | 4338 (13 in 100) | 405 (1 in 100) |
+| a right thing found | 13237 (39 in 100) | 33914 (99 in 100) |
+| nothing found though it is there | 18433 (54 in 100) | 214 (1 in 100) |
+| a wrong thing first, or no right one | 4357 (13 in 100) | 315 (1 in 100) |
 
-Both columns use the same answer key. The key was corrected while the table was tuned on two other sets of 72, never on this set; a good
-part of the 352 are faults of the key ("letter" taken for "Credit letters", "fur" for a surname). After the breaking agent's cures the same
-measure says 33439 right, 320 nothing, 411 wrong first (the set is then no longer wholly unseen).
-Run again: `sh docs/chair/2026-12-25/search-words/proof.sh --seed last-unseen --turn 9` (half a minute, four processes); the base:
+Both columns use the same answer key. One row was put right after the first look at this set ("horse" finds the stabling before the
+livestock: 33904 before it, 33914 after). A good part of what is left is the key's own fault ("hire" wants a plot hook, "sage" a past event).
+
+What the real births showed: the proof and the two dossierSearchWords tests first bore their settlements bare, without the laws and the
+living content of a birth. Set to the button's births, the withholding tests held without a change (9 of 9, and on 25 further settlements
+of every size); the proof stood at 33762 right of 34156 before any cure (seed real-birth, turn 9). The new content asked for rows: the
+creditors and their agent under "bank", "loan", "money", "debt"; the boat-master under "shipwright"; the beast trainers under "horse" and
+"stable"; and in a small place that only brings a thing in, the good itself (cloth, flour, furs, meat, fish). "Work" no longer takes a
+salt works for work. One test of the order was set to the new truth: a council sits where a lord lives, so "lord" is answered by the seat
+first (S2), and the page it is compared with now holds the seat too.
+Run again: `sh docs/chair/2026-12-25/search-words/proof.sh --seed unseen-real --turn 4` (half a minute, four processes); the base:
 the same with `--search <a folder that holds the base's src and a link to node_modules>`. `proof.mjs --eye 200 --seed <word>` prints
 results to read.
 200 results were read by eye on 72 further settlements (seed eye-1, turn 3). What made one stop, and was cured: "supplies" found Charcoal
@@ -25,7 +32,7 @@ supply first; "healer" found Healing waters before the house of worship; "brewer
 
 ## Where it stands
 - `src/domain/dossier/dossierSearchMatch.js`: the one matcher; its head lists every step of the order.
-- `src/domain/dossier/dossierSearchWords.js`: the table, 320 rows and 1445 common words (113 rows before), and `SEARCH_SEAT_WORDS`.
+- `src/domain/dossier/dossierSearchWords.js`: the table, 320 rows and 1447 common words (113 rows before), and `SEARCH_SEAT_WORDS`.
 - `src/domain/dossier/dossierSearchPages.js`: the seat, goods, forces, crisis and rumours, read by their pages' own functions.
 - `src/domain/dossier/searchPlaces.js`, `src/components/dossier/openPageAt.js`: where a thing stands on its page, and the opening there.
 - `src/domain/dossier/dossierSearch.js`: joins them; ranks.
