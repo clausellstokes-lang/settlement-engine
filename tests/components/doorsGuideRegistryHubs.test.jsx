@@ -22,7 +22,7 @@ import { SystemsHub } from '../../src/components/compendium/RegistryHubs.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 
 const M = 'Under development';
-const LEAD = 'The living world is what happens in a campaign’s realm as time passes. The campaign’s simulation rules decide which of these systems run, and a preset sets them all at once. A settlement outside a campaign never changes by itself.';
+const LEAD = 'The living world is what happens in a campaign’s realm as time passes. The campaign’s simulation rules decide which of these systems run. Choosing a preset turns its systems on, but turns none off. A settlement outside a campaign never changes by itself.';
 const lead = (c) => [...c.querySelectorAll('p')].find((p) => p.textContent === LEAD);
 const marks = (c) => [...c.querySelectorAll('[data-under-development-mark]')];
 
