@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'; import { usedTool } from '../../../lib/usage.js';
+import React, { useMemo } from 'react'; import { useCarriedState } from '../../dossier/carriedOver.js'; import { usedTool } from '../../../lib/usage.js';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicRelationships.css';
 import { relColor } from '../../../domain/display/relationshipColors.js';
@@ -202,8 +202,8 @@ export function relationshipsEntriesOf(r) {
 }
 
 export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, publicDossier=false }) {
-  const [typeFilter,setTypeFilter]=useState('all');
-  const [fromFilter,setFromFilter]=useState('all');
+  const [typeFilter,setTypeFilter]=useCarriedState('relationships.type','all');
+  const [fromFilter,setFromFilter]=useCarriedState('relationships.from','all');
   // ── IN-1b: THE STANDING LINE ───────────────────────────────────────────────
   // What our OWN durable record says each counterpart has been shown of us. The
   // one gate stands a layer down at the collector, so nothing here reads it:

@@ -15,6 +15,9 @@ import {
   normalizeSavedSettlementsOwnerId,
 } from './savedSettlementsHydration.js';
 
+/** The reads under way, by the id and the list's own session: the save's line and Create's page (generate/useSavedOnCreate.js) ask in the same moment. */
+const underWay = new Map();
+
 /**
  * @param {string|number} freshId the id the save just returned and the store just stamped
  * @returns {Promise<boolean>} whether the store took the rows
@@ -29,7 +32,13 @@ export function readListAfterFreshSave(freshId) {
   }
   const hydration = captureSavedSettlementsHydration(store.getState(), reader);
   if (!hydration) return Promise.resolve(false);
-  return savesService.list()
+  const key = `${freshId}|${hydration.ownerId}|${hydration.generation}`;
+  const standing = underWay.get(key);
+  if (standing) return standing;
+  const read = savesService.list()
     .then(rows => store.getState().setSavedSettlements(rows, hydration) !== false)
-    .catch(() => false);
+    .catch(() => false)
+    .finally(() => underWay.delete(key));
+  underWay.set(key, read);
+  return read;
 }

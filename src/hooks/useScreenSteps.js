@@ -45,7 +45,9 @@ let walking = false;
  * @param {string[]} slots @param {() => void} then
  */
 export function backToFirstScreen(slots, then) {
-  const steps = slots.reduce((sum, slot) => sum + (screenHere(slot)?.n || 0), 0);
+  // a preview of a saved settlement that stands on Create (settlementDetail/savedPlace.js) lies over the dossier's own screens
+  const over = slots.includes('dossier') ? stateNow()?.savedPreview : null;
+  const steps = slots.reduce((sum, slot) => sum + (screenHere(slot)?.n || 0), over ? (over.screen?.n || 0) + 1 : 0);
   if (!steps) { then(); return; }
   walking = true;
   window.addEventListener('popstate', () => { walking = false; then(); }, { once: true });

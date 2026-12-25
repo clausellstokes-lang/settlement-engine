@@ -8,7 +8,10 @@
  */
 export const FORGE_FROM_BAR = 'sf:forge-from-bar';
 
-/** Called by the site bar's Forge when Forge is already the page. */
+/**
+ * Called by the site bar's Forge when Forge is already the page.
+ * @returns {boolean} false where the page holds the press for a question of its own (a saved settlement standing there, with work not saved)
+ */
 export function sendForgeFromBar() {
-  if (typeof window !== 'undefined') window.dispatchEvent(new Event(FORGE_FROM_BAR));
+  return typeof window === 'undefined' || window.dispatchEvent(new Event(FORGE_FROM_BAR, { cancelable: true }));
 }

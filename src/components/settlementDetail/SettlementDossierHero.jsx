@@ -11,7 +11,7 @@
  * moment and the event/AI rungs through enter-edit + scroll-focus.
  */
 
-import { lazy, Suspense, useState } from 'react';
+import { Suspense, useState } from 'react';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import DetailErrorBoundary from './DetailErrorBoundary.jsx';
 import { useNextActionRailHandlers } from './useNextActionRailHandlers.js';
@@ -23,7 +23,7 @@ import { makerCommunityPages } from '../gallery/MakerCommunity.jsx';
 
 // Lazy exactly as in SettlementDetail: the PDF-dragging OutputContainer loads only
 // when its surface renders, never on first paint (tests/build/vendorPdfLazy.test.js).
-const OutputContainer = lazy(() => import('../OutputContainer'));
+import { OutputContainer } from '../dossier/outputContainerLazy.js';
 
 export default function SettlementDossierHero({
   detail,
