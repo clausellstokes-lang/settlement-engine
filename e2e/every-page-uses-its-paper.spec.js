@@ -236,15 +236,15 @@ async function fills(page, path) {
   await open(page, path);
   await page.locator(PAPER).first().waitFor();
   const [from, to] = await page.evaluate(reach, path === '/compendium');
+  // the paper stands from 200 to 1240, its words' room from 240 to 1200
+  expect(from, `${path}: its words start at the paper's left`).toBeLessThanOrEqual(256);
   // a page whose every text ends on its first line reaches only as far as its longest line: there the room each text stands in is read, which a longer one would fill
   const { runs, rooms } = await page.evaluate(textRooms);
-  if (!runs) {
+  if (to < 1144 && !runs) {
     expect(rooms.length, `${path}: control, its texts are read`).toBeGreaterThan(5);
     expect(Math.min(...rooms), `${path}: a text's room ends short of the paper`).toBeGreaterThanOrEqual(1144);
     return;
   }
-  // the paper stands from 200 to 1240, its words' room from 240 to 1200
-  expect(from, `${path}: its words start at the paper's left`).toBeLessThanOrEqual(256);
   expect(to, `${path}: its words reach the paper's right`).toBeGreaterThanOrEqual(1144);
 }
 test.describe('a worked page, and a page that is read, fills its paper from edge to edge, at 1440', () => {
