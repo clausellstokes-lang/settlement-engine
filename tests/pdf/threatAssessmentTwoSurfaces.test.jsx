@@ -10,7 +10,7 @@
  *   church) or a wayside shrine: no house with clergy stands on the live roster (r2r-thorp-0, r2r-hamlet-0 under siege,
  *   r2s-famine-thorp-0 in famine). Its guard: r2s-under_siege-village-0, whose own parish church keeps the line.
  * - "The defenders are already paid late…" where no force stands (r2r-thorp-0, r2r-thorp-14): its twin "Money is already
- *   short; a long crisis would empty the reserves." Its guard: r2r-thorp-1, where a force stands and keeps the line.
+ *   short, and nothing is laid by for a long crisis." Its guard: r2r-thorp-1, where a force stands and keeps the line.
  * Births in the app's own shape (the census's 720, SECOND-WAVE-CENSUS/births.mjs: the r2r- and r2s- arms).
  */
 import { threatLabelPrinted } from '../../src/domain/display/threatAssessment.js'; // LISTS 2, W3: the page prints the label's own words
@@ -85,7 +85,7 @@ const surfaces = (seed) => { const town = birth720(seed); return { town, tab: ta
 
 const CLERGY = 'Clergy dress wounds here';
 const PAID_LATE = 'The defenders are already paid late';
-const TWIN = 'Money is already short; a long crisis would empty the reserves.';
+const TWIN = 'Money is already short, and nothing is laid by for a long crisis.';
 
 describe('the threat assessment speaks of clergy and defenders only where they stand (EXPORTS-B1), on the tab and the PDF', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });

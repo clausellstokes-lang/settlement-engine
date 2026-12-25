@@ -125,6 +125,6 @@ describe('the money laid by before the crisis (1b-M3)', () => {
     // Struggling; scores.economic 77 before the cap, 64 after (SCORE_BAND_CUTS.strong 65); with the cap alone switched
     // off at the same tip the line reads the STRONG clause again, and nothing else in the assessment moves.
     expect(buildThreatAssessment(s).find((row) => row.label === 'Economic Survival').assess)
-      .toBe('Money enough for a short crisis, laid by before the famine; a long one would start eating the reserves within months.');
+      .toBe('Money enough for a short crisis, laid by before the famine; a long one would use up the reserves within months.');
   });
 });

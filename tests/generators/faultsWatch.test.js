@@ -271,7 +271,7 @@ describe('5 · the Legal row\'s prison is the live roster\'s (the chair\'s item 
     expect([f.courtSits, f.defence?.prison], 'the atoms `court sits` and `prison`').toEqual([true, false]);
     expect(String(legal(s)?.status)).toMatch(/ only$/);
     expect(internalKey(s)).toBe('Internal Security: court without detention');
-    expect(internalLine(s)).toMatch(/Cases are heard here, but there is almost nowhere to hold anyone\.$/);
+    expect(internalLine(s)).toMatch(/Cases are heard here, but there is nowhere to hold anyone\.$/);
     expectAbsentWithAnchor(internalLine(s), 'gaol', 'Cases are heard here', 'the threat assessment\'s internal line');
     // FR22 (2), measured: DS-GEN-17's ADMINISTERED pool declares the LIVE court and prison on every variant (v1 v2 `court sits` +
     // `prison`, v3 `court sits`, v4 `no court sits` + `prison`, v5 neither), so the key stays the base's and the door draws v3
@@ -293,7 +293,7 @@ describe('5 · the Legal row\'s prison is the live roster\'s (the chair\'s item 
       // FR22 (2), measured: DS-GEN-17 is the base's (its pool declares the live court and prison per variant), so
       // r2r-town-5 keeps ADMINISTERED and its true v4 "keeps a gaol of its own, though no court sits here to try anyone"
       ['r2r-town-5', 'Prison only', 'People are locked up without trial.', true],
-      ['r2r-town-7', 'None', 'No court and no gaol; order rests on whoever is armed.', false],
+      ['r2r-town-7', 'None', 'There is no court and no gaol.', false],
     ], ([seed, row, line, administered]) => {
       const t = BORN.get(seed);
       expect(t.economicState?.compound?.inst?.hasCourtSystem, `premise: ${seed}'s stamped flag says a court`).toBe(true);

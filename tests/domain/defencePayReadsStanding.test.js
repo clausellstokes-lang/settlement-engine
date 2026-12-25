@@ -50,11 +50,12 @@ describe('one label speaks for pay (ruling 1(b))', () => {
     const rowOf = (r) => buildThreatAssessment(r).find((row) => row.label === 'Economic Survival');
     const noForce = (economic, es) => ({ ...record(economic, es), institutions: [{ name: 'Town walls', category: 'Defense' }] });
     for (const es of [{ prosperity: 'Wealthy' }, { prosperity: 'Prosperous' }, { prosperity: 'Comfortable' }]) {
+      const nothing = es.prosperity === 'Comfortable' ? 'Nothing is laid by for a long crisis.' : 'What is laid by would not last a long crisis.';
       for (const [economic, force, want] of [
-        [30, record, 'A long crisis would empty the reserves and wear out the garrison\'s patience.'],
-        [10, record, 'A long crisis would empty the reserves.'],
-        [30, noForce, 'A long crisis would empty the reserves.'],
-        [10, noForce, 'A long crisis would empty the reserves.'],
+        [30, record, nothing], // SLIPS (2026-12-25): the desk's row says that nothing is laid by (a rich town: a little), so no line empties reserves
+        [10, record, nothing],
+        [30, noForce, nothing],
+        [10, noForce, nothing],
         [90, record, 'Money enough to ride out a long crisis'],
         [50, record, 'Money enough for a short crisis'],
       ]) {
