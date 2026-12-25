@@ -23,9 +23,10 @@ const GOOD_TIMES = /^(?:Make the most of the good times at (.+), and put somethi
 /**
  * Whether trade is slow at a house a sentence names ("the taverns", "the tanner's yard"): some of what it sells costs less than usual, for want of buyers or
  * because there is more of it than needed, and nothing it sells costs more; or the page marks it short of what it works, or stopped, or says that it has more
- * hands than are needed. @param {string} named @param {unknown} record @returns {boolean}
+ * hands than are needed. @param {string} named @param {unknown} record @param {unknown} own the house of the one who wants it, where it is known: the want is of
+ * no other, and a house called by its place ("the charcoal kilns") is found by no word of its name @returns {boolean}
  */
-function tradeIsSlowAt(named, record) {
+function tradeIsSlowAt(named, record, own) {
   const s = /** @type {{ availableServices?: unknown, economicState?: { offerSteps?: unknown } | null }} */ (record);
   const said = ` ${named.toLowerCase().replaceAll('\u2019', "'").replace(/[^a-z']+/g, ' ')} `;
   const bare = (/** @type {unknown} */ words) => String(words).toLowerCase().replaceAll('\u2019', "'").replace(/[^a-z']+/g, ' ').trim();
@@ -33,8 +34,9 @@ function tradeIsSlowAt(named, record) {
   const lengthOf = (/** @type {string} */ name) => [bare(institutionSentenceNoun(name, /** @type {never} */ (record))), bare(name.replace(/\([^)]*\)/g, ' '))].filter((noun) => noun && (said.includes(` ${noun} `) || said.includes(` ${noun}'s `)))
     .reduce((most, noun) => Math.max(most, noun.length), 0);
   const houses = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).map((i) => String(i?.name ?? '')).filter((name) => lengthOf(name) > 0);
-  if (houses.length === 0) return false;
-  const longest = houses.reduce((a, b) => (lengthOf(b) > lengthOf(a) ? b : a));
+  const standing = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).some((i) => i?.name === own);
+  if (!standing && houses.length === 0) return false;
+  const longest = standing ? own : houses.reduce((a, b) => (lengthOf(b) > lengthOf(a) ? b : a));
   if (accountMarksOf(record)?.some((m) => m.house === longest && m.state !== 'bought')) return true;
   const everyRow = (s.availableServices && typeof s.availableServices === 'object' ? Object.values(s.availableServices) : []).flat()
     .filter((row) => row && typeof row === 'object' && row.institution === longest);
@@ -50,13 +52,13 @@ const noneToBuy = (good, record) => ventureHouseOf(/** @type {Parameters<typeof 
 
 /**
  * A person's want on the prices the record holds; the want itself where it names no fair price and no good times, or the settlement bears it out.
- * @template T @param {T} want @param {unknown} record the settlement @returns {T | string}
+ * @template T @param {T} want @param {unknown} record the settlement @param {unknown} [own] the house of the one who wants it @returns {T | string}
  */
-export function wantOnPrices(want, record) {
+export function wantOnPrices(want, record, own) {
   if (typeof want !== 'string') return want;
   const buy = BUY_NOW.exec(want);
   if (buy) return goodIsDear(buy[2], record) ? `${buy[1]}, before it costs even more.` : noneToBuy(buy[2], record) ? `Find someone who will bring ${buy[2]} here, and buy it in bulk.` : want;
   const times = GOOD_TIMES.exec(want);
   const house = times?.slice(1).find(Boolean);
-  return house && pricesOf(record) && tradeIsSlowAt(house, record) ? `Keep ${house} going until trade picks up, and put something by.` : want;
+  return house && pricesOf(record) && tradeIsSlowAt(house, record, own) ? `Keep ${house} going until trade picks up, and put something by.` : want;
 }

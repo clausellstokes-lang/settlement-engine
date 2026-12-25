@@ -332,8 +332,9 @@ export function npcGoalShownOf(settlement, npc) {
   const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
-  const short = houseWordsPrinted(wantOnPrices(goal.short, settlement));
-  const long = houseWordsPrinted(wantOnPrices(goal.long, settlement));
+  const own = /** @type {{ key?: unknown } | null | undefined} */ (card?.institution)?.key;
+  const short = houseWordsPrinted(wantOnPrices(goal.short, settlement, own));
+  const long = houseWordsPrinted(wantOnPrices(goal.long, settlement, own));
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
   const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };

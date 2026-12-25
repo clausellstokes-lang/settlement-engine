@@ -33,7 +33,7 @@ export function settlePriceLines(settlement) {
   settleField(s.powerStructure, 'recentConflict', s);
   settleField(s, 'arrivalScene', s);
   for (const npc of Array.isArray(s.npcs) ? s.npcs : []) {
-    const [short, long] = [wantOnPrices(npc?.goal?.short, s), wantOnPrices(npc?.goal?.long, s)];
+    const [short, long] = [npc?.goal?.short, npc?.goal?.long].map((want) => wantOnPrices(want, s, npc?.institution?.key));
     if (short !== npc?.goal?.short || long !== npc?.goal?.long) npc.goal = { ...npc.goal, short, long };
   }
 }

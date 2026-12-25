@@ -159,7 +159,7 @@ function longPursuitOf(card, cards, ctx) {
 function goalCandidates(settlement, card, part, shortFamily) {
   const cards = list(settlement.npcs);
   const ties = list(settlement.relationships);
-  const ctx = goalContextOf(settlement, cards, debtorFirst(ties, cards)); // who owes is read as the tie's sentence says it
+  const ctx = goalContextOf(settlement, cards, ties);
   const goal = rec(card.goal);
   const held = new Set(cards.filter((p) => p.id !== card.id).flatMap((p) => GOAL_PARTS.map((v) => heldGoal(rec(p.goal)[v]))).filter(Boolean));
   for (const v of GOAL_PARTS) if (goal[v]) held.add(heldGoal(goal[v]));

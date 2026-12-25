@@ -310,8 +310,10 @@ export function crisisSecretTestOf(settlement) {
  * THE SETTLEMENT'S READS for the draw, computed once (draw-free): the houses, chains, dependencies,
  * criminal links, law faces, ties, the handler pairs and the facts the declared lines answer.
  * @param {Rec} settlement @param {Rec[]} cards @param {Rec[]} relationships
+ * @param {{ asDrawn?: boolean }} [options] `asDrawn`: a debt is read from the end its tie was drawn from. A birth's deal alone asks so, that none of its
+ *   draws move; its last pass says such a want at the right end (`domain/people/wantsThatFit.js`). Everybody else reads who owes (`data/people/debtorOf.js`)
  */
-export function goalContextOf(settlement, cards, relationships) {
+export function goalContextOf(settlement, cards, relationships, { asDrawn = false } = {}) {
   /** @type {Rec} */
   const view = { ...settlement, npcs: cards, relationships };
   const houses = arr(settlement.institutions).map(rec);
@@ -344,7 +346,7 @@ export function goalContextOf(settlement, cards, relationships) {
   let needs = null;
   const needList = () => (needs ??= needListOf(settlement));
   return {
-    view, houses, houseByName, famKey, rosterByFamily, chains, chainsByHouse, depsByHouse, crimHouseNames, crimPowers, powers, strengthOf, byId, ties, workOf: (/** @type {Rec} */ card) => officeAsHeld(personShownOf({ powerStructure: settlement.powerStructure, npcs: cards }, card)), // R90: the ruler's work is the title
+    asDrawn, view, houses, houseByName, famKey, rosterByFamily, chains, chainsByHouse, depsByHouse, crimHouseNames, crimPowers, powers, strengthOf, byId, ties, workOf: (/** @type {Rec} */ card) => officeAsHeld(personShownOf({ powerStructure: settlement.powerStructure, npcs: cards }, card)), // R90: the ruler's work is the title
     isolation: iso.applicable === true && ISOLATION_STATUSES.includes(str(iso.status)),
     imports: arr(econ.necessityImports).map(importFill).filter(Boolean),
     stressType, stresses,
@@ -610,6 +612,8 @@ export function familyCandidates(card, cards, ctx, vantage, held, opts = {}) {
     const own = ctx.chainsByHouse.get(ctx.famKey(houseKey)) || [];
     const impaired = own.filter((ch) => str(ch.status) === 'impaired');
     const target = /** @type {GoalTarget} */ ({ kind: 'house', id: houseKey });
+    // a house whose own road or water is gone grows by nothing: its lines stay in the draw, marked refused, as the charter's do
+    const noGrowth = (/** @type {Candidate[]} */ rows) => (ownRouteGone(ctx.view, houseKey) ? rows.map((c) => ({ ...c, refused: true })) : rows);
     if (hf) {
       push(cellCandidates('INSTITUTION', 'solvency', vantage, { house: hf }, ctx, held, { target }));
       // POWERS-9 (ROUND-3-CUT-INCREMENT pf#51 pf#421): the house's rights FROM those who govern are no goal of a criminal
@@ -621,7 +625,7 @@ export function familyCandidates(card, cards, ctx, vantage, held, opts = {}) {
       if (impaired.length) push(cellCandidates('INSTITUTION', 'rebuilding', vantage, { house: hf }, ctx, held, { target }));
       if (TRADING_SHELVES.includes(shelf)) {
         const others = [...new Set(own.flatMap((ch) => arr(ch.processingInstitutions).map((n) => ctx.rosterByFamily.get(ctx.famKey(n)))).filter((n) => n && n !== houseKey))];
-        for (const other of others) { const of = houseFill(other); if (of) push(cellCandidates('INSTITUTION', 'takeover', vantage, { house: hf, otherHouse: of }, ctx, held, { target: { kind: 'house', id: other } })); }
+        for (const other of others) { const of = houseFill(other); if (of) push(noGrowth(cellCandidates('INSTITUTION', 'takeover', vantage, { house: hf, otherHouse: of }, ctx, held, { target: { kind: 'house', id: other } }))); }
       }
       // a chain's name in a goal is PRINTED words (the NPCs tab, the summary, the PDF, the Foundry journal): it is the
       // name the page gives the chain (`chainPrintName`: the toll by the town's access); the target id stays the record's
@@ -641,7 +645,7 @@ export function familyCandidates(card, cards, ctx, vantage, held, opts = {}) {
         const wf = unmet ? resourceFill(ctx.needUnmetGoods(d.resource).join(' + ')) : '';
         if (wf) push(cellCandidates('SUPPLY', 'want', vantage, { resource: wf, house: hf }, ctx, held, { target }));
       }
-      if (TRADING_SHELVES.includes(shelf)) for (const ch of own.filter((x) => RUNNING_STATUSES.includes(str(x.status)))) push(cellCandidates('SUPPLY', 'expansion', vantage, { chain: str(chainPrintName(ch, ctx.view).label), house: hf }, ctx, held, { target: { kind: 'chain', id: str(ch.chainId || ch.label) } }));
+      if (TRADING_SHELVES.includes(shelf)) for (const ch of own.filter((x) => RUNNING_STATUSES.includes(str(x.status)))) push(noGrowth(cellCandidates('SUPPLY', 'expansion', vantage, { chain: str(chainPrintName(ch, ctx.view).label), house: hf }, ctx, held, { target: { kind: 'chain', id: str(ch.chainId || ch.label) } })));
     }
   }
   if (ctx.isolation) {
@@ -654,7 +658,8 @@ export function familyCandidates(card, cards, ctx, vantage, held, opts = {}) {
     if (t.covert === true || t.handler === true) continue;
     const end = String(t.from) === id ? 'from' : String(t.to) === id ? 'to' : null;
     if (!end) continue;
-    const kind = rec(rec(/** @type {Rec} */ (TIE_TYPE_TO_GOAL_SUBKIND))[str(t.type)])[end];
+    const part = t.type !== 'debtor_creditor' || ctx.asDrawn ? end : debtorOf(t, (x) => ctx.byId.get(x)) === id ? 'from' : 'to';
+    const kind = rec(rec(/** @type {Rec} */ (TIE_TYPE_TO_GOAL_SUBKIND))[str(t.type)])[part];
     const other = ctx.byId.get(String(end === 'from' ? t.to : t.from));
     if (!kind || !other) continue;
     push(cellCandidates('TIES', kind, vantage, { other: personName(other) }, ctx, held, { target: { kind: 'npc', id: String(other.id) }, refs: [String(other.id)], tie: { type: str(t.type), strength: str(t.strength) } }));
@@ -853,13 +858,13 @@ const intentAt = (intent, v) => rec(v === 'long' ? rec(intent).long : rec(intent
  * @param {Rec[]} cards the final cast (ranks, allegiances and handlers written)
  * @param {Rec[]} relationships the ties drawn over that cast
  * @param {{ fork: (label: string) => any } | null} rng the seam's stream; null deals nothing
- * @param {{ keep?: Set<string> }} [options]
+ * @param {{ keep?: Set<string>, asDrawn?: boolean }} [options] `asDrawn`: a birth's deal (`goalContextOf`)
  * @returns {Rec[]}
  */
 export function dealGoals(settlement, cards, relationships, rng, options = {}) {
   if (!rng || typeof rng.fork !== 'function' || !Array.isArray(cards) || !cards.length) return cards;
   const keep = options.keep || new Set();
-  const ctx = goalContextOf(settlement, cards, relationships);
+  const ctx = goalContextOf(settlement, cards, relationships, { asDrawn: options.asDrawn === true });
   const family = rng.fork(GOALS_FORK_LABEL);
   // GOALS-I13: the held lines map each text to its first holder (a keeper, or a card dealt earlier), whom a refusal reads
   /** @type {Map<string, string>} */ const heldShort = new Map(); /** @type {Map<string, string>} */ const heldLong = new Map();
@@ -1220,3 +1225,5 @@ import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title
 import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves
+import { debtorOf } from '../../data/people/debtorOf.js'; // who owes, as the tie's sentence says it; at the end of the file, so no cited line moves
+import { ownRouteGone } from '../../domain/institutions/ownRoute.js';
