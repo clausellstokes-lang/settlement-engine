@@ -46,7 +46,8 @@ import { anonAtCap, incrementAnonFull, incrementAnonReroll } from '../lib/anonGe
 import { REFUSAL_REASONS, refusalOf } from '../lib/refusalReasons.js';
 import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { isChunkLoadError } from '../lib/staleDeploy.js';
-import { DEFAULT_CONFIG } from './configSlice.js';
+import { checkSaid, forgeFailureReason, forgeFault, tellForgeFault, tellUnsoundRecord } from '../lib/forgeFailure.js';
+import { DEFAULT_CONFIG } from './configSlice.js'; import { sampleOf } from '../lib/sampleVisit.js';
 
 /**
  * The DISPLAY label for a size token, and the ceiling label for an account tier.
@@ -131,6 +132,7 @@ import { activateFaithIfEntitled, resetSettlementIdentity } from './settlementLi
 // 'src/store/settlementGenerateAction.js imports src/domain/edit/phantoms.js'.
 import { PHANTOM_RECORD_KEYS, isPhantomSave } from '../domain/edit/phantoms.js';
 import { loadSettlementDoor } from '../lib/settlementDoor.js';
+import { tellBroken } from '../lib/brokenDossier.js';
 
 /**
  * THE ONE SIZE A SIGNED-OUT VISITOR FORGES (the owner, 2026-10-30): a Town, the top of the
@@ -149,6 +151,30 @@ const ANON_FORGE_SIZE = ANON_SIZES[ANON_SIZES.length - 1];
  */
 const prioritiesRolled = (state, options) => state.randomSliderMode === true
   || (state.randomSliderMode == null && options?.form !== true);
+
+/**
+ * WHERE THIS FORGE STANDS, so that a throw anywhere in it can be told whole (lib/forgeFailure.js): `phase` is before the run, in it or
+ * after it, `sent` the settings as the forge was handed them.
+ * @typedef {{ phase: 'before'|'run'|'after', seed: string|null, lastStep: string|null, began: number, sent: Record<string, any>|null, asked: { size?: unknown, rolledSliders?: boolean|null } }} ForgeRun
+ */
+
+/**
+ * ONE FAILURE, TOLD ONCE: the event with its true reason, and a report where the fault is ours. Nothing of it is waited for.
+ * @param {any} error @param {ForgeRun} run
+ */
+function tellFailedForge(error, run) {
+  try {
+    const fault = forgeFault(error, run.phase);
+    tellForgeFault(error, fault, run.seed, run.lastStep ?? error?.stepId);
+    Promise.all([import('../lib/analytics.js'), import('../lib/forgedValues.js')]).then(([{ track, EVENTS }, { saidOfSettings }]) => {
+      track(EVENTS.GENERATION_FAILED, {
+        error_kind: forgeFailureReason(error, fault), last_step: run.lastStep ?? error?.stepId ?? undefined,
+        duration_ms: Math.round(clock() - run.began), ...saidOfSettings(run.sent, { ...run.asked, crises: CRISIS_KINDS }),
+      });
+    }).catch(() => {});
+  } catch { /* a report never changes what it reports on */ }
+}
+const clock = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 /** Request correlation. A counter, never a clock and never a random draw. */
 let _requestSeq = 0;
@@ -224,6 +250,21 @@ async function inThreadGeneration(request, onStep) {
  * @returns {Promise<any>} the activated settlement, or null when a gate refused
  */
 export async function generateSettlementAction(set, get, seedOverride, options) {
+  /** @type {ForgeRun} */
+  const run = { phase: 'before', seed: null, lastStep: null, began: clock(), sent: null, asked: {} };
+  try {
+    return await forge(set, get, seedOverride, options, run);
+  } catch (error) {
+    tellFailedForge(error, run);
+    throw error;
+  }
+}
+
+/**
+ * The forge itself. @param {(fn: (draft: any) => void) => void} set @param {() => any} get @param {string|undefined} seedOverride
+ * @param {any} options @param {ForgeRun} run
+ */
+async function forge(set, get, seedOverride, options, run) {
   // A refusal from a PREVIOUS attempt must not outlive this one: the reader clicked
   // again, and whatever they read before is now either cured or about to be re-raised.
   set(state => { state.lastRefusal = null; });
@@ -452,7 +493,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   const offered = phantom ? (phantomHasSeed ? String(phantomSeed) : '')
     : seedOverride || drawnName?.seedFor({ ...config, ...(settType === 'random' && allowedTiers ? { settType: ANON_FORGE_SIZE } : {}),
       _randomizePriorities: prioritiesRolled(state, options) });
-  const seed = offered || generateSeed();
+  const seed = offered || generateSeed(); run.seed = seed;
 
   const birthInputs = { ...config, ...(drawnName ? { customName: drawnName.text } : {}) };
   delete birthInputs.seed;
@@ -503,6 +544,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     ...(neighbor ? { _importedNeighbor: neighbor } : {}),
   });
 
+  run.sent = fullConfig; run.asked = { size: settType, rolledSliders: state.randomSliderMode };
   const contentRuntimeOptions = await loadSettlementContentRuntimeOptions(state);
   // THE CREATE BOUNDARY'S OTHER HALF (see `loadGenerationLawPayloads`). The
   // config above has just been minted under this build's laws, and one of those
@@ -538,14 +580,14 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // stamped here on main because the worker may not read one.
   /** @type {number[]} */
   const stepReceiptTimes = [];
-  let lastStepId = null;
   const onStep = (step) => {
     if (!step) return;
-    lastStepId = step.id ?? lastStepId;
+    run.lastStep = step.id ?? run.lastStep;
     stepReceiptTimes[step.index ?? stepReceiptTimes.length] = Date.now();
   };
 
-  const genStart = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const genStart = clock();
+  run.phase = 'run';
   let bundle;
   try {
     ({ result: bundle } = await runGeneration(request, {
@@ -554,14 +596,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       onStep,
     }));
   } catch (genErr) {
-    // Analytics — fire-and-forget GENERATION_FAILED, then re-throw so the
-    // existing propagation behaviour is unchanged (additive only).
-    import('../lib/analytics.js').then(({ track, EVENTS }) => {
-      track(EVENTS.GENERATION_FAILED, {
-        error_kind: 'exception',
-        step_name: lastStepId ?? /** @type {any} */ (genErr)?.stepId ?? undefined,
-      });
-    }).catch(() => {});
+    // Told to the site's owner by `tellFailedForge`, which the throw below reaches.
     // The throw still PROPAGATES — that behaviour is unchanged, and callers that
     // already catch it keep catching it. What is added is the record, so a surface
     // that does NOT catch (three of them did not) still has something to render.
@@ -597,7 +632,8 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     });
     endedAction('forge', 'failed', { reason: forgeReason(get().lastRefusal?.reason) }); throw genErr;
   }
-  const generationMs = Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - genStart);
+  const generationMs = Math.round(clock() - genStart);
+  run.phase = 'after';
 
   const { preservation: _preservation, resolvedConfig } = bundle;
   // GOVERNMENT ONE 3: a place forged under an earlier law comes in as a saved one does; one born under the grid is handed back as it is
@@ -711,7 +747,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   try {
     systemState = deriveSystemState(promoted);
   } catch (e) {
-    console.warn('[settlementSlice] deriveSystemState failed:', e);
+    console.warn('[settlementSlice] deriveSystemState failed:', e); tellBroken('state', e, seed);
   }
   const now = new Date().toISOString();
   set(state => {
@@ -822,6 +858,8 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     await persistSaveUpdate(promoteId, { settlement: promoted });
   }
 
+  tellUnsoundRecord(promoted, seed);
+
   // Count this anonymous generation against the daily cap. A regeneration
   // (a settlement was already on screen) spends a reroll; the first
   // generation of the day spends the full allowance. Only on success.
@@ -848,6 +886,8 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     const { extractReducedFingerprint, computeFingerprintHash, computeConfigSignature, usedRandomSentinels, extractStressorGenesis, band5 } = fp;
     const reduced = withKnownValues(extractReducedFingerprint(reconciled) || {});
     const power = reconciled?.powerStructure || {};
+    // FORGED AGAIN: a draft of this page's own was forged anew. One beside a saved settlement, on a sample's page or onto a named row is a new settlement.
+    const again = hadSettlement && !state.activeSaveId && !promoting && !sampleOf(state.settlement);
     // The variance grouping key (config_signature) + an output identity hash
     // (content_hash) are async (SubtleCrypto); resolve them, but never let a
     // hashing hiccup drop the event.
@@ -869,13 +909,14 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       // §1.2 settlement-construction grouping: the priority-profile cluster the user
       // asked for, joined to the outcome fingerprint — the demand signal for what
       // players build (never ids/names; a coarse enum off the config sliders).
-      config_archetype: configArchetype(resolvedConfig),
+      // One rolled by the forge is nobody's profile and is left out.
+      ...(resolvedConfig?._randomizePriorities ? null : { config_archetype: configArchetype(resolvedConfig) }),
       used_random_sentinels: usedRandomSentinels(resolvedConfig),
-      is_regeneration: hadSettlement,
-      duration_ms: generationMs,
+      is_regeneration: again,
+      duration_ms: generationMs, ...checkSaid(reconciled),
       conflict_count: Array.isArray(power.conflicts) ? power.conflicts.length : 0,
       relationship_count: Array.isArray(reconciled?.relationships) ? reconciled.relationships.length : 0,
-      service_count: Array.isArray(reconciled?.services) ? reconciled.services.length : 0,
+      service_count: Object.values(reconciled?.availableServices || {}).reduce((n, of) => n + (Array.isArray(of) ? of.length : 0), 0),
       hook_count: hooks,
       legitimacy_band: band5(power.publicLegitimacy?.score),
       defense_readiness: reconciled?.defenseProfile?.readiness?.label,
@@ -890,7 +931,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     // neighbour bias (which axes it shifted), only when a neighbour was bound.
     const neigh = extractNeighbourGenerated(reconciled);
     if (neigh) track(EVENTS.NEIGHBOUR_GENERATED, withKnownValues(neigh));
-    if (hadSettlement) {
+    if (again) {
       track(EVENTS.REGENERATION_TRIGGERED, { regen_mode: 'full', config_signature });
     }
     (await import('../lib/balanceCodes.js')).measured('forged', reconciled);

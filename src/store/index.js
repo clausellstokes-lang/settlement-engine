@@ -202,11 +202,8 @@ export const useStore = create(
 // when it loads with its real consumers.
 setCustomContentSource(() => useStore.getState().customContent); holdStore(useStore); // the notes' lazy leaf reads the store there (store/heldStore.js)
 
-// R-14 CRASH FORENSICS: register the reproduction-coordinate provider so any
-// client error report carries the active world's seed + tick + flags_on. Reads
-// only scalars off the live state; errorReporter whitelists again before send —
-// never world state, never PII. (errorReporter stays store-free; the store
-// injects the reader, mirroring the custom-content seam above.)
+// A crash report says which settlement it was about, by its seed alone: the store hands the reader in,
+// so that errorReporter stays free of the store (lib/crashForensics.js).
 setCrashForensics(() => buildCrashForensics(useStore.getState()));
 
 // ── P101 / X-3 — Auth intent handlers ───────────────────────────────────

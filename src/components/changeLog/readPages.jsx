@@ -2,6 +2,7 @@ import { Component, startTransition } from 'react';
 import { createRoot } from 'react-dom/client';
 import { loadVoices } from '../primitives/CardVoice.jsx';
 import { loadPowerSays } from '../../lib/powerSays.js';
+import { reportError } from '../../lib/errorReporter.js';
 import { blocksRead } from './pageRead.js';
 import { PAGE_ORDER } from './dossierPages.js';
 import { hookNamesFor } from './pagesReader.js';
@@ -34,12 +35,12 @@ export const freeMoment = () => new Promise((done) => {
   else setTimeout(done, 0);
 });
 
-/** Says that the pages beneath it could not be drawn. @extends {Component<{ onFailed: () => void, children?: import('react').ReactNode }>} */
+/** Says that the pages beneath it could not be drawn, to the reading and to the site's owner. @extends {Component<{ onFailed: () => void, seed: string|null, children?: import('react').ReactNode }>} */
 class Fallen extends Component {
-  /** @param {{ onFailed: () => void, children?: import('react').ReactNode }} props */
+  /** @param {{ onFailed: () => void, seed: string|null, children?: import('react').ReactNode }} props */
   constructor(props) { super(props); this.state = { fallen: false }; }
   static getDerivedStateFromError() { return { fallen: true }; }
-  componentDidCatch() { this.props.onFailed(); }
+  componentDidCatch(/** @type {unknown} */ error) { reportError(error, { kind: 'dossier.past.whole', seed: this.props.seed }); this.props.onFailed(); }
   render() { return /** @type {{ fallen: boolean }} */ (this.state).fallen ? null : this.props.children; }
 }
 
@@ -60,7 +61,7 @@ function drawing(PastDossier, state) {
       /** @type {{ page: string | null, pages: string[] } | null} */
       let told = null;
       const onPage = (/** @type {string | null} */ drawn, /** @type {string[]} */ pages) => { if (drawn === page || drawn === null) { told = { page: drawn, pages }; spoke(); } };
-      startTransition(() => { root.render(<Fallen onFailed={fell}><PastDossier state={state} page={page} onPage={onPage} bare /></Fallen>); });
+      startTransition(() => { root.render(<Fallen onFailed={fell} seed={state.settlement?._seed ?? null}><PastDossier state={state} page={page} onPage={onPage} bare /></Fallen>); });
       let [waited, from] = [0, Date.now()];
       // the page is at rest when two turns in a row leave it as it is
       for (let still = 0, stood = -1; still < 2;) {

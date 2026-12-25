@@ -22,7 +22,7 @@
 // unaffected either way (the inspector is itself lazy); what this buys is the
 // Herald's own open cost. @enforced-by tests/build/heraldRegisterDoorsLazy.test.js
 
-import { lazy, useState } from 'react';
+import { useState } from 'react'; import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { BookOpen, LayoutList } from 'lucide-react';
 
 import { BODY, BORDER, CARD_ALT, FS, GOLD, INK, RED, SECOND, SP, sans } from '../theme.js';

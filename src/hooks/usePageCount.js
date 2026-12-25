@@ -69,12 +69,25 @@ export function useDossierPage(tab, reader) {
     now.tab = dossierCode(tab);
     now.surface = reader ? 'reader' : 'own';
     soon();
-    const pressed = now.pressed;
-    now.pressed = null;
-    if (pressed !== null && typeof requestAnimationFrame === 'function') requestAnimationFrame(() => tookTime('dossier_page', clock() - pressed));
     return () => { now.tab = null; soon(); };
   }, [tab, reader]);
 }
 
 /** A press that opens a settlement's page: the drawing is timed from here. */
 export function pagePressed() { now.pressed = clock(); }
+
+/** The pressed page broke: there is no drawing to time, and none that a later "Try again" may be counted from. */
+export function pageBroke() { now.pressed = null; }
+
+/**
+ * Stands beside a settlement's page, inside its boundary and its Suspense: so it is drawn when the page itself is, and never for one whose file
+ * is still on its way or which broke. @param {{ page: string }} props
+ */
+export function PageTimed({ page }) {
+  useEffect(() => {
+    const pressed = now.pressed;
+    now.pressed = null;
+    if (pressed !== null && typeof requestAnimationFrame === 'function') requestAnimationFrame(() => tookTime('dossier_page', clock() - pressed));
+  }, [page]);
+  return null;
+}

@@ -6,6 +6,7 @@ import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { applyTownChange } from '../../domain/townEdit/door.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, selectTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 import { nameOf } from '../../domain/rulingPower.js';
 import { governmentNameOf } from '../../domain/seat/governmentRecord.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
@@ -200,113 +201,115 @@ export default function TownPowersPage({ saveId, onClose }) {
     setSaving(true);
     setSaveFault(null);
     setRefused(null);
-    // THE RECORD HAS LANDED AND A CARRY IS STILL OWED: this press does that alone
-    if (owedRef.current) {
-      const done = await carryLate();
-      setWorking(false);
-      setSaving(false);
-      if (done !== true) { setSaveFault(done === 'gone' ? 'save_failed' : 'hides_owed'); return; }
-      setOwed(false);
-      finish();
-      return;
-    }
-    const stop = (/** @type {{ code: string, detail?: unknown, at?: string }} */ why) => { setWorking(false); setSaving(false); setRefused(why); };
-    if (moved) {
-      // THE GUARD BEFORE THE DOOR (the chair's ruling of 19:41 UTC, point 3): each new name asked of the town and of the row's narrative
-      // copy, as the library's Edit Names row asks it; a hold is refused in place
-      for (const [from, to] of renames) {
-        const hold = powerNameHeldBy(town, from, settled(to), row?.aiData);
-        if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}`, at: from }); return; }
+    try {
+      // THE RECORD HAS LANDED AND A CARRY IS STILL OWED: this press does that alone
+      if (owedRef.current) {
+        const done = await carryLate();
+        if (done !== true) { setSaveFault(done === 'gone' ? 'save_failed' : 'hides_owed'); return; }
+        setOwed(false);
+        finish();
+        return;
       }
-      if (ruleMoved) {
-        const hold = powerNameHeldBy(after ?? town, after ? governmentNameOf(after) : ruleStored, settled(String(typedRule)), row?.aiData);
-        if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
-      }
-      // the answers that were told are the ones taken: nothing is worked again
-      for (const [i, change] of chosen.entries()) {
-        const taken = await applyTownEditChange(get, set, change, { door: () => ({ ok: true, ...laid[i] }) });
-        if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
-        const ruler = change.kind === CHOOSE_RULER;
-        (ruler ? setPickRuler : setPick)(null); usedTool('powers', ruler ? 'ruler_chosen' : 'government_chosen');
-      }
-      if (renames.length) {
-        const taken = await applyTownEditChange(get, set, { kind: 'rename-powers', renames });
-        if (!taken.ok) {
-          // which name was refused: the door asked of each change alone, of the town as the steps before it left it, and the first that it refuses alike (row 451)
-          const stand = selectTownEdit(get())?.town?.settlement ?? town;
-          const at = renames.find((pair) => { const one = applyTownChange({ ...row, settlement: stand }, { kind: 'rename-powers', renames: [pair] }); return !one.ok && one.code === taken.code; })?.[0];
-          stop({ code: taken.code, detail: taken.detail, at }); return;
+      const stop = (/** @type {{ code: string, detail?: unknown, at?: string }} */ why) => { setRefused(why); };
+      if (moved) {
+        // THE GUARD BEFORE THE DOOR (the chair's ruling of 19:41 UTC, point 3): each new name asked of the town and of the row's narrative
+        // copy, as the library's Edit Names row asks it; a hold is refused in place
+        for (const [from, to] of renames) {
+          const hold = powerNameHeldBy(town, from, settled(to), row?.aiData);
+          if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}`, at: from }); return; }
         }
-        setTyped({}); usedTool('powers', 'names_changed');
+        if (ruleMoved) {
+          const hold = powerNameHeldBy(after ?? town, after ? governmentNameOf(after) : ruleStored, settled(String(typedRule)), row?.aiData);
+          if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
+        }
+        // the answers that were told are the ones taken: nothing is worked again
+        for (const [i, change] of chosen.entries()) {
+          const taken = await applyTownEditChange(get, set, change, { door: () => ({ ok: true, ...laid[i] }) });
+          if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
+          const ruler = change.kind === CHOOSE_RULER;
+          (ruler ? setPickRuler : setPick)(null); usedTool('powers', ruler ? 'ruler_chosen' : 'government_chosen');
+        }
+        if (renames.length) {
+          const taken = await applyTownEditChange(get, set, { kind: 'rename-powers', renames });
+          if (!taken.ok) {
+            // which name was refused: the door asked of each change alone, of the town as the steps before it left it, and the first that it refuses alike (row 451)
+            const stand = selectTownEdit(get())?.town?.settlement ?? town;
+            const at = renames.find((pair) => { const one = applyTownChange({ ...row, settlement: stand }, { kind: 'rename-powers', renames: [pair] }); return !one.ok && one.code === taken.code; })?.[0];
+            stop({ code: taken.code, detail: taken.detail, at }); return;
+          }
+          setTyped({}); usedTool('powers', 'names_changed');
+        }
+        if (ruleMoved) {
+          const taken = await applyTownEditChange(get, set, { kind: 'rename-government', to: settled(String(typedRule)) });
+          if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
+          setTypedRule(null); usedTool('powers', 'government_renamed');
+        }
       }
-      if (ruleMoved) {
-        const taken = await applyTownEditChange(get, set, { kind: 'rename-government', to: settled(String(typedRule)) });
-        if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
-        setTypedRule(null); usedTool('powers', 'government_renamed');
+      // THE SAVED ROW, READ FRESH AT EVERY PRESS (TOWN SECOND 8, unit 7 (c)): the one row as it stands now, before the check and before
+      // any eye is written; a read that fails or finds no row refuses the Save in place, the working copy kept. Its hides are the
+      // ones judged and carried, never the ones this page was opened with, and are laid on the store's row once the check has passed.
+      let fresh = await saves.read(saveId).catch(() => null);
+      if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
+      // A TOWN THE SAVED ROW SHOWS CANON IS NOT CHANGED HERE, though this device's copy of the row does not show it yet: refused in
+      // place, before the check, with nothing written and the working copy kept
+      if (isCanonSave(fresh)) { stop({ code: 'canon_locked' }); return; }
+      // THE SAVED TOWN MUST STILL BE THE ONE THIS WORKING COPY WAS OPENED ON: the fresh row's record against the working copy's base (the
+      // record alone, its keys in any order; the two clocks of a row are not compared); a town that has moved refuses the Save in
+      // place, before the check, with nothing written and the working copy kept
+      // THE SAVED ROW MAY ALSO HOLD THE VERY RECORD THIS WORKING COPY WRITES (a write the server took, its answer lost; the stamp the
+      // server writes beside it aside): no town has moved.
+      // A ROW THAT DIFFERS WHILE A WRITE OF THIS TOWN FROM THIS DEVICE HAS NOT LANDED is not a change made somewhere else: could not save
+      const edit = get()[TOWN_EDIT_KEY];
+      const wanted = edit?.steps?.length ? edit.steps[edit.steps.length - 1].town?.settlement ?? null : null;
+      const holds = (/** @type {any} */ r) => sameRecord(unstamped(r.settlement ?? null), unstamped(edit?.base?.settlement ?? base))
+        || !!(wanted && sameRecord(unstamped(r.settlement ?? null), unstamped(wanted)));
+      // A WRITE OF THIS TOWN FROM THIS DEVICE THAT WAITS IS TRIED AGAIN FIRST (the chair's ruling, M2): where nothing of it waits after
+      // the try, the row is read again and the press judged on it as it stands
+      if (!holds(fresh) && saveWriteWaiting(saveId)) {
+        await retryOutboxPersist();
+        if (!saveWriteWaiting(saveId)) {
+          fresh = await saves.read(saveId).catch(() => null);
+          if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
+          if (isCanonSave(fresh)) { stop({ code: 'canon_locked' }); return; }
+        }
       }
-    }
-    // THE SAVED ROW, READ FRESH AT EVERY PRESS (TOWN SECOND 8, unit 7 (c)): the one row as it stands now, before the check and before
-    // any eye is written; a read that fails or finds no row refuses the Save in place, the working copy kept. Its hides are the
-    // ones judged and carried, never the ones this page was opened with, and are laid on the store's row once the check has passed.
-    let fresh = await saves.read(saveId).catch(() => null);
-    if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
-    // A TOWN THE SAVED ROW SHOWS CANON IS NOT CHANGED HERE, though this device's copy of the row does not show it yet: refused in
-    // place, before the check, with nothing written and the working copy kept
-    if (isCanonSave(fresh)) { stop({ code: 'canon_locked' }); return; }
-    // THE SAVED TOWN MUST STILL BE THE ONE THIS WORKING COPY WAS OPENED ON: the fresh row's record against the working copy's base (the
-    // record alone, its keys in any order; the two clocks of a row are not compared); a town that has moved refuses the Save in
-    // place, before the check, with nothing written and the working copy kept
-    // THE SAVED ROW MAY ALSO HOLD THE VERY RECORD THIS WORKING COPY WRITES (a write the server took, its answer lost; the stamp the
-    // server writes beside it aside): no town has moved.
-    // A ROW THAT DIFFERS WHILE A WRITE OF THIS TOWN FROM THIS DEVICE HAS NOT LANDED is not a change made somewhere else: could not save
-    const edit = get()[TOWN_EDIT_KEY];
-    const wanted = edit?.steps?.length ? edit.steps[edit.steps.length - 1].town?.settlement ?? null : null;
-    const holds = (/** @type {any} */ r) => sameRecord(unstamped(r.settlement ?? null), unstamped(edit?.base?.settlement ?? base))
-      || !!(wanted && sameRecord(unstamped(r.settlement ?? null), unstamped(wanted)));
-    // A WRITE OF THIS TOWN FROM THIS DEVICE THAT WAITS IS TRIED AGAIN FIRST (the chair's ruling, M2): where nothing of it waits after
-    // the try, the row is read again and the press judged on it as it stands
-    if (!holds(fresh) && saveWriteWaiting(saveId)) {
-      await retryOutboxPersist();
-      if (!saveWriteWaiting(saveId)) {
-        fresh = await saves.read(saveId).catch(() => null);
-        if (!fresh || typeof fresh !== 'object') { stop({ code: 'save_failed' }); return; }
-        if (isCanonSave(fresh)) { stop({ code: 'canon_locked' }); return; }
+      if (!holds(fresh)) {
+        stop({ code: saveWriteWaiting(saveId) ? 'save_failed' : 'saved_town_moved' });
+        return;
       }
-    }
-    if (!holds(fresh)) {
-      stop({ code: saveWriteWaiting(saveId) ? 'save_failed' : 'saved_town_moved' });
-      return;
-    }
-    // THE GUARD ASKED AGAIN WITH THE SAVED ROW'S OWN NARRATIVE COPY, as read now (the copy this device holds may be an older one): every
-    // rename step of the working copy, each with the town before it; a hold is refused in place, nothing written
-    let was = edit?.base?.settlement ?? base;
-    for (const step of Array.isArray(edit?.steps) ? edit.steps : []) {
-      for (const [from, to] of step?.change?.kind === 'rename-powers' && Array.isArray(step.change.renames) ? step.change.renames : []) {
-        const hold = powerNameHeldBy(was, from, settled(String(to ?? '')), fresh.aiData);
-        if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
+      // THE GUARD ASKED AGAIN WITH THE SAVED ROW'S OWN NARRATIVE COPY, as read now (the copy this device holds may be an older one): every
+      // rename step of the working copy, each with the town before it; a hold is refused in place, nothing written
+      let was = edit?.base?.settlement ?? base;
+      for (const step of Array.isArray(edit?.steps) ? edit.steps : []) {
+        for (const [from, to] of step?.change?.kind === 'rename-powers' && Array.isArray(step.change.renames) ? step.change.renames : []) {
+          const hold = powerNameHeldBy(was, from, settled(String(to ?? '')), fresh.aiData);
+          if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
+        }
+        was = step?.town?.settlement ?? was;
       }
-      was = step?.town?.settlement ?? was;
-    }
-    const writings = fresh.gallery_member_overrides ?? null;
-    // THE CHECK, ON EVERY PRESS (the chair's rulings of 21:02 and 21:13 UTC): over every rename step the working copy holds, the step kept
-    // in the unsaved working copy, before any eye is written and before the record; the row's writings as just read
-    const check = renameSaveCheck(writings, edit?.base?.settlement ?? base, edit?.steps);
-    if (check.refuse !== null) { stop({ code: 'shared_details', detail: check.refuse }); return; }
-    // the row's hides as just read are laid on the store's row only once the check has passed: a refused Save changes nothing
-    get().updateSavedSettlement?.(saveId, { gallery_member_overrides: writings });
-    // THE RECORD FIRST (the chair's order on the database half's eye door, which refuses an address the saved town does not yet hold):
-    // no hide is closed before the record's write; each card hide's new address is closed by the carry after it
-    const due = { baseTown: edit?.base?.settlement ?? base, steps: Array.isArray(edit?.steps) ? edit.steps : [] };
-    const result = await saveTownEdit(get, set);
-    if (!result.ok) { setWorking(false); setSaving(false); setSaveFault(result.code); return; }
-    // THE RECORD HAS LANDED: the row read again, and a hide that appeared since the first read carried, before success is told
-    owedRef.current = due; countPicked(due.baseTown, due.steps.map((s) => s?.change)); measureSaved(get(), saveId);
-    const done = await carryLate();
-    setWorking(false);
-    setSaving(false);
-    // THE RECORD HAS LANDED: told as saved with the hide still owed, unless the read found no row
-    if (done !== true) { setOwed(true); setSaveFault(done === 'gone' ? 'save_failed' : 'hides_owed'); return; }
-    usedTool('town_page', 'save', { part: 'powers' }); finish();
+      const writings = fresh.gallery_member_overrides ?? null;
+      // THE CHECK, ON EVERY PRESS (the chair's rulings of 21:02 and 21:13 UTC): over every rename step the working copy holds, the step kept
+      // in the unsaved working copy, before any eye is written and before the record; the row's writings as just read
+      const check = renameSaveCheck(writings, edit?.base?.settlement ?? base, edit?.steps);
+      if (check.refuse !== null) { stop({ code: 'shared_details', detail: check.refuse }); return; }
+      // the row's hides as just read are laid on the store's row only once the check has passed: a refused Save changes nothing
+      get().updateSavedSettlement?.(saveId, { gallery_member_overrides: writings });
+      // THE RECORD FIRST (the chair's order on the database half's eye door, which refuses an address the saved town does not yet hold):
+      // no hide is closed before the record's write; each card hide's new address is closed by the carry after it
+      const due = { baseTown: edit?.base?.settlement ?? base, steps: Array.isArray(edit?.steps) ? edit.steps : [] };
+      const result = await saveTownEdit(get, set);
+      if (!result.ok) { setSaveFault(result.code); return; }
+      // THE RECORD HAS LANDED: the row read again, and a hide that appeared since the first read carried, before success is told
+      owedRef.current = due; countPicked(due.baseTown, due.steps.map((s) => s?.change)); measureSaved(get(), saveId);
+      const done = await carryLate();
+      // THE RECORD HAS LANDED: told as saved with the hide still owed, unless the read found no row
+      if (done !== true) { setOwed(true); setSaveFault(done === 'gone' ? 'save_failed' : 'hides_owed'); return; }
+      usedTool('town_page', 'save', { part: 'powers' }); finish();
+    } catch (error) {
+      // once the record has landed what is owed is the carry of its hides, and the next press does that alone
+      setSaveFault(owedRef.current ? 'hides_owed' : 'save_failed'); if (owedRef.current) setOwed(true);
+      tellBroken('edit.page', error, base?._seed);
+    } finally { setWorking(false); setSaving(false); }
   };
   const onCancel = () => { usedTool('town_page', 'cancel', { part: 'powers' }); if (moved || count || owed) setAsking(() => close); else close(); };
 

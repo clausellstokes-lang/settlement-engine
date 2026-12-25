@@ -6,6 +6,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { askTownEditChange, beginTownEdit, applyTownEditChange, cancelTownEdit, layBackTownEdit, stepBackTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { tellBroken } from '../../lib/brokenDossier.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { cardPartAddress } from '../../domain/editKit/partFields.js';
@@ -197,7 +198,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       .then((boundary) => boundary.loadGenerationLawPayloads())
       .then(() => Promise.all([import('../../domain/townEdit/personAttribute.js'), import('../../domain/townEdit/addPerson.js'), import('../../domain/townEdit/typedWords.js')]))
       .then(([attributes, adding, words]) => { if (live) setDomain({ options: attributes.personAttributeOptions, roles: adding.addablePersonRoles(), nameMax: adding.TYPED_NAME_MAX, bound: adding.typedBound, drawNew: words.drawPoolName, drawName: attributes.drawNameOption }); })
-      .catch(() => { if (live) setOpenFault('page_unavailable'); });
+      .catch((error) => { if (live) setOpenFault('page_unavailable'); tellBroken('edit.page', error); });
     return () => { live = false; };
   }, []);
 
@@ -275,10 +276,14 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const step = (change, how = {}) => inTurn(async () => {
     setWorking(true);
     setRefused(null);
-    const result = await applyTownEditChange(get, set, change, how);
-    setWorking(false);
-    if (!result.ok) { setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined, of: JSON.stringify(change) }); return null; }
-    return result;
+    try {
+      const result = await applyTownEditChange(get, set, change, how);
+      if (!result.ok) { setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined, of: JSON.stringify(change) }); return null; }
+      return result;
+    } catch (error) {
+      setRefused({ code: 'refused', of: JSON.stringify(change) }); tellBroken('edit.page', error, base?._seed);
+      return null;
+    } finally { setWorking(false); }
   });
   /** "DELETE" CHOSEN OR LET GO: the page's steps give way to the one removal, and are laid again as they were. In its turn: a press on "Yes" straight
    * from a line comes after that line's words. @param {boolean} yes */
@@ -287,17 +292,20 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     if (yes === !!kept || !card) return;
     setWorking(true);
     setRefused(null);
-    const now = get()[TOWN_EDIT_KEY]?.steps ?? [];
-    const back = kept ? kept.changes : now.map((/** @type {any} */ s) => s.change);
-    if (yes) putAside({ changes: back, town: now.length ? now[now.length - 1].town?.settlement || base : base });
-    for (let n = 0; n < now.length; n += 1) stepBackTownEdit(get, set);
-    const result = yes ? await applyTownEditChange(get, set, { kind: 'remove-person', id: String(card.id) }) : null;
-    if (result && !result.ok) setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined });
-    if (!result?.ok) {
-      for (const change of back) await applyTownEditChange(get, set, change);
-      putAside(null);
-    }
-    setWorking(false);
+    try {
+      const now = get()[TOWN_EDIT_KEY]?.steps ?? [];
+      const back = kept ? kept.changes : now.map((/** @type {any} */ s) => s.change);
+      if (yes) putAside({ changes: back, town: now.length ? now[now.length - 1].town?.settlement || base : base });
+      for (let n = 0; n < now.length; n += 1) stepBackTownEdit(get, set);
+      const result = yes ? await applyTownEditChange(get, set, { kind: 'remove-person', id: String(card.id) }) : null;
+      if (result && !result.ok) setRefused({ code: result.code, detail: 'detail' in result ? result.detail : undefined });
+      if (!result?.ok) {
+        for (const change of back) await applyTownEditChange(get, set, change);
+        putAside(null);
+      }
+    } catch (error) {
+      setRefused({ code: 'refused' }); tellBroken('edit.page', error, base?._seed);
+    } finally { setWorking(false); }
   });
   const partOf = (key) => PARTS.find(([k]) => k === key);
   /** A ready one by its words: how they deal is read by its line, and pressed by its row's own key (row 434). @param {string} key @param {string} option */
@@ -376,13 +384,18 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     };
     if (line !== traitStands(key)) {
       setWorking(true);
-      const first = edit.steps.findIndex(isIt);
-      const from = first < 0 ? edit.steps : edit.steps.slice(0, first);
-      const since = first < 0 ? [] : edit.steps.slice(first).filter((/** @type {any} */ s) => !isIt(s)).map((/** @type {any} */ s) => s.change);
-      const put = line === traitStands(key, from[from.length - 1]?.town?.settlement ?? base) ? [] : [change];
-      let result = await worked(from, [...put, ...since]);
-      if (!result.ok && result.one !== change) result = await worked(edit.steps, [change]);
-      setWorking(false);
+      let result;
+      try {
+        const first = edit.steps.findIndex(isIt);
+        const from = first < 0 ? edit.steps : edit.steps.slice(0, first);
+        const since = first < 0 ? [] : edit.steps.slice(first).filter((/** @type {any} */ s) => !isIt(s)).map((/** @type {any} */ s) => s.change);
+        const put = line === traitStands(key, from[from.length - 1]?.town?.settlement ?? base) ? [] : [change];
+        result = await worked(from, [...put, ...since]);
+        if (!result.ok && result.one !== change) result = await worked(edit.steps, [change]);
+      } catch (error) {
+        tellBroken('edit.page', error, base?._seed);
+        result = { ok: false, code: 'refused', detail: undefined };
+      } finally { setWorking(false); }
       if (!result.ok) { setRefused({ code: String(result.code), detail: result.detail, of: JSON.stringify(change) }); return false; }
       if (!laySteps(result.steps).ok) return false;
     }
@@ -458,18 +471,22 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     if (saving || hash.unfinished()) return;
     setSaving(true);
     setSaveFault(null); const counted = tally.saving();
-    // the line that is still being written, and the one the press itself left, go in first; one that is refused keeps the page open
-    await turn.current;
-    for (const key of aside ? [] : Object.keys(written.current)) if (!(await take(key))) { setSaving(false); return; }
-    const now = get()[TOWN_EDIT_KEY]?.steps ?? [];
-    const changes = aside ? aside.changes : now.map((/** @type {any} */ s) => s.change);
-    const result = now.length ? await saveOverOlderWords(get, set, changes.some((/** @type {any} */ c) => c?.attribute === 'constraint') ? address : null) : { ok: true, code: '' };
-    setSaving(false);
-    if (!result.ok) { setSaveFault(result.code); return; }
-    clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) }); counted(!aside);
-    closedRef.current = true;
-    if (!now.length) cancelTownEdit(get, set);
-    onClose();
+    try {
+      // the line that is still being written, and the one the press itself left, go in first; one that is refused keeps the page open
+      await turn.current;
+      for (const key of aside ? [] : Object.keys(written.current)) if (!(await take(key))) return;
+      const now = get()[TOWN_EDIT_KEY]?.steps ?? [];
+      const changes = aside ? aside.changes : now.map((/** @type {any} */ s) => s.change);
+      const result = now.length ? await saveOverOlderWords(get, set, changes.some((/** @type {any} */ c) => c?.attribute === 'constraint') ? address : null) : { ok: true, code: '' };
+      if (!result.ok) { setSaveFault(result.code); return; }
+      clearGuard.current();
+      closedRef.current = true;
+      if (!now.length) cancelTownEdit(get, set);
+      onClose();
+      usedTool('town_page', 'save', { part: townPageCode(kind) }); counted(!aside);
+    } catch (error) {
+      setSaveFault('save_failed'); tellBroken('edit.page', error, base?._seed);
+    } finally { setSaving(false); }
   };
   const onCancel = () => { usedTool('town_page', 'cancel', { part: townPageCode(kind) }); if (dirty) setAsking(() => close); else close(); };
 

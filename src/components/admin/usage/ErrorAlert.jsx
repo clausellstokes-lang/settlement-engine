@@ -1,21 +1,24 @@
-/** ErrorAlert.jsx - one line: the kinds of error in the last hour against the alert's threshold (migration 167). */
-import { callAdmin } from '../../../lib/usageReports.js';
+/**
+ * ErrorAlert.jsx - the one line above the tabs: the settlements that broke in the last hour, and the kinds of error against the
+ * alert's threshold (migration 167). It turns red at one broken settlement: one fault that meets everybody is one kind of error.
+ */
 import { FS, SECOND, SP, sans, swatch } from '../../theme.js';
-import { useAsked, useUsage } from './UsageData.jsx';
+import { useErrorAnswer } from './UsageData.jsx';
 import { num } from './usageMath.js';
 
 export default function ErrorAlert() {
-  const { stamp } = useUsage();
-  const { loading, error, data } = useAsked(`alert ${stamp}`, () => callAdmin({ action: 'get_client_error_dashboard' }));
+  const { loading, error, data } = useErrorAnswer();
   const style = { margin: `0 0 ${SP.md}px`, fontFamily: sans, fontSize: FS.sm, color: SECOND };
   if (loading) return <p style={style}>Reading the errors of the last hour…</p>;
   if (error || !data?.alert) return <p role="alert" style={{ ...style, color: swatch.danger }}>The errors of the last hour did not load. Press “Reload”.</p>;
   const alert = data.alert;
-  const over = alert.over_threshold === true;
+  const broken = data.brokenLastHour;
+  const over = alert.over_threshold === true || num(broken) > 0;
   return (
     <p role={over ? 'alert' : undefined} style={{ ...style, color: over ? swatch.danger : SECOND, fontWeight: over ? 700 : 400 }}>
-      {over ? 'Alert: ' : ''}{num(alert.distinct_signatures)} {num(alert.distinct_signatures) === 1 ? 'kind' : 'kinds'} of error ({num(alert.total_events)} in all)
-      {' '}in the last hour. The alert goes off above {alert.threshold} kinds.
+      {over ? 'Alert: ' : ''}{broken == null ? '' : `${num(broken)} broken ${num(broken) === 1 ? 'settlement' : 'settlements'} and `}
+      {num(alert.distinct_signatures)} {num(alert.distinct_signatures) === 1 ? 'kind' : 'kinds'} of error ({num(alert.total_events)} in all)
+      {' '}in the last hour. The alert goes off {broken == null ? '' : 'at one broken settlement, or '}above {alert.threshold} kinds.
     </p>
   );
 }
