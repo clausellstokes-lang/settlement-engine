@@ -62,9 +62,9 @@ async function open(browser, how, path, before = async () => {}) {
 }
 const wheelUp = async (page, turns = 14) => { for (let i = 0; i < turns; i += 1) { await page.mouse.wheel(0, -100); await page.waitForTimeout(20); } };
 /** One whole pull by the wheel. The page takes 160 ms without a turn for a hand that has stopped (lib/topPicture.js, QUIET_MS); where a busy machine left
- * such a gap between two turns, that was no whole pull, and it is made again from rest. An even pull is made once, whatever came of it. */
+ * such a gap between two turns, that was no whole pull, and it is made once more from rest. An even pull is made once, whatever came of it. */
 async function wholePull(page) {
-  for (let tries = 0; tries < 5; tries += 1) {
+  for (const again of [true, false]) {
     await page.evaluate(() => {
       window.__gap = 0; let last = 0;
       window.__heard = () => { const now = performance.now(); if (last) window.__gap = Math.max(window.__gap, now - last); last = now; };
@@ -72,7 +72,7 @@ async function wholePull(page) {
     });
     await wheelUp(page);
     const gap = await page.evaluate(() => { window.removeEventListener('wheel', window.__heard); return window.__gap; });
-    if (gap > 0 && gap < 150) return;
+    if (!again || (gap > 0 && gap < 150)) return;
     await page.waitForFunction(() => !document.querySelector('[data-top-pull]'));
     await page.waitForTimeout(800); // a page stands at its top for 700 ms before a pull begins
   }
