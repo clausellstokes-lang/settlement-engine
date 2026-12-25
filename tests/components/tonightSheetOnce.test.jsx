@@ -116,7 +116,7 @@ beforeAll(() => {
     const settlement = generateSettlementPipeline(config, null, { seed, customContent: {} });
     const surfaces = {};
     {
-      const { container } = render(<TableView settlement={settlement} onClose={() => {}} />);
+      const { container } = render(<TableView settlement={settlement} audience="owner" onClose={() => {}} />);
       const sheets = [...container.querySelectorAll('[data-tonight-sheet]')];
       surfaces.table = { count: sheets.length, all: container.textContent, first: sheets[0]?.firstElementChild?.textContent || '' };
       cleanup();
@@ -128,7 +128,7 @@ beforeAll(() => {
       cleanup();
     }
     const vm = buildViewModel({ settlement });
-    const pdf = deepText(TonightAtTheTable({ settlement, narrativeMode: false, vm }));
+    const pdf = deepText(TonightAtTheTable({ settlement, narrativeMode: false, vm, audience: 'owner' }));
     // the chapter's first line is the one after its title band (the running header carries the name)
     const band = pdf.indexOf(TONIGHT_COPY.title);
     surfaces.pdf = { count: pdf.filter((t) => t === TONIGHT_COPY.title).length, all: pdf.join(' '), first: band < 0 ? '' : pdf.slice(band + 1, band + 3).join(' ') };
@@ -137,7 +137,7 @@ beforeAll(() => {
     const journal = String(page?.markdown || '').replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
       .replace(/\\([\\`*_{}[\]()#+\-.!|>~])/g, '$1');
     surfaces.journal = { count: page ? 1 : 0, all: journal, first: journal.split('\n').slice(0, 2).join(' ') };
-    ROWS.push({ seed, settlement, sheet: composeTonightSheet(settlement), surfaces });
+    ROWS.push({ seed, settlement, sheet: composeTonightSheet(settlement, { audience: 'owner' }), surfaces }); // TONIGHT 2026-12-25: the maker's own sheet, which these surfaces print
   }
 }, 600000);
 afterEach(cleanup);

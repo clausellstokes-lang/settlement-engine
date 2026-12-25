@@ -220,7 +220,7 @@ export function SettlementPDF({
           without History (campaign_state) prints the tension descriptions and the historical
           character on the Overview in full; with it, the Overview carries their labels. */}
       {inc('overview')            && <Overview             settlement={safe} chapter={chapterOf('overview')} narrativeMode={useAi} vm={vm} stateProse={stateProse} historyPrinted={inc('historyFounding')} historyNo={chapterNo('history')} />}
-      {inc('tonightAtTheTable')   && <TonightAtTheTable    settlement={safe} chapter={chapterOf('tonight')} narrativeMode={useAi} vm={vm} />}
+      {inc('tonightAtTheTable')   && <TonightAtTheTable    settlement={safe} chapter={chapterOf('tonight')} narrativeMode={useAi} vm={vm} audience={variantSpec.audience} />}
       {showState                  && <SystemStateSnapshot  settlement={safe} chapter={chapterOf('state')} narrativeMode={useAi} vm={vm} />}
       {inc('plotHooks')           && <PlotHooks            settlement={safe} chapter={chapterOf('plotHooks')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('services')            && <Services             settlement={safe} chapter={chapterOf('services')} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}

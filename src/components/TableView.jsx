@@ -100,7 +100,7 @@ export default function TableView({ settlement, onClose, audience = undefined })
     };
   }, []);
 
-  const sheet = useMemo(() => composeTonightSheet(printRecordOf(settlement, { audience })), [settlement, audience]); // SURVEY S-A-2: the stored lines as the final record admits them; S-E-1: the audience its caller states
+  const sheet = useMemo(() => composeTonightSheet(printRecordOf(settlement, { audience }), { audience }), [settlement, audience]); // SURVEY S-A-2: the stored lines as the final record admits them; S-E-1: the audience its caller states
   // components-dossier-library-3: prosperity is a STRING label, not a { tier }
   // object — the tolerant read is the SummaryTabV2 sibling.
   const prosperity = prosperityLabel(settlement?.economicState?.prosperity);

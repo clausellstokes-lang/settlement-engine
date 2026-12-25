@@ -42,7 +42,8 @@
   "after-base: join-cause-2026-12": "a cause's own word, written after the instrument's base: the line is keyed by a crisis and names that crisis (a siege's line says the siege, a famine's the hunger), so it prints where the thing is; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5, on DIAL 4's entry 4), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
   "after-base: join-probe-2026-12": "a line about one settlement of a known seed, written after the instrument's base and held true by a test that forges it (data/foundingSeeds.probe, data/sampleSettlements, landingFixtureFreshness); banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
   "after-base: join-staff-page-2026-12": "the staff page's own sentences, written after the instrument's base: a list of what the usage reports say, printed whole on a developer's page and drawn from no pool; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-7, point 5)",
-  "after-base: words-3-2026-12": "a line of the site's own words, written after the instrument's base by the wording pass of 2026-12-24: it prints on a page about the site (the Guide, About, the Compendium) or in the site's chrome and in no settlement's text, or stands in a table of names under its own key; the word is an example, a page's name, a name's own part or the site's own verb. Banked BY HAND, as the lines of About and the Guide, against the letter of the door's base rule."
+  "after-base: words-3-2026-12": "a line of the site's own words, written after the instrument's base by the wording pass of 2026-12-24: it prints on a page about the site (the Guide, About, the Compendium) or in the site's chrome and in no settlement's text, or stands in a table of names under its own key; the word is an example, a page's name, a name's own part or the site's own verb. Banked BY HAND, as the lines of About and the Guide, against the letter of the door's base rule.",
+  "after-base: tonight-2026-12": "a line of the Tonight page (the chair's order of 2026-12-25), written after the instrument's base: why a person stands on the page, said of a person only where the record gives them that very part (the occupier's local face of a crisis's cast; the first cleric of the roster), so it prints only where its thing stands; held by tests/domain/tonightPressing.test.js and by the lane's proof (docs/chair/2026-12-25/tonight/proof.mjs)"
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -26138,6 +26139,20 @@
     "0599d93cce8e3eb9"
    ]
   ],
+  "src/domain/summary/foodStoresWords.js": [
+   [
+    "granary",
+    "root",
+    "Stores: a granary of ",
+    "828920517fc736eb"
+   ],
+   [
+    "granary",
+    "root",
+    "Stores: a granary, ",
+    "5e42deadb696f612"
+   ]
+  ],
   "src/domain/summary/settlementQuickGuide.js": [
    [
     "docks",
@@ -26314,18 +26329,18 @@
     "9749afa9e71395a6"
    ]
   ],
-  "src/domain/summary/tonightSheet.js": [
+  "src/domain/summary/tonightPressing.js": [
    [
-    "granary",
-    "root",
-    "Stores: a granary of ",
-    "828920517fc736eb"
+    "occupation",
+    "after-base: tonight-2026-12",
+    "Passes on the occupier's orders.",
+    "4e38ee8b531e7da6"
    ],
    [
-    "granary",
-    "root",
-    "Stores: a granary, ",
-    "5e42deadb696f612"
+    "clergy",
+    "after-base: tonight-2026-12",
+    "Is the senior cleric.",
+    "b78770eaffe04cb4"
    ]
   ],
   "src/domain/supplyChainState.js": [
@@ -32783,12 +32798,17 @@
   ],
   [
    "src/components/TonightSheet.jsx",
+   "moreLinesOf(p)",
+   "not-a-draw"
+  ],
+  [
+   "src/components/TonightSheet.jsx",
    "sheet.facts",
    "not-a-draw"
   ],
   [
    "src/components/TonightSheet.jsx",
-   "sheet.hooks",
+   "urgent.tensions",
    "not-a-draw"
   ],
   [
@@ -33178,7 +33198,22 @@
   ],
   [
    "src/domain/summary/tonightSheet.js",
-   "[...collectPlotHooks(/** @type {Parameters<typeof collectPlotHooks>[0]} */ (source))] .sort((a, b) =",
+   "hooks",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/summary/tonightSheet.js",
+   "hooks.filter((h) => personOfHook(h) === (clean(npc.id) || clean(npc.name)))",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/summary/tonightSheet.js",
+   "plotHooksOf(source) .slice(0, HOOK_COUNT)",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/summary/tonightSheet.js",
+   "ranked",
    "not-a-draw"
   ],
   [
@@ -33199,6 +33234,11 @@
   [
    "src/foundry/journalPages.js",
    "key",
+   "not-a-draw"
+  ],
+  [
+   "src/foundry/journalPages.js",
+   "moreLinesOf(p)",
    "not-a-draw"
   ],
   [
@@ -33229,6 +33269,11 @@
   [
    "src/foundry/journalPages.js",
    "sheet.hooks",
+   "not-a-draw"
+  ],
+  [
+   "src/foundry/journalPages.js",
+   "urgent.tensions",
    "not-a-draw"
   ],
   [
@@ -33404,12 +33449,17 @@
   ],
   [
    "src/pdf/sections/TonightAtTheTable.jsx",
+   "moreLinesOf(p)",
+   "not-a-draw"
+  ],
+  [
+   "src/pdf/sections/TonightAtTheTable.jsx",
    "sheet.facts",
    "not-a-draw"
   ],
   [
    "src/pdf/sections/TonightAtTheTable.jsx",
-   "sheet.hooks",
+   "urgent.tensions",
    "not-a-draw"
   ],
   [
