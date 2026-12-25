@@ -114,7 +114,7 @@ describe('a reader is served the maker\'s own pair or nobody', () => {
       const served = wire(playersRecordAtRest(s));
       for (const c of served.conflicts || []) {
         const line = pointLineOf(served, c, { reader: true });
-        if (line) expect([line.sides.length, line.closing !== '']).toEqual([2, true]);
+        if (line) expect([line.sides.length, line.tail !== '.']).toEqual([2, true]);
       }
     }
   });

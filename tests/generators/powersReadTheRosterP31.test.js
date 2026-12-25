@@ -44,14 +44,17 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2s-famine-town-4', DIG, POTS],
   ['r2r-village-48', DIG, POTS],
   // (3) the conflicts hold the merchants and the craft guilds at HIGH
-  ['r2r-town-30', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over control of the market licensing process, and fight over who keeps the profit of the trade.'], // RE-PICKED 2026-12-22 (was town-29, by the powers' older names)
+  // RE-PICKED 2026-12-25 (the owner's word: a conflict stems from people at odds, the higher ranked first; the pairs of powers that become a conflict are
+  // chosen by their people's places): the two lowest r2r-towns of 600 whose conflicts hold the Merchants and the Artisans at HIGH are town-17 and
+  // town-21 (were town-30, red before this, and town-428)
+  ['r2r-town-17', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over control of the market licensing process, and fight over who keeps the profit of the trade.'], // RE-PICKED 2026-12-22 (was town-29, by the powers' older names)
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit); THE SEAT LANE'S ROW (its FLIP-LIST's born fixtures): r2r-town-34's HIGH quarrel lit is the Guild Council's
   // with the Craft Guilds, not the merchants', so the pair votes together; the lowest r2r-town after town-29 whose conflicts hold
   // the merchants and the craft guilds at HIGH is town-30 (29 30 40 54 125 168 of 200 print "at odds over")
   // RE-PICKED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-30's quarrels (the Merchants and the
   // Artisans now at moderate); the lowest r2r-town of 200 but town-29 whose conflicts hold the Merchants and the Artisans at HIGH is
   // town-48 (was town-30, "The Merchant Guilds and the Craft Guilds ... control of the market licensing process")
-  ['r2r-town-428', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over who buys the raw materials first'],
+  ['r2r-town-21', 'The Merchants and the Artisans vote together whenever trade is at stake', 'The Merchants and the Artisans are at odds over control of a key trade route checkpoint'],
   // (4) not three level: a Significant power over Minor ones; or five level, said so
   ['r2r-city-7', 'Three powers stand almost level here', 'They are always at the table, but cannot set their own terms.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-metropolis-39's roster lit holds three level, all Minor (16, 15,

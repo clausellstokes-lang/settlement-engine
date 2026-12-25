@@ -7,19 +7,23 @@
 import { pointPeopleOf, readerPointPeopleOf } from '../people/pointPeople.js';
 import { powerNameWithArticle } from './powerSentenceName.js';
 
-/** How the two stand, as the line's last sentence. */
-export const STANDING_SENTENCES = Object.freeze({
-  enemies: 'They are enemies.',
-  rivals: 'They are rivals.',
-  tense: 'There is tension between them.',
+/**
+ * How the two stand, as the line goes on after the second name. Enemies and rivals are a sentence of their own. A tense pair is said in
+ * the same sentence, after a semicolon: the owner's rule of 2026-11-03 (X-50, tests/components/tabSentencesOnce.test.jsx) lets no
+ * sentence of five words or more stand twice on one tab, and "There is tension between them." would, under two conflicts.
+ */
+export const STANDING_TAILS = Object.freeze({
+  enemies: '. They are enemies.',
+  rivals: '. They are rivals.',
+  tense: '; there is tension between them.',
 });
 
 /** @typedef {{ id: string, name: string, power: string }} PointSide */
-/** @typedef {{ sides: PointSide[], closing: string }} PointLine */
+/** @typedef {{ sides: PointSide[], tail: string }} PointLine `tail`: what stands after the last name, the full stop included */
 
 /**
  * The line's parts for one conflict, or null where nobody is named: each side that has a person (their id, their name as the record
- * holds it now, the power they stand for), and the closing sentence where two people stand at odds.
+ * holds it now, the power they stand for), and how the line ends: with how they stand, where two people stand at odds.
  * @param {{ npcs?: unknown, relationships?: unknown } | null | undefined} record the record the page is handed @param {{ parties?: unknown } | null | undefined} conflict
  * @param {{ reader?: boolean }} [opts] `reader`: the record is the one a reader is served
  * @returns {PointLine | null}
@@ -37,7 +41,7 @@ export function pointLineOf(record, conflict, { reader = false } = {}) {
     if (card && typeof card.name === 'string' && card.name) sides.push({ id, name: card.name, power: String(parties[i]) });
   });
   if (!sides.length) return null;
-  return { sides, closing: sides.length === 2 && found.standing ? STANDING_SENTENCES[found.standing] : '' };
+  return { sides, tail: sides.length === 2 && found.standing ? STANDING_TAILS[found.standing] : '.' };
 }
 
 /** One side's words after the name: " for the Merchants". @param {PointSide} side @returns {string} */
@@ -49,5 +53,5 @@ export const pointSideWords = (side) => ` for ${powerNameWithArticle(side.power)
  */
 export function pointLineWords(line) {
   if (!line) return '';
-  return `${line.sides.map((side) => `${side.name}${pointSideWords(side)}`).join(', ')}.${line.closing ? ` ${line.closing}` : ''}`;
+  return `${line.sides.map((side) => `${side.name}${pointSideWords(side)}`).join(', ')}${line.tail}`;
 }

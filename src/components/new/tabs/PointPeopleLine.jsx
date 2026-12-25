@@ -23,7 +23,7 @@ export default function PointPeopleLine({ settlement, conflict, reader = false }
           {pointSideWords(side)}
         </React.Fragment>
       ))}
-      .{line.closing ? ` ${line.closing}` : ''}
+      {line.tail}
     </p>
   );
 }

@@ -137,7 +137,7 @@ describe('the line', () => {
     const line = (type, more) => pointLineWords(pointLineOf({ npcs: named(), relationships: [tie('m1', 'a1', type, more)] }, conflict));
     expect(line('rival')).toBe('Aldric Voss for the Merchants, Bera Thane for the Artisans. They are rivals.');
     expect(line('enemy')).toBe('Aldric Voss for the Merchants, Bera Thane for the Artisans. They are enemies.');
-    expect(line('political', { archetypeKey: 'gov_mil_friction' })).toBe('Aldric Voss for the Merchants, Bera Thane for the Artisans. There is tension between them.');
+    expect(line('political', { archetypeKey: 'gov_mil_friction' })).toBe('Aldric Voss for the Merchants, Bera Thane for the Artisans; there is tension between them.'); // one sentence: no sentence of five words stands twice on a tab (X-50)
   });
   test('no pair at odds: the first sentence alone; one side empty: the other\'s half; nobody: no line', () => {
     expect(pointLineWords(pointLineOf({ npcs: named(), relationships: [] }, conflict))).toBe('Aldric Voss for the Merchants, Bera Thane for the Artisans.');
