@@ -58,23 +58,55 @@ test holds the table against the store (tests/domain/people/pointPeople.test.js)
    shows. Every lesser pair prints nothing, and the two powers stand alone as before. The reading is the same code (`pairsAtOdds`).
    One limit left: a served record does not carry the mark "ousted", so it cannot leave such a person out.
 
+## STEPS 4 AND 5, AS BUILT (src/generators/power/conflicts.js)
+
+- HOW MANY conflicts: as before, from the pairs of powers a rival or enemy tie crosses by its people's homes; the same roll, then one
+  pick of a cause for each. No roll more, none fewer, on the same stream.
+- WHICH PAIRS (`pairsToFill`): every pair of powers with people at odds as the function of step 1 reads them, first by the best places
+  at odds (the worse place of the two, then the two together), then in the order the pairs were always taken in. After them, so that
+  the count stands, a pair that a rival or enemy tie crosses by homes while nobody stands at odds across it by the sides (one of the
+  two leads the other power): rare, and it then names the first in rank of each side.
+- THE PLACES FOR THE CHOICE (`placesForChoice`): laid by generators/people/standing.js :: layPlaces on copies of the people, over a
+  copy of the record whose two conflict lists are empty. The birth, the remaking of the people and a later working all call it.
+- HOW GRAVE (`gravityOf`), laid when the conflict is made: high where the two lead their powers; moderate where both are among the
+  first three; low where a minor figure stands on a side; one step up for enemies or for more than one pair at odds, never above high.
+  `desc` says it in the sentence it always had ("... are in low conflict over ...").
+- EVERY READER OF `intensity`, read for "low": Relationships printed "Low tension" already and orders high, moderate, low. The Overview
+  printed "Moderate tension" for anything not high: it prints the same word and order as Relationships now. The PDF prints "Low
+  tension" in its quiet tone; Foundry "(low)"; the plot hooks give a low conflict's hook the priority 5 they always held for it; the
+  search ranks it last; the state prose has its pool for it. Weights: domain/institutions/houseBonds.js counts a low conflict as a
+  moderate one, and domain/institutions/crisisAnswers.js as a lesser one; both left as they are. The stable chip, the powers' ties
+  and the ruler's support read "high" alone.
+
 ## WHAT IS NEXT
 
-1. The pages photographed (a village and a city; 390, 768, 1440).
-2. Which pairs of powers become a conflict (by the best ranks at odds), and how grave each is (high, moderate, low), as one commit.
-   The Overview prints "Moderate tension" for a conflict that is not high; it must print "Low tension" before a low one is made.
-3. Peace ends a conflict; "What changes" says who now stands for a power and which conflict ends.
-4. The proof over generated settlements, the type gates, the six merges once more.
+1. Peace ends a conflict; "What changes" says who now stands for a power and which conflict ends.
+2. The proof over generated settlements, the remaining pictures (the player view, the search, a page of the PDF), the type gates, the
+   six merges once more.
 
 ## RED AND WHY
 
-- Being measured against the start commit (the six merges): tests/lint, by name. To be filled in here.
-- Expected red because of this lane, and left for the final join: the golden record of the PDF view model
-  (tests/pdf/__snapshots__/goldenViewModel.test.js.snap), which now holds the field `pointPeople` on each conflict.
+Named tests, run over this lane and over the start commit (the six merges) in a second worktree, the failing names compared:
+- Red on the start commit too, the same names, not of this lane: tests/domain/generalStateProseDesk.test.js (2),
+  tests/domain/powerProseNameInSentences.test.js (4), tests/generators/conflictRelationsTwin.test.js (3), tests/store/pairSave.test.js (1).
+- tests/joins/conflictsSeam.test.js had two red on the start commit (a hand-made cast with no shares); both are green now.
+- tests/lint (the walkers, but the one that is not to be run): being compared by name with the start commit. To be filled in here.
+- Expected red because of this lane, and left for the final join: every golden record that holds a settlement's conflicts or a line
+  made from them (both masters, the 360 fence, the world-fact digests, the engine bundle, the landing fixture, the censuses), and
+  the PDF view model's golden record, which also holds the new field `pointPeople`. To be listed by name here.
+- tests/property/espionageRiderDormancyFence.test.js: green, its number as it was.
+
+## TESTS SET TO THE NEW TRUTH, EACH WITH ITS REASON IN ONE LINE AT THE TEST
+
+- tests/joins/conflictsSeam.test.js: "each conflict is grounded in a rival or enemy tie" reads people at odds by their sides now,
+  with a reading of its own; the hand-made cast holds its shares (a home is read by the share); "strongest first, intensity from the
+  tie count" is "the best places first, the gravity from the places"; one case more for the steps of the gravity.
+- tests/generators/conflictTouched.test.js: the two at odds lead their powers, so the sentence says high where it said moderate.
+- tests/generators/conflictRulingIssue.test.js: aimed again at the lowest seed of 400 that draws the cause with its own hook.
 
 ## HOW TO RUN THE PROOF AGAIN
 
-GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=2 tests/domain/people/pointPeople.test.js tests/ui/conflictPointPeople.test.jsx
+GATE_MUTEX_TIER=shared sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=2 tests/domain/people/pointPeople.test.js tests/ui/conflictPointPeople.test.jsx tests/joins/conflictsSeam.test.js tests/generators/conflictTouched.test.js tests/generators/conflictRulingIssue.test.js
 
 ## EVERY NEW SENTENCE FOR A READER
 

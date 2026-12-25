@@ -342,7 +342,7 @@ registerStep('assembleSettlement', {
   const conflictsOf = (/** @type {any[]} */ ties, /** @type {any[]} */ npcs) => inAssemblySubstream(
     rng,
     'faction-conflicts',
-    () => generateConflicts(settlement.powerStructure?.factions || [], ties, effectiveConfig, settlement.institutions || [], npcs, settlement.defenseProfile, settlement.powerStructure?.seat ?? null, settlement.powerStructure?.factionRelationships || []),
+    () => generateConflicts(settlement.powerStructure?.factions || [], ties, effectiveConfig, settlement.institutions || [], npcs, settlement.defenseProfile, settlement.powerStructure?.seat ?? null, settlement.powerStructure?.factionRelationships || [], placesForChoice(settlement, npcs, ties)),
   );
   /** @type {any[] | null} */
   let conflictsMade = null;
@@ -597,3 +597,4 @@ import { CRISIS_BODY_SIBLINGS } from '../../data/powerSiblings.js'; // BIRTH-1 D
 import { conflictAtFinalPowers } from '../power/churchCourtLine.js'; // a church court needs a church's power; at the end, so no cited line moves
 import { seatedRulerOf } from '../../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { settleStanding } from '../people/settleStanding.js'; // the one function that puts everybody in their place; at the end, so no cited line moves
+import { placesForChoice } from '../power/conflicts.js'; // the places a conflict is chosen by; at the end of the file, so no cited line moves

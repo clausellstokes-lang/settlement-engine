@@ -28,7 +28,7 @@ beforeAll(async () => {
   for (const [size, seed] of [['village', 'point-1'], ['town', 'point-2'], ['town', 'point-3'], ['city', 'point-4'], ['city', 'point-5'], ['metropolis', 'point-6']]) TOWNS.push(await forged(size, seed));
 }, 120_000);
 
-const squeeze = (/** @type {unknown} */ words) => String(words ?? '').replace(/\s+/g, ' ').trim();
+const squeeze = (/** @type {unknown} */ words) => String(words ?? '').replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim(); // a print sets an apostrophe curly
 const lines = (/** @type {HTMLElement} */ root) => [...root.querySelectorAll('[data-point-people]')];
 /** The maker's page, its names linked by the dossier's own index. */
 function makers(/** @type {any} */ s, /** @type {any} */ tab) {
