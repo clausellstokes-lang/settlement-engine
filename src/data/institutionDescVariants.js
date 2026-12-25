@@ -243,7 +243,7 @@ const PAIRS = [
     "Chartered by the region's adventuring order and little more than a rough hall for it. Bounties go up on its board, monster hunters bed down inside, and with no garrison to call on it musters the defence. Such halls are common where the country is dangerous.",
   ],
   [
-    "Stolen property passes through the hamlet without fuss. Everyone knows the go-between, and nobody mentions it to a stranger.",
+    "Stolen property passes through the hamlet without fuss. Everyone knows the go-between, and nobody mentions it to an outsider.",
     "Lifted goods change hands here discreetly. People would recognize the contact, though they avoid the name.",
   ],
   [
