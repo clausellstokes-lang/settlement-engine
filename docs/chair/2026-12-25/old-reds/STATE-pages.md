@@ -3,7 +3,8 @@
 The list is pages.md beside this file: 89 cases in 55 files. On the lane as cut 21 of them were green already and 68 were red, with one new one
 (pageCensus, r2s-succession_void-city-0). lane/join-7-2026-12-25 is merged in at 3d721b8ad8 (power-says and audit), and the whole list was run again on that tree.
 
-Now: two real faults are cured, one larger one is left and keeps one case red, 11 cases in 7 files wait for the records of the close, and the rest is green.
+Now: two real faults are cured, one larger one is left and keeps one case red, 11 cases in 8 files wait for the records of the close, and the rest is green.
+The last run, on the merged tree: the 55 files, the three that read the cured lines and the fence, 452 green and 12 red, each of the 12 named here.
 
 ## Real faults, cured
 
@@ -43,7 +44,7 @@ Take these once, when the forge stands still. Each difference was read; none hid
 | tests/components/dossierPhoneFloorAllViews.test.jsx, MOBILE_BASELINE and DESKTOP_BASELINE | by hand, from the test's own message | Notes/Chronicle is new and Notes/Versions falls 3 to 1 (the Chronicle moved, 92dbd4f13a); nine views move by the births: Overview 19 to 21, Plot hooks 86 to 87, Defence 40 to 39, Economics 40 to 34, Institutions 221 to 223, Services 105 to 102, History 21 to 20, NPCs 413 to 400, Relationships 214 to 212, Rumours 12 to 11. Every count under a floor is still nought |
 | tests/components/magicAudience.test.jsx | by hand, the last line | 66 to 63 (3 times 21 of the 300). The list of failures above it is empty |
 | tests/components/magicMeasuresApart.test.jsx | by hand, the last lines | 28 to 27 of the 300. The list of failures above it is empty |
-| scripts/census/page-census.register.json, grid | by its own door, scripts/census/page-census.mjs --grid | r2s-succession_void-city-0 loses P16three (a finding gone); r2r-metropolis-0 gains P18. P18 reads "Bowyer & fletcher" as the name of a house with its count, but it is one house's own name: the reader's known false hit, banked already for other births |
+| scripts/census/page-census.register.json, grid | node scripts/census/page-census.mjs --grid --shrink lowers a row; it refuses one that rose, so the second goes in by hand, with the chair's word | r2s-succession_void-city-0 loses P16three (a finding gone). r2r-metropolis-0 gains P18, "a count range": the instrument reads a chain's stored list of institutions ("Craft guilds (5-15)" for Bowyer & fletcher), which the page prints without its count; the Economics page of that metropolis was drawn and holds no such range |
 | tests/lib/instantWorld/mundaneRealmAcceptance.test.js, the RECORDED-CENSUS line, and the MG-4 block of docs/DESIGN_REALM_MAGIC_TOGGLE.md | by hand, both | institutions 102 and 105 to 103 and 106; services 123 and 134 to 135 and 142; members, powers and events stand. The realm without magic is still no thinner by the test's own bounds, which are green |
 
 Two more hold figures of one birth and may move again before the close: tests/pdf/pdfCureFoodBalanceImports (five figures of one city) and tests/components/defenseUnderworldLine (one figure).
