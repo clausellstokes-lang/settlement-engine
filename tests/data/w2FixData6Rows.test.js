@@ -83,7 +83,7 @@ describe('W2-FIX-DATA-7: the census writers in the data lane\'s files (the seven
     // re-addressed by its text (BAR3-PLACES-2, C4510, 2026-11-15): the hook names no good, a store laid in before the shortage
     expect(crisisHookFor(miller, famine)).toMatch(new RegExp(`^${lever.name} has stores laid in before the shortage, enough to matter\\.`));
     expect(crisisHookFor(bornCensus('r2r-city-19'), crisisOf(bornCensus('r2r-city-19'), 'plague_onset'))).toMatch(/, the healer who first named the outbreak, has gone quiet\./);
-    expect(crisisOf(bornCensus('r2s-religious_conversion-town-0'), 'religious_conversion').viabilityNote).toMatch(/Feast days and fairs in .+ are held twice over/);
+    expect(crisisOf(bornCensus('r2s-religious_conversion-town-0'), 'religious_conversion').viabilityNote).toMatch(/feast days and fairs are held twice over/);
   }, 240_000);
 });
 

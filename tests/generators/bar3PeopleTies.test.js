@@ -42,7 +42,8 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-hamlet-105', 'Mulha bint Ghāzī al-Mahmiyya and Zāhida al-Awrā vote together only when it suits them both', 'Mulha bint Ghāzī al-Mahmiyya and Zāhida al-Awrā stand together only when it suits them both.'],
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-183)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-349 on the ties lane)
-  ['r2r-hamlet-52', 'Oddkatla Vermundardóttir voted against Ásvé Kolbrandsdóttir on a small matter', 'Oddkatla Vermundardóttir spoke against Ásvé Kolbrandsdóttir on a small matter last week, and Ásvé Kolbrandsdóttir keeps asking why.'],
+  // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-52, Oddkatla Vermundardóttir and Ásvé Kolbrandsdóttir)
+  ['r2r-hamlet-57', 'Jürchedei of the Besüd voted against Boraqchin daughter of Altan on a small matter', 'Jürchedei of the Besüd spoke against Boraqchin daughter of Altan on a small matter last week, and she keeps asking why.'],
   // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder first):
   // Chan Chan (mid-fifties) is the elder of the pair, so both the refused trade line and its twin name Chan Chan first; the
   // pair still shares no trade and the trade claim is still refused (was "Muluc Balam took Chan Chan …", the drawn order)
@@ -77,13 +78,14 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-147)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-158 on the ties lane)
   // RE-AIMED 2026-12-23 (a town one person rules draws no council's tie, `people/ties.js`): the lowest r2r-hamlet of 400 that prints it now, under an Elder Council (was r2r-hamlet-139, Yao Xue and Qi Yi)
-  ['r2r-hamlet-8', 'Abū Nusayr Husayn and Amimah bint Yaqūb vote together only when it suits them both'], // one power in common
+  // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-8)
+  ['r2r-hamlet-12', 'Halima and Saratu daughter of Danlami vote together only when it suits them both'], // one power in common
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-52)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-174 on the ties lane)
-  ['r2r-hamlet-68', 'Indradevī of Raighatta voted against Vinayasvāminīdevī daughter of Chitraratha on a small matter last week, and Vinayasvāminīdevī daughter of Chitraratha keeps asking why.'], // one power in common
+  ['r2r-hamlet-68', 'Indradevī of Raighatta voted against Vinayasvāminīdevī daughter of Chitraratha on a small matter last week, and the head shepherd keeps asking why.'], // one power in common
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same town and the same line, was Haruto Zhao and Fujio Zhang
   // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): was r2r-hamlet-137, Soqatai and Geikhatu; the lowest of its family but r2r-hamlet-68 above that prints it
-  ['r2r-hamlet-352', 'Afinia Hospita voted against Hilara on a small matter last week, and Hilara keeps asking why.'], // one power in common
+  ['r2r-hamlet-352', 'Afinia Hospita voted against Hilara on a small matter last week, and the stable keeper keeps asking why.'], // one power in common
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT, CLOSE-5's ruling: a PREMISE): r2r-town-14's mentor tie
   // draws its pool's #5 lit, so no trade line stands there; r2r-town-34 is the lowest r2r-town of 200 lit holding the case by
   // its own predicate (a mentor tie drawn at the trade line's index, #3 `sharedTrade`, on a pair whose trades are known and

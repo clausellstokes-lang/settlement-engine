@@ -29,7 +29,9 @@ import { classOfRole } from '../../src/domain/roles/roleClass.js';
 // 2026-12-24, re-keyed by its cause: the two role-free rows of soldiers name a thing of their own past, far from here, never a war or a
 // victory this place's history does not hold (the owner's order of 2026-12-23 on causes); was 24843e65...a236
 // 2026-12-24, re-keyed by its cause: the same two rows, two secrets and one stake in plainer words, read row by row; was e22899af...ba04
-const BASE_SHA = 'ae525c3e57db3b356edd9efb0e5210ba47a7fc345594158d78016934ffa18df5';
+// 2026-12-25, re-keyed by its cause: the pass over every sentence said 118 of the 124 texts plainly (2c1170d55a); the
+// table's shape and order are unchanged, row for row; was ae525c3e...8df5
+const BASE_SHA = '8450f6c12bb49b91e1c3a96265fe9228d268fec3125ca1ca901ec69cbaf59294';
 const secretsOf = (/** @type {Array<{secret: string}>} */ rows) => rows.map((r) => r.secret);
 
 describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {

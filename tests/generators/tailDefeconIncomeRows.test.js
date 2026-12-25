@@ -29,7 +29,7 @@ const SILENT = null;
 const SILENT_ROW = { '16644': 'River Tolls :: ', '17619': 'Security Contracts :: ' };
 /** [row, seed, the text that must NOT print, what prints instead (SILENT: the slot is silent by design)] */
 const GONE = [
-  ['03348', 'r2r-thorp-0', 'Agricultural Rents', 'Harvest :: What the households grow and raise on their holdings; the main living at this scale.'],
+  ['03348', 'r2r-thorp-0', 'Agricultural Rents', 'Harvest :: What the households grow and raise on their holdings. Most people here live by it.'],
   ['03348', 'r2r-village-3', 'from tenant farmers', 'Harvest :: What the households grow and raise on their holdings'],
   ['15707', 'r2r-village-3', 'Pilgrim Trade', 'Church Tithes :: '], // D14: no shrine, cathedral, monastery or abbey
   ['15707', 'r2r-village-9', 'Offerings from pilgrims, and what they spend here', 'Church Tithes :: '],
@@ -48,7 +48,7 @@ const KEEP = [
   ['15707', 'r2r-village-13', 'Pilgrim Trade :: Offerings from pilgrims, and what they spend here'], // a cathedral town
   ['B17543', 'r2r-city-1', 'Spellcasting Services :: A busy market for spell services.'],
   ['16644', 'r2r-town-17', 'River Tolls :: Tolls on river traffic, dock fees, and ferry rights.'],
-  ['17619', 'r2r-city-13', 'Security Contracts :: Guild-funded private security surcharges'],
+  ['17619', 'r2r-city-13', 'Security Contracts :: The guilds hire private guards and charge traders for them'],
   ['B05884', 'r2r-town-5', 'Smuggling Network Revenue :: Smuggling, contraband and protection rackets'],
   ['06146', 'r2r-town-45', 'Black Market Revenue :: Untaxed trade, fencing and theft bring money in here, but it goes to the criminals who run them'],
   ['06148', 'r2r-town-0', 'but it goes to the criminals who run them'],

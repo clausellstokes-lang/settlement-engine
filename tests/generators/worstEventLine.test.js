@@ -12,8 +12,8 @@ const END = 'the place was rebuilt afterwards';
 describe('the character of a place by its worst event', () => {
   it('says that the event changed everything, and not that the buildings stood', async () => {
     await loadGenerationLawPayloads();
-    const s = /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ settType: 'thorp', selectedStresses: [], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed: 'worst-5', customContent: {} }));
-    expect(s.history.historicalCharacter).toBe(`The Occupation changed everything here; ${END}`);
+    const s = /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ settType: 'thorp', selectedStresses: [], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed: 'worst-2', customContent: {} }));
+    expect(s.history.historicalCharacter).toBe(`The Siege changed everything here; ${END}`);
   });
 
   it('is known to the reader, the older wording with it', () => {

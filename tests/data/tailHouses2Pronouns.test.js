@@ -31,6 +31,7 @@ const town = (/** @type {string} */ seed, /** @type {boolean} */ older = false) 
 const instOf = (t, name) => (t.institutions || []).find((/** @type {any} */ i) => i.name === name);
 // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
 // each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-hamlet-19 -> r2r-hamlet-62; r2r-village-24 -> r2r-village-35; r2r-town-3 -> r2r-town-107.
+// RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence), by the same rule: r2r-town-107 -> r2r-town-110.
 /** [seed, house, the old text's words (must not print), the rewording's words (print instead), the older seat law where the house stands no more under today's] */
 const RED = [
   ['r2r-thorp-4', "Lord's reeve", 'His writ is legitimate', 'The writ is lawful, though the officer is not welcome.', 'law 2'],
@@ -47,7 +48,7 @@ const RED = [
   ['r2r-village-10', 'Fence (word of mouth)', 'He works from behind', 'The dealing is done from behind'],
   ['r2r-village-14', 'Village musician', 'Through his songs', 'Through those songs'],
   ['r2r-village-34', 'Blacksmith', 'depend on him', 'depend on this work'],
-  ['r2r-town-107', 'Jeweller', 'He works to commission', 'The work is to commission'],
+  ['r2r-town-110', 'Jeweller', 'He works to commission', 'The work is to commission'],
   ['r2r-town-4', 'Blacksmiths (3-10)', 'each to his specialty', 'Several ironworkers, each to a speciality.'],
   ['r2r-town-9', 'Cooper', 'all his making', 'all made here'],
   ['r2r-town-54', 'Woodcarver', 'he shapes sacred images', 'Sacred images and reliquaries are carved here too.'],

@@ -151,7 +151,7 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
       try { return String(composeArrivalScene(s)); } finally { clearActiveRng(); }
     };
     const timber = /** @type {any} */ (ARRIVAL_SENSES.find((/** @type {any} */ x) => x.key === 'timber'));
-    const rasp = timber.dominant.find((/** @type {any} */ l) => l?.needs?.includes('timber reaches the saws') && !l.twinOf && /rasp/.test(String(l.text('{name}'))));
+    const rasp = timber.dominant.find((/** @type {any} */ l) => l?.needs?.includes('timber reaches the saws') && !l.twinOf && /hear saws in one yard after another/.test(String(l.text('{name}'))));
     const twin = timber.dominant.find((/** @type {any} */ l) => l?.twinOf === rasp.text('{name}'));
     const raspLine = String(rasp.text(b.town.name)); const twinLine = String(twin.text(b.town.name));
     // stripped of its timber by every road the one reader reads (`houseInputAtHand.js`): no timber ground, no timber made or bought,

@@ -107,7 +107,7 @@ describe('F11 unit 2 · the reserve line', () => {
     const s = birth(3051).settlement;
     expect(defenseFactsOf(s).hasWalls).toBe(false);
     const line = s.history.historicalCharacter;
-    expect(line).toContain('granaries a little too large, stores a little too deep. The ');
+    expect(line).toContain('granaries a little too large, stores a little too deep. It has done so since the ');
     expect(defenseWordsFindings(s, line)).toEqual([]);
   });
   it('a walled place keeps the line to the byte, sentence by sentence', () => {

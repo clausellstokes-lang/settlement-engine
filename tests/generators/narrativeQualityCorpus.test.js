@@ -179,11 +179,11 @@ describe('sentence boundaries and relationship rumors remain grammatical', () =>
   };
 
   test.each([
-    ['religious_tension', {}, /The town council has avoided/],
-    ['guild_conflict', {}, /The merchant league has held/],
+    ['religious_tension', {}, /The town council will not take sides/],
+    ['guild_conflict', {}, /The merchant league had the upper hand/],
     ['external_threat', {}, /The reeve knows, and has told nobody/], // W3 POW (2026-11-08): the four anchors below re-keyed to the style law's words
     ['external_threat', { neighbor: 'Stoneford' }, /The town council and the town watch/],
-    ['resource_scarcity', {}, /The merchant league knows.*The town council has/s],
+    ['resource_scarcity', {}, /The merchant league could give the real figure\. The town council got a different one/],
     ['resource_scarcity', { commodity: null }, /the town council decides who gets what is left/],
     ['magical_controversy', {}, /The town council is being pushed to ban or license it/],
     ['disputed_land', {}, /The town council keeps putting off a ruling/],

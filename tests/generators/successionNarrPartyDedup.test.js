@@ -124,11 +124,11 @@ describe('genSuccessionNarr party-pair dedup', () => {
     expect(line).toBeTruthy();
     expectAbsentWithAnchor(
       line,
-      'The surplus stays with Merchant Houses, and Merchant Houses',
-      'The surplus stays with Merchant Houses, who will not share it',
+      'The surplus stays with the Merchant Houses, and the Merchant Houses',
+      'The surplus stays with the Merchant Houses, who will not share it',
       'economic-disparity sentence collapses to one party',
     );
-    expect(line).toContain('The surplus stays with Merchant Houses, who will not share it');
+    expect(line).toContain('The surplus stays with the Merchant Houses, who will not share it');
   });
 
   test('resource-scarcity sentence collapses to a single party on collision', () => {

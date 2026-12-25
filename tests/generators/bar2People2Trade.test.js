@@ -26,7 +26,8 @@ function born(seed) {
 
 /** [town, the line that must not print (the pair shares no trade), its twin that prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
-  ['r2r-hamlet-4', "Bekele and Matewos bid for the same contracts", "Bekele and Matewos want the same things from the same people."],
+  // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-4, Bekele and Matewos)
+  ['r2r-hamlet-1', 'Isidor Miroslavov and Egor Tverdislavov bid for the same contracts', 'Isidor Miroslavov and Egor Tverdislavov want the same things from the same people.'],
   ['r2r-hamlet-3', 'Every client Dietmar wins is one that Egilbert Sigimars has lost', 'Every friend Dietmar wins is one that Egilbert Sigimars has lost.'],
   // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): r2r-hamlet-20's pair (Kjara Eriksson, Skadi Ragnarsson) is now drawn as allies,
   // so no rivalry line prints there at all; the same claim in a hamlet whose rival pair shares no trade: r2r-hamlet-41
@@ -48,10 +49,13 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-town of 200 that prints it now is town-13 (was r2r-town-95, Lei Tang and Yang Dong)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-town-13 on the ties lane)
   // RE-AIMED 2026-12-23 (a town one person rules draws no council's tie, `people/ties.js`): the lowest r2r-town of 700 that prints it now (was r2r-town-53, Qulan Bayan and Shirindari of the Ildurgin)
-  ['r2r-town-101', 'Every client Meneia daughter of Lykon wins is one that Pythokles son of Hypsikles has lost'], // the pair shares a trade
+  // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-town that prints it (was r2r-town-101)
+  ['r2r-town-14', 'Every client Dunyā al-Ribātiyya wins is one that Amjad al-Humaydī has lost'], // the pair shares a trade
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-33 on the ties lane)
-  ['r2r-hamlet-12', 'Shekarau and Saratu daughter of Danlami trained together and have competed ever since.'], // a shared past: any pair
-  ['r2r-hamlet-4', "Bekele has hired away Matewos's best assistant."], // the draw is not moved: the same index's tension
+  // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-12)
+  ['r2r-hamlet-20', 'Beni inn snarfari and Thorvör trained together and have competed ever since.'], // a shared past: any pair
+  // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-4)
+  ['r2r-hamlet-1', "Isidor Miroslavov has hired away Egor Tverdislavov's best assistant."], // the draw is not moved: the same index's tension
   // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): the lowest r2r-hamlet that prints it now (was r2r-hamlet-1, the same two)
   ['r2r-hamlet-3', 'Dietmar and Egilbert Sigimars will both put a plan before the next council session, which can take only one.'], // likewise
 ]);

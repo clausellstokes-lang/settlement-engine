@@ -126,7 +126,8 @@ const KEEP = [
   ['r2r-city-8', /A caravan broker shouts terms to a line of laden animals and the people leading them\./],
   // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-metropolis-13 -> r2r-metropolis-63, a greek metropolis under no siege
   ['r2r-metropolis-63', /A money changer sits at his table with coins from many mints\./],
-  ['r2r-town-12', /Nearly every shutter in .+ has a loom going behind it\./],
+  // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): r2r-town-12 -> r2r-town-21, the lowest r2r-town that prints it
+  ['r2r-town-21', /Nearly every shutter in .+ has a loom going behind it\./],
   ['r2r-thorp-28', /creditor's agent is in town, finding out what there is to seize/i],
   ['r2r-town-10', /Price ceilings on the affected goods still enforced in lean seasons/],
   ['r2r-town-10', /Offices in the hall are now split between the old guard and the young/],

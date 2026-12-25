@@ -129,7 +129,7 @@ describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
       const town = bornCensus(seed);
       expect((town.institutions || []).some((/** @type {any} */ i) => /smith|forge|metalwork/i.test(i.name)), `premise: ${seed} holds a smith`).toBe(true);
       const a = String(town.arrivalScene || '');
-      expect(a, seed).toMatch(/The hammering of the forges echoes through all of|Down most of the lanes of .+ you can hear a smithy at work/);
+      expect(a, seed).toMatch(/You hear hammering from the forges wherever you are in|Down most of the lanes of .+ you can hear a smithy at work/);
       // anchored: the same arrival scene is shown directly above to print the forge line's sound
       expect(a, seed).not.toMatch(LIVES);
     }), 'the forge line names the sound, not the living');

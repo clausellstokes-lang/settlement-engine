@@ -90,7 +90,7 @@ describe('W2-FIX-DATA-2 item 1: the fixture towns print no false place word', ()
       const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...t.config }), null, { seed: t.seed, customContent: {} });
       const texts = [...s.history.historicalEvents, ...s.history.currentTensions].map((e) => String(e.description));
       expect(texts.length).toBeGreaterThan(0);
-      if (/^review-w2b-(?:9|7|5)$/.test(t.seed)) expect(texts.some((d) => /surge of magic.* (?:marked|left its mark on) the /.test(d)), `premise: ${t.seed}: a surge told with its ground named`).toBe(true);
+      if (/^review-w2b-(?:9|7|5)$/.test(t.seed)) expect(texts.some((d) => /surge of magic.* (?:struck|came down on) the /.test(d)), `premise: ${t.seed}: a surge told with its ground named`).toBe(true);
       expect(texts.filter((d) => d.includes(t.text))).toEqual([]);
       // RE-KEYED BY IDENTITY (TAIL-HISTORY batch 2, the chair's Y5, 2026-11-15): c01's flood is a current tension with no
       // flood on its timeline, now told as a live quarrel (`byMemory.unanchored`): its flood still prints, in those words.

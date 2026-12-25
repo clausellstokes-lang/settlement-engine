@@ -228,12 +228,12 @@ describe('BAR3-PLACES-2 batch 2: the origin, the war and the table read the town
     ['C30340 no founding cause on the bank (the read town)', 'bar0-town-occupied-rand-7', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
     ['C30340 (a thorp)', 'r2r-thorp-41', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
     ['C30340 (a city at war)', 'r2s-wartime-city-3', /Founded on the bank, where the current/, /It stands on the bank, and the current does most of the hauling/],
-    ['C34042 no trade that never paid better (the read city)', 'bar0-city-wartime-rand-13', /trade has never paid better/, /(running day and night on the army's contracts|lives on the army's contracts), and the place now needs the war/],
-    ['C34042 (a village)', 'r2s-wartime-village-45', /trade has never paid better/, /(running day and night on the army's contracts|lives on the army's contracts), and the place now needs the war/],
-    ['C34042 (a metropolis)', 'r2s-wartime-metropolis-0', /trade has never paid better/, /(running day and night on the army's contracts|lives on the army's contracts), and the place now needs the war/],
+    ['C34042 no trade that never paid better (the read city)', 'bar0-city-wartime-rand-13', /trade has never paid better/, /(running day and night on the army's contracts, and the|lives on the army's contracts\. The) place now needs the war/],
+    ['C34042 (a village)', 'r2s-wartime-village-45', /trade has never paid better/, /(running day and night on the army's contracts, and the|lives on the army's contracts\. The) place now needs the war/],
+    ['C34042 (a metropolis)', 'r2s-wartime-metropolis-0', /trade has never paid better/, /(running day and night on the army's contracts, and the|lives on the army's contracts\. The) place now needs the war/],
     ['C36357 class: not most meals where its own food is under half (a besieged thorp)', 'r2s-under_siege-thorp-0', /"foodwaysLine":"Most meals start from/, /"foodwaysLine":"Its own food is /],
     ['C36357 class: (a metropolis fed by magic)', 'r2s-under_siege-metropolis-1', /"foodwaysLine":"Most meals start from/, /"foodwaysLine":"Its own food is /],
-    ['C36357 class: not the whole table (a village)', 'r2r-village-21', /"foodwaysLine":"The table rests on/, /"foodwaysLine":"What it puts on the table itself is /],
+    ['C36357 class: not the whole table (a village)', 'r2r-village-21', /"foodwaysLine":"The table rests on/, /"foodwaysLine":"It puts .+? on its own table\./],
   ]);
   it('the flagged line no longer prints, and its slot says what the record bears (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([id, seed, gone, instead]) => {
@@ -246,7 +246,7 @@ describe('BAR3-PLACES-2 batch 2: the origin, the war and the table read the town
   /** [row, seed, the true sibling that must still print] */
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
     ['C30340: the river pool\'s first line stands', 'r2r-thorp-22', /Built along the river, and most of its business depends on the water\./],
-    ['C36357: the two-source frame stands', 'r2r-thorp-12', /"foodwaysLine":"Bread from the home fields and the day's catch anchor the table\./],
+    ['C36357: the two-source frame stands', 'r2r-thorp-12', /"foodwaysLine":"People here live on bread from the home fields and the day's catch\./],
   ]);
   it('the true siblings still print (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(KEEP, ([id, seed, kept]) => {

@@ -57,8 +57,8 @@ beforeAll(async () => {
 /** @param {any} s @param {string} type */
 const summaryOf = (s, type) => String(([].concat(s.stress || []).find((/** @type {any} */ e) => e?.type === type) || {}).summary || '').replaceAll(String(s.name), '{name}');
 
-const STRONG = 'A strong power in {name} has stopped obeying the government. Its people stall, its taxes go unpaid, and it waits.';
-const PLAIN = 'Some in {name} have stopped obeying the government. They stall, their taxes go unpaid, and they wait.';
+const STRONG = 'A strong power in {name} has stopped obeying the government. Its taxes go unpaid, and its people stall and wait.';
+const PLAIN = 'Some in {name} have stopped obeying the government. They pay no taxes and stall over every order.';
 
 /** A rival of standing at the end: the strong line (the smallest, the largest, a crisis arm). */
 // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-thorp-25 lit holds no rival of standing at the end; the lowest

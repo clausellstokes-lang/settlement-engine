@@ -190,7 +190,7 @@ describe('W2-FIX-DATA-HISTORY item L: the lead says what the town lives on by it
 
 describe('W2-FIX-DATA-HISTORY item D: a culture detail of a larger place does not print in a small one', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  const LARGE = /older wards|principal square|civic centre|market streets|merchant quarter|where the edge used to be|ward gates|administrative precinct|divide one neighbourhood from the next|among the workshop lanes|each trade has its quarter|along the edge of the market, where it is busiest|approaches to the agora/;
+  const LARGE = /older wards|principal square|fountains at the centre|market streets|merchant quarter|where the edge used to be|ward gates|administrative precinct|divide one neighbourhood from the next|among the workshop lanes|each trade has its quarter|along the edge of the market, where it is busiest|approaches to the agora/;
 
   it('each of the thirteen declares its size and has a twin for the smaller places', () => {
     const mine = Object.entries(CULTURE_LINE_SIBLINGS).filter(([k]) => LARGE.test(k));
@@ -209,11 +209,11 @@ describe('W2-FIX-DATA-HISTORY item D: a culture detail of a larger place does no
   const PRINTS = /** @type {Record<string, [string, string | null]>} */ ({
     'rww-thorp-under_siege-1': ['fenced garden plots', 'Nets hang drying on poles'],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2): was 'Barrels of salt fish stand stacked by the water'; the sense draw moved to an appended line
-    'rww-hamlet-succession_void-1': ['planted courtyards', null],
+    'rww-hamlet-succession_void-1': ['planted courts', null],
     'rpf-thorp-occupied-0': ['deep eaves shade the open ground', 'notices are posted in two languages'],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2): was 'Porters bent under loaded frames'; the people draw moved to an appended line
     'rw3-thorp-famine-1': ['a raised path and a water channel', null],
-    'rr2s-village-calm-port-22': ['planted courtyards', 'planted courtyards'],
+    'rr2s-village-calm-port-22': ['planted courts', 'planted courts'],
   });
   // GUARDS: the readers' small towns that printed a larger place's detail at the base
   for (const seed of ['rww-thorp-under_siege-1', 'rww-hamlet-succession_void-1', 'rpf-thorp-occupied-0', 'rw3-thorp-famine-1', 'rr2s-village-calm-port-22']) {
@@ -333,20 +333,23 @@ describe('W2-FIX-DATA-HISTORY item G: the succession, the shortage, the purge an
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   it('the declarations', () => {
     const rows = HISTORICAL_EVENTS_DATA.find((e) => e.type === 'succession_crisis')?.plotHooks?.filter((h) => typeof h === 'object') || [];
-    for (const r of rows) expect(r.excludes).toEqual(['ruler: council', 'ruler: elder', 'crisis: succession_void']);
+    // set to the new truth 2026-12-25 (it stood so before the pass over every sentence): the ailing ruler is no occupier's officer either
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) expect(r.excludes).toEqual(['ruler: council', 'ruler: elder', 'ruler: occupier', 'crisis: succession_void']);
     expect(HISTORY_TEMPLATE_RECORD_DECLARATIONS.infiltration_fear).toEqual({ excludes: ['crisis: infiltrated'], timeline: false });
     expect(HISTORY_TEMPLATE_RECORD_DECLARATIONS.pilgrimage_surge).toEqual({ needs: ['institution: temple'], timeline: false });
     expectAbsentWithAnchor(JSON.stringify(HISTORICAL_EVENTS_DATA), 'A warehouse full of the scarce goods', 'A store of the scarce goods is being kept off the market on purpose');
   });
   for (const [seed, words, anchor] of /** @type {const} */ ([
     // [seed, the words (each was a plain-literal alternation), a phrase its own current tensions print]
-    ['rww-hamlet-calm-6', ['The ailing ruler wants a final errand'], 'People are arguing about who will lead next'], // pf-160's case: an Elder Council, and the succession quarrel whose hooks would carry it
+    // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): rww-hamlet-calm-6 -> -125, the lowest ruled by an Elder Council that holds the succession quarrel
+    ['rww-hamlet-calm-125', ['The ailing ruler wants a final errand'], 'People are arguing about who will lead next'], // pf-160's case: an Elder Council, and the succession quarrel whose hooks would carry it
     ['rww-village-under_siege-4', ['A warehouse full of the scarce goods'], 'A store of the scarce goods is being kept off the market on purpose'], // ww-1230: no warehouse
     ['rww-metropolis-infiltrated-1', ['of enemy agents in the settlement', 'enemy agents within the settlement'], 'A dispute with a partner settlement over the terms of trade'], // ww-1261: nobody there knows
   ])) {
     it(`${seed}: no such line, and the town keeps a tension`, () => {
       const s = born(seed);
-      if (seed === 'rww-hamlet-calm-6') expect(s.powerStructure.government, 'premise: rww-hamlet-calm-6: ruled by a council').toBe('Elder Council');
+      if (seed === 'rww-hamlet-calm-125') expect(s.powerStructure.government, 'premise: rww-hamlet-calm-125: ruled by a council').toBe('Elder Council');
       // the current tensions (the infiltration's past Purge may stand on the timeline: a town may have hunted agents before)
       for (const w of words) expectAbsentWithAnchor(JSON.stringify(s.history.currentTensions), w, anchor, seed);
       expect(s.history.currentTensions.length).toBeGreaterThan(0);

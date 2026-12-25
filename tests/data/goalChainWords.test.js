@@ -62,6 +62,6 @@ describe('POWERS-9 · the readers\' towns', () => {
   }, 420_000);
   it('THE GUARD: the reworded lines still print where true (rpf-metropolis-politically_fractured-13 keeps a SUPPLY line through its house)', () => {
     const s = born('rpf-metropolis-politically_fractured-13');
-    expect(s.npcs.some((c) => /the work at the |^Waste nothing at |^Ration what is left at |^Find whoever can still supply /.test(c.goal?.short || ''))).toBe(true);
+    expect(s.npcs.some((c) => /the work at the |^Make the most of the good times at the |^Waste nothing at |^Ration what is left at |^Find whoever can still supply /.test(c.goal?.short || ''))).toBe(true);
   }, 60_000);
 });

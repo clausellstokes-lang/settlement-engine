@@ -106,7 +106,7 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
 
   it('the branches without a birth: one power in both slots, the powers counted, a quiet history beside no great event', () => {
     const indebted = PRESSURE_SENTENCES.indebted({ name: 'X', topFaction: 'Old Council', govFaction: 'New Council' });
-    expect(String(indebted[1])).toContain('The Old Council took the loans and the New Council is repaying them'); // NAMES-1 (CN1): the article
+    expect(String(indebted[1])).toContain('The Old Council took the loans, and people here have not forgotten that the New Council is repaying them'); // NAMES-1 (CN1): the article
     const fractured = (/** @type {number} */ n) => PRESSURE_SENTENCES.politically_fractured({ name: 'X', powerCount: n, topNPCName: 'A', topNPCRole: 'elder' });
     expect(String(fractured(3)[1])).toContain('Three powers in X are each waiting for one of the others to slip');
     expect(String(fractured(3)[2])).toContain('the only person all three powers will still speak to');
@@ -189,7 +189,7 @@ describe('B3 the origin line says where the place stands and what the record hol
     ['11943', 'r2s-under_siege-town-2', /gets by on/, /It must make do with what it has in store and what it produces itself\.$/],
     ['17926', 'r2s-under_siege-town-2', /does not quite feed it/, /^Set apart from the trade roads, on ground that does not fully feed it, and now cut off by a siege\./],
     ['22014', 'r2s-famine-village-3', /The shortfall is met through/, /For what it lacks it looks to carts from the country around it or the tracks in a good season\. Every season the terms/],
-    ['18781', 'r2r-town-54', /caravans that still come/, /Survival here rests on carriage by magic, the tracks in a good season, or the favour of a patron/],
+    ['18781', 'r2r-town-54', /caravans that still come/, /It depends on carriage by magic, the tracks in a good season, or the favour of a patron/],
     ['deficit[1]', 'r2s-mass_migration-town-2', /The gap is closed through/, /For the rest it turns to the tracks in a good season\. The settlement pays dearly for it\./],
     ['22398', 'r2s-famine-hamlet-3', /on the reasoning that/, /^Sited on a route that was already worn deep before anyone built here\.$/], // BAR2-PLACES (PL2, 2026-11-15): re-keyed by its text (no age in years),
     ['22397', 'r2s-under_siege-hamlet-2', /because the river was the only road/, /^Sited at the water's edge, where the river was the only road worth having/],
@@ -285,7 +285,7 @@ describe('B4 the new lines claim no fight and no need the record lacks (TAIL-NAR
     }), 'the new lines claim no fight and no need');
   });
   const KEEP = /** @type {Array<[string, RegExp]>} */ ([
-    ['r2r-thorp-17@law2', /^Since the hunt failed, food is power in .+, and every household is watching what the others eat\.$/],
+    ['r2r-thorp-17@law2', /^Since the hunt failed, food is all that counts in .+, and every household is watching what the others eat\.$/],
     ['r2s-monster_pressure-city-3', /outlying farms are being hit one after another/],
   ]);
   it('the true siblings still print (every row)', () => {
@@ -332,7 +332,7 @@ describe('B5 the founding notes, the arrival lines and the secrets name only wha
     ['plague[2]', 'r2s-plague_onset-thorp-1', 'note', /picked so trade could reach/, /^Before anyone could shut a door, the sickness had reached the settlement/],
     ['01626', 'r2s-occupied-thorp-1', 'arrival', /street signs/, /notices are posted in two languages now/],
     ['18689', 'r2s-occupied-hamlet-0', 'arrival', /where the roads meet/, /stand about in the middle of/],
-    ['01080', 'r2s-wartime-village-3', 'arrival', /prosperous in a way|the warehouses are full/, /^The forge fires in .+ burn past dark, but the place is as poor as ever/], // re-keyed by identity (TAIL-NARRATIVE-5, N18 (1)): a struggling town takes the twin
+    ['01080', 'r2s-wartime-village-3', 'arrival', /prosperous in a way|the warehouses are full/, /^"?The forge fires in .+ burn past dark, but the place is as poor as ever/], // re-keyed by identity (TAIL-NARRATIVE-5, N18 (1)): a struggling town takes the twin
     ['00340', 'r2s-religious_conversion-village-3', 'arrival', /in different quarters/, /forming at opposite ends of the settlement/],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-thorp-35 -> r2r-hamlet-74, a census town whose river scene
     // prints the bank line
@@ -477,7 +477,7 @@ describe('B7 the notes, the wartime arrival and the accretion read the founding 
   });
   /** [seed, where, a true sibling that must still print] */
   const KEEP = /** @type {Array<[string, 'note'|'arrival'|'founder', RegExp]>} */ ([
-    ['r2s-wartime-metropolis-1', 'arrival', /^The forge fires in .+ burn past dark and the coin is moving/], // prosperous
+    ['r2s-wartime-metropolis-1', 'arrival', /^"?The forge fires in .+ burn past dark and the coin is moving/], // prosperous
     ['r2r-metropolis-11', 'founder', /^three smaller settlements that slowly grew together/], // beside "began as a riverside mill settlement"
     ['r2r-metropolis-44', 'founder', /^three smaller settlements that slowly grew together/], // beside "grew from a logging camp"
     ['r2s-famine-metropolis-1', 'founder', /^three smaller settlements that slowly grew together/], // beside "started as a seasonal camp"
