@@ -28,15 +28,16 @@ import { activeCrisisTypes } from '../../domain/facts/crisisKind.js';
 import { defenceOf } from '../../domain/facts/defence.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { liveInstitutionNames } from '../../domain/facts/liveInstitutionNames.js';
-import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT, oneOfTheThree, settleClergyAfterTransfer } from '../../domain/factions/clergyLines.js';
+import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT, settleClergyAfterTransfer } from '../../domain/factions/clergyLines.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
 import { powerOfRow, rowOfKind } from '../../domain/seat/majorPowers.js';
+import { OF_NOBODY, deniedLineOf, ledAsItIs, weighsInPlace } from '../../domain/seat/ownLineHolds.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { ARCANE_WITHOUT_PRACTITIONERS, inSeatWords, littleSayOf, settleClaimsToFinalLabel, settleShadowsToWord } from './claimStanding.js';
 import { NO_PATROL_LINE } from './militaryForceLine.js';
-import { HOLDER_LINES } from './seatedRoster.js';
+import { HOLDER_LINES, HOLDER_LINES_BEFORE, holderLineIn } from './seatedRoster.js';
 
 /** @typedef {Record<string, any>} Rec */
 
@@ -49,25 +50,23 @@ const OF_WEIGHT = new Set(['Significant', 'Strong', 'Dominant']);
 /** The words that deny a power weight, beside a share that gives it some: an advisory line denies none. */
 const DENIES_WEIGHT = /\blittle (?:weight|say)\b|\bseldom about anything else\b|\bseldom beyond them\b/;
 /**
- * Does a power weigh too much for a line of little say? By its word; and by its share where it stands near the ruler, or is one of
- * the three strongest and above half of the first, where the card's own sentence may say that its support is worth buying (SLIPS POWER).
+ * Does a power weigh too much for a line of little say? By its word; and by its share, as `domain/seat/ownLineHolds.js` reads it.
  * The clergy's two lines have a settler of their own, both ways (`domain/factions/clergyLines.js`). @param {Rec} row @param {Rec[]} rows
  */
 const carriesWeight = (row, rows) => {
   if (OF_WEIGHT.has(String(row.powerLabel))) return true;
   const desc = String(row.desc);
-  if (!DENIES_WEIGHT.test(desc) || [CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT].some((line) => desc.startsWith(line))) return false;
-  return (Number(row.power) || 0) >= (Number(rows.find((r) => r?.isGoverning === true)?.power) || 0) * 0.85 || oneOfTheThree(row, rows);
+  return DENIES_WEIGHT.test(desc) && ![CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT].some((line) => desc.startsWith(line)) && weighsInPlace(row, rows);
 };
 /** The words beside which "genuine political weight" is not. */
 const OF_LITTLE_WEIGHT = new Set(['Minor', 'Suppressed']);
 const SMALL = Object.freeze(['thorp', 'hamlet', 'village']);
+/** The ruler's line of Religion, in today's words and the older ones. */
+const RELIGION_RULES = Object.freeze([HOLDER_LINES.religion, HOLDER_LINES_BEFORE.religion]);
 const LORDS_HOUSEHOLD = rowOfKind('noble', 'village').desc;
 /** "listened to when trouble comes and seldom before": while a crisis stands, trouble has come. */
 const WHEN_TROUBLE_COMES = rowOfKind('military', 'town').desc;
 
-/** Which ready lines are true of a kind whose people are missing: they say nothing of arms carried or of magic at work. */
-const OF_NOBODY = Object.freeze({ Military: Object.freeze([POWER_DESCRIPTION_LINES.Military[5]]), Arcane: Object.freeze([0, 2, 5].map((i) => POWER_DESCRIPTION_LINES.Arcane[i])) });
 /** The kinds whose lines need their people, by the power, or by the power a second group leans on; and the word of `Stands` that says they are here. */
 const OF_PEOPLE = Object.freeze({ military: 'Military', mages: 'Arcane', arcane: 'Arcane' });
 const HERE_OF = Object.freeze({ Military: /** @type {const} */ ('armed'), Arcane: /** @type {const} */ ('magic') });
@@ -145,20 +144,20 @@ function readyLineOf(s, row, here) {
 function lineOfTheMissing(row, desc, here) {
   const kind = kindOfPeople(row);
   if (!kind || here[HERE_OF[kind]]) return null;
-  const [holder, bloc] = kind === 'Military' ? [HOLDER_LINES.military, BLOC_LINES.military] : [HOLDER_LINES.mages, BLOC_LINES.arcane];
-  return [holder, bloc, ...POWER_DESCRIPTION_LINES[kind].filter((line) => !OF_NOBODY[kind].includes(line))].find((line) => desc.startsWith(line)) ?? null;
+  const [holder, before, bloc] = kind === 'Military' ? [HOLDER_LINES.military, HOLDER_LINES_BEFORE.military, BLOC_LINES.military] : [HOLDER_LINES.mages, HOLDER_LINES_BEFORE.mages, BLOC_LINES.arcane];
+  return [holder, before, bloc, ...POWER_DESCRIPTION_LINES[kind].filter((line) => !OF_NOBODY[kind].includes(line))].find((line) => desc.startsWith(line)) ?? null;
 }
 
-/** The line a power's description opens with, where it is not so of the power that stands there, beside the ruler or as the ruler. @param {Rec} row @param {Rec[]} rows @param {boolean} trouble does a crisis stand? @param {Stands} here @param {boolean} small a village or smaller? @returns {string | null} */
-function untrueLineOf(row, rows, trouble, here, small) {
+/** The line a power's description opens with, where it is not so of the power that stands there, beside the ruler or as the ruler. @param {Rec} s @param {Rec} row @param {Rec[]} rows @param {boolean} trouble does a crisis stand? @param {Stands} here @param {boolean} small a village or smaller? @returns {string | null} */
+function untrueLineOf(s, row, rows, trouble, here, small) {
   const desc = String(row.desc);
   const missing = lineOfTheMissing(row, desc, here);
   // the ruler's line is its own; it goes only where it speaks of people who do not stand here
-  if (missing || row.isGoverning === true) return missing ?? (!here.clergy && desc.startsWith(HOLDER_LINES.religion) ? HOLDER_LINES.religion : null);
-  return Object.values(HOLDER_LINES).find((line) => desc.startsWith(line))
+  if (missing || row.isGoverning === true) return missing ?? (!here.clergy && RELIGION_RULES.some((line) => desc.startsWith(line)) ? holderLineIn(desc) : null);
+  return holderLineIn(desc)
     ?? (carriesWeight(row, rows) && !(trouble && desc.startsWith(WHEN_TROUBLE_COMES)) ? littleSayOf(desc) : null)
     ?? (desc.startsWith(LORDS_HOUSEHOLD) && rows.every((r) => r === row || !(Number(r.power) > Number(row.power))) ? LORDS_HOUSEHOLD : null)
-    ?? RESTS_ON.map(([line, so]) => (so(here, row, small) ? null : line.exec(desc)?.[0])).find(Boolean) ?? null;
+    ?? RESTS_ON.map(([line, so]) => (so(here, row, small) ? null : line.exec(desc)?.[0])).find(Boolean) ?? deniedLineOf(s, rows, row);
 }
 
 /** The line that stands in for an untrue one. @param {Rec} s @param {Rec} row @param {string} untrue @param {boolean} trouble @param {Stands} here @returns {string | null} */
@@ -185,8 +184,8 @@ export function withTrueOwnLines(s, rows, here = standsHere(s)) {
   const [trouble, small] = [activeCrisisTypes(s).length > 0, SMALL.includes(String(s.tier))];
   return rows.map((row) => {
     if (!row || typeof row.desc !== 'string') return row;
-    const own = withItsPeopleBack(s, row, here);
-    const untrue = untrueLineOf({ ...row, desc: own }, rows, trouble, here, small);
+    const own = ledAsItIs(s, row, withItsPeopleBack(s, row, here));
+    const untrue = untrueLineOf(s, { ...row, desc: own }, rows, trouble, here, small);
     const ready = untrue ? lineInItsPlace(s, row, untrue, trouble, here) : null;
     const lined = untrue && ready ? ready + own.slice(untrue.length) : own;
     const desc = row.isGoverning === true ? lined : CRISIS_RESTS_ON.reduce((said, [sentence, so]) => (so(here) ? said : said.replace(sentence, '')), lined);

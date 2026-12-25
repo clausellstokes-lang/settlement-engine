@@ -7,7 +7,7 @@
  *                  the issue's families and those true of any quarrel, its two powers named in them
  */
 import { QUARREL_HOOK_LINES } from '../../../data/readyLines/quarrelHooks.js';
-import { QUARREL_KINDS, quarrelKindOf } from '../../../data/readyLines/quarrels.js';
+import { QUARREL_KINDS, issueAsNow, quarrelKindOf } from '../../../data/readyLines/quarrels.js';
 import { openIssues, quarrelGround, quarrelHooks } from '../../townEdit/setQuarrel.js';
 import { cardAt, inPlaces } from './past.js';
 import { asWords, linesHere, saidOver, seedOf } from './handful.js';
@@ -67,7 +67,7 @@ function ownHooks(settlement, quarrel) {
   const [a, b] = quarrel.parties;
   if (quarrel.parties.length !== 2 || typeof a !== 'string' || typeof b !== 'string' || !a || !b) return [];
   const lines = /** @type {Readonly<Record<string, ReadonlyArray<string>>>} */ (QUARREL_HOOK_LINES);
-  return [...Object.keys(QUARREL_HOOK_FAMILIES).filter((family) => QUARREL_HOOK_FAMILIES[family].includes(quarrel.issue)), 'any']
+  return [...Object.keys(QUARREL_HOOK_FAMILIES).filter((family) => QUARREL_HOOK_FAMILIES[family].includes(issueAsNow(quarrel.issue))), 'any']
     .flatMap((key) => linesHere(settlement, lines[key], `quarrelHooks:${key}`)).map((line) => withPowers(line, { a, b }));
 }
 
@@ -80,11 +80,11 @@ export function ready({ settlement, address, field }) {
   const [a, b] = quarrel.parties.map((/** @type {unknown} */ name) => ground.powers.find((p) => p.name === name));
   if (!a || !b) return own;
   if (field[0] === 'plotHooks') {
-    const issue = ground.issueTemplates.find((t) => t.issue === quarrel.issue);
+    const issue = ground.issueTemplates.find((t) => t.issue === issueAsNow(quarrel.issue));
     return [...(issue ? asWords(field, saidOver(`${seedOf(settlement)}::ready::${address}`, 40, (key) => quarrelHooks(ground, a, b, issue, key))) : []), ...own];
   }
   if (field[0] !== 'issue' && field[0] !== 'stakes') return [];
-  const held = new Set([...(settlement.conflicts || []), ...(settlement.powerStructure?.conflicts || [])].map((c) => String(c.issue)));
+  const held = new Set([...(settlement.conflicts || []), ...(settlement.powerStructure?.conflicts || [])].map((c) => issueAsNow(c.issue)));
   const about = quarrelKindOf(quarrel.issue);
   const forged = openIssues(ground, a, b, held).filter((row) => about === null || quarrelKindOf(row.issue) === about);
   const house = about === null ? [] : QUARREL_KINDS[about].lines.filter((line) => !held.has(line.issue));

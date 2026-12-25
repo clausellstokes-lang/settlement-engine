@@ -7,6 +7,7 @@ import { deriveGuardAssessment, deriveSafetyLine } from '../../domain/display/de
 import { safetyLineSaidOnce } from '../../domain/display/guardLineUnderTheLaw.js';
 import { incomeDescShown } from '../../domain/display/economicsCrisisMarks.js';
 import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
+import { npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
 import { collectPlotHooksShown } from '../../domain/dossier/storedHookShown.js';
 import { isFixedConflictHook } from '../../domain/dossier/plotHooks.js';
 import { writtenField } from '../../domain/display/writtenWords.js';
@@ -27,11 +28,11 @@ const SAID = Object.freeze({
   'tie.tension': (words, _part, s) => churchLineShown(words, s),
   'power.desc': (words, part, s) => powerDescShownOf(s, part, words),
   'recentConflict.recentConflict': (words, _part, s) => churchLineShown(words, s),
-  'powerTie.narrative': (words, _part, s) => churchLineShown(tieLineShown(words), s),
+  'powerTie.narrative': (words, part, s) => churchLineShown(tieLineShown(words, part, s), s),
   'guard.guardEffectivenessDesc': (_words, _part, s) => deriveGuardAssessment(s, { audience: 'owner' }),
   'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }),
   'crimePattern.desc': (words, _part, s) => churchLineShown(words, s),
-  'person.activeConstraint': (words, _part, s) => churchLineShown(words, s),
+  'person.activeConstraint': (words, part, s) => churchLineShown(npcOnImportsOf(s, { ...part, activeConstraint: words }).activeConstraint || words, s),
   'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf),
 });
 const HOOKS = new Set(['plotHooks', 'hook', 'line']);

@@ -651,8 +651,11 @@ export const KIND_CLAIM_LINES = Object.freeze(/** @type {Readonly<Record<string,
  */
 export function powerDescShownOf(settlement, faction, text) {
   const written = text && text === /** @type {{ desc?: unknown } | null | undefined} */ (faction)?.desc ? writtenFor(faction, 'desc') : undefined;
-  return written ?? churchLineShown(powerDescClaimShown(settlement, faction, text), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return written ?? churchLineShown(heldLine(settlement, faction, powerDescClaimShown(settlement, faction, text)), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
+
+/** The line as it holds of the power that stands there (`seat/ownLineHolds.js`); what a maker wrote stands. @param {unknown} settlement @param {unknown} faction @param {string} desc */
+const heldLine = (settlement, faction, desc) => (isMakersWords(settlement, desc) || /** @type {{ _userEdits?: { desc?: unknown } } | null | undefined} */ (faction)?._userEdits?.desc ? desc : ownLineShown(settlement, faction, desc));
 
 /** D-1's reading of the description, before its words are read in the town's culture. @param {unknown} settlement
  * @param {{ isGoverning?: unknown } | null | undefined} faction @param {unknown} text @returns {string} */
@@ -692,3 +695,4 @@ export function ofClaimedKind(card, kinds) {
   return !!kinds && kinds.includes(String(/** @type {{ category?: unknown }} */ (card || {}).category));
 }
 import { writtenFor } from '../display/writtenWords.js'; // SAMPLE WORDS: a text written for a power is printed as written
+import { ownLineShown } from '../seat/ownLineHolds.js';

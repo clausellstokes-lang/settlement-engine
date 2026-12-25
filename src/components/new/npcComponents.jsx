@@ -522,7 +522,7 @@ export function NPCInlineCard({
           )}
           {npc.activeConstraint && (
             <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.danger,margin:'4px 0',lineHeight:1.4}}>
-              <ConstraintWords npc={npc} stand={!!onImports.activeConstraint} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={churchLineShown(npc.activeConstraint, placeSettlement || settlement)} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
+              <ConstraintWords npc={npc} stand={!!onImports.activeConstraint} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={churchLineShown(onImports.activeConstraint, placeSettlement || settlement)} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
             </p>
           )}
           {(wants.length > 0 || disposition.length > 0 || standingWord || dealing) && (
