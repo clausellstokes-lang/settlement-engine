@@ -264,10 +264,10 @@ export const ROWS = [
   ['PLAIN-REST-1', '9146', 'src/copy/en.js', 'Save it. Come back tomorrow.', "headline: 'Saved to your Library.',"],
   ['PLAIN-REST-1', '9147', 'src/copy/en.js', 'plenty for a campaign’s first arc', "body:     'Free tier holds 3 saves.',"],
   // PLAIN REST 1, unit 8: the About pages, the footer, the founders' pages, the roadmap, the settings a person reads.
-  ['PLAIN-REST-1', '3552', 'src/components/howto/AboutManifesto.jsx', 'The same seed yields the', 'the pressures on the region. A settlement'],
+  ['PLAIN-REST-1', '3552', 'src/components/howto/AboutManifesto.jsx', 'The same seed yields the', 'the regional threat and a few other conditions. A settlement is forged to fit them, with its institutions'], // re-aimed: the pass over every sentence, 2026-12-25
   ['PLAIN-REST-1', '3553', 'src/components/howto/AboutManifesto.jsx', 'The engine derives the dossier', 'You set the first. Each of the others is forged from what stands before it.'],
   ['PLAIN-REST-1', '3564', 'src/components/howto/AboutManifesto.jsx', 'Your seed, your constraints', null],
-  ['PLAIN-REST-1', '3565', 'src/components/howto/ForgeExactDemo.jsx', 'The same seed and the same history give the same world.', 'Everyone gets the same village, the one on the home page.'],
+  ['PLAIN-REST-1', '3565', 'src/components/howto/ForgeExactDemo.jsx', 'The same seed and the same history give the same world.', ', the village on the home page, lies in the mountains on a road. Visit it, then open'], // re-aimed: the pass over every sentence, 2026-12-25
   ['PLAIN-REST-1', '3566', 'src/components/howto/ForgeExactDemo.jsx', 'You can forge it yourself at the bottom of this page.', null],
   ['PLAIN-REST-1', '3570', 'src/components/howto/AboutManifesto.jsx', 'operations the engine can perform', '>Operations</A> lists the'],
   ['PLAIN-REST-1', '3574', 'src/components/howto/AboutManifesto.jsx', 'the engine finds the most', 'Change any of them and you get a different settlement.'],
@@ -278,7 +278,7 @@ export const ROWS = [
   ['PLAIN-REST-1', '3560', 'src/components/howto/AboutManifesto.jsx', 'Reroll the draft', 'Play the settlement you were given, or forge another'],
   ['PLAIN-REST-1', '3561', 'src/components/howto/AboutManifesto.jsx', 'working houses', 'is a named person who wants something'],
   ['PLAIN-REST-1', '3650', 'src/components/howto/aboutSchematics.jsx', "['Engine', 'Dossier'", "['Conditions', 'Institutions', 'Economy', 'Powers', 'People']"],
-  ['PLAIN-REST-1', '1010', 'src/components/about/CompareSection.jsx', 'history inside its towns', 'then forge the settlements here, each with its reasons.'],
+  ['PLAIN-REST-1', '1010', 'src/components/about/CompareSection.jsx', 'history inside its towns', 'so draw the world and its streets there, then forge the settlements here.'], // re-aimed: the pass over every sentence, 2026-12-25
   ['PLAIN-REST-1', '1011', 'src/components/about/CompareSection.jsx', '<strong>create</strong>', 'Forge them here, export them, and keep them in your wiki.'],
   ['PLAIN-REST-1', '3646', 'src/components/howto/RoadmapPage.jsx', 'what we are building', null],
   ['PLAIN-REST-1', '3647', 'src/components/howto/RoadmapPage.jsx', 'What ships, ships when it is ready.', null],
@@ -286,7 +286,7 @@ export const ROWS = [
   ['PLAIN-REST-1', '32318', 'src/data/roadmapLedger.js', 'Same seed, same world, forever', null],
   ['PLAIN-REST-1', '32319', 'src/data/roadmapLedger.js', 'The same seed always builds the same place', null],
   ['PLAIN-REST-1', '32329', 'src/data/roadmapLedger.js', 'let the engine fill in', 'and the rest is forged to fit them.'],
-  ['PLAIN-REST-1', '32330', 'src/data/roadmapLedger.js', "'A town that wears its history'", "'A settlement that wears its history'"],
+  ['PLAIN-REST-1', '32330', 'src/data/roadmapLedger.js', "'A town that wears its history'", "'What events leave behind'"], // re-aimed: the pass over every sentence, 2026-12-25
   ['PLAIN-REST-1', '2800', 'src/components/founders/ChairDrawer.jsx', 'The chair speaks for itself.', 'This founder has not written a line for their plate.'],
   ['PLAIN-REST-1', '2809', 'src/components/founders/FirstHundredPage.jsx', 'while the world was still being built.</p>', null],
   ['PLAIN-REST-1', '2810', 'src/components/founders/FirstHundredPage.jsx', 'These are ours.', null],

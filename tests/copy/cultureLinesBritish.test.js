@@ -6,15 +6,16 @@ import { describe, it, expect } from 'vitest';
 import { CULTURE_PROFILES, CULTURE_LINE_SIBLINGS } from '../../src/data/cultureProfiles.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
+// 2026-12-25: the pass over every sentence put each in plainer words; the American line of before must still not be found.
 const LINES = [
   ['A fortified high precinct overlooks the market, theater, and workshops; where geography permits, it also overlooks a working harbor.',
-    'A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a working harbour.'],
+    'A fortified high precinct looks down on the market, the theatre, and the workshops.'],
   ['causeways and managed water divide the settlement into organized neighborhoods',
-    'causeways and managed water divide the settlement into organized neighbourhoods'],
+    'causeways and water channels divide one neighbourhood from the next'],
   ['fountains, steps, and reused columns give the civic center a layered age',
-    'fountains, steps, and reused columns give the civic centre a layered age'],
+    'old columns have been built into the steps and fountains at the centre'],
   ['shaded bazaar fronts open toward tanks, wells, and neighborhood shrines',
-    'shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines'],
+    'shaded bazaar fronts face the tanks, the wells, and the neighbourhood shrines'],
 ];
 
 const profileTexts = () => {

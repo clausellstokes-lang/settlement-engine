@@ -44,7 +44,7 @@ Dossier PDF
 One settlement’s dossier as a PDF is a one-time purchase. After payment you download it from the page you return to. If you are charged and the PDF never arrives, write to Support and we will make it right.
 The PDF stays yours to download again for as long as that settlement is saved. If you delete the settlement, your right to download its PDF goes with it.
 Founder chairs
-A founder holds a chair in the Founders’ Hall, and has all the Cartographer plan’s features for as long as SettlementForge runs. The plan’s monthly credits do not come with a chair. There is no renewal, no plan that can lapse, and nothing to keep paying for.
+A founder holds a chair in the Founders’ Hall, and has all the Cartographer plan’s features for as long as SettlementForge runs. The plan’s monthly credits do not come with a chair. There is nothing to renew or keep paying for, and no plan that can lapse.
 There are 30 chairs, and there will never be more. They are offered by invitation, to people who carried SettlementForge before it could carry itself. You can ask for one by letter in the Hall.
 A chair is given, never sold. It has no price and no checkout, so there is nothing to refund. If you believe you were charged for one, send Support your Stripe receipt and we will review it.
 A chair is held by one person, permanently. It cannot be bought, traded, inherited or transferred, and it does not move with a sale, an account or an estate.
