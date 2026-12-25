@@ -244,7 +244,7 @@ describe('U51 — the save-count band counts the saves the user holds', () => {
     expect(screen.getAllByTestId('settlement-card'),
       'three cards on the shelf: two held, one retained').toHaveLength(3);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open Ashford' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Visit Ashford' })[0]);
 
     // THE MEMBER. The revisit event's denominator is the same library, read off the same
     // memo the quota meter renders from.
@@ -268,7 +268,7 @@ describe('U51 — the save-count band counts the saves the user holds', () => {
     expect(bandOf(Funnel.track.mock.calls, 'LIBRARY_VIEWED'),
       'so the view event bands exactly what it banded before this unit').toBe('3_5');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open Ashford' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Visit Ashford' })[0]);
     expect(bandOf(track.mock.calls, 'SETTLEMENT_REOPENED'),
       'and so does the revisit event — this unit removed rows the GM does not hold, and'
       + ' nothing else').toBe('3_5');

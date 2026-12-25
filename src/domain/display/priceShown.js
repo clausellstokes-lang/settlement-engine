@@ -15,7 +15,7 @@
 import { VENTURE_MARKS } from '../facts/supplyStory.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
 import { rowVentureMark, serviceStopped, stoppingCrisesOf, supplyOfRow } from './crisisStoppedRow.js';
-import { priceReasonInPrint, priceReasonLine, wareCalledShort } from './priceReasons.js';
+import { priceReasonInPrint, priceReasonLine, reasonOnPage, wareCalledShort } from './priceReasons.js';
 import { PRICE_WORDS, priceStepOf } from './priceWords.js';
 
 /** @typedef {import('./priceWords.js').PriceStep} PriceStep */
@@ -60,7 +60,7 @@ export function pricesSaidOf(settlement) {
     if (lack?.state === 'stopped') return null;
     // a page may hand the entry in the words of the settlement's culture; the steps are kept by the stored name
     const own = row.derived === true ? derived.get(entryKey(row.storedName ?? row.name, row.institution)) : row;
-    return said(priceStepOf(row.derived === true ? own?.step : row.price), own?.why, lack);
+    return said(priceStepOf(row.derived === true ? own?.step : row.price), reasonOnPage(own?.why, settlement, { name: row.storedName ?? row.name, institution: row.institution }), lack);
   };
 }
 

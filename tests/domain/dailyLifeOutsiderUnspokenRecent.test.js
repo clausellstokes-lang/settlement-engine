@@ -26,6 +26,8 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { deriveDailyLife } from '../../src/domain/dailyLife.js';
 import { deriveAllThreatProfiles } from '../../src/domain/threatProfile.js';
 import { deriveAllCapacities, CAPACITY_NAMES, VISIBLE_CAPACITY_LENSES } from '../../src/domain/capacityModel.js';
+import { deriveCausalState } from '../../src/domain/causalState.js';
+import { foundationBandShown } from '../../src/domain/display/foundationBandShown.js';
 import { deriveAllFactionProfiles } from '../../src/domain/factionProfile.js';
 import { deriveAllActiveConditions } from '../../src/domain/activeConditions.js';
 import { deriveHistoryBeats } from '../../src/domain/historyBeats.js';
@@ -168,7 +170,13 @@ function expected(rec, P) {
   const ev = String(beat?.references?.eventName ?? '');
   if (beat && ev && ev !== EVENT_TYPE_NAMES.crime_wave && ev !== EVENT_TYPE_NAMES.corruption_scandal) rc.push({ b: 'beat', t: say('recent_changes', P.RECENT_CHANGES, 'beat', (t) => fillEvent(t, ev)) });
   const fresh = deriveAllActiveConditions(rec).filter((c) => (c.duration?.elapsedTicks ?? 0) < 2);
-  for (const c of fresh.slice(0, 2)) { const b = `condition.${c.archetype}`; if (P.RECENT_CHANGES[b] && !rc.some((p) => p.b === b)) rc.push({ b, t: say('recent_changes', P.RECENT_CHANGES, b) }); }
+  // RE-AIMED 2026-12-25: old, every new condition with a pool; new, but those a crisis leaves at the birth whose lines speak of something else, by 7277e8227d (a debt is no lost tax, a split no
+  // office nobody obeys, raids no war)
+  const crises = [rec.stress].flat().map((/** @type {any} */ x) => String(x?.type ?? ''));
+  const ofAnother = (/** @type {any} */ c) => c.triggeredAt?.sourceEventType === 'GENERATION' && ((c.archetype === 'regional_tax_revenue_disruption' && crises.includes('indebted'))
+    || (c.archetype === 'regional_authority_instability' && crises.includes('politically_fractured'))
+    || (c.archetype === 'war_pressure' && crises.includes('monster_pressure') && !crises.includes('wartime') && !crises.includes('under_siege')));
+  for (const c of fresh.slice(0, 2)) { if (ofAnother(c)) continue; const b = `condition.${c.archetype}`; if (P.RECENT_CHANGES[b] && !rc.some((p) => p.b === b)) rc.push({ b, t: say('recent_changes', P.RECENT_CHANGES, b) }); }
   const acuteOf = (/** @type {any} */ t) => !isRating(t) && (t.currentStage === 'imminent' || t.currentStage === 'realized');
   const acute = threats.filter((t) => t.visibility === 'open' && acuteOf(t)).sort((a, b) => b.severity - a.severity);
   for (const t of acute.slice(0, 2)) { const b = `threat.${t.type}.${formOf(t, rec)}.${t.currentStage}`; if (P.RECENT_CHANGES[b] && !rc.some((p) => p.b === b)) rc.push({ b, t: say('recent_changes', P.RECENT_CHANGES, b) }); }
@@ -191,7 +199,9 @@ function expected(rec, P) {
   const yields = (branch, st) => st.has(P.OUTSIDER_IMPRESSIONS_DOES?.[branch]?.states);
   const top = deriveAllFactionProfiles(rec).slice().sort((a, b) => (b.power || 0) - (a.power || 0))[0];
   const row = top && (rec.powerStructure?.factions || []).find((/** @type {any} */ f) => f.faction === top.name);
-  const lenses = VISIBLE_CAPACITY_LENSES.filter((n) => BAD.includes(caps.bands[n])).map((n) => `services.${n}`);
+  // the healing lens is admitted only where the word the Foundations print for healing falls short too: beside "adequate" no traveller finds ill care
+  const healingShort = BAD.includes(foundationBandShown(rec, 'healing_capacity', deriveCausalState(rec).bands.healing_capacity));
+  const lenses = VISIBLE_CAPACITY_LENSES.filter((n) => BAD.includes(caps.bands[n]) && (n !== 'healing' || healingShort)).map((n) => `services.${n}`);
   const strained = CAPACITY_NAMES.filter((n) => BAD.includes(caps.bands[n])).length;
   /** @param {Set<string>} st @returns {{ parts: string[], real: boolean }} */
   const outsiderWith = (st) => {

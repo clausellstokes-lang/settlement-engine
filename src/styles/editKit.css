@@ -60,7 +60,7 @@ p:has(.ek-marks--after)::before { content: ''; float: right; inline-size: 3rem; 
 /* A PARAGRAPH WITH MARKS OF ITS OWN runs to the column its marks stand in, and one without marks to the page's edge (the owner's word of 2026-12-25: a line runs
    the paper's full length unless something stands beside it) */
 [data-edit-kit="on"] :is(.lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block):has(> .ek-part) { max-width: none; }
-[data-edit-kit="on"] :is(.lk-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { max-width: none; padding-right: 5rem; }
+[data-edit-kit="on"] :is(.lk-head, .lk-history-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { max-width: none; padding-right: 5rem; }
 [data-edit-kit="on"] .lk-entry__body:has(> .lk-entry__desc > p.ek-part) { max-width: none; }
 [data-edit-kit="on"] .lk-entry__desc > p.ek-part { margin-right: -5rem; }
 /* THE ROOM STANDS WHERE THE MARKS STAND (the same word): an entry or a part that holds no mark keeps none, and an entry whose marks are its own
@@ -81,7 +81,7 @@ p:has(.ek-marks--after)::before { content: ''; float: right; inline-size: 3rem; 
   [data-edit-kit="on"] .ek-part { padding-right: 0; }
   [data-edit-kit="on"] p:has(.ek-marks--edit) { position: relative; --ek-head: 0px; }
   [data-edit-kit="on"] p:has(.ek-marks--edit)::before { content: ''; float: right; inline-size: 4.5rem; block-size: 1px; }
-  [data-edit-kit="on"] :is(.lk-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { padding-right: 0; margin-right: 0; }
+  [data-edit-kit="on"] :is(.lk-head, .lk-history-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { padding-right: 0; margin-right: 0; }
 }
 
 /* A SECRET'S EYE stands at its own line, in the page's one column: the entry's first line holds the person's own marks */

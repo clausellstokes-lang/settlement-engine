@@ -438,7 +438,7 @@ function defensePage(vm, settlement = vm.raw) {
     (d.threatReadiness || []).length ? md('', '## Threat assessment', orderByName(d.threatReadiness, row => threatPrinted(row.label)).map(row =>
       `- **${esc(threatPrinted(row.label))}** (${esc(scoreWordPrinted(row.status))})${row.assess ? `: ${esc(row.assess)}` : ''}`)) : null, // no sentence: the band alone, as the page
     endurance ? md('', `**${esc(endurance.label)}:** ${esc(endurance.sentence)}`) : null,
-    forces.length ? md('', '## Armed forces & fortifications', orderByName(forces, f => institutionHouseLabelShownIn(typeof f === 'string' ? f : f.name || '', settlement)).map(f =>
+    forces.length ? md('', '## Armed forces and fortifications', orderByName(forces, f => institutionHouseLabelShownIn(typeof f === 'string' ? f : f.name || '', settlement)).map(f =>
       // ⛔ NO PROVENANCE TAG (R2-CODE-B-13, the reader's M10): the force's `source` ('required', 'generated',
       // 'coherence_repair', …) is the generator's machinery, which the page never shows (the Defense tab's card
       // dropped its badge by R3-TABS ruling b1); the line prints the house and what it is. @enforced-by tests/pdf/journalForceNoProvenance.test.js
@@ -493,7 +493,7 @@ function relationshipsPage(vm, settlement = vm.raw) {
   const pr = r.prominentRelationship;
   const ties = (r.internal || []).length
     ? orderByGroup(r.internal, { groupOf: tieKind, nameOf: tiePair }).flatMap(g => g.members).map(rel => tieLine(rel, settlement))
-    : [pr && (prominentPair(pr) || prominentProse(pr)) ? tieLine({ label: prominentPair(pr).replace(' & ', ' and '), typeName: prominentType(pr), description: prominentProse(pr) }, settlement) : null].filter(Boolean);
+    : [pr && (prominentPair(pr) || prominentProse(pr)) ? tieLine({ label: prominentPair(pr), typeName: prominentType(pr), description: prominentProse(pr) }, settlement) : null].filter(Boolean);
   return md(
     lede(relationshipsHeadline(r)),
     (r.neighbours || []).length ? md('', '## Neighbours', orderByGroup(r.neighbours, { nameOf: n => n.name, groupOf: n => (n.type ? humanize(n.type) : '') }).flatMap(g => g.members).map(n =>
@@ -649,7 +649,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
     variant, phase: vm.phase, hasLiveWorld: !!vm.liveWorld, faithUnlocked,
     narrated: ctx.narrated, eventCount: ctx.eventCount,
   })) {
-    push('Faith & war', faithWarPage(vm));
+    push('Faith and war', faithWarPage(vm));
   }
 
   if (inc('aiAppendix'))          push('Guidance', aiAppendixPage(vm));
@@ -816,7 +816,7 @@ function crimeLines(d, settlement) {
     ...orderByName((d.crimeTypes || []).map((/** @type {any} */ c) => upFirst(label(c))).filter(Boolean), (/** @type {string} */ w) => w).map(bullet),
     d.criminalFaction && criminalPowerNamed(d.criminalFaction.faction || d.criminalFaction.name) ? kv('Criminal power', [d.criminalFaction.faction || d.criminalFaction.name, d.criminalFaction.powerLabel].filter(Boolean).join(' · ')) : null,
   ].filter(Boolean);
-  return lines.length ? md('', '## Crime & public order', lines) : null;
+  return lines.length ? md('', '## Crime and public order', lines) : null;
 }
 
 /**

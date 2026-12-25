@@ -294,14 +294,21 @@ describe('supplyGoods: the arm on the look\'s move of the supply lines\' tables 
   });
 });
 
-describe('supplyGoods (h): read by nothing under src but the recipes\' table, the account (unit T) and the rumours', () => {
+/** RE-AIMED 2026-12-25: the four readers the economy of 2026-12-24 and 2026-12-25 brought, each by its commit and what it asks. */
+const NEWER_READERS = Object.freeze({
+  'src/data/townOffers.js': '25322c462b: whether a name is a carried good, so a ware and no service',
+  'src/domain/display/priceMoves.js': 'a1f449e8ce: the printed name of a ware whose price moved',
+  'src/domain/facts/passingHere.js': 'e9df6d86eb: whether a ware that passes through is the good a maker chose',
+  'src/generators/economy/goodsAtSeam.js': '1a13ff4fb1: the account of goods asked at the birth',
+});
+describe('supplyGoods (h): read by nothing under src but the recipes\' table, the account (unit T), the rumours and the four named readers', () => {
   // THE RUMOURS (RUMORS 1, 2026-12-13): domain/rumors/townRumors.js reads SUPPLY_FACTION_WANTS alone, to leave out a want whose
   // label names no carried good or an enslaved person; it reads no other export of the table and writes nothing.
-  test('no file under src imports the table but src/data/supplyRecipes.js, src/domain/rumors/townRumors.js and files under src/domain/supply/', () => {
+  test('no file under src imports the table but src/data/supplyRecipes.js, src/domain/rumors/townRumors.js, the four named readers and files under src/domain/supply/', () => {
     const readers = [];
     const walk = (dir) => { for (const e of readdirSync(dir)) { const p = join(dir, e); if (statSync(p).isDirectory()) walk(p); else if (/\.(m?jsx?|tsx?)$/.test(e) && /supplyGoods(\.js)?['"]/.test(readFileSync(p, 'utf8'))) readers.push(relative(ROOT, p)); } };
     walk(join(ROOT, 'src'));
-    expect(readers.filter((r) => r !== 'src/data/supplyGoods.js' && r !== 'src/data/supplyRecipes.js' && r !== 'src/domain/rumors/townRumors.js' && !r.startsWith('src/domain/supply/'))).toEqual([]);
+    expect(readers.filter((r) => r !== 'src/data/supplyGoods.js' && r !== 'src/data/supplyRecipes.js' && r !== 'src/domain/rumors/townRumors.js' && !r.startsWith('src/domain/supply/')).sort()).toEqual(Object.keys(NEWER_READERS).sort());
     expect(/import \{([^}]*)\} from '[^']*supplyGoods\.js'/.exec(readFileSync(join(ROOT, 'src/domain/rumors/townRumors.js'), 'utf8'))?.[1].trim()).toBe('SUPPLY_FACTION_WANTS');
   });
 });

@@ -9,6 +9,7 @@
  *
  * Pure.
  */
+import { churchLineShown } from './churchLinesElsewhere.js';
 import { governmentOwnName, powerNameListed, withOwnName } from './powerOwnName.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { rulingChainOf } from '../dossier/powerStrata.js';
@@ -44,7 +45,7 @@ export function governmentHeadOf(settlement, { audience = 'owner' } = {}) {
     governmentListed: withOwnName(String(printedGovernmentName(governmentNameOf(settlement)) || ''), governmentOwnName(settlement)),
     seatListed: powerNameListed(settlement, seatPowerOf(settlement), { reader: audience === 'reader' }),
     ruler: person ? [rulerNameBeside(settlement, person), worn].filter(Boolean).join(', ') : chain.absence?.line || '',
-    how: typeof governs.desc === 'string' ? governs.desc : '',
+    how: typeof governs.desc === 'string' ? String(churchLineShown(governs.desc, settlement)) : '',
     why: [whyLineOf(settlement, { audience }), audience === 'owner' ? curbLineOf(settlement) : ''].filter(Boolean).join(' '),
   };
 }

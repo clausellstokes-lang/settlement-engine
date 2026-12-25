@@ -14,7 +14,7 @@
 import { choiceShown } from './outlookShown.js';
 import { organizedShown } from './defenceWordsShown.js';
 import { buildThreatAssessment, disasterReadinessScore, healerSubject } from './threatAssessment.js';
-import { HELD_STORES_WORDS, defenseFactsOf, foodEnduranceOf } from '../defense/defenseFacts.js';
+import { HELD_GRAIN_WORDS, defenseFactsOf, foodEnduranceOf } from '../defense/defenseFacts.js';
 import { scoreBand, scoreColor, SCORE_BAND_CUTS } from './defenseScoreBands.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { magicWorksAt } from '../worldPulse/magicWorksAt.js';
@@ -154,7 +154,7 @@ export function deriveDefenseVulnerabilities(settlement) {
 export function criminalOpNote(name) {
   const n = String(name || '').toLowerCase();
   if (n.includes("thieves' guild") || n.includes('thieves guild'))
-    return 'It rules the other criminals here, and chance thieves leave alone whoever pays it. It has a hand in a good deal else.';
+    return 'Chance thieves leave alone whoever pays it, and it has a hand in a good deal else.';
   if (n.includes('black market'))
     return 'It sells smuggled and stolen goods, and services that have no licence, and takes trade from the honest merchants.';
   if (n.includes('smuggling')) // presumes no bribed official, by the ring notes' law below (W2-A-LEAVES-2): most towns with this house hold none
@@ -644,10 +644,10 @@ export function foodEnduranceLine(settlement) {
   // The rung-2 window (F13 FAMINE-STORES): where an active famine holds the granary shut
   // (`storesHeld`), the line says so in the stores words' one home and never says the held
   // granary simply carries the place.
-  const held = end.storesHeld ? `, but ${HELD_STORES_WORDS} it` : '';
+  const held = end.storesHeld ? `, but ${HELD_GRAIN_WORDS}` : '';
   if (end.fullRationMonths === null) {
     before = `${lead}, but what the ${noun} still grows ${would ? 'would feed' : 'feeds'} it at full rations; `;
-    door = end.hasGranary ? 'the granary' : 'its household stores';
+    door = end.hasGranary ? 'the stored grain' : 'its household stores'; // one granary in a town, several in a city (slip 180)
     const stand = would ? 'would stand' : end.hasGranary ? 'stands' : 'stand'; // the line's verb (W2-A-LEAVES), read by this lane's `would`
     after = end.hasGranary ? ` ${stand} in reserve${held}.` : ` ${stand} in reserve.`;
   } else {
@@ -658,7 +658,7 @@ export function foodEnduranceLine(settlement) {
     const stretched = end.keptShare > 0 && end.halfRationMonths !== null
       ? `, and what is still harvested ${would ? 'would stretch' : 'stretches'} ${them} further` : '';
     before = `${lead}; `;
-    door = end.hasGranary ? 'the granary' : 'household stores';
+    door = end.hasGranary ? 'the stored grain' : 'household stores';
     const carries = end.storesHeld || would ? 'would carry' : end.hasGranary ? 'carries' : 'carry';
     after = ` ${carries} the ${noun} for ${spanInWords(end.storedMonths)} at full rations${half}${stretched}${held}.`;
   }
@@ -997,7 +997,7 @@ import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words, the l
  * @param {string} text @param {unknown} settlement @param {'owner' | 'reader' | undefined} [audience] S-D-Y1-e: the page's @param {boolean} [shipped] a reader's copy: the save's finished sentence, where it carries one @returns {string}
  */
 function guardLineAsPrinted(text, settlement, audience, shipped = false) {
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : organizedShown(guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience))); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : saidOfMany(organizedShown(guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience)), settlement)); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
 }
 
 // ── BAR6-CRIME (BRIEF-BAR6 (a) (c) (d); vetoable by the owner) ── at the END: no line above moves.
@@ -1011,7 +1011,7 @@ function guardLineAsPrinted(text, settlement, audience, shipped = false) {
 export function deriveSafetyLine(settlement, options = {}) {
   const value = /** @type {{ safetyDesc?: unknown } | undefined} */ (settlement?.economicState?.safetyProfile)?.safetyDesc;
   if (typeof value !== 'string' || !value) return null;
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : organizedShown(safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience))); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : saidOfMany(organizedShown(safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience)), settlement)); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
 }
 /**
  * (f) LAW 8's 8e.crime (C8633): AN OPERATION THE DEFENSE BLOCK LISTS READS ITS HOUSE'S MARK. The block lists the safety
@@ -1080,3 +1080,4 @@ function guardLineShippedOf(settlement, stored) {
   const line = GUARD_CARRIERS.map((k) => lens?.[k]?.field).find((f) => typeof f === 'string' && f.trim());
   return typeof line === 'string' && line.trim() !== stored ? line.trim() : null;
 }
+import { saidOfMany } from './oneHouseOrMany.js';

@@ -8,8 +8,7 @@
 .sg .sp-roll { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--oc-ink-hairline); }
 .sg .sp-roll > li { border-bottom: 1px solid var(--oc-ink-hairline); }
 
-.sg button.sp-place { width: 100%; border: 0; background: none; font: inherit; line-height: inherit; text-align: left; justify-content: start; }
-.sg button.sp-place, .sg a.sp-place:not(.sg-btn), .sg a.sp-place:not(.sg-btn):visited { display: grid; grid-template-columns: minmax(0, 1fr);
+.sg a.sp-place:not(.sg-btn), .sg a.sp-place:not(.sg-btn):visited { display: grid; grid-template-columns: minmax(0, 1fr);
   row-gap: var(--space-1); min-height: 44px; padding: var(--space-3) 0; color: var(--oc-ink-body); text-decoration: none; }
 .sg .sp-head { display: block; }
 .sg .sp-name { font-size: 1em; font-weight: 700; color: var(--oc-ink-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }

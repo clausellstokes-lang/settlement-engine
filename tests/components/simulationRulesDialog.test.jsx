@@ -165,7 +165,7 @@ describe('SimulationRulesDialog', () => {
   // axes-lock idiom — closing sim-cohesion-counterparts-4's "switch that no surface
   // renders" half, so the realmManifest refusal prose now points at a real control).
   const WAVE_LABELS = [
-    'Momentum', 'Sea lanes', 'Intervention', 'New & lost steadings',
+    'Momentum', 'Sea lanes', 'Intervention', 'New and lost steadings',
     'Causes of war and peace', 'Supply-line war', 'Recovery and boom',
     'Resource discovery', 'Aid and generosity',
   ];

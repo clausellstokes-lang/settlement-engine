@@ -8,7 +8,8 @@
  *   2. a past event told as if it went on today, told as past;
  *   3. a tension of today told as past (it took the sentence of its own event on the line of years), told in its kind's
  *      own words for the present (`byMemory.unanchored`), the names of the old sentence kept in their places;
- *   4. the British spelling of the few lines that hold another, and a small number of seasons in words.
+ *   4. the British spelling of the few lines that hold another, and a small number of seasons in words;
+ *   5. a line that another line of the same history denies, in the words both bear (`historyBesideItself.js`).
  * A line the maker edited is never touched. The record handed back is the same object where nothing moves; memoised.
  * Pure: no randomness, no clock, no write.
  *
@@ -18,13 +19,15 @@ import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
-import { isEdited } from '../userEdits.js'; import { asThePoolsSpell } from './poolSpelling.js';
+import { characterBeside, effectBeside, eventLineBeside, trialBeside } from './historyBesideItself.js';
+import { sidesBeside, tensionHookBeside } from './tensionOfToday.js';
+import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
 /** @typedef {Record<string, unknown>} Row */
 
 /** The two plural names, and the name each prints by. @type {Readonly<Record<string, string>>} */
 export const EVENT_NAMES_SHOWN = Object.freeze({ 'The Plague Years': 'The Plague', 'The Heresy Trials': 'The Heresy Trial' });
-const NAMES_RE = /\b(Plague) Years\b( are\b)?|\b(Heresy Trial)s\b( are\b)?/g; // with the verb the plural name took, which follows the name to one thing (generators/narrative/siegeCapability.js :: eventVerb)
+const NAMES_RE = /(\band (?:the )?)?(?:\b(Plague) Years\b|\b(Heresy Trial)s\b)( are\b)?/g; // with the verb the plural name took (facts/shapingEvent.js :: isOrAre): it follows the name to one thing where the event stands alone as the subject, never after "and"
 
 /** The forged lines in another spelling, each by enough of its words to be that line and no other. */
 /** @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -43,7 +46,7 @@ const SMALL_NUMBERS = Object.freeze(['', 'one', 'two', 'three', 'four', 'five', 
 
 /** @param {string} line @returns {string} the line spelled as the site spells, an event by its one name */
 function spelled(line) {
-  let out = line.replace(NAMES_RE, (_, plague, are, trial, their) => `${plague || trial}${are || their ? ' is' : ''}`);
+  let out = line.replace(NAMES_RE, (_, and, plague, trial, are) => `${and || ''}${plague || trial}${are ? (and ? are : ' is') : ''}`);
   for (const [from, to] of SPELLINGS) out = out.replace(from, to);
   return out.replace(/\b(for|lingered) ([1-9]) seasons\b/gi, (_, lead, n) => `${lead} ${SMALL_NUMBERS[Number(n)]} season${n === '1' ? '' : 's'}`);
 }
@@ -176,13 +179,25 @@ function mapped(rows, each) {
   return out.some((row, i) => row !== rows[i]) ? out : rows;
 }
 
-/** An event keeps the address its stored name gave it. @param {Row} event @returns {Row} */
-function eventShown(event) {
+/** An event keeps the address its stored name gave it. @param {Row} event @param {Row} h its history @param {unknown} s the settlement @returns {Row} */
+function eventShown(event, h, s) {
   const row = turned(event, (line, key) => {
+    if (isMakersWords(s, line)) return line;
     const said = spelled(line);
-    return key === 'description' ? EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said : said;
+    if (key === 'lastingEffects') return effectBeside(said, event);
+    return key === 'description' ? eventLineBeside(EVENT_TOLD_AS_PAST[EVENT_SAID_BEFORE[said] || said] || said, event, h) : said;
   }, (key) => isEdited(/** @type {never} */ (event), key));
   return row.name === event.name ? row : { ...row, id: eventIdFor(/** @type {never} */ (event)) };
+}
+
+/** A tension with its sides and its hooks as they stand today; the same row where none moves. @param {Row} row @param {Row} h its history @param {unknown} s the settlement @returns {Row} */
+function ofToday(row, h, s) {
+  /** @param {unknown} was @param {unknown} is */
+  const moved = (was, is) => Array.isArray(was) && Array.isArray(is) && is.some((x, i) => x !== was[i]);
+  const factions = isEdited(/** @type {never} */ (row), 'factions') ? row.factions : sidesBeside(row.factions, row, h);
+  const plotHooks = Array.isArray(row.plotHooks) ? row.plotHooks.map((hook) => (typeof hook === 'string' && !isMakersWords(s, hook) ? tensionHookBeside(hook, row, h) : hook)) : row.plotHooks;
+  if (!moved(row.factions, factions) && !moved(row.plotHooks, plotHooks)) return row;
+  return { ...row, ...(moved(row.factions, factions) ? { factions } : {}), ...(moved(row.plotHooks, plotHooks) ? { plotHooks } : {}) };
 }
 
 /** @type {WeakMap<object, unknown>} */
@@ -198,15 +213,16 @@ export function withHistoryShown(settlement) {
   const held = MEMO.get(s);
   if (held) return /** @type {T} */ (held);
   const mine = (/** @type {string} */ path) => isEdited(/** @type {never} */ (s), `history.${path}`);
-  const own = turned(h, spelled, mine);
+  const own = turned(h, (line, key) => (key === 'historicalCharacter' && !isMakersWords(s, line) ? characterBeside(spelled(line), h) : spelled(line)), mine);
+  const each = (/** @type {Row} */ event) => eventShown(event, h, s);
   const history = {
     ...own,
-    ...('founding' in h ? { founding: turned(h.founding, spelled, (key) => mine(`founding.${key}`)) } : {}),
-    ...('historicalEvents' in h ? { historicalEvents: mapped(h.historicalEvents, eventShown) } : {}),
-    ...('eventsTimeline' in h ? { eventsTimeline: mapped(h.eventsTimeline, eventShown) } : {}),
+    ...('founding' in h ? { founding: turned(h.founding, (line, key) => (key === 'initialChallenge' ? trialBeside(spelled(line), /** @type {Row} */ (h.founding)) : spelled(line)), (key) => mine(`founding.${key}`)) } : {}),
+    ...('historicalEvents' in h ? { historicalEvents: mapped(h.historicalEvents, each) } : {}),
+    ...('eventsTimeline' in h ? { eventsTimeline: mapped(h.eventsTimeline, each) } : {}),
     ...('legacyAnnotations' in h ? { legacyAnnotations: mapped(h.legacyAnnotations, (row) => turned(row, spelled, () => false)) } : {}),
-    ...('currentTensions' in h ? { currentTensions: mapped(h.currentTensions, (row) => turned(row, (line, key) => (
-      key === 'description' ? spelled(toldToday(row)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key))) } : {}),
+    ...('currentTensions' in h ? { currentTensions: mapped(h.currentTensions, (row) => ofToday(turned(row, (line, key) => (
+      key === 'description' ? eventLineBeside(spelled(toldToday(row)), {}, h) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
   };
   const moved = Object.keys(history).some((key) => /** @type {Row} */ (history)[key] !== h[key]);
   const out = moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, history })) : settlement;

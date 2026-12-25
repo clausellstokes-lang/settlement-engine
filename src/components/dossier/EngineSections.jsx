@@ -33,7 +33,7 @@ const DOSSIER_DETAIL_LEVEL = 'expert';
 
 const BAND_COLOR = {
   surplus: '#1a5a28', adequate: '#3f7d3f', strained: '#a0762a',
-  critical: '#b15a1f', collapsed: '#8b1a1a',
+  critical: '#b15a1f', collapsed: '#8b2e2e',
 };
 
 function BandPill({ band }) {

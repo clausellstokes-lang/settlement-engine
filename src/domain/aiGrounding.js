@@ -419,7 +419,12 @@ export function buildAiGroundingPayload(settlement, options = {}) {
   const capacities = deriveAllCapacities(settlement);
   // CULTURE-TRUE 127 (127-33): the AI reads a person's office as the pages print it (the one print door, by the card)
   const cardById = new Map((Array.isArray(settlement?.npcs) ? settlement.npcs : []).map((n) => [/** @type {{ id?: unknown } | null | undefined} */ (n)?.id, n]));
-  const allNpcs = deriveAllNpcProfiles(settlement).map((/** @type {import('./settlement.schema.js').NpcProfile} */ p) => (cardById.has(p.id) && p.role ? { ...p, role: officeAsHeld(personShownOf(settlement, cardById.get(p.id)), personShownOf(settlement, cardById.get(p.id)) === cardById.get(p.id) ? p.role : undefined) } : p));
+  const allNpcs = deriveAllNpcProfiles(settlement).map((/** @type {import('./settlement.schema.js').NpcProfile} */ p) => (cardById.has(p.id) && p.role ? { ...p, role: officeAsHeld(personShownOf(settlement, cardById.get(p.id)), personShownOf(settlement, cardById.get(p.id)) === cardById.get(p.id) ? p.role : undefined) } : p))
+    // their position as the pages print it: no good that must be bought in where nothing brings it
+    .map((/** @type {import('./settlement.schema.js').NpcProfile} */ p) => {
+      const card = /** @type {{ structuralPosition?: string } | undefined} */ (cardById.get(p.id)), shown = npcOnImportsOf(settlement, card);
+      return shown && shown !== card && p.publicReputation === card?.structuralPosition ? { ...p, publicReputation: shown.structuralPosition ?? null } : p;
+    });
   const lockedEntities = collectLockedEntities(settlement);
 
   return {
@@ -577,3 +582,4 @@ export function staticForbiddenRules() {
 
 export const sanitizeRelationshipMemoryContext = sanitizeWorldPulseRelationshipMemory;
 import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import { npcOnImportsOf } from './display/npcInteriorityRead.js'; // at the end, so no cited line moves

@@ -68,7 +68,7 @@ const NOT = [
   { row: 'C10009', seed: 'r2r-thorp-45', read: issueTexts, not: STORES, instead: GROWN },
   { row: 'C19458', seed: 'r2r-village-21', read: issueTexts, not: STORES, instead: GROWN_MAGIC },
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where), RE-KEYED BY IDENTITY: the same town and claim, its fields grow 7 lbs more a day (1027 to 1034), so 1978 and 2560 read 1975 and 2556, the shares unmoved
-  { row: 'C20434', seed: 'r2s-under_siege-town-2', read: issueTexts, not: 'Settlement cannot cover ~1975 lbs of food per day (40% of needs) and has no dependable trade route.', instead: 'Settlement cannot cover ~2556 lbs of food per day (52% of needs) and has no dependable trade route.' },
+  { row: 'C20434', seed: 'r2s-under_siege-town-2', read: issueTexts, not: 'Settlement cannot cover ~1978 lbs of food per day (40% of needs) and has no dependable trade route.', instead: 'Settlement cannot cover ~2560 lbs of food per day (52% of needs) and has no dependable trade route.' }, // RE-KEYED BY IDENTITY 2026-12-25: 1975 and 2556 -> 1978 and 2560, why: the same town's harvest is worked by its grain land now, the shares unmoved
 ];
 /** KEEP: each cured line's true sibling, where the state that made it false is absent. */
 const KEEP = [

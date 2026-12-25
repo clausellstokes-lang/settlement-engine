@@ -63,11 +63,11 @@
 
 import { describe, expect, test } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, posix, relative } from 'node:path';
+import { join, relative } from 'node:path';
 
 import { REFUSAL_REASON_IDS, REFUSAL_SURFACES } from '../../src/lib/refusalReasons.js';
 import { en } from '../../src/copy/index.js';
-import { codeOnly, commentsOnly } from '../helpers/codeOnlySource.js';
+import { codeOnly } from '../helpers/codeOnlySource.js';
 
 const ROOT = process.cwd();
 
@@ -107,7 +107,7 @@ const GENERATION_ENTRY_RE = /\.generateSettlement(?![A-Za-z0-9_$])/;
 /**
  * Surfaces that may be handed a refusal and deliberately do not render it, BY NAME.
  *
- * Empty today, and that is the honest state: all seven generation callers render the
+ * Empty today, and that is the honest state: every generation caller renders the
  * notice. The mechanism exists because the alternative to a named exception is a widened
  * detector — and a detector widened to stay green is exactly how arm 3's denominator came
  * to measure its own adoption. A row here must say WHY the reader is not told.
@@ -125,57 +125,18 @@ function walkSource(dir, out = []) {
 }
 
 /**
- * ⛔ THE SAMPLE TOWNS' ACT IS A HOOK (hooks/useSampleFork.js; ruling 1, 2026-12-08). It binds the
- * entry point and reads the record ON BEHALF OF its callers, and hands back only the refusal it
- * raised. A caller is found BY THE MODULE IT IMPORTS, not by the local name it gives the hook: a
- * caller that imports it under another name is handed the same refusal, and a detector keyed to
- * the literal `useSampleFork(` lets it out of the denominator.
- */
-const SAMPLE_FORK_HOOK = 'src/hooks/useSampleFork.js';
-
-/**
- * The names under which a file imports the hook's module (a default binding, a named one with or
- * without `as`, or a namespace's `.default`), read from its static imports. The specifier is
- * resolved against the file's own folder, so a relative path names the module itself.
- * @param {string} rel the file's path from the repository root
- * @param {string} src its source
+ * ⛔ NO HOOK AND NO HELPER STANDS BETWEEN A SURFACE AND THE FORGE (RE-AIMED 2026-12-25, SAMPLE WORDS I8). Until that day the sample settlements' act was a
+ * hook that bound the entry point and read the record on behalf of its callers, and this walker followed its import under every name. A visit forges
+ * nothing now and the hook is gone, so the following went with it, and the rule is the harder one: a file outside src/components (whose surfaces are the
+ * denominator) and the store may neither bind the entry point nor read the record, for its callers would be out of the denominator.
+ * @param {{rel: string, src: string}[]} files
  * @returns {string[]}
  */
-function hookNamesIn(rel, src) {
-  const names = [];
-  // `commentsOnly`: the specifier is a string, which `codeOnly` blanks; an import inside a comment is not one.
-  for (const m of commentsOnly(src).matchAll(/\bimport\s+([^'";]+?)\s+from\s+['"]([^'"]+)['"]/g)) {
-    const spec = m[2];
-    const isHook = spec.startsWith('.')
-      ? /^src\/hooks\/useSampleFork(\.js)?$/.test(posix.normalize(posix.join(posix.dirname(rel), spec)))
-      : /(^|\/)hooks\/useSampleFork(\.js)?$/.test(spec);
-    if (!isHook) continue;
-    const clause = m[1].trim();
-    const ns = clause.match(/\*\s*as\s+([A-Za-z_$][\w$]*)/);
-    if (ns) names.push(`${ns[1]}.default`);
-    const def = clause.match(/^([A-Za-z_$][\w$]*)/);
-    if (def) names.push(def[1]);
-    const braces = clause.match(/\{([^}]*)\}/);
-    for (const part of braces ? braces[1].split(',') : []) {
-      const [, local] = part.trim().match(/(?:^|\sas\s+)([A-Za-z_$][\w$]*)$/) || [];
-      if (local) names.push(local);
-    }
-  }
-  return names;
-}
-
-/**
- * Does the file CALL the hook, under whatever name it imported it? Read through `codeOnly`, so
- * a call written in prose is not one.
- * @param {string} rel
- * @param {string} src
- * @returns {boolean}
- */
-function callsSampleFork(rel, src) {
-  const code = codeOnly(src);
-  return hookNamesIn(rel, src).some((name) => new RegExp(
-    `(^|[^\\w$.])${name.replace(/[.$]/g, '\\$&')}\\s*\\(`,
-  ).test(code));
+function hiddenBindingsIn(files) {
+  return files
+    .filter(({ rel, src }) => /^src\/(hooks|lib)\//.test(rel) && (GENERATION_ENTRY_RE.test(codeOnly(src)) || /\blastRefusal\b/.test(codeOnly(src))))
+    .map((f) => f.rel)
+    .sort();
 }
 
 const SOURCES = walkSource(join(ROOT, 'src'))
@@ -198,11 +159,7 @@ const SOURCES = walkSource(join(ROOT, 'src'))
 function refusalSurfacesIn(files) {
   return files
     .filter(({ rel, src }) => rel.startsWith('src/components/') && rel !== NOTICE
-      && (GENERATION_ENTRY_RE.test(codeOnly(src)) || /\blastRefusal\b/.test(codeOnly(src))
-        // A component that runs the sample towns' act through its hook (hooks/useSampleFork.js,
-        // which binds the entry point on its behalf; ruling 1, 2026-12-08) is handed the same refusal:
-        // found by the module it imports, under any local name.
-        || callsSampleFork(rel, src)))
+      && (GENERATION_ENTRY_RE.test(codeOnly(src)) || /\blastRefusal\b/.test(codeOnly(src))))
     .map((f) => f.rel)
     .sort();
 }
@@ -244,20 +201,15 @@ const COMPARES_KEY_RE = /raisedHere\([^)]*REFUSAL_SURFACES\.([A-Z0-9_]+)/g;
  * ⛔ WHO MAY RENDER AN UNATTRIBUTED RECORD, AND WHY.
  *
  * Attribution costs a surface nothing when it is alone on its page, and a rule nobody
- * can fail is a rule nobody reads. These two are the ONLY store-fed mounts in the tree
- * with no second mount able to share a page with them, so they keep the pre-cure
- * behaviour — an unkeyed record, said by whoever is there. A row here must say why the
- * file can never be doubled; if one ever gains a neighbour it attributes like the rest.
+ * can fail is a rule nobody reads. A row here is a store-fed mount with no second mount able
+ * to share a page with it; it keeps the pre-cure behaviour (an unkeyed record, said by whoever
+ * is there) and must say why the file can never be doubled.
+ *
+ * EMPTY since 2026-12-25 (SAMPLE WORDS I8): its two rows, the Library's panel and the Guide's
+ * demo, forged samples; a visit forges nothing, so neither can be handed a refusal any more.
  * @type {Readonly<Record<string, string>>}
  */
-const ATTRIBUTION_EXEMPT = Object.freeze({
-  'src/components/SettlementsPanel.jsx':
-    'THE LIBRARY IS ALONE ON ITS ROUTE. /library renders this panel and nothing else that '
-    + 'can receive a refusal, so its notice can never be the second copy of anyone\'s.',
-  'src/components/howto/ForgeExactDemo.jsx':
-    'ONE CONTROL ON /about/guide. The how-to page carries a single forging demo and no '
-    + 'other store-fed mount, so there is no other surface for a record to reach.',
-});
+const ATTRIBUTION_EXEMPT = Object.freeze({});
 
 /**
  * `rel -> [files]` for each surface key a pattern finds, read through `codeOnly` so a
@@ -280,14 +232,7 @@ function keysBy(files, re) {
 
 /**
  * The surfaces that render the record without asking whether they raised it, as a function over
- * SOURCE ROWS so the plants drive the same code the live walk drives.
- *
- * ⛔ THE HOOK'S COMPARISON IS CREDITED ONLY TO THE REFUSAL THE HOOK RETURNS. A component that
- * reaches the record ONLY through the hook renders what the hook handed back, which the hook has
- * already compared (`raisedHere(..., REFUSAL_SURFACES.FOUNDING_WORLDS)`), so the hook's code is
- * judged with it. A component that ALSO reads `lastRefusal` itself, or binds the entry point
- * itself, renders a record the hook never compared: its own reads are judged by its own code
- * alone, as they were before the hook existed.
+ * SOURCE ROWS so the plants drive the same code the live walk drives. Each is judged by its own code alone.
  * @param {{rel: string, src: string}[]} files
  * @param {Readonly<Record<string, string>>} [exempt]
  * @returns {string[]}
@@ -297,17 +242,7 @@ function unattributedIn(files, exempt = ATTRIBUTION_EXEMPT) {
   // A fresh, NON-global copy: `/g`.test() carries `lastIndex` between calls, so the
   // shared pattern would skip every other file and quietly under-convict.
   const comparesKey = new RegExp(COMPARES_KEY_RE.source);
-  const hookCode = codeOnly(srcOf.get(SAMPLE_FORK_HOOK) || '');
-  return refusalSurfacesIn(files)
-    .filter((rel) => {
-      const src = srcOf.get(rel) || '';
-      const code = codeOnly(src);
-      if (comparesKey.test(code)) return false;
-      const readsItself = GENERATION_ENTRY_RE.test(code) || /\blastRefusal\b/.test(code);
-      if (readsItself || !callsSampleFork(rel, src)) return true;
-      return !comparesKey.test(hookCode);
-    })
-    .filter((rel) => !(rel in exempt));
+  return refusalSurfacesIn(files).filter((rel) => !comparesKey.test(codeOnly(srcOf.get(rel) || '')) && !(rel in exempt));
 }
 
 /** `dailyCap` -> `DAILY_CAP`, the register's own SCREAMING_SNAKE spelling. */
@@ -390,12 +325,14 @@ describe('THE REFUSAL REGISTER — every reason has words, a raiser and a render
     const surfaces = refusalSurfacesIn(SOURCES);
     // ANTI-VACUITY: the denominator is the tree's generation callers, so an entry point
     // that was renamed (or a strip that broke) empties it and every arm below goes green
-    // on nothing. Measured against this tree: seven callers, all rendering the notice.
+    // on nothing. Measured against this tree: seven callers, all rendering the notice; RE-AIMED 2026-12-25
+    // (SAMPLE WORDS I8): three, for those that forged a sample (the strip, its twin on Create, the Library, the
+    // Guide's demo, the home page's small dossier) forge nothing any more.
     expect(
       surfaces.length,
       'no component binds the store\'s generation entry point — has `generateSettlement` '
       + 'been renamed? The denominator is empty, so this arm proves nothing.',
-    ).toBeGreaterThanOrEqual(7);
+    ).toBeGreaterThanOrEqual(3);
     const silent = silentSurfacesIn(SOURCES);
     expect(
       silent,
@@ -515,9 +452,6 @@ describe('THE REFUSAL REGISTER — every reason has words, a raiser and a render
   });
 
   test('6a. no store-fed mount goes unattributed without a named reason', () => {
-    // A card that runs the sample towns' act asks through the hook that owns the act
-    // (hooks/useSampleFork.js; ruling 1, 2026-12-08): the hook's comparison is credited only
-    // to the refusal the hook returns (unattributedIn).
     const unattributed = unattributedIn(SOURCES);
     expect(
       unattributed,
@@ -538,7 +472,7 @@ describe('THE REFUSAL REGISTER — every reason has words, a raiser and a render
   test('6b. GUARD-THE-GUARD: the key detectors convict a planted half-join', () => {
     const planted = [
       { rel: 'src/components/PlantedBoth.jsx', src: 'generate(s, { at: REFUSAL_SURFACES.HOME_HERO });\nraisedHere(r, REFUSAL_SURFACES.HOME_HERO)' },
-      { rel: 'src/components/PlantedPassOnly.jsx', src: 'generate(s, { at: REFUSAL_SURFACES.FOUNDING_WORLDS });' },
+      { rel: 'src/components/PlantedPassOnly.jsx', src: 'generate(s, { at: REFUSAL_SURFACES.EDIT_FORGE });' },
       { rel: 'src/components/PlantedCompareOnly.jsx', src: 'raisedHere(r, REFUSAL_SURFACES.GENERATE_WIZARD)' },
       // A file that only TALKS about a key is prose, not a join.
       { rel: 'src/components/PlantedProse.jsx', src: '// at: REFUSAL_SURFACES.HOME_HERO is passed by the hero' },
@@ -546,71 +480,34 @@ describe('THE REFUSAL REGISTER — every reason has words, a raiser and a render
     expect(
       [...keysBy(planted, PASSES_KEY_RE).entries()].sort(),
       'the PASSES detector stopped seeing an `at:` key, or it now reads a comment',
-    ).toEqual([['FOUNDING_WORLDS', ['src/components/PlantedPassOnly.jsx']], ['HOME_HERO', ['src/components/PlantedBoth.jsx']]]);
+    ).toEqual([['EDIT_FORGE', ['src/components/PlantedPassOnly.jsx']], ['HOME_HERO', ['src/components/PlantedBoth.jsx']]]);
     expect(
       [...keysBy(planted, COMPARES_KEY_RE).entries()].sort(),
       'the COMPARES detector stopped seeing a `raisedHere` key',
     ).toEqual([['GENERATE_WIZARD', ['src/components/PlantedCompareOnly.jsx']], ['HOME_HERO', ['src/components/PlantedBoth.jsx']]]);
   });
 
-  test('6c. GUARD-THE-GUARD: a hook caller is found by the module it imports, and the hook clears only the refusal it returns', () => {
-    const HOOK = {
-      rel: SAMPLE_FORK_HOOK,
-      src: 'const generate = useStore((s) => s.generateSettlement);\nconst lastRefusal = useStore((s) => s.lastRefusal);\n'
-        + 'export default function useSampleFork() { return { refusal: raisedHere(lastRefusal, REFUSAL_SURFACES.FOUNDING_WORLDS) ? lastRefusal : null }; }',
-    };
-    const at = (name) => `src/components/generate/${name}.jsx`;
+  test('6c. no hook and no helper binds the forge or reads its refusal for a surface', () => {
+    expect(hiddenBindingsIn(SOURCES), 'a file outside src/components stands between a surface and the forge, so its callers are not counted: bind the entry point in the surface').toEqual([]);
+    // GUARD-THE-GUARD: the hook that stood here until 2026-12-25 is convicted, a file that only tells of it is not, and a surface judged by its own code is.
     const planted = [
-      HOOK,
-      // Renders only what the hook handed back: in the denominator, saying it, attributed by the hook.
-      { rel: at('PlantedHookSaying'), src: "import useSampleFork from '../../hooks/useSampleFork.js';\nconst { refusal } = useSampleFork({});\nreturn <RefusalNotice refusal={refusal} />;" },
-      // The hook under another local name, a named import and a namespace: each a caller.
-      { rel: at('PlantedRenamedSilent'), src: "import useCardsAct from '../../hooks/useSampleFork.js';\nconst { forkSample } = useCardsAct({});" },
-      { rel: at('PlantedNamedSilent'), src: "import { default as forkAct } from '../../hooks/useSampleFork';\nforkAct({});" },
-      { rel: at('PlantedNamespaceSilent'), src: "import * as fork from '../../hooks/useSampleFork.js';\nfork.default({});" },
-      // Reads the record itself and renders it raw: the hook's comparison does not clear it.
-      { rel: at('PlantedRawRecord'), src: "import useSampleFork from '../../hooks/useSampleFork.js';\nuseSampleFork({});\n"
-        + 'const lastRefusal = useStore((s) => s.lastRefusal);\nreturn <RefusalNotice refusal={lastRefusal} />;' },
-      // Binds the entry point itself beside the hook: judged by its own code, as at the base.
-      { rel: at('PlantedHookAndEntry'), src: "import useSampleFork from '../../hooks/useSampleFork.js';\nuseSampleFork({});\n"
-        + 'const forge = useStore((s) => s.generateSettlement);\nreturn <RefusalNotice refusal={r} />;' },
-      // Not callers: an import of another module, an import never called, a call in prose.
-      { rel: at('PlantedOtherModule'), src: "import useSampleFork from '../../hooks/useSampleForkLike.js';\nuseSampleFork({});" },
-      { rel: at('PlantedImportOnly'), src: "import useSampleFork from '../../hooks/useSampleFork.js';\nexport { useSampleFork };" },
-      { rel: at('PlantedProse'), src: "// import useSampleFork from '../../hooks/useSampleFork.js'; useSampleFork({})" },
+      { rel: 'src/hooks/useSampleFork.js', src: 'const generate = useStore((s) => s.generateSettlement);' },
+      { rel: 'src/lib/plantedReader.js', src: 'const lastRefusal = useStore((s) => s.lastRefusal);' },
+      { rel: 'src/hooks/plantedProse.js', src: '// s.generateSettlement and lastRefusal are told of here' },
+      { rel: 'src/components/PlantedRaw.jsx', src: 'const lastRefusal = useStore((s) => s.lastRefusal);\nreturn <RefusalNotice refusal={lastRefusal} />;' },
     ];
-    expect(
-      refusalSurfacesIn(planted),
-      'the denominator no longer finds a hook caller by the module it imports',
-    ).toEqual([at('PlantedHookAndEntry'), at('PlantedHookSaying'), at('PlantedNamedSilent'), at('PlantedNamespaceSilent'),
-      at('PlantedRawRecord'), at('PlantedRenamedSilent')]);
-    expect(
-      silentSurfacesIn(planted, {}),
-      'a hook caller that renders NOTHING was not convicted',
-    ).toEqual([at('PlantedNamedSilent'), at('PlantedNamespaceSilent'), at('PlantedRenamedSilent')]);
-    expect(
-      unattributedIn(planted, {}),
-      'the hook\'s comparison cleared a record the component read, or bound, itself',
-    ).toEqual([at('PlantedHookAndEntry'), at('PlantedRawRecord')]);
-    // …and the hook's credit is real: without its comparison the caller that renders only
-    // what the hook returns is convicted too.
-    expect(
-      unattributedIn(planted.map((f) => (f.rel === SAMPLE_FORK_HOOK ? { ...f, src: f.src.replace(/raisedHere\([^)]*\)/, 'true') } : f)), {}),
-      'the hook\'s own comparison is no longer what clears its callers',
-    ).toContain(at('PlantedHookSaying'));
+    expect(hiddenBindingsIn(planted)).toEqual(['src/hooks/useSampleFork.js', 'src/lib/plantedReader.js']);
+    expect(unattributedIn(planted, {})).toEqual(['src/components/PlantedRaw.jsx']);
   });
 
-  test('5. the exemption is an ARGUMENT, never a persisted config key', () => {
+  test('5. nothing a caller says opens the lane, neither an argument nor a persisted config key', () => {
     // ⛔ THE STICKY-EXEMPTION TRAP (ODQ §934.24(b), and the 2026-09-16 production bug
     // it rhymes with). store/persistProjection.js persists `config`, so an exemption
-    // read off a config key would outlive the fork that earned it and quietly un-cap
-    // that browser for good.
-    const lane = SOURCES.find((f) => f.rel === 'src/store/settlementGenerateAction.js').src;
-    expect(lane, 'the lane no longer reads the intent argument').toMatch(/intentOf\(\s*options\s*\)/);
-    expect(
-      /_forkedFromSample/.test(lane.replace(/\/\/[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '')),
-      'the generation lane reads `_forkedFromSample` in CODE — the exemption must never be '
-      + 'derived from the persisted config, only from the call argument',
-    ).toBe(false);
+    // read off a config key would outlive what earned it and quietly un-cap that browser
+    // for good. RE-AIMED 2026-12-25 (SAMPLE WORDS I8): the one exemption, a sample's, was an
+    // argument of the call; a sample is not forged any more, so there is none of either kind.
+    const lane = codeOnly(SOURCES.find((f) => f.rel === 'src/store/settlementGenerateAction.js').src);
+    expect(lane, 'the lane no longer asks the cap').toMatch(/if \(isAnon && anonAtCap\(\)\)/);
+    expect(lane.match(/_forkedFromSample|\bintent\w*\b|options\??\.config/gi) ?? [], 'the lane reads an exemption again').toEqual([]);
   });
 });

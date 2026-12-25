@@ -20,7 +20,7 @@ export default function GalleryMoreByCreator({ items, onOpen }) {
             type="button"
             key={item.slug}
             onClick={() => onOpen(item.slug)}
-            aria-label={`Open ${item.name || t('gallery.untitled')}`}
+            aria-label={`Visit ${item.name || t('gallery.untitled')}`}
             style={{ overflow: 'hidden', border: `1px solid ${BORDER}`, background: CARD, padding: 0, textAlign: 'left', cursor: 'pointer' }}
           >
             <GalleryImage item={item} height={100} />

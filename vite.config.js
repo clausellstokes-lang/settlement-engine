@@ -430,6 +430,7 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   '/src/domain/supply/settleTradeLists.js',
   '/src/domain/facts/chainWorking.js', // the trade lists ask it whether a ground is worked; no module of the first page does
   '/src/domain/supply/servicePrices.js',
+  '/src/domain/supply/waresSold.js', // the wares of an entry that is a good, moved out of servicePrices.js (the slips list, second round)
   '/src/domain/supply/supplyMarks.js',
   '/src/domain/supply/priceReasons.js',
   '/src/domain/supply/goodsAccount.js',
@@ -485,6 +486,9 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // ring of four, and the built site did not start. They ride with what they read. @guarded-by tests/build/bootSmoke.test.js (stage 1).
   '/src/domain/seat/majorPowers.js',
   '/src/domain/institutions/houseBonds.js',
+  // The same ring (2026-12-25): a person's want on the prices reads the ventures and the houses' names, which ride here; a generator reads it too.
+  '/src/domain/display/wantOnPrices.js',
+  '/src/domain/display/institutionSentenceNoun.js',
   // The answers of the houses are read by the engine alone, and read the law of fortune: by the derivation they stood for a first-load file and
   // drew fortuneLaw.js into the first-paint closure (tests/build/engineChunkLazy.test.js, FORTUNE U6).
   '/src/domain/institutions/crisisAnswers.js',
@@ -1704,12 +1708,13 @@ export default defineConfig({
           if (id.includes('/src/data/governmentWhyLines.js'))
             return 'data-lazy';
           // SAMPLE WORDS (2026-12-25): what is written for a sample settlement is a chunk of its own, one per sample, fetched by a visit to that
-          // sample alone; the list of the written ones rides with its one reader (lib/sampleWordsLoad.js). By the rule below all four
+          // sample alone; the list of the written ones rides with its one reader (lib/sampleWordsLoad.js). By the rule below they
           // would ride data-lazy, and the home page's button would fetch it whole.
           // @guarded-by tests/build/sampleWordsChunk.test.js
-          const written = /\/src\/data\/samples\/([\w-]+)\.words\.json/.exec(id);
-          if (written) return `sample-words-${written[1]}`;
-          if (id.includes('/src/data/samples/written.js')) return undefined;
+          // Its record (SAMPLE WORDS I) likewise: `sample-record-<name>`, asked for by the page that is drawn from it (lib/sampleRecord.js).
+          const written = /\/src\/data\/samples\/([\w-]+)\.(words|record)\.json/.exec(id);
+          if (written) return `sample-${written[2]}-${written[1]}`;
+          if (/\/src\/data\/samples\/(?:written|names|listing)\.js/.test(id)) return undefined;
           if (id.includes('/src/data/'))
             return dataChunkOf(id);
         },

@@ -32,6 +32,7 @@ import { TonightAtTheTable } from '../../src/pdf/sections/TonightAtTheTable.jsx'
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { castWantOf, composeTonightSheet, TONIGHT_COPY } from '../../src/domain/summary/tonightSheet.js';
 import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
+import { withHistoryShown } from '../../src/domain/display/historyShown.js';
 import { thorpePrinted } from '../../src/domain/display/thorpePrinted.js';
 import { firstRankMembershipOf, powerOrderOf } from '../../src/domain/people/membership.js';
 import { effectiveCastOf } from '../../src/domain/crisis/crisisCast.js';
@@ -113,7 +114,8 @@ const crisesNamed = (labels) => labels.map((l, i) => (labels.length === 1 ? l : 
 const ROWS = [];
 beforeAll(() => {
   for (const { seed, config } of SEEDS) {
-    const settlement = generateSettlementPipeline(config, null, { seed, customContent: {} });
+    // 2026-12-25 (a slip about the place): the record as every surface prints it. A tension whose own event is long over says today's sides, and the sheet's people follow them.
+    const settlement = withHistoryShown(generateSettlementPipeline(config, null, { seed, customContent: {} }));
     const surfaces = {};
     {
       const { container } = render(<TableView settlement={settlement} audience="owner" onClose={() => {}} />);

@@ -62,24 +62,25 @@ const textOf = (t, tab) => {
 // RE-AIMED 2026-12-23 (RUN 22), the same settlements: r2r-metropolis-14 15 -> 14 months, r2s-under_siege-town-0 seven -> six months.
 // RE-KEYED with them, here and in TWIN: r2s-under_siege-metropolis-2 -> -75, the lowest of the family where the grove keepers tend a spent reed bed
 // (no longer metropolis-2; none of the South-Asian-inspired of 0..299 does; -75 is of another people with the same words). Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+// SET TO THE NEW TRUTH 2026-12-25 (a slip about the place): the stores line counts no granary, for a city has several.
 const NOT = /** @type {const} */ ([
-  ['r2r-metropolis-14', 'economics', 'Stores: a granary, about 14 months of grain.', 'Stores: a granary, about 14 months of grain, and the siege is eating into them.', 'Stores: a granary, about 14 months of grain, and the siege is eating into them.'],
-  ['r2s-under_siege-town-0', 'economics', 'Stores: a granary, about six months of grain.', 'Stores: a granary, about six months of grain, and the siege is eating into them.', 'Stores: a granary, about six months of grain, and the siege is eating into them.'],
-  ['r2s-famine-town-4', 'economics', 'Stores: a granary, about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
+  ['r2r-metropolis-14', 'economics', 'Stores: about 14 months of grain.', 'Stores: about 14 months of grain, and the siege is eating into them.', 'Stores: about 14 months of grain, and the siege is eating into them.'],
+  ['r2s-under_siege-town-0', 'economics', 'Stores: about six months of grain.', 'Stores: about six months of grain, and the siege is eating into them.', 'Stores: about six months of grain, and the siege is eating into them.'],
+  ['r2s-famine-town-4', 'economics', 'Stores: about three months of grain.', 'Stores: about three months of grain, and the famine is eating into them.', 'Stores: about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'guild_controlled', 'Control:Guild', 'Control:Guild'],
-  ['r2r-city-57', 'magic', 'Timber & lumber: druidic forest management accelerates regrowth and sustainable yield', 'Timber & Lumber: Druidic care brings the cleared woodland back sooner', 'druidic care brings the cleared woodland back sooner.'],
+  ['r2r-city-57', 'magic', 'Timber and lumber: druidic forest management accelerates regrowth and sustainable yield', 'Timber & Lumber: Druidic care brings the cleared woodland back sooner', 'druidic care brings the cleared woodland back sooner.'],
   ['r2s-under_siege-metropolis-75', 'magic', 'the grove keepers\' tending speeds the regrowth of the depleted ground.', 'silent: the reed bed lies beyond the walls and the siege stops it, magic or none (the owner\'s number 124)', 'Control:'],
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
-  ['r2r-metropolis-14', 'economics', 'Stores: a granary, about 14 months of grain, and the siege is eating into them.'],
-  ['r2s-famine-town-4', 'economics', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
+  ['r2r-metropolis-14', 'economics', 'Stores: about 14 months of grain, and the siege is eating into them.'],
+  ['r2s-famine-town-4', 'economics', 'Stores: about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'Control:Guild'],
   ['r2r-city-57', 'magic', 'druidic care brings the cleared woodland back sooner.'],
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([
-  ['r2r-town-6', 'economics', 'Stores: a granary, about seven months of grain.'],
+  ['r2r-town-6', 'economics', 'Stores: about seven months of grain.'],
   ['r2r-town-1', 'magic', 'Control:'],
   // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-metropolis-25; its people have other words now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
 ]);

@@ -34,10 +34,11 @@ const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 // MEASURED AGAIN 2026-12-23 (a crisis raises a power of its own, 59e25f41d9): famine-town-0 was 1.6
 // MEASURED AGAIN 2026-12-23 (RUN 16; the forge's figures set for the opening): village-0 was Comfortable/Prosperous/2.1, town-1
 // Comfortable/Prosperous/6.3, city-0 Struggling/Comfortable/8.7, wartime-town-0 Moderate/Prosperous/6.3, occupied-city-0 Poor/Comfortable/8.7
+// MEASURED AGAIN 2026-12-25 (what a house lacks is said by one fact, c2b45fb3c5): hamlet-2 was Poor/Comfortable/1.7; the other twelve stand
 const PINS = Object.freeze({
   'v3build-thorp-0': ['thorp', null, 'Struggling', 'Struggling', 1.4],
   'v3build-hamlet-1': ['hamlet', null, 'Struggling', 'Poor', 1.5],
-  'v3build-hamlet-2': ['hamlet', null, 'Poor', 'Comfortable', 1.7],
+  'v3build-hamlet-2': ['hamlet', null, 'Struggling', 'Moderate', 1.6],
   'v3build-village-0': ['village', null, 'Moderate', 'Comfortable', 2.1],
   'v3build-town-1': ['town', null, 'Moderate', 'Comfortable', 6.1],
   'v3build-city-0': ['city', null, 'Struggling', 'Moderate', 8.3],

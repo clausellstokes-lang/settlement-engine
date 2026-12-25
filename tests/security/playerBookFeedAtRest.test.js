@@ -169,6 +169,7 @@ describe('a file made for players is made from the same record as the players\' 
     const IDS = ['a', 'b', 'c', 'd', 'e'];
     const TIERS = ['village', 'town', 'city', 'town', 'hamlet'];
     const dropped = [];
+    const accepted = [];
     let lines = 0;
     for (let rep = 0; rep < 2; rep++) for (const crim of [50, 85]) for (const [tid, channels, stressors] of TOPO) { // seed-loop: collected
       const cid = `${tid}-${crim}-r${rep}`;
@@ -184,13 +185,21 @@ describe('a file made for players is made from the same record as the players\' 
       const entries = campaign.wizardNews.entries;
       lines += entries.length;
       const kept = new Set(playersFeedAtRest(entries, saves.map((s) => ({ id: s.id, settlement: printRecordOf(s.settlement, { audience: 'owner' }) }))).map((e) => e.id));
-      for (const e of entries) if (!kept.has(e.id)) dropped.push(`${e.headline} — ${e.summary}`);
+      const markets = saves.some((s) => hiddenHouses(printRecordOf(s.settlement, { audience: 'owner' })).some((i) => i.name === 'Black market'));
+      for (const e of entries) {
+        const line = `${e.headline} — ${e.summary}`;
+        if (!kept.has(e.id)) dropped.push(line);
+        if (markets && /black market tolerance/.test(line)) accepted.push(line);
+      }
     }
     expect(lines).toBeGreaterThan(3000);
     expect(dropped.filter((l) => !/black market tolerance/.test(l))).toEqual([]);
     // 5 -> 2: in settlements of today no "Hidden Hand" and no guild stands as a power, so three such lines are not written
     // RE-RECORDED 2026-12-23 (3d53e4737e, what stands where): 2 -> 3, each the accepted black market line (the line above), of a power that stands there
-    expect(dropped.length).toBe(3);
+    // RE-KEYED 2026-12-25: 3 -> the lines the same campaigns print of that kind, found by their own words (1 today): the forge moves how many powers of the trade
+    // push for it, and the feed drops every one of them where a member hides its Black market, and no other line
+    expect(dropped).toEqual(accepted);
+    expect(accepted.length, 'NOT VACUOUS: a line was dropped').toBeGreaterThan(0);
   }, 600000);
 
   test('a campaign with nothing hidden prints its feed as before', async () => {

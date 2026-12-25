@@ -17,6 +17,8 @@ import { atRestDossier } from '../../src/lib/gallery.js';
 import { useStore } from '../../src/store/index.js';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
+import { loadVoices } from '../../src/components/primitives/CardVoice.jsx';
+import { loadPowerSays } from '../../src/lib/powerSays.js';
 import PartyLinkView from '../../src/components/PartyLinkView.jsx';
 import OutputContainer from '../../src/components/OutputContainer.jsx';
 
@@ -80,6 +82,8 @@ describe('the Daily Life tab draws from the record a page is handed and nothing 
   /** @type {any} */ let page;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
+    await loadVoices(); // a settlement shared whole speaks since 2026-12-25 (SAMPLE WORDS I7), and its lines are fetched by the first page drawn: here before it
+    await loadPowerSays(); // and so do its powers (POWER SAYS), by a file of their own
     await preloadCampaignRuntimeForStore(useStore);
     const row = TOWNS.find((t) => t.plan === 'C' && t.seed === 'dp-town-36');
     page = { ...generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }), id: SID };

@@ -5,7 +5,7 @@ import React, { useContext, useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicHistory.css';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SheetHead, SectionFold, Entry, FieldList, ClerksWord, Unfolded, Timeline, Verb, labelWords } from '../../organic/Devices.jsx';
+import { SectionHead, SectionFold, Entry, FieldList, ClerksWord, Unfolded, Timeline, Verb, labelWords } from '../../organic/Devices.jsx';
 import { NarrativeNote } from '../NarrativeNote';
 // THE GENERAL DESK IS REACHED THROUGH ITS ONE CALLER (the mount registry's ARM 2), which
 // also owns the §885.3 public gate: corpus prose is a PAID surface and this tab is not
@@ -75,11 +75,11 @@ function HistoryProse({ lines, settlementName, tier }) {
  * only its form is the kit's: indented italic words, the speaker beneath in plain type, no box.
  */
 function TensionVoice({ id }) {
-  const { audience, customTraditions, settlement } = useContext(VoicesAudienceContext);
+  const { audience, customTraditions, shared, settlement } = useContext(VoicesAudienceContext);
   const owner = audience === 'owner' && !!settlement && !!id;
   const mod = useVoicesModule(owner);
   if (!owner || !mod) return null;
-  const quote = mod.quoteFor(mod.voicePlanOf(settlement, { audience, customTraditions }), 'tension', id);
+  const quote = mod.quoteFor(mod.voicePlanOf(settlement, { audience, customTraditions, shared }), 'tension', id);
   if (!quote) return null;
   const { name, role } = quote.speaker;
   return (
@@ -212,13 +212,16 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, rerollRests =
     <Surface as="article" className="lk-page lk-history-page">
       <NarrativeNote note={narrativeNote} />
 
-      {/* ── THE HEAD: the settlement's age (the band above has just printed its name), its character. The "Keep this history" padlock is gone (owner order
+      {/* ── THE FIRST SECTION: the settlement's age, its character. Its heading is a section's: a page has one title, and it is the settlement's name
+          (docs/BRAND_AND_STYLE.md, 7). The "Keep this history" padlock is gone (owner order
           2026-09-17, "remove the other padlocks"); the Reroll it wrapped stays, for a viewer who may roll. */}
-      <SheetHead name={Number(age) === 0 ? 'Newly founded' : `${age} ${Number(age) === 1 ? 'year' : 'years'} old`}
-        lines={historicalCharacter&&(stands(HISTORY_CHARACTER, ['historicalCharacter'])
+      <div className="lk-history-head">
+        <SectionHead>{Number(age) === 0 ? 'Newly founded' : `${age} ${Number(age) === 1 ? 'year' : 'years'} old`}</SectionHead>
+        {historicalCharacter&&(stands(HISTORY_CHARACTER, ['historicalCharacter'])
           ? <p className="lk-head__line lk-i lk-history-character ek-part">{'\u201C'}<FieldWords part={HISTORY_CHARACTER} field={['historicalCharacter']}><HistoryMentions text={writtenFor(h, 'historicalCharacter') ?? withStop(historicalCharacter)}/></FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
           : <TakenOut heading="Character" {...CHARACTER_MARKS} />)}
-        controls={onReroll && <DieMark label="Regenerate history" onPress={onReroll} disabled={rerollRests} />} />
+        {onReroll && <div className="lk-head__controls"><DieMark label="Regenerate history" onPress={onReroll} disabled={rerollRests} /></div>}
+      </div>
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}
       {currentTensions.length>0&&<SectionFold id="history-tensions" head={`Current Tensions (${currentTensions.length})`}>

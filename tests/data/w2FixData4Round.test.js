@@ -105,10 +105,11 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     // materializer's own door): the false line is held out one step earlier, and the arrival still prints neither it nor
     // nothing. The bathhouse row (rw3-hamlet-calm-14; RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
     // was rw3-hamlet-calm-1, of another culture now) still proves the arrival's own hold on a materialized detail.
+    // RE-AIMED 2026-12-25: the bathhouse -> the next line of its list that is so there, by 42af2fc9e (a culture's lines are held to the finished settlement), as the two rows above
     const failures = collectSeedFailures([
       ['rr2s-thorp-calm-port-1', 'Palisade lines and river stairs', 'painted gables and fenced garden plots face the lane'],
       ['rr2s-hamlet-calm-rand-1', 'Palisade lines and river stairs', 'painted gables and fenced garden plots face the lane'],
-      ['rw3-hamlet-calm-14', 'several household compounds share a green, a bathhouse, and a well', 'several household compounds share a green, a bathhouse, and a well'],
+      ['rw3-hamlet-calm-14', 'several household compounds share a green, a bathhouse, and a well', 'the older lanes have painted timber fronts and fenced gardens'],
     ], ([seed, gone, materialized]) => {
       const town = seed.startsWith('rr2s-') ? bornRr2s(seed) : bornRw3(seed);
       expect(String(town.culturalIdentity?.architecturalDetail).toLowerCase(), `${seed}: the materialized detail`).toContain(materialized.toLowerCase());
@@ -135,7 +136,8 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     // is the smith's blade: rw3-hamlet-calm-57
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): rw3-hamlet-calm-57 ->
     // -141, the lowest rw3-hamlet-calm whose arrival prints the blade beside a smith that stands
-    const hamlet = bornRw3('rw3-hamlet-calm-141');
+    // RE-KEYED 2026-12-25: -> rw3-town-calm-37, the lowest calm town whose arrival prints the blade: no hamlet or village of 1,300 is told by its arms trade any more
+    const hamlet = bornRw3('rw3-town-calm-37');
     expect(hamlet.institutions.some((/** @type {any} */ i) => /smith|forge/i.test(i.name)), 'premise: a smith stands').toBe(true);
     expect(String(hamlet.arrivalScene)).toContain('A smith tests a new blade against a post');
     // anchored: the same arrival scene is shown directly above to print the smith's line

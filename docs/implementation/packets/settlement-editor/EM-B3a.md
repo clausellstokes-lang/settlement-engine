@@ -1,5 +1,7 @@
 # Settlement editor / wave 1 — EM-B3a: the registry key + travel, the JS half — `dmLayer` and `decrees` ride the save blob, are named by both public projections, join the two client denylist mirrors, and are proved by RUNTIME test to carry into no fork, import, gallery projection, export or anonymous envelope
 
+> HISTORICAL (a landed packet, a record of its day): its file and line addresses are of the tree it was built on.
+
 - **Status:** `LANDED`
 - **Packet version:** `3`
 - **Landed at:** `668d87512f539ad1c866ec3d9327d6d41f3d8d2f` — train EM-T3; built under sealed dispatch by an Opus build lane holding the branch; the veil before the writer; strict dist 538 at the landing, worker and engine bytes unmoved

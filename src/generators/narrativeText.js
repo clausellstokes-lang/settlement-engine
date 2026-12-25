@@ -18,7 +18,7 @@
  */
 
 import { random as _rng } from "../kernel/rngContext.js";
-import { pickRandom2 } from "./helpers.js"; /** A drawn history event of one type, by name ("this event" where none): the pool rows' own draw, in its own statement (TAIL-CLOSE-SRC-4, the chair's SR3 (a): the row keeps its declaration, the filter is read here). @param {any[]} r @param {string} type @returns {string} */ const drawnEventOfType = (r, type) => pickRandom2(r.filter((s) => s.type === type))?.name || "this event"; // one line, so no cited line moves
+import { isOrAre } from "../domain/facts/shapingEvent.js"; import { pickRandom2 } from "./helpers.js"; /** A drawn history event of one type, by name ("this event" where none): the pool rows' own draw, in its own statement (TAIL-CLOSE-SRC-4, the chair's SR3 (a): the row keeps its declaration, the filter is read here). @param {any[]} r @param {string} type @returns {string} */ const drawnEventOfType = (r, type) => pickRandom2(r.filter((s) => s.type === type))?.name || "this event"; // one line, so no cited line moves
 import { speakTierNoun } from "../domain/display/stateProse/stateProseKernel.js";
 import { prosperityLabelOf } from "../domain/prosperityRank.js"; import { PROSPERITY_WORDS } from "../domain/facts/factVocabulary.js"; // BAR7-SCENES (item 3): the war row reads the purse by the prosperity atom's own ladder
 import { powerNameWithArticle, powerVerb } from "../domain/display/powerSentenceName.js"; const agree = (/** @type {unknown} */ n, /** @type {string} */ one, /** @type {string} */ many) => powerVerb(n, one, many); /* NAMES-3 (CV7, the seventh chair's ruling, vetoable by the owner): a verb whose subject is a power (or its fallback wording), and an "it"/"its" said of a plural one, take that name's own number from the one reader; "they"/"their" after a singular one stand */ // BAR6-SCENES (LAW 10 rule 10h): a power inside a sentence takes its prose form; NAMES-1 (CN1): and its article
@@ -209,8 +209,8 @@ const PRESSURE_ROWS = {
       (((d = r.compound) == null ? void 0 : d.militaryEffective) || 0) &&
       (((l = r.compound) == null ? void 0 : l.economyOutput) || 50) < 48
       ? [
-          `The commons of ${r.name} have stopped obeying. ${capFirst(r.govFaction) || "The governing authority"} still ${agree(r.govFaction || "The governing authority", "holds", "hold")} the buildings and the official seal, but ${agree(r.govFaction || "The governing authority", "its", "their")} orders go unanswered, and whoever first offers something better will find people ready to follow.`, // TAIL-NARRATIVE (07115, 10848, 07638): no rival power presumed, no "power leader"
-          { text: `The streets of ${r.name} are quiet. ${capFirst(r.govFaction) || "The governing authority"} ${agree(r.govFaction || "The governing authority", "gives", "give")} orders that are not obeyed, and every one of them makes ${agree(r.govFaction || "The governing authority", "it", "them")} look weaker.`, needs: ['population: ≥ middling'] }, // R2-CODE-A-6 (CENSUS-2 c/streets; the chair's ruling (f)): plural streets not below the middling band
+          `The commons of ${r.name} have stopped obeying. ${capFirst(r.govFaction) || "The governing authority"} still ${agree(r.govFaction || "The governing authority", "holds", "hold")} the buildings and the official seal, but orders go unanswered, and whoever first offers something better will find people ready to follow.`, // TAIL-NARRATIVE (07115, 10848, 07638): no rival power presumed, no "power leader"
+          { text: `The streets of ${r.name} are quiet. ${capFirst(r.govFaction) || "The governing authority"} ${agree(r.govFaction || "The governing authority", "gives", "give")} orders that are not obeyed, and ${agree(r.govFaction || "The governing authority", "looks", "look")} weaker with every one of them.`, needs: ['population: ≥ middling'] }, // R2-CODE-A-6 (CENSUS-2 c/streets; the chair's ruling (f)): plural streets not below the middling band
           r.hasForce
             ? `It is not called a revolt in ${r.name} yet, but rents go unpaid, summonses go unanswered, and the men ${r.govFaction || "the governing authority"} ${agree(r.govFaction || "the governing authority", "sends", "send")} to enforce them turn back or change sides.`
             : `It is not called a revolt in ${r.name} yet, but dues go unpaid and summonses go unanswered, and ${r.govFaction || "the governing authority"} ${agree(r.govFaction || "the governing authority", "has", "have")} no one to send who would be obeyed.`, // TAIL-NARRATIVE (11487, B10954): men sent to enforce only where a force stands (genPressureDetail's hasForce); a branch inside the drawn row
@@ -219,7 +219,7 @@ const PRESSURE_ROWS = {
           ['thorp', 'hamlet'].includes(String(r.tier || ''))
             ? `The challenge to ${r.govFaction || "the current authority"} in ${r.name} comes from inside. A few households have drawn together, dues are held back and decisions left unmade. ${capFirst(r.govFaction) || "The governing power"} ${agree(r.govFaction || "The governing power", "knows", "know")} it, and cannot move against them without making them stronger.`
             : `The challenge to ${r.govFaction || "the current authority"} in ${r.name} comes from its own officials. Taxes are held back and decisions left unsigned while they look for allies. ${capFirst(r.govFaction) || "The governing power"} ${agree(r.govFaction || "The governing power", "knows", "know")} it, and cannot move against them without making them stronger.`, // TAIL-NARRATIVE (20149): a thorp or a hamlet has no officials to hold back taxes; a branch inside the drawn row
-          `The insurgency in ${r.name} is run by clerks. Permits stall and funds arrive short and late, and each of the people doing it can point to a rule that excuses them. ${capFirst(r.govFaction) || "The governing power"} ${agree(r.govFaction || "The governing power", "is", "are")} being held up by ${agree(r.govFaction || "The governing power", "its", "their")} own rules, which the clerks know better than anyone.`,
+          `The insurgency in ${r.name} is run by clerks. Permits stall and funds arrive short and late, and each of the people doing it can point to a rule that excuses them. ${capFirst(r.govFaction) || "The governing power"} ${agree(r.govFaction || "The governing power", "is", "are")} being held up by rules that the clerks know better than anyone.`,
           `There is no marching in ${r.name}. The opposition to ${r.govFaction || "the current authority"} is patient and does everything by the book, and it means to take the settlement over whole, without a fight. It is not far off.`,
         ];
   },
@@ -238,7 +238,7 @@ const PRESSURE_ROWS = {
           // COHERENCE-PRESUME: the market was incidental and the draw never honoured its `needs` (presume-village-38)
           { text: `${r.name} is taking in more people than it was built for, and faster than ${r.govFaction || "the governing authority"} can cope with. The newcomers and the old residents share streets but not a language or customs, and neither side trusts the other.`, needs: ['tier: ≥ village'] }, // BAR6-SCENES (LAW 5 widened, the size class; BRIEF-BAR6 B4): the streets are a village's or larger
           `More people came to ${r.name} for the ${r.commodity || "trade"} than there is work for. Housing is short, rents have doubled, and the newcomers who were welcomed as labour a year ago are now called a problem.`,
-          `Newcomers have built a second, poorer town at the edges of ${r.name}, and ${r.govFaction || "the governing authority"} ${agree(r.govFaction || "the governing authority", "has", "have")} not decided whether ${agree(r.govFaction || "the governing authority", "it governs", "they govern")} it; until ${agree(r.govFaction || "the governing authority", "it does", "they do")}, the outer town keeps its own rules.`,
+          `Newcomers have built a second, poorer town at the edges of ${r.name}, and ${r.govFaction || "the governing authority"} ${agree(r.govFaction || "the governing authority", "has", "have")} not decided whether to govern it; until that is settled, the outer town keeps its own rules.`,
         ]
       // ONE DIRECTION (chair ruling 2, 2026-10-30, ODQ §934.101): mass migration is an INFLUX everywhere it is
       // named (the crisis card: "receiving more people than its infrastructure was built for"), so the weak-economy
@@ -246,7 +246,7 @@ const PRESSURE_ROWS = {
       // draw does not move.
       : [
           { text: `${r.name} is taking in more people than it can feed. The newcomers came for work the town no longer has, and ${r.govFaction || "the governing authority"} ${agree(r.govFaction || "the governing authority", "is", "are")} rationing what there is between families who have lived here for generations and families who arrived last month.`, needs: ['starving'] },
-          `Every season brings more households to ${r.name} and no more work. The newcomers camp where they can, and ${r.govFaction || "the governing authority"} ${agree(r.govFaction || "the governing authority", "is", "are")} counting heads ${agree(r.govFaction || "the governing authority", "it has", "they have")} no plan for.`,
+          `Every season brings more households to ${r.name} and no more work. The newcomers camp where they can, and ${r.govFaction || "the governing authority"} ${agree(r.govFaction || "the governing authority", "is", "are")} counting heads without a plan for them.`,
           `The road into ${r.name} is busier than the road out, and ${r.govFaction || "the governing authority"} can neither turn people away nor find them all work. The old residents are keeping count of who arrived.`,
         ];
   })()),
@@ -277,8 +277,8 @@ const PRESSURE_ROWS = {
           // read by the atom's own ladder, `purseHoldsMargin` below) the row names the requisition and denies no margin: a branch
           // inside the drawn row (as `hasWorkshop` below), because a refused row here resolves to the pool's next row, never to a twin
           { text: purseHoldsMargin(r)
-            ? `${r.name} is losing people and resources to a war it had no say in. Conscription has taken some of its skilled hands. ${capFirst(r.govFaction) || "The governing authority"} signed a requisition order last week that ${agree(r.govFaction || "The governing authority", "it", "they")} could not refuse, and ${agree(r.govFaction || "The governing authority", "has", "have")} paid it. The settlement is loyal.`
-            : `${r.name} is losing people and resources to a war it had no say in. Conscription has taken some of its skilled hands. ${capFirst(r.govFaction) || "The governing authority"} signed a requisition order last week that ${agree(r.govFaction || "The governing authority", "it", "they")} cannot afford and could not refuse. The settlement is loyal, but it is running thin.`, excludes: ['legitimacy crisis'] },
+            ? `${r.name} is losing people and resources to a war it had no say in. Conscription has taken some of its skilled hands. ${capFirst(r.govFaction) || "The governing authority"} signed a requisition order last week that could not be refused, and ${agree(r.govFaction || "The governing authority", "has", "have")} paid it. The settlement is loyal.`
+            : `${r.name} is losing people and resources to a war it had no say in. Conscription has taken some of its skilled hands. ${capFirst(r.govFaction) || "The governing authority"} signed a requisition order last week that could not be refused, and that the place cannot afford. The settlement is loyal, but it is running thin.`, excludes: ['legitimacy crisis'] },
           `What ${r.name} sees of the war is demands, for men, for ${r.commodity || foodStoreWord(r.foodRecord)} and for coin, and none of them can be refused. ${r.name} is losing people and resources it will not get back, and most people here will never see the front.`,
           `Everyone ${r.name} could spare has gone to the war, and some it could not. The place is losing people and resources bit by bit (${r.hasWorkshop ? "a workshop closed for want of a master" : "a trade left without its master"}, a field left unsown), while ${r.govFaction || "the governing authority"} ${agree(r.govFaction || "the governing authority", "reports", "report")} that it is loyal and ${agree(r.govFaction || "the governing authority", "does", "do")} not mention the rest.`, // R2-CODE-A-6 (CENSUS-2 a/workshops): a workshop only where the roster holds a house of craft (genPressureDetail's hasWorkshop); a branch inside the drawn row, so no draw moves
         ];
@@ -357,7 +357,7 @@ export const POLITICAL_FLAVOR = {
     // second point" was false in all 4 towns that print it (legitimacy Approved or Endorsed in three, one power in the
     // fourth): the line keeps its event and claims neither a contested right nor a plurality of powers.
     (r) =>
-      `The ${pickRandom2(r.filter((s) => s.type === "political"))?.name || "this event"} decided who holds power here, and every household still tells it the way its own side remembers it`,
+      `The ${pickRandom2(r.filter((s) => s.type === "political"))?.name || "this event"} changed who has a say here, and every household still tells it the way its own side remembers it`,
     (r) =>
       `People still ask in private whether the ${pickRandom2(r.filter((s) => s.type === "political"))?.name || "this event"} gave the present rulers any right to rule, and nobody in charge wants the question asked aloud`,
   ],
@@ -429,7 +429,7 @@ export const POLITICAL_FLAVOR = {
       const s = r.find((o) => o.severity === "catastrophic") || r[0];
       return s.type === "religious"
         ? `Civic and religious authority here have been very careful with each other ever since the ${s.name}`
-        : `The ${s.name} is why this place looks as it does, and little here is as it was before`;
+        : `The ${s.name} ${isOrAre(s.name)} why this place looks as it does, and little here is as it was before`;
     },
     (r) => {
       const s = r.find((o) => o.severity === "catastrophic") || r[0];
@@ -496,7 +496,7 @@ export const POLITICAL_FLAVOR = {
               ", ",
             )} and ${r[r.length - 1].name}`
         : majorNamesOf(r).length > 1 ? `The ${majorNamesOf(r)[0]} and the ${majorNamesOf(r)[1]} are the events people here still date things by` : r.some(isMajorEvent)
-          ? `The ${r.find(isMajorEvent).name} ${eventVerb(r.find(isMajorEvent).name)} the one event people here still date things by; the rest of its history is quieter`
+          ? `The ${r.find(isMajorEvent).name} ${isOrAre(r.find(isMajorEvent).name)} the one event people here still date things by; the rest of its history is quieter`
           : "Nothing big has ever happened here, as far as anyone knows", crisis: ['any'] },
     { text: (r) =>
       r.some((s) => s.type === "economic")
@@ -517,7 +517,7 @@ export const POLITICAL_FLAVOR = {
     // BAR8-SCENES (BR23 (2), 2026-11-17; a TWIN given by name, VETOABLE wording): under a live hard crisis, the past told without
     // calling the present steady; the branch of two great events is the original's own, true under any crisis
     { text: (r) =>
-      (majorNamesOf(r).length > 1 ? `It has come through the ${majorNamesOf(r)[0]} and the ${majorNamesOf(r)[1]}, and travellers still remember the place kindly` : r.some(isMajorEvent) ? `The ${r.find(isMajorEvent).name} ${eventVerb(r.find(isMajorEvent).name)} the one great event in its past, and what it faces now may be the second` : "No great event marks its past, and what it faces now may be the first"),
+      (majorNamesOf(r).length > 1 ? `It has come through the ${majorNamesOf(r)[0]} and the ${majorNamesOf(r)[1]}, and travellers still remember the place kindly` : r.some(isMajorEvent) ? `The ${r.find(isMajorEvent).name} ${isOrAre(r.find(isMajorEvent).name)} the one great event in its past, and what it faces now may be the second` : "No great event marks its past, and what it faces now may be the first"),
       twinOf: 'stable: long and steady', crisis: ['under_siege', 'famine', 'occupied', 'plague_onset', 'wartime'] },
   ],
   religious_heavy: [
@@ -571,4 +571,3 @@ export const POLITICAL_FLAVOR_SIBLINGS = Object.freeze({
     Object.freeze({ text: 'The settlement keeps more in reserve than its size explains: granaries a little too large, stores a little too deep.', twinOf: 'The settlement keeps more in reserve than its size explains: granaries a little too large, walls a little too strong.', excludes: Object.freeze(['walls']) }),
   ]),
 });
-import { eventVerb } from './narrative/siegeCapability.js'; // a plural event name takes "are"; at the end, so no cited line moves

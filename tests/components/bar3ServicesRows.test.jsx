@@ -52,6 +52,7 @@ import { institutionDescription } from '../../src/components/new/tabs/Institutio
 import { catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
 import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
+import { descOfOrdinaryTimes } from '../../src/domain/display/institutionDescShown.js';
 import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
 
 window.matchMedia = window.matchMedia || vi.fn((query) => ({ media: query, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
@@ -116,7 +117,8 @@ const REWORDED = [
 const WAYPOINT_ONLY = ['r2r-village-53', 'bar0-hamlet-under_siege-rand-7'];
 /** (seed, words that must still print: a town with the body the line names). */
 const KEEP_WORDS = [
-  ['r2r-town-8', 'Formal church forgiveness, sold by clergy who read their canon loosely.'], // a church of the town's own stands
+  // RE-KEYED 2026-12-25 (slips-place: a culture whose house of worship is no church says no "church"): was r2r-town-8; the lowest that prints it
+  ['r2r-town-87', 'Formal church forgiveness, sold by clergy who read their canon loosely.'], // a church of the town's own stands
 ];
 
 /** @param {string} t */
@@ -206,6 +208,13 @@ async function institutionsText(seed) {
   const { default: InstitutionsTab } = await import('../../src/components/new/tabs/InstitutionsTab.jsx');
   return render(<InstitutionsTab settlement={s} />).container.textContent || '';
 }
+/** The house's line as the tab prints it behind a mark: the one of ordinary times, which says nothing of the siege. @param {string} seed @param {any} inst */
+const ordinaryOnTab = (seed, inst) => {
+  const line = descOfOrdinaryTimes(String(institutionDescription(inst, town(seed), { audience: 'owner' }) || '').trim(), town(seed), { audience: 'owner' });
+  expect(line, `${seed}: ${inst.name} has a line of ordinary times`).toMatch(/\w/);
+  expect(line, `${seed}: ${inst.name}'s line of ordinary times tells no siege`).not.toMatch(/\bsiege\b|while the roads are held/); // anchored: the line above holds words
+  return line;
+};
 /** The Journal's Institutions page, as a reader sees it. @param {string} seed */
 const journalInstitutions = (seed) => {
   const s = town(seed);
@@ -226,7 +235,8 @@ describe('BAR3-SERVICES-2 batch 2 (SV7): a house is "Stopped" only if every row 
       const tab = await institutionsText(seed);
       // THE CHAIR'S SIGNING at NAMES ROWS BUILD 10's seating (N-138 point 5): the tab prints the house's line as the town prints it, through the
       // door (a rung's signed twin where the culture renames the house); the PDF's and the Journal's expectations stand
-      const tabDesc = String(institutionDescription(inst, town(seed), { audience: 'owner' }) || '').trim();
+      // RE-AIMED 2026-12-25: a marked house was described by its line of the siege; it is by its line of ordinary times now, by 1a01cedf90
+      const tabDesc = ordinaryOnTab(seed, inst);
       if (!tab.includes(`${CURTAILED} ${tabDesc}`)) failures.push(`${seed}: the Institutions tab does not print "${CURTAILED} ${tabDesc}" (${name})`);
       if (!tab.includes(row) || tab.includes(`${row} (stopped)`)) failures.push(`${seed}: ${name}'s "${row}" does not print on offer`);
       const pdf = markedOnPage(town(seed), 'house', inst, desc);
@@ -244,7 +254,8 @@ describe('BAR3-SERVICES-2 batch 2 (SV7): a house is "Stopped" only if every row 
       if (!inst) { failures.push(`${seed}: no ${name} on the roster`); continue; }
       const desc = String(institutionDescription(inst) || '').trim();
       if (!desc) { failures.push(`${seed}: ${name} has no description to mark`); continue; }
-      if (!(await institutionsText(seed)).includes(`${SIEGE} ${desc}`)) failures.push(`${seed}: ${name} does not read "${SIEGE}" on the tab`);
+      // RE-AIMED 2026-12-25: the tab's line is the one of ordinary times, by 1a01cedf90 (as above)
+      if (!(await institutionsText(seed)).includes(`${SIEGE} ${ordinaryOnTab(seed, inst)}`)) failures.push(`${seed}: ${name} does not read "${SIEGE}" on the tab`);
       if (markedOnPage(town(seed), 'house', inst, desc) !== `${SIEGE} ${desc}`) failures.push(`${seed}: ${name} does not read "${SIEGE}" in the PDF`);
     }
     expect(failures).toEqual([]);

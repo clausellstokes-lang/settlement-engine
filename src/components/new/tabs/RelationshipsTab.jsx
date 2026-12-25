@@ -56,7 +56,7 @@ import { cardPartAddress } from '../../../domain/editKit/partFields.js';
  *  this tab does. */
 export const relationshipTypeStyle=(t)=>({
   ally:{color:'#1b1408',bg:'#faf8f4',border:'#e0d0b0'},
-  rival:{color:'#8b1a1a',bg:'#fdf4f4',border:'#e8c0c0'},
+  rival:{color:'#8b2e2e',bg:'#fdf4f4',border:'#e8c0c0'},
   enemy:{color:'#5a0a0a',bg:'#fdf0f0',border:'#e0a0a0'},
   patron_client:{color:'#a0762a',bg:'#faf8e4',border:'#e0d090'},
   political:{color:'#2a3a7a',bg:'#f0f4ff',border:'#a8b8e8'},

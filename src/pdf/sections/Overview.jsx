@@ -151,7 +151,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
       {(o.tensions.length > 0 || o.conflicts.length > 0) && (
         <>{/* the heading stands among the page's own children, so it can move with its first entry (row 1471) */}
           <Heading level={3} marginTop={space.md} marginBottom={3}>
-            Tensions & conflicts
+            Tensions and conflicts
           </Heading>
           {historyNo && o.tensions.some((t) => t.description) ? <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
             {`Each tension is described in chapter ${historyNo}, History.`}</Text> : null}
@@ -244,7 +244,7 @@ export function Overview({ settlement, chapter = null, narrativeMode, vm, stateP
         <View style={{ marginTop: space.sm }} wrap={false}>
           <Heading level={3} marginTop={space.xs} marginBottom={3}>
             {/* THE OWNER'S VETO 3 (2026-11-09, "No." to the ORIGIN heading): the prior label stands, whichever lines print under it. */}
-            Character & origin
+            Character and origin
           </Heading>
           {o.character && !historyPrinted ? <Text style={{ ...type.prose, fontSize: pt['9.5'] }}>{safe(o.character)}</Text> : null}
           {o.settlementReason ? <Text style={{ ...type.body, fontSize: pt['9'], marginTop: 3 }}>

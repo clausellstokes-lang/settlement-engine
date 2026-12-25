@@ -53,7 +53,7 @@ const TRUE_OF_THE_POOL = new Set([
   TERRAIN_NARRATIVE_HOOKS.crossroads[0], TERRAIN_NARRATIVE_HOOKS.crossroads[2], // a crossroads
   TERRAIN_NARRATIVE_HOOKS.river[0], // a river
   TERRAIN_NARRATIVE_HOOKS.road[0], // a road
-  TERRAIN_NARRATIVE_HOOKS.isolated[2], // isolated
+  // RE-AIMED 2026-12-25: isolated[2] (a frontier outpost, and outlasted the need for one) carries a test of its own since f2116d5bfe (it stood thirty years), so it is no untested row
   TERRAIN_NARRATIVE_HOOKS.mountain[1], TERRAIN_NARRATIVE_HOOKS.mountain[5], // the mountains' pass
   'developed where two droving roads crossed, because animals needed water and drovers needed ale', // the livestock hooks
   "grew because ingredients for alchemy were found here and nowhere else within three days' travel", // the alchemy hooks
@@ -99,10 +99,11 @@ describe('the Origin walk lands only on a row whose own test holds', () => {
   it('W3: the guard towns keep each cured row where the record makes it true (every row)', () => {
     expectNoSeedFailures(collectSeedFailures([
       ['rr3x-town-mass_migration-crossroads-0', /rich farmland granted/], // R2-CODE-A-13 (ruling (4)): re-keyed by identity, the farmland row beside its own founder (a noble granted lands); the metropolis's founder is an imperial decree
-      ['rr3x-metropolis-succession_void-river-2', /ferry crossing, where the first bridge was built/],
+      // RE-KEYED 2026-12-25: river-2 -> 1 (1 7 8 of 150) and road-0 -> 16 (16 27 33 of 150): what a place sells picks the pool its Origin is drawn from, and the goods account of 2026-12-24 (ab02afaf09, 1a13ff4fbe, c2b45fb3c5) moved that
+      ['rr3x-metropolis-succession_void-river-1', /ferry crossing, where the first bridge was built/],
       ['rr3x-metropolis-religious_conversion-isolated-0', /^grew from a logging camp$/],
       ['r2r-thorp-37', /herders used to gather/], // TAIL-NARRATIVE FA (ruling (N3)): re-keyed by identity, the herders row beside a founder who can be herders (a pair of siblings); the metropolis's founder (the slow accretion of three settlements) cannot
-      ['rr3x-metropolis-religious_conversion-road-0', /grain store for a larger city/],
+      ['rr3x-metropolis-religious_conversion-road-16', /grain store for a larger city/],
     ], ([seed, kept]) => {
       const s = born(/** @type {string} */ (seed));
       expect(String(s.history.founding.reason), `${seed}: the row, true here`).toMatch(/** @type {RegExp} */ (kept));

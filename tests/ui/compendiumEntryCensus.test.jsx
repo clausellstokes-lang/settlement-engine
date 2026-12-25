@@ -74,7 +74,7 @@ const RENAMED = Object.freeze({ 'op-generatesettlement': 'Forge a settlement', '
   // rows 1319 to 1345: the systems under the names the Realm's rules give them
   'system-doctrine': 'Supply-line war', 'system-upswing': 'Recovery and boom', 'system-resources': 'Resource discovery',
   'system-generosity': 'Aid and generosity', 'system-peace': 'Causes of war and peace', 'system-navy': 'Sea lanes',
-  'system-convergence': 'Intervention', 'system-lifecycle': 'New & lost steadings', 'system-distancepricednews': 'News and distance',
+  'system-convergence': 'Intervention', 'system-lifecycle': 'New and lost steadings', 'system-distancepricednews': 'News and distance',
   'system-spatialconsequence': 'Where harm falls', 'system-provenance': 'Causes on record', 'system-urbanfabric': 'Quarters with a past',
   'system-npcgrowth': 'People who change', 'system-npcladder': 'Rivals for rank', 'system-traditions': 'Feasts and customs',
   'system-roads': 'Travellers on the roads' });

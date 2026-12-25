@@ -35,7 +35,8 @@ beforeAll(async () => {
   });
   // an NPC whose goal is aimed at the other side of a conflict is rare, and since 2026-12-23 (81215189b0, R126) pool-3 holds none; the first of
   // k-0 on that holds one, in a city whose crises are dealt: k-13 until what stands where was set again (3d53e4737e), k-69 since (RUN 21)
-  settlements.push(copy(generateSettlementPipeline({ ...birthConfig({ settType: 'city' }), _seatLawVersion: 3 }, null, { seed: 'k-69', customContent: {} })));
+  // RE-KEYED 2026-12-25: k-69 -> k-436, the first city of k-0 on that holds one now (one in some hundreds holds any, as before)
+  settlements.push(copy(generateSettlementPipeline({ ...birthConfig({ settType: 'city' }), _seatLawVersion: 3 }, null, { seed: 'k-436', customContent: {} })));
 }, 120_000);
 
 const idOf = (quarrel) => CARD_KINDS.conflict.idOf(quarrel);

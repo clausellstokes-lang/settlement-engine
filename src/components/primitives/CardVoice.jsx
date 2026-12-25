@@ -6,13 +6,14 @@
  *
  * One italic line in quotation marks and, on its own line, its byline "<Name>, <role>" (R3-8: no dash), styled here alone,
  * the same on every card and every tab. It RENDERS NOTHING when the card is silent (no reserved height: the NPCs tab's
- * collapsed rows do not grow), when the page is not the owner's own, and until the lines have loaded.
+ * collapsed rows do not grow), when the page is a reader's, and until the lines have loaded.
  *
- * THE AUDIENCE (ruling 12): `VoicesAudience` (below) is provided ONCE, by the dossier's container, from its own flags:
- * 'owner' on the owner's page; 'reader' on the shared page and in the player view. Its DEFAULT IS 'reader': a card
- * mounted anywhere else speaks to no one (fail-closed).
+ * THE AUDIENCE (ruling 12; the chair's order of 2026-12-25): `VoicesAudience` (below) is provided ONCE, by the dossier's
+ * container, from its own flags: 'owner' on the maker's own page and on a page its maker shared WITH ITS SECRETS SHOWN,
+ * which reads the record as it is served; 'reader' on every other shared page, on a private link and in the player view.
+ * Its DEFAULT IS 'reader': a card mounted anywhere else speaks to no one (fail-closed).
  *
- * THE LIAR (ruling 11): on the owner's page the liar's quote carries a small DM mark and the DM's "in truth" note, in the
+ * THE LIAR (ruling 11): where the audience is the owner's the liar's quote carries a small DM mark and the DM's "in truth" note, in the
  * dossier's owner-only style (`data-layer="dm"`). A surface that cannot show the mark safely passes `dm={false}` and the
  * liar's card shows nothing.
  *
@@ -25,8 +26,8 @@ import { OFF_THE_RECORD } from '../../copy/offTheRecord.js';
 import { townPrinted } from '../../domain/display/townPrinted.js';
 import { createContext, useContext, useEffect, useState } from 'react';
 
-/** @typedef {{ audience: string, settlement?: unknown, customTraditions?: unknown }} VoicesAudienceValue */
-/** THE AUDIENCE OF A PAGE'S VOICES: 'owner' alone hears them. Default: a reader (fail-closed). */
+/** @typedef {{ audience: string, settlement?: unknown, customTraditions?: unknown, shared?: boolean }} VoicesAudienceValue `shared`: the page is one its maker shared: nobody whispers a rumour there */
+/** THE AUDIENCE OF A PAGE'S VOICES: 'owner' alone hears them (the maker, and whoever the maker shows the secrets to). Default: a reader (fail-closed). */
 export const VoicesAudienceContext = createContext(/** @type {VoicesAudienceValue} */ ({ audience: 'reader' }));
 /** The dossier's provider. @param {{ value: VoicesAudienceValue, children?: import('react').ReactNode }} props */
 export function VoicesAudience({ value, children }) {
@@ -76,12 +77,12 @@ const ROOTS = Object.freeze({ marginTop: '0.35rem', fontSize: 'var(--oc-type-uiL
  *   own person, so the name is not said twice); everything else prints the same either way
  */
 export default function CardVoice({ settlement: own = null, kind, id, dm = true, inset = 0, byline = true }) {
-  const { audience, customTraditions, settlement: given = null } = useContext(VoicesAudienceContext);
+  const { audience, customTraditions, shared, settlement: given = null } = useContext(VoicesAudienceContext);
   const settlement = own || given;
   const owner = audience === 'owner' && !!settlement && !!id;
   const mod = useVoicesModule(owner);
   if (!owner || !mod) return null;
-  const quote = mod.quoteFor(mod.voicePlanOf(settlement, { audience, customTraditions }), kind, id);
+  const quote = mod.quoteFor(mod.voicePlanOf(settlement, { audience, customTraditions, shared }), kind, id);
   if (!quote || (quote.liar && !dm)) return null;
   const { name, role } = quote.speaker;
   return (
@@ -103,7 +104,7 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
 /**
  * A PERSON'S ROOTS, ONE SHORT LINE ON THE CARD'S FACE (N-96 point 2; PEOPLE VOICES 1): the page's plain voice, not a quote,
  * from the one fact the voices read (`domain/voices/roots.js :: rootsLineOf`), so the line and a quote never tell two
- * stories. ON THE OWNER'S PAGE ALONE, by the same audience as the quote: a reader's page prints nothing (ruling 12; N-96
+ * stories. ON THE OWNER'S AUDIENCE ALONE, the same as the quote's: a reader's page prints nothing (ruling 12; N-96
  * point 2 (e)), and the line rides the quote's own lazy import, so the first paint carries nothing more.
  * THE BOND BESIDE IT (N-108 point 1 (b); PEOPLE VOICES 2): one short line more, under the roots line, from the bonds' one
  * door (`domain/voices/bonds.js :: bondLineOf`), on the same terms: the owner's page alone; none for one who holds no bond.

@@ -34,6 +34,7 @@
  *
  * @enforced-by tests/lint/dossierMountRegistry.walker.test.js (ARM 2, one caller + the gate)
  */
+import { inWorshipWords } from '../../domain/display/churchWordCultures.js';
 import { generalStateProse, GENERAL_STATE_PROSE_SILENT } from '../../domain/display/stateProse/generalStateProse.js';
 import { drawnAtMount } from '../../domain/display/stateProse/dossierMounts.js';
 import { resolvePrimaryStress } from '../../generators/stressPriority.js';
@@ -171,6 +172,15 @@ function publicGeneralLines(settlement, site) {
 function line(mount, rung) {
   return drawnAtMount(mount, rung)?.sentence ?? null;
 }
+
+/**
+ * The great house's line in the place's own word: a Celtic place's is a sanctuary. The settlement's name stands in the line and is no part
+ * of it: a place called "Temple Green" keeps its name. @param {string | null} said @param {any} town @returns {string | null}
+ */
+const greatHouseLine = (said, town) => {
+  const name = typeof town?.name === 'string' ? town.name.trim() : '';
+  return said && (name ? said.split(name).map((part) => inWorshipWords(part, town)).join(name) : inWorshipWords(said, town));
+};
 
 /**
  * THE PLACE'S TRIM (chair ruling T1-2, 2026-10-30, rubric R3/R4). The ground, market and
@@ -371,7 +381,7 @@ export function generalDeskLines(settlement, options = {}) {
         line(MARKET_MOUNT, prose.overview.commerce),
         line(MARKET_MOUNT, prose.overview.warehouses),
         line(INSTITUTIONS_MOUNT, prose.overview.institutions),
-        line(INSTITUTIONS_MOUNT, prose.overview.cathedral),
+        greatHouseLine(line(INSTITUTIONS_MOUNT, prose.overview.cathedral), settlement),
         line(INSTITUTIONS_MOUNT, prose.overview.monastery),
       ].filter(Boolean).map(siteClause)),
       situationLine: line(SITUATION_MOUNT, prose.overview.situation),

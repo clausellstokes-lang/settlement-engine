@@ -254,8 +254,6 @@ const LABELS_WITH_A_MARK = Object.freeze({
   "emir's steward": true,
   "foreign merchants' hall": true,
   "freemen's assembly": true,
-  "governor's hall": true,
-  "governor's palace": true,
   "harpers' hall": true,
   "jarl's appointee": true,
   "jarl's steward": true,
@@ -274,7 +272,6 @@ const LABELS_WITH_A_MARK = Object.freeze({
   "merchants' hostel": true,
   "merchants' house": true,
   "merchants' inn": true,
-  "overseer's hall": true,
   "people's assembly": true,
   "priests' school": true,
   "priests' schools": true,
@@ -424,6 +421,8 @@ export const HOUSE_LABEL_WORDS = Object.freeze({
   'Small prison/stocks': 'Small prison and stocks',
   'Palace/government complex': 'Palace and government complex',
   'Access to external mill': 'Access to a mill',
+  'Bowyer & fletcher': 'Bowyer and fletcher',
+  'Bowyers & fletchers (guild)': 'Bowyers and fletchers (guild)',
 });
 const PLURAL_BY_LOWER = new Map(
   Object.entries(HOUSE_LABEL_PLURALS).map(([key, label]) => [key.toLowerCase(), label]),

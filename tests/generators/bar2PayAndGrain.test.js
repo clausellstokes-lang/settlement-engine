@@ -49,7 +49,8 @@ describe('BAR2-LABELS-2 batch 4: the defenders\' pay reads the military gate (LB
     // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): the gates of r2r-city-6 (0.88) and r2r-metropolis-0 (0.76) lit are below 1 (fortune moves the purse);
     // the lowest r2r-city and r2r-metropolis whose gate is 1 and whose guard line takes the disciplined branch are city-98
     // (98 135 167 of 200) and metropolis-134 (alone of 200)
-    const failures = collectSeedFailures(['r2r-town-28', 'r2r-city-98', 'r2r-metropolis-53'], (seed) => {
+    // RE-KEYED 2026-12-25: r2r-metropolis-53 -> r2r-metropolis-60, the gate of 53 is below 1 since prosperity follows what a place sells and lacks (16d4381ac3); the lowest that holds the rule (60 121 134 of 300)
+    const failures = collectSeedFailures(['r2r-town-28', 'r2r-city-98', 'r2r-metropolis-60'], (seed) => {
       const t = town(seed);
       expect(gate(t), `${seed}: the gate`).toBe(1);
       expect(IRREGULAR.test(guard(t)), `${seed}: no irregular pay`).toBe(false);

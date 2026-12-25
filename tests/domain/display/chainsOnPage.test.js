@@ -96,6 +96,29 @@ describe('every settlement', () => {
     }
   });
 
+  /**
+   * The chains that may be without a card though they stand on something, each with its reason (the slips list, 62 and 102). A chain that is not here is
+   * always shown. @type {Record<string, { why: string, when: (chain: any, houses: string[]) => boolean }>}
+   */
+  const MAY_BE_HIDDEN = {
+    reed_marsh: { why: 'a harvest: its marsh is worked out, and no magic makes up for it', when: (chain) => chain.resourceDepleted === true },
+    forage: { why: 'a harvest: its woods and meadows are worked out', when: (chain) => chain.resourceDepleted === true },
+    hunting: { why: 'a harvest: its game is hunted out', when: (chain) => chain.resourceDepleted === true },
+    river_fishing: { why: 'a harvest: its river is fished out', when: (chain) => chain.resourceDepleted === true },
+    news_information: { why: 'nobody here prints, cries or carries the news', when: (_chain, houses) => !houses.some((h) => /print|crier|herald|post relay|message/i.test(h)) },
+    petty_mining: { why: 'nobody here digs: a charcoal burner burns wood', when: (_chain, houses) => !houses.some((h) => /\bmine\b/i.test(h)) || _chain.resourceDepleted === true },
+  };
+  const mayBeHidden = (/** @type {any} */ chain, /** @type {any} */ town) => Object.hasOwn(MAY_BE_HIDDEN, chain.chainId)
+    && MAY_BE_HIDDEN[chain.chainId].when(chain, town.institutions.map((/** @type {any} */ i) => String(i.name)));
+
+  it('hides a chain of the list for its reason, and no other', () => {
+    const town = { ...friday, institutions: [{ name: 'Thatcher', category: 'Crafts' }, { name: 'Weavers/Textile workers', category: 'Crafts' }], config: { ...friday.config, nearbyResources: ['marshlands', 'grazing_land'], nearbyResourcesDepleted: ['marshlands', 'grazing_land'] } };
+    const at = (/** @type {any} */ over) => chainsOnPage({ ...town, economicState: { ...town.economicState, activeChains: [{ needKey: 'x', status: 'running', outputs: [], resourceDepleted: true, resourceCondition: 'depleted', ...over }] } }).length;
+    expect(at({ chainId: 'reed_marsh', resourceKey: 'marshlands', processingInstitutions: ['Thatcher'] })).toBe(0);
+    expect(at({ chainId: 'reed_marsh', resourceKey: 'marshlands', processingInstitutions: ['Thatcher'], resourceDepleted: false })).toBe(1);
+    expect(at({ chainId: 'textiles', resourceKey: 'grazing_land', processingInstitutions: ['Weavers/Textile workers'] })).toBe(1);
+  });
+
   it('leaves out only what stands on nothing, and writes nothing to the record', () => {
     let left = 0;
     for (const town of [...towns, friday]) {
@@ -103,7 +126,9 @@ describe('every settlement', () => {
       const shown = chainsOnPage(town);
       for (const chain of town.economicState.activeChains) {
         const on = shown.some((c) => c.chainId === chain.chainId && c.needKey === chain.needKey);
-        expect(on).toBe(chainStandingOf(chain, town) !== 'off');
+        const off = chainStandingOf(chain, town) === 'off';
+        if (off) expect(on, `${town.name}: ${chain.chainId}`).toBe(false);
+        else if (!on) expect(mayBeHidden(chain, town), `${town.name}: ${chain.chainId} has no card, and no reason of the list`).toBe(true);
         if (!on) left += 1;
       }
       expect(townWithChainsOnPage(town).economicState.activeChains.length).toBe(shown.length);

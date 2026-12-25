@@ -117,6 +117,11 @@ const ALLOWED_RAW_READS = Object.freeze({
     count: 1,
     why: 'the same question for the page\'s search and counts; it is not printed',
   },
+  // ADDED (2026-12-25, IMPORT CURES): "What changes" names every house that goes short or stops.
+  'src/components/townPages/followsTold.js': {
+    count: 1,
+    why: 'asks what the institution lacks (`supplyShown.js`) by the name it is stored under; the line prints the name through the seam (`instName`)',
+  },
   'src/pdf/sections/EconomicsTrade.jsx': {
     count: 1,
     why: "instNames feeds SupplyChainFlow's `present` PREDICATE, which substring-matches the raw roster",
@@ -252,7 +257,8 @@ describe('the institution label seam — the habitat is exactly the frozen one',
     // 4 -> 5 (2026-12-22, TownPersonPage.jsx): a presence test alone, its row above carries the reason; the name prints through the seam.
     // 5 -> 6 (2026-12-23, CHRONICLE 1): the change log finds a removed house by its stored name; its row above carries the reason.
     // 8 -> 7 (2026-12-24, CHRONICLE 2): the Chronicle reads the page itself and finds no house by its stored name.
-    expect(Object.keys(ALLOWED_RAW_READS)).toHaveLength(7);
+    // 7 -> 8 (2026-12-25, IMPORT CURES): "What changes" asks what an institution lacks by its stored name; its row above carries the reason.
+    expect(Object.keys(ALLOWED_RAW_READS)).toHaveLength(8);
   });
 });
 
@@ -301,8 +307,13 @@ const ALLOWED_WORD_SITES = Object.freeze({
   },
   // SOUTH ASIAN BUILD 1, U1 (E-150): the church phrases a stored line carries, matched to print the culture's plain word in a town
   // of the five; the claim is pinned by tests/domain/display/churchLinesElsewhere.test.js.
+  // 2026-12-25 (the slips about the place): 3 -> 4, the filter that takes the rows which name the house itself; and the lookups beside it.
+  'src/domain/display/churchWordCultures.js': {
+    count: 2,
+    why: 'LOOKUP KEYS and a MATCHER, never values: the stored names of the two houses of worship whose printed names the culture\'s table holds, and the test of a stored line that says the word (tests/domain/display/placeLines.test.js)',
+  },
   'src/domain/display/churchLinesElsewhere.js': {
-    count: 3,
+    count: 4,
     why: 'MATCHERS, never values: the stored phrase a town of the five reads in its own word (the regex left-hand side); no replacement carries the word (tests/domain/display/churchLinesElsewhere.test.js)',
   },
 });

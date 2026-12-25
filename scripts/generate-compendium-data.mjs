@@ -99,7 +99,7 @@ const ENDGAME_SYSTEMS = [
     blurb: 'In a war, ships carry armies between ports. Hostile fleets fight where they share a sea lane, and a blockade can put a port under siege. It needs the realm’s geography mapped.' },
   { id: 'convergence',        label: 'Intervention',            flag: 'interventionEnabled', needs: 'war',
     blurb: 'When a coup is brewing, a settlement with a reason and an army to spare may march in and tip it either way.' },
-  { id: 'lifecycle',          label: 'New & lost steadings',            flag: 'settlementLifecycleEnabled',
+  { id: 'lifecycle',          label: 'New and lost steadings',          flag: 'settlementLifecycleEnabled',
     blurb: 'A crowded, prosperous town, city or metropolis can found a steading, a small settlement of its own, when its trade booms or it finds a new resource. A settlement that fails for long enough dies, and leaves a ruin that can be settled again.' },
   { id: 'distancePricedNews', label: 'News and distance',           flag: 'distancePricedNewsEnabled', needs: 'news',
     blurb: 'News from far away arrives late, and later still from a place under siege. It needs the realm’s geography mapped.' },

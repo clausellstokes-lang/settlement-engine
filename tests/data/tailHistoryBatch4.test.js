@@ -39,7 +39,7 @@ const MUST_NOT = [
   // the same crisis where the broker is refused and its twin prints on the slot
   ['r2s-wartime-thorp-3', /goods that came by distant routes/, /A broker sits in the shade, matching buyers to whatever the neighbours have to spare/],
   ['r2r-thorp-48', /writing down every cartload/, /A clerk writes down every sack and basket that comes in from the fields/],
-  ['r2s-politically_fractured-town-2', /fill the carts waiting on the road out/, /Bolts of cloth and bales of wool are stacked in the shops, and none of it is going anywhere/], // BAR6-SCENES (2026-11-16, LAW 6 rule 6b; re-keyed by identity): the twin reworded
+  ['r2s-politically_fractured-town-2', /fill the carts waiting on the road out/, /Bolts of cloth are stacked in the shops, and none of it is going anywhere/], // BAR6-SCENES (2026-11-16, LAW 6 rule 6b; re-keyed by identity): the twin reworded, and since the slips list (98) without the wool
   ['r2r-village-47', /herbs and spices fill the carts/, /Here and there a doorway sells remedies/], // BAR6-SCENES (2026-11-16, LAW 6 rule 6b; re-keyed by identity): an isolated village with no spice made, sold or brought in: the spice sacks' twin holds the slot
   ['r2r-thorp-14', /a master's mark/, /An errand-runner hurries past with a household's mark stitched on his sleeve/],
   // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-thorp-3 -> r2r-thorp-55, a thorp keeping no horse whose slot prints the twin
@@ -59,7 +59,7 @@ const KEEP = [
   // line's `market`) with a road open; bar3PlacesRows.test.js's H1 KEEP takes the same address
   ['r2r-metropolis-62', /A broker sits in the shade, finding buyers for goods that came by distant routes/],
   ['r2r-thorp-47', /A clerk is writing down every cartload that passes/],
-  ['r2r-town-49', /Bolts of cloth and bales of wool fill the carts waiting on the road out/],
+  ['r2r-town-49', /Bolts of cloth fill the carts waiting on the road out/],
   ['r2r-village-107', /A moneylender sits at a low table with a queue of familiar faces waiting/],
 ];
 

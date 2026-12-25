@@ -96,8 +96,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/^royal audiences$/g, 'audiences at court'),
     twin(/^Royal audiences$/g, 'Audiences at court'),
     // Citizen militia
-    twin(/\bcitizens who take up arms\b/g, 'villagers who take up arms'),
-    twin(/\bCitizens who take up arms\b/g, 'Villagers who take up arms'),
+    twin(/\bcitizens who take up arms\b/g, 'people who take up arms'),
+    twin(/\bCitizens who take up arms\b/g, 'People who take up arms'),
     // Parish churches (2-5)
     twin(/\bthe congregations' records\b/g, 'the temples\' records'),
     twin(/\bThe congregations' records\b/g, 'The temples\' records'),
@@ -119,7 +119,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Mayor and council
     twin(/\bA mayor and council\b/g, 'A council of five'),
     // Citizen militia
-    twin(/\bCitizens who take up arms\b/g, 'Villagers who take up arms'),
+    twin(/\bCitizens who take up arms\b/g, 'People who take up arms'),
     // Advanced water infrastructure
     twin(/^Multiple aqueducts, cisterns, and distributed fountains\. City-wide water management at scale\.$/g, 'Stepwells, great tanks, and channels to every quarter.'),
     twin(/\bAqueducts, cisterns, and fountains throughout\b/g, 'Stepwells, tanks, and channels throughout'),
@@ -452,8 +452,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // City hall
     twin(/\blower magistrates\b/g, 'lower judges'),
     twin(/\bLower magistrates\b/g, 'Lower judges'),
-    twin(/\bimpressive civic building\b/g, 'the hall of the khan\'s governor'),
-    twin(/\bImpressive civic building\b/g, 'The hall of the khan\'s governor'),
+    twin(/\bimpressive civic building\b/g, 'the great hall of the city'),
+    twin(/\bImpressive civic building\b/g, 'The great hall of the city'),
     // Courthouse
     twin(/\ba borough court\b/g, 'the judge\'s court'),
     twin(/\bA borough court\b/g, 'The judge\'s court'),

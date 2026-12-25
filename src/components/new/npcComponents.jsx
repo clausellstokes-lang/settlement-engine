@@ -1,6 +1,6 @@
 import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
-import { personCardId } from '../../domain/voices/cardIds.js'; import { churchLineShown, houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { personCardId } from '../../domain/voices/cardIds.js'; import { churchLineShown, constraintShown, houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { Fragment, useState, useMemo } from 'react';
 import { FS, MUTED, swatch } from '../theme.js';
 import { edged } from '../../design/edgedBox.js';
@@ -183,10 +183,10 @@ export function ConflictCard({conflict:c}) {
   // so the head carries the one new fact (the issue) and `desc` is not rendered. A record
   // with no issue (another writer, or a legacy save) still shows its description. The
   // conflict's plot hooks live on the Plot Hooks page (X-2).
-  const intStyle={high:{color:'#8b1a1a',label:'High tension'},moderate:{color:'#a0762a',label:'Moderate tension'},low:{color:'#1b1408',label:'Low tension'}};
+  const intStyle={high:{color:'#8b2e2e',label:'High tension'},moderate:{color:'#a0762a',label:'Moderate tension'},low:{color:'#1b1408',label:'Low tension'}};
   const d=intStyle[c.intensity]||intStyle.moderate;
   return (
-    <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8c0c0',borderLeft:'3px solid #8b1a1a',padding:'12px 14px',marginBottom:10}}>
+    <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8c0c0',borderLeft:'3px solid #8b2e2e',padding:'12px 14px',marginBottom:10}}>
       <div style={{display:'flex',alignItems:'baseline',gap:8,marginBottom:6}}>
         <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:d.color,background:`${d.color}18`,padding:'1px 6px',letterSpacing:'0.05em'}}>{d.label}</span>
         {/* ROUND THREE (the cut's #389 "Moderate tensionMilitary Council against …"): a space the copied text keeps between the
@@ -522,7 +522,7 @@ export function NPCInlineCard({
           )}
           {npc.activeConstraint && (
             <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.danger,margin:'4px 0',lineHeight:1.4}}>
-              <ConstraintWords npc={npc} stand={!!onImports.activeConstraint} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={npc.activeConstraint} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
+              <ConstraintWords npc={npc} stand={!!onImports.activeConstraint} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={constraintShown(npc.activeConstraint, placeSettlement || settlement)} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
             </p>
           )}
           {(wants.length > 0 || disposition.length > 0 || standingWord || dealing) && (

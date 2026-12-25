@@ -121,11 +121,13 @@ describe('COHERENCE-POWERS-5 — the seat-holder\'s card (REVIEW-POWERS-2 N1–N
   it('N2: the review\'s two towns — the city\'s Lord Burgomaster and the arcane seat\'s Archmage read high', () => {
     const misses = [];
     // RE-PINNED 2026-12-14 (NAME FORMS C 2, the Arabic-inspired row): r2r-town-1's holder is the same card, npc_teleportation_circle; was Tabassum al-Dimashqi
-    for (const [seed, name] of Object.entries({ 'r2r-city-0': 'Seble Maryam daughter of Pawlos', 'r2r-city-17': 'Boghach of the Tuhsi' })) {
+    for (const [seed, name] of Object.entries({ 'r2r-city-0': 'Seble Maryam daughter of Pawlos', 'r2r-city-17': 'Boghach of the Yagma' })) {
       const s = born(seed);
       const c = holderOf(s);
       if (c?.name !== name) misses.push(`${seed}: the seat row names ${c?.name}, not ${name}`);
-      else if (seed === 'r2r-city-17' && !/archmage/i.test(c.role)) misses.push(`${seed}: premise: the holder is an Archmage, not ${c.role}`);
+      // RE-KEYED 2026-12-25: Boghach of the Tuhsi -> of the Yagma, the same card (npc_mages_guild) named anew; the role is the people's own word for the seat ("Ulu Kam"),
+      // so the premise reads the government's name
+      else if (seed === 'r2r-city-17' && s.powerStructure.government !== 'Archmage') misses.push(`${seed}: premise: an Archmage governs, not ${s.powerStructure.government}`);
       else if (c.influence !== 'high' || !(c.power >= 8 && c.power <= 10)) misses.push(`${seed}: ${name} reads ${c.influence} (power ${c.power})`);
     }
     expect(misses).toEqual([]);

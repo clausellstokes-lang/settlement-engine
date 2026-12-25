@@ -197,7 +197,7 @@ describe('PDF-2 item 2: the PDF\'s NEARBY RESOURCES prints every ground a house 
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed);
       const at = x.res.indexOf('Nearby resources');
-      const end = at < 0 ? -1 : x.res.slice(at + 1).findIndex((l) => /^(Export potential|Terrain effects|Gaps & opportunities)$/.test(l));
+      const end = at < 0 ? -1 : x.res.slice(at + 1).findIndex((l) => /^(Export potential|Terrain effects|Gaps and opportunities)$/.test(l));
       const block = at < 0 ? [] : x.res.slice(at + 1, end < 0 ? x.res.length : at + 1 + end);
       const near = x.t?.config?.nearbyResources || [];
       const want = (x.vm.resources?.nearbyAvailable || []).filter((/** @type {string} */ g) => !near.includes(g)).map((/** @type {string} */ g) => clean(Object.hasOwn(RESOURCE_DISPLAY_LABELS, g) ? resourceDisplayName(g) : humanize(label(g))));
@@ -329,7 +329,7 @@ describe('PDF-2b item 4: the journal\'s chain row reads the record of its own ro
       const md = (buildJournalPages(buildViewModel({ settlement: t }), { settlement: t }).find((p) => p.name === 'Economics') || { markdown: '' }).markdown;
       /** @type {string[]} */ const bad = [];
       const rows = (md.split('## Supply chains')[1] || '').split('\n## ')[0].split('\n').filter((r) => r.startsWith('- **'));
-      expect(rows.length, `${seed}: anchored: the journal prints the named chains`).toBe(chains.filter((/** @type {any} */ c) => chainPrintName(c, t).label).length);
+      expect(rows.length, `${seed}: anchored: the journal prints the named chains`).toBe(chainsOnPage(t).filter((/** @type {any} */ c) => chainPrintName(c, t).label).length); // the chains a page prints: a worked-out harvest has no card (the slips list, 102)
       for (const l of rows) {
         const m = /^- \*\*(.+?)\*\*(?: \*\(([^)]*)\)\*)?/.exec(l); if (!m) continue;
         const rec = chains.find((/** @type {any} */ c) => esc(chainPrintName(c, t).label) === m[1]);

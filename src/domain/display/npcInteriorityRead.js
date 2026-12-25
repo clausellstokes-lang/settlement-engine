@@ -39,9 +39,11 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { getSpatialLedger, hasSpatialLedger } from '../spatial/distanceRead.js';
 import { strongestBond, bondedPeersAbove } from '../worldPulse/npcLadderState.js';
 import { npcCredibilityScoreOf, hasNpcCredibilityLedger } from '../worldPulse/npcCredibility.js';
-import { wantOnPrices } from './priceLines.js';
+import { wantOnPrices } from './wantOnPrices.js';
 import { waresBroughtBy } from '../supply/goodsTownInputs.js';
+import { houseWordsPrinted } from './printedNames.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
+import { cardPlaceShown } from '../people/cardPlaceShown.js';
 
 // ⛔ NO STANDING WORD FROM `influence` (PAGE-1 CARD, F4, 2026-11-20). "commanding", "established" and "marginal" were
 // the stored `influence` band in words, and that band is a keyword misread at birth (npcGenerator.js:59-76; 88.6% of the
@@ -320,7 +322,7 @@ export function npcInteriority({
  * is rewritten; the record is untouched. A town born after D-2 holds no such pair, so the reader hands every card back
  * as it is (the same object). Every print site of a person's goal reads the person through this one function.
  * A CHANGE OF THE SETTLEMENT KEEPS ITS PEOPLE as they are stored, so a want to buy a good "while the price is still fair" is
- * said over here on the prices of the day, as the forge says it at a birth (priceLines.js :: wantOnPrices).
+ * said over here on the prices of the day, as the forge says it at a birth (wantOnPrices.js).
  * @template T
  * @param {unknown} settlement @param {T} npc
  * @returns {T} the card itself, or a copy whose crossed goal halves read '', or whose want is said on the prices
@@ -330,10 +332,11 @@ export function npcGoalShownOf(settlement, npc) {
   const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
-  const short = wantOnPrices(goal.short, settlement);
-  if (!withheld?.size && short === goal.short) return npc;
+  const short = houseWordsPrinted(wantOnPrices(goal.short, settlement));
+  const long = houseWordsPrinted(goal.long);
+  if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
-  const shown = { ...goal, short };
+  const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };
   for (const k of withheld ?? []) shown[k] = '';
   return /** @type {T} */ ({ ...card, goal: shown });
 }
@@ -353,15 +356,18 @@ function comesIn(good, settlement) {
 /**
  * A person's position and constraint on the imports of the day: people stay as they are stored, and once nothing brings a good in any more no card says
  * that it must be bought in. The constraint goes; of the position the half that names the good.
+ * The position is read beside the rest of the record as well (`people/cardPlaceShown.js`): a settlement saved before holds places that its powers or its ties deny.
  * @template T @param {unknown} settlement @param {T} npc @returns {T} the card itself where nothing is left out
  */
 export function npcOnImportsOf(settlement, npc) {
   const card = /** @type {Record<string, unknown> | null} */ (npc && typeof npc === 'object' ? npc : null);
-  const [position, constraint] = [card?.structuralPosition, card?.activeConstraint];
+  const [stored, constraint] = [card?.structuralPosition, card?.activeConstraint];
+  const position = typeof stored === 'string' ? cardPlaceShown(card, settlement) : stored;
   const half = typeof position === 'string' ? HOLDS_AND_BUYS_IN.exec(position) : null;
   const whole = typeof constraint === 'string' ? BUYS_IN.exec(constraint) : null;
   /** @type {Record<string, unknown>} */
   const over = {};
+  if (position !== stored) over.structuralPosition = position;
   if (half && !comesIn(half[1], settlement)) over.structuralPosition = String(position).replace(HOLDS_AND_BUYS_IN, '.');
   if (whole && !comesIn(whole[1], settlement)) over.activeConstraint = '';
   return Object.keys(over).length ? /** @type {T} */ ({ ...card, ...over }) : npc;

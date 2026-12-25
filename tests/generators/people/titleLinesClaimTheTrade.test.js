@@ -30,7 +30,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2s-occupied-town-0', 'Sells by the thousand and the cart; quick to quote and slow to deliver.', 'Sells by the thousand and by the cart when there is clay to be had. Delivery is slow.'],
   ['r2s-famine-city-3', 'Has been taking children to tread the clay for a few coppers a day, and one of them was hurt badly', 'Has taken children to tread the clay for a few coppers a day, when there was clay to tread, and one of them was hurt badly'],
   ['r2s-occupied-metropolis-8', 'Sells charcoal by the sack to anyone who can carry it away.', 'Sells charcoal by the sack, when there is timber to be had, to anyone who can carry it away.'],
-  ['r2s-occupied-metropolis-1', 'Has been keeping back ore from the tally and selling it to a smelter elsewhere', 'Has kept back from the tally what ore the workings still give, and sold it to a smelter elsewhere'],
+  ['r2s-occupied-metropolis-1', 'Has been keeping back ore from the tally and selling it to a smelter elsewhere', 'Has kept ore back from the tally, and sold it to a smelter elsewhere'],
   ['r2r-metropolis-14', 'Sells stone by the block and the cart; wants half paid before cutting begins.', 'Sells by the block and the cart, from what the quarry still gives, with half paid before cutting begins.'],
   ['r2s-plague_onset-village-2', 'Sells leather to anyone; cash only.', 'Sells leather to anyone with cash when there are hides to be had.'],
   ['r2s-under_siege-hamlet-3', 'Offers a cup and talk of the herd and the weather.', 'Offers a cup and talk of the weather and the price of milk.'],

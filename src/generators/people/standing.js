@@ -20,6 +20,7 @@
  * that is renamed moves nobody. The same record gives the same places.
  * @enforced-by tests/generators/people/standing.test.js
  */
+import { clamp } from '../../kernel/math.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { backingArchetypeOf } from '../../domain/dossier/powerSupport.js';
@@ -75,7 +76,6 @@ const KIND_KEYS = Object.keys(STRESS_ECONOMIC_EFFECTS);
 const list = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 const placesOf = (/** @type {Rec} */ card) => list(card?.memberships);
 const placeIn = (/** @type {Rec} */ card, /** @type {string} */ power) => placesOf(card).find((m) => m.power === power) ?? null;
-const clamp = (/** @type {number} */ x) => Math.max(-1, Math.min(1, x));
 
 /** The kind of a tie, by its stored key; an older row that stored none, by its printed label. @param {Rec} tie @returns {string | null} */
 export const kindKeyOf = (tie) => (Object.hasOwn(TIE_SIGNS, String(tie?.archetypeKey)) ? String(tie.archetypeKey)
@@ -119,7 +119,7 @@ export function interestsOf(places, power, opposed) {
 export function tiesPart(worths) {
   const more = worths.reduce((acc, worth) => acc + Math.sign(worth), 0);
   const sum = worths.reduce((acc, worth) => acc + worth, 0);
-  return Math.abs(more) < STANDING_TUNING.tiesFrom ? 1 : 1 + STANDING_TUNING.ties * clamp(sum / STANDING_TUNING.tiesFull);
+  return Math.abs(more) < STANDING_TUNING.tiesFrom ? 1 : 1 + STANDING_TUNING.ties * clamp(sum / STANDING_TUNING.tiesFull, -1, 1);
 }
 
 /** What a person's institution weighs: null for one who stands for a power itself. @param {Rec} card @returns {number | null} */

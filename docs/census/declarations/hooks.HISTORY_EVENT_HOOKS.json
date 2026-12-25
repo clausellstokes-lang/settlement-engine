@@ -413,7 +413,7 @@
   },
   {
    "id": "hooks.HISTORY_EVENT_HOOKS::trade_collapse#0",
-   "text": "The route could be reopened, but someone with power prefers it stay closed",
+   "text": "An old trade route could be reopened, but someone with power prefers it stay closed",
    "needs": [],
    "excludes": [],
    "colour": true

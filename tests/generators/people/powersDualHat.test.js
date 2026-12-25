@@ -124,7 +124,11 @@ describe('COHERENCE-POWERS guard — the dual hat', () => {
   it('a ruler of a kind has a house of its kind in the town', () => {
     // the same ruling: a hamlet's Manor is the lord's own household, and no other house of its kind is asked of the hamlet
     const manor = (/** @type {any} */ b) => b.s.tier === 'hamlet' && b.ruler === 'Manor';
-    const misses = births.filter((b) => KINDS.includes(b.arch) && !manor(b) && !(b.s.npcs || []).some((card) => kindOf(card) === b.arch))
+    // RE-KEYED 2026-12-25: the reading "a house on the government's shelf is of no kind" -> the lord's appointee is a house of the lord's kind, as his own row says
+    // (noble 0.7, government 0.3): he leads the Gentry who rule critique-town-13, a Noble Governorship, and no other house of theirs is told of there today
+    const appointees = (/** @type {any} */ b) => (b.s.npcs || []).some((/** @type {any} */ card) => card.institution?.kind === 'house'
+      && Object.entries(backingRowFor(card.institution.key)?.shares ?? {}).sort((x, y) => y[1] - x[1])[0]?.[0] === b.arch);
+    const misses = births.filter((b) => KINDS.includes(b.arch) && !manor(b) && !(b.s.npcs || []).some((card) => kindOf(card) === b.arch) && !appointees(b))
       .map((b) => `${b.seed}: ${b.ruler} (${b.arch}) has no house of its kind`);
     expect(misses).toEqual([]);
   });

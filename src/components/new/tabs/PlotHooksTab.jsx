@@ -179,7 +179,7 @@ function takenOutOf(record, own) {
     return own(at)?.gone ? [{ ...rest(item), text: '', gone: true, parties: [], priority: 0, place: hookPlace(record, at) }] : [];
   });
   return [...of('outlook', (item) => ({ source: item?.category || 'Economy', category: 'economics' })),
-    ...of('defense', () => ({ source: 'Safety & Crime', category: 'safety' }))];
+    ...of('defense', () => ({ source: 'Safety and crime', category: 'safety' }))];
 }
 
 export { groupHooksBySource };

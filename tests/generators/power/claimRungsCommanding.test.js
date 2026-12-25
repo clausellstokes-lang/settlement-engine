@@ -92,23 +92,25 @@ describe('POWERS-12 · the guard towns (the census\'s 720 shape)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
     selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
-  /** @param {string} tier @param {string} seed @param {string} [stress] */
-  const born = (tier, seed, stress) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: tier,
-    ...(stress ? { selectedStresses: [stress], selectedStressesRandom: false } : {}) }), null, { seed, customContent: {} });
+  /** @param {string} tier @param {string} seed @param {string} [stress] @param {number} [law] */
+  const born = (tier, seed, stress, law) => generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: tier,
+    ...(stress ? { selectedStresses: [stress], selectedStressesRandom: false } : {}) }), ...(law ? { _seatLawVersion: law } : {}) }, null, { seed, customContent: {} });
   const CLAIMS = ['Major church institutions hold structural influence.', SAME_PEOPLE, GREAT, MILITARISED, ARMY];
-  /** @type {Array<[string, string, string | undefined, string, string]>} seed, tier, stress, power, the rung it reads */
+  /** @type {Array<[string, string, string | undefined, string, string, number?]>} seed, tier, stress, power, the rung it reads, an older law */
   const TOWNS = [
     ['r2s-under_siege-city-6', 'city', 'under_siege', 'Religion', MARGINS],
     // RE-PICKED 2026-12-23 (a crisis raises a power of its own, 59e25f41d9; every major power, 81215189b0): the lowest famine town whose
     // Merchants would claim the ruling class as their own beside Minor were the claims not settled: 15 -> 10
-    ['r2s-famine-town-10', 'town', 'famine', 'Merchants', LOCAL],
+    // RE-KEYED 2026-12-25: 10 -> 95, born under the older law (`_seatLawVersion: 2`): a power that rules keeps its own line at any figure (1eff59dd9), so the
+    // claim stands beside no other power in 180 famine towns of today; the lowest of the older law whose Merchants would claim it beside Minor
+    ['r2s-famine-town-95', 'town', 'famine', 'Merchants', LOCAL, 2],
     ['r2s-under_siege-metropolis-0', 'metropolis', 'under_siege', 'Nobility', LESSER],
     ['r2s-indebted-town-31', 'town', 'indebted', 'Gentry', LESSER],
     ['r2r-metropolis-3', 'metropolis', undefined, 'Military', WELL_FUNDED],
   ];
   it('one town of each claim\'s cells reads its rung where the claim printed, and no power of the five prints a claim beside Minor or Suppressed', () => {
-    expectNoSeedFailures(collectSeedFailures(TOWNS, ([seed, tier, stress, power, rung]) => {
-      const factions = born(tier, seed, stress).powerStructure.factions;
+    expectNoSeedFailures(collectSeedFailures(TOWNS, ([seed, tier, stress, power, rung, law]) => {
+      const factions = born(tier, seed, stress, law).powerStructure.factions;
       expect(String(factions.find((f) => f.faction === power)?.desc).startsWith(rung), `${seed} ${power}`).toBe(true);
       const claimed = factions.filter((f) => (f.powerLabel === 'Minor' || f.powerLabel === 'Suppressed')
         && CLAIMS.some((claim) => String(f.desc).startsWith(claim))).map((f) => f.faction);

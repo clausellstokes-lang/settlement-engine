@@ -42,7 +42,8 @@ const FALSE_TOWNS = {
   'r2r-city-74': ['equilibrium', 'Nobody at the head of the Merchant Guild Council'],
 };
 /** an equilibrium hall with a lesser agent ("The third of Elder Council answers to ..."): the chip is silent, never a hidden tie's tell */
-const SILENT_TOWNS = { 'r2r-village-10': 'equilibrium' };
+// RE-KEYED 2026-12-25: r2r-village-10 -> -62, the lowest village with a crime modifier and such a hall (village-10's is corrupted now)
+const SILENT_TOWNS = { 'r2r-village-62': 'equilibrium' };
 const GUARD_TOWNS = { 'r2r-town-0': 'corrupted' };
 
 /** @type {Record<string, any>} */
@@ -78,7 +79,9 @@ describe('the "criminal sway" chip reads the hall\'s rung, never the crime struc
       const s = births[seed];
       expect(CRIME_KEYS).toContain(rulerOf(s)?.modifier);
       expect(hallOf(s)?.rung).toBe(rung);
-      expect(hallOf(s).line, 'anchored: an agent stands in the three').toMatch(/ answers to /);
+      // RE-AIMED 2026-12-25: the line that names the agent -> the rung's third, which stands only where an agent does, by 50201f277 ("Who answers to whom" names them, each fact once)
+      expect(hallOf(s).line, 'anchored: an agent stands in the three').toMatch(/ have settled on what each will put up with from the other\./);
+      expect(dmPowerViewOf(s).rulingThree.filter((/** @type {any} */ p) => p.answersTo).map((/** @type {any} */ p) => p.rank), 'anchored: the second or the third').toEqual([expect.toBeOneOf([2, 3])]);
       expect(governingModifierWordsOf(s)).toBe('');
     });
   }

@@ -1,0 +1,87 @@
+diff --git a/tests/domain/townEdit/importCures.test.js b/tests/domain/townEdit/importCures.test.js
+index 7e6d9d1f7..91c31b870 100644
+--- a/tests/domain/townEdit/importCures.test.js
++++ b/tests/domain/townEdit/importCures.test.js
+@@ -26,6 +26,7 @@ import { FISH_BOUGHT_LINE, IRON_IMPORTED_LINE, METAL_WORKED_LINE, TIMBER_BOUGHT_
+ import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+ import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
+ import { drawnTowns, quietGoods, wareAt } from '../../helpers/goodsTowns.js';
++import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
+ 
+ const wire = (v) => JSON.parse(JSON.stringify(v));
+ /** A settlement as the Forge button bears one. */
+@@ -206,7 +207,7 @@ describe('two lines that name one ware', () => {
+     }
+   }, 120_000);
+   it('a line that cuts nothing moves nothing at all but itself: a twin, or words that name no ware', () => {
+-    for (const [size, seed, culture, tradeRouteAccess, names] of [['village', 'tw18', 'west_african', 'crossroads', ['Salt', 'Salt slabs']], ['metropolis', 'tw19', 'east_asian', 'port', ['Luxury materials']]]) {
++    expectNoSeedFailures(collectSeedFailures([['village', 'tw18', 'west_african', 'crossroads', ['Salt', 'Salt slabs']], ['metropolis', 'tw19', 'east_asian', 'port', ['Luxury materials']]], ([size, seed, culture, tradeRouteAccess, names]) => {
+       const s = born(size, seed, { culture, tradeRouteAccess });
+       const inert = s.economicState.primaryImports.filter((l) => !struckLines({ customTradeGoods: { removed: [l], removedImports: [l] } }, s.economicState.primaryImports).length);
+       expect(inert).toEqual(expect.arrayContaining(names));
+@@ -215,7 +216,7 @@ describe('two lines that name one ware', () => {
+         const { economicState: was } = s;
+         expect([seed, label, now]).toEqual([seed, label, { ...was, primaryImports: was.primaryImports.filter((l) => l !== label) }]);
+       }
+-    }
++    }), 'the imports a removal leaves standing');
+   }, 120_000);
+   it('a label spelled as a word of the language is a label', () => {
+     expect(bringsWareOf('constructor', 'Constructor', 'Mint')).toBeNull();
+diff --git a/tests/domain/townEdit/powerCards.test.js b/tests/domain/townEdit/powerCards.test.js
+index 0adbdd4df..f29b7768e 100644
+--- a/tests/domain/townEdit/powerCards.test.js
++++ b/tests/domain/townEdit/powerCards.test.js
+@@ -18,6 +18,7 @@ import { standsHere } from '../../../src/generators/power/ownLines.js';
+ import { POWER_DESCRIPTION_LINES } from '../../../src/data/powerDescriptionLines.js';
+ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+ import { createPRNG } from '../../../src/kernel/prng.js';
++import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
+ 
+ const SIZE_CARDS = [['hamlet', 'hamlet-priest-0'], ['village', 'ch-village-0'], ['town', 'ch-town-2'], ['city', 'ch-city-0'], ['metropolis', 'ch-metro-0']];
+ const copy = (x) => JSON.parse(JSON.stringify(x));
+@@ -210,7 +211,7 @@ describe('a card speaks of what stands here', () => {
+   const cards = (s) => Object.fromEntries(s.powerStructure.factions.map((f) => [f.faction, f.desc]));
+   test('the watch, the church or the garrison taken out: no card names it; put back: every card is as it was', () => {
+     let gone = 0;
+-    for (const [size, seed] of SIZE_CARDS.slice(1)) {
++    expectNoSeedFailures(collectSeedFailures(SIZE_CARDS.slice(1), ([size, seed]) => {
+       const s = forge(size, seed);
+       for (const [power, kind, line] of [['Military', /watch/i, /^(?:Town|City) watch;/], ['Religion', /church|cathedral|monaster|priest/i, /church|\bpriest is\b|^Clergy|local clergy/i], ['Military', /garrison/i, /garrison/i]]) {
+         const names = named(s, kind);
+@@ -221,7 +222,7 @@ describe('a card speaks of what stands here', () => {
+         expect(rowOf(through(without, 'add-institution', [...names].reverse()), power).desc, `${seed} with ${names} again`).toBe(rowOf(s, power).desc);
+         gone += line.test(rowOf(s, power).desc) ? 1 : 0;
+       }
+-    }
++    }), 'the cards after their institutions leave and return');
+     expect(gone, 'their cards spoke of it before').toBeGreaterThan(5);
+   }, 120000);
+   test('a garrison put in where no watch stands: the card no longer says that nobody does', () => {
+diff --git a/tests/generators/goodsExcludeHolds.test.js b/tests/generators/goodsExcludeHolds.test.js
+index 9a338a932..c9bc2a066 100644
+--- a/tests/generators/goodsExcludeHolds.test.js
++++ b/tests/generators/goodsExcludeHolds.test.js
+@@ -27,6 +27,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
+ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+ import { tradeListsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
+ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
++import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+ 
+ beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
+ 
+@@ -95,12 +96,12 @@ describe('1. the named births: exported with no toggle, absent from every printe
+ describe('2. fourteen exporting births: the excluded good leaves the exports, 14 of 14', () => {
+   test('every birth', () => {
+     const failures = [];
+-    for (const [seed, tier, good] of EXPORTING) {
++    expectNoSeedFailures(collectSeedFailures(EXPORTING, ([seed, tier, good]) => {
+       expect(names(born(seed, tier).economicState.primaryExports, good), `premise: ${seed} ${tier} exports "${good}" with no toggle`).toBe(true);
+       const town = born(seed, tier, { [`${tier}_good_${good}`]: EXCLUDE });
+       if (names(town.economicState.primaryExports, good)) failures.push(`${seed} ${tier}: "${good}" excluded yet exported`);
+       if (names(tradeListsAsPrinted(town).exports, good)) failures.push(`${seed} ${tier}: "${good}" excluded yet printed among the exports`);
+-    }
++    }), 'an excluded good is neither exported nor printed');
+     expect(failures).toEqual([]);
+   }, 600_000);
+ });

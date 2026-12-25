@@ -44,7 +44,7 @@ import { institutionLadderEvicts } from '../../data/institutionLadders.js';
 import { crisisOf } from '../facts/crisisKind.js';
 import { idOfHouse } from '../facts/supplyStory.js';
 import { hasGoodsAccount } from '../fortune/fortuneLaw.js';
-import { CHAIN_INPUTS, housesOnSpentGround, tradeFinisherIn, ventureHouseOf, worksTheGround } from '../facts/houseInputAtHand.js';
+import { CHAIN_INPUTS, housesOnSpentGround, ownGroundHeld, tradeFinisherIn, ventureHouseOf, worksTheGround } from '../facts/houseInputAtHand.js';
 import { houseWords, sourceGround, ventureLine } from './houseLack.js';
 import { supplyOfHouse } from './supplyShown.js'; // what an institution lacks: the one leaf, which stands below this file
 
@@ -445,7 +445,8 @@ export function resourceGapLines(s) {
       if (worked) continue;
       push({ chain: null, impact: `No one here works the ${raw} near ${str(s?.name) || 'the place'}.`, severity: str(g.severity) || 'low' });
     } else if (missing.length && !modelledIdle) {
-      push({ chain: null, impact: `Work on the ${raw} here stops half-way: no ${orList(missing)} finishes it.`, severity: str(g.severity) || 'medium' });
+      // where weavers, dyers and tailors work the wool and only the fulling is lacking, the work goes on to clothes: the line says what is lacking and no more
+      push({ chain: null, impact: raw === 'wool' && missing.join() === 'fulling mill' ? 'Wool is woven here, and there is no fulling mill for the cloth.' : `Work on the ${raw} here stops half-way: no ${orList(missing)} finishes it.`, severity: str(g.severity) || 'medium' });
     }
   }
 
@@ -462,9 +463,10 @@ export function resourceGapLines(s) {
     const name = str(inst?.name);
     if (venture && venture.name === name) { const why = ventureLine(venture, inst, s); if (why) stories.push(why); continue; }
     const lack = supplyOfHouse(s, name);
-    const usedUp = accounted && housesOnSpentGround(s).has(name) && worksTheGround(idOfHouse(inst));
+    const held = accounted ? ownGroundHeld(s, inst) : null; // magic gives the ground back: all of it, and nothing is told; a part, and it is short
+    const usedUp = accounted && held !== 'whole' && housesOnSpentGround(s).has(name) && worksTheGround(idOfHouse(inst));
     if ((!lack || lack.state === 'bought') && !usedUp) continue;
-    if (sourceGround(s, inst)) { stories.push(`${capFirst(houseWords(inst, s))} is worked out.`); continue; }
+    if (!held && sourceGround(s, inst)) { stories.push(`${capFirst(houseWords(inst, s))} is worked out.`); continue; }
     if (!lack || lack.state === 'bought') continue;
     const named = lacking.get(lack.words) || [];
     lacking.set(lack.words, [...named, houseWords(inst, s)]);

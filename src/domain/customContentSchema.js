@@ -50,14 +50,14 @@ import { compareCodepoint } from './deterministicSort.js';
 // Established labels for the category presentation taxonomy. Category-specific
 // consumers may use the admitted value for dossier placement.
 export const CONTENT_GROUPS = Object.freeze([
-  { key: 'government',     label: 'Government & Law' },
+  { key: 'government',     label: 'Government and law' },
   { key: 'infrastructure', label: 'Infrastructure' },
-  { key: 'economic',       label: 'Economy & Trade' },
-  { key: 'military',       label: 'Military & Defence' },
+  { key: 'economic',       label: 'Economy and trade' },
+  { key: 'military',       label: 'Military and defence' },
   { key: 'religious',      label: 'Religion' },
-  { key: 'arcane',         label: 'Arcane & Magic' },
-  { key: 'criminal',       label: 'Crime & Underworld' },
-  { key: 'social',         label: 'Social & Cultural' },
+  { key: 'arcane',         label: 'Arcane and magic' },
+  { key: 'criminal',       label: 'Crime and underworld' },
+  { key: 'social',         label: 'Social and cultural' },
 ]);
 export const CONTENT_GROUP_KEYS = /*#__PURE__*/ Object.freeze(/*#__PURE__*/ CONTENT_GROUPS.map((g) => g.key));
 
@@ -88,10 +88,10 @@ export const DEFENSE_ROLES = Object.freeze([
   { key: 'fortification', label: 'Fortification — walls, towers' },
   { key: 'garrison',      label: 'Garrison — standing troops' },
   { key: 'militia',       label: 'Militia — muster of locals' },
-  { key: 'watch',         label: 'Watch — patrol & policing' },
+  { key: 'watch',         label: 'Watch — patrol and policing' },
   { key: 'arcane_ward',   label: 'Arcane wards' },
-  { key: 'logistics',     label: 'Logistics — supply & siege endurance' },
-  { key: 'intelligence',  label: 'Intelligence — scouting & spies' },
+  { key: 'logistics',     label: 'Logistics — supply and siege endurance' },
+  { key: 'intelligence',  label: 'Intelligence — scouting and spies' },
 ]);
 export const DEFENSE_ROLE_KEYS = /*#__PURE__*/ Object.freeze(/*#__PURE__*/ DEFENSE_ROLES.map((d) => d.key));
 

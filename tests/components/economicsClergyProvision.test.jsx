@@ -64,7 +64,7 @@ describe('the clergy\'s provision reads the defence\'s tradition (item 5)', () =
     const divine = notesOf(town, 'divine');
     expect(divine, 'anchored: the record writes divine notes').toContain('Blessed stores; divine provision fills the gap');
     const t = tabText(town);
-    expect(t, 'the same cards print: the card whose note left').toContain('Divine & magical healing');
+    expect(t, 'the same cards print: the card whose note left').toContain('Divine and magical healing');
     for (const n of divine) expect(t, n).not.toContain(n); // anchored: the line above finds the note's own card in this text
   }, 60000);
 

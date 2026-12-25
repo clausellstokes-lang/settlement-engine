@@ -1052,7 +1052,7 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     };
     // RE-AIMED (rows 1316 to 1355): every value of the same query, against the words the page prints now.
     check('food', ['Food', 'Static campaign']); // 2026-12-25: each pressure by its own words, where the block stood whole before; and the preset that says what still changes
-    check('ruin', ['New & lost steadings', 'The Great Calamity', 'Relic ruin']);
+    check('ruin', ['New and lost steadings', 'The Great Calamity', 'Relic ruin']);
     check('seat', ['Secure office']);
     check('band', ['Abandoned site']);
     check('no preset', 1); // row 1321: the two dormant systems left the page; 2026-12-25: a line of chair-words says it once

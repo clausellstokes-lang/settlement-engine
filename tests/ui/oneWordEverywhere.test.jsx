@@ -79,7 +79,7 @@ describe('a house the siege has stopped: the mark, then the line of ordinary tim
     expect(journal).toContain(`Stopped by the siege. ${CALM}`);
   });
   test('the ordinary line is the one the place admits: no harbour where none stands', () => {
-    expect(record.institutions[1].descOrdinary).toBe('Levies charged on all trade in and out by road, collected by officials of crown or town.');
+    expect(record.institutions[1].descOrdinary).toBe('Levies charged on all trade in and out by road, collected by sworn officials.'); // 2026-12-25: not "of crown or town", as if nobody knew (a slip about the place)
   });
   test('a line the late table holds gives way too, and one a culture words its own way', () => {
     const city = { ...town, tier: 'metropolis', population: 40000, config: { culture: 'mesoamerican' }, institutions: [

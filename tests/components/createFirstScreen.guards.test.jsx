@@ -48,11 +48,9 @@ import FoundingWorlds from '../../src/components/generate/FoundingWorlds.jsx';
 import FoundingWorldsCards from '../../src/components/generate/FoundingWorldsCards.jsx';
 import { CARD } from '../../src/components/theme.js';
 import { resolveViewBackground, VIEW_GROUNDS } from '../../src/config/pageBackgrounds.js';
-import { SAMPLE_SETTLEMENTS, forkConfigFor } from '../../src/data/sampleSettlements.js';
-import { fixture } from '../../src/components/home/landingFixture.js';
-import { migrateSettlementConfig } from '../../src/lib/settlementConfigMigration.js';
-import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
-import { REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../src/lib/refusalReasons.js';
+import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
+import { SAMPLE_NAMES } from '../../src/data/samples/names.js';
+import { REFUSAL_REASONS, refusalOf } from '../../src/lib/refusalReasons.js';
 
 /** The mounts that draw the sample towns' cards and run their act. */
 // Each mount with the word its button prints: "Visit <name>" on both (RE-AIMED 2026-12-25,
@@ -140,52 +138,37 @@ describe('the census of the first screen\'s controls, by name', () => {
   });
 });
 
+// RE-AIMED 2026-12-25 (SAMPLE WORDS I): "Visit <name>" is a link to the sample's page in the Gallery, the same for everybody. OLD the press forged that sample
+// (its seed, its settings, a refusal and a throw that never navigated); NEW nothing is forged, so nothing can be refused or thrown.
 describe.each(CARD_MOUNTS)('the act of "<verb> <name>" on %s', (_label, Cards, VERB) => {
   for (const who of [VISITOR, MEMBER]) {
     for (const sample of SAMPLE_SETTLEMENTS) {
-      test(`${who.tier}: "${VERB} ${sample.name}" opens that sample's own settlement by its seed and settings, then navigates`, async () => {
+      test(`${who.tier}: "${VERB} ${sample.name}" opens that sample's own page, and asks nothing of the forge`, () => {
         S.state = state(who);
-        const onNavigate = vi.fn();
-        const { getByRole } = render(<Cards onNavigate={onNavigate} />);
-        fireEvent.click(getByRole('button', { name: `${VERB} ${sample.name}` }));
-        await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
-        expect(S.state.clearRefusal).toHaveBeenCalled();
-        // RE-AIMED (MEND 2 (A)): OLD the configuration was a patch of the stored form; NEW the forge's own argument.
+        window.scrollTo = () => {};
+        window.history.replaceState(null, '', '/create');
+        const { getByRole } = render(<Cards />);
+        const link = getByRole('link', { name: `${VERB} ${sample.name}` });
+        fireEvent.click(link);
+        expect(window.location.pathname).toBe(`/gallery/${SAMPLE_NAMES.find((s) => s.name === sample.name).slug}`);
+        expect(link.getAttribute('href')).toBe(window.location.pathname);
+        expect(S.state.generateSettlement).not.toHaveBeenCalled();
         expect(S.state.updateConfig).not.toHaveBeenCalled();
-        // RE-AIMED 2026-12-25 (the owner, 2026-12-25: a sample is visited, the same one for everybody): was a seed salted by who presses.
-        // Cnocby is the village of the home page: that page's seed, its recorded settings and its birth's own mode.
-        const home = sample.name === fixture.town.name;
-        const config = { ...(home ? fixture.forge.config : migrateSettlementConfig(forkConfigFor(sample))), _forkedFromSample: sample.id };
-        expect(S.state.generateSettlement).toHaveBeenCalledTimes(1);
-        expect(S.state.generateSettlement).toHaveBeenCalledWith(
-          home ? fixture.seed : sample.config.seed,
-          { intent: GENERATION_INTENT_SAMPLE_FORK, config, ...(home ? { forkPriorities: FORK_PRIORITIES_ROLLED } : {}), at: REFUSAL_SURFACES.FOUNDING_WORLDS },
-        );
-        expect(onNavigate).toHaveBeenCalledTimes(1);
       });
     }
   }
 
-  test('a refusal (no town made) never navigates', async () => {
-    S.state = state(VISITOR);
-    S.state.generateSettlement = vi.fn(() => Promise.resolve(null));
-    const onNavigate = vi.fn();
-    const { getByRole } = render(<Cards onNavigate={onNavigate} />);
-    fireEvent.click(getByRole('button', { name: `${VERB} ${SAMPLE_SETTLEMENTS[0].name}` }));
-    await waitFor(() => expect(S.state.generateSettlement).toHaveBeenCalledTimes(1));
-    await new Promise((r) => setTimeout(r, 0));
-    expect(onNavigate).not.toHaveBeenCalled();
-  });
-
-  test('a throw never navigates', async () => {
-    S.state = state(VISITOR);
-    S.state.generateSettlement = vi.fn(() => Promise.reject(new Error('engine')));
-    const onNavigate = vi.fn();
-    const { getByRole } = render(<Cards onNavigate={onNavigate} />);
-    fireEvent.click(getByRole('button', { name: `${VERB} ${SAMPLE_SETTLEMENTS[0].name}` }));
-    await waitFor(() => expect(S.state.generateSettlement).toHaveBeenCalledTimes(1));
-    await new Promise((r) => setTimeout(r, 0));
-    expect(onNavigate).not.toHaveBeenCalled();
+  test('a forge that refuses or throws is not met: the page opens all the same', () => {
+    for (const forge of [() => Promise.resolve(null), () => Promise.reject(new Error('engine'))]) {
+      S.state = state(VISITOR);
+      S.state.generateSettlement = vi.fn(forge);
+      window.history.replaceState(null, '', '/create');
+      const { getByRole, unmount } = render(<Cards />);
+      fireEvent.click(getByRole('link', { name: `${VERB} ${SAMPLE_SETTLEMENTS[0].name}` }));
+      expect(window.location.pathname).toBe('/gallery/cnocby');
+      expect(S.state.generateSettlement).not.toHaveBeenCalled();
+      unmount();
+    }
   });
 });
 
@@ -196,12 +179,14 @@ describe('the old component\'s markup (the landing\'s commons fallback) does not
     await expect(container.innerHTML).toMatchFileSnapshot('./__fixtures__/foundingWorlds.idle.html');
   });
 
-  test('with a refusal raised on this surface', async () => {
+  // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): the strip forges nothing, so a refusal of the forge is not drawn on it; was the markup with the notice in it.
+  test('with a refusal standing in the store: the strip is the same to the letter', async () => {
     S.state = state(VISITOR);
     S.state.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
-    const { container } = render(<FoundingWorlds onNavigate={() => {}} />);
-    expect(container.querySelector('[role="alert"]'), 'the refusal is drawn in this state').toBeTruthy();
-    await expect(container.innerHTML).toMatchFileSnapshot('./__fixtures__/foundingWorlds.refused.html');
+    const { container } = render(<FoundingWorlds />);
+    const html = container.innerHTML; // read once, before the page's ink is dealt
+    await expect(html).toMatchFileSnapshot('./__fixtures__/foundingWorlds.refused.html');
+    await expect(html).toMatchFileSnapshot('./__fixtures__/foundingWorlds.idle.html');
   });
 });
 
@@ -350,13 +335,14 @@ describe('the new cards stand on an opaque house surface, never bare on the pain
     return { visited, bare };
   }
 
-  test('with a refusal raised: the notice is drawn inside the strip, on the paper', () => {
+  // RE-AIMED 2026-12-25 (SAMPLE WORDS I8): the cards forge nothing, so no notice is drawn in them; was the notice on the paper.
+  test('with a refusal standing in the store: the cards draw no notice, and every word stands on the paper', () => {
     S.state = state(VISITOR);
     S.state.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
-    const { container } = render(<FoundingWorldsCards onNavigate={() => {}} />);
-    const alert = container.querySelector('[role="alert"]');
-    expect(alert, 'the refusal is drawn in this state').toBeTruthy();
-    const { bare } = bareTexts(container.firstElementChild);
+    const { container } = render(<FoundingWorldsCards />);
+    expect(container.querySelector('[role="alert"]')).toBeNull(); // anchored: the walk below visits the cards' words
+    const { visited, bare } = bareTexts(container.firstElementChild);
+    expect(visited.length).toBeGreaterThan(3);
     expect(bare, 'text stands bare on the painting').toEqual([]);
   });
 });

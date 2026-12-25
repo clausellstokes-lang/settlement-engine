@@ -115,7 +115,7 @@ describe('the scope is the ruled scope', () => {
     for (const [rel, byPhrase] of Object.entries(ALLOW)) {
       const { hits } = scanSource(rel, readFileSync(join(ROOT, rel), 'utf8'));
       for (const [id, keys] of Object.entries(byPhrase)) {
-        const allowed = new Set(hits.filter((h) => h.id === id && h.allowed).map((h) => h.key));
+        const allowed = new Set(hits.filter((h) => h.id === id && h.allowed).map((h) => h.key ?? `text:${h.text}`));
         expect([...keys].filter((k) => !allowed.has(k)), `${rel} :: ${id} dead allowances`).toEqual([]);
       }
     }

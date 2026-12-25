@@ -12,6 +12,9 @@
 
 /* The head's quoted character: a reading line, not a detail line. */
 .lk-history-page .lk-history-character { font-size: var(--lk-t3); }
+/* the first section: the age, its line, the room every section keeps under itself */
+.lk-history-page .lk-history-head { padding: 0.4rem 0 1rem; }
+.lk-history-page .lk-history-head > .lk-sechead { margin-bottom: 0.25rem; }
 
 /* The first entry under a section head carries no hairline (the head is the rule); an event still relevant today keeps
    the kit's rubric rule wherever it stands (the kit's own `.lk-entry--crisis`, which its first-child rule would lift). */

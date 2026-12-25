@@ -104,7 +104,7 @@ export function PreviewPanel({ preview, stale = false, queued = false }) {
 export function DeltaRow({ d }) {
   const mobile = useIsMobile();
   const arrow = d.change > 0 ? '↑' : '↓';
-  const sevColor = d.severity === 'major' ? '#8b1a1a' : d.severity === 'moderate' ? '#a0762a' : MUTED;
+  const sevColor = d.severity === 'major' ? '#8b2e2e' : d.severity === 'moderate' ? '#a0762a' : MUTED;
   return (
     <div style={{
       display: 'flex', alignItems: 'center', gap: 6,

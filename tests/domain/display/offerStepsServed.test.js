@@ -14,8 +14,9 @@ import { buildWorldExport } from '../../../src/lib/worldExport.js';
 import { pricedTown } from '../../helpers/pricedTown.js';
 import { forgedTown } from '../../helpers/forgedForPrices.js';
 
-const KEPT = { name: 'Spell scrolls', institution: 'Scroll scribe', step: 'half' };
-const GONE = { name: 'Spellcasting', institution: 'A house nobody lists', step: 'triple' };
+// RE-AIMED 2026-12-25: a step without its reason -> with it (`why`), by 39ca0f328 (the reason beside a price)
+const KEPT = { name: 'Spell scrolls', institution: 'Scroll scribe', step: 'half', why: 'much' };
+const GONE = { name: 'Spellcasting', institution: 'A house nobody lists', step: 'triple', why: 'short' };
 let town;
 beforeAll(async () => { town = pricedTown(await forgedTown(), { wares: { bread: 'double' }, services: [{ name: 'Fresh bread', step: 'double' }], offers: [KEPT, GONE] }); }, 60_000);
 
@@ -50,7 +51,7 @@ describe('the steps a reader is served', () => {
       const out = read(town);
       expect(out.config._fortuneLawVersion).toBe(3);
       expect(Object.values(out.availableServices).flat().find((r) => r.name === 'Fresh bread').price).toBe('double');
-      expect(out.economicState.priceSteps).toEqual([{ ware: 'bread', step: 'double' }]);
+      expect(out.economicState.priceSteps).toEqual([{ ware: 'bread', step: 'double', why: 'short' }]);
       expect(out.economicState.offerSteps).toEqual([KEPT]);
     });
   }

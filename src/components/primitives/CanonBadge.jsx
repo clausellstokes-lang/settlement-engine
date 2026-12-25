@@ -62,7 +62,7 @@ const VARIANTS = Object.freeze({
   // Any source × superseded
   '*/superseded': {
     glyph: '✕', label: 'superseded',
-    bg: 'rgba(139,26,26,0.08)', fg: '#8b1a1a', bdr: 'rgba(139,26,26,0.3)',
+    bg: 'rgba(139,46,46,0.08)', fg: '#8b2e2e', bdr: 'rgba(139,46,46,0.3)',
   },
 });
 

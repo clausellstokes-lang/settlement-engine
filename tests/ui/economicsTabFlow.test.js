@@ -419,8 +419,8 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     for (const fn of viewport.listeners) fn({ matches });
   };
 
-  // Eighty-four characters: the owner's screenshot was cut at eighty, and the line grew to 84 on 2026-12-25.
-  const LONG_DESC = 'Payments in kind or coin from tenant farmers, the main income of a place this small.';
+  // Longer than the eighty characters the owner's screenshot was cut at (the rents' own line is short since the slips list, 60: a line of the same table stands in).
+  const LONG_DESC = "Enchanting contracts, paid magical research, and licences for practitioners. Part of it goes into the public purse.";
   const WITH_INCOME = {
     ...SPEAKING,
     economicState: {
@@ -430,7 +430,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
   };
 
   test('the revenue description renders WHOLE, with no clamp, at desktop and at phone width', () => {
-    expect(LONG_DESC.length).toBe(84);
+    expect(LONG_DESC.length).toBe(115);
     for (const mobile of [false, true]) {
       useStore.setState({ campaigns: [] });
       atWidth(mobile);
@@ -1013,8 +1013,8 @@ describe('UX consolidation — the Economics page says each fact once', () => {
     const town = { ...SPEAKING, economicState: { ...SPEAKING.economicState, compound: { economyOutput: 55, raw: { economy: 55 } } } };
     const { container } = render(e(EconomicsTab, { settlement: town, saveId: null, publicDossier: true }));
     const text = container.textContent;
-    expect(text, 'the header says the output in words').toContain('It gets all that its work could yield.');
-    expect(text.split('It gets all that its work could yield.').length - 1, 'the words are printed once').toBe(1);
+    expect(text, 'the header says the output in words').toContain('The work done here earns all that it should.');
+    expect(text.split('The work done here earns all that it should.').length - 1, 'the words are printed once').toBe(1);
     expect(text, 'no grade out of 100').not.toContain('55/100'); // anchored: the words above, same render
     expect(text, 'the tile sub-line is gone').not.toContain('Output score'); // anchored: the words above, same render
     const exact = (word) => [...container.querySelectorAll('div,span,p')].filter((n) => n.children.length === 0 && n.textContent === word).length;

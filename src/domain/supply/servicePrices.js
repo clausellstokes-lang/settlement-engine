@@ -15,13 +15,14 @@
  */
 import { crisesActOn, crisisActOn } from '../../data/crisisServices.js';
 import { GOODS_NUMBERS as NUM, GOODS_TABLE, SERVICE_MIDDLES } from '../../data/goodsTable.js';
-import { GOOD_SHARE_ELSE, MEAL_OF_ONE, PRICED_AS, SERVICE_GOODS, SERVICE_NEEDS, SERVICE_NEEDS_STRUCK, SERVICE_SHARES } from '../../data/serviceInputs.js';
+import { GOOD_SHARE_ELSE, MEAL_OF_ONE, SERVICE_GOODS, SERVICE_NEEDS, SERVICE_NEEDS_STRUCK, SERVICE_SHARES } from '../../data/serviceInputs.js';
 import { housePaysFor, nobodyPaysFor, SERVICE_KINDS, serviceKindOf } from '../../data/serviceKinds.js';
 import { detPow } from '../../kernel/detPow.js';
 import { NO_PRICE } from '../display/priceWords.js';
-import { FUELS, WARE_OF_GOOD } from './goodsTownInputs.js';
+import { FUELS, serving, WARE_OF_GOOD } from './goodsTownInputs.js';
 import { stepOfPrice, whyOfWare } from './goodsAccount.js';
 import { pushesOf, reasonOf, toldOf } from './priceReasons.js';
+import { waresSold } from './waresSold.js';
 
 /** @typedef {import('./goodsAccount.js').GoodsAccount} GoodsAccount */
 
@@ -107,14 +108,14 @@ const cutOff = (plan) => plan.open <= 0 || plan.offRoad === true || plan.crises.
  * worst dear, and what nobody can work with is dear however few ask for it. Where only a poor road leads, or the sea in a siege, also of a good that
  * the price doesn't count, or nothing in it would say what is short. So little that an institution is stopped for want of it is nothing.
  * `why`: the root of what is short, or the ware itself where the mark of the institution names it.
- * @param {GoodsAccount} account @param {string[][]} lines @param {boolean} idle more hands than work @param {ReadonlyArray<string>} lacks the wares its institution lacks
+ * @param {GoodsAccount} account @param {ReadonlyArray<ReadonlyArray<string>>} lines @param {boolean} idle more hands than work @param {ReadonlyArray<string>} lacks the wares its institution lacks
  * @param {Record<string, number>} [parts] the goods the price counts
  */
 function partEquipped(account, lines, idle, lacks, parts = {}) {
   const { goods, plan } = account;
   let part = 1;
   /** @type {string | null} */ let ware = null;
-  for (const line of lines) {
+  for (const line of lines.map((any) => serving(plan, any))) {
     const shortest = line.reduce((best, w) => (hadOf(account, w) > hadOf(account, best) ? w : best));
     const had = hadOf(account, shortest);
     const none = had < NUM.gone && (goods[shortest].cut || cutOff(plan));
@@ -136,7 +137,7 @@ export function goesOnWithout(account, name, house, made, lacks = []) {
   const { kind, entry } = row;
   if (crisesActOn(account.plan.crises, name, house, account.plan.direction).stops) return false;
   const gone = (/** @type {string} */ w) => hadOf(account, w) < NUM.gone;
-  if ([...linesOf(name, kind, goodsInPrice(kind, entry)), ...linesCut(account, name, kind === 'goods' ? waresSold(entry) : [], lacks)].some((line) => line.every(gone))) return false;
+  if ([...linesOf(name, kind, goodsInPrice(kind, entry)), ...linesCut(account, name, kind === 'goods' ? waresSold(entry) : [], lacks)].some((line) => serving(account.plan, line).every(gone))) return false;
   return kind !== 'goods' || !waresSold(entry).some((w) => made.has(w) || gone(w));
 }
 
@@ -171,12 +172,6 @@ function crisisThatMoves({ crises, direction }, name, house, what, more) {
     if (more ? by > most : by < most) { most = by; moves = crisis; }
   }
   return moves;
-}
-
-/** The wares an entry that is itself a good is priced as. @param {import('../../data/serviceKinds.js').ServiceEntry} entry @returns {ReadonlyArray<string>} */
-function waresSold({ ware }) {
-  const own = ware ? WARE_OF_GOOD.get(ware) : undefined;
-  return (ware && PRICED_AS[ware]) || (own ? [own] : []);
 }
 
 /**

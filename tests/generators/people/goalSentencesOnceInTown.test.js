@@ -29,6 +29,7 @@ import { GOAL_FAMILY_LINES, GOAL_RESERVE_LINES, PERSONALITY_CLUSTERS, PERSONALIT
 import { dealGoals } from '../../../src/generators/people/goals.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
 import { wordingOf } from '../../helpers/goalWording.mjs';
+import { wantOnPrices } from '../../../src/domain/display/wantOnPrices.js';
 
 /** Every receipt list the deal and the post-pass returned, in call order (reset per town). */
 const log = vi.hoisted(() => /** @type {{ lists: any[][] }} */ ({ lists: [] }));
@@ -55,6 +56,15 @@ const markOf = (r, v, goal) => (/^\w+:\w+$/.test(goal?.intent?.[v]?.kind ?? '') 
 /** (u)'s rule: the goals with no mark that are not the line their card drew. @param {ReadonlyArray<Held>} held @returns {string[]} */
 const unmarkedMovers = (held) => held.filter((h) => !h.mark && h.wording !== h.drawn)
   .map((h) => `${h.seed} ${h.id}.${h.v}: drew "${h.drawn}", prints "${h.wording}", and its receipt marks neither a repeat nor a refusal`);
+/** RE-AIMED 2026-12-25: a want to buy "while the price is still fair" -> said over where the settlement's own prices have the good dear (2162e3583d): it is read as
+ * the line the card drew, only where the record's prices make that very sentence of it. @param {string} goal @param {any} town @returns {string} */
+const beforeItsPrice = (goal, town) => {
+  const fair = goal.replace(/, before it costs even more\.$/, ', while the price is still fair.')
+    // the two more that slips-economy says over (2026-12-25): a good that is not to be had, and good times where trade is slow
+    .replace(/^Find someone who will bring (.+) here, and buy it in bulk\.$/, 'Buy $1 at the market in bulk this season, while the price is still fair.')
+    .replace(/^Keep (.+) going until trade picks up, and put something by\.$/, 'Make the most of the good times at $1, and put something by.');
+  return fair !== goal && wantOnPrices(fair, town) === goal ? fair : goal;
+};
 /** A line's text (a bare string, or a declared `{ line }`). @param {any} l @returns {string} */
 const textOf = (l) => (typeof l === 'string' ? l : l.line);
 /** Every PERSONALITY reserve line. */
@@ -79,7 +89,7 @@ function measure(size, law1) {
     // (u) each goal as printed beside what its card drew; the want's `{self}` is read as the deal holds it ("themselves")
     for (const c of town.npcs || []) for (const v of /** @type {const} */ (['short', 'long'])) {
       const r = receipts.get(String(c.id));
-      if (c.goal?.[v]) held.push({ seed, id: String(c.id), v, wording: wordingOf(String(c.goal[v]).replace(/\b(?:him|her)self\b/g, 'themselves')), drawn: r?.[v]?.drawn ?? null, mark: markOf(r, v, c.goal) });
+      if (c.goal?.[v]) held.push({ seed, id: String(c.id), v, wording: wordingOf(beforeItsPrice(String(c.goal[v]), town).replace(/\b(?:him|her)self\b/g, 'themselves')), drawn: r?.[v]?.drawn ?? null, mark: markOf(r, v, c.goal) });
     }
     // (t) no pass-one wording is a PERSONALITY reserve line
     for (const r of receipts.values()) for (const v of ['short', 'long']) if (PERSONALITY_RESERVE.has(r?.[v]?.drawn)) drawnReserve.push(`${seed} ${r.id}.${v}: ${r[v].drawn}`);

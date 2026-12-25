@@ -1,6 +1,6 @@
 /**
  * safetyShown.test.js — PAGE-1's SAFETY unit (F3a; BUILD.md §SAFETY, the chair's ruling of 11:24 widening it to both
- * directions). The Overview's Safety label and Foundations' Law & order are two honest measures that stay as computed
+ * directions). The Overview's Safety label and Foundations' Law and order are two honest measures that stay as computed
  * (`generators/safetyProfile.js`, `causalState.js :: deriveLawOrder`). Where they stand two or more steps apart, or the
  * record holds what the Safety label could not see (the ruling seat in criminal hands; a live crime wave), the OWNER'S
  * page carries one plain line beside the label (`domain/display/safetyShown.js`). Every other audience reads the born
