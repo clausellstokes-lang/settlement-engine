@@ -29,6 +29,9 @@ function Eyebrow({ children, color }) {
   );
 }
 
+// The space under a block that may run on is the block's own (padding): the print moves a whole block to the next page where it fits
+// and its margin does not, and leaves the page above half empty.
+
 /** The people two by two, for the page's two columns. @template T @param {ReadonlyArray<T>} rows @returns {T[][]} */
 const pairsOf = (rows) => rows.flatMap((_, i) => (i % 2 ? [] : [rows.slice(i, i + 2)]));
 
@@ -54,7 +57,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
       ) : null}
 
       {urgent ? (
-        <View style={{ marginBottom: space.sm }}>
+        <View style={{ paddingBottom: space.sm }}>
           <Eyebrow color={palette.bad}>{urgent.head}</Eyebrow>
           {urgent.tensions.map((t) => (
             // a tension and its sides are never cut; many of them may run on to the next page
@@ -68,7 +71,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
       ) : null}
 
       {sheet.people.length > 0 ? (
-        <View style={{ marginBottom: space.sm }}>
+        <View style={{ paddingBottom: space.sm }}>
           <Eyebrow color={palette.cool}>{TONIGHT_COPY.people}</Eyebrow>
           {pairsOf(sheet.people).map((pair) => (
             // two people to a row, read across; a row is never cut, so no person is
@@ -76,9 +79,9 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
               {pair.map((p, i) => (
                 <View key={p.name} style={{ width: '50%', paddingRight: i === 0 ? 8 : 0, paddingLeft: i === 0 ? 0 : 8 }}>
                   <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10.5'] }}>{p.name}</Text>
-                  <Text style={{ ...type.italic, color: palette.muted, fontSize: pt['8.5'] }}>
+                  {personTagOf(p) ? <Text style={{ ...type.italic, color: palette.muted, fontSize: pt['8.5'] }}>
                     {personTagOf(p)}
-                  </Text>
+                  </Text> : null}
                   {reasonLineOf(p) ? <Text style={small}>{reasonLineOf(p)}</Text> : null}
                   {p.line ? (
                     <Text style={small}>
@@ -110,7 +113,7 @@ export function TonightAtTheTable({ settlement, chapter = null, narrativeMode, v
       ) : null}
 
       {sheet.hooks.length > 0 ? (
-        <View style={{ marginBottom: space.sm }}>
+        <View style={{ paddingBottom: space.sm }}>
           {/* THE OWNER'S VETO 3 (2026-11-09, "No." to the connective lines): the pointer into Plot Hooks is struck;
               each hook prints its own text here, the prior state. */}
           {hookGroupsOf(sheet.hooks).map((g, i) => (

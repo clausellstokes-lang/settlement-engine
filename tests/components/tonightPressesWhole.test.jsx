@@ -88,6 +88,14 @@ describe('Tonight says what the Overview says', () => {
     }
   });
 
+  test('one of no office and no house prints a name with no empty brackets under it', () => {
+    const { s } = ROWS[3];
+    const bare = { ...s, npcs: [{ id: 'n1', name: 'Four Wind', personality: { dominant: 'Brave' } }], relationships: [], history: { currentTensions: [] }, stress: null, pressureSentence: 'Four Wind has asked for a favour' };
+    const page = journalOf(buildViewModel({ settlement: bare }));
+    expect(page).toContain('**Four Wind**: Brave.');
+    expect(pdfOf(bare, buildViewModel({ settlement: bare }), 'owner')).toContain('Four Wind');
+  });
+
   test('T5: every variant that carries the page is the owner\'s own; a players\' variant would be given a reader\'s page', () => {
     const carrying = Object.entries(PDF_VARIANTS).filter(([, v]) => v.chapters.tonightAtTheTable);
     expect(carrying.length).toBeGreaterThan(0);
