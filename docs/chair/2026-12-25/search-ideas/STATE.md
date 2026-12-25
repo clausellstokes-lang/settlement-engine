@@ -125,6 +125,7 @@ Red at the start commit too, by the same names AND the same messages (run there 
   heldKeyWriterCensus, noGreenWords, proseCorpusBytes, proseNumerics, proseWiringCensus, samenessHideable
 - tests/build: the engine files (the committed engine bundle is older than src), generationWorkerLazy (the worker is byte for byte the start
   commit's), landingChronicleTagCategory, landingFixtureFreshness
+At the last commit all 25 browser cases of the three specs below pass, and 74 of the 78 files of tests/build that do not name the engine.
 The whole suite was not run, by the order; more than 400 files were, by name.
 
 ## TESTS SET TO THE NEW TRUTH (the reason stands in each)
