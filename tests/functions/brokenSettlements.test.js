@@ -66,9 +66,9 @@ describe('the settlements that broke', () => {
     expect(calls['in event'][1]).toEqual(['generation_failed', 'generation_completed']);
   });
 
-  test('how many broke in the last hour: a settlement once, one without a seed by itself, one that only disagrees not at all', async () => {
+  test('how many broke in the last hour: a settlement once, one without a seed by itself', async () => {
     const { client } = clientOf({ client_error_events: { data: [
-      row(5, { seed: 'a-0001' }), row(6, { seed: 'a-0001' }), row(7, { seed: null }), row(8, { seed: null }), row(9, { kind: 'dossier.forge.doubt' }), row(61, { seed: 'b-0001' }),
+      row(5, { seed: 'a-0001' }), row(6, { seed: 'a-0001' }), row(7, { seed: null }), row(8, { seed: null }), row(61, { seed: 'b-0001' }),
     ] } });
     expect((await readBrokenSettlements(client, NOW)).lastHour).toBe(3);
   });

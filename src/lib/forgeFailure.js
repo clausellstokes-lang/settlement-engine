@@ -81,9 +81,9 @@ export function tellUnsoundRecord(settlement, seed) {
   try {
     const missing = missingParts(settlement);
     if (missing.length) { reportError(new Error('missing'), { kind: 'dossier.forge.record', seed, codes: missing }); return; }
+    // A judgement alone (two lines of it disagree; 5 of 254 births on 2026-12-25) leaves the record sound by its own word: `generation_completed` says it,
+    // and no report does, for it would push the settlements that broke out of the list the staff page shows.
     const { check_status: status, check_found: found = [] } = checkSaid(settlement);
-    // A check that found something makes the record unsound. A judgement alone (two lines of it disagree; 5 of 254 births on 2026-12-25) leaves it
-    // sound by its own word: told by a kind of its own, which the staff page's line that warns does not count.
-    if (status === 'needs_review' || found.length) reportError(new Error('found'), { kind: status === 'needs_review' ? 'dossier.forge.check' : 'dossier.forge.doubt', seed, codes: [`${status}`, ...found] });
+    if (status === 'needs_review') reportError(new Error('found'), { kind: 'dossier.forge.check', seed, codes: [status, ...found] });
   } catch { /* the settlement stands, told or not */ }
 }

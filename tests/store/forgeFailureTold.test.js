@@ -128,7 +128,9 @@ describe('one report for one failure, with the seed of this forge', () => {
     expect(two.reports[1].message).toMatch(/needs_review \| npc_identity/);
     const doubted = { ...born.generationCoherenceReceipt, judgments: [{ id: 'record_coherence_battery', status: 'needs_review', findings: [{ detail: SENTENCE }] }] };
     H.run = async () => ({ result: { settlement: { ...born, generationCoherenceReceipt: doubted }, resolvedConfig: {}, pipelineHistory: [] } });
-    expect((await forge()).reports.slice(2).map((r) => r.kind)).toEqual(['dossier.forge.doubt']);
+    // a judgement alone leaves the record sound by its own word: the event says it, and no report goes
+    expect((await forge()).reports).toHaveLength(2);
+    expect(H.events.findLast(([event]) => event === 'generation_completed')[1]).toMatchObject({ check_status: 'coherent', check_found: ['record_coherence_battery'] });
     const [, said] = H.events.find(([event]) => event === 'generation_completed');
     expect(said).toMatchObject({ check_status: 'needs_review', check_found: ['npc_identity'], check_repairs: expect.any(Number) });
     for (const text of [JSON.stringify(said), ...sent.wire]) for (const word of ['Marlow', 'miller']) expect(text).not.toContain(word);
@@ -164,7 +166,7 @@ describe('the numbers of a real forge', () => {
   test('its services are counted, a rolled priority is no profile, and only a draft forged anew is forged again', async () => {
     const completed = () => H.events.filter(([event]) => event === 'generation_completed').map(([, props]) => props);
     const first = await forge({ randomSliderMode: true });
-    expect(first.reports.filter((r) => r.kind !== 'dossier.forge.doubt')).toEqual([]);
+    expect(first.reports).toEqual([]);
     const services = Object.values(first.store.getState().settlement.availableServices).flat().length;
     expect(services).toBeGreaterThan(5);
     expect(completed()[0]).toMatchObject({ service_count: services, is_regeneration: false, check_status: 'coherent' });

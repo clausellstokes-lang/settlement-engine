@@ -269,7 +269,8 @@ export function useGalleryPageState(routeSlug = null) {
         setDossier(null);
         routeOwnerToLibrary(next);
       } else {
-        const { beside, ...page } = next;
+        const { beside, ...rest } = next;
+        const page = beside ? rest : next; // the players' page has nothing beside it: its own copy stands, which a re-read is held against
         setDossier(page);
         // what stands beside the settlement comes when it comes; a like or a reaction pressed meanwhile is newer than the answer on its way
         for (const fact of beside || []) {

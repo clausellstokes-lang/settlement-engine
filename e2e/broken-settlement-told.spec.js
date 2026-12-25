@@ -66,7 +66,7 @@ test('a page of a settlement breaks: which page, which settlement; the visitor r
   const { reports } = await ready(page);
   await page.route(/\/new\/tabs\/DefenseTab/, (route) => route.fulfill({ contentType: 'text/javascript', body: `export default function DefenseTab() { throw new TypeError('${NAME} has no walls'); }` }));
   const { id, seed, name } = await saved(page);
-  reports.length = 0; // about two births in a hundred are told of by the forge's own check (dossier.forge.doubt): the count begins after the birth
+  expect(reports).toEqual([]);
   await page.goto(`/settlements/${encodeURIComponent(id)}`);
   await expect(panel(page)).toBeVisible({ timeout: 30_000 });
   await openTab(page, 'Systems', 'defense');
@@ -101,7 +101,7 @@ test('an edit breaks on the server: told, and the page is free again with its li
   test.setTimeout(180_000);
   const { reports, engine } = await ready(page);
   const { id, seed, name } = await saved(page);
-  reports.length = 0; // about two births in a hundred are told of by the forge's own check (dossier.forge.doubt): the count begins after the birth
+  expect(reports).toEqual([]);
   await page.goto(`/settlements/${encodeURIComponent(id)}`);
   await expect(panel(page)).toBeVisible({ timeout: 30_000 });
   await openTab(page, 'Summary', 'overview');
@@ -122,7 +122,7 @@ test('a saved settlement that cannot be read is missing from the Library: told h
   test.setTimeout(180_000);
   const { reports } = await ready(page);
   const { seed, name } = await saved(page);
-  reports.length = 0; // about two births in a hundred are told of by the forge's own check (dossier.forge.doubt): the count begins after the birth
+  expect(reports).toEqual([]);
   await page.evaluate(() => {
     const rows = JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]');
     rows[0].versionHistory = 'broken';

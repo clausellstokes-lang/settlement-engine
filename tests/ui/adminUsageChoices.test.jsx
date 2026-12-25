@@ -202,7 +202,9 @@ describe('"Balance"', () => {
     await open('Balance');
     expect(screen.getAllByText('Nothing recorded in this time.')).toHaveLength(1);
     cleanup();
-    invoke.mockImplementation(async (_fn, { body }) => ({ data: body.report === 'balance' ? { error: 'Admin action failed' } : { rows: [] }, error: null }));
+    // the line that warns stands above every tab now, so its own read is answered here as the function answers it
+    invoke.mockImplementation(async (_fn, { body }) => ({ data: body.report === 'balance' ? { error: 'Admin action failed' }
+      : { rows: [], alert: { over_threshold: false, distinct_signatures: 0, total_events: 0, threshold: 10 }, brokenLastHour: 0 }, error: null }));
     await open('Balance');
     expect(screen.getAllByRole('alert').map((e) => e.textContent)).toEqual(['This report did not load. Press “Reload”.']);
   });

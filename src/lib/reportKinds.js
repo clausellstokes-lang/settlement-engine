@@ -23,7 +23,6 @@ export const REPORT_KINDS = Object.freeze({
   'dossier.forge.no_answer': 'Forging: the server never answered',
   'dossier.forge.record': 'Forged without one of its parts',
   'dossier.forge.check': 'Forged, but it does not hold together',
-  'dossier.forge.doubt': 'Forged, and two of its lines disagree',
 
   'dossier.edit.change': 'A change was not worked',
   'dossier.edit.save': 'Saving changes',

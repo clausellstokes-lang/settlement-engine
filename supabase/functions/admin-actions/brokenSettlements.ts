@@ -35,12 +35,12 @@ function settingsOf(event: Row | undefined): Row | null {
 }
 
 /** Whether this report's forge told of itself by this event: one that failed, or one that was forged and is not whole. */
-const FORGED = new Set(['dossier.forge.record', 'dossier.forge.check', 'dossier.forge.doubt']);
+const FORGED = new Set(['dossier.forge.record', 'dossier.forge.check']);
 const eventOf = (kind: string) => (FORGED.has(kind) ? 'generation_completed' : 'generation_failed');
 
 /**
  * The reports, newest first, and how many settlements broke in the last hour: a settlement known by its seed counts once, a report without one by
- * itself, and one whose lines disagree ('dossier.forge.doubt') is listed and not counted, for it opened whole.
+ * itself.
  */
 export async function readBrokenSettlements(client: Client, now = Date.now()): Promise<{ broken: Row[]; lastHour: number }> {
   const { data, error } = await client.from('client_error_events')
@@ -68,6 +68,6 @@ export async function readBrokenSettlements(client: Client, now = Date.now()): P
     page: row.page ?? null, address: row.url ?? null, browser: row.browser ?? null,
     settings: forged.includes(row) ? settingsOf(nearest(row)) : null,
   }));
-  const recent = rows.filter((row) => row.kind !== 'dossier.forge.doubt' && now - at(row) <= HOUR);
+  const recent = rows.filter((row) => now - at(row) <= HOUR);
   return { broken, lastHour: new Set(recent.map((row) => row.seed ?? `row ${row.id}`)).size };
 }
