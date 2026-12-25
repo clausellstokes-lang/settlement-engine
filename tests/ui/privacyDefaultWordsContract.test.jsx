@@ -13,6 +13,7 @@ import { describe, test, expect, afterEach, beforeEach } from 'vitest';
 import { render, cleanup, screen } from '@testing-library/react';
 import PrivacySettings from '../../src/components/PrivacySettings.jsx';
 import { consentShown, setConsentAccount } from '../../src/lib/consent.js';
+import { isOn } from '../helpers/onOff.js';
 
 afterEach(() => { cleanup(); setConsentAccount(null); });
 beforeEach(() => { localStorage.clear(); setConsentAccount(() => 'user-1'); });
@@ -21,9 +22,9 @@ describe('the Data section states each default as the switch holds it (P9)', () 
   test.each([['essential', 'Product analytics'], ['research', 'Forge research'], ['market', 'Market research']])('%s is on when untouched, and its row says so', (key, name) => {
     expect(consentShown()[key]).toBe(true);
     render(<PrivacySettings bare />);
-    const press = screen.getByRole('switch', { name });
-    expect(press.getAttribute('aria-checked')).toBe('true');
-    expect(press.parentElement.textContent).toMatch(/It is on until you turn it off\.$/);
+    expect(isOn(name)).toBe(true);
+    const words = screen.getByRole('group', { name }).previousElementSibling;
+    expect(words.textContent).toMatch(/It is on until you turn it off\.$/);
   });
 
   test('no row says off, and the lead keeps its one promise', () => {

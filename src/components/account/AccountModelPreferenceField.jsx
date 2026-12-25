@@ -6,7 +6,7 @@
  * (AccountPage.jsx :: handleSaveProfilePreferences, passed down as Profile receives it), so either button saves the same payload.
  * Each choice names what a narration costs on it, read from the price list, never typed here (NEW WORDS 13, row 955).
  * Presentational: no state, no store, no call of its own. Drawn as an underline field (the fields ruling: no box, one rule
- * beneath, no ground); its button the ordinary sepia action. A failed save prints the handler's own message beneath it.
+ * beneath, no ground); its button gold, the part's one main act. A failed save prints the handler's own message beneath it.
  */
 import { AI_MODEL_OPTIONS, getAiCostForModel } from '../../config/pricing.js';
 import Button from '../primitives/Button.jsx';
@@ -40,7 +40,7 @@ export default function AccountModelPreferenceField({
           {profileError}
         </div>
       )}
-      <Button variant="secondary" size="md" onClick={handleSaveProfilePreferences} busy={profileSaving} style={{ alignSelf: 'flex-start' }}>
+      <Button variant="primary" size="md" onClick={handleSaveProfilePreferences} busy={profileSaving} style={{ alignSelf: 'flex-start' }}>
         {profileSaving ? 'Saving…' : profileSaved ? 'Saved' : 'Save'}
       </Button>
     </div>

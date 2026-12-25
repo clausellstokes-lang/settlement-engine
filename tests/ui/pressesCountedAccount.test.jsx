@@ -128,9 +128,9 @@ describe('security', () => {
 
 describe('what a person prefers, and the end of an account', () => {
   test('a kind of email turned off, on again, and not turned', async () => {
-    await mount(<AccountEmailPreferencesSection />); const box = () => screen.getByRole('checkbox', { name: 'Referral rewards' });
-    await press(box()); await press(box()); counted('account.email_off', 'account.email_on');
-    h.used.mockClear(); h.pref.mockImplementation(no); await press(box()); counted('account.failed');
+    await mount(<AccountEmailPreferencesSection />); const word = (which) => screen.getByRole('button', { name: `Referral rewards: ${which}` });
+    await press(word('off')); await press(word('on')); counted('account.email_off', 'account.email_on');
+    h.used.mockClear(); h.pref.mockImplementation(no); await press(word('off')); counted('account.failed');
   });
   test('the side of the bookmarks', async () => {
     await mount(<AccountBookmarksSideSection />); await press(screen.getByRole('radio', { name: 'Right side' })); counted('account.bookmarks_side');

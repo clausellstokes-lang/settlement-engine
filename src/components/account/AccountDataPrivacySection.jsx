@@ -34,7 +34,7 @@ import { captureSavedSettlementsHydration } from '../../store/savedSettlementsHy
 import {
   INK, BODY, SP, FS, swatch,
 } from '../theme.js';
-import { GHOST_LINE } from './accountTheme.js';
+import { BLOT_CLEAR } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 import AccountDeleteAccount from './AccountDeleteAccount.jsx';
 import AccountShareTakeDown from './AccountShareTakeDown.jsx';
@@ -171,17 +171,17 @@ export default function AccountDataPrivacySection({
                 {confirmWipe === 'campaigns' && (wipeOne ? ' The settlements in it stay in your Library.' : ' The settlements in them stay in your Library.')}
                 {confirmWipe === 'campaigns' && mapsOrEvents && (wipeOne ? ' Its map and events are deleted with it.' : ' Their maps and events are deleted with them.')}
               </div>
-              <div style={{ display: 'flex', gap: SP.sm }}>
+              <div style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
                 <Button variant="danger" size="md" busy={wipeBusy} disabled={confirmWipe === 'settlements' && boughtPdf === undefined} onClick={runWipe}>{wipeOne ? 'Delete' : 'Delete all'}</Button>
-                <Button variant="ghost" size="md" disabled={wipeBusy} onClick={() => { setConfirmWipe(null); setWipeError(null); }}>Cancel</Button>
+                <Button variant="secondary" size="md" disabled={wipeBusy} onClick={() => { setConfirmWipe(null); setWipeError(null); }}>Cancel</Button>
               </div>
             </div>
           ) : (
-            <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', ...GHOST_LINE.md }}>
-              <Button variant="ghost" size="md" disabled={settlementCount === 0} onClick={() => { setBoughtPdf(undefined); setConfirmWipe('settlements'); }}>
+            <div style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
+              <Button variant="danger" size="md" disabled={settlementCount === 0} onClick={() => { setBoughtPdf(undefined); setConfirmWipe('settlements'); }}>
                 Delete all settlements ({settlementCount})
               </Button>
-              <Button variant="ghost" size="md" disabled={campaignCount === 0} onClick={() => setConfirmWipe('campaigns')}>
+              <Button variant="danger" size="md" disabled={campaignCount === 0} onClick={() => setConfirmWipe('campaigns')}>
                 Delete all campaigns ({campaignCount})
               </Button>
             </div>

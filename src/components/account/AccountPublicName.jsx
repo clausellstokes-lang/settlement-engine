@@ -11,7 +11,7 @@ import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import { changePublicName, readOwnPublicName } from '../../lib/publicName.js';
 import { INK, SP, FS, serif_, swatch } from '../theme.js';
-import { LINE_FIELD, PART_NAME } from './accountTheme.js';
+import { BLOT_CLEAR, LINE_FIELD, PART_NAME } from './accountTheme.js';
 
 export default function AccountPublicName() {
   const userId = useStore((s) => s.auth?.user?.id || null);
@@ -46,7 +46,7 @@ export default function AccountPublicName() {
   return (
     <div style={{ display: 'grid', gap: SP.xs, marginTop: SP.xs }}>
       <span style={PART_NAME}>{t('account.publicName')}</span>
-      <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
+      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: BLOT_CLEAR }}>
         {editing ? (
           <>
             <input
@@ -57,19 +57,21 @@ export default function AccountPublicName() {
               onChange={(e) => setTyped(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && save()}
               style={{
-                ...LINE_FIELD, flex: '1 1 0', width: 0, minWidth: 0,
+                ...LINE_FIELD, flex: '1 1 10rem', width: 0, minWidth: 0,
                 fontSize: FS.lg, fontFamily: serif_, fontWeight: 600,
               }}
               // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline name editor when it opens, as the display name's does
               autoFocus
             />
-            <Button variant="ghost" size="md" aria-label={t('account.publicNameSave')} onClick={save} disabled={saving}>Save</Button>
-            <Button variant="ghost" size="md" aria-label={t('account.publicNameCancel')} onClick={() => { form.current += 1; setEditing(false); setError(null); }}>Cancel</Button>
+            <span style={{ display: 'inline-flex', gap: BLOT_CLEAR }}>
+              <Button variant="primary" size="md" aria-label={t('account.publicNameSave')} onClick={save} disabled={saving}>Save</Button>
+              <Button variant="secondary" size="md" aria-label={t('account.publicNameCancel')} onClick={() => { form.current += 1; setEditing(false); setError(null); }}>Cancel</Button>
+            </span>
           </>
         ) : (
           <>
             <span style={{ fontSize: FS.xl, fontWeight: 700, color: INK, fontFamily: serif_, overflowWrap: 'anywhere' }}>{name}</span>
-            <Button variant="ghost" size="sm" aria-label={t('account.publicNameChange')} onClick={() => { setTyped(name); setError(null); setEditing(true); }}>Change</Button>
+            <Button variant="secondary" size="sm" aria-label={t('account.publicNameChange')} onClick={() => { setTyped(name); setError(null); setEditing(true); }}>Change</Button>
           </>
         )}
       </div>

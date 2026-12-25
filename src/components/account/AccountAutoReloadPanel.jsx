@@ -12,6 +12,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Section from './AccountSection.jsx';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
+import { SettingRow } from './OnOff.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
 import { INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
@@ -47,7 +48,7 @@ export default function AccountAutoReloadPanel({ auth }) {
   // THE LAUNCH GATE (lib/launchGate.js), ONE-WAY: enabling auto-reload authorises future
   // card charges, so it stays locked with the pill until launch; but turning an existing
   // auto-reload OFF is never a purchase, so an account whose stored setting is on can
-  // still untick it and save that (and only that) while purchases are closed.
+  // still turn it off and save that (and only that) while purchases are closed.
   const purchasesAreOpen = purchasesOpen();
   const [storedEnabled, setStoredEnabled] = useState(false);
   const [form, setForm] = useState(null);        // null = loading
@@ -134,20 +135,15 @@ export default function AccountAutoReloadPanel({ auth }) {
             subscription nothing is reloaded.
           </p>
 
-          <Row
-            label={<>Reload credits automatically{!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}</>}
-            htmlFor="ar-enabled"
-          >
-            <input
-              id="ar-enabled"
-              type="checkbox"
-              aria-label="Reload credits automatically"
-              checked={form.enabled}
+          <div style={{ borderBottom: `1px solid ${BORDER}` }}>
+            <SettingRow
+              title="Reload credits automatically"
+              name={<>Reload credits automatically{!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}</>}
+              on={form.enabled}
               disabled={!purchasesAreOpen && !form.enabled && !storedEnabled}
-              onChange={(e) => patch('enabled', e.target.checked)}
-              style={{ width: 18, height: 18 }}
+              onChange={(next) => patch('enabled', next)}
             />
-          </Row>
+          </div>
           <Row label="When balance falls below (credits)" htmlFor="ar-threshold">
             <input id="ar-threshold" type="number" inputMode="numeric" aria-label="When balance falls below (credits)"
               min={AUTO_RELOAD_LIMITS.threshold.min} max={AUTO_RELOAD_LIMITS.threshold.max}
@@ -186,7 +182,7 @@ export default function AccountAutoReloadPanel({ auth }) {
           )}
 
           <div style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, marginTop: SP.md }}>
-            <Button variant="primary" size="sm" onClick={handleSave} disabled={saveLocked || saving}
+            <Button variant="primary" size="md" onClick={handleSave} disabled={saveLocked || saving}
               style={saveLocked ? { flexWrap: 'wrap' } : undefined}>
               {saving ? 'Saving…' : 'Save auto-reload'}
               {saveLocked && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}

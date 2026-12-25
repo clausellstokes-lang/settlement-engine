@@ -29,6 +29,7 @@ Three switches on your Account page, under “Data and privacy”, control these
 “Product analytics” is on until you turn it off. It records the usage events above.
 “Forge research” is on until you turn it off. It records the structure of settlements you forge, each with its seed, to help us improve the simulator. These records are kept under the same ID as the events, and never hold your own names, prose or secrets.
 “Market research” is on until you turn it off. Combined, anonymous statistics on which kinds of settlement people make, and which settings they choose, may be shared with the worldbuilding market or licensed to it. They never hold your names, prose, seeds or campaign content, or anything tied to you.
+On an account older than version 3 of this policy, both kinds of research are off until you turn them on.
 If your browser sends a Do Not Track signal, we honour it in full: no usage events and no research, whatever the switches say.
 Your choices are remembered. When you are signed in, your account keeps them too, so that an opt-out follows you to your other devices.
 Your account also keeps each change you make to these switches, as your consent history: which switch, its old and new setting, and the time. It is a lasting record, kept with your account, so that what you chose can be shown and checked without relying on analytics.

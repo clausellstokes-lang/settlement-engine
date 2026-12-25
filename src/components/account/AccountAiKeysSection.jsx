@@ -15,8 +15,9 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useAccountSurveyorGate } from './useAccountSurveyorGate.js';
 import { INK, BODY, MUTED, GOLD, RED, AMBER, CARD_ALT, SP, R, FS, sans, swatch } from '../theme.js';
-import { BLOT_CLEAR, GHOST_LINE, LINE_FIELD } from './accountTheme.js';
+import { BLOT_CLEAR, LINE_FIELD } from './accountTheme.js';
 import Button from '../primitives/Button.jsx';
+import { SettingRow } from './OnOff.jsx';
 import {
   keyPrefixHint, getByokStatus, setByokKey, clearByokKey, verifyByokKey, probeByokKey,
   probeTierLabel, probeTierSentence, getSurveyorSettings, setSurveyorSettings,
@@ -251,9 +252,9 @@ export default function AccountAiKeysSection() {
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm + 1}px 0` }}>
             <span style={{ padding: `2px ${SP.sm}px`, borderRadius: R.pill || R.md, fontSize: FS['14'], fontWeight: 700, color: hm.color, background: hm.bg, border: `1px solid ${health === 'healthy' ? 'transparent' : hm.color}` }}>{hm.label}</span>
             <span style={{ fontSize: FS['14'], color: MUTED }}>Last verified: {fmtDate(statusRow?.last_verified_at)}</span>
-            <div style={{ marginLeft: 'auto', display: 'flex', gap: SP.sm }}>
-              <Button variant="ghost" size="sm" disabled={busy === 'verify'} onClick={handleVerify}>{busy === 'verify' ? 'Verifying…' : 'Verify'}</Button>
-              <Button variant="ghost" size="sm" disabled={busy === 'remove'} onClick={handleRemove} style={{ color: RED }}>Remove</Button>
+            <div style={{ marginLeft: 'auto', display: 'flex', gap: BLOT_CLEAR }}>
+              <Button variant="secondary" size="sm" disabled={busy === 'verify'} onClick={handleVerify}>{busy === 'verify' ? 'Verifying…' : 'Verify'}</Button>
+              <Button variant="danger" size="sm" disabled={busy === 'remove'} onClick={handleRemove}>Remove</Button>
             </div>
             {verify && !verify.ok && verify.message && (
               <div style={{ flexBasis: '100%', fontSize: FS['14'], color: BODY }}>{refusalClassSentence(verify.refusalClass) || verify.message}</div>
@@ -270,7 +271,7 @@ export default function AccountAiKeysSection() {
                 <span style={{ padding: `2px ${SP.sm}px`, fontSize: FS['14'], fontWeight: 700, color: GOLD, border: `1px solid ${GOLD}` }}>{tierLabel}</span>
               )}
               <div style={{ marginLeft: 'auto' }}>
-                <Button variant="ghost" size="sm" disabled={busy === 'probe' || health !== 'healthy'} onClick={handleProbe}>
+                <Button variant="secondary" size="sm" disabled={busy === 'probe' || health !== 'healthy'} onClick={handleProbe}>
                   {busy === 'probe' ? 'Checking…' : (tierLabel ? 'Check again' : 'Run the check')}
                 </Button>
               </div>
@@ -340,13 +341,8 @@ export default function AccountAiKeysSection() {
               {busy === 'caps' ? 'Saving…' : 'Save caps'}
             </Button>
             {capsSaved && <span role="status" style={{ fontSize: FS['14'], color: BODY }}>Saved.</span>}
-            <label htmlFor="ai-pause-toggle" style={{ display: 'inline-flex', alignItems: 'center', gap: SP.sm, cursor: 'pointer' }}>
-              <input id="ai-pause-toggle" aria-label="Pause the Surveyor" type="checkbox" checked={paused} disabled={read !== 'read' || busy === 'pause'} onChange={(e) => handleTogglePause(e.target.checked)} style={{ accentColor: GOLD, width: 18, height: 18 }} />
-              <span style={{ fontSize: FS['14'], color: paused ? RED : BODY, fontWeight: paused ? 700 : 400 }}>
-                {paused ? 'The Surveyor is paused' : 'Pause the Surveyor'}
-              </span>
-            </label>
           </div>
+          <SettingRow title="Pause the Surveyor" name={<>{paused ? 'The Surveyor is paused' : 'Pause the Surveyor'}</>} on={paused} disabled={read !== 'read' || busy === 'pause'} onChange={handleTogglePause} />
           {/* THE FLOORS (FIXES 1, row i-6): the quiet ink to the house's #6B5340, ink only. */}
           <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
             Over a cap or paused, what you ask the Surveyor is refused before it runs, and nothing is charged. A
@@ -356,7 +352,7 @@ export default function AccountAiKeysSection() {
 
         {/* ── Usage meter (lazy) ──────────────────────────────────────────────── */}
         <div>
-          <Button variant="ghost" size="sm" style={GHOST_LINE.sm} onClick={() => setShowUsage((v) => !v)}>
+          <Button variant="secondary" size="md" onClick={() => setShowUsage((v) => !v)}>
             {showUsage ? 'Hide usage' : 'Show usage'}
           </Button>
           {showUsage && (

@@ -12,30 +12,15 @@
  * Styling uses this tree's theme vocabulary — no new raw colors.
  */
 import { useEffect, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
-import { GOLD, INK, BODY, MUTED, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, SP, FS, swatch } from '../theme.js';
 import { BLOT_CLEAR } from './accountTheme.js';
 import { EMAIL_CATEGORIES, getMyEmailPreferences, setMyEmailPreference } from '../../lib/emailPreferences.js';
 import { authSessionIdentity, captureAuthSessionFence, isAuthSessionFenceCurrent } from '../../lib/authSessionFence.js';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
+import { SettingRow } from './OnOff.jsx';
 import Section from './AccountSection.jsx';
-
-function Toggle({ checked, onChange, label }) {
-  const id = `email-pref-${String(label).replace(/\s+/g, '-').toLowerCase()}`;
-  return (
-    <label htmlFor={id} style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer' }}>
-      <input
-        id={id}
-        type="checkbox"
-        aria-label={label}
-        checked={checked}
-        onChange={e => onChange(e.target.checked)}
-        style={{ accentColor: GOLD, width: 18, height: 18, cursor: 'pointer' }}
-      />
-    </label>
-  );
-}
 
 export default function AccountEmailPreferencesSection() {
   const auth = useStore(state => state.auth);
@@ -169,19 +154,8 @@ export default function AccountEmailPreferencesSection() {
         ) : visiblePrefs ? (
           <div className="acct-list">
             {EMAIL_CATEGORIES.map(cat => (
-              <div key={cat.id} className="acct-list__row" style={{
-                display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: SP.md,
-              }}>
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: FS['14'], fontWeight: 600, color: INK }}>{cat.label}</div>
-                  <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>{cat.description}</div>
-                </div>
-                <Toggle
-                  checked={visiblePrefs[cat.id] !== false}
-                  onChange={(next) => handleToggle(cat.id, next)}
-                  label={cat.label}
-                />
-              </div>
+              <SettingRow key={cat.id} className="acct-list__row" title={cat.label} desc={cat.description}
+                on={visiblePrefs[cat.id] !== false} onChange={(next) => handleToggle(cat.id, next)} />
             ))}
           </div>
         ) : null}

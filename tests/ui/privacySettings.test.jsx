@@ -18,10 +18,11 @@
  * toggle they just set. The reconcile direction is pinned in tests/lib/consentSync.test.js.
  */
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { act, render, cleanup, screen, fireEvent, waitFor } from '@testing-library/react';
+import { act, render, cleanup, screen, waitFor } from '@testing-library/react';
 import PrivacySettings from '../../src/components/PrivacySettings.jsx';
 import { consentShown, holdOff, setConsentAccount } from '../../src/lib/consent.js';
 import { pushTelemetryConsent } from '../../src/lib/consentSync.js';
+import { drawn, flip, isOn } from '../helpers/onOff.js';
 
 // Consent changes are SERVICE compliance records, never product analytics. Keep
 // a mock here as a guard: no toggle may call the analytics lane.
@@ -50,6 +51,7 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 
+const SWITCHES = ['Product analytics', 'Forge research', 'Market research'];
 function setDNT(on) {
   try { Object.defineProperty(navigator, 'doNotTrack', { value: on ? '1' : null, configurable: true }); } catch { /* ignore */ }
 }
@@ -95,13 +97,13 @@ describe('PrivacySettings — the silent research disclosure', () => {
     setDNT(true);
     render(<PrivacySettings />);
     for (const line of lines) expect(screen.getByText(line)).toBeTruthy();
-    expect(screen.getAllByRole('switch').map((s) => s.getAttribute('aria-checked'))).toEqual(['false', 'false', 'false']);
+    expect(SWITCHES.map((title) => String(isOn(title)))).toEqual(['false', 'false', 'false']);
   });
 
   test('an account of before 267 is shown off, also when its row arrives after the page has opened', () => {
     render(<PrivacySettings />);
     act(() => holdOff('user-1', ['research', 'market']));
-    expect(screen.getAllByRole('switch').map((s) => s.getAttribute('aria-checked'))).toEqual(['true', 'false', 'false']);
+    expect(SWITCHES.map((title) => String(isOn(title)))).toEqual(['true', 'false', 'false']);
     // Nor does a switch that is off say that it is on.
     expect(screen.getAllByText(/It is on until you turn it off\.$/)).toHaveLength(1);
   });
@@ -111,7 +113,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
     pushTelemetryConsent.mockImplementation(async (_next, _owner, keys) => { asked.push([...keys.keys()]); return { ok: asked.length !== 1 }; });
     render(<PrivacySettings />);
     const press = async (name, times) => {
-      await act(async () => { fireEvent.click(screen.getByRole('switch', { name })); });
+      await act(async () => { flip(name); });
       await waitFor(() => expect(asked).toHaveLength(times));
     };
     await press('Market research', 1); // not taken: it is sent again with the next
@@ -123,7 +125,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
   // RE-POINTED for consent model v4 (the owner's word of 2026-12-25): v3 asserted 'false' for research here.
   test('all three switches default ON absent DNT and any stored choice', () => {
     render(<PrivacySettings />);
-    expect(screen.getAllByRole('switch').map((s) => s.getAttribute('aria-checked'))).toEqual(['true', 'true', 'true']);
+    expect(SWITCHES.map((title) => String(isOn(title)))).toEqual(['true', 'true', 'true']);
   });
 
   test('does not render a floating first-run research notice', () => {
@@ -141,7 +143,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
     let moved = [];
     pushTelemetryConsent.mockImplementation(async (_next, _owner, keys) => { moved = [...keys.keys()]; return { ok: true }; });
     render(<PrivacySettings />);
-    fireEvent.click(screen.getByRole('switch', { name: /Forge research/i }));
+    flip('Forge research');
 
     // Local first: the choice is in force whatever the network does.
     // RE-POINTED (v4): the toggle starts ON, so the first click is an opt-out.
@@ -160,20 +162,19 @@ describe('PrivacySettings — the silent research disclosure', () => {
   test('a failed mirror tells the user and never reverts the toggle', async () => {
     pushTelemetryConsent.mockResolvedValue({ ok: false, reason: 'rls denied' });
     render(<PrivacySettings />);
-    fireEvent.click(screen.getByRole('switch', { name: /Forge research/i }));
+    flip('Forge research');
 
     const notice = await screen.findByRole('status');
     expect(notice.textContent).toMatch(/your account was not reached/i);
     // The toggle stays where the user put it, and so does the stored record.
     // RE-POINTED (v4): the first click is an opt-out, so "where the user put it" is OFF.
-    expect(screen.getByRole('switch', { name: /Forge research/i })
-      .getAttribute('aria-checked')).toBe('false');
+    expect(isOn('Forge research')).toBe(false);
     expect(consentShown().research).toBe(false);
   });
 
   test('no failure notice is rendered while the mirror is succeeding', async () => {
     render(<PrivacySettings />);
-    fireEvent.click(screen.getByRole('switch', { name: /^Market research$/i }));
+    flip('Market research');
     await waitFor(() => expect(pushTelemetryConsent).toHaveBeenCalledTimes(1));
     expect(screen.queryByRole('status')).toBeNull();
   });
@@ -181,18 +182,17 @@ describe('PrivacySettings — the silent research disclosure', () => {
   test('serializes rapid changes so an older grant cannot arrive after a newer opt-out', async () => {
     let releaseFirst;
     render(<PrivacySettings />);
-    const research = screen.getByRole('switch', { name: /Forge research/i });
 
     // RE-POINTED (v4): the toggle starts ON, so it is turned off once first (and that push let through) to keep
     // the property under test: the older GRANT must not land after the newer OPT-OUT.
     pushTelemetryConsent.mockReset().mockResolvedValueOnce({ ok: true })
       .mockImplementationOnce(() => new Promise(resolve => { releaseFirst = resolve; }))
       .mockResolvedValueOnce({ ok: true });
-    fireEvent.click(research); // on -> off
+    flip('Forge research'); // on -> off
     await waitFor(() => expect(pushTelemetryConsent).toHaveBeenCalledTimes(1));
     pushTelemetryConsent.mockClear();
-    fireEvent.click(research); // off -> on  (the older grant)
-    fireEvent.click(research); // on  -> off (the newer opt-out)
+    flip('Forge research'); // off -> on  (the older grant)
+    flip('Forge research'); // on  -> off (the newer opt-out)
     await waitFor(() => expect(pushTelemetryConsent).toHaveBeenCalledTimes(1));
     expect(pushTelemetryConsent.mock.calls[0][0].research).toBe(true);
 
@@ -205,7 +205,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
     let release;
     pushTelemetryConsent.mockImplementationOnce(() => new Promise(resolve => { release = resolve; }));
     const view = render(<PrivacySettings />);
-    fireEvent.click(screen.getByRole('switch', { name: /Forge research/i }));
+    flip('Forge research');
     await waitFor(() => expect(pushTelemetryConsent).toHaveBeenCalledTimes(1));
 
     storeState.auth = {
@@ -224,6 +224,6 @@ describe('PrivacySettings — the silent research disclosure', () => {
     expect(screen.queryByRole('heading', { name: /Privacy/i })).toBeNull();
     expect(screen.getByText(/Privacy and analytics/i)).toBeTruthy();
     // The toggle rows still render regardless of chrome.
-    expect(screen.getByRole('switch', { name: /Forge research/i })).toBeTruthy();
+    expect(drawn('Forge research')).toBe(true);
   });
 });

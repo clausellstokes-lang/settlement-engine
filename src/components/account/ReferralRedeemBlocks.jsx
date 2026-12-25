@@ -94,7 +94,6 @@ export function ReferralCard({ auth }) {
               size="md"
                   onClick={copyId}
               aria-label={t('account.referralCopy')}
-              style={{ minHeight: 44 }}
             >
               {copied ? t('account.referralCopied') : t('account.referralCopy')}
             </Button>
@@ -197,7 +196,6 @@ export function RedeemBlock({ onNavigatePricing }) {
             size="md"
             disabled={checking || !code.trim()}
             busy={checking}
-            style={{ minHeight: 44 }}
           >
             {checking ? t('account.redeemChecking') : t('account.redeemApply')}
           </Button>
@@ -219,7 +217,7 @@ export function RedeemBlock({ onNavigatePricing }) {
             size="md"
             onClick={onNavigatePricing}
             disabled={!purchasesAreOpen}
-            style={{ alignSelf: 'flex-start', minHeight: 44, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}
+            style={{ alignSelf: 'flex-start', ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}
           >
             {t('account.redeemChoosePurchase')}
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}

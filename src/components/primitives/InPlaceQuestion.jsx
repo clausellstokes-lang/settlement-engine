@@ -18,7 +18,7 @@ import '../../styles/inPlaceQuestion.css';
  * Pinned in tests/ui/questionsInPlace.test.jsx.
  *
  * @param {{ title: any, body?: any, cancelLabel?: string, confirmLabel?: string, tone?: string, confirmDisabled?: boolean,
- *   onCancel?: () => void, onConfirm?: () => void, restoreId?: string, tall?: boolean }} props `tall`: both answers a finger's height at every width (MESSAGES 2)
+ *   onCancel?: () => void, onConfirm?: () => void, restoreId?: string }} props
  */
 // A QUESTION PUT AWAY UNANSWERED HANDS ON WHAT HELD THE MARK (POP-UPS 3, unit (a)): when another question takes its place (a
 // second Back while the first stands), the answer it took the mark from has left the page, so the new question would remember
@@ -29,7 +29,7 @@ let handedOn = null;
 
 export default function InPlaceQuestion({
   title, body = null, cancelLabel = 'Cancel', confirmLabel = 'Confirm', tone = 'danger', confirmDisabled = false,
-  onCancel, onConfirm, restoreId, tall = false,
+  onCancel, onConfirm, restoreId,
 }) {
   const id = useId();
   const firstRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
@@ -70,7 +70,6 @@ export default function InPlaceQuestion({
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const height = tall ? { minHeight: 44 } : undefined;
   const keep = () => { answered.current = 'keep'; onCancel?.(); };
   const go = () => { answered.current = 'go'; onConfirm?.(); };
   return (
@@ -80,8 +79,8 @@ export default function InPlaceQuestion({
       <h2 id={`${id}-q`} className="lk-question__title">{title}</h2>
       {body && <p className="lk-question__body">{body}</p>}
       <div className="lk-question__answers">
-        <Button ref={firstRef} variant="secondary" onClick={keep} style={height}>{cancelLabel}</Button>
-        <Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={go} disabled={confirmDisabled} style={height}>{confirmLabel}</Button>
+        <Button ref={firstRef} variant="secondary" onClick={keep}>{cancelLabel}</Button>
+        <Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={go} disabled={confirmDisabled}>{confirmLabel}</Button>
       </div>
     </div>
   );

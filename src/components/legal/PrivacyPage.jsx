@@ -135,6 +135,9 @@ export default function PrivacyPage() {
           '“Market research” is on until you turn it off. Combined, anonymous statistics on which kinds of settlement people make, and which settings they choose, may be shared with the worldbuilding market or licensed to it. They never hold your names, prose, seeds or campaign content, or anything tied to you.',
         ]} />
         <LegalP>
+          On an account older than version 3 of this policy, both kinds of research are off until you turn them on.
+        </LegalP>
+        <LegalP>
           If your browser sends a Do Not Track signal, we honour it in full: no usage events and no research,
           whatever the switches say.
         </LegalP>

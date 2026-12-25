@@ -65,13 +65,15 @@ their switches: without one neither runs.
    **k-anonymous, id-free** aggregates of which systems and settlement shapes players
    build, **which may be shared or licensed to the worldbuilding market** (developer /
    worldbuilder insights). **This is a distinct external-sharing purpose, ON by default
-   with an account (opt-out)** by the owner's word of 2026-12-25; an account opened before
-   migration 267 was told it was off, and keeps it off until its holder turns it on. **Only theme, category, and count
+   with an account (opt-out)** by the owner's word of 2026-12-25. **Only theme, category, and count
    aggregates ever leave; your verbatim creations are your intellectual property and
    never do.** Aggregates publish externally only where the population clears the
    k-anonymity floor. Do Not Track is a hard override.
 4. **AI-prose research (`ai_prose`) — reserved.** Off today, collects nothing, and is
    shown nowhere.
+
+On an account older than version 3 of this policy, both kinds of research are off until
+you turn them on.
 
 **Do Not Track** is honored as a full opt-out of all telemetry (including the essential
 tier), regardless of these toggles. Every research snapshot is stamped with the version

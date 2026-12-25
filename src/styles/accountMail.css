@@ -73,6 +73,8 @@
 .sg.acct .mail-blocks li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); max-width: 28rem; min-height: 44px; border-top: 1px solid var(--oc-ink-hairline); }
 
 @media (max-width: 600px) {
+  /* a field is a finger's height on a phone, as the shared button is by itself */
+  .sg.acct .mail input:not([type='checkbox']), .sg.acct .mail select { min-height: 44px; }
   .sg.acct .mail-row__words { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
   .sg.acct .mail-row__time { display: none; }
   .sg.acct .mail-row__what { grid-column: 1 / -1; grid-row: 2; }

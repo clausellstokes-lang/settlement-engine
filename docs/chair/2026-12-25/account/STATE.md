@@ -8,9 +8,12 @@ Three wishes of the owner for the account page: A the three switches on by defau
 - A. The three switches are on for an account that has not chosen; research and market never run without an account, in the browser and on the server; migration 267 (written, applied nowhere); the words of the two rows, the Privacy policy (version 3), the sign-up form.
 - B. "Import data" and "Export data" are gone from the Account page; the same file is gone from the Library's Select bar ("Export settlements (JSON)") and from the campaign folder ("Add settlements from an export file"). Every PDF, the campaign PDF, the Foundry module, the map picture and the frozen settlement's "Export PDF" stand. "Import notes" in the campaign folder stands: it is another feature, and only its last press led to the file. 25 files of src that nothing else used are gone. Database functions stand untouched.
 
+- D (the second order). No press of the Account page has a look of its own. Gold is the one main act of a part, brown every other act, red what deletes, from its first press; plain words stay for the left column, a line of a list, the way back and Support's questions. Every setting that was a switch or a small square box is the site's two words "On" and "Off" (components/account/OnOff.jsx, with the Choice that stood in mail/MailParts.jsx). tests/lint/accountButtons.walker.test.js holds the rule, tests/ui/accountOnOff.test.jsx the two words.
+- D also: the two sentences of an account being made stand on the "Sign in" side too, under Discord, Google and the email link (point a), and the Privacy policy says that on an account older than version 3 both kinds of research are off (point b).
+
 ## NEXT
 
-- Nothing in this lane. The three points under "Not cured" wait for the owner's word. Migration 267, the two edge functions (ingest-events, send-email) and the site go out by the owner's hand; no order among them is needed. No pull request was opened, by the order.
+- The AI model preference hidden until purchases open; then the last gates.
 
 ## RED, AND WHY
 
@@ -52,6 +55,16 @@ Three wishes of the owner for the account page: A the three switches on by defau
 - Library, "Select" at 1440: "Add to campaign", "Delete", "Done"; no gap where the export stood. At 390 the Library has no "Select", as before.
 - Pricing: the table has "Dossier PDF" alone under "Exports". The changed answer (14) was opened and read under "Questions". The two plan lists (15) are not drawn on this page today; they were read in the source, not seen.
 
+## WHAT WAS SEEN, THE SECOND ORDER (1440x900 and 390x844, each part, its forms and questions open)
+
+- Profile, Data and privacy (a sharing being ended, the account's deletion asked), Messages (list, conversation, its deletion asked), Preferences, Security (the password's form), Subscription, Support (list, new ticket, a ticket). The backend was answered from memory. Nothing is wider than the window.
+- Seen and cured: in the open form of a name "Cancel" ran out of the page on a phone (the two presses now go to the next line together); two red presses of one shared map touched; "Change" stood on the name; "On" stood on the words above it on a phone.
+- Not seen in a browser, only in tests: "AI provider and keys", a founder's two settings, auto-reload, the bookmarks' side at its other choice.
+- The sign-in side with its new sentences, with and without the check of a person asking: 1440x900 no scroll (87 to 813); 390x844 no scroll (43 to 801), 71 px of it only while the check asks; 320x568 scrolls inside the form as before. Every press is reached at all three.
+
+NOT NAMED BY THE LIST AND LEFT: the picture's cropper (gallery/ImageCropper.jsx, shared with the Gallery) has "Cancel" in plain words and its main act brown; the side of the bookmarks is two round marks; "Forward" and "Report" under a message are the site's plain lines; the ticks that choose rows of the message list stay, as the Library's do.
+ALSO CHANGED, BY THE RULE AND NOT BY NAME: "Change", "Save" and "Cancel" of the display name; auto-reload's and the founder's box; "Save auto-reload" and "Show earlier purchases" are md. "Save" under the AI model is gold.
+
 ## THE BREAKER, AND WHAT CAME OF IT
 
 A fresh agent that had seen none of the reasoning. Cured:
@@ -65,11 +78,7 @@ A fresh agent that had seen none of the reasoning. Cured:
 7. A row that arrived after another account had signed in changed that one's switches. It is thrown away now.
 8. Dead words in four documents, and one dead entry in src/lib/customContent.js.
 
-Not cured, for the owner's word:
-
-- a. An account made with Discord, Google or an email link is made on the "Sign in" side of the form, which shows neither the new sentence nor the Terms sentence (the second was so before). The order names the sign-up form, so nothing was added there. Suggestion: the same two sentences under those presses.
-- b. The Privacy policy says "on until you turn it off" to everyone. For an account of before 267 the two researches are off. Suggested sentence, not placed: "If you opened your account before that change, both stay off until you turn them on." (the draft in docs/legal tells it already).
-- c. The record of choices is one per browser, as it was, and its key was to stay. So a second person's new account in a browser where the first turned a switch off starts with it off. It errs to less being sent.
+The three points left to the owner were answered by the chair on the same day: a. the sentences stand on the sign-in side too; b. the policy says it for older accounts; c. the record of choices stays one per browser, so a second person's new account there starts with what the first turned off.
 
 ## TESTS THAT WENT WITH THE FEATURE (B)
 
@@ -114,11 +123,17 @@ The marks are plain here; the pages have curly quotes.
 16. The mail when a plan has ended: old "export them:". New "export each as a PDF:".
 17. Gone with their parts, with nothing in their place: every line and press of "Import data" and "Export data", "Export settlements (JSON)" in the Library, "Add settlements from an export file" in the campaign folder, and eight error lines of the import.
 
+The second order:
+
+18. "Sign in" side of the form, new under Discord, Google and the email link: "By creating an account you agree to the Terms and the Privacy policy. Usage and research data are recorded until you turn them off in your account." (the sign-up form's own words).
+19. Privacy policy, new, right under the three switches: "On an account older than version 3 of this policy, both kinds of research are off until you turn them on."
+20. Each setting of the Account page: its switch or box is now "On" and "Off".
+21. The founder's line in the Hall: old "... while 'Show your public name as a founder' is ticked." New "... is on."
+
 The drafts in docs/legal (PRIVACY_POLICY_DRAFT, TERMS_OF_USE_DRAFT, LEGAL_CONSULT_PACKET) say the same; the questions to counsel stand.
 
 ## FOR THE OWNER AND THE CHAIR TO KNOW
 
 - Forge research and market research stay shut in the browser until the build flag VITE_RESEARCH_LANES_OPEN is true. That was so before and is not changed: until then neither sends anything, whatever the switch says.
 - A copy of the data within a month is now a promise that Support keeps by hand. No staff tool makes that copy.
-- An account of before 267 has the two researches off by its row, while the policy says "on until you turn it off". Its switches show off, which is the truth for it.
 - The row "Email and password" has no mark: it is no company's.

@@ -141,7 +141,7 @@ export const ROWS = [
   ['BY-MESSAGE', 'L11', 'src/lib/tableClerkOffered.js', 'export const TABLE_CLERK_OFFERED = true;', 'export const TABLE_CLERK_OFFERED = false;'],
   // RULED-8 (group 1): Profile, the founder's bio, Security, the recovery questions.
   ['RULED-8', 'PS5', 'src/copy/en.js', "civilityName:        'That name can’t be used here. Think this is wrong? Feedback & support.'", "'That name cannot be used. If this is wrong, write to Support.'"],
-  ['RULED-8', 'FB2', 'src/components/account/FounderChairBio.jsx', 'Leave it empty and the chair speaks for itself.', 'It appears on your chair&rsquo;s plate while “Show your public name as a founder” is ticked.\n'],
+  ['RULED-8', 'FB2', 'src/components/account/FounderChairBio.jsx', 'Leave it empty and the chair speaks for itself.', 'It appears on your chair&rsquo;s plate while “Show your public name as a founder” is on.\n'], // the setting is "On" and "Off" since 2026-12-25
   ['RULED-8', 'FB3', 'src/components/account/FounderChairBio.jsx', 'A little more, please', 'return `Write at least ${HALL_BIO_MIN} characters.`;'],
   ['RULED-8', 'FB3', 'src/components/account/FounderChairBio.jsx', 'A plate is not a blog', 'return `Keep this under ${HALL_BIO_MAX} characters.`;'],
   ['RULED-8', 'FB4', 'src/components/account/FounderChairBio.jsx', 'That wording can’t be used here. Think this is wrong?', "'That wording cannot be used. If this is wrong, write to Support.'"],

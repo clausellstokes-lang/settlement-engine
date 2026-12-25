@@ -173,6 +173,17 @@ describe('AuthPanel: create account', () => {
     expect(screen.getByRole('button', CREATE).compareDocumentPosition(terms) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
+  // The chair's word of 2026-12-25: Discord, Google and the email link make an account too.
+  it.each([['with the two companies', true], ['with the email link alone', false]])('the sign-in side says the same two sentences under the presses that can make an account, %s', async (_which, companies) => {
+    setFlagOverride('googleOauth', companies);
+    setFlagOverride('discordOauth', companies);
+    await renderPanel();
+    const terms = screen.getByRole('link', { name: 'Terms' });
+    expect(terms.parentElement.textContent).toBe('By creating an account you agree to the Terms and the Privacy policy. Usage and research data are recorded until you turn them off in your account.');
+    const presses = [...(companies ? [/Discord/, /Google/] : []), /sign-in link/i].map((name) => screen.getByRole('button', { name }));
+    for (const press of presses) expect(press.compareDocumentPosition(terms) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('once it is made, the closing line names the address and the hour', async () => {
     storeState.authSignUp.mockResolvedValueOnce({ needsVerification: true });
     await renderCreate(WHOLE);

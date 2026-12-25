@@ -24,6 +24,7 @@ import { securityQuestionText } from '../../data/securityQuestions.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import { INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
+import { BLOT_CLEAR } from './accountTheme.js';
 import Section from './AccountSection.jsx';
 import SecurityQuestionsFields from '../auth/SecurityQuestionsFields.jsx';
 
@@ -177,11 +178,11 @@ export default function AccountRecoveryQuestionsSection() {
               q1={q1} a1={a1} q2={q2} a2={a2}
               setQ1={chooseQ1} setA1={setA1} setQ2={setQ2} setA2={setA2}
             />
-            <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
               <Button variant="primary" size="md" busy={busy} disabled={!complete} onClick={handleSave}>
                 {busy ? t('auth.security.account.saving') : t('auth.security.account.save')}
               </Button>
-              <Button variant="ghost" size="md" disabled={busy} onClick={handleCancel}>
+              <Button variant="secondary" size="md" disabled={busy} onClick={handleCancel}>
                 {t('auth.security.account.cancel')}
               </Button>
             </div>

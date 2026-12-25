@@ -32,9 +32,9 @@ import { consentShown, heldOff, setConsent, onConsentChange, dntEnabled } from '
 import { pushTelemetryConsent } from '../lib/consentSync.js';
 import { authSessionIdentity, captureAuthSessionFence, isAuthSessionFenceCurrent } from '../lib/authSessionFence.js';
 import { useStore } from '../store/index.js';
-import { GOLD, INK, BODY, MUTED, BORDER, CARD, sans, serif_, FS, SP } from './theme.js';
-import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize, PHONE_PROSE_FLOOR, PRESSED_FLOOR } from '../design/proseScale.js';
+import { SettingRow } from './account/OnOff.jsx';
+import { INK, BODY, MUTED, BORDER, CARD, sans, serif_, FS, SP } from './theme.js';
+import { PHONE_PROSE_FLOOR, PRESSED_FLOOR } from '../design/proseScale.js';
 
 // THE NOTES STAND AT THE WORDS' FLOOR FOR BODY TEXT, 14 PX, AT THE DESK AS ON A PHONE (CURES LOOK 3; the chair's ruling of
 // 04:10 UTC on 2026-12-16): size only, every word, control and behaviour unchanged.
@@ -43,45 +43,9 @@ const NOTE_SIZE = PHONE_PROSE_FLOOR;
 // 2026-12-16), so no title stands smaller than its note: size only, weight and ink kept.
 const TITLE_SIZE = PRESSED_FLOOR;
 
-function Toggle({ on, disabled, onClick, label }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={on}
-      aria-label={label}
-      disabled={disabled}
-      onClick={onClick}
-      style={{
-        flexShrink: 0, width: 42, height: 24, position: 'relative',
-        border: `1px solid ${on ? GOLD : BORDER}`, background: on ? GOLD : '#e8dcc8',
-        cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.5 : 1, transition: 'background 120ms',
-      }}
-    >
-      <span style={{
-        position: 'absolute', top: 2, left: on ? 20 : 2, width: 18, height: 18,
-        background: CARD, transition: 'left 120ms',
-      }} />
-    </button>
-  );
-}
-
-// Rows group by vertical padding alone — the per-row borderBottom drew a false
-// floor on every row (including the last), the same anti-pattern the sibling
-// AccountPreferencesSection's PrefRow already removed. Matching it keeps the two
-// on-page toggle lists consistent (P5).
-function Row({ id, title, desc, on, disabled, note, onToggle }) {
-  const mobile = useIsMobile();
-  return (
-    <div style={{ display: 'flex', gap: SP.md, alignItems: 'flex-start', padding: `${SP.md}px 0` }}>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: TITLE_SIZE, fontWeight: 700, color: INK }}>{title}</div>
-        <div style={{ fontSize: NOTE_SIZE, color: BODY, marginTop: 2, lineHeight: 1.45 }}>{desc}</div>
-        {note && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginTop: 2, fontStyle: 'italic' }}>{note}</div>}
-      </div>
-      <Toggle on={on} disabled={disabled} onClick={() => onToggle(id, !on)} label={title} />
-    </div>
-  );
+/** One of the three: the Account's own line of a setting, "On" and "Off" (account/OnOff.jsx). */
+function Row({ id, title, desc, on, disabled, onToggle }) {
+  return <SettingRow title={title} desc={desc} on={on} disabled={disabled} onChange={(next) => onToggle(id, next)} />;
 }
 
 /**

@@ -250,11 +250,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
           {pwDone && <div style={{ marginTop: SP.sm }}><OkBanner>Password changed.</OkBanner></div>}
           {resetError && <div style={{ marginTop: SP.sm }}><ErrorBanner>{resetError}</ErrorBanner></div>}
           {!pwOpen ? (
-            <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', marginTop: SP.sm }}>
+            <div style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap', marginTop: SP.sm }}>
               <Button variant="secondary" size="md" onClick={() => { setPwOpen(true); setPwDone(false); setPwError(null); }}>
                 Change password
               </Button>
-              <Button variant="ghost" size="md" busy={resetBusy} onClick={handleResetEmail}>
+              <Button variant="secondary" size="md" busy={resetBusy} onClick={handleResetEmail}>
                 {resetSent ? 'Reset link sent' : 'Email me a reset link'}
               </Button>
             </div>
@@ -265,11 +265,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 help="If you have never set a password, “Email me a reset link” sets one." />
               <PasswordField label="New password" value={newPw} onChange={setNewPw} autoComplete="new-password" help={t('auth.passwordHelp')} />
               <PasswordField label="Confirm new password" value={confirmPw} onChange={setConfirmPw} autoComplete="new-password" />
-              <div style={{ display: 'flex', gap: SP.sm }}>
+              <div style={{ display: 'flex', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
                 <Button variant="primary" size="md" busy={pwBusy} onClick={handleChangePassword}>
                   Save password
                 </Button>
-                <Button variant="ghost" size="md" disabled={pwBusy} onClick={() => { setPwOpen(false); setPwError(null); setCurrentPw(''); setNewPw(''); setConfirmPw(''); }}>
+                <Button variant="secondary" size="md" disabled={pwBusy} onClick={() => { setPwOpen(false); setPwError(null); setCurrentPw(''); setNewPw(''); setConfirmPw(''); }}>
                   Cancel
                 </Button>
               </div>
@@ -312,7 +312,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                           Linked
                         </span>
                         <Button
-                          variant="ghost" size="md" busy={busy}
+                          variant="secondary" size="md" busy={busy}
                           disabled={onlyOneIdentity}
                           onClick={() => handleUnlink(linked)}
                         >

@@ -7,15 +7,16 @@
  *
  * DORMANT-SAFE: if the column/RPC is absent (migration undeployed), the toggle
  * hides itself rather than spewing errors — feature-detected on the profile read.
- * A CHANGE THAT IS NOT SAVED IS SAID (NEW WORDS 13, row 921): the box keeps the choice that stands, and a line says that the
+ * A CHANGE THAT IS NOT SAVED IS SAID (NEW WORDS 13, row 921): the two words keep the choice that stands, and a line says that the
  * new one was not kept. Self-contained (reads the store's isFounder selector + calls
  * supabase directly), so it drops into AccountProfileSection without prop glue and
  * rides the lazy AccountPage chunk.
  */
-import { useCallback, useEffect, useId, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
-import { MUTED, SECOND, SP, FS, swatch } from '../theme.js';
+import { SP, FS, swatch } from '../theme.js';
+import { SettingRow } from './OnOff.jsx';
 
 export default function FounderCreditToggle() {
   const isFounder = useStore((s) => s.isFounder?.() ?? false);
@@ -23,7 +24,6 @@ export default function FounderCreditToggle() {
   const [available, setAvailable] = useState(true); // false ⇒ column/RPC undeployed
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
-  const cbId = useId();
 
   useEffect(() => {
     if (!isFounder) return undefined;
@@ -62,21 +62,13 @@ export default function FounderCreditToggle() {
   if (!isFounder || !available || listed === null) return null;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-      <label htmlFor={cbId} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontSize: FS['14'], color: SECOND, fontWeight: 700 }}>
-        <input id={cbId} type="checkbox" checked={listed} disabled={saving}
-          aria-label="Show your public name as a founder"
-          onChange={(e) => onChange(e.target.checked)} />
-        Show your public name as a founder
-      </label>
-      <span style={{ fontSize: FS['14'], color: MUTED, paddingLeft: 24 }}>
-        It stands in the credits on the About page and on your chair in the Founders’ Hall.
-      </span>
+    <SettingRow title="Show your public name as a founder" on={listed} disabled={saving} onChange={onChange}
+      desc="It stands in the credits on the About page and on your chair in the Founders’ Hall.">
       {failed && (
-        <span role="alert" style={{ fontSize: FS['14'], color: swatch.danger, paddingLeft: 24 }}>
+        <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, marginTop: SP.xs }}>
           Your choice was not saved. Try again.
-        </span>
+        </div>
       )}
-    </div>
+    </SettingRow>
   );
 }

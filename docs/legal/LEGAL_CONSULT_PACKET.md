@@ -93,7 +93,7 @@ in the target markets?
 - `market` — ON for an account until it is turned off (`MARKET_INSIGHTS_DEFAULT = true`), by the same word; OFF without an account. This plane governs aggregate k-anonymous data that **may be shared or licensed to the worldbuilding market**.
 - `ai_prose` — reserved, off, collects nothing, on no page.
 
-An account opened before migration 267 was told "It is off until you turn it on" of research and market: its row is not rewritten and it stays off until its holder turns a switch on. The sign-up form says under its press: "Usage and research data are recorded until you turn them off in your account."
+An account opened before migration 267 was told "It is off until you turn it on" of research and market: its row is not rewritten and it stays off until its holder turns a switch on; the policy says so: "On an account older than version 3 of this policy, both kinds of research are off until you turn them on." The sign-up form says under its press, and the sign-in form under Discord, Google and the email link, which open an account too: "Usage and research data are recorded until you turn them off in your account."
 
 DNT is honored as a hard opt-out of **all** telemetry including essential. The server clamps research and market to `min(client, profiles.telemetry_consent)`, an absent `market` counting as off. UI: `.../minifold/src/components/PrivacySettings.jsx`. Every research capture is stamped with the consent-model version.
 

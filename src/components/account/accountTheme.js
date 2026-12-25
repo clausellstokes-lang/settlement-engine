@@ -23,7 +23,7 @@ export const LINE_FIELD = {
   padding: `${SP.sm}px 0`, border: 0, borderBottom: '1px solid var(--oc-btn-border)', borderRadius: 0,
   background: 'transparent', color: INK, fontFamily: sans, fontSize: FS['14'], boxSizing: 'border-box',
 };
-/** A press without a blot begins where the words above it begin (row 1008): its line is drawn back by its own padding. */
-export const GHOST_LINE = { sm: { marginLeft: -(SP.sm + 1) }, md: { marginLeft: -(SP.md + 1) } };
+/** The way back, the one press here without a blot, begins where the words above it begin (row 1008): drawn back by its own padding. */
+export const GHOST_LINE = { marginLeft: -(SP.md + 1) };
 /** A blot stands clear of what is beside it, and above or under it once wrapped, by its own soft edge (row 1006; styles/blot-inks.css, 17 and 10 px). */
 export const BLOT_CLEAR = `${SP.md}px ${SP.xxl}px`;

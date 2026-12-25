@@ -62,7 +62,8 @@ const PAGES = [
   // The two sets of words joined on one page (JOIN 1, 2026-12-23): neither changed a line of the other's. Before: ba72dfad…5998 and c14a2b55…a4e5.
   // Re-pinned (the owner's word, 2026-12-25): the two researches are on until turned off and never run without an account; a copy comes
   // from Support (docs/chair/2026-12-25/account/STATE.md). Before: 61637020…cc37.
-  ['Privacy', PrivacyPage, '2597b803fb7f50066c8e694eda9bbfd3e57749d6ccdf37920ce91ea5a6bd1ef2'],
+  // Re-pinned the same day for one more sentence: on an account older than version 3 both kinds of research are off. Before: 2597b803…1ef2.
+  ['Privacy', PrivacyPage, '1d0227ec583628f57f3f433c0e45e33b0e225b0b260676ac6da609ea668e18e1'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

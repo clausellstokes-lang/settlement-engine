@@ -105,7 +105,7 @@ export default function FounderChairBio({ civilityGuard = HALL_CIVILITY_GUARD })
       >
         Your line in the Founders&rsquo; Hall
         <span style={{ fontSize: FS['14'], fontWeight: 400, color: MUTED }}>
-          It appears on your chair&rsquo;s plate while “Show your public name as a founder” is ticked.
+          It appears on your chair&rsquo;s plate while “Show your public name as a founder” is on.
         </span>
         <textarea
           id={fieldId}
@@ -122,7 +122,7 @@ export default function FounderChairBio({ civilityGuard = HALL_CIVILITY_GUARD })
       {error && <span role="alert" style={{ fontSize: FS['14'], color: SECOND }}>{error}</span>}
       <Button
         variant="secondary"
-        size="sm"
+        size="md"
         onClick={onSave}
         busy={saving}
         style={{ alignSelf: 'flex-start' }}
