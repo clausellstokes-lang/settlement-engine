@@ -225,6 +225,8 @@ export function MiniDossierCard({ onNavigate }) {
         ))}
       </div>
       <div style={{ paddingTop: 16 }}>
+        {/* SAMPLE WORDS: where one of the card's sentences is a written one, the card says so, with the word the section below uses */}
+        {town.narrated && <div style={{ marginBottom: SP.xs }}><StateLabel kind="narrated" /></div>}
         <p style={{ margin: '0 0 6px', fontFamily: serif_, fontSize: CARD_TEXT, lineHeight: 1.6, color: BODY }}>
           {town.prose}
         </p>

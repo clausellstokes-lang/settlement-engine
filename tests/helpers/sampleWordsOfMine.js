@@ -3,6 +3,7 @@
  * reads stand in src/data/samples/. Each `was` is read from the record, so a change of the forge moves it, and `needs` is what scripts/sample-words.mjs gives.
  */
 import { textAt } from '../../src/lib/sampleWords.js';
+import { PART_KINDS } from '../../src/domain/editKit/partFields.js';
 import { withNeeds } from '../../scripts/sample-words.mjs';
 import { emptyFile, noteKeys, rewrittenPaths } from './sampleWordsGuard.js';
 
@@ -38,6 +39,9 @@ export function wordsOfMine(record) {
     dmCompass: { hooks: ['A door that is never locked is locked tonight.'], redFlags: ['Do not count the coins aloud.'], twist: `${curly(first.name)} already knows.` },
   });
 }
+
+/** The arrival scene's address in Edit mode. */
+export const ARRIVAL = /** @type {string} */ (PART_KINDS.arrival.address);
 
 /** What stands in the place of the text at `path` in `wordsEverywhere`. @param {number} n */
 export const toldMark = (n) => `Told${n}x.`;

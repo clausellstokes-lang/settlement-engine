@@ -66,6 +66,7 @@ import { tickCalendarLabel } from '../src/domain/display/humanizeEngineTokens.js
 import { collectPlotHooksShown } from '../src/domain/dossier/storedHookShown.js';
 import { DEFAULT_CONFIG } from '../src/store/configSlice.js';
 import { VANILLA_CONTENT_ENVIRONMENT } from '../src/domain/content/contentEnvironmentDefaults.js';
+import { narratedSample } from '../src/lib/sampleWords.js';
 import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js'; import { officeAsHeld } from '../src/data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-39): a person's role as printed, the one print door
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -83,6 +84,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 await loadGenerationLawPayloads();
 
 export const MODULE_PATH = join(__dirname, '..', 'src', 'components', 'home', 'landingFixture.js');
+
+/** What is written for the place the home page shows (src/data/samples/cnocby.words.json). */
+const wordsOfThePlace = () => JSON.parse(readFileSync(join(__dirname, '..', 'src', 'data', 'samples', 'cnocby.words.json'), 'utf8'));
 
 /** The run's defaults. Owner cap: the fixture town is HAMLET/VILLAGE/TOWN only (anon ceiling). */
 export const DEFAULT_WEEKS = 12;
@@ -513,11 +517,14 @@ const goalOnCard = (npc) => npc.goal.short.replace(/\.$/, '').replace(/^./, (/**
  * output (verbatim strings where possible); nothing narrative is invented here
  * except the labels that name each receipt line and the stock narration above.
  * @param {string} seed
- * @param {{ weeks?: number, settType?: string }} [opts]
+ * @param {{ weeks?: number, settType?: string, words?: any }} [opts] `words`: what is written for the place, its own file by default
  */
-export function buildFixture(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_SETT_TYPE } = {}) {
+export function buildFixture(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_SETT_TYPE, words = wordsOfThePlace() } = {}) {
   const a = analyze(seed, { weeks, settType });
   const town = a.town;
+  // THE HOME PAGE SHOWS THE SAME CNOCBY (SAMPLE WORDS, 2026-12-25): what is written for the sample "Visit Cnocby" opens stands in the card's sentences too,
+  // laid on by the same rule (lib/sampleWords.js). Every fact, every count and every receipt below is read off the settlement itself.
+  const told = narratedSample(town, words) ?? town;
   const cfg = town.config || {};
 
   // Brief artifact — the town as forged (week 0).
@@ -528,7 +535,19 @@ export function buildFixture(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_S
   const hookLines = new Set(collectPlotHooksShown(town).map(h => h.text));
   const hooksMore = [...hookLines].filter(text => text !== conflict?.plotHooks?.[0]).length;
   const secondNpc = (town.npcs || []).filter(n => n?.goal?.short && n !== npc)[0] || null;
-  const arrival = String(town.arrivalScene || '').split(/(?<=\.)\s+/).slice(0, 2).join(' ');
+  const arrivalOf = (/** @type {any} */ t) => String(t.arrivalScene || '').split(/(?<=\.)\s+/).slice(0, 2).join(' ');
+  /** The two hooks as the card says them, in the words of `t`. @param {any} t */
+  const hooksOf = (t) => {
+    const as = (/** @type {any} */ row, /** @type {'npcs' | 'conflicts'} */ list) => t[list][town[list].indexOf(row)];
+    return [
+        npc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${npc.name}, ${String(officeAsHeld(npc) || '').toLowerCase()}`, rest: ` · goal: ${goalOnCard(as(npc, 'npcs'))}.` },
+        conflict?.plotHooks?.[0]
+          ? { kind: 'Hook', tone: 'warning', tag: 'derived · factions', lead: as(conflict, 'conflicts').issue, rest: ` · ${conflict.plotHooks[0]}` }
+          : secondNpc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${secondNpc.name}, ${String(officeAsHeld(secondNpc) || '').toLowerCase()}`, rest: ` · goal: ${goalOnCard(as(secondNpc, 'npcs'))}.` },
+      ].filter(Boolean);
+  };
+  const said = (/** @type {any} */ t) => ({ prose: arrivalOf(t), pressure: t.pressureSentence || '', hooks: hooksOf(t) });
+  const card = said(told);
 
   // Voice RAW receipts — real trace entries telling the tension line's story.
   // Selection is generic across seeds: the conflict line, the trade-route roll,
@@ -673,18 +692,14 @@ export function buildFixture(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_S
     town: {
       name: town.name, population: town.population, tier: town.tier,
       eyebrow: `${cfg.tradeRouteAccess} ${town.tier} · ${cfg.terrainType}`,
-      prose: arrival,
-      pressure: town.pressureSentence || '',
+      ...(JSON.stringify(card) === JSON.stringify(said(town)) ? {} : { narrated: true }), // one of the card's sentences is a written one: the card says so
+      prose: card.prose,
+      pressure: card.pressure,
       // The brief shows two derived hooks: the first figure's goal and the town's first conflict
       // hook, under the words of what the quarrel is about (a hook alone may open on "The promise"). A town with NO faction conflict shows its SECOND figure's goal instead, so the card
       // never prints one hook where it promised two (2026-09-30: the urban band's same-seed shift
       // left lf-033 without a conflict, ODQ §934.86). `hooksMore` counts the plot hooks the card does not show.
-      hooks: [
-        npc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${npc.name}, ${String(officeAsHeld(npc) || '').toLowerCase()}`, rest: ` · goal: ${goalOnCard(npc)}.` },
-        conflict?.plotHooks?.[0]
-          ? { kind: 'Hook', tone: 'warning', tag: 'derived · factions', lead: conflict.issue, rest: ` · ${conflict.plotHooks[0]}` }
-          : secondNpc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${secondNpc.name}, ${String(officeAsHeld(secondNpc) || '').toLowerCase()}`, rest: ` · goal: ${goalOnCard(secondNpc)}.` },
-      ].filter(Boolean),
+      hooks: card.hooks,
       hooksMore,
     },
     voice: { receipts, narrated: STOCK_NARRATION },
