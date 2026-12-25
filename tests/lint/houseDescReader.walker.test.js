@@ -161,6 +161,7 @@ const audienceOf = (span) => {
     'src/pdf/lib/viewModelBodySlices.js': { inst: [1, 'a house of the record the export hands the worker, already gated (printRecord.js)'] },
     'src/pdf/sections/DefenseSecurity.jsx': { force: [2, 'a defence copy of a house in the view model of the gated record (printRecord.js gates the copies)'] },
     'src/pdf/sections/EconomicsTrade.jsx': { r: [1, 'a revenue row'] },
+    'src/pdf/sections/PowerStructure.jsx': { row: [5, 'a power, printed through powerDescShownOf, its notes on one rival taken out where the power speaks'] },
     'src/pdf/sections/Institutions.jsx': { svc: [1, 'a service row'] },
     // LOOK HOUSES 4 (lane/dossier-look-houses-2026-12-11), appended: THE PROVING TWIN of ServicesTab.jsx and its ServiceItem
     // (the fifteenth chair's ruling on F2: the live tab's classification for the same read; routed by nothing).
@@ -168,7 +169,7 @@ const audienceOf = (span) => {
     // LOOK HOUSES 6 (lane/dossier-look-houses-2026-12-11), appended: THE PROVING TWIN of PowerTab.jsx and its strata
     // (the fifteenth chair's ruling on F2: the live tab's classification for the same read; routed by nothing).
     'src/components/townPages/nameTold.js': { row: [1, 'a power, printed through powerDescShownOf; the house beside it goes through institutionDescShown (WHAT CHANGES, 2026-12-25)'] },
-    'src/components/new/tabs/PowerTab.jsx': { f: [3, 'a power (PowerStrata.jsx\'s read, in the register, the Power tab since TABS SWITCH F 1), printed through powerDescShownOf; whether it has words to change (two)'] },
+    'src/components/new/tabs/PowerTab.jsx': { f: [5, 'a power (PowerStrata.jsx\'s read, in the register, the Power tab since TABS SWITCH F 1), printed through powerDescShownOf; whether it has words to change (two); whether they are the maker\'s, and its notes on one rival taken out where the power speaks (two)'] },
     // the editing kit (QUILLS 1): three keys of its table of readers, `<part>.desc`, no read of a field
     'src/components/editKit/printedWords.js': { power: [1, 'a key: a power\'s words'], crimePattern: [1, 'a key: a kind of crime\'s words'], income: [1, 'a key: an income line\'s words'] },
     'src/components/townPages/AddingNames.jsx': { told: [2, 'what the adding page says first of a name: a house\'s line comes through institutionDescShown with `owner` (TownAddingPage.jsx :: descOf), a crisis\'s from its own page'] },
