@@ -836,7 +836,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 
   // Deferred null check (see comment near the top of this component).
   // All hooks are now committed; safe to early-exit.
-  if (earlyExitOnNoSettlement) return null; const pageIds = allTabs.map(t => t.id); const narrationBanner = <DossierNarrativeBanner showNarrative={showNarrative || !!sample.parts} aiSettlement={sample.parts ?? aiSettlement} publicDossier={publicDossier} rawSettlement={rawSettlement} selectedTab={selectedTab} aiRegenerating={aiRegenerating} />;
+  if (earlyExitOnNoSettlement) return null; const pageIds = allTabs.map(t => t.id); const narrationBanner = <DossierNarrativeBanner showNarrative={showNarrative || !!sample.parts} aiSettlement={sample.parts ?? aiSettlement} publicDossier={publicDossier} rawSettlement={rawSettlement} selectedTab={selectedTab} aiRegenerating={aiRegenerating} sample={!!sample.parts} />;
   // Lightweight skeleton matching a tab's rough shape (a heading bar
   // + a few content bars) so a slow first-paint of a heavy lazy tab
   // reads as structured content arriving, not a stall. (B2.)

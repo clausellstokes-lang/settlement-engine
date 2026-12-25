@@ -5,7 +5,7 @@
  *   1. nothing written reaches the store, a save, an export, a version, a shared page, the players' view, a count or a message to a server;
  *   2. the pair in the black bar: "Narrated" at first, a press changes the text and nothing else, and it is the page's own state;
  *   3. the thesis, the notes, the hours and Guidance are read as a narrated settlement's are, and "Simulated" shows none of them;
- *   4. "Available at launch" stands beside the pair while purchases are closed;
+ *   4. "Available at launch" stands on the label line of the narrated passage while purchases are closed;
  *   5. the maker's own words stand over both texts;
  *   6. Edit mode and the search show the words that stand on the page, and a rule reads the forge's own;
  *   7. no text jumps into the other: the page waits a short while for the words, and never changes once it stands.
@@ -252,13 +252,22 @@ describe('3. every part where a narrated settlement shows it', () => {
 });
 
 describe('4. "Available at launch"', () => {
-  it('stands once beside the pair while purchases are closed, and goes the day they open', async () => {
-    await savedPage();
-    expect(within(/** @type {HTMLElement} */ (pair())).getAllByText('Available at launch')).toHaveLength(1);
+  const label = (/** @type {HTMLElement} */ container) => /** @type {HTMLElement} */ (container.querySelector('blockquote.lk-quote')?.previousElementSibling);
+  it('stands once, beside the passage\'s "Narrated", while purchases are closed, and goes the day they open', async () => {
+    const { container } = await savedPage();
+    expect(label(container).textContent).toBe('NarratedAvailable at launch');
+    await press('Simulated');
+    expect(screen.queryByText('Available at launch')).toBeNull();
     cleanup();
     held.open = true;
-    await savedPage();
-    expect(within(/** @type {HTMLElement} */ (pair())).queryByText('Available at launch')).toBeNull();
+    expect(label((await savedPage()).container).textContent).toBe('Narrated');
+  }, 30_000);
+
+  it('does not stand over a passage the reader had narrated themselves', async () => {
+    useStore.setState({ aiSettlement: { ...TOWN, thesis: 'Mine.' }, showNarrative: true });
+    const { container } = await savedPage();
+    expect(label(container).textContent).toBe('Narrated');
+    expect(container.textContent).toContain('Mine.');
   }, 30_000);
 });
 

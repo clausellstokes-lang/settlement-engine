@@ -25,7 +25,7 @@ export function wordsOfMine(record) {
       lay('npcs.1.secret.what', (was) => `${was}. It is never said aloud.`),
     ],
     thesis: `${record.name} keeps its own counsel.\n\nIt remembers every winter it was left to do so.`,
-    notes: { npcs: `Watch ${curly(first.name)} before anyone else.`, economics: 'Coin moves slowly here, and never unseen.' },
+    notes: { npcs: `Watch ${curly(first.name)} before anyone else.`, economics: 'Coin moves slowly here, and never unseen.', services: 'The mill is louder than the talk.' },
     dailyLife: {
       dawn: 'The first smoke goes up before the light does.',
       morning: 'Doors stand open and the road is swept.',

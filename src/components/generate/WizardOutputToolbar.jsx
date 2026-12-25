@@ -91,11 +91,14 @@ export function WizardOutputToolbar({
         // since CURES REDS 1 moved the inset from 0.5rem), and the card's one-pixel edge, which this bar stands outside of
         // (CURES BROWSER 3; e2e/draft-bar-name-first.spec.js).
         paddingLeft: 'calc(1px + clamp(1rem, 4%, 2.5rem))',
+        // a sample's pair ends where the search line under the bar ends
+        ...(pair ? { paddingRight: 'calc(1px + clamp(1rem, 4%, 2.5rem))' } : null),
         position: 'relative', zIndex: 40,
       }}
     >
 
-      <div style={{ flex: 1, minWidth: 0 }}>
+      {/* beside a pair the name keeps its room, and the pair folds under it where the line is short; alone it is as it was */}
+      <div style={{ flex: pair ? '1 1 auto' : 1, minWidth: 0 }}>
         {/* THE NAME AND ITS LINE IN THE MOCK'S FORM (START-DRAFT-ACTIONS-2 unit 4, DRAFT ACTIONS 4; the mock's `.lk-bar__name` and
             `.lk-bar__sub`): the name in the look's reading size at 700 in the bar's gold; the line in the look's label size (12 px
             at a phone, the chrome floor), in the bar's quiet ink (sentence case since unit (27) w12). Both by the look's eager tokens. */}
