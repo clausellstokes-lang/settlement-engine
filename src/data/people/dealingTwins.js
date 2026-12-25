@@ -16,8 +16,8 @@ export const DEALING_TWINS = Object.freeze({
   // while a siege stands a title whose three lines all rest on a visitor keeps its look and says what is true at a shut gate
   'Polite in a practised way. Every question has a fee attached to the answer.': Object.freeze({
     excludes: Object.freeze(['crisis: under_siege']),
-    own: 2340270441,
-    behaviour: 'Answers questions for a coin; small favours have small prices.',
+    own: 2925846633,
+    behaviour: 'Answers questions for a coin. Small favours can be bought.',
   }),
   'Leaning on the gate with a cash box at their feet. Names the toll before you have stopped.': Object.freeze({
     excludes: Object.freeze(['crisis: under_siege']),

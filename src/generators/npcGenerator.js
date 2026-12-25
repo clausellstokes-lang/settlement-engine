@@ -352,7 +352,7 @@ export const SIEGE_GOALS = (_commodity, foodRecord = null) => {
     under_siege: [
       {
         short: `Make the ${foodStoreWord(foodRecord)} last until the siege ends`,
-        long: 'Survive this: everything else can wait',
+        long: 'Come through the siege alive',
         driven_by: 'protection',
       },
       {
@@ -388,8 +388,8 @@ export const stressBucketOf = (role) => {
 export const STRESS_GOAL_OVERRIDES = {
   wartime: {
     gov: {
-      short: "Give the army what it demands without stripping the settlement bare", // BAR7-LINES (6e, C16768; the chair's SV2): the war's requisition is the army's; it names no crown
-      note: "The army asks for what the settlement itself needs to live, and every decision comes back to that.",
+      short: "Give the army what it demands and still keep enough here to live on", // BAR7-LINES (6e, C16768; the chair's SV2): the war's requisition is the army's; it names no crown
+      note: "The army asks for what the settlement itself needs to live.",
     },
     mil: {
       short:
@@ -404,7 +404,7 @@ export const STRESS_GOAL_OVERRIDES = {
   insurgency: {
     gov: {
       short: 'Keep up the look of being in charge while others fight over who is',
-      note: 'In public everything is in hand. In private they ask how much longer they can say so.',
+      note: 'They do not know how much longer they can tell people that everything is in hand.',
     },
     mil: {
       needs: ['watch'], short:
@@ -420,22 +420,22 @@ export const STRESS_GOAL_OVERRIDES = {
     gov: {
       needs: ['migration: influx'], short:
         'Find room for the newcomers without the old residents feeling passed over',
-      note: 'The newcomers and the old residents want things that cannot both be had, and both know it.',
+      note: 'The newcomers and the old residents want things that cannot both be had.',
     },
     merchant: {
       short:
-        'Find a way to earn from so many people on the move',
+        'Make money out of so many people on the move',
     },
     mil: {
       short:
-        'Find out who lives here now, who is passing through, and who will not say',
+        'Learn who lives here now and who is only passing through',
     },
   },
   religious_conversion: {
     rel: {
       short:
         "Keep their place through the change of faith without deserting the faithful or defying the new authority",
-      note: 'They have come through upheavals before by being needed. Nobody knows whether that will do this time.',
+      note: 'They came through earlier upheavals by being needed, which may not be enough this time.',
     },
     gov: {
       short:
@@ -445,13 +445,13 @@ export const STRESS_GOAL_OVERRIDES = {
   slave_revolt: {
     gov: {
       short:
-        'End the revolt without crushing it and without signing anything',
+        'End the revolt by talking, and sign nothing',
       note: "Every day the revolt goes on shows that the rulers are not in control.",
     },
     mil: {
       short:
-        'Keep the revolt from spreading without making martyrs',
-      note: 'The orders are to restore order. They do not say what order should look like when this is over.',
+        'Stop the revolt spreading, with as few deaths as possible',
+      note: 'The orders are to restore order. Nobody has said how things should be afterwards.',
     },
     merchant: {
       needs: ['market'], short:
@@ -583,20 +583,20 @@ export const generateCrimeLevel = (npc, npcIndex, summary, allNpcs, held = null)
     // at dc5684e66: one frame ten times in one town). Every frame held -> no roll, and the figure keeps its own.
     return drawDeclared([
       {
-        what: `Knows something about ${otherNpc.name} that ${otherNpc.name} believes no one else knows, and has been deciding for months whether to use it`,
-        stakes: `${otherNpc.name} would move against them immediately if they suspected`,
+        what: `Knows something about ${otherNpc.name} that ${otherNpc.name} believes no one else knows, and cannot decide whether to use it`,
+        stakes: `${otherNpc.name} would turn on them at the first suspicion`,
       },
       {
-        what: `Was present when ${otherNpc.name} did something they've never accounted for publicly. Neither has acknowledged the other was there`,
-        stakes: "The situation they're both ignoring is becoming relevant again",
+        what: `Was there when ${otherNpc.name} did something that has never been explained. The two have never spoken of it`,
+        stakes: "It is starting to matter again",
       },
       {
-        what: `Owes ${otherNpc.name} a debt from before either of them held their current position: one that ${otherNpc.name} has never formally called in`,
-        stakes: 'The silence feels like patience, and it is not forgiveness',
+        what: `Owes ${otherNpc.name} a debt from before either of them held their present position. ${otherNpc.name} has never called it in`,
+        stakes: 'Nothing suggests that it has been forgiven',
       },
       {
-        what: `Has been reading ${otherNpc.name}'s correspondence through an intermediary. Nothing damaging yet. But they keep looking`,
-        stakes: 'The intermediary has recently started asking for more money',
+        what: `Reads ${otherNpc.name}'s letters through a go-between and has found nothing damaging so far`,
+        stakes: 'The go-between has started asking for more money',
       },
     ], { draw: pickRandom2, facts: () => factsOf({ npcs: allNpcs }), ctx: { npc: npcIndex }, key: `${getActiveRng()?.seed ?? ''}::npcGenerator:CRIME_KNOWLEDGE`, poolId: 'npcGenerator:CRIME_KNOWLEDGE', surface: 'npcs', drawKind: 'R', held: heldFrames, heldKey: (s) => frameOf(s.what) }).line; // MERGE-R2: REVIEW-INTAKE-4's held secrets refused before the draw
   }

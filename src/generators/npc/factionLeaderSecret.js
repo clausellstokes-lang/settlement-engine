@@ -34,8 +34,8 @@ const STRESS_SECRET_BOOSTS = Object.freeze({
 });
 
 const SAFE_SECRET_FALLBACK = Object.freeze({
-  secret: 'Has quietly concealed a costly personal failure from their allies',
-  stakes: 'Exposure would damage the trust on which their present authority depends',
+  secret: 'Has hidden a costly personal failure from their allies',
+  stakes: 'Exposure would damage the trust their authority depends on',
 });
 
 /**
