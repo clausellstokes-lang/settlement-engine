@@ -32,7 +32,7 @@
 import { isMakersWords } from './makersWords.js'; // QUILLS 1: a maker's own words as written
 import { withStop } from './townText.js';
 import { criticalImportRow, slashInProse } from './criticalImportRow.js'; // RULING 122-B-2 (F7): the leaf, not the desk
-import { foodStoresWords } from '../summary/tonightSheet.js'; import { checkSentenceShown } from './outlookShown.js'; import { houseLabelsInTextShownIn } from './institutionDisplayNameShown.js';
+import { foodStoresWords } from '../summary/foodStoresWords.js'; import { checkSentenceShown } from './outlookShown.js'; import { houseLabelsInTextShownIn } from './institutionDisplayNameShown.js';
 import { isEdited } from '../userEdits.js'; // RULING 122-A-3: the edits ledger's one reader (guardLineAsPrinted's)
 
 /** The one good the stores reader names: a granary's stores are "months of grain". */

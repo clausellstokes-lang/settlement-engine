@@ -1,17 +1,18 @@
-# TONIGHT: STATE (lane/tonight-2026-12-25, from 70f48e47)
+# TONIGHT: the state of the lane
 
-The order: the page "Tonight" carries what presses on a settlement, whole, with its people.
+Lane: lane/tonight-2026-12-25, from lane/coherence-2026-12-24 at 70f48e47.
 
-## WHAT STANDS
+## What stands
 
-- Nothing built yet. Measured on the base: `friday-game` (town) prints no word of its crime wave.
+- The composer (`src/domain/summary/tonightSheet.js`, `tonightPressing.js`): the maker's own sheet, asked for with
+  `{ audience: 'owner' }`. Any other audience, or none, gets the page as it was.
+- The three printers: the screen (`components/TonightSheet.jsx`), the PDF chapter, the journal page.
+- The proof: `node docs/chair/2026-12-25/tonight/proof.mjs 0 3 110` (and 1 3 110, 2 3 110, side by side).
 
-## NEXT
+## What is next
 
-1. The composer (`src/domain/summary/tonightSheet.js`): what is urgent, the people, the facts, the hooks.
-2. The three printers: screen, PDF, Foundry journal.
-3. The tests, the proof over 300 settlements, the pictures of the PDF.
+- A test for each rule (T1 to T5), the walkers' registers, the breaker's read, the gates.
 
-## RED
+## What is red and why
 
-- Nothing measured yet.
+- Fifteen named tests are red on the base commit itself (listed at the end of the work).

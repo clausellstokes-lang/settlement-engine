@@ -16,7 +16,7 @@ import '../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURE
 import { FS } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
-import { TONIGHT_COPY, personTagOf, printsAsWant, secretLeadOf, tonightHeadOf } from '../domain/summary/tonightSheet.js';
+import { TONIGHT_COPY, hookGroupsOf, moreLinesOf, personTagOf, printsAsWant, reasonLineOf, secretLeadOf, urgentOf } from '../domain/summary/tonightSheet.js';
 
 const serif = '"Crimson Text", Georgia, serif';
 
@@ -52,17 +52,33 @@ function Eyebrow({ children, color, kit = false }) {
 export default function TonightSheet({ sheet, palette, form = 'today' }) {
   const mobile = useIsMobile();
   const kit = form === 'kit';
+  const { crisis, urgent } = urgentOf(sheet);
+  const box = kit ? undefined : { padding: '10px 12px', background: palette.card, border: `1px solid ${palette.rule}`, borderLeft: `3px solid ${palette.alarm}` };
+  const lead = { fontFamily: serif, fontSize: proseFontSize(FS.lg, mobile), color: palette.ink, lineHeight: 1.4 };
   return (
     <section aria-label={TONIGHT_COPY.title} data-tonight-sheet="" className={kit ? 'lk-tonight' : undefined} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      {sheet.opening && (
-        <div className={kit ? 'lk-tonight__ruled' : undefined} style={kit ? undefined : {
-          padding: '10px 12px', background: palette.card,
-          border: `1px solid ${palette.rule}`, borderLeft: `3px solid ${palette.alarm}`,
-        }}>
-          <Eyebrow color={palette.alarm} kit={kit}>{tonightHeadOf(sheet)}</Eyebrow>
-          <div style={{ fontFamily: serif, fontSize: proseFontSize(FS.lg, mobile), color: palette.ink, lineHeight: 1.4 }}>
-            {sheet.opening}
-          </div>
+      {crisis && (
+        <div className={kit ? 'lk-tonight__ruled' : undefined} style={box}>
+          <Eyebrow color={palette.alarm} kit={kit}>{crisis.head}</Eyebrow>
+          <div style={lead}>{crisis.line}</div>
+        </div>
+      )}
+
+      {urgent && (
+        <div className={kit ? 'lk-tonight__ruled' : undefined} style={box}>
+          <Eyebrow color={palette.alarm} kit={kit}>{urgent.head}</Eyebrow>
+          {urgent.tensions.map((t) => (
+            <div key={`${t.name}|${t.text}`} data-tonight-tension="" style={{ marginBottom: 8 }}>
+              {t.name && <div style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: palette.ink }}>{t.name}</div>}
+              <div style={lead}>{t.text}</div>
+              {t.sides.length > 0 && (
+                <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.45 }}>
+                  <span style={{ fontWeight: 800 }}>{TONIGHT_COPY.sides}</span> {t.sides.join(' · ')}
+                </div>
+              )}
+            </div>
+          ))}
+          {urgent.line && <div style={lead}>{urgent.line}</div>}
         </div>
       )}
 
@@ -76,6 +92,7 @@ export default function TonightSheet({ sheet, palette, form = 'today' }) {
                 <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: palette.faint }}>
                   {personTagOf(p)}
                 </div>
+                {reasonLineOf(p) && <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.45 }}>{reasonLineOf(p)}</div>}
                 {p.line && (
                   <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.45 }}>
                     {!printsAsWant(p) ? <>{secretLeadOf(p) && <><span style={{ fontWeight: 800 }}>{secretLeadOf(p)}</span> </>}{p.line}</> : p.sameAs
@@ -83,6 +100,11 @@ export default function TonightSheet({ sheet, palette, form = 'today' }) {
                       : <><span style={{ fontWeight: 800 }}>{TONIGHT_COPY.wants}</span> {p.line}</>}
                   </div>
                 )}
+                {moreLinesOf(p).map((l) => (
+                  <div key={l.label} style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.45 }}>
+                    <span style={{ fontWeight: 800 }}>{l.label}</span> {l.text}
+                  </div>
+                ))}
               </div>
             ))}
           </div>
@@ -106,13 +128,13 @@ export default function TonightSheet({ sheet, palette, form = 'today' }) {
         <div>
           <Eyebrow color={palette.accent} kit={kit}>{TONIGHT_COPY.hooks}</Eyebrow>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {sheet.hooks.map((h) => (
-              <div key={h.text} className={kit ? 'lk-tonight__ruled' : undefined} style={kit ? undefined : {
+            {hookGroupsOf(sheet.hooks).map((h) => (
+              <div key={h.texts[0]} className={kit ? 'lk-tonight__ruled' : undefined} style={kit ? undefined : {
                 padding: '8px 10px', background: palette.card,
                 border: `1px solid ${palette.rule}`,
               }}>
                 {h.source && <div style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: palette.ink }}>{h.source}</div>}
-                <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.5 }}>{h.text}</div>
+                {h.texts.map((text) => <div key={text} style={{ fontSize: proseFontSize(FS.sm, mobile), color: palette.body, lineHeight: 1.5 }}>{text}</div>)}
               </div>
             ))}
           </div>

@@ -34,10 +34,12 @@ export function CrisisSections({ settlement: record, narrated = null, printedFac
   const settlement = narrated || record;
   const sections = composeCrisisPage(settlement);
   if (!sections.length) return null;
+  // Two crises stand side by side, so the chapter keeps to two pages (TONIGHT T6, 2026-12-25); every line is the same.
+  const beside = sections.length === 2;
   return (
-    <View style={{ marginBottom: space.sm }}>
-      {sections.map((s) => ({ s, stakes: stakeLines(s.stakes), seeFirst: unprintedFacts(s.seeFirst, printedFacts) })).map(({ s, stakes, seeFirst }) => (
-        <View key={s.id} style={{ marginBottom: space.sm }}>
+    <View style={{ marginBottom: space.sm, ...(beside ? { flexDirection: 'row' } : {}) }}>
+      {sections.map((s) => ({ s, stakes: stakeLines(s.stakes), seeFirst: unprintedFacts(s.seeFirst, printedFacts) })).map(({ s, stakes, seeFirst }, i) => (
+        <View key={s.id} style={{ marginBottom: space.sm, ...(beside ? { width: '50%', [i === 0 ? 'paddingRight' : 'paddingLeft']: 8 } : {}) }}>
           <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['10.5'] }}>{s.line}</Text>
           {s.summary ? <Line>{safe(proseToPlainText(s.summary))}</Line> : null}
           <Label>{CRISIS_PAGE_COPY.cast}</Label>
