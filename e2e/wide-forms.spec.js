@@ -5,7 +5,7 @@
  * wide and at a browser zoom of 200 percent (1440 by 900 read as 720 by 450): nothing scrolls sideways, no field is cut off or too narrow for what
  * it holds, no two things lie over one another (support/formFaults.js); no line of text stops short of the paper with nothing beside it
  * (support/paperSpace.js); and the choices of the long form stand in no more than the five columns they always had, across the whole paper. A page that
- * adds or changes ends with its last line: its painted paper runs no further, however tall the window.
+ * adds or changes ends with its last line: its painted paper runs no further, but for one shorter than the window, which is held to it.
  * NOT READ HERE: the page of the powers, closed by its one constant (townPages/powersPageOpen.js), and the three pages a mail leads to.
  */
 import { test, expect } from '@playwright/test';
@@ -113,10 +113,16 @@ const underTheLastLine = (page) => page.evaluate(() => {
     .map((e) => e.getBoundingClientRect()).filter((r) => r.height > 1).map((r) => r.bottom);
   return Math.round(document.querySelector('.lk-dossier-card').getBoundingClientRect().bottom - Math.max(...ends));
 });
+/** Whether the page is shorter than the window: its card then stands at its least height, so that the picture shows as tall under it as over it. */
+const heldToTheWindow = (page) => page.evaluate(() => {
+  const card = document.querySelector('.dossier-ground');
+  return Math.abs(card.getBoundingClientRect().height - parseFloat(getComputedStyle(card).minHeight)) < 1;
+});
 const paperEnds = (page, where) => async (width) => {
   const under = await underTheLastLine(page);
   expect(under, `${where} at ${width}: the paper holds the last line`).toBeGreaterThanOrEqual(0);
-  expect(under, `${where} at ${width}: the paper ends with the last line`).toBeLessThanOrEqual(96);
+  // RE-AIMED (the owner's newest order of 2026-12-25; siteWash.css, EQUAL ROOM): a page shorter than the window is held to it, and e2e/paper-ends-with-its-text.spec.js reads that. Was: every page
+  if (!await heldToTheWindow(page)) expect(under, `${where} at ${width}: the paper ends with the last line`).toBeLessThanOrEqual(96);
 };
 const DESKS = WIDTHS.filter(([w]) => w > PHONE); // a page that adds or changes is not drawn at a phone's width
 

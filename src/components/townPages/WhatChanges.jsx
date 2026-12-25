@@ -1,4 +1,4 @@
-import { TOWN_PAGE_WORDS as W, kindLines } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, kindLines, namesEnd } from '../../copy/townPages.js';
 import { priceMovesOf } from '../../domain/display/priceMoves.js';
 import { namesTold, rulersTold } from './heldNames.js';
 import { townPrinted } from '../../domain/display/townPrinted.js';
@@ -61,12 +61,18 @@ export function ToldPart({ label, run = [], lines = [], ...rest }) {
   );
 }
 
+/** What comes, or what goes, PEOPLE FIRST (the owner's word of 2026-12-25): the names, what stands on those people's cards, then the powers and the goods. @param {string[]} words @param {string[]} cards */
+const peopleFirst = (words, cards) => { const at = namesEnd(words); return [...kindLines(words.slice(0, at)), ...cards, ...kindLines(words.slice(at))]; };
+
 /** @param {{ told: Told, alone?: boolean }} props `alone`: nothing else stands told of the choice, so that where nothing follows from it the column says so */
 export default function WhatChanges({ told, alone = false }) {
   if (!anyDrawn(told) && told.changed.length) return <p className="tp-changes__run" data-town-nothing-else="">{W.nothingComesOrGoes}</p>;
   if (alone && !anyTold(told)) return <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>;
   const { things = false, follows } = told;
   const [comes, goes] = things && follows ? [follows.cards.added, follows.cards.removed] : [[], []];
+  /** @type {Array<['added' | 'removed', string, string[], boolean]>} the last: whether it names anybody */
+  const both = [['added', W.alsoAdded, peopleFirst(told.added, comes), namesEnd(told.added) + comes.length > 0], ['removed', W.alsoRemoved, peopleFirst(told.removed, goes), namesEnd(told.removed) + goes.length > 0]];
+  if (both[1][3] && !both[0][3]) both.reverse(); // only goods come, and somebody goes: who goes is told first
   const parts = follows?.parts.map((part) => <ToldPart key={part.id} label={part.label} lines={part.lines} data-town-follows={part.id} />);
   return (
     <div className="tp-changes">
@@ -75,8 +81,7 @@ export default function WhatChanges({ told, alone = false }) {
       {told.rulers.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-ruler-now={label} />)}
       <ToldPart label={W.newNameOn} run={told.renamedOn} data-town-name-on="" />
       {!things && parts}
-      <ToldPart label={W.alsoAdded} lines={[...kindLines(told.added), ...comes]} data-town-also="added" />
-      <ToldPart label={W.alsoRemoved} lines={[...kindLines(told.removed), ...goes]} data-town-also="removed" />
+      {both.map(([how, label, lines]) => <ToldPart key={how} label={label} lines={lines} data-town-also={how} />)}
       {things && <ToldPart label={W.changed} lines={follows?.cards.changed} data-town-cards="changed" />}
       {things && parts}
       {told.prices.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-prices={label} />)}

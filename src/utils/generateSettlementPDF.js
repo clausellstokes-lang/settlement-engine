@@ -58,6 +58,8 @@ import { buildPrintProse } from '../domain/display/stateProse/printProse.js';
 // dynamic import, so never on the first paint: tests/build/voicesLinesLazy.test.js), and the worker gets strings.
 import { printedQuotesOf, rootsLineOf, bondLineOf } from '../domain/voices/voicePlan.js'; import { personCardId } from '../domain/voices/cardIds.js'; import { townRumorWordsOf } from '../domain/rumors/rumorWords.js'; // PRINTED MEASURE 1: the two lines and the rumors
 import { withOwnWords } from '../domain/editKit/ownWords.js'; import { printRecordOf } from '../domain/display/printRecord.js'; // SURVEY S-A-2
+import { printedSaysOf } from '../lib/powerSays.js';
+import { saysOf } from '../lib/powerSaysRead.js';
 import { governanceStressTypesOf } from '../domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../generators/stressPriority.js';
 import { slugify } from '../kernel/slugify.js';
@@ -344,6 +346,13 @@ export async function generateSettlementPDF(settlement, options = {}) {
   } catch {
     voiceQuotes = null;
   }
+  // WHAT EACH POWER SAYS, chosen here as the quotes are, by the page's own reading; a reading that fails prints none.
+  let powerSays;
+  try {
+    powerSays = printedSaysOf(normalizedSettlement, saysOf(normalizedSettlement));
+  } catch {
+    powerSays = null;
+  }
 
   // THE PERSON CARDS' TWO LINES (the owner's order of 2026-12-14, N-145 point 5 (a); PRINTED MEASURE 1): the roots' line
   // and the bond's line the maker's page prints for each person, built HERE with the page's own functions and handed to
@@ -394,6 +403,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
     // The governance paragraph's primary stress, ranked here (src/pdf may not reach the generators' ranking).
     primaryStress: resolvePrimaryStress(governanceStressTypesOf(normalizedSettlement)),
     voiceQuotes,
+    powerSays,
     cardLines,
     townRumors,
     // THE DM'S RITES FOR THE TRADITIONS CHAPTER (POINT 128 U3 (b)): in an unlit town the chapter prints ONLY these, the
