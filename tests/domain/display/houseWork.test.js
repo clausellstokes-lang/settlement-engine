@@ -36,7 +36,7 @@ describe('defenceKindOf', () => {
     const groups = page.slice(page.indexOf('const forceGroups = orderByName(['), page.indexOf('], (g) => g.label);'));
     const heads = [...groups.matchAll(/\{ label: '([^']+)'/g)].map((m) => m[1]);
     expect(page).toContain('<GroupLabel>{label}</GroupLabel>');
-    const buckets = { walls: 'Fortifications', garrison: 'Standing forces', militia: 'Standing forces', watch: 'Standing forces', mercenary: 'Contracted forces', charter: 'Monster response', magicDef: 'Arcane defence' };
+    const buckets = { walls: 'Fortifications', garrison: 'Local forces', militia: 'Local forces', watch: 'Local forces', mercenary: 'Contracted forces', charter: 'Monster response', magicDef: 'Arcane defence' };
     for (const [bucket, word] of Object.entries(buckets)) {
       expect(heads).toContain(word);
       expect(defenceKindOf({ name: 'The house' }, { defenseProfile: { institutions: { [bucket]: [{ name: 'The house' }] } } }), bucket).toBe(word);
