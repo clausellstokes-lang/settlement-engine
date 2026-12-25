@@ -5,7 +5,7 @@
  *
  * Every sample settlement as it is visited (the Library's own cards, forked), and each again with magic switched off on the form, is
  * read whole: every page of its dossier as the page census walks it, the PDF, the Foundry journal of the site's own export and the one
- * the standalone module makes. No line speaks of magic and of the world at once. The choice on the form ("Magic in the world") is the
+ * the standalone module makes; and the reason the adding pages give for a house that needs magic. No line speaks of magic and of the world at once. The choice on the form ("Magic in the world") is the
  * game master's own and stays (tests/components/createWorkflowRail.test.jsx, ConfigurationPanel.jsx).
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -35,6 +35,7 @@ import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { buildWorldExport } from '../../src/lib/worldExport.js';
 import { buildJournalDocuments } from '../../foundry-module/scripts/build-journals.js';
+import { reasonSentence } from '../../src/copy/townFit.js';
 
 const MAGIC = /\b(?:magic|magical|magically|arcane)\b/i;
 const WORLD = /\b(?:world|worlds|realm|lands? at large|at large)\b/i;
@@ -71,6 +72,12 @@ describe('no page, no print and no journal speaks of the magic of the wider worl
   test('the step the forging tells of says what works here', () => {
     const say = (works) => STEP_METADATA.buildGenerationContext.summary({ generationContext: { worldLaw: { magicFunctions: () => works } } });
     expect([say(true), say(false)]).toEqual(['Magic works here', 'There is no magic here']);
+  });
+
+  test('the reason why a house that needs magic cannot stand here speaks of the settlement alone', () => {
+    const said = reasonSentence({ code: 'magic-absent', forgeRefuses: true }, { townName: 'Eastwick' });
+    expect(said).toBe('There is no magic here.');
+    expect(ofTheWorld(said)).toEqual([]);
   });
 
   for (const sample of SAMPLE_SETTLEMENTS) for (const off of [false, true]) {

@@ -167,11 +167,11 @@
 /* ITS OWN EDGE (PAPER 3, unit (4); the owner's words of 2026-12-19, "no paper's fade or tear should look the same as
    another's" and "seamlessly, not rushed"): the paper less the pages' four strips of edge (its file's `--paper-strip-*`,
    P2), each shifted by its own number (paperOffsets('/gallery#gone'), src/design/paperNumber.js, held equal by
-   tests/build/paperEdge.test.js); at the desk its two sides drawn over bands 240 px wider, outward, as a reading page's
+   tests/build/paperEdge.test.js); at the desk its two sides drawn over the long fade's bands, outward, as every page's
    (siteWash.css, unit P5): the box, its words and their place stay as they stand. */
 .gv-gone__wash { --paper-ol: 1564px; --paper-or: 1978px; --paper-ot: 288px; --paper-ob: 649px; --gone-dl: var(--wash-dl); --gone-dr: var(--wash-dr); }
 @media (min-width: 601px) {
-  .gv-gone__wash { --gone-dl: calc(var(--wash-dl) + 240px); --gone-dr: calc(var(--wash-dr) + 240px); }
+  .gv-gone__wash { --gone-dl: calc(var(--wash-dl) + clamp(0px, (100vw - var(--frame-max)) / 2 - var(--wash-dl) - 24px, 160px)); --gone-dr: calc(var(--wash-dr) + clamp(0px, (100vw - var(--frame-max)) / 2 - var(--wash-dr) - 24px, 160px)); }
 }
 /* AND IT ENDS WITH ITS TEXT (the owner's order of 2026-12-25), its foot begun inside the sheet's own foot room as every reading page's is (siteWash.css, --foot-lap) */
 @media (min-width: 601px) { .gv-gone__wash::before { bottom: calc(52px - var(--wash-db)); } }

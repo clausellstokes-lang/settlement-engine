@@ -3,7 +3,8 @@
  * and not straight", T-34 point 2 (c); the chair's measure, T-36 point 2). On a saved page and on a made draft at 1,920 by 800, open:
  * the box's own paper layer, shot alone on black where it stands, so the paper's coverage reads as brightness; along each free side (the far side, the short top, the foot) the half-covered boundary
  * moves at least 10 px from side to side with at least 3 turns (a turn: the boundary goes back by more than 2 px), and no stretch
- * of 48 px lies straight within 1 px (a line fitted to it); the near side, where the box meets the sheet, has no outset at all.
+ * of 48 px lies straight within 1 px (a line fitted to it). The near side, where the box meets the sheet, has a torn band of its own (since
+ * 2026-12-25: at the end of a page the box hangs past the sheet's foot, and that side stood bare): from 80 px under the box's head down it wanders likewise.
  * Nothing animated: the image is still.
  */
 import { test, expect } from '@playwright/test';
@@ -62,23 +63,27 @@ test.describe('THE BOX\'S THREE FREE SIDES ARE ORGANIC, never straight', () => {
     test.setTimeout(180_000);
   });
   for (const face of ['saved', 'made']) {
-    test(`${face}: each free side wanders, none lies straight, the near side bare`, async ({ page }) => {
+    test(`${face}: each side wanders, none lies straight`, async ({ page }) => {
       await page.setViewportSize({ width: 1920, height: 800 });
       await open(page, face);
+      // read once the box stands still: on a busy machine the head above it is still being laid when the page first answers
+      await expect.poll(() => page.evaluate(() => { const r = document.querySelector('aside.lk-dr').getBoundingClientRect(); const was = window.__boxStood; window.__boxStood = `${r.left} ${r.top} ${r.width} ${r.height}`; return was === window.__boxStood; }),
+        { intervals: [300], timeout: 20_000, message: 'the box stands still' }).toBe(true);
       // RE-AIMED (190c60ce7d, PAPER 4, unit (5): the bookmark's box its own edge): old, the edge was the box's own border image, drawn again on
       // a page of the case's own; new, it is a layer under the box (its ::before) cut by the paper's strips, so it is shot where it stands,
       // the layer alone (the box's own ground and everything else hidden) on black
       const b = await page.evaluate(() => {
         const a = document.querySelector('aside.lk-dr'); const cs = getComputedStyle(a); const r = a.getBoundingClientRect();
-        const l = getComputedStyle(a, '::before'); const px = (v) => parseFloat(v) || 0;
-        return { mask: l.maskImage, drawn: l.content, top: -px(l.top), near: -px(l.right), far: -px(l.left), foot: px(l.borderImageOutset.split(' ')[2]),
+        const l = getComputedStyle(a, '::before'); const n = getComputedStyle(a, '::after'); const px = (v) => parseFloat(v) || 0;
+        return { mask: l.maskImage, drawn: l.content, top: -px(l.top), near: -px(l.right), beside: px(n.width), far: -px(l.left), foot: px(l.borderImageOutset.split(' ')[2]),
           x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), anim: cs.animationName };
       });
       expect(b.drawn, 'presence control: the box\'s layer is drawn').not.toBe('none');
       expect(b.mask, 'presence control: the layer is cut by drawn strips').toContain('url(');
       const [ot, ob, ol] = [b.top, b.foot, b.far];
       expect(Math.min(ot, ob, ol), 'presence control: the layer reaches past the box at its three free sides').toBeGreaterThan(20);
-      expect(Math.abs(b.near), 'the near side, where the box meets the sheet, has no outset').toBe(0);
+      expect(Math.abs(b.near), 'the box\'s own layer has no outset at the near side: a band of its own lies there').toBe(0);
+      expect(b.beside, 'presence control: that band is drawn').toBeGreaterThan(20);
       const W = b.w + ol, H = b.h + ot + ob;
       expect(b.y + b.h + ob, 'presence control: the box and its foot stand in the window').toBeLessThanOrEqual(800);
       await page.addStyleTag({ content: `html, body { background: #000 !important; } body * { visibility: hidden !important; }
@@ -91,8 +96,12 @@ test.describe('THE BOX\'S THREE FREE SIDES ARE ORGANIC, never straight', () => {
       for (let y = Math.round(ot); y < Math.round(ot) + b.h; y += 1) { let x = 0; while (x < W && v(x, y) < HALF) x += 1; far.push(x); }
       for (let x = Math.round(ol); x < W; x += 1) { let y = 0; while (y < H && v(x, y) < HALF) y += 1; top.push(y); }
       for (let x = Math.round(ol); x < W; x += 1) { let y = H - 1; while (y >= 0 && v(x, y) < HALF) y -= 1; foot.push(H - 1 - y); }
+      const NEAR = 80; // where the band has opened under the box's head
+      const beside = await page.screenshot({ clip: { x: b.x + b.w, y: b.y + NEAR, width: b.beside, height: b.h - NEAR }, animations: 'disabled', caret: 'hide' });
+      const n = await sharp(beside).raw().toBuffer({ resolveWithObject: true });
+      const near = Array.from({ length: n.info.height }, (_, y) => { let x = n.info.width - 1; while (x >= 0 && n.data[(y * n.info.width + x) * n.info.channels] < HALF) x -= 1; return n.info.width - 1 - x; });
       const faults = [];
-      for (const [side, t] of [['the far side', far], ['the top', top], ['the foot', foot]]) {
+      for (const [side, t] of [['the far side', far], ['the top', top], ['the foot', foot], ['the near side', near]]) {
         const j = judge(t);
         if (j.range < 10) faults.push(`${face}: ${side} moves ${j.range} px`);
         if (j.turns < 3) faults.push(`${face}: ${side} turns ${j.turns} times`);

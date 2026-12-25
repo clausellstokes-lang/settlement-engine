@@ -299,6 +299,7 @@
    stands nearer the fade and no box moves; each page's four strips, shifted by its own number, are drawn on the wider
    bands, so each page keeps its own edge. No percentage in the two lengths: the box and its mask read the same ones. */
 @media (min-width: 601px) {
+  .page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content::before,
   .page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
     --paper-dl: calc(var(--wash-dl) + clamp(0px, (100vw - var(--frame-max)) / 2 - var(--wash-dl) - 24px, 160px));
     --paper-dr: calc(var(--wash-dr) + clamp(0px, (100vw - var(--frame-max)) / 2 - var(--wash-dr) - 24px, 160px));
@@ -478,6 +479,39 @@
     background-color: var(--box-foot-tone);
     border-image: linear-gradient(var(--box-foot-tone), var(--box-foot-tone)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
   }
+  /* ITS SIDE TOWARD THE SHEET, WHERE THE SHEET HAS ENDED (2026-12-25): a sheet ends with its last line and the bookmark stays to the page's
+     end, so there the box hangs past the sheet's foot, and the side that lies on the sheet everywhere else stood bare and straight on the
+     picture. It is torn as its free sides are, outward, in the same tone, so over the sheet nothing of it shows. It opens under the box's
+     head, where the settlement's dark bar may stand beside it. */
+  .page-wash[data-paper] .lk-dr::after {
+    --box-foot-tone: color-mix(in srgb, var(--sem-page-bg) 99%, var(--oc-ink-body));
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: 2rem;
+    bottom: 0;
+    left: 100%;
+    width: var(--wash-box-dr);
+    background-color: var(--box-foot-tone);
+    border-image: linear-gradient(var(--box-foot-tone), var(--box-foot-tone)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
+    mask-image: linear-gradient(to bottom, transparent, var(--sem-page-bg) 3rem), linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-r), var(--paper-strip-b);
+    mask-clip: no-clip;
+    mask-size: 100% calc(100% + var(--wash-box-db)), 100% calc(100% + var(--wash-box-db)), var(--wash-box-dr) var(--box-len), var(--box-len) var(--wash-box-db);
+    mask-position: 0 0, 0 0, right 0 top calc(1024px - var(--paper-or)),
+      left calc(1024px - var(--paper-ob) - var(--wash-box-dl) - var(--lk-bm-w, var(--lk-bm-box))) bottom calc(0px - var(--wash-box-db));
+    mask-repeat: no-repeat, no-repeat, repeat-y, repeat-x;
+    mask-composite: intersect, subtract, add;
+  }
+  .page-wash[data-paper] .lk-dr-frame--right .lk-dr::after {
+    left: auto;
+    right: 100%;
+    width: var(--wash-box-dl);
+    mask-image: linear-gradient(to bottom, transparent, var(--sem-page-bg) 3rem), linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-b);
+    mask-size: 100% calc(100% + var(--wash-box-db)), 100% calc(100% + var(--wash-box-db)), var(--wash-box-dl) var(--box-len), var(--box-len) var(--wash-box-db);
+    mask-position: 0 0, 0 0, left 0 top calc(1024px - var(--paper-ol)),
+      left calc(1024px - var(--paper-ob) + var(--wash-box-dl)) bottom calc(0px - var(--wash-box-db));
+  }
 }
 /* ── PAPER 7, (3c): THE "JUMP TO" ROW ON THE PAGE'S OWN PAPER ───────────────────────────────────────────────────────────
    (the twenty-third chair's order of 17:54 UTC on 2026-12-19, from its look at a phone's width: the row sat on a flat band of
@@ -571,7 +605,7 @@
 }
 @media print {
   .page-wash[data-sheet="dossier"] .dossier-ground::after,
-  .page-wash .lk-dr::before { content: none; }
+  .page-wash .lk-dr::before, .page-wash .lk-dr::after { content: none; }
 }
 
 /* ── POP-UPS 6, unit (7) ────────────────────────────────────────────────────────────────────────────────────────────
@@ -638,12 +672,6 @@
    than the window (`--wash-fband`, the footer's own torn head over its lower part), then the footer. No page's paper runs on under the
    footer any more. The last thing on a sheet brings no margin of its own (siteGrammar.css, 1), so the rule holds for each page.
    A phone's ground is the paper's own tone: there the text ends, and 40 px lower the footer begins (4 and 6 above). */
-/* A PAGE SHORTER THAN ITS BOOKMARK is as long as the bookmark: the box hangs on the sheet's side, and past the sheet's foot that side of it
-   would stand bare and straight on the picture. The three numbers are the bookmark's own (organic/DossierRail.jsx: where the box and the
-   tab begin on the page at rest, and the box's height); they are there only while the box stands. */
-@media (min-width: 80rem) {
-  .page-wash[data-sheet="dossier"] .lk-dr-frame .lk-sl-sheet { min-height: calc(min(var(--lk-bm-at) + var(--lk-bm-h), 100vh - var(--sf-footer-inset, 0px)) - var(--lk-bm-rest)); }
-}
 /* ON A SETTLEMENT'S PAGE LIKEWISE: whatever stands last on a tab, as deep as it lies, keeps none of the room it holds against what would
    follow it (a block's, a fold's, an entry's, the sharing form's), so every tab's paper ends the same length under its last line. */
 .page-wash[data-sheet="dossier"] .lk-page > :last-child,
