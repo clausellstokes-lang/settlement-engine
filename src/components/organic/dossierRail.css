@@ -87,19 +87,22 @@
     .lk-sl:has(.lk-dr-pin) .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
     .lk-sl-sheet:has(> .lk-dr-pin) { display: grid; grid-template-columns: minmax(0, 1fr); }
     .lk-sl-sheet:has(> .lk-dr-pin) > .lk-sl-column { grid-area: 1 / 1; overflow-x: hidden; overflow-x: clip; }
-    /* THE ONE SPOT (the twentieth chair's T-51 point 1 (g) (viii)): the box and its ribbon keep one spot on the screen from the first
-       pixel of scroll: the pin sticks at the box's rest top (--lk-bm-rest, the tab's first line at scroll 0, handed by the part with
-       the box's whole height --lk-bm-h). On a short window the box stands just high enough to fit whole between the header's foot
-       (or a pinned bar's, --lk-bm-top) and the footer strip's top, never above its own card, which clips it (--lk-bm-card); where
-       even that does not fit, its list (else its body) scrolls inside it. THE SPOT AT THE BAR'S FOOT (the owner's words of 2026-12-15,
-       X-2 point 3 (b); DRAFT ACTIONS 6, S2): the spot's top is the dark bar's foot as it stands at scroll 0 (--lk-bm-at, with the part's
-       one named offset); the pin still sticks at its own place, and the box is drawn that far above it. THE BOX'S WIDTH (the chair's
+    /* THE SPOT IT OPENS AT, AND THE PLACE IT KEEPS (the owner's word of 2026-12-25: the bookmark "should travel up to the top with the
+       initial scroll down but not all the way to where it is flush with the arrow, but an appropriate high place for a bookmark, and
+       there it will find its place to stay"; before, by the word of 2026-12-15, it held one spot from the first pixel of scroll).
+       At scroll 0 the box stands at its spot, on the search line's line (--lk-bm-at, handed by the part as --lk-bm-rest, the tab's
+       first line, and --lk-bm-h, the box's whole height, are); it rises with the page to --_bm-stay, a clear gap under the header's
+       foot (or a pinned bar's, --lk-bm-top), and stays there to the page's end. The pin sticks where the box, drawn that far above
+       it, stands at that place. On a short window the box opens just high enough to fit whole above the footer strip's top, never
+       above its own card, which clips it (--lk-bm-card); where even that does not fit, its list (else its body) scrolls inside it,
+       and once it has risen it has the room of its place (`data-risen`). THE BOX'S WIDTH (the chair's
    ruling of 20:17 UTC on S3): the width the part hands (--lk-bm-w: up to 13.5rem where the margin holds it), else its least. */
     .lk-dr-pin {
       display: block; grid-area: 1 / 1; justify-self: start; align-self: start; width: 0; height: 0;
       --_bm-rest: var(--lk-bm-rest, var(--lk-bm-top, var(--lk-sl-dock))); --_bm-floor: var(--sf-footer-inset, 0px);
       --_bm-spot: clamp(max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-bm-card, 0px), min(var(--lk-bm-clear, 0px), var(--lk-bm-at, var(--_bm-rest)), 100vh - var(--_bm-floor) - var(--lk-bm-least, 100vh))), 100vh - var(--_bm-floor) - var(--lk-bm-h, 0px), var(--lk-bm-at, var(--_bm-rest)));
-      position: sticky; top: var(--_bm-rest); z-index: 2;
+      --_bm-stay: min(var(--_bm-spot), var(--lk-bm-top, var(--lk-sl-dock)) + var(--lk-stay));
+      position: sticky; top: calc(var(--_bm-rest) - var(--_bm-spot) + var(--_bm-stay)); z-index: 2;
     }
     .lk-dr[data-scrolls] > .lk-dr__body { overflow-y: auto; }
     .lk-dr {
@@ -108,6 +111,7 @@
       background-color: var(--sem-page-bg);
       border-image: var(--wash-box-l) 0 fill / 0 / var(--wash-box-dt) 0 var(--wash-box-db) var(--wash-box-dl);
     }
+    .lk-dr-frame[data-risen] .lk-dr { max-height: calc(100vh - var(--_bm-floor) - var(--_bm-stay)); }
     /* THE HEAD LINES (BOX FOLDS 1, F2): "Jump to" over the list and "Actions" over the actions, each the kit's section fold (its
        pointer, its marker hidden, its 44 px target, ITS MARK: organicDevices.css, `.lk-secfold__summary::after`, never copied here),
        the fold's own rule and room taken off; the line whole the one press target, its words at the left and the mark at the box's
@@ -137,7 +141,7 @@
     .lk-dr__actions:has(> .lk-dr__head:not([open])) { padding-bottom: 0; }
 
     /* AT THE PAGE'S END THE BOX STAYS (the owner's order of 2026-12-23, in place of T-26 point 2 (e)'s fade over the last 9rem of
-       scroll): the picture is seen at the top of a page now, and there the box goes with the sheet and fades (lib/topPicture.js). */
+       scroll): the picture is seen at the top of a page now, and there the box goes with its dossier (lib/topPicture.js). */
 
     /* THE SIDE, A PREFERENCE (T-26 point 2 (j)): at the right the pin stands at the sheet's right edge and the box hangs beyond it,
        its free sides mirrored. The floating scroll buttons and the card of next steps stand at the window's lower
@@ -145,7 +149,7 @@
     .lk-dr-frame--right .lk-dr-pin { justify-self: end; --_bm-floor: 11.5rem; }
     .lk-dr-frame--right .lk-dr {
       right: auto; left: 1px;
-      max-height: calc(100vh - max(var(--_bm-spot), var(--lk-dr-top, 0px)) - var(--_bm-floor));
+      max-height: calc(100vh - max(var(--_bm-stay), var(--lk-dr-top, var(--_bm-spot))) - var(--_bm-floor));
       border-image: var(--wash-box-r) 0 fill / 0 / var(--wash-box-dt) var(--wash-box-dr) var(--wash-box-db) 0;
     }
   }
