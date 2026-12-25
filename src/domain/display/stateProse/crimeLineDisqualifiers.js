@@ -110,18 +110,30 @@ const VIEWS = new Map();
  * @returns {T}
  */
 export function corpusAdmittingCrimeLines(corpus, blockId, facts) {
+  return corpusAdmittingLines(corpus, blockId, facts, CRIME_LINE_DISQUALIFIERS, CRIME_LINE_FACTS);
+}
+
+/**
+ * The same draw for any table of this shape (the seat's lines: `seatLineDisqualifiers.js`).
+ * @template T, F
+ * @param {T} corpus @param {string} blockId @param {F} facts
+ * @param {Readonly<Record<string, Readonly<Record<number, Readonly<{ falseWhere: string | ReadonlyArray<string> }>>>>>} table
+ * @param {Readonly<Record<string, (facts: F) => boolean>>} tests
+ * @returns {T}
+ */
+export function corpusAdmittingLines(corpus, blockId, facts, table, tests) {
   const c = /** @type {Record<string, { pools?: Record<string, ReadonlyArray<{ vid?: unknown }>> } & Record<string, unknown>>} */ (/** @type {unknown} */ (corpus));
   const block = c?.[blockId];
   if (!block?.pools) return corpus;
   /** @type {Record<string, ReadonlyArray<{ vid?: unknown }>>} */ const pools = {};
   /** @type {string[]} */ const struck = [];
-  for (const [key, declared] of Object.entries(CRIME_LINE_DISQUALIFIERS)) {
+  for (const [key, declared] of Object.entries(table)) {
     const [b, pool] = [key.slice(0, key.indexOf('::')), key.slice(key.indexOf('::') + 2)];
     const variants = block.pools[pool];
     if (b !== blockId || !Array.isArray(variants)) continue;
     const kept = variants.filter((v) => {
       const d = typeof v?.vid === 'number' ? declared[v.vid] : undefined;
-      const out = Boolean(d && CRIME_LINE_FACTS[d.falseWhere](facts));
+      const out = Boolean(d && [d.falseWhere].flat().some((where) => tests[where](facts)));
       if (out) struck.push(`${pool}#${v.vid}`);
       return !out;
     });

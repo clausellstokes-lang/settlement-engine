@@ -11,7 +11,7 @@ import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.j
 import { nameMarkPrinted } from '../../../domain/display/institutionDisplayName.js';
 import { institutionProvenanceOf } from '../../../domain/provenance/rosterProvenance.js';
 import { isFabricInstitution } from '../../../data/institutionalCatalog.js';
-import { houseBacksShownOf } from '../../../domain/dossier/powerSupport.js';
+import { houseBacksOnPageOf } from '../../../domain/dossier/powerSupport.js';
 import { walkUserEdits } from '../../../domain/userEdits.js';
 import { cardHouseOf, facesByHouse } from '../../../domain/people/cardPowers.js';
 import { seatHouseFaceOf } from '../../../domain/dossier/seatHolder.js';
@@ -84,7 +84,7 @@ function serviceRows(availableServices) {
 export function institutionsWithServices(settlement, { audience = 'player' } = {}) {
   // BH: on the owner's own page a house's card also carries the rows derived from it at print.
   const rows = serviceRows(servicesShownOf(settlement, { audience }));
-  const backers = houseBacksShownOf(/** @type {any} */ (settlement) || {});
+  const backers = houseBacksOnPageOf(/** @type {any} */ (settlement) || {});
   // PEOPLE-6 LINKS: each house's face, the card whose `institution.key` is the row's name.
   const faces = facesByHouse(/** @type {any} */ (settlement)?.npcs);
   // (PC) (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19, opened at 17:25 UTC): every other person of the record whose

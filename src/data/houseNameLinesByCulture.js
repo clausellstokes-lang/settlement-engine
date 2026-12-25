@@ -452,8 +452,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // City hall
     twin(/\blower magistrates\b/g, 'lower judges'),
     twin(/\bLower magistrates\b/g, 'Lower judges'),
-    twin(/\bimpressive civic building\b/g, 'the hall of the khan\'s governor'),
-    twin(/\bImpressive civic building\b/g, 'The hall of the khan\'s governor'),
+    twin(/\bimpressive civic building\b/g, 'the great hall of the city'),
+    twin(/\bImpressive civic building\b/g, 'The great hall of the city'),
     // Courthouse
     twin(/\ba borough court\b/g, 'the judge\'s court'),
     twin(/\bA borough court\b/g, 'The judge\'s court'),

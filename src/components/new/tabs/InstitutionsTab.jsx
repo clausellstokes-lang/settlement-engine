@@ -306,7 +306,7 @@ function BacksEditor({ label, powers, selected, authored, onDone, onRevert, onCl
  * One institution: what it is, the powers it backs, then the doors to the services it renders
  * (X-35, X-40, X-45). Mounted by the tab and, through its own card, by the dossier search
  * (BUILD-W2-SEARCH U2). `backs`
- * is the house's list from `houseBacksShownOf`; `canAuthor` and `index` arm the editor. `fabric` (X-46
+ * is the house's list from `houseBacksOnPageOf`; `canAuthor` and `index` arm the editor. `fabric` (X-46
  * car 3) marks the place rather than a house: no Backs line and no editor.
  */
 export function InstitutionCard({ inst, category, label, services, backs = [], authored = false, canAuthor = false, index = -1, powers = [], fabric = false, face = null, connections = [], seatFaced: seatFacedRow = false, settlement = null, crisisMark = null, audience = undefined }) {

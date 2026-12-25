@@ -26,7 +26,7 @@ import { generateSettlementPipeline, regenHistoryPipeline } from '../../src/gene
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { CAPTURE_LINES } from '../../src/data/people/dmPowerLines.js';
-import { HISTORICAL_EVENTS_DATA, LEGITIMACY_HELD_TWINS, historyDescVariantsOf, ownEventPlace, tensionWording } from '../../src/data/historyData.js';
+import { HISTORICAL_EVENTS_DATA, LEGITIMACY_HELD_TWINS, historyDescVariantsOf, ownEventPlace, ruleIsAccepted, tensionWording } from '../../src/data/historyData.js';
 import { renderHistoryTemplate } from '../../src/generators/historyTemplate.js';
 import { shapeYieldingKey } from '../../src/domain/facts/shapingEvent.js';
 import { generalDeskLines } from '../../src/components/new/generalDeskRead.js';
@@ -109,9 +109,9 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
     expectNoSeedFailures(failures, 'T1: one past event, one place and one age, wherever it is told');
   }, 600000);
 
-  it('(d) C26840: the adversarial rung says the ruler is ahead, as its relation row does', () => {
+  it('(d) C26840: the adversarial rung claims no victory for either side beside a crime wave, as its relation row does', () => {
     const f = { ruler: 'Grand Guild Consortium', underworld: "The Thieves' Guild", agents: [] };
-    expect(CAPTURE_LINES.adversarial[0](/** @type {any} */ (f))).toMatch(/^The Thieves' Guild works against the Grand Guild Consortium, and the Grand Guild Consortium is ahead\. Nobody at its head answers to the criminals\.$/); // NAMES-1 (CN1): the article
+    expect(CAPTURE_LINES.adversarial[0](/** @type {any} */ (f))).toMatch(/^The Thieves' Guild works against the Grand Guild Consortium and has not got the better of it\. Nobody at its head answers to the criminals\.$/); // NAMES-1 (CN1): the article
   });
 
   /** The census's towns that printed "widely questioned" beside an approved or endorsed seat at the base (8 of the 720). */
@@ -139,9 +139,10 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
     const failures = collectSeedFailures(['r2s-infiltrated-hamlet-594', ...STRIDE], (seed) => {
       const s = born(seed);
       const twinned = s.history.currentTensions.filter((/** @type {any} */ t) => twins.has(t.description) || (t.plotHooks || []).some((/** @type {string} */ h) => twins.has(h)));
-      expect(twinned.length === 0 || s.powerStructure.publicLegitimacy.isApproved === true).toBe(true);
+      // SLIPS POWER 2026-12-25: a rule that people put up with is an accepted one too, for the Power page says so
+      expect(twinned.length === 0 || ruleIsAccepted(s.powerStructure.publicLegitimacy)).toBe(true);
     });
-    expectNoSeedFailures(failures, 'C26792: no twin beside a seat the record does not call approved');
+    expectNoSeedFailures(failures, 'C26792: no twin beside a seat the record does not call accepted');
     // BORN UNDER LAW 1 (THE FLIP, CLOSE-6 F-FORTUNE-3, 2026-11-23; the chair's ruling, COMMON-RULES 14 (c)): this KEEP's case, a seat
     // accepted at the history step and unapproved at the end, is extinct lit: it holds on none of 2,280 lit births searched (r2r
     // 0..199 and r2s 0..11, all sizes; 8 accepted at the history step, none of them unapproved at the end). PLAUSIBLE, by reading:
@@ -150,7 +151,7 @@ describe('BAR4-HISTORY T1: one past event, one telling', () => {
     // Tolerated at the end (probed), so its own form, true there, prints. The lit STRIDE arm above is the guard lit.
     const lawOne = generateSettlementPipeline({ ...cfgFor('r2s-infiltrated-hamlet-594'), _seatLawVersion: 1, _fortuneLawVersion: 1 }, null, { seed: 'r2s-infiltrated-hamlet-594', customContent: {} });
     expect(lawOne.powerStructure.publicLegitimacy.label, 'anchored: under law 1 the seat ends Tolerated').toBe('Tolerated');
-    expect(lawOne.history.currentTensions.find((/** @type {any} */ t) => t.type === 'legitimacy_crisis').description).toMatch(/openly and widely questioned/); // KEEP: its own form, true there
+    expect(lawOne.history.currentTensions.find((/** @type {any} */ t) => t.type === 'legitimacy_crisis').description).toBe(Object.values(LEGITIMACY_HELD_TWINS)[1]); // SLIPS POWER 2026-12-25: Tolerated reads the twin
   }, 300000);
 
   it('(f) C26792: the history section regeneration derives the same line (the chair\'s condition 3)', () => {

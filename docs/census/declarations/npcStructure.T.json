@@ -595,7 +595,7 @@
     },
     {
       "id": "military__stable__subordinate.position",
-      "text": "Leads a squad on routine work in quiet times.",
+      "text": "Leads a squad on routine work.",
       "needs": [],
       "excludes": [
         "crisis"
@@ -863,7 +863,7 @@
     },
     {
       "id": "economy__stable__dominant.position",
-      "text": "Heads the leading house in the trade in quiet times, with a secure hold and a real say.",
+      "text": "Heads the leading house in the trade, with a secure hold on it and a real say.",
       "needs": [],
       "excludes": [
         "crisis"
@@ -1155,7 +1155,7 @@
     },
     {
       "id": "crafts__stable__dominant.position",
-      "text": "Heads the leading house in the trade in quiet times, with a secure hold and a real say.",
+      "text": "Heads the leading house in the trade, with a secure hold on it and a real say.",
       "needs": [],
       "excludes": [
         "crisis"
@@ -2033,7 +2033,7 @@
     },
     {
       "id": "magic__stable__dominant.position",
-      "text": "Heads the casters in quiet times, when their place is secure and their spells are wanted.",
+      "text": "Heads the casters, whose place is secure and whose spells are wanted.",
       "needs": [],
       "excludes": [
         "crisis"

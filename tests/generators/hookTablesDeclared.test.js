@@ -76,12 +76,12 @@ describe('the history hooks declare what their event does not guarantee', () => 
   it('a current tension stores only the hooks the final record admits, as text; the timeline stores text', () => {
     // The expectation is the test's own (not read from the data), so it reds on a base that declares nothing.
     const declared = new Map([
-      ['the ailing ruler wants a final errand', { excludes: ['ruler: council'] }],
+      ['someone who hopes to lead next wants an errand', { excludes: ['ruler: council'] }], // SLIPS POWER 2026-12-25: no ailing ruler, where the ruler is well and is chosen
       ['someone is poisoning the ruler slowly', { excludes: ['ruler: council'] }],
       ['a hidden ledger documenting wage theft', { needs: ['tier: >= town'] }],
       ['someone is sabotaging both guilds', { needs: ['market', 'guild'] }], // BAR3-PLACES-3 (2026-11-15, C13868)
       ['a store of the scarce goods', { needs: ['market'] }], // W2-FIX-DATA-HISTORY item G: the hook's words (was "a warehouse full of")
-      ['a guard captain is on the payroll', { needs: ['guardPresence'] }],
+      ['one of the watch is on the payroll', { needs: ['guardPresence'] }],
       ['a ledger names who was warned', { needs: ['market'] }],
       ['something built to hold back the water', { needs: ['navigable'] }],
       ['the flood uncovered an old foundation', { needs: ['navigable'] }],

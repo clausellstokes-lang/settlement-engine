@@ -121,7 +121,7 @@ const nobleMinorRung = (tier, ctx) => tier === 'town'
     ? 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.'
     : LESSER_LANDED)
   : (merchantsBeside(ctx).length
-    ? 'Noble families with hereditary land rights and traditional privileges; active in local politics.'
+    ? 'Noble families with land and old privileges; active in local politics.'
     : LESSER_LANDED);
 /** The seat's respect lines and their twins under a legitimacy crisis (P4). @type {ReadonlyArray<readonly [string | RegExp, string]>} */
 const SEAT_UNDER_CRISIS = Object.freeze([
@@ -193,10 +193,10 @@ const CLAIM_RUNGS = Object.freeze([
     minor: (/** @type {string} */ tier, /** @type {RungContext} */ ctx) => COUNCIL_SEAT.test(ctx.governing)
       ? 'Organized criminal network controls the black market and several informal revenue streams; present in council discussions through intermediaries.'
       : SMALL_TIERS.includes(tier)
-        ? 'A local protection operation tolerated because the alternative is open conflict with people who know the terrain better.'
+        ? 'A local protection operation; its people know the ground better than anyone sent after them.'
         : CRIMINAL_IN_SHADOWS,
     suppressed: (/** @type {string} */ tier) => SMALL_TIERS.includes(tier)
-      ? 'A local protection operation tolerated because the alternative is open conflict with people who know the terrain better.'
+      ? 'A local protection operation; its people know the ground better than anyone sent after them.'
       : CRIMINAL_KEEPS_OUT_OF_SIGHT })),
   // TAIL-POWERS-B-3 batch 7 (row 29025): the ladder's own line, drawn or settled, read at Suppressed (true at Minor, so left there)
   { claim: CRIMINAL_IN_SHADOWS, minor: () => null, suppressed: () => CRIMINAL_KEEPS_OUT_OF_SIGHT },

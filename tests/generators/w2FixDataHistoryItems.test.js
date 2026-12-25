@@ -343,7 +343,7 @@ describe('W2-FIX-DATA-HISTORY item G: the succession, the shortage, the purge an
   for (const [seed, words, anchor] of /** @type {const} */ ([
     // [seed, the words (each was a plain-literal alternation), a phrase its own current tensions print]
     // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): rww-hamlet-calm-6 -> -125, the lowest ruled by an Elder Council that holds the succession quarrel
-    ['rww-hamlet-calm-125', ['The ailing ruler wants a final errand'], 'People are arguing about who will lead next'], // pf-160's case: an Elder Council, and the succession quarrel whose hooks would carry it
+    ['rww-hamlet-calm-125', ['The ailing ruler wants a final errand', 'Someone who hopes to lead next wants an errand'], 'People are arguing about who will lead next'], // pf-160's case: an Elder Council, and the succession quarrel whose hooks would carry it
     ['rww-village-under_siege-4', ['A warehouse full of the scarce goods'], 'A store of the scarce goods is being kept off the market on purpose'], // ww-1230: no warehouse
     ['rww-metropolis-infiltrated-1', ['of enemy agents in the settlement', 'enemy agents within the settlement'], 'A dispute with a partner settlement over the terms of trade'], // ww-1261: nobody there knows
   ])) {
