@@ -31,6 +31,7 @@ import { SPILL_KEY, clearSpill } from '../../src/lib/analyticsQueueState.js';
 const BL = vi.hoisted(() => ({ canonize: true, fullEditor: true }));
 vi.mock('../../src/config/bookmarkLines.js', () => ({
   get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; },
+  exportLineShown: () => true, // the export's line, closed until launch since 2026-12-25, opened here with the two
 }));
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
 import { useStore } from '../../src/store/index.js';
@@ -312,7 +313,9 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
     // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): a visitor's tab with no list prints no part (was three heads, which now list)
     // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part; was: no rail and no row
     const short = await mount(partOf(P, kind({ save: null, heads: 0 }), handlersOf(kind())));
-    expect(short.container.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'a visitor\'s tab that prints no part: the rail and the row').toBe(2);
+    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the row holds "Actions" alone, so a visitor with none has the rail and no row
+    expect(short.container.querySelectorAll('.lk-dr').length, 'a visitor\'s tab that prints no part: the rail').toBe(1);
+    expect(short.container.querySelectorAll('.lk-sl-jump').length, 'and no row').toBe(0);
     expect([...short.container.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
   }, 120000);
 });
@@ -365,7 +368,7 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
   }, 120000);
   // RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit; old beside new in its STATE): the one head line with "Hide"
   // is gone; each part of the box has its own head line, "Jump to" over the list and "Actions" over the actions (THE FOLDS, below).
-  test('THE HEAD LINES: "Jump to" over the list and "Actions" over the actions, each a native disclosure (or "Actions" alone where no list stands); THE ROW: "Jump to" and one control "Actions"', async () => {
+  test('THE HEAD LINES: "Jump to" over the list and "Actions" over the actions, each a native disclosure (or "Actions" alone where no list stands); THE ROW: one control, "Actions"', async () => {
     const P = await loadPart();
     // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): a page of three heads lists them; "Actions" alone stands on a page that prints no part (was three heads)
     // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part ("Actions" alone stood on a page of no part)
@@ -376,7 +379,7 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       expect([...container.querySelectorAll('.lk-dr details[data-part] > summary')].map((s) => s.textContent), `${heads} heads: the head lines`).toEqual(labels);
       const row = container.querySelector('.lk-sl-jump');
       expect(row, `${heads} heads: the row`).toBeTruthy();
-      expect(row.querySelectorAll('select').length, `${heads} heads: the select`).toBe(1);
+      expect(row.children.length, `${heads} heads: nothing beside it`).toBe(1); // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it")
       expect(row.querySelector('details > summary.lk-dr-row__ctl').textContent).toBe('Actions');
       cleanup();
     }

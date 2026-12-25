@@ -545,6 +545,11 @@
 @media (max-width: 600px) {
   .page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { border-bottom-color: var(--_hairline); --jump-db: 0px; }
 }
+/* THE ROW STANDS ON THE SEARCH'S LINE AT REST (the owner's words of 2026-12-25; organic/sectionList.css): there it is one word on the page's
+   own paper, so its layer, its backing and its line are drawn only while it is docked. */
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump[data-lifted]:not([data-docked]) { border-bottom-color: transparent; }
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump[data-lifted]:not([data-docked])::before,
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump[data-lifted]:not([data-docked])::after { content: none; }
 /* ── PAPER 9, (8): THE STRIP ABOVE THE DOCKED ROW ───────────────────────────────────────────────────────────────────────
    (the twenty-fourth chair's word of 04:02 UTC on 2026-12-20; item (R3) of the list to fix afterwards). Docked under the site's header,
    the column's words showed in the last 4 to 8 px above the row's top, where the header's thinned lower edge and the row's top tear

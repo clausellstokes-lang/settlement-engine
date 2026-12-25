@@ -7,7 +7,7 @@
 
 .tp-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 2.5rem; padding-top: 1.5rem; align-items: start; }
 /* (T3, STEP 5) with nothing picked the list takes the sheet's width, as the dossier's own lists do; a pick stands beside it */
-.tp-body:has(> .tp-pick:empty) { grid-template-columns: minmax(0, 1fr); }
+.tp-body:has(> .tp-pick:empty), .tp-body:not(:has(> .tp-pick)) { grid-template-columns: minmax(0, 1fr); }
 .tp-body > .tp-pick:empty { display: none; }
 /* THE ADDING PAGES' TWO PARTS (LISTS 1): the names to press, and the narrower column that explains, there from the start */
 .tp-body--names { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); gap: 2rem; }
@@ -133,7 +133,7 @@
    (the kit's `.lk-search`), its label printed above; the temporary text in the site's second ink at full strength. */
 .tp-find { margin-bottom: 1.25rem; }
 .tp-find__field { display: block; }
-.tp-find__input { display: block; width: 100%; max-width: 32rem; }
+.tp-find__input { display: block; width: 100%; }
 .tp-find__input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
 
 /* THE SLIDERS on the page of who a house backs (TOWN SECOND 5, unit 3; the chair's ruling of 14:57 UTC on 2026-12-20, point 5): the
@@ -141,7 +141,7 @@
    src/styles/createForms.css (`.sg .cr-slider`), which this page does not load: no new look. The columns are the chair's (16:19 UTC):
    11rem for a power's name, which still wraps where longer, the slider, 3rem for the share. */
 .tp-page .cr-slider { display: grid; grid-template-columns: 11rem 1fr 3rem; align-items: center; gap: var(--space-4); min-height: 32px; }
-.tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
+.tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-strong); }
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 
 /* each line of what follows is a sentence that may take two rows: a little room parts one from the next */

@@ -149,8 +149,7 @@ export default function CascadePreviewPanel({ onClose, onCommit }) {
       data-preview-class={previewClass}
       onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose?.(); } }}
       style={{
-        margin: `0 auto ${SP.sm}px`,
-        maxWidth: 720,
+        margin: `0 0 ${SP.sm}px`,
         borderBottom: `1px solid ${BORDER}`,
         display: 'flex', flexDirection: 'column',
         fontFamily: sans,

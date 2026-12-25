@@ -6,7 +6,7 @@
  */
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
-import { PAGE_MAX } from '../theme.js';
+import { DOSSIER_MAX } from '../dossier/dossierMax.js';
 
 /** The town's own page, and the bookmark in it, whose lines hold the save and so leave the question standing. */
 const TOWN = '.lk-dossier-card';
@@ -53,9 +53,9 @@ export default function LeaveQuestion({ name, turn, onDiscard, onAway }) {
     return () => { for (const kind of ['click', 'input', 'keydown']) document.removeEventListener(kind, on, true); };
   }, [onAway]);
   return (
-    <div ref={box} className="lk-question-on-sheet lk-question-leave" style={{ maxWidth: PAGE_MAX }}>
+    <div ref={box} className="lk-question-on-sheet lk-question-leave" style={{ maxWidth: DOSSIER_MAX }}>
       <InPlaceQuestion key={turn} title="Leave without saving?" body={`${name || 'This settlement'} is lost if you leave now.`}
-        cancelLabel={null} confirmLabel="Discard" tall onConfirm={onDiscard} onCancel={onAway} />
+        cancelLabel={null} confirmLabel="Discard" onConfirm={onDiscard} onCancel={onAway} />
     </div>
   );
 }

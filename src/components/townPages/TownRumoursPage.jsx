@@ -295,10 +295,10 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
               </>
             )}
           </div>
-          <aside className="tp-pick">
-            {hash.list}
-            <Told teller={teller} explain={explain} />
-            {stands && (
+          {stands && ( // a rumour that is not here changes nothing: no column stands beside that one line
+            <aside className="tp-pick">
+              {hash.list}
+              <Told teller={teller} explain={explain} />
               <div className="tp-follows" aria-live="polite">
                 <p className="tp-changes__head">{W.changes}</p>
                 {no && <p className="tp-line" role="status" data-town-refusal={no.code}>{refusalLine(no.code, townName, no.detail)}</p>}
@@ -307,8 +307,8 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
                 {told?.map(([label, line]) => <ToldPart key={label} label={label} lines={[line]} data-town-now={label} />)}
                 {told && <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>}
               </div>
-            )}
-          </aside>
+            </aside>
+          )}
         </div>
       )}
       {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}

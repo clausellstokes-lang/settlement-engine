@@ -163,10 +163,11 @@
 .lk-session__top .lk-head__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lk-session__body { flex: 1; min-height: 0; display: flex; justify-content: center; }
 .lk-session__rail { flex-shrink: 0; width: 8.25rem; padding: 1.4rem 0 1.4rem 1.1rem; display: flex; flex-direction: column; align-items: flex-start; }
-.lk-session__column { flex: 1; min-width: 0; max-width: 51.25rem; overflow-y: auto; padding: 1.4rem 1.6rem 3.75rem; display: flex; flex-direction: column; gap: 1.6rem; scroll-padding-top: 0.75rem; }
+.lk-session__column { flex: 1; min-width: 0; overflow-y: auto; padding: 1.4rem 1.6rem 3.75rem; display: flex; flex-direction: column; gap: 1.6rem; scroll-padding-top: 0.75rem; }
+/* No more than four abreast in the state and two among the people, however wide the column (the owner's words of 2026-12-25: no extra columns). */
 /* The session's state (5.3): the four dimensions abreast where the column holds them, each a ruled row; the events and
    the faith's one line as lines of words. */
-.lk-session-state { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); column-gap: 1.5rem; margin: 0 0 0.6rem; }
+.lk-session-state { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(9rem, (100% - 4.5rem) / 4), 1fr)); column-gap: 1.5rem; margin: 0 0 0.6rem; }
 .lk-session-state__row { padding: 0.4rem 0; border-top: 1px solid var(--_hairline); }
 .lk-session-lines { display: flex; flex-direction: column; gap: 0.35rem; }
 .lk-session-line { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
@@ -175,7 +176,7 @@
 .lk-session-war__label { margin-right: 0.4rem; font-weight: 700; color: var(--_ink-strong); }
 .lk-session-war__label.is-grave { color: var(--_rubric); }
 /* The session's people (5.6): entries of the kit, two abreast where the column holds them. */
-.lk-session-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); column-gap: 1.5rem; }
+.lk-session-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(20rem, 100%), (100% - 1.5rem) / 2), 1fr)); column-gap: 1.5rem; }
 .lk-session-people > .lk-entry { border-top: 1px solid var(--_hairline); }
 /* The session's threads to pull (5.7): entries of the kit, each ruled off by a hairline. */
 .lk-session-hook { border-top: 1px solid var(--_hairline); }

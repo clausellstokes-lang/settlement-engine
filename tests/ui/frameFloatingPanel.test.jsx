@@ -132,7 +132,8 @@ describe('ON EVERY FACE (the four faces of the page)', () => {
       const sheet = c.querySelector('.lk-dr-frame .lk-sl-sheet');
       expect(sheet, 'the frame stands').not.toBeNull();
       // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part; was: the column alone in the sheet and no panel
-      expect([...sheet.children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-jump', 'lk-sl-column']);
+      // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): with no action there is no row
+      expect([...sheet.children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-column']);
       expect([...c.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
       expect(c.querySelector('.lk-dr__actions')).toBeNull();
     }, 120000);
@@ -167,6 +168,7 @@ describe('OPEN AT REST, WITH "Hide" (T-26 point 2 (f)); ONE PANEL; NOTHING TO SH
     const c = await mount(rail({ owner: false, n: 0 }));
     expect([...c.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
     expect(c.querySelector('.lk-dr__actions')).toBeNull();
-    expect([...c.querySelector('.lk-sl-sheet').children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-jump', 'lk-sl-column']);
+    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): with no action there is no row
+    expect([...c.querySelector('.lk-sl-sheet').children].map((e) => e.className)).toEqual(['lk-dr-pin', 'lk-sl-column']);
   });
 });

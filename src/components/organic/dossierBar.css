@@ -92,4 +92,4 @@
 .lk-db__row .lk-db__dot { flex: none; width: var(--_dot); text-align: center; }
 
 /* the players' link: by whom it is shared, on the paper under the bar (NEW WORDS 4, row 265) */
-.lk-db__said { margin: 0; padding: 0.75rem 1rem 0 clamp(1rem, 4%, 2.5rem); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
+.lk-db__said { margin: 0; padding: 0.75rem 1rem 0 clamp(1rem, 4%, 2.5rem); font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; color: var(--oc-ink-secondary); }

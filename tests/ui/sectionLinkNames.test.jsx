@@ -65,7 +65,6 @@ async function open(seed, face, group, tab) {
   return container;
 }
 const listOf = (c) => [...c.querySelectorAll('.lk-sl-list a')].filter((a) => a.getAttribute('href') !== '#top').map((a) => [a.getAttribute('href'), a.textContent]);
-const fieldOf = (c) => [...c.querySelectorAll('.lk-sl-select option')].filter((o) => o.value !== '#top').map((o) => [o.value, o.textContent]);
 const headOf = (c, href) => c.querySelector(`.lk-sl-column [id="${href.slice(1)}"]`);
 
 const SEED = 'dp-town-36';
@@ -78,7 +77,7 @@ describe('UNIT (d): A SECTION LINK SHOWS THE SECTION\'S NAME AND NOTHING ELSE', 
         const c = await open(SEED, face, group, tab);
         const links = listOf(c);
         expect(links.length, 'the page lists its sections').toBeGreaterThan(0);
-        expect(fieldOf(c), 'the phone\'s field names the same').toEqual(links);
+        expect(c.querySelector('.lk-sl-jump select'), 'no field names them a second time').toBeNull(); // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it")
         for (const [href, words] of links) {
           expect(words, href).toMatch(/\S/);
           expect(words, href).not.toMatch(/\(\d/); // anchored: the same words are found to hold text on the line above
@@ -145,7 +144,7 @@ describe('UNIT (e): EACH NAME ONCE ON THE INSTITUTIONS PAGE, THE LINK TO THE FIR
         const links = listOf(c);
         expect(new Set(links.map(([, w]) => w)).size, 'each name once').toBe(links.length);
         expect(links).toEqual([...firsts].map(([w, href]) => [href, w]));
-        expect(fieldOf(c)).toEqual(links);
+        expect(c.querySelector('.lk-sl-jump select')).toBeNull(); // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it")
       }, 120000);
     }
   }

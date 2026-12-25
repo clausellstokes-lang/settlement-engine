@@ -99,6 +99,8 @@ describe('(a), (b), (c), (g): THE SHEETS', () => {
   // foot (`--lk-bm-top`), else the site's header, to the sheet's foot. RE-AIMED BY DRAFT ACTIONS 5 to THE ONE SPOT (T-51 point 1
   // (g) (viii)): the pin sticks at the box's rest top (`--lk-bm-rest`); the box stands at its spot, never above that foot or its card,
   // and fits above the footer strip's top (e2e/bookmarks-one-spot.spec.js holds it on the page).
+  // RE-AIMED (the owner's word of 2026-12-25, the bookmark "should travel up to the top with the initial scroll down" and keep "an appropriate high place"): the pin
+  // sticks where the box stands at that place (`--_bm-stay`), no longer at its rest
   test('(b) AS SHORT AS WHAT IT HOLDS, (c) FROZEN: the pin stands at the sheet\'s start, the box as tall as what it holds, pinned under the dark bar\'s foot (else the site\'s header) to the sheet\'s foot', () => {
     expect(DESK).toMatch(/\.lk-dr-pin \{[^}]*align-self: start;[^}]*--_bm-rest: var\(--lk-bm-rest, var\(--lk-bm-top, var\(--lk-sl-dock\)\)\); --_bm-floor: var\(--sf-footer-inset, 0px\);[^}]*position: sticky; top: calc\(var\(--_bm-rest\) - var\(--_bm-spot\) \+ var\(--_bm-stay\)\);/); // RE-AIMED (the owner's word of 2026-12-25): the pin sticks where the box stands at the place it keeps
     expect(DESK).toMatch(/--_bm-stay: min\(var\(--_bm-spot\), var\(--lk-bm-top, var\(--lk-sl-dock\)\) \+ var\(--lk-stay\)\);/);
