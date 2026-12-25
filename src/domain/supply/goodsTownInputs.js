@@ -223,7 +223,7 @@ function townGrounds(record, config) {
   return grounds;
 }
 
-/** The lines the maker took off the trade lists, without the wares of the imports the maker put there. @param {any} config @returns {StruckLine[]} */
+/** The lines the maker took off the trade lists, without the wares of the imports the maker put there. @param {{ customTradeGoods?: Record<string, unknown> | null } | null | undefined} config @returns {StruckLine[]} */
 export function struckLines(config) {
   const { removed, removedImports, removedExports, imports } = config?.customTradeGoods || {};
   const named = (/** @type {unknown} */ labels) => arr(labels).map(String).filter((label) => label !== LUXURIES);
