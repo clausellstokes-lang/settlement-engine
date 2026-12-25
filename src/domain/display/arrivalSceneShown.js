@@ -16,9 +16,9 @@ import { magicAtHandOf } from '../magicAtHand.js';
 const PLENTY_OF_MAGIC = /So much spellwork is done here that the air prickles\.|People in the lanes of [^.]+ talk about spells as plainly as about the weather\.|Magic is a trade in [^.:]+ like any other: signs offer enchanting and identification by the hour\./;
 const PLAINER = 'Sigils are scratched into door frames here and there. Some of them work.';
 
-/** @param {unknown} scene the stored scene @param {unknown} settlement @returns {unknown} */
+/** @template T @param {T} scene the stored scene @param {unknown} settlement @returns {T} */
 export function arrivalSceneShown(scene, settlement) {
   const plain = typeof scene === 'string' && PLENTY_OF_MAGIC.test(scene) && !isMakersWords(/** @type {never} */ (settlement), scene) && magicAtHandOf(settlement) !== 'plenty'
     ? scene.replace(PLENTY_OF_MAGIC, PLAINER) : scene;
-  return churchLineShown(plain, /** @type {never} */ (settlement));
+  return /** @type {T} */ (churchLineShown(plain, /** @type {never} */ (settlement)));
 }
