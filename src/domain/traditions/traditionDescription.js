@@ -95,7 +95,7 @@ import { drawDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js'; import { crisisOf } from '../facts/crisisKind.js';
 import { isColourLine } from '../facts/factVocabulary.js'; import { pickKeyOf } from '../display/pickKey.js';
 import {
-  ACT_LEADS, CRISIS_SCOPED_ACTS, ELEMENT_GLOSS, CRISIS_SCOPED_ELEMENTS, KEEPER_HOUSES, HOUSE_FRAMES, POWER_FRAMES,
+  ACT_LEADS, LEADS_OVER_TWO_WEEKS, CRISIS_SCOPED_ACTS, ELEMENT_GLOSS, CRISIS_SCOPED_ELEMENTS, KEEPER_HOUSES, HOUSE_FRAMES, POWER_FRAMES,
   OWNER_FRAMES, CAUSE_FRAMES, DEAD_EVENT_TYPES, DEAD_EVENT_SEVERITIES, DEAD_EVENT_PHRASES, ECONOMY_FIT, ECONOMY_FRAMES,
   ECONOMY_RANKS, POWER_FRAME_VERBS, KEEPER_FRAMES_TOO,
 } from '../../data/traditionDescriptionTable.js';
@@ -528,7 +528,8 @@ function compose(recIn, settlementIn, audience, taken, face) {
 
   // S1 WHAT IS DONE: a lead (by act) and a gloss (by element), each a declared pool; a refused gloss and no twin: no S1
   // gloss, and the lead stands with what the name already says ("A procession.").
-  const lead = draw(leadPool, seed, `${id}#done`, `lead.${act}`, facts, CRISIS_SCOPED_ACTS.includes(act));
+  const drawnLead = draw(leadPool, seed, `${id}#done`, `lead.${act}`, facts, CRISIS_SCOPED_ACTS.includes(act));
+  const lead = Number(recordOf(rec.window).weeks) > 1 ? LEADS_OVER_TWO_WEEKS[/** @type {keyof typeof LEADS_OVER_TWO_WEEKS} */ (drawnLead)] ?? drawnLead : drawnLead; // two weeks are no day and no night
   const glossText = draw(glossPool, seed, `${id}#gloss`, `gloss.${element}`, facts, CRISIS_SCOPED_ELEMENTS.includes(element));
   if (!lead) return null;
   const s1 = glossText ? `${lead} that ${glossText}.` : `${lead}.`;
