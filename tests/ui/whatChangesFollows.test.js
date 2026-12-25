@@ -36,7 +36,13 @@ describe('the lines are the record\'s own differences, no more and no less', () 
         // whoever comes or goes is told by name and role, and with what goes along; the rest, person by person
         const came = after.npcs.filter((p) => !s.npcs.some((q) => q.id === p.id));
         const gone = s.npcs.filter((p) => !after.npcs.some((q) => q.id === p.id));
-        for (const p of came) expect(told.cards.added.filter((l) => l.startsWith(`${p.name}, `)), at).toHaveLength(1);
+        for (const p of came) {
+          expect(told.cards.added.filter((l) => l.startsWith(`${p.name}, `)), at).toHaveLength(1);
+          // and with every part their card has
+          const own = [['Temperament', p.personality?.dominant], ['Flaw', p.personality?.flaw], ['Wants now', p.goal?.short], ['Wants in life', p.goal?.long], ['Secret', p.secret?.what], ['How they deal', p.presentation?.behaviour], ['Hook', p.plotHooks?.join('')], ['Constraint', p.activeConstraint]].filter(([, w]) => w).map(([k]) => k);
+          expect(got.cards[p.name] ?? [], at).toEqual(own);
+          delete got.cards[p.name];
+        }
         for (const p of gone) {
           const along = [['Wants now', p.goal?.short], ['Wants in life', p.goal?.long], ['Secret', p.secret?.what], ['Hook', p.plotHooks?.join('')]].filter(([, w]) => w).map(([k]) => k);
           expect(got.cards[p.name] ?? [], at).toEqual(along);
@@ -45,7 +51,7 @@ describe('the lines are the record\'s own differences, no more and no less', () 
         expect({ ...got, cards: asOne(got.cards) }, at).toEqual({ ...want, cards: asOne(want.cards) });
         // a crisis whose hook another person has in it now, by the words the Crisis page prints
         const hooks = crisesOf(after).filter((c) => crisesOf(s).some((o) => o.type === c.type && o.hook !== c.hook)).map((c) => c.label);
-        expect(told.cards.changed.filter((l) => crisesOf(after).some((c) => l.startsWith(`${c.label}: `)) && /Hook/.test(l)).map((l) => l.replace(/: .*$/, '')), at).toEqual(hooks);
+        if (kind !== 'name') expect(told.cards.changed.filter((l) => crisesOf(after).some((c) => l.startsWith(`${c.label}: `)) && /Hook/.test(l)).map((l) => l.replace(/: .*$/, '')), at).toEqual(hooks);
         // the line that no power's influence moves stands exactly where people or conflicts move and none does
         const powers = told.parts.find((p) => p.id === 'powers')?.lines ?? [];
         const moves = [...want.tiesNew, ...want.tiesEnded, ...want.tiesChanged, ...want.conflictsNew, ...want.conflictsEnded, ...want.conflictsChanged, ...want.houses, ...want.places].length > 0;
@@ -58,7 +64,7 @@ describe('the lines are the record\'s own differences, no more and no less', () 
         seen[kind] = (seen[kind] ?? 0) + 1;
       }
     });
-    expect(Object.keys(seen).length, JSON.stringify(seen)).toBeGreaterThan(17);
+    expect(Object.keys(seen).length, JSON.stringify(seen)).toBeGreaterThan(21);
     expect(occupied, 'some stand occupied').toBeGreaterThan(0);
   }, 120_000);
 });

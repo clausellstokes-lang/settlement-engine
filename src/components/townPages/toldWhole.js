@@ -19,19 +19,18 @@ export function toldWhole(steps, isPressed, before, after, summarize, { altogeth
   const follows = followsTold(stood, after, how);
   const names = (/** @type {any} */ town) => new Map((Array.isArray(town?.npcs) ? town.npcs : []).map((/** @type {any} */ p) => [String(p?.id), p?.name]));
   const [was, now] = [names(before), names(after)];
-  const same = (/** @type {any} */ l) => l.thing?.kind === 'person' && was.has(String(l.thing.id)) && was.get(String(l.thing.id)) === now.get(String(l.thing.id));
-  const once = saidOnce({ delta: steps.delta, left: steps.left.filter((l) => !(NAME_LEFT.has(l.cause) && same(l))) }, follows);
+  const renamed = [...now].some(([id, name]) => was.has(id) && was.get(id) !== name);
+  const once = saidOnce({ delta: steps.delta, left: steps.left.filter((l) => renamed || !NAME_LEFT.has(l.cause)) }, follows);
   const told = toldOf(once, isPressed, before, after, summarize, { altogether });
   if (things) {
     const comes = new Set(follows.came.filter(({ name }) => told.added.some((w) => w === name || w.startsWith(`${name}, `))).map(({ line }) => line));
     follows.cards.added = follows.cards.added.filter((line) => !comes.has(line));
   }
-  const renamed = [...now].some(([id, name]) => was.has(id) && was.get(id) !== name);
   return { ...told, follows, things, renamedOn: renamed ? pagesRenamed(steps.delta) : [] };
 }
 
-/** What a step leaves of an old name, by its causes (townEdit/personAttribute.js). */
-const NAME_LEFT = new Set(['still_names_old', 'history_names_old', 'neighbour_contacts_name_old', 'neighbour_links_name_old']);
+/** What an NPC's new name leaves of the old one, by its causes (townEdit/personAttribute.js); said of the words that hold it, so told while anybody has another name. */
+const NAME_LEFT = new Set(['still_names_old', 'history_names_old', 'neighbour_contacts_name_old']);
 
 /** The pages whose words took a new name along, A to Z. @param {any[]} delta @returns {string[]} */
 function pagesRenamed(delta) {
