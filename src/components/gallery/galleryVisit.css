@@ -37,6 +37,8 @@
 /* no room of its own at the sides: a shared settlement's paper is as wide as the maker's own page at every width (the owner's words of 2026-12-25), and main keeps the
    sides' room for both */
 .gv-body { position: relative; margin: 0 auto; padding: 0 0 3rem; display: grid; gap: 1rem; }
+/* nor under the paper: main keeps the room under every settlement's sheet, as tall as the one over it (styles/siteWash.css, EQUAL ROOM) */
+@media (min-width: 601px) { .gv-body:has(.dossier-ground) { padding-bottom: 0; } }
 /* THE HEADROOM (the chair's message of 03:26 UTC on 2026-12-16 (d); the style guide's section 4): the page sets no room of its own
    above the dark bar, so the bar begins where a settlement's page begins its own, in main's own room (about 74 px under the header
    strip's foot at 1440 by 900): the band of the picture above the paper is that room. */

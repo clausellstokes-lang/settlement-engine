@@ -84,7 +84,7 @@ export default function SettlementDossierHero({
     ...(opensOn ? { arrive: opensOn } : null),
   } : null;
   const body = (
-    <div style={{ marginBottom: 12 }}>
+    <div>
       <DetailErrorBoundary>
         <Suspense fallback={<div style={{ padding: 20, textAlign: 'center', color: swatch['#6B5340'] }}>Opening the settlement…</div>}>
           <OutputContainer
@@ -102,7 +102,7 @@ export default function SettlementDossierHero({
     <>
       {/* One dossier is one sheet wherever it is opened (the twentieth chair's ruling on the ground): the saved page's
           card takes the made page's own cap, centred, in read mode as in edit mode. */}
-      <div style={{ maxWidth: DOSSIER_MAX, margin: '0 auto', width: '100%', ...(!editMode && { marginBottom: 24 }) }}>
+      <div style={{ maxWidth: DOSSIER_MAX, margin: '0 auto', width: '100%' }}>
         {body}
       </div>
 

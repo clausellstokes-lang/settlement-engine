@@ -3,7 +3,10 @@
  * should only be as low as the text", then "make sure to correct this for every page on the site"; styles/siteWash.css's foot).
  *
  * At the desk (1440 by 900) the paper's end, where its torn foot is wholly gone, lies between 60 and 150 px below the last line of the
- * page, long or short, and the painting shows under it: the footer begins below the paper's end. At a phone's width (390 by 844), whose
+ * page, long or short, and the painting shows under it: the footer begins below the paper's end. A SETTLEMENT'S SHEET HAS EQUAL ROOM OVER
+ * AND UNDER IT (the owner, 2026-12-25: "the gap between the default positioning of the dossier and the bottom of the arrow. The paper of
+ * the page should extend so that it has an equal gap between its bottom and the bottom ribbon"): a page shorter than the window is held
+ * long enough for that, and on every page the footer follows the sheet at the room there is over it. At a phone's width (390 by 844), whose
  * ground is the paper's own tone, nothing but the footer follows the last line: a page longer than the window ends within 130 px of it.
  * Every public address is read from the site's own table (lib/routes.js), so a new page is held from its first day; then every page of a
  * saved settlement, a made draft, a shared one and one that is gone, the account, the change page, Designer mode, and a page with a notice raised.
@@ -19,6 +22,8 @@ test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile,
 const DESK = { viewport: { width: 1440, height: 900 } };
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 const [LEAST, MOST] = [60, 150];
+/** By how much a settlement's card stands further from the footer than from the header, for the three torn edges to show the same room (siteWash.css, --sheet-room). */
+const TORN = 30;
 /** The pages on no paper: the home page over its film (the sign-in's addresses open over it) and the Realm's closed door. */
 const NO_PAPER = new Set(['/home', '/realm']);
 /** Every address a visitor may open, by the site's own table, one of each (several lead to one page), the account's with a signed-in maker. */
@@ -59,9 +64,61 @@ async function wrongAt(page, how, where) {
     return tall && e.foot - e.last > 130 ? `more than the footer follows: ${said}` : null;
   }
   if (e.end == null) return `no paper: ${said}`;
+  if (e.under != null) {
+    if (Math.abs(e.under - e.over - TORN) > 2) return `room of ${e.over} over the sheet and ${e.under} under it: ${said}`;
+    if (e.held) return e.end - e.last < LEAST ? `${e.end - e.last} px under the last line: ${said}` : null; // held to the window: longer than its text
+  }
   // a page shorter than its bookmark ends with its own last line too, and the bookmark hangs on beside it (e2e/dossier-box-outline.spec.js: that side of it is torn)
   if (e.end - e.last < LEAST || e.end - e.last > MOST) return `${e.end - e.last} px under the last line: ${said}, bookmark to ${e.box}`;
   return e.end > e.foot ? `the paper runs under the footer: ${said}` : null;
+}
+
+/** The rows, from the window's head, at which the sheet's three torn edges are half gone: its dark bar's head, its paper's foot, the footer's head. */
+async function edges(page) {
+  const shots = [await page.screenshot()];
+  await page.addStyleTag({ content: '.dossier-ground::after { visibility: hidden !important; }' });
+  shots.push(await page.screenshot());
+  return page.evaluate(async (two) => {
+    const read = async (s) => {
+      const im = new Image(); im.src = `data:image/png;base64,${s}`; await im.decode();
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0); return x.getImageData(0, 0, im.width, im.height);
+    };
+    const [a, b] = await Promise.all(two.map(read));
+    const card = document.querySelector('.dossier-ground').getBoundingClientRect(); const foot = document.querySelector('.parchment-bg > footer').getBoundingClientRect().top;
+    const at = (img, x, y) => { const i = 4 * (y * img.width + x); return [img.data[i], img.data[i + 1], img.data[i + 2]]; };
+    const columns = (l, r) => Array.from({ length: Math.floor((r - l) / 7) }, (_, i) => Math.round(l + i * 7));
+    const dark = (y, xs) => xs.filter((x) => { const [r, g, k] = at(a, x, y); return (r + g + k) / 3 < 90; }).length / xs.length;
+    const first = (from, to, xs) => { for (let y = Math.round(from); y < to; y += 1) if (dark(y, xs) >= 0.5) return y; return null; };
+    const under = columns(card.left + 60, card.right - 60); let paper = null;
+    for (let y = Math.round(card.bottom) - 40; y < foot && paper == null; y += 1) {
+      let n = 0; let covered = 0;
+      for (const x of under) { // how much of the paper lies on the painting, by what changes when it is taken away
+        const q = at(b, x, y); const most = Math.abs(251 - q[0]) + Math.abs(245 - q[1]) + Math.abs(230 - q[2]);
+        if (most > 60) { const p = at(a, x, y); n += 1; covered += Math.min(1, (Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2])) / most); }
+      }
+      if (n > 10 && covered / n < 0.5) paper = y;
+    }
+    return { arrow: Math.round(document.querySelector('header').getBoundingClientRect().bottom), bar: first(card.top - 60, card.top + 40, under), paper, footer: first(foot - 60, foot + 30, columns(20, a.width - 20)) };
+  }, shots.map((s) => s.toString('base64')));
+}
+
+for (const [width, height] of [[1024, 1366], [1920, 1080], [2560, 1440]]) {
+  test(`at ${width} by ${height}: the painting shows as tall under a short page of a settlement as over it`, async ({ browser }) => {
+    test.setTimeout(120_000);
+    const how = { viewport: { width, height } };
+    const { ctx, page } = await open(browser, how, SAVED, '/settlements/proof-save-1', `ends-rooms@${width}`);
+    await page.locator('[aria-label="Dossier sections"] [role="tab"]').filter({ hasText: /^\s*Notes\s*$/ }).first().click();
+    await still(page);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const e = await page.evaluate(paperEnd);
+    expect(e.held, 'presence control: the page is shorter than the window').toBe(true);
+    expect(e.end - e.last, 'presence control: its paper is held longer than its text').toBeGreaterThan(MOST);
+    const y = await edges(page);
+    expect(Math.abs((y.bar - y.arrow) - (y.footer - y.paper)), `the painting over the sheet, ${y.bar - y.arrow} px, and under it, ${y.footer - y.paper} px`).toBeLessThanOrEqual(6);
+    expect(y.bar - y.arrow, 'presence control: the painting shows').toBeGreaterThan(30);
+    await ctx.close();
+  });
 }
 
 for (const [name, how] of [['1440 by 900', DESK], ['390 by 844', PHONE]]) {
