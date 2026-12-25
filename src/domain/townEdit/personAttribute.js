@@ -54,7 +54,7 @@ import { onStream } from '../../generators/people/representatives.js';
 import { genRelNarrative } from '../../generators/powerGenerator.js';
 import { generatePressureSentence } from '../../generators/narrativeGenerator.js';
 import { allegianceOf } from '../people/allegiance.js';
-import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js';
+import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js'; import { debtorFirst } from '../../data/people/debtorOf.js';
 import { wholeNameTest } from './wholeName.js';
 import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, drawPoolName, isPoolName } from './typedWords.js';
 // the name's pool, under this module's name as before
@@ -159,7 +159,7 @@ function longPursuitOf(card, cards, ctx) {
 function goalCandidates(settlement, card, part, shortFamily) {
   const cards = list(settlement.npcs);
   const ties = list(settlement.relationships);
-  const ctx = goalContextOf(settlement, cards, ties);
+  const ctx = goalContextOf(settlement, cards, debtorFirst(ties, cards)); // who owes is read as the tie's sentence says it
   const goal = rec(card.goal);
   const held = new Set(cards.filter((p) => p.id !== card.id).flatMap((p) => GOAL_PARTS.map((v) => heldGoal(rec(p.goal)[v]))).filter(Boolean));
   for (const v of GOAL_PARTS) if (goal[v]) held.add(heldGoal(goal[v]));
@@ -868,7 +868,7 @@ export function belowTheTie(settlement, card, oldTo, value, key, gone = null) {
     for (const part of /** @type {const} */ (['short', 'long'])) {
       const it = rec(rec(rec(holder.goal).intent)[part]);
       const clash = part === 'long' && text(it.family) && text(it.family) === text(rec(rec(rec(holder.goal).intent).short).family);
-      if (!clash && !(it.family === 'TIES' && rec(it.target).kind === 'npc' && !tieGoalStands(next, holder, it))) continue;
+      if (!clash && !(it.family === 'TIES' && rec(it.target).kind === 'npc' && !tieGoalStands(debtorFirst(next, settlement.npcs), holder, it))) continue;
       const hid = String(holder.id);
       if (dealGoalPart(settlement, holder, part, key.fork(`goal-${hid}-${part}`))) delta.push({ op: 'change', thing: { kind: 'person', id: hid }, field: 'goal', cause: 'tie_goal_redealt' });
       else left.push({ thing: { kind: 'person', id: hid }, cause: 'goal_unfit' });

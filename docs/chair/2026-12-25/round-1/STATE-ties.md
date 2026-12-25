@@ -1,0 +1,79 @@
+# STATE: ties, wants, votes and debts
+
+Lane lane/r1-ties-2026-12-25, cut from 686072c3. The list is ties.md beside this file.
+
+## What stands
+
+- Every line of a tie is laid beside the settlement in one place, src/domain/people/linesThatFit.js, and every want in
+  src/domain/people/wantsThatFit.js, which it calls last. A birth ends with them, and every page, the print, the exports, the search and
+  "What changes" read a stored settlement through them, so one saved before is said right and its record is not written anew.
+- Nothing is drawn. Laid beside the start commit, births differ in words, in the number of the line a tie says, in what a changed want is
+  called, and in the kind of one sort of tie (class 5). No person, house, good, power, conflict, share or figure moved.
+- Who owes in a tie of debt is one reader, src/data/people/debtorOf.js.
+
+## The classes
+
+1. A want about money: cured (wantsThatFit.js, moneyAsks). Five lines that suppose a house short of money are not said where the place is
+   Comfortable or better and its defence page pays for the whole of its planning, nor at a granary with six months of food or more.
+   They stand where the page marks the house short or stopped, and where the place is in debt.
+2. The only one named of a power that loses: cured (crisisCast.js; a stored one in linesSaidAnew.js).
+3 and 7. A vote where nobody votes: cured with one atom, castsVote in linesThatFit.js: the seat is a council or an assembly, and the person
+   belongs to the power that sits. The rows of npcData.js say whose vote it is (votes: r, s or both). A row with a second saying says
+   that one; one without gives way to the next line of its list. The powers' own line says "side together" (factionDynamics.js; stored ones in
+   linesSaidAnew.js). "Outvote" stays in the stored line, since the server's pattern of migration 260 holds the same words, and every page
+   prints the new ones. The want to outvote the merchant bloc (npcData.js, NPC_FACTION_GOALS) is printed by no page and stands.
+4. A debt read the wrong way round: cured (debtorOf.js), asked by the rumours, the maker's truth, the voices, the wants and the maker's list
+   of wants. The stored tie stays. The list called every other kind safe: a second tie of a pair that is written the other way round, and an old debt
+   that follows a card's secret, were misread as well, and are read right now.
+5. The ruler's borrowed money: cured (ties.js, borrowedByRuler). The kind stands only where the one of the government rules or is the first
+   of the power that does. The conflicts are drawn from the people at odds, and an institution's bonds from friends, kin and rivals, so a kind of
+   either sort moved a conflict or a figure. The one kind of the ordinary list that moves neither takes its place: mutual leverage, or by a key of
+   the two the secret it widens into. In a settlement saved before the kind stays, and its lines say no public money.
+6. Cousins on opposite sides: cured (TIE_LINE_ASKS, family_complication 4 and 7: no power and no house in common).
+8. "Only" and "nothing else": cured (wary_alliance 1 and 9: no second tie of the two).
+9. One event told of two people: cured (tiesThatFit, told): a person who has a line with one neighbour says the next with another, while the
+   list has one left.
+10. Counsel given by the younger: cured (linesThatFit.js; tieWiden.js, so that a birth and a change of the places agree). Of two of an age the
+   better placed gives it. "Stands above" is asked of the places.
+11. A tie that swears by a virtue the card denies: cured (keepsWord: how they deal, their flaw, a secret of a lie).
+12. A house without a till: cured (wantsThatFit.js, NO_TILL): the customs of a small place, its watch and militia, which serve unpaid, its burial
+   ground and common land, a druids' circle, and what a maker made on a shelf that takes no money. The want becomes one of the person's own
+   nature or of a tie.
+13. A crook with honest books: cured (OPEN_BOOKS), with three lines more of the same list.
+14. Good times at a house that is short: cured (wantOnPrices.js): short, stopped, or more hands than needed, and five lines go through the one door.
+   A house is known by its own name too, where the page calls it by another noun.
+15. A want the tie has met: cured (WANTS_DENIED_BY_TIE, eleven lines). The one who speaks for a power in a conflict does not want to speak once.
+16. The next blow under a truce: cured (TRUCE_LINES), read from the stored tie.
+
+## Every new sentence
+
+{r} is the one the line names first, {s} the other.
+
+src/data/npcData.js:
+1. The people who listen to {r} take {s}'s side as long as {s} sends what {r} needs.
+2. {r} pays old bills with money borrowed from {s}. {r} cannot cross {s}, and {s} makes sure {r} remembers it.
+3. {r} owes {s} more than {r} earns in two years. {s} is paid first, every quarter.
+4. {r} lives on {s}'s credit. Every new loan comes with one more condition.
+5. {s} has already written out new terms, since {r} cannot pay the interest due at midsummer.
+6. {r} has a roof to mend before winter, but {s} has refused the money for it.
+
+src/generators/factionDynamics.js, and src/domain/display/linesSaidAnew.js for stored ones:
+7. {merchants} and {craft} side together against {landholders}, then fight over who keeps the profit.
+8. {merchants} and {craft} side together whenever trade is at stake, then fight over who keeps the profit.
+9. The merchants usually get their way over them on prices and wages, so craft masters now win what they can by adding their own conditions to each deal.
+
+src/domain/crisis/crisisCast.js:
+10. the only one named here of their own power, which loses by the crisis
+
+## How to run the proof again
+
+- npx vitest run tests/domain/coherence/round1Ties.test.js tests/domain/coherence/round1TiesWants.test.js tests/domain/people
+- Both sweeps are red on the start commit.
+
+## What is next
+
+- The tests of every file touched, laid beside the start commit; the merge of the joined copy; the build.
+
+## What is red and why
+
+- Not yet read whole. Expected: the recorded settlements, by the cured words.
