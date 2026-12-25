@@ -30,6 +30,7 @@ import { isNameOnlyCard, nameOnlyOf } from '../display/nameOnlyCard.js';
 import { TENSION_NAMES, tensionNameOf } from '../display/historyKindNames.js';
 import { churchLineShown, houseNameShownIn } from '../display/churchLinesElsewhere.js';
 import { thorpePrinted } from '../display/thorpePrinted.js';
+import { sideShown } from '../display/sideShown.js';
 import { withStop } from '../display/townText.js';
 import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
 import { powerKindOf } from '../facts/powerKind.js';
@@ -121,7 +122,7 @@ export function tensionsShownOf(settlement) {
     return {
       name: tensionNameOf(row.type),
       text: thorpePrinted(clean(tensionDescriptionShown(settlement, t))),
-      sides: listOf(row.factions).map(clean).filter(Boolean).map((side) => thorpePrinted(side)),
+      sides: listOf(row.factions).map(clean).filter(Boolean).map((side) => sideShown(thorpePrinted(side))),
     };
   }).filter((t) => t.text || t.sides.length);
 }

@@ -35,7 +35,7 @@ describe('T1: what is urgent', () => {
     const { crisis, urgent } = urgentOf(composeTonightSheet(town([]), OWNER));
     expect(crisis).toBeNull();
     expect(urgent.head).toBe(TONIGHT_COPY.urgent);
-    expect(urgent.tensions).toEqual([{ name: 'Crime wave', text: 'Crime is rising.', sides: ['Military', 'Those who would take the law into their own hands', 'the criminal network'] }]);
+    expect(urgent.tensions).toEqual([{ name: 'Crime wave', text: 'Crime is rising.', sides: ['Military', 'Those who would take the law into their own hands', 'The criminal network'] }]);
     expect(urgent.line).toBe('The hall has met twice.');
   });
 
