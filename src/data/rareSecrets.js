@@ -229,7 +229,7 @@ export const RARE_TIES = f([
   f({ key: 'oldLove', what: 'Has loved the same person for half a lifetime and never once said so', stakes: 'That person is ailing', holder: f({ age: 'old' }) }),
   f({ key: 'deadTitle', what: 'Is heir to a title that no longer has any land under it, and keeps the seal in a sock', stakes: 'Someone is buying up dead titles', holder: f({ not: f(['hereditary']) }) }),
   f({ key: 'wolves', what: 'Was raised by wolves as a child, and has told everyone it was an aunt', stakes: 'They still answer to a howl' }),
-  f({ key: 'penFriend', what: 'Is in love with the handwriting of a stranger in a far city, after years of letters', stakes: 'The letters have stopped', excludes: ['route: isolated'] }),
+  f({ key: 'penFriend', what: 'Is in love with the handwriting of someone in a far city, after years of letters', stakes: 'The letters have stopped', excludes: ['route: isolated'] }),
   f({ key: 'owesLife', what: 'Owes their life to {target}, and has never found a way to say it', stakes: '{target} has asked them for something they ought to refuse', names: 'other' }),
   f({ key: 'guardian', what: 'Has watched over {target} for years without a word, because a dying friend asked them to', stakes: '{target} thinks they are being followed', names: 'other' }),
   f({ key: 'promised', what: 'Was promised in marriage as a child to someone they have never met, and the day is coming', stakes: 'The other family keeps its promises', holder: f({ age: 'notOld', notHookWords: SPOUSE_WORDS }) }),

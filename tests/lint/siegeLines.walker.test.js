@@ -178,7 +178,7 @@ const ALLOWED = Object.freeze([
       "DS-GEN-1::resource_scarcity#3",
       "DS-GEN-3::foodSecurity.label: Import-Dependent#7",
       "data/arrivalProse.js :: Few carts of rock come down from the workings now.",
-      "data/arrivalProse.js :: You will be told about the years when the caravans stopped coming.",
+      "data/arrivalProse.js :: People still talk about the years when the caravans stopped coming.",
       "data/foodwaysPrintSiblings.js :: While no caravan can come, people live on what is grown here and what they have preserved.",
       "data/historyData.js :: Traders who fear the buyers will not come back",
       "data/npcData.js :: The pedlar who comes every spring did not come this year. Everyone had paid in advance.",

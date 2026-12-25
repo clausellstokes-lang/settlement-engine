@@ -1483,7 +1483,7 @@ export const NPC_FACTION_LOYALTY = {
     // HOOKS 1 (the owner's order of 2026-12-21: larger stores): the list doubled.
     'Someone opened a grave in their keeping and closed it again with great care. Nothing seems to be missing.',
     'Three families ruined by a venture they blessed want an answer.',
-    'A stranger stands at the back of every rite and leaves before the end.',
+    'Someone nobody knows stands at the back of every rite and leaves before the end.',
     'A dying person gave them something to pass on, but nobody of the name they were given lives here.',
     "They have been asked whether a child was lawfully born. The truth would disinherit the child.",
     'Two elders of the congregation disagree about a teaching, and each wants them to rebuke the other.',
@@ -1720,7 +1720,7 @@ export const NPC_FACTION_LOYALTY = {
     'They overpaid a debt by mistake, and the lender insists the sum was exact.',
     "They have been asked to keep a neighbour's savings safe from the neighbour's own family.",
     'Something they made or mended has been used to hurt someone.',
-    "They know that the thief a neighbour is looking for is the neighbour's own child.",
+    "They know who has been stealing from a neighbour: the neighbour's own child.",
     'The other party to a bargain they struck on a handshake remembers it differently.',
     'They have been sent the bill for the funeral of a person they do not know.',
     'Someone sits where they used to sit, and nobody has told them why.',

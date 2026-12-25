@@ -2,7 +2,7 @@
 
 Lane `lane/words-registers-2026-12-25`, cut at a923510b5d. The pass over the sentences is e604dbd5d4..a923510b5d.
 Order: the tests of tests/lint, tests/docs, tests/copy, tests/architecture, tests/audit, tests/fixtures and the registers
-that scripts keep are set to the new sentences. One sentence a person reads is changed here, by the chair's word.
+that scripts keep are set to the new sentences. 27 sentences a person reads are changed here, by the chair's word.
 
 ## What stands
 - Read: the head notes of both doors, both rule books, both walkers.
@@ -34,8 +34,9 @@ So 28 and 91 fresh lines stood before the pass; they are old, not the pass's.
     SIEGE_GOALS.under_siege; the three wartime lines only under ke('wartime'), the soldiers who pray only where soldiers
     stand; the market quarters only with the city's market squares; the song is a false alarm.
   - Arm 2 (what 360 births print): two war rows carried, four rows gone with their words.
+  - again/CARRIED.tsv holds the one row whose line was reworded once more after the pass (proof `again`).
   - Three strip sites that stood before the pass are banked as `not-a-draw`: two lookups and a list printed whole.
-- Rulings I took, open to a veto: the 91 older lines and the 23 rows reworded before the pass are written down too, under
+- The chair let these rulings stand: the 91 older lines and the 23 rows reworded before the pass are written down too, under
   names of their own (`before`, `earlier`), so that both walkers guard again.
 
 - PIECE 2, the other registers and walkers. Set to the new words, each through its own door where it has one:
@@ -50,6 +51,11 @@ So 28 and 91 fresh lines stood before the pass; they are old, not the pass's.
   crisis, marks, twins, tags). No such line lost a
   condition (a table inside a function is not seen by this reading). The only two that moved are the two famine marks added at a923510b5d.
 
+- THE TIES' FOUR WORDS (src/data/people/personMention.js): 'trades' takes the subject; 'among', 'disobedient' and 'some' the
+  object. The fifth, 'likes', is not needed: its line now ends "still owes a good deal". No printed word moves.
+
+- THE LAST ROUND, measured: the 101 test files that read what it touched were run before it and after it: no new red, five gone.
+
 ## Next
 1. (done) The two registers of what a line presumes.
 2. (done, but for the reds below) The other registers and walkers of tests/lint; tests/copy, tests/audit, tests/architecture.
@@ -59,15 +65,11 @@ So 28 and 91 fresh lines stood before the pass; they are old, not the pass's.
    No case of the list says that a condition was lost in this lane's folders.
 
 ## Red, and why
-RED BECAUSE THE WALKER IS RIGHT (each waits for a word of the chair; the numbers are those of the next section):
-- tests/docs/compendiumDataFreshness: point A below.
-- tests/copy/houseDescBritish ARM 1: point B below.
-- tests/lint/partyPlacingLines (3): sentences 2 and 3.
-- tests/lint/personMentionCase "CLASSED + PRINTED: the ties": five new words after a person's second mention are not classed.
-  What prints is right today. The cure is in src/data/people/personMention.js: 'trades' and 'likes' into SUBJECT_FOLLOWERS,
-  'among', 'disobedient' and 'some' into OBJECT_FOLLOWERS. It moves no printed word; it is source, so it was not done here.
-- tests/lint/styleLaw: sentences 4 to 9 ("a stranger" is a struck phrase); beside them seven older keys 'Faction information'.
-- tests/lint/samenessHideable PHASE 3 RULE 1: sentence 10, beside 19 older lines.
+RED BECAUSE THE WALKER IS RIGHT:
+- tests/docs/compendiumDataFreshness: point A below, made at the join.
+- tests/lint/styleLaw: seven older keys 'Faction information' (src/data/crisisServices.js, src/data/serviceKinds.js); the six
+  lines with "a stranger" are gone.
+- tests/lint/samenessHideable PHASE 3 RULE 1: 19 older lines; the pass's own is gone.
 LEFT TO THE JOINING, or to another lane:
 - tests/copy/legalTextPin, the Terms alone: cured on lane/account-2026-12-25, so its pin stands here as it stood. That lane also
   moves the Privacy page, whose three pins were set here to the words of a923510b5d: at the joining, that lane's pins hold.
@@ -85,52 +87,109 @@ serviceCategoryRegistration, siteCoherenceRatchet, factLayers (3), samenessHidea
 (2), newsHeadlineContract, newsVoiceContract, proseFamilyContract, ledgerCitationIntegrity (it wants a branch this checkout has
 not), pageClashCensus, poolDominance (3), and the rest of OLD_REDS.txt for these folders.
 
-## For the chair to decide
-A. THE COMPENDIUM STILL PRINTS TEN OLD NAMES OF TIES. src/domain/compendium/generated/compendiumData.generated.js was not made
-   again after the ties were renamed (2c4ef51c): it says "Commercial complicity", "Corrupt arrangement", "Pragmatic alliance",
-   "Financial dependence" and others where a settlement's page says "Crooked trade", "Paid to look away", "Allies out of need",
-   "Borrowed money". Cure: `npm run gen:compendium-data` (11 lines move). Not done here, because it moves what a reader sees.
-B. A SETTLEMENT SAVED BEFORE THE PASS HOLDS THE OLD SENTENCES, AND MANY READERS FIND A LINE BY ITS WORDS. When only the spelling
-   changed, a step was built for this (src/domain/display/poolSpelling.js, read by 16 files). The pass has no such step.
-   Measured: of 1778 house lines of e604dbd5d4 the tables know 1053 today; of 388 authored hook lines 85 still have their theme.
-   So a saved settlement's old line is not answered again for a siege, a culture or the British spelling, and its hooks lose
-   their theme. Proposed: one table of old sentence to new, made from the diff of the pass, read by that same step.
-   (tests/domain/display/poolSpelling.test.js, not of this lane's folders, holds the same promise and is red in two arms.)
+## Ruled by the chair, 2026-12-25
+A. FOR THE JOIN, DO NOT FORGET: run `npm run gen:compendium-data` ONCE, after this lane and the lane that puts the Compendium's
+   sentences right are both in. Until then src/domain/compendium/generated/compendiumData.generated.js holds ten old names of
+   ties ("Commercial complicity" where a settlement says "Crooked trade", and nine more).
+B. SETTLEMENTS SAVED BEFORE THE PASS: no table of old sentence to new is built. Nothing has shipped, so no saved settlement binds
+   the site; one forged from now on holds the new sentences. src/domain/display/poolSpelling.js stands for the spelling alone and
+   stays. tests/copy/houseDescBritish says so (its floor of older lines 60 -> 40). tests/domain/display/poolSpelling.test.js,
+   not of this lane's folders, has two arms red by the same truth.
 C. TWO MEASURED REGISTERS WAIT FOR THE JOINED TREE: scripts/census/sameness-census.register.json (1,800 births, rendered) still
-   quotes 33 old sentences, and the style law's baseline is written lower at the joining, by its own door.
+   quotes 33 old sentences, and the style law's baseline is written lower at the joining, by its own door. Ruled: they wait.
 D. THE RECORDS OF tests/fixtures ARE UNTOUCHED (rule 5). Their readers stand in tests/domain, tests/generators, tests/data and
    tests/store; a reader that compares old to new learns the pairs of the pass there.
 
-## Sentences of the pass that look wrong
-One was changed, by the chair's word (1).
-1. LAID, by the chair's word of 2026-12-25: src/data/people/widenedTieLines.js:39 ended "... has started to do well without
-   {r}'s help." and printed a person's title as if it were a third person.
-   STILL OPEN, the same fault: "{r} pays {s} a little every month against an old loan, and still owes more than {r} likes." prints
-   "still owes more than the watch captain likes" when both are of one gender. Proposed: "... and still owes a good deal."
-2. src/data/stressInstitutionEffects.js:390, "Sent out the party that provoked the attacks three weeks ago. No one came back,
-   and they filed a false report" At a table "the party" is the players. Proposed: "Sent out the band that provoked ..."
-3. src/data/arrivalProse.js: 14 more spans now speak to the reader as "you" (41 before the pass, 55 now), such as "You hear
-   hammering from the forges wherever you are in {name}." and "Only a thread of smoke rises over the roofs, and you hear no
-   hammer." The walker's list of that voice may only shrink ("the voice is the owner's to choose"). Either the owner's yes
-   raises that row to 55, or the 14 are said without "you". (The two other lists of that voice fell by nine each.)
-4. src/data/npcData.js:1486, "A stranger stands at the back of every rite and leaves before the end." ("a stranger" is struck by
-   the style law.) Proposed: "Someone nobody knows stands at the back of every rite and leaves before the end."
-5. src/data/people/titleSecretsPresentations.js:2151, "Will not be seen talking to a stranger." Proposed: "Will not be seen
-   talking to strangers."
-6. src/data/rareSecrets.js:232, "Is in love with the handwriting of a stranger in a far city, after years of letters" Proposed:
-   "Is in love with the handwriting of someone in a far city, after years of letters"
-7. src/data/readyLines/publicOrder.js:17, "A stranger is greeted, asked their business and pointed to a bed." Proposed:
-   "Strangers are greeted, asked their business and pointed to a bed."
-8. src/domain/crisis/crisisSummaryVantage.js:197, "A stranger in {name} might be the creditor's next collector, or somebody who
-   can help with the debt." Proposed: "Someone new in {name} might be ..."
-9. src/domain/crisis/crisisSummaryVantage.js:421, "A stranger in {name} could be a deserter, a spy or a recruiter." Proposed:
-   "Someone new in {name} could be ..."
-10. src/data/npcData.js (the loyalty lines, `other`), "They know that the thief a neighbour is looking for is the neighbour's own
-   child." The word "thief" makes the sameness walker read a crime of the settlement. Proposed: "They know who has been
-   stealing from a neighbour: the neighbour's own child."
+## Sentences of the pass that looked wrong
+All ten are laid as proposed, by the chair's word. None is open.
 
 ## New sentences for a reader
-1. src/data/people/widenedTieLines.js:39: "{r} does not know whether to be pleased that {s} has started to do well alone."
+By the chair's word of 2026-12-25; old, then new, letter for letter. {n} stands for the settlement's name.
+THE TEN
+1. src/data/people/widenedTieLines.js:39
+   old: "{r} does not know whether to be pleased that {s} has started to do well without {r}'s help."
+   new: "{r} does not know whether to be pleased that {s} has started to do well alone."
+2. src/data/people/widenedTieLines.js:202
+   old: "{r} pays {s} a little every month against an old loan, and still owes more than {r} likes."
+   new: "{r} pays {s} a little every month against an old loan, and still owes a good deal."
+3. src/data/stressInstitutionEffects.js:390
+   old: "Sent out the party that provoked the attacks three weeks ago. No one came back, and they filed a false report"
+   new: "Sent out the band that provoked the attacks three weeks ago. No one came back, and they filed a false report"
+4. src/data/npcData.js:1486, src/domain/hookThemes.js:258
+   old: "A stranger stands at the back of every rite and leaves before the end."
+   new: "Someone nobody knows stands at the back of every rite and leaves before the end."
+5. src/data/people/titleSecretsPresentations.js:2151
+   old: "Will not be seen talking to a stranger."
+   new: "Will not be seen talking to strangers."
+6. src/data/rareSecrets.js:232
+   old: "Is in love with the handwriting of a stranger in a far city, after years of letters"
+   new: "Is in love with the handwriting of someone in a far city, after years of letters"
+7. src/data/readyLines/publicOrder.js:17
+   old: "A stranger is greeted, asked their business and pointed to a bed."
+   new: "Strangers are greeted, asked their business and pointed to a bed."
+8. src/domain/crisis/crisisSummaryVantage.js:197
+   old: "A stranger in {name} might be the creditor's next collector, or somebody who can help with the debt."
+   new: "Someone new in {name} might be the creditor's next collector, or somebody who can help with the debt."
+9. src/domain/crisis/crisisSummaryVantage.js:421
+   old: "A stranger in {name} could be a deserter, a spy or a recruiter."
+   new: "Someone new in {name} could be a deserter, a spy or a recruiter."
+10. src/data/npcData.js:1723, src/domain/hookThemes.js:486
+   old: "They know that the thief a neighbour is looking for is the neighbour's own child."
+   new: "They know who has been stealing from a neighbour: the neighbour's own child."
+THE ARRIVAL PROSE WITHOUT "YOU" (src/data/arrivalProse.js)
+The count had risen by 14, but the pass had turned 17 sentences to "you" while others lost theirs. All 17 are laid here, each with
+the conditions its row had; the list of that voice stands at 30 spans where it was 42.
+11. line 65
+   old: "Only a thread of smoke rises over the roofs, and you hear no hammer."
+   new: "Only a thread of smoke rises over the roofs, and there is no sound of a hammer."
+12. line 73
+   old: "You hear hammering from the forges wherever you are in {n}."
+   new: "Hammering from the forges carries all over {n}."
+13. line 79
+   old: "Down most of the lanes of {n} you can hear a smithy at work."
+   new: "A smithy can be heard at work down most of the lanes of {n}."
+14. line 100
+   old: "You hear the hammering echo throughout {n}, and most of it is blades being made."
+   new: "Hammering echoes throughout {n}, and most of it is blades being made."
+15. line 115
+   old: "An oven is lit somewhere close, but you can barely smell any bread."
+   new: "An oven is lit somewhere close, but there is barely a smell of bread."
+16. line 116
+   old: "Someone has been baking since before dawn. You can still smell it."
+   new: "Someone has been baking since before dawn. The smell is still in the air."
+17. line 280
+   old: "You can hear chisels on stone."
+   new: "There is a sound of chisels on stone."
+18. line 281
+   old: "You hear no chisels from the workings today."
+   new: "There is no sound of chisels from the workings today."
+19. line 290
+   old: "Spoil heaps rise beyond the houses, and you can hear the workings all day."
+   new: "Spoil heaps rise beyond the houses, and the workings can be heard all day."
+20. line 291
+   old: "Spoil heaps rise beyond the houses, but you hear nothing from the workings."
+   new: "Spoil heaps rise beyond the houses, but there is no sound from the workings."
+21. line 313
+   old: "You hear saws in one yard after another all day."
+   new: "Saws can be heard in one yard after another all day."
+22. line 321
+   old: "Kiln smoke rises over the roofs, and you can taste the ash in it."
+   new: "Kiln smoke rises over the roofs, and the air tastes of ash."
+23. line 335
+   old: "The kilns are lit all day, and you can feel the heat in every lane."
+   new: "The kilns are lit all day, and their heat is in every lane."
+24. line 380
+   old: "A few bundles of herbs hang drying by a doorway. You can smell them from down the lane."
+   new: "A few bundles of herbs hang drying by a doorway. The smell carries down the lane."
+25. line 633
+   old: "An old woman points out to you where the fire stopped."
+   new: "An old woman points out where the fire stopped."
+26. line 658
+   old: "A family's house stands empty and shuttered. Ask about it and you get no answer."
+   new: "A family's house stands empty and shuttered, and nobody will say why."
+27. line 689
+   old: "You will be told about the years when the caravans stopped coming."
+   new: "People still talk about the years when the caravans stopped coming."
 
 ## How to run the proof again
 - `node scripts/presumption-classes-door.mjs --check` and `node scripts/presumed-things-door.mjs --check`

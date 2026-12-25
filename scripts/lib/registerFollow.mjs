@@ -9,7 +9,8 @@
  *   CARRIED.tsv  register · file · thing or class · old row's hash · new row's hash · proof · old words · new words
  *   NAMED.tsv    register · file · thing or class · row's hash · since (`pass` | `before`) · words · why it stands
  * A proof is `pair` (the same slot of the diff), `read` (read in the diff) or `earlier:<commit>` (reworded before the
- * pass, by that commit). A row of NAMED.tsv is a line without a banked old form: it says why the line may stand.
+ * pass, by that commit) or `again` (reworded once more after the pass, by the chair's word: the old words stood at the
+ * pass's last commit, and the new ones are read in the tree by the walker itself). A row of NAMED.tsv is a line without a banked old form: it says why the line may stand.
  *
  * NOTHING IS TAKEN ON TRUST: `checkFollow` proves each row over the sources and refuses the whole list on one fault.
  */
@@ -66,9 +67,9 @@ export function checkFollow({ carried, named }, { banked, hits }) {
     if (is === undefined) { faults.push(`no such line today: ${c.newKey}`); continue; }
     if (banked.has(c.newKey)) faults.push(`the new line is banked already: ${c.newKey}`);
     const from = /^earlier:([0-9a-f]{7,12})$/.exec(c.proof);
-    if (!from && c.proof !== 'pair' && c.proof !== 'read') faults.push(`no proof named: ${c.newKey}`);
-    if (!stoodAt(from ? `${from[1]}^` : PASS_FROM, c.file, was)) faults.push(`the old words did not stand where the proof says (${c.proof}): ${c.oldKey}`);
-    if (!stoodAt(PASS_BASE, c.file, is)) faults.push(`the new words do not stand at ${PASS_BASE}: ${c.newKey}`);
+    if (!from && !['pair', 'read', 'again'].includes(c.proof)) faults.push(`no proof named: ${c.newKey}`);
+    if (!stoodAt(from ? `${from[1]}^` : c.proof === 'again' ? PASS_BASE : PASS_FROM, c.file, was)) faults.push(`the old words did not stand where the proof says (${c.proof}): ${c.oldKey}`);
+    if (c.proof !== 'again' && !stoodAt(PASS_BASE, c.file, is)) faults.push(`the new words do not stand at ${PASS_BASE}: ${c.newKey}`);
   }
   for (const n of named) {
     if (now.has(n.key)) faults.push(`two rows for one line: ${n.key}`);
