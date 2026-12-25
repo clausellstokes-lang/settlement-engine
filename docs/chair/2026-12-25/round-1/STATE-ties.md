@@ -78,6 +78,8 @@ src/domain/crisis/crisisCast.js:
 
 - npx vitest run tests/domain/coherence/round1Ties.test.js tests/domain/coherence/round1TiesWants.test.js tests/domain/people
 - Both sweeps are red on the start commit.
+- Read last on the tree with the joined copy at 5a4a0a8f in: both sweeps, the named tests of every file touched, tests/domain/coherence, tests/lint, tests/architecture,
+  tests/data and tests/copy but for the nine closed files, the spies' fence, both type gates, lint, the build and the boot smoke.
 
 ## What is next
 
