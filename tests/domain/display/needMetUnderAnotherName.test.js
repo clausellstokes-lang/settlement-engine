@@ -76,7 +76,9 @@ describe('a need the place\'s own resources supply is not a need left unmet (RUL
   }, 120000);
   test('the same village without its own "luxury" keeps the need (the chip, not the place, answers it)', () => {
     const s = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-2', customContent: {} });
-    const bare = { ...s, resourceAnalysis: { ...s.resourceAnalysis, availableResources: s.resourceAnalysis.availableResources.filter((/** @type {string} */ k) => k !== 'luxury') } };
+    // ROUND 1, wealth (2026-12-25): a luxury by its own name meets the class word too, so the gemstones and the incense brought in go with the chip
+    const bare = { ...s, resourceAnalysis: { ...s.resourceAnalysis, availableResources: s.resourceAnalysis.availableResources.filter((/** @type {string} */ k) => !/luxury|gemstone/.test(k)) },
+      economicState: { ...s.economicState, primaryImports: s.economicState.primaryImports.filter((/** @type {string} */ x) => !/incense/i.test(x)) } };
     expect(importsAsPrinted(bare).needed).toEqual(['stone', 'metals', 'luxury goods']);
   }, 120000);
 });

@@ -27,7 +27,7 @@ const facts = (/** @type {any} */ over = {}) => ({ roster: [], ground: [], expor
 const kept = (/** @type {string} */ source, /** @type {any} */ over) => rowsThePageBearsOut([row(source)], facts(over)).length === 1;
 
 describe('an income is borne out by what the finished page sells', () => {
-  test('grain: the grain or what is made of it is sold, or the place grows more than it eats', () => {
+  test('the row of grain: borne out by grain or flour among the exports, or by a harvest above the need', () => {
     expect(['Grain surplus', 'Milled flour', 'Bread', 'Ale'].map((good) => kept('Grain Sales', { exports: [good] }))).toEqual([true, true, true, true]);
     expect(kept('Grain Sales', { grainOver: true })).toBe(true);
     expect(kept('Grain Sales', { exports: ['Cloth', 'Candles'] })).toBe(false);
