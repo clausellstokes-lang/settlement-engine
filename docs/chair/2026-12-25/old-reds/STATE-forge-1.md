@@ -23,7 +23,8 @@ Left: none so far.
   page prints that row (the staff's own check panel alone does). The page says the smelter is short of iron ore, and the need list agrees.
 - rr2s-metropolis-wartime-rand-1: the Iron & Metalwork line of supply says "Running" and the income line says "Little metal is worked
   here while the metal trade is short of what it needs." The income line reads both metal lines, and the smelting beside it is impaired
-  for want of coal and ore. Two readings are possible; the one that keeps the page as it is was chosen.
+  for want of coal and ore. A line of supply reads only the wares of its own line, by design (supplyMarks.js, settleLineSupply), so the
+  smiths' want of coal is said on the smiths and not on the iron. The page was kept as it is.
 - bar0-city-wartime-rand-93: livestock is needed beside the fair's "Livestock auctions". A house there is marked short of livestock, and
   then the need stays by its own rule (tradeListDisplay.js, dealtInHere).
 - A magic institution taken away moves no magic figure in three births of magicCountOnce: the figure stands at its ceiling with it and
@@ -39,14 +40,13 @@ Not recorded again here, by the rule of the job.
 | File | What records it | What moves, and why that is right |
 |---|---|---|
 | economicStructure | MODULE_LINE_CEILING in the test | economicState.js 901 lines and foodBalance.js 906 against a ceiling of 900 |
-| defenceParts | PRINTED_AT_BASE in the test | the printed prosperity labels of sixteen births: prosperity follows what a place sells and lacks (16d4381ac3) |
-| fortuneLawSafety | PLACE_ROWS and PLACES in the test | which towns' rulers do not stand first |
-| generationCertificationCorpus | ADVISORY_FAILING in the test | one of 65 specimens fewer fails |
-| generationForkCensus (A1, A3e, A4, A5, A6) | the register src/domain/edit/generationCensus and the figures in the test | the steps, the draws and the births moved |
-| hookThemeDraws | the total in the test | the cast of the sixty births is one card smaller |
+| defenceParts | PRINTED_AT_BASE in the test | three of the sixteen printed prosperity labels: hamlet-0 Prosperous to Moderate, town-2 Poor to Moderate, metropolis-2 Moderate to Poor. Prosperity follows what a place sells and lacks (16d4381ac3), at most a step or two |
+| fortuneLawSafety | PLACE_ROWS and PLACES in the test | six rulers of the arm do not stand first (seven before): thorp-1, dials-hamlet-0, dials-city-0, dials-city-1, dials-metropolis-0 and the witness hxd-city-13. Each was read against its powers' figures: the place and the cut agree |
+| generationCertificationCorpus | ADVISORY_FAILING in the test | criminal-crossroads-town-bracken no longer fails, nothing started. The other sixteen are of the two kinds the list knows: "The Veteran Soldier" where no garrison stands, and a person with a title and no name |
+| generationForkCensus (A1, A3e, A4, A5, A6) | the register GENERATION_TIER1 and GENERATION_CHANNELS, and the figures in the test | what passes through is drawn on the settlement's own seed (c344c98df7), so 14 streams start at the seed and not 4, and they fork themselves: the sum in A5 has to count them. All seeds begin with the settlement's own. 34 lines are picked by hash and not 31. The site assembleInstitutions.js:1004 has moved |
+| hookThemeDraws | the two totals in the test, 2139 hooks and 2140 people | 2138 and 2139: the cast of the sixty births is one person smaller, every person still has a hook, no hook stands twice |
 | institutionBudgetPromise | BEFORE in the test | the hashes of sixty births |
 | nameHeldThroughAssembly (A1) | the golden manifest, UPDATE_GOLDEN | the golden rows |
-| faultsTools | docs/census/declarations, a ledger for castWants.CRISIS_CAST_WANTS | a pool of 98f7df3cd5 without its ledger file |
 
 ## The table
 
@@ -69,8 +69,9 @@ Not recorded again here, by the rule of the job.
 | coherenceAgreeCures | the bank's service | W | the four births under the law before |
 | coherenceAgreeCures | naming the source | W | the harvest follows the grain land (83840ab7b7) |
 | coherenceAgreeCures | who prints a chain's outputs | N, a plain row | three readers named with their reason, and held to it |
-| defenceParts, economicStructure, faultsTools, fortuneLawSafety, generationCertificationCorpus, generationForkCensus, hookThemeDraws, institutionBudgetPromise, nameHeldThroughAssembly A1 | see "For the close" | N | left red |
+| defenceParts, economicStructure, fortuneLawSafety, generationCertificationCorpus, generationForkCensus, hookThemeDraws, institutionBudgetPromise, nameHeldThroughAssembly A1 | see "For the close" | N | left red |
 | faultsRows | the fair beside a luxury not brought in | S | town-56 to 82, 46 to 101, 47 to 95, 1 to 32 |
+| faultsTools | a pool without its ledger | N, a plain file | the ledger of castWants.CRISIS_CAST_WANTS (98f7df3cd5) added, its lines as the extract gives them |
 | faultsWatch | four cases | S | city-41 to 120, city-124 to town-19, rand-136 to 51, town-9 to 251 |
 | foodExportsProcessed | soak1k-3 | W | born under the law before; today's birth is read for the bread |
 | foodShareOneHome | a covered share of nothing | S | wartime-village-229 to indebted-village-24 |
