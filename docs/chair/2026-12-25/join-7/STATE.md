@@ -57,8 +57,9 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 - Looked at, at 1440x900, 820x1180, 390x844 and 2560x1440: home, Pricing, Guide, About, Terms, Privacy, Roadmap, Compendium front, section and entry,
   Search, Support, sign-in, page not found, Create (visitor, member, after the day's town, the long form), Library, Account (Profile, Data and
   privacy, Support), a forged town, saved, its Overview, NPCs, Economics, Services and Power, "Add NPC" and "Change institutions". Nothing cut, nothing over
-  another thing, no sideways scroll. The Gallery, a shared settlement, one that is gone and
-  a maker who is not there were looked at afterwards at the same four sizes.
+  another thing, no sideways scroll. The Gallery was looked at afterwards at the four sizes; a shared settlement, one that is gone
+  and a maker who is not there at 1440, 820 and 390. NOT seen: "Add NPC" and "Change institutions" at 820 (the press was not reached there), those three
+  Gallery pages at 2560, and a maker's page that has settlements (the browser test alone reads it).
 
 ## What is next
 
