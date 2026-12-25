@@ -71,7 +71,14 @@ function savedOf([settType, culture, stress], i) {
   const house = { id: 'inst.quillonweir', name: HIDDEN.name, desc: HIDDEN.desc, category: 'Criminal', priorityCategory: 'criminal', tags: ['criminal'] };
   t.institutions = [...(t.institutions || []), house];
   t.defenseProfile.institutions.mercenary = [...(t.defenseProfile.institutions.mercenary || []), house];
-  if (i % 4 === 3) t.economicState.primaryExports = [...(t.economicState.primaryExports || []), 'Rare spices and exotic dyes (transit)']; // a good brought in and sold on
+  // a good brought in and sold on: since economics-true it is printed only where an institution that trades it stands on a road where goods pass
+  if (i % 4 === 3) {
+    t.config = { ...t.config, tradeRouteAccess: 'crossroads' };
+    t.institutions.push({ id: 'inst.search-pages-guilds', name: 'Merchant guilds (3-8)', category: 'Economy' });
+    t.economicState.activeChains = [...(t.economicState.activeChains || []).filter((c) => c.chainId !== 'spices_dyes'),
+      { chainId: 'spices_dyes', status: 'running', entrepot: true, resource: null, processingInstitutions: ['Merchant guilds (3-8)'], outputs: ['Rare spices and exotic dyes'] }];
+    t.economicState.primaryExports = [...(t.economicState.primaryExports || []), 'Rare spices and exotic dyes (transit)'];
+  }
   t.npcs[0] = { ...t.npcs[0], secret: { what: 'Keeps the ledger of Quorpentine.', stakes: 'Ruin.' }, activeConstraint: 'Owes the Yarrowmoth a debt.', plotHooks: ['The Yarrowmoth sends for Quorpentine.'] };
   const liftable = townRumorWordsOf(t).filter((w) => rumorLiftable(t, w.id));
   const overrides = writeShareVeil({}, liftable.filter((_, k) => k % 2 === 0).map((w) => ({ address: `card:rumor:${w.id}`, hidden: false })));
