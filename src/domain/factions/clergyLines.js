@@ -14,12 +14,20 @@ export const LABEL_RANK = Object.freeze({ Suppressed: 0, Minor: 1, Significant: 
 
 /**
  * Does the faith weigh too much for the margins line? By its word, or level with the seat: from the part of the seat's share at which a tie
- * calls a power about as strong, or above half of the strongest, where its card may say that its support is worth buying
+ * calls a power about as strong, or one of the three strongest above half of the first, whose card may say that its support is worth buying
  * (`generators/power/factionStanding.js`; SLIPS POWER: "little say in politics" stood beside a faith two points behind the ruler).
  * @param {Record<string, unknown>} f @param {Record<string, unknown> | undefined} seat @param {ReadonlyArray<Record<string, unknown>>} factions
  */
 const weighsHere = (f, seat, factions) => (LABEL_RANK[String(f.powerLabel)] ?? 0) >= LABEL_RANK.Significant
-  || (!!seat && (Number(f.power || 0) >= Number(seat.power || 0) * 0.85 || Number(f.power || 0) * 2 > Math.max(...factions.map((x) => Number(x?.power || 0)))));
+  || (!!seat && (Number(f.power || 0) >= Number(seat.power || 0) * 0.85 || oneOfTheThree(f, factions)));
+
+/** One of the three strongest, and above half of the first: the third place's own sentence ("their support is worth buying") asks both. @param {Record<string, unknown>} f @param {ReadonlyArray<Record<string, unknown>>} factions */
+export const oneOfTheThree = (f, factions) => {
+  const [mine, all] = [Number(f.power || 0), factions.map((x) => Number(x?.power || 0))];
+  return all.filter((share) => share > mine).length < 3 && mine * WORTH_BUYING_WITHIN > Math.max(...all);
+};
+/** A third power is close to the two above it only above the half of the first: 10 beside 68 is not. */
+export const WORTH_BUYING_WITHIN = 2;
 
 /**
  * THE CLERGY'S MARGINS ON THE FINAL ROSTER (TAIL-POWERS-B-4, P31 (1)): the margins line is written at the power step, and the

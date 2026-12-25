@@ -9,7 +9,8 @@ const LITTLE = 'Heads the leading house in the trade, though its word counts for
 
 test('the first of the Artisans runs no smaller house; its second may', () => {
   const said = cardPlaceShown(card(SMALLER, 'Artisans'), town());
-  expect(FIRST_OF_A_TRADE_LINES.map((l) => l.replace('{power}', 'the Artisans'))).toContain(said);
+  expect(FIRST_OF_A_TRADE_LINES).toContain(said);
+  expect(FIRST_OF_A_TRADE_LINES.filter((l) => /artisans|merchants|smaller/i.test(l))).toEqual([]); // a maker may rename the power
   expect(cardPlaceShown(card(SMALLER, 'Artisans'), town())).toBe(said);
   expect(cardPlaceShown(card(SMALLER, 'Artisans', 2), town())).toBe(SMALLER);
 });

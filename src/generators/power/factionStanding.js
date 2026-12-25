@@ -12,6 +12,7 @@ import { NOBLE_STILL_AHEAD, seatIsCouncil, withoutSeatAccess } from './claimStan
 import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
 import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
+import { WORTH_BUYING_WITHIN } from '../../domain/factions/clergyLines.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { isCriminalPower } from '../../domain/people/allegiance.js';
 import { ruledByTheGrid, seatsByHolder } from '../../domain/seat/seatLaw.js';
@@ -105,9 +106,6 @@ export const LADDER = Object.freeze({
   worthBuying: Object.freeze(['Close enough to the two above that their support is worth buying; they play ', ' and ', ' against each other when they can.']),
   fewMatters: Object.freeze(['They have a say on only a few matters; on everything else they side with whoever will deal with them that week.']),
 });
-
-/** A third power is close to the two above it only above the half of the first: 10 beside 68 is not (SLIPS POWER). */
-export const WORTH_BUYING_WITHIN = 2;
 
 /** The rank lines that say how a power gets its way; the others say how near it stands to the first. */
 const MANNERS = Object.freeze([LADDER.behind, LADDER.atTable, LADDER.worthBuying, LADDER.fewMatters].map((parts) => parts[0]));

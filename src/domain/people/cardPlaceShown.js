@@ -13,7 +13,6 @@
  * What a maker wrote stays. Pure.
  * @enforced-by tests/domain/people/cardPlaceShown.test.js
  */
-import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { pickVariantMixed } from '../../kernel/proseHash.js';
 import { pickKeyOf } from '../display/pickKey.js';
 import { sharesOf } from '../seat/seatState.js';
@@ -22,14 +21,17 @@ import { lineSaidAnew } from '../display/linesSaidAnew.js';
 /** @typedef {{ power?: unknown, rank?: unknown }} Membership */
 /** @typedef {{ id?: unknown, name?: unknown, structuralPosition?: unknown, memberships?: unknown, _userEdits?: Record<string, unknown> | null }} PlacedCard */
 
-/** What the first of a trade's own power is said to do; none claims a calm. `{power}` its power, with its article. */
+/** What the first of a trade's own power is said to do; none claims a calm, and none names the power, which a maker may rename. */
 export const FIRST_OF_A_TRADE_LINES = Object.freeze([
-  'Leads {power} and still has a trade to run.',
-  'Speaks for {power} when those who govern want an answer.',
-  'Is the one {power} turn to when something must be decided.',
-  'Leads {power}, and is the first asked when their work is wanted.',
-  'Answers for {power} when one of them has done wrong.',
-  'Settles most of the arguments among {power}.',
+  'Speaks for the whole trade, and still has a house to run.',
+  'Speaks for the trade when those who govern want an answer.',
+  'Is the one the others in the trade turn to when something must be decided.',
+  'Runs one house in the trade, and the others ask its opinion first.',
+  'Answers for the trade when somebody in it has done wrong.',
+  'Settles most of the arguments in the trade.',
+  'Knows every house in the trade, and what each of them owes.',
+  'Speaks first when the trade meets.',
+  'Takes the complaints of the trade to those who govern.',
 ]);
 /** The heads whose word counts for little, each with the line of its table that says nothing of its weight. */
 const OF_LITTLE_WORD = Object.freeze(/** @type {Record<string, string>} */ ({
@@ -38,7 +40,7 @@ const OF_LITTLE_WORD = Object.freeze(/** @type {Record<string, string>} */ ({
 }));
 const LEAVES_JUDGING = 'Holds the seat, and leaves judging to the court.';
 const JUDGES_TOO = 'Holds the seat, and deals with whatever comes to its door.';
-const SMALLER_HOUSE = /\bsmaller houses?\b|\bsmaller house\b/;
+const SMALLER_HOUSE = /\bsmaller houses?\b/;
 /** From this part of the seat's share a power is told as near it (`display/cardStandingRead.js`). */
 const NEAR_THE_SEAT = 0.85;
 
@@ -66,8 +68,7 @@ export function cardPlaceShown(card, settlement) {
   if (power && SMALLER_HOUSE.test(said)) {
     // a trade's head bears one id in most places, so the settlement's own key tells the places apart
     const key = String(pickKeyOf(settlement, /** @type {{ _seed?: unknown } | null} */ (settlement)?._seed ?? ''));
-    const own = pickVariantMixed(FIRST_OF_A_TRADE_LINES, `${key}::cardPlace::${String(c.id ?? c.name ?? '')}`) ?? FIRST_OF_A_TRADE_LINES[0];
-    return own.replace('{power}', () => powerNameWithArticle(power));
+    return pickVariantMixed(FIRST_OF_A_TRADE_LINES, `${key}::cardPlace::${String(c.id ?? c.name ?? '')}`) ?? FIRST_OF_A_TRADE_LINES[0];
   }
   if (power && Object.hasOwn(OF_LITTLE_WORD, said) && weighs(settlement, power)) return OF_LITTLE_WORD[said];
   if (said.startsWith(LEAVES_JUDGING)) {

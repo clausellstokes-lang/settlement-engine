@@ -42,7 +42,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { declarationAdmits, declarationOf, isKnownAtom } from '../../src/domain/facts/factVocabulary.js';
 import { fnv1a32, mix32 } from '../../src/kernel/proseHash.js';
-import { HISTORICAL_EVENTS_DATA, LEGITIMACY_HELD_TWINS, legitimacyHeldTensions } from '../../src/data/historyData.js';
+import { HISTORICAL_EVENTS_DATA, LEGITIMACY_HELD_TWINS, legitimacyHeldTensions, ruleIsAccepted } from '../../src/data/historyData.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { withPresumptionLedger } from '../../src/domain/facts/presumptionLedger.js';
 
@@ -255,7 +255,7 @@ describe('HOOKS-BUILD arms 2-6: the stored hooks, 150 towns a size', () => {
     const held = tensionsOf().filter(({ tension }) => tension.type === 'legitimacy_crisis');
     expect(held.length).toBeGreaterThan(0);
     expectNoSeedFailures(collectSeedFailures(held, ({ seed, record, tension }) => {
-      const approved = record.powerStructure?.publicLegitimacy?.isApproved === true;
+      const approved = ruleIsAccepted(record.powerStructure?.publicLegitimacy); // SLIPS POWER 2026-12-25: a rule that people put up with is accepted too
       expect(tension.plotHooks.filter((/** @type {string} */ h) => (approved ? h in LEGITIMACY_HELD_TWINS : h in FORM_OF)), seed).toEqual([]);
     }), 'each legitimacy hook in the form its seat reads');
     const t = { type: 'legitimacy_crisis', description: 'x', plotHooks: [String(form)] };
