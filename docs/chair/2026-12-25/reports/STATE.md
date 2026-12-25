@@ -1,6 +1,6 @@
 # REPORTS: when a settlement breaks, its owner is told which, where and why
 
-Lane `lane/reports-2026-12-25`, cut from `lane/join-7-2026-12-25` at 8bc7919b; join-7 is merged in again at 0bde0185, 14e1cbe8 and a8a84699b1. No pull request, by the order.
+Lane `lane/reports-2026-12-25`, cut from `lane/join-7-2026-12-25` at 8bc7919b; join-7 is merged in again at 0bde0185, 14e1cbe8, a8a84699b1 and 5a4a0a8f. No pull request, by the order.
 All nine steps and the three faults A, B and C stand. Nothing of them reaches a visitor before the release, and the staff page's table fills only
 once the function `admin-actions` is deployed with the site. No database change is needed.
 
@@ -105,21 +105,27 @@ C. A shared settlement opens with its record; votes, reactions and more by the s
 
 ## The gates, on the merged tree
 Types 167, strict types 1113, lint without an error, the build, and boot-smoke over the built site: all stand.
-The files the first page carries, raw bytes: 1,145,455 on the join's head 14e1cbe8, 1,146,048 here: 593 more (456 zipped).
+The files the first page carries, raw bytes: 1,145,408 on the join's head 5a4a0a8f, 1,146,210 here: 802 more (608 zipped).
 The forge's worker is byte for byte the join's. tests/property/espionageRiderDormancyFence.test.js passes, its number unmoved.
 In the browser, on the merged tree: four of four pass (one page, one forge, one edit, one settlement missing from the Library).
 
 ## Red, and older than this lane (the same names on the join's head, run side by side)
-About 800 neighbouring tests were run by name at 0bde0185, and what this lane changed again at 14e1cbe8. Red on both trees:
+About 800 neighbouring tests were run by name at 0bde0185, what this lane changed again at 14e1cbe8, and after the eight cures the 335 test files that
+name what they touch, with 15 that ask the served copy of a real database, at 5a4a0a8f. Red on both trees:
 usageCodes.walker (1), savesColumnParity (1), dossierPhoneFloorAllViews (2), phoneChromeFloor.census (2), proseNumerics (3), powerKindNameReads (2),
 institutionsInverted (1), presumptionClasses.walker (2), homeLanding (2), observedShapeReaders.walker (8), writerReach.walker (10), createAdvancedCensus (2),
 settlementsPanelLibraryLoad (2), pageCensus.walker (2), veilMarksPerProducer (2), wizardBackOrigin (1), organicHousesTowns (2), organicPeopleTowns (2),
 groveCircleSixSurfaces (1), magicAudience (1), cultureTrueGrid owner and players (1 each), generateWizardFocus (4), changeLogMakerAlone (1),
 dossierWordsHold (1), safetyReaderBytes (1), generationWorkerLazy (1: the worker's ceiling), contractTestAntiVacuity.walker (1: tests/security/voicesSharedWhole), servedStaleAddresses (1),
-servedVeilAddresses (1).
+servedVeilAddresses (1), and for the old server bundle
+engineServiceStoreParity (4), engineGenerateRecordOpsRest and enginePostedLists (neither loads).
 
 `supabase/functions/_shared/engineBundle.js` as committed is older than the function that imports it, so the browser tests' engine server does not start.
 For the proof below it was built by `node scripts/build-edge-shared.mjs` and put back after: the building is the join's.
+
+Not run: supabase/functions/log-client-error/index.test.ts, which follows cure 2, for it needs Deno; tests/functions/plainSeed holds the same rule here.
+A slip of this lane: tests/lint/negativeAssertionAnchor.walker.test.js, one of the nine files that are not to be opened, searched or run, was searched and
+run once by a list made with a wrong filter. It was not changed, its answer was thrown away, and nothing here rests on it.
 
 ## How to run the proof again
 `GATE_MUTEX_TIER=shared npx vitest run --maxWorkers=3` with
