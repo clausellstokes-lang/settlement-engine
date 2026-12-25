@@ -862,7 +862,7 @@ describe('the Neighbours section on the Institutions page\'s pattern', () => {
     expect([...root.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Between linked settlements']);
     expect(secs[1].querySelector(':scope > h2').textContent).toBe('Between linked settlements');
     expect(pairs(secs[1]).map(([n]) => n)).toEqual(CROSS);
-    expect(pairs(secs[1]).find(([n]) => n === 'Ending a link')[1]).toBe('Its contacts and conflicts leave both settlements.');
+    expect(pairs(secs[1]).find(([n]) => n === 'Ending a link')[1]).toBe('Delete one of the two settlements, and the contacts and conflicts between them leave the other.'); // the code's own way (2026-12-25): no press ends a link alone
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
@@ -870,8 +870,8 @@ describe('the Neighbours section on the Institutions page\'s pattern', () => {
     // RE-AIMED (rows 1370 to 1374): every value of the same query, against the words the page prints now.
     const before = {
       trade: ['Allied', 'Hostile', 'Trade partner'], military: [], npc: [],
-      conflict: ['Conflicts', 'Ending a link'], both: ['Ending a link'],
-      the: ['Allied', 'Cold war', 'Criminal network', 'Hostile', 'Neutral', 'Patron', 'Rival', 'Trade partner', 'Conflicts', 'Contacts', 'Renaming'],
+      conflict: ['Conflicts', 'Ending a link'], 'leave the other': ['Ending a link'], both: [], // 2026-12-25: a link ends with one of its two settlements, and the line says so
+      the: ['Allied', 'Cold war', 'Criminal network', 'Hostile', 'Neutral', 'Patron', 'Rival', 'Trade partner', 'Conflicts', 'Contacts', 'Ending a link', 'Renaming'],
       settlement: ['Client', 'Contacts', 'Ending a link', 'Renaming'], 'war ': ['Cold war'], cold: ['Cold war'],
     };
     const c = page();
@@ -1018,7 +1018,7 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
       }
     };
     // RE-AIMED (rows 1316 to 1355): every value of the same query, against the words the page prints now.
-    check('food', P); // the pressures' block holds "food": all nine (the sixteen measures moved, row 1354)
+    check('food', [...P, 'Static campaign']); // the pressures' block holds "food": all nine (the sixteen measures moved, row 1354); and the preset that says what still changes (2026-12-25)
     check('pushes', P); // the pressures' line says "What pushes a settlement to act." (2026-12-25; it opened "The strains that push")
     check('ruin', ['New & lost steadings', 'The Great Calamity', 'Relic ruin']);
     check('seat', ['Secure office']);
@@ -1026,7 +1026,7 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     check('no preset', 0); // row 1321: the two dormant systems left the page
     check('runs in', 19);
     check('intensity', 0); // row 1348: the line says "How eventful the realm is"
-    check('the', 42); // row 1354: the sixteen measures moved to Crises and safety
+    check('the', 43); // 2026-12-25: the static campaign's line names "their post"; row 1354: the sixteen measures moved to Crises and safety
     check('goal', 0);
     check('surplus', 0);
     fireEvent.change(field, { target: { value: '' } });
