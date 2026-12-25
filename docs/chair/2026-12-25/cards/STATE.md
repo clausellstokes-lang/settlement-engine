@@ -15,14 +15,31 @@ function answers for both (`src/generators/power/ownLines.js :: ownLinesToday`, 
 - A power renamed and named back. The ordinary words some of the forge's lines open with stay through a renaming:
   `src/domain/powerNameMatch.js :: ordinaryOpeningOf`, read by the renaming (`factionRename.js`) and by the guard (`powerNameHeld.js`).
   At the next change a renamed power's card is laid under the forge's name and takes the maker's (`powerCards.js`).
-- What a crisis is to a power, from the crisis's kind and the power's: `src/domain/crisis/crisisCast.js :: TOUCHED_BY_KIND`. In the
-  smallest places the merchants and the artisans whom their houses alone raised have the same reason now, also where no guild stands.
+- What a crisis is to a power, from the crisis's kind and the power's: `src/domain/crisis/crisisCast.js :: TOUCHED_BY_KIND`. The
+  newcomers outside the guilds are named only where a guild stands (`facts/guild.js`); elsewhere those powers are untouched.
 - Religion as the ruler where nobody of the clergy stands takes a ready line, at a birth too: `ownLines.js :: untrueLineOf`.
 - From the first check: every line on armed people that was left, a second armed company's among them; a word below Significant beside
   a commander of weight; the clergy's weight, the practitioners and the criminals' shadows go both ways; a priest who has no house
   stands by their title; a war that pays is told of the trades alone.
 - From the second look: a claim that a step let fall is on the card again where the power's word, the seat and the crises are what they
   were (`powerCards.js :: withClaimsKept`); what a maker wrote on a power is not cut when a power they name leaves (`gonePowers.js`).
+
+- From the second reader: nobody bears arms on a card where nobody armed stands (the ruler, a second group, a ready line, "Those who carry
+  arms here"), and nobody works magic where nobody does (towers and guilds of mages need a house of magic). The ready lines that are true of
+  nobody stand in `ownLines.js :: OF_NOBODY`; in a quiet place the Military says that no watch stands. Merchants of a strong word are not told
+  that they are not yet the dominant voice. The crafts' chapters need a guild of a craft. No new sentence was written.
+- An institution of the maker's own counts by its category: armed, clergy, magic; it is a guild where its name says so.
+- `ownLinesToday` writes the word's line first, then the lines that go both ways, then asks once more who is missing: laid twice, a card says
+  the same (held over births and after steps).
+- A step lays the cards again when anything they rest on moved: `cardsToday.js :: groundsOf`. A claim is not put back after a change of the
+  size, the road, the land or its resources (`powerCards.js :: placeOf`).
+- The page of ready lines (`editKit/ready/power.js`) hands the people too; no other caller of `standingToday` lacked them.
+
+## True, and not cured
+
+A sentence a crisis added on the clergy, on armed people or on the crafts' chapters goes when the last of them goes. It is there again when an
+institution brings them back, for that works the powers anew. A person who comes alone does not bring it back: the card then says less, and
+nothing untrue. It would take a second writer of the crisis's sentences to cure it. The head of `ownLines.js` says so.
 
 ## Places that read a card's sentence by its words to decide something
 
@@ -43,10 +60,7 @@ function answers for both (`src/generators/power/ownLines.js :: ownLinesToday`, 
 
 - A crisis's other reasons (a war that costs, a revolt, an occupation, a succession) still follow the sentence on the card, so two powers
   of one kind can have different ones: `crisisCast.js :: RAISED_BY_CRISIS`. Curing it moves the reasons of births.
-- The Military as the ruler, and its ready lines, speak of those who carry arms also where no armed house stands.
-- "Wizard towers and mage guilds", "Mages who act together" and the ruler's line of the Arcane where nobody works magic.
-- Merchants of a strong word "without yet being the dominant commercial voice".
-- An institution of the maker's own counts as nobody armed and nobody of the clergy.
+- The page of ready lines reads a renamed power's place by the words of its new name; the next change lays the card right.
 - Two powers renamed in one step, where the first new name holds the second's old name: the second renaming goes into the first.
 - A maker's words that name the power itself keep the new name after a renaming and the way back.
 - After a name with "The" is given and taken back, some sentences that are no card keep the article.
