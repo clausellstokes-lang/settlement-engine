@@ -8,7 +8,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vi
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { useStore } from '../../src/store/index.js';
 import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
-import { goodsFound, housesFound, menusFound } from '../../src/components/generate/searchWords.js';
+import { goodsFound, housesFound, menusFound, searchText } from '../../src/components/generate/searchWords.js';
 import { getInstitutionalCatalog } from '../../src/generators/lookups.js';
 import { instServiceMapOf } from '../../src/components/ServicesTogglePanel.jsx';
 import { goodsOfTier } from '../../src/components/TradeDynamicsPanel.jsx';
@@ -25,6 +25,10 @@ const CATALOG = getInstitutionalCatalog('all');
 const best = (places) => [...places].sort((a, b) => a[1] - b[1]).map(([n]) => n);
 
 describe('the finding', () => {
+  test('one letter, or signs alone, ask nothing yet: the lists stand as at rest', () => {
+    expect(['a', ' b ', '%', '!?', '  '].map(searchText)).toEqual(['', '', '', '', '']);
+    expect(searchText(' Ale  house ')).toBe('ale house');
+  });
   test('a common word finds the houses, their menus and the goods, the best first', () => {
     expect(best(housesFound(CATALOG, 'pub').matches)[0]).toMatch(/alehouse|tavern/i);
     expect(best(housesFound(CATALOG, 'blacksmith').matches)[0]).toBe('Blacksmith');

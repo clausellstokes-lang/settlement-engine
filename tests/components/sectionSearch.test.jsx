@@ -870,10 +870,11 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       expect(regionOf(c)).toBeNull();                             // at rest no region is drawn: the section's boxes stand
       const region = { get textContent() { return regionOf(c)?.textContent ?? ''; } };
       const rest = (ms) => act(() => { vi.advanceTimersByTime(ms); });
-      typeText('g');
+      typeText('g'); rest(400);
+      expect(regionOf(c)).toBeNull();                             // set anew 2026-12-25 (SEARCH IDEAS): one letter asks nothing yet
+      typeText('gr');
       expect([regionOf(c).className, regionOf(c).getAttribute('aria-live'), regionOf(c).textContent]).toEqual(['sr-only', 'polite', '']);
       rest(400);
-      typeText('gr'); rest(400);
       typeText('gra'); rest(400);
       typeText('grain');
       expect(region.textContent).toBe('');                        // nothing written while the keys come

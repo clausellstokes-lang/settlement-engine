@@ -11,9 +11,9 @@ import { AUTH, MOCK_HOST, stubGalleryBackend } from './support/pageProof.js';
 const LONG = { timeout: 60_000 };
 const own = (id, name, tier, more = {}) => ({ id, name, tier, timestamp: '2026-12-01T12:00:00Z',
   settlement: { id, name, tier, npcs: [], ...more }, campaignState: { phase: 'draft', eventLog: [], locks: {} } });
-const SHELF = [own('own-1', 'Greymoor', 'village', { stress: [{ label: 'Famine' }] }), own('own-2', 'Saltquay', 'town', { config: { tradeRouteAccess: 'port' } }), own('own-3', 'Oakfield', 'city')];
+const SHELF = [own('own-1', 'Greymoor', 'village', { stress: [{ label: 'Famine' }] }), own('own-2', 'Saltquay', 'town', { config: { tradeRouteAccess: 'port' } }), own('own-3', 'Oakfield', 'city'), own('own-4', 'Elmbrook', 'thorp'), own('own-5', 'Harrowden', 'hamlet')]; // five: the shelf draws its search from the fifth on
 
-/** Signed in, with three settlements in the Library. */
+/** Signed in, with five settlements in the Library. */
 async function signIn(page, auth = AUTH.free) {
   await page.addInitScript(([who, saves]) => {
     if (sessionStorage.getItem('__ideas')) return;
@@ -42,20 +42,23 @@ test('/search: an idea finds what belongs to it, apart, under "Related", after e
   await page.goto('/search');
   await expect(page.locator('#sp-field')).toBeVisible(LONG);
   await page.keyboard.type('heist');
-  const related = page.locator('#sp-results [data-related]').first();
-  await expect(related.getByText('Related', { exact: true })).toBeVisible(LONG);
-  expect(await related.locator('.sp-place').count()).toBeLessThanOrEqual(5);
-  await expect(page.locator('#sp-results .sp-name', { hasText: /bank/i }).first()).toBeVisible();
+  const related = page.getByRole('list', { name: 'Related' }).first();
+  await expect(related).toBeVisible(LONG);
+  await expect(page.locator('#sp-results').getByText('Related', { exact: true }).first()).toBeVisible();
+  expect(await related.getByRole('listitem').count()).toBeLessThanOrEqual(5);
+  await expect(related.getByText(/thieves/i).first()).toBeVisible();
   // a very name: it stands first of all, and Enter opens it
   await page.locator('#sp-field').fill('famine');
   await expect(page.locator('#sp-results .sp-name').first()).toHaveText('Famine');
-  await expect(page.locator('#sp-results section').first().locator('[data-related] ~ .sp-place')).toHaveCount(0);
+  // in the page's order no direct answer of a group follows its related ones
+  const late = await page.locator('#sp-results section').evaluateAll((all) => all.filter((g) => { const lists = [...g.querySelectorAll('ul, ol')].map((l) => l.getAttribute('aria-label') || document.getElementById(l.getAttribute('aria-labelledby') || '')?.textContent); return lists.slice(0, -1).includes('Related'); }).length);
+  expect(late).toBe(0);
 });
 
-test('the Compendium: "forger" finds the scriveners, in its own field and in its section', async ({ page }) => {
+test('the Compendium: "forger" finds the scribes, in its own field and in its section', async ({ page }) => {
   await page.goto('/compendium');
   await page.locator('input.cx-search').fill('forger');
-  await expect(page.locator('.sg').getByText(/scrivener/i).first()).toBeVisible(LONG);
+  await expect(page.locator('.sg').getByText(/scribe/i).first()).toBeVisible(LONG);
   await page.goto('/compendium/institutions');
   await page.locator('input.cx-search').fill('smuggler');
   const rows = page.locator('[data-compendium-filter-root] li[data-filter-entry]:not([data-related] *)');

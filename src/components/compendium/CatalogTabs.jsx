@@ -457,13 +457,14 @@ export function InstitutionsTab({ _config, search }) {
     <div className="sg-prose cx-note">
       <p>A Core institution stands in almost every settlement of its size. Where a priority is named, raising it makes the institution likelier.</p>
     </div>
-    <div className="sg-prose cx-lead" data-filter-keep="">
+    {/* Where only related entries stand no "0 results" is said over them (SEARCH IDEAS). */}
+    {!(find.on && shown.length === 0 && related.length > 0) && <div className="sg-prose cx-lead" data-filter-keep="">
       <p>
         {find.on
           ? <><strong>{shown.length}</strong> {shown.length === 1 ? 'result' : 'results'}</>
           : <><strong>{pool.length}</strong> institutions</>}
       </p>
-    </div>
+    </div>}
     {shown.length > 0 && <SectionIndex items={classes.map((k) => ({ id: k.id, word: printedGroupingOf(k.word), count: k.rows.length }))} />}
     <div data-blot-set className="cx-filters" data-filter-keep="">
       {[null, ...FILTER_SIZES].map((id) => (

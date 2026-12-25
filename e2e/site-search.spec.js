@@ -55,8 +55,7 @@ test('type, walk with the arrows, open with Enter, come Back, reload, empty with
   await page.keyboard.press('ArrowUp');
   await expect(field(page)).toBeFocused();
 
-  // The second one opens its own section, clear of the header.
-  await page.keyboard.press('ArrowDown');
+  // The first one opens its own section, clear of the header (since 2026-12-25 the section itself stands first, its page after it).
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   const section = page.locator('#terms-refunds');
@@ -146,8 +145,10 @@ test('signed in, a reader finds their own two settlements by name, and nothing t
   const own = page.locator('section[aria-labelledby="sp-settlements"]');
   await expect(own.locator('.sp-name')).toHaveText(['Björnholt', 'Björnmere'], { timeout: 30_000 });
   await expect(own.locator('.sp-where').first()).toHaveText('Library');
-  await field(page).fill('Quillfeather');
+  await field(page).fill('Zenobia');
   await expect(page.locator('.sp-none')).toBeVisible();
+  await field(page).fill('Quillfeather'); // two words the site knows, a quill and a feather: they may find a scribe, and no settlement of the reader's
+  await expect(own).toHaveCount(0);
   await field(page).fill('bjornm');
   await page.keyboard.press('Enter');
   await expect.poll(() => address(page)).toBe('/settlements/own-2');

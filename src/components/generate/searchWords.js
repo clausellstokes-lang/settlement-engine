@@ -13,7 +13,7 @@
 import { searchLetters } from '../../lib/searchLetters.js';
 
 import { foldNameMarks } from '../../domain/display/nameMarks.js'; // a curled mark and a straight one are one (row 336)
-import { askSearchList, makeSearchList, relatedShown } from '../../domain/search/searchList.js';
+import { askSearchList, isListAsked, makeSearchList, relatedShown } from '../../domain/search/searchList.js';
 import { themesVersion } from '../../domain/search/searchIdeas.js';
 import { goodThing, institutionThing } from '../../domain/search/searchThings.js';
 import { printedGroupingOf } from '../../data/categoryVocabulary.js';
@@ -27,9 +27,10 @@ export function wordsOf(text) {
   return foldNameMarks(searchLetters(text)).split(/\s+/).filter(Boolean);
 }
 
-// The text as the search reads it: its words joined by one space ('' for a text of spaces).
+// The text as the search reads it: its words joined by one space; '' for a text of spaces, of signs or of a single letter, which asks
+// nothing yet: the lists stand as at rest until the second letter, as everywhere on the site.
 export function searchText(text) {
-  return wordsOf(text).join(' ');
+  return isListAsked(text) ? wordsOf(text).join(' ') : '';
 }
 
 /** The lists last asked, by what they hold: a panel makes its rows anew at each key, and their words are read once. */

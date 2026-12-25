@@ -357,7 +357,7 @@ describe('EM-B1h — worldPulseFate is a CLOSED, KINDED vocabulary and every wri
     // A homonym is a fate word that is ALSO a member of some other declared vocabulary, so
     // triggering on it would convict an innocent file — NONSTANDING_STATUS lives in
     // causeLifecycle.js, the fate reader's own file.
-    expect(sorted(HOMONYMS), `the homonym set moved. Homes: ${HOMONYM_HOMES}`).toEqual(['abandoned', 'abolished', 'disbanded', 'privatized']);
+    expect(sorted(HOMONYMS), `the homonym set moved. Homes: ${HOMONYM_HOMES}`).toEqual(['abandoned', 'abolished', 'bankrupt', 'disbanded', 'privatized']);
 
     // BOTH MATCHER CONTROLS ARE REQUIRED, and they run BEFORE the set-equality below.
     const planted = "const x = { worldPulseFate: 'demoted_by_disaster' };";

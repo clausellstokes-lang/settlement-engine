@@ -699,7 +699,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           query={libraryQuery} setQuery={setLibraryQuery}
           sort={librarySort} setSort={setLibrarySort}
           filters={libraryFilters} setFilters={setLibraryFilters}
-          totalCount={shelfSaves.length} visibleCount={filteredSaves.length} example={firstRowName}
+          totalCount={shelfSaves.length} visibleCount={filteredSaves.length + relatedSaves.length} example={firstRowName}
           showStatus={showStatus}
           selectMode={selectMode} onToggleSelectMode={bulk.toggleMode}
         /></div>

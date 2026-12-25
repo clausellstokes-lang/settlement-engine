@@ -145,26 +145,31 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
   test.setTimeout(180_000);
   test.use({ reducedMotion: 'reduce' });
 
+  // SET TO THE NEW TRUTH 2026-12-25 (SEARCH IDEAS): one letter asks nothing yet, as in every search of the site, so the key read in (1) is the
+  // second ("t", then "e"), (2) types "ma" and "mar" where it typed "a" and "ab", and (3) reads from the second letter on.
   test('(1) from rest, the key paints its letter, the folds and their counts before any group opens; then every group drawn opens with no further act', async ({ page }) => {
     await openDesigner(page);
     await page.getByRole('textbox', { name: FIELD }).click();
+    await page.keyboard.press('t');
     await settle(page);
     await page.evaluate(startFrames);
-    await page.keyboard.press('a');
+    await page.waitForFunction(() => window.__echoRec.frames.length > 2, null, { polling: 'raf' });
+    await page.keyboard.press('e');
     const frames = await framesWhenStill(page);
-    const first = frames.find((f) => f.v === 'a');
+    expect(frames[0].v === 't' && !frames[0].folds.institutions.open && !frames[0].folds.services.open, 'one letter opens nothing').toBe(true);
+    const first = frames.find((f) => f.v === 'te');
     expect(first, 'a frame shows the letter').toBeTruthy();
     expect(first.folds.institutions.open && first.folds.services.open, 'the key\'s frame: both folds open').toBe(true);
     expect([first.folds.institutions.line, first.folds.services.line].every((l) => /\d+ matches?$/.test(l)), `the key's frame: both folds say their matches (${first.folds.institutions.line} / ${first.folds.services.line})`).toBe(true);
     expect(first.drawn, 'the key\'s frame draws the groups that hold a match').toBeGreaterThan(0);
     expect(first.open, 'the key\'s frame: no group stands open yet').toEqual([]);
     const last = frames[frames.length - 1];
-    expect(last.v).toBe('a');
+    expect(last.v).toBe('te');
     expect(last.open.length, 'then every group drawn stands open, with no further act').toBe(last.drawn);
     expect(last.drawn).toBeGreaterThan(20);
   });
 
-  test('(2) a stale text opens nothing: "a" then "b" 80 ms apart, and "b" after "a"\'s groups stand open', async ({ page }) => {
+  test('(2) a stale text opens nothing: "ma" then "r" 80 ms apart, and "r" after "ma"\'s groups stand open', async ({ page }) => {
     await openDesigner(page);
     const field = page.getByRole('textbox', { name: FIELD });
     const cdp = await page.context().newCDPSession(page);
@@ -182,11 +187,11 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
       await clearField(page);
       return new Set(f[f.length - 1].open);
     };
-    const settledA = await openFor('a');
-    const settledAB = await openFor('ab');
+    const settledA = await openFor('ma');
+    const settledAB = await openFor('mar');
     const onlyA = [...settledA].filter((g) => !settledAB.has(g));
-    expect(onlyA.length, 'groups "a" opens and "ab" does not (the arm has teeth)').toBeGreaterThan(10);
-    const opens = { a: settledA, ab: settledAB };
+    expect(onlyA.length, 'groups "ma" opens and "mar" does not (the arm has teeth)').toBeGreaterThan(10);
+    const opens = { ma: settledA, mar: settledAB };
     const stale = (frames) => frames.filter((f) => opens[f.v]).flatMap((f) => f.open.filter((g) => !opens[f.v].has(g)).map((g) => `${f.v}: ${g}`));
 
     // "a" then "b" 80 ms later, from rest
@@ -194,11 +199,11 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
     await settle(page);
     await page.evaluate(startFrames);
     const t0 = Date.now();
-    key('a');
+    key('m'); key('a');
     await new Promise((r) => setTimeout(r, Math.max(0, 80 - (Date.now() - t0))));
-    key('b');
+    key('r');
     const quick = await framesWhenStill(page);
-    expect(quick[quick.length - 1].v).toBe('ab');
+    expect(quick[quick.length - 1].v).toBe('mar');
     expect([...new Set(stale(quick))], 'typed 80 ms apart: no group open that the field\'s text does not open').toEqual([]);
     await clearField(page);
 
@@ -206,11 +211,11 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
     await field.click();
     await settle(page);
     await page.evaluate(startFrames);
-    key('a');
-    await page.waitForFunction(() => { const f = window.__echoRec.frames; const l = f[f.length - 1]; return l && l.v === 'a' && l.drawn > 0 && l.open.length === l.drawn; }, null, { timeout: 20000, polling: 'raf' });
-    key('b');
+    key('m'); key('a');
+    await page.waitForFunction(() => { const f = window.__echoRec.frames; const l = f[f.length - 1]; return l && l.v === 'ma' && l.drawn > 0 && l.open.length === l.drawn; }, null, { timeout: 20000, polling: 'raf' });
+    key('r');
     const late = await framesWhenStill(page);
-    expect(late.some((f) => f.v === 'ab'), 'frames with "ab" were read').toBe(true);
+    expect(late.some((f) => f.v === 'mar'), 'frames with "mar" were read').toBe(true);
     expect([...new Set(stale(late))], 'after "a"\'s groups opened: no group open that the field\'s text does not open').toEqual([]);
     expect(new Set(late[late.length - 1].open), 'and "ab"\'s groups stand open').toEqual(settledAB);
   });
@@ -243,12 +248,12 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
     for (const k of keys) { await page.keyboard.press(k); await page.waitForTimeout(250); }
     const frames = await framesWhenStill(page);
     expect(frames[frames.length - 1].v).toBe('guild');
-    const first = frames.find((f) => f.v === 'a');
-    expect(first, 'a frame shows the letter').toBeTruthy();
+    const first = frames.find((f) => f.v === 'ar');
+    expect(first, 'a frame shows the two letters').toBeTruthy();
     const heldThere = byHand.filter((g) => first.names.includes(g));
-    expect(heldThere.length, 'groups opened by hand that hold a match of "a"').toBeGreaterThan(2);
+    expect(heldThere.length, 'groups opened by hand that hold a match of "ar"').toBeGreaterThan(2);
     // every frame while a text stands: the groups opened by hand that it draws, and of those any it draws shut
-    const read = frames.filter((f) => f.v !== '').map((f) => ({ v: f.v, held: byHand.filter((g) => f.names.includes(g)), open: f.open }));
+    const read = frames.filter((f) => f.v.length > 1).map((f) => ({ v: f.v, held: byHand.filter((g) => f.names.includes(g)), open: f.open }));
     const texts = new Set(read.filter((f) => f.held.length > 0).map((f) => f.v));
     expect([...texts].filter((v) => v.length > 1).length, 'the arm reads hand-opened groups drawn under texts past the first letter').toBeGreaterThan(3);
     expect(texts.has('ar') && frames.some((f, k) => f.v === 'ar' && frames.slice(0, k).some((o) => o.v === 'arm')), 'and under a text a Backspace made').toBe(true);
