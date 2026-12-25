@@ -370,7 +370,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
         <SectionFold head="Tensions & Conflicts" id="overview-tensions">
           {hist.currentTensions?.map((t,i)=>isNameOnlyCard('tension', t) ? <NameOnlyCard key={`t${i}`} kind="tension" card={t} /> : (
             <Entry key={`t${i}`} name={tensionHead(t)}>
-              {t.factions?.length>0?<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {t.factions.map((f,j)=><React.Fragment key={j}>{j>0&&' · '}<OverviewMentions text={f} structural/></React.Fragment>)}</p>:null}
+              {t.factions?.length>0?<p className="lk-entry__line"><span className="lk-entry__label">{labelWords('Sides')}</span> {t.factions.map((f,j)=><React.Fragment key={j}>{j>0&&' · '}<OverviewMentions text={sideShown(f)} structural/></React.Fragment>)}</p>:null}
             </Entry>
           ))}
           {/* worst first by the word this page prints, then A to Z by the first party */}
@@ -463,3 +463,4 @@ import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row
 import { READERS_CRISIS_PLACE } from '../../../domain/dossier/searchPlaces.js'; // where a reader's search opens this page at the crisis; at the end of the file, so no cited line moves
 import PointPeopleLine from './PointPeopleLine.jsx'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
+import { sideShown } from '../../../domain/display/sideShown.js'; // each side's first letter raised; at the end of the file, so no cited line moves

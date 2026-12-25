@@ -103,6 +103,17 @@ describe('the town\'s own rumors, in words', () => {
     }), 'every telling names what is the town\'s own');
   });
 
+  it('a rumour is heard at a place: a house named by its keeper is the keeper\'s, an armed body has its post', () => {
+    const { s } = born.find(({ s: town }) => town.tier === 'village') || born[2];
+    const heardAt = (/** @type {string} */ name, /** @type {string} */ category) => townRumorWordsOf({ ...s, id: `only-${name}`, institutions: [{ id: 'x', catalogId: name, name, category, status: 'active' }] }).map((w) => w.heard);
+    for (const [name, category, words] of [['Priest (resident)', 'Religious', "the priest's"], ['Midwife', 'Crafts', "the midwife's"], ['Village watch', 'Defense', "the village watch's post"], ['Wayside inn', 'Economy', 'the wayside inn']]) {
+      const heard = heardAt(name, category);
+      expect(heard.length, name).toBeGreaterThan(0);
+      for (const line of heard) expect(line.toLowerCase(), name).toContain(words);
+      for (const line of heard) expect(line, name).not.toMatch(/\b(?:priest|midwife|watch)\b(?!'s| post)/);
+    }
+  });
+
   it('a house is named through the one door, as the town prints it (PEOPLE VOICES 5, unit 3; N-73 point 1 (c))', () => {
     const s = doorTown;
     const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));

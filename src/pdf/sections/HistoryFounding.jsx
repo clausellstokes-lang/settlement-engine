@@ -272,7 +272,7 @@ function TensionRow({ tension, idx, voices = null, cardId = '' }) {
       </View>
       {tension.parties?.length > 0 && (
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginBottom: 2 }}>
-          Sides: {orderByName(tension.parties.map(p => label(p) || humanize(String(p))), (w) => w).join(' · ')}
+          Sides: {orderByName(tension.parties.map(p => label(p) || humanize(String(p))), (w) => w).map(sideShown).join(' · ')}
         </Text>
       )}
       {tension.description && (
@@ -371,3 +371,4 @@ function isSeverityRange(s) {
 }
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
+import { sideShown } from '../../domain/display/sideShown.js'; // each side's first letter raised; at the end of the file, so no cited line moves
