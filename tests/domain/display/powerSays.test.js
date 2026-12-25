@@ -76,13 +76,15 @@ describe('who is spoken of, and how', () => {
     expect(textOf(says, 'Merchants', 'Religion')).toMatch(/none\.more\.none/);
     expect(textOf(says, 'Religion', 'Merchants')).toMatch(/none\.more\.none/);
   });
-  test.each([['symbiotic', 'friends'], ['dependent', 'friends'], ['subordinate', 'friends'], ['corrupted', 'friends'], ['tense', 'rivals'], ['competitive', 'rivals']])('a tie of the kind %s: %s, both ways', (type, tie) => {
-    const s = place({ factions: THREE, ties: [['Organized Crime', 'Merchants', type]], conflicts: [['Merchants', 'Organized Crime']] });
-    expect(tieBetween(s, 'Merchants', 'Organized Crime')).toBe(tie);
-    expect(textOf(saysOf(s), 'Merchants', 'Organized Crime')).toContain(`none.less.${tie}`);
-    expect(textOf(saysOf(s), 'Organized Crime', 'Merchants')).toContain(`none.more.${tie}`);
+  test('each kind of tie makes friends or rivals, both ways, and outweighs a quarrel', () => {
+    for (const [type, tie] of [['symbiotic', 'friends'], ['dependent', 'friends'], ['subordinate', 'friends'], ['corrupted', 'friends'], ['tense', 'rivals'], ['competitive', 'rivals']]) {
+      const s = place({ factions: THREE, ties: [['Organized Crime', 'Merchants', type]], conflicts: [['Merchants', 'Organized Crime']] });
+      expect(tieBetween(s, 'Merchants', 'Organized Crime'), type).toBe(tie);
+      expect(textOf(saysOf(s), 'Merchants', 'Organized Crime'), type).toContain(`none.less.${tie}`);
+      expect(textOf(saysOf(s), 'Organized Crime', 'Merchants'), type).toContain(`none.more.${tie}`);
+    }
   });
-  test('no tie: the two parties of a quarrel are rivals, and nobody else is', () => {
+  test('no tie: the two parties of a quarrel are rivals; no other two are', () => {
     const s = place({ factions: THREE, conflicts: [['Merchants', 'Artisans']] });
     expect(tieBetween(s, 'Artisans', 'Merchants')).toBe('rivals');
     expect(tieBetween(s, 'Artisans', 'Organized Crime')).toBe('none');
@@ -100,11 +102,13 @@ describe('its own place and the ruler', () => {
     expect(selfOf(says, 'Merchants')).toMatch(/^merchants self\.dominant\.not\.large \d\.$/);
     expect(selfOf(says, 'Artisans')).toMatch(/^artisans self\.significant\.rules\.large \d\. artisans seat\.tolerated \d\.$/);
   });
-  test.each([['Endorsed', 'backed'], ['Approved', 'backed'], ['Tolerated', 'tolerated'], ['Contested', 'doubted'], ['Legitimacy Crisis', 'doubted']])('the ruler is taken so: %s, %s', (legitimacy, standing) => {
-    const s = place({ factions: THREE, legitimacy });
-    expect(standingOf(s)).toBe(standing);
-    expect(selfOf(saysOf(s), 'Artisans')).toContain(`artisans seat.${standing} `);
-    expect(textOf(saysOf(s), 'Organized Crime', 'Artisans')).toContain(`crime ruler.${standing} `);
+  test('the ruler is backed, tolerated or doubted, in its own words and in the others\'', () => {
+    for (const [legitimacy, standing] of [['Endorsed', 'backed'], ['Approved', 'backed'], ['Tolerated', 'tolerated'], ['Contested', 'doubted'], ['Legitimacy Crisis', 'doubted']]) {
+      const s = place({ factions: THREE, legitimacy });
+      expect(standingOf(s), legitimacy).toBe(standing);
+      expect(selfOf(saysOf(s), 'Artisans'), legitimacy).toContain(`artisans seat.${standing} `);
+      expect(textOf(saysOf(s), 'Organized Crime', 'Artisans'), legitimacy).toContain(`crime ruler.${standing} `);
+    }
   });
   test('the three words for a place, and small and large', () => {
     expect(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].map((tier) => placeWordOf({ tier }))).toEqual(['village', 'village', 'village', 'town', 'city', 'city']);
@@ -119,13 +123,17 @@ describe('its own place and the ruler', () => {
 
 describe('the settlement as it is today', () => {
   const cell = (more, kind) => placeCellOf(place({ factions: THREE, ...more }), kind);
-  test.each([['Subsistence', 'poor'], ['Struggling', 'poor'], ['Poor', 'poor'], ['Moderate', 'quiet'], ['Comfortable', 'quiet'], ['Prosperous', 'rich'], ['Wealthy', 'rich']])('%s is %s', (prosperity, want) => {
-    for (const kind of SPEAKERS) expect(cell({ prosperity }, kind)).toBe(want);
+  test('poor, rich and neither', () => {
+    for (const [prosperity, want] of [['Subsistence', 'poor'], ['Struggling', 'poor'], ['Poor', 'poor'], ['Moderate', 'quiet'], ['Comfortable', 'quiet'], ['Prosperous', 'rich'], ['Wealthy', 'rich']]) {
+      for (const kind of SPEAKERS) expect(cell({ prosperity }, kind), `${kind}: ${prosperity}`).toBe(want);
+    }
   });
-  test.each(['Tense', 'Unstable', 'Strained', 'Volatile', 'Fractured', 'Shaken', 'Anxious', 'Vulnerable', 'Critical', 'Fragile', 'Desperate'])('%s is uneasy, whatever stands after the word', (band) => {
-    for (const kind of SPEAKERS) expect(cell({ stability: `${band} (for a reason)` }, kind)).toBe('uneasy');
+  test('uneasy, whatever stands after the word, and forced', () => {
+    for (const band of ['Tense', 'Unstable', 'Strained', 'Volatile', 'Fractured', 'Shaken', 'Anxious', 'Vulnerable', 'Critical', 'Fragile', 'Desperate']) {
+      for (const kind of SPEAKERS) expect(cell({ stability: `${band} (for a reason)` }, kind), `${kind}: ${band}`).toBe('uneasy');
+    }
+    for (const band of ['Ordered', 'Enforced Order', 'Suppressed', 'Rigid']) for (const kind of SPEAKERS) expect(cell({ stability: band }, kind), `${kind}: ${band}`).toBe('forced');
   });
-  test.each(['Ordered', 'Enforced Order', 'Suppressed', 'Rigid'])('%s is forced', (band) => { for (const kind of SPEAKERS) expect(cell({ stability: band }, kind)).toBe('forced'); });
   test('what each kind cares for first where two things are out of the ordinary', () => {
     const firsts = (more) => Object.fromEntries(SPEAKERS.map((kind) => [kind, cell(more, kind)]));
     const all = (kinds, value) => Object.fromEntries(kinds.map((kind) => [kind, value]));
@@ -134,9 +142,12 @@ describe('the settlement as it is today', () => {
     expect(firsts({ prosperity: 'Wealthy', stability: 'Tense' })).toEqual({ ...all(purse, 'rich'), ...all(peace, 'uneasy'), religion: 'uneasy' });
     expect(firsts({ prosperity: 'Wealthy', stability: 'Rigid' })).toEqual({ ...all(purse, 'rich'), ...all(peace, 'forced'), religion: 'forced' });
   });
-  test.each(CRISIS_KINDS)('a crisis that stands is what they speak of: %s', (type) => {
-    const says = saysOf(place({ factions: THREE, prosperity: 'Poor', stability: 'Tense', stress: [{ type }] }));
-    expect([...says.keys()].map((name) => placeOf(says, name))).toEqual([expect.stringContaining(`artisans crisis.${type} `), expect.stringContaining(`merchants crisis.${type} `), expect.stringContaining(`crime crisis.${type} `)]);
+  test('a crisis that stands is what they speak of, each of the fifteen', () => {
+    expect(CRISIS_KINDS).toHaveLength(15);
+    for (const type of CRISIS_KINDS) {
+      const says = saysOf(place({ factions: THREE, prosperity: 'Poor', stability: 'Tense', stress: [{ type }] }));
+      expect([...says.keys()].map((name) => placeOf(says, name))).toEqual([expect.stringContaining(`artisans crisis.${type} `), expect.stringContaining(`merchants crisis.${type} `), expect.stringContaining(`crime crisis.${type} `)]);
+    }
   });
   test('two crises: the powers take turns in the order of the page', () => {
     const says = saysOf(place({ factions: THREE, stress: [{ type: 'famine' }, { type: 'wartime' }] }), { order: ['Merchants', 'Artisans', 'Organized Crime'] });

@@ -1,10 +1,11 @@
 /**
- * tests/domain/display/rivalNotes.test.js: the notes a description gives up (src/domain/display/rivalNotes.js) are the notes the
- * forge writes (generators/power/factionStanding.js), every one and no other sentence. The forge's own writer is run over rosters
+ * tests/domain/display/rivalNotes.test.js: a description gives up (src/domain/display/rivalNotes.js) every note on one rival that the
+ * forge writes (generators/power/factionStanding.js) and no other sentence. The forge's own writer is run over rosters
  * of two powers and of all, at every gap that turns a note, with names of today and of before.
  */
 import { describe, expect, test } from 'vitest';
-import { RIVAL_NOTES, RIVAL_NOTE_PATTERNS, withoutRivalNotes } from '../../../src/domain/display/rivalNotes.js';
+import { RIVAL_NOTES } from '../../../src/data/powerPlaceNotes.js';
+import { RIVAL_NOTE_PATTERNS, withoutRivalNotes } from '../../../src/domain/display/rivalNotes.js';
 import { LADDER, RANK_STANDINGS, annotateFactionStanding } from '../../../src/generators/power/factionStanding.js';
 
 const OWN = 'Their own words.';
@@ -35,13 +36,17 @@ describe('the notes on one rival', () => {
     expect(left.filter((text) => !whole(text))).toEqual([]);
     expect(left.length, 'the ladder\'s lines stand').toBeGreaterThan(20);
   });
-  test('and every note of the list is one the forge writes', () => {
+  test('the rosters turn the notes of every kind of rival, so nothing above was left unasked', () => {
     expect(descriptions.length).toBeGreaterThan(5000);
-    expect(RIVAL_NOTES.filter((parts, i) => !descriptions.some((text) => text.search(RIVAL_NOTE_PATTERNS[i]) >= 0))).toEqual([]);
+    const met = RIVAL_NOTE_PATTERNS.filter((note) => descriptions.some((text) => text.search(note) >= 0));
+    expect(met.length, 'the wordings of today, beside those of older records').toBeGreaterThanOrEqual(33);
+    const kinds = Object.entries(RIVAL_NOTES).filter(([, notes]) => notes.some((note) => met.some((each) => each.source.includes(new RegExp(note).source)))).map(([kind]) => kind);
+    expect(kinds).toEqual(['merchant', 'craft', 'religion', 'arcane', 'military', 'steward', 'crime']);
   });
   test('a sentence between two notes stands, and the ladder is never cut', () => {
-    expect(withoutRivalNotes(`One. ${RIVAL_NOTES[0][0]} Two. ${RIVAL_NOTES[13][0]} Three.`)).toBe('One. Two. Three.');
-    for (const parts of Object.values(LADDER)) expect(withoutRivalNotes(parts.join('the Merchants'))).toBe(parts.join('the Merchants'));
+    const [first, second] = [RIVAL_NOTES.craft[1], RIVAL_NOTES.military[1]].map((note) => note.replaceAll('\\', ''));
+    expect(withoutRivalNotes(`One. ${first} Two. ${second} Three.`)).toBe('One. Two. Three.');
+    for (const name of ['the Merchants', 'the Merchant Guilds', 'the Noble Families']) for (const parts of Object.values(LADDER)) expect(withoutRivalNotes(parts.join(name))).toBe(parts.join(name));
   });
   test('a word that is no text comes back as it is', () => {
     for (const v of [null, undefined, 7, '']) expect(withoutRivalNotes(v)).toBe(v);

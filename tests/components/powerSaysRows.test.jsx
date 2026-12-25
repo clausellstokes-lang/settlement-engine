@@ -90,7 +90,7 @@ describe('the maker\'s page', () => {
 });
 
 describe('a reader', () => {
-  test.each([['the shared page', { publicDossier: true }], ['"Preview as reader"', { playerView: true }]])('%s holds no line, no heading and the whole description', async (_name, props) => {
+  const heldFrom = (props) => async () => {
     await loadPowerSays(); // even where the lines are here already
     for (const s of [town(), forged]) for (const record of [s, toPublicSafe(s)]) {
       const { container } = draw(record, 'reader', props);
@@ -100,7 +100,9 @@ describe('a reader', () => {
       cleanup();
     }
     expect(draw(town(), 'reader', props).container.textContent).toContain(NOTE);
-  });
+  };
+  test('the shared page holds no line, no heading and the whole description', heldFrom({ publicDossier: true }));
+  test('"Preview as reader" holds no line, no heading and the whole description', heldFrom({ playerView: true }));
   test('and a page that says nothing of its audience is a reader\'s', async () => {
     await loadPowerSays();
     render(<PowerTab powerStructure={town().powerStructure} settlement={town()} />);

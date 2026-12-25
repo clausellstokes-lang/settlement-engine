@@ -17,7 +17,7 @@ const LINES = standInLines(24);
 beforeAll(() => loadGenerationLawPayloads());
 
 describe('300 forged settlements', () => {
-  test.each(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])('fifty of the size %s', (settType) => {
+  const fifty = (settType) => () => {
     let rowsRead = 0;
     const failures = collectSeedFailures(Array.from({ length: 50 }, (_, i) => `says-${settType}-${i}`), (seed) => {
       const s = foldSeat(generateSettlementPipeline(birthConfig({ settType }), null, { seed, customContent: {} }));
@@ -36,9 +36,15 @@ describe('300 forged settlements', () => {
       const sentences = [...says.values()].flat().flatMap((r) => r.text.split(/(?<=[.!?])\s+/));
       expect(sentences.filter((line, i) => sentences.indexOf(line) !== i), 'no sentence twice').toEqual([]);
       for (const f of s.powerStructure.factions) expect(withoutRivalNotes(f.desc).length, 'a description keeps its own words').toBeGreaterThan(0);
-      expect(JSON.stringify(s), 'nothing is written').toBe(before);
+      expect(JSON.stringify(s), 'the record is as it was').toBe(before);
     });
     expectNoSeedFailures(failures, `the fifty of the size ${settType}`);
     expect(rowsRead).toBeGreaterThan(500);
-  }, 120_000);
+  };
+  test('fifty of the size thorp', fifty('thorp'), 120_000);
+  test('fifty of the size hamlet', fifty('hamlet'), 120_000);
+  test('fifty of the size village', fifty('village'), 120_000);
+  test('fifty of the size town', fifty('town'), 120_000);
+  test('fifty of the size city', fifty('city'), 120_000);
+  test('fifty of the size metropolis', fifty('metropolis'), 120_000);
 });

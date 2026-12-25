@@ -32714,36 +32714,6 @@
  },
  "strips": [
   [
-   "src/components/AiAnalystPanel.jsx",
-   "musings",
-   "not-a-draw"
-  ],
-  [
-   "src/components/InterviewPanel.jsx",
-   "(Array.isArray(segments) ? segments : [])",
-   "not-a-draw"
-  ],
-  [
-   "src/components/SettlementsPanel.jsx",
-   "[persistence, reactivationError].filter(error => error && !rowShown(error))",
-   "not-a-draw"
-  ],
-  [
-   "src/components/TonightSheet.jsx",
-   "moreLinesOf(p)",
-   "not-a-draw"
-  ],
-  [
-   "src/components/TonightSheet.jsx",
-   "sheet.facts",
-   "not-a-draw"
-  ],
-  [
-   "src/components/TonightSheet.jsx",
-   "urgent.tensions",
-   "not-a-draw"
-  ],
-  [
    "src/components/admin/AdminSimTuningPanel.jsx",
    "data.warnings",
    "not-a-draw"
@@ -32752,6 +32722,11 @@
    "src/components/admin/usage/OverviewTab.jsx",
    "said",
    "after-base: join-staff-page-2026-12"
+  ],
+  [
+   "src/components/AiAnalystPanel.jsx",
+   "musings",
+   "not-a-draw"
   ],
   [
    "src/components/auth/SecurityQuestionsFields.jsx",
@@ -32804,6 +32779,16 @@
    "not-a-draw"
   ],
   [
+   "src/components/InterviewPanel.jsx",
+   "(Array.isArray(segments) ? segments : [])",
+   "not-a-draw"
+  ],
+  [
+   "src/components/map/mapDirtyFingerprint.js",
+   "(s.labels || [])",
+   "not-a-draw"
+  ],
+  [
    "src/components/map/NpcTrailSection.jsx",
    "rows",
    "not-a-draw"
@@ -32816,11 +32801,6 @@
   [
    "src/components/map/RealmItemShadowDiagnostics.jsx",
    "REALM_ITEM_SOURCE_CLASSES",
-   "not-a-draw"
-  ],
-  [
-   "src/components/map/mapDirtyFingerprint.js",
-   "(s.labels || [])",
    "not-a-draw"
   ],
   [
@@ -32849,6 +32829,11 @@
    "not-a-draw"
   ],
   [
+   "src/components/new/tabs/power/PowerSays.jsx",
+   "rows",
+   "not-a-draw"
+  ],
+  [
    "src/components/new/tabs/ViabilityTab.jsx",
    "staffRows",
    "not-a-draw"
@@ -32869,8 +32854,18 @@
    "not-a-draw"
   ],
   [
+   "src/components/SettlementsPanel.jsx",
+   "[persistence, reactivationError].filter(error => error && !rowShown(error))",
+   "not-a-draw"
+  ],
+  [
    "src/components/surveyor/CorpusFactoryPanel.jsx",
    "list",
+   "not-a-draw"
+  ],
+  [
+   "src/components/surveyor/surveyorPanelKit.jsx",
+   "musings",
    "not-a-draw"
   ],
   [
@@ -32879,8 +32874,18 @@
    "not-a-draw"
   ],
   [
-   "src/components/surveyor/surveyorPanelKit.jsx",
-   "musings",
+   "src/components/TonightSheet.jsx",
+   "moreLinesOf(p)",
+   "not-a-draw"
+  ],
+  [
+   "src/components/TonightSheet.jsx",
+   "sheet.facts",
+   "not-a-draw"
+  ],
+  [
+   "src/components/TonightSheet.jsx",
+   "urgent.tensions",
    "not-a-draw"
   ],
   [
@@ -32945,17 +32950,17 @@
   ],
   [
    "src/domain/display/tradeListDisplay.js",
-   "LUXURY_CLASS",
-   "not-a-draw"
-  ],
-  [
-   "src/domain/display/tradeListDisplay.js",
    "filterDeclared(declared, { facts: () => factsOf(settlement), poolId: `trade-list:${options.side || '",
    "not-a-draw"
   ],
   [
    "src/domain/display/tradeListDisplay.js",
    "filterDeclared(wanted, { facts: () => factsOf(settlement), poolId: 'income:revenues-off-the-lists', ",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/display/tradeListDisplay.js",
+   "LUXURY_CLASS",
    "not-a-draw"
   ],
   [
@@ -32981,6 +32986,11 @@
   [
    "src/domain/dossier/chronicleFeed.js",
    "arr(worldPulse)",
+   "not-a-draw"
+  ],
+  [
+   "src/domain/dossier/dossierSearch.js",
+   "says",
    "not-a-draw"
   ],
   [
@@ -33110,17 +33120,17 @@
   ],
   [
    "src/domain/rumors/rumorWords.js",
+   "readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text)))",
+   "after-base: join-table-2026-12"
+  ],
+  [
+   "src/domain/rumors/rumorWords.js",
    "RUMOR_LINES[frame.pool]",
    "after-base: join-table-2026-12"
   ],
   [
    "src/domain/rumors/rumorWords.js",
    "RUMOR_LINES[pool]",
-   "after-base: join-table-2026-12"
-  ],
-  [
-   "src/domain/rumors/rumorWords.js",
-   "readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text)))",
    "after-base: join-table-2026-12"
   ],
   [
@@ -33295,6 +33305,11 @@
    "not-a-draw"
   ],
   [
+   "src/lib/powerSays.js",
+   "rows",
+   "not-a-draw"
+  ],
+  [
    "src/lib/surveyorWrite.js",
    "(Array.isArray(data?.musings) ? data.musings : [])",
    "not-a-draw"
@@ -33312,6 +33327,11 @@
   [
    "src/pdf/primitives/Dense.jsx",
    "list",
+   "not-a-draw"
+  ],
+  [
+   "src/pdf/primitives/PowerSays.jsx",
+   "rows",
    "not-a-draw"
   ],
   [
