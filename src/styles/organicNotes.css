@@ -17,7 +17,7 @@
 /* The page's foot: the save, or the unsaved line in the sample's hint form; a failed save's line in the page's rubric. */
 .lk-notes-foot { padding-top: 0.6rem; }
 .lk-page .lk-notes-hint { font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); max-width: var(--lk-measure); }
-.lk-page .lk-notes-error { font-size: var(--lk-t4); color: var(--oc-red, var(--_rubric)); margin-top: 0.4rem; max-width: var(--lk-measure); }
+.lk-page .lk-notes-error { font-size: var(--lk-t4); color: var(--_red); margin-top: 0.4rem; max-width: var(--lk-measure); }
 
 /* THE NOTES GROW WITH THE PAPER (CURES LOOK 3; the owner's words of 2026-12-16): the field in its grow form (organic/Devices.jsx
    FeintField `grow`) has no scroll inside it and no drag handle; its rules run on as its text grows, and the page with it. */

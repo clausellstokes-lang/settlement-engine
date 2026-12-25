@@ -115,7 +115,7 @@ describe('F2 and F5: one run a group, no warning in it', () => {
         expect(g.querySelector('.tp-warning, .tp-warn'), 'no warning in a group').toBeNull();
         for (const b of all) {
           expect(b.tagName).toBe('BUTTON');
-          expect(b.style.color === 'var(--_rubric)', b.textContent).toBe(isRed(b));
+          expect(b.style.color === 'var(--_red)', b.textContent).toBe(isRed(b));
           expect(b.getAttribute('aria-label')).toBe(isRed(b) ? `${b.textContent}, not normally here` : null);
         }
         if (red.length) {

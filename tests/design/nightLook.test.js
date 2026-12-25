@@ -84,8 +84,11 @@ describe('(2) what is read is read', () => {
     const [r, g, b2] = [1, 3, 5].map((i) => parseInt(NIGHT['--oc-red'].slice(i, i + 2), 16));
     expect(r - g, 'far more red than green').toBeGreaterThan(70); expect(Math.abs(g - b2), 'and no orange').toBeLessThan(40);
     expect(TOWN_PAGE_WORDS.redKeyRed).toBe('in red');
-    expect(read('src/components/townPages/AddingNames.jsx'), 'the names themselves').toContain("{ color: 'var(--oc-red, var(--_rubric))' }");
-    expect(read('src/components/townPages/townPages.css'), 'the two words').toMatch(/\.tp-key__red \{ color: var\(--oc-red, var\(--_rubric\)\)/);
+    expect(read('src/components/townPages/AddingNames.jsx'), 'the names themselves').toContain("{ color: 'var(--_red)' }");
+    expect(read('src/components/townPages/townPages.css'), 'the two words').toMatch(/\.tp-key__red \{ color: var\(--_red\)/);
+    expect(read('src/styles/organicKit.css'), 'the one name of that red on a sheet').toMatch(/--_rubric: var\(--oc-rubric\);\s*--_red: var\(--oc-red\);/);
+    const vars = read('src/styles/organicVars.css'); const day = (name) => new RegExp(`${name}: (#[0-9A-F]{6});`).exec(vars)?.[1];
+    expect(day('--oc-red'), 'by day it is the rubric itself').toBe(day('--oc-rubric'));
     expect(`${TOWN_PAGE_WORDS.inkKey} ${read('src/components/HowToUse.jsx')}`).not.toMatch(/black ink blot/i);
   });
   test('a line that holds something apart', () => { for (const ground of paper) expect(contrast(NIGHT['--oc-rule'], ground)).toBeGreaterThanOrEqual(3); });

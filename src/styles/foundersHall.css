@@ -82,5 +82,5 @@
   resize: none;       /* (60a) it grows with its text, as the notes field does: no drag handle, no scroll inside it */
   overflow: hidden;
 }
-.sg.sg-hall .sg-hall-letter textarea.is-refused { border-bottom-color: var(--oc-red, var(--oc-rubric)); }
-.sg.sg-hall .sg-hall-refusal { color: var(--oc-red, var(--oc-rubric)); }
+.sg.sg-hall .sg-hall-letter textarea.is-refused { border-bottom-color: var(--oc-red); }
+.sg.sg-hall .sg-hall-refusal { color: var(--oc-red); }

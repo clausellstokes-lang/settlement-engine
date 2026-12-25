@@ -99,7 +99,7 @@ const SIZES = {
  * Pinned in tests/components/lookPanelsIconButton.test.jsx.
  */
 const WORD_INK = {
-  danger: 'var(--oc-red, var(--oc-rubric))',
+  danger: 'var(--oc-red)',
   primary: 'var(--oc-ink-deepest)',
   active: 'var(--oc-ink-deepest)',
   inverse: TONES.inverse.fg,

@@ -21,7 +21,7 @@ import { TOWN_PAGE_WORDS as W, hadSpoken, notForgedSpoken } from '../../copy/tow
  */
 const face = (on, fits, had) => {
   const { style, ...rest } = crInkChip(on || had);
-  return { ...rest, ...(had ? { 'data-blot-had': '' } : null), style: { ...style, whiteSpace: 'normal', maxWidth: '100%', ...(on || had || fits ? null : { color: 'var(--oc-red, var(--_rubric))' }) } };
+  return { ...rest, ...(had ? { 'data-blot-had': '' } : null), style: { ...style, whiteSpace: 'normal', maxWidth: '100%', ...(on || had || fits ? null : { color: 'var(--_red)' }) } };
 };
 
 /** The room about a small name, one that stands beside another. */
