@@ -16,6 +16,23 @@ in the code, change it here in the same commit.
 - "Desk" is a window wider than 600 px and "phone" is 600 px or less, unless a row says otherwise.
 - Contrast is the WCAG 2 ratio, rounded down to two places.
 
+**Words this guide uses**
+
+| Word | Means |
+|---|---|
+| Settlement | A place that the site has made: from a thorpe (the smallest size) to a metropolis. |
+| Dossier | The pages of one settlement: its Overview, people, trade, history and so on. |
+| Forge | To make a settlement, and the page where that is done. |
+| Library, Gallery, Compendium, Realm | The settlements you keep; those that people share; the book of everything a settlement can hold; the map of many settlements, which is closed while it is under development. |
+| Maker | The person whose settlement it is. |
+| Sheet | The paper of one page, with its text. |
+| Painting | The picture that lies under a sheet. |
+| Blot | The uneven patch of ink behind the words of a button. |
+| Ring | The outline round what the keyboard is on. |
+| Hairline | A line 1 px thick in the palest brown. |
+| Red ink, or rubric in the code | The dark red of labels and warnings. |
+| Token | A named value in the code, such as a colour or a space. |
+
 **Contents**
 
 Part one, the look:
@@ -45,8 +62,8 @@ Part two: [the voice](#part-two-the-voice)
 The name is **SettlementForge**: one word, capital S, capital F. In running text it stands in the type of
 its sentence, with no other colour and no mark beside it. The address is `settlementforge.com`, in lower case.
 
-Do not write "Settlement Forge", "Settlementforge" or "SF". Do not set the name in capitals. The kicker of the
-sign-in form is the one place where a line in capitals would hold the name, and there the capitals are switched off
+Do not write "Settlement Forge", "Settlementforge" or "SF". Do not set the name in capitals. Over the title of the
+sign-in form stands a small line that would be in capitals; since it holds the name, its capitals are switched off
 (`src/styles/signinSheet.css`).
 
 ### The marks
@@ -72,7 +89,7 @@ wood, the brass and the red wax are the same everywhere.
 | `public/og-default.png` | 1200 × 630 | The same card with a second line. | Spare. Nothing links to it today. |
 
 One mark is drawn and not painted: the house device in `src/design/organic/logo.js`, a ring with a roofline, a
-triangle and one oxblood point. It is a vector for the places where a painting would be too heavy at a small size: the foot of
+triangle and one dark red point. It is a vector for the places where a painting would be too heavy at a small size: the foot of
 the printed cover, and the head of the About page, 56 px wide, over the line "State, never fate".
 
 ### Room, ground and smallest size
@@ -111,7 +128,7 @@ fails when a mark and the record disagree.
 - The seal carries no letters. The name stands beside it, or in the plaque.
 - The seal is the o of Forge in the plaque and nowhere else.
 - No mark stands in a round or square badge, except where Apple cuts its own corners.
-- Pressing a mark does one thing only: it leads home. The nock and the plaque of the arrow do, and so does the seal at the foot. Each
+- Pressing a mark does one thing only: it leads home. The feathered end and the plaque of the arrow do, and so does the seal at the foot. Each
   is called "SettlementForge home" for a screen reader. No other button wears a mark.
 - One mark is enough in one view, beside the arrow.
 
@@ -368,8 +385,7 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 
 ### What the colours mean
 
-- **Black** is a choice: this one is on, or the mouse is on it.
-- **Grey** is what was there before: the settlement had it, and it will be gone or replaced.
+- **Black** and **grey** belong to choices. Section 6 has their rules.
 - **Red** is a label, a warning, an error or deleting. It is one red everywhere on the site; the print has its own, darker one. A
   red *button* always deletes. A red *name* on a page that changes a settlement would not normally be there, and the page says so.
 - **Gold** is the main action, or a name on a dark bar. Each part of a page has one main action at most.
@@ -389,6 +405,7 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 |---|---|---|---|
 | Health in the Library: Stable | `#1A5A28` | `Stable:     '#1a5a28'` | `src/domain/state/bands.js` |
 | Strained | `#8A5E10` | `Strained:   '#8a5e10'` | `src/domain/state/bands.js` |
+| Vulnerable | `#9A4A16` | `Vulnerable: '#9a4a16'` | `src/domain/state/bands.js` |
 | Critical | `#8B1A1A` | `Critical:   '#8b1a1a'` | `src/domain/state/bands.js` |
 
 ## 4 Type
@@ -437,8 +454,7 @@ to be trusted.
 
 The home page has a title of its own, 58 px and 34 px on a phone, in the middle of its painting (section 7).
 
-Smaller than 14 px, and left so for now: the brass plate, the tabs of the sign-in form and the notice that slides in, all at
-12 px. Do not add to them.
+Smaller than 14 px, and left so for now: the brass plate and the tabs of the sign-in form, both at 12 px. Do not add to them.
 
 ### Sizes in a dossier
 
@@ -546,28 +562,31 @@ Space says what belongs together: a heading stands nearer to its text than to th
 
 ### Widths
 
+There are two sheets. A **narrow** one is for a page that is read: one column of words, one form, one list of names. A **wide** one
+is for a page you work on or look across: cards side by side, a table of several columns, a tool with a column beside it. Ask one
+question: at a desk, must anything stand side by side? If yes, the sheet is wide. Pages of one kind have one width, and a page keeps its
+width however little stands on it. A dossier has a width of its own. `src/config/pageBackgrounds.js` says which page has which sheet
+and which painting lies under it.
+
+*To be filled: how wide the paper of a page is. The measure is being changed; until it stands, take the one from `src/styles/siteGrammar.css` and write no number of your own.*
+
 | What | Value | Rule | File |
 |---|---|---|---|
-| A page you read | 666 px | `.sg` `--sg-sheet-read: 666px` | `src/styles/siteGrammar.css` |
-| A page you work on or look across | 1040 px | `.sg` `--sg-sheet-work: 1040px` | `src/styles/siteGrammar.css` |
 | A line of running text | 552 px | `.sg` `--sg-read: 34.5rem` | `src/styles/siteGrammar.css` |
 | A form's column | 460 px | `.sg .sg-field` `max-width: 28.75rem` | `src/styles/siteGrammar.css` |
 | A table | 704 px | `.sg .sg-table` `max-width: 44rem` | `src/styles/siteGrammar.css` |
 | The tables on Pricing | The whole sheet | `.sg .sg-table.pr-plans` `max-width: none` | `src/styles/pricingPage.css` |
-| A dossier | 1200 px | `.lk-page` `max-width: 75rem` | `src/styles/organicDevices.css` |
-| The sign-in form as a page | 572 px | `.sg .sg-sheet.sg-signin-sheet` `max-width: 35.75rem` | `src/styles/signinSheet.css` |
-| Sides of a sheet | 48 px, below 64 px | `.sg .sg-sheet` `padding: var(--space-8) var(--space-8) var(--space-9)` | `src/styles/siteGrammar.css` |
+| Sides of a wide sheet | 48 px, above 48 px, below 64 px | `.sg .sg-sheet` `padding: var(--space-8) var(--space-8) var(--space-9)` | `src/styles/siteGrammar.css` |
+| Sides of a narrow sheet | 48 px and 8 px more | `.sg .sg-sheet--reading` `padding-left: calc(var(--space-8) + var(--space-2))` | `src/styles/siteGrammar.css` |
 | Sides on a phone | 20 px, above 32 px, below 48 px | `.sg .sg-sheet` `padding: var(--space-7) var(--space-5) var(--space-8)` | `src/styles/siteGrammar.css` |
 
 A sheet stands in the middle of the window. The text in it starts at the left, however wide the window is; only the home page's
 head, the first page of Forge and the pages of one moment (section 7) are centred. On a phone the sheet runs from edge to edge.
-`src/config/pageBackgrounds.js` says which page is of which width and which painting lies
-under it.
 
 | Name in the code | Value | Used for |
 |---|---|---|
-| `layout.page` | 1200 | Old pages. A new page takes one of the two sheets above. |
-| `layout.prose` | 820 | Old pages. |
+| `layout.page` | 1200 | Old parts. A new page takes one of the two sheets above. |
+| `layout.prose` | 820 | Old parts. |
 | `layout.landing` | 720 | A column on the home page. |
 | `layout.form` | 460 | The sign-in form. |
 
@@ -637,13 +656,15 @@ dimmed page behind it.
 | What | Value | Rule | File |
 |---|---|---|---|
 | The veil over a painting | 0.62 of the paper's colour, even everywhere | `.page-wash` `--wash-veil: 0.62` | `src/styles/siteWash.css` |
-| Paper beside the text of a page you read | 36 px beyond the text | `.page-wash[data-sheet="reading"] main#main-content` `--wash-m: calc(36px - var(--space-8))` | `src/styles/siteWash.css` |
-| Painting left free over the foot | 44 px | `.page-wash:not([data-sheet="dossier"]) main#main-content` `--wash-fband: 44px` | `src/styles/siteWash.css` |
+| Painting left free over the foot, under a page shorter than the window | 44 px | `.page-wash:not([data-sheet="dossier"]) main#main-content` `--wash-fband: 44px` | `src/styles/siteWash.css` |
 
 The edge of the paper is made in `src/design/paperEdge.js`. Partly it fades, partly it is torn. Each page's address deals
 its own edge, so no two pages have the same one and a page always looks the same. An edge is never straight and never
 regular. The grain is two small pictures laid over each other, `public/textures/parchment-hair.png` and
 `public/textures/parchment-clouds.png`. It must stay so faint that nobody sees it while reading.
+
+At a desk the paper of a page longer than the window runs on under the foot of the site, and no painting shows between them.
+*To be filled: where the paper of a settlement's page ends. This is being changed too.*
 
 Before a painting has loaded, and under the end of a page, the ground is the page's paper (`src/index.css`). There is no second
 cream.
@@ -655,7 +676,7 @@ On a phone the painting lies whole across the head of the page, moves with the p
 A box is the exception. These have one:
 
 - a card in a row of cards on the paper,
-- a pop-up, a sheet from the foot of a phone, a notice that slides in,
+- a pop-up, a sheet that rises from the foot of a phone,
 - the sign-in form with its fields and its buttons,
 - the chosen one of a dossier's main tabs, which is open at the foot and part of the page below,
 - the place where a picture is dropped.
@@ -669,7 +690,6 @@ Library or the Gallery, an empty page. The white field on Support is an old one,
 |---|---|---|---|
 | The head | 50 | `position: 'sticky', top: 0, zIndex: 50` | `src/components/nav/ArrowHeader.jsx` |
 | The arrows to the top and the bottom | 200 | `right: SP.lg, zIndex: 200` | `src/App.jsx` |
-| A notice that slides in | 260 | `zIndex: 260` | `src/components/primitives/Toast.jsx` |
 | A pop-up | 300 | `zIndex: 300` | `src/components/primitives/Dialog.jsx` |
 | The link that leads past the head | 2000 | `.skip-link` `z-index: 2000` | `src/styles/a11y.css` |
 
@@ -702,8 +722,8 @@ Library or the Gallery, an empty page. The white field on Support is an old one,
 
 A button's words are never cut and never break; only the long names on a page that changes a settlement take two lines. A button is
 as wide as its words, also on a phone, where buttons stand under each other at the left. The sign-in form, Support and the plans on
-Pricing have buttons as wide as their column. The words are a verb, or a verb and its thing: "Save", "Create settlement". There is no
-picture beside them.
+Pricing have buttons as wide as their column. The words are a verb, or a verb and its thing: "Save", "Create settlement". A sample settlement is named on
+its button: "Visit Cnocby", "Visit Mossgate", "Visit Black Crag". There is no picture beside the words.
 
 ### States
 
@@ -716,7 +736,7 @@ picture beside them.
 | With its question open | A clear step darker. | | |
 | Switched off | Thin ink, brown words, "not allowed" pointer. | Brown words. | Brown words. |
 | Waiting | Thin ink, a small turning wheel before the words. | The same. | The same. |
-| Keyboard | The ring, 3 px, 2 px away. The edge moves. | The ring, and the sign of a link. | The ring. |
+| Keyboard | The ring. The edge moves. | The ring, and the sign of a link under the mouse. | The ring. |
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -822,8 +842,8 @@ drawn once, in `src/styles/a11y.css`, and stands over the arrow only while the k
 
 The arrow. At a desk it holds the plaque (home), six painted words (Forge, Library, Realm, Compendium, Gallery, About) and a
 brass plate for signing in or for your account. The words are part of the painting. Over each lies a control without a look of
-its own: under the mouse a soft light falls on the word, on a touch screen nothing does. The keyboard's ring has two colours
-there, dark outside and pale inside, because the wood is light in one place and dark in another.
+its own: under the mouse a soft light falls on the word, on a touch screen nothing does. The ring lies inside the control there and
+has two colours, dark outside and pale inside, because the wood is light in one place and dark in another.
 
 | What | Value | Rule | File |
 |---|---|---|---|
@@ -970,11 +990,19 @@ It has square corners, a hairline round it, no shadow, and a button with the wor
 it and goes back to where it was. The small menus that open from the head stand on their own piece of torn paper
 (`src/styles/paperPop.css`).
 
-### Notices that slide in
+### Notices
 
-For something that has just happened. One line, at most 520 px wide, over the page: square, no shadow, weight 800. An error is read out at
-once by a screen reader, anything else when the reader pauses. After a payment the page shows `Notice` (`src/components/SiteNotices.jsx`);
-the realm map, which is closed, uses `src/components/primitives/Toast.jsx`. Saving needs neither: the button itself says "Saved".
+For something that has just happened, or that concerns the whole site: a payment, a newer version, a session that has ended. A notice is
+one line at the head of the page's sheet, in the flow of the page, so it covers nothing. It has no box and no ground. Its words are body ink, or red
+ink if something failed. After them stand its buttons, if there are any, and last the word "Dismiss". An error is read out at once by a
+screen reader, anything else when the reader pauses. Use `Notice` (`src/components/SiteNotices.jsx`).
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| A notice | 14 px, 400, line 1.5 | `fontSize: FS['14'], fontWeight: 400, lineHeight: 1.5` | `src/components/SiteNotices.jsx` |
+
+Saving needs no notice: the button itself says "Saved". No notice slides in over a page. The code still holds an old one that did
+(`src/components/primitives/Toast.jsx`), and the closed realm map has one of its own: use neither.
 
 ### An empty page
 
@@ -1314,13 +1342,13 @@ Everything that a movement showed is there without it. Test a new page both ways
 | Reader | What a page must have |
 |---|---|
 | Everybody | Contrast as in section 3. Text that can be doubled in size without anything being cut or covered. A meaning never told by colour alone. |
-| With the keyboard | Everything can be reached and used. The order follows the page. The ring is one and the same everywhere, square, 3 px and 2 px away; on the painted head it lies inside its control and has two colours. The first stop is a link that leads past the head. A pop-up holds the keyboard, closes with Escape and gives it back. |
+| With the keyboard | Everything can be reached and used. The order follows the page. The ring (section 5) is one and the same everywhere but on the painted head (section 7). A pop-up behaves as section 7 says. |
 | With a screen reader | One title, headings in order. Real buttons and real links. A state told by its attribute. Pictures described as in section 8. Notices read out. Capitals made by the style sheet. |
 | With less movement | Section 10. |
 | With more contrast | A stronger outline behind each choice. |
 | With their own colours | Boxes in place of blots. The ring and the line under a field still show. |
 | On a tablet | Everything of the desk. Nothing depends on a mouse: what is explained under the mouse is also shown when a name is tapped. |
-| On a phone | Section 5's phone form. 44 px to press. Nothing scrolls sideways but a row of tabs. The foot bar never covers a control. |
+| On a phone | Section 5's phone form and section 6's size to touch. Nothing scrolls sideways but a row of tabs and a wide table. The foot bar never covers a control. |
 
 What a phone does not offer: changing a settlement (it is read there), and the realm map. The actions are simply not there. A sentence that
 says so, where a reader would look for them, is still missing.
@@ -1377,10 +1405,40 @@ says so, where a reader would look for them, is still missing.
 | The PDF | `src/pdf/theme.js` |
 | Foundry | `src/foundry/moduleBuilder.js` |
 
+### Begin a new page
+
+1. Give it its address and its title in `src/lib/routes.js`.
+2. In `src/config/pageBackgrounds.js` give it a painting, one of the two sheets, and the name of its paper's edge. A new edge is made by
+   `scripts/generate-wash-outlines.mjs`; an edge that is there may be shared.
+3. Import `src/styles/siteGrammar.css`, `src/styles/siteWash.css` and the edge's own file from `src/styles/wash/` in the page.
+4. Build it from the classes of `src/styles/siteGrammar.css`. Leave out `sg-sheet--reading` for the wide sheet.
+
+```html
+<div class="sg">
+  <div class="sg-sheet sg-sheet--reading">
+    <div class="sg-head">
+      <h1>The title</h1>
+      <p class="sg-deck">One line under it.</p>
+    </div>
+    <section class="sg-block sg-prose">
+      <h2>A section</h2>
+      <p>Running text.</p>
+    </section>
+    <hr class="sg-rule">
+    <div class="sg-actions">
+      <button class="sg-btn sg-btn--main">Save</button>
+      <button class="sg-btn sg-btn--plain">Cancel</button>
+    </div>
+  </div>
+</div>
+```
+
+In a component write the shared `Button` (`src/components/primitives/Button.jsx`), not a plain button: the linter asks for it.
+
 ### Three pages to copy from
 
-- A page you read: Privacy. Title, sections, hairlines, 666 px.
-- A page you work on: the Library. Search, rows, one red button to a row, 1040 px.
+- A page you read: Privacy. Title, sections, hairlines, the narrow sheet.
+- A page you work on: the Library. Search, rows, one red button to a row, the wide sheet.
 - A page that changes a settlement: "Change institutions". Names, blots, the column at the right.
 
 ### Before a page goes out
