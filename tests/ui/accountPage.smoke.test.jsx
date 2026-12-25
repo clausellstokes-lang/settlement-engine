@@ -21,7 +21,7 @@
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, screen, within } from '@testing-library/react';
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 
 // Analytics is fire-and-forget; stub it so the mount path stays quiet and
 // doesn't pull Supabase/network wiring into the test (PrivacySettings imports it).
@@ -100,7 +100,9 @@ describe('AccountPage — decomposition smoke', () => {
 
   // CURES LOOK 3, unit (49) (the chair's order of 07:07 UTC on 2026-12-16): Profile has no "Save profile" (it saved only the AI
   // model choice, which stands on Data since unit (31)); Data's model field keeps its own Save.
+  // The field is drawn once purchases open (2026-12-25), so it is read with them open.
   test('Profile has no "Save profile"; Data\'s model field keeps its Save', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
     const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
     const { unmount } = render(<AccountPage routeSection="profile" onNavigateAdmin={() => {}} />);
     expect(screen.getAllByText('Profile').length).toBeGreaterThan(0);

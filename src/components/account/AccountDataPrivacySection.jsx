@@ -125,7 +125,8 @@ export default function AccountDataPrivacySection({
     <Section title="Data and privacy">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl }}>
 
-        {/* The AI model preference (CURES LOOK 2, unit (31)): its own file, AccountModelPreferenceField.jsx. */}
+        {/* The AI model preference (CURES LOOK 2, unit (31)): its own file, AccountModelPreferenceField.jsx,
+            which draws nothing until purchases open. */}
         {setModelPreference && (
           <AccountModelPreferenceField modelPreference={modelPreference} setModelPreference={setModelPreference}
             profileError={profileError} profileSaving={profileSaving} profileSaved={profileSaved}

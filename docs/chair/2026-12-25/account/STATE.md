@@ -11,9 +11,11 @@ Three wishes of the owner for the account page: A the three switches on by defau
 - D (the second order). No press of the Account page has a look of its own. Gold is the one main act of a part, brown every other act, red what deletes, from its first press; plain words stay for the left column, a line of a list, the way back and Support's questions. Every setting that was a switch or a small square box is the site's two words "On" and "Off" (components/account/OnOff.jsx, with the Choice that stood in mail/MailParts.jsx). tests/lint/accountButtons.walker.test.js holds the rule, tests/ui/accountOnOff.test.jsx the two words.
 - D also: the two sentences of an account being made stand on the "Sign in" side too, under Discord, Google and the email link (point a), and the Privacy policy says that on an account older than version 3 both kinds of research are off (point b).
 
+- E (the second order). "AI model" with its list and its "Save" is not drawn while purchases are closed (lib/launchGate.js, purchasesOpen), and nothing stands in its place; the Guide's sentence on it goes and comes back with it. The saving, the server's field and every choice saved before are untouched. tests/ui/accountAiModelAtLaunch.test.jsx holds both states and that no other file prints the name.
+
 ## NEXT
 
-- The AI model preference hidden until purchases open; then the last gates.
+- The last gates.
 
 ## RED, AND WHY
 
@@ -61,6 +63,8 @@ Three wishes of the owner for the account page: A the three switches on by defau
 - Seen and cured: in the open form of a name "Cancel" ran out of the page on a phone (the two presses now go to the next line together); two red presses of one shared map touched; "Change" stood on the name; "On" stood on the words above it on a phone.
 - Not seen in a browser, only in tests: "AI provider and keys", a founder's two settings, auto-reload, the bookmarks' side at its other choice.
 - The sign-in side with its new sentences, with and without the check of a person asking: 1440x900 no scroll (87 to 813); 390x844 no scroll (43 to 801), 71 px of it only while the check asks; 320x568 scrolls inside the form as before. Every press is reached at all three.
+
+- "Data and privacy" with purchases closed: the name of the part, then "Privacy and analytics" at the same distance as in every part, no line and no empty room; with purchases open the preference stands above it as before.
 
 NOT NAMED BY THE LIST AND LEFT: the picture's cropper (gallery/ImageCropper.jsx, shared with the Gallery) has "Cancel" in plain words and its main act brown; the side of the bookmarks is two round marks; "Forward" and "Report" under a message are the site's plain lines; the ticks that choose rows of the message list stay, as the Library's do.
 ALSO CHANGED, BY THE RULE AND NOT BY NAME: "Change", "Save" and "Cancel" of the display name; auto-reload's and the founder's box; "Save auto-reload" and "Show earlier purchases" are md. "Save" under the AI model is gold.
@@ -129,11 +133,14 @@ The second order:
 19. Privacy policy, new, right under the three switches: "On an account older than version 3 of this policy, both kinds of research are off until you turn them on."
 20. Each setting of the Account page: its switch or box is now "On" and "Off".
 21. The founder's line in the Hall: old "... while 'Show your public name as a founder' is ticked." New "... is on."
+22. Account, "AI model", its list, its "Save" and "Narration opens at launch.": not drawn until purchases open. The last of them is gone for good, for it was only for the time before.
+23. Guide, "Data and privacy": "'AI model' sets which AI narrates your settlements; press 'Save' to keep your choice." is not drawn until purchases open; the sentence on the switches stands.
 
 The drafts in docs/legal (PRIVACY_POLICY_DRAFT, TERMS_OF_USE_DRAFT, LEGAL_CONSULT_PACKET) say the same; the questions to counsel stand.
 
 ## FOR THE OWNER AND THE CHAIR TO KNOW
 
+- The Terms keep "Your first narration is free, unless you have chosen a fast model under 'AI model' in your account.", by the chair's decision; it is the one place that names the preference while it is hidden. guideControls.js keeps its key too: that list is drawn nowhere, it tells a test which file prints each word the Guide's source quotes.
 - Forge research and market research stay shut in the browser until the build flag VITE_RESEARCH_LANES_OPEN is true. That was so before and is not changed: until then neither sends anything, whatever the switch says.
 - A copy of the data within a month is now a promise that Support keeps by hand. No staff tool makes that copy.
 - The row "Email and password" has no mark: it is no company's.
