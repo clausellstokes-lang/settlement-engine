@@ -902,11 +902,13 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     const c = page();
     const field = c.querySelector('input.cx-search');
     const before = {
+      // RE-AIMED 2026-12-25: the account's file is gone, and three rows with it (op-importaccountdata, op-executeimportreconciliationdraft,
+      // op-createimportedcampaign): macro 14 to 12, undo 78 to 75, save 19 to 17, the 60 to 59, settlement 38 to 37, with the keys save 44 to 42 and receipt 78 to 75
       // RE-AIMED 2026-12-24 (VERSIONS): the store's own snapshots left the registry, two rows with them (op-recordsnapshot, op-reverttosnapshot): canon 10 to 8,
       // undo 80 to 78, save 20 to 19, the 62 to 60, settlement 40 to 38, with the keys save 46 to 44 and receipt 80 to 78; "can be undone" 17 to 15 (the first, and a commit, which claims none)
       // RE-AIMED 2026-12-22 (RUN 2, 6cc78bf585, "Hide marks"): op-setdossiermarks joins: undo 79 to 80, the 61 to 62, settlement 39 to 40, receipt with the keys 79 to 80
-      canon: 8, macro: 14, event: 6, undo: 78, 'can be undone': 15, // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
-      save: 19, receipt: 0, applyevent: 0, the: 60, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 38, /* 37 to 38, the same entry ("a settlement's page"); 38 to 39, part 8 row 199's label "Save an edit to the open settlement" */
+      canon: 8, macro: 12, event: 6, undo: 75, 'can be undone': 15, // STRICT E 2, signed: undo 78 to 79 by op-setbookmarksside's "Cannot be undone"; // STRICT E row 120: every row now says whether it can be undone
+      save: 17, receipt: 0, applyevent: 0, the: 59, /* STRICT E 2: 60 to 61, op-setbookmarksside ("Choose the side ...") */ settlement: 37, /* 37 to 38, the same entry ("a settlement's page"); 38 to 39, part 8 row 199's label "Save an edit to the open settlement" */
     };
     const check = (want, q) => {
       const root = c.querySelector('[data-compendium-filter-root]');
@@ -921,7 +923,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     for (const [q, want] of Object.entries(before)) { fireEvent.change(field, { target: { value: q } }); check(want, q); }
     fireEvent.change(field, { target: { value: '' } });
     fireEvent.click([...c.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
-    for (const [q, want] of Object.entries({ event: 7, save: 44, receipt: 78 /* STRICT E 2: 78 to 79, op-setbookmarksside's row prints its keys */, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
+    for (const [q, want] of Object.entries({ event: 7, save: 42, receipt: 75 /* STRICT E 2: 78 to 79, op-setbookmarksside's row prints its keys */, applyevent: ['op-applyevent', 'op-applyeventbatch'] })) {
       fireEvent.change(field, { target: { value: q } }); check(want, `keys shown, ${q}`);
     }
   });

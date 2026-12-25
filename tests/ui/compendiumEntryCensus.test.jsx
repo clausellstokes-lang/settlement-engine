@@ -83,7 +83,9 @@ const GONE = new Set(['arcane-magic-suppression', 'arcane-arcane-criminal-ecosys
   'arcane-magic-faith-unified', 'system-corruption', 'system-infostatecraft', 'xset-cross-settlement-conflicts',
   'xset-bidirectional-cascade', 'xset-delink-cleanup',
   // the store takes and undoes no snapshot any more: a settlement's versions stand on the server (Versions, 266)
-  'op-recordsnapshot', 'op-reverttosnapshot']);
+  'op-recordsnapshot', 'op-reverttosnapshot',
+  // the account's file is gone, and the four operations that read it (2026-12-25)
+  'op-importaccountdata', 'op-executeimportreconciliationdraft', 'op-importcustomcontentarchive', 'op-createimportedcampaign']);
 const row = (id, term, section) => ({ id, term, section });
 const REPLACED = Object.freeze({
   'arcane-magic-as-economic-buffer': [row('arcane-what-magic-can-make-up-for', 'What magic can make up for', 'magic-and-religion')],
