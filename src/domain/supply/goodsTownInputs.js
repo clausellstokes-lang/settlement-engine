@@ -290,7 +290,7 @@ export function struckByLabel(config, imports) {
     const afar = FROM_AFAR.has(label);
     const own = afar ? (side === 'imports' ? ['foreign_luxuries'] : []) : waresOfLabel(label);
     const brings = afar || own.length || side === 'exports' ? own : waresBroughtBy(label).slice(0, 1);
-    const wares = (side === 'imports' && brings.includes('grain') && !brings.includes('animal_feed') ? [...brings, 'animal_feed'] : brings).filter((w) => !asked.has(w) && (side === 'exports' || !stays.has(w))).sort(byCode);
+    const wares = (side === 'imports' && brings.includes('grain') && !asked.has('grain') && !stays.has('grain') && !brings.includes('animal_feed') ? [...brings, 'animal_feed'] : brings).filter((w) => !asked.has(w) && (side === 'exports' || !stays.has(w))).sort(byCode);
     return { label, wares, side: /** @type {StruckLine['side']} */ (side) };
   });
 }

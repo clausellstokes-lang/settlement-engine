@@ -13,9 +13,11 @@ import { EXPORTS_IMPORTS, GOODS_AND_SERVICES } from '../../../src/domain/compend
 import { chainNeedLine } from '../../../src/domain/display/chainNeedShown.js';
 import { CONSTRAINT_VARIANTS, POSITION_VARIANTS } from '../../../src/data/npcStructureVariants.js';
 import { UNLOADED } from '../../../src/generators/narrative/arrivalScene.js';
+import { chainsOnPage } from '../../../src/domain/display/chainsOnPage.js';
+import { importsTakenOff } from '../../../src/domain/display/crisisStoppedRow.js';
 import { npcGoalShownOf, npcOnImportsOf } from '../../../src/domain/display/npcInteriorityRead.js';
 import { pricesSaidOf } from '../../../src/domain/display/priceShown.js';
-import { rowMarkText, supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
+import { chainLineShown, rowMarkText, supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
 import { PRICE_STEPS } from '../../../src/domain/display/priceWords.js';
 import { goodsPlanOf, bringsWareOf, namesTakenOff, struckLines, waresOfLabel } from '../../../src/domain/supply/goodsTownInputs.js';
@@ -375,5 +377,28 @@ describe('the second reading', () => {
       expect([words, label, namesTakenOff(words, without(label), [])]).toEqual([words, label, off]);
     }
     expect([namesTakenOff('Salt', without('Salt'), ['Salt slabs']), namesTakenOff('Salt', {}, [])]).toEqual([false, false]);
+  });
+});
+
+describe('the third reading', () => {
+  it('the card of a trade whose own import was taken off stays, and says what is lacking', () => {
+    let s = born('town', 'fo-10', { tradeRouteAccess: 'crossroads' });
+    if (!s.institutions.some((h) => h.name === 'Salt works')) s = wire(applyTownChange({ id: 'save-1', settlement: s }, { kind: 'add-institution', name: 'Salt works' }).town.settlement);
+    const card = (x, id) => { const c = chainsOnPage(x).find((y) => y.chainId === id); return c ? chainLineShown(x, c).word : null; };
+    expect([s.config.nearbyResources.filter((r) => /salt/.test(r)), card(s, 'salt')]).toEqual([[], 'Trade dependent']);
+    const without = off(s, 'Salt');
+    expect([card(without, 'salt'), chainsOnPage(without).length]).toEqual(['Short of salt', chainsOnPage(s).length]);
+    // furs beside a hunter's lodge, and wine beside a brewer: the same by the table's own rows
+    for (const [id, house, label, word] of [['furs_north', "Hunter's lodge", 'Raw furs and pelts', 'Short of furs'], ['wine_spirits', 'Brewer', 'Wine', 'Short of wine']]) {
+      const place = (more, primaryImports) => ({ ...s, institutions: [{ name: house }], config: { ...s.config, ...more }, economicState: { ...s.economicState, supplyMarks: [], primaryImports, activeChains: [{ chainId: id, needKey: 'trade', label: id, status: 'operational', entrepot: false, outputs: [], processingInstitutions: [house] }] } });
+      expect([id, card(place({}, [label]), id), card(place({}, []), id)]).toEqual([id, 'Trade dependent', null]);
+      expect([id, card(place({ customTradeGoods: { removed: [label], removedImports: [label] } }, []), id)]).toEqual([id, word]);
+    }
+  }, 120_000);
+  it('what was taken off is asked by its wares and not by its words', () => {
+    const place = (label, primaryImports) => ({ config: { customTradeGoods: { removed: [label], removedImports: [label] } }, economicState: { primaryImports } });
+    expect(importsTakenOff(place('Bulk grain and foodstuffs', ['Grain']))).toEqual([]);
+    expect(importsTakenOff(place('Rice and dried provisions', []))).toContain('grain');
+    expect(importsTakenOff({ config: { customTradeGoods: { removed: ['Grain'], removedExports: ['Grain'] } } })).toEqual([]);
   });
 });

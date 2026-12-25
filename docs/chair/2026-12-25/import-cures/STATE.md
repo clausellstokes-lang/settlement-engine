@@ -53,6 +53,8 @@ The work: eight cures of what a second reader found in "an import taken off is f
    sentences on the state of the economy, where grain was taken off; "much of" in place of "part of" where the gap is large)
 5. "Stopped for lack of grapes.", "Short of grapes.", "Short of luxury goods." (the marks and the reasons after a price; two new words for a ware)
 6. "Holds the seat while money is short." (an NPC's position, what is left of a longer sentence; point 5 of the second turn)
+7. "[place] grows less than it eats, and no food comes in by trade to make up the difference." and "[place]'s own land does not grow enough, and no food
+   reaches it from outside." (the Outlook and the Overview's verdict, where grain was taken off; they stand for "little food")
 
 ## Known, and left
 - An institution whose recipe does not name a ware has no mark for it, though one of its services costs three times as much for want of it: a
@@ -102,24 +104,29 @@ Where an older line above says otherwise, this section holds.
 12. "Luxury textiles and exotic goods" (and the line "Luxury goods"): on Services three entries come from them, "High-end retail" and "Exotic imports" at the
    luxury goods quarter and "Exotic goods" at the annual fair. With no such line left they cost three times the usual, "Short of luxury goods."
    Nothing else on Services, and no institution's own need, reads them.
-13. What passes through: see "For the join".
+13. What passes through: cured on the joined copy (tests/domain/townEdit/importCuresPassing.test.js holds it).
 
-## For the join
-Red on this lane by the order, and green with the cure named here:
-- tests/domain/townEdit/importCuresPassing.test.js, both cases ("Fine metalwork and jewelry (transit)" after Precious metals; "Wine (transit)" after Grapes
-  and must)
-- tests/domain/townEdit/importTakenOff.test.js, "whatever is taken off, no line joins anywhere", by the same "Wine (transit)"; it was red at the start
-  commit of this turn too
-The one place: src/domain/facts/passingHere.js :: passingTradeOf, which another lane is at work on. Once the institutions are known it must ask
-supply/goodsTownInputs.js :: struckLines(config, primaryImports), and answer null where a line that left the imports holds a ware of the row's `bought`,
-or one that waresBroughtBy names for its `from.goods`, or is itself a label of `from.goods` ("Luxury materials" names no ware, and its makers still
-work it). This was tried here and taken out again.
+## The third turn (on lane/join-7-2026-12-25 at 148fa09c)
+Where an older line above says otherwise, this section holds. What passes through was cured on the joined copy; nothing waits for a join any more.
+1. No line says that food is bought or comes in where none does. The pools mark such lines "food brought in" (docs/content/RECEIPT_POOLS_DOSSIER_STATE.md, the food
+   tile and the rung "Deficit"; new vocabulary in facts/factVocabulary.js, read by facts/foodBroughtIn.js from the food record's own pounds). The census and the leaf
+   are made again. In births it moves that one false sentence of the food tile, in small places no food reaches, and nothing else.
+2. A ware of the passing table that is made here has its makers in the table's own row (display/tradeListDisplay.js :: everyMakerShort). When every one of them
+   stands still it leaves the exports and the yields of its card, also beside a brewer who works on; nothing else is named in its place, and the card says
+   "Short of grapes" and no longer "Trade dependent". The older note that grapes "stay as they are" is struck.
+3. The card of a trade that stood on a bought ware stays when its maker takes that ware off, and says what is lacking (tradeListDisplay.js :: chainStandingOf;
+   chainsOnPage.js :: takenOffFrom): salt at a salt works, furs beside a hunter's lodge, wine beside a brewer. No row is added by it.
+4. What was taken off is asked by its wares (crisisStoppedRow.js :: importsTakenOff, by struckLines), no longer by the words of the label. "Bulk grain and
+   foodstuffs" off while "Grain" still comes cuts nothing, the fodder included, which it did cut before.
+5. The outlook says that no food comes, and not "little", where grain was taken off (dossierViewModel.js :: deriveViability).
+6. A person's position is read through npcOnImportsOf in the panel of one entry (SettlementWorkbench.jsx) and in what the narrator is handed
+   (aiGrounding.js). npcProfile.js keeps the stored words; no page prints them.
 
 ## What is next
-Nothing of the order is open but the join above.
+Nothing of the order is open.
 
 ## What is red, and why
-By this lane only what stands under "For the join". Red at the start commit of this turn or of the first too, by the same names of tests; none was
+Nothing by this lane. Red at the start commit of this turn or of the first too, by the same names of tests; none was
 touched. (Only the tests that name a file this lane changed, and the walkers that read files, were run.)
 - tests/architecture/printedTradeListsRoute.test.js
 - tests/build/domainGeneratorsBoundary.test.js
@@ -150,7 +157,6 @@ touched. (Only the tests that name a file this lane changed, and the walkers tha
 - tests/domain/titleKeyDoor127.test.js
 - tests/domain/townEdit/addPersonOverlay.test.js
 - tests/domain/townEdit/bookOfWorkings.test.js
-- tests/domain/townEdit/importTakenOff.test.js
 - tests/domain/townEdit/personAttributeConstraint.test.js
 - tests/domain/townEdit/removeEntry.test.js
 - tests/domain/townEdit/seatKept.test.js
@@ -236,4 +242,4 @@ touched. (Only the tests that name a file this lane changed, and the walkers tha
 - of tests/build: the committed bundle of the engine, the size of the worker, the landing page's fixture
 
 ## How to run the proof again
-npx vitest run tests/domain/townEdit/importCures.test.js tests/domain/townEdit/importTakenOff.test.js tests/domain/townEdit/importCuresPassing.test.js tests/domain/supply tests/data/goodsTable.test.js
+npx vitest run tests/domain/facts/foodBroughtIn.test.js tests/domain/townEdit/importCures.test.js tests/domain/townEdit/importTakenOff.test.js tests/domain/townEdit/importCuresPassing.test.js tests/domain/supply tests/data/goodsTable.test.js

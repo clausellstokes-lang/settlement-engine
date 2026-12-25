@@ -869,8 +869,8 @@ wants a sentence.
 **SLOTS.** `{settlement}` `{season}`
 
 **FOOD: deficit**
-1. `[ledger · no crisis: under_siege]` {settlement} does not grow enough to eat. Every week it pays for food from outside.
-2. `[street · grain · no crisis: under_siege]` Bread here is bought. The fields do not cover the town, and everyone knows which day the carts come.
+1. `[ledger · food brought in · no crisis: under_siege]` {settlement} does not grow enough to eat. Every week it pays for food from outside.
+2. `[street · food brought in · grain · no crisis: under_siege]` Bread here is bought. The fields do not cover the town, and everyone knows which day the carts come.
 3. `[visitor · institution: granary · grain]` The town's own fields do not keep the granary at {settlement} full.
 4. `[ledger · colour]` Set what {settlement} raises against what it eats and the place comes out short.
 5. `[unfolding · colour]` Every day {settlement} eats more than it raises and has to find the rest.
@@ -1363,8 +1363,8 @@ sentence in two voices. **No named deaths.**
 6. `[street · crisis: under_siege]` With the trade that fed it shut out by the siege, {settlement} is learning to do without.
 
 **DEFICIT**
-1. `[ledger · no crisis: under_siege]` {settlement} grows far less food than it needs, and not enough comes in to make up the rest.
-2. `[street · no crisis: under_siege]` There is not enough here and there has not been for a while. What comes in helps, but it is too little.
+1. `[ledger · food brought in · no crisis: under_siege]` {settlement} grows far less food than it needs, and not enough comes in to make up the rest.
+2. `[street · food brought in · no crisis: under_siege]` There is not enough here and there has not been for a while. What comes in helps, but it is too little.
 3. `[unfolding]` What the town raises falls far short of what it needs. The rest is coming out of the stores.
 4. `[ledger · crisis: under_siege]` {settlement} grows far less food than it needs, and with the roads cut by the siege nothing comes in openly to make up the difference.
 5. `[street · crisis: under_siege]` Nothing has come into {settlement} by road since the siege began, and what the town can still grow is not near enough.
