@@ -1055,8 +1055,8 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     check('ruin', ['New & lost steadings', 'The Great Calamity', 'Relic ruin']);
     check('seat', ['Secure office']);
     check('band', ['Abandoned site']);
-    check('no preset', 0); // row 1321: the two dormant systems left the page
-    check('runs in', 21); // 2026-12-25: 19 to 21, its telling word is "run"
+    check('no preset', 1); // row 1321: the two dormant systems left the page; 2026-12-25: a line of chair-words says it once
+    check('runs in', 22); // 2026-12-25: 19 to 22, its telling word is "run"
     check('intensity', 0); // row 1348: the line says "How eventful the realm is"
     check('the', 37); // 2026-12-25: 42 to 37, a word and not the letters inside "other", and the static campaign's line; // row 1354: the sixteen measures moved to Crises and safety
     check('goal', 0);
