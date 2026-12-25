@@ -62,17 +62,17 @@ function healthOrientedScore(row) {
  *   - Public legitimacy reads the record's stored label, as the Power tab prints it;
  *   - Trade connectivity, under a siege in force, reads the crisis's own label.
  *   - ROUND 1 (D3): Defence readiness reads the readiness badge, the word the Overview and the Defence page print; criminal opportunity
- *     is not Contained beside one ring that decides what crime goes on, or gangs that hold ground (the owner's page alone, for a
- *     house may be withheld from a reader's); no authority is Adequate where the page says that no stable one governs.
- * @param {any} settlement @param {string} key @param {string} [band] the row's band @param {boolean} [reader] @returns {string | null}
+ *     is not Contained beside one ring that decides what crime goes on, or gangs that hold ground, read off the record of the
+ *     page itself (a reader's page withholds the row unless the owner shows its input); no authority is Adequate where the page says that no stable one governs.
+ * @param {any} settlement @param {string} key @param {string} [band] the row's band @returns {string | null}
  */
-function recordWordOf(settlement, key, band = '', reader = false) {
+function recordWordOf(settlement, key, band = '') {
   if (key === 'defense_readiness') {
     const label = settlement?.defenseProfile?.readiness?.label;
     return typeof label === 'string' && label.trim() ? String(statusCase(label.trim())) : null;
   }
   const good = band === 'adequate' || band === 'surplus';
-  if (good && ((key === 'criminal_opportunity' && !reader && crimeHoldsGround(settlement))
+  if (good && ((key === 'criminal_opportunity' && crimeHoldsGround(settlement))
     || ((key === 'ruling_authority' || key === 'faction_power') && /no stable governing authority/i.test(String(settlement?.powerStructure?.stability ?? ''))))) {
     return String(tokenCase(foundationWord(key, 'strained')));
   }
@@ -128,7 +128,7 @@ export function foundationRowsShown(settlement, reader = false) {
         label: VAR_LABEL[key] || humanizeToken(key) || 'Recorded condition',
         band,
         score: typeof v.score === 'number' ? v.score : (model.scores?.[key] ?? null),
-        word: recordWordOf(settlement, key, band, reader) || String(tokenCase(foundationWord(key, band))),
+        word: recordWordOf(settlement, key, band) || String(tokenCase(foundationWord(key, band))),
       };
     })
     // Pressures first: worst band, then worst polarity-oriented score, then by label.

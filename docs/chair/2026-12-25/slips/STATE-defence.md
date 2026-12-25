@@ -99,7 +99,7 @@ the power lane's table, so an older save prints the new words on a card as well.
 
 ## What is next
 
-Nothing is open on this lane. For the chair: the recorded surfaces and the closed registers below.
+Nothing of this list is open. The points D1 to D3 and round 1 go on in ../round-1/STATE-defence.md, which also words sentences 2, 6, 7 and 18 anew in some places. For the chair: the recorded surfaces and the closed registers below.
 
 ## What is red and why
 

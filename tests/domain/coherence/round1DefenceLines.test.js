@@ -89,7 +89,7 @@ describe('an older save prints today\'s words and keeps its own', () => {
     const own = 'There is no reliable court or prison, and most offenders get away with it.';
     expect(crimeDescShown(` ${own}`, { ...place([]), economicState: {} })).not.toContain('reliable');
   });
-  test('D3: Foundations takes the word of the defence badge, and a reader\'s page is not told of a ring', () => {
+  test('D3: Foundations takes the word of the defence badge, and a reader\'s page withholds the row whose input it lacks', () => {
     const r = place(['Street gang', 'Town watch'], { defenseProfile: { readiness: { label: 'Well-Defended', score: 60 } }, powerStructure: { factions: [], stability: 'Fractured, no stable governing authority' } });
     const words = Object.fromEntries(foundationRowsShown(r).map((x) => [x.key, x.word]));
     expect(words.defense_readiness).toBe('Well-defended');
