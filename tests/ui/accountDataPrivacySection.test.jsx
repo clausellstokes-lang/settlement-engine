@@ -30,7 +30,8 @@ vi.mock('../../src/lib/saves.js', () => ({ saves: { list: (...args) => listSaves
 // PrivacySettings pulls analytics + consent on mount; stub both to stay quiet.
 vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
 vi.mock('../../src/lib/consent.js', () => ({
-  getConsent: () => ({ essential: true, research: false, ai_prose: false }),
+  consentShown: () => ({ essential: true, research: false, ai_prose: false }),
+  heldOff: () => [],
   setConsent: (p) => ({ essential: true, research: false, ai_prose: false, ...p }),
   dntEnabled: () => false,
   onConsentChange: () => () => {},
