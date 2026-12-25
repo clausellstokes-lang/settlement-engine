@@ -17,13 +17,17 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
   - src/domain/display/guardLineUnderTheLaw.js, the funded lines, 'Fortification is kept in repair' (by reading)
   - threatAssessment.js:335 'There is enough here to turn away raiders' and the 'looks well enough defended' line beside a watch 'Short of weapons and armour'
   - viability.js 'Set on Arms Without Defences' beside the same watch
+  - src/generators/safetyProfile.js, about l.413: 'The town watch is well paid, well equipped and patrols properly.' is printed by strength and wealth alone, beside 'Short of weapons and armour' at that watch (the lines on its pay and arms of every rung, by reading)
+  - src/data/dossierStateProse/defense.generated.js, about l.53: 'The town does not spend much time thinking about being attacked, because its defences are in good order.' asks only that no danger is near
+  - no crisis is needed: an import of iron or arms taken off leaves the watch, the castle and the hired company short of arms, and the Defence page does not change by a word
   - Changes: iron, arms or horses taken off; the place made poorer; a crisis added that stops repairs
 - Seen (how two pages stood beside each other):
   - "The town is set on arms, but it has no walls, garrison or barracks. IMPACT: money spent on arms alone buys little safety." (viability), beside "Short of weapons and armour. Part-time guards. Night patrols through the lanes." (institutions (Town watch))
   - "Only {settlement}'s own people would stand on the defences, but the village does keep its palisade or earthworks in repair." (defense (Armed forces and fortifications)), beside "Money is short: the palisade or earthworks and the citizen militia get 76% of their upkeep." (defense (Invasion and war); crisis: 'Nothing gets decided, so repairs are put off and ...)
-- Seen after: an import of food and a mill taken off; a resource worked out.
+  - "The town watch is well paid, well equipped and patrols properly." (defense), beside "Short of weapons and armour. Part-time guards." (institutions (Town watch))
+- Seen after: an import of food and a mill taken off; a resource worked out; an import of iron taken off.
 - Cure proposed: One atom for the state of the works and one for the force (upkeep share below 1, or a crisis that stops repairs; supplyOfHouse 'short'), declared by these lines. Reword WALLED-STRAINED to what chose it, for example 'keeps its {defwork} standing as far as the money goes'. Print the want of arms beside the force on the defence page, as Institutions does.
-- THE CHAIR'S WORD: Only the lines: WALLED-STRAINED says what chose it ("keeps its {defwork} standing as far as the money goes"), and a line on the force asks whether it has its arms. No new mark on the page. slips-defence works in the same files: fetch its lane first.
+- THE CHAIR'S WORD: Only the lines: WALLED-STRAINED says what chose it ("keeps its {defwork} standing as far as the money goes"), and a line on the force asks whether it has its arms. No new mark on the page. The question is the same with and without a crisis: does the force that the line praises stand as short of arms? slips-defence works in the same files (it now says the guard's line at the print, through deriveGuardAssessment): fetch its lane first. r2-after sweeps all pages after an import is taken off and waits for this one.
 
 ## 2. A quarrel's matter is asked of one side only (should)
 

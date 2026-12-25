@@ -33,13 +33,15 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
   - the same pool: 'has more put by than a bad year would take'
   - the same pool: 'Few traders reach ... nobody much misses them'
   - the overview's word for how the economy stands up to trouble, from the same score
+  - src/data/dossierStateProse/economy.generated.js, about l.21, the pool 'COMBINATION C1: a high rung on a working approach': 'A {complexity} keeps everyone at {settlement} in work.' It has no mark at all. It stands beside a stopped trade, and, without any change, beside 'the hands that worked there are idle or gone elsewhere' of the same file (about l.6611), which prints on Resources
   - Changes: route cut, siege, import removed, ground worked out
 - Seen (how two pages stood beside each other):
   - "Traders seldom reach {settlement}, and people there seldom miss them: the town has more than enough to get through a hard year." (viability), beside "Stopped or short (9)" (economics)
   - "The work done here earns nearly all that it should." (economics), beside "Stopped or short (9)" (economics)
-- Seen after: the road cut.
+  - "A market trade keeps everyone at {settlement} in work." (economics), beside "Stopped for lack of iron." (institutions (Blacksmiths)), and beside "the hands that worked there are idle or gone elsewhere" (resources)
+- Seen after: the road cut; an import of iron taken off. A birth over a spent ground brings it too.
 - Cure proposed: One fact, 'work held up' (share of houses marked short or stopped above a third), excluded by these pools and by outputInWords; where it holds, a twin that names the lack.
-- THE CHAIR'S WORD: One fact, asked by all these lines.
+- THE CHAIR'S WORD: One fact, asked by all these lines. A line that says everybody is in work is refused by the smallest exception: one house stopped, or one ground given up whose hands are told as idle.
 
 ## 3. The list of goods not brought in names two of ten (must)
 
@@ -48,6 +50,7 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
 - Members:
   - {settlement}: 'copper ore, stone.' with charcoal, herbs, paper, grain, firewood, sawn timber, livestock and arms marked short and iron ore named as cut off
   - {settlement}: 'luxury goods, stone (for major construction).' with iron missing
+  - 'stone (for major construction).' alone, right under the imports from which iron has just been taken, with the smiths stopped for lack of it
   - {settlement}: 'medicinal herbs, mountain timber.' with coal, sulphur, livestock and iron ore short
   - {settlement}: 'camel herds, copper ore, stone' in a river city
   - again also class 6 of round-1/wealth.md (the land's fixed list of wants) and class 15 of round-1/wealth.md (two lists that both claim to be whole)

@@ -42,7 +42,8 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
 - Seen (how two pages stood beside each other):
   - "A smith tests a new blade against a post, frowns, and sends it back to the fire." (overview (Arrival scene)), beside "Stopped for lack of iron. Several smiths, each with a skill of their own." (institutions (Blacksmiths))
   - "Iron costs more than usual since a new toll was set on the iron road. People blame whoever set it, and the tools still need mending." (plot_hooks (Strategic resource)), beside "Stopped for lack of iron: the blacksmiths." (resources (Gaps and opportunities))
-- Seen after: an import of food and a mill taken off.
+  - "Iron costs at least double this season, and tools are being mended with scrap. Work slows, and people are starting to complain." (plot_hooks, the line that took the place of a true one the moment iron was taken off the imports), beside "Horseshoeing (stopped), Repairs (stopped), Tool manufacture (stopped)" (institutions (Blacksmiths))
+- Seen after: an import of food and a mill taken off; an import of iron taken off.
 - Cure proposed: Give the smith's lines 'trade at work: ironwork' (the word exists, tradeAtWork.js) with the cold-forge twin, the baker's and miller's lines the like; let 'dear' refuse a ware whose houses are marked stopped for it.
 - THE CHAIR'S WORD: By the word that exists (src/domain/display/tradeAtWork.js), for the smith, the miller and the baker alike. A dear ware whose houses have stopped for want of it is not dear: it is not there.
 
@@ -127,3 +128,28 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
 - Seen after: the road cut.
 - Cure proposed: Print the chip only where exportsAsPrinted names one of the chain's outputs.
 - THE CHAIR'S WORD: Only the word on the chip.
+
+## 8. Wooden ware at double for want of iron, and furniture at the usual price (should)
+
+- Rule: Class 4 of round-1/economy.md, met again after an import was taken off: a price's reason names the wrong lack.
+- Where: src/domain/supply/servicePrices.js, src/data/serviceInputs.js (SERVICE_SHARES and the wares a service is counted by), src/domain/supply/goodsAccount.js pushesOfWare.
+- Members:
+  - 'Spoons, bowls, handles, and toys.' at double, 'Short of iron.', by a woodcarver whose own house has no mark, beside the carpenters' 'Tables, chairs, chests, beds, and cabinets' at the usual price: spoons and bowls are of wood
+  - the other services that are counted by a ware of another trade, or by 'metal goods' where the ware is of wood, clay or cloth (read the whole table)
+- Seen (how two pages stood beside each other):
+  - "Spoons, bowls, handles, and toys. Price: double. Short of iron." (services), beside "Tables, chairs, chests, beds, and cabinets for homes and businesses. Price: usual" (services)
+- Seen after: an import of iron taken off.
+- Cure proposed: As in round-1: the woodcarver's row gets its own share, so that wooden ware is priced by wood.
+- THE CHAIR'S WORD: With your cure of class 4 of round-1, and its sweep after an import is taken off. Prices of services that ask no wood, clay or cloth stay as they are.
+
+## 9. The chain of the crossroads toll said to feed the transit trade (should)
+
+- Rule: Class 12 of round-1/economy.md, met again: a chain is told to feed an income by the first word of its name.
+- Where: src/domain/display/economicsCrisisMarks.js :: incomeShareOfChain
+- Members:
+  - 'Crossroads toll ... Contributes to Transit trade' beside an income 'Toll revenue' of its own
+- Seen (how two pages stood beside each other):
+  - "Crossroads toll: Contributes to Transit trade" (economics (supply chains)), beside "Toll revenue" with a share of its own (economics (Income sources))
+- Seen after: a birth brings it.
+- Cure proposed: As in round-1: the declared table instead of the first word.
+- THE CHAIR'S WORD: As in round-1. No row, no line.

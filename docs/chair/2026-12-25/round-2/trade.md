@@ -22,6 +22,7 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
   - "Pilgrim trade Stopped by the siege. 10" (economics), beside "Since the siege began, no passing traffic brings money into {settlement}, and nothing has taken its place." (economics)
   - "Iron and metalwork Curtailed by the siege. Little metal is worked here while the metal trade is short of what it needs. 5" (economics), beside "Stopped for lack of charcoal: the blacksmiths, the smelter." (resources)
   - "Iron and metalwork Stopped for lack of iron. Metal is smelted or worked here. 9" (economics (Income sources)), beside "Repairs (stopped), Tool manufacture (stopped)" (institutions (Blacksmiths))
+  - "Iron and metalwork Stopped for lack of iron. Metal is smelted or worked here. 8" (economics (Income sources), after an import of iron is taken off), beside "Without it the forges earn nothing." (economics, the line that stood there before the change)
   - "Fish and maritime produce Scarce in the famine. 11" (economics), beside "economicState.incomeSources[1].percentage is 11 in the record before the famine and 11 after it; Harvest is 89 in both, while foodRecord.famineCutPct went from 0 to 65 with failedSource fish." (record before and after)
 - Seen after: a siege laid; an import of food and a mill taken off; a salt works and a famine laid in a hamlet.
 - Cure proposed: Reckon the shares after the goods account is settled, and give each row one factor: 0 where every house of the trade (or the row's own trade) is marked stopped or its source failed, a part where short; then share out again.
@@ -262,9 +263,11 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
   - The keeper's dealing and secret beside a stopped house: 'The work is good and usually late.', 'Buys cheap iron and sells the work as good steel'
 - Seen (how two pages stood beside each other):
   - ""Some of the work can't be done for want of iron."" (institutions (Blacksmiths, {person})), beside "Services: Repairs (stopped), Tool manufacture (stopped)" (institutions (Blacksmiths))
+  - ""What iron there is goes to whoever pays the most."" (institutions (Blacksmiths, their master)), beside "Stopped for lack of iron." (institutions (Blacksmiths), one line above it)
+  - "The work is good and usually late." (npcs (the master of the smiths)), beside "Stopped for lack of iron." (the same card)
 - Seen after: an import of food and a mill taken off.
 - Cure proposed: Mark the versions of the pool that suppose work or some supply (like the cardNot they already carry) and let conditionOf pass the state, so that a stopped house draws only the rest ('Still no iron.', 'Nobody here gets paid till we have iron.').
-- THE CHAIR'S WORD: The state of the house is passed to the pool. r1-voices holds src/domain/voices for who may speak a line: keep to the state.
+- THE CHAIR'S WORD: The state of the house is passed to the pool. A stopped house speaks as a stopped one, a short one as a short one. The same holds for the way of dealing on the keeper's card: give the row of a keeper whose line tells of work under way its need in TITLE_LINE_DECLARATIONS (src/data/people/titleSecretsPresentations.js), and r2-after asks it again after a change. r1-voices holds src/domain/voices for who may speak a line: keep to the state.
 
 ## 16. A want of supply names a fixed bundle of goods, one of them made at home (should)
 
@@ -280,3 +283,17 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
 - Seen after: a city made a village.
 - Cure proposed: Fill {resource} only with those goods of the label that the record brings in, by the reading that needNotBroughtIn.js already does for goods nobody brings. Where none is left, the want is no candidate.
 - THE CHAIR'S WORD: As proposed. r2-after asks the wants again after a change, by the same familyCandidates.
+
+## 17. A ware among the imports, and a house short of that same ware (small)
+
+- Rule: The list of imports says what usually comes in, and the mark of a house says what it lacks. Both can be true at once, because less comes than is needed, and neither says so.
+- Where: src/domain/display/tradeListDisplay.js :: importsAsPrinted().arriving prints the stored list; economicState.supplyMarks and the account (src/domain/supply/goodsAccount.js: bought, demand, part) know that the ware no longer suffices.
+- Members:
+  - 'Quality weapons and armour' among the imports beside 'Short of weapons and armour' at the watch, the castle and the hired company
+  - 'Quality iron tools and fittings' among the imports beside a tool manufacture that has stopped
+  - every import that a house here is marked short of or stopped for, at a birth under a siege, on bad roads or after a change
+- Seen (how two pages stood beside each other):
+  - "Imports: Quality weapons and armour" (economics), beside "Short of weapons and armour. Part-time guards." (institutions (Town watch))
+- Seen after: an import of iron taken off. The smiths who made the rest have stopped.
+- Cure proposed: Where a house is marked short of a ware on this list, the list says that too little of it comes, with the words and in the place that the page already has for such a mark ('The land gives too little of it' is one).
+- THE CHAIR'S WORD: Only a word, no draw, no figure, and no new row. r1-wealth holds tradeListDisplay.js: fetch its lane first, change that one place and name it in STATE.

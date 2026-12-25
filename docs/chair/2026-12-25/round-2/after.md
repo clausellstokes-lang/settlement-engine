@@ -69,6 +69,7 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
   - Way of dealing of the harbour people under a siege: 'Names the fee for a berth, and remembers which ships pay on time.'
   - Way of dealing of the baker in a famine: 'Warm in every sense: flour on the arms, the smell of bread...'
   - Secret after the road is cut: 'Sells green planks as seasoned and the buildings made from them warp within a year'
+  - An import of iron taken off: the way of dealing of the master smith, 'Quotes a price and a day without looking up. The work is good and usually late.', on the card of a person whose house stands as 'Stopped for lack of iron' (src/data/people/titleSecretsPresentations.js:123, no row in TITLE_LINE_DECLARATIONS). r2-trade writes the need (class 15 of trade.md); you ask it again after the change, so that a stopped house's keeper speaks as one
 - Seen (how two pages stood beside each other):
   - "A carter offers to fetch what is short from elsewhere, if someone will pay half the price before he sets out." (plot_hooks), beside "Enemies are camped around {settlement}, and nothing comes in by road." (crisis)
 - Seen after: a siege laid.
@@ -179,3 +180,37 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
 - Seen after: a city made a village.
 - Cure proposed: Where a change of place leaves a house above the size, mark it as the maker's own choice before the validation, as a forced house is. The rows then become 'by_design' and Outlook prints its sentence. Shut size rows out of the Defence word match. Keeping the houses is the owner's rule and stays; Outlook may name them in one list, not twenty lines.
 - THE CHAIR'S WORD: Mark such a house as one that stands by its maker's choice, as a house forced at Create is; the sentence on Outlook exists. Where more than three stand, one row names them all, A to Z, and says the sentence once. What the list on Defence lets through belongs to slips-place.
+
+## 10. A good taken off, and other pages that go on as if it still came (must)
+
+- Rule: When an import is taken off without a substitute, its loss is told where the houses that wanted it are printed. Lines on other pages about the same houses ask the wealth, the strength or the price, and never the mark that the loss has left.
+- Where: the mark is economicState.supplyMarks, read by supplyOfHouse (src/domain/display/supplyShown.js); the readers that never ask it stand under the members.
+- Members (each is cured by the lane named, in its own list):
+  - Defence: 'The town watch is well paid, well equipped and patrols properly.' and 'its defences are in good order', beside 'Short of weapons and armour' at the same watch (src/generators/safetyProfile.js, the guard's line; the calm line of src/data/dossierStateProse/defense.generated.js): r1-crisis, class 1 of again-crisis.md
+  - Plot hooks: 'Iron costs at least double this season, and tools are being mended with scrap.' where no iron comes and the mending has stopped (src/domain/display/priceLines.js:55): slips-economy, class 2 of again-economy.md
+  - Economics: 'A market trade keeps everyone at {settlement} in work.' beside a trade that has stopped, and beside 'the hands that worked there are idle or gone elsewhere' on Resources (economy.generated.js, the pool 'COMBINATION C1: a high rung on a working approach', first line): r1-wealth, class 2 of again-wealth.md
+  - Economics: 'Needed, and not brought in' names stone alone, and not the iron that the forges stand still for: r1-wealth, class 3 of again-wealth.md
+  - Economics: the share of a stopped trade, and imports that still list weapons and tools beside houses short of them: r2-trade, classes 1 and 17 of trade.md
+  - Services: the woodcarver's spoons, bowls and toys at double for want of iron, and the carpenters' furniture at the usual price: slips-economy, class 8 of again-economy.md
+  - NPCs and Institutions: what a stopped house says and how its keeper deals: r2-trade, class 15 of trade.md, and class 3 here
+- Seen (how two pages stood beside each other):
+  - "The town watch is well paid, well equipped and patrols properly." (defense), beside "Short of weapons and armour." (institutions (Town watch))
+  - "Iron costs at least double this season, and tools are being mended with scrap." (plot_hooks), beside "Services: Horseshoeing (stopped), Repairs (stopped), Tool manufacture (stopped)" (institutions (Blacksmiths))
+- Seen after: an import of iron taken off.
+- Cure proposed: The lines are cured by the lanes that hold them. What belongs here is the one sweep over all pages that holds the cures together.
+- THE CHAIR'S WORD: The rule stands in ORDER.md: an import taken off without a substitute is felt by everything downstream as in a siege. You write the sweep. For at least sixty births take off one import that houses live on (iron, grain, timber, wool, hides, salt, each in turn) and print every page: where a house is marked short or stopped for want of it, no line on any page says that its work goes on, that the force has its arms or that the trade keeps people in work, and no hook, scene or saying calls the good itself dear or late while none of it comes. What is made from it stays at three times the price or is not sold at all: that is the owner's rule, and it is right as it is. A page that the good does not touch stays letter for letter. A pair whose lane has not pushed yet is named in STATE and joins the sweep when you merge that lane: no red test is left behind for it.
+
+## 11. The pages named under 'What changes' are not the pages where the words stand (should)
+
+- Rule: After something is taken out, the right column names the pages whose words still say it. The page's name comes from a table by the top part of the record, not from the place where the line is printed. Where a part's lines print elsewhere, the maker is sent to a page that does not say it.
+- Where: src/copy/townPages.js PART_PAGE, WORDS_PAGE and namedPage; src/domain/townEdit/namesStanding.js hands back only the record's top parts; src/components/townPages/heldNames.js :: namesTold prints them. The same names are read by changeSummary.js, toldWhole.js, partTold.js and ownPlaceWords.js in that folder.
+- Members:
+  - economicViability gives 'Outlook'; its plotHooks print on Plot hooks alone
+  - prominentRelationship gives 'Relationships'; its sentence prints on Overview, under 'Notable connection'
+  - every other part whose lines src/domain/dossier/plotHooks.js collects (the history, the conflicts, the people's own hooks, the crises, the traditions) stands on Plot hooks as well as on its own page
+  - the rest of both tables, entry by entry: economicState, resourceAnalysis, powerStructure, conflicts, defenseProfile, availableServices, settlementReason, pressureSentence, structuralViolations, structuralSuggestions, stressors, stress, history, institutions, arrivalScene, culturalIdentity, culturalNotes, activeConditions, isolationSupport
+- Seen (how two pages stood beside each other):
+  - "Iron, still named on Economics, NPCs and Outlook" (the right column), beside a page Outlook that does not say iron; the line that says it stands on Plot hooks, under the small heading 'Outlook'
+- Seen after: an import of iron taken off.
+- Cure proposed: namesStanding hands back the part and, where a part prints on two pages, the field; one table says the real tab for each. A test walks both tables against the tabs of src/components/OutputContainer.jsx (TABS) with Plot hooks, Relationships, Crisis and Rumours, and against printed settlements: every page that is named does say the name.
+- THE CHAIR'S WORD: The pages are named as the tabs are named today: the hook lines stand on Plot hooks, not on Outlook. Check every entry against the tab that really shows the part, not this one alone. Two wordings go with it, letter for letter, because readers took the part for a list of faults: the names that still stand come under the heading 'Still named' (until now W.leftAsItWas, 'What is left', shown by src/components/townPages/WhatChanges.jsx), and their line, stillNamedLine, becomes '<name>, on <pages>': 'Iron, on Economics, NPCs and Plot hooks'. ownNamesLine stays as it is and stands with them. Other lines stand under the old heading too and name nothing ('The seat of government in {settlement} is left empty.', 'The past events of {settlement} stay.', '<power>, with no members'): those keep 'What is left', so that 'Still named' is never false over a line. The tests, the Guide and any list of approved lines that names either wording follow in the same commit.

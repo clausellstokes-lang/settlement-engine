@@ -52,3 +52,15 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
 - Seen after: a siege taken away. A birth brings it too.
 - Cure proposed: Let the half-true debt rumour pass over a creditor who owes a debt himself; or let the chip take the person of the tie on which debtTruthOf settled.
 - THE CHAIR'S WORD: Small, and a one-off: the half-true debt rumour passes over a creditor who owes a debt too.
+
+## 4. The bracket of a house's catalogue name, printed where only one such house stands (small)
+
+- Rule: Class 4 of round-1/voices.md, met again and wider: the bracket is cured in sentences. Lists keep it, because it tells two houses of one name apart, and they keep it where no second one stands.
+- Where: src/domain/display/institutionDisplayNameShown.js and the label the page Institutions prints (institutionHouseLabelShownIn); the lists that read it.
+- Members:
+  - 'Apothecary (established)' as the head of the house on Institutions, on Services ('Via: Apothecary (established)'), under Economics, in a power's list of houses and on the master's card, where no other apothecary stands
+  - the like: 'Tanner (established)', 'Bowyers and fletchers (guild)', 'Priest (resident)', 'Mint (official)'
+- Seen: "Apothecary (established)" on five pages of one settlement that has one apothecary.
+- Seen after: a birth brings it.
+- Cure proposed: The bracket is printed only where two houses here would otherwise bear the same name. The label's one reader asks the roster.
+- THE CHAIR'S WORD: At the print. The stored name is the key and stays. A bracket that says something the reader needs ('(transit)', '(for major construction)') is no part of this.

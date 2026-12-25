@@ -206,3 +206,31 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
 - Seen after: watch and garrison taken out.
 - Cure proposed: Write the sentence whole from the house's number (one form for one, one for many). At the least add rows for 'takes' and for the following 'It deals'.
 - THE CHAIR'S WORD: Write the sentence whole, once for one house and once for many.
+
+## 12. 'Embattled' at the head of every page of a safe place (should)
+
+- Rule: The word at the head of a dossier for the setting of beasts and raiders names the settlement, while the setting is about the country round it. Create, the Compendium and the Outlook call the same setting 'Embattled region'.
+- Where: src/components/map/settlementThreat.js, THREAT_DISPLAY.plagued.label 'Embattled'. It is printed by src/components/dossier/DossierHeaderRow.jsx, src/components/organic/DossierBar.jsx, src/components/map/SettlementPalette.jsx and src/components/map/HeraldGazetteer.jsx.
+- Members:
+  - the head of every page of a dossier, on a wide screen and on a phone
+  - the settlement's row in the map's palette and in the gazetteer
+  - the book and a shared copy, if they print the same word (look)
+- Seen (how two pages stood beside each other):
+  - "Embattled" (the head of the page), beside "No crisis at present." (crisis)
+  - "Embattled" (the head of the page), beside "Very safe" (overview)
+- Seen after: a birth brings it.
+- Cure proposed: The same word everywhere: 'Embattled region', as Create says it (src/components/generate/choiceWords.js, THREAT_WORD).
+- THE CHAIR'S WORD: The word must say that it is the country round about: 'Embattled region' on all four. This one label in settlementThreat.js is the exception to 'leave src/components/map alone'. Look at a phone's width: the word may take a line of its own, it may not push the settlement's name. The stored values do not change.
+
+## 13. A watch that keeps the walls in a war, and was never meant for war (small)
+
+- Rule: The threats list the watch as the force on the walls. The defence desk says of the same watch that it deals with trouble inside the town and was never meant for war. Neither asks for the other.
+- Where: src/domain/display/threatAssessment.js:324, milLines 'Walls, and a watch to keep them.' and its twin for a palisade; src/data/dossierStateProse/defense.generated.js:5590 '{settlement} keeps a watch. It deals with trouble inside the town, and it was never meant for war.'
+- Members:
+  - 'Walls, and a watch to keep them.' and 'A palisade, and a watch to keep it.' under Invasion and war, above all where the word beside it is 'Strong'
+  - the other lines of the pool of the watch that say it is no force for a war, against every line of the threats, the badge and the readiness that counts the watch as one
+- Seen (how two pages stood beside each other):
+  - "Walls, and a watch to keep them." (defense (Invasion and war: Strong)), beside "It deals with trouble inside the town, and it was never meant for war." (defense, the paragraph on the forces)
+- Seen after: a birth brings it.
+- Cure proposed: The desk's line gives way (the next line of its pool) where the watch is the only force that the threats name on the walls; or the threat's line says what is true: the walls stand, and the watch would have to hold them.
+- THE CHAIR'S WORD: Words only: no score, no mark. Together with class 6, which asks for the hands on the works: one question for both.

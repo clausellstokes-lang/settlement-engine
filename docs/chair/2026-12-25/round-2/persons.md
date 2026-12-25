@@ -151,8 +151,81 @@ Each class: the rule that failed, where, its members, how it was seen, the cure 
   - npcData.js mutual_leverage: '{r} wants the arrangement with {s} written down and witnessed.'
   - npcData.js family_complication: 'The family has taken sides in a quarrel between {r} and {s}, and has pleased neither.'
   - src/data/people/widenedTieLines.js:236 '...asked for a small favour, the first...'
+  - src/data/people/widenedTieLines.js:116 'One of the friends they both depend on has fallen out with {r}, and expects {s} to choose.': 'they both' points to nobody where the line stands alone, or to the two people named in the line above it
 - Seen (how two pages stood beside each other):
   - "{person} has asked {person} why at last, and the circle-keeper has not decided how much to say." (overview (Tensions and conflicts, under Religion against Organized Crime)), beside "{person} and {person} want the same thing for the settlement but have not told each other why." (relationships)
+  - "One of the friends they both depend on has fallen out with {person}, and expects {person} to choose." (overview, a paragraph of its own), beside "{person} and {person} owe their standing to the same friends" (relationships, where the sentence belongs)
 - Seen after: an import of food and a mill taken off. A birth brings it too.
 - Cure proposed: In genRelNarrative hand out a tension alone only if its row is marked as able to stand alone; else give the description first, or pass to the next candidate, as the function already does for a shared sentence.
 - THE CHAIR'S WORD: The description first, unless the row is marked as able to stand alone. Mark by reading every row, not by a pattern.
+
+## 9. Somebody who heads one power hopes to be asked for an opinion in another (small)
+
+- Rule: The wants of a member without a rank are dealt to every member without a rank. Whether the same person heads another power, or commands the force whose word 'carries weight', is not asked.
+- Where: src/data/people/goalFamilies.js, the family RANK, cell 'enter', about l.271-277; src/generators/people/goals.js:590 (push of 'enter' for a membership without a rank); beside src/generators/power/rulingStructure.js:555 and claimStanding.js:173.
+- Members:
+  - 'Be asked for an opinion by those who lead {power}, if only once.' at a constable who is first of the Military and a member of the trades besides
+  - the other rows of the cell: 'Bring {power} a piece of news before anyone else does.', 'Do the work in {power} that no one else wants, without complaining.' at the first of another power, a ruler, or a head of the faith
+  - the long wants of the same cell
+- Seen (how two pages stood beside each other):
+  - "Be asked for an opinion by those who lead the Artisans, if only once." (npcs (the constable, first of the Military)), beside "the commander's opinion on civic matters carries institutional weight" (power (the Military))
+- Seen after: a birth brings it.
+- Cure proposed: In goals.js the cell 'enter' is not offered for a second membership of somebody who is first in another power or holds the seat; the next want of the same draw takes its place.
+- THE CHAIR'S WORD: Only where no draw moves: the want is refused as the others are, and the next true one of the pool is dealt. r1-ties holds goals.js and goalFamilies.js: one line there, named in STATE. A want that stands on a saved settlement stays.
+
+## 10. Somebody who sells the shop's tools for money, and will not take the money that is owed (small)
+
+- Rule: The line of a tie is not held against the secrets of the two people in it.
+- Where: src/data/npcData.js, old_debt, about l.2775; src/data/people/titleSecretsPresentations.js:242; the asking is TIE_LINE_ASKS in src/domain/people/linesThatFit.js.
+- Members:
+  - '{r} has offered to clear what is left of the debt in one payment. {s} would rather be repaid in favours.' beside a secret of {s} that tells of money run out: 'Ran up gambling debts and has been selling the tools of the shop one by one to pay them'
+  - the other lines of the same pool, against every secret of either person that says how they stand for money (read both tables)
+- Seen (how two pages stood beside each other):
+  - "{person} would rather be repaid in favours." (relationships), beside "Ran up gambling debts and has been selling the tools of the shop one by one to pay them." (npcs, the secret of the one to whom the money is owed)
+- Seen after: a birth brings it.
+- Cure proposed: One entry in TIE_LINE_ASKS: a line that supposes money to spare is refused to a person whose secret says that it has run out.
+- THE CHAIR'S WORD: One entry, at the end of the table, by a mark on the rows and not by a pattern over their words.
+
+## 11. 'It' for the settlement, after a line whose subject is something else (small)
+
+- Rule: Where sentences are woven into one paragraph, the settlement's name at the head of a later sentence becomes 'It' if the rest of the sentence already names a size. Whether the sentence before ends with the settlement as its subject is not asked, so 'It' reads as the last house or wall that was named.
+- Where: src/domain/display/stateProse/weaveBlock.js :: weaveBlock (the pronoun branch at the end: `if (namesAnyTierNoun(rest)) return possessive ? 'Its' : 'It'`), with tests/domain/display/stateProse/weaveBlock.test.js. Every page that weaves reads it: Overview, Economics, Services, Resources, Power, Daily life, the defence desk, the history, the book.
+- Members:
+  - defense.generated.js:5988 'A free company keeps a hall at {settlement} and hires out its swords to whoever pays.' followed by a sentence that opens on '{settlement} keeps a chartered hall ...'
+  - 'The wall around {settlement} brings every road in through its gates.' followed by '{settlement} keeps a watch. It deals with trouble inside the town ...'
+  - every pair of lines where the first has another subject than the settlement and the second names a size
+- Seen (how two pages stood beside each other):
+  - "A free company keeps a hall at {settlement} and hires out its swords to whoever pays. It keeps a chartered hall for trouble that ordinary arms cannot handle" (defense), beside "Adventurers' charter hall" with a master of its own (institutions)
+- Seen after: a birth brings it.
+- Cure proposed: 'It' only where the sentence before it, as it is printed, opens on the settlement ('{settlement} ...', 'The town ...', 'It ...'); otherwise the line keeps the settlement's name.
+- THE CHAIR'S WORD: At the weave alone, for every page that reads it. No line of a pool is rewritten, and a paragraph where nothing stands between the two stays letter for letter.
+
+## 12. The criminals say that nobody pays to hunt them, where the guards are hunting them (should)
+
+- Rule: What the criminals say of the ones in charge is chosen by kind, weight and tie. The state that the page itself prints between the hall, the guards and the criminals (hunted, bribed, left alone) is not asked.
+- Where: src/data/powerSays/crime.js:161, in the cell 'none.more.rivals' about the Military; the choosing is src/domain/display/powerSays.js with powerSaysNeeds.js; the state is said by src/generators/factionDynamics.js:375 criminalMilitaryRelation and govCriminalRelation.
+- Members:
+  - 'The ones in charge would let them clear us out, only nobody wants to pay for it.' beside '... is making real arrests in the hunt for ...'
+  - by reading: every line of src/data/powerSays/crime.js that says the guards or the hall leave them alone, against 'hunted' and 'making real arrests'; every line that says they are hunted, against 'has a hold on' and 'left alone'
+  - by reading: the lines of the Military, the elders and the nobility about the criminals, against the same state
+- Seen (how two pages stood beside each other):
+  - "The ones in charge would let them clear us out, only nobody wants to pay for it." (power (what the criminals say)), beside "The Military is making real arrests in the hunt for Organized Crime" (power (ties between the powers))
+- Seen after: a birth brings it.
+- Cure proposed: One more need in powerSaysNeeds.js, beside the church's: a line that says how the criminals are treated is passed over where the printed tie says otherwise, and the next line of the cell speaks.
+- THE CHAIR'S WORD: No line is rewritten and no cell is added. r1-voices holds powerSaysNeeds.js and adds the need for a standing force there: fetch its lane first, add yours as one function of its own at the end, and name it in STATE.
+
+## 13. A way of dealing that is the contrary of the flaw or the temperament on the same card (should)
+
+- Rule: A birth keeps a flaw and a temperament apart where they are each other's contrary (one table). How a person deals with others is drawn from the pool of the title or of the kind and is held against neither.
+- Where: the table is src/data/people/contraryTraits.js (FLAWS_CONTRARY_TO, contraryToAny); the way of dealing is given in src/generators/npcGenerator.js:154 (a title's own rows, NPC_PRESENTATION_MODES) and settled by settleTitleLines in src/generators/people/poolMap.js; at the print, src/domain/people/linesThatFit.js from about l.386.
+- Members:
+  - 'Gives a price for the job and a date, and usually misses the date.' beside the temperament 'dependable'
+  - 'Tells you things before you ask, and wants you to do well here.' beside the flaw 'dismissive'
+  - 'Kind to you for as long as you do not cross them.' beside the flaw 'cold-blooded', and the like, only where both cannot be true of one person
+  - every row of titleSecretsPresentations.js and of the pools in src/data/npcData.js and src/data/people/dealingLines.js, read once against every word of both lists
+- Seen (how two pages stood beside each other):
+  - "TEMPERAMENT: dependable" (npcs), beside "HOW THEY DEAL: Gives a price for the job and a date, and usually misses the date." (the same card)
+  - "FLAW: dismissive" (npcs), beside "HOW THEY DEAL: Tells you things before you ask, and wants you to do well here." (the same card)
+- Seen after: a birth brings it. A changed trait can bring it too.
+- Cure proposed: Mark the few ways of dealing that a flaw or a temperament rules out, in the same words as the table of contraries; where the card's own flaw or temperament refuses the row, the next row of the same pool is taken.
+- THE CHAIR'S WORD: The words of the one table that stands, not a second list of contraries. The pairs of a flaw and a temperament in that table are the chair's: do not add any ('volatile' beside 'methodical' and 'vindictive' beside 'gracious' have no row there and were seen; the chair decides). No draw moves; the person's flaw and temperament stay, and the way of dealing gives way. A word that a maker typed stands. Mark by reading every row: two sides of one person ('friendly, but ...') are no contradiction. slips-people holds contraryTraits.js: fetch its lane first, and name your lines in STATE.
