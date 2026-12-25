@@ -16,7 +16,7 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       'we.more.none': ["We've been meaning to have a word about their prices for a good few winters."],
       'we.less.friends': [
         "They come to us before they've unhitched, and they save the bad news till we've eaten.",
-        "When a stranger wants to sell here they bring him round to us first.",
+        "When somebody new wants to sell here they bring him round to us first.",
         "They'd sooner lose a sale than go against us.",
         "They'll keep something back for whoever we say has had a bad year.",
         "All those roads, and they come home and ask us about a fence.",

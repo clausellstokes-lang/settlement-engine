@@ -189,11 +189,11 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       'they.less.none': ["They run things nicely, and when there's a bill they look at the ceiling until we pick it up."],
       'we.more.friends': ["Before we go out and give an order, they look us over and straighten our collars."],
       'we.more.rivals': ["They use our first names in front of everybody, as if we weren't the ones running things."],
-      'we.more.none': ["We sent them the {place}'s bill like everybody else, and we've never liked to ask if they got it."],
+      'we.more.none': ["We sent them their bill like everybody else, and we've never liked to ask if they got it."],
       'we.less.friends': [
         "We leave their land alone when we set the dues. They were good to us when we'd nothing.",
         "They know who fell out with who before we were born, and when you run a {place} you need that.",
-        "They sit next to us in the good coat when a stranger wants to see who runs the {place}.",
+        "They sit next to us in the good coat when a visitor wants to see who runs the {place}.",
       ],
       'we.less.rivals': ["They'd sooner swallow a nail than say please to us, and we do run the {place}."],
       'we.less.none': ["They've sent us a very long letter to say they don't mind us being in charge."],
@@ -280,7 +280,7 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       'they.less.none': ["They ask if it's a good time for the dues, and sometimes it isn't."],
       'we.more.friends': ["Wherever they've had a word with people the dues come in early. We've never asked what the word is."],
       'we.more.rivals': ["When we make a rule they don't like, the wheels come off the cart."],
-      'we.more.none': ["There's a line in the {place}'s accounts that we've agreed not to ask about."],
+      'we.more.none': ["There's a line in the accounts that we've agreed not to ask about."],
       'we.less.friends': ["We've not got round to making a rule about them, and whatever goes missing from us turns up again."],
       'we.less.rivals': [
         "Every time we make a rule there's one of them selling a way round it.",

@@ -498,7 +498,7 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "The rents came in early, all of them. Our father would have had to sit down.",
       "Our tenants have better curtains than we do now.",
       "Everybody wants to buy a field off us.",
-      "Half the {place} is sitting for its portrait. Our grandfather's looking rather dusty.",
+      "Somebody here has a bigger table than ours now, and we've been asked to eat at it.",
     ],
     'place.uneasy': [
       "Old quarrels are out again. A few of them are ours.",
@@ -534,7 +534,7 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     ],
     'crisis.indebted': [
       "Strangers came to look over the {place} they've lent to. They looked at our house longest.",
-      "The rents come in, and a stranger counts them before we do.",
+      "The rents come in, and somebody else counts them before we do.",
     ],
     'crisis.recently_betrayed': [
       "Our father danced at the wedding of the one who sold us out.",

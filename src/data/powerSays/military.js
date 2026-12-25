@@ -556,7 +556,7 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.slave_revolt': ["We've all seen how they were kept. Not many of us would drag them back."],
     'crisis.wartime': [
       "The young ones ask what it'll be like. We tell them to pack socks.",
-      "Every time a stranger comes up the road, somebody's mother runs out to ask.",
+      "Every time a man comes up the road, somebody's mother runs out to ask.",
     ],
     'crisis.mass_migration': [
       "We've given up our beds to some of them. They sleep with their boots on, same as us.",
