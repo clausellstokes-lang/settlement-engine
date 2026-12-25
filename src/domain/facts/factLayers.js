@@ -169,7 +169,7 @@ export const LEAVES = Object.freeze({
   // BAR4-SCENES-2 (HW1): a trade the scene shows is at work (`tradeAtWork.js`, on `houseInputAtHand.js :: housesShortOf`)
   tradeAtWork: home('tradeAtWork', 4, ['institutions', 'resourceAnalysis', 'economicViability', 'config', '_config', 'economicState', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }), // `_config`: the law's marker, asked with the used-up ground of a mine. layer 4: it reads the resource analysis's gaps (layer 3); and the viability (layer 3, CLOSE-SWEEP S2)
   // ROUND 2, trade 15: every house of a trade stands still, by the account's marks or a siege
-  tradeAtAStand: home('tradeAtAStand', 4, ['institutions', 'config', '_config', 'economicState', 'availableServices', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }),
+  tradeAtAStand: home('tradeAtAStand', 4, ['institutions', 'economicState', 'stress', 'stressors', 'activeConditions'], { call: 'factsCall' }),
   // BAR6-SCENES (6b): the goods of a scene of goods leaving are on the export list (`goodExported.js`)
   goodExported: home('goodExported', 2, ['economicState'], { call: 'factsCall' }),
   // TAIL-CLOSE-SRC-2 (the chair's SR2): what the place can keep up (`keep.js :: keepOf`, d7d7f7787), read off the prosperity label
