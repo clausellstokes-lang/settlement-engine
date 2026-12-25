@@ -85,6 +85,15 @@ export const PLACE_LINES = Object.freeze([
   where(/^The congregations settle feast days and city-wide observances between them\.$/g, 'The congregations settle feast days and city-wide observances between them.', ['tier: ≥ city'], 'The congregations settle feast days and shared observances between them.'),
   said(/^Transport foot travellers and small goods across the (river|water)\.$/g, 'Carts, beasts and walkers taken across the $1.'),
   said(/^Mules, donkeys, and oxen for sale, to pull or to carry\.$/g, 'Mules, donkeys, and draught horses for sale, to pull or to carry.'),
+  // THE RULER'S OWN LINE where a steward rules for an owner elsewhere (round 2, again-place.md class 5; the first and the last are the chair's words)
+  unless(/\bThe people who hold land here also hold the seat; land and rents come before other business\./g, 'The people who hold land here also hold the seat; land and rents come before other business.', ['a steward rules'], 'The people who run the land for its absent lord also hold the seat; land and rents come before other business.'),
+  unless(/\bThe ruling class and the merchant class are the same people; commercial decisions are political decisions and civic access is purchased\./g, 'The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic access is purchased.', ['a steward rules'], 'The merchants here run the place for a trading company based elsewhere; trade comes before other business.'),
+  unless(/\bReligious law is the law here; the clergy run the place as well as its worship, and the faith decides what is allowed\./g, 'Religious law is the law here; the clergy run the place as well as its worship, and the faith decides what is allowed.', ['a steward rules'], 'The clergy here run the place for a great temple elsewhere, and the faith decides what is allowed.'),
+  unless(/\bThe people who bear arms for the place also run it, so its defence comes first\./g, 'The people who bear arms for the place also run it, so its defence comes first.', ['a steward rules'], 'The people who bear arms here run the place for an army based elsewhere, so its defence comes first.'),
+  unless(/\bThe few who can work magic, which everyone here needs, decide everything else too\./g, 'The few who can work magic, which everyone here needs, decide everything else too.', ['a steward rules'], 'The few here who can work magic run the place for a mages\' tower elsewhere, and decide everything else too.'),
+  unless(/\bCraftspeople set the rules here, and prices, standards and apprenticeships come before other business\./g, 'Craftspeople set the rules here, and prices, standards and apprenticeships come before other business.', ['a steward rules'], 'Craftspeople run the place for a guild elsewhere; prices, standards and apprenticeships come before other business.'),
+  unless(/\bThe same people who run the black market decide what is allowed outside it\./g, 'The same people who run the black market decide what is allowed outside it.', ['a steward rules'], 'The people who run the black market also run the place for an owner who lives elsewhere.'),
+  unless(/\bOrdinary residents trusted with the common business; they rule for no lord, guild or temple\./g, 'Ordinary residents trusted with the common business; they rule for no lord, guild or temple.', ['a steward rules'], 'Residents trusted to run the place for an owner who lives elsewhere.'),
   // the houses (data/institutionDescVariants.js)
   where(/\bspoken for generations ahead, and everyone here can say who holds it\./g, 'spoken for generations ahead, and everyone here can say who holds it.', ['tier: ≤ village'], 'spoken for generations ahead.'), // round 2, again-place.md class 3
   said(/(?<=stopped\. )Run by royal or municipal officials\./g, 'Sworn officials run it.'), // class 12: the two lines of a siege
@@ -189,3 +198,14 @@ export const HOUSES_BY_CULTURE = Object.freeze({
     said(HOUSES.metropolis, 'Round thatched houses, packed close, with suburbs all about.'),
   ]),
 });
+
+/**
+ * THE HOUSES WHERE NO WOOD GROWS (round 1 of 2026-12-25, place.md class 16): the catalogue builds in timber in every land. In a desert the
+ * houses are told by their size alone, after the culture's own form has had its say.
+ */
+export const HOUSES_IN_A_DESERT = Object.freeze([
+  unless(HOUSES.thorp, '$&', ['terrain: desert'], 'Small houses, each of a room or two.'),
+  unless(HOUSES.hamlet, '$&', ['terrain: desert'], 'Small houses with low, flat roofs.'),
+  unless(HOUSES.village, '$&', ['terrain: desert'], 'Low houses with flat roofs and thick walls.'),
+  unless(HOUSES.town, '$&', ['terrain: desert'], 'Houses of more than one floor, with flat roofs and thick walls.'),
+]);

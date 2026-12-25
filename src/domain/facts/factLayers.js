@@ -188,6 +188,7 @@ export const LEAVES = Object.freeze({
   legitimacyCrisis: home('legitimacyCrisis', 3, ['powerStructure']),
   // TAIL-TIES (the chair's ruling (T5)): ruled by a body of more than one, read off the government's label
   rulingBody: home('rulingBody', 3, ['powerStructure']),
+  stewardRules: home('stewardRules', 3, ['powerStructure']),
   guild: home('guild', 3, ['powerStructure', 'institutions']),
   // TAIL-CRISIS-2 (the chair's ruling K6): a power not the governing one, by its own standing
   rivalPower: home('rivalPower', 3, ['powerStructure']),

@@ -169,6 +169,7 @@ export function factsOf(record, options = {}) {
     get severalSmithies() { return severalStand(record, 'smith'); },
     get severalMills() { return severalStand(record, 'mill'); },
     get severalTaverns() { return severalTavernsStand(record); },
+    get stewardRules() { return /** @type {{ powerStructure?: { seat?: { way?: unknown } | null } | null } | null | undefined} */ (record)?.powerStructure?.seat?.way === 'steward'; },
     /** R-AE (CENSUS-1f): THE ONE composite sacred house — a temple-kind house (church, cathedral, shrine, chapel, abbey) ∨ a monastery-kind house (monastery, friary), as the roster names them; `temple` stays narrow */
     get sacredHouse() { return hasInstitution(record, 'temple') || hasInstitution(record, 'monastery'); },
     /** CENSUS-4b (the chair's answer 4): a live non-criminal guild on the roster ∨ a guild power (`guild.js`) */

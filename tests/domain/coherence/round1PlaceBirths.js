@@ -110,6 +110,7 @@ export function linesOf(s) {
     say('person', n.presentation?.impression); say('person', n.presentation?.behaviour); say('person', n.secret?.what); say('person', n.secret?.stakes);
   }
   for (const r of s.powerStructure?.factionRelationships || []) say('tie', r?.narrative);
+  for (const f of s.powerStructure?.factions || []) say(f.isGoverning ? 'ruler' : 'power', f.desc);
   for (const h of collectPlotHooks(shown)) out.push({ at: 'hook', line: String(/** @type {any} */ (h).text ?? '') });
   return out;
 }
