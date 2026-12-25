@@ -155,6 +155,15 @@ describe('the settlement\'s page', () => {
     expect(document.title).toBe('This settlement is unavailable \u00B7 SettlementForge');
   });
 
+  test('Like rests for a signed-in reader until their own like is known, and is free for a visitor and where the read failed', async () => {
+    const off = () => H.rail.visit.acts.find((/** @type {any} */ x) => x.id === 'gv-vote').disabled;
+    for (const [voteState, auth, rests] of /** @type {const} */ ([[null, ME, true], [null, {}, false], [{ netVotes: 1, voted: false }, ME, false]])) {
+      await show({ dossier: { ...dossier, voteState }, auth });
+      expect(off(), JSON.stringify([voteState, auth])).toBe(rests);
+      cleanup();
+    }
+  });
+
   test('one view is one (row 118)', async () => { await show(); expect(H.bar.end).toContain('1 view'); });
 
   test('a share through the device\'s own sheet says "Shared", a copied link "Link copied" (row 117)', async () => {

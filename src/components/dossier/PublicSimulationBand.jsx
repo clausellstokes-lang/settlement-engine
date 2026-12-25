@@ -10,7 +10,7 @@
  * sibling leaf (the DossierGroupTabStrip idiom) so OutputContainer stays under
  * the components max-lines ceiling.
  */
-import { lazy } from 'react';
+import { lazyAgain as lazy } from '../../lib/lazyAgain.js';
 import { SP, swatch } from '../theme.js';
 
 const SimulationDrawer = lazy(() => import('./SimulationDrawer.jsx'));
