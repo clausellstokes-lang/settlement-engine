@@ -196,12 +196,13 @@ describe('REGEN — a stored id carries nobody, and follows an authored keeper a
       // this file's mint -1's npc_power_gentry moves to npc_mills_2_5, the first move of -0..-8.
       // RE-SEATED `-1`/npcs[5] to `-2`/npcs[21] on 2026-12-23 (RUN 25; 3d53e4737e, other houses stand and the roster is dealt anew): under this file's
       // mint nobody beside the leader moves in -0 or -1; -2's veiled person at 21 is the first of -0..-60 who takes over another's id.
+      // RE-KEYED 2026-12-25: npcs[21] -> npcs[20], the same seed and the same veiled person by identity; the powers' ranks moved in the join, so the roster stands in another order.
       null, { seed: 'pins-store-regen-2', customContent: {} },
     )));
     // The survival ground is the ENTITY policy (a user-authored character), not the lock.
-    expect(town.npcs[21].id, 'premise: the veiled person, by identity').toBe('npc_veiled_4060b95b35e7281b');
-    town.npcs[21]._authored = true;
-    const target = town.npcs[21];
+    expect(town.npcs[20].id, 'premise: the veiled person, by identity').toBe('npc_veiled_4060b95b35e7281b');
+    town.npcs[20]._authored = true;
+    const target = town.npcs[20];
     store.setState({ settlement: town, config: town.config, locks: { npcs: [String(target.id)] } });
 
     await store.getState().regenSection('npcs');

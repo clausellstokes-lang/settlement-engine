@@ -1,5 +1,7 @@
 # Settlement editor / train EM-T11 — EM-B3f: the veil reaches the PARKED SNAPSHOT — a paused campaign's pre-interval undo cursor carries a whole settlement per member, and the account export carries it out unstripped
 
+> HISTORICAL (a landed packet, a record of its day): its file and line addresses are of the tree it was built on.
+
 - **Status:** `LANDED`
   - Compiled 2026-09-21 by an Opus COMPILE lane (lane COMPILE-EM-B3f) at the read tip `429141e2d1c21cb5ee9dd5005ed1a77bbc9b3cd8`, on the chair's ruling of judgment 97, and on the INTAKE RULE: TOOL-30's census found the shape and it is slotted the turn it arrived.
   - ⭐ **THIS PACKET IS THE NARROWED SURVIVOR OF A REFUTED BRIEF.** The launch brief said the parked snapshot is stripped *"on the way IN and on the way OUT."* This lane's first measurement, run before a line of packet text, proved **THERE IS NO WAY IN** (§1). The chair accepted the refutation (judgment 97) and re-scoped the packet to the way OUT. **EXPORT ONLY, ONE FILE.**

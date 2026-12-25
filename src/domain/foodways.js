@@ -333,6 +333,7 @@ function tilledOneFrame(line, handed) {
     if (!line.startsWith(head)) continue;
     const source = /** @type {FoodSource[]} */ (Object.keys(SOURCE_PHRASES)).find((src) => SOURCE_PHRASES[src].some((p) => line.startsWith(`${head}${p}${tail}`)));
     if (!source || source === 'grain' || source === 'mill') return line;
+    if (sellsOwnGrain(s)) return line; // it has grain over to sell, so its holdings grow for more than their own table (`farmedOneFrame`)
     if (!liveInstitutions(s).some((inst) => TILLING_HOUSE.test(nativeSemanticName(/** @type {object} */ (inst)).toLowerCase()))) return line;
     const phrase = /** @type {string} */ (SOURCE_PHRASES[source].find((p) => line.startsWith(`${head}${p}${tail}`)));
     const rest = line.slice(`${head}${phrase}${tail}`.length);
@@ -354,7 +355,8 @@ const FARMING_HOUSE = /farmland|grain field|managed farmland/;
  * siege (the outlying fields are the siege's, its own food note) and not where a famine failed the grain or the mill. A
  * line the roster's holdings already answer (`FRAMES.oneTilled`) is left. The two- and three-source frames make the same
  * claim of the whole table: where they name no grain or mill, the fields' clause goes before them (`FARMED_CLAUSE`; 2 of
- * the sixty read towns). A record handed without its roster is read as before. Pure.
+ * the sixty read towns). A record handed without its roster is read as before. A place that sells a surplus of its own grain
+ * (`sellsOwnGrain`, at the end) has fields too, whatever its roster names. Pure.
  * @param {string} line @param {unknown} handed the record handed @returns {string}
  */
 function farmedOneFrame(line, handed) {
@@ -367,7 +369,7 @@ function farmedOneFrame(line, handed) {
     if (!line.startsWith(head)) continue;
     const source = /** @type {FoodSource[]} */ (Object.keys(SOURCE_PHRASES)).find((src) => SOURCE_PHRASES[src].some((p) => line.startsWith(`${head}${p}${tail}`)));
     if (!source || source === 'grain' || source === 'mill') return line;
-    if (!liveInstitutions(s).some((inst) => FARMING_HOUSE.test(nativeSemanticName(/** @type {object} */ (inst)).toLowerCase()))) return line;
+    if (!sellsOwnGrain(s) && !liveInstitutions(s).some((inst) => FARMING_HOUSE.test(nativeSemanticName(/** @type {object} */ (inst)).toLowerCase()))) return line;
     const phrase = /** @type {string} */ (SOURCE_PHRASES[source].find((p) => line.startsWith(`${head}${p}${tail}`)));
     const rest = line.slice(`${head}${phrase}${tail}`.length);
     return `${FRAMES.oneFarmed[i].replace('{A}', phrase)}${rest}`;
@@ -375,7 +377,7 @@ function farmedOneFrame(line, handed) {
   // the two- and three-source frames ("{A} and {B} anchor the table", "The table is {A}, with {B} beside it"): the same
   // claim of the whole table, named without the fields' grain; the line keeps its words after the fields' clause.
   if (!/ anchor the table\b|^People here live on |^The table is /.test(line) || sourcesNamedIn(line).some((src) => stoppedBy('grain').includes(src))) return line;
-  if (!liveInstitutions(s).some((inst) => FARMING_HOUSE.test(nativeSemanticName(/** @type {object} */ (inst)).toLowerCase()))) return line;
+  if (!sellsOwnGrain(s) && !liveInstitutions(s).some((inst) => FARMING_HOUSE.test(nativeSemanticName(/** @type {object} */ (inst)).toLowerCase()))) return line;
   return `${FARMED_CLAUSE}${line.charAt(0).toLowerCase()}${line.slice(1)}`;
 }
 
@@ -423,3 +425,15 @@ function fishedOut(chains) {
 }
 
 export default composeFoodwaysLine;
+
+/** The grain goods of the food a place sells over its own table (`foodSurplus.js :: FOOD_SURPLUS_GOODS`; that file rides another chunk than this one). */
+const OWN_GRAIN_SOLD = new Set(['grain surplus', 'agricultural surplus', 'bulk food exports']);
+
+/**
+ * Whether the settlement sells grain of its own: a surplus of it stands on its exports, though its food record may name no field.
+ * @param {unknown} settlement @returns {boolean}
+ */
+export function sellsOwnGrain(settlement) {
+  const exports = /** @type {{ economicState?: { primaryExports?: unknown } | null } | null | undefined} */ (settlement)?.economicState?.primaryExports;
+  return Array.isArray(exports) && exports.some((x) => !/\(transit\)/.test(String(x)) && OWN_GRAIN_SOLD.has(String(x).replace(/ \([^)]*\)$/, '').toLowerCase()));
+}

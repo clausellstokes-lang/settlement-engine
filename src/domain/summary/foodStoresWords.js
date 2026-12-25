@@ -27,12 +27,13 @@ export function foodStoresWords(record, crisis = null) {
   const span = storesSpanWords(months);
   // RUNG2-F13: under an active famine a granary still holding six months or more is HELD — the
   // record says so (foodRecord.storesHeld), and so does the line.
-  if (record.hasGranary === true && record.storesHeld === true) return `Stores: a granary of ${span} that ${HELD_STORES_WORDS}.`;
+  if (record.hasGranary === true && record.storesHeld === true) return `Stores: ${span} of grain that ${HELD_STORES_WORDS}.`;
   if (record.hasGranary === true) {
     const eating = !crisis ? null
       : (record.band === 'famine' || crisis.has?.('famine') === true) ? 'famine'
         : (crisis.has?.('under_siege') === true && Number(record.gapPct) > 0) ? 'siege' : null;
-    return eating ? `Stores: a granary, ${span} of grain, and the ${eating} is eating into them.` : `Stores: a granary, ${span} of grain.`;
+    // how many granaries hold it is the roster's to say: a town has one, a city several (slip 180 of 2026-12-25)
+    return eating ? `Stores: ${span} of grain, and the ${eating} is eating into them.` : `Stores: ${span} of grain.`;
   }
   return months < 1 ? `No granary; ${span} in the larder.` : `No granary; ${span} in household stores.`;
 }

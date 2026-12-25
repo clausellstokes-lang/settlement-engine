@@ -37,6 +37,7 @@ import { CRIMINAL_INCOME_LABELS } from '../../src/domain/worldPulse/treasury.js'
 import { rowStoppedBy, stoppedRowMark, SUPPLIED_LINE } from '../../src/domain/display/crisisStoppedRow.js';
 import { descPrintedBritish } from '../../src/domain/display/institutionDescBritish.js';
 import { serviceLinePrinted } from '../../src/domain/display/serviceLinePrinted.js';
+import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { olderSettlement } from '../helpers/olderSettlement.js'; // what these pages say of a lack is read from the facts
@@ -118,7 +119,7 @@ const SHORT_MARKED = [
 ];
 /** S5 keep pairs: (seed, tab, a description that prints with no "Short of" before it): the input reaches the house. */
 const SHORT_KEEP = [
-  ['r2r-town-15', 'services', 'Plain, cheap plates, jugs, and storage crocks.'], // a potter clay reaches
+  ['r2r-town-15', 'services', 'Plain plates, jugs, and storage crocks.'], // a potter clay reaches
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-15; it sells no brick now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
   // RE-KEYED 2026-12-25: r2r-town-11 -> town-18; no brick is sold there now; the joined lanes of 2026-12-24 and 25 (goods, trade and the people of a conflict) dealt the births anew; the lowest of the family that shows it
   ['r2r-town-18', 'services', 'Kiln-fired clay bricks for construction.'],
@@ -243,7 +244,8 @@ describe('TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on
     for (const [seed, tab, stored, mark] of MARKED) {
       // SPELLING 3 (B), the chair's ruling of 01:49 UTC on 2026-12-20: a house's description prints through the one spelling's
       // print step at the one reader; the table keeps the stored line, letter for letter
-      const desc = tab === 'institutions' ? descPrintedBritish(stored) : stored;
+      // 2026-12-25 (the slips about the place): and a service's line says no "parish" where the town's own house of worship is no church
+      const desc = tab === 'institutions' ? descPrintedBritish(stored) : churchLineShown(stored, town(seed));
       const text = await tabText(seed, tab);
       if (!text.includes(desc)) { failures.push(`${seed} ${tab}: the row does not print (${desc})`); continue; }
       if (!text.includes(`${mark} ${desc}`)) failures.push(`${seed} ${tab}: "${desc}" prints without "${mark}"`);
@@ -383,7 +385,8 @@ describe('TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on
     const failures = [];
     for (const [seed, tab, prints, not] of BATCH2) {
       const text = await tabText(seed, tab);
-      if (!text.includes(prints)) failures.push(`${seed} ${tab}: does not print "${prints}"`);
+      // 2026-12-25: a service's line in the words of the town's own house of worship
+      if (!text.includes(tab === 'services' ? churchLineShown(prints, town(seed)) : prints)) failures.push(`${seed} ${tab}: does not print "${prints}"`);
       if (not && text.includes(not)) failures.push(`${seed} ${tab}: still prints "${not}"`);
     }
     expect(failures).toEqual([]);

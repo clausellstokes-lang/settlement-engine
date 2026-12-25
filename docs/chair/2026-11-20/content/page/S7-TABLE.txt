@@ -73,7 +73,7 @@ trade_collapse/base/0 · "Displaced traders" · none · - · - · -
 trade_collapse/base/1 · "Workers left without wages" · none · - · - · -
 trade_collapse/base/2 · "Rivals who profited from the diversion" · none · - · - · -
 trade_collapse/unanchored/0 · "Traders who fear the buyers are going elsewhere" · none · - · - · -
-trade_collapse/unanchored/1 · "Workers afraid for their wages" · none · - · - · -
+trade_collapse/unanchored/1 · "Families who live by what is sold here" · none · - · - · -
 trade_collapse/unanchored/2 · "Rivals who would gain if the trade moved" · none · - · - · -
 trade_collapse/besieged/0 · "Traders who fear the buyers will not come back" · none · - · - · -
 trade_collapse/besieged/1 · "Workers without wages" · none · - · - · -

@@ -224,7 +224,7 @@ export const TENSION_SIDE_MEANINGS = Object.freeze({
   'Workers left without wages': plain(at('trade_collapse/base/1'), 'none'),
   'Rivals who profited from the diversion': plain(at('trade_collapse/base/2'), 'none'),
   'Traders who fear the buyers are going elsewhere': plain(at('trade_collapse/unanchored/0'), 'none'),
-  'Workers afraid for their wages': plain(at('trade_collapse/unanchored/1'), 'none'),
+  'Families who live by what is sold here': plain(at('trade_collapse/unanchored/1'), 'none'),
   'Rivals who would gain if the trade moved': plain(at('trade_collapse/unanchored/2'), 'none'),
   'Traders who fear the buyers will not come back': plain(at('trade_collapse/besieged/0'), 'none'),
   'Workers without wages': plain(at('trade_collapse/besieged/1'), 'none'),

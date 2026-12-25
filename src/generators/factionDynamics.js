@@ -607,7 +607,7 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
   const merc = findNonGov('merchant guild', 'merchant guilds', 'merchant oligarchy', 'grand guild', 'guild council');
   const craft= find('craft guild', 'artisan');
   const rel  = find('religious', 'church', 'clergy');
-  const crim = findNonGov('thiev', 'criminal', 'underworld', 'shadow');
+  const crim = findNonGov(...CRIME_WORDS);
   const noble= find('noble', 'landed gentry', 'manor');
   const _arcane=find('arcane', 'wizard', 'mage');
 
@@ -1017,6 +1017,8 @@ const LEVY_SENTENCES = Object.freeze(/** @type {const} */ ([
   'The smaller traders say the rich ones mean to pay the least, so there is no agreement yet.',
 ]));
 
+/** The words the criminals' own power is found by, in the rows' writer and in its reader below alike. */
+const CRIME_WORDS = Object.freeze(['thiev', 'criminal', 'underworld', 'shadow']);
 /**
  * Are these the criminals, by the words the writer of the rows finds them by? Their place in a pair says what the row is: second beside the hall,
  * first beside the soldiers. (By the seat, a hall whose ruler had changed since stood in the criminals' place, and they hunted it.)
@@ -1024,5 +1026,5 @@ const LEVY_SENTENCES = Object.freeze(/** @type {const} */ ([
  */
 function isCrime(row) {
   const said = [governmentMatchName(bornNameOf(String(row.faction || ''))), String(row.category || '')].map((words) => words.toLowerCase());
-  return ['thiev', 'criminal', 'underworld', 'shadow'].some((word) => said.some((words) => words.includes(word)));
+  return CRIME_WORDS.some((word) => said.some((words) => words.includes(word)));
 }

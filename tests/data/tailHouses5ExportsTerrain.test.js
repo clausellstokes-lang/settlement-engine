@@ -76,8 +76,8 @@ const RED = [
   ['r2r-town-3', 'Fish market', 'fish spent', 'where fresh catch', 'where, whenever fish can be had, fresh catch'],
   ['r2r-town-6', 'Fish market', 'fish spent', 'salted barrels by weight, each', 'by weight whenever fish can be had'],
   ['r2r-town-50', 'Fish market', 'fish spent', "The morning's catch or", "Whenever fish can be had, the morning's catch"],
-  ['r2r-town-0', 'Fish market', 'no fish in', 'where carted barrels', 'where, whenever fish can be had, carted barrels'],
-  ['r2r-town-5', 'Fish market', 'no fish in', 'come in by cart, sold', 'come in by cart whenever fish can be had'],
+  ['r2r-town-0', 'Fish market', 'no fish in', 'where carted barrels', 'where, whenever fish can be had, barrels of salt fish'], // the three no-fish lines no longer say the fish comes by cart: no import may name it (the slips list, 287)
+  ['r2r-town-5', 'Fish market', 'no fish in', 'come in by cart, sold', 'are sold by weight whenever fish can be had'],
   ['r2r-town-11', 'Fish market', 'no fish in', 'by the barrel, each', 'by the barrel whenever fish can be had'],
 ];
 

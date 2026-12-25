@@ -66,7 +66,7 @@ describe('ROUND THREE · the stores\' span in words contains the figure', () => 
 
   it('the stores sentence keeps its three forms (granary held, granary, household stores) around the span', () => {
     expect(foodStoresWords({ storageMonths: 1.5, hasGranary: false })).toBe('No granary; about a month and a half in household stores.');
-    expect(foodStoresWords({ storageMonths: 2.1, hasGranary: true })).toBe('Stores: a granary, about two months of grain.');
+    expect(foodStoresWords({ storageMonths: 2.1, hasGranary: true })).toBe('Stores: about two months of grain.');
     expect(foodStoresWords({ storageMonths: 0.1, hasGranary: false })).toBe('No granary; about three days in the larder.');
   });
 });

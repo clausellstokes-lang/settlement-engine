@@ -319,7 +319,7 @@ export function defenseHeadline(def, _identity, record = null) { // NAMES BUILD 
     // RUN 23 (2026-12-23): "no one trained to hold it" claims the chapter prints no force, so it is WITHHELD where one prints
     // (its ARMED FORCES groups beside the fortifications: a hedge wizard under Arcane Defense, hl-1204-hamlet-slavic-11).
     const af = def.armedForces;
-    const forcePrints = ['standing', 'contracted', 'charter', 'arcane'].some((k) => (af?.[k] || []).length > 0);
+    const forcePrints = FORCE_GROUPS.some((k) => (af?.[k] || []).length > 0);
     what = forcePrints ? wall : `${wall}, and no one trained to hold it`;
   }
   else if (force) {
@@ -511,6 +511,9 @@ export function npcsHeadline(npcs) {
   const count = capFirst(countWord(total));
   return seedPick(pickKeyOf(top, String(top.name || '')), NPCS_HEADLINES).say({ count, total, named }); // the person's id (point 124)
 }
+
+/** The groups of the armed forces as the chapter prints them. */
+const FORCE_GROUPS = Object.freeze(['standing', 'contracted', 'charter', 'arcane']);
 
 // ── Hooks ──────────────────────────────────────────────────────────────────
 /** The group a reader knows, by the page the chapter prints the hook under (plotHooks.js :: PLOT_HOOK_SOURCE_PAGES). */

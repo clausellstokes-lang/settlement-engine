@@ -39,7 +39,7 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { getSpatialLedger, hasSpatialLedger } from '../spatial/distanceRead.js';
 import { strongestBond, bondedPeersAbove } from '../worldPulse/npcLadderState.js';
 import { npcCredibilityScoreOf, hasNpcCredibilityLedger } from '../worldPulse/npcCredibility.js';
-import { wantOnPrices } from './priceLines.js';
+import { wantOnPrices } from './wantOnPrices.js';
 import { waresBroughtBy } from '../supply/goodsTownInputs.js';
 import { houseWordsPrinted } from './printedNames.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
@@ -321,7 +321,7 @@ export function npcInteriority({
  * is rewritten; the record is untouched. A town born after D-2 holds no such pair, so the reader hands every card back
  * as it is (the same object). Every print site of a person's goal reads the person through this one function.
  * A CHANGE OF THE SETTLEMENT KEEPS ITS PEOPLE as they are stored, so a want to buy a good "while the price is still fair" is
- * said over here on the prices of the day, as the forge says it at a birth (priceLines.js :: wantOnPrices).
+ * said over here on the prices of the day, as the forge says it at a birth (wantOnPrices.js).
  * @template T
  * @param {unknown} settlement @param {T} npc
  * @returns {T} the card itself, or a copy whose crossed goal halves read '', or whose want is said on the prices

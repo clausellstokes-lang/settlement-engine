@@ -19,11 +19,11 @@ const namesFaith = (name) => inferFactionCategory(String(name || '')) === 'relig
 
 /**
  * The conflict's line as the final powers bear it.
- * @param {string} line @param {{ governingName?: unknown, factions?: any[] }} power the record's power structure @returns {string}
+ * @param {string} line @param {{ factions?: any[] }} power the record's power structure @returns {string}
  */
 export function conflictAtFinalPowers(line, power) {
   if (!HERESY_LINE.test(line)) return line;
-  const holds = namesFaith(power.governingName) || (Array.isArray(power.factions) ? power.factions : [])
+  const holds = (Array.isArray(power.factions) ? power.factions : [])
     .some((f) => (f?.category === 'religious' || namesFaith(f?.faction)) && (f?.isGoverning === true || Number(f?.power) >= WEIGHT));
   return holds ? line : DEVOUT_LINE;
 }

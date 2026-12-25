@@ -63,7 +63,8 @@ describe('a person\'s constraint', () => {
 
   test('the maker\'s line stands: a person added, a tie changed, a person removed, and the cast dealt anew over a kept person', () => {
     const save = saves.find(({ settlement: s }) => s.tier === 'town');
-    const p = save.settlement.npcs.find((q) => q.activeConstraint);
+    // RE-KEYED 2026-12-25: the first person with a limit -> the first whose tie can be changed (the mine captain answers to a hidden power now, and such a tie is no choice)
+    const p = save.settlement.npcs.find((q) => q.activeConstraint && personAttributeOptions(save.settlement, q.id, 'tie').options.length);
     const mine = 'Owes the ferrymen.';
     let town = applyTownChange(save, change(p.id, { typed: mine })).town;
     const stands = () => expect(cardOf(town.settlement, p.id).activeConstraint).toBe(mine);

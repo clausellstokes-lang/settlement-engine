@@ -160,7 +160,7 @@ export function law3(T, town) {
 
   // L3.halfway: the record's gap "cannot produce final goods" (printed: "stops half-way" / "semi-finished"), yet a
   // chain drawing on that material prints as its output a finished good of the missing house
-  const said = T.all.find((x) => /stops half-way|worked only to semi-finished goods/.test(x.text));
+  const said = T.all.find((x) => /stops half-way|no fulling mill for the cloth|worked only to semi-finished goods/.test(x.text));
   const gaps = (T.record?.resourceAnalysis?.gaps || []).filter((g) => /final goods/i.test(g.impact || ''));
   if (said) for (const g of gaps) {
     const r = String(g.chain || '').replace(/_/g, ' ').toLowerCase();
@@ -172,7 +172,7 @@ export function law3(T, town) {
     // the semi-finished line (the generic line alone does not say which material: precision draw 1, 2026-11-16)
     const res = T.tabs['Systems/Resources'] || [];
     const pi = res.findIndex((l) => new RegExp(`^Partial · ${r}\\b`, 'i').test(l));
-    const ag = T.all.find((x) => new RegExp(`Work on the ${r} here stops half-way`, 'i').test(x.text))
+    const ag = T.all.find((x) => new RegExp(`Work on the ${r} here stops half-way${r === 'wool' ? '|no fulling mill for the cloth' : ''}`, 'i').test(x.text))
       || (pi >= 0 && res.includes('Partial processing - worked only to semi-finished goods') ? { tab: 'Systems/Resources', i: pi, text: `${res[pi]} | Partial processing - worked only to semi-finished goods` } : null);
     if (!ag) continue;
     for (const ch of T.chains) {
