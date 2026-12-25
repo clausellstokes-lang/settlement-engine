@@ -111,7 +111,7 @@ export const GUARD_LAW_FRAMES = Object.freeze([
  * @returns {string}
  */
 export function guardLineUnderTheLaw(text, record) {
-  return familiesUnheld(guardLineUnderTheBand(noWatchAmongNewcomers(courtSaidByItsName(guardLineSaidNow(text), record), record), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
+  return quarrelGoesToItsJudge(familiesUnheld(guardLineUnderTheBand(noWatchAmongNewcomers(courtSaidByItsName(guardLineSaidNow(text), record), record), record), record), record); // BAR7-ORDER (low.hook-party): the party, after the band
 }
 
 /**
@@ -415,4 +415,24 @@ const BY_ROAD = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
 export function gatesAndTheWater(text, record) {
   if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text) || !comesByWater(record)) return text;
   return BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text);
+}
+
+// ── ROUND 2 (2026-12-25; docs/chair/2026-12-25/round-2/force.md, class 2) ── at the END, so no cited line above moves.
+import { quarrelJudgeOf } from './whoJudges.js';
+import { casesHeardHere } from './defenceTruths.js';
+
+/**
+ * THE NO-WATCH LINES NAME WHO SETTLES A QUARREL AS THE POWER PAGE DOES: "the heads of the oldest families" (or "of households") where the
+ * page says that the priest, the lord or an assembly judges, and "whoever is stronger" where the law has collapsed and somebody still hears
+ * quarrels. Said last, after the band and the party; a place where nobody is said to judge keeps its line.
+ * @param {string} text @param {unknown} record @returns {string}
+ */
+function quarrelGoesToItsJudge(text, record) {
+  if (!/[Qq]uarrel|last word/.test(text) || casesHeardHere(/** @type {any} */ (record))) return text;
+  const j = quarrelJudgeOf(record);
+  if (!j) return text;
+  return text
+    .replace(/A quarrel no longer goes to the heads of (?:the oldest families|households); it is settled by whoever is stronger\./, `A quarrel can still go to ${j.who}, but few heed the answer.`)
+    .replace(/A quarrel goes to the heads of (?:the oldest families|households)\b/, `A quarrel goes to ${j.who}`)
+    .replace(/\b(?:the oldest families|the heads of households) (no longer )?have the last word\b/, (_, /** @type {string | undefined} */ no) => `${j.who} ${no ? 'no longer ' : ''}${j.many ? 'have' : 'has'} the last word`);
 }

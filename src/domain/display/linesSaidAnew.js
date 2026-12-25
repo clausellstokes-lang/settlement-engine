@@ -54,6 +54,8 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   // an ailing ruler who names an heir, where the ruler is well and is chosen (81); a captain who sells, where the captain does not (104)
   ['The ailing ruler wants a final errand completed before naming a successor', 'Someone who hopes to lead next wants an errand done quietly before people choose'],
   ['A guard captain is on the payroll of the criminal network', 'One of the watch is on the payroll of the criminal network'],
+  // ROUND 2, force (2): "a quarrel goes to whoever can hit harder", beside those who settle quarrels
+  ['The law here is slow and easily outbid. A quarrel goes to whoever can hit harder or pay more for protection.', 'The law here is slow and easily outbid. Whoever pays for protection gets a quicker answer.'],
 ]));
 
 /** The old words that hold a name, and the new. @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -68,9 +70,11 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   // an event that decided who rules, where the rule rests on another ground (146); no single master, where one rules (79)
   [/ decided who holds power here, and every household/, ' changed who has a say here, and every household'],
   [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
+  // ROUND 2, force (2): "the only authority here", beside a government and those who settle quarrels
+  [/\bSomeone is looking for a legitimate authority to settle a dispute\. The only "authority" here is ([^.]+)\./, 'Someone wants a dispute settled, and does not trust $1 to do it fairly.'],
 ]));
 
-const HINT = /nothing threatens|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady/;
+const HINT = /slow and easily outbid|legitimate authority to settle|nothing threatens|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady/;
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
 export function lineSaidAnew(line) {

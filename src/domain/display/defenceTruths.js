@@ -21,6 +21,7 @@ import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
 import { titleShownIn } from './churchLinesElsewhere.js';
+import { quarrelJudgeOf } from './whoJudges.js';
 
 /** @typedef {any} Rec a settlement as a page is handed it */
 
@@ -75,6 +76,18 @@ const DENIES_A_COURT = Object.freeze([
   Object.freeze(/** @type {const} */ ([' There is no court or prison, and most offenders get away with it.', ' There is no prison, and most offenders get away with it.'])),
   Object.freeze(/** @type {const} */ ([' There is no court, and most offenders get away with it.', ' Few offenders come before {who}, and most get away with it.'])),
 ]);
+/**
+ * ROUND 2, force (2): the stored sentences that say nobody settles a quarrel, and what each says where the government, a house or a card
+ * says who does (`whoJudges.js`); a third form where a gaol stands without a court.
+ * @type {ReadonlyArray<readonly [string, string, string?]>}
+ */
+const NOBODY_JUDGES = Object.freeze([
+  Object.freeze(/** @type {const} */ ([' With no court, quarrels are settled with fists and knives.', ' Quarrels go to {who}, but no court or gaol stands behind the judgement.', ' Quarrels go to {who}, but no court stands behind the judgement.'])),
+  Object.freeze(/** @type {const} */ ([' Without a court, there is nowhere to settle a dispute peacefully.', ' A dispute can go to {who}, but no court stands behind the answer.'])),
+  Object.freeze(/** @type {const} */ ([' Whoever is stronger wins a dispute, and people keep only what they can defend.', ' Not everyone waits for a judgement, and people keep only what they can defend.'])),
+  Object.freeze(/** @type {const} */ (['When a quarrel turns violent, the neighbours or whoever is strongest nearby step in.', 'When a quarrel turns violent, the neighbours step in, and {who} {settle} it.'])),
+  Object.freeze(/** @type {const} */ (['There is no watch and nobody in charge of order; people look after themselves and their own.', 'There is no watch. Quarrels go to {who}; for the rest, people look after themselves and their own.'])),
+]);
 /** The older words that hint at a court which is only unreliable, where none stands at all (ROUND 1, 1). @type {ReadonlyArray<readonly [string, string, string]>} */
 const NO_RELIABLE_COURT = Object.freeze([
   Object.freeze(/** @type {const} */ ([' There is no reliable court to fear, so it hardly troubles to hide.', ' There is no court to fear, so it hardly troubles to hide.', ' There is no court to fear, so it hardly troubles to hide.'])),
@@ -88,12 +101,16 @@ const NO_RELIABLE_COURT = Object.freeze([
  * @template T @param {T} text @param {Rec} r @returns {T}
  */
 export function courtSaidByItsName(text, r) {
-  if (typeof text !== 'string' || !/\bcourt\b/.test(text)) return text;
+  if (typeof text !== 'string' || !/\bcourt\b|\bquarrel|\bdispute|in charge of order/.test(text)) return text;
   /** @type {string} */ let out = text;
   for (const [was, neither, gaolOnly] of NO_RELIABLE_COURT) if (out.includes(was)) out = out.replace(was, defenceOf(r).prison ? gaolOnly : neither);
   if (DENIES_A_COURT.some(([was]) => out.includes(was))) {
     const j = judgesByNameOf(r);
     if (j) for (const [was, is] of DENIES_A_COURT) out = out.replace(was, is.replace('{Who}', j.who.charAt(0).toUpperCase() + j.who.slice(1)).replace('{who}', j.who).replace('{hear}', j.many ? 'hear' : 'hears'));
+  }
+  if (NOBODY_JUDGES.some(([was]) => out.includes(was)) && !casesHeardHere(r)) { // ROUND 2 (2): the priest, the elders, the lord or an assembly settles quarrels with no court
+    const j = quarrelJudgeOf(r);
+    if (j) for (const [was, is, beside] of NOBODY_JUDGES) out = out.replace(was, (beside && defenceOf(r).prison ? beside : is).replaceAll('{who}', j.who).replaceAll('{settle}', j.many ? 'settle' : 'settles'));
   }
   return /** @type {T} */ (/** @type {unknown} */ (courtOfLaw(out, r)));
 }
