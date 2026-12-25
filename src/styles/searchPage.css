@@ -1,7 +1,7 @@
 /* searchPage.css: the page "Search" on the wide paper, in the site grammar's devices. The field is the Compendium's own
-   (compendiumPage.css). A result is one link over its whole row: its name and where it stands at the left, its line at the right,
-   so the wide paper is filled side to side; on a phone the three stand one under the other with room for a finger. Before a word is
-   typed the pages stand in the same one column. Imported by components/search/SearchPage.jsx alone. */
+   (compendiumPage.css). One column at every width (the chair's order, 2026-12-25): a result is one link over
+   its whole row, its name, where it stands and its line one under the other, and the line runs to the paper's end. Before a word is
+   typed the pages stand in the same column. Imported by components/search/SearchPage.jsx alone. */
 .sg .sp .sg-head { margin-bottom: var(--space-5); }
 .sg .sp-group { margin: 0 0 var(--space-7); }
 .sg .sp-group > h2 { margin-bottom: var(--space-2); }
@@ -9,8 +9,8 @@
 .sg .sp-roll > li { border-bottom: 1px solid var(--oc-ink-hairline); }
 
 .sg button.sp-place { width: 100%; border: 0; background: none; font: inherit; line-height: inherit; text-align: left; justify-content: start; }
-.sg button.sp-place, .sg a.sp-place:not(.sg-btn), .sg a.sp-place:not(.sg-btn):visited { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-  column-gap: var(--space-6); align-items: baseline; min-height: 44px; padding: var(--space-3) 0; color: var(--oc-ink-body); text-decoration: none; }
+.sg button.sp-place, .sg a.sp-place:not(.sg-btn), .sg a.sp-place:not(.sg-btn):visited { display: grid; grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-1); min-height: 44px; padding: var(--space-3) 0; color: var(--oc-ink-body); text-decoration: none; }
 .sg .sp-head { display: block; }
 .sg .sp-name { font-size: 1em; font-weight: 700; color: var(--oc-ink-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 .sg .sp-place:hover .sp-name { color: var(--oc-ink-deepest); text-decoration-thickness: 2px; }
@@ -22,10 +22,6 @@
 .sg .sp-none { margin: 0 0 var(--space-5); font-size: 1em; overflow-wrap: anywhere; }
 .sg .sp-gallery { margin: 0; }
 .sg a.sp-more { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
-
-@media (max-width: 760px) {
-  .sg button.sp-place, .sg a.sp-place:not(.sg-btn), .sg a.sp-place:not(.sg-btn):visited { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-1); }
-}
 
 /* the quiet word over what only belongs to the words typed */
 .sg .sp-related { margin: var(--space-4) 0 var(--space-2); }
