@@ -23,6 +23,7 @@ import { compendiumGlobalSearchIndex } from '../../components/compendium/institu
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { accountLines, pageLines } from '../../copy/searchPage.js';
 import { SECTION_LABELS, cap } from '../../domain/compendium/sectionLists.js';
+import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { SAMPLE_SETTLEMENTS as SAMPLES } from '../../data/sampleSettlements.js'; // the list of the samples: this one line changes with it
 import { LED, RELATED_SHOWN, askSearchList, isListAsked, makeSearchList } from '../../domain/search/searchList.js';
 import { COMPENDIUM_SECTIONS } from '../compendiumSections.js';
@@ -144,6 +145,7 @@ const compendiumPlace = (e) => place({
 /** A reader's settlements, by name alone. @param {ReadonlyArray<any>} saves @returns {SitePlace[]} */
 export function settlementPlaces(saves) {
   return (saves || []).flatMap((save) => {
+    if (isPhantomSave(save)) return []; // one off the stage is on no list of the reader's
     const id = save?.id || save?.settlement?.id;
     const name = save?.name || save?.settlement?.name;
     if (!id || !name) return [];
@@ -169,7 +171,7 @@ function ledTo(href) {
 /** A place as the list search reads it. @param {string} group @returns {(p: SitePlace) => import('../../domain/search/searchList.js').ListThing} */
 const thingOf = (group) => (p) => ({
   // a settlement is found by its own name alone, by no other word and no idea
-  names: [p.name, ...(p.sample ? [p.sample.name] : [])], ...(p.sample ? { kinds: [p.sample.tier] } : {}), text: group === 'settlements' ? [] : p.lines.map((l) => (l.startsWith(HEADING) ? l.slice(HEADING.length) : l)), key: p.href, led: ledTo(p.sample ? VISITS : p.href), held: group === 'settlements', raw: { group, place: p },
+  names: [p.name, ...(p.sample ? [p.sample.name] : [])], ...(p.sample ? { kinds: [p.sample.tier] } : {}), text: group === 'settlements' ? [] : p.lines.map((l) => (l.startsWith(HEADING) ? l.slice(HEADING.length) : l)), key: p.href, led: ledTo(p.sample ? VISITS : p.href), held: group === 'settlements', own: group === 'settlements', raw: { group, place: p },
 });
 
 /**
@@ -184,7 +186,7 @@ export function makeSite({ signedIn = false, saves = [], keysShown } = {}) {
   const compendium = compendiumList();
   const list = makeSearchList([
     ...pages.map(thingOf('pages')), ...samplePlaces().map(thingOf('pages')), ...guide.map(thingOf('guide')),
-    ...compendium.map((/** @type {any} */ e) => { const p = compendiumPlace(e); return { ...compendiumThing(e), led: ledTo(p.href), raw: { group: 'compendium', place: p } }; }),
+    ...compendium.map((/** @type {any} */ e) => { const p = compendiumPlace(e); return { ...compendiumThing(e), world: true, led: ledTo(p.href), raw: { group: 'compendium', place: p } }; }),
     ...settlements.map(thingOf('settlements')), ...papers.map(thingOf('papers')),
   ]);
   return { pages, guide, papers, settlements, compendium, list };

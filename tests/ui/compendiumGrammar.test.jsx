@@ -15,6 +15,7 @@
  * Inline styles are read from the page's own elements; a shared primitive (a button, the launch
  * pill) is drawn by its own file and is skipped.
  */
+import ROWS_TODAY from '../fixtures/searchIdeas/rowsToday.json';
 import { tokenCase } from '../../src/domain/display/labelCase.js';
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 // RE-AIMED (CURES AFTER 16, item (32)): the Compendium's Operations section is hidden as the build stands
@@ -287,6 +288,15 @@ describe('the Institutions section in the sample\'s form', () => {
       const rows = [...c.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter((el) => !el.closest(RELATED) && displayed(el)).map((li) => li.id);
       stillShown(rows, ids, q, INSIDE[q]);
       if (ids.length > (INSIDE[q] || []).length) countsHold(c, RESULTS);
+    }
+  });
+
+  it('under a search, today\'s own rows (2026-12-25), written down: a newcomer that does not belong turns this red', () => {
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    for (const [q, ids] of Object.entries(ROWS_TODAY.section)) {
+      fireEvent.change(field, { target: { value: q } });
+      expect([...c.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter((el) => !el.closest(RELATED) && displayed(el)).map((li) => li.id).sort(), q).toEqual(ids);
     }
   });
 

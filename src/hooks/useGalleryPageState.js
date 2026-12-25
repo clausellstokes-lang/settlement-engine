@@ -139,7 +139,7 @@ export function useGalleryPageState(routeSlug = null) {
   // not on every keystroke. An empty search (clear / backspace-to-empty) skips
   // the delay so resetting the feed feels instant.
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- debounce: empty search resets instantly
+     
     if (search === '') { setDebouncedSearch(''); return undefined; }
     const id = setTimeout(() => setDebouncedSearch(search), 250);
     return () => clearTimeout(id);
@@ -158,7 +158,7 @@ export function useGalleryPageState(routeSlug = null) {
   // THE ONE LIST LOADER, shared by the query effect and the reader's "Try again"
   // so the two can never drift apart. Every call takes the next generation
   // token: a superseded call may still settle, but it may not write.
-  const loadList = useCallback((query) => {
+  const loadList = useCallback(function load(query, quietly = false) {
     const gen = ++queryGenRef.current;
     // ⛔ CLEAR THE ERROR ON ENTRY, or a repeat failure is SILENT. `role="alert"`
     // announces when the node is inserted or its text changes; a second identical
@@ -168,7 +168,7 @@ export function useGalleryPageState(routeSlug = null) {
     // insertion, and it is also the truth: nothing has failed yet.
     setListError(null);
     setMoreFailed(false);
-    setListLoading(true); // show the spinner immediately on a query change
+    if (!quietly) setListLoading(true); // show the spinner immediately on a query change
     // Owner/featured lists each return their whole set at once (no pagination).
     const whole = wholeListKey(query.filters);
     const oneShot = !!whole;
@@ -185,6 +185,8 @@ export function useGalleryPageState(routeSlug = null) {
         setHasMore(oneShot ? false : res.hasMore);
         setPage(0);
         setListError(null);
+        // The first search did not wait for the words that belong to the typed ones: asked again with them, while the same words stand.
+        void /** @type {{ later?: Promise<boolean> }} */ (res).later?.then((there) => { if (there && queryGenRef.current === gen) void load(query, true); });
       })
       .catch(err => {
         // The RAW backend message is a DIAGNOSTIC, never reader copy (P10/P11):
@@ -192,7 +194,7 @@ export function useGalleryPageState(routeSlug = null) {
         // The console gets the whole error; `listError` stays truthy so the list
         // can branch, and GalleryList renders the house line (gallery.loadError).
         console.error('[gallery] list fetch failed', err);
-        if (queryGenRef.current !== gen) return;
+        if (queryGenRef.current !== gen || quietly) return; // the answer that stands is true still
         setListError(err?.message || String(err));
         // ⛔ AND THE PREVIOUS QUERY'S RESULT GOES WITH IT. Those tiles and that
         // count answer a question the reader is no longer asking: left standing
@@ -309,7 +311,7 @@ export function useGalleryPageState(routeSlug = null) {
     // close the open dossier so the view matches the URL.
     dossierRequestGenRef.current += 1;
     openSlugRef.current = null;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- route-sync: close dossier to match URL
+     
     setActiveSlug(null);
     setDossier(null);
     setDossierLoading(false);

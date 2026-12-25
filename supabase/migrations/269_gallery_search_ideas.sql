@@ -12,7 +12,8 @@
 --   is a pattern. A name, a tag, a size, a terrain or a description that holds one of them answers. The typed words are matched as 261
 --   matches them, and stand first.
 --   Under the order "relevant" the match decides before the votes: a typed word in the name, in a tag, in the description; then the other
---   words. Of the settlements that are only related at most five are listed, after the rest, in every order.
+--   words. Of a longer question one word by itself answers only in a name or a tag; in a description two of the words must stand, or it is only related. Of the
+--   settlements that are only related at most five are listed, after the rest, in every order.
 --
 -- -- WHAT THIS DOES NOT DO
 --   With no typed word the function answers as 261's, row for row; with a page that sends no such words it finds what 261 finds. The other
@@ -75,7 +76,10 @@ as $$
     -- what only belongs to it; twelve together, 40 characters each, in the order they were sent. Without a typed word there are none.
     select w.n, w.only_related, w.word in ('thorp', 'hamlet', 'village', 'town', 'city', 'metropolis') as is_size,
       case when char_length(w.word) < 4 then ' ' || w.word || ' ' else ' ' || w.word end as look, -- a short word whole, a longer one from a word's beginning
-      ' ' || w.word || 's ' as look_many
+      ' ' || w.word || 's ' as look_many,
+      -- whether the word is one of those typed, and not another word for them: with two of them the question is a longer one
+      not w.only_related and strpos(' ' || regexp_replace(public._gallery_fold_case(left(search_query, 100)), '[^[:alnum:]'']+', ' ', 'g') || ' ',
+        case when char_length(w.word) < 4 then ' ' || w.word || ' ' else ' ' || w.word end) > 0 as is_typed
     from (
       select x.only_related, row_number() over (order by x.only_related, x.at) as n,
         btrim(regexp_replace(public._gallery_fold_case(left(x.said, 40)), '[^[:alnum:]'']+', ' ', 'g')) as word
@@ -134,18 +138,26 @@ as $$
           when (coalesce(r.gallery_description, '') ilike looked.words or octet_length(coalesce(r.gallery_description, '')) > char_length(coalesce(r.gallery_description, '')) and public._gallery_fold_case(coalesce(r.gallery_description, '')) like looked.words) then 1
           else 0
         end as typed_at,
-        coalesce(sum((1 - (hit.n - 1) * 0.05) * hit.held) filter (where not hit.only_related), 0) as by_words,
+        case when told.enough then told.words else 0 end as by_words,
         -- one related word in a long text is a chance: a name or a tag must hold one and the description another, or the description three
-        case when sum(hit.held) filter (where hit.only_related) >= 3 or sum(hit.held) filter (where not hit.only_related) > 0
-          then coalesce(sum((1 - (hit.n - 1) * 0.05) * hit.held) filter (where hit.only_related), 0) else 0 end as by_related
+        case when told.points >= 3 or told.words > 0 then told.related + case when told.enough then 0 else told.words end else 0 end as by_related
       from (
-        select m.only_related, m.n, case
+       select
+        coalesce(sum((1 - (hit.n - 1) * 0.05) * hit.held) filter (where not hit.only_related), 0) as words,
+        coalesce(sum((1 - (hit.n - 1) * 0.05) * hit.held) filter (where hit.only_related), 0) as related,
+        coalesce(sum(hit.held) filter (where hit.only_related), 0) as points,
+        -- one word of a longer question in a long text only belongs to it: a name or a tag must hold it, or the description a second
+        count(*) filter (where hit.is_typed) < 2 or count(*) filter (where not hit.only_related and hit.held = 2) > 0
+          or count(*) filter (where not hit.only_related and hit.held > 0) > 1 as enough
+       from (
+        select m.only_related, m.is_typed, m.n, case
           when strpos(reading.name_read, m.look) > 0 or strpos(reading.name_read, m.look_many) > 0
             or strpos(reading.tags_read, m.look) > 0 or strpos(reading.tags_read, m.look_many) > 0 then 2
           when not m.is_size and (strpos(reading.said_read, m.look) > 0 or strpos(reading.said_read, m.look_many) > 0) then 1
           else 0 end as held
         from more m
-      ) hit
+       ) hit
+      ) told
     ) as found
     where (not exclude_curated or r.is_curated = false)
       and (coalesce(search_query, '') = '' or found.typed_at > 0 or found.by_words > 0 or found.by_related > 0) -- 269

@@ -68,13 +68,22 @@ describe('269: the Gallery\'s search also finds by another word and by what belo
 
   it('the stand-in the proof asks (galleryAsDatabase.js) finds and orders as the database does', async () => {
     const shelf = (await rows('')).map((r) => ({ name: r.name, tier: r.tier, terrain: r.terrain, description: r.gallery_description, tags: r.gallery_tags, votes: r.net_votes }));
-    for (const typed of ['tavern', 'heist', 'robbery', 'seaside', 'rich city', 'gold', 'rope', 'village']) {
+    for (const typed of ['tavern', 'heist', 'robbery', 'seaside', 'rich city', 'gold', 'rope', 'village', 'gold rope', 'a bank with gold', 'guarded gold', 'ferry tavern']) {
       const more = await galleryWordsSoon(typed);
       const said = galleryAsDatabase(shelf, typed, more);
       const got = await find(typed, more);
       expect(new Set(got), typed).toEqual(new Set(said.map((x) => x.n)));
       expect(got.slice(0, 1), typed).toEqual(said.slice(0, 1).map((x) => x.n));
     }
+  });
+
+  it('of a longer question one word alone answers in a name or a tag; in a text it is only related, and two words answer', async () => {
+    expect(await find('gulls on guard', { words: ['gull', 'guard'] }), 'one word, in a text').toHaveLength(5);
+    const f = { words: ['guard', 'gold'], related: [] };
+    expect(await find('guard the gold', f), 'two words').toHaveLength(7);
+    expect((await find('old hill', { words: ['old', 'hill'] })).sort()).toEqual(['Old Bree', 'Tavern Hill']);
+    // another word for the one thing asked is no part of a longer question
+    expect(await find('a tavern', { words: ['tavern', 'alehouse'] })).toEqual(['Tavern Hill', 'Cnoc B\u00e1n', 'Old Bree', 'Quill Ford']);
   });
 
   it('an order a reader chose stays as chosen among what is found', async () => {
@@ -118,7 +127,7 @@ describe('269: the Gallery\'s search also finds by another word and by what belo
   });
 
   it('the page and the database tell alike what is only related', async () => {
-    for (const typed of ['tavern', 'heist', 'robbery', 'seaside', 'rich city']) {
+    for (const typed of ['tavern', 'heist', 'robbery', 'seaside', 'rich city', 'gold rope', 'a bank with gold', 'guarded gold']) {
       const { words, related } = await galleryWordsSoon(typed);
       const all = await rows(typed, { words, related });
       const strong = new Set((await rows(typed, { words })).map((r) => r.name));

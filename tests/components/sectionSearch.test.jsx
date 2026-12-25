@@ -2,6 +2,7 @@
 // SITE-PAGE CREATE L: the one search of Create's "Institutions, services and trade" section (the owner's word of
 // 2026-12-09 about 04:46 UTC). Its pin, tests/fixtures/sectionSearchBase.json, is the rows TODAY'S tree (934b5fc4d)
 // showed with each text typed into each panel's own box, made by tools/sectionSearchMeasure.sh (never by hand).
+import ROWS_TODAY from '../fixtures/searchIdeas/rowsToday.json';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
@@ -66,6 +67,12 @@ function countsFor(query) {
   cleanup();
   return out;
 }
+
+describe('today\'s own rows (2026-12-25), written down: a newcomer that does not belong turns this red', () => {
+  test.each(Object.keys(ROWS_TODAY.create))('%s', (text) => {
+    expect(Object.fromEntries(FOLDS.map((id) => [id, wantRows(text, id)]))).toEqual(ROWS_TODAY.create[text]);
+  });
+});
 
 describe('commit 2a: each fold\'s count comes from its panel\'s own filter', () => {
   test('for every text of the pin, each count equals the rows today\'s own box showed in the opened fold', () => {

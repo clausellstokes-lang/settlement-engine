@@ -48,7 +48,7 @@ describe('the reading', () => {
     expect(rootOf('king')).toBe('king');
   });
   test('the closest first; nothing for words it does not know', () => {
-    const got = [...ideasFor(['heist'], ['heist'])].sort((a, b) => b[1] - a[1]);
+    const got = [...ideasFor(['heist'], ['heist'])].map(([n, { worth }]) => /** @type {[string, number]} */ ([n, worth])).sort((a, b) => b[1] - a[1]);
     expect(got.length).toBeGreaterThan(3);
     expect(got[0][1]).toBeLessThan(1);
     expect(ideasFor(['zzqx'], ['zzqx']).size).toBe(0);

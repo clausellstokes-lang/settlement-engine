@@ -37,6 +37,8 @@ export function searchText(text) {
 const keptAs = ({ key, text = [] }) => `${key}:${text.join('').length}`;
 /** The lists last asked, by what they hold: a panel makes its rows anew at each key, and their words are read once. */
 const lists = new Map();
+/** The single menus, which one drawing asks for all at once: kept apart, each menu's last list alone, so that they put no other list out. */
+const menus = new Map();
 /**
  * What a text finds among some rows: each row's name to its place, the matches first in their order, then the few that are related.
  * @param {string} kind the list's own name @param {ReadonlyArray<import('../../domain/search/searchList.js').ListThing>} things each with its `key`, the row's name
@@ -45,11 +47,12 @@ const lists = new Map();
  */
 export function rowsFound(kind, things, text) {
   const of = `${kind}|${things.map(keptAs).join('|')}`;
-  let held = lists.get(of);
-  if (!held) {
-    if (lists.size > 12) lists.clear();
-    held = { list: makeSearchList(things), asked: new Map() };
-    lists.set(of, held);
+  const menu = kind.startsWith('menu ');
+  let held = menu ? menus.get(kind) : lists.get(of);
+  if (held?.of !== of) {
+    if (!menu && lists.size > 12) lists.clear();
+    held = { of, list: makeSearchList(things), asked: new Map() };
+    if (menu) menus.set(kind, held); else lists.set(of, held);
   }
   const at = `${themesVersion()}|${text}`; // asked anew once the table of themes is there
   const had = held.asked.get(at);

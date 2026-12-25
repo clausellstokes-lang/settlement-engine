@@ -6,6 +6,8 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { LED, RELATED_SHOWN, askSearchList, isListAsked, makeSearchList, relatedShown, tellingWords } from '../../../src/domain/search/searchList.js';
 import { loadThemes } from '../../../src/domain/search/searchIdeas.js';
 import { SEARCH_LIST_GROUPS } from '../../../src/domain/search/searchListWords.js';
+import { askCompendium } from '../../../src/components/compendium/compendiumSearchList.js';
+import { compendiumGlobalSearchIndex } from '../../../src/components/compendium/institutionSearchEntries.js';
 import { goodThing, institutionThing } from '../../../src/domain/search/searchThings.js';
 import { institutionalCatalog, catalogIdForName } from '../../../src/data/institutionalCatalog.js';
 import { SEARCH_HELD_ROWS, SEARCH_WORD_GROUPS } from '../../../src/domain/dossier/dossierSearchWords.js';
@@ -51,7 +53,46 @@ describe('THE ORDER', () => {
   });
 });
 
+describe('A SMALL WORD BEFORE A NAME', () => {
+  test('every name of the Compendium with "the", "a" or "my" before it is found, and first where the bare name is first', () => {
+    const terms = [...new Set(compendiumGlobalSearchIndex().map((/** @type {any} */ e) => e.term))];
+    expect(terms.length).toBeGreaterThan(550);
+    const placeOf = (/** @type {string} */ q, /** @type {string} */ name) => askCompendium(q).direct.findIndex((e) => e.term === name);
+    const wrong = terms.flatMap((name) => { const bare = placeOf(name, name); return ['the', 'a', 'my'].filter((small) => { const at = placeOf(`${small} ${name}`, name); return at < 0 || (bare === 0 && at > 0); }).map((small) => `${small} ${name}`); });
+    expect(wrong).toEqual([]);
+  }, 180_000);
+  test('a held thing too', () => {
+    const held = makeSearchList([thing('Slave market', { type: 'institution' }), thing('Market square', { type: 'institution' })]);
+    for (const q of ['slave market', 'the slave market', 'a slave market']) expect(askSearchList(held, q).direct.map((h) => h.thing.names[0]), q).toEqual(['Slave market']);
+  });
+});
+
+describe('THE SITE\u2019S OWN WORDS AND THE THING ITSELF', () => {
+  test('a word that leads to a page keeps nothing from what is called by it', () => {
+    const led = thing('Page', { led: [{ words: ['port', 'town'], at: 0 }, { words: ['quarry'], at: 0 }] });
+    expect(ask([led, thing('Port', { world: true }), thing('Quarry road', { world: true })], 'port town').direct).toContain('Port');
+    expect(ask([led, thing('Port', { world: true }), thing('Old quarry', { world: true })], 'quarry').direct).toEqual(['Old quarry', 'Page']);
+  });
+  test('the first name of a word\u2019s own row stands before names that only hold the word', () => {
+    expect(ask([thing('Supply-line war'), thing('Cold War'), thing('Wartime')], 'war').direct[0]).toBe('Wartime');
+  });
+});
+
+describe('A READER\u2019S OWN THING', () => {
+  const own = ['Millbrook', 'Stonehaven', 'Greywater'].map((n) => thing(n, { own: true, held: true }));
+  test('is found by its name with a slip, by a part of it, and written as two words', () => {
+    for (const [q, name] of [['milbrook', 'Millbrook'], ['mill', 'Millbrook'], ['the mill', 'Millbrook'], ['stonehavn', 'Stonehaven'], ['haven', 'Stonehaven'], ['grey water', 'Greywater'], ['water', 'Greywater']]) expect(ask(own, q).direct, q).toEqual([name]);
+  });
+  test('and by no table and no idea', () => {
+    for (const q of ['windmill', 'miller', 'harbour', 'river', 'heist', 'stonemason']) expect(ask(own, q), q).toEqual({ direct: [], related: [] });
+  });
+});
+
 describe('RELATED', () => {
+  test('what two words of a question lead to stands before what one alone does', () => {
+    const { related, direct } = askSearchList(houses, 'thieves robbing the bank vault');
+    expect(names([...direct, ...related]).slice(0, 3).some((n) => /bank|thieves/i.test(n))).toBe(true);
+  });
   test('an idea leads to what belongs to it: a heist to the thieves and the bank, a pilgrimage to the holy places', () => {
     const heist = names(relatedShown(askSearchList(houses, 'heist').related));
     expect(heist.some((n) => /thieves/i.test(n))).toBe(true);

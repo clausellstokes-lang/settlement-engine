@@ -18,6 +18,8 @@ import { SEARCH_SPELLING_PAIRS } from '../dossier/dossierSearchSpellings.js';
 
 /** @type {Map<string, string[]>|null} each common word (in the singular) to its rows' own words, folded once on first use */
 let ownWordsByCommon = null;
+/** @type {Map<string, string[]>|null} the same of the lists' own table */
+let listWordsByCommon = null;
 /** @type {Map<string, string>|null} each spelling to its twin, both ways, folded once on first use */
 let spellingTwins = null;
 
@@ -39,14 +41,17 @@ export function searchOwnWordsFor(q) {
   ownWordsByCommon = table;
   return ownWordsIn(table, q);
 }
+/** The first name of a word's own row in the lists' table, as the row gives it: what the word means before all else. @param {string} q an already-folded query @returns {string} */
+export function firstWordFor(q) {
+  listWordsFor(q);
+  return /** @type {Map<string, string[]>} */ (listWordsByCommon).get(tableKey(q))?.[0] || '';
+}
 /** The words for what only the site's lists hold (searchListWords.js), by the same rule; the dossier does not ask them. @param {string} q an already-folded query @returns {string[]} */
 export function listWordsFor(q) {
   const table = listWordsByCommon || tableOf(SEARCH_LIST_GROUPS);
   listWordsByCommon = table;
   return ownWordsIn(table, q);
 }
-/** @type {Map<string, string[]>|null} */
-let listWordsByCommon = null;
 /** @param {ReadonlyArray<{ common: ReadonlyArray<string>, own: ReadonlyArray<string> }>} groups @returns {Map<string, string[]>} */
 function tableOf(groups) {
   const by = new Map();

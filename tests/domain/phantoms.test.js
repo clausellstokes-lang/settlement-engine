@@ -350,6 +350,9 @@ describe('EM-F1 — the leaf imports nothing, draws nothing, and the shelf is it
       // EAGER_FIRST_PAINT_MODULES (MEASURED at bf14617ca); the built leaf is its own shared lazy chunk
       // (~0.8 KB gzip), so the fourth edge costs the first paint nothing.
       'src/components/new/publicProseCompose.js imports src/domain/edit/phantoms.js',
+      // The page that searches the site (the chair's grant, 2026-12-25): it lists a reader's own settlements by name, and one off
+      // the stage is on no list. Lazy: the page and its index are one lazy route's chunk.
+      'src/lib/siteSearch/siteIndex.js imports src/domain/edit/phantoms.js',
     ];
     expect([...importers].sort(),
       'the importer roster is EXACT in both directions. An UNLISTED importer is a bundle edge nobody'

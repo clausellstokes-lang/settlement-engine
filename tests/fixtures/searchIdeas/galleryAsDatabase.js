@@ -13,14 +13,18 @@ export function galleryAsDatabase(rows, typed, { words, related }) {
   const said = foldSearchText(typed);
   if (!said) return rows.map((r) => ({ n: r.name }));
   const all = [...words.map((w) => ({ w, only: false })), ...related.map((w) => ({ w, only: true }))].slice(0, 12);
+  const asked = words.slice(0, 12).filter((w) => holds(read(typed), w)).length;
   const found = rows.map((r) => {
     const texts = { name: read(r.name), tags: read([...(r.tags || []), r.tier, r.terrain].join(' | ')), text: read(r.description) };
     const held = all.map(({ w, only }, i) => ({ only, at: 1 - i * 0.05, held: holds(texts.name, w) || holds(texts.tags, w) ? 2 : !SIZES.has(w) && holds(texts.text, w) ? 1 : 0 }));
     const sum = (/** @type {boolean} */ only) => held.reduce((n, h) => n + (h.only === only ? h.at * h.held : 0), 0);
-    const words = sum(false);
-    const enough = words > 0 || held.reduce((n, h) => n + (h.only ? h.held : 0), 0) >= 3; // one related word in a long text is a chance, and two are still thin
+    const own = held.filter((h) => !h.only && h.held);
+    // one word of a longer question in a long text only belongs to it: a name or a tag must hold it, or the text a second
+    const told = asked < 2 || own.some((h) => h.held === 2) || own.length > 1;
+    const words = told ? sum(false) : 0;
+    const enough = own.length > 0 || held.reduce((n, h) => n + (h.only ? h.held : 0), 0) >= 3; // one related word in a long text is a chance, and two are still thin
     const has = (/** @type {string} */ t) => foldSearchText(t).includes(said);
-    return { r, at: has(r.name) ? 3 : (r.tags || []).some(has) ? 2 : has(r.description) ? 1 : 0, words, related: enough ? sum(true) : 0 };
+    return { r, at: has(r.name) ? 3 : (r.tags || []).some(has) ? 2 : has(r.description) ? 1 : 0, words, related: enough ? sum(true) + (told ? 0 : sum(false)) : 0 };
   });
   const votes = (/** @type {any} */ x) => Math.min((x.r.votes || 0) * 6, 120);
   const strong = found.filter((x) => x.at || x.words).sort((a, b) => b.at - a.at || (b.words + b.related / 2) - (a.words + a.related / 2) || votes(b) - votes(a));

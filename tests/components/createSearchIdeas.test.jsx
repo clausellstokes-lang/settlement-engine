@@ -8,7 +8,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vi
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { useStore } from '../../src/store/index.js';
 import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
-import { goodsFound, housesFound, menusFound, searchText } from '../../src/components/generate/searchWords.js';
+import { goodsFound, housesFound, menusFound, searchText, servicesFound } from '../../src/components/generate/searchWords.js';
 import { getInstitutionalCatalog } from '../../src/generators/lookups.js';
 import { instServiceMapOf } from '../../src/components/ServicesTogglePanel.jsx';
 import { goodsOfTier } from '../../src/components/TradeDynamicsPanel.jsx';
@@ -34,6 +34,14 @@ describe('the finding', () => {
     expect(best(housesFound(CATALOG, 'blacksmith').matches)[0]).toBe('Blacksmith');
     expect(best(menusFound(instServiceMapOf(CATALOG), 'haircut').matches).length + menusFound(instServiceMapOf(CATALOG), 'haircut').related.size).toBeGreaterThan(0);
     expect(best(goodsFound(goodsOfTier('all'), () => '', 'beer').matches).join()).toMatch(/ale/i);
+  });
+  test('one drawing asks every menu, and no menu puts another list out: the second drawing reads nothing anew', () => {
+    const menus = Object.entries(instServiceMapOf(CATALOG));
+    expect(menus.length).toBeGreaterThan(40);
+    const draw = () => [housesFound(CATALOG, 'smith').matches, ...menus.map(([key, m]) => servicesFound(key, m.services, 'smith'))];
+    const first = draw();
+    const second = draw();
+    expect(second.filter((places, i) => places !== first[i])).toHaveLength(0);
   });
   test('an idea leads to what belongs to it, at most five in a list', () => {
     for (const text of ['heist', 'a murder to solve', 'hard winter', 'witch hunt']) {

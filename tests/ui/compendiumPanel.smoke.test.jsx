@@ -20,6 +20,7 @@
  * Overview dashboard, whose stable artifact-rendered copy we assert on.
  */
 
+import ROWS_TODAY from '../fixtures/searchIdeas/rowsToday.json';
 import { describe, test, expect, afterEach, beforeEach, vi } from 'vitest';
 // RE-AIMED (CURES AFTER 16, item (32)): the Compendium's Operations section is hidden as the build stands
 // (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
@@ -236,7 +237,7 @@ describe('CompendiumPanel — decomposition smoke', () => {
       expect(c.querySelectorAll('[data-filter-hidden]').length, c.id).toBe(0);
     }
     expect(shown[0] && word.test(shown[0].textContent)).toBe(true);
-    expect(shown.length).toBeLessThan(282);
+    expect(shown.map((c) => c.id).sort(), 'today\'s own rows (2026-12-25)').toEqual(ROWS_TODAY.section.inn);
     const kept = new Set(shown.map((c) => c.id));
     fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: '' } });
     expect(cards().filter(isHidden)).toHaveLength(0);

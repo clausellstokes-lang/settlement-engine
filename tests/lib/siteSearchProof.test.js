@@ -4,7 +4,7 @@
  * counted as the page prints them: group after group, each as far as its "Show all".
  *
  * SET TO THE NEW TRUTH 2026-12-25 (SEARCH IDEAS): the group that holds the best answer stands first, so "pdf" is answered by the Guide before
- * the Prices; and a whole word of a name stands before another word for a thing, so "war" meets "Supply-line war" before "Wartime".
+ * the Prices.
  *
  * It asks the site as this build shows it: a signed-out reader, every switch as it ships.
  */
@@ -95,6 +95,10 @@ describe('THE PROOF LIST: everyday words lead to the right place', () => {
   test('the Account\'s import and export are gone, and the search says neither (2026-12-25)', () => {
     for (const typed of ['import data', 'export data', 'json', 'backup', 'download data']) expect(printed(typed), typed).not.toContain(`${A}data`);
     expect(JSON.stringify(SITE_SECTIONS)).not.toMatch(/Download JSON|Choose export file/);
+  });
+  test('a word of the site keeps nothing of the world from its own name', () => {
+    for (const [typed, href, at] of [['port town', '/compendium/route-port', 1], ['no road', '/compendium/route-isolated', 3], ['how do prices work', '/compendium/econ-prices', 1], ['printing', `${I}printing-house`, 1], ['war', `${C}stress-wartime`, 1]]) expect(printed(typed).slice(0, at), typed).toContain(href);
+    for (const typed of ['mining town gone broke', 'a town that remembers', 'population size', 'high magic', 'old man', 'old woman']) expect(printed(typed).slice(0, 1).filter((h) => !h.startsWith('/compendium')), typed).toEqual([]);
   });
   test('the field’s own example finds what it says', () => {
     const example = SEARCH_PAGE.temporary.split(': ')[1];

@@ -994,7 +994,7 @@ function sanitizeReport(row) {
 
 async function fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, search, filters, summaries }) {
   const typed = String(search || '').trim(); // a space still being typed is no part of a word
-  const more = await galleryWordsWith(typed);
+  const { more, later } = await galleryWordsWith(typed);
   const { data, error } = await supabase.rpc('list_gallery_dossiers', {
     page_number: page,
     page_size: pageSize,
@@ -1015,7 +1015,7 @@ async function fetchPublicGalleryViaRpc({ page, pageSize, excludeCurated, sort, 
   return {
     items,
     hasMore: total > (page + 1) * pageSize,
-    total,
+    total, ...(later ? { later } : {}), // `later`: the words that belong to the typed ones came too late for this answer
   };
 }
 

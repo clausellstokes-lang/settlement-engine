@@ -17,6 +17,7 @@ import { isListAsked, tellingWords, wordsAsked, wordsMeant } from './searchList.
 import { SEARCH_LIST_GROUPS } from './searchListWords.js';
 import { loadThemes, wordsOfIdeas } from './searchIdeas.js';
 import { searchQueryTwins } from './searchTable.js';
+import { isUnread } from './searchUnread.js';
 
 /** How many go with one search, and how long each may be: the database reads no more. */
 export const GALLERY_WORDS_MOST = 12;
@@ -32,12 +33,100 @@ const plain = (/** @type {string} */ w) => foldSearchText(w).replace(/[^\p{L}\p{
 const fits = (/** @type {string} */ w) => w.length > 2 && w.length <= GALLERY_WORD_LENGTH && w.split(' ').length <= 2 && !EVERYWHERE.has(w);
 const HELD = new RegExp(`slave|traffick|${SEARCH_HELD_ROWS.houseNames.map((n) => n.toLowerCase()).join('|')}`);
 
+/**
+ * THE PLAIN WORDS PEOPLE WRITE, for what is asked of most: other people’s texts hold these, and seldom the site’s own full names. What is typed, by its
+ * singular, then the words; they go before what the two tables give.
+ * @type {ReadonlyArray<readonly [string, string]>}
+ */
+const PLAIN = Object.freeze(/** @type {[string, string][]} */ ([
+  ['monastery monk', 'monastery monk abbey priory cloister'],
+  ['crossroads crossroad', 'crossroads junction waystation caravan'],
+  ['faction power', 'faction rival guild council feud'],
+  ['castle fortress fort stronghold citadel', 'castle fortress keep fort garrison'],
+  ['wall walled gatehouse', 'wall walled gate rampart fortified'],
+  ['graveyard cemetery tomb grave crypt necropolis catacomb', 'graveyard cemetery grave tomb crypt burial'],
+  ['sewer drain', 'sewer drain tunnel cistern'],
+  ['cliff cliffside clifftop', 'cliff clifftop sea coast'],
+  ['toll tariff', 'toll customs tax tariff'],
+  ['tax taxation levy', 'tax levy toll collector'],
+  ['apothecary herbalist herb remedy', 'apothecary herb healer remedy'],
+  ['spice pepper saffron', 'spice saffron pepper silk bazaar'],
+  ['witch coven hag', 'witch hag coven curse hedge'],
+  ['wizard mage sorcerer archmage magician', 'wizard mage tower arcane spell'],
+  ['rebellion revolt uprising insurgency revolution', 'rebellion rebel uprising revolt unrest'],
+  ['desert dune sand', 'desert sand dune oasis caravan'],
+  ['swamp marsh bog fen wetland', 'swamp marsh bog fen mire'],
+  ['fishing fisherman fisher', 'fishing fisher boat nets harbour'],
+  ['mine mining miner pit colliery', 'mine miner ore pit shaft'],
+  ['festival fair feast carnival celebration', 'festival feast fair carnival celebration'],
+  ['ruin ruined', 'ruin ruined crumbling ancient abandoned'],
+  ['plague disease sickness epidemic fever', 'plague sick fever quarantine disease'],
+  ['famine hunger starvation starving', 'famine hunger starving drought blight'],
+  ['smuggler smuggling contraband', 'smuggler contraband cove hidden'],
+  ['pirate corsair buccaneer', 'pirate raider ship cove'],
+  ['bandit outlaw brigand highwayman robber', 'bandit outlaw robber raid'],
+  ['library book archive scholar', 'library book scholar archive tome'],
+  ['university college academy school', 'university college scholar student academy'],
+  ['arena gladiator', 'arena gladiator pit champion'],
+  ['tavern pub alehouse bar', 'tavern inn alehouse ale'],
+  ['inn lodging hotel', 'inn tavern lodging traveller coach'],
+  ['bridge ford crossing', 'bridge crossing toll river ford'],
+  ['river riverside stream', 'river ferry ford mill riverside'],
+  ['forest woodland wood jungle', 'forest wood woodland tree grove'],
+  ['mountain peak alpine highland', 'mountain peak pass alpine'],
+  ['port harbour harbor dock quay seaport', 'port harbour dock quay ship'],
+  ['island isle', 'island isle sea coast'],
+  ['refugee exile migrant', 'refugee fled camp displaced exile'],
+  ['cult sect cultist', 'cult cultist ritual sect secret'],
+  ['ghost haunted spirit haunting', 'ghost haunted spirit restless'],
+  ['dragon wyrm', 'dragon wyrm hoard scales'],
+  ['market bazaar marketplace', 'market trade bazaar stall merchant'],
+  ['noble lord nobility aristocrat', 'noble lord house manor'],
+  ['king queen crown royal monarch', 'king queen crown throne royal'],
+  ['orphan orphanage foundling', 'orphan orphanage foundling child'],
+  ['soldier army troop garrison military', 'soldier garrison barracks fort'],
+  ['thief burglar pickpocket theft robbery', 'thief thieves guild pickpocket theft'],
+  ['baker bakery bread', 'baker bread mill oven flour'],
+  ['farm farming farmer', 'farm farming field harvest crop'],
+  ['merchant trader', 'merchant trade wealthy guild trader'],
+  ['temple church shrine cathedral chapel', 'temple shrine priest holy sacred'],
+  ['pilgrim pilgrimage', 'pilgrim shrine holy pilgrimage relic'],
+  ['prison jail gaol dungeon', 'prison jail gaol prisoner'],
+  ['execution gallows hangman', 'execution gallows hanging gibbet'],
+  ['siege besieged', 'siege besieged wall starving'],
+  ['war battle', 'war army battle front soldier'],
+  ['border frontier outpost', 'border frontier fort watch'],
+  ['undead zombie necromancer necromancy', 'undead dead zombie necromancer'],
+  ['vampire', 'vampire blood night coffin'],
+  ['werewolf wolf', 'werewolf wolf moon beast'],
+  ['monster beast creature', 'monster beast creature attack'],
+  ['druid shaman', 'druid grove oak circle sacred'],
+  ['magic arcane magical enchanted', 'magic arcane spell wizard'],
+  ['poor poverty beggar slum', 'poor slum beggar hungry'],
+  ['rich wealthy wealth', 'rich wealthy gold merchant'],
+  ['corrupt corruption bribe bribery', 'corrupt bribe corruption council'],
+  ['murder murderer killing killer', 'murder killer body blood'],
+  ['secret', 'secret hidden whisper'],
+  ['curse cursed hex', 'curse cursed doomed hex'],
+  ['snow winter frozen ice', 'snow winter frozen ice cold'],
+  ['lighthouse beacon', 'lighthouse beacon lamp coast ship'],
+  ['elf elven elves', 'elf elven forest'],
+  ['dwarf dwarven dwarves', 'dwarf dwarven mine mountain'],
+  ['goblin orc', 'goblin raid cave orc'],
+  ['gambling casino dice', 'gambling dice casino bet'],
+  ['theatre theater stage opera', 'theatre stage play actor'],
+  ['bard music minstrel song', 'bard music song minstrel'],
+  ['smith blacksmith forge', 'smith forge blacksmith hammer'],
+  ['spy intrigue espionage', 'spy secret informant intrigue'],
+]));
+
 /** The rows of the two tables a word stands in, by what is typed. @type {Map<string, ReadonlyArray<string>[]> | null} */
 let rowsBy = null;
 /** Another word for the same thing: what else is typed for it, then what the site calls it. @param {string} w @returns {string[]} */
 function sameAs(w) {
   if (!rowsBy) {
     rowsBy = new Map();
+    for (const [typed, said] of PLAIN) for (const t of typed.split(' ')) rowsBy.set(singularOf(t), [said.split(' ').filter((w) => singularOf(w) !== singularOf(t))]);
     for (const g of [...SEARCH_WORD_GROUPS, ...SEARCH_LIST_GROUPS]) {
       // single words first: other people wrote plain words, not the site's full names
       const one = (/** @type {string} */ w) => (w.includes(' ') ? w : singularOf(w));
@@ -56,7 +145,7 @@ function sameAs(w) {
  * @returns {{ words: string[], related: string[] }} both empty where nothing is asked
  */
 export function galleryWordsFor(query) {
-  if (!isListAsked(query) || HELD.test(plain(String(query)))) return { words: [], related: [] }; // a held row's name leads nowhere
+  if (!isListAsked(query) || isUnread(query) || HELD.test(plain(String(query)))) return { words: [], related: [] }; // a held row's name leads nowhere
   const written = wordsAsked(query);
   const typed = wordsMeant(written); // a slip of the finger is read as the word it meant
   const one = (/** @type {string} */ w) => singularOf(w.replace(/'s?$/, ''));
@@ -102,5 +191,9 @@ export function onlyRelated(item, search, words = []) {
   if ([item.name, item.description, ...tags].some((t) => foldSearchText(t || '').includes(typed))) return false;
   const label = read([item.name, ...tags, item.tier, item.terrain].join(' | '));
   const said = read(item.description);
-  return !words.map((w) => read(w).trim()).some((w) => holds(label, w) || (!SIZES.has(w) && holds(said, w)));
+  const asked = words.map((w) => read(w).trim());
+  if (asked.some((w) => holds(label, w))) return false;
+  // of a longer question one word alone in the text only belongs to it
+  const longer = asked.filter((w) => holds(read(search), w)).length > 1;
+  return asked.filter((w) => !SIZES.has(w) && holds(said, w)).length < (longer ? 2 : 1);
 }

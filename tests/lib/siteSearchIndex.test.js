@@ -12,6 +12,7 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
 });
 
 import { SAMPLE_SETTLEMENTS as SAMPLES } from '../../src/data/sampleSettlements.js';
+import { PHANTOM_KIND } from '../../src/domain/edit/phantoms.js';
 import { ROUTES, viewToPath } from '../../src/lib/routes.js';
 import { NOINDEX_VIEWS } from '../../src/lib/seo.js';
 import { hashOfWords, wordsInHash } from '../../src/lib/searchHash.js';
@@ -123,6 +124,17 @@ describe('the reader’s own settlements', () => {
     expect(own('bjorn')).toEqual(['/settlements/s-1']);
     expect(own("king's ref")).toEqual(['/settlements/s-2']);
     expect(own('kings refuge')).toEqual(['/settlements/s-2']);
+  });
+  test('with a slip, by the middle, and by a beginning that is a word itself; by no other word', () => {
+    const saves = ['Millbrook', 'Stonehaven', 'Greywater'].map((name, i) => ({ id: `o-${i}`, name, tier: 'town', settlement: { name } }));
+    const own = (/** @type {string} */ typed) => find(typed, { signedIn: true, saves }).filter((g) => g.id === 'settlements').flatMap((g) => [...g.hits, ...g.related].map((h) => h.place.name));
+    for (const [typed, name] of [['milbrook', 'Millbrook'], ['mill', 'Millbrook'], ['stonehavn', 'Stonehaven'], ['haven', 'Stonehaven'], ['grey water', 'Greywater']]) expect(own(typed), typed).toEqual([name]);
+    for (const typed of ['harbour', 'miller', 'town', 'river']) expect(own(typed), typed).toEqual([]);
+  });
+  test('one off the stage is on no list', () => {
+    const saves = [...SAVES, { id: 's-9', name: 'Offstage Hollow', tier: 'town', settlement: { kind: PHANTOM_KIND, name: 'Offstage Hollow' } }];
+    expect(hrefs(find('offstage hollow', { signedIn: true, saves })).filter((h) => h.includes('s-9'))).toEqual([]);
+    expect(makeSite({ signedIn: true, saves }).settlements).toHaveLength(SAVES.length);
   });
   test('two of one name are two', () => {
     const saves = [{ id: 'a', name: 'Bree', tier: 'town' }, { id: 'b', name: 'Bree', tier: 'town' }];
