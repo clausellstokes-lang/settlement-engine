@@ -63,6 +63,23 @@ export function crimeKindsShown(settlement, orderLine) {
     ?.economicState?.safetyProfile?.crimeTypes;
   return orderByName((Array.isArray(kinds) ? kinds : []).filter((k) => k && typeof k === 'object').map((k) => ({
     type: crimeKindShown(k.type),
-    said: wholeSentencesWithin(sentencesNotIn(organizedShown(churchLineShown(chanceViolenceSaidNow(k.desc), /** @type {never} */ (settlement))), orderLine), LINES_WITHIN),
+    said: wholeSentencesWithin(sentencesNotIn(organizedShown(churchLineShown(smugglersComeIn(courtSaidByItsName(chanceViolenceSaidNow(k.desc), settlement), settlement), /** @type {never} */ (settlement))), orderLine), LINES_WITHIN),
   })), (k) => k.type);
+}
+
+// ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ──
+import { courtSaidByItsName, tollTakenHere } from './defenceTruths.js';
+import { orderForceOf } from '../facts/orderForce.js';
+/**
+ * How the smugglers come in, as the place lies, and who can tell a stranger: goods that come through the port do not pass the gates (3), a
+ * toll stands on an open way in (4), and nobody keeps order where no force stands (8). The stored line stays as drawn.
+ * @template T @param {T} desc @param {unknown} settlement @returns {T}
+ */
+function smugglersComeIn(desc, settlement) {
+  if (typeof desc !== 'string') return desc;
+  /** @type {string} */ let out = desc;
+  if (/through the port\./.test(out)) out = out.replace(/ They get past the gates(?: and walls)? by bribing officials, by hidden ways in, or when the shift changes\./, ' They get past the port officials with bribes, or when the shift changes.');
+  if (/There are no gates, so goods come and go easily\./.test(out) && tollTakenHere(settlement)) out = out.replace('There are no gates, so goods come and go easily.', 'There are no gates, and they know how to slip past the toll.');
+  if (/Those who keep order have trouble telling them from residents\./.test(out) && !orderForceOf(settlement).kept) out = out.replace('Those who keep order have trouble telling them from residents.', 'It is hard to tell them from residents.');
+  return /** @type {T} */ (/** @type {unknown} */ (out));
 }
