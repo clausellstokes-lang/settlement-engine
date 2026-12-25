@@ -266,7 +266,8 @@ const OWNER = '00000000-0000-4000-8000-0000000000aa';
 const USER = { id: OWNER, aud: 'authenticated', role: 'authenticated', email: 'maker@example.test', identities: [], user_metadata: {}, app_metadata: {} };
 const session = () => { const now = Math.floor(Date.now() / 1000); return { access_token: 'mock', token_type: 'bearer', expires_in: 86400, expires_at: now + 86400, refresh_token: 'mock', user: USER }; };
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*' };
-async function serverWith(page) {
+/** `insert`: what the save waits for, answering whether it lands. @param {{ insert?: Promise<boolean> }} [how] */
+async function serverWith(page, { insert } = {}) {
   /** @type {any[]} */ const rows = [];
   await page.route('https://mock.supabase.co/**', async (route) => {
     const req = route.request();
@@ -277,6 +278,7 @@ async function serverWith(page) {
     if (url.pathname.startsWith('/auth/v1/user')) return said(USER);
     if (url.pathname === '/rest/v1/profiles') return said({ id: OWNER, tier: 'free', role: 'user', display_name: 'Maker', is_founder: false, email: USER.email, avatar_url: null, email_notifications: true, model_preference: null, external_name: 'Maker' });
     if (url.pathname === '/rest/v1/settlements' && req.method() === 'POST') {
+      if (insert && !(await insert)) return said({ code: 'P0001', message: 'refused', details: null, hint: null }, 400);
       const day = new Date().toISOString();
       rows.push({ ...req.postDataJSON(), id: '00000000-0000-4000-8000-0000000000b1', access_state: 'active', is_public: false, visibility: 'public', gallery_tags: [], dossier_edits: [], created_at: day, updated_at: day });
       return said({ id: rows[0].id }, 201);
@@ -335,3 +337,41 @@ test('save pressed signed out and the sign-in put away: the town is still not sa
   await at(page, '/compendium');
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('sf:auth_intent'))).toBeNull();
 });
+
+for (const [how, lands] of [['lands', true], ['fails', false]]) {
+  test(`a press while the save is out waits for its answer: it ${how}`, async ({ page }) => {
+    await page.setViewportSize(SIZES[0][1]);
+    /** @type {(ok: boolean) => void} */ let answer = () => {};
+    const rows = await serverWith(page, { insert: new Promise((r) => { answer = r; }) });
+    await page.addInitScript((s) => { try { localStorage.setItem('sb-mock-auth-token', JSON.stringify(s)); } catch { /* private mode */ } }, session());
+    await page.goto(`${CONFIGURED_URL}/forge`);
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await panel(page, 'overview');
+    const name = await nameOf(page);
+    await promise(page);
+    await expect(page.locator('aside.lk-dr').getByRole('button', { name: 'Saving…' })).toBeVisible();
+    const press = site(page, 'Library');
+    await press.click();
+    await expect(press, 'the press is seen to be taken').toHaveAttribute('aria-busy', 'true');
+    await expect(press).toHaveCSS('cursor', 'progress');
+    await expect(press).toHaveCSS('opacity', '0.6');
+    await page.waitForTimeout(1500);
+    await expect(question(page), 'nothing is said to be lost while the save is out').toHaveCount(0);
+    await at(page, '/forge');
+    answer(lands);
+    if (!lands) {
+      await asked(page, name);
+      await at(page, '/forge');
+      await discard(page).click();
+    }
+    await at(page, '/settlements');
+    await expect(question(page)).toHaveCount(0);
+    expect(rows).toHaveLength(lands ? 1 : 0);
+    if (!lands) return;
+    await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
+    // and back on Create it is the saved settlement, never a draft that offers its save again
+    await step(page, -1);
+    await at(page, '/forge');
+    await expect(standsOnCreate(page)).toBeVisible({ timeout: 20_000 });
+  });
+}

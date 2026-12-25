@@ -4,7 +4,7 @@
  * back to out of the browser's own memory, the page gone by a road that asked nobody, a move to the page one is on, a stale entry. The real store and
  * the real wizard, the dossier a stand-in. The roads a person takes are read in the browser (e2e/leaving-create.spec.js).
  */
-import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn(), homepageView: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
@@ -14,6 +14,8 @@ vi.mock('../../src/components/OutputContainer.jsx', () => ({ default: ({ draft }
 import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import { navigate } from '../../src/hooks/useRoute.js';
+import { outWhile } from '../../src/store/saveUnderWay.js';
+import { useCreateSave, forgetCreateSave } from '../../src/components/generate/createSave.js';
 import { INTENTS, clearPending, readPending, setPending } from '../../src/lib/authIntents.js';
 
 const INITIAL = useStore.getState();
@@ -30,7 +32,7 @@ beforeEach(() => {
   window.history.pushState(null, '', '/forge');
   useStore.setState({ ...INITIAL, settlement: TOWN, draftOrigin: 'anon' }, true);
 });
-afterEach(() => { cleanup(); useStore.setState(INITIAL, true); clearPending(); });
+afterEach(() => { cleanup(); useStore.setState(INITIAL, true); clearPending(); forgetCreateSave(); vi.useRealTimers(); });
 
 test('a town that stands is an entry of its own over the screen it was forged from', async () => {
   await create();
@@ -83,4 +85,64 @@ test('a saved settlement asks nothing', async () => {
   await create();
   act(() => navigate('gallery'));
   expect(window.location.pathname).toBe('/gallery');
+});
+
+describe('a press while a save is out (the save mostly lands, so nothing is said to be lost)', () => {
+  const QUESTION = 'Leave without saving?';
+  /** A save that is out, a press that leads away. */
+  async function pressed() {
+    await create();
+    /** @type {(ok: boolean) => void} */ let answer = () => {};
+    const out = outWhile('save', new Promise((r) => { answer = (ok) => { if (ok) useStore.setState({ activeSaveId: 'save-1' }); r(undefined); }; }));
+    const control = document.createElement('button');
+    control.addEventListener('click', () => navigate('gallery'));
+    document.body.append(control);
+    act(() => control.click());
+    expect(control.getAttribute('aria-busy'), 'the press is seen to be taken').toBe('true');
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    expect(window.location.pathname).toBe('/forge');
+    return { control, answers: (ok) => act(async () => { answer(ok); await out; await new Promise((r) => setTimeout(r, 30)); }) };
+  }
+
+  test('landed: it goes where it led, with no question, and the settlement is known when one comes back', async () => {
+    useStore.setState((s) => ({ auth: { ...s.auth, tier: 'free', user: { id: 'u-1' } } }));
+    const { control, answers } = await pressed();
+    await answers(true);
+    await waitFor(() => expect(window.location.pathname).toBe('/gallery'));
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    expect(town()?.name).toBe('Amberfold');
+    expect(useCreateSave.getState().id).toBe('save-1');
+    expect(control.hasAttribute('aria-busy')).toBe(false);
+  });
+
+  test('failed: the question stands, and "Discard" goes there', async () => {
+    const { control, answers } = await pressed();
+    await answers(false);
+    expect(screen.getByText(QUESTION)).toBeTruthy();
+    expect(control.hasAttribute('aria-busy')).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Discard' }));
+    await waitFor(() => expect(window.location.pathname).toBe('/gallery'));
+    expect(town()).toBeNull();
+  });
+
+  test('ten seconds with no answer: the question stands; landed after that, it goes and the person stays', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
+    const { answers } = await pressed();
+    act(() => { vi.advanceTimersByTime(9_000); });
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    act(() => { vi.advanceTimersByTime(1_500); });
+    expect(screen.getByText(QUESTION)).toBeTruthy();
+    await answers(true);
+    expect(screen.queryByText(QUESTION)).toBeNull();
+    expect(window.location.pathname).toBe('/forge');
+  });
+
+  test('Back meanwhile: the town is left, and the press that waited leads nowhere', async () => {
+    const { answers } = await pressed();
+    await act(async () => { window.history.back(); await new Promise((r) => setTimeout(r, 60)); });
+    expect(town()).toBeNull();
+    await answers(false);
+    expect(window.location.pathname).toBe('/forge');
+    expect(screen.queryByText(QUESTION)).toBeNull();
+  });
 });
