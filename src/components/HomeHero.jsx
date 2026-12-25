@@ -477,7 +477,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           // recap to a quiet subhead. Tier facts stay config-derived
           // (TIER_FACTS/SINGLE_DOSSIER_PRICE) so they can never drift from the cap.
           <>
-            <div style={{ maxWidth: 460, margin: '0 auto', textAlign: 'center' }}>
+            <div style={{ textAlign: 'center' }}>
               <div style={{ fontSize: FS['14'], color: BODY, marginBottom: SP.sm }}>
                 {t('hero.anonCap.spent')}
               </div>
@@ -569,7 +569,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
       {/* Not at the day's cap (w9): there the unlock sentence carries the link. */}
       {isAnon && !atCap && (
         <p style={{
-          margin: `${SP.lg}px auto 0`, maxWidth: 480,
+          margin: `${SP.lg}px 0 0`,
           fontSize: FS['14'], color: BODY, lineHeight: 1.5,
         }}>
           {noteBefore}

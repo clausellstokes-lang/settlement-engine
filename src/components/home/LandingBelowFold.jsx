@@ -84,15 +84,16 @@ import { settlementCardImage, tierStockImage } from '../../domain/display/tierSt
 const MONO = fontFamily.mono;
 // The house's secondary ink (#6B5340, src/styles/organicVars.css), for ink type on paper plates.
 const SECONDARY_INK = 'var(--oc-ink-secondary)';
-const CONTENT_MAX = 1080; // spec §4 content column
+// THE PAPERS' WORDS (the owner, 2026-12-25; styles/siteGrammar.css, THE LAW OF SPACE): a paper's content fills it, and its running text
+// and headings grow with it. `--sg-text` is written for this page in styles/siteLate.css: 17 px at 1440, 21 at 2560.
 
 // THE SCENE'S ONE SHEET (CURES LOOK 4, (h1)(a)): the text stands on the scene's sheet of paper (`.sf-home-sheet`,
 // siteLate.css), never on a plate of its own: no card, frame, fill or shadow inside a sheet.
 const SHEET = 'sf-home-sheet';
 
 // ── Shared style fragments ───────────────────────────────────────────────────
-const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['26'] : FS['34'], fontWeight: 600, lineHeight: 1.15, color: INK });
-const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.xl, lineHeight: 1.65, color: BODY };
+const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['26'] : 'calc(2 * var(--sg-text))', fontWeight: 600, lineHeight: 1.15, color: INK });
+const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: 'var(--sg-text)', lineHeight: 1.65, color: BODY };
 const panelStyle = {};
 // ORDER 7 (the chair, on the sample's second pass): each sentence of a two-sentence heading
 // starts its own line, and a sentence that wraps is balanced, so no word stands alone on a
@@ -125,7 +126,7 @@ const capsLink = {
 
 // The track minimum is capped at the column's own width: on a 390px phone the stop's
 // content box is 366px, and a bare 380px minimum pushed the page 2px sideways.
-const twoColGrid = (gap = 28) => ({ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap, alignItems: 'center' });
+const twoColGrid = (gap = 28) => ({ margin: `${SP.xl}px 0 0`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap, alignItems: 'center' });
 
 // ── The stop's label ─────────────────────────────────────────────────────────
 // The road's line and its square over every label are gone (the owner, 2026-12-25: "remove these lines and dots"); the label is
@@ -147,9 +148,9 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = f
           {pill}
         </span>
         {goldPill && (
-          // The Cartographer mark is words, no pill (CURES LOOK 4, (h1)(d)): spaced capitals, 12 px, weight 700, the secondary ink.
+          // The Cartographer mark is words, no pill (CURES LOOK 4, (h1)(d)): spaced capitals, 14 px, weight 700, the secondary ink.
           <span aria-hidden="true" data-label-words="" style={{
-            fontFamily: sans, fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.1em',
+            fontFamily: sans, fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.1em',
             textTransform: 'uppercase', color: 'var(--oc-ink-secondary)',
             padding: '4px 0', whiteSpace: 'nowrap', lineHeight: 1.4,
           }}>
@@ -242,8 +243,8 @@ const COMMONS_MIN_REAL = 3;   // below this the curated trio shows instead
 const COMMONS_ROW_H = 150 + 52 + 2;
 
 // ⛔ THE FALLBACK'S RESERVE IS THE FALLBACK'S OWN SHAPE, NOT THE ROW GRID'S, AND IT
-// IS NOT A PINNED NUMBER. FoundingWorlds is a <section> at maxWidth 960 with
-// SP.lg/SP.md padding, an h2, a lead-in paragraph and a 3-up grid whose track is
+// IS NOT A PINNED NUMBER. FoundingWorlds is a <section> as wide as its paper with
+// SP.lg padding above and below, an h2, a lead-in paragraph and a 3-up grid whose track is
 // `minmax(min(100%, 280px), 1fr)` — so under about 768px it collapses to ONE column
 // and the strip's height roughly triples. Reserving the row grid's 204px was wrong at
 // both widths (a jump on desktop, a far bigger one on a phone), and TWO pinned
@@ -297,7 +298,7 @@ const EXPECT_THIN_GALLERY = !galleryBackendConfigured;
 function FoundingWorldsReserve({ testId }) {
   return (
     <div data-testid={testId} data-reserve="curated" aria-hidden="true" style={{
-      maxWidth: 960, margin: '0 auto', width: '100%', padding: `${SP.lg}px ${SP.md}px`,
+      width: '100%', padding: `${SP.lg}px 0`,
     }}>
       <div style={{ height: SAMPLE_HEAD_H, marginBottom: SP.xs }} />
       <div style={{ height: SAMPLE_LEAD_H, marginBottom: SP.md }} />
@@ -323,7 +324,7 @@ function FoundingWorldsReserve({ testId }) {
 // src/domain/display/tierStockImage.js, which the other three now read too.
 
 // The copy line's box: the column the heading stands in, the prose's own face.
-const COPY_LINE_STYLE = { ...proseStyle, maxWidth: 640, margin: '0 auto', textAlign: 'center' };
+const COPY_LINE_STYLE = { ...proseStyle, margin: 0, textAlign: 'center' };
 
 /**
  * A row's votes in the Gallery's own words and figure (gallery/galleryUtils.js voteCountLabel: no lower than 0,
@@ -368,7 +369,7 @@ function GalleryCards({ onNavigate }) {
         // The rows' reserve holds the copy line's footprint too (unread: hidden and out of the tree's speech).
         <div data-testid="commons-awaiting-gallery" data-reserve="rows" aria-hidden="true">
           {purchasesOpen() && <p style={{ ...COPY_LINE_STYLE, visibility: 'hidden' }}>{tl('commons.body')}</p>}
-          <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, minHeight: COMMONS_ROW_H }} />
+          <div style={{ margin: `${SP.xl}px 0 0`, minHeight: COMMONS_ROW_H }} />
         </div>
       );
   }
@@ -393,8 +394,9 @@ function GalleryCards({ onNavigate }) {
     {/* Importing opens with purchases, so its line waits for the same switch; the words stay in the registry. */}
     {purchasesOpen() && <p data-testid="commons-copy-line" style={COPY_LINE_STYLE}>{tl('commons.body')}</p>}
     <div style={{
-      maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18,
+      margin: `${SP.xl}px 0 0`, display: 'grid',
+      // three across at the most, however wide the paper is
+      gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, (100% - 36px) / 3), 1fr))', gap: 18,
     }}>
       {real.map((tile) => (
         <div key={tile.slug} style={{ overflow: 'hidden' }}>
@@ -515,12 +517,12 @@ function TierStrip() {
     <div style={{
       // Owner order (2026-07-22): a TWO-BY-TWO grid (Wanderer + Cartographer on
       // row 1, Surveyor + Founder on row 2, reading order preserved) — not the
-      // 3+1 that orphaned Founder on its own row. maxWidth 680 + a 300px column
-      // min holds exactly two columns on desktop (2*300+gap fits the cap, three
-      // never do) while auto-fit still collapses to a single column on mobile —
-      // the existing responsive behaviour, preserved.
-      maxWidth: 680, margin: `${SP.xxl * 2}px auto 0`, display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: SP.md,
+      // 3+1 that orphaned Founder on its own row. A column's floor of half the
+      // strip holds exactly two columns however wide the strip is (the papers' own
+      // width since 2026-12-25), while auto-fit still collapses to a single column
+      // where two of 300 px do not fit.
+      maxWidth: 'var(--frame-max)', margin: `${SP.xxl * 2}px auto 0`, display: 'grid',
+      gridTemplateColumns: `repeat(auto-fit, minmax(max(300px, (100% - ${SP.md}px) / 2), 1fr))`, gap: SP.md,
     }}>
       {tiers.map((tier) => (
         <div key={tier.name} style={{
@@ -658,7 +660,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
       >
         <div className={SHEET}>
           <Waypoint pill={tl('voice.waypoint')} atLaunch />
-          <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
+          <div style={{ textAlign: 'center' }}>
             <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2', { size: SAMPLE_SIZE_WORD })}</h2>
             {/* AI disclosure: upfront, deliberately understated (owner). Its words are held for the owner (ruled line 20). */}
             <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
@@ -737,7 +739,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
       <section id="commons" aria-labelledby="sf-commons-title" className="sf-landing-scene-cream" style={{ ...pad, ...tail }}>
         <div className={SHEET}>
           <Waypoint pill={tl('commons.waypoint')} />
-          <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
+          <div style={{ textAlign: 'center' }}>
             <h2 id="sf-commons-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('commons.h2')}</h2>
           </div>
           <GalleryCards onNavigate={onNavigate} />
@@ -760,10 +762,10 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         style={{ padding: isMobile ? `0 ${SP.md}px ${SP.xxl * 2}px` : `0 ${SP.xxl}px ${SP.xxl * 2}px`, '--sf-scene': SCENE('create') }}
       >
         <Waypoint pill={tl('closer.waypoint')} dark />
-        <div style={{ maxWidth: 880, margin: `${SP.xxl * 2}px auto 0`, textAlign: 'center' }}>
+        <div style={{ margin: `${SP.xxl * 2}px 0 0`, textAlign: 'center' }}>
           <h2 id="sf-closer-title" style={{
-            margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : FS['44'],
-            fontWeight: 600, lineHeight: 1.15, color: PARCH,
+            margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : 'calc(2.6 * var(--sg-text))',
+            fontWeight: 600, lineHeight: 1.15, color: PARCH, ...BALANCED,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => { if (!signedIn) requestForgeAtOnce(); onNavigate('generate'); }}>{tl(signedIn ? 'hero.ctaMember' : 'closer.cta')}</Button>
