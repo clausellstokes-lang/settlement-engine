@@ -223,7 +223,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const objects = [];
   /** @param {Omit<SearchObject, 'order'|'names'|'text'|'kinds'> & { names: unknown[], text: unknown[], kinds?: unknown[] }} o */
   const push = (o) => {
-    const text = o.text.flatMap(textsOf); const kinds = (o.kinds || []).map(asText).filter(Boolean);
+    const text = o.text.flatMap(textsOf).map((line) => saidToday(source, line)); const kinds = (o.kinds || []).map(asText).filter(Boolean);
     objects.push({
       ...o,
       names: o.names.map(asText).filter(Boolean),
@@ -375,7 +375,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'tension', key: `tension:${i}`, tab: 'history', id: null,
       names: [tensionNameOf(tension.type), dmFieldsSearchable ? tokenWords(tension.type) : null],
-      text: [toldOf(tension, 'description')],
+      text: [tensionDescriptionShown(view, tension)],
       prominence: 0,
       raw: tension, meta: {},
     });
@@ -699,3 +699,8 @@ function toldTrait(npc, value) {
   return value === asRecord(npc.secret)?.what ? toldOf(npc.secret, 'what') : value;
 }
 import { serviceLinePrinted } from '../display/serviceLinePrinted.js'; // a service is found by the words its line prints
+import { tensionDescriptionShown } from '../display/tensionDescriptionShown.js';
+import { lineResaid } from '../display/linesResaid.js';
+import { lineSaidAnew } from '../display/linesSaidAnew.js';
+/** A stored line in the words its page prints today (`display/townPrinted.js` says it anew at the last step): what is found is what is read. @param {unknown} record @param {string} line @returns {string} */
+const saidToday = (record, line) => (isMakersWords(record, line) ? line : lineSaidAnew(lineResaid(line)));

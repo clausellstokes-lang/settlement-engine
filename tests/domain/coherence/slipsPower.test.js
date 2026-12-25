@@ -76,7 +76,9 @@ const PAIRS = [
   ['296: the seat sets the numbers of those who take no orders', (p) => p.has(/^The seat decides how many/)],
   ['263: little say, at the head of the faith', (p) => p.has(/earns thanks, but little say/)],
   ['232: a word that counts for little, at the head of the first or the second power', (p) => firstOf(p).find((n) => /counts for little/.test(n.structuralPosition || '') && powersOf(n).some((q) => [p.seat, ...p.others].filter((f) => f.power > ([p.seat, ...p.others].find((x) => x.faction === q)?.power ?? 0)).length < 2))?.structuralPosition],
-  ['233: a smaller house, at the head of its power', (p) => firstOf(p).find((n) => /smaller house/.test(n.structuralPosition || ''))?.structuralPosition],
+  // SET TO THE NEW TRUTH 2026-12-25 (the second round): the leading house has "many smaller houses behind it" and runs none, and the head of a group that leans on a trade
+  // (the Traders' Alliance) does not speak for the whole trade and may well run a smaller house; so the case asks it of the two trades' own powers
+  ['233: a smaller house, at the head of its power', (p) => ['Artisans', 'Merchants'].flatMap((power) => firstOf(p, power)).find((n) => /^(?:Runs|Keeps)\b.*smaller house/.test(n.structuralPosition || ''))?.structuralPosition],
   ['156: leaves judging to the court, and judges', (p) => p.s.npcs.find((n) => /leaves judging to the court/.test(n.structuralPosition || '') && p.s.relationships.some((r) => String(r.tension).startsWith(`${n.name} has been appointed to judge`)))?.name],
   ['24: little weight, and a support worth buying', (p) => p.texts.find((t) => /little weight|little say/.test(t) && /support is worth buying/.test(t))],
   ['24: worth buying, at less than half of the first', (p) => { const f = p.s.powerStructure.factions.find((x) => /support is worth buying/.test(x.desc || '')); return f && f.power * 2 <= Math.max(...p.s.powerStructure.factions.map((x) => x.power)) && `${f.faction} ${f.power}`; }],

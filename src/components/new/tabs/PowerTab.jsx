@@ -523,7 +523,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   const seatPowers = seatPowersOf(powers, noShare);
   // PowerStrata :: the web's ties, each narrative read through the door as the live tab reads it (SOUTH ASIAN BUILD 1, U1;
   // mirrored by JOIN CURES 11, unit 3).
-  const groups = groupRelationships((Array.isArray(r?.factionRelationships) ? r.factionRelationships : []).map((t) => (t && typeof t === 'object' ? { ...t, narrative: churchLineShown(tieLineShown(t.narrative), s) } : t)));
+  const groups = groupRelationships((Array.isArray(r?.factionRelationships) ? r.factionRelationships : []).map((t) => (t && typeof t === 'object' ? { ...t, narrative: churchLineShown(tieLineShown(t.narrative, t, s), s) } : t)));
   const factionSupport = deriveFactionSupport(s);
 
   const standing = [{ label: 'Stability', value: stabilityPrinted(m) }];

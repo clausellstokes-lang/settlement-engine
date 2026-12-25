@@ -134,6 +134,7 @@ const PRESENCE_SETTER = {
   // BAR4-CORPUS-ECO (2026-11-16): the two atoms added beside the food sources (`leadingSourceSpent.js`, `ownPlots.js`)
   'source spent': (f, _a, want) => ({ ...f, leadingSourceSpent: want }),
   'own plots': (f, _a, want) => ({ ...f, ownPlots: want }),
+  'seat outranked': (f, _a, want) => ({ ...f, seatOutranked: want }), // 2026-12-25: DS-POW-4's Holding lines deny unrest now, so this arm writes that pool
   // BAR4-CLOSE-SWEEP (2026-11-16): the round's other one-home presence atoms (`factVocabulary.js`: BAR4-CORPUS-DEF 6f8081add's
   // `magic supply`, `danger coming`, `criminal income`, which DS-DEF / DS-GEN lines exclude; BAR4-HOUSES 3cf213071's `timber at hand`)
   'magic supply': (f, _a, want) => ({ ...f, magicSupply: want }),

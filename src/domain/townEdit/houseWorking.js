@@ -31,6 +31,7 @@ import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
 import { passingRootOf } from '../facts/passingHere.js';
+import { issueAsNow } from '../../data/readyLines/quarrels.js';
 import { decisionUnderForgeNames, makersNamesOf, namesAway, standsAgain, underForgeNames, underMakersGovernment, underMakersNames } from './makersNames.js';
 
 /** @typedef {Record<string, unknown>} Rec */
@@ -424,8 +425,8 @@ function goesWithItsPower(quarrel, before, after) {
  * @param {Rec} stored @param {Rec} first @param {Rec} second @param {Rec} lateRef @returns {Rec[]} the three workings
  */
 function makersQuarrelsAside(stored, first, second, lateRef) {
-  const drawn = new Set([first, lateRef].flatMap(quarrelsOf).map((c) => JSON.stringify([c.parties, c.issue])));
-  const theirs = new Set(quarrelsOf(stored).filter((c) => !drawn.has(JSON.stringify([c.parties, c.issue])) && !goesWithItsPower(c, stored, second)).map(quarrelKey));
+  const drawn = new Set([first, lateRef].flatMap(quarrelsOf).map((c) => JSON.stringify([c.parties, issueAsNow(c.issue)])));
+  const theirs = new Set(quarrelsOf(stored).filter((c) => !drawn.has(JSON.stringify([c.parties, issueAsNow(c.issue)])) && !goesWithItsPower(c, stored, second)).map(quarrelKey));
   return theirs.size ? [first, second, lateRef].map((w) => withQuarrelHomes(w, (home) => home.filter((c) => !theirs.has(quarrelKey(c))))) : [first, second, lateRef];
 }
 

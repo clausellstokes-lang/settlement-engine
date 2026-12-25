@@ -2276,6 +2276,7 @@ causal clause; the stability string alone does not.
 3. `[visitor · no crisis: occupied]` Anyone doing business at {settlement} needs one name, {faction}'s, and can plan a season ahead on its word.
 4. `[threshold · no crisis: occupied]` Everyone at {settlement} knows who decides, and nobody expects that to change this season.
 5. `[threshold · crisis: occupied]` Everyone at {settlement} knows that {faction} holds the hall, and that under the occupation it carries out what the occupiers decide.
+6. `[ledger · no crisis: occupied]` {faction} holds the hall at {settlement} and its orders are carried out, whatever people argue about among themselves.
 
 **`unstable` matched** {colour}
 1. `[street]` The hall at {settlement} does not hold steady. {faction} governs, and how long {faction} governs is an open question the town asks out loud.
@@ -2409,15 +2410,15 @@ did not die.
 4. `[ledger · succession open]` Who governs {settlement} is not settled, and nobody there is strong enough to take the {seat}'s place and settle it.
 5. `[street · succession open]` The {seat} at {settlement} has no rival, and no secure holder either. People ask who governs and get no clear answer.
 6. `[ledger · succession settled · unrest]` The {seat} has no rival at {settlement}, but what threatens it now is the fighting.
-7. `[ledger · succession settled]` The argument at {settlement} is over who will lead next. Nobody has moved against the present {seat}.
+7. `[ledger · succession settled · no unrest · no uprising]` The argument at {settlement} is over who will lead next. Nobody has moved against the present {seat}.
 
 **`riskLabel: Holding`** {colour}
 1. `[ledger · no seat outranked]` {faction} outweighs everyone at {settlement} who wants its place, and the whole town knows who they are. {faction} holds on, but has to watch them.
 2. `[street]` {settlement} has people who would take the hall if they could, but for now they cannot.
 3. `[unfolding · no crisis: occupied · no seat outranked]` The {seat} at {settlement} holds because no rival yet outweighs {faction}.
 4. `[visitor · no seat outranked]` More than one name comes up at {settlement} when people talk about the hall, and the strongest is {faction}.
-5. `[counterforce]` Nobody at {settlement} has moved against {faction}. Those who want the hall are not strong enough to take it.
-6. `[threshold · no seat outranked]` The hall at {settlement} would be contested only if a rival outgrew {faction}, and none has so far.
+5. `[counterforce · no unrest · no uprising]` Nobody at {settlement} has moved against {faction}. Those who want the hall are not strong enough to take it.
+6. `[threshold · no seat outranked · no unrest · no uprising]` The hall at {settlement} would be contested only if a rival outgrew {faction}, and none has so far.
 7. `[ledger]` The hall at {settlement} stays with {faction} for now, though the strongest power there is another.
 8. `[street]` A stronger power than {faction} stands at {settlement}, but the hall has not changed hands so far.
 9. `[unfolding]` People at {settlement} argue over who will lead next, but the hall is still with {faction}.
@@ -2432,6 +2433,7 @@ did not die.
 1. `[ledger]` The title alone will not save the {seat} at {settlement} from a move by {counterpart}.
 2. `[street]` The hall at {settlement} could change hands within the season, and people are getting ready for either outcome.
 3. `[unfolding · no crisis: occupied]` Everyone at {settlement} can see {faction} could lose the hall, and {counterpart} has not yet moved to take it.
+4. `[ledger]` {counterpart} has the strength to take the hall at {settlement}, but for now the rule of {faction} goes on quietly.
 
 **`legitimacyHold`: public backing hardens the hold** {colour}
 1. `[street]` The town stands behind whoever sits at {settlement}, and that lets its ruler do things a ruler without the town could not try.

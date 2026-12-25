@@ -1043,7 +1043,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // list composes to the kernel's own draw, which is why the manifest cannot move here.
   /** @param {string|null} poolKey */
   const line = (poolKey) => numbered(poolKey
-    ? composeStateProse(CORPUS, 'DS-POW-1', {
+    ? composeStateProse(corpusAdmittingSeatLines(CORPUS, 'DS-POW-1', settlement), 'DS-POW-1', {
       ...options,
       slots,
       spineKey: poolKey,
@@ -1052,7 +1052,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
     : null);
   /** @param {string|null} poolKey */
   const line2 = (poolKey) => numbered(poolKey
-    ? composeStateProse(CORPUS, 'DS-POW-2', {
+    ? composeStateProse(corpusAdmittingSeatLines(CORPUS, 'DS-POW-2', settlement), 'DS-POW-2', {
       ...options,
       slots: stabilitySlots,
       spineKey: poolKey,

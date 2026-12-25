@@ -4,8 +4,9 @@
  * is on wages, so a militia of householders was short of pay. Each line of a paid force has one twin for volunteers: they are short of gear,
  * of hands and of time, never of pay. Who bears the arms decides (`facts/orderForce.js`): the force keeps nobody on wages.
  *
- * ONE READER, both ways: the birth writes the line as the force stands, after the same draw (`generators/npcStructure.js`), and a page asks
- * again (`display/npcInteriorityRead.js`), for a settlement saved before and for one whose garrison came or went. What a maker wrote stays.
+ * ONE READER, both ways, through the card's whole row (`cardPlaceShown.js :: cardRowShown`, which leaves what a maker wrote): the birth's last
+ * word writes the line as the force stands, after the same draw, and a page asks again, for a settlement saved before and for one whose
+ * garrison came or went.
  * Pure: no draw, no write.
  * @enforced-by tests/domain/coherence/round2Force.test.js
  */
@@ -44,10 +45,4 @@ export function lineOfTheForce(line, settlement) {
   const said = force.volunteers ? TO_VOLUNTEERS.get(line) ?? line.replace(FED_AND_PAID, 'Must keep $1 fed and armed on what the seat allows.')
     : force.paid ? TO_PAID.get(line) ?? line.replace(FED_AND_ARMED, 'Must keep $1 fed and paid on what the seat allows.') : line;
   return /** @type {T} */ (/** @type {unknown} */ (said));
-}
-
-/** The same, for a field of a card, unless the maker wrote it. @template T @param {T} line @param {unknown} settlement @param {any} card @param {string} field @returns {T} */
-export function cardLineOfTheForce(line, settlement, card, field) {
-  const edits = card?._userEdits;
-  return edits && typeof edits === 'object' && (Object.hasOwn(edits, field) || Object.hasOwn(edits, field.split('.')[0])) ? line : lineOfTheForce(line, settlement);
 }

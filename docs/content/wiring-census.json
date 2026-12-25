@@ -3,7 +3,7 @@
   "stamp": {
     "files": {
       "src/domain/display/stateProse/generalStateProse.js": "778418cb7eb37987f3f14863fda8b43dffcef24b2e3c6e91b60b5a8fd4bc7f25",
-      "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
+      "src/domain/display/stateProse/powerStateProse.js": "940057b1257cad8eb454185f4a0d5e0d3dc767cf5ec565e0acabe7bbfe1dde61",
       "src/domain/display/stateProse/economyStateProse.js": "5dd84403e69b5a4bee79535ee63ab4f16d9148dc6270da03bed33ac2b0e2ab65",
       "src/domain/display/stateProse/defenseStateProse.js": "7118a025271593216ef720af924db1ec51aa78e7a1822ed5451a88e92a89d726",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
@@ -18,12 +18,12 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1904
+    "producerIndexFiles": 1905
   },
   "totals": {
     "pools": 861,
     "blocks": 69,
-    "variants": 3226,
+    "variants": 3228,
     "resolved": 492,
     "unresolved": 369,
     "resolvedWithPredicate": 321,
@@ -34088,8 +34088,8 @@
         "seat"
       ],
       "hasBag": true,
-      "variants": 5,
-      "grammars": 4,
+      "variants": 6,
+      "grammars": 5,
       "predicate": [
         {
           "field": "first (via STABILITY_LADDER in powerStateProse.js)",
@@ -34137,7 +34137,7 @@
       "declares": [],
       "lineDeclares": {
         "crisis: occupied": 1,
-        "no crisis: occupied": 2
+        "no crisis: occupied": 3
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -35112,8 +35112,8 @@
       "declares": [],
       "lineDeclares": {
         "no crisis: unrest": 2,
-        "no unrest": 1,
-        "no uprising": 1,
+        "no unrest": 2,
+        "no uprising": 2,
         "succession open": 2,
         "succession settled": 5,
         "unrest": 1
@@ -35186,7 +35186,9 @@
       "declares": [],
       "lineDeclares": {
         "no crisis: occupied": 1,
-        "no seat outranked": 4
+        "no seat outranked": 4,
+        "no unrest": 2,
+        "no uprising": 2
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -35278,8 +35280,8 @@
       ],
       "slotsWithoutProvider": [],
       "hasBag": true,
-      "variants": 3,
-      "grammars": 3,
+      "variants": 4,
+      "grammars": 4,
       "predicate": [
         {
           "field": "label (via RISK_POOL_OF in powerStateProse.js)",
@@ -56267,8 +56269,8 @@
         "DS-POW-2 :: critical matched",
         "DS-POW-2 :: Desperate matched"
       ],
-      "variants": 16,
-      "grammars": 15,
+      "variants": 17,
+      "grammars": 16,
       "blocks": [
         "DS-POW-2"
       ]
@@ -56459,8 +56461,8 @@
         "DS-POW-4 :: riskLabel: Contested",
         "DS-POW-4 :: riskLabel: Critical. The seat could fall"
       ],
-      "variants": 23,
-      "grammars": 18,
+      "variants": 24,
+      "grammars": 19,
       "blocks": [
         "DS-POW-4"
       ]
@@ -72325,7 +72327,7 @@
         "first (via STABILITY_LADDER in powerStateProse.js)"
       ],
       "readingFunction": "STABILITY_LADDER",
-      "count": "5 variant(s) · 4 grammar(s) · slots {faction, seat, settlement}"
+      "count": "6 variant(s) · 5 grammar(s) · slots {faction, seat, settlement}"
     },
     {
       "tier": "COVERED",
@@ -72477,7 +72479,7 @@
         "label (via RISK_POOL_OF in powerStateProse.js)"
       ],
       "readingFunction": "RISK_POOL_OF",
-      "count": "3 variant(s) · 3 grammar(s) · slots {counterpart, faction, seat, settlement}"
+      "count": "4 variant(s) · 4 grammar(s) · slots {counterpart, faction, seat, settlement}"
     },
     {
       "tier": "COVERED",
