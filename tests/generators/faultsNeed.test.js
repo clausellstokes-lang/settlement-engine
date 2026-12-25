@@ -417,12 +417,12 @@ describe('FAULTS-NEED item 4 (12d, as amended): DS-ECO-8 POOR v1 is refused wher
   const none = Object.fromEntries(NEED_KEYS.map((k) => [k, false]));
   it('v1 declares `no need not brought in: any`; v6 is its twin: v1\'s angle and bands, the atom held, nothing of "every essential"', () => {
     expect(v1.text).toMatch(/^\{settlement\} can pay for the essentials and nothing more\./);
-    expect(v1.marks).toEqual(['crisis: any', 'food: ≥ secure', 'no need not brought in: any']);
+    expect(v1.marks).toEqual(['crisis: any', 'food: ≥ secure', 'no need not brought in: any', 'no lowered by crisis', 'nothing laid by']); // ROUND 1, wealth (2026-12-25): "and nothing more" is said where nothing is laid by, and not of a place a crisis has lowered
     expect(v6.angle).toBe(v1.angle);
     expect(v6.marks).toEqual(['crisis: any', 'food: ≥ secure', 'need not brought in: any']);
     expect(/essential/i.test(v6.text), 'v6 says nothing of every essential').toBe(false);
     expect(/essential/i.test(v1.text), 'the anchor: v1 does').toBe(true);
-    expect(block.pools.POOR.map((/** @type {any} */ v) => v.vid)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(block.pools.POOR.map((/** @type {any} */ v) => v.vid)).toEqual([1, 2, 3, 4, 5, 6, 7]); // v7, ROUND 1, wealth: while people go hungry
   });
   it('the towns: v1 refused and v6 admitted where the list holds a need; the same facts with the list empty, v1 and not v6', () => {
     expectNoSeedFailures(collectSeedFailures(seedsOf('poor'), (seed) => {
@@ -431,7 +431,8 @@ describe('FAULTS-NEED item 4 (12d, as amended): DS-ECO-8 POOR v1 is refused wher
       expect(needListOf(s).length, `${seed} still holds a need`).toBeGreaterThan(0);
       expect(admits(v1, facts), `${seed}: v1 refused`).toBe(false);
       expect(admits(v6, facts), `${seed}: v6 admitted`).toBe(true);
-      expect(admits(v1, withNeed(facts, none)), `${seed}: v1 admitted where nothing is needed (the food band holds)`).toBe(true);
+      // ROUND 1, wealth (2026-12-25): v1's two new marks are held still, so the need alone is asked
+      expect(admits(v1, Object.create(withNeed(facts, none), { loweredByCrisis: { value: false }, nothingLaidBy: { value: true } })), `${seed}: v1 admitted where nothing is needed (the food band holds)`).toBe(true);
       expect(admits(v6, withNeed(facts, none)), `${seed}: v6 refused there`).toBe(false);
     }));
   });
