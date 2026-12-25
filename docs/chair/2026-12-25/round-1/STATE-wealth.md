@@ -3,6 +3,12 @@
 Lane: lane/r1-wealth-2026-12-25, cut at 686072c3, with lane/join-7-2026-12-25 merged in four times, last at 5a4a0a8f3f. The list is wealth.md beside this file.
 No pull request, by the order.
 
+## For lane/r2-trade and lane/r2-road: when the incomes are reckoned
+This cure STANDS, and is on this branch. The income rows are held against the finished exports by one step, generators/economy/settleIncomesToRecord.js. It is
+called near the end of generateSettlementPipeline.js, after the prices, the powers and the crime are laid. A change made with the maker's kit works the
+settlement by the same pipeline, so the step runs at a birth and again after every change. What it asks of a row is rowsThePageBearsOut in
+generators/economy/incomeLineSiblings.js: a new rule for a row (a toll, a trade that has stopped) belongs there, and then holds at both times.
+
 ## Every class: cured (how, which file) or left (why)
 1. Cured. Where a crisis has lowered prosperity the header's pool is chosen by the ordinary standing it prints beside itself (economyStateProse.js,
    lastingHeaderKey); the siege's own lines in the pool of a low rung stay with today. The lasting lines of DS-ECO-8 are not said there (new atom "lowered by
