@@ -74,14 +74,14 @@
 .lk-edit-foldbody { padding: 0.2rem 0 0.4rem; }
 .lk-edit-row__part { flex: 0 0 9rem; font-size: var(--lk-t4); color: var(--_ink-body); }
 .lk-edit-input { flex: 1 1 12rem; min-width: 0; min-height: 2.5rem; font: inherit; font-size: var(--lk-t3); color: var(--_ink-strong); background: none; border: 0; border-bottom: 1px solid var(--_ink-secondary); padding: 0.2rem 0; }
-.lk-edit-alert { margin: 0.1rem 0 0.4rem; font-size: var(--lk-t4); color: var(--_rubric); }
+.lk-edit-alert { margin: 0.1rem 0 0.4rem; font-size: var(--lk-t4); color: var(--oc-red, var(--_rubric)); }
 .lk-edit-namerow .lk-edit-alert { padding-left: 9.8rem; }
 @container lkpage (max-width: 30rem) { .lk-edit-row__part { flex-basis: 100%; } .lk-edit-namerow .lk-edit-alert { padding-left: 0; } }
 
 /* The panel of coherence (settlement/CoherencePanel.jsx): each warning a ruled line, a mismatch in the rubric ink. */
 .lk-edit-warning { padding: 0.45rem 0; }
 .lk-edit-warning__message { font-size: var(--lk-t4); color: var(--_ink-strong); }
-.lk-edit-warning--mismatch .lk-edit-warning__message { color: var(--_rubric); }
+.lk-edit-warning--mismatch .lk-edit-warning__message { color: var(--oc-red, var(--_rubric)); }
 .lk-edit-warning__fixes { margin-top: 0.15rem; font-size: var(--lk-t5); font-style: italic; color: var(--_ink-secondary); }
 
 /* The pending intentions (settlement/PendingIntentions.jsx): a count beside the head; each order a ruled line. */
@@ -97,7 +97,7 @@
 .lk-edit-delta { font-weight: 700; color: var(--_ink-secondary); }
 .lk-edit-change .lk-edit-delta { margin-right: 0.3rem; }
 .lk-edit-delta--better { color: var(--_ink-strong); }
-.lk-edit-delta--worse { color: var(--_rubric); }
+.lk-edit-delta--worse { color: var(--oc-red, var(--_rubric)); }
 .lk-edit-arc { margin-top: 0.5rem; }
 .lk-edit-lenses .lk-edit-line { margin: 0.1rem 0; }
 
@@ -141,7 +141,7 @@
 .lk-page.lk-edit-dialog { display: flex; flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 0.2rem 0 0.4rem; background-color: transparent; }
 .lk-edit-dialog > .lk-verb { align-self: flex-start; }
 .lk-edit-notice { display: flex; flex-direction: column; gap: 0.1rem; }
-.lk-edit-notice__line { font-size: var(--lk-t4); color: var(--_rubric); }
+.lk-edit-notice__line { font-size: var(--lk-t4); color: var(--oc-red, var(--_rubric)); }
 
 /* The edit shell (edit/EditModeShell.jsx, LOOK PANELS B 3): a page of the kit; each register row a line of a name, its
    verbs and its quiet reason; the acts of one card under a hairline; a note of the kit in the body's ink. */
@@ -174,7 +174,7 @@
 /* The session's war (5.4): each row a ruled line, its label bold in the ink of its class. */
 .lk-session-war { padding: 0.45rem 0 0; border-top: 1px solid var(--_hairline); }
 .lk-session-war__label { margin-right: 0.4rem; font-weight: 700; color: var(--_ink-strong); }
-.lk-session-war__label.is-grave { color: var(--_rubric); }
+.lk-session-war__label.is-grave { color: var(--oc-red, var(--_rubric)); }
 /* The session's people (5.6): entries of the kit, two abreast where the column holds them. */
 .lk-session-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(20rem, 100%), (100% - 1.5rem) / 2), 1fr)); column-gap: 1.5rem; }
 .lk-session-people > .lk-entry { border-top: 1px solid var(--_hairline); }

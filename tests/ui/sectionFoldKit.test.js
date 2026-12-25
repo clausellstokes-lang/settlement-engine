@@ -21,7 +21,8 @@ const rule = (css, sel) => {
 
 describe('(1) the kit\'s sheet draws the section fold, unscoped', () => {
   test('its rule above and its room', () => {
-    expect(rule(KIT, '.lk-secfold')).toMatch(/border-top: 1px solid var\(--_ink-strong\)/);
+    expect(rule(KIT, '.lk-secfold')).toMatch(/border-top: 1px solid var\(--_rule\)/); // the strong line: by day the strong ink, by night a tone behind the letters
+    expect(readFileSync(resolve(process.cwd(), 'src/styles/organicKit.css'), 'utf8')).toMatch(/--_rule: var\(--oc-rule, var\(--_ink-strong\)\);/);
     expect(rule(KIT, '.lk-secfold')).toMatch(/padding: 1\.2rem 0 0\.9rem/);
     expect(rule(KIT, '.lk-secfold__body')).toMatch(/padding-top: 0\.4rem/);
   });

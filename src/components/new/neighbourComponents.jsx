@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FS, swatch, MUTED } from '../theme.js';
+import { FS, swatch, MUTED, seenThrough } from '../theme.js';
 import {Ti, serif, Tag, PlotHook} from './Primitives';
 import EntityLink from '../primitives/EntityLink.jsx';
 import { useDossierEntities } from '../dossier/DossierEntityContext.jsx';
@@ -37,12 +37,12 @@ export function NeighbourLinkCard({link,settlement,styleFor}) {
   const { ref: cardRef, isFocused } = useEntityFocus(neighbourId, () => setOpen(true));
 
   return (
-    <div ref={cardRef} id={entityAnchor('neighbour', { id: neighbourId, name: link.neighbourName||link.name })} style={{border:`1px solid ${st.border}`,borderLeft:`3px solid ${st.color}`,overflow:'hidden',outline:isFocused?`2px solid ${st.color}55`:'none'}}>
+    <div ref={cardRef} id={entityAnchor('neighbour', { id: neighbourId, name: link.neighbourName||link.name })} style={{border:`1px solid ${st.border}`,borderLeft:`3px solid ${st.color}`,overflow:'hidden',outline:isFocused?`2px solid ${seenThrough(st.color, '55')}`:'none'}}>
       <button type="button" aria-expanded={open} onClick={()=>setOpen(v=>!v)} style={{width:'100%',display:'flex',alignItems:'center',gap:10,padding:'10px 14px',background:open?st.bg:'#faf8f4',border:'none',cursor:'pointer',textAlign:'left',WebkitTapHighlightColor:'transparent'}}>
         <div style={{flex:1}}>
           <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
             <span style={{...serif,fontSize:FS.lg,fontWeight:700,color:swatch.inkMag}}>{link.neighbourName||link.name}</span>
-            <span style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:st.color,background:`${st.color}15`,border:`1px solid ${st.color}40`,padding:'1px 8px'}}>{label}</span>
+            <span style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:st.color,background:seenThrough(st.color, '15'),border:`1px solid ${seenThrough(st.color, '40')}`,padding:'1px 8px'}}>{label}</span>
             {link.neighbourTier&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>{link.neighbourTier}</span>}
           </div>
           {link.sharedHistory&&<p style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag3,margin:'4px 0 0',lineHeight:1.4}}>{link.sharedHistory}</p>}

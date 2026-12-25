@@ -7,7 +7,7 @@
 .sg.acct .mail-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
 .sg.acct .mail-quiet, .sg.acct .mail-line { font-size: max(14px, calc(0.875 * var(--sg-text))); color: var(--oc-ink-secondary); }
 .sg.acct .mail-said { font-size: max(14px, calc(0.875 * var(--sg-text))); font-weight: 700; color: var(--oc-ink-deepest); }
-.sg.acct .mail-said--bad { font-size: max(14px, calc(0.875 * var(--sg-text))); color: var(--oc-rubric); }
+.sg.acct .mail-said--bad { font-size: max(14px, calc(0.875 * var(--sg-text))); color: var(--oc-red, var(--oc-rubric)); }
 
 .sg.acct .mail .lk-question { flex-basis: 100%; }
 

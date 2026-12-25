@@ -11,7 +11,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Lock, MapPin, MapPinned, Search, GripVertical, PlusCircle } from 'lucide-react';
 import { useStore } from '../../store';
 import { formatCount } from '../../domain/formatNumber.js';
-import { BODY, GOLD, GOLD_BG, INK, MUTED, SECOND, BORDER, BORDER2, CARD, CARD_HDR, sans, FS, SP, swatch, EMPTY_VALUE } from '../theme.js';
+import { BODY, GOLD, GOLD_BG, INK, MUTED, SECOND, BORDER, BORDER2, CARD, CARD_HDR, sans, FS, SP, swatch, EMPTY_VALUE, seenThrough } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import CampaignEmptyState from './CampaignEmptyState.jsx';
 // THE ONE locked-Realm gate — the same card the phone shows, not a second copy
@@ -421,8 +421,8 @@ function SettlementCard({ save, placed, onSelect, onHover }) {
                 // embattled pill previously rendered its text at 3.43:1.
                 fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800,
                 color: threatTone.text,
-                background: `${threatTone.fill}1A`,
-                border: `1px solid ${threatTone.fill}55`,
+                background: seenThrough(threatTone.fill, '1A'),
+                border: `1px solid ${seenThrough(threatTone.fill, '55')}`,
                 padding: '1px 5px',
                 textTransform: 'uppercase', letterSpacing: '0.04em',
               }}>

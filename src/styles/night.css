@@ -1,0 +1,71 @@
+/* night.css: THE NIGHT LOOK (the owner, 2026-12-25: "If we were to design a dark mode how would you do it?", and on the answer: "Do it
+   before release please."): the same book read by candlelight. The paper lies between the two dark grounds the design has long had
+   (`--oc-field-ground`, `--oc-field-panel`; design/organic/ink.js :: FIELD_INK), so that the black bar over a settlement still shows its
+   torn edge on it; the letters are that ramp's, the paper's own tone dimmed; gold stays gold; a red is lighter. The paintings are never
+   touched: only the veil over them takes the ground's colour, for it reads the page's tone.
+
+   HOW IT HOLDS: every colour of the site has a name (design/tokens.js :: named, components/theme.js, organicVars.css), and this sheet gives the
+   names their night values; by day it says nothing. The tokens' names are written on the root element itself (tokens.js ::
+   emitCssTokens), which a sheet outranks by `!important` alone: that is its one use here.
+   It stands under `data-night` on the root (public/look.js, lib/look.js), which the reader's choice or their device sets. Print never has it. */
+:root {
+  /* THE COLOURS THAT STAY, dark by day and by night, and the letters on them (components/theme.js :: STAYS) */
+  --stay-dark: #1B1408;
+  --stay-paper: #FBF5E6;
+  --stay-wash: #E6DBC6;
+}
+@media screen {
+  :root[data-night] {
+    color-scheme: dark;
+    --sf-focus: #D9B566;
+    /* THE PAPER */
+    --color-parchment-50: #2A2217 !important; --color-parchment-100: #352C1D !important; --color-parchment-200: #453A27 !important;
+    --sem-page-bg: #2A2217 !important; --sem-card-bg: #2A2217 !important; --sem-card-hover: #352C1D !important; --sem-card-border: #5A4E38 !important;
+    --parchment-step-page: #2A2217 !important; --parchment-step-card: #352C1D !important; --parchment-step-nested: #453A27 !important;
+    --oc-page-ground: #2A2217; --flat-card: #2F271A; --flat-card-alt: #352C1D; --flat-card-hdr: #352C1D; --flat-card-warm: #352C1D;
+    --flat-border-2: #453A27; --flat-border-warm: #5A4E38; --flat-border-strong: #907E56; --flat-gold-bg: rgba(201, 162, 76, 0.16);
+    /* THE LETTERS, and the strong lines a tone behind them */
+    --color-ink-900: #ECE0C6 !important; --color-ink-800: #E2D4B6 !important; --color-ink-600: #D8C8A8 !important; --color-muted-500: #A8977A !important;
+    --sem-text-primary: #ECE0C6 !important; --sem-text-secondary: #E2D4B6 !important; --sem-text-body: #D8C8A8 !important; --sem-text-chrome: #A8977A !important;
+    --oc-rule: #907E56;
+    /* GOLD: a fill stays, the letters take the entry ink of the dark ground */
+    --color-gold-700: #C9A24C !important; --color-gold-800: #D9B566 !important; --color-gold-900: #D9B566 !important; --color-gold-100: #453A27 !important;
+    --oc-slate: #9FB3C6; --oc-slate-rule: #5F6E7C; --oc-launch-edge: #B7A9E8;
+    --gold-tint: linear-gradient(110deg, rgba(69, 58, 39, 0.85) 0%, rgba(94, 77, 42, 0.95) 45%, rgba(69, 58, 39, 0.85) 80%);
+    /* WHAT A STATE SAYS */
+    --color-red-600: #E8937F !important; --color-red-100: #46251D !important; --sem-destructive: #E8937F !important; --sem-destructive-bg: #46251D !important;
+    --color-green-600: #9CC088 !important; --color-green-700: #A9CB96 !important; --sem-success-bg: #273620 !important;
+    --color-amber-700: #E8A860 !important; --color-amber-100: #40301B !important; --sem-warning-bg: #40301B !important;
+    --color-slate-500: #9FB3C6 !important; --color-slate-700: #B4C5D4 !important; --color-slate-100: #31373C !important;
+    --sem-info: #A9B8E8 !important; --sem-info-bg: #2A3147 !important;
+    /* THE MANUSCRIPT'S OWN NAMES (organicVars.css) */
+    --oc-ink-deepest: #ECE0C6; --oc-ink-strong: #E2D4B6; --oc-ink-body: #D8C8A8; --oc-ink-secondary: #C0AE8A; --oc-ink-hairline: #5A4E38;
+    --oc-ink-blue: #A9B8E8; --oc-rubric: #E8A860; --oc-red: #E8937F; --oc-entry: #D9B566;
+    --oc-btn-ink: #ECE0C6; --oc-btn-fill: #352C1D; --oc-btn-border: #907E56;
+    /* THE BUTTONS: brown is a deeper brown with light letters, the chosen one the paper's day tone with dark letters */
+    --oc-btn-blotsepia: #5F4A32; --oc-btn-blotsepiaink: #F0E4CA;
+    --oc-btn-blotwash: #3D3322; --oc-btn-blotwashink: #C0AE8A;
+    --oc-btn-blotchosen: #E2D4B6; --oc-btn-blotchosenink: #1B1408;
+    --oc-btn-blotred: #9A3A33;
+    --oc-btn-blotgrey: #A89C84; --oc-btn-blotgreyink: #1B1408; /* the chosen one thins to it under the pointer, and keeps its dark letters */
+    /* THE EXACT COLOURS (tokens.js :: swatch), each of the same hue on the other side of the paper, as strong against it as by day */
+    --sw-0E7C86: #58A0A8; --sw-1A3A7A: #9FC1FE; --sw-1A3A8B: #9CBCFE; --sw-1A4A2A: #9BC4A4; --sw-1A4A5A: #94BCCB; --sw-1A5A28: #81B486;
+    --sw-1A5A3A: #80B293; --sw-1B1408: #ECE0C6; --sw-1C1409: #ECE0C6; --sw-2A3A7A: #A7BCFA; --sw-2A5A7A: #7BA3BF; --sw-2A5A8A: #779FCA;
+    --sw-2C2210: #E2D4B6; --sw-2D1F0E: #EDDDCC; --sw-3A1A1A: #FCD7D5; --sw-3A2A10: #E6D6BD; --sw-3A2F18: #DDD1BB; --sw-3D2B1A: #E5D2C0;
+    --sw-4A1A4A: #F8C7F5; --sw-4A3B22: #D8C8A8; --sw-4A7A3A: #77A06A; --sw-5A1A1A: #FDC5C0; --sw-5A2A8A: #C7AAF2; --sw-5A3A10: #D5B693;
+    --sw-5A3A1A: #D4B598; --sw-5A4A2A: #B8A98C; --sw-5A6A1A: #8C9B5F; --sw-5A6A9A: #8594BD; --sw-5A6E82: #8597A8; --sw-6A1A4A: #FAADD3;
+    --sw-6A2A9A: #C09EE4; --sw-6B5340: #C0AE8A; --sw-7A1A5A: #EDA0CB; --sw-7A4A1A: #C29670; --sw-7A4F0F: #BB9466; --sw-7A5010: #B99466;
+    --sw-7C3AED: #9A8BD2; --sw-8A2A2A: #EA948D; --sw-8A2F4A: #E28EA1; --sw-8A3010: #E6947B; --sw-8A3434: #DF908B; --sw-8A4010: #D28F6C;
+    --sw-8A5010: #BE8A5E; --sw-8A5050: #BB8886; --sw-8A5A1A: #B78D5E; --sw-8A5A20: #B68D60; --sw-8A5E10: #B48F59; --sw-8B1A1A: #E8937F;
+    --sw-8B2E2E: #E8937F; --sw-8B3A1A: #D99075; --sw-8C6F32: #B89A58; --sw-9A4A16: #CA845E; --sw-9C8068: #A8977A; --sw-A0762A: #C2964A;
+    --sw-A0B0D8: #64718F; --sw-A23434: #D5817B; --sw-C04040: #D17E78; --sw-C0CCE8: #35405A; --sw-C89A9A: #8C6868; --sw-C8B098: #806E5B;
+    --sw-C8B898: #7C7057; --sw-C8B89A: #5A4E38; --sw-D2BD96: #574624; --sw-D8B060: #8B6D2D; --sw-D8C090: #544421; --sw-D8C8A8: #4F401E;
+    --sw-DC2626: #D27E75; --sw-E0C070: #524421; --sw-E0D0B0: #493A18; --sw-E4E9EE: #322C21; --sw-E8B0B0: #663F3F; --sw-E8D8B0: #433612;
+    --sw-E8D9B0: #423511; --sw-E8DCC8: #3D3320; --sw-EDE3CC: #3C331D; --sw-EEF0FF: #262733; --sw-F0E8D8: #332C1D; --sw-F0EAD8: #312B1B;
+    --sw-F0EBFF: #2B2737; --sw-F0F4FF: #242831; --sw-F4F6FD: #2E271D; --sw-F5E8C0: #362C06; --sw-F5F0E8: #2E271D; --sw-F7EBF0: #30262A;
+    --sw-F7F0E4: #2D281D; --sw-F8F4EE: #2E271D; --sw-F8F5F0: #2E271D; --sw-FAF3E8: #2E271D; --sw-FAF6EC: #2C281D; --sw-FAF6EE: #2E271D;
+    --sw-FAF6EF: #2E271D; --sw-FAF8F4: #2E271D; --sw-FBF5E6: #2A2217; --sw-FCF6E7: #2D281A; --sw-FDF0E8: #30261F; --sw-FDF4F4: #2E271D;
+    --sw-FDF8E8: #2C281A; --sw-FDF8EC: #2C281D; --sw-FFCFCF: #512C2D; --sw-FFF5F5: #2E271D; --sw-FFF7EC: #2E271D; --sw-FFFBF5: #2F271A;
+    --sw-FFFDF8: #2F271A; --sw-FFFFFF: #342B1D;
+  }
+}

@@ -14,7 +14,8 @@
  * owner, 2026-12-23), which the sheet paints behind it while it is not chosen. Only a choice (`isChoice`): the string is about
  * 2 KB. Where no script runs there is none, and nothing is drawn.
  */
-import { deal, faintSvg, urlOf, FAINT } from './blotRecipe.js';
+import { deal, faintSvg, urlOf, FAINT, FAINT_NIGHT } from './blotRecipe.js';
+import { nightStands } from './look.js';
 import { KINDS, schedule } from './blotReach.js';
 
 /** The controls dealt: every control the late sheet names, and the Gallery's chosen name, which wears the chosen tab's ink. */
@@ -64,8 +65,25 @@ export function isChoice(el) {
 }
 
 const more = () => typeof matchMedia === 'function' && matchMedia('(prefers-contrast: more)').matches;
-/** Deals a choice its faint blot: its own tight outline, dried (lib/blotRecipe.js). */
-function dealFaint(el, p) { el.style.setProperty('--blot-own-faint', urlOf(faintSvg(p, more() ? FAINT.rimMore : FAINT.rim))); }
+/** The faint blot's ink and amounts by the look that stands: the ink is the chosen blot's own as the page has it, black by day and light by
+ *  night (styles/night.css), read once for each look. @type {Record<string, typeof FAINT>} */
+const WASHES = {};
+function washNow() {
+  const night = nightStands();
+  return (WASHES[night ? 'night' : 'day'] ??= {
+    ...(night ? FAINT_NIGHT : FAINT),
+    ink: /^#[0-9a-f]{6}$/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--oc-btn-blotchosen').trim())?.[0] ?? FAINT.ink,
+  });
+}
+/** Deals a choice its faint blot: its own tight outline, dried (lib/blotRecipe.js), a breath darker than the paper by day, lighter by night. */
+function dealFaint(el, p) {
+  const wash = washNow();
+  el.style.setProperty('--blot-own-faint', urlOf(faintSvg(p, more() ? wash.rimMore : wash.rim, wash)));
+}
+/** Deals the faint blots that stand once more, and nothing else. */
+function dealFaintAgain() {
+  for (const el of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[style*="--blot-own-faint"]'))) dealFaint(el, deal('tight', `${nameOf(el)}|tight`).p);
+}
 
 /** Deals every control not yet dealt. Returns how many were dealt now. */
 export function dealAll(root = document) {
@@ -89,11 +107,9 @@ export function startDealing() {
   if (started || typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
   started = true;
   if (dealAll()) schedule(); // the faint blots' room is measured once they are dealt (lib/blotReach.js)
-  // more contrast asked for, or no longer, while the page stands: the faint blots alone are drawn again
-  if (typeof matchMedia === 'function') {
-    matchMedia('(prefers-contrast: more)').addEventListener?.('change', () => {
-      for (const el of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[style*="--blot-own-faint"]'))) dealFaint(el, deal('tight', `${nameOf(el)}|tight`).p);
-    });
-  }
+  // more contrast asked for, or no longer, or the look changed from light to dark (public/look.js), while the page stands: the
+  // faint blots alone are drawn again
+  if (typeof matchMedia === 'function') matchMedia('(prefers-contrast: more)').addEventListener?.('change', dealFaintAgain);
+  new MutationObserver(dealFaintAgain).observe(document.documentElement, { attributes: true, attributeFilter: ['data-night'] });
   new MutationObserver(() => { dealAll(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 }

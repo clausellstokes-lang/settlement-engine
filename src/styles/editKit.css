@@ -21,7 +21,7 @@ button.ek-mark:is(:hover, :active):not(:disabled) { background-color: transparen
 /* AN EYE THAT FAILS SAYS SO: one line by the part, in the dossier's form for an error (organicVersions.css). */
 /* K7: it takes a line of its own UNDER the row, out of the row's flow, at the marks' edge, so nothing sharing the row moves. */
 .ek-failed { position: absolute; top: 100%; right: 0; z-index: 1; display: block; white-space: nowrap; padding: 0.1rem 0;
-  background-color: var(--_ground); font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); }
+  background-color: var(--_ground); font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--oc-red, var(--_rubric)); }
 
 /* OUT OF EDIT MODE (a phone): the two signs, the closed lid and then the gold quill, stand all the way at the right too, IN LINE WITH THE FIRST
    ROW OF THE PART'S TEXT (the owner's word of about 15:06 UTC on 2026-12-22): that row alone leaves them room, the others keep the page's width */
@@ -105,5 +105,5 @@ p:has(.ek-marks--after)::before { content: ''; float: right; inline-size: 3rem; 
 .ek-size-large { font-size: var(--lk-t2, 1.25rem); }
 .ek-ink-ink { color: var(--_ink-body); }
 .ek-ink-sepia { color: var(--_ink-secondary); }
-.ek-ink-red { color: var(--_rubric); }
+.ek-ink-red { color: var(--oc-red, var(--_rubric)); }
 .ek-ink-slate { color: var(--lk-slate); }

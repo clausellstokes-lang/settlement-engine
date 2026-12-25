@@ -8,7 +8,7 @@
  */
 
 import { Suspense, lazy } from 'react';
-import { sans, FS, ELEV, swatch, aboveFooter, aboveBottomNav } from '../theme.js';
+import { sans, FS, ELEV, swatch, aboveFooter, aboveBottomNav, seenThrough } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import { t } from '../../copy/index.js';
@@ -141,7 +141,7 @@ export function WorldMapOverlays({
             <>
               {!worldCanonized && (
                 <div style={{
-                  background: swatch['#FAF8F4'], border: `1px solid ${swatch.stressAmber}55`,
+                  background: swatch['#FAF8F4'], border: `1px solid ${seenThrough(swatch.stressAmber, '55')}`,
                   borderLeft: `3px solid ${swatch.stressAmber}`,
                   padding: '10px 12px', marginBottom: (advanceExtra || preAdvanceGates) ? 10 : 0,
                 }}>

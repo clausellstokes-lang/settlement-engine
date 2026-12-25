@@ -31,8 +31,7 @@ import ScrollCue from './ScrollCue.jsx';
 import { fontFamily } from '../../design/tokens.js';
 import {
   INK, SECOND, BODY, GOLD_TXT,
-  PARCH, PARCH_100,
-  FS, SP, sans, serif_,
+  FS, SP, sans, serif_, STAYS,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
 import { requestForgeAtOnce } from '../../lib/forgeAtOnce.js';
@@ -408,13 +407,13 @@ function GalleryCards({ onNavigate }) {
           }}>
             <span style={{
               position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
-              letterSpacing: '0.05em', textTransform: 'uppercase', color: PARCH_100,
+              letterSpacing: '0.05em', textTransform: 'uppercase', color: STAYS.PARCH_100,
               background: 'rgba(27,20,8,0.6)', padding: '2px 8px',
             }}>{SIZE_LABEL[tile.tier] || tile.tier}</span>
             <span style={{
               position: 'absolute', left: 0, right: 0, bottom: 0, padding: '26px 14px 10px',
               backgroundImage: 'linear-gradient(rgba(20,14,5,0), rgba(20,14,5,0.72))',
-              fontFamily: serif_, fontSize: FS['18'], fontWeight: 600, color: PARCH,
+              fontFamily: serif_, fontSize: FS['18'], fontWeight: 600, color: STAYS.PARCH,
             }}>{tile.name}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, padding: '7px 14px', minHeight: 52 }}>
@@ -534,7 +533,7 @@ function TierStrip() {
           padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: PARCH }}>{tier.name}</span>
+            <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: STAYS.PARCH }}>{tier.name}</span>
             {tier.name === 'Cartographer' && !purchasesOpen() && (
               <span style={{ fontFamily: sans, fontSize: FS['14'] }}><AvailableAtLaunchMark ground="dark" /></span>
             )}
@@ -764,7 +763,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         <div style={{ margin: `${SP.xxl * 2}px 0 0`, textAlign: 'center' }}>
           <h2 id="sf-closer-title" style={{
             margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : 'max(44px, calc(2.6 * var(--sg-text)))',
-            fontWeight: 600, lineHeight: 1.15, color: PARCH,
+            fontWeight: 600, lineHeight: 1.15, color: STAYS.PARCH,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => { if (!signedIn) requestForgeAtOnce(); onNavigate('generate'); }}>{tl(signedIn ? 'hero.ctaMember' : 'closer.cta')}</Button>

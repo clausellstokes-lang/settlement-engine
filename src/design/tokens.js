@@ -128,6 +128,19 @@ const lightColors = Object.freeze({
 
 export const color = lightColors;
 
+/**
+ * A COLOUR AS AN ELEMENT READS IT: its name, and behind it the value it has by day. The names are what the dark look sets anew
+ * (src/styles/night.css); by day none of them is, so the element is drawn in the very value that stands here.
+ * @param {string} name @param {string} day @returns {string}
+ */
+export const named = (name, day) => `var(--${name}, ${day})`;
+
+/**
+ * A COLOUR SEEN THROUGH: `alpha` in the two letters a hex colour ends in ('2e'). A name takes no letters behind it, so there the browser
+ * mixes it with nothing, in the same share. @param {string} tone @param {string} alpha @returns {string}
+ */
+export const seenThrough = (tone, alpha) => (String(tone).startsWith('#') ? `${tone}${alpha}` : `color-mix(in srgb, ${tone} ${+(parseInt(alpha, 16) / 2.55).toFixed(3)}%, transparent)`);
+
 // ── Semantic colour aliases ─────────────────────────────────────────────────
 // These map "what is this colour for" to "which raw token". When you
 // change brand colours later, you change the raw tokens, not the

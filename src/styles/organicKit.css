@@ -11,9 +11,10 @@
    class turns the whole subtree into the field notebook. */
 .oc-surface {
   --_ground: var(--oc-page-ground, #fbf5e6);
-  --_panel: #fffbf5;
+  --_panel: var(--flat-card, #fffbf5);
   --_ink: var(--oc-ink-deepest);
   --_ink-strong: var(--oc-ink-strong);
+  --_rule: var(--oc-rule, var(--_ink-strong)); /* a strong line: by day the strong ink, by night a tone behind the letters (night.css) */
   --_ink-body: var(--oc-ink-body);
   --_ink-secondary: var(--oc-ink-secondary);
   --_hairline: var(--oc-ink-hairline);

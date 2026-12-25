@@ -22,13 +22,13 @@
 .ms-public { display: grid; gap: 1.25rem; }
 .ms-public[hidden] { display: none; }
 .ms-status { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--oc-ink-deepest); }
-.ms-error { margin: 0; font-size: 0.875rem; color: var(--oc-rubric); } /* the alert lines' house ink (signinSheet.css :: the sign-in's error note) */
+.ms-error { margin: 0; font-size: 0.875rem; color: var(--oc-red, var(--oc-rubric)); } /* the alert lines' house ink (signinSheet.css :: the sign-in's error note) */
 .ms-presses { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
 .ms-preview { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--oc-ink-hairline); }
 /* U2i: a question asked in place of its press, after the Account page's take-down (the question in the alert lines' ink,
    written on the paper: no box round it and no rule at its left); it takes its own line in the row it stands in */
 .ms-ask { flex: 1 1 100%; display: grid; gap: 0.5rem; } /* on the paper, no side bar (CARDS 1, AA-9 point 4) */
-.ms-ask__q { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--oc-rubric); }
+.ms-ask__q { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--oc-red, var(--oc-rubric)); }
 /* UNIT D (EDIT PAGE 3): the Description on the paper. No box: the tools on one row with one rule under them, the writing area
    with one rule beneath (the form's own), both rules running the field's width; the count in the Summary's count's form */
 .ms-desc { display: grid; gap: 0.4rem; min-width: 0; }

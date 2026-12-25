@@ -23,7 +23,7 @@ import {
   FS,
   MUTED as MUT,
   SECOND as SEC,
-  swatch,
+  swatch, seenThrough,
 } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -127,8 +127,8 @@ function EnvironmentChangeReview({ review, busy, onCancel, onConfirm }) {
       role="group"
       aria-label="Content environment change confirmation"
       style={{
-        border: `1px solid ${swatch.magic}55`,
-        background: `${swatch.magic}08`,
+        border: `1px solid ${seenThrough(swatch.magic, '55')}`,
+        background: seenThrough(swatch.magic, '08'),
         padding: '9px 10px',
         marginTop: 8,
       }}

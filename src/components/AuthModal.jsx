@@ -14,7 +14,7 @@
  * This file is now just modal chrome.
  */
 import { useEffect, useState } from 'react';
-import { GOLD, INK, INK_DEEP, BORDER, CARD, serif_, SP, FS } from './theme.js';
+import { GOLD, STAYS, BORDER, CARD, serif_, SP, FS } from './theme.js';
 import { t } from '../copy/index.js';
 import Button from './primitives/Button.jsx';
 import AuthPanel from './auth/AuthPanel.jsx';
@@ -127,7 +127,7 @@ function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed
         <div style={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
           padding: `${SP.lg}px ${SP.xl}px`,
-          background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`,
+          background: `linear-gradient(to right, ${STAYS.INK}, ${STAYS.INK_DEEP})`,
           color: GOLD,
         }}>
           <h2 id="auth-modal-title" style={{ margin: 0, fontSize: FS.xl + 1, fontFamily: serif_, fontWeight: 600 }}>

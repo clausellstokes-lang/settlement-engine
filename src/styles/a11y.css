@@ -157,10 +157,10 @@ a,
   align-items: center;
   padding: 8px 16px;
   z-index: 2000;
-  background: var(--oc-ink-deepest);
+  background: var(--stay-dark);
   color: #e8c98a;
   --sf-link-ink: #e8c98a; /* the links' sign on focus keeps its own ink on its dark ground (below) */
-  --sf-focus: var(--sem-page-bg);
+  --sf-focus: var(--stay-paper);
   font-weight: 700;
   text-decoration: none;
   transition: top 0.15s ease;

@@ -43,7 +43,7 @@ import { useContext } from 'react';
 import { useIconsOn } from './IconsContext.js';
 import { IconBlotContext } from './IconBlotContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { FS, RED } from '../theme.js';
+import { FS, RED, inked } from '../theme.js';
 
 export { IconBlotContext };
 
@@ -51,11 +51,11 @@ const TONES = {
   // THE OC INSTRUMENT BASE FACE (organic craft §2): quiet machined parchment,
   // ink glyph, perceivable gold-hairline boundary — the reserved instrument
   // tokens (--oc-btn-*), AA / 1.4.11 pinned in contrast.test.js.
-  default:  { bg: 'var(--oc-btn-fill)',         fg: 'var(--oc-btn-ink)', border: 'var(--oc-btn-border)', hover: '#fffbf5' },
+  default:  { bg: 'var(--oc-btn-fill)',         fg: 'var(--oc-btn-ink)', border: 'var(--oc-btn-border)', hover: inked('#fffbf5') },
   primary:  { bg: '#a0762a',                    fg: '#ffffff', border: '#a0762a', hover: '#8c651e' },
-  ghost:    { bg: 'transparent',                fg: '#6b5340', border: 'transparent', hover: 'rgba(160,118,42,0.08)' },
-  active:   { bg: 'rgba(160,118,42,0.12)',      fg: '#1b1408', border: '#a0762a', hover: 'rgba(160,118,42,0.18)' },
-  danger:   { bg: '#fff',                       fg: RED, border: '#c89a9a', hover: '#fff5f5' },
+  ghost:    { bg: 'transparent',                fg: inked('#6b5340'), border: 'transparent', hover: 'rgba(160,118,42,0.08)' },
+  active:   { bg: 'rgba(160,118,42,0.12)',      fg: inked('#1b1408'), border: '#a0762a', hover: 'rgba(160,118,42,0.18)' },
+  danger:   { bg: inked('#ffffff'),             fg: RED, border: inked('#c89a9a'), hover: inked('#fff5f5') },
   // Borderless white glyph for use ON a saturated/colored surface (e.g. a
   // dismiss × on a fixed toast/banner). The only tone whose contrast is
   // guaranteed by its host, not the app background — reach for it only when
@@ -99,7 +99,7 @@ const SIZES = {
  * Pinned in tests/components/lookPanelsIconButton.test.jsx.
  */
 const WORD_INK = {
-  danger: 'var(--oc-rubric)',
+  danger: 'var(--oc-red, var(--oc-rubric))',
   primary: 'var(--oc-ink-deepest)',
   active: 'var(--oc-ink-deepest)',
   inverse: TONES.inverse.fg,

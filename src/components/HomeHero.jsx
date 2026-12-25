@@ -37,7 +37,7 @@ import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { INK, BODY, BORDER, sans, serif_, SP, FS, LANDING_MAX } from './theme.js';
+import { INK, BODY, BORDER, PARCH, PARCH_100, sans, serif_, SP, FS, LANDING_MAX } from './theme.js';
 import {
   ANON_SIZES, SIZE_LADDER, signInUnlocksClause,
 } from '../config/tierFacts.js';
@@ -337,7 +337,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
         maxWidth: bare ? 'none' : LANDING_MAX,
         margin: bare ? 0 : `${SP.xl}px auto ${SP.xxl}px`,
         padding: bare ? 0 : `${SP.xxl}px ${SP.xl}px`,
-        background: bare ? 'transparent' : `linear-gradient(180deg, #FBF5E6 0%, #F4EAD0 100%)`,
+        background: bare ? 'transparent' : `linear-gradient(180deg, ${PARCH} 0%, ${PARCH_100} 100%)`,
         border: bare ? 'none' : `1px solid ${BORDER}`,
         fontFamily: sans,
         textAlign: 'center',

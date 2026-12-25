@@ -56,7 +56,7 @@
 .sg .gx-notice-row p { margin: 0; }
 .sg .gx-more { margin: var(--space-6) 0 0; text-align: center; }
 /* what failed, said beside it: a plain line in the alert lines' house ink */
-.sg .gx-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-rubric); }
+.sg .gx-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-red, var(--oc-rubric)); }
 .sg .gx-told { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
 
 /* the listing (SITE-PAGE GALLERY 12, the owner's order of 21:52 UTC on 2026-12-15): NO BOX, it lies on the paper as

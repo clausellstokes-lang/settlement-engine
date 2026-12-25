@@ -288,12 +288,12 @@ describe('the editor halo is an optional prop on two shared primitives', () => {
     // This is the literal, in the shape tests/design/houseBloom.test.js already uses for
     // the bloom's own 34 %: design section 3 halo (2) ratified a near-opaque warm umber,
     // darker than the two scrims it is laid beside, and that is a VALUE.
-    expect(EDITOR_GROUND).toBe('color-mix(in srgb, var(--oc-ink-deepest) 76%, transparent)');
+    expect(EDITOR_GROUND).toBe('color-mix(in srgb, var(--stay-dark) 76%, transparent)'); // the near-black that stays by night: the same #1B1408
 
     // Anchored: the painted surface really carries that exact literal, so the equality
     // above pins what a DM sees and not merely a module constant nothing reads.
     const { container } = render(popupOf({ editorHalo: true }));
     const scrim = container.querySelector('[data-testid="causality-popup-scrim"]');
-    expect(scrim.style.background).toBe('color-mix(in srgb, var(--oc-ink-deepest) 76%, transparent)');
+    expect(scrim.style.background).toBe('color-mix(in srgb, var(--stay-dark) 76%, transparent)');
   });
 });

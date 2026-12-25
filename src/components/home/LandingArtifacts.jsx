@@ -130,7 +130,7 @@ export function Chip({ rubric = false, children, style }) {
 
 // ── 02 · Brief — the mini dossier, frozen real engine output ────────────────
 // The bar's spaced capitals (CURES LOOK 4, (h1)(b)): the size and terrain line and the population, on the dark.
-export const BAR_INK = 'var(--oc-btn-blotwash)'; // #E6DBC6
+export const BAR_INK = 'var(--stay-wash)'; // #E6DBC6, by day and by night: the bar under it is always dark
 const BAR_CAPS = { fontFamily: sans, fontSize: FS['14'], fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: BAR_INK };
 export function MiniDossierCard() {
   const tabs = tl('brief.tabs') || [];

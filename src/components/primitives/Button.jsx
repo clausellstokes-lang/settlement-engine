@@ -6,7 +6,7 @@ import { launchControlsShown } from '../../lib/launchGate.js';
 import { chromeFontSize, PRESSED_FLOOR } from '../../design/proseScale.js';
 import {
   AMBER, AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG,
-  GOLD, GOLD_SOFT, GOLD_TXT, INK, RED, RED_BG, R, SECOND, SP,
+  GOLD, GOLD_SOFT, GOLD_TXT, RED, RED_BG, R, SECOND, SP, STAYS,
   SLATE, SLATE_BG, SLATE_DEEP, sans, swatch, launchSkin,
 } from '../theme.js';
 
@@ -19,7 +19,7 @@ const VARIANTS = {
   // 2.4:1 and failed AA; ink-on-gold also reads more "parchment cartouche".
   primary: {
     bg: GOLD,
-    fg: INK,
+    fg: STAYS.INK, // gold carries dark letters, by day and by night
     border: GOLD,
     shadow: 'none',
   },

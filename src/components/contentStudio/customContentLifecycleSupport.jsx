@@ -1,4 +1,4 @@
-import { BODY, FS, swatch } from '../theme.js';
+import { BODY, FS, swatch, seenThrough } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { getCustomContentCategory, getCustomContentField } from '../../domain/content/customContentManifest.js';
 import { statusCase } from '../../domain/display/labelCase.js';
@@ -63,7 +63,7 @@ export function StatusNotice({ children }) {
         marginTop: 8,
         padding: '7px 9px',
         borderLeft: `3px solid ${swatch.success}`,
-        background: `${swatch.success}0d`,
+        background: seenThrough(swatch.success, '0d'),
         color: BODY,
         fontSize: proseFontSize(FS.xs, mobile),
         lineHeight: 1.45,
@@ -84,7 +84,7 @@ export function ErrorNotice({ children }) {
         marginTop: 8,
         padding: '7px 9px',
         borderLeft: `3px solid ${swatch.danger}`,
-        background: `${swatch.danger}0d`,
+        background: seenThrough(swatch.danger, '0d'),
         color: BODY,
         fontSize: proseFontSize(FS.xs, mobile),
         lineHeight: 1.45,

@@ -317,7 +317,7 @@ describe('the sign-in dialog\'s head band, flat again (FIXES 5)', () => {
     const src = readFileSync(join(OUT_DIR, '..', '..', 'components', 'AuthModal.jsx'), 'utf8');
     const m = /aria-labelledby="auth-modal-title"[\s\S]*?>\s*\{\/\* Header \*\/\}\s*<div style=\{\{([\s\S]*?)\}\}>\s*<h2 id="auth-modal-title"/.exec(src);
     expect(m, 'the band is the dialog\'s first element').not.toBeNull();
-    expect(m[1]).toMatch(/background: `linear-gradient\(to right, \$\{INK\}, \$\{INK_DEEP\}\)`/);
+    expect(m[1]).toMatch(/background: `linear-gradient\(to right, \$\{STAYS\.INK\}, \$\{STAYS\.INK_DEEP\}\)`/); // the same two darks, by day and by night (theme.js, STAYS)
   });
 });
 

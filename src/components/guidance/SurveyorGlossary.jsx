@@ -22,7 +22,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
-import { BODY, FS, GOLD, INK, SP, sans, swatch } from '../theme.js';
+import { BODY, FS, GOLD, INK, SP, sans, swatch, seenThrough } from '../theme.js';
 import { glossaryEntryFor } from '../../domain/display/glossary.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -113,7 +113,7 @@ export default function SurveyorGlossary({ id, children, style }) {
           display: 'inline', minHeight: 0, padding: 0, border: 'none', background: 'transparent',
           color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit',
           lineHeight: 'inherit', textDecoration: 'underline', textDecorationStyle: 'dotted',
-          textDecorationColor: `${GOLD}99`, textUnderlineOffset: 3, cursor: 'help', whiteSpace: 'normal',
+          textDecorationColor: seenThrough(GOLD, '99'), textUnderlineOffset: 3, cursor: 'help', whiteSpace: 'normal',
           ...style,
         }}
       >

@@ -20,7 +20,7 @@
 .oc-m-press:active { transform: translateY(1px) scale(0.985); }
 /* 10 · warm-dim — the room dims warm behind a modal plate; the overlay's color
    is mixed from the deep ink token (in-palette by construction). */
-.oc-m-warmdim { background-color: color-mix(in srgb, var(--oc-ink-deepest) 58%, transparent); animation: oc-warmdim var(--oc-motion-settle) var(--oc-ease-ink) both; }
+.oc-m-warmdim { background-color: color-mix(in srgb, var(--stay-dark) 58%, transparent); animation: oc-warmdim var(--oc-motion-settle) var(--oc-ease-ink) both; }
 @keyframes oc-warmdim {
   from { opacity: 0; }
   to   { opacity: 1; }

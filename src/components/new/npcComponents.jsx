@@ -2,7 +2,7 @@ import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
 import { personCardId } from '../../domain/voices/cardIds.js'; import { churchLineShown, houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { Fragment, useState, useMemo } from 'react';
-import { FS, MUTED, swatch } from '../theme.js';
+import { FS, MUTED, swatch, seenThrough } from '../theme.js';
 import { edged } from '../../design/edgedBox.js';
 import { catColor } from './design';
 import { serif } from './Primitives';
@@ -110,10 +110,10 @@ export function NPCCategoryGroup({
   return (
     <div style={{marginBottom:14}}>
       <button type="button" aria-expanded={open} onClick={()=>setOpen(v=>!v)} style={{width:'100%',display:'flex',alignItems:'center',gap:8,background:'none',border:'none',cursor:'pointer',padding:'4px 0',WebkitTapHighlightColor:'transparent',marginBottom:open?8:0}}>
-        <div style={{height:1,flex:1,background:`${color}35`}}/>
+        <div style={{height:1,flex:1,background:seenThrough(color, '35')}}/>
         <span style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:700,color,textTransform:'uppercase',letterSpacing:'0.07em',flexShrink:0}}>{displayLabel} ({filtered.length})</span>
         <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED,flexShrink:0}}>{open?'▾':'▴'}</span>
-        <div style={{height:1,flex:1,background:`${color}35`}}/>
+        <div style={{height:1,flex:1,background:seenThrough(color, '35')}}/>
       </button>
       {open && sorted.map((npc, index) => (
         <NPCInlineCard
@@ -188,7 +188,7 @@ export function ConflictCard({conflict:c}) {
   return (
     <div style={{background:swatch['#FAF8F4'],border:'1px solid #e8c0c0',borderLeft:'3px solid #8b2e2e',padding:'12px 14px',marginBottom:10}}>
       <div style={{display:'flex',alignItems:'baseline',gap:8,marginBottom:6}}>
-        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:d.color,background:`${d.color}18`,padding:'1px 6px',letterSpacing:'0.05em'}}>{d.label}</span>
+        <span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:800,color:d.color,background:seenThrough(d.color, '18'),padding:'1px 6px',letterSpacing:'0.05em'}}>{d.label}</span>
         {/* ROUND THREE (the cut's #389 "Moderate tensionMilitary Council against …"): a space the copied text keeps between the
             pill and the parties; a whitespace text node between flex items does not move the layout. */}
         {' '}
@@ -394,7 +394,7 @@ export function NPCInlineCard({
   return (
     <div ref={focusRef} id={entityAnchor('npc', npc)} style={{
       background:swatch['#FAF8F4'],
-      ...edged(`1px solid ${color}20`, `3px solid ${color}`),
+      ...edged(`1px solid ${seenThrough(color, '20')}`, `3px solid ${color}`),
       marginBottom:6,overflow:'hidden',
     }}>
       <button type="button" aria-expanded={open} onClick={()=>setOpen(v=>!v)} style={{width:'100%',display:'flex',alignItems:'center',gap:8,padding: hasSubline ? '8px 12px 0' : '8px 12px',background:'none',border:'none',cursor:'pointer',textAlign:'left',WebkitTapHighlightColor:'transparent'}}>
@@ -435,7 +435,7 @@ export function NPCInlineCard({
       {!hasSubline && <CardRoots npc={npc} settlement={placeSettlement} inset={12} />}
       {!hasSubline && <CardVoice kind="person" id={personCardId(npc)} settlement={placeSettlement} inset={12} />}
       {open && (
-        <div style={{padding:'0 12px 10px',borderTop:`1px solid ${color}15`}}>
+        <div style={{padding:'0 12px 10px',borderTop:`1px solid ${seenThrough(color, '15')}`}}>
           {workbenchOpen() && canAuthorNpc && npc?.id != null && (
             <div style={{display:'flex',justifyContent:'flex-end',marginTop:6}}>
               <Button variant="ghost" size="sm" onClick={() => focusEntity?.(String(npc.id))}>
