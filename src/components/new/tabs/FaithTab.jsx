@@ -43,7 +43,7 @@ import {
   FaithCreedLines, FaithGroundLines, FaithNicheGlance, FaithSeatLines, faithDeskReadings, warFaithDeskRungs,
 } from './WarFaithDesk.jsx';
 import { useStore } from '../../../store/index.js'; import { useLiveCampaigns } from '../../dossier/pastPage.js';
-import NameColumns from '../../primitives/NameColumns.jsx';
+import NameColumns, { LABEL_VALUE_ROOM } from '../../primitives/NameColumns.jsx';
 import { realmPantheonCampaign } from './faithView.js';
 
 const PantheonPanel = lazy(() => import('../../map/PantheonPanel.jsx'));
@@ -62,7 +62,7 @@ function FieldBlock({ rows }) {
           two band words; the pantheon moves up to nine of them, and nine full-width
           lines of three words each is the shape the order names. Below six the
           primitive renders the single column this block rendered before. */}
-      <NameColumns count={rows.length}>
+      <NameColumns count={rows.length} style={LABEL_VALUE_ROOM}>
         {orderByName(rows, (row) => row.channelWord).map((r) => (
           <div key={r.channel} data-testid="faith-field-row" className="lk-faith-channel">
             <span className="lk-faith-strong lk-faith-cap">{r.channelWord}</span>

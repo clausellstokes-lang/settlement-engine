@@ -25,12 +25,12 @@ import { swatch } from '../../theme.js';
 export const TAB_GOOD = swatch['#1A5A28']; // strong / viable / surplus / allied
 export const TAB_WARN = swatch['#A0762A']; // fair / friction / moderate
 export const TAB_WEAK = swatch['#8A4010']; // weak (amber-brown, distinct from bad)
-export const TAB_BAD  = swatch['#8B1A1A']; // critical / not-viable / deficit / hostile
+export const TAB_BAD  = swatch.danger; // critical / not-viable / deficit / hostile
 
 // Faction / service category colors (Overview institution + faction grids).
 export const TAB_CATEGORY_COLORS = Object.freeze({
   government:     swatch['#2A3A7A'],
-  military:       swatch['#8B1A1A'],
+  military:       swatch.danger,
   economy:        swatch['#A0762A'],
   religious:      swatch['#1A5A28'],
   magic:          swatch['#5A2A8A'],
@@ -39,7 +39,7 @@ export const TAB_CATEGORY_COLORS = Object.freeze({
   Essential:      swatch['#6B5340'],
   Crafts:         swatch['#7A4A1A'],
   Infrastructure: swatch['#1A4A5A'],
-  Defense:        swatch['#8B1A1A'],
+  Defense:        swatch.danger,
   Entertainment:  swatch['#7A1A5A'],
   Adventuring:    swatch['#1A5A3A'],
 });

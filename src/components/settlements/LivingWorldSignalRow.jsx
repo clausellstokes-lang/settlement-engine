@@ -21,7 +21,7 @@ import { BAND_COLOR } from '../../domain/state/bands.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
-const RED = swatch['#8B1A1A'];
+const RED = swatch.danger;
 // War-weary + standing hues reuse the AA-vetted band steps so the war/faith
 // pip text clears 4.5:1 on the card cream (the old #8a4010 / raw greens were
 // un-migrated copies of values the bands already darkened).

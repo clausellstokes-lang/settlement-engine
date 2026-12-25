@@ -6,7 +6,7 @@
  * own detector (`tests/helpers/pageLaws/law1Band.mjs :: law1cBand`, rule `1c-band/quiet`).
  *
  * The page the detector reads is rebuilt from the record as the tabs print it: the Foundations row
- * (`Law & order · <band>`, SubstrateTab.jsx through `foundationBandShown`) and the Overview's Safety tag
+ * (`Law and order · <band>`, SubstrateTab.jsx through `foundationBandShown`) and the Overview's Safety tag
  * (`labelBands.js :: safetyBandOf`). Births are the census's own (CENSUS-3 seedcfg.mjs: the r2r-, r2s- and bar0- arms).
  *   1. THE FOUR REAL ROWS of the wide read (bar0-hamlet-calm-rand-33, -36, bar0-thorp-calm-rand-32: Critical;
  *      bar0-hamlet-calm-rand-34: Collapsed) print "Strained"; each is the POSITIVE CONTROL: on the model's own band
@@ -59,7 +59,7 @@ const bandsOf = (s) => { const model = String(bandForVariable(s, 'law_order')); 
 /** The two printed facts the detector reads, rebuilt from the record. @param {any} s @param {string} band */
 const pageOf = (s, band) => {
   const label = s?.economicState?.safetyProfile?.safetyLabel;
-  return { 'Summary/Foundations': [`Law & order · ${cap(band)}`], 'Summary/Overview': ['Safety', String(safetyBandOf(label) ?? label)] };
+  return { 'Summary/Foundations': [`Law and order · ${cap(band)}`], 'Summary/Overview': ['Safety', String(safetyBandOf(label) ?? label)] };
 };
 const quietHits = (/** @type {string} */ seed, /** @type {string} */ band) => law1cBand({ record: town(seed), tabs: pageOf(town(seed), band), town: seed }).filter((x) => x.law === '1c-band/quiet');
 
@@ -107,8 +107,8 @@ describe('BAR5-BAND LB1: a quiet place without an office of the law prints its l
       expect(quietPlaceKeepsLaw(s), `${seed}: the floor stands`).toBe(true);
       expect(lawBandOf(s), `${seed}: the one home reads the floor`).toBe('strained');
       expect(b.shown, `${seed}: the row prints the floor`).toBe('strained');
-      expect(quietHits(seed, b.model).map((x) => x.line), `${seed}: POSITIVE CONTROL: the page at the base is the rule's instance`).toEqual([`Law & order · ${cap(model)}`]);
-      expect(quietHits(seed, b.shown).map((x) => x.line), `${seed}: the page at the tip prints "Law & order · Strained" and is no instance`).toEqual([]);
+      expect(quietHits(seed, b.model).map((x) => x.line), `${seed}: POSITIVE CONTROL: the page at the base is the rule's instance`).toEqual([`Law and order · ${cap(model)}`]);
+      expect(quietHits(seed, b.shown).map((x) => x.line), `${seed}: the page at the tip prints "Law and order · Strained" and is no instance`).toEqual([]);
     }), 'every row the strict second check let stand');
   });
 
@@ -136,7 +136,7 @@ describe('BAR5-BAND LB1: a quiet place without an office of the law prints its l
 });
 
 // WORDS-2, the tenth chair's RULING G9 (1) (E2's census #3+4): where the place's own crime makes it Unsafe (a plain stored
-// label below Moderate), "Law & order" does not read Adequate: the band is capped at `strained`, as under a crime wave.
+// label below Moderate), "Law and order" does not read Adequate: the band is capped at `strained`, as under a crime wave.
 // Red first by name on 0ec96f13d8: C dp-city-12, -140, -143 printed "Adequate" beside "Unsafe". The control, a rung set by a
 // crisis (C dp-city-34, "Volatile — Succession Crisis"), keeps its band.
 describe('G9 (1): the place\'s own crime caps the law\'s band', () => {

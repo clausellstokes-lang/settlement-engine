@@ -423,6 +423,8 @@ export const HOUSE_LABEL_WORDS = Object.freeze({
   'Small prison/stocks': 'Small prison and stocks',
   'Palace/government complex': 'Palace and government complex',
   'Access to external mill': 'Access to a mill',
+  'Bowyer & fletcher': 'Bowyer and fletcher',
+  'Bowyers & fletchers (guild)': 'Bowyers and fletchers (guild)',
 });
 const PLURAL_BY_LOWER = new Map(
   Object.entries(HOUSE_LABEL_PLURALS).map(([key, label]) => [key.toLowerCase(), label]),

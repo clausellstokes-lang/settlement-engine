@@ -2,8 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
   BODY,
-  BORDER,
-  CARD_ALT,
   FS,
   INK,
   RED,
@@ -14,15 +12,13 @@ import Button from '../primitives/Button.jsx';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import { t } from '../../copy/index.js';
 import { REPORT_REASONS_DRAWN, REPORTS_GO } from './galleryUtils.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { LINE_FIELD } from '../account/accountTheme.js';
 
 /**
  * `trigger` (GALLERY VISITOR 1): a host that draws the press itself (the Gallery settlement's box draws it as an action line) hands
  * a function given `{ onClick, disabled }`; without one the press is the button below, as it was. The dialog is the same either way.
  */
 export default function GalleryReportDialog({ dossier, auth, disabled, onReport, label = 'settlement', trigger = null, onSignIn = null }) {
-  const mobile = useIsMobile();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('unsafe_content');
   const [body, setBody] = useState('');
@@ -100,29 +96,21 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
           onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); onCancel(); } }}
           style={{ display: 'grid', gap: SP.md, padding: `${SP.sm}px 0`, minWidth: 0 }}
         >
-          <h2 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.lg, fontWeight: 950 }}>
+          <h2 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS['16'], fontWeight: 700 }}>
             Report {label}
           </h2>
-          <label htmlFor="gallery-report-reason" style={{ display: 'grid', gap: 6, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900 }}>
+          <label htmlFor="gallery-report-reason" style={{ display: 'grid', gap: 6, color: INK, fontFamily: sans, fontSize: FS['14'], fontWeight: 700 }}>
             Reason
             <select
               id="gallery-report-reason"
               value={reason}
               onChange={event => setReason(event.target.value)}
-              style={{
-                minHeight: 44,
-                border: `1px solid ${BORDER}`,
-                background: CARD_ALT,
-                color: INK,
-                fontFamily: sans,
-                fontSize: FS.sm,
-                padding: '8px 10px',
-              }}
+              style={{ ...LINE_FIELD, fontSize: FS['16'], minHeight: 44, justifySelf: 'start', maxWidth: '100%' }}
             >
               {REPORT_REASONS_DRAWN.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select>
           </label>
-          <label htmlFor="gallery-report-notes" style={{ display: 'grid', gap: 6, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900 }}>
+          <label htmlFor="gallery-report-notes" style={{ display: 'grid', gap: 6, color: INK, fontFamily: sans, fontSize: FS['14'], fontWeight: 700 }}>
             Notes
             <textarea
               id="gallery-report-notes"
@@ -131,24 +119,15 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
               onChange={event => setBody(event.target.value)}
               maxLength={2000}
               rows={5}
-              style={{
-                resize: 'vertical',
-                border: `1px solid ${BORDER}`,
-                background: CARD_ALT,
-                color: INK,
-                fontFamily: sans,
-                fontSize: FS.sm,
-                lineHeight: 1.5,
-                padding: SP.sm,
-              }}
+              style={{ ...LINE_FIELD, fontSize: FS['16'], resize: 'vertical', lineHeight: 1.5 }}
             />
           </label>
-          <div style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.45 }}>
+          <div style={{ color: BODY, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.45 }}>
             {REPORTS_GO}
           </div>
           {error && (
             // role=alert (SB5): the failure appears after the user acts, so it must interrupt assistive tech (WCAG 4.1.3).
-            <div role="alert" style={{ paddingLeft: SP.md + 2, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 850, lineHeight: 1.5 }}>
+            <div role="alert" style={{ paddingLeft: SP.md + 2, color: RED, fontFamily: sans, fontSize: FS['14'], fontWeight: 850, lineHeight: 1.5 }}>
               {error}
             </div>
           )}

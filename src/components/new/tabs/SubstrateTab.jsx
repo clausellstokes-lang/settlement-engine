@@ -33,7 +33,7 @@ import { useMemo } from 'react';
 import { activeConditionWords, conditionsSentence } from '../../../domain/display/conditionWords.js';
 import { deriveMagicRelianceView } from '../../../domain/display/dossierViewModel.js';
 import { FOUNDATIONS_COPY, foundationRowsShown } from '../../../domain/display/foundationRowsShown.js'; // the rows, their words and their order: the printed chapter's one reading too
-import NameColumns from '../../primitives/NameColumns.jsx';
+import NameColumns, { LABEL_VALUE_ROOM } from '../../primitives/NameColumns.jsx';
 
 /**
  * `band` is the MODEL band (the machine value, kept on data-band so tests and tooling still read one
@@ -86,7 +86,7 @@ export default function SubstrateTab({ settlement, reader = false }) {
           Each row is a row of the kit's field list, its band word at the right edge
           of its column exactly as it sat at the right edge of the page. */}
       <div className="lk-foundations-rows">
-        <NameColumns count={rows.length}>
+        <NameColumns count={rows.length} style={LABEL_VALUE_ROOM}>
           {rows.map(row => (
             <div key={row.key} data-substrate-row className="lk-fields__row lk-foundations-row">
               <span className="lk-fields__label">{labelWords(row.label)}</span>

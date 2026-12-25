@@ -110,7 +110,7 @@ describe('the War tab in the kit\'s devices, on every face', () => {
   it('maker, a town at war: a kit page whose blocks are section heads, its wars, unit and treaty entries, the DM truth the kit\'s fold, and no box of the old tab', () => {
     const { container } = render(<WarTab settlement={homeTown()} {...FACES.maker} />);
     expect(container.querySelector('article.lk-page.lk-war-page[data-testid="war-tab"]'), 'the kit page').toBeTruthy();
-    expect(heads(container)).toEqual(['War', 'The war', 'Muster & condition', 'Units abroad, as this town believes', 'Treaty',
+    expect(heads(container)).toEqual(['War', 'The war', 'Muster and condition', 'Units abroad, as this town believes', 'Treaty',
       'What this town believes of its neighbours']);
     // RE-AIMED (the owner's words of 2026-12-25: "replace anything that says DM secret only or such immersion breaking language"): the head began with "DM ·"; the clerk's line stands under it
     expect(container.querySelector('[data-testid="war-beliefs"] > p')?.textContent).toBe('The clerk’s own inference, kept out of the record.');

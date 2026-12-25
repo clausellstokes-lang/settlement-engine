@@ -52,7 +52,7 @@ const foundation = (T, row) => {
   return x ? { ...x, word: x.text.split(' · ')[1].trim() } : null;
 };
 export function stateWords(T) {
-  const band = foundation(T, 'Law & order');
+  const band = foundation(T, 'Law and order');
   const safety = labelled(T, 'Summary/Overview', 'Safety');
   const prosperity = labelled(T, 'Summary/Overview', 'Prosperity');
   const stability = labelled(T, 'Systems/Power', 'Stability');
@@ -116,7 +116,7 @@ export const RULES = [
   // (held by BAR5-SAFETY) the law's calm prose under a band the page prints Collapsed, where a crisis, a crime wave or an
   // unsafe word stands behind the band (a calm small place's Collapsed is BAR5-BAND's: 9a.band-quiet)
   pair('9a.collapsed', CALM_LAW, (T, W) => (W.bandWord === 'Collapsed' && (W.crisis || W.wave || (W.safetyWord && !SAFE_WORD.test(W.safetyWord))) ? W.band : null),
-    'the page prints Law & order · Collapsed (under a crisis, a crime wave or an unsafe word); this unmarked line says crime is answered', { held: 'BAR5-SAFETY' }),
+    'the page prints Law and order · Collapsed (under a crisis, a crime wave or an unsafe word); this unmarked line says crime is answered', { held: 'BAR5-SAFETY' }),
 
   // (held by BAR5-BAND) the band itself on a quiet small place: LB1's four conditions
   {
@@ -126,7 +126,7 @@ export const RULES = [
       if (W.crisis || W.wave || !W.safetyWord || !SAFE_WORD.test(W.safetyWord)) return [];
       const lawHouse = (T.record?.institutions || []).some((x) => /\b(court|courthouse|justice|magistrat|watch|constab|sheriff|guardhouse|gaol|jail|prison)\b/i.test(x?.name || ''));
       if (lawHouse) return [];
-      return [{ at: { ...W.band, sentence: W.band.text }, against: W.safety, why: `Law & order · ${W.bandWord} on a quiet place with no office of the law, no crisis, no crime wave, Safety ${W.safetyWord}` }];
+      return [{ at: { ...W.band, sentence: W.band.text }, against: W.safety, why: `Law and order · ${W.bandWord} on a quiet place with no office of the law, no crisis, no crime wave, Safety ${W.safetyWord}` }];
     },
   },
 
@@ -189,7 +189,7 @@ export const RULES = [
   // the lawless service line where the page keeps a court and a gaol (C172465)
   pair('9a.lawless', /\bThe law here is slow and easily outbid\b/,
     (T, W) => (W.bandWord && /^(Adequate|Strong|Secure|Robust)$/.test(W.bandWord) ? find(T, /\b(keeps its own court and its own gaol|A functioning court and prison mean|With a functioning court and a prison)\b/) : null),
-    (h, ag) => `the page prints "${ag.sentence}" and Law & order Adequate or better; this service line says the law is easily outbid`),
+    (h, ag) => `the page prints "${ag.sentence}" and Law and order Adequate or better; this service line says the law is easily outbid`),
 
   // walls too thinly manned against forces in good order (C80552)
   pair('9a.manned', /\btoo few people man them\b/,
@@ -263,7 +263,7 @@ export const RULES = [
     (h, ag) => `the page prints "${ag.sentence || ag.text}"; this line says a poor year does not leave the tables empty`),
   // (held by BAR5-FOOD (b)) the table's fish where the page marks the fishing stopped (C90582; bar read C17290)
   pair('9c.fish-stopped', /\b(food is fish from the local waters|is the day's catch|salted fish beside it)\b/,
-    (T) => { const c = T.cards.find((c) => /fish/i.test(c.name) && c.marked); if (c) return { tab: 'Systems/Institutions', i: c.headIdx, text: c.head, sentence: c.head + ' (marked)' }; return find(T, /^Fish & maritime produce Stopped by the\b/, ['Systems/Economics']); },
+    (T) => { const c = T.cards.find((c) => /fish/i.test(c.name) && c.marked); if (c) return { tab: 'Systems/Institutions', i: c.headIdx, text: c.head, sentence: c.head + ' (marked)' }; return find(T, /^Fish and maritime produce Stopped by the\b/, ['Systems/Economics']); },
     (h, ag) => `the page marks the fishing stopped ("${ag.sentence || ag.text}"); this food line puts the catch on the table unmarked`, { held: 'BAR5-FOOD' }),
   // carts bring in what the record (and the page) says comes by magic (C177322)
   pair('9c.carts', /\bcarts bring in\b/,

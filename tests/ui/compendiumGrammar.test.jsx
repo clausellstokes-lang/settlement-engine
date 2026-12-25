@@ -1020,7 +1020,7 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     // RE-AIMED (rows 1316 to 1355): every value of the same query, against the words the page prints now.
     check('food', P); // the pressures' block holds "food": all nine (the sixteen measures moved, row 1354)
     check('pushes', P); // the pressures' line says "What pushes a settlement to act." (2026-12-25; it opened "The strains that push")
-    check('ruin', ['New & lost steadings', 'The Great Calamity', 'Relic ruin']);
+    check('ruin', ['New and lost steadings', 'The Great Calamity', 'Relic ruin']);
     check('seat', ['Secure office']);
     check('band', ['Abandoned site']);
     check('no preset', 0); // row 1321: the two dormant systems left the page

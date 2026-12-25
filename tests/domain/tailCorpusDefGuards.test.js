@@ -114,7 +114,7 @@ const REWORDED = [
   { batch: 6, pool: 'DS-DEF-11::UNWALLED-SMALL', vid: 4, gone: /nothing has yet come against it/, rows: 'C18 UNWALLED: 27 of 78 towns hold a past Occupation or Siege' },
   { batch: 6, pool: 'DS-DEF-5::garrison PRESENT', vid: 3, gone: /Everyone entering/, rows: 'C18 garrison: 17 of 64 towns keep an underground house reached by passages under the town' },
   { batch: 6, pool: 'DS-DEF-4::structure semi-organized', vid: 1, gone: /not coordinated enough to have a head/, rows: 'C18 structure: 14 of 53 towns hold a criminal power among the powers' },
-  { batch: 6, pool: 'DS-DEF-3::Moderate', vid: 5, gone: /keeps order well enough by itself/, rows: 'C18 Moderate: 22 of 36 towns read Law & order Critical or Collapsed' },
+  { batch: 6, pool: 'DS-DEF-3::Moderate', vid: 5, gone: /keeps order well enough by itself/, rows: 'C18 Moderate: 22 of 36 towns read Law and order Critical or Collapsed' },
   { batch: 6, pool: 'DS-DEF-3::Moderate', vid: 6, gone: /no great need of anyone yet/, rows: 'v5\'s sibling: 23 of 34 towns, the same' },
   { batch: 6, pool: 'DS-DEF-8::override: INTERNAL PRESSURE (famine)', vid: 1, gone: /The guards' rations/, rows: 'C18 DS-DEF-8: a militia only (r2s-famine-village-1)' },
   { batch: 6, pool: 'DS-DEF-11::WALLED-STRAINED', vid: 1, gone: /defences are sound/, rows: 'C18 WALLED: readiness Vulnerable beside "sound"' },

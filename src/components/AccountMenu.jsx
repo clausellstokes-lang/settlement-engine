@@ -269,7 +269,9 @@ export default function AccountMenu({
   // (at 320 the slip is 10 px tall: measured, the chair's stop). Signed in, a name that does not stand whole at 12 in the slip
   // gives its place to the member's circle (the Account's own avatar, the picture or the initial), the same control pressing.
   const WORD_FLOOR = 12;
-  const nameMax = Math.max(WORD_FLOOR, slipFont(layout.s));
+  // AS LARGE AS THE PLATE CARRIES (2026-12-25; docs/BRAND_AND_STYLE.md, 4): 14 px where the slip holds such a line inside its rule, at every
+  // desk; a name too long for it steps down to the floor before the circle takes its place.
+  const nameMax = slip.h >= 16 ? 14 : Math.max(WORD_FLOOR, slipFont(layout.s));
   const nameRef = useRef(null);
   const countRef = useRef(null);
   const countShown = Math.min(normalizeUnreadCount(messageUnreadCount), 10);
@@ -284,15 +286,16 @@ export default function AccountMenu({
     let live = true;
     const fit = () => {
       if (!live) return;
-      const size = nameMax;
-      el.style.fontSize = px(size);
-      setNameSize(size);
       // THE NUMBER BESIDE THE NAME (MESSAGES 2): the name alone decides the circle, as before the number; beside the number a long
       // name is shortened, and where fewer than about four letters of it would be left the circle takes its place.
       const count = countRef.current;
       if (count) count.style.display = 'none';
+      let size = nameMax;
+      el.style.fontSize = px(size);
+      while (size > WORD_FLOOR && el.scrollWidth > el.clientWidth) el.style.fontSize = px(--size);
       const alone = el.scrollWidth > el.clientWidth;
-      if (count) count.style.display = '';
+      if (count) { count.style.display = ''; count.style.fontSize = px(size); }
+      setNameSize(size);
       const short = el.scrollWidth > el.clientWidth && el.clientWidth < SHORTEST_NAME;
       setCircle(alone || short || slip.h < WORD_FLOOR);
     };
@@ -509,8 +512,8 @@ export default function AccountMenu({
           />
           <MenuRow
             icon={<CreditCard size={15} />}
-            label="Plan & credits"
-            ariaLabel={creditBalance == null ? undefined : `Plan & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} left`}
+            label="Plan and credits"
+            ariaLabel={creditBalance == null ? undefined : `Plan and credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} left`}
             trailing={creditBalance == null ? undefined : <span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} {creditBalance === 1 ? 'credit' : 'credits'}</span>}
             onClick={choose(onManageSubscription)}
           />

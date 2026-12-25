@@ -100,7 +100,7 @@ const CEILINGS = Object.freeze({
   // apparatus / oxblood critical); the ImpactRow radius and the panel's z-axis
   // drop-shadow (with its rgba) were struck (depth is a rule, not elevation).
   // Lowered again (C4c-d, THE ERRATUM SLIP — WhatChangedPanel materials pass):
-  // borderRadius 1072→1071. The "what changed & why" card de-rounded to a
+  // borderRadius 1072→1071. The "what changed and why" card de-rounded to a
   // rule-framed correction slip (container borderRadius:R.md struck); regressions
   // now read in the oxblood erratum voice, improvements in neutral ink.
   // Lowered again (C4c-e, THE POSTED BILL — ServicesTab de-round pass):

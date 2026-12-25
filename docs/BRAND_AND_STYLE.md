@@ -239,7 +239,7 @@ because brown ink cannot be read there.
 | `--sem-cta-primary` | `#C9A24C` | The same gold. |
 | `--color-gold-400` | `#D9B566` | Gold words on dark. |
 | `--sem-cta-primary-hover` | `#D9B566` | The same gold. |
-| `--color-gold-700` | `#8C6F32` | Gold pressed down. A line. Too pale for small words; the chosen tab of the sign-in form, at 14 px, still wears it. |
+| `--color-gold-700` | `#8C6F32` | Gold pressed down. A line. Too pale for small words. |
 | `--sem-cta-primary-active` | `#8C6F32` | The same gold. |
 | `--color-gold-100` | `#F3E7C6` | A pale gold fill. Words on dark. |
 | `--sf-focus` | `#A0762A` | The ring round what the keyboard is on. |
@@ -399,7 +399,7 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 
 - **Black** and **grey** belong to choices. Section 6 has their rules.
 - **Red** is a label, a warning, an error or a loss. It is one red, `--oc-rubric`. A darker one, `#8B1A1A`, belongs to the
-  print; on the site only the words for a state in the Library and in the dossier still carry it. After a red *button*
+  print and is drawn on no page. After a red *button*
   something is gone for good. A red *name* on a page that changes a settlement would not normally be there, and the page
   says so.
 - **Gold** is the main action, or a name on a dark bar. Each part of a page has one main action at most.
@@ -420,7 +420,7 @@ Words need 4.5 to 1. Large words (24 px, or 18.66 px bold), and lines and signs 
 | Health in the Library: Stable | `#1A5A28` | `Stable:     '#1a5a28'` | `src/domain/state/bands.js` |
 | Strained | `#8A5E10` | `Strained:   '#8a5e10'` | `src/domain/state/bands.js` |
 | Vulnerable | `#9A4A16` | `Vulnerable: '#9a4a16'` | `src/domain/state/bands.js` |
-| Critical | `#8B1A1A` | `Critical:   '#8b1a1a'` | `src/domain/state/bands.js` |
+| Critical | `#8B2E2E` | `Critical:   '#8b2e2e'` | `src/domain/state/bands.js` |
 
 ## 4 Type
 
@@ -480,9 +480,13 @@ headings do.
 | Heading of a paper on it | 32 to 42 px | `fontSize: isMobile ? FS['26'] : 'calc(2 * var(--sg-text))'` | `src/components/home/LandingBelowFold.jsx` |
 | Its last heading | 44 to 54.6 px | `'max(44px, calc(2.6 * var(--sg-text)))'` | `src/components/home/LandingBelowFold.jsx` |
 
-Smaller than 14 px at a desk, and left so for now: the brass plate, 12 px, its letter 13 px and 9 px on a phone; the word
-"Close" of the shared pop-up, 13 px; the form that reports a settlement or a comment; and the line that says that saving or
-exporting failed. Do not add to them.
+No letter is under 14 px at a desk or under 12 px on a phone. The brass plate is as large as its painting carries: a name
+in 14 px at a desk, stepping down to 12 where it is long, then the disc; on a phone 12 px, and the letter of the disc 13 px.
+
+| What | Value | Rule | File |
+|---|---|---|---|
+| Words on the brass plate | 14 px where the plate holds them, 12 px at least | `WORD_FLOOR = 12` `slip.h >= 16 ? 14 : Math.max(WORD_FLOOR, slipFont(layout.s))` | `src/components/AccountMenu.jsx` |
+| The letter in a disc | 0.44 of the disc, in a small one 14 px at the most | `Math.max(box * 0.44, Math.min(14, box * 0.62))` | `src/components/primitives/PublicAvatar.jsx` |
 
 ### Sizes in a dossier
 
@@ -555,6 +559,7 @@ its text.
 |---|---|---|---|
 | Column of the labels in a dossier | 176 px | `.lk-page` `--lk-label: 11rem` | `src/styles/organicDevices.css` |
 | Column of the labels on a sheet | 176 px | `.sg .sg-fields > div` `grid-template-columns: 11rem 1fr` | `src/styles/siteGrammar.css` |
+| Between two columns of labels with their values | 32 px | `LABEL_VALUE_ROOM = Object.freeze({ columnGap: '2rem' })` | `src/components/primitives/NameColumns.jsx` |
 | Between label and text in a dossier | 20 px | `.lk-fields__row` `grid-template-columns: var(--lk-label) minmax(0, 1fr); column-gap: 1.25rem` | `src/styles/organicDevices.css` |
 
 A label that opens a line of an entry ("Backs: Artisans, Gentry") is part of that line and has no column. Such labels are
@@ -730,6 +735,8 @@ dimmed page behind it.
 | The same on a phone | 0 | `.page-wash:not([data-sheet="dossier"]) main#main-content` `--wash-fband: 0px` | `src/styles/siteWash.css` |
 | How far the torn foot of the paper reaches into its foot room | 52 px | `.page-wash:not([data-sheet="dossier"]) main#main-content` `--foot-lap: 52px` | `src/styles/siteWash.css` |
 | The same in a dossier | 26 px | `.page-wash[data-sheet="dossier"][data-paper] main#main-content` `--foot-lap: 26px` | `src/styles/siteWash.css` |
+| The slow fade at a paper's sides, at a desk | As wide as the window leaves beside the paper, 24 px of painting kept free, 160 px at most past the edge's own | `(100vw - var(--frame-max)) / 2 - var(--wash-dl) - 24px, 160px))` | `src/styles/siteWash.css` |
+| Room under a settlement's sheet | The room over it, and 30 px for the torn edges | `--sheet-room: calc(var(--sf-page-room, 0px) + 30px)` | `src/styles/siteWash.css` |
 
 The edge of the paper is made in `src/design/paperEdge.js`. Partly it fades, partly it is torn. Each page's address deals
 its own edge, so no two pages have the same one and a page always looks the same. An edge is never straight and never
@@ -739,7 +746,9 @@ regular. The grain is two small pictures laid over each other, `public/textures/
 **The paper ends with its last line,** on every page and on every page of a dossier. Its torn foot begins just under that
 line and has gone about a hundred pixels lower; under it stands the painting, then the foot of the site. So the reader sees
 where the page is over. A page shorter than the window is not drawn longer, and nothing that stands last on a sheet adds
-room of its own. Only a dossier whose bookmark is longer than its text reaches down to the end of the bookmark.
+room of its own. A settlement's sheet has the same room under it as over it, up to the foot of the site: on a page shorter
+than the window the paper is held long enough for that, and on a longer one it ends with its last line. A bookmark longer
+than the text hangs on beside it, and there the bookmark's side toward the sheet is torn like its other sides.
 
 Before a painting has loaded, and under the end of a page, the ground is the page's paper (`src/index.css`). There is no second
 cream.
@@ -758,7 +767,7 @@ A box is the exception. These have one:
 - the place where a picture is dropped.
 
 These never have one: a paragraph, a warning, a note, a table, a list, a heading, a field on a page, an action, a row of the
-Library or the Gallery, an empty page. The white field on Support is an old one, not a pattern.
+Library or the Gallery, an empty page.
 
 ### What lies over what
 
@@ -898,8 +907,8 @@ brown, and the act itself in a red blot (`src/components/primitives/InPlaceQuest
 The question is strong ink; in the Library, on the Sharing page and where a share is ended on the Account it is red ink.
 
 What can be taken back is not a loss and is not red: taking out something that can be put in again, or blocking a person in
-Messages. Such an act asks the same way, and both answers are brown (`tone="plain"`). One red word stands outside this rule:
-"Remove" under a picture for Support, which asks nothing.
+Messages. Such an act asks the same way, and both answers are brown (`tone="plain"`). "Remove" under a picture for Support is
+brown and asks nothing, since the picture can be added again.
 
 **Leaving a settlement that is not saved** asks "Leave without saving?" with one red button, "Discard", and nothing else.
 Saving needs no second button here, since "Save to Library" stands in the bookmark. The question stands at the head of the
@@ -917,7 +926,7 @@ down by its height. It goes when the settlement is saved, when the reader goes o
 
 The pop-up for signing in is the one place with plain boxes: square corners, 14 px words, 44 px high. It has a dark head
 with a gold title and "Close". It is a part of its own (`src/components/AuthModal.jsx`), and its form is as wide as the
-pop-up leaves it. Its two tabs, "Sign in" and "Create account", are marked by a gold line under the chosen one. The address
+pop-up leaves it. Its two tabs, "Sign in" and "Create account", are marked by a gold line under the chosen one, whose word is in the deepest ink. The address
 /signin opens the same pop-up over the home page. "Sign in with Google" and "Sign in with Discord" carry the company's own
 mark, unchanged, in the company's own colours, on the same ground as the other boxes. The mark is silent for a screen
 reader, since the words name the company.
@@ -957,12 +966,18 @@ it. The opening picture carries one too. A press on it leads there. So nobody ta
 last paper has none, since nothing comes after it (`src/components/home/ScrollCue.jsx`). None of this is a pattern for
 another page.
 
+**In a low window,** such as a zoomed page, the opening picture gives way: the room over the title, the title itself and the
+gaps under it shrink with the window's height, and the words keep clear of the line to the next paper. From a height of
+800 px up nothing shrinks.
+
 | What | Value | Rule | File |
 |---|---|---|---|
 | Cream over the film | 0.9 of the paper's colour | `.sf-landing-scene-cream` `background-color: rgba(251, 245, 230, 0.9)` | `src/styles/siteLate.css` |
 | Room inside a paper | 32 px above and below, 36 px at the sides | `.sf-home-sheet` `padding: 32px 36px` | `src/styles/siteLate.css` |
 | The line to the next paper | 16 px, 700, 40 px under the text | `.sf-landing-cue` `font-size: 16px; font-weight: 700; margin: 40px auto 0` | `src/styles/siteLate.css` |
 | Its arrow | 20 px, a line 2 px thick | `width="20" height="20"` `strokeWidth="2"` | `src/components/home/ScrollCue.jsx` |
+| Room over the title, in a low window | 72 px, down to 8 px | `clamp(8px, 23vh - 112px, 72px)` | `src/components/HomeLanding.jsx` |
+| Room between its words and that line, at least | 20 px more than the picture's own | `.sf-landing-hero:has(> .sf-landing-cue--light)::after` `min-height: 20px` | `src/styles/siteLate.css` |
 | The same line on the opening picture | 40 px over its foot | `.sf-landing-cue--light` `bottom: 40px` | `src/styles/siteLate.css` |
 
 ### The link past the head
@@ -989,7 +1004,7 @@ The feather hangs into the page and is shown only while the page is at its top.
 
 The brass plate reads "Sign in", or your public name; where there is no room, a disc stands there with your picture or first
 letter, or with a small figure if you are signed out. Signed out it opens the sign-in pop-up. Signed in it opens a small
-menu on its own piece of paper: Account, Messages, Plan & credits, and what is left of your credits.
+menu on its own piece of paper: Account, Messages, Plan and credits, and what is left of your credits.
 
 Below 1024 px a dark bar at the foot of the window carries the words. It has six, on a phone five: the realm map is not
 offered there. A small arrow leads from Forge to Library, and on a wider window from Library to Realm. On a phone a thin
@@ -1014,8 +1029,9 @@ phone it is the last seat of the bar at the foot (`src/components/nav/BackToTop.
 Small line, title, line below, in this order. The small line and the line below may be missing, the title never. There is
 one title to a page. It names the page as the menu does. Three pages speak instead: the home page, "Forge a settlement", and
 About. The first page of Forge sets its title on the gold blot, since there the title is the button. In a dossier the
-Overview carries the title. The other dossier pages begin with a section, and the closed Realm page has no title: both are
-gaps.
+Overview carries the title. The other dossier pages have none of their own: most begin with a section, and "Daily life" and
+"Traditions", which are text from the first line, with the word of their tab at the size of a section. The closed Realm page
+has no title: that is a gap.
 
 The small line names the book or the part a page belongs to: "Legal", "About". Where it would only repeat the title, it is
 left out.
@@ -1139,7 +1155,7 @@ The columns are those of section 4.
 
 Under the message to Support, on its page, in a new ticket and in a reply, stands "Add pictures" in plain words, and beside
 it that they are optional, four at most. A picture can also be dropped on the form or pasted. Each then stands small in a
-row, whole and never cut, with a red "Remove" under it. In the ticket the pictures stand small under the words they came
+row, whole and never cut, with a brown "Remove" under it. In the ticket the pictures stand small under the words they came
 with; a press opens one whole in its place, a second press puts it away. Whoever sends none sees nothing more than that one
 line.
 
@@ -1300,6 +1316,9 @@ lists, a link, clearing, and four inks: ink, sepia, red, slate (`src/styles/edit
 - **Notes**: a field with ruled lines, as in a copybook. The writing stands on the lines.
 - **Versions**: one line to a version, its day and time first. The chosen one is black; "Preview" and "Take a snapshot"
   stand in the bookmark.
+- **"What they say"** on Power, for the maker alone: under a power, what it says of itself, of the others and of the
+  settlement's trouble. The label in bold at the left and the words, in quotation marks, beside it; on a phone the label
+  stands over them.
 - **Goods**: who makes a good, what it needs and where it goes, as lines under each other. No arrows, no diagram.
 - **A rating**: a short ruler beside its word (section 8).
 
@@ -1968,7 +1987,7 @@ things in a settlement have none: institution, power, crisis.
 | Brackets | For what a reader may skip. Never for a rule or a price. |
 | Quotation marks and apostrophes | Curly: “ ” and ’. A control named in a sentence stands in them, and so does what somebody in a settlement says. |
 | "…" | Only for a wait. |
-| "and" | Written out. "&" stands in no sentence. |
+| "and" | Written out. "&" stands nowhere a reader sees it, not in a heading or a name either. A name that is stored with it keeps it; the step that prints it writes "and". |
 | Figures | In figures wherever the reader counts, compares or pays: 3 settlements, 14 days. In a settlement's own text a number is a word. |
 | Thousands | With a comma: 2,500. |
 | Money | The sign, the figure, then the time in words: $5.99 a month. The sum that will be charged is the largest figure, and stands beside the control that buys. |

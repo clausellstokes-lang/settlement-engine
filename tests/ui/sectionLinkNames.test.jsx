@@ -109,7 +109,7 @@ describe('UNIT (d): A SECTION LINK SHOWS THE SECTION\'S NAME AND NOTHING ELSE', 
     expect(headOf(c, '#power-rulers').textContent).toBe('Who runs this settlement');
     cleanup();
     c = await open(SEED, 'maker', 'systems', 'defense');
-    expect(Object.fromEntries(listOf(c))['#defense-forces']).toBe('Armed forces & fortifications');
+    expect(Object.fromEntries(listOf(c))['#defense-forces']).toBe('Armed forces and fortifications');
     cleanup();
     c = await open(SEED, 'maker', 'world', 'npcs');
     for (const [href, words] of listOf(c)) expect(words, href).toBe(headOf(c, href).textContent);

@@ -30,7 +30,6 @@ export const GOOD_NAMES_PRINTED = Object.freeze({
   // The goods a land's own work ends in, as the print names them (row 1516).
   jewelry: 'jewellery',
   armor: 'armour',
-  'Weapons & Armor': 'Weapons & Armour',
   'Livestock for meat and draft': 'Livestock for meat and draught',
 });
 

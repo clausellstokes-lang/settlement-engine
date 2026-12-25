@@ -78,10 +78,10 @@ const foundations = (t) => {
 // [seed, what the reliance row names] (the smallest size, the largest, a siege)
 const RELIANCE_NAMES = [
   ['r2r-thorp-34', ' · for food (magical provision)'],
-  ['r2r-hamlet-27', ' · for alchemy & reagents'],
-  ['r2s-under_siege-town-0', ' · for food (divine provision) and hunting & trapping'],
+  ['r2r-hamlet-27', ' · for alchemy and reagents'],
+  ['r2s-under_siege-town-0', ' · for food (divine provision) and hunting and trapping'],
   // RE-AIMED 2026-12-23 (RUN 22), the same settlement: more of its chains lean on magic now, each named from its own record's note: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-metropolis-1', ' · for boatbuilding & river transport, bowyer & fletcher, magical items & enchanting, reed & marsh harvest, spellcasting services and timber'],
+  ['r2r-metropolis-1', ' · for boatbuilding and river transport, bowyer & fletcher, magical items and enchanting, reed and marsh harvest, spellcasting services and timber'],
 ];
 // [seed, the facet that must not print, the facet that prints instead]
 const ACCEPTANCE = [

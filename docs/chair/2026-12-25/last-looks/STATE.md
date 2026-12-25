@@ -5,17 +5,44 @@ Branch lane/last-looks-2026-12-25, cut from lane/join-7-2026-12-25 at a38767e1. 
 ## What stands, by the numbers of the order
 
 - 1. "Visit" for every button, picture and name that leads to a settlement: GalleryCard, GalleryListCard, GalleryMoreByCreator, SettlementCard (the name;
-  the button beside it said it already), en.js hero.welcomeBack.openCta.
+  the button beside it said it already), en.js hero.welcomeBack.openCta. In a row of the Library two things are now spoken "Visit {name}", the name and the button.
 - 2. "Magic" for "Magic in the world" everywhere. Stored keys stay.
+- 3. "and" for "&" in every heading, name, print, journal and search: src/domain/display/printedNames.js, incomeDisplayName.js, institutionDisplayName.js and the
+  headings themselves. No stored name moved. tests/components/andWrittenOut.test.jsx (new) walks the three samples whole, page, print and journal;
+  AND_CENSUS=1 walks twelve more settlements. Left: the files of the Realm's map (three headings), by the order.
 - 4. EditableText: "Edit".
 - 5. "cannot be published".
 - 6. generators/narrativeText.js: six lines called the one who governs "it" or "its". See "Text of new settlements that moves".
+- 7. History's age is the heading of a section (h2). "Daily life" and "Traditions" begin with the word of their tab: they were the two pages of a
+  settlement's own text that had no heading of any kind. See "Where the order and the code differ", 1.
 - 8. "against" in new/SummaryTab.jsx.
 - 9. The comments.
+- 10. The report form, the comments, the lines of a failed save or export, "Close", the brass plate (14 px at a desk, its disc's letter 13 on a phone).
+  sweep.mjs measured every address and every page of a dossier: see "The measure".
+- 11, 12. Fields of the report forms and of Support are a line; "Remove" is brown.
+- 13. One red: src/domain/state/bands.js and the components. SaveQuotaMeter was cured in the join.
+- 14. The chosen tab of the sign-in form is in the deepest ink.
+- 15. 32 px between the columns of Foundations, of Magic's uses and of Divine influence (primitives/NameColumns.jsx, LABEL_VALUE_ROOM).
+- 16. Cured in the join already: "What changes" stands in that column from the first moment, so the words end at it from the start.
+- 18, 19, 20. The guide: see below.
 
 ## What is next
 
-3 ("and" for "&"), 7 (one title), then B, C, D.
+The tests that find a page by the short sign are being set to the new truth (point 3). Then 17 (a look), 21, the looks at three sizes, the proof.
+
+## Where the order and the code differ
+
+1. Eight pages of a dossier have no section heading, not two: Crisis without a crisis, Institutions, Outlook, Daily life, Traditions, Chronicle, Sharing,
+   Comments. Daily life and Traditions are the two that are a settlement's text from the first line and had no heading at all; Chronicle has none by an
+   older ruling ("No Chronicle title under a tab already named Chronicle"), the others open with their own names, labels or one line.
+2. The words "Apply & Revert to Raw" and their two neighbours (en.js, narrativeDrift) change their sign and keep their capitals: tests hold them, and the
+   control they name is hidden today.
+
+## The measure
+
+`CHROMIUM=<browser> node docs/chair/2026-12-25/last-looks/sweep.mjs desk|phone addresses1|addresses2|saved|made|shared`: letters under the floor, the print's red,
+the short sign, titles. At 1440 every address and all 24 pages of a village, a besieged city and a metropolis in three crises: nothing under 14 px, no
+print's red, one title at the most.
 
 ## Text of new settlements that moves
 
@@ -37,6 +64,16 @@ the same line is chosen, its words are new. Every recorded settlement that print
 10. "{Ruler} is being held up by rules that the clerks know better than anyone.": the same.
 11. "{Ruler} signed a requisition order last week that could not be refused, and has paid it.": the same file, wartime.
 12. "{Ruler} signed a requisition order last week that could not be refused, and that the place cannot afford.": the same.
+
+13. "Plan and credits": src/components/AccountMenu.jsx. "Privacy and data": src/components/PrivacySettings.jsx.
+14. On a dossier: "Crime and public order", "Armed forces and fortifications", "Deity and magic", "Tensions and conflicts", "Safety and crime", "Gaps and
+    opportunities", "Muster and condition", "What changed and why", "Temples and orders", "Law and order"; in the print also "Faith and war" and "Character and
+    origin".
+15. Every chain, group, income row and output whose stored name has the sign, with "and" in its place, such as "Grain and bread", "Court fees and fines",
+    "Medical and surgical services", "Bowyer and fletcher".
+16. "New and lost steadings": the Compendium's page Living world, and the campaign's rules.
+17. "The living-world snapshot: state, the war front and the pantheon, and the timeline.": src/pdf/variants.js, shown when the Realm is open.
+18. "Daily life", "Traditions": the headings of those two pages.
 
 ## What is red and why
 

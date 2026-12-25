@@ -4,7 +4,7 @@
  * tests/ui/privacySettings.test.jsx — the disclosure lives HERE, silently.
  *
  * The research default has no pop-up and no first-run notice anywhere, in either
- * direction. The one and only disclosure surface is the Privacy & data section, in
+ * direction. The one and only disclosure surface is the Privacy and data section, in
  * the owner's copy. This pins:
  *   - the owner's research-block heading ("Forge research")
  *     and body render;
@@ -136,7 +136,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
   test('standalone renders the self-contained card with an <h3> title', () => {
     render(<PrivacySettings />);
     // The card title is a real heading, so screen readers announce a section.
-    expect(screen.getByRole('heading', { name: /Privacy & data/i })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Privacy and data/i })).toBeTruthy();
   });
 
   test('a toggle writes locally AND mirrors the whole record to the account', async () => {

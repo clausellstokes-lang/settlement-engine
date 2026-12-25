@@ -188,7 +188,7 @@ export function SettlementPDF({
     showTraditions && { key: 'traditions', title: 'Traditions' },
     inc('historyFounding') && { key: 'history', title: 'History' },
     showRumors && { key: 'rumors', title: rumorsHead },
-    showFaithWar && { key: 'faithWar', title: 'Faith & war' },
+    showFaithWar && { key: 'faithWar', title: 'Faith and war' },
     showTimeline && { key: 'timeline', title: 'Timeline' },
     inc('aiAppendix') && { key: 'aiAppendix', title: 'Guidance' },
   ].filter(Boolean).map((entry, i) => ({ ...entry, no: String(i + 1).padStart(2, '0'), page: () => pageOf.get(entry.key) }));

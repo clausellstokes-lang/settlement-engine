@@ -52,7 +52,7 @@ function FactionBar({ powers: factions, governingWords = '' }) { // `powers`: th
   const mobile = useIsMobile();
   if (!factions.length) return null;
   const modStyle={
-    occupied:{c:'#8b1a1a',bg:'#fdf0f0',br:'#d4a0a0',label:'occupied'},
+    occupied:{c:'#8b2e2e',bg:'#fdf0f0',br:'#d4a0a0',label:'occupied'},
     contested:{c:'#7a3a1a',bg:'#fdf4ec',br:'#d4b090',label:'contested'},
     vacant:{c:'#1a3a8b',bg:'#f0f0fd',br:'#a0a0d4',label:'vacant'},
   };
@@ -167,7 +167,7 @@ function SummaryTab({ settlement:r }) {
   };
 
   // Economy situation tile values
-  const ecoTileColor=eco.prosperity==='Thriving'||eco.prosperity==='Prosperous'?'#1b1408':eco.prosperity==='Struggling'||eco.prosperity==='Poor'||eco.prosperity==='Impoverished'?'#8b1a1a':'#a0762a';
+  const ecoTileColor=eco.prosperity==='Thriving'||eco.prosperity==='Prosperous'?'#1b1408':eco.prosperity==='Struggling'||eco.prosperity==='Poor'||eco.prosperity==='Impoverished'?'#8b2e2e':'#a0762a';
   const ecoSub=foodCanon.deficit>0?`Food deficit ${foodCanon.deficitPct}%`:foodCanon.surplus>0?'Food surplus':'';
 
   // Defense tile. R-5b item #20: the sub-line was "Avg. score N/100" — the raw
@@ -180,7 +180,7 @@ function SummaryTab({ settlement:r }) {
 
   // Power stability color
   const powStab=ps?.stability||'';
-  const powColor=powStab.toLowerCase().includes('stable')&&!powStab.toLowerCase().includes('unstable')?'#1b1408':powStab.toLowerCase().includes('critical')||powStab.toLowerCase().includes('desperate')?'#8b1a1a':'#a0762a';
+  const powColor=powStab.toLowerCase().includes('stable')&&!powStab.toLowerCase().includes('unstable')?'#1b1408':powStab.toLowerCase().includes('critical')||powStab.toLowerCase().includes('desperate')?'#8b2e2e':'#a0762a';
 
   return (
     <div>
@@ -251,7 +251,7 @@ function SummaryTab({ settlement:r }) {
 
       {/* ── POWER + CONFLICTS ────────────────────────────────────────────── */}
       <div style={{background:swatch['#F4F6FD'],border:'1px solid #b8c8e8',borderLeft:'3px solid #2a3a7a',padding:'12px 14px',marginBottom:12}}>
-        <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:800,color:swatch.info,textTransform:'uppercase',letterSpacing:'0.07em',marginBottom:10}}>Power & Conflict</div>
+        <div style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:800,color:swatch.info,textTransform:'uppercase',letterSpacing:'0.07em',marginBottom:10}}>Power and Conflict</div>
         <FactionBar powers={allFactions.slice(0,5)} governingWords={governingModifierWordsOf(r)}/>
         {ps?.recentConflict&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),color:swatch.danger,marginTop:8,lineHeight:1.4}}>{churchLineShown(ps.recentConflict, r)}</p>}
         {allConflicts.length>0&&<>
@@ -260,12 +260,12 @@ function SummaryTab({ settlement:r }) {
           <div style={{display:'flex',flexDirection:'column',gap:5}}>
             {allConflicts.map((c,i)=>{
               const iHigh=c.intensity==='high';
-              return <div key={i} style={{display:'flex',alignItems:'flex-start',gap:8,padding:'6px 8px',background:swatch['#FAF8F4'],borderLeft:`3px solid ${iHigh?'#8b1a1a':'#a0762a'}`}}>
+              return <div key={i} style={{display:'flex',alignItems:'flex-start',gap:8,padding:'6px 8px',background:swatch['#FAF8F4'],borderLeft:`3px solid ${iHigh?'#8b2e2e':'#a0762a'}`}}>
                 <div style={{flex:1,minWidth:0}}>
                   <span style={{fontSize:FS.sm,fontWeight:700,color:ink}}>{c.parties?.[0]}</span>
                   <span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted}}> against </span>
                   <span style={{fontSize:FS.sm,fontWeight:700,color:ink}}>{c.parties?.[1]}</span>
-                  <span style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:iHigh?'#8b1a1a':'#a0762a',background:iHigh?'#fdf0f0':'#faf4e8',padding:'0 4px',marginLeft:6}}>{iHigh?'HIGH':'MOD'}</span>
+                  <span style={{fontSize:chromeFontSize(FS.xxs, isMobile),fontWeight:700,color:iHigh?'#8b2e2e':'#a0762a',background:iHigh?'#fdf0f0':'#faf4e8',padding:'0 4px',marginLeft:6}}>{iHigh?'HIGH':'MOD'}</span>
                   {c.issue&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),color:second,margin:'2px 0 0',lineHeight:1.3}}>{c.issue}</p>}
                 </div>
               </div>;
@@ -351,7 +351,7 @@ function SummaryTab({ settlement:r }) {
       {/* ── SETTING accordion ─────────────────────────────────────────────── */}
       {(firstQuarter||spatial?.layout||hist?.historicalCharacter||Array.isArray(reason))&&<div style={{border:'1px solid #e0d0b0',overflow:'hidden',marginBottom:10}}>
         <Button variant="ghost" aria-expanded={settingOpen} aria-pressed={settingOpen} onClick={()=>setSettingOpen(v=>!v)} fullWidth trailingIcon={<span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted}}>{settingOpen?'▾':'▴'}</span>} style={{justifyContent:'space-between',padding:'9px 13px',background:swatch['#FAF8F4'],border:'none',borderRadius:0,WebkitTapHighlightColor:'transparent'}}>
-          <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch.inkMag,textTransform:'uppercase',letterSpacing:'0.06em'}}>Setting & Context</span>
+          <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch.inkMag,textTransform:'uppercase',letterSpacing:'0.06em'}}>Setting and Context</span>
         </Button>
         {settingOpen&&<div style={{padding:'12px 14px',borderTop:'1px solid #e0d0b0'}}>
           {/* Layout + historical character */}

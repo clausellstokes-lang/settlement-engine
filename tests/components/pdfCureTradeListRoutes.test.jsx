@@ -118,13 +118,13 @@ describe('MS-1 ROUTES: the readers that escaped the printed lists read them', ()
     const text = leaves(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }));
     // RE-AIMED 2026-12-22 (RUN 2, rows 164 to 173 of the lists, 6683048c09, and the chains' one capital): the rows stand A to Z, so the row of the grain
     // is the last and the page's foot follows it; the row of the faith, first, prints none either, and the next row follows it directly
-    const grain = text.indexOf('Grain & bread');
+    const grain = text.indexOf('Grain and bread');
     expect(grain, 'the chain\'s row prints (non-vacuity)').toBeGreaterThan(-1);
     expect(text[grain + 1]).toBe('Running');
-    expectAbsentWithAnchor(text, 'OUT Baked goods', 'Grain & bread', 'the row reads whole, with no OUT cell');
+    expectAbsentWithAnchor(text, 'OUT Baked goods', 'Grain and bread', 'the row reads whole, with no OUT cell');
     expect(text[grain + 2], 'the foot follows directly').toBe('SettlementForge');
-    const faith = text.indexOf('Faith & worship');
-    expect(text.slice(faith, faith + 3), 'the next row follows directly').toEqual(['Faith & worship', 'Running', 'Foraging & smallholding']);
+    const faith = text.indexOf('Faith and worship');
+    expect(text.slice(faith, faith + 3), 'the next row follows directly').toEqual(['Faith and worship', 'Running', 'Foraging and smallholding']);
     const chain = town.economicState.activeChains.find((/** @type {any} */ c) => c.chainId === 'grain');
     expect(chain.outputs, 'the record holds the output (non-vacuity)').toContain('Baked goods');
     expect(chainOutputsShown(chain, town)).toEqual([]);

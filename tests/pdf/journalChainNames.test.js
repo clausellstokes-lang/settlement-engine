@@ -50,6 +50,6 @@ describe('(j) the Foundry journal names each supply chain by its record', () => 
   }
   it('a chain with no name is not printed, and the named one keeps its own', () => {
     const e = economicsSlice(/** @type {any} */ ({ economicState: { activeChains: [{ chainId: 'x', status: 'impaired' }, { chainId: 'fishing', label: 'Fishing & Seafood', status: 'vulnerable' }] } }));
-    expect(e.chains.map((c) => c.name)).toEqual(['Fishing & seafood']);
+    expect(e.chains.map((c) => c.name)).toEqual(['Fishing and seafood']);
   });
 });

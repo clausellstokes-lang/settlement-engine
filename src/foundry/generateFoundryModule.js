@@ -76,7 +76,7 @@ export async function generateFoundryModule(settlement, options = {}) {
       variant,
       canon_phase: typeof phase === 'string' ? phase : 'draft',
       narrative_mode: !!narrativeMode,
-      faith_included: pages.some(p => p.name === 'Faith & war'),
+      faith_included: pages.some(p => p.name === 'Faith and war'),
     });
   } catch { /* analytics never breaks export */ }
 }
