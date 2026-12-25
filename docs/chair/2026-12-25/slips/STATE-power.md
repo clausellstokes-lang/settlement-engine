@@ -1,6 +1,6 @@
 # SLIPS POWER: the state of the lane
 
-Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b1; that lane is merged in at d62a5540. The list is `power.md` beside this file (58 pairs).
+Lane `lane/slips-power-2026-12-25`, cut from `lane/join-7-2026-12-25` at ccb8a3b1; that lane is merged in at dbfc1785. The list is `power.md` beside this file (58 pairs).
 
 ## What stands
 - ONE STATE OF THE SEAT: `src/domain/seat/seatState.js` (its share and the others', ahead, level or behind, who is at odds with it, whether people argue over who
@@ -38,7 +38,7 @@ Left:
 - A crisis of a settlement saved before may still name one person as the one who stirs it and as one who wavers: its cast is stored, and only the words are said anew.
 
 ## What is red and why
-Of the tests nearest to the files (some 600 files run by name against d62a5540), nothing is red that is not red there by the same name.
+Of the tests nearest to the files (some 600 files run by name against dbfc1785 and, before it, d62a5540), nothing is red that is not red there by the same name.
 - The recorded settlements move by the cured words, and are not recorded again: `generator-golden-master.json`, `dossier-prose-manifest-golden.json`, the snapshot of
   `goldenViewModel`. That only words moved is shown by the 330 births above, field by field.
 - The lists that only shrink are not touched. The words above move rows of `presumptionClasses.register.json` and `presumedThings.widened.register.json` where they quote an old line.
