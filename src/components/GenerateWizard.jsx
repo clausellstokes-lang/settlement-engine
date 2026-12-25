@@ -13,7 +13,7 @@
  * Reads all state from the Zustand store — zero props.
  */
 import '../styles/organicMotion.css';
-import { useCallback, useState, useRef, useEffect, lazy, Suspense } from 'react';
+import { useCallback, useState, useRef, useEffect, useLayoutEffect, lazy, Suspense } from 'react';
 import { useStore } from '../store/index.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { track, EVENTS } from '../lib/analytics.js';
@@ -87,7 +87,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // (No `config` subscription: the retired coach effect was its only reader, and
   // the analytics payload takes config off a fresh useStore.getState() snapshot
   // in handleGenerate. Nothing this component RENDERS depends on config.)
-  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) Designer mode is not drawn; the pick of a size and the one button stay
+  const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) Builder mode is not drawn; the pick of a size and the one button stay
   const wizardMode    = useStore(s => (phone ? null : s.wizardMode));
   const loadedFromSave = useStore(s => s.loadedFromSave);
   const importedNeighbour = useStore(s => s.importedNeighbour);
@@ -350,6 +350,15 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // those scrolls stop just below it. Scoped to the visible-dossier window and
   // fully reverted on teardown so other views keep the default behaviour. (B4b.)
   const dossierVisible = !!settlement && showOutput && !pipelineRevealActive;
+
+  // A TOWN OPENS AT THE VERY TOP OF ITS OVERVIEW (the owner, 2026-12-25), wherever the press that forged it, or opened a sample, stood on
+  // the page: the address stays the same, so nothing else would bring the page up. The forging screen is seen from its top as well.
+  const stands = settlement && pipelineRevealActive ? 'forging' : dossierVisible ? 'town' : '';
+  const stoodRef = useRef(stands);
+  useLayoutEffect(() => {
+    if (stands && stands !== stoodRef.current) window.scrollTo({ top: 0, behavior: 'instant' });
+    stoodRef.current = stands;
+  }, [stands]);
   useEffect(() => {
     if (!dossierVisible || typeof document === 'undefined') return undefined;
     const root = document.documentElement;
