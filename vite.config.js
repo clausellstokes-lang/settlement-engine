@@ -1693,6 +1693,10 @@ export default defineConfig({
           // module folds in. @guarded-by tests/build/voicesLinesChunk.test.js
           if (id.includes('/src/data/voices/'))
             return 'voices-lines';
+          // WHAT THE POWERS SAY (2026-12-25): some 3,000 lines, read by the maker's page Power, its search and the print alone, through one
+          // dynamic import (lib/powerSays.js): a chunk of their own, as the quotes' lines. @guarded-by tests/build/powerSaysLazy.test.js
+          if (id.includes('/src/data/powerSays/'))
+            return 'power-says-lines';
           // THE GOVERNMENTS (2026-12-22): the lines that say why are read by the forge, the page and the print, never by first
           // paint; the derived seeds alone reached them. The grid itself (governmentGrid.js) is read by the first load, through the
           // seat's passage (seat/changeOfRuler.js, wayOfRuling.js, seatContest.js): pinned lazy, it was the engine-core -> data-lazy
