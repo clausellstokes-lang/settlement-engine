@@ -44,7 +44,7 @@ New files:
 - 135, 239: cured. "Of the food raised here, X comes first" stands beside bread that is bought. The annex, economy.
 - 136: cured. "Some of the trades". dossierViewModel.js.
 - 137: cured. The same rule as 102.
-- 138, 224: cured. A good of the ground that is also bought in carries the page's own star, "the land gives too little", on both lists. economicsView.js, broughtIn.js.
+- 138, 224: cured. A good of the ground that is made here and bought in as well carries the page's own star among the imports, "the land gives too little". economicsView.js, broughtIn.js.
 - 139: cured. An entry that stands whole inside a longer one is not listed twice. tradeListDisplay.js.
 - 140: left. The page says that gems lie near and never that they are dug, and it says so of every ground nobody works. A line that nobody works them would be a new row.
 - 160: cured. Where none is brought in, the want is to find someone who brings it. priceLines.js.

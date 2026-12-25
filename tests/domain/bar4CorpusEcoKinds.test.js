@@ -10,8 +10,7 @@
 //       MUST fire, so it cannot go blind (a reworded member is still watched: the detectors read each member's own text).
 //   And the spent-source atom (`src/domain/facts/leadingSourceSpent.js`, read off the config) agrees with the detector's
 //   reading of the page's land rows (`resourceAnalysis.resourceConditions`) in every guard town.
-import { sellsOwnGrain } from '../../src/domain/foodSurplus.js';
-import { foodwaysLineOf } from '../../src/domain/foodways.js';
+import { foodwaysLineOf, sellsOwnGrain } from '../../src/domain/foodways.js';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { detectE1, detectE2, detectE3, leadingSourceSpent, memberSearch, LEADING_SOURCE_LINES, REASSURANCE, SIZING } from '../helpers/corpusEcoKinds.js';

@@ -9,8 +9,7 @@
  *   pricedText(text, record)   a sentence on the record's prices
  *   pricedText(text, record, { dear })   the same for a sentence that names one good
  *   goodIsDear(good, record)   whether a good, by its printed name, is dear
- *   wantOnPrices(want, record)   a person's want to buy a good "while the price is still fair", said over where the good is dear already or is not
- *                                to be had, and a want to make the most of "the good times", said over where trade is slow at the house it names
+ * A person's want is settled on the same prices by its own leaf, `wantOnPrices.js`.
  * The sentences the forge stores are settled on the finished record by `generators/settlePriceLines.js`.
  *
  * NOT SETTLED: a crisis's own summary (`stress[].summary`). A change of the settlement holds the crises as stored, so the summary is said
@@ -26,9 +25,6 @@
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { pricesOf } from '../facts/prices.js';
 import { goodsOfListName } from '../supply/listNameGoods.js';
-import { ventureHouseOf } from '../facts/houseInputAtHand.js';
-import { institutionSentenceNoun } from './institutionSentenceNoun.js';
-import { isPriceStep, priceRankOf } from './priceWords.js';
 
 /** @typedef {Readonly<{ text: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string> }>} PriceLine */
 
@@ -203,41 +199,4 @@ export function goodIsDear(good, record) {
   if (!prices) return undefined;
   const name = String(good ?? '').trim().toLowerCase();
   return [name, ...name.split(/ (?:and|or) /)].some((n) => (goodsOfListName(n) || PLAIN_GOODS[n] || []).some((ware) => prices.dear.includes(ware)));
-}
-
-/** A want to buy "while the price is still fair" (data/people/goalFamilies.js): the good, and what is said where it is dear already. */
-const BUY_NOW = /^(Buy (.+) at the market in bulk this season), while the price is still fair\.$/;
-/** A want to make the most of a boom (the same file): the house it is wanted at. */
-const GOOD_TIMES = /^Make the most of the good times at (.+), and put something by\.$/;
-
-/**
- * Whether trade is slow at a house a sentence names ("the taverns", "the tanner's yard"): some of what it sells costs less than usual, for want of buyers or
- * because there is more of it than needed, and nothing it sells costs more. @param {string} named @param {unknown} record @returns {boolean}
- */
-function tradeIsSlowAt(named, record) {
-  const s = /** @type {{ availableServices?: unknown, institutions?: unknown }} */ (record);
-  const said = ` ${named.toLowerCase().replaceAll('\u2019', "'").replace(/[^a-z']+/g, ' ')} `;
-  const bare = (/** @type {unknown} */ name) => String(institutionSentenceNoun(name, /** @type {never} */ (record))).toLowerCase().replaceAll('\u2019', "'").replace(/[^a-z']+/g, ' ').trim();
-  const houses = (Array.isArray(s.institutions) ? s.institutions : []).map((i) => String(i?.name ?? '')).filter((name) => { const noun = bare(name); return noun && (said.includes(` ${noun} `) || said.includes(` ${noun}'s `)); });
-  if (houses.length === 0) return false;
-  const longest = houses.reduce((a, b) => (bare(b).length > bare(a).length ? b : a));
-  const rows = (s.availableServices && typeof s.availableServices === 'object' ? Object.values(s.availableServices) : []).flat()
-    .filter((row) => row && typeof row === 'object' && row.institution === longest && isPriceStep(row.price)).map((row) => priceRankOf(row.price));
-  const usual = priceRankOf('usual');
-  return rows.some((rank) => rank < usual) && !rows.some((rank) => rank > usual);
-}
-
-/** Whether the page says of this good that none lies near and none is brought in: it is what the settlement's failed venture lacks. @param {string} good @param {unknown} record */
-const noneToBuy = (good, record) => ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (record))?.line.includes(` no ${good} lies near and none is brought in`) === true;
-
-/**
- * A person's want on the prices the record holds; the want itself where it names no fair price and no good times, or the settlement bears it out.
- * @template T @param {T} want @param {unknown} record the settlement @returns {T | string}
- */
-export function wantOnPrices(want, record) {
-  if (typeof want !== 'string') return want;
-  const buy = BUY_NOW.exec(want);
-  if (buy) return goodIsDear(buy[2], record) ? `${buy[1]}, before it costs even more.` : noneToBuy(buy[2], record) ? `Find someone who will bring ${buy[2]} here, and buy it in bulk.` : want;
-  const times = GOOD_TIMES.exec(want);
-  return times && pricesOf(record) && tradeIsSlowAt(times[1], record) ? `Keep ${times[1]} going until trade picks up, and put something by.` : want;
 }

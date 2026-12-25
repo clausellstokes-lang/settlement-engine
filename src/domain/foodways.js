@@ -21,7 +21,6 @@ import { liveInstitutions } from './institutions/institutionRoster.js';
 import { nativeSemanticName } from './content/customContentSemanticAuthority.js';
 import { catchStoppedBySiege } from './facts/catchStopped.js';
 import { foodBandShownKey } from './facts/foodBandShown.js';
-import { sellsOwnGrain } from './foodSurplus.js';
 
 /** @typedef {'grain'|'livestock'|'fish'|'mill'|'game'} FoodSource */
 
@@ -357,7 +356,7 @@ const FARMING_HOUSE = /farmland|grain field|managed farmland/;
  * line the roster's holdings already answer (`FRAMES.oneTilled`) is left. The two- and three-source frames make the same
  * claim of the whole table: where they name no grain or mill, the fields' clause goes before them (`FARMED_CLAUSE`; 2 of
  * the sixty read towns). A record handed without its roster is read as before. A place that sells a surplus of its own grain
- * (`foodSurplus.js :: sellsOwnGrain`) has fields too, whatever its roster names. Pure.
+ * (`sellsOwnGrain`, at the end) has fields too, whatever its roster names. Pure.
  * @param {string} line @param {unknown} handed the record handed @returns {string}
  */
 function farmedOneFrame(line, handed) {
@@ -426,3 +425,15 @@ function fishedOut(chains) {
 }
 
 export default composeFoodwaysLine;
+
+/** The grain goods of the food a place sells over its own table (`foodSurplus.js :: FOOD_SURPLUS_GOODS`; that file rides another chunk than this one). */
+const OWN_GRAIN_SOLD = new Set(['grain surplus', 'agricultural surplus', 'bulk food exports']);
+
+/**
+ * Whether the settlement sells grain of its own: a surplus of it stands on its exports, though its food record may name no field.
+ * @param {unknown} settlement @returns {boolean}
+ */
+export function sellsOwnGrain(settlement) {
+  const exports = /** @type {{ economicState?: { primaryExports?: unknown } | null } | null | undefined} */ (settlement)?.economicState?.primaryExports;
+  return Array.isArray(exports) && exports.some((x) => !/\(transit\)/.test(String(x)) && OWN_GRAIN_SOLD.has(String(x).replace(/ \([^)]*\)$/, '').toLowerCase()));
+}
