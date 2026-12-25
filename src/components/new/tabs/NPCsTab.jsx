@@ -129,7 +129,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
   const stands = useFieldStands();
   const editable = pageStands || (typeof npc.activeConstraint === 'string' && !!npc.activeConstraint); // TOWN PAGES 4: where the door stands every card asks the quill
   const onImports = npcOnImportsOf(settlement, npc); // with no good that nothing brings in any more
-  const constrained = onImports.activeConstraint && stands(address, ['activeConstraint']);
+  const constrained = npc.activeConstraint && stands(address, ['activeConstraint'], !!onImports.activeConstraint);
   const summary = (
     <>
       <p className="lk-entry__lead lk-people-line">
@@ -186,7 +186,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
             </p>
           )))}</div>}
           {onImports.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={onImports.structuralPosition} selfId={selfId} /></p>}
-          {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={onImports.activeConstraint} selfId={selfId} /></FieldWords></Line>}
+          {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={npc.activeConstraint} selfId={selfId} /></FieldWords></Line>}
           {c.wants.length > 0 && (
             <Line label="Wants">{c.wants.map((want, i) => <Fragment key={`${want}-${i}`}>{i > 0 ? ' · ' : ''}<PeopleProse text={want} selfId={selfId} /></Fragment>)}</Line>
           )}

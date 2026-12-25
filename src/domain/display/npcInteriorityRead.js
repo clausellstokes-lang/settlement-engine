@@ -341,9 +341,9 @@ export function npcGoalShownOf(settlement, npc) {
 /** The constraints that name a good which must be bought in, and the half of a position that does (data/npcStructureVariants.js). */
 const BUYS_IN = /^Must (?:still )?buy in (.+?)(?:, and that comes first, before any repair or relief| like everyone else, at prices set somewhere else)\.$/;
 const HOLDS_AND_BUYS_IN = /, and ((?:(?!, and ).)+?) must still be bought in at whatever it costs\./;
-/** Whether a line of the imports still brings what a sentence names. @param {string} good @param {any} settlement */
+/** Whether a line of the imports still brings what a sentence names. @param {string} good @param {unknown} settlement */
 function comesIn(good, settlement) {
-  const imports = settlement?.economicState?.primaryImports;
+  const imports = asRecord(asRecord(settlement).economicState).primaryImports;
   if (!Array.isArray(imports)) return true;
   const plain = (/** @type {unknown} */ v) => String(v ?? '').replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
   const wares = waresBroughtBy(good);

@@ -62,6 +62,12 @@ The work: eight cures of what a second reader found in "an import taken off is f
   less for a tool, of which others are brought in.
 - Old, and outside this order: goods put back in another order after a crisis or another change came in between can leave an income sentence, a share
   or the order of a list otherwise than one change at a time would; a guild of alchemists that its maker renames can read "stopped" where it read "short".
+- As in a birth: in a siege an entry can say "Curtailed by the siege." beside "triple. Short of iron.", and in a famine a bakery with no flour keeps
+  "Scarce in the famine." unless its maker took food off the imports. To say the lack there would move the pages of births.
+- "Luxury materials", "Copper", "Lead and tin", "Preserved provisions" and "Spices and rare aromatics" name no ware of the account: taken off they move
+  nothing but their own line.
+- Where part of a ware is still made or dug here, what needs it is dearer by what is missing, and not three times as much: a smith beside a smelter
+  that still has ore, a fair that still has some livestock.
 - The committed bundle of the engine is not built anew in a lane.
 
 ## The second turn (on lane/join-7-2026-12-25)
@@ -102,8 +108,8 @@ Where an older line above says otherwise, this section holds.
 Red on this lane by the order, and green with the cure named here:
 - tests/domain/townEdit/importCuresPassing.test.js, both cases ("Fine metalwork and jewelry (transit)" after Precious metals; "Wine (transit)" after Grapes
   and must)
-- tests/domain/townEdit/importTakenOff.test.js, "whatever is taken off, no line joins anywhere", by the same "Wine (transit)": since the vintner now
-  stops, his wine would be said to pass
+- tests/domain/townEdit/importTakenOff.test.js, "whatever is taken off, no line joins anywhere", by the same "Wine (transit)"; it was red at the start
+  commit of this turn too
 The one place: src/domain/facts/passingHere.js :: passingTradeOf, which another lane is at work on. Once the institutions are known it must ask
 supply/goodsTownInputs.js :: struckLines(config, primaryImports), and answer null where a line that left the imports holds a ware of the row's `bought`,
 or one that waresBroughtBy names for its `from.goods`, or is itself a label of `from.goods` ("Luxury materials" names no ware, and its makers still
@@ -113,36 +119,120 @@ work it). This was tried here and taken out again.
 Nothing of the order is open but the join above.
 
 ## What is red, and why
-By this lane only what stands under "For the join". Red at the start commit too, by the same names of tests; none was touched:
+By this lane only what stands under "For the join". Red at the start commit of this turn or of the first too, by the same names of tests; none was
+touched. (Only the tests that name a file this lane changed, and the walkers that read files, were run.)
+- tests/architecture/printedTradeListsRoute.test.js
 - tests/build/domainGeneratorsBoundary.test.js
 - tests/components/bar3ServicesRows.test.jsx
 - tests/components/crisisStoppedRows.test.jsx
 - tests/components/displayEconCrisisMarks.test.jsx
 - tests/components/goalNotCrossed.test.jsx
+- tests/components/handlerNotCrossed.test.jsx
+- tests/components/historyTab.test.jsx
 - tests/components/leftChainCards.test.jsx
+- tests/components/npcCardAllegianceHandler.test.jsx
+- tests/copy/voiceMechanics.test.js
+- tests/design/organicPeopleTowns.test.jsx
 - tests/domain/bar4CorpusDefKinds.test.js
 - tests/domain/bar5PowersStanding.test.js
 - tests/domain/bar6CrimeOneReading.test.js
 - tests/domain/bar6SeamEcon.test.js
+- tests/domain/bar7DesksLines.test.js
+- tests/domain/display/goodNamesPrinted.test.js
+- tests/domain/display/houseNameCallers.scan.test.js
+- tests/domain/famineStoresOneRounding.test.js
+- tests/domain/generalStateProseDesk.test.js
+- tests/domain/rumors/rumourNames.test.js
+- tests/domain/seat/rulerBornChosenSent.test.js
 - tests/domain/serviceStopMarks.test.js
+- tests/domain/stateProseKernel.test.js
+- tests/domain/tailDefeconDisplayLines.test.js
+- tests/domain/titleKeyDoor127.test.js
+- tests/domain/townEdit/addPersonOverlay.test.js
+- tests/domain/townEdit/bookOfWorkings.test.js
+- tests/domain/townEdit/importTakenOff.test.js
+- tests/domain/townEdit/personAttributeConstraint.test.js
+- tests/domain/townEdit/removeEntry.test.js
+- tests/domain/townEdit/seatKept.test.js
+- tests/domain/townEdit/setQuarrel.test.js
+- tests/domain/viabilityRenderedPage.test.jsx
+- tests/domain/viabilitySelfSufficientDraw.test.js
+- tests/domain/viabilityTruePage.test.js
+- tests/domain/worldFactRederive.test.js
 - tests/generators/bar2PayAndGrain.test.js
+- tests/generators/bar3PowersLines.test.js
 - tests/generators/bar4ScenePresumption.test.js
 - tests/generators/bar8Income.test.js
 - tests/generators/bar8Scenes.test.js
 - tests/generators/coherenceAgreeCures.test.js
 - tests/generators/faultsWatch.test.js
+- tests/generators/foodShareOneHome.test.js
 - tests/generators/houseOfWorkEarns.test.js
 - tests/generators/incomeLinesSayTheRecord.test.js
+- tests/generators/prosperityStanding.test.js
+- tests/generators/stapleWithheldPageReads.test.js
 - tests/generators/tailDefeconBatch3Lines.test.js
+- tests/generators/timberHookForestHeld.test.js
 - tests/generators/timberManagedFelling.test.js
 - tests/generators/weightPass.test.js
+- tests/joins/labelJoins.test.js
 - tests/lint/appVoice.walker.test.js
+- tests/lint/arcaneClassifierCensus.walker.test.js
+- tests/lint/barePopulationComparison.walker.test.js
+- tests/lint/clampPrimitiveBaseline.test.js
+- tests/lint/contractTestAntiVacuity.walker.test.js
+- tests/lint/deepCloneHotPath.test.js
+- tests/lint/defenceFactReaders.walker.test.js
 - tests/lint/domainAnyCastBaseline.test.js
+- tests/lint/economyReadModelCoverage.walker.test.js
+- tests/lint/editDeclarations.walker.test.js
+- tests/lint/entropyRootCensus.walker.test.js
+- tests/lint/exportTokenCoverage.test.js
+- tests/lint/generationForkRegistry.contract.test.js
+- tests/lint/governmentNeverAPower.walker.test.js
+- tests/lint/heldKeyWriterCensus.walker.test.js
+- tests/lint/houseDescReader.walker.test.js
+- tests/lint/institutionLabelSeam.census.test.js
+- tests/lint/ledgerCitationIntegrity.test.js
+- tests/lint/mutationCoverageManifest.test.js
+- tests/lint/nameListColumns.walker.test.js
+- tests/lint/noGreenWords.test.js
+- tests/lint/noLegacyFactionReaders.walker.test.js
+- tests/lint/observedShapeReaders.walker.test.js
+- tests/lint/oneList.walker.test.js
+- tests/lint/oneSpelling.walker.test.js
+- tests/lint/pageClashCensus.walker.test.js
+- tests/lint/partyPlacingLines.walker.test.js
 - tests/lint/presumedThings.walker.test.js
+- tests/lint/presumptionClasses.walker.test.js
 - tests/lint/priceLines.walker.test.js
+- tests/lint/proseComposed.walker.test.js
+- tests/lint/proseCorpusBytes.test.js
+- tests/lint/proseDrawnAnchors.walker.test.js
+- tests/lint/proseEntryContradiction.walker.test.js
+- tests/lint/proseMoveGrammar.walker.test.js
+- tests/lint/proseNumerics.test.js
+- tests/lint/proseWaveGate.walker.test.js
+- tests/lint/proseWiringCensus.walker.test.js
 - tests/lint/ruinFilterRoster.walker.test.js
+- tests/lint/samenessHideable.walker.test.js
+- tests/lint/seedLoopTotality.walker.test.js
+- tests/lint/siteCoherenceRatchet.test.js
+- tests/lint/sourceCitationIntegrity.walker.test.js
+- tests/lint/sovereigntyLightingContract.walker.test.js
+- tests/lint/stablePickIds.walker.test.js
 - tests/lint/styleLaw.walker.test.js
+- tests/lint/tradeListWriters.walker.test.js
+- tests/lint/tuningRegister.walker.test.js
+- tests/lint/wiringCensusDeclared.walker.test.js
+- tests/lint/writerReach.walker.test.js
+- tests/pdf/goldenViewModel.test.js
 - tests/security/houseDescEyeClosed.test.jsx
+- tests/security/readersFace.pglite.test.js
+- tests/ui/curlyMark.test.jsx
+- tests/ui/defenseTabFlow.test.js
+- tests/ui/dossier.smoke.test.jsx
+- tests/ui/dossierWordsHold.test.jsx
 - of tests/build: the committed bundle of the engine, the size of the worker, the landing page's fixture
 
 ## How to run the proof again

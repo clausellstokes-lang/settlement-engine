@@ -16,7 +16,7 @@ import { pricesSaidOf } from '../../../src/domain/display/priceShown.js';
 import { rowMarkText, supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
 import { PRICE_STEPS } from '../../../src/domain/display/priceWords.js';
-import { goodsPlanOf, bringsWareOf, struckLines, waresOfLabel } from '../../../src/domain/supply/goodsTownInputs.js';
+import { goodsPlanOf, bringsWareOf, namesTakenOff, struckLines, waresOfLabel } from '../../../src/domain/supply/goodsTownInputs.js';
 import { goesOnWithout, storedPriceOf } from '../../../src/domain/supply/servicePrices.js';
 import { supplyMarksOf } from '../../../src/domain/supply/supplyMarks.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
@@ -350,4 +350,11 @@ describe('the second reading', () => {
     expect(now.length).toBe(was.length);
     expect(now.filter((line, i) => line !== was[i])).toHaveLength(1);
   }, 120_000);
+  it('words that name a good which was taken off say so, by any of its parts, and nothing else does', () => {
+    const without = (label) => ({ customTradeGoods: { removed: [label], removedImports: [label] } });
+    for (const [words, label, off] of [['Bulk grain and flour', 'Grain', true], ['timber (for large vessels)', 'Timber', true], ['Trade access + grain', 'Grain', true], ['livestock or game', 'Livestock', true], ['Iron ore', 'Iron', false], ['Stone', 'Salt', false]]) {
+      expect([words, label, namesTakenOff(words, without(label), [])]).toEqual([words, label, off]);
+    }
+    expect([namesTakenOff('Salt', without('Salt'), ['Salt slabs']), namesTakenOff('Salt', {}, [])]).toEqual([false, false]);
+  });
 });

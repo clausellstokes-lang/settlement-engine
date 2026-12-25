@@ -107,11 +107,11 @@ export function chainNeedLine(chain, record, first = true) {
     .filter((x) => defenceKeepsService(/** @type {Parameters<typeof defenceKeepsService>[0]} */ (record), x))
     .map((x) => chainServiceShown(x, /** @type {Parameters<typeof chainServiceShown>[1]} */ (record))); // CL-2
   if (services.length === 0) return '';
-  const goods = goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record)), account ? house : null, (good) => namesTakenOff(good, /** @type {any} */ (record).config, /** @type {any} */ (record).economicState?.primaryImports)); // the arrivals alone: a page asks this once a card, and the needs are dear
+  const r = /** @type {{ name?: unknown, config?: { customTradeGoods?: Record<string, unknown> } | null, economicState?: { tradeAccess?: unknown, primaryImports?: unknown } | null }} */ (record);
+  const goods = goodsBroughtIn(String(dep.resource ?? ''), arrivingOf(/** @type {Parameters<typeof arrivingOf>[0]} */ (record)), account ? house : null, (good) => namesTakenOff(good, r.config, r.economicState?.primaryImports)); // the arrivals alone: a page asks this once a card, and the needs are dear
   if (goods.length === 0) return '';
   // Row 568: a service that already joins two ("bread and pastry") is opened before the list is joined, so it says "and" once.
   const svcs = listed(services.flatMap((x) => (services.length > 1 ? x.split(/ and /) : x)), 'and'), Svcs = svcs.charAt(0).toUpperCase() + svcs.slice(1);
-  const r = /** @type {{ name?: unknown, economicState?: { tradeAccess?: unknown } | null }} */ (record);
   const name = typeof r.name === 'string' && r.name ? r.name : 'the town';
   if (tradeStoppedHere(record)) {
     // where the settlement keeps an account of goods, an institution that has all it needs has lost nothing to the siege

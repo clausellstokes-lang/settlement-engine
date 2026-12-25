@@ -562,11 +562,13 @@ export function rowStoppedBy(settlement, kind, row, crises = stoppingCrisesOf(se
 }
 
 const WAR_OR_OUTBREAK = Object.freeze(['wartime', 'plague_onset']);
-/** Whether the maker took a line of food off the imports. @param {unknown} settlement */
-function foodTakenOff(settlement) {
+/** The lines the maker took off the imports, as they were written there. @param {unknown} settlement @returns {string[]} */
+export function importsTakenOff(settlement) {
   const { removedImports } = rec(rec(rec(settlement).config).customTradeGoods);
-  return Array.isArray(removedImports) && removedImports.some((label) => /\b(?:grain|flour|bread|ale|malt|livestock|meat|fish)\b/i.test(String(label)));
+  return Array.isArray(removedImports) ? removedImports.map(String) : [];
 }
+/** Whether a line of food is among them. @param {unknown} settlement */
+const foodTakenOff = (settlement) => importsTakenOff(settlement).some((label) => /\b(?:grain|flour|bread|ale|malt|livestock|meat|fish)\b/i.test(label));
 
 /** Whether an entry is stored at three times its price for want of a good. @param {unknown} settlement @param {Rec} row */
 function dearForWant(settlement, row) {

@@ -520,9 +520,9 @@ export function NPCInlineCard({
           {onImports.structuralPosition && (
             <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag3,margin:'4px 0',lineHeight:1.4,fontStyle:'italic'}}><MentionText text={onImports.structuralPosition} selfId={entityIdFor('npc', npc)}/></p>
           )}
-          {onImports.activeConstraint && (
+          {npc.activeConstraint && (
             <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.danger,margin:'4px 0',lineHeight:1.4}}>
-              <ConstraintWords npc={npc} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={onImports.activeConstraint} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
+              <ConstraintWords npc={npc} stand={!!onImports.activeConstraint} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={npc.activeConstraint} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
             </p>
           )}
           {(wants.length > 0 || disposition.length > 0 || standingWord || dealing) && (

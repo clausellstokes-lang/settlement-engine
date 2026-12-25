@@ -884,7 +884,7 @@ function outlookFactsOf(settlement) {
     buysIn: foodPoundsShown(settlement) > 0 || arrivingShown(settlement).length > 0,
     owesDebt: owesDebtShown(settlement), // VIABILITY-TRUE-2 (G68 (V1)): the stress's debt line or the tension's
     // an import its maker took off is a need the place goes without
-    needsImports: lower(/** @type {any} */ (town)?.config?.customTradeGoods?.removedImports).length > 0 || imports.some((imp) => necessity.some((n) => imp.includes(n)) || terrain.some((t) => imp.includes(t) || t.includes(imp))),
+    needsImports: importsTakenOff(settlement).length > 0 || imports.some((imp) => necessity.some((n) => imp.includes(n)) || terrain.some((t) => imp.includes(t) || t.includes(imp))),
   };
 }
 
@@ -907,7 +907,7 @@ import { bandForVariable } from '../causalState.js'; import { foundationBandShow
 // lines the prose wiring census cites above keep their numbers).
 import { magicSourceOf } from '../facts/magicSource.js';
 import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js'; import { pickKeyOf } from './pickKey.js';
-import { rowMarkText } from './crisisStoppedRow.js'; // BAR8 MARKS-2 item 6: the supplier's mark (at the foot: no cited line moves)
+import { importsTakenOff, rowMarkText } from './crisisStoppedRow.js'; // BAR8 MARKS-2 item 6: the supplier's mark (at the foot: no cited line moves)
 
 /**
  * BAR8 MARKS-2 item 6: does the page mark this roster house stopped ("Stopped by the siege.", "Stopped for lack of iron.")?

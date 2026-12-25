@@ -611,10 +611,10 @@ export function famineSourcePoolKey(foodRecord) {
 const BROUGHT_IN_FROM = 20;
 
 /**
- * The sentence of the food rung, or none where it says that food comes in and the maker took grain off the imports (generators/foodGenerator.js, `importCut`).
- * @template {{ text: string } | null} L @param {L} line @param {any} eco @returns {L | null}
+ * The sentence of the food rung, or none where it says that food comes in and the maker took grain off the imports.
+ * @template {{ text: string } | null} L @param {L} line @param {unknown} settlement @returns {L | null}
  */
-const foodLine = (line, eco) => (line && eco?.foodSecurity?.importCut !== undefined && /\bcomes in\b/.test(line.text) ? null : line);
+const foodLine = (line, settlement) => (line && /\bcomes in\b/.test(line.text) && importsTakenOff(settlement).some((label) => /\bgrain\b/i.test(label)) ? null : line);
 
 /**
  * DS-ECO-9's how-the-need-is-met lens (construction C4). Magic first: any magic share is the
@@ -1242,7 +1242,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
       : null,
     foodSecurityRung: securityKey
       ? legibilityRung(text(eco.foodSecurity?.label) || securityKey,
-        foodLine(line('DS-ECO-9', securityKey), eco), [])
+        foodLine(line('DS-ECO-9', securityKey), settlement), [])
       : null,
     // THE COMMERCIAL PROFILE — three lenses over one record, drawn at ONE position. The
     // GLANCE is empty on all three on purpose: the position is a paragraph under a
@@ -1364,7 +1364,7 @@ export function houseStoppedWhole(key, settlement, name) {
 /** The twin pool's key in DS-SUP-3 (the annex). */
 export const HOUSE_STOPPED_KEY = 'A CATEGORY PRESENT BUT ITS HOUSE STOPPED';
 import { serviceRowsOf } from '../../dossier/entityLinks.js';
-import { rowStoppedBy } from '../crisisStoppedRow.js';
+import { importsTakenOff, rowStoppedBy } from '../crisisStoppedRow.js';
 
 /**
  * THE FOOD-SOURCES LENS READS THE FOODWAYS LINE THE PAGE PRINTS (BAR7-DESKS, LAW 9's rule 9g.source of BRIEF-BAR7 item 4; the
