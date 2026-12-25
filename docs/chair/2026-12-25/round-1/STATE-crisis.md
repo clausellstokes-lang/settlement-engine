@@ -153,7 +153,13 @@ Two lines more in the corpus of Defence are counted in `composeStateProse`, `pro
 `dossierStateProseProjection`; the leaf is some bytes larger in `proseCorpusBytes`. All of them were red by their counts before.
 
 Closed lists, with the rows this lane moves. None of them was edited:
-- Being read, row by row, against the tree without this lane's work.
+- tests/lint/presumedThings.widened.register.json. New: crisisLinesHere.js, the two lines of the siege's second week and "take the empty seat"; guardLineUnderTheLaw.js, the
+  company that "protects those who pay it" (the stored line, read to be replaced); threatAssessment.js, "The defenders are short of arms."; defenceLineDisqualifiers.js, the
+  first words of two lines of the war, by which the table names them.
+- tests/lint/presumptionClasses.register.json. New: defenceLineDisqualifiers.js, the first words "Fresh repairs show on".
+- scripts/census/pool-dominance.register.json. FOR THE CHAIR: `record:conflicts.plotHooks`, the five commonest hooks of a quarrel, stands over its ceiling. A matter that asks both
+  sides is offered to fewer pairs, so the hooks that remain come up more often; no line repeats within a settlement for it. The ceiling can move, or matters
+  can be added for the pairs that have few. Lower than its row now: the stress lines' sibling set. Gone: the line roles' `target`.
 
 ## A slip of this lane's own
 
