@@ -36,8 +36,17 @@ export function textAt(record, path) {
   return typeof holder[key] === 'string' ? { holder, key, text: holder[key] } : null;
 }
 
+/** Whether a place of the record says these very words. @param {any} record @param {unknown} path @param {unknown} words */
+const stands = (record, path, words) => { const at = textAt(record, path); return !!at && at.text === words; };
+
 /** What a text of the lists says, as one string: a grievance's party and matter, a connection's four parts. @param {any} v @returns {string} */
 const said = (v) => (typeof v === 'string' ? v : isObject(v) ? Object.values(v).filter(isText).join('\n') : '');
+
+/** An entry of `words` under its key. @param {any} entry */
+function entryOf(entry) {
+  const { path, text } = entry || {};
+  return { key: `words.${path}`, text: said(text), path: String(path) };
+}
 
 /**
  * Every text of a words file, by its own key: the key its `needs` stand under.
@@ -49,7 +58,7 @@ export function textsOf(words) {
   const under = (/** @type {string} */ part, /** @type {any} */ v) => Object.keys(isObject(v) ? v : {}).map((k) => ({ key: `${part}.${k}`, text: said(v[k]) }));
   const rows = (/** @type {string} */ part, /** @type {unknown} */ v) => list(v).map((row, i) => ({ key: `${part}.${i}`, text: said(row) }));
   return [
-    ...list(file.words).map((w) => ({ key: `words.${w?.path}`, text: said(w?.text), path: String(w?.path) })),
+    ...list(file.words).map(entryOf),
     { key: 'thesis', text: said(file.thesis) },
     ...under('notes', file.notes),
     ...under('dailyLife', file.dailyLife),
@@ -157,7 +166,7 @@ export function standingWords(record, words) {
   const rows = (/** @type {string} */ part, /** @type {unknown} */ v) => list(v).filter((_, i) => written.has(`${part}.${i}`));
   const under = (/** @type {string} */ part, /** @type {any} */ v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k]) => written.has(`${part}.${k}`)));
 
-  const places = list(words.words).filter(({ path, was }) => written.has(`words.${path}`) && textAt(record, path)?.text === was && !typedByTheMaker(record, path))
+  const places = list(words.words).filter(({ path, was }) => written.has(`words.${path}`) && stands(record, path, was) && !typedByTheMaker(record, path))
     .flatMap(({ path, text }) => [path, ...twinsOf(record, path)].map((at) => ({ path: at, text })));
   const compass = {
     hooks: rows('dmCompass.hooks', words.dmCompass?.hooks),

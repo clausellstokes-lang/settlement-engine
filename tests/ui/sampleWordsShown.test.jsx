@@ -213,7 +213,7 @@ describe('2. the pair', () => {
     ['the settlement is no sample', () => {}, () => ({ ...TOWN, _seed: 'another', _config: {} })],
     ['an older settlement grew from a sample\'s seed', () => {}, () => ({ ...TOWN, _seed: 'cnocby-033a-older', _config: { ...TOWN._config, _forkedFromSample: 'sample-cnocby' } })],
     ['the maker narrated it themselves', () => { useStore.setState({ aiSettlement: { ...TOWN, thesis: 'Mine.' }, showNarrative: false }); }, () => TOWN],
-    ['every word of it speaks of what is gone', () => { held.words = withNeeds(TOWN, { ...emptyFile(), thesis: 'Cnocby keeps its own counsel.' }); }, () => ({ ...TOWN, name: 'Newtown' })],
+    ['every word of it speaks of what is gone', () => { held.words = withNeeds(TOWN, { ...emptyFile(), thesis: WORDS.thesis }); }, () => ({ ...TOWN, name: 'Newtown' })],
   ])('does not stand where %s', async (_, set, town) => {
     set();
     const { container } = await savedPage({ town: town() });
@@ -225,11 +225,11 @@ describe('2. the pair', () => {
 describe('3. every part where a narrated settlement shows it', () => {
   it('the thesis, the notes, the hours and Guidance, and none of them on "Simulated"', async () => {
     const { container } = await savedPage();
-    expect(container.textContent).toContain('Cnocby keeps its own counsel.');
-    expect(container.textContent).toContain('It remembers every winter');
+    for (const passage of WORDS.thesis.split('\n\n')) expect(container.textContent).toContain(passage);
     await tab('dm_compass');
     await drawn('dm_compass');
-    for (const line of ['A door that is never locked is locked tonight.', 'Do not count the coins aloud.', 'already knows', 'Every gate squeaks', 'borrowed a ladder', 'keeps an eye on']) expect(text()).toContain(line);
+    const { hooks, redFlags, twist } = WORDS.dmCompass;
+    for (const line of [...hooks, ...redFlags, twist, ...WORDS.identityMarkers, WORDS.frictionPoints[0].what, WORDS.connectionsMap[0].nature]) expect(text()).toContain(line);
     await press('Simulated');
     await drawn('overview');
     expect(document.getElementById('sf-tab-dm_compass')).toBeNull();
@@ -239,10 +239,10 @@ describe('3. every part where a narrated settlement shows it', () => {
     await group('Systems');
     await tab('economics');
     await drawn('economics');
-    expect(container.textContent).toContain('Coin moves slowly here, and never unseen.');
+    expect(container.textContent).toContain(WORDS.notes.economics);
     await group('World');
     await drawn('npcs');
-    expect(container.textContent).toMatch(/Watch .* before anyone else\./);
+    expect(container.textContent).toContain(WORDS.notes.npcs);
     await tab('daily_life');
     await drawn('daily_life');
     for (const hour of Object.values(WORDS.dailyLife)) expect(text()).toContain(hour);
