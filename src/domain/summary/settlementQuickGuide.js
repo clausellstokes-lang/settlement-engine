@@ -1308,7 +1308,7 @@ import { capitalGovernmentName } from '../../data/governmentNameAliases.js'; imp
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves
-import { incomeRowsToday } from '../display/incomesToday.js'; // at the end, so no cited line moves
+import { crisisOf } from '../facts/crisisKind.js'; // at the end, so no cited line moves
 
 /** The incomes that passing trade brings (`generators/economy/incomeShares.js`), without the market's own dues. */
 const PASSING_TRADE = Object.freeze(['Toll Revenue', 'Gate Tolls', 'Port Duties', 'Entrep\u00f4t Trade', 'River Tolls', 'International Commerce']);
@@ -1316,11 +1316,12 @@ const PASSING_TRADE = Object.freeze(['Toll Revenue', 'Gate Tolls', 'Port Duties'
 /**
  * HOW IT IS BUILT, AND WHAT IT LIVES ON (ROUND 1, wealth): a culture's phrase that names a living keeps those words only where the incomes hold it. The
  * caravan road, tribute and the caravan ask for an income from passing trade. Elsewhere the phrase says how the place is built and no more. A record
- * with no income rows is unread: the phrase stands as it did.
+ * with no income rows is unread: the phrase stands as it did. A siege, and no other crisis, stops all of that trade (`display/incomesToday.js`, which this
+ * page of the first load does not import), so under one nobody lives by it.
  * @param {string} phrase @param {SettlementQuickGuideSource} settlement @returns {string}
  */
 function livingAgainstIncomes(phrase, settlement) {
   const rows = /** @type {{ economicState?: { incomeSources?: unknown } | null }} */ (settlement)?.economicState?.incomeSources;
-  if (!Array.isArray(rows) || incomeRowsToday(settlement).some((row) => PASSING_TRADE.includes(String(row?.source)) && row.percentage !== 0)) return phrase;
+  if (!Array.isArray(rows) || (rows.some((row) => PASSING_TRADE.includes(String(row?.source))) && !crisisOf(settlement).has('under_siege'))) return phrase;
   return phrase.replace(', living on endowments and the caravan road', '').replace(/, on tribute\b.*$/, '').replace(', held by clan and caravan', ', held by clan');
 }
