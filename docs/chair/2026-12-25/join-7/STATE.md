@@ -2,13 +2,15 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
-THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are slips-defence 95f4d61c8e and browser-cases 83affe5172.
+THE HEAD THAT STANDS: the commit this line stands in, with every lane of the table below in it; the newest are slips-defence 95f4d61c8e and browser-cases e55ba8c878
+(its second end changes three browser tests and no file of the site, so what was built and proved at 01f1a501f3 stands for this commit).
 Green on it: typecheck 167, domain-strict 1113, lint, npm run build, boot-smoke, no ring (828 chunks, 14739 edges), the fence with its number unmoved, gen:site-search --check,
 validate:packets, the migrations (270, contiguous); the two sweeps of slips-defence, the whole of tests/domain/coherence and every test the two lanes changed (34 files); the browser files that
-browser-cases changed, 244 cases of 244. Defence, Magic and Traditions were looked at in 1440x900, 820x1180, 390x844 and 2560x1440: nothing cut, no sideways scroll.
+browser-cases changed, 244 cases of 244. Read by eye: Defence at 1440x900 and 390x844,
+Magic at 1440x900, nothing cut. Measured alone, at 820x1180 and 2560x1440 too, with Traditions beside them: no sideways scroll.
 The wider list, 543 files that name what they changed, is still running.
 Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359 and bc09b96a62 (with the words), a38767e193 and 83a364e42f (with economics-true),
-96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place).
+96e5bc3c21 (import-cures' second turn), e27ef4f742 and 148fa09c80 (conflict-people's second turn), 3b47c1b1e5 (chair-words), 3d721b8ad3 (power-says' first turn and the audit), dbfc17851b (chair-small's first turn), ba8463c666 (last-looks, sample-words' third turn, three old-reds lanes), d969a7d97a (three more, slips-place and slips-economy), 8bc7919bb0 (slips-power), d64e82af05 and 0bde018568 (import-cures' third turn, old-reds-forge-2, slips-economy), 4d0642ebc6 and 14e1cbe85d (slips-place), a8a84699b1 (slips-defence, browser-cases' first end).
 
 ## The lanes that are in
 
@@ -63,7 +65,7 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | slips-power | 3ee045d0f9 | generate-dossier-state-prose.mjs, npcStructureVariants.js, churchLinesElsewhere.js, townPrinted.js, powerProseNameInSentences.test.js, wiring-census.json | both lists; an old line is said anew by both tables of reworded lines, one after the other, where it is printed; both towns re-aimed; the census made anew |
 | old-reds-forge-2 | cd47ef2a36 | tailNarrativeRows.test.js | its towns, with slips-power's sentence "changed who has a say here" |
 | slips-defence | 95f4d61c8e | nothing | |
-| browser-cases | 83affe5172 | nothing | |
+| browser-cases | e55ba8c878 | nothing | |
 
 ## Cures that are the join's own
 
