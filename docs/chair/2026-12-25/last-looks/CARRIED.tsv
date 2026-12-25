@@ -1,5 +1,5 @@
 register	file	thing or class	old row	new row	proof	old words	new words
-classes	src/domain/customContentSchema.js	office	fa49e7ac00aaa444	d47b14594b27098c	again	Watch — patrol & policing	Watch — patrol and policing
+classes	src/domain/customContentSchema.js	office	fa49e7ac00aaa444	d47b14594b27098c	again	Watch [long dash] patrol & policing	Watch [long dash] patrol and policing
 classes	src/domain/display/printedNames.js	goods	19cd269512d4e94e	1ac1a4fd37272bb5	again	Cloth finishing & clothing	Cloth finishing and clothing
 classes	src/domain/display/printedNames.js	goods	ae2f1baf67d27e2e	306bb2e1b3703270	again	Silk & luxury textiles	Silk and luxury textiles
 classes	src/domain/display/printedNames.js	outside	3fd3a866a3ab4296	9d6af32d912ec651	again	Caravan & overland trade	Caravan and overland trade

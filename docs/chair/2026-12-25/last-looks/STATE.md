@@ -49,7 +49,7 @@ Built twice, the start commit and this lane, and every script index.html loads w
 
 ## What is next
 
-The wide run of the named tests is on, part after part, each part's red files over the start commit too. Then the last commit.
+Nothing of the order is open. For the chair: the two lines named in the next part, and the text of new settlements that moves.
 
 ## The two registers of claims
 
@@ -93,6 +93,10 @@ printed since the names took one capital. Left as it was; it reads "Faith and wo
 
 The pressure sentence of six lines of generators/narrativeText.js (mass migration, two; insurgency, three; a losing war, one with two forms). No draw moves:
 the same line is chosen, its words are new. Every recorded settlement that prints one of them is signed at the very end by the chair.
+The 360 settlements of tests/property/espionageDormancyFence.test.js were born over the start commit and here and compared field by field: 11 differ, each in
+pressureSentence and in nothing else (thorp 1, hamlet 1, village 2, town 1, city 3, metropolis 3). That fence was red before; its number was not touched.
+tests/property/espionageRiderDormancyFence.test.js is green, its number where it was.
+docs/census/declarations/PRESSURE_SENTENCES.json follows the new words in four lines.
 
 ## New words for a reader
 
@@ -147,8 +151,25 @@ the same line is chosen, its words are new. Every recorded settlement that print
 
 ## What is red and why
 
-tests/components/createAdvancedCensus.test.jsx (2) and tests/ui/homeLanding.test.jsx, "the exact forge" (2): red over the start commit too.
+The wide run: 1391 test files by name, 16845 tests: every file that names a file this lane touched, all of tests/copy, tests/docs, tests/lint, tests/architecture and
+tests/build, less the nine closed files. 349 are red, in 174 files, and every one is red over the start commit too: RED.txt beside this page lists them. The words
+of each failure were compared, not the name alone. Where they differ:
+
+- presumptionClasses.walker and presumedThings.walker: one line more each, the two named above.
+- sovereigntyLightingContract.walker counts the test files: one more, andWrittenOut.test.jsx.
+- espionageDormancyFence: see "Text of new settlements that moves".
+- tests/ui/dossierWordsHold.test.jsx, red for 1081 pages over the start commit, now for 1131: "and" for "&", and the two new headings.
+- generationWorkerLazy: the forge's worker is 259 bytes smaller than it was, and still over its ceiling.
+
+Most of tests/build is red for one reason, the bundle in the record (supabase/functions/_shared/engineBundle.js), older than what imports it.
+
+In the browser: 127 cases green, 6 red, the same 6 over the start commit: the Sharing page and a shared settlement's Sharing page at 390 and 601 wide
+(phone-reads-pages), and "no line can be pushed sideways" at 360 in Select, twice (library-lines).
+
+`npm run build` is green. `node scripts/boot-smoke.mjs --dist dist` ends with 0: 812 of 812 files start, so no two wait for each other.
 
 ## How to run the proof again
 
-`npx vitest run --maxWorkers=2 <file>` for the files named in each commit; the start commit in a second worktree with node_modules linked.
+`npx vitest run --maxWorkers=3 <files>` for the files of RED.txt, here and over a38767e1 in a second worktree with node_modules linked; then compare the messages.
+The registers: `node scripts/presumption-classes-door.mjs --check` and `node scripts/presumed-things-door.mjs --check`.
+The build, then `NODE_OPTIONS=--max-old-space-size=6144 node scripts/boot-smoke.mjs --dist dist`.

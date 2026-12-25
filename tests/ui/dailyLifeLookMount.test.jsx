@@ -63,7 +63,8 @@ describe('the Daily Life tab in the kit\'s devices, on every face', () => {
       expect(labels, 'the facts a field list, A to Z, Food security among them (row 504)').toEqual(['Active crisis:', 'Culture:', 'Food security:', 'Trade route:']);
       expect(container.querySelector('[data-testid="daily-life-engine"].lk-prose'), 'the page\'s lines a reading column').toBeTruthy();
       if (face === 'maker') expect(container.querySelector('.lk-prose.lk-dailylife-account'), 'the saved account a reading column').toBeTruthy();
-      expect(container.querySelectorAll('h2'), 'no head the old tab did not print').toHaveLength(0);
+      // RE-AIMED (LAST LOOKS, point 7): the page begins with its one section heading, and has no other
+      expect([...container.querySelectorAll('h1, h2, h3, h4')].map((h) => `${h.tagName} ${h.textContent}`), 'its one heading').toEqual(['H2 Daily life']);
       expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
     });
   }
