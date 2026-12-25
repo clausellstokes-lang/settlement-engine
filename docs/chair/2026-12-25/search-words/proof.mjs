@@ -33,9 +33,12 @@ const asked = arg('--search') ? await at(resolve(arg('--search')), 'src/domain/d
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const CRISES = ['under_siege', 'famine', 'plague_onset', 'insurgency', 'succession_void', 'indebted'];
 const cultures = [...CULTURES, ...CHOSEN_ONLY_CULTURES];
+// `--seed <word>` measures on other settlements than the ones the table was tuned against; `--turn <n>` meets other cultures with other sizes
+const seedWord = arg('--seed') || 'players-words';
+const turn = Number(arg('--turn') || 0);
 export const SETTLEMENTS = Array.from({ length: 72 }, (_, i) => ({
-  config: { settType: SIZES[i % 6], culture: cultures[Math.floor(i / 6 + (i % 6)) % cultures.length], ...(i % 6 === Math.floor(i / 6) % 6 ? { selectedStresses: [CRISES[Math.floor(i / 6) % 6]], selectedStressesRandom: false } : {}) },
-  seed: `players-words-${i}`,
+  config: { settType: SIZES[i % 6], culture: cultures[(Math.floor(i / 6 + (i % 6)) + turn) % cultures.length], ...(i % 6 === Math.floor(i / 6 + turn) % 6 ? { selectedStresses: [CRISES[Math.floor(i / 6) % 6]], selectedStressesRandom: false } : {}) },
+  seed: `${seedWord}-${i}`,
 }));
 
 const ASKED_BY_NOUN = new Set(['rumour', 'hook', 'tradition', 'crisis', 'tension', 'conflict', 'event']);
