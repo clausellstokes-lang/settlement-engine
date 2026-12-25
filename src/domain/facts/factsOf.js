@@ -35,7 +35,7 @@ import { rulingBodyOf } from './rulingBody.js';
 import { sovereignOf } from './sovereign.js'; // BAR6-HOUSES (SV1)
 import { migrationOf } from './migration.js';
 import { warStateOf } from './warState.js';
-import { hasInstitution, liveInstitutionNames, severalStand } from './institutions.js';
+import { hasInstitution, liveInstitutionNames, severalStand, severalTavernsStand } from './institutions.js';
 import { populationBandOf } from './populationBand.js';
 import { rivalPowerOf } from './rivalPower.js';
 import { crisisBodyOf } from './crisisBody.js'; // BIRTH-1 D7 (G18)
@@ -168,6 +168,7 @@ export function factsOf(record, options = {}) {
     /** several smiths' houses, or several mills, stand here (`institutions.js :: severalStand`) */
     get severalSmithies() { return severalStand(record, 'smith'); },
     get severalMills() { return severalStand(record, 'mill'); },
+    get severalTaverns() { return severalTavernsStand(record); },
     /** R-AE (CENSUS-1f): THE ONE composite sacred house — a temple-kind house (church, cathedral, shrine, chapel, abbey) ∨ a monastery-kind house (monastery, friary), as the roster names them; `temple` stays narrow */
     get sacredHouse() { return hasInstitution(record, 'temple') || hasInstitution(record, 'monastery'); },
     /** CENSUS-4b (the chair's answer 4): a live non-criminal guild on the roster ∨ a guild power (`guild.js`) */

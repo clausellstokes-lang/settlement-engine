@@ -623,9 +623,10 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     priority: 8,
   }));
 
+  const occupied = [settlement.stress].flat().some((x) => /** @type {{ type?: unknown } | null | undefined} */ (x)?.type === 'occupied');
   (settlement.history?.historicalEvents || []).forEach((event, index) => {
     const label = (typeof event.name === 'string' && event.name.trim()) || EVENT_KIND_NAMES[String(event.type)] || EVENT_KIND_NAMES.political;
-    (event.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'event', index, line }, plotHookText(hook), (words) => { const final = onFinal(words, { kind: 'event', type: event.type }); return withStop(/** @type {string} */ (typeof final === 'string' ? placeLineShown(eventHookBeside(final, event), /** @type {never} */ (settlement)) : final)); }, {
+    (event.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'event', index, line }, plotHookText(hook), (words) => { const final = onFinal(words, { kind: 'event', type: event.type }); return withStop(/** @type {string} */ (typeof final === 'string' ? placeLineShown(eventHookBeside(final, event, { occupied }), /** @type {never} */ (settlement)) : final)); }, {
       source: label,
       role: event.yearsAgo ? `${event.yearsAgo}y ago` : '',
       sub: event.anchored ? 'Still affecting this settlement' : null,

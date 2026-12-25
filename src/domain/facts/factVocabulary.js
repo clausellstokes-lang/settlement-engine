@@ -257,7 +257,7 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {string|null} [rulerKind] @property {ReturnType<typeof import('./migration.js').migrationOf>} [migration]
  * @property {string} [warState]
  * @property {boolean} [goodsByWater] `water.js :: goodsByWaterOf`
- * @property {boolean} [severalSmithies] `institutions.js :: severalStand` @property {boolean} [severalMills] the same
+ * @property {boolean} [severalSmithies] `institutions.js :: severalStand` @property {boolean} [severalMills] the same @property {boolean} [severalTaverns] `institutions.js :: severalTavernsStand`
  * @property {(kind: string) => boolean|undefined} [hasInstitution] @property {string|null} [populationBand]
  * @property {string} [terrain] @property {string} [route] @property {string} [tier]
  * @property {(npc: unknown) => boolean|undefined} [hasOtherNpc]
@@ -410,6 +410,8 @@ export const FACT_DIMENSIONS = Object.freeze({
   // size: "the forges" presumes several, "has one smithy" that there are not
   'several smithies': dim({ shape: 'presence', home: 'severalSmithies', reader: (f) => bool(f.severalSmithies) }),
   'several mills': dim({ shape: 'presence', home: 'severalMills', reader: (f) => bool(f.severalMills) }),
+  // ROUND 1, place (new vocabulary, vetoable by the owner): more than one tavern or alehouse stands. An inn answers `institution: tavern`, and no line may call it a tavern
+  'several taverns': dim({ shape: 'presence', home: 'severalTaverns', reader: (f) => bool(f.severalTaverns) }),
   // ── presence: the rest of §1 / §3.2, homed or not ──
   // CENSUS-4b (the chair's answer 4): ONE composite — a live guild-type institution ∨ a guild power
   // (`facts/guild.js :: guildOf`); a criminal guild is `organised crime`'s, never this.

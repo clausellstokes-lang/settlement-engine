@@ -102,6 +102,17 @@ export const crisisNameShown = (type) => /** @type {Record<string, { label?: str
  */
 
 const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defen[cs]e|guard|structural|survival/i;
+/** The findings that are of the place's defence, by the kind of the finding (`generators/structuralValidator.js`). */
+const DEFENCE_FINDINGS = Object.freeze(['survival_crisis', 'structural_gap']);
+/** The works that are no defence without another: a gate with no wall, an inner fortress with nothing before it. */
+const WORKS_THAT_LEAN = Object.freeze(['Gates (if walled)', 'Citadel']);
+/**
+ * Whether a finding is a weakness of the place's defence (round 2 of 2026-12-25, again-place.md class 8): by its kind and its house, never
+ * by a word in its text. What a house is too large for, or grows out of, is no weakness. A row that names no kind is read by its words.
+ * @param {{ type?: unknown, institution?: unknown, reason?: unknown }} row @returns {boolean}
+ */
+const isDefenceFinding = (row) => (typeof row.type !== 'string' ? DEFENSE_VULNERABILITY_RE.test(String(row.reason))
+  : DEFENCE_FINDINGS.includes(row.type) || (row.type === 'dependency_violation' && WORKS_THAT_LEAN.includes(String(row.institution))));
 
 /**
  * The guard assessment is authored by the safety-profile generator and is the
@@ -132,7 +143,7 @@ export function deriveDefenseVulnerabilities(settlement) {
     : [];
   return rows.filter((row) => (
     typeof row?.reason === 'string'
-    && DEFENSE_VULNERABILITY_RE.test(row.reason)
+    && isDefenceFinding(row)
   )).map((found) => { // BAR6-CRIME (6d-paid, C203044): "forces are present and paid" reads the force that keeps order
     const row = found.severity === 'by_design' ? /** @type {{ reason?: unknown, severity?: unknown }} */ (choiceShown(found)) : found; // sheet 10, row 1139
     const reason = fundingReasonAsPrinted(String(row.reason), settlement);

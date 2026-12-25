@@ -4,7 +4,285 @@ Lane `lane/slips-place-2026-12-25`. The lists are `place.md` beside this file (t
 lane cured before stands in `../slips/STATE-place.md`.
 
 ## What stands
-The two lists are on the lane, and FORGE-AND-PRINT.md gives a printed settlement its own id. No class is cured yet.
+Every cure but one reads the record at the print, so a settlement saved before is told right too, nothing stored moves and no draw moves. The sweeps are
+`tests/domain/coherence/round1PlaceAtBirth.test.js` (births) and `round1PlaceAfterChange.test.js` (each changed once through the one door); both ask the questions of
+`round1PlaceSweep.js`, over the settlements of `round1PlaceBirths.js`. Red on the start commit a5fd273f, green now.
+
+Round 1:
+1. A punishment: cured. A hook that names a trial, an execution or evidence asks for the court or the gaol (`src/data/placeLines.js`), and has a twin that any place can bear.
+2. How the place is ruled: cured. The tie of the merchants and the crafts no longer says who sets the prices (at the print; the source in `factionDynamics.js` stays). The gang "never
+   rooted out" no longer gives fear as the reason, and "free hamlet" lines ask that no steward or reeve stands.
+3. An old event's hook: cured. Every hook in the present tense has a later form (`historyBesideItself.js :: HOOKS_TOLD_LATER`) or stands in `HOOKS_OF_ANY_DAY`. What may still come of an
+   event while its people live (an officer in disguise, a payer come to collect, a right taken back) keeps its words for two generations, not for ten years: it is true so long.
+4. Help from elsewhere: cured by words that hold for both, in the corpus.
+5. A trade for the whole place: cured. `moodOfPlace.js :: TRADE_FOR_THE_PLACE` says a line on the whole place only where the trade is one of the first two lines of the income or a tenth of it.
+   The crowd of pilgrims also wants a route. "Talk here keeps coming round to {power}" is not said beside a scene in which the talk is of a trade.
+6. The feasts: cured by words. The motifs of the charter, the first landing and the stones say what any such place can bear; no weight of `genesis.js` moves, and the names stay.
+   Left: the names themselves ("Charter ..."), and the trappings, which are the feast lane's to draw.
+7. The founders' own reason: cured at the print (`foundingBesideItself.js :: FOUNDER_ALONE`): the founders stand alone where the founding is of another kind. A test refuses a founder that is in neither table.
+8. The road of today: cured as the chair said. A row that claims a beginning stands only where the founding's reason is of its kind; otherwise the row of today.
+9. The river by the sea: cured. The ferry and the boatyard, the ferryman's and the barge master's lines, and the printed names of three goods and two chains.
+   Left: the streams below a smelter or a dye house; a stream can run anywhere.
+10. Another house's words: cured.
+11. The tavern: cured, with one new atom, `several taverns` (`facts/institutions.js :: severalTavernsStand`). An inn is no tavern.
+12. Such houses in general: cured, line by line (`institutionDescPlain.js`).
+13. Two distances: cured. A place cut off from every route has a long walk, not a few miles. Left: the service's stored name "Grain milling (a day away)", printed as before.
+14. Five houses: cured; a third step for the culture's sight, and the newcomer's line.
+15. The whole place: cured.
+16. No timber: cured for the fire's quarrel and the hunters' game; the frame "beyond that its food is" is gone. Left: the houses' own timber frames in a desert.
+17. A generation: cured as the chair said: from 16 to 22 years "some twenty years", from 23 to 39 "a generation".
+18 and 20. The monastery: cured as the chair said, in the corpus.
+19. The only reader: cured.
+
+Round 2, after a change:
+1. The needs of a house's line: the rows are laid (`src/data/institutionDescNeeds.js`), each with one plain twin.
+2. The history at the print: the effects ask the record of today; the officer in disguise is not said while an occupier rules. The troubles' hooks and the people's constraints are r2-after's.
+3. A claim of a hundred people: cured by rows that ask for a village at the most.
+4. The house and its keeper: cured (`changeOfRuler.js :: crownedByHand`). The steward who is made ruler is the head of their own power, and the house stands without a named keeper.
+5. The ruler's own line under a steward: not yet cured; it waits for the lane of the powers, whose reader of these lines it needs.
+6. A danger foretold: cured with the words of `tensionCauses.js`, by the crisis in force; three lines of speech are shut. The two hooks (a rider's news, a family that packs) stay: they say that
+   there is a danger, not that it has yet to come.
+7. What the place lives on: cured. The words ask that the first line of the income is of that good.
+8. The generator's reason: cured. The rows are chosen by the kind of finding and of house (`defenseDisplay.js`).
+
+## Lines changed in files of other lanes
+`npcInteriorityRead.js` (the words "lives on"), `saidLines.js` (three exclusions), `printedNames.js` (six names), `factVocabulary.js`, `factsOf.js`, `factLayers.js` and `institutions.js` (one atom),
+`changeOfRuler.js`, `defenseDisplay.js`, one plain line of the inn in `institutionDescNeeds.js`.
+
+## Merges
+lane/join-7 at 5a4a0a8f, then lane/r2-road at 2c17471a (it brings lane/r1-wealth), for the question of a house's description. The one new order of births that came with that merge moves two seeds of `tests/domain/tailCrisisBatch2.test.js`.
+
+## Red, and why
+The comparison with the start commit is being run; the file by file result stands here at the end.
 
 ## What is next
-The classes in the order of the lists.
+Class 5 of round 2, the last classes that are marked left above, the comparison, the last merge.
+
+## How to run the proof again
+`npx vitest run tests/domain/coherence/round1PlaceAtBirth.test.js tests/domain/coherence/round1PlaceAfterChange.test.js tests/domain/display/foundingBesideItself.test.js`. To see them red, copy
+`tests/domain/coherence/round1Place*` into a worktree of a5fd273f with node_modules linked, and run the first two there.
+
+## New sentences, letter for letter, with where they stand
+A number in braces or a word in braces stands for what the record puts there.
+242. (houseNameLinesByCulture.js) "The memorial places nearest the wall are spoken for generations ahead."
+243. (houseNameLinesByCulture.js) "The seat of government: a palace, the chancery's offices, and audience halls."
+244. (houseNameLinesByCulture.js) "The seat of government: a great hall, with its audience halls and the hall's household."
+245. (institutionDescNeeds.js) "An inn with rooms, stabling, and a common meal, for the traders and travellers who pass."
+246. (institutionDescNeeds.js) "An inn with rooms, stabling, and a common meal. Few travellers come this way."
+247. (institutionDescNeeds.js) "Built of stone. Tithing is not optional."
+248. (institutionDescNeeds.js) "A full tannery with several vats, which makes good leather for shoes, armour, and saddlery."
+249. (institutionDescNeeds.js) "Carpenters, joiners, and furniture makers, for building and for fitting out."
+250. (institutionDescNeeds.js) "Several alchemical workshops, close together."
+251. (institutionDescNeeds.js) "Armourers, swordsmiths, and jewellers, each in workshops of their own."
+252. (institutionDescNeeds.js) "The official announcer, who reads out proclamations and news at fixed times."
+253. (institutionDescNeeds.js) "Tall, crowded blocks and tenement courts."
+254. (institutionDescNeeds.js) "A loft of message birds, kept by people who declare nothing. The word arrives unsigned."
+255. (institutionDescNeeds.js) "Bards, jugglers, and acrobats who pass through."
+256. (institutionDescNeeds.js) "Says the sacraments and takes the tithe."
+257. (institutionDescNeeds.js) "Copies letters, draws up simple contracts, and reads documents for people who cannot."
+258. (institutionDescNeeds.js) "Grinds the grain of the people here, for a share of it."
+259. (placeLines.js) "They could be driven out, and the merchants have been keeping records"
+260. (placeLines.js) "Talks about the river and the people who {...}."
+261. (placeLines.js) "Talks about the water and the people who {...}."
+262. (placeLines.js) "and told the family it was the sea"
+263. (placeLines.js) "Has a story for every landing along the coast."
+264. (placeLines.js) "Weathered and loud, with an eye on the water."
+265. (placeLines.js) "Cheerful and full of gossip, with a pipe always going."
+266. (placeLines.js) "passes on what people are saying"
+267. (placeLines.js) "It keeps the place in ale, and"
+268. (placeLines.js) "Ale by the barrel, for the households here."
+269. (placeLines.js) "Wine by the barrel, supplied by contract."
+270. (placeLines.js) "A bed for the night, or some floor to sleep on."
+271. (placeLines.js) "A room by the night or the week."
+272. (placeLines.js) "Raw salt, for keeping food."
+273. (placeLines.js) "Services mean a walk of a few miles to the {...}."
+274. (placeLines.js) "Services mean the long walk to the {...}."
+275. (placeLines.js) "A walk of a few miles to the {...} for {...}."
+276. (placeLines.js) "A long walk to the {...} for {...}."
+277. (placeLines.js) "The nearest {...} is the {...}'s, a few miles off."
+278. (placeLines.js) "The nearest {...} is the {...}'s, a long walk away."
+279. (placeLines.js) "Services mean the walk to the {...}, usually a few miles off."
+280. (placeLines.js) "None of its own; the {...}'s lies usually a few miles away."
+281. (placeLines.js) "None of its own; the {...}'s is a long walk away."
+282. (placeLines.js) "the faithful make the long walk to the nearest village for the rites"
+283. (placeLines.js) "argue about how close the houses may stand, who keeps watch at night and who pays for it"
+284. (placeLines.js) "Those who want the houses set further apart"
+285. (placeLines.js) "Households who cannot afford to rebuild"
+286. (placeLines.js) "spoken for generations ahead."
+287. (placeLines.js) "Sworn officials run it."
+288. (placeLines.js) "Sworn officials run it, and while the siege lasts"
+289. (placeLines.js) "The merchants do their trade in its yard."
+290. (placeLines.js) "from which the {...} is ruled"
+291. (placeLines.js) "The {...} is governed from here:"
+292. (placeLines.js) "Covered lanes run between the houses, through shaded gateways"
+293. (placeLines.js) "A shaded gateway leads into the yard between the houses"
+294. (placeLines.js) "a shaded gateway leads into the yard between the houses"
+295. (placeLines.js) "Gates and low walls divide the planted courts from the lane"
+296. (placeLines.js) "A low wall and a gate close off the yard before the houses"
+297. (placeLines.js) "a low wall and a gate close off the yard before the houses"
+298. (placeLines.js) "Tiled houses with closed yards stand close together"
+299. (placeLines.js) "A few houses with closed yards stand close together"
+300. (placeLines.js) "a few houses with closed yards stand close together"
+301. (placeLines.js) "A few whitewashed houses stand close together"
+302. (placeLines.js) "stone and plaster houses with whitewashed courts stand close together"
+303. (placeLines.js) "a few whitewashed houses stand close together"
+304. (placeLines.js) "A straight lane runs between the houses to the oldest courtyard"
+305. (placeLines.js) "A straight path runs between the houses to the oldest one"
+306. (placeLines.js) "a straight path runs between the houses to the oldest one"
+307. (placeLines.js) "The houses are grouped round shared wells and water channels"
+308. (placeLines.js) "The few houses stand round a shared well"
+309. (placeLines.js) "the few houses stand round a shared well"
+310. (placeLines.js) "A raised path and a water channel run between the house compounds"
+311. (placeLines.js) "A raised path runs from one house to the next"
+312. (placeLines.js) "a raised path runs from one house to the next"
+313. (placeLines.js) "Plastered house platforms face one another across a swept open yard"
+314. (placeLines.js) "A few houses face one another across a swept yard"
+315. (placeLines.js) "a few houses face one another across a swept yard"
+316. (placeLines.js) "Latticed windows look out on the lane between the houses"
+317. (placeLines.js) "A latticed window looks out on the yard between the houses"
+318. (placeLines.js) "a latticed window looks out on the yard between the houses"
+319. (placeLines.js) "Painted gables and fenced garden plots face the lane"
+320. (placeLines.js) "Fenced garden plots lie between the houses"
+321. (placeLines.js) "fenced garden plots lie between the houses"
+322. (traditionDescriptionTable.js) "honours the water"
+323. (traditionDescriptionTable.js) "gives thanks for the water"
+324. (traditionDescriptionTable.js) "is held for those who travel by water"
+325. (traditionDescriptionTable.js) "honours the old customs"
+326. (traditionDescriptionTable.js) "marks the customs people keep here"
+327. (traditionDescriptionTable.js) "remembers the old customs"
+328. (traditionDescriptionTable.js) "honours the ground the place stands on"
+329. (traditionDescriptionTable.js) "blesses the ground the place stands on"
+330. (traditionDescriptionTable.js) "is held for the ground the place stands on"
+331. (descWordsBritish.js) "Performs the sacraments and collects the tithes. One of the few here who can read."
+332. (descWordsBritish.js) "Performs the rites and collects the offerings. One of the few here who can read."
+333. (foundingBesideItself.js) "a military command, and the people who followed it"
+334. (foundingBesideItself.js) "a dynasty that made this the centre of its realm"
+335. (foundingBesideItself.js) "It stands along a road. Trade and travellers both come through it."
+336. (foundingBesideItself.js) "s cart\.$/, ["
+337. (foundingBesideItself.js) "It stands on a road worn deep by long use."
+338. (foundingBesideItself.js) "It stands where the roads meet, at a place where travellers stop on their way."
+339. (foundingBesideItself.js) "s edge, where the river was the only road worth having\.$/, ["
+340. (foundingBesideItself.js) "A river port, where the water runs deep and steady enough to take a loaded barge."
+341. (foundingBesideItself.js) "It stands on the coast beside a sheltered anchorage, and lives by the sea."
+342. (foundingBesideItself.js) "A coastal settlement that faces the water. Most of its trade goes by sea."
+343. (foundingBesideItself.js) "It stands {...}, and its trade goes by water."
+344. (foundingBesideItself.js) "It stands {...}, and it trades by water."
+345. (foundingBesideItself.js) "A newcomer is asked by the first evening what work they mean to do."
+346. (historyBesideItself.js) "a ledger that set down the wage theft once went round the labourers, and it has never been found"
+347. (historyBesideItself.js) "a guild master's records went missing ahead of an audit, and were never found"
+348. (historyBesideItself.js) "a journeyman was denied mastership, and had proof that the exam was rigged"
+349. (historyBesideItself.js) "someone tested how quickly the place answered an alarm, and nobody had ordered a drill"
+350. (historyBesideItself.js) "one of the watch was in the pay of the criminals, and was never named"
+351. (historyBesideItself.js) "the loudest enemy of magic here was secretly using it"
+352. (historyBesideItself.js) "a young reformer found records that weakened the old guard's claim to power, and they were hidden again"
+353. (historyBesideItself.js) "the 'new idea' of those years had been tried once before, and had failed badly"
+354. (historyBesideItself.js) "a key witness was never heard, for fear of what would follow"
+355. (historyBesideItself.js) "the grandchild of an occupier officer lives here, and has told nobody"
+356. (historyBesideItself.js) "the agents' handler was someone people trusted, and was never named"
+357. (historyBesideItself.js) "the original charter was held in a private archive, whose owner disappeared"
+358. (historyBesideItself.js) "a private archive held proof of which charter was older, and its owner disappeared"
+359. (historyBesideItself.js) "the departed leader left a sealed document naming a successor, and it was never read"
+360. (historyBesideItself.js) "a family ruined in the panic blamed a rival for it, and its descendants still want proof"
+361. (historyBesideItself.js) "the fire took exactly the houses that one power wanted cleared, and few people believed that it was chance"
+362. (historyBesideItself.js) "a healer who profited enormously during the plague was asked how they stayed untouched, and never answered"
+363. (historyBesideItself.js) "the evidence that convicted the heretic was fabricated, and a witness left a letter that says so"
+364. (historyBesideItself.js) "there was an ordinary explanation for the miracle, and the person who could have given it was kept quiet"
+365. (historyBesideItself.js) "somebody outside paid for the uprising, and their heirs have come to collect"
+366. (historyBesideItself.js) "something won in the revolt was taken back bit by bit, and people here have not forgotten it"
+367. (historyBesideItself.js) "there was a document that would have settled the question of legitimacy, and both sides preferred it lost"
+368. (historyBesideItself.js) "what the newcomers fled from followed them here"
+369. (historyBesideItself.js) "apers left by the earlier occupiers name the people who helped them"
+370. (institutionDescChurchTwins.js) "Performs the rites and gathers the offerings. One of the few here who can read."
+371. (institutionDescChurchTwins.js) "Says the rites, takes the offerings. One of the few here who can read."
+372. (institutionDescPlain.js) "Levies duties on goods that come and go by water or by road. Sworn officials run it."
+373. (institutionDescPlain.js) "Duties are taken here on goods that come and go by water or by road. Sworn officers run it."
+374. (institutionDescPlain.js) "Public baths with heated water. Nowhere in the town is better for rumour and news."
+375. (institutionDescPlain.js) "Strikes coin under charter, and gives the region one currency. Whoever grants the charter takes a profit on every coin while precious metal reaches the dies."
+376. (institutionDescPlain.js) "A mill with the sole right to grind grain here. Few people like the miller for it."
+377. (institutionDescPlain.js) "A council of senior druids who govern how their circle deals with the settlement around it."
+378. (institutionDescPlain.js) "The seat of government: a palace, the chancery's offices, and audience halls."
+379. (institutionDescPlain.js) "Levies duties on goods entering and leaving by the main roads. Sworn officials run it."
+380. (institutionDescPlain.js) "Duties are taken here on goods passing along the main roads. Sworn officers run it."
+381. (institutionDescPlain.js) "A sale of local goods every fifth day. A charter from crown or lord is required."
+382. (institutionDescPlain.js) "A sale of local goods every fifth day."
+383. (institutionDescPlain.js) "Levies duties on goods entering and leaving by road. Sworn officials run it."
+384. (institutionDescPlain.js) "Everyone brings their grain to this mill, for nowhere else may grind it. Whoever keeps it is seldom liked."
+385. (institutionDescPlain.js) "Milling here is a monopoly, and whoever holds it is resented for it."
+386. (institutionDescPlain.js) "No mill of its own. Grain is taken elsewhere to be ground, and milling at home is often forbidden."
+387. (institutionDescPlain.js) "Grain goes to a mill elsewhere, and grinding it at home is commonly against the law."
+388. (institutionDescPlain.js) "Can read and write. Copies letters, draws up simple contracts, and reads documents for people who cannot."
+389. (institutionDescPlain.js) "Administers the sacraments and gathers the tithe. One of the few here who can read."
+390. (institutionDescPlain.js) "Says the sacraments, takes the tithe. One of the few here who can read."
+391. (institutionDescPlain.js) "A shared bath fed with heated water, where the town's talk collects."
+392. (institutionDescPlain.js) "The official announcer, reading proclamations, market prices, and news in the market squares at set hours."
+393. (institutionDescPlain.js) "Calls proclamations, prices, and news in the market squares at fixed times."
+394. (institutionDescPlain.js) "The seat of a great mage."
+395. (institutionDescPlain.js) "A palace with the chancery's offices, audience halls, and clerks' bureaux, from which the metropolis is ruled."
+396. (institutionDescPlain.js) "The metropolis is governed from here: a palace, the chancery's offices, and halls of audience."
+397. (institutionDescPlain.js) "A criminal syndicate the city has never rooted out."
+398. (institutionDescPlain.js) "The criminal syndicate the city has never rooted out."
+399. (institutionDescPlain.js) "An underworld power the city has never rooted out."
+400. (institutionDescPlain.js) "The elders, agreeing among themselves, settle what the community holds in common."
+401. (institutionDescPlain.js) "Shared affairs are decided by the common consent of the elders."
+402. (institutionDescPlain.js) "The village elders decide shared affairs together, and the old families settle things among themselves."
+403. (institutionDescPlain.js) "Shared business is settled by the elders together. The old families decide among themselves."
+404. (institutionDescPlain.js) "The elders of the old families settle the village's affairs between them."
+405. (institutionDescPlain.js) "A quarter given to prostitution."
+406. (institutionDescPlain.js) "Prostitution, for those who can pay."
+407. (institutionDescPlain.js) "Common grazing held by the village as a whole, next to the open fields."
+408. (institutionDescPlain.js) "An inn for the traders, pilgrims, and wayfarers who pass. Beds, a stable, and a shared table."
+409. (institutionDescPlain.js) "An inn catering to whoever the road brings, merchants and pilgrims among them. There are rooms and stabling, and a common meal."
+410. (institutionDescPlain.js) "A lord's steward collects rents and enforces the authority of the manor."
+411. (institutionDescPlain.js) "A steward in the lord's service, gathering the rents and pressing the authority of the manor."
+412. (institutionDescPlain.js) "Acting for the lord, the steward takes in the rents and holds the writ of the manor."
+413. (institutionDescPlain.js) "Speaking Stones, paired and linked into a network, each station priced like a merchant's house and held only by the richest powers."
+414. (institutionDescPlain.js) "Speaking Stones, paired and linked into a network, each station priced like a merchant's house and held only by the richest powers."
+415. (institutionDescPlain.js) "Coin struck under charter. It sets a single standard of currency across the region and returns a steady revenue through seigniorage."
+416. (institutionDescPlain.js) "Makes coin under charter. The coin is the region's standard, and the seigniorage on it is a large and steady revenue."
+417. (institutionDescPlain.js) "Turns refined precious metal into standard coin. It runs only under charter, and earns whoever granted it no small revenue."
+418. (institutionDescPlain.js) "Under charter, coin of one standard is struck here from refined precious metal. The grant is worth a good deal to whoever holds it."
+419. (institutionDescPlain.js) "A council of elder druids who answer for their circle's standing in the town."
+420. (institutionDescPlain.js) "An appointed governor rules, and the city operates as a noble fief."
+421. (institutionDescPlain.js) "Rule falls to an appointed governor, the city being worked as a noble's fief."
+422. (institutionDescPlain.js) "The crown governs the city from here. The city gains standing by it, and is watched closely."
+423. (institutionDescPlain.js) "The crown governs here at first hand, and watches closely. The place has standing by it."
+424. (institutionDescPlain.js) "The crown's own seat of government. It gives the place standing, and nothing here goes unnoticed."
+425. (moodOfPlace.js) "A rack of drying fish stands beside the way in."
+426. (moodOfPlace.js) "Someone is gutting fish in a doorway, and the gulls are watching."
+427. (moodOfPlace.js) "Some people in {...} work with fish, and now there is almost none."
+428. (moodOfPlace.js) "Some people in {...} work with fish, and their clothes smell of it."
+429. (moodOfPlace.js) "Someone is mending a net, and says that there are few fish to catch."
+430. (moodOfPlace.js) "A gutting knife hangs by a doorway, its blade worn thin with use."
+431. (moodOfPlace.js) "A gutting knife hangs by a doorway, and it has not seen much use of late."
+432. (moodOfPlace.js) "A dog is asleep on a heap of fishing net."
+433. (moodOfPlace.js) "A loom is going behind a shutter somewhere in {...}."
+434. (moodOfPlace.js) "A few lengths of cloth hang drying in a yard."
+435. (moodOfPlace.js) "A few animals stand in a pen beside the road."
+436. (moodOfPlace.js) "Only a few cattle low in the pens of {...}."
+437. (moodOfPlace.js) "A visitor in a travel-stained cloak is waiting to go in and pray."
+438. (moodOfPlace.js) "A pilgrim the siege has kept from going home is waiting to go in and pray."
+439. (moodOfPlace.js) "One sign in {...} offers enchanting by the hour."
+440. (moodOfPlace.js) "One sign in {...} still offers enchanting, but the work is slow for want of what it takes."
+441. (moodOfPlace.js) "Someone here works spells, and the air prickles outside the door."
+442. (moodOfPlace.js) "There is hammering at a forge in {...}, where a blade is being made."
+443. (moodOfPlace.js) "Barrels are stacked by the brewhouse door, and a cart is being loaded with more."
+444. (moodOfPlace.js) "Barrels are stacked by the brewhouse door, all of them to be drunk here."
+445. (moodOfPlace.js) "Someone is sawing wood in a yard."
+446. (moodOfPlace.js) "A few bundles of drying herbs hang by the stalls, and you can smell them from the lane."
+447. (npcInteriorityRead.js) "in a place that sells {...}"
+448. (printedNames.js) "Boatbuilding and water transport"
+449. (printedNames.js) "Care of the poor"
+450. (generalStateProse.js) "some twenty years'"
+451. (generalStateProse.js) "some twenty years"
+452. (generalStateProse.js) "some twenty years on"
+453. (generalStateProse.js) "some twenty years old"
+454. (foodways.js) "Each holding grows for its own table, and there is {A} besides."
+455. (foodways.js) "Its own fields give it grain, and there is {A} besides."
+456. (settlementQuickGuide.js) "built in timber compounds beside common land, between river and forest"
+457. (epithetShown.js) "older than anything written down here"
+458. (the corpus) "{settlement} relies on help beyond ordinary work, so it must keep on good terms with those who give it."
+459. (the corpus) "Some of the work done for {settlement} is work that few can do, and the town has come to lean on it without ever deciding to."
+460. (the corpus) "{settlement} leans on the people who give it help beyond ordinary work. If that help stopped, the town would soon feel it."
+461. (the corpus) "Those in the monastery keep their own hours, and the rest of {settlement} leaves them to it."
+462. (the corpus) "Anyone new to {settlement} who needs a meal or a bed is sent to the monastery."
+463. (the corpus) "The monastery answers to its own order before it answers to whoever governs {settlement}."

@@ -21,9 +21,12 @@ import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
-import { characterBeside, effectBeside, eventAtItsMoment, eventHookBeside, eventLineBeside, legacyNoteBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
-import { sidesBeside, tensionHookBeside } from './tensionOfToday.js';
+import { characterBeside, effectBeside, eventAtItsMoment, eventHookBeside, eventLineBeside, legacyNoteBeside, officerBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
+import { placeLineShown } from './churchLinesElsewhere.js';
+import { founderBeside, originBeside } from './foundingBesideItself.js';
+import { dangerBeside, sidesBeside, tensionHookBeside } from './tensionOfToday.js';
 import { effectOfToday } from './effectsOfToday.js';
+import { stressTypesOf } from '../people/stressPowerFaces.js';
 import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
 /** @typedef {Record<string, unknown>} Row */
@@ -205,14 +208,30 @@ export function eventAsPrinted(event, settlement) {
   return /** @type {T} */ (/** @type {unknown} */ ({ ...row, description: shown.description, lastingEffects: shown.lastingEffects, plotHooks }));
 }
 
+/** The sides, each as the place bears it (`data/placeLines.js`). @param {unknown} sides @param {unknown} s the settlement @returns {unknown} */
+function sidesInThePlace(sides, s) {
+  if (!Array.isArray(sides)) return sides;
+  const out = sides.map((side) => (typeof side === 'string' ? placeLineShown(side, /** @type {never} */ (s)) : side));
+  return out.some((side, i) => side !== sides[i]) ? out : sides;
+}
+
 /** A tension with its sides and its hooks as they stand today; the same row where none moves. @param {Row} row @param {Row} h its history @param {unknown} s the settlement @returns {Row} */
 function ofToday(row, h, s) {
   /** @param {unknown} was @param {unknown} is */
   const moved = (was, is) => Array.isArray(was) && Array.isArray(is) && is.some((x, i) => x !== was[i]);
-  const factions = isEdited(/** @type {never} */ (row), 'factions') ? row.factions : sidesBeside(row.factions, row, h);
-  const plotHooks = Array.isArray(row.plotHooks) ? row.plotHooks.map((hook) => (typeof hook === 'string' && !isMakersWords(s, hook) ? tensionHookBeside(hook, row, h) : hook)) : row.plotHooks;
+  const factions = isEdited(/** @type {never} */ (row), 'factions') ? row.factions : sidesInThePlace(sidesBeside(row.factions, row, h), s);
+  const plotHooks = Array.isArray(row.plotHooks) ? row.plotHooks.map((hook) => (typeof hook === 'string' && !isMakersWords(s, hook) ? officerBeside(tensionHookBeside(hook, row, h), stressTypesOf(s).has('occupied')) : hook)) : row.plotHooks;
   if (!moved(row.factions, factions) && !moved(row.plotHooks, plotHooks)) return row;
   return { ...row, ...(moved(row.factions, factions) ? { factions } : {}), ...(moved(row.plotHooks, plotHooks) ? { plotHooks } : {}) };
+}
+
+/** The lines under "Settlement origin", beside the founding; null where none moves. @param {unknown} s the settlement @param {Row | null | undefined} founding @returns {{ settlementReason: unknown } | null} */
+function originShown(s, founding) {
+  const lines = /** @type {{ settlementReason?: unknown }} */ (s).settlementReason;
+  if (!lines || isEdited(/** @type {never} */ (s), 'settlementReason')) return null;
+  const shown = (/** @type {unknown} */ line) => (typeof line === 'string' && !isMakersWords(s, line) ? originBeside(line, founding) : line);
+  const next = Array.isArray(lines) ? lines.map(shown) : shown(lines);
+  return Array.isArray(next) ? (next.some((line, i) => line !== /** @type {unknown[]} */ (lines)[i]) ? { settlementReason: next } : null) : next !== lines ? { settlementReason: next } : null;
 }
 
 /** @type {WeakMap<object, unknown>} */
@@ -232,15 +251,17 @@ export function withHistoryShown(settlement) {
   const each = (/** @type {Row} */ event) => eventShown(event, h, s);
   const history = {
     ...own,
-    ...('founding' in h ? { founding: turned(h.founding, (line, key) => (key === 'initialChallenge' ? trialBeside(spelled(line), /** @type {Row} */ (h.founding)) : spelled(line)), (key) => mine(`founding.${key}`)) } : {}),
+    ...('founding' in h ? { founding: turned(h.founding, (line, key) => (key === 'initialChallenge' ? trialBeside(spelled(line), /** @type {Row} */ (h.founding)) : key === 'foundedBy' ? founderBeside(spelled(line), /** @type {Row} */ (h.founding)) : spelled(line)), (key) => mine(`founding.${key}`)) } : {}),
     ...('historicalEvents' in h ? { historicalEvents: mapped(h.historicalEvents, each) } : {}),
     ...('eventsTimeline' in h ? { eventsTimeline: mapped(h.eventsTimeline, each) } : {}),
     ...('legacyAnnotations' in h ? { legacyAnnotations: mapped(h.legacyAnnotations, (row) => turned(row, (line, key) => (key === 'annotation' ? legacyNoteBeside(spelled(line), row, standsToday(s)) : spelled(line)), () => false)) } : {}),
     ...('currentTensions' in h ? { currentTensions: mapped(h.currentTensions, (row) => ofToday(turned(row, (line, key) => (
-      key === 'description' ? eventLineBeside(spelled(toldToday(row)), {}, h) : key === 'lastingEffects' ? effectBeside(spelled(line), {}, standsToday(s)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
+      key === 'description' ? placeLineShown(dangerBeside(eventLineBeside(spelled(toldToday(row)), {}, h), s), s) : key === 'lastingEffects' ? effectBeside(spelled(line), {}, standsToday(s)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
   };
-  const moved = Object.keys(history).some((key) => /** @type {Row} */ (history)[key] !== h[key]);
-  const out = moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, history })) : settlement;
+  const told = Object.keys(history).some((key) => /** @type {Row} */ (history)[key] !== h[key]);
+  const origin = originShown(s, /** @type {Row | null | undefined} */ (h.founding));
+  const moved = told || Boolean(origin);
+  const out = moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, ...(told ? { history } : {}), ...origin })) : settlement;
   MEMO.set(s, out);
   if (moved) MEMO.set(/** @type {object} */ (/** @type {unknown} */ (out)), out);
   return out;

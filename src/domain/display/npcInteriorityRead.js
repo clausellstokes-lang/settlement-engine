@@ -353,6 +353,19 @@ function comesIn(good, settlement) {
   return imports.some((label) => plain(label) === plain(good) || waresBroughtBy(String(label)).some((w) => wares.includes(w)));
 }
 
+/** What a place is said to live on, and the words of the income lines that are of it where they are not its own. */
+const LIVES_ON = /\bin a place that lives on what it gets for its (.+?)(?=\.$)/;
+const INCOME_WORDS = Object.freeze(/** @type {Record<string, string>} */ ({ grain: 'harvest', flour: 'harvest', bread: 'harvest', fish: 'maritime', cloth: 'textile', wool: 'textile', timber: 'wood', stone: 'quarry', ale: 'brew', gold: 'metal', silver: 'metal', tools: 'metal', weapons: 'metal', herbs: 'apothecary', remedies: 'apothecary', potions: 'alchemy' }));
+/** A place lives on a good where the first line of its income is of that good, and elsewhere it sells it (round 2 of 2026-12-25, again-place.md class 7). @param {string} line @param {unknown} settlement */
+function livesOnOrSells(line, settlement) {
+  const good = LIVES_ON.exec(line)?.[1];
+  const incomes = good ? asRecord(asRecord(settlement).economicState).incomeSources : null;
+  if (!good || !Array.isArray(incomes) || !incomes.length) return line;
+  const first = String(asRecord([...incomes].sort((a, b) => (Number(asRecord(b).percentage) || 0) - (Number(asRecord(a).percentage) || 0))[0]).source ?? '').toLowerCase();
+  const leads = good.toLowerCase().split(/[^a-z]+/).some((word) => word.length > 2 && (first.includes(word) || (Object.hasOwn(INCOME_WORDS, word) && first.includes(INCOME_WORDS[word]))));
+  return leads ? line : line.replace(LIVES_ON, 'in a place that sells $1');
+}
+
 /**
  * A person's position and constraint on the imports of the day: people stay as they are stored, and once nothing brings a good in any more no card says
  * that it must be bought in. The constraint goes; of the position the half that names the good.
@@ -362,7 +375,7 @@ function comesIn(good, settlement) {
 export function npcOnImportsOf(settlement, npc) {
   const card = /** @type {Record<string, unknown> | null} */ (npc && typeof npc === 'object' ? npc : null);
   const [stored, constraint] = [card?.structuralPosition, card?.activeConstraint];
-  const position = typeof stored === 'string' ? cardPlaceShown(card, settlement) : stored;
+  const position = typeof stored === 'string' ? livesOnOrSells(cardPlaceShown(card, settlement), settlement) : stored;
   const half = typeof position === 'string' ? HOLDS_AND_BUYS_IN.exec(position) : null;
   const whole = typeof constraint === 'string' ? BUYS_IN.exec(constraint) : null;
   /** @type {Record<string, unknown>} */

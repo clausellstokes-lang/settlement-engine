@@ -126,11 +126,12 @@ export const CRISIS_SCOPED_ACTS = Object.freeze(['feast', 'fair']);
  */
 export const ELEMENT_GLOSS = Object.freeze({
   founding: Object.freeze([plain('GLOSS.founding.1', 'marks the founding'), plain('GLOSS.founding.2', 'honours the founding'), plain('GLOSS.founding.3', 'remembers the founding days')]),
+  // ROUND 1 (place.md class 6): a landing, a charter and standing stones are on no page, so these three say what any such place can bear
   'first-landing': Object.freeze([
-    line({ id: 'GLOSS.first-landing.1', text: 'marks the first landing', needs: Object.freeze(['navigable']) }), line({ id: 'GLOSS.first-landing.2', text: 'remembers the first landing', needs: Object.freeze(['navigable']) }),
-    line({ id: 'GLOSS.first-landing.3', text: 'honours the first boats to come ashore', needs: Object.freeze(['navigable']) }),
+    line({ id: 'GLOSS.first-landing.1', text: 'honours the water', needs: Object.freeze(['navigable']) }), line({ id: 'GLOSS.first-landing.2', text: 'gives thanks for the water', needs: Object.freeze(['navigable']) }),
+    line({ id: 'GLOSS.first-landing.3', text: 'is held for those who travel by water', needs: Object.freeze(['navigable']) }),
   ]),
-  charter: Object.freeze([plain('GLOSS.charter.1', 'honours the charter'), plain('GLOSS.charter.2', 'marks the granting of the charter'), plain('GLOSS.charter.3', 'remembers the charter')]),
+  charter: Object.freeze([plain('GLOSS.charter.1', 'honours the old customs'), plain('GLOSS.charter.2', 'marks the customs people keep here'), plain('GLOSS.charter.3', 'remembers the old customs')]),
   hearth: Object.freeze([plain('GLOSS.hearth.1', 'honours the hearth'), plain('GLOSS.hearth.2', 'blesses hearth and home'), plain('GLOSS.hearth.3', 'is held for home and family')]),
   harvest: Object.freeze([
     line({ id: 'GLOSS.harvest.1', text: 'gives thanks for the harvest', excludes: NOT_HUNGRY }),
@@ -143,7 +144,7 @@ export const ELEMENT_GLOSS = Object.freeze({
     line({ id: 'GLOSS.river.1', text: 'honours the river', needs: Object.freeze(['river']) }), line({ id: 'GLOSS.river.2', text: 'blesses the river', needs: Object.freeze(['river']) }),
     line({ id: 'GLOSS.river.3', text: 'is held for the river', needs: Object.freeze(['river']) }),
   ]),
-  stone: Object.freeze([plain('GLOSS.stone.1', 'honours the standing stones'), plain('GLOSS.stone.2', 'honours the old standing stones'), plain('GLOSS.stone.3', 'is held for the standing stones')]),
+  stone: Object.freeze([plain('GLOSS.stone.1', 'honours the ground the place stands on'), plain('GLOSS.stone.2', 'blesses the ground the place stands on'), plain('GLOSS.stone.3', 'is held for the ground the place stands on')]),
   'the-dead': Object.freeze([plain('GLOSS.the-dead.1', 'remembers the dead'), plain('GLOSS.the-dead.2', 'honours the dead'), plain('GLOSS.the-dead.3', 'remembers those who came before')]),
   field: Object.freeze([plain('GLOSS.field.1', 'blesses the fields'), plain('GLOSS.field.2', 'honours the fields'), plain('GLOSS.field.3', 'blesses the furrows')]),
   forge: Object.freeze([

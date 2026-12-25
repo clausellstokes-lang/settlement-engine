@@ -9281,7 +9281,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "magicDependency true": [
         {
           "angle": "ledger",
-          "text": "{settlement} relies on help beyond ordinary work, so it needs those who give that help to stay, and to stay willing.",
+          "text": "{settlement} relies on help beyond ordinary work, so it must keep on good terms with those who give it.",
           "slots": [
             "settlement"
           ],
@@ -9289,7 +9289,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Some at {settlement} do work that nobody else there can do, and the town has come to lean on it without ever deciding to.",
+          "text": "Some of the work done for {settlement} is work that few can do, and the town has come to lean on it without ever deciding to.",
           "slots": [
             "settlement"
           ],
@@ -9297,7 +9297,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "{settlement} leans on the people who give it help beyond ordinary work. If they fell sick or fell out, the town would soon feel it.",
+          "text": "{settlement} leans on the people who give it help beyond ordinary work. If that help stopped, the town would soon feel it.",
           "slots": [
             "settlement"
           ],
