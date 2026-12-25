@@ -55,8 +55,8 @@ export function groundStands(config, key) {
   return law.routes ? law.routes.includes(route) : !(law.never ?? []).includes(route);
 }
 
-/** The grounds that stand, in the record's order. @param {Settings | null | undefined} config @returns {any[]} */
-export const groundsStandingOf = (config) => (Array.isArray(config?.nearbyResources) ? config.nearbyResources.filter((key) => groundStands(config, key)) : []);
+/** The grounds that stand, in the record's order. @param {Settings | null | undefined} config @returns {string[]} the keys as the record holds them */
+export const groundsStandingOf = (config) => (Array.isArray(config?.nearbyResources) ? /** @type {string[]} */ (config.nearbyResources).filter((key) => groundStands(config, key)) : []);
 
 /** The settings with every list of grounds read so. @template T @param {T} config @returns {T} the same object where nothing falls away */
 export function settingsStanding(config) {

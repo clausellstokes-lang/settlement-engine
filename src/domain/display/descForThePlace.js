@@ -27,7 +27,7 @@ import { saidAtItsSize } from './toldAtSize.js';
 let KNOWN = null;
 function knownLines() {
   if (KNOWN) return KNOWN;
-  /** @type {Map<string, { asks: object[], late: object[], plain: Array<{ asks: object, rows: ReadonlyArray<any> }>, pool: ReadonlyArray<string> }>} */
+  /** @type {Map<string, { asks: object[], late: object[], plain: Array<{ asks: object, rows: ReadonlyArray<import('../../data/institutionDescNeeds.js').PlainLine> }>, pool: ReadonlyArray<string> }>} */
   const known = new Map();
   const at = (/** @type {string} */ line) => { let k = known.get(line); if (!k) known.set(line, (k = { asks: [], late: [], plain: [], pool: [] })); return k; };
   for (const [tier, shelves] of Object.entries(institutionalCatalog)) for (const [shelf, rows] of Object.entries(shelves)) for (const [name, house] of Object.entries(rows)) {
@@ -37,8 +37,8 @@ function knownLines() {
     for (const line of pool) { const k = at(line); if (!k.pool.length) k.pool = pool; }
   }
   for (const [line, asks] of Object.entries(DESC_VARIANT_DECLARATIONS)) at(line).asks.push(declarationOf(asks));
-  for (const table of [DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS]) for (const [first, set] of Object.entries(/** @type {Record<string, ReadonlyArray<any>>} */ (table))) for (const member of set) {
-    const line = /** @type {string} */ (lineText(member)), k = at(line);
+  for (const table of [DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS]) for (const [first, set] of Object.entries(/** @type {Record<string, ReadonlyArray<object>>} */ (table))) for (const member of set) {
+    const line = String(lineText(/** @type {unknown} */ (member))), k = at(line);
     (table === DESC_VARIANT_SIBLINGS ? k.asks : k.late).push(declarationOf(member)); // the late sets are answered as the settlement is made: asked here of a line put in another's place alone
     if (!k.pool.length) k.pool = at(first).pool; // a twin's house is its first line's
   }
@@ -71,7 +71,7 @@ export function asTheTablesHoldIt(stored, noun) {
 }
 
 /** @param {unknown} asks @param {FactsLike} facts */
-const admits = (asks, facts) => declarationAdmits(/** @type {any} */ (asks), facts).admitted;
+const admits = (asks, facts) => declarationAdmits(/** @type {Parameters<typeof declarationAdmits>[0]} */ (asks), facts).admitted;
 
 /**
  * The line this house prints in the place as it stands: itself where it fits, or one no table knows.
