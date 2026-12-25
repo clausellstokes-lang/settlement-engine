@@ -249,7 +249,7 @@ export const landing = {
   // Owner amendment W-L2/3: real published gallery settlements render here
   // (fetched on below-fold mount, ranked by the strongest signal gallery.js
   // actually tracks). Below three real rows the strip shows the three curated
-  // Founding Worlds instead — the Create page's own samples, forkable, real.
+  // Founding Worlds instead — the Create page's own samples, real.
   commons: {
     waypoint: 'The Gallery',
     // Owner amendment: was 'Towns other DMs have forged.' — softened to not

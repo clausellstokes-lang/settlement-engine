@@ -315,20 +315,20 @@ describe('SettlementsPanel: a visit to a sample writes no row', () => {
   // RE-AIMED 2026-12-25 (the owner, 2026-12-25: a sample is visited, the same one for everybody): a visit writes no row and binds
   // none, for a keeper who can save as for one who cannot. Was: a member's fork wrote a row, bound it and claimed the world.
   // The binding of a first save is held where the save is pressed (SaveToLibraryButton, BuyThisDossier, the sign-in's own save).
-  for (const canSave of [true, false]) {
-    test(`a visit by a keeper who ${canSave ? 'can' : 'cannot'} save opens the sample, writes no row and binds none`, async () => {
-      storeState = forkStore({ id: 'owner-A' });
-      storeState.canSave = () => canSave;
-      saves.list.mockResolvedValueOnce([]);
-      const onNavigate = vi.fn();
-      render(<SettlementsPanel onNavigate={onNavigate} />);
-      fireEvent.click((await screen.findAllByRole('button', { name: /^Visit / }))[0]);
-      await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
-      expect(storeState.generateSettlement).toHaveBeenCalledTimes(1);
-      expect(storeState.settlement, 'the sample was not opened').toBe(forkedWorld);
-      await new Promise((r) => { setTimeout(r, 20); }); // a save behind the page's back would have been asked for by now
-      expect(saves.save).not.toHaveBeenCalled();
-      expect(storeState.activeSaveId, 'no row was written, so nothing may be bound').toBe(null);
-    });
-  }
+  const visitWritesNoRow = async (canSave) => {
+    storeState = forkStore({ id: 'owner-A' });
+    storeState.canSave = () => canSave;
+    saves.list.mockResolvedValueOnce([]);
+    const onNavigate = vi.fn();
+    render(<SettlementsPanel onNavigate={onNavigate} />);
+    fireEvent.click((await screen.findAllByRole('button', { name: /^Visit / }))[0]);
+    await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
+    expect(storeState.generateSettlement).toHaveBeenCalledTimes(1);
+    expect(storeState.settlement, 'the sample was not opened').toBe(forkedWorld);
+    await new Promise((r) => { setTimeout(r, 20); }); // a save behind the page's back would have been asked for by now
+    expect(saves.save).not.toHaveBeenCalled();
+    expect(storeState.activeSaveId, 'no row was written, so nothing may be bound').toBe(null);
+  };
+  test('a visit by a keeper who can save opens the sample, writes no row and binds none', () => visitWritesNoRow(true));
+  test('a visit by a keeper who cannot save opens the sample, writes no row and binds none', () => visitWritesNoRow(false));
 });

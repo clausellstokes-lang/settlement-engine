@@ -75,7 +75,8 @@ beforeEach(() => {
 afterEach(async () => { cleanup(); await logSettled(); });
 
 describe('one settlement for everybody', () => {
-  test.each(CARDS)('%s: each button opens the same settlement twice in a row, for two visitors and for a member, and writes no row', async (_where, place) => {
+  /** Every button of one set of cards. @param {[string, () => import('react').ReactElement]} set */
+  const eachOpensOne = async ([where, place]) => {
     for (const { name, tier } of SAMPLE_SETTLEMENTS) {
       const people = tier === 'city' ? [['m1', 'free'], ['m2', 'free']] : [[null, 'anon'], [null, 'anon'], ['m1', 'free']];
       /** @type {any[]} */
@@ -86,11 +87,14 @@ describe('one settlement for everybody', () => {
         if (seen.length === 1) seen.push(await visit(place, name)); // the same person, once more
       }
       expect(seen[0].name).toBe(name);
-      for (const other of seen.slice(1)) expect(other, `${name} is another settlement`).toEqual(seen[0]);
+      for (const other of seen.slice(1)) expect(other, `${where}: ${name} is another settlement`).toEqual(seen[0]);
     }
     expect(db.save).not.toHaveBeenCalled();
     expect(useStore.getState().activeSaveId).toBeNull();
-  }, LONG);
+  };
+  test('the cards of the home page: each opens the same settlement twice in a row, for two visitors and for a member, and writes no row', () => eachOpensOne(CARDS[0]), LONG);
+  test('the cards of Forge: each opens the same settlement twice in a row, for two visitors and for a member, and writes no row', () => eachOpensOne(CARDS[1]), LONG);
+  test('an empty Library: each opens the same settlement twice in a row, for two visitors and for a member, and writes no row', () => eachOpensOne(CARDS[2]), LONG);
 
   test('Cnocby is one and the same wherever its button stands', async () => {
     arrives(null, 'anon');
@@ -128,7 +132,8 @@ describe('the Chronicle of a visited sample says where it came from', () => {
   /** @type {Array<[string, [string, () => import('react').ReactElement]]>} */
   const OPENED = [['Cnocby', home], ['Cnocby', library], ['Mossgate', forge], ['Black Crag', library]];
 
-  test.each(WAYS)('saved by %s', async (_way, save) => {
+  /** Samples opened by several buttons, each then saved in one way. @param {typeof WAYS[number]} one */
+  const saidWhenSavedBy = async ([way, save]) => {
     useStore.setState({ canExport: () => false, isElevated: () => false });
     for (const [name, [where, place]] of OPENED) {
       arrives('m1', 'free');
@@ -136,10 +141,13 @@ describe('the Chronicle of a visited sample says where it came from', () => {
       const n = db.save.mock.calls.length;
       await save(town);
       await waitFor(() => expect(db.save).toHaveBeenCalledTimes(n + 1));
-      expect(await firstOf(`save-${n + 1}`), `${name}, visited on ${where}`).toEqual([`From the sample settlement ${name}.`]);
+      expect(await firstOf(`save-${n + 1}`), `${name}, visited on ${where}, by ${way}`).toEqual([`From the sample settlement ${name}.`]);
       cleanup();
     }
-  }, LONG);
+  };
+  test('saved by "Save to Library"', () => saidWhenSavedBy(WAYS[0]), LONG);
+  test('saved before a dossier is bought', () => saidWhenSavedBy(WAYS[1]), LONG);
+  test('saved through the sign-in', () => saidWhenSavedBy(WAYS[2]), LONG);
 
   test('a settlement is a sample by its seed; the mark counts only beside a seed of that sample', () => {
     for (const sample of SAMPLE_SETTLEMENTS) {
