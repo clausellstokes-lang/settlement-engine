@@ -2,9 +2,7 @@
 
 Lane: lane/slips-economy-2026-12-25, cut from lane/join-7-2026-12-25 at 83a364e4.
 The work: the 74 pairs of docs/chair/2026-12-25/slips/economy.md. No pull request, by the order.
-The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. A second round followed, on dbfc1785, d969a7d9 and 8bc7919b, and a third, on 14e1cbe8 (both below).
-The third round is written and merged, and NOT YET MEASURED in full: the wide run against 14e1cbe8, the build with its boot, the types and the comparison of births are still to
-come, and "What is red, and why" below is the second round's.
+The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. A second round followed, on dbfc1785, d969a7d9 and 8bc7919b, and a third, on 14e1cbe8 (both below). The last run stands on that one.
 
 ## What stands
 An answer to each of the 74 numbers, below: cured, or left with its reason (13, 92, 140, 271, and a part of 60 and of 226). No draw was added, moved or taken away: the same seed gives the same people, institutions,
@@ -153,7 +151,8 @@ Tests set to the new truth, each with its reason in the file:
   bar3LabelWords2, dailyLifeFoodTileBand, displayEconCrisisMarks, displayEconShortWords, economicsFoodBalanceRowOneHome, historyTab, magicRoleFoodProvision, tonightSheetOnce, and the
   helpers corpusEcoKinds.js and tests/setup/storedWords.js;
 - the same question asked of another settlement, since the old one has no gap or no want now: bar3Defecon2Lines, bar7DesksLines, bar8Scenes, close7FoodFact, corpusEcoTailGuards (one row), leftMarks,
-  oppositeSentencePairs, tailCorpusDefGuards, tailDefeconBatch3Lines, tailDefeconDisplayLines, viabilityRenderedPage, viabilityTruePage.
+  oppositeSentencePairs, tailCorpusDefGuards, tailCrisisIronHooks, tailDefecon5RecordCures, tailDefeconBatch3Lines, tailDefeconDisplayLines, viabilityRenderedPage, viabilityTruePage;
+- a fixture or a name that follows the new rule: chainCardNoHouse, economicsTabFlow, foodWordEverySurface, oneWordEverywhere, sections.smoke, tailExportsPdf2Batch2.
 
 ## Every new sentence, letter for letter (straight marks here, curly on the page)
 Where it stands is in brackets.
@@ -209,7 +208,7 @@ Where it stands is in brackets.
 50. "A town upstream talks of damming the river, which would leave the grain boats in low water."
 51. "Ships lie off the harbour mouth, an enemy's or pirates', and have stopped nobody yet."
 52. "There was a poor harvest somewhere else, and those who bring the grain in are waiting to see what comes of it."
-53. "A store of goods is being kept off the market until the price goes up"
+53. "A store of goods is being kept off the market on purpose"
 54. "Someone means to destroy the other supply route, so that goods grow scarce"
 55. "There is talk that {good} will run short, and some have begun to put a little by." [tensionDescriptionShown.js]
 56. "Those putting by what they can" and "Those who fear they will go without" [linesResaid.js]
@@ -232,6 +231,21 @@ Where it stands is in brackets.
 Nothing of the list is open for this lane. For the chair: the banked lists below, and the recorded settlements.
 
 ## What is red, and why
+### After the third round
+Measured by name, the joined copy 14e1cbe8 against this lane: 817 test files (every one that reads a file touched here, the walkers of tests/lint, tests/architecture), and each file red here run again on both.
+Green there and red here, a list the chair closes, not edited here:
+- tests/lint/tuningRegister.walker.test.js, four cases: the rows DEFICIT_FRACTION_FROM (generalStateProse.js) and MEANINGFUL_FOOD_GAP (narrativeGenerator.js) speak of two constants that are gone; the one
+  threshold took their place. The two registers, .tuning-inventory.json and .tuning-register.json, lose both rows at the close. magicReliance.js has one named constant more (LEANING_SHARE).
+Red there already, with rows more here:
+- presumedThings and presumptionClasses: the tables of wantingLines.js and stapleSaid.js, which hold lines of other files beside what stands for them, and the reworded lines of newsVoice.js, rumorPhrasePools.js,
+  commercialReceiptPools.js, warReceiptPools.js and heraldDeeds.js.
+- writerReach: the mix of the stored staple has a reader now.
+- magicAudience, generationForkCensus, dossierWordsHold and espionageDormancyFence say another figure than before; the last is not the riders' fence.
+- One row of tailExportsPdf2Batch2 (the coal of a hamlet) is red on the joined copy in the same words.
+tests/property/espionageRiderDormancyFence.test.js is green, and its number has not moved. The types stand at their ceilings; the site builds and boots.
+The same births on the joined copy and here were compared field by field, 240 of them, of every size: what differs is the outlook's hooks, the heading and the note of a crisis over food, and the line that counts the
+hooks. No name, institution, price, mark, list, power or step differs.
+### After the first two rounds
 Measured by name, the start commit against this lane: every test file that reads a file touched here, 560 of them, and after that each file that was red here and
 green there, run again on the lane.
 - Green there and red here, all of them lists the chair closes, none edited here:

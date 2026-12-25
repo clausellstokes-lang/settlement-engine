@@ -129,7 +129,7 @@ const NOT = [
 ];
 // [seed, surface, must still print]
 const KEEP = [
-  ['r2s-famine-city-6', 'economics', / · Running\nFrom: Crossroads\nVia: Toll bridge, Relay inn, Customs house$/m], // a famine stops no road
+  ['r2s-famine-city-6', 'economics', / · Running\nFrom: Crossroads\nVia: Toll bridge, Customs house$/m], // a famine stops no road; 2026-12-25: the dues are the bridge's and the customs house's, no inn's (chainWorkers.js)
   ['r2s-famine-town-1', 'economics', /^Duties and warehouse fees on goods passing through the crossroads, and the profit on those sold on/m],
   ['r2r-city-0', 'cover', /^Top export: Furs and pelts$/m],
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the lowest r2r-metropolis whose first export is this one is 161 (was 23)
