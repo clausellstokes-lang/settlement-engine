@@ -103,7 +103,8 @@ const FIRED_MEMBERS = Object.freeze([
 // RE-AIMED 2026-12-25 (the towns had moved before the pass over every sentence, and the file could not be born till the war's roster was cured): was
 // bar0-metropolis-calm-rand-22; the lowest of its family whose seat's house backs the Merchants against a HIGH quarrel of the ruler's
 // AND AGAIN, in the joined tree (conflict-people: a quarrel is as grave as the people at odds in it): 106's ruler holds no high quarrel with the Merchants there; read over the 200, calm-rand-125 is the one that has the case
-const SEAT_TOWN = 'bar0-metropolis-calm-rand-125';
+// AND ONCE MORE (conflict-people's second turn dealt the quarrels again): no metropolis of the first 400 has the case now; of the towns, calm-rand-61 is the lowest (Guild governance backs the Guild Council and the Merchants, its high rival)
+const SEAT_TOWN = 'bar0-town-calm-rand-61';
 /** @type {Record<string, any>} */
 const towns = {};
 beforeAll(async () => {

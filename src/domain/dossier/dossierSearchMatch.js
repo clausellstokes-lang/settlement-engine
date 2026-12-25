@@ -145,7 +145,8 @@ export function patternOf(q) {
   const words = q.split(' ').slice(0, 40); // no question is longer, and a pattern of thousands of words is none
   const whole = words.map(wordPattern).join('[ -]');
   const typed = [...words.slice(0, -1).map(wordPattern), escapeRegExp(words[words.length - 1])].join('[ -]');
-  const single = words.length === 1 && /^[a-z]{4,}$/.test(q) && !/^[a-z]{1,4}ings?$/.test(q) && !NO_COMPOUND.has(q) && !NO_COMPOUND.has(singularOf(q));
+  // the word itself, in the singular, has four letters or more: "tans" is "tan", which ends no compound ("charlatan")
+  const single = words.length === 1 && /^[a-z]{4,}$/.test(q) && !/^[a-z]{1,4}ings?$/.test(q) && singularOf(q).length > 3 && !NO_COMPOUND.has(q) && !NO_COMPOUND.has(singularOf(q));
   const made = {
     q,
     stem: stemOf(words[0]),

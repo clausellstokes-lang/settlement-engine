@@ -22,9 +22,9 @@ export const REL_TYPES = [
   { id:'patron',       label:'Patron',       color:'#4a1a6a',effect:'The stronger of the two. It has a say in how its client is run, and may protect it or press it.' },
   { id:'client',       label:'Client',       color:'#6a3a1a',effect:'It answers to a stronger settlement, its patron, and may owe it taxes or favours.' },
   { id:'rival',        label:'Rival',        color:'#8a5010',effect:'They want the same markets and resources, and watch each other.' },
-  { id:'cold_war',     label:'Cold war',     color:'#8a3010',effect:'No open fighting. They want the same resources, and spy on each other.' },
+  { id:'cold_war',     label:'Cold war',     color:'#8a3010',effect:'Enemies short of open war. They want the same resources, and spy on each other.' },
   { id:'hostile',      label:'Hostile',      color:'#8b1a1a',effect:'Enemies. They fight, and they do not trade.' },
-  { id:'neutral',      label:'Neutral',      color:'#6b5340',effect:'No tie between them, for good or ill.' },
+  { id:'neutral',      label:'Neutral',      color:'#6b5340',effect:'Neither friends nor enemies, though their people may deal or quarrel with each other.' },
   { id:'vassal',           label:'Vassal',           color:'#5a2a5a',effect:'It is ruled by an overlord, which protects it and takes tribute.' },
   { id:'criminal_network', label:'Criminal network', color:'#4a4a4a',effect:'Smugglers run goods between them, out of the law’s sight.' },
 ];
