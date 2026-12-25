@@ -185,7 +185,8 @@ function painted(sel) {
   return null;
 }
 test.describe('the painted paper lies about its sheet: its torn sides run past the box and end there', () => {
-  // an ordinary page, and the Library's list at an address it does not hold, whose ground is a settlement's; a torn side is 130 px at the most
+  // an ordinary page, the Library's list, and the list at an address it does not hold. A torn head or foot is 130 px at the most; a side fades slowly and long
+  // since the chair's cure of 2026-12-25 (siteWash.css: up to 160 px more, and never nearer the window's edge than 24 px)
   for (const path of ['/pricing', '/settlements', '/settlements/not-held-here']) {
     test(path, async ({ page }) => {
       test.setTimeout(120_000);
@@ -197,7 +198,8 @@ test.describe('the painted paper lies about its sheet: its torn sides run past t
         await expect.poll(() => page.evaluate(painted, PAPER), { message: `${path} at ${width}: a paper is painted` }).not.toBeNull();
         for (const [side, past] of Object.entries(await page.evaluate(painted, PAPER))) {
           expect(past, `${path} at ${width}: past the sheet's ${side}`).toBeGreaterThan(0);
-          expect(past, `${path} at ${width}: past the sheet's ${side}`).toBeLessThanOrEqual(130);
+          const most = side === 'left' || side === 'right' ? Math.max(130, Math.min(290, (width - paperWidth(width)) / 2 - 24 + 1)) : 130;
+          expect(past, `${path} at ${width}: past the sheet's ${side}`).toBeLessThanOrEqual(most);
         }
       }
     });
@@ -223,11 +225,24 @@ function reach(tiles) {
   const q = (arr, f) => (arr.length ? Math.round(arr[Math.min(arr.length - 1, Math.floor(arr.length * f))]) : null);
   return [q(L, 0.02), q(R, 0.98)];
 }
+/** In the page: whether any text of it runs to a second line, and where the room of each ends. */
+function textRooms() {
+  const texts = [...document.querySelectorAll('main :is(p, dd)')].filter((el) => el.innerText.trim() && !el.querySelector('p, dd, ul, dl') && el.getBoundingClientRect().width > 1);
+  const rows = (el) => { const g = document.createRange(); g.selectNodeContents(el); const r = [...g.getClientRects()].filter((c) => c.width > 1); return r.some((c) => c.top > r[0].bottom - 2); };
+  return { runs: texts.some(rows), rooms: texts.map((el) => Math.round(el.getBoundingClientRect().right)) };
+}
 async function fills(page, path) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page, path);
   await page.locator(PAPER).first().waitFor();
   const [from, to] = await page.evaluate(reach, path === '/compendium');
+  // a page whose every text ends on its first line reaches only as far as its longest line: there the room each text stands in is read, which a longer one would fill
+  const { runs, rooms } = await page.evaluate(textRooms);
+  if (!runs) {
+    expect(rooms.length, `${path}: control, its texts are read`).toBeGreaterThan(5);
+    expect(Math.min(...rooms), `${path}: a text's room ends short of the paper`).toBeGreaterThanOrEqual(1144);
+    return;
+  }
   // the paper stands from 200 to 1240, its words' room from 240 to 1200
   expect(from, `${path}: its words start at the paper's left`).toBeLessThanOrEqual(256);
   expect(to, `${path}: its words reach the paper's right`).toBeGreaterThanOrEqual(1144);
