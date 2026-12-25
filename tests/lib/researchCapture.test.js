@@ -13,7 +13,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
   supabase: { auth: { onAuthStateChange: (fn) => { _auth.tell = (session) => fn('SIGNED_IN', session); } } },
 }));
 
-import { holdOff, setConsent, setConsentAccount } from '../../src/lib/consent.js';
+import { accountHeard, holdOff, setConsent, setConsentAccount } from '../../src/lib/consent.js';
 import { captureFingerprint } from '../../src/lib/researchCapture.js';
 import { track, EVENTS } from '../../src/lib/analytics.js';
 import { debugSnapshot, flush, __loadFlushForTests, __resetQueueForTests } from '../../src/lib/analyticsQueue.js';
@@ -22,6 +22,7 @@ const TOWN = { id: '55555555-5555-4555-8555-555555555555', name: 'Ashford', tier
 let account = null;
 const signIn = (id) => {
   account = id;
+  accountHeard(id); // its row has been read
   _auth.tell(id ? { access_token: 'jwt-1', expires_at: Math.floor(Date.now() / 1000) + 3600 } : null);
 };
 
@@ -69,6 +70,41 @@ describe('what goes out, and for whom', () => {
     setConsent({ research: true, market: true });
     signIn(null);
     expect(await sent()).toEqual(NO_RESEARCH);
+  });
+
+  // The breaker's finds (2026-12-25): consent was read when a batch left, not when a thing was done.
+  test('what a visitor did goes out as product use alone, though an account with everything on is signed in by then', async () => {
+    expect(await sent({ before: () => signIn('user-1') })).toEqual(NO_RESEARCH);
+  });
+
+  test('what one account did never goes out as the research of the next, nor under its market switch', async () => {
+    signIn('user-1');
+    expect(await sent({ before: () => signIn('user-2') })).toEqual({ ...NO_RESEARCH, snapshots: 0, versions: [] });
+  });
+
+  test('research still being built when its account leaves is not kept for the next', async () => {
+    signIn('user-1');
+    captureFingerprint('saved', TOWN, { settlementUuid: TOWN.id });
+    signIn('user-2');
+    await new Promise((done) => { setTimeout(done, 20); });
+    expect(debugSnapshot().depth).toBe(0);
+  });
+
+  test('until the account\'s row has been read there is no research and no market', async () => {
+    account = 'user-unread';
+    expect(await sent()).toEqual(NO_RESEARCH);
+  });
+
+  test('whose a record is stays here: no batch names an account', async () => {
+    signIn('user-1');
+    const fetchMock = vi.fn(() => new Promise(() => {}));
+    vi.stubGlobal('fetch', fetchMock);
+    track(EVENTS.HOMEPAGE_VIEW);
+    captureFingerprint('saved', TOWN, { settlementUuid: TOWN.id });
+    await new Promise((done) => { setTimeout(done, 20); });
+    flush();
+    expect(fetchMock.mock.calls[0][1].body).toContain('homepage_view');
+    expect(fetchMock.mock.calls[0][1].body).not.toMatch(/_who|_market|user-1/);
   });
 
   test('research captured before a sign-out does not go out after it', async () => {

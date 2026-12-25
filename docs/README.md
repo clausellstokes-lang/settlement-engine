@@ -38,7 +38,7 @@ and a canonical doc disagree, the canonical doc wins.
 | [`GAME_GRADE_PROGRAM.md`](./GAME_GRADE_PROGRAM.md) | Current legibility, orientation, and action-surface program. |
 | [`SOAK_PLAN_R2.md`](./SOAK_PLAN_R2.md) | Current endurance/scale evidence profiles and claim boundary. |
 | [`ops/SERVICE_OBJECTIVES.md`](./ops/SERVICE_OBJECTIVES.md) | Launch service targets and required evidence. |
-| [`IMPORT_RECONCILIATION_ARCHITECTURE.md`](./IMPORT_RECONCILIATION_ARCHITECTURE.md) | Staged existing-campaign import trust model. |
+| [`IMPORT_RECONCILIATION_ARCHITECTURE.md`](./IMPORT_RECONCILIATION_ARCHITECTURE.md) | Staged existing-campaign import trust model. Taken out on 2026-12-25; kept as a record. |
 | [`USER_VALIDATION_PROTOCOL.md`](./USER_VALIDATION_PROTOCOL.md) | Uncoached task study and product-evidence rules. |
 | [`PRIVACY_LOGGING.md`](./PRIVACY_LOGGING.md) | Policy: how IDs/IPs/fingerprints are handled in logs. |
 | [`analytics-event-taxonomy.md`](./analytics-event-taxonomy.md) | The analytics event contract (enforced by the gate). |

@@ -591,5 +591,6 @@ strength · graph topology of player-built regions.
   third-party CDPs.
 - **Trust posture, stated plainly for users:** product usage and settlement *structure* are
   collected to improve the generator; private campaign text, NPC secrets, and notes are user IP and
-  never enter analytics; research contribution is opt-in, anonymous, and structural-only; data can
+  never enter analytics; research contribution is on for an account until it is turned off, never runs without one, and is
+  under a pseudonym and structural-only; data can
   be deleted; DNT is honored.

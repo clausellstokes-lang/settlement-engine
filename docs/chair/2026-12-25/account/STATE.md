@@ -11,7 +11,7 @@ Three wishes of the owner for the account page: A the three switches on by defau
 
 ## NEXT
 
-- The breaker's findings, the last gates.
+- The last gates.
 
 ## RED, AND WHY
 
@@ -36,6 +36,8 @@ Three wishes of the owner for the account page: A the three switches on by defau
 - An account of before 267 reads its row at every sign-in AND at every return with a session kept (new: initAuth read nothing before, and those people stay signed in for weeks).
 - One switch turned does not write this browser's default over what the account has off: the push reads the row first and sends word for word only the switches the person moved. Where the row cannot be read nothing is sent, and the page says "Saved on this device only".
 - An "off" that the browser cannot store (storage full or blocked) holds for the visit.
+- Until the account's row has been read in a visit, nothing of research or market is built or sent; where the row cannot be read, nothing for that visit. The page shows the switches as they stand all the same.
+- Every queued record says whose it is and whether that account's market switch was on (never sent). Research goes out only for the account that made it, while it is signed in; what a visitor did before signing in goes out as product use alone.
 - The client may go out before or after 267: until 267 is applied a new account's row says off, and page and server follow it.
 
 ## WHAT WAS SEEN (Chromium, `npx vite --mode e2e`, the stand-in account, 1440x900 and 390x844)
@@ -47,6 +49,25 @@ Three wishes of the owner for the account page: A the three switches on by defau
 - Terms, "Your content", and the Guide's "Delete a settlement" and "If your plan ends": as in the list below; "Keep a copy" is gone.
 - Library, "Select" at 1440: "Add to campaign", "Delete", "Done"; no gap where the export stood. At 390 the Library has no "Select", as before.
 - Pricing: the table has "Dossier PDF" alone under "Exports". The changed answer (14) was opened and read under "Questions". The two plan lists (15) are not drawn on this page today; they were read in the source, not seen.
+
+## THE BREAKER, AND WHAT CAME OF IT
+
+A fresh agent that had seen none of the reasoning. Cured:
+
+1. The server kept ten research columns of a settlement's record (food, legitimacy, five of defence, conditions, two versions) when research was not allowed. Older than this lane. They are empty now without research (supabase/functions/ingest-events, its test).
+2. What a visitor did before signing in went out under the new account's research and market. Cured by whose-it-is on every record.
+3. What one account did could go out as the next one's research in the same browser. The same cure, and no research before the row has been read.
+4. An open Account page could turn on again what another device had turned off. A switch counts as moved only until a push has taken it.
+5. Five registers and tests of mine were red and not named here (governmentNeverAPower, customContentPromotionContract, architectureFreshness, advertisedUndoArming, customContentReaders); then found by the wide run: usageCodes, compendiumShutDoorOperations. All set to the new truth. The door "an import with its past" left governmentNeverAPower with the import.
+6. "It is on until you turn it off." stood beside a switch that an old account's row has off. It is left out there.
+7. A row that arrived after another account had signed in changed that one's switches. It is thrown away now.
+8. Dead words in four documents, and one dead entry in src/lib/customContent.js.
+
+Not cured, for the owner's word:
+
+- a. An account made with Discord, Google or an email link is made on the "Sign in" side of the form, which shows neither the new sentence nor the Terms sentence (the second was so before). The order names the sign-up form, so nothing was added there. Suggestion: the same two sentences under those presses.
+- b. The Privacy policy says "on until you turn it off" to everyone. For an account of before 267 the two researches are off. Suggested sentence, not placed: "If you opened your account before that change, both stay off until you turn them on." (the draft in docs/legal tells it already).
+- c. The record of choices is one per browser, as it was, and its key was to stay. So a second person's new account in a browser where the first turned a switch off starts with it off. It errs to less being sent.
 
 ## TESTS THAT WENT WITH THE FEATURE (B)
 
@@ -73,7 +94,7 @@ Three wishes of the owner for the account page: A the three switches on by defau
 
 The marks are plain here; the pages have curly quotes.
 
-1. Account, "Forge research": old "... It is off until you turn it on." New "... It is on until you turn it off." (left out when the browser sends Do Not Track).
+1. Account, "Forge research": old "... It is off until you turn it on." New "... It is on until you turn it off." (left out when the browser sends Do Not Track, and where an old account's row has the switch off).
 2. Account, "Market research": old "... It is off until you turn it on." New "... It is on until you turn it off." (the same).
 3. Sign-up form, new, after the Terms sentence: "Usage and research data are recorded until you turn them off in your account."
 4. Privacy policy, "What you can turn on and off": old "Without an account, your browser's Do Not Track signal turns the events off." New "Without an account, your browser's Do Not Track signal turns the events off, and neither research runs."

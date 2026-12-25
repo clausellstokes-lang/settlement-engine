@@ -36,7 +36,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 
 const { consentRow, applyServerOptOut, pushTelemetryConsent, reconcileTelemetryConsent } =
   await import('../../src/lib/consentSync.js');
-const { CONSENT_KEY, getConsent, setConsent, setConsentAccount, CONSENT_MODEL_VERSION } = await import('../../src/lib/consent.js');
+const { CONSENT_KEY, getConsent, setConsent, setConsentAccount, accountHeard, CONSENT_MODEL_VERSION } = await import('../../src/lib/consent.js');
 
 const SIGNED_IN = { data: { user: { id: 'user-1' } }, error: null };
 const SIGNED_OUT = { data: { user: null }, error: null };
@@ -52,6 +52,7 @@ beforeEach(() => {
   localStorage.clear();
   account = 'user-1';
   setConsentAccount(() => account);
+  accountHeard('user-1'); accountHeard('user-2'); // read before; the cases of an unread row use names of their own
   authGetUser.mockReset().mockResolvedValue(SIGNED_IN);
   rpc.mockReset().mockResolvedValue({ data: null, error: null });
   selectMaybeSingle.mockReset().mockResolvedValue({ data: null, error: null });
@@ -245,6 +246,32 @@ describe('DOWN — a recorded opt-out wins, and only narrows', () => {
     selectMaybeSingle.mockResolvedValue({ data: null, error: { message: 'down' } });
     await expect(reconcileTelemetryConsent()).resolves.toEqual({ applied: null });
     expect(getConsent().research).toBe(true);
+  });
+
+  test('research and market begin with the first reading of the row, and not before', async () => {
+    account = 'user-new';
+    authGetUser.mockResolvedValue({ data: { user: { id: 'user-new' } }, error: null });
+    selectMaybeSingle.mockResolvedValue({ data: null, error: { message: 'down' } });
+    await reconcileTelemetryConsent();
+    expect(getConsent()).toMatchObject({ essential: true, research: false, market: false });
+    theRow(SINCE_267);
+    await reconcileTelemetryConsent();
+    expect(getConsent()).toMatchObject({ essential: true, research: true, market: true });
+  });
+
+  test('a row that lands when another account is signed in changes nothing: not what is held for that one, not the record', async () => {
+    for (const late of [SINCE_267, { v: CONSENT_MODEL_VERSION, ...BEFORE_267, market: false }]) {
+      localStorage.clear();
+      account = 'user-1';
+      selectMaybeSingle.mockImplementation(async () => {
+        account = 'user-2';
+        applyServerOptOut(BEFORE_267, 'user-2');
+        return { data: { telemetry_consent: late }, error: null };
+      });
+      await expect(reconcileTelemetryConsent()).resolves.toEqual({ applied: null });
+      expect(getConsent()).toMatchObject({ essential: true, research: false, market: false });
+      expect(localStorage.getItem(CONSENT_KEY)).toBeNull();
+    }
   });
 
   test('a signed-out reconcile is a no-op', async () => {

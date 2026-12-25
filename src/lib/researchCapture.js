@@ -17,7 +17,7 @@
  * uuid-less rows are sent here.
  */
 
-import { getConsent, CONSENT_MODEL_VERSION } from './consent.js';
+import { getConsent, signedInAccount, CONSENT_MODEL_VERSION } from './consent.js';
 import { track, EVENTS } from './analytics.js';
 import { enqueueSnapshot } from './analyticsQueue.js';
 import {
@@ -103,6 +103,7 @@ export function captureFingerprint(moment, settlement, opts = {}) {
     const reduced = extractReducedFingerprint(settlement);
     // opts.worldState carries the campaign's live npcStates (NPC sim-evolution),
     // filtered to this settlement inside the extractor; absent for pre-pulse moments.
+    const account = signedInAccount();
     const full = consent.research
       ? extractSettlementFingerprint(settlement, save, { npcStates: opts.worldState?.npcStates, settlementUuid })
       : null;
@@ -111,6 +112,7 @@ export function captureFingerprint(moment, settlement, opts = {}) {
       computeFingerprintHash(full || reduced),
       computeConfigSignature(settlement.config),
     ]).then(([fingerprintHash, configSignature]) => {
+      if (full && signedInAccount() !== account) return; // built for an account that is signed out by now
       enqueueSnapshot({
         settlementUuid,
         capturePoint: moment,

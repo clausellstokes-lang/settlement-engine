@@ -14,7 +14,7 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import {
   CONSENT_KEY, CONSENT_MODEL_VERSION, HELD_KEY, MARKET_INSIGHTS_DEFAULT, CONSENT_TIERS,
-  getConsent, setConsent, consentRecord, holdOff, isClassAllowed, onConsentChange, setConsentAccount,
+  getConsent, setConsent, consentRecord, holdOff, isClassAllowed, onConsentChange, setConsentAccount, accountHeard, consentShown, heldOff,
 } from '../../src/lib/consent.js';
 
 function setDNT(on) {
@@ -29,6 +29,8 @@ beforeEach(() => {
   setDNT(false);
   account = 'user-1';
   setConsentAccount(() => account);
+  // The row of these two has been read; the case below holds what stands until then.
+  accountHeard('user-1'); accountHeard('user-2');
 });
 afterEach(() => { vi.restoreAllMocks(); setConsentAccount(null); });
 
@@ -38,6 +40,25 @@ describe('consent model v4: on until turned off, with an account', () => {
     expect(c).toEqual({ essential: true, research: true, ai_prose: false, market: true, updatedAt: 0 });
     expect(isClassAllowed('research', c)).toBe(true);
     expect(isClassAllowed('essential', c)).toBe(true);
+  });
+
+  it('until the account\'s row has been read in this visit nothing of research or market goes out, and the page shows the switches as they stand', () => {
+    account = 'user-unread';
+    expect(getConsent()).toMatchObject({ essential: true, research: false, market: false });
+    expect(consentShown()).toMatchObject({ essential: true, research: true, market: true });
+    setConsent({ market: true }); // a choice made here does not make the row known
+    expect(getConsent()).toMatchObject({ research: false, market: false });
+    accountHeard('user-unread');
+    expect(getConsent()).toMatchObject({ essential: true, research: true, market: true });
+  });
+
+  it('names what is held off for the signed-in account, and for no other', () => {
+    holdOff('user-1', ['research']);
+    expect(heldOff()).toEqual(['research']);
+    account = 'user-2';
+    expect(heldOff()).toEqual([]);
+    account = null;
+    expect(heldOff()).toEqual([]);
   });
 
   it('without an account research and market are OFF and product analytics is ON', () => {

@@ -477,6 +477,11 @@ scopedEnv.test('a count that fails does not fail the batch', async () => {
 });
 
 /** One batch that asks for research and market, sent by a person with this row of consent, or by nobody (undefined). */
+/** The snapshot's columns that the browser fills under research alone (src/lib/researchCapture.js, hotColumns). */
+const DEEP = {
+  seed: 's', food_resilience: 42, legitimacy: 61, defense_military: 7, defense_monster: 6, defense_internal: 5, defense_economic: 4,
+  defense_magical: 3, condition_archetypes: ['plague'], schema_version: '1', generator_version: '2',
+};
 async function sendAsking(consentRow: unknown, ask: Record<string, unknown> = { consent: 'research', market: true }) {
   const admin = makeLimiterAdmin({ data: true });
   const stored: Record<string, Array<Record<string, unknown>>> = {};
@@ -499,7 +504,7 @@ async function sendAsking(consentRow: unknown, ask: Record<string, unknown> = { 
         deviceToken: 'dev-abc', ...ask,
         events: [{ event: 'homepage_view', seq: 0 }, { event: 'settlement_fingerprint_captured', seq: 1 }],
         edits: [{ seq: 1000, kind: 'rename', settlementUuid }],
-        snapshots: [{ seq: 2000, settlementUuid, capturePoint: 'saved', fingerprintHash: 'abc', hot: { seed: 's' }, structural: { any: 1 } }],
+        snapshots: [{ seq: 2000, settlementUuid, capturePoint: 'saved', fingerprintHash: 'abc', hot: { tier: 'town', ...DEEP }, structural: { any: 1 } }],
         pulseEffects: [{ seq: 3000, settlement_uuid: settlementUuid }],
       }),
     }));
@@ -510,7 +515,7 @@ async function sendAsking(consentRow: unknown, ask: Record<string, unknown> = { 
       market: [...new Set(events.map((r) => r.market_opt_in))],
       tier: [...new Set(events.map((r) => r.consent_tier))],
       research: events.some((r) => r.event === 'settlement_fingerprint_captured') || 'edit_events' in stored || 'world_pulse_effects' in stored
-        || stored.settlement_snapshots?.some((r) => r.seed !== null || Object.keys(r.structural as object).length > 0) === true,
+        || stored.settlement_snapshots?.some((r) => Object.keys(DEEP).some((k) => r[k] !== null) || Object.keys(r.structural as object).length > 0) === true,
     };
   } finally {
     __setSupabaseFactory(null);

@@ -20,7 +20,7 @@
  * layerBoundaries cycle ratchet); this module reads and mutates them in place.
  */
 
-import { getConsent } from './consent.js';
+import { getConsent, signedInAccount } from './consent.js';
 import { EVENTS_REV } from './analyticsEvents.js';
 import { getSessionId } from './sessionId.js';
 import { getDeviceToken } from './deviceToken.js';
@@ -169,6 +169,12 @@ function purgeRevoked() {
     S.snapshots = S.snapshots.filter(s => !(s && s.structural && typeof s.structural === 'object'));
     S.pulseEffects = [];
   }
+  // What research was built for one account never goes out while another, or nobody, is signed in.
+  const mine = (/** @type {any} */ r) => r?._who === signedInAccount();
+  S.events = S.events.filter(e => e._class !== 'research' || mine(e));
+  S.edits = S.edits.filter(mine);
+  S.snapshots = S.snapshots.filter(s => mine(s) || !(s && s.structural && typeof s.structural === 'object'));
+  S.pulseEffects = S.pulseEffects.filter(mine);
   if (!c.essential) { // full opt-out / DNT → nothing first-party either
     S.events = []; S.edits = []; S.snapshots = []; S.pulseEffects = [];
   }
@@ -192,9 +198,27 @@ function waiting() {
 /** @param {Lanes} lanes */
 const countOf = (lanes) => lanes.events.length + lanes.edits.length + lanes.snapshots.length + lanes.pulseEffects.length;
 
-function buildEnvelope(/** @type {Lanes} */ lanes, /** @type {number} */ dropped, /** @type {number} */ refused) {
+/** A record as it is sent: without whose it is (analyticsQueue.js, stamped). @param {any} record */
+const bare = ({ _who, _market, ...record }) => record;
+
+/** The records that may stand in one batch, and the consent it goes out under: this account's own that its market
+ *  switch covers, then its own others, then what a visitor or another account left in the queue, as product use alone.
+ *  With the lanes shut every batch is product use, and nothing is parted.
+ *  @param {Lanes} all @returns {{ lanes: Lanes, research: boolean, market: boolean }} */
+function nextGroup(all) {
+  if (!researchLanesOpen()) return { lanes: all, research: false, market: false };
   const c = getConsent();
-  const open = researchLanesOpen();
+  const account = signedInAccount();
+  const kind = (/** @type {any} */ r) => (r?._who !== account ? 0 : c.market === true && r._market === true ? 2 : 1);
+  for (const want of [2, 1]) {
+    const of = (/** @type {any[]} */ lane) => lane.filter(r => kind(r) === want);
+    const lanes = { events: of(all.events), edits: of(all.edits), snapshots: of(all.snapshots), pulseEffects: of(all.pulseEffects) };
+    if (countOf(lanes)) return { lanes, research: c.research === true, market: want === 2 };
+  }
+  return { lanes: all, research: false, market: false };
+}
+
+function buildEnvelope(/** @type {Lanes} */ lanes, /** @type {{ research: boolean, market: boolean }} */ under, /** @type {number} */ dropped, /** @type {number} */ refused) {
   return {
     batchId: uuid(),
     sessionId: resolveSessionId(), // lib-infra-5 (seam override → lib/sessionId default)
@@ -204,18 +228,18 @@ function buildEnvelope(/** @type {Lanes} */ lanes, /** @type {number} */ dropped
     account: account(),
     browser: browserFamily(),
     eventsRev: EVENTS_REV,
-    consent: open && c.research ? 'research' : 'product',
+    consent: under.research ? 'research' : 'product',
     // Market-insights consent plane (design §5): whether this account's usage may stand in the
     // totals that are shared or licensed. Never for a signed-out visitor (consent.js), and the
     // server clamps it to the account's own row; omitted when false.
-    market: (open && c.market === true) || undefined,
+    market: under.market || undefined,
     corpus: resolveCorpus(),
     droppedCount: dropped || undefined,
     refusedCount: refused || undefined,
     events: lanes.events.map((e, i) => ({ seq: i, event: e.event, ts: e.ts, props: e.props, subjectId: e.subjectId })),
-    edits: lanes.edits.map((e, i) => ({ seq: 1000 + i, ...e })),
-    snapshots: lanes.snapshots.map((s, i) => ({ seq: 2000 + i, ...s })),
-    pulseEffects: lanes.pulseEffects.map((p, i) => ({ seq: 3000 + i, ...p })),
+    edits: lanes.edits.map((e, i) => ({ seq: 1000 + i, ...bare(e) })),
+    snapshots: lanes.snapshots.map((s, i) => ({ seq: 2000 + i, ...bare(s) })),
+    pulseEffects: lanes.pulseEffects.map((p, i) => ({ seq: 3000 + i, ...bare(p) })),
   };
 }
 
@@ -261,15 +285,16 @@ function takeOut(records) {
 function nextBatch() {
   for (;;) {
     const all = waiting();
-    let lanes = firstOf(all);
+    const under = nextGroup(all);
+    let lanes = firstOf(under.lanes);
     if (!countOf(lanes)) return null;
     // What a fetch on its way already tells is not told twice.
     const dropped = S.droppedCount - (_sending?.dropped || 0);
     const refused = _refused - (_sending?.refused || 0);
-    let body = JSON.stringify(buildEnvelope(lanes, dropped, refused));
+    let body = JSON.stringify(buildEnvelope(lanes, under, dropped, refused));
     while (bytesOf(body) > MAX_ENVELOPE_BYTES && countOf(lanes) > 1) {
       lanes = halfOf(lanes);
-      body = JSON.stringify(buildEnvelope(lanes, dropped, refused));
+      body = JSON.stringify(buildEnvelope(lanes, under, dropped, refused));
     }
     const records = new Set([...lanes.events, ...lanes.edits, ...lanes.snapshots, ...lanes.pulseEffects]);
     if (bytesOf(body) <= MAX_ENVELOPE_BYTES) {

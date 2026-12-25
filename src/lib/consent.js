@@ -19,6 +19,10 @@
  * itself is left as it is. Who is signed in is told by a reader the host registers
  * (setConsentAccount, main.jsx); with no reader registered the answer is "nobody".
  *
+ * NOR BEFORE THE ACCOUNT'S ROW HAS BEEN READ in this visit: getConsent() answers false for both until
+ * consentSync has read it, and where it cannot be read they stay off for the visit. The Account page
+ * shows the switches themselves (consentShown).
+ *
  * AN ACCOUNT OPENED BEFORE MIGRATION 267 was told "off until you turn it on" and keeps that: its row
  * says so, and consentSync reads it at every sign-in and every return. Nobody chose that "off", so it
  * is not written into the record as a choice: it is held beside it (HELD_KEY), for that one account,
@@ -73,7 +77,7 @@ let _account = /** @type {null | (() => unknown)} */ (null);
 /** Register the reader of the signed-in account's id (main.jsx, over the store). */
 export function setConsentAccount(fn) { _account = typeof fn === 'function' ? fn : null; }
 /** @returns {string|null} the account signed in now */
-function accountId() {
+export function signedInAccount() {
   try { const id = _account?.(); return id ? String(id) : null; } catch { return null; }
 }
 
@@ -83,6 +87,12 @@ export function onConsentChange(fn) {
   _watchers.add(fn);
   return () => { _watchers.delete(fn); };
 }
+
+/** The accounts whose row has been read in this visit. Until then nothing of research or market is built or sent:
+ *  the row may hold an "off" this browser has not heard of. */
+const _heard = new Set();
+/** The account's row has been read, and what it has off stands here. */
+export function accountHeard(account) { if (account) _heard.add(String(account)); }
 
 /** DNT check — honored as a hard opt-out of ALL telemetry, including essential. */
 export function dntEnabled() {
@@ -96,7 +106,7 @@ export function dntEnabled() {
 
 function defaults() {
   // Nobody has chosen (updatedAt 0). Research and market need an account, whose page has their switches.
-  const account = accountId() !== null;
+  const account = signedInAccount() !== null;
   return { essential: true, research: account, ai_prose: false, market: account && MARKET_INSIGHTS_DEFAULT, updatedAt: 0 };
 }
 
@@ -146,23 +156,36 @@ export function holdOff(account, off) {
  */
 export function consentRecord(withHeld = true) {
   const now = chosen();
-  const account = accountId();
-  const held = withHeld && account ? readRaw(HELD_KEY) : null;
-  if (held?.account === account && Array.isArray(held.off)) {
-    for (const tier of CONSENT_TIERS) if (held.off.includes(tier)) now[tier] = false;
-  }
+  if (withHeld) for (const tier of heldOff()) if (tier in now) now[tier] = false;
+  return now;
+}
+
+/** The switches held off for the signed-in account by its row, by nobody's choice. @returns {string[]} */
+export function heldOff() {
+  const account = signedInAccount();
+  const held = account ? readRaw(HELD_KEY) : null;
+  return held?.account === account && Array.isArray(held.off) ? held.off : [];
+}
+
+/**
+ * The switches as the Account page shows them. DNT is a hard off for all three and cannot be overridden by a
+ * stored grant; without an account research and market are off, whatever the record says.
+ * @returns {{essential:boolean, research:boolean, ai_prose:boolean, market:boolean, updatedAt:number}}
+ */
+export function consentShown() {
+  const now = consentRecord();
+  if (dntEnabled()) { now.essential = false; now.research = false; now.market = false; }
+  if (signedInAccount() === null) { now.research = false; now.market = false; }
   return now;
 }
 
 /**
- * Consent in force now. DNT is a hard off for all three switches and cannot be overridden by a
- * stored grant; without an account research and market are off, whatever the record says.
- * @returns {{essential:boolean, research:boolean, ai_prose:boolean, market:boolean, updatedAt:number}}
+ * Consent in force now: what the page shows, and research and market only once the account's row has been
+ * read in this visit (accountHeard). Whatever builds or sends asks this one.
  */
 export function getConsent() {
-  const now = consentRecord();
-  if (dntEnabled()) { now.essential = false; now.research = false; now.market = false; }
-  if (accountId() === null) { now.research = false; now.market = false; }
+  const now = consentShown();
+  if (!_heard.has(String(signedInAccount()))) { now.research = false; now.market = false; }
   return now;
 }
 

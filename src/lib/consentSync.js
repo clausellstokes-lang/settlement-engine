@@ -31,12 +31,12 @@
  */
 import { supabase, isConfigured } from './supabase.js';
 import {
-  getConsent, setConsent, consentRecord, holdOff, CONSENT_TIERS, CONSENT_MODEL_VERSION,
+  consentShown, setConsent, consentRecord, holdOff, accountHeard, signedInAccount, CONSENT_TIERS, CONSENT_MODEL_VERSION,
 } from './consent.js';
 
 /** The jsonb the profiles column carries. Explicit booleans (never undefined), plus the
  *  `v` provenance stamp that separates a mirrored choice from the column default. */
-export function consentRow(consent = getConsent()) {
+export function consentRow(consent = consentShown()) {
   const row = { v: CONSENT_MODEL_VERSION };
   for (const tier of CONSENT_TIERS) row[tier] = consent[tier] === true;
   return row;
@@ -70,6 +70,7 @@ export function applyServerOptOut(row, account = null) {
   const off = Object.keys(patch);
   holdOff(account, isMirroredRow(row) ? [] : off);
   if (isMirroredRow(row) && off.length) setConsent(patch); // after the hold is gone, so that it is not written down with it
+  accountHeard(account);
   return off.length ? patch : null;
 }
 
@@ -104,11 +105,11 @@ async function currentUserId() {
  * `moved` names the switches the person moved, read again at the moment of use. Every other
  * switch the account's row has off goes up as off, and goes off here. A row that cannot be read
  * sends nothing: an unread "off" is never written over.
- * @param {ReturnType<typeof getConsent>} [consent]
+ * @param {ReturnType<typeof consentShown>} [consent]
  * @param {string|null} [expectedOwnerId]
- * @param {Set<string>} [moved]
+ * @param {{ has: (tier: string) => boolean }} [moved]
  */
-export async function pushTelemetryConsent(consent = getConsent(), expectedOwnerId = null, moved = new Set()) {
+export async function pushTelemetryConsent(consent = consentShown(), expectedOwnerId = null, moved = new Set()) {
   const lookup = await currentUserLookup();
   const userId = lookup.userId;
   if (!userId) {
@@ -122,6 +123,7 @@ export async function pushTelemetryConsent(consent = getConsent(), expectedOwner
   try {
     const read = await readRow(userId);
     if (read.error) return { ok: false, reason: read.error.message || 'read failed' };
+    if (signedInAccount() !== String(userId)) return { ok: false, skipped: true, reason: 'auth_session_changed' };
     const sent = { ...consent };
     for (const tier of offIn(read.data?.telemetry_consent)) if (!moved.has(tier)) sent[tier] = false;
     const local = consentRecord();
@@ -135,6 +137,7 @@ export async function pushTelemetryConsent(consent = getConsent(), expectedOwner
       p_source: 'account',
     });
     if (error) return { ok: false, reason: error.message || 'update failed' };
+    accountHeard(userId);
     return { ok: true };
   } catch (e) {
     return { ok: false, reason: (e && e.message) || 'network error' };
@@ -145,7 +148,7 @@ export async function pushTelemetryConsent(consent = getConsent(), expectedOwner
  * The pull of a sign-in and of a return: read the account's row and let what it has off win over
  * this browser. Resolves to `{ applied }` (the switches turned off, or null). Never throws: a failed
  * read leaves everything as it was, and so does a switch moved while the row was on its way, for
- * its own push has read the row since.
+ * its own push has read the row since, and a row that lands when another account is signed in.
  */
 export async function reconcileTelemetryConsent() {
   const before = consentRecord().updatedAt;
@@ -154,6 +157,7 @@ export async function reconcileTelemetryConsent() {
   try {
     const { data, error } = await readRow(userId);
     if (error || !data || consentRecord().updatedAt !== before) return { applied: null };
+    if (signedInAccount() !== String(userId)) return { applied: null }; // somebody else is signed in by now
     return { applied: applyServerOptOut(data.telemetry_consent, userId) };
   } catch {
     return { applied: null };

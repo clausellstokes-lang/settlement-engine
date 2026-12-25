@@ -20,7 +20,7 @@ import register from './governmentNeverAPower.register.json';
 import { ALL_GOVERNMENT_NAMES, OLD_GOVERNMENT_NAMES, printedGovernmentName } from '../../src/data/governmentGrid.js';
 import { foldSeat, openSave, openSettlement } from '../../src/domain/openSettlement.js';
 import { governmentNameOf, layGovernment, seatPowerOf, weighedRows } from '../../src/domain/seat/governmentRecord.js';
-import { foldNow, loadSettlementDoor, openedLifecycleNow } from '../../src/lib/settlementDoor.js';
+import { foldNow, loadSettlementDoor } from '../../src/lib/settlementDoor.js';
 import { derivePowerStrata } from '../../src/domain/dossier/powerStrata.js';
 import { listedPowersOf } from '../../src/domain/dossier/powerSupport.js';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
@@ -67,7 +67,7 @@ const DOORS = {
   'the opening': (s) => openSettlement(s),
   'a whole save': (s) => openSave({ id: 'x', settlement: s }).settlement,
   'the narrated copy beside it': (s) => openSave({ id: 'x', settlement: s, aiData: { aiSettlement: copy(s) } }).aiData.aiSettlement,
-  'an import with its past': (s) => openedLifecycleNow(s, { aiData: { aiSettlement: copy(s) }, campaignState: { phase: 'draft', eventLog: [] } }).aiData.aiSettlement,
+  // 'an import with its past' was the account's file coming in; that door went with the file (2026-12-25).
   'a revert, an undo, a rewind': (s) => foldNow(s),
   'an undo over a folded town': (s) => foldSeat({ ...openSettlement(s), powerStructure: copy(s.powerStructure) }, { twin: openSettlement(s) }),
   'a neighbour beside another town': (s) => openSettlement({ ...copy(s), neighborRelationship: { ...copy(s), name: 'Beside' } }).neighborRelationship,

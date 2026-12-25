@@ -28,7 +28,7 @@
  * ⛔ THE WORDS FOLLOW THE STORED DEFAULT (P9, 2026-12-06): tests/ui/privacyDefaultWordsContract.test.jsx.
  */
 import { useEffect, useRef, useState } from 'react';
-import { getConsent, setConsent, onConsentChange, dntEnabled } from '../lib/consent.js';
+import { consentShown, heldOff, setConsent, onConsentChange, dntEnabled } from '../lib/consent.js';
 import { pushTelemetryConsent } from '../lib/consentSync.js';
 import { authSessionIdentity, captureAuthSessionFence, isAuthSessionFenceCurrent } from '../lib/authSessionFence.js';
 import { useStore } from '../store/index.js';
@@ -97,25 +97,26 @@ export default function PrivacySettings({ bare = false }) {
   const auth = useStore(state => state.auth);
   const ownerId = auth?.user?.id || null;
   const sessionIdentity = authSessionIdentity(auth);
-  const [consent, setLocal] = useState(getConsent);
+  const [consent, setLocal] = useState(consentShown);
   const [syncError, setSyncError] = useState(false);
   const syncQueue = useRef(Promise.resolve());
   const syncRevision = useRef(0);
   const pendingSyncs = useRef(0);
   const previousOwner = useRef(ownerId);
   // The switches moved here, sent word for word; the others are held to what the account has off (consentSync.js).
-  const moved = useRef(new Set());
+  // Each goes once a push has taken it: from then on what another device turned off counts here too.
+  const moved = useRef(new Map());
   const dnt = dntEnabled();
 
   // The account's own "off" arrives after the sign-in, and may arrive after this page has opened.
   useEffect(() => {
-    const read = () => setLocal(getConsent());
+    const read = () => setLocal(consentShown());
     read();
     return onConsentChange(read);
   }, [ownerId]);
 
   useEffect(() => {
-    if (previousOwner.current !== ownerId) moved.current = new Set();
+    if (previousOwner.current !== ownerId) moved.current = new Map();
     // Invalidate UI callbacks for an account that has just signed out or been
     // replaced. Already-issued RPCs remain scoped by their captured JWT.
     syncRevision.current += 1;
@@ -129,13 +130,13 @@ export default function PrivacySettings({ bare = false }) {
 
   const update = (key, value) => {
     const sessionFence = captureAuthSessionFence(useStore.getState().auth);
-    moved.current.add(key);
     const mine = moved.current;
     const next = setConsent({ [key]: value });
     setLocal(next);
     // Mirror to the account in click order. The choice is already stored locally
     // and in force, but an older opt-in must not arrive after a newer opt-out.
     const revision = ++syncRevision.current;
+    mine.set(key, revision);
     setSyncError(false);
     const write = syncQueue.current.catch(() => {}).then(() => {
       if (!isAuthSessionFenceCurrent(sessionFence, useStore.getState().auth)) {
@@ -147,6 +148,7 @@ export default function PrivacySettings({ bare = false }) {
     syncQueue.current = write;
     write
       .then((result) => {
+        if (result?.ok && !result.skipped) for (const [tier, at] of mine) if (at <= revision) mine.delete(tier);
         if (isAuthSessionFenceCurrent(sessionFence, useStore.getState().auth)
           && syncRevision.current === revision) setSyncError(!result?.ok);
       })
@@ -158,7 +160,9 @@ export default function PrivacySettings({ bare = false }) {
   };
 
   // Where the browser sends "Do Not Track" the switches are off, so the last sentence is left out (NEW WORDS 13, row 985).
-  const onUntil = dnt ? '' : ' It is on until you turn it off.';
+  // Nor does it stand beside a switch that the row of an account opened before migration 267 has off: that one is not on.
+  const held = heldOff();
+  const onUntil = (tier) => (dnt || held.includes(tier) ? '' : ' It is on until you turn it off.');
 
   const sectionStyle = bare
     ? { marginTop: 0 }
@@ -197,19 +201,19 @@ export default function PrivacySettings({ bare = false }) {
 
       <Row
         id="essential" title="Product analytics"
-        desc={`Which features and settings are used, which kinds of settlement are made, and where people get stuck, under a pseudonym and without cookies.${onUntil}`}
+        desc={`Which features and settings are used, which kinds of settlement are made, and where people get stuck, under a pseudonym and without cookies.${onUntil('essential')}`}
         on={consent.essential} disabled={dnt}
         onToggle={update}
       />
       <Row
         id="research" title="Forge research"
-        desc={`SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to make the forge better. It does not copy the names or text you write.${onUntil}`}
+        desc={`SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to make the forge better. It does not copy the names or text you write.${onUntil('research')}`}
         on={consent.research} disabled={dnt}
         onToggle={update}
       />
       <Row
         id="market" title="Market research"
-        desc={`Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people.${onUntil}`}
+        desc={`Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people.${onUntil('market')}`}
         on={consent.market} disabled={dnt}
         onToggle={update}
       />

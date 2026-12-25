@@ -20,7 +20,7 @@
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act, render, cleanup, screen, fireEvent, waitFor } from '@testing-library/react';
 import PrivacySettings from '../../src/components/PrivacySettings.jsx';
-import { getConsent, holdOff, setConsentAccount } from '../../src/lib/consent.js';
+import { consentShown, holdOff, setConsentAccount } from '../../src/lib/consent.js';
 import { pushTelemetryConsent } from '../../src/lib/consentSync.js';
 
 // Consent changes are SERVICE compliance records, never product analytics. Keep
@@ -102,6 +102,22 @@ describe('PrivacySettings — the silent research disclosure', () => {
     render(<PrivacySettings />);
     act(() => holdOff('user-1', ['research', 'market']));
     expect(screen.getAllByRole('switch').map((s) => s.getAttribute('aria-checked'))).toEqual(['true', 'false', 'false']);
+    // Nor does a switch that is off say that it is on.
+    expect(screen.getAllByText(/It is on until you turn it off\.$/)).toHaveLength(1);
+  });
+
+  test('a switch counts as moved until a push has taken it, so that what another device turned off since is not turned on again', async () => {
+    const asked = [];
+    pushTelemetryConsent.mockImplementation(async (_next, _owner, keys) => { asked.push([...keys.keys()]); return { ok: asked.length !== 1 }; });
+    render(<PrivacySettings />);
+    const press = async (name, times) => {
+      await act(async () => { fireEvent.click(screen.getByRole('switch', { name })); });
+      await waitFor(() => expect(asked).toHaveLength(times));
+    };
+    await press('Market research', 1); // not taken: it is sent again with the next
+    await press('Market research', 2);
+    await press('Product analytics', 3);
+    expect(asked).toEqual([['market'], ['market'], ['essential']]);
   });
 
   // RE-POINTED for consent model v4 (the owner's word of 2026-12-25): v3 asserted 'false' for research here.
@@ -122,12 +138,14 @@ describe('PrivacySettings — the silent research disclosure', () => {
   });
 
   test('a toggle writes locally AND mirrors the whole record to the account', async () => {
+    let moved = [];
+    pushTelemetryConsent.mockImplementation(async (_next, _owner, keys) => { moved = [...keys.keys()]; return { ok: true }; });
     render(<PrivacySettings />);
     fireEvent.click(screen.getByRole('switch', { name: /Forge research/i }));
 
     // Local first: the choice is in force whatever the network does.
     // RE-POINTED (v4): the toggle starts ON, so the first click is an opt-out.
-    expect(getConsent().research).toBe(false);
+    expect(consentShown().research).toBe(false);
     // Then mirrored, as the WHOLE record (not a one-key patch) so the row is complete.
     await waitFor(() => expect(pushTelemetryConsent).toHaveBeenCalledTimes(1));
     const sent = pushTelemetryConsent.mock.calls[0][0];
@@ -135,7 +153,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
     expect(sent.essential).toBe(true);
     expect(sent.market).toBe(true);
     // And it says which switch was moved, so the push holds the others to what the account has off.
-    expect([...pushTelemetryConsent.mock.calls[0][2]]).toEqual(['research']);
+    expect(moved).toEqual(['research']);
     expect(track).not.toHaveBeenCalled();
   });
 
@@ -150,7 +168,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
     // RE-POINTED (v4): the first click is an opt-out, so "where the user put it" is OFF.
     expect(screen.getByRole('switch', { name: /Forge research/i })
       .getAttribute('aria-checked')).toBe('false');
-    expect(getConsent().research).toBe(false);
+    expect(consentShown().research).toBe(false);
   });
 
   test('no failure notice is rendered while the mirror is succeeding', async () => {
