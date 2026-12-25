@@ -133,7 +133,7 @@ describe('what a person prefers, and the end of an account', () => {
     h.used.mockClear(); h.pref.mockImplementation(no); await press(word('off')); counted('account.failed');
   });
   test('the side of the bookmarks', async () => {
-    await mount(<AccountBookmarksSideSection />); await press(screen.getByRole('radio', { name: 'Right side' })); counted('account.bookmarks_side');
+    await mount(<AccountBookmarksSideSection />); await press(screen.getByRole('button', { name: 'Right side' })); counted('account.bookmarks_side');
   });
   test('the deletion asked for, and not sent', async () => {
     const ask = async (word) => {

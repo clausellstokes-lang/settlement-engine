@@ -43,7 +43,7 @@ const drop = (h) => h.evaluate((n) => n.remove());
 async function open(page, face, side, vp) {
   await page.setViewportSize(vp);
   await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, FREE);
-  if (side === 'right') { await page.goto('/account?section=preferences'); await page.getByRole('radio', { name: 'Right side' }).check(); }
+  if (side === 'right') { await page.goto('/account?section=preferences'); await page.getByRole('button', { name: 'Right side', exact: true }).click(); }
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });

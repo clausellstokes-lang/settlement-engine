@@ -2,8 +2,9 @@
  * accountButtons.walker.test.js: NO PRESS OF THE ACCOUNT PAGE HAS A LOOK OF ITS OWN (the owner's word of 2026-12-25: "the account page is
  * not fully consistent with the site regarding buttons"; the chair's rule of that day).
  *
- * Every file of src/components/account/ and PrivacySettings.jsx is read as code (acorn), and each element of it is held to the rule:
- *   - a press is the shared Button: no raw <button>, no role="switch", no checkbox but the ticks that choose rows of the message list;
+ * Every file of src/components/account/, PrivacySettings.jsx and the picture's cropper, which the Gallery shares, is read as code (acorn), and each element of it is held to the rule:
+ *   - a press is the shared Button: no raw <button>, no role="switch", no round mark, and no checkbox but the ticks that choose rows of the
+ *     message list;
  *   - its variant is said, and is primary, secondary or danger; "ghost" stands only where GHOSTS says so, and why;
  *   - its size is "md", or "sm" on the line of the thing it acts on; never "lg";
  *   - its style places it and draws nothing: no colour, border, ground, weight or height of its own. The three presses that are a
@@ -22,7 +23,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const DIR = join(ROOT, 'src/components/account');
 const walk = (/** @type {string} */ dir) => /** @type {string[]} */ (readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith('.jsx') ? [join(dir, e.name)] : [])));
-const FILES = [...walk(DIR), join(ROOT, 'src/components/PrivacySettings.jsx')].map((f) => relative(ROOT, f).replace(/\\/g, '/')).sort();
+const FILES = [...walk(DIR), join(ROOT, 'src/components/PrivacySettings.jsx'), join(ROOT, 'src/components/gallery/ImageCropper.jsx')].map((f) => relative(ROOT, f).replace(/\\/g, '/')).sort();
 
 /** The presses that are plain words, by file: how many, and why. */
 const GHOSTS = {
@@ -31,6 +32,7 @@ const GHOSTS = {
   'src/components/account/AccountMessagesSection.jsx': [1, 'the way back'],
   'src/components/account/mail/MailConversation.jsx': [1, 'the way back'],
   'src/components/account/mail/MailList.jsx': [1, 'a conversation\'s line in its list'],
+  'src/components/gallery/ImageCropper.jsx': [1, '"Cancel" of the picture (the chair\'s word of 2026-12-25)'],
 };
 /** The checkboxes: ticks that choose rows of a list, as the Library's do. None sets anything. */
 const TICKS = { 'src/components/account/mail/MailList.jsx': 2 };
@@ -102,6 +104,7 @@ function faultsOf(/** @type {string} */ file, /** @type {string} */ source) {
     const at = `${file}: ${el.props_code.replace(/\s+/g, ' ').slice(0, 90)}`;
     if (el.tag === '<button>') out.push(`a raw button: ${at}`);
     if (said(prop(el, 'role')).includes('switch')) out.push(`a switch: ${at}`);
+    if (el.tag === '<input>' && said(prop(el, 'type')).includes('radio')) out.push(`a round mark: ${at}`);
     if (el.tag !== 'Button') continue;
     const variant = said(prop(el, 'variant'));
     const size = said(prop(el, 'size'));
@@ -153,6 +156,7 @@ describe('the presses of the Account page', () => {
     ['a raw button', 'h(<button type="button">Go</button>)'],
     ['a switch', '<div role="switch" />'],
     ['checkboxes', '<input type="checkbox" />'],
+    ['a round mark', '<input type="radio" />'],
     ['variant gold', '<Button variant="gold">Go</Button>'],
     ['variant (none)', '<Button>Go</Button>'],
     ['size lg', '<Button variant="primary" size="lg">Go</Button>'],
