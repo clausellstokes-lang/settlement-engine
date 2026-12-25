@@ -339,8 +339,8 @@
   pointer-events: none;
   background: var(--oc-ink-deepest);
   transform: scaleY(-1);
-  -webkit-mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
-          mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: var(--wash-strip) calc(0px - var(--ribbon-x, 0px)) 0 / calc(100% + var(--ribbon-x, 0px)) 100% no-repeat;
+          mask: var(--wash-strip) calc(0px - var(--ribbon-x, 0px)) 0 / calc(100% + var(--ribbon-x, 0px)) 100% no-repeat;
 }
 .sf-home-mini-name { font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--oc-field-entry); }
 .sf-home-mini-tabs { display: flex; gap: 0 4px; border-bottom: 1px solid var(--oc-ink-strong); }
@@ -403,6 +403,10 @@
   --fog-wisp: 21vh;      /* the wisps' band, from the box's edge outward */
   --fog-slack: 24px;     /* the flat veil kept past each end of the content's room, and the slide's reach */
   --fog-dark-in: 56px;   /* the dark scene's outline reaches this far into its box, above its first words */
+  /* THIS LOAD'S FOG (EDGES 1): each outline is one long run of noise from its left end; the load's turn moves the window along it by
+     `--fog-x` (LandingBelowFold.jsx): the image that much wider, laid that much to the left. None: the first fog, as drawn before */
+  --fog-w: calc(100% + var(--fog-x, 0px));
+  --fog-l: calc(0px - var(--fog-x, 0px));
 }
 .page-wash[data-wash="home"] .sf-landing-scene-cream,
 .page-wash[data-wash="home"] .sf-landing-scene-dark {
@@ -430,10 +434,10 @@
   background-color: rgba(251, 245, 230, 0.9);
   -webkit-mask-image: var(--fog-head), linear-gradient(#000, #000), var(--fog-foot);
           mask-image: var(--fog-head), linear-gradient(#000, #000), var(--fog-foot);
-  -webkit-mask-size: 100% var(--fog-bank), 100% calc(100% - 2 * var(--fog-bank) - var(--sf-tail, 84px) + var(--fog-slack) + 2px), 100% calc(var(--fog-bank) + var(--sf-tail, 84px) - var(--fog-slack));
-          mask-size: 100% var(--fog-bank), 100% calc(100% - 2 * var(--fog-bank) - var(--sf-tail, 84px) + var(--fog-slack) + 2px), 100% calc(var(--fog-bank) + var(--sf-tail, 84px) - var(--fog-slack));
-  -webkit-mask-position: 0 0, 0 calc(var(--fog-bank) - 1px), 0 100%;
-          mask-position: 0 0, 0 calc(var(--fog-bank) - 1px), 0 100%;
+  -webkit-mask-size: var(--fog-w) var(--fog-bank), 100% calc(100% - 2 * var(--fog-bank) - var(--sf-tail, 84px) + var(--fog-slack) + 2px), var(--fog-w) calc(var(--fog-bank) + var(--sf-tail, 84px) - var(--fog-slack));
+          mask-size: var(--fog-w) var(--fog-bank), 100% calc(100% - 2 * var(--fog-bank) - var(--sf-tail, 84px) + var(--fog-slack) + 2px), var(--fog-w) calc(var(--fog-bank) + var(--sf-tail, 84px) - var(--fog-slack));
+  -webkit-mask-position: var(--fog-l) 0, 0 calc(var(--fog-bank) - 1px), var(--fog-l) 100%;
+          mask-position: var(--fog-l) 0, 0 calc(var(--fog-bank) - 1px), var(--fog-l) 100%;
 }
 /* THE WISPS: the head's above the box, the foot's below it, nothing between. */
 .page-wash[data-wash="home"] .sf-landing-scene-cream::after {
@@ -442,10 +446,10 @@
   background-color: rgba(251, 245, 230, 0.6);
   -webkit-mask-image: var(--fog-head-wisp), var(--fog-foot-wisp);
           mask-image: var(--fog-head-wisp), var(--fog-foot-wisp);
-  -webkit-mask-size: 100% var(--fog-wisp);
-          mask-size: 100% var(--fog-wisp);
-  -webkit-mask-position: 0 0, 0 100%;
-          mask-position: 0 0, 0 100%;
+  -webkit-mask-size: var(--fog-w) var(--fog-wisp);
+          mask-size: var(--fog-w) var(--fog-wisp);
+  -webkit-mask-position: var(--fog-l) 0, var(--fog-l) 100%;
+          mask-position: var(--fog-l) 0, var(--fog-l) 100%;
 }
 /* THE DARK (the chair's (F6), 02:11 UTC: nothing at the dark scene's head darker than its own film; no opaque bank). The
    scene's straight line was the top of its own picture. So the picture and its scrim leave the scene's ground for a layer
@@ -474,10 +478,10 @@
   background-repeat: no-repeat;
   -webkit-mask-image: var(--fog-closer-head), linear-gradient(#000, #000);
           mask-image: var(--fog-closer-head), linear-gradient(#000, #000);
-  -webkit-mask-size: 100% calc(var(--fog-bank) + var(--fog-dark-in)), 100% calc(100% - var(--fog-bank) - var(--fog-dark-in) + 2px);
-          mask-size: 100% calc(var(--fog-bank) + var(--fog-dark-in)), 100% calc(100% - var(--fog-bank) - var(--fog-dark-in) + 2px);
-  -webkit-mask-position: 0 0, 0 calc(var(--fog-bank) + var(--fog-dark-in) - 1px);
-          mask-position: 0 0, 0 calc(var(--fog-bank) + var(--fog-dark-in) - 1px);
+  -webkit-mask-size: var(--fog-w) calc(var(--fog-bank) + var(--fog-dark-in)), 100% calc(100% - var(--fog-bank) - var(--fog-dark-in) + 2px);
+          mask-size: var(--fog-w) calc(var(--fog-bank) + var(--fog-dark-in)), 100% calc(100% - var(--fog-bank) - var(--fog-dark-in) + 2px);
+  -webkit-mask-position: var(--fog-l) 0, 0 calc(var(--fog-bank) + var(--fog-dark-in) - 1px);
+          mask-position: var(--fog-l) 0, 0 calc(var(--fog-bank) + var(--fog-dark-in) - 1px);
 }
 .page-wash[data-wash="home"] .sf-landing-scene-dark::after {
   top: calc(0px - var(--fog-wisp));
@@ -485,8 +489,10 @@
   background-color: rgba(20, 14, 5, 0.5);
   -webkit-mask-image: var(--fog-closer-head-wisp);
           mask-image: var(--fog-closer-head-wisp);
-  -webkit-mask-size: 100% 100%;
-          mask-size: 100% 100%;
+  -webkit-mask-size: var(--fog-w) 100%;
+          mask-size: var(--fog-w) 100%;
+  -webkit-mask-position: var(--fog-l) 0;
+          mask-position: var(--fog-l) 0;
 }
 /* THE SLIDE (point (2) of the order): the layers move with the scroll alone, on the browser's own timeline of each scene
    crossing the window (no script, no timer: on a still page nothing moves). As a scene comes up the page its bank slides

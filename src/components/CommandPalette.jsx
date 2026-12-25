@@ -29,7 +29,7 @@ import { captureSavedSettlementsHydration } from '../store/savedSettlementsHydra
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
-import { searchLetters } from '../lib/searchLetters.js';
+import { searchLetters } from '../lib/searchLetters.js'; import { paperEdge } from '../lib/edgeTurn.js';
 // its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
 import '../styles/paperPop.css';
 import '../styles/searchTempText.css';
@@ -187,6 +187,7 @@ export default function CommandPalette({ onClose }) {
         aria-label={t('palette.dialogLabel')}
         className="paper-pop" data-paper-pop="go-to"
         style={{
+          ...paperEdge('pop:go-to'),
           background: CARD, border: '1px solid transparent',
           width: '92%', maxWidth: 560, marginTop: '12vh',
           display: 'flex', flexDirection: 'column', maxHeight: '70vh',

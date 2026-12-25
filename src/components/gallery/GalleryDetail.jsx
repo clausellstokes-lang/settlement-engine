@@ -26,7 +26,7 @@ import GalleryComments from './GalleryComments.jsx';
 import FromTheMaker from './FromTheMaker.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import MakerLink from './MakerLink.jsx';
-import { servedMakerName } from '../../lib/publicIdentity.js';
+import { servedMakerName } from '../../lib/publicIdentity.js'; import { paperEdge } from '../../lib/edgeTurn.js';
 import { SectionHead } from '../organic/Devices.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import ReadersSay from './ReadersSay.jsx';
@@ -58,7 +58,7 @@ function GonePaper({ role, within = false, children }) {
   return (
     <div className={within ? 'sg gv-gone gv-gone--within' : 'gv-page sg gv-gone'}>
       {!within && <div className="gv-ground gv-gone__ground" aria-hidden="true" style={{ backgroundImage: GALLERY_PAINTING }} />}
-      <div className="page-wash gv-gone__wash" data-wash="gallery" data-sheet="reading">
+      <div className="page-wash gv-gone__wash" data-wash="gallery" data-sheet="reading" style={paperEdge('/gallery#gone')}>
         <div className="sg-sheet gv-gone__sheet" role={role}>{children}</div>
       </div>
     </div>

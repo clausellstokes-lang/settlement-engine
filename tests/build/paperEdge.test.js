@@ -94,7 +94,7 @@ describe('every page\'s sheet, its own edge', () => {
   });
 
   it('an address gives the same offsets every time, and another address others', () => {
-    const a = ['/compendium/economy', '/compendium/powers', '/compendium/tiers', '/terms', '/library', '/settlements/abc'].map(paperOffsets);
+    const a = ['/compendium/economy', '/compendium/powers', '/compendium/tiers', '/terms', '/library', '/settlements/abc'].map((p) => paperOffsets(p));
     expect(paperOffsets('/compendium/economy')).toEqual(a[0]);
     expect(new Set(a.map((o) => JSON.stringify(o))).size).toBe(a.length);
     for (const o of a) for (const v of Object.values(o)) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThan(STRIP_LENGTH); }
@@ -102,7 +102,9 @@ describe('every page\'s sheet, its own edge', () => {
 
   it('App.jsx hands the wash\'s wrapper its number, and the wash cuts the sheet by the four strips', () => {
     const app = readFileSync(join(OUT_DIR, '..', '..', 'App.jsx'), 'utf8');
-    expect(app).toContain("paperOffsets(window.location.pathname)");
+    // EDGES 1: the number goes through the document's turn (src/lib/edgeTurn.js), which deals it by the same paperOffsets
+    expect(app).toContain("edgeStyle(window.location, paper, pageBg.width === 'dossier')");
+    expect(readFileSync(join(OUT_DIR, '..', '..', 'lib', 'edgeTurn.js'), 'utf8')).toContain("offsets('paper', at.pathname, edgeTurn('page'))");
     expect(app).toContain("data-paper={paper ? '' : undefined}");
     const wash = readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
     expect(wash).toContain('mask-composite: subtract, add, add, add, add;');

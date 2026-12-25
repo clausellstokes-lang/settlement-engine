@@ -16,6 +16,7 @@ import { useStore } from '../../store/index.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
 import { writeOfSaveWaiting } from '../../store/evictedSaveMemory.js';
 import { sameSettlement } from '../../store/saveUnderWay.js';
+import { keepEdge } from '../../lib/edgeTurn.js';
 import { forgetCreateSave, keepCreateSave, useCreateSave } from './createSave.js';
 
 /** The page's component once its code is here: kept for the visit, so that coming back draws it at once. @type {import('react').ComponentType<any> | null} */
@@ -108,6 +109,8 @@ export function useSavedOnCreate({ busy }) {
     return () => { live = false; clearTimeout(later); };
   }, [id, hasRow, Page, here, busy, came]);
   useEffect(() => { if (here && id !== null) keepCreateSave(id); }, [here, id]);
+  // THE EDGE IT WAS FORGED WITH stays while this document is open, in the Library too; from the next load the settlement has its own (EDGES 1)
+  useEffect(() => { if (id !== null) keepEdge(id); }, [id]);
 
   // DELETED IN THE LIBRARY MEANWHILE
   const gone = came && !here && !row && ((!!kept && listed) || (!inList && read?.id === id && read.ok));

@@ -28,6 +28,7 @@ import IconButton from '../primitives/IconButton.jsx';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
 // its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
 import '../../styles/paperPop.css';
+import { paperEdge } from '../../lib/edgeTurn.js';
 
 const PipelineRail = lazy(() => import('../PipelineRail.jsx'));
 
@@ -122,6 +123,7 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
             aria-label="How it was made"
             className="paper-pop" data-paper-pop="how-it-was-made"
             style={{
+              ...paperEdge('pop:how-it-was-made'),
               position: 'fixed', top: 0, right: 0, bottom: 0,
               width: 'min(520px, 92vw)',
               background: swatch.white,

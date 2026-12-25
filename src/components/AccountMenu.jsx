@@ -88,6 +88,7 @@ import { padTarget, slipFont } from './nav/arrowGeometry.js';
 import { PHONE_CHROME_FLOOR } from '../design/proseScale.js';
 import UnreadMessageBadge, { normalizeUnreadCount, unreadMessagesLabel } from './account/UnreadMessageBadge.jsx';
 import { useOperatorMessages } from './account/OperatorMessagesProvider.jsx';
+import { paperEdge } from '../lib/edgeTurn.js';
 
 // The slip's line is 1 em tall and its words clip sideways (the ellipsis), which clips below the line too and cut the g, the y
 // and the p. The box that clips is taller by this and gives the same back in its margin, so nothing moves.
@@ -468,6 +469,7 @@ export default function AccountMenu({
           tabIndex={-1}
           onKeyDown={onMenuKey}
           style={{
+            ...paperEdge('pop:account'),
             position: 'absolute', top: 'calc(100% + 6px)', right: px(-menuShift(plate.x + plate.w, layout.width)),
             minWidth: Math.min(236, layout.width - 16), maxWidth: px(layout.width - 16),
             background: 'var(--sem-page-bg)', // the site's paper, running on past the box (styles/paperPop.css; row 1024)

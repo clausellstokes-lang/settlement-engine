@@ -50,6 +50,9 @@ import {
   forgingPlan, brushAt, paperAt, washAt, filmProgressAt, sealAt, dotsAt, easeInOut,
 } from './forgingPlan.js';
 import '../../styles/wash/wash-forging.css';
+import { edgeTurn } from '../../lib/edgeTurn.js';
+import { useTurnedEdges } from '../../lib/edgeSeeds.js';
+import { FORGING_SALTS } from '../../design/edgeSalts.js';
 import './pipelineReveal.css';
 
 // THE LATE SHEET: the blots' shapes and rules, asked for as the shared Button asks for them (primitives/Button.jsx),
@@ -139,6 +142,8 @@ export default function PipelineReveal({ onComplete }) {
   const [run, setRun] = useState(null);
   const [now, setNow] = useState(0);
   const startedAtRef = useRef(null);
+  const sheetRef = useRef(null);
+  useTurnedEdges(sheetRef, { '--wash-mask': FORGING_SALTS[edgeTurn('page')] }); // the paper's edge of this load (EDGES 1)
   // The randomized tier display target, rolled ONCE per reveal (guarded so a
   // re-run of the effect can't re-roll it mid-play).
   const targetMsRef = useRef(null);
@@ -239,6 +244,7 @@ export default function PipelineReveal({ onComplete }) {
       </div>
       <div className="pr-forge__veil" aria-hidden="true" />
       <div
+        ref={sheetRef}
         className="pr-forge__sheet page-wash"
         data-wash="forging"
         style={{ fontFamily: serif_, '--forge-paper': plan ? paperAt(plan, t) : 1 }}

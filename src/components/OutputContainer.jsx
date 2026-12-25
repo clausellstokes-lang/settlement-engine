@@ -27,7 +27,7 @@ import { RealmEntityContext } from './map/RealmEntityContext.jsx';
 import { useRealmEntityNav } from './map/useRealmEntityNav.js';
 import SettlementWorkbenchMount from './dossier/SettlementWorkbenchMount.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; import useIsMobile from '../hooks/useIsMobile.js'; // D-10a: the preview's title homes
-import NotesLeaveGuard from './dossier/NotesLeaveGuard.jsx'; import { usePastPage, PageDrawn } from './dossier/pastPage.js'; import BarePage from './dossier/BarePage.jsx';
+import { sheetTurn } from '../lib/edgeTurn.js'; import { layTurned } from '../lib/edgeSeeds.js'; import { DARK_SALTS } from '../design/edgeSalts.js'; import NotesLeaveGuard from './dossier/NotesLeaveGuard.jsx'; import { usePastPage, PageDrawn } from './dossier/pastPage.js'; import BarePage from './dossier/BarePage.jsx';
 
 // P104 / X-4 — Welcome-credit gift card. Self-gates on signed-in +
 // first-saved + ledger-unspent state; renders nothing otherwise.
@@ -39,11 +39,11 @@ import NotesLeaveGuard from './dossier/NotesLeaveGuard.jsx'; import { usePastPag
 // the card stands without it, read past the card's own margin, so the read holds once the lift is applied; read in the page's
 // layout, which the arrival's own entrance (a transform, styles/organic.css) does not move).
 const layoutTop = (e) => { let y = 0; for (let n = e; n; n = n.offsetParent) y += n.offsetTop; return y; };
-const handSheetDark = (card) => {
+const handSheetDark = (card, turn) => {
   const inside = card?.querySelector(':scope > [data-dark-bar]');
   const above = inside ? null : card?.parentElement?.previousElementSibling;
   const bar = inside || (above?.hasAttribute('data-dark-bar') ? above : null);
-  if (!bar) return undefined;
+  if (!bar) return undefined; const plain = layTurned(bar, '--wash-dark', '--dark-turned', DARK_SALTS[turn]); /* EDGES 1: the dark band's own edge, before it is first painted */
   const prop = inside ? '--sheet-dark-h' : '--sheet-bar-lift';
   const hand = () => card.style.setProperty(prop, `${Math.round(inside
     ? bar.getBoundingClientRect().bottom - card.getBoundingClientRect().top
@@ -51,7 +51,7 @@ const handSheetDark = (card) => {
   hand();
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(hand) : null;
   ro?.observe(bar);
-  return () => { ro?.disconnect(); card.style.removeProperty(prop); };
+  return () => { ro?.disconnect(); card.style.removeProperty(prop); plain(); };
 };
 const WelcomeCreditCard = lazy(() => import('./dossier/WelcomeCreditCard.jsx'));
 // P106 / E-2 — Pending changes drawer (queue + cascade preview).
@@ -232,7 +232,7 @@ export function collectChronicle(saveEntry, settlement, campaignWorldState = nul
 }
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, sampleShared = false, barVisit = null, barWord = null, barUpdated = null, barCreated = null }) {
-  const past = usePastPage(); /* A PAST PAGE (dossier/PastDossier.jsx): drawn from one state of the settlement; everything of today is off */ const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = useStaysOpen(mayAdd ? townAdding : null, phone); // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
+  const edge = sheetTurn(); const handDark = useCallback((card) => handSheetDark(card, edge), [edge]); const past = usePastPage(); /* A PAST PAGE (dossier/PastDossier.jsx): drawn from one state of the settlement; everything of today is off */ const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = useStaysOpen(mayAdd ? townAdding : null, phone); // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement); const storeAiDay = useStore(s => s.aiDailyLife);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -858,7 +858,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           trigger in the action band below, not as a top-of-page rail — so the
           dossier card itself is the default landing surface and the simulation
           detail is one tap away rather than always-on chrome above the fold. */}
-      <div className="dossier-ground lk-dossier-card" ref={handSheetDark} style={{ background: 'var(--dossier-ground-paint, var(--sem-page-bg))', borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent' }}>{/* ONE PAPER: the card's ground is the look's page paper by its token, as the band past it and the panel's ground (T-34 point 5). No line: the edge keeps its pixel unpainted, so the box and the measure hold (longhands: the shorthand would reset the border image); on a settlement's page the paper dissolves past it into the picture (styles/siteWash.css, section 6); its clip, with its fallback, is the class's (organic/dossierRail.css) */}
+      <div className="dossier-ground lk-dossier-card" ref={handDark} style={{ background: 'var(--dossier-ground-paint, var(--sem-page-bg))', borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent' }}>{/* ONE PAPER: the card's ground is the look's page paper by its token, as the band past it and the panel's ground (T-34 point 5). No line: the edge keeps its pixel unpainted, so the box and the measure hold (longhands: the shorthand would reset the border image); on a settlement's page the paper dissolves past it into the picture (styles/siteWash.css, section 6); its clip, with its fallback, is the class's (organic/dossierRail.css) */}
         {/* THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14): the dossier's bar (organic/DossierBar.jsx) stands where the identity
             header and the lifecycle band stood, handed what they were; the hideHeader host (the wizard's draft) mounts none. */}
         {hideHeader ? null : (
