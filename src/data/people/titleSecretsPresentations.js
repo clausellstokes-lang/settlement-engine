@@ -2444,4 +2444,14 @@ export const TITLE_LINE_TWINS = Object.freeze({
   }),
   presentation: DEALING_TWINS,
 });
+/**
+ * THE SAME CHEAT WHERE THE TRADE'S OWN WARE IS ANOTHER: a secret that its declaration refuses gives way to this one first (the
+ * fishmonger's own line on salt fish), and to the title's next only where the town already holds it.
+ */
+const SALT_FISH = S('Soaks the salt fish so it weighs heavier and sells it by the pound', 'A customer has weighed a fish dry and wet, and is telling everyone');
+/** @type {Readonly<Record<string, TitleSecret>>} */
+export const TITLE_SECRET_INSTEAD = Object.freeze({
+  "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once": SALT_FISH,
+  'Buys fish from boats that fished where they are forbidden to, and never asks where the catch came from': SALT_FISH,
+});
 import { DEALING_TWINS } from './dealingTwins.js'; // at the end of the file, so no cited line moves

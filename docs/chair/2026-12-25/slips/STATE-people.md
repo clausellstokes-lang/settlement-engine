@@ -1,6 +1,6 @@
 # STATE: people, their ties, wants, secrets, hooks and rumours
 
-Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1. The list is people.md beside this file.
+Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 148fa09c. The list is people.md beside this file.
 
 ## What stands
 
@@ -24,7 +24,7 @@ their kinds, their strengths and every number stand as the seed gives them.
 
 ## What is next
 
-The merge of the join lane once it has moved, then the whole proof once more on the merged tree.
+The named tests, types and build on the merged tree, and the pages of the listed settlements read once more.
 
 ## How to run the proof again
 
@@ -52,7 +52,7 @@ Cured. In brackets: where.
 - 72: the brewer sells to anyone with a cellar (titleSecretsPresentations.js).
 - 74, 109, 256: the favour was not asked back until this season (npcData.js, old_debt 8).
 - 76: the unwritten rule stands between the two (npcData.js, peer_rivalry).
-- 78, 192, 209, 245: a morning's catch and a debt to boats need a water a boat can go on and fish taken here (titleSecretsPresentations.js).
+- 78, 192, 209, 245: a morning's catch and a debt to boats need a water a boat can go on and fish taken here; else the fishmonger's own line on salt fish stands there (titleSecretsPresentations.js, TITLE_SECRET_INSTEAD).
 - 82: the head of an old family is of an old family here (roots.js). 280: nobody is posted here before they could hold a post (roots.js).
 - 105: three years in a place need three years here (linesThatFit.js).
 - 106, 293, 294: one married into a family has a marriage on the card, and no father's name in common; half-siblings are of one generation and one origin (linesThatFit.js, family_complication).
