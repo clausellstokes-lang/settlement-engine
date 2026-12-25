@@ -1,6 +1,6 @@
 # STATE: ties, wants, votes and debts
 
-Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb. The list is ties.md beside this file.
+Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb and again at 5a4a0a8f. The list is ties.md beside this file.
 
 ## What stands
 
@@ -81,8 +81,42 @@ src/domain/crisis/crisisCast.js:
 
 ## What is next
 
-- The tests of every file touched, laid beside the start commit; the merge of the joined copy; the build.
+Nothing of this list is open. The chair closes the registers and the goldens named below.
 
 ## What is red and why
 
-- Not yet read whole. Expected: the recorded settlements, by the cured words.
+Every red was laid beside the start commit with the joined copy merged in, test name by test name. What is not named here was red there with the same names.
+
+Tests set to the new truth, each with its reason on the line:
+
+- tests/generators/powersReadTheRosterP31.test.js, tests/domain/coherence/slipsPower.test.js: the merchants and the artisans side together.
+- tests/domain/tailCrisisBatch6.test.js: the only one named of a power, as it is now said.
+- tests/generators/tailTies2Batch1.test.js, bar3PeopleTies.test.js, bar2People2Trade.test.js, blocLineSharedPower.test.js: a line of votes or of the
+  council is told of those who sit in it, so its witnesses moved.
+- tests/domain/bar4PeopleKinds.test.js: the ruler's debt is told of one who rules; nobody swears by a word that the card says is not kept.
+- tests/generators/people/goalSentencesOnceInTown.test.js: a want that the birth's last pass says over is marked so. No want is printed twice, as before.
+
+For the chair to close, the lane has not touched them:
+
+- The goldens hold the words of births: generator-golden-master.json, generator-golden-master-lit.json, dossier-prose-manifest-golden.json and the
+  goldenViewModel snapshot, and with them the tests that read them. All were red before. The same births, forged by the start with the joined copy and by this
+  lane, were laid side by side field by field. They differ in what a tie and a want say, in the number of a tie's line and what the record
+  remembers of it, in what a changed want is called, in the powers' line on siding together, in the prominent tie and the pressure line that repeat a tie,
+  in one reason of a crisis, and in the kind and the strength's word of the ties of class 5. No person, house, power, conflict, share, price or figure moved.
+- The records of the samples (src/data/samples) hold the words of the forge before this lane, as before.
+- tests/lint/tuningRegister.walker.test.js: one named number more, DEEP_STORES in src/domain/people/wantsThatFit.js, the months of food at which a granary is not said to want money.
+- tests/lint/sovereigntyLightingContract.walker.test.js: its count of files is older than the estate; the lane adds seven.
+- The generation worker's file is past its ceiling, as before; the lane adds less than one part in two hundred. The first page loads no more than it did.
+- supabase/functions/_shared/engineBundle.js is older than the source, as before: it is built anew where the lanes meet.
+
+tests/property/espionageRiderDormancyFence.test.js is green and its number stands.
+
+## Lines of other lists that this lane touched
+
+None. src/domain/rumors/townRumors.js, rumourEdits.js and src/domain/voices/personGrounds.js ask debtorOf who owes, and no word of theirs moved.
+
+## For the chair to weigh
+
+- Class 5: the chair asked for the next of the ordinary list by a key made of the two people. Every kind of that list but one moves a conflict or an
+  institution's bond to a power, which are figures of the page, so that one kind stands in all such places (or the secret it widens into).
+- Class 1: "or the stores are deep" is read of the granaries alone. A full granary says nothing of the smith's purse.

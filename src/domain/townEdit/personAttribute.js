@@ -168,7 +168,7 @@ function goalCandidates(settlement, card, part, shortFamily) {
   const keep = new Set(cards.filter((p) => p.id !== card.id).map((p) => String(p.id)));
   /** @type {{ text: string, intent: Rec, crisisNote: string | null }[]} */
   const out = [];
-  const standsOn = wantStandsOn(settlement, cards, ctx.facts); // what the page would say otherwise is not offered
+  const standsOn = wantStandsOn(settlement, cards, /** @type {Parameters<typeof wantStandsOn>[2]} */ (ctx.facts)); // what the page would say otherwise is not offered
   for (const family of DRAWN_FAMILIES) {
     if (family === notFamily) continue;
     for (const c of by[family] || []) {
