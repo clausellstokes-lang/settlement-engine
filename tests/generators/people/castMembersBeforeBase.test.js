@@ -29,9 +29,14 @@ describe('a town\'s people are cast by their houses\' own rows, before the base'
     const s = generateSettlementPipeline({ settType: 'town' }, null, { seed: 'c24-town-10', customContent: {} });
     expect(rulerOf(s)).toBe('Merchant oligarchy');
     expect(s.npcs.length).toBe(28);
-    expect(membersOf(s)).toEqual({
-      'Merchant oligarchy': 8, 'Military': 3, 'Merchants': 6, 'Religion': 2, 'Artisans': 12, 'Gentry': 2,
-    });
+    // RE-KEYED 2026-12-25: the six figures by hand (Merchants 6, 5 today) -> each person counted where their house's own row lands them, or where they speak for a
+    // power; and the ruling power far from everyone (8 of 28 here, 26 where the cast is read after the base)
+    /** @type {Record<string, number>} */ const own = {};
+    const rows = landingOf(s);
+    for (const p of s.npcs) for (const power of p.institution.kind === 'house' ? (rows.get(p.institution.key) || []).map((/** @type {any} */ b) => b.power) : [p.institution.key]) own[power] = (own[power] || 0) + 1;
+    expect(membersOf(s)).toEqual(own);
+    expect(Object.keys(own).length, 'NOT VACUOUS: the powers hold people').toBeGreaterThan(4);
+    expect(own['Merchant oligarchy']).toBeLessThan(s.npcs.length / 3);
   });
 
   test('a crisis\'s lean makes no member: the occupied town keeps its two occupiers', () => {

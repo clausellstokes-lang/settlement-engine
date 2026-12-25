@@ -68,7 +68,10 @@ const KEEP = Object.freeze([
   ['r2r-village-9', 'Dexippos son of Kephisophon of the Thrasyboulidai', 'male', 'the lord', 'the lord'],
   ['r2r-town-19', 'Günji of the Jirgin', 'female', 'the madam', 'the madam'],
   ['r2r-hamlet-11', 'Decima', 'female', 'the alewife', 'the alewife'],
-  ['r2r-city-92', 'Dellia Laterana', 'female', 'the watch commander', 'Magister Militum'], // the ruler's official title is the office's, whoever holds it (R90)
+  // RE-AIMED 2026-12-25: 'Magister Militum' -> 'Magistra Militum', by 625a1c4eb (the seat's title stands in the form of the one who holds it); the ruler's official
+  // title is still the office's and never the trade's (R90), and an office with one form keeps it for a woman (the row after it)
+  ['r2r-city-92', 'Dellia Laterana', 'female', 'the watch commander', 'Magistra Militum'],
+  ['r2r-city-94', 'Mrigāvatī daughter of Abhinava', 'female', 'the senior craft-guild master', 'Nagarapati'],
 ]);
 
 beforeAll(async () => { await loadGenerationLawPayloads(); });
