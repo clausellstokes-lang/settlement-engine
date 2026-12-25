@@ -13,6 +13,7 @@
  * institution return one ("temple" names none: the catalog's houses of worship are
  * shrines, churches and the like, so it stays a no-match by the data, not the search).
  */
+import ROWS_TODAY from '../fixtures/searchIdeas/rowsToday.json';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 // RE-AIMED (CURES AFTER 16, item (32)): the Compendium's Operations section is hidden as the build stands
 // (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
@@ -96,27 +97,39 @@ describe('H6 — institutions in the global search', () => {
   });
 });
 
-// H8 on the landing (the owner, 2026-11-10: "The search bar acts as a search bar that filters
-// based on string matching"): plain, case-insensitive substring over the name and category a
-// result row shows — no fuzzy ranking, no keyword-only hits, no prefix-only rule, no cap.
-describe('H8 — the landing search matches by string', () => {
-  it('lists exactly the entries whose name, category or other name contains the string', async () => {
-    const { matchCompendium } = await import('../../src/components/compendium/CompendiumGlobalSearch.jsx');
+// SET TO THE NEW TRUTH 2026-12-25 (SEARCH IDEAS; the owner: "not just exact matching text but related text or ideas as well"): the owner's word of 2026-11-10
+// ("The search bar acts as a search bar that filters based on string matching") is overtaken. Every entry whose name, category or other
+// name holds the typed words as words is listed still, the names first, with no cap; other entries join them behind.
+describe('H8 — the landing search finds by the words typed, the names first', () => {
+  it('today\'s own entries (2026-12-25), written down in their order: a newcomer that does not belong turns this red', async () => {
+    const { matchCompendium } = await import('../../src/components/compendium/compendiumSearchList.js');
+    for (const [q, ids] of Object.entries(ROWS_TODAY.whole)) expect(matchCompendium(q, compendiumGlobalSearchIndex()).map((e) => e.id), q).toEqual(ids);
+  });
+  it('lists every entry whose name, category or other name holds the word, before the rest', async () => {
+    const { matchCompendium } = await import('../../src/components/compendium/compendiumSearchList.js');
+    const { firstWordFor } = await import('../../src/domain/search/searchTable.js');
     const index = compendiumGlobalSearchIndex();
-    for (const q of ['inn', 'WATCH', 'theocracy', 'mill', 'ion']) {
-      const want = index.filter((e) => `${e.term}`.toLowerCase().includes(q.toLowerCase())
-        || `${e.category}`.toLowerCase().includes(q.toLowerCase())
-        || (e.also || []).some((n) => n.toLowerCase().includes(q.toLowerCase())));
+    for (const q of ['inn', 'WATCH', 'theocracy', 'mill', 'crisis']) {
+      const word = new RegExp(`(?:^|[^a-z])${q}s?(?![a-z])`, 'i');
+      const holds = (e) => word.test(e.term) || word.test(e.category) || (e.also || []).some((n) => word.test(n));
       const got = matchCompendium(q, index);
-      expect(new Set(got), q).toEqual(new Set(want));
-      expect(got.length, q).toBe(want.length);
+      expect(index.filter(holds).filter((e) => !got.includes(e)).map((e) => e.term), q).toEqual([]);
+      expect(got.length, q).toBeGreaterThan(0);
+      expect(new Set(got).size, `${q}: each once`).toBe(got.length);
+      const named = index.filter((e) => word.test(e.term)).length;
+      // 2026-12-25, the chair's word on "war": the first name of the word's own row stands before them ("theocracy" is rule by Religion)
+      const own = firstWordFor(q.toLowerCase());
+      const names = got.filter((e) => e.term.toLowerCase() !== own);
+      if (named) expect(names.slice(0, named - (names.length < got.length && word.test(own) ? 1 : 0)).every((e) => holds(e)), `${q}: the names first`).toBe(true);
     }
-    // Not fuzzy: letters in order but not contiguous match nothing.
-    expect(matchCompendium('wysd inn', index)).toEqual([]);
-    // Names that contain the string come before category-only matches.
+    // Letters inside a word are no word: "ion" is no "Religion".
+    expect(matchCompendium('ion', index)).toEqual([]);
+    // Letters that make no word lead nowhere of themselves.
+    expect(matchCompendium('wxqzv', index)).toEqual([]);
+    // The word for a kind lists all of that kind.
     const r = matchCompendium('institution', index);
     expect(r.length).toBeGreaterThan(CD.institutions.distinctNames);
-    expect(r[0].term.toLowerCase()).toContain('institution');
+    expect(`${r[0].term} ${r[0].category}`.toLowerCase()).toContain('institution');
   });
 });
 

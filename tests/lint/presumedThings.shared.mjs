@@ -397,6 +397,19 @@ export const ARM1_INSTRUMENTS = Object.freeze({
   'src/data/people/goalSecretRefusals.js': Object.freeze({ hits: 20, strips: 0, reason: 'the closed list of venal secrets (GOALS-1/2): a matcher, never printed; its texts are copies of live pool lines, pinned by the parity arm "(i) PARITY: every text of the closed list is a live secret line of its source pool; a text no pool holds reds" (tests/data/goalSecretRefusals.test.js); the chair\'s ruling of 2026-11-20 16:04 UTC' }),
   // the eighteenth chair's ruling, E-100 (SUPPLY 2, unit W, 2026-12-12): the supply program's closed table of goods
   'src/data/supplyGoods.js': Object.freeze({ hits: 11, strips: 0, reason: 'the closed table of goods (the supply program): its names are join keys to names today\'s tables already hold, read by the supply account and by no printing file' }),
+  // the word tables of the site's searches, by the chair's ruling of 2026-12-25 09:37 UTC (SEARCH IDEAS): matchers, printed by no page. Held to it by
+  // the pin "the word tables of the searches are read by the search's own readers alone" (presumedThings.walker.test.js)
+  'src/domain/search/searchListWords.js': Object.freeze({ hits: 40, strips: 0, reason: 'a word table of the searches, a matcher and never printed: what people type for a thing of the site\'s lists and the names it leads to' }),
+  'src/domain/search/searchGalleryWords.js': Object.freeze({ hits: 66, strips: 0, reason: 'a word table of the searches, a matcher and never printed: the plain words the Gallery\'s search sends beside those typed' }),
+  'src/domain/search/searchSlips.js': Object.freeze({ hits: 2, strips: 0, reason: 'a word table of the searches, a matcher and never printed: the words everybody writes, which are no slip of another' }),
+  'src/domain/search/themes/crime.js': Object.freeze({ hits: 490, strips: 0, reason: 'a word table of the searches, a matcher and never printed: the themes of crime and the law: what is said, the names it leads to, the plain words' }),
+  'src/domain/search/themes/home.js': Object.freeze({ hits: 580, strips: 0, reason: 'a word table of the searches, a matcher and never printed: the themes of home, work and care' }),
+  'src/domain/search/themes/land.js': Object.freeze({ hits: 519, strips: 0, reason: 'a word table of the searches, a matcher and never printed: the themes of the land, the weather and the road' }),
+  'src/domain/search/themes/power.js': Object.freeze({ hits: 566, strips: 0, reason: 'a word table of the searches, a matcher and never printed: the themes of rule, war and money' }),
+  'src/domain/search/themes/scenes.js': Object.freeze({ hits: 1281, strips: 0, reason: 'a word table of the searches, a matcher and never printed: the themes that are whole scenes, the first part' }),
+  'src/domain/search/themes/scenes2.js': Object.freeze({ hits: 1189, strips: 0, reason: 'a word table of the searches, a matcher and never printed: the themes that are whole scenes, the second part' }),
+  'src/domain/search/themes/scenes3.js': Object.freeze({ hits: 1244, strips: 0, reason: 'a word table of the searches, a matcher and never printed: the themes that are whole scenes, the third part' }),
+  'src/domain/search/themes/wonder.js': Object.freeze({ hits: 552, strips: 0, reason: 'a word table of the searches, a matcher and never printed: the themes of faith, magic and the dead' }),
 });
 
 /** Is this literal one of ARM1_NOT_PRINTED's sites? @param {string} rel @param {any} node */

@@ -36,7 +36,10 @@ import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; impo
 import { goodListed, heldGoods } from '../../domain/townEdit/goodsListed.js';
 import { reconcileTradeLists } from '../../domain/region/goodsCatalog.js';
 import { useChosenSteps, tellTogether } from './useChosenSteps.js';
-import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
+import { findAddingRows, goodThing, institutionThing, isHeldRow } from './addingSearch.js';
+import { RELATED_WORD } from '../../copy/searchPage.js';
+import { useSearchIdeas } from '../../hooks/useSearchIdeas.js';
+import { printedGroupingOf } from '../../data/categoryVocabulary.js';
 import { institutionFit } from '../../domain/townEdit/institutionFit.js';
 import { heldEntries, heldTold } from './heldNames.js'; import { countPicked, measureSaved } from './pickedNames.js'; // REMOVING 1
 import WhatChanges from './WhatChanges.jsx';
@@ -66,6 +69,8 @@ import { aToZ, crisisName, forItsSize, instName, summary } from './changeSummary
  * owner's words of about 05:05 UTC on 2026-12-24); "What changes" tells of both together.
  */
 
+/** The group of what only belongs to the words of the search; it names no action, so it is none of the bookmark's lines. */
+const RELATED_GROUP = 'related';
 const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const sizeWord = (id) => SIZE_LABEL[/** @type {keyof typeof SIZE_LABEL} */ (id)] || id;
 const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').slice(1);
@@ -216,14 +221,16 @@ function AddingPage({ kind, saveId, onClose }) {
   const heading = HEADINGS[/** @type {keyof typeof HEADINGS} */ (kind)] || HEADINGS.institution;
   // THE SEARCH FIELD (TOWN SECOND 2, STEP 2, R5): what is listed, the best match first, black and red alike; never what may be added
   const listable = useMemo(() => (kind === 'trade' ? entries.filter((e) => e.side === side) : entries), [entries, kind, side]);
-  const found = useMemo(() => (kind === 'institution' ? rankAddingRows(listable, query, (e) => [e.name, institutionDisplayName(e.row.name), e.row.name], (e) => servicesOfInstitution(e.row.name), (e) => isHeldRow(e.row.name))
-    : kind === 'trade' ? rankAddingRows(listable, query, (e) => [e.name, e.label]) : null), [kind, listable, query]);
-  /** THE GROUPS AS DRAWN (addingGroups.js): a search's one run has no word over it, nor have the crises. */
-  const groups = useMemo(() => (found ? [{ id: '', word: '', entries: found }]
+  const ideas = useSearchIdeas(!!query);
+  // `ideas`: asked anew once the table of themes is there
+  const found = useMemo(() => (kind === 'institution' ? findAddingRows(listable, query, (e) => institutionThing(e.row.name, { names: [e.name], kinds: [e.category].filter(Boolean).map(printedGroupingOf) }), (e) => isHeldRow(e.row.name))
+    : kind === 'trade' ? findAddingRows(listable, query, (e) => goodThing(e.label || e.name, { names: [e.name] })) : null), [kind, listable, query, ideas]);
+  /** THE GROUPS AS DRAWN (addingGroups.js): a search's one run has no word over it (what only belongs to the words typed stands after it under the site's one word for that), nor have the crises. */
+  const groups = useMemo(() => (found ? [{ id: '', word: '', entries: found.rows }, ...(found.related.length ? [{ id: RELATED_GROUP, word: RELATED_WORD, entries: found.related }] : [])]
     : kind === 'trade' ? goodGroups(listable)
       : kind === 'crisis' ? [{ id: '', word: '', entries: oneRun(entries) }]
         : institutionGroups(size ? entries.filter((e) => e.held || e.sizes.includes(size)) : entries)), [found, kind, listable, entries, size]);
-  const nothing = !!found && !found.length;
+  const nothing = !!found && !found.rows.length && !found.related.length;
   const searchField = kind === 'institution' || kind === 'trade' ? (
     <div className="tp-find">
       <label className="tp-find__field" htmlFor={`tp-find-${kind}`}>

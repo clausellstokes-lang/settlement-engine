@@ -19,21 +19,20 @@
  * whenever the user has at least one save.
  */
 
-import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import { useState } from 'react';
 import { sans, FS, SP, BORDER, INK, MUTED } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
+import { relatedShown } from '../../domain/search/searchList.js';
 import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
 import { isDestroyedRow } from '../map/heraldRegister.js';
-import { TIER_LABELS } from '../new/design.js';
 import Button from '../primitives/Button.jsx';
 import Segmented from '../primitives/Segmented.jsx';
 import Badge from '../primitives/Badge.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
-import { searchLetters } from '../../lib/searchLetters.js';
+import { findOnShelf } from './librarySearch.js';
 // The search field draws no clear mark of the browser's own: the word "Clear" alone clears (LOOK SITE 3).
 import '../../styles/libraryToolbar.css';
 import { compareNames, orderByName } from '../../design/organic/lookOrder.js';
@@ -96,7 +95,8 @@ function attentionSeverity(save) {
  * Exported so SettlementsPanel can reuse it and tests can pin behavior.
  *
  * @param {Array<any>} saves
- * @param {{ query?: string, sort?: string, filters?: Record<string, any> }} [state]
+ * @param {{ query?: string, sort?: string, filters?: Record<string, any>, related?: boolean }} [state]  `related`: in place of what the
+ *   words find, the few that only belong to them
  * @param {{
  *   liveWorldFor?: (save: any) => ({ worldState: any, regionalGraph: any } | null),
  *   campaignIdFor?: (save: any) => (string | null),
@@ -104,7 +104,7 @@ function attentionSeverity(save) {
  *   When absent, atWar matches nothing and the campaign filter matches nothing —
  *   so a caller without campaign context degrades to the static filters only.
  */
-export function applyLibraryFilters(saves, { query = '', sort = 'recent', filters = {} } = {}, context = {}) {
+export function applyLibraryFilters(saves, { query = '', sort = 'recent', filters = {}, related = false } = {}, context = {}) {
   if (!Array.isArray(saves)) return [];
   // ⛔ EM-F1 — A PHANTOM IS NEVER ON THE SHELF, BEFORE ANY QUERY, CHIP OR SORT IS READ.
   // A phantom counterparty is a save (design §2.8: it persists as a save blob, so the
@@ -116,27 +116,11 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
   let out = saves.filter((save) => !isPhantomSave(save));
   const withheld = withheldFilterKeys();
 
-  if (query && query.trim()) {
-    const q = foldNameMarks(searchLetters(query.trim()));
-    out = out.filter(s => {
-      const fields = [
-        s.name,
-        s.tier,
-        TIER_LABELS[s.tier], // the size as the shelf prints it ("Thorpe"; MEND 1 (F3))
-        s.settlement?.name,
-        s.settlement?.config?.tradeRouteAccess,
-        // NPC names — search spans saves + NPCs + factions, so include them here
-        ...(Array.isArray(s.settlement?.npcs)
-          ? s.settlement.npcs.map(n => n.name).slice(0, 50)
-          : []),
-        // Faction names — the powers (PEOPLE-5A: the NPC grouping is not read)
-        ...(Array.isArray(s.settlement?.powerStructure?.factions)
-          ? s.settlement.powerStructure.factions.map(f => f.faction || f.name).slice(0, 20)
-          : []),
-      ];
-      return fields.some(f => typeof f === 'string' && foldNameMarks(searchLetters(f)).includes(q));
-    });
-  }
+  // THE SEARCH (librarySearch.js): the settlements it finds, or with `related` those that only belong to what was typed.
+  const asked = query && query.trim() ? findOnShelf(saves, query) : null;
+  const places = asked && (related ? asked.related : asked.found);
+  if (places) out = out.filter((s) => places.has(s));
+  else if (related) return [];
 
   // ── Phase / structure filters (existing + the now-WIRED orphaned ones) ──────
   if (filters.canonOnly) {
@@ -195,8 +179,14 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
       : [];
   }
 
+  // Of what is only related the few that belong the most, taken once the filters have had their say.
+  if (related && places) out = relatedShown([...out].sort((a, b) => (places.get(b) || 0) - (places.get(a) || 0)));
+
   const sortFn = SORT_OPTIONS[sort]?.compare || SORT_OPTIONS.recent.compare;
-  out = [...out].sort(sortFn);
+  // While words stand, the starting order ("Recent") is the search's: the best answer first, equal ones the most recent first. An order a
+  // reader chose stays as chosen.
+  out = [...out].sort(places && sortFn === SORT_OPTIONS.recent.compare
+    ? (a, b) => (places.get(b) || 0) - (places.get(a) || 0) || sortFn(a, b) : sortFn);
 
   return out;
 }
