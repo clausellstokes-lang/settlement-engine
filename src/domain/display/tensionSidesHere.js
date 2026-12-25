@@ -4,7 +4,7 @@
  * The sides are fixed camps of the table (`data/historyData.js`), and a hamlet of sixty people has no hardliners and no camp of reform: below a
  * village they are the households the quarrel touches. The kinds whose own words for today already speak so keep those (`byMemory`).
  *
- * THE EMPTY SEAT: while a succession is open as a crisis, somebody claims the seat, and the crisis's cast says who. Their power stands
+ * THE EMPTY SEAT: while a succession is open as a crisis, somebody claims the seat. Their power stands
  * among the sides in the place of "Popular candidate", which nobody on the page is.
  *
  * A side that is not the table's own (a power's name, a maker's words) stands. Read by `historyShown.js`, for every page and print. Pure.
@@ -12,7 +12,7 @@
  */
 import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { activeCrisisTypes } from '../facts/crisisKind.js';
-import { powersByRankOf } from '../people/membership.js';
+import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
 
 const SMALL = Object.freeze(['thorp', 'hamlet']);
 /** Is the place below a village? @param {unknown} s */
@@ -40,18 +40,15 @@ function wordsOfItsKind(type) {
   return Array.isArray(today) ? Object.fromEntries(row.factions.map((/** @type {string} */ camp, /** @type {number} */ i) => [camp, today[i] ?? camp])) : {};
 }
 
-/** What the crisis's cast says of whoever claims an empty seat (`generators/people/crisisPeople.js`; `crisisCast.js :: STAKE_REASONS.claimsSuccession`). */
-const CLAIMS_THE_SEAT = /^presses a (?:rival )?claim to the seat$/;
-const POWER_CLAIMS = 'it presses its own claim to the succession';
-
-/** The powers whose people claim the empty seat, as the cast of the crisis has them; none where no succession is open. @param {any} s @returns {string[]} */
+/**
+ * The powers whose people claim the empty seat; none where no succession is open. The people of this crisis are always of the landed power
+ * (`generators/people/crisisPeople.js :: PEOPLE_OF_A_CRISIS`), so it is read off the powers: a shared copy goes out without the crisis's cast,
+ * and its page must say what the owner's says. @param {any} s @returns {string[]}
+ */
 export function claimantPowersOf(s) {
   if (!activeCrisisTypes(s).includes('succession_void')) return [];
-  const cast = [s.stress].flat().find((/** @type {any} */ e) => e?.type === 'succession_void')?.cast;
-  const shown = new Set((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []).filter((/** @type {any} */ f) => f && f.hidden !== true).map((/** @type {any} */ f) => String(f.faction ?? f.name)));
-  const people = (cast?.roles || []).filter((/** @type {any} */ r) => CLAIMS_THE_SEAT.test(String(r?.reason))).map((/** @type {any} */ r) => powersByRankOf((s.npcs || []).find((/** @type {any} */ n) => String(n?.id ?? n?.name) === String(r.id)))[0]?.power);
-  const powers = (cast?.stakes || []).filter((/** @type {any} */ k) => k?.reason === POWER_CLAIMS).map((/** @type {any} */ k) => k.factionId);
-  return [...new Set([...powers, ...people].map(String))].filter((name) => shown.has(name));
+  return (Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : [])
+    .filter((/** @type {any} */ f) => f && f.hidden !== true && !f.of && factionArchetype(f) === FACTION_ARCHETYPES.NOBLE).map((/** @type {any} */ f) => String(f.faction ?? f.name));
 }
 
 /** @template T @param {T} sides @param {{ type?: unknown }} tension @param {unknown} settlement @returns {T} the same list where no side moves */
