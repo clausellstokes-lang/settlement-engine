@@ -215,7 +215,7 @@ export function chooseClosing(settlement, magicReal) {
  * `cleanOnly`: the caller's first line was already refused (the materialized built detail that names a market the
  * roster lacks), so the one draw is the redraw from the clean lines, as before.
  * @param {{ poolId: string, scoped: boolean, facts: () => object, speaks?: (line: any) => boolean, cleanOnly?: boolean, arrives?: (line: any) => boolean }} opts
- * `arrives`: false for a line that shows a ware coming in that the maker took off the imports; another line that fits stands in its place, chosen without a
+ * `arrives`: false for a line that shows a ware coming in that the maker took off the imports, or a dog where the scene has none bark; another line that fits stands in its place, chosen without a
  * draw, so that no other beat moves.
  * @returns {any}
  */
@@ -240,7 +240,8 @@ function drawAdmitted(pool, { poolId, scoped, facts, speaks = () => true, cleanO
     twin: twinOf,
     draw: (p) => {
       const first = cleanOnly ? null : pickRandom(p);
-      if (first != null && ok(first) && !arrives(first)) { const others = p.filter((l) => l !== first && typeof l?.twinOf !== 'string' && ok(l) && arrives(l)); return others.length ? others[fnv1a32(`${getActiveRng()?.seed ?? ''}:${poolId}`) % others.length] : null; }
+      const said = first == null || ok(first) ? first : twinOf(first); // the line this draw would print: its own, or its twin's
+      if (said != null && ok(said) && !arrives(said)) { const free = p.filter((l) => l !== said && ok(l) && arrives(l)); const own = free.filter((l) => typeof l?.twinOf !== 'string'); const others = own.length ? own : free; return others.length ? others[fnv1a32(`${getActiveRng()?.seed ?? ''}:${poolId}`) % others.length] : null; }
       if (!cleanOnly && (first == null || ok(first) || twinAdmitted(first))) return first;
       const clean = p.filter((l) => (ok(l) || twinAdmitted(l)) && arrives(l));
       return clean.length ? pickRandom(clean) : null;
@@ -296,6 +297,8 @@ export function composeArrivalScene(settlement) {
   const drawnHook = typeof hookTemplate === 'function' ? hookTemplate(name, tier) : hookTemplate;
   const hook = typeof drawnHook === 'string' ? speakTierNoun(drawnHook, tierNounFor(tier)) : drawnHook;
 
+  const dogless = typeof hook === 'string' && NO_DOG_BARKS.test(hook); // R2 PERSONS, class 4
+
   // THE SCENE AGREES WITH THE INSTITUTIONS (T1-12, extended to every beat by the chair's ruling 3, 2026-10-30): a
   // line names a market, its stalls or a fair only where the roster holds a market (DS-GEN-13's predicate). A beat
   // that drew such a line over a market-less roster redraws from its own pool's other lines. The redraw happens ONLY
@@ -315,7 +318,7 @@ export function composeArrivalScene(settlement) {
    * @param {ReadonlyArray<import('../../data/arrivalProse.js').ArrivalLine>} pool
    */
   const agreeingLine = (pool, /** @type {string} */ poolId, /** @type {boolean} */ scoped) => {
-    const line = drawAdmitted(pool, { poolId, scoped, facts, speaks: (l) => speaks(textOf(l)(name)), arrives: (l) => !UNLOADED.some(([re, ware]) => re.test(textOf(l)(name)) && struck().includes(ware)) });
+    const line = drawAdmitted(pool, { poolId, scoped, facts, speaks: (l) => speaks(textOf(l)(name)), arrives: (l) => !(dogless && /\bdogs?\b/i.test(textOf(l)(name))) && !UNLOADED.some(([re, ware]) => re.test(textOf(l)(name)) && struck().includes(ware)) });
     return line == null ? null : textOf(line)(name);
   };
   // SIGHT: a landmark the native institutions imply, else the culture's built detail.
@@ -374,4 +377,4 @@ export function composeArrivalScene(settlement) {
   return [hook, sight, senseLine, peopleLine, closingLine].filter(Boolean).join(' ');
 }
 import { struckLines } from '../../domain/supply/goodsTownInputs.js'; // what the maker took off the imports; at the end, so no cited line moves
-import { fnv1a32 } from '../../kernel/proseHash.js';
+import { fnv1a32 } from '../../kernel/proseHash.js'; import { NO_DOG_BARKS } from '../../domain/display/moodOfPlace.js';

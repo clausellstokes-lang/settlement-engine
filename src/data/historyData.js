@@ -1882,8 +1882,32 @@ export const ownEventDuration = (type, timeline) => {
   }
   return null;
 };
+/** The forms are written with "town"; a stored sentence speaks the place's own size (`stateProseKernel.js :: speakTierNoun`). */
+const ofAnySize = (/** @type {string} */ source) => source.replace(/\btown\b/g, '(?:thorp|hamlet|village|town|city|metropolis)');
 /**
- * The current tension's tokens with its own past event's place (ownEventPlace) and length (ownEventDuration), where the
+ * R2 PERSONS, class 1: WHAT ELSE A PAST EVENT'S OWN SENTENCE GAVE IT (over what, by what means, which good, which trade), read
+ * back draw-free as its place and its length are, so that the tension of the same type tells the same story. The slots of the
+ * first form that aligns; nothing where the timeline holds no event of the type, or no form aligns.
+ * @param {string} type @param {ReadonlyArray<any>} timeline @returns {Record<string, string>}
+ */
+export const ownEventWords = (type, timeline) => {
+  const own = (Array.isArray(timeline) ? timeline : []).find((e) => e?.templateType === type);
+  if (!own) return {};
+  const said = String(own.description ?? '');
+  for (const form of [HISTORICAL_EVENTS_DATA.find((e) => e.type === type)?.description, ...(HISTORY_DESC_VARIANTS[type] || []), ...historyDescsBefore(type)]) {
+    if (typeof form !== 'string' || !form.includes('{')) continue;
+    /** @type {string[]} */ const slots = [];
+    const src = form.split(/(\{[a-z_]+\})/).map((part) => {
+      if (/^\{[a-z_]+\}$/.test(part)) { slots.push(part); return '(.+?)'; }
+      return ofAnySize(part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    }).join('');
+    const m = new RegExp(`^${src}$`).exec(said);
+    if (m) return Object.fromEntries(slots.map((slot, i) => [slot, m[i + 1]]));
+  }
+  return {};
+};
+/**
+ * The current tension's tokens with its own past event's words (ownEventWords), place (ownEventPlace) and length (ownEventDuration), where the
  * timeline holds that event.
  * @param {Record<string, unknown>} tokens the tensions' shared tokens @param {string} type @param {ReadonlyArray<any>} timeline
  * @returns {Record<string, unknown>}
@@ -1891,7 +1915,8 @@ export const ownEventDuration = (type, timeline) => {
 export const placedTensionTokens = (tokens, type, timeline) => {
   const place = ownEventPlace(type, timeline);
   const duration = ownEventDuration(type, timeline);
-  const placed = place ? { ...tokens, '{quarter}': place, '{location}': place } : tokens;
+  const told = { ...tokens, ...ownEventWords(type, timeline) };
+  const placed = place ? { ...told, '{quarter}': place, '{location}': place } : told;
   return duration ? { ...placed, '{duration}': duration } : placed;
 };
 

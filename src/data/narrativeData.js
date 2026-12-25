@@ -234,7 +234,7 @@ export const STRESS_DESCS = {
     { text: r =>
       `The streets of ${r} are clear, and rationing markers are painted on the doors. A guard patrol passes and everyone steps aside.`, needs: ['tier: ≥ village', 'patrol'] }, // BAR2-PLACES (the chair's grant VW2; REVIEW-BAR-2 C34238, C34241): order enforced and a patrol passing need a force that keeps patrol (a watch or a garrison); a militia alone "cannot maintain consistent patrol" // BAR6-CULTURE (6a, B4): a size word declares its band
     r =>
-      `There are no dogs in ${r} any more, and nobody in the settlement will talk about it.`,
+      `No dog barks on the way into ${r}, and nobody in the settlement will talk about it.`,
     { text: r =>
       `The prices chalked outside ${r}'s market gate have been rubbed out and rewritten so often that the board has gone grey. Nobody pays them. The real trading is done in back rooms, in kind.`, needs: ['market'] },
     // The Voice Program wave 4 (2026-10-02): structure-free, so a settlement with no wall, gate, market or guard
@@ -415,7 +415,7 @@ export const STRESS_DESCS = {
     { text: r =>
       `Heavy army wagons have rutted the road to ${r} deep. At the gate a clerk with an army seal records what comes and goes.`, needs: ['gate'] },
     { text: r =>
-      `${r}'s young men have left. The stalls and the fields of ${r} are worked by the old, the very young and the women, and the recruiting notice at the gate has gone soft with weather.`, needs: ['gate', 'market'] },
+      `Most of ${r}'s young men have left. The stalls and the fields are worked mostly by the old, the very young and the women, and the recruiting notice at the gate has gone soft with weather.`, needs: ['gate', 'market'] },
     { text: r =>
       `There are more soldiers than citizens visible on ${r}'s main street, and the citizens are the ones stepping aside. A requisition column is being loaded in the square: grain, cloth, iron, and the settlement's own carts to carry it away.`, needs: ['tier: ≥ village', 'market', 'soldiers'] }, // BAR6-CULTURE (6a, B4): a size word declares its band
     { text: r =>
@@ -423,7 +423,7 @@ export const STRESS_DESCS = {
     r =>
       `${r}'s noticeboard is a wall of stamped requisition orders, each replacing the one before. Somebody has pinned a small hand-lettered paper underneath: prayers offered nightly, all welcome.`,
     r =>
-      `The horses in ${r}'s paddocks are old, or lame, or foals. Every sound animal of working age has a receipt where it used to be, and the receipts do not say when the army returns them.`, // BAR3-PLACES (H2, 2026-11-15): no crown, no kingdom: a city-state at war answers to no higher lord, so the line names the war's own officers (true wherever it prints).
+      `Most of the horses in ${r}'s paddocks are old, or lame, or foals. Where the sound ones stood there is a receipt now, and the receipts do not say when the army returns them.`, // BAR3-PLACES (H2, 2026-11-15): no crown, no kingdom: a city-state at war answers to no higher lord, so the line names the war's own officers (true wherever it prints).
     // TAIL-NARRATIVE-5 (N18 (1)): THE SLOT IS KEPT: a poor town at war takes the twin that says what the war takes, reached
     // only by resolution where [3] is drawn and refused (arrivalScene.js :: drawAdmitted), so no draw moves.
     { text: r =>

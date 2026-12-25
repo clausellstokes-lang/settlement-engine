@@ -224,7 +224,7 @@
     },
     {
      "lineId": "STRESS_DESCS.famine[4]",
-     "text": "There are no dogs in {name} any more, and nobody in the settlement will talk about it.",
+     "text": "No dog barks on the way into {name}, and nobody in the settlement will talk about it.",
      "needs": [],
      "excludes": [],
      "crisis": [
@@ -1481,7 +1481,7 @@
     },
     {
      "lineId": "STRESS_DESCS.wartime[1]",
-     "text": "{name}'s young men have left. The stalls and the fields of {name} are worked by the old, the very young and the women, and the recruiting notice at the gate has gone soft with weather.",
+     "text": "Most of {name}'s young men have left. The stalls and the fields are worked mostly by the old, the very young and the women, and the recruiting notice at the gate has gone soft with weather.",
      "needs": [
       "gate",
       "market"
@@ -1544,7 +1544,7 @@
     },
     {
      "lineId": "STRESS_DESCS.wartime[5]",
-     "text": "The horses in {name}'s paddocks are old, or lame, or foals. Every sound animal of working age has a receipt where it used to be, and the receipts do not say when the army returns them.",
+     "text": "Most of the horses in {name}'s paddocks are old, or lame, or foals. Where the sound ones stood there is a receipt now, and the receipts do not say when the army returns them.",
      "needs": [],
      "excludes": [],
      "crisis": [

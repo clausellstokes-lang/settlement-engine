@@ -17,7 +17,7 @@
  *
  * @enforced-by tests/domain/display/historyShown.test.js
  */
-import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
+import { HISTORICAL_EVENTS_DATA, ownEventWords } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
@@ -43,6 +43,7 @@ const SPELLINGS = Object.freeze([
   [/\bagricultural market center\b/g, 'agricultural market centre'],
   [/\bthe neighboring kingdom\b/g, 'the neighbouring kingdom'],
   [/\bto audit officials afterward\b/g, 'to audit officials afterwards'],
+  [/\barmed negotiation\b/g, 'armed coercion'], // R2 PERSONS, class 1: the tension of today called it so already
 ]);
 
 const SMALL_NUMBERS = Object.freeze(['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']);
@@ -136,7 +137,7 @@ function kindOf(type) {
     const slots = [];
     const source = line.split(/(\{\w+\})/).map((part) => {
       if (/^\{\w+\}$/.test(part)) { slots.push(part); return '(.+?)'; }
-      return part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\btown\b/g, '(?:thorp|hamlet|village|town|city|metropolis)'); // a stored line speaks the place's own size
     }).join('');
     return { re: new RegExp(`^${source}$`), slots };
   }) } : null;
@@ -144,14 +145,18 @@ function kindOf(type) {
   return kind;
 }
 
-/** @param {Row} tension @returns {string} the tension's sentence, in the present */
-function toldToday(tension) {
+/**
+ * @param {Row} tension @param {unknown} timeline the past events: what the tension's own event was over, and by what means, is told of both alike
+ * @returns {string} the tension's sentence, in the present
+ */
+function toldToday(tension, timeline) {
   const line = String(tension.description);
   const kind = kindOf(String(tension.type || ''));
   for (const { re, slots } of kind?.past || []) {
     const m = re.exec(line) || re.exec(spelled(line)) || re.exec(asThePoolsSpell(spelled(line))); // a settlement born before 2026-12-22 holds two lines in the other spelling
     if (!m) continue;
-    const said = slots.reduce((out, slot, i) => out.replace(slot, m[i + 1]), kind?.live || '');
+    const own = ownEventWords(String(tension.type || ''), /** @type {any[]} */ (timeline));
+    const said = slots.reduce((out, slot, i) => out.replace(slot, () => own[slot] ?? m[i + 1]), kind?.live || '');
     return /\{\w+\}/.test(said) ? line : said; // a name the old sentence does not hold: the line stays as it stands
   }
   return line;
@@ -225,7 +230,7 @@ export function withHistoryShown(settlement) {
     ...('eventsTimeline' in h ? { eventsTimeline: mapped(h.eventsTimeline, each) } : {}),
     ...('legacyAnnotations' in h ? { legacyAnnotations: mapped(h.legacyAnnotations, (row) => turned(row, (line, key) => (key === 'annotation' ? legacyNoteBeside(spelled(line), row, standsToday(s)) : spelled(line)), () => false)) } : {}),
     ...('currentTensions' in h ? { currentTensions: mapped(h.currentTensions, (row) => ofToday(turned(row, (line, key) => (
-      key === 'description' ? eventLineBeside(spelled(toldToday(row)), {}, h) : key === 'lastingEffects' ? effectBeside(spelled(line), {}, standsToday(s)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
+      key === 'description' ? eventLineBeside(spelled(toldToday(row, h.historicalEvents)), {}, h) : key === 'lastingEffects' ? effectBeside(spelled(line), {}, standsToday(s)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
   };
   const moved = Object.keys(history).some((key) => /** @type {Row} */ (history)[key] !== h[key]);
   const out = moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, history })) : settlement;

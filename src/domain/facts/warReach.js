@@ -8,7 +8,7 @@
  *                     under a war the war's own line, "War has taken the iron: … the smiths have nothing to mend tools
  *                     with", or its twin where no smith stands). The page prints it under Plot Hooks.
  *   working animals   the arrival scene the record holds (`arrivalScene`) is the war's line of the paddocks
- *                     (`data/narrativeData.js :: STRESS_DESCS.wartime`: "The horses in … are old, or lame, or foals. Every
+ *                     (`data/narrativeData.js :: STRESS_DESCS.wartime`: "Most of the horses in … are old, or lame, or foals. Where
  *                     sound animal of working age has a receipt where it used to be"). The page prints it on the Overview.
  *
  * WHY THIS LEAF: a row that lives on iron (the smiths' forge work) or on working animals (horse and cart hire, the
