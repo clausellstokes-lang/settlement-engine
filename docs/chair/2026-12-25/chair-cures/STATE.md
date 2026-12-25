@@ -37,6 +37,15 @@ Six finished changes of the chair stand on this lane, each a commit of its own, 
 - supabase/functions/_shared/engineBundle.js is older than the function that reads it on this lane (four names missing), so the browser cases' engine server does not start from a
   fresh checkout until `npm run build:edge-shared` is run. It was run in a tree apart for the cases here; the bundle is not committed. The words of the forging's record change with it.
 
+## FOR THE JOIN (the chair's four points, read after the lane had ended)
+
+- src/lib/topPicture.js and tests/lib/topPicture.test.js were changed here (ed38b600) before the chair's word not to; they are left as they stand. In the source it is two calls of
+  onScroll() and a comment: one in onWheel after the turn is read, one in onMove after `if (!finger) return;`. Merged with lane/wide-pages-2026-12-25 (95145ded) this is the only
+  conflict, one spot. Take that lane's file and put the two calls in: `const { goesOn, halfGone } = read(now, far);` and then `onScroll();`. Tried with the merged test file: that
+  lane's source alone fails one case of 37 (the turn that comes before the browser has told of the scroll); with the two calls all 37 pass. The browser file was not run on the merge.
+- The 22 cases of lane/last-checks were set in 0c084721: dossierRailLive, bookmarkLinesSwitch and draftActionsInTheBox pass here, 53 of 53.
+- No test on the "Jump to" field or its row was set here, and none on the number of columns on Economics. organicEconomicsLedger.css has one new line here, on the last line's margin.
+
 ## THE PROOF
 
 - Tests by name: 489 files that name anything the chair or this lane changed, and 204 more walkers of tests/lint. Every red was run again on lane/join-6-2026-12-24: the red names that
