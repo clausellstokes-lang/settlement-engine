@@ -1,6 +1,6 @@
 # STATE: round 1, voices (rumours, the clerk's answers, voices, the quote on a card, what every power says)
 
-Lane lane/r1-voices-2026-12-25, cut from 686072c3; lane/join-7-2026-12-25 is merged in at 4d0642eb. The list is voices.md beside this file.
+Lane lane/r1-voices-2026-12-25, cut from 686072c3; lane/join-7-2026-12-25 is merged in at 14e1cbe8. The list is voices.md beside this file.
 No birth moves: thirty-eight births laid side by side with the start commit are the same to the letter. Everything here is said where a page reads the record.
 
 ## The classes
@@ -25,7 +25,7 @@ No birth moves: thirty-eight births laid side by side with the start commit are 
   A metropolis or a city that has both kinds of ground keeps every line. The wells and tanks tell of no fountain.
 - 8, cured. The graves behind the enemy are told of only where the burying ground lies outside, or where the record has none (powerSaysNeeds.js).
 - 9, 12, cured. A small tale is passed over where the card, the hook or a tie of the one it names bears it out, and where their trade has no scales or no back
-  door (src/domain/rumors/heldByTheCard.js). Debts and bad blood are held against more of the card too. The ready ones and the maker's choice of people read
+  door (src/domain/rumors/heldByTheCard.js; who has scales and who takes goods in: src/data/people/workOf.js). Debts and bad blood are held against more of the card too. The ready ones and the maker's choice of people read
   the same. A rumour its maker wrote on stays the one it was, with its id.
 - 13, cured. A teller is met only at a house that has one; where none is left, anybody tells it (src/data/rumors/rumorLineDeclarations.js, TELLER_HOUSES).
 - 14, cured another way than proposed. The hall's lines speak of complaints, fines and papers, not of members, so the guilds, banks, mints and great
@@ -65,6 +65,8 @@ For the chair to close, the lane has not touched them:
 - tests/lint/observedShapeReaders.walker.test.js: one row more, `dmNotes` in src/domain/rumors/townRumors.js (whether the maker wrote on a rumour).
 - tests/lint/sovereigntyLightingContract.walker.test.js: the count of the files moves by the new ones.
 - supabase/functions/_shared/engineBundle.js is older than the source, as on the join lane.
+- `npm run verify:dist` stops at the same tests as on the start commit with the joined copy in it; the built site starts (scripts/boot-smoke.mjs). Two new files are pinned in
+  vite.config.js (houseNamedPlainly.js, riteOfTheDead.js), without which it did not.
 - No golden is moved by this lane: the births are the same. A recorded page model may hold the old words of a quote or of what a power says; words only.
 
 ## How to run the proof again
