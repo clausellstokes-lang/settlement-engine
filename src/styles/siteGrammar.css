@@ -277,7 +277,7 @@
 .sg .sg-jump .sg-btn { min-height: 32px; padding: var(--space-1) var(--space-3); }
 @media (max-width: 600px) {
   .sg .sg-jump { display: block; }
-  .sg .sg-jump summary { display: flex; align-items: center; min-height: 44px; list-style: none; cursor: pointer; }
+  .sg .sg-jump summary { display: flex; align-items: center; min-height: 44px; font-size: 14px; list-style: none; cursor: pointer; } /* pressed: THE WORDS' FLOOR (below) */
   .sg .sg-jump summary::-webkit-details-marker { display: none; }
   .sg .sg-jump summary::after { content: '▴'; margin-left: auto; }   /* the site's own mark of a fold (organicDevices.css) */
   .sg .sg-jump details[open] > summary::after { content: '▾'; }

@@ -559,11 +559,9 @@ export default function HowToUse() {
         <h1>{header.title}</h1>
         <p className="sg-deck">{header.subtitle}</p>
       </div>
-      <div className="sg-prose">
-        <p>On a phone you can forge, save, read and search. To design, change or share a settlement, use a tablet or larger screen. Where a line names <a href="/pricing">Cartographer</a>, it needs that paid plan; the rest is open to any account.</p>
-      </div>
       <SectionNav />
       <div className="sg-prose">
+        <p>On a phone you can forge, save, read and search. To design, change or share a settlement, use a tablet or larger screen. Where a line names <a href="/pricing">Cartographer</a>, it needs that paid plan; the rest is open to any account.</p>
         <p>If you play this week, read the first section, then <a href="#at-the-table">Take a settlement to the table</a>.</p>
       </div>
       {/* The sections, in the manifest's order (lib/aboutMapping.js). */}

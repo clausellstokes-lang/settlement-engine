@@ -32,7 +32,7 @@
 .sg .guide-group { margin: 0 0 var(--space-6); }
 .sg .guide-rows { margin: 0 0 var(--space-4); }
 .sg .guide-rows > div {
-  display: grid; grid-template-columns: 10rem 1fr; column-gap: var(--space-4);
+  display: grid; grid-template-columns: 12em minmax(0, 1fr); column-gap: var(--space-4);   /* the label's column grows with the letters, so a label of three or four words stands on one line */
   padding: var(--space-2) 0;
   border-bottom: 1px solid var(--oc-ink-hairline);
 }

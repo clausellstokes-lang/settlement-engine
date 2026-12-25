@@ -55,6 +55,7 @@ export const ABOUT_GUIDE_VIEW = 'about-guide';
  * @property {string} view          destination view id
  * @property {string} anchor        destination section id (the new `#anchor`)
  * @property {string} heading       the section heading rendered at that anchor
+ * @property {string} [short]     its name in the row of ways to the sections, where the heading has more than three words
  * @property {string} [door]        the door (lib/underDevelopment.js) the whole section stands behind, if any: while it
  *                                  is shut the anchor is not published (PLAIN LAST 3, the chair's ruling (iii))
  */
@@ -69,13 +70,13 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
   { id: 'premise', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'the-premise', heading: 'Built from causes' },
   { id: 'mechanism', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'how-it-works', heading: 'How a settlement is forged' },
+    anchor: 'how-it-works', heading: 'How a settlement is forged', short: 'How it’s forged' },
   // ── ADDED AFTER THE SPLIT (ABOUT-CURRENT A1, 2026-11-10) — not a pre-split unit,
   // so `source` names that and it has no legacy ?tab=. THE OWNER: "Treat
   // Settlementforge as both canvas and world to explore for everyone at the table."
   // The section sits after the band on how a settlement is forged since the long pages (2026-12-21), which brought 'time' with them.
   { id: 'table', source: 'added', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'for-everyone-at-the-table', heading: 'Yours to keep and to change' },
+    anchor: 'for-everyone-at-the-table', heading: 'Yours to keep and to change', short: 'Yours to keep' },
   { id: 'time', source: 'added', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'when-time-passes', heading: 'When time passes' },
   // THE ONE CROSS-HALF ASSIGNMENT: "How We Compare" is the POSITIONING LADDER,
@@ -88,26 +89,26 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
 
   // ── The "Keeper's Handbook" collapsible — its six tabs (the ?tab= set) ──────
   { id: 'quick', source: 'handbook', legacyTab: 'quick', view: ABOUT_GUIDE_VIEW,
-    anchor: 'quick-start', heading: 'Forge your first settlement' },
+    anchor: 'quick-start', heading: 'Forge your first settlement', short: 'Your first settlement' },
   // THE LONG PAGES (the owner's words of 21:55 UTC on 2026-12-21): the Guide in the order a DM needs it; five sections more.
   { id: 'read', source: 'added', legacyTab: '', view: ABOUT_GUIDE_VIEW,
     anchor: 'read-a-dossier', heading: 'Read a dossier' },
   { id: 'change', source: 'added', legacyTab: '', view: ABOUT_GUIDE_VIEW,
-    anchor: 'change-a-settlement', heading: 'Change a saved settlement' },
+    anchor: 'change-a-settlement', heading: 'Change a saved settlement', short: 'Change a settlement' },
   { id: 'power', source: 'handbook', legacyTab: 'power', view: ABOUT_GUIDE_VIEW,
-    anchor: 'power-user', heading: 'Design your next settlement' },
+    anchor: 'power-user', heading: 'Design your next settlement', short: 'Design a settlement' },
   { id: 'keep', source: 'added', legacyTab: '', view: ABOUT_GUIDE_VIEW,
-    anchor: 'keep-your-settlements', heading: 'Keep your settlements in order' },
+    anchor: 'keep-your-settlements', heading: 'Keep your settlements in order', short: 'Keep in order' },
   { id: 'share', source: 'added', legacyTab: '', view: ABOUT_GUIDE_VIEW,
     anchor: 'share-a-settlement', heading: 'Share a settlement' },
   { id: 'session', source: 'added', legacyTab: '', view: ABOUT_GUIDE_VIEW,
-    anchor: 'at-the-table', heading: 'Take a settlement to the table' },
+    anchor: 'at-the-table', heading: 'Take a settlement to the table', short: 'At the table' },
   { id: 'living', source: 'handbook', legacyTab: 'living', view: ABOUT_GUIDE_VIEW,
     anchor: 'the-living-world', heading: 'The living world', door: DOOR.REALM },
   { id: 'ref', source: 'handbook', legacyTab: 'ref', view: ABOUT_GUIDE_VIEW,
     anchor: 'reference', heading: 'Look something up' },
   { id: 'faq', source: 'handbook', legacyTab: 'faq', view: ABOUT_GUIDE_VIEW,
-    anchor: 'faq', heading: 'Look after your account' },
+    anchor: 'faq', heading: 'Look after your account', short: 'Your account' },
 ]));
 
 /** Units belonging to a destination page, in reading order (design §3). */
@@ -167,8 +168,9 @@ export function publishedUnitsForView(view) {
   return unitsForView(view).filter((u) => isPublished(u.id));
 }
 
-/** The row of ways to a page's sections (components/nav/JumpTo.jsx): every section the page draws, in its order, by its own name. */
-export const jumpsForView = (view) => publishedUnitsForView(view).map(({ anchor, heading }) => ({ id: anchor, word: heading }));
+/** The row of ways to a page's sections (components/nav/JumpTo.jsx): every section the page draws, in its order, by its own name or a
+ *  true shorter one. */
+export const jumpsForView = (view) => publishedUnitsForView(view).map(({ anchor, heading, short }) => ({ id: anchor, word: short || heading }));
 
 /**
  * Where a legacy About URL's QUERY STRING sends the reader. Wraps

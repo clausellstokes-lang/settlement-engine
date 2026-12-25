@@ -78,12 +78,14 @@ export default function LegalPage({ eyebrow, title, subtitle, children }) {
           {subtitle && <p className="sg-deck">{subtitle}</p>}
         </div>
 
+        {/* Under the title and its one opening line, where every page has its row. */}
+        <JumpTo items={sections} />
+
         {/* The note under the head: the date and the version, each drawn from its stored value. */}
         <div role="note" className="sg-notice">
           Last updated {POLICY_EFFECTIVE_LABEL}. Version {POLICY_VERSION}, a draft not yet reviewed by a lawyer.
         </div>
 
-        <JumpTo items={sections} />
         {children}
       </div>
     </div>

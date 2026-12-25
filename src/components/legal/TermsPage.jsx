@@ -113,7 +113,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="What is not allowed" id="terms-use">
+      <LegalSection heading="What is not allowed" short="Not allowed" id="terms-use">
         <LegalP>
           You may not:
         </LegalP>
@@ -237,7 +237,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         </LegalP>
       </LegalSection>
 
-      <LegalSection heading="Our liability and your rights" id="terms-liability">
+      <LegalSection heading="Our liability and your rights" short="Liability and rights" id="terms-liability">
         <LegalP>
           SettlementForge is an independently run project, provided on a best-effort basis. The service is
           provided as is, without warranties of any kind.

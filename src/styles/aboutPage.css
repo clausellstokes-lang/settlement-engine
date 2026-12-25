@@ -1,26 +1,31 @@
 /* src/styles/aboutPage.css: A RULE OF ABOUT'S OWN (the recipe's step 6; SITE-PAGE ABOUT, the chair's ruling of
-   2026-12-08 on the loop's plate). At desk width a drawing of the subject's own spans the reading SHEET, not its
-   line: the plate takes back the sheet's side padding (56 px a side), so the loop's station labels draw at 12 px or
-   more. The prose keeps its measure. On a phone (600 px and under) nothing changes. Nothing inside a drawing is
-   redrawn. Held by tests/design/siteGrammarSheet.test.js (under .sg, the same law) and tests/design/aboutGrammar.test.jsx. */
+   2026-12-08 on the loop's plate). A drawing keeps the size it reads well at (the owner, 2026-12-25: every page on the wider paper):
+   the loop is drawn no wider than 45 of the text's own size, so that its words stand a little under the text's, and in the middle of the
+   paper. On a tablet its plate takes back the sheet's side padding (48 px a side), so that the same words draw at 14 px. Nothing inside a
+   drawing is redrawn. Held by tests/design/siteGrammarSheet.test.js (under .sg, the same law) and tests/design/aboutGrammar.test.jsx. */
 @media (min-width: 601px) {
   .sg .sg-plate.sg-plate--sheet {   /* above .sg .sg-plate and .sg .sg-block, whatever order their chunks load in */
     max-width: none;
-    margin-left: calc(-1 * (var(--space-8) + var(--space-2)));   /* the reading sheet's side padding, 56 px */
-    margin-right: calc(-1 * (var(--space-8) + var(--space-2)));
+    margin-left: calc(-1 * var(--space-8));   /* the sheet's side padding, 48 px */
+    margin-right: calc(-1 * var(--space-8));
   }
 }
+.sg .sg-plate--sheet .sg-plate-ring--bare { padding-left: 0; padding-right: 0; }
+.sg .sf-schem svg { margin: 0 auto; }
+.sg .sf-schem .sf-schem__desk { max-width: calc(45 * var(--sg-text)); }    /* 720 px beside a text of 16 */
+.sg .sf-schem .sf-schem__phone { max-width: calc(22.5 * var(--sg-text)); } /* 360 px: as wide as on a phone, never a tower */
 
 /* THE FIVE STEPS' DRAWING STANDS ON THE PAPER (LOOK SITE 5, the chair's T-46 point 3 (e)): the loop's plate is drawn
    bare, its ring keeping no border and no fill of its own, at every width. The tick's plate is not touched. Held by
    tests/components/lookSiteFiveSteps.test.jsx. */
 .sg .sg-plate-ring.sg-plate-ring--bare { border: 0; background: none; }
 /* ── CURES LOOK 4 ── (j) THE SCHEMATICS AT A PHONE'S OWN PROPORTIONS (the twenty-first chair's order of 13:31 UTC on 2026-12-16):
-   each schematic carries a desk drawing and a phone drawing (howto/aboutSchematics.jsx); at 600 px and under the phone's, stacked
-   top to bottom on a narrow viewBox so its words render at 14 px or more on a 390 screen; above it the desk's, unchanged. */
+   each schematic carries a desk drawing and a phone drawing (howto/aboutSchematics.jsx); under 768 px the phone's, stacked
+   top to bottom on a narrow viewBox so its words render at 14 px or more on a 390 screen; from there on the desk's, unchanged, whose words
+   would stand under 14 px on a narrower sheet. */
 .sg .sf-schem .sf-schem__desk { display: block; }
 .sg .sf-schem .sf-schem__phone { display: none; }
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .sg .sf-schem .sf-schem__desk { display: none; }
   .sg .sf-schem .sf-schem__phone { display: block; }
 }
@@ -35,23 +40,24 @@
 /* ONE PAGE OF A DOSSIER, DRAWN (howto/AboutDossierPage.jsx; the owner, 2026-12-24): the home page's bar and tabs over the lines of
    "Economics", in the dossier's own faces and inks. Its foot dissolves into the paper: the page goes on below. */
 .sg .sg-dossier { margin: var(--space-6) 0; }
-.sg .sg-dossier p { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
-.sg .sg-dossier .sf-home-mini-name { font-size: 24px; line-height: 1.25; color: var(--oc-field-entry); }
+.sg .sg-dossier p { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1em; line-height: 1.5; color: var(--oc-ink-body); }   /* it grows with the page's text; its labels keep 14 px */
+.sg .sg-dossier .sf-home-mini-name { font-size: 1.5em; line-height: 1.25; color: var(--oc-field-entry); }
 .sg .sg-dossier .sg-dossier-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-btn-blotwash); }
 @media (max-width: 600px) { .sg .sg-dossier .sf-home-mini-tabs > span { padding: 8px 6px; } }   /* the four stand in one row, as on a phone's dossier */
+@media (max-width: 374px) { .sg .sg-dossier .sf-home-mini-tabs > span { padding: 8px 4px; font-size: 12px; } }   /* and on the narrowest phone, where the last was cut off */
 .sg .sg-dossier-page {
   padding-top: var(--space-4);
   -webkit-mask-image: linear-gradient(to bottom, var(--oc-ink-deepest) calc(100% - 60px), transparent);
           mask-image: linear-gradient(to bottom, var(--oc-ink-deepest) calc(100% - 60px), transparent);
 }
-.sg .sg-dossier .sg-dossier-head { font-size: 20px; font-weight: 700; color: var(--oc-ink-deepest); }
+.sg .sg-dossier .sg-dossier-head { font-size: 1.25em; font-weight: 700; color: var(--oc-ink-deepest); }
 .sg .sg-dossier-group { margin-top: var(--space-4); }
 .sg .sg-dossier-entry + .sg-dossier-entry { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--oc-ink-hairline); }
 .sg .sg-dossier .sg-dossier-label {
   margin-bottom: var(--space-2); padding: var(--space-1) 0; border-top: 1px solid var(--oc-ink-hairline); border-bottom: 1px solid var(--oc-ink-hairline);
   font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-rubric);
 }
-.sg .sg-dossier .sg-dossier-name { font-size: 18px; font-weight: 700; color: var(--oc-ink-deepest); }
+.sg .sg-dossier .sg-dossier-name { font-size: 1.125em; font-weight: 700; color: var(--oc-ink-deepest); }
 .sg .sg-dossier .sg-dossier-name span, .sg .sg-dossier b { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-ink-secondary); }
 .sg .sg-dossier .sg-dossier-name span { margin-left: var(--space-1); }
 .sg .sg-dossier figcaption { margin-top: var(--space-4); font-size: 16px; text-align: center; }
