@@ -275,7 +275,7 @@ const storedNameOf = (instOrName) => (typeof instOrName === 'string' ? instOrNam
  * @returns {string}
  */
 export function houseNameShownIn(instOrName, record) {
-  const name = houseNameInCulture(instOrName, record);
+  const name = withoutItsGrade(houseNameInCulture(instOrName, record), instOrName, record);
   return namedByItsMaker(instOrName, record) ? name : ofItsSize(name, record);
 }
 
@@ -286,11 +286,34 @@ const VILLAGE_OFFICES = Object.freeze(['Citizen militia', 'Village headman']);
  * catalogue's name: its row says so, and a bare name is asked of the roster. @param {unknown} instOrName @param {unknown} record @returns {boolean}
  */
 function namedByItsMaker(instOrName, record) {
-  const stored = storedNameOf(instOrName);
-  if (!VILLAGE_OFFICES.includes(stored)) return true;
-  const row = instOrName && typeof instOrName === 'object' ? instOrName : liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).find((one) => /** @type {{ name?: unknown } | null} */ (one)?.name === stored);
+  return !VILLAGE_OFFICES.includes(storedNameOf(instOrName)) || madeByItsMaker(instOrName, record);
+}
+/** Whether the house's row says that its maker made it. @param {unknown} instOrName @param {unknown} record @returns {boolean} */
+function madeByItsMaker(instOrName, record) {
+  const row = instOrName && typeof instOrName === 'object' ? instOrName : rosterOf(record).find((one) => storedNameOf(one) === storedNameOf(instOrName));
   const h = /** @type {{ source?: unknown, isCustom?: unknown, custom?: unknown } | null | undefined} */ (row);
   return h?.source === 'custom' || h?.isCustom === true || h?.custom === true;
+}
+/** @param {unknown} record @returns {unknown[]} the houses that stand here */
+const rosterOf = (record) => /** @type {unknown[]} */ (liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)) || []);
+
+/** The catalogue's houses whose bracket only tells two of one name apart. A bracket that tells the reader something ("(part-time)", "(open cast)", "(district)") is none of these. */
+const GRADED = Object.freeze(['Apothecary (established)', 'Bowyers & fletchers (guild)', 'Mint (official)', 'Priest (resident)', 'Tanner (established)']);
+/** @param {string} name @returns {string} */
+const bare = (name) => name.replace(/\s*\((?:established|guild|official|resident)\)$/, '');
+/**
+ * THE BRACKET THAT TELLS TWO HOUSES APART IS PRINTED WHERE TWO STAND (round 2, 2026-12-25): "Apothecary (established)" is the Apothecary of a place
+ * that has one, and keeps its bracket beside another of that name, in the singular or the plural, and in a list of what may be added. The stored
+ * name is the key and stays.
+ * @param {string} name as the town prints it @param {unknown} instOrName @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string}
+ */
+function withoutItsGrade(name, instOrName, record) {
+  const stored = storedNameOf(instOrName);
+  if (!GRADED.includes(stored) || bare(name) === name || madeByItsMaker(instOrName, record)) return name;
+  const houses = rosterOf(record);
+  const asOne = (/** @type {string} */ label) => bare(label).toLowerCase().replace(/s$/, '');
+  // a house that does not stand here is one of the catalogue's, offered or missing, and is told apart as there
+  return !houses.some((one) => storedNameOf(one) === stored) || houses.some((one) => storedNameOf(one) !== stored && asOne(houseNameInCulture(one, record)) === asOne(name)) ? name : bare(name);
 }
 
 /**
@@ -337,7 +360,7 @@ export function houseNameFormsOf(instOrName) {
   const stored = storedNameOf(instOrName);
   const earlier = [institutionEarlierLabel(instOrName), ...(Object.hasOwn(HOUSE_LABEL_WORDS, stored) ? [stored] : []), ...(EARLIER_CELL_FORMS[stored] || []), ...earlierPrintedNames(stored)];
   const forms = [label, ...earlier, ...Object.values(row), ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))];
-  return [...new Set([...forms, ...forms.map(withoutVillage)])]; // and as a hamlet and a town print a village's office
+  return [...new Set([...forms, ...forms.map(withoutVillage), ...(GRADED.includes(stored) ? forms.map(bare) : [])])]; // and as a hamlet and a town print a village's office, and a house that stands alone its name
 }
 
 /**

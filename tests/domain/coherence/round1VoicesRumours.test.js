@@ -1,24 +1,32 @@
 /**
  * round1VoicesRumours.test.js: A RUMOUR, ITS VERDICT AND ITS TELLER, BESIDE THE CARDS THEY SPEAK OF. Births of every size as the forge's button
- * sends them. What cannot stand together is found by the words a page prints and by lists of this file's own, so that nothing here leans on
+ * sends them, and the same after each kind of change a maker makes. What cannot stand together is found by the words a page prints and by lists of this file's own, so that nothing here leans on
  * the code it watches.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { townRumorsOf } from '../../../src/domain/rumors/townRumors.js';
 import { readyRumoursOf, townRumorWordsOf } from '../../../src/domain/rumors/rumorWords.js';
 import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
+import { coldBetween } from '../../../src/domain/rumors/powersAtOdds.js';
 import { criminalKindOf } from '../../../src/domain/voices/houseFamily.js';
 import { crisisHooksOf, houseInProse } from '../../../src/domain/crisis/crisisHooks.js';
+import { tieBetween } from '../../../src/domain/display/powerSays.js';
+import { facetValueOf } from '../../../src/components/new/tabs/magicView.js';
+import { deriveMagicPosture } from '../../../src/domain/display/dossierViewModel.js';
 import { birthsOfEverySize } from '../../helpers/round1Births.js';
+import { CHANGES, changedInTurns } from '../../helpers/round1Changes.js';
 
 /** @type {Array<Record<string, any>>} */
 let births = [];
+/** @type {Array<{ kind: string, s: Record<string, any> }>} */
+let changed = [];
 /** Every rumour told: { s, r, w, card } */
 /** @type {Array<{ s: Record<string, any>, r: any, w: any, target: any }>} */
 let told = [];
 beforeAll(async () => {
   births = await birthsOfEverySize(14);
-  told = births.flatMap((s) => {
+  changed = changedInTurns(births.filter((_, i) => i % 6 < 4 || i % 12 === 4));
+  told = [...births, ...changed.map((x) => x.s)].flatMap((s) => {
     const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));
     return townRumorsOf(s).filter((r) => words.has(r.id)).map((r) => ({ s, r, w: words.get(r.id), target: s.npcs.find((/** @type {any} */ n) => n.id === r.target) }));
   });
@@ -28,7 +36,7 @@ const all = (/** @type {{ s: Record<string, any>, w: any }} */ x) => `${x.s._see
 const cardOf = (/** @type {any} */ n) => `${n?.secret?.what || ''} | ${(n?.plotHooks || []).join(' | ')}`;
 
 describe('a verdict speaks of the tale and clears nobody', () => {
-  test('there is something to read', () => { expect(births.length).toBe(84); expect(told.length).toBeGreaterThan(350); expect(told.filter((x) => x.r.kind === 'half').length).toBeGreaterThan(60); });
+  test('there is something to read', () => { expect(births.length).toBe(84); expect(changed.length).toBeGreaterThan(60); expect(new Set(changed.map((x) => x.kind)).size).toBeGreaterThan(Object.keys(CHANGES).length - 3); expect(told.length).toBeGreaterThan(350); expect(told.filter((x) => x.r.kind === 'half').length).toBeGreaterThan(60); });
   test('no half right rumour says who or what is not in it', () => {
     expect(told.filter((x) => x.r.kind === 'half' && /\bnot\b|nothing ties/.test(x.w.so)).map(all)).toEqual([]);
     expect(Object.entries(RUMOR_LINES).filter(([pool]) => pool.startsWith('so.half.')).flatMap(([, lines]) => lines).filter((l) => /\bnot\b|nothing/.test(l.text))).toEqual([]);
@@ -75,6 +83,31 @@ describe('what is called false is false beside the card', () => {
     expect(falses().filter((x) => LIKE[x.r.matter]?.test(cardOf(x.target))).map((x) => `${all(x)} | ${cardOf(x.target)}`)).toEqual([]);
     expect(falses().filter((x) => /^(?:sweetheart|night-goods|favour-bought)$/.test(x.r.matter) && (x.target.allegiance || x.s.relationships.some((/** @type {any} */ t) => t.covert && [t.from, t.to].includes(x.target.id)))).map(all)).toEqual([]);
   });
+  test('two powers with no bad blood between them have none on any page: no tie, no quarrel, and no faith that is hostile to magic', () => {
+    const kind = (/** @type {any} */ x, /** @type {string} */ power) => x.s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === power)?.category;
+    const hostile = (/** @type {any} */ x) => { const posture = deriveMagicPosture(x.s); return posture.available && /^hostile/i.test(String(facetValueOf(x.s, posture, 'religiousAcceptance'))); };
+    const cleared = told.filter((x) => x.r.kind === 'false' && x.r.matter === 'cold-power');
+    expect(cleared.length).toBeGreaterThan(25);
+    expect(cleared.filter((x) => tieBetween(x.s, x.r.power, x.r.otherPower) === 'rivals').map(all)).toEqual([]);
+    const faithful = (/** @type {any} */ x) => [kind(x, x.r.power), kind(x, x.r.otherPower)].sort().join() === 'magic,religious';
+    expect(cleared.filter((x) => faithful(x) && hostile(x)).map(all)).toEqual([]);
+    // and where the faith is hostile the two are passed over whatever the draw: asked of every place where both stand
+    const both = [...births, ...changed.map((x) => x.s)].filter((s) => ['religious', 'magic'].every((c) => s.powerStructure.factions.some((/** @type {any} */ f) => f.category === c)));
+    const cold = both.filter((s) => hostile({ s }));
+    expect(cold.length).toBeGreaterThan(5);
+    for (const s of cold) {
+      const [faith, arcane] = ['religious', 'magic'].map((c) => s.powerStructure.factions.find((/** @type {any} */ f) => f.category === c).faction);
+      expect(coldBetween(s, faith, arcane), s._seed).toBe(true);
+    }
+  });
+  test('a debt told of the wrong one of two is told of nobody who owes a debt too', () => {
+    const owes = (/** @type {any} */ s, /** @type {string} */ id) => s.relationships.some((/** @type {any} */ t) => t.type === 'debtor_creditor' && t.from === id);
+    const sides = told.filter((x) => x.r.kind === 'half' && x.r.matter === 'debt');
+    expect(sides.length).toBeGreaterThan(20);
+    expect(sides.filter((x) => owes(x.s, x.r.person)).map(all)).toEqual([]);
+    // the person on the chip is one of the two that the verdict names
+    expect(sides.filter((x) => !x.w.so.includes(x.w.card.name)).map(all)).toEqual([]);
+  });
   test('nobody without scales gives short weight, and nobody without a house has a busy back door', () => {
     const noScales = /captain|commander|sergeant|priest|abb[eo]|warden|gaoler|circle-keeper|charter master|keeper of the houses?\b|stable|bath-keeper|innkeeper|midwife|magistrate|librarian|lord|lady|toll-keeper|crier|banker|sage/;
     const noDoor = /(?<!mine )captain|commander|sergeant|priest|abb[eo]|warden|gaoler|circle-keeper|magistrate|midwife|toll-keeper|crier|librarian|sage/;
@@ -87,6 +120,19 @@ describe('what is called false is false beside the card', () => {
     const id = townRumorsOf(/** @type {any} */ (s)).find((r) => r.kind === 'false')?.id || '';
     const t = structuredClone(/** @type {any} */ (s)); t.dmNotes = { rumours: { edits: { [id]: { words: 'The maker\'s own.' } }, added: [] } };
     expect(townRumorsOf(t).map((r) => r.id)).toEqual(townRumorsOf(/** @type {any} */ (s)).map((r) => r.id));
+  });
+  test('and so does one that was dealt before the other pages were asked: each of these is passed over now, and stands where its maker wrote on it', () => {
+    const before = /** @type {Array<[string, string]>} */ ([
+      ['v-hamlet-1', 'rumor.3.8a46606f'], ['v-hamlet-5', 'rumor.2.ff113793'], ['v-hamlet-5', 'rumor.3.469da64e'], ['v-hamlet-8', 'rumor.1.79da49ac'], ['v-hamlet-9', 'rumor.1.3db39c66'],
+      ['v-hamlet-9', 'rumor.3.373665dd'], ['v-hamlet-12', 'rumor.2.b2c984d4'], ['v-town-9', 'rumor.3.abe866e0'], ['v-town-14', 'rumor.1.04fb842c'],
+    ]);
+    for (const [seed, id] of before) {
+      const s = /** @type {any} */ (births.find((b) => b._seed === seed));
+      const ids = (/** @type {any} */ rumours) => townRumorsOf({ ...s, dmNotes: { rumours } }).map((r) => r.id);
+      expect(ids({ edits: {}, added: [] }), `${seed} ${id}`).not.toContain(id);
+      expect(ids({ edits: { [id]: { words: 'The maker\'s own.' } }, added: [] }), `${seed} ${id}`).toContain(id);
+      expect(ids({ edits: {}, removed: [id], added: [] }), `${seed} ${id}`).toContain(id);
+    }
   });
 });
 

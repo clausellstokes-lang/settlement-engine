@@ -58,6 +58,9 @@ export const RITE_LINES = Object.freeze(/** @type {Array<[RegExp, string]>} */ (
   // the houses for the dead as the church's twins word them (`display/institutionDescChurchTwins.js`), which are read before this
   [/\bEach congregation keeps its own burial ground, and one that has filled its ground buries beyond\b/g, 'Each congregation keeps its own burning ground, and one that has outgrown its ground burns beyond'],
   [/\bThe keeper of the grounds holds the register of who lies where\b/g, 'The keeper of the grounds holds the register of who was burned and when'],
+  // the same houses in the catalogue's own words, where a place has another size than the line was written for
+  [/\bThe sexton holds the register of who lies where\b/g, 'The keeper of the ground holds the register of who was burned and when'],
+  [/\band burial out beyond the houses where a ground has filled\. The sexton's register of who lies where\b/g, 'and pyres out beyond the houses where a ground has filled. The keeper\'s register of who was burned and when'],
   [/\band burial out beyond the houses where a ground has filled\. The grounds keeper's register of who lies where\b/g, 'and pyres out beyond the houses where a ground has filled. The grounds keeper\'s register of who was burned and when'],
   [/\bEach congregation buries its own, and the keeper of the grounds keeps the roll of who lies where\./g, 'Each congregation burns its own, and the keeper of the grounds keeps the roll of the dead.'],
   [/\bEach congregation buries its own, and the keeper of the grounds keeps\b/g, 'Each congregation burns its own, and the keeper of the grounds keeps'],

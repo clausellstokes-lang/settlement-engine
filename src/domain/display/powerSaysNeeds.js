@@ -9,12 +9,18 @@
  * A CRAFT IS NAMED WHERE IT IS WORKED: what the artisans say, or is said of them, of boots, pots, carving, a hammer or a chair asks a house of
  * that craft. THE GRAVES BEHIND THE ENEMY ask a burying ground outside, as the crisis's own page has it (`data/crisisServices.js`).
  *
+ * A FORCE THAT IS PAID AND GOES ROUND (`speaksOfKeptForce`) asks one of the roster: where no garrison, watch, militia or hired company stands,
+ * those who speak for the defence are the ones who would take up arms, so nobody tells of their rounds, their nights, their pay, their posts,
+ * their searches or whom they catch. The words are read here too; `KEPT_FORCE_TOO` names the lines that tell of it in other words, and
+ * `NO_KEPT_FORCE` those where the night, the pay or the round is somebody else's. A record that lists no house refuses none.
+ *
  * STREETS are a larger place's: a line that names them asks the size, as the cells for the small and the large do. Read and found in no
  * line (2026-12-25): a hall, a gate, a town wall, a market square, a watch house, a guild. Pure.
  * @enforced-by tests/domain/display/powerSaysNeeds.test.js
  */
 import { faithReadingOf } from '../dossier/faithReading.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { defenceOf } from '../facts/defence.js';
 
 const THEIR_HOUSE = /\b(?:doors?|doorways?|doorsteps?|steps?|roofs?|bells?|altars?|floors?)\b/i;
 
@@ -88,6 +94,119 @@ const OF_STRANGERS = new Set(STRANGERS);
 /** Whether a line says the two hardly know each other. @param {string} line @returns {boolean} */
 export const saysTheyAreStrangers = (line) => OF_STRANGERS.has(line);
 
+/** The words of a force that is kept: its rounds and its nights, its pay, its posts, whom it stops, searches, chases and catches, how it marches. */
+const KEPT_FORCE = /\b(?:nights?|goodnight|tonight|dark|pays?|paid|unpaid|paying|wages|dues|rounds?|patrol\w*|guard\w*|posts?|duty|search\w*|catch|caught|chas\w+|arrest\w*|march\w*|drill\w*|salut\w+|in step|move (?:them )?along|(?:out|up) before (?:light|dawn))\b/i;
+/** Lines that tell of such a force in other words. */
+export const KEPT_FORCE_TOO = Object.freeze([
+  "We're counted in and counted out again, like sheep.",
+  "When it's raining they go through our carts twice.",
+  "They tell us the road's clear. We ask the drivers as well.",
+  "There's always a fire lit for when they get back. It's us that sends them out.",
+  "They mostly stand where it's dry.",
+  'They run things, and one of them still sits up by our door so we can sleep.',
+  "Mothers ask us to talk their sons out of joining them. We don't often manage it.",
+  "They stop the cart when we hold a hand up. We've wondered what we'd do if they didn't.",
+  "They'd sell a spear to anyone, so we've made it a rule that every sack gets looked under.",
+  "They've had a quiet word with the people in charge about what we cost.",
+  'A look in the cart and off they go.',
+  "They hang a bell on the cart so we'll know it's them. We know it's them.",
+  "They have the say, and we're in the accounts somewhere under rope.",
+  "They'll explain it all to you, even when you've been walking all day.",
+  "They're always so pleased when the rain brings us in.",
+  "Nothing starts until they've come, so we stand about in the rain and wait.",
+  "You could stand at their door all winter and they'd hang a coat on you.",
+  "Tell them the road's closed and they'll tell you who they are. It's still closed.",
+  "They run the {place} from behind a book. One of us stands at the door and says they're busy.",
+  "Whatever we take off them, they won't say what it is, and we don't like to open it.",
+  "If one of them's worth all of us, one of them can stand out in the rain.",
+  'What they send for looks odd when it comes, but we let it through.',
+  'They send us out, and they say where not to look.',
+  "When we come by they're all sweeping. We've only ever seen the one broom.",
+  'Bring one of them in, and half the road swears he was home in bed.',
+  "People we're meant to keep an eye on shouldn't be the ones holding a door open for us.",
+  'When something goes missing, folk ask them about it first and us afterwards.',
+  "Whenever we turn up they've all just gone out.",
+  "There's an old man on their step all day. He starts singing when we turn the corner.",
+  "They've no idea what we're talking about, they say, and one of them's wearing our gloves.",
+  "They walk slower when we're behind them.",
+  "There's always a light in there till we knock.",
+  'Some of the neighbours thank us for being out in the wet. Not all at once.',
+  'The door they gave us to stand at is a back door.',
+  "Doors open when we knock, and shut the moment we've gone.",
+  "Everyone's got something worth taking now, so we don't get much sleep.",
+  "It's quiet while one of us is standing there. We can't stand there for ever.",
+  'Everyone asks us how many more are coming. We only walk the road.',
+  "They've turned over our beds so often the dog doesn't get up.",
+  "We can't stand about in the road like other people without being asked what we're waiting for.",
+  "They have us turn out our pockets, then look hurt when there's nothing in them.",
+  'One of them follows us about all day. When it rains we wait for him.',
+  'What do they think we keep under the floor?',
+  'They know our faces and we know their hours, so nobody has to run.',
+  'They run after us. It keeps them warm.',
+  'When one of them has to stop us he says sorry first.',
+  "They move our bench so they can see down the road. They've been spoken to about it.",
+  "You can't stand in a field picking things without one of them coming over to see.",
+  'Why do people feel safer when they go past, and call the children in when we do?',
+  "They ask if all's well, and they're back on the road before we've thought about it.",
+  'They always go past our house in twos.',
+  "Who's going to tell them not to shout at first light? We've only just gone to bed.",
+  'They stop us on our own road and ask our name. They know our name.',
+  "Somebody's forgotten they're out there. We see them from the window, stamping their feet.",
+  "They've asked for more blankets than they've got beds.",
+  "They've been told to hand their lists in to us, so they hand them in wet.",
+  'One of them always draws a duck when he signs for his bread.',
+  "Their reports are all blots, and we've never sent one back, because somebody's really tried.",
+]);
+/** Lines where the night, the pay or the round is somebody else's, or nobody's work. */
+export const NO_KEPT_FORCE = Object.freeze([
+  "We send their orders round with somebody's mother. They're always polite to her.",
+  "They send somebody's nephew round to ask, when they could just give us orders.",
+  'If they wanted the {place} they could have it by supper. They come round and chop our wood.',
+  'Like anybody else they wait their turn and pay, and they run the {place}.',
+  "There's always something they've lost and want us to pay for. How do you lose a ladder?",
+  'They could walk off without paying and they never have.',
+  "When something we've sold them breaks, they all come round together to show us.",
+  "They warn us what's running short before it runs out, and we're not hard on them over dues.",
+  'They bring the dues, we count them, they go home.',
+  "Boots first, then orders. They've got it the right way round.",
+  'In a bad winter we forget their dues and they forget our bill.',
+  "They do our mending first, and when the bill's from them it gets paid.",
+  "If their work blocks the road, it's us who have to go the long way round.",
+  'Sometimes they pay us to come along while they ask for their money.',
+  'If we want it done without grumbling, they go round and ask for us.',
+  "When they ask us to be gentle with someone, we are. They've sat all night with our dying.",
+  "They'll sit up all night with a drunk we'd have left where he was.",
+  "They want the road cleared for them, and we've told them to go round.",
+  'We were brought up to get out of their way, and now they go round us.',
+  "They tell us what's round the bend before they send us there.",
+  "They're not to light anything after dark without asking. They think that's funny.",
+  "When there's a smell we go round and open their windows for them.",
+  'People leave a gap round them, so one of us walks in it.',
+  "Are they dangerous? They've always paid for what they broke.",
+  'Nobody ever saw a thing. Then one of them says good night to you by name.',
+  'We walk round them when they start talking about some old agreement.',
+  'When they send a paper round, we send somebody big round with it.',
+  'When the dogs start barking at night, the neighbours look over at our door.',
+  "When we say how it's going to be, all the neighbours come round to talk about it.",
+  "Visitors step round us to get to whoever matters, and we're the ones in charge.",
+  'When we shout in the night, doors open.',
+  "Somebody's grandmother told us off for not saluting them properly.",
+  "They go about on their own at night, and they've never needed us along.",
+  "We're sent round to see it's been done for them, and it was done yesterday.",
+  "If they wanted a crowd they'd have to send us round to fetch one.",
+  'Folk salute them with their mouths full.',
+  "Everybody's giving orders at once, and not one of them can say who's paying.",
+  'They march well. We hate that they march well.',
+  'They come to teach our boys the sword, and they go round by the kitchen.',
+  'The most exciting thing all night was an owl.',
+  'We put a notice up and wait round the corner to see if any of them stop.',
+  'Nobody asks them what they think. When we do, they look round first.',
+]);
+const KEPT_TOO = new Set(KEPT_FORCE_TOO);
+const NOT_KEPT = new Set(NO_KEPT_FORCE);
+/** Whether a line tells of a force that is kept and paid. @param {string} speaker @param {string | null} of the one spoken of in `pairs` @param {string} line as it is written @returns {boolean} */
+export const speaksOfKeptForce = (speaker, of, line) => (speaker === 'military' || of === 'military') && (KEPT_TOO.has(line) || (KEPT_FORCE.test(line) && !NOT_KEPT.has(line)));
+
 /** Whether a line names streets. @param {string} line @returns {boolean} */
 export const namesStreets = (line) => /\bstreets?\b/i.test(line);
 
@@ -101,7 +220,10 @@ export function mayBeSaidIn(settlement, small) {
   const has = (/** @type {RegExp} */ re) => houses.some((name) => re.test(name));
   // a record that lists no house at all refuses no craft: there is nothing to read
   const lacking = houses.length ? CRAFTS.filter((craft) => !has(craft.house)) : [];
+  const force = defenceOf(/** @type {Parameters<typeof defenceOf>[0]} */ (settlement));
+  const kept = !houses.length || force.garrison || force.watch || force.militia || force.mercenary;
   const gravesOutside = has(GROUND_OUTSIDE) || !has(GROUND);
   return (speaker, of, line) => (stands || !namesTheirHouse(speaker, of, line)) && !(small && namesStreets(line)) && (gravesOutside || line !== GRAVES_OUTSIDE)
+    && (kept || !speaksOfKeptForce(speaker, of, line))
     && !((speaker === 'artisans' || of === 'artisans') && !NOBODYS.has(line) && lacking.some((craft) => craft.says.test(line)));
 }

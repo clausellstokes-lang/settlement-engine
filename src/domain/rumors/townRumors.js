@@ -51,6 +51,7 @@ import { FAVOUR_OF, STRESS_FAMILY, TIE_GROUP } from '../voices/personGrounds.js'
 import { rootsOf } from '../voices/roots.js';
 import { bondsOf } from '../voices/bonds.js';
 import { isUneasyTie, smallTaleHeld } from './heldByTheCard.js';
+import { coldBetween } from './powersAtOdds.js';
 import { cardHouseOf } from '../people/cardPowers.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { seedDrawOf } from '../display/seedDraw.js';
@@ -157,10 +158,6 @@ const cardSaysOwes = (s, n) => {
 };
 /** @param {Record<string, unknown>} s @returns {Record<string, unknown>[]} the bonds and the bad blood between the town's powers */
 const powerTiesOf = (s) => recordsOf(rec(s.powerStructure)?.factionRelationships);
-/** @param {Record<string, unknown>} s @param {string} p @param {string} q @returns {boolean} the record holds bad blood between two powers: their tie, or a conflict its pages list */
-const coldBetween = (s, p, q) => powerTiesOf(s)
-  .some((r) => Array.isArray(r.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.map(str).includes(p) && r.pair.map(str).includes(q))
-  || recordsOf(s.conflicts).some((c) => Array.isArray(c.parties) && c.parties.map(str).includes(p) && c.parties.map(str).includes(q));
 /** @param {Record<string, unknown>} s @returns {string[]} the town's powers, by name, in the record's order */
 const rosterOf = (s) => [...new Set(recordsOf(rec(s.powerStructure)?.factions).map((f) => str(f.faction)).filter(Boolean))];
 /**
@@ -320,9 +317,10 @@ export function deadWrongDrawOf(s) {
 
 /**
  * Every matter the record holds, by source, each with what a true, a half right rumor of it would say.
- * @param {RumorFacts} facts @returns {Record<string, Array<{ key: string, true: RumorMatter, half: RumorMatter | null }>>}
+ * @param {RumorFacts} facts @param {boolean} [beside] whether what another page says is asked (false: the deal as it stood before it was, `dealtOf`)
+ * @returns {Record<string, Array<{ key: string, true: RumorMatter, half: RumorMatter | null }>>}
  */
-function mattersOf(facts) {
+function mattersOf(facts, beside = true) {
   const { s, people, first } = facts;
   /** @type {Record<string, Array<{ key: string, true: RumorMatter, half: RumorMatter | null }>>} */
   const out = Object.fromEntries(RUMOR_SOURCES.map((src) => [src, []]));
@@ -335,6 +333,8 @@ function mattersOf(facts) {
   };
   /** two people the record has at odds: a tale of bad blood between them is no wrong one, so the draw passes on to the next */
   const atOdds = (/** @type {string} */ x, /** @type {string} */ y) => recordsOf(s.relationships).some((t) => TIE_GROUP[str(t.type)] === 'rival' && [str(t.from), str(t.to)].includes(x) && [str(t.from), str(t.to)].includes(y));
+  /** whether somebody owes a debt, by a tie or by their own card */
+  const owes = (/** @type {string} */ id) => recordsOf(s.relationships).some((t) => str(t.type) === 'debtor_creditor' && str(t.from) === id) || cardSaysOwes(s, people.get(id));
   for (const [id, n] of people) {
     if (!n.secret) continue;
     const w = wrongPerson(`secret::${id}`, [id]);
@@ -372,13 +372,14 @@ function mattersOf(facts) {
     const a = str(t.from); const b = str(t.to);
     if (!people.has(a) || !people.has(b)) continue;
     if (TIE_GROUP[str(t.type)] === 'rival') {
-      const w = wrongPerson(`tie::${str(t.id)}`, [a, b], (id) => !atOdds(a, id));
+      const w = wrongPerson(`tie::${str(t.id)}`, [a, b], (id) => !beside || !atOdds(a, id));
       out['cold-tie'].push({ key: `tie::${str(t.id)}`, true: { matter: 'cold-tie', person: a, other: b, tie: str(t.id), card: { kind: 'person', id: a } },
         half: w ? { matter: 'cold-tie', person: a, other: b, wrong: w, wrongIs: 'person', tie: str(t.id), card: { kind: 'person', id: a } } : null });
     }
     if (str(t.type) === 'debtor_creditor') {
-      out.debt.push({ key: `debt::${str(t.id)}`, true: { matter: 'debt', person: a, other: b, tie: str(t.id), card: { kind: 'person', id: a } },
-        half: { matter: 'debt', person: b, other: a, wrongIs: 'side', tie: str(t.id), card: { kind: 'person', id: a } } });
+      // one who is owed and owes somebody too is no wrong side: the tale of their debt is true of another, so it is not told half right
+      /** @type {RumorMatter} */ const half = { matter: 'debt', person: b, other: a, wrongIs: 'side', tie: str(t.id), card: { kind: 'person', id: a } };
+      out.debt.push({ key: `debt::${str(t.id)}`, true: { matter: 'debt', person: a, other: b, tie: str(t.id), card: { kind: 'person', id: a } }, half: beside && owes(b) ? null : half });
     }
   }
   const rels = powerTiesOf(s).map((r) => ({ type: r.type, pair: listOf(r.pair) }))
@@ -388,9 +389,9 @@ function mattersOf(facts) {
     const close = rels.filter((x) => FAVOUR_OF[str(x.type)] === 'close' && x.pair.includes(p)).map((x) => str(x.pair.find((y) => y !== p)));
     // a friend of the first with whom the pages list a quarrel all the same is no wrong power: the draw passes on to the next
     const at = Math.floor(rumorDrawOf(facts, `rumors.power::${first(p)}::${first(q)}`) * close.length);
-    const w = [...close.slice(at), ...close.slice(0, at)].find((x) => !coldBetween(s, p, x)) ?? null;
-    out['cold-power'].push({ key: `power::${first(p)}::${first(q)}`, true: { matter: 'cold-power', power: p, otherPower: q, card: { kind: 'power', id: p } },
-      half: w ? { matter: 'cold-power', power: p, otherPower: w, rightPower: q, wrongIs: 'power', card: { kind: 'power', id: p } } : null });
+    /** @param {string} w @returns {RumorMatter} */ const tale = (w) => ({ matter: 'cold-power', power: p, otherPower: w, rightPower: q, wrongIs: 'power', card: { kind: 'power', id: p } });
+    const w = [...close.slice(at), ...close.slice(0, at)].find((x) => !beside || !coldBetween(s, p, x));
+    out['cold-power'].push({ key: `power::${first(p)}::${first(q)}`, true: { matter: 'cold-power', power: p, otherPower: q, card: { kind: 'power', id: p } }, half: w ? tale(w) : null });
   }
   for (const label of listOf(rec(s.economicState)?.factionWants)) {
     const want = str(label);
@@ -446,27 +447,57 @@ function tagOf(facts, kind, body) {
   return mark === null ? '' : `.${Math.floor(mark * 4294967296).toString(16).padStart(8, '0')}`;
 }
 
-/** The marks of the rumours their maker changed or deleted (`rumourEdits.js` reads the same store; it imports this file). @param {Record<string, unknown>} s @returns {Set<string>} */
-function handledTagsOf(s) {
+/** The ids of the rumours their maker changed or deleted (`rumourEdits.js` reads the same store; it imports this file). @param {Record<string, unknown>} s @returns {Set<string>} */
+function handledIdsOf(s) {
   const stored = rec(rec(rec(s)?.dmNotes)?.rumours);
-  return new Set([...Object.keys(rec(stored?.edits) ?? {}), ...listOf(stored?.removed).map(str)].map((id) => /\.[0-9a-f]{8}$/.exec(id)?.[0] ?? '').filter(Boolean));
+  return new Set([...Object.keys(rec(stored?.edits) ?? {}), ...listOf(stored?.removed).map(str)].filter(Boolean));
 }
 
 /** @param {Record<string, unknown>} s @returns {Rumor[]} */
 function composeRumors(s) {
-  const T = RUMORS_TUNING;
   const facts = rumorFactsOf(s);
+  // A RUMOUR ITS MAKER TOOK IN HAND STAYS THE ONE IT WAS, IN ITS PLACE: what they wrote on it stands on its id, so the places they wrote on are
+  // kept from the deal as it stood before the other pages were asked, and the rest are dealt round them
+  const handled = handledIdsOf(s);
+  const kept = new Map((handled.size ? named(facts, dealtOf(facts, false)) : []).filter(({ r }) => handled.has(r.id)).map(({ d }) => [d.at, d]));
+  return named(facts, dealtOf(facts, true, kept)).map(({ r }) => r);
+}
+
+/** What was dealt, each with its id and its note. @param {RumorFacts} facts @param {Dealt[]} dealt @returns {Array<{ d: Dealt, r: Rumor }>} */
+function named(facts, dealt) {
+  /** @type {Array<{ d: Dealt, r: Rumor }>} */ const out = [];
+  for (const d of dealt) {
+    const { kind, place, body } = d;
+    // A RUMOR'S ID NAMES THE RUMOR ITSELF where the record holds a seed: a mark of lifting that names no rumor the record now
+    // deals names no id of its set, and lifts nothing
+    // (T-15 point 2 (f)); its mark is the door's draw on the rumor's own label (T-18 point 2 (a))
+    const tag = tagOf(facts, kind, body);
+    /** @type {Rumor} */ const r = { id: `rumor.${out.length + 1}${tag}`, kind, place, so: null, ...body };
+    if (kind === 'false' && body.target) r.so = falseNoteOf(facts.s, body.target);
+    if (rumorAdmitted(r, facts)) out.push({ d, r });
+  }
+  return out;
+}
+
+/** @typedef {{ at: number, kind: Rumor['kind'], place: Rumor['place'], body: RumorBody, key: string | null }} Dealt one place of the set: what was dealt to it, and the matter's key ('false' has none) */
+/**
+ * The set's places, each with what is dealt to it. @param {RumorFacts} facts @param {boolean} beside whether what the other pages say is asked before a
+ * tale is called wrong @param {ReadonlyMap<number, Dealt>} [kept] places that hold what they held @returns {Dealt[]}
+ */
+function dealtOf(facts, beside, kept = new Map()) {
+  const { s } = facts;
+  const T = RUMORS_TUNING;
   const count = Object.hasOwn(T.countByTier, facts.tier) ? T.countByTier[/** @type {keyof typeof T.countByTier} */ (facts.tier)] : T.countDefault;
   const cap = Math.max(1, Math.ceil(count * T.sourceShare));
-  const matters = mattersOf(facts);
+  const matters = mattersOf(facts, beside);
   const distrust = deadWrongDrawOf(s);
-  const used = new Set();
+  const used = new Set([...kept.values()].map((d) => d.key).filter(Boolean));
   /** @type {Record<string, number>} */ const bySource = {};
+  for (const d of kept.values()) if (d.key) bySource[d.body.source] = (bySource[d.body.source] || 0) + 1;
   let falseAt = 0;
-  /** @type {Rumor[]} */ const out = [];
+  /** @type {Dealt[]} */ const out = [];
+  let key = '';
   const totalWeight = RUMOR_KINDS.reduce((a, k) => a + T.kindWeights[/** @type {keyof typeof T.kindWeights} */ (k)], 0);
-  const handled = handledTagsOf(s);
-  const inHand = (/** @type {RumorBody} */ body) => { const tag = tagOf(facts, 'false', body); return tag !== '' && handled.has(tag); };
   /** @param {string} kind @param {number} i @returns {RumorBody | null} */
   const fill = (kind, i) => {
     if (kind === 'false') {
@@ -482,8 +513,8 @@ function composeRumors(s) {
       // a debt is held where a tie makes the one named a debtor, or where their own card says they owe (CARD_SAYS_OWES)
       const holds = (/** @type {string} */ m) => (m === 'debt' && (ties.some((t) => str(t?.type) === 'debtor_creditor' && str(t.from) === target) || cardSaysOwes(s, facts.people.get(target)) || ties.some((t) => str(t.tension).includes(`that ${str(facts.people.get(target)?.name)} is in debt`))))
         // a small tale is held where the person's own card or a hidden tie of theirs bears it out, or their trade has no such fault
-        || smallTaleHeld(s, facts.people.get(target), m)
-        || (m === 'cold-tie' && ties.some((t) => (TIE_GROUP[str(t?.type)] === 'rival' || isUneasyTie(t)) && [str(t.from), str(t.to)].includes(target) && [str(t.from), str(t.to)].includes(other)));
+        || (beside ? smallTaleHeld(s, facts.people.get(target), m) : m === 'sweetheart' && bondsOf(s).get(target)?.present?.kind === 'courting')
+        || (m === 'cold-tie' && ties.some((t) => (TIE_GROUP[str(t?.type)] === 'rival' || (beside && isUneasyTie(t))) && [str(t.from), str(t.to)].includes(target) && [str(t.from), str(t.to)].includes(other)));
       // THE SECOND STEP: the powers and the trouble a dead wrong rumor of the town's powers names, drawn on keys alone; the
       // truth of its one matter is read (has this power a stake in this trouble; is there bad blood between these two), and
       // what the record holds is passed over
@@ -502,7 +533,7 @@ function composeRumors(s) {
         }
         const seconds = keyedPowers('other-power');
         for (const power of keyedPowers('power')) {
-          const otherPower = seconds.find((q) => q !== power && !coldBetween(s, power, q));
+          const otherPower = seconds.find((q) => q !== power && !coldBetween(s, power, q, beside));
           if (otherPower) return { power, otherPower, card: { kind: /** @type {'power'} */ ('power'), id: power } };
         }
         return null;
@@ -515,12 +546,9 @@ function composeRumors(s) {
           falseAt += 1;
           return { source: 'false', matter, wrongIs: null, ...named };
         }
-        if ((!other && TWO_NAMED.includes(matter)) ) continue;
-        /** @type {RumorBody} */ const body = { source: 'false', matter, target, ...(TWO_NAMED.includes(matter) ? { other } : {}), wrongIs: null, card: { kind: 'person', id: target } };
-        // a rumour its maker took in hand stays the one it was: what they wrote on it stands on its id
-        if (holds(matter) && !inHand(body)) continue;
+        if ((!other && TWO_NAMED.includes(matter)) || holds(matter)) continue;
         falseAt += 1;
-        return body;
+        return { source: 'false', matter, target, ...(TWO_NAMED.includes(matter) ? { other } : {}), wrongIs: null, card: { kind: 'person', id: target } };
       }
       return null;
     }
@@ -530,7 +558,7 @@ function composeRumors(s) {
       const m = matters[src].find((x) => !used.has(x.key) && (kind === 'true' || x.half));
       const held = m && (kind === 'true' ? m.true : m.half);
       if (!m || !held) continue;
-      used.add(m.key);
+      used.add(m.key); key = m.key;
       bySource[src] = (bySource[src] || 0) + 1;
       return { source: src, wrongIs: null, ...held };
     }
@@ -546,21 +574,14 @@ function composeRumors(s) {
   const slots = RUMOR_KINDS.flatMap((k) => Array.from({ length: /** @type {number} */ (quota.get(k)) }, () => k))
     .map((k, i) => ({ k, u: rumorDrawOf(facts, `rumors.order::${i}`) })).sort((a, b) => a.u - b.u).map((x) => x.k);
   for (let i = 0; i < slots.length; i += 1) {
+    const stays = kept.get(i);
+    if (stays) { out.push(stays); if (stays.kind === 'false') falseAt += 1; continue; }
     let kind = slots[i];
     let body = null;
-    for (const k of [kind, ...RUMOR_KINDS.filter((x) => x !== kind)]) { body = fill(k, i); if (body) { kind = k; break; } }
+    for (const k of [kind, ...RUMOR_KINDS.filter((x) => x !== kind)]) { key = ''; body = fill(k, i); if (body) { kind = k; break; } }
     if (!body) continue;
     const place = facts.places.length ? facts.places[Math.floor(rumorDrawOf(facts, `rumors.place::${i}`) * facts.places.length)] : null;
-    const target = body.target;
-    // A RUMOR'S ID NAMES THE RUMOR ITSELF where the record holds a seed: a mark of lifting that names no rumor the record now
-    // deals names no id of its set, and lifts nothing
-    // (T-15 point 2 (f)); its mark is the door's draw on the rumor's own label (T-18 point 2 (a))
-    const tag = tagOf(facts, kind, body);
-    /** @type {Rumor} */ const r = { id: `rumor.${out.length + 1}${tag}`, kind, place, so: null, ...body };
-    if (kind === 'false' && target) {
-      r.so = falseNoteOf(s, target);
-    }
-    if (rumorAdmitted(r, facts)) out.push(r);
+    out.push({ at: i, kind, place, body, key: key || null });
   }
   return out;
 }

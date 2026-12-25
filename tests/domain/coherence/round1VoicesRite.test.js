@@ -16,6 +16,7 @@ import { INSTITUTION_DESC_VARIANTS } from '../../../src/data/institutionDescVari
 import { institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
 import { HOUSE_NAMES_BY_CULTURE } from '../../../src/data/houseNamesByCulture.js';
 import { bornAs, bornUnder, loadGenerationLawPayloads, SIZES } from '../../helpers/round1Births.js';
+import { changedInTurns } from '../../helpers/round1Changes.js';
 
 /** Of people laid in the ground. What is buried and is no person (a keepsake, a box, a secret), and a killing hidden in the ground, is another matter. */
 const GRAVES = /\b(?:bur(?:y|ied|ies|ying|ials?)|graves?|gravedigger|graveyard|coffins?|who lies where)\b/i;
@@ -36,12 +37,14 @@ const deadHousesOf = (/** @type {any} */ s) => s.institutions.filter((/** @type 
 
 /** @type {any[]} */ let burning = [];
 /** @type {any[]} */ let burying = [];
+/** @type {any[]} */ let changed = [];
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   const small = SIZES.slice(0, 4);
   burning = [...small.flatMap((size) => Array.from({ length: 9 }, (_, i) => bornAs(size, `rite-${size}-${i}`, { culture: 'south_asian' }))),
     ...['plague_onset', 'famine', 'under_siege', 'wartime', 'mass_migration', 'religious_conversion', 'monster_pressure', 'insurgency'].flatMap((crisis) => ['thorp', 'village', 'town'].map((size) => bornUnder(size, `rite-${crisis}-${size}`, crisis, { culture: 'south_asian' })))];
   burying = ['norse', 'greek', 'celtic', 'germanic'].flatMap((culture) => ['hamlet', 'village', 'town'].map((size) => bornAs(size, `rite-${culture}-${size}`, { culture })));
+  changed = changedInTurns(burning.filter((_, i) => i % 2)).map((x) => x.s);
 }, 120000);
 
 describe('a place that burns its dead', () => {
@@ -52,7 +55,8 @@ describe('a place that burns its dead', () => {
     expect(named.flat().filter((name) => !/cremation|burning/i.test(name))).toEqual([]);
   });
   test('no line of its document, no quote and nothing a power says puts anybody in a grave', () => {
-    expect(burning.filter((s) => deadHousesOf(s).length).flatMap((s) => linesOf(s).filter((l) => GRAVES.test(l) && !NO_PERSON.test(l) && !ANOTHERS.test(l.replaceAll('*', ''))).map((l) => `${s._seed}: ${l.slice(0, 240)}`))).toEqual([]);
+    expect(changed.filter((s) => deadHousesOf(s).length).length).toBeGreaterThan(20);
+    expect([...burning, ...changed].filter((s) => deadHousesOf(s).length).flatMap((s) => linesOf(s).filter((l) => GRAVES.test(l) && !NO_PERSON.test(l) && !ANOTHERS.test(l.replaceAll('*', ''))).map((l) => `${s._seed}: ${l.slice(0, 240)}`))).toEqual([]);
   });
 });
 
@@ -64,13 +68,14 @@ describe('every people, every house for the dead, every line written for it', ()
     for (const culture of PEOPLES) for (const [tier, shelves] of Object.entries(institutionalCatalog)) for (const [category, houses] of Object.entries(shelves)) for (const [name, row] of Object.entries(houses)) {
       if (!DEAD_HOUSES.includes(name)) continue;
       const lines = [/** @type {any} */ (row).desc, ...(/** @type {any} */ (INSTITUTION_DESC_VARIANTS)[`${tier}|${category}|${name}`] || [])].map((l) => (typeof l === 'string' ? l : l?.text)).filter(Boolean);
-      for (const desc of lines) for (const audience of /** @type {const} */ (['owner', 'reader'])) {
-        const s = { id: 'x', name: 'Holm', tier, config: { culture }, institutions: [{ name, category, desc }], npcs: [], powerStructure: { factions: [] } };
+      // a house stays when its place grows or shrinks, and its line is said in the new size's words
+      for (const desc of lines) for (const audience of /** @type {const} */ (['owner', 'reader'])) for (const here of SIZES) {
+        const s = { id: 'x', name: 'Holm', tier: here, config: { culture }, institutions: [{ name, category, desc }], npcs: [], powerStructure: { factions: [] } };
         const label = institutionHouseLabelShownIn(s.institutions[0], s); const said = institutionDescShown(s.institutions[0], s, { audience });
         read += 1;
         const burns = /cremation|burning/i.test(label); const buries = /burial|grave|cemetery|charnel/i.test(label);
-        if (burns && !buries && GRAVES.test(said)) wrong.push(`${culture} ${label}: ${said}`);
-        if (buries && !burns && /\b(?:pyres?|cremat\w+|burn(?:s|ed|ing)?)\b/i.test(said)) wrong.push(`${culture} ${label}: ${said}`);
+        if (burns && !buries && GRAVES.test(said)) wrong.push(`${culture} ${here} ${label}: ${said}`);
+        if (buries && !burns && /\b(?:pyres?|cremat\w+|burn(?:s|ed|ing)?)\b/i.test(said)) wrong.push(`${culture} ${here} ${label}: ${said}`);
       }
     }
     expect(read).toBeGreaterThan(200);
