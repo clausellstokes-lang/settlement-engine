@@ -55,6 +55,7 @@ to that page and names no kind.
 An address was made from the printed name, so the words pass moved seventeen: seven turns of "When priorities combine" and ten ties between
 people (every site map in the history was compared; no other name of these two lists changed). Each keeps its old address now: a turn by the
 "address" beside its name in catalogData.js, a tie by the engine's own name for its kind (tiesOfPeople.js). Held by a test, one by one.
+This answers point 9 of the words lane's STATE. Its census wrote the seven new addresses; at the merge it is set to the old ones.
 
 ## For the merge
 - With lane/wide-compendium-2026-12-25 (CatalogTabs.jsx): each place is the same function there.
@@ -71,12 +72,13 @@ people (every site map in the history was compared; no other name of these two l
 - Sentence 19 is true only with lane/conflict-people-2026-12-25.
 
 ## Red, and why
-358 files that read these lists were run here, after the merge of lane/words-pages-2026-12-25 at a550740d4a, and those that failed also at
-that head. No failing case is this lane's alone. What is red here is red there, by the same name: the words lane's own list (its STATE).
-Of the Compendium's own tests one: tests/copy/compendiumWordsBritish.test.js (it quotes two sentences the words pass changed).
-tests/ui/compendiumEntryCensus.test.jsx, red on the words lane, is green here: see "The old addresses".
+358 files that read these lists were run here, and those that failed also at the words lane's head; after the second reading the tests of
+what it moved, and the pages that add and change. No failing case is this lane's alone. What is red on both sides stands by name in RED_BOTH.txt beside this
+file: mostly folders the words lane did not hold (tests/copy, data, generators, lint), so its own lists do not name them. The words lane has
+ended (204a2a7e34) and is merged here. Of the Compendium's own tests none is red: tests/copy/compendiumWordsBritish.test.js, which nobody
+held, is set to the pass's plain words here.
 tests/property/generatorGoldenMaster.test.js is red there as well; its one signing takes in the Gambling district's text without magic.
-tests/property/espionageRiderDormancyFence.test.js is green, its number unmoved. Merged once more at 8d432dad76 (tests alone).
+tests/property/espionageRiderDormancyFence.test.js is green, its number unmoved.
 Two walkers were compared by their lists as well, since they are red on both sides:
 
 THE TWO REGISTERS OF WHAT A LINE PRESUMES. Nothing is banked here: both forbid a builder to add a row, and the words pass alone leaves
