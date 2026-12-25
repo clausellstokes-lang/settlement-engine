@@ -770,7 +770,7 @@ const WORD_CORRECTIONS = Object.freeze([
   { pool: "DS-DEF-5 :: ARCANE: wizard's tower", vid: 2, from: '47c3c3596966d3bb6e6e7cba4715d6afc65f59f6b7ea053ace32f7c688b243f3', to: 'd26f096430fc63d9ec6e8b2d2936f3ecc98c9c49b747267ff86f5a5c1e8b230f', ruling: 'ROUND 1 magic (2026-12-25): one person at one house is one caster' },
   { pool: 'DS-DEF-5 :: ARCANE: practitioners', vid: 1, from: '096c38fcf6472bf6930cfffe0c2ba8bbf1c09a2855254d8522f42282e29ceaaf', to: 'ae704a33a88b6353bf534bcdcca47de75f594f5d4c61fa8898c8058e45107834', ruling: 'ROUND 1 magic (2026-12-25): one person at one house is one caster' },
   { pool: 'DS-DEF-5 :: ARCANE: practitioners', vid: 2, from: '0bf086c2ddcbcd801e0fae72004088d83b5d2b42dbcb67590d384eca2990d137', to: 'e961b05da25fe7905bf3c34f24027873ecc3f576c2687fa8e0ce4d9a79aa16a2', ruling: 'ROUND 1 magic (2026-12-25): one person at one house is one caster' },
-  { pool: 'DS-GEN-17 :: LETTERED', vid: 1, from: '4cc9d5a263929b9d00deaaef34f29e6e04595b6f66e46d2aaccaedb72b3460f7', to: '9605bbe81c496d01364d8957a6a331b2469bbbab7689c2f173f850b40ca86b72', ruling: 'ROUND 1 magic (2026-12-25): one person at one house is one caster' },
+  { pool: 'DS-GEN-17 :: LETTERED', vid: 1, from: '4cc9d5a263929b9d00deaaef34f29e6e04595b6f66e46d2aaccaedb72b3460f7', to: 'a1a3b34c7d5d27ba059ff00b4b58b0d18b248fa1565259a3b5d48f639fe65ee1', ruling: 'ROUND 1 magic (2026-12-25): one person at one house is one caster' },
   { pool: 'DS-ECO-6 :: FLAG: arcaneBlackMarket', vid: 3, from: '5cfef90695b2f0bcbe2f12d40344f0b8bf826c2d1075213de6b99883955a756e', to: '3c1056e6532e1ecc8db41dfdae7b3e82cf95ec5f869db14c096731b3877e1c5e', ruling: 'ROUND 1 magic (2026-12-25): one person at one house is one caster' },
 ]);
 

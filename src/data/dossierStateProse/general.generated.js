@@ -11644,7 +11644,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
       "LETTERED": [
         {
           "angle": "visitor",
-          "text": "Magic is a trained trade at {settlement}, which few towns its size can afford.",
+          "text": "Spellwork is a trained trade at {settlement}, which few towns its size can afford.",
           "slots": [
             "settlement"
           ],

@@ -1,6 +1,6 @@
 # Round 1, magic: STATE
 
-Lane lane/r1-magic-2026-12-25. lane/join-7-2026-12-25 is merged in at 0bde0185. The list is magic.md beside this file.
+Lane lane/r1-magic-2026-12-25. lane/join-7-2026-12-25 is merged in at 4d0642eb. The list is magic.md beside this file.
 
 ## What stands
 
@@ -14,7 +14,7 @@ arrival scene takes the next line of its own table.
 | 1. Who works the magic is counted | cured | One person at one house is one caster. A card's own link to its house decides it (magicReliance.js, practisingPeople); the Defence row, the supply of the Magic page and the count all read it. A wizard's tower is "most of" the defence against magic, and nobody counts "a few practitioners". A crime of magic names several only where several work it (src/domain/crimeOfMagic.js), at the birth and at the print. |
 | 2. Who governs magic | cured | Where mages hold the seat, Control is "Guild" and the law one step freer, never forbidden or restricted. In a thorp or a hamlet where nobody works magic, Control is "None" and the law lets it be, unless the faith there hunts magic as heresy: such a hunt is a rule, and the words stay as they were. Both words are derived, so a saved settlement prints them too (magicProfile.js). |
 | 3. One reading of the magic at hand | cured | Availability, the four uses, the visitor's line, the arrival scene, the faith's view and the clergy's prayer ask the one reader. "Integral" needs a weight: 15% of the food or of the income, or the only healing here; under it the line speaks of the whole place and not of one trade. |
-| 4. Magic that is possible is not magic at hand | cured | A new fact, `caster` (somebody who is no healer works magic here), is asked by the gaming houses and the outfitter. The line of the learned asks for a tower, a school, a guild of mages, a scribe or a library. |
+| 4. Magic that is possible is not magic at hand | cured | A new fact, `caster` (somebody who is no healer works magic here), is asked by the gaming houses and the outfitter. The line of the learned asks for a tower, a school, a guild of mages or a scribe of spells; a library with a lone hedge wizard beside it is none, since the line calls magic a trained trade. |
 | 5. Magic in the trade of a place with none | cured | By the one reader: a use is said only where something on the record serves it, and "Common" in trade or defence only where somebody works magic. |
 
 Refuted members: the dream houses and the mooring towers of airships are houses of magic themselves, so the house is the ground of its own
@@ -45,17 +45,34 @@ Left, with the reason:
 3. "{settlement} relies on the wizard's tower for most of its defence against magic." [DS-DEF-5, ARCANE: wizard's tower 2]
 4. "When {settlement} is threatened, it calls on whoever works magic there." [DS-DEF-5, ARCANE: practitioners 1]
 5. "Whoever works magic at {settlement} counts among its defenders, though nobody is bound to stay." [DS-DEF-5, ARCANE: practitioners 2]
-6. "Magic is a trained trade at {settlement}, which few towns its size can afford." [DS-GEN-17, LETTERED 1]
+6. "Spellwork is a trained trade at {settlement}, which few towns its size can afford." [DS-GEN-17, LETTERED 1]
 7. "Somebody works magic, and it makes 15% or more of the food or of the income, or it is the only healing here." [the Compendium, Reliance on magic, Integral; the figure is read]
-
 8. "After it, nobody could cast spells here without a licence" [History, a lasting effect; historyBesideItself.js]
 9. "Magic runs strong here, but a {size} is too small for an arcane house, and nobody lives by it." [Outlook; outlookShown.js]
 10. "A visitor after arcane goods finds them here more easily than they should: the town's thieves do business with whoever works magic." [DS-ECO-6, arcaneBlackMarket 3]
 
+11. "No sign in {name} offers enchanting by the hour." [an arrival line where nobody works magic; arrivalProse.js, the first half of the line beside it]
+
+## What my lane moves
+
+- Words alone in what is stored: births on the Forge button's road, field by field against the merged start, differ in a house's description,
+  a crime's line, a secret, and one sentence of an arrival scene. The later sentences of a scene stand as they were.
+- Printed words of the Magic page: Control, Legality, the four uses, Reliance ("Integral" is rarer), the faith's view, and Availability
+  ("Limited", no longer "Rare", where only the clergy work magic).
+- One drawing follows the word "Integral": how many war mages a mustered army shows (domain/display/forceComposition.js reads the use of magic
+  in defence). No force, mark or share moves.
+- Recorded settlements and view models that hold these words (generator-golden-master, the prose manifest, the words of the dossier) were red
+  on the merged start and are not recorded again.
+- For the chair's registers: presumedThings holds two new texts of mine (sentences 3 and 5) and five rows of lines that are gone (DS-DEF-5
+  ARCANE: wizard's tower 2 and ARCANE: practitioners 1 and 2; DS-GEN-17 LETTERED 1). Two new words of the fact vocabulary, vetoable by the
+  owner: `caster`, and `magic at hand` with its four steps.
+- The two bundles of supabase/functions/_shared are not built again here, as the lanes before this one left them.
+
+Tests set to the new truth, each with its reason beside it: slipsDefenceLines, wardedWeaponsNeedMagic, compendiumTrueLists, sheet10OutlookLines,
+bar2MagicWords, bar3LabelWords, bar3LabelWords2, bar5MagicReliance, economyStateProseDesk, magicProfile, b07DomainSchemaFixes, forceComposition,
+magicRoleFoodProvision, magicRoleRowsReadTheirHomes; arcaneClassifierCensus names the file a pattern moved to.
+
 ## How to run the proof again
 
-npx vitest run tests/domain/coherence/round1Magic.test.js (under half a minute; most of it is red on 0bde0185).
-
-## Next
-
-The named tests of every file touched against the merged start, types, strict types, lint, the build, the boot smoke.
+npx vitest run tests/domain/coherence/round1Magic.test.js (about half a minute; seventeen of its tests are red on the merged start).
+A test that names a file of this lane and is red here is red on the merged start too: the comparison was made by name, file by file.

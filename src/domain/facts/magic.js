@@ -71,14 +71,19 @@ export function recordNamesAMage(record) {
   const r = record && typeof record === 'object'
     ? /** @type {{ powerStructure?: { factions?: unknown } | null, npcs?: unknown }} */ (record)
     : null;
-  const factions = Array.isArray(r?.powerStructure?.factions) ? r.powerStructure.factions : [];
-  if (factions.some((f) => f?.category === 'magic' && f?.isGoverning === true)) return true;
+  if (magesHoldTheSeat(r)) return true;
   const npcs = Array.isArray(r?.npcs) ? r.npcs : [];
   return npcs.some((n) => {
     const p = /** @type {{ role?: unknown, title?: unknown, status?: unknown } | null} */ (n);
     const status = typeof p?.status === 'string' ? p.status.toLowerCase() : '';
     return (!status || status === 'active') && MAGE_ROLE.test(withoutCrownTitles(`${typeof p?.role === 'string' ? p.role : ''} ${typeof p?.title === 'string' ? p.title : ''}`));
   });
+}
+
+/** Whether a power of mages holds the seat. @param {unknown} record the settlement record @returns {boolean} */
+export function magesHoldTheSeat(record) {
+  const factions = /** @type {{ powerStructure?: { factions?: unknown } | null } | null | undefined} */ (record)?.powerStructure?.factions;
+  return (Array.isArray(factions) ? factions : []).some((f) => f?.category === 'magic' && f?.isGoverning === true);
 }
 
 /**

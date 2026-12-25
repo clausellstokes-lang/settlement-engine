@@ -36,7 +36,8 @@ const HEALING_ONLY = /heal|priest|temple|church|monaster|friary|cathedral|worshi
 export const healsAlone = (house) => HEALING_ONLY.test(String(/** @type {{ name?: unknown } | null} */ (house)?.name ?? house ?? ''));
 
 /** Whether several people work magic together in a house the census has already named: a guild or a quarter of mages, or an academy. @param {string} name @returns {boolean} */
-const holdsMany = (name) => /\b(?:guild|district|academy)\b/i.test(name);
+const holdsMany = (name) => /\bmages\b/i.test(name)
+  || /\bacademy\b/i.test(name);
 /** The houses that do heavy work, carry people or send word by magic. */
 const WORKS_BY_MAGIC = /golem|undead lab|teleport|message network|airship/i;
 /** The houses whose magic is no ward: they carry, trade or labour by it. */
@@ -129,7 +130,7 @@ export function magicAvailabilityOf(record, contributors = []) {
   // Nobody here works magic, so what there is comes from outside. A record without institutions doesn't say who lives there.
   if (magic !== 'pervasive' && liveInstitutions(sourceOf(record)).length > 0 && magicPractitioners(sourceOf(record)).length === 0) {
     if (clergyWorkMagic(record)) {
-      contributors.push({ source: 'institutions', effect: 'clergy_alone', reason: 'Only the clergy here work magic, by prayer.' });
+      contributors.push({ source: 'institutions', effect: 'clergy_alone', reason: 'Nobody here works magic but by prayer.' });
       return 'limited';
     }
     contributors.push({ source: 'institutions', effect: 'nobody_practises', reason: 'Nobody here works magic: it has to be brought in.' });

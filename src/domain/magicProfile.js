@@ -39,6 +39,7 @@ import { nativeSemanticName } from './content/customContentSemanticAuthority.js'
 import { deityTemper } from './worldPulse/deityAxes.js';
 import { hasGoodsAccount } from './fortune/fortuneLaw.js';
 import { heresyStanceOf } from './facts/heresyStance.js';
+import { magesHoldTheSeat } from './facts/magic.js';
 
 const MAGIC_LEVEL_VALUES = Object.freeze({
   // Canonical bands the GENERATOR emits (getMagicLevel: 0=none, <=25 low, <=65 medium, else high).
@@ -123,12 +124,6 @@ function faithGoverns(settlement) {
   return (powers || []).some((power) => power?.category === 'religious' && power.isGoverning === true);
 }
 
-/** @param {MagicSettlement} settlement @returns {boolean} whether a power of mages holds the seat: then the law of magic is theirs */
-function arcaneGoverns(settlement) {
-  const powers = /** @type {{ powerStructure?: { factions?: Array<{ category?: string, isGoverning?: boolean }> } }} */ (settlement).powerStructure?.factions;
-  return (powers || []).some((power) => power?.category === 'magic' && power.isGoverning === true);
-}
-
 /**
  * WHERE NOBODY GOVERNS MAGIC: a thorp or a hamlet in which nobody works it. No law was ever made for it, so it is let be and nobody
  * oversees it. Where the faith hunts magic as heresy somebody does. A record without institutions doesn't say who lives there.
@@ -159,7 +154,7 @@ function deriveLegality(settlement, profiles, contributors) {
   const ungoverned = magicUngoverned(settlement);
   if (ungoverned) {
     legality = 'tolerated';
-    contributors.push({ source: 'institutions', effect: 'ungoverned', reason: 'Nobody works magic in a place this small, so no law was made for it.' });
+    contributors.push({ source: 'institutions', effect: 'ungoverned', reason: 'Nobody works magic in a place this small, so nothing was ever forbidden.' });
   } else if (religious && religious.power >= 40) {
     legality = downBand(LEGALITY_BANDS, legality, 1);
     contributors.push({
@@ -168,7 +163,7 @@ function deriveLegality(settlement, profiles, contributors) {
       reason: `${religious.name} (power ${religious.power}) restricts arcane practice.`,
     });
   }
-  const seated = arcaneGoverns(settlement);
+  const seated = magesHoldTheSeat(settlement); // then the law of magic is theirs
   if (seated || (arcane && arcane.power >= 35)) {
     legality = upBand(LEGALITY_BANDS, legality, 1);
     contributors.push({
@@ -206,7 +201,7 @@ function deriveLegality(settlement, profiles, contributors) {
 function deriveInstitutionalControl(settlement, profiles, contributors) {
   const arcane = profiles.find(p => p.archetype === 'arcane');
   const arcaneInst = practisingInstitutions(settlement);
-  if (arcaneGoverns(settlement) || (arcane && arcane.power >= 30 && arcaneInst.length >= 1)) {
+  if (magesHoldTheSeat(settlement) || (arcane && arcane.power >= 30 && arcaneInst.length >= 1)) {
     contributors.push({
       source: arcane?.id || 'powerStructure',
       effect: 'controls',
