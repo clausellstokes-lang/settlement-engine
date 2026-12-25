@@ -115,7 +115,7 @@ const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defen[cs]e|guard|stru
  */
 export function deriveGuardAssessment(settlement, options = {}) { // S-D-Y1-e: `options.audience`, the page's (a DM's own words by `display/ownWords.js`)
   const value = settlement?.economicState?.safetyProfile?.guardEffectivenessDesc;
-  return typeof value === 'string' && value.trim() ? guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped) : null; // BAR5-SAFETY: below
+  return typeof value === 'string' && value.trim() ? saidOfMany(guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped), settlement) : null; // BAR5-SAFETY: below
 }
 
 /**
@@ -1080,3 +1080,4 @@ function guardLineShippedOf(settlement, stored) {
   const line = GUARD_CARRIERS.map((k) => lens?.[k]?.field).find((f) => typeof f === 'string' && f.trim());
   return typeof line === 'string' && line.trim() !== stored ? line.trim() : null;
 }
+import { saidOfMany } from './oneHouseOrMany.js';

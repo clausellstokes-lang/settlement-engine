@@ -20,7 +20,7 @@
  *
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
-import { churchNameHeld, churchWordsHeld, inWorshipWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; // QUILLS 1: a maker's own words as written
+import { churchNameHeld, churchWordsHeld, inWorshipWords, CHURCH_WORD_CULTURES } from './churchWordCultures.js'; import { HOUSES_BY_CULTURE, PLACE_LINES } from '../../data/placeLines.js'; import { isMakersWords } from './makersWords.js'; // QUILLS 1: a maker's own words as written
 import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -181,8 +181,9 @@ const namesCellOf = (set, key) => (key != null && Object.hasOwn(set, key) ? set[
  */
 export function churchLineShown(line, record) {
   if (typeof line !== 'string' || !line || isMakersWords(record, line)) return line;
-  const placed = phrasesShownIn(PLACE_LINES, line, record, PLACE_POOL);
-  const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, namesKeyOf(record));
+  const key = namesKeyOf(record);
+  const placed = phrasesShownIn([...PLACE_LINES, ...(namesCellOf(HOUSES_BY_CULTURE, key) || [])], line, record, PLACE_POOL);
+  const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, key);
   const named = houseLines ? phrasesShownIn(houseLines, placed, record, HOUSE_LINES_POOL) : placed;
   const rows = !churchWordsHeld(record) ? CHURCH_PHRASES_ELSEWHERE : !churchNameHeld(record) ? CHURCH_HOUSE_PHRASES
     : resolveSettlementCulture(record) == null ? [] : CATHEDRAL_PHRASES;

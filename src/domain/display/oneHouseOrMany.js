@@ -9,6 +9,7 @@
  * @enforced-by tests/domain/display/oneHouseOrMany.test.js
  */
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { isMakersWords } from './makersWords.js';
 
 /** @typedef {ReadonlyArray<readonly [RegExp, string]>} Rows each line's words for one, and for many, the longest first */
 /** @type {Readonly<Record<string, Rows>>} the house's stored name -> its rows */
@@ -39,7 +40,7 @@ const rowsOf = (record) => liveInstitutions(/** @type {Parameters<typeof liveIns
 
 /** A line as this place says it. @template T @param {T} line @param {unknown} record @returns {T} */
 export function saidOfMany(line, record) {
-  if (typeof line !== 'string' || !/hall|hospital/.test(line)) return line;
+  if (typeof line !== 'string' || !/hall|hospital/.test(line) || isMakersWords(record, line)) return line;
   return /** @type {T} */ (/** @type {unknown} */ (rowsOf(record).reduce((out, [re, said]) => out.replace(re, said), /** @type {string} */ (line))));
 }
 

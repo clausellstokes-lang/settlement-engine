@@ -10,7 +10,7 @@ import { retainHooks, retentionKey, editedHookTextKeys } from './hookRetention.j
 import { crisisHooksOf, leverAndLoserOf } from '../crisis/crisisHooks.js';
 import { effectiveCastOf } from '../crisis/crisisCast.js';
 import { firstPowerOf as cardFirstPowerOf, powerOrderOf } from '../people/cardPowers.js';
-import { EVENT_KIND_NAMES, tensionNameOf } from '../display/historyKindNames.js'; import { eventHookBeside, tensionHookBeside } from '../display/historyBesideItself.js';
+import { EVENT_KIND_NAMES, tensionNameOf } from '../display/historyKindNames.js'; import { eventHookBeside } from '../display/historyBesideItself.js';
 import { withStop } from '../display/townText.js'; import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
 
 /** THE NAMES OVER THE FOOD AND TRADE HOOKS (row 507): the stored names are the hooks' keys; two food bands' own names say nothing here. */
@@ -584,7 +584,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   (settlement.history?.currentTensions || []).forEach((tension, index) => {
     // SW-6 CRISIS-SURFACES (B3): a type the table lacks is said in words, never its raw key ("corruption_scandal").
     const label = tensionNameOf(tension.type) || 'Tension';
-    (tension.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'tension', index, line }, plotHookText(hook), (words) => withStop(String(churchLineShown(tensionHookBeside(String(words ?? ''), tension, settlement.history), /** @type {never} */ (settlement)))), {
+    (tension.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'tension', index, line }, plotHookText(hook), (words) => withStop(String(churchLineShown(String(words ?? ''), /** @type {never} */ (settlement)))), {
       source: label,
       // Full description — tension prose runs ~95 chars and the role renders
       // small/muted; a hard slice left mid-word fragments ('…resist investi').

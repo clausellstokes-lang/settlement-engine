@@ -73,7 +73,58 @@ const STORED = Object.freeze([
   'church guidance',
   'Indulgences and dispensations', // servicesGenerator.js
   "The Merchant Guilds and the Religious Authorities want the same households' money: tithes on one side, debts and contracts on the other. Church land exemptions and the church's rules on lending are a standing grievance with the merchants.", // factionDynamics.js
+  // the lines the slips about the place traced on the pages (2026-12-25)
+  'There are clergy here, but the church has little say in how the place is run; organized crime has pushed it aside.', // generators/power/factionStanding.js
+  'Major church institutions hold structural influence.',
+  'Clergy and church institutions exercise meaningful civic influence.',
+  'Has no say over the church or its clergy, and can only ask.', // data/npcStructureVariants.js
+  "There is not enough coin for both the church's roof and the poor box.",
+  "The great cathedral's spire is the tallest thing for miles.", // generators/structuralValidator.js
+  'A cathedral stands over the settlement, larger than anything else in it.',
 ]);
+
+// SET TO THE NEW TRUTH 2026-12-25 (the slips about the place): in every culture the cathedral's own row prints "Great temple" ("Great sanctuary" in the Celtic-inspired), so no line beside it says
+// "cathedral"; and in four of the six the house of worship prints by another word (a basilica, a stave hall, a temple), so no line beside it says "church".
+/** @type {Readonly<Record<string, string>>} */
+const NO_CATHEDRAL = Object.freeze({
+  "The great cathedral's spire is the tallest thing for miles.": "The great temple's spire is the tallest thing for miles.",
+  'A cathedral stands over the settlement, larger than anything else in it.': 'A great temple stands over the settlement, larger than anything else in it.',
+  'The road climbs. A stone cathedral stands on the high ground.': 'The road climbs. The high ground is built up in stone.',
+  'The cathedral bell tower is the first thing visible from this direction.': 'A tower is the first thing visible from this direction.',
+});
+/** @type {Readonly<Record<string, string>>} */
+const NO_CHURCH = Object.freeze({
+  'There are clergy here, but the church has little say in how the place is run; organized crime has pushed it aside.': 'There are clergy here, but they have little say in how the place is run; organized crime has pushed it aside.',
+  'Major church institutions hold structural influence.': 'The great houses of the faith hold structural influence.',
+  'Clergy and church institutions exercise meaningful civic influence.': 'The clergy and the houses of the faith exercise meaningful civic influence.',
+  'Has no say over the church or its clergy, and can only ask.': 'Has no say over the clergy, and can only ask.',
+  "There is not enough coin for both the church's roof and the poor box.": "There is not enough coin for both the temple's roof and the poor box.",
+  'Every parish served. The rites are open to all.': 'Every quarter served. The rites are open to all.',
+  'Funeral rites, said by the parish priest, who comes or is sent for.': 'Funeral rites, said by an officiant, who comes or is sent for.',
+  'Formal church forgiveness, sold by clergy who read their canon loosely.': 'Formal absolution, sold on a loose reading of the sacred law.',
+  'Religious Authorities gains · the church gains while the seat struggles': 'Religious Authorities gains · the faith gains while the seat struggles',
+  'Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical. They govern through the High Temple Council.': 'The faith holds direct temporal power; offerings and land are its own. They govern through the High Temple Council.',
+  'Church holds substantial temporal power; tithes fund civic works and the clergy\'s opinion on appointments carries decisive weight. They are always at odds.': 'The faith holds substantial temporal power; offerings fund civic works and its opinion on appointments carries decisive weight. They are always at odds.',
+  'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective.': 'They denounce the guild in public; the guild gives openly to the poor and makes the denunciations look selective.',
+  'They denounce the criminals from the pulpit; the criminals give openly to the poor and make the denunciations look selective.': 'They denounce the criminals in public; the criminals give openly to the poor and make the denunciations look selective.',
+  'A parishioner confessed something to them three months ago. It is dangerous to know, and they cannot act on it.': 'A worshipper confided something to them three months ago. It is dangerous to know, and they cannot act on it.',
+  'The Merchant Guilds now have more money than the Religious Authorities have sway. Merchants pay for churches, charities and indulgences, and they set the terms.': 'The Merchant Guilds now have more money than the Religious Authorities have sway. Merchants pay for charities and festivals, and they set the terms.',
+  'People\'s trust in the church is cover for fraud: fake relics, forged dispensations, and corrupt clergy who are in it for the money.': 'People\'s faith is cover for fraud: fake relics, forged grants, and sellers of blessings who are in it for the money.',
+  'The church is demanding veto power over council appointments. The council has not yet refused publicly.': 'The faith\'s leaders are demanding veto power over council appointments. The council has not yet refused publicly.',
+  'Clustered around church and green, fields radiating out in open strips': 'Clustered around the green, fields radiating out in open strips',
+  'Church and green above the tideline, a harbour lane leading down to the water': 'A green above the tideline, a harbour lane leading down to the water',
+  'A clearing settlement: church, green, and dwellings ringed by managed woodland': 'A clearing settlement: a green, and dwellings ringed by managed woodland',
+  'church sway': 'faith sway',
+  'church guidance': 'faith guidance',
+  'The Merchant Guilds and the Religious Authorities want the same households\' money: tithes on one side, debts and contracts on the other. Church land exemptions and the church\'s rules on lending are a standing grievance with the merchants.': 'The Merchant Guilds and the Religious Authorities want the same households\' money: offerings on one side, debts and contracts on the other. The faith\'s land exemptions and its rules on lending are a standing grievance with the merchants.',
+});
+const NO_CHURCH_IN = Object.freeze(['latin', 'celtic', 'norse', 'greek']);
+/** The Celtic-inspired say the enclosure and the sanctuary, as their houses do. @type {Readonly<Record<string, string>>} */
+const CELTIC_WORDS = Object.freeze({
+  "There is not enough coin for both the church's roof and the poor box.": "There is not enough coin for both the sacred enclosure's roof and the poor box.",
+  "The great cathedral's spire is the tallest thing for miles.": "The great sanctuary's spire is the tallest thing for miles.",
+  'A cathedral stands over the settlement, larger than anything else in it.': 'A great sanctuary stands over the settlement, larger than anything else in it.',
+});
 
 describe('U1: every traced line prints its plain word in a town of the five, and as stored in the six', () => {
   test('each line holds a church or druid word as stored (the measure is not vacuous)', () => {
@@ -84,8 +135,8 @@ describe('U1: every traced line prints its plain word in a town of the five, and
   });
   // RE-AIMED 2026-12-14 by NAMES ROWS BUILD 6 (COMMON point 16 (a), N-96): in a culture of the six whose "Druid Circle" row is
   // built (N-39 point 3 (e)), that house's own line prints as the five print it, in the ruled word (N-19 point 6 (a)).
-  test.each(SIX)('%s: every line prints as stored, save a built house\'s own line', (culture) => {
-    const built = GROVE_BUILT_IN_SIX.includes(culture) ? { 'Druids gathered in a circle and rooted to the country around them.': 'Grove keepers gathered in a circle and rooted to the country around them.' } : {};
+  test.each(SIX)('%s: every line prints as stored, save a built house\'s own line, the cathedral\'s, and the church\'s where no church stands', (culture) => {
+    /** @type {Record<string, string>} */ const built = { ...NO_CATHEDRAL, ...(NO_CHURCH_IN.includes(culture) ? NO_CHURCH : {}), ...(culture === 'celtic' ? CELTIC_WORDS : {}), ...(GROVE_BUILT_IN_SIX.includes(culture) ? { 'Druids gathered in a circle and rooted to the country around them.': 'Grove keepers gathered in a circle and rooted to the country around them.' } : {}) };
     expect(STORED.map((l) => churchLineShown(l, town(culture)))).toEqual(STORED.map((l) => (Object.hasOwn(built, l) ? built[l] : l)));
   });
   test('a record that names no culture prints as stored; a template keeps its names', () => {

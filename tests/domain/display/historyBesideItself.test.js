@@ -5,7 +5,8 @@
 import { describe, expect, test } from 'vitest';
 import { HISTORICAL_EVENTS_DATA } from '../../../src/data/historyData.js';
 import { HISTORY_DESC_VARIANTS } from '../../../src/data/historyDescVariants.js';
-import { characterBeside, effectBeside, eventHookBeside, eventLineBeside, HOOKS_TOLD_LATER, sidesBeside, tensionHookBeside, trialBeside } from '../../../src/domain/display/historyBesideItself.js';
+import { characterBeside, effectBeside, eventHookBeside, eventLineBeside, HOOKS_TOLD_LATER, trialBeside } from '../../../src/domain/display/historyBesideItself.js';
+import { sidesBeside, tensionHookBeside } from '../../../src/domain/display/tensionOfToday.js';
 import { withHistoryShown } from '../../../src/domain/display/historyShown.js';
 import { collectPlotHooks } from '../../../src/domain/dossier/plotHooks.js';
 import { applyUserEdit } from '../../../src/domain/userEdits.js';

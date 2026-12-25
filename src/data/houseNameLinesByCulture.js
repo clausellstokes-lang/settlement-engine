@@ -17,21 +17,6 @@
 /** A phrase as its writer stores it, and its one line in a town of the culture. @param {RegExp} re @param {string} text */
 const twin = (re, text) => Object.freeze({ re, lines: Object.freeze([Object.freeze({ text })]) });
 
-/**
- * THE HOUSES PEOPLE LIVE IN, IN FOUR CULTURES WHOSE FIRST LINE NAMES WHAT THE PLACE IS BUILT OF (slips 44, 95, 141, 159 and 206 of
- * 2026-12-25: "The whole place is built in masonry" beside "Built of timber on stone footings"). The catalogue's three lines of each size
- * (`institutionalCatalog.js`, `institutionDescVariants.js`), whole, and the line this culture's houses take: its own built form
- * (`cultureProfiles.js :: builtForm`). A size whose lines name nothing the culture denies keeps them.
- */
-const HOUSES = Object.freeze({
-  thorp: /^(?:Wattle-and-daub or timber\. 1-2 rooms per household\.|Wattle-and-daub or timber, one or two rooms to a household\.|Timber or wattle-and-daub houses, each of a room or two\.)$/g,
-  hamlet: /^(?:Timber-frame with thatched roofs\.|Timber-framed houses under thatch\.|Frames of timber, roofed with thatch\.)$/g,
-  village: /^(?:Timber construction with stone foundations\.|Built of timber on stone footings\.|Timber-framed, raised on stone foundations\.)$/g,
-  town: /^(?:Multi-storey timber and stone buildings\.|Buildings of several storeys, in timber and stone\.|Timber and stone, raised to more than one floor\.)$/g,
-  city: /^(?:Multi-storey buildings\. Tenements for poor\.|Buildings of several storeys\. Tenements house the poor\.|Multi-storey construction, with tenements for the poor\.)$/g,
-  metropolis: /^(?:Dense multi-storey blocks, tenement courts, and suburbs spilling past the walls\.|Tall, crowded blocks and tenement courts, with suburbs spreading beyond the walls\.|Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls\.)$/g,
-});
-
 /** @type {Readonly<Record<string, ReadonlyArray<import('../domain/display/churchLinesElsewhere.js').PhraseTwin>>>} */
 export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
   east_asian: Object.freeze([
@@ -525,9 +510,6 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own house of worship'),
   ]),
   latin: Object.freeze([
-    // the houses people live in
-    twin(HOUSES.village, 'Built of brick and stone, with tiled roofs.'),
-    twin(HOUSES.town, 'Houses of brick and stone, of more than one floor.'),
     // Alehouse
     twin(/\bHome-brewed ale sold from someone's back room\b/g, 'Wine kept and sold from someone\'s back room'),
     twin(/\bhome-brewed ale sold from someone's back room\b/g, 'wine kept and sold from someone\'s back room'),
@@ -672,10 +654,6 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bcommission an original operatic work\b/g, 'commission an original work of music'),
   ]),
   slavic: Object.freeze([
-    // the houses people live in
-    twin(HOUSES.town, 'Timber houses of more than one floor, each in its own yard.'),
-    twin(HOUSES.city, 'Timber houses of several storeys, set round yards. The poor rent by the room.'),
-    twin(HOUSES.metropolis, 'Timber houses of several storeys, packed close round their yards, with suburbs all about.'),
     // Coaching inn
     twin(/\bScheduled coach departures\b/g, 'Scheduled carriage departures'),
     twin(/\bscheduled coach departures\b/g, 'scheduled carriage departures'),
@@ -1111,13 +1089,6 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
   ]),
   // CULTURES WIRE 1: the West-African-inspired culture's renamed houses (the faith's, printed "Shrine"), their lines
   west_african: Object.freeze([
-    // the houses people live in
-    twin(HOUSES.thorp, 'Rooms of earth round an open yard.'),
-    twin(HOUSES.hamlet, 'Rooms of earth round an open yard.'),
-    twin(HOUSES.village, 'Compounds of earth, each with its rooms round an open yard.'),
-    twin(HOUSES.town, 'Compounds of earth, each with its rooms round an open yard.'),
-    twin(HOUSES.city, 'Compounds of earth, close together. The poor rent a room in one.'),
-    twin(HOUSES.metropolis, 'Compounds of earth, packed close, with suburbs all about.'),
     // Parish churches (2-5)
     twin(/\bthe congregations' records\b/g, 'the shrines\' records'),
     twin(/\bThe congregations' records\b/g, 'The shrines\' records'),
@@ -1127,13 +1098,6 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
   ]),
   // CULTURES WIRE 1: the East-African-inspired culture's faith's houses, the same lines
   east_african: Object.freeze([
-    // the houses people live in
-    twin(HOUSES.thorp, 'Round houses of wattle under thatch.'),
-    twin(HOUSES.hamlet, 'Round houses of wattle under thatch.'),
-    twin(HOUSES.village, 'Round houses of stone or wattle, close together under thatch.'),
-    twin(HOUSES.town, 'Round houses of stone or wattle, close together under thatch.'),
-    twin(HOUSES.city, 'Round thatched houses, close together. The poor rent a room in one.'),
-    twin(HOUSES.metropolis, 'Round thatched houses, packed close, with suburbs all about.'),
     // Parish churches (2-5)
     twin(/\bthe congregations' records\b/g, 'the shrines\' records'),
     twin(/\bThe congregations' records\b/g, 'The shrines\' records'),

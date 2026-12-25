@@ -44,3 +44,47 @@ export const PLACE_LINES = Object.freeze([
   where(/\bOld round foundations and earth banks still show between the newer halls\b/g, 'Old round foundations and earth banks still show between the newer halls', ['tier: ≥ town'], 'Old earth banks still show between the houses'),
   where(/\bold round foundations and earth banks still show between the newer halls\b/g, 'old round foundations and earth banks still show between the newer halls', ['tier: ≥ town'], 'old earth banks still show between the houses'),
 ]);
+
+/**
+ * THE HOUSES PEOPLE LIVE IN, IN FOUR CULTURES WHOSE FIRST LINE NAMES WHAT THE PLACE IS BUILT OF (slips 44, 95, 141, 159 and 206 of
+ * 2026-12-25: "The whole place is built in masonry" beside "Built of timber on stone footings"). The catalogue's three lines of each size
+ * (`institutionalCatalog.js`, `institutionDescVariants.js`), whole, and the line this culture's houses take: its own built form
+ * (`cultureProfiles.js :: builtForm`). A size whose lines name nothing the culture denies keeps them.
+ */
+const HOUSES = Object.freeze({
+  thorp: /^(?:Wattle-and-daub or timber\. 1-2 rooms per household\.|Wattle-and-daub or timber, one or two rooms to a household\.|Timber or wattle-and-daub houses, each of a room or two\.)$/g,
+  hamlet: /^(?:Timber-frame with thatched roofs\.|Timber-framed houses under thatch\.|Frames of timber, roofed with thatch\.)$/g,
+  village: /^(?:Timber construction with stone foundations\.|Built of timber on stone footings\.|Timber-framed, raised on stone foundations\.)$/g,
+  town: /^(?:Multi-storey timber and stone buildings\.|Buildings of several storeys, in timber and stone\.|Timber and stone, raised to more than one floor\.)$/g,
+  city: /^(?:Multi-storey buildings\. Tenements for poor\.|Buildings of several storeys\. Tenements house the poor\.|Multi-storey construction, with tenements for the poor\.)$/g,
+  metropolis: /^(?:Dense multi-storey blocks, tenement courts, and suburbs spilling past the walls\.|Tall, crowded blocks and tenement courts, with suburbs spreading beyond the walls\.|Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls\.)$/g,
+});
+
+/** Each culture's own, in place of the catalogue's. @type {Readonly<Record<string, ReadonlyArray<import('../domain/display/churchLinesElsewhere.js').PhraseTwin>>>} */
+export const HOUSES_BY_CULTURE = Object.freeze({
+  latin: Object.freeze([
+    said(HOUSES.village, 'Built of brick and stone, with tiled roofs.'),
+    said(HOUSES.town, 'Houses of brick and stone, of more than one floor.'),
+  ]),
+  slavic: Object.freeze([
+    said(HOUSES.town, 'Timber houses of more than one floor, each in its own yard.'),
+    said(HOUSES.city, 'Timber houses of several storeys, set round yards. The poor rent by the room.'),
+    said(HOUSES.metropolis, 'Timber houses of several storeys, packed close round their yards, with suburbs all about.'),
+  ]),
+  west_african: Object.freeze([
+    said(HOUSES.thorp, 'Rooms of earth round an open yard.'),
+    said(HOUSES.hamlet, 'Rooms of earth round an open yard.'),
+    said(HOUSES.village, 'Compounds of earth, each with its rooms round an open yard.'),
+    said(HOUSES.town, 'Compounds of earth, each with its rooms round an open yard.'),
+    said(HOUSES.city, 'Compounds of earth, close together. The poor rent a room in one.'),
+    said(HOUSES.metropolis, 'Compounds of earth, packed close, with suburbs all about.'),
+  ]),
+  east_african: Object.freeze([
+    said(HOUSES.thorp, 'Round houses of wattle under thatch.'),
+    said(HOUSES.hamlet, 'Round houses of wattle under thatch.'),
+    said(HOUSES.village, 'Round houses of stone or wattle, close together under thatch.'),
+    said(HOUSES.town, 'Round houses of stone or wattle, close together under thatch.'),
+    said(HOUSES.city, 'Round thatched houses, close together. The poor rent a room in one.'),
+    said(HOUSES.metropolis, 'Round thatched houses, packed close, with suburbs all about.'),
+  ]),
+});

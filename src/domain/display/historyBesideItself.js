@@ -10,8 +10,6 @@
  *
  * @enforced-by tests/domain/display/historyBesideItself.test.js
  */
-import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
-
 /** @typedef {{ name?: unknown, type?: unknown, templateType?: unknown, yearsAgo?: unknown, lastingEffects?: unknown }} EventRow */
 /** @typedef {{ age?: unknown, historicalEvents?: unknown, founding?: unknown }} HistoryRow */
 
@@ -23,7 +21,7 @@ const eventsOf = (h) => (Array.isArray(h?.historicalEvents) ? h.historicalEvents
 /** A place this many years old has nobody grown who was born there: its people are the first families, not an old population. */
 const FIRST_FAMILIES_YEARS = 40;
 /** Past this an event of one's own lifetime is a story: the hook writer's own line (historyGenerator.js, "last century"). */
-const LAST_CENTURY = 30;
+export const LAST_CENTURY = 30;
 /** Past this nobody lived through it grown (narrativeText.js, the hook writer's fourth telling). */
 const BEYOND_MEMORY = 60;
 /** From here the page says "two generations" (generalStateProse.js :: yearBand). */
@@ -92,45 +90,8 @@ export function characterBeside(line, history) {
   return out.replace(/^People here are careful not to show off their money\./, 'People here think badly of anyone who shows off their money.');
 }
 
-/** @param {unknown} type @returns {any} the event's own row of the table */
-const templateOf = (type) => HISTORICAL_EVENTS_DATA.find((e) => e.type === type);
-
-/** The timeline's event of a tension's own kind, more than a generation old. @param {{ type?: unknown }} tension @param {HistoryRow} history @returns {EventRow | undefined} */
-const oldEventOf = (tension, history) => eventsOf(history).find((e) => e.templateType === tension?.type && years(e.yearsAgo) > LAST_CENTURY);
-
-/** The table's words for a tension that lives on when its event is long over, or null. @param {{ type?: unknown }} tension @param {HistoryRow} history */
-const wordsOfToday = (tension, history) => (oldEventOf(tension, history) ? templateOf(tension.type)?.byMemory?.unanchored ?? null : null);
-
-/**
- * The sides of a tension of today: where its own event is more than a generation old they are today's sides, as its sentence is already
- * told of today (slip 65). A list that is not the table's own (a maker's, a renamed power's) stands.
- * @param {unknown} sides @param {{ type?: unknown }} tension @param {HistoryRow} history @returns {unknown}
- */
-export function sidesBeside(sides, tension, history) {
-  const today = wordsOfToday(tension, history)?.factions;
-  const own = templateOf(tension?.type)?.factions;
-  if (!Array.isArray(sides) || !Array.isArray(today) || !Array.isArray(own)) return sides;
-  return sides.every((s) => own.includes(s)) ? sides.map((s) => today[own.indexOf(s)] ?? s) : sides;
-}
-
-/** @param {unknown} hook @returns {string} */
-const textOfHook = (hook) => String(typeof hook === 'string' ? hook : /** @type {{ text?: unknown } | null} */ (hook)?.text ?? '');
-
-/**
- * A tension's hook: as its sides, today's where its event is long over. Only a line of today that asks for nothing is taken.
- * @param {string} words @param {{ type?: unknown }} tension @param {HistoryRow | null | undefined} history @returns {string}
- */
-export function tensionHookBeside(words, tension, history) {
-  if (!history) return words;
-  const today = wordsOfToday(tension, history)?.plotHooks;
-  const at = Array.isArray(today) ? (templateOf(tension?.type)?.plotHooks || []).findIndex((/** @type {unknown} */ h) => textOfHook(h) === words) : -1;
-  const row = at >= 0 ? today[at] : undefined;
-  if (typeof row === 'string') return row;
-  return hookWithPapers(words, eventsOf(history).filter((e) => e.templateType === tension?.type));
-}
-
 /** Slip 216: the hook's charter lies in an archive, the lasting effect's two charters lie with the court. @param {string} words @param {EventRow[]} events @returns {string} */
-function hookWithPapers(words, events) {
+export function hookWithPapers(words, events) {
   const atCourt = events.some((e) => Array.isArray(e.lastingEffects) && e.lastingEffects.includes('Rival charters over the land are both still lodged with the court'));
   return atCourt ? words.replace(/\b(t)he original charter is held in a private archive whose owner has gone missing/i, (_, t) => `${t === 'T' ? 'A' : 'a'} private archive holds proof of which charter is older, and its owner has gone missing`) : words;
 }

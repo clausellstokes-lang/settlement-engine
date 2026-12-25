@@ -16,10 +16,10 @@ Nearly every cure is at the print step, so no recorded settlement moves by it: w
 6. One house or many (180, 247): `src/domain/display/oneHouseOrMany.js`, `src/domain/summary/foodStoresWords.js`, `defenseDisplay.js`, the corpus.
 
 ## What is next
-The named tests of the touched files against the start commit, the merge of the joined copy, the last reading of the list's settlements.
+The joined copy (148fa09c) is merged in. Next: the named tests of the touched files against the joined copy, the build and the smoke, the last reading of the list's settlements.
 
 ## Red, and why
-Being measured.
+Tests that name the old words are being set to the new ones, each with its reason in the file; the rest of the reds are the joined copy's own.
 
 ## How to run the proof again
 `npx vitest run tests/domain/coherence/slipsPlace.test.js tests/domain/display/historyBesideItself.test.js tests/domain/display/placeLines.test.js tests/domain/traditionTwoWeeks.test.js`
