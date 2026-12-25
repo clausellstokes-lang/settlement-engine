@@ -235,6 +235,8 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
       writeFileSync(process.env.CREATE_SEARCH_HELD_RECORD, `${JSON.stringify(rest, null, 1)}\n`);
       return;
     }
+    // The pin is taken again on 2026-12-25: the text and the headings grow with the paper (THE LAW OF SPACE, siteGrammar.css), so the section
+    // stands a little lower and is a little taller; the names, their order and the keyboard's are as they were.
     const pin = JSON.parse(readFileSync(REST_PIN, 'utf8'));
     expect(rest.section, '(4) the section\'s box').toBe(pin.section);
     // RE-AIMED (RUN 13, 2026-12-23): one machine draws a word's width whole, another to a part of a pixel. A left or a width the pin holds with a part

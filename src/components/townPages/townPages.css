@@ -161,6 +161,8 @@
 
 /* THE SETTLEMENT ITSELF AND ITS RESOURCES (the owner's orders 98, 99 and 126 of 2026-12-24): the number of people on the page's own line, its die beside
    it; the two states of a chosen resource under its name, in the middle of its column */
+/* the settlement's own name, a short answer, is as long as what it holds needs, its die beside it (THE LAW OF SPACE, styles/siteGrammar.css) */
+.tp-page[data-town-page='place'] .tp-namerow > .tp-line-edit:not(.tp-people) { max-width: 28.75rem; }
 .tp-page .tp-namerow > .tp-people { flex: 0 0 9rem; -webkit-appearance: textfield; appearance: textfield; font-variant-numeric: tabular-nums lining-nums; }
 .tp-people::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 .tp-page[data-town-page='resources'] .tp-names { align-items: start; }

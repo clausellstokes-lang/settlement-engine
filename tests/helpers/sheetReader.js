@@ -92,14 +92,21 @@ export function resolveLength(value, W, defs, depth = 0) {
   }
   return sumOf(v, W, defs, depth);
 }
+/** Splits at a character that stands outside every bracket. */
+function apart(e, at) {
+  const out = ['']; let d = 0;
+  for (const ch of e) { if (ch === '(') d++; if (ch === ')') d--; if (ch === at && d === 0) out.push(''); else out[out.length - 1] += ch; }
+  return out.map((x) => x.trim()).filter(Boolean);
+}
 function sumOf(e, W, defs, depth) {
-  const toks = e.trim().replace(/\s+([+-])\s+/g, ' $1 ').split(' ').filter(Boolean);
+  // 2026-12-25: a product may be written with spaces and hold a function (`calc(1.75 * var(--sg-text))`), as the sizes that grow with the paper are
+  const toks = apart(e.trim().replace(/\s*\*\s*/g, '*').replace(/\s+([+-])\s+/g, ' $1 '), ' ');
   let total = 0; let sign = 1;
   for (const t of toks) {
     if (t === '+') { sign = 1; continue; }
     if (t === '-') { sign = -1; continue; }
     let val = 1;
-    for (const p of t.split('*')) { const x = atomOf(p, W, defs, depth); if (x == null) return null; val *= x; }
+    for (const p of apart(t, '*')) { const x = atomOf(p, W, defs, depth); if (x == null) return null; val *= x; }
     total += sign * val;
   }
   return total;

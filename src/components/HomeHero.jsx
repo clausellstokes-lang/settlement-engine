@@ -110,7 +110,7 @@ function GaugeStation({ value, label, active, onClick, onHover, alone = false })
         // A visitor's one size stands alone, as wide as its words, so its blot never spans the row (unit (36)(g)).
         flex: alone ? '0 0 auto' : (mobile ? '0 0 calc((100% - 2 * 8px) / 3)' : '1 1 0'), minWidth: mobile && !alone ? 0 : 'max-content',
         boxSizing: 'border-box', minHeight: 44,
-        padding: `${SP.xs}px ${mobile ? SP.xs / 2 : SP.sm}px`,
+        padding: `${SP.xs}px ${mobile ? SP.xs / 2 : SP.sm}px`, // a phone's third of the row is as wide as the longest figure at 320
         // `backgroundColor` in both states, never `background`: a size that is left would keep the browser's own grey box
         backgroundColor: 'transparent', border: '1px solid transparent',
         cursor: 'pointer',
@@ -135,8 +135,8 @@ function GaugeStation({ value, label, active, onClick, onHover, alone = false })
       <div style={{
         // The station's population band ("20–100") is the figure the reader compares
         // the sizes BY. Chrome, not prose: it is a figure under a label.
-        fontSize: `clamp(12px, 3.7vw, ${FS['14']}px)`, color: 'inherit', marginTop: 1,
-        fontVariantNumeric: 'oldstyle-nums', letterSpacing: '0.01em', whiteSpace: 'nowrap',
+        fontSize: FS['14'], color: 'inherit', marginTop: 1,
+        fontVariantNumeric: 'oldstyle-nums', letterSpacing: mobile ? 0 : '0.01em', whiteSpace: 'nowrap',
       }}>
         {popFigure(value)}
       </div>

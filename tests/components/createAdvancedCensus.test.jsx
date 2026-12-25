@@ -115,9 +115,14 @@ describe('Create, Advanced at a desk: the census of the form (50/51 as drawn; 38
       const isHelpRow = (r) => r.kind === 'button' && r.text === '?' && /^Help: /.test(r.name);
       expect(EXPECTED[tier].folded.filter(isHelpRow).length).toBe(6);
       expect(EXPECTED[tier].opened.filter(isHelpRow).length).toBe(6);
-      expect(census(container, { advanced: true })).toEqual(held(EXPECTED[tier].folded.filter((r) => !isHelpRow(r))));
+      // Set to the new truth (8305b15db3, 2026-12-24: the Library's "New campaign" is hidden): a member with no campaign has nothing to choose, so
+      // the one select, "Campaign", is not drawn; a member's stored census holds it once, a free account's never.
+      const isNoCampaign = (r) => r.kind === 'select' && /^CampaignNone/.test(r.name);
+      for (const how of ['folded', 'opened']) expect(EXPECTED[tier][how].filter(isNoCampaign).length).toBe(tier === 'premium' ? 1 : 0);
+      const drawn = (r) => !isHelpRow(r) && !isNoCampaign(r);
+      expect(census(container, { advanced: true })).toEqual(held(EXPECTED[tier].folded.filter(drawn)));
       openSections(container, (b) => !notAChoice(b));
-      expect(census(container, { advanced: true })).toEqual(withRenamedGrounds(withRenamedHeads(held(EXPECTED[tier].opened.filter((r) => !isHelpRow(r))))));
+      expect(census(container, { advanced: true })).toEqual(withRenamedGrounds(withRenamedHeads(held(EXPECTED[tier].opened.filter(drawn)))));
     });
   }
 });

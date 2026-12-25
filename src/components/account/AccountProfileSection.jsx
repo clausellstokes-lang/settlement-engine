@@ -96,7 +96,7 @@ export default function AccountProfileSection({
                   onChange={e => setNameInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && handleSaveName()}
                   style={{
-                    ...LINE_FIELD, ...SHORT_FIELD, flex: '1 1 12rem', width: 0, minWidth: 0,
+                    ...LINE_FIELD, ...SHORT_FIELD, flex: '1 1 7rem', width: 0, minWidth: 0,
                     fontSize: FS.lg, fontFamily: serif_, fontWeight: 600,
                   }}
                   // eslint-disable-next-line jsx-a11y/no-autofocus -- focus the inline name editor when it opens
