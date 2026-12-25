@@ -14,7 +14,7 @@
 import { choiceShown } from './outlookShown.js';
 import { organizedShown } from './defenceWordsShown.js';
 import { buildThreatAssessment, disasterReadinessScore, healerSubject, moneyShortShown, sickHouseWord } from './threatAssessment.js';
-import { HELD_STORES_WORDS, defenseFactsOf, foodEnduranceOf } from '../defense/defenseFacts.js';
+import { HELD_GRAIN_WORDS, defenseFactsOf, foodEnduranceOf } from '../defense/defenseFacts.js';
 import { scoreBand, scoreColor, SCORE_BAND_CUTS } from './defenseScoreBands.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { magicWorksAt } from '../worldPulse/magicWorksAt.js';
@@ -115,7 +115,7 @@ const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defen[cs]e|guard|stru
  */
 export function deriveGuardAssessment(settlement, options = {}) { // S-D-Y1-e: `options.audience`, the page's (a DM's own words by `display/ownWords.js`)
   const value = settlement?.economicState?.safetyProfile?.guardEffectivenessDesc;
-  return typeof value === 'string' && value.trim() ? saidOfMany(guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped), settlement) : null; // BAR5-SAFETY: below
+  return typeof value === 'string' && value.trim() ? guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped) : null; // BAR5-SAFETY: below
 }
 
 /**
@@ -648,7 +648,7 @@ export function foodEnduranceLine(settlement) {
   // The rung-2 window (F13 FAMINE-STORES): where an active famine holds the granary shut
   // (`storesHeld`), the line says so in the stores words' one home and never says the held
   // granary simply carries the place.
-  const held = end.storesHeld ? `, but ${HELD_STORES_WORDS} it` : '';
+  const held = end.storesHeld ? `, but ${HELD_GRAIN_WORDS}` : '';
   if (end.fullRationMonths === null) {
     before = `${lead}, but what the ${noun} still grows ${would ? 'would feed' : 'feeds'} it at full rations; `;
     door = end.hasGranary ? 'the stored grain' : 'its household stores'; // one granary in a town, several in a city (slip 180)
@@ -1007,7 +1007,7 @@ import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words, the l
  * @param {string} text @param {unknown} settlement @param {'owner' | 'reader' | undefined} [audience] S-D-Y1-e: the page's @param {boolean} [shipped] a reader's copy: the save's finished sentence, where it carries one @returns {string}
  */
 function guardLineAsPrinted(text, settlement, audience, shipped = false) {
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : organizedShown(guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience))); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : saidOfMany(organizedShown(guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience)), settlement)); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
 }
 
 // ── BAR6-CRIME (BRIEF-BAR6 (a) (c) (d); vetoable by the owner) ── at the END: no line above moves.

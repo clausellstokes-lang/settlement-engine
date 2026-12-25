@@ -6,6 +6,7 @@ import { describe, expect, test } from 'vitest';
 import { HISTORICAL_EVENTS_DATA } from '../../../src/data/historyData.js';
 import { HISTORY_DESC_VARIANTS } from '../../../src/data/historyDescVariants.js';
 import { characterBeside, effectBeside, eventHookBeside, eventLineBeside, HOOKS_TOLD_LATER, trialBeside } from '../../../src/domain/display/historyBesideItself.js';
+import { LINES_SAID_ANEW } from '../../../src/domain/display/linesSaidAnew.js';
 import { sidesBeside, tensionHookBeside } from '../../../src/domain/display/tensionOfToday.js';
 import { withHistoryShown } from '../../../src/domain/display/historyShown.js';
 import { collectPlotHooks } from '../../../src/domain/dossier/plotHooks.js';
@@ -59,8 +60,10 @@ describe('an effect, the sides and the character beside the years', () => {
 
 describe('a hook of a past event', () => {
   const lines = HISTORICAL_EVENTS_DATA.flatMap((e) => /** @type {any[]} */ (e.plotHooks || []).map((h) => (typeof h === 'string' ? h : h.text)));
-  test('every row of the table finds a line of the pool', () => {
-    for (const [, re] of HOOKS_TOLD_LATER) expect(lines.some((l) => re.test(l)), String(re)).toBe(true);
+  test('every row of the table finds a line of the pool, or the older words of one that saved settlements hold', () => {
+    const held = [...lines, ...LINES_SAID_ANEW.map(([was]) => was)]; // 2026-12-25: the power lane reworded the ailing ruler's hook; its older words are kept in that table
+    for (const [, re] of HOOKS_TOLD_LATER) expect(held.some((l) => re.test(l)), String(re)).toBe(true);
+    expect(eventHookBeside('Someone who hopes to lead next wants an errand done quietly before people choose', { yearsAgo: 51 })).toBe('Someone who hoped to lead wanted an errand done quietly, and it was never finished');
   });
   test('told in its frame, a forgery of fifty-nine years ago was used and is not about to be', () => {
     expect(eventHookBeside('What survives from that time says: a forged document is about to be introduced as evidence; someone knows it\'s fake', { yearsAgo: 59 }))

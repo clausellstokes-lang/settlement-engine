@@ -1,6 +1,6 @@
 # Slips, defence, order, law and magic: STATE
 
-Lane lane/slips-defence-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1, with the join's 0bde0185 merged in. The list is defence.md beside this file.
+Lane lane/slips-defence-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1, with the join's 4d0642eb merged in. The list is defence.md beside this file.
 
 ## What stands
 
