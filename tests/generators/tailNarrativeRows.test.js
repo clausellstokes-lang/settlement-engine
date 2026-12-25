@@ -343,7 +343,7 @@ describe('B5 the founding notes, the arrival lines and the secrets name only wha
     ['01529', 'r2s-slave_revolt-thorp-0', 'arrival', /field gangs/, /field hands work without overseers today/],
     ['17390', 'r2s-insurgency-hamlet-2', 'secrets', /Ordered a crackdown/, /Named people who had nothing to do with the insurgency as its ringleaders/],
     ['17123', 'r2r-thorp-10', 'secrets', /patrol schedules|hit patrols/, /selling information about who travels the roads and when/],
-    ['22818', 'r2s-monster_pressure-thorp-3', 'secrets', /sent a patrol/, /Sent out the party that provoked the attacks/],
+    ['22818', 'r2s-monster_pressure-thorp-3', 'secrets', /sent a patrol/, /Sent out the band that provoked the attacks/],
     ['17102', 'r2s-succession_void-hamlet-3', 'secrets', /archive/, /removing records that would complicate the succession/],
     ['17522', 'r2r-thorp-17', 'secrets', /grain reserves|at peak price/, /Sold off the settlement's emergency stores/],
     ['22572', 'r2s-under_siege-thorp-3', 'secrets', /family left last week|loading the cart/, /Their family is packed and waiting for the first gap in the lines/],

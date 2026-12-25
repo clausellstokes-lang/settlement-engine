@@ -80,8 +80,8 @@ describe('a finished record', () => {
     expect(BORN_IN_CRISIS[1].powerStructure.factions.find((f) => f.faction === 'The Arcane Circle').desc).toMatch(/The clergy have more say in public affairs, [^.]*\.$/);
   });
   test('no card says what the clergy or armed people do where nobody of them stands', () => {
-    const CLERGY = /clergy (?:with minds|have more say|cannot accept)|the clergy's shadow|clergy preach|from the pulpit|charitable work|pastoral burden|Losing congregation/;
-    const ARMED = /\barrests?\b|bribing the lower ranks|enough to keep them down|officers on their payroll|Fully deployed|deals with bodies/;
+    const CLERGY = /clergy (?:with minds|have more say|cannot accept)|the clergy's shadow|clergy preach|from the pulpit|charitable work|Charity among the new arrivals|pastoral burden|Losing congregation|old faith is losing people/;
+    const ARMED = /\barrests?\b|bribing the lower ranks|enough to keep them down|officers on their payroll|Fully deployed|taken up with containing|deals with bodies/;
     const read = { clergy: 0, armed: 0 };
     for (const s of everyBirth()) {
       const here = standsHere(s); const cards = s.powerStructure.factions.map((f) => f.desc).join(' ');
@@ -96,7 +96,7 @@ describe('a crisis\'s sentence', () => {
   const hit = (type, settType, institutions = []) => { const rows = [['Military', 20], ['Merchant Guilds', 20], ['Merchants', 20], ['Craft Guilds', 20], ['Artisans', 20], ['Thieves\' Guild', 20], ['Organized Crime', 20], ['Religion', 20]].map(([faction, power]) => ({ faction, power, desc: 'Its own line.' }));
     applyStressEventFactions(rows, (t) => t === type, {}, {}, { settType }, institutions); return Object.fromEntries(rows.map((f) => [f.faction, f])); };
   test('the crafts\' chapters and the trades\' labour are told of the trades; the criminals\' share falls without a word', () => {
-    const CHAPTER = 'being discussed at every chapter meeting.'; const LABOUR = 'The revolt has disrupted labour supply';
+    const CHAPTER = 'it comes up at every chapter meeting.'; const LABOUR = 'The revolt has disrupted labour supply';
     for (const [type, sentence, told, share] of [['mass_migration', CHAPTER, ['Artisans', 'Craft Guilds'], 17], ['slave_revolt', LABOUR, ['Merchants', 'Merchant Guilds'], 17]]) {
       const rows = hit(type, 'town');
       for (const name of ['Merchants', 'Merchant Guilds', 'Artisans', 'Craft Guilds', 'Thieves\' Guild', 'Organized Crime']) {
@@ -108,18 +108,32 @@ describe('a crisis\'s sentence', () => {
     }
   });
   const at = (faction, sentence, houses) => { const rows = [{ faction, power: 20, powerLabel: 'Moderate', desc: `Its own line. ${sentence} Behind the Merchants.` }]; return ownLinesToday({ tier: 'village', _seed: 'own', config: { _seatLawVersion: 3 }, institutions: houses.map((name) => ({ name, category: 'Any' })), powerStructure: { seat: { way: 'council' }, factions: rows } }, rows)[0].desc; };
+  test('the sentence a crisis really writes is the one that goes with its people, so a new wording cannot slip by', () => {
+    for (const [type, faction, house] of [['mass_migration', 'Religion', 'Parish church'], ['religious_conversion', 'Religion', 'Parish church'], ['wartime', 'Religion', 'Parish church'], ['slave_revolt', 'Military', 'Town watch']]) {
+      const rows = [{ faction, power: 20, desc: 'Its own line.' }];
+      applyStressEventFactions(rows, (t) => t === type, {}, {}, { settType: 'town' }, [{ name: house, category: 'Any' }], [{ type, schism: 0 }]);
+      const said = rows[0].desc.slice('Its own line. '.length);
+      expect(said, `${type}: ${faction}`).toMatch(/^[A-Z].*\.$/);
+      expect(at(faction, said, []), `${type}: ${faction}`).toBe('Its own line. Behind the Merchants.');
+      expect(at(faction, said, [house]), `${type}: ${faction}`).toBe(`Its own line. ${said} Behind the Merchants.`);
+    }
+  });
   test('speaks of armed people and of the clergy only where they stand; every other one stays', () => {
     for (const force of ['The watch', 'The militia\'s volunteers']) {
-      const line = `Fully deployed for containment. ${force} are being asked to do things that will complicate their relationship with the civilian population.`;
-      expect(at('Military', line, ['Parish church'])).toBe('Its own line. Behind the Merchants.');
-      for (const armed of ['Town watch', 'Garrison', 'Citizen militia', 'Mercenary company HQ']) expect(at('Military', line, [armed])).toBe(`Its own line. ${line} Behind the Merchants.`);
+      // the sentence as it is said now, and as a saved town still holds it
+      for (const line of [`It is fully taken up with containing the revolt. ${force} are being asked to do things that people here will hold against them.`,
+        `Fully deployed for containment. ${force} are being asked to do things that will complicate their relationship with the civilian population.`]) {
+        expect(at('Military', line, ['Parish church'])).toBe('Its own line. Behind the Merchants.');
+        for (const armed of ['Town watch', 'Garrison', 'Citizen militia', 'Mercenary company HQ']) expect(at('Military', line, [armed])).toBe(`Its own line. ${line} Behind the Merchants.`);
+      }
     }
-    for (const line of ["The institution's charitable work among new arrivals has dramatically expanded its community standing.", 'Losing congregation to the new faith faster than leadership acknowledges publicly.',
+    for (const line of ['Charity among the new arrivals has won the faith a good deal of respect.', 'The old faith is losing people to the new one faster than its leaders admit.',
+      'The pastoral burden of wartime is heavy: soldiers pray before they leave, families grieve, and people need the faith more than they did before.', "The institution's charitable work among new arrivals has dramatically expanded its community standing.", 'Losing congregation to the new faith faster than leadership acknowledges publicly.',
       "The pastoral burden of wartime (funerals, comfort, moral guidance) has made the institution indispensable in a way it wasn't before."]) {
       expect(at('Religion', line, ['Town watch', 'Wayside shrine'])).toBe('Its own line. Behind the Merchants.');
       expect(at('Religion', line, ['Parish church'])).toBe(`Its own line. ${line} Behind the Merchants.`);
     }
-    const both = 'Under pressure from both sides to publicly declare the revolt either just or sacrilegious. Has so far avoided a direct statement.';
+    const both = 'Under pressure from both sides to publicly declare the revolt either just or sacrilegious. So far there has been no clear answer.';
     expect(at('Religion', both, [])).toBe(`Its own line. ${both} Behind the Merchants.`);
   });
 });
@@ -178,7 +192,7 @@ describe('what goes with who stands here, or with the word, comes back with it',
     for (const powerLabel of ['Significant', 'Minor']) expect(at({ faction: 'Merchants', powerLabel, desc })).toBe(desc);
   });
   test('the crafts\' chapters are spoken of only where a guild of a craft stands', () => {
-    const said = 'Its own line. The arrival of skilled workers outside guild structures is an existential concern being discussed at every chapter meeting.';
+    const said = 'Its own line. The arrival of skilled workers outside guild structures could be the end of the guilds, and it comes up at every chapter meeting.';
     expect(at({ faction: 'Artisans', desc: said })).toBe('Its own line.');
     const rows = [{ faction: 'Artisans', power: 12, powerLabel: 'Minor', desc: said }];
     const s = { tier: 'town', _seed: 'own', config: { _seatLawVersion: 3 }, institutions: [{ name: 'Craft guilds (5-15)', category: 'Crafts' }], npcs: [], powerStructure: { seat: { way: 'office' }, factions: rows } };
