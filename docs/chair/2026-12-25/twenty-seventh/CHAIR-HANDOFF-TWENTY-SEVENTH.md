@@ -116,3 +116,36 @@
 6. FOUND BY THE RUNS: a village whose only watch is its own unpaid rota could print "The guard has not been paid this month". It gets two lines of its own (`conflict-people`).
 
 7. NEXT: PICK-UP-HERE.md, "In this order".
+
+
+## AD-5 (12:25 UTC, 2026-12-25). Three second turns joined; the pages of a settlement read against each other; the whole run read whole
+
+1. THE JOIN stands at e27ef4f742. In it since AD-4: `chair-late` (dfc6d4ff0a), `guide`, `economics-true` (a0859fa4bf) and the second turns of `import-cures` (45e8538559),
+   `search-ideas` (540ad4c881) and `conflict-people` (01b5382cea), which have ended for good. A second reader goes over `economics-true` and `import-cures` together on it.
+   It waits for the chair's word on `chair-words`, `power-says`, `last-looks`, `sample-words` (H and I together), the five lanes of point 2, `browser-cases` and the
+   points of `audit`.
+
+2. THE PASS ON COHERENCE, the reading across pages. Every page of fourteen settlements of all six sizes was read against its other pages, by several readers, and what two
+   pages say against each other was written down with both sentences and both places. Five builders cure it by kind, never by town, each with its list on its own lane
+   (`docs/chair/2026-12-25/slips/<area>.md`) and one test that sweeps fresh births: `slips-power`, `slips-defence`, `slips-economy`, `slips-people`, `slips-place`. When they
+   are joined, fresh births are read once more, before the four examples are forged again.
+
+3. ON `chair-words`, the chair's own lane: twenty-seven sentences of the Guide and of the Compendium's pages Living world and Neighbours made true to the code of today; two
+   small cures of the reader's face, on the page and on the server alike, each with its test; database change 268 stands in a bare database too. Changes 254 and 268 were
+   corrected in place, since none of 205 to 270 has shipped.
+
+4. THE WHOLE RUN. Two runs over the joined copy were made on the checking branch. The first was read before all its parts had ended: the count of 217 red cases in the chair's
+   notes of the morning came from a part of it. The second, read whole, has 624 red of 55,434 unit cases and 20 red of 899 browser cases. Most are old; a run over the copy
+   that stood before the day (e604dbd5d4) is on its way, so that old and new are told apart by name and not by memory. The browser cases have a builder of their own
+   (`browser-cases`).
+
+5. ALSO SEATED: `last-looks` (small words, sizes and lines left over from every lane) and `audit` (every wish of the owner since the chair began, looked up one by one on the
+   joined site).
+
+6. RULED BY THE CHAIR, to be struck by the owner at will:
+   - No line of what the powers say names a door, a hall, a market or a watch that the settlement does not have.
+   - The word for the smallest size is printed "thorpe" everywhere, in the lines too.
+   - A fact about a campaign's preset is told as it is: a preset turns its systems on and turns none off.
+   - "It needs the realm's geography mapped." stays as it stands: it is true, and how to map it belongs in the Guide on the day the Realm opens.
+
+7. NEXT: PICK-UP-HERE.md, "In this order".
