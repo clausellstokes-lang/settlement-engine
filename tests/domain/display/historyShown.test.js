@@ -21,14 +21,14 @@ describe('an old record, its names and sentences put right where they are printe
     historicalEvents: [
       event({ name: 'The Plague Years', templateType: 'plague_years', type: 'disaster', description: 'The pestilence lingered 2 seasons, thinning the families it reached' }),
       event({ name: 'The Heresy Trials', templateType: 'heresy_trial', type: 'religious', description: 'First the faithful and then the secular powers took sides when a well-known figure was charged with heresy' }),
-      event({ name: 'The Economic Divide', templateType: 'economic_disparity', type: 'economic', description: 'Common laborers are bitter that the merchants prosper while they fall behind' }),
+      event({ name: 'The Economic Divide', templateType: 'economic_disparity', type: 'economic', description: 'Common labourers are bitter that the merchants prosper while they fall behind' }),
       event({}),
     ],
     eventsTimeline: [{ name: 'The Plague Years', type: 'disaster', yearsAgo: 92 }],
     legacyAnnotations: [{ eventName: 'The Heresy Trials', yearsAgo: 92, annotation: 'the Heresy Trials (92 years ago) set up ways of doing things' }],
     currentTensions: [
       { type: 'population_friction', description: 'Newcomers and long-settled residents disliked each other for years without coming to blows', factions: ['a'], plotHooks: [] },
-      { type: 'economic_disparity', description: 'Common laborers are bitter that the merchants prosper while they fall behind', factions: ['a'], plotHooks: [] },
+      { type: 'economic_disparity', description: 'Common labourers are bitter that the merchants prosper while they fall behind', factions: ['a'], plotHooks: [] },
     ],
   });
   const before = JSON.stringify(old);

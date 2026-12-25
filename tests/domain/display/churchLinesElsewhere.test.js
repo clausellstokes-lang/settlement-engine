@@ -111,7 +111,7 @@ describe('U1: the print leaves', () => {
   }, { audience: 'owner' });
   test('the services leaf: a South Asian town prints the plain words; a Germanic town as stored', () => {
     const sa = /** @type {Record<string, Array<{ name: string, desc: string }>>} */ (services('south_asian'));
-    expect(sa.religious[0].desc).toBe('Every quarter served. Religious observance accessible to all.');
+    expect(sa.religious[0].desc).toBe('Every quarter served. The rites are open to all.');
     expect(sa.other[0].name).toBe('Counsel on the land');
     const de = /** @type {Record<string, Array<{ name: string, desc: string }>>} */ (services('germanic'));
     expect(de.religious[0].desc).toBe('Every parish served. The rites are open to all.');

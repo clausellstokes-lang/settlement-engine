@@ -160,7 +160,7 @@ describe('slotCrisisHook: the catalog sentence gains a {holder} slot only where 
     );
     const one = cast([npcRow('defender', 'd', 'Karl Hoffmann', 'r'), npcRow('treater', 'd', 'Karl Hoffmann', 'r')]);
     expect(slotCrisisHook('under_siege', base, one)).toBe(
-      'The settlement is surrounded. Karl Hoffmann is considering terms. Someone else is considering a desperate sortie.',
+      'The settlement is surrounded. Karl Hoffmann is considering terms. Someone else would rather risk a sortie.',
     );
   });
 
@@ -217,7 +217,7 @@ describe('crisisHooksOf: the lever hook in plain grammar', () => {
     expect(war.map((h) => h.text).join(' ')).not.toMatch(/\(|\)/);
     expect(war[0].text).toMatch(/^The war turns on the blacksmiths, run by Oswin Hale\. /);
     const inns = crisisHooksOf(town(), { type: 'mass_migration', cast: cast([], [lever('Inns and taverns (district)')]) });
-    expect(inns[0].text).toBe('The migration turns on the inns and taverns: whoever wins it over decides how the migration goes.');
+    expect(inns[0].text).toBe('The migration turns on the inns and taverns. Whoever wins it over decides how the migration goes.');
   });
 });
 

@@ -86,7 +86,7 @@ describe('FaithSection — tier gating', () => {
     expect(container.textContent).not.toContain(LATENT_NAME);
     expect(container.textContent).not.toContain('Whispering Ash');
     // The generic true-neutral line is present.
-    expect(container.textContent).toMatch(/They share no creed, and the shrines name no god/);
+    expect(container.textContent).toMatch(/They share no creed, and no god is named here/);
   });
 
   it('FREE + a latent pantheon also renders the teaser (never the latent name)', () => {
@@ -100,7 +100,7 @@ describe('FaithSection — tier gating', () => {
     useStore.__set({ auth: { tier: 'anon' } });
     const { container } = render(<FaithSection settlement={latentOnly()} publicDossier />);
     expect(screen.getByTestId('faith-teaser')).toBeTruthy();
-    expect(container.textContent).toMatch(/They share no creed, and the shrines name no god/);
+    expect(container.textContent).toMatch(/They share no creed, and no god is named here/);
     expect(container.textContent).not.toMatch(/Awaken the pantheon/i);
   });
 

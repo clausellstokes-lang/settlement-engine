@@ -160,7 +160,7 @@ describe('the chair\'s condition (e), 2026-11-09: seed-chosen arrangements of th
     for (let i = 0; i < 40; i += 1) {
       const t = seeded(`seed-${i}`);
       texts.add(t);
-      for (const fact of ['Polaovo', 'Corrupt Council', 'Boleslav Davydov', 'the first councillor', 'poverty', 'crime', "Thieves' Guild", 'Religious Authorities', 'arrests', 'offices']) {
+      for (const fact of ['Polaovo', 'Corrupt Council', 'Boleslav Davydov', 'the first councillor', 'poverty', 'crime', "Thieves' Guild", 'Religious Authorities', 'is arrested', 'gets an office']) {
         expect(t.toLowerCase(), `seed-${i} lost "${fact}"`).toContain(fact.toLowerCase());
       }
     }
@@ -291,8 +291,8 @@ describe('the composed governance paragraph', () => {
     // the merchants' taxes stand between: "them" would be the merchants, so the power at odds is named again
     const alone = planted({ relationships: [{ pair: [COUNCIL, 'Religious Authorities'], type: 'tense' }] });
     for (let i = 0; i < 12; i += 1) {
-      expect(governanceAccountOf({ ...both, id: `settlement.both-${i}` }).text).toMatch(/without bargaining with the Religious Authorities first/i);
-      expect(governanceAccountOf({ ...alone, id: `settlement.alone-${i}` }).text).toMatch(/without bargaining with them first/i);
+      expect(governanceAccountOf({ ...both, id: `settlement.both-${i}` }).text).toMatch(/without bargaining with the Religious Authorities first|the hall has to bargain with the Religious Authorities\./i);
+      expect(governanceAccountOf({ ...alone, id: `settlement.alone-${i}` }).text).toMatch(/without bargaining with them first|the hall has to bargain with them\./i);
     }
   });
 

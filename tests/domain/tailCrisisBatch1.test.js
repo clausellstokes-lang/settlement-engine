@@ -84,9 +84,9 @@ const FALSE = [
 
 /** [seed, surface, true sibling that must still print] */
 const KEEP = [
-  ['r2r-thorp-0', faith, 'The thorp has no house of worship of its own; its people walk to the one in the next village for the rites.'],
+  ['r2r-thorp-0', faith, 'The thorp has no house of worship of its own, so its people walk to the one in the next village for the rites.'],
   ['r2r-thorp-58', faith, 'the siege keeps its people from the one in the next village'],
-  ['r2s-monster_pressure-city-0', summary, 'caravans go missing, and a farmstead was lost to fire last week. Its defences were built for quieter times.'],
+  ['r2s-monster_pressure-city-0', summary, 'caravans go missing, and a farmstead was lost to fire last week. The defences here were built for quieter times.'],
   ['r2s-slave_revolt-town-0', summary, 'Whole work gangs have downed tools and will not take them up again.'],
   ['r2r-thorp-16', summary, 'The governing authority is demanding sacrifice while certain families make money from contracts.'],
   ['r2r-thorp-17', hooks, 'The settlement is starving, and its hungriest are turning to banditry.'],

@@ -77,7 +77,7 @@ describe('FaithTab — the constitutional gate (free/anon see NO deity names)', 
     // THE non-negotiable guarantee: no latent deity / cult name reaches the DOM.
     expect(container.textContent).not.toContain(LATENT_NAME);
     expect(container.textContent).not.toContain('Whispering Ash');
-    expect(container.textContent).toMatch(/They share no creed, and the shrines name no god/);
+    expect(container.textContent).toMatch(/They share no creed, and no god is named here/);
   });
 
   it('FREE + a latent-pantheon town also shows only the teaser (never the latent name)', () => {
