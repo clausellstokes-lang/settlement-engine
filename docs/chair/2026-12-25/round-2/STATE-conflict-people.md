@@ -1,4 +1,4 @@
-# ROUND 2, CONFLICT PEOPLE: STATE (lane/conflict-people-2026-12-25, its fourth turn; lane/join-7-2026-12-25 merged twice, last before the proof)
+# ROUND 2, CONFLICT PEOPLE: STATE (lane/conflict-people-2026-12-25, its fourth turn; lane/join-7-2026-12-25 merged three times, each before a proof)
 
 The order: docs/chair/2026-12-25/round-2/ORDER.md and conflict-people.md on lane/r2-after-2026-12-25 (read there, not merged), and
 the chair's message of the fourth turn. The lane's own record of all four turns: docs/chair/2026-12-25/conflict-people/STATE.md.
@@ -120,6 +120,12 @@ words it had.
 ## RED AND WHY
 
 All on the merged tree (the joined lane merged a second time before these runs; no knot).
+
+THEN THE JOINED LANE MOVED AGAIN and was merged a third time, with no knot. On that tree these were run once more: every file of
+tests/domain/townEdit and tests/domain/coherence by name, the named tests below, the spies' fence, the walkers of the census of
+streams, of the wiring census and of the readers of the record's shape, types, strict types, lint, the build and the boot smoke. All
+as written here: green, but the two walkers named under 1 and 2, with the same failing tests. The comparison of all the walkers and
+build tests, side by side with the joined lane's head, was made on the second merge's tree and not again on the third.
 
 - tests/domain/townEdit and tests/domain/coherence, every file by name (110 files): green.
 - The other named tests of what the turn touched, and tests/property/espionageRiderDormancyFence.test.js (14 files): green. The fence's
