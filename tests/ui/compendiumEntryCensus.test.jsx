@@ -77,11 +77,7 @@ const RENAMED = Object.freeze({ 'op-generatesettlement': 'Forge a settlement', '
   'system-convergence': 'Intervention', 'system-lifecycle': 'New & lost steadings', 'system-distancepricednews': 'News and distance',
   'system-spatialconsequence': 'Where harm falls', 'system-provenance': 'Causes on record', 'system-urbanfabric': 'Quarters with a past',
   'system-npcgrowth': 'People who change', 'system-npcladder': 'Rivals for rank', 'system-traditions': 'Feasts and customs',
-  'system-roads': 'Travellers on the roads',
-  // the wording pass of 2026-12-25: seven turns a crisis takes, each under its plain name (the address stands)
-  'turn-crime-fills-the-vacuum': 'Crime in charge', 'turn-crusader-synthesis': 'Faith and arms', 'turn-magic-fills-the-void': 'Mages in place of priests',
-  'turn-magic-militarized': 'Mages under orders', 'turn-merchant-criminal-blur': 'Merchant crime', 'turn-secular-brutalism': 'Rule by force',
-  'turn-theocratic-economy': 'Temple economy' });
+  'system-roads': 'Travellers on the roads' });
 // Entries the second pass takes off the pages (rows 1321, 1358), and those it writes under another address or adds
 // (rows 1364, 1372, 1374), each where it stands in the index.
 const GONE = new Set(['arcane-magic-suppression', 'arcane-arcane-criminal-ecosystem', 'arcane-religion-governance',
@@ -94,6 +90,14 @@ const REPLACED = Object.freeze({
   'arcane-magic-as-economic-buffer': [row('arcane-what-magic-can-make-up-for', 'What magic can make up for', 'magic-and-religion')],
   'xset-npc-contacts': [row('xset-contacts', 'Contacts', 'neighbours'), row('xset-conflicts', 'Conflicts', 'neighbours'),
     row('xset-renaming', 'Renaming', 'neighbours'), row('xset-ending-a-link', 'Ending a link', 'neighbours')],
+  // the wording pass of 2026-12-25: seven turns under their plain names; an address is made of the name (searchIndex.js), so each stands under a new one
+  'turn-crime-fills-the-vacuum': [row('turn-crime-in-charge', 'Crime in charge', 'powers')],
+  'turn-crusader-synthesis': [row('turn-faith-and-arms', 'Faith and arms', 'powers')],
+  'turn-magic-fills-the-void': [row('turn-mages-in-place-of-priests', 'Mages in place of priests', 'powers')],
+  'turn-magic-militarized': [row('turn-mages-under-orders', 'Mages under orders', 'powers')],
+  'turn-merchant-criminal-blur': [row('turn-merchant-crime', 'Merchant crime', 'powers')],
+  'turn-secular-brutalism': [row('turn-rule-by-force', 'Rule by force', 'powers')],
+  'turn-theocratic-economy': [row('turn-temple-economy', 'Temple economy', 'powers')],
 });
 const ADDED_AFTER = Object.freeze({ 'rel-neutral': [row('rel-vassal', 'Vassal', 'neighbours'), row('rel-criminal-network', 'Criminal network', 'neighbours')] });
 const kept = BASE.entries.filter((e) => !SHUT.has(e.id));
