@@ -1,0 +1,768 @@
+RED AT a923510b5d AND NOT RED BEFORE THE WORDING PASS: the list for WORDS PAGES
+500 cases in 240 files, from the full run over the tree of a923510b5d. What you have cured since needs nothing.
+A file stands once, its red cases under it. "?" stands for a character that is not plain ASCII.
+
+tests/components/adminMobileGate.test.jsx  (1)
+    AiPricingResyncPanel ? cron status, toggle, dry run, refusal (T7 survey) a refused resync and a refused cron status are both shown
+tests/components/bar2ServicesRows.test.jsx  (2)
+    BAR2-SERVICES batch 1: a service row carries its house's mark; four rows reworded or renamed true SV1 KEEP: a row declared free of its house's dependence prints unmarked
+    BAR2-SERVICES batch 1: a service row carries its house's mark; four rows reworded or renamed true SV1 MARKED: each row prints with its house's mark before it
+tests/components/bar3ServicesRows.test.jsx  (5)
+    BAR3-SERVICES batch 1: a row carries the mark its state makes true; a row names the body the town has KEEP: each true sibling prints unmarked
+    BAR3-SERVICES batch 1: a row carries the mark its state makes true; a row names the body the town has MARKED: each row prints with its mark before it
+    BAR3-SERVICES batch 1: a row carries the mark its state makes true; a row names the body the town has REWORDED: the old words print nowhere in these towns, the new words print; KEEP_WORDS still print
+    BAR3-SERVICES-2 batch 2 (SV7): a house is "Stopped" only if every row of it is stopped CURTAILED: the house reads "Curtailed by the siege." on the tab, the PDF and the Journal; its free row prints on offer
+    BAR3-SERVICES-2 batch 2 (SV7): a house is "Stopped" only if every row of it is stopped KEEP_STOPPED: a house every row of which is stopped still reads "Stopped by the siege."
+tests/components/createAdvancedCensus.test.jsx  (2)
+    Create, Advanced at a desk: the census of the form (50/51 as drawn; 385/386 with every section open) free: every control, its kind, name, states, order and choices, folded and opened
+    Create, Advanced at a desk: the census of the form (50/51 as drawn; 385/386 with every section open) premium: every control, its kind, name, states, order and choices, folded and opened
+tests/components/crisisStoppedRows.test.jsx  (2)
+    TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on the Services and Institutions tabs the births table: each description prints under its crisis with the mark before it, and the tab heads with the line of ordin
+    TAIL-SERVICES S1: a row of ordinary times under a crisis is marked, on the Services and Institutions tabs the keep pairs: a calm town and a row that lives on nothing the crisis stops print their description unmarked
+tests/components/cultureTrueGrid.owner.test.jsx  (1)
+    127 arm B, the owner's page: no frozen word prints in the grid (a culture's own word and the shrink-only allowances excepted) the allowances are shrink-only: never above the ceiling, and every one naming this page is read here
+tests/components/cultureTrueGrid.players.test.jsx  (1)
+    127 arm B, the players' page: no frozen word prints in the grid (a culture's own word and the shrink-only allowances excepted) the allowances are shrink-only: never above the ceiling, and every one naming this page is read here
+tests/components/defenseNoWatchNoGuards.test.jsx  (1)
+    one reader of the watch fact on the Defense tab a place with no force prints no guard and no patrol anywhere on the tab
+tests/components/defenseRevoltLineOnce.test.jsx  (1)
+    X-50: the Defense revolt line prints once a slave revolt prints its armed-conflict line once on the Defense tab, and its crime pattern keeps its name
+tests/components/displayEconCrisisMarks.test.jsx  (1)
+    TAIL-DISPLAY-ECON-4 batch 4: the Economics tab marks what the crisis stops, by the one leaf each KEEP row still prints its line (every row)
+tests/components/displayEconFlowsMagicFood.test.jsx  (3)
+    TAIL-DISPLAY-ECON batch 1: the flows header counts its cards; magic claims food only where the food record holds it each KEEP row still prints its line (every row)
+    TAIL-DISPLAY-ECON batch 1: the flows header counts its cards; magic claims food only where the food record holds it each NOT row does not print its line; instead: what the row names (every row)
+    TAIL-DISPLAY-ECON batch 1: the flows header counts its cards; magic claims food only where the food record holds it each TWIN row prints the twin (every row)
+tests/components/displayEconStoresFacetTimber.test.jsx  (2)
+    TAIL-DISPLAY-ECON-3 batch 3: the stores sentence takes the crisis; a facet key prints as words; the timber note on a depleted ground every NOT row: its seed's tab does not print the line (every row runs; each failure names its see
+    TAIL-DISPLAY-ECON-3 batch 3: the stores sentence takes the crisis; a facet key prints as words; the timber note on a depleted ground every TWIN row: its seed's tab prints the twin (every row runs; each failure names its seed, tab 
+tests/components/dossierDepthTabs.test.jsx  (2)
+    FaithTab ? the constitutional gate (free/anon see NO deity names) ANON + a latent-pantheon town shows the generic teaser and NEVER a deity name
+    FaithTab ? the constitutional gate (free/anon see NO deity names) a premium, deity-free town reads the faith line every owner reads (never a blank body), and no upsell
+tests/components/dossierPhoneFloorAllViews.test.jsx  (2)
+    THE PHONE FLOORS ? every dossier view desktop is untouched ? the SAME walk, pinned to DESKTOP_BASELINE
+    THE PHONE FLOORS ? every dossier view every line in every tab clears its floor (prose 14px, chrome 12px) at phone width
+tests/components/economyPostureShown.test.js  (1)
+    the export posture states a count only as the page prints the exports (AR-2b) the corpus holds a record whose posture count the page disagrees with, both ways (non-vacuity)
+tests/components/emptyLibraryNoNote.test.jsx  (2)
+    the empty Library prints no note signed in with no save: its label, its line and its samples, and no note
+    the empty Library prints no note with no account: its label, its line and its samples, and no note
+tests/components/faithPanelModel.test.js  (1)
+    faithPanelModel returns { hasEmbed:false } for a deity-free (or latent-only) settlement
+tests/components/faithSection.test.jsx  (2)
+    FaithSection ? tier gating ANON + a latent pantheon renders the generic teaser and NEVER names a latent deity
+    FaithSection ? tier gating a public dossier (readOnly, no owner) hides the upsell but keeps the generic line
+tests/components/faithTabChurch.test.jsx  (3)
+    a settlement with no church at all (acceptance 4) keeps the quiet-observances line, and the DM line does not appear
+    a thorp with access only (acceptance 3) says the people walk to the next village?s church, with no denial and no invented church
+    the line names the church the reading found (acceptance 2) every view of the 54 names the church, the faction and the cleric, and gives the names to the DM once
+tests/components/foundingWorldsForkRefusal.test.jsx  (5)
+    'Visit <name>' (was 'Fork this sample') ? the reviewed click, under the owner's rulings A REFUSAL IS SAID, AND IT DOES NOT NAVIGATE
+    'Visit <name>' (was 'Fork this sample') ? the reviewed click, under the owner's rulings A THROW is caught, and the lane's recorded reason is what the reader gets
+    'Visit <name>' (was 'Fork this sample') ? the reviewed click, under the owner's rulings THE REVIEWED CLICK: the fork asks for the sample-fork intent, and lands
+    'Visit <name>' (was 'Fork this sample') ? the reviewed click, under the owner's rulings a fresh click clears the previous refusal before it starts
+    'Visit <name>' (was 'Fork this sample') ? the reviewed click, under the owner's rulings the intent never rides the PERSISTED config (the sticky-exemption trap)
+tests/components/freshSaveSharingPage.test.jsx  (1)
+    (31): a fresh save reaches its own page with its Sharing page, without leaving the page each of the three places that stamp a fresh save calls the read right after the stamp
+tests/components/governmentNameTwinPage127.test.jsx  (2)
+    127-13: a renamed government's town and its old-named twin print the same page dp-city-134: High Temple Council / Ecclesiastical Council
+    127-13: a renamed government's town and its old-named twin print the same page dp-town-7: Council of Notables / Council of Aldermen
+tests/components/historyTab.test.jsx  (1)
+    HistoryTab ? the scarcity tension names the good the record holds short (R6) a birth: the good is not named where the page's own stores hold it V dp-city-47 (granary, about nine months of grain; the short good grain): the stored s
+tests/components/institutionsFabricGroup.test.jsx  (1)
+    X-46 car 3 ? the fabric of the place, its own group at the foot of the Institutions tab lists houses only in the houses' stack, and the fabric in its own group headed "The fabric of the settlement", last, with no Backs row
+tests/components/lookSiteLibrarySample.test.jsx  (3)
+    the Library's sample card: the mark a word, the stripe gone, the hairline kept Black Crag
+    the Library's sample card: the mark a word, the stripe gone, the hairline kept Cnocby
+    the Library's sample card: the mark a word, the stripe gone, the hairline kept Mossgate
+tests/components/magicAudience.test.jsx  (1)
+    (b) for each audience, the chains the line names are printed by that audience's Magic tab the chair's 300, owner, player and public
+tests/components/magicMeasuresApart.test.jsx  (1)
+    PAGE-1 MAGIC: where reliance and capability sit apart, the Overview says what each counts the 300: a line exactly where the two words sit on opposite sides, in the page's own words
+tests/components/npcCardAllegianceHandler.test.jsx  (1)
+    ROUND THREE ? the reader's town (rr2s-city-under_siege+famine-rand-11, born in the reader's shape) every allegiance line that names a handler names one of that house; the two the reader read name none
+tests/components/pageCensus.walker.test.jsx  (1)
+    the rendered dossier reads exactly its banked rows (the grid) r2r-metropolis-0
+tests/components/pdfCureRoutes3.test.jsx  (1)
+    MS-1 ROUTES 3: each twin of a card reads the card's reader; the import side reads the printed list the quick guide's "caravan" stands on the printed trade (Buyancaravansarai prints none: "held by clan.")
+tests/components/pipelineRailSpineProse.test.jsx  (1)
+    the spine card as rendered a besieged settlement reads grammatically, label and body together
+tests/components/publicProseVeilInvariance.test.js  (1)
+    (ii) the review's specimens, by text (each anchor computed from the DM's own draw, never a literal corpus sentence) soak1k-40 (capture state corrupted): every DM sentence naming the power that bought the hall stays off the shipped
+tests/components/publicProseVeilOnce.test.js  (1)
+    R12: the composer strips the record once and the readers draw from what they are handed the stripped record leaves the owner's record untouched
+tests/components/refusalSaysItOnce.test.jsx  (2)
+    F12 ? one click raises exactly one notice CONTROL: an UNKEYED record is still said, by every surface, exactly as before
+    F12 ? one click raises exactly one notice forking the city card says it ONCE, on the strip that was clicked
+tests/components/sampleCardSignIn.test.jsx  (2)
+    Black Crag on the Library for a visitor: "Sign in to forge Black Crag", and the press opens the sign-in, forging nothing
+    Black Crag on the Library signed in: the old words and the forge
+tests/components/sampleSignInFirst.test.jsx  (1)
+    the first screen's samples, for a visitor the city says to sign in and opens the sign-in; the others still forge
+tests/components/settlementsPanelLibraryLoad.test.jsx  (2)
+    SettlementsPanel ? the sample fork binds the row it just created CONTROL: a keeper who cannot save writes no row, so there is none to bind
+    SettlementsPanel ? the sample fork binds the row it just created a signed-in fork makes the new row the active save and claims the world
+tests/components/silentRefusalSurfaces.test.jsx  (3)
+    The Library fork ? a null is not always a price, and a fork is not a generation CONTROL: the TIER refusal opens nothing and says its own words
+    The Library fork ? a null is not always a price, and a fork is not a generation a CAP refusal is said, and no checkout is opened
+    The Library fork ? a null is not always a price, and a fork is not a generation the fork declares its curated-seed INTENT, as the create strip already did
+tests/components/simulationRulesDialog.test.jsx  (1)
+    STYLE-2 SW-12 ? the world-law axes speak in the reader's words (ledger D?60?63) the dialog's preset line, detail summary and switch labels name no engine or subsystem (D?65?67)
+tests/components/tabSentencesOnce.test.jsx  (1)
+    X-50: boilerplate once no sentence repeats verbatim within one tab, over sixty settlements and sixteen tabs
+tests/components/tonightSeatSecret.test.jsx  (1)
+    R11 ? R7: a kept secret never prints after "Wants to" the twelve seam seeds: the seat-holder who keeps the crisis secret is voiced with it, as a secret
+tests/design/legalLinkInk.test.jsx  (2)
+    P1: links on the legal pages are the body ink, underlined Privacy: not one character of the legal text changes
+    P1: links on the legal pages are the body ink, underlined Terms: not one character of the legal text changes
+tests/design/organicHousesTowns.test.jsx  (2)
+    CONDITION 7: each town's stored players' state is what the faces' projection hands a players' page today field by field, for every field the stored players' state keeps
+    the houses sample pages' towns: frozen records the roll renders from each tab and twin prints from each frozen state what it prints from a fresh birth of the same seed
+tests/design/organicPeopleTowns.test.jsx  (2)
+    each town's stored players' state is what a players' host hands its page today field by field, for every field the stored players' state keeps
+    the people sample pages' towns: frozen records the roll renders from, the ties held each tab and twin prints from each frozen state what it prints from a fresh birth of the same seed
+tests/design/organicSamples.test.js  (1)
+    organic craft ? the phase-2 sample set each committed fixture is byte-identical to a fresh SSR render (drift guard)
+tests/domain/bar3CorpusGuards.test.js  (11)
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 1 ? DS-DEF-2::CHAIN: defence short v1: C20202: vulnerable chains only
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 1 ? DS-DEF-2::CHAIN: defence short v3: C17450: vulnerable chains only
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 1 ? DS-DEF-2::CHAIN: food trades failing v4: C23072 C31251: stores secure and deep
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 1 ? DS-DEF-5::FIXTURE: gates v3: C20265: smugglers beneath the walls, a port
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 1 ? DS-ECO-12::INCOME MIX: two or three sources between them v2: C40450's class
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 1 ? DS-ECO-12::INCOME WEIGHT: the practice of magic v1: C0943 C21200: magic at two to five in a hundred
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 1 ? DS-POW-5::autocrat v1: C29755's class: a ruling body of three (4 of 7 printing towns)
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 1 ? DS-POW-5::autocrat v4: C31154: an occupier who vetoes; a ruling body (8 of 10)
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 2 ? DS-DEF-2::Beasts & Monsters: frontier, force without a perimeter v3: C37257: a watch alone under a critical monster bar
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 3 ? DS-DEF-4::structure organized v3: C12393's class: a crime wave beside "visitors are not robbed"
+    BAR3-CORPUS: a reworded line claims no more than every printing town bears batch 3 ? DS-DEF-4::structure organized v4: C12393's class: organised crime under a crime-wave tension ("Crime is rising faster than those in charge can an
+tests/domain/bar3Defecon2Lines.test.js  (2)
+    BAR3-DEFECON-2: the crime lines read the crime wave and the rival gangs KEEP: with no crime wave each original still prints
+    BAR3-DEFECON-2: the crime lines read the crime wave and the rival gangs NOT C48585: with no timber import the carts and rafts that stopped are gone, and the twin prints
+tests/domain/bar3DefeconLines.test.js  (4)
+    BAR3-DEFECON batch 1: the safety and food lines read the town they print in KEEP: each true sibling still prints where the state is absent
+    BAR3-DEFECON batch 1: the safety and food lines read the town they print in LAW 9's rule on the organized hands finds both of its lines as the pools write them
+    BAR3-DEFECON batch 1: the safety and food lines read the town they print in NOT C12387: "No single dominant organization" is not printed beside the one ring; the background line keeps its theft
+    BAR3-DEFECON batch 1: the safety and food lines read the town they print in NOT: each false line is gone, and its twin prints in its place
+tests/domain/bar4CorpusDefKinds.test.js  (1)
+    THE POSITIVE CONTROL: each detector fires on the read town whose state it reads D1 fires at bar0-village-calm-rand-23 (C45642) for DS-DEF-11 :: UNWALLED-SMALL v4
+tests/domain/bar4PeopleKinds.test.js  (5)
+    BAR4-PEOPLE ? P1 the pair's ties (detector: pairTieClashes) (a) warm-cold: each named pair still carries its two ties, the second now in the first's temper (a rival's, or a formal teacher's)
+    BAR4-PEOPLE ? the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 C18833 bar0-hamlet-calm-rand-11: not "Dogo lost a fortune and has not spoken to Ha?"; what prints instead
+    BAR4-PEOPLE ? the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 C37293 bar0-town-calm-rand-3: not "Tlohui governs on Poton's credit.?"; what prints instead
+    BAR4-PEOPLE ? the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 KEEP r2r-hamlet-52: "Randv?r H?varsson named Gudleif R?gnvaldsd?t?" still prints (the namer heads a power the named sits in)
+    BAR4-PEOPLE ? the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 KEEP r2r-village-15: "Eyfr?d Freyvidard?ttir named Gunnvald Gardar?" still prints (the namer heads a power the named sits in)
+tests/domain/bar5FoodFacts.test.js  (3)
+    BAR5-FOOD ? LAW 3 food rules over the cured leaves (the zero, and the base line as the positive control) L3.foodLineStopped: fires on the base line in every town it bit, and on none of the cured pages
+    BAR5-FOOD ? LAW 3 food rules over the cured leaves (the zero, and the base line as the positive control) L3.foodModel: fires on the base line in every town it bit, and on none of the cured pages
+    BAR5-FOOD ? LAW 3 food rules over the cured leaves (the zero, and the base line as the positive control) what prints instead: the failed food is marked where it is listed; the food line names the fields' grain; a stopped catch lea
+tests/domain/bar5LawBandFloor.test.js  (2)
+    BAR5-BAND LB1: a quiet place without an office of the law prints its law at least strained the controls keep their band
+    G9 (1): the place's own crime caps the law's band r2r-city-5, -11, -12: a plain "Unsafe", and the band is not above strained
+tests/domain/bar5PowersStanding.test.js  (3)
+    BAR5-POWERS ? the read's rows (REVIEW-BAR-5), each red at 600b7683a C33631 bar0-town-calm-rand-25: not "Clergy and church institutions exercise mean?"; what prints instead
+    BAR5-POWERS ? the read's rows (REVIEW-BAR-5), each red at 600b7683a C35627 bar0-town-calm-rand-0: not "its hold is secure and its say is real?"; what prints instead
+    BAR5-POWERS ? the read's rows (REVIEW-BAR-5), each red at 600b7683a KEEP bar0-village-calm-rand-18: Significant military force for this scale? still prints (its force stands; its head's standing is not marginal)
+tests/domain/bar5SafetyLawBand.test.js  (1)
+    BAR5-SAFETY: a line that says how a wrong is answered reads the law band the page prints (b) ruling LB2: the row reads the one home, and no row moves by it (the 720, town by town)
+tests/domain/bar5ThingsLaw4.test.js  (1)
+    the three facts the cure made, pinned to the catalogue they copy the fired-clay scene and its twin are refused where only a charcoal burner fires a kiln; the charcoal line is admitted
+tests/domain/bar6CrimeOneReading.test.js  (1)
+    BAR6-CRIME: crime and the force that keeps order have one reading (c) the positive controls: each real row's stored line fires; the printed line is its twin
+tests/domain/bar6CultureLines.test.js  (2)
+    BAR6-CULTURE: positive controls (the wide read's real rows, built as records) 10g-span (C133674): the detector fires on a plague told for 2 seasons and for three; the tension copies its own length
+    SEAM-CULTURE: the declarations the culture seat left item 5: the Maize line presumes no resource worked here and still names its grain; item 4: row 120 declares its route
+tests/domain/bar6DefDeskGuards.test.js  (1)
+    BAR6-DEFDESK: the defence desk's lines declare what they presume (c) the positive controls: each cured line under its marks at afa46d644 fires in its own read town
+tests/domain/bar6EconStateShown.test.js  (2)
+    BAR6-ECON: the Economics tab and the economy desk read the page's own state (b) THE POSITIVE CONTROL: in each town the detector finds its rule with the leaves read blind, and not through them
+    BAR6-ECON: the Economics tab and the economy desk read the page's own state (b) THE WIDE READ'S CONTROL of 9d.no-exports: bar0-village-famine-rand-28, found blind and cured
+tests/domain/bar6HousesSovereign.test.js  (2)
+    LAW 5 WIDENED: the brewery sends nothing out through a siege (the wide read's C16139) bar0-city-under_siege+famine-rand-33: the twin is stored where the original stood at afa46d644; under a war (bar0-city-wartime-rand-34) the orig
+    LAW 5 WIDENED: the reviewed reasons of these files are live (no stale row) every row of G.exclusions.HOUSES.json is a text of its own file
+tests/domain/bar6PowersCards.test.js  (1)
+    (the file itself)
+tests/domain/bar6ScenesGoods.test.js  (1)
+    BAR6-SCENES: no scene shows a good, an ease or a traffic the town cannot give; the pressure sentence reads the town the detector finds no instance in any of the 720 (a finding names the rule, the line and the state)
+tests/domain/bar6SeamDesks.test.js  (3)
+    item 3 and item 7 ? the desks' twins say a noun every tier bears the travellers' line is declared against the THREAT family, and its twin stands under one
+    item 4 ? the brewery's tavern lines declare the tavern two sets of two; every line that names the taverns needs one
+    item 5 ? the safety profile's two lines leave the build guard's door by rule the war profiteers' line names no leather, and no goods word of it is a hit
+tests/domain/bar6SeamEcon.test.js  (2)
+    SEAM-ECON item 1 (8c.export): a crop the scarce harvest denies is not sent out each town: the record exports the crop, the page does not; its sibling prints (every row)
+    SEAM-ECON item 4 (6c-arms): the Exports and the made list read the card's half-way iron r2r-town-63: ore worked half-way for want of a smelter: no tools or blades exported or made; its remedies stay; r2r-town-58 keeps its fine arm
+tests/domain/bar7DesksLines.test.js  (4)
+    item 7 ? the twelve free-seat lines of the power desk are refused under an occupation twelve lines, each declaring no occupation, each refused in the three occupied towns (C40850)
+    items 1 and 2 ? the plenty lines declare the band that denies them, over the thirty DS-DEF-12 ample v1, v2 and v3 are refused where the food word is Pressured or a hunger holds; the Pressured twins read the stores
+    items 1 and 2 ? the plenty lines declare the band that denies them, over the thirty the static half's other strong food lines declare their band, or name the trade they mean
+    items 4 and 5 ? the economy desk reads the lines the page prints, over the thirty no entrep?t line says goods entered as imports where the printed import list holds none (C32912)
+tests/domain/bar7OrderUnderTheLaw.test.js  (2)
+    BAR7-ORDER: the siege's order clause reads the law band at print; the old families are named only where held (d) low.hook-party: the guard line names the old families only where the record holds them
+    BAR7-ORDER: the siege's order clause reads the law band at print; the old families are named only where held (g) a hook is a lead, not the record's party: a families word only in a plot hook prints the no-hook line; a tension's si
+tests/domain/close7FoodFact.test.js  (6)
+    (a) red first, by name: no shortage line where the page prints Secure C dp-metropolis-3
+    (a) red first, by name: no shortage line where the page prints Secure C dp-town-27
+    (b) the controls: a printed "Pressured" keeps its shortage line (R24a (a)) V dp-metropolis-57 prints Pressured, and its fare still says people go short
+    (b) the controls: a printed "Pressured" keeps its shortage line (R24a (a)) the twin of dm24-hamlet-1 (read24/dm24-twins.jsonl: the visitor's hamlet config, seed dm24-hamlet-1) prints Pressured, and keeps it
+    (c) the bound (R24d): the printed band bounds the fare, production places it within C dp-thorp-2: printed secure over production adequate reads the adequate fare
+    (d) G6 #8: under a printed "Pressured" no fare line says nobody goes hungry or without C dp-city-73
+tests/domain/close7Mirror.test.js  (5)
+    (a) red first, by name: no fare line of a fed band beside a printed Famine C dp-hamlet-171: Famine over production adequate reads the critical fare, and the row FEDFARE reads nothing
+    (a) red first, by name: no fare line of a fed band beside a printed Famine V dp-hamlet-100: Famine over production adequate reads the critical fare, and the row FEDFARE reads nothing
+    (b) the words, and their declared conditions (R24d) K2 is the chair's words, after C7, with C7's need and the atom; C7 excludes the atom
+    (c) where the chair's lines print V dp-hamlet-100: Dawn Work prints K1; the fare prints neither C7 nor K2
+    (c) where the chair's lines print V dp-hamlet-139 with fish, under the stated id frostdale-36: the fare prints K2 and not C7; Dawn Work prints K1 and not F6
+tests/domain/compendium/compendiumEngineRows.test.js  (1)
+    ties between people every kind the engine can make has a row under its printed name, and no other
+tests/domain/composeStateProse.test.js  (2)
+    the composer ? the corpus loads, and the merge is legal every block lives in exactly one leaf, and the sweep found the whole corpus
+    ? THE BASE-SIDE SYNTHESIS ? every recorded cell, against the composer's own rule ? THE CELL ARM CAN NOW TELL `vid` FROM `index`: the blind spot closed at car 8a-1
+tests/domain/contentSamplePreview.test.js  (1)
+    custom-content sample preview retains exact attribution for duplicate resource display names
+tests/domain/corpusEcoTailGuards.test.js  (20)
+    a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-10::POSTURE: entrepot at r2r-city-12: every export made here: "Very little of what leaves began here" (23392; v2 reworded)
+    a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-10::POSTURE: entrepot at r2r-thorp-11: a thorp whose one house is access to a mill elsewhere: "yards as busy as its worksho
+    a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-10::POSTURE: entrepot at r2r-thorp-11: farm rents 76% of the income: "The town's living is the road" (C19; v3 now claims th
+    a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-10::POSTURE: entrepot at r2s-plague_onset-hamlet-0: a plague: no line gathers a crowd (C13 B, Y8; v2 + `no crisis: plague_o
+    a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-10::POSTURE: none at r2s-occupied-village-0: an occupation, the occupier levying: "What the town makes, the town uses" (B27
+    a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-10::POSTURE: none at r2s-occupied-village-1: an occupation: "Whatever surplus there is stays" (v3 + `no crisis: occupied`)
+    a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-12::CRITICAL IMPORT: the land cannot give it at r2s-monster_pressure-thorp-3: sacred wood exported: "produces no timber" (2
+    a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-8::COMFORTABLE at r2s-succession_void-metropolis-8: a food deficit after imports: "the stores are more than the season need
+    a true sibling of each cured sentence still draws in its town DS-ECO-10::POSTURE: entrepot v2 at r2r-metropolis-28: the stem
+    a true sibling of each cured sentence still draws in its town DS-ECO-10::POSTURE: none v3 at r2r-hamlet-4: no occupation
+    a true sibling of each cured sentence still draws in its town DS-ECO-11::EXPLOITATION: unexploited, exportValue: high v2 at r2s-occupied-hamlet-33: the stem, old and new
+    a true sibling of each cured sentence still draws in its town DS-ECO-11::EXPLOITATION: unexploited, exportValue: medium or low v1 at r2r-city-50: the stem, old and new
+    a true sibling of each cured sentence still draws in its town DS-ECO-11::STRATEGIC VALUE: the generator's assessment, framed v4 at r2r-city-12: no siege
+    a true sibling of each cured sentence still draws in its town DS-ECO-12::CRITICAL IMPORT: the land cannot give it v3 at r2s-recently_betrayed-thorp-0: a thorp under a crisis, no imports (re-keyed from r2s-wartime-hamlet-3, point 8
+    a true sibling of each cured sentence still draws in its town DS-ECO-12::INCOME MIX: one source carries the town v1 at r2s-under_siege-village-0: a village under siege (re-keyed from r2s-wartime-village-1, point 89: no town at war
+    a true sibling of each cured sentence still draws in its town DS-ECO-12::INCOME MIX: one source carries the town v2 at r2s-mass_migration-village-5: the largest town v2 reaches (a village since 9cc8c6826)
+    a true sibling of each cured sentence still draws in its town DS-ECO-8::COMFORTABLE v3 at r2r-metropolis-10: its food secure
+    a true sibling of each cured sentence still draws in its town DS-ECO-8::STRUGGLING v3 at r2r-town-12: no hunger
+    a true sibling of each cured sentence still draws in its town DS-ECO-9::HOW THE NEED IS MET: much of it brought in v1 at r2r-city-6: the stem
+    a true sibling of each cured sentence still draws in its town DS-GEN-18::UNWORKED v1 at r2r-thorp-22: the stem, old and new
+tests/domain/crisisBlindDossierProse.test.js  (1)
+    F12 ? the crisis dimensions on the state-prose desks every mounted variant that makes a calm claim carries the mark of the family it denies
+tests/domain/crisisHooks.test.js  (8)
+    POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no clause the town already says C city dp-city-34: the succession hook does not repeat the clause the town's tension already prints
+    crisisHooksOf: one hook bound to the cast, one bound to the lever the lever hook names the house the players can push, its holder, and the faction that loses with the reason
+    crisisHooksOf: one hook bound to the cast, one bound to the lever the tier noun is spoken through the estate's one rewrite ("the town" in a hamlet becomes "the hamlet")
+    crisisHooksOf: the lever hook in plain grammar a plural crisis noun takes a plural verb, and the catalogue's capital does not print mid-sentence
+    crisisHooksOf: the lever hook in plain grammar the roster's count and district tags never print in the sentence
+    slotCrisisHook: the catalog sentence gains a {holder} slot only where it names a role the cast holds the plague's healer is named when the cast holds the lever in a person
+    slotCrisisHook: the catalog sentence gains a {holder} slot only where it names a role the cast holds the siege names both the one who would treat and the defender, and one person never fills both slots
+    the plague slot on born towns: the dean is not named the healer, the healers still are r2r-town-180: the dean holds the lever and the sentence keeps its own words
+tests/domain/crisisRenameCascade.test.js  (2)
+    the crisis cast follows a FACTION rename renaming every faction a crisis stakes leaves no stale name anywhere on the record
+    the crisis cast follows a HOUSE rename the criminal service label is NOT a handle: where it names a house, its own institution is a different house
+tests/domain/dailyLife.test.js  (2)
+    dawn_work behavior changes tone when food production is critical
+    recent_changes behavior the born plague thorp (C dp-thorp-24) says no imminent plague line
+tests/domain/dailyLifeChild.test.js  (2)
+    the red: the falsest child warnings M1 found a calm place (hxd-hamlet-0, unrest from the defence rating alone) is not given the unrest warnings
+    the route on born places (ruling 11): eligible by declared atoms, then the keyed pick every place prints one none sentence or at most two kinds joined "A, and about B", each eligible, its houses said with "the"
+tests/domain/dailyLifeFoodResentments.test.js  (1)
+    the chair's lines of B3 F1: A4, A12, T9, C5 and F0 each line is in its branch of its slot's pool, with the chair's text and needs
+tests/domain/dailyLifeGathering.test.js  (1)
+    the route on born places (ruling 12): eligible by declared atoms, then the keyed pick a named place: N0 (today's, reworded) at index 0 for a nameless record holding a church, a market and an inn
+tests/domain/dailyLifeGrammar.test.js  (1)
+    the daily-life lines read as sentences (C-L4) a plural power reads right in the mark line ("the mark of the Merchant Guilds"), no possessive formed on it
+tests/domain/dailyLifeNewLines.test.js  (1)
+    D5C-2 phase B: the 34 sameness lines, built (a) each of the 34 is in its pool branch, appended at its end in the drafts' order, with its text, needs and excludes
+tests/domain/dailyLifeNoRepeat.test.js  (1)
+    D4C-1 (1): no condition stated twice on a Daily Life page (b) the instrument reads every printed slot back to its pool rows (no part unread)
+tests/domain/dailyLifeOffice.test.js  (1)
+    (f) E5: the elder lines need the elders' office, never a headman's C dp-hamlet-5, dp-hamlet-25, dp-village-0 (a Headman's Authority): none of the three prints
+tests/domain/dailyLifeOutsiderUnspokenRecent.test.js  (1)
+    the route and the calm rule, from the slots' own pools (b, d) recent: every born place says the keyed picks of its branches' admitted lines (EMPTY where none is true)
+tests/domain/dailyLifeOwnerSlot.test.js  (1)
+    the chair's crime55 lines K55_0 to K55_3 (B3 F2) K55_0 to K55_3 are in the crime55 pool with LINES-2b ? 6's texts and needs, each beside house: smuggling
+tests/domain/deadReaderRepairs.test.js  (1)
+    currentTensions.title: the arm is deleted at all three readers siegeCapability ? POSITIVE on `description`, NEGATIVE on `title` alone
+tests/domain/defenseEveryBandHasItsLine.test.js  (1)
+    the Economic Survival row prints a sentence under every band (L3) each town prints its Economic Survival line and its posture, named
+tests/domain/defensePostureAgainstItsFacts.test.js  (2)
+    no strong posture beside a defence short of supply the strong pool is not drawn where the Invasion row says the defenders go short
+    the posture line against the facts beside it (F1, both directions of L2) beside a Weak bar the posture draws the line tip's pool; a Well-Defended town at peace keeps the strong pool
+tests/domain/defensePostureReadsBadge.test.js  (1)
+    the posture line reads the readiness badge (L1) each declaration names its line: the pool, the vid and the words it opens with
+tests/domain/defenseStateProseDesk.test.js  (1)
+    DS-DEF-1 ? the posture header, and a BLOCKER that had decayed ? each map entry AGREES with the strategicValue its own terrain carries
+tests/domain/defenseSupplyUnderACrisis.test.js  (1)
+    no well-supplied defence under a siege or a famine (F6) a town at peace keeps the line
+tests/domain/defenseWordsFindings.test.js  (1)
+    the Defense tab says only what the place has over 64 small places, no owned Defense sentence claims a defence, a hospital or an empty store the record lacks
+tests/domain/display/basePowerPoolWords.test.js  (3)
+    DS-GEN-2: every quarrel line names a born power as the table gives Merchants and Military: each line, each slot, the article and the head
+    DS-GEN-2: every quarrel line names a born power as the table gives Nobility and Merchants: each line, each slot, the article and the head
+    DS-GEN-2: every quarrel line names a born power as the table gives a town stored before: the old names take their article too (row 1450)
+tests/domain/display/churchLinesElsewhere.test.js  (3)
+    U1: every traced line prints its plain word in a town of the five, and as stored in the six U1b (2), the confession tie (E-157 point 4 (a)): the one who hears keeps the other's secrets
+    U1: every traced line prints its plain word in a town of the five, and as stored in the six a record that names no culture prints as stored; a template keeps its names
+    U1: the print leaves the services leaf: a South Asian town prints the plain words; a Germanic town as stored
+tests/domain/display/criminalSwayReadsHall.test.js  (1)
+    the "criminal sway" chip reads the hall's rung, never the crime structure alone r2r-village-10: the hall at "equilibrium" gives a lesser agent a voice, and the chip says nothing
+tests/domain/display/dealingShown.test.js  (1)
+    lines that need someone to come in are not dealt in a siege the carts let across at night; the one who has come back
+tests/domain/display/gapLineHousesByKind.test.js  (3)
+    R1: a house of the missing house's trade finishes the work, and one finisher silences the line the four true lines still print (Tanners alone): r2r-town-115, r2s-mass_migration-town-75
+    R1: a house of the missing house's trade finishes the work, and one finisher silences the line the reader's towns: no half-way line beside the house that finishes the work (REVIEW-R2-STAGES finding 1)
+    the half-way line names only the houses the roster lacks by kind (item 1) a true half-way line still prints: r2r-hamlet-16, a stone quarry and no masons
+tests/domain/display/guardLineShips.test.js  (2)
+    the guard line ships finished an eye on the guard assessment takes the finished sentence with it
+    the guard line ships finished the pay line the owner's player view prints is on the players' page
+tests/domain/display/historyShown.test.js  (1)
+    an old record, its names and sentences put right where they are printed a past event is told as past; a tension of today keeps, or takes, the present
+tests/domain/display/noOneRingWhereRingsRival.test.js  (1)
+    no "one ring" where rings rival (#1172, #1202, #716, #750, #813) the reader's towns: one organisation in the 36 (and round three's governed town); rival rings kept in the guard towns
+tests/domain/display/offerStepsServed.test.js  (5)
+    the steps a reader is served a step stands beside a service of the same institution, and leaves without one
+    the steps a reader is served the maker's own files keep every step, there and back; a file made for players is cut as their page is
+    the steps a reader is served the maker's own veil: the law, the rows' prices and the goods' steps are served, the steps of the entries as above
+    the steps a reader is served the readers' record: the law, the rows' prices and the goods' steps are served, the steps of the entries as above
+    the steps a reader is served the shared copy: the law, the rows' prices and the goods' steps are served, the steps of the entries as above
+tests/domain/display/poolSpelling.test.js  (2)
+    a line stored in the older spelling is found as the line of today a founder, an origin, a hook and a tension of before
+    a line stored in the older spelling is found as the line of today a house's and a service's older line is known and prints as today's
+tests/domain/display/priceListNames.test.js  (2)
+    PRICE-NAMES: a printed price-list row is never named by a guess (a) each wrong pair prints no catalogue name it is not (two towns each from the 600)
+    PRICE-NAMES: a printed price-list row is never named by a guess (b) the census: every guessed-only label met in the 600 is in the table (a new label reds until classed)
+tests/domain/display/priceMoves.test.js  (2)
+    what costs more and what costs less a good by its ware and once, any other by its kind; the biggest move first, then the page's order
+    what costs more and what costs less told is only what stands with a price on both sides
+tests/domain/display/tensionCause.test.js  (3)
+    a kind with no table every tension of a born town with a table prints a sentence of its kind; every other reads null
+    force_unpaid_or_cut holds on its served arms alone (CAUSES-PARITY B) the three plain-toPublicSafe faults (PAGE-9 caf3509e7, build/CAUSES-WIRING-PARITY/pairs.2026-11-20.txt) each is reborn with payCut on the owner record, and its c
+    the pick, as measured on every born town and every kind of the table, the sentence is the measure's pick
+tests/domain/dossier/backingBaseYardstick.test.js  (1)
+    the yardstick: the ledger stands closer with the base, by family and by crisis every family of rule and every crisis of the sample
+tests/domain/dossier/storedHookShown.test.js  (2)
+    S-A site 2: a stored hook re-answered on the final record NOT VACUOUS: each named town stores the hook the final record refuses
+    S-A site 2: a stored hook re-answered on the final record THE PDF, handed the gated record (S-A-2: printRecordOf on the caller's thread), prints the owner's hooks; handed the raw record it prints what it is given
+tests/domain/editKit/readyTexts.test.js  (1)
+    each kind, on twelve settlements of every size the pressure line
+tests/domain/editWorldFactResources.test.js  (2)
+    EM-B2b2 ? the DM's nearby-resources word survives resolveResources A2 ? THE NO-EDIT PATH IS UNMOVED: a dormant re-derivation is byte-identical to the PRE-CHANGE step's own output
+    EM-B2b2 ? the DM's nearby-resources word survives resolveResources A6 ? THE MARK IS NOT THE ECHO: the step's own resolved write-back, handed back in as a generation input, resolves exactly as before
+tests/domain/events/rulingPowerWordFollowsShare.test.js  (3)
+    ENGINE-CURE 20 ? after a change of ruling power, the word is the band of the share the clergy's two lines stand by their settler's own predicate, both ways (a raised word the weight line, a lowered word the margins line); the powe
+    ENGINE-CURE 20 ? after a change of ruling power, the word is the band of the share the reader's ten targets, under both causes, are all walked
+    ENGINE-CURE 20 ? after a change of ruling power, the word is the band of the share undo, in canon, restores the roster whole (every target)
+tests/domain/facts/census2dTables.test.js  (5)
+    PRESSURE_SENTENCES (narrativeText.js, R: the rows inside each stressor's closure; carried through textOf) every declaring ledger line is declared in place, exactly (a crisis-keyed pool does not re-declare its key, R-B1)
+    STRESS_DESCS, CULTURE_PROFILES_DAILY and CULTURE_ARCHITECTURAL_DETAILS carry the ledger's declarations every ledger line is at its path, verbatim
+    STRESS_DESCS, CULTURE_PROFILES_DAILY and CULTURE_ARCHITECTURAL_DETAILS carry the ledger's declarations every row declares what the ledger says (R-B1; scoped calm is silence)
+    THORP_PRESSURES and the slave-revolt cells (CENSUS-2d) the thorp fallback's miller line needs a mill (inline, through textOf)
+    the declared sibling sets stand beside their tables every declaring ledger line has its set, exactly; nothing else is declared
+tests/domain/facts/census2eTables.test.js  (6)
+    CHECK_INST_COMPAT_LANDMARKS ? the arrival landmarks (R, inline in structuralValidator.js; carried through textOf) every declaring ledger line is declared in place, exactly; nothing else is
+    PRESSURE_SENTENCES (narrativeText.js, R: the rows inside each stressor's closure; carried through textOf) every declaring ledger line is declared in place, exactly (a crisis-keyed pool does not re-declare its key, R-B1)
+    STRESS_DESCS, CULTURE_PROFILES_DAILY and CULTURE_ARCHITECTURAL_DETAILS carry the ledger's declarations every ledger line is at its path, verbatim
+    STRESS_DESCS, CULTURE_PROFILES_DAILY and CULTURE_ARCHITECTURAL_DETAILS carry the ledger's declarations every row declares what the ledger says (R-B1; scoped calm is silence)
+    THORP_PRESSURES and the slave-revolt cells (CENSUS-2d) the thorp fallback's miller line needs a mill (inline, through textOf)
+    the declared sibling sets stand beside their tables every declaring ledger line has its set, exactly; nothing else is declared
+tests/domain/facts/census2fColour.test.js  (1)
+    R-AO: the read bare lines of the mixed pools are marked colour, and declare nothing the arrival senses
+tests/domain/facts/declarationRegisters.test.js  (1)
+    THE UNDECLARED-LINES REGISTER ? shrink-only a count that fell is re-pinned in the same commit (the register is never left stale)
+tests/domain/facts/missingLeaves.test.js  (2)
+    the founder (pattern 7a: one founder, the "Founded by" row is its home) the kind table classes EVERY line of the founder tables, and nothing else
+    the founder (pattern 7a: one founder, the "Founded by" row is its home) the record's founder and its kind; an unknown line reads as other; no founder is null
+tests/domain/facts/rivalPower.test.js  (1)
+    THE HAZARD (K10): true of the SETTLED record; a line rendered before the powers settle must not be keyed by it the insurgency summary is keyed by it: the strong line with a rival of standing, the plain line without
+tests/domain/facts/seatOutranked.test.js  (1)
+    its one declaring line: DS-POW-4 ? Holding v3 control r2s-under_siege-city-5: the seat stands under a power the page rates higher, so the line is refused there
+tests/domain/facts/textOf.test.js  (1)
+    textOf the arrival tables carry their declarations (CENSUS-2b item 3), each read back to a template
+tests/domain/faithAccessOnlyChurch.test.js  (2)
+    access to a church is access to a church a thorp with a wayside shrine keeps its shrines line
+    access to a church is access to a church an access to the parish church keeps the walk, by its key or the seam's label
+tests/domain/faithAccessUnderSiege.test.js  (2)
+    the access line and the siege the guard: in calm the walk is said
+    the access line and the siege under a siege the people do not walk to the next village
+tests/domain/faithContenderWeight.test.js  (1)
+    M12: the religious contender that outweighs the governor holds the real political weight COLLECTED: the line follows the powers' standing; KEEP: the governor's, or any power's, equal or better keeps "A voice"
+tests/domain/famineStoresOneRounding.test.js  (1)
+    rung 2D ? the held granary and the stores line read one rounding soak1k-1582, -1445, -1678: a famine granary printed as six months is held, and the page says so
+tests/domain/faultsDesks.test.js  (2)
+    13d (FR6): the Unsafe pool's twin `[ledger ? no court or gaol ? no watch]` where its record line was false NEGATIVE: an Unsafe town with a watch and a court does not print it, and each premise alone refuses it
+    13d (FR6): the Unsafe pool's twin `[ledger ? no court or gaol ? no watch]` where its record line was false it is admitted in the three towns where the pool spoke no line, and they print a line the pool admits there, on the record,
+tests/domain/governanceAccount.test.js  (4)
+    the chair's condition (e), 2026-11-09: seed-chosen arrangements of the same facts across seeds the frames vary, and every arrangement carries the same facts
+    the composed governance paragraph "gives them still" follows the sentence on the orders and no other
+    the composed governance paragraph a record with two estranged powers NAMES them, the seat first, the causes before the band
+    the composed governance paragraph merchants the hall has to bargain with over taxes have not broken with it; the consequence is about money
+tests/domain/humanizeEngineTokens.test.js  (1)
+    the authored display lexicon ? typed buckets, closed and enumerable covers EVERY trade-route token the generator can actually produce
+tests/domain/institutionDisplayName.test.js  (1)
+    institutionDisplayName ? the enumeration is pinned to the catalogue the seam's other keys are the urban band's count relabels and the two enforced conditions, every one a live catalogue key
+tests/domain/intentAtlasSoakDistiller.test.js  (1)
+    intent atlas soak prior ? the committed artifact is reproducible the documented default run reproduces the committed distillate byte for byte
+tests/domain/lastDeclare.test.js  (2)
+    LAST-DECLARE item 1: each declaration is the door's, and refuses where its thing is absent the court-and-prison twin needs the prison: printed under a collapsed law where it stands, the line kept where it does not
+    LAST-DECLARE item 1: the first close's rows leave by declaration each cured row: declared, answered, its row gone; without its declaration a hit again (every row read, the failures collected)
+tests/domain/lastVariety.test.js  (2)
+    LAST-VARIETY item 1: two lines at the end of each DS-DEF-3 safety pool each new line prints in a town of the 900, on the record, its public projection and the share veil
+    LAST-VARIETY item 1: two lines at the end of each DS-DEF-3 safety pool the towns that admitted one or two lines at the base admit three or more, on all three forms
+tests/domain/mergeLadderHeldKeys.test.js  (1)
+    EM-R8 ? the escalation ladder never overwrites a HELD key, and the receipt mirrors the merged record A3 ? the mirror: the two counted rows equal the merged record, and no other character moves
+tests/domain/nobodySpeaksLine.test.js  (1)
+    the line of a power with nobody on the page is not said where somebody of the power is on the page, whatever their rank
+tests/domain/oppositeSentencePairs.test.js  (1)
+    DISAGREE: no page prints both sides of an opposite pair ARM 1: the measure's five seeds and the first births of every size print no row's two sides
+tests/domain/people/hallDecidesUnderOccupation.test.js  (3)
+    the hall's none rung claims the criminals' standing only, never that the hall decides for itself r2r-town-16 (guard, calm): the hall line still clears the head, the second and the third
+    the hall's none rung claims the criminals' standing only, never that the hall decides for itself r2s-occupied-city-3 (occupied): the hall line clears the three of the criminals and does not say they decide for themselves
+    the hall's none rung claims the criminals' standing only, never that the hall decides for itself r2s-occupied-town-6 (occupied): the hall line clears the three of the criminals and does not say they decide for themselves
+tests/domain/people/hallLineReadsCrime.test.js  (1)
+    POWERS-14 ? the hall line reads the town's criminal structure every town of the read prints the none rung's line its crime structure admits
+tests/domain/personRenameReachesSentences.test.js  (1)
+    (the file itself)
+tests/domain/plotHooks.test.js  (1)
+    collectPlotHooks: a crisis's cast hooks come first a hand-built town with one crisis and a cast: the hook list leads with the hook naming the holder
+tests/domain/powerKindKeepsOnRename.test.js  (1)
+    (j) a renamed stress power's served kind holds no position of the faces table C dp-village-111's Quarantine Council renamed: the owner keeps the positions under dmFace and its line; the served kind holds none, the shared page no l
+tests/domain/powerProseNameInSentences.test.js  (4)
+    the births: every sentence of this lane names its power in the prose form r2r-city-22 (a patron line (the DM view)): no sentence prints the label, and the prose form prints
+    the births: every sentence of this lane names its power in the prose form r2r-hamlet-18 (a patron line and the people headline (the PDF and the Foundry lede: "..., second of ..., carries the most weight"); the DM view: "holds a th
+    the births: every sentence of this lane names its power in the prose form r2s-politically_fractured-metropolis-77 (quarrel (Third Bloc (Neutrals))): no sentence prints the label, and the prose form prints
+    the births: every sentence of this lane names its power in the prose form r2s-wartime-metropolis-2 (goal, quarrel, quarrel hook, standing (a war)): no sentence prints the label, and the prose form prints
+tests/domain/quickGuideScopeRoster.test.js  (5)
+    a clause that names a house reads the roster a mesoamerican town with no waterworks: "tribute and market"
+    a clause that names a house reads the roster the guard: a town with an aqueduct and a parish church keeps both
+    an office reads the roster, and is not printed in a small place rww-hamlet-succession_void-1: no "bureau" in a hamlet of 31
+    an office reads the roster, and is not printed in a small place the guard: a town with a town hall keeps its bureaux
+    the size rule reaches every frame: a village is small by its tier as well as its people a village of 372: no wards, no quarters
+tests/domain/r3c10FoodLinesTrue.test.js  (1)
+    (e) "game from the woods" only where the record holds woodland the measure's worked example (V dp-thorp-80, a plains thorp of hunting grounds) prints the hunters' game
+tests/domain/r3c8ReaderLinesTrue.test.js  (1)
+    L01: the sixth band says "older than anyone living" only past every living age on the reader's towns: the sixty-to-ninety years say what only the oldest remember, and print
+tests/domain/r3c9ReaderLinesTrue.test.js  (3)
+    n15: a hunted underworld the hall is beating is not said to break its orders the account names no such rival and says no cost of it
+    n240: the faith is not said to have no say in the hall where the record gives it a voice no relationship line says it beside the World/Faith voice the same town prints
+    n240: the faith is not said to have no say in the hall where the record gives it a voice the faith and the hall still stand in each town (the arm reads the pair it means)
+tests/domain/religionLegitimacyFactionKey.test.js  (1)
+    rulerLens reads the canonical governing seat reads the weak elected seat, not the faction that out-powers it
+tests/domain/rumors/rumourNames.test.js  (1)
+    a rumour of two: the NPC whose name gives way leaves the card and the new one stands there; one named twice is named once
+tests/domain/scopeLineNewCultures.test.js  (1)
+    the scope line of the two African cultures says only what the place holds no hillside off the hills, no market where none stands, no ruler or court where no lord or crown rules
+tests/domain/seat/crisisMovesUnsaid.test.js  (4)
+    what a town says by a hidden power, on the reader's face a recent conflict that names a hidden power is not told, nor the pressure line where it is the same; another's stands
+    what a town says by a hidden power, on the reader's face no line on the safety of a town names a hidden power; its other sentences stand
+    what a town says by a hidden power, on the reader's face the word on public order loses the trade with it, in the seat and beside it, and is read by the same band
+    what a town says by a hidden power, on the reader's face where the criminals are the government, the safety line leaves with the word, another power of the trade shown or not
+tests/domain/seat/rulerBornChosenSent.test.js  (1)
+    a place whose government is named for the one who rules the besieged town of a born lady, word for word; under an occupation she answers to the occupiers
+tests/domain/seat/seatTransfer.test.js  (2)
+    (12) U5-CURE (b): THE LAW DARK, the three paths are byte-identical at play time (the chair's condition) no law key: every path, every cause, reads the recorded result (and is stable run to run)
+    (7) the old law is byte-identical for every cause (recorded from the pre-change module) no law key, `_seatLawVersion: 1`, and the string '2' (a foreign value) all read the recorded output
+tests/domain/serviceStopMarks.test.js  (1)
+    on the page Services marks the entry before its description, Institutions after its name
+tests/domain/settlementQuickGuide.test.js  (6)
+    composeSettlementQuickGuide STYLE-2 A?O2: the culture scope line reads tier, terrain and route before it speaks, and the seed picks its frame
+    composeSettlementQuickGuide gives EVERY authored culture profile a phrase, and none of them dangles
+    composeSettlementQuickGuide names the culture's design terms without reading the filing word out
+    composeSettlementQuickGuide pins the authored scope SENTENCES by digest, so a reword is caught and a re-key is not
+    composeSettlementQuickGuide reads the food word from its one home, tonightSheet.js :: foodBandOf, as the Tonight sheet does (R2-CODE-B-6 row 1d)
+    composeSettlementQuickGuide states how a settlement lives as a sentence, over every food-security label
+tests/domain/siegeLinesCure.test.js  (2)
+    a line of the tables is told in quiet times and not in the crisis that makes it false a place held from afar tells no traffic of rents or orders, in any time
+    a line of the tables is told in quiet times and not in the crisis that makes it false the hand-written tables, line by line
+tests/domain/simulationSpine.test.js  (2)
+    the first-contact prose defects DEFECT 1: the strained-by line no longer doubles the frame or mangles case
+    the first-contact prose defects DEFECT 2: the fear line takes the stressor FEAR form, never a description body
+tests/domain/stateProseKernel.test.js  (2)
+    the state-prose reader ? law 6, the index-stable draw ? APPEND-SAFE BY n: a new wording moves about 1/(n+1) of a pool's reads, and every mover moves TO it
+    the state-prose reader ? law 6, the index-stable draw ? UNIFORM ON EVERY POOL OF THREE OR MORE, BY n: each group at its own bound, p = 0.001
+tests/domain/summary/census2gScopeTwins.test.js  (2)
+    row 95 ? the dropped scope slots take a twin that presumes nothing a mesoamerican place with no market prints the twin; with a market, the original
+    row 95 ? the dropped scope slots take a twin that presumes nothing each declared scope carries one twin with no declaration
+tests/domain/summary/quickGuideDeclaredClauses.test.js  (1)
+    row 95: the scope clause is read against the record a mesoamerican place WITH a market prints its market-and-waterworks scope
+tests/domain/tailCorpusDefGuards.test.js  (3)
+    TAIL-CORPUS-DEF: a cured line still prints where it is true batch 5 ? DS-DEF-2::Economic Survival: STRONG v8 at r2r-town-16: a secure food record, no crisis: a lean year would not frighten it
+    TAIL-CORPUS-DEF: a cured line still prints where it is true batch 6 ? DS-DEF-3::Safe v2 at r2r-town-4: a Safe town with a watch: enforcement keeps crime down
+    TAIL-CORPUS-DEF: a cured line still prints where it is true batch 6 ? DS-DEF-3::Very Safe v3 at r2r-town-6: a Very Safe town with its defenders: enforcement outweighs the criminals
+tests/domain/tailCrisisBatch1.test.js  (2)
+    TAIL-CRISIS batch 1: no false crisis line where the town makes it false each FALSE pair does not print the false line, and prints its twin
+    TAIL-CRISIS batch 1: no false crisis line where the town makes it false each KEEP pair keeps its true line
+tests/domain/tailCrisisBatch2.test.js  (2)
+    TAIL-CRISIS batch 2: the scope line names only what the town holds every KEEP sibling still prints
+    TAIL-CRISIS batch 2: the scope line names only what the town holds no FALSE clause prints, and its place is taken by the line the record bears
+tests/domain/tailCrisisBatch3.test.js  (1)
+    TAIL-CRISIS batch 3: the cast hook says its reason of the holder no FALSE words print, and the line the record bears prints in their place
+tests/domain/tailCrisisBatch4.test.js  (2)
+    TAIL-CRISIS batch 4: the stakes say what the record bears; a suppressed faith has no voice every KEEP sibling still prints
+    TAIL-CRISIS batch 4: the stakes say what the record bears; a suppressed faith has no voice no FALSE words print, and the line the record bears prints in their place
+tests/domain/tailCrisisBatch6.test.js  (2)
+    TAIL-CRISIS batch 6: the group's own new lines say only what the record holds no FALSE words print, and what every printing town bears prints in their place
+    TAIL-CRISIS batch 6: the group's own new lines say only what the record holds the true siblings still print
+tests/domain/tailCrisisBatch7.test.js  (2)
+    the revolt's own leadership is never untouched by the revolt each FALSE seed stores "it leads the revolt", keeping the waverer's split (red at 3f45e6fa9: "it could side with either camp") (rows 5-8)
+    the revolt's own leadership is never untouched by the revolt each KEEP seed KEEPS its earlier rule: the leadership outweighs the seat (gains) (every row)
+tests/domain/tailCrisisBatch8.test.js  (5)
+    a power the crisis has not touched prints no stake row r2s-famine-city-89 (famine): The Landed Bloc prints no row (red at aa78d1ec9: "has no stake yet"); the record keeps its split
+    a power the crisis has not touched prints no stake row r2s-under_siege-metropolis-2 (under_siege): The Highborn Circle prints no row (red at aa78d1ec9: "has no stake yet"); the record keeps its split
+    a power the crisis itself raised is never stored as untouched by it r2s-plague_onset-metropolis-1 (plague_onset): The Administrative Circle stores its own stake, keeping the waverer's split (red at aa78d1ec9: "it could side with e
+    a power the crisis itself raised is never stored as untouched by it r2s-plague_onset-metropolis-48 (plague_onset): The Establishment stores its own stake, keeping the waverer's split (red at aa78d1ec9: "it could side with either c
+    a power the crisis itself raised is never stored as untouched by it r2s-slave_revolt-metropolis-0 (slave_revolt): The Independent Bloc stores its own stake, keeping the waverer's split (red at aa78d1ec9: "it could side with either
+tests/domain/tailDefeconDisplayLines.test.js  (3)
+    TAIL-DEFECON-D batch 1: the Defense tab's and the Outlook's lines say only what the record holds #00585 r2r-thorp-27: not "buying in some of what its own land and trades do not provide"; "gets through the year on its own land and 
+    TAIL-DEFECON-D batch 1: the Defense tab's and the Outlook's lines say only what the record holds #B00162 r2s-occupied-town-16: not "criminal ring decides what crime is allowed"; "Crime here is run as a business: its money passes t
+    TAIL-DEFECON-D batch 1: the Defense tab's and the Outlook's lines say only what the record holds #B02441 r2r-city-2: not "A criminal operation with a hold on part of the place or its trade."; "A quarter given over to pleasure: a t
+tests/domain/tailDisplayCivic2Batch1.test.js  (2)
+    batch 1: the threat rows say what the town's own record bears the cured sentences do not print; each row prints its true twin
+    batch 1: the threat rows say what the town's own record bears the true siblings still print
+tests/domain/tailDisplayCivic3V1.test.js  (1)
+    V1: a power named in a sentence takes the one leaf's form CURED (every row) seed: the slashed sentence does not print; what prints instead does
+tests/domain/tailDisplayCivic4BatchB.test.js  (2)
+    batch B: the crime's head, two safety lines <seed> keeps "<kept>" (every KEPT row)
+    batch B: the crime's head, two safety lines <seed>: "<gone>" does not print; "<instead>" does (every CURED row)
+tests/domain/tailDisplayCivicBatch3.test.js  (1)
+    batch 3: a truce with the underworld is not called being at odds the truce rows are not named as at odds; the account still prints
+tests/domain/threatRowsTrueUnderBand.test.js  (1)
+    the seventh seat's cells: the contradicted sentence does not print, and what prints is true each cell's town: its twin prints and the contradicted sentence does not
+tests/domain/tonightConcreteFirst.test.js  (1)
+    R11 ? the Tonight sheet prefers the concrete soak1k-378: the seat (the crisis's target) with an abstract goal, the crisis secret withheld and no temperament on the record is voiced with nothing, never the abstract goal
+tests/domain/townCartographyCalibration.test.js  (2)
+    W2 the frozen measurement is re-measured live every sampled row reproduces its manifest record exactly
+    W8 the drawn corpus does not repeat itself LIVE: each tier's argmax row re-measures at ZERO stacked buildings, and matches its record
+tests/domain/townEdit/addPersonOverlay.test.js  (1)
+    town editor: the political overlay, for the newcomer alone chained adds: some newcomer carries the overlay's secret and presentation; nothing the delta does not list changes
+tests/domain/townEdit/personAttributeConstraint.test.js  (1)
+    a person's constraint the maker's line stands: a person added, a tie changed, a person removed, and the cast dealt anew over a kept person
+tests/domain/townEdit/setQuarrel.test.js  (1)
+    what stands on it afterwards a goal aimed at the other side follows the conflict; one whose power is out of it is dealt again
+tests/domain/traditionDescription.test.js  (6)
+    ONE TOWN, NO SENTENCE TWICE (TRAD-4 unit 10; the chair, reading the owner's thirty): a slot's wording by rotation inside one town THE PAYER RUNS OUT: four rites that pay alike take the three wordings in order and the fourth leaves
+    describeTradition ? a cause only on the two marked pairings (CTR2) A RITE OF THE DEAD carries the siege the record holds, by its name and year, and nothing of who won or what it cost
+    describeTradition ? a cause only on the two marked pairings (CTR2) the dead take the MOST RECENT siege, fire, flood or plague, and no other kind of event
+    describeTradition ? the kinds' totality, fail-closed (TRAD-4 unit 5 item 4; the chair 13:32) a rite of the dead whose only eligible event is of a type with NO phrase prints no cause clause for the reader (never "undefined", never 
+    the reader's dead-cause word rule (TRAD-4 unit 7, the chair's ruling of 13:59 UTC): an event shares NO WORD with any held name THE LEAF: a reader's rite of the dead skips the event named by a hideable house's bare form and keeps t
+    the word rule RE-STATED (ADDENDUM 1, the chair, 15:10 UTC): a word is a run of letters and apostrophes; the whole name stays as a floor CONTROL THAT MUST KEEP ITS CAUSE: a held possessive against an event that only begins with s (
+tests/domain/viabilitySelfSufficientDraw.test.js  (3)
+    CURE-118 (2), amended: no line says a need is bought in dp-hamlet-56: something arrives, and the line printed is true of the facts by the four states
+    CURE-118 (2), amended: no line says a need is bought in dp-hamlet-82: something arrives, and the line printed is true of the facts by the four states
+    CURE-118 (2): "bought in" only where something arrives soak1k-132: nothing printed as arriving, and the verdict says nothing is bought in
+tests/domain/viabilityTruePage.test.js  (20)
+    RULING 122-B-2: no yearly-surplus line beside a place debt in force C dp-thorp-0, dp-thorp-29, dp-metropolis-0, dp-town-13 (a place debt in force): no C3 v1/v2 header, no MODERATE v1/v3 tile
+    RULING 122-B-2: no yearly-surplus line beside a place debt in force the edge: C dp-thorp-24 (nothing laid by alone) still prints MODERATE v1
+    RULING-R B2: no savings or pays-its-way line beside a present place debt or nothing laid by C dp-thorp-264 (the outside_debt tension): the savings and pays-its-way lines stand down, and the rung still speaks
+    RULING-R B2: no savings or pays-its-way line beside a present place debt or nothing laid by C dp-thorp-4 and dp-town-99 (an old Debt Crisis, no hook printed): "pays its way" still prints
+    RULING-R B2: no savings or pays-its-way line beside a present place debt or nothing laid by C dp-village-295 (the outside_debt tension): the savings and pays-its-way lines stand down, and the rung still speaks
+    S-D U2-b: every money-in-hand line of the high rungs stands down beside nothing laid by C:dp-thorp-18: nothing laid by, so PROSPEROUS#5 gives way to PROSPEROUS#6
+    S-D U2-b: every money-in-hand line of the high rungs stands down beside nothing laid by C:dp-thorp-5: nothing laid by, so PROSPEROUS#7 gives way to PROSPEROUS#6
+    S-D U2-b: every money-in-hand line of the high rungs stands down beside nothing laid by V:dp-thorp-11: nothing laid by, so PROSPEROUS#5 gives way to PROSPEROUS#4
+    S-D U2-b: every money-in-hand line of the high rungs stands down beside nothing laid by V:dp-thorp-39: nothing laid by, so PROSPEROUS#7 gives way to PROSPEROUS#4
+    S-D U2-b: every money-in-hand line of the high rungs stands down beside nothing laid by WEALTHY#1 ("reserves deep enough") is refused by `nothing laid by` on a planted Wealthy town with stores of three months
+    S-D U2: the money lines of the high rungs stand down beside a place debt (and beside nothing laid by where ruled) C:dp-thorp-17: PROSPEROUS#3 no longer prints beside the fact that rules it out, and the tile is not empty
+    S-D U2: the money lines of the high rungs stand down beside a place debt (and beside nothing laid by where ruled) C:dp-thorp-5: PROSPEROUS#1 no longer prints beside the fact that rules it out, and the tile is not empty
+    S-D U2: the money lines of the high rungs stand down beside a place debt (and beside nothing laid by where ruled) C:dp-town-141: PROSPEROUS#3 no longer prints beside the fact that rules it out, and the tile is not empty
+    S-D U2: the money lines of the high rungs stand down beside a place debt (and beside nothing laid by where ruled) C:dp-town-141: PROSPEROUS#7 no longer prints beside the fact that rules it out, and the tile is not empty
+    SURVEY S-B-4: each of S-B2's five debt lines prints where the place owes, and is refused by `place debt` where it does not DS-ECO-1::COMBINATION C3: the middle rungs#4: printed on C dp-thorp-0 (owes), refused by `place debt` on C 
+    SURVEY S-B-4: each of S-B2's five debt lines prints where the place owes, and is refused by `place debt` where it does not DS-ECO-1::COMBINATION C3: the middle rungs#5: printed on C dp-thorp-6 (owes), refused by `place debt` on C 
+    SURVEY S-B-4: each of S-B2's five debt lines prints where the place owes, and is refused by `place debt` where it does not DS-ECO-8::COMFORTABLE#5: printed on C dp-village-9 (owes), refused by `place debt` on C dp-thorp-2 (owes no
+    SURVEY S-B-4: each of S-B2's five debt lines prints where the place owes, and is refused by `place debt` where it does not DS-ECO-8::MODERATE#5: printed on C dp-thorp-29 (owes), refused by `place debt` on C dp-thorp-19 (owes nothi
+    SURVEY S-B2: the solvency slots beside a place debt, and beside nothing laid by alone THE EDGE: nothing laid by ALONE may still print the margin line (MODERATE v1); a town with neither prints what it printed
+    SURVEY S-B2: the solvency slots beside a place debt, and beside nothing laid by alone the comfortable towns whose standing tile was EMPTY now speak (their rung is drawn)
+tests/domain/voices/voicePlan.test.js  (11)
+    V-6-b (the chair's ruling V-8, 22:14 UTC): the stability case says V-6's rule exactly (ii) one `anyone` line added to crisis.seat moves a speaker only earlier in a seat card's own order, or along a chain of mouths spent and temper
+    V-9 (1): a version that presumes an organised body declares it, so no one body is never said to have one the sweep's every version holds its words and declares "a body with members and meetings"
+    V-9 (10): where the ruling power holds the seat of another named power, BOTH rows are of the seat C dp-village-8: a governed-side line on the seat's card is never signed by one of the seat
+    V-9 (11): the reader's four surviving mutants, each held by its own case (b) C dp-thorp-17: the household elder's card is said by its face, the seat's holder of another house
+    V-9 (12): "can say" means "can say a line still free on this page"; a card left with no line counts nothing and spends no one V dp-city-40: the Hireling hall (its one person can say no free line) stands silent, uncounted and spend
+    V-9 (13)-a: the seat card's state is the page's own word for the seat (the band the prose reads); Holding draws seat-secure a Contested seat draws seat-contested (C dp-town-27; V dp-town-42, a split seat, on both rows)
+    V-9 (13)-a: the seat card's state is the page's own word for the seat (the band the prose reads); Holding draws seat-secure a Critical seat counts as doubted, where no legitimacy flag says so (C dp-town-533)
+    V-9 (13)-a: the seat card's state is the page's own word for the seat (the band the prose reads); Holding draws seat-secure dp-town-60: a Holding seat's cards are seat-secure, and print neither a contest under way nor a denial of 
+    V-9 (13)-a: the seat card's state is the page's own word for the seat (the band the prose reads); Holding draws seat-secure the two versions that deny any rival hold their words and declare "no rival for the seat"
+    V-9 (2): a seat is said to decide round a table only where its Government house does the five versions hold their words and declare "decides round a table"
+    the chair's ruling V-2: the cause of a crisis never voices it as one who suffers it V-4 (C) narrows it: dp-village-98's target, the peat cutter of the Elders (which LOSE), is no cause; the instigator's own power is
+tests/domain/worldFactRederive.test.js  (1)
+    EM-B2b ? world facts by consequence: the route, the refusals and the stated radius A7 ? THE GOLDENS CANNOT SEE ANY OF IT: both fixtures are byte-identical and a no-layer re-derivation is still the committed golden
+tests/edgeFunctions/aiCharterBundle.freshness.test.js  (1)
+    aiCharter bundle is fresh every input path in the meta still exists on disk
+tests/edgeFunctions/aiGroundingBundle.freshness.test.js  (2)
+    Tier 6.8 ? aiGrounding bundle is fresh every input path in the meta still exists on disk
+    Tier 6.8 ? aiGrounding bundle is fresh the current source tree matches the recorded hash (regenerate via npm run build:edge-shared)
+tests/edgeFunctions/aiOutputSchemaBundle.freshness.test.js  (1)
+    aiOutputSchema bundle is fresh every input path in the meta still exists on disk
+tests/edgeFunctions/edgeSharedBundleReproducibility.test.js  (12)
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiCharterBundle.meta.json NEGATIVE CONTROL: a doctored sourceHash does not satisfy the same check
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiCharterBundle.meta.json every input outside node_modules/ is git-TRACKED (nothing falls through to disk)
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiCharterBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiGroundingBundle.meta.json NEGATIVE CONTROL: a doctored sourceHash does not satisfy the same check
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiGroundingBundle.meta.json every input outside node_modules/ is git-TRACKED (nothing falls through to disk)
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiGroundingBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiOutputSchemaBundle.meta.json NEGATIVE CONTROL: a doctored sourceHash does not satisfy the same check
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiOutputSchemaBundle.meta.json every input outside node_modules/ is git-TRACKED (nothing falls through to disk)
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiOutputSchemaBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) engineBundle.meta.json NEGATIVE CONTROL: a doctored sourceHash does not satisfy the same check
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) engineBundle.meta.json every input outside node_modules/ is git-TRACKED (nothing falls through to disk)
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) engineBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content
+tests/foundry/foundryWorldModule.test.js  (1)
+    foundry-module ? buildJournalDocuments (player variant leaks nothing) still renders the public settlement (not vacuous)
+tests/lib/instantWorld/mundaneRealmAcceptance.test.js  (1)
+    MG-4.2 ? the twin-world envelope: a mundane realm is not a thinner realm the recorded census figures are the ones the harness actually produces
+tests/lib/suggestionWords.test.js  (1)
+    sixty settlements, every kind of suggested line a line of a table finds its words, a composed one is of a kind named above
+tests/pdf/cultureBlockTwoSurfaces.test.jsx  (1)
+    the culture block of the PDF and the journal (EXPORTS-B24 ? B2) r2r-town-6, a town under an Arcane Council: the lordly-court row is not printed; its admitted rows are
+tests/pdf/goldenViewModel.test.js  (2)
+    pdf.6 ? golden snapshot of the SHARED_FIELDS canon values canon values for the fixed seed are golden (review any change, do not auto-update)
+    pdf.6 ? render-leaf: pinned values reach the rendered PDF section the headcount totals reach the Overview chapter
+tests/pdf/governmentInPrint.test.jsx  (1)
+    the head of the Power page, in print the government, the power in the seat and the ruler, each its own line, and the line why
+tests/pdf/headlinesTrueToSection.test.js  (1)
+    AR-20: the Resources head names export potential as potential Uaxachuitz (ACCEPT B W3-3): the goods and the depleted grounds, in the section's words
+tests/pdf/pdfCureFoodBalanceImports.test.jsx  (1)
+    AR-18: the chapter says nothing of the level food balance, neither that a town feeds itself nor that it buys food in Uaxachuitz (ACCEPT B W3-3): imports a third of its need, and is not said to feed itself
+tests/pdf/pdfCureGoalResourceKeys.test.jsx  (1)
+    AR-25a: a person's motivation, on the PDF and in the Foundry journal Golemiposad (pdfcure-town-249): the stored goal holds the key; no printed surface does
+tests/pdf/printedDossierCures.test.jsx  (1)
+    the outlook 1570: no heading on magic where nothing stands under it
+tests/pdf/recordBatteryReceiptOnly.test.jsx  (1)
+    the record battery prints on the DM receipt only the PDF chapter prints no coherence box and no record battery judgment
+tests/pdf/tailDisplayCivic4V11.test.jsx  (2)
+    V11: the exports name a nearby resource by the catalogue's label kept: the journal still prints its nearby-resources row
+    V11: the exports name a nearby resource by the catalogue's label r2r-city-20: the journal prints "Mountain pass", never "Defended Pass"
+tests/pdf/tailExportsPdf2Batch2.test.jsx  (3)
+    TAIL-EXPORTS-PDF-2 batch 2: the crisis leaf on the PDF's rows, the cover's export, a criminal house by its label every CALM row: no mark, no head line (every row runs; each failure names its seed and surface)
+    TAIL-EXPORTS-PDF-2 batch 2: the crisis leaf on the PDF's rows, the cover's export, a criminal house by its label every KEEP row: keep (every row runs; each failure names its seed and surface)
+    TAIL-EXPORTS-PDF-2 batch 2: the crisis leaf on the PDF's rows, the cover's export, a criminal house by its label every NOT row: not printed (every row runs; each failure names its id, seed and surface)
+tests/pdf/tailExportsPdf3Batch3.test.jsx  (2)
+    TAIL-EXPORTS-PDF-3 batch 3: the leaf's second cause, ENTREP?T by the page's chains, the origin heading each KEEP row: the true sibling still prints (every row)
+    TAIL-EXPORTS-PDF-3 batch 3: the leaf's second cause, ENTREP?T by the page's chains, the origin heading each NOT row: not printed, and what prints instead does (every row)
+tests/pdf/threatAssessmentTwoSurfaces.test.jsx  (1)
+    the threat assessment speaks of clergy and defenders only where they stand (EXPORTS-B1), on the tab and the PDF the guard: a village whose own parish church stands keeps the clergy line (r2s-under_siege-village-0)
+tests/property/dmLayerGoldenIsolation.test.js  (1)
+    EM-B2a4 ? the DM layer, its pin bag and the golden isolation property A7 ? THE ISOLATION PROPERTY: a dormant layer is the committed golden on EVERY corpus row, and a one-root layer moves that root
+tests/property/dossierProseManifest.test.js  (7)
+    the classifier ? what KIND of movement, per cell a sentence of the original reads the original, though the shorter twin matches it too (DS-POW-5 council v2, v6)
+    the classifier ? what KIND of movement, per cell a sentence of the twin reads the twin (DS-POW-5 council v6)
+    the classifier ? what KIND of movement, per cell two templates of EQUAL literal text matching one sentence still red the arm (the law can still fail)
+    the composed-prose manifest ? the DRIFT corpus, both audiences ? THE DRIFT ARM: no row added, no row removed, no row moved
+    the composed-prose manifest ? the DRIFT corpus, both audiences ? THE PROVENANCE REFUSES A FIXTURE ITS RECORDER DID NOT WRITE
+    the composed-prose manifest ? the DRIFT corpus, both audiences ? THE DRIFT CORPUS CARRIES FOUR SEEDS, and the tally is derived rather than described
+    the two controls no one-audience manifest can see ? THE MIXED-POOL AUDIENCE ARM: the two faces differ only where a pool is mixed
+tests/property/editCorpusRatchet.test.js  (6)
+    the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group
+    the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named
+    the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus A5 a chain is deterministic, undo then re-edit reproduces the town, and the ordered pairs are counted
+    the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus A6 the order rule second arm is zero on the layer channel and counted on the config channel
+    the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus A7 the honesty figures are re-measured and the ride-along has its first population in the chain
+    the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus A8 the family declared instruments hold at this seam
+tests/property/espionageDormancyFence.test.js  (1)
+    FENCE 1 (REPLACED) ? the driven byte-identity golden, and the chain that terminates THE DRIVEN GOLDEN: 360 settlements at this tip hash to the PRE-COUPLING corpus
+tests/property/generatorGoldenMasterLit.test.js  (1)
+    generator golden master, lit (the 609 configurations born through birthConfig) every config, born through birthConfig, produces byte-identical output to the lit golden master
+tests/property/heraldKnowledgeDeskGolden.test.js  (1)
+    the knowledge desk ? the non-omniscient Herald golden (captured first, byte-stable after) THE REFILE MOVES NO CONTENT BYTE, AND EXACTLY THE DECLARED ITEMS CHANGE DESK
+tests/security/crisisHookPrintGate.test.jsx  (3)
+    S-E-3-a: the crisis hook re-answered on the final record, on every surface the Crisis tab prints the twin, not the stored hook
+    S-E-3-a: the crisis hook re-answered on the final record, on every surface the PDF prints the twin, not the stored hook
+    S-E-3-a: the crisis hook re-answered on the final record, on every surface the one reader prints the twin, and the stored record is untouched
+tests/security/dmEditDefenseCopies.test.jsx  (1)
+    S-A-5: a house's copy is the same house: the DM's words print as typed on every surface NOT VACUOUS: the town holds no gate, the watch has a Defense copy, and the unedited town prints the twin
+tests/security/editKitCarryFold.test.js  (1)
+    the people regenerated: the fold carries the share's hides and showings a kept person who moves is hidden after, and the old place too; a showing follows them; a showing on a replaced person is gone
+tests/security/editKitRegenReport.test.js  (1)
+    the block drawn on the card that says what a regeneration changed one line a thing, under its label, in the card's own form
+tests/security/editTabsSpokenNames.test.js  (1)
+    a guard of a measure sent by message no name-shaped string of any catalogue is changed by the size word the settlement speaks, but the phrases listed
+tests/security/fractionalRosterPrints.test.js  (1)
+    a roster with a fractional figure still prints (b) campaigns advanced twelve months: every member's players' page prints its powers, whole shares summing to 100, and no stamped sentence says the seat has no rival while its page re
+tests/security/houseDescEyeClosed.test.jsx  (1)
+    the Descriptions eye, closed, on the players' page at rest and with the eye open, the entry a house's links reach prints the house's own line
+tests/security/playerBookFeedAtRest.test.js  (1)
+    a file made for players is made from the same record as the players' page at rest real campaigns: the lines a players' book drops are the accepted ones
+tests/security/readersFace.pglite.test.js  (1)
+    254: the server's face is the browser's places born with another power in the seat, by every way of ruling: the same record and the same ids, word for word
+tests/security/readersFaceHides.pglite.test.js  (1)
+    254: a hide holds at the card's true address every card closed at its true address: no whole card on the listed read, the page's own copy and the private link (the towns born with a hidden power)
+tests/security/readersFaceWhole2.test.js  (1)
+    the reader's face, whole (places 100 to 199) the reader's face has the honest twin's keys
+tests/security/servedFormerNames.pglite.test.jsx  (1)
+    (i) a name a power carried before its maker renamed it is hidden with it no leaf or key served carries a form of an earlier name, on every road and through the door, held copies included; the control carries one
+tests/security/tieTextNamesNoWithheldTitle.test.jsx  (1)
+    a tie's text on the players' record at rest names no role or title the record withholds from its own people CONTROL: a shown person's title prints by name, on the card and in the tie's text (veil-cure-2-town-plain, Gauraka from Ho
+tests/store/chronicleEveryDoor.town.test.jsx  (1)
+    a town under siege: every kind of the change pages remove-institution
+tests/store/curatedForgeOwnChoices.test.jsx  (1)
+    (B) exact is exact the exact settlement is the same with an empty designer and with a full one, and the full one stands
+tests/store/generateStrayConfigSeed.test.js  (1)
+    a stray config `seed` never breaks generation neither fork surface puts `seed` into its config patch
+tests/store/npcStateRegenRebind.test.js  (2)
+    REGEN ? a person's world state follows the person, and the stranger inherits nothing a graduated keeper keeps ONE durable identity across the slot move
+    REGEN ? a person's world state follows the person, and the stranger inherits nothing npcStates re-key the keeper, drop everyone replaced, and never cross settlements
+tests/store/pairSave.test.js  (1)
+    a conflict its maker changed, or wrote words on, and an institution that comes afterwards stays as they made it, in both its homes, where the forged one would have moved
+tests/store/pinnedNpcRegenRemap.test.js  (1)
+    REGEN ? a pin follows its subject through the roster reroll a pinned, authored NPC keeps its pin when the reroll moves its id
+tests/store/powerRenameNameWhole.test.jsx  (2)
+    (a) the narrated page prints the typed name C dp-city-39: "The Mages' Compact" renamed "Q"
+    (b) the record's tension roster takes the typed name C dp-hamlet-56: "The Highborn Circle" renamed "Ashen Hand"
+tests/store/sampleForkPriorities.test.js  (1)
+    a Founding World fork keeps the card's five priorities both fork doors pass the sample-fork intent (the condition is reached from each)
+tests/ui/aboutManifesto.test.jsx  (1)
+    About: the exact-town replay replays the fixture seed as a curated fork, with its birth's recorded mode
+tests/ui/compendiumEntryCensus.test.jsx  (1)
+    the Compendium entry census (every entry reachable from the hub, entry for entry) reaches the same entries as the base, by id and name, in the same sections
+tests/ui/compendiumGrammar.test.jsx  (7)
+    the Calamity section on the Institutions page's pattern the lead, an index of its classes, a head and a roll a class, each flavour at its address
+    the Compendium front page in the grammar stands on the grammar's root and sheet, with the grammar's head
+    the Institutions section in the sample's form stands on the reading sheet with the product's line first among the opening lines
+    the Institutions section in the sample's form under a search, shows exactly the rows the page showed before its rebuild (pinned by id), its counts equal to them
+    the Living World section on the Institutions page's pattern under a search, shows exactly the rows the page showed before its rebuild, open, its counts equal to its rows
+    the Powers section on the Institutions page's pattern under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows
+    the entry page /compendium/tier-village in the sample's form prints the words the pass ruled, to the character (2,100 characters)
+tests/ui/compendiumOneOrder.test.jsx  (1)
+    C3: one order on every section page Institutions: the line, then the opening line, then the count, the index, the filter directly above the list
+tests/ui/defenseTabFlow.test.js  (1)
+    DS-DEF-9 at viability.magicDependency ? the registry's first cross-tab row the `magicDependency false` reading DRAWS ? it is a finding, not an absence
+tests/ui/hamperInstitutionWord.test.jsx  (1)
+    row 7 of W3: the event composer says "hamper" where it said "impair" the registry and the two edge bundles that carry its label stay byte for byte as at the base
+tests/ui/homeLanding.test.jsx  (2)
+    HomeLanding ? scrollable landing the samples carry no dummy button; the forge-exact control is a real button
+    HomeLanding: the Realm's paragraph is the ruled line (the strict pass, unit A, ruled line 24) desk: the paragraph prints the ruled line, to the character, and the second paragraph is gone
+tests/ui/howToUseLivingWorld.test.jsx  (1)
+    What this Is ? the trust page the manifesto moved to renders the derivation mechanics linearly, with no collapse state at all
+tests/ui/libraryLivingSurface.test.jsx  (2)
+    SampleDashboard ? the fork destination matches the tier a signed-in keeper still forks into their own saves
+    SampleDashboard ? the fork destination matches the tier anon ? forks into a draft, never "your own saves"
+tests/ui/oneWordEverywhere.test.jsx  (2)
+    a house the siege has stopped: the mark, then the line of ordinary times a line the late table holds gives way too, and one a culture words its own way
+    a house the siege has stopped: the mark, then the line of ordinary times on the page, in the PDF and in the journal; the record's own line stays the siege's
+tests/ui/pricesOnPages.test.jsx  (2)
+    the prints the PDF: a price follows the name only where it isn't the usual one, after the entry's mark
+    the prints the journal: a price follows the name only where it isn't the usual one, after the entry's mark
+tests/ui/servicesTogglePanelKey.test.jsx  (1)
+    ServicesTogglePanel toggle-key contract force-all writes toggles keyed by svcKey, not the leading display name
+tests/ui/shareSheetClosesServed.pglite.test.jsx  (1)
+    the ruler, the power in the seat and a quarrel of it, closed in the sheet a crime seat as forged, and a place with a hidden holder: none of the three is sent whole on any page
+tests/ui/suggestionTallyTownPages.test.jsx  (1)
+    the names a Save adds and removes who rules and by what government, on the powers' page
+tests/ui/tieFaceServed.test.jsx  (1)
+    a tie on the served page and in the print hidden stays hidden, shown stays shown
+
+IN THE BROWSER (e2e), from the same run; several are cured on lane/last-checks-2026-12-25 and lane/chair-tests-2026-12-25 (look there first: they are not the wording's):
+e2e/blot-grey.spec.js:135  the fade is the ink time, and none where less motion is asked
+    Error: expect(received).toBe(expected) // Object.is equality?Expected: "0.18s"?Received: "0.6s, 0.18s"
+e2e/bookmarks-one-spot.spec.js:212  a short window: whole between the header and the footer strip, else its list scrolls inside it
+    Error: expect(received).toEqual(expected) // deep equality?- Expected - 1?+ Received + 4?- Array []?+ Array [?+ "saved 1440x360 @0: the actions' foot 318.7 past the box's 306.0",?+ "saved 1440x360 @0: the box itself overflows (a second scroll inside it)",?+ ]
+e2e/box-action-lines.spec.js:93  at 1440: a made draft unsaved and saved, then its saved page: one line each, at the links' pitch, inside the box
+    Error: the saved page's one line while purchases are closed?expect(received).toEqual(expected) // deep equality?- Expected - 0?+ Received + 1? Array [?+ "Change settlement",? "Hide marks",? ]
+e2e/box-action-lines.spec.js:93  at 1920: a made draft unsaved and saved, then its saved page: one line each, at the links' pitch, inside the box
+    Error: the saved page's one line while purchases are closed?expect(received).toEqual(expected) // deep equality?- Expected - 0?+ Received + 1? Array [?+ "Change settlement",? "Hide marks",? ]
+e2e/box-action-lines.spec.js:231  (R3) where a line still does not fit, only its quiet word takes a second line under the words, at the links' pitch; the words whole on the first, no "?"
+    Error: expect(locator).toHaveText(expected) failed?Locator: locator('aside.lk-dr .lk-dr__actions .lk-act__press')?Timeout: 5000ms?- Expected - 0?+ Received + 1? Array [?+ "Change settlement",? "Hide marks",? ]?Call log:? - Expect "toHaveText" with timeout 5000
+e2e/dossier-bookmarks.spec.js:84  the maker's saved page, open and hidden, at two windows
+    Error: expect(received).toEqual(expected) // deep equality?- Expected - 1?+ Received + 6?- Array []?+ Array [?+ "1366 at 0.25: the panel's top 88.796875, its spot 190.375",?+ "1366 at 0.75: the panel's top 88.796875, its spot 190.375",?+ "1920 at 0.25: the pan
+e2e/engine-remote-flagged.spec.js:120  (c) a sample settlement's "Forge your own" produces a dossier, made by the function
+    Error: expect(locator).toBeVisible() failed?Locator: getByRole('region', { name: 'Sample settlements' }).getByRole('button', { name: /^Forge your own / }).first()?Expected: visible?Timeout: 15000ms?Error: element(s) not found?Call log:? - Expect "toBeVisible" 
+e2e/frame-floating-panel.spec.js:72  the maker's saved page
+    Error: expect(received).toEqual(expected) // deep equality?- Expected - 1?+ Received + 3?- Array []?+ Array [?+ "the panel scrolled 700: its top 89, its spot at rest 190",?+ ]
+e2e/library-lines.spec.js:173  with the column "Status": no line can be pushed sideways, nothing runs out of the sheet, "Visit" and "Delete" are a pair, at every width
+    Error: 601, at rest: Nebawhcsnefohreiemeggurb: of one size, side by side?expect(received).toEqual(expected) // deep equality?- Expected - 1?+ Received + 1? Array [?- true,?+ false,? true,? ]
+e2e/library-lines.spec.js:173  without the column "Status": no line can be pushed sideways, nothing runs out of the sheet, "Visit" and "Delete" are a pair, at every width
+    Error: 601, at rest: Nebawhcsnefohreiemeggurb: of one size, side by side?expect(received).toEqual(expected) // deep equality?- Expected - 1?+ Received + 1? Array [?- true,?+ false,? true,? ]
+e2e/paper-edge-straightness.spec.js:233  the landing's fourth sheet at 1440: no side read reads as a straight line
+    Error: the landing's fourth sheet foot@0.85: longest run inside 4 px?expect(received).toBeLessThan(expected)?Expected: < 200?Received: 269

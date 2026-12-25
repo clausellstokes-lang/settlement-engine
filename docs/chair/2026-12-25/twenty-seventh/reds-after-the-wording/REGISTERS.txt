@@ -1,0 +1,176 @@
+RED AT a923510b5d AND NOT RED BEFORE THE WORDING PASS: the list for WORDS REGISTERS
+120 cases in 52 files, from the full run over the tree of a923510b5d. What you have cured since needs nothing.
+A file stands once, its red cases under it. "?" stands for a character that is not plain ASCII.
+
+tests/architecture/powerKindNameReads.test.js  (2)
+    a power's kind is read off its name only in the leaf, or where listed with its reason (POINT 124b K3, A4) every file that reads a power's name by a regex or a name table is listed, at its count
+    a power's kind is read off its name only in the leaf, or where listed with its reason (POINT 124b K3, A4) the list shrinks with the code: no row outlives its reads, none counts more than the file holds
+tests/copy/compendiumWordsBritish.test.js  (2)
+    SPELLING 4 (G): the Compendium prints British the generated data: magic's legality reads "practising" and "honoured"
+    SPELLING 4 (G): the Compendium prints British the source: magic's legality reads "practising" and "honoured"
+tests/copy/cultureLinesBritish.test.js  (8)
+    SPELLING 4 (C): the four culture lines print British, key and value together the profiles hold the British line, not the American one: A fortified high precinct overlooks the market, theater, and workshops; where geography permits
+    SPELLING 4 (C): the four culture lines print British, key and value together the profiles hold the British line, not the American one: causeways and managed water divide the settlement into organized neighborhoods
+    SPELLING 4 (C): the four culture lines print British, key and value together the profiles hold the British line, not the American one: fountains, steps, and reused columns give the civic center a layered age
+    SPELLING 4 (C): the four culture lines print British, key and value together the profiles hold the British line, not the American one: shaded bazaar fronts open toward tanks, wells, and neighborhood shrines
+    SPELLING 4 (C): the four culture lines print British, key and value together the sibling table is keyed by the British line, its own row and its twin meeting it: A fortified high precinct overlooks the market, theater, and worksho
+    SPELLING 4 (C): the four culture lines print British, key and value together the sibling table is keyed by the British line, its own row and its twin meeting it: causeways and managed water divide the settlement into organized nei
+    SPELLING 4 (C): the four culture lines print British, key and value together the sibling table is keyed by the British line, its own row and its twin meeting it: fountains, steps, and reused columns give the civic center a layered
+    SPELLING 4 (C): the four culture lines print British, key and value together the sibling table is keyed by the British line, its own row and its twin meeting it: shaded bazaar fronts open toward tanks, wells, and neighborhood shri
+tests/copy/houseDescBritish.test.js  (1)
+    SPELLING 3 (B): a house's description prints British at the one reader; the stored line stays ARM 1: every line the tables hold prints with no American form (not vacuous: the older lines hold them)
+tests/copy/landingClaimsParity.test.js  (1)
+    landing copy ? claims-vs-enforcement parity (bar 13) 'Forge this exact village' is backed by the golden master, and the seed's sentence is gone
+tests/copy/landingProseGrounding.test.js  (3)
+    the keys the rewrite retired stay retired no landing section carries a copy key that nothing renders
+    the landing prose quotes the fixture it is about the 01 body previews the receipts ?02 prints, in the engine's own terms
+    the landing prose quotes the fixture it is about the realm line names no town and no span the advance card could contradict
+tests/copy/legalTextPin.test.jsx  (4)
+    the legal text is pinned to the character the Privacy page prints exactly its pin (legal-privacy.txt)
+    the legal text is pinned to the character the Privacy page with the check of a person on prints exactly its pin (legal-privacy-human-check.txt)
+    the legal text is pinned to the character the Privacy page with the forge on the server prints exactly its pin (legal-privacy-server-forge.txt)
+    the legal text is pinned to the character the Terms prints exactly its pin (legal-terms.txt)
+tests/copy/livingWorldClaim.test.js  (1)
+    P10: the living realm is sold as the code runs it Pricing says time has passed when you come back, and names no server
+tests/copy/voiceMechanics.test.js  (2)
+    E2 voiceMechanics ? src/data + src/domain string-literal ratchet (shrink-only) per-file debt exactly matches the baseline (grew ? rewrite; fell ? bank the win)
+    E2/Tier-5 voiceMechanics ? src/generators string-literal ratchet (shrink-only) per-file generators debt exactly matches the baseline (grew ? rewrite; fell ? bank the win)
+tests/copy/wordsBuildC.pins.test.js  (4)
+    WORDS-BUILD C: every ruled row it built stands in the source PLAIN-REST-1 1010: src/components/about/CompareSection.jsx
+    WORDS-BUILD C: every ruled row it built stands in the source PLAIN-REST-1 32330: src/data/roadmapLedger.js
+    WORDS-BUILD C: every ruled row it built stands in the source PLAIN-REST-1 3552: src/components/howto/AboutManifesto.jsx
+    WORDS-BUILD C: every ruled row it built stands in the source PLAIN-REST-1 3565: src/components/howto/ForgeExactDemo.jsx
+tests/docs/compendiumDataFreshness.test.js  (1)
+    Compendium data ? the drift contract the committed artifact is byte-identical to a fresh generation
+tests/lint/claimExclusions.walker.test.js  (2)
+    the table of exclusions: a line that asserts a tabled claim declares it every state-prose line that asserts a side declares it, stands on it by its key, or is allowed by name
+    the table of exclusions: a line that asserts a tabled claim declares it the allow-list names only lines that exist and still assert their side (no stale row)
+tests/lint/contractTestAntiVacuity.walker.test.js  (1)
+    contract-test anti-vacuity walker Rule 2 ? no exhaustive claim is backed by a local literal in a non-deriving file
+tests/lint/domainAnyCastBaseline.test.js  (4)
+    domain any-cast ratchet ? `--update` refuses to bank a declared overrun ? every LIVE declared row is refused against the LIVE register
+    domain any-cast ratchet ? frozen baseline governance baseline exactly matches the tree (airtight against any drift mode)
+    domain any-cast ratchet ? frozen baseline governance no file exceeds its baseline (new files get 0) ? fix the types, do not widen
+    domain any-cast ratchet ? the declared-overrun ledger is honest ? no UNDECLARED file exceeds its baseline (the ledger is the only widening path)
+tests/lint/economyReadModelCoverage.walker.test.js  (1)
+    economy read-model census ? fail closed on an unclassified reader EXACT SET: every economy reader is classified, and no classification is stale
+tests/lint/editDeclarations.walker.test.js  (1)
+    EM-A1 ? the declaration walker: pools, the pencil, the root join and the writers A8: EM-B2b ? every world fact's inputKey is READ by the step its own tier1 names, the three superseded spellings are refused, and the lookahead is lo
+tests/lint/entropyRootCensus.walker.test.js  (1)
+    EP-0 ? the closure record, re-run rather than transcribed `createPRNG(` sites: 49 in src/domain, 67 whole-src; `generateSeed()` 11 hits / 8 call sites
+tests/lint/factLayers.walker.test.js  (1)
+    nothing reads at or above its own layer (shrink-only) POOLS: the tree reads exactly the register, with no pool unplaced and no atom unlayered
+tests/lint/generationForkRegistry.contract.test.js  (1)
+    EM-P2 ? the generation fork register: totality, derivation, and Tier 2 against source A2 ? totality by construction: the register's pair set is the live registry's, in both directions and in its order
+tests/lint/heldKeyWriterCensus.walker.test.js  (1)
+    EM-R1 ? the writer census of every held key A3 ? the FUNCTION-LEVEL roster is live and exact, and its discovery set is closed
+tests/lint/institutionLabelSeam.census.test.js  (2)
+    the institution label seam ? the WORD does not reach a reader the four surfaces ?934.22 cured stay cured
+    the institution label seam ? the habitat is exactly the frozen one no surface prints a raw institution name outside the reasoned rows
+tests/lint/mutationCoverageManifest.test.js  (2)
+    mutation-coverage manifest ? the totality contract (E-A) TOTALITY: every enumerated invariant file has a manifest entry
+    mutation-coverage manifest ? the totality contract (E-A) no stale entries: every manifest invariant key is an enumerated, existing file
+tests/lint/nameListColumns.walker.test.js  (2)
+    THE NAME-LIST CENSUS ? every dossier list of short rows is ruled on TOTALITY: every list site the scan finds carries a written verdict
+    THE NAME-LIST CENSUS ? every dossier list of short rows is ruled on no stale rulings: every RULED key is a site the scan still finds
+tests/lint/negativeAssertionAnchor.walker.test.js  (3)  CLOSED: leave it, the chair knows
+    negative-assertion anchor walker (habitat removal) inventory honesty: every frozen row still exists and still offends at its count
+    negative-assertion anchor walker (habitat removal) no NEW un-anchored negative assertion anywhere in the test corpus
+    negative-assertion anchor walker (habitat removal) the generation-facing quarantine is EXACT (a new, grown or unbanked offender reds)
+tests/lint/newsHeadlineContract.walker.test.js  (1)
+    (the file itself)
+tests/lint/newsVoiceContract.walker.test.js  (1)
+    (the file itself)
+tests/lint/oneSpelling.walker.test.js  (3)
+    THE ONE SPELLING: British in every word a person reads, the -ize ending kept THE PLANT, run in memory: a new American line is red, and a key, a joined word and CSS stay out of reach
+    THE ONE SPELLING: British in every word a person reads, the -ize ending kept ? every American form in the walk has its row (a new one is written British, or brought to the chair)
+    THE ONE SPELLING: British in every word a person reads, the -ize ending kept ? no stale row: a cured string leaves the register (shrink-only)
+tests/lint/pageClashCensus.walker.test.js  (1)
+    the page clash census holds its register the fixed sample, rendered as the app renders it, prints exactly the register's rows
+tests/lint/partyPlacingLines.walker.test.js  (4)
+    POINT 128 U1: no line of the town places the party every span that names the party is EXEMPT or OWED (a new one reds)
+    POINT 128 U1: no line of the town places the party exact, as a multiset (a span printed twice is listed twice), and never vacuous
+    POINT 128 U1: no line of the town places the party the EXEMPT list is exact: each row is still in the tree
+    POINT 128 U1: no line of the town places the party the OWED list only shrinks: each row is still in the tree (strike it when cured)
+tests/lint/personMentionCase.walker.test.js  (2)
+    every template with a person's slot (the ties and the wants) CLASSED + PRINTED: the ties (npcData.js :: STRESS_ECONOMIC_EFFECTS, HANDLER_TIE_ARCHETYPES)
+    every template with a person's slot (the ties and the wants) THEY: every later mention with a they-form in its clause is classed by template id; a THEY_BOUND mention takes the next rung, not the pronoun (ties and wants, both gende
+tests/lint/poolDominance.walker.test.js  (3)
+    no drawn pool prints more of one line than its register allows every drawn pool has a row, and every row is a drawn pool
+    no drawn pool prints more of one line than its register allows no ceiling sits loose above its measure
+    no drawn pool prints more of one line than its register allows no pool rises above its ceiling beyond its own noise, or crosses into dominance, on both readings; none collapses
+tests/lint/presumedThings.walker.test.js  (7)
+    ARM 1 ? the source the admitted instruments: each reads EXACTLY its named counts, and only these four are admitted
+    ARM 1 ? the source ? every source literal that names a thing declares it, or has its row
+    ARM 1 ? the source ? no stale row: a cured line leaves the register in its own commit
+    ARM 2 ? the printed corpus ? every line printed where its thing is absent has its row
+    ARM 2 ? the printed corpus ? no stale row: every arm-2 row still covers a printed line
+    ARM 3 ? the strip ban (W2-B-DECLARE item 3; record 288, ruling 1, B (iii)) ? no stale strip row, and every row names one of the two reasons (or a ruled after-base reason of the register)
+    ARM 3 ? the strip ban (W2-B-DECLARE item 3; record 288, ruling 1, B (iii)) ? no strip without its row: a new unwrap of a pool, in a shape the ban names, is red (draw it through a door)
+tests/lint/priceLines.walker.test.js  (1)
+    a sentence that states a price every allowance covers a sentence that needs it
+tests/lint/proseComposed.walker.test.js  (2)
+    A0b ? the text claims every declared field and no other ? THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+    GUARD THE GUARD ? the inputs this file judges are the real ones the corpus, the census and the relation leaf are the shipped ones, not empty stubs
+tests/lint/proseCorpusBytes.test.js  (2)
+    the prose byte ratchet ? the roster and the measurement (ARCH ?10) GZIP sits inside the 1 % band around its committed figure
+    the prose byte ratchet ? the roster and the measurement (ARCH ?10) RAW is EXACT: above fails, below demands the row be lowered
+tests/lint/proseDrawnAnchors.walker.test.js  (3)
+    proseDrawnAnchors ? a literal state-prose sentence may not be a test anchor no NEW file carries a literal state-prose anchor, and no frozen row grows
+    proseDrawnAnchors ? a literal state-prose sentence may not be a test anchor the frozen roster is SHRINK-ONLY: no row names a file the scan no longer finds
+    proseDrawnAnchors ? a literal state-prose sentence may not be a test anchor ? the six files car 8a-13 cured are held at EXACT ZERO
+tests/lint/proseEntryContradiction.walker.test.js  (4)
+    THE ANTI-VACUITY GUARD ? the walker must fail on the corpus it ships beside ANCHOR 5 (CLERK-LAWS ?2.4.1) ? the C3-LEXICAL class, and why the census reads ZERO C3 findings
+    THE ANTI-VACUITY GUARD ? the walker must fail on the corpus it ships beside THE QUALIFY ARM on the shipped `DS-POW-5::theocracy` variant ? a trailing coordinate
+    the corpus loaders ? fail-closed, and counted against the probe joins every annex row to its projected twin, so a breach can be cited by line
+    the corpus loaders ? fail-closed, and counted against the probe loads every home and reproduces the projection's own arithmetic
+tests/lint/proseFamilyContract.walker.test.js  (1)
+    (the file itself)
+tests/lint/proseMoveGrammar.walker.test.js  (4)
+    the PROVENANCE detector cites the twelve holder kinds and nothing wider (SITTING ?R c-16) U5 ? the reading does not depend on the row's PRIORITY POSITION
+    the PROVENANCE detector cites the twelve holder kinds and nothing wider (SITTING ?R c-16) splits the shipped citations as THREE INTEGERS beside the total: kind-only 7 ? generic-only 0 ? both 0
+    the four negative controls and the positive one (MOVE-GRAMMAR ?4.4, as the sitting re-cut them) CONTROL 4 ? today's R1 leaves reproduce PROBE_ALL's two figures EXACTLY, with the segment definition pinned
+    the four negative controls and the positive one (MOVE-GRAMMAR ?4.4, as the sitting re-cut them) CONTROL 4, SECOND HALF ? the R1 leaves RED ON ARM E, which is what the control actually says
+tests/lint/proseWaveGate.walker.test.js  (1)
+    the CARTESIAN unit set is the attach set times the spines times the faces ? ONE UNIT BUILDER: the gate and the lib agree on EVERY pool of a section
+tests/lint/proseWiringCensus.walker.test.js  (7)
+    SEAM car 5b ? THE HOLDER CENSUS: the source of each construction (SITTING ?Q) ? THE DRY READ: both modes, and the one that writes is not among them
+    SEAM car 5b ? THE HOLDER CENSUS: the source of each construction (SITTING ?Q) ? A CAPTURED RULING STRUCTURE MAKES THE STATE ORGANS INTERESTED, AND NO OTHER KIND
+    SEAM car 5b ? THE HOLDER CENSUS: the source of each construction (SITTING ?Q) ? EVERY MAPPING ROW IS CITED TO A PRODUCER THE TREE STILL CARRIES, and a false one reds
+    THE MAP READ THE OTHER WAY ? fact ? text, and the three tiers the tiers name the block, the field, the reading function and the COUNT
+    car 0 ? the committed JSON and its interlock the committed census is byte-identical to a fresh build, and the stamp is live
+    car 0f ? the ALIAS DRAFT: measured, nothing ratified, no leaf written the draft over the SHIPPED endpoints and read paths, with its evidence and its debt
+    the wiring census ? TOTALITY over the corpus the VARIANT column closes, and reproduces the histogram the owner's ruling sizes
+tests/lint/ruinFilterRoster.walker.test.js  (1)
+    ruin-filter roster ratchet (structural-prevention Pattern 2) the scan reads CODE ? a `.institutions` in a comment or a quoted string never enrols
+tests/lint/serviceCategoryRegistration.walker.test.js  (1)
+    service-classifier registration ratchet (structural-prevention Pattern 2) classifyService is TOTAL over the corpus ? every pair lands in a real bucket
+tests/lint/siegeLines.walker.test.js  (1)
+    a line that says someone comes or goes answers for the siege every such line declares the siege, or is allowed by name with its reason
+tests/lint/siteCoherenceRatchet.test.js  (1)
+    site-coherence contradiction ratchet (Wave 0 ? inventory freezing, never correctness) C1 ? the live row set equals the frozen baseline in both directions
+tests/lint/sourceCitationIntegrity.walker.test.js  (2)
+    source citation integrity ? the live estate ARM 2 ? ONLY-SHRINKS: no NEW past-EOF citation in a live document
+    source citation integrity ? the live estate the archival exclusion is still the set this walker documents
+tests/lint/sovereigntyLightingContract.walker.test.js  (2)
+    the sovereignty lighting condition ? a marker is EVIDENCE only in a live title THE CENSUS IS AN ASSERTION, NOT A SENTENCE ? every stated figure is executed
+    the sovereignty lighting condition ? a marker is EVIDENCE only in a live title ? THE EACH-FAMILY PARK DEBT ONLY SHRINKS ? and the false reformat reds here
+tests/lint/stablePickIds.walker.test.js  (2)
+    the id guard of point 120: the tree against its baseline NOTHING RE-WORDED UNBANKED: every present id holds the words banked for it (the door re-banks a re-wording)
+    the id guard of point 120: the tree against its baseline NOTHING UNBANKED: every id of the tree is in the baseline (the door adds a new one)
+tests/lint/styleLaw.walker.test.js  (1)
+    the style walker ? the ratchet at the tree ? no file's count of any struck phrase RISES above its baseline
+tests/lint/tuningRegister.walker.test.js  (5)
+    tuning register ? the inventory is frozen and honest no file carries more bare decimals than the inventory banked
+    tuning register ? the inventory is frozen and honest no file carries more unregistered named constants than the inventory banked
+    tuning register ? the inventory is frozen and honest the measured tree matches the committed inventory exactly
+    tuning register ? the inventory is frozen and honest the six ceilings never rise
+    tuning register ? units and bands are finite units are all-or-none per table
+tests/lint/wiringCensusDeclared.walker.test.js  (2)
+    tablePools reads every declaration channel (CENSUS-1i unit 2) every exported sibling set and text-keyed declaration column in src is a channel the walker reads, or ruled out by name
+    the state rows' declared columns every row carries the four columns, equal to a fresh annex reading
+tests/lint/writerReach.walker.test.js  (4)
+    writer-with-no-reader ratchet: the frozen register the frozen shapesDigest EQUALS the in-process digest of corpus.shapes ? two executions of one builder are one corpus by bit, not by count
+    writer-with-no-reader ratchet: the lit-dial arm the lit arm changes no draw: the walker corpus is byte-identical beside the lit one, and the dials are passed on the arm?s own configs
+    writer-with-no-reader ratchet: the live judgment every DARK identity is REGISTERED or BANKED ? the shrink-only comparison is clean
+    writer-with-no-reader ratchet: the live judgment the banked cohort is exact ? a member now LIT or no longer written is stale, never silently spent
