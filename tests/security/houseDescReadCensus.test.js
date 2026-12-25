@@ -34,7 +34,8 @@ const CENSUS = Object.freeze({
   'src/components/new/tabs/InstitutionsTab.jsx houseDescriptionLine': { count: 1, why: 'the house card (the tab and the search), through the shared reader' },
   'src/components/new/tabs/InstitutionsTab.jsx institutionDescription': { count: 1, why: 'the card asks its wrapper of the shared reader, with the page\'s audience' },
   // ── APART, WITH ITS REASON ──
-  'src/components/townPages/TownAddingPage.jsx institutionDescShown': { count: 1, why: 'the adding page (TOWN PAGES 1) prints a catalogue institution\'s description for the maker alone (audience owner), through the shared reader; drawn only on the maker\'s own page in Edit mode' },
+  // the same one read, moved out of TownAddingPage.jsx so that the name the mouse is on is told by it too (WHAT CHANGES, 2026-12-25); the total stands
+  'src/components/townPages/houseDesc.js institutionDescShown': { count: 1, why: 'the change pages (TOWN PAGES 1) print an institution\'s description for the maker alone (audience owner), through the shared reader; drawn only on the maker\'s own page in Edit mode' },
   'src/components/new/tabs/DefenseTab.jsx institutionDescShown': { count: 1, why: 'the defence copy of a house prints its own line or none, never the one-liner; the veil strips a hidden line from the copy' },
   'src/components/new/tabs/DefenseTab.jsx BARE': { count: 2, why: 'the same row: the gate on the copy\'s own line' },
   'src/domain/display/printRecord.js institutionDescShown': { count: 2, why: 'the whole-document record (the PDF, the owner\'s search) re-answers stored lines; the PDF has no players\' version' },

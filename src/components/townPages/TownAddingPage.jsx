@@ -14,7 +14,7 @@ import { importFit } from '../../domain/townEdit/importFit.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { institutionFacts, backingNames } from '../../domain/compendium/institutionFacts.js';
 import { institutionDisplayName, institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
-import { institutionDescShown } from '../../domain/display/institutionDescShown.js';
+import { houseDesc } from './houseDesc.js';
 import { slugify } from '../../kernel/slugify.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, takesInSentence, goodImportedSentence, crisisReasonSentence, goodReasonSentence, goodFactSentence, importReasonSentence, importFactSentence } from '../../copy/townFit.js';
@@ -288,7 +288,7 @@ function AddingPage({ kind, saveId, onClose }) {
   const onCancel = () => { usedTool('town_page', 'cancel', { part: townPageCode(kind) }); if (count) setAsking(() => close); else close(); };
 
   /** A catalogue institution's description, through the one reader of a house's description, for the maker. */
-  const descOf = (choice) => institutionDescShown(choice, base, { audience: 'owner' });
+  const descOf = (choice) => houseDesc(choice, base);
   const townFacts = { townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null };
   const fitContext = (choice) => ({ ...townFacts,
     institution: choice.name, needs: choice.sizes?.population ?? null, record: base });
