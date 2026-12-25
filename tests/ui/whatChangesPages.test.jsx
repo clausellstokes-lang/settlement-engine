@@ -4,7 +4,7 @@
  * changes column, don't you think, or their own version of it in the right column"), drawn on the real door and the store's own town editor.
  *
  * HELD: before a choice "Nothing changes yet."; a new NPC is told before "Add" is pressed, once the lines have rested, and "Add" takes the very answer that was
- * told; while letters follow one another the door is asked nothing; a refusal is told in place; a rumour tells its lines, where it is heard and whom
+ * told; while letters follow one another the door is asked nothing and the column says that it works; an institution or a crisis tells what follows as an NPC does; a refusal is told in place; a rumour tells its lines, where it is heard and whom
  * it names; over "What changes" stands what the mouse is on, and nothing once it has left; on a finger's tap what was tapped.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -30,6 +30,7 @@ import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import { pagesThatFollow } from '../../src/components/townPages/partTold.js';
 import { followsTold } from '../../src/components/townPages/followsTold.js';
+import { namesTold } from '../../src/components/townPages/heldNames.js';
 import { personLine, personSaid } from '../../src/components/townPages/nameTold.js';
 import { seatCandidatesOf } from '../../src/domain/dossier/seatHolder.js';
 import { faceOfInstitution, FACE_SEAT } from '../../src/data/institutionalCatalog.js';
@@ -50,18 +51,19 @@ beforeAll(async () => {
 beforeEach(() => { watch.asked.length = 0; });
 afterEach(() => { vi.useRealTimers(); cleanup(); });
 
-/** @param {string} kind */
-function open(kind) {
+/** @param {string} kind @param {any} [settlement] */
+function open(kind, settlement = town) {
   watch.store.setState((/** @type {any} */ d) => {
-    d.savedSettlements = [{ id: 's1', name: town.name, timestamp: '2026-12-25T00:00:00.000Z', settlement: town }];
-    d.activeSaveId = 's1'; d.settlement = town; d.townEdit = null; d.updateSavedSettlement = () => ({ ok: true });
+    d.savedSettlements = [{ id: 's1', name: town.name, timestamp: '2026-12-25T00:00:00.000Z', settlement }];
+    d.activeSaveId = 's1'; d.settlement = settlement; d.townEdit = null; d.updateSavedSettlement = () => ({ ok: true });
   });
-  const { container: c } = render(<DossierRail name="x" settlement={town}><TownAddingPage kind={kind} saveId="s1" onClose={() => {}} /></DossierRail>);
+  const { container: c } = render(<DossierRail name="x" settlement={settlement}><TownAddingPage kind={kind} saveId="s1" onClose={() => {}} /></DossierRail>);
   const column = () => /** @type {HTMLElement} */ (c.querySelector('.tp-pick'));
   return { c, column, q: (/** @type {string} */ at) => /** @type {HTMLElement} */ (c.querySelector(at)), steps: () => watch.store.getState().townEdit?.steps ?? [],
     lines: (/** @type {string} */ at) => [...column().querySelectorAll(`${at} .tp-changes__run`)].map((p) => p.textContent) };
 }
 const BEFORE = 'What changesNothing changes yet.';
+const WORKING = 'What changesWorking out what changes\u2026';
 const quiet = async (/** @type {any} */ page) => waitFor(() => expect(page.column()?.textContent).toBe(BEFORE), { timeout: 30_000 });
 
 describe('a new NPC', () => {
@@ -98,7 +100,7 @@ describe('a new NPC', () => {
       act(() => { vi.advanceTimersByTime(300); });
     }
     expect(watch.asked).toEqual([]);
-    expect(page.column().textContent).toBe(BEFORE);
+    expect(page.column().textContent, 'one steady line from the first letter until the answer').toBe(WORKING);
     act(() => { vi.advanceTimersByTime(700); });
     vi.useRealTimers();
     await waitFor(() => expect(page.q('[data-town-refusal="name_taken"]')).not.toBeNull(), { timeout: 30_000 });
@@ -179,6 +181,110 @@ describe('one NPC, several steps', () => {
     fireEvent.click(page.c.querySelectorAll('[data-town-delete] button')[0]);
     await waitFor(() => expect(page.lines('[data-town-ruler-now="Ruler"]')[0]).toMatch(/^Bo Peep, .+, now \S/), { timeout: 30_000 });
   }, 90_000);
+  test('with a neighbour, and a page whose words say the name: the pages it is also renamed on, what still says the old one; the name put back is no change', async () => {
+    const who = town.npcs.find((/** @type {any} */ p) => town.relationships.some((/** @type {any} */ t) => t.from === p.id));
+    const beside = JSON.parse(JSON.stringify(town));
+    beside.neighbourNetwork = [{ id: 'n1', name: 'Ashford', type: 'trade_partner' }];
+    const page = open(`person:${galleryMemberKey(who)}`, beside);
+    await waitFor(() => expect(lineOf(page.c, 'hook')?.disabled).toBe(false), { timeout: 30_000 });
+    const name = async (/** @type {string} */ to, /** @type {number} */ steps) => {
+      fireEvent.change(lineOf(page.c, 'name'), { target: { value: to } });
+      expect(page.column().textContent, 'from the first letter').toBe(WORKING);
+      fireEvent.keyDown(lineOf(page.c, 'name'), { key: 'Enter' });
+      await waitFor(() => expect(page.steps()).toHaveLength(steps), { timeout: 30_000 });
+    };
+    await name('Bo Peep', 1);
+    await waitFor(() => expect(page.lines('[data-town-cards="changed"]')).toContain('Bo Peep: Name'), { timeout: 30_000 });
+    expect(page.steps()[0].left.map((/** @type {any} */ l) => l.cause), 'NOT VACUOUS: the door leaves the old name with the neighbour').toContain('neighbour_contacts_name_old');
+    expect(page.lines('[data-town-left]').length).toBeGreaterThan(0);
+    expect(page.lines('[data-town-name-on]')[0]).toContain('Relationships');
+    await name(who.name, 2);
+    expect(page.steps()[1].left.map((/** @type {any} */ l) => l.cause), 'NOT VACUOUS: and leaves it again when the name is put back').toContain('neighbour_contacts_name_old');
+    await quiet(page);
+  }, 90_000);
+  test('while a line is being written the column says that it works, and nothing told before; left as it stood, nothing changes', async () => {
+    const page = open(`person:${galleryMemberKey(town.npcs[0])}`);
+    await waitFor(() => expect(lineOf(page.c, 'hook')?.disabled).toBe(false), { timeout: 30_000 });
+    const was = lineOf(page.c, 'hook').value;
+    for (const more of ['', ' A', ' An', ' And']) {
+      if (more) fireEvent.change(lineOf(page.c, 'hook'), { target: { value: `${was}${more}` } });
+      expect(page.column().textContent).toBe(more ? WORKING : BEFORE);
+    }
+    expect(watch.asked, 'the door is asked when the line is left').toEqual([]);
+    fireEvent.change(lineOf(page.c, 'hook'), { target: { value: was } });
+    fireEvent.blur(lineOf(page.c, 'hook'));
+    await quiet(page);
+  }, 90_000);
+});
+
+describe('a thing of the settlement', () => {
+  test('an institution that brings an NPC: the NPC once, their ties, their places and the powers; taken out again, nothing', async () => {
+    const page = open('institution');
+    await waitFor(() => expect(page.c.querySelectorAll('[data-town-choice]').length).toBeGreaterThan(3), { timeout: 30_000 });
+    await quiet(page);
+    const press = () => fireEvent.click(/** @type {HTMLElement} */ ([...page.c.querySelectorAll('[data-town-choice]')].find((b) => b.getAttribute('data-town-choice') === 'Jeweller')));
+    press();
+    await waitFor(() => expect(page.lines('[data-town-follows="ties-new"]').length).toBeGreaterThan(0), { timeout: 30_000 });
+    const after = page.steps()[0].town.settlement;
+    const comes = after.npcs.find((/** @type {any} */ p) => !town.npcs.some((/** @type {any} */ q) => q.id === p.id));
+    const ties = after.relationships.filter((/** @type {any} */ t) => [t.from, t.to].includes(comes.id));
+    expect(page.lines('[data-town-follows="ties-new"]').filter((l) => String(l).includes(comes.name))).toHaveLength(ties.length);
+    expect(page.lines('[data-town-follows="places"]').some((l) => String(l).startsWith(`${comes.name}: `))).toBe(true);
+    expect(page.lines('[data-town-follows="powers"]').length).toBeGreaterThan(0);
+    // who comes stands under "Also added" and nowhere else as one who comes
+    const said = (/** @type {string} */ at) => page.lines(at).filter((l) => String(l).startsWith(`${comes.name}, `));
+    expect([said('[data-town-also="added"]').length, said('').length]).toEqual([1, 1]);
+    expect(page.q('[data-town-cards="added"]')).toBeNull();
+    expect(page.q('[data-town-nothing-else]'), 'something else comes').toBeNull();
+    press();
+    await quiet(page);
+  }, 90_000);
+  test('a number of people: from the first figure until it is worked the column says that it works, and nothing told before', async () => {
+    const page = open('place');
+    await quiet(page);
+    const people = () => /** @type {HTMLInputElement} */ (page.q('.tp-people'));
+    for (const more of [7, 8]) {
+      fireEvent.change(people(), { target: { value: String(town.population + more) } });
+      expect(page.column().textContent).toBe(WORKING);
+      await waitFor(() => expect(page.lines('[data-town-now="Population"]')).toHaveLength(1), { timeout: 30_000 });
+    }
+  }, 90_000);
+  test('a crisis that moves what a conflict is about says so, and never that nothing else comes or goes', async () => {
+    const page = open('crisis');
+    await waitFor(() => expect(page.c.querySelectorAll('[data-town-choice]').length).toBeGreaterThan(3), { timeout: 30_000 });
+    await quiet(page);
+    fireEvent.click(/** @type {HTMLElement} */ ([...page.c.querySelectorAll('[data-town-choice]')].find((b) => b.getAttribute('data-town-choice') === 'under_siege')));
+    await waitFor(() => expect(page.lines('[data-town-follows="conflicts-changed"]').length).toBeGreaterThan(0), { timeout: 30_000 });
+    expect(page.q('[data-town-nothing-else]')).toBeNull();
+  }, 90_000);
+});
+
+describe('what the two settlements say of a tie, a hidden power and a longer name', () => {
+  test('a tie taken away and drawn again of the same kind is told where its words are others', () => {
+    const [tie] = town.relationships;
+    const [one, two] = [tie.from, tie.to].map((id) => town.npcs.find((/** @type {any} */ p) => p.id === id).name);
+    const with_ = (/** @type {any} */ over) => ({ ...town, relationships: town.relationships.map((/** @type {any} */ t) => (t === tie ? { ...t, ...over } : t)) });
+    const parts = (/** @type {any} */ after) => followsTold(town, after).parts.map((p) => [p.id, p.lines]);
+    expect(parts(with_({ description: 'They keep one ledger.' }))[0]).toEqual(['ties-changed', [expect.stringContaining(`${one} and ${two}: `)]]);
+    expect(parts(with_({ id: 'tie_drawn_again' }))).toEqual([]);
+  });
+  test('a power its maker hid is not told of, on whichever side it is hidden', () => {
+    const [power] = town.powerStructure.factions;
+    const who = town.npcs.find((/** @type {any} */ p) => p.memberships?.some((/** @type {any} */ m) => m.power === power.faction));
+    const hide = (/** @type {any} */ s) => ({ ...s, powerStructure: { ...s.powerStructure, factions: s.powerStructure.factions.map((/** @type {any} */ f) => (f.faction === power.faction ? { ...f, hidden: true } : f)) } });
+    const out = { ...town, npcs: town.npcs.map((/** @type {any} */ p) => (p === who ? { ...p, memberships: p.memberships.filter((/** @type {any} */ m) => m.power !== power.faction) } : p)) };
+    const places = (/** @type {any} */ a, /** @type {any} */ b) => followsTold(a, b).parts.filter((p) => p.id === 'places').flatMap((p) => p.lines).filter((l) => l.startsWith(`${who.name}: `));
+    expect(places(town, out)).toHaveLength(1);
+    expect([places(hide(town), out), places(town, hide(out)), places(hide(town), hide(out))]).toEqual([[], [], []]);
+  });
+  test('"Anna Voss" is not named where only "Anna Voss the Younger" stands, and is where the words say Anna Voss', () => {
+    const anna = { id: 'a', name: 'Anna Voss' };
+    const younger = { id: 'b', name: 'Anna Voss the Younger' };
+    const record = (/** @type {any[]} */ npcs, /** @type {string} */ said) => ({ npcs, institutions: [], history: { founding: { reason: said } } });
+    const told = (/** @type {string} */ said) => namesTold(record([anna, younger], said), record([younger], said));
+    expect(told('Anna Voss the Younger built the ford.')).toEqual([]);
+    expect(told('Anna Voss the Younger and Anna Voss built the ford.')).toEqual([expect.stringMatching(/^Anna Voss, /)]);
+  });
 });
 
 describe('a rumour', () => {
@@ -213,6 +319,7 @@ describe('a rumour', () => {
     const words = /** @type {HTMLTextAreaElement} */ (page.q('#tp-rumour-words-line'));
     const was = words.value;
     fireEvent.change(words, { target: { value: `${was} So it is said.` } });
+    expect(page.column().textContent, 'while the lines rest').toBe(WORKING);
     await waitFor(() => expect(page.lines('[data-town-now="Changed"]')[0]).toMatch(/^What people say/), { timeout: 30_000 });
     fireEvent.change(words, { target: { value: was } });
     await quiet(page);

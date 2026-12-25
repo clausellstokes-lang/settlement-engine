@@ -8,6 +8,10 @@ import { personAttributeOptions } from '../../src/domain/townEdit/personAttribut
 import { addablePersonRoles } from '../../src/domain/townEdit/addPerson.js';
 import { listedPowersOf } from '../../src/domain/dossier/powerSupport.js';
 import { offeredPointsOf } from '../../src/domain/townEdit/pushedPowers.js';
+import { institutionChoices } from '../../src/domain/townEdit/institutionChoices.js';
+import { npcGoalShownOf } from '../../src/domain/display/npcInteriorityRead.js';
+import { dealingShown } from '../../src/domain/display/dealingShown.js';
+import { calledAnewBetween } from '../../src/domain/seat/majorPowers.js';
 import { tieChoices } from '../../src/domain/townEdit/setTie.js';
 import { quarrelChoices } from '../../src/domain/townEdit/setQuarrel.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
@@ -82,8 +86,20 @@ export function changesOf(s, i, each = 4) {
     const at = i % read.listed.length;
     out.push(['backs', { kind: 'set-backs', house, split: read.listed.map((n, k) => [n, k === at ? 100 : 0]) }]);
   }
+  // the pages that change a thing of the settlement: what comes with an institution, a crisis and another size, and what goes
+  const newHouse = institutionChoices(s).groups.flatMap((g) => g.rows).filter((c) => c.fit.fits && !houses.includes(c.name));
+  if (newHouse.length) out.push(['add an institution', { kind: 'add-institution', name: newHouse[(i * 5) % newHouse.length].name }]);
+  const peopled = houses.filter((h) => list(s.npcs).some((p) => p.institution?.key === h));
+  if (peopled.length) out.push(['remove an institution', { kind: 'remove-institution', name: peopled[i % peopled.length] }]);
+  const held = [s.stress].flat().filter((c) => c?.type).map((c) => c.type);
+  out.push(['add a crisis', { kind: 'add-crisis', type: CRISES.filter((c) => !held.includes(c))[i % (CRISES.length - held.length)] }]);
+  if (held.length) out.push(['remove a crisis', { kind: 'remove-crisis', type: held[0] }]);
+  const [size, population] = OTHER_SIZE[s.tier];
+  out.push(['another size', { kind: 'change-place', size, population }]);
   return out;
 }
+/** The size each is changed to, over the line where the powers of a small place are called otherwise. */
+const OTHER_SIZE = Object.freeze({ thorp: ['town', 900], hamlet: ['village', 300], village: ['town', 1500], town: ['city', 9000], city: ['village', 300], metropolis: ['town', 1500] });
 
 const words = (v) => (typeof v === 'string' ? v.trim() : '');
 /** What comes, goes and moves between two and two: the same two on both sides, whatever their order, are one thing that moved. */
@@ -146,37 +162,53 @@ function standFor(s, c) {
 const inSentence = (power) => powerNameWithArticle(power);
 
 /** What moved, from the stored fields. @param {any} a @param {any} b */
-export function movedBetween(a, b) {
+export function movedBetween(stood, b) {
+  // a power that another size calls otherwise is one power: the earlier record read under the later name
+  const anew = new Map(calledAnewBetween(stood, b));
+  const hidden = new Set([stood, b].flatMap((s) => list(s.powerStructure?.factions).filter((f) => f.hidden === true).map((f) => f.faction ?? f.name)));
+  const a = anew.size ? JSON.parse(JSON.stringify(stood), (_k, v) => (typeof v === 'string' && anew.has(v) ? anew.get(v) : v)) : stood;
   const people = (s) => new Map(list(s.npcs).map((p) => [String(p.id), p]));
   const [was, now] = [people(a), people(b)];
   const nameOf = (id) => (now.get(String(id)) ?? was.get(String(id))).name;
-  const ties = betweenBoth(a, b, (s) => list(s.relationships).map((t) => [String(t.from), String(t.to), t.typeName || t.type]), (x, y, k) => `${nameOf(x)} and ${nameOf(y)}: ${statusCase(k)}`);
-  const fights = betweenBoth(a, b, (s) => list(s.conflicts).map((c) => [words(c.parties[0]), words(c.parties[1]), words(c.issue)]), (x, y, k) => `${x} against ${y}: ${k}`);
+  const ties = betweenBoth(a, b, (s) => list(s.relationships).map((t) => [String(t.from), String(t.to), statusCase(t.typeName || t.type)]), (x, y, k) => `${nameOf(x)} and ${nameOf(y)}: ${k}`);
+  // a tie that keeps its two and its kind and is told in other words; one whose words only took a new name, of a person or of a power, is not
+  const given = new Set([...[...anew].map((pair) => pair.join(' ')), ...[...was].filter(([id, p]) => now.has(id) && now.get(id).name !== p.name).flatMap(([id, p]) => `${p.name} ${now.get(id).name}`)].flatMap((names) => names.toLowerCase().split(/[\s'\u2019,.;:-]+/)));
+  /** two sentences less every word of a name that was given or lost */
+  const less = (said) => said.split(/[\s'\u2019,.;:-]+/).filter((w) => !given.has(w.toLowerCase())).join(' ');
+  const saysOther = (x, y) => (given.size ? less(x) !== less(y) : x !== y);
+  const keyOf = (t) => [t.from, t.to, statusCase(t.typeName || t.type)].join('>');
+  const said = (t) => [words(t.description), words(t.tension)].join(' | ');
+  const otherWords = list(b.relationships).filter((t) => { const old = list(a.relationships).find((o) => keyOf(o) === keyOf(t)); return old && saysOther(said(old), said(t)); })
+    .map((t) => `${nameOf(t.from)} and ${nameOf(t.to)}: ${statusCase(t.typeName || t.type)}`);
+  const fights = betweenBoth(a, b, (s) => list(s.conflicts).filter((c) => !c.parties.some((x) => hidden.has(x))).map((c) => [words(c.parties[0]), words(c.parties[1]), words(c.issue)]), (x, y, k) => `${x} against ${y}: ${k}`);
   const at = (s, name) => list(s.npcs).filter((p) => p.institution?.kind === 'house' && p.institution.key === name).length;
   const place = (p, power) => { const m = list(p?.memberships).find((x) => x.power === power); return m ? m.rank ?? 0 : null; };
   const ids = [...new Set([...was.keys(), ...now.keys()])];
   const powers = (s) => new Map(list(s.powerStructure?.factions).filter((f) => f.hidden !== true).map((f) => [f.faction ?? f.name, f.power]));
   const [pa, pb] = [powers(a), powers(b)];
   const [ca, cb] = [new Map(rolesOf(a)), new Map(rolesOf(b))];
+  const wants = (s, p) => npcGoalShownOf(s, p).goal; // of two wants that cross, the site prints one
   const unity = (s, power) => unityOf(power, list(s.npcs), list(s.relationships));
+  /** The conflicts a page tells: none with a power no page names. */
+  const told = (s) => list(s.conflicts).filter((c) => !c.parties.some((name) => hidden.has(name)));
   return {
-    tiesNew: ties.came, tiesEnded: ties.went, tiesChanged: ties.moved,
+    tiesNew: ties.came, tiesEnded: ties.went, tiesChanged: [...ties.moved, ...otherWords].sort(),
     conflictsNew: fights.came,
     // a conflict that went with nobody left at odds across its two powers, where two were, is told as ended in peace
     conflictsEnded: fights.went.map((line) => {
-      const c = list(a.conflicts).find((x) => `${words(x.parties[0])} against ${words(x.parties[1])}: ${words(x.issue)}` === line);
+      const c = told(a).find((x) => `${words(x.parties[0])} against ${words(x.parties[1])}: ${words(x.issue)}` === line);
       return c && standFor(a, c).atOdds && !standFor(b, c).atOdds ? `The conflict between ${inSentence(c.parties[0])} and ${inSentence(c.parties[1])} ends.` : line;
     }).sort(),
     // who stands for a power in a conflict that stands on both sides, where it is another now
-    conflictsChanged: [...list(b.conflicts).filter((c) => list(a.conflicts).some((x) => JSON.stringify([x.parties, x.issue]) === JSON.stringify([c.parties, c.issue]))).flatMap((c) => {
+    conflictsChanged: [...told(b).filter((c) => told(a).some((x) => JSON.stringify([x.parties, x.issue]) === JSON.stringify([c.parties, c.issue]))).flatMap((c) => {
       const [was, is] = [standFor(a, c).people, standFor(b, c).people];
       return is.flatMap((id, i) => (id && id !== was[i] ? [`${nameOf(id)} now stands for ${inSentence(c.parties[i])} in the conflict over ${words(c.issue).charAt(0).toLowerCase()}${words(c.issue).slice(1)}.`] : []));
     }), ...fights.moved].sort(),
-    houses: list(b.institutions).filter((h) => at(a, h.name) !== at(b, h.name)).map((h) => `from ${at(a, h.name)} to ${at(b, h.name)}`).sort(),
+    houses: list(b.institutions).filter((h) => list(a.institutions).some((o) => o.name === h.name) && at(a, h.name) !== at(b, h.name)).map((h) => `from ${at(a, h.name)} to ${at(b, h.name)}`).sort(),
     /** the people whose place in some power moved, and how many places */
     places: ids.map((id) => {
       const [p, q] = [was.get(id), now.get(id)];
-      const all = new Set([...list(p?.memberships), ...list(q?.memberships)].map((m) => m.power));
+      const all = new Set([...list(p?.memberships), ...list(q?.memberships)].map((m) => m.power).filter((x) => !hidden.has(x)));
       return [(q ?? p).name, [...all].filter((power) => place(p, power) !== place(q, power)).length];
     }).filter(([, n]) => n).map(([name, n]) => `${name} ${n}`).sort(),
     influence: [...new Set([...pa.keys(), ...pb.keys()])].filter((n) => (pa.get(n) ?? 0) !== (pb.get(n) ?? 0)).map((n) => `${n}: influence from ${pa.get(n) ?? 0} to ${pb.get(n) ?? 0}`).sort(),
@@ -187,9 +219,9 @@ export function movedBetween(a, b) {
     /** each person's parts that moved, of those who stood and stand */
     cards: Object.fromEntries(ids.filter((id) => was.has(id) && now.has(id)).map((id) => {
       const [p, q] = [was.get(id), now.get(id)];
-      const moved = [['Name', p.name, q.name], ['Temperament', p.personality?.dominant, q.personality?.dominant], ['Flaw', p.personality?.flaw, q.personality?.flaw], ['Wants now', p.goal?.short, q.goal?.short], ['Wants in life', p.goal?.long, q.goal?.long],
-        ['Secret', p.secret?.what, q.secret?.what], ['How they deal', p.presentation?.behaviour, q.presentation?.behaviour], ['Hook', list(p.plotHooks).length ? '' : p.plotHooks?.join('\n'), list(q.plotHooks).length ? '' : q.plotHooks?.join('\n')], ['Constraint', p.activeConstraint, q.activeConstraint]]
-        .filter(([, x, y]) => words(x) !== words(y)).map(([k]) => k);
+      const moved = [['Name', p.name, q.name], ['Temperament', p.personality?.dominant, q.personality?.dominant], ['Flaw', p.personality?.flaw, q.personality?.flaw], ['Wants now', wants(a, p)?.short, wants(b, q)?.short], ['Wants in life', wants(a, p)?.long, wants(b, q)?.long],
+        ['Secret', p.secret?.what, q.secret?.what], ['How they deal', dealingShown(p, a), dealingShown(q, b)], ['Hook', list(p.plotHooks).length ? '' : p.plotHooks?.join('\n'), list(q.plotHooks).length ? '' : q.plotHooks?.join('\n')], ['Constraint', p.activeConstraint, q.activeConstraint]]
+        .filter(([k, x, y]) => words(x) !== words(y) && (k === 'Name' || saysOther(words(x), words(y)))).map(([k]) => k);
       return [q.name, moved];
     }).filter(([, moved]) => moved.length)),
   };
@@ -208,7 +240,7 @@ export function movedAsTold(told, crises = []) {
   }
   return {
     tiesNew: [...of('ties-new')].sort(), tiesEnded: [...of('ties-ended')].sort(), tiesChanged: [...of('ties-changed')].sort(), conflictsChanged: [...of('conflicts-changed')].sort(), conflictsNew: [...of('conflicts-new')].sort(), conflictsEnded: [...of('conflicts-ended')].sort(),
-    houses: of('institutions').map((l) => l.slice(l.lastIndexOf(': ') + 2)).sort(),
+    houses: of('institutions').map((l) => l.slice(l.lastIndexOf(': ') + 2).replace(/ NPCs?$/, '')).sort(),
     places: of('places').map((l) => { const at = l.indexOf(': '); return `${l.slice(0, at)} ${l.slice(at + 2).split('; ').length}`; }).sort(),
     influence: powers.filter((l) => / influence from /.test(l)).map((l) => l.replace(/, now .*$/, '')).sort(),
     unity: powers.filter((l) => /: unity /.test(l)).sort(),

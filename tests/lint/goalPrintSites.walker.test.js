@@ -85,7 +85,7 @@ describe('every print site of a person\'s goal goes through npcGoalShownOf (D-3b
   test('the readers of `.goal` in the print code are exactly the pinned ones', () => {
     const readers = files.filter((f) => /\.goal\b/.test(code(f.src))).map((f) => f.rel).sort();
     expect(readers).toEqual([...THROUGH, DOOR, HELPER_HOME, ...Object.keys(NOT_PRINTED)].sort());
-    expect(readers.length, 'the pinned count').toBe(19); // 17 -> 18, CHRONICLE 2's THROUGH row; 15 -> 16, LOOK PEOPLE 2's census row (the proving People view), signed by the chair (E-111 point 5 (a)); 16 -> 17, TOWN PAGES 6's THROUGH row (the person's editing page), THE CHAIR's yes of 17:47 UTC on 2026-12-19
+    expect(readers.length, 'the pinned count').toBe(19); // 18 -> 19, WHAT CHANGES' THROUGH row (townPages/followsTold.js: which of a card's wants a change moved, by the shown goal, never its words); 17 -> 18, CHRONICLE 2's THROUGH row; 15 -> 16, LOOK PEOPLE 2's census row (the proving People view), signed by the chair (E-111 point 5 (a)); 16 -> 17, TOWN PAGES 6's THROUGH row (the person's editing page), THE CHAIR's yes of 17:47 UTC on 2026-12-19
   });
 
   test('each THROUGH file calls the door', () => {

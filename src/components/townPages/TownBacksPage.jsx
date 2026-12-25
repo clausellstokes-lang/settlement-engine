@@ -9,8 +9,8 @@ import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_
 import { offeredPointsOf, withPowersNamed } from '../../domain/townEdit/pushedPowers.js';
 import SaveLine from './SaveLine.jsx';
 import { moveShare } from './backsSliders.js';
-import { followsTold, saidOnce } from './followsTold.js'; import { summary } from './changeSummary.js'; import { tellTogether } from './tellTogether.js';
-import WhatChanges, { toldOf } from './WhatChanges.jsx';
+import { toldWhole } from './toldWhole.js'; import { summary } from './changeSummary.js'; import { tellTogether } from './tellTogether.js';
+import WhatChanges from './WhatChanges.jsx';
 import { Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
 import { foundKey, nameTold } from './nameTold.js';
@@ -80,6 +80,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   // WHAT FOLLOWS FROM IT (the owner's words of 2026-12-25): the same two settlements read as every page's column reads them (followsTold.js), the projection among
   // the rest. It comes after the slider's own move is drawn, so that a drag is never kept waiting
   const at = useDeferredValue(moved ? draft : null);
+  const waits = moved && at !== draft;
   const projected = useMemo(() => {
     if (!town || !row || !base) return null;
     const moves = at && at.at === town && read ? at.points : null;
@@ -87,8 +88,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     if (answer ? !answer.ok : !count) return null;
     const after = answer?.ok ? answer.town.settlement : town;
     const laid = [...steps, ...(answer?.ok ? [answer] : [])];
-    const follows = followsTold(base, after, { ofPowers: true });
-    return { ...toldOf(saidOnce(tellTogether(/** @type {any} */ (laid)), follows), () => false, base, after, summary), follows };
+    return toldWhole(tellTogether(/** @type {any} */ (laid)), () => false, base, after, summary, { ofPowers: true });
   }, [town, row, read, name, at, count, steps, base]);
   const teller = useTeller();
   const explain = useCallback((/** @type {string} */ who) => nameTold(town && withPowersNamed(town, new Set([who.toLowerCase()])), foundKey({ group: 'Powers', name: who })), [town]);
@@ -197,7 +197,8 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
             <div className="tp-follows" aria-live="polite">
               <p className="tp-changes__head">{W.changes}</p>
               {refused && <p className="tp-line" role="status" data-town-refusal={refused}>{refusalLine(refused, townName)}</p>}
-              {!projected && !refused && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
+              {waits && !projected && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+              {!projected && !refused && !waits && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
               {projected && <div data-town-projection=""><WhatChanges told={projected} /></div>}
             </div>
           </aside>
