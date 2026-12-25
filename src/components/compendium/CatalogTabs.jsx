@@ -8,7 +8,7 @@ import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../gener
 // A divergent constant fails tests/docs/compendiumDataFreshness.test.js.
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import Button from '../primitives/Button.jsx';
-import { SectionIndex, RollGroup, RollRow, RollFacts, NamedList, classAnchor, searchHolder } from './CompendiumRoll.jsx';
+import { SectionIndex, RollGroup, RollRow, RollFacts, NamedList, classAnchor, countLeft, searchHolder } from './CompendiumRoll.jsx';
 import {
   CRISES, CROSS_HEAD, CROSS_SYSTEMS, CULTURE_HEAD, EXPORTS_IMPORTS, GODS_HEAD, GOODS_AND_SERVICES, PLACES_OF_PEOPLE, PRICES_HEAD, PRICES_TEXT, PRICE_MOVERS, RESOURCES, RESOURCES_HEAD,
   RESOURCES_TEXT, SIZE_READING, THREATS, TIES_OF_PEOPLE, TRADE_ROUTES, WORKS_HEAD, WORKS_TEXT, cap, landName,
@@ -36,39 +36,42 @@ const laddersFor = (tab) => (CD.bandLadders || []).filter((l) => l.tab === tab);
 // ── Tab content ─────────────────────────────────────────────────────────────
 
 // The Tiers & Routes page in the sample's `entry-new.html` (SITE-PAGE COMPENDIUM 5): each list a field list of the
-// grammar (`dl.sg-fields`, `cx-side`: at 390 a short label beside its value, a long one (`cx-long`) above it), the
-// headings keeping their anchors (C3, ONE ORDER: the bare `h2` every section page uses, the room above it the roll's);
-// the words as the page printed them.
-export function TiersTab({ _search='' }) {
+// grammar (`dl.sg-fields`, `cx-side`: a name above its text), the headings keeping their anchors (C3, ONE ORDER: the bare `h2`
+// every section page uses, the room above it the roll's); the words as the page printed them. An index of its four parts, as every
+// page with parts has (the owner, 2026-12-25). UNDER A SEARCH a row is shown by its own printed text, a part whole by its head's word, a head and its line
+// when they hold the string, so the index offers no part that is not there.
+export function TiersTab({ search='' }) {
+  const holds = searchHolder(search);
+  const parts = [
+    // P19 (2026-12-06): each tier row is its own landing, as each institution row is,
+    // so /compendium/tier-village opens on the Village row (searchIndex.js anchors here).
+    { id: 'sizes', head: 'Sizes', rows: CD.tiers.map((t) => ({ key: t.id, id: `tier-${t.id}`, name: sizeName(t), under: `population ${sizePeople(t)}`, text: SIZE_READING[t.id] || '' })) },
+    { id: 'trade-routes', head: 'Trade routes', rows: TRADE_ROUTES.map(([name, text]) => ({ key: name, name, text })) },
+    { id: 'threat', head: 'Regional threat', note: 'How dangerous the country around a settlement is. More danger makes walls, a militia and a siege more likely.',
+      rows: THREATS.map(([name, text]) => ({ key: name, name, text })) },
+    { id: 'terrain', head: 'Terrain', note: 'Terrain shapes which resources lie near, which institutions are likely, and how much food must be brought in.',
+      rows: orderByName(CD.terrain, landName).map((t) => ({ key: t.id, name: landName(t), text: t.reading })) },
+  ].map((k) => ({ ...k, rows: k.rows.filter((r) => holds(k.head) || holds(`${r.name}${r.under || ''}${r.text}`)) }))
+    .filter((k) => k.rows.length || holds(`${k.head}${k.note || ''}`));
   return <>
     <div id="tiers" className="sg-prose cx-note"><p>A settlement’s size sets its population and which institutions it can have.</p></div>
-    <h2 id="sizes">Sizes</h2>
-    <dl className="sg-fields cx-side">
-      {/* P19 (2026-12-06): each tier row is its own landing, as each institution row is,
-          so /compendium/tier-village opens on the Village row (searchIndex.js anchors here). */}
-      {CD.tiers.map((t) => (
-        <div key={t.id} id={`tier-${t.id}`}><dt>{sizeName(t)}<span className="cx-pop">population {sizePeople(t)}</span></dt><dd>{SIZE_READING[t.id] || ''}</dd></div>))}
-    </dl>
-    <h2 id="trade-routes">Trade routes</h2>
-    <dl className="sg-fields cx-side">
-      {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
-    </dl>
-    <h2 id="threat">Regional threat</h2>
-    <div className="sg-prose cx-note"><p>How dangerous the country around a settlement is. More danger makes walls, a militia and a siege more likely.</p></div>
-    <dl className="sg-fields cx-side">
-      {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
-    </dl>
-    <h2 id="terrain">Terrain</h2>
-    <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, which institutions are likely, and how much food must be brought in.</p></div>
-    <dl className="sg-fields cx-side">
-      {orderByName(CD.terrain, landName).map((t)=>(<div key={t.id}><dt>{landName(t)}</dt><dd>{t.reading}</dd></div>))}
-    </dl>
+    <SectionIndex items={parts.map((k) => ({ id: k.id, word: k.head, count: k.note ? countLeft(k.rows) : k.rows.length }))} />
+    {parts.map((k) => (
+      <section key={k.id}>
+        <h2 id={k.id}>{k.head}</h2>
+        {k.note && <div className="sg-prose cx-note"><p>{k.note}</p></div>}
+        {k.rows.length > 0 && (
+          <dl className="sg-fields cx-side">
+            {k.rows.map((r) => (
+              <div key={r.key} id={r.id}><dt>{r.name}{r.under && <span className="cx-pop">{r.under}</span>}</dt><dd>{r.text}</dd></div>))}
+          </dl>)}
+      </section>))}
   </>;
 }
 
 // The Economy page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 11; `CompendiumRoll.jsx`): its line is the
 // deck (`REBUILT_SECTIONS.economy`); an index of its classes, each ladder's concept and "Exports and imports"; one
-// head a class with its anchor; each ladder's levels (CD.bandLadders) a ruled roll, each level with its reading beside it. The
+// head a class with its anchor; each ladder's levels (CD.bandLadders) a ruled roll, each level with its reading under it. The
 // words as the page printed them. UNDER A SEARCH a class is shown, whole, when the text it printed before its rebuild
 // (the concept, the blurb, each level's name and reading, joined as the browser joined them) holds the typed string,
 // as the panel's in-place filter kept or hid each ladder and the card whole; the index counts the rows it shows.
@@ -92,7 +95,7 @@ export function EconomyTab({ search = '' }) {
   ], (k) => k.word);
   return <>
     <div id="economy" />
-    <SectionIndex items={parts.map((k) => ({ id: classAnchor(k.word), word: k.word, count: k.levels ? k.levels.length : null }))} />
+    <SectionIndex items={parts.map((k) => ({ id: classAnchor(k.word), word: k.word, count: k.levels ? countLeft(k.levels) : null }))} />
     {parts.map((k) => (
       <section key={k.word}>
         <h2 id={classAnchor(k.word)}>{k.word}</h2>
@@ -143,7 +146,7 @@ export function PowerTab_({ search='' }) {
   const parts = [...sorted.filter(isFirst), ...sorted.filter((g) => !isFirst(g)), ...lists.filter((g) => g.last)];
   return <>
     <div className="sg-prose cx-note"><p>A power’s strength comes from the institutions that back it. It rises or falls with how the people see whoever rules, and a little with how well its own people stand together. In most crises some institutions turn part of their backing to another power, such as the Military in a siege.</p></div>
-    <SectionIndex label="Powers by class" items={parts.map((g) => ({ id: g.id, word: g.head, count: g.rows.length || null }))} />
+    <SectionIndex items={parts.map((g) => ({ id: g.id, word: g.head, count: countLeft(g.rows) }))} />
     {/* id="power" stands on the ladder of crime and the hall, so the glossary's capture-rung lifeline lands on the ladder itself. */}
     {parts.map((g) => (
       <section key={g.id}>
@@ -219,7 +222,7 @@ export function ArcaneTab({ search='' }) {
         <h2 id="magic">{WORKS_HEAD}</h2>
         <p>{WORKS_TEXT}</p>
       </section>) }] : []),
-    ...(showCultures ? [{ id: 'cultures', word: CULTURE_HEAD, count: cultures.length, body: (
+    ...(showCultures ? [{ id: 'cultures', word: CULTURE_HEAD, count: countLeft(cultures), body: (
       <section key="cultures">
         <h2 id="cultures">{CULTURE_HEAD}</h2>
         <p>{CD.cultures.note}</p>
@@ -229,7 +232,7 @@ export function ArcaneTab({ search='' }) {
           </ul>)}
       </section>) }] : []),
     /* THE GODS (owner doctrine: no premade roster; a custom deity is authored, projected from DEITY_AXIS_EFFECTS). */
-    ...(showFaith ? [{ id: 'faith', word: GODS_HEAD, count: axes.length, body: (
+    ...(showFaith ? [{ id: 'faith', word: GODS_HEAD, count: countLeft(axes), body: (
       <section key="faith">
         <h2 id="faith">{GODS_HEAD}</h2>
         {/* Custom content and the living pantheon are both closed (lib/underDevelopment.js): the mark on a line of its own. */}
@@ -262,7 +265,7 @@ export function StressTab({ search='' }) {
   const measures = orderByName(CD.causal.variableEntries, (v) => v.label).filter((v) => holds(`${v.label}${v.description}`));
   // The parts A to Z by heading, one list for the index and the page (LISTS 114).
   const parts = orderByName([
-    ...(showCrises ? [{ id: 'stress', word: CRISES_HEAD, count: shown.length, body: (
+    ...(showCrises ? [{ id: 'stress', word: CRISES_HEAD, count: countLeft(shown), body: (
       <section key="stress">
         <h2 id="stress">{CRISES_HEAD}</h2>
         <p>{CRISES_LINE}</p>

@@ -308,7 +308,7 @@
    390). A filter's heading is pressed (it opens its fold): at a phone it keeps the desk's 14 px, where the label voice above
    sets 12. */
 @media (max-width: 600px) {
-  .sg .sg-filters summary { font-size: 14px; }
+  .sg .sg-filters summary, .sg .sg-jump summary { font-size: 14px; }
 }
 /* A FIELD IS AN UNDERLINE (unit (22) item 2; the chair's ruling of 02:54 UTC on 2026-12-16): a text field or a select that drew
    a box on four sides draws one rule beneath, as the dossier's own "Search this dossier" and "Jump to" do; no box and no white
