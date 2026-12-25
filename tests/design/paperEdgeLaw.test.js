@@ -52,7 +52,9 @@ describe('the paper\'s recipe and the material law', () => {
 describe('the long fade on every paper', () => {
   const wash = readFileSync(join(ROOT, 'src', 'styles', 'siteWash.css'), 'utf8');
   const PAPER = String.raw`\.page-wash\[data-paper\]:not\(\[data-sheet="dossier"\]\) main#main-content \.sg:not\(\.sg \.sg\)::before`;
-  const rule = new RegExp(`@media \\(min-width: 601px\\) \\{\\s*${PAPER} \\{([^}]*--paper-dl:[^}]*)\\}`).exec(wash);
+  // main draws the paper while a notice stands at a page's head (POP-UPS 6), so it takes the same bands (2026-12-25: there the short ones came back)
+  const UNDER_A_NOTICE = String.raw`\.page-wash\[data-paper\]:not\(\[data-sheet="dossier"\]\) main#main-content::before`;
+  const rule = new RegExp(`@media \\(min-width: 601px\\) \\{\\s*${UNDER_A_NOTICE},\\s*${PAPER} \\{([^}]*--paper-dl:[^}]*)\\}`).exec(wash);
   it('at the desk both side bands take the room beside the paper, by 160 px at most', () => {
     expect(rule, 'the paper\'s rule at the desk').not.toBeNull();
     for (const side of ['l', 'r']) {

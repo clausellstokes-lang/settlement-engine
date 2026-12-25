@@ -5,7 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { INTENTS, clearPending, setPending } from '../../src/lib/authIntents.js';
-import { saveWaitsForSignIn, townInItsTab, townStays } from '../../src/store/tabDraft.js';
+import { markSignInTrip, saveWaitsForSignIn, signInTripStands, spendSignInTrip, townInItsTab, townStays } from '../../src/store/tabDraft.js';
 
 const TOWN = { settlement: { id: 't', name: 'Ashford' }, lastSeed: 's' };
 /** @type {{ blob: any }} */ let device;
@@ -72,5 +72,16 @@ describe('which load takes it up', () => {
     expect(nextLoad('navigate')).toEqual(TOWN);
     vi.advanceTimersByTime(31 * 60 * 1000);
     expect(townStays()).toBe(false);
+  });
+
+  test('the way back from a sign-in with Google or Discord, for half an hour, and once', () => {
+    vi.useFakeTimers({ now: Date.now() });
+    markSignInTrip(true);
+    expect(nextLoad('navigate')).toEqual(TOWN);
+    vi.advanceTimersByTime(31 * 60 * 1000);
+    expect(signInTripStands()).toBe(false);
+    markSignInTrip(true);
+    spendSignInTrip();
+    expect(nextLoad('navigate')).toBeNull();
   });
 });

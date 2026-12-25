@@ -218,7 +218,7 @@ function coreTraits(npc) {
   if (typeof p === 'string') return [p];
   if (Array.isArray(p)) return p.filter((x) => typeof x === 'string');
   const o = asObject(p);
-  return [o.dominant, o.flaw, o.modifier].filter((x) => typeof x === 'string').map(String);
+  return [o.dominant, o.flaw, o.modifier].flatMap(traitWords);
 }
 
 /** opposition01(candidate, npc): 0 (candidate sits on the core) .. 1 (maximally opposed).
@@ -716,3 +716,4 @@ function growthNews(nid, npcName, townName, sid, trait, minted, provenance, tick
     reasons: [],
   };
 }
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

@@ -176,7 +176,7 @@ export function TieEntry({ rel, settlement, reader }) {
  * carries the issue; a record with no issue still shows its description. The conflict's plot hooks live on the Plot
  * Hooks page (X-2).
  */
-export function ConflictEntry({ conflict: c }) {
+export function ConflictEntry({ conflict: c, settlement = null, reader = false }) { // settlement, reader: the record the page is handed, for the line that names who stands for each power
   // THE CONFLICT'S PART: its eye by the veil's own address (`card:conflict:<veil id>`), and its quill (QUILLS 1): its issue, its stakes, its hooks.
   const stands = useFieldStands();
   const address = cardPartAddress('conflict', c);
@@ -184,7 +184,7 @@ export function ConflictEntry({ conflict: c }) {
     <Entry className="lk-relationships-conflict"
       name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> against <MentionText text={c.parties?.[1]} structural/>{c.issue && stands(address, ['issue']) ? <>{' · '}<FieldWords part={address} field={['issue']}>{c.issue}</FieldWords></> : ''}
         {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} against ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye quill={!!c.issue || !!c.stakes} />}</>}>
-      {!c.issue && (c.desc || c.description) && <p><MentionText text={c.desc || c.description}/></p>}
+      {!c.issue && (c.desc || c.description) && <p><MentionText text={c.desc || c.description}/></p>}<PointPeopleLine settlement={settlement} conflict={c} reader={reader} />
       {c.stakes && stands(address, ['stakes']) && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <FieldWords part={address} field={['stakes']}><MentionText text={c.stakes}/></FieldWords></p>}
     </Entry>
   );
@@ -253,7 +253,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
       {/* Active Conflicts (a section that never folded) */}
       {conflicts.length>0&&<section className="lk-relationships-section">
         <SectionHead id="relationships-conflicts">{`Active Conflicts (${conflicts.length})`}</SectionHead>
-        {conflictsWorstFirst(conflicts).map((c,i)=><ConflictEntry key={i} conflict={c}/>)}
+        {conflictsWorstFirst(conflicts).map((c,i)=><ConflictEntry key={i} conflict={c} settlement={r} reader={reader}/>)}
       </section>}
 
       {/* Neighbours */}
@@ -338,3 +338,4 @@ export default React.memo(RelationshipsTab);
 import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { contactDescriptionAsHeld } from '../../../domain/relationships/neighbourBackLink.js'; // 127-40 N4: the stored contact sentence, as the card prints its two people
 import { peopleShownOf } from '../../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+import PointPeopleLine from './PointPeopleLine.jsx'; // who stands for each power in a conflict; at the end of the file, so no cited line moves

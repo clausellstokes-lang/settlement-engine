@@ -97,7 +97,7 @@ function traitWordsOf(npc, worldState, nid) {
   const p = npc.personality;
   if (typeof p === 'string') out.push(p.toLowerCase());
   else if (Array.isArray(p)) for (const x of p) if (typeof x === 'string') out.push(x.toLowerCase());
-  else { const o = asObject(p); for (const k of ['dominant', 'flaw', 'modifier']) if (typeof o[k] === 'string') out.push(String(o[k]).toLowerCase()); }
+  else { const o = asObject(p); for (const k of ['dominant', 'flaw', 'modifier']) out.push(...traitWords(o[k])); }
   for (const a of acquiredTraitsOf(worldState, nid)) if (a && typeof a.trait === 'string') out.push(a.trait.toLowerCase());
   return out;
 }
@@ -389,3 +389,4 @@ function evt(kind, c, d, windows, cEval, dEval, nameOf) {
 }
 
 export { clamp, num };
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

@@ -41,7 +41,7 @@ describe('a sentence for every reason code', () => {
     [{ code: 'resource-forbidden', resources: ['marshlands'] }, ctx(), 'Not forged near marshlands.'],
     [{ code: 'excluded-by', institutions: ['Town watch'] }, ctx(), 'Cannot stand beside Town watch.'],
     [{ code: 'group-seat-held', group: 'tanneryScale', holder: 'Tanners' }, ctx(), 'Eastwick has Tanners instead.'],
-    [{ code: 'magic-absent', forgeRefuses: true }, ctx(), 'Magic does not work in this world.'],
+    [{ code: 'magic-absent', forgeRefuses: true }, ctx(), 'There is no magic here.'],
     [{ code: 'sea-needed', forgeRefuses: true }, ctx(), 'Needs the sea.'],
     [{ code: 'theme', profile: 'grounded' }, ctx(), 'Outside Eastwick’s themes.'],
     [{ code: 'never-offered', cause: 'route' }, ctx(), 'Not forged on this route.'],

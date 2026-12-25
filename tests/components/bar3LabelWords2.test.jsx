@@ -103,7 +103,8 @@ const SIEGE_CHAINS = [
 const SIEGE_KEEP = [['r2s-under_siege-town-1', 'parish', 'running'], // one of its houses works on
   // RE-AIMED (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): a siege does not stop smuggling, so its card keeps its word
   // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-14; no siege stands about it now; the lowest of the family under a siege whose smuggling is an entrepot: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-metropolis-69', 'smuggling', 'entrepot'], ['r2s-under_siege-metropolis-3', 'smuggling', 'entrepot']];
+  // RE-KEYED (the economics-true order, E7 d: what passes through is drawn now): was r2r-metropolis-69, whose smuggling is not drawn; the lowest of the family under a siege whose is
+  ['r2r-metropolis-565', 'smuggling', 'entrepot'], ['r2s-under_siege-metropolis-3', 'smuggling', 'entrepot']];
 // RULING SW1b (the chair, 2026-11-15 23:41 UTC; vetoable by the owner; BAR3-CLOSE-SWEEP-A): every crisis that marks houses,
 // not the siege alone. [seed, chain id, the state that must not print, the state that prints instead]
 const CRISIS_CHAINS = [
@@ -111,7 +112,8 @@ const CRISIS_CHAINS = [
   ['r2s-famine-thorp-3', 'forage', 'running', 'impaired'], // its subsistence farming: the famine's "Scarce"
 ];
 const CRISIS_KEEP = [
-  ['r2s-famine-city-3', 'wine_spirits', 'entrepot'], // its Brewery scarce, its Vintner unmarked
+  // RE-KEYED (the economics-true order, E7 d: what passes through is drawn now): was r2s-famine-city-3, whose wine is not drawn; the lowest of the family with both houses whose is
+  ['r2s-famine-city-6', 'wine_spirits', 'entrepot'], // its Brewery scarce, its Vintner unmarked
   ['r2s-plague_onset-city-1', 'tavern_social', 'operational'], // its taverns curtailed, its bathhouse unmarked
 ];
 const TRADE = [

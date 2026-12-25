@@ -5,7 +5,7 @@ import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
-import { beginTownEdit, applyTownEditChange, cancelTownEdit, stepBackTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { askTownEditChange, beginTownEdit, applyTownEditChange, cancelTownEdit, layBackTownEdit, stepBackTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { cardPartAddress } from '../../domain/editKit/partFields.js';
@@ -20,11 +20,12 @@ import { faceOfInstitution, FACE_SEAT } from '../../data/institutionalCatalog.js
 import DieMark from './DieMark.jsx';
 import { takeSection } from './openAtSection.js';
 import DeleteChoice from './DeleteChoice.jsx';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import NameField from './NameField.jsx';
+import TraitField from './TraitField.jsx';
 import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally } from '../editKit/useSuggestionTally.js'; import { asCode } from '../../lib/suggestionTally.js';
 import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
-import { otherHand, handNow, keepHand } from './readyHand.js';
+import { handNow, handOfWords, keepHand, otherHand, otherWords } from './readyHand.js';
 import { olderConstraintOf, saveOverOlderWords } from './olderWords.js';
 import WhatChanges, { anyDrawn } from './WhatChanges.jsx';
 import { toldWhole } from './toldWhole.js';
@@ -33,6 +34,7 @@ import { Told } from './AddingNames.jsx';
 import { useTeller } from './useTeller.js';
 import { useForetold } from './useForetold.js';
 import { tellTogether } from './useChosenSteps.js';
+import { traitLine } from '../../data/people/traitWords.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -49,8 +51,8 @@ import './townPages.css';
  *
  * ONE SHEET OF LINES (the owner's words of 2026-12-22, about 13:58, 14:20 and 16:00 UTC: "just five below drawn from all available pools", "to
  * replace all the long list ... in every edit mode", "one central ready text that changes when clicked into one of those fields"): each part is one
- * line, its name at the left. In a sentence "#" and a letter find a name (editKit/useHashNames.jsx); a temperament, a flaw, a role, an
- * institution and whom a tie joins are found by typing (NameField.jsx), and no list of them stands on the page. Right under the line one is in stand
+ * line, its name at the left. In a sentence "#" and a letter find a name (editKit/useHashNames.jsx); a temperament and a flaw, several of each
+ * (TraitField.jsx), a role, an institution and whom a tie joins are found by typing (NameField.jsx), and no list of them stands on the page. Right under the line one is in stand
  * up to five READY TEXTS of it, the die beside them for five others (readyHand.js); the one list goes with the line, and the line one comes to keeps
  * its place on the screen while it does. The name alone keeps a die in its own row (the owner's order of 03:29 UTC on 2026-12-20). What the engine
  * works out (the title, whom the NPC leads) stands under the NPC's name at the head of the page, since nothing there is written by hand.
@@ -82,8 +84,14 @@ const PARTS = Object.freeze([
   ['goal-short', 'goal', 'short'], ['goal-long', 'goal', 'long'], ['secret', 'secret', null],
   ['presentation', 'presentation', null], ['hook', 'hook', null], ['tie', 'tie', null], ['constraint', 'constraint', null],
 ]);
-/** The parts that are one word, found by typing; and those that are sentences, where "#" finds a name. Both have ready texts. */
-const SINGLE_WORDS = new Set(['temperament', 'flaw']);
+/** The parts made of single words, several on a line (TRAIT CHOICES; the owner's words of 2026-12-25), found by typing; and those that are sentences, where
+ * "#" finds a name. Both have ready texts. */
+const TRAITS = Object.freeze(/** @type {const} */ (['temperament', 'flaw']));
+const SINGLE_WORDS = new Set(/** @type {readonly string[]} */ (TRAITS));
+/** Where each stands in a person's personality. */
+const TRAIT_AT = Object.freeze({ temperament: 'dominant', flaw: 'flaw' });
+/** The words of such a line, each as it is written. @param {string} line */
+const wordsIn = (line) => (line ? line.split(', ') : []);
 const SENTENCES = new Set(['goal-short', 'goal-long', 'secret', 'presentation', 'hook', 'constraint']);
 /** A line's words as they compare: one space between two, the marks as the page prints them. @param {unknown} words */
 const plain = (words) => curly(String(words ?? '').trim().replace(/ {2,}/g, ' '));
@@ -91,8 +99,6 @@ const plain = (words) => curly(String(words ?? '').trim().replace(/ {2,}/g, ' ')
 function emptied(card, key) {
   const without = (/** @type {any} */ from, /** @type {string} */ k) => { const { [k]: _gone, ...rest } = from || {}; return rest; };
   switch (key) {
-    case 'temperament': return { ...card, personality: without(card.personality, 'dominant') };
-    case 'flaw': return { ...card, personality: without(card.personality, 'flaw') };
     case 'goal-short': case 'goal-long': { const part = key.slice('goal-'.length); return { ...card, goal: { ...without(card.goal, part), intent: without(card.goal?.intent, part) } }; }
     case 'secret': return without(card, 'secret');
     case 'presentation': return { ...card, presentation: without(card.presentation, 'impression') };
@@ -202,6 +208,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     for (const [key, attribute, part] of PARTS) {
       const listed = domain.options(shownTown, card.id, attribute, part ? { part } : {});
       if (!listed || !listed.ok) { out[key] = null; continue; }
+      if (SINGLE_WORDS.has(key)) { out[key] = { ...listed, ready: [...listed.chosen, ...listed.options], inUse: null, rowOf: new Map() }; continue; } // `traits`, below
       // THE ONE IN USE AMONG THE READY ONES: the lister leaves out what a person holds, so it is asked once more of the same person with this
       // one part empty; words it does not list then are the maker's own (or the engine's for this person alone) and stand on the line only
       const all = emptied(card, key) && listed.current ? domain.options({ ...shownTown, npcs: shownTown.npcs.map((p) => (p === card ? emptied(card, key) : p)) }, card.id, attribute, part ? { part } : {}) : listed;
@@ -249,7 +256,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     return String(listed.current || '');
   };
   // THE LEAVE GUARD: while a step is taken and not saved, or a line is being written, the site's own navigation asks once
-  const unread = Object.keys(drafts).some((key) => plain(drafts[key]) !== plain(standingOf(key)));
+  const unread = Object.keys(drafts).some((key) => (SINGLE_WORDS.has(key) ? traitLine(drafts[key]) !== traitLine(standingOf(key)) : plain(drafts[key]) !== plain(standingOf(key))));
   const dirty = count > 0 || unread;
   const clearGuard = useRef(() => {});
   useEffect(() => {
@@ -312,10 +319,81 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     stay(key);
     return step({ kind: 'set-person-attribute', id: card.id, attribute, ...(half ? { part: half } : {}), typed: words });
   };
+  /** WHAT MAY BE CHOSEN FOR A TRAIT'S LINE beside the words the two lines hold as they are written now: the forge's own of the line (`chosen`), and every other
+   * that is contrary to none of them (`offered`). @param {typeof TRAITS[number]} key @param {string} [line] the line's words, where they are not those on the page */
+  const traitChoice = (key, line) => {
+    if (!domain || !card || !lists[key]) return { offered: [], chosen: [] };
+    const personality = { ...card.personality };
+    for (const k of TRAITS) personality[TRAIT_AT[k]] = k === key && line !== undefined ? line : drafts[k] ?? standingOf(k);
+    const listed = domain.options({ npcs: [{ ...card, personality }] }, card.id, 'temperament', { part: key });
+    return { offered: /** @type {string[]} */ (listed.options), chosen: /** @type {string[]} */ (listed.chosen) };
+  };
+  const traits = { temperament: traitChoice('temperament'), flaw: traitChoice('flaw') };
+  /** A trait's words as they are written, or, settled, as the page's next step. The five of both lines keep their places first, those that give way by it alone aside. */
+  const writeTrait = (/** @type {typeof TRAITS[number]} */ key, /** @type {string} */ words, settled = false) => {
+    setDealt((d) => ({ ...d, ...Object.fromEntries(TRAITS.map((k) => [k, keepHand(handOfWords(traits[k].offered, traits[k].chosen, d[k]), d[k])])) }));
+    setRefused(null);
+    lay((d) => ({ ...d, [key]: words }));
+    if (settled) { hash.close(); take(key); } // the matches were found beside the words before
+  };
+  /** A suggestion pressed: put behind the words of the line, or, chosen already, taken out. One that ends the word being typed takes its place. */
+  const pressTrait = (/** @type {typeof TRAITS[number]} */ key, /** @type {string} */ word) => {
+    const stood = traitStands(key);
+    const words = wordsIn(traitLine(written.current[key] ?? stood));
+    const rest = words.filter((w) => w.toLowerCase() !== word);
+    const last = words[words.length - 1];
+    const half = !!last && word.startsWith(last.toLowerCase()) && !wordsIn(stood).includes(last);
+    writeTrait(key, (rest.length < words.length ? rest : [...(half ? words.slice(0, -1) : words), word]).join(', '), true);
+  };
+  /** A trait's line as the working copy holds it now, which a press may ask before the page is drawn anew. @param {typeof TRAITS[number]} key @param {any} [of] the settlement asked */
+  const traitStands = (key, of) => {
+    const now = get()[TOWN_EDIT_KEY];
+    const at = of ?? now?.steps?.[now.steps.length - 1]?.town?.settlement ?? base;
+    return traitLine(String((Array.isArray(at?.npcs) ? at.npcs : []).find((/** @type {any} */ p) => p && String(p.id) === String(card?.id))?.personality?.[TRAIT_AT[key]] || ''));
+  };
+  /** A TRAIT'S LINE IS ONE STEP, HOWEVER OFTEN IT IS CHANGED: its words are laid where the line was first changed, and what was done since is done again after it. So a word
+   * put in and taken out again is no change, and what follows from a line follows from its words alone. Where something done since cannot be done again (a want
+   * offered for a word that is gone), nothing done is lost: the line is a step of its own at the end. */
+  const takeTrait = (/** @type {typeof TRAITS[number]} */ key) => inTurn(async () => {
+    const words = written.current[key];
+    const edit = get()[TOWN_EDIT_KEY];
+    if (words === undefined) return true;
+    if (!edit) return false;
+    const line = traitLine(words);
+    const change = { kind: 'set-person-attribute', id: card.id, attribute: 'temperament', part: key, typed: line };
+    const isIt = (/** @type {any} */ s) => s.change?.attribute === 'temperament' && s.change.part === key;
+    const laySteps = (/** @type {any[]} */ steps) => layBackTownEdit(get, set, { ...edit, steps });
+    /** The changes asked in order, from the town some steps leave. @param {any[]} from @param {Record<string, unknown>[]} changes */
+    const worked = async (from, changes) => {
+      const out = [...from];
+      for (const one of changes) {
+        const answer = await askTownEditChange(get, one, out.length ? out[out.length - 1].town : edit.base);
+        if (!answer.ok) return { ok: false, code: answer.code, detail: 'detail' in answer ? answer.detail : undefined, one };
+        out.push({ change: one, town: answer.town, delta: answer.delta, left: answer.left });
+      }
+      return { ok: true, steps: out };
+    };
+    if (line !== traitStands(key)) {
+      setWorking(true);
+      const first = edit.steps.findIndex(isIt);
+      const from = first < 0 ? edit.steps : edit.steps.slice(0, first);
+      const since = first < 0 ? [] : edit.steps.slice(first).filter((/** @type {any} */ s) => !isIt(s)).map((/** @type {any} */ s) => s.change);
+      const put = line === traitStands(key, from[from.length - 1]?.town?.settlement ?? base) ? [] : [change];
+      let result = await worked(from, [...put, ...since]);
+      if (!result.ok && result.one !== change) result = await worked(edit.steps, [change]);
+      setWorking(false);
+      if (!result.ok) { setRefused({ code: String(result.code), detail: result.detail, of: JSON.stringify(change) }); return false; }
+      if (!laySteps(result.steps).ok) return false;
+    }
+    setRefused(null);
+    if (written.current[key] === words) drop(key);
+    return true;
+  });
   /** A LINE LEFT, OR ENTER IN IT: its words are the page's next step, where they are not what stands. @param {string} key @returns {Promise<boolean>} whether nothing of it is left to take */
   const take = async (key) => {
     const words = written.current[key];
     if (words === undefined) return true;
+    if (SINGLE_WORDS.has(key)) return takeTrait(/** @type {typeof TRAITS[number]} */ (key));
     if (plain(words) === plain(standingOf(key))) { drop(key); setRefused(null); return true; } // what was refused is written no more
     const result = await write(key, words);
     if (result && written.current[key] === words) drop(key);
@@ -450,21 +528,22 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   }, [lists, shownTown]);
   const roles = houseFace ? [houseFace] : orderByName(domain?.roles || [], roleWords);
   const roleNames = roles.map((r) => ({ key: r, name: roleWords(r), group: W.role }));
-  const singles = useMemo(() => Object.fromEntries([...SINGLE_WORDS].map((key) => [key, (lists[key]?.options ?? []).map((/** @type {string} */ o) => ({ key: o, name: o, group: headOf(key) }))])), [lists]);
 
   // THE READY TEXTS of the line one is in (one that has none draws none), at the opening of the first that has any; of the role, before a new NPC is added
   const asked = !card ? 'role' : part ?? LINES.map(([key]) => key).find((key) => (SINGLE_WORDS.has(key) || SENTENCES.has(key)) && lists[key]?.ready.length) ?? '';
   const pool = !card ? roles : lists[asked]?.ready ?? [];
   const inUse = !card ? roles.find((r) => roleWords(r) === role.trim()) ?? null : drafts[asked] === undefined ? lists[asked]?.inUse ?? null : null;
-  const five = handNow(pool, inUse, dealt[asked]);
-  const others = otherHand(pool, inUse, dealt[asked]);
+  const trait = card && SINGLE_WORDS.has(asked) ? /** @type {typeof TRAITS[number]} */ (asked) : null;
+  const { offered, chosen } = trait ? traits[trait] : { offered: [], chosen: [] };
+  const five = trait ? handOfWords(offered, chosen, dealt[trait]) : handNow(pool, inUse, dealt[asked]);
+  const others = trait ? otherWords(offered, chosen, dealt[trait]) : otherHand(pool, inUse, dealt[asked]);
   const texts = five.map((option) => ({ words: curly(wordsOf(asked, option)), note: asked === 'secret' ? curly(String(lists.secret?.rowOf.get(option)?.stakes || '')) : '' }));
   /** A new NPC's role, pressed, found or written: the five that stand go on standing. @param {string} words */
   const writeRole = (words) => { setDealt((d) => ({ ...d, role: keepHand(five, d.role) })); setRole(words); };
-  const use = (/** @type {number} */ at) => { if (card) pick(asked, five[at]); else writeRole(roleWords(five[at])); };
-  const tally = useSuggestionTally(townPageCode(kind), (at) => ({ was: '', now: at === 'role' ? role : written.current[at] ?? standingOf(at) }), shownTown);
+  const use = (/** @type {number} */ at) => { if (trait) pressTrait(trait, five[at]); else if (card) pick(asked, five[at]); else writeRole(roleWords(five[at])); };
+  const tally = useSuggestionTally(townPageCode(kind), (at) => ({ was: '', now: at === 'role' ? role : written.current[at] ?? standingOf(at), several: SINGLE_WORDS.has(at) }), shownTown);
   const readyTexts = (
-    <ReadyTexts id="tp-person-ready" under short={!card || SINGLE_WORDS.has(asked)} texts={texts} inUse={five.indexOf(inUse ?? '')} disabled={off} onUse={use}
+    <ReadyTexts id="tp-person-ready" under short={!card || SINGLE_WORDS.has(asked)} texts={texts} inUse={five.indexOf(inUse ?? '')} chosen={trait ? five.map((w) => chosen.includes(w)) : null} disabled={off} onUse={use}
       onOthers={others ? () => setDealt((d) => ({ ...d, [asked]: others })) : null} tally={tally.of(asked, `npc_${asCode(asked)}`, card ? standingOf(asked) : '', { opened: card ? part === asked : !!role })} />
   );
 
@@ -521,9 +600,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       </>
     );
     if (SINGLE_WORDS.has(key)) return (
-      <NameField id={`tp-person-${id}-line`} value={drafts[key] ?? standingOf(key)} names={singles[key]} hash={hash} labelledBy={labelledBy} maxLength={boundOf(key)} disabled={off}
-        onLook={(at) => lookAt(key, at)} onChoose={(word) => { if (word !== lists[key]?.current) pick(key, word); }}
-        onWrite={(words, left) => { setRefused(null); lay((d) => ({ ...d, [key]: words })); if (left) take(key); }} />
+      <TraitField id={`tp-person-${id}-line`} line={drafts[key] ?? standingOf(key)} hash={hash} labelledBy={labelledBy} maxLength={boundOf(key)} disabled={off} onLook={(at) => lookAt(key, at)}
+        found={(rest) => traitChoice(/** @type {typeof TRAITS[number]} */ (key), rest).offered.map((o) => ({ key: o, name: o, group: headOf(key) }))}
+        onWrite={(words) => writeTrait(/** @type {typeof TRAITS[number]} */ (key), words)} onLeave={(words) => { if (words !== undefined) writeTrait(/** @type {typeof TRAITS[number]} */ (key), words, true); else take(key); }} />
     );
     return writing(key, id);
   };
@@ -533,7 +612,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={fresh ? heading : `${W.editing} ${heading}`.trim()} data-town-page={fresh ? 'new-person' : 'person'}>
       <div className="ek-page__top">
         {!fresh && !blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         {!fresh && !blocked && engine && <p className="tp-lead" data-town-standing="">{engine}</p>}
         <SaveLine inRail={inRail} acts={acts} lead={fresh && !card ? W.savePlaceAdd : null} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}

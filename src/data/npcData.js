@@ -1953,7 +1953,7 @@ export const NPC_DEALING_BY_TRAIT = Object.freeze({
 
 /**
  * The card's "How they deal" line: the disposition's line for the first of the card's traits (flaw,
- * dominant, modifier) that names a family, else the disposition's own line. Pure; no draw.
+ * dominant, modifier; of several words in one of them the first) that names a family, else the disposition's own line. Pure; no draw.
  * @param {string} disposition
  * @param {{ flaw?: string|null, dominant?: string|null, modifier?: string|null } | null | undefined} personality
  * @returns {string}
@@ -1962,7 +1962,7 @@ export function dealingLineFor(disposition, personality) {
   const byFamily = NPC_DEALING_BY_TRAIT[disposition];
   const base = NPC_PLOT_HOOKS_DATA[disposition] || NPC_PLOT_HOOKS_DATA.transactional;
   if (!byFamily || !personality) return base;
-  for (const trait of [personality.flaw, personality.dominant, personality.modifier]) {
+  for (const trait of [personality.flaw, personality.dominant, personality.modifier].flatMap(traitWords)) {
     const family = trait ? DEALING_TRAIT_FAMILY[trait] : null;
     if (family && byFamily[family]) return byFamily[family];
   }
@@ -3141,3 +3141,4 @@ function pairEnds(order, debt) {
     return debt && secretOwes(y, x) && !secretOwes(x, y) ? [y, x] : [x, y];
   };
 }
+import { traitWords } from './people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

@@ -106,7 +106,7 @@ function authoredTraits(npc) {
   if (!p) return [];
   if (typeof p === 'string') return [p];
   if (Array.isArray(p)) return p.filter((x) => typeof x === 'string');
-  return [p.dominant, p.flaw, p.modifier].filter((x) => typeof x === 'string');
+  return [p.dominant, p.flaw, p.modifier].flatMap(traitWords);
 }
 
 /**
@@ -296,3 +296,4 @@ export function targetedFootholds(settlement, patronDeity, rivals, lens) {
   matches.sort((a, b) => b.availability - a.availability || (a.rivalRef < b.rivalRef ? -1 : a.rivalRef > b.rivalRef ? 1 : 0));
   return matches.slice(0, T.MAX_PER_SETTLEMENT);
 }
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

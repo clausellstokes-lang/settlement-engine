@@ -7,6 +7,8 @@
  *   label     — the family's plain word;
  *   services  — the Services-menu rows (`data/institutionServices.js :: INSTITUTION_SERVICES`, by their exact
  *               names) that sell it;
+ *   at        — rows that sell it at one institution only, by that institution's catalogue name: a coaching inn's "Lodging" is beds, meals
+ *               and stabling, another inn's is beds;
  *   labels    — the chain outputs, trade goods and export labels (`data/supplyChainData.js`,
  *               `data/resourceData.js`, `generators/computeActiveChains.js`'s export labels) that name it.
  *
@@ -19,17 +21,26 @@
  * (`tests/domain/display/townOffers.test.js`) holds every menu row, chain output and export label that names
  * a magical good either in a family or in `NOT_A_GOOD`, so a new row cannot arrive unread.
  *
- * PURE DATA: no imports, no draw. Changing this table moves no birth.
+ * PURE DATA: no draw, and one import, the goods' own table (`data/supplyGoods.js`), whose carried goods are wares by their names there.
+ * Changing this table moves no birth.
  *
  * @enforced-by tests/domain/display/townOffers.test.js
  */
 
+import { CARRIED_KINDS, SUPPLY_GOODS, supplyGoodsOfName } from './supplyGoods.js';
+
 /**
- * @typedef {{ label: string, services: ReadonlyArray<string>, labels: ReadonlyArray<string> }} OfferFamily
+ * @typedef {{ label: string, services: ReadonlyArray<string>, labels: ReadonlyArray<string>, at?: Readonly<Record<string, ReadonlyArray<string>>> }} OfferFamily
  */
 
 /** @param {Record<string, 1>} keyed @returns {ReadonlyArray<string>} the keys, in their order */
 const namesOf = (keyed) => Object.freeze(Object.keys(keyed));
+
+/** One family: its word, the menu rows that sell it, the chain, trade and export names that name it.
+ * @param {string} label @param {string[]} services @param {string[]} labels @param {Record<string, string[]>} [at] @returns {OfferFamily} */
+const family = (label, services, labels, at) => Object.freeze({ label, services: Object.freeze(services), labels: Object.freeze(labels), ...(at ? { at: Object.freeze(at) } : {}) });
+/** A coaching inn's one row: "Beds, meals, and stabling for travellers on the road." */
+const COACHING_INN = { 'Coaching inn': ['Lodging'] };
 
 /** @type {Readonly<Record<string, OfferFamily>>} */
 export const OFFER_FAMILIES = Object.freeze({
@@ -45,12 +56,12 @@ export const OFFER_FAMILIES = Object.freeze({
       'Full spell services', 'Minor spells', 'Minor spells for hire', 'Divination and scrying', 'Scrying (limited)',
       'Nature magic services', 'High-level nature magic',
     ]),
-    labels: Object.freeze(['Spellcasting (minor)', 'Spellcasting (greater)', 'Divination and scrying', 'Magical services']),
+    labels: Object.freeze(['Spellcasting (minor)', 'Magical services', 'Arcane & spellcasting services']),
   }),
   identification: Object.freeze({
     label: 'identification of magic items',
     services: Object.freeze(['Arcane identification', 'Magical identification', 'Item identification', 'Magic item appraisal', 'Item appraisal']),
-    labels: Object.freeze(['Magical identification', 'Arcane services (identification, enchanting)']),
+    labels: Object.freeze(['Magical identification', 'Arcane services (identification, enchanting)', 'Arcane & spellcasting services']),
   }),
   enchanting: Object.freeze({
     label: 'enchanting',
@@ -58,10 +69,7 @@ export const OFFER_FAMILIES = Object.freeze({
       'Enchantment services', 'Enchanting services', 'Custom enchanting', 'Weapon enchantment', 'Armour warding',
       'Utility enchantments', 'Rune inscription', 'Magic item repair',
     ]),
-    labels: Object.freeze([
-      'Enchanting services', 'Weapon enchantment', 'Armour warding', 'Utility enchantments',
-      'Arcane services (identification, enchanting)',
-    ]),
+    labels: Object.freeze(['Enchanting services', 'Arcane services (identification, enchanting)', 'Arcane & spellcasting services']),
   }),
   magic_items: Object.freeze({
     label: 'magic items',
@@ -73,7 +81,7 @@ export const OFFER_FAMILIES = Object.freeze({
   potions: Object.freeze({
     label: 'potions',
     services: Object.freeze(['Potions and elixirs', 'Potion brewing', 'Potion production', 'Alchemical products']),
-    labels: Object.freeze(['Potions and elixirs', 'Alchemical products', 'Alchemical trade (potions, reagents)']),
+    labels: Object.freeze(['Potions and elixirs', 'Alchemical products', 'Alchemical trade (potions, reagents)', 'Alchemical products & services']),
   }),
   reagents: Object.freeze({
     label: 'reagents',
@@ -81,7 +89,7 @@ export const OFFER_FAMILIES = Object.freeze({
       'Alchemical components', 'Alchemical reagents', 'Alchemical ingredients', 'Alchemical products',
       'Component sourcing', 'Exotic components', 'Monster components', 'Ingredient sourcing',
     ]),
-    labels: Object.freeze(['Alchemical reagents', 'Arcane reagents', 'Alchemical products', 'Alchemical trade (potions, reagents)']),
+    labels: Object.freeze(['Alchemical reagents', 'Arcane reagents', 'Alchemical products', 'Alchemical trade (potions, reagents)', 'Alchemical products & services']),
   }),
   teleportation: Object.freeze({
     label: 'teleportation',
@@ -94,13 +102,118 @@ export const OFFER_FAMILIES = Object.freeze({
       'Exotic extraplanar goods', 'Extraplanar relations', 'Planar information', 'Planar trade brokerage',
       'Planar transit', 'Portal access',
     ]),
-    labels: Object.freeze(['Extraplanar goods', 'Planar travel information', 'Planar trade access']),
+    labels: Object.freeze(['Extraplanar goods', 'Extraplanar goods & services', 'Planar trade access']),
   }),
   magical_entertainment: Object.freeze({
     label: 'magical entertainment',
     services: Object.freeze([]),
     labels: Object.freeze(['Magical entertainment']),
   }),
+  // ── THE SERVICES THE CHAINS NAME (E1, E2 of the economics-true order): each service a chain's output, a trade good or
+  // an export label names, with the menu rows that ARE that service, by their exact names. A row is listed where its own
+  // line says the service, never because a word of it matches; where no row of a town's menu is listed for it, no page
+  // names the service there (`domain/display/tradeListDisplay.js`, `economicsCrisisMarks.js`).
+  // the magic trades, each by its own rows (a house that mends a magic item wards no armour)
+  weapon_enchantment: family('weapon enchantment', ['Weapon enchantment', 'Enchantment services', 'Enchanting services', 'Custom enchanting'], ['Weapon enchantment']),
+  armour_warding: family('armour warding', ['Armour warding', 'Enchantment services', 'Enchanting services', 'Custom enchanting'], ['Armour warding']),
+  utility_enchantments: family('utility enchantments', ['Utility enchantments', 'Enchantment services', 'Enchanting services', 'Custom enchanting', 'Rune inscription'], ['Utility enchantments']),
+  spellcasting_greater: family('greater spellcasting', ['Spellcasting (greater)', 'Spellcasting services (1st-6th)', 'Full spell services', 'Spell services', 'High-level nature magic'], ['Spellcasting (greater)']),
+  divination: family('divination', ['Divination and scrying', 'Scrying (limited)'], ['Divination and scrying']),
+  planar_travel: family('planar travel', ['Planar information', 'Planar transit', 'Portal access'], ['Planar travel information']),
+  // the inn, the road and the yard
+  lodging: family('lodging', ['Lodging', 'Lodging (all grades)', 'Lodging (rooms to let)', 'Accommodation', 'Full accommodation', 'Short accommodation'], ['Lodging']),
+  meals: family('meals and drink', ['Meals and drink', 'Meals', 'Food and drink (all grades)', 'Drink service', 'Basic food'], ['Meals and drink'], COACHING_INN),
+  stabling: family('stabling', ['Stabling', 'Overnight stabling', 'Overnight boarding', 'Horse boarding', 'Livery and boarding'], ['Stabling'], COACHING_INN),
+  hospitality: family('hospitality for travellers', ['Hospitality', 'Pilgrim shelter'], ['Hospitality for travellers', 'Pilgrim hospitality'], COACHING_INN),
+  labour_hire: family('labour hire', ['Hiring hall', 'Hiring day', 'Laborer hire', 'Labour hire'], ['Hiring hall']),
+  gambling: family('gambling', ['Gambling', 'Games of chance', 'Dice games', 'Organised games', 'High-stakes tables', 'Full gambling services'], ['Gambling', 'Games of chance']),
+  messages: family('messages', ['Message relay', 'Bird message', 'Emergency dispatch', 'Long-distance messages', 'Instant messaging'], ['Message relay']),
+  long_messages: family('long-distance messages', ['Long-distance messages', 'Instant messaging', 'Bird message', 'Emergency dispatch'], ['Long-distance messages'], { 'Post relay station': ['Message relay'] }),
+  road_freight: family('road freight', ['Freight haulage', 'Delivery contracts', 'Caravan organization', 'Caravan assembly'], ['Overland cargo transport', 'Overland freight revenue']),
+  caravan_escort: family('caravan escort', ['Guard hire (caravan)', 'Armed escort', 'Escort', 'Escort contracts', 'Caravan organization'], ['Escorted caravan']),
+  pack_animal_hire: family('pack animal hire', ['Pack animal hire'], ['Pack animal hire']),
+  route_intelligence: family('route intelligence', ['Route intelligence', 'Route information', 'Route planning', 'Route consultation', 'Road intelligence'], ['Route intelligence']),
+  cargo_handling: family('cargo handling', ['Cargo loading and unloading', 'Cargo loading', 'Porterage', 'Labour hire'], ['Cargo handling']),
+  storage: family('storage', ['Goods storage', 'Cargo storage', 'Cold storage', 'Bonded storage', 'Warehousing (bonded)'], ['Goods storage']),
+  water_freight: family('water freight', ['Cargo freight', 'International shipping', 'Cargo loading and unloading', 'Cargo storage', 'Pilotage', 'River piloting'],
+    ['Waterborne freight services', 'Waterborne freight services (cargo, pilotage)', 'Port & maritime services', 'Maritime services (cargo, pilotage)', 'Maritime trade revenue']),
+  air_freight: family('air freight', ['Cargo shipping', 'Airship berths', 'Cargo loading'], ['Airship freight services', 'Airship freight services (cargo, mooring)']),
+  sea_passage: family('sea passage', ['Passenger vessel', 'Passenger transport', 'Ferry service'], ['Ship passage']),
+  port_access: family('port access', ['Vessel mooring', 'Berth assignment', 'International shipping'], ['Maritime trade access', 'maritime_access']),
+  shipbuilding: family('shipbuilding', ['Ship construction', 'Barge construction'], ['Ship construction']),
+  ship_repair: family('ship repair', ['Repair and refit', 'Boat repair', 'Dry dock'], ['Vessel maintenance']),
+  water_supply: family('water for caravans', ['Basic provisions', 'Clean water supply', 'Clean water distribution'], ['Caravan resupply', 'Water rights']),
+  // what is levied: sums of money, earned by letting people and goods pass
+  tolls: family('tolls', ['Crossing fee', 'Toll collection', 'Duties and tariffs', 'Taxation and tolls', 'Market charter and tolls'],
+    ['Toll income', 'Toll revenue', 'Trade access fees', 'Strategic control', 'trade_access']),
+  market_dues: family('market dues', ['Tax collection', 'Taxation and tolls', 'Market charter and tolls', 'Duties and tariffs'], ['Market taxes']),
+  carriage_trade: family('the carrying trade', ['Trade brokerage', 'Caravan organization', 'Caravan assembly', 'Freight haulage', 'Goods storage', 'Cargo storage'], ['Transit trade', 'Pass transit trade', 'Transit trade profit']),
+  // money
+  finance: family('banking', ['Currency exchange', 'Money changing', 'Deposit accounts', 'Commercial loans', 'Small loans', 'Large loans', 'Loans', 'Letters of credit', 'Credit letters', 'Safe deposit', 'Safekeeping', 'Investment brokering'], ['Financial services']),
+  credit_letters: family('letters of credit', ['Letters of credit', 'Credit letters'], ['International banking services', 'Financial services (letters of credit)']),
+  minting: family('minting', ['Coin production', 'Coin exchange'], ['Coin minting']),
+  assaying: family('assaying', ['Assay service', 'Assay (informal)', 'Metal purity testing', 'Hallmarking'], ['Assay certificates']),
+  gem_appraisal: family('gem appraisal', ['Jewellery appraisal'], ['Gem appraisal']),
+  // arms and escort
+  defence: family('defence', ['Defence services', 'Guard hire', 'Night watch hire', 'Night watch', 'Night patrol', 'Patrol service', 'Gate duty', 'District security', 'Rapid response', 'Emergency defense', 'Military command'], ['Defence services']),
+  weapons_training: family('weapons training', ['Weapons training', 'Combat instruction', 'Military training'], ['Weapons training']),
+  hired_training: family('training', ['Military training', 'Combat instruction', 'Weapons training', 'Training', 'Gladiator training'], ['Training services']),
+  armed_escort: family('armed escort', ['Armed escort', 'Escort', 'Escort contracts', 'Escort service', 'Military escort', 'Convoy escort', 'Guard hire (caravan)', 'Bodyguard service'],
+    ['Armed escort', 'Armed escort & mercenary hire', 'Military contract services', 'Military services — garrison contracts and armed escort'], { Garrison: ['Mercenary hire'] }),
+  mercenary_hire: family('mercenary hire', ['Mercenary hire', 'Muscle for hire'], ['Mercenary hire', 'Armed escort & mercenary hire', 'Military contract services', 'Mercenary services — trained companies available for hire',
+    'Military services — garrison contracts and armed escort', 'Military services — standing army leasing, siege engineering, garrison contracts']),
+  monster_hunting: family('monster hunting', ['Monster bounties', 'Contract board', 'Quest coordination'], ['Monster hunting services']),
+  dungeon_clearance: family('dungeon clearance', ['Dungeon clearance', 'Contract board'], ['Dungeon clearance']),
+  // healing and faith
+  basic_care: family('basic medical care', ['Medical care (basic)', 'Healing', 'Healing (nature)', 'Higher healing', 'Herbalism and healing', 'Basic wound care', 'Wound treatment', 'Wound closing', 'Medical treatment'], ['Medical care (basic)']),
+  medical_treatment: family('medical treatment', ['Medical treatment', 'Fever and illness', 'Wound treatment', 'Emergency treatment', 'Specialist care', 'Specialist physicians', 'Long-term recovery', 'Surgery', 'Surgical procedures', 'Recovery wards'], ['Medical treatment', 'Medical & surgical services']),
+  surgery: family('surgery', ['Surgery', 'Surgical procedures'], ['Surgery', 'Medical & surgical services']),
+  quarantine: family('quarantine', ['Quarantine'], ['Quarantine']),
+  medical_training: family('medical training', ['Medical training'], ['Medical training']),
+  worship: family('worship', ['Religious services', 'Major religious services', 'Full religious coverage', 'High religious ceremony', 'Citywide religious infrastructure'], ['Religious services']),
+  pilgrimage: family('pilgrimage', ['Pilgrimage destination', 'Pilgrimage services', 'Pilgrim shelter', 'Reliquary access'], ['Pilgrimage & religious tourism']),
+  schooling: family('schooling', ['Education (basic)', 'Education', 'Educational network'], ['Education (basic)', 'Educational services']),
+  poor_relief: family('poor relief', ['Poor relief', 'Alms'], ['Poor relief']),
+  record_keeping: family('record keeping', ['Record keeping', 'Records', 'Record filing', 'Public records', 'Central register'], ['Record keeping']),
+  sanctuary: family('sanctuary', ['Sanctuary'], ['Sanctuary']),
+  // the law
+  civil_disputes: family('civil disputes', ['Civil disputes', 'Civil litigation', 'Courts and adjudication', 'Dispute adjudication', 'Dispute arbitration'], ['Civil disputes', 'Legal services']),
+  criminal_trials: family('criminal trials', ['Criminal trials', 'Criminal proceedings', 'Courts and adjudication'], ['Criminal trials', 'Legal services']),
+  notary: family('notary services', ['Notary services', 'Contract recording', 'Contract witnessing', 'Legal documents'], ['Notary services', 'Legal services', 'Legal services (contracts, notarial)']),
+  diplomacy: family('diplomacy', ['Extraplanar relations', 'Diplomatic functions'], ['Diplomatic access']),
+  // learning, news and what is known
+  higher_education: family('higher education', ['Higher education', 'Advanced education', 'Arcane instruction'], ['Higher education', 'Educational services', 'Educational services (degrees, training)']),
+  research: family('research', ['Research', 'Research access', 'Research facilities', 'Historical research', 'Arcane research', 'Spell research', 'Magical research access'],
+    ['Research', 'Research & scholarly services', 'Scholarly services (research access, rare texts)']),
+  rare_texts: family('rare texts', ['Rare texts'], ['Scholarly services (research access, rare texts)']),
+  scholarly_advice: family('scholarly advice', ['Expert consultation', 'Archival search', 'Library access'], ['Research & scholarly services']),
+  publishing: family('publishing', ['Publishing', 'Broadsheet publication', 'Book reproduction'], ['Publishing']),
+  printing: family('printing', ['Document printing', 'Custom printing', 'Book reproduction', 'Broadsheet publication'], ['Printing services']),
+  news: family('news', ['News and information', 'Information', 'Information hub', 'Broadsheet publication'], ['News and information']),
+  building: family('building', ['Building construction', 'Construction work', 'Simple construction'], ['Architectural services']),
+  influence: family('political influence', ['Political influence', 'Political lobbying'], ['Political influence']),
+  proclamations: family('proclamations', ['Official announcements', 'Civic announcements', 'Commercial announcements'], ['Public proclamations']),
+  intelligence: family('intelligence', ['Intelligence services', 'Intelligence gathering', 'Intelligence network', 'Intelligence', 'Market intelligence'], ['Intelligence services']),
+  information_brokerage: family('information brokerage', ['Information brokerage', 'Rumour brokering', 'Discreet information', 'Faction information', 'Graded purchase', 'Written answer', 'Road register', 'Standing question'], ['Information brokerage']),
+  // shows and games
+  performances: family('performances', ['Performances', 'Performance', 'Public performance', 'Performance tickets', 'Regular performances', 'Music and song', 'Entertainment'], ['Performances', 'Entertainment & cultural tourism', 'Cultural tourism revenue', 'High art and culture']),
+  music: family('music', ['Music and song', 'Music and entertainment', 'Performance', 'Public performance'], ['Music and song']),
+  music_teaching: family('music teaching', ['Musical training', 'Music lessons'], ['Musical education']),
+  arena_combat: family('arena combat', ['Gladiatorial combat', 'Combat entertainment', 'Grudge matches'], ['Gladiatorial combat', 'Entertainment & cultural tourism']),
+  beast_shows: family('beast shows', ['Monster exhibitions', 'Animal spectacles'], ['Monster exhibitions', 'Entertainment & cultural tourism']),
+  public_games: family('public games', ['Public games', 'Sporting events', 'Tournament events'], ['Public games', 'Entertainment & cultural tourism']),
+  // the underworld's
+  guild_protection: family('criminal protection', ['Guild protection', 'Criminal protection', 'Protection', 'Protection racket', 'Protection rackets'], ['Guild protection']),
+  contract_killing: family('contract killing', ['Contract killing', 'Assassination', 'Assassination contracts', 'Witness removal'], ['Contract killing']),
+  intimidation: family('intimidation', ['Intimidation only', 'Low-level enforcement', 'Muscle for hire'], ['Intimidation services']),
+  fencing: family('fencing', ['Fencing stolen goods', 'Fence services', 'Fencing', 'Contraband fencing', 'Sell stolen goods', 'Stolen goods', 'Discreet sale'], ['Fencing stolen goods']),
+  illicit_services: family('illicit services', ['Illicit services', 'Illicit goods', 'Money laundering'], ['Illegal services']),
+  black_market: family('black market', ['Black market bazaar', 'Black market access', 'No-questions sales', 'Illicit goods'], ['Comprehensive black market']),
+  evading_customs: family('passing the customs', ['Customs bypass', 'Untaxed goods import', 'Contraband delivery', 'Contraband transport', 'No-questions transport', 'Route handoff'], ['Import/export bypass']),
+  safe_houses: family('safe houses', ['Safe house', 'Safe houses', 'Hideout rental', 'Hidden quarter access'], ['Safe houses']),
+  enslaved_labour: family('forced labour', ['Slave auction', 'Labor placement', 'Hard labour contracts', 'Textile labour'], ['Forced labour services']),
+  enslaved_servants: family('servants', ['Slave auction', 'Labor placement', 'Skilled labor matching', 'Domestic staff'], ['Domestic servants']),
+  enslaved_field_hands: family('field and mine labour', ['Slave auction', 'Labor placement'], ['Agricultural labour', 'Mine labour']),
 });
 
 /**
@@ -252,3 +365,67 @@ export const NOT_A_GOOD = Object.freeze([
   'Magical training', 'Magical research access', 'Magical consultation', 'Magical courier',
   'Component identification', 'Recovery wards', 'Parcel forwarding',
 ]);
+
+/**
+ * EVERY WARE THE CATALOGUE'S OUTPUTS, TRADE GOODS AND EXPORT NAMES HOLD, by its exact name (E1 of the economics-true order):
+ * a thing made here and carried off or sold; the goods catalogue's own names (`data/supplyGoods.js`) are wares without standing here. Every other such name is a SERVICE (done, taught, let or lent for somebody, or a
+ * sum taken for one) and stands as a label of a family above. A name in neither is in no list, and
+ * tests/domain/display/outputKinds.test.js names it. Four magical wares stand in a family as well, since a page names them
+ * only where the settlement sells them.
+ */
+export const WARES = Object.freeze([
+  'Baked goods', 'Grain surplus', 'Agricultural surplus', 'Bulk food exports', 'Preserved foods', 'Leather goods',
+  'Honey and beeswax', 'Foraged goods', 'Salted fish', 'Smoked seafood', 'Fish oil', 'Freshwater catch',
+  'River fish', 'Game meat', 'Furs and pelts', 'Hunting trophies', 'Ale (barrel)', 'Beer (barrel)', 'Malt', 'Mead',
+  'Cavalry mounts', 'Draft horses', 'Working animals', 'Hunting dogs', 'Trained falcons', 'Barrels and containers',
+  'Milled lumber', 'Quality tools and weapons', 'Advanced weapons and armor', 'Master-crafted weapons',
+  'Quarried stone', 'Building materials', 'Coal', 'Peat fuel', 'Pottery and ceramics', 'Refined iron ingots',
+  'Pig iron', 'Cast iron goods', 'Reeds and thatch', 'Waterfowl', 'Basket goods', 'River craft', 'Cargo barges',
+  'Fishing boats', 'Ferries', 'Precious metals', 'Refined ingots', 'Raw gemstones', 'Cut gemstones', 'Iron ore',
+  'Ocean-going vessels', 'River barges', 'Coastal craft', 'Flour and meal', 'Fulled cloth', 'Grain export',
+  'Agricultural produce', 'Surplus food', 'Structural timber', 'Fuel wood', 'Charcoal', 'Fine wool cloth',
+  'Aged cheese', 'Luxury dairy products', 'Water trade', 'Dates and fruit', 'Date export', 'Palm sugar',
+  'Preserved fruit', 'Glassware', 'Window glass', 'Optical glass', 'Processed textiles', 'Guild-manufactured goods',
+  'Dyed cloth', 'Fine textiles', 'Luxury manufactured goods', 'Fine metalwork and jewelry', 'Extreme luxury goods',
+  'Books and manuscripts', 'Bows and crossbows', 'Arrows (sheaf)', 'Crossbow bolts', 'Hunting equipment',
+  'Finished clothing', 'Tailored garments', 'Livery and uniforms', 'Boots and shoes', 'Saddles and harness',
+  'Leather armour', 'Belts and straps', 'Fired brick', 'Roof tiles', 'Drainage pipes', 'Wild honey',
+  'Candles and wax', 'Medicinal honey', 'Rare spices and exotic dyes', 'Caravan trade goods', 'Exotic imports',
+  'Herbal remedies', 'Maps and charts', 'Broadsheets', 'Illuminated manuscripts', 'Contraband goods',
+  'Forged documents', 'fish', 'salt', 'Sea salt', 'Salt for preservation', 'Shipbuilding timber', 'timber',
+  'Milled flour', 'Processed grain', 'flour', 'processed_textiles', 'clay', 'pottery', 'Livestock', 'grain',
+  'livestock', 'game meat', 'animal hides', 'furs', 'Milled timber', 'Hardwood beams', 'Medicinal herbs', 'honey',
+  'medicinal_herbs', 'Sacred wood', 'Ritual components', 'Raw wool', 'Dairy products', 'wool', 'dairy',
+  'Basic metalwork', 'Weapons and armour', 'iron', 'metalwork', 'stone', 'Jewellery', 'luxury', 'Luxury goods',
+  'coal', 'Recovered artefacts', 'Rare texts', 'Healing waters (bottled)', 'peat', 'Date surplus',
+  'Oasis provisions', 'water', 'dates', 'Date harvest', 'Dried fruit', 'Pressed dates', 'Raw sand', 'Glass blanks',
+  'glass', 'Rock salt', 'Salt blocks', 'Evaporated salt', 'Draft camels', 'Camel leather', 'Camel wool',
+  'Mountain cheese', 'Live sheep', 'Hewn timber', 'Pine planks', 'Mineral salts', 'Alum', 'Sulfur',
+  'Potions and elixirs', 'Alchemical products', 'Alchemical reagents', 'Arcane reagents', 'Extraplanar goods',
+  'Timber', 'Honey', 'Finished cloth', 'Raw hides', 'Cloth', 'Animal feed', 'Clothing', 'Salt', 'Silk', 'Wine',
+  'Magic items',
+  // the goods the maker may choose before the forging
+  'Small game', 'Malted barley', 'Fresh fish', 'Raw wool and hides', 'Eggs and dairy', 'Tanned leather',
+  'Fresh milk and dairy', 'Enslaved persons', 'Rope and cordage', 'Ale (wholesale)', 'Quality boots and shoes',
+  'Finished garments', 'Candles and soap', 'Specialized guild crafts', 'Rare spices and dyes',
+  // the trade in people, as the forge words it where the maker allows it
+  'Slave trade: transit market for human trafficking; imported labour and exported captives',
+  'Slave labour: purchased workforce for agricultural estates, mines, and domestic service',
+  'Captive trade: war captives and debtors sold through established trafficking networks',
+  'Slave trade: human trafficking and forced labour; legally tolerated or actively regulated',
+]);
+
+const WARE_NAMES = new Set(WARES.map((name) => name.toLowerCase()));
+const SERVICE_NAMES = new Set(OFFER_FAMILY_KEYS.flatMap((key) => OFFER_FAMILIES[key].labels).map((name) => name.toLowerCase()).filter((name) => !WARE_NAMES.has(name)));
+
+/**
+ * What an output's name is: a ware, a service, or null where the table does not hold it.
+ * @param {unknown} name a chain's output, a trade good or an export name, without its trade marks
+ * @returns {'ware' | 'service' | null}
+ */
+export function outputKindOf(name) {
+  const key = String(name ?? '').trim().toLowerCase();
+  if (WARE_NAMES.has(key)) return 'ware';
+  if (SERVICE_NAMES.has(key)) return 'service';
+  return (supplyGoodsOfName(key) ?? []).some((good) => CARRIED_KINDS.includes(SUPPLY_GOODS[good].kind) && SUPPLY_GOODS[good].name.toLowerCase() === key) ? 'ware' : null;
+}

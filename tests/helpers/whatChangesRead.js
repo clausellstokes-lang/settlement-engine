@@ -17,6 +17,7 @@ import { quarrelChoices } from '../../src/domain/townEdit/setQuarrel.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { unityOf } from '../../src/generators/people/unity.js';
 import { statusCase } from '../../src/domain/display/labelCase.js';
+import { powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
 
 export const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 /** The crises laid in turn: every third settlement has one, the occupation among them. */
@@ -123,6 +124,43 @@ const rolesOf = (s) => list([s.stress].flat()).map((c) => [c.type, new Map(), c]
   return [type, Object.fromEntries(Object.entries(by).map(([k, v]) => [k, v.sort().join('|')]))];
 });
 
+/**
+ * WHO STANDS FOR EACH POWER IN A CONFLICT, read here with none of the code under test (CONFLICT PEOPLE, 2026-12-25): a person is on the side of the
+ * power they lead, else of the power their institution gives most to; two are at odds by an open tie of type enemy or rival, or of a tense kind;
+ * the best pair is the one whose worse place is best, then the two places together, enemies and rivals before a tense tie, then the roster. Where
+ * no two stand at odds, the first in rank of each side. @param {any} s @param {any} c @returns {{ people: Array<string | null>, atOdds: boolean }}
+ */
+function standFor(s, c) {
+  const TENSE = ['gov_mil_friction', 'mutual_leverage', 'secret_between', 'econ_crim_exploitation', 'gov_econ_dependence', 'old_debt', 'money_on_account', 'family_complication'];
+  const [A, B] = c.parties;
+  const roster = list(s.npcs).filter((p) => p.id != null && p.ousted !== true);
+  const ms = (p) => list(p.memberships).filter((m) => typeof m.power === 'string');
+  const leads = (p, power) => ms(p).some((m) => m.power === power && m.rank === 1);
+  const home = (p) => ms(p).reduce((best, m) => (best === null || (Number(m.share) || 0) > (Number(best.share) || 0) ? m : best), null)?.power ?? null;
+  const side = (p) => (leads(p, A) !== leads(p, B) ? (leads(p, A) ? A : B) : [A, B].includes(home(p)) ? home(p) : null);
+  const place = (p, power) => { const r = ms(p).find((m) => m.power === power)?.rank; return [1, 2, 3].includes(r) ? r : 4; };
+  const at = new Map(roster.map((p, i) => [String(p.id), i]));
+  const pairs = [];
+  for (const t of list(s.relationships)) {
+    const tense = t.covert !== true && !['enemy', 'rival'].includes(t.type) && (TENSE.includes(t.archetypeKey) || (t.archetypeKey == null && ['Jurisdictional Tension', 'Mutual Leverage', 'A Secret Between Them', 'Protection Arrangement', 'Financial Dependence', 'Outstanding Debt', 'Money on Account', 'Family Complication'].includes(t.typeName)));
+    if (t.covert === true || (!['enemy', 'rival'].includes(t.type) && !tense)) continue;
+    const [x, y] = [roster[at.get(String(t.from))], roster[at.get(String(t.to))]];
+    if (!x || !y || x === y || !side(x) || !side(y) || side(x) === side(y)) continue;
+    const [p, q] = side(x) === A ? [x, y] : [y, x];
+    pairs.push({ p, q, worse: Math.max(place(p, A), place(q, B)), both: place(p, A) + place(q, B), soft: tense ? 1 : 0 });
+  }
+  pairs.sort((u, v) => (u.worse - v.worse) || (u.both - v.both) || (u.soft - v.soft) || (at.get(String(u.p.id)) - at.get(String(v.p.id))) || (at.get(String(u.q.id)) - at.get(String(v.q.id))));
+  if (pairs.length) return { people: [String(pairs[0].p.id), String(pairs[0].q.id)], atOdds: true };
+  const first = (power, other, not) => roster.filter((p) => p !== not && ms(p).some((m) => m.power === power))
+    .map((p) => ({ p, own: side(p) === power ? 0 : 1, place: place(p, power), i: at.get(String(p.id)) }))
+    .sort((u, v) => (u.own - v.own) || (u.place - v.place) || (u.i - v.i))[0]?.p ?? null;
+  const one = first(A, B, null);
+  const two = first(B, A, one);
+  return { people: [one ? String(one.id) : null, two ? String(two.id) : null], atOdds: false };
+}
+/** A power as a sentence names it, for the names the settlements of this proof hold. @param {string} power */
+const inSentence = (power) => powerNameWithArticle(power);
+
 /** What moved, from the stored fields. @param {any} a @param {any} b */
 export function movedBetween(stood, b) {
   // a power that another size calls otherwise is one power: the earlier record read under the later name
@@ -151,9 +189,21 @@ export function movedBetween(stood, b) {
   const [ca, cb] = [new Map(rolesOf(a)), new Map(rolesOf(b))];
   const wants = (s, p) => npcGoalShownOf(s, p).goal; // of two wants that cross, the site prints one
   const unity = (s, power) => unityOf(power, list(s.npcs), list(s.relationships));
+  /** The conflicts a page tells: none with a power no page names. */
+  const told = (s) => list(s.conflicts).filter((c) => !c.parties.some((name) => hidden.has(name)));
   return {
     tiesNew: ties.came, tiesEnded: ties.went, tiesChanged: [...ties.moved, ...otherWords].sort(),
-    conflictsNew: fights.came, conflictsEnded: fights.went, conflictsChanged: fights.moved,
+    conflictsNew: fights.came,
+    // a conflict that went with nobody left at odds across its two powers, where two were, is told as ended in peace
+    conflictsEnded: fights.went.map((line) => {
+      const c = told(a).find((x) => `${words(x.parties[0])} against ${words(x.parties[1])}: ${words(x.issue)}` === line);
+      return c && standFor(a, c).atOdds && !standFor(b, c).atOdds ? `The conflict between ${inSentence(c.parties[0])} and ${inSentence(c.parties[1])} ends.` : line;
+    }).sort(),
+    // who stands for a power in a conflict that stands on both sides, where it is another now
+    conflictsChanged: [...told(b).filter((c) => told(a).some((x) => JSON.stringify([x.parties, x.issue]) === JSON.stringify([c.parties, c.issue]))).flatMap((c) => {
+      const [was, is] = [standFor(a, c).people, standFor(b, c).people];
+      return is.flatMap((id, i) => (id && id !== was[i] ? [`${nameOf(id)} now stands for ${inSentence(c.parties[i])} in the conflict over ${words(c.issue).charAt(0).toLowerCase()}${words(c.issue).slice(1)}.`] : []));
+    }), ...fights.moved].sort(),
     houses: list(b.institutions).filter((h) => list(a.institutions).some((o) => o.name === h.name) && at(a, h.name) !== at(b, h.name)).map((h) => `from ${at(a, h.name)} to ${at(b, h.name)}`).sort(),
     /** the people whose place in some power moved, and how many places */
     places: ids.map((id) => {

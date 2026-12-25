@@ -10,7 +10,7 @@
 import { useRef, useState, useSyncExternalStore } from 'react'; import { sendReason } from '../../lib/usageReasons.js'; import { endedAction, tookTime } from '../../lib/usage.js';
 import { saves as savesService } from '../../lib/saves.js';
 import { t } from '../../copy/index.js';
-import { writeDraft, clearDraft } from '../../lib/pendingSaveDraft.js';
+import { writeDraft, clearDraft, readDraft } from '../../lib/pendingSaveDraft.js';
 import { useStore } from '../../store';
 import { createdAfter } from '../../store/lineAfter.js';
 import { isOut, onOut, outWhile, sameSettlement, standingMark } from '../../store/saveUnderWay.js';
@@ -82,7 +82,8 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       };
       // Safety net: stash the dossier locally BEFORE the network call. If the
       // save stalls, the empty-state can restore it after a reload.
-      writeDraft(payload);
+      const owner = useStore.getState?.().auth?.user?.id;
+      writeDraft(payload, owner);
       const began = Date.now(); const saveId = await savesService.save(payload); endedAction('save', 'done', { ms: Date.now() - began }); tookTime('save', Date.now() - began);
       // Bind the returned id into the store BEFORE the success chrome so a
       // re-render sees the draft as saved (activeSaveId set).
@@ -99,7 +100,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         setTimeout(() => setSaved(false), 3000);
       } else {
         // discarded, or another stands: it is in the Library all the same, with the notes typed on it, and the page stays as it is
-        import('../../lib/pendingSaveDraft.js').then(({ readDraft }) => { if (sameSettlement(readDraft()?.settlement, minted)) clearDraft(); }).catch(() => {});
+        if (sameSettlement(readDraft(owner)?.settlement, minted)) clearDraft();
         import('../../store/notesDraft.js').then(({ useNotesDraft, draftKeyOf, identityOf, claimNotes }) => {
           const words = useNotesDraft.getState().drafts[draftKeyOf(settlement)];
           if (words) claimNotes(saveId, words, identityOf(settlement));

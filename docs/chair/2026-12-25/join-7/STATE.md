@@ -2,6 +2,8 @@
 
 Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00afb. No pull request, by the order.
 
+The head for the chair's own lane on the dossier: ef331cd511 (hook green; every lane below but conflict-people and search-words).
+
 ## The lanes that are in
 
 | Lane | Head merged | What clashed | How it was settled |
@@ -21,12 +23,17 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 | cards-true | a6b6760730 | nothing | |
 | saved-on-create | dcfa0894cd | GenerateWizard, DossierRail, freshSaveSharingPage, phoneChromeFloor | both: a new town opens at its top, and the change to the saved page moves nothing; /forge 202 lines, for it reaches the saved page's files |
 | last-checks (more commits) | 09438fcfc4 | nothing | |
-| leaving-create | 4e37297fda | GenerateWizard.jsx, LeaveQuestion.jsx | its form of the rule that a town opens at its top; the question as wide as the dossier (wide-dossier), its one press without a height of its own (account) |
+| leaving-create | d5e2ac1756 | GenerateWizard.jsx, LeaveQuestion.jsx, InPlaceQuestion.jsx, sampleVisit.js, createFirstScreen.guards | its form of the rule that a town opens at its top; the question as wide as the dossier (wide-dossier), its one press without a height of its own (account) |
 | tonight | 2d353a052c | nothing | |
 | account | 2be9c2fbf7 | 32 files: the account's sections, the Guide, the Privacy page and its pins, the numbers of the migrations | account's presses and words with wide-forms' sizes and short fields; change 267's wave beside 268's; the Guide's rows keep their lasting ids, "Keep a copy" is gone |
-| wide-dossier | dd12a60da0 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column |
+| wide-dossier | 46bf1e6360 | GenerateWizard, GalleryDetail, makerSharing.css, AddingNames, townPages.css, editKitPage.css, two bookmark tests | 0.875rem with 4px 5px; the column of 16rem; see "For the chair" on the right column. Its last head: "Actions" on a page that edits unfolds under the heading; the bookmark keeps its own line after a press too |
 | chair-cures | 8faf307069 | topPicture.js, draftActionsInTheBox, five Compendium tests | the wheel reads the page's place at each turn, and lets go when half of a flick is gone; its export rule in the bookmark tests |
-| chair-late | 3210715798 | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account |
+| chair-late | 6a9f7607f5 | home-scroll-cue.spec.js | both cases of a low window; both cures of it hold together, six of six in the browser. Also the slow fade at every paper's sides (e2e/paper-edge-straightness.spec.js is the chair's again), and Black Crag visited without an account. Its last head: the paper ends with its last line beside a longer bookmark too, so the least height in siteWash.css is gone, as you said; and a short page of a settlement has as much painting under its paper as over it |
+| economics-true | e9df6d86eb | nothing | |
+| import-cures | fc1510df45 | nothing | the site's search made anew with its sentences |
+| trait-choices | 059de5319c | TownPersonPage.jsx, crisisCast.js | a line of Temperament or Flaw counts as written by its words, and what follows is told while it is written (what-changes); a refusal goes with the next letter |
+| conflict-people | edbf1beca9 | nothing (its own last merges had settled followsTold.js) | a conflict of a power its maker hid is told by nobody, as what-changes has it. The search guard's planted good stands now where an institution trades it (economics-true) |
+| search-words | b364d04b05 | nothing | it came inside conflict-people, whose lane held it; its three security tests were green on the trial copy before |
 
 ## Cures that are the join's own
 
@@ -43,8 +50,23 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
   is asked about and gone once it is left (leaving-create).
 - i. scripts/ops/migrationRehearsalCore.mjs has 267's own wave.
 - c. The Account's line is the chair's; "import data", "backup" and "json" lead to the Privacy page's part on a copy, no longer to the Account.
+- h. About's drawn page: "Food" where it said "Food security", no "Stabling" at the taverns, and "Baked goods" at the mills, as the forged town's own
+  Economics prints them now. tests/ui/aboutTown.test.jsx, red over the start commit, is green.
 - f. "Designer mode": the search held it as a typed word; it has "builder" and "builder mode" in its place.
+- src/components/home/ScrollCue.jsx: its arrow came from the icon library past the site's gate (tests/lint/lucideTotality.test.js was red); it is the same
+  two strokes, drawn in place. e2e/home-scroll-cue.spec.js, 13 of 13.
 - docs/BRAND_AND_STYLE.md and its test stand as the guidelines lane left them (the chair's word): the guide is set right in lane/guide-2026-12-25.
+
+## The proof after the first half
+
+- tests/property/espionageRiderDormancyFence.test.js: green after economics-true, its number unmoved.
+- tests/ui/whatChangesFollows.test.js (66 settlements): green after what-changes' second part, after economics-true, and after import-cures, trait-choices and
+  wide-dossier together, all six sizes; the fence with it.
+
+- Browser, after chair-late's 6a9f7607f5: paper-ends-with-its-text whole (every public address, every page of a saved, made and shared settlement, at both sizes),
+  dossier-box-outline and the pages of dossier-uses-the-screen are green. Three cases of dossier-editing-pages asked that a short page's paper end with its text;
+  it is held longer now by the owner's newest order, so they leave held pages to paper-ends-with-its-text. The NPC cases of dossier-uses-the-screen wrote "#" in
+  what is a line of Flaw since trait-choices; they write in the secret's line. Both to be run again, and with them back-one-screen, whose two reds were a full machine's.
 
 ## The proof of the first half
 
@@ -63,26 +85,32 @@ Branch lane/join-7-2026-12-25, cut from lane/last-checks-2026-12-25 at 9b75f00af
 
 ## What is next
 
-The lanes of point 15 as each ends: economics-true, conflict-people, trait-choices, then search-words last; cures h and j; then the wording pass.
-Also named by the chair: import-cures ("IMPORT CURES END:"); leaving-create once more; search-ideas and
-sample-words after search-words; words-registers at "WORDS REGISTERS END AGAIN:"; at the very end compendium-true and guide. After words-registers AND
-compendium-true: `npm run gen:compendium-data` once. After search-ideas: `npm run gen:site-search` once more.
+economics-true's second turn ("ECONOMICS ENDS AGAIN:"), power-says, search-ideas ("SEARCH IDEAS END"), sample-words' first head ("SAMPLE WORDS END:") and late
+its second ("SAMPLE WORDS END AGAIN:"); cure j; then the wording pass: words-registers 9419e8243a, words-forge 58a9237f71, words-pages ("WORDS PAGES TESTS END AGAIN:");
+at the very end compendium-true ae3eaf089e (with the fixed ids under "When priorities combine") and guide d894a2c292. search-ideas, sample-words and the words lanes
+have been merged on trial beside this branch, so their clashes are known. After words-registers AND compendium-true: `npm run gen:compendium-data` once. After
+search-ideas: `npm run gen:site-search` once more.
+
+Left alone by the chair's word until it says so, but where a merge needs them (the conflicts move to Power): RelationshipsTab.jsx, PowerTab.jsx, powerView.js,
+DossierRail.jsx, SectionList.jsx, pdf/sections/WhoRunsThisTown.jsx, foundry/journalPages.js.
 
 ## What is red and why
 
+- The recorded settlements that economics-true's one draw moves, red over the start commit already, the chair's to record at the very end:
+  tests/fixtures/generator-golden-master.json, generator-golden-master-lit.json and dossier-prose-manifest-golden.json,
+  tests/pdf/__snapshots__/goldenViewModel.test.js.snap, tests/generators/generationForkCensus.test.js, tests/property/espionageDormancyFence.test.js.
 - tests/ui/homeLanding.test.jsx, "the exact forge" (2), and tests/build/landingFixtureFreshness: the landing record, which the chair makes anew at the end.
 - tests/docs/brandAndStyle.test.js, "quotes rules that stand in the files it names": 14 rows of the style guide still tell the two old sheets, the fixed sizes,
   the arrows of the old corner and the old column of a choice. Expected until lane/guide-2026-12-25 is in.
 - e2e/saved-on-create.spec.js, "saved: the page stands in the draft's place", moves 23 px on some settlements, over the start commit too. Written down, not chased.
 - The reds that stood before are in docs/chair/2026-12-25/guidelines/OLD_REDS.txt. Beside them, red at e604dbd5d4 too:
   tests/design/organicHousesTowns (2), organicPeopleTowns (2), organicSamples (1), the sample settlements the chair renews at the end.
-- A wider run, 688 files that name a file two lanes changed, in ten parts: three are read. What it found is cured (the search in the table of doors) or was
-  chair-cures' to set; tests/domain/display/offerStepsServed is an old red whose case account renamed. The other seven parts are running.
-- Browser tests of the lanes that came after the first half are queued behind it.
+- A wider run, 688 files that name a file two lanes changed, in ten parts: all are read. What it found is cured (the search in the table of doors; the heading's size in the Library's
+  row test; the layer of "Back to top" and Tonight's page in their registers) or was chair-cures' to set; tests/domain/display/offerStepsServed is an old
+  red whose case account renamed.
 
 ## For the chair
 
-- leaving-create is in at 4e37297fda and wide-dossier at dd12a60da0, both before your word to wait. The later head of each is taken when it comes.
 - src/domain/townEdit/houseWorking.js asks generators/economy/goodsAtSeam.js (import-cut): a new edge from domain to generators, written into the list of
   tests/build/domainGeneratorsBoundary.test.js with its reason, as the lists before it were. That list is to shrink; strike it if you see another way.
 - The page /search lists the site's pages in two columns at a desk, as its lane built it.

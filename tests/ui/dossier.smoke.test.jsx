@@ -216,8 +216,9 @@ describe('the dossier search bar: mount, results in the body, keyboard path, aud
     fireEvent.change(field, { target: { value: 'Mara Voss' } });
     const results = await findByRole('region', { name: 'Search results for Mara Voss' }, { timeout: 15000 });
     const groups = [...results.querySelectorAll('[data-testid^="search-group-"]')].map((g) => g.dataset.testid);
-    // The three groups tie (each names her exactly) and run in the strip's own order (X-25c).
-    expect(groups).toEqual(['search-group-plot_hooks', 'search-group-npcs', 'search-group-relationships']);
+    // Her card and the tie name her exactly and run in the strip's own order (X-25c); since 2026-12-25 the hook stands under the person
+    // it is about, and a rumour that names her is found too (the lane SEARCH WORDS, S5 and S4).
+    expect(groups).toEqual(['search-group-npcs', 'search-group-relationships', 'search-group-plot_hooks', 'search-group-rumors']);
     // Each group is headed by its tab's name, and each object is its tab's own component: the
     // person's card, the tie card, the hook card.
     const people = within(results.querySelector('[data-testid="search-group-npcs"]'));

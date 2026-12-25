@@ -87,6 +87,7 @@ test.describe('"Top", the section list\'s first entry (X-2 point 3 (b) (ii))', (
     await expect(page.locator('nav.lk-sl-list')).toBeHidden();
     const actions = page.locator('.lk-sl-jump .lk-dr-row__ctl');
     await expect(actions).toBeVisible();
+    await expect(page.getByRole('searchbox', { name: 'Search this dossier' })).toBeVisible({ timeout: 20_000 }); // its code comes after the page's
     const middles = () => page.evaluate(() => ['.lk-sl-jump .lk-dr-row__ctl', '[role="search"] input'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return (r.top + r.bottom) / 2; }));
     await expect.poll(async () => { const [a, field] = await middles(); return Math.abs(a - field); }, 'on the line of the search').toBeLessThanOrEqual(3);
     await page.evaluate(() => window.scrollTo(0, 1500));

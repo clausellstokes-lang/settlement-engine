@@ -9,13 +9,20 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 
 vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn(), homepageView: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false, getIsMobile: () => false }));
+vi.mock('../../src/components/generate/PipelineReveal.jsx', () => ({ default: () => <div>the film</div> }));
 vi.mock('../../src/components/OutputContainer.jsx', () => ({ default: ({ draft }) => <div data-testid="draft">{draft.settlement.name}</div> }));
 
 import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
-import { navigate } from '../../src/hooks/useRoute.js';
+import { navigate, replacePath } from '../../src/hooks/useRoute.js';
 import { outWhile } from '../../src/store/saveUnderWay.js';
-import { useCreateSave, forgetCreateSave } from '../../src/components/generate/createSave.js';
+import { markSignInTrip, signInTripStands } from '../../src/store/tabDraft.js';
+import { draftKeyOf, useNotesDraft } from '../../src/store/notesDraft.js';
+import { forgetEvictedSave, rememberEvictedSave } from '../../src/store/evictedSaveMemory.js';
+import { sendForgeFromBar } from '../../src/lib/forgeFromBar.js';
+import { noteVisited } from '../../src/lib/sampleVisit.js';
+import { forgetCreateSave, useCreateSave } from '../../src/components/generate/createSave.js';
+import { clearDraft, writeDraft } from '../../src/lib/pendingSaveDraft.js';
 import { INTENTS, clearPending, readPending, setPending } from '../../src/lib/authIntents.js';
 
 const INITIAL = useStore.getState();
@@ -32,7 +39,7 @@ beforeEach(() => {
   window.history.pushState(null, '', '/forge');
   useStore.setState({ ...INITIAL, settlement: TOWN, draftOrigin: 'anon' }, true);
 });
-afterEach(() => { cleanup(); useStore.setState(INITIAL, true); clearPending(); forgetCreateSave(); vi.useRealTimers(); });
+afterEach(() => { cleanup(); useStore.setState(INITIAL, true); clearPending(); forgetCreateSave(); vi.useRealTimers(); forgetEvictedSave(); clearDraft(); useNotesDraft.setState({ drafts: {} }); });
 
 test('a town that stands is an entry of its own over the screen it was forged from', async () => {
   await create();
@@ -85,6 +92,100 @@ test('a saved settlement asks nothing', async () => {
   await create();
   act(() => navigate('gallery'));
   expect(window.location.pathname).toBe('/gallery');
+});
+
+describe('what is asked about, and what is not', () => {
+  const QUESTION = 'Leave without saving?';
+  const away = async () => { act(() => navigate('gallery')); await waitFor(() => expect(window.location.pathname).toBe('/gallery')); expect(screen.queryByText(QUESTION)).toBeNull(); expect(town()).toBeNull(); };
+
+  test('Back while a save is out: should it fail, its copy is offered again, to its owner alone', async () => {
+    useStore.setState((s) => ({ draftOrigin: 'account', auth: { ...s.auth, tier: 'free', user: { id: 'u-1' } } }));
+    await create();
+    writeDraft({ name: TOWN.name, tier: TOWN.tier, settlement: TOWN }, 'u-1');
+    /** @type {(v?: unknown) => void} */ let answer = () => {};
+    const out = outWhile('save', new Promise((r) => { answer = r; }));
+    await act(async () => { window.history.back(); await new Promise((r) => setTimeout(r, 60)); });
+    expect(town()).toBeNull();
+    expect(screen.queryByText('A save was interrupted'), 'it is still out').toBeNull();
+    await act(async () => { answer(); await out; });
+    expect(screen.getByText('A save was interrupted')).toBeTruthy();
+    act(() => { useStore.setState((s) => ({ auth: { ...s.auth, user: { id: 'u-2' } } })); });
+    expect(screen.queryByText('A save was interrupted'), 'never to another account').toBeNull();
+  });
+
+  test('a visited sample as its visit forged it goes with no question; with a word written on it, or a part changed, it is asked about', async () => {
+    noteVisited(TOWN);
+    await create();
+    useNotesDraft.setState({ drafts: { [draftKeyOf(TOWN)]: { dmNotes: 'mine' } } });
+    act(() => navigate('gallery'));
+    expect(screen.getByText(QUESTION)).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Discard' }), { key: 'Escape' });
+    useNotesDraft.setState({ drafts: {} });
+    act(() => { useStore.setState({ settlement: { ...TOWN, name: 'Renamed' } }); });
+    act(() => navigate('gallery'));
+    expect(screen.getByText('Renamed is lost if you leave now.')).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Discard' }), { key: 'Escape' });
+    act(() => { useStore.setState({ settlement: { ...TOWN } }); });
+    await away();
+  });
+
+  test('a saved settlement after a sign-out from another device is not lost, and nothing is asked', async () => {
+    rememberEvictedSave({ userId: 'u-1', saveId: 's-1', townId: TOWN.id });
+    await create();
+    act(() => navigate('gallery'));
+    expect(window.location.pathname).toBe('/gallery');
+    expect(town()?.name).toBe('Amberfold');
+  });
+
+  test('the site bar\'s Forge is answered by the page itself, so the bar moves nothing', async () => {
+    await create();
+    let through = true;
+    act(() => { through = sendForgeFromBar(); });
+    expect(through).toBe(false);
+    expect(screen.getByText(QUESTION)).toBeTruthy();
+  });
+
+  test('while the forging screen plays, the question stands over it on its own paper; once it is over, in the page, the mark still on its answer', async () => {
+    useStore.setState({ pipelineRevealActive: true });
+    render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
+    act(() => navigate('gallery'));
+    const box = document.querySelector('.lk-question-leave--film');
+    expect(box?.hasAttribute('data-pinned')).toBe(true);
+    expect(document.activeElement?.textContent).toBe('Discard');
+    act(() => { useStore.setState({ pipelineRevealActive: false }); });
+    await screen.findByTestId('draft');
+    expect(document.querySelector('.lk-question-leave--film')).toBeNull();
+    expect(document.querySelector('.lk-question-leave [data-question]')).toBeTruthy();
+    expect(document.activeElement?.textContent).toBe('Discard');
+  });
+});
+
+describe('the way back from a sign-in that led through another site', () => {
+  test('the page held in the browser\'s memory: the town waits, and the mark is spent', async () => {
+    await create();
+    markSignInTrip(true);
+    comesBack();
+    await turn();
+    expect(town()?.name).toBe('Amberfold');
+    expect(signInTripStands()).toBe(false);
+  });
+
+  test('opened at the site\'s root and led to Create, the town still lies over the forge page', async () => {
+    window.history.replaceState(null, '', '/');
+    await create();
+    expect(window.history.state?.town).toBeUndefined();
+    act(() => replacePath('/forge'));
+    expect(window.history.state).toMatchObject({ town: true, screens: { create: { at: '' } } });
+  });
+});
+
+test('a new load that finds the town gone on an entry over the form leads back to the form', async () => {
+  useStore.setState((s) => ({ settlement: null, auth: { ...s.auth, tier: 'free', loading: false, user: { id: 'u-1' } } }));
+  window.history.replaceState({ screens: { create: { of: '', at: 'basic', n: 1 } } }, '');
+  window.history.pushState({ town: true, screens: { create: { of: '', at: 'basic', n: 1 }, dossier: { of: 'x', at: 'overview', n: 0 } } }, '');
+  render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
+  await waitFor(() => expect(useStore.getState().wizardMode).toBe('basic'));
+  expect(window.history.state?.town).toBeUndefined();
 });
 
 describe('a press while a save is out (the save mostly lands, so nothing is said to be lost)', () => {

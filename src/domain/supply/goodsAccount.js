@@ -39,6 +39,7 @@ import { pushesOf, reasonOf } from './priceReasons.js';
  *   made     what the land gives and the makers make; home: what small places make for themselves
  *   local    the part of the wish that is met here; brought: the part that came from outside; over: what is made beyond the wish
  *   there    the part of the demand that is met; from: the part of what is there that came from outside
+ *   given    the part that whoever isn't first gets of what he asks: people warm their houses before a smith gets charcoal; where nobody asks, of the wish
  *   sold, bought, lacking   of the demand: what is left over, what the road brings, all that isn't met here
  *   price    against the usual one; step: its word; plain: the price before a crisis' own step
  *   unknown  true: nobody here uses it and nobody makes it
@@ -46,7 +47,7 @@ import { pushesOf, reasonOf } from './priceReasons.js';
  *   part     of what its makers here set out to make, the part that their inputs allow
  *   root     the ware that is short where this one is: itself, or what holds its makers back, down to the first that nothing holds back
  *   pushes   what pushes the price up and down most (priceReasons.js)
- * @typedef {{ wish: number, demand: number, made: number, home: number, local: number, brought: number, over: number, there: number,
+ * @typedef {{ wish: number, demand: number, made: number, home: number, local: number, brought: number, over: number, there: number, given: number,
  *   from: number, sold: number, bought: number, lacking: number, price: number, plain: number, step: import('../display/priceWords.js').PriceStep, unknown: boolean, cut: boolean, part: number,
  *   root: string, pushes: import('./priceReasons.js').Pushes }} WareAccount
  * @typedef {{ ware: string, asked: number, there: number, brought: number }} LinePart of what was asked: what was there, and how much of that came from outside
@@ -279,7 +280,7 @@ export function workGoods(plan, { before, calm, lost } = {}) {
     given[w] = GOODS_TABLE[w].wait || others <= NOTHING ? there : Math.min(1, Math.max(0, there * D - first[w]) / others);
     left[w] = Math.max(0, here - D - (plan.thin[w] || 0));
     goods[w] = {
-      wish: W, demand: D, made, home: home[w], local, brought, over: kept ? 0 : over, there, from: there > NOTHING ? outside / there : 0,
+      wish: W, demand: D, made, home: home[w], local, brought, over: kept ? 0 : over, there, given: D > NOTHING ? given[w] : Math.min(1, taken.local + taken.brought), from: there > NOTHING ? outside / there : 0,
       sold: 0, bought: outside * D, lacking: (1 - met) * D, price: within(price), plain: within(price), step: stepOfPrice(within(price)), unknown: W <= NOTHING && made <= NOTHING, cut, part,
       root, pushes: pushesOfWare(w, root, taken, { usual, carriage, road: carried(w) }, brings && brings.ware, input),
     };
@@ -338,7 +339,7 @@ function grainAccount({ local, brought, over }, usual, carriage, road) {
   const price = within(priceOfWare('grain', { local, brought, over }, usual, carriage, road || brought > 0));
   const there = Math.min(1, local + brought);
   return {
-    wish: need, demand: need, made: local * need, home: 0, local, brought, over, there, from: there > NOTHING ? brought / there : 0,
+    wish: need, demand: need, made: local * need, home: 0, local, brought, over, there, given: there, from: there > NOTHING ? brought / there : 0,
     sold: over * need, bought: brought * need, lacking: (1 - local) * need, price, plain: price, step: stepOfPrice(price), unknown: false, cut: false, part: 1,
     root: 'grain', pushes: pushesOfWare('grain', 'grain', { local, brought, over }, { usual, carriage, road: road || brought > 0 }, null, 1),
   };

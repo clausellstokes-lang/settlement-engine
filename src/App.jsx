@@ -27,7 +27,7 @@ import useCustomContentCloudSync from './hooks/useCustomContentCloudSync.js';
 import useChromeInsets from './hooks/useChromeInsets.js';
 import { useStore } from './store/index.js'; import { isSaveActive } from './lib/saveAccess.js';
 import { initOutbox } from './store/campaignSliceShared.js';
-import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
+import { useRoute, navigate, replacePath } from './hooks/useRoute.js'; import { saveWaitsForSignIn, signInTripStands, spendSignInTrip } from './store/tabDraft.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, authReturnRefusal, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
@@ -236,7 +236,10 @@ export default function App() {
         // A refusal stands in this address alone: it is read before the address is rewritten.
         const refused = authReturnRefusal();
         if (refused) setAuthReturn(refused);
-        replacePath('/home');
+        // A SIGN-IN IS NO LEAVING: a visitor's town that waited for one, done, refused or given up, stands on Create again (store/tabDraft.js)
+        const waits = (signInTripStands() || saveWaitsForSignIn()) && !!useStore.getState().settlement;
+        spendSignInTrip();
+        replacePath(waits ? viewToPath('generate') : '/home');
       }
     } catch { /* private mode → fall through to the default */ }
   }, [authLoading, authTier, view]);
