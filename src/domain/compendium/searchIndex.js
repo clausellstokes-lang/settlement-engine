@@ -23,7 +23,7 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { slugify } from '../../kernel/slugify.js';
 import { foldNameMarks } from '../display/nameMarks.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
-import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
+import { compendiumOperationsShown, compendiumCalamityShown } from '../../lib/compendiumOperationsGate.js';
 import { searchLetters } from '../../lib/searchLetters.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 
@@ -133,9 +133,11 @@ export const COMPENDIUM_INDEX = Object.freeze(/** @type {CompendiumEntry[]} */ (
   ...CD.relationships.entries.map((r) => entry('neighbour', `rel-${slug(r.id)}`, r.label, 'Relationship', r.effect, { part: 'neighbours', doors: REALM })),
   ...CROSS_SYSTEMS.map(([name, text]) => entry('neighbour', `xset-${slug(name)}`, name, SECTION_LABELS.neighbour, text, { part: classAnchor(CROSS_HEAD), doors: REALM })),
   ...operationEntries(),
-  // Calamity
+  // Calamity: none is found or has an address while the build hides its section (compendiumCalamityShown)
+  ...(!compendiumCalamityShown() ? [] : [
   ...CD.calamity.flavors.map((f) => entry('calamity', `calamity-${slug(f.key)}`, f.title, 'Calamity', CALAMITY_STRIKES[f.key], { doors: REALM })),
   ...CD.calamity.severityBands.map((b) => entry('calamity', `calamity-severity-${slug(b.key)}`, cap(b.key), CALAMITY_SEVERITY_HEAD, CALAMITY_SEVERITY[b.key], { part: classAnchor(CALAMITY_SEVERITY_HEAD), doors: REALM })),
+  ]),
 ].map(Object.freeze)));
 
 /** The heading the sixteen measures stand under: the scale of their marks. @returns {string} */

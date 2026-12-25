@@ -336,24 +336,6 @@ function healingByMagicShown(record) {
     && HEALS_BY_MAGIC.test(`${typeof r.name === 'string' ? r.name : ''} ${typeof r.desc === 'string' ? r.desc : ''}`));
 }
 
-/** The ledger's band words, as the Magic tab's headline prints the record's own level. */
-const LEVEL_WORD = Object.freeze({ low: 'Low', medium: 'Medium', high: 'High' });
-
-/**
- * THE MAGIC TAB'S HEADLINE WORD (LB1): the record's own level (`facts/magic.js :: magicOf`, the ledger's band), not the
- * envelope's availability (which the envelope prints one line below, raised a step by an arcane house or lowered by
- * want of coin). A record with no level band (none, or no dial) keeps the availability word.
- * @param {unknown} record the settlement record
- * @param {unknown} availability the envelope's availability band
- * @returns {string}
- */
-export function magicHeadlineWord(record, availability) {
-  const level = magicOf(/** @type {Parameters<typeof magicOf>[0]} */ (record)).level;
-  if (Object.hasOwn(LEVEL_WORD, level)) return LEVEL_WORD[/** @type {'low'|'medium'|'high'} */ (level)];
-  const a = String(availability || '');
-  return a.charAt(0).toUpperCase() + a.slice(1);
-}
-
 /** The acceptance words a faith's own supply of magic qualifies (the scale's hostile end: `magicProfile.js`). */
 const ACCEPTANCE_OUTSIDE_OWN_HOUSES = Object.freeze(['hostile', 'wary']);
 

@@ -125,7 +125,7 @@ export const COMPENDIUM_SECTION_META = Object.freeze({
   power:        { title: 'Powers and people · Compendium · SettlementForge',
                   desc: 'Which powers can hold the seat in a settlement, how each of them governs, what makes its rule legitimate, and how far crime has a hold on it.' },
   arcane:       { title: 'Magic and religion · Compendium · SettlementForge',
-                  desc: 'How much magic there is in a settlement’s world, how the law treats it, what it can make up for, and its people’s cultural tradition.' },
+                  desc: 'How much magic there is in a settlement, how the law treats it, what it can make up for, and its people’s cultural tradition.' },
   living:       { title: 'Living world · Compendium · SettlementForge',
                   desc: 'What happens in a campaign’s realm as time passes: the pressures on its settlements, the systems that run, and the presets that choose among them. Under development.' },
   stress:       { title: 'Crises and safety · Compendium · SettlementForge',

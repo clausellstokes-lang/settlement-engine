@@ -3,7 +3,7 @@
  * (MagicTab.jsx, beside it) prints, read through the same helpers the tab called before its rebuild, moved here UNCHANGED
  * (LOOK-ALL-COMMON point B, the pattern of `proving/servicesView.js`), so that the tab reads what it read, field by field,
  * and draws it with the kit. It computes nothing new; each value is named by the symbol it carried in the tab:
- *   1. `posture`, `reliance`, `supply`, `relyFor`, `headlineScope`, `magicLine`, `magicFrozen`, `deity`, `magicCoupling`:
+ *   1. `posture`, `reliance`, `supply`, `relyFor`, `magicLine`, `magicFrozen`, `deity`, `magicCoupling`:
  *      magicOf;
  *   2. a facet's value and its printed word (the tab's `Facet`): facetValueOf, facetWordOf;
  *   3. the role rows the tab printed, each its band read through the one reader (`roleRowShown`): roleLinesOf;
@@ -21,7 +21,7 @@ import { magicNoteShown } from '../../../domain/display/magicNoteShown.js'; impo
 import { magicFacetShown } from '../../../domain/magicProfile.js';
 import { hasGoodsAccount } from '../../../domain/fortune/fortuneLaw.js';
 import { statusCase } from '../../../domain/display/labelCase.js';
-import { magicHeadlineScope, magicRelyNamesPrinted, spokenList } from '../../../domain/display/magicMeasuresApart.js'; // PAGE-1 MAGIC: the reliance names and the headline caption, one home
+import { magicRelyNamesPrinted, spokenList } from '../../../domain/display/magicMeasuresApart.js'; // PAGE-1 MAGIC: the reliance names, one home
 
 /**
  * DS-DEF-9's position (the registry's first CROSS-TAB row, drawn on the Magic tab since T2-15; its id kept, as the
@@ -69,8 +69,6 @@ export function magicOf(settlement, { publicDossier, playerView }) {
   const supply = deriveMagicSupplyView(settlement);
   // L1b / PAGE-1 MAGIC / PAGE-4 MAGIC-AUDIENCE: what relies on magic, through the one gate the Overview reads too.
   const relyFor = spokenList(magicRelyNamesPrinted(settlement));
-  // PAGE-1 MAGIC (F3c): the headline word is the dial's band, so a caption says so.
-  const headlineScope = magicHeadlineScope(settlement);
   // THE PUBLIC BRANCH (SW-B7b): a shared page prints the lens the owner's player view drew; unstamped, SILENT.
   const magicProse = magicDeskRead(settlement, { publicDossier, playerView });
   const magicLine = drawnAtMount(MAGIC_DEPENDENCY_MOUNT, magicProse.arcaneReliance)?.sentence || null;
@@ -80,7 +78,7 @@ export function magicOf(settlement, { publicDossier, playerView }) {
   const magicCoupling = deity?.rankAxis === 'major'
     ? describeDeityEffects(deity).filter(e => /magic legality/i.test(e))
     : [];
-  return { posture, reliance, supply, relyFor, headlineScope, magicLine, magicFrozen, deity, magicCoupling };
+  return { posture, reliance, supply, relyFor, magicLine, magicFrozen, deity, magicCoupling };
 }
 
 /** A facet's value (L1c, HR2: religious acceptance through its two readers). @param {any} settlement @param {any} posture @param {string} key */
