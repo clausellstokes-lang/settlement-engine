@@ -35,7 +35,7 @@ export const RELATED_SHOWN = 5;
 /** What the site's own words are worth: the very phrase, a phrase that holds all of the question that tells anything, a phrase within a longer question, a phrase still being typed. */
 export const LED = Object.freeze({ PHRASE: 4950, TELLING: 4200, WITHIN: 3300, TYPED: 2100 });
 /** What less belongs to a question than this is not shown for it: fewer rows, each of which a reader can see the reason of. */
-const LEAST = 0.25;
+const LEAST = 0.3;
 /** The same for what two of its words lead to. */
 const LEAST_OF_TWO = 0.2;
 /** With more direct answers than this a reader has what was asked for, and nothing is offered beside it. */
@@ -388,8 +388,11 @@ function askOnce(list, words, cut, keep, relate) {
   }
   // What two words of the question lead to stands before what one alone does.
   if (grid) list.things.forEach((t, i) => { if (lent.has(t)) leads(t, telling.slice(0, 6).filter((_, j) => /** @type {number[][]} */ (grid)[i][j] >= CALLED)); });
+  const ofTwo = (/** @type {ListThing} */ t) => (says.get(t)?.size || 0) > 1;
+  const some = [...lent].some(([t, worth]) => ofTwo(t) && worth >= LEAST_OF_TWO);
   for (const [t, worth] of lent) {
-    const two = (says.get(t)?.size || 0) > 1;
+    const two = ofTwo(t);
+    if (some && !two) continue; // where some answer two of the words, what answers one is only noise
     if (worth >= (two ? LEAST_OF_TWO : LEAST)) relate(t, RELATED * (two || telling.length < 2 ? 0.5 + worth / 2 : worth / 2));
   }
 }
