@@ -1289,7 +1289,8 @@ an event.
   what moves among ties, conflicts, the NPCs of an institution and the places in the powers; "Also added", "Also removed";
   what costs more or less; what is left as it was. A part with nothing to say is not drawn. Lists are lines of text, not
   bullets.
-- Where nothing stands in the column yet, the lines of a page of one thing run the paper's full length.
+- The column stands from the first moment, with "Nothing changes yet." in it, so the words beside it never break anew. A page
+  without one has lines of the paper's full length.
 - "Save" and "Cancel" stand in the bookmark, under "Actions". A line under the heading says so. Nothing changes until "Save".
 - In a narrow window the column stands over the list, near the press.
 - On a phone a settlement is read. The actions for changing one are not offered there.

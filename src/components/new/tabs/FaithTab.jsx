@@ -43,7 +43,8 @@ import {
   FaithCreedLines, FaithGroundLines, FaithNicheGlance, FaithSeatLines, faithDeskReadings, warFaithDeskRungs,
 } from './WarFaithDesk.jsx';
 import { useStore } from '../../../store/index.js'; import { useLiveCampaigns } from '../../dossier/pastPage.js';
-import NameColumns, { LABEL_VALUE_ROOM } from '../../primitives/NameColumns.jsx';
+import NameColumns from '../../primitives/NameColumns.jsx';
+import { LABEL_VALUE_ROOM } from '../../primitives/NameColumns.jsx';
 import { realmPantheonCampaign } from './faithView.js';
 
 const PantheonPanel = lazy(() => import('../../map/PantheonPanel.jsx'));

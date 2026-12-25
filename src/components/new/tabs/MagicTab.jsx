@@ -14,7 +14,8 @@ import '../../../styles/organicSystems.css';
 import { Surface } from '../../organic/Manuscript.jsx';
 import { SectionHead, labelWords } from '../../organic/Devices.jsx';
 import { orderByName } from '../../../design/organic/lookOrder.js';
-import NameColumns, { LABEL_VALUE_ROOM } from '../../primitives/NameColumns.jsx'; import { townPrinted } from '../../../domain/display/townPrinted.js';
+import NameColumns from '../../primitives/NameColumns.jsx';
+import { LABEL_VALUE_ROOM } from '../../primitives/NameColumns.jsx'; import { townPrinted } from '../../../domain/display/townPrinted.js';
 import { FACET_LABEL, facetsShownOf, magicOf, facetValueOf, facetWordOf, roleLinesOf, dependenceNotesOf } from './magicView.js';
 
 // the six facets A to Z by the label printed (LISTS 2, Part 12)

@@ -94,12 +94,13 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
           aria-label={`Report ${label}`}
           onSubmit={submit}
           onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); onCancel(); } }}
-          style={{ display: 'grid', gap: SP.md, padding: `${SP.sm}px 0`, minWidth: 0 }}
+          // no field is wider than the column it stands in: the Gallery's bookmark is 144 px of words
+          style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: SP.md, padding: `${SP.sm}px 0`, minWidth: 0 }}
         >
           <h2 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS['16'], fontWeight: 700 }}>
             Report {label}
           </h2>
-          <label htmlFor="gallery-report-reason" style={{ display: 'grid', gap: 6, color: INK, fontFamily: sans, fontSize: FS['14'], fontWeight: 700 }}>
+          <label htmlFor="gallery-report-reason" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 6, color: INK, fontFamily: sans, fontSize: FS['14'], fontWeight: 700 }}>
             Reason
             <select
               id="gallery-report-reason"
@@ -110,7 +111,7 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
               {REPORT_REASONS_DRAWN.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select>
           </label>
-          <label htmlFor="gallery-report-notes" style={{ display: 'grid', gap: 6, color: INK, fontFamily: sans, fontSize: FS['14'], fontWeight: 700 }}>
+          <label htmlFor="gallery-report-notes" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 6, color: INK, fontFamily: sans, fontSize: FS['14'], fontWeight: 700 }}>
             Notes
             <textarea
               id="gallery-report-notes"

@@ -24,11 +24,17 @@ Branch lane/last-looks-2026-12-25, cut from lane/join-7-2026-12-25 at a38767e1. 
 - 14. The chosen tab of the sign-in form is in the deepest ink.
 - 15. 32 px between the columns of Foundations, of Magic's uses and of Divine influence (primitives/NameColumns.jsx, LABEL_VALUE_ROOM).
 - 16. Cured in the join already: "What changes" stands in that column from the first moment, so the words end at it from the start.
-- 18, 19, 20. The guide: see below.
+- 18. Every row that waited for a lane holds (tests/docs/brandAndStyle.test.js, 12 of 12). The sentences no test holds were read against the tree: true, but one,
+  set right (the column "What changes" stands from the first moment), and one that waits for lane/search-ideas-2026-12-25: "Related", in "Searching".
+- 19. The five rows are in. "What they say" is written from lane/power-says-2026-12-25 and names no file, since the test asks that a file be there.
+- 20. Of the fifteen points: cured here 1 and 2 (GalleryListCard.jsx, SettlementCard.jsx, en.js), 3 (GalleryReportDialog.jsx, GalleryComments.jsx), 4
+  (SaveToLibraryButton.jsx, ExportDraftButton.jsx), 5 (DialogClose.jsx), 6 (AccountMenu.jsx, PublicAvatar.jsx), 7 (FeedbackWidget.jsx), 8 (PictureField.jsx), 9
+  (HistoryTab.jsx), 10 but for the closed Realm (DailyLifeTab.jsx, TraditionsTab.jsx), 11 (bands.js and the components), 12 (SummaryTab.jsx), 13
+  (AuthPanel.jsx), 14 (EmptyState.jsx, DesktopOnlyGate.jsx, track-voice-overhaul.mjs), 15 (pageBackgrounds.js).
 
 ## What is next
 
-The tests that find a page by the short sign are being set to the new truth (point 3). Then 17 (a look), 21, the looks at three sizes, the proof.
+17 (a look), 21, the wide run of the tests, the build.
 
 ## Where the order and the code differ
 
@@ -41,8 +47,17 @@ The tests that find a page by the short sign are being set to the new truth (poi
 ## The measure
 
 `CHROMIUM=<browser> node docs/chair/2026-12-25/last-looks/sweep.mjs desk|phone addresses1|addresses2|saved|made|shared`: letters under the floor, the print's red,
-the short sign, titles. At 1440 every address and all 24 pages of a village, a besieged city and a metropolis in three crises: nothing under 14 px, no
-print's red, one title at the most.
+the short sign, titles. At 1440 and at 390: every address, a shared settlement and the Gallery's pages, every page of a saved village and of a made draft; at
+1440 also every page of a besieged city and of a metropolis in three crises. Nothing under the floor, no print's red, no "&", one title at the most.
+The browser needs the forge's server: `npm run build:edge-shared` first, and `git checkout -- supabase/functions/_shared` after. The bundle in the record is older
+than the function that imports it, as three lanes wrote down before.
+
+Seen by the looks and cured: the report form's fields ran 51 px out of the bookmark once their letters were 16 px (GalleryReportDialog.jsx); and the
+page's link maker knew by the sign "&" that "Religion" in "Religion & civic" is no name of a power: it knows the site's titles of two parts by their words now
+(src/domain/dossier/linkMentions.js, held in tests/ui/everyNameIsALink.test.jsx).
+
+A page law was blind before this lane: src/domain/coherence/pageCensusFindings.js asks a page for "Faith & Worship" and "Beasts & Monsters", which no page has
+printed since the names took one capital. Left as it was; it reads "Faith and worship" and "Beasts and monsters" today.
 
 ## Text of new settlements that moves
 

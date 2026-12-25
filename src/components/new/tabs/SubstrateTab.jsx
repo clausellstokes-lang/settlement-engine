@@ -33,7 +33,8 @@ import { useMemo } from 'react';
 import { activeConditionWords, conditionsSentence } from '../../../domain/display/conditionWords.js';
 import { deriveMagicRelianceView } from '../../../domain/display/dossierViewModel.js';
 import { FOUNDATIONS_COPY, foundationRowsShown } from '../../../domain/display/foundationRowsShown.js'; // the rows, their words and their order: the printed chapter's one reading too
-import NameColumns, { LABEL_VALUE_ROOM } from '../../primitives/NameColumns.jsx';
+import NameColumns from '../../primitives/NameColumns.jsx';
+import { LABEL_VALUE_ROOM } from '../../primitives/NameColumns.jsx';
 
 /**
  * `band` is the MODEL band (the machine value, kept on data-band so tests and tooling still read one
