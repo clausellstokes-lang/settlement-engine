@@ -79,6 +79,8 @@ const domainDir = resolve(repoRoot, 'src/domain');
 // their places, their unity and their wants by the very functions that gave a new one its own; none restates one.
 // FOURTH LIST, the same day (the powers' own words): a changed settlement's powers take their cards, the ties between them, the word for stability and
 // the recent conflict from the writers a birth asks. Every new edge lies inside the two editing folders; none restates one.
+// 2026-12-25 (lane/import-cut): an import taken off is felt. houseWorking.js asks the birth's own writer of the trade lists for the lists that stand
+// (`heldListsAtSeam`); the edge lies inside src/domain/townEdit and restates nothing.
 const BASELINE_EDGES = Object.freeze({
   'src/domain/coherence/checkDraftEdit.js': ['../../generators/structuralValidator.js'],
   // QUILLS 2, by its order (2026-12-22): the ready texts of a part are the engine's own sentences, read where a part is edited
@@ -123,7 +125,7 @@ const BASELINE_EDGES = Object.freeze({
   // houseKept.js: how much an institution weighs, and which ties are the maker's own, asked by the names the forge gives them
   'src/domain/townEdit/houseKept.js': ['../../generators/people/standing.js', '../../generators/people/tiesFollow.js'],
   'src/domain/townEdit/houseRemove.js': ['../../generators/people/goals.js', '../../generators/recordBatteryFindings.js'],
-  'src/domain/townEdit/houseWorking.js': ['../../generators/generateSettlementPipeline.js', '../../generators/people/unity.js'],
+  'src/domain/townEdit/houseWorking.js': ['../../generators/economy/goodsAtSeam.js', '../../generators/generateSettlementPipeline.js', '../../generators/people/unity.js'],
   'src/domain/townEdit/importFit.js': ['../../generators/computeActiveChains.js', '../../generators/demandProfile.js', '../../generators/economy/finishedGoodsDemand.js', '../../generators/people/unity.js', '../../generators/priorityHelpers.js'],
   'src/domain/townEdit/institutionFit.js': ['../../generators/generationContext.js', '../../generators/structuralValidator.js', '../../generators/threatDefensePolicy.js'],
   'src/domain/townEdit/personAttribute.js': ['../../generators/generationContext.js', '../../generators/narrativeGenerator.js', '../../generators/npc/factionLeaderSecret.js', '../../generators/npcGenerator.js', '../../generators/npcStructure.js', '../../generators/people/dealingLinesOfTown.js', '../../generators/people/goals.js', '../../generators/people/poolMap.js', '../../generators/people/rareSecrets.js', '../../generators/people/representatives.js', '../../generators/people/ties.js', '../../generators/powerGenerator.js'],

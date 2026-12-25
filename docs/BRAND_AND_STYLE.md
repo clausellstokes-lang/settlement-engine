@@ -436,20 +436,20 @@ to be trusted.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Title of a page (h1) | 32 px, line 1.2, 700 | `.sg h1` `font-size: 32px; line-height: 1.2; font-weight: 700` | `src/styles/siteGrammar.css` |
-| Title on a phone | 28 px | `.sg h1` `font-size: 28px` | `src/styles/siteGrammar.css` |
-| Line under the title | 18 px, italic, line 1.5 | `.sg .sg-deck` `font-size: 18px; font-style: italic; line-height: 1.5` | `src/styles/siteGrammar.css` |
+| Title of a page (h1) | 2 times the running text, line 1.2, 700 | `.sg h1` `font-size: calc(2 * var(--sg-text)); line-height: 1.2; font-weight: 700` | `src/styles/siteGrammar.css` |
+| Title on a phone | 1.75 times the running text | `.sg h1` `font-size: calc(1.75 * var(--sg-text))` | `src/styles/siteGrammar.css` |
+| Line under the title | 1.125 times the running text, italic, line 1.5 | `.sg .sg-deck` `font-size: calc(1.125 * var(--sg-text)); font-style: italic; line-height: 1.5` | `src/styles/siteGrammar.css` |
 | Small line over the title | 14 px, capitals, spaced 0.08 em | `.sg .sg-kicker` `font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase` | `src/styles/siteGrammar.css` |
-| Section (h2) | 22 px, line 1.25, 700 | `.sg h2` `font-size: 22px; line-height: 1.25; font-weight: 700` | `src/styles/siteGrammar.css` |
-| Part of a section (h3) | 18 px, line 1.3, 700 | `.sg h3` `font-size: 18px; line-height: 1.3; font-weight: 700` | `src/styles/siteGrammar.css` |
-| Running text | 16 px, line 1.5 | `.sg .sg-prose p` `font-size: 16px; line-height: 1.5` | `src/styles/siteGrammar.css` |
+| Section (h2) | 1.375 times the running text, line 1.25, 700 | `.sg h2` `font-size: calc(1.375 * var(--sg-text)); line-height: 1.25; font-weight: 700` | `src/styles/siteGrammar.css` |
+| Part of a section (h3) | 1.125 times the running text, line 1.3, 700 | `.sg h3` `font-size: calc(1.125 * var(--sg-text)); line-height: 1.3; font-weight: 700` | `src/styles/siteGrammar.css` |
+| Running text | 16 px, up to 21 px in a wide window, line 1.5 | `.sg` `--sg-text: clamp(1rem, 0.741rem + 0.357vw, 1.3125rem); line-height: 1.5` | `src/styles/siteGrammar.css` |
 | Label, column head | 14 px, 700, capitals, spaced 0.04 em | `.sg .sg-label` `font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase` | `src/styles/siteGrammar.css` |
 | Label on a phone | 12 px | `.sg .sg-label` `font-size: 12px` | `src/styles/siteGrammar.css` |
 | Name of a field | 14 px, 700 | `.sg .sg-field .sg-field-label` `font-size: 14px; font-weight: 700` | `src/styles/siteGrammar.css` |
 | Table | 16 px | `.sg .sg-table` `font-size: 16px` | `src/styles/siteGrammar.css` |
 | Table on a phone | 14 px | `.sg .sg-table` `font-size: 14px` | `src/styles/siteGrammar.css` |
 | Button | 14 px, 800 | `.sg .sg-btn` `font-size: 14px; font-weight: 800` | `src/styles/siteGrammar.css` |
-| Help line, caption | 14 px, line 1.45 | `.sg .sg-help-line` `font-size: 14px; line-height: 1.45` | `src/styles/siteGrammar.css` |
+| Help line, caption | 0.875 times the running text, 14 px at the least, line 1.45 | `.sg .sg-help-line` `font-size: max(14px, calc(0.875 * var(--sg-text))); line-height: 1.45` | `src/styles/siteGrammar.css` |
 | What you type | 16 px | `.sg .sg-field select` `font-size: 16px` | `src/styles/siteGrammar.css` |
 
 The home page has a title of its own, 58 px and 34 px on a phone, in the middle of its painting (section 7).
@@ -563,22 +563,16 @@ Space says what belongs together: a heading stands nearer to its text than to th
 
 ### Widths
 
-There are two sheets. A **narrow** one is for a page that is read: one column of words, one form, one list of names. A **wide** one
-is for a page you work on or look across: cards side by side, a table of several columns, a tool with a column beside it. Ask one
-question: at a desk, must anything stand side by side? If yes, the sheet is wide. Pages of one kind have one width, and a page keeps its
-width however little stands on it. A dossier has a width of its own. `src/config/pageBackgrounds.js` says which page has which sheet
-and which painting lies under it.
-
-*To be filled: how wide the paper of a page is. The measure is being changed; until it stands, take the one from `src/styles/siteGrammar.css` and write no number of your own.*
+There is one sheet, for every page but a dossier, which has a width of its own. It grows with the window. A text stands in one column, and
+each line runs to the end of the paper: nothing caps it, and it stops only where something stands beside it. The letters grow with the
+paper. A control keeps its size: a field for a name or a password is 460 px at the most. `src/config/pageBackgrounds.js` says which painting
+lies under which page.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| A line of running text | 552 px | `.sg` `--sg-read: 34.5rem` | `src/styles/siteGrammar.css` |
-| A form's column | 460 px | `.sg .sg-field` `max-width: 28.75rem` | `src/styles/siteGrammar.css` |
-| A table | 704 px | `.sg .sg-table` `max-width: 44rem` | `src/styles/siteGrammar.css` |
-| The tables on Pricing | The whole sheet | `.sg .sg-table.pr-plans` `max-width: none` | `src/styles/pricingPage.css` |
-| Sides of a wide sheet | 48 px, above 48 px, below 64 px | `.sg .sg-sheet` `padding: var(--space-8) var(--space-8) var(--space-9)` | `src/styles/siteGrammar.css` |
-| Sides of a narrow sheet | 48 px and 8 px more | `.sg .sg-sheet--reading` `padding-left: calc(var(--space-8) + var(--space-2))` | `src/styles/siteGrammar.css` |
+| The paper | 1040 px, 64 per cent of a wider window, 1480 px at the most | `.page-wash` `--frame-max: clamp(1040px, 64vw, 1480px)` | `src/styles/siteWash.css` |
+| A table | The whole sheet | `.sg .sg-table` `width: 100%` | `src/styles/siteGrammar.css` |
+| Sides of the sheet | 48 px, above 48 px, below 64 px | `.sg .sg-sheet` `padding: var(--space-8) var(--space-8) var(--space-9)` | `src/styles/siteGrammar.css` |
 | Sides on a phone | 20 px, above 32 px, below 48 px | `.sg .sg-sheet` `padding: var(--space-7) var(--space-5) var(--space-8)` | `src/styles/siteGrammar.css` |
 
 A sheet stands in the middle of the window. The text in it starts at the left, however wide the window is; only the home page's
@@ -586,7 +580,7 @@ head, the first page of Forge and the pages of one moment (section 7) are centre
 
 | Name in the code | Value | Used for |
 |---|---|---|
-| `layout.page` | 1200 | Old parts. A new page takes one of the two sheets above. |
+| `layout.page` | 1200 | Old parts. A new page takes the sheet above. |
 | `layout.prose` | 820 | Old parts. |
 | `layout.landing` | 720 | A column on the home page. |
 | `layout.form` | 460 | The sign-in form. |
@@ -690,7 +684,7 @@ Library or the Gallery, an empty page. The white field on Support is an old one,
 | What | Value | Rule | File |
 |---|---|---|---|
 | The head | 50 | `position: 'sticky', top: 0, zIndex: 50` | `src/components/nav/ArrowHeader.jsx` |
-| The arrows to the top and the bottom | 200 | `right: SP.lg, zIndex: 200` | `src/App.jsx` |
+| The button "Back to top" | 200 | `right: SP.lg, zIndex: 200` | `src/components/nav/BackToTop.jsx` |
 | A pop-up | 300 | `zIndex: 300` | `src/components/primitives/Dialog.jsx` |
 | The link that leads past the head | 2000 | `.skip-link` `z-index: 2000` | `src/styles/a11y.css` |
 
@@ -959,7 +953,7 @@ value.
 | What | Value | Rule | File |
 |---|---|---|---|
 | The line while you write | 2 px | `box-shadow: inset 0 -2px 0 currentColor` | `src/styles/blot.css` |
-| Column of a choice | 168 px | `.sg .cr-chips` `grid-template-columns: repeat(auto-fill, 10.5rem)` | `src/styles/createForms.css` |
+| Column of a choice | 168 px at the least, 5 across at the most | `.sg .cr-chips` `grid-template-columns: repeat(auto-fill, minmax(max(10.5rem, (100% - 4 * var(--space-2)) / 5 - 0.5px), 1fr))` | `src/styles/createForms.css` |
 | Grip of a slider | 14 px | `.ink-slider` `--_thumb: 0.875rem` | `src/styles/inkSlider.css` |
 | Height of a slider | 32 px | `.ink-slider` `height: 2rem` | `src/styles/inkSlider.css` |
 | Checkbox, radio button | 18 px, with 3 px of room round it | `:where(input[type="checkbox"], input[type="radio"])` `width: 18px; height: 18px; margin: 3px; accent-color: var(--oc-ink-deepest)` | `src/styles/a11y.css` |
@@ -1414,10 +1408,10 @@ says so, where a reader would look for them, is still missing.
 ### Begin a new page
 
 1. Give it its address and its title in `src/lib/routes.js`.
-2. In `src/config/pageBackgrounds.js` give it a painting, one of the two sheets, and the name of its paper's edge. A new edge is made by
+2. In `src/config/pageBackgrounds.js` give it a painting, the sheet `working`, and the name of its paper's edge. A new edge is made by
    `scripts/generate-wash-outlines.mjs`; an edge that is there may be shared.
 3. Import `src/styles/siteGrammar.css`, `src/styles/siteWash.css` and the edge's own file from `src/styles/wash/` in the page.
-4. Build it from the classes of `src/styles/siteGrammar.css`. Leave out `sg-sheet--reading` for the wide sheet.
+4. Build it from the classes of `src/styles/siteGrammar.css`.
 
 ```html
 <div class="sg">
@@ -1443,15 +1437,15 @@ In a component write the shared `Button` (`src/components/primitives/Button.jsx`
 
 ### Three pages to copy from
 
-- A page you read: Privacy. Title, sections, hairlines, the narrow sheet.
-- A page you work on: the Library. Search, rows, one red button to a row, the wide sheet.
+- A page you read: Privacy. Title, sections, hairlines, the sheet.
+- A page you work on: the Library. Search, rows, one red button to a row, the sheet.
 - A page that changes a settlement: "Change institutions". Names, blots, the column at the right.
 
 ### Before a page goes out
 
 Look
 
-- [ ] One of the two sheets, with the right painting under it.
+- [ ] The one sheet, with the right painting under it.
 - [ ] One title. It names the page as the menu does.
 - [ ] Every colour, space and size comes from a token. No value written by hand.
 - [ ] One gold blot at most in each part of the page. A red button only for what is gone for good.
