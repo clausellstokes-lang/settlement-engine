@@ -20,9 +20,19 @@ The town families: `r2r-<size>-<n>` and `r2s-<crisis>-<size>-<n>` are born as `t
    File: src/generators/people/crisisPeople.js. Nothing else in those records moves (compared whole, seven places).
    Guard: tests/generators/rosterUnderworldNoName.test.js, case A4.
 
+2. An event whose name is plural took a singular verb: "The Plague Years is why this place looks as it does, and little here is as it was
+   before" (r2r-city-15 and seven more of 720), "The Plague Years is the one event people here still date things by" (r2s-monster_pressure-hamlet-0),
+   "The Plague Years is still present in living memory" (ten of 720).
+   After: "The Plague Years are why this place looks as it does ...", "The Plague Years are the one event ...", "The Plague Years are still
+   present in living memory." One rule, src/domain/facts/shapingEvent.js (isOrAre); the readers know both numbers, for settlements saved before.
+   Guard: tests/generators/pluralEventVerb.test.js (new).
+
 ### Left
 
-None so far.
+1. The same verb on the Power page: "The Plague Years is within living memory at Hamaxrion; having come through it, people there ..." (r2r-town-39,
+   r2r-hamlet-52). File: src/domain/display/governanceAccount.js, where the lines of src/data/fortuneMeritLines.js are filled. The pool's words are pinned
+   letter for letter by tests/domain/fortuneMeritSentence.test.js, which is on nobody's list and green; so it is left to the chair. The cure is one line:
+   where isOrAre(event) is "are", "{event} is" becomes "{event} are" and "through it" "through them".
 
 ## For the close
 
