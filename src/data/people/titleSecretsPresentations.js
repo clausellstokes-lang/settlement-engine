@@ -2308,7 +2308,6 @@ const PERSONS_HELD = Object.freeze(['slavery', 'human_trafficking']);
 export const TITLE_LINE_DECLARATIONS = Object.freeze({
   secret: Object.freeze({
     // R2 PERSONS, class 6 (2026-12-25): a line that names another keeper of the place, in its secret or in what it would cost, needs that house
-    'Mixes ground chalk and bean meal into the flour in the lean months to make it go further': Object.freeze({ needs: Object.freeze(['institution: bakery']) }),
     'Pays the miller to send the best flour to the bakery and the poorer flour to every other oven': Object.freeze({ needs: Object.freeze(['institution: mill']) }),
     'Mixes damp wood and earth into the sacks so they weigh more': Object.freeze({ needs: Object.freeze(['institution: smith']) }),
     'Holds the best stalls in the market by paying the man who assigns them, every month, in coin': Object.freeze({ needs: Object.freeze(['market']) }),

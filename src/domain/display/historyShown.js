@@ -26,6 +26,7 @@ import { sidesBeside, tensionHookBeside } from './tensionOfToday.js';
 import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
 /** @typedef {Record<string, unknown>} Row */
+/** @typedef {{ templateType?: unknown, description?: unknown }} EventRow */
 
 /** The two plural names, and the name each prints by. @type {Readonly<Record<string, string>>} */
 export const EVENT_NAMES_SHOWN = Object.freeze({ 'The Plague Years': 'The Plague', 'The Heresy Trials': 'The Heresy Trial' });
@@ -155,7 +156,7 @@ function toldToday(tension, timeline) {
   for (const { re, slots } of kind?.past || []) {
     const m = re.exec(line) || re.exec(spelled(line)) || re.exec(asThePoolsSpell(spelled(line))); // a settlement born before 2026-12-22 holds two lines in the other spelling
     if (!m) continue;
-    const own = ownEventWords(String(tension.type || ''), /** @type {any[]} */ (timeline));
+    const own = ownEventWords(String(tension.type || ''), /** @type {EventRow[]} */ (timeline));
     const said = slots.reduce((out, slot, i) => out.replace(slot, () => own[slot] ?? m[i + 1]), kind?.live || '');
     return /\{\w+\}/.test(said) ? line : said; // a name the old sentence does not hold: the line stays as it stands
   }

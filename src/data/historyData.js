@@ -1888,7 +1888,7 @@ const ofAnySize = (/** @type {string} */ source) => source.replace(/\btown\b/g, 
  * R2 PERSONS, class 1: WHAT ELSE A PAST EVENT'S OWN SENTENCE GAVE IT (over what, by what means, which good, which trade), read
  * back draw-free as its place and its length are, so that the tension of the same type tells the same story. The slots of the
  * first form that aligns; nothing where the timeline holds no event of the type, or no form aligns.
- * @param {string} type @param {ReadonlyArray<any>} timeline @returns {Record<string, string>}
+ * @param {string} type @param {ReadonlyArray<{ templateType?: unknown, description?: unknown }>} timeline @returns {Record<string, string>}
  */
 export const ownEventWords = (type, timeline) => {
   const own = (Array.isArray(timeline) ? timeline : []).find((e) => e?.templateType === type);

@@ -28,7 +28,7 @@ import { contraryToAny } from '../../data/people/contraryTraits.js';
 import { NPC_DEALING_LINES } from '../../data/people/dealingLines.js';
 import { DEALING_SHOWS } from '../../data/people/dealingsShow.js';
 import { traitWords } from '../../data/people/traitWords.js';
-import { TITLE_LINE_DECLARATIONS, TITLE_PRESENTATIONS, TITLE_SECRET_INSTEAD, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
+import { TITLE_LINE_DECLARATIONS, TITLE_LINE_TWINS, TITLE_PRESENTATIONS, TITLE_SECRET_INSTEAD, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
 import { hasCustomers, holdsPost, isOfWork, leastYearsOf, makesThings, sellsWares, servesOffice, workKnown, yearsBetween } from '../../data/people/workOf.js';
 import { LINES_SAID_BEFORE } from '../../data/people/linesSaidBefore.js';
 import { boundReflexives, heldCardLine } from '../../data/people/personMention.js';
@@ -345,6 +345,9 @@ function secretsThatFit(s, stored, f, facts) {
     const title = [text(card.title), text(card.institution?.title)].find((t) => Object.hasOwn(TITLE_SECRETS, t)) ?? '';
     const trade = TITLE_SECRETS[/** @type {keyof typeof TITLE_SECRETS} */ (title)] || [];
     const tradeAt = trade.findIndex((/** @type {any} */ r) => r.secret === what);
+    // the miller's stakes name the bakers: asked again where the bakery has gone since (`poolMap.js :: settleTitleLines` asks it at the birth)
+    const sTwin = TITLE_LINE_TWINS.secret[/** @type {keyof typeof TITLE_LINE_TWINS.secret} */ (what)];
+    if (sTwin && tradeAt >= 0 && text(card.secret?.stakes) === trade[tradeAt].stakes && !declared(sTwin, facts)) return { ...card, secret: { ...card.secret, stakes: sTwin.stakes } };
     const refusedByTown = tradeAt >= 0 && LINES_SAID_BEFORE.newlyDeclared.includes(trade[tradeAt].secret) && !declared(/** @type {Record<string, any>} */ (TITLE_LINE_DECLARATIONS.secret)[trade[tradeAt].secret], facts);
     if (TRADE_NEWS.test(what)) {
       const power = f.tradePower(card);
@@ -429,7 +432,7 @@ const MODES = Object.values(NPC_PRESENTATION_MODES);
  * How each person deals, held against their own flaw and temperament: a way that the one or the other rules out gives way to the next row of
  * its own pool. A title's row is taken whole, its first look with it, as a birth takes it (`generators/people/poolMap.js :: settleTitleLines`);
  * of the other pools the way alone. One that nobody else on the page has goes first.
- * @param {Rec} s @param {Rec[]} cards @param {() => any} facts @returns {Rec[]}
+ * @param {Rec} s @param {Rec[]} cards @param {Parameters<typeof declared>[1]} facts @returns {Rec[]}
  */
 function dealingsThatFit(s, cards, facts) {
   const way = (/** @type {Rec} */ card) => heldCardLine(text(card.presentation?.behaviour));

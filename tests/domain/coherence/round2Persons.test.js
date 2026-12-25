@@ -21,7 +21,7 @@ import { NPC_CRIMINAL_SECRETS_BY_HOLDER, NPC_PRESENTATION_MODES, STRESS_ECONOMIC
 import { STRESS_INSTITUTION_EFFECTS } from '../../../src/data/stressInstitutionEffects.js';
 import { TENSIONS_ALONE } from '../../../src/data/people/tensionsThatStandAlone.js';
 import { tiePairPool } from '../../../src/data/people/tiePairPool.js';
-import { TITLE_LINE_DECLARATIONS, TITLE_PRESENTATIONS, TITLE_SECRETS } from '../../../src/data/people/titleSecretsPresentations.js';
+import { TITLE_LINE_DECLARATIONS, TITLE_LINE_TWINS, TITLE_PRESENTATIONS, TITLE_SECRETS } from '../../../src/data/people/titleSecretsPresentations.js';
 import { PUTS_SOMEBODY_ABOVE, TOO_CLOSE_FOR_A_HUNT } from '../../../src/domain/people/tieBesideTheRest.js';
 import { POWER_LINES } from '../../../src/data/powerSays/index.js';
 import { SAYS_HUNTED, SAYS_LEFT_ALONE } from '../../../src/domain/display/powerSaysNeeds.js';
@@ -134,7 +134,7 @@ describe('what was marked by reading is held to the lists it was read from', () 
     const OWN = [/^the (?:baker|master baker)$/];
     const bare = titleSecrets.filter(({ title, secret, stakes }) => {
       const named = [...`${secret}. ${stakes}`.matchAll(KEEPER)].map((m) => (m[1] || m[2]).replace(/s$/, '')).filter((word) => !title.includes(word) && !(word === 'bakery' && OWN.some((re) => re.test(title))));
-      return named.length > 0 && !TITLE_LINE_DECLARATIONS.secret[secret]?.needs?.length;
+      return named.length > 0 && !TITLE_LINE_DECLARATIONS.secret[secret]?.needs?.length && !TITLE_LINE_TWINS.secret[secret]?.needs?.length;
     });
     expect(bare.map(({ title, secret, stakes }) => `${title}: ${secret}. ${stakes}`)).toEqual([]);
   });

@@ -212,6 +212,7 @@ describe('sentence boundaries and relationship rumors remain grammatical', () =>
     const emission = readEnvelope(ENVELOPES, 'narrativeQuality.relationshipRumor.emitted');
     const relationship = {
       type: 'debtor_creditor',
+      archetypeKey: 'old_debt', proseVariant: 6, // R2 PERSONS, class 8: a row whose second sentence stands alone, so the name of the tie is said before it
       typeName: 'Outstanding Debt',
       npc1Name: 'Alda Stone',
       npc2Name: 'Marek Vale',

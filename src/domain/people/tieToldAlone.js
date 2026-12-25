@@ -10,7 +10,7 @@
 import { TENSIONS_ALONE } from '../../data/people/tensionsThatStandAlone.js';
 import { tieIndexOf } from '../../data/npcData.js';
 
-/** @typedef {{ archetypeKey?: unknown, proseVariant?: unknown, description?: unknown, tension?: unknown }} Told */
+/** @typedef {{ archetypeKey?: unknown, proseVariant?: unknown, description?: unknown, tension?: unknown, npc1Name?: unknown, npc2Name?: unknown }} Told */
 
 /** Whether the tie's second sentence says all that it means by itself. @param {Told} tie @returns {boolean} */
 export function tensionStandsAlone(tie) {
@@ -24,11 +24,11 @@ export const tieToldAlone = (tie) => (tensionStandsAlone(tie) || !String(tie.des
 
 /**
  * A line that was stored as a tie's second sentence alone, or after the two names and the kind of their tie, told as it should be.
- * @param {string} line @param {ReadonlyArray<any>} ties the settlement's, as the page says them @returns {string}
+ * @param {string} line @param {ReadonlyArray<Told>} ties the settlement's, as the page says them @returns {string}
  */
 export function lineOfATieAlone(line, ties) {
   const tie = ties.find((t) => typeof t?.tension === 'string' && t.tension !== '' && line.endsWith(t.tension) && !(typeof t.description === 'string' && t.description !== '' && line.includes(t.description)));
   if (!tie || tensionStandsAlone(tie)) return line;
-  const before = line.slice(0, -tie.tension.length);
+  const before = line.slice(0, -String(tie.tension).length);
   return before === '' || (before.startsWith(`${tie.npc1Name} and ${tie.npc2Name} `) && before.endsWith('. ')) ? tieToldAlone(tie) : line;
 }

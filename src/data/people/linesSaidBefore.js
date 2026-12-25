@@ -41,7 +41,6 @@ export const LINES_SAID_BEFORE = Object.freeze({
     "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once",
     'Owes the boats for a month of fish and has told each one the others were paid first',
     // R2 PERSONS, class 6: each names another keeper of the place
-    'Mixes ground chalk and bean meal into the flour in the lean months to make it go further',
     'Pays the miller to send the best flour to the bakery and the poorer flour to every other oven',
     'Mixes damp wood and earth into the sacks so they weigh more',
     'Holds the best stalls in the market by paying the man who assigns them, every month, in coin',

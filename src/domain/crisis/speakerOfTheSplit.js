@@ -32,5 +32,5 @@ export function blocOfTheSplitStands(settlement, card = null) {
   return own.some((name) => names.has(String(name)));
 }
 
-/** A title as it is said here: the speaker of a bloc that does not stand is the dissenters'. @param {unknown} title @param {Parameters<typeof blocOfTheSplitStands>[0]} settlement @param {any} card @returns {unknown} */
+/** A title as it is said here: the speaker of a bloc that does not stand is the dissenters'. @param {unknown} title @param {Parameters<typeof blocOfTheSplitStands>[0]} settlement @param {Parameters<typeof blocOfTheSplitStands>[1]} card @returns {unknown} */
 export const splitTitleShown = (title, settlement, card) => (title === BLOC_SPEAKER && !blocOfTheSplitStands(settlement, card) ? DISSENTERS_SPEAKER : title);

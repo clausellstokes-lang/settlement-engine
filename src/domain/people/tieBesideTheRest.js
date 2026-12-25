@@ -16,7 +16,10 @@
 import { MONEY_RUN_OUT, MONEY_TO_SPARE } from '../../data/people/secretsOfMoney.js';
 import { heldCardLine } from '../../data/people/personMention.js';
 
-/** @typedef {Record<string, any>} Rec */
+/** @typedef {{ power?: unknown, rank?: unknown, veiled?: unknown }} Membership */
+/** @typedef {{ category?: unknown, memberships?: unknown, secret?: { what?: unknown } | null }} Card what is read of a person */
+/** @typedef {{ faction?: unknown, name?: unknown, category?: unknown, of?: unknown } | null} Power */
+/** @typedef {{ powerStructure?: { factions?: unknown, criminalCaptureState?: unknown } | null }} Town what is read of a settlement */
 /** @typedef {Readonly<Record<string, Readonly<Record<number, 'r' | 's' | 'rs'>>>>} Marks a kind, the number of a line, and of whom it cannot be said: `r`, whom the line names first, `s`, or either */
 
 /** The lines that put somebody above one of the two. @type {Marks} */
@@ -50,19 +53,19 @@ export const TOO_CLOSE_FOR_A_HUNT = Object.freeze({
 
 const NOT_ONE = /** @type {const} */ ([]);
 const RUN_OUT = MONEY_RUN_OUT.map((line) => new RegExp(`^${line.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '.+?')}$`));
-/** Whether this person's secret says that their money has run out; false where the record tells no secret. @param {Rec} card @returns {boolean} */
+/** Whether this person's secret says that their money has run out; false where the record tells no secret. @param {Card} card @returns {boolean} */
 export const moneyRunOut = (card) => { const what = heldCardLine(String(card?.secret?.what ?? '').trim()); return what !== '' && RUN_OUT.some((re) => re.test(what)); };
 
-/** @param {Rec} card @returns {Rec[]} the powers this person is openly of */
-const openly = (card) => (Array.isArray(card?.memberships) ? card.memberships.filter((/** @type {any} */ m) => m && m.veiled !== true) : []);
+/** @param {Card} card @returns {Membership[]} the powers this person is openly of */
+const openly = (card) => (Array.isArray(card?.memberships) ? /** @type {Membership[]} */ (card.memberships).filter((m) => m && m.veiled !== true) : []);
 
 /**
- * The facts of the settlement that these asks read. @param {Rec} s @param {(card: Rec) => boolean} rules
- * @returns {{ rules: (card: Rec) => boolean, hunts: (card: Rec) => boolean, hunted: (card: Rec) => boolean }}
+ * The facts of the settlement that these asks read. @param {Town} s @param {(card: Card) => boolean} rules
+ * @returns {{ rules: (card: Card) => boolean, hunts: (card: Card) => boolean, hunted: (card: Card) => boolean }}
  */
 export function besideFactsOf(s, rules) {
-  const powers = /** @type {Rec[]} */ (Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions.filter(Boolean) : []);
-  const ofKind = (/** @type {string} */ kind) => new Set(powers.filter((f) => f.category === kind && !f.of).flatMap((f) => [f.faction, f.name]).filter(Boolean));
+  const powers = /** @type {Power[]} */ (Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []);
+  const ofKind = (/** @type {string} */ kind) => new Set(powers.flatMap((f) => (f && f.category === kind && !f.of ? [f.faction, f.name] : [])).filter(Boolean));
   const [force, crime] = [ofKind('military'), ofKind('criminal')];
   // what the page says of the hall and the criminals; a record that says nothing of it refuses nothing
   const free = /^(?:adversarial|none)$/.test(String(s.powerStructure?.criminalCaptureState ?? ''));
@@ -74,12 +77,12 @@ export function besideFactsOf(s, rules) {
   };
 }
 
-/** @param {'r' | 's' | 'rs' | undefined} mark @param {Rec} r @param {Rec} s @param {(card: Rec) => boolean} is */
+/** @param {'r' | 's' | 'rs' | undefined} mark @param {Card} r @param {Card} s @param {(card: Card) => boolean} is */
 const saidOf = (mark, r, s, is) => Boolean(mark) && ((mark !== 's' && is(r)) || (mark !== 'r' && is(s)));
 
 /**
  * Whether a line of a tie can be said beside the rest of the settlement.
- * @param {Rec} r whom the line names first @param {Rec} s @param {{ beside: ReturnType<typeof besideFactsOf> }} f
+ * @param {Card} r whom the line names first @param {Card} s @param {{ beside: ReturnType<typeof besideFactsOf> }} f
  * @param {{ kind: string, at: number }} line @returns {boolean}
  */
 export function besideTheRest(r, s, f, { kind, at }) {
