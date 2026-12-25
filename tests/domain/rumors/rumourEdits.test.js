@@ -100,7 +100,7 @@ describe('edit-rumours, through the one door', () => {
     const { generateSettlementPipeline } = await import('../../../src/generators/generateSettlementPipeline.js');
     const { birthConfig } = await import('../../../src/domain/density/densityCreateBoundary.js');
     const tiedTown = /** @type {any} */ (generateSettlementPipeline(birthConfig({ settType: 'town', culture: 'germanic' }), null, { seed: 'rr-germanic-town-7', customContent: {} }));
-    const tied = /** @type {any} */ (townRumorsOf(tiedTown).find((r) => r.matter === 'cold-tie'));
+    const tied = /** @type {any} */ (townRumorsOf(tiedTown).find((r) => r.matter === 'cold-tie' && r.kind !== 'false')); // a dead wrong one names whom it is aimed at, no person of a tie
     expect(tied).toBeTruthy();
     const rival = (/** @type {string} */ a, /** @type {string} */ b) => tiedTown.relationships.some((/** @type {any} */ t) => [t.from, t.to].includes(a) && [t.from, t.to].includes(b));
     const loose = peopleOf(tiedTown).all.find((id) => id !== tied.person && !rival(tied.person, id));

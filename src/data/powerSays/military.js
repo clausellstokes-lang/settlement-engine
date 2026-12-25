@@ -594,5 +594,17 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "They go quiet when we stop, and then they're very pleased to see us.",
       "They've been told to wait their turn, and they're waiting.",
     ],
+    'raised': [
+      "We used to know who to watch. Then all this started, and now it's them as well.",
+      "We get asked about them every morning now, and we say what we've seen.",
+      "They weren't on any list of ours before this.",
+    ],
+  },
+  // where the houses for the dead are named for burning (`domain/display/riteOfTheDead.js`), the line on the left is said as the one on the right
+  burned: {
+    "They see our dead buried properly, so when they give an order, we go.": "They do right by our dead, so when they give an order, we go.",
+    "At burials we stand at the back and try not to clank.": "At funerals we stand at the back and try not to clank.",
+    "There's few of them, so when there's a grave to dig we bring our own spades.": "There's few of them, so when there's a pyre to build we carry the wood.",
+    "We have to keep the two sides apart at burials now. What sort of job is that?": "We have to keep the two sides apart at funerals now. What sort of job is that?",
   },
 }));

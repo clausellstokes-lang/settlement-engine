@@ -52,7 +52,8 @@ export const LINES_SAID_BEFORE = Object.freeze({
   /** a want, by its old words @type {Readonly<Record<string, string>>} */
   wants: Object.freeze({
     "Carry the dragon's message to the person it named, and come back alive.": "Carry a message for a dragon to the person it named, and come back alive.",
-    "Collect the tribute the dragon demands before it comes to collect it itself.": "Collect the tribute a distant dragon demands before it comes for it itself.",
+    "Collect the tribute the dragon demands before it comes to collect it itself.": "Collect the tribute a distant dragon demands before the dragon comes to fetch it.",
+    "Collect the tribute a distant dragon demands before it comes for it itself.": "Collect the tribute a distant dragon demands before the dragon comes to fetch it.",
     "Find the thing the dragon sent them to find, and tell no one why.": "Find the thing a dragon once sent them to look for, and tell no one why.",
     "Learn where the dragon's old enemy is hiding, as they were told to.": "Learn where a dragon's old enemy is hiding, as the dragon told them to.",
     "Keep the dragon's mark on them hidden from everyone here.": "Keep the mark a dragon once put on them hidden from everyone here.",

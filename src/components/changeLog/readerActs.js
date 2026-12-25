@@ -12,6 +12,7 @@ import { readShareVeil } from '../../domain/display/galleryVeil.js';
 import { veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
 import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../domain/display/rumorLift.js';
 import { townRumorWordsOf } from '../../domain/rumors/rumorWords.js';
+import { withRumoursKept } from '../../domain/rumors/rumoursKept.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 import { switchDrawn, secretEyeState, isSecretAddress } from '../editKit/editKitState.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
@@ -41,7 +42,7 @@ export function eyeOf(record, address) {
 
 /** One eye, opened or closed. @param {any} record @param {string} address @param {boolean} hide @param {boolean} [follows] @returns {Record<string, Piece>} */
 export function eyePiece(record, address, hide, follows) {
-  const told = address.startsWith(RUMOR_ADDRESS_PREFIX) ? townRumorWordsOf(record).find((r) => r.id === address.slice(RUMOR_ADDRESS_PREFIX.length))?.telling : '';
+  const told = address.startsWith(RUMOR_ADDRESS_PREFIX) ? townRumorWordsOf(withRumoursKept(record, [address.slice(RUMOR_ADDRESS_PREFIX.length)])).find((r) => r.id === address.slice(RUMOR_ADDRESS_PREFIX.length))?.telling : '';
   return { [`eye:${address}`]: { act: /** @type {Act} */ ({ act: hide ? 'hide' : 'show', of: 'eye', ...eyeOf(record, address) }), was: hide ? 'shown' : 'hidden', now: hide ? 'hidden' : 'shown',
     ...(told ? { own: [{ label: W.rumourSaid, now: told, op: 'add' }] } : {}), ...(follows ? { follows } : {}) } };
 }

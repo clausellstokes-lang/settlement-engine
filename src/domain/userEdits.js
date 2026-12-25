@@ -227,6 +227,27 @@ export function applyUserEdit(entity, path, newValue, options = {}) {
 }
 
 /**
+ * MARK a line that a change has already written as the maker's: the same record an edit writes, whose original is the line that stood before it
+ * (the first mark's, where the line is marked already). The page of one person writes a card so (`people/chosenLines.js`).
+ * @param {EditableEntity} entity @param {string} path @param {unknown} originalValue @param {string} editedAt
+ */
+export function markUserEdit(entity, path, originalValue, editedAt) {
+  const ledger = ledgerOf(entity) || {};
+  const first = isEdited(entity, path) ? ledger[path].originalValue : originalValue;
+  entity._userEdits = { ...ledger, [path]: { value: getAtPath(entity, path), ...(first === undefined ? {} : { originalValue: first }), editedAt } };
+  entity._authored = true;
+}
+
+/** The mark of one line taken off, the line itself left as it stands: it is the engine's again. @param {EditableEntity} entity @param {string} path */
+export function forgetUserEdit(entity, path) {
+  if (!isEdited(entity, path)) return;
+  const { [path]: _gone, ...rest } = /** @type {Record<string, EditRecord>} */ (ledgerOf(entity));
+  if (Object.keys(rest).length) { entity._userEdits = rest; return; }
+  delete entity._userEdits;
+  delete entity._authored;
+}
+
+/**
  * RE-KEY one edit in place, for a rename that moved the record the edit NAMES (RUNG1B-F8).
  *
  * Not the DM editing: `editedAt` and `originalValue` are kept, and the value moves only
@@ -299,6 +320,8 @@ export function revertUserEdit(entity, path) {
   const bare = !!record && typeof record === 'object' && !('value' in record) && !('originalValue' in record);
   if (!bare) setAtPath(entity, path, record?.originalValue);
   delete entity._userEdits[path];
+  // a secret and what hangs on it were written together, and go back together
+  if (path === 'secret.what' && entity._userEdits['secret.stakes']) return revertUserEdit(entity, 'secret.stakes');
 
   if (Object.keys(entity._userEdits).length === 0) {
     delete entity._userEdits;

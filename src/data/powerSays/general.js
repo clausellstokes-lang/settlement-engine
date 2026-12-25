@@ -277,5 +277,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "We used to be counted every night. Some of us still stand up when it gets dark.",
       "Some of us still wake at the old hour, and lie there because we can.",
     ],
+    'raised': [
+      "Nobody had heard much of them before this trouble, and nobody talks of anything else now.",
+      "They've enough to do without us getting in the way, so we don't.",
+      "We nod to them now. We weren't sure if we should.",
+    ],
   },
 }));

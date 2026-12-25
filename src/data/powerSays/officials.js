@@ -348,5 +348,15 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "They come in to make sure we've got them written down somewhere.",
       "They always say they know how busy we must be, and then they sit down.",
     ],
+    'raised': [
+      "There isn't a line on any of our forms for what they are.",
+      "They had their say before we'd finished writing down that they were here.",
+      "We've written to ask what they'd like to be called. No answer so far.",
+    ],
+  },
+  // where the houses for the dead are named for burning (`domain/display/riteOfTheDead.js`), the line on the left is said as the one on the right
+  burned: {
+    "They read our orders out in between the births and the burials, and nobody argues.": "They read our orders out in between the births and the funerals, and nobody argues.",
+    "Nothing gets built or buried in this {place} till one of us has signed for it.": "Nothing gets built in this {place} till one of us has signed for it.",
   },
 }));

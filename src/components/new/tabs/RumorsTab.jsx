@@ -355,10 +355,10 @@ function useLiftEyes(saveId) {
   const save = useStore((s) => (s.savedSettlements || []).find((x) => saveId != null && String(x?.id) === String(saveId)) || null);
   const stored = save?.settlement && typeof save.settlement === 'object' ? save.settlement : null;
   const on = !!kit.owner && !!kit.editing && !phone && !!save && !!stored;
-  const rows = useLiftableRumorRows(stored, on);
+  const lifted = liftedRumorIdsOf(save?.gallery_member_overrides);
+  const rows = useLiftableRumorRows(stored, on, [...lifted].sort().join('|'));
   const { pick, error, stale } = useRumorLiftPress({ saveId, save, settlement: stored });
   const liftable = new Set(on ? rows.map((r) => r.id) : []);
-  const lifted = liftedRumorIdsOf(save?.gallery_member_overrides);
   /** @param {string} id */
   const eyeOf = (id) => (liftable.has(id) ? { shown: lifted.has(id), onPress: () => pick(`${RUMOR_ADDRESS_PREFIX}${id}`) } : null);
   return { eyeOf, error: on ? error : null, stale: on && stale };

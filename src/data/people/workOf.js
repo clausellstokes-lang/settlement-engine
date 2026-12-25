@@ -9,6 +9,8 @@
  *   hasCustomers(card) people come to them to buy, or to be served for money
  *   makesThings(card)  something is made under their roof
  *   servesOffice(card) public money or public orders pass through their hands
+ *   measuresOut(card)  something is weighed, measured or poured for a buyer
+ *   takesGoodsIn(card) goods come and go at their door
  *
  * A card that carries no category (a stand-in, a person the maker added in words) is not judged: `workKnown` says so.
  * @enforced-by tests/domain/people/linesThatFit.test.js
@@ -70,6 +72,13 @@ const NO_WARES = new Set([...WORKS.lodging, ...WORKS.stage, ...WORKS.pleasure, .
 const MAKERS = new Set([...WORKS.metal, ...WORKS.wood, ...WORKS.cloth, ...WORKS.hides, ...WORKS.drink, ...WORKS.baking, ...words(
   /senior craft-guild master, cobbler, potter, bowyer, cooper, brickmaker, ropemaker, chandler, glassmaker, cartographer, printer, enchanter, alchemist, apothecary, jeweller, scroll scribe, master shipwright, collier/)]);
 
+/** Those who sell by no scale, jug or yard: a passage, a book lent, a dream, a hoard. */
+const NO_SCALES = new Set(words(
+  /circle-keeper, librarian, chronicler, dream-keeper, golem-master, necromancer-overseer, skydock master, planar factor, master of the hunt, dragon, camp overseer, camp foreman, ferry keeper, ferryman, boat-master, boat-headman, barge master, wharfinger, thatcher, nominal owner/).map((t) => t.toLowerCase()));
+/** Those who keep a house and take in no goods there. */
+const NO_GOODS_IN = new Set([...WORKS.healing.filter((t) => /midwife|healer/.test(t)), ...WORKS.charters, ...words(
+  /circle-keeper, librarian, chronicler, dream-keeper, dragon, sage, fortune teller, musician, college master, guild archmage, wizard, head shepherd, camp overseer, camp foreman, banker/)]);
+
 /** @param {Card} card @returns {string} the card's title, as its house's face or its own */
 const titleOf = (card) => String(card?.title || card?.institution?.title || card?.role || '').split(',')[0].trim().toLowerCase();
 /** @type {Map<string, Set<string>>} each title's works */
@@ -96,6 +105,10 @@ export const servesOffice = (card) => OFFICES.has(titleOf(card)) || (card?.categ
 export const hasCustomers = (card) => !NO_CUSTOMERS.has(titleOf(card)) && card?.category !== 'government' && card?.category !== 'religious';
 /** Whether wares are bought and sold under their roof. @param {Card} card @returns {boolean} */
 export const sellsWares = (card) => hasCustomers(card) && !NO_WARES.has(titleOf(card));
+/** Whether something is weighed, measured or poured for a buyer under their roof. @param {Card} card @returns {boolean} */
+export const measuresOut = (card) => !NO_SCALES.has(titleOf(card)) && (sellsWares(card) || isOfWork(card, 'drink') || isOfWork(card, 'baking'));
+/** Whether goods come and go at their door. @param {Card} card @returns {boolean} */
+export const takesGoodsIn = (card) => hasCustomers(card) && !NO_GOODS_IN.has(titleOf(card));
 /** @param {Card} card @returns {boolean} */
 export const makesThings = (card) => MAKERS.has(titleOf(card));
 /** Whether a card is of one named work. @param {Card} card @param {string} work @returns {boolean} */

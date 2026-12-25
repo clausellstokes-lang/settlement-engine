@@ -18,6 +18,7 @@ export const restCellsOf = (speaker) => [
   ...STANDINGS.flatMap((standing) => [`seat.${standing}`, `ruler.${standing}`]),
   ...PLACES.map((place) => `place.${place}`),
   ...CRISIS_KINDS.map((kind) => `crisis.${kind}`), ...RULE_CRISES.map((kind) => `crisis.${kind}.rules`),
+  'raised',
   ...(speaker === 'general' ? ['place.occupiers', ...new Set(Object.values(INSIDE))] : [...(['elders', 'officials'].includes(speaker) ? [] : ['own.first', 'own.second']), 'occupiers', 'other.more', 'other.less']),
 ];
 

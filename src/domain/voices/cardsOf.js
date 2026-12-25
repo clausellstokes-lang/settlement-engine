@@ -33,7 +33,7 @@
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/voices/voicePlan.test.js
  */
-import { SILENT_FAMILIES, houseFamilyOf } from './houseFamily.js';
+import { FAMILY_GROUPS, SILENT_FAMILIES, houseFamilyOf } from './houseFamily.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { coupContenders, coupRiskLabel } from '../rulingPowerCoup.js';
 import { isSeatVacant } from '../people/seatKeeper.js';
@@ -77,6 +77,25 @@ export const TENSION_GROUP = Object.freeze(/** @type {Record<string, string>} */
   external_threat: 'threat',
   magical_controversy: 'arcane', wild_magic: 'arcane',
 }));
+
+/**
+ * THE HOUSES OF ONE FAMILY WHOSE HEAD STANDS AT NO STALL AND AT NO BENCH (round 1, class 14): a market's lines are a stallholder's and a workshop's a
+ * crafter's own, so the guilds, the banks and the great trading houses have a pool of their own, and the office of the dues the hall's.
+ * Read for the lines alone: the house's family, which others key on, stands.
+ */
+const LINES_OF_ANOTHER = Object.freeze(/** @type {ReadonlyArray<readonly [string, RegExp]>} */ ([
+  ['hall', /customs house/i],
+  ['guild', /merchant guilds?|craft guilds?|banking|international trade center|warehouse|auction house|\bmint\b|assay office|caravan masters' exchange/i],
+]));
+/** @param {string} family @param {unknown} name the house's catalogue name @returns {string} the family whose lines its people speak */
+const linesFamilyOf = (family, name) => (FAMILY_GROUPS.handed.includes(family) ? LINES_OF_ANOTHER.find(([, re]) => re.test(str(name)))?.[0] : null) ?? family;
+
+/**
+ * WHO IS IN A CRISIS IS NO BYSTANDER OF IT (round 1, class 15): the pools of these groups speak as one who watches ("I say good morning to all of
+ * them, to be safe."), so nobody the crisis casts in these roles speaks from them, on the crisis card or on their own.
+ */
+const WATCHED_CRISES = Object.freeze(['seat', 'rising', 'newcomers', 'hunger', 'infiltrated', 'debt', 'faith']);
+const IN_THE_QUARREL = Object.freeze(['voice', 'face', 'instigator', 'target', 'exploiter', 'profiteer', 'collaborator']);
 
 /** A crisis kind → the group its lines are keyed on (A-keys §4). */
 export const CRISIS_GROUP = Object.freeze(/** @type {Record<string, string>} */ ({
@@ -236,6 +255,15 @@ export function cardsOf(settlement, options = {}) {
   const occupierPeople = new Set(npcs.filter((n) => [...occupierPowers].some((p) => holdsMembership(n, p))).map((n) => str(n.id)));
   /** @type {VoiceCard[]} */
   const cards = [];
+  const inPower = (/** @type {(row: Record<string, unknown>) => boolean} */ is) => {
+    const names = strata.roster.filter((r) => is(rec(r.faction))).map((r) => str(r.name));
+    return npcs.filter((n) => names.some((p) => holdsMembership(n, p))).map((n) => str(n.id));
+  };
+  // the people of a power that a crisis raised of its own are never its bystanders; in a war "the soldiers" are not named by one of them
+  const ofRaised = inPower((f) => [f.faction, f.name, ...(Array.isArray(f.formerNames) ? f.formerNames : [])].some(raisedByCrisis));
+  const underArms = new Set([...inPower((f) => str(f.category) === 'military'), ...npcs.filter((n) => FAMILY_GROUPS.arms.includes(houseFamilyOf(instByName.get(cardHouseOf(n) || '') || null) || '')).map((n) => str(n.id))]);
+  /** Everyone who is in some crisis here, by id. @type {Set<string>} */
+  const inTheQuarrel = new Set(ofRaised);
   // who rules speaks for no other power: on the card of one that does not hold the seat they are no mouth (seat/rulerOfOnePower.js)
   const rulerId = str(rec(rulerInOneSeat(s, npcs)).id);
   // V-4 D-2 (18:16 UTC, replacing (D)'s "on any card"): an occupier's member speaks only of what is THEIR OWN: the card of a
@@ -272,11 +300,15 @@ export function cardsOf(settlement, options = {}) {
     const instigators = new Set(c.cast.filter((r) => r.kind === 'npc' && r.role === 'instigator').map((r) => str(r.id)));
     for (const p of losesPowers) causePowers.delete(p);
     const cause = new Set([...instigators, ...npcs.filter((n) => [...causePowers].some((p) => holdsMembership(n, p))).map((n) => str(n.id))]);
+    const gains = group === 'seat' ? c.stakes.filter((k) => k.stake === 'gains').map((k) => str(k.factionId)) : [];
+    const watched = group && WATCHED_CRISES.includes(group)
+      ? [...c.cast.filter((r) => r.kind === 'npc' && IN_THE_QUARREL.some((part) => part === r.role)).map((r) => str(r.id)), ...npcs.filter((n) => gains.some((p) => holdsMembership(n, p))).map((n) => str(n.id))] : [];
     push({
       kind: 'crisis', id: crisisCardId(c), tab: 'crisis', label: c.label, state: group || '', pools: group ? [`crisis.${group}`] : [],
       weight: 'weighty', silent: group ? null : 'no-pool', tiers: [/** @type {Record<string, unknown>[]} */ (cast), npcs],
-      fill: { crisisNoun: voiceCrisisNounOf(c.type) || '' }, exclude: cause,
+      fill: { crisisNoun: voiceCrisisNounOf(c.type) || '' }, exclude: new Set([...cause, ...ofRaised, ...watched, ...(c.type === 'wartime' ? underArms : [])]),
     });
+    for (const id of [...cause, ...watched]) inTheQuarrel.add(id);
   }
 
   // ── THE INSTITUTIONS ──
@@ -291,8 +323,9 @@ export function cardsOf(settlement, options = {}) {
     const lack = supplyOfHouse(s, inst.name);
     const good = lack?.nouns[0];
     if (lack?.mark) return { family, silent: null, pools: ['institution.any-short'], state: 'short', fill: good && good.split(/\s+/).length <= 2 ? { good } : {}, marked: true };
-    if (crises.length) return { family, silent: null, pools: [`institution.${family}-ordinary`, 'institution.any-crisisunmarked'], state: 'crisisunmarked', fill: { crisisNoun }, marked: false };
-    return { family, silent: null, pools: [`institution.${family}-ordinary`], state: 'ordinary', fill: {}, marked: false };
+    const lines = linesFamilyOf(family, inst.name);
+    if (crises.length) return { family, silent: null, pools: [`institution.${lines}-ordinary`, 'institution.any-crisisunmarked'], state: 'crisisunmarked', fill: { crisisNoun }, marked: false };
+    return { family, silent: null, pools: [`institution.${lines}-ordinary`], state: 'ordinary', fill: {}, marked: false };
   };
   for (const inst of institutions) {
     const name = str(inst.name);
@@ -322,8 +355,6 @@ export function cardsOf(settlement, options = {}) {
     const ownMembers = membersByRank(npcs, name);
     const members = isSeat ? [...new Map([...ownMembers, ...[...seatNames].filter((p) => p !== name).flatMap((p) => membersByRank(npcs, p))]
       .map((n) => [str(n.id), n])).values()] : ownMembers;
-    const memberIds = new Set(members.map((n) => str(n.id)));
-    const others = npcs.filter((n) => !memberIds.has(str(n.id)));
     const criminal = isCriminalPower(r.faction) || isVeiledPower(r.faction);
     // R123: a power a crisis raised of its own is silent, renamed by its maker or not: every line of these pools is of a body
     // that works and pays as the rest do and wants more say, which those who hold the food or the debt are not
@@ -338,12 +369,10 @@ export function cardsOf(settlement, options = {}) {
       state = ['corrupted', 'capture'].includes(capture) ? 'seat-captured' : doubted ? 'seat-doubted'
         : band === 'Contested' ? 'seat-contested' : 'seat-secure';
     } else if (r.powerRole === 'contender') state = 'lesser-contender';
-    // whose mouth a power's lines want first (A-keys §2 and the lines' speaker rules): the aggrieved for a doubted or
-    // captured seat; the rest of the town first for a contested one, and for a SECURE one (V-4 (B), ruled 17:59 UTC: seven
-    // of the secure seat's eight lines are the governed's, so members first would print the members' one line on nearly
-    // every member-voiced card); its own members otherwise
-    const tiers = ['seat-doubted', 'seat-captured'].includes(state) ? [others]
-      : ['seat-contested', 'seat-secure'].includes(state) ? [others, members] : [members, others];
+    // A POWER'S CARD QUOTES ITS OWN PEOPLE AND NOBODY ELSE (the chair's word on round 1, class 5, which replaced V-4 (B)'s order of the
+    // governed first): nothing on the card says that a speaker is of another power, so a stranger's complaint read as the ruler's
+    // own. On a seat card its own are the seat's (either row). The outsiders' lines stay in their pools, unsaid here
+    const tiers = [members];
     // THE CHAIR'S READING V-1 (a): the power a crisis says GAINS by it (the occupier) is the doubt's cause, not a party
     // aggrieved by it: its members never voice a doubted or captured seat
     const exclude = ['seat-doubted', 'seat-captured'].includes(state)
@@ -381,7 +410,7 @@ export function cardsOf(settlement, options = {}) {
     const powerFace = !house && Array.isArray(npc.memberships) && npc.memberships.length > 0;
     const workPools = cond && !cond.silent ? cond.pools : powerFace ? ['person.powerface'] : [];
     // RUMORS 1 (N-108 point 2 (f)): THE WHISPER, one of the town's rumors in this person's mouth, the last ground (on one line, so no cited line moves)
-    const whisper = options.shared ? null : whisperGroundOf(s, npc); const grounds = [...personGroundsOf(s, npc, groundsPage, { pools: workPools, fill: /** @type {Record<string, string>} */ (cond ? cond.fill : {}) }), ...(whisper ? [/** @type {any} */ (whisper)] : [])];
+    const whisper = options.shared ? null : whisperGroundOf(s, npc); const grounds = [...personGroundsOf(s, npc, groundsPage, { pools: workPools, fill: /** @type {Record<string, string>} */ (cond ? cond.fill : {}) }), ...(whisper ? [/** @type {any} */ (whisper)] : [])].filter((g) => g.ground !== 'stress' || !inTheQuarrel.has(id));
     const pools = [...new Set(grounds.map((g) => g.pool))];
     // V-7 (10): a house the ruin filter takes out lends its people no card of their own by it
     const ruined = !!house && !inst;

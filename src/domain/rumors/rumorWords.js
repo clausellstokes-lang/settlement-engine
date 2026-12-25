@@ -22,13 +22,13 @@
  * Pure: no randomness, no clock, no write. Read by the Rumors tab on the maker's own page alone.
  * @enforced-by tests/domain/rumors/rumorWords.test.js
  */
-import { RUMOR_LINES } from '../../data/rumors/rumorLines.js'; import { RUMOR_LINE_DECLARATIONS } from '../../data/rumors/rumorLineDeclarations.js'; import { factsOf } from '../facts/factsOf.js'; import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
-import { asThePoolsSpell } from '../display/poolSpelling.js'; import { townRumorsOf, rumorFactsOf, rumorAdmitted, rumorMattersOf, falseNoteOf, deadWrongDrawOf, rumorDrawOf, OPEN_MATTERS, POWER_MATTERS, FALSE_MATTERS, RUMOR_KINDS } from './townRumors.js';
+import { RUMOR_LINES } from '../../data/rumors/rumorLines.js'; import { RUMOR_LINE_DECLARATIONS, TELLER_HOUSES } from '../../data/rumors/rumorLineDeclarations.js'; import { factsOf } from '../facts/factsOf.js'; import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
+import { asThePoolsSpell } from '../display/poolSpelling.js'; import { townRumorsOf, rumorFactsOf, rumorAdmitted, rumorMattersOf, falseNoteOf, deadWrongDrawOf, rumorDrawOf, gainersOf, OPEN_MATTERS, POWER_MATTERS, FALSE_MATTERS, RUMOR_KINDS } from './townRumors.js';
 import { sameJson } from '../../kernel/sameJson.js';
 import { spokenNameOf } from '../voices/personGrounds.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
-import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
+import { houseNamedPlainly } from '../display/houseNamedPlainly.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 /** @param {unknown} v @returns {string} */
@@ -79,6 +79,16 @@ const tellableIn = (s) => {
   return ({ id }) => !Object.hasOwn(RUMOR_LINE_DECLARATIONS, id)
     || declarationAdmits(declarationOf(RUMOR_LINE_DECLARATIONS[id]), /** @type {never} */ (facts ??= factsOf(/** @type {never} */ (s)))).admitted;
 };
+/** The tellings of a trouble that say one power alone does well out of it. */
+const ONE_GAINER = Object.freeze(['RUM.tell.trouble.2', 'RUM.tell.trouble.4']);
+/**
+ * Whether what a telling says of a rumour can stand beside the rest of the record: "everyone is worse off except" is said of a trouble that
+ * exactly one power gains by, whatever the rumour's kind, so that the words stay blind to it.
+ * @param {Record<string, unknown>} s @param {{ trouble?: unknown }} r @returns {(line: { id: string }) => boolean}
+ */
+const fitsTheStakes = (s, r) => ({ id }) => !ONE_GAINER.includes(id) || gainersOf(s, str(r.trouble)).size === 1;
+/** Whether a teller is met at the house where the rumour is heard. @param {string} place the house's own name, '' for nowhere @returns {(line: { id: string }) => boolean} */
+const metAt = (place) => ({ id }) => !place || !Object.hasOwn(TELLER_HOUSES, id) || TELLER_HOUSES[id].test(place);
 /** @param {string} pool @returns {string} the one line of a label pool */
 const label = (pool) => str(RUMOR_LINES[pool]?.[0]?.text);
 /**
@@ -202,14 +212,14 @@ export function townRumorWordsOf(settlement) {
  */
 function tell(s, r, said) {
   const facts = rumorFactsOf(s);
-  const pick = pickerOf(s, r.id), tellable = tellableIn(s);
+  const tellable = tellableIn(s), fits = fitsTheStakes(s, r);
   let toldLine = '';
   /** a line of the pool, from its keyed place on, whose words the town has not yet said @returns {string} */
   const fresh = (/** @type {string} */ pool, /** @type {string} */ what, /** @type {Record<string, string>} */ values, /** @type {number} */ from = -1) => {
     const lines = RUMOR_LINES[pool] || [];
     const at = from >= 0 ? from : Math.floor(rumorDrawOf(facts, `rumors.${what}::${r.id}`) * lines.length);
     for (let k = 0; k < lines.length; k += 1) {
-      const line = lines[(at + k) % lines.length], text = tellable(line) ? put(line.text, values) : '';
+      const line = lines[(at + k) % lines.length], text = tellable(line) && fits(line) ? put(line.text, values) : '';
       if (text && !said.has(text)) { said.add(text); if (what === 'line') toldLine = line.id; return text; }
     }
     return '';
@@ -223,13 +233,12 @@ function tell(s, r, said) {
   if (!telling) return null;
   // WHERE IT IS HEARD
   const place = r.place && str(r.place.name) ? r.place : null;
-  const tellers = place ? `teller.${str(place.family)}` : 'teller.none';
-  const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? houseWhere(str(place.name), s) : '', teller: pick(tellers, 'teller') });
+  const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? houseWhere(str(place.name), s) : '', teller: tellerAt(s, r.id, place ? str(place.name) : '', place ? str(place.family) : '') });
   // THE MAKER'S FOLD
   const { kind, so } = soOf(s, r, fill, toldLine);
   const card = /** @type {{ kind: string, id: string }} */ (r.card);
   const cardName = card.kind === 'person' ? person(card.id) : card.kind === 'power' ? str(card.id)
-    : card.kind === 'house' ? institutionDisplayNameShownIn(houseOf(card.id) || str(card.id), s) : capital(good);
+    : card.kind === 'house' ? houseNamedPlainly(str(rec(houseOf(card.id))?.name) || str(card.id), s) : capital(good);
   return { id: str(r.id), telling, heard, kind, so, card: { tab: label(`card.${card.kind}`), name: str(cardName) } };
 }
 
@@ -250,16 +259,25 @@ function soOf(s, r, fill, line = '') {
 
 /**
  * A line of a label pool by the rumour's own keyed draw (`rumors.<what>::<id>`). @param {Record<string, unknown>} s @param {string} id
- * @returns {(pool: string, what: string) => string}
+ * @returns {(pool: string, what: string, fits?: (line: { id: string }) => boolean) => string} '' where the pool holds none that may be said
  */
 function pickerOf(s, id) {
   const facts = rumorFactsOf(s), tellable = tellableIn(s);
-  return (pool, what) => {
+  return (pool, what, fits = () => true) => {
     const lines = RUMOR_LINES[pool] || [];
     if (!lines.length) return '';
     const at = Math.floor(rumorDrawOf(facts, `rumors.${what}::${id}`) * lines.length);
-    return (lines.map((_, k) => lines[(at + k) % lines.length]).find(tellable) || lines[at]).text;
+    return lines.map((_, k) => lines[(at + k) % lines.length]).find((l) => tellable(l) && fits(l))?.text || '';
   };
+}
+
+/**
+ * WHO TELLS IT: one of those met at this house, by the rumour's own draw; where the house has none of its family's tellers, anybody.
+ * @param {Record<string, unknown>} s @param {string} id @param {string} place the house's name, '' for nowhere @param {string} family @returns {string}
+ */
+function tellerAt(s, id, place, family) {
+  const pick = pickerOf(s, id);
+  return riteLineShown((place && pick(`teller.${family}`, 'teller', metAt(place))) || pick('teller.none', 'teller'), s);
 }
 
 /**
@@ -300,10 +318,8 @@ function fillOf(s, r) {
 function heardAt(s, id, name) {
   const pick = pickerOf(s, id);
   const house = name ? liveInstitutions(s).find((/** @type {unknown} */ i) => str(rec(i)?.name) === name) : null;
-  if (!house) return put(pick('heard.none', 'heard'), { teller: pick('teller.none', 'teller') });
-  const family = houseFamilyOf(house) || '';
-  const tellers = RUMOR_LINES[`teller.${family}`] ? `teller.${family}` : 'teller.none';
-  return put(pick('heard', 'heard'), { place: houseWhere(name, s), teller: pick(tellers, 'teller') });
+  if (!house) return put(pick('heard.none', 'heard'), { teller: tellerAt(s, id, '', '') });
+  return put(pick('heard', 'heard'), { place: houseWhere(name, s), teller: tellerAt(s, id, name, houseFamilyOf(house) || '') });
 }
 
 /**
@@ -369,7 +385,7 @@ function layRumourEdits(s, made) {
   return out;
 }
 import { rumourEditsOf, rumourTruthOf, toldIdsOf, matterOfPool, OWN_RUMOUR_PREFIX, PERSON_SLOTS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from './rumourEdits.js'; // RUMOURS EDIT 1: at the end, so no cited line moves
-import { houseFamilyOf } from '../voices/houseFamily.js';
+import { houseFamilyOf } from '../voices/houseFamily.js'; import { smallTaleHeld } from './heldByTheCard.js'; import { riteLineShown } from '../display/riteOfTheDead.js';
 
 /**
  * THE PLACES OF A RUMOUR THAT NAME A PERSON (RUMOURS EDIT 2): the slots its pool's lines hold; beside the maker's own words
@@ -513,7 +529,10 @@ export function readyRumoursOf(s, id = '') {
   const ownPool = own ? RUMOR_LINES[rumorFrameOf(s, own)?.pool || ''] || [] : [];
   const ownTruth = (/** @type {number} */ line) => (own ? truthOf(own, fillOf(s, own).fill, ownPool[line]?.id) : '');
   /** @type {Array<{ words: string, truth: string, line?: number }>} */
-  const out = readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text))).map((l) => ({ words: l.text, truth: ownTruth(l.line), line: l.line }));
+  const every = readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text))).map((l) => ({ words: l.text, truth: ownTruth(l.line), line: l.line }));
+  const fitsOwn = own ? fitsTheStakes(s, own) : () => true;
+  /** @type {Array<{ words: string, truth: string, line?: number }>} */
+  const out = every.filter(({ line }) => { const told = line === undefined ? undefined : ownPool[line]; return !told || fitsOwn(told); });
   // a matter some rumour of the set tells: every fact of it stands in that rumour
   const tells = (/** @type {Record<string, any>} */ held) => set.some((r) => Object.entries(held).every(([k, v]) => sameJson(/** @type {Record<string, any>} */ (r)[k], v)));
   /** @param {Array<Record<string, any>>} bodies in the order they are to stand @returns {void} */
@@ -524,8 +543,9 @@ export function readyRumoursOf(s, id = '') {
       const frame = rumorAdmitted(r, facts) ? rumorFrameOf(s, r) : null;
       if (!frame) return null;
       const { fill, told: speaks } = fillOf(s, r);
-      const lines = RUMOR_LINES[frame.pool].map((l) => put(l.text, speaks));
-      return lines.some((l) => said.has(lineLettersOf(l))) ? null : { lines, truths: RUMOR_LINES[frame.pool].map((l) => truthOf(r, fill, l.id)) };
+      const fits = fitsTheStakes(s, r);
+      const lines = RUMOR_LINES[frame.pool].map((l) => (fits(l) ? put(l.text, speaks) : ''));
+      return lines.some((l) => l && said.has(lineLettersOf(l))) ? null : { lines, truths: RUMOR_LINES[frame.pool].map((l) => truthOf(r, fill, l.id)) };
     }).filter((x) => x !== null);
     let left = READY_OF_A_SOURCE;
     const longest = Math.max(0, ...told.map((x) => x.lines.length));
@@ -546,6 +566,10 @@ export function readyRumoursOf(s, id = '') {
     block([...free.flatMap((m, i) => asKind(i % 2 && m.half ? 'half' : 'true')(m)), ...free.flatMap((m, i) => (i % 2 && m.half ? asKind('true') : asKind('half'))(m))]);
   }
   const accused = new Set(set.map((r) => r.target));
-  block(deadWrongDrawOf(s).filter((who) => !accused.has(who)).map((target, i) => ({ kind: 'false', source: 'false', matter: SMALL_MATTERS[i % SMALL_MATTERS.length], target, so: falseNoteOf(s, target), card: { kind: 'person', id: target } })));
+  // each of the first of its turn's matters that the card of the one named does not bear out
+  block(deadWrongDrawOf(s).filter((who) => !accused.has(who)).flatMap((target, i) => {
+    const matter = SMALL_MATTERS.map((_, k) => SMALL_MATTERS[(i + k) % SMALL_MATTERS.length]).find((m) => !smallTaleHeld(s, facts.people.get(target), m));
+    return matter ? [{ kind: 'false', source: 'false', matter, target, so: falseNoteOf(s, target), card: { kind: 'person', id: target } }] : [];
+  }));
   return out;
 }

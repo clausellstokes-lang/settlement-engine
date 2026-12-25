@@ -350,7 +350,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'conflict', key: `conflict:${i}`, tab: 'power', id: null,
       names: [...asList(conflict.parties), ...(pointLineOf(view, conflict, { reader: !dmFieldsSearchable })?.sides.map((side) => side.name) ?? [])], // and by who stands for each power, as its entry prints them for this reader
-      text: [toldOf(conflict, 'issue'), toldOf(conflict, 'stakes'), conflict.issue ? '' : conflict.desc],
+      text: [riteLineShown(toldOf(conflict, 'issue'), source), riteLineShown(toldOf(conflict, 'stakes'), source), conflict.issue ? '' : conflict.desc],
       prominence: rankOf(INTENSITY_RANK, conflict.intensity),
       raw: conflict, meta: {},
     });
@@ -699,3 +699,4 @@ function toldTrait(npc, value) {
   return value === asRecord(npc.secret)?.what ? toldOf(npc.secret, 'what') : value;
 }
 import { serviceLinePrinted } from '../display/serviceLinePrinted.js'; // a service is found by the words its line prints
+import { riteLineShown } from '../display/riteOfTheDead.js'; // a quarrel over a grave, where the dead are burned; at the end of the file, so no cited line moves

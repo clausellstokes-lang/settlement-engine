@@ -376,7 +376,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           {/* worst first by the word this page prints, then A to Z by the first party */}
           {conflictsWorstFirst(r.conflicts||[]).map((c,i)=>(
             <Entry key={`c${i}`} name={conflictHead(c)} word={conflictWordOf(c)}>
-              {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{writtenFor(c, 'issue') ?? thorpePrinted(c.issue)}</FieldWords></p>:null}<PointPeopleLine settlement={r} conflict={c} reader={publicDossier||playerView} />
+              {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{writtenFor(c, 'issue') ?? thorpePrinted(riteLineShown(c.issue, r))}</FieldWords></p>:null}<PointPeopleLine settlement={r} conflict={c} reader={publicDossier||playerView} />
             </Entry>
           ))}
         </SectionFold>
@@ -464,6 +464,7 @@ import { READERS_CRISIS_PLACE } from '../../../domain/dossier/searchPlaces.js'; 
 import PointPeopleLine from './PointPeopleLine.jsx'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field
 import { sideShown } from '../../../domain/display/sideShown.js'; // each side's first letter raised; at the end of the file, so no cited line moves
+import { riteLineShown } from '../../../domain/display/riteOfTheDead.js'; // a quarrel over a grave, where the dead are burned; at the end of the file, so no cited line moves
 
 /** The arrival scene as printed. Where it opens on a one-letter word ("A child runs past you") the space after the big first letter stands in an
  *  element of no width: a browser drops a plain one after a floated letter, and gave "Achild" to whoever copied the scene or had it read aloud.

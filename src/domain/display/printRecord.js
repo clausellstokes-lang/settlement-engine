@@ -16,7 +16,7 @@
  *
  * @enforced-by tests/domain/display/printRecord.test.js
  */
-import { withHistoryShown } from './historyShown.js'; import { withPeopleShown } from '../people/linesThatFit.js';
+import { madeFrom } from './storedRecord.js'; import { isChosen } from '../people/chosenLines.js'; import { withHistoryShown } from './historyShown.js'; import { withPeopleShown } from '../people/linesThatFit.js';
 import { descOfOrdinaryTimes, institutionDescShown } from './institutionDescShown.js';
 import { storedHookGate } from '../dossier/storedHookShown.js';
 import { plotHookText } from '../../lib/proseSeams.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
@@ -47,9 +47,9 @@ export function printRecordOf(settlement, options = {}) {
   /** @typedef {Record<string, unknown> & { desc?: unknown, plotHooks?: unknown, type?: unknown }} Row */
   const s = /** @type {{ institutions?: unknown, npcs?: unknown, history?: { historicalEvents?: unknown } | null } & Record<string, unknown>} */ (/** @type {unknown} */ (settlement));
   const gate = storedHookGate(/** @type {Parameters<typeof storedHookGate>[0]} */ (/** @type {unknown} */ (s)));
-  const hooksOf = (/** @type {unknown} */ hooks, /** @type {{ kind: 'npc' } | { kind: 'event', type: unknown }} */ where) => {
+  const hooksOf = (/** @type {unknown} */ hooks, /** @type {{ kind: 'npc' } | { kind: 'event', type: unknown }} */ where, /** @type {(i: number) => boolean} */ stands = () => false) => {
     if (!Array.isArray(hooks) || audience === 'reader') return hooks; // a reader's hooks print as stored
-    const out = hooks.map((h) => (typeof h === 'string' ? rehook(h, gate(plotHookText(h), where)) : h)).filter((h) => h !== null);
+    const out = hooks.map((h, i) => (typeof h === 'string' && !stands(i) ? rehook(h, gate(plotHookText(h), where)) : h)).filter((h) => h !== null);
     return out.length === hooks.length && out.every((h, i) => h === hooks[i]) ? hooks : out;
   };
   const institutions = Array.isArray(s.institutions)
@@ -62,7 +62,7 @@ export function printRecordOf(settlement, options = {}) {
       return own && shown !== own ? { ...inst, desc: shown } : inst;
     })
     : s.institutions;
-  const npcs = Array.isArray(s.npcs) ? s.npcs.map((/** @type {Row} */ n) => { const h = hooksOf(n?.plotHooks, { kind: 'npc' }); return h === n?.plotHooks ? n : { ...n, plotHooks: h }; }) : s.npcs;
+  const npcs = Array.isArray(s.npcs) ? s.npcs.map((/** @type {Row} */ n) => { const h = hooksOf(n?.plotHooks, { kind: 'npc' }, (i) => isChosen(n, `plotHooks.${i}`)); return h === n?.plotHooks ? n : { ...n, plotHooks: h }; }) : s.npcs;
   const events = s.history?.historicalEvents;
   const historicalEvents = Array.isArray(events) ? events.map((/** @type {Row} */ e) => { const h = hooksOf(e?.plotHooks, { kind: 'event', type: e?.type }); return h === e?.plotHooks ? e : { ...e, plotHooks: h }; }) : events;
   // S-A-4: the defence profile's copies of the houses (`defenseProfile.institutions.<kind>[]`), which the Defense chapter
@@ -88,6 +88,6 @@ export function printRecordOf(settlement, options = {}) {
     ...(Array.isArray(events) ? { history: { ...s.history, historicalEvents } } : {}),
   };
   if (!byAudience) MEMO.set(/** @type {object} */ (settlement), (byAudience = new Map()));
-  byAudience.set(audience, out);
+  byAudience.set(audience, madeFrom(out, settlement));
   return /** @type {T} */ (out);
 }

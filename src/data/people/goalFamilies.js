@@ -1080,7 +1080,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
     commission: Object.freeze({
       short: cell([
         { line: "Carry a message for a dragon to the person it named, and come back alive.", needs: ['magic'] },
-        { line: 'Collect the tribute a distant dragon demands before it comes for it itself.', needs: ['magic'] },
+        { line: 'Collect the tribute a distant dragon demands before the dragon comes to fetch it.', needs: ['magic'] },
         { line: 'Find the thing a dragon once sent them to look for, and tell no one why.', needs: ['magic'] },
         { line: 'Deliver a sealed gift from a great power to the one it was meant for, unopened.', needs: ['magic'] },
         { line: "Learn where a dragon's old enemy is hiding, as the dragon told them to.", needs: ['magic'] },

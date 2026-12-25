@@ -368,10 +368,10 @@ function overviewSlice(active, ai, useAi) {
   }));
   const conflicts = (s?.conflicts || []).map(c => ({
     parties: c?.parties || [],
-    issue: c?.issue,
-    stakes: c?.stakes,
+    issue: riteLineShown(c?.issue, s),
+    stakes: riteLineShown(c?.stakes, s),
     intensity: normSeverity(c?.intensity),
-    description: c?.description,
+    description: riteLineShown(c?.description, s),
     hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c)), // who stands for each power, read as it is printed; nothing of it is stored
   }));
   const ec = s?.economicState || {};
@@ -538,10 +538,10 @@ function powerSlice(active) {
 
   const conflicts = (s?.conflicts || []).map(c => ({
     parties: c?.parties || [],
-    issue: c?.issue,
-    stakes: c?.stakes,
+    issue: riteLineShown(c?.issue, s),
+    stakes: riteLineShown(c?.stakes, s),
     intensity: normSeverity(c?.intensity),
-    description: c?.description,
+    description: riteLineShown(c?.description, s),
     hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c)), // who stands for each power, read as it is printed; nothing of it is stored
   }));
 
@@ -1064,3 +1064,4 @@ import { pricedText } from '../../domain/display/priceLines.js'; // at the end, 
 import { dealingShown } from '../../domain/display/dealingShown.js';
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { pointLineOf, pointLineWords } from '../../domain/display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
+import { riteLineShown } from '../../domain/display/riteOfTheDead.js'; // a quarrel over a grave, where the dead are burned; at the end of the file, so no cited line moves
