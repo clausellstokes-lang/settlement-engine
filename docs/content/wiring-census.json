@@ -2,7 +2,7 @@
   "schema": "wiring-census/1",
   "stamp": {
     "files": {
-      "src/domain/display/stateProse/generalStateProse.js": "f088fd69e4bae48df333a07f53296152d028c156089125f0e29d85f6fbf813ba",
+      "src/domain/display/stateProse/generalStateProse.js": "58376b783f3a3bf55e6a74089ab683d518b6643fee051a70b129d523d8817536",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
       "src/domain/display/stateProse/economyStateProse.js": "282e845f3dddb0ebd2f9668bcf43facded9f837dce9d7870acd3498655f44901",
       "src/domain/display/stateProse/defenseStateProse.js": "06b4a479508d2870f12b288803883008ae1ddaadebc059eb6e6070f7a2c80e2a",
@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1906
+    "producerIndexFiles": 1907
   },
   "totals": {
     "pools": 861,
@@ -9700,7 +9700,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 4,
-      "grammars": 2,
+      "grammars": 1,
       "predicate": [],
       "branchReads": [
         "magicDependency"
@@ -69071,7 +69071,7 @@
       "subject": "magicDependency true",
       "fields": [],
       "readingFunction": "magicDependencyPoolKey",
-      "count": "4 variant(s) · 2 grammar(s) · slots {settlement}"
+      "count": "4 variant(s) · 1 grammar(s) · slots {settlement}"
     },
     {
       "tier": "COVERED",
