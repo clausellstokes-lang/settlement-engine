@@ -61,12 +61,13 @@ The head for the chair's own lane on the dossier: ef331cd511 (hook green; every 
 
 - tests/property/espionageRiderDormancyFence.test.js: green after economics-true, its number unmoved.
 - tests/ui/whatChangesFollows.test.js (66 settlements): green after what-changes' second part, after economics-true, and after import-cures, trait-choices and
-  wide-dossier together, all six sizes; the fence with it.
+  wide-dossier together, and again after conflict-people, all six sizes; the fence with it each time.
 
 - Browser, after chair-late's 6a9f7607f5: paper-ends-with-its-text whole (every public address, every page of a saved, made and shared settlement, at both sizes),
   dossier-box-outline and the pages of dossier-uses-the-screen are green. Three cases of dossier-editing-pages asked that a short page's paper end with its text;
   it is held longer now by the owner's newest order, so they leave held pages to paper-ends-with-its-text. The NPC cases of dossier-uses-the-screen wrote "#" in
-  what is a line of Flaw since trait-choices; they write in the secret's line. Both to be run again, and with them back-one-screen, whose two reds were a full machine's.
+  what is a line of Flaw since trait-choices; they write in the secret's line. Run again, with
+  back-one-screen, whose two reds were a full machine's: 16 of 16.
 
 ## The proof of the first half
 
