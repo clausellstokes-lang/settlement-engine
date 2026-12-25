@@ -38,10 +38,10 @@ export function crimeNamedAsItStands(text, r) {
 
 // ── 7: A HALL THAT SENDS OUT FIGHTERS ──
 /** The clauses that name a charter hall, said only where one stands: a hireling hall hires out torchbearers and porters. */
-const HALL_CLAUSES = Object.freeze([
+const HALL_CLAUSES = Object.freeze(/** @type {RegExp[]} */ ([
   / The adventurers' charter hall handles threats the watch cannot\./, / The adventurers' charter hall takes the jobs that need hunters\./,
   / The charter hall deals with threats from outside and leaves this alone\./,
-]);
+]));
 /** The guard's line where the hall was taken for the force that keeps order, whatever the purse made of it. */
 const HALL_KEEPS_ORDER = /^The adventurers' charter hall (?:sends people out against threats\. It deals with monsters and serious trouble, but seldom with ordinary crime\.|takes [^.]+\.)/;
 /** The writer's own line of a place with no force. */
@@ -50,7 +50,7 @@ const NOBODY_KEEPS_ORDER = 'There is no watch and nobody in charge of order; peo
 /** @template T @param {T} text @param {any} r @returns {T} */
 export function hallAsItStands(text, r) {
   if (typeof text !== 'string' || !/charter hall/.test(text) || standingDefenseForces(r).charter.present) return text;
-  const out = HALL_CLAUSES.reduce((said, re) => said.replace(re, ''), text).replace(HALL_KEEPS_ORDER, NOBODY_KEEPS_ORDER)
+  const out = HALL_CLAUSES.reduce((said, re) => said.replace(re, ''), String(text)).replace(HALL_KEEPS_ORDER, NOBODY_KEEPS_ORDER)
     .replace(/\bOffenders the adventurers' charter hall catches\b/, 'Offenders who are caught');
   return /** @type {T} */ (/** @type {unknown} */ (out));
 }
