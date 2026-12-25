@@ -1,11 +1,19 @@
 /**
  * data/powerSays/index.js: THE LINES THE POWERS SAY, one file a speaker (`domain/display/powerSays.js` chooses among them).
  * A speaker's file: `{ pairs: { <power spoken of>: { '<seat>.<weight>.<tie>': [line, ...] } }, rest: { '<cell>': [line, ...] } }`.
- * Reached by one dynamic import alone (`lib/powerSays.js`), and built into a chunk of its own.
+ * Read by `lib/powerSaysRead.js` alone, which nothing of the first paint reaches, and built into a chunk of its own.
+ * @enforced-by tests/domain/display/powerSaysLines.test.js
  */
-/** @type {Record<string, { default: import('../../domain/display/powerSays.js').SpeakerLines }>} */
-// @ts-expect-error the builder's own word, taken away with this reading once the ten files stand here
-const files = import.meta.glob(['./*.js', '!./index.js'], { eager: true });
+import artisans from './artisans.js';
+import crime from './crime.js';
+import elders from './elders.js';
+import general from './general.js';
+import mages from './mages.js';
+import merchants from './merchants.js';
+import military from './military.js';
+import nobility from './nobility.js';
+import officials from './officials.js';
+import religion from './religion.js';
 
 /** The speaker -> its lines. @type {import('../../domain/display/powerSays.js').PowerLines} */
-export const POWER_LINES = Object.freeze(Object.fromEntries(Object.entries(files).map(([path, file]) => [path.replace(/^\.\/|\.js$/g, ''), file.default])));
+export const POWER_LINES = Object.freeze({ artisans, crime, elders, general, mages, merchants, military, nobility, officials, religion });
