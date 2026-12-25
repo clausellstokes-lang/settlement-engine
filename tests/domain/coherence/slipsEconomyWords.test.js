@@ -283,8 +283,8 @@ describe('a class, and not one line', () => {
     for (const { said, of, still } of WANTING_LINES) {
       const ware = of[0] ?? 'salt';
       expect(pricedText(said, townOf({ prices: [{ ware, step: 'half_more' }] })), said).toBe(said);
-      expect(pricedText(said, townOf({ marks: [{ house: 'Blacksmith', state: 'short', wares: [ware] }] })), said).toBe(said);
-      expect(pricedText(said, townOf({ marks: [{ house: 'Blacksmith', state: 'bought', wares: [ware] }] })), said).toBe(still);
+      expect(pricedText(said, townOf({ houses: ['Blacksmith'], marks: [{ house: 'Blacksmith', state: 'short', wares: [ware] }] })), said).toBe(said);
+      expect(pricedText(said, townOf({ houses: ['Blacksmith'], marks: [{ house: 'Blacksmith', state: 'bought', wares: [ware] }] })), said).toBe(still);
       expect(pricedText(said, { economicState: {} }), said).toBe(said); // an older settlement stores no prices
     }
   });
@@ -303,15 +303,17 @@ describe('the daily food in the grain of the place', () => {
     expect([dailyFoodOf(RICE), dailyFoodOf(MAIZE), dailyFoodOf(eats({ need: 'substitute', substitute: 'fish', mix: { bread_grain: 1, rice: 0, maize: 0 } })), dailyFoodOf(eats({ need: 'farmed', mix: { bread_grain: 0.8, rice: 0.2, maize: 0 } })), dailyFoodOf({}), dailyFoodOf(null)])
       .toEqual(['rice', 'maize', 'food', null, null, null]);
   });
-  test.each([
-    ['If a family\'s short, I put in a bit more flour.', 'If a family\'s short, I put in a bit more.', 'If a family\'s short, I put in a bit more.', 'If a family\'s short, I put in a bit more.'],
-    ['The table is fish, with flour from the mill beside it.', 'The table is fish, with rice from the mill beside it.', 'The table is fish, with maize meal from the mill beside it.', 'The table is fish, with grain from the mill beside it.'],
-    ['How much? For one loaf?', 'How much? For one bowl of rice?', 'How much? For one maize cake?', 'How much? For one meal?'],
-    ['Every week people in Harrow pay more for their bread.', 'Every week people in Harrow pay more for their rice.', 'Every week people in Harrow pay more for their maize.', 'Every week people in Harrow pay more for their food.'],
-    ['The bakers have the first bread out as people wake.', 'The bakers have the first bread out as people wake.', 'The bakers have the first bread out as people wake.', 'The bakers have the first bread out as people wake.'],
-    ['Flour', 'Milled rice', 'Maize meal', 'Flour'],
-  ])('%s', (line, rice, maize, food) => {
-    expect([stapleSaid(line, 'rice'), stapleSaid(line, 'maize'), stapleSaid(line, 'food'), stapleSaid(line, null)]).toEqual([rice, maize, food, line]);
+  test('a line of a pool in the food of the place', () => {
+    const LINES = [
+      ['If a family\'s short, I put in a bit more flour.', 'If a family\'s short, I put in a bit more.', 'If a family\'s short, I put in a bit more.', 'If a family\'s short, I put in a bit more.'],
+      ['The table is fish, with flour from the mill beside it.', 'The table is fish, with rice from the mill beside it.', 'The table is fish, with maize meal from the mill beside it.', 'The table is fish, with grain from the mill beside it.'],
+      ['How much? For one loaf?', 'How much? For one bowl of rice?', 'How much? For one maize cake?', 'How much? For one meal?'],
+      ['Every week people in Harrow pay more for their bread.', 'Every week people in Harrow pay more for their rice.', 'Every week people in Harrow pay more for their maize.', 'Every week people in Harrow pay more for their food.'],
+      ['The bakers have the first bread out as people wake.', 'The bakers have the first bread out as people wake.', 'The bakers have the first bread out as people wake.', 'The bakers have the first bread out as people wake.'],
+      ['Flour', 'Milled rice', 'Maize meal', 'Flour'],
+    ];
+    const said = LINES.map(([line]) => [line, stapleSaid(line, 'rice'), stapleSaid(line, 'maize'), stapleSaid(line, 'food'), stapleSaid(line, null)]);
+    expect(said).toEqual(LINES.map(([line, rice, maize, food]) => [line, rice, maize, food, line]));
   });
   test('the page says it, the maker\'s own words stand, and the page let go says bread again', () => {
     const line = 'Nobody here talks about the price of bread.';

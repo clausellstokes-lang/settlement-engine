@@ -3,7 +3,7 @@
  *
  * What a crisis or a maker takes from a settlement is felt down the line: the good costs more, and who works it is marked short of it. A sentence that
  * says "the rafts are a month late" beside the usual price is the one line that felt it alone. Each sentence here names the goods it speaks of; it
- * stands where one of them is dear (`facts/prices.js`) or an institution is marked short of one (`economicState.supplyMarks`), and where neither is
+ * stands where one of them is dear (`facts/prices.js`) or an institution is marked short of one (`facts/accountMarks.js`), and where neither is
  * so the same trouble is told while the good still comes. Where a settlement stores no prices every sentence stands as it is.
  *
  * `priceLines.js :: pricedText` asks here last, so the forge's stored sentences and those a saved settlement holds are said on one rule.
@@ -11,7 +11,9 @@
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/coherence/slipsEconomyWords.test.js
  */
+import { goodsMarked } from '../facts/accountMarks.js';
 import { pricesOf } from '../facts/prices.js';
+import { wareNameOf } from './wareNames.js';
 
 const IRON = Object.freeze(['bar_iron', 'iron_ore']), TIMBER = Object.freeze(['timber', 'sawn_timber']), GRAIN = Object.freeze(['grain', 'flour', 'bread']);
 
@@ -41,7 +43,7 @@ export const WANTING_LINES = Object.freeze([
   { said: "Ships sit across the harbour mouth, an enemy's or pirates', and nothing enters or leaves.", of: GRAIN, still: "Ships lie off the harbour mouth, an enemy's or pirates', and have stopped nobody yet." },
   { said: 'After a poor harvest somewhere else, less grain comes in every week.', of: GRAIN, still: 'There was a poor harvest somewhere else, and those who bring the grain in are waiting to see what comes of it.' },
   // the shortage a tension tells of: any good
-  { said: 'A store of the scarce goods is being kept off the market on purpose', of: [], still: 'A store of goods is being kept off the market until the price goes up' },
+  { said: 'A store of the scarce goods is being kept off the market on purpose', of: [], still: 'A store of goods is being kept off the market on purpose' },
   { said: 'Someone destroyed the other supply route to make the goods scarce', of: [], still: 'Someone means to destroy the other supply route, so that goods grow scarce' },
 ].map((row) => Object.freeze(row)));
 
@@ -62,8 +64,8 @@ export function goodIsWanting(wares, record) {
   const prices = pricesOf(record);
   if (!prices) return undefined;
   if (wares.length === 0 ? prices.dearAny : wares.some((ware) => prices.dear.includes(ware))) return true;
-  const marks = /** @type {{ economicState?: { supplyMarks?: unknown } | null } | null | undefined} */ (record)?.economicState?.supplyMarks;
-  return (Array.isArray(marks) ? marks : []).some((mark) => (mark?.state === 'short' || mark?.state === 'stopped') && Array.isArray(mark.wares) && (wares.length === 0 || mark.wares.some((/** @type {string} */ ware) => wares.includes(ware))));
+  const lacked = goodsMarked(record, ['short', 'stopped']) || [];
+  return wares.length === 0 ? lacked.length > 0 : wares.some((ware) => lacked.includes(String(wareNameOf(ware))));
 }
 
 /** A text whose sentences on the want of a good stand only where the settlement feels it. @param {string} text @param {unknown} record @returns {string} */
