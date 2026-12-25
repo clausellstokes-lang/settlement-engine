@@ -57,6 +57,17 @@ export function castersHere(record) {
 }
 
 /**
+ * WHETHER SOMEBODY WHO IS NO HEALER WORKS MAGIC HERE; undefined on a record that has no people yet and no such house (a birth in
+ * progress), where nobody can say.
+ * @param {unknown} record @returns {boolean | undefined}
+ */
+export function casterHere(record) {
+  if (castersHere(record) > 0) return true;
+  const people = /** @type {{ npcs?: unknown } | null | undefined} */ (record)?.npcs;
+  return Array.isArray(people) || !magicWorksAt({ settlement: record }) ? false : undefined;
+}
+
+/**
  * Those who can ward a place, detect magic or answer a spell, by name: a golem's workshop or a circle that carries people is named
  * only where nobody else works magic here.
  * @param {unknown} record @returns {string[]}

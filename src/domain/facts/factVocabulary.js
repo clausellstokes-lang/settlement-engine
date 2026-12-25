@@ -289,7 +289,7 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {Readonly<Record<string, boolean>>} [office] DAILY-3 B3 L8: `officeForms.js :: officesOf`, office key -> holds
  * @property {'hunted'|'preached'|null} [heresy] FAITH-CURE AR-10: `heresyStance.js :: heresyStanceOf`
  * @property {ReturnType<typeof import('./prices.js').pricesOf>} [prices] what costs more or less than usual (`prices.js`)
- * @property {boolean} [caster] `magicAtHand.js :: castersHere` @property {string} [magicAtHand] `magicAtHand.js :: magicAtHandOf`
+ * @property {boolean} [caster] `magicAtHand.js :: casterHere` @property {string} [magicAtHand] `magicAtHand.js :: magicAtHandOf`
  * @property {boolean} [magicPractitioner] FAITH-CURE AR-15b: `magicReliance.js :: magicPractitioners`
  */
 /**
@@ -353,7 +353,8 @@ export const FACT_DIMENSIONS = Object.freeze({
   'magic practitioner': dim({ shape: 'presence', home: 'magicPractitioner', reader: (f) => bool(f.magicPractitioner) }),
   // new vocabulary, vetoable by the owner. `caster`: somebody who is no healer works magic here (a wizard, a guild, a scribe of spells).
   // Magic that is possible in the world (`magic`) puts no spell on a weapon and compels no truth in a place where nobody casts one.
-  caster: dim({ shape: 'presence', home: 'caster', reader: (/** @type {FactsLike} */ f) => bool(f.caster) }),
+  // A house's line is drawn before its settlement is whole: there nobody can say yet, the line stands, and the last re-read answers it.
+  caster: dim({ shape: 'presence', home: 'caster', oldLineStands: true, reader: (/** @type {FactsLike} */ f) => bool(f.caster) }),
   // COHERENCE-AGREE-4 (2026-11-12, the chair's ruling on STOP 3): a court sits, and somewhere holds the guilty —
   // two facts, each the defence home's own atom (`defence.js :: court`, `prison`), so a line naming one
   // and not the other declares both.
