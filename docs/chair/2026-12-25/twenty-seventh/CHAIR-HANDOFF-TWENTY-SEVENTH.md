@@ -1,0 +1,36 @@
+# The twenty-seventh chair: entries, newest last
+
+## AD-1 (05:15 UTC, 2026-12-25). The chair is taken; the owner's wishes of the night; twenty-six lanes; the join begins
+
+1. TAKEN at 01:53 UTC from the record and the private files. The six paused lanes were taken up again in the first half hour (the powers' cards, the imports
+   taken off, the style guide, Economics, the search in a settlement, "Tonight").
+
+2. THE OWNER'S WISHES since then, in short, each on a lane of the table in PICK-UP-HERE.md: every page but a settlement's on the wide paper, in one column whose
+   lines run the paper's whole length and grow with the screen; the paper ends with its text on every page; a row "Jump to" at the head of the pages with sections;
+   one corner button, "Back to top", seen when the pointer is near; one footer on every page, with one search for the whole site; the home page's lines "Scroll down
+   to ..."; no line and dots there; the picture at the top stays half as long; a settlement opens at the top of its Overview; "Builder mode"; a saved settlement on Create
+   has everything at once; one red "Discard" before an unsaved one is left, and Back goes one page at a time; conflicts have people on both sides; the three
+   switches of the Account on from the start; no import and export of data there; the logos of Google and Discord; pictures with a message to Support; the choice of
+   an AI model hidden until launch; the Compendium's Calamity page hidden; the export of a settlement hidden before launch; "In the world at large" gone from Magic;
+   several temperaments and flaws at once, none that contradict.
+
+3. HOW IT IS CHECKED. Each builder proves its lane, then a reader who did not write it goes through it line by line with the owner's words beside it, and a
+   doubter tries to knock down each fault found. Four lanes are through (wide-site, wide-forms, cards-true, saved-on-create: small cures each, sent back at 05:05);
+   ten more are being read.
+
+4. RULED BY THE CHAIR, to be struck by the owner at will:
+   - The long fade of 150 px at a page's sides belonged to the narrow page. Every page has the wide paper now; its sides fade as the Gallery's always did.
+   - On the pages that edit a text, an NPC or a rumour the empty column at the right goes; a line stops only where something stands beside it.
+   - The two registers of presumed things: a line that was banked and is only reworded is the same debt under its new words; a line that is new gets its condition or its
+     reason. The ceilings only fall.
+   - The sentences on the three switches, with database change 267: the new start holds for accounts opened from then on; an older account keeps what it was told.
+   - Pictures to Support: a private place, one format, four a message, daily limits held on the server; files that belong to no message go after a day.
+   - A conflict's two people are named by one function and stored nowhere; a peace between them can end the conflict; who is taken out passes it on.
+
+5. A SLIP TO KNOW OF. Two builders ran or searched over the whole of `tests/` for a few minutes each before they noticed, the nine closed files among them. Both stopped
+   it and said so; nothing in the nine was changed.
+
+6. WAITS ON THE OWNER: whether "Market research" is on from the start (built so; the chair advised against); the sign-in on their own computer, which the deploy needs;
+   one sentence on "Who we are"; Part 1 of the opening-day page.
+
+7. NEXT: PICK-UP-HERE.md, "In this order".
