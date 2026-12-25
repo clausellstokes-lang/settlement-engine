@@ -22,7 +22,7 @@ import { magicNoteStanding } from './magicProvisionShown.js';
 import { chainOutputsShown, houseMakesGoodNamed } from './tradeListDisplay.js';
 import { offerFamiliesOfLabel, townOffersOf } from './townOffers.js';
 
-/** @typedef {Record<string, unknown> & { status?: string, chainId?: string }} ChainRow */
+/** @typedef {Record<string, unknown> & { status?: string, chainId?: string, magicNote?: unknown }} ChainRow */
 /** @typedef {{ not?: RegExp, by?: Readonly<Record<string, RegExp>>, sellers?: boolean, cardless?: boolean }} Workers */
 
 /**

@@ -5,7 +5,7 @@ The work: the 74 pairs of docs/chair/2026-12-25/slips/economy.md. No pull reques
 The joined copy is merged in at 148fa09c, which holds import-cures (45e8538559), and twice more since: d62a5540 and 3d721b8a. The last run stands on that one.
 
 ## What stands
-The cures of all 74 numbers, each with its reason below. No draw was added, moved or taken away: the same seed gives the same people, institutions,
+An answer to each of the 74 numbers, below: cured, or left with its reason (13, 92, 140, 271, and a part of 60 and of 226). No draw was added, moved or taken away: the same seed gives the same people, institutions,
 goods, powers and prices. No record is written: a line stored in an older settlement is said in today's words at the print step
 (src/domain/display/linesResaid.js, read by townPrinted.js). What a maker wrote is never touched.
 
@@ -56,7 +56,7 @@ New files:
 - 213: cured. "Not much care" is not said where a house for the sick stands. outsiderImpressions.js.
 - 219, 244: cured. The rule of 49; coin is struck at the mint. supplyLack.js, chainWorkers.js.
 - 220: cured. Swords are hired from those who hire them out, not from the watch or the garrison; where the record files only the watch, the company that stands here is named. economicsCrisisMarks.js.
-- 226: cured for the two cards of the number: each says its state, without a ground nobody there works. A chain that a place has only through a neighbour's institution still says no state: it is not run here. chainStateShown.js, chainWorkers.js.
+- 226: cured for the two cards of the number: each says its state, without a ground nobody there works. A chain that a place has only through a neighbour's institution still says no state: it is not run here. The counts over the cards still leave out such a chain, and one that is "Magically sustained": each says so on its own card, and a count of its own would be a new part. chainStateShown.js, chainWorkers.js.
 - 241: cured. Where only the fulling mill is lacking, the line says that and no more. validationOnPage.js.
 - 243: cured. The smelter's lines name no mine that sends it ore. institutionDescVariants.js, institutionalCatalog.js.
 - 268: cured. No freshwater fish from the sea. chainWorkers.js.
@@ -120,7 +120,7 @@ Where it stands is in brackets.
 - A chain that a worked-out mine is filed under names who else does the work.
 
 ## What is next
-Nothing of the list is open. For the chair: the banked lists below, and the recorded settlements.
+Nothing of the list is open for this lane. For the chair: the banked lists below, and the recorded settlements.
 
 ## What is red, and why
 Measured by name, the start commit against this lane: every test file that reads a file touched here, 560 of them, and after that each file that was red here and
@@ -136,9 +136,12 @@ green there, run again on the lane.
   - tests/lint/proseCorpusBytes.test.js: economy.generated.js and general.generated.js grew by their marks.
   - tests/lint/proseComposed.walker.test.js: the four COMMERCE pools read one field more.
   - tests/lint/priceLines.walker.test.js: the new rows are the joined search's, none is this lane's.
-- Every other red of those files stands on the start commit with the same words, or comes with the joined copy (goodNamesPrinted, whatChangesPages).
+- Every other red of those files stands on the start commit too, or comes with the joined copy (goodNamesPrinted, whatChangesPages, the figures of writerReach).
 - Three byte ceilings of the built site are over on the start commit too: the generation worker, the engine and data-lazy.
 - tests/property/espionageRiderDormancyFence.test.js is green, and its number has not moved.
+  The other fence, tests/property/espionageDormancyFence.test.js, is red on the start commit already.
+- Edited here because they follow the words: four ledgers of docs/census/declarations, S7-TABLE.txt and venal-betrayal-rows.closed-list.txt of
+  docs/chair/2026-11-20, one row gone from the list in siegeLines.walker.test.js, and the counts of proseWiringCensus.walker.test.js, each with its reason.
 
 ## The recorded settlements
 Not recorded again. generator-golden-master.json, generator-golden-master-lit.json, dossier-prose-manifest-golden.json and the snapshot of goldenViewModel.test.js
