@@ -1,0 +1,105 @@
+Green or not yet written on the copy before the day (e604dbd5d4), red on the joined copy after the wording pass (bc09b96a62).
+59 unit cases in 43 files. Test names only; a sign outside plain ASCII is printed "?".
+
+tests/components/refusalNotice.test.jsx
+    a sample fork is a curated seed, not a free generation (ODQ ?934.24(b)) THE TIER GATE STILL APPLIES to a fork
+    the lane records a reason for every gate it closes TIER: a size above the ceiling is refused BEFORE the engine, naming the size and what is reached without an account
+    the lane records a reason for every gate it closes a fresh attempt clears the previous reason
+tests/components/tailCrisisK26.test.jsx
+    K26: a stake row names its power by the one leaf, on the tab, the PDF and the journal each census town: the re-formed label prints as the leaf says, never raw; a power already named prints its own name
+tests/copy/legalTextPin.test.jsx
+    the legal text is pinned to the character the Terms prints exactly its pin (legal-terms.txt)
+tests/copy/voiceMechanics.test.js
+    E2 voiceMechanics - src/data + src/domain string-literal ratchet (shrink-only) per-file debt exactly matches the baseline (grew ? rewrite; fell ? bank the win)
+tests/design/legalLinkInk.test.jsx
+    P1: links on the legal pages are the body ink, underlined Privacy: not one character of the legal text changes
+    P1: links on the legal pages are the body ink, underlined Terms: not one character of the legal text changes
+tests/docs/brandAndStyle.test.js
+    docs/BRAND_AND_STYLE.md says what the code holds quotes rules that stand in the files it names, with the numbers they hold
+tests/domain/bar4SafetyKinds.test.js
+    BAR4-SAFETY: the three kinds read one settled fact each F1 F2 F3: zero instances over the sample
+tests/domain/display/goodNamesPrinted.test.js
+    THE TABLE OF A GOOD'S PRINTED NAME: stored names as keys, British spelling as values, nothing else (e) the closed list: the leaf is imported by its print-site files alone
+tests/domain/display/offerStepsServed.test.js
+    the steps a reader is served an import from the Gallery keeps every step it was served; a file made for players is cut as their page is
+tests/domain/dossier/dossierSearchWords.test.js
+    SEARCH 1 (W1): the table is measured by the catalogue every own word of every group is a word the pages can print: the catalogue's, or one the data, the generators or the domain write
+tests/domain/tailCrisisBatch7.test.js
+    the revolt's own leadership is never untouched by the revolt each FALSE seed stores "it leads the revolt", keeping the waverer's split (red at 3f45e6fa9: "it could side with either camp") (rows 1-4)
+tests/domain/tailCrisisBatch8.test.js
+    a power the crisis has not touched prints no stake row r2s-under_siege-metropolis-0 (under_siege): Nobility prints no row (red at aa78d1ec9: "has no stake yet"); the record keeps its split
+tests/domain/townEdit/bookOfWorkings.test.js
+    the book of workings a conflict its maker changed stays while its crisis goes on, whatever power leaves with the institution
+tests/domain/townEdit/importCures.test.js
+    what follows on other pages the Compendium and the Guide say it
+tests/domain/townEdit/importTakenOff.test.js
+    down the whole line whatever is taken off, no line joins anywhere, and put back it gives the settlement as it was
+tests/domain/townEdit/powerCards.test.js
+    a crisis's sentence follows what stands the last armed people go and nobody is deployed; they come back and they are
+    a crisis's sentence follows what stands the last of the clergy go and it goes with them; they come back and it is there again
+tests/domain/townEdit/removeEntry.test.js
+    each kind, on every size a quarrel goes from both its homes and from the note of its two powers alone, which reads as it did before the quarrel
+    each kind, on every size a tie goes; neither line of the Overview repeats it, also where the other person's own tie back stands; no figure and no other tie moves
+tests/domain/townEdit/seatKept.test.js
+    the seat comes back the Occupiers come and gone, on their own and after two changes of ruler
+tests/generators/bar3PowersLines.test.js
+    BAR3-POWERS ? a power line claims no more than the record bears (P3) C51168 r2r-town-86: "and both are stronger for it. ?" refused; "Even so, the two are now at odds over" prints instead
+tests/generators/supplyAtSeam.test.js
+    the adapter at the seam look-city: the input asked of the birth at the seam is the stored record's own
+    the adapter at the seam r2s-succession_void-city-0: the input asked of the birth at the seam is the stored record's own
+tests/lint/exportTokenCoverage.test.js
+    export-token coverage census (Wave 0 - predicate liveness, never correctness) every predicate alternative is exercised by the live vocabulary or quarantined in KNOWN_INERT
+tests/lint/oneSpelling.walker.test.js
+    THE ONE SPELLING: British in every word a person reads, the -ize ending kept ? no stale row: a cured string leaves the register (shrink-only)
+tests/lint/tradeListWriters.walker.test.js
+    F2: every writer of the trade lists is classed, and the ones that add a chain's good ask the leaf no file writes a trade list outside the census
+tests/pdf/tradePillWordEverySurface.test.jsx
+    a trade pill prints one word on the tab, the PDF and the journal (SURFACES-3 item 2, r3) every seed: the tab's pills, the PDF's columns and the journal's rows print the same words
+tests/property/dossierProseManifest.test.js
+    the classifier - what KIND of movement, per cell a sentence of the original reads the original, though the shorter twin matches it too (DS-POW-5 council v2, v6)
+    the classifier - what KIND of movement, per cell a sentence of the twin reads the twin (DS-POW-5 council v6)
+    the classifier - what KIND of movement, per cell two templates of EQUAL literal text matching one sentence still red the arm (the law can still fail)
+tests/scripts/implementationPackets.test.js
+    IA-1 implementation packet manifest and capsule discharges a row whose subject an authorized ruling removed, and refuses an uncited retirement
+tests/security/dossierSearchPages.test.jsx
+    no word tells a reader that something is held back (3) a word that is neither served to the reader nor printed for them finds nothing but what the table names there
+tests/security/houseDescReadCensus.test.js
+    every read of a house's description for printing is through the shared reader or listed with its reason the census holds every row, each at its pinned count
+tests/security/pendingChainHeads.pglite.test.js
+    every head of the pending chain holds the public sanitizer's guarantee the road reaches every pending head, each file applying whole
+tests/security/playerExportFeedAtRest.test.js
+    the player export's realm snapshot reads the feed as a file made for players does real campaigns from births: no hidden house by its exact name and no hidden power by its real name in the player export
+tests/security/readersFaceWhole1.test.js
+    the reader's face, whole (places 0 to 99) the reader's face of a record nobody has opened since
+tests/security/readersFaceWhole2.test.js
+    the reader's face, whole (places 100 to 199) the reader's face of a record nobody has opened since
+tests/security/readersFaceWhole3.test.js
+    the reader's face, whole (places 200 to 299) the reader's face of a record nobody has opened since
+tests/simulation/presetLightingWitness.test.js
+    preset lighting witness - the per-preset new-campaign bit witness every witnessed row matches the recorded witness, and the diff names which moved
+tests/store/chronicleEveryDoor.metropolis.test.jsx
+    a metropolis: every kind of the change pages add-crisis
+    a metropolis: every other road a crisis, then "Undo", then "Redo", then an earlier state restored, undone and brought again
+tests/store/chronicleEveryDoor.town.test.jsx
+    a town under siege: every kind of the change pages change-place
+tests/store/locksEngine.test.js
+    REGEN - a stored id carries nobody, and follows an authored keeper as data a stored id follows an AUTHORED keeper to the slot it inherited (data kept true for a veto)
+tests/ui/curlyMark.test.jsx
+    THE CURLY MARK OverviewTab prints no typewriter's mark
+    THE CURLY MARK RelationshipsTab prints no typewriter's mark
+tests/ui/dossier.smoke.test.jsx
+    the dossier search bar: mount, results in the body, keyboard path, audience a player view never renders a secret, never lists a hook, and cannot be searched by a secret
+tests/ui/everyNameIsALink.test.jsx
+    every name on a settlement's page is a link the settlement "own", both faces, every tab
+    every name on a settlement's page is a link the settlement "village", both faces, every tab
+tests/ui/hamperInstitutionWord.test.jsx
+    row 7 of W3: the event composer says "hamper" where it said "impair" the registry and the two edge bundles that carry its label stay byte for byte as at the base
+tests/ui/sampleWordsPages.test.jsx
+    a sample drawn with a text written for every field Cnocby: every page prints it, and nothing else moves
+tests/ui/whatChangesFollows.test.js
+    the lines are the record's own differences, no more and no less city
+    the lines are the record's own differences, no more and no less hamlet
+    the lines are the record's own differences, no more and no less metropolis
+    the lines are the record's own differences, no more and no less thorp
+    the lines are the record's own differences, no more and no less town
+    the lines are the record's own differences, no more and no less village

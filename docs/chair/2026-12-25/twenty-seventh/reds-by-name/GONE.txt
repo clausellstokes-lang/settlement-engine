@@ -1,0 +1,223 @@
+Red on the copy before the day (e604dbd5d4), green or no longer there on the joined copy (bc09b96a62).
+142 unit cases in 78 files. Test names only; a sign outside plain ASCII is printed "?".
+
+tests/components/adminMobileGate.test.jsx
+    AiPricingResyncPanel - cron status, toggle, dry run, refusal (T7 survey) a refused resync and a refused cron status are both shown
+tests/components/createFirstOneControl.test.jsx
+    (i) a member's first screen holds one control in the old picker's place a free member: "Designer mode" stands alone between "Forge a town" and the sample towns; no "Basic", no "Advanced"
+    (i) a member's first screen holds one control in the old picker's place a paid member: "Designer mode" stands alone between "Forge a town" and the sample towns; no "Basic", no "Advanced"
+tests/components/createFirstScreen.guards.test.jsx
+    the act of "<verb> <name>" on generate/FoundingWorlds.jsx (the landing's commons fallback) a refusal (no town made) never navigates
+    the act of "<verb> <name>" on generate/FoundingWorlds.jsx (the landing's commons fallback) a throw never navigates
+    the act of "<verb> <name>" on generate/FoundingWorlds.jsx (the landing's commons fallback) anon: "Forge your own Black Crag" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorlds.jsx (the landing's commons fallback) anon: "Forge your own Cnocby" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorlds.jsx (the landing's commons fallback) anon: "Forge your own Mossgate" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorlds.jsx (the landing's commons fallback) free: "Forge your own Black Crag" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorlds.jsx (the landing's commons fallback) free: "Forge your own Cnocby" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorlds.jsx (the landing's commons fallback) free: "Forge your own Mossgate" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorldsCards.jsx (Create's first screen) a refusal (no town made) never navigates
+    the act of "<verb> <name>" on generate/FoundingWorldsCards.jsx (Create's first screen) a throw never navigates
+    the act of "<verb> <name>" on generate/FoundingWorldsCards.jsx (Create's first screen) anon: "Forge your own Black Crag" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorldsCards.jsx (Create's first screen) anon: "Forge your own Cnocby" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorldsCards.jsx (Create's first screen) anon: "Forge your own Mossgate" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorldsCards.jsx (Create's first screen) free: "Forge your own Black Crag" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorldsCards.jsx (Create's first screen) free: "Forge your own Cnocby" forks that sample's identity, configuration and seed, then navigates
+    the act of "<verb> <name>" on generate/FoundingWorldsCards.jsx (Create's first screen) free: "Forge your own Mossgate" forks that sample's identity, configuration and seed, then navigates
+    the census of the first screen's controls, by name a member: the six stations, "Forge a town", the one "Designer mode" and the three "Open <name>"
+    the census of the first screen's controls, by name a visitor: the title's one button, the note's "sign in", and the three "Open <name>" (five)
+    the first screen stands on the paper: one root of the grammar, and no box of its own under a word anon: one root; no element between it and a word of the strip, the hero or the note carries a background, a border or a sh
+    the first screen stands on the paper: one root of the grammar, and no box of its own under a word free: one root; no element between it and a word of the strip, the hero or the note carries a background, a border or a sh
+tests/components/createFormFrame.test.jsx
+    Create's two forms stand on the grammar's working sheet, on the wash advanced, desk, premium: Place in Region is a section of the sheet; no card, band, corner, shadow or text under 14 px
+    Create's two forms stand on the grammar's working sheet, on the wash advanced, desk, premium: the panel is the sheet's four sections; every fold opened, no card, band, corner, shadow or text under 14 px
+tests/components/createHeadersOnPlates.test.jsx
+    the configuration before generation: no bare text on the painting Advanced, desktop: the opening block and every header, subtitle and label stand on a house surface
+tests/components/cultureTrueGrid.owner.test.jsx
+    127 arm B, the owner's page: no frozen word prints in the grid (a culture's own word and the shrink-only allowances excepted) the allowances are shrink-only: never above the ceiling, and every one naming this page is rea
+tests/components/emptyLibraryNoNote.test.jsx
+    the empty Library prints no note signed in with no save: its label, its line and its samples, and no note
+    the empty Library prints no note with no account: its label, its line and its samples, and no note
+tests/components/foundingWorlds.test.jsx
+    FoundingWorlds forking a sample drives the library fork path with the user-suffixed seed
+    FoundingWorlds renders a card per sample settlement with its name and a fork control
+    FoundingWorlds: "Forge your own <name>" names the act (the strict pass, unit A, row 33) create: each button reads "Forge your own <name>" and forges a new draft under the presser's seed, named as the sample
+    FoundingWorlds: "Forge your own <name>" names the act (the strict pass, unit A, row 33) landing: each button reads "Forge your own <name>" and forges a new draft under the presser's seed, named as the sample
+    FoundingWorlds: the Visit face (site-page landing step 4, 2026-12-08) /create (no prop): the three Visit buttons stay the gold primary
+    FoundingWorlds: the Visit face (site-page landing step 4, 2026-12-08) the landing (face="landing"): the three wear the plain face
+tests/components/foundingWorldsForkRefusal.test.jsx
+    'Visit <name>' (was 'Fork this sample') - the reviewed click, under the owner's rulings A REFUSAL IS SAID, AND IT DOES NOT NAVIGATE
+    'Visit <name>' (was 'Fork this sample') - the reviewed click, under the owner's rulings A THROW is caught, and the lane's recorded reason is what the reader gets
+    'Visit <name>' (was 'Fork this sample') - the reviewed click, under the owner's rulings THE REVIEWED CLICK: the fork asks for the sample-fork intent, and lands
+    'Visit <name>' (was 'Fork this sample') - the reviewed click, under the owner's rulings a fresh click clears the previous refusal before it starts
+    'Visit <name>' (was 'Fork this sample') - the reviewed click, under the owner's rulings the intent never rides the PERSISTED config (the sticky-exemption trap)
+tests/components/freshSaveSharingPage.test.jsx
+    (31): a fresh save reaches its own page with its Sharing page, without leaving the page each of the three places that stamp a fresh save calls the read right after the stamp
+tests/components/lookSiteLibrarySample.test.jsx
+    the Library's sample card: the mark a word, the stripe gone, the hairline kept Black Crag
+    the Library's sample card: the mark a word, the stripe gone, the hairline kept Cnocby
+    the Library's sample card: the mark a word, the stripe gone, the hairline kept Mossgate
+tests/components/refusalSaysItOnce.test.jsx
+    F12 - one click raises exactly one notice CONTROL: an UNKEYED record is still said, by every surface, exactly as before
+    F12 - one click raises exactly one notice forking the city card says it ONCE, on the strip that was clicked
+tests/components/sampleCardSignIn.test.jsx
+    Black Crag on the Library for a visitor: "Sign in to forge Black Crag", and the press opens the sign-in, forging nothing
+    Black Crag on the Library signed in: the old words and the forge
+tests/components/sampleSignInFirst.test.jsx
+    the first screen's samples, for a visitor the city says to sign in and opens the sign-in; the others still forge
+tests/components/settlementsPanelLibraryLoad.test.jsx
+    SettlementsPanel - the sample fork binds the row it just created CONTROL: a keeper who cannot save writes no row, so there is none to bind
+    SettlementsPanel - the sample fork binds the row it just created a signed-in fork makes the new row the active save and claims the world
+tests/components/silentRefusalSurfaces.test.jsx
+    The Library fork - a null is not always a price, and a fork is not a generation CONTROL: the TIER refusal opens nothing and says its own words
+    The Library fork - a null is not always a price, and a fork is not a generation a CAP refusal is said, and no checkout is opened
+    The Library fork - a null is not always a price, and a fork is not a generation the fork declares its curated-seed INTENT, as the create strip already did
+tests/copy/landingClaimsParity.test.js
+    landing copy - claims-vs-enforcement parity (bar 13) 'Forge this exact village' is backed by the golden master, and the seed's sentence is gone
+tests/copy/landingProseGrounding.test.js
+    the keys the rewrite retired stay retired no landing section carries a copy key that nothing renders
+tests/copy/wordsBuildC.pins.test.js
+    WORDS-BUILD C: every ruled row it built stands in the source RULED-7 V7: src/components/settlements/SampleDashboard.jsx
+tests/data/colourMarks4h.test.js
+    CENSUS-4h: the colour marks follow the ledger, line for line the descriptions: the colour column holds exactly the ledger's colour texts, live, and declares nothing else
+tests/data/sampleSettlements.test.js
+    the fork doors - the forker is resolved, never assumed guard-the-guard: the scan actually finds the fork doors
+tests/data/tailHistoryBatch2.test.js
+    TAIL-HISTORY batch 2 (Y5): a tension with no event of its own on the timeline is told as a live quarrel the twenty: no aftermath of an event the timeline does not hold; the live quarrel prints instead
+tests/data/tailHistoryBatch3.test.js
+    TAIL-HISTORY batch 3 (Y13): every tension type with no event of its own on the timeline is told as a live quarrel KEEP: a tension whose own event is on the timeline keeps its own words
+    TAIL-HISTORY batch 3 (Y13): every tension type with no event of its own on the timeline is told as a live quarrel the twenty-six: no past of an event the timeline does not hold; the live quarrel prints instead
+tests/data/tailHistoryBatch6.test.js
+    TAIL-HISTORY-5 batch 6: what the bar's readers met prints only where the town makes it true KEEP: each original still prints where the town makes it true
+tests/data/tailHouses11RowsLeft.test.js
+    TAIL-HOUSES-5 batch 11: the Hunter's lodge's hedge and the customs house's isolated twin the town prints the cure, not the old words
+tests/data/tailHouses2Pronouns.test.js
+    TAIL-HOUSES batch 2: a house description gives its one person no sex the house whose person is of the other sex prints the rewording, not the old text
+tests/data/tailHouses4CoastCrown.test.js
+    TAIL-HOUSES-2 batch 4: a house text claims no coast, crown or charcoal the record denies; one hedge form where the record denies the old claim, the house prints the rewording, not the old text
+tests/data/w2FixData3Round.test.js
+    W2-FIX-DATA-3: the round's high lines in this lane's files a place of one forge does not "live by its forges"; a town of many still may (rw3-hamlet-plague_onset-1)
+tests/domain/bar4PeopleKinds.test.js
+    BAR4-PEOPLE ? the read's rows (REVIEW-BAR-4), each red at 8aef8e7d46 C37293 bar0-town-calm-rand-3: not "Tlohui governs on Poton's credit.?"; what prints instead
+tests/domain/bar5PowersStanding.test.js
+    BAR5-POWERS ? the read's rows (REVIEW-BAR-5), each red at 600b7683a C35627 bar0-town-calm-rand-0: not "its hold is secure and its say is real?"; what prints instead
+    BAR5-POWERS ? the read's rows (REVIEW-BAR-5), each red at 600b7683a KEEP bar0-village-calm-rand-18: Significant military force for this scale? still prints (its force stands; its head's standing is not marginal)
+tests/domain/bar6PowersCards.test.js
+    (the file itself)
+tests/domain/contentSamplePreview.test.js
+    custom-content sample preview retains exact attribution for duplicate resource display names
+tests/domain/corpusEcoTailGuards.test.js
+    a cured sentence is not drawn in the census town that made it false; what is drawn instead is named DS-ECO-10::POSTURE: entrepot at r2r-city-12: every export made here: "Very little of what leaves began here" (23392; v2 
+tests/domain/deadReaderRepairs.test.js
+    currentTensions.title: the arm is deleted at all three readers siegeCapability - POSITIVE on `description`, NEGATIVE on `title` alone
+tests/domain/display/offerStepsServed.test.js
+    the steps a reader is served the maker's own files keep every step, there and back; a file made for players is cut as their page is
+tests/domain/facts/declarationRegisters.test.js
+    THE UNDECLARED-LINES REGISTER - shrink-only a count that fell is re-pinned in the same commit (the register is never left stale)
+tests/domain/oppositeSentencePairs.test.js
+    DISAGREE: no page prints both sides of an opposite pair ARM 2b: on real pages each side of each row is found by its matcher
+tests/domain/settlementQuickGuide.test.js
+    composeSettlementQuickGuide pins the authored scope SENTENCES by digest, so a reword is caught and a re-key is not
+tests/edgeFunctions/aiCharterBundle.freshness.test.js
+    aiCharter bundle is fresh the current source tree matches the recorded hash (regenerate via npm run build:edge-shared)
+tests/edgeFunctions/aiGroundingBundle.freshness.test.js
+    Tier 6.8 - aiGrounding bundle is fresh the current source tree matches the recorded hash (regenerate via npm run build:edge-shared)
+tests/edgeFunctions/aiOutputSchemaBundle.freshness.test.js
+    aiOutputSchema bundle is fresh the current source tree matches the recorded hash (regenerate via npm run build:edge-shared)
+tests/edgeFunctions/analyticsEventsBundle.freshness.test.js
+    analyticsEvents bundle agrees with source at runtime bundle EVENTS / EVENT_CLASS equal the source
+    analyticsEvents bundle exists + is fresh the source tree matches the recorded hash (regenerate via npm run build:edge-shared)
+tests/edgeFunctions/edgeSharedBundleReproducibility.test.js
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiCharterBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiGroundingBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) aiOutputSchemaBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) analyticsEventsBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content
+    edge-shared bundles reproduce AT THE COMMITTED TREE (the dirty-build class) engineBundle.meta.json the recorded sourceHash equals the builder hash over INDEX content
+tests/generators/bar2People2Trade.test.js
+    BAR2-PEOPLE-2 ? a rivalry claims a shared trade only where the pair shares one (PP3, PP3a, PP3b) KEEP r2r-hamlet-12: "Shekarau and Saratu daughter of Danlami trained ?" still prints
+    BAR2-PEOPLE-2 ? a rivalry claims a shared trade only where the pair shares one (PP3, PP3a, PP3b) KEEP r2r-hamlet-4: "Bekele has hired away Matewos's best assistant.?" still prints
+    BAR2-PEOPLE-2 ? a rivalry claims a shared trade only where the pair shares one (PP3, PP3a, PP3b) KEEP r2r-town-101: "Every client Meneia daughter of Lykon wins is on?" still prints
+    BAR2-PEOPLE-2 ? a rivalry claims a shared trade only where the pair shares one (PP3, PP3a, PP3b) r2r-hamlet-4: not "Bekele and Matewos bid for the same contracts?"; its twin prints
+tests/generators/bar2PeopleTies.test.js
+    BAR2-PEOPLE batch B ? the ties and the seats claim what every town bears (PP4, PP6, PP7) bar0-hamlet-calm-rand-12: not "They cooperate efficiently and neither trusts th?"; the reworded line prints
+tests/generators/bar3People2Rows.test.js
+    BAR3-PEOPLE-2 ? one debt, a sentence name, the holder's honorific, (P1, P4, P6, P7) r2r-town-270: not "One Rabbit once spoke up for Eight Crocodile whe?"; what prints instead
+tests/generators/bar3PeopleTies.test.js
+    BAR3-PEOPLE ? a vote from a seat, a trade taught shared, the tie's one state (P1, P5) KEEP r2r-hamlet-8: "Ab? Nusayr Husayn and Amimah bint Yaq?b sit on o?" still prints
+    BAR3-PEOPLE ? a vote from a seat, a trade taught shared, the tie's one state (P1, P5) r2r-hamlet-52: not "Oddkatla Vermundard?ttir voted against ?sv? Kolb?"; what prints instead
+tests/generators/bar3PowersLines.test.js
+    BAR3-POWERS ? a power line claims no more than the record bears (P3) C51168 r2r-town-86: "each needs the other to stay strong. ?" refused; "Even so, the two are now at odds over" prints instead
+tests/generators/bar4ScenePresumption.test.js
+    kind A1: no arrival or overview line shows what the town's present state denies the detector finds no instance in any of the 720 (a finding names the line, its presumption and the state)
+tests/generators/bar8People.test.js
+    BAR8 K-PEOPLE (14f) ? a crisis secret of command is dealt only to its holder no card of these towns carries a holder-tested secret it fails
+tests/generators/conflictRelationsTwin.test.js
+    TAIL-POWERS-B-2 ? P19: a pair at HIGH conflict is not called a stable bargain r2s-insurgency-metropolis-24: Grand Merchant Oligarchy ~ Military names the quarrel and escalates
+    TAIL-POWERS-B-2 ? P19: a pair at HIGH conflict is not called a stable bargain r2s-monster_pressure-metropolis-0: Grand Guild Consortium ~ Military names the quarrel and escalates
+    TAIL-POWERS-B-2 ? P19: a pair at HIGH conflict is not called a stable bargain r2s-religious_conversion-metropolis-4: Grand Guild Consortium ~ Military names the quarrel and escalates
+tests/generators/harvestHookFamineHere.test.js
+    the import-dependent hook reads the famine and the channel, born as the corpus births them r2r-village-50: an import-dependent town with food coming in and no famine keeps the line
+tests/generators/powersReadTheRosterP31.test.js
+    TAIL-POWERS-B-4 batch 8 (P31) ? the powers lines read the roster, the conflicts and the land r2r-town-30: not "The Merchants and the Artisans vote together whe?"; prints "The Merchants and the Artisans are at od?"
+tests/generators/tailDefeconBatch3Lines.test.js
+    TAIL-DEFECON-3 batch 3: the fish, quarry and diversity lines say only what the record holds #B07355 r2r-thorp-22 keeps "Fish & Maritime Produce :: Catch landed and sold fresh or preserved; salt fish are a major regional 
+tests/generators/tailTiesBatch1.test.js
+    TAIL-TIES batch 1: the council lines need a ruling body (T1/T5); one state for the debt (T2) KEEP: where a body rules, the council line still prints
+    TAIL-TIES batch 1: the council lines need a ruling body (T1/T5); one state for the debt (T2) NOT (T2): "repaid in small amounts ever since" never sits beside "has started repaying"; KEEP: the debt line prints with its si
+    TAIL-TIES batch 1: the council lines need a ruling body (T1/T5); one state for the debt (T2) NOT: under one ruler no tie names the council; the tie keeps its archetype with a line of its own pool
+tests/generators/tailTiesBatch2.test.js
+    TAIL-TIES batch 2: a hook presumes only what the town holds (T3) KEEP: where the town holds the fact, the line still prints
+    TAIL-TIES batch 2: a hook presumes only what the town holds (T3) NOT: the line is gone where the town makes it false, and every titled person there still holds a hook (the civic stand-ins of a crisis hold none by design,
+tests/generators/tieProseDeclared.test.js
+    the tie prose declares in place (CENSUS-4c unit 4) the rendered text of every row is the ledger's, byte for byte (the closure is the same)
+tests/generators/w2FixDataHistoryItems.test.js
+    W2-FIX-DATA-HISTORY item G: the succession, the shortage, the purge and the pilgrimage say what the town holds rww-hamlet-calm-6: no such line, and the town keeps a tension
+    W2-FIX-DATA-HISTORY item G: the succession, the shortage, the purge and the pilgrimage say what the town holds the declarations
+tests/generators/worstEventLine.test.js
+    the character of a place by its worst event says that the event changed everything, and not that the buildings stood
+tests/joins/conflictsSeam.test.js
+    GS-2: generateConflicts pairs power factions across a rival or enemy tie a town whose rivalries never cross two factions has no conflict row
+    GS-2: generateConflicts pairs power factions across a rival or enemy tie the crossing pairs become the conflicts, strongest first, intensity from the tie count
+tests/lint/partyPlacingLines.walker.test.js
+    POINT 128 (128-S7 F4): the second-person arrival family is SEEN, pool by pool, and owed each pool's count of second-person spans is its OWED row, exactly (a new line reds; a cured one lowers its row)
+tests/lint/presumedThings.walker.test.js
+    ARM 3 - the strip ban (W2-B-DECLARE item 3; record 288, ruling 1, B (iii)) ? no stale strip row, and every row names one of the two reasons (or a ruled after-base reason of the register)
+tests/lint/proseMoveGrammar.walker.test.js
+    the four negative controls and the positive one (MOVE-GRAMMAR ?4.4, as the sitting re-cut them) CONTROL 4 - today's R1 leaves reproduce PROBE_ALL's two figures EXACTLY, with the segment definition pinned
+    the four negative controls and the positive one (MOVE-GRAMMAR ?4.4, as the sitting re-cut them) CONTROL 4, SECOND HALF - the R1 leaves RED ON ARM E, which is what the control actually says
+tests/lint/samenessHideable.walker.test.js
+    the hideable-house walker of the sameness pools (base 43ab0f5eb) PHASE 3, RULE 2: the hand pools' declared lines' houses equal the committed list exactly
+    the hideable-house walker of the sameness pools (base 43ab0f5eb) RULE 1: the reds equal the bank of the base exactly (a new red line reds; a cured one leaves the bank)
+tests/lint/stablePickIds.walker.test.js
+    the id guard of point 120: the tree against its baseline NOTHING RE-WORDED UNBANKED: every present id holds the words banked for it (the door re-banks a re-wording)
+    the id guard of point 120: the tree against its baseline NOTHING UNBANKED: every id of the tree is in the baseline (the door adds a new one)
+tests/security/enginePostedLists.test.js
+    (the file itself)
+tests/store/chronicleEveryDoor.town.test.jsx
+    a town under siege: every kind of the change pages remove-institution
+tests/store/curatedForgeOwnChoices.test.jsx
+    (B) exact is exact the exact settlement is the same with an empty designer and with a full one, and the full one stands
+tests/store/generateStrayConfigSeed.test.js
+    a stray config `seed` never breaks generation neither fork surface puts `seed` into its config patch
+tests/store/pairSave.test.js
+    a conflict its maker changed, or wrote words on, and an institution that comes afterwards stays as they made it, in both its homes, where the forged one would have moved
+tests/store/sampleForkPriorities.test.js
+    a Founding World fork keeps the card's five priorities both fork doors pass the sample-fork intent (the condition is reached from each)
+tests/ui/aboutManifesto.test.jsx
+    About: the exact-town replay replays the fixture seed as a curated fork, with its birth's recorded mode
+tests/ui/aboutTown.test.jsx
+    the dossier page on About is a real one every line of the drawing is printed on "Economics", in its order
+tests/ui/dossierBookmarks.test.jsx
+    (a), (b), (c), (g): THE SHEETS (b) AS SHORT AS WHAT IT HOLDS, (c) FROZEN: the pin stands at the sheet's start, the box as tall as what it holds, pinned under the dark bar's foot (else the site's header) to the sheet's fo
+tests/ui/dossierBookmarksSide.test.jsx
+    MIRRORED AT THE RIGHT the sheet: the column whole, the pin and the box at the right; the box's edge mirrored, no hidden form; the sheet centred between equal bands; the box ends short of the corner
+tests/ui/homeLanding.test.jsx
+    HomeLanding - scrollable landing the samples carry no dummy button; the forge-exact control is a real button
+    HomeLanding: nothing under 14 px at a desk, nothing under 12 on the phone (site-page landing step 6, 2026-12-08) desk: every inline size on the landing is 14 px or more, a label 12 or more
+    HomeLanding: one gold action a screen (site-page landing step 4, 2026-12-08) desk, signed out: the gold fill is on the two "Forge your first settlement" buttons and nothing else
+    HomeLanding: one gold action a screen (site-page landing step 4, 2026-12-08) desk: the three samples' buttons (was "Visit") wear the plain face ("Advance time" left with (h1)(c))
+    HomeLanding: pale text on paper takes the secondary ink (site-page landing step 5, 2026-12-08) desk: no text of the road is set in the chrome-only MUTED (#9C8068); the notes are the secondary ink
+tests/ui/libraryLivingSurface.test.jsx
+    SampleDashboard - the fork destination matches the tier a signed-in keeper still forks into their own saves
+    SampleDashboard - the fork destination matches the tier anon ? forks into a draft, never "your own saves"
+tests/ui/pressesCountedDossier.test.jsx
+    Founding Worlds one forged counts; one refused does not

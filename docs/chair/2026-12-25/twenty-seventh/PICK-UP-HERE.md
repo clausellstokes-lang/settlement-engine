@@ -1,32 +1,32 @@
-# Pick up here: the twenty-seventh chair's page (12:17 UTC on 2026-12-25)
+# Pick up here: the twenty-seventh chair's page (13:54 UTC on 2026-12-25)
 
 Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-SEVENTH.md` beside this file. What is private is with the owner and
 is never pushed. The page of the chair before stands at `docs/chair/2026-12-23/twenty-sixth/PICK-UP-HERE.md`.
 
 ## Where everything stands
 
-THE JOINED COPY: `lane/join-7-2026-12-25`, thirty-three lanes at e27ef4f742. Its own page `docs/chair/2026-12-25/join-7/STATE.md` says what clashed, how it was settled,
+THE JOINED COPY: `lane/join-7-2026-12-25`, thirty-four lanes at d62a5540f6. Its own page `docs/chair/2026-12-25/join-7/STATE.md` says what clashed, how it was settled,
 what is red and why. It ends with "JOIN 7 ENDS:".
 The tip the older lanes are cut from: `lane/coherence-2026-12-24` (= `lane/join-6-2026-12-24`, e604dbd5d4). Every lane keeps a page of its own,
 `docs/chair/2026-12-25/<name>/STATE.md`.
 
-| Lane (`-2026-12-25` unless said) | What it does | State at 12:17 UTC |
+| Lane (`-2026-12-25` unless said) | What it does | State at 13:54 UTC |
 |---|---|---|
-| `chair-words` | the last sentences of the Guide and the Compendium, two cures of the reader's face, database change 268 | the chair's; pushed once its tests are read |
-| `power-says` | what every power says of every other, of itself and of the place; its lines are written | its last look, "POWER SAYS ENDS:" |
-| `sample-words` | the finished prose of the example settlements (H, ended at 162dfa95bb), and "Visit" opens their page in the Gallery (I; database change 270) | runs, "SAMPLE WORDS END AGAIN:" |
+| `power-says`, `audit`, `chair-small` | AD-6, points 2 to 4 | ended; the join takes them now, in this order |
+| `sample-words` | "Visit" opens an example's page in the Gallery; the finished prose of the examples has its room; database change 270 | ended at cf25a188c7, being read a second time |
+| `import-cures` | what an import taken off does down the whole line | third turn, at its last proofs, "IMPORT CURES END A THIRD TIME:" |
 | `last-looks` | small words, sizes and lines left over from every lane | runs, "LAST LOOKS END:" |
-| `audit` | every wish of the owner, looked up one by one on the joined site | runs, "AUDIT ENDS:" |
 | `slips-power`, `slips-defence`, `slips-economy`, `slips-people`, `slips-place` | what two pages of one settlement say against each other | run, "SLIPS <AREA> END:" |
 | `browser-cases` | the red cases of the browser: the page or the test | runs, "BROWSER CASES END:" |
-| all the others of AD-1 to AD-5 | see there | ended, read a second time where large, joined |
+| `old-reds-domain`, `-facts`, `-forge-1`, `-forge-2`, `-lists`, `-pages`, `-people` | the old red tests, each settled for good (AD-6, point 6) | run, "OLD REDS <AREA> END:" |
+| all the others of AD-1 to AD-6 | see there | ended, read a second time where large, joined |
 
 Waiting for the forge's last change: `lane/dial-5-2026-12-23`, `lane/dial-6-2026-12-23`, `lane/dial-7-2026-12-23`. The release's head (merge request 75, open, a draft):
 `lane/join-2026-11-14`. The checking branch for early runs is the one the chair's environment names.
 
 ## In this order
 
-1. The join's end: the lanes above, each at the chair's word, then the second reader's points on goods. When the five lanes of slips are in, fresh births are read once more.
+1. The join's end: the lanes above, each at the chair's word. When the five lanes of slips are in, fresh births are read once more.
 2. The ranks of the powers are measured once more on the joined forge. What the powers say comes before the example settlements are forged again (the owner's order).
 3. The three example settlements and the film's village are forged again on the joined forge, their prose enhanced without changing a fact; the home page's record with them.
 4. Nothing new is built. The server's bundles, the example settlements, the landing fixture, the goldens and the size ceilings are made once; one full run; what it finds is cured.

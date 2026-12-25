@@ -149,3 +149,41 @@
    - "It needs the realm's geography mapped." stays as it stands: it is true, and how to map it belongs in the Guide on the day the Realm opens.
 
 7. NEXT: PICK-UP-HERE.md, "In this order".
+
+## AD-6 (13:54 UTC, 2026-12-25). What the powers say is finished; every wish looked up; the red tests told apart by name; the examples have their pages in the Gallery
+
+1. THE JOIN stands at d62a5540f6, thirty-four lanes: `chair-words` (b9b0c80d16) is in since AD-5. Next in, at the chair's word: `power-says` (33842d5b13), `audit` (aaca2ae9d3),
+   `chair-small` (496d04eb15).
+
+2. `power-says` HAS ENDED. 3466 lines: every power of every other by who rules, who counts for more and how the two stand, of its own place, of the ruler, of the settlement as it is
+   and of each crisis, and a ruler whose seat is open or disputed. A second reader went over it; three slips were cured. No line names a thing the place does not have, a house of worship
+   and streets among them; the place is called by the word for its own size. The lines stand on the maker's own page and on one shared with its secrets shown.
+
+3. `audit` HAS ENDED: every wish of the owner since this chair began, looked up one by one on the joined site. All hold or are cured but three, which are in hand: two goods whose loss is
+   not yet felt downstream in small places (`import-cures`, third turn), some everyday words the searches did not know and one line about Privacy (both in `chair-small`).
+
+4. `chair-small`, the chair's own: Back returns to the place on every long page, also after a reload (src/lib/pagePlace.js); a page that adds or changes something stays open, with its
+   words, when a screen is turned upright (src/hooks/useStaysOpen.js); the dossier's search asks for the reader's face once more by itself; the Compendium's front search puts its best
+   group first; "Gang information"; "What changes" names people first, also where an institution is taken off.
+
+5. `sample-words` HAS ENDED AGAIN (cf25a188c7): "Visit" opens each example's own page in the Gallery, from every place; the records of the examples lie in the repository
+   (src/data/samples/<name>.record.json) and are the one truth of the page, the words files and the staff's press; database change 270. Second readers are at it. Only
+   src/components/OutputContainer.jsx clashes with `chair-small`: the signature and the samples' imports from the one, the adding page's line and its import from the other.
+
+6. THE RED TESTS, BY NAME. The same run over the copy that stood before the day (e604dbd5d4) and over the joined copy (bc09b96a62), both read after their last part had ended: 754 and
+   671 red unit cases. 612 are red in both, 142 are gone, 59 are new; `reds-by-name/` lists them. The two wrong counts of the morning are void. Of the 59, half are green on today's joined copy, and
+   each of the rest has its builder or is a record made at the very end. The old ones are being settled one by one: seven builders, each with a list on its lane
+   (`docs/chair/2026-12-25/old-reds/<area>.md`): `old-reds-domain`, `-facts`, `-forge-1`, `-forge-2`, `-lists`, `-pages`, `-people`. A case is a real fault and is cured, or its town
+   moved and it is aimed again, or a decision changed the words, or it is a record and stands on the list for the close. None is skipped or made looser.
+
+7. `import-cures`, THIRD TURN: a ware nobody makes any more leaves the exports, what was taken off is asked by its wares, a stand-in counts only where the settlement has it, and "What changes"
+   names the institutions that stop. Known and left: a good put back after a crisis can stand in another order than before.
+
+8. RULED BY THE CHAIR, to be struck by the owner at will:
+   - /signin and /register stay the sign-in window over the home page.
+   - The conflicts stand on Power before the ties between the powers, the worst first.
+   - Old red tests are settled before the last full run, not carried through it.
+   - Two of the three examples stand under one painting, as the owner's pairing of 2026-09-19 has it: the village's picture is the town's too.
+
+9. NEXT: PICK-UP-HERE.md, "In this order".
+
