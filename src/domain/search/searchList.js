@@ -61,7 +61,7 @@ const PLACE = new Set('town towns village villages city cities settlement settle
  * @property {string[]} [said]   what is said of it that much of its list shares: found by the very words, by nothing else
  * @property {boolean} [held]    found by its own name alone
  * @property {string} [key]      an address the themes may name it by
- * @property {any} [raw]         what the caller asked for
+ * @property {unknown} [raw]     what the caller asked for
  * @typedef {{ thing: ListThing, score: number }} ListHit
  * @typedef {{ things: ListThing[], byName: Map<string, ListThing[]>, vocabulary: ReturnType<typeof vocabularyOf> }} SearchList
  */
@@ -78,9 +78,12 @@ function sharedWords() {
   return shared;
 }
 
+/** A list's thing as the table and the matcher read it. @param {ListThing} t */
+const asThing = (t) => /** @type {import('./searchTable.js').SearchThing} */ (/** @type {unknown} */ (t));
+
 /** @param {ReadonlyArray<ListThing>} given @returns {SearchList} */
 export function makeSearchList(given) {
-  const things = given.map((t) => ({ ...t, names: t.names.filter(Boolean), kinds: (t.kinds || []).filter(Boolean), text: (t.text || []).filter(Boolean), held: Boolean(t.held) || heldBack(/** @type {any} */ (t)) }));
+  const things = given.map((t) => ({ ...t, names: t.names.filter(Boolean), kinds: (t.kinds || []).filter(Boolean), text: (t.text || []).filter(Boolean), held: Boolean(t.held) || heldBack(asThing(t)) }));
   /** @type {Map<string, ListThing[]>} */
   const byName = new Map();
   const words = new Set();
@@ -88,7 +91,7 @@ export function makeSearchList(given) {
     for (const n of new Set([...t.names, ...(t.holds || []), ...(t.key ? [t.key] : [])].map(plainKey))) {
       if (byName.has(n)) /** @type {ListThing[]} */ (byName.get(n)).push(t); else byName.set(n, [t]);
     }
-    const f = foldedOf(/** @type {any} */ (t));
+    const f = foldedOf(asThing(t));
     for (const w of `${f.label} ${f.text}`.split(/[^a-z0-9]+/)) if (w.length > 1) words.add(w);
     for (const p of t.led || []) for (const w of p.words) words.add(w);
   }
@@ -259,7 +262,7 @@ function askOnce(list, words, cut, keep, relate) {
   /** How well a thing answers a word or a phrase; `begun`: whether its last word may still be being typed. */
   const scoreOf = (/** @type {ListThing} */ t, /** @type {ReturnType<typeof unitOf>} */ unit, begun = true) => {
     if (t.held) return MATCH.NONE;
-    const score = unitScore(/** @type {any} */ (t), unit);
+    const score = unitScore(asThing(t), unit);
     if (t.scale && score === STEP.NUMBER) return MATCH.TEXT; // "stables" asks for no settlement that is stable
     // the end of a name's word is its second half only where the first is a word too: "smith" of "blacksmith", not "version" of "conversion"
     if (score === STEP.END && !t.names.some((n) => tokensOf(n).some((w) => unit.typed.some((x) => w.length > x.length && singularOf(w).endsWith(singularOf(x)) && isHalf(singularOf(w).slice(0, -singularOf(x).length), list))))) return MATCH.NONE;
@@ -269,8 +272,8 @@ function askOnce(list, words, cut, keep, relate) {
     // finds, and in a text its own forms alone ("trade" in "traded", never "mine" in "mineral").
     const word = unit.typed[0].slice(unit.typed[0].lastIndexOf(' ') + 1);
     if (!list.vocabulary.whole.has(word)) return begun ? score : MATCH.NONE;
-    if (words.length > 1 || word.length < 4) return score ? ownWordScore(/** @type {any} */ (t), unit.own) : MATCH.NONE;
-    return (score && ownWordScore(/** @type {any} */ (t), unit.own)) || (score > STEP.TEXT_PART || formsIn(foldedOf(/** @type {any} */ (t)).text, word) ? STEP.TEXT_PART : MATCH.NONE);
+    if (words.length > 1 || word.length < 4) return score ? ownWordScore(asThing(t), unit.own) : MATCH.NONE;
+    return (score && ownWordScore(asThing(t), unit.own)) || (score > STEP.TEXT_PART || formsIn(foldedOf(asThing(t)).text, word) ? STEP.TEXT_PART : MATCH.NONE);
   };
   for (const t of list.things) if (t.led) found(t, ledScore(t, telling.map(one), whole, !cut && !list.vocabulary.whole.has(whole[whole.length - 1])));
   // Two sizes asked of together ("village or town") are each an answer.
@@ -358,12 +361,12 @@ function ledPart(t, words, telling) {
   return best;
 }
 
-/** @type {WeakMap<object, any>} */
+/** @type {WeakMap<object, import('./searchTable.js').SearchThing>} */
 const nearThings = new WeakMap();
 /** Whether what stands near a thing is what was asked for. @param {ListThing} t @param {ReturnType<typeof unitOf>} unit @returns {number} */
 function matchNear(t, unit) {
-  let as = nearThings.get(t);
-  if (!as) { as = { names: t.near, text: [] }; nearThings.set(t, as); }
+  const as = nearThings.get(t) || { names: t.near || [], text: [] };
+  nearThings.set(t, as);
   const score = unitScore(as, unit);
   return score >= MATCH.PREFIX ? 0.5 : 0; // the very thing it needs or makes, and no other that only holds the word
 }

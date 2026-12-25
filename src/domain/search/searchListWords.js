@@ -47,7 +47,7 @@ export const SEARCH_LIST_GROUPS = Object.freeze([
   row(['recovery', 'boom', 'rebuilding', 'rebuild', 'bounce back', 'prosper again'], ['Recovery and boom', 'Aid and generosity', 'Restore order']),
   row(['earthquake', 'quake', 'tremor', 'landslide'], ['Great Quake', 'The Great Calamity']),
   row(['great flood', 'flooding', 'flooded', 'deluge'], ['Great Flood', 'The Great Calamity']),
-  row(['doctor', 'physician', 'medic', 'surgeon'], ['Healer (divine, 1st level)', 'Healer', 'Small hospital', 'Apothecary', 'Major hospital']),
+  row(['doctor', 'physician', 'medic', 'surgeon'], ['Healer', 'Small hospital', 'Apothecary', 'Major hospital']),
   // money, food and trade
   row(['rich', 'richest', 'riches', 'wealth', 'affluent', 'money', 'well off'], ['Wealthy', 'Prosperous', 'Prosperity', 'Comfortable', 'Merchants\' haven']),
   row(['poverty', 'destitute', 'poorest', 'struggling', 'slum', 'slums', 'needy'], ['Poor', 'Struggling', 'Prosperity', 'Almshouse']),
@@ -110,7 +110,7 @@ export const SEARCH_LIST_GROUPS = Object.freeze([
   row(['ruins', 'ruin', 'abandoned', 'ghost town', 'deserted'], ['Abandoned site', 'Relic ruin', 'Ancient ruins', 'Quarters with a past']),
   row(['tradition', 'traditions', 'custom', 'customs', 'festival', 'festivals', 'holiday', 'holidays', 'celebration', 'feast'], ['Feasts and customs', 'Annual fair', 'Major annual fairs', 'Village musician']),
   row(['rumour', 'rumours', 'rumor', 'rumors', 'gossip', 'news', 'hearsay'], ['News and distance', 'Town crier', 'Whisper market', 'Alehouse', 'Taverns']),
-  row(['health', 'hospital care', 'medicine', 'healthcare'], ['Health', 'Healing capacity', 'Small hospital', 'Healer (divine, 1st level)']),
+  row(['health', 'hospital care', 'medicine', 'healthcare'], ['Health', 'Healing capacity', 'Small hospital', 'Healer']),
   row(['house', 'houses', 'homes', 'home', 'overcrowded', 'accommodation', 'dwelling', 'housing shortage'], ['Housing', 'Dwellings']),
   row(['sewer', 'sewers', 'bridge', 'bridges', 'streets', 'sanitation'], ['Infrastructure condition', 'Sewage system']),
   row(['workforce', 'workers', 'labour', 'labor', 'manpower'], ['Labour capacity', 'Hireling hall', 'Artisans', 'Craft guilds']),

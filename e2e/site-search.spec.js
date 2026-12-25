@@ -187,6 +187,20 @@ test('a part of the Account is kept through the sign-in', async ({ page }) => {
   await expect.poll(() => address(page), { timeout: 60_000 }).toContain(`next=${encodeURIComponent('/account?section=security')}`);
 });
 
+test('on a phone the field is ready on arrival, and a step back opens no keyboard', async ({ browser, baseURL }) => {
+  const phone = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await phone.newPage();
+  await open(page, '/search#q=refund');
+  await expect(field(page)).toBeFocused({ timeout: 60_000 });
+  await names(page).getByText('Refunds and cancellation').tap();
+  await expect(field(page)).toHaveCount(0, { timeout: 60_000 });
+  await page.goBack();
+  await expect(field(page)).toHaveValue('refund', { timeout: 60_000 });
+  await page.waitForTimeout(600);
+  await expect(field(page)).not.toBeFocused();
+  await phone.close();
+});
+
 test('a sample settlement is found and its row visits it, by a press or by Enter; Back returns to the words', async ({ page }) => {
   await open(page);
   await field(page).fill('Cnocby');

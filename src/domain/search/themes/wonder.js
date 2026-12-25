@@ -194,7 +194,7 @@ export const THEMES = Object.freeze([
   row('toadstools|magic plants|glowing mushrooms', 'Wild foraging areas|Foraged goods|Forest|Medicinal herbs|Ingredient sourcing', 'spores|damp|basket|woods|strange'),
   row('crystal|magic crystal|magic gems|magic stones', 'Gemstone deposits|Raw gemstones|Cut gemstones|Arcane reagents|Jeweller', 'glow|mine|shard|facets|arcane'),
   row('magic ingredients|eye of newt', 'Arcane reagents|Component sourcing|Exotic components|Ritual components|Alchemical reagents|Ingredient sourcing|Alchemical components|Component identification|Rare materials', 'jars|feathers|powder|rare|dried'),
-  row('telepathy|magic message|magic phone|instant message|sending stones', 'Message network|Messages in an instant|Warded messages|Magical courier|Long-distance messages', 'stones|voice|distant|whisper|station'),
+  row('telepathy|magic message|magic phone|instant message', 'Message network|Messages in an instant|Warded messages|Magical courier|Long-distance messages', 'stones|voice|distant|whisper|station'),
   row('bag of holding|magic storage|pocket dimension|bigger on the inside', 'Dimensional storage|Magical item market|Enchanter\'s shop|Utility enchantments|Custom enchanting', 'bottomless|satchel|strange|vault'),
   row('conjured food|magic crops|magic farming|fed by magic|town needs magic', 'Magically sustained|What magic can make up for|Integral|Nature magic services|Druid circle|Purify food and water|Reliance on magic', 'druids|fields|dependent|plenty|barren'),
   row('illusion|illusions|illusionist|magic trick|conjurer|stage magic', 'Magical entertainment|Travelling performers|Entertainment and spectacle|Travelling hedge wizard|Minor spells for hire|Theatres', 'smoke|mirrors|crowd|applause|trickery'),

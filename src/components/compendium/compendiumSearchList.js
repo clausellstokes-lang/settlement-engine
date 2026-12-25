@@ -38,6 +38,9 @@ export function compendiumThing(e) {
   };
 }
 
+/** A thing with what its row prints besides. @param {import('../../domain/search/searchList.js').ListThing} thing @param {string[]} [lines] @returns {import('../../domain/search/searchList.js').ListThing} */
+const withPrinted = (thing, lines = []) => (lines.length ? { ...thing, text: [...(thing.text || []), ...lines] } : thing);
+
 /** @type {Map<string, { of: number, list: ReturnType<typeof makeSearchList> }>} each list, its words read once */
 const lists = new Map();
 /** @param {string} name @param {ReadonlyArray<any>} entries @param {ReadonlyArray<{ id: string, name: string, text?: string }>} [heads] @param {Map<string, string[]>} [printed] */
@@ -45,7 +48,9 @@ function listOf(name, entries, heads = [], printed = new Map()) {
   const had = lists.get(name);
   const of = entries.length; // a door that opens brings its entries, and the list is made again
   if (had && had.of === of) return had.list;
-  const list = makeSearchList([...entries.map(compendiumThing).map((t) => (printed.has(t.raw.id) ? { ...t, text: [...(t.text || []), .../** @type {string[]} */ (printed.get(t.raw.id))] } : t)), ...heads.map((h) => ({ names: [h.name], text: [h.text || ''], raw: { id: h.id, head: true } }))]);
+  const things = entries.map((e) => withPrinted(compendiumThing(e), printed.get(e.id)));
+  for (const { id, name: head, text = '' } of heads) things.push({ names: [head], text: [text], raw: { id, head: true } });
+  const list = makeSearchList(things);
   lists.set(name, { of, list });
   return list;
 }

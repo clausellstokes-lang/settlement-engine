@@ -33,6 +33,8 @@ export function searchText(text) {
   return isListAsked(text) ? wordsOf(text).join(' ') : '';
 }
 
+/** A row's name, and how much is said of it: a line that changed is read anew. */
+const keptAs = ({ key, text = [] }) => `${key}:${text.join('').length}`;
 /** The lists last asked, by what they hold: a panel makes its rows anew at each key, and their words are read once. */
 const lists = new Map();
 /**
@@ -42,7 +44,7 @@ const lists = new Map();
  * @returns {{ matches: Map<string, number>, related: Map<string, number> }}
  */
 export function rowsFound(kind, things, text) {
-  const of = `${kind}|${things.map((t) => `${t.key}:${(t.text || []).join('').length}`).join('|')}`;
+  const of = `${kind}|${things.map(keptAs).join('|')}`;
   let held = lists.get(of);
   if (!held) {
     if (lists.size > 12) lists.clear();

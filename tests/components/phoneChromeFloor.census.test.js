@@ -534,7 +534,7 @@ const ROUTE_BASELINE = Object.freeze({
   // SITE-PAGE FOUNDERS (2026-12-08): the First Hundred set in the site grammar; its sizes are the grammar's
   // stylesheet's, so the page leaves Page, PageHeader and the phone-scale helpers: files 6 -> 4, floored 4 -> 0
   // (a fall: the four floored sites left with the inline styles); `bare` unmoved; re-measured by this census.
-  '/search':                { roots: 1, files: 0, floored: 0, ruled: 0, bare: 0 }, // the search of the whole site (2026-12-25): its sizes stand in its stylesheet
+  '/search':                { roots: 1, files: 0, floored: 1, ruled: 0, bare: 0 }, // the search of the whole site (2026-12-25): its sizes stand in its stylesheet; 0 -> 1 the same day: the site's one refusal notice (RefusalNotice.jsx) stands over a sample that is refused
   '/first-hundred':         { roots: 1, files: 4, floored: 0, ruled: 0, bare: 0 },
   '/roadmap':               { roots: 1, files: 4, floored: 0, ruled: 0, bare: 0 }, // 1 -> 0 (RUN 2, 2026-12-22)
   // '/world' DELETED (point 129, 2026-12-01): the route and its page are retired.

@@ -231,8 +231,9 @@ export function searchSite(site, query) {
   };
   for (const h of direct) put(h, 'hits');
   // A question the site itself answers ("log out", "free trial") is none about the world: of what is only related, the pages stand alone.
-  const ofSite = best >= LED.TELLING && WORLD !== direct[0].thing.raw.group;
-  for (const h of related) if (!ofSite || h.thing.raw.group !== WORLD) put(h, 'related');
+  const groupOf = (/** @type {{ thing: { raw?: unknown } }} */ h) => /** @type {{ group: string }} */ (h.thing.raw).group;
+  const ofSite = best >= LED.TELLING && WORLD !== groupOf(direct[0]);
+  for (const h of related) if (!ofSite || groupOf(h) !== WORLD) put(h, 'related');
   const worth = (/** @type {SiteGroup} */ g) => (g.hits[0] || g.related[0])?.score || 0;
   const groups = [...by.values()].sort((a, b) => Number(!a.hits.length) - Number(!b.hits.length) || worth(b) - worth(a) || SITE_GROUPS.indexOf(a.id) - SITE_GROUPS.indexOf(b.id));
   // Where the thing itself is found, the parts that only mention the words wait behind "Show all" (one of each group stands), so the

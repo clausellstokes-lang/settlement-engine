@@ -18,13 +18,13 @@ import { institutionSupply } from '../supply/institutionSupply.js';
 
 /** The services the catalogue gives an institution, by their own names. @param {string} name @returns {string[]} */
 export function servicesOfInstitution(name) {
-  const menu = /** @type {Record<string, unknown>} */ (/** @type {any} */ (INSTITUTION_SERVICES)[name] || {});
+  const menu = /** @type {Record<string, Record<string, unknown>>} */ (/** @type {unknown} */ (INSTITUTION_SERVICES))[name] || {};
   return Object.keys(menu);
 }
 /** @param {string} name a stored name @returns {string[]} */
 const houseNames = (name) => [String(institutionHouseLabel({ name })), String(institutionDisplayName({ name })), name, ...earlierPrintedNames(name)];
 
-/** @param {string} name a stored name @param {{ names?: string[], kinds?: string[], text?: string[], raw?: any }} [more] what the list prints of it besides @returns {ListThing} */
+/** @param {string} name a stored name @param {{ names?: string[], kinds?: string[], text?: string[], raw?: unknown }} [more] what the list prints of it besides @returns {ListThing} */
 export function institutionThing(name, { names = [], kinds = [], text = [], raw = name } = {}) {
   const supply = institutionSupply(name);
   return {
@@ -50,7 +50,7 @@ function housesOfGood(good) {
   return housesByGood.get(good.toLowerCase()) || [];
 }
 
-/** @param {string} name a stored name @param {{ names?: string[], kinds?: string[], text?: string[], near?: string[], raw?: any }} [more] @returns {ListThing} */
+/** @param {string} name a stored name @param {{ names?: string[], kinds?: string[], text?: string[], near?: string[], raw?: unknown }} [more] @returns {ListThing} */
 export function goodThing(name, { names = [], kinds = [], text = [], near = [], raw = name } = {}) {
   const printed = String(goodNamePrinted(name));
   return { type: 'good', names: [...new Set([...names, printed, name])], kinds, text, near: [...new Set([...near.map((h) => String(institutionHouseLabel({ name: h }))), ...housesOfGood(printed)])], raw };
