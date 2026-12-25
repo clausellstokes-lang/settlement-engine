@@ -1,7 +1,8 @@
 # ECONOMICS NAMES ONLY WHAT THE SETTLEMENT REALLY HAS: STATE
 
 Lane: `lane/economics-true-2026-12-25`, from `lane/coherence-2026-12-24` at 70f48e47.
-PAUSED by the chair's word. Step 1 (E1 to E6, E7 a to c) is written and wired, not finished. Step 2 (E7 d, the draw) is not begun.
+The base is now `lane/coherence-2026-12-24` at e604dbd5d4, merged in. Step 1 (E1 to E6, E7 a to c) is written and wired; step 2 (E7 d, the draw)
+is written, see "The draw". Still open: the comparison of the reds with the base, the proof at full size, the breaker agent.
 
 ## What stands, and which checks ran
 - `npm run typecheck:ratchet` (167, ceiling 167) and `npm run typecheck:domain:strict` (1113, ceiling 1113) passed on the wired
@@ -60,6 +61,15 @@ lint/samenessHideable.walker (5), lint/proseNumerics (3), lint/sourceCitationInt
 generators/coherenceAgreeCures (3), property/editCorpusRatchet (6), lint/economyReadModelCoverage.walker (1), domain/corpusEcoTailGuards (13),
 domain/viabilityTruePage (20). Likely this lane's own: economyReadModelCoverage ("every economy reader is classified": the new reader is not in its list).
 The files after these in the sweep did not run.
+
+## Added by the second builder
+- `aiGrounding.js` reads the chains a page prints. `viewModelBodySlices.js` near line 307 hands on a list nobody reads: left as it is.
+  `economyStateProse.js :: weakUpstreamNoun` gets the page's chains through the desks. `src/domain/dossier/dossierSearch.js` lists no supply chain of
+  Economics (it lists the resource chains of the Resources page), so there is nothing to leave out there.
+- A service is named on a card as Services names it in this place: "Armed combat" where a culture has no gladiators (`chainOutputsOnCard`).
+- The maker's own choice of goods is read in one place, `chainCarrier.js :: makersGoodsOf`: the edits of a settlement and the choices made before the
+  forging. What they add is printed whatever the draw or Services says; what they take off does not pass.
+- "Brought in" keeps a card only where a maker of the ware stands (a trader with nothing passing makes nothing).
 
 ## Not begun
 - E4's list for the chair (what Services lacks) with how often each happens. First candidates, from `friday-game`: a tavern that stables horses,

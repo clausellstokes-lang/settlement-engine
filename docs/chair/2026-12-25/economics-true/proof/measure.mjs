@@ -29,10 +29,12 @@ async function measure({ root, each, lane }) {
   const { tradeListsAsPrinted } = await that('src/domain/display/tradeListDisplay.js');
   const crisis = await that('src/domain/display/economicsCrisisMarks.js');
   const { neededNamesOf } = await that('src/domain/display/criticalImportsShown.js');
-  const { servicesShownOf } = await that('src/domain/display/townOffers.js');
+  const { servicesShownOf, townOffersOf } = await that('src/domain/display/townOffers.js');
   const page = await that('src/domain/display/chainsOnPage.js').catch(() => null);
   const { DERIVED_OFFERS, OFFER_FAMILIES, outputKindOf } = await here('src/data/townOffers.js');
   const { PASSING_TRADE, PASSING_ROUTES } = await here('src/data/passingTrade.js');
+  const { SUPPLY_GOODS } = await here('src/data/supplyGoods.js');
+  const { RESOURCE_DATA } = await here('src/data/resourceData.js');
   const { chainCarrierOf } = await here('src/domain/facts/chainCarrier.js');
   await loadGenerationLawPayloads();
   const tally = {};
@@ -51,7 +53,8 @@ async function measure({ root, each, lane }) {
     const tradedHere = (row) => row.trades.some((h) => live.has(h.toLowerCase())) && (row.arcane ? true : PASSING_ROUTES.includes(route));
 
     for (const audience of ['player', 'owner']) {
-      const rows = new Set(Object.values(servicesShownOf(town, { audience })).flat().map((s) => String(s?.name ?? s).toLowerCase()));
+      // each row by the name the page prints and by the catalogue's own (a culture may call "Gladiator training" "Fighter training")
+      const rows = new Set([...Object.values(servicesShownOf(town, { audience })).flat(), ...townOffersOf(town, { audience })].map((s) => String(s?.name ?? s).toLowerCase()));
       const sold = (label) => Object.entries(OFFER_FAMILIES).filter(([, f]) => f.labels.some((l) => l.toLowerCase() === label.toLowerCase()))
         .some(([key, f]) => [...f.services, ...DERIVED_OFFERS.filter((d) => d.family === key).map((d) => d.name)].some((s) => rows.has(s.toLowerCase())));
       const seen = [...tradeListsAsPrinted(town, { audience }).exports.map(bare)];
@@ -63,9 +66,15 @@ async function measure({ root, each, lane }) {
     }
     for (const chain of chains) {
       const row = PASSING_TRADE[chain.chainId];
-      const house = ['transit', 'none'].includes(chainCarrierOf(chain, town).kind) === false;
+      const house = ['own', 'substitute'].includes(chainCarrierOf(chain, town).kind);
       const ground = chain.resourceKey && (town.config?.nearbyResources ?? []).includes(chain.resourceKey);
-      const bought = row && [...lists.arriving, ...lists.imports].some((g) => (row.bought ?? []).includes(bare(g).toLowerCase().replace(/ /g, '_')));
+      const maker = row && row.makes.some((h) => live.has(h.toLowerCase()));
+      const bought = maker && [...lists.arriving, ...lists.imports].some((g) => row.bought.some((key) => SUPPLY_GOODS[key].names.some((n) => n.toLowerCase() === bare(g).toLowerCase())));
+      // any chain of any ground: its own, a stand-in, bought in (by the trade lists' own words), or carried through
+      const known = [...lists.arriving, ...lists.imports].map((g) => bare(g).toLowerCase());
+      const wants = [chain.resource, ...(RESOURCE_DATA[chain.resourceKey]?.commodities ?? [])].map((w) => String(w ?? '').replace(/_/g, ' ').toLowerCase()).filter(Boolean);
+      if (!row && chain.resourceKey && !ground && !chain.substituteActive && !(RESOURCE_DATA[chain.resourceKey]?.requires ?? []).includes(route)
+        && !(chain.chainId === 'crossroads_trade' && PASSING_ROUTES.includes(route)) && !known.some((g) => wants.some((w) => g.includes(w)))) add('2. chains shown on nothing the settlement has, buys or carries through', chain.chainId);
       if (row && !house && !ground && !bought && !tradedHere(row)) add('2. chains shown on nothing the settlement has, buys or carries through', chain.chainId);
       if (chain.passes ?? (row && !house && chain.status === 'entrepot')) {
         add('4. wares passing through (chains marked Transit)', chain.chainId);

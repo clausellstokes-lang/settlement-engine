@@ -15,6 +15,7 @@
  */
 import { chainStandingOf } from './tradeListDisplay.js';
 import { chainCarrierOf, passingTradeOf } from '../facts/chainCarrier.js';
+import { PASSING_TRADE } from '../../data/passingTrade.js';
 
 /** @typedef {Record<string, unknown> & { status?: string, label?: string, needKey?: string, chainId?: string }} ChainRow */
 /** The states that say a chain is at work, though it may be short of something. */
@@ -35,7 +36,8 @@ function onPage(chain, town) {
     // a ware on its way through is held up by nothing the place lacks: only a crisis stops it, and the crisis is read apart
     return passing ? { ...chain, status: 'entrepot', supply: undefined, upstreamNote: null, processingInstitutions: [...passing.houses], outputs: [...passing.wares], passes: true } : null;
   }
-  if (chain.entrepot !== true || !AT_WORK.has(String(chain.status)) || !['transit', 'none'].includes(chainCarrierOf(chain, town).kind)) return chain;
+  const ware = Object.prototype.hasOwnProperty.call(PASSING_TRADE, String(chain.chainId)); // a ware the forge drew as not passing says entrepot: false
+  if ((chain.entrepot !== true && !ware) || !AT_WORK.has(String(chain.status)) || ['own', 'substitute'].includes(chainCarrierOf(chain, town).kind)) return chain;
   if (standing === 'bought') return { ...chain, status: 'vulnerable', supply: { state: 'bought', wares: [] } };
   return chain.status === 'entrepot' ? { ...chain, status: 'operational' } : chain;
 }

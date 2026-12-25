@@ -259,7 +259,9 @@ import { chainsWorking, WORKING_CHAIN_STATUSES } from '../facts/chainWorking.js'
 export function chainOutputsOnCard(chain, town, options = {}) {
   const made = (/** @type {string[]} */ outs) => outs.filter((o) => o !== 'Transit trade profit'); // row 615: a profit is nothing a house makes
   const card = made(cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), options)));
-  if (card.length > 0 || !town) return card;
+  if (!town) return card;
+  // a service is named as the Services page names it in this place ("Armed combat" where nobody fights as a gladiator)
+  if (card.length > 0) return card.map((o) => churchLineShown(o, /** @type {never} */ (town)));
   // E3: a card that named only services the settlement does not sell names what its own institutions do sell, or nothing
   const before = made(chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { ...options, magicRule: false }));
   if (before.length === 0 || chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), options).length > 0) return [];

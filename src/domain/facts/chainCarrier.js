@@ -36,6 +36,7 @@ export function chainCarrierOf(chain, record) {
 }
 
 import { PASSING_TRADE, PASSING_ROUTES } from '../../data/passingTrade.js';
+import { supplyGoodsOfName } from '../../data/supplyGoods.js';
 import { institutionMatchesProcessor } from '../institutions/processorMatch.js';
 import { institutionMatchesKeyword } from '../institutions/institutionCategory.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -63,22 +64,48 @@ export function passingHousesOf(chainId, institutions, route) {
 }
 
 /**
+ * THE MAKER'S OWN CHOICE OF TRADE GOODS, which wins over every draw: what they put on the exports and what they took off, by the
+ * goods' names in small letters. Two places hold it: the edits of a settlement (`config.customTradeGoods`) and the choices made
+ * before the forging (`config._goodsToggles`, `<size>_good_<name>`), read as the forge reads them: the size's own choice, else a
+ * good forced at any size, else one excluded at any.
+ * @param {unknown} record the settlement record @returns {{ added: string[], removed: string[] }}
+ */
+export function makersGoodsOf(record) {
+  const s = /** @type {{ tier?: unknown, config?: { customTradeGoods?: Record<string, unknown> | null, _goodsToggles?: Record<string, { allow?: unknown, force?: unknown } | null> | null } | null }} */ (record && typeof record === 'object' ? record : {});
+  const own = s.config?.customTradeGoods ?? {}, toggles = s.config?._goodsToggles ?? {};
+  const names = (/** @type {unknown} */ list) => (Array.isArray(list) ? list : []).map((x) => String(x).replace(/(?:\s*\([^)]*\))+$/, '').trim().toLowerCase());
+  const removed = names(own.removed), added = [...names(own.exports), ...names(own.transit)].filter((good) => !removed.includes(good));
+  const edited = new Set([...added, ...removed]); // an edit of the settlement comes after the choices it was forged with
+  for (const name of new Set(Object.keys(toggles).map((key) => /_good_(.+)$/.exec(key)?.[1] ?? '').filter(Boolean))) {
+    if (edited.has(name.toLowerCase())) continue;
+    const here = toggles[`${s.tier}_good_${name}`], all = Object.entries(toggles).filter(([key]) => key.endsWith(`_good_${name}`)).map(([, choice]) => choice);
+    const forced = here?.force === true || (here?.allow !== false && all.some((choice) => choice?.force === true));
+    if (forced) added.push(name.toLowerCase());
+    else if (all.some((choice) => choice?.allow === false)) removed.push(name.toLowerCase());
+  }
+  return { added, removed };
+}
+/** Whether a name the maker chose is this ware: the same name, a longer one that holds it (as the forge strikes an export), or the same good of the catalogue by another name. @param {string} good @param {string} ware */
+const isTheGood = (good, ware) => ware.toLowerCase().includes(good) || (supplyGoodsOfName(good) !== null && String(supplyGoodsOfName(good)) === String(supplyGoodsOfName(ware)));
+
+/**
  * WHAT PASSES THROUGH HERE ON A CHAIN'S ACCOUNT (E7), or null: the wares, and the institutions that carry them. Only a chain
  * flagged `entrepot` that lives on nothing the settlement has (`chainCarrierOf`: `transit` or `none`), never one on its own
- * ground, used up or not. A good the maker took off the trade lists (`config.customTradeGoods.removed`) does not pass.
+ * ground, used up or not. A good the maker took off the trade lists (`makersGoodsOf`) does not pass.
  * @param {unknown} chain one of `economicState.activeChains` @param {unknown} record the settlement record
  * @returns {{ wares: ReadonlyArray<string>, houses: ReadonlyArray<string> } | null}
  */
 export function passingTradeOf(chain, record) {
   const c = /** @type {{ chainId?: unknown, entrepot?: unknown, resourceKey?: unknown, outputs?: unknown } | null} */ (chain && typeof chain === 'object' ? chain : null);
   if (!c || c.entrepot !== true || !['transit', 'none'].includes(chainCarrierOf(c, record).kind)) return null;
-  const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown, customTradeGoods?: { removed?: unknown } | null } | null, economicState?: { tradeAccess?: unknown } | null }} */ (record && typeof record === 'object' ? record : {});
+  const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown } | null, economicState?: { tradeAccess?: unknown } | null }} */ (record && typeof record === 'object' ? record : {});
   if (typeof c.resourceKey === 'string' && Array.isArray(s.config?.nearbyResources) && s.config.nearbyResources.map(String).includes(c.resourceKey)) return null;
   const id = String(c.chainId ?? '');
   const houses = passingHousesOf(id, liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)), s.config?.tradeRouteAccess ?? s.economicState?.tradeAccess);
   if (houses.length === 0) return null;
-  const removed = new Set((Array.isArray(s.config?.customTradeGoods?.removed) ? s.config.customTradeGoods.removed : []).map((x) => String(x).replace(/\s*\(transit\)\s*$/i, '').trim().toLowerCase()));
-  if ((Array.isArray(c.outputs) ? c.outputs : []).some((o) => removed.has(String(o).toLowerCase()))) return null;
-  const wares = PASSING_TRADE[id].wares.filter((ware) => !removed.has(ware.toLowerCase()));
+  const { removed } = makersGoodsOf(record);
+  const struck = (/** @type {unknown} */ name) => removed.some((good) => isTheGood(good, String(name)));
+  if ((Array.isArray(c.outputs) ? c.outputs : []).some(struck)) return null;
+  const wares = PASSING_TRADE[id].wares.filter((ware) => !struck(ware));
   return wares.length > 0 ? { wares, houses: houses.map((h) => String(h.name ?? '')) } : null;
 }
