@@ -17,6 +17,7 @@ import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 // (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
 // This file reads the section drawn: the build's switch is set on before the modules load (the search index is built at
 // load), and again before each case where the file clears its stubs; every assertion is as it was.
+// The Calamity section is hidden in the same way since 2026-12-25 (compendiumCalamityShown): it is read here drawn, by the same switch.
 vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); vi.stubEnv('VITE_COMPENDIUM_CALAMITY_SHOWN', 'true'); });
 import { render, cleanup, act, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';

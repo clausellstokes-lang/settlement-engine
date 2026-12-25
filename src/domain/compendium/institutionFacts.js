@@ -12,14 +12,17 @@
  *   size      institutionalCatalog.js — the one tier the catalogue places the name at
  *   priority  the one of the Forge's five priorities that makes it likelier, asked of the rule that reads them
  *             (generators/institutionProbability.js :: getBaseChance); null where none does, and for a Core one
- *   backing   institutionBacking.js :: backingRowFor — archetype shares, largest first
- *   services  institutionServices.js :: INSTITUTION_SERVICES — the service names, exact name
+ *   core      the sizes at which the catalogue makes it Core, smallest first; null where none does
+ *   backing   institutionBacking.js :: backingRowFor — archetype shares, largest first; null for a house of no weight, which backs nobody
+ *   services  institutionServices.js :: INSTITUTION_SERVICES — the service names, by the key the forge itself resolves
+ *             (data/serviceCatalogKey.js :: resolveServiceCatalogKey)
  *   needs, makes, flowsInto  the institution's recipe (domain/supply/institutionSupply.js): what it can't work without, the
  *             goods it makes, and the institutions that need, want or use them
  */
-import { INSTITUTION_FAMILIES, INSTITUTION_TIERS } from '../../data/institutionalCatalog.js';
+import { INSTITUTION_FAMILIES, INSTITUTION_TIERS, institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
+import { resolveServiceCatalogKey } from '../../data/serviceCatalogKey.js';
 import { getBaseChance } from '../../generators/institutionProbability.js';
 import { alternativesPrinted, institutionSupply } from '../supply/institutionSupply.js';
 import { compareCodepoint } from '../deterministicSort.js';
@@ -35,8 +38,15 @@ for (const fam of INSTITUTION_FAMILIES) {
   }
 }
 
-/** lower-cased service-table key -> its key. */
-const SERVICE_KEY = new Map(Object.keys(INSTITUTION_SERVICES).map((k) => [k.toLowerCase(), k]));
+/** lower-cased name -> the sizes at which its row is Core, smallest first. @type {Map<string, string[]>} */
+const CORE_BY_NAME = new Map();
+for (const tier of INSTITUTION_TIERS) {
+  for (const shelfRows of Object.values(institutionalCatalog[tier] || {})) {
+    for (const [name, row] of Object.entries(shelfRows || {})) {
+      if (row?.required) CORE_BY_NAME.set(name.toLowerCase(), [...(CORE_BY_NAME.get(name.toLowerCase()) || []), tier]);
+    }
+  }
+}
 
 /** The Forge's five priorities: the setting the rule reads, and the word the Forge prints. @type {ReadonlyArray<readonly [string, string]>} */
 const PRIORITIES = Object.freeze([
@@ -69,6 +79,7 @@ export const backingNames = (backing) => backing.map((b) => BACKER_NAMES[b.arche
 /**
  * @typedef {Object} InstitutionFacts
  * @property {string|null} size                       a tier id (thorp … metropolis)
+ * @property {string[]|null} core                     the sizes at which it is Core, smallest first
  * @property {Array<{ archetype: string, share: number }>|null} backing  largest share first
  * @property {string[]|null} services                 service names, registry order
  * @property {string|null} needs                      what it needs, as a page prints it: "Iron or iron ore, charcoal or coal"
@@ -85,16 +96,17 @@ export function institutionFacts(inst) {
   const name = String(inst?.name || '');
   const key = name.toLowerCase();
   const row = backingRowFor(name);
-  const backing = row
+  const backing = row && row.weight > 0
     ? Object.entries(row.shares || {})
       .map(([archetype, share]) => ({ archetype, share: Number(share) }))
       .sort((a, b) => b.share - a.share || (a.archetype < b.archetype ? -1 : 1))
     : null;
-  const svcKey = SERVICE_KEY.get(key);
+  const svcKey = name ? resolveServiceCatalogKey(name) : null;
   const services = svcKey ? Object.keys(/** @type {Record<string, object>} */ (INSTITUTION_SERVICES)[svcKey] || {}) : null;
   const supply = institutionSupply(name);
   return {
     size: TIER_BY_NAME.get(key) || null,
+    core: CORE_BY_NAME.get(key) || null,
     backing: backing && backing.length ? backing : null,
     services: services && services.length ? services : null,
     needs: supply?.needs.length ? alternativesPrinted(supply.needs) : null,

@@ -2215,6 +2215,19 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Gear for those who go underground. Warded weapons, silver weapons, and such.", needs: Object.freeze(["magic"]) }),
     Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Gear for those who go underground. Warded weapons, silver weapons, and such.", excludes: Object.freeze(["magic"]) }),
   ]),
+  // COMPENDIUM TRUE (2026-12-25): where magic does not exist nothing compels the truth, so each of the three lines is told without it.
+  "Concentrated gaming houses. Play kept honest by compelled truth.": Object.freeze([
+    Object.freeze({ text: "Concentrated gaming houses. Play kept honest by compelled truth.", needs: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Concentrated gaming houses. Play kept honest by compelled truth.", excludes: Object.freeze(["magic"]) }),
+  ]),
+  "Gaming houses packed together, kept honest by compelled truth.": Object.freeze([
+    Object.freeze({ text: "Gaming houses packed together, kept honest by compelled truth.", needs: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "Gaming houses packed together, kept honest by compelled truth.", excludes: Object.freeze(["magic"]) }),
+  ]),
+  "A great many gaming houses, with compelled truth to enforce fair play.": Object.freeze([
+    Object.freeze({ text: "A great many gaming houses, with compelled truth to enforce fair play.", needs: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "A whole quarter of gaming houses.", twinOf: "A great many gaming houses, with compelled truth to enforce fair play.", excludes: Object.freeze(["magic"]) }),
+  ]),
 });
 
 /**
