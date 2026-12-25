@@ -9,7 +9,7 @@ import { powerSaysOf } from '../../src/domain/display/powerSays.js';
 import { withoutRivalNotes } from '../../src/domain/display/rivalNotes.js';
 import { foldSeat } from '../../src/domain/seat/foldSeat.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { pageOrderOf } from '../../src/lib/powerSays.js';
+import { pageOrderOf } from '../../src/lib/powerSaysRead.js';
 import { standInLines } from '../helpers/powerSaysStandIn.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 

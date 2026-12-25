@@ -35,7 +35,12 @@ import { stabilityBandOf } from './labelBands.js';
 /** @typedef {Readonly<{ pairs: Readonly<Record<string, Cells>>, rest: Cells }>} SpeakerLines */
 /** @typedef {Readonly<Record<string, SpeakerLines>>} PowerLines the speaker -> its lines */
 /** @typedef {{ about: 'self' | 'place' | 'power', of: string, text: string }} SaidRow `of`: the power spoken of by the name in the record, or the word for the settlement */
-/** @typedef {{ row: any, name: string, born: string, kind: string, second: boolean, rules: boolean, power: number, label: string }} Power */
+/** @typedef {{ faction?: unknown, name?: unknown, formerNames?: unknown, contestsNiche?: unknown, of?: unknown }} RosterRow */
+/**
+ * @typedef {{ _seed?: unknown, id?: unknown, name?: unknown, tier?: unknown, economicState?: { prosperity?: unknown } | null,
+ *   powerStructure?: { factions?: unknown, factionRelationships?: unknown, conflicts?: unknown, stability?: unknown, publicLegitimacy?: { label?: unknown } | null } | null }} SaysRecord what is read of a settlement
+ */
+/** @typedef {{ row: RosterRow, name: string, born: string, kind: string, second: boolean, rules: boolean, power: number, label: string, at: number }} Power `at`: its place in the record */
 
 /** The ten that speak, one file each. */
 export const SPEAKERS = Object.freeze(['merchants', 'artisans', 'religion', 'military', 'nobility', 'mages', 'crime', 'elders', 'officials', 'general']);
@@ -69,16 +74,16 @@ const CARES_FOR = Object.freeze({
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
-/** @param {unknown} v @returns {any[]} */
+/** @param {unknown} v @returns {unknown[]} */
 const list = (v) => (Array.isArray(v) ? v : []);
 
-/** Village, town or city: the word a line's `{place}` takes. @param {any} settlement @returns {'village' | 'town' | 'city'} */
+/** Village, town or city: the word a line's `{place}` takes. @param {SaysRecord | null | undefined} settlement @returns {'village' | 'town' | 'city'} */
 export function placeWordOf(settlement) {
   const tier = str(settlement?.tier).toLowerCase();
   return SMALL.includes(tier) ? 'village' : LARGE.includes(tier) ? 'city' : 'town';
 }
 
-/** The speaker a power is. @param {any} row @param {boolean} small @returns {string} */
+/** The speaker a power is. @param {RosterRow | null | undefined} row @param {boolean} small @returns {string} */
 export function speakerOf(row, small) {
   const old = [row?.faction ?? row?.name, ...list(row?.formerNames)].map((name) => basePowerNameAtBirth(String(name ?? '')));
   const power = row?.contestsNiche && row?.of ? gridPowerOf(row.of) : powerOfRow(row) ?? powerOfRow({ faction: old[0], formerNames: old.slice(1) });
@@ -86,45 +91,47 @@ export function speakerOf(row, small) {
   return power && SPEAKERS.includes(power) ? power : 'general';
 }
 
-/** The powers of the record, as this page reads them. @param {any} settlement @returns {Power[]} */
+/** The powers of the record, as this page reads them. @param {SaysRecord} settlement @returns {Power[]} */
 function powersOf(settlement) {
   const small = placeWordOf(settlement) === 'village';
-  return derivePowerStrata(settlement).roster.filter((r) => r.name).map((r) => {
-    const row = /** @type {any} */ (r.faction);
+  return derivePowerStrata(/** @type {Parameters<typeof derivePowerStrata>[0]} */ (settlement)).roster.filter((r) => r.name).map((r, at) => {
+    const row = /** @type {RosterRow} */ (r.faction);
     const kind = speakerOf(row, small);
     const label = str(r.powerLabel).toLowerCase();
     return {
       row, name: r.name, born: str(list(row?.formerNames)[0]) || r.name, kind,
       second: !!row?.contestsNiche && kind !== 'general', rules: r.powerRole === 'ruler', power: Number(r.power) || 0,
-      label: LABELS.includes(label) ? label : powerLabelOf(Number(r.power)).toLowerCase(),
+      label: LABELS.includes(label) ? label : powerLabelOf(Number(r.power)).toLowerCase(), at,
     };
   });
 }
 
-/** How two powers stand to each other: by their tie, else by a quarrel the two are the parties of. @param {any} settlement @param {string} a @param {string} b @returns {string} */
+/** How two powers stand to each other: by their tie, else by a quarrel the two are the parties of. @param {SaysRecord | null | undefined} settlement @param {string} a @param {string} b @returns {string} */
 export function tieBetween(settlement, a, b) {
   const both = (/** @type {unknown} */ pair) => Array.isArray(pair) && pair.includes(a) && pair.includes(b);
-  const ties = list(settlement?.powerStructure?.factionRelationships).filter((tie) => both(tie?.pair) && Object.hasOwn(TIE_OF, String(tie?.type)));
-  if (ties.length) return TIE_OF[ties[0].type];
-  return list(settlement?.powerStructure?.conflicts).some((quarrel) => both(quarrel?.parties)) ? 'rivals' : 'none';
+  const ties = /** @type {Array<{ pair?: unknown, type?: unknown } | null>} */ (list(settlement?.powerStructure?.factionRelationships));
+  const tie = ties.find((each) => both(each?.pair) && Object.hasOwn(TIE_OF, String(each?.type)));
+  if (tie) return TIE_OF[String(tie.type)];
+  const quarrels = /** @type {Array<{ parties?: unknown } | null>} */ (list(settlement?.powerStructure?.conflicts));
+  return quarrels.some((each) => both(each?.parties)) ? 'rivals' : 'none';
 }
 
-/** How the ruler is taken. @param {any} settlement @returns {string} */
+/** How the ruler is taken. @param {SaysRecord | null | undefined} settlement @returns {string} */
 export function standingOf(settlement) {
-  const label = settlement?.powerStructure?.publicLegitimacy?.label;
-  return Object.hasOwn(STANDING_OF, String(label)) ? STANDING_OF[label] : 'tolerated';
+  const label = String(settlement?.powerStructure?.publicLegitimacy?.label);
+  return Object.hasOwn(STANDING_OF, label) ? STANDING_OF[label] : 'tolerated';
 }
 
-/** What a kind sees first of the settlement on a day without a crisis. @param {any} settlement @param {string} kind @returns {string} */
+/** What a kind sees first of the settlement on a day without a crisis. @param {SaysRecord | null | undefined} settlement @param {string} kind @returns {string} */
 export function placeCellOf(settlement, kind) {
   const purse = prosperityLabelOf(settlement?.economicState?.prosperity).toLowerCase();
-  const band = stabilityBandOf(settlement?.powerStructure?.stability);
+  const band = stabilityBandOf(str(settlement?.powerStructure?.stability));
   const peace = !band || CALM.includes(band) ? '' : FORCED.includes(band) ? 'forced' : 'uneasy';
   const stands = [Object.hasOwn(PURSE_OF, purse) ? PURSE_OF[purse] : '', peace];
   return CARES_FOR[kind].find((cell) => stands.includes(cell)) ?? 'quiet';
 }
 
-/** The cells a speaker is asked for when it speaks of another power, the truest first. @param {Power} me @param {Power} them @param {any} settlement @returns {Array<{ of: string | null, cell: string }>} `of`: the power spoken of in `pairs`, null in `rest` */
+/** The cells a speaker is asked for when it speaks of another power, the truest first. @param {Power} me @param {Power} them @param {SaysRecord} settlement @returns {Array<{ of: string | null, cell: string }>} `of`: the power spoken of in `pairs`, null in `rest` */
 export function cellsAbout(me, them, settlement) {
   const weight = them.power >= me.power ? 'more' : 'less';
   const pair = (/** @type {string} */ of) => {
@@ -133,26 +140,26 @@ export function cellsAbout(me, them, settlement) {
     return [...new Set([tie, 'none'])].map((each) => ({ of, cell: `${seat}.${weight}.${each}` })); // LOOSER: a tie left unsaid is no untruth
   };
   if (me.kind === 'general') return pair('anyone');
-  if (me.kind === them.kind) return [{ of: null, cell: me.second && !(them.second && settlement.powerStructure.factions.indexOf(me.row) < settlement.powerStructure.factions.indexOf(them.row)) ? 'own.second' : 'own.first' }];
+  if (me.kind === them.kind) return [{ of: null, cell: me.second && !(them.second && me.at < them.at) ? 'own.second' : 'own.first' }];
   if (powerOfRow(them.row) === 'occupiers') return [{ of: null, cell: 'occupiers' }];
   if (them.kind === 'general') return [{ of: null, cell: `other.${weight}` }];
   return pair(them.kind);
 }
 
-/** The rows of every power. @param {any} settlement @param {PowerLines} lines @param {{ order?: ReadonlyArray<string>, onAsk?: (kind: string, of: string | null, cell: string, left: number) => void }} [options]
+/** The rows of every power. @param {SaysRecord | null | undefined} settlement @param {PowerLines} lines @param {{ order?: ReadonlyArray<string>, onAsk?: (kind: string, of: string | null, cell: string, left: number) => void }} [options]
  *   order: the names as the page lists them (the record's own order where none is handed); onAsk: told of each cell asked, and how many of its lines were still unsaid
  * @returns {Map<string, SaidRow[]>} */
 export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
   /** @type {Map<string, SaidRow[]>} */
   const out = new Map();
-  const powers = settlement?.powerStructure ? powersOf(settlement) : [];
-  if (!powers.length || !lines) return out;
+  if (!settlement?.powerStructure || !lines) return out;
+  const powers = powersOf(settlement);
   const word = placeWordOf(settlement);
   const seed = str(settlement._seed) || str(settlement.id) || str(settlement.name);
   const size = word === 'village' ? 'small' : 'large';
   const standing = standingOf(settlement);
   const crises = crisisOf(settlement).kinds;
-  const place = (/** @type {Power} */ p) => { const at = order.indexOf(p.name); return at < 0 ? powers.length + powers.indexOf(p) : at; };
+  const place = (/** @type {Power} */ p) => { const at = order.indexOf(p.name); return at < 0 ? powers.length + p.at : at; };
   const listed = [...powers].sort((a, b) => place(a) - place(b));
   const shown = [...listed.filter((p) => p.rules), ...listed.filter((p) => !p.rules)];
   /** @type {Set<string>} */
@@ -164,8 +171,8 @@ export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
     let spare = '';
     for (const { of, cell } of cells) {
       const from = of === null ? speaker?.rest : speaker?.pairs?.[of];
-      const pool = from && Object.hasOwn(from, cell) ? list(from[cell]) : [];
-      const ranked = rankRendezvous(pool, `${seed}::${me.born}::${about}`, (line) => line).map((line) => String(line).replaceAll('{place}', word));
+      const pool = from && Object.hasOwn(from, cell) ? from[cell] : [];
+      const ranked = rankRendezvous(pool, `${seed}::${me.born}::${about}`, (line) => line).map((line) => line.replaceAll('{place}', word));
       const free = ranked.filter((line) => !said.has(line));
       onAsk?.(me.kind, of, cell, free.length);
       if (free.length) { said.add(free[0]); return free[0]; }

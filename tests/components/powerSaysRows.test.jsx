@@ -10,7 +10,8 @@ vi.mock('../../src/data/powerSays/index.js', async () => ({ POWER_LINES: (await 
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
 import { blocksRead } from '../../src/components/changeLog/pageRead.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
-import { loadPowerSays, pageOrderOf } from '../../src/lib/powerSays.js';
+import { loadPowerSays } from '../../src/lib/powerSays.js';
+import { pageOrderOf } from '../../src/lib/powerSaysRead.js';
 import { enumerateDossierObjects, rankDossierObjects, MATCH } from '../../src/domain/dossier/dossierSearch.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
