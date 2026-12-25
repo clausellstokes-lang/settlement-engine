@@ -532,6 +532,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "Since nobody can agree who runs the {place}, we've turned out to have a great many cousins.",
       "Orders come from all sides. Some have our name on, and we never gave them.",
     ],
+    'crisis.politically_fractured.rules': [
+      "There are people at our own table who say somebody else is in charge. They still ask us for the salt.",
+      "When we send for somebody he comes, if nobody else has sent for him first.",
+    ],
     'crisis.indebted': [
       "Strangers came to look over the {place} they've lent to. They looked at our house longest.",
       "The rents come in, and somebody else counts them before we do.",
@@ -551,6 +555,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.succession_void': [
       "There's nobody left to give way to. People bump into each other in doorways.",
       "People have started being very nice to our eldest.",
+    ],
+    'crisis.succession_void.rules': [
+      "There's a paper for every one of our cousins, saying it ought to be them.",
+      "Nobody's to sit in the big chair till it's settled. We've had to get two of the cousins out of it.",
     ],
     'crisis.monster_pressure': ["We've people from the far fields in the good bedrooms, and their hens, and nobody's said for how long."],
     'crisis.insurgency': [

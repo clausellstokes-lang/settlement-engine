@@ -471,6 +471,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "One lot tells us to get on with it and the next lot tells us to put it out.",
       "We wrote down what they'd all agreed, and by supper they each remembered it differently.",
     ],
+    'crisis.politically_fractured.rules': [
+      "We've been asked to prove we're in charge. How would you?",
+      "Every second person we meet says they run this {place}. We'd thought it was us.",
+    ],
     'crisis.indebted': [
       "We seem to be the only people here who've read the terms of the debt.",
       "Since the debt, people keep bringing us old spoons to turn into gold. We give them back polished.",
@@ -490,6 +494,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.succession_void': [
       "Every time a crow lands on something we're asked which of them it means.",
       "We've been looking up how it was settled last time, and we'd sooner not say.",
+    ],
+    'crisis.succession_void.rules': [
+      "They want us to look in a bowl and say who's next. We've told them it's soup.",
+      "We said we'd stand in for an evening, and we've not had a quiet one since.",
     ],
     'crisis.monster_pressure': [
       "What's out there has habits. We've told everyone what they are and asked them to stay in.",

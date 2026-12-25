@@ -208,11 +208,19 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "We used to meet after dark. Now we meet while we're doing the washing.",
     ],
     'crisis.politically_fractured': ["Who ought to run the {place}? It depends which end of our table you sit at."],
+    'crisis.politically_fractured.rules': [
+      "When we give an order somebody gives another one, to be on the safe side.",
+      "Some of them still say good morning as if we're in charge. The rest cross the road to say it to somebody else.",
+    ],
     'crisis.indebted': ["Can anybody show us one thing in this {place} that all that money bought?"],
     'crisis.recently_betrayed': ["It wasn't us who sold the {place}. We asked each other, and we wish we hadn't."],
     'crisis.infiltrated': ["The newest one's ever so helpful. We've got him washing up till we're sure."],
     'crisis.plague_onset': ["We've been told to keep apart. We've never been any good at it."],
     'crisis.succession_void': ["We went up to ask for something and there was nobody left to tell us no."],
+    'crisis.succession_void.rules': [
+      "We only said we'd lock up at night till somebody was chosen.",
+      "Somebody asks us every morning if anyone's been picked yet, and we're the ones who'd know.",
+    ],
     'crisis.monster_pressure': ["None of ours goes out alone now, and at dusk somebody stands at the door till the last one's in."],
     'crisis.insurgency': ["One of ours didn't come home, and the big knife's gone."],
     'crisis.religious_conversion': ["Two of us went to see what the new prayers were like. We've not had them back."],
@@ -222,5 +230,52 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "If ours have to go we want them kept together. We can't get anybody to promise.",
     ],
     'crisis.mass_migration': ["The new people mind each other's bundles. We like them already."],
+    'place.occupiers': [
+      "Nobody's sat down at a table with us since we came.",
+      "Everybody here does as they're told, an hour late.",
+      "We were told we'd be home by harvest. They didn't say which one.",
+      "They mend our boots ever so politely, and it takes them a month.",
+      "We've learnt their word for bread and their word for sorry. They look surprised at the second one.",
+    ],
+    'crisis.famine.own': [
+      "We count it every night, and it never comes out the way we'd hoped.",
+      "There's always somebody at our door, and it's never for themselves they're asking.",
+      "If we hand it all out now there's none next month. You try saying that to somebody's face.",
+    ],
+    'crisis.indebted.own': [
+      "We only come to watch. It's funny how they all look at us before they buy anything.",
+      "Everybody here tells us about their bad back. It isn't what we came about.",
+      "We always get the good chair, and never a second cup.",
+    ],
+    'crisis.insurgency.own': [
+      "We've asked nicely for years, and there's only so many ways to ask.",
+      "People who wouldn't be seen with us last year sit down next to us now without being asked.",
+      "Our mothers want to know when it'll be over. We keep telling them soon.",
+    ],
+    'crisis.mass_migration.own': [
+      "People here keep asking how long we're staying. We'd packed for good.",
+      "When one of us finds work he asks if they could use two.",
+      "We all go together now to ask about a room. On your own you get told it's gone.",
+    ],
+    'crisis.religious_conversion.breakaway': [
+      "They say our weddings don't count. We've told the couples to carry on.",
+      "We all learnt the words off the same people, and now we can't say them in one room.",
+      "We keep hearing that we left. We thought they did.",
+    ],
+    'crisis.religious_conversion.new': [
+      "We've had to move the beds out to fit everybody in for prayers.",
+      "People come in the back way and say they're only dropping something off.",
+      "Somebody's mother came to fetch him home, and she stayed for the singing.",
+    ],
+    'crisis.religious_conversion.old': [
+      "There's more of us at the new prayers than you'd think, all looking at our feet.",
+      "If somebody stops in the road and takes a long time over his shoe, he's one of ours.",
+      "We say the new words out loud, and our own ones on the way home.",
+    ],
+    'crisis.slave_revolt.own': [
+      "They ask what we want, as if we hadn't been telling them for years.",
+      "We used to be counted every night. Some of us still stand up when it gets dark.",
+      "Some of us still wake at the old hour, and lie there because we can.",
+    ],
   },
 }));

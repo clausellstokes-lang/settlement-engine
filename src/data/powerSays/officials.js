@@ -299,6 +299,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     ],
     'crisis.occupied': ["Every letter gets another seal on it now, from somebody who can't read it."],
     'crisis.politically_fractured': ["We're leaving the name off the top of things till they've settled whose it is."],
+    'crisis.politically_fractured.rules': [
+      "We send out a letter, and the next day there's another one saying take no notice.",
+      "There are a few lists going about now. Ours is the one with the names spelt right.",
+    ],
     'crisis.indebted': [
       "We send the money off, and a letter comes back to say how much more there is.",
       "The people we owe have a man going through our books. He licks his finger before every page.",
@@ -312,6 +316,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.succession_void': [
       "There's a pile to sign and nobody to sign it.",
       "We still open up every morning, and people look in to see if there's anybody there.",
+    ],
+    'crisis.succession_void.rules': [
+      "We leave a gap at the bottom of every letter for whoever it turns out to be.",
+      "Things go on as they did before. If you ask us on whose word, we have to look it up.",
     ],
     'crisis.monster_pressure': ["We've a new list, of who's gone out by the road and who's come back."],
     'crisis.insurgency': [

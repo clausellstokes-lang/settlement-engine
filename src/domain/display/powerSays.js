@@ -12,6 +12,10 @@
  * names read as the new one); the folk are the elders of a small place and the officials of a larger one; a second group speaks
  * as the kind it was minted of; the occupiers and every other power speak as `general`.
  *
+ * WHO RULES AND WHO CAME WITH A CRISIS SEE IT FROM THE INSIDE (`cellsOfToday`): the occupiers speak of the settlement they hold, a power
+ * that its crisis raised speaks of that crisis as its own, and the one in the seat has lines of its own where nobody has been chosen
+ * to rule or nobody agrees who does.
+ *
  * WHICH LINE OF A CELL. By the settlement's own id, which its birth gives it and every copy keeps (never by its seed, which a shared
  * copy does not hold), and by the two that speak and are spoken of: one of the known powers by its kind, since a settlement has one of each, a second group or
  * any other by its name as first given. So the maker's page and a shared one choose alike, and a new name changes no word. It goes
@@ -24,11 +28,13 @@
  * @enforced-by tests/domain/display/powerSays.test.js
  */
 import { basePowerNameAtBirth } from '../../data/basePowerNames.js';
-import { gridPowerOf } from '../../data/governmentGrid.js';
+import { blocOldName } from '../../data/blocNames.js';
+import { CRISIS_ROWS, gridPowerOf } from '../../data/governmentGrid.js';
 import { rankRendezvous } from '../../kernel/proseHash.js';
 import { derivePowerStrata } from '../dossier/powerStrata.js';
 import { powerLabelOf } from '../factions/powerBands.js';
-import { crisisOf } from '../facts/crisisKind.js';
+import { crisisContainer, crisisOf } from '../facts/crisisKind.js';
+import { migrationDirectionOfStress } from '../migrationDirection.js';
 import { prosperityLabelOf } from '../prosperityRank.js';
 import { powerOfRow } from '../seat/majorPowers.js';
 import { stabilityBandOf } from './labelBands.js';
@@ -55,6 +61,15 @@ export const TIES = Object.freeze(['friends', 'rivals', 'none']);
 export const LABELS = Object.freeze(['dominant', 'strong', 'significant', 'minor', 'suppressed']);
 export const STANDINGS = Object.freeze(['backed', 'tolerated', 'doubted']);
 export const PLACES = Object.freeze(['poor', 'rich', 'uneasy', 'forced', 'quiet']);
+/** The crises of rule itself: whoever holds the seat has lines of its own in them (`crisis.<kind>.rules`). */
+export const RULE_CRISES = Object.freeze(['politically_fractured', 'succession_void']);
+/** A power that a crisis raised, by the name it was born with -> its cell in the lines of `general`: that crisis from the inside. @type {Readonly<Record<string, string>>} */
+export const INSIDE = Object.freeze({
+  ...Object.fromEntries(CRISIS_ROWS.rebels.map((name) => [name, 'crisis.insurgency.own'])),
+  'Revolt Leadership': 'crisis.slave_revolt.own', 'Grain Holders': 'crisis.famine.own', "Creditor's Representative": 'crisis.indebted.own',
+  "Newcomers' Settlement": 'crisis.mass_migration.own', 'New Faith Community': 'crisis.religious_conversion.new',
+  'Reform Congregation': 'crisis.religious_conversion.breakaway', 'Underground Old Faith': 'crisis.religious_conversion.old',
+});
 
 const SMALL = Object.freeze(['thorp', 'thorpe', 'hamlet', 'village']);
 const LARGE = Object.freeze(['city', 'metropolis']);
@@ -168,6 +183,22 @@ export function cellsAbout(me, them, settlement) {
   return pair(them.kind);
 }
 
+/** The crises they speak of, in the record's order. People who leave are none: the lines of a migration are of those who arrive. @param {SaysRecord} settlement @returns {string[]} */
+function crisesOf(settlement) {
+  const leaving = migrationDirectionOfStress(crisisContainer(settlement)) === 'departures';
+  return crisisOf(settlement).kinds.filter((kind) => !(leaving && kind === 'mass_migration'));
+}
+
+/** The cells a power is asked for when it speaks of the settlement as it is today, the truest first. @param {Power} me @param {SaysRecord} settlement @param {ReadonlyArray<string>} crises @param {number} turn its place on the page: two crises are taken in turns @returns {string[]} */
+export function cellsOfToday(me, settlement, crises, turn) {
+  if (powerOfRow(me.row) === 'occupiers') return ['place.occupiers'];
+  const today = `place.${placeCellOf(settlement, me.kind)}`;
+  const inside = me.kind === 'general' ? INSIDE[String(blocOldName(me.born))] : undefined;
+  if (inside && crises.includes(inside.split('.')[1])) return [inside, today];
+  const kind = crises[turn % crises.length];
+  return kind ? [`crisis.${kind}${me.rules && RULE_CRISES.includes(kind) ? '.rules' : ''}`, today] : [today];
+}
+
 /** The rows of every power. @param {SaysRecord | null | undefined} settlement @param {PowerLines} lines @param {{ order?: ReadonlyArray<string>, onAsk?: (kind: string, of: string | null, cell: string, left: number) => void }} [options]
  *   order: the names as the page lists them (the record's own order where none is handed); onAsk: told of each cell asked, and how many of its lines were still unsaid
  * @returns {Map<string, SaidRow[]>} */
@@ -180,7 +211,7 @@ export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
   const key = str(settlement.id) || str(settlement.name);
   const size = isSmall(settlement) ? 'small' : 'large';
   const standing = standingOf(settlement);
-  const crises = crisisOf(settlement).kinds;
+  const crises = crisesOf(settlement);
   const place = (/** @type {Power} */ p) => { const at = order.indexOf(p.name); return at < 0 ? powers.length + p.at : at; };
   const listed = [...powers].sort((a, b) => place(a) - place(b));
   const shown = [...listed.filter((p) => p.rules), ...listed.filter((p) => !p.rules)];
@@ -217,9 +248,7 @@ export function powerSaysOf(settlement, lines, { order = [], onAsk } = {}) {
       say(me, 'self', rest(`self.${me.label}.${me.rules ? 'rules' : 'not'}.${size}`)),
       me.rules ? say(me, 'seat', rest(`seat.${standing}`)) : null,
     ]);
-    const today = `place.${placeCellOf(settlement, me.kind)}`;
-    const crisis = crises.length ? `crisis.${crises[listed.indexOf(me) % crises.length]}` : '';
-    add('place', word, [say(me, 'place', crisis ? rest(crisis, today) : rest(today))]);
+    add('place', word, [say(me, 'place', rest(...cellsOfToday(me, settlement, crises, listed.indexOf(me))))]);
     for (const them of shown) {
       if (them === me) continue;
       add('power', them.name, [

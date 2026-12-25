@@ -559,6 +559,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "Everybody says they're in charge and nobody will sign for anything.",
       "We've paid for leave to set up from everybody who might be in charge. It adds up.",
     ],
+    'crisis.politically_fractured.rules': [
+      "We've still got the book. It's only that other people have started books of their own.",
+      "Ask for the dues and they tell us they've paid them already, to somebody else.",
+    ],
     'crisis.indebted': [
       "You don't lend a {place} that much and hope for the money back. They'll want something else.",
       "Nobody down the road will sell to us on trust any more. They've heard about the {place}.",
@@ -579,6 +583,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.succession_void': [
       "Nobody's collecting the dues, and you'd think we'd be pleased.",
       "We've a paper signed by somebody who isn't there any more. Is it still good?",
+    ],
+    'crisis.succession_void.rules': [
+      "We're minding things till somebody's chosen. Nobody's said what the minding pays.",
+      "Everyone who'd like to be next has been in to see us, and they'd all like to pay later.",
     ],
     'crisis.monster_pressure': [
       "You pay double for somebody to drive, and they still want to be in before dark.",

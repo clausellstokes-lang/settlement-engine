@@ -3,6 +3,17 @@
 Branch lane/power-says-2026-12-25, cut from lane/join-7-2026-12-25 at dd9d892586. The lane has ended. In it: lane/join-7-2026-12-25 at 96e5bc3c21,
 lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b11aaaa10. No pull request, by the order.
 
+## After the second reader, by the chair
+
+- Seven lines were reworded (points 1 and 2 below, and one more of their kind).
+- Who rules, and who came with a crisis, now sees that crisis from the inside (`cellsOfToday` in src/domain/display/powerSays.js):
+  - the Occupiers have lines of their own about the settlement they hold, in every crisis and in a forced quiet; those who resist them keep the lines of the held;
+  - each power that a crisis raises (the Grain Holders, the Creditors, the Newcomers, the new, the breakaway and the old faith, the Rebels, the risen of an insurgency) has lines of its own about
+    that crisis, whosever turn it is, also under a new name;
+  - in a dispute over who rules, and where nobody has been chosen, the power in the seat has lines of its own, one pair for each of the ten speakers and each of the two crises;
+  - where people leave, nobody speaks of newcomers.
+- 69 new lines, so 3458 stand. Tests: "who rules and who came with a crisis see it from the inside" in tests/domain/display/powerSays.test.js; the helper powerSaysStandIn.js knows the new cells.
+
 ## For the chair
 
 1. Four lines use "a stranger", which the style law strikes (tests/lint/styleLaw, red before this lane, names them now). No line was changed here:
@@ -47,11 +58,11 @@ lane/chair-late-2026-12-25 at dfc6d4ff0a, lane/power-says-lines-2026-12-25 at 8b
 2. "Their own place": the label of the line a power says of itself, there too.
 3. "The thorpe", "The hamlet", "The village", "The town", "The city": the label of the line about the settlement, there too.
 4. "Could contend, bound to the Artisans": in the seat's list and in the power's row; the name is the ruler's.
-5. The 3389 lines of src/data/powerSays/, written on their own lane.
+5. The 3458 lines of src/data/powerSays/: 3389 written on their own lane, 69 by the chair after the second reader.
 
 ## The proof
 
-- The files: 3389 lines, each once; every cell that can be asked holds one and none stands that is never asked; 4 to 24 words, a full stop or a question mark, no slot but {place}, no
+- The files: 3458 lines, each once; every cell that can be asked holds one and none stands that is never asked; 4 to 24 words, a full stop or a question mark, no slot but {place}, no
   exclamation mark, long dash, figure or curly mark, and no name of a power, house, god or office.
 - 300 forged settlements of six sizes, over the real lines and a stand-in: every power has its rows, no sentence twice on a page, none that a conflict, a tie or a description
   says there, nothing written into the record, and the same choice on a copy shared with its secrets.

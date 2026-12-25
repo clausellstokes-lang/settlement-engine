@@ -3,7 +3,7 @@
  * each with "<speaker> <cell> <n>." The cells are the shape the lines are written to; the proof of the real files counts by them too.
  */
 import { CRISIS_KINDS } from '../../src/domain/facts/crisisKind.js';
-import { LABELS, PLACES, SEATS, SPEAKERS, STANDINGS, TIES, WEIGHTS } from '../../src/domain/display/powerSays.js';
+import { INSIDE, LABELS, PLACES, RULE_CRISES, SEATS, SPEAKERS, STANDINGS, TIES, WEIGHTS } from '../../src/domain/display/powerSays.js';
 
 /** Whom a speaker speaks of in `pairs`: every other known power (the elders and the officials never stand together); `general` speaks of anyone. */
 export const spokenOfBy = (speaker) => (speaker === 'general' ? ['anyone']
@@ -17,8 +17,8 @@ export const restCellsOf = (speaker) => [
     .map((size) => `self.${label}.${rules}.${size}`))),
   ...STANDINGS.flatMap((standing) => [`seat.${standing}`, `ruler.${standing}`]),
   ...PLACES.map((place) => `place.${place}`),
-  ...CRISIS_KINDS.map((kind) => `crisis.${kind}`),
-  ...(speaker === 'general' ? [] : [...(['elders', 'officials'].includes(speaker) ? [] : ['own.first', 'own.second']), 'occupiers', 'other.more', 'other.less']),
+  ...CRISIS_KINDS.map((kind) => `crisis.${kind}`), ...RULE_CRISES.map((kind) => `crisis.${kind}.rules`),
+  ...(speaker === 'general' ? ['place.occupiers', ...new Set(Object.values(INSIDE))] : [...(['elders', 'officials'].includes(speaker) ? [] : ['own.first', 'own.second']), 'occupiers', 'other.more', 'other.less']),
 ];
 
 /** @param {number} [count] how many lines a cell holds */

@@ -485,6 +485,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "Every door has a different idea who's in charge just now, and we're polite to all of them.",
       "Everyone who'd like to run the {place} has been round to see us and been given a drink.",
     ],
+    'crisis.politically_fractured.rules': [
+      "Some folk say they run the {place} now. We've asked them how they're finding it.",
+      "We look after our end of things and they look after theirs, and nobody walks home the short way.",
+    ],
     'crisis.indebted': [
       "The whole {place} owes money to somebody who isn't here. We know how that goes.",
       "Whoever comes to collect will be very polite the first time.",
@@ -501,6 +505,10 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
     'crisis.succession_void': [
       "Who's got the keys? Everyone we ask says no a bit too quick.",
       "Everyone wants to know what we'd like. It's the first time anybody's asked.",
+    ],
+    'crisis.succession_void.rules': [
+      "Somebody had to hold the keys till it's settled. We happened to be standing there.",
+      "There's a few who fancy the job, and each of them's been round with something in a basket.",
     ],
     'crisis.monster_pressure': [
       "People open the door at night, see it's only us, and look relieved.",
