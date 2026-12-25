@@ -74,6 +74,13 @@ deploy, send one message with a picture, open it in Account and at the desk, and
   tests/ops/migrationRehearsal.test.js and npm run validate:migration-head. They ask for a chain with no gap; the numbers in ARCHITECTURE.md,
   docs/CURRENT_STATE.md, docs/DEPLOY.md and the rehearsal are written for the joined chain. With a stand-in for 267 all were green but the
   one case that asked the stand-in for its objects. Whoever joins adds 267's own wave to scripts/ops/migrationRehearsalCore.mjs and its row to the test.
-- Red at the start commit already, by the same names: tests/copy/{landingClaimsParity,landingProseGrounding,wordsBuildC.pins}.test.js,
-  tests/components/adminMobileGate.test.jsx, the edge suites engine-generate and engine-version with four type errors (the engine's bundle
-  is not rebuilt).
+- Red at the start commit already, by the same names, run there again in a second worktree: 111 failures in 54 files of tests/lint (all of
+  tests/lint was run but the one closed file; in tests/lint/mutationCoverageManifest.test.js the row this lane owed is written, others' rows
+  are still missing);
+  tests/copy/{landingClaimsParity,landingProseGrounding,wordsBuildC.pins}.test.js; tests/components/adminMobileGate.test.jsx; the edge suites
+  engine-generate and engine-version with four type errors (the engine's bundle is not rebuilt); the size limits of the chunks data-lazy
+  and engine in tests/build/vendorPdfLazy.test.js, by the same byte counts. The first paint is held: the new words load with their pages.
+
+## What is next
+
+Nothing on this lane. The chair reads the words above; the owner's hand has the deploy.
