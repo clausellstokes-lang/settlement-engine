@@ -21,7 +21,7 @@
  */
 
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
 
 // Fire-and-forget / environment helpers.
 vi.mock('../../src/lib/analytics.js', () => ({
@@ -129,8 +129,10 @@ describe('GenerateWizard — Back returns to the entry origin', () => {
 
     await renderWizard();
     fireEvent.click(await screen.findByRole('button', { name: 'Change settings' }));
+    // a visitor's town is asked about as any other since 2026-12-25 (generate/useLeavingCreate.js)
+    fireEvent.click(await screen.findByRole('button', { name: 'Discard' }));
 
-    expect(storeState.clearSettlement).toHaveBeenCalled();
+    await waitFor(() => expect(storeState.clearSettlement).toHaveBeenCalled());
     expect(storeState.setWizardMode).not.toHaveBeenCalled();
   });
 

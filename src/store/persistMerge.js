@@ -16,7 +16,7 @@
  *
  * @param {any} persistedState the rehydrated (partialized) blob from storage
  * @param {any} currentState   the freshly-created store state (all slices + defaults)
- * @param {number} [nowMs]     the clock the anonymous draft's expiry is read against
+ * @param {number} [nowMs]     the clock a visitor's town with no stamp of its own is stamped by
  * @returns {any} the merged state the store adopts on rehydrate
  */
 import { DEFAULT_CONFIG } from './configSlice.js';
@@ -26,37 +26,6 @@ import {
   inferLegacyUserContentTunableIntent,
   normalizeUserContentTunableIntent,
 } from '../domain/content/userContentTunableIntent.js';
-
-/**
- * ⛔ AN UNSAVED ANONYMOUS DRAFT LIVES 24 HOURS (the owner, 2026-10-30: "I want a daily
- * reset. The settlement only persist if they save them."). ROLLING from the generation
- * stamp, never local midnight (chair ruling): a town forged at 23:50 is still on the
- * device at 00:10. An anonymous account cannot save (maxSaves 0), so this is the whole
- * life of an anonymous world. Saved settlements, a signed-in keeper's drafts (never in
- * the envelope) and the paid purchase stash (lib/pendingDossier.js, its own key and its
- * own law) are untouched.
- */
-export const ANON_DRAFT_TTL_MS = 24 * 60 * 60 * 1000;
-
-/**
- * Whether a draft stamped `generatedAt` has outlived its day at `nowMs`.
- *
- * An UNREADABLE stamp answers false: the rehydrate stamps such an envelope (one written
- * before the stamp existed) at adoption, so it expires a day later rather than never, and
- * no other reader meets one. A stamp more than a day in the FUTURE answers true: only a
- * hand edit writes one, and it must not buy a draft a permanent life.
- *
- * @param {unknown} generatedAt the ISO stamp the envelope (or the store root) carries
- * @param {number} nowMs
- * @returns {boolean}
- */
-export function anonDraftExpired(generatedAt, nowMs) {
-  if (typeof generatedAt !== 'string') return false;
-  const bornMs = Date.parse(generatedAt);
-  if (!Number.isFinite(bornMs)) return false;
-  const ageMs = nowMs - bornMs;
-  return ageMs > ANON_DRAFT_TTL_MS || ageMs < -ANON_DRAFT_TTL_MS;
-}
 
 /**
  * The persisted anonymous draft, or null when the blob does not carry a genuine
@@ -106,22 +75,11 @@ export function mergePersistedState(persistedState, currentState, nowMs = Date.n
   // THE ANONYMOUS DRAFT, LIFTED OUT OF ITS ENVELOPE (2026-09-18). The envelope is
   // a TRANSPORT and is consumed here: the draft simply becomes live state.
   //
-  // ⭐ EVERY BOOT ADOPTS IT, WHATEVER THE SESSION TURNS OUT TO BE, and nothing
-  // later takes it away. Rehydrate is synchronous and Supabase resolves the
-  // session a moment afterwards, so this code cannot know who is booting — and it
-  // no longer needs to. A device's anonymous draft belongs to the device; a
-  // signed-in person who finds it on screen keeps it or clears it themselves, and
-  // the projection simply stops writing the envelope while they are signed in
-  // (persistProjection.js). No claim is raised here, because there is nothing left
-  // to settle: the predecessor raised `restoredAnonDraft` for a boot resolution to
-  // spend, and that machinery — the spend, the sign-in retractions, the
-  // sessionStorage stash across an OAuth redirect — is what this rule replaced.
-  //
-  // ⛔ EXCEPT A DRAFT PAST ITS DAY (ANON_DRAFT_TTL_MS above), which is not adopted: the
-  // boot reads as though no envelope were there, and the projection's next write retires
-  // the slot (persistProjection.js reads the same predicate).
-  const lifted = readAnonDraft(persisted.anonDraft);
-  const anonDraft = lifted && !anonDraftExpired(lifted.generatedAt, nowMs) ? lifted : null;
+  // ⭐ WHAT IS HANDED IN IS ADOPTED, WHATEVER THE SESSION TURNS OUT TO BE. Whether this load of the tab may take the town up at
+  // all is asked before this (store/tabDraft.js). Rehydrate is synchronous and Supabase resolves the session a moment afterwards,
+  // so this code cannot know who is booting, and it need not: the projection simply stops writing the town while somebody is
+  // signed in (persistProjection.js).
+  const anonDraft = readAnonDraft(persisted.anonDraft);
   const configExplicitFields = Object.hasOwn(persisted, 'configExplicitFields')
     ? normalizeUserContentTunableIntent(persisted.configExplicitFields)
     : inferLegacyUserContentTunableIntent(persisted.config);
@@ -157,9 +115,7 @@ export function mergePersistedState(persistedState, currentState, nowMs = Date.n
     // holds an id is adopted byte for byte.
     settlement:        anonDraft ? withDerivedId(anonDraft.settlement) : (current.settlement ?? null),
     lastSeed:          anonDraft ? anonDraft.lastSeed : (current.lastSeed ?? null),
-    // The draft's birth, restored so its 24 hours keep counting from the forge and not
-    // from this boot. An envelope that predates the stamp is stamped NOW, so it expires a
-    // day after this boot instead of never.
+    // The draft's birth; one that predates the stamp is stamped now.
     generatedAt:       anonDraft
       ? (anonDraft.generatedAt ?? new Date(nowMs).toISOString())
       : (current.generatedAt ?? null),

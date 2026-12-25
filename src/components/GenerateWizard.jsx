@@ -32,9 +32,9 @@ import { INK, MUTED, BORDER, CARD, sans, serif_, SP, FS, PAGE_MAX, CHROME, HEADE
 import { t } from '../copy/index.js';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
 import { raisedHere, REFUSAL_REASONS, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
-import InPlaceQuestion from './primitives/InPlaceQuestion.jsx';
+import LeaveQuestion from './generate/LeaveQuestion.jsx';
+import { useLeavingCreate } from './generate/useLeavingCreate.js';
 import { FORGE_FROM_BAR } from '../lib/forgeFromBar.js';
-import { anonFullAtCap } from '../lib/anonGenCounter.js';
 import { useScreenSteps, backToFirstScreen } from '../hooks/useScreenSteps.js';
 import Button from './primitives/Button.jsx';
 import { ChangeModeBar } from './generate/ChangeModeBar.jsx';
@@ -104,7 +104,6 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   const setWizardMode   = useStore(s => s.setWizardMode);
   const clearLoadedFromSave = useStore(s => s.clearLoadedFromSave);
   const clearNeighbour  = useStore(s => s.clearNeighbour);
-  const clearSettlement = useStore(s => s.clearSettlement);
   const setSettlement   = useStore(s => s.setSettlement);
 
   // P100 / X-1 — Pipeline reveal state. When `pipelineRevealActive` is
@@ -123,7 +122,6 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // State disables the visible controls; the ref closes the same-tick window
   // before React can render that disabled state.
   const generatingRef = useRef(false);
-  const [pendingExit, setPendingExit] = useState(null); // 'back' | 'new' | a mode id — RNG unsaved-exit confirm
   // Recoverable unsaved dossier. If a save stalled and the user reloaded to
   // recover, the generated settlement is gone from the store (never persisted)
   // but a draft survives in localStorage. Read once at init; the restore banner
@@ -154,6 +152,11 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // SAVED, AND FROM THEN ON THE SAVED SETTLEMENT'S OWN PAGE (SAVED ON CREATE, 2026-12-25; generate/useSavedOnCreate.js says when)
   const saved = useSavedOnCreate({ busy: generating || pipelineRevealActive });
   const isSaved = activeSaveId != null || saved.id !== null;
+  // THE WAYS OUT OF A TOWN (generate/useLeavingCreate.js): a press is asked, the browser's Back is not, and what is not saved is gone
+  const stands = !!settlement || saved.id !== null;
+  const { asking, ask, putQuestionAway, discard, putTownAway } = useLeavingCreate({ stands, unsaved: !!settlement && !isSaved, mode: wizardMode || '' });
+  // the home page's one press is spent once a town stands, so that Back to the forge page forges nothing by itself
+  if (forgeAtOnce && settlement) setForgeAtOnce(false);
 
   // Sync showOutput when a new settlement is generated.
   const prevSettlementRef = useRef(null);
@@ -273,26 +276,21 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   }, [generate, clearLoadedFromSave, wizardMode, settlement]);
 
   /**
-   * Exit the generated dossier. `back` returns to the config you generated
-   * from (choices persist in the store; the RNG draft is dropped). `new` goes
-   * all the way to the Create landing (mode picker + instant generation). The
-   * draft is randomized, so a generated-but-unsaved settlement is gated behind
-   * a confirm first — the exact rolled result won't come back. A mode id (P39:
-   * the "Or start a new settlement" picker) goes to that mode's step 0, behind
-   * the same confirm, as New does.
+   * Leave the town for a screen of Create itself. `back` is the form it was forged from (its choices stand in the store); `new` is the
+   * forge page; a mode id (P39: the "Forge a new settlement" picker) is the form in that mode. A town not saved is asked about first
+   * (requestExit), signed in or out.
    */
   const doExit = useCallback((kind) => {
-    setPendingExit(null);
     // the draft's tabs leave the browser's history with the draft, so that Back never walks the tabs of a town that is gone
     backToFirstScreen(kind === 'back' ? ['dossier'] : ['dossier', 'create'], () => {
-      if (clearSettlement) clearSettlement();
+      putTownAway();
       setShowOutput(false);
       if (kind !== 'back') {
         setWizardMode(kind === 'new' ? null : kind);   // 'new' → Create landing; a mode → that mode
         setWizardStep(0);
       }
     });
-  }, [clearSettlement, setWizardMode, setWizardStep]);
+  }, [putTownAway, setWizardMode, setWizardStep]);
 
   // BACK GOES BACK ONE SCREEN (the owner's order of 2026-12-23; hooks/useScreenSteps.js): the first screen and the form's two
   // modes share Forge's address, and a mode picked is a screen of its own. While a made town stands, its tabs are the screens.
@@ -309,31 +307,20 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   const pickMode = useCallback((mode) => goToScreen(mode || ''), [goToScreen]);
 
   const requestExit = useCallback((kind) => {
-    // Warn before discarding an unsaved random draft — but only when the user
-    // actually has a save path to lose it to. Anonymous visitors have NO Save
-    // affordance (the anon model is ephemeral by design: roll freely, sign in
-    // to keep), so a "you'll lose your draft" confirm is misleading friction —
-    // and it stranded the "New returns to a fresh state" flow behind a dialog
-    // the anon path never expects (the e2e regression, mobile-safari + chromium).
-    if (settlement && !isSaved && authTier !== 'anon') { setPendingExit(kind); return; }
-    doExit(kind);
-  }, [settlement, isSaved, authTier, doExit]);
+    if (settlement && !isSaved) ask(() => doExit(kind));
+    else doExit(kind);
+  }, [settlement, isSaved, ask, doExit]);
 
-  // THE UNSAVED-DRAFT QUESTION, IN PLACE (Q1): drawn while an exit is pending, its words letter for letter as the dialog's
-  const leaveQuestion = settlement && pendingExit ? (
-    <InPlaceQuestion key={pendingExit} title="Leave this draft?"
-      body={`This draft is not saved and will be lost.${authTier === 'anon' && anonFullAtCap() ? ' You can forge another tomorrow.' : ''}`}
-      cancelLabel="Keep draft"
-      confirmLabel={pendingExit === 'back' ? 'Discard and go back' : 'Discard draft'}
-      onConfirm={() => doExit(pendingExit)} onCancel={() => setPendingExit(null)} />
-  ) : null;
+  const leaveQuestion = settlement && asking
+    ? <LeaveQuestion name={settlement.name} turn={asking.turn} onDiscard={discard} onAway={putQuestionAway} />
+    : null;
 
   // THE SITE BAR'S FORGE ON A MADE TOWN (M-ACT (3)): Start over's road, its question first wherever an unsaved town would be
   // lost, signed in or out (the visitor's one forge a day is lost too); a saved town leaves at once. Elsewhere nothing changes.
   useEffect(() => {
     const onBar = (/** @type {Event} */ e) => {
       if (!settlement || !showOutput) return;
-      if (!isSaved) { setPendingExit('new'); return; }
+      if (!isSaved) { ask(() => doExit('new')); return; }
       // on the saved settlement's own page, what is written there and not saved asks its own question first, as it does in the Library
       const guard = leaveGuardNow();
       if (guard && guard(() => doExit('new')) === false) { e.preventDefault(); return; }
@@ -341,7 +328,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
     };
     window.addEventListener(FORGE_FROM_BAR, onBar);
     return () => window.removeEventListener(FORGE_FROM_BAR, onBar);
-  }, [settlement, showOutput, isSaved, doExit]);
+  }, [settlement, showOutput, isSaved, ask, doExit]);
 
   /** Back — one step, to the config you generated from (choices intact). */
   const handleBack = useCallback(() => requestExit('back'), [requestExit]);
@@ -363,12 +350,12 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // A TOWN OPENS AT THE VERY TOP OF ITS OVERVIEW (the owner, 2026-12-25), wherever the press that forged it, or opened a sample, stood on
   // the page: the address stays the same, so nothing else would bring the page up. The forging screen is seen from its top as well.
   // The saved settlement's own page takes the draft's place without moving the page (useSavedOnCreate.js), so both are the town.
-  const stands = settlement && pipelineRevealActive ? 'forging' : settlement && showOutput ? 'town' : '';
-  const stoodRef = useRef(stands);
+  const shown = settlement && pipelineRevealActive ? 'forging' : settlement && showOutput ? 'town' : '';
+  const stoodRef = useRef(shown);
   useLayoutEffect(() => {
-    if (stands && stands !== stoodRef.current) window.scrollTo({ top: 0, behavior: 'instant' });
-    stoodRef.current = stands;
-  }, [stands]);
+    if (shown && shown !== stoodRef.current) window.scrollTo({ top: 0, behavior: 'instant' });
+    stoodRef.current = shown;
+  }, [shown]);
   useEffect(() => {
     if (!dossierVisible || typeof document === 'undefined') return undefined;
     const root = document.documentElement;
@@ -602,6 +589,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           a settlement was just generated, and the slice flagged the reveal
           as active. Dismisses itself by calling dismissPipelineReveal()
           when its playback completes. */}
+      {pipelineRevealActive && leaveQuestion}
       {pipelineRevealActive && settlement && (
         <Suspense fallback={null}>
           <PipelineReveal onComplete={dismissPipelineReveal} />
@@ -634,7 +622,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               the re-roll error line uses; the toolbar's own box is the dark arrow
               band, where a clerk's note (ink on no wash) would not be readable. */}
           <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? lastRefusal : null} style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }} />
-          {leaveQuestion && <div className="lk-question-on-sheet" style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }}>{leaveQuestion}</div>}
+          {leaveQuestion}
 
           <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>Opening the settlement…</div>}>
             {/* P139 — cap the dossier body to the shared page width so it
@@ -717,8 +705,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
 
       {/* The unsaved-draft question, shared by New, Back and the mode picker
           above (P39), ASKED IN PLACE (POP-UPS 2, Q1; the owner's order of 13:01 UTC on 2026-12-20, the sign-in the one pop-up):
-          over the made town where it is shown, else here under the mode picker; its words and its answers as the dialog's. */}
-      {settlement && !showOutput && leaveQuestion}
+          over the made town where it is shown, else here under the mode picker. */}
+      {settlement && !showOutput && !pipelineRevealActive && leaveQuestion}
     </div>
   );
 }

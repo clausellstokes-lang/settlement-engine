@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef } from 'react';
 import Button from './Button.jsx';
 import '../../styles/inPlaceQuestion.css';
 
@@ -15,9 +15,12 @@ import '../../styles/inPlaceQuestion.css';
  * (what held it when the question appeared), if that still stands, else to the line that raised it (`restoreId`); after the
  * other answer, to the line, else to what held it. Put away unanswered (another question in its place), it moves no mark. It is
  * not a layer: no Tab is held inside it and Escape outside it does nothing to it.
+ * WITH ONE ANSWER (`cancelLabel` null; the owner's order of 2026-12-25, a town left without saving and nothing else): the other
+ * answer alone is drawn and takes the mark. Nothing says "no": the question goes when its reason is gone, or by Escape inside it.
+ * Going, it hands the mark back to what held it, unless the person has set it elsewhere since; the page is never scrolled for it.
  * Pinned in tests/ui/questionsInPlace.test.jsx.
  *
- * @param {{ title: any, body?: any, cancelLabel?: string, confirmLabel?: string, tone?: string, confirmDisabled?: boolean,
+ * @param {{ title: any, body?: any, cancelLabel?: string | null, confirmLabel?: string, tone?: string, confirmDisabled?: boolean,
  *   onCancel?: () => void, onConfirm?: () => void, restoreId?: string, tall?: boolean }} props `tall`: both answers a finger's height at every width (MESSAGES 2)
  */
 // A QUESTION PUT AWAY UNANSWERED HANDS ON WHAT HELD THE MARK (POP-UPS 3, unit (a)): when another question takes its place (a
@@ -35,6 +38,14 @@ export default function InPlaceQuestion({
   const firstRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
   // which answer ended it: 'keep' (the first answer, or Escape), 'go' (the other), or null (put away unanswered)
   const answered = useRef(/** @type {null | 'keep' | 'go'} */ (null));
+  const one = cancelLabel === null;
+  // with one answer: whether the mark stood in the question as it went (read before it leaves the page)
+  const rootRef = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const heldMark = useRef(false);
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    return () => { heldMark.current = !!root?.contains(document.activeElement); };
+  }, []);
   useEffect(() => {
     const now = typeof document !== 'undefined' ? document.activeElement : null;
     const passed = handedOn && handedOn.restoreId === restoreId && handedOn.el.isConnected ? handedOn.el : null;
@@ -45,13 +56,19 @@ export default function InPlaceQuestion({
     const take = (tries) => {
       const el = firstRef.current;
       if (!el || !el.isConnected) return;
-      el.focus();
+      el.focus({ preventScroll: one });
       if (document.activeElement !== el && tries > 0) frame = requestAnimationFrame(() => take(tries - 1));
     };
     take(4);
     return () => {
       cancelAnimationFrame(frame);
       const how = answered.current;
+      if (one && how !== 'go') {
+        const back = before instanceof HTMLElement && before !== document.body ? before : null;
+         
+        if (heldMark.current && back) setTimeout(() => { if (back.isConnected && (!document.activeElement || document.activeElement === document.body)) back.focus({ preventScroll: true }); }, 0);
+        return;
+      }
       if (!how) {
         // put away unanswered (another question in its place, the page gone): the mark is not moved; what held it is handed on
         if (before instanceof HTMLElement && before.isConnected && before !== document.body) {
@@ -75,13 +92,13 @@ export default function InPlaceQuestion({
   const go = () => { answered.current = 'go'; onConfirm?.(); };
   return (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape answers as the first answer does, as the dialog's did
-    <div role="group" aria-labelledby={`${id}-q`} data-question="" className="lk-question"
+    <div ref={rootRef} role="group" aria-labelledby={`${id}-q`} data-question="" className="lk-question"
       onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); keep(); } }}>
       <h2 id={`${id}-q`} className="lk-question__title">{title}</h2>
       {body && <p className="lk-question__body">{body}</p>}
       <div className="lk-question__answers">
-        <Button ref={firstRef} variant="secondary" onClick={keep} style={height}>{cancelLabel}</Button>
-        <Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={go} disabled={confirmDisabled} style={height}>{confirmLabel}</Button>
+        {!one && <Button ref={firstRef} variant="secondary" onClick={keep} style={height}>{cancelLabel}</Button>}
+        <Button ref={one ? firstRef : undefined} variant={tone === 'danger' ? 'danger' : 'primary'} onClick={go} disabled={confirmDisabled} style={height}>{confirmLabel}</Button>
       </div>
     </div>
   );
