@@ -264,7 +264,7 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     // `defaultOpen={!!fb.deficit}`, which hid this very narrative from every fed town
     // until the reader opened it; the sentence is now on first paint with no click.
     // re-keyed with the line's rewrite (W1 ECO second seat, the owner's style law of 2026-11-07); the claim kept: met, nothing spare.
-    expect(container.textContent).toContain("What is grown here and brought in covers each day's food, with nothing to spare against a bad year.");
+    expect(container.textContent).toContain("What is grown here and brought in covers each day's food, with little put by against a bad year."); // 2026-12-25: the stores are said, and they are low
     // The sentence above is read out of this very render, so the exclusion below
     // measures the wording rather than an empty tree. // anchored: positive toContain on this same textContent
     expect(container.textContent).not.toContain('Agricultural surplus of');
@@ -346,12 +346,13 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
 
   test('the account prints every channel the record credits, and its Short row is the residual the sentence states', () => {
     useStore.setState({ campaigns: [] });
-    // 1,014 lb/day needed against 773 grown: a 241 lb gap. Trade lands 169 of it and a
-    // divine provision closes 31 more, leaving 41 lb uncovered — 4% of need, which is
+    // 1,014 lb/day needed against 743 grown: a 271 lb gap. Trade lands 169 of it and a
+    // divine provision closes 31 more, leaving 71 lb uncovered — 7% of need, which is
+    // (2026-12-25: it was 773 and 41, 4%: a gap of five parts in a hundred or less is none, facts/foodGap.js)
     // what `deficitPercent` carries and what every surface prints.
     const fb = {
-      dailyProduction: 773, dailyNeed: 1014, deficit: 41, deficitPercent: 4, surplus: 0,
-      importCoverage: 169, magicFoodOffset: 31, rawDeficit: 241, agricultureModifier: 1,
+      dailyProduction: 743, dailyNeed: 1014, deficit: 71, deficitPercent: 7, surplus: 0,
+      importCoverage: 169, magicFoodOffset: 31, rawDeficit: 271, agricultureModifier: 1,
       magicFoodNote: 'Divine provision supplements food shortfall',
     };
     const { container } = render(e(EconomicsTab, { settlement: withFood(fb), saveId: null, publicDossier: true }));
@@ -363,11 +364,11 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
     expect(rows).toContain(`Imported${fb.importCoverage}`);
     expect(rows).toContain(`By divine provision${fb.magicFoodOffset}`);
     // ...and its rows state every figure the reader needs to close the arithmetic:
-    // 773 grown, + 169 imported, + 31 by provision, need 1,014, short 41 — 241 − 169 − 31 = 41.
+    // 743 grown, + 169 imported, + 31 by provision, need 1,014, short 71 — 271 − 169 − 31 = 71.
     // re-keyed by identity at SW-B6 (2026-11-09, STYLE-RULINGS-2 B6): the sentence says the same in words.
     expect(rows).toContain(`Short${fb.deficit}`);
-    expect(text).toContain('Forge Town grows about three parts in four of what it needs, and carts bring in about three parts in four of the rest.'); // re-keyed by identity at W2-C-LEAVES-5 (item 3's bands: 169 of the 241 gap is not "most")
-    expect(text).toContain('Divine provision makes up a very small part of what it needs. A few households still go short'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: 31 of 1,014)
+    expect(text).toContain('Forge Town grows about three parts in four of what it needs, and carts bring in about three parts in five of the rest.'); // re-keyed by identity at W2-C-LEAVES-5 (item 3's bands: 169 of the 271 gap is not "most")
+    expect(text).toContain('Divine provision makes up a very small part of what it needs. Some households still go short'); // re-keyed by identity at W2-C-LEAVES-5 (item 3: 31 of 1,014)
     expect(fb.rawDeficit - fb.importCoverage - fb.magicFoodOffset).toBe(fb.deficit);
   });
 

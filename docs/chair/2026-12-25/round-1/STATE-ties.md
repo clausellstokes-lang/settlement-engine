@@ -1,0 +1,124 @@
+# STATE: ties, wants, votes and debts
+
+Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb and again at 5a4a0a8f. The list is ties.md beside this file.
+
+## What stands
+
+- Every line of a tie is laid beside the settlement in one place, src/domain/people/linesThatFit.js, and every want in
+  src/domain/people/wantsThatFit.js, which it calls last. A birth ends with them, and every page, the print, the exports, the search and
+  "What changes" read a stored settlement through them, so one saved before is said right and its record is not written anew.
+- Nothing is drawn. Laid beside the start commit, births differ in words, in the number of the line a tie says, in what a changed want is
+  called, and in the kind of one sort of tie (class 5). No person, house, good, power, conflict, share or figure moved.
+- Who owes in a tie of debt is one reader, src/data/people/debtorOf.js.
+
+## The classes
+
+1. A want about money: cured (wantsThatFit.js, moneyAsks). Five lines that suppose a house short of money are not said where the place is
+   Comfortable or better and its defence page pays for the whole of its planning, nor at a granary with six months of food or more.
+   They stand where the page marks the house short or stopped, and where the place is in debt.
+2. The only one named of a power that loses: cured (crisisCast.js; a stored one in linesSaidAnew.js).
+3 and 7. A vote where nobody votes: cured with one atom, castsVote in linesThatFit.js: the seat is a council or an assembly, and the person
+   belongs to the power that sits. The rows of npcData.js say whose vote it is (votes: r, s or both). A row with a second saying says
+   that one; one without gives way to the next line of its list. The powers' own line says "side together" (factionDynamics.js; stored ones in
+   linesSaidAnew.js). "Outvote" stays in the stored line, since the server's pattern of migration 260 holds the same words, and every page
+   prints the new ones. The want to outvote the merchant bloc (npcData.js, NPC_FACTION_GOALS) is printed by no page and stands.
+4. A debt read the wrong way round: cured (debtorOf.js), asked by the rumours, the maker's truth, the voices, the wants and the maker's list
+   of wants. The stored tie stays. The list called every other kind safe: a second tie of a pair that is written the other way round, and an old debt
+   that follows a card's secret, were misread as well, and are read right now.
+5. The ruler's borrowed money: cured (ties.js, borrowedByRuler). The kind stands only where the one of the government rules or is the first
+   of the power that does. The conflicts are drawn from the people at odds, and an institution's bonds from friends, kin and rivals, so a kind of
+   either sort moved a conflict or a figure. The one kind of the ordinary list that moves neither takes its place: mutual leverage, or by a key of
+   the two the secret it widens into. In a settlement saved before the kind stays, and its lines say no public money and no council.
+6. Cousins on opposite sides: cured (TIE_LINE_ASKS, family_complication 4 and 7: no power and no house in common).
+8. "Only" and "nothing else": cured (wary_alliance 1 and 9: no second tie of the two).
+9. One event told of two people: cured (tiesThatFit, told): a person who has a line with one neighbour says the next with another, while the
+   list has one left that states as much trust. In the largest places a list runs out, and a line that tells no event may stand twice at one person
+   (sends people with hard questions to; gives advice now and then).
+10. Counsel given by the younger: cured (linesThatFit.js; tieWiden.js, so that a birth and a change of the places agree). Of two of an age the
+   better placed gives it. "Stands above" is asked of the places.
+11. A tie that swears by a virtue the card denies: cured (keepsWord: how they deal, their flaw, a secret of a lie). Lines the list missed, closed with it:
+   elder_counsel 0 and 3 (answers plainly, tells the truth), conscience_counsel 7, old_debt 9 (has kept every term). conscience_counsel 4 (they have not
+   spoken since) asks that the two have no second tie, as class 8 does.
+12. A house without a till: cured (wantsThatFit.js, NO_TILL): the customs of a small place, its watch and militia, which serve unpaid, its burial
+   ground and common land, a druids' circle, and what a maker made on a shelf that takes no money. The want becomes one of the person's own
+   nature or of a tie.
+13. A crook with honest books: cured (OPEN_BOOKS), with three lines more of the same list.
+14. Good times at a house that is short: cured (wantOnPrices.js): short, stopped, or more hands than needed, and five lines go through the one door.
+   A house is known by its own name too, where the page calls it by another noun.
+15. A want the tie has met: cured (WANTS_DENIED_BY_TIE, eleven lines). The one who speaks for a power in a conflict does not want to speak once.
+   A want offered to a maker to choose is one the page would say as it is (wantStandsOn, asked by personAttribute.js).
+16. The next blow under a truce: cured (TRUCE_LINES), read from the stored tie.
+
+## Every new sentence
+
+{r} is the one the line names first, {s} the other.
+
+src/data/npcData.js:
+1. The people who listen to {r} take {s}'s side as long as {s} sends what {r} needs.
+2. {r} pays old bills with money borrowed from {s}. {r} cannot cross {s}, and {s} makes sure {r} remembers it.
+3. {r} owes {s} more than {r} earns in two years. {s} is paid before anyone else.
+4. {r} lives on {s}'s credit. Every new loan comes with one more condition.
+5. {s} has already written out new terms, since {r} cannot pay the interest due at midsummer.
+6. {r} has a roof to mend before winter, but {s} has refused the money for it.
+7. {r} and {s} will both ask for the same thing this season, and only one of them can have it.
+8. {r} has learned who settled the last question in {s}'s favour.
+9. {s} has asked {r} to stand by somebody {r} distrusts. Refusing could cost them the alliance.
+10. {s} once told a full room that {r} was right and {s} was wrong. {r} has not forgotten it.
+11. {r} and {s} have been asked to settle a quarrel between two neighbours. The first meeting is next week.
+
+src/generators/factionDynamics.js, and src/domain/display/linesSaidAnew.js for stored ones:
+12. {merchants} and {craft} side together against {landholders}, then fight over who keeps the profit.
+13. {merchants} and {craft} side together whenever trade is at stake, then fight over who keeps the profit.
+14. The merchants usually get their way over them on prices and wages, so craft masters now win what they can by adding their own conditions to each deal.
+
+src/domain/crisis/crisisCast.js:
+15. the only one named here of their own power, which loses by the crisis
+
+## How to run the proof again
+
+- npx vitest run tests/domain/coherence/round1Ties.test.js tests/domain/coherence/round1TiesWants.test.js tests/domain/people
+- Both sweeps are red on the start commit.
+- Read last on the tree with the joined copy at 5a4a0a8f in: both sweeps, the named tests of every file touched, tests/domain/coherence, tests/lint, tests/architecture,
+  tests/data and tests/copy but for the nine closed files, the spies' fence, both type gates, lint, the build and the boot smoke.
+
+## What is next
+
+Nothing of this list is open. The chair closes the registers and the goldens named below.
+
+## What is red and why
+
+Every red was laid beside the start commit with the joined copy merged in, test name by test name. What is not named here was red there with the same names.
+
+Tests set to the new truth, each with its reason on the line:
+
+- tests/generators/powersReadTheRosterP31.test.js, tests/domain/coherence/slipsPower.test.js: the merchants and the artisans side together.
+- tests/domain/tailCrisisBatch6.test.js: the only one named of a power, as it is now said.
+- tests/generators/tailTies2Batch1.test.js, bar3PeopleTies.test.js, bar2People2Trade.test.js, blocLineSharedPower.test.js: a line of votes or of the
+  council is told of those who sit in it, so its witnesses moved.
+- tests/domain/bar4PeopleKinds.test.js: the ruler's debt is told of one who rules; nobody swears by a word that the card says is not kept.
+- tests/generators/people/goalSentencesOnceInTown.test.js: a want that the birth's last pass says over is marked so. No want is printed twice, as before.
+
+For the chair to close, the lane has not touched them:
+
+- The goldens hold the words of births: generator-golden-master.json, generator-golden-master-lit.json, dossier-prose-manifest-golden.json and the
+  goldenViewModel snapshot, and with them the tests that read them. All were red before. The same births, forged by the start with the joined copy and by this
+  lane, were laid side by side field by field. They differ in what a tie and a want say, in the number of a tie's line and what the record
+  remembers of it, in what a changed want is called, in the powers' line on siding together, in the prominent tie and the pressure line that repeat a tie,
+  in one reason of a crisis, and in the kind and the strength's word of the ties of class 5. No person, house, power, conflict, share, price or figure moved.
+- The records of the samples (src/data/samples) hold the words of the forge before this lane, as before.
+- tests/lint/tuningRegister.walker.test.js: one named number more, DEEP_STORES in src/domain/people/wantsThatFit.js, the months of food at which a granary is not said to want money.
+- tests/lint/sovereigntyLightingContract.walker.test.js: its count of files is older than the estate; the lane adds seven.
+- The generation worker's file is past its ceiling, as before; the lane adds less than one part in two hundred. The first page loads no more than it did.
+- supabase/functions/_shared/engineBundle.js is older than the source, as before: it is built anew where the lanes meet.
+
+tests/property/espionageRiderDormancyFence.test.js is green and its number stands.
+
+## Lines of other lists that this lane touched
+
+None. src/domain/rumors/townRumors.js, rumourEdits.js and src/domain/voices/personGrounds.js ask debtorOf who owes, and no word of theirs moved.
+
+## For the chair to weigh
+
+- Class 5: the chair asked for the next of the ordinary list by a key made of the two people. Every kind of that list but one moves a conflict or an
+  institution's bond to a power, which are figures of the page, so that one kind stands in all such places (or the secret it widens into).
+- Class 1: "or the stores are deep" is read of the granaries alone. A full granary says nothing of the smith's purse.

@@ -11,6 +11,7 @@
  * as variables.
  */
 
+import { foodShareCounts } from '../facts/foodGap.js';
 import { choiceShown } from './outlookShown.js';
 import { organizedShown } from './defenceWordsShown.js';
 import { buildThreatAssessment, disasterReadinessScore, healerSubject, moneyShortShown, sickHouseWord } from './threatAssessment.js';
@@ -535,8 +536,8 @@ export function deriveDefenseReadiness(settlement) {
     const score = scoreFor[row.label] ?? 0;
     const [gateKey, shortLine] = READINESS_GATE_FOR[row.label] || [];
     const gate = gateKey ? gates[gateKey] : undefined;
-    const paidShare = Number(gate); // the money of the row's keep, nought to one
-    const said = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && paidShare < 1
+    const paidShare = Number(gate); // the money of the row's keep, nought to one; short of it by more than rounding, as the food is (`facts/foodGap.js`)
+    const said = (gateKey !== 'monster' || patrols) && Number.isFinite(gate) && foodShareCounts((1 - paidShare) * 100)
       ? shortLine(Math.round(paidShare * 100), upkept, upkeptNames.length > 1 || /s$/i.test(upkept)) : '';
     // SLIPS (178): "Money is short" only where the page says so of the money itself; the Economic Survival row that has money for a crisis says no shortfall
     const fundingNote = !said || (gateKey === 'economic' && moneyInHand) ? null : moneyInHand ? `${said.charAt(0).toUpperCase()}${said.slice(1)}.` : `Money is short: ${said}.`;

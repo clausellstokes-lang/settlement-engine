@@ -879,14 +879,15 @@ describe('DS-GEN-6 — the route, the tier overlay, and the demoted deficit dime
   it('THE DEFICIT DIMENSION: both values fire, and an unmeasured town is neither', () => {
     // The threshold is the producer's own, and it is PINNED to the producer's source rather
     // than to this file's belief about it.
-    const body = src('src/generators/narrativeGenerator.js');
-    mustExtract(body, 'export const MEANINGFUL_FOOD_GAP = 0.05;', 'the one home of the cut');
-    mustExtract(body, 'gap / need >= MEANINGFUL_FOOD_GAP', 'the hasFoodDeficit cut in generateSettlementReason');
+    // SLIPS ECONOMY E2, 2026-12-25: the producer and the desk ask one leaf for the cut, so neither holds a figure of its own
+    mustExtract(src('src/generators/narrativeGenerator.js'), 'const hasFoodDeficit = foodGapCounts(gap, need);', 'the hasFoodDeficit cut in generateSettlementReason');
+    mustExtract(src('src/domain/facts/foodGap.js'), 'Number(pct) > FOOD_SECURITY_CUTS.pressured', 'the one home of the cut');
     expect(foodDeficitDimension(DEFICIT)).toBe('deficit');
     expect(foodDeficitDimension(NO_DEFICIT)).toBe('no deficit');
     // Rounding noise below five percent must not flip the founding narrative.
     expect(foodDeficitDimension({ dailyNeed: 100, rawDeficit: 4, deficit: 0 })).toBe('no deficit');
-    expect(foodDeficitDimension({ dailyNeed: 100, rawDeficit: 5, deficit: 0 })).toBe('deficit');
+    expect(foodDeficitDimension({ dailyNeed: 100, rawDeficit: 5, deficit: 0 })).toBe('no deficit'); // the ladder's first cut is open below
+    expect(foodDeficitDimension({ dailyNeed: 100, rawDeficit: 6, deficit: 0 })).toBe('deficit');
     // The residual and the pre-import gap are BOTH signals; the larger wins, as it does in
     // the producer.
     expect(foodDeficitDimension({ dailyNeed: 100, rawDeficit: 0, deficit: 40 })).toBe('deficit');
@@ -2214,7 +2215,10 @@ describe('R7: the contradiction pool prints only beside a contradiction the Outl
   }, 120000);
   // RE-KEYED 2026-12-25: dp-thorp-28 -> -105, why: the battery passes 28 now; the lowest C thorp it asks to review with no critical issue
   it('C dp-thorp-105 (the measure\'s worked example was -28): count 0 and the battery\'s "needs review" alone: the pool is silent', () => {
-    const s = bornC('dp-thorp-105');
+    // SET BY HAND 2026-12-25 (last-small: the forge's own check no longer finds a claim where there is none): it passes 105 now, and every one of 700 C thorps, 400 hamlets and 300
+    // villages read; so the verdict is laid on the born record, and the desk is asked as before
+    const s = structuredClone(bornC('dp-thorp-105'));
+    s.generationCoherenceReceipt.judgments.find((/** @type {any} */ j) => j?.id === 'record_coherence_battery').status = 'needs_review';
     expect(s.economicViability.metrics.criticalIssueCount).toBe(0);
     expect(battery(s)).toBe('needs_review');
     // anchored: the guard above prints the pool through the same reader, so a silence here is the key's, not the desk's
