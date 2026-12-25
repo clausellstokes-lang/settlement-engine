@@ -14,16 +14,21 @@ import { GRID_POWER_OF_ROW } from '../../../src/domain/seat/majorPowers.js';
 import { HOLDER_LINES } from '../../../src/generators/power/seatedRoster.js';
 import { annotateFactionStanding } from '../../../src/generators/power/factionStanding.js';
 import { standingToday } from '../../../src/generators/power/rosterText.js';
+import { standsHere } from '../../../src/generators/power/ownLines.js';
+import { POWER_DESCRIPTION_LINES } from '../../../src/data/powerDescriptionLines.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
 
 const SIZE_CARDS = [['hamlet', 'hamlet-priest-0'], ['village', 'ch-village-0'], ['town', 'ch-town-2'], ['city', 'ch-city-0'], ['metropolis', 'ch-metro-0']];
 const copy = (x) => JSON.parse(JSON.stringify(x));
 const forge = (settType, seed) => copy(generateSettlementPipeline({ settType, _seatLawVersion: 3 }, null, { seed, customContent: {} }));
+/** A place a crisis was laid on at its birth. */
+const forgeIn = (settType, crisis, seed, sliders = {}) => copy(generateSettlementPipeline({ ...birthConfig({ settType, selectedStresses: crisis ? [crisis] : [], selectedStressesRandom: false, ...sliders }), _seatLawVersion: 3 }, null, { seed, customContent: {} }));
 const rowOf = (s, name) => s.powerStructure.factions.find((f) => f.faction === name);
 const rulerOf = (s) => s.powerStructure.factions.find((f) => f.isGoverning);
 const change = (s, step) => { const done = applyTownChange({ id: 'r', name: s.name, settlement: copy(s) }, step); expect(done.ok, `${JSON.stringify(step)}: ${done.code}`).toBe(true); return done; };
 let TOWN; let CITY;
-beforeAll(() => { TOWN = forge('town', 'ch-town-2'); CITY = forge('city', 'ch-city-0'); }, 60000);
+beforeAll(async () => { await loadGenerationLawPayloads(); TOWN = forge('town', 'ch-town-2'); CITY = forge('city', 'ch-city-0'); }, 60000);
 
 /** Every card of a record says what is so of its power. */
 function cardsAreTrue(s) {
@@ -31,7 +36,7 @@ function cardsAreTrue(s) {
     const line = HOLDER_LINES[GRID_POWER_OF_ROW[f.faction]];
     if (f.isGoverning && f.faction !== 'The Occupiers') expect(f.desc.startsWith(line), `${f.faction} rules: ${f.desc}`).toBe(true);
     if (!f.isGoverning) expect(Object.values(HOLDER_LINES).some((l) => f.desc.startsWith(l)), `${f.faction}: ${f.desc}`).toBe(false);
-    const place = standingToday(s.powerStructure, liveInstitutions(s), f.faction);
+    const place = standingToday(s.powerStructure, liveInstitutions(s), f.faction, s.npcs);
     expect(f.desc.endsWith(place), `${f.faction}: ${f.desc} | ${place}`).toBe(true);
     expect(ownLineOf(f.desc), f.faction).toBe(ownLineOf(f.desc.slice(0, f.desc.length - place.length)));
   }
@@ -55,6 +60,41 @@ describe('a change of ruler', () => {
     expect(listed).toEqual(moved);
     const back = change(there.town.settlement, { kind: 'choose-ruler', power: from }).town.settlement;
     expect(rowOf(back, from).desc).toBe(rowOf(TOWN, from).desc);
+  });
+});
+
+describe('one answer for a birth and a change', () => {
+  test('a birth\'s cards are those a change would lay, under occupiers and in a crisis too', () => {
+    const born = [...SIZE_CARDS.map(([size, seed]) => forge(size, seed)), forgeIn('town', 'occupied', 'ck-33', { priorityMagic: 90 }), forgeIn('city', '', 'ck-154', { priorityMilitary: 10 }),
+      ...['occupied', 'slave_revolt', 'mass_migration', 'wartime'].flatMap((crisis) => ['thorp', 'village', 'city'].map((size) => forgeIn(size, crisis, `one-answer-${crisis}-${size}`)))];
+    for (const s of born) expect(powerCardsAnew({}, s), s.name).toBe(s);
+  }, 60000);
+  test('in an occupied place the watch and the church out and in again, and another crisis on and off, give every card back', () => {
+    const s = forgeIn('town', 'occupied', 'ck-33', { priorityMagic: 90 });
+    const cards = (r) => Object.fromEntries(r.powerStructure.factions.map((f) => [f.faction, f.desc]));
+    const there = (...steps) => steps.reduce((now, step) => change(now, step).town.settlement, s);
+    const watch = liveInstitutions(s).map((h) => h.name).find((name) => /watch$/i.test(name));
+    const without = there({ kind: 'remove-institution', name: watch });
+    expect(cards(without).Military).not.toBe(cards(s).Military);
+    cardsAreTrue(without);
+    expect(cards(there({ kind: 'remove-institution', name: watch }, { kind: 'add-institution', name: watch }))).toEqual(cards(s));
+    expect(cards(there({ kind: 'add-crisis', type: 'famine' }, { kind: 'remove-crisis', type: 'famine' }))).toEqual(cards(s));
+  }, 60000);
+  test('nothing but who stands here moved, and the cards follow: the priest gone, no card says what the clergy do', () => {
+    const rows = [['Merchants', 50], ['Religion', 20], ['Military', 18]].map(([faction, power], i) => ({ faction, power, powerLabel: 'Moderate', isGoverning: i === 0, desc: '' }));
+    const base = { ...copy(TOWN), institutions: [{ name: 'Town watch', category: 'Defense' }], npcs: [{ name: 'Ana', role: 'Priest' }] };
+    const s = powerCardsAnew({}, { ...base, powerStructure: { ...base.powerStructure, factions: rows } });
+    expect(rowOf(s, 'Military').desc).toContain('The watch deals with bodies and the clergy with minds');
+    const alone = { ...s, npcs: [] };
+    expect([standsHere(s).clergy, standsHere(alone).clergy]).toEqual([true, false]);
+    expect(rowOf(powerCardsAnew(s, alone), 'Military').desc).not.toMatch(/clergy/);
+  });
+  test('a word that falls takes the line of the lower word, and that line too names no council where none sits', () => {
+    const rows = (powerLabel, power) => [['Merchants', 50, 'Dominant'], ['Military', power, powerLabel]].map(([faction, share, word], i) => ({ faction, power: share, powerLabel: word, isGoverning: i === 0, desc: i ? 'Significant military presence; officers hold political influence disproportionate to formal civic rank.' : '' }));
+    const at = (way) => { const base = { ...copy(TOWN), tier: 'town', institutions: [{ name: 'Town watch', category: 'Defense' }, { name: 'Garrison', category: 'Defense' }], npcs: [] }; const of = (list) => ({ ...base, powerStructure: { ...base.powerStructure, seat: { ...base.powerStructure.seat, way }, factions: list } });
+      return rowOf(powerCardsAnew(of(rows('Significant', 30)), of(rows('Minor', 12))), 'Military').desc; };
+    expect(at('council')).toMatch(/^Town watch; [^.]* reports to the council\./);
+    expect(at('office')).toMatch(/^Town watch; [^.]* reports to the hall\./);
   });
 });
 
@@ -82,6 +122,12 @@ describe('a card speaks of what stands here', () => {
     const s = forge('village', 'ch-village-0');
     expect(cards(s).Military).toMatch(/^No watch or patrol stands here/);
     expect(cards(change(s, { kind: 'add-institution', name: 'Garrison' }).town.settlement).Military).not.toMatch(/No watch or patrol/);
+    // where the Military does not come to rule by it, the line is one of the ready ones
+    const beside = forge('village', 'garrison-village-4');
+    expect(cards(beside).Military).toMatch(/^No watch or patrol stands here/);
+    const next = change(beside, { kind: 'add-institution', name: 'Garrison' }).town.settlement;
+    expect(rowOf(next, 'Military').isGoverning === true).toBe(false);
+    expect(POWER_DESCRIPTION_LINES.Military).toContain(ownLineOf(cards(next).Military));
   });
   test('a hamlet that gets a church has a hamlet priest', () => {
     const next = change(forge(...SIZE_CARDS[0]), { kind: 'add-institution', name: 'Parish church' }).town.settlement;
@@ -109,6 +155,31 @@ describe('a card speaks of what stands here', () => {
     for (const way of ['council', 'assembly']) expect(at(way)).toContain('decision they try to push through council.');
     for (const way of ['crown', 'office', 'steward']) expect(at(way)).toMatch(/decision they try to push through\.$/);
   });
+});
+
+describe('a crisis\'s sentence follows what stands', () => {
+  test('the last of the clergy go and it goes with them; they come back and it is there again', () => {
+    const s = forgeIn('village', 'mass_migration', 'crisis-clergy-3');
+    const CHARITY = /charitable work among new arrivals/;
+    expect(rowOf(s, 'Religion').desc).toMatch(CHARITY);
+    const names = liveInstitutions(s).map((h) => h.name).filter((name) => /church|priest|monaster/i.test(name) && !/^access/i.test(name));
+    const without = names.reduce((now, name) => change(now, { kind: 'remove-institution', name }).town.settlement, s);
+    expect(standsHere(without).clergy).toBe(false);
+    expect(without.powerStructure.factions.map((f) => f.desc).join(' ')).not.toMatch(CHARITY);
+    const back = [...names].reverse().reduce((now, name) => change(now, { kind: 'add-institution', name }).town.settlement, without);
+    expect(rowOf(back, 'Religion').desc).toBe(rowOf(s, 'Religion').desc);
+  }, 60000);
+  test('the last armed people go and nobody is deployed; they come back and they are', () => {
+    const s = forgeIn('town', 'slave_revolt', 'crisis-armed-0');
+    const DEPLOYED = /Fully deployed for containment\./;
+    expect(rowOf(s, 'Military').desc).toMatch(DEPLOYED);
+    const names = liveInstitutions(s).map((h) => h.name).filter((name) => /watch$|garrison|militia|mercenar|barracks/i.test(name));
+    const without = names.reduce((now, name) => change(now, { kind: 'remove-institution', name }).town.settlement, s);
+    expect(standsHere(without).armed, names.join()).toBe(false);
+    expect(without.powerStructure.factions.map((f) => f.desc).join(' ')).not.toMatch(DEPLOYED);
+    const back = [...names].reverse().reduce((now, name) => change(now, { kind: 'add-institution', name }).town.settlement, without);
+    expect(rowOf(back, 'Military').desc).toBe(rowOf(s, 'Military').desc);
+  }, 60000);
 });
 
 describe('any other change', () => {

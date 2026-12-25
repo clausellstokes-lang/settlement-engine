@@ -62,6 +62,19 @@ describe('a card and a tie of the same two powers say the same', () => {
   });
 });
 
+describe('the artisans close behind the merchants', () => {
+  test('push their decisions through the council where one sits, and through nothing under one who holds the office alone; the sentence stands once', async () => {
+    await loadGenerationLawPayloads();
+    const born = (config, seed) => copy(generateSettlementPipeline({ ...config, _seatLawVersion: 3 }, null, { seed, customContent: {} }));
+    const council = born(birthConfig({ settType: 'village', selectedStresses: [], selectedStressesRandom: false, priorityMilitary: 90 }), 'ck-20');
+    const alone = born({ settType: 'town', priorityEconomy: 80 }, 'mayor-4');
+    for (const [s, way, end] of [[council, 'council', ' council.'], [alone, 'office', '.']]) {
+      expect(s.powerStructure.seat.way).toBe(way);
+      expect(s.powerStructure.factions.find((f) => f.faction === 'Merchants').desc.split('The artisans are close behind').slice(1), way).toEqual([`, contesting every pricing and quality-standard decision they try to push through${end}`]);
+    }
+  });
+});
+
 describe('a crisis tells one story', () => {
   const born = (type, settType, seed) => copy(generateSettlementPipeline({ settType, _seatLawVersion: 3, selectedStresses: [type], selectedStressesRandom: false }, null, { seed, customContent: {} }));
   const FAITH = [/^A new faith is gaining ground/, /has fractured|are split in two/, /^An outside authority is requiring/];
