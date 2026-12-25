@@ -2,9 +2,11 @@
  * e2e/support/paperEnd.js: WHERE A PAGE'S LAST LINE STANDS AND WHERE ITS PAPER ENDS (the owner's orders of 2026-12-25, "the bottom of
  * the paper should only be as low as the text", "make sure to correct this for every page on the site"; styles/siteWash.css, EVERY
  * PAPER ENDS WITH ITS TEXT). Runs IN THE PAGE (page.evaluate(paperEnd)); it changes nothing. Not a spec file.
- * @returns {{ kind: string, last: number, lastWords: string, end: number | null, main: number, foot: number, box: number | null, tall: number }}
+ * @returns {{ kind: string, last: number, lastWords: string, end: number | null, main: number, foot: number, box: number | null, tall: number, over: number | null, under: number | null, held: boolean }}
  * every length in px from the document's head: the bottom of the last thing a reader sees in the sheet, the paper's end, main's end and the
- * footer's head; `box` the foot of the bookmark, which stands beside the sheet and is no line of it.
+ * footer's head; `box` the foot of the bookmark, which stands beside the sheet and is no line of it. A settlement's sheet has three more:
+ * `over` the room from the site's header to its card, `under` the room from its card to the footer, and `held`: the page is as tall as the
+ * window leaves it, so its paper is held longer than its text (EQUAL ROOM OVER AND UNDER A SETTLEMENT'S SHEET).
  */
 export function paperEnd() {
   const main = document.querySelector('main#main-content');
@@ -39,8 +41,12 @@ export function paperEnd() {
     end = (sheet && drawn(sheet, '::before', sheet)) ?? drawn(main, '::before', main);
   }
   const box = [...main.querySelectorAll('aside.lk-dr')].filter((b) => b.checkVisibility() && getComputedStyle(b.parentElement).position !== 'static').map((b) => b.getBoundingClientRect().bottom + scrollY);
+  const flow = document.documentElement.scrollHeight - Math.round(document.querySelector('.parchment-bg > footer')?.getBoundingClientRect().height ?? 0);
+  const inView = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sf-footer-inset')) || 0; // the footer's part in view, pinned at the desk
+  const held = flow <= window.innerHeight - inView + 1; const rooms = dossier && card ? card.getBoundingClientRect() : null;
   // the footer is read at its place in the flow, the end of the page: at the desk it is pinned to the window's foot
   const at = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v + scrollY));
-  return { kind: wash ? wash.dataset.sheet : 'no paper', last: at(last), lastWords, end: at(end), main: at(main.getBoundingClientRect().bottom),
-    foot: document.documentElement.scrollHeight - Math.round(document.querySelector('.parchment-bg > footer')?.getBoundingClientRect().height ?? 0), box: box.length ? Math.round(Math.max(...box)) : null, tall: document.documentElement.scrollHeight };
+  return { over: rooms ? Math.round(rooms.top - main.getBoundingClientRect().top) : null, under: rooms ? Math.round(flow - rooms.bottom - scrollY) : null, held,
+    kind: wash ? wash.dataset.sheet : 'no paper', last: at(last), lastWords, end: at(end), main: at(main.getBoundingClientRect().bottom),
+    foot: flow, box: box.length ? Math.round(Math.max(...box)) : null, tall: document.documentElement.scrollHeight };
 }
