@@ -8,23 +8,80 @@ website to help you find if you are looking for some things (minus what's specif
 
 ## What stands
 
-- The footer's link "Search" (A to Z in the row), the route /search (not indexed), the page on the wide paper.
-- `scripts/generate-site-search.mjs` writes `src/lib/siteSearch/siteSections.generated.js` from the drawn pages (Guide,
-  About, Terms, Privacy, Roadmap), each part and line with the switches it waits for. `npm run gen:site-search` after a
-  change to one of those pages; `node scripts/generate-site-search.mjs --check` says whether the file is current.
-- The index, the matching and the everyday words: `src/lib/siteSearch/` (siteIndex, siteMatch, siteWords, siteSwitches).
-- The page: `src/components/search/SearchPage.jsx`, `src/styles/searchPage.css`, its words `src/copy/searchPage.js`.
-- New lasting ids: the Guide's sub-headings and account rows, three parts of Terms, the Roadmap's entries (the ledger's ids).
-- The words go to the Gallery after a # (`src/lib/searchHash.js`); the Gallery's own search field reads them once.
+- The footer's link "Search" on every page (A to Z in the row) and the page /search: not indexed, not in the site map,
+  on the wide paper with the outline of Terms, loaded with its own chunk (97 kB, 34 kB packed; nothing in the first paint
+  but the route's row and the link's word).
+- The field at the top in the Compendium search's look and label form, ready to type in. Results from the second letter on.
+- The groups in the ordered order: Pages (with the parts of the Account), Guide and About, Compendium, Your settlements,
+  "Terms, Privacy and Roadmap"; up to five of each, then "Show all" with the number; then the line to the Gallery's search.
+- Before a word is typed: the site's pages and the parts of the Account, each with one short line.
+- Keys, speech, Back, reload, phone: as ordered, held by `e2e/site-search.spec.js`.
 
-## What is next
+## Where things are
 
-The tests (index, matching, the proof list, freshness), the tests that list routes, and `e2e/site-search.spec.js`.
+- `scripts/generate-site-search.mjs` draws the Guide, About, Terms, Privacy and the Roadmap and writes
+  `src/lib/siteSearch/siteSections.generated.js`. After a change to one of those pages: `npm run gen:site-search`.
+  `tests/lib/siteSearchFreshness.test.js` is red until it is done. AT THE JOIN: run it once after the lanes that lay those
+  pages out are in; a section that gets a new id or heading there is then found by itself.
+- `src/lib/siteSearch/siteSwitches.js`: the switches a part may wait for. Each part or line that comes and goes with one
+  carries its name, and the search asks the switch itself. A new switch used by one of the five pages gets a row there and
+  its file in the script.
+- `src/lib/siteSearch/siteIndex.js` (what is found), `siteMatch.js` (how), `siteWords.js` (the everyday words, one table).
+- `src/lib/searchHash.js`: the words after the # of the address.
+- New lasting ids: the Guide's sub-headings and the rows of "Keep your settlements in order" and "Look after your account",
+  three parts of Terms (terms-cancel, terms-narration, terms-pdf), the Roadmap's entries (the ledger's own ids).
+- Moved, nothing changed in what they draw: the Account's list of parts to `account/accountSections.js`; an institution's
+  printed text to `compendium/institutionSearchEntries.js` (`institutionText`).
+
+## Decisions of this lane, for striking
+
+1. When an everyday word has its answer, or something is called just what is typed, a group whose results only mention the
+   word shows one of them before "Show all", so that the right place stands near the top ("refund", "ai", "pub").
+2. A slip of the finger is forgiven only for a word the site does not have. So "cancel" never brings "counsel".
+3. A whole word of the site is not found inside the text's longer words: "pub" does not find every "public".
+4. The Founders' Hall and the First Hundred (while its window is open) are listed among the pages; "Create account" and
+   "Reset password" too, for a signed-out reader.
+5. The parts of the Account are found signed out as well: the press leads to signing in.
+6. The line to the Gallery hands the words over after a #. The Gallery's own search then asks the server for them, as it
+   does for words typed there; it happens only when the reader presses that line.
+7. The page's lines come from the descriptions in `lib/seo.js` where a page has one.
+
+## New sentences, for the chair's reading
+
+On the page: "Search" / "Search the whole site" / "Search the whole site: hide a secret" / "Pages" / "Guide and About" /
+"Compendium" / "Your settlements" / "Terms, Privacy and Roadmap" / "Your account" / "Show all 9" /
+"Search the Gallery for (the words)" / "Nothing here matches (the words)." / "Ask Support" /
+"Your settlements did not load, so they are not searched." / spoken: "1 result", "9 results", "No results".
+
+The lines of pages that had none:
+- Library: "Your saved settlements: open one, or delete it."
+- Realm: "The map your settlements share, where time passes." (with the mark)
+- Support: "Ask a question, or say what went wrong."
+- Sign in: "Sign in with your email address, Google or Discord."
+- Create account: "A free account, to save the settlements you forge."
+- Reset password: "Get a link by email to choose a new password."
+- Account: "Your profile, your plan, your messages and your settings."
+- Profile: "Your public name, your picture and your display name."
+- AI provider and keys (hidden today): "Your own AI key, for the Surveyor."
+- Data and privacy: "Download your work, bring it back, or delete your account."
+- Messages: "What other people and SettlementForge write to you."
+- Preferences: "The side the bookmark is on, and the email about new features."
+- Security: "Your password, your recovery questions and the devices signed in."
+- Subscription: "Your plan, your credits and your receipts."
+- Support, in the Account: "Your tickets, and the answers to them."
+
+In the Guide, "Look something up": "To search the whole site, press (Search) at the foot of any page."
 
 ## What is red and why
 
-The tests that list the routes, the grounds and the footer's links are not yet set to the new page.
+Red at the start commit too, the same names there and here, none of them this lane's: `tests/build/sitemap.test.js` (the
+committed site map is older than the Compendium's list; /search is not in a fresh one), `appVoice.walker`,
+`oneSpelling.walker`, `siteCoherenceRatchet`, `sourceCitationIntegrity.walker`. The committed engine bundle is also older
+than its sources, so the browser suite's engine server does not start from this tree; no case of this lane forges.
 
-## How to look at it
+## How to run the proof again
 
-`npm run dev -- --mode e2e`, then /search (or /search#q=refund).
+- `npx vitest run tests/lib/siteSearchProof.test.js tests/lib/siteSearchIndex.test.js tests/lib/siteSearchMatch.test.js
+  tests/lib/siteSearchFreshness.test.js`
+- `npx playwright test e2e/site-search.spec.js --trace off` (an engine server must answer on port 5180: run
+  `npm run build:edge-shared` in a copy of the tree and `node e2e/support/engineServer.mjs` there).

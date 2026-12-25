@@ -108,6 +108,7 @@ export default function SearchPage() {
   const [spoken, setSpoken] = useState('');
   const field = useRef(/** @type {HTMLInputElement | null} */ (null));
   const results = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const held = useRef(query); // the words the address held when this page last read or wrote it
 
   const groups = useMemo(() => searchSite(site, query), [site, query]);
   const asked = isAsked(query);
@@ -123,16 +124,22 @@ export default function SearchPage() {
   useEffect(() => {
     const id = setTimeout(() => {
       keepWords(words);
+      held.current = words;
       setSpoken(!asked ? '' : count === 0 ? W.spokenNone : count === 1 ? W.spokenOne : fill(W.spokenMany, { count }));
     }, REST);
     return () => clearTimeout(id);
   }, [words, asked, count]);
 
   // The address moved on its own (the footer's link pressed here, a step back on this page, an address typed): the field follows it.
+  // A word to the router that moved nothing here leaves the field as it is, for the last letters may not be in the address yet.
   useEffect(() => {
     const follow = () => {
       if (window.location.pathname !== viewToPath('search')) return;
-      setQuery((now) => { const held = wordsInHash(); return held === now.trim() ? now : held; });
+      const now = wordsInHash();
+      if (now === held.current) return;
+      held.current = now;
+      setQuery(now);
+      setOpened([]);
     };
     const heard = ['hashchange', 'popstate', 'sf:navigate'];
     for (const name of heard) window.addEventListener(name, follow);

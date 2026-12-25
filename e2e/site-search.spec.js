@@ -113,6 +113,10 @@ test('"Show all" says how many and opens the rest; what waits behind a closed do
   await expect(group.locator('.sp-place')).toHaveCount(count);
   await field(page).fill('realm');
   await expect(page.locator('.sp-place', { hasText: 'Realm' }).first().locator('[data-under-development-mark]')).toHaveText('Under development');
+  // The footer's own link, pressed here, begins anew.
+  await expect.poll(() => address(page)).toBe('/search#q=realm');
+  await page.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'Search', exact: true }).click();
+  await expect(field(page)).toHaveValue('');
 });
 
 test('nothing found says so in one sentence and offers Support; the Gallery takes the words with it', async ({ page }) => {
@@ -157,6 +161,10 @@ test('on a phone it is the same page, with room for a finger and nothing past it
     .map((el) => [el.textContent.slice(0, 40), Math.round(el.getBoundingClientRect().height)]).filter(([, h]) => h < 44));
   expect(small).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  // empty, the field's temporary text fits whole
+  await field(page).fill('');
+  const m = await field(page).evaluate((el) => ({ text: el.getAttribute('placeholder'), scroll: el.scrollWidth, client: el.clientWidth }));
+  expect(m.scroll, `"${m.text}"`).toBeLessThanOrEqual(m.client);
 });
 
 test('a key press shows its results within a tenth of a second', async ({ page }) => {
