@@ -22,9 +22,20 @@ The order: on an NPC's page several temperaments and several flaws can be chosen
 
 ## WHAT IS NEXT
 
-Nothing of the order is left. Births by the new list stand in a commit of their own (see BIRTHS); leaving that one commit out leaves everything else whole.
+Nothing to build is left. For the chair: births by the new list (below).
 
-@@BIRTHS@@
+## BIRTHS ARE AS THEY WERE: THE SPIES MOVED (for the chair)
+
+Births by the new list were built in a commit of their own, 63e95a61, measured, and taken back by the next one, e45a4c5d. To have them: `git revert e45a4c5d`.
+npcData.js :: temperamentAdmitting and temperamentYieldsToSecret read the new list there in place of the 43 pairs. No draw moves.
+- WHY TAKEN BACK: tests/property/statecraftExposureBand.test.js, green at the start and on this lane, is red with it. Twenty years of real births tell of 41 spy scandals where the band asks for 51 at the least, and of 172 mobilizations
+  where it asks for 211. The band was not touched. tests/property/espionageDormancyFence.test.js, red at the start already, meets another hash again.
+  The test the order names, tests/property/espionageRiderDormancyFence.test.js, stands with it and without it; it reads no birth.
+- WHAT IT MOVES at birth, over 402 real births (67 of each size, at war, 12,584 NPCs): 245 NPCs in 153 settlements take another temperament, the next of the pool's own order that is no contrary; the other
+  249 settlements stand byte for byte. Nothing else of any settlement moves: no flaw, want, secret, tie, "How they deal", nobody else's card.
+- WITHOUT IT 245 of the 12,584 are born beside a contrary flaw by the list; with it, none. What the page suggests for them is right either way.
+- Every other test that forges a settlement and keeps a record of it (the 314 of the rules and generators, 205 more) was run with it: no other new red.
+
 ## CHOICES MADE HERE, FOR THE CHAIR
 
 1. Coming to a line that holds words, those are among the five from the start, first and on the black blot ("as many as are chosen"). Before, the one that stood was left out of the five.
@@ -42,12 +53,12 @@ Nothing of the order is left. Births by the new list stand in a commit of their 
 - Run: npx vitest run --maxWorkers=2 <the five files>
 - 402 real births (67 of each of the six sizes, at war, 12,584 NPCs), this lane against the start: the same byte for byte.
 - In the browser (Chromium, 1440 by 900 and 390 by 844): empty Temperament beside "paranoid", three chosen, the die, a flaw line of eight words. No line moved at 1440 while words were chosen, nothing
-  was cut, no page wider than the window. Then random presses, dice, typing,
-  undoing and deleting, three runs, 1,092 acts: no contrary word offered among the five (the last run read the typed matches too), and no press moved the other line.
+  was cut, no page wider than the window. Then random presses, dice,
+  typing, undoing and deleting, three runs, 1,092 acts: no contrary word offered among the five (the last run read the typed matches too), and no press moved the other line.
 
 ## EVERY NEW SENTENCE FOR A READER
 
-1. "You can choose several for Temperament and Flaw." (the Guide, "Change an NPC or a name", behind "The die beside that heading brings others.")
+1. "You can choose several for Temperament and Flaw." (the two names in the Guide's own quote marks; the Guide, "Change an NPC or a name", behind "The die beside that heading brings others.")
 
 ## RED AND WHY
 
@@ -56,7 +67,9 @@ commit and its message held against this lane's: the same names, the same messag
 Two walkers count files and say so in the figure (sovereigntyLightingContract, mutationCoverageManifest; the new tests have their entries). The 3 were this lane's or the machine's:
 - proseTasteCorruption: the reader of a trait's line joins what corruption.js brings with it; set to the new truth.
 - balanceCodes, flavorFields.census: out of time on a full machine; green when run alone.
-Set to the new truth, each with its reason in a line: personTyped, personAttributeTemperament, townPagesReadyHand, townPagesPersonDice, townPagesPersonOneDoor.
-tests/property/espionageRiderDormancyFence.test.js: green, its number unmoved, with births and without.
+Set to the new truth, each with its reason in a line or two: personTyped, personAttributeTemperament, townPagesReadyHand, townPagesPersonDice, townPagesPersonOneDoor.
+tests/property/espionageRiderDormancyFence.test.js: green, its number unmoved.
 The first page (verify:dist) is within its budget. Two later chunks are over their ceilings at the start by the same tests (the engine 1,071,334 B, then 1,071,339; the lazy data 811,081 B, then 811,688).
-supabase/functions/_shared/engineBundle.js was older than its source at the start; this lane did not build it, so a forge on the server reads the new births only once it is built.
+A SLIP TO KNOW OF: one run named a list that was not yet written, and the whole suite ran for about two minutes in a scratch worktree, the nine closed files perhaps among it. It was stopped; it had
+printed nothing, nothing of them was read, and the runner now refuses an empty list. Every other run named its files.
+supabase/functions/_shared/engineBundle.js was older than its source at the start; this lane did not build it, so the server's copy of the forge reads a line's words only once it is built.
