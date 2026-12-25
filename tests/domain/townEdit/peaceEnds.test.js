@@ -2,12 +2,22 @@
  * peaceEnds.test.js: PEACE ENDS A CONFLICT (domain/townEdit/peaceEnds.js), on records made by hand and through the one door on forged
  * settlements: the maker makes peace between the people at odds, tie by tie, by the pages' own steps. While two still stand at odds the
  * conflict stands and passes to them; when nobody does it ends, in both its homes, with its note and the goals that spoke of it. A person
- * taken away ends nothing; a conflict the maker wrote words on never ends.
+ * taken away ends nothing; a conflict the maker wrote words on, or whose powers or cause the maker chose, never ends. Where it ends it has
+ * ended, whoever the places laid anew set at odds; a goal in the maker's own words that still names it is told as naming what is gone.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { forged } from '../../helpers/forgedTown.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
-import { conflictsAtPeace, quarrelIdOf, wordedQuarrelsOf } from '../../../src/domain/townEdit/peaceEnds.js';
+import { conflictsAtPeace, endAtPeace, goalOfQuarrelGone, quarrelIdOf, wordedQuarrelsOf } from '../../../src/domain/townEdit/peaceEnds.js';
+import { isMakersQuarrel, quarrelChoices } from '../../../src/domain/townEdit/setQuarrel.js';
+import { playersRecordAtRest } from '../../../src/domain/display/playersRecordAtRest.js';
+import { powerNameWithArticle } from '../../../src/domain/display/powerSentenceName.js';
+import { leftPlace } from '../../../src/copy/townPages.js';
+import { followsTold } from '../../../src/components/townPages/followsTold.js';
+import { GOAL_FAMILY_LINES } from '../../../src/data/people/goalFamilies.js';
+
+/** A goal line of a conflict as its writer fills it, read from the writers' own table. @param {string} rival as a sentence names it @param {string} issue */
+const quarrelGoal = (rival, issue) => String(GOAL_FAMILY_LINES.POWER.conflict.short[0]).replace('{rival}', rival).replace('{issue}', issue);
 import { oddsOfTie, pairsAtOdds, pointPeopleOf } from '../../../src/domain/people/pointPeople.js';
 
 const M = 'Merchants', A = 'Artisans';
@@ -54,6 +64,62 @@ describe('which conflicts are at peace after a step', () => {
   });
 });
 
+describe('the conflicts at peace taken out', () => {
+  const none = () => new Set();
+  test('the conflict ends though the places laid without it set two others at odds across its powers', () => {
+    const before = town(four(), [tie('m1', 'a1', 'rival')]);
+    const s = town(four(), []);
+    // the places laid anew bring a tie at odds between the two seconds
+    const settle = (/** @type {any} */ trial) => { trial.relationships = [tie('m2', 'a2', 'enemy')]; return new Set(['m2']); };
+    const done = endAtPeace(before, s, { settle });
+    expect(done.ended.map((c) => c.issue)).toEqual(['Guild fees']);
+    expect([...done.places]).toEqual(['m2']);
+    expect([s.conflicts, s.powerStructure.conflicts]).toEqual([[], []]);
+    expect(pairsAtOdds(s.npcs, s.relationships, M, A).length).toBe(1); // at odds, and no conflict: as a birth too may leave two powers
+  });
+  test('"What changes" says that it ends, though two others stand at odds by then; a conflict its maker took out is told as before', () => {
+    const ended = (/** @type {any} */ a, /** @type {any} */ b) => followsTold(a, b).parts.find((/** @type {any} */ part) => part.id === 'conflicts-ended')?.lines;
+    const before = town(four(), [tie('m1', 'a1', 'rival')]);
+    const ends = `The conflict between the ${M} and the ${A} ends.`;
+    expect(ended(before, town(four(), [], []))).toEqual([ends]);
+    expect(ended(before, town(four(), [tie('m2', 'a2', 'enemy')], []))).toEqual([ends]);
+    expect(ended(before, town(four(), [tie('m1', 'a1', 'rival')], []))).toEqual(['Merchants against Artisans: Guild fees']);
+  });
+  test('a goal in the maker\'s own words that names the conflict is handed on, once a person, as naming what is gone', () => {
+    const people = four();
+    people[1].goal = { short: 'Put an end to guild fees.', long: 'See guild fees forgotten.' };
+    people[3].goal = { short: 'Live to be old.', long: 'Die rich.' };
+    const s = town(people, []);
+    const done = endAtPeace(town(four(), [tie('m1', 'a1', 'rival')]), s, { settle: none });
+    expect(done.left).toEqual([{ thing: { kind: 'person', id: 'm2' }, cause: 'words_name_ended' }]);
+    expect(s.npcs[1].goal).toEqual(people[1].goal);
+    // the sentence: nobody removed the conflict, so it never says "what you removed"
+    expect(leftPlace('words_name_ended', 'N m2', 'Stowe')).toEqual({ left: 'Some words on N m2 still mention what is gone.' });
+    expect(leftPlace('words_name_ended', '', 'Stowe')).toEqual({ left: 'Some words still mention what is gone.' });
+    expect(leftPlace('words_name_gone', 'N m2', 'Stowe')).toEqual({ left: 'Some words on N m2 still mention what you removed.' });
+  });
+  test('a conflict whose two powers or whose cause the maker chose never ends by peace', () => {
+    const before = town(four(), [tie('m1', 'a1', 'rival')]);
+    const marked = { ...town(four(), []), townPlaces: { madeQuarrels: [{ issue: 'Guild fees' }] } };
+    expect(isMakersQuarrel(marked)(quarrel())).toBe(true);
+    expect(conflictsAtPeace(before, marked)).toEqual([]);
+    expect(endAtPeace(before, marked, { settle: none }).ended).toEqual([]);
+    // the mark of another conflict protects only its own
+    expect(conflictsAtPeace(before, { ...town(four(), []), townPlaces: { madeQuarrels: [{ issue: 'Market tolls' }] } }).length).toBe(1);
+  });
+  test('a goal that speaks of a conflict holds while that conflict stands, and no longer', () => {
+    const goal = { short: quarrelGoal('the Artisans', 'guild fees'), long: 'Live to be old.',
+      intent: { short: { family: 'POWER', kind: 'conflict', target: { kind: 'power', id: A } }, long: { family: 'SELF', kind: 'age' } } };
+    expect(goalOfQuarrelGone(goal, town(four(), []))).toBe(false);
+    expect(goalOfQuarrelGone(goal, town(four(), [], []))).toBe(true);
+    expect(goalOfQuarrelGone(goal, town(four(), [], [{ ...quarrel(), issue: 'Market tolls' }]))).toBe(true);
+    expect(goalOfQuarrelGone(goal, town(four(), [], [{ ...quarrel(), parties: [M, 'Clergy'] }]))).toBe(true);
+    // a goal of another kind, or in the maker's own words, speaks of no conflict
+    expect(goalOfQuarrelGone({ short: 'Put an end to guild fees.', long: 'x' }, town(four(), [], []))).toBe(false);
+    expect(goalOfQuarrelGone(null, town(four(), [], []))).toBe(false);
+  });
+});
+
 describe('through the door, on forged settlements', () => {
   /** @type {any[]} */ const TOWNS = [];
   beforeAll(async () => {
@@ -88,23 +154,19 @@ describe('through the door, on forged settlements', () => {
           const after = /** @type {any} */ (done.town.settlement);
           const where = `${born.name} ${c.parties.join(' against ')} step ${step}`;
           expect(ids(after)[0], where).toEqual(ids(after)[1]); // both homes alike
-          if (pairs(after, c).length) {
-            expect(ids(after)[0], where).toContain(id);
+          if (ids(after)[0].includes(id)) {
+            // it stands: two still stand at odds across its powers, and it is theirs (never a conflict left with nobody at odds)
+            expect(pairs(after, c).length, where).toBeGreaterThan(0);
             const found = pointPeopleOf(after, c);
             expect(found.standing, where).not.toBe(null);
             if (String(found.people) !== String(pointPeopleOf(s, c).people)) passed += 1;
-          } else if (ids(after)[0].includes(id)) {
-            // nobody at odds, and the conflict stands: the places laid without it would set two at odds across its powers again (peaceEnds.js)
-            expect(pointPeopleOf(after, c).standing, where).toBe(null);
-            expect(done.delta.some((/** @type {any} */ l) => l.thing.kind === 'quarrel'), where).toBe(false);
-            break;
           } else {
             ended += 1;
-            expect(ids(after)[0], where).not.toContain(id);
             expect(done.delta.some((/** @type {any} */ l) => l.op === 'remove' && l.thing.kind === 'quarrel' && l.thing.id === id && l.cause === 'peace_made'), where).toBe(true);
             expect(speaksOf(after, c), where).toEqual([]);
             // every other conflict stands as it stood
             expect(ids(after)[0], where).toEqual(ids(s)[0].filter((x) => x !== id));
+            break;
           }
           row = /** @type {any} */ (done.town);
         }
@@ -132,6 +194,91 @@ describe('through the door, on forged settlements', () => {
       }
     }
     expect(seen).toBeGreaterThan(3);
+  });
+
+  test('a conflict whose cause the maker chose stands when peace is made, by a mark no reader is given', () => {
+    let seen = 0;
+    for (const born of TOWNS) {
+      const c = born.conflicts.find((/** @type {any} */ x) => pairs(born, x).length === 1 && between(born, pairs(born, x)[0]).length === 1);
+      if (!c) continue;
+      const may = quarrelChoices(born, quarrelIdOf(c));
+      const about = may?.kinds.find((/** @type {any} */ k) => k.key !== may.about)?.key;
+      if (!about) continue;
+      const chosen = applyTownChange({ id: 'x', settlement: structuredClone(born) }, { kind: 'set-quarrel', id: quarrelIdOf(c), from: may.from, to: may.to, about });
+      if (!chosen.ok) continue;
+      const mine = /** @type {any} */ (chosen.town.settlement);
+      const now = mine.conflicts.find((/** @type {any} */ x) => String(x.parties) === String(c.parties));
+      expect(mine.townPlaces.madeQuarrels).toEqual([{ issue: now.issue }]);
+      expect(chosen.delta).toContainEqual({ op: 'change', thing: { kind: 'part', name: 'townPlaces' }, cause: 'attribute_set' });
+      expect('townPlaces' in playersRecordAtRest(mine)).toBe(false);
+      if (pairs(mine, now).length !== 1) continue; // the goals dealt again moved nobody; where the step's end did, another town shows it
+      const [one] = between(mine, pairs(mine, now)[0]);
+      const done = applyTownChange(chosen.town, { kind: 'remove-tie', id: String(one.id) });
+      if (!done.ok) continue;
+      seen += 1;
+      expect(pairs(done.town.settlement, now).length).toBe(0);
+      expect(ids(done.town.settlement)[0]).toContain(quarrelIdOf(now));
+      expect(ids(done.town.settlement)[1]).toContain(quarrelIdOf(now));
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  test('a goal in the maker\'s own words that names a conflict which ends in peace is told to the maker', () => {
+    let seen = 0;
+    for (const born of TOWNS) {
+      const c = born.conflicts.find((/** @type {any} */ x) => pairs(born, x).length === 1 && between(born, pairs(born, x)[0]).length === 1);
+      if (!c) continue;
+      const own = structuredClone(born);
+      const at = pairs(own, c)[0];
+      const writer = own.npcs.find((/** @type {any} */ p) => p.id !== at.a.id && p.id !== at.b.id);
+      writer.goal = { short: `Put an end to ${String(c.issue).charAt(0).toLowerCase()}${String(c.issue).slice(1)}.`, long: 'Live to be old.' };
+      const [one] = between(own, at);
+      const done = applyTownChange({ id: 'x', settlement: own }, { kind: 'remove-tie', id: String(one.id) });
+      if (!done.ok || ids(done.town.settlement)[0].includes(quarrelIdOf(c))) continue;
+      seen += 1;
+      expect(done.left).toContainEqual({ thing: { kind: 'person', id: String(writer.id) }, cause: 'words_name_ended' });
+      expect(done.left.some((/** @type {any} */ l) => l.cause === 'words_name_gone')).toBe(false);
+      expect(done.town.settlement.npcs.find((/** @type {any} */ p) => p.id === writer.id).goal).toEqual(writer.goal);
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  test('an institution out, its person\'s goal speaks of a conflict that ends in peace meanwhile: back, the goal speaks of it no more', () => {
+    let seen = 0;
+    for (const born of TOWNS) {
+      for (const c of born.conflicts) {
+        if (seen || !pairs(born, c).length) continue;
+        const atOdds = new Set(pairs(born, c).flatMap((pair) => [String(pair.a.id), String(pair.b.id)]));
+        const housed = (/** @type {any} */ p) => p.institution?.kind === 'house' ? String(p.institution.key) : null;
+        const taken = new Set(born.npcs.filter((/** @type {any} */ p) => atOdds.has(String(p.id))).map(housed));
+        for (const person of born.npcs.filter((/** @type {any} */ p) => housed(p) && !taken.has(housed(p)) && !atOdds.has(String(p.id)) && p.memberships?.some((/** @type {any} */ m) => c.parties.includes(m.power)))) {
+          if (seen) break;
+          const own = structuredClone(born);
+          const mine = person.memberships.find((/** @type {any} */ m) => c.parties.includes(m.power)).power;
+          const rival = c.parties.find((/** @type {string} */ name) => name !== mine);
+          const issue = `${String(c.issue).charAt(0).toLowerCase()}${String(c.issue).slice(1)}`;
+          const card = own.npcs.find((/** @type {any} */ p) => p.id === person.id);
+          card.goal = { ...card.goal, short: quarrelGoal(powerNameWithArticle(rival), issue),
+            intent: { ...card.goal?.intent, short: { family: 'POWER', kind: 'conflict', target: { kind: 'power', id: rival } } } };
+          let step = applyTownChange({ id: 'x', settlement: own }, { kind: 'remove-institution', name: housed(person) });
+          if (!step.ok || step.town.settlement.npcs.some((/** @type {any} */ p) => p.id === person.id) || !ids(step.town.settlement)[0].includes(quarrelIdOf(c))) continue;
+          // peace, tie by tie
+          for (let i = 0; i < 40 && step.ok && ids(step.town.settlement)[0].includes(quarrelIdOf(c)) && pairs(step.town.settlement, c).length; i += 1) {
+            const [one] = between(step.town.settlement, pairs(step.town.settlement, c)[0]);
+            step = applyTownChange(step.town, { kind: 'remove-tie', id: String(one.id) });
+          }
+          if (!step.ok || ids(step.town.settlement)[0].includes(quarrelIdOf(c))) continue;
+          const back = applyTownChange(step.town, { kind: 'add-institution', name: housed(person) });
+          const again = back.ok ? back.town.settlement.npcs.find((/** @type {any} */ p) => p.id === person.id) : null;
+          if (!again || ids(back.town.settlement)[0].includes(quarrelIdOf(c))) continue; // they did not come back, or the conflict did with them
+          seen += 1;
+          expect(goalOfQuarrelGone(again.goal, back.town.settlement)).toBe(false);
+          expect(String(again.goal.short).toLowerCase()).not.toContain(issue.toLowerCase());
+          expect(String(again.goal.short)).toMatch(/\S/);
+        }
+      }
+    }
+    expect(seen).toBe(1);
   });
 
   test('a conflict the maker wrote words on stands when peace is made', () => {

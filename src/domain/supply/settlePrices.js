@@ -42,14 +42,14 @@ function offerStepsOf(account, record, lacking) {
 /**
  * Whether anything an institution offers goes on without what it has none of: a service on the page, or one a page may derive for it.
  * @param {GoodsAccount} account @param {import('./goodsTownInputs.js').GoodsTown} town
- * @param {{ availableServices?: Record<string, Row[] | null> | null, config?: { magicExists?: boolean } | null }} record @returns {(house: string) => boolean}
+ * @param {{ availableServices?: Record<string, Row[] | null> | null, config?: { magicExists?: boolean } | null }} record @param {(house: string) => string[]} lacking @returns {(house: string) => boolean}
  */
-function goesOnHere(account, town, record) {
+function goesOnHere(account, town, record, lacking) {
   const rows = [...Object.values(record.availableServices || {}).filter(Array.isArray).flat().filter((row) => row && !row.custom && row.source !== 'custom').map(({ name, institution }) => ({ name, houses: [institution] })),
     ...DERIVED_OFFERS.filter((offer) => record.config?.magicExists !== false || !offer.needsMagic).map(({ name, bearers }) => ({ name, houses: bearers }))];
   return (house) => {
     const made = new Set(town.houses.filter(({ name, shown = name }) => shown === house).flatMap(({ id }) => waresMadeBy(id)));
-    return rows.some(({ name, houses }) => houses.includes(house) && goesOnWithout(account, String(name ?? ''), house, made));
+    return rows.some(({ name, houses }) => houses.includes(house) && goesOnWithout(account, String(name ?? ''), house, made, lacking(house)));
   };
 }
 
@@ -76,7 +76,7 @@ export function settlePrices(record, quietFood) {
   }
   record.economicState.priceSteps = priceStepsOf(account);
   record.economicState.offerSteps = offerStepsOf(account, record, lacking);
-  record.economicState.supplyMarks = supplyMarksOf(lacks, record, goesOnHere(account, town, record));
+  record.economicState.supplyMarks = supplyMarksOf(lacks, record, goesOnHere(account, town, record, lacking));
   settleLineSupply(lacks, record);
   return account;
 }

@@ -469,7 +469,7 @@ export function housePeopleBack(s, name, stream, quarrels = s.conflicts) {
   const gone = [...memory.names.people.filter(([id, was]) => here.get(id)?.name !== was).map(([, was]) => bareName(was)), ...memory.names.others.filter((n) => !powers.has(n) && !houses.has(n))];
   const names = (/** @type {unknown} */ v) => { const said = saidIn(v); return gone.some((n) => says(said, n)); };
   const ofCrisis = (/** @type {Rec} */ goal) => ['short', 'long'].some((part) => goal?.intent?.[part]?.family === 'CRISIS');
-  const holds = (/** @type {string} */ field, /** @type {any} */ was) => !names(was) && (crisesStand || !['goal', 'stressNote'].includes(field) || (field === 'goal' && !ofCrisis(was)));
+  const holds = (/** @type {string} */ field, /** @type {any} */ was) => !names(was) && (field !== 'goal' || !goalOfQuarrelGone(was, s)) && (crisesStand || !['goal', 'stressNote'].includes(field) || (field === 'goal' && !ofCrisis(was))); // and a goal that speaks of a conflict, while that conflict stands (peaceEnds.js)
   const next = new Map(people.map((p) => [String(p.id), p]));
   for (const { id, field, was, seal } of memory.words) {
     const card = id === undefined ? s : next.get(id);
@@ -538,3 +538,4 @@ export function withoutGoneRow(s, name) {
   if (left.length) s.goneInstitutions = left; else delete s.goneInstitutions;
   return true;
 }
+import { goalOfQuarrelGone } from './peaceEnds.js'; // a goal of a conflict that ended meanwhile; at the end, so no cited line moves

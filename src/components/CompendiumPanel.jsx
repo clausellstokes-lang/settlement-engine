@@ -37,6 +37,7 @@ import { foldNameMarks } from '../domain/display/nameMarks.js';
 import { setCompendiumEntryMeta, clearCompendiumEntryMeta, setCompendiumSectionMeta } from '../lib/seoCompendium.js';
 import { COMPENDIUM_SECTIONS, sectionSlugForTab, tabForSectionSlug } from '../lib/compendiumSections.js';
 import { searchLetters } from '../lib/searchLetters.js';
+import { loadThemes, useSearchIdeas } from '../hooks/useSearchIdeas.js';
 
 // The custom-content bucket keys a ?cat= deep-link may open (validated so an
 // arbitrary query value can never select a non-existent bucket).
@@ -240,13 +241,14 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   const [searchState, setSearchState] = useState({ tab: null, q: '' });
   const search = searchState.tab === activeTab ? searchState.q : '';
   const setSearch = (q) => setSearchState({ tab: activeTab, q });
+  useSearchIdeas(search !== ''); // drawn anew once the table of themes is there: each section asks for itself
   const customContentCount = useStore(s => s.getCustomContentCount());
   // H8 — ONE SEARCH PER PAGE, AND IT FILTERS (the owner, 2026-11-10: "The search bar acts as a
-  // search bar that filters based on string matching"). On a section page the one box narrows
-  // what the page shows IN PLACE: every entry on the page whose text does not CONTAIN the typed
-  // string —
-  // case-insensitive, plain substring — is hidden; clearing the box shows everything again.
-  // The sections that already filtered by their own search prop keep doing so underneath.
+  // search bar that filters based on string matching"; OVERTAKEN by the owner's word of 2026-12-25: "not just exact matching text but related
+  // text or ideas as well sorted appropriately by relevance"). On a section page the one box narrows what the page shows IN PLACE: each
+  // section keeps the rows the one list search finds (compendium/compendiumSearchList.js), the best first, and marks its parts with
+  // `data-filter-keep`; what stands between them (the opening notes) is hidden here unless it holds the typed words. Clearing the box shows
+  // everything again.
   const filterRoot = useRef(null);
   // THE SECTION FIELD'S TEMPORARY WORDS (the owner, 2026-12-20): "Search this section, e.g. " and the term of the first entry the section prints, as printed.
   // Read from the page itself once it is drawn (never a second list); a section with no entry draws none.
@@ -268,26 +270,12 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       }
       const q = foldNameMarks(searchLetters(search.trim()));
       if (!q) { setNoneFound(false); return; }
-      // Walk down from the page: a child that does not contain the string is hidden whole; a
-      // child that does is kept, and is itself narrowed only when it is a list (five or more
-      // children) — so an entry's own parts (its title, key, line, chip) are never split.
-      const narrow = (list) => {
-        for (const child of list.children) {
-          // A section's index that narrows with the search (`data-filter-keep`, CompendiumRoll.jsx) is its own filter.
-          if (child.hasAttribute('data-filter-keep')) continue;
-          if (!foldNameMarks(searchLetters(child.textContent || '')).includes(q)) {
-            child.setAttribute('data-filter-hidden', child.style.display || '');
-            child.style.display = 'none';
-          } else if (child.children.length >= 5 && !child.hasAttribute('data-filter-entry')) {
-            // An ENTRY (`data-filter-entry`: an institution card, a band ladder) is never narrowed
-            // inside, however many parts it has; it is shown whole or hidden whole.
-            narrow(child);
-          }
-        }
-      };
-      narrow(root);
-      const found = !!root.querySelector('[data-filter-keep] [data-filter-entry]') || [...root.querySelectorAll('*')].some((el) => !el.closest('[data-filter-hidden]') && !el.closest('[data-filter-keep]')
-        && [...el.childNodes].some((n) => n.nodeType === 3 && foldNameMarks(searchLetters(n.textContent)).includes(q)));
+      for (const child of root.children) {
+        if (child.hasAttribute('data-filter-keep') || foldNameMarks(searchLetters(child.textContent || '')).includes(q)) continue;
+        child.setAttribute('data-filter-hidden', child.style.display || '');
+        child.style.display = 'none';
+      }
+      const found = !!root.querySelector('[data-filter-keep] [data-filter-entry], [data-filter-keep][data-filter-entry], [data-filter-keep] > h2');
       setNoneFound(!found);
     };
     apply();
@@ -351,18 +339,17 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   };
 
   const renderTab = () => {
-    const q = foldNameMarks(searchLetters(search));
     switch(activeTab) {
-      case 'tiers':        return <TiersTab search={q}/>;
+      case 'tiers':        return <TiersTab search={search}/>;
       case 'economy':      return <EconomyTab search={search}/>;
-      case 'power':        return <PowerTab_ search={q}/>;
+      case 'power':        return <PowerTab_ search={search}/>;
       case 'institutions': return <InstitutionsTab config={config} search={search}/>;
-      case 'operations':   return <OperationsHub search={q}/>;
-      case 'arcane':       return <ArcaneTab search={q}/>;
-      case 'living':       return <SystemsHub search={q}/>;
-      case 'stress':       return <StressTab search={q}/>;
-      case 'calamity':     return <CalamityHub search={q}/>;
-      case 'neighbour':    return <NeighbourTab search={q}/>;
+      case 'operations':   return <OperationsHub search={search}/>;
+      case 'arcane':       return <ArcaneTab search={search}/>;
+      case 'living':       return <SystemsHub search={search}/>;
+      case 'stress':       return <StressTab search={search}/>;
+      case 'calamity':     return <CalamityHub search={search}/>;
+      case 'neighbour':    return <NeighbourTab search={search}/>;
       case 'az':           return <AtoZIndex onNavigate={openSection} search={search}/>;
       default:             return null;
     }
@@ -400,7 +387,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     <>
       <span id="cx-section-search-label" className="sg-label cx-field-label">{label}</span>
       <div className="cx-hubsearch cx-field">
-        <input id="cx-section-search" aria-labelledby="cx-section-search-label" className="cx-search" placeholder={firstTerm ? `Search this section: ${FIELD_EXAMPLES[activeTab] || firstTerm}` : undefined} value={search} onChange={e=>setSearch(e.target.value)}/>
+        <input id="cx-section-search" aria-labelledby="cx-section-search-label" className="cx-search" placeholder={firstTerm ? `Search this section: ${FIELD_EXAMPLES[activeTab] || firstTerm}` : undefined} value={search} onChange={e=>setSearch(e.target.value)} onFocus={() => { loadThemes(); }}/>
         {search && <span className="cx-clear"><Button onClick={()=>setSearch('')} variant="ghost" size="sm" aria-label="Clear search">×</Button></span>}
       </div>
     </>

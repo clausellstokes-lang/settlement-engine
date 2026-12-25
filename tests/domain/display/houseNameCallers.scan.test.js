@@ -56,6 +56,9 @@ const NAMED = Object.freeze({
   // for a file that prints no house's name): the new look's two views that only ORDER. Their pages print through the door
   // (held by `tests/components/houseNamesProvingBatch.test.jsx`). JOIN CURES 11, unit 2: `powerView.js` left this list; every
   // sort key of it reads the door, as its register prints (held by `tests/ui/powerRegisterProves.test.jsx` (l)).
+  // SEARCH IDEAS (2026-12-25; N-33 point 3 (d): a matcher is NAMED with why)
+  'src/domain/search/searchThings.js': 'a MATCHER: what a typed word may find a house by (its names, printed, stored and earlier, and its services\'); no town in view; it prints nothing',
+  'src/components/compendium/compendiumSearchList.js': 'a MATCHER over the Compendium\'s own entries (no town in view): the services an entry\'s row prints, to be found by; it prints nothing',
   'src/components/new/tabs/institutionsView.js': 'prints no house\'s name: the seam is the sort key of a house\'s services (A to Z); the roll prints each service through the door',
 });
 

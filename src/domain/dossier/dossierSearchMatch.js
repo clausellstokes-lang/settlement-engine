@@ -142,10 +142,11 @@ export function patternOf(q) {
   const held = patterns.get(q);
   if (held) return held;
   if (patterns.size > 6000) patterns.clear();
-  const words = q.split(' ');
+  const words = q.split(' ').slice(0, 40); // no question is longer, and a pattern of thousands of words is none
   const whole = words.map(wordPattern).join('[ -]');
   const typed = [...words.slice(0, -1).map(wordPattern), escapeRegExp(words[words.length - 1])].join('[ -]');
-  const single = words.length === 1 && /^[a-z]{4,}$/.test(q) && !/^[a-z]{1,4}ings?$/.test(q) && !NO_COMPOUND.has(q) && !NO_COMPOUND.has(singularOf(q));
+  // the word itself, in the singular, has four letters or more: "tans" is "tan", which ends no compound ("charlatan")
+  const single = words.length === 1 && /^[a-z]{4,}$/.test(q) && !/^[a-z]{1,4}ings?$/.test(q) && singularOf(q).length > 3 && !NO_COMPOUND.has(q) && !NO_COMPOUND.has(singularOf(q));
   const made = {
     q,
     stem: stemOf(words[0]),
@@ -300,6 +301,12 @@ const BESIDE_WORDS = new Set(('buy buying sell selling hire hiring find finding 
 /** @param {string} q @returns {string[]} the words of a folded query, their marks taken off */
 export function wordsOfQuery(q) {
   return q.split(' ').map((w) => w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '')).filter(Boolean);
+}
+
+/** The words of a question without its small ones, or all of them where there is nothing else. @param {string[]} words @returns {string[]} */
+export function namedWords(words) {
+  const named = words.filter((w) => !QUESTION_WORDS.has(w.replace(/'/g, '')));
+  return named.length ? named : words;
 }
 
 /**

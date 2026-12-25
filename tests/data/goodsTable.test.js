@@ -27,7 +27,8 @@ describe('goodsTable: the wares', () => {
     expect([...given].filter((good) => carried(good) && !COUNTED.includes(good))).toEqual([]);
   });
   it('every ware is a good the site knows, counted once', () => {
-    expect(COUNTED.filter((good) => !SUPPLY_GOODS[good])).toEqual([]);
+    // but for what the finest shops sell from afar, which is no one good and only stands beneath a service
+    expect(COUNTED.filter((good) => !SUPPLY_GOODS[good])).toEqual(['foreign_luxuries']);
     expect(new Set(COUNTED).size).toBe(COUNTED.length);
   });
   it('every input stands above what is made of it', () => {
@@ -39,7 +40,8 @@ describe('goodsTable: the wares', () => {
     expect(WARES.filter((w) => GOODS_TABLE[w].from && !TIER_ORDER.includes(/** @type {string} */ (GOODS_TABLE[w].from)))).toEqual([]);
   });
   it('the facts name the same wares in the same order', () => {
-    expect(PRICE_WARE_WORDS).toEqual(WARES);
+    // a ware that only stands beneath another has no price to be known
+    expect(PRICE_WARE_WORDS).toEqual(WARES.filter((w) => !GOODS_TABLE[w].beneath));
   });
   it('there is one border for each of the seven words, and the end of the last', () => {
     expect(GOODS_NUMBERS.words).toHaveLength(PRICE_STEPS.length + 1);
