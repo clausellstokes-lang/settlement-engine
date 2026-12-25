@@ -48,7 +48,8 @@ const PAIRS = [
   ['r2s-religious_conversion-village-7', 'claiming the legitimate succession', 'This is one of two rival sides, each claiming to be the true faith, and it is not settled whose records are valid.'],
   ['r2s-religious_conversion-metropolis-0', 'claiming the legitimate succession', 'This is one of two rival sides, each claiming to be the true faith, and it is not settled whose records are valid.'],
   ['r2r-town-50', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
-  ['r2s-recently_betrayed-town-234', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
+  // RE-KEYED 2026-12-25 (the lanes joined; the quarrels are chosen from the people of a power): r2s-recently_betrayed-town-234 -> 22
+  ['r2s-recently_betrayed-town-22', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-10 lit draws no bread hook; the lowest r2r-city that draws
   // it is city-12 (12 23 56 95 100 105 of 200)
   ['r2r-city-31', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],

@@ -112,7 +112,7 @@ describe('BAR8-SCENES item 2 (12b): the boom rows want the ironwork in full', ()
     for (const re of TWINS) expect(admits(rowOf(pool(), re), s), String(re)).toBe(true);
     expect(admits(rowOf(warRows(), /The forges are running day and night on the army's contracts/), s)).toBe(false);
     // a mild row keeps the plain key (K's `.mild`: true of a forge that works what it holds)
-    expect(admits(rowOf(pool(), /^You hear hammering from the forges wherever you are in/), s)).toBe(true);
+    expect(admits(rowOf(pool(), /^Hammering from the forges carries all over/), s)).toBe(true);
   });
   test('bar0-metropolis-calm-rand-45: smiths at work and unmarked: the boom rows stand', () => {
     const s = town('bar0-metropolis-calm-rand-45');
