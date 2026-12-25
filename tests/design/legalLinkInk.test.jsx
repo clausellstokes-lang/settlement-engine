@@ -63,7 +63,8 @@ const PAGES = [
   // Re-pinned (the owner's word, 2026-12-25): the two researches are on until turned off and never run without an account; a copy comes
   // from Support (docs/chair/2026-12-25/account/STATE.md). Before: 61637020…cc37.
   // Re-pinned the same day for one more sentence: on an account older than version 3 both kinds of research are off. Before: 2597b803…1ef2.
-  ['Privacy', PrivacyPage, '1d0227ec583628f57f3f433c0e45e33b0e225b0b260676ac6da609ea668e18e1'],
+  // Re-pinned the same day: nothing makes or reads the code of a sample settlement any more, so the page says it no more. Before: 1d0227ec…18e1.
+  ['Privacy', PrivacyPage, '3a8739a95ccf997e6c1ac7281ddb9c406e8f4f3d4430be5dd3e8b8d986824deb'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

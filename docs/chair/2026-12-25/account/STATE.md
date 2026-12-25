@@ -137,6 +137,7 @@ The second order:
 21. The founder's line in the Hall: old "... while 'Show your public name as a founder' is ticked." New "... is on."
 22. Account, "AI model", its list, its "Save" and "Narration opens at launch.": not drawn until purchases open. The last of them is gone for good, for it was only for the time before.
 23. Guide, "Data and privacy": "'AI model' sets which AI narrates your settlements; press 'Save' to keep your choice." is not drawn until purchases open; the sentence on the switches stands.
+24. Privacy policy, "Cookies and your browser": old "Without an account, also a note that you have forged here before, and a code that makes what you forge from a sample settlement differ from what others get." New "Without an account, also a note that you have forged here before." Read in the code: the note is sf_anon_generated_v1 in the browser's own storage, written when a visitor forges on the front page (HomeHero.jsx) and read when that browser signs up or pays (src/lib/analytics.js). Of the code: no file of src but its own reads src/lib/anonForkSalt.js, so none is made; the file and forkSeedFor stand, to go after the opening. The drafts in docs/legal never named it.
 
 The drafts in docs/legal (PRIVACY_POLICY_DRAFT, TERMS_OF_USE_DRAFT, LEGAL_CONSULT_PACKET) say the same; the questions to counsel stand.
 
