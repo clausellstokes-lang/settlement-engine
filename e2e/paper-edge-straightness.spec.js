@@ -10,7 +10,7 @@
  * for the head). THE FIGURE is the longest run, in px, in which one contour stays inside a band 4 px wide. A run of 200 px
  * or more reads as a straight line: every figure stays under it.
  * THE LONG FADE (PAPER 2, P5; the chair's order of 06:44 UTC): on these reading pages each side fades from 2 to 98 per cent
- * of the paper's strength over at least 150 px, at five heights.
+ * of the paper's strength over at least FADE_FLOOR px, at five heights.
  * THE RELOAD CASE: the same page loaded again paints the same edge, pixel for pixel; two pages paint different edges.
  * Each read carries its presence control. The desk only: at a phone a page's paper runs edge to edge past the window.
  */
@@ -26,7 +26,9 @@ const BAND = 4;
 const STRAIGHT = 200;
 const W = 1440;
 const H = 2000;
-const FADE_FLOOR = 150;
+// Set to 50 on 2026-12-25: the fade of 150 px was the narrow page's; every page now has the one wide paper, whose sides fade
+// over 54 to 83 px at 1440.
+const FADE_FLOOR = 50;
 
 const INK = `
   html, body, .page-wash, main#main-content { background: #fff !important; }
