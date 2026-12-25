@@ -13,15 +13,18 @@
  *   4.6        a person's whole office, title or role
  *   4          the beginning of the name of a person, a house, a power or a neighbour, as whole words
  *   3.5        the last word of an office ("captain" in "watch captain")
+ *   3.1        the word for the thing itself, where a question asks for it ("hear any rumours")
  *   3          a whole word of such a name
  *   2.95       a whole word of any other thing's name
  *   2.9        a whole word of an office, or of the kind a page prints for a thing
  *   2.6        the word for the thing itself ("rumour", "tradition")
  *   2.55       a compound's end in a name ("smith" in Blacksmith)
  *   2.5 down   an own word of the table in a name, an office or a kind, in the order its row lists them
+ *   2.3        a word of a past event's name, 1.9 of a plot hook's heading, 1.5 down an own word there (they only mention a thing)
  *   2.2        the beginning of a word of a name, 2.05 the beginning of a word of an office
- *   1 and 0.9  a whole word of the text, and the beginning of one
- *   0.5 down   an own word of the table in the text
+ *   1.05       a whole word of what a tie says of two people
+ *   1 and 0.9  a whole word of the text, and the beginning of one (not of a word of the table, which is typed whole)
+ *   0.8 down   an own word of the table in what a tie says of two people, 0.5 down in any other text
  *
  * Pure. Read by the search's lazy chunk alone, never by first paint.
  *
@@ -34,8 +37,8 @@ export const MATCH = Object.freeze({ EXACT: 5, PREFIX: 4, WORD: 3, NAME: 2, TEXT
 
 /** The steps between the tiers. */
 export const STEP = Object.freeze({
-  SEAT: 6, NUMBER: 4.9, OFFICE: 4.6, OFFICE_END: 3.5, OTHER_NAME: 2.95, KIND: 2.9, NOUN: 2.6, OWN: 2.5,
-  PART: 2.2, END: 2.55, OFFICE_PART: 2.05, OWN_MENTION: 1.5, TEXT_PART: 0.9, OWN_TEXT: 0.5,
+  SEAT: 6, NUMBER: 4.9, OFFICE: 4.6, OFFICE_END: 3.5, ASKED: 3.1, OTHER_NAME: 2.95, KIND: 2.9, NOUN: 2.6, OWN: 2.5,
+  PART: 2.2, END: 2.55, OFFICE_PART: 2.05, OWN_MENTION: 1.5, TEXT_PART: 0.9, TIE_SAID: 1.05, TIE_TEXT: 0.8, OWN_TEXT: 0.5,
 });
 
 /**
@@ -59,7 +62,7 @@ export function escapeRegExp(s) {
 }
 
 /** Words that end in "s" and are no plural, or whose singular is another word. */
-const NOT_PLURAL = new Set(['news', 'alms', 'arms', 'goods', 'customs', 'always', 'perhaps', 'series', 'species', 'chess', 'gas', 'has', 'was',
+const NOT_PLURAL = new Set(['news', 'officials', 'alms', 'arms', 'goods', 'customs', 'always', 'perhaps', 'series', 'species', 'chess', 'gas', 'has', 'was',
   'his', 'its', 'yes', 'this', 'thus', 'plus', 'us', 'is', 'as', 'whos', 'baths', 'glass', 'process', 'christmas', 'canvas', 'atlas', 'lens', 'physics', 'politics']);
 /** Plurals of their own, each `[one, many]`. */
 const OWN_PLURALS = /** @type {ReadonlyArray<[string, string]>} */ (Object.freeze([
@@ -160,6 +163,9 @@ export const FAMILY_NOUNS = Object.freeze(/** @type {Record<string, ReadonlyArra
   rumour: ['Rumour'], good: ['Trade'], force: ['Defence'], crisis: ['Crisis'], seat: ['Government'],
 }));
 
+/** Every one of those words, folded. */
+const NOUNS = new Set(Object.values(FAMILY_NOUNS).flat().map(foldSearchText));
+
 /** @typedef {{ names: string[], kinds: string[], nouns: string[], label: string, text: string }} FoldedObject  `label`: its names, kinds and nouns in one string */
 /** @type {WeakMap<object, FoldedObject>} each found object's words, folded once for all the queries over it */
 const foldedObjects = new WeakMap();
@@ -179,7 +185,7 @@ export function foldedOf(object) {
 }
 
 /** What only MENTIONS a thing though the word stands in its heading (S5): the past, and a plot hook. At most this, but for the whole heading typed. */
-const MENTIONS = Object.freeze(/** @type {Record<string, number>} */ ({ event: 2.55, hook: 1.9 }));
+const MENTIONS = Object.freeze(/** @type {Record<string, number>} */ ({ event: 2.3, hook: 1.9 }));
 
 /**
  * How well one object answers a folded query, by the steps of the head of this file (the table's own words apart).
@@ -192,7 +198,8 @@ export function matchScore(object, q) {
   const p = patternOf(q);
   const f = foldedOf(object);
   const labelled = f.label.includes(p.stem);
-  if (!labelled) return !f.text.includes(p.stem) ? MATCH.NONE : p.whole.test(f.text) ? MATCH.TEXT : p.part.test(f.text) ? STEP.TEXT_PART : MATCH.NONE;
+  const inText = () => (!f.text.includes(p.stem) ? MATCH.NONE : p.whole.test(f.text) ? (object.type === 'tie' ? STEP.TIE_SAID : MATCH.TEXT) : p.part.test(f.text) ? STEP.TEXT_PART : MATCH.NONE);
+  if (!labelled) return inText();
   const party = !object.type || NAMED_TYPES.has(object.type);
   let best = /** @type {number} */ (MATCH.NONE);
   for (const n of f.names) {
@@ -213,9 +220,7 @@ export function matchScore(object, q) {
   const most = MENTIONS[object.type || ''];
   if (most && best > most && best < STEP.NUMBER) best = most;
   if (best < STEP.NOUN && f.nouns.some((n) => p.only.test(n))) best = STEP.NOUN;
-  if (best > MATCH.NONE) return best;
-  if (p.whole.test(f.text)) return MATCH.TEXT;
-  return p.part.test(f.text) ? STEP.TEXT_PART : MATCH.NONE;
+  return best > MATCH.NONE ? best : inText();
 }
 
 /**
@@ -240,10 +245,16 @@ export function wholeWordsTier(s, w) {
  */
 export function ownWordScore(object, own) {
   const f = foldedOf(object);
-  const at = own.patterns.findIndex((p) => f.label.includes(p.stem) && p.whole.test(f.label));
-  if (at >= 0) return (object.type && MENTIONS[object.type] ? STEP.OWN_MENTION : STEP.OWN) - Math.min(at, 90) * 0.004;
+  // the word for the family itself ("Plot hook", "History") names the things of that family, and is no word of another's kind
+  const at = own.patterns.findIndex((p) => f.label.includes(p.stem) && (NOUNS.has(p.q) ? f.nouns.includes(p.q) : p.whole.test(f.label)));
+  if (at >= 0) {
+    if (NOUNS.has(own.patterns[at].q)) return STEP.OWN - Math.min(at, 90) * 0.004;
+    // a rite's own name only mentions what it is called after ("The Elder Procession" is no elder); its act and its element say what it is
+    const mentions = MENTIONS[object.type || ''] || (object.type === 'tradition' && ![...f.kinds, ...f.nouns].some((k) => own.patterns[at].whole.test(k)));
+    return (mentions ? STEP.OWN_MENTION : STEP.OWN) - Math.min(at, 90) * 0.004;
+  }
   const said = own.patterns.findIndex((p) => f.text.includes(p.stem) && p.whole.test(f.text));
-  return said >= 0 ? STEP.OWN_TEXT - Math.min(said, 90) * 0.004 : MATCH.NONE;
+  return said >= 0 ? (object.type === 'tie' ? STEP.TIE_TEXT : STEP.OWN_TEXT) - Math.min(said, 90) * 0.004 : MATCH.NONE;
 }
 
 /** @typedef {{ patterns: Pattern[] }} OwnWords  a list of folded own words as patterns, the best answer first */

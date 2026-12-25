@@ -129,15 +129,14 @@ const headPartsOf = (head, settlement, reader) => [
 ];
 /**
  * WHO RULES, as the dossier's search draws the seat it found (DossierSearchResults.jsx): the head of this page and its parts, no
- * more; the head is the way to this page.
+ * more; its name is the way to this page.
  * @param {{ head: any, settlement: any, reader: boolean, onOpen: () => void }} props
  */
 export function SeatFound({ head, settlement, reader, onOpen }) {
   return (
-    <div className="lk-power-chain" data-testid="seat-found">
-      <GroupLabel><Verb onAction={onOpen}>Who runs this settlement</Verb></GroupLabel>
+    <Entry testId="seat-found" className="lk-power-found" name={<Verb onAction={onOpen}>Who runs this settlement</Verb>}>
       <WhoRuns parts={headPartsOf(head, settlement, reader)} />
-    </div>
+    </Entry>
   );
 }
 

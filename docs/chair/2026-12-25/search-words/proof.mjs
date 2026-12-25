@@ -27,7 +27,8 @@ const { CULTURES } = await at(root, 'src/data/worldFactOptions.js');
 const { CHOSEN_ONLY_CULTURES } = await at(root, 'src/data/cultureProfiles.js');
 const here = await at(root, 'src/domain/dossier/dossierSearch.js');
 const { foldedOf } = await at(root, 'src/domain/dossier/dossierSearchMatch.js');
-const { PLAYERS_WORDS, SEAT } = await at(root, 'tests/fixtures/dossierSearch/playersWords.js');
+const { judge } = await at(root, 'tests/fixtures/dossierSearch/judge.js');
+const { withHistoryShown } = await at(root, 'src/domain/display/historyShown.js');
 const asked = arg('--search') ? await at(resolve(arg('--search')), 'src/domain/dossier/dossierSearch.js') : here;
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -41,10 +42,6 @@ export const SETTLEMENTS = Array.from({ length: 72 }, (_, i) => ({
   seed: `${seedWord}-${i}`,
 }));
 
-const ASKED_BY_NOUN = new Set(['rumour', 'hook', 'tradition', 'crisis', 'tension', 'conflict', 'event']);
-const patterns = new Map();
-const begins = (/** @type {RegExp} */ p) => { if (!patterns.has(p)) patterns.set(p, new RegExp(`(?<![a-z0-9])(?:${p.source})`)); return patterns.get(p); };
-
 const [part, parts] = (arg('--part') || '0/1').split('/').map(Number);
 const sum = { settlements: 0, crises: 0, asked: 0, there: 0, right: 0, nothing: 0, wrongFirst: 0, missed: 0, notThereEmpty: 0, notThereSome: 0 };
 const bad = new Map();
@@ -52,38 +49,25 @@ const rows = [];
 for (const [i, { config, seed }] of SETTLEMENTS.entries()) {
   if (i % parts !== part) continue;
   const born = foldSeat(generateSettlementPipeline({ ...DEFAULT_CONFIG, ...config }, null, { seed, customContent: {} }));
-  const record = printRecordOf(born, { audience: 'owner' });
+  const record = printRecordOf(withHistoryShown(born), { audience: 'owner' }); // as OutputContainer hands it to the search
   sum.settlements += 1;
   if ([born.stress].flat().filter(Boolean).length) sum.crises += 1;
   const things = here.enumerateDossierObjects(record, {}).objects;
   const page = asked === here ? { settlement: record, objects: things } : asked.enumerateDossierObjects(record, {});
-  const seat = things.find((o) => o.type === 'seat');
-  for (const row of PLAYERS_WORDS) {
-    const right = new Set(things.filter((o) => {
-      if (row.named === SEAT) return o === seat || (o.type === 'npc' && o.names.includes(seat?.meta.holder)) || (o.type === 'faction' && o.names.includes(seat?.meta.power));
-      // the past and a plot hook only mention a thing, but where the row asks for the past or for work
-      const f = foldedOf(o);
-      const label = [...f.names.map((n) => n.replace(/^(?:the|a) /, '')), ...f.kinds, ...(ASKED_BY_NOUN.has(o.type) ? f.nouns : [])].join(' \u0001 ');
-      const mentions = (o.type === 'event' && !/histor|\bwar\\b|plague|famine/.test(row.named.source)) || (o.type === 'hook' && !/plot hook/.test(row.named.source));
-      return (!mentions && begins(row.named).test(label)) || (!!row.text && begins(row.text).test(f.text));
-    }).map((o) => o.key));
-    for (const word of row.words) {
-      const { groups } = asked.rankDossierObjects(page, word);
-      const hits = groups.flatMap((g) => g.objects);
-      sum.asked += 1;
-      const first = hits[0] ? `${hits[0].type}: ${hits[0].names[0] || String(hits[0].text[0]).slice(0, 40)} @${Number(hits[0].score.toFixed(2))}` : 'nothing';
-      const say = (kind) => { const k = `${kind} | ${word}`; const b = bad.get(k) || { n: 0, one: `${config.settType} ${born.name}: ${first} -- there: ${things.filter((o) => right.has(o.key)).slice(0, 2).map((o) => `${o.type}: ${o.names[0]} [${(o.kinds || []).filter(Boolean).join('/')}]`).join(', ')}` }; b.n += 1; bad.set(k, b); };
-      let verdict = 'not there';
-      if (!right.size) { if (hits.length) sum.notThereSome += 1; else sum.notThereEmpty += 1; }
-      else {
-        sum.there += 1;
-        if (!hits.length) { sum.nothing += 1; verdict = 'NOTHING'; say(verdict); }
-        else if (!hits.some((o) => right.has(o.key))) { sum.missed += 1; verdict = 'MISSED'; say(verdict); }
-        else { sum.right += 1; verdict = 'right'; if (!right.has(hits[0].key)) { verdict = 'WRONG FIRST'; say(verdict); } }
-        if (hits.length && !right.has(hits[0].key)) sum.wrongFirst += 1;
+  for (const { word, verdict, hits, right } of judge(things, foldedOf, (w) => asked.rankDossierObjects(page, w).groups.flatMap((g) => g.objects))) {
+    sum.asked += 1;
+    if (verdict === 'not there') { if (hits.length) sum.notThereSome += 1; else sum.notThereEmpty += 1; } else {
+      sum.there += 1;
+      if (verdict === 'NOTHING') sum.nothing += 1; else if (verdict === 'MISSED') sum.missed += 1; else sum.right += 1;
+      if (verdict === 'MISSED' || verdict === 'WRONG FIRST') sum.wrongFirst += 1;
+      if (verdict !== 'right') {
+        const first = hits[0] ? `${hits[0].type}: ${hits[0].names[0] || String(hits[0].text[0]).slice(0, 40)} @${Number(hits[0].score.toFixed(2))}` : 'nothing';
+        const k = `${verdict} | ${word}`;
+        const b = bad.get(k) || { n: 0, one: `${config.settType} ${born.name}: ${first} -- there: ${things.filter((o) => right.has(o.key)).slice(0, 2).map((o) => `${o.type}: ${o.names[0]} [${(o.kinds || []).filter(Boolean).join('/')}]`).join(', ')}` };
+        b.n += 1; bad.set(k, b);
       }
-      rows.push([`${config.settType} ${config.culture}`, word, verdict, hits.length, hits.slice(0, 3).map((o) => `${o.type}: ${o.names[0] || ''} @${Number(o.score.toFixed(2))}`).join(' ; ')]);
     }
+    rows.push([`${config.settType} ${config.culture}`, word, verdict, hits.length, hits.slice(0, 4).map((o) => `${o.type}: ${o.names[0] || String(o.text[0]).slice(0, 60)}${(o.kinds || [])[0] ? ` [${o.kinds[0]}]` : ''} @${Number(o.score.toFixed(2))}`).join(' ; ')]);
   }
 }
 if (process.argv.includes('--json')) console.log(JSON.stringify({ sum, bad: [...bad] }));

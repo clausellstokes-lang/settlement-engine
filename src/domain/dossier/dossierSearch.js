@@ -684,6 +684,8 @@ function unitOf(phrase, more = [], asked = false) {
 function unitScore(object, unit) {
   let best = 0;
   for (const t of unit.typed) best = Math.max(best, matchScore(object, t));
+  if (best === STEP.TEXT_PART && unit.own.patterns.length) best = MATCH.NONE; // a word of the table is typed whole: "quest" is no "question"
+  if (unit.asked && best === STEP.NOUN) return STEP.ASKED; // "hear any rumours" asks for the rumours before the inn they are heard in
   if ((best >= STEP.OWN && !unit.asked) || heldBack(object)) return best;
   const own = ownWordScore(object, unit.own);
   return Math.max(best, unit.asked && own > MATCH.TEXT ? own + 0.5 : own);
@@ -723,18 +725,22 @@ function seatScore(object, seat) {
   return object.type === 'faction' && seat.meta.power && object.names.includes(asText(seat.meta.power)) ? STEP.SEAT - 0.2 : MATCH.NONE;
 }
 
+/** What a plot hook can be about, by the name its heading or its words say. */
+const HOOK_IS_ABOUT = new Set(['npc', 'institution', 'faction', 'event', 'tension', 'crisis', 'conflict', 'neighbour']);
 /**
  * A PLOT HOOK NEVER STANDS BEFORE WHO OR WHAT IT IS ABOUT (S5): where a found hook names a found person, house or power, the
  * hooks, which stand together under their page, are held under the least of them.
  * @param {Map<SearchObject, number>} scores
  */
 function holdHooksBack(scores) {
-  const hooks = [...scores.keys()].filter((o) => o.type === 'hook');
+  // a hook asked for as a hook ("quest", "plot hook") is the thing itself, found by the word for its family
+  const asked = (/** @type {number} */ score) => score >= MATCH.NAME && score <= STEP.ASKED;
+  const hooks = [...scores.keys()].filter((o) => o.type === 'hook' && !asked(/** @type {number} */ (scores.get(o))));
   if (!hooks.length) return;
   const words = hooks.map((h) => `${foldedOf(h).label} ${foldedOf(h).text}`).join(' \u0001 ');
   let least = Infinity;
   for (const [object, score] of scores) {
-    if (score >= least || (object.type !== 'npc' && object.type !== 'institution' && object.type !== 'faction')) continue;
+    if (score >= least || !HOOK_IS_ABOUT.has(object.type)) continue;
     if (foldedOf(object).names.some((n) => n.length > 2 && words.includes(n) && patternOf(n).whole.test(words))) least = score;
   }
   for (const hook of hooks) {

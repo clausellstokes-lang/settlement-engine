@@ -633,15 +633,12 @@ function ForceCard({ inst: i, settlement: r, audience }) {
 }
 /**
  * One of the five groups of arms, its label over its own ForceCards A to Z: drawn by this page, and by the dossier's search for a
- * group it found (DossierSearchResults.jsx), whose label is then a way to it (`onOpen`). `at`: the group's address on this page.
+ * group it found (DossierSearchResults.jsx), as an entry whose name is the way to it (`onOpen`). `at`: the group's address on this page.
  * @param {{ label: string, members: any[], settlement: any, audience: string, at?: string, onOpen?: (() => void) | null }} props
  */
 export function ForceGroup({ label, members, settlement, audience, at, onOpen = null }) {
-  return (
-    <div className="lk-defense-group" id={at}>
-      <GroupLabel>{onOpen ? <Verb onAction={onOpen}>{label}</Verb> : label}</GroupLabel>
-      {orderByName(members,(m)=>institutionDisplayNameShownIn(m, /** @type {never} */ (settlement))).map((m,i)=><ForceCard key={i} inst={m} settlement={settlement} audience={audience}/>)}
-    </div>
-  );
+  const cards = orderByName(members,(m)=>institutionDisplayNameShownIn(m, /** @type {never} */ (settlement))).map((m,i)=><ForceCard key={i} inst={m} settlement={settlement} audience={audience}/>);
+  if (onOpen) return <Entry name={<Verb onAction={onOpen}>{label}</Verb>}>{cards}</Entry>;
+  return <div className="lk-defense-group" id={at}><GroupLabel>{label}</GroupLabel>{cards}</div>;
 }
 import { forceAddressOf } from '../../../domain/dossier/searchPlaces.js'; // the addresses the search opens this page at

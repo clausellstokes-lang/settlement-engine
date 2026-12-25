@@ -93,7 +93,8 @@ function goodsOf(view, reader) {
   for (const raw of lists.local) put(printedName(goodNamePrinted(String(raw).replace(/_/g, ' '))), [TRADE_HEADS.local], false);
   for (const name of neededNamesOf(lists.needed)) put(name, [TRADE_HEADS.needed], false);
   return [...goods.values()].map((row, i) => ({
-    type: 'good', key: `good:${i}`, tab: 'economics', id: null, names: [row.good], text: [], kinds: row.heads, prominence: row.heads.length, raw: row, meta: { at: TRADE_PLACE },
+    // what stands in brackets only explains the good: "timber (for large vessels)" is a timber
+    type: 'good', key: `good:${i}`, tab: 'economics', id: null, names: [row.good.replace(/\s*\([^()]*\)\s*$/, '') || row.good], text: [row.good], kinds: row.heads, prominence: row.heads.length, raw: row, meta: { at: TRADE_PLACE },
   }));
 }
 
@@ -122,8 +123,8 @@ function crisesOf(view, reader) {
       type: 'crisis', key: `crisis:${i}`, tab: 'crisis', id: section.id || null, names: [section.label, section.line],
       text: [section.summary, ...fieldsOf(section.cast, ['roleLabel', 'reason']), ...fieldsOf(section.levers, ['holderName']),
         // a house by the name the page prints for it, a person by their own
-        ...(section.cast || []).map((r) => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, view) : r.name)),
-        ...(section.levers || []).map((l) => institutionHouseLabelShownIn(l.institution, view)),
+        ...(section.cast || []).map((/** @type {any} */ r) => (r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, view) : r.name)),
+        ...(section.levers || []).map((/** @type {any} */ l) => institutionHouseLabelShownIn(l.institution, view)),
         ...fieldsOf(section.seeFirst, ['label', 'text']), section.ifNothingIsDone, section.hook],
       prominence: 0, raw: section, meta: { at: entityAnchor('crisis', { id: section.id }) },
     }));

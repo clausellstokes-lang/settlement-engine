@@ -1,10 +1,13 @@
 # SEARCH WORDS: the search learns the words players use
 
 Lane: lane/search-words-2026-12-25, from lane/coherence-2026-12-24 at 70f48e47.
-UNDER WAY AGAIN on base e604dbd5d4. The two binding proofs (S6) are green over the new code: tests/security/dossierSearchWords.test.js
-(9 of 9) and dossierSearchExampleWithheld.test.js (3 of 3). The five new kinds are drawn (DossierSearchResults.jsx) and open their page
-at their place (openPageAt.js, searchPlaces.js). NOT YET: the same proof for the five new kinds, the other red tests below, the tests of
-the rules, the browser, the breaking agent. NOT READY TO JOIN.
+UNDER WAY AGAIN on base e604dbd5d4. The binding proofs (S6) are green: tests/security/dossierSearchWords.test.js,
+dossierSearchExampleWithheld.test.js and the new dossierSearchPages.test.jsx (seat, goods, forces, crisis, rumours; twelve settlements,
+three kinds of reader). The five new kinds are drawn and open at their place (tests/ui/dossierSearchNewKinds.test.jsx, desk and phone).
+The rules have their tests (tests/domain/dossier/dossierSearch{Match,Pages,Seat,Players}.test.js); the old red ones are set to the new
+truth. The table has 318 rows and 1446 words; every house, service, title, office, good and tie of the catalogue is reached.
+STILL TO DO: 200 results by eye, the last measure on unseen settlements, the browser, the breaking agent, this file rewritten.
+The sections below are the FIRST builder's and are being replaced.
 
 ## What is done
 - `src/domain/dossier/dossierSearchMatch.js` (new): the one matcher. A typed word counts from the start of a word; in a name also
