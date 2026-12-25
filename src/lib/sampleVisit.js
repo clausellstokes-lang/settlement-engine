@@ -4,7 +4,8 @@
  * from that page's own recorded settings, so one name is one place wherever its button stands.
  */
 import { fixture } from '../components/home/landingFixture.js';
-import { SAMPLE_SETTLEMENTS, forkConfigFor } from '../data/sampleSettlements.js';
+import { EVERY_SAMPLE, forkConfigFor } from '../data/sampleSettlements.js';
+import { idFromSeed } from '../domain/settlementId.js';
 import { FORK_PRIORITIES_ROLLED } from './generationIntent.js';
 import { migrateSettlementConfig } from './settlementConfigMigration.js';
 
@@ -30,5 +31,14 @@ export function visitOf(sample) {
 export function sampleOf(settlement) {
   const seed = String(settlement?._seed ?? '');
   const mark = settlement?._config?._forkedFromSample;
-  return SAMPLE_SETTLEMENTS.find((s) => seed === visitOf(s).seed || (mark === s.id && seed.startsWith(`${s.config.seed}-`))) || null;
+  return EVERY_SAMPLE.find((s) => seed === visitOf(s).seed || (mark === s.id && seed.startsWith(`${s.config.seed}-`))) || null;
+}
+
+/**
+ * The sample a settlement served to a reader is, or null. No seed is ever served, but the record's own `id` is, and a settlement takes it from its seed
+ * at birth (domain/settlementId.js): so a shared copy of a sample is known exactly, and another settlement of the same name and size is not taken for it.
+ * @param {{ id?: unknown, name?: unknown } | null | undefined} served
+ */
+export function sharedSampleOf(served) {
+  return EVERY_SAMPLE.find((s) => s.name === served?.name && idFromSeed(visitOf(s).seed) === served?.id) || null;
 }

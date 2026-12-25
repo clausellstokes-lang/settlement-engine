@@ -62,9 +62,10 @@ vi.mock('../../src/lib/analytics.js', () => ({
 // the real-rows arm below hand the strip three published towns, which is the other
 // half of the rule: three or more real rows and the real rows render.
 // `gate`, when set, HOLDS the fetch unsettled so the in-flight state can be read.
-const galleryRows = vi.hoisted(() => ({ items: [], gate: null }));
+const galleryRows = vi.hoisted(() => ({ items: [], gate: null, asked: [] }));
 vi.mock('../../src/lib/gallery.js', () => ({
-  fetchPublicGallery: async () => {
+  fetchPublicGallery: async (given) => {
+    galleryRows.asked.push(given);
     if (galleryRows.gate) await galleryRows.gate;
     return { items: galleryRows.items, hasMore: false, total: galleryRows.items.length };
   },
@@ -518,6 +519,27 @@ describe('HomeLanding — scrollable landing', () => {
     // permanent strip. (queryByRole returns null, so this negative carries its own
     // liveness — the three row names above are asserted present on the same render.)
     expect(screen.queryByRole('heading', { name: 'Sample settlements' })).toBeNull();
+  });
+
+  test('the site\'s own samples in the Gallery are no part of the strip: they neither fill it nor stand in it', async () => {
+    const row = (/** @type {string} */ name, /** @type {number} */ votes) => ({ slug: name.toLowerCase(), name, tier: 'town', population: 900, netVotes: votes, imageUrl: '' });
+    const own = SAMPLE_SETTLEMENTS.map((s, i) => row(s.name, 90 - i));
+    const others = ['Ashford', 'Harrowgate', 'Pellmoor', 'Dunmere', 'Eastwick', 'Farrow', 'Gorse'].map((n, i) => row(n, 7 - i));
+    // two of other people's: the strip stays the three cards
+    galleryRows.items = [...own, ...others.slice(0, 2)];
+    const { unmount } = renderLanding();
+    expect(await sampleButtons()).toHaveLength(3);
+    expect(screen.queryAllByRole('button', { name: /^Open / })).toHaveLength(0);
+    unmount();
+    // three of them: those three stand, and none of the site's own beside them; of seven, six
+    for (const [there, stand] of /** @type {const} */ ([[3, 3], [7, 6]])) {
+      galleryRows.items = [...own, ...others.slice(0, there)];
+      const view = renderLanding();
+      await screen.findByText('Ashford');
+      expect(screen.getAllByRole('button', { name: /^Open / }).map((b) => b.textContent)).toEqual(others.slice(0, stand).map((r) => `Open ${r.name}`));
+      view.unmount();
+    }
+    expect(galleryRows.asked.at(-1).pageSize, 'as many rows more as there are samples').toBe(6 + SAMPLE_SETTLEMENTS.length);
   });
 
   test('commons fallback renders the curated Founding Worlds, never invented towns', async () => {

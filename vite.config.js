@@ -1705,7 +1705,7 @@ export default defineConfig({
           // @guarded-by tests/build/sampleWordsChunk.test.js
           const written = /\/src\/data\/samples\/([\w-]+)\.words\.json/.exec(id);
           if (written) return `sample-words-${written[1]}`;
-          if (id.includes('/src/data/samples/written.js')) return undefined;
+          if (/\/src\/data\/samples\/(?:written|names)\.js/.test(id)) return undefined;
           if (id.includes('/src/data/'))
             return dataChunkOf(id);
         },

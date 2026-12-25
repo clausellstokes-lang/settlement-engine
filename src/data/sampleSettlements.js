@@ -205,6 +205,15 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
 ]);
 
 /**
+ * SAMPLES NO PAGE DRAWS A CARD FOR (SAMPLE WORDS, 2026-12-25): a settlement the site knows as its own, with words written for it as for the three above,
+ * whose card stands nowhere. A row is a row of the list above; `teaser` and `tags` may be left out. How one is added: docs/chair/2026-12-25/sample-words/STATE.md.
+ */
+export const SAMPLES_WITHOUT_CARD = Object.freeze(/** @type {Array<(typeof SAMPLE_SETTLEMENTS)[number]>} */ ([]));
+
+/** Every sample of the site. What draws cards reads SAMPLE_SETTLEMENTS; whatever asks "is this one of ours" reads this. */
+export const EVERY_SAMPLE = Object.freeze([...SAMPLE_SETTLEMENTS, ...SAMPLES_WITHOUT_CARD]);
+
+/**
  * Build a fork seed unique to the forker but stable per sample. Forks land in
  * the user's saves with a unique name + seed so two people who fork Mossgate
  * get visually-similar but mechanically-different towns.

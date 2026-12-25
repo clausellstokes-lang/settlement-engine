@@ -9,11 +9,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
-import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
+import { EVERY_SAMPLE, SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
+import { SAMPLE_NAMES } from '../../src/data/samples/names.js';
 import { WRITTEN_SAMPLES } from '../../src/data/samples/written.js';
 import { hasSampleWords, narratedSample, standingWords, textAt, textsOf, thingsOf } from '../../src/lib/sampleWords.js';
 import { applyUserEdit } from '../../src/domain/userEdits.js';
-import { faultsOfFile, fileOf, forgeSample, needsOf, withNeeds, namedThings } from '../../scripts/sample-words.mjs';
+import { faultsOfFile, fileOf, forgeSample, needsOf, slugOf, withNeeds, namedThings } from '../../scripts/sample-words.mjs';
 import { capFor, dailyLifeKeys, emptyFile, faultsOf, figuresIn, noteKeys, PARTS, rewrittenPaths } from '../helpers/sampleWordsGuard.js';
 import { wordsOfMine } from '../helpers/sampleWordsOfMine.js';
 
@@ -22,7 +23,7 @@ const read = (/** @type {any} */ sample) => JSON.parse(readFileSync(fileOf(sampl
 const clone = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
 /** @type {any} */ let cnocby;
 /** @type {Map<string, any>} */ const forged = new Map();
-beforeAll(() => { for (const s of SAMPLE_SETTLEMENTS) forged.set(s.id, forgeSample(s)); cnocby = forged.get(CNOCBY.id); }, 120_000);
+beforeAll(() => { for (const s of EVERY_SAMPLE) forged.set(s.id, forgeSample(s)); cnocby = forged.get(CNOCBY.id); }, 120_000);
 
 /** A file with one text, its needs worked out. @param {string} path @param {string} text @param {string} [was] */
 const one = (path, text, was = textAt(cnocby, path)?.text) => withNeeds(cnocby, { ...emptyFile(), words: [{ path, was, text }] });
@@ -31,14 +32,18 @@ const file = (parts) => withNeeds(cnocby, { ...emptyFile(), ...parts });
 const curly = (/** @type {string} */ t) => t.replaceAll("'", '\u2019');
 
 describe('the words files that ship', () => {
-  it.each(SAMPLE_SETTLEMENTS.map((s) => /** @type {[string, any]} */ ([s.name, s])))('%s: every word written stands in its place and invents nothing', (_, sample) => {
+  it.each(EVERY_SAMPLE.map((s) => /** @type {[string, any]} */ ([s.name, s])))('%s: every word written stands in its place and invents nothing', (_, sample) => {
     const words = read(sample);
     expect(Object.keys(words)).toEqual([...PARTS]);
     expect(faultsOfFile(forged.get(sample.id), words)).toEqual([]);
   });
 
   it('the list of the samples something is written for is what the files hold', () => {
-    expect([...WRITTEN_SAMPLES]).toEqual(SAMPLE_SETTLEMENTS.filter((s) => hasSampleWords(read(s))).map((s) => s.id));
+    expect([...WRITTEN_SAMPLES]).toEqual(EVERY_SAMPLE.filter((s) => hasSampleWords(read(s))).map((s) => s.id));
+  });
+
+  it('the list of their names is every sample there is', () => {
+    expect(SAMPLE_NAMES).toEqual(EVERY_SAMPLE.map((s) => ({ id: s.id, name: s.name, slug: slugOf(s) })));
   });
 });
 
@@ -60,7 +65,7 @@ describe('the guard reads the narration service\'s own fields', () => {
     expect(capFor(cnocby, 'arrivalScene')).toBe(900);
   });
 
-  it.each(SAMPLE_SETTLEMENTS.map((s) => /** @type {[string, string]} */ ([s.name, s.id])))('%s: the forge\'s own texts, set as a file is set, have no fault', (_, id) => {
+  it.each(EVERY_SAMPLE.map((s) => /** @type {[string, string]} */ ([s.name, s.id])))('%s: the forge\'s own texts, set as a file is set, have no fault', (_, id) => {
     const record = forged.get(id);
     const set = (/** @type {string} */ t) => curly(t).replaceAll('!', '.').replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/"([^"]*)"/g, '\u201C$1\u201D');
     const words = [...rewrittenPaths(record)].map((path) => ({ path, was: textAt(record, path)?.text, text: set(String(textAt(record, path)?.text)) }));
@@ -131,6 +136,13 @@ describe('what a text needs', () => {
     const tie = needsOf(cnocby, { text: curly(`${captain.name} will not sit beside ${miller.name}.`) }).filter((n) => n.startsWith('tie:'));
     expect(tie.length).toBeGreaterThan(0);
     expect(needsOf(cnocby, { text: 'It rains.', path: 'npcs.0.goal.short' })).toEqual([`row:npcs.0:${captain.name}`]);
+  });
+
+  it('does not take the settlement\'s own name for one of its houses', () => {
+    const crag = forged.get('sample-blackcrag');
+    expect(crag.institutions.some((/** @type {any} */ i) => i.name === 'Black market')).toBe(true);
+    expect(needsOf(crag, { text: 'Black Crag waits.' })).toEqual(['settlement:Black Crag']);
+    expect(needsOf(crag, { text: 'Black Crag has a black market.' })).toContain('institution:Black market');
   });
 
   it('every thing the script can name is one the page can look for', () => {

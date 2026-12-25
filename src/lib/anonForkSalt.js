@@ -67,7 +67,7 @@ import { fnv1a32 } from '../kernel/proseHash.js';
 // both this module's consumers and the sample table into the same create chunk
 // (it imports LayeredConfigurationPanel and FoundingWorlds side by side), and the
 // dependency runs lib -> data, which is the direction the purity rule permits.
-import { SAMPLE_SETTLEMENTS, forkSeedFor } from '../data/sampleSettlements.js';
+import { EVERY_SAMPLE, forkSeedFor } from '../data/sampleSettlements.js';
 
 const KEY = 'sf.anon.fork-salt';
 
@@ -164,7 +164,7 @@ const WIDEST_SUFFIX_PROBE_ID = 'synthetic-ceiling-probe-not-an-account';
  * ACCOUNT_DIGEST_HEX, that arm reds rather than this ceiling silently going short.
  */
 export const FORK_SEED_MAX = Math.max(
-  ...SAMPLE_SETTLEMENTS.map(
+  ...EVERY_SAMPLE.map(
     (sample) => (forkSeedFor(sample, forkIdentity(WIDEST_SUFFIX_PROBE_ID)) ?? '').length,
   ),
 );

@@ -300,7 +300,7 @@ export default function GalleryDetail({
       <div className="gv-body" style={{ maxWidth: PAGE_MAX }}>
         <section style={{ minWidth: 0 }}>
           <React.Suspense fallback={<Opening within />}>
-            <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} />
+            <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} sample />
           </React.Suspense>
         </section>
         {/* Where the dossier cannot draw (no settlement), the Community tab's pages stand under it, so the comments are never lost. */}

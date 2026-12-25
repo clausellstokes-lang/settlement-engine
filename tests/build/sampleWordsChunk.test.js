@@ -15,19 +15,26 @@ const NAMES = ['black-crag', 'cnocby', 'mossgate'];
 const sources = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? sources(p) : /\.(jsx?|tsx?)$/.test(n) ? [p] : []; });
 
 describe('the written words in the build', () => {
+  const file = /** @type {(id: string) => string | undefined} */ (/** @type {any} */ (config).build.rollupOptions.output.manualChunks);
   it('each sample\'s file has a chunk of its own, and the list of them rides with its reader', () => {
-    const file = /** @type {(id: string) => string | undefined} */ (/** @type {any} */ (config).build.rollupOptions.output.manualChunks);
-    expect(readdirSync(join(ROOT, 'src', 'data', 'samples')).sort()).toEqual([...NAMES.map((n) => `${n}.words.json`), 'written.js']);
+    expect(readdirSync(join(ROOT, 'src', 'data', 'samples')).sort()).toEqual([...NAMES.map((n) => `${n}.words.json`), 'names.js', 'written.js'].sort());
     for (const name of NAMES) expect(file(join(ROOT, 'src/data/samples', `${name}.words.json`))).toBe(`sample-words-${name}`);
     expect(file(join(ROOT, 'src/data/samples/written.js'))).toBeUndefined();
     expect(file(join(ROOT, 'src/data/sampleSettlements.js')), 'the rule for every other table stands').toMatch(/^data/);
   });
 
-  it('one module reaches them, and only by a dynamic import', () => {
-    const readers = sources(join(ROOT, 'src')).filter((p) => readFileSync(p, 'utf8').includes('words.json\''));
+  // the reader names no file any more: it takes every words file that stands there, so that a sample is added by its row and its file alone
+  it('one module reaches them, and only by a fetch of their own', () => {
+    const readers = sources(join(ROOT, 'src')).filter((p) => /words\.json'/.test(readFileSync(p, 'utf8')));
     expect(readers.map((p) => relative(ROOT, p))).toEqual(['src/lib/sampleWordsLoad.js']);
     const code = readFileSync(readers[0], 'utf8');
-    expect([...code.matchAll(/import\('\.\.\/data\/samples\/([\w-]+)\.words\.json'\)/g)].map((m) => m[1]).sort()).toEqual(NAMES);
+    expect(code).toContain("import.meta.glob('../data/samples/*.words.json')");
+    expect(code).not.toMatch(/eager/);
     expect(code).not.toMatch(/from '[^']*words\.json'/);
+  });
+
+  it('the home page asks for the samples\' names alone, never for their table', () => {
+    expect(file(join(ROOT, 'src/data/samples/names.js'))).toBeUndefined();
+    expect(readFileSync(join(ROOT, 'src/data/samples/names.js'), 'utf8')).not.toMatch(/^import /m);
   });
 });

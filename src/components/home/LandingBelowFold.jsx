@@ -58,6 +58,7 @@ const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'The Realm:' });
 import { ANON_MAX_SIZE_LABEL, FREE_SAVE_LIMIT, FOUNDER_SEATS, SIZE_LABEL } from '../../config/tierFacts.js';
 import { isInvitationOnly } from '../../config/pricing.js';
 import { fetchPublicGallery } from '../../lib/gallery.js';
+import { SAMPLE_NAMES } from '../../data/samples/names.js';
 // The one client-side truth about what the gallery can return. gallery.js already
 // pulls this module, so reading it here costs the chunk nothing.
 import { isConfigured as galleryBackendConfigured } from '../../lib/supabase.js';
@@ -348,8 +349,9 @@ function GalleryCards({ onNavigate }) {
     // the reserve never flashes. It is NOT warmed when real rows are expected, which
     // is what keeps the chunk off the common path in the first place.
     if (EXPECT_THIN_GALLERY) import('../generate/FoundingWorlds.jsx').catch(() => {});
-    fetchPublicGallery({ pageSize: COMMONS_SLOTS, sort: 'top_voted', summaries: false })
-      .then((r) => { if (live) setTiles((r?.items || []).slice(0, COMMONS_SLOTS)); })
+    // the site's own samples stand in the Gallery too and are no part of this strip: as many rows more are asked for as there are of them
+    fetchPublicGallery({ pageSize: COMMONS_SLOTS + SAMPLE_NAMES.length, sort: 'top_voted', summaries: false })
+      .then((r) => { if (live) setTiles((r?.items || []).filter((row) => !SAMPLE_NAMES.some(({ name }) => name === row?.name)).slice(0, COMMONS_SLOTS)); })
       .catch(() => { if (live) setTiles([]); });
     return () => { live = false; };
   }, []);

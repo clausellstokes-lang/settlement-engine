@@ -4,17 +4,17 @@
  * load, and never where nothing is written for it (data/samples/written.js). A fetch that fails is no error for the reader: the page stands with
  * the forge's own text, and the next opening asks again.
  */
+import { SAMPLE_NAMES } from '../data/samples/names.js';
 import { WRITTEN_SAMPLES } from '../data/samples/written.js';
 
 /** The sample the home page and About visit. */
 export const CNOCBY = 'sample-cnocby';
 
+/** Every words file that stands beside `samples/names.js`, each by a fetch of its own. @type {Record<string, () => Promise<{ default: any }>>} */
+// @ts-expect-error the build's own word (Vite), which the types of a plain module do not have
+const BY_PATH = import.meta.glob('../data/samples/*.words.json');
 /** @type {Readonly<Record<string, () => Promise<{ default: any }>>>} */
-const FILES = Object.freeze({
-  [CNOCBY]: () => import('../data/samples/cnocby.words.json'),
-  'sample-mossgate': () => import('../data/samples/mossgate.words.json'),
-  'sample-blackcrag': () => import('../data/samples/black-crag.words.json'),
-});
+const FILES = Object.freeze(Object.fromEntries(SAMPLE_NAMES.map(({ id, slug }) => [id, BY_PATH[`../data/samples/${slug}.words.json`]]).filter(([, file]) => file)));
 
 /** What has come, by the sample's id. @type {Map<string, any>} */
 const come = new Map();

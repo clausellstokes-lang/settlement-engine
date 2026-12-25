@@ -1,5 +1,5 @@
 /**
- * scripts/sample-words.mjs: WHAT THE WRITTEN WORDS OF THE THREE SAMPLES NEED (SAMPLE WORDS, 2026-12-25).
+ * scripts/sample-words.mjs: WHAT THE WRITTEN WORDS OF THE SAMPLES NEED (SAMPLE WORDS, 2026-12-25).
  *
  *   node scripts/sample-words.mjs            forges each sample as "Visit <name>" does, works out `needs` for every text of its file and writes it back
  *   node scripts/sample-words.mjs --check    writes nothing; exit 1 where a file is not what this script gives, or the guard finds a fault
@@ -9,13 +9,14 @@
  * name and by the names the site prints it under; a person by any part of their name; an institution also by the telling words of its name ("militia"
  * for "Citizen militia"); a tie where both its people are named. A need too many leaves a text out sooner; one too few would tell a reader of what is gone.
  *
- * It also writes src/data/samples/written.js, the list of the samples something is written for: no other file is ever fetched.
+ * It also writes src/data/samples/written.js, the list of the samples something is written for: no other file is ever fetched; and names.js, every sample by
+ * its id, its name and the name of its files. A sample of data/sampleSettlements.js that has no words file yet is given an empty one.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
-import { SAMPLE_SETTLEMENTS } from '../src/data/sampleSettlements.js';
+import { EVERY_SAMPLE } from '../src/data/sampleSettlements.js';
 import { visitOf } from '../src/lib/sampleVisit.js';
 import { FORK_PRIORITIES_ROLLED } from '../src/lib/generationIntent.js';
 import { DEFAULT_CONFIG } from '../src/store/configSlice.js';
@@ -27,7 +28,7 @@ import { resourceDisplayName, resourceSentenceNoun } from '../src/domain/display
 import { goodNamePrinted } from '../src/domain/display/goodNamesPrinted.js';
 import { ownNameLabel } from '../src/domain/display/powerOwnName.js';
 import { crisisNamePrinted } from '../src/domain/display/crisisNamePrinted.js';
-import { capFor, faultsOf, figuresIn, rewrittenPaths } from '../tests/helpers/sampleWordsGuard.js';
+import { capFor, emptyFile, faultsOf, figuresIn, rewrittenPaths } from '../tests/helpers/sampleWordsGuard.js';
 
 await loadGenerationLawPayloads(); // the create boundary's async edge, before the first birth, as the store's lane awaits it
 
@@ -36,6 +37,7 @@ const HERE = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 
 export const slugOf = (sample) => sample.name.toLowerCase().replaceAll(' ', '-');
 export const fileOf = (/** @type {{ name: string }} */ sample) => join(HERE, `${slugOf(sample)}.words.json`);
 const WRITTEN_FILE = join(HERE, 'written.js');
+const NAMES_FILE = join(HERE, 'names.js');
 
 /** The settlement "Visit <name>" opens, on the site's own road. @param {any} sample @returns {any} */
 export function forgeSample(sample) {
@@ -104,8 +106,10 @@ export function namedThings(record) {
 
 /** What one text needs, in the order the things stand in the settlement. @param {any} record @param {{ text: string, path?: string }} said @returns {string[]} */
 export function needsOf(record, { text, path }) {
-  const spoken = flat(text);
-  const wanted = new Set();
+  const said = flat(text);
+  // the settlement's own name says nothing of its houses: "Black Crag" is no black market
+  const spoken = record.name ? said.replaceAll(flat(record.name), '.') : said;
+  const wanted = new Set(record.name && says(said, record.name) ? [`settlement:${record.name}`] : []);
   const people = new Set();
   for (const { thing, names } of namedThings(record)) {
     // an office is spoken of as "the miller"; the word alone may be the trade
@@ -132,13 +136,16 @@ export function faultsOfFile(record, file) {
 }
 
 const asText = (/** @type {any} */ file) => `${JSON.stringify(file, null, 2)}\n`;
+/** names.js as this script gives it. */
+export const namesModule = (/** @type {ReadonlyArray<{ id: string, name: string }>} */ samples) => readFileSync(NAMES_FILE, 'utf8')
+  .replace(/\(\[\n[^\]]*\]\)/, `([\n${samples.map((s) => `  { id: '${s.id}', name: '${s.name.replaceAll("'", "\\'")}', slug: '${slugOf(s)}' },\n`).join('')}])`);
 const writtenModule = (/** @type {string[]} */ ids) => readFileSync(WRITTEN_FILE, 'utf8').replace(/\(\[[^\]]*\]\)/, `([${ids.map((id) => `'${id}'`).join(', ')}])`);
 
 function main() {
   const [flag, only] = process.argv.slice(2);
   if (flag === '--fields') {
-    const sample = SAMPLE_SETTLEMENTS.find((s) => slugOf(s) === only);
-    if (!sample) { console.error(`which one: ${SAMPLE_SETTLEMENTS.map(slugOf).join(', ')}`); process.exit(2); }
+    const sample = EVERY_SAMPLE.find((s) => slugOf(s) === only);
+    if (!sample) { console.error(`which one: ${EVERY_SAMPLE.map(slugOf).join(', ')}`); process.exit(2); }
     const record = forgeSample(sample);
     process.stdout.write(asText([...rewrittenPaths(record)].map((path) => ({ path, was: textAt(record, path)?.text, holds: capFor(record, path) }))));
     return;
@@ -146,8 +153,12 @@ function main() {
   const check = flag === '--check';
   let wrong = 0;
   const written = [];
-  for (const sample of SAMPLE_SETTLEMENTS) {
+  for (const sample of EVERY_SAMPLE) {
     const name = `${slugOf(sample)}.words.json`;
+    if (!existsSync(fileOf(sample))) {
+      if (check) { console.error(`${name}: there is none; run this script`); wrong += 1; continue; }
+      writeFileSync(fileOf(sample), asText(emptyFile()));
+    }
     const text = readFileSync(fileOf(sample), 'utf8');
     const file = JSON.parse(text);
     if (hasSampleWords(file)) written.push(sample.id);
@@ -160,9 +171,9 @@ function main() {
     wrong += faults.length;
     if (!faults.length) console.log(`${name}: ${textsOf(given).length} texts, no fault`);
   }
-  const module = writtenModule(written);
-  if (module !== readFileSync(WRITTEN_FILE, 'utf8')) {
-    if (check) { console.error('written.js: not what this script gives; run it'); wrong += 1; } else writeFileSync(WRITTEN_FILE, module);
+  for (const [file, module] of [[WRITTEN_FILE, writtenModule(written)], [NAMES_FILE, namesModule(EVERY_SAMPLE)]]) {
+    if (module === readFileSync(file, 'utf8')) continue;
+    if (check) { console.error(`${basename(file)}: not what this script gives; run it`); wrong += 1; } else writeFileSync(file, module);
   }
   process.exit(wrong ? 1 : 0);
 }

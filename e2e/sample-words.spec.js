@@ -12,6 +12,8 @@ import { test, expect } from '@playwright/test';
 import { SAMPLE_SETTLEMENTS } from '../src/data/sampleSettlements.js';
 import { forgeSample } from '../scripts/sample-words.mjs';
 import { wordsOfMine } from '../tests/helpers/sampleWordsOfMine.js';
+import { savedAs } from '../tests/helpers/sampleSaved.js';
+import { writeShareVeil } from '../src/domain/display/galleryVeil.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
 import { prepare, settle } from './support/pageProof.js';
 
@@ -199,7 +201,7 @@ test('words that come too late, or not at all, leave the forge\'s own text stand
 });
 
 for (const viewport of [DESK, PHONE]) {
-  test(`${viewport.width}: a shared copy shows the forge's own text and no pair`, async ({ browser }) => {
+  test(`${viewport.width}: a shared copy with its secrets hidden, and a private link, show the forge's own text and no pair`, async ({ browser }) => {
     const page = await (await browser.newContext({ viewport })).newPage();
     await layIn(page);
     for (const slug of ['dunham', 'party-dunham']) {
@@ -210,6 +212,34 @@ for (const viewport of [DESK, PHONE]) {
       await expect(page.getByText(TOLD)).toHaveCount(0);
       await expect(page.locator('[data-sample-text]')).toHaveCount(0);
     }
+    await page.close();
+  });
+}
+
+/** The Gallery's row of the sample as its server answers it: its secrets shown, its maker named, read and commented on. */
+const SHARED = { id: 'srv-cnocby', public_slug: 'cnocby', name: TOWN.name, tier: TOWN.tier, data: savedAs(TOWN), gallery_share_dm: true, pressed: true, gallery_member_overrides: writeShareVeil({}, []),
+  published_at: '2026-11-30T10:00:00Z', view_count: 1204, comment_count: 128, maker_name: 'The Keeper of the Maps' };
+for (const viewport of [DESK, { width: 820, height: 1180 }, PHONE]) {
+  test(`${viewport.width}: shared with its secrets shown, it stands narrated in the Gallery, and the pair crowds nothing`, async ({ browser }) => {
+    const page = await (await browser.newContext({ viewport })).newPage();
+    await layIn(page);
+    await watch(page);
+    await prepare(page, { server: 'configured' }, TOWN, `sample-words-gallery-${viewport.width}`);
+    await page.route(/\/rpc\/get_gallery_dossier/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([SHARED]) }));
+    await page.goto(`${CONFIGURED_URL}/gallery/cnocby`, { waitUntil: 'load', timeout: 45_000 });
+    await settle(page);
+    await expect(arrival(page)).toContainText(TOLD, { timeout: 30_000 });
+    expect(await arrivals(page), 'the forge\'s own text was never seen first').toEqual([TOLD.slice(0, 30)]);
+    await expect(page.getByText('128 comments')).toBeVisible();
+    await picture(page, 'gallery-narrated');
+    await crowdsNothing(page);
+    const [end, comments] = await Promise.all(['[data-dark-bar]', '[data-dark-bar] .lk-db__endlink:last-child'].map(async (at) => page.locator(at).last().boundingBox()));
+    expect((comments?.x ?? 0) + (comments?.width ?? 0), 'the count of comments stands inside the bar').toBeLessThanOrEqual((end?.x ?? 0) + (end?.width ?? 0) - 16);
+    await word(page, 'Simulated').click();
+    await expect(arrival(page)).toContainText(FORGED);
+    await word(page, 'Narrated').click();
+    await openTab(page, 'Summary', 'dm_compass');
+    await expect(page.locator('#sf-panel-dm_compass')).toContainText('A door that is never locked is locked tonight.');
     await page.close();
   });
 }
