@@ -407,8 +407,8 @@ describe('B6 the founder agrees with the Origin row in place and purpose (TAIL-N
     }), 'the founder and the Origin row agree');
   });
   it('the pair read tonight (escaped serfs beside a coastal trading port) is refused by the table', () => {
-    expect(founderAgrees('was founded as a coastal trading port', 'escaped serfs seeking a place beyond the reach of their former masters')).toBe(false);
-    expect(founderAgrees('was founded as a coastal trading port', 'a group of settlers seeking new opportunities')).toBe(true);
+    expect(founderAgrees('was founded as a coastal trading port', "escaped serfs who wanted to be out of their masters' reach")).toBe(false);
+    expect(founderAgrees('was founded as a coastal trading port', 'a group of settlers looking for a better living')).toBe(true);
   });
   const KEEP = /** @type {Array<[string, RegExp, RegExp]>} */ ([
     ['r2s-religious_conversion-metropolis-0', /this crossroads/, /intersection of two major trade routes/],

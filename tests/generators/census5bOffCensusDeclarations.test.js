@@ -44,7 +44,7 @@ const WIRED = Object.freeze([
   ['The miller and the largest farming household are in dispute over prices and access.', 'institution: mill'],
   ['The household that sells the most at market has been throwing its weight around in community decisions.', 'market'],
   ["Two households have been undercutting each other on market day for months. Last week someone's cart was damaged. No one saw anything.", 'market'],
-  ['The church wants approval rights over market day activities. The village reeve disagrees.', 'market'],
+  ['The church wants to decide what may be done on market day. The village reeve disagrees.', 'market'],
 ]);
 
 /**

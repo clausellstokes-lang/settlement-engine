@@ -39,8 +39,8 @@ describe('"outpost" is said only of a place small enough to be one', () => {
     for (const tier of ['thorp', 'hamlet', 'village', 'town']) expect(reasonFor(tier), tier).toContain(OUTPOST);
     const large = ['city', 'metropolis'].map((tier) => reasonFor(tier));
     expect(large).toEqual([
-      'Embattled region. Fortification and forces are present but chronically underfunded: poor equipment, low morale, and thin reinforcement.',
-      'Embattled region. Fortification and forces are present but chronically underfunded: poor equipment, low morale, and thin reinforcement.',
+      'Embattled region. Fortification and forces are present but short of money: poor equipment, low morale and few reinforcements.',
+      'Embattled region. Fortification and forces are present but short of money: poor equipment, low morale and few reinforcements.',
     ]);
   });
 });

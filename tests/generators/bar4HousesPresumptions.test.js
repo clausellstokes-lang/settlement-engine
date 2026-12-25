@@ -64,7 +64,7 @@ describe('BAR4-HOUSES H1: a house\'s description and the foodways line presume n
   /** @param {object} over @returns {any} */
   const town = (over = {}) => ({ tier: 'town', institutions: [], npcs: [], economicState: { activeChains: [], foodSecurity: { foodRecord: { band: 'secure', foodSources: ['grain'] } } }, ...over });
   const CRIER = 'At fixed times he stands in the market square and calls out the proclamations, the prices, and the news. His employer is the town, or else a guild.';
-  const SAW = 'Water or ox power turns logs into planks and beams for the construction trade. A town with timber to hand supplies the region\'s building work, and keeps a standing crew to do it.';
+  const SAW = 'Water or ox power turns logs into planks and beams for the building trade. A town with timber to hand supplies the whole region, and keeps a standing crew to do it.';
   const COUNCIL = 'A loose council of leading citizens sees to the town\'s common business. It answers to no one in particular, but the work gets done.';
   const VENDORS = 'What it puts on the table itself is the herds\' milk and mutton. Market vendors and shared dining customs make food distribution visibly civic.';
   const HARVEST = 'Fermentation, pickling, and drying stretch the harvest through winter.';
@@ -158,15 +158,15 @@ describe('BAR4-HOUSES H1: a house\'s description and the foodways line presume n
     }
     const at = (/** @type {string} */ t) => printed[t] || 0;
     // the sawmill's timber line where the town works timber (8 of the 720), its twin where it does not (11)
-    expect(at(SAW) + at('A mill driven by water or ox, cutting planks and beams for builders. Sited near timber, it can meet a whole region\'s building needs. The crew is permanent.')).toBeGreaterThan(0);
-    expect(at('Water or ox power turns logs into planks and beams for the construction trade whenever logs can be had, and a standing crew works it.') + at('A saw driven by water or ox, cutting planks and beams for builders whenever logs can be had. The crew is permanent.')).toBeGreaterThan(0);
+    expect(at(SAW) + at('A mill driven by water or ox, with a permanent crew, cutting planks and beams for builders. Sited near timber, it can supply a whole region.')).toBeGreaterThan(0);
+    expect(at('Water or ox power turns logs into planks and beams for the building trade whenever logs can be had, and a standing crew works it.') + at('A saw driven by water or ox, with a permanent crew, cutting planks and beams for builders whenever logs can be had.')).toBeGreaterThan(0);
     // the council's line where no occupation stands
     expect(at(COUNCIL)).toBeGreaterThan(0);
     // the culture's market and harvest lines where the market trades and the harvest is in; their twins under a siege, in want
     expect(at('Market vendors and shared dining customs make food distribution visibly civic.')).toBeGreaterThan(0);
-    expect(at('Shared dining customs make food distribution visibly civic.')).toBeGreaterThan(0);
+    expect(at('Meals are eaten together here.')).toBeGreaterThan(0);
     expect(at(HARVEST)).toBeGreaterThan(0);
-    expect(at('Fermentation, pickling, and drying are how the households make what food they have last.')).toBeGreaterThan(0);
+    expect(at('Households pickle, ferment, or dry whatever food they have, to make it last.')).toBeGreaterThan(0);
     // the one-source frame beside a subsistence holding names both (FW1), and the plain frame still prints where no holding stands
     const frames = SEEDS.map((seed) => foodwaysLineOf(born(seed)) || '');
     expect(frames.filter((l) => /^(?:Each holding grows for its own table|What each holding grows goes to its own table)/.test(l)).length).toBeGreaterThan(0);

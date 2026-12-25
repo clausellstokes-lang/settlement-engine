@@ -3,7 +3,7 @@
  * rww-hamlet-famine-1: "Founded by: a miller who built a mill and found customers before they found customers" —
  * garbled, in a hamlet whose roster holds no mill ("Access to external mill"). The founder
  * (`narrativeGenerator.js :: genArrivalDetail`, FOUNDERS_BY_TIER.hamlet) is picked with no roster in reach, so the
- * line names no house: "a household that settled first and found others following it in".
+ * line names no house: "a household that settled here first and was followed by others".
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
@@ -17,6 +17,6 @@ describe("the reader's famine hamlet, born as the app births it", () => {
     const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'hamlet', selectedStressesRandom: false, selectedStresses: ['famine'], _randomizePriorities: true }), null, { seed: 'rww-hamlet-famine-1', customContent: {} }));
     expectAbsentWithAnchor(s.history.founding.foundedBy, 'found customers before they found customers', 'a household that settled first', 'the founder line');
     expectAbsentWithAnchor(s.history.founding.foundedBy, 'built a mill', 'a household that settled first', 'the founder line');
-    expect(s.history.founding.foundedBy).toBe('a household that settled first and found others following it in');
+    expect(s.history.founding.foundedBy).toBe('a household that settled here first and was followed by others');
   });
 });

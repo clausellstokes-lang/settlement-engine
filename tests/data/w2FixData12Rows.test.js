@@ -98,7 +98,7 @@ describe('W2-FIX-DATA-12: the measured rows in the data lane\'s files', () => {
       expect(pdfArchitecture(town), seed).toBeNull();
     }), 'the detail names what the town lacks: the PDF prints no Architecture row');
     const keep = bornCensus('r2r-village-25');
-    expect(pdfArchitecture(keep)).toBe('arcaded market fronts define the principal square');
+    expect(pdfArchitecture(keep)).toBe('market arcades run round the principal square');
   }, 180_000);
 
   test('REVIEW-R2-CODE-A (the chair\'s 10:57, HIGH): the wine shop\'s patron stands drinks only where a tavern stands, at a village\'s size or more (r2r-thorp-27, r2s-recently_betrayed-hamlet-1, r2r-village-5 hold none); r2r-town-2 keeps it', () => {

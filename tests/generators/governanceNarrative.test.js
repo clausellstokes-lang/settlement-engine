@@ -75,7 +75,7 @@ describe('governance narrative precedence', () => {
 
     expect(result.stability).toBe('Desperate — hunger is eroding order');
     expect(result.recentConflict).toBe(
-      'Food is short, and every quarrel in the settlement has grown sharper for it. Those with stocks are not advertising the fact. Those without are watching those with.',
+      'Food is short, and every quarrel in the settlement has grown sharper for it. People with food put by do not mention it, and the others are watching them.',
     );
   });
 
@@ -90,7 +90,7 @@ describe('governance narrative precedence', () => {
 
     expect(result.stability).toBe('Unstable (pervasive organized crime)');
     expect(result.recentConflict).toBe(
-      'Someone has been stealing from the communal stores. Everyone suspects someone. No one is saying anything.',
+      'Someone has been stealing from the communal stores. People have their suspicions and keep them to themselves.',
     );
   });
 

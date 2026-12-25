@@ -1,7 +1,7 @@
 /**
  * W2-FIX-DATA-2 items 2 and 3 (2026-11-13) — the tensions and the guild war the cold list read against the record
  * (REVIEW-W2B, `docs/chair/2026-11-13/REVIEW-W2B-COLD-LIST.json` on lane/review-w2b-2026-11-13):
- *   row 31, 300  "The last strong leader died or left, and no one has yet consolidated their position" as the CURRENT
+ *   row 31, 300  "The last strong leader died or left, and nobody has yet managed to take their place" as the CURRENT
  *                tension of a town whose record calls its power Stable, its seat held, its succession settled;
  *   row 40       "A speculative frenzy … collapsed … ruining fortunes" in a city the record calls Prosperous (the
  *                trade collapse makes the same claim in the same towns, so it is declared beside it);

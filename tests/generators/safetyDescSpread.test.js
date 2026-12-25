@@ -142,11 +142,11 @@ const furtherBorn = () => FURTHER.map(({ seed, toggles }) => ({ seed, t: /** @ty
 
 /** Today's line, spelled as the writer spelled it before the cure, for the branches the cure composes. */
 const TODAY = Object.freeze({
-  tiny: 'The neighbours keep an eye on one another, and what trouble there is, everyone soon hears of.',
-  moderateWalls: ' The walls keep the trouble inside, off the roads beyond.',
+  tiny: 'The neighbours keep an eye on one another, and everyone soon hears of any trouble.',
+  moderateWalls: ' The trouble stays inside the walls and off the roads beyond.',
   force: { garrison: 'The garrison patrols', watch: 'The watch covers', militia: 'Militia volunteers patrol', none: 'Locals watch over' },
   unsafe: 'Crime is a persistent and visible problem. The garrison is overwhelmed or corrupt. Travellers are advised to move in groups and keep valuables hidden.',
-  unsafeWalls: " Walls slow entry but don't solve what happens inside them.",
+  unsafeWalls: " The walls do nothing about what happens inside them.",
 });
 
 describe('(c) canonical at zero: a seedless call prints today\'s line in every composed branch', () => {

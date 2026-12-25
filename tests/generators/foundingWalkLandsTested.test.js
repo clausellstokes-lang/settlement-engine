@@ -56,7 +56,7 @@ const TRUE_OF_THE_POOL = new Set([
   TERRAIN_NARRATIVE_HOOKS.isolated[2], // isolated
   TERRAIN_NARRATIVE_HOOKS.mountain[1], TERRAIN_NARRATIVE_HOOKS.mountain[5], // the mountains' pass
   'developed where two droving roads crossed, because animals needed water and drovers needed ale', // the livestock hooks
-  "attracted practitioners seeking ingredients found nowhere else within three days' travel", // the alchemy hooks
+  "grew because ingredients for alchemy were found here and nowhere else within three days' travel", // the alchemy hooks
 ]);
 
 describe('the Origin walk lands only on a row whose own test holds', () => {

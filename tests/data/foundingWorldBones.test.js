@@ -71,7 +71,7 @@ const goodNames = (s, list) => (s.economicState?.[list] || []).map((/** @type {a
  */
 const PROMISES = {
   'sample-cnocby': {
-    teaser: 'A mountain village on a through road, where the good timber has been cut faster than it can grow back, and the farms, the common grazing and the mill keep the place.',
+    teaser: 'A mountain village on a through road. The good timber was cut faster than it could grow back, and the village lives by its farms, common grazing and mill.',
     tags: ['Mountain road', 'Exhausted timber', 'Farms and grazing'],
     promises: [
       { clause: 'a mountain village on a through road · tag Mountain road', holds: (s) => s.tier === 'village' && s.config.terrainType === 'mountain' && s.config.tradeRouteAccess === 'road' },
@@ -80,7 +80,7 @@ const PROMISES = {
     ],
   },
   'sample-mossgate': {
-    teaser: 'A harbour town with docks and a harbour master, where the merchants and the church hold power and all the iron comes from elsewhere.',
+    teaser: 'The merchants and the church hold power in this harbour town. It has docks and a harbour master, and all its iron comes from elsewhere.',
     tags: ['Coastal trade', 'Merchants and church', 'Imported iron'],
     promises: [
       { clause: 'a harbour town · tag Coastal trade', holds: (s) => s.tier === 'town' && s.config.terrainType === 'coastal' && s.config.tradeRouteAccess === 'port' },

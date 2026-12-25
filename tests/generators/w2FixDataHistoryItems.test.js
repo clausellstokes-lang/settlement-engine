@@ -247,7 +247,7 @@ describe('W2-FIX-DATA-HISTORY item B: the culture\'s foodways sentence only wher
   }
   it('the herds and the grain are named in the reader\'s own source words', async () => {
     const { sourcesNamedIn } = await import('../../src/domain/foodways.js');
-    expect(sourcesNamedIn('Herds and field grain set a strongly seasonal food calendar.').sort()).toEqual(['grain', 'livestock']);
+    expect(sourcesNamedIn('The herds and the field grain decide what is eaten in each season.').sort()).toEqual(['grain', 'livestock']);
   });
 });
 
@@ -256,17 +256,17 @@ describe('W2-FIX-DATA-HISTORY item E: the resource events and two timeline hooks
   const village = (/** @type {string[]} */ houses, tier = 'village') => factsOf({ tier, institutions: houses.map((name) => ({ name })), config: {} });
 
   it('each text resolves to its twin, or is dropped, where the town makes it false', () => {
-    const construction = { description: "A period of ambitious stone construction transformed the settlement's character. Civic buildings or a cathedral raised from local quarry stone. The quarry workers became a political force.", lastingEffects: ["Quarrymen's guild retains unusual civic influence"], plotHooks: [] };
+    const construction = { description: "For some years the settlement built in local quarry stone on a scale it had never tried: civic buildings and a temple. The quarry workers became a political force.", lastingEffects: ["The quarrymen's guild still has an unusual say in local affairs"], plotHooks: [] };
     const small = sizedResourceEvent(construction, village([]));
     expect(small.description).toContain('raised from local quarry stone');
     // anchored: the positive above (the twin's own words) holds on the same description; the i flag keeps the regex
     expect(small.description).not.toMatch(/civic buildings|cathedral/i);
-    expect(small.lastingEffects).toEqual(["The quarrymen's families retain unusual civic influence"]);
+    expect(small.lastingEffects).toEqual(["The quarrymen's families still have an unusual say in local affairs"]);
     expect(sizedResourceEvent(construction, village(['Craft guilds (5-15)', 'Parish church'], 'town'))).toEqual(construction);
-    expect(sizedResourceEvent(construction, village(['Craft guilds (5-15)'], 'town')).description, 'a town with no house of worship: no cathedral').toBe("A period of ambitious stone construction transformed the settlement's character. Its civic buildings were raised from local quarry stone. The quarry workers became a political force.");
-    const arcane = { description: 'A catastrophic or transformative event tied to the local ley line concentration occurred, permanently altering a district of the settlement and the lives of its inhabitants.', lastingEffects: ['Affected district retains residual magical effects', 'Arcane regulatory body established with unusual local authority'], plotHooks: [] };
-    expect(sizedResourceEvent(arcane, village([], 'thorp')).lastingEffects).toEqual(['The affected ground retains residual magical effects']);
-    const iron = { description: 'Rights to the local iron deposits became the subject of a prolonged dispute between the settlement and a rival lord. The outcome shaped who controls extraction to this day.', lastingEffects: ['Fortified extraction sites established during the dispute'], plotHooks: ['A rival family claims their ancestor was cheated out of the original mining contract'] };
+    expect(sizedResourceEvent(construction, village(['Craft guilds (5-15)'], 'town')).description, 'a town with no house of worship: no cathedral').toBe("For some years the settlement built in local quarry stone on a scale it had never tried, and put up its civic buildings. The quarry workers became a political force.");
+    const arcane = { description: 'Magic from the ley lines that meet here changed one district of the settlement for good, and the lives of the people in it.', lastingEffects: ['The district it struck still shows the effects of the magic', 'An office to regulate magic was set up, with unusual powers here'], plotHooks: [] };
+    expect(sizedResourceEvent(arcane, village([], 'thorp')).lastingEffects).toEqual(['The ground it struck still shows the effects of the magic']);
+    const iron = { description: 'The settlement and a rival lord were in dispute for years over the rights to the iron here. The outcome still decides who may dig for it.', lastingEffects: ['Some of the workings were fortified during the dispute'], plotHooks: ['A rival family claims their ancestor was cheated out of the original mining contract'] };
     const noMine = sizedResourceEvent(iron, village([]));
     expect(noMine.description).toMatch(/who holds those rights to this day/);
     expect(noMine.lastingEffects).toEqual([]);
@@ -275,14 +275,14 @@ describe('W2-FIX-DATA-HISTORY item E: the resource events and two timeline hooks
     // form of the iron dispute names a lord now, so no town keeps the drawn description whole; the same claim (a town with a
     // mine keeps the mine's own words: "controls extraction", the fortified sites, the mining contract) is held on the
     // event as every town now prints it, the assertion's form kept.
-    expect(sizedResourceEvent(iron, village(['Mine (shaft)']))).toEqual({ ...iron, description: 'Rights to the iron in the local ground became the subject of a prolonged dispute between the settlement and a rival claimant. The outcome shaped who controls extraction to this day.' });
+    expect(sizedResourceEvent(iron, village(['Mine (shaft)']))).toEqual({ ...iron, description: 'The settlement and a rival claimant were in dispute for years over the rights to the iron here. The outcome still decides who may dig for it.' });
     expectAbsentWithAnchor(noMine.description, 'lord', 'a rival claimant', 'BAR7-LINES: no form names a lord');
   });
 
   it('the plague\'s healer and the wild magic\'s district declare what they presume', () => {
     const hooks = HISTORICAL_EVENTS_DATA.flatMap((e) => e.plotHooks || []).filter((h) => typeof h === 'object');
     expect(hooks).toContainEqual({ text: 'A healer who profited enormously during the plague is being asked how they stayed untouched', needs: ['healer'] });
-    expect(hooks).toContainEqual({ text: 'The affected district is slowly spreading its strangeness, and the authorities are pretending otherwise', needs: ['tier: ≥ town'] });
+    expect(hooks).toContainEqual({ text: 'The strangeness is spreading slowly from the district it struck, and the authorities say that it is not', needs: ['tier: ≥ town'] });
   });
 
   // GUARDS: the readers' towns that printed them at the base

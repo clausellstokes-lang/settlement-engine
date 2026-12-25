@@ -40,6 +40,6 @@ describe('COHERENCE-POWERS-8 #337 · the ruling issue reads whole', () => {
     // births (d) re-deal (2026-12-21, the chair's ruling D, on the seed -1 that stood on that lane): the hook hash keys the parties' names too, and the Merchants are
     // born under the simpler name, so the same seed draws another hook (was "The ruling was given in writing, and the copy that
     // was posted is not the one that was signed."); the hook is still keyed by the row's stable id
-    expect(q?.plotHooks).toEqual(['The ruling was given in writing, and the copy that was posted is not the one that was signed.']);
+    expect(q?.plotHooks).toEqual(['The copy of the ruling that was posted is not the one that was signed.']);
   }, 60000);
 });

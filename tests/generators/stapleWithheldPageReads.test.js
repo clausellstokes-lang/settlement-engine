@@ -248,7 +248,7 @@ describe('K6: a place that lives on a substitute reads its own staple worked as 
 describe('K8: the miller\'s flour secret takes its twin where the roster holds no house of the bakers\' trade', () => {
   const FLOUR = 'Mixes ground chalk and bean meal into the flour in the lean months to make it go further';
   const OWN = 'The bakers would turn on the miller at once, and the people who ate the bread would not forgive it';
-  const TWIN = 'The households who buy the flour would turn on the miller at once, and none of them would forgive it';
+  const TWIN = 'Every household that buys the flour would turn on the miller';
   const BAKERS = /\bbak(?:er|ers|ery|eries|ehouse)\b/i;
   const millerOf = (s) => (s.npcs || []).filter((n) => n.secret?.what === FLOUR);
   it.each([

@@ -67,7 +67,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // hamlet-128 (of 200; 143 and 167 print the line with no claim on the note)
   ['r2r-hamlet-128', 'Holds the title; the decisions that matter are made by Military.', 'The Free Elder Council keeps the title; the Military makes the decisions that matter.'], // NAMES-1 (CN1): the article
   // PP9
-  ['r2r-hamlet-26', 'Sells ore by the cart; hires workers by the week.', 'Sells ore by the cart, from what the workings still give; hires workers by the week.'],
+  ['r2r-hamlet-26', 'Sells ore by the cart; hires workers by the week.', 'Sells ore by the cart, from what the workings still give, and hires by the week.'],
   ['r2r-hamlet-32', 'Has been sending miners into a gallery they know is unsafe, because the ore there is the richest', 'Has sent miners into a gallery they knew was unsafe, because the ore there was the richest'],
   // PP10: the siege twin (C3525's town); the occupier's own line (C28193's town; a thorp's "gap is narrow")
   ['bar0-city-under_siege+famine-rand-34', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.', 'The toll post has stood idle since the road closed, and two sets of men each claim the right to collect when it opens.'],

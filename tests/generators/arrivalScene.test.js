@@ -357,7 +357,7 @@ describe('the scene on real settlements', () => {
 });
 
 describe('THE SIGHT AGREES WITH THE MARKET SENTENCE (chair ruling T1-12, 2026-10-30; ODQ §934.101)', () => {
-  const MARKET_SIGHT = 'arcaded market fronts define the principal square';
+  const MARKET_SIGHT = 'market arcades run round the principal square';
   const WORD = /\b(?:market\w*|fairs?|bazaars?|stalls?|agora)\b/i;
 
   it('a town with no market-class institution is never shown a market in its SIGHT', async () => {

@@ -13,9 +13,9 @@ import { NPC_WANTS } from '../../src/data/npcData.js';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 
 const DECLARED = Object.freeze({
-  "a dockhand's oilskins over hands too clean for the work": ['docks'],
+  "a dockhand's oilskins, though their hands are clean": ['docks'],
   'guild colours worn with pride': ['guild'],
-  'vestments a size too grand for the shrine they serve': ['sacredHouse'],
+  'vestments too grand for the shrine they serve': ['sacredHouse'],
 });
 
 describe('NPC_WANTS declarations (CENSUS-4f unit 6)', () => {
@@ -34,7 +34,7 @@ describe('NPC_WANTS declarations (CENSUS-4f unit 6)', () => {
     const { settlement } = birth(9);
     const clothes = (settlement.npcs || []).map((n) => n?.physical?.clothes);
     expect(clothes.length, 'the birth is crewed').toBeGreaterThan(0);
-    expect(clothes).not.toContain("a dockhand's oilskins over hands too clean for the work"); // anchored: the line above proves the clothes are read
+    expect(clothes).not.toContain("a dockhand's oilskins, though their hands are clean"); // anchored: the line above proves the clothes are read
     expect(clothes.every((c) => typeof c === 'string')).toBe(true);
   });
 });

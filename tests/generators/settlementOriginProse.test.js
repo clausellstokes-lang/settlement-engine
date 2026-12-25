@@ -53,17 +53,17 @@ afterEach(() => clearActiveRng());
 /** The pre-RR sentence of every arm, transcribed from narrativeGenerator.js at
  *  0ab5e03e. Independent of the module under test on purpose (law 1). */
 const PRE_RR_BODY = {
-  road: 'Established along a road route. Trade flows in, goods flow out, people pass through.',
+  road: 'Established along a road route. Trade and travellers both come through it.',
   // STYLE-2 FIRST-IMPRESSIONS (A·O16, 2026-11-09): the crossroads aphorism became the plain fact, one
   // cause; the ground arm is new with that cause and opens on its own first sentence.
   crossroads: 'Built at a major crossroads, and trade comes in on every road.',
   // R2-CODE-A-4 (#237, the chair's ruling): the route is the home of "this is a port"; no row denies the docks.
   ground: ORIGIN_POOLS.ground[0], // a new arm since STYLE-2: index 0 is its own (re-keyed by #237)
-  river: 'Built along the river: water access shapes every economic decision.',
-  'port.generic': 'A port settlement whose wharves and navigable water define its trade.',
-  'port.riverside': 'A river port built around navigable inland water; barges, wharves, and seasonal river traffic shape its economy.',
-  'port.coastal': 'A coastal seaport whose existence is inseparable from the sea.',
-  'isolated.sustained': 'Isolated from major trade routes. Self-sufficiency is not an aspiration here; it is a constraint.',
+  river: 'Built along the river, and most of its business depends on the water.',
+  'port.generic': 'A port settlement on navigable water, built round its wharves.',
+  'port.riverside': 'A river port on navigable inland water. In the season, barges come to its wharves.',
+  'port.coastal': 'A coastal seaport that depends on the sea for nearly everything.',
+  'isolated.sustained': 'Isolated from major trade routes, so it has to live on what it grows and makes itself.',
   'isolated.deficit': `Isolated from major trade routes. The settlement cannot fully feed itself; what the land does not give arrives expensively — through ${CHANNELS_TOKEN} — or not at all.`,
   // R2-CODE-A-4 (round three #7): a new arm, the shortfall the food record brings nothing in for; it opens on its own first sentence.
   'isolated.unsupplied': ORIGIN_POOLS['isolated.unsupplied'][0], // no pre-RR sentence: index 0 is its own (proseDrawnAnchors: no literal state prose in a test)

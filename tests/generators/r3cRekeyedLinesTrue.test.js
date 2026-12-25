@@ -31,7 +31,7 @@ import { pickKeyOf } from '../../src/domain/display/pickKey.js'; // point 124: t
 
 const WAR_LINE = 'With men called away to the war, {name} has fewer hands than before to see to its own safety.';
 const OCCUPIERS_LINE = 'Everything sold in {name} pays the occupiers their due first, and those who sell keep their prices and their opinions to themselves.';
-const DEFENDERS_LINE = 'Embattled region. Infrastructure exists on paper, but the defences are so underfunded that they are barely maintained and the defenders are few. This settlement will fall.';
+const DEFENDERS_LINE = 'Embattled region. The settlement will not hold: its defences are barely maintained and the defenders are few, because so little is spent on them.';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const SURFACES = /** @type {const} */ (['cover', 'overview', 'defence', 'tonight']);

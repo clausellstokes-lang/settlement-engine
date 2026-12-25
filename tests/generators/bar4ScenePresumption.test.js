@@ -128,7 +128,7 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
     };
     const lines = [
       `The smell of sawn timber is everywhere in ${name}, and so is the sawdust.`,
-      'Drovers push their herds along the road, and the whole place smells of the pens.',
+      'Drovers push their herds along the road, and the pens stink.',
       `Magic is a trade in ${name} like any other: signs offer enchanting and identification by the hour.`,
       `Buying and selling at ${name} is done face to face at the market with no guild between seller and buyer.`,
       `Anyone new to ${name} who needs a meal or a bed is sent to the monks.`,

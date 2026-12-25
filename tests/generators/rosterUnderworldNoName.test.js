@@ -21,8 +21,8 @@ import { createPRNG } from '../../src/kernel/prng.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-35 -> r2r-town-80
 
-const INFORMANT = "On the payroll of the thieves' guild as a silent informant";
-const card = () => ({ name: 'Sophronios Chomatenos', role: 'tavern keeper', secret: { what: INFORMANT, stakes: 'Exposure would cost them their post and likely their safety' } });
+const INFORMANT = "On the payroll of the thieves' guild, and tells it what they hear";
+const card = () => ({ name: 'Sophronios Chomatenos', role: 'tavern keeper', secret: { what: INFORMANT, stakes: 'Found out, they would lose their post and perhaps their life' } });
 const secretIn = (/** @type {any[]} */ factions, /** @type {any[]} */ institutions) => {
   const prev = setActiveRng(createPRNG('roster-underworld'));
   try { return mergeNPCLists([card()], factions, institutions, 'town', {})[0].secret.what; } finally { clearActiveRng(prev); }

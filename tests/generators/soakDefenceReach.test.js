@@ -14,7 +14,7 @@ const REACH = [
   ['soldiers', 'Where retired soldiers and sellswords do their drinking.'],
   ['soldiers', 'A drinking hall for old soldiers and mercenaries put out to pasture.'],
   ['soldiers', 'Practical clothing for soldiers and servants.'],
-  ['soldiers', 'Stabling, horse-dealing, and farriery gathered in one quarter, serving merchants, soldiers, and travellers in want of a fresh mount.'],
+  ['soldiers', 'Stabling, horse-dealing, and farriery, all in one quarter. Merchants, soldiers, and travellers look here for a fresh mount.'],
   ['soldiers', "A district given to stables, horse-trade, and the farrier's craft, for any merchant, soldier, or traveller needing a new mount."],
   ['walls', 'A walled plot gated against livestock, kept by the households in turn.'],
   ['walls', 'A substantial walled compound for desert merchants: stabling for camels, locked storage, a well, and sleeping quarters for fifty.'],
@@ -65,7 +65,7 @@ describe('F11 · a building\'s own walls are not a fortification', () => {
   const WALLS = 'walls without walls, a palisade or earthworks';
   const CARAVANSERAI = 'Behind its walls, merchants shelter their animals and cargo overnight in security.';
   const FOUNDLING = 'Takes in abandoned infants and small children and keeps them in basic care until they are apprenticed, placed with families, or raised on within its walls.';
-  const TIDEMARK = 'A tidemark from the flood still stains the lower walls of the oldest houses.';
+  const TIDEMARK = 'The flood left a tidemark on the lower walls of the oldest houses.';
   /** @param {string} desc */
   const rosterWith = (desc) => ({ institutions: [{ name: 'X', desc: `${desc} The church usually runs it.` }] });
   /** @param {string} quote @param {any} [s] */

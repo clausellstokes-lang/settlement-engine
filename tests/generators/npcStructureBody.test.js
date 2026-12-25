@@ -62,7 +62,7 @@ describe('POWERS-9 · a structural row of the card\'s own body', () => {
     ['rpf-town-politically_fractured-13', 'Belongs to a lesser family behind the leading one while the seat fails.'],
     ['rpf-metropolis-politically_fractured-13', 'Leads a squad whose members are being pulled toward one side'],
     ['rpf-thorp-succession_void-13', "Holds a place under the crew's boss while the seat fails."],
-    ['rpf-town-calm-13', 'Leads a squad in quiet times, where the work is routine and the risks are low.'],
+    ['rpf-town-calm-13', 'Leads a squad on routine work in quiet times.'],
     ['rpf-town-calm-13', 'Belongs to a lesser old family, behind the leading one.'],
     ['rpf-metropolis-wartime-13', 'Leads a squad whose members are being pulled toward one side'],
   ], ([seed, line, laws]) => {

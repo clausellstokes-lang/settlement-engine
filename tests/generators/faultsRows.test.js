@@ -197,7 +197,7 @@ describe('FAULTS-ROWS item 5: the luxury quarter trades in no spice or silk the 
 // FR12 (3), 2026-11-18: THE FISH MARKET'S CARD FOLLOWS ITS ROW, on ONE NEW ATOM, `fish bought in` (`facts/fishBoughtIn.js`): the
 // fish ground used up and its shortage word on the imports, the one condition BAR8-FISH-ROWS's swap reads
 // (`generateNarratives.js :: boughtFishRowsInPlace`). The card "Where the day's catch is sold, …" takes its twin there.
-const CATCH_CARD = "Where the day's catch is sold, from an open stall or a small covered market. Prices sink fast. Fish will not wait.";
+const CATCH_CARD = "Where the day's catch is sold, from an open stall or a small covered market. The price drops as the day goes on.";
 const CATCH_TWIN = 'Salted and dried fish is sold here, from an open stall or under a small roof. No fresh catch comes in.';
 /** The card drawn and the fish bought in (the market's row "Preserved fish"): the twin. */
 const CAT_CARD = "An open-air stall or small covered market where the day's catch is sold. Prices drop fast. Fish doesn't wait.";

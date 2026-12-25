@@ -56,10 +56,10 @@ const GONE = [
   ['18752', 'r2s-wartime-thorp-3', "Suppliers adulterating grain and leather sold to the army's contracts", 'Deserters passing through need food and discretion, and some here give both.'], // TAIL-DISPLAY-CIVIC-3 V3, re-keyed by identity: an isolated thorp sells nothing to an army's buyers
   ['03039', 'r2s-wartime-thorp-3', 'A small industry has emerged to provide all three', 'Deserters passing through need food and discretion, and some here give both.'],
   ['B27552', 'r2s-wartime-thorp-3', 'Wealthy families paying poorer ones', SILENT],
-  ['09343', 'r2s-mass_migration-thorp-3', 'Forged residence documents', 'A way onward, sold quietly to newcomers who were told to move on.'], // TAIL-DISPLAY-CIVIC-3 V3, re-keyed by identity: no bed presumed
+  ['09343', 'r2s-mass_migration-thorp-3', 'Forged residence documents', 'A way onward is sold to newcomers who were told to move on.'], // TAIL-DISPLAY-CIVIC-3 V3, re-keyed by identity: no bed presumed
   ['09714', 'r2r-village-55', 'the stalls that pay their fees', 'With the siege closed round the place, goods come in by night and change hands in back rooms, at whatever the holder asks.'],
   ['09714', 'r2r-thorp-10', 'the stalls that pay their fees', 'Goods change hands here in back rooms and after dark, and nobody accounts for them.'],
-  ['18208', 'r2s-infiltrated-thorp-3', 'Some goods change hands here without a licence', 'A little changes hands here quietly, between neighbours, and no one reckons it up.'],
+  ['18208', 'r2s-infiltrated-thorp-3', 'Some goods change hands here without a licence', 'A little changes hands here between neighbours, and no one reckons it up.'],
   // PDF-CURE D-7b (2026-12-05): r2r-village-53's one criminal house is a smuggling waypoint, which no longer makes crime the
   // government, so neither the vacuum line nor its reworded twin prints; the anchor is a crime line the town still prints
   ['15308', 'r2r-village-23', 'has filled the power vacuum', 'Some goods change hands here without a licence or a duty paid.'],

@@ -22,9 +22,9 @@ import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-under_siege-city-2 -> r2s-under_siege-city-6, r2s-famine-town-1 -> r2s-famine-town-15, r2s-indebted-town-0 -> r2s-indebted-town-31, r2r-metropolis-36 -> r2r-metropolis-3
 
-const CHURCH_HOSPITAL = 'Major church institutions hold structural influence. Land grants, hospital networks, and moral authority give them leverage across multiple civic domains.';
-const CHURCH_CHARITY = 'Major church institutions hold structural influence. Land grants, charity, and moral authority give them leverage across multiple civic domains.';
-const MARGINS = 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.';
+const CHURCH_HOSPITAL = 'Major church institutions hold structural influence. Land grants, hospitals and moral authority give them a say in most public matters.';
+const CHURCH_CHARITY = 'Major church institutions hold structural influence. Land grants, charity and moral authority give them a say in most public matters.';
+const MARGINS = 'The clergy stand at the margins of civic life; people respect them, but they have little say in politics.';
 const SAME_PEOPLE = 'The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic access is purchased.';
 const LOCAL = 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.';
 const GREAT = 'Hereditary great families with land grants, court appointments, and dynastic marriage networks; structurally embedded in governance even when not formally in power.';

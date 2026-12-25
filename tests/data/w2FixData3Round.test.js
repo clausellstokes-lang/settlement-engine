@@ -46,7 +46,7 @@ describe('W2-FIX-DATA-3: the round\'s high lines in this lane\'s files', () => {
 
   test('rows of craftspeople, a row to each trade, stand only where a market does (rw3-thorp-calm-1)', async () => {
     const { ARRIVAL_PEOPLE } = await import('../../src/data/arrivalProse.js');
-    const ROWS = 'Craftspeople sit in rows, each row a different trade, each worker deep in their own work.';
+    const ROWS = 'Craftspeople sit working in rows, a different trade to each row.';
     const row = ARRIVAL_PEOPLE.mesoamerican.find((l) => (typeof l === 'function' ? l() : typeof l.text === 'function' ? l.text() : l.text) === ROWS);
     expect(declarationOf(row).needs).toContain('market');
     const town = born('rw3-thorp-calm-1');

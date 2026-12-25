@@ -10,14 +10,14 @@ const secretsOf = (/** @type {keyof typeof TITLE_SECRETS} */ title) => TITLE_SEC
 describe('the keeper of a house and of its quarter', () => {
   it('has these secrets, in this order', () => {
     expect(secretsOf('the madam')).toEqual([
-      ["Keeps a list of the house's most respected customers and what they like", 'The people on that list would pay to see it burned, and some would sooner see its keeper gone'],
-      ['Has been writing down what the customers let slip, and selling it', 'If that were known, the house would close, and the customers would turn on its keeper to save themselves'],
-      ['Pays someone in authority to leave the house alone and to send word before any raid', 'If the arrangement became known, both of them would fall, and the official would deny knowing the keeper'],
+      ["Keeps a list of the house's most respected customers and what they like", 'Some of the people on it would sooner see its keeper gone'],
+      ['Writes down what the customers let slip, and sells it', 'No one would come to the house again'],
+      ['Pays someone in authority to leave the house alone and to send word before any raid', 'The official would deny ever knowing the keeper'],
     ]);
     expect(secretsOf('the district madam')).toEqual([
-      ['Keeps a book of every important customer and what they asked for', 'The people in that book would pay to see it burned, and some would rather see the keeper burned with it'],
-      ["Has been holding the women's wages back as debts they can never pay off", "The women are close to turning on the keeper, and they know a great deal about the district's customers"],
-      ["Pays a share of every house's takings to someone in authority who keeps the district open", 'If that arrangement became known, the district would close, and the person paid would deny it first'],
+      ['Keeps a book of every important customer and what they asked for', 'None of them knows there is a book'],
+      ["Holds back the women's wages against debts they can never pay off", "The women know a great deal about the district's customers"],
+      ["Pays a share of every house's takings to someone in authority who keeps the district open", 'If that came out, the district would close'],
     ]);
   });
 });

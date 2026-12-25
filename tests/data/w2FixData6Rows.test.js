@@ -110,7 +110,7 @@ describe('W2-FIX-DATA-8: the census writers in the data lane\'s files (the eight
     // Ale house at all now, and no r2r-village of 0 to 399 shows the order with this line; the lowest r2s-wartime-village does, -1
     const late = bornCensus('r2s-wartime-village-1');
     expect((late.institutions || []).find((/** @type {any} */ i) => i.name === 'Ale house').cascadeAdded).toBe(true);
-    expect((late.institutions || []).find((/** @type {any} */ i) => i.name === 'Brewer').desc).toBe('Makes ale in bulk from malted grain. The second-greatest draw on the grain supply after bread. The households are stocked from here.');
+    expect((late.institutions || []).find((/** @type {any} */ i) => i.name === 'Brewer').desc).toBe('Makes ale in bulk from malted grain, and takes more of the grain supply than anything but bread. The households are stocked from here.');
   }, 240_000);
 
   // RE-KEYED BY IDENTITY (TAIL-CLOSE-POOLS-2, 2026-11-15): COHERENCE-UPKEEP (c19e96e23, "services are kept as far as the place
@@ -167,7 +167,7 @@ describe('W2-FIX-DATA-9: the census writers in the data lane\'s files (the ninth
       // anchored: the same description is shown directly above to give its figure of fifty
       expect(desc, seed).not.toMatch(/hundreds/i);
     }), 'fifty to a hundred and more: never hundreds');
-    expect(parish('r2r-metropolis-0')).toBe('Every quarter keeps its own parish, so that faith runs through every part of the city.');
+    expect(parish('r2r-metropolis-0')).toBe('Every quarter keeps its own parish.');
   }, 240_000);
 
   test('HANDBACK-6 row 4 (ww-103, R3 #1229): the Mine of town size or more says no crews work it now, for its deposits may be spent (r2r-town-11 every deposit depleted, r2r-town-12 and r2r-town-45 iron depleted); the village mine keeps its own text (r2r-village-3)', () => {

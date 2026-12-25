@@ -2,7 +2,7 @@
  * mintedFaceUnderworld.test.js — COHERENCE-POWERS-7 (the brief's leftover 1, from R2-CODE-A item 7): A MINTED FACE'S
  * SECRET NAMES NO THIEVES' GUILD THE TOWN LACKS. The roster's cards are rewritten by `npcGenerator.js :: mergeNPCLists`;
  * a face minted later, at the seam (`people/castPowers.js :: landMemberships`: a noble body's lord, a bloc's speaker, a
- * claimant), drew its secret after that pass and kept "On the payroll of the thieves' guild as a silent informant" in a
+ * claimant), drew its secret after that pass and kept "On the payroll of the thieves' guild, and tells it what they hear" in a
  * town whose crime is a smuggling network or rival gangs. The cure is one rule in the crime signal's home
  * (`domain/crimeSignal.js :: withTownsOwnUnderworld`), run on the minted face after its draw: no crime at all, F4's
  * "a powerful outside interest"; crime with no thieves' or criminal guild, "the local underworld". A criminal power's
@@ -49,7 +49,7 @@ const hasGuild = (s) => [...(s.powerStructure?.factions || []).map((f) => f.fact
 const minted = (s) => (s.npcs || []).filter((c) => c?.institution?.kind === 'power');
 
 describe('COHERENCE-POWERS-7 leftover 1 · the rule, in its home', () => {
-  const LINE = "On the payroll of the thieves' guild as a silent informant";
+  const LINE = "On the payroll of the thieves' guild, and tells it what they hear";
   it('no crime at all: F4\'s "a powerful outside interest"', () => {
     expect(withTownsOwnUnderworld(LINE, { present: false, factions: [], houses: [] }, null))
       .toBe('On the payroll of a powerful outside interest as a silent informant');

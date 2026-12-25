@@ -40,20 +40,20 @@ describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {
   it('the clerical secrets sit under clergy, the soldierly under military, the rest are role-free', () => {
     expect(Object.keys(NPC_CRIMINAL_SECRETS_BY_HOLDER)).toEqual(['any', 'clergy', 'military']);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.clergy.religious)).toEqual([
-      "Lost their faith completely but maintains the role. It's just a job now",
-      "Has been covering for a colleague's heretical activities out of personal loyalty",
-      'Has been systematically falsifying miracle reports for decades',
-      'Knows their religious order was founded on a historical lie',
-      "Possesses a relic that was officially declared destroyed, and kept it because they couldn't face destroying something real",
+      "Lost their faith, and treats the work as a job like any other",
+      "Covers up a colleague's heresy out of loyalty",
+      'Has falsified reports of miracles for decades',
+      'Knows that their order was founded on a lie',
+      "Has a relic that was declared destroyed. They were to destroy it and could not",
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.any.religious)).toEqual([
       'Secretly receives what they believe are genuine divine visions, which terrifies them',
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.military.military)).toEqual([
-      'Gave an order during a battle that caused friendly casualties. It was covered up as enemy action',
+      'Gave an order in battle that killed their own people. The enemy was blamed',
       'Has been selling patrol routes and schedules to someone outside the settlement',
-      'Has been skimming from military supply budgets for years through a trusted subordinate',
-      'Was ordered to commit an atrocity and complied, and has since risen in the organization that ordered it',
+      "Has been skimming the supply money for years with a subordinate's help",
+      'Obeyed an order to commit an atrocity, and was promoted',
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.any.military)).toEqual([
       'Was held captive once, far from here, and has never said what they promised for their release',

@@ -35,7 +35,7 @@ function born(seed) {
 const CLERGY = 'Clergy are present but operate at the margins of civic life';
 const CLERGY_TWIN = 'The faith holds no office in the hall, but its moral authority is real and its word carries political weight here.';
 const DIG = 'dug clay from land that belongs to someone else';
-const POTS = 'Has been selling pots bought in from another workshop as their own throwing, at their own prices';
+const POTS = 'Buys pots from another workshop and sells them as their own work';
 const WAR_MERCH = 'Trade disruption and requisition are hurting the bottom line.';
 /** [census town, the text that must NOT print in it, the text that prints instead] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([

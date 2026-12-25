@@ -18,7 +18,7 @@ describe('(f) the Moderate line is not printed in a thorp or a hamlet', () => {
     it(`${tier}: the small-place line, no areas or corners`, () => {
       const p = generateSafetyProfile(SET, tier, ROSTER);
       expect(p.safetyLabel, 'fixture premise: a clean small place reads Moderate').toBe('Moderate');
-      expect(p.safetyDesc).toBe('The neighbours keep an eye on one another, and what trouble there is, everyone soon hears of.');
+      expect(p.safetyDesc).toBe('The neighbours keep an eye on one another, and everyone soon hears of any trouble.');
     });
   }
   it('village: the line written for its size is kept', () => {

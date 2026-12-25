@@ -188,7 +188,7 @@ describe('crime_wave small-settlement reword search strings match the template (
     // and a court; they stand whole in one line, so a drift of the template can no longer leave them unread.
     expect(tmpl.description).toContain('overwhelmed the authorities');
     expect(tmpl.description).toContain('vigilantes began to form');
-    expect(SMALL_PLACE_CRIME_WAVE).toBe('A surge in criminal activity went on openly, and there was no one with the standing to stop it');
+    expect(SMALL_PLACE_CRIME_WAVE).toBe('Crime went on openly, since nobody had the standing to stop it');
     const small = tensionByMemory({ ...tmpl, description: SMALL_PLACE_CRIME_WAVE }, []);
     expect(small.description, 'with no such event on the timeline a small place tells the live quarrel too').toBe(tmpl.byMemory.unanchored.description);
   });
