@@ -203,8 +203,9 @@ describe('weaveBlock — the stand-down, and the three places it must not reach'
     // …and it still reaches the pronoun branch, which the bare form does not.
     // The tail reads 'the village' since §934.22 item 3 (see the note in the arm above); the
     // branch under test — apostrophe-s reaching the pronoun — is unchanged.
+    // R2 PERSONS, class 11: the pronoun wants the settlement as the subject just before, so the first line opens on it now
     const pronoun = weaveBlock(
-      ['Nothing hems Kilcross in.', 'Kilcross\'s record still marks each hard season as bearing on the town.'],
+      ['Kilcross holds the ford.', 'Kilcross\'s record still marks each hard season as bearing on the town.'],
       { settlementName: 'Kilcross', tierNoun: VILLAGE },
     );
     expect(pronoun.sentences[1]).toBe('Its record still marks each hard season as bearing on the village.');
@@ -256,6 +257,23 @@ describe('weaveBlock — the stand-down, and the three places it must not reach'
     expect(woven.sentences[2]).toBe('AxDy (Old) is a different place.');
   });
 
+  it('takes "It" only where the settlement is what was spoken of last, and else keeps the name', () => {
+    const of = (/** @type {string[]} */ ...lines) => weaveBlock(lines, { settlementName: 'Adham', tierNoun: tierNounFor('town') }).sentences.at(-1);
+    const hall = 'Adham keeps a chartered hall for trouble that a town cannot handle.';
+    expect(of('A free company keeps a hall at Adham and hires out its swords to whoever pays.', hall)).toBe(hall);
+    expect(of('The wall around Adham brings every road in through its gates.', hall)).toBe(hall);
+    // "It" goes on speaking of the company, and a possessive of the watch
+    expect(of('A free company keeps a hall at Adham. It hires out its swords.', hall)).toBe(hall);
+    expect(of("Adham's watch deals with trouble.", hall)).toBe(hall);
+    for (const before of ['Adham pays for its wall.', 'Adham pays for its wall. It has a watch.', 'A wall stands. The town pays for it.']) {
+      expect(of(before, hall)).toBe('It keeps a chartered hall for trouble that a town cannot handle.');
+    }
+    // a third line reads the second as it is printed
+    expect(of('Adham pays for its wall.', hall, hall)).toBe('It keeps a chartered hall for trouble that a town cannot handle.');
+    // a line that names no size is stood down as before
+    expect(of('The wall around Adham is old.', 'Adham pays for it.')).toBe('The town pays for it.');
+  });
+
   it('THE PRONOUN BRANCH: a line that already names a settlement tier takes "It", never "The <noun>"', () => {
     // ⭐ THE WORST READING MEASURED before the chair's ruling (2026-09-18) — the weave printed
     // "The town is a town, in the ordinary sense", which is a sentence telling a reader that a
@@ -266,14 +284,16 @@ describe('weaveBlock — the stand-down, and the three places it must not reach'
     );
     expect(worst.sentences[1]).toBe('It is a town, in the ordinary sense, and the ordinariness is accurate.');
     // A POSSESSIVE takes "Its", with no apostrophe — the possessive of a pronoun, not of a noun.
+    // R2 PERSONS, class 11: the pronoun wants the settlement as the subject just before, so the first line opens on it now
     const possessive = weaveBlock(
-      ['Nothing hems Adham in.', 'Adham\'s record still marks each hard season as bearing on the town.'],
+      ['Adham holds the ford.', 'Adham\'s record still marks each hard season as bearing on the town.'],
       { settlementName: 'Adham', tierNoun: tierNounFor('town') },
     );
     expect(possessive.sentences[1]).toBe('Its record still marks each hard season as bearing on the town.');
     // CASE-INSENSITIVE: the noun counts wherever the line capitalises it.
+    // R2 PERSONS, class 11: the pronoun wants the settlement as the subject just before, so the first line opens on it now
     const capitalised = weaveBlock(
-      ['Nothing hems Adham in.', 'Adham keeps a court. Town business is settled in it.'],
+      ['Adham holds the ford.', 'Adham keeps a court. Town business is settled in it.'],
       { settlementName: 'Adham', tierNoun: tierNounFor('town') },
     );
     expect(capitalised.sentences[1]).toBe('It keeps a court. Town business is settled in it.');
@@ -323,8 +343,9 @@ describe('weaveBlock — the stand-down, and the three places it must not reach'
     // speaks as 'the thorp'. ⭐ AND THE BRANCH IS STILL REACHED FOR THE RIGHT REASON: the
     // remainder names a tier either way, so what this arm proves (any tier counts, not only
     // this settlement's) is the same fact it proved before the noun moved.
+    // R2 PERSONS, class 11: the pronoun wants the settlement as the subject just before, so the first line opens on it now
     const possessive = weaveBlock(
-      ['Nothing hems Adham in.', 'Adham\'s record still marks each hard season as bearing on the town.'],
+      ['Adham holds the ford.', 'Adham\'s record still marks each hard season as bearing on the town.'],
       { settlementName: 'Adham', tierNoun: tierNounFor('thorp') },
     );
     expect(possessive.sentences[1]).toBe('Its record still marks each hard season as bearing on the thorpe.');

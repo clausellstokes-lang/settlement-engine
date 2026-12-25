@@ -38,6 +38,8 @@ const KIND_ROWS = Object.freeze({
   craftGuild: 'Craft guilds (5-15)',
   // WORDS-2 E6 (the tenth chair's leave, RULING G9 (3)): the steward's own house, appended for L12
   lordsSteward: "Lord's steward",
+  // R2 PERSONS, class 6: the brewer a maltster's line names
+  brewery: 'Brewery',
 });
 const planted = (/** @type {string[]} */ names) => ({ tier: 'village', institutions: names.map((name) => ({ name })) });
 

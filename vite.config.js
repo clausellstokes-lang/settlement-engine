@@ -496,6 +496,12 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // derivation it rode `engine-shared-lazy`, which then waited for this chunk while this chunk waits for it, and the built site did not start.
   // @guarded-by tests/build/bootSmoke.test.js (stage 1).
   '/src/domain/people/linesThatFit.js',
+  // ROUND 2 of 2026-12-25, persons: the same ring by three more leaves that the forge and the lazy pages read. The first two read factsOf.js, pinned here;
+  // the third reads data/npcData.js, which by the derivation rode `data-shared-lazy` and waited for `engine-shared-lazy`, which waits for it.
+  // @guarded-by tests/build/bootSmoke.test.js (stage 1).
+  '/src/domain/display/standsToday.js',
+  '/src/domain/display/moodOfPlace.js',
+  '/src/domain/people/tieToldAlone.js',
   '/src/domain/voices/roots.js', // where a person comes from and whom they are married to: read by the lines of the people, by the lazy cards and the rumours
   '/src/domain/voices/bonds.js',
   '/src/domain/dossier/powerStrata.js',

@@ -12,6 +12,7 @@ import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
 import { faceRows } from '../../src/data/institutionalCatalog.js';
 import { SEAT_MINT_TITLES, OTHER_MINT_ROWS, headOf } from '../../src/generators/people/mintTitles.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { DISSENTERS_SPEAKER } from '../../src/domain/crisis/speakerOfTheSplit.js';
 import { titleForHolder } from '../../src/data/holderTitleForms.js';
 
 const bornTitles = () => {
@@ -19,6 +20,7 @@ const bornTitles = () => {
   for (const r of faceRows()) if (r.face && r.face !== 'seat') out.add(r.face);
   for (const t of Object.values(SEAT_MINT_TITLES)) out.add(t);
   for (const r of Object.values(OTHER_MINT_ROWS)) out.add(r.title);
+  out.add(DISSENTERS_SPEAKER); // R2 PERSONS, class 3: whom a split brings where no bloc stands (generators/people/crisisPeople.js)
   return out;
 };
 
@@ -28,7 +30,7 @@ describe('the honorific registry', () => {
     const named = new Set(Object.keys(FACE_HONORIFICS));
     expect([...born].filter((t) => !named.has(t))).toEqual([]);
     expect([...named].filter((t) => !born.has(t))).toEqual([]);
-    expect(named.size).toBe(213); // R123: 212 and "the new preacher", who speaks for a faith a conversion raised
+    expect(named.size).toBe(214); // R2 PERSONS: 213 and "the dissenters' speaker"; R123: 212 and "the new preacher", who speaks for a faith a conversion raised
   });
 
   it('every pool holds one to five forms, each capitalised, gendered forms carrying both', () => {
@@ -40,7 +42,7 @@ describe('the honorific registry', () => {
         forms += 1;
       }
     }
-    expect(forms).toBe(367); // R123: 366 and "Preacher"; before it, CULTURE-TRUE 127 (the chair's 127-2): 373 less seven one-faith forms (the priest's Pastor, Vicar, Reverend; the elder priest's, the abbot's and the bishop's second forms; the peat-reeve's "Reeve")
+    expect(forms).toBe(368); // R2 PERSONS: 367 and the dissenters' "Speaker"; R123: 366 and "Preacher"; before it, CULTURE-TRUE 127 (the chair's 127-2): 373 less seven one-faith forms (the priest's Pastor, Vicar, Reverend; the elder priest's, the abbot's and the bishop's second forms; the peat-reeve's "Reeve")
   });
 
   // CULTURE-TRUE 127 (re-pointed by meaning): the priest's pool is one gendered form now, so the pick's reach is read on a

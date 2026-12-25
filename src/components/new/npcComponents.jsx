@@ -24,7 +24,7 @@ import { cardStandingLine } from '../../domain/display/cardStandingRead.js';
 import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereaboutsDisplay.js';
 import { cardTieLines, tieKindShown } from '../../domain/relationships/cardTies.js';
 import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../../domain/people/cardPowers.js';
-import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
+import { cardInstitutionDoorOf, cardRoleWordWithheldOf, saidBeside } from '../../domain/people/cardDoor.js'; // AR-17: the role word
 import { keeperFormOf, seatKeeperOf, seatedKeeperForm } from '../../domain/people/seatKeeper.js'; import { BORN_OPENS_LINE, bornToTheTitle, peopleShownOf, personShownOf, rulerNameShown, rulerTitleOn, seatTitleOnCard } from '../../domain/seat/rulerTitleShown.js'; import { seatPowerOf } from '../../domain/seat/governmentRecord.js'; import { governmentNamesOf } from '../../domain/dossier/governmentNames.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../domain/people/allegiance.js';
@@ -307,10 +307,13 @@ export function NPCInlineCard({
   // `role`/`title` (the title itself, M-1b) is not printed beside it; a DM's person keeps both.
   // MERGE-CAR: the place's coast picks the pool (A-11) — read from the settlement the card is SHOWN in (the tab's), the
   // store's when absent; the edit layer above keeps the live store record (its roster order resolves the edit's index).
-  const honorific = titled ? '' : shownHonorificOf(npc, settlement, placeSettlement || settlement) || cardRoleWordWithheldOf(npc, placeSettlement || settlement); // COHERENCE-POWERS-3 (F7): an empty seat's keeper; AR-17: a gendered honorific withheld (no sex in hand) leaves the card's own role word, as production's players' card printed it
-  const nativeRole = born || (cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role)
+  const ownHonorific = titled ? '' : shownHonorificOf(npc, settlement, placeSettlement || settlement) || cardRoleWordWithheldOf(npc, placeSettlement || settlement); // COHERENCE-POWERS-3 (F7): an empty seat's keeper; AR-17: a gendered honorific withheld (no sex in hand) leaves the card's own role word, as production's players' card printed it
+  const ownRole = born || (cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role)
     ? humanizeNpcFacet(npc.role)
     : (officeAsHeld(personShownOf(place, npc)) || '')); // 127-33: printed through the door
+  // R2 PERSONS, class 7: the title beside the name already says it, and it is said once
+  const besideName = cardDoor ? '' : titled || titleShownIn(npc.title, place, npc.gender);
+  const nativeRole = saidBeside(ownRole, besideName) || saidBeside(ownRole, npc.title) ? '' : ownRole, honorific = saidBeside(ownHonorific, besideName) ? '' : ownHonorific;
   const showRoleArchetype = roleArchetype
     && String(roleFacet) !== String(npc.role || '');
   const hasSubline = Boolean(nativeRole || showRoleArchetype || cardLineTail || honorific);

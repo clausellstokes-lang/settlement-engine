@@ -84,7 +84,7 @@ const TEMPERAMENTS = /** @type {Array<[string, string, string, string, string]>}
 /** KEEP P7: [town, card, temperament, flaw] a pair that is no contrary stands as drawn */
 const KEEP_PAIRS = /** @type {Array<[string, string, string, string]>} */ ([
   ['r2r-town-25', 'Janakarāja son of Kshemadeva', 'scholarly', 'suspicious'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one card of this pair (npc_barracks); was Lakshmana Chaudhary
-  ['r2r-town-51', 'Nandag Bheag', 'good-humoured', 'wrathful'], // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same card, was Maymuna al-Sulamiyya; RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_veiled_c6491bd2b633dd93, as drawn; was Shahd al-Kindi
+  ['r2r-town-51', 'Éigneachán mac Comán', 'perceptive', 'paranoid'], // RE-AIMED 2026-12-25 (SLIPS PEOPLE): births ask the one table of contraries, on which good-humoured and wrathful stand; another pair of the same town, drawn so, that is on it nowhere
 ]);
 
 /** @type {Record<string, any>} */
