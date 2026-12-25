@@ -73,10 +73,10 @@ describe('food', () => {
   const herdsAndFish = { foodSources: ['livestock', 'fish'], foodwaysLine: "People here live on the herds' milk and mutton and fish from the local waters." };
   test('the source that yields most comes first, on the desk and in the foodways line', () => {
     const near = ['grazing_land', 'river_fish'];
-    expect(foodSourcesByYield(townOf({ near, food: herdsAndFish }))).toEqual(['fish', 'livestock']);
-    expect(foodwaysLineOf(townOf({ near, food: herdsAndFish }))).toBe("People here live on fish from the local waters and the herds' milk and mutton.");
+    expect(foodSourcesByYield(townOf({ near, houses: ['Tannery'], food: herdsAndFish }))).toEqual(['fish', 'livestock']);
+    expect(foodwaysLineOf(townOf({ near, houses: ['Tannery'], food: herdsAndFish }))).toBe("People here live on fish from the local waters and the herds' milk and mutton.");
     expect(foodSourcesByYield(townOf({ near, houses: ['Shepherds'], food: herdsAndFish }))).toEqual(['livestock', 'fish']);
-    expect(foodSourcesByYield(townOf({ near, food: { ...herdsAndFish, failedSource: 'livestock' } }))[0]).toBe('livestock');
+    expect(foodSourcesByYield(townOf({ near, houses: ['Tannery'], food: { ...herdsAndFish, failedSource: 'livestock' } }))[0]).toBe('livestock');
     expect(foodSourcesByYield(townOf({ near, houses: ['Farmland'], food: herdsAndFish }))[0]).toBe('grain');
   });
   test('fish that is only bought in is no source', () => {

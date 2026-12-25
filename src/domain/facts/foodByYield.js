@@ -23,8 +23,8 @@ import { nativeSemanticName } from '../content/customContentSemanticAuthority.js
 const FISH_WATER = /fishing_grounds|river_fish/;
 const HERD_HOUSE = /pastoral|grazing|livestock|shepherd/;
 const FIELD_HOUSE = /farmland|grain field/;
-/** What each source adds to the harvest where it is worked (`foodLand.js`); fields of the place's own above them all. */
-const YIELD = Object.freeze(/** @type {Record<string, number>} */ ({ grain: 1, livestock: 0.1, fish: 0.09, mill: 0.08, game: 0 }));
+/** The sources by what each adds to the harvest where it is worked (`foodLand.js`), the greatest first; fields of the place's own above them all. */
+const BY_YIELD = Object.freeze(['grain', 'livestock', 'fish', 'mill', 'game']);
 
 /** A source that gives bread: the grain, or the mill that grinds it. @param {string} source @returns {boolean} */
 export const givesBread = (source) => BREAD.includes(source);
@@ -57,8 +57,9 @@ export function foodSourcesByYield(record, read = {}) {
   const failed = food?.foodRecord?.failedSource;
   const own = listed.map(String).filter((source) => source !== 'fish' || !fishOnlyBought(s));
   if (!liveInstitutions(/** @type {never} */ (s)).length) return own;
-  const yieldOf = (/** @type {string} */ source) => (source === failed ? 2 : source === 'livestock' && !keeps(s, HERD_HOUSE) ? 0 : YIELD[source] ?? 0);
-  const sorted = own.map((source, at) => ({ source, at })).sort((a, b) => yieldOf(b.source) - yieldOf(a.source) || a.at - b.at).map(({ source }) => source);
+  const last = BY_YIELD.length - 1;
+  const rankOf = (/** @type {string} */ source) => (source === failed ? -1 : source === 'livestock' && !keeps(s, HERD_HOUSE) || !BY_YIELD.includes(source) ? last : BY_YIELD.indexOf(source));
+  const sorted = own.map((source, at) => ({ source, at })).sort((a, b) => rankOf(a.source) - rankOf(b.source) || a.at - b.at).map(({ source }) => source);
   const fields = own.length > 0 && !failed && food?.hasSiege !== true && !own.some(givesBread)
     && (read.ownGrainSold === true || keeps(s, FIELD_HOUSE));
   return fields ? ['grain', ...sorted] : sorted;
