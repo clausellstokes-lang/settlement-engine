@@ -1,6 +1,6 @@
 # BROWSER CASES: twenty red cases of the joined copy
 
-Lane `lane/browser-cases-2026-12-25`, cut from lane/join-7-2026-12-25 at 96e5bc3c21, with e27ef4f70e of it merged in. No pull request, by the order.
+Lane `lane/browser-cases-2026-12-25`, cut from lane/join-7-2026-12-25 at 96e5bc3c21, with that lane at d969a7d97a merged in. No pull request, by the order.
 The full run the order speaks of stood on bc09b96a62; a few of its reds were cured in the join after that.
 
 ## One line for each of the twenty
@@ -33,13 +33,18 @@ Part 2 of 8 of that run was cut off at its limit of 45 minutes, with three reds 
 
 In the whole run of the files touched here, three more:
 - compendium-wide, the row "Jump to" under a search: PAGE, red over 96e5bc3c21 too. Crises and safety prints "bread" among what a famine makes dearer, and
-  "Search this section" did not find it: a crisis's prices are printed by its row and stand in no entry. They are handed to the search now, as an operation's
-  lines are (compendium/CatalogTabs.jsx).
+  "Search this section" did not find it. The join cured it at the same hour, for resources and powers as well (dbfc17851b); that cure stands, not this lane's.
 - signin-one-container, "Sign in" pressed on the Library (three cases): test, a race, red over 96e5bc3c21 too. The first case to open the Library waits for its code.
-- top-picture, two pulls at a desk: test, a race. The picture is 0.99 clear some 7 px before the sheet has gone its whole way; the case waits for that end too.
+- top-picture, two pulls at a desk: test, two races. The picture is 0.99 clear some 7 px before the sheet has gone its whole way (cured in the join as well);
+  and on a full machine the test's own turns of the wheel lay further apart than the 160 ms the page takes for a hand that has stopped. The case measures
+  that gap and pulls again only where there was one.
 
 e2e/support/paperEnd.js counted the room of the bar at the window's foot (640 to 1023 px) as page, so it never knew a short page there as held to the
 window; it leaves that room out now.
+
+## What the lane changes beside tests
+
+src/components/compendium/CompendiumRoll.jsx (an entry is gone to at once) and src/styles/librarySheet.css (72 px for two presses on a phone). Nothing else of src.
 
 ## How to run it again
 
@@ -51,6 +56,12 @@ window; it leaves that room out now.
 On a tall window a short page of a settlement has much empty paper: "Change crises" at 2560 by 1440 runs 700 px on under its last name. That is the equal
 room over and under the sheet, which came after "the paper ends with its text"; the case follows the newer order.
 
-## What is next
+## The proof, on 2d725385 (the join at d969a7d97a under this lane)
 
-The proof: the twenty and every file touched, twice in a row; the other files of e2e/ changed since e604dbd5d4; the named unit tests; the build.
+- The push hook: types, strict types, lint, green. npm run build green, scripts/boot-smoke.mjs --dist dist green.
+- The 17 files of the twenty and of what was touched: 226 cases. Once whole green; the second time 225, red the Gallery pull of top-picture, cured since (above) and to be run again.
+- The other files of e2e/ changed since e604dbd5d4: running.
+- Unit tests that read what was changed, 47 files, run whole on 2554d834 (one merge of the join earlier): all green but three walkers (doorSites,
+  houseDescReader, observedShapeReaders). Those three were run again on 2d725385 and over the join's own head d969a7d97a: eight cases red, the same eight names. The four files of chronicleEveryDoor and chronicleReads, which read by the changed helper, are green.
+- Part 2 of 8 of the browser run was cut off on GitHub at its limit of 45 minutes, second tries of three reds among them; how long it takes with
+  none red was not measured there.
