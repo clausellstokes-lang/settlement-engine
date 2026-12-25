@@ -138,7 +138,7 @@ In `src/data/placeLines.js` (services, an income, stored arrivals):
 68. Run the pickpockets, burglars, and robbers here.
 69. Access to libraries and other places of study.
 70. Rare medicines and treatments, found by asking round.
-71. Burial in one of the grounds here.
+71. Last rites, and a place in one of the grounds here.
 72. Runs the offices and officers of the (size).
 73. The congregations settle feast days and shared observances between them.
 74. Duties on goods sold in each market square, one of the largest sources of public money.
@@ -165,7 +165,9 @@ In `src/generators/economy/economicState.js`:
 92. Tolls taken on the road over the pass.
 
 ## For the owner to strike
-- A ground the maker forced on a place whose road does not allow it (a crossroads where no roads cross) does not count either, until the road is there. The page that lists what does not go together still says so.
+- A ground the maker forced on a place whose road does not allow it (a crossroads where no roads cross) does not count either, until the road is there.
+  On "Change resources" such a ground can still be put in, in red, and stays chosen there; the Resources page does not show it. The record cannot tell a ground put in by hand from one
+  that an old road left, since both stand in `resourceEdits.added`; telling them apart needs a mark of its own, which nobody asked for. The page that lists what does not go together still says so.
 - Three atoms are new words of the closed vocabulary: `goods by water`, `several smithies`, `several mills`.
 - A toll row that opens weighs what the toll row of a crossroads weighs.
 - Camels leave the list of what is needed where the land is no desert.
@@ -176,6 +178,7 @@ In `src/generators/economy/economicState.js`:
 - `tests/domain/faultsBirth.test.js`: a landing on a river proves the river's fish, not the sea's fishing grounds.
 - `tests/domain/coherence/pageCensusFindings.test.js`, `tests/domain/coherence/slipsEconomyWords.test.js`: fishing grounds count at the sea alone, so the made towns lie there.
 - `tests/domain/resourceSites.test.js`: the planted crossroads lies where roads cross; on hills the ship timber shows the tie to the sea, since the fishing grounds have no site there.
+- `tests/ui/townResourcesPage.test.jsx`: the resource put in is one that this land can hold.
 - `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`: one line number in a citation.
 
 ## The built site
@@ -195,4 +198,6 @@ Read against a copy of the start commit with r1-wealth and join-7 merged in and 
   `proseDrawnAnchors`, `samenessCensus`, `samenessHideable`, `observedShapeReaders`, `presumedThings`, `ruinFilterRoster`, `sovereigntyLightingContract`, `tuningRegister`,
   `sourceCitationIntegrity` (arm 2), `domainAnyCastBaseline`, `contractTestAntiVacuity`, `seedLoopTotality`, `siteCoherenceRatchet`, `spBandFamilies`, `appVoice`,
   `settlementMapSurfaceAllowlist`, `pageClashCensus` (the pages print less than its register), `titleKeyDoor127`, `generationForkRegistry`, `generationForkCensus`, `mergeLadderHeldKeys`,
-  `powerKindNameReads`, `pdfCureIncomeMixServed`, `editWorldFactResources`, `worldFactRederive`, `faultsNeed`, `bar4HousesPresumptions` (d), `finalRecordCensus`, `institutionsInverted`.
+  `powerKindNameReads`, `pdfCureIncomeMixServed`, `editWorldFactResources`, `worldFactRederive`, `faultsNeed`, `bar4HousesPresumptions` (d), `finalRecordCensus`,
+  `institutionsInverted`, `searchResultsAsPage` (one tie on a shared page), `styleShorthandLonghand`.
+Two tests with a time limit of their own (`powerCards`, `ordering`) can pass it on a crowded machine; run alone they are green.

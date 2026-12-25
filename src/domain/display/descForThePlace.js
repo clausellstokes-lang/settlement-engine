@@ -82,7 +82,7 @@ export function descForThePlace(spoken, { facts, noun, house }) {
   const line = spokenAt(noun).get(spoken), known = line === undefined ? undefined : knownLines().get(line);
   if (!known || !known.asks.length) return spoken;
   const now = /** @type {FactsLike} */ (facts());
-  if (!now.terrain && !now.route) return spoken; // a record that does not say where the place lies
+  if (!now.tier || (!now.terrain && !now.route)) return spoken; // a record that does not say its size, or where the place lies
   const fits = (/** @type {ReadonlyArray<object>} */ asked) => asked.every((asks) => admits(asks, now));
   if (fits(known.asks)) return spoken;
   const [next] = known.pool.filter((l) => { const other = knownLines().get(l); return l !== line && !!other && fits([...other.asks, ...other.late]); }).sort((a, b) => hashKey(`${house}::${b}`) - hashKey(`${house}::${a}`));
