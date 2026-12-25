@@ -19,7 +19,7 @@ No sentence a person reads is changed here.
    set right or named below. The others were red before the pass: they stand in OLDER_REDS.txt beside this file.
 6. Records that moved by words alone, compared before and after: tests/domain/seat/seatTransfer.test.js (35 digests; over all 143
    results the only leaves that differ are five sentences), tests/components/createAdvancedCensus.expected.json,
-   tests/ui/compendiumEntryCensus.test.jsx (seven new names, the addresses as they were).
+   tests/ui/compendiumEntryCensus.test.jsx (seven entries under a new name and address, point 9 below).
 7. tests/lint/undeclaredLines.register.json (read by tests/domain/facts/declarationRegisters.test.js) is taken again: twelve pools hold
    fewer undeclared lines, none holds more.
 8. tests/helpers/housesReworded.js: the reviewed table of 2026-11-16 (G.exclusions.HOUSES.json) is a record and keeps its words; the test
@@ -64,7 +64,10 @@ Not a sentence, but of the pass:
    pageCensusFindings.js "dense populations"; readerBattery.js "requires ... access" for the four reasons of
    src/data/spatialData.js that say "needs the sea" and the like.
 
-9. OLDER THAN THE PASS, seen on the way: two of the brewery's lines say "for sale across the region" or "for regional sale" and have no twin for a
+9. Seven Compendium entries under "When priorities combine" stand at a new address, since an address is made of the name
+   (src/domain/compendium/searchIndex.js): turn-crusader-synthesis is turn-faith-and-arms now, and so on (the seven pairs stand in
+   tests/ui/compendiumEntryCensus.test.jsx). A link kept to an old address lands no more. For the chair: is that wanted?
+10. OLDER THAN THE PASS, seen on the way: two of the brewery's lines say "for sale across the region" or "for regional sale" and have no twin for a
    siege, so a besieged city can be told that its ale is sold across the region (src/data/institutionDescVariants.js, about line 1015).
 
 Checked over the whole pass, and sound: every declared condition (needs, excludes, crisis, marks) of the 170 changed files of src/data,

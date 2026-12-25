@@ -206,12 +206,12 @@
   },
   {
    "id": "turn-crime-fills-the-vacuum",
-   "term": "Crime in charge",
+   "term": "Crime fills the vacuum",
    "section": "powers"
   },
   {
    "id": "turn-crusader-synthesis",
-   "term": "Faith and arms",
+   "term": "Crusader synthesis",
    "section": "powers"
   },
   {
@@ -226,12 +226,12 @@
   },
   {
    "id": "turn-magic-fills-the-void",
-   "term": "Mages in place of priests",
+   "term": "Magic fills the void",
    "section": "powers"
   },
   {
    "id": "turn-magic-militarized",
-   "term": "Mages under orders",
+   "term": "Magic militarized",
    "section": "powers"
   },
   {
@@ -241,7 +241,7 @@
   },
   {
    "id": "turn-merchant-criminal-blur",
-   "term": "Merchant crime",
+   "term": "Merchant-criminal blur",
    "section": "powers"
   },
   {
@@ -251,7 +251,7 @@
   },
   {
    "id": "turn-secular-brutalism",
-   "term": "Rule by force",
+   "term": "Secular brutalism",
    "section": "powers"
   },
   {
@@ -261,7 +261,7 @@
   },
   {
    "id": "turn-theocratic-economy",
-   "term": "Temple economy",
+   "term": "Theocratic economy",
    "section": "powers"
   },
   {
