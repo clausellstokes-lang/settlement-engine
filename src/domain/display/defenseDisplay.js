@@ -1011,7 +1011,7 @@ function guardLineAsPrinted(text, settlement, audience, shipped = false) {
 export function deriveSafetyLine(settlement, options = {}) {
   const value = /** @type {{ safetyDesc?: unknown } | undefined} */ (settlement?.economicState?.safetyProfile)?.safetyDesc;
   if (typeof value !== 'string' || !value) return null;
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : organizedShown(safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience))); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.safetyDesc', options.audience) ? safetyLineKeptAsWritten(value, settlement, options.audience) : saidOfMany(organizedShown(safetyClausesAsShown(verySafeLineShown(safetyLineAsPrinted(/** @type {string} */ (footholdAsShown(value, settlement, options.audience)), settlement), settlement, options), settlement, options.audience)), settlement)); // S-D-Y1: the Very Safe sentence, read on the record by the audience stated
 }
 /**
  * (f) LAW 8's 8e.crime (C8633): AN OPERATION THE DEFENSE BLOCK LISTS READS ITS HOUSE'S MARK. The block lists the safety

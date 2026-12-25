@@ -11,6 +11,7 @@ import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { churchLineShown, houseNameFormsOf, houseNameShownIn } from '../../../src/domain/display/churchLinesElsewhere.js';
 import { churchNameHeld, inWorshipWords, worshipHouseWords } from '../../../src/domain/display/churchWordCultures.js';
 import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
+import { deriveSafetyLine } from '../../../src/domain/display/defenseDisplay.js';
 import { eachSaidOfMany, saidOfMany } from '../../../src/domain/display/oneHouseOrMany.js';
 import { cultureScopeLine } from '../../../src/domain/summary/settlementQuickGuide.js';
 import { variantByVid } from '../../helpers/drawnProse.js';
@@ -122,8 +123,13 @@ describe('a house beside its services, one house or many', () => {
       [hall('FIXTURE: charter hall', 6), /^The adventurers' guilds at Testholm take up only what is posted there\. If nobody posts a trouble, the guilds never hear of it\.$/],
       [hall('FIXTURE: charter hall', 5), /^Contracts go up at the adventurers' guilds at Testholm and come down again as they are taken\.$/],
       [hall('FIXTURE: charter hall', 1), /^Adventurers at Testholm take their contracts at the adventurers' guilds, and the town posts its worst problems there\.$/],
+      ['Law is thin. The charter hall deals with threats from outside and leaves this alone.', /^Law is thin\. The adventurers' guilds deal with threats from outside and leave this alone\.$/],
+      ['The adventurers\' charter hall handles threats the watch cannot.', /^The adventurers' guilds handle threats the watch cannot\.$/],
     ]);
     for (const [stored, said] of lines) { expect(saidOfMany(stored, many)).toMatch(said); expect(saidOfMany(stored, one)).toBe(stored); }
+    // the public-order paragraph has its own door to the page
+    const order = (/** @type {any} */ p) => deriveSafetyLine({ ...p, economicState: { safetyProfile: { safetyLabel: 'Safe', safetyDesc: 'Visitors can walk anywhere. The adventurers\' charter hall handles threats the watch cannot.' } } }, { audience: 'owner' });
+    expect(order(many)).toMatch(/adventurers.? guilds handle threats/); expect(order(one)).toMatch(/charter hall handles threats/);
     const desk = Object.freeze({ a: Object.freeze({ text: lines[0][0] }), n: 3 });
     expect(eachSaidOfMany(desk, many)).toEqual({ a: { text: saidOfMany(lines[0][0], many) }, n: 3 }); expect(eachSaidOfMany(desk, one)).toBe(desk);
   });

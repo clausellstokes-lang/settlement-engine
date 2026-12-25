@@ -1,6 +1,6 @@
 # SLIPS PLACE: STATE
 
-Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e43b (the lists on top: ccb8a3b1) and joined with it again at d62a5540. The list is place.md beside this file.
+Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e43b (the lists on top: ccb8a3b1) and joined with it again at 3d721b8a. The list is place.md beside this file.
 Numbers 16, 29, 31, 40 and 43 are lines of "What they say" and belong to another builder.
 
 ## What stands
@@ -180,6 +180,8 @@ Defence, a city's several guilds and a metropolis's hospitals (`src/domain/displ
 85. Adventurers at {settlement} take their contracts at the adventurers' guilds, ...
 86. The hospitals can isolate the sick and keep an outbreak from spreading.
 87. The outbreak has come. The sick can be isolated in the hospitals.
+115. ... The adventurers' guilds deal with threats from outside and leave this alone.
+116. ... The adventurers' guilds handle threats the watch cannot.
 
 Names: "Headman" and "Militia" where the place is no village, and the honorific "Wine Seller" in a Latin and a Greek wine house
 
@@ -225,7 +227,7 @@ Set to the new truth, the reason in one line in each file: the ones that named "
 composed from the record as every surface prints it. No test was deleted, skipped or weakened.
 
 ## Red, and why
-Compared by name with the joined copy at d62a5540: the named tests of every touched file hold no red that is not red there too. Six walkers that are red there carry rows of this lane as well.
+Compared by name with the joined copy at d62a5540, and once more at 3d721b8a: the named tests of every touched file hold no red that is not red there too. Six walkers that are red there carry rows of this lane as well.
 Their lists are closed by the chair, so they are named here and not edited:
 - `presumedThings.walker` (widened register): reworded lines leave their old rows and want new ones, in `src/data/dossierStateProse/{general,warFaith,defense}.generated.js`,
   `churchLinesElsewhere.js`, `foodStoresWords.js`; new rows for `src/data/placeLines.js` (the watch's livery, the two taverns, the suburbs), `oneHouseOrMany.js` (the
@@ -235,6 +237,8 @@ Their lists are closed by the chair, so they are named here and not edited:
 - `tuningRegister.walker`: four ages in years in `historyBesideItself.js` (the first families, a tale of one lifetime, beyond memory, two generations). They choose words and move no draw.
 - `proseComposed.walker`: eight reworded lines of the corpus under-claim as their neighbours do.
 - `noLegacyFactionReaders.walker`: cured for this lane by a row with its reason (a tension's sides in `historyShown.js` and `tensionOfToday.js`).
+On a built site `tests/build/generationWorkerLazy.test.js` is red: the generation worker stands far over its ceiling on the joined copy (3,724,997 bytes against 2,579,708), and
+this lane adds 6,995 bytes to it.
 The four rows of the sameness lists (`samenessHideable.{existingReds,houseReadings}.json`) are the same rows with the hash of the reworded line; none was added.
 Two rows of the label census (`institutionLabelSeam.census.test.js`) are new, both lookups and a matcher, for the chair to sign.
 

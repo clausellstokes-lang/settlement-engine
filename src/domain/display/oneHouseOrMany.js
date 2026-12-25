@@ -6,7 +6,7 @@
  *
  * Pure: no randomness, no clock, no write.
  *
- * @enforced-by tests/domain/display/oneHouseOrMany.test.js
+ * @enforced-by tests/domain/display/placeLines.test.js
  */
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { isMakersWords } from './makersWords.js';
@@ -17,6 +17,7 @@ const MANY = Object.freeze({
   "Multiple adventurers' guilds": /** @type {Rows} */ ([
     [/\bThe (?:adventurers['’] )?charter hall (handles|sends)\b/g, 'The adventurers\' guilds $1'],
     [/\bthe charter hall sends\b/g, 'the adventurers\' guilds send'],
+    [/\bThe charter hall deals with threats from outside and leaves this alone\b/g, 'The adventurers\' guilds deal with threats from outside and leave this alone'],
     [/\bThe charter hall can\b/g, 'The adventurers\' guilds can'],
     [/\bThe charter hall at (.+?) keeps a book\b/g, 'The adventurers\' guilds at $1 keep a book'],
     [/\bThe charter hall at (.+?) takes up only what is posted there\. If nobody posts a trouble, the hall never hears of it\./g, 'The adventurers\' guilds at $1 take up only what is posted there. If nobody posts a trouble, the guilds never hear of it.'],
