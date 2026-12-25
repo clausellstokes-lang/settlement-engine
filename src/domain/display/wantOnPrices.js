@@ -9,6 +9,7 @@
  */
 import { ventureHouseOf } from '../facts/houseInputAtHand.js';
 import { pricesOf } from '../facts/prices.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionSentenceNoun } from './institutionSentenceNoun.js';
 import { goodIsDear } from './priceLines.js';
 import { isPriceStep, priceRankOf } from './priceWords.js';
@@ -23,10 +24,10 @@ const GOOD_TIMES = /^Make the most of the good times at (.+), and put something 
  * because there is more of it than needed, and nothing it sells costs more. @param {string} named @param {unknown} record @returns {boolean}
  */
 function tradeIsSlowAt(named, record) {
-  const s = /** @type {{ availableServices?: unknown, institutions?: unknown }} */ (record);
+  const s = /** @type {{ availableServices?: unknown }} */ (record);
   const said = ` ${named.toLowerCase().replaceAll('\u2019', "'").replace(/[^a-z']+/g, ' ')} `;
   const bare = (/** @type {unknown} */ name) => String(institutionSentenceNoun(name, /** @type {never} */ (record))).toLowerCase().replaceAll('\u2019', "'").replace(/[^a-z']+/g, ' ').trim();
-  const houses = (Array.isArray(s.institutions) ? s.institutions : []).map((i) => String(i?.name ?? '')).filter((name) => { const noun = bare(name); return noun && (said.includes(` ${noun} `) || said.includes(` ${noun}'s `)); });
+  const houses = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record)).map((i) => String(i?.name ?? '')).filter((name) => { const noun = bare(name); return noun && (said.includes(` ${noun} `) || said.includes(` ${noun}'s `)); });
   if (houses.length === 0) return false;
   const longest = houses.reduce((a, b) => (bare(b).length > bare(a).length ? b : a));
   const rows = (s.availableServices && typeof s.availableServices === 'object' ? Object.values(s.availableServices) : []).flat()
