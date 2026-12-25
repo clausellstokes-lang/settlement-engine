@@ -1312,7 +1312,7 @@ export function defenseWallRationaleProse(settlement, options = {}) {
 
   return Object.freeze({
     rationale: poolKey
-      ? legibilityRung('', composeStateProse(CORPUS, 'DS-DEF-11', {
+      ? legibilityRung('', composeStateProse(corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-11', settlement), 'DS-DEF-11', {
         ...options,
         slots,
         spineKey: poolKey,
@@ -1750,7 +1750,7 @@ export function defenseStateProse(settlement, options = {}) {
 
   /** @param {string|null} poolKey */
   const line = (poolKey) => (poolKey
-    ? composeStateProse(CORPUS, 'DS-DEF-3', {
+    ? composeStateProse(corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-3', settlement), 'DS-DEF-3', {
       ...options,
       slots,
       spineKey: poolKey,
@@ -1969,7 +1969,7 @@ export function defenseSupportingProse(settlement, options = {}) {
 
   /** @param {string|null} poolKey */
   const rung = (poolKey) => (poolKey
-    ? legibilityRung('', composeStateProse(CORPUS, 'DS-DEF-6', {
+    ? legibilityRung('', composeStateProse(corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-6', settlement), 'DS-DEF-6', {
       ...options,
       slots,
       spineKey: poolKey,

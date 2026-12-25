@@ -11303,7 +11303,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "no crisis: occupied"
           ],
-          "text": "{settlement} can pay to keep its {defwork} in repair but not much more, so the defences stand and too few people man them.",
+          "text": "{settlement} keeps its {defwork} standing as far as the money goes, and too few people man the defences.",
           "slots": [
             "settlement",
             "defwork"
@@ -11318,7 +11318,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "no crisis: occupied"
           ],
-          "text": "Fewer people turn out each season to man {settlement}'s defences. The town is slow to notice, though it keeps its {defwork} in repair.",
+          "text": "Fewer people turn out each season to man {settlement}'s defences. The town is slow to notice, and keeps its {defwork} standing as far as the money goes.",
           "slots": [
             "settlement",
             "defwork"
@@ -11355,7 +11355,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "no crisis: occupied"
           ],
-          "text": "{settlement} keeps its {defwork} in repair and pays nobody to stand guard there.",
+          "text": "{settlement} keeps its {defwork} standing as far as the money goes, and pays nobody to stand guard there.",
           "slots": [
             "settlement",
             "defwork"
@@ -11369,7 +11369,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "no crisis: occupied"
           ],
-          "text": "Manning the defences is nobody's work at {settlement}, though the town still mends its {defwork}.",
+          "text": "Manning the defences is nobody's work at {settlement}, and the town keeps its {defwork} standing only as far as the money goes.",
           "slots": [
             "settlement",
             "defwork"
@@ -11384,7 +11384,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "no crisis: occupied"
           ],
-          "text": "Only {settlement}'s own people would stand on the defences, but the town does keep its {defwork} in repair.",
+          "text": "Only {settlement}'s own people would stand on the defences, and the town keeps its {defwork} standing as far as the money goes.",
           "slots": [
             "settlement",
             "defwork"
@@ -11398,7 +11398,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: under_siege",
             "no crisis: occupied"
           ],
-          "text": "Fewer are kept on {settlement}'s defences each season. The town is slow to notice, though it keeps its {defwork} in repair.",
+          "text": "Fewer are kept on {settlement}'s defences each season, and the town keeps its {defwork} standing as far as the money goes.",
           "slots": [
             "settlement",
             "defwork"

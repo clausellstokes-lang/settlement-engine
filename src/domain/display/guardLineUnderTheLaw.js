@@ -318,13 +318,13 @@ export function guardLineUnderTheForce(text, record) {
       if (g) { out = /** @type {(g: string[]) => string} */ (to)(g) + out.slice(g[0].length); break; }
     }
   }
-  return out;
+  return armsShortHere(record) ? withoutTheirArms(out) : out; // R1 CRISIS (the chair's round 2, class 1)
 }
 
 /** (d) 6d-paid: the funded reason (`structuralValidator.js :: FUNDED_EMBATTLED`) and its twins where nobody of the force is paid. */
 export const FUNDED_EMBATTLED_SHOWN = lineText({ text: 'Embattled region. Fortification and forces are present and paid, but the pressure on them never lets up.', needs: ['force: paid'] });
 export const FUNDED_EMBATTLED_VOLUNTEERS = lineText({ text: 'Embattled region. Fortification is kept and volunteers turn out, but the pressure on them never lets up.', needs: ['force: volunteers'] });
-export const FUNDED_EMBATTLED_NO_FORCE = lineText({ text: 'Embattled region. Fortification is kept in repair, but the pressure on it never lets up.', excludes: ['force: kept'] });
+export const FUNDED_EMBATTLED_NO_FORCE = lineText({ text: 'Embattled region. Fortification stands, but the pressure on it never lets up.', excludes: ['force: kept'] });
 
 /**
  * A defence vulnerability's reason as printed: "forces are present and paid" only where a paid force stands.
@@ -402,7 +402,7 @@ export const HIRED_IDLE = 'There is no standing guard, and the occupiers allow t
 import { hireStoppedBy } from './hiredAtWork.js'; import { crisisLineHere } from './crisisLinesHere.js';
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
-import { comesByWater, courtSaidByItsName, musterThins } from './defenceTruths.js';
+import { armsShortHere, comesByWater, courtSaidByItsName, musterThins } from './defenceTruths.js';
 import { migrationOf } from '../facts/migration.js';
 
 /** (6) The Safe line's sentences that say the militia comes when it is called, beside a muster that thins each season. */
@@ -437,4 +437,24 @@ const BY_ROAD = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
 export function gatesAndTheWater(text, record) {
   if (typeof text !== 'string' || !/\b(?:gates|walls)\b/i.test(text) || !comesByWater(record)) return text;
   return BY_ROAD.reduce((out, [was, is]) => out.replace(was, is), text);
+}
+
+// ── R1 CRISIS (the chair's round 2, class 1; 2026-12-25) ── at the END, so no cited line above moves.
+/**
+ * THE GUARD'S LINE BESIDE ITS OWN WANT OF ARMS. The safety writer calls the force well equipped by its pay and the wealth of the place, and the same
+ * force's entry on Institutions says that it is short of arms (`supplyOfHouse`), with a crisis or without one: an import of iron taken
+ * off is enough. The claim gives way and the rest of the line stands; the pay-cut twins above are read here too. Print only.
+ */
+const ARMED_CLAIMS = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/^The (.+?) (is|are) well paid, well equipped and (patrols?) properly\./, 'The $1 $2 well paid and $3 properly, but short of arms.'],
+  [/^The (.+?) (is|are) well paid and well equipped, but /, 'The $1 $2 well paid but short of arms, and '],
+  [/^The (.+?) (is|are) disciplined, paid in full and properly equipped\. Effective in a fight; vulnerable/, 'The $1 $2 disciplined and paid in full, but short of arms. Vulnerable'],
+  [/^The (.+?) (is|are) well equipped and (patrols?) properly, though the pay for keeping order is being cut\./, 'The $1 $3 properly, though arms are short and the pay for keeping order is being cut.'],
+  [/^The (.+?) (is|are) well equipped, though short of pay, and /, 'The $1 $2 short of arms and of pay, and '],
+  [/^The (.+?) (is|are) disciplined and properly equipped, though the pay for keeping order is being cut\. Effective in a fight; vulnerable/, 'The $1 $2 disciplined, though arms are short and the pay for keeping order is being cut. Vulnerable'],
+]));
+/** @param {string} text @returns {string} */
+function withoutTheirArms(text) {
+  const claim = ARMED_CLAIMS.find(([was]) => was.test(text));
+  return claim ? text.replace(claim[0], claim[1]) : text;
 }

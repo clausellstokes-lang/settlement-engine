@@ -332,7 +332,7 @@ export function buildThreatAssessment(r) {
     milLines = [[armyHere ? 'No walls, and no force that could keep an army out.' : `No walls and no garrison. An army could not be kept out${whyPassedBy(r)}.`, ['WEAK', 'CRITICAL']],
       [someoneArmed(r) ? 'No walls or garrison. There is enough here to turn away raiders, but not an army.' : unarmedLine(r), ['ADEQUATE']]];
   }
-  const mil = trueUnder(milLines, milBand);
+  const mil = saidOfTheirArms(trueUnder(milLines, milBand), r);
   result.push({
     label: 'Invasion & War',
     color: milColor,
@@ -499,7 +499,7 @@ export const moneyShortShown = (r) => nothingLaidByShown(r)
   && atomHolds('prosperity: \u2265 comfortable', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) !== true;
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
-import { courtOfLaw, judgesByNameOf, openHarbour, someoneArmed, whyPassedBy } from './defenceTruths.js';
+import { armsShortHere, courtOfLaw, judgesByNameOf, openHarbour, someoneArmed, whyPassedBy } from './defenceTruths.js';
 
 /**
  * WHETHER A RAID GETS THROUGH (5): only where the Invasion & War row says so, Weak or Critical with nobody to see it off. Where the band
@@ -534,4 +534,10 @@ function careBesideTheMark(care, r) {
   if (good && /^Nobody here treats the sick/.test(care)) return `Sickness is the weak point: ${care.charAt(0).toLowerCase()}${care.slice(1)}`;
   if (band === 'STRONG' && care === CLERGY_CARE) return `Sickness is the weak point: ${care.charAt(0).toLowerCase()}${care.slice(1)}`;
   return !good && / can isolate the sick and keep an outbreak from spreading\.$/.test(care) ? care.replace(/ and keep an outbreak from spreading\.$/, ', but a bad harvest would be harder to meet.') : care;
+}
+
+/** R1 CRISIS (the chair's round 2, class 1): what the row says of the force, where the force goes short of arms. @param {string} said @param {Parameters<typeof armsShortHere>[0]} r @returns {string} */
+function saidOfTheirArms(said, r) {
+  if (!said || !armsShortHere(r)) return said;
+  return `${said.replace('There is enough here to turn away raiders, but not an army.', 'Those who would stand here might turn away raiders, but not an army.')} The defenders are short of arms.`;
 }

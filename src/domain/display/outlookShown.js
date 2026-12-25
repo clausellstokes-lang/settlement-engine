@@ -108,7 +108,7 @@ const OUTLOOK = Object.freeze({
       const named = m[2].split(', ').map((p) => LIVES_ON[p]).filter(Boolean);
       return `The ${m[1].toLowerCase()} lives on ${named.length ? spoken(named) : 'what it has'}.`;
     }) },
-  'Set on Arms Without Defences': { name: 'Set on arms without defences', impact: 'money spent on arms alone buys little safety.',
+  'Set on Arms Without Defences': { name: 'Set on arms without defences', impact: 'without them, being set on arms buys little safety.',
     line: (t) => turned(t, /^The (\w+) is set on arms, but it has no walls, garrison, or barracks\.$/,
       (m) => `The ${m[1]} is set on arms, but it has no walls, garrison or barracks.`) },
   'Strong Faith Without Clergy': { name: 'Strong faith without clergy', impact: 'a strong faith with nowhere to gather can turn to unrest.' },
