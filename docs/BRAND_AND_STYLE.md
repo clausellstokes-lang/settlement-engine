@@ -80,16 +80,17 @@ sign-in form stands a small line that would be in capitals; since it holds the n
 
 ### The marks
 
-All marks but one are cut from one painting, the arrow at the head of every page. Because they share a source, the
-wood, the brass and the red wax are the same everywhere.
+All marks but one are cut from two paintings: the arrow at the head of every page, and the wax seal that closes a
+forging. The seal in the arrow's plaque is the same seal, painted in on 2026-12-25, so the wood, the brass and the red
+wax are the same everywhere.
 
 | File | Size | What it is | Where it stands |
 |---|---|---|---|
 | `public/brand/arrow/arrow-strip.webp` | 2133 × 182 | The arrow: feather, plaque, wood, six painted words, brass plate, head. The master. | The head of every page. |
 | `public/brand/arrow/arrow-filler.webp` | 372 × 70 | A piece of plain wood from the same painting. | Between the bindings, where a wide window needs a longer shaft. |
-| `public/brand/seal.png` | 256 × 256 | The seal: red wax with the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px). |
+| `public/brand/seal.png` | 256 × 256 | The seal: red wax with an uneven rim and the house's sign pressed into it, an arc over a triangle on a line. Clear ground. | The foot of the page (20 px), the waiting page (40 px), the Founders' Hall (44 px). |
 | `public/brand/plaque.png` | 782 × 126 | The plaque: the name in dark letters on a brass plate, with the seal as the o of Forge. | The card of a shared link. In the head it is part of the arrow. |
-| `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. | The end of a forging. |
+| `public/brand/seal-hot-wax.png` | 268 × 336 | The seal in fresh wax, with two drips. The master of every seal. | The end of a forging. |
 | `public/brand/ribbon/ribbon-body.png` | 216 × 96 | A crimson ribbon with a gold edge. | Kept for the bookmark. No page draws it today. |
 | `public/brand/ribbon/ribbon-shadow.png` | 216 × 96 | The ribbon's shadow. | With the ribbon. |
 | `public/favicon.ico` | 16 × 16 and 32 × 32 | The seal. | The browser tab. |
@@ -115,19 +116,19 @@ the printed cover, and the head of the About page, 56 px wide, over the line "St
 
 ### How the smaller marks are made
 
-`scripts/derive-brand-marks.mjs` cuts the seal, the plaque, every icon and both cards out of the arrow. Nobody redraws
-them by hand.
+`scripts/derive-brand-marks.mjs` cuts the seal and every icon out of the hot wax seal, and the plaque and both cards out
+of the arrow. Nobody redraws them by hand. The two drips fall away; the uneven rim stays at every size, down to the tab.
 
 | What | Value | Rule | File |
 |---|---|---|---|
-| Where the seal is cut | 44 px square of the strip | `SEAL_CROP = Object.freeze({ left: 365, top: 7, width: 44, height: 44 })` | `scripts/derive-brand-marks.mjs` |
+| Where the seal is cut | 264 px square of the hot wax seal, inside a circle of 131.5 px | `WAX = Object.freeze({ left: 2, top: 0, width: 264, height: 264, r: 131.5 })` | `scripts/derive-brand-marks.mjs` |
 | Where the plaque is cut | 391 px by 63 px of the strip | `PLAQUE_CROP = Object.freeze({ left: 121, top: 0, width: 391, height: 63 })` | `scripts/derive-brand-marks.mjs` |
 | Seal, drawn at | 256 px | `SEAL_PX = 256` | `scripts/derive-brand-marks.mjs` |
 | Plaque, enlarged | twice | `PLAQUE_SCALE = 2` | `scripts/derive-brand-marks.mjs` |
 | Apple icon | 180 px, the seal in the inner 0.8 | `APPLE_TOUCH_PX = 180` `APPLE_TOUCH_SAFE = 0.8` | `scripts/derive-brand-marks.mjs` |
 | Seal in the print | 192 px | `PDF_SEAL_PX = 192` | `scripts/derive-brand-marks.mjs` |
 
-To change a mark, change the arrow, run the script, commit the pictures, then run it once more with `--record`. That
+To change a mark, change its painting, run the script, commit the pictures, then run it once more with `--record`. That
 writes `tests/fixtures/brand-derivatives.mint.json`: the fingerprint of every input and output, and the machine they
 were made on. Picture libraries pack the same pixels differently on different systems, so the record is made on Linux;
 `.github/workflows/brand-mint.yml` does it for anyone who works on another system. `tests/build/brandDerivatives.test.js`

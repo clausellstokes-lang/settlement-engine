@@ -80,8 +80,8 @@ import sharp from 'sharp';
 import HouseDevice, { HOUSE_SEAL_SRC } from '../../src/components/brand/HouseDevice.jsx';
 import { BRAND_SEAL_PNG } from '../../src/pdf/assets/brandSeal.js';
 import {
-  CARD, DERIVATION_INPUTS, MINT_MODES, MINT_RECORD, PDF_SEAL_MODULE, PLAQUE_CROP, PLAQUE_PLATE,
-  SEAL, SEAL_CROP, SIGNATURE_FIELDS, STRIP, WORDMARK,
+  CARD, DERIVATION_INPUTS, HOT_WAX, MINT_MODES, MINT_RECORD, PDF_SEAL_MODULE, PLAQUE_CROP, PLAQUE_PLATE,
+  SEAL, SIGNATURE_FIELDS, STRIP, WAX, WORDMARK,
   foreignStackLine, mintComparisonMode, runningSignature,
 } from '../../scripts/derive-brand-marks.mjs';
 
@@ -97,7 +97,7 @@ const register = JSON.parse(readFileSync(join(ROOT, 'scripts', 'ai-media-provena
  * below is a guess about pixels that no longer exist, and this is the arm that
  * says so first.
  */
-const STRIP_SHA256 = '105d4217efe38eaeb9dd45c42ae4dc27ac1c1f67240f146094566986f6b76ae8';
+const STRIP_SHA256 = 'd97914cebe2d37368e71e199f34c514da07ccb3c2ae3d12ad2cf05a44763dfb1';
 
 /** Every file the derivation writes, repo-relative, in the script's own order. */
 const DERIVED = Object.freeze([
@@ -304,6 +304,12 @@ describe('the measured rects still describe the painting', () => {
     if (b > 0.62 * r) return false;
     return g < 95;
   };
+  /** Light on red wax is PINK, its blue keeping up with its green; on brass the blue falls away. */
+  const isGlint = (x, y) => {
+    const i = (y * stripPixels.info.width + x) * stripPixels.info.channels;
+    const [r, g, b] = [stripPixels.data[i], stripPixels.data[i + 1], stripPixels.data[i + 2]];
+    return r > 1.4 * g && Math.abs(g - b) <= 0.1 * r;
+  };
 
   it('CONTROL: the wax detector fires on the seal and clears the plate it sits in', () => {
     // Without this the outward scan below could agree with the circle by seeing
@@ -314,6 +320,8 @@ describe('the measured rects still describe the painting', () => {
     expect(isWax(Math.round(SEAL.cx), Math.round(SEAL.cy)), 'the seal centre is not wax').toBe(true);
     expect(isWax(300, 10), 'the plate\'s bright brass field reads as wax').toBe(false);
     expect(isWax(Math.round(SEAL.cx), 4), 'the brass above the seal reads as wax').toBe(false);
+    expect(isGlint(387, 36), 'the light on the seal\'s sign is not a glint').toBe(true);
+    expect([[300, 10], [387, 4], [410, 29], [411, 29]].filter(([x, y]) => isGlint(x, y)), 'brass reads as a glint').toEqual([]);
   });
 
   it('the wax disc still sits at the measured centre and radius', () => {
@@ -322,14 +330,16 @@ describe('the measured rects still describe the painting', () => {
     // so a min/max scan silently annexes it and the chord comes back too long.
     // Rows are limited to the disc's middle third, where the chord is long enough
     // that a one-pixel rim error cannot dominate it and the top highlight (which is
-    // too bright to read as wax) is out of frame.
+    // too bright to read as wax) is out of frame. Since 2026-12-25 the seal is the hot
+    // wax one, whose folds and sign carry small lights, so a glint counts as wax here.
     const cx = Math.round(SEAL.cx);
+    const isSeal = (x, y) => isWax(x, y) || isGlint(x, y);
     const off = [];
     for (let y = Math.round(SEAL.cy - SEAL.r / 3); y <= Math.round(SEAL.cy + SEAL.r / 3); y += 1) {
       let x0 = cx;
       let x1 = cx;
-      while (x0 > cx - 40 && isWax(x0 - 1, y)) x0 -= 1;
-      while (x1 < cx + 40 && isWax(x1 + 1, y)) x1 += 1;
+      while (x0 > cx - 40 && isSeal(x0 - 1, y)) x0 -= 1;
+      while (x1 < cx + 40 && isSeal(x1 + 1, y)) x1 += 1;
       const half = Math.sqrt(Math.max(0, SEAL.r * SEAL.r - (y - SEAL.cy) ** 2));
       if (Math.abs((x0 + x1) / 2 - SEAL.cx) > 1.5) off.push(`row ${y}: centre ${(x0 + x1) / 2}`);
       if (Math.abs((x1 - x0 + 1) / 2 - half) > 2.5) off.push(`row ${y}: half-chord ${(x1 - x0 + 1) / 2} vs ${half.toFixed(2)}`);
@@ -780,7 +790,7 @@ describe('the register names every file the derivation ships', () => {
       expect(register.assets[rel].markers).toBe('present');
     }
     const declared = [
-      ...register._derived_marks['from public/brand/seal.png'],
+      ...register._derived_marks['from public/brand/seal-hot-wax.png'],
       ...register._derived_marks['from public/brand/plaque.png'],
     ].sort();
     const composed = DERIVED
@@ -794,8 +804,9 @@ describe('the register names every file the derivation ships', () => {
       + ' origin of a shipped file is recorded nowhere.',
     ).toEqual(composed);
     expect(register._derived_marks.cut_by).toBe(
-      'scripts/derive-brand-marks.mjs, from public/brand/arrow/arrow-strip.webp, deterministic'
-      + ' and re-runnable (tests/build/brandDerivatives.test.js re-runs it and diffs).',
+      'scripts/derive-brand-marks.mjs, from public/brand/arrow/arrow-strip.webp and'
+      + ' public/brand/seal-hot-wax.png, deterministic and re-runnable'
+      + ' (tests/build/brandDerivatives.test.js re-runs it and diffs).',
     );
   });
 
@@ -803,8 +814,9 @@ describe('the register names every file the derivation ships', () => {
     // The two must not drift: the register's prose is what a reader (or counsel)
     // is told the file is.
     const mapped = register.assets['public/brand/seal.png'].mapped_by;
-    expect(mapped.includes(`(${SEAL.cx.toFixed(1)}, ${SEAL.cy.toFixed(1)})`), 'the register names a different centre').toBe(true);
-    expect(mapped.includes(`radius ${SEAL.r.toFixed(1)}`), 'the register names a different radius').toBe(true);
-    expect(mapped.includes(`[${SEAL_CROP.left}, ${SEAL_CROP.left + SEAL_CROP.width})`), 'the register names a different crop').toBe(true);
+    expect(mapped.includes(HOT_WAX), 'the register names a different master').toBe(true);
+    expect(mapped.includes(`radius ${WAX.r.toFixed(1)}`), 'the register names a different radius').toBe(true);
+    expect(mapped.includes(`columns [${WAX.left}, ${WAX.left + WAX.width})`), 'the register names a different crop').toBe(true);
+    expect(mapped.includes(`rows [${WAX.top}, ${WAX.top + WAX.height})`), 'the register names a different crop').toBe(true);
   });
 });

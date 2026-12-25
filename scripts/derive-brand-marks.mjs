@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 /**
- * scripts/derive-brand-marks.mjs — THE BRAND DERIVATIVES, CUT FROM THE PAINTING
+ * scripts/derive-brand-marks.mjs — THE BRAND DERIVATIVES, CUT FROM THE PAINTINGS
  * (owner order 2026-09-19, ODQ §934.17: "i leace it to your best judgement").
  *
- * THE MARK IS NOT DRAWN ANY MORE. It is the owner's own painting. The arrow header
- * (public/brand/arrow/arrow-strip.webp) carries the full logo mid-shaft: a brass
- * plaque bearing the SettlementForge wordmark, with a crimson WAX SEAL struck in
- * place of the wordmark's `o`. Every icon, every social card and every small brand
- * mark this estate ships is now a CUT of that painting rather than a geometric
- * redraw of it — so the tab icon, the unfurl card and the header are one object
- * seen at three sizes instead of three drawings that resemble each other.
+ * THE MARK IS NOT DRAWN ANY MORE. It is the owner's own painting, two of them. The
+ * arrow header (public/brand/arrow/arrow-strip.webp) carries the full logo mid-shaft:
+ * a brass plaque bearing the SettlementForge wordmark, with a WAX SEAL struck in place
+ * of the wordmark's `o`. The SEAL ITSELF is the one that closes a forging
+ * (public/brand/seal-hot-wax.png): the owner's order of 2026-12-25, for it is the one
+ * painted large enough to show its sign. Every icon and every small brand mark is a cut
+ * of that seal, the plaque and the cards are cuts of the arrow, and the arrow's own `o`
+ * was painted over with the same seal on the same day — so the tab icon, the card, the
+ * header and the end of a forging are one object seen at four sizes.
  *
  * The geometric house device (src/design/organic/logo.js) was the owner-approved
  * mark of 2026-07-18 and is superseded HERE, for the shipped assets. It survives as
@@ -18,11 +20,11 @@
  * did not reach.
  *
  * WHAT IT WRITES
- *   public/brand/seal.png        the wax seal, transparent outside the disc, 256px
+ *   public/brand/seal.png        the wax seal without its two drips, clear ground, 256px
  *   public/brand/plaque.png      the whole plaque, feathered into transparency, 2x
- *   public/favicon.ico           16 + 32 PNG-in-ICO, the seal on parchment
+ *   public/favicon.ico           16 + 32 PNG-in-ICO, the seal on clear ground
  *   public/favicon-32.png        \
- *   public/favicon-192.png        > the declared PNG icon set, seal on parchment
+ *   public/favicon-192.png        > the declared PNG icon set, the seal on clear ground
  *   public/favicon-512.png       /
  *   public/apple-touch-icon.png  180, full-bleed parchment (the maskable ground)
  *   public/og-default.png        1200x630 share card, the plaque under Lora type
@@ -33,10 +35,12 @@
  * off the shipped strip's decoded pixels and is re-measured by
  * tests/build/brandDerivatives.test.js, which reds if the art is ever re-cut:
  *
- *   THE WAX SEAL   a disc at centre (387.0, 29.3), radius 21.0 strip px. Read as the
- *                  crimson/brass boundary: the wax is red-dominant with a collapsed
- *                  green channel (g <= 0.55r) while the brass field sits at g ~ 0.8r.
- *                  Square crop [365, 409) x [7, 51), 44 x 44.
+ *   THE WAX SEAL   on the arrow a disc at centre (387.3, 29.3), radius 21.6 strip px.
+ *                  Read as the crimson/brass boundary: the wax is red-dominant with a
+ *                  collapsed green channel (g <= 0.55r) while the brass field sits at
+ *                  g ~ 0.8r. Nothing is cut there any more: 42 px do not carry the sign.
+ *   THE HOT WAX    268 x 336. The wax without its drips fills a disc at centre (134, 132),
+ *                  radius 131.5 (WAX); the drips hang from row 252.
  *   THE WORDMARK   lettering ink at [191, 454) x [12, 49): capitals from row 12, the
  *                  baseline at row 41, the g of "Forge" down to row 48. Measured with
  *                  a PER-ROW threshold (0.55 x the row's median luma across the
@@ -50,12 +54,13 @@
  *                  its right, BINDINGS[0], starts at column 512), and it is the
  *                  feather's whole budget.
  *
- * THE LEGIBILITY CUT. The painted seal serves EVERY size, 16 px included. At 16 px
- * neither mark keeps its interior: the seal's triangle dissolves and the geometric
- * device's three concentric strokes merge. What survives is silhouette, and only the
- * seal has one a reader can name — a rimmed crimson disc on parchment, distinct in a
- * tab strip. The device at 16 px is an indistinct dark scribble. So the ICO's 16 px
- * layer is the seal too, and the device draws no shipped icon.
+ * THE RIM STAYS AT EVERY SIZE (the owner, 2026-12-25, shown four cuts side by side: the
+ * one "with the excess wax ... makes it look more legit"). A closer cut, the pressed
+ * ring alone, would show the sign a little larger in a tab; it is not used anywhere. The
+ * two tab sizes are a little lighter than the paint and crisper instead, since a dark red
+ * on a dark tab bar is a hole. The parchment square that stood under the icons is gone:
+ * it took a tenth of the width, and wax this red reads on a light bar and on a dark one.
+ * The touch icon keeps its parchment, for iOS paints clear ground black.
  *
  * DETERMINISM, AND WHY THE CARD TYPE IS OUTLINES. Every byte comes from the strip,
  * the two Lora faces under public/fonts and the constants below — no clock, no
@@ -134,14 +139,17 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = resolve(ROOT, 'public');
 const FONTS = resolve(PUBLIC, 'fonts');
 
-/** The master. Served as painted; never re-cut by this script. */
+/** The arrow. Served as painted; never re-cut by this script. */
 export const STRIP = 'public/brand/arrow/arrow-strip.webp';
 
-/** The wax seal's disc, in strip px (see THE MEASURED RECTS). */
-export const SEAL = Object.freeze({ cx: 387.0, cy: 29.3, r: 21.0 });
+/** The seal that closes a forging: the master of every seal. Served as painted too. */
+export const HOT_WAX = 'public/brand/seal-hot-wax.png';
 
-/** The square cut around the seal: the disc plus a single column of margin. */
-export const SEAL_CROP = Object.freeze({ left: 365, top: 7, width: 44, height: 44 });
+/** The seal without its drips, in HOT_WAX px: the square cut and its disc. */
+export const WAX = Object.freeze({ left: 2, top: 0, width: 264, height: 264, r: 131.5 });
+
+/** The seal's disc on the arrow, in strip px (see THE MEASURED RECTS). Reported, not cut. */
+export const SEAL = Object.freeze({ cx: 387.3, cy: 29.3, r: 21.6 });
 
 /** The painted wordmark's ink, in strip px. Reported, not cut — the plaque carries it. */
 export const WORDMARK = Object.freeze({ x0: 191, x1: 454, capTop: 12, baseline: 41, bottom: 49 });
@@ -161,7 +169,7 @@ export const PLAQUE_PLATE = Object.freeze({ x0: 128, x1: 505, rowTop: 2, rowBott
  */
 export const PLAQUE_FEATHER = Object.freeze({ left: 7, right: 7, top: 3, bottom: 5 });
 
-/** The estate's parchment ground. Icons sit on it so one icon serves both tab schemes. */
+/** The estate's parchment ground: the touch icon's and the cards'. */
 export const PARCHMENT = '#FBF5E6';
 
 /** The shipped sizes. */
@@ -239,6 +247,7 @@ export const DERIVATION_INPUTS = Object.freeze([
   'scripts/inject-ai-provenance.mjs',
   'scripts/ai-media-provenance.json',
   STRIP,
+  HOT_WAX,
   'public/fonts/Lora-Bold.ttf',
   'public/fonts/Lora-Regular.ttf',
 ]);
@@ -509,30 +518,31 @@ async function main() {
   };
 
   /* ── 1. the wax seal, transparent outside the disc ─────────────────────────── */
-  const sealCut = await sharp(strip)
-    .extract({ left: SEAL_CROP.left, top: SEAL_CROP.top, width: SEAL_CROP.width, height: SEAL_CROP.height })
-    .png()
+  // The cut goes on as bare pixels: seal.png gets its own credit from emit(), and an icon
+  // carries none (the register's "why no packet"), so the painting's packet must not ride along.
+  const { data: waxCut, info: waxInfo } = await sharp(readFileSync(resolve(ROOT, HOT_WAX)))
+    .extract({ left: WAX.left, top: WAX.top, width: WAX.width, height: WAX.height })
+    .ensureAlpha()
     .keepMetadata()
-    .toBuffer();
+    .raw()
+    .toBuffer({ resolveWithObject: true });
 
-  /** The seal at n px, disc-masked. `ground` lays it on parchment (the icon form). */
-  const sealAt = async (n, ground) => {
-    const r = (SEAL.r / SEAL_CROP.width) * n;
-    const disc = await sharp(sealCut)
-      .resize(n, n, { kernel: 'lanczos3' })
-      .composite([{ input: discMask(n, r), raw: { width: n, height: n, channels: 4 }, blend: 'dest-in' }])
-      .png(PALETTE)
-      .keepMetadata()
-      .toBuffer();
-    if (!ground) return disc;
-    return sharp({ create: { width: n, height: n, channels: 4, background: PARCHMENT } })
-      .composite([{ input: disc }])
+  /**
+   * The seal at n px, disc-masked over the painting's own edge. `tab` is the tab's two
+   * sizes: lighter than the paint and crisper (see THE RIM STAYS).
+   */
+  const sealAt = async (n, { tab = false } = {}) => {
+    let face = sharp(waxCut, { raw: waxInfo }).resize(n, n, { kernel: 'lanczos3' });
+    if (tab) face = face.linear([1.12, 1, 1], [4, 2, 2]).sharpen({ sigma: 0.6, m1: 1, m2: 1.6 });
+    else if (n < WAX.width) face = face.sharpen({ sigma: 0.5, m1: 0.4, m2: 0.8 });
+    return sharp(await face.png().keepMetadata().toBuffer())
+      .composite([{ input: discMask(n, (WAX.r / WAX.width) * n), raw: { width: n, height: n, channels: 4 }, blend: 'dest-in' }])
       .png(PALETTE)
       .keepMetadata()
       .toBuffer();
   };
 
-  const seal = emit('public/brand/seal.png', await sealAt(SEAL_PX, false));
+  const seal = emit('public/brand/seal.png', await sealAt(SEAL_PX));
 
   /* ── 2. the plaque, feathered into transparency ────────────────────────────── */
   const pw = PLAQUE_CROP.width * PLAQUE_SCALE;
@@ -555,18 +565,18 @@ async function main() {
     .toBuffer();
   emit('public/brand/plaque.png', await sharp(plaqueRgba).png(PALETTE).keepMetadata().toBuffer());
 
-  /* ── 3. the icon set: the seal on parchment ────────────────────────────────── */
-  for (const n of ICON_SIZES) emit(`public/favicon-${n}.png`, await sealAt(n, true));
+  /* ── 3. the icon set: the seal on clear ground, the touch icon's on parchment ── */
+  for (const n of ICON_SIZES) emit(`public/favicon-${n}.png`, await sealAt(n, { tab: n <= 32 }));
   const inner = Math.round(APPLE_TOUCH_PX * APPLE_TOUCH_SAFE);
   emit('public/apple-touch-icon.png', await sharp({
     create: { width: APPLE_TOUCH_PX, height: APPLE_TOUCH_PX, channels: 4, background: PARCHMENT },
   })
-    .composite([{ input: await sealAt(inner, false), top: (APPLE_TOUCH_PX - inner) / 2, left: (APPLE_TOUCH_PX - inner) / 2 }])
+    .composite([{ input: await sealAt(inner), top: (APPLE_TOUCH_PX - inner) / 2, left: (APPLE_TOUCH_PX - inner) / 2 }])
     .png(PALETTE)
     .keepMetadata()
     .toBuffer());
   const ico = [];
-  for (const n of ICO_SIZES) ico.push({ size: n, png: await sealAt(n, true) });
+  for (const n of ICO_SIZES) ico.push({ size: n, png: await sealAt(n, { tab: true }) });
   emit('public/favicon.ico', packIco(ico));
 
   /* ── 4. the PDF's copy of the seal ─────────────────────────────────────────── */
@@ -575,11 +585,11 @@ async function main() {
   // draws nothing). A data URI is the one shape that is byte-identical in the
   // worker, in the main-thread fallback and under vitest's node environment — so
   // the seal travels WITH the module instead of being fetched from /public.
-  const pdfSeal = await sealAt(PDF_SEAL_PX, false);
+  const pdfSeal = await sealAt(PDF_SEAL_PX);
   const pdfModule = `/**\n`
     + ` * pdf/assets/brandSeal — THE WAX SEAL, as bytes the dossier carries.\n`
     + ` *\n`
-    + ` * GENERATED by scripts/derive-brand-marks.mjs from public/brand/arrow/arrow-strip.webp.\n`
+    + ` * GENERATED by scripts/derive-brand-marks.mjs from public/brand/seal-hot-wax.png.\n`
     + ` * Do not edit by hand; re-run the script. It is a data URI rather than a public/ URL\n`
     + ` * because @react-pdf reads an <Image src> string off the filesystem under node and\n`
     + ` * over fetch in the worker, warns on failure and draws nothing — a seal that silently\n`
@@ -708,7 +718,7 @@ async function main() {
     return;
   }
 
-  console.log(`[derive-brand-marks] ${wrote.length} files from ${STRIP}, seal ${seal.length} B\n  ${wrote.join('\n  ')}`);
+  console.log(`[derive-brand-marks] ${wrote.length} files from ${STRIP} and ${HOT_WAX}, seal ${seal.length} B\n  ${wrote.join('\n  ')}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });

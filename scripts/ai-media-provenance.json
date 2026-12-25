@@ -29,8 +29,8 @@
   },
   "_derived_marks": {
     "what": "The brand derivatives the estate ships at the root of public/ are COMPOSITIONS: an estate-authored parchment ground, ink band, gold rule and Lora type, with a painted crop of the arrow header laid into them. The painted crops themselves are rows in `assets` above and carry the credit; these compositions embed those crops and are named here so no shipped pixel of the master's art is unrecorded, even where the walker's roots (directories of shipped art) do not reach.",
-    "cut_by": "scripts/derive-brand-marks.mjs, from public/brand/arrow/arrow-strip.webp, deterministic and re-runnable (tests/build/brandDerivatives.test.js re-runs it and diffs).",
-    "from public/brand/seal.png": [
+    "cut_by": "scripts/derive-brand-marks.mjs, from public/brand/arrow/arrow-strip.webp and public/brand/seal-hot-wax.png, deterministic and re-runnable (tests/build/brandDerivatives.test.js re-runs it and diffs).",
+    "from public/brand/seal-hot-wax.png": [
       "public/favicon.ico",
       "public/favicon-32.png",
       "public/favicon-192.png",
@@ -881,7 +881,7 @@
       "agent": "OpenAI",
       "generated": "2026-09-16",
       "credit": null,
-      "mapped_by": "the owner supplied the master on 2026-09-16; this strip is cut from it (a subject mask, integer column shifts at the cord bindings to level the shaft, a crop at the top of the wooden shaft), then one q90 WebP encode; its first word was repainted from the painting's own pixels on 2026-12-16 at the owner's order; on 2026-12-23 at the owner's order its light was evened, its letters set near black, the wood beside the sign-in plate matched and each binding's threads varied from the painting's own, with no picture model used",
+      "mapped_by": "the owner supplied the master on 2026-09-16; this strip is cut from it (a subject mask, integer column shifts at the cord bindings to level the shaft, a crop at the top of the wooden shaft), then one q90 WebP encode; its first word was repainted from the painting's own pixels on 2026-12-16 at the owner's order; on 2026-12-23 at the owner's order its light was evened, its letters set near black, the wood beside the sign-in plate matched and each binding's threads varied from the painting's own, with no picture model used; on 2026-12-25 at the owner's order the seal in its plaque was painted over with the owner's hot wax seal (public/brand/seal-hot-wax.png, made with ChatGPT), without its drips and at the old seal's place and size, and one more q90 WebP encode",
       "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
       "require": [
         "<x:xmpmeta",
@@ -904,7 +904,7 @@
       "agent": "OpenAI",
       "generated": "2026-09-16",
       "credit": null,
-      "mapped_by": "cut from the shipped strip by scripts/derive-brand-marks.mjs on 2026-09-19: the plaque at strip columns [121, 512) and rows [0, 63) - the plate's ornament tips [128, 505] plus the seven columns of plain wood that are all there is between the two cord bindings - scaled 2x with lanczos3 and feathered into transparency at its edges, no pixel synthesised",
+      "mapped_by": "cut from the shipped strip by scripts/derive-brand-marks.mjs on 2026-09-19: the plaque at strip columns [121, 512) and rows [0, 63) - the plate's ornament tips [128, 505] plus the seven columns of plain wood that are all there is between the two cord bindings - scaled 2x with lanczos3 and feathered into transparency at its edges, no pixel synthesised; cut again on 2026-12-25 from the strip whose seal is the owner's hot wax seal",
       "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
       "require": [
         "<x:xmpmeta",
@@ -941,27 +941,25 @@
       "restored": "2026-12-22"
     },
     "public/brand/seal.png": {
-      "origin": "openai:gpt-image@2026-09-16",
+      "origin": "openai:chatgpt",
       "markers": "present",
-      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71), by way of public/brand/arrow/arrow-strip.webp",
-      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "master": "the owner's painting, supplied in chat on 2026-12-18; the day it was made is not recorded; by way of public/brand/seal-hot-wax.png",
+      "model": "not established (made with ChatGPT, by the owner's word of 2026-12-22)",
       "agent": "OpenAI",
-      "generated": "2026-09-16",
       "credit": null,
-      "mapped_by": "cut from the shipped strip by scripts/derive-brand-marks.mjs on 2026-09-19: the wax seal struck in place of the wordmark's o, a disc measured at centre (387.0, 29.3) radius 21.0 strip px, squared at [365, 409) x [7, 51), scaled to 256 with lanczos3 and masked to the disc, no pixel synthesised",
-      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "mapped_by": "cut from public/brand/seal-hot-wax.png by scripts/derive-brand-marks.mjs on 2026-12-25 at the owner's order: the square at columns [2, 266) and rows [0, 264), scaled to 256 with lanczos3 and masked to a disc of radius 131.5, so that the two drips of wax fall away, no pixel synthesised",
       "require": [
         "<x:xmpmeta",
         "trainedAlgorithmicMedia",
         "NOT a C2PA manifest",
-        "openai:gpt-image@2026-09-16",
-        "sfp:restoredOn=\"2026-09-19\""
+        "openai:chatgpt",
+        "sfp:restoredOn=\"2026-12-25\""
       ],
       "forbid": [
         "urn:c2pa",
         "Made with Google AI"
       ],
-      "restored": "2026-09-19"
+      "restored": "2026-12-25"
     },
     "public/evolution/city.jpg": {
       "origin": "higgsfield:google-image@2026-07-18",
