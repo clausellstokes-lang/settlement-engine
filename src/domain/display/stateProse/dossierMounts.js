@@ -390,7 +390,7 @@ export const DOSSIER_MOUNTS = Object.freeze([
     mount: 'overview.institutions', tab: 'overview', desk: 'general', blockId: 'DS-GEN-17', rung: 'sentence', dimensions: ['walls'], // census-2b item 2 (db3ed88c1): GARRISONED v2 declares walls ("not only in stone")
   }),
   Object.freeze({
-    mount: 'defense.armedForces', tab: 'defense', desk: 'defense', blockId: 'DS-DEF-5', rung: 'sentence',
+    mount: 'defense.armedForces', tab: 'defense', desk: 'defense', blockId: 'DS-DEF-5', rung: 'sentence', dimensions: ['threat'], // ROUND 2 (force, 10): garrison PRESENT v4 declares no threat
   }),
   Object.freeze({
     mount: 'defense.postureHeader', tab: 'defense', desk: 'defense', blockId: 'DS-DEF-1', rung: 'sentence', dimensions: ['threat', 'walls'], // CENSUS-5b unit 1: WEAK v2 declares walls (R-O)
