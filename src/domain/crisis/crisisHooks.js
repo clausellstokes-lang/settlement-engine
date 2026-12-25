@@ -267,7 +267,7 @@ function leverSentence(noun, house, holder, loser, s, alone) {
  * R1 CRISIS, class 6: "most" only of the one power that loses.
  * @param {import('./crisisCast.js').CastStake} loser @param {boolean} alone @returns {string}
  */
-function loserClause(loser, alone) {
+export function loserClause(loser, alone) {
   // TAIL-CRISIS-2 batch 3 (READ-ALL 20875: "Military/Guard loses most"): the power by its prose form (`powerSentenceName`)
   // row 1450: every power takes its article ("the Grain Holders lose most")
   const name = powerNameInSentence(loser.factionId);

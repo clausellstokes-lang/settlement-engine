@@ -1404,11 +1404,16 @@ describe('DS-DEF-5 — the armed-forces lenses read what still STANDS', () => {
     // W2 DEF C9 (2026-11-07): the three FIXTURE pools are never a rung's own pool; they ride
     // beside their group's line (the next test), so the sweep's population is the eleven.
     // W2 DEF C8/C10: likewise the six ARCANE pools, beside `arcane defense PRESENT`.
-    const spines = Object.keys(DEF5_POOLS).filter((k) => !k.startsWith('FIXTURE: ') && !k.startsWith('ARCANE: '));
+    // R1 CRISIS, class 1 (2026-12-25): two more speak under a crisis alone, where it stopped the work of the hired companies or of the
+    // adventurers; no roster of this sweep is in one, so their keys are asked by name and tests/domain/coherence/round1CrisisForces.test.js prints them.
+    const stopped = ['contracted forces STOPPED by the occupiers', 'charter hall STOPPED by the siege'];
+    expect([contractedForcePoolKey({ mercenary: { present: true } }, 'occupied'), charterPoolKey({ charter: { present: true } }, 'plagued', 'under_siege')]).toEqual(stopped);
+    expect(contractedForcePoolKey({ mercenary: { present: true } }, 'under_siege')).toBe('mercenary / contracted forces PRESENT');
+    const spines = Object.keys(DEF5_POOLS).filter((k) => !k.startsWith('FIXTURE: ') && !k.startsWith('ARCANE: ') && !stopped.includes(k));
     expect(reached.size, `unreached: ${spines.filter((k) => !reached.has(k))}`)
       .toBe(spines.length);
     expect(spines).toHaveLength(11);
-    expect(Object.keys(DEF5_POOLS)).toHaveLength(20);
+    expect(Object.keys(DEF5_POOLS)).toHaveLength(22);
   });
 
   it('W2 DEF C9: a fixture is said beside its own group\'s line, only when the group stands and the roster carries it', () => {

@@ -604,7 +604,9 @@ function withGovernment(lines, s) {
 /** R1 CRISIS, class 4: the lines of the grievance against the ruler that say people do as they are told. */
 const SAYS_OBEYED = new Set(['L5', 'L12']);
 /** The words for a ruler's standing under which people may be told to think ill of whoever rules. A record with no word keeps the old rule. @param {DailyLifeSettlement} s */
-const rightToRuleDoubted = (s) => ['', 'Contested', 'Legitimacy Crisis'].includes(String(/** @type {{ powerStructure?: { publicLegitimacy?: { label?: unknown } | null } | null }} */ (s).powerStructure?.publicLegitimacy?.label ?? ''));
+export const rightToRuleDoubted = (s) => ['', 'Contested', 'Legitimacy Crisis'].includes(String(/** @type {{ powerStructure?: { publicLegitimacy?: { label?: unknown } | null } | null }} */ (s).powerStructure?.publicLegitimacy?.label ?? ''));
+/** A grievance's lines, less those that say people do as they are told where they do not. @param {DailyLifeSettlement} s @param {keyof typeof COMMONER_RESENTMENTS} branch */
+export const resentmentLinesHere = (s, branch) => (branch === 'legitimacy' && !obeyedHere(s) ? COMMONER_RESENTMENTS[branch].filter((l) => !SAYS_OBEYED.has(l.id)) : COMMONER_RESENTMENTS[branch]);
 
 /**
  * @param {DailyLifeSettlement} s
@@ -627,7 +629,7 @@ function deriveCommonerResentments(s, ctx) {
   const house = houseFinder(s);
   const parts = [];
   for (const branch of branches) {
-    const eligible = withGovernment(filterDeclared(branch === 'legitimacy' && !obeyedHere(s) ? COMMONER_RESENTMENTS[branch].filter((l) => !SAYS_OBEYED.has(l.id)) : COMMONER_RESENTMENTS[branch], { facts, poolId: `dailyLife.commoner_resentments.${branch}`, surface: 'dailyLife' }), s);
+    const eligible = withGovernment(filterDeclared(resentmentLinesHere(s, branch), { facts, poolId: `dailyLife.commoner_resentments.${branch}`, surface: 'dailyLife' }), s);
     const said = sayDeclared(pickNameable(s, eligible, 'commoner_resentments', branch, house, ctx.stated), house, refs, s);
     if (!said) continue;
     const cited = GRIEVANCE_REFS[branch];
@@ -925,7 +927,7 @@ const recentBranch = (branch) => (Object.hasOwn(RECENT_CHANGES, branch) ? /** @t
  * @param {DailyLifeSettlement} s @param {{ archetype?: unknown, triggeredAt?: { sourceEventType?: unknown } | null }} c @param {Set<string>} crises
  * @returns {boolean}
  */
-function ownTroubleAsAnothers(s, c, crises) {
+export function ownTroubleAsAnothers(s, c, crises) {
   const kept = String(c.archetype ?? '');
   if (kept === 'war_pressure') return c.triggeredAt?.sourceEventType === 'GENERATION' && crises.has('monster_pressure') && !crises.has('wartime') && !crises.has('under_siege');
   if (!kept.startsWith('regional_')) return false;

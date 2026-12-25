@@ -52,7 +52,7 @@ describe('ROUND THREE · the crisis cast reads the empty seat, the roster and th
       expect(isSeatVacant(s), seed).toBe(true);
       const e = entries(s).find((x) => x.type === 'succession_void');
       const instigator = e.cast.roles.find((r) => r.role === 'instigator');
-      expect(instigator?.reason, seed).toBe(CAST_REASONS.instigatorGains);
+      expect([CAST_REASONS.instigatorGains, CAST_REASONS.instigatorRaised], seed).toContain(instigator?.reason); // R1 CRISIS, class 7: a claimant the crisis raised comes first
       const said = [...e.cast.roles.map((r) => r.reason), ...e.cast.stakes.map((k) => k.reason), ...crisisHooksOf(s, e).map((h) => h.text)];
       expect(said.filter((x) => /whoever holds the seat/.test(x)), seed).toEqual([]);
       expect(e.cast.stakes.some((k) => k.reason === STAKE_REASONS.gainsClaim), seed).toBe(true);
@@ -62,7 +62,7 @@ describe('ROUND THREE · the crisis cast reads the empty seat, the roster and th
     const s = born[HELD];
     expect(isSeatVacant(s)).toBe(false);
     const e = entries(s)[0];
-    expect(e.cast.roles.some((r) => r.reason === CAST_REASONS.instigatorRival)).toBe(true);
+    expect(e.cast.stakes.some((k) => k.reason === STAKE_REASONS.gainsRival)).toBe(true); // R1 CRISIS, class 7: said of the power's stake; whoever the split itself raised is cast before the rival
   });
   it('an "Access to …" row is never a lever: the famine with no house of its own is held by the one who stepped in', () => {
     expectNoSeedFailures(collectSeedFailures(ACCESS, (seed) => {

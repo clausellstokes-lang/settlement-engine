@@ -38,6 +38,7 @@ export function powerOfReason(s, kind, cast, row, reason) {
   const mine = powersByRankOf(npc, powerOrderOf(s)).map((m) => str(m.power)).filter(Boolean);
   const stakes = new Map((cast?.stakes || []).map((k) => [k.factionId, k]));
   const powers = new Map(factionsOf(s).map((f) => [factionName(f), f]));
+  if (!stakes.size && !powers.size) return mine[0] ?? ''; // a record that keeps neither the stakes nor the powers names the person as before
   const loses = (/** @type {string} */ p) => { const k = stakes.get(p); return k?.stake === 'loses' || (k?.stake === 'split' && k.reason === STAKE_REASONS.split); };
   const archetypeOf = (/** @type {string} */ p) => { const f = powers.get(p); return f ? factionArchetype(f) : ''; };
   const governing = governingFactionOf(/** @type {never} */ (s));
@@ -50,7 +51,7 @@ export function powerOfReason(s, kind, cast, row, reason) {
   if (reason === R.bruntMember) return first(loses);
   if (row.role === 'brunt') {
     const base = SYSTEM_BASE[systemOfReason(reason) ?? ''];
-    if (base) return first((p) => loses(p) && ((!!base.governing && p === seat) || base.archetypes.includes(archetypeOf(p))));
+    if (base) return first((p) => loses(p) && ((!!base.governing && p === seat) || base.archetypes.includes(archetypeOf(p)))) || first(loses);
   }
   if (reason === R.instigatorRival) return first((p) => stakes.get(p)?.reason === STAKE_REASONS.gainsRival) || first((p) => p === outrankingRivalOf(/** @type {never} */ (s)));
   if (reason === R.instigatorGains || reason === R.instigatorBacked) return first((p) => stakes.get(p)?.stake === 'gains');
