@@ -9,8 +9,8 @@ import { generateSafetyProfile } from '../../src/generators/safetyProfile.js';
 import { defenceOf } from '../../src/domain/facts/defence.js';
 import { withPresumptionLedger } from '../../src/domain/facts/presumptionLedger.js';
 
-const ORIGINAL = 'Authority is contested. The watch is uncertain whose orders to follow. Opportunistic crime is rising in the gap.';
-const TWIN = 'Authority is contested. Whoever keeps order is uncertain whose orders to follow. Opportunistic crime is rising in the gap.';
+const ORIGINAL = 'Nobody agrees on who is in charge. The watch does not know whose orders to follow, and crime is rising.';
+const TWIN = 'Nobody agrees on who is in charge. Whoever keeps order does not know whose orders to follow, and crime is rising.';
 const WITH_WATCH = [{ name: 'Town watch', category: 'Defense' }, { name: 'Market square', category: 'Economy' }];
 const WITHOUT = [{ name: 'Market square', category: 'Economy' }];
 const config = { stressTypes: ['succession_void'], monsterThreat: 'frontier' };
@@ -31,7 +31,7 @@ describe('safetyProfile SAFETY_LINE_SIBLINGS (CENSUS-1e unit 2)', () => {
   it('(b) no watch: the declared twin prints in its place', () => {
     const { result, ledger } = withPresumptionLedger(() => generateSafetyProfile(config, 'town', WITHOUT));
     expect(result.safetyDesc).toContain(TWIN);
-    expect(result.safetyDesc).not.toContain('The watch is uncertain'); // anchored: the twin is matched in this same desc on the line above
+    expect(result.safetyDesc).not.toContain('The watch does not know whose orders'); // anchored: the twin is matched in this same desc on the line above
     expect(ledger.filter((e) => e.pool === 'safetyProfile:SAFETY_LINE_SIBLINGS')).toEqual([expect.objectContaining({ resolvedBy: 'twin' })]);
   });
 });

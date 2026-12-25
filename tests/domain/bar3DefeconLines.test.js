@@ -3,7 +3,7 @@
  * 2026-11-15, items 1, 2 and 4; vetoable by the owner). Each line is read against the town's own record:
  *   · C20212 C26238 "Everyone comes in by the gates, where the guard sees them." where a house moves goods beneath the walls
  *     (`safetyLineTruth.js :: beneathTheWalls`): its twin;
- *   · C55188 "keeps the guard exceptionally well-drilled" where no garrison or watch stands; C55187 the gate line's no-gate twin
+ *   · C55188 "the guard is very well drilled and alert" where no garrison or watch stands; C55187 the gate line's no-gate twin
  *     names no watcher;
  *   · C25320 "most are settled before they come to blows" where the safety label reads violence (`quarrelUnderViolence`);
  *   · C14930 the religious-fraud line's church and clergy where the place has only access to a neighbour's church;
@@ -52,19 +52,19 @@ const crimeLines = (t) => (t.economicState?.safetyProfile?.crimeTypes || []).map
 const STORES = 'The siege has cut every road in, and the outlying farms are abandoned or burned. What is already in store is all there will be until it lifts.';
 const GROWN = 'The siege has cut every road in, and the outlying farms are abandoned or burned. What is still grown here and what is already in store are all there will be until it lifts.';
 const GROWN_MAGIC = 'The siege has cut every road in, and the outlying farms are abandoned or burned. What is still grown here, what magic makes, and what is already in store are all there will be until it lifts.';
-const NO_DOMINANT = 'Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organization';
+const NO_DOMINANT = 'Petty theft, small frauds and chance violence go on all the time. No single dominant organization';
 
 /** @type {Array<{ seed: string, read: (t: any) => string[], not: string, instead: string, row: string }>} */
 const NOT = [
   { row: 'C20212', seed: 'r2r-city-18', read: (t) => safety(t, 'safetyDesc'), not: 'Everyone comes in by the gates, where the guard sees them.', instead: 'The guard keeps the gates, but smugglers have ways in beneath the walls.' },
   { row: 'C26238', seed: 'r2r-metropolis-29', read: (t) => safety(t, 'safetyDesc'), not: 'Everyone comes in by the gates, where the guard sees them.', instead: 'The guard keeps the gates, but smugglers have ways in beneath the walls.' },
-  { row: 'C55188', seed: 'r2r-hamlet-11', read: (t) => safety(t, 'safetyDesc'), not: 'The constant monster threat keeps the guard exceptionally well-drilled and alert.', instead: 'The constant monster threat keeps everyone here on their guard.' },
+  { row: 'C55188', seed: 'r2r-hamlet-11', read: (t) => safety(t, 'safetyDesc'), not: 'With monsters always about, the guard is very well drilled and alert.', instead: 'There are always monsters about, and everyone here is on their guard.' },
   { row: 'C55187', seed: 'r2r-village-6', read: (t) => safety(t, 'safetyDesc'), not: 'The walls leave few ways in, and the guard watches them.', instead: 'The walls leave few ways in.' },
   // RE-AIMED 2026-12-23 (d2c40b09df: safe or dangerous): was r2r-hamlet-19, Unsafe now and no longer Dangerous, where the original is true; the lowest hamlet whose label reads violence and draws the line
   { row: 'C25320', seed: 'r2r-hamlet-139', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
   // RE-AIMED 2026-12-23 (d2c40b09df: safe or dangerous): was bar0-thorp-calm-rand-8, Unsafe now, where the original is true; the lowest thorp of its family whose label reads violence and draws the line
   { row: 'C25320', seed: 'bar0-thorp-calm-rand-27', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
-  { row: 'C14930', seed: 'bar0-hamlet-under_siege-rand-7', read: crimeLines, not: "The church's moral authority provides cover for sophisticated fraud. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity.", instead: "Fake relics and forged dispensations are sold here in the faith's name, by people who treat it as a commercial opportunity." },
+  { row: 'C14930', seed: 'bar0-hamlet-under_siege-rand-7', read: crimeLines, not: "People's trust in the church is cover for fraud: fake relics, forged dispensations, and corrupt clergy who are in it for the money.", instead: "Fake relics and forged grants are sold here in the faith's name, by people who are in it for the money." },
   { row: 'C10009', seed: 'r2r-thorp-45', read: issueTexts, not: STORES, instead: GROWN },
   { row: 'C19458', seed: 'r2r-village-21', read: issueTexts, not: STORES, instead: GROWN_MAGIC },
   // RE-AIMED 2026-12-23 (3d53e4737e: what stands where), RE-KEYED BY IDENTITY: the same town and claim, its fields grow 7 lbs more a day (1027 to 1034), so 1978 and 2560 read 1975 and 2556, the shares unmoved
@@ -73,9 +73,9 @@ const NOT = [
 /** KEEP: each cured line's true sibling, where the state that made it false is absent. */
 const KEEP = [
   { seed: 'r2r-town-6', read: (/** @type {any} */ t) => safety(t, 'safetyDesc'), line: 'Everyone comes in by the gates, where the guard sees them.' },
-  { seed: 'r2r-city-28', read: (/** @type {any} */ t) => safety(t, 'safetyDesc'), line: 'The constant monster threat keeps the guard exceptionally well-drilled and alert.' },
+  { seed: 'r2r-city-28', read: (/** @type {any} */ t) => safety(t, 'safetyDesc'), line: 'With monsters always about, the guard is very well drilled and alert.' },
   { seed: 'r2r-thorp-20', read: (/** @type {any} */ t) => safety(t, 'guardEffectivenessDesc'), line: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.' },
-  { seed: 'r2r-town-15', read: crimeLines, line: "The church's moral authority provides cover for sophisticated fraud. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity." },
+  { seed: 'r2r-town-15', read: crimeLines, line: "People's trust in the church is cover for fraud: fake relics, forged dispensations, and corrupt clergy who are in it for the money." },
 ];
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
@@ -92,10 +92,10 @@ describe('BAR3-DEFECON batch 1: the safety and food lines read the town they pri
     // RE-AIMED 2026-12-22 (the grid's law): was r2s-occupied-town-1, which prints no background-crime line now
     // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2s-occupied-town-199; no occupied town of 400 prints a background-crime line now, and r2r-town-58 is the lowest r2r-town that prints it beside the one ring
     const lines = crimeLines(town('r2r-town-58'));
-    const background = lines.find((l) => l.startsWith('Petty theft, minor fraud, and opportunistic violence are persistent'));
+    const background = lines.find((l) => l.startsWith('Petty theft, small frauds and chance violence go on all the time'));
     expect(background, 'the background-crime line prints').toBeTypeOf('string');
     expect(String(background).startsWith(NO_DOMINANT), 'its no-dominant lead').toBe(false);
-    expect(String(background)).toContain('driven by too many people with too little');
+    expect(String(background)).toContain('mostly the work of people who have too little');
     // anchored: the lead looked for is the one the pool writes (ea521f2beb spells it organization): a town with no one ring still prints it
     // (RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-town-24, whose crime is organized now; r2r-town-286 is the only r2r-town of 400 that prints it)
     expect(crimeLines(town('r2r-town-286')).filter((l) => l.startsWith(NO_DOMINANT)).length, 'the no-dominant lead prints where no ring stands').toBeGreaterThan(0);

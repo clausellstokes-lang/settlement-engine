@@ -541,7 +541,7 @@ describe('(j) a renamed stress power\'s served kind holds no position of the fac
     const index = (rec.powerStructure?.factions || []).findIndex((/** @type {any} */ f) => nameOf(f) === 'Quarantine Council');
     expect(index, 'the born town holds the Quarantine Council').toBeGreaterThanOrEqual(0);
     const bornLine = leaderlessLineOf(rec, 'Quarantine Council');
-    expect(bornLine, 'the born page\'s leaderless line (not vacuous)').toBe('It has no one head: the households of each street keep the quarantine among themselves.');
+    expect(bornLine, 'the born page\'s leaderless line (not vacuous)').toBe('The households of each street keep the quarantine among themselves, with nobody over them.');
     const store = storeWith(rec); await store.getState().renameFaction(index, NEW);
     const after = store.getState().settlement;
     const row = after.powerStructure.factions[index];

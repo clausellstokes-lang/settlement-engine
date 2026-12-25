@@ -88,6 +88,7 @@ describe('public/sitemap.xml', () => {
     expect(locs).not.toContain('https://settlementforge.com/home');
     const sections = COMPENDIUM_SECTIONS.filter((x) => x.tab !== 'custom' && x.tab !== 'operations' && x.tab !== 'calamity').map((x) => `https://settlementforge.com/compendium/${x.slug}`);
     expect(sections).toHaveLength(9);
+    expectAbsentWithAnchor(locs, 'https://settlementforge.com/compendium/calamity', 'https://settlementforge.com/compendium/tiers', 'sitemap section pages');
     expectAbsentWithAnchor(locs, 'https://settlementforge.com/compendium/operations', 'https://settlementforge.com/compendium/tiers', 'sitemap section pages');
     expectAbsentWithAnchor(locs, 'https://settlementforge.com/compendium/calamity', 'https://settlementforge.com/compendium/tiers', 'sitemap section pages');
     expect([...committed.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((l) => /\/calamity/.test(l)), 'nor any entry of it (the Living world\'s row on calamities, system-calamity, stays)').toEqual([]);

@@ -166,11 +166,12 @@ describe('FAULTS-BIRTH (a) · the second ring proves its ground as the first doe
     expect([...birthPicksOn(lodge(['Furs and pelts']), seed)[BIRTH_PICKS].grounds], 'an exported "Furs and pelts": the seed still spends the ground').toEqual([['hunting_grounds', 'used']]);
     expect([...birthPicksOn(lodge([]), groundSeedFor('hunting_grounds', true))[BIRTH_PICKS].grounds], 'POSITIVE CONTROL: a seed that leaves it there').toEqual([['hunting_grounds', 'there']]);
     // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): r2r-village-2 cures no furs now, and no r2r village of four hundred holds the case; the lowest r2r town that does is r2r-town-34
-    const s = town('r2r-town-34');
+    // RE-KEYED (the economics-true order, E7 d): what passes through is drawn now, and r2r-town-34's furs do not pass; r2r-town-110's do
+    const s = town('r2r-town-110');
     expect(liveInstitutions(s).some((i) => i.name === "Hunter's lodge"), 'premise: a lodge stands').toBe(true);
     const furs = (s.economicState?.activeChains || []).find((/** @type {any} */ c) => (c.outputs || []).includes('Furs and pelts'));
-    expect(chainCarrierOf(furs, s).kind, 'r2r-town-34: the furs chain runs on passing trade').toBe('transit');
-    expect(HI.impliedGroundsOnPage(s).used, 'r2r-town-34: the lodge\'s hunting grounds read used up').toContain('hunting_grounds');
+    expect(chainCarrierOf(furs, s).kind, 'r2r-town-110: the furs chain runs on passing trade').toBe('transit');
+    expect(HI.impliedGroundsOnPage(s).used, 'r2r-town-110: the lodge\'s hunting grounds read used up').toContain('hunting_grounds');
   }, 600_000);
 
   test('FR21 (4b): over the census\'s 720, no chain\'s own ground is a ground a house implies (the page\'s reader of a carrier)', () => {

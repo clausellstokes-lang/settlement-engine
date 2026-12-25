@@ -43,7 +43,7 @@ import { firstRankMembershipOf, membersByRank, membershipsOf, powerOrderOf } fro
 import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
 import { isSeatVacant } from '../people/seatKeeper.js'; // ROUND THREE item 4: the empty seat's one home
 import { blocLeansOn, namesBlocsAnew } from '../seat/blocRows.js'; import { powerOfRow } from '../seat/majorPowers.js'; import { migrationDirectionOf } from './migrationDirection.js'; import { guildHouseStands } from '../facts/guild.js';
-import { asThePoolsSpell } from '../display/poolSpelling.js'; import { basePowerNameAtBirth, bornNameOf } from '../../data/basePowerNames.js'; import { raisedByCrisis } from '../../data/blocNames.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
+import { asThePoolsSpell } from '../display/poolSpelling.js'; import { basePowerNameAtBirth, bornNameOf } from '../../data/basePowerNames.js'; import { raisedByCrisis } from '../../data/blocNames.js'; import { traitWords } from '../../data/people/traitWords.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
 // ── The tuning (the owner's dials; docs/DESIGN_CRISIS_TAB.md "Open for the owner's veto") ──
 
@@ -204,7 +204,7 @@ export const CAST_REASONS = Object.freeze({
   scapegoatLever: 'runs the office the crisis turns on, and takes the blame while the seat is in dispute', // SW-6 second seat (B3): "the lever" is the engine's word
   defenderMilitary: 'leads the military',
   defenderOffice: "holds the garrison's office",
-  defenderInstitution: "the town's defence, with no one on the roster leading it",
+  defenderInstitution: "the town's defence, with no one named to lead it",
   defenderInstitutionPlace: 'the defence of the place, with no one named to lead it', // R2-CODE-B item 4: below the town tier
   treaterMerchant: 'a merchant, with the seat itself in dispute', // SW-6 second seat (B3): any member of a merchant house, so no "leads"
   // R2-CODE-B item 4 (the cold list REVIEW-W2A-3 #855: "Zuma Kanil · a merchant" for the master smith):
@@ -557,7 +557,7 @@ export function castHash(seed, crisisId, role) {
 /** @param {CastNpc} n @returns {string[]} */
 function traitsOf(n) {
   const p = n.personality || {};
-  return [str(p.dominant), str(p.flaw), str(p.modifier)].filter(Boolean).map((t) => t.toLowerCase());
+  return [p.dominant, p.flaw, p.modifier].flatMap(traitWords).filter(Boolean);
 }
 
 /**

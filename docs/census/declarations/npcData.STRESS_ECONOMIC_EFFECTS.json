@@ -41,7 +41,7 @@
     },
     {
       "id": "econ_crim_blur.desc#0",
-      "text": "{A} lends {B}'s business an honest name, and {B} gets {A}'s goods into markets the law keeps closed.",
+      "text": "{B} gets {A}'s goods into markets the law keeps closed, and {B} trades under {A}'s honest name.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -49,7 +49,7 @@
     },
     {
       "id": "econ_crim_blur.desc#1",
-      "text": "{A}'s account books look clean because {B} keeps certain sales out of them. Both of them grow richer for it.",
+      "text": "{B} keeps certain sales out of {A}'s account books, which has made both of them richer.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -57,7 +57,7 @@
     },
     {
       "id": "econ_crim_blur.desc#2",
-      "text": "{B} pays {A} for a respectable name, and {B}'s goods travel under it, past inspectors who never look inside.",
+      "text": "{B} pays {A} for the use of a respectable name, so that no inspector looks at {B}'s goods.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -65,7 +65,7 @@
     },
     {
       "id": "econ_crim_blur.desc#3",
-      "text": "{A} signs the import papers and {B} decides what is actually in the crates. The warehouse keeps two inventories, and only one is shown to the customs house.",
+      "text": "{A} signs the import papers. What is really in the crates is up to {B}. The customs house sees only one of the two inventories.",
       "needs": [],
       "excludes": [
         "crisis: under_siege"
@@ -75,7 +75,7 @@
     },
     {
       "id": "econ_crim_blur.desc#4",
-      "text": "{B}'s money buys {A}'s stock at full price and sells it back through stalls that pay no market dues. Both of them call it a partnership.",
+      "text": "{B} buys {A}'s stock at full price and sells it through stalls that pay no market dues. They call it a partnership.",
       "needs": [
         "market"
       ],
@@ -85,7 +85,7 @@
     },
     {
       "id": "econ_crim_blur.desc#5",
-      "text": "{A}'s shop front is real, the trade is real, and a third of the coin that passes through it belongs to {B}.",
+      "text": "A third of what {A}'s shop takes belongs to {B}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -103,7 +103,7 @@
     },
     {
       "id": "econ_crim_blur.desc#7",
-      "text": "{A} holds the licence, {B} supplies the goods, and the profit is split in a back room on the first of every month.",
+      "text": "{A} holds the licence and {B} supplies the goods. They share the profit on the first of every month.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -111,7 +111,7 @@
     },
     {
       "id": "econ_crim_blur.tension#0",
-      "text": "If {A} is investigated, {B} is implicated, and the other way round. Both know it, and neither mentions it.",
+      "text": "Nobody could look into {A}'s dealings without finding {B}'s.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -119,7 +119,7 @@
     },
     {
       "id": "econ_crim_blur.tension#1",
-      "text": "A clerk has begun checking {A}'s ledgers against each other. Neither {A} nor {B} has decided what to do about it.",
+      "text": "A clerk has begun checking {A}'s ledgers against each other. {A} and {B} do not know yet what to do about it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -127,7 +127,7 @@
     },
     {
       "id": "econ_crim_blur.tension#2",
-      "text": "One profitable season more, {A} keeps saying. The seasons keep being profitable.",
+      "text": "{A} keeps saying that the next profitable season will be the last.",
       "needs": [],
       "excludes": [
         "crisis: under_siege"
@@ -137,7 +137,7 @@
     },
     {
       "id": "econ_crim_blur.tension#3",
-      "text": "{B} wants to move a larger cargo through {A}'s warehouse next month. {A} has not agreed and has not refused.",
+      "text": "{A} has not yet answered {B}, who wants to move a larger cargo through {A}'s warehouse next month.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -145,7 +145,7 @@
     },
     {
       "id": "econ_crim_blur.tension#4",
-      "text": "A customs officer has asked {A} for the names of every supplier. {B}'s name is missing from the list, and the officer has noticed the gap.",
+      "text": "A customs officer who asked {A} for the names of every supplier has noticed that {B}'s is missing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -153,7 +153,7 @@
     },
     {
       "id": "econ_crim_blur.tension#5",
-      "text": "{A} has started paying off the guild debts that tied the two of them together. {B} reads it as a plan to leave.",
+      "text": "{B} thinks {A} means to leave, now that the guild debts that tied them together are being paid off.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -161,7 +161,7 @@
     },
     {
       "id": "econ_crim_blur.tension#6",
-      "text": "{B} has been seen at {A}'s counting-house in daylight. That was never part of the arrangement.",
+      "text": "{B} has been seen at {A}'s door in daylight.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -185,7 +185,7 @@
     },
     {
       "id": "econ_crim_exploitation.desc#0",
-      "text": "{B}'s operation charges {A} a \"security fee\" that is, in practice, a protection racket. {A} pays without complaint because the alternative is worse.",
+      "text": "{B}'s people charge {A} for protection. {A} pays because not paying would be worse.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -193,7 +193,7 @@
     },
     {
       "id": "econ_crim_exploitation.desc#1",
-      "text": "Every month {A} pays {B} for protection against dangers that would, on inspection, trace back to {B}. Both sides account for it as a cost of doing business.",
+      "text": "Every month {A} pays {B} for protection against dangers that come from {B}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -201,7 +201,7 @@
     },
     {
       "id": "econ_crim_exploitation.desc#2",
-      "text": "{B} collects a \"security fee\" from {A}, and what it buys is that {B}'s people stay away. {A} pays on the day it falls due.",
+      "text": "{B} takes a fee from {A} for keeping {B}'s people away. {A} pays it on the day.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -217,7 +217,7 @@
     },
     {
       "id": "econ_crim_exploitation.desc#4",
-      "text": "{B}'s collectors visit {A} on the same day each month and leave with a sealed purse. Nobody in the street watches them go.",
+      "text": "{B}'s collectors call on {A} on the same day each month and leave with a sealed purse.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -225,7 +225,7 @@
     },
     {
       "id": "econ_crim_exploitation.desc#5",
-      "text": "{A} owes {B} for protection that was never asked for and cannot be cancelled. The debt is renewed in person, at the door.",
+      "text": "{A} never asked for protection but owes {B} for it all the same.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -233,7 +233,7 @@
     },
     {
       "id": "econ_crim_exploitation.desc#6",
-      "text": "{B} sets the fee, {A} pays it, and the price goes on every customer's bill without a line of its own.",
+      "text": "{A}'s customers do not know that they are paying {B}'s fee.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -241,7 +241,7 @@
     },
     {
       "id": "econ_crim_exploitation.desc#7",
-      "text": "{A}'s premises are the only ones on the row that have never been robbed. {B} reminds {A} of this when the fee is due.",
+      "text": "{A} is the only one on the row who has never been robbed. {B} reminds {A} of it when the fee is due.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -249,7 +249,7 @@
     },
     {
       "id": "econ_crim_exploitation.tension#0",
-      "text": "{A} is quietly documenting every payment. Someone is being prepared for a fall.",
+      "text": "{A} has secretly begun to write down every payment.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -257,7 +257,7 @@
     },
     {
       "id": "econ_crim_exploitation.tension#1",
-      "text": "The fee went up this quarter without explanation. {A}'s patience is a finite ledger.",
+      "text": "The fee went up this quarter without a word to {A}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -265,7 +265,7 @@
     },
     {
       "id": "econ_crim_exploitation.tension#2",
-      "text": "A rival crew has offered {A} a better rate. Accepting would be a declaration of war on {B}.",
+      "text": "A rival crew has offered {A} a better rate, which would mean war with {B}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -273,7 +273,7 @@
     },
     {
       "id": "econ_crim_exploitation.tension#3",
-      "text": "{A} has hired two guards of their own. {B} has asked, politely, what they are for.",
+      "text": "{A} has hired two guards, and {B} has asked politely what they are for.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -281,7 +281,7 @@
     },
     {
       "id": "econ_crim_exploitation.tension#4",
-      "text": "{B} wants a cut of {A}'s new venture before it opens. The fee was never meant to grow with the business.",
+      "text": "{B} wants a cut of {A}'s new venture before it has even opened.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -289,7 +289,7 @@
     },
     {
       "id": "econ_crim_exploitation.tension#5",
-      "text": "{A} missed this month's payment by three days. {B} has not sent anyone yet, and that is worse.",
+      "text": "This month's payment is three days late. {B} has not sent anyone to {A} yet.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -297,7 +297,7 @@
     },
     {
       "id": "econ_crim_exploitation.tension#6",
-      "text": "{A} has written to the magistrate about {B}'s collectors. The letter sits unsent in {A}'s desk.",
+      "text": "{A} has written to the magistrate about {B}'s collectors, but {A} has not sent the letter.",
       "needs": [
         "court"
       ],
@@ -307,7 +307,7 @@
     },
     {
       "id": "econ_crim_exploitation.tension#7",
-      "text": "{B}'s collector was found drunk with {A}'s purse still sealed. Someone will have to explain the delay to {B}.",
+      "text": "Nobody has yet told {B} that {B}'s collector was found drunk with {A}'s purse.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -323,7 +323,7 @@
     },
     {
       "id": "mil_crim_corruption.desc#0",
-      "text": "{A} receives regular payments from {B}'s organization in exchange for knowing where {A}'s people will be, and when. Both maintain professional courtesy in public.",
+      "text": "{B} pays {A} regularly to be told where {A}'s people will be, and when.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -331,7 +331,7 @@
     },
     {
       "id": "mil_crim_corruption.desc#1",
-      "text": "{B}'s operation runs on a schedule {A} provides: where {A}'s people will be, and where they will not. In public the two exchange formal nods.",
+      "text": "{A} lets {B} know where {A}'s people will be, and where they will not. In public the two only nod.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -339,7 +339,7 @@
     },
     {
       "id": "mil_crim_corruption.desc#2",
-      "text": "{A}'s people are never where {B}'s crew is working, and {B}'s silver pays for the favour.",
+      "text": "{B} pays in silver so that {A}'s people are never where {B}'s crew is working.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -347,7 +347,7 @@
     },
     {
       "id": "mil_crim_corruption.desc#3",
-      "text": "{A} takes {B}'s silver every quarter day and looks the other way when {B}'s people pass. Each treats the other as a reliable colleague.",
+      "text": "{A} takes {B}'s silver every quarter day and looks the other way when {B}'s people pass.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -355,7 +355,7 @@
     },
     {
       "id": "mil_crim_corruption.desc#4",
-      "text": "{B}'s people are never troubled by anyone who answers to {A}. The arrangement is three years old and has never been put in writing.",
+      "text": "For three years nobody who answers to {A} has troubled {B}'s people.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -363,7 +363,7 @@
     },
     {
       "id": "mil_crim_corruption.desc#5",
-      "text": "{A} warns {B} before {A}'s people are sent out, and sends them after the competitors {B} names. The watch reports show a fine record of arrests.",
+      "text": "{A} warns {B} before {A}'s people are sent out, and sends them after the competitors {B} names. The watch makes a good many arrests that way.",
       "needs": [
         "watch"
       ],
@@ -373,7 +373,7 @@
     },
     {
       "id": "mil_crim_corruption.desc#6",
-      "text": "When {B}'s crew needs a blind eye, {A} turns one. When {A} needs to show results, {B} supplies someone to blame.",
+      "text": "Whenever {A} needs results, {B} names someone to arrest. The rest of the time {A} leaves {B}'s crew alone.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -381,7 +381,7 @@
     },
     {
       "id": "mil_crim_corruption.desc#7",
-      "text": "{A} chooses where {A}'s people go, and {B} pays for their routes. The streets {B} uses are the quietest in the settlement.",
+      "text": "{B} pays {A} to choose where {A}'s people go. The streets {B} uses are very quiet.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -389,7 +389,7 @@
     },
     {
       "id": "mil_crim_corruption.tension#0",
-      "text": "Someone with a hold over {A} has started asking why {B}'s people never meet any trouble. {A} or {B} will have to act before the other does.",
+      "text": "Someone with a hold over {A} has started asking why {B}'s people never meet any trouble. {A} or {B} will have to do something about it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -397,7 +397,7 @@
     },
     {
       "id": "mil_crim_corruption.tension#1",
-      "text": "An honest newcomer has joined {A}'s people. Both parties consider this a problem.",
+      "text": "An honest newcomer has joined {A}'s people.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -405,7 +405,7 @@
     },
     {
       "id": "mil_crim_corruption.tension#2",
-      "text": "{B}'s payments to {A} have started arriving late. In this trade, late is a message.",
+      "text": "{B}'s payments to {A} have started arriving late.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -413,7 +413,7 @@
     },
     {
       "id": "mil_crim_corruption.tension#3",
-      "text": "{A} has risen in standing this year, and {B} expects the price of silence to stay the same. {A} does not.",
+      "text": "{A} has risen in standing this year and wants more for keeping quiet. {B} will not pay {A} more.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -421,7 +421,7 @@
     },
     {
       "id": "mil_crim_corruption.tension#4",
-      "text": "One of {B}'s runners was caught by people {A} does not command. The runner knows both their names.",
+      "text": "A runner who knows both {B} and {A} by name was caught by people neither of them commands.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -437,7 +437,7 @@
     },
     {
       "id": "mil_crim_corruption.tension#6",
-      "text": "{A}'s quarter-day payment from {B} arrived with a name attached: someone {B} wants dealt with.",
+      "text": "With the last payment to {A}, {B} sent the name of someone {B} wants dealt with.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -445,7 +445,7 @@
     },
     {
       "id": "mil_crim_corruption.tension#7",
-      "text": "Someone has started counting the coin in {A}'s house against what {A} is known to earn. {B} is watching the count.",
+      "text": "Someone is working out whether {A} spends more than {A} earns, and {B} is watching how it goes.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -461,7 +461,7 @@
     },
     {
       "id": "mil_crim_suppression.desc#0",
-      "text": "{A} has made dismantling {B}'s operation a personal priority. The feeling is mutual.",
+      "text": "{A} and {B} are each set on ruining the other.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -469,7 +469,7 @@
     },
     {
       "id": "mil_crim_suppression.desc#1",
-      "text": "{A} keeps a file on {B}'s operation that grows by the week; {B} keeps one on {A} that is already complete.",
+      "text": "{A}'s file on {B} grows every week. {B} already knows all there is to know about {A}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -477,7 +477,7 @@
     },
     {
       "id": "mil_crim_suppression.desc#2",
-      "text": "The feud between {A} and {B} is fought with informants, threats and favours called in. Neither side counts it as winnable; neither will stop.",
+      "text": "The feud between {A} and {B} is fought with informants, threats and old favours. Neither of them can win it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -506,7 +506,7 @@
     },
     {
       "id": "mil_crim_suppression.desc#5",
-      "text": "{B}'s people know the habits of {A}'s people by heart, and {A}'s people know which taverns {B} uses. Neither side has made the move that counts.",
+      "text": "{A}'s people know which taverns {B} uses. {B}'s people know the habits of everyone under {A}.",
       "needs": [
         "institution: tavern"
       ],
@@ -516,7 +516,7 @@
     },
     {
       "id": "mil_crim_suppression.desc#6",
-      "text": "{A} and {B} are open enemies. Every move {A} makes against {B} costs {B} money, and every month {B} survives costs {A} standing.",
+      "text": "{A} and {B} are open enemies. Every move {A} makes against {B} costs {B} money. {A} loses standing every month {B} survives.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -524,7 +524,7 @@
     },
     {
       "id": "mil_crim_suppression.desc#7",
-      "text": "{A} pushes {B}'s operation out street by street, and {B} moves it one street ahead. The chase has lasted two winters.",
+      "text": "For two winters {A} has been driving {B}'s people out street by street, but {B} is always one street ahead.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -532,7 +532,7 @@
     },
     {
       "id": "mil_crim_suppression.tension#0",
-      "text": "{B} has leverage on someone close to {A}. It hasn't been used yet.",
+      "text": "{B} has a hold over someone close to {A} but has not used it yet.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -540,7 +540,7 @@
     },
     {
       "id": "mil_crim_suppression.tension#1",
-      "text": "{A} could end it with one blow, and keeps holding back. Nobody knows why.",
+      "text": "Nobody knows why {A} does not end it, when one blow would do.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -548,7 +548,7 @@
     },
     {
       "id": "mil_crim_suppression.tension#2",
-      "text": "Someone among {A}'s people reports to {B}. {A} knows it, and does not know who.",
+      "text": "{A} knows that someone among {A}'s people reports to {B}, but not who.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -574,7 +574,7 @@
     },
     {
       "id": "mil_crim_suppression.tension#5",
-      "text": "{A}'s best informant inside {B}'s crew has stopped reporting. Nobody has seen the informant for nine days.",
+      "text": "Nobody has seen {A}'s best informant inside {B}'s crew for nine days.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -595,7 +595,7 @@
     },
     {
       "id": "mil_crim_suppression.tension#7",
-      "text": "{A} has been told to leave {B} alone by someone {A} cannot refuse. Nobody has said why.",
+      "text": "{A} has been told, by someone {A} cannot refuse, to leave {B} alone.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -611,7 +611,7 @@
     },
     {
       "id": "econ_mil_contract.desc#0",
-      "text": "{A} pays {B}'s fighters to guard {A}'s goods and nobody else's. It has gone on so long that no one in authority asks about it any more.",
+      "text": "{A} has paid {B}'s fighters to guard {A}'s goods, and nobody else's, for so long that nobody asks about it any more.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -619,7 +619,7 @@
     },
     {
       "id": "econ_mil_contract.desc#1",
-      "text": "{A} pays {B}'s people well and exclusively, and in return certain cargoes move unescorted and uninspected. The arrangement predates every official who might question it.",
+      "text": "{A} pays {B}'s people well. In return certain cargoes are never inspected.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -627,7 +627,7 @@
     },
     {
       "id": "econ_mil_contract.desc#2",
-      "text": "The contract between {A} and {B} is renewed annually with a handshake; what it actually covers has never been written down anywhere.",
+      "text": "{A} and {B} shake hands on their contract once a year. What it covers has never been written down.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -643,7 +643,7 @@
     },
     {
       "id": "econ_mil_contract.desc#4",
-      "text": "{A} is {B}'s largest client and {B} is {A}'s only protection. Each would be badly hurt by losing the other.",
+      "text": "{B} has no larger client than {A}. Without {B}'s people nothing of {A}'s would be safe.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -669,7 +669,7 @@
     },
     {
       "id": "econ_mil_contract.desc#7",
-      "text": "{B} answers to {A}'s purse before any other authority. Everyone in the settlement knows which way {B}'s people would march.",
+      "text": "{B} obeys whoever pays, and that is {A}. Everyone in the settlement knows which way {B}'s people would march.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -677,7 +677,7 @@
     },
     {
       "id": "econ_mil_contract.tension#0",
-      "text": "The contract is up for renewal. {B} has been approached by a competitor. {A} doesn't know yet.",
+      "text": "The contract is up for renewal, but a competitor has approached {B} without {A} knowing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -685,7 +685,7 @@
     },
     {
       "id": "econ_mil_contract.tension#1",
-      "text": "{B}'s people have started asking what exactly they are guarding. {A} prefers them incurious.",
+      "text": "{A} would rather {B}'s people stopped asking what exactly they are guarding.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -693,7 +693,7 @@
     },
     {
       "id": "econ_mil_contract.tension#2",
-      "text": "The last shipment was short, and {A} and {B} each privately blame the other. The next one will settle the question.",
+      "text": "The last shipment was short, and {A} and {B} each blame the other.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -701,7 +701,7 @@
     },
     {
       "id": "econ_mil_contract.tension#3",
-      "text": "{A} has cut {B}'s fee by a fifth. {B}'s people still guard the wagons, but more slowly.",
+      "text": "Since {A} cut {B}'s fee by a fifth, {B}'s people have grown careless with the wagons.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -709,7 +709,7 @@
     },
     {
       "id": "econ_mil_contract.tension#4",
-      "text": "{B} has taken silver from someone besides {A}, and {A} has learned who.",
+      "text": "{B} takes silver from someone besides {A}. {A} has found out who.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -725,7 +725,7 @@
     },
     {
       "id": "econ_mil_contract.tension#6",
-      "text": "The council wants {B}'s people answerable to the council alone. {A} loses the contract's whole value if it agrees.",
+      "text": "The council wants {B}'s people to answer to it alone, which would leave {A}'s contract worthless.",
       "needs": [
         "watch",
         "ruling body"
@@ -755,7 +755,7 @@
     },
     {
       "id": "rel_mil_crusader.desc#0",
-      "text": "{A} preaches and {B} enforces, so whoever crosses one of them answers to both.",
+      "text": "Whoever speaks against {A}'s sermons has {B} to answer to.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -763,7 +763,7 @@
     },
     {
       "id": "rel_mil_crusader.desc#1",
-      "text": "What {A} preaches from the pulpit on the holy day, {B}'s garrison enforces in the street that week.",
+      "text": "What {A} preaches on the holy day, {B}'s garrison enforces in the street that week.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -771,7 +771,7 @@
     },
     {
       "id": "rel_mil_crusader.desc#2",
-      "text": "{A} blesses whatever {B}'s garrison enforces, and nobody dares ask which of the two has the final word.",
+      "text": "{A} blesses whatever {B}'s garrison does, and nobody dares ask who gives the orders.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -779,7 +779,7 @@
     },
     {
       "id": "rel_mil_crusader.desc#3",
-      "text": "{A} preaches the cause and {B} raises the fighters. The shrine's coffers pay for the garrison's swords.",
+      "text": "{A} preaches the cause. The shrine pays for the swords of {B}'s garrison.",
       "needs": [
         "institution: temple"
       ],
@@ -789,7 +789,7 @@
     },
     {
       "id": "rel_mil_crusader.desc#4",
-      "text": "{B}'s soldiers take their oaths before {A}'s altar. To {A}'s faithful, {B}'s orders carry the weight of scripture.",
+      "text": "{B}'s soldiers take their oaths before {A}'s altar. {A}'s faithful obey {B} without question.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -805,7 +805,7 @@
     },
     {
       "id": "rel_mil_crusader.desc#6",
-      "text": "{A} and {B} hold the settlement between faith and force. The two of them meet after every service to agree the week's orders.",
+      "text": "{A} and {B} meet after every service to agree the week's orders.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -813,7 +813,7 @@
     },
     {
       "id": "rel_mil_crusader.desc#7",
-      "text": "{B} carries {A}'s banner on every patrol. Crossing {B} is treated as heresy, and heresy is punished by {B}.",
+      "text": "{B} carries {A}'s banner on every patrol. To {B} disobedience is heresy, and {B} has it punished.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -821,7 +821,7 @@
     },
     {
       "id": "rel_mil_crusader.tension#0",
-      "text": "{A} and {B} disagree on a question of method that neither will put into writing.",
+      "text": "{A} and {B} disagree about how far to go, and neither will put it in writing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -829,7 +829,7 @@
     },
     {
       "id": "rel_mil_crusader.tension#1",
-      "text": "A penitent has brought {A} a case that pits doctrine against {B}'s order. It has not been resolved, and it will not stay private.",
+      "text": "A penitent has come to {A} because of an order of {B}'s that goes against doctrine.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -837,7 +837,7 @@
     },
     {
       "id": "rel_mil_crusader.tension#2",
-      "text": "The crowd that obeys them both has begun to notice it is one crowd. So has {B}.",
+      "text": "{B} has noticed that the crowd that obeys them both has found its strength.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -845,7 +845,7 @@
     },
     {
       "id": "rel_mil_crusader.tension#3",
-      "text": "{A} has declared a holy day on which no soldier may bear arms. {B} has a patrol scheduled for it.",
+      "text": "{A} has declared a holy day on which no soldier may bear arms. {B} has a patrol that day.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -871,7 +871,7 @@
     },
     {
       "id": "rel_mil_crusader.tension#6",
-      "text": "A soldier under {B} stands accused of sacrilege. {A} demands a church trial; {B} wants a court-martial.",
+      "text": "A soldier under {B} stands accused of sacrilege. {A} demands a trial by the faith, {B} a court-martial.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -895,7 +895,7 @@
     },
     {
       "id": "rel_crim_fraud.desc#0",
-      "text": "{A}'s good name gives {B}'s crew a respectable face, a room to meet in, and a reason for money nobody could otherwise explain.",
+      "text": "Behind {A}'s good name {B}'s crew has a room to meet in and a way to explain its money.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -903,7 +903,7 @@
     },
     {
       "id": "rel_crim_fraud.desc#1",
-      "text": "{B}'s money goes into {A}'s alms box and comes out clean, and nobody checks {A}'s accounts.",
+      "text": "{B}'s money goes into {A}'s alms box and comes out clean, since nobody checks {A}'s accounts.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -911,7 +911,7 @@
     },
     {
       "id": "rel_crim_fraud.desc#2",
-      "text": "{A} lends the holiness and {B} brings the money, and the faithful, knowing nothing, provide the cover.",
+      "text": "The faithful who give to {A} do not know that {B}'s money is among theirs.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -929,7 +929,7 @@
     },
     {
       "id": "rel_crim_fraud.desc#4",
-      "text": "{A} records {B}'s payments as gifts from a pious donor. The donor has never attended a service.",
+      "text": "{A} enters {B}'s payments as gifts from a pious donor whom nobody has ever seen at a service.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -937,7 +937,7 @@
     },
     {
       "id": "rel_crim_fraud.desc#5",
-      "text": "{B} funds {A}'s alms, and {A} vouches for {B}'s good character to anyone who asks. Both are paid in the same coin.",
+      "text": "{B} pays for {A}'s alms, and {A} vouches for {B} to anyone who asks.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -945,7 +945,7 @@
     },
     {
       "id": "rel_crim_fraud.desc#6",
-      "text": "{A}'s charity runs the soup kitchen, and {B}'s couriers collect their parcels from the kitchen's back door.",
+      "text": "{B}'s couriers collect their parcels from the back door of the soup kitchen that {A}'s charity runs.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -953,7 +953,7 @@
     },
     {
       "id": "rel_crim_fraud.desc#7",
-      "text": "{A} hears {B}'s confession each week and keeps {B}'s accounts each month. Neither duty is written down.",
+      "text": "{A} hears {B}'s confession each week, and also keeps {B}'s accounts.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -961,7 +961,7 @@
     },
     {
       "id": "rel_crim_fraud.tension#0",
-      "text": "{A} has a genuine crisis of conscience that {B} is not prepared to accommodate.",
+      "text": "{B} has no patience with {A}'s troubled conscience.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -979,7 +979,7 @@
     },
     {
       "id": "rel_crim_fraud.tension#2",
-      "text": "{A} has started keeping a second set of records. Confession, of a kind.",
+      "text": "{A} has started keeping a second set of records, with the truth in it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1047,7 +1047,7 @@
     },
     {
       "id": "mag_crim_market.desc#1",
-      "text": "When {B}'s network needs a seal copied, a face forgotten, or a document aged thirty years, the work arrives through {A} and is never signed.",
+      "text": "{B}'s people come to {A} when they need a seal copied or a document aged by thirty years.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "mag_crim_market.desc#2",
-      "text": "{A} takes commissions from {B} that no guild register records: small workings, expertly done, each one deniable and none of them innocent.",
+      "text": "{A} does small workings for {B} that are in no guild register.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1071,7 +1071,7 @@
     },
     {
       "id": "mag_crim_market.desc#4",
-      "text": "{B} brings {A} the jobs and the payment, and {A} asks no questions about who the work is for.",
+      "text": "{B} brings {A} work and pays for it, and {A} never asks who it is for.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1079,7 +1079,7 @@
     },
     {
       "id": "mag_crim_market.desc#5",
-      "text": "{A}'s workshop has a back door, and {B}'s couriers are the only ones who use it.",
+      "text": "Only {B}'s couriers use the back door of {A}'s workshop.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1087,7 +1087,7 @@
     },
     {
       "id": "mag_crim_market.desc#6",
-      "text": "{A} supplies {B}'s network with wards against detection. Each ward is sold at triple the guild price.",
+      "text": "{A} sells {B}'s people wards against detection, for far more than the guild would ask.",
       "needs": [
         "guild"
       ],
@@ -1105,7 +1105,7 @@
     },
     {
       "id": "mag_crim_market.tension#0",
-      "text": "The last commission left traces that a determined investigator might find. {A} is reconsidering the relationship.",
+      "text": "{A} is thinking of stopping, because the last commission left traces that someone could find.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1113,7 +1113,7 @@
     },
     {
       "id": "mag_crim_market.tension#1",
-      "text": "{B} has begun asking for workings of a different order: the kind with witnesses. {A} has not yet said no.",
+      "text": "{B} has begun asking for workings that could not be done without witnesses. {A} has not said no yet.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1121,7 +1121,7 @@
     },
     {
       "id": "mag_crim_market.tension#2",
-      "text": "Another practitioner has noticed {A}'s signature in the residue. Professional courtesy has limits.",
+      "text": "Another practitioner has recognized {A}'s hand in what was left behind.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1129,7 +1129,7 @@
     },
     {
       "id": "mag_crim_market.tension#3",
-      "text": "{A}'s apprentice has started asking where the night commissions go. {B} has noticed the apprentice.",
+      "text": "{B} has heard that {A}'s apprentice is asking where the night commissions go.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1145,7 +1145,7 @@
     },
     {
       "id": "mag_crim_market.tension#5",
-      "text": "A ward {A} made for {B} failed during a robbery. {B} blames the ward; {A} blames the thief.",
+      "text": "A ward {A} made for {B} failed during a robbery. {B} blames {A} for it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1153,7 +1153,7 @@
     },
     {
       "id": "mag_crim_market.tension#6",
-      "text": "The guild has summoned {A} to explain a shortfall in licensed components. {B}'s orders account for the missing stock.",
+      "text": "The guild wants {A} to explain where the missing components have gone. They went into {B}'s orders.",
       "needs": [
         "guild"
       ],
@@ -1189,7 +1189,7 @@
     },
     {
       "id": "gov_econ_dependence.desc#1",
-      "text": "{B} holds the debts {A} has run up, and so {B} decides what {A} can afford to do.",
+      "text": "{B} holds the debts {A} has run up, so {B} decides what {A} can afford to do.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1197,7 +1197,7 @@
     },
     {
       "id": "gov_econ_dependence.desc#2",
-      "text": "Every civic project {A} announces has first been costed, quietly, in {B}'s counting-room. The public believes the order is the other way around.",
+      "text": "{B} works out the cost of every civic project before {A} announces it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1213,7 +1213,7 @@
     },
     {
       "id": "gov_econ_dependence.desc#4",
-      "text": "{B} holds the settlement's tax rolls as security for its loans. {A} cannot raise a levy without {B}'s clerks counting it first.",
+      "text": "{B} holds the tax rolls as security for the settlement's loans, and {B}'s clerks count every levy {A} raises.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1229,7 +1229,7 @@
     },
     {
       "id": "gov_econ_dependence.desc#6",
-      "text": "{B} lends and {A} spends. The council's decisions are made in {A}'s chamber and approved in {B}'s counting-house.",
+      "text": "The council meets in {A}'s chamber, but the money is {B}'s. {A} decides nothing that {B} has not agreed to.",
       "needs": [
         "institution: bank",
         "ruling body"
@@ -1243,7 +1243,7 @@
     },
     {
       "id": "gov_econ_dependence.desc#7",
-      "text": "{A} holds office on {B}'s credit. Every loan renewed adds one more condition to the next.",
+      "text": "{A} holds office on {B}'s credit. Every new loan comes with one more condition.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1251,7 +1251,7 @@
     },
     {
       "id": "gov_econ_dependence.tension#0",
-      "text": "{A} has identified an alternative creditor. {B} has heard the same rumour.",
+      "text": "{B} has heard that {A} is talking to another creditor.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1259,7 +1259,7 @@
     },
     {
       "id": "gov_econ_dependence.tension#1",
-      "text": "The interest falls due at midsummer and the treasury will not cover it. {B} has already drafted the terms of the extension.",
+      "text": "{B} has already written out new terms, since the treasury cannot pay the interest due at midsummer.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1267,7 +1267,7 @@
     },
     {
       "id": "gov_econ_dependence.tension#2",
-      "text": "One camp on the council wants the debt repudiated outright. {A} has stopped disagreeing in public.",
+      "text": "Some on the council want to refuse to pay the debt at all. {A} no longer argues with them.",
       "needs": [
         "ruling body"
       ],
@@ -1323,7 +1323,7 @@
     },
     {
       "id": "gov_econ_dependence.tension#7",
-      "text": "{B} has refused credit for the winter grain stores. {A} must choose between the creditor and the granary.",
+      "text": "{A} has a granary to fill before winter, but {B} has refused credit for the grain.",
       "needs": [
         "institution: granary"
       ],
@@ -1341,7 +1341,7 @@
     },
     {
       "id": "gov_mil_friction.desc#0",
-      "text": "{A} and {B} have argued for years over where {A}'s authority ends and {B}'s begins, and neither has given ground.",
+      "text": "For years {A} and {B} have argued over where {A}'s authority stops and {B}'s orders begin.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1349,7 +1349,7 @@
     },
     {
       "id": "gov_mil_friction.desc#1",
-      "text": "{A} gives orders that {B} treats as advice, and {B} acts in ways {A} calls disobedience.",
+      "text": "{B} takes {A}'s orders as advice, and {A} has called {B} disobedient for it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1357,7 +1357,7 @@
     },
     {
       "id": "gov_mil_friction.desc#2",
-      "text": "The line between {A}'s authority and {B}'s has been redrawn four times, and each of them still follows whichever version suits them.",
+      "text": "The line between {A}'s authority and {B}'s has been redrawn four times, and each of them keeps to the one they like.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1365,7 +1365,7 @@
     },
     {
       "id": "gov_mil_friction.desc#3",
-      "text": "{A} controls the garrison's pay and {B} controls its swords. Each uses their half to bargain for the other's.",
+      "text": "{A} pays the garrison, but {B} gives the orders.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1373,7 +1373,7 @@
     },
     {
       "id": "gov_mil_friction.desc#4",
-      "text": "{B} reports to {A} on paper and to no one in practice. {A} has three letters of complaint unanswered.",
+      "text": "{B} is supposed to report to {A} but has left three of {A}'s letters unanswered.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1381,7 +1381,7 @@
     },
     {
       "id": "gov_mil_friction.desc#5",
-      "text": "{A} wants the watch under civil command; {B} wants the council out of the barracks. They meet monthly and settle nothing.",
+      "text": "{A} wants the watch under civil command, which {B} will not have. The council is not welcome in the barracks.",
       "needs": [
         "watch",
         "garrison",
@@ -1396,7 +1396,7 @@
     },
     {
       "id": "gov_mil_friction.desc#6",
-      "text": "{A} sets the curfew and {B} decides whether to enforce it. The two have not agreed on a curfew in a year.",
+      "text": "{A} sets a curfew, and {B} enforces it or not. They have not agreed on one in a year.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1404,7 +1404,7 @@
     },
     {
       "id": "gov_mil_friction.desc#7",
-      "text": "{B} answers {A}'s summons late and leaves early. {A} now issues them in writing so the delays are on record.",
+      "text": "{B} answers {A}'s summons late and leaves early. {A} has begun to put them in writing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1412,7 +1412,7 @@
     },
     {
       "id": "gov_mil_friction.tension#0",
-      "text": "An incident is coming that will force the issue between {A} and {B}, and both are positioning for it.",
+      "text": "{A} and {B} are both preparing for the open quarrel that is bound to come.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1420,7 +1420,7 @@
     },
     {
       "id": "gov_mil_friction.tension#1",
-      "text": "A prisoner is held under {A}'s authority and {B}'s at once, and neither will release the paperwork first.",
+      "text": "The same prisoner is claimed by {A} and by {B}, so nobody has signed the papers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1428,7 +1428,7 @@
     },
     {
       "id": "gov_mil_friction.tension#2",
-      "text": "{B} has begun drilling in the square without asking. {A} has begun writing letters to the capital.",
+      "text": "{B} has begun drilling in the square without asking, so {A} has written to the capital.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1459,7 +1459,7 @@
     },
     {
       "id": "gov_mil_friction.tension#5",
-      "text": "{A} has asked the capital to replace {B}. {B} has asked the capital to dissolve {A}'s council.",
+      "text": "{A} has asked the capital to replace {B}, and {B} wants it to dissolve {A}'s council.",
       "needs": [
         "ruling body"
       ],
@@ -1472,7 +1472,7 @@
     },
     {
       "id": "gov_mil_friction.tension#6",
-      "text": "A riot is expected on the next market day, and {A} and {B} have issued opposite orders for it.",
+      "text": "{A} and {B} have issued opposite orders for the riot expected on the next market day.",
       "needs": [
         "market"
       ],
@@ -1498,7 +1498,7 @@
     },
     {
       "id": "peer_rivalry.desc#0",
-      "text": "{A} and {B} want the same thing and compete hard for it, but neither has let it turn into hatred.",
+      "text": "{A} and {B} compete hard for the same thing without hating each other.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1506,7 +1506,7 @@
     },
     {
       "id": "peer_rivalry.desc#1",
-      "text": "Only one of {A} and {B} can come out ahead, and both know it. They stay polite and give no ground.",
+      "text": "Only {A} or {B} can come out ahead. They stay polite about it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1514,7 +1514,7 @@
     },
     {
       "id": "peer_rivalry.desc#2",
-      "text": "Every gain {A} makes, {B} answers within the season, and people here have learned to expect it.",
+      "text": "Whatever {A} gains, {B} has matched within the season.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1522,7 +1522,7 @@
     },
     {
       "id": "peer_rivalry.desc#3",
-      "text": "{A} and {B} bid for the same contracts and sit at the same tables. Each counts the other's wins more carefully than their own.",
+      "text": "{A} and {B} bid for the same contracts, and each keeps count of what the other wins.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1530,7 +1530,7 @@
     },
     {
       "id": "peer_rivalry.desc#4",
-      "text": "{A} and {B} trained together and have competed ever since. The settlement keeps score, and so do they.",
+      "text": "{A} and {B} trained together and have competed ever since.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1538,7 +1538,7 @@
     },
     {
       "id": "peer_rivalry.desc#5",
-      "text": "{A} wants {B}'s position, and {B} wants {A}'s reputation. They are civil in public and unforgiving in private.",
+      "text": "{A} wants {B}'s position, and {B} would like {A}'s good name.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1546,7 +1546,7 @@
     },
     {
       "id": "peer_rivalry.desc#6",
-      "text": "Every client {A} wins is one {B} lost, and the reverse. The two keep a polite distance and an exact tally.",
+      "text": "Every client {A} wins is one that {B} has lost. They keep a polite distance.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1554,7 +1554,7 @@
     },
     {
       "id": "peer_rivalry.desc#7",
-      "text": "{A} and {B} are rivals for the same patron's favour. Each has spent the year trying to be first through the patron's door.",
+      "text": "All year {A} and {B} have been after the same patron's favour.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1562,7 +1562,7 @@
     },
     {
       "id": "peer_rivalry.desc#8",
-      "text": "{A} and {B} have made each other better by the contest, and each would admit it, though never to the other.",
+      "text": "The contest has made both {A} and {B} better, though neither would tell the other.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1570,7 +1570,7 @@
     },
     {
       "id": "peer_rivalry.desc#9",
-      "text": "{A} and {B} were friends before they were rivals, and still are on the days the contest rests.",
+      "text": "{A} and {B} were friends before they were rivals, and sometimes still are.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1578,7 +1578,7 @@
     },
     {
       "id": "peer_rivalry.tension#0",
-      "text": "A decision coming next season will favour {A} or {B} heavily, and both of them know it.",
+      "text": "A decision next season will favour either {A} or {B}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1586,7 +1586,7 @@
     },
     {
       "id": "peer_rivalry.tension#1",
-      "text": "A patron they share has let it be known there is room for only {A} or {B} at the next table.",
+      "text": "A patron they share means to keep only one of them, {A} or {B}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1594,7 +1594,7 @@
     },
     {
       "id": "peer_rivalry.tension#2",
-      "text": "{A} has recently broken an unwritten rule of the contest. {B} is deciding what that permits.",
+      "text": "{B} is thinking of breaking an unwritten rule of the contest, as {A} already has.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1610,7 +1610,7 @@
     },
     {
       "id": "peer_rivalry.tension#4",
-      "text": "A post opens at midsummer, and only {A} or {B} can fill it.",
+      "text": "Only {A} or {B} can fill the post that opens at midsummer.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1626,7 +1626,7 @@
     },
     {
       "id": "peer_rivalry.tension#6",
-      "text": "{A} and {B} will both present proposals at the next council session. Only one will be accepted.",
+      "text": "{A} and {B} will both put a plan before the next council session, which can take only one.",
       "needs": [
         "ruling body"
       ],
@@ -1639,7 +1639,7 @@
     },
     {
       "id": "peer_rivalry.tension#7",
-      "text": "{A} lost the last contract to {B} by a single vote, and has learned who cast it.",
+      "text": "{A} has learned who cast the single vote that gave {B} the last contract.",
       "needs": [
         "ruling body"
       ],
@@ -1652,7 +1652,7 @@
     },
     {
       "id": "peer_rivalry.tension#8",
-      "text": "{B} has come out ahead three times running. {A} has said nothing and started earlier each morning.",
+      "text": "{A} starts work earlier now that {B} has come out ahead three times running.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1660,7 +1660,7 @@
     },
     {
       "id": "peer_rivalry.tension#9",
-      "text": "{A} needs {B}'s help with something outside the contest, and has not yet found a way to ask.",
+      "text": "{A} has not yet found a way to ask for {B}'s help with something outside the contest.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1684,7 +1684,7 @@
     },
     {
       "id": "mentor_legacy.desc#1",
-      "text": "{B} owes their place to {A} and has kept others from climbing the same way. The two of them remember it differently.",
+      "text": "{B} rose with {A}'s help but has kept others from climbing the same way.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1700,7 +1700,7 @@
     },
     {
       "id": "mentor_legacy.desc#3",
-      "text": "{A} took {B} in as an apprentice and taught them the trade, the clients, and the names worth knowing.",
+      "text": "As {A}'s apprentice {B} learned the trade and the names worth knowing.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1708,7 +1708,7 @@
     },
     {
       "id": "mentor_legacy.desc#4",
-      "text": "{B} learned the work at {A}'s side for seven years. Half of {B}'s clients first came through {A}'s door.",
+      "text": "{B} worked at {A}'s side for years, and half of {B}'s clients used to go to {A}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1716,7 +1716,7 @@
     },
     {
       "id": "mentor_legacy.desc#5",
-      "text": "{A} vouched for {B} when nobody else would. {B}'s first post came from that word.",
+      "text": "Nobody else would vouch for {B}. {A} did, and that is how {B} got a first post.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1724,7 +1724,7 @@
     },
     {
       "id": "mentor_legacy.desc#6",
-      "text": "{B} still uses {A}'s methods and {A}'s ledger format. Everyone who sees {B}'s work recognizes the teacher.",
+      "text": "{B} still keeps the ledgers {A}'s way, and anyone who knows {A} would see it in {B}'s work.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1740,7 +1740,7 @@
     },
     {
       "id": "mentor_legacy.desc#8",
-      "text": "{A} still gives {B} advice now and then, unasked, and {B} still hears out every word of it.",
+      "text": "{A} gives {B} advice now and then without being asked, and {B} still listens.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1756,7 +1756,7 @@
     },
     {
       "id": "mentor_legacy.tension#0",
-      "text": "{B} now operates in ways {A} would not approve of. Neither discusses the divergence directly.",
+      "text": "{B} now does things {A} would not approve of, and they do not talk about it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1764,7 +1764,7 @@
     },
     {
       "id": "mentor_legacy.tension#1",
-      "text": "{A} has one favour left to call in, and is saving it. {B} knows, and is watching for it.",
+      "text": "{B} is waiting for {A} to call in the one favour that is left.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1772,7 +1772,7 @@
     },
     {
       "id": "mentor_legacy.tension#2",
-      "text": "A third party has asked {A}, quietly, whether {B} can be trusted. The answer took too long.",
+      "text": "When somebody asked whether {B} can be trusted, {A} took too long to answer.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1788,7 +1788,7 @@
     },
     {
       "id": "mentor_legacy.tension#4",
-      "text": "{A} has taken a new apprentice, and {B} has heard the apprentice is being taught things {B} never was.",
+      "text": "{B} has heard that {A}'s new apprentice is being taught things {B} never was.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1804,7 +1804,7 @@
     },
     {
       "id": "mentor_legacy.tension#6",
-      "text": "{A} has asked {B} for a loan. It is the first time a debt between teacher and student has run that way.",
+      "text": "For the first time it is {A} who has asked {B} for a loan.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1844,7 +1844,7 @@
     },
     {
       "id": "mutual_leverage.desc#0",
-      "text": "{A} and {B} each hold information or resources the other needs. They cooperate efficiently and neither trusts the other at all.",
+      "text": "{A} and {B} each have something the other needs. They work well together without trusting each other at all.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1852,7 +1852,7 @@
     },
     {
       "id": "mutual_leverage.desc#1",
-      "text": "{A} knows enough to ruin {B}, and {B} holds enough to finish {A}, so the two of them work together very carefully.",
+      "text": "{A} could ruin {B}, and {B} could finish {A}, so the two of them work together very carefully.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1860,7 +1860,7 @@
     },
     {
       "id": "mutual_leverage.desc#2",
-      "text": "{A} and {B} deal with each other slowly and politely, each knowing one slip could ruin them both.",
+      "text": "{A} and {B} are slow and polite with each other, since one slip could ruin them both.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1876,7 +1876,7 @@
     },
     {
       "id": "mutual_leverage.desc#4",
-      "text": "{A} controls a vote {B} needs, and {B} controls a supply {A} needs. Their meetings are short and their bargains hold.",
+      "text": "{A}'s vote goes to {B} as long as {B} sends what {A} needs.",
       "needs": [
         "ruling body"
       ],
@@ -1889,7 +1889,7 @@
     },
     {
       "id": "mutual_leverage.desc#5",
-      "text": "{A} and {B} each have something to trade and nothing to give away. They meet in private, bargain hard, and keep every bargain.",
+      "text": "{A} and {B} bargain hard in private, but they keep their word.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1897,7 +1897,7 @@
     },
     {
       "id": "mutual_leverage.desc#6",
-      "text": "{B} needs {A}'s seal on certain papers; {A} needs {B}'s silence about certain others. Neither has asked for more than the other could pay.",
+      "text": "{B} needs {A}'s seal on certain papers, and {A} needs {B} to keep quiet about others.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1905,7 +1905,7 @@
     },
     {
       "id": "mutual_leverage.desc#7",
-      "text": "{A} and {B} sit on opposite sides of most questions and vote together on the few that touch their shared interests.",
+      "text": "{A} and {B} vote together only when it suits them both.",
       "needs": [
         "ruling body"
       ],
@@ -1918,7 +1918,7 @@
     },
     {
       "id": "mutual_leverage.desc#8",
-      "text": "{A} cannot finish what they have started without {B}'s help, and {B} cannot finish theirs without {A}'s. Neither lets the other forget it.",
+      "text": "{A} cannot finish what they have started without {B}'s help, and {B} cannot finish theirs without {A}'s.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1926,7 +1926,7 @@
     },
     {
       "id": "mutual_leverage.desc#9",
-      "text": "{A} needs {B}'s goodwill this year, and {B} will need {A}'s the next. Both of them have counted the years.",
+      "text": "{A} needs {B}'s goodwill this year. Next year {B} will want something from {A}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1934,7 +1934,7 @@
     },
     {
       "id": "mutual_leverage.desc#10",
-      "text": "{A} hears of trouble early and {B} hears of opportunity early, and each passes the word to the other a day before anyone else.",
+      "text": "When {A} hears of trouble, or {B} of a good chance, each tells the other a day before anyone else.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1942,7 +1942,7 @@
     },
     {
       "id": "mutual_leverage.desc#11",
-      "text": "{A} and {B} know exactly what each would refuse the other, and so neither ever asks for it.",
+      "text": "{A} and {B} never ask each other for what they know would be refused.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1950,7 +1950,7 @@
     },
     {
       "id": "mutual_leverage.desc#12",
-      "text": "{A} can open doors for {B} that {B} could never open alone, and {B} does the same for {A} in other places. Each uses the other sparingly.",
+      "text": "{A} can open doors for {B} that {B} could never open alone. In other places {B} does the same for {A}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1958,7 +1958,7 @@
     },
     {
       "id": "mutual_leverage.tension#0",
-      "text": "The balance between {A} and {B} has recently shifted. {B} has noticed; {A} has not, yet.",
+      "text": "The balance between {A} and {B} has shifted lately. {B} has not told {A}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1966,7 +1966,7 @@
     },
     {
       "id": "mutual_leverage.tension#1",
-      "text": "A document {A} and {B} each believed only they possessed has turned up in someone else's hands.",
+      "text": "A document that {A} and {B} each believed only they had has turned up in someone else's hands.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1974,7 +1974,7 @@
     },
     {
       "id": "mutual_leverage.tension#2",
-      "text": "{B} has recently secured something that makes {A}'s hold obsolete. The politeness continues, for now.",
+      "text": "{B} is as polite as ever, but has found something that breaks {A}'s hold.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1990,7 +1990,7 @@
     },
     {
       "id": "mutual_leverage.tension#4",
-      "text": "{B} has found a new source for what {A} supplies. {A} has not been told.",
+      "text": "{A} does not know that {B} has found someone else to do what {A} does.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1998,7 +1998,7 @@
     },
     {
       "id": "mutual_leverage.tension#5",
-      "text": "The vote {B} needs from {A} comes up next week, and {A} has named a new price.",
+      "text": "{B} needs {A}'s vote next week. {A} has named a new price for it.",
       "needs": [
         "ruling body"
       ],
@@ -2011,7 +2011,7 @@
     },
     {
       "id": "mutual_leverage.tension#6",
-      "text": "{A}'s secret is about to come out by other means. Once it does, {B} holds nothing over {A}.",
+      "text": "{A}'s secret is about to come out anyway, and then {B} will have no hold over {A}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2035,7 +2035,7 @@
     },
     {
       "id": "mutual_leverage.tension#9",
-      "text": "{A}'s year of need has come early, and {B} has not yet decided how generous to be.",
+      "text": "{B} has not yet decided how generous to be now that {A}'s year of need has come early.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2043,7 +2043,7 @@
     },
     {
       "id": "mutual_leverage.tension#10",
-      "text": "{A} learned of something last week and told {B} a day late. {B} has noticed the day.",
+      "text": "{B} knows that {A} waited a day last week before telling {B} some news.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2051,7 +2051,7 @@
     },
     {
       "id": "mutual_leverage.tension#11",
-      "text": "{B} needs something this season that lies just past what {A} has always refused.",
+      "text": "{B} needs something this season that {A} has always refused.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2075,7 +2075,7 @@
     },
     {
       "id": "wary_alliance.desc#0",
-      "text": "{A} and {B} work together because fighting each other would cost them both more, and both of them know it.",
+      "text": "{A} and {B} work together because fighting would cost them both more.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2083,7 +2083,7 @@
     },
     {
       "id": "wary_alliance.desc#1",
-      "text": "{A} and {B} are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.",
+      "text": "{A} and {B} are allies only because neither wants the other as an enemy.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2091,7 +2091,7 @@
     },
     {
       "id": "wary_alliance.desc#2",
-      "text": "{A} and {B} joined against a threat that has since passed, and each is now asking what the alliance is still for.",
+      "text": "{A} and {B} joined against a threat that has passed. Each has begun to ask what the alliance is still for.",
       "needs": [],
       "excludes": [
         "crisis: threat",
@@ -2102,7 +2102,7 @@
     },
     {
       "id": "wary_alliance.desc#3",
-      "text": "{A} and {B} share a council bloc and a list of enemies. They do not share their plans.",
+      "text": "{A} and {B} share a council bloc and a list of enemies, but not their plans.",
       "needs": [
         "shared power",
         "ruling body"
@@ -2124,7 +2124,7 @@
     },
     {
       "id": "wary_alliance.desc#5",
-      "text": "{A} brings the votes and {B} brings the money. The alliance is three years old and has won every vote it needed.",
+      "text": "{A} brings the votes and {B} the money. In three years they have not lost a vote that mattered.",
       "needs": [
         "ruling body"
       ],
@@ -2145,7 +2145,7 @@
     },
     {
       "id": "wary_alliance.desc#7",
-      "text": "{A} and {B} are allies with separate interests. They meet to coordinate and leave by different doors.",
+      "text": "{A} and {B} are allies who want different things and take care not to be seen together.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2153,7 +2153,7 @@
     },
     {
       "id": "wary_alliance.desc#8",
-      "text": "{A} and {B} want the same thing for the settlement, for different reasons, and keep their reasons to themselves.",
+      "text": "{A} and {B} want the same thing for the settlement but have not told each other why.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2161,7 +2161,7 @@
     },
     {
       "id": "wary_alliance.desc#9",
-      "text": "{A} and {B} are allies on one matter only, agreed in plain terms, and never stretch it to anything else.",
+      "text": "{A} and {B} are allies on one matter and nothing else.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2177,7 +2177,7 @@
     },
     {
       "id": "wary_alliance.tension#1",
-      "text": "The threat that brought {A} and {B} together is gone. Neither has said so aloud.",
+      "text": "The threat that brought {A} and {B} together is gone, though nobody says so.",
       "needs": [],
       "excludes": [
         "crisis: threat",
@@ -2188,7 +2188,7 @@
     },
     {
       "id": "wary_alliance.tension#2",
-      "text": "{A} has taken a precaution against {B} that {B} was not meant to discover. {B} has discovered it.",
+      "text": "{B} has found out about a precaution that {A} took against {B} and meant to keep from {B}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2212,7 +2212,7 @@
     },
     {
       "id": "wary_alliance.tension#5",
-      "text": "{B} voted against {A} on a small matter last week. {A} is waiting to see whether it was small.",
+      "text": "{B} voted against {A} on a small matter last week, and {A} keeps asking why.",
       "needs": [
         "ruling body"
       ],
@@ -2225,7 +2225,7 @@
     },
     {
       "id": "wary_alliance.tension#6",
-      "text": "{A} and {B} both want the same office, and the alliance cannot survive one of them winning it.",
+      "text": "{A} and {B} both want the same office, which the alliance will not survive.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2246,7 +2246,7 @@
     },
     {
       "id": "wary_alliance.tension#8",
-      "text": "{B} has asked {A} for those reasons at last, and {A} has not decided how much to say.",
+      "text": "{B} has asked {A} why at last, and {A} has not decided how much to say.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2270,7 +2270,7 @@
     },
     {
       "id": "genuine_respect.desc#0",
-      "text": "{A} and {B} have each watched the other do good work. They argue, but each trusts the other's judgement in their own field.",
+      "text": "{A} and {B} argue but trust each other's judgement.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2278,7 +2278,7 @@
     },
     {
       "id": "genuine_respect.desc#1",
-      "text": "{A} and {B} disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.",
+      "text": "{A} and {B} often disagree. Each has seen the other be right when it was costly, and they trust each other completely.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2286,7 +2286,7 @@
     },
     {
       "id": "genuine_respect.desc#2",
-      "text": "There is no arrangement between {A} and {B}, only a long record of kept words; in this settlement that makes them remarkable.",
+      "text": "{A} and {B} have never broken their word to each other, which is rare in this settlement.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2294,7 +2294,7 @@
     },
     {
       "id": "genuine_respect.desc#3",
-      "text": "{A} sends difficult cases to {B}, and {B} sends them back solved. Neither has ever charged the other a fee.",
+      "text": "{A} sends difficult cases to {B}. {B} sends them back solved, without a fee.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2323,7 +2323,7 @@
     },
     {
       "id": "genuine_respect.desc#6",
-      "text": "{A} and {B} consult each other before any decision that matters. The advice is honest and is always taken seriously.",
+      "text": "{A} and {B} ask each other's advice before any decision that matters, and take it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2331,7 +2331,7 @@
     },
     {
       "id": "genuine_respect.desc#7",
-      "text": "{A} trusts {B}'s word over any written contract. {B} has never given a reason to regret it.",
+      "text": "{A} would sooner have {B}'s word than a written contract. {B} has never broken it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2355,7 +2355,7 @@
     },
     {
       "id": "genuine_respect.tension#2",
-      "text": "{A} and {B} still respect each other, but what each of them wants is pulling apart, and both can see it.",
+      "text": "{A} and {B} still respect each other, but they no longer want the same things.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2387,7 +2387,7 @@
     },
     {
       "id": "genuine_respect.tension#6",
-      "text": "{A} and {B} have been asked to audit each other's accounts. Both agreed, and neither is comfortable.",
+      "text": "{A} and {B} have been asked to audit each other's accounts, and neither likes it.",
       "needs": [
         "ruling body"
       ],
@@ -2416,7 +2416,7 @@
     },
     {
       "id": "old_debt.desc#0",
-      "text": "{A} owes {B} a great deal, and neither has ever said so aloud.",
+      "text": "{A} owes {B} a great deal, and they have never spoken of it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2432,7 +2432,7 @@
     },
     {
       "id": "old_debt.desc#2",
-      "text": "{A} owes {B} for an old kindness. Neither mentions it, and both know exactly how much is still owed.",
+      "text": "{A} still owes {B} for an old kindness.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2440,7 +2440,7 @@
     },
     {
       "id": "old_debt.desc#3",
-      "text": "{B} once paid a fine that would have ruined {A} and has never mentioned it. {A} mentions it to no one.",
+      "text": "{B} once paid a fine that would have ruined {A}. {A} has told no one.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2469,7 +2469,7 @@
     },
     {
       "id": "old_debt.desc#6",
-      "text": "{B} nursed {A} through a winter fever when no one else would come. {A} still owes the debt and still knows it.",
+      "text": "{B} nursed {A} through a winter fever when no one else would come, and {A} still feels in debt.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2485,7 +2485,7 @@
     },
     {
       "id": "old_debt.desc#8",
-      "text": "{B} once spoke up for {A} when it cost {B} something to do it. {A} has never been asked for anything in return.",
+      "text": "{B} once spoke up for {A}, which cost {B} something. {A} has never been asked for anything in return.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2509,7 +2509,7 @@
     },
     {
       "id": "old_debt.tension#1",
-      "text": "{A} has begun to act like someone who considers the debt paid. {B} does not.",
+      "text": "{A} has begun to behave as if the debt were paid, and {B} does not agree.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2546,7 +2546,7 @@
     },
     {
       "id": "old_debt.tension#5",
-      "text": "{B} has mentioned the debt aloud, at a dinner, in front of {A}'s partners.",
+      "text": "At a dinner, {B} spoke of the debt in front of {A}'s partners.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2578,7 +2578,7 @@
     },
     {
       "id": "old_debt.tension#9",
-      "text": "{B}'s surety for {A} still stands, and {B} would like to be released from it.",
+      "text": "{B}'s surety for {A} still stands. {B} would like to be released from it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2594,7 +2594,7 @@
     },
     {
       "id": "family_complication.desc#0",
-      "text": "{A} and {B} are family, which suits neither of their careers. Everyone knows it, and nobody mentions it.",
+      "text": "{A} and {B} are related, which does neither of their careers any good.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2602,7 +2602,7 @@
     },
     {
       "id": "family_complication.desc#1",
-      "text": "Blood ties {A} to {B} in a way that neither career can afford; they meet at funerals and weddings and pretend the rest of the year does not exist.",
+      "text": "{A} and {B} are related by blood but meet only at weddings and funerals.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2658,7 +2658,7 @@
     },
     {
       "id": "family_complication.tension#0",
-      "text": "An inheritance, a title or a secret is about to make the tie between {A} and {B} impossible to ignore.",
+      "text": "{A} and {B} will soon be unable to hide that they are family.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2666,7 +2666,7 @@
     },
     {
       "id": "family_complication.tension#1",
-      "text": "A relative has begun trading on the connection {A} and {B} both refuse to use.",
+      "text": "A relative has begun to profit from the tie between {A} and {B}.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2674,7 +2674,7 @@
     },
     {
       "id": "family_complication.tension#2",
-      "text": "The family has taken a side in a quarrel between {A} and {B}, and both of them think it is the wrong side.",
+      "text": "The family has taken sides in a quarrel between {A} and {B}, and has pleased neither.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2690,7 +2690,7 @@
     },
     {
       "id": "family_complication.tension#4",
-      "text": "{B} has gone into business against {A}'s partners, and the family expects {A} to keep the peace.",
+      "text": "The family expects {A} to keep the peace now that {B} has gone into business against {A}'s partners.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2698,7 +2698,7 @@
     },
     {
       "id": "family_complication.tension#5",
-      "text": "A family property must be sold, and {A} and {B} each want the money for a different purpose.",
+      "text": "{A} and {B} cannot agree what to do with the money from a family property that must be sold.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2732,7 +2732,7 @@
     },
     {
       "id": "bitter_history.desc#0",
-      "text": "Something happened between {A} and {B} years ago that neither has forgotten. They function professionally. They do not forgive.",
+      "text": "{A} and {B} work together when they must but have not forgiven what happened between them years ago.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2740,7 +2740,7 @@
     },
     {
       "id": "bitter_history.desc#1",
-      "text": "{A} and {B} were close once, and whatever broke between them is the one subject neither will discuss.",
+      "text": "{A} and {B} were close once, and neither will say what came between them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2748,7 +2748,7 @@
     },
     {
       "id": "bitter_history.desc#2",
-      "text": "The quarrel between {A} and {B} is old enough that no one else remembers the cause. They remember. They have simply stopped explaining.",
+      "text": "The quarrel between {A} and {B} is so old that nobody else remembers how it began.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2790,7 +2790,7 @@
     },
     {
       "id": "bitter_history.desc#7",
-      "text": "{A} and {B} fought a duel in their youth. Both survived, and the scar is on {B}'s face.",
+      "text": "{A} and {B} once fought a duel. Both survived, and {B}, who lost, has not forgiven it.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2798,7 +2798,7 @@
     },
     {
       "id": "bitter_history.tension#0",
-      "text": "What first broke {A} and {B} apart is happening again, and both of them know it.",
+      "text": "What first broke {A} and {B} apart is happening again.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2814,7 +2814,7 @@
     },
     {
       "id": "bitter_history.tension#2",
-      "text": "A newcomer keeps trying to reconcile {A} and {B}, and is about to learn why nobody else does.",
+      "text": "A newcomer keeps trying to make peace between {A} and {B}.",
       "needs": [],
       "excludes": [],
       "crisis": [],

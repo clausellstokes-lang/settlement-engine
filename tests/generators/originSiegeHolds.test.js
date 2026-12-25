@@ -22,7 +22,7 @@ describe('the tier lines under a siege', () => {
     expect(generateSettlementReason('metropolis', 'road', null, { stressTypes: ['under_siege'] })[1])
       .toBe('In ordinary times everything in the region is bought, sold or decided here.');
     expect(generateSettlementReason('city', 'road', null, { stressTypes: ['under_siege'] }, { dailyNeed: 100, dailyProduction: 100, deficit: 0, rawDeficit: 0 })[1])
-      .toBe('Large enough to feed itself; in ordinary times its trade brings extras, not the essentials.');
+      .toBe('It feeds itself, and in ordinary times what its trade brings in is extra.');
     expect(generateSettlementReason('metropolis', 'road', null, {})[1]).toBe('Everything in the region is bought, sold or decided here.');
   });
 });

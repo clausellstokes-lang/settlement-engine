@@ -55,7 +55,7 @@ async function savedPage(page) {
   await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
   await page.goto(`/settlements/${encodeURIComponent(id)}`);
-  await expect(page.locator('aside.lk-dr').getByRole('button', { name: 'Change settlement' })).toHaveCount(1);
+  await expect(page.locator('aside.lk-dr').getByRole('button', { name: 'Change settlement' })).toHaveCount(1, { timeout: 40_000 }); // a cold load, as above
 }
 async function changePage(page) {
   await savedPage(page);
@@ -76,7 +76,7 @@ const read = (page) => page.evaluate(() => {
   return {
     box: at(document.querySelector('aside.lk-dr')), row: at(document.querySelector('.lk-sl-jump')), pick: at(pick), y: Math.round(window.scrollY),
     placed: Object.fromEntries([...frame.style].filter((p) => p.startsWith('--lk-bm-')).map((p) => [p, Math.round(parseFloat(frame.style.getPropertyValue(p)))])),
-    pulled: document.querySelectorAll('[data-top-pull], .wash-clear').length, header: Math.round(document.querySelector('header').getBoundingClientRect().bottom),
+    rem: parseFloat(getComputedStyle(document.documentElement).fontSize), pulled: document.querySelectorAll('[data-top-pull], .wash-clear').length, header: Math.round(document.querySelector('header').getBoundingClientRect().bottom),
   };
 });
 /** The same reading four times, 200 ms apart: a page just made still lays a late line. */
@@ -128,8 +128,10 @@ for (const [face, open, column] of [['a made draft', madeDraft, false], ['"Chang
       await scrollTo(page, DOWN);
       const again = await settled(page);
       if (JSON.stringify(again) !== JSON.stringify(down)) faults.push(`${width} by ${height}, further down: ${JSON.stringify(again)}, before the pull ${JSON.stringify(down)}`);
-      if (boxed && Math.abs(down.box[1] - down.header - STAY) > 1) faults.push(`${width} by ${height}: the bookmark ${down.box[1] - down.header} px under the header, its place ${STAY}`);
-      if (boxed && column && Math.abs(down.pick[1] - down.header - COLUMN_STAY) > 1) faults.push(`${width} by ${height}: the right column ${down.pick[1] - down.header} px under the header, its place ${COLUMN_STAY}`);
+      // both places are written in rem, and a dossier on a wide screen is drawn larger (styles/dossierFrame.css): 48 px at 1440 are 51 at 1920
+      const [stay, columnStay] = [STAY, COLUMN_STAY].map((n) => Math.round(n * down.rem / 16));
+      if (boxed && Math.abs(down.box[1] - down.header - stay) > 1) faults.push(`${width} by ${height}: the bookmark ${down.box[1] - down.header} px under the header, its place ${stay}`);
+      if (boxed && column && Math.abs(down.pick[1] - down.header - columnStay) > 1) faults.push(`${width} by ${height}: the right column ${down.pick[1] - down.header} px under the header, its place ${columnStay}`);
       await scrollTo(page, 0);
     }
     expect(faults).toEqual([]);

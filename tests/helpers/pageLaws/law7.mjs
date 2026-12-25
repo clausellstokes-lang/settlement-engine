@@ -13,12 +13,12 @@ const inst = (rule, town, x, against, why) => ({ law: 'L7', rule, town, tab: x.t
 // 7a "nothing threatens" beside a stated threat
 const NO_THREAT = /\b(nothing threatens it|nothing presses [A-Z][\w'-]* at present|raiders and rivals look elsewhere|nothing here to fear|no threat (to|worth))\b/i;
 // 7b a calm defence line under a crisis, or beside walls the page calls impaired
-const ORDINARY_DEFENCE = /\bdefended in the ordinary way\b/i;
+const ORDINARY_DEFENCE = /\bdefended in the ordinary way\b|\blooks well enough defended, though only just\b/i;
 const KEPT_WORKING = /\b(fresh repairs show on|keeps its defences in working order)\b/i;
 // 7c plenty or ease under want
 const PLENTY = /\b(handles more than the [a-z]+ could ever use|stalls are piled with|nobody (here )?talks about the price of bread|no one (here )?talks about the price of bread|does not empty the [a-z']+ tables|without going hungry|no one goes hungry|nobody goes hungry|tables are full|more than enough to eat)\b/i;
 // 7d ordinary traffic in or out under a siege (nothing in or out), or into an isolated place that trades nothing
-const TRAFFIC = /\b(heads? out( together)?|set(s)? out for the fields|file(s)? past|counts? them in|crowd(s)? the road|on the road in|come(s)? in by road|arriv(e|es|ing) (with|from|by|on)|loaded (frames|carts|mules)|pack trains?|porters|travell?ers (come|arrive|pass)|carts (roll|come|arrive)|caravans? (arrive|come|pass))\b/i;
+const TRAFFIC = /\b(heads? out( together)?|set(s)? out for the fields|file(s)? past|counts? them in|crowd(s)? the roads?|on the road in|come(s)? in by road|arriv(e|es|ing) (with|from|by|on)|loaded (frames|carts|mules)|pack trains?|porters|travell?ers (come|arrive|pass)|carts (roll|come|arrive)|caravans? (arrive|come|pass))\b/i;
 const NEGATED = /\b(no|not|nobody|nothing|none|never|empty|nearly bare|gone|once)\b/i;
 
 export function law7(T, town) {

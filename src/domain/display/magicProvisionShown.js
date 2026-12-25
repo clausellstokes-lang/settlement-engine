@@ -60,14 +60,14 @@ const NOTE_SENTENCES = Object.freeze({
   'Temple fishing rites improve depleted catch': 'The temple\u2019s fishing rites bring back part of the lost catch.',
   'Sacred hive-tending and flower-calling maintains honey production': 'Sacred hive-tending and flower-calling keep the honey coming.',
   'Druidic beast-callers attract game to supplement depleted grounds': 'Druids call game back to grounds that are hunted out.',
-  'Druidic cultivation supplements depleted farmland': 'Druids help the worn-out farmland to bear.',
-  'Druidic cultivation supplements the depleted ground': 'Druids help the worn-out ground to bear.',
+  'Druidic cultivation supplements depleted farmland': 'Druids help the worn-out farmland to yield more.',
+  'Druidic cultivation supplements the depleted ground': 'Druids help the worn-out ground to yield more.',
   'Blessed stores; divine provision fills the gap': 'Blessed stores fill the gap.',
   'Blessed stores; divine provision eases the shortfall': 'Blessed stores ease the shortfall.',
   'Arcane fabrication and stone-shaping partially offset depleted extraction': 'Magic and stone-shaping make up part of what the worn-out workings no longer give.',
   'Arcane fabrication provides processed goods from alternative sources': 'Magic makes some of the goods without the usual materials.',
   'Alchemical remedies supplement treatment': 'Alchemists\u2019 remedies help with the healing.',
-  'Arcane quickening of growth provides minor food supplement': 'Arcane quickening of growth adds a little to the food.',
+  'Arcane quickening of growth provides minor food supplement': 'Magic speeds growth and adds a little to the food.',
 });
 
 /** @param {string} note @returns {string} */
@@ -122,7 +122,7 @@ function foodNoteAsWorded(note, chain, record) {
   if (note === 'Druidic forest management accelerates regrowth and sustainable yield') {
     const ground = String(/** @type {{ resourceInputKey?: unknown } | null} */ (chain)?.resourceInputKey ?? '');
     if (!groundDepleted(record, ground)) return note;
-    return WOODLAND.has(ground) ? 'Druidic forest management speeds the regrowth of the cleared woodland' : 'Druidic tending speeds the regrowth of the depleted ground';
+    return WOODLAND.has(ground) ? 'Druidic care brings the cleared woodland back sooner' : 'Druidic tending helps the worn-out ground recover sooner';
   }
   return note;
 }

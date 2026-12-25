@@ -75,12 +75,12 @@ describe('the fractured town\'s pressure sentence (narrativeText.js, drawn in na
 });
 
 describe('a secret, as born (stressInstitutionEffects.js, filled in npcGenerator.js)', () => {
-  it('"information that the Merchant Guilds consider proprietary" (the town the census measured)', () => {
-    const secrets = (born['r2s-indebted-town-5'].npcs || []).map((/** @type {any} */ n) => String(n?.secret?.what ?? '')).filter((t) => /proprietary/.test(t));
+  it('"commercial information that the Merchant Guilds consider confidential" (the town the census measured)', () => {
+    const secrets = (born['r2s-indebted-town-5'].npcs || []).map((/** @type {any} */ n) => String(n?.secret?.what ?? '')).filter((t) => /commercial information that .+ confidential/.test(t));
     expect(secrets.length, 'the measured secret is still drawn in this town').toBeGreaterThan(0);
     // re-aimed (2026-12-21): a town born now names the plural powers by their simpler names, so the negative reads the
     // plural names it can print, old and new: never "the Merchants considers"
     expect(secrets.filter((t) => /\b(?:Guilds|Merchants|Artisans|Mages) considers\b/.test(t))).toEqual([]);
-    expect(secrets.some((t) => /information that the Merchants consider proprietary/.test(t))).toBe(true);
+    expect(secrets.some((t) => /commercial information that the Merchants consider confidential/.test(t))).toBe(true);
   });
 });

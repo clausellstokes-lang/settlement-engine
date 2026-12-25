@@ -14,7 +14,7 @@ export const RULER_SEAMS = Object.freeze([
   'would win {them} friends; a bad one would cost {them} more than {it} has', 'settling what {it} leaves undone', 'would cost {them} most of what is left',
   'What {it} announces is received', 'stopped listening to {them}.', 'looks hard at how {it} governs', 'everybody blames {them} for them',
   'and {it} can do less about it', 'that {it} has left the town open', 'which means {it} governs rationing', 'what threatens {them} now is',
-  'knows what {it} has to guard against', 'someone close to {them}.', 'what {it} fears is the town turning on {them}', 'can make {them} take them',
+  'knows what {it} has to guard against', 'someone close to {them}.', 'can make {them} take them',
   'rules by {its} faith', 'fears: {its} right to govern', 'and {it} decides things the way', 'drop that {it} could have won',
   'one of {its} own people turning on {them}', 'anyone who speaks for {them}.', 'in {its} name.', 'the only way to oppose {them}.',
   'nobody stands against {them}, so',

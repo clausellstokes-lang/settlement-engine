@@ -4,6 +4,7 @@
  *   the page was reloaded;
  *   the browser had put the tab away and brings it back (a phone does so by itself): it says so, or it opens the tab at its old place without ever
  *     having told the page that it was being left;
+ *   it stood on Create as a sign-in with Google or Discord was gone to (store/authSlice.js, authOAuth): a sign-in is no leaving;
  *   its save waits for a sign-in, which may lead through another site and back (generate/SaveToLibraryButton.jsx, lib/authIntents.js).
  * Any other load, a closed tab opened again among them, finds it gone, and it is taken out of the storage at once.
  *
@@ -16,6 +17,7 @@ const LEFT = 'sf:town-left';
 const INTENT = 'sf:auth_intent';
 const SAVE = 'save-settlement';
 const INTENT_MS = 30 * 60 * 1000;
+const TRIP = 'sf:sign-in-trip';
 
 const read = (/** @type {string} */ key) => { try { return globalThis.sessionStorage?.getItem(key) ?? null; } catch { return null; } };
 const write = (/** @type {string} */ key, /** @type {string | null} */ value) => {
@@ -32,9 +34,19 @@ export function saveWaitsForSignIn() {
   return held?.type === SAVE && typeof held.stashedAt === 'number' && Date.now() - held.stashedAt <= INTENT_MS;
 }
 
+/** A sign-in that leads through another site begins (`true`), or did not begin after all. The mark holds as long as a promised save does. */
+export const markSignInTrip = (/** @type {boolean} */ begins) => write(TRIP, begins ? String(Date.now()) : null);
+/** Whether a visitor's town waits for such a sign-in to come back, done, refused or given up. */
+export function signInTripStands() {
+  const at = Number(read(TRIP));
+  return at > 0 && Date.now() - at <= INTENT_MS;
+}
+/** The person stands on Create again. */
+export const spendSignInTrip = () => { if (read(TRIP) !== null) write(TRIP, null); };
+
 /** Whether this load of the tab is the same visit to the town's page. */
 export function townStays() {
-  if (saveWaitsForSignIn()) return true;
+  if (saveWaitsForSignIn() || signInTripStands()) return true;
   if (/** @type {any} */ (globalThis.document)?.wasDiscarded === true) return true;
   const load = /** @type {any} */ (globalThis.performance?.getEntriesByType?.('navigation')?.[0])?.type;
   return load === 'reload' || (load === 'back_forward' && read(LEFT) === null);

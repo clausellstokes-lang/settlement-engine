@@ -305,7 +305,7 @@ describe('an own line that is not so gives way to a ready line of the power\'s k
     expect(POWER_DESCRIPTION_LINES.Nobility).toContain(at(45));
   });
   test('the craft guilds give way where no guild of a craft stands, and the sentence after them stays', () => {
-    const lines = ['Craft guilds regulating production and apprenticeships; a reliable secondary presence in civic life.', 'Artisan guilds maintaining standards in a thin economy; not politically weak by choice, but by circumstance.'];
+    const lines = ['Craft guilds regulating production and apprenticeships; a reliable secondary presence in civic life.', 'Artisan guilds maintaining standards in a thin economy; while trade is this poor they have little say.'];
     const at = (desc, institutions) => settled([row('Artisans', 14, { powerLabel: 'Moderate', desc }), row('Religion', 40, { isGoverning: true })], { institutions })[0].desc;
     for (const line of lines) {
       for (const none of [undefined, [{ name: 'Blacksmiths', category: 'Crafts' }], [{ name: 'Merchant guilds (3-8)', category: 'Economy' }], [{ name: 'Craft guilds (5-15)', category: 'Crafts', status: 'removed' }]]) {
@@ -352,13 +352,14 @@ describe('an own line that is not so gives way to a ready line of the power\'s k
     const at = (desc, names, npcs = []) => settled([row('Religion', 20, { powerLabel: 'Minor', desc: `${desc} Behind the Merchants.` }), row('Merchants', 40, { isGoverning: true })], { institutions: names.map((name) => ({ name, category: 'Religious' })), npcs })[0].desc;
     const gaveWay = (said) => { expect(said.endsWith(' Behind the Merchants.')).toBe(true); expect(POWER_DESCRIPTION_LINES.Religion).toContain(said.slice(0, -' Behind the Merchants.'.length)); };
     const priests = [[['Parish church']], [['Priest (resident)']], [[], [{ name: 'Ana', role: 'Priest' }]]];
-    for (const line of ['The village priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.', 'The hamlet priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.',
-      'The local clergy serve a real pastoral role; their moral authority has limited political reach but is genuinely respected.', 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.']) {
+    for (const line of ['The village priest is the most educated person for miles; in a place this small, people follow the priest in practical matters too.', 'The hamlet priest is the most educated person for miles; moral authority and practical influence are inseparable at this scale.',
+      'The local clergy serve a real pastoral role; their moral authority has limited political reach but is genuinely respected.', 'The clergy stand at the margins of civic life; people respect them, but they have little say in politics.',
+      'There are clergy here, but the church has little say in how the place is run; organized crime has pushed it aside.', 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.' /* as a saved town holds it */]) {
       gaveWay(at(line, ['Wayside shrine', 'Access to parish church']));
       for (const [names, npcs] of priests) expect(at(line, names, npcs)).toBe(`${line} Behind the Merchants.`);
     }
-    for (const line of ['Church institutions are well-embedded in civic life; their opinion on appointments, taxation, and law is sought and usually influential.', "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight.",
-      'Major church institutions hold structural influence. Land grants, charity, and moral authority give them leverage across multiple civic domains.', 'Clergy and church institutions exercise meaningful civic influence through moral authority, land ownership, and popular trust.']) {
+    for (const line of ['The faith has a settled place in public life; its leaders are asked about appointments, taxes and laws, and are usually listened to.', "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight.",
+      'Major church institutions hold structural influence. Land grants, charity and moral authority give them a say in most public matters.', 'Clergy and church institutions exercise meaningful civic influence through moral authority, land ownership, and popular trust.']) {
       gaveWay(at(line, ['Priest (resident)', 'Access to parish church']));
       expect(at(line, ['Parish churches (2-5)'])).toBe(`${line} Behind the Merchants.`);
     }

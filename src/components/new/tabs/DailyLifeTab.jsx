@@ -57,8 +57,8 @@ const ENGINE_SLOTS = DAILY_LIFE_PAGE_SLOTS; // the one home of the order (domain
 const RESENTMENT_SLOT = 'commoner_resentments';
 const OWNER_ONLY_SLOT = 'commoner_resentments_dm';
 
-export function DailyLifeTab({ settlement: r, _aiSettlement, publicDossier = false, playerView = false }) {
-  const aiDailyLife = useLiveDailyLife(publicDossier || playerView); // N-16: a reader's page draws from the record it is handed
+export function DailyLifeTab({ settlement: r, _aiSettlement, narratedDay = null, publicDossier = false, playerView = false }) {
+  const aiDailyLife = useLiveDailyLife(publicDossier || playerView) ?? narratedDay; // N-16: a reader's page draws from the record it is handed
   // THE OWNER'S OWN READ (never `publicDossier`, never `playerView`): the one read that carries the owner-only line.
   const ownerRead = !publicDossier && !playerView;
   // The page's slots, derived once from the settlement THIS PAGE IS HANDED (a shared read is handed the shared

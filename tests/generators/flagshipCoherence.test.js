@@ -65,7 +65,7 @@ const hasUnderfundedDefense = (s) => {
   const gates = dp.economicGates || {};
   return Object.values(gates).some((g) => typeof g === 'number' && g < 1) ||
     (typeof dp.readiness?.score === 'number' && dp.readiness.score <= 40) ||
-    /underfunded|poorly maintained|crumbling|disrepair/.test(textOf(dp));
+    /underfunded|short of money|poorly maintained|barely maintained|crumbling|disrepair/.test(textOf(dp));
 };
 
 // (c) black market: the safety profile's crime elements / shadow-economy read.

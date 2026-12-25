@@ -22,7 +22,7 @@
     },
     {
       "id": "government#1",
-      "text": "expensive but conservative merchant dress",
+      "text": "sober, costly merchant dress",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -30,7 +30,7 @@
     },
     {
       "id": "government#2",
-      "text": "a chain of office worn even off-duty",
+      "text": "a chain of office they never take off",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -38,7 +38,7 @@
     },
     {
       "id": "government#3",
-      "text": "court attire with discreet personal touches",
+      "text": "court dress with a few touches of their own",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -46,7 +46,7 @@
     },
     {
       "id": "government#4",
-      "text": "robes cut for a taller predecessor, never altered",
+      "text": "robes made for a taller predecessor",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -54,7 +54,7 @@
     },
     {
       "id": "government#5",
-      "text": "official dress one grade above their actual station",
+      "text": "official dress one rank above their own",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -62,7 +62,7 @@
     },
     {
       "id": "government#6",
-      "text": "sombre official black with a jewelled clasp nobody asks about",
+      "text": "official black with a jewelled clasp",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -70,7 +70,7 @@
     },
     {
       "id": "government#7",
-      "text": "immaculate formal wear that has clearly never seen weather",
+      "text": "formal dress that has clearly never been rained on",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -78,7 +78,7 @@
     },
     {
       "id": "military#0",
-      "text": "functional armour with personal sigils",
+      "text": "plain armour marked with their own sign",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -86,7 +86,7 @@
     },
     {
       "id": "military#1",
-      "text": "guard uniform kept immaculate",
+      "text": "a spotless guard uniform",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -94,7 +94,7 @@
     },
     {
       "id": "military#2",
-      "text": "soldier's practical dress with officer's insignia",
+      "text": "a soldier's plain clothes with an officer's badge",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -102,7 +102,7 @@
     },
     {
       "id": "military#3",
-      "text": "battle-worn plate they haven't replaced",
+      "text": "battered plate armour",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -110,7 +110,7 @@
     },
     {
       "id": "military#4",
-      "text": "a dress uniform kept for funerals, worn thin at the elbows",
+      "text": "a dress uniform worn thin at the elbows",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -118,7 +118,7 @@
     },
     {
       "id": "military#5",
-      "text": "mismatched armour pieces, each from a different campaign",
+      "text": "mismatched armour from several campaigns",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -126,7 +126,7 @@
     },
     {
       "id": "military#6",
-      "text": "a field coat carrying the insignia of a disbanded company",
+      "text": "a field coat with the badge of a disbanded company",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -134,7 +134,7 @@
     },
     {
       "id": "military#7",
-      "text": "civilian dress worn like a uniform: pressed, squared, joyless",
+      "text": "ordinary clothes worn as neatly as a uniform",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -142,7 +142,7 @@
     },
     {
       "id": "religious#0",
-      "text": "religious vestments layered over travelling clothes",
+      "text": "vestments over travelling clothes",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -158,7 +158,7 @@
     },
     {
       "id": "religious#2",
-      "text": "ceremonial attire worn at all times",
+      "text": "ceremonial robes worn every day",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -166,7 +166,7 @@
     },
     {
       "id": "religious#3",
-      "text": "plain devotional dress with one opulent accessory",
+      "text": "plain devotional dress with one costly ornament",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -174,7 +174,7 @@
     },
     {
       "id": "religious#4",
-      "text": "vestments a size too grand for the shrine they serve",
+      "text": "vestments too grand for the shrine they serve",
       "needs": [
         "sacredHouse"
       ],
@@ -184,7 +184,7 @@
     },
     {
       "id": "religious#5",
-      "text": "threadbare robes patched with fabric from finer ones",
+      "text": "threadbare robes patched with finer cloth",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -192,7 +192,7 @@
     },
     {
       "id": "religious#6",
-      "text": "a formal habit with a travel-stained hem never cleaned",
+      "text": "a formal habit with a travel-stained hem",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -200,7 +200,7 @@
     },
     {
       "id": "religious#7",
-      "text": "lay clothes with the collar of the order left visible",
+      "text": "lay clothes with the collar of their order showing",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -208,7 +208,7 @@
     },
     {
       "id": "economy#0",
-      "text": "merchant dress: practical but signalling wealth through material",
+      "text": "practical merchant dress in very good cloth",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -216,7 +216,7 @@
     },
     {
       "id": "economy#1",
-      "text": "guild colours worn with pride",
+      "text": "the colours of their guild",
       "needs": [
         "guild"
       ],
@@ -226,7 +226,7 @@
     },
     {
       "id": "economy#2",
-      "text": "clothes that once cost a fortune and now show the miles",
+      "text": "once costly clothes, worn by long travel",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -234,7 +234,7 @@
     },
     {
       "id": "economy#3",
-      "text": "well-cut but understated trading clothes",
+      "text": "plain, well-cut trading clothes",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -250,7 +250,7 @@
     },
     {
       "id": "economy#5",
-      "text": "foreign-cut clothes from a market they want to be asked about",
+      "text": "foreign clothes they hope to be asked about",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -258,7 +258,7 @@
     },
     {
       "id": "economy#6",
-      "text": "a ledger-keeper's plain dress with ink at the right cuff",
+      "text": "a ledger-keeper's plain dress with ink on the cuff",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -266,7 +266,7 @@
     },
     {
       "id": "economy#7",
-      "text": "last season's fashion maintained with visible determination",
+      "text": "last season's fashion, carefully kept up",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -274,7 +274,7 @@
     },
     {
       "id": "criminal#0",
-      "text": "nondescript working clothes chosen specifically to be forgettable",
+      "text": "working clothes nobody would remember",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -282,7 +282,7 @@
     },
     {
       "id": "criminal#1",
-      "text": "fine clothes worn ironically over rougher garments",
+      "text": "fine clothes over rough ones",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -290,7 +290,7 @@
     },
     {
       "id": "criminal#2",
-      "text": "guard or clergy disguise worn as a habit",
+      "text": "a guard's or a priest's dress, as a disguise",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -298,7 +298,7 @@
     },
     {
       "id": "criminal#3",
-      "text": "whatever is clean (they move frequently)",
+      "text": "whatever is clean, as they move often",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -306,7 +306,7 @@
     },
     {
       "id": "criminal#4",
-      "text": "a dockhand's oilskins over hands too clean for the work",
+      "text": "a dockhand's oilskins, though their hands are clean",
       "needs": [
         "docks"
       ],
@@ -316,7 +316,7 @@
     },
     {
       "id": "criminal#5",
-      "text": "respectable dress exactly average for the street they work",
+      "text": "respectable dress, like everyone else around them",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -332,7 +332,7 @@
     },
     {
       "id": "criminal#7",
-      "text": "a heavy coat worn indoors, contents unexamined",
+      "text": "a heavy coat kept on indoors",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -356,7 +356,7 @@
     },
     {
       "id": "magic#2",
-      "text": "deceptively plain clothes that crackle faintly with residual energy",
+      "text": "plain clothes that crackle when touched",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -364,7 +364,7 @@
     },
     {
       "id": "magic#3",
-      "text": "formal academic dress worn with absent-minded disregard",
+      "text": "formal academic dress, carelessly worn",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -372,7 +372,7 @@
     },
     {
       "id": "magic#4",
-      "text": "robes singed at one cuff and never mended",
+      "text": "robes singed at one cuff",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -388,7 +388,7 @@
     },
     {
       "id": "magic#6",
-      "text": "a scholar's gown two institutions out of date",
+      "text": "a scholar's gown from a house they left long ago",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -404,7 +404,7 @@
     },
     {
       "id": "other#0",
-      "text": "clothes practical for their work with one personal flourish",
+      "text": "working clothes, with one small thing worn for show",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -412,7 +412,7 @@
     },
     {
       "id": "other#1",
-      "text": "travel-worn but well-maintained gear",
+      "text": "worn travelling gear, well looked after",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -428,7 +428,7 @@
     },
     {
       "id": "other#3",
-      "text": "whatever was available (they don't care about dress)",
+      "text": "whatever was nearest to hand",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -436,7 +436,7 @@
     },
     {
       "id": "other#4",
-      "text": "work clothes patched by someone who loved them",
+      "text": "work clothes with many neat patches",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -452,7 +452,7 @@
     },
     {
       "id": "other#6",
-      "text": "dress entirely without signal (deliberately so)",
+      "text": "clothes that say nothing about them",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -460,7 +460,7 @@
     },
     {
       "id": "other#7",
-      "text": "weathered gear maintained past the point of economy",
+      "text": "old gear, mended many times over",
       "needs": [],
       "excludes": [],
       "crisis": [],

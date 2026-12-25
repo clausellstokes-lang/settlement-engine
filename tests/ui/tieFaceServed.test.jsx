@@ -10,6 +10,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { isHideableTie } from '../../src/domain/display/galleryVeil.js';
 import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
 import { PUBLIC_PROSE_LAW, PUBLIC_PROSE_VERSION } from '../../src/domain/display/publicProse.js';
+import { tieKindShown } from '../../src/domain/relationships/cardTies.js';
 import { townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
 import { RelationshipsTab } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import RumorsTab from '../../src/components/new/tabs/RumorsTab.jsx';
@@ -50,7 +51,9 @@ describe('a tie on the served page and in the print', () => {
       expect(text).not.toContain(hidden.description); // anchored: the shown tie's own name is on the same render
     }
     expect(served.relationships.some((t) => t.typeName === shown.typeName)).toBe(true);
-    const kind = shown.typeName.charAt(0) + shown.typeName.slice(1).toLowerCase();
+    // THE WORDING PASS 2026-12-25: a kind of tie prints its own plain name (cardTies.js :: tieKindShown); the record keeps the stored one
+    const kind = tieKindShown(shown.typeName);
+    expect([shown.typeName, kind]).toEqual(['Pragmatic Alliance', 'Allies out of need']);
     expect(print).toContain(`${shown.npc1Name} and ${shown.npc2Name} · ${kind}`);
   });
 });

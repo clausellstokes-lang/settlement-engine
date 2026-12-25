@@ -85,6 +85,7 @@ const COMPOSED = {
   power_desc: 0.5, // where the power stands today follows the line
   tie_description: 0.5, // a person named a second time is named by office
   pressure_pressure_sentence: 0.6, defense_hook_line: 0.6, npc_constraint: 0.6, power_tie_narrative: 0.7, // the forge's own beside the tables'
+  founding_founded_by: 0.95, // the forge's own founders stand beside the tables': the wording pass of 2026-12-25 deals them by their new words, and 14 of the 60 settlements hold one (6 before)
   npc_goal_short: 0.75, npc_goal_long: 0.75, // a quarrel's ground, a good or a second house named in them
   founding_initial_challenge: 0.75, founding_overcoming: 0.75, order_safety_desc: 0.75, guard_guard_effectiveness_desc: 0.75,
 };

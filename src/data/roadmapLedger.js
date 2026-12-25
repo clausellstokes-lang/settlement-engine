@@ -43,7 +43,7 @@ export const ROADMAP_STATUS_LABELS = Object.freeze({
 export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
   {
     id: 'the-dossier',
-    title: 'A settlement that explains itself',
+    title: 'Settlements and their dossiers',
     status: 'available',
     summary: 'Forge a settlement, read why it stands as it does, change it, and share its page with your players.',
   },
@@ -61,7 +61,7 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
   },
   {
     id: 'living-world',
-    title: 'A realm that runs while you are away',
+    title: 'Time in the Realm',
     status: 'building',
     summary: 'Advance time yourself, or have it run on: trade routes shift, and wars start and end if you let them. You can read what changed, and why.',
   },
@@ -73,7 +73,7 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
   },
   {
     id: 'shareable-worlds',
-    title: 'Share a realm, keep your secrets',
+    title: 'Sharing a realm',
     status: 'building',
     summary: 'Share a map or a campaign to the Gallery: anyone can open its public page, and your notes stay private.',
   },
@@ -81,7 +81,7 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
     id: 'the-interpreter',
     title: 'Ask the Surveyor',
     status: 'building',
-    summary: 'The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts, and drafts what you describe, from a god of your own to a whole realm.',
+    summary: 'The Surveyor is the AI you ask about a settlement. It answers from the settlement’s own facts, and drafts what you describe, such as a god of your own or a whole realm.',
   },
   {
     id: 'campaign-import',
@@ -91,7 +91,7 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
   },
   {
     id: 'deep-map',
-    title: 'A settlement that wears its history',
+    title: 'What events leave behind',
     status: 'exploring',
     summary: 'A burned quarter stays scarred, good years raise a new one, and a temple grows after a plague.',
   },

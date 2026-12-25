@@ -18,7 +18,7 @@
  "COMPOSED@(none) ~ src/domain/display/guidanceRegistry.js": { "cls": "LABEL", "why": "guidanceRegistry.js: a help line (save to keep notes)" },
  "COMPOSED@(none) ~ src/domain/dossier/faithReading.js": { "cls": "STATE?", "why": "faithReading.js: the faith dial's band read to a line" },
  "COMPOSED@(none) ~ src/domain/dossier/faithReading.js ~ The faith’s god and the church’s name are yours to set.": { "cls": "LABEL", "why": "empty state: faithReading.js FAITH_YOURS_LINE, where the faith is unnamed" },
- "COMPOSED@(none) ~ src/domain/dossier/faithReading.js ~ Most folk attend the rites through the year.": { "cls": "STATE", "why": "src/domain/dossier/faithReading.js :: observanceOf: the observance dial's band (<= 60) to a fixed line" },
+ "COMPOSED@(none) ~ src/domain/dossier/faithReading.js ~ Most people go to the rites all through the year.": { "cls": "STATE", "why": "src/domain/dossier/faithReading.js :: observanceOf: the observance dial's band (<= 60) to a fixed line" },
  "COMPOSED@(none) ~ src/generators/economy/economicState.js": { "cls": "CATALOGUE", "why": "economicState.js: an income source's name and definition" },
  "COMPOSED@(none) ~ src/generators/economy/incomeLineSiblings.js": { "cls": "CATALOGUE", "why": "incomeLineSiblings.js: an income line's name and definition" },
  "COMPOSED@(none) ~ unfound": { "cls": "LABEL?", "why": "a heading-less bag of a tab's lines (no module found) whose commonest is the page's furniture: a help line, a caption, a filter bar" },

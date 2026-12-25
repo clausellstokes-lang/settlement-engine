@@ -11,6 +11,7 @@ import { tensionDescriptionShown } from '../display/tensionDescriptionShown.js';
 import { townPrinted } from '../display/townPrinted.js';
 import { withStop } from '../display/townText.js';
 import { partAt } from './partFields.js';
+import { writtenField } from '../display/writtenWords.js';
 
 /**
  * @param {any} record the saved record @param {string} address the part's address
@@ -25,6 +26,8 @@ export function partWordsShown(record, address, field, words) {
 function mended(record, address, field, words) {
   const found = partAt(record, address);
   if (!found) return words;
+  const written = writtenField(found.part, field);
+  if (written) return written; // SAMPLE WORDS: the text that stands on the page is the one the maker finds here
   const [key] = field;
   if (key === 'plotHooks' || (found.kind === 'event' && key === 'description')) return withStop(words);
   if (found.kind === 'tension' && key === 'description') return String(tensionDescriptionShown(record, found.part));

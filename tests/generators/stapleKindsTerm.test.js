@@ -108,10 +108,10 @@ describe('the shortfall lowers food security', () => {
 describe('the plain line', () => {
   const town = (staple) => ({ economicState: { foodSecurity: { foodRecord: { foodwaysLine: 'Its own food is the day\'s catch.', foodSources: ['fish'], staple } } } });
   it('a place short of its kinds prints one plain line after its foodways', () => {
-    expect(foodwaysLineOf(town({ short: 1, lean: false }))).toBe('Its own food is the day\'s catch. Its table lacks variety for a place of its size.');
+    expect(foodwaysLineOf(town({ short: 1, lean: false }))).toBe('Its own food is the day\'s catch. It has few kinds of food for a place of its size.');
   });
   it('a thorp with its one kind is lean in words, and not short', () => {
-    expect(foodwaysLineOf(town({ short: 0, lean: true }))).toBe('Its own food is the day\'s catch. Its table is lean.');
+    expect(foodwaysLineOf(town({ short: 0, lean: true }))).toBe('Its own food is the day\'s catch. Its food does not vary much.');
   });
   it('a place that meets its kinds, and an old town, print no new line', () => {
     expect(foodwaysLineOf(town({ short: 0, lean: false }))).toBe('Its own food is the day\'s catch.');

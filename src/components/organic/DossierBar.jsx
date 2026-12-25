@@ -55,12 +55,13 @@ import './dossierBar.css';
  * words (`updated`, the Library card's date in the Gallery's form, galleryUtils.js :: formatDate); no other page prints it.
  * CREATED ON (the owner's order of 08:49 UTC on 2026-12-23, "remove the word saved in the black bar. Rather above the last updated line
  * have a created on line"): above that line, in the same letters, "Created on" and the day the host hands as `created`; a day that is
- * not known prints no line. The chip handed as `chip` prints "Canon" alone and nothing on a settlement not yet canon (PhaseBadge.jsx).
+ * not known prints no line. A SAMPLE SETTLEMENT'S PAIR (SAMPLE WORDS, 2026-12-25): its host hands `pair`, the choice of text drawn whole
+ * (dossier/SampleTextPair.jsx), and it stands where a narrated town's choice stands; never both. The chip handed as `chip` prints "Canon" alone and nothing on a settlement not yet canon (PhaseBadge.jsx).
  */
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
   aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,
-  narrated = null, chip = null, visit = null, word = null, updated = null, created = null }) {
+  narrated = null, chip = null, visit = null, word = null, updated = null, created = null, pair = null }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -105,8 +106,8 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
   return (
     <div className="lk-db" data-dark-bar="">
       {!named && seal}
-      <div className={['lk-db__id', choice && 'lk-db__id--wide', row && 'lk-db__id--row'].filter(Boolean).join(' ')}>
-        {(named || choice) && (
+      <div className={['lk-db__id', (choice || pair) && 'lk-db__id--wide', row && 'lk-db__id--row'].filter(Boolean).join(' ')}>
+        {(named || choice || pair) && (
           <div className="lk-db__nameline">
             {named && <div className="lk-db__name">{name}</div>}
             {named && seal}
@@ -117,6 +118,7 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
                 ))}
               </span>
             )}
+            {!choice && pair}
           </div>
         )}
         <div className={visit ? 'lk-db__facts lk-db__row' : 'lk-db__facts'}>

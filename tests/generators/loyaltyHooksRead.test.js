@@ -17,7 +17,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
 /** @param {string} pool @param {RegExp} text */
 const rowOf = (pool, text) => /** @type {any[]} */ (/** @type {any} */ (NPC_FACTION_LOYALTY)[pool]).find((l) => text.test(typeof l === 'string' ? l : l.text));
-const MERCHANT = /^A merchant they spoke against /, CRAFTSMAN = /^Their master craftsman is talking/, FEES = /^Someone is collecting fees in their name/, POST = /^They promised the same post to two people/, AUDITOR = /an auditor is coming to read it\.$/;
+const MERCHANT = /^A merchant they spoke against /, CRAFTSMAN = /^They have said nothing yet about their master craftsman talking to a rival/, FEES = /^Someone collects fees in their name/, POST = /^They promised the same post to two people/, AUDITOR = /^An auditor is coming to read a ledger/;
 
 describe('A1 the rows declare what they name', () => {
   it('each row needs what it names (every row)', () => {

@@ -21,7 +21,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.germanic.architecturalDetails[0]",
-          "text": "half-timbered upper floors project above the busier lanes",
+          "text": "half-timbered upper floors lean out over the busier lanes",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -30,7 +30,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.germanic.architecturalDetails[1]",
-          "text": "steep roofs, enclosed craft yards, and carved lintels mark the older wards",
+          "text": "the older wards have steep roofs, carved lintels, and craft yards shut in behind them",
           "needs": [
             "tier: ≥ town"
           ],
@@ -41,7 +41,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.germanic.architecturalDetails[2]",
-          "text": "one broad street leading up to the hall organizes the settlement centre",
+          "text": "one broad street leads up through the middle to the hall",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -67,7 +67,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.latin.architecturalDetails[0]",
-          "text": "arcaded market fronts define the principal square",
+          "text": "market arcades run round the principal square",
           "needs": [
             "market",
             "tier: ≥ village"
@@ -79,7 +79,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.latin.architecturalDetails[1]",
-          "text": "warm tile roofs and enclosed courtyards break up the stone streets",
+          "text": "houses with tiled roofs and closed courtyards line the stone streets",
           "needs": [
             "tier: ≥ town"
           ],
@@ -90,7 +90,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.latin.architecturalDetails[2]",
-          "text": "fountains, steps, and reused columns give the civic centre a layered age",
+          "text": "old columns have been built into the steps and fountains at the centre",
           "needs": [
             "tier: ≥ village"
           ],
@@ -118,7 +118,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.celtic.architecturalDetails[0]",
-          "text": "earth-banked enclosures and older rounded foundations remain visible between newer halls",
+          "text": "old round foundations and earth banks still show between the newer halls",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -136,7 +136,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.celtic.architecturalDetails[2]",
-          "text": "the settlement follows the contours of the land instead of a surveyed grid",
+          "text": "the houses follow the lie of the land",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -162,7 +162,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.arabic.architecturalDetails[0]",
-          "text": "shaded arcades and latticed upper windows soften the market streets",
+          "text": "the market streets are shaded by arcades, with latticed windows above",
           "needs": [
             "market",
             "tier: ≥ village"
@@ -174,7 +174,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.arabic.architecturalDetails[1]",
-          "text": "courtyard gates reveal planted interiors and carefully managed water",
+          "text": "through a courtyard gate you see planted beds and water",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -183,7 +183,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.arabic.architecturalDetails[2]",
-          "text": "caravan courts and covered lanes make movement through the merchant quarter deliberate",
+          "text": "covered lanes lead from one caravan court to the next through the merchant quarter",
           "needs": [
             "market",
             "tier: ≥ town"
@@ -215,7 +215,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.norse.architecturalDetails[0]",
-          "text": "carved roof beams and long hall ridges dominate the older quarter",
+          "text": "long halls with carved roof beams fill the older quarter",
           "needs": [
             "tier: ≥ town"
           ],
@@ -226,7 +226,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.norse.architecturalDetails[1]",
-          "text": "turf roofs and timber sheds gather behind the working waterfront",
+          "text": "turf-roofed houses and timber sheds crowd behind the waterfront",
           "needs": [
             "navigable"
           ],
@@ -265,7 +265,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.slavic.architecturalDetails[0]",
-          "text": "painted timber fronts and enclosed garden plots line the older lanes",
+          "text": "the older lanes have painted timber fronts and fenced gardens",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -274,7 +274,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.slavic.architecturalDetails[1]",
-          "text": "a communal green, bathhouse, and well bind several household compounds together",
+          "text": "several household compounds share a green, a bathhouse, and a well",
           "needs": [
             "institution: bathhouse"
           ],
@@ -285,7 +285,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.slavic.architecturalDetails[2]",
-          "text": "palisade lines and river stairs reveal successive stages of expansion",
+          "text": "old palisade lines and river stairs show where the edge used to be",
           "needs": [
             "palisade",
             "river",
@@ -315,7 +315,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.east_asian.architecturalDetails[0]",
-          "text": "tiled rooflines and enclosed courts create a measured rhythm along the main axis",
+          "text": "tiled roofs and closed courts stand in line along the main way",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -324,7 +324,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.east_asian.architecturalDetails[1]",
-          "text": "ward gates, shop fronts, and planted courtyards divide public from household space",
+          "text": "shop fronts face the street, and behind the ward gates are planted courtyards",
           "needs": [
             "tier: ≥ town"
           ],
@@ -374,7 +374,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.mesoamerican.architecturalDetails[1]",
-          "text": "terraces, plastered platforms, and residential compounds step with the terrain",
+          "text": "terraces and plastered house platforms follow the rise and fall of the ground",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -383,7 +383,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.mesoamerican.architecturalDetails[2]",
-          "text": "causeways and managed water divide the settlement into organized neighbourhoods",
+          "text": "causeways and water channels divide one neighbourhood from the next",
           "needs": [
             "tier: ≥ town"
           ],
@@ -413,7 +413,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.south_asian.architecturalDetails[0]",
-          "text": "shaded bazaar fronts open towards tanks, wells, and neighbourhood shrines",
+          "text": "shaded bazaar fronts face the tanks, the wells, and the neighbourhood shrines",
           "needs": [
             "market",
             "institution: temple",
@@ -426,7 +426,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.south_asian.architecturalDetails[1]",
-          "text": "carved stone, plastered courtyards, and workshop lanes layer sacred and commercial space",
+          "text": "carved stone and plastered courtyards stand among the workshop lanes",
           "needs": [
             "market",
             "tier: ≥ village"
@@ -438,7 +438,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.south_asian.architecturalDetails[2]",
-          "text": "occupational quarters cluster around shared wells and water channels",
+          "text": "each trade has its quarter, built round a shared well or channel",
           "needs": [
             "tier: ≥ town"
           ],
@@ -466,7 +466,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.steppe.architecturalDetails[0]",
-          "text": "corrals and open assembly ground occupy as much space as the permanent halls",
+          "text": "the corrals and the open assembly ground take up as much room as the halls",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -475,7 +475,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.steppe.architecturalDetails[1]",
-          "text": "storehouses and caravan yards mark the boundary between settlement and seasonal encampment",
+          "text": "storehouses and caravan yards stand between the houses and the seasonal camp",
           "needs": [],
           "excludes": [
             "route: isolated"
@@ -488,7 +488,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.steppe.architecturalDetails[2]",
-          "text": "broad lanes are sized for herds, carts, and mounted movement",
+          "text": "the lanes are broad enough for herds, carts, and riders",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -514,7 +514,7 @@
       "lines": [
         {
           "lineId": "CULTURE_PROFILES.greek.architecturalDetails[0]",
-          "text": "a colonnaded market edge frames the busiest civic ground",
+          "text": "a colonnade runs along the edge of the market, where it is busiest",
           "needs": [
             "market",
             "tier: ≥ village"
@@ -526,7 +526,7 @@
         },
         {
           "lineId": "CULTURE_PROFILES.greek.architecturalDetails[1]",
-          "text": "whitewashed courts and stone steps catch the light between the houses",
+          "text": "whitewashed courts and stone steps lie between the houses",
           "needs": [],
           "excludes": [],
           "crisis": null,

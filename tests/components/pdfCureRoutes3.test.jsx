@@ -15,6 +15,7 @@
  *     town lives by, not its export list). It also prints on a PLAYERS' surface, the public dossier's drawer (PipelineRail
  *     handed the served record): there it names the exports that page prints (85 of 600 moved).
  */
+import { chainsOnPage } from '../../src/domain/display/chainsOnPage.js';
 import { printedName } from '../../src/domain/display/printedNames.js';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 
@@ -73,8 +74,9 @@ const cellsOf = (town) => leaves(EconomicsTrade({ settlement: town, narrativeMod
 /** What each printed chain's card prints, in the table's order (a card with no output has no cell).
  * RE-AIMED 2026-12-22 (RUN 2, the owner's word of 02:25 UTC that day, lists A to Z; rows 164 to 173 of the lists, 6683048c09): the chains by their printed
  * names and each chain's goods by theirs. @param {any} town */
-const cardsOf = (town) => orderByName((town.economicState.activeChains || []).filter((/** @type {any} */ c) => chainPrintName(c, town).label), (/** @type {any} */ c) => chainPrintName(c, town).label)
-  .map((/** @type {any} */ c) => orderByName(chainOutputsOnCard(c, town).map((/** @type {any} */ o) => printedName(goodNamePrinted(label(o)))).filter(Boolean), (/** @type {string} */ o) => o).join(', ')).filter(Boolean); // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
+// RE-KEYED (the economics-true order, E5): the chains are the ones a page prints, and the printed dossier is the owner's
+const cardsOf = (town) => orderByName(chainsOnPage(town).filter((/** @type {any} */ c) => chainPrintName(c, town).label), (/** @type {any} */ c) => chainPrintName(c, town).label)
+  .map((/** @type {any} */ c) => orderByName(chainOutputsOnCard(c, town, { audience: 'owner' }).map((/** @type {any} */ o) => printedName(goodNamePrinted(label(o)))).filter(Boolean), (/** @type {string} */ o) => o).join(', ')).filter(Boolean); // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
 /** The rail's text. @param {any} [settlement] */
 const railText = (settlement) => { const { container } = render(<PipelineRail settlement={settlement} />); const text = container.textContent || ''; cleanup(); return text; };
 
@@ -132,8 +134,8 @@ describe('MS-1 ROUTES 3: each twin of a card reads the card\'s reader; the impor
     const town = birth('pdfcure-thorp-82', 'thorp');
     const guide = JSON.stringify(composeSettlementQuickGuide(town));
     expect(town.economicState.primaryExports, 'the record trades (non-vacuity)').toContain('Transit trade');
-    expect(guide).toContain('half-settled and half-moving, held by clan.');
-    expectAbsentWithAnchor(guide, 'held by clan and caravan', 'half-settled and half-moving', 'the guide');
+    expect(guide).toContain('half settled and half on the move, held by clan.');
+    expectAbsentWithAnchor(guide, 'held by clan and caravan', 'half settled and half on the move', 'the guide');
   }, 60000);
 
   test('"It survives by": the players\' rail names the exports its page prints; the owner\'s reading stays the record\'s (Maghworth)', () => {

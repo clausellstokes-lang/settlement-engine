@@ -159,7 +159,7 @@ function QuickStart() {
       <p>No account is needed until you save. If you create one then, the settlement waits, and is saved once you are signed in.</p>
       <ol className="guide-steps">
         <Step>Open <Q>Forge</Q> and press <Q>Forge a settlement</Q>. Signed in, choose a size first: the button then reads <Q>Forge a town</Q>, or whatever size you chose.</Step>
-        <Step>When the settlement opens, press <Q>Save to Library</Q> under <Q>Actions</Q>: beside the page or, on a smaller screen, under the list of pages.</Step>
+        <Step>When the settlement opens, press <Q>Save to Library</Q> under <Q>Actions</Q>: beside the page or, on a smaller screen, beside the search.</Step>
       </ol>
       <p>Without an account you forge {DEFAULT_DAILY_FULL_CAP} {t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany')} a day, its conditions left to chance, and it is kept only if you save it. The <Q>Sample settlements</Q> do not count.</p>
       <p>With an account you can forge one after another, but only what you save is kept: save a settlement before you leave its page.</p>
@@ -192,7 +192,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
   { group: 'world', label: 'World', tabs: [
     ['npcs', 'NPCs', 'Everyone of note, with their place in a power, what they want and what they hide.'],
     ['relationships', 'Relationships', 'Who is tied to whom, and what is at stake in each conflict.'],
-    ['daily_life', 'Daily life', 'An ordinary day here, from the work before dawn to what nobody says aloud.'],
+    ['daily_life', 'Daily life', 'An ordinary day here, and what people will not talk about.'],
     ['traditions', 'Traditions', 'Festivals and rites: when each is kept, and why.'],
     ['history', 'History', 'The founding and what has happened since, down to the tensions of today.'],
     ['rumors', 'Rumours', 'What is being said. Only you are told whether it is true.'],
@@ -255,7 +255,7 @@ function ChangeSettlement() {
         <p>Under <Q>Notes</Q>, the <Q>Chronicle</Q> lists every change you have made, with what stood there before.</p>
         <p>Every day at 9 a.m. Eastern, a version is kept if the settlement has changed. Each one stays for 30 days. You find them on the <Q>Versions</Q> page, beside the <Q>Chronicle</Q>. To keep one yourself, press <Q>Take a snapshot</Q> under <Q>Actions</Q> there.</p>
         <p>Choose a version and press <Q>Preview</Q> to walk through the settlement as it was. <Q>Restore</Q> brings it back: every page, every person and your own words. Your notes stay as they are. If the settlement is shared, what comes back may be hidden from readers until you show it.</p>
-        <p>Changed your mind? <Q>Undo</Q> takes a restore back like any other change.</p>
+        <p><Q>Undo</Q> takes a restore back like any other change.</p>
       </div>
       <div className="guide-group">
         <SubHead id="change-a-text">Change a text</SubHead>
@@ -273,7 +273,7 @@ function ChangeSettlement() {
         <SubHead id="change-an-npc">Change an NPC or a name</SubHead>
         <ol className="guide-steps">
           <Step>On <Q>NPCs</Q>, press the quill beside the NPC.</Step>
-          <Step>Write over a line, or press one of the <Q>Suggestions</Q> under it. The die beside that heading brings others.</Step>
+          <Step>Write over a line, or press one of the <Q>Suggestions</Q> under it. The die beside that heading brings others. You can choose several for <Q>Temperament</Q> and <Q>Flaw</Q>.</Step>
           <Step>Press <Q>Save</Q>.</Step>
         </ol>
         <p>To delete an NPC, go to <Q>Delete</Q> at the foot of their page, press <Q>Yes</Q>, then <Q>Save</Q>. When a ruler goes, <Q>What changes</Q> names who takes the seat.</p>
@@ -309,6 +309,7 @@ function ChangeSettlement() {
         <p>A name in red would not normally be here, and the page says why.</p>
         <p>Beside each resource the settlement has stand two more words, <Q>Abundant</Q> and <Q>Depleted</Q>. Press one to set it, and press it again to take it back.</p>
         <p>One change may bring others, and <Q>What changes</Q> lists them. A famine brings the Grain Holders, a power of its own; the granary’s keeper goes with the granary.</p>
+        <p>Take off an import, and what is made from it costs three times as much or is not sold, unless it can be had another way.</p>
         <p>Add back an institution you removed, and its people come back with it.</p>
         <p>With Cartographer, the quill on an institution’s <Q>Backs</Q> line sets how far it backs each power, and that can change who has the most influence.</p>
       </div>
@@ -548,7 +549,7 @@ export default function HowToUse() {
   // literal header prop token in JSX) never sees it. Object keys use a colon.
   const header = {
     title: voiced ? VOICED_HEADER.title : 'Guide',
-    subtitle: voiced ? VOICED_HEADER.subtitleLead : 'What to press, from your first settlement to the night you run it.',
+    subtitle: voiced ? VOICED_HEADER.subtitleLead : 'How to forge a settlement, change it, share it and take it to the table.',
   };
 
   return (

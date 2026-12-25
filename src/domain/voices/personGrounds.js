@@ -212,7 +212,7 @@ export function personGroundsOf(s, npc, page, work) {
 /** The family of a person's temperament (`TEMPER_FAMILY`), read from the first of flaw, dominant and modifier that has one, or ''. @param {Record<string, any>} npc @returns {string} */
 export function temperFamilyOf(npc) {
   const p = npc.personality && typeof npc.personality === 'object' ? npc.personality : {};
-  const cluster = [p.flaw, p.dominant, p.modifier].map(str).map((w) => (Object.hasOwn(PERSONALITY_CLUSTER_OF, w) ? PERSONALITY_CLUSTER_OF[/** @type {keyof typeof PERSONALITY_CLUSTER_OF} */ (w)] : '')).find(Boolean);
+  const cluster = [p.flaw, p.dominant, p.modifier].flatMap(traitWords).map((w) => (Object.hasOwn(PERSONALITY_CLUSTER_OF, w) ? PERSONALITY_CLUSTER_OF[/** @type {keyof typeof PERSONALITY_CLUSTER_OF} */ (w)] : '')).find(Boolean);
   return cluster && Object.hasOwn(TEMPER_FAMILY, cluster) ? TEMPER_FAMILY[cluster] : '';
 }
 
@@ -353,3 +353,4 @@ export function hearthGroundOf(s, npc, page) {
   if (!options.length || placeDraw(`${key}.holds::${id}`) >= VOICES_TUNING.hearth.odds) return null;
   return options[Math.floor(placeDraw(`${key}.which::${id}`) * options.length)];
 }
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

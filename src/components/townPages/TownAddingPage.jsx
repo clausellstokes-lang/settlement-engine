@@ -22,7 +22,7 @@ import { TOWN_PAGE_WORDS as W, goodTells, refusalLine, mayStopLine, goneAlready 
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
-import SaveLine from './SaveLine.jsx';
+import SaveLine, { RowLines } from './SaveLine.jsx';
 import TownPersonPage from './TownPersonPage.jsx';
 import TownBacksPage from './TownBacksPage.jsx';
 import TownPowersPage from './TownPowersPage.jsx';
@@ -39,7 +39,8 @@ import { useChosenSteps, tellTogether } from './useChosenSteps.js';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
 import { institutionFit } from '../../domain/townEdit/institutionFit.js';
 import { heldEntries, heldTold } from './heldNames.js'; import { countPicked, measureSaved } from './pickedNames.js'; // REMOVING 1
-import WhatChanges, { toldOf } from './WhatChanges.jsx';
+import WhatChanges from './WhatChanges.jsx';
+import { toldWhole } from './toldWhole.js';
 import { aToZ, crisisName, forItsSize, instName, summary } from './changeSummary.js';
 
 /**
@@ -167,7 +168,7 @@ function AddingPage({ kind, saveId, onClose }) {
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
   // THE SIZE SHOWN (NO FOLDS, F1): the town's own until a maker presses another; null is all sizes
   const [sizePressed, setSize] = useState(/** @type {string | null | undefined} */ (undefined));
-  const [shown, setShown] = useState(/** @type {null | ReturnType<typeof toldOf>} */ (null));
+  const [shown, setShown] = useState(/** @type {null | ReturnType<typeof toldWhole>} */ (null));
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
   const [saving, setSaving] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
@@ -177,7 +178,7 @@ function AddingPage({ kind, saveId, onClose }) {
   const teller = useTeller();
   const closedRef = useRef(false);
 
-  const base = row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null;
+  const base = useTelling(row && row.settlement && typeof row.settlement === 'object' ? row.settlement : null); // SAMPLE WORDS: a held name is told in the words its own page prints
   const town = base?.name || '';
   const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
   const size = sizePressed !== undefined ? sizePressed : SIZES.includes(String(base?.tier)) ? String(base?.tier) : null;
@@ -244,9 +245,9 @@ function AddingPage({ kind, saveId, onClose }) {
   // WHAT IS CHOSEN (NO FOLDS, G3): several at once, each a step of the working copy (useChosenSteps.js). What follows from them
   // together is told when every press is worked.
   const { chosen, refused, working, press } = useChosenSteps(get, set, (laid) => {
-    setShown(laid.length ? toldOf(tellTogether(laid), (line) => laid.some((c) => line.op === (String(c.change.kind).startsWith('remove') ? 'remove' : 'add') && isChoice(line.thing, c.change)),
+    setShown(laid.length ? toldWhole(tellTogether(laid), (line) => laid.some((c) => line.op === (String(c.change.kind).startsWith('remove') ? 'remove' : 'add') && isChoice(line.thing, c.change)),
       base, selectTownEdit(get())?.town?.settlement,
-      (told, before, after) => summary(told, before, after, { withRole: true, beside: laid.filter((c) => String(c.change.kind).endsWith('-institution')).map((c) => String(c.change.name)) })) : null);
+      (told, before, after) => summary(told, before, after, { withRole: true, beside: laid.filter((c) => String(c.change.kind).endsWith('-institution')).map((c) => String(c.change.name)) }), { things: true }) : null);
   });
   const count = chosen.length;
   // BLACK IS WHAT THE SETTLEMENT WILL HAVE: its own names but those pressed out, and those pressed in
@@ -329,7 +330,7 @@ function AddingPage({ kind, saveId, onClose }) {
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
       <div className="ek-page__top">
-        <h2 className="ek-page__heading">{heading}</h2>
+        <h2 className="ek-page__heading">{heading}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} lead={W.savePlaceNames} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, town)}</p>}
       </div>
@@ -377,3 +378,4 @@ function AddingPage({ kind, saveId, onClose }) {
     </Surface>
   );
 }
+import { useTelling } from '../dossier/useSampleWords.js';

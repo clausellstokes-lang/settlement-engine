@@ -32,27 +32,29 @@ const bornCensus = (/** @type {string} */ seed) => {
  * @type {Record<string, { aftermath: RegExp, live: RegExp }>}
  */
 const WORDS = {
-  plague_years: { aftermath: /moved through the settlement|plague pit|Quarantine hardliners|The bereaved and the blamed|survivors remember/, live: /Fear of sickness runs through the settlement/ },
-  great_fire: { aftermath: /consumed .* across whole districts|Rebuilders and profiteers|seeking someone to blame|Rebuilding uncovered|The fire spared/, live: /Fire is the settlement's standing fear/ },
-  great_flood: { aftermath: /Waters rose with little warning|Displaced families|Those who profited from the redrawing|washed away/, live: /Rising water is the settlement's standing fear/ },
+  plague_years: { aftermath: /went through the settlement|plague pit|Quarantine hardliners|The bereaved and the blamed|survivors remember/, live: /Any fever here frightens people into quarrelling/ },
+  great_fire: { aftermath: /consumed .* across whole districts|Rebuilders and profiteers|seeking someone to blame|Rebuilding uncovered|The fire took exactly the houses/, live: /People here are afraid of fire/ },
+  great_flood: { aftermath: /The water rose with little warning|Displaced families|Those who profited from the redrawing|washed away/, live: /Every wet season people here watch the water/ },
   popular_uprising: { aftermath: /rose against the ruling powers|Former rebels|The restored order|informed on the rebels|The uprising was funded/, live: /The common people are pressing those in charge/ },
-  tyranny: { aftermath: /seized power through|Old loyalists|Those who suffered under the regime|The tyrant's private records|confiscated was never returned/, live: /Whether one person is taking more power than anyone granted/ },
-  wild_magic: { aftermath: /left its mark on|The changed and their descendants|Scholars studying the residue|The surge was no accident|touched by the surge/, live: /Strange flares of magic come without warning/ },
-  trade_collapse: { aftermath: /failed, and the wealth it once carried drained away|Displaced traders|profited from the diversion|swears the collapse was arranged/, live: /Whether the trade the settlement lives on is about to fail/ },
+  tyranny: { aftermath: /seized power through|Old loyalists|Those who suffered under the regime|The tyrant's private records|confiscated was never returned/, live: /Some say that one person is taking more power than anyone granted/ },
+  wild_magic: { aftermath: /surge of magic struck|The changed and their descendants|Scholars studying the residue|The surge came from an experiment|touched by the surge/, live: /Strange flares of magic come without warning/ },
+  trade_collapse: { aftermath: /failed, and within a few hard years the money was gone|Displaced traders|profited from the diversion|swears the collapse was arranged/, live: /Some here say that the trade the settlement lives on is about to fail/ },
   market_crash: { aftermath: /collapsed almost overnight|Ruined speculators|Those who sold in time|survived the crash/, live: /Talk of a coming crash in/ },
-  heresy_trial: { aftermath: /split the faithful and drew in|convicted the heretic|seized during the trial|condemned doctrine/, live: /An accusation of heresy against a prominent figure is splitting the faithful/ },
-  pilgrimage_surge: { aftermath: /drew pilgrims in numbers|Temple beneficiaries|Overwhelmed old residents|The pilgrim trade made/, live: /A claimed miracle is splitting the settlement/ },
+  heresy_trial: { aftermath: /split the faithful, and the secular authorities took sides|convicted the heretic|seized during the trial|condemned doctrine/, live: /An accusation of heresy against a prominent figure is splitting the faithful/ },
+  pilgrimage_surge: { aftermath: /drew more pilgrims than the settlement could hold|Temple beneficiaries|Overwhelmed old residents|The pilgrim trade made/, live: /There is talk of a miracle here, and people cannot agree/ },
 };
 
 // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
 // each seed is the lowest of its family that holds the row's premise and prints its words. Moved: plague_years r2r-thorp-4 -> r2r-thorp-7; plague_years r2s-slave_revolt-metropolis-1 -> r2s-slave_revolt-metropolis-121; great_fire r2s-infiltrated-metropolis-3 -> r2s-infiltrated-metropolis-11; great_flood r2r-thorp-15 -> r2r-thorp-2; great_flood r2s-famine-metropolis-2 -> r2s-famine-metropolis-41; popular_uprising r2r-thorp-23 -> r2r-thorp-18; popular_uprising r2s-plague_onset-metropolis-1 -> r2s-plague_onset-metropolis-59; tyranny r2r-thorp-20 -> r2r-thorp-85; tyranny r2s-succession_void-metropolis-2 -> r2s-succession_void-metropolis-42; wild_magic r2s-under_siege-city-1 -> r2s-under_siege-city-19; trade_collapse r2r-thorp-26 -> r2r-thorp-107; trade_collapse r2r-metropolis-3 -> r2r-metropolis-34; market_crash r2r-town-39 -> r2r-town-108; market_crash r2s-infiltrated-city-2 -> r2s-infiltrated-city-139; heresy_trial r2s-religious_conversion-city-2 -> r2s-religious_conversion-city-52; pilgrimage_surge r2r-hamlet-6 -> r2r-hamlet-128; pilgrimage_surge r2s-monster_pressure-metropolis-1 -> r2s-monster_pressure-metropolis-14.
+// RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): each by the rule above, the lowest of its family: great_flood r2r-thorp-2 -> 108,
+// heresy_trial r2r-hamlet-25 -> 63, pilgrimage_surge r2s-monster_pressure-metropolis-14 -> 27.
 /** [seed, type]: the smallest and the largest census town holding the type's tension with no event of it on the timeline */
 const UNANCHORED = [
   // 2026-12-22: today's settlements (the seat law 3 and the names re-dealt the draw): uprising's and collapse's largest
   // and heresy's smallest are the next that hold their tension; each type keeps its two.
   ['r2r-thorp-7', 'plague_years'], ['r2s-slave_revolt-metropolis-121', 'plague_years'],
   ['r2r-thorp-9', 'great_fire'], ['r2s-infiltrated-metropolis-11', 'great_fire'],
-  ['r2r-thorp-2', 'great_flood'], ['r2s-famine-metropolis-41', 'great_flood'],
+  ['r2r-thorp-108', 'great_flood'], ['r2s-famine-metropolis-41', 'great_flood'],
   ['r2r-thorp-18', 'popular_uprising'], ['r2s-plague_onset-metropolis-59', 'popular_uprising'],
   ['r2r-thorp-85', 'tyranny'], ['r2s-succession_void-metropolis-42', 'tyranny'],
   ['r2s-occupied-thorp-0', 'wild_magic'], ['r2s-under_siege-city-19', 'wild_magic'],
@@ -60,8 +62,8 @@ const UNANCHORED = [
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-town-16 lit holds no market_crash;
   // the smallest census town (by size, then population) holding it unanchored, lit, is r2r-town-39. The largest is kept.
   ['r2r-town-108', 'market_crash'], ['r2s-infiltrated-city-139', 'market_crash'],
-  ['r2r-hamlet-25', 'heresy_trial'], ['r2s-religious_conversion-city-52', 'heresy_trial'],
-  ['r2r-hamlet-128', 'pilgrimage_surge'], ['r2s-monster_pressure-metropolis-14', 'pilgrimage_surge'],
+  ['r2r-hamlet-63', 'heresy_trial'], ['r2s-religious_conversion-city-52', 'heresy_trial'],
+  ['r2r-hamlet-128', 'pilgrimage_surge'], ['r2s-monster_pressure-metropolis-27', 'pilgrimage_surge'],
 ];
 /** [seed, type]: a census town holding the type's tension WITH its own event on the timeline (within living memory) */
 // (no r2s-famine-village of 0..399 keeps the event of its pilgrimage tension: the next village family of the file)

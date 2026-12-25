@@ -21,33 +21,33 @@ describe('a clause that names a house reads the roster', () => {
     const line = cultureScopeLine(town('arabic', 'Arabic-inspired', 'thorp', 16,
       ['Subsistence farming', 'Access to external mill', 'Wayside shrine', 'Access to parish church', 'Burial ground', 'Water source']));
     expect(line).toContain('built around courtyards');
-    for (const word of ['waterworks', 'endowed']) expectAbsentWithAnchor(line, word, 'built around courtyards', '#1');
+    for (const word of ['waterworks', 'endow']) expectAbsentWithAnchor(line, word, 'built around courtyards', '#1');
   });
   test('the guard: a town with an aqueduct and a parish church keeps both', () => {
     const line = cultureScopeLine(town('arabic', 'Arabic-inspired', 'town', 1800, ['Aqueduct or water system', 'Parish churches (2-5)', 'Market square']));
-    expect(line).toContain('courtyards and waterworks, on endowed institutions');
+    expect(line).toContain('courtyards and waterworks, living on endowments');
   });
   test('#234: "under temple and guild" with no guild on the roster', () => {
     const line = cultureScopeLine(town('south_asian', 'South-Asian-inspired', 'town', 1500, ['Temple', 'Market square']));
     expect(line).toContain('under the temple');
     expectAbsentWithAnchor(line, 'guild', 'under the temple', '#234');
   });
-  test('a mesoamerican town with no waterworks: "tribute and market"', () => {
+  test('a mesoamerican town with no waterworks: "tribute and a market"', () => {
     const line = cultureScopeLine(town('mesoamerican', 'Mesoamerican-inspired', 'town', 900, ['Market square', 'Temple']));
-    expect(line).toContain('tribute and market');
-    expectAbsentWithAnchor(line, 'waterworks', 'tribute and market', 'no waterworks');
+    expect(line).toContain('tribute and a market');
+    expectAbsentWithAnchor(line, 'waterworks', 'tribute and a market', 'no waterworks');
   });
 });
 
 describe('an office reads the roster, and is not printed in a small place', () => {
   test('rww-hamlet-succession_void-1: no "bureau" in a hamlet of 31', () => {
     const line = cultureScopeLine(town('east_asian', 'East-Asian-inspired', 'hamlet', 31, ["Lord's steward", 'Dwellings (1-8)']));
-    expect(line).toContain('ordered by lineage');
-    for (const word of ['bureau', 'wards']) expectAbsentWithAnchor(line, word, 'ordered by lineage', 'rww-hamlet-succession_void-1');
+    expect(line).toContain('kept in order by old families');
+    for (const word of ['bureau', 'wards']) expectAbsentWithAnchor(line, word, 'kept in order by old families', 'rww-hamlet-succession_void-1');
   });
   test('the guard: a town with a town hall keeps its bureaux', () => {
     const line = cultureScopeLine(town('east_asian', 'East-Asian-inspired', 'town', 2000, ['Town hall']));
-    expect(line).toContain('ordered by bureau and lineage');
+    expect(line).toContain('kept in order by officials and old families');
   });
   test('#513: "run by civic association" under a lord\'s appointee', () => {
     const line = cultureScopeLine(town('greek', 'Greek-inspired', 'town', 1600, ['Market square'], { powerStructure: { government: 'Feudal Appointee', factions: [] } }));
@@ -61,7 +61,7 @@ describe('the size rule reaches every frame: a village is small by its tier as w
     const line = cultureScopeLine(town('south_asian', 'South-Asian-inspired', 'village', 372, ['Dwellings']));
     expectAbsentWithAnchor(line, 'quarters', 'built around the tank', 'a village of 372');
     const line2 = cultureScopeLine(town('east_asian', 'East-Asian-inspired', 'village', 391, ['Dwellings']));
-    for (const word of ['wards', 'bureau']) expectAbsentWithAnchor(line2, word, 'ordered by lineage', 'a village of 391');
+    for (const word of ['wards', 'bureau']) expectAbsentWithAnchor(line2, word, 'kept in order by old families', 'a village of 391');
   });
   test('the Celtic thorp of 15: no assembly ground it lacks', () => {
     const line = cultureScopeLine(town('celtic', 'Celtic-inspired', 'thorp', 15, ['Subsistence farming', 'Informal elder consensus'], { config: { terrainType: 'forest', tradeRouteAccess: 'road', nearbyResources: [] } }));

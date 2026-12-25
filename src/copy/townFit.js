@@ -71,7 +71,7 @@ export const peopleValue = (population) => `${formatCount(population)} or more`;
 export const ALL_SIZES = 'All sizes';
 
 const SIZE_ORDER = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
-/** @param {{ smallest: string, largest: string }} f @returns {string} "For a {size}" in its three forms (rows 375, 381) */
+/** @param {Record<string, any>} f a reason with its `smallest` and `largest` size @returns {string} "For a {size}" in its three forms (rows 375, 381) */
 function isFor(f) {
   if (f.smallest === f.largest) return `For a ${sizeLower(f.smallest)}`;
   if (f.largest === 'metropolis') return `For a ${sizeLower(f.smallest)} or larger`;

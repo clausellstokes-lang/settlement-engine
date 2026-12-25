@@ -17,9 +17,9 @@ const POOLS = [
 ];
 /** The words a pool holds that are the stored age itself, or a thing that is no person. */
 const AGE_TABLE = /^(?:(?:early|mid|late)[- ](?:twenties|thirties|forties|fifties|sixties)|seventies)$/;
-/** Left as they stand: a line the reader's face names (`src/domain/seat/readerFace.js :: MET_AS`, and its twin in the database); the years of a hill; a crowd. */
+/** Left as they stand: a line the reader's face names (`src/domain/seat/readerFace.js :: MET_AS`, and its twin in the database); the years since a beast was seen. */
 const LEFT = new Set(['Says little and sends you to someone younger.',
-  'A trapper has brought in a pelt from an animal nobody has seen in these hills for fifty years.', 'Those too old to walk are pulled along in carts.']);
+  'A trapper has brought in a pelt from an animal nobody here has seen for fifty years.']);
 
 /** Every string and template of a source, its comments left out. @param {string} source @returns {string[]} */
 function stringsOf(source) {

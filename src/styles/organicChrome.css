@@ -12,6 +12,8 @@
 /* Brought to the top of the window (the list's first entry "Pages", organic/SectionList.jsx; an entry of a shared page's bar), it stands
    close under the site's header, by its own room above, and the line of the search before it is out of sight behind the header. */
 .lk-page.lk-chrome-index .lk-tabs { scroll-margin-top: var(--sf-header-h, 0px); }
+/* under 80rem the row of "Actions" docks under that header (organic/sectionList.css, `--lk-sl-row`), and the index comes to stand under the row */
+.lk-dossier-card:has(.lk-sl-jump[data-lifted]) .lk-page.lk-chrome-index .lk-tabs { scroll-margin-top: calc(var(--sf-header-h, 0px) + 3.25rem); }
 
 /* The search (dossier/DossierSearchBar.jsx): the kit's ruled slip on a page of the kit that spans the dossier's width,
    the clear control beside it, its mark drawn here and never printed (the rebuilt Services tab's own clear, LOOK HOUSES). */
@@ -52,6 +54,9 @@
    of the kit, its head's words the kit's verb that opens the tab, set in the head's own type. */
 .lk-page.lk-chrome-results { max-width: none; margin: 0; }
 .lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; white-space: normal; }
+/* A found thing's own name that opens its page (a rumour, a good, a group of arms, the crisis, the seat): the entry's own type,
+   and a long one turns onto the next line. */
+.lk-chrome-results .lk-entry__name .lk-verb { font: inherit; color: inherit; white-space: normal; text-align: left; }
 /* EVERY RESULT STARTS AT ONE MARGIN (row 475): an institution's kind and a service's stand above the name, as the kit sets them on
    a narrow page, and keep no column of their own. */
 .lk-chrome-results :is(.lk-houses-at, .lk-services-at) > .lk-entry--keyed { display: block; }

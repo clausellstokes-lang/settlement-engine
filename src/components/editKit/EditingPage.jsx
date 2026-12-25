@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { partCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
-import { useEditKit } from './EditKitContext.jsx';
+import { useEditKit } from './EditKitContext.jsx'; import { useTelling } from '../dossier/useSampleWords.js';
 import EditingField from './EditingField.jsx';
 import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } from './toolMarks.jsx';
 import { INKS } from './PartMarks.jsx';
@@ -16,7 +16,7 @@ import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { useHashNames, HashHint } from './useHashNames.jsx';
 import { visible } from './ownEdit.js';
 import DeleteChoice from '../townPages/DeleteChoice.jsx';
-import SaveLine from '../townPages/SaveLine.jsx';
+import SaveLine, { RowLines } from '../townPages/SaveLine.jsx';
 import WhatChanges, { ToldPart } from '../townPages/WhatChanges.jsx';
 import { Told } from '../townPages/AddingNames.jsx';
 import { useTeller } from '../townPages/useTeller.js';
@@ -114,7 +114,7 @@ export default function EditingPage({ address, saveId = null }) {
   // A TIE'S PEOPLE AND KIND, AND A CONFLICT'S POWERS AND KIND, ARE THE MAKER'S TO CHOOSE (townPages/usePairChoice.js): once one is, the page reads the
   // card as it will stand, in the working copy; the maker's saved words are still those of the card the page was opened on
   const tie = usePairChoice({ saveId, address, record: kit.record });
-  const record = tie?.town ?? kit.record;
+  const record = useTelling(tie?.town ?? kit.record); // SAMPLE WORDS: the words that stand on the page
   const place = tie?.address ?? address;
   const frame = useMemo(() => partFrame(record, place), [record, place]);
   const fields = useMemo(() => printedFields(record, place), [record, place]);
@@ -391,6 +391,7 @@ export default function EditingPage({ address, saveId = null }) {
     return () => clearTimeout(timer);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the new name, and only that
   }, [nameNow, kit.record, address]);
+  const resting = followed.of !== nameNow; // another name is written, and where it is said is not read yet
   // a tool: the pointer keeps the live selection; the keyboard puts it back in the active field first
   const tool = (command) => ({
     onMouseDown: (e) => { e.preventDefault(); exec(command); refs.current[active]?.emit(); },
@@ -446,7 +447,7 @@ export default function EditingPage({ address, saveId = null }) {
         {refused && <p className="ek-page__refused" role="status">{PAGE_WORDS.refused}</p>}
         {[whole?.refused, tie?.refused].map((no, i) => no && <p key={i} className="ek-page__refused" role="status">{refusalLine(no.code, String(record?.name || ''), no.detail)}</p>)}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
-        <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2>
+        <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2><RowLines />
         <SaveLine inRail={inRail} acts={acts} />
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">
@@ -518,14 +519,14 @@ export default function EditingPage({ address, saveId = null }) {
           {/* WHAT FOLLOWS (the owner's words of 2026-12-25), at the right as on every page: the deletion's own, or a tie's and a conflict's choice, and which of the words change */}
           <div className="tp-follows" aria-live="polite">
             <p className="tp-changes__head">{W.changes}</p>
-            {(working || whole?.working) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
-            {!changed && !working && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
-            {whole?.yes ? whole.told && <WhatChanges told={whole.told} alone /> : (
+            {(working || whole?.working || resting) && <p className="tp-changes__run" role="status" data-town-working="">{W.working}</p>}
+            {!changed && !working && !resting && <p className="tp-changes__run" data-town-nothing-chosen="">{W.nothingChosen}</p>}
+            {whole?.yes ? whole.told && <WhatChanges told={whole.told} alone /> : !resting && (
               <>
                 {wordsMoved.map(([label, names]) => <ToldPart key={label} label={label} run={names} data-town-words={label} />)}
                 {tie?.told && <WhatChanges told={tie.told} alone={!wordsMoved.length && !tie.working} />}
-                {followed.of === nameNow && <ToldPart label={W.newNameOn} run={followed.pages} data-town-name-on="" />}
-                {changed && !tie?.told && followed.of === nameNow && !followed.pages.length && !working && <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>}
+                <ToldPart label={W.newNameOn} run={followed.pages} data-town-name-on="" />
+                {changed && !tie?.told && !followed.pages.length && !working && <p className="tp-changes__run" data-town-nothing-else="">{W.nothingElse}</p>}
               </>
             )}
           </div>

@@ -1531,12 +1531,12 @@ export const en = Object.freeze({
   pricingPitch: {
     wanderer: {
       lineNew:          'Forge any size, free. Find out if it works for you.',
-      lineIntermediate: 'For a DM trying a session a week.',
+      lineIntermediate: 'For a DM who runs a game now and then.',
       lineWorldbuilder: 'For a worldbuilder trying it out.',
     },
     cartographer: {
       lineNew:          'When you’re ready for a campaign instead of an evening: advance time and watch the region run.',
-      lineIntermediate: 'For a DM who runs a town a week.',
+      lineIntermediate: 'For a DM who runs a game every week.',
       lineWorldbuilder: 'For a worldbuilder gathering settlements into campaigns.',
     },
     founder: {
@@ -1634,15 +1634,15 @@ export const en = Object.freeze({
     },
     // Anonymous pre-checkout ladder popup.
     ladder: {
-      title:    'How would you like your dossier?',
-      intro:    'Three ways to take this settlement with you.',
+      title:    'Export this dossier',
+      intro:    'You can get its PDF in one of three ways.',
       account: {
         label:       'Create a free account',
-        description: 'Save this settlement, then buy its PDF once and keep re-downloading it. No card to start.',
+        description: 'Save this settlement, buy its PDF once and download it again whenever you like. You need no card to create the account.',
       },
       cartographer: {
-        label:       'Consider Cartographer',
-        description: 'Unlimited PDFs of every settlement you save, plus the living simulation. {price}/mo.',
+        label:       'See the Cartographer plan',
+        description: 'As many PDFs as you like of the settlements you save, plus the living simulation. {price} a month.',
       },
       oneTime: {
         label:       'Continue with the one-time download',

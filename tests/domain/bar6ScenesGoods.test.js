@@ -145,9 +145,9 @@ describe('BAR6-SCENES: no scene shows a good, an ease or a traffic the town cann
         activeChains: [{ status: 'operational', outputs: ['Enchanting services'] }] },
       resourceAnalysis: { ...base.resourceAnalysis, gaps: [{ chain: 'stone', impact: 'Raw resource available but not being processed' }] },
       arrivalScene: [
-        'Someone is churning butter in a doorway, and the rhythm of it carries.', // C219863
+        'Someone is churning butter in a doorway.', // C219863
         'Bolts of cloth and bales of wool fill the carts waiting on the road out.', // C39804
-        'The chink of chisels on stone carries on the wind.', // C84094
+        'You can hear chisels on stone.', // C84094
         'Spice and drying herbs scent every lane, and the stalls are piled with them.', // C15780
         'Nobody in Kallipolis sells enchanting by the hour, and what magic is done here is done quietly.', // C32780
         'A work party heads out together, singing, with tools on their shoulders.', // C94460

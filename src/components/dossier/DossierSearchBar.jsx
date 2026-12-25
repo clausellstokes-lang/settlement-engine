@@ -8,7 +8,7 @@
  * X-19b withdrew the popup list of rows a combobox announces (and a dossier's only combobox is
  * an authoring lever, tests/components/npcAuthoringScope.test.jsx). Escape clears, which returns the reader to
  * the tab they were on, because the tab state was never touched; Enter opens the best result's
- * owning tab and lands on that object's card when it is an indexed entity.
+ * owning tab and lands on that object's card when it is an indexed entity, or at its place where it has one there (openPageAt.js).
  *
  * Controlled: OutputContainer owns the query (its tab setter clears it, so opening any tab ends
  * the search). Lazy, like the palette's body: the container imports this file through
@@ -29,6 +29,7 @@ import { useStore } from '../../store/index.js'; import { shownCustomTraditions 
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { searchDossier, isSearchActive, SEARCH_RESULTS_ID } from '../../domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
+import { openPageAt, placeOf } from './openPageAt.js';
 import { searchExampleFor } from '../../domain/dossier/dossierSearchExample.js';
 
 /** A control as plain marks (the rebuilt Services tab's AS_WORDS): a box round a mark is a pill. */
@@ -69,7 +70,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
     usedTool('dossier_search', best ? 'found' : 'nothing_found'); if (!best) return;
     const entry = best.id ? index?.resolve?.(best.id) : null;
     if (entry && entry.tab === best.tab && entry.identity?.interactive !== false) navigateToEntity(best.id);
-    else onOpenTab(best.tab);
+    else openPageAt(onOpenTab, best.tab, placeOf(best)); // a rumour, a good, a force, the crisis, the seat: at its place
   };
 
   const onKeyDown = (e) => {

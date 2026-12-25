@@ -99,9 +99,9 @@ for (const size of SIZES) {
       }
       expect(read, 'control: the pages of the dossier were read').toBeGreaterThanOrEqual(19);
       if (size.width < 1280) expect(withActions, 'control: "Actions" was read').toBeGreaterThan(5);
-      // the measure sees: a line held short is found (at a phone's width no line can be held that short)
-      await page.locator('[role="tabpanel"] .lk-page').first().evaluate((el) => { const p = document.createElement('p'); p.textContent = 'one word and another '.repeat(12); p.style.width = '14em'; p.style.maxWidth = '14em'; el.append(p); });
-      expect((await page.evaluate(shortLines, PAGE)).length, 'control: a short line is found').toBeGreaterThan(size.width < 400 ? -1 : 0);
+      // the measure sees: a line held short is found
+      await page.locator('[role="tabpanel"] .lk-page').first().evaluate((el) => { const p = document.createElement('p'); p.textContent = 'one word and another '.repeat(12); p.style.width = '9em'; p.style.maxWidth = '9em'; el.append(p); });
+      expect((await page.evaluate(shortLines, PAGE)).length, 'control: a short line is found').toBeGreaterThan(0);
     });
   });
 }
@@ -189,7 +189,7 @@ for (const width of [1024, 1440, 2560]) {
     const free = await short();
     expect(free.length, 'control: the fields were read').toBeGreaterThan(3);
     expect(Math.max(...free), 'a field that ends short').toBeLessThanOrEqual(1);
-    const field = page.locator('.tp-sheet textarea.tp-line-edit').nth(2);
+    const field = page.locator('#tp-person-secret-line'); // a line that names people: Temperament and Flaw are lines of words now (trait-choices)
     await field.click();
     await page.keyboard.press('Control+End');
     await page.keyboard.type(' #a');

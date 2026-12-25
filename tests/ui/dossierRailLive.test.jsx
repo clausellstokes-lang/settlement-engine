@@ -417,11 +417,12 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
     expect(IMPORTS_THE_PART.test("const L = lazy(() => import('./organic/DossierRail'));"), 'the pattern finds a dynamic import').toBe(true);
     expect(IMPORTS_THE_PART.test("  'Actions': ['src/components/organic/DossierRail.jsx'],"), 'a path named as data is no import').toBe(false);
     // RE-AIMED (the chair's word of 12:14 UTC): importing the bookmark's hook by name alone is no mount; the part, its sheet and every other name are the page's alone
-    // (and its second hook, which says whether it stands as the row: townPages/SaveLine.jsx, 2026-12-23)
-    const HOOK_ALONE = /\bimport\s*\{\s*(?:useHandRailActions|useRailAsRow)\s*\}\s*from\s*['"][^'"\n]*\/DossierRail(?:\.jsx)?['"]/g;
+    // (and its second hook, which says whether it stands as the row: townPages/SaveLine.jsx, 2026-12-23; and its third there, which says where a page has the lines of "Actions" drawn, 2026-12-25)
+    const HOOK_ALONE = /\bimport\s*\{\s*(?:useHandRailActions|useRailAsRow|useRowLinesPlace)(?:\s*,\s*(?:useHandRailActions|useRailAsRow|useRowLinesPlace))*\s*\}\s*from\s*['"][^'"\n]*\/DossierRail(?:\.jsx)?['"]/g;
     const importsPart = (src) => IMPORTS_THE_PART.test(src.replace(HOOK_ALONE, ''));
     expect(importsPart("import { useHandRailActions } from '../organic/DossierRail.jsx';"), 'the named hook alone is no import of the part').toBe(false);
     expect(importsPart("import { useRailAsRow } from '../organic/DossierRail.jsx';"), 'nor is its second hook alone').toBe(false);
+    expect(importsPart("import { useRailAsRow, useRowLinesPlace } from '../organic/DossierRail.jsx';"), 'nor are two of its hooks').toBe(false);
     expect(importsPart("import DossierRail, { useRailAsRow } from './organic/DossierRail.jsx';"), 'the part with that hook is an import of the part').toBe(true);
     expect(importsPart("import DossierRail, { useHandRailActions } from './organic/DossierRail.jsx';"), 'the part with the hook is an import of the part').toBe(true);
     expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && importsPart(readFileSync(p, 'utf-8')))).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);

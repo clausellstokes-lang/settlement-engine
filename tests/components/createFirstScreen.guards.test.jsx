@@ -296,7 +296,7 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
 
   for (const who of [VISITOR, MEMBER]) {
     test(`${who.tier}: one root; no element between it and a word of the strip, the hero or the note carries a background, a border or a shadow`, () => {
-      localStorage.setItem(KEY, JSON.stringify({ settlement: { name: 'Mossgate' }, name: 'Mossgate', tier: 'town', savedAt: Date.now() }));
+      localStorage.setItem(KEY, JSON.stringify({ settlement: { name: 'Mossgate' }, name: 'Mossgate', tier: 'town', owner: 'u1', savedAt: Date.now() }));
       S.state = state(who);
       const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
       expect(container.children.length, 'the first screen is one child of main').toBe(1);
@@ -306,10 +306,11 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
       const strip = root.querySelector('section[aria-label="Sample settlements"]');
       expect(strip, 'the first screen draws the sample towns').toBeTruthy();
       expect(container.querySelector('[data-testid="founding-worlds-plate"]'), 'the old component is on the first screen').toBeNull();
-      expect(root.querySelector('[role="note"]'), 'the note of an interrupted save is drawn').toBeTruthy();
+      // the copy of an interrupted save is offered to the account it belongs to alone (2026-12-25; lib/pendingSaveDraft.js)
+      expect(!!root.querySelector('[role="note"]'), 'the note of an interrupted save is drawn').toBe(who === MEMBER);
       const { visited, boxes } = boxesOverWords(root);
       // RE-AIMED (CURES AFTER 2, L14): a visitor's one forge is the title's button (unit (27)); a member's is "Forge a town".
-      const must = ['A save was interrupted', 'Restore', 'Discard', who === MEMBER ? 'Forge a town' : 'Forge a settlement', 'Sample settlements',
+      const must = [...(who === MEMBER ? ['A save was interrupted', 'Restore', 'Discard'] : []), who === MEMBER ? 'Forge a town' : 'Forge a settlement', 'Sample settlements',
         ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Visit ${s.name}`])];
       // "Set the details yourself." is no longer printed (the owner struck it, 2026-12-16; CURES LOOK B 1 unit (26)).
       if (who === MEMBER) must.push('Builder mode');
@@ -379,10 +380,12 @@ describe('one gold action on the first screen, with and without the note of an i
     // RE-AIMED (CURES AFTER 2, L14): a visitor's one gold action is the title's button (CURES LOOK 3 unit (27)).
     const forge = who === MEMBER ? 'Forge a town' : 'Forge a settlement';
     test(`${who.tier}: "${forge}" is the one gold action, and the note's "Restore" is plain`, () => {
-      localStorage.setItem(KEY, JSON.stringify({ settlement: { name: 'Mossgate' }, name: 'Mossgate', tier: 'town', savedAt: Date.now() }));
+      localStorage.setItem(KEY, JSON.stringify({ settlement: { name: 'Mossgate' }, name: 'Mossgate', tier: 'town', owner: 'u1', savedAt: Date.now() }));
       S.state = state(who);
       const { container, getByRole } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
       const note = container.querySelector('[role="note"]');
+      // offered to the account it belongs to alone since 2026-12-25 (lib/pendingSaveDraft.js); a visitor's one gold action stands as it did
+      if (who === VISITOR) { expect(note).toBeNull(); expect(gold(container)).toEqual([forge]); return; }
       expect(note, 'the note of an interrupted save is drawn').toBeTruthy();
       expect(note.textContent.replace(/\s+/g, ' ')).toContain('A save was interrupted');
       expect(note.textContent.replace(/\s+/g, ' ')).toContain('Your unsaved town “Mossgate” is still here.');

@@ -45,7 +45,7 @@ const DIALS = [10, 30, 50, 70, 90];
 const PER_TIER = 9;
 
 /** The two denials the audit found beside a church. */
-const DENIALS = [/keeps no named faith/i, /No single creed holds sway/i];
+const DENIALS = [/keeps no named faith/i, /No single creed holds sway|They share no creed/i];
 
 /** @param {any} s @returns {boolean} this file's own church-evidence predicate */
 function hasChurchEvidence(s) {
@@ -129,7 +129,7 @@ describe('the line names the church the reading found (acceptance 2)', () => {
         const where = `${seed} · ${view.label}`;
         if (r.hasChurch && !text.toLowerCase().includes(r.churchWords.toLowerCase())) misses.push(`${where}: church "${r.churchWords}"`);
         // TAIL-CRISIS K2: re-keyed by identity: under a siege or a quarantine the access line says what keeps them from the walk
-        if (r.accessOnly && !(r.roadBarred || r.quarantined ? /the next village/ : /walk to the next village’s house of worship/).test(text)) misses.push(`${where}: access`);
+        if (r.accessOnly && !(r.roadBarred || r.quarantined ? /the next village/ : /its people walk to the one in the next village/).test(text)) misses.push(`${where}: access`);
         if (r.religiousFaction && !text.includes(r.religiousFaction.name)) misses.push(`${where}: faction ${r.religiousFaction.name}`);
         if (r.seniorCleric && !text.includes(r.seniorCleric.role)) misses.push(`${where}: cleric ${r.seniorCleric.role}`);
         // re-keyed (sort 8, N-105 point 5): the line that speaks to the reader goes from the page on every view
@@ -200,7 +200,7 @@ describe('a thorp with access only (acceptance 3)', () => {
     const s = accessThorp();
     for (const view of VIEWS) {
       const text = faithText(s, view);
-      expect(text).toMatch(/has no house of worship of its own; its people walk to the next village’s house of worship/); // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
+      expect(text).toMatch(/has no house of worship of its own, so its people walk to the one in the next village/); // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
       for (const re of DENIALS) expect(text, view.label).not.toMatch(re); // anchored: the walk line above is asserted in the same text
       expect(text).not.toMatch(/keeps? the faith in the thorp/); // anchored: the walk line above is asserted in the same text
     }
@@ -223,7 +223,7 @@ describe('a settlement with no church at all (acceptance 4)', () => {
     const s = plantNoChurch(CORPUS.find((c) => c.tier === 'village').s);
     for (const view of VIEWS) {
       const text = faithText(s, view);
-      expect(text, view.label).toMatch(/The people keep their own quiet observances/);
+      expect(text, view.label).toMatch(/People here worship (?:now and then, each |faithfully, each )?in their own way\. They share no creed/);
       expect(countOf(text, FAITH_YOURS_LINE), view.label).toBe(0);
     }
     expect(faithDenialFindings(s, faithText(s, VIEWS[0]))).toEqual([]);

@@ -278,7 +278,7 @@ export const CAPTURE_LINES = Object.freeze({
   capture: Object.freeze([
     (f) => `${answerClause(f)}. ${the(f.ruler, true)} ${agree(f.ruler, 'keeps its name and its seal', 'keep their name and their seal')}, and ${criminalsOf(f)} ${crimAgree(f, 'gives', 'give')} the orders.`,
     (f) => `${namedAnswerClause(f)}. What ${criminalsOf(f)} ${crimAgree(f, 'wants', 'want')}, ${the(f.ruler)} now ${agree(f.ruler, 'decides', 'decide')}.`,
-    (f) => `${the(f.ruler, true)} ${agree(f.ruler, 'rules', 'rule')} for ${criminalsOf(f)} now. Anyone who brings a complaint against ${criminalsOf(f)} brings it to the very people who answer to ${crimAgree(f, 'it', 'them')}.`,
+    (f) => `${the(f.ruler, true)} ${agree(f.ruler, 'rules', 'rule')} for ${criminalsOf(f)} now. Anyone who brings a complaint against ${criminalsOf(f)} brings it to people who answer to ${crimAgree(f, 'it', 'them')}.`,
   ]),
 });
 

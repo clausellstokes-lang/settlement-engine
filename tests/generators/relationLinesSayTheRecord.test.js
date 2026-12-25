@@ -40,7 +40,7 @@ const UNIT = /** @type {Array<[string, () => string, string, string]>} */ ([
   ['the guard and the thieves when contested', () => criminalMilitaryRelation(P("Thieves' Guild", 20), P('Military/Guard', 25), 'equilibrium', { isContested: true }).narrative, 'Neither pushes the other', 'Neither has yet pushed the other hard enough'],
   ['the hall at equilibrium, the climate alone', () => CAPTURE_LINES.equilibrium[0]({ ruler: 'Guild Council', agents: [], rulerCriminal: false, underworld: "Thieves' Guild" }), 'leave each other alone', "the Guild Council has not set out to stamp the Thieves' Guild out"], // NAMES-1 (CN1): the article
   // KEEP (green before and after): the same rows in the state that bears the old words
-  ['KEEP: merchants competitive, no occupation', () => rels([P('Elder Council', 30, true), P('Merchant Guilds', 50)]), 'Merchant Guilds works', 'taxes are bargained over, not ordered'],
+  ['KEEP: merchants competitive, no occupation', () => rels([P('Elder Council', 30, true), P('Merchant Guilds', 50)]), 'Merchant Guilds works', 'and taxes are bargained over.'],
   ['KEEP: a Minor noble power bargains', () => rels([P('Elder Council', 30, true), P('Noble Houses', 20)]), 'Noble Houses hold old rights', 'keep enough rights of their own'],
   ['KEEP: the guard and the thieves, not contested', () => criminalMilitaryRelation(P("Thieves' Guild", 20), P('Military/Guard', 25), 'equilibrium', LEG).narrative, 'has yet pushed', 'Neither pushes the other hard enough to start a fight.'],
 ]);

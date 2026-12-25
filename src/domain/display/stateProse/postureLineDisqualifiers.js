@@ -57,7 +57,7 @@ import { standingDefenseForces } from '../../institutions/defenseInstitutionBuck
  */
 export const POSTURE_LINE_DISQUALIFIERS = Object.freeze({
   'readiness STRONG': Object.freeze({
-    1: Object.freeze({ opens: '{settlement} reads as a defended place from the road in', falseWhere: /** @type {ReadonlyArray<PostureLineFact>} */ (Object.freeze(['under siege', 'no walls', 'no watch or garrison'])) }),
+    1: Object.freeze({ opens: '{settlement} looks defended from the road in', falseWhere: /** @type {ReadonlyArray<PostureLineFact>} */ (Object.freeze(['under siege', 'no walls', 'no watch or garrison'])) }),
     2: Object.freeze({ opens: 'What {settlement} can field and what {settlement} has built', falseWhere: 'at war' }),
     3: Object.freeze({ opens: 'The town does not spend much time thinking about being attacked', falseWhere: 'at war' }),
     4: Object.freeze({ opens: 'Nothing presses {settlement} at present', falseWhere: 'at war' }),

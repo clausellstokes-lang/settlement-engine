@@ -68,7 +68,7 @@ function read(seed, size) {
 }
 
 // Novoichi (ACCEPT A w1-town-1) and Ambagebeya (pdfcure-town-23): a garrison chain, each printing the workshop sentence at
-// 2dfac1f63c; each now takes the pool's next line by its own hash, vid 8 (the "held up for want of a supply" member)
+// 2dfac1f63c; each now takes the pool's next line by its own hash, vid 8 (the "until somebody finds a supply" member)
 const NON_CRAFT = /** @type {Array<[string, string, number]>} */ ([
   ['mx99sgwy000dw6uq0d5pm5gk', 'town', 8],
   // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pdfcure-town-5's stalled chain is a craft's now; pdfcure-town-23 is the lowest

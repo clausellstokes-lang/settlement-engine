@@ -390,6 +390,18 @@ describe('the question with one answer (the owner\'s order of 2026-12-25, a town
     expect(onConfirm).toHaveBeenCalledTimes(1);
   });
 
+  test('its sentence is told with the group and with the answer; a key held from the press before does nothing until it is let go', async () => {
+    const onConfirm = vi.fn();
+    await open({ onConfirm });
+    const only = screen.getByRole('button', { name: 'Discard' });
+    for (const el of [only, screen.getByRole('group')]) expect(document.getElementById(el.getAttribute('aria-describedby') ?? '')?.textContent).toBe('Ashford is lost if you leave now.');
+    // false: the browser is kept from pressing the button
+    expect(fireEvent.keyDown(only, { key: 'Enter', repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(only, { key: ' ', repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(only, { key: 'Enter' })).toBe(true);
+    expect(onConfirm).not.toHaveBeenCalled();
+  });
+
   test('going, it hands the mark back to what held it, and leaves it alone where the person has set it elsewhere', async () => {
     const first = await open();
     first.away();

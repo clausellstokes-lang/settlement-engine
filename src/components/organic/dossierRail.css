@@ -63,6 +63,9 @@
 .lk-dr-row__list a[aria-current] { color: var(--_ink); font-weight: 700; }
 .lk-dr-row__menu .lk-dr__act:has(> [data-question]) { flex: 1 0 100%; }
 .lk-dr-row__menu .lk-dr__act--apart { margin: 0 0 0 1.25rem; }
+/* UNDER A HEADING (townPages/SaveLine.jsx, `RowLines`): inside the page's own margins; brought into view from a row docked far below, they stand so that
+   the row is still docked, and the word stays under the hand that pressed it */
+.lk-sl .lk-sl-sheet > .lk-sl-column .lk-dr-row__place > .lk-dr-row__menu { margin: 0 0 0.75rem; scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) - 0.75rem); }
 /* NARROWER THAN 30rem: one beneath the other, from the row's own left edge, their hairline as long as the row's. */
 @container lkdr (max-width: 29.99rem) {
   .lk-dr-row__menu { margin: 0; padding: 0.25rem clamp(1rem, 4cqi, 2.5rem) 0.5rem; }
@@ -84,6 +87,7 @@
 @container lkdr (min-width: 60rem) {
   @media (max-width: 79.99rem) {
     .lk-sl-sheet > .lk-sl-jump { display: flex; }
+    .lk-sl .lk-sl-sheet > .lk-sl-column :is([id], [data-lands]) { scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) + 0.75rem); } /* the row stands here, so what is gone to lands under it */
   }
 }
 /* THE BOX STANDS AT EVERY WINDOW FROM 80rem (THE EQUAL BANDS, the owner's word in the chair's message of 04:15 UTC on 2026-12-15,
@@ -95,6 +99,7 @@
     .lk-sl-sheet:has(> .lk-dr-pin) { --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); }
     .lk-sl-sheet:has(> .lk-dr-pin) > :is(.lk-sl-jump, .lk-dr-row__menu) { display: none; }
     .lk-sl:has(.lk-dr-pin) .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
+    .lk-sl:has(.lk-dr-pin) .lk-sl-column [data-lands] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
     .lk-sl-sheet:has(> .lk-dr-pin) { display: grid; grid-template-columns: minmax(0, 1fr); }
     .lk-sl-sheet:has(> .lk-dr-pin) > .lk-sl-column { grid-area: 1 / 1; overflow-x: hidden; overflow-x: clip; }
     /* THE SPOT IT OPENS AT, AND THE PLACE IT KEEPS (the owner's word of 2026-12-25: the bookmark "should travel up to the top with the

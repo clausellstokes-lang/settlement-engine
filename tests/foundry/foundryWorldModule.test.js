@@ -118,7 +118,7 @@ describe('foundry-module — buildJournalDocuments (player variant leaks nothing
   it('still renders the public settlement (not vacuous)', () => {
     expect(allMarkdown).toContain('Saltmoor');
     expect(allMarkdown).toContain('The River Guild');
-    expect(worldFolderName(data)).toBe('SettlementForge — Saltmoor Reach');
+    expect(worldFolderName(data)).toBe('SettlementForge: Saltmoor Reach');
   });
 });
 

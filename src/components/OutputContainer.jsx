@@ -91,7 +91,7 @@ import {
 } from './dossier/dossierLazyTabs.js';
 import { CRISIS_TONE } from './new/tabs/tabPalette.js';
 // A settlement's page stands on the wash (VIEW_GROUNDS): its sheet and the dossier's own outline load with the dossier.
-import '../styles/siteWash.css'; import '../styles/dossierFrame.css';
+import '../styles/siteWash.css';
 import '../styles/wash/wash-dossier.css'; import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 2 (ii): on this line, so no line moves
 
 
@@ -233,7 +233,7 @@ export function collectChronicle(saveEntry, settlement, campaignWorldState = nul
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, barVisit = null, barWord = null, barUpdated = null, barCreated = null }) {
   const past = usePastPage(); /* A PAST PAGE (dossier/PastDossier.jsx): drawn from one state of the settlement; everything of today is off */ const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = mayAdd && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
-  const storeAi = useStore(s => s.aiSettlement);
+  const storeAi = useStore(s => s.aiSettlement); const storeAiDay = useStore(s => s.aiDailyLife);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
   const storeRegenerate = useStore(s => s.regenSection);
@@ -366,7 +366,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // unaffected.
   const aiIsFullSettlement = !!(aiSettlement && (aiSettlement.name || aiSettlement.npcs || aiSettlement.institutions));
   const showNarrative = (past ? past.narrated : storeShowNarrative) && aiIsFullSettlement;
-  const activeSettlementShown = withHistoryShown(showNarrative ? aiSettlement : rawSettlement); const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : activeSettlementShown), [playerView, activeSettlementShown]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
+  const sample = useSampleWords(rawSettlement, !past && !playerView && !storeAi && !storeAiDay && (hideHeader || saveId != null)); const tellSample = sample.tell; useTellPair(hideHeader ? sample.pair : null); // SAMPLE WORDS: what is written for a sample settlement, on the maker's own page of it
+  const activeSettlementShown = withHistoryShown(showNarrative ? aiSettlement : rawSettlement); const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : tellSample(rawSettlement, activeSettlementShown)), [playerView, rawSettlement, activeSettlementShown, tellSample]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
   const chronicle = React.useMemo(
@@ -481,7 +482,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // queueEdit levers here (docs/CAPABILITY_REMEDIATION_PLAN.md, Deferred #26 —
   // the full cure still rides G-2b promotion). Veto = drop `viewerMayAuthor &&`.
   const npcAuthoringAllowed = !publicDossier && !playerView && viewerMayAuthor && (!readOnly || (canAuthorNpc && saveId != null)) && !phone; // PHONE VIEW 1: at a phone's width (`max-width: 600px`) no part is rolled again or authored
-  const compassSource = hasCompass(aiSettlement)
+  const compassSource = hasCompass(sample.parts) ? sample.parts : hasCompass(aiSettlement)
     ? aiSettlement
     : (publicDossier && hasCompass(rawSettlement) ? rawSettlement : null);
   const hasDMCompass = !!compassSource;
@@ -694,7 +695,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       case 'plot_hooks': return <PlotHooksTab settlement={s} publicDossier={publicDossier} playerView={playerView} />;
       case 'chronicle':  return <ChangeLogTab save={liveSaveEntry} played={chronicle.length > 0 && <ChronicleTab entries={chronicle} />} />;
       case 'versions':   return <VersionsTab save={liveSaveEntry} />;
-      case 'daily_life': return <DailyLifeTab settlement={s} aiSettlement={aiSettlement} publicDossier={publicDossier} playerView={playerView} />;
+      case 'daily_life': return <DailyLifeTab settlement={s} narratedDay={sample.parts?.narratedDay} aiSettlement={aiSettlement} publicDossier={publicDossier} playerView={playerView} />;
       // Traditions — the founding-traditions register (THE TRADITIONS wave, T-1).
       // Preview mode (view-time deriveFoundingTraditions) until the T-2 mover writes
       // the settlement.traditions mirror; then this same tab renders the live state.
@@ -835,11 +836,22 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 
   // Deferred null check (see comment near the top of this component).
   // All hooks are now committed; safe to early-exit.
-  if (earlyExitOnNoSettlement) return null; const pageIds = allTabs.map(t => t.id); const narrationBanner = <DossierNarrativeBanner showNarrative={showNarrative} aiSettlement={aiSettlement} publicDossier={publicDossier} rawSettlement={rawSettlement} selectedTab={selectedTab} aiRegenerating={aiRegenerating} />;
+  if (earlyExitOnNoSettlement) return null; const pageIds = allTabs.map(t => t.id); const narrationBanner = <DossierNarrativeBanner showNarrative={showNarrative || !!sample.parts} aiSettlement={sample.parts ?? aiSettlement} publicDossier={publicDossier} rawSettlement={rawSettlement} selectedTab={selectedTab} aiRegenerating={aiRegenerating} sample={!!sample.parts} />;
+  // Lightweight skeleton matching a tab's rough shape (a heading bar
+  // + a few content bars) so a slow first-paint of a heavy lazy tab
+  // reads as structured content arriving, not a stall. (B2.)
+  const opening = (
+    <div aria-busy="true" aria-label={`Opening ${allTabs.find(t => t.id === selectedTab)?.label || ''}…`} style={{ minHeight: 300, boxSizing: 'border-box', padding: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+    <div style={{ height: 18, width: '40%', background: swatch['#E8DCC8'] }} />
+    <div style={{ height: 10, width: '90%', background: swatch['#EDE3CC'] }} />
+    <div style={{ height: 10, width: '75%', background: swatch['#EDE3CC'] }} />
+    <div style={{ height: 10, width: '82%', background: swatch['#EDE3CC'] }} />
+  </div>
+  );
   if (past?.bare) return <BarePage links={entityNav} realm={realmNav} voices={voicesAudience} page={activeTab} pages={pageIds}>{narrationBanner}{renderTab()}</BarePage>;
 
   return (
-    <DossierEntityContext.Provider value={entityNav}>
+    <DossierEntityContext.Provider value={entityNav}><TellingContext.Provider value={tellSample}>
      <RealmEntityContext.Provider value={realmNav}>
       {/* The "How this was simulated" metadata lives behind the SimulationDrawer
           trigger in the action band below, not as a top-of-page rail — so the
@@ -852,7 +864,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           <DossierBar settlement={settlement} stressObj={stressObj} readOnly={readOnly} queueEdit={queueEdit} saveId={saveId}
             allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
-            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} chip={chip} visit={barVisitLive} word={barWord} updated={barUpdated} created={barCreated} />
+            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} chip={chip} pair={sample.pair && <SampleTextPair pair={sample.pair} />} visit={barVisitLive} word={barWord} updated={barUpdated} created={barCreated} />
         )}<NoticeHead />{session && <NotesLeaveGuard saveId={saveId} away={!!editingAddress} open={setActiveTab} />}{/* the site's notices, at the head of this paper (POP-UPS 6, unit (7); components/SiteNotices.jsx) */} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} saveId={saveId} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
         {/* "HOW IT WAS MADE" LEAVES THE SHARED PAGES (M-ACT (2), the owner's words of 19:48 UTC on 2026-12-20, "And remove how it
             was made"; POP-UPS 3): the read-only public dossier mounts no band of it. dossier/PublicSimulationBand.jsx stays, undrawn. */}
@@ -943,17 +955,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             {...(rail?.visit ? { visit: { ...rail.visit, few: communityTabs.some((c) => c.id === selectedTab) } } : null)} draft={draft} aiLoading={aiLoading}
             aiRegenerating={aiRegenerating} displayProgress={displayProgress} onPages={searchQuery ? () => setSearchQuery('') : null} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost} own={!!addingKind} marks={!addingKind && MARKED_PAGES.includes(selectedTab)} adding={addingKind || phone ? null : addingActOf(selectedTab, crisisMarkShown ? townDoor : null)}>
           <Suspense
-            fallback={
-              // Lightweight skeleton matching a tab's rough shape (a heading bar
-              // + a few content bars) so a slow first-paint of a heavy lazy tab
-              // reads as structured content arriving, not a stall. (B2.)
-              <div aria-busy="true" aria-label={`Opening ${allTabs.find(t => t.id === selectedTab)?.label || ''}…`} style={{ minHeight: 300, boxSizing: 'border-box', padding: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
-                <div style={{ height: 18, width: '40%', background: swatch['#E8DCC8'] }} />
-                <div style={{ height: 10, width: '90%', background: swatch['#EDE3CC'] }} />
-                <div style={{ height: 10, width: '75%', background: swatch['#EDE3CC'] }} />
-                <div style={{ height: 10, width: '82%', background: swatch['#EDE3CC'] }} />
-              </div>
-            }
+            fallback={opening}
           >
             {/* Resilience: the active tab renders live, malformed-by-construction
                 simulation data (forks, imports, regen drift). A throw in any one
@@ -978,7 +980,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                 {addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => screens.back(activeTab)} /> : <TownPagesOpen.Provider value={townDoor}>{searchQuery.trim() ? (
                   <DossierSearchResults settlement={activeSettlement} query={searchQuery} tabs={allTabs} publicDossier={publicDossier} playerView={playerView}
                     npcProps={{ canAuthorNpc: npcAuthoringAllowed }} onOpenTab={setActiveTab}>{renderTab()}</DossierSearchResults>
-                ) : renderTab()}</TownPagesOpen.Provider>}
+                ) : sample.waiting ? opening : renderTab()}</TownPagesOpen.Provider>}
                 </VoicesAudience>{past && <PageDrawn page={selectedTab} pages={pageIds} />}
               </div>
             </FeatureErrorBoundary>
@@ -1013,8 +1015,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         regenerateBody={`This replaces the current narrative${isConfigured ? `, for ${getCost('narrative')} credits` : ''}.`}
       />
      </RealmEntityContext.Provider>
-    </DossierEntityContext.Provider>
+    </TellingContext.Provider></DossierEntityContext.Provider>
   );
 }
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
 import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
+import { useSampleWords, useTellPair, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves

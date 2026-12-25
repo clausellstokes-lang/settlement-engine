@@ -54,8 +54,8 @@ export function deriveHistoryRouteContext(
       ? 'timber stockpiles and workshop buildings'
       : waterborne
         ? (maritimeSupported
-          ? 'ships, warehouses, and dock infrastructure'
-          : 'barges, warehouses, and wharf infrastructure')
+          ? 'ships, warehouses, and dock buildings'
+          : 'barges, warehouses, and wharf buildings')
         : 'wooden buildings and merchant stalls',
     disasterLocation: maritimeSupported
       ? 'the harbour and coastal districts'

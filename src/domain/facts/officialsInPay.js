@@ -59,7 +59,7 @@ const OFFICE_CATEGORIES = Object.freeze(['government', 'military']);
 
 /**
  * AN OFFICIAL THE PAGE PRINTS AS CORRUPT (BAR3-LABELS-2 item 5, the corpus seat's routed row; REVIEW-BAR-3 C20093;
- * vetoable by the owner): a person whose card prints "Flaw: corrupt" (`personality.flaw`) and who holds a public office:
+ * vetoable by the owner): a person whose card prints "Flaw: corrupt" (`personality.flaw`, alone or among others) and who holds a public office:
  * a person of the hall or the watch (`category` government or military) or a place in the ruling power. The crime
  * desk's "its officials have little reason to sell" is false beside one, criminal pay or none.
  * @param {{ npcs?: unknown } | null | undefined} record
@@ -73,8 +73,9 @@ export function corruptOfficialsOf(record) {
   return npcs
     .filter((card) => {
       const c = /** @type {{ personality?: { flaw?: unknown } | null, category?: unknown }} */ (card);
-      if (c?.personality?.flaw !== 'corrupt') return false;
+      if (!traitWords(c?.personality?.flaw).includes('corrupt')) return false;
       return OFFICE_CATEGORIES.includes(String(c.category ?? '')) || sitsInGovernment(card);
     })
     .map((card) => String(/** @type {{ name?: unknown }} */ (card)?.name ?? ''));
 }
+import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves

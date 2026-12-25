@@ -22,7 +22,7 @@ import { AXES } from '../../src/components/map/SimulationRulesAxes.jsx';
 import { CATCH_UP_CAP_WEEKS } from '../../src/domain/worldPulse/simulationRules.js';
 
 const PRICING_LIVING =
-  'Set a realm to living. When you come back, time has passed: wars resolved, prices moved, chronicles written.';
+  'Set a realm to living and, when you come back, time has passed. Wars end, prices move, and the Chronicle records it.'; // 2026-12-25: the words of the pass over every sentence, the same claim
 const AUTONOMOUS_LINE = 'The realm carries its own story forward. It catches up when you return, and acts on its own.';
 
 // What the code does not do: run a world on a server, or move it while no one has it open.

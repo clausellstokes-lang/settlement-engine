@@ -1133,7 +1133,7 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
   const MILL = { id: 'ml', name: 'Grist mill', catalogId: 'grist_mill', category: 'economy' };
   const LEAD = "The criminals are the government here. The thieves' guild keeps its own kind of order: protection is bought, and those who cannot pay go without.";
   const GOV = "The thieves' guild has filled the power vacuum left by absent or failed civil authority. It provides a form of order and extracts a price for it.";
-  const RICH = "The thieves' guild is rich and well run: protection rackets, smuggling, and jobs done for whoever pays. With no reliable court system to fear, operations are conducted openly enough to be an open secret.";
+  const RICH = "The thieves' guild is rich and well run: protection rackets, smuggling, and jobs done for whoever pays. There is no reliable court to fear, so it hardly troubles to hide.";
   const HOOK = 'Someone is looking for a legitimate authority to settle a dispute. The only "authority" here is the guild.';
   const SMUG_HOOK = 'A smuggler wants one crate moved quietly and will pay well, but will not say what is in it.';
   const ROW = { source: "Thieves' Guild Revenue", percentage: 25, isCriminal: true,

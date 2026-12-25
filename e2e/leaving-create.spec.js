@@ -375,3 +375,110 @@ for (const [how, lands] of [['lands', true], ['fails', false]]) {
     await expect(standsOnCreate(page)).toBeVisible({ timeout: 20_000 });
   });
 }
+
+for (const [size, viewport] of [SIZES[0], SIZES[2]]) {
+  test(`${size}: pressed while the forging screen plays, the question stands over it, in sight; Escape lets it play on`, async ({ page }) => {
+    await seat(page, viewport, false);
+    await page.goto('/forge');
+    await page.getByRole('button', { name: /^Forge a settlement$/ }).click();
+    await expect(page.locator('.pr-forge')).toBeVisible({ timeout: 40_000 });
+    await site(page, 'Gallery').click();
+    await expect(discard(page)).toBeFocused();
+    const seen = await discard(page).evaluate((el) => { const b = el.getBoundingClientRect(); const top = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return !!top && el.contains(top); });
+    expect(seen, 'nothing lies over its answer').toBe(true);
+    const under = await page.evaluate(() => (document.querySelector('.lk-question-leave')?.getBoundingClientRect().top ?? 0) - (document.querySelector('header')?.getBoundingClientRect().bottom ?? 0));
+    expect(Math.abs(under), 'under the site\'s bar').toBeLessThanOrEqual(2);
+    await page.keyboard.press('Escape');
+    await expect(question(page)).toHaveCount(0);
+    await expect(page.locator('.pr-forge')).toBeVisible();
+    await panel(page, 'overview');
+    await at(page, '/forge');
+  });
+}
+
+test('the Enter that asked for the page, still held, does not press "Discard"; let go and pressed again, it does', async ({ page }) => {
+  await seat(page, SIZES[0][1], false);
+  await forged(page);
+  await site(page, 'Gallery').focus();
+  await page.keyboard.down('Enter');
+  await expect(discard(page)).toBeFocused();
+  for (let i = 0; i < 4; i += 1) { await page.keyboard.down('Enter'); await page.waitForTimeout(40); }
+  await at(page, '/forge');
+  await expect(question(page)).toHaveCount(1);
+  await page.keyboard.up('Enter');
+  await expect(question(page)).toHaveCount(1);
+  await page.keyboard.press('Enter');
+  await at(page, '/gallery');
+});
+
+test('a visited sample nobody changed is left with no question and opens again; with a note typed on it, it is asked about', async ({ page }) => {
+  await seat(page, SIZES[0][1], true);
+  await page.goto('/forge');
+  const visit = page.getByRole('button', { name: /^Visit / }).first();
+  await visit.click();
+  await panel(page, 'overview');
+  const name = await nameOf(page);
+  await site(page, 'Compendium').click();
+  await at(page, '/compendium');
+  await expect(question(page)).toHaveCount(0);
+  await site(page, 'Forge').click();
+  await noTown(page);
+  await visit.click();
+  await panel(page, 'overview');
+  expect(await nameOf(page), 'the same settlement').toBe(name);
+  await group(page, 'Notes');
+  await page.locator('[role="tabpanel"] textarea').first().fill('mine');
+  await site(page, 'Compendium').click();
+  await asked(page, name);
+});
+
+test('signed out on the Account page, a saved settlement does not stand on Create for the next person', async ({ page }) => {
+  await page.setViewportSize(SIZES[0][1]);
+  await serverWith(page);
+  await page.addInitScript((s) => { try { if (!sessionStorage.getItem('seated')) { sessionStorage.setItem('seated', '1'); localStorage.setItem('sb-mock-auth-token', JSON.stringify(s)); } } catch { /* private mode */ } }, session());
+  await page.goto(`${CONFIGURED_URL}/forge`);
+  await page.getByRole('button', { name: /^Forge a town/ }).click();
+  await panel(page, 'overview');
+  await promise(page);
+  await expect(standsOnCreate(page)).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('button', { name: /Account menu/ }).click();
+  await page.getByRole('menuitem', { name: /^Account/ }).first().click();
+  await page.locator('main').getByRole('button', { name: 'Sign out', exact: true }).click();
+  await expect(page.locator('header').getByRole('button', { name: 'Sign in' })).toBeVisible({ timeout: 15_000 });
+  await site(page, 'Forge').click();
+  await expect(page.getByRole('button', { name: /^Forge a/ }).first()).toBeVisible();
+  await noTown(page);
+});
+
+// ── a sign-in is no leaving: with Google, begun from the site's bar while the town stands ──
+for (const [how, saveFirst] of [['done', false], ['done', true], ['refused', false], ['given up', false]]) {
+  test(`a sign-in with Google ${how}${saveFirst ? ', "Save to Library" pressed first' : ''}: the person stands on Create with the town`, async ({ page }) => {
+    await page.setViewportSize(SIZES[0][1]);
+    const rows = await serverWith(page);
+    const back = how === 'done' ? '#access_token=mock&refresh_token=mock&expires_in=86400&token_type=bearer' : '#error=access_denied&error_description=x';
+    await page.route('https://mock.supabase.co/auth/v1/authorize**', (route) => route.fulfill({ contentType: 'text/html', body: how === 'given up' ? '<h1>Google</h1>' : `<script>location.replace(${JSON.stringify(`${CONFIGURED_URL}/${back}`)})</script>` }));
+    await page.goto(`${CONFIGURED_URL}/forge`);
+    await page.getByRole('button', { name: /^Forge a/ }).first().click();
+    await panel(page, 'overview');
+    const name = await nameOf(page);
+    if (saveFirst) { await promise(page); await expect(page.getByRole('dialog')).toBeVisible({ timeout: 15_000 }); await page.getByRole('dialog').getByRole('button', { name: 'Sign in', exact: true }).first().click(); }
+    else await page.locator('header').getByRole('button', { name: 'Sign in' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: /Google/ }).click();
+    if (how === 'given up') { await expect(page.getByRole('heading', { name: 'Google' })).toBeVisible(); await page.goBack(); }
+    else await page.waitForLoadState('load');
+    await at(page, '/forge');
+    await expect(page.locator('[data-dark-bar], .lk-db__name').filter({ hasText: name }).first()).toBeVisible({ timeout: 30_000 });
+    if (saveFirst) { await expect(standsOnCreate(page)).toBeVisible({ timeout: 30_000 }); expect(rows.map((r) => r.name)).toEqual([name]); }
+    else {
+      expect(rows).toHaveLength(0);
+      if (how === 'refused') { await expect(page.getByRole('dialog')).toBeVisible(); await page.keyboard.press('Escape'); }
+      await site(page, 'Gallery').click();
+      await expect(question(page)).toContainText(`${name} is lost if you leave now.`);
+      await page.keyboard.press('Escape');
+    }
+    await step(page, -1);
+    await expect(forgePage(page), 'Back does not skip the forge page').toBeVisible();
+    await noTown(page);
+    expect(await page.evaluate(() => sessionStorage.getItem('sf:sign-in-trip'))).toBeNull();
+  });
+}

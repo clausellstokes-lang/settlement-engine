@@ -8,14 +8,14 @@
 import { td } from '../../copy/deityAuthoring.js';
 
 export const CUSTOM_CONTENT_FIELD_HINTS = Object.freeze({
-  category: 'Which part of settlement life this belongs to and where it appears in the dossier. This classifies presentation; it does not add an unregistered simulation rule.',
+  category: 'Which part of settlement life this belongs to, and where it appears in the dossier. A category of your own changes nothing else.',
   authority: 'Whose authority stands behind it.',
   defenseRole: 'What it does for the defence.',
   essential: 'It stands in almost every settlement it fits. Without this, it appears by chance.',
   foodImpact: 'Whether it adds to a settlement’s food or eats from it.',
   tags: 'Separate them with commas.',
   commodities: 'Separate them with commas.',
-  satisfies: 'The trade category this good can satisfy. Registered demand categories are mechanical; a custom category remains presentation until a consumer is registered.',
+  satisfies: 'The trade category this good belongs to. Some categories count towards what a settlement needs. One of your own is shown with the good and changes nothing else.',
   criticality: 'A critical resource or service always appears where it can. The others appear by chance.',
   economicWeight: 'How much it counts there.',
   magical: 'It is arcane or enchanted.',
@@ -24,7 +24,7 @@ export const CUSTOM_CONTENT_FIELD_HINTS = Object.freeze({
   tierMax: 'The largest settlement it can appear in. Leave it empty for no limit.',
   sceneProfileId: 'The kind of building in the 3D view.',
   landmarkLevel: 'How much the building stands out in the 3D view.',
-  materialFamily: 'A bounded material family interpreted by TownScene; arbitrary textures and shaders are not accepted.',
+  materialFamily: 'What the building is made of, in the 3D view.',
   glyph: 'The building’s outline, on the map and in the 3D view.',
   archetype: 'For example: merchant guild, thieves’ cabal, or knightly order.',
   agenda: 'What this power is trying to achieve.',
