@@ -1,6 +1,6 @@
 # SLIPS PLACE: STATE
 
-Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e43b (the lists on top: ccb8a3b1) and joined with it again at dbfc1785, and for the second round at d64e82af. The list is place.md beside this file.
+Lane `lane/slips-place-2026-12-25`, cut from `lane/join-7-2026-12-25` at 83a364e43b (the lists on top: ccb8a3b1) and joined with it again at dbfc1785, for the second round at d64e82af, and for the four points at a8a84699. The list is place.md beside this file.
 Numbers 16, 29, 31, 40 and 43 are lines of "What they say" and belong to another builder.
 
 ## What stands
@@ -13,6 +13,7 @@ Nearly every cure is at the print step: no recorded settlement moves, no draw mo
 4. The house of worship: `src/domain/display/churchWordCultures.js :: worshipHouseWords`; one door for the lines, the services, the constraint and the needs.
 5. One house or many: `src/domain/display/oneHouseOrMany.js`, `src/domain/summary/foodStoresWords.js`, `src/domain/display/defenseDisplay.js`.
 6. The corpus (`docs/content/RECEIPT_POOLS_DOSSIER_STATE.md`): lines that fitted no reading are said otherwise in their own place, each with its row in the generator's list of corrections.
+7. The four points: `src/data/historySaidOfToday.js`, `src/domain/display/{standsToday,moodOfPlace}.js` (the section "The four points").
 
 ## Every number of the list
 - 7 cured: the line says that people fear for the trade, as the tension does (`src/data/dailyLife/unspokenTopics.js`).
@@ -320,7 +321,7 @@ L1. What the past left.
   same lines as they stood before the wording pass, the effects of a tension of today, the note on what an event left, which quotes its first effect (`legacyGenerator.js`), two of
   that note's own endings, the few words a crisis that ended in play leaves (walls, a temple, a militia), the events the editing page offers, the sentence of character (rules on magic, a court's precedents), and one line of the History desk (rules written after an event).
 - How it is closed: `src/data/historySaidOfToday.js :: STANDING_EFFECTS` holds each such line with what it asks of the record and a habit of the people that no page can deny.
-  `src/domain/display/standsToday.js` answers from the settlement (a court that sits, a guild, an archive a service opens, a granary, guards, walls, a holy house, a mage, a debt), over what no maker
+  `src/domain/display/standsToday.js` answers from the settlement (a court that sits, a guild, an archive a service opens, a granary, guards, walls, a holy house, a debt), over what no maker
   can hide. What no record can hold (an office of security, a regency council, a licence for spells) is never said. A new effect that names such a thing without a row is red
   (`tests/domain/display/historyOfToday.test.js`). What the editing page offers is what the page would print, since a text once laid is the maker's own.
 - Left as they are: seizures and a parcel of land that "remain" unsettled by law. They claim no house and no force.
@@ -361,7 +362,7 @@ New sentences, letter for letter, with where they stand (a full stop is added wh
 145. (what the past left: always) "Many people here still bar their doors at night"
 146. (what the past left: always) "Some people here would still rather deal with a thief themselves"
 147. (what the past left: always) "Some people here are still uneasy around magic"
-148. (what the past left: where the record has no mage) "People still keep away from the place where the disputed spell was cast"
+148. Withdrawn: the place of the disputed spell keeps the words lane/slips-defence gave it.
 149. (what the past left: always) "The old and the young here still like to do things their own way"
 150. (what the past left: always) "Older people here still ask the young what they think before they change anything"
 151. (what the past left: always) "People here still like to see the accounts of anyone who handles public money"
@@ -457,6 +458,15 @@ New sentences, letter for letter, with where they stand (a full stop is added wh
 241. (what a crisis that ended in play left, for "security overreach") "arrests still remembered"
 
 Tests whose ground was changed on purpose: `historyShown.test.js` and `historyBesideItself.test.js` hold the Migration as it is told now.
+
+What moves in the registers the chair keeps, by name: `presumedThings.walker`, new rows for `src/data/historySaidOfToday.js` (the occupation, the two quarters: mostly the old lines it looks
+up), `historyBesideItself.js` (the hooks told as past, the house of worship) and `moodOfPlace.js` (a shrine); `presumptionClasses.walker`, one line each of `historySaidOfToday.js` and
+`moodOfPlace.js` and one matcher; `stablePickIds.walker`, the two lines on the uprising in `unspokenTopics.js`; `sovereigntyLightingContract.walker` counts the new test files. Each of the
+four is red on the joined copy too.
+
+Proof of the four points, on the joined copy at a8a84699: the named tests hold no red that is not red there too. Types 167, strict types 1113, lint, build and smoke are green;
+the dormancy fence is green and its number unmoved; no golden was recorded again. `vite.config.js` has two names more beside `churchLinesElsewhere.js`, so that the new readers load late.
+To run it again: `npx vitest run tests/domain/coherence/fourPointsSweep.test.js tests/domain/display/historyOfToday.test.js tests/domain/display/moodOfPlace.test.js` (half a minute).
 
 ## What is next
 Nothing is open on this lane.

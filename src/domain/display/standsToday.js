@@ -57,7 +57,6 @@ export function standsToday(settlement) {
     guild: () => atom('guild'),
     guard: () => atom('guardPresence'),
     debt: () => atom('crisis: indebted'),
-    mage: () => atom('magic practitioner'),
     archive: () => read().names.some((n) => GREAT_LIBRARY.test(n)) || Object.values(/** @type {{ availableServices?: Record<string, unknown> }} */ (settlement).availableServices || {}).flat()
       .some((row) => { const r = /** @type {{ name?: unknown, institution?: unknown } | null} */ (row); return ARCHIVE_SERVICES.includes(String(r?.name)) && KEEPS_ARCHIVE.test(String(r?.institution)) && read().names.includes(String(r?.institution)); }),
     granary: () => atom('institution: granary') && !atom('crisis: famine') && !atom('famine') && !atom('nothing laid by'),
