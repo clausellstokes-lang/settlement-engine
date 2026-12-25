@@ -28,7 +28,7 @@ import { traitWords } from '../../data/people/traitWords.js';
 import { TITLE_LINE_DECLARATIONS, TITLE_SECRET_INSTEAD, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
 import { hasCustomers, holdsPost, isOfWork, leastYearsOf, makesThings, sellsWares, servesOffice, workKnown, yearsBetween } from '../../data/people/workOf.js';
 import { LINES_SAID_BEFORE } from '../../data/people/linesSaidBefore.js';
-import { tiePairPool } from '../../generators/power/relationshipArchetypes.js';
+import { tiePairPool } from '../../data/people/tiePairPool.js';
 import { defenseFactsOf, forceWordsOf } from '../defense/defenseFacts.js';
 import { powerNameWithArticle, powerVerb } from '../display/powerSentenceName.js';
 import { titleShownIn } from '../display/churchLinesElsewhere.js';

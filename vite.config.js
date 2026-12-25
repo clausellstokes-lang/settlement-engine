@@ -488,6 +488,12 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // The answers of the houses are read by the engine alone, and read the law of fortune: by the derivation they stood for a first-load file and
   // drew fortuneLaw.js into the first-paint closure (tests/build/engineChunkLazy.test.js, FORTUNE U6).
   '/src/domain/institutions/crisisAnswers.js',
+  // THE LINES OF THE PEOPLE (2026-12-25): a birth ends with it and the lazy pages and the print read it; it reads defenseFacts.js above. By the
+  // derivation it rode `engine-shared-lazy`, which then waited for this chunk while this chunk waits for it, and the built site did not start.
+  // @guarded-by tests/build/bootSmoke.test.js (stage 1).
+  '/src/domain/people/linesThatFit.js',
+  '/src/domain/voices/roots.js', // where a person comes from and whom they are married to: read by the lines of the people, by the lazy cards and the rumours
+  '/src/domain/voices/bonds.js',
   '/src/domain/dossier/powerStrata.js',
   '/src/domain/dossier/seatHolder.js',
   '/src/domain/entities/factionRoleCatalog.js',
