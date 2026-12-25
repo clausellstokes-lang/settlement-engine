@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 266;
+export const MIGRATION_TRAIN_REPO_HEAD = 268;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -1291,6 +1291,28 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'table', name: 'public.settlement_closings' }),
       Object.freeze({ kind: 'function', name: 'keep_daily_versions' }),
       Object.freeze({ kind: 'function', name: 'restore_settlement_state' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'support-pictures',
+    from: 268,
+    to: 268,
+    purpose: '268: a message to Support can carry four pictures: the private bucket support-pictures with its one rule, the table of which picture '
+      + 'goes with which message, the three calls that write a message and its pictures as one, and the worker\'s list of files no message holds. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: the rule, the trigger, the functions and the table go, and the bucket is emptied and deleted in the dashboard; every picture sent goes with them.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'table', name: 'public.support_pictures' }),
+      Object.freeze({ kind: 'function', name: 'send_support_message' }),
+      Object.freeze({ kind: 'function', name: 'create_ticket_with_pictures' }),
+      Object.freeze({ kind: 'function', name: 'list_support_pictures' }),
+      Object.freeze({ kind: 'function', name: 'support_pictures_without_message' }),
     ]),
   }),
 ]);

@@ -16,6 +16,10 @@
  * account-actions/process_deletions. Migration 175's leased queue makes retries,
  * overlap, stale-job recovery, partial auth progress, and finalization durable.
  *
+ * Its second work, after the queue: the pictures sent to Support that have stood a
+ * day with no message (268) are removed. A failure there is logged and recorded,
+ * and the next hour tries again; it never makes a closed account look unfinished.
+ *
  * The exported handler retains dependency seams for execution tests. Production
  * passes no dependencies and reaches serve() at the bottom of this file.
  */
@@ -34,6 +38,7 @@ import {
   type DeletionCleanupSummary,
   type StripeSubscriptionsApi,
 } from "../_shared/accountDeletionCleanup.ts";
+import { removeStrayPictures } from "../_shared/supportPictures.ts";
 
 const WORKER_NAME = "account-deletion-worker";
 const CRON_SECRET_HEADER = "x-cron-secret";
@@ -248,6 +253,13 @@ export async function handleAccountDeletionWorker(
       log: (message, details) =>
         logError(WORKER_NAME, null, message, details),
     });
+    let strayPictures: number | string;
+    try {
+      strayPictures = await removeStrayPictures(adminClient);
+    } catch (error) {
+      strayPictures = error instanceof Error ? error.message : String(error);
+      logError(WORKER_NAME, null, `support pictures without a message were not removed: ${strayPictures}`);
+    }
     const ok = enqueueError === null &&
       cleanup.failed === 0 &&
       cleanup.leaseLost === 0;
@@ -259,6 +271,7 @@ export async function handleAccountDeletionWorker(
       enqueue: enqueueResult,
       enqueueError,
       cleanup,
+      strayPictures,
     });
 
     if (!ok) {
