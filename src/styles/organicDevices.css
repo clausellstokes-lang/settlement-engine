@@ -177,8 +177,7 @@ a.lk-entry__name { text-decoration-thickness: 1px; text-underline-offset: 0.18em
   .lk-fields__label { margin: 0; }
 }
 
-/* ── 5 · The account ──────────────────────────────────────────────────────── */
-.lk-account { max-width: 46rem; }
+/* ── 5 · The account: as wide as the page's other lines ───────────────────── */
 .lk-account__table { width: 100%; border-collapse: collapse; }
 .lk-account__unit { text-align: right; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_ink-secondary); padding: 0 0 0.3rem; }
 .lk-account__row th, .lk-account__row td { vertical-align: baseline; padding: 0.35rem 0; border-top: 1px solid var(--_hairline); }
@@ -373,7 +372,7 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-scale__fill { position: absolute; left: 0; bottom: -1px; height: 3px; width: var(--lk-level); background: var(--_ink-strong); }
 
 /* The situation register (label · rating · sentence), a hairline between rows. */
-.lk-situation { width: 100%; border-collapse: collapse; max-width: 60rem; }
+.lk-situation { width: 100%; border-collapse: collapse; }
 .lk-situation th { text-align: left; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); padding: 0.5rem 1rem 0.5rem 0; white-space: nowrap; vertical-align: baseline; width: 1%; }
 .lk-situation td { padding: 0.5rem 1rem 0.5rem 0; vertical-align: baseline; }
 .lk-situation tr + tr > * { border-top: 1px solid var(--_hairline); }
@@ -446,7 +445,7 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 
 /* ── The timeline (L3): one plain ruled line, a tick and its label at each point, no colour ── */
 .lk-timeline {
-  margin: 0.4rem 0 0.9rem; max-width: 46rem;
+  margin: 0.4rem 0 0.9rem;
   --_row: 1.2rem; --_up: var(--lk-up-phone, 0); --_down: var(--lk-down-phone, 0); --_line: calc(1.1rem + var(--_up) * var(--_row));
 }
 /* The rule starts and ends at the page's own margin, as every heading above it; the points keep one rem in from each end. */
