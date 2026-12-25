@@ -31,6 +31,7 @@
 
 import { registerStep } from '../pipeline.js';
 import { seatForcedExports } from '../economy/forcedExports.js';
+import { seatPassingWares } from '../computeActiveChains.js'; // E7 d: the wares that pass through
 import { tradeListsAtSeam } from '../economy/goodsAtSeam.js';
 import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js';
 import {
@@ -380,6 +381,7 @@ export function reconcileEconomy(ctx) {
 
   // What is sold and bought says what the account of goods says (laid once more where the prices are, goodsAtSeam.js).
   if (hasGoodsAccount(effectiveConfig)) tradeListsAtSeam(ctx, economicState);
+  seatPassingWares(economicState, effectiveConfig, ctx.goodsToggles); // E7 d: every ware that passes through, by its own name, for the maker to take off
 
   // ── 5. Supply-chain receipts from the final economy ─────────────────────
   emitChainTraces(ctx, economicState, tier);

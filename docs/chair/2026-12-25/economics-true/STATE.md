@@ -82,6 +82,25 @@ The files after these in the sweep did not run.
 - `tests/property/espionageRiderDormancyFence.test.js`: 9 of 9 on the base and 9 of 9 with the draw; its number did not move.
 - Test: `tests/generators/passingTradeDraw.test.js`.
 
+## The breaker's first look: nine faults, and what was done
+1. The maker could not take off a ware that passes (the edit asks the record). Now `computeActiveChains.js :: withPassingWares / seatPassingWares` files every
+   passing ware in the record's exports by its own name, last and outside the cut of twelve. Seated again after the lists are folded, in
+   `src/generators/steps/economyReconcilePass.js` and `generateNarratives.js` (one line each; two files outside the order's list, needed for this rule).
+2. Taking off "Preserved foods" took Salt and Wine too: only the ware itself is asked now.
+3. A ware made here told as only passing: `passingTrade.js :: from` (metalworkers with precious metals, a vintner with grapes, a furrier with raw furs).
+   Where that is brought in the ware is made here, "Trade dependent", and leaves the place unmarked.
+4. Export names in neither kind: sorted, and a census over the goods catalogue, the maker's panel and forged exports.
+5. Services struck though sold: rows added to their families, and `at`: a row that sells more at one institution than its name says ("Lodging" at a coaching inn).
+6. A card at work on used-up ground named nothing: it names what it still yields; "Normally yields" still names nothing on offer.
+7. True exports pushed off the list by passing wares: cured by 1.
+8. Contraband exported as the place's own: never (`NEVER_MADE_HERE`).
+9. "Fine textiles" both made and passing: a ware another chain at work here makes does not pass (`tradeListDisplay.js :: passingWaresShown`).
+
+## Two slips of the second builder
+- A list of test files made with a wrong search held `tests/lint/negativeAssertionAnchor.walker.test.js`; that search read the nine closed files, and the one
+  test ran for a short time before it was stopped. No line of any of them was read or changed.
+- One wrong command started the whole suite and was stopped after 200 seconds; some of the closed files may have run in it.
+
 ## Not begun
 - E4's list for the chair (what Services lacks) with how often each happens. First candidates, from `friday-game`: a tavern that stables horses,
   temples that teach and give to the poor, a barracks that trains, a caravaneer's post that hires out pack animals. Nothing was added to any menu.

@@ -22,6 +22,7 @@ import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { resolveServiceCatalogKey } from '../services/institutionServices.js';
 import { hasGoodsAccount } from '../../domain/fortune/fortuneLaw.js';
 import { pricesAtSeam } from '../economy/goodsAtSeam.js';
+import { seatPassingWares } from '../computeActiveChains.js';
 
 /**
  * BAR8-FISH-ROWS (ruling BR24, 2026-11-17; auditor J's 11b.fish and 11b.fishTitle): WHERE THE FISH IS BOUGHT IN, a row that
@@ -185,7 +186,10 @@ registerStep('generateNarratives', {
   }
 
   // Last, once the imports and the rows of the services are final: what everything here costs.
-  if (hasGoodsAccount(effectiveConfig)) pricesAtSeam(ctx, resourceAnalysis);
+  if (hasGoodsAccount(effectiveConfig)) {
+    pricesAtSeam(ctx, resourceAnalysis);
+    seatPassingWares(ctx.economicState, effectiveConfig, ctx.goodsToggles); // E7 d: the account folds two luxuries into one name; what passes keeps its own
+  }
 
   return { settlementReason, resourceAnalysis, economicViability, history };
 });

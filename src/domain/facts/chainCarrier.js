@@ -96,7 +96,7 @@ const isTheGood = (good, ware) => ware.toLowerCase().includes(good) || (supplyGo
  * @returns {{ wares: ReadonlyArray<string>, houses: ReadonlyArray<string> } | null}
  */
 export function passingTradeOf(chain, record) {
-  const c = /** @type {{ chainId?: unknown, entrepot?: unknown, resourceKey?: unknown, outputs?: unknown } | null} */ (chain && typeof chain === 'object' ? chain : null);
+  const c = /** @type {{ chainId?: unknown, entrepot?: unknown, resourceKey?: unknown, } | null} */ (chain && typeof chain === 'object' ? chain : null);
   if (!c || c.entrepot !== true || !['transit', 'none'].includes(chainCarrierOf(c, record).kind)) return null;
   const s = /** @type {{ config?: { nearbyResources?: unknown, tradeRouteAccess?: unknown } | null, economicState?: { tradeAccess?: unknown } | null }} */ (record && typeof record === 'object' ? record : {});
   if (typeof c.resourceKey === 'string' && Array.isArray(s.config?.nearbyResources) && s.config.nearbyResources.map(String).includes(c.resourceKey)) return null;
@@ -105,7 +105,6 @@ export function passingTradeOf(chain, record) {
   if (houses.length === 0) return null;
   const { removed } = makersGoodsOf(record);
   const struck = (/** @type {unknown} */ name) => removed.some((good) => isTheGood(good, String(name)));
-  if ((Array.isArray(c.outputs) ? c.outputs : []).some(struck)) return null;
   const wares = PASSING_TRADE[id].wares.filter((ware) => !struck(ware));
   return wares.length > 0 ? { wares, houses: houses.map((h) => String(h.name ?? '')) } : null;
 }

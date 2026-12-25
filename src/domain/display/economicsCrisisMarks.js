@@ -18,7 +18,7 @@
 import { isMakersWords } from './makersWords.js';
 import { stoppingCrisesOf, rowStoppedBy, crisisMarkText, markedDescription, ordinaryTimesLine, STOPPED_WORD, crisisNounOf } from './crisisStoppedRow.js';
 import { chainCardUnderCrisis, folded, kindsOfNamed, mildestKind } from './chainUnderCrisis.js';
-import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, housesSay, rowMarkText, supplyOfHouse, supplyOfRow } from './supplyShown.js';
+import { ONE_WORDS, SUPPLY_WORDS, chainLineShown, housesSay, rowMarkText, supplyOfHouse, supplyOfRow, yieldLabelOf } from './supplyShown.js';
 import { isCriminalLine, criminalLineWords } from './incomeDisplayName.js'; // CRIME 7: the criminal line carries no house's mark or words
 import { liveHouseOf } from '../facts/presence.js'; // BAR3-LABELS-2 L3: the roster house a chain's catalogue house answers to
 import { serviceRowsOf } from '../dossier/entityLinks.js'; // BAR5-CHAINS CC1: the service rows as the Services and Institutions tabs read them
@@ -264,8 +264,12 @@ export function chainOutputsOnCard(chain, town, options = {}) {
   if (card.length > 0) return card.map((o) => churchLineShown(o, /** @type {never} */ (town)));
   // E3: a card that named only services the settlement does not sell names what its own institutions do sell, or nothing
   const before = made(chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { ...options, magicRule: false }));
-  if (before.length === 0 || chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), options).length > 0) return [];
-  return soldByInstitutions(/** @type {{ processingInstitutions?: unknown }} */ (chain)?.processingInstitutions, town, options, chainYieldRefused(chain));
+  if (before.length === 0) return [];
+  // a card that says "Normally yields" names nothing that is still on offer; a card at work names what it still yields, on used-up ground too
+  const stands = yieldLabelOf(chainLineShown(town, chain)) !== 'Outputs';
+  const kept = made(chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), options));
+  if (kept.length > 0) return stands ? [] : kept.map((o) => churchLineShown(o, /** @type {never} */ (town)));
+  return soldByInstitutions(/** @type {{ processingInstitutions?: unknown }} */ (chain)?.processingInstitutions, town, options, stands);
 }
 
 /**

@@ -11,16 +11,18 @@ import { chainOutputsOnCard, incomeShareOfChain, serviceOutputsOnCard } from '..
 import { chainStandingOf, tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { neededNamesOf } from '../../../src/domain/display/criticalImportsShown.js';
 import { chainLineShown } from '../../../src/domain/display/supplyShown.js';
-import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
+import { servicesShownOf, townOffersOf } from '../../../src/domain/display/townOffers.js';
 import { DERIVED_OFFERS, OFFER_FAMILIES, outputKindOf } from '../../../src/data/townOffers.js';
 
 const forge = (seed, settType, stress = null) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, ...(stress ? { selectedStresses: [stress], selectedStressesRandom: false } : {}) }), null, { seed, customContent: {} });
 const cardOf = (town, id) => { const chain = chainsOnPage(town).find((c) => c.chainId === id); return chain ? chainOutputsOnCard(chain, town).slice(0, 3).sort() : null; };
 /** Asked of the table and the Services rows alone, never of the readers under test. */
 function sells(town, label, audience) {
-  const rows = new Set(Object.values(servicesShownOf(town, { audience })).flat().map((r) => String(r.name).toLowerCase()));
+  const offers = [...Object.values(servicesShownOf(town, { audience })).flat(), ...townOffersOf(town, { audience })];
+  const rows = new Set(offers.map((r) => String(r.name).toLowerCase()));
   return rows.has(label.toLowerCase()) || Object.entries(OFFER_FAMILIES).some(([key, f]) => f.labels.some((l) => l.toLowerCase() === label.toLowerCase())
-    && [...f.services, ...DERIVED_OFFERS.filter((d) => d.family === key).map((d) => d.name)].some((s) => rows.has(s.toLowerCase())));
+    && ([...f.services, ...DERIVED_OFFERS.filter((d) => d.family === key).map((d) => d.name)].some((s) => rows.has(s.toLowerCase()))
+      || Object.entries(f.at ?? {}).some(([house, names]) => offers.some((o) => o.institution === house && names.includes(o.name)))));
 }
 
 let towns = [];
@@ -82,6 +84,18 @@ describe('every settlement', () => {
     expect(passing).toBeGreaterThan(5);
   });
 
+  it('sorts every name the forge files as an export', () => {
+    for (const town of [...towns, friday]) for (const name of town.economicState.primaryExports) expect(outputKindOf(name.replace(/ \((?:transit|naval route only|taxed by occupation)\)/g, '')), name).not.toBe(null);
+  });
+
+  it('files each passing ware by its own name, so the maker can take it off, and never as the place\'s own', () => {
+    for (const town of towns) for (const entry of tradeListsAsPrinted(town, { audience: 'owner' }).exports) {
+      if (!/\(transit\)/.test(entry)) { expect(entry).not.toMatch(/^Contraband goods/); continue; }
+      const bare = entry.replace(/(?: \([^)]*\))+$/, '');
+      expect(town.economicState.primaryExports.some((filed) => filed.replace(/(?: \([^)]*\))+$/, '') === bare), `${town.name}: ${entry}`).toBe(true);
+    }
+  });
+
   it('leaves out only what stands on nothing, and writes nothing to the record', () => {
     let left = 0;
     for (const town of [...towns, friday]) {
@@ -131,5 +145,35 @@ describe('the share of a chain left off the page', () => {
   it('stays with the Income Sources where no chain does', () => {
     const t = town([heir('alchemy', ['Apothecary (established)'])]);
     expect(chainsOnPage(t).map((c) => incomeSharesOnPage(t, incomes, shareOf)(c).map((i) => i.source))).toEqual([['B']]);
+  });
+});
+
+describe('a ware made here is never told as only passing', () => {
+  const chain = (chainId, extra = {}) => ({ needKey: 'x', chainId, status: 'entrepot', entrepot: true, processingInstitutions: ['Luxury goods quarter', 'Specialized metalworkers'], outputs: ['Luxury manufactured goods', 'Fine metalwork and jewelry'], ...extra });
+  const place = (houses, imports, chains, removed = []) => ({
+    tier: 'city', institutions: houses.map((name) => ({ name })), config: { tradeRouteAccess: 'port', nearbyResources: [], customTradeGoods: { removed } },
+    economicState: { primaryImports: imports, primaryExports: [], activeChains: chains },
+  });
+
+  it('metalworkers with precious metals brought in make their wares; without the metals the quarter only carries them', () => {
+    const chains = [chain('luxury_goods')], houses = ['Luxury goods quarter', 'Specialized metalworkers'];
+    const made = place(houses, ['Precious metals'], chains), carried = place(houses, ['Wool'], chains);
+    expect(chainStandingOf(chains[0], made)).toBe('bought');
+    expect(chainStandingOf(chains[0], carried)).toBe('passes');
+    expect(tradeListsAsPrinted(made).exports).toContain('Fine metalwork and jewelry');
+    expect(tradeListsAsPrinted(carried).exports).toContain('Fine metalwork and jewelry (transit)');
+  });
+
+  it('a vintner with grapes brought in makes wine, and the card and the exports say so', () => {
+    const wine = chain('wine_spirits', { processingInstitutions: ['Vintner'], outputs: ['Meals and drink', 'Preserved foods'] });
+    const made = place(['Vintner', 'Merchant warehouses'], ['Grapes and must'], [wine]);
+    expect(chainOutputsOnCard(chainsOnPage(made)[0], made)).toEqual(['Wine']);
+    expect(tradeListsAsPrinted(made).exports).toEqual(['Wine']);
+  });
+
+  it('a ware taken off by the maker takes no other ware with it', () => {
+    const wine = chain('wine_spirits', { processingInstitutions: ['Merchant warehouses'], outputs: ['Meals and drink', 'Preserved foods'] });
+    expect(tradeListsAsPrinted(place(['Merchant warehouses'], [], [wine], ['Preserved foods'])).exports).toEqual(['Wine (transit)']);
+    expect(tradeListsAsPrinted(place(['Merchant warehouses'], [], [wine], ['Wine (transit)'])).exports).toEqual([]);
   });
 });
