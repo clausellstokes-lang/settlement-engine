@@ -124,17 +124,17 @@ const stakedOf = (s, type) => new Set(stressesOf(s).filter((st) => str(st.type) 
  */
 export const CARD_SAYS_OWES = Object.freeze({
   secrets: Object.freeze([
-    'Deeply in debt to a creditor who owns the debt as leverage, not income',
-    'Owes a life-debt to someone whose interests directly conflict with their current role',
+    'Owes a great deal to someone who would rather have the hold than the money',
+    'Owes their life to someone who works against them',
     'Owes their life to {target}, and has never found a way to say it',
     'Owes a year of service to something in the woods, and the year has not yet been called in',
   ]),
   hooks: Object.freeze([
-    "Someone is buying up their debts. Quietly. They don't know who, or why, or when they plan to call them in.",
-    "An inheritance they did not expect has arrived from a relative they never met, along with that relative's debts.",
+    "Someone is buying up their debts. They do not know who it is, or when the debts will be called in.",
+    "They have inherited from a relative they never met, debts included.",
     'Their partner in a small venture has disappeared with the takings and left the debts in their name.',
-    'Someone keeps paying off their small debts around the place before they can, and has left no name.',
-    'They owe their post to a patron who has started asking for repayment in favours they cannot grant openly.',
+    'Someone keeps paying their small debts before they can.',
+    'The patron who got them their post has started asking for favours they cannot grant openly.',
   ]),
 });
 /** @param {string} line @returns {RegExp} a pool's line as the card holds it */

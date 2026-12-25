@@ -84,13 +84,13 @@ export const CHILD_WARNINGS = Object.freeze({
   ]),
 
   siege: frozen([
-    { id: 'S0', text: 'staying close when the bells ring', needs: ['sacredHouse'] },
+    { id: 'S0', text: 'wandering off when the bells ring', needs: ['sacredHouse'] },
     { id: 'S1', text: 'climbing up to look out over the walls', needs: ['walls'] },
     { id: 'S2', text: 'straying far from home while there is danger outside', needs: [] },
   ]),
 
   famine: frozen([
-    { id: 'A0', text: 'wandering off: bread is short', needs: [] },
+    { id: 'A0', text: 'wandering off while bread is short', needs: [] },
     { id: 'A1', text: 'eating anything they find without asking first', needs: [] },
     { id: 'A2', text: 'wasting so much as a crust', needs: [] },
   ]),
@@ -117,24 +117,24 @@ export const CHILD_WARNINGS = Object.freeze({
 
   /** `none`: the record holds no real kind (whole sentences; LINES-1b X8 to X17 the usual things of a small place). */
   none: frozen([
-    { id: 'X0', text: 'Children are warned about the usual things: the deep well, the strangers\' road, the woods at twilight.', needs: ['institution: waterSource', 'route open', 'timber at hand'] },
-    { id: 'X1', text: 'Children are warned about the usual things: getting lost among the stalls at {market}, and keeping close in a crowd.', needs: ['market', 'population: ≥ middling'] },
-    { id: 'X2', text: 'Children are warned about the usual things: the forge and its sparks, and straying too far from home.', needs: ['institution: smith'] },
-    { id: 'X3', text: 'Children are warned about the usual things: playing too near the water, and straying too far from home.', needs: ['navigable'] },
+    { id: 'X0', text: 'Children are told to mind the deep well, the strangers\' road and the woods at twilight.', needs: ['institution: waterSource', 'route open', 'timber at hand'] },
+    { id: 'X1', text: 'Children are told to keep close in the crowd at {market} and not get lost among the stalls.', needs: ['market', 'population: ≥ middling'] },
+    { id: 'X2', text: 'Children are kept back from the forge and its sparks, and must not stray too far from home.', needs: ['institution: smith'] },
+    { id: 'X3', text: 'Children may not play too near the water or stray too far from home.', needs: ['navigable'] },
     { id: 'X4', text: 'Children are warned to keep away from the edge of {docks}, and to be home before dark.', needs: ['docks'] },
     { id: 'X5', text: 'Children are warned not to climb about on {bridge}, and to be home before dark.', needs: ['institution: bridge'] },
-    { id: 'X6', text: 'Children are warned about the usual things: straying too far from home, and talking to strangers.', needs: [] },
-    { id: 'X7', text: 'Children are warned to keep clear of the turning stones at {mill}, and to be home before dark.', needs: ['institution: mill'] },
-    { id: 'X8', text: 'Children are warned about the usual things: going down to the water alone, and wandering out of sight of the houses.', needs: ['institution: waterSource', 'institution: dwellings', 'tier: ≤ village'] },
-    { id: 'X9', text: 'Children are warned about the usual things: trampling the young crops, and straying past the last of the fields.', needs: ['institution: farmland', 'tier: ≤ village'] },
-    { id: 'X10', text: 'Children are warned about the usual things: getting under the feet of the beasts, and letting any of them stray.', needs: ['livestock'] },
-    { id: 'X11', text: 'Children are warned about the usual things: going into the woods alone, and being out after dark.', needs: ['timber at hand'] },
-    { id: 'X12', text: 'Children are warned about the usual things: the road and the strangers on it, and being home before dark.', needs: ['route open'] },
-    { id: 'X13', text: 'Children are warned about the usual things: the boats and the water\'s edge, and being home before dark.', needs: ['institution: fishingLanding'] },
-    { id: 'X14', text: 'Children are warned about the usual things: straying out of call of the houses, and playing with fire.', needs: ['institution: dwellings', 'tier: ≤ village'] },
-    { id: 'X15', text: 'Children are warned about the usual things: the water\'s edge, the far fields, and being home before dark.', needs: ['institution: waterSource', 'institution: farmland', 'tier: ≤ village'] },
-    { id: 'X16', text: 'Children are warned about the usual things: talking to strangers, and getting under the grown-ups\' feet at work.', needs: [] },
-    { id: 'X17', text: 'Children are warned about the usual things: leaning over the water to look in, and straying far from home.', needs: ['institution: waterSource'] },
+    { id: 'X6', text: 'Don\'t stray too far from home and don\'t talk to strangers, children are told.', needs: [] },
+    { id: 'X7', text: 'Children must keep clear of the turning stones at {mill} and be home before dark.', needs: ['institution: mill'] },
+    { id: 'X8', text: 'Children are not to go down to the water alone, or out of sight of the houses.', needs: ['institution: waterSource', 'institution: dwellings', 'tier: ≤ village'] },
+    { id: 'X9', text: 'Children are scolded for trampling the young crops and for straying past the last of the fields.', needs: ['institution: farmland', 'tier: ≤ village'] },
+    { id: 'X10', text: 'Children learn to keep out from under the feet of the beasts, and not to let any of them stray.', needs: ['livestock'] },
+    { id: 'X11', text: 'Going into the woods alone is forbidden to children, and so is being out after dark.', needs: ['timber at hand'] },
+    { id: 'X12', text: 'Children are told to be wary of the road and the strangers on it, and to be home before dark.', needs: ['route open'] },
+    { id: 'X13', text: 'Children are not allowed near the boats or the water\'s edge, and have to be home before dark.', needs: ['institution: fishingLanding'] },
+    { id: 'X14', text: 'Children may go where they like within call of the houses, so long as they leave fire alone.', needs: ['institution: dwellings', 'tier: ≤ village'] },
+    { id: 'X15', text: 'The water\'s edge and the far fields are out of bounds, and children must be home before dark.', needs: ['institution: waterSource', 'institution: farmland', 'tier: ≤ village'] },
+    { id: 'X16', text: 'Children are told not to talk to strangers or get under the grown-ups\' feet at work.', needs: [] },
+    { id: 'X17', text: 'Children are told not to lean over the water to look in, and not to stray far from home.', needs: ['institution: waterSource'] },
   ]),
 });
 
