@@ -21,6 +21,10 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  /* THE SHEET STANDS IN THE MIDDLE OF WHAT IS SEEN (the owner, 2026-12-25: "Can you better center the paper?"): between the header's
+     foot and the ribbon's head, not behind them; the film and the wash still lie under both */
+  box-sizing: border-box;
+  padding: var(--sf-header-h, 0px) 0 calc(var(--sf-bottom-nav-h, 0px) + var(--sf-footer-inset, 0px));
   /* THE GROUND: the page tone, so the wash lies on paper before the film's first frame paints */
   background: var(--sem-page-bg);
 }
@@ -60,6 +64,12 @@
           mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
 }
 
+/* AT A PHONE the whole of its soft edge stands inside the window, as wide on the left as on the right (its own bands there:
+   src/styles/wash/wash-forging.css) */
+@media (max-width: 600px) {
+  .pr-forge__sheet { width: min(420px, calc(100vw - var(--wash-dl) - var(--wash-dr))); padding: 32px 12px 16px; }
+}
+
 /* THE TITLE: the black ink, in italic; its dots cycle in a box three dots wide, so the name never moves */
 .pr-forge__title {
   color: var(--oc-ink-deepest);
@@ -76,6 +86,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  /* the list as one block in the middle of the paper, under the title and over the seal, its lines beginning together */
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
   gap: 11px;
   text-align: left;
   font-size: 17px;

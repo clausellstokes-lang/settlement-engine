@@ -37,6 +37,7 @@ import { structuralLensOf } from '../../src/domain/spatial/cohesionWeave.js';
 import { settlementBlocs as politicsBlocsOf } from '../../src/domain/display/politicsRead.js';
 import { powerStateProse } from '../../src/domain/display/stateProse/powerStateProse.js';
 import { tierNounFor } from '../../src/domain/display/stateProse/weaveBlock.js';
+import { townPrinted } from '../../src/domain/display/townPrinted.js';
 
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
 const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
@@ -437,12 +438,25 @@ describe('UX consolidation — Power (T2-17..T2-19)', () => {
     if (d.captureReading?.sentence) expect(dm).not.toContain('Living with the criminals'); // anchored: the succession sentence is asserted on this render
   });
 
-  it('T2-19: Current Tensions and Active Conflicts are not on the Power page', () => {
+  // RE-AIMED (the owner's words of 2026-12-25, "you have relationships between powers in the power page and relationships ... I would remove
+  // it from relationship"): OLD neither stood here; NEW the conflicts stand here and nowhere else as a list, the tensions still on History
+  it('T2-19: the active conflicts stand on the Power page, worst first, right before the ties between the powers; the current tensions do not', () => {
     expect(town.conflicts.length, 'fixture premise: the town has a conflict').toBeGreaterThan(0);
     expect(town.history.currentTensions.length, 'fixture premise: the town has tensions').toBeGreaterThan(0);
-    const text = view({ publicDossier: true });
-    expect(text).toContain('The powers'); // the rebuilt tab's head, in the kit's sentence case
-    expect(text).not.toMatch(/Current Tensions \(|Active Conflicts \(/); // anchored: toContain('The powers') on this render
-    expect(text).not.toContain(town.conflicts[0].issue); // anchored: same render
+    for (const props of [{ publicDossier: true }, { playerView: true }, { publicDossier: false }]) {
+      const text = view(props);
+      const heads = [...document.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => h.id);
+      expect(heads.indexOf('power-conflicts'), 'the conflicts have a head of their own').toBeGreaterThan(-1);
+      expect(heads[heads.indexOf('power-conflicts') + 1], 'the ties between the powers follow').toBe('power-web');
+      expect(document.getElementById('power-conflicts')?.textContent).toBe(`Active conflicts (${town.conflicts.length})`);
+      const entries = [...document.querySelectorAll('section.lk-entry.lk-power-conflict')].map((el) => el.textContent);
+      expect(entries).toHaveLength(town.conflicts.length);
+      for (const c of town.conflicts) expect(entries.filter((words) => words.includes(` against `) && words.includes(townPrinted(c.issue))).length, c.issue).toBeGreaterThan(0);
+      const steps = entries.map((words) => ['High tension', 'Moderate tension', 'Low tension'].findIndex((step) => words.startsWith(step)));
+      expect(steps, 'worst first').toEqual([...steps].sort((a, b) => a - b));
+      expect(steps).not.toContain(-1); // anchored: every entry begins with its step
+      expect(text).not.toMatch(/Current tensions/i); // anchored: the head of the conflicts is read above on this render
+      cleanup();
+    }
   });
 });

@@ -6,12 +6,12 @@
  * organic/DossierRail.jsx, hands `dossier`): the list stands wherever the page prints any part. Where the rule of four lists, the
  * same entries in the same order; else the page's parts in page order (its section heads and its marked parts), however few; where
  * it prints none, its group labels, however few; where none, the houses' category runs, however few. A page that prints no part has
- * no list. R2 stands: what the list reads is what the page prints, so a part taken off the page takes its entry with it. On the
- * phone the docked "Jump to" row stands wherever the list does. The list mounted bare (no dossier) keeps the rule of four.
+ * no list. R2 stands: what the list reads is what the page prints, so a part taken off the page takes its entry with it. The narrow
+ * row's "Jump to" stands wherever the list does and unfolds the same entries. The list mounted bare (no dossier) keeps the rule of four.
  */
 import { act } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import SectionList, { dossierEntriesIn, entriesIn, LIST_MIN } from '../../src/components/organic/SectionList.jsx';
@@ -51,21 +51,31 @@ async function mount(el) {
 }
 /** The list's entries as drawn (its first, "Top", left out): the address and the words. */
 const listed = (c) => [...c.querySelectorAll('.lk-sl-list a')].slice(1).map((a) => [a.getAttribute('href'), a.textContent]);
-/** RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the list is the one place that names them. */
-const noField = (c) => c.querySelectorAll('.lk-sl-jump, select').length;
+/**
+ * RE-AIMED (the owner's words of 2026-12-25: "bring the jump to dropdown (on the same row as action) for each page in the dossier"): on a small
+ * window the row holds the press "Jump to" alone on this reader's page, and no field; opened, it lists "Pages" and then the box's own entries.
+ */
+async function rowLists(c, entries) {
+  const row = c.querySelector('.lk-sl-jump');
+  expect([...row.children].map((el) => [el.getAttribute('data-part'), el.textContent]), 'the row\'s one press').toEqual([['sections', 'Jump to']]);
+  expect(c.querySelectorAll('select').length, 'no field').toBe(0);
+  expect(c.querySelectorAll('.lk-dr-row__list').length, 'folded, no second list').toBe(0);
+  await act(async () => { fireEvent.click(row.querySelector('summary')); });
+  expect([...c.querySelectorAll('[aria-label="Jump to"] .lk-dr-row__list a')].map((a) => [a.getAttribute('href'), a.textContent])).toEqual([['#top', 'Pages'], ...entries]);
+}
 
 describe('R9 ON A DOSSIER PAGE: THE LIST STANDS WHEREVER THE PAGE PRINTS ANY PART', () => {
-  test('a page of one head lists it, in the box, and no field beside it', async () => {
+  test('a page of one head lists it, in the box and under the row\'s "Jump to"', async () => {
     const { container: c } = await mount(reader(<Heads n={1} />));
     expect(listed(c)).toEqual([['#sl-head-a', 'Head a']]);
     expect(c.querySelector('.lk-dr'), 'the box stands').not.toBeNull();
-    expect(noField(c), 'no field').toBe(0);
+    await rowLists(c, [['#sl-head-a', 'Head a']]);
   });
 
   test('a page of three heads lists the three, in page order', async () => {
     const { container: c } = await mount(reader(<Heads n={3} />));
     expect(listed(c)).toEqual([['#sl-head-a', 'Head a'], ['#sl-head-b', 'Head b'], ['#sl-head-c', 'Head c']]);
-    expect(noField(c), 'no field').toBe(0);
+    await rowLists(c, [['#sl-head-a', 'Head a'], ['#sl-head-b', 'Head b'], ['#sl-head-c', 'Head c']]);
   });
 
   test('a page of group labels alone lists them, however few', async () => {
@@ -88,7 +98,7 @@ describe('R9 ON A DOSSIER PAGE: THE LIST STANDS WHEREVER THE PAGE PRINTS ANY PAR
     await act(async () => { view.rerender(reader(<p>No part.</p>)); });
     expect(listed(view.container), 'a page that prints no part').toEqual([]);
     expect([...view.container.querySelectorAll('.lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
-    expect(noField(view.container), 'no field').toBe(0);
+    await rowLists(view.container, []);
   });
 
   test('a page the rule of four listed is listed entry for entry as before: four heads and more, four group labels, the category runs over their floors', async () => {

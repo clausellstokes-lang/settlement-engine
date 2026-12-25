@@ -22,11 +22,11 @@ const TABLET = { width: 820, height: 1180 };
 // pop-up), and a question asked there stands in it; at 820 there is no falling back to the box.
 async function actions(page) {
   await page.mouse.move(0, 0);
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if ((page.viewportSize()?.width ?? 1440) < 1280) await expect(more, 'below 80rem the docked row\'s "Actions" stands').toBeVisible();
   if (await more.isVisible()) {
     if (!(await more.evaluate((d) => d.open))) await more.locator('summary').click();
-    return page.locator('.lk-dr-row__menu'); // RE-AIMED (2026-12-24): under the row in the page's flow, no longer inside its press
+    return page.locator('.lk-dr-row__menu[aria-label="Actions"]'); // RE-AIMED (2026-12-24): under the row in the page's flow, no longer inside its press
   }
   return page.locator('aside.lk-dr .lk-dr__actions');
 }
@@ -36,7 +36,7 @@ async function forgeAndKeep(page, viewport) {
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 60_000 });
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
   await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 15_000 });
@@ -51,7 +51,7 @@ async function askedInPlace(page, where) {
   const q = where.locator('[data-question]');
   await expect(q).toBeVisible();
   if ((page.viewportSize()?.width ?? 1440) < 1280) {
-    expect(await q.evaluate((el) => !!el.closest('.lk-dr-row__menu')), 'below 80rem the question stands in the row\'s "Actions" menu').toBe(true);
+    expect(await q.evaluate((el) => !!el.closest('.lk-dr-row__menu[aria-label="Actions"]')), 'below 80rem the question stands in the row\'s "Actions" menu').toBe(true);
   }
   expect(await q.evaluate((el) => { const r = el.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!top && el.contains(top); }),
     'the point at the question\'s centre is the question\'s own').toBe(true);

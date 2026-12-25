@@ -2,7 +2,7 @@
 // A pure detector over one town read by `pageK.mjs :: readTownK`; returns instances
 // { law: 14, rule, town, tab, line, against: { tab, line }, why, thing, writer }.
 //   14a.descCopy  a power printed with another power's description word for word (the record carries the copy) (C14226)
-//   14b.handler   "handled by <person> (<house>)" under a criminal house that is not that person's own (C6183)
+//   14b.handler   "through <person> (<house>)" under a criminal power that is not that person's own (C6183)
 //   14c.whole     "the whole <seat>" of a seat the page prints with one member (C16666)
 //   14d.noble     a power's description that sets it "under noble oversight" where the town holds no noble (C44634)
 //   14e.hookTrade a plot hook that gives a person a trade (competition, customers, a market) whose house and seats are
@@ -58,17 +58,17 @@ export function law14K(T, town) {
   }
 
   // ---- 14b · a covert network credited to another house's boss
-  // The block prints a criminal house's name, then its handlers ("handled by <person>, the <role> (<house label>)"), each
-  // followed by the people that person runs. A house's network that NO person of the house itself handles (every handler
+  // The block prints a criminal power's name, then its handlers ("through <person>, the <role> (<house label>)"), each
+  // followed by the people that person runs; a ruler whose handler may not be named stands under the name alone, with their place. A house's network that NO person of the house itself handles (every handler
   // the boss of another criminal house) is the swap; a network with its own boss among its handlers is not read.
   const who = pow.indexOf('Who answers to whom');
   if (who >= 0) {
     const groups = [];
-    for (let k = who + 1; k < pow.length && !/^The (fronts|hall|boosts)$/.test(pow[k]); k++) {
-      const m = /^handled by (.+?), the .+? \((.+)\)$/.exec(pow[k]);
+    for (let k = who + 1; k < pow.length && !/^(The fronts|Who else the rulers serve)$/.test(pow[k]); k++) {
+      const m = /^through (.+?), the .+? \((.+)\)$/.exec(pow[k]);
       if (m) { if (groups.length) groups[groups.length - 1].handlers.push({ k, name: m[1].trim(), label: m[2].trim() }); continue; }
-      if (/ · brings /.test(pow[k])) continue;
-      groups.push({ head: pow[k].trim(), k, handlers: [] });
+      if (/^through | · brings |, (?:the head of|second in|third in) |, who keeps .+ empty seat\b/.test(pow[k])) continue;
+      groups.push({ head: pow[k].split(' · ')[0].trim(), k, handlers: [] });
     }
     const npcs = T.record?.npcs || [];
     const ownOf = (h) => { const n = npcs.find((y) => y?.name === h.name); return String(n?.institution?.key || n?.allegiance?.house || h.label); };
@@ -78,8 +78,8 @@ export function law14K(T, town) {
     const foreign = new Map();
     for (const g of groups) if (g.handlers.length && !g.handlers.some((h) => ownOf(h) === g.head || h.label === g.head)) foreign.set(g.head, new Set(g.handlers.map(ownOf)));
     for (const g of groups) {
-      // a house whose heading names its own head ("<house> · led by <person>") has a person of its own: not read
-      if (!g.handlers.length || /^Front businesses$/.test(g.head) || / · led by /.test(g.head)) continue;
+      // a power that someone leads has a person of its own: not read
+      if (!g.handlers.length || /^Front businesses$/.test(g.head) || npcs.some((n) => (n?.memberships || []).some((m) => m?.power === g.head && m.rank === 1))) continue;
       if (g.handlers.some((h) => ownOf(h) === g.head || h.label === g.head)) continue;
       for (const h of g.handlers)
         push(foreign.get(ownOf(h))?.has(g.head) ? '14b.handler' : '14b.handler.cross', { tab: POW, i: h.k, line: pow[h.k], s: pow[h.k] }, { tab: POW, i: g.k, line: `the network's house: ${g.head}; ${h.name}'s own house: ${ownOf(h)}` },

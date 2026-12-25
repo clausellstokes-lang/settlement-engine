@@ -165,7 +165,7 @@ for (const [size, viewport] of SIZES) {
     await group(page, 'World'); await panel(page, 'npcs');
     await site(page, 'Gallery').click();
     await asked(page, name);
-    const more = page.locator('.lk-dr-row__ctl').filter({ visible: true });
+    const more = page.locator('.lk-dr-row__more[data-part="actions"] > .lk-dr-row__ctl').filter({ visible: true });
     if (await more.count()) { await more.first().click(); await expect(question(page), '"Actions" leads to the save').toHaveCount(1); }
     await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
     await expect(question(page)).toHaveCount(0);

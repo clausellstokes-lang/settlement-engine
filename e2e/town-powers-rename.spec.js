@@ -21,7 +21,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1180
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
     await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 60_000 });
-    const more = page.locator('.lk-dr-row__more');
+    const more = page.locator('.lk-dr-row__more[data-part="actions"]');
     if (await more.isVisible()) await more.locator('summary').click();
     await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
     await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 15_000 });
@@ -33,7 +33,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1180
     // RE-AIMED (e47c50436a, 5e5fb32f6f): old, one quill "Rename the powers" on the Power tab; new, the line "Change powers" in the
     // bookmark's "Actions", not listed while the page is closed.
     const press = page.locator('[data-town-add="powers"]').filter({ visible: true });
-    const fold = page.locator('details.lk-dr-row__more').filter({ visible: true });
+    const fold = page.locator('details.lk-dr-row__more[data-part="actions"]').filter({ visible: true });
     const unfold = async () => { if (await fold.count() && !(await fold.first().evaluate((d) => d.open))) await fold.first().locator('summary').click(); };
     const toPower = async () => {
       await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });

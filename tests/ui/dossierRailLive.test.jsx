@@ -5,8 +5,8 @@
  * measure of LOOK FRAME 5's STATE, section "UNIT R", (a) to (g); the chair's rulings E-81 point 4 and E-83). The part
  * (src/components/organic/DossierRail.jsx, its sheet dossierRail.css) is the rail as the look rules it: the head lines (each a
  * native disclosure, "Jump to" over the list and "Actions" over the actions, each folding its own part; BOX FOLDS 1); the section list (organic/SectionList.jsx) moved into it as it is; one hairline;
- * the actions, one line each and no box, by the kit's verb; the pin, the rail's; the phone's docked row with "Jump to" and one
- * control "Actions"; a rail that stands for the actions where a tab has fewer than four heads. MOUNTED BY THE PAGE ALONE (LOOK FRAME 8).
+ * the actions, one line each and no box, by the kit's verb; the pin, the rail's; the phone's docked row with two
+ * controls, "Jump to" and "Actions"; a rail that stands for the actions where a tab has fewer than four heads. MOUNTED BY THE PAGE ALONE (LOOK FRAME 8).
  * THE ACTIONS ARE THE LIVE RUNGS: word for word, hint for hint, in the live order, each acting, the disabled and the launch states
  * as live, by the live `computeItems` (src/components/settlement/NextActionRail.jsx) over the same props and the same store
  * reads, and never by a list of the rail's own; every action drawn (nothing folds after five, E-81 point 4 (iv)). ON A
@@ -307,7 +307,10 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
     const k = kind({ save: null });
     setStore(k);
     const { container } = await mount(partOf(P, k, handlersOf(k)));
-    expect(container.querySelectorAll('.lk-dr__actions, .lk-dr-row__more, .lk-dr-row__menu').length).toBe(0);
+    expect(container.querySelectorAll('.lk-dr__actions, .lk-dr-row__more[data-part="actions"], .lk-dr-row__menu[aria-label="Actions"]').length).toBe(0);
+    // RE-AIMED (the owner's words of 2026-12-25: "for each page in the dossier"): the row stands there too, with "Jump to" alone
+    const rowOf = (c) => [...c.querySelectorAll('.lk-sl-jump > *')].map((el) => [el.getAttribute('data-part'), el.textContent]);
+    expect(rowOf(container)).toEqual([['sections', 'Jump to']]);
     expect(container.textContent.length, 'the rail is drawn').toBeGreaterThan(0);
     expect(container.textContent).not.toMatch(/\bActions\b/); // anchored: the line above proves the subject is there to be searched
     expect(container.querySelectorAll('nav').length, 'the list').toBe(1);
@@ -315,9 +318,8 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
     // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): a visitor's tab with no list prints no part (was three heads, which now list)
     // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part; was: no rail and no row
     const short = await mount(partOf(P, kind({ save: null, heads: 0 }), handlersOf(kind())));
-    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the row holds "Actions" alone, so a visitor with none has the rail and no row
     expect(short.container.querySelectorAll('.lk-dr').length, 'a visitor\'s tab that prints no part: the rail').toBe(1);
-    expect(short.container.querySelectorAll('.lk-sl-jump').length, 'and no row').toBe(0);
+    expect(rowOf(short.container), 'and the row, with "Jump to" alone').toEqual([['sections', 'Jump to']]);
     expect([...short.container.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
   }, 120000);
 });
@@ -336,7 +338,7 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       expect(said(document, b), run).toContain('Weaving the market, 40%');
       // anchored: the line above proves the container holds the busy button's words
       expect(container.textContent, run).not.toMatch(/[✦✨★☆]/); // no glyph (the bar's chip was a spinning star)
-      const ctl = container.querySelector('.lk-dr-row__ctl');
+      const ctl = container.querySelector('.lk-dr-row__more[data-part="actions"] > .lk-dr-row__ctl');
       expect(ctl && ctl.textContent, run).toBe('Actions');
       cleanup();
     }
@@ -370,7 +372,7 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
   }, 120000);
   // RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit; old beside new in its STATE): the one head line with "Hide"
   // is gone; each part of the box has its own head line, "Jump to" over the list and "Actions" over the actions (THE FOLDS, below).
-  test('THE HEAD LINES: "Jump to" over the list and "Actions" over the actions, each a native disclosure (or "Actions" alone where no list stands); THE ROW: one control, "Actions"', async () => {
+  test('THE HEAD LINES: "Jump to" over the list and "Actions" over the actions, each a native disclosure (or "Actions" alone where no list stands); THE ROW: two controls, "Jump to" then "Actions"', async () => {
     const P = await loadPart();
     // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): a page of three heads lists them; "Actions" alone stands on a page that prints no part (was three heads)
     // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part ("Actions" alone stood on a page of no part)
@@ -381,8 +383,9 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       expect([...container.querySelectorAll('.lk-dr details[data-part] > summary')].map((s) => s.textContent), `${heads} heads: the head lines`).toEqual(labels);
       const row = container.querySelector('.lk-sl-jump');
       expect(row, `${heads} heads: the row`).toBeTruthy();
-      expect(row.children.length, `${heads} heads: nothing beside it`).toBe(1); // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it")
-      expect(row.querySelector('details > summary.lk-dr-row__ctl').textContent).toBe('Actions');
+      // RE-AIMED (the owner's words of 2026-12-25: "on the same row as action"): was "Actions" alone
+      expect([...row.children].map((el) => [el.getAttribute('data-part'), el.querySelector(':scope > summary.lk-dr-row__ctl')?.textContent]), `${heads} heads: the two, and nothing beside them`)
+        .toEqual([['sections', 'Jump to'], ['actions', 'Actions']]);
       cleanup();
     }
   }, 120000);
@@ -667,7 +670,7 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     expect(ofTheFold(calls), 'no key of the fold read or written').toEqual([]);
   }, 120000);
 
-  test('F6: ON THE PHONE (the rail hidden by its own container): the docked row as before, nothing folded, the key neither read nor written', async () => {
+  test('F6: ON THE PHONE (the rail hidden by its own container): the docked row with its two controls, nothing of the box folded, the key neither read nor written', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     const style = document.createElement('style');
@@ -679,7 +682,7 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     const calls = device({ stored: 'both', old: 'shut' });
     const { container } = await mount(partOf(P, k, handlersOf(k)));
     expect(container.querySelector('.lk-sl-jump'), 'the row').not.toBeNull();
-    expect(container.querySelector('.lk-sl-jump .lk-dr-row__ctl').textContent).toBe('Actions');
+    expect([...container.querySelectorAll('.lk-sl-jump .lk-dr-row__ctl')].map((el) => el.textContent)).toEqual(['Jump to', 'Actions']);
     expect(folded(container), 'nothing folded').toEqual([]);
     expect(calls, 'no key read or written').toEqual([]);
   }, 120000);

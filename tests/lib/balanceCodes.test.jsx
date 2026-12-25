@@ -15,7 +15,6 @@ vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false 
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
-import { RelationshipsTab } from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { kindWordOf } from '../../src/components/new/tabs/powerView.js';
 import { healthPip } from '../../src/components/settlements/livingWorldSignals.js';
@@ -97,7 +96,7 @@ describe('the codes are what the pages print', () => {
       const power = textOf(drawn(PowerTab, town, { powerStructure: town.powerStructure }));
       expect(power, named(town)).toContain(statusCase(town.powerStructure.publicLegitimacy.label));
       expect(said.legitimacy).toBe(asCode(town.powerStructure.publicLegitimacy.label));
-      const conflicts = /Active conflicts \((\d+)\)/i.exec(textOf(drawn(RelationshipsTab, town)));
+      const conflicts = /Active conflicts \((\d+)\)/i.exec(power);
       expect(said.conflicts, named(town)).toBe(count(Number(conflicts?.[1] ?? 0)));
       if (conflicts) counted += 1;
     }

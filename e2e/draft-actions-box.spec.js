@@ -99,8 +99,8 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
   test('(1)(3) at a phone: no row under the card; "Actions" in the docked row opens them, the save first; a press saves', async ({ page }) => {
     await madeDraft(page, PHONE, FREE);
     expect((await rowControls(page)).filter((c) => !c.inBookmarks), 'no control of the row outside the bookmarks').toEqual([]);
-    const more = page.locator('.lk-dr-row__more');
-    const menu = page.locator('.lk-dr-row__menu');
+    const more = page.locator('.lk-dr-row__more[data-part="actions"]');
+    const menu = page.locator('.lk-dr-row__menu[aria-label="Actions"]');
     await more.locator('summary').click();
     const first = menu.locator('.lk-act__press').first();
     await expect(first).toBeVisible();
@@ -153,8 +153,8 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
   for (const [who, auth, words] of [['a free maker', FREE, ['Save to Library']], ['a staff account', STAFF, ['Save to Library']]]) {
     test(`(3) at a phone, ${who}: each control reached under the docked row's "Actions", folded then open, each topmost`, async ({ page }) => {
       await madeDraft(page, PHONE, auth);
-      const more = page.locator('.lk-dr-row__more');
-      const menu = page.locator('.lk-dr-row__menu');
+      const more = page.locator('.lk-dr-row__more[data-part="actions"]');
+      const menu = page.locator('.lk-dr-row__menu[aria-label="Actions"]');
       await expect(more).toHaveJSProperty('open', false);
       for (const w of words) {
         const line = menu.locator('.lk-act__press', { hasText: new RegExp(`^${w}$`) });
@@ -195,7 +195,7 @@ test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () 
   });
   const lines = (page) => page.evaluate(() => {
     const list = document.querySelector('.lk-dr__verbs--draft');
-    const holder = list.closest('aside.lk-dr, .lk-dr-row__menu');
+    const holder = list.closest('aside.lk-dr, .lk-dr-row__menu[aria-label="Actions"]');
     const hb = holder.getBoundingClientRect(); const hs = getComputedStyle(holder);
     const col = { l: hb.left + parseFloat(hs.borderLeftWidth) + parseFloat(hs.paddingLeft), r: hb.right - parseFloat(hs.borderRightWidth) - parseFloat(hs.paddingRight) };
     return [...list.querySelectorAll(':scope > li')].filter((li) => li.getBoundingClientRect().height > 0).map((li) => {
@@ -210,17 +210,17 @@ test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () 
     test(`at ${viewport.width}, unsaved then saved: each line inside the column of what holds it, nothing cut`, async ({ page }) => {
       await holdTheList(page); // SAVED ON CREATE: the saved draft's own lines stand where the Library's list could not be read again
       await madeDraft(page, viewport, FREE);
-      const more = page.locator('.lk-dr-row__more');
+      const more = page.locator('.lk-dr-row__more[data-part="actions"]');
       const docked = viewport.width < 1280;
       if (docked) await more.locator('summary').click();
-      const list = page.locator(docked ? '.lk-dr-row__menu .lk-dr__verbs--draft' : 'aside.lk-dr .lk-dr__verbs--draft');
+      const list = page.locator(docked ? '.lk-dr-row__menu[aria-label="Actions"] .lk-dr__verbs--draft' : 'aside.lk-dr .lk-dr__verbs--draft');
       await expect(list.getByRole('button', { name: /^Save to Library$/ })).toBeVisible();
       const unsaved = await lines(page);
       expect(unsaved.map((x) => x.words), 'positive control: the save is measured (no waiting line beside it, T-39 point 5 (b)), and none of the bar\'s three verbs').toEqual(['Save to Library']);
       for (const x of unsaved) expect(x, `unsaved, "${x.words}"`).toMatchObject({ inside: true, cut: false });
       await list.getByRole('button', { name: /^Save to Library$/ }).click();
       await expect(list.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
-      if (docked && !(await page.locator('.lk-dr-row__menu').isVisible())) await more.locator('summary').click();
+      if (docked && !(await page.locator('.lk-dr-row__menu[aria-label="Actions"]').isVisible())) await more.locator('summary').click();
       // RE-AIMED TO THE SWITCH (CURES BROWSER 1): the purchase line is "Buy this dossier"'s, hidden for release by
       // src/config/buyThisDossier.js (CURES LOOK B 3, unit (64), the owner's word of 2026-12-16): while it is off no line
       // is drawn for it, and the saved lines are measured; turned on, the purchase line is measured as it stood.

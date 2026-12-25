@@ -165,6 +165,8 @@ const stubHover = (hovers) => {
     matches: q === '(hover: hover)' ? hovers : false, media: q, addEventListener() {}, removeEventListener() {},
   }));
 };
+/** jsdom's own scroll position, put back after each case: the page's lazy parts read it by its bare name. */
+const OWN_SCROLL_Y = Object.getOwnPropertyDescriptor(window, 'scrollY');
 /** Give the window a scroll position (jsdom's is 0). */
 const setScrollY = (y) => {
   Object.defineProperty(window, 'scrollY', { configurable: true, get: () => y });
@@ -186,7 +188,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   delete document.documentElement.clientWidth;
-  delete window.scrollY;
+  if (OWN_SCROLL_Y) Object.defineProperty(window, 'scrollY', OWN_SCROLL_Y); else delete window.scrollY;
   for (const name of ARROW_VARS) document.documentElement.style.removeProperty(name);
 });
 
@@ -493,13 +495,11 @@ describe('(g) the breakpoint arms', () => {
     const h = header(container);
     expect(h.getAttribute('data-sf-arrow-header')).toBe('compact');
     expect(h.querySelector('nav')).toBeNull();
-    // RE-AIMED (CURES AFTER 2, L16): the back-to-top arrow is the bar's last seat on a phone (CURES LOOK 1, unit (22) item
-    // 1, the chair's order of 01:18 UTC on 2026-12-16): five destinations, then the arrow. Was: five buttons in all.
+    // RE-AIMED (the owner's words of 2026-12-25: "the phone view gets the back to the top floating arrow in the bottom right"): the bar
+    // holds the five destinations and nothing else. Was: a sixth, last seat, the arrow "Back to top".
     const seats = [...bottomBar(container).querySelectorAll('button')];
-    expect(seats.length).toBe(6);
-    expect(seats.filter((b) => b.getAttribute('aria-label') !== 'Back to top').length, 'the five destinations').toBe(5);
-    // its name was "Scroll to top" until the corner took one button (2026-12-25)
-    expect(seats.at(-1).getAttribute('aria-label'), 'the arrow is the last seat').toBe('Back to top');
+    expect(seats.map((b) => b.textContent.trim()), 'the five destinations').toEqual(['Forge', 'Library', 'Compendium', 'Gallery', 'About']);
+    expect(seats.map((b) => b.getAttribute('aria-label')), 'no seat has a name beside its word').toEqual(Array(5).fill(null));
     expect(bottomBar(container).getAttribute('aria-label')).toBe('Primary');
     const home = within(h).getByRole('button', { name: 'SettlementForge home' });
     const plate = within(h).getByRole('button', { name: 'Sign in' });
@@ -509,6 +509,19 @@ describe('(g) the breakpoint arms', () => {
       expect(parseFloat(b.style.width)).toBeGreaterThanOrEqual(44);
     }
     expect(rootVar('--sf-bottom-nav-h'), 'the bar as rendered: a 44 px seat and its 1 px rule').toBe('calc(45px + env(safe-area-inset-bottom))');
+  });
+
+  test('phone, scrolled: the arrow "Back to top" stands in the corner, and the bar keeps its five seats', async () => {
+    H.isMobile = true;
+    setClientWidth(390);
+    const { container } = render(<App />);
+    expect(container.querySelectorAll('[aria-label="Back to top"]').length, 'at the head of the page').toBe(0);
+    setScrollY(900);
+    fireEvent.scroll(window);
+    const arrow = await screen.findByRole('button', { name: 'Back to top' }, { timeout: 15000 });
+    expect(arrow.parentElement.className).toBe('sf-back-to-top');
+    expect(bottomBar(container).contains(arrow)).toBe(false);
+    expect([...bottomBar(container).querySelectorAll('button')].map((b) => b.textContent.trim())).toEqual(['Forge', 'Library', 'Compendium', 'Gallery', 'About']);
   });
 
   // ⚠ "IN PRIORITY ORDER" IS RETIRED (the owner, ODQ §934.26 addendum: "i swap compendium

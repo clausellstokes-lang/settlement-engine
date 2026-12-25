@@ -308,7 +308,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     });
   });
 
-  // RELATIONSHIPS — the neighbour cards, the ties, the conflicts.
+  // RELATIONSHIPS — the neighbour cards, the ties; and POWER's conflicts.
   for (const row of relationshipsDeskLists(view).neighbours) {
     const id = neighbourIdFor(row);
     push({
@@ -340,7 +340,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     const conflict = asRecord(c);
     if (!conflict) return;
     push({
-      type: 'conflict', key: `conflict:${i}`, tab: 'relationships', id: null,
+      type: 'conflict', key: `conflict:${i}`, tab: 'power', id: null,
       names: [...asList(conflict.parties), ...(pointLineOf(view, conflict, { reader: !dmFieldsSearchable })?.sides.map((side) => side.name) ?? [])], // and by who stands for each power, as its entry prints them for this reader
       text: [toldOf(conflict, 'issue'), toldOf(conflict, 'stakes'), conflict.issue ? '' : conflict.desc],
       prominence: rankOf(INTENSITY_RANK, conflict.intensity),

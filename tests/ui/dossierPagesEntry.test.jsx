@@ -5,7 +5,7 @@
  * the index itself to the top of the window, close under the site's header (organic/SectionList.jsx `toPages`; the index's own scroll
  * margin in styles/organicChrome.css), and the keyboard's focus to its chosen tab.
  *
- * Held here on the whole dossier: from the box's list; the address stays, the press is counted once;
+ * Held here on the whole dossier: from the box's list and from the small window's "Jump to"; the address stays, the press is counted once;
  * while a search stands, whose results take the index's place, the search ends first and the index is gone to once it stands again.
  * And on the rail alone: a page with no index goes to its very top.
  * What jsdom cannot see, where the index comes to stand, is e2e/section-list-top.spec.js's.
@@ -66,18 +66,24 @@ const chosenTab = (c) => c.querySelector('.lk-chrome-index [role="tab"][aria-sel
 
 describe('the whole dossier', () => {
   const WAYS = {
-    'the box\'s list': (c) => fireEvent.click(c.querySelector('.lk-dr nav.lk-sl-list a')),
-    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): a small window has no list and no way of its own to "Pages"; the box's list is the one way
+    'the box\'s list': (c) => act(async () => { fireEvent.click(c.querySelector('.lk-dr nav.lk-sl-list a')); }),
+    // RE-AIMED (the owner's words of 2026-12-25: "bring the jump to dropdown (on the same row as action)"): a small window has its own way again
+    'the row\'s "Jump to"': async (c) => {
+      await act(async () => { fireEvent.click(c.querySelector('.lk-dr-row__more[data-part="sections"] > summary')); });
+      await act(async () => { fireEvent.click(c.querySelector('.lk-dr-row__list a')); });
+      expect(c.querySelectorAll('.lk-dr-row__list'), 'the list is folded').toHaveLength(0);
+    },
   };
   test.each(Object.keys(WAYS))('from %s: the index comes to the window\'s top, the focus to its chosen tab', async (way) => {
     const { container } = await dossier();
     const address = window.location.href;
     expect(container.querySelector('.lk-dr nav.lk-sl-list a').textContent, 'the first entry').toBe('Pages');
-    await act(async () => { WAYS[way](container); });
+    await WAYS[way](container);
     expect(gone).toEqual([[0, DOWN, 'over the page']]);
     expect(document.activeElement).toBe(chosenTab(container));
     expect(window.location.href).toBe(address);
-    expect(M.sent.filter(([tool]) => tool === 'bookmark')).toEqual([['bookmark', 'top']]);
+    const opening = way === 'the box\'s list' ? [] : [['bookmark', 'open', { part: 'sections' }]];
+    expect(M.sent.filter(([tool]) => tool === 'bookmark')).toEqual([...opening, ['bookmark', 'top']]);
   });
 
   test.each(Object.keys(WAYS))('from %s while a search stands: it ends, and the index is gone to once it stands again', async (way) => {
@@ -86,18 +92,25 @@ describe('the whole dossier', () => {
     fireEvent.change(field, { target: { value: query } });
     await screen.findByRole('region', { name: `Search results for ${query}` }, { timeout: 15000 });
     gone = [];
-    await act(async () => { WAYS[way](container); });
+    await WAYS[way](container);
     await waitFor(() => expect(gone).toEqual([[0, DOWN, 'over the page']]));
     expect(field.value).toBe('');
     expect(document.activeElement).toBe(chosenTab(container));
   });
 });
 
-describe('a small window has no second way to "Pages" (the owner\'s word of 2026-12-25 on the field "Jump to", "remove it")', () => {
-  test('at rest: no field and no option names it; the box\'s list alone does', async () => {
+describe('a small window\'s second way to "Pages" stands only while "Jump to" is open', () => {
+  /** Opened, "Jump to" names it once more, under the row; there is no field either way. */
+  const opened = async (container) => {
+    await act(async () => { fireEvent.click(container.querySelector('.lk-dr-row__more[data-part="sections"] > summary')); });
+    expect([...container.querySelectorAll('a[href="#top"], option[value="#top"]')].map((el) => (el.closest('.lk-dr') ? 'the box' : el.closest('[aria-label="Jump to"]') ? 'the row' : 'elsewhere'))).toEqual(['the box', 'the row']);
+    expect(container.querySelectorAll('.lk-sl-jump select')).toHaveLength(0);
+  };
+  test('at rest: folded, the box\'s list alone names it; opened, "Jump to" does too', async () => {
     const { container } = await dossier();
     expect([...container.querySelectorAll('a[href="#top"], option[value="#top"]')].map((el) => el.closest('.lk-dr') ? 'the box' : 'elsewhere')).toEqual(['the box']);
     expect(container.querySelectorAll('.lk-sl-jump select')).toHaveLength(0);
+    await opened(container);
   });
   test('while a search stands: the same', async () => {
     const { container, field } = await dossier();
@@ -106,6 +119,7 @@ describe('a small window has no second way to "Pages" (the owner\'s word of 2026
     await screen.findByRole('region', { name: `Search results for ${query}` }, { timeout: 15000 });
     expect([...container.querySelectorAll('a[href="#top"], option[value="#top"]')].map((el) => el.closest('.lk-dr') ? 'the box' : 'elsewhere')).toEqual(['the box']);
     expect(container.querySelectorAll('.lk-sl-jump select')).toHaveLength(0);
+    await opened(container);
   });
 });
 

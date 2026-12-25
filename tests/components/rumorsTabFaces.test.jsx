@@ -45,7 +45,7 @@ describe('the Rumors tab: the maker\'s own page', () => {
       expect(card.querySelector('.lk-entry__name')?.textContent).toBe(words[i].telling); // the kit's entry: the telling its name
       expect(card.querySelector('.lk-entry__desc p')?.textContent).toBe(words[i].heard); // where it is heard, its description
       // RE-AIMED (O1, the owner's words of 2026-12-21: "Remember there are no collapsible in the dossier."): was the fold's summary 'DM truth' and the truth inside the fold; now the quiet label and the truth open under it
-      expect(card.querySelector('[data-dm-truth-label]')?.textContent).toBe('DM truth');
+      expect(card.querySelector('[data-dm-truth-label]')?.textContent).toBe('Off the record'); // RE-AIMED (the owner's words of 2026-12-25: "replace anything that says DM secret only or such immersion breaking language"): was 'DM truth'
       expect(card.querySelector('.lk-rumors-truth__body')?.textContent).toContain(`${words[i].kind}. ${words[i].so}`);
       expect(card.querySelector('.lk-rumors-truth__body')?.textContent).toContain(`${words[i].card.tab}: ${words[i].card.name}`);
     });

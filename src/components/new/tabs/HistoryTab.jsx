@@ -85,10 +85,10 @@ function TensionVoice({ id }) {
   return (
     <blockquote className="lk-quote lk-history-voice" data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind="tension">
       <p>{'“'}<HistoryMentions text={quote.text} />{'”'}</p>
-      <p data-testid="card-voice-by" className="lk-history-voice-by"><HistoryMentions text={name} structural />{role ? `, ${role}` : ''}</p>
+      <p data-testid="card-voice-by" className="lk-history-voice-by"><HistoryMentions text={name} structural />{role ? townPrinted(`, ${role}`) : ''}</p>
       {quote.liar && (
         <p data-testid="card-voice-dm" data-layer="dm" className="lk-history-voice-dm">
-          <span className="lk-history-voice-mark">DM</span>{' In truth, '}<HistoryMentions text={quote.liar.inTruth} />{'.'}
+          {`${OFF_THE_RECORD}, `}<HistoryMentions text={quote.liar.inTruth} />{'.'}
         </p>
       )}
     </blockquote>
@@ -263,4 +263,5 @@ import { withHistoryShown } from '../../../domain/display/historyShown.js'; // t
 import { withStop } from '../../../domain/display/townText.js'; // row 495: the saying ends in its stop; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
+import { OFF_THE_RECORD } from '../../../copy/offTheRecord.js'; // at the end of the file, so no cited line moves
 import { writtenFor } from '../../../domain/display/writtenWords.js'; // SAMPLE WORDS: a text written for a field stands where the page prints that field

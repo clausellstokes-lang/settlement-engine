@@ -390,7 +390,7 @@ export const ARM1_RULE_BOOK = Object.freeze({
  */
 export const ARM1_INSTRUMENTS = Object.freeze({
   // 11 -> 12 at CLOSE-7 THE MIRROR (R24d): the row FEDFARE's label names the printed band it is read beside ("Famine")
-  'src/domain/coherence/pageCensusFindings.js': Object.freeze({ hits: 12, strips: 2, reason: 'the rendered-dossier census (W2-A-LEAVES): its rows\' labels and the words its counter looks for, read by no printing file' }),
+  'src/domain/coherence/pageCensusFindings.js': Object.freeze({ hits: 11, strips: 2, reason: 'the rendered-dossier census (W2-A-LEAVES): its rows\' labels and the words its counter looks for, read by no printing file' }),
   'src/domain/facts/factLayers.js': Object.freeze({ hits: 3, strips: 0, reason: 'the layer table (W2-A-LEAVES): its leaves\' doc strings, read by its walker and no printing file' }),
   // the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2); 21 -> 20 at the pass over the words of 2026-12-25: the miller's
   // secret no longer says "the mill" ("every sack brought ... for grinding")

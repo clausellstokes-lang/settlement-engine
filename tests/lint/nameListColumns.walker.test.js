@@ -106,14 +106,16 @@ const RULED = Object.freeze({
     + 'kit\'s Roll, which lays its own three, two or one columns by width under a basis caption said once (the switch, T-19).',
   'src/components/new/tabs/PowerTab.jsx :: houses': // 81215189b0 (R129): the houses that hold back from a power a crisis lifts
     'inline-run - the houses with one reason run inline before the reason itself, a short run of names in one sentence.',
+  'src/components/new/tabs/power/PowerConflicts.jsx :: conflicts': // the conflicts between the powers, on the Power page alone (2026-12-25)
+    'card - a conflict between two powers: how strained, its two powers, its issue, who stands for each and what is at stake.',
   'src/components/new/tabs/PointPeopleLine.jsx :: line.sides': // who stands for each power in a conflict (2026-12-25)
     'inline-run - at most two people, one for each power of a conflict, run inline in one sentence, a comma between them.',
   'src/components/new/tabs/PowerTab.jsx :: ranked':
     'prose - a power\'s first three members, each a link inside its members line (the switch, T-19).',
   'src/components/new/tabs/PowerTab.jsx :: rungs':
     'card - the ladder\'s rungs of one power, the kit\'s Schedule of rank, name and measure (the switch, T-19).',
-  'src/components/new/tabs/PowerTab.jsx :: segments':
-    'prose - the words of one desk paragraph, each mention a link inside the sentence (RegisterMentions; the switch, T-19).',
+  'src/components/new/tabs/power/RegisterMentions.jsx :: segments': // from PowerTab.jsx, whose lines and whose conflicts read it (2026-12-25)
+    'prose - the words of one desk paragraph, each mention a link inside the sentence (the switch, T-19).',
   'src/components/new/tabs/SubstrateTab.jsx :: rows':
     'columns — the sixteen settlement foundations, each a label and one band word. A glance '
     + 'table, not a passage; the band still sits at the right edge of its own column.',
@@ -164,8 +166,6 @@ const RULED = Object.freeze({
     + 'tensions, connections); the desk line that rode beside it glances since 2026-10-30.',
   'src/components/new/tabs/RelationshipsTab.jsx :: filteredRels':
     'card — an NPCRelCard2 carries the tie and its description.',
-  'src/components/new/tabs/RelationshipsTab.jsx :: conflicts':
-    'card — a ConflictCard: parties, issue, stakes and hooks under one head.',
   'src/components/new/tabs/RelationshipsTab.jsx :: REL_TYPES':
     'inline-run — the type filter\'s verbs run inline in one line (LOOK WORLD A 3: the list moved to relationshipsView.js).',
   'src/components/new/tabs/RumorsTab.jsx :: rumors':
@@ -233,15 +233,6 @@ const RULED = Object.freeze({
     'inline-run - the chain\'s steps run inline with arrows, the goods of a step with commas, as one flow.',
   'src/components/new/tabs/ResourcesTab.jsx :: segments':
     'inline-run - the pieces of one sentence, split where a name is a link, printed back on one line.',
-  // THE DM VIEW (ALLEGIANCE-CAR3, 2026-11-08; the allegiance design §9), the Power tab's DM panel:
-  'src/components/new/tabs/WhoRunsThisTownPanel.jsx :: view.answers':
-    'card — a criminal power or house with its boss line and its handlers nested beneath.',
-  'src/components/new/tabs/WhoRunsThisTownPanel.jsx :: g.handlers':
-    'card — a handler with its agents nested beneath.',
-  'src/components/new/tabs/WhoRunsThisTownPanel.jsx :: h.agents':
-    'prose — the row carries the agent, its title, its house, what it brings and the tie in words.',
-  'src/components/new/tabs/WhoRunsThisTownPanel.jsx :: view.fronts':
-    'prose — the row carries the house, its face, the guild it fronts for and its handler.',
   'src/components/new/tabs/power/PowerStrata.jsx :: ranked':
     'inline-run — a power\'s first, second and third run inline after its member count on one line (PEOPLE-5A).',
   'src/components/new/tabs/power/PowerStrata.jsx :: roster':

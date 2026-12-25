@@ -231,16 +231,19 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
     const page = <div className="lk-page"><Heads n={0} /></div>;
+    const rowOf = (c) => [...c.querySelectorAll('.lk-sl-jump > details > summary')].map((s) => s.textContent);
     // The action handed is a standing one, Session mode: an action that prints nowhere would make this arm the same as the arm without (CURES AFTER 20, A1).
     const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onSessionMode: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
     expect([...withActions.querySelectorAll('nav.lk-sl-list a')].map((a) => a.textContent)).toEqual([TOP_LABEL]);
     expect(withActions.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'the rail and the row').toBe(2);
+    expect(rowOf(withActions)).toEqual(['Jump to', 'Actions']);
     cleanup();
     const none = (await mount(<Rail name="Hand" save={null} handlers={{}} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
     expect([...none.querySelectorAll('nav.lk-sl-list a')].map((a) => a.textContent)).toEqual([TOP_LABEL]);
-    // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it"): the row holds "Actions" alone, so a page with no action has none
+    // RE-AIMED (the owner's words of 2026-12-25: "bring the jump to dropdown ... for each page in the dossier"): the row stands with "Jump to" alone. Was: no row
     expect(none.querySelectorAll('.lk-dr').length, 'the rail').toBe(1);
-    expect(none.querySelectorAll('.lk-sl-jump').length, 'no row').toBe(0);
+    expect(none.querySelectorAll('.lk-sl-jump').length, 'the row').toBe(1);
+    expect(rowOf(none)).toEqual(['Jump to']);
   });
 
   test('R11 · the rule is general: on every look page the live readers find what the sample\'s readers find', () => {
@@ -330,7 +333,7 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     expect(CSS.match(/position: sticky/g)).toHaveLength(1); // the row; the desk list's pin moved to the rail (unit R1)
   });
 
-  test('R5 · IN THE RAIL (LOOK FRAME 6, unit R1): the row holds one control, "Actions", where actions stand', async () => {
+  test('R5 · IN THE RAIL (LOOK FRAME 6, unit R1): the row holds two controls, "Jump to" then "Actions", where actions stand', async () => {
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
     // RE-AIMED (CURES LOOK 4, unit (k)): the action handed was Share (was Export, now hidden while exports wait for launch)
@@ -338,8 +341,8 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     // `e9741f017d`), so the action handed is Session mode, a line that still stands there. The row's shape asserted below is unchanged.
     const { container } = await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onSessionMode: () => {} }} settlement={{ name: 'Dunham' }}><div className="lk-page"><Heads n={4} /></div></Rail>);
     const row = container.querySelector('.lk-sl-jump');
-    expect(row.children).toHaveLength(1); // RE-AIMED (the owner's word of 2026-12-25 on the field "Jump to" of a small window, "remove it")
-    expect(row.lastElementChild.matches('details') && row.lastElementChild.querySelector('summary').textContent).toBe('Actions');
+    // RE-AIMED (the owner's words of 2026-12-25: "on the same row as action"): was "Actions" alone
+    expect([...row.children].map((el) => el.matches('details') && el.querySelector('summary').textContent)).toEqual(['Jump to', 'Actions']);
   });
 
   test('R10 · THE FOURTH CONDITION: the header is ONE property, --lk-site-header, read in one place; unset, the product\'s header; then 0', () => {
@@ -349,7 +352,12 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     // anchored: the lines above prove CSS reads the header property once
     expect(CSS).not.toMatch(/--lk-site-header:/); // the list never declares the header: a page's header sets it
     // Every dock (each sticky top, each landing) is the one property's: no other length stands for a header.
-    const rules = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
+    // RE-AIMED (2026-12-25): one `top` is no dock. The docked row's words stand lower within the row where the painted arrow's barb hangs over
+    // them: that one rule, word for word, is set aside, and every other is read as before.
+    const nudge = '.lk-sl-jump[data-docked] > * { position: relative; top: max(0px, calc(var(--sf-arrow-hang, 0px) * 0.345 - 1rem)); }';
+    const whole = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(whole.split(nudge), 'the one rule under the barb').toHaveLength(2);
+    const rules = whole.replace(nudge, '');
     for (const m of rules.matchAll(/(top|scroll-margin-top|max-height): ([^;]+);/g)) {
       expect(m[2], m[0]).toMatch(/var\(--lk-sl-dock\)/);
     }

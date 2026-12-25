@@ -30,10 +30,10 @@ const PAID = {
 async function actions(page) {
   await page.evaluate(() => { const c = document.querySelector('.lk-dossier-card'); if (c) window.scrollTo(0, c.getBoundingClientRect().top + window.scrollY - 8); });
   await page.mouse.move(0, 0); // no pointer resting over a verb, whose hint shows only under it
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if (await more.isVisible()) {
     if (!(await more.evaluate((d) => d.open))) await more.locator('summary').click();
-    return page.locator('.lk-dr-row__menu'); // RE-AIMED (2026-12-24): under the row in the page's flow, no longer inside its press
+    return page.locator('.lk-dr-row__menu[aria-label="Actions"]'); // RE-AIMED (2026-12-24): under the row in the page's flow, no longer inside its press
   }
   return page.locator('aside.lk-dr .lk-dr__actions');
 }
@@ -44,7 +44,7 @@ async function savedPage(page, viewport) {
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
   await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });

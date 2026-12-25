@@ -31,7 +31,7 @@ async function savedPage(page) {
   await forged(page);
   // A DRAFT ON CREATE prints no "Last updated" (its bar is the wizard's toolbar)
   await expect(page.getByText(/Last updated/)).toHaveCount(0);
-  const more = page.locator('.lk-dr-row__more');
+  const more = page.locator('.lk-dr-row__more[data-part="actions"]');
   if (await more.isVisible()) await more.locator('summary').click();
   await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
   await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });

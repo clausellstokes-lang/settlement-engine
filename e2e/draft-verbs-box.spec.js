@@ -52,16 +52,16 @@ test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
   for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1024, height: 768 }]) {
     test(`(1) at ${viewport.width}, the docked row: folded, then one press of "Actions" reaches every action`, async ({ page }) => {
       await madeDraft(page, viewport);
-      const more = page.locator('.lk-dr-row__more');
+      const more = page.locator('.lk-dr-row__more[data-part="actions"]');
       await expect(more).toHaveJSProperty('open', false);
       // RE-AIMED (2026-12-24): its lines stand under the row in the page's flow, no longer inside its press; folded, they are not drawn
       for (const words of ACTIONS) {
-        const line = page.locator('.lk-dr-row__menu .lk-act__press', { hasText: new RegExp(`^${words}$`) });
+        const line = page.locator('.lk-dr-row__menu[aria-label="Actions"] .lk-act__press', { hasText: new RegExp(`^${words}$`) });
         await expect(line, `${words}: held`).toHaveCount(1);
         await expect(line, `${words}: folded away`).toBeHidden();
       }
       await more.locator('summary').click();
-      await eachReached(page, '.lk-dr-row__menu', `${viewport.width}, the row's menu`);
+      await eachReached(page, '.lk-dr-row__menu[aria-label="Actions"]', `${viewport.width}, the row's menu`);
     });
   }
 

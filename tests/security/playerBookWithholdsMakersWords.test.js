@@ -9,7 +9,7 @@
  * holds it, the Player Book carries, IN ITS COLLECTED MODEL AND IN ITS PAINTED TEXT:
  *   - no roots' line and no bond's line of the maker's record (`rootsLineOf`, `bondLineOf`);
  *   - no rumor's telling and no place it is heard (`townRumorWordsOf`);
- *   - no rumor's kind, what is so, or card (the maker's fold: "DM truth", "<kind>. <what is so>", "<tab>: <card>").
+ *   - no rumor's kind, what is so, or card (the maker's label, "DM truth" once and "Off the record" now, "<kind>. <what is so>", "<tab>: <card>").
  * The field is not vacuous: it holds towns with each of the three, counted. The reader of the painted text is not
  * vacuous: it finds each town's own name and a shown person's name. Every loop collects its cases and asserts once.
  */
@@ -76,7 +76,7 @@ function makersWordsOf(sv) {
     bonds: bonds.length,
     rumors: words.length,
     model: [...new Set(model.map(quoted)), ...new Set(exact)],
-    text: [...new Set([...model, 'DM truth'].flatMap((w) => [flat(w), flat(sanitizeJsPdfText(w))]).filter(Boolean))],
+    text: [...new Set([...model, 'DM truth', 'Off the record', 'The clerk’s own inference'].flatMap((w) => [flat(w), flat(sanitizeJsPdfText(w))]).filter(Boolean))],
   };
 }
 

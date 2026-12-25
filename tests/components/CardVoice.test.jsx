@@ -97,7 +97,7 @@ describe('CardVoice', () => {
     const { unmount } = mount(<CardVoice settlement={town} kind={liar.kind} id={liar.id} />);
     const dm = await screen.findByTestId('card-voice-dm');
     expect(dm.getAttribute('data-layer')).toBe('dm');
-    expect(dm.textContent).toBe(`DM In truth, ${liar.liar.inTruth}.`);
+    expect(dm.textContent).toBe(`Off the record, ${liar.liar.inTruth}.`); // RE-AIMED: 270 (the owner, 2026-12-25: "replace anything that says DM secret only or such immersion breaking language ... with something that says unofficial anecdotes of the clerk or personal inferences"); was `DM In truth, ...`
     unmount();
     const { container } = mount(<div data-testid="host"><CardVoice settlement={town} kind={liar.kind} id={liar.id} dm={false} /></div>);
     await loadVoices();
@@ -156,7 +156,6 @@ describe('E-83 ruling 1: the byline prop', () => {
     const VOICE = Object.freeze({ marginTop: '0.35rem', fontFamily: "'Lora', 'Crimson Text', Georgia, serif", fontSize: 'var(--oc-type-uiL)', lineHeight: 1.5, color: 'var(--oc-ink-body)' });
     const UPRIGHT = Object.freeze({ fontStyle: 'normal', color: 'var(--oc-ink-secondary)' });
     const DM_LINE = Object.freeze({ ...UPRIGHT, marginTop: '0.25rem' });
-    const DM_MARK = Object.freeze({ fontFamily: "'Nunito', system-ui, sans-serif", fontSize: 'var(--oc-type-uiS)', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--oc-ink-secondary)' });
     const { name, role } = quote.speaker;
     const { container, unmount } = render(<div data-testid="host">
       <div data-testid="card-voice" data-voice-line={quote.lineId} data-voice-kind={quote.kind}
@@ -165,7 +164,7 @@ describe('E-83 ruling 1: the byline prop', () => {
         <div data-testid="card-voice-by" style={UPRIGHT}>{role ? `${name}, ${role}` : name}</div>
         {quote.liar && (
           <div data-testid="card-voice-dm" data-layer="dm" style={DM_LINE}>
-            <span style={DM_MARK}>DM</span>{` In truth, ${quote.liar.inTruth}.`}
+            {`Off the record, ${quote.liar.inTruth}.`}
           </div>
         )}
       </div>

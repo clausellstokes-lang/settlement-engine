@@ -156,7 +156,7 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
     for (const [sec, name] of [['Summary', 'Overview'], ['Summary', 'Crisis'], ['World', 'NPCs'], ['Systems', 'Institutions'], ['Systems', 'Economics']]) {
       await tab(page, sec, name);
       // RE-AIMED (2026-12-24): what it holds stands under the row, in the part it names (`aria-controls`), no longer inside its press
-      const empty = await page.locator('.lk-dr-row__more').evaluateAll((els) => els.filter((d) => {
+      const empty = await page.locator('.lk-dr-row__more[data-part="actions"]').evaluateAll((els) => els.filter((d) => {
         const r = d.getBoundingClientRect();
         if (!(r.width > 0 && r.height > 0)) return false;
         const lines = document.getElementById(d.querySelector('summary').getAttribute('aria-controls'));

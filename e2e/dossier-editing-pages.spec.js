@@ -25,7 +25,7 @@ const PAGES = [
   { group: 'Systems', tab: 'Power', quill: /^Edit / },
   { group: 'World', tab: 'NPCs', quill: /^Edit / },
   { group: 'World', tab: 'Rumours', quill: /^Edit / },
-  { group: 'World', tab: 'Relationships', quill: /^Edit .* against /, name: 'a conflict', columns: { 768: 2, 1024: 3, 1440: 3, 2560: 3 } },
+  { group: 'Systems', tab: 'Power', quill: /^Edit .* against /, name: 'a conflict', columns: { 768: 2, 1024: 3, 1440: 3, 2560: 3 } },
   { group: 'World', tab: 'Relationships', quill: /^Edit (?!.* against ).* and /, name: 'a tie', columns: { 768: 2, 1024: 3, 1440: 3, 2560: 3 } },
   { group: 'Summary', tab: 'Overview', act: 'Change settlement', columns: { 1024: 3, 1440: 4, 2560: 5 } },
   { group: 'Summary', tab: 'Crisis', act: 'Change crises', columns: { 1024: 3, 1440: 4, 2560: 5 } },
@@ -54,12 +54,14 @@ async function toTab(page, group, tab) {
   }, tab, { timeout: 20_000 });
   await settle(page);
 }
+/** "Actions" of the row beside the search, where no bookmark stands ("Jump to" stands left of it since 2026-12-25). */
+const ACTIONS = '.lk-dr-row__more[data-part="actions"] > .lk-dr-row__ctl';
 /** The page opened as a person opens it. */
 async function openPage(page, p) {
   await toTab(page, p.group, p.tab);
   if (p.quill) await page.locator('[role="tabpanel"]').getByRole('button', { name: p.quill }).first().click();
   else {
-    if (!await page.locator('aside.lk-dr').isVisible()) await page.locator('.lk-dr-row__ctl').click();
+    if (!await page.locator('aside.lk-dr').isVisible()) await page.locator(ACTIONS).click();
     await page.locator('.lk-act__press:visible', { hasText: p.act }).first().click();
   }
   await expect(page.locator('.ek-page__heading')).toBeVisible();
@@ -139,8 +141,8 @@ test('at 1024 "Actions" of an editing page opens its lines right under the word,
   test.setTimeout(150_000);
   await open(page, 1024, 768);
   await openPage(page, PAGES.find((p) => p.act === 'Change resources'));
-  const word = page.locator('.lk-dr-row__ctl'); const lines = page.locator('.lk-dr-row__menu');
-  const at = () => page.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return { word: r('.lk-dr-row__ctl').top, foot: r('.lk-dr-row__ctl').bottom, lines: r('.lk-dr-row__menu').top, heading: r('.ek-page__heading').top, y: scrollY }; });
+  const word = page.locator(ACTIONS); const lines = page.locator('.lk-dr-row__menu');
+  const at = () => page.evaluate((actions) => { const r = (q) => document.querySelector(q)?.getBoundingClientRect(); return { word: r(actions).top, foot: r(actions).bottom, lines: r('.lk-dr-row__menu')?.top, heading: r('.ek-page__heading').top, y: scrollY }; }, ACTIONS);
   await page.evaluate(() => window.scrollTo(0, 0));
   await settle(page);
   // at the head
