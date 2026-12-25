@@ -55,6 +55,11 @@ FORGE-AND-PRINT.md gives a printed settlement its own id now, as the order asks.
 
 All of round 1 and round 2 is read again after a change: crises laid and taken away, roads, sizes, rulers and one step of every other kind.
 
+## For the chair to weigh
+
+Class 6 gives the lord of a small Norse place the small word of the ladder, as the list asks. An older word chosen by hand says that a Norse place's lord
+and headman read "Jarl" (the test named above). To take the lord's back: the row `norse` of LORD_OF_A_SMALL_PLACE in src/data/faceHonorifics.js.
+
 ## What is next
 
 Nothing of this list is open.
