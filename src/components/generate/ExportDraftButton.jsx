@@ -90,13 +90,10 @@ export default function ExportDraftButton({ as: Control = Button } = {}) {
     }
   };
 
-  // AS A LINE OF THE BOOKMARK it fills its row from the row's left edge, so that it stands on the edge of the lines above it and
-  // knows its room: centred, a line wider than its room ran out at both its ends (LAST CHECKS 1).
-  const line = Control !== Button;
   return (
-    <div style={line ? { display: 'flex', flexDirection: 'column', width: '100%', gap: SP.xs } : { display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: SP.xs }}>
+    <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: SP.xs }}>
       {/* Before launch, the launch teaser for every non-staff account (X-53). */}
-      <LaunchGatedExport block={line}>
+      <LaunchGatedExport>
         <Control
           variant="secondary"
           size="lg"
@@ -109,7 +106,7 @@ export default function ExportDraftButton({ as: Control = Button } = {}) {
       {error && (
         // role=alert (SB5): the export failure appears after the user acts, so
         // it must interrupt assistive tech (WCAG 4.1.3).
-        <span role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 320, textAlign: line ? 'start' : 'center' }}>
+        <span role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 320, textAlign: 'center' }}>
           {error}
         </span>
       )}

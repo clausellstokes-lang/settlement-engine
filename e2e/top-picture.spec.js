@@ -58,16 +58,6 @@ async function open(browser, how, path, before = async () => {}) {
   return { ctx, page };
 }
 const wheelUp = async (page, turns = 14) => { for (let i = 0; i < turns; i += 1) { await page.mouse.wheel(0, -100); await page.waitForTimeout(20); } };
-/** THE WHOLE PULL: turned on until the sheet has left the window (a machine at other work hears a turn late, and a turn later than the
- *  pause that ends a pull takes hold again from where the sheet is); the slide itself is waited for, not the picture's clearness alone,
- *  which is all there 9 px before the end. At most three pulls' worth of turns. */
-async function wheelWhole(page) {
-  const gone = DESK.viewport.height - 5;
-  for (let i = 0; i < 40 && (await far(page)).slide <= gone; i += 1) { await page.mouse.wheel(0, -100); await page.waitForTimeout(20); }
-  const w = await far(page);
-  expect(w.slide, 'the sheet\'s head at the window\'s foot').toBeGreaterThan(gone);
-  expect(w.clear, 'the picture whole').toBeGreaterThan(0.99);
-}
 async function pullDown(page, ctx, end = 'touchEnd', check = async () => {}) {
   const cdp = await ctx.newCDPSession(page);
   const send = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: y == null ? [] : [{ x: 195, y }] });
@@ -84,7 +74,10 @@ test('the desk: a pull at the top takes the sheet out of the window and shows th
   const before = await read(page);
   expect(before).toMatchObject({ ...AT_REST, y: 0 });
   await watch(page);
-  await wheelWhole(page);
+  await wheelUp(page);
+  await expect.poll(async () => (await far(page)).clear).toBeGreaterThan(0.99);
+  const w = await far(page);
+  expect(w.slide, 'the sheet\'s head at the window\'s foot').toBeGreaterThan(DESK.viewport.height - 5);
   await expect.poll(() => read(page), { timeout: 5000, intervals: [100] }).toEqual(before);
   const end = await far(page);
   expect([end.foot, end.head, end.tall], 'the footer, the header and the page\'s length stand still').toEqual([0, 0, 0]);
@@ -94,10 +87,9 @@ test('the desk: a pull at the top takes the sheet out of the window and shows th
 
 test('the desk: from the last turn of the wheel to rest is under a second, by the page\'s own clock', async ({ browser }) => {
   const { ctx, page } = await open(browser, DESK, '/terms');
-  // nine turns: the pull grows ever faster (the owner's order of 2026-12-25), and six of them move the sheet 63 px
   const took = await page.evaluate(() => new Promise((done) => {
     const m = document.querySelector('main#main-content');
-    for (let i = 0; i < 9; i += 1) m.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));
+    for (let i = 0; i < 6; i += 1) m.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));
     const t0 = performance.now(); let moved = 0;
     const step = () => { moved = Math.max(moved, parseFloat((m.style.translate || '0 0').split(' ')[1]) || 0); if (moved > 0 && !m.style.translate) done({ ms: performance.now() - t0, moved }); else requestAnimationFrame(step); };
     requestAnimationFrame(step);
@@ -154,9 +146,11 @@ test('the desk: a Gallery settlement\'s page slides over its own picture, also w
   expect(before, 'presence control: the page\'s own picture, pinned, is what lies under the pointer').toMatchObject({ grounds: 1, fixed: 'fixed', slide: 'none', pulled: 0, over: 'gv-ground', y: 0 });
   await page.mouse.move(24, 500);
   await watch(page, '.gv-body');
-  await wheelWhole(page);
+  await wheelUp(page);
   const held = await at();
+  await expect.poll(async () => (await far(page)).clear).toBeGreaterThan(0.99);
   expect(held.ground, 'the picture stands').toEqual(before.ground);
+  expect((await far(page)).slide).toBeGreaterThan(DESK.viewport.height - 5);
   await expect.poll(at, { timeout: 5000, intervals: [100] }).toEqual(before);
   await ctx.close();
 });

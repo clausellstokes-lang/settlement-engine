@@ -5,7 +5,7 @@
  * stood pulled, and it kept that. So: a pull at the top, and in its middle a `resize` and an `animationend`; once the page is back
  * at rest the bookmark, and the right column of a page that changes a settlement, stand where they stood, at the top and further
  * down (48 px under the header), in four windows; on a made draft, on a saved page's "Change settlement" and on the Gallery's page
- * of a shared settlement. With them THE LINES OF THE BOOKMARK'S ACTIONS stand on one left edge, with "At launch" and without it.
+ * of a shared settlement.
  * The browser seams are the neighbours': e2e/bookmarks-one-spot.spec.js (a maker by `settlement_mock_auth`), e2e/top-picture.spec.js
  * (the Gallery on the configured server).
  */
@@ -120,28 +120,3 @@ for (const [face, open, column] of [['a made draft', madeDraft, false], ['"Chang
     expect(faults).toEqual([]);
   });
 }
-
-test('a paid plan\'s made draft: every line of the bookmark\'s actions begins on one left edge, with "At launch" and without it', async ({ page }) => {
-  await madeDraft(page, 'premium');
-  await expect(page.locator('.lk-dr__verbs--draft').getByRole('button', { name: 'Export dossier' })).toBeVisible();
-  const faults = [];
-  for (const width of [1280, 1366, 1440, 1536, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const [form, css] of [['with "At launch"', ''], ['with wider letters', '.lk-act { letter-spacing: 0.6px; }'], ['without "At launch"', '.lk-act__state { display: none !important; }']]) {
-      const style = await page.addStyleTag({ content: css || '/* as it is */' });
-      await page.waitForTimeout(200);
-      const lines = await page.evaluate(() => [...document.querySelectorAll('.lk-dr__verbs--draft .lk-act')].map((l) => ({
-        words: l.querySelector('.lk-act__words').textContent, left: l.querySelector('.lk-act__words').getBoundingClientRect().left,
-        past: Math.max(...[...l.children].map((c) => c.getBoundingClientRect().right)) - l.closest('ul').getBoundingClientRect().right,
-        state: l.querySelector('.lk-act__state')?.textContent ?? null })));
-      expect(lines.map((l) => l.words), 'positive control: the save and the export').toEqual(['Save to Library', 'Export dossier']);
-      expect(lines[1].state, 'positive control: the export waits for launch').toBe('At launch');
-      for (const l of lines) {
-        if (Math.abs(l.left - lines[0].left) > 0.5) faults.push(`${width}, ${form}: "${l.words}" at ${l.left.toFixed(1)}, the first line at ${lines[0].left.toFixed(1)}`);
-        if (l.past > 0.5) faults.push(`${width}, ${form}: "${l.words}" runs ${l.past.toFixed(1)} px past its room`);
-      }
-      await style.evaluate((n) => n.remove());
-    }
-  }
-  expect(faults).toEqual([]);
-});
