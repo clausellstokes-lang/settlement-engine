@@ -59,7 +59,7 @@ export default function AdminExamplesPanel() {
   };
 
   return (
-    <div style={{ fontFamily: sans, fontSize: FS.sm, color: BODY }}>
+    <div style={{ fontFamily: sans, fontSize: FS['14'], color: BODY }}>
       <Button variant="secondary" size="sm" onClick={put} disabled={busy || !owner} busy={busy}>Put the examples in the Gallery</Button>
       <ul role="status" style={{ listStyle: 'none', margin: `${SP.md}px 0 0`, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.xs }}>
         {SAMPLE_NAMES.map(({ slug, name }) => (said[slug] ? <li key={slug}><strong style={{ color: INK }}>{name}:</strong> {said[slug]}</li> : null))}
