@@ -17,9 +17,11 @@ const sources = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n
 describe('the written words in the build', () => {
   const file = /** @type {(id: string) => string | undefined} */ (/** @type {any} */ (config).build.rollupOptions.output.manualChunks);
   it('each sample\'s file has a chunk of its own, and the list of them rides with its reader', () => {
-    expect(readdirSync(join(ROOT, 'src', 'data', 'samples')).sort()).toEqual([...NAMES.flatMap((n) => [`${n}.words.json`, `${n}.record.json`]), 'names.js', 'written.js'].sort());
+    expect(readdirSync(join(ROOT, 'src', 'data', 'samples')).sort()).toEqual([...NAMES.flatMap((n) => [`${n}.words.json`, `${n}.record.json`]), 'names.js', 'written.js', 'listing.js'].sort());
     for (const name of NAMES) for (const kind of ['words', 'record']) expect(file(join(ROOT, 'src/data/samples', `${name}.${kind}.json`))).toBe(`sample-${kind}-${name}`);
     expect(file(join(ROOT, 'src/data/samples/written.js'))).toBeUndefined();
+    // what the Gallery lists them with rides with whoever asks for it, never with the great table of the site's words
+    expect(file(join(ROOT, 'src/data/samples/listing.js'))).toBeUndefined();
     expect(file(join(ROOT, 'src/data/sampleSettlements.js')), 'the rule for every other table stands').toMatch(/^data/);
   });
 

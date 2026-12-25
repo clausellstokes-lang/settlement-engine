@@ -1706,7 +1706,7 @@ export default defineConfig({
           // Its record (SAMPLE WORDS I) likewise: `sample-record-<name>`, asked for by the page that is drawn from it (lib/sampleRecord.js).
           const written = /\/src\/data\/samples\/([\w-]+)\.(words|record)\.json/.exec(id);
           if (written) return `sample-${written[2]}-${written[1]}`;
-          if (/\/src\/data\/samples\/(?:written|names)\.js/.test(id)) return undefined;
+          if (/\/src\/data\/samples\/(?:written|names|listing)\.js/.test(id)) return undefined;
           if (id.includes('/src/data/'))
             return dataChunkOf(id);
         },
