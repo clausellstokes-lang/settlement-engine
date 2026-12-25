@@ -32,7 +32,8 @@ const POOL_OF_BADGE = {
 };
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 const SEEDS = ['r2r-thorp-47', 'r2r-town-29', 'r2r-thorp-4', 'r2r-thorp-10', 'r2r-town-6', 'r2r-city-14', 'r2r-city-0', 'r2r-metropolis-3'];
-const SIEGED = ['rv2-under_siege-city-4', 'rv2-under_siege-city-5'];
+// 2026-12-25 (R1 CRISIS): a strong line asks whether the force has its arms, and the two cities go short of them in the siege, so they say nothing; town-6 has its arms and speaks
+const SIEGED = ['rv2-under_siege-city-4', 'rv2-under_siege-city-5', 'rv2-under_siege-town-6'];
 const rvBirth = (seed) => { const m = seed.match(/^rv2-([a-z_]+)-([a-z]+)-(\d+)$/); return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[2], selectedStresses: [m[1]], selectedStressesRandom: false }), null, { seed, customContent: {} }); };
 const TOWNS = {};
 beforeAll(async () => {
@@ -99,7 +100,7 @@ describe('the posture line reads the readiness badge (L1)', () => {
       if (!siegeLines.includes(rung.beside)) throw new Error(`a strong line not written for a siege, under a siege: ${rung.beside}`);
     });
     expectNoSeedFailures(failures, 'no open road or peace presumed under a siege');
-    expect(spoke, 'a siege line is read under a siege (rv2-under_siege-city-5)').toBeGreaterThan(0);
+    expect(spoke, 'a siege line is read under a siege (rv2-under_siege-town-6)').toBeGreaterThan(0);
     const war = rvBirth('rv2-wartime-city-0');
     expect(posturePoolKey(war.defenseProfile.readiness.score)).toBe('readiness STRONG');
     const atWar = new Set(Object.entries(POSTURE_LINE_DISQUALIFIERS['readiness STRONG'])
