@@ -54,9 +54,11 @@ const FALSE = [
   // RE-AIMED 2026-12-23 (how a place is ruled, set for the opening, 3d544685b9), each the lowest of its family that prints the same standing: r2s-famine-town-1 -> -5,
   // r2s-famine-city-0 -> -8 (its quarrel is with Religion), r2s-famine-metropolis-2 -> -61 (with the Arcane), r2s-mass_migration-city-1 -> -27,
   // r2s-religious_conversion-metropolis-1 -> -12
-  ['r2s-famine-town-5', 'Merchants no stake yet', 'The Merchants are already at odds · in their own quarrel with the Merchant oligarchy'], // B12521
-  ['r2s-famine-city-8', 'Nobility no stake yet', 'The Nobility is already at odds · in its own quarrel with Religion'], // B13860
-  ['r2s-famine-metropolis-61', 'The Arcane Circle no stake yet', 'The Arcane Circle is already at odds · in its own quarrel with the Arcane'], // B18039
+  // RE-KEYED 2026-12-25 (three rows): town-5 -> town-1 and city-8 stays with another rival, why: quarrels are chosen from people at odds since 8dc9096ff4; metropolis-61 -> -34,
+  // why: 61's bloc is The Old Houses since befb22eda6 and has no quarrel; each the lowest of its family where such a power is in a quarrel of its own
+  ['r2s-famine-town-1', 'Merchants no stake yet', 'The Merchants are already at odds · in their own quarrel with the Military'], // B12521
+  ['r2s-famine-city-8', 'Nobility no stake yet', 'The Nobility is already at odds · in its own quarrel with the Merchant oligarchy'], // B13860
+  ['r2s-famine-metropolis-34', 'The Commercial Circle no stake yet', 'The Commercial Circle is already at odds · in its own quarrel with the Grand Merchant Senate'], // B18039
   ['r2s-mass_migration-city-27', 'Merchant Guild Council no stake yet', 'The Merchant Guild Council must answer for it · it governs here'], // 13199
   ['r2s-mass_migration-city-3', 'Democratic assembly no stake yet', 'The Democratic assembly must answer for it · it governs here'], // 06464
   ['r2s-mass_migration-city-2', 'Merchant oligarchy no stake yet', 'The Merchant oligarchy must answer for it · it governs here'], // 13370

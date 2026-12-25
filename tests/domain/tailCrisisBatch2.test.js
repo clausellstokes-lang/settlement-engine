@@ -55,9 +55,11 @@ const OLDER_LAW = new Set(['r2s-under_siege-metropolis-6', 'r2r-thorp-27', 'r2s-
 /** [seed, clause that must NOT print, what the line prints in its place] (READ-ALL row ids in the comments) */
 const FALSE = [
   // estates: an elder's, a priest's or a council's rule, no lord and no landed power standing (09631 03978 09633 09630 09632 09626)
-  ['r2s-plague_onset-hamlet-32', 'run by its estates', 'Germanic-inspired. Ask about the place and you are told it is built in timber and stone.'],
-  ['r2r-village-21', 'run by its estates', 'built in timber and stone.'],
-  ['r2s-under_siege-metropolis-6', 'run by guild and estate', 'Germanic-inspired, and it shows: built in timber and stone.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-under_siege-metropolis-0, probed
+  // RE-AIMED 2026-12-25 (five rows below): old the frames "Ask about the place and you are told it is", "and it shows:", "people here live in a place" and "on hillside ground",
+  // new "The whole place is", "throughout,", "It is" and "on a hillside", by 6b022ba5f2 (powers, history and places, said plainly); the clause each bears is the same
+  ['r2s-plague_onset-hamlet-32', 'run by its estates', 'Germanic-inspired. The whole place is built in timber and stone.'],
+  ['r2r-village-27', 'run by its estates', 'built in timber and stone.'], // RE-KEYED 2026-12-25: village-21 -> village-27, why: a Lord of the Manor rules 21 since 63a3c7d1b0 (a power's figure follows its institutions), so its estates are true; the lowest of its family
+  ['r2s-under_siege-metropolis-6', 'run by guild and estate', 'Germanic-inspired throughout, built in timber and stone.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-under_siege-metropolis-0, probed
   ['r2s-under_siege-city-3', 'run by guild and estate', 'built in timber and stone.'],
   ['r2r-thorp-45', 'run by its estates', 'built in timber and stone.'],
   // under an occupation: who holds the place (09628 B03858 18585 18583 18459 12540 10066 10049 10048)
@@ -66,15 +68,15 @@ const FALSE = [
   ['r2s-occupied-hamlet-9', 'held by clan and caravan', 'built on clan lines, held, for now, by another power.'], // TAIL-CRISIS-4 (K19): re-keyed by identity (no herds, no pasture)
   ['r2s-occupied-metropolis-2', 'held by clan and caravan', 'built on clan lines, held, for now, by another power.'],
   ['r2s-occupied-metropolis-3', 'under temple and guild', 'in quarters by trade, held, for now, by another power.'],
-  ['r2r-thorp-1', 'run by patronage and law', 'Latin-inspired. Ask about the place and you are told it is held, for now, by another power.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2r-thorp-24, probed
+  ['r2r-thorp-1', 'run by patronage and law', 'Latin-inspired. The whole place is held, for now, by another power.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2r-thorp-24, probed
   ['r2r-thorp-27', 'run by civic association', 'built by the river, held, for now, by another power.'],
-  ['r2s-occupied-metropolis-1', 'run by civic association', 'on hillside ground, held, for now, by another power.'],
+  ['r2s-occupied-metropolis-1', 'run by civic association', 'on a hillside, held, for now, by another power.'],
   ['r2s-occupied-metropolis-0', 'run by civic association', 'in forest country, held, for now, by another power.'],
   // patronage and law under household consensus or elders: custom (12545 12542)
-  ['r2r-thorp-35', 'run by patronage and law', 'Latin-inspired; people here live in a place run by custom more than by law.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2r-thorp-54, probed
+  ['r2r-thorp-35', 'run by patronage and law', 'Latin-inspired. It is run by custom more than by law.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2r-thorp-54, probed
   ['r2s-religious_conversion-thorp-3', 'run by patronage and law', 'run by custom more than by law.'],
   // civic association under an elder, a headman or a household council (03984 10044 03987 10045 10072 10046)
-  ['r2s-under_siege-thorp-2', 'run by civic association', 'built on hillside ground.'],
+  ['r2s-under_siege-thorp-2', 'run by civic association', 'built on a hillside.'],
   ['r2s-under_siege-village-2', 'run by civic association', 'built on the mountainside.'],
   ['r2s-recently_betrayed-thorp-0', 'run by civic association', 'built on the open plain.'],
   ['r2s-famine-thorp-0', 'run by civic association', 'built by the river.'],
@@ -82,7 +84,7 @@ const FALSE = [
   ['r2s-politically_fractured-hamlet-3', 'run by civic association', 'built on the open plain.'],
   // the harbour with no docks (10071 10054)
   ['r2s-indebted-village-3', 'built around the harbour', 'built on the coast.'],
-  ['r2s-mass_migration-hamlet-112', 'built around the harbour', 'Greek-inspired, and it shows: built on the coast.'], // point 124: the scope line's FRAME (A29) keys on the town's id; the clause it bears is the same
+  ['r2s-mass_migration-hamlet-112', 'built around the harbour', 'Greek-inspired throughout, built on the coast.'], // point 124: the scope line's FRAME (A29) keys on the town's id; the clause it bears is the same
   // a hall that no roster holds (15013 03970 15016 15015 15026 03969)
   ['r2s-indebted-thorp-1', 'built around the hall', 'built on kin, oath and the assembly.'],
   ['r2s-recently_betrayed-thorp-1', 'built around the hall', 'built on kin, oath and the assembly.'],
@@ -100,7 +102,7 @@ const FALSE = [
 /** [seed, a true sibling that must still print] */
 const KEEP = [
   ['r2r-thorp-14', 'built in timber and stone, and run by its estates.'], // a lord's or a landed power's town
-  ['r2r-town-17', 'and run by guild and estate.'],
+  ['r2r-town-82', 'and run by guild and estate.'], // RE-KEYED 2026-12-25: town-17 -> town-82, why: 17's Merchants fell behind its Arcane at 63a3c7d1b0 (a power's figure follows its institutions); the lowest r2r-town that prints it
   ['r2r-village-36', 'and run by patronage and law.'],
   ['r2r-town-15', 'and run by civic association.'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-8
   ['r2s-plague_onset-village-1', 'held by clan and caravan.'], // READ-ALL 03974, struck: the Elder Council governs, the crossroads trades

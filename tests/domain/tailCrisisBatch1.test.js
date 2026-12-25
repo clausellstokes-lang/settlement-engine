@@ -60,13 +60,15 @@ const hooks = (s) => (s.economicViability?.plotHooks || []).map((/** @type {any}
 // (r2s-insurgency-thorp, -hamlet and -village 0..149), so the plain twin, for a place with none, is read under the seat law before
 const OLDER_LAW = new Set(['r2s-insurgency-hamlet-0']);
 const FALSE = [
-  ['r2s-plague_onset-hamlet-1', faith, 'People here are devout, and go to the rites every week.', 'Devotion runs deep, but while the quarantine holds the rites are kept at home, not together.'],
+  // RE-AIMED 2026-12-25: old "Devotion runs deep, ... the rites are kept at home, not together.", new the words below, by 6b022ba5f2 (crises, history and places, said plainly)
+  ['r2s-plague_onset-hamlet-1', faith, 'People here are devout, and go to the rites every week.', 'People here are devout, but while the quarantine holds they keep the rites at home.'],
   // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
-  ['r2s-plague_onset-hamlet-0', faith, 'its people walk to the one in the next village for the rites', 'In better times the hamlet’s people walk to the next village for the rites; while the quarantine holds, they do not.'],
+  ['r2s-plague_onset-hamlet-0', faith, 'its people walk to the one in the next village for the rites', 'The people of the hamlet walk to the next village for the rites, but the quarantine has stopped that.'], // RE-AIMED 2026-12-25: old "In better times the hamlet’s people walk ...; while the quarantine holds, they do not.", by 6b022ba5f2
   ['r2r-thorp-58', faith, 'Most people go to the rites all through the year.', 'Most people go to the rites all through the year, but while the road is barred they keep them at home.'],
   ['r2r-thorp-41', faith, 'Faith is part of everything people do here, and few miss a rite.', 'while the quarantine holds the rites are kept at home, and few miss one.'],
   ['r2s-insurgency-hamlet-0', summary, 'has stopped obeying the government. Its taxes go unpaid, and its people stall and wait.', 'have stopped obeying the government. They pay no taxes and stall over every order.'],
-  ['r2s-monster_pressure-thorp-1', summary, 'caravans go missing', 'beasts go missing from the fields'],
+  // RE-KEYED 2026-12-25: thorp-1 -> thorp-8, why: thorp-1 buys salt and cloth in since ea2fd379bd (what a place sells and buys), so the caravans are true there; the lowest of its family that brings nothing in
+  ['r2s-monster_pressure-thorp-8', summary, 'caravans go missing', 'beasts go missing from the fields'],
   ['r2s-monster_pressure-thorp-1', summary, 'The defences here were built for quieter times.', 'Nothing is built or kept here to hold such things off.'],
   ['r2s-slave_revolt-thorp-2', summary, 'Whole work gangs have downed tools', 'Those set to work have downed tools and will not take them up again.'],
   ['r2s-wartime-thorp-2', summary, 'certain families make money from contracts', 'The governing authority asks every household for sacrifices, and some give less than others.'],
