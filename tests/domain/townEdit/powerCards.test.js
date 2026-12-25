@@ -122,7 +122,22 @@ describe('a step that leaves a power where it was', () => {
     expect(own(at(LOWER, 'Significant'), at(LOWER, 'Significant', { institutions: [{ name: 'Garrison' }] }))).toBe(LOWER);
     const crisis = { stress: { type: 'famine' }, config: { ...copy(CITY).config, stressTypes: ['famine'], stressType: 'famine' } };
     expect(own(at(CLAIM, 'Significant'), at(LOWER, 'Significant', crisis))).toBe(LOWER);
+    // a claim can rest on the road, the land or what it gives: where that has changed it is not put back
+    const { config } = copy(CITY);
+    for (const place of [{ config: { ...config, tradeRouteAccess: config.tradeRouteAccess === 'river' ? 'road' : 'river' } }, { config: { ...config, terrainType: 'elsewhere' } }, { config: { ...config, nearbyResources: [] } }, { tier: 'metropolis' }]) {
+      expect(own(at(CLAIM, 'Significant'), at(LOWER, 'Significant', place)), JSON.stringify(Object.keys(place))).toBe(LOWER);
+    }
   });
+  test('a settlement no longer at a crossroads has no merchants who live by one', () => {
+    let met = 0;
+    for (const seed of ['crossroads-0', 'crossroads-1', 'crossroads-2']) {
+      const s = forgeIn('town', '', seed, { tradeRouteAccess: 'crossroads', priorityEconomy: 90 });
+      if (!/trade nexus|buy from one direction/.test(rowOf(s, 'Merchants')?.desc ?? '')) continue;
+      met += 1;
+      expect(rowOf(change(s, { kind: 'change-place', route: 'road' }).town.settlement, 'Merchants').desc).not.toMatch(/trade nexus|buy from one direction/);
+    }
+    expect(met, 'there are such merchants').toBeGreaterThan(0);
+  }, 60000);
 });
 
 describe('a power its maker renamed', () => {
@@ -146,6 +161,46 @@ describe('a power its maker renamed', () => {
       expect(cards(rename(there, 'The Rose Guard', name)), name).toEqual(cards(s));
     }
   }, 60000);
+});
+
+describe('a card laid twice says the same', () => {
+  test('after a birth, and after a step that moves a word, a place, a ruler or who stands here', () => {
+    const words = (s) => s.powerStructure.factions.map((f) => [f.faction, f.powerLabel]);
+    let moved = 0; let steps = 0;
+    for (const s of [TOWN, CITY, ...SIZE_CARDS.map(([size, seed]) => forge(size, seed)), forgeIn('city', 'wartime', 'twice-0', { priorityReligion: 90 }), forgeIn('town', 'mass_migration', 'twice-1', { priorityMagic: 90 })]) {
+      expect(powerCardsAnew({}, s), s.name).toBe(s);
+      const houses = liveInstitutions(s).map((h) => h.name).filter((name) => /watch|garrison|church|priest|tower|mage|guild|militia/i.test(name) && !/^access/i.test(name)).slice(0, 5);
+      const route = s.config.tradeRouteAccess === 'road' ? 'crossroads' : 'road';
+      for (const step of [...houses.map((name) => ({ kind: 'remove-institution', name })), { kind: 'change-place', route }, { kind: 'change-place', threat: s.config.monsterThreat === 'plagued' ? 'heartland' : 'plagued' }, ...rulerChoicesOf(s).filter((c) => !c.on).slice(0, 2).map(({ id }) => ({ kind: 'choose-ruler', power: id }))]) {
+        const done = applyTownChange({ id: 'r', name: s.name, settlement: copy(s) }, step);
+        if (!done.ok) continue;
+        const next = done.town.settlement;
+        steps += 1;
+        moved += JSON.stringify(words(next)) === JSON.stringify(words(s)) ? 0 : 1;
+        const again = powerCardsAnew({}, next);
+        expect(again.powerStructure.factions.map((f) => f.desc), `${s.name}: ${JSON.stringify(step)}`).toEqual(next.powerStructure.factions.map((f) => f.desc));
+      }
+    }
+    expect([steps > 40, moved > 10]).toEqual([true, true]);
+  }, 120000);
+  test('the word\'s own line that goes both ways, or speaks of people who are missing, is settled in the one laying', () => {
+    const CHURCH = "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight.";
+    const MAGES = 'Mages and arcane practitioners hold real influence through monopoly on magical services and the latent fear their capabilities inspire.';
+    for (const [faction, desc, houses] of [['Religion', CHURCH, ['Parish church']], ['Arcane', MAGES, ["Wizard's tower"]], ['Arcane', MAGES, []]]) {
+      const rows = [{ faction: 'Merchants', power: 12, powerLabel: 'Minor', isGoverning: true, desc: '' }, { faction, power: 12, powerLabel: 'Minor', desc }];
+      const base = { ...copy(CITY), npcs: [], institutions: houses.map((name) => ({ name, category: 'Any' })) };
+      const once = powerCardsAnew({}, { ...base, powerStructure: { ...base.powerStructure, factions: rows } });
+      expect(powerCardsAnew({}, once).powerStructure.factions, `${faction} ${houses}`).toEqual(once.powerStructure.factions);
+    }
+  });
+  test('nothing moved but who works magic here, and the card of the Arcane follows', () => {
+    const rows = [{ faction: 'Merchants', power: 40, powerLabel: 'Strong', isGoverning: true, desc: '' }, { faction: 'Arcane', power: 10, powerLabel: 'Suppressed', desc: 'Magical practitioners are consulted but not formally empowered. Their influence is advisory, transactional, and quietly resented.' }];
+    const base = { ...copy(TOWN), institutions: [], powerStructure: { ...copy(TOWN).powerStructure, factions: rows } };
+    const [mage, nobody] = [[{ name: 'Ana', role: 'Court wizard' }], []].map((npcs) => ({ ...copy(base), npcs }));
+    const without = powerCardsAnew(mage, nobody);
+    expect(rowOf(without, 'Arcane').desc).toMatch(/^The arcane interest is consulted/);
+    expect(rowOf(powerCardsAnew(without, { ...without, npcs: mage.npcs }), 'Arcane').desc).toMatch(/^Magical practitioners are consulted/);
+  });
 });
 
 describe('a card speaks of what stands here', () => {
