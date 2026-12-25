@@ -37,11 +37,12 @@ const L = {
   cargo: 'A valuable cargo was reported lost', road: 'A valuable cargo was reported lost on the road', way: 'A valuable cargo was reported lost on its way here',
   sea: 'A valuable cargo was reported lost at sea', scales: 'Their scales were found to weigh in their favour', lender: 'A lender has bought the note on their shop',
 };
+// RE-KEYED 2026-12-25: r2r-city-6 -> 35, the next river city whose cast draws the cargo
 /** [seed, line, the fact that makes it false there] */
 const NOT = [
   ['r2s-under_siege-town-60', 'cargo', 'siege'], ['r2s-under_siege-metropolis-6', 'cargo', 'siege'],
   ['r2r-village-269', 'cargo', 'isolated'], ['r2r-city-394', 'cargo', 'isolated'], ['r2r-metropolis-54', 'cargo', 'isolated'],
-  ['r2r-city-6', 'road', 'a river town'], ['r2r-city-22', 'road', 'a river town'], ['r2r-metropolis-16', 'road', 'a river town'],
+  ['r2r-city-35', 'road', 'a river town'], ['r2r-city-22', 'road', 'a river town'], ['r2r-metropolis-16', 'road', 'a river town'],
   ['r2r-hamlet-3', 'scales', 'no market'], ['r2r-village-216', 'scales', 'no market'], ['r2s-mass_migration-village-16', 'scales', 'no market'],
   ['r2r-hamlet-246', 'lender', 'no market'], ['r2r-village-72', 'lender', 'no market'], ['r2r-village-96', 'lender', 'no market'],
 ]; // HOOKS 3 (2026-12-21, the chair's ruling (c)): the 11 cargo, scales and lender rows were vacuous at 1ab18c61 (the seed no longer landed on the line); each moved to a town of the same fact on which the draw lands on the line with its rule lifted (a scratch probe). Old, in order: r2s-under_siege-town-1, r2s-under_siege-metropolis-3, r2r-village-0, r2r-city-49, r2r-metropolis-56; r2r-thorp-17, r2r-village-54, r2s-mass_migration-village-1; r2r-thorp-38, r2r-village-22, r2r-village-47 (no thorp of 900 holds scales or the lender's note: a hamlet stands for each)
@@ -60,7 +61,7 @@ describe('TAIL-TIES-4 batch 1: a cargo needs an open route; scales and a shop ne
   });
 
   it("INSTEAD: a river town's cargo is lost on its way here (the sea line's twin keeps the draw)", () => {
-    const failures = collectSeedFailures(['r2r-city-6', 'r2r-city-22', 'r2r-metropolis-16'], (seed) => { // HOOKS 1 (2026-12-21): re-aimed, the hook lists doubled and a roll lands by a list's size (r2r-metropolis-16 moved away and back as the lists grew)
+    const failures = collectSeedFailures(['r2r-city-35', 'r2r-city-22', 'r2r-metropolis-16'], (seed) => { // HOOKS 1 (2026-12-21): re-aimed, the hook lists doubled and a roll lands by a list's size (r2r-metropolis-16 moved away and back as the lists grew)
       expect(hooks(seed).some((h) => h.includes(L.way)), seed).toBe(true);
     });
     expectNoSeedFailures(failures, "every river town's cargo is lost on its way here");

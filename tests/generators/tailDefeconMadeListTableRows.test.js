@@ -62,8 +62,9 @@ const KEEP = [
   ['r2r-town-19', 'processed textiles', 'Weavers'],
   ['r2r-town-0', 'Processed textiles', 'Weavers'],
   ['r2r-village-6', 'Finished clothing', 'Tailor'],
-  ['r2r-metropolis-19', 'glass', 'Glassmakers'],
-  ['r2r-metropolis-19', 'Window glass', 'Glassmakers'],
+  // RE-KEYED 2026-12-25: metropolis-19 -> 25, the lowest whose Glassmakers work a glass sand; 19 has none now
+  ['r2r-metropolis-25', 'glass', 'Glassmakers'],
+  ['r2r-metropolis-25', 'Window glass', 'Glassmakers'],
   ['r2r-town-15', 'pottery', 'Potter'],
   ['r2r-town-12', 'Fine wool cloth', 'Weavers'],
 ];
