@@ -265,8 +265,8 @@ const ROWS = [
       "Takes the order and the coin. Questions have to wait until the queue is gone."),
   ]],
   ["the brewer", 333, [
-    S("Thins the ale with water after it is sold by the barrel and charges the taverns for full strength",
-      "The taverns would buy their ale somewhere else"),
+    S("Thins the ale with water after it is sold by the barrel and charges for full strength",
+      "The buyers would get their ale somewhere else"),
     S("Buys up grain that was meant for bread in the lean months, at a price no household can match",
       "In a hard winter people go hungry while the brewery's vats stay full"),
     S("Keeps a still in the back that makes a spirit no one has been licensed to sell",
@@ -275,7 +275,7 @@ const ROWS = [
     P("welcoming", "Smells of malt and hops, round and good-humoured. Offers you a taste before anything else.",
       "Pours you a cup and passes on what the taverns are saying."),
     P("transactional", "Practical, with the red hands of someone who works hot vats all day.",
-      "Sells by the barrel to taverns and by the jug to anyone."),
+      "Sells by the barrel to anyone with a cellar and by the jug to anyone at all."),
     P("cautious", "Watchful around the vats and the store. Keeps the back of the brewery locked.",
       "Pleasant, but does not let anyone into the back."),
   ]],
@@ -411,7 +411,7 @@ const ROWS = [
       "Wants to see your company's charter and its record before offering a contract."),
     P("cautious", "Watches every new face that comes into the hall and remembers what they carry.",
       "Asks hard questions before taking anyone on, and keeps the good contracts for companies the hall knows."),
-    P("welcoming", "A retired adventurer, loud and friendly, with stories ready for anyone who will listen.",
+    P("welcoming", "A former adventurer, loud and friendly, with stories ready for anyone who will listen.",
       "Generous with advice, but slow to hand out the best jobs."),
   ]],
   ["the master metalworker", 304, [
@@ -1294,7 +1294,7 @@ const ROWS = [
   ], [
     P("transactional", "Scarred and practical, with a board of contracts and a ledger of companies.",
       "Wants your charter and your record first."),
-    P("welcoming", "A retired adventurer, friendly and full of stories about the old days.",
+    P("welcoming", "A former adventurer, friendly and full of stories.",
       "Free with advice. The good contracts take longer."),
     P("cautious", "Watches every new company closely and asks hard questions.",
       "Starts strangers on small jobs."),
@@ -2084,7 +2084,7 @@ const ROWS = [
       "A customer has weighed a fish dry and wet, and is telling everyone"),
     S("Keeps the best of the catch for one household that pays above the price, and tells everyone else it was a poor day",
       "The others in the queue have seen the basket go to the back door"),
-    S("Owes the boats a month of fish and has told each one the others were paid first",
+    S("Owes the boats for a month of fish and has told each one the others were paid first",
       "The boats talk to each other on the water"),
   ], [
     P("transactional", "Wet sleeves, a loud voice and a knife that never stops moving.",
@@ -2329,7 +2329,9 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     'Has kept back from the tally what ore the workings still give, and sold it to a smelter elsewhere': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     // under a siege nobody carts, rides, sails or walks in, and nothing is caught or fetched outside the walls: a line that rests on
     // it now is not dealt; every title keeps at least one admitted line (or a twin, below)
-    "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once": Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
+    // a morning's catch needs one: where only salt fish is carted in, the title's next admitted secret prints; so with a debt to boats
+    "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once": Object.freeze({ needs: Object.freeze(['navigable', 'trade at work: fish taken here']), excludes: Object.freeze(['crisis: under_siege']) }),
+    'Owes the boats for a month of fish and has told each one the others were paid first': Object.freeze({ needs: Object.freeze(['navigable', 'trade at work: fish taken here']) }),
     'Waves through certain carts without inspection in return for a share of what they carry': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Lets certain carts across at night without the toll and takes part of the load as a bribe': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
     'Charges travellers more than the posted toll and keeps the difference': Object.freeze({ excludes: Object.freeze(['crisis: under_siege']) }),
@@ -2356,7 +2358,7 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
     // secret sells to the taverns and charges them, so it needs a tavern-kind house to stand (`institution: tavern`, the
     // EXISTING atom its two presentations took: a tavern, an inn or an ale house); where none stands the title's next
     // admitted secret prints (the grain bought up, the still in the back: neither names a house of another kind)
-    'Thins the ale with water after it is sold by the barrel and charges the taverns for full strength': Object.freeze({ needs: Object.freeze(['institution: tavern']) }),
+    'Thins the ale with water after it is sold by the barrel and charges for full strength': Object.freeze({ needs: Object.freeze(['institution: tavern']) }),
   }),
   presentation: Object.freeze({
     'Cheerful in the cold and the stink of the market. Knows every regular by name and by order.': Object.freeze({ needs: Object.freeze(['navigable']) }),

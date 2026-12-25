@@ -99,7 +99,7 @@ export const DESC_VARIANT_COLOUR_DECLARATIONS = Object.freeze({
   "The able-bodied drill together and assemble against local danger. Nobody does it full-time.": COLOUR,
   "Turns up now and then. Nothing above the smallest spells.": COLOUR,
   "Comes by on occasion, and casts only the smallest spells.": COLOUR,
-  "Stolen property passes through the hamlet without fuss. People know the go-between by sight but not by name.": COLOUR,
+  "Stolen property passes through the hamlet without fuss. Everyone knows the go-between, and nobody mentions it to a stranger.": COLOUR,
   "Lifted goods change hands here discreetly. People would recognize the contact, though they avoid the name.": COLOUR,
   "A household or two here keep quiet ties to the bandits who work the roads about. News, shelter, and goods pass in both directions.": COLOUR,
   "Some of the people here are bound to the bandits on the roads nearby. Each side takes the other in when it must, and they share news and supplies.": COLOUR,

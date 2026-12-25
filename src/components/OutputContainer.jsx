@@ -367,7 +367,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const aiIsFullSettlement = !!(aiSettlement && (aiSettlement.name || aiSettlement.npcs || aiSettlement.institutions));
   const showNarrative = (past ? past.narrated : storeShowNarrative) && aiIsFullSettlement;
   const sample = useSampleWords(rawSettlement, !past && !playerView && !storeAi && !storeAiDay && (hideHeader || saveId != null)); const tellSample = sample.tell; useTellPair(hideHeader ? sample.pair : null); // SAMPLE WORDS: what is written for a sample settlement, on the maker's own page of it
-  const activeSettlementShown = withHistoryShown(showNarrative ? aiSettlement : rawSettlement); const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : tellSample(rawSettlement, activeSettlementShown)), [playerView, rawSettlement, activeSettlementShown, tellSample]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
+  const activeSettlementShown = withPeopleShown(withHistoryShown(showNarrative ? aiSettlement : rawSettlement), { narrated: showNarrative }); const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : tellSample(rawSettlement, activeSettlementShown)), [playerView, rawSettlement, activeSettlementShown, tellSample]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
   const chronicle = React.useMemo(
@@ -447,7 +447,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const voicesCustomTraditions = useStore(shownCustomTraditions);
   const voicesAudience = React.useMemo(() => ({
     audience: !playerView && !publicDossier ? 'owner' : 'reader',
-    settlement: withHistoryShown(rawSettlement),
+    settlement: withPeopleShown(withHistoryShown(rawSettlement)),
     customTraditions: voicesCustomTraditions,
   }), [playerView, publicDossier, rawSettlement, voicesCustomTraditions]);
   // THE LAUNCH TONE (the owner, 2026-11-01, ODQ §934.103): the World tabs that are still
@@ -1021,3 +1021,4 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
 import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import { useStandsOnCreate } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
 import { useSampleWords, useTellPair, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves
+import { withPeopleShown } from '../domain/people/linesThatFit.js'; // the people's stored lines as every page prints them; at the end of the file, so no cited line moves

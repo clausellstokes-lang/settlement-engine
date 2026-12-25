@@ -339,8 +339,11 @@ export const createTieProseDraw = (force, facts = null) => {
     // round, is written in the first tie's order (the pair's direction has one home); its index and draw are untouched.
     const pairKey = `${archetypeKey ?? archetype?.label}::${[from, to].sort().join('\u0000')}`;
     if (!firstOfPair.has(pairKey)) firstOfPair.set(pairKey, `${from}>${to}`);
-    const pairReversed = from !== to && firstOfPair.get(pairKey) === `${to}>${from}`;
-    // A mentor's tie is written as it was drawn (RANKS A: nobody's age is read; it was written elder first before).
+    const drawnReversed = from !== to && firstOfPair.get(pairKey) === `${to}>${from}`;
+    // A mentor's tie is written the elder first, whichever of the two holds it, so that no one was raised by somebody
+    // years younger. The tie, its two ends and every draw stand; two of about one age keep the drawn order.
+    const elderBy = archetypeKey === 'mentor_legacy' ? yearsBetween(npc, partner) ?? 0 : 0;
+    const pairReversed = Math.abs(elderBy) >= 4 ? elderBy < 0 : drawnReversed;
     const [firstWritten, secondWritten] = pairReversed ? [partner, npc] : [npc, partner];
     // TIES 2 (the new kinds, `npc/tieWiden.js`): a new kind's lines name first the card its fact names (the greater, the
     // better placed, the higher rank); where that is the other card, the tie is written exchanged.
@@ -381,3 +384,4 @@ import { plainLetters } from '../../domain/display/plainLetters.js';
 import { widenedLeadsLast } from '../npc/tieWiden.js'; // TIES 2: who a new kind's lines name first
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face; 127-35: the qualifier as printed
 import { traitWords } from '../../data/people/traitWords.js'; // TRAIT CHOICES: a line may hold several words; at the end of the file, so no cited line moves
+import { yearsBetween } from '../../data/people/workOf.js'; // who of the two is the elder; at the end of the file, so no cited line moves

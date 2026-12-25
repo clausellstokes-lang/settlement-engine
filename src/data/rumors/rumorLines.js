@@ -337,6 +337,39 @@ export const RUMOR_LINES = deepFreeze({
   "so.half.debt": [
     { id: "RUM.so.half.debt.1", text: "It runs the other way: {other} owes {person}." },
   ],
+  "so.debt.favour": [
+    { id: "RUM.so.debt.favour.1", text: "{person} owes {other} a favour." },
+  ],
+  "so.debt.favour-not-money": [
+    { id: "RUM.so.debt.favour-not-money.1", text: "{person} owes {other} a favour. No money is owed." },
+  ],
+  "so.debt.secret": [
+    { id: "RUM.so.debt.secret.1", text: "{other} holds a secret over {person}. There is no debt." },
+  ],
+  "so.debt.hold": [
+    { id: "RUM.so.debt.hold.1", text: "{other} has a hold on {person}. There is no debt." },
+  ],
+  "so.debt.between": [
+    { id: "RUM.so.debt.between.1", text: "There is a debt: {other} owes {person}." },
+  ],
+  "so.debt.between-favour": [
+    { id: "RUM.so.debt.between-favour.1", text: "There is a debt: {other} owes {person} a favour." },
+  ],
+  "so.debt.back-favour": [
+    { id: "RUM.so.debt.back-favour.1", text: "It runs the other way, and it is a favour: {other} owes {person}." },
+  ],
+  "so.debt.back-secret": [
+    { id: "RUM.so.debt.back-secret.1", text: "There is no debt. {person} holds a secret over {other}." },
+  ],
+  "so.debt.back-hold": [
+    { id: "RUM.so.debt.back-hold.1", text: "There is no debt. {person} has a hold on {other}." },
+  ],
+  "so.debt.is-owed": [
+    { id: "RUM.so.debt.is-owed.1", text: "The debt is owed to {person}, by {other}." },
+  ],
+  "so.debt.is-owed-favour": [
+    { id: "RUM.so.debt.is-owed-favour.1", text: "A favour is owed to {person}, by {other}." },
+  ],
   "so.true.bond": [
     { id: "RUM.so.true.bond.1", text: "{person} and {other} are a pair." },
   ],

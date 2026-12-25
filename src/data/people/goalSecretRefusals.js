@@ -96,7 +96,7 @@ export const GOAL_SECRET_REFUSAL_ROWS = Object.freeze({
   'title:the potter[1]': 'Buys pots from another workshop and sells them as their own work',
   'title:the potter[2]': 'Sold a set of new plates as old ones worth far more, and the buyer has started to ask questions',
   'title:the master butcher[0]': 'Sells the meat of animals that died of sickness, cut so the signs do not show',
-  'title:the brewer[0]': 'Thins the ale with water after it is sold by the barrel and charges the taverns for full strength',
+  'title:the brewer[0]': 'Thins the ale with water after it is sold by the barrel and charges for full strength',
   'title:the master of granaries[0]': 'Writes good grain down as spoiled and sells it to merchants in another market',
   'title:the smelt master[0]': 'Mixes cheap metal into the bars and sells them as pure',
   'title:the master baker[0]': 'Bakes loaves under weight and sells them at full price, a little lighter every month',

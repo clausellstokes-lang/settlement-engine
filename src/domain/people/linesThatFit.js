@@ -1,0 +1,451 @@
+/**
+ * domain/people/linesThatFit.js: WHAT IS SAID OF A PERSON, AND OF TWO PEOPLE, IS TRUE OF THEM. A tie's sentences, a secret, a
+ * hook, a want and a look are each drawn from a list by its kind alone. This is the one place that lays each drawn line beside
+ * the people it speaks of (their work and post, their years, where they come from and when, whom they are married to, whether they
+ * rule) and, where the line cannot be true of them, says the next line of the same list that can. No draw: the people, the
+ * ties, their kinds and strengths and every number stand; which text of its own list is said follows the facts.
+ *
+ *   peopleLinesThatFit(settlement, { narrated })   the settlement with every such line true of its people; the same object
+ *                                                  where nothing moves. A birth ends with it.
+ *   withPeopleShown(settlement, { narrated })      the same, memoised: every page, the print and every export read a stored
+ *                                                  settlement through it, so that one saved before is said right without a
+ *                                                  word of its record written anew.
+ *
+ * A LINE A MAKER WROTE IS NEVER TOUCHED: it is no list's line, or the record says it is theirs (`display/makersWords.js`,
+ * `userEdits.js`). `narrated`: a copy whose words were told anew; only a line of a list, letter for letter, is read there.
+ * A FACT THE RECORD DOES NOT STATE REFUSES NOTHING: a reader's copy carries nobody's age, so no line is judged by it.
+ * Pure: no randomness, no clock, no write.
+ * @enforced-by tests/domain/people/linesThatFit.test.js
+ * @enforced-by tests/domain/coherence/slipsPeople.test.js
+ */
+import {
+  HANDLER_TIE_ARCHETYPES, NPC_CRIMINAL_SECRETS_BY_HOLDER, NPC_FACTION_LOYALTY, NPC_FEATURES, REVERSED_TIE,
+  SECRETS_DENIED_BY_TEMPERAMENT, STRESS_ECONOMIC_EFFECTS, tieIndexOf,
+} from '../../data/npcData.js';
+import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
+import { GOAL_SECRET_REFUSAL_ROWS } from '../../data/people/goalSecretRefusals.js';
+import { traitWords } from '../../data/people/traitWords.js';
+import { TITLE_LINE_DECLARATIONS, TITLE_SECRETS } from '../../data/people/titleSecretsPresentations.js';
+import { hasCustomers, holdsPost, isOfWork, leastYearsOf, makesThings, sellsWares, servesOffice, workKnown, yearsBetween } from '../../data/people/workOf.js';
+import { LINES_SAID_BEFORE } from '../../data/people/linesSaidBefore.js';
+import { tiePairPool } from '../../generators/power/relationshipArchetypes.js';
+import { defenseFactsOf, forceWordsOf } from '../defense/defenseFacts.js';
+import { powerNameWithArticle, powerVerb } from '../display/powerSentenceName.js';
+import { titleShownIn } from '../display/churchLinesElsewhere.js';
+import { isMakersWords } from '../display/makersWords.js';
+import { filterDeclared, lineText } from '../facts/drawDeclared.js';
+import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
+import { factsOf } from '../facts/factsOf.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { personShownOf, rulerTitleOn } from '../seat/rulerTitleShown.js';
+import { isEdited } from '../userEdits.js';
+import { bondsOf, secretIsOfHeart } from '../voices/bonds.js';
+import { familyNameOf, headsOldFamily, rootsOf, secretIsPast } from '../voices/roots.js';
+
+/** @typedef {Record<string, any>} Rec */
+const list = (/** @type {unknown} */ v) => /** @type {Rec[]} */ (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+const text = (/** @type {unknown} */ v) => (typeof v === 'string' ? v.trim() : '');
+
+// ── THE FACTS OF A PERSON ────────────────────────────────────────────────────────────────────────────────────────────
+/** @typedef {ReturnType<typeof readersOf>} Facts */
+/** @param {Rec} s the settlement */
+function readersOf(s) {
+  const roots = rootsOf(s);
+  const bonds = bondsOf(s);
+  const governing = text(s.powerStructure?.governingName);
+  const kindOfPower = new Map(list(s.powerStructure?.factions).flatMap((f) => [f.faction, f.name].filter((n) => typeof n === 'string').map((n) => [n, text(f.category)])));
+  const names = list(liveInstitutions(s)).map((i) => `${text(i.name)} ${text(i.family)}`);
+  const memberships = (/** @type {Rec} */ c) => list(c?.memberships);
+  const came = (/** @type {Rec} */ c) => { const r = roots.get(String(c?.id)); return r && /^came-(?:grown|young)$/.test(r.kind) ? Number(r.years) : null; };
+  const rules = (/** @type {Rec} */ c) => rulerTitleOn(s, c) !== null || (governing !== '' && memberships(c).some((m) => m.power === governing && m.rank === 1));
+  return {
+    rules,
+    /** came so lately that their card says "not long ago" */
+    isNew: (/** @type {Rec} */ c) => { const y = came(c); return y !== null && y <= 2; },
+    /** has been here for so many years, as far as the record says */
+    hereFor: (/** @type {Rec} */ c, /** @type {number} */ years) => { const y = came(c); return y === null || y >= years; },
+    /** from here: born here, or brought as a child */
+    fromHere: (/** @type {Rec} */ c) => { const r = roots.get(String(c?.id)); return r ? !/^came-(?:grown|young)$|^withheld$/.test(r.kind) : null; },
+    /** at least so many years old; true where the record holds no age */
+    aged: (/** @type {Rec} */ c, /** @type {number} */ years) => { const y = leastYearsOf(c); return y === null || y >= years; },
+    under: (/** @type {Rec} */ c, /** @type {number} */ years) => { const y = leastYearsOf(c); return y === null || y < years; },
+    knowsBonds: (/** @type {Rec} */ c) => leastYearsOf(c) !== null,
+    wed: (/** @type {Rec} */ c) => bonds.get(String(c?.id))?.present?.kind === 'wed',
+    everWed: (/** @type {Rec} */ c) => { const b = bonds.get(String(c?.id)); return b?.present?.kind === 'wed' || b?.past?.kind === 'late'; },
+    bound: (/** @type {Rec} */ c) => Boolean(bonds.get(String(c?.id))?.present),
+    /** born to their place: a lord, a lady, one who wears a crown, the head of an old family */
+    bornToIt: (/** @type {Rec} */ c) => headsOldFamily(c) || /^the (?:lord|lady|monarch)$/.test(text(c?.title)),
+    /** an office of the place, a post, the first of a power, or one of the first three of the power in the seat */
+    inOffice: (/** @type {Rec} */ c) => servesOffice(c) || holdsPost(c) || rules(c) || memberships(c).some((m) => m.rank === 1 || (m.power === governing && typeof m.rank === 'number')),
+    /** answers for public money or public orders */
+    inPublicOffice: (/** @type {Rec} */ c) => servesOffice(c) || rules(c) || memberships(c).some((m) => m.power === governing && typeof m.rank === 'number'),
+    /** the power of trade a person belongs to openly, or '' */
+    tradePower: (/** @type {Rec} */ c) => text(memberships(c).find((m) => m.veiled !== true && /^(?:economy|crafts)$/.test(kindOfPower.get(m.power) || ''))?.power),
+    guildStands: names.some((n) => /\bguilds?\b/i.test(n)),
+  };
+}
+
+// ── WHAT THE LINES OF A TIE ASK OF THE TWO ───────────────────────────────────────────────────────────────────────────
+/** @typedef {(r: Rec, s: Rec, f: Facts) => boolean} Ask true where the line can stand; `r` the one the line names first */
+const elder = (/** @type {number} */ by) => /** @type {Ask} */ ((r, s) => (yearsBetween(r, s) ?? by) >= by);
+/** @type {Ask} neither came lately: the line looks back over years the two have shared */
+const bothLongHere = (r, s, f) => !f.isNew(r) && !f.isNew(s);
+/** @type {(...asks: Ask[]) => Ask} */
+const all = (...asks) => (r, s, f) => asks.every((ask) => ask(r, s, f));
+/** @type {Ask} not of one father's or one house's name */
+const namesApart = (r, s) => { const [a, b] = [familyNameOf(text(r.name)), familyNameOf(text(s.name))]; return a === '' || a !== b; };
+/** @type {Ask} the power both sit in has somebody above the first of the two */
+const placeAbove = (r, s, f) => !f.rules(r) && !f.rules(s) && list(r.memberships).some((m) => typeof m.rank === 'number' && m.rank > 1 && list(s.memberships).some((n) => n.power === m.power));
+/** @type {Ask} a place that a person of this place could have been given in the other's stead */
+const placeExpected = (r, s, f) => !f.bornToIt(r) && !f.rules(s) && !f.isNew(s);
+
+/**
+ * BY KIND AND BY THE NUMBER OF THE LINE (a number picks the sentence and what follows it, together). A line that asks one work
+ * or a post of the two has a second saying of its own, which the line's own row chooses (`npcData.js :: tieAskRefused`);
+ * here stands what a row cannot read: when they came, their marriages, their years, who rules.
+ * @type {Readonly<Record<string, Readonly<Record<number, Ask>>>>}
+ */
+export const TIE_LINE_ASKS = Object.freeze({
+  peer_rivalry: Object.freeze({ 4: bothLongHere, 9: bothLongHere }),
+  mentor_legacy: Object.freeze({
+    0: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 1: all(bothLongHere, elder(0)), 2: all(bothLongHere, elder(4)), 3: all(bothLongHere, elder(4)),
+    4: all(bothLongHere, elder(4)), 5: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 6: all(bothLongHere, elder(4)), 7: all(bothLongHere, elder(4)), 9: all(bothLongHere, elder(4)),
+  }),
+  old_debt: Object.freeze({
+    1: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 4: bothLongHere, 5: bothLongHere, 6: bothLongHere, 7: (r, _s, f) => !f.bornToIt(r), 9: bothLongHere,
+  }),
+  family_complication: Object.freeze({
+    0: namesApart,
+    3: all(namesApart, (r, s, f) => !f.knowsBonds(r) || (f.everWed(r) && (yearsBetween(r, s) ?? 0) <= 10)), 4: namesApart,
+    5: (r, s, f) => Math.abs(yearsBetween(r, s) ?? 0) <= 18 && (f.fromHere(r) === null || f.fromHere(s) === null || f.fromHere(r) === f.fromHere(s)),
+    6: namesApart, 7: all(bothLongHere, (r, s, f) => f.aged(s, 27) && f.aged(r, 24)),
+  }),
+  bitter_history: Object.freeze({
+    0: all(bothLongHere, (r, s, f) => f.aged(r, 24) && f.aged(s, 24)), 1: bothLongHere, 2: all(bothLongHere, (r, s, f) => f.aged(r, 40) && f.aged(s, 40)), 5: bothLongHere,
+  }),
+  wary_alliance: Object.freeze({ 2: bothLongHere, 5: bothLongHere, 6: (r, s, f) => !f.rules(r) && !f.rules(s) && r.category !== 'criminal' && s.category !== 'criminal' }),
+  genuine_respect: Object.freeze({ 4: bothLongHere }),
+  patron_favour: Object.freeze({ 1: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 5: bothLongHere }),
+  elder_counsel: Object.freeze({ 1: all(elder(4), bothLongHere), 4: (r, _s, f) => !f.isNew(r) }),
+  shared_allegiance: Object.freeze({ 4: bothLongHere }),
+  precedence_rivals: Object.freeze({ 6: all(placeExpected, placeAbove) }),
+  long_acquaintance: Object.freeze({ 0: bothLongHere, 1: all(bothLongHere, (r, s) => Math.abs(yearsBetween(r, s) ?? 0) <= 8), 3: bothLongHere, 4: bothLongHere, 7: bothLongHere }),
+  conscience_counsel: Object.freeze({ 3: bothLongHere, 6: bothLongHere }),
+  money_on_account: Object.freeze({ 0: bothLongHere, 3: bothLongHere }),
+  mil_crim_corruption: Object.freeze({ 4: bothLongHere }),
+  mil_crim_suppression: Object.freeze({ 7: bothLongHere }),
+  gov_mil_friction: Object.freeze({ 0: bothLongHere }),
+  econ_mil_contract: Object.freeze({ 0: bothLongHere }),
+  handler_partnership: Object.freeze({ 1: bothLongHere, 3: (r, _s, f) => !f.bornToIt(r) }),
+  handler_patron: Object.freeze({ 1: all(bothLongHere, (r, s) => (yearsBetween(s, r) ?? 0) >= 0, (r, _s, f) => !f.bornToIt(r)), 2: all(bothLongHere, (r, s) => (yearsBetween(s, r) ?? 0) >= 0, (r, _s, f) => !f.bornToIt(r)), 5: all(bothLongHere, (r, s) => (yearsBetween(s, r) ?? 0) >= 0, (r, _s, f) => !f.bornToIt(r)) }),
+  handler_cause: Object.freeze({ 1: bothLongHere }),
+  handler_leverage_debt: Object.freeze({ 2: (r, _s, f) => !f.knowsBonds(r) || f.wed(r) }),
+  handler_leverage_crime: Object.freeze({ 0: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 2: all(bothLongHere, (r, _s, f) => f.aged(r, 24)), 3: all(bothLongHere, (r, _s, f) => f.aged(r, 24)) }),
+  handler_leverage_loved: Object.freeze({ 0: (r, _s, f) => f.aged(r, 34) }),
+});
+
+/** @type {Readonly<Record<string, any>>} */
+const KINDS = Object.freeze({ ...HANDLER_TIE_ARCHETYPES, ...STRESS_ECONOMIC_EFFECTS });
+
+/**
+ * The ties, each saying a line its two can bear. @param {Rec} s @param {Facts} f @param {() => any} facts @param {boolean} narrated
+ * @returns {{ ties: Rec[], said: Map<string, string> }} the ties (the same list where none moves) and what each old sentence became
+ */
+function tiesThatFit(s, f, facts, narrated) {
+  const ties = Array.isArray(s.relationships) ? s.relationships : [];
+  /** @type {Map<string, string>} */ const said = new Map();
+  const people = new Map(list(s.npcs).map((c) => [String(c.id), c]));
+  const force = forceWordsOf(defenseFactsOf({ institutions: liveInstitutions(s) }));
+  const usedOf = (/** @type {string} */ key) => new Set(ties.filter((t) => t?.archetypeKey === key).map((t) => tieIndexOf(Number(t.proseVariant) || 0)));
+  /** @type {Map<string, Set<number>>} */ const used = new Map();
+  let moved = false;
+  const next = ties.map((/** @type {Rec} */ tie) => {
+    const kind = tie && Object.hasOwn(KINDS, String(tie.archetypeKey)) ? KINDS[tie.archetypeKey] : null;
+    const [from, to] = [people.get(String(tie?.from)), people.get(String(tie?.to))];
+    if (!kind || !from || !to || typeof tie.proseVariant !== 'number') return tie;
+    const own = (/** @type {string} */ field) => !text(tie[field]) || isMakersWords(s, tie[field]) || isEdited(/** @type {never} */ (tie), field);
+    if (own('description') || own('tension')) return tie;
+    const [one, two] = [from, to].map((card) => personShownOf(/** @type {any} */ (s), card));
+    const say = (/** @type {number} */ v) => ({ description: kind.desc(one, two, v, force), tension: kind.tension(one, two, v, force) });
+    const key = String(tie.archetypeKey);
+    const pool = tiePairPool(kind);
+    const stored = Number(tie.proseVariant);
+    const at = tieIndexOf(stored) % pool.length;
+    // a mentor is the elder of the two, whichever of them holds the tie
+    const by = key === 'mentor_legacy' ? yearsBetween(from, to) ?? 0 : 0;
+    const turned = Math.abs(by) >= 4 ? (by < 0 ? REVERSED_TIE : 0) : stored - tieIndexOf(stored);
+    const [r, t] = kind.desc.ends(from, to, turned);
+    const bears = (/** @type {number} */ i) => (TIE_LINE_ASKS[key]?.[i] ? TIE_LINE_ASKS[key][i](r, t, f) : true);
+    let index = at;
+    if (!bears(at)) {
+      if (!used.has(key)) used.set(key, usedOf(key));
+      const taken = /** @type {Set<number>} */ (used.get(key));
+      const admits = (/** @type {number} */ i) => filterDeclared([pool[i]], { facts: facts(), ctx: { pair: [from, to] }, poolId: `linesThatFit:${key}`, surface: 'relationships', drawKind: 'A' }).length === 1;
+      const others = Array.from({ length: pool.length - 1 }, (_, k) => (at + 1 + k) % pool.length).filter((i) => pool[i].trust === pool[at].trust && bears(i));
+      const pick = others.find((i) => !taken.has(i) && admits(i)) ?? others.find((i) => admits(i));
+      if (pick !== undefined) { index = pick; taken.add(pick); }
+    }
+    const variant = turned + index;
+    const now = say(variant);
+    if (variant !== stored) {
+      if (narrated && (tie.description !== say(stored).description || tie.tension !== say(stored).tension)) return tie;
+    } else {
+      // the same line; its words are laid anew only where the row has a second saying, or was itself said anew
+      const again = (/** @type {'desc' | 'tension'} */ side, /** @type {'description' | 'tension'} */ field) => {
+        if (tie[field] === now[field]) return false;
+        const row = kind[side].lines[at % kind[side].lines.length];
+        const before = LINES_SAID_BEFORE.ties[key]?.[side]?.includes(at) === true;
+        return !narrated && (before || typeof row?.twin === 'function');
+      };
+      const [d, h] = [again('desc', 'description'), again('tension', 'tension')];
+      if (!d && !h) return tie;
+      if (!d) now.description = tie.description;
+      if (!h) now.tension = tie.tension;
+    }
+    if (tie.description !== now.description) said.set(tie.description, now.description);
+    if (tie.tension !== now.tension) said.set(tie.tension, now.tension);
+    moved = true;
+    return { ...tie, proseVariant: variant, ...now };
+  });
+  return { ties: moved ? next : ties, said };
+}
+
+// ── WHAT A HOOK ASKS OF ITS PERSON ───────────────────────────────────────────────────────────────────────────────────
+/** @typedef {(c: Rec, f: Facts) => boolean} OwnAsk true where the line can stand on this card */
+const FAITH_WORDS = /shrine|parishioner|congregation|novice|relic|ceremony|offerings|preach|married a couple|lead the prayers|confess|\bgrave\b|blessed|\brites?\b|greater charge|prayers|of the same faith|a new roof|bury someone the faith|claims to hear the god|\bgift on conditions|order from above|healed someone|baptis/;
+/** the lines of the list of crime that are true of anybody */
+const OF_ANYBODY = /^Three different parties have asked|^Someone who knew the work picked their lock|^The hiding place only they knew|^Someone is running up debts under/;
+/** @type {ReadonlyArray<readonly [RegExp, OwnAsk]>} by the words of a hook; the first that matches is asked */
+const HOOK_ASKS = Object.freeze([
+  // the house's own trade
+  [/^There is a shipment in their warehouse|^One of their most reliable suppliers|^A valuable cargo|^A buyer has paid them in advance|^Two buyers are coming|^Their scales were found|^A buyer who always haggled|^Someone they cannot afford to refuse wants them to price|^They cannot work out why a rival has started praising their goods|keep the neighbour's tally|^Half the street bought on credit|^Both their price lists|^A supplier is providing|^They have quietly stopped paying a supplier/, (c, f) => sellsWares(c) && !f.rules(c)],
+  [/their master craftsman|^Customers are blaming them|offered their apprentice|brought back a piece of their work|^They have made something flawed|^They have had an order that only they|^Someone is paying their workers to say|^Their apprentice talked/, (c) => makesThings(c)],
+  [/whole business|the business was only ever lent/, (c, f) => hasCustomers(c) && !holdsPost(c) && !f.rules(c) && !f.bornToIt(c)],
+  [/^A business rival has offered|^They can prove that prices|^A new trader keeps|^A competitor has not noticed|^For years their bookkeeper|^A customer who fell sick|^A rival has hired away|^A lender has bought the note on their shop|^A family they put out of business|^For a month a rival|^A hand they took on|old customer's will|^Two of their oldest customers|^The child of a rival|^They were paid in false coin|^They hold a pledge|^The family of a customer|^Their best customer|^A customer paid them|^A regular customer/, (c, f) => hasCustomers(c) && !f.bornToIt(c) && !f.rules(c)],
+  // an office
+  [/judgement they have not yet given|has paid a fine they set|^A mistaken old ruling|^Every side in a quarrel wants them/, (c, f) => (isOfWork(c, 'law') && c.title !== 'the investigator') || isOfWork(c, 'ruling') || f.rules(c)],
+  [/^One of their staff|^Nobody has seen their closest adviser|left in their office|a clerk in their office|ruined by an order they signed|a petition they set aside|collects fees in their name|to their deputy|promised the same post|a ledger they swore|people who need their signature|A rule they wrote|copy of their seal|counted it and signed the tally|promised the same strip|kept a name off a list|have settled by splitting|^Someone they turned away last year|a file on them/, (c, f) => f.inOffice(c)],
+  [/got them their post|held their duty before them|offered a higher place/, (c, f) => holdsPost(c) && !f.rules(c)],
+  // a household
+  [/^Their spouse has been/, (c, f) => !f.knowsBonds(c) || f.wed(c)],
+  [/^Their son has been seen/, (c, f) => f.aged(c, 34)],
+  [/^A promise of marriage made for them/, (c, f) => f.under(c, 34) && !f.bound(c)],
+  [/^An old sweetheart, now married/, (c, f) => f.aged(c, 24)],
+  [/^Their landlord has doubled/, (c, f) => !f.rules(c) && !f.bornToIt(c)],
+  [/^Years ago they buried|^They buried a keepsake in the wrong place years ago|what they did years ago|^For years they have paid|^For years their/, (c, f) => f.aged(c, 24) && !f.isNew(c)],
+]);
+/** The list a hook stands in, by its text. @type {Map<string, string>} */
+const HOOK_HOME = new Map(Object.entries(NPC_FACTION_LOYALTY).flatMap(([pool, lines]) => /** @type {ReadonlyArray<unknown>} */ (lines).map((l) => /** @type {[string, string]} */ ([String(lineText(l)), pool]))));
+
+/** @param {string} line @param {Rec} card @param {Facts} f @returns {boolean} the hook can be true of this person */
+export function hookFits(line, card, f) {
+  const home = HOOK_HOME.get(line);
+  if (!home || !workKnown(card)) return true;
+  if (home === 'criminal' && card.category !== 'criminal' && !OF_ANYBODY.test(line)) return false;
+  if (home === 'religious' && FAITH_WORDS.test(line) && !isOfWork(card, 'faith')) return false;
+  const row = HOOK_ASKS.find(([re]) => re.test(line));
+  return row ? row[1](card, f) : true;
+}
+
+/**
+ * Each person's hook, true of them; else the next line, from its place on, of their own kind's list, then of the list for
+ * anybody. @param {Rec} s @param {Rec[]} cards @param {Facts} f @param {() => any} facts @returns {Rec[]}
+ */
+function hooksThatFit(s, cards, f, facts) {
+  const held = new Set(cards.flatMap((c) => (Array.isArray(c.plotHooks) ? c.plotHooks : [])).filter((h) => typeof h === 'string'));
+  return cards.map((card) => {
+    if (!Array.isArray(card.plotHooks)) return card;
+    let moved = false;
+    const hooks = card.plotHooks.map((/** @type {unknown} */ hook) => {
+      if (typeof hook !== 'string' || hookFits(hook, card, f) || isMakersWords(s, hook) || isEdited(/** @type {never} */ (card), 'plotHooks')) return hook;
+      const home = String(HOOK_HOME.get(hook));
+      const at = NPC_FACTION_LOYALTY[home].findIndex((/** @type {any} */ l) => lineText(l) === hook);
+      for (const pool of new Set([Object.hasOwn(NPC_FACTION_LOYALTY, card.category) ? card.category : 'other', 'other'])) {
+        const lines = NPC_FACTION_LOYALTY[pool];
+        for (let k = 1; k <= lines.length; k += 1) {
+          const row = lines[(at + k) % lines.length];
+          const line = String(lineText(row));
+          if (held.has(line) || !hookFits(line, card, f) || !filterDeclared([row], { facts: facts(), poolId: 'linesThatFit:hooks', surface: 'npcs', drawKind: 'A' }).length) continue;
+          held.add(line);
+          moved = true;
+          return line;
+        }
+      }
+      return hook;
+    });
+    return moved ? { ...card, plotHooks: hooks } : card;
+  });
+}
+
+// ── A SECRET, A LOOK, A WANT, A PLACE ────────────────────────────────────────────────────────────────────────────────
+/** A secret that rests on public money or public orders. */
+const OF_PUBLIC_OFFICE = /embezzling civic funds|taxes they collect|enforcing the rationing order|emergency stores three months ago|false harvest figures|They falsified the count|They signed alone under pressure|side payments to the creditor|a default they will have to answer for|Enforces the quarantine order|Falsified the first count|closed the settlement to new arrivals|selling residency papers|^Diverted the (?:relief|coin)|under-declaring the settlement|conscription rolls|^Authorized (?:the seizure|an illegal sortie)|contact inside the council|in exchange for opening a gate|governing power has refused to authorize|work they authorized six months ago|^Sent out the band|surrender terms|supplies they declared destroyed|falsified the reports to record|defence they organize|quartermasters and their own|Owes their position under the occupation/;
+/** A secret of the old faith's own people. */
+const OF_THE_FAITH = /deeds and endowments of the old religious|senior figure in the old faith|^Staged the 'miracle'/;
+/** @type {ReadonlyArray<readonly [RegExp, OwnAsk]>} */
+const SECRET_ASKS = Object.freeze([
+  [/^Has embezzled for three years from the place they run/, (c, f) => f.hereFor(c, 3) && f.aged(c, 23)],
+  [OF_PUBLIC_OFFICE, (c, f) => f.inPublicOffice(c)],
+  [OF_THE_FAITH, (c) => isOfWork(c, 'faith')],
+  [/^Is themselves a newcomer/, (c, f) => f.aged(c, 26)],
+  [/for decades$/, (c, f) => f.aged(c, 40)],
+]);
+/** A secret told with the name of a power that its person is not of: which power is it? */
+const TRADE_NEWS = /^Sold commercial information that .+? considers? confidential to a foreign merchant house, to cover an interest payment$/;
+const VENAL = /** @type {Set<string>} */ (new Set(Object.values(GOAL_SECRET_REFUSAL_ROWS)));
+/** The lists a secret may stand in, each row `{ secret, stakes }`. */
+const SECRET_LISTS = Object.freeze([...Object.values(STRESS_INSTITUTION_EFFECTS), ...Object.values(NPC_CRIMINAL_SECRETS_BY_HOLDER).flatMap((h) => Object.values(h))]);
+
+/** @param {string} what @param {Rec} card @param {Facts} f */
+export const secretFits = (what, card, f) => { const row = workKnown(card) ? SECRET_ASKS.find(([re]) => re.test(what)) : null; return row ? row[1](card, f) : true; };
+
+/** @param {Readonly<{ needs?: readonly string[], excludes?: readonly string[], topic?: unknown }> | undefined} d @param {() => any} facts */
+const declared = (d, facts) => !d || (!d.topic && declarationAdmits(declarationOf({ needs: d.needs || [], excludes: d.excludes || [] }), facts()).admitted);
+
+/**
+ * A person's secret, true of them; else the next of its own list, then of their trade's, then of the common one: one no
+ * other card holds, that rests on nothing it does not name, and as silent as the first on the person's past and heart.
+ * @param {Rec} s @param {Rec[]} cards @param {Facts} f @param {() => any} facts @returns {Rec[]}
+ */
+function secretsThatFit(s, cards, f, facts) {
+  const held = new Set(cards.map((c) => text(c.secret?.what)).filter(Boolean));
+  return cards.map((card) => {
+    const what = text(card.secret?.what);
+    if (!what || isMakersWords(s, card.secret.what) || isEdited(/** @type {never} */ (card), 'secret')) return card;
+    const title = text(card.title);
+    const trade = TITLE_SECRETS[/** @type {keyof typeof TITLE_SECRETS} */ (title)] || [];
+    const tradeAt = trade.findIndex((/** @type {any} */ r) => r.secret === what || LINES_SAID_BEFORE.secrets[what] === r.secret);
+    const refusedByTown = tradeAt >= 0 && LINES_SAID_BEFORE.newlyDeclared.includes(trade[tradeAt].secret) && !declared(TITLE_LINE_DECLARATIONS.secret[trade[tradeAt].secret], facts);
+    if (TRADE_NEWS.test(what)) {
+      const power = f.tradePower(card);
+      const own = power ? `Sold commercial information that ${powerNameWithArticle(power)} ${powerVerb(power, 'considers', 'consider')} confidential to a foreign merchant house, to cover an interest payment` : '';
+      if (own === what) return card;
+      if (own && !held.has(own)) { held.add(own); return { ...card, secret: { ...card.secret, what: own } }; }
+    }
+    const said = tradeAt >= 0 ? trade[tradeAt].secret : what;
+    if (!TRADE_NEWS.test(what) && !refusedByTown && secretFits(said, card, f)) return said === what ? card : { ...card, secret: { ...card.secret, what: said, stakes: trade[tradeAt].stakes } };
+    const home = SECRET_LISTS.find((rows) => rows.some((/** @type {any} */ r) => r.secret === what || (TRADE_NEWS.test(what) && /^Sold commercial information/.test(r.secret))));
+    if (!home && tradeAt < 0) return card;
+    const at = home ? home.findIndex((/** @type {any} */ r) => r.secret === what || /^Sold commercial information/.test(r.secret)) : -1;
+    const after = (/** @type {readonly any[]} */ rows, /** @type {number} */ from) => rows.map((_, k) => rows[(from + 1 + k) % rows.length]);
+    const chain = [...(home ? after(home, at) : []), ...after(trade, tradeAt), ...NPC_CRIMINAL_SECRETS_BY_HOLDER.any.personal, ...NPC_CRIMINAL_SECRETS_BY_HOLDER.any.historical];
+    const kindOf = (/** @type {Rec} */ secret) => `${secretIsPast(/** @type {any} */ ({ secret }))}|${secretIsOfHeart(/** @type {any} */ ({ secret }))}`;
+    const was = kindOf(card.secret);
+    /** @type {RegExp[]} what the person's temper denies of any secret of theirs */
+    const denied = traitWords(card.personality?.dominant).flatMap((/** @type {string} */ w) => SECRETS_DENIED_BY_TEMPERAMENT[/** @type {keyof typeof SECRETS_DENIED_BY_TEMPERAMENT} */ (w === 'principled' ? 'incorruptible' : w)] || []);
+    const next = chain.find((row) => row.secret !== what && !held.has(row.secret) && !/[{}]/.test(`${row.secret}${row.stakes}`) && !/thieves|guild/i.test(`${row.secret} ${row.stakes}`)
+      && secretFits(row.secret, card, f) && !TRADE_NEWS.test(row.secret) && (!VENAL.has(row.secret) || VENAL.has(what)) && !denied.some((re) => re.test(row.secret))
+      && kindOf({ what: row.secret, stakes: row.stakes }) === was && declared(TITLE_LINE_DECLARATIONS.secret[/** @type {never} */ (row.secret)], facts)
+      && (!row.direction || row.needs) && !row.twinOf && filterDeclared([row], { facts: facts(), ctx: { npc: cards.indexOf(card) }, poolId: 'linesThatFit:secrets', surface: 'npcs', drawKind: 'A' }).length === 1);
+    if (!next) return card;
+    held.add(next.secret);
+    return { ...card, secret: { ...card.secret, what: next.secret, stakes: next.stakes } };
+  });
+}
+
+/** A person's features, true of them. @param {Rec} card @param {Set<string>} features the features the settlement holds @returns {Rec} */
+function looksThatFit(card, features) {
+  const feature = text(card.physical?.feature);
+  const untrue = (/** @type {string} */ x) => (card.gender === 'female' && /\bbeard\b|moustache/.test(x)) || (/^Lost a finger/.test(text(card.secret?.what)) && /\bfalse hand\b/.test(x));
+  if (!feature || !untrue(feature)) return card;
+  const at = NPC_FEATURES.indexOf(feature);
+  const next = NPC_FEATURES.map((_, k) => NPC_FEATURES[(at + 1 + k) % NPC_FEATURES.length]).find((x) => !features.has(x) && !untrue(x));
+  if (!next) return card;
+  features.add(next);
+  return { ...card, physical: { ...card.physical, feature: next } };
+}
+
+/** A card's own sentences that were said anew, and those that speak of a guild where none stands. @param {Rec} card @param {Facts} f @returns {Rec} */
+function wordsSaidAnew(card, f) {
+  /** @type {Rec} */ let out = card;
+  for (const end of ['short', 'long']) {
+    const was = text(card.goal?.[end]);
+    const named = LINES_SAID_BEFORE.wantsOfSomebody.find(([before, after]) => was.startsWith(before) && was.endsWith(after));
+    const said = named ? `${named[2]}${was.slice(named[0].length, -named[1].length)}${named[3]}` : LINES_SAID_BEFORE.wants[was];
+    if (said) out = { ...out, goal: { ...out.goal, [end]: said } };
+  }
+  const deals = LINES_SAID_BEFORE.dealings[text(card.presentation?.behaviour)];
+  if (deals) out = { ...out, presentation: { ...out.presentation, behaviour: deals } };
+  const look = LINES_SAID_BEFORE.looks[text(card.presentation?.impression)];
+  if (look) out = { ...out, presentation: { ...out.presentation, impression: look } };
+  if (!f.guildStands) {
+    for (const key of ['structuralPosition', 'activeConstraint']) {
+      const said = LINES_SAID_BEFORE.withoutAGuild[text(card[key])];
+      if (said && !isEdited(/** @type {never} */ (card), key)) out = { ...out, [key]: said };
+    }
+  }
+  return out;
+}
+
+// ── THE DOOR ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+/** @type {WeakMap<object, { told: boolean, out: any }>} */
+const MEMO = new WeakMap();
+
+/** A sentence that repeats a tie's words, with those words as the tie now says them. @param {unknown} v @param {Map<string, string>} said */
+const repeated = (v, said) => { if (typeof v !== 'string') return v; let out = v; for (const [was, now] of said) if (was && out.includes(was)) out = out.replace(was, () => now); return out; };
+
+/**
+ * @template T @param {T} settlement the record a birth ends with, or one a page or a document prints from
+ * @param {{ narrated?: boolean }} [options] @returns {T}
+ */
+export function peopleLinesThatFit(settlement, options = {}) {
+  const s = /** @type {Rec} */ (/** @type {unknown} */ (settlement));
+  if (!s || typeof s !== 'object' || !Array.isArray(s.npcs) || !s.npcs.length) return settlement;
+  const narrated = options.narrated === true;
+  const f = readersOf(s);
+  /** @type {any} */ let known = null;
+  const facts = () => (known ??= factsOf(/** @type {any} */ (s)));
+  const { ties, said } = tiesThatFit(s, f, facts, narrated);
+  const features = new Set(s.npcs.map((/** @type {Rec} */ c) => text(c?.physical?.feature)));
+  const whole = s.npcs.every((/** @type {unknown} */ c) => c && typeof c === 'object');
+  const npcs = whole ? hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(looksThatFit(c, features), f)) : s.npcs;
+  const peopleMoved = npcs.some((/** @type {Rec} */ c, /** @type {number} */ i) => c !== s.npcs[i]);
+  /** @type {any} */ let out = s;
+  if (peopleMoved || ties !== s.relationships) {
+    out = { ...s, ...(peopleMoved ? { npcs } : {}), ...(ties !== s.relationships ? { relationships: ties } : {}) };
+    const told = s.prominentRelationship;
+    if (said.size && told && typeof told === 'object') out.prominentRelationship = Object.fromEntries(Object.entries(told).map(([k, v]) => [k, isMakersWords(s, v) ? v : repeated(v, said)]));
+    if (said.size && typeof s.pressureSentence === 'string' && !isMakersWords(s, s.pressureSentence)) out.pressureSentence = repeated(s.pressureSentence, said);
+  }
+  return /** @type {T} */ (out);
+}
+
+/**
+ * ONE PERSON, ONE TITLE: a tie's sentence names a person a second time by their work ("the chief magistrate"), and the page
+ * calls them by the word of the settlement's own culture ("the chief judge"). Where the two differ the sentence says the page's.
+ * @template T @param {T} settlement @returns {T}
+ */
+function withRolesOfTheCulture(settlement) {
+  const s = /** @type {Rec} */ (/** @type {unknown} */ (settlement));
+  if (!Array.isArray(s.relationships) || !Array.isArray(s.npcs)) return settlement;
+  const people = new Map(list(s.npcs).map((c) => [String(c.id), c]));
+  let moved = false;
+  const relationships = s.relationships.map((/** @type {Rec} */ tie) => {
+    let out = tie;
+    for (const card of [people.get(String(tie?.from)), people.get(String(tie?.to))]) {
+      const role = text(card?.role);
+      if (!/^the /.test(role) || !['description', 'tension'].some((k) => text(tie[k]).includes(role))) continue;
+      const shown = titleShownIn(role, /** @type {any} */ (s), card?.gender);
+      if (typeof shown !== 'string' || shown === role) continue;
+      for (const k of ['description', 'tension']) {
+        if (!text(out[k]).includes(role) || isMakersWords(s, tie[k])) continue;
+        out = { ...out, [k]: out[k].split(new RegExp(`\\b${role.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`)).join(shown) };
+        moved = true;
+      }
+    }
+    return out;
+  });
+  return moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, relationships })) : settlement;
+}
+
+/** @template T @param {T} settlement the record a page or a document prints from @param {{ narrated?: boolean }} [options] @returns {T} */
+export function withPeopleShown(settlement, options = {}) {
+  if (!settlement || typeof settlement !== 'object') return settlement;
+  const told = options.narrated === true;
+  const memo = MEMO.get(settlement);
+  if (memo && memo.told === told) return /** @type {T} */ (memo.out);
+  const out = withRolesOfTheCulture(peopleLinesThatFit(settlement, options));
+  MEMO.set(settlement, { told, out });
+  if (out !== settlement) MEMO.set(/** @type {object} */ (/** @type {unknown} */ (out)), { told, out });
+  return out;
+}
