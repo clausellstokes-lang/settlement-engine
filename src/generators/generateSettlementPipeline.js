@@ -86,6 +86,8 @@ import { boundReflexives } from '../data/people/personMention.js'; import { deal
  *   `config` retain the conservative direct-caller meaning of explicit inputs.
  * @param {Object} [options.contentProvenance] - Exact reviewed environment and
  *   optional campaign-binding identity retained beside materialized definitions.
+ * @param {string | ReadonlySet<string>} [options.passing] - What decides which open trades run (domain/facts/passingHere.js ::
+ *   passingRootOf), handed in where a saved record is worked over; a forging draws them on its own seed.
  * @param {boolean} [options.prosperityAlone] - The rule of weight's second run (FORGE SPEED): it reads the
  *   prosperity and nothing else, so the run ends where that figure is final and answers it alone.
  * @returns {Object} Complete settlement data object (same shape as old generateSettlement)
@@ -144,6 +146,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
     config: effectiveConfig,
     importedNeighbour,
     _seed: seed,
+    ...(options.passing ? { _passing: options.passing } : {}),
     // Deterministic trace timestamps: every recordTrace() call reads
     // and increments this monotonic counter instead of calling
     // Date.now(). Snapshots of `simulationTrace[].ts` stay stable
@@ -214,7 +217,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
 
   const standingsWrittenOn = standingRosterOf(finalCtx.settlement?.powerStructure?.factions);
   if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) finalCtx.settlement = settleCrisisMoves(finalCtx.settlement); // the grid's law: the houses asked again, with their people's ties and the powers' quarrels
-  if (/** @type {{ unweighed?: boolean }} */ (options).unweighed !== true) weighFinalRecord(finalCtx.settlement, () => generateSettlementPipeline(withoutForcedToggles(config), importedNeighbour, { seed, customContent: options.customContent, prosperityAlone: true }), /** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? null); // TOWN WEIGHT 2 (the chair's ruling (B) of 2026-12-19): the rule of weight; the second run only where a forced institution weighs; TOWN SECOND 1 (the chair's ruling of 05:25 UTC on 2026-12-20): not where the town editor's institution kinds ask with `unweighed`, whose seam lays the rule once
+  if (/** @type {{ unweighed?: boolean }} */ (options).unweighed !== true) weighFinalRecord(finalCtx.settlement, () => generateSettlementPipeline(withoutForcedToggles(config), importedNeighbour, { seed, customContent: options.customContent, prosperityAlone: true, passing: options.passing }), /** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? null); // TOWN WEIGHT 2 (the chair's ruling (B) of 2026-12-19): the rule of weight; the second run only where a forced institution weighs; TOWN SECOND 1 (the chair's ruling of 05:25 UTC on 2026-12-20): not where the town editor's institution kinds ask with `unweighed`, whose seam lays the rule once
   if (finalCtx.settlement?.powerStructure?.seat && !Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) { // the grid's law: the standing sentences on the last figures (Organized Crime's is laid last)
     finalCtx.settlement.powerStructure = settleStandingToRoster(finalCtx.settlement.powerStructure, standingsWrittenOn, standingForceOf(finalCtx.settlement.institutions));
   }

@@ -9,7 +9,7 @@
  * goodsUniverse`, the list `goodChoices` offers; an import is a label of that universe or one the catalogue of goods
  * names, `goodsCatalog.js :: exactGoodId`; `importChoices` below lists the import side for the page; an add that puts
  * back a good the settings' `removed` holds takes it as written there), `good_held` (an add whose list already holds the label, case
- * aside) or `good_not_held` (a removal whose list does not), and with the door's own codes. NEVER for not fitting: the
+ * aside) or `good_not_held` (a removal of what neither its list nor, for an export, the page holds), and with the door's own codes. NEVER for not fitting: the
  * fit's reasons are the page's (TOWN FIT's `goodFit`, `importFit`).
  *
  * WHAT IT DOES:
@@ -51,7 +51,7 @@ import { asAtFirst, GOODS_WAS, linesBetween, withoutMemory, withTheWayBack } fro
 import { namesOnly, struckLines } from '../supply/goodsTownInputs.js';
 import { sameJson } from '../../kernel/sameJson.js';
 import { exactGoodId, GOOD_CATALOG } from '../region/goodsCatalog.js';
-import { goodsUniverse } from './goodFit.js'; import { tradeListsAsPrinted, tradeMarkOf } from '../display/tradeListDisplay.js';
+import { goodsUniverse } from './goodFit.js'; import { exportsAsPrinted, tradeListsAsPrinted, tradeMarkOf } from '../display/tradeListDisplay.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -111,8 +111,7 @@ export function writeGoods(settlement, spec, label) {
     } else {
       next[doList] = [...without(doList), label];
       if (!spec.add) {
-        for (const list of Object.values(LEFT_BY)) if (next[list]) next[list] = without(list);
-        next[LEFT_BY[spec.ctg]] = [...(next[LEFT_BY[spec.ctg]] || []), label];
+        next[LEFT_BY[spec.ctg]] = [...without(LEFT_BY[spec.ctg]), label]; // each list the good was taken off stays named
       }
     }
     for (const l of CTG_LISTS) if (next[l] && !next[l].length && !Array.isArray(ctg[l])) delete next[l];
@@ -253,7 +252,8 @@ function applyGood(spec, settlement, change, saved = settlement) {
   const key = low(label);
   const eco = rec(settlement.economicState);
   const held = listsOf(eco);
-  const stands = held[spec.list].some((l) => low(l) === key);
+  // a ware that began to pass since the lists were written stands on the page alone, and the page's own label takes it off
+  const stands = held[spec.list].some((l) => low(l) === key) || (spec.word === 'remove-export' && exportsAsPrinted(settlement, { audience: 'owner' }).some((l) => low(l) === key));
   if (spec.add && stands) return { ok: false, code: 'good_held' };
   if (!spec.add && !stands) return { ok: false, code: 'good_not_held' };
 

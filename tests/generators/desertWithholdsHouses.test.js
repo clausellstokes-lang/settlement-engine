@@ -11,7 +11,7 @@
  *
  * B1(i)c (CLOSE-10; the tenth chair's G52 and G60): THE FURRIER'S DISTRICT STANDS WHERE FURS REACH THE PLACE: its own hunting
  * grounds (spent or not) or an entrepot route (`tradeRouteSemantics.js :: routeMakesEntrepot`, the home `tradeGoods.js ::
- * deriveIsEntrepot` reads). The Hunter's lodge keeps game. RED FIRST (the line 9d22f040e): the named desert road cities and
+ * standsOnHubRoute` reads). The Hunter's lodge keeps game. RED FIRST (the line 9d22f040e): the named desert road cities and
  * metropolises of the visitor 900 with no hunting grounds held the district (V: 10 of the 15 desert districts); the positive
  * controls keep it before and after (dp-metropolis-19, a crossroads entrepot; dp-metropolis-30, spent hunting grounds); a
  * district the user FORCES stands (dp-city-20).

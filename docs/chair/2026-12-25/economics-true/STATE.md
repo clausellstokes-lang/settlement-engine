@@ -2,6 +2,19 @@
 
 Lane: `lane/economics-true-2026-12-25`. Base: `lane/coherence-2026-12-24` at e604dbd5d4, merged in. Two builders worked on it, one after the other.
 E1 to E7 stand. A second reader broke the work twice; what it found is cured or listed under "For the chair".
+THE SECOND ORDER (eight cures, on the joined copy `lane/join-7-2026-12-25`) is in the section below; where an older line of this file says otherwise, that section holds.
+
+## The second order: eight cures
+Tests: `tests/generators/passingAskedOnce.test.js`, ten of its thirteen red on the joined copy before the cures.
+1. A record without `_seed` draws nothing: `src/domain/facts/passingHere.js :: passingRootOf(record)` answers the seed, or the chains the record holds as passing. The edit hands it to the forge
+   (`houseWorking.js`, option `passing`), and so do the life of the institutions and the turn of the land.
+2. One question. While the economy is made: `computeActiveChains.js :: tradePassesAtForge`; it decides the line "Entrepot Trade" and the record's `isEntrepot`. On a page:
+   `chainsOnPage.js :: waresPassHere`, read by `generalDeskRead.js` (so `marketPoolKey` and the crafts' line) and by `entrepotUnderNoImport`. Both stand on `passingTradeOf`.
+3. Measured: the forging counts no line for a passing ware (its older placeholder lines never stood beside a passing trade in 432 forgings). So `reckonIncomeShares` leaves the seated wares out.
+4. `chainGrade` leaves out every line with the transit mark.
+5. `passingHere.js :: struckFrom(goods, side)`: a label the maker took off strikes the list it left; one with the transit mark never strikes what is bought in; one that names no list strikes both, as before.
+   What showed: the import itself stayed at the first edit, and lost its place or its line at the next crisis.
+6. `heldNames.js :: goodsHeld` lists what is printed and not filed; `houseGoods.js :: applyGood` takes such a label off.
 
 ## What stands, rule by rule
 - E1: `src/data/townOffers.js`: about 95 families (`services`, `labels`, and `at`: a row that sells more at one institution than its name says, "Lodging" at a
@@ -158,12 +171,10 @@ Tests set to the new truth, the reason in one line at each: `bar8Income`, `chain
   - 1  Mercenary hire: Mercenary quarter
   - 1  Performances: Bardic college
   - 1  Transit trade profit: Coaching inn, Toll bridge
-2. `src/domain/townEdit/houseGoods.js` (another builder's): a settlement saved before this change prints passing wares its record does not hold, and the edit refuses to take them off
-   (`good_not_held`). One line there (ask `exportsAsPrinted` as well as the record) cures it. New settlements are not touched by it. A ware taken off can be put back by its "(transit)" name;
-   some plain names ("Wine", "Silk", "Salt") answer `bad_good`, since the edit takes only goods of its own list.
-3. `src/generators/economy/incomeShares.js` counts the lines of the exports as the size of the trade. At the forging nothing passing is counted; when a settlement is weighed again after an edit
-   the passing wares are, and a share can move by one in a hundred. Leaving "(transit)" lines out of that count cures it.
-4. A settlement saved before the draw keeps every open trade until it is forged again.
+2. Settled by the second order (its points 3 and 6): the edit takes off what the page prints, and the income weighed again counts no passing ware.
+3. (With 2.)
+4. A settlement saved before the draw, with its `_seed`: every open trade stands until the first edit or turn of the world that moves a chain, and then each trade its own seed
+   does not draw is gone. No cure is needed: nothing has shipped. (An earlier version of this line said such a settlement keeps every open trade until it is forged again. That was wrong.)
 5. Contraband is drawn like the rest: a smugglers' house may stand where the draw says nothing passes; it then has no smuggling card.
 6. A place can import salt and list "Salt (transit)": it brings it in and sells it on.
 

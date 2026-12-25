@@ -7,7 +7,8 @@
  *      own streams, starting from the STORED RECORD: its settings (`config`), its land (`config.nearbyResources...`),
  *      its crises (the container and their types, as the record's settings hold them), its isolation, its people and ties, and the roster handed in. The forge's run is called with the
  *      record's own settings and a watcher that only sets the held parts back after each step that would draw them
- *      again; the streams are rooted in the record's `_seed` (or its id), a field the record holds.
+ *      again; the streams are rooted in the record's `_seed` (or its id), a field the record holds. Which wares pass through is
+ *      drawn on the `_seed` alone: a record without one keeps those it holds as passing (facts/passingHere.js :: passingRootOf).
  *   2. The town is worked twice: once over the roster as the record holds it (the first working) and once over the
  *      roster after the change (the second). The institution the change names stands LAST in both (an added one last
  *      in the second; a removed one moved to last in the first), so every other institution draws at the same place.
@@ -29,6 +30,7 @@ import { foldSeat } from '../seat/foldSeat.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
+import { passingRootOf } from '../facts/passingHere.js';
 import { decisionUnderForgeNames, makersNamesOf, namesAway, standsAgain, underForgeNames, underMakersGovernment, underMakersNames } from './makersNames.js';
 
 /** @typedef {Record<string, unknown>} Rec */
@@ -195,7 +197,7 @@ function workedAnew(settlement, roster, opts = {}) {
     if (name === SEAT_STEP) ctx._housesAreTheRecords = true; // the government a change brings about swaps no house of the settlement
     if (name === SEAT_STEP && opts.holdSeat && ruledByTheGrid(config)) holdTheSeat(ctx, opts.holdSeat, !!(opts.crisisDrop || opts.crisisAdd), rec(settlement.powerStructure).criminalCaptureState);
   };
-  const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, ...(opts.unweighed === true ? { unweighed: true } : {}) };
+  const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, passing: passingRootOf(settlement), ...(opts.unweighed === true ? { unweighed: true } : {}) };
   // GOVERNMENT ONE 3: the town worked out again has the shape of the record it is laid beside, and the same power in its seat
   const again = rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
   for (const [i, { home }] of homesOfQuarrels(again).entries()) if (made[i]) home.conflicts = made[i].quarrels;

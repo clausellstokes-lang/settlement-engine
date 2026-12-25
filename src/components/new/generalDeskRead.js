@@ -256,7 +256,7 @@ export function generalDeskLines(settlement, options = {}) {
       terrainType: r.config?.terrainType,
       institutions: r.institutions,
       tradeRouteAccess: r.config?.tradeRouteAccess,
-      isEntrepot: eco.isEntrepot,
+      isEntrepot: waresPassHere(r), // the one question: does a ware pass through here
       // ⚠ THE INSTITUTION BOOLEANS LIVE AT `economicState.compound.inst`, NOT at
       // `settlement.compound.inst`. The corpus title abbreviates the path, and a reader that
       // believed the abbreviation would resolve BARE on every settlement ever generated.
@@ -420,4 +420,4 @@ export function generalDeskLines(settlement, options = {}) {
 }
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // PDF-CURE ROUTES 4: the printed imports' one home; at the end of the file, so no cited line moves
-import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
+import { chainsOnPage, waresPassHere } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
