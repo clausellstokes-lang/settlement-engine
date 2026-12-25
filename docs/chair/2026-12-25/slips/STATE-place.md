@@ -288,7 +288,9 @@ Fifteen points of the chair, each cured with a test that is red on the first rou
 7. Cured: the three rows are in `oneHouseOrMany.js`.
 8. Cured: an enclosure has upkeep and no roof.
 9. Cured: the settlement's name is taken out of the line before the words are said, and stands as it is.
-10. Cured: the search reads a power, a tie, a service and a house by the functions their pages print them with, for the owner and for a reader, from the record that page is handed.
+10. Cured: the search reads a power, a tie and a service by the functions their pages print them with, for the owner and for a reader, from the record that page is handed.
+    Open: a house's own description is still indexed as it is stored. Reading it by its card's line (`houseDescriptionLine.js`) is one change in one place, but it is a new
+    row of `tests/security/houseDescReadCensus.test.js`, whose total (16) is a figure the owner signs; this lane did not move it.
 11. Cured, both holes, and the two names. A service and a house of the maker's own making are printed as written. A constraint is said again only where it is, whole, one of
     the writer's two lines that name a church. Every place where this lane says a line again was looked at for a third hole, and there was one kind: a fragment of three to
     five words could stand in a maker's own sentence (a hook, a past event, a description). Every fragment of `placeLines.js` and `historyBesideItself.js`, and those of

@@ -39,7 +39,6 @@ const CENSUS = Object.freeze({
   'src/components/new/tabs/DefenseTab.jsx institutionDescShown': { count: 1, why: 'the defence copy of a house prints its own line or none, never the one-liner; the veil strips a hidden line from the copy' },
   'src/components/new/tabs/DefenseTab.jsx BARE': { count: 2, why: 'the same row: the gate on the copy\'s own line' },
   // SEARCH WORDS, 2026-12-25: a group of the Defence page is found by the words that page prints of its houses
-  'src/domain/dossier/dossierSearch.js houseDescriptionLine': { count: 1, why: 'the search of a dossier reads each house by the very line its card prints, through the shared reader, for the reader it answers (audience reader, or owner): nothing where that card prints nothing' },
   'src/domain/dossier/dossierSearchPages.js institutionDescShown': { count: 1, why: 'the search of a dossier reads each house of the Defence page as that page prints it, through the shared reader, for the reader it answers (audience reader, or owner); what it finds is drawn by the page\'s own piece' },
   'src/domain/display/printRecord.js institutionDescShown': { count: 2, why: 'the whole-document record (the PDF, the owner\'s search) re-answers stored lines; the PDF has no players\' version' },
   'src/pdf/lib/viewModelBodySlices.js BARE': { count: 1, why: 'the PDF, the owner\'s document, which has no players\' version' },
@@ -88,7 +87,6 @@ describe('every read of a house\'s description for printing is through the share
     // 21 -> 16 (THE CHAIR'S NAMED RE-AIM, 04:06 UTC on 2026-12-22, LINKS 2): the small page of a house left, and its four rows with it.
     // 16 -> 15 (NEW WORDS 18, at the joining of the lanes): one bare reading left CatalogTabs.jsx; both falls count.
     // 15 -> 16 (THE CHAIR'S NAMED RE-AIM, 13:25 UTC on 2026-12-25, SEARCH WORDS): the row dossierSearchPages.js institutionDescShown.
-    // 16 -> 17 (2026-12-25, the chair's order of the second round on the place, point 10): the row dossierSearch.js houseDescriptionLine.
-    expect(Object.values(CENSUS).reduce((n, row) => n + row.count, 0)).toBe(17);
+    expect(Object.values(CENSUS).reduce((n, row) => n + row.count, 0)).toBe(16);
   });
 });

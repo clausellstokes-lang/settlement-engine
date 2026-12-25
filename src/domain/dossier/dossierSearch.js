@@ -278,7 +278,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'institution', key: `institution:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [nameMarkPrinted(houseNameShownIn(inst, /** @type {never} */ (source))), institutionDisplayName(inst), inst.name, ...earlierPrintedNames(asText(inst.name))], // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as printed first
-      text: [tokenWords(inst.category), houseDescriptionLine(inst, view, { audience: dmFieldsSearchable ? 'owner' : 'reader', line: 'description' }), ...services.flatMap((s) => [institutionDisplayName(s.name), s.storedName ? institutionDisplayName(s.storedName) : '', s.desc])], // a service's own name, no house's (NAMES BUILD 5)
+      text: [tokenWords(inst.category), toldOf(inst, 'desc'), ...services.flatMap((s) => [institutionDisplayName(s.name), s.storedName ? institutionDisplayName(s.storedName) : '', s.desc])], // a service's own name, no house's (NAMES BUILD 5)
       kinds: [tokenWords(inst.category)],
       prominence: isLiveInstitution(inst) ? services.length : -1,
       raw: inst, meta: {},
@@ -617,7 +617,7 @@ import { servicesShownOf } from '../display/townOffers.js'; // SEARCH 5, S5 (A):
 import { MATCH, STEP, foldSearchText, matchScore, wholeWordsTier, wordsOfQuery, readingsOf, foldedOf, patternOf, wordsHeldBy } from './dossierSearchMatch.js';
 import { searchOwnWordsFor, searchQueryTwins, tableKey, unitOf, unitScore } from '../search/searchTable.js'; // the table's readers, one for every search of the site
 export { searchOwnWordsFor, searchQueryTwins };
-import { thingsOnPages } from './dossierSearchPages.js'; import { powerDescShownOf } from './powerStrata.js'; import { houseDescriptionLine } from '../display/houseDescriptionLine.js'; import { epithetShown } from '../traditions/epithetShown.js';
+import { thingsOnPages } from './dossierSearchPages.js'; import { powerDescShownOf } from './powerStrata.js'; import { epithetShown } from '../traditions/epithetShown.js';
 
 /** The words that ask who rules, folded once. @type {Set<string>|null} */
 let seatWords = null;

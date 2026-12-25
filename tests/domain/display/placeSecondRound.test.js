@@ -134,7 +134,7 @@ describe('the history and the search', () => {
     expect(shown(40)).toBe('Newcomers and the first families are always quarrelling over small things');
     expect(shown(41)).toBe('Newcomers and the old population are always quarrelling over small things');
   });
-  test('10: the search finds a power, a tie, a service and a house by the words their page prints, and by no word it does not', () => {
+  test('10: the search finds a power, a tie and a service by the words their page prints, also under the house that offers it, and by none it does not', () => {
     const s = place('latin', 'city', [{ id: 'i1', name: 'Parish churches (10-30)', category: 'Religious', desc: 'Religious life.' }], {
       npcs: [{ id: 'a', name: 'Aia' }, { id: 'b', name: 'Bo' }],
       relationships: [{ from: 'a', to: 'b', npc1Name: 'Aia', npc2Name: 'Bo', type: 'rival', description: 'Merchants pay for churches, charities and indulgences, and they set the terms.', tension: '' }],
