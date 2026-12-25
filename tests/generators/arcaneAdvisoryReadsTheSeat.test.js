@@ -34,7 +34,8 @@ const TWIN = 'Magical practitioners outside the seat hold no office of their own
 // neither line now (arcaneAdvisoryNotOnHolder.test.js); they move to HOLDER_SEAT below, held to that. The twin's own pin
 // moves, by its meaning (an arcane power that does NOT hold the seat, under an arcane seat), to the first three such towns of
 // the r2r census (town, city and metropolis 0-199: 8 of the 30 arcane seats): r2r-city-160, r2r-city-176, r2r-metropolis-103
-const ARCANE_SEAT = ['r2r-city-160', 'r2r-city-176', 'r2r-metropolis-103'];
+// RE-KEYED 2026-12-25: r2r-metropolis-103 -> r2r-metropolis-83, the forge moved on 2026-12-24 and 2026-12-25 and in 103 the arcane power now holds the seat; the lowest metropolis where it does not
+const ARCANE_SEAT = ['r2r-city-160', 'r2r-city-176', 'r2r-metropolis-83'];
 const HOLDER_SEAT = ['r2r-town-1', 'r2s-under_siege-city-3', 'r2s-occupied-city-71'];
 const OTHER_SEAT = ['r2r-city-1'];
 /** @type {Record<string, any>} */

@@ -8,7 +8,7 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 
 import { generateResourceAnalysis } from '../../src/generators/resourceGenerator.js';
 import { generateSafetyProfile } from '../../src/generators/safetyProfile.js';
-import { foodLandOf } from '../../src/generators/foodLand.js';
+import { GRAIN_LAND_PARTS, foodLandOf } from '../../src/generators/foodLand.js';
 import { getInstFlags } from '../../src/generators/helpers.js';
 import { institutionsPoolKey } from '../../src/domain/display/stateProse/generalStateProse.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -17,7 +17,9 @@ import { birthConfigBefore, birthConfigWith } from '../helpers/bornUnderLawBefor
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
 /** The settlements of the law before (2026-12-24): each was picked for a line that the new law tells of other settlements. */
-const bornWith = birthConfigWith(['r2r-city-46']);
+// RE-KEYED 2026-12-25: the four of F2's fifth writer join it: with the goods account a bank's chain is no longer "impaired" for want of what the place buys (ab02afaf09),
+// so no birth of today refuses its yield
+const bornWith = birthConfigWith(['r2r-city-46', 'r2r-metropolis-69', 'r2s-under_siege-metropolis-1', 'l2-under_siege-city-2', 'rvw12-city-97']);
 // RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): the lowest of the same family that holds each row's own rule: agree-town-3 (it grows all it needs now, and buys none) -> 13; road holders at the bottom of their range agree-city-20 -> 26, agree-metropolis-1 -> 23; a good only refused chains make r2r-city-42 -> 1; an impaired bank r2r-metropolis-14 -> 69, l2-under_siege-city-7 -> 2; coal and no forge house r2r-village-6 -> 9; a crossroads refused on a road whose slot's own draw reads depleted (read at `resolveResources.js`'s refill) agree-city-20 -> 51, r2r-metropolis-27 -> 30, l2-wartime-metropolis-8 -> 24; a pass refused off the mountains agree-metropolis-16 -> 12; a wild stand with no wood house r2r-town-12, -30 -> r2r-thorp-28, -61, the next two of the file's own thorps (no r2r-town of 400 stands on one without a wood house)
 
 describe('cure 1: the critical imports never deny a live local resource', () => {
@@ -98,8 +100,12 @@ describe('cure 6 (the chair\'s food-sources ruling): worked land is a source by 
   test('available fields are grain and available grazing is livestock, with no farm or pastoral row', () => {
     expect(land(['grain_fields', 'grazing_land']).foodSources).toEqual(['grain', 'livestock']);
   });
-  test('naming the source grows nothing: the land\'s capacity is what the institutions make it', () => {
-    expect(land(['grain_fields', 'grazing_land']).effectiveAgri).toBe(land([]).effectiveAgri);
+  // RE-AIMED 2026-12-25: the harvest follows the grain land at every size (83840ab7b7): a named grain land gives its whole part, a place without one three quarters of it;
+  // naming the grazing still grows nothing
+  test('naming the grazing grows nothing; a named grain land gives the part its table says, and no more', () => {
+    expect(land(['grazing_land']).effectiveAgri).toBe(land([]).effectiveAgri);
+    expect(land(['grain_fields', 'grazing_land']).effectiveAgri).toBe(land(['grain_fields']).effectiveAgri);
+    expect(land(['grain_fields']).effectiveAgri - land([]).effectiveAgri).toBe(GRAIN_LAND_PARTS.available - GRAIN_LAND_PARTS.none);
   });
   test('hunting grounds stay wild land for a town with no hunters', () => {
     expect(land(['hunting_grounds']).foodSources).toEqual([]);
@@ -322,15 +328,21 @@ describe('A′ refilled: a refused winner does not leave a holder below its size
  * table outputs reads the one predicate (`domain/chainYield.js`), so a sixth reader cannot appear unseen. Exempt by
  * name, each with its reason.
  */
+/** The card's own reader of a chain's outputs, called. */
+const CARD_READER = /\bchainOutputsOnCard\(/;
 describe('item 3′ (ii): every page that prints a chain\'s outputs reads the leaf', () => {
   test('the readers of chain outputs under src/components and src/pdf import chainYieldRefused, or are exempt by name', async () => {
     const { readdirSync, readFileSync, statSync } = await import('node:fs');
     const { join } = await import('node:path');
     const root = new URL('../..', import.meta.url).pathname;
     const EXEMPT = {
+      // three readers named 2026-12-25: the page's chains are printed through the card's own reader now, which reads the leaf (`economicsCrisisMarks.js :: chainOutputsOnCard`)
+      'src/components/new/tabs/EconomicsTab.jsx': 'its one `c.outputs` is the custom chains\' list (economics-custom-chains): a chain of the maker\'s own, with its own presentation; the town\'s chains print by chainOutputsOnCard',
+      'src/pdf/sections/EconomicsTrade.jsx': 'the same custom chains on paper; the town\'s chains print by chainOutputsOnCard',
+      'src/pdf/sections/SupplyChainFlow.jsx': 'chainOutputsOnCard wherever a town stands; the bare list only for a chain with no town',
       'src/components/new/SupplyChainsPanel.jsx': 'the Compendium\'s ChainRow (mounted only by compendium/SupplyChainsManager.jsx): a discovered or custom chain in the abstract, no town and no status',
       'src/pdf/lib/customSupplyChains.js': 'the custom chains\' view-model: user-confirmed chains outside the exporter, with their own activation state',
-      'src/pdf/lib/viewModelBodySlices.js': 'a projection, not a page: its chain rows are printed by EconomicsTrade.jsx, which reads the leaf',
+      'src/pdf/lib/viewModelBodySlices.js': 'a projection, not a page: its chain rows are printed by EconomicsTrade.jsx, by chainOutputsOnCard',
     };
     const files = [];
     const walk = (rel) => {
@@ -346,6 +358,9 @@ describe('item 3′ (ii): every page that prints a chain\'s outputs reads the le
     const unread = readers.filter((f) => !(f in EXEMPT) && !/import \{[^}]*\bchainYieldRefused\b[^}]*\} from '[./]+\/domain\/chainYield\.js';/.test(readFileSync(join(root, f), 'utf8')));
     expect(unread, 'a page prints a chain\'s outputs without the leaf').toEqual([]);
     expect(Object.keys(EXEMPT).filter((f) => !readers.includes(f)), 'a stale exemption').toEqual([]);
+    // the reader the three lean on does read the leaf, and each of the three does call it
+    expect(readFileSync(join(root, 'src/domain/display/economicsCrisisMarks.js'), 'utf8')).toMatch(/import \{[^}]*\bchainYieldRefused\b[^}]*\} from '\.\.\/chainYield\.js';/);
+    for (const f of ['src/components/new/tabs/EconomicsTab.jsx', 'src/pdf/sections/EconomicsTrade.jsx', 'src/pdf/sections/SupplyChainFlow.jsx']) expect(CARD_READER.test(readFileSync(join(root, f), 'utf8')), `${f} prints the town's chains by the card's reader`).toBe(true);
   });
 });
 

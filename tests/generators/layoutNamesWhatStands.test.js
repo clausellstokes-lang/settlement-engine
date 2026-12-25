@@ -48,12 +48,13 @@ const RED = [
 ];
 /** KEEP: [seed, the line that still prints whole, because its noun stands]. */
 const KEEP = [
-  ['r2r-city-20', 'Mountain city of terraced districts, the citadel at the summit, lower town in the valley'],
+  // RE-KEYED 2026-12-25: r2r-city-20 -> 54 (54 59 93 of 300) and r2s-politically_fractured-town-1 -> 11 (11 70 75 of 300), the forge moved on 2026-12-24 and 2026-12-25: 20 has no citadel now, 1 neither warehouse nor chandler
+  ['r2r-city-54', 'Mountain city of terraced districts, the citadel at the summit, lower town in the valley'],
   ['r2r-metropolis-12', 'Great desert metropolis of white stone: the citadel above the wells, the souk below, caravansaries ringing the walls'],
   ['r2s-succession_void-city-3', 'Walled desert city of pale stone, caravanserai outside the east gate, citadel above the wells'],
   ['r2r-town-13', 'Stone-walled hill town, the keep visible above the market quarter'],
   ['r2r-town-52', 'Port town climbing from the harbour, warehouses and chandlers at the waterfront'],
-  ['r2s-politically_fractured-town-1', 'Walled port town climbing from the harbour, warehouses and chandlers at the waterfront'],
+  ['r2s-politically_fractured-town-11', 'Walled port town climbing from the harbour, warehouses and chandlers at the waterfront'],
 ];
 
 /** @param {any} s @param {RegExp} re */

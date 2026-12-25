@@ -136,8 +136,9 @@ describe('BAR8 K-PEOPLE (13b) · a tie that holds someone inside stands where a 
   });
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-10 keeps its prison lit but draws no held tie; the lowest r2r-city with a prison and a held
   // friend is city-19 (19 80 106 121 181 197 of 200)
-  it('THE POSITIVE: a town with a prison keeps the held friend (r2r-city-61)', () => {
-    const s = born('r2r-city-61');
+  // RE-KEYED 2026-12-25: r2r-city-61 -> r2r-city-23, the forge moved on 2026-12-24 and 2026-12-25 and 61 draws no held tie now; the lowest city with a prison and a held friend (23 105 346 of 400)
+  it('THE POSITIVE: a town with a prison keeps the held friend (r2r-city-23)', () => {
+    const s = born('r2r-city-23');
     expect(hasPrison(s)).toBe(true);
     expect(heldLines(s).some((t) => /fed and safe inside/.test(t))).toBe(true);
   });
