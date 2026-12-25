@@ -43,6 +43,7 @@ import { test, expect } from '@playwright/test';
 import { waitForDossier } from './support/dossierHead.js';
 import fs from 'node:fs';
 import { purchasesOpen } from '../src/lib/launchGate.js';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 // RE-AIMED TO THE SWITCH (CURES BROWSER 3), as e2e/box-action-lines.spec.js reads it: on a maker's page what cannot be used yet is
 // hidden, not shown with a hint (CURES LOOK 4, unit (k), the owner's word of 2026-12-16; src/components/organic/DossierRail.jsx
@@ -107,7 +108,7 @@ async function savedDossierExportButton(page, { hidden = false } = {}) {
   // Save it so we can open its detail view (the export affordance lives in
   // SettlementDetail, not the generate output toolbar).
   await page.getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
 
   const savedId = await page.evaluate((key) => {
     const arr = JSON.parse(localStorage.getItem(key) || '[]');

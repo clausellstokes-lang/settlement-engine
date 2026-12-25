@@ -10,6 +10,7 @@
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`).
  */
 import { test, expect } from '@playwright/test';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 const FREE = {
   user: { id: 'mock-jump-field', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -25,7 +26,7 @@ test('at 390 on the Sharing page the "Jump to" field shows its words whole and t
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft')).toHaveCount(1, { timeout: 60_000 });
   await page.locator('aside.lk-dr .lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
-  await expect(page.locator('aside.lk-dr [data-draft-action="save"] .lk-act__press')).toHaveText('Saved to Library', { timeout: 10_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
   expect(id, 'positive control: the draft was saved').toBeTruthy();
 

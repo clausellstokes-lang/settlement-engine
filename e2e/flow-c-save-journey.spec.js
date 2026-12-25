@@ -23,6 +23,7 @@
 import { test, expect } from '@playwright/test';
 import { waitForDossier } from './support/dossierHead.js';
 import { purchasesOpen } from '../src/lib/launchGate.js';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 // RE-AIMED TO THE SWITCH (CURES BROWSER 3), as e2e/box-action-lines.spec.js reads it: on a maker's page what cannot be used yet is
 // hidden (CURES LOOK 4, unit (k); src/components/organic/DossierRail.jsx `hideNotYetUsable`): a free account's "Export dossier" is
@@ -105,7 +106,7 @@ test.describe('Tier 3.7 Flow C — signed-in save journey', () => {
     await saveBtn.click();
 
     // 3. Save confirmed in-UI (button flips to the "✓ Saved" state).
-    await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+    await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
 
     // 4. The save landed in localStorage (the local savesService backend).
     const saved = await page.evaluate((key) => {

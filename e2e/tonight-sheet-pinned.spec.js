@@ -20,6 +20,7 @@
 
 import { test, expect } from '@playwright/test';
 import { SESSION_VIEW_SHOWN } from '../src/config/sessionView.js';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 // RE-AIMED TO THE SWITCH (CURES AFTER 1, job (A); the owner's word of 2026-12-16 hides the session view behind
 // src/config/sessionView.js): while the switch is off the Overview draws no "Open Tonight", and each case below proves that
@@ -131,7 +132,7 @@ for (const [name, win] of [['desk 1440x900', DESK], ['phone 390x844', PHONE]]) {
       const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
       await expect(save).toBeVisible({ timeout: 60_000 });
       await save.click();
-      await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 15_000 });
+      await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 15_000 });
       const id = await page.evaluate((key) => {
         const arr = JSON.parse(localStorage.getItem(key) || '[]');
         return arr[0] ? String(arr[0].id) : null;

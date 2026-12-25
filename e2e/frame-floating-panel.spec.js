@@ -7,6 +7,7 @@
  * seam: the e2e dev server's local data, a signed-in free account by the mock key (flow-c's way) for the maker's page.
  */
 import { test, expect } from '@playwright/test';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MOCK_FREE_AUTH = {
   user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
@@ -82,7 +83,7 @@ test.describe('NOTHING TO SHOW, NO MARGIN; THE PANEL AT REST OVER NO LETTER, PIN
     const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
     await expect(save).toBeVisible({ timeout: 40_000 });
     await save.click();
-    await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+    await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
     const id = await page.evaluate((key) => String(JSON.parse(localStorage.getItem(key) || '[]')[0]?.id ?? ''), SAVES_KEY);
     expect(id).toBeTruthy();
     await page.goto(`/settlements/${encodeURIComponent(id)}`);

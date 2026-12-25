@@ -19,9 +19,17 @@ Library opens) in the made draft's place, with no change of address and nothing 
   notes, refused, signed out then saved, phone).
 
 ## Next
-1. The named unit tests over this commit; the older browser files that wait for the draft's "Saved to Library" set to the new
-   truth.
-2. Unit tests of the switch. 3. The Guide's sentences. 4. The four windows looked at on every tab.
+1. The reds of the named unit tests compared with the start commit (running).
+2. The older browser files run to their end. 34 of them waited for the draft's "Saved to Library"; they now wait for the saved
+   page (e2e/support/savedOnCreate.js). Four measure the draft's own saved lines and hold the list's read back, the one state in
+   which those lines stay.
+3. tests/ui/savedOnCreateReading.test.jsx read green in a calm machine (one case of two timed out while the machine was full).
+
+## The Guide, for the chair's reading
+Changed, one sentence, in "Change a settlement" (src/components/HowToUse.jsx):
+- old: "On a tablet or larger screen, press Visit beside the settlement in the Library."
+- new: "On a tablet or larger screen, save a new settlement, or press Visit beside a saved one in the Library."
+The sentences on saving and on sharing are still true and stand as they were.
 
 ## Known
 - On a phone, at the very top of the page, what stands under the dark bar goes down by 33 px at the switch: the saved page's

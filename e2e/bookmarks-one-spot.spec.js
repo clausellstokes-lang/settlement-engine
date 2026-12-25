@@ -15,6 +15,7 @@
  * and hidden, the side, the fade at the page's foot, no line between box and sheet) is proved there, unchanged.
  */
 import { test, expect } from '@playwright/test';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 const MOCK_FREE_AUTH = {
   user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
@@ -38,7 +39,7 @@ async function madeDraft(page) {
 }
 async function toSaved(page) {
   await page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ }).click();
-  await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+  await expect(standsOnCreate(page), 'saved: its own page stands on Create').toBeVisible({ timeout: 10_000 });
   const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
   expect(id).toBeTruthy();
   await page.goto(`/settlements/${encodeURIComponent(id)}`);

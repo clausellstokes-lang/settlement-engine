@@ -69,6 +69,7 @@ import { staticUrls } from '../scripts/generate-sitemap.mjs';
 import { BOTTOM_NAV_ATTR } from '../src/lib/chromeInsets.js';
 import { ABOUT_UNITS } from '../src/lib/aboutMapping.js';
 import { surveyorButtonShownInBuild } from './support/launchControls.js';
+import { standsOnCreate } from './support/savedOnCreate.js';
 
 // THE OWNER (2026-12-19): "Hide the ask the surveyor button for now" (src/lib/launchGate.js surveyorButtonShown). The
 // Surveyor's cases below run their old bodies, letter for letter, where the build shows the tab; where it hides it, the one
@@ -1010,7 +1011,7 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
       await check('a made settlement');
       if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
       await page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ }).click();
-      await page.getByRole('button', { name: /Saved to Library/ }).waitFor({ timeout: 15_000 });
+      await standsOnCreate(page).waitFor({ timeout: 15_000 });
       await rest();
       // RE-AIMED (CURES BROWSER 1): a made draft's bar draws no "Back" (DRAFT ACTIONS 8, S4; its way back to the form is the
       // box's "Change settings"; e2e/draft-bar-name-first.spec.js): nothing of the page for the tab to cover there
